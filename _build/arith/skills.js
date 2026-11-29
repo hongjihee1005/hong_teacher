@@ -397,7 +397,11 @@
 
   /* ── 문제 만들기 ── */
   function key(p) { return JSON.stringify(p.q || p.txt) }
-  function gen(id, seed) { var s = BY[id], p = s.gen(rng(seed)); delete p._v; delete p._o; delete p._ok; p.s = id; return p }
+  var UNIT = { '도': '°' };   // 글 문제의 '몇 ○일까요' 단위 → 답 칸 옆에 적는 단위(2026-11-29 선생님 요청)
+  function unitOf(p) { if (!p.txt || (p.a.t !== 'n' && p.a.t !== 'd')) return '';
+    var m = /몇 (cm²|cm³|mm|cm|km|mL|kg|m|L|g|%|도|초|분|개)(?=[을를]|일까요)/.exec(p.txt.map(function (t) { return typeof t === 'string' ? t : '' }).join(''));
+    return m ? (UNIT[m[1]] || m[1]) : '' }
+  function gen(id, seed) { var s = BY[id], p = s.gen(rng(seed)); delete p._v; delete p._o; delete p._ok; p.s = id; var u = unitOf(p); if (u) p.a.u = u; return p }
   function wsCount(s) { return s.ws ? s.ws : s.ar === 'more' ? 10 : s.ask === 'list' || s.ask === 'pick' || s.ar === 'factor' && s.id !== 'fac06' && s.id !== 'fac07' ? 10 : s.v ? 12 : s.ar === 'frac' || /fac0[67]|de03|de16/.test(s.id) ? 16 : 20 }
   function set(id, seed, n) {   // 같은 문제가 겹치지 않게 n개
     var r = rng(seed), out = [], seen = {};
@@ -432,7 +436,9 @@
   }
   /* inp: n→문자열, qr→[몫,나머지], f→[자연수,분자,분모], d→문자열, cmp→'<'…, list→문자열
      → {ok:true} | {ok:false, near:'값은 맞아요 …'} | {ok:false, empty:true} */
+  var UALT = { '°': ['°', '도'], 'mL': ['mL', 'ml'], 'L': ['L', 'l'], 'cm²': ['cm²', 'cm2'], 'cm³': ['cm³', 'cm3'] };
   function judge(a, inp) {
+    if (a.u && typeof inp === 'string') { var us = UALT[a.u] || [a.u], t0 = inp.trim(); for (var ui = 0; ui < us.length; ui++) { var uu = us[ui]; if (t0.length > uu.length && t0.slice(-uu.length) === uu) { inp = t0.slice(0, -uu.length); break } } }
     if (a.t === 'n') { var v = pInt(inp); return v === null ? { ok: false, empty: !String(inp || '').trim() } : { ok: v === a.v } }
     if (a.t === 'qr') { var q = pInt(inp[0]), r = pInt(inp[1]); if (q === null || r === null) return { ok: false, empty: q === null && r === null }; return { ok: q === a.q && r === a.r } }
     if (a.t === 'd') { var d = pDec(inp); if (!d) return { ok: false, empty: !String(inp || '').trim() }; return { ok: dcmp(d.v, d.p, a.v, a.p) === 0 } }

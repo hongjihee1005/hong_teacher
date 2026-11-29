@@ -36,9 +36,9 @@ section{margin:14px 0}
 .ar-seg>.ar-b:first-child{border-right:2px solid var(--line)}.ar-seg>.ar-b:last-child{border-left:2px solid var(--line)}
 .ar-seg>.ar-b:hover,.ar-seg>.ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .ar-seg .dy-date{display:flex;align-items:center;padding:0 6px}.ar-seg .dy-date input{border:0;background:transparent}
-.ar-b.ar-q{background:transparent;border-color:transparent;color:var(--soft,#4B5465);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-left:10px;padding-right:10px}
-.ar-b.ar-q:hover,.ar-b.ar-q:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-color:transparent}
-.ar-b.ar-q[aria-pressed="true"]{color:var(--acc);text-decoration:none;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.ar-b.ar-lt{background:transparent;border-color:transparent;color:var(--soft,#4B5465);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-left:10px;padding-right:10px}
+.ar-b.ar-lt:hover,.ar-b.ar-lt:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-color:transparent}
+.ar-b.ar-lt[aria-pressed="true"]{color:var(--acc);text-decoration:none;background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .ar-b.go{min-height:50px;padding:8px 24px;font-size:clamp(16px,1.6vw,19px);box-shadow:0 6px 16px -8px var(--acc)}
 .ar-bar>.ar-kpt{border-style:dashed}
 .ar-bar.ar-pr{gap:8px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:16px;background:color-mix(in srgb,var(--ink) 2.5%,transparent);margin:14px 0}
@@ -273,3 +273,32 @@ body.kp-on main{padding-bottom:440px}
 @media print{.ar-fig svg{height:12mm}}
 .ar-fig svg.fg-pie{height:2.6em}.ar-stage .ar-fig svg.fg-pie{height:3.2em}.ar-sk .eg .ar-fig svg.fg-pie{height:40px}.ar-fig svg.fg-dots{height:2em}
 @media print{.ar-fig svg.fg-pie{height:14mm}}
+
+/* 보기 칸·그림 줄·단위(2026-11-29 선생님: 그림과 번호가 엉켜 읽기 어려움, 단위 명료하게) */
+.ar-q.pkq,.ar-q.fq{display:block;text-align:left;width:100%}
+.ar-q.pkq .ar-qh,.ar-q.fq .ar-qh{line-height:1.65}
+.ar-opts{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:.45em;margin:.55em 0 .5em}
+@media (max-width:560px){.ar-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ar-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;padding:.4em .2em .45em;cursor:pointer;border:1.5px solid var(--line);border-radius:.7em;background:var(--paper);min-width:0}
+.ar-om{font-weight:900;font-size:1.05em;color:var(--acc)}
+.ar-ob{display:flex;align-items:center;justify-content:center;min-height:2.2em;font-size:1.2em}
+.ar-opt .ar-fig svg{max-width:100%}
+.ar-opt .ar-fig svg,.ar-figrow .ar-fig svg{height:2.7em}
+.ar-figrow{margin:.1em 0 .45em}
+.ar-qa{display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
+.ar-wu{display:inline-flex;align-items:center;gap:.25em;white-space:nowrap}
+.ar-unit{font-weight:800;font-size:.95em;color:var(--ink)}
+.sh-ps .ar-opts{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:2mm;margin:1.5mm 0}
+.sh-ps .ar-opt{padding:1mm;border-width:1px}
+@media print{.ar-opt .ar-fig svg,.ar-figrow .ar-fig svg{height:11mm}}
+.ar-hrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:10px}
+.ar-hrow>h1{margin:0}.ar-hrow>.ar-bar{margin:0}
+.sd-nw{white-space:nowrap}
+.sub{text-wrap:pretty}
+.ar-q.pkq:has(.ar-pb[data-v="1"][aria-pressed="true"]) .ar-opt[data-v="1"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="2"][aria-pressed="true"]) .ar-opt[data-v="2"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="3"][aria-pressed="true"]) .ar-opt[data-v="3"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="4"][aria-pressed="true"]) .ar-opt[data-v="4"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="5"][aria-pressed="true"]) .ar-opt[data-v="5"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-opt:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+@media print{.ar-opt{cursor:default}}

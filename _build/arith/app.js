@@ -29,9 +29,9 @@
     return '<span class="ar-tx">' + esc(t).replace(/^ | $/g, '&nbsp;') + '</span>';
   }
   function ansH(a) {
-    if (a.t === 'n') return String(a.v);
+    if (a.t === 'n') return String(a.v) + (a.u ? ' ' + esc(a.u) : '');
     if (a.t === 'qr') return a.q + ' <span class="ar-dots">…</span> ' + a.r;
-    if (a.t === 'd') return AR.dstr(a.v, a.p);
+    if (a.t === 'd') return AR.dstr(a.v, a.p) + (a.u ? ' ' + esc(a.u) : '');
     if (a.t === 'cmp') return a.v;
     if (a.t === 'list') return a.v.join(', ');
     if (a.t === 'f') { if (a.form === 'exact') return fracH(0, a.n, a.d); if (a.n % a.d === 0) return String(a.n / a.d); if (a.form === 'improper' || a.n < a.d) return fracH(0, a.n, a.d); return fracH(Math.floor(a.n / a.d), a.n % a.d, a.d) }
@@ -39,6 +39,8 @@
   function inp(cls, im, lab, w) { return '<input class="ar-in ' + cls + '" inputmode="' + im + '" autocomplete="off" spellcheck="false" aria-label="' + lab + '"' + (w ? ' style="width:' + w + 'ch"' : '') + '>' }
   /* 답 칸: live(입력) print(빈칸) key(정답) */
   function slotH(a, mode, vw, multi) {
+    var U = a.u ? '<span class="ar-unit">' + esc(a.u) + '</span>' : '';
+    if (U) { var a0 = {}; for (var k in a) if (k !== 'u') a0[k] = a[k]; return '<span class="ar-wu">' + slotH(a0, mode, vw, multi) + U + '</span>' }
     if (mode === 'key') return '<b class="ar-key">' + ansH(a) + '</b>';
     if (mode === 'print') {
       if (a.t === 'cmp') return '<span class="ar-circ"></span>';
@@ -94,6 +96,19 @@
   function qH(p, mode) {
     if (p.v) return '<div class="ar-q vt">' + vertH(p, mode) + '</div>';
     var S = AR.BY[p.s], h = '', q = p.txt || p.q, slot = slotH(p.a, mode, null, !!(S && /모두/.test(S.pk || ''))), used = false;
+    if (p.txt) {   // 보기 번호(①~⑤)가 있는 글 문제는 보기를 칸으로 나누고, 그림이 맨 앞인 문제는 그림을 한 줄에 따로(2026-11-29 선생님: 가독성)
+      var mi = -1; for (var j = 0; j < q.length; j++) if (typeof q[j] === 'string' && /^\s*[①②③④⑤]\s*$/.test(q[j])) { mi = j; break }
+      if (mi >= 0) {
+        var head = '', ops = [], cu = null;
+        for (j = 0; j < mi; j++) head += tokH(q[j]);
+        for (j = mi; j < q.length; j++) { var tt = q[j]; if (typeof tt === 'string' && /^\s*[①②③④⑤]\s*$/.test(tt)) { cu = { m: tt.trim(), h: '' }; ops.push(cu) } else cu.h += tokH(tt) }
+        return '<div class="ar-q tx pkq"><div class="ar-qh">' + head + '</div><div class="ar-opts" style="--n:' + ops.length + '">' + ops.map(function (o, oi) { return '<div class="ar-opt" data-v="' + (oi + 1) + '"><span class="ar-om">' + o.m + '</span><span class="ar-ob">' + o.h + '</span></div>' }).join('') + '</div><div class="ar-qa"><span class="ar-op">→</span> ' + slot + '</div></div>';
+      }
+      if (q[0] && q[0].k === 'fig') {
+        var rest = ''; for (j = 1; j < q.length; j++) rest += tokH(typeof q[j] === 'string' && j === 1 ? q[j].replace(/^\s+/, '') : q[j]);
+        return '<div class="ar-q tx fq"><div class="ar-figrow">' + tokH(q[0]) + '</div><div class="ar-qh">' + rest + ' <span class="ar-op">→</span> ' + slot + '</div></div>';
+      }
+    }
     for (var i = 0; i < q.length; i++) {
       var t = q[i];
       if (t === '○' || (t && t.k === 'b')) { h += slot; used = true }
@@ -456,7 +471,7 @@
     $('dyNext').onclick = function () { load(shift(ymd, 1)) };
     $('dyToday').onclick = function () { load(today()) };
     $('dyDate').onchange = function () { if (parse(this.value)) load(this.value) };
-    $('dyGrade').onclick = grade; $('dyGrade2').onclick = grade;
+    $('dyGrade').onclick = grade;
     $('dyReset').onclick = function () { load(ymd) };
     $('dyKey').onclick = function () {
       var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -488,6 +503,13 @@
   kpBuild();
   document.querySelectorAll('.ar-kpt').forEach(function (b) { b.onclick = kpToggle });
   /* 일일학습(common/study/, 2026-11-29)이 수학 10문제를 그리고 채점할 때 쓰는 도구 — study.js의 window.STUDY */
+  document.addEventListener('click', function (e) {   // 보기 칸을 눌러도 그 번호가 골라짐
+    var o = e.target.closest && e.target.closest('.ar-opt'); if (!o) return; var q = o.closest('.ar-q'); var b = q && q.querySelector('.ar-pb[data-v="' + o.dataset.v + '"]'); if (b) b.click();
+  });
+  (function () {   // 일일수학·일일학습: 날짜 막대를 제목 옆으로(2026-11-29 선생님 요청)
+    var h = document.querySelector('main > h1'), b = document.querySelector('.dy-dbar'); if (!h || !b) return;
+    var r = document.createElement('div'); r.className = 'ar-hrow'; h.parentNode.insertBefore(r, h); r.appendChild(h); r.appendChild(b);
+  })();
   window.ARX = { qH: qH, hintH: hintH, ansH: ansH, readSlot: readSlot, out: out, kpApply: kpApply, esc: esc, tm: tm };
   if (PG.study) { if (window.STUDY) window.STUDY(PG.study) } else if (PG.daily) dailyPage(); else if (PG.rank) rankPage(); else areaPage();
   kpApply();

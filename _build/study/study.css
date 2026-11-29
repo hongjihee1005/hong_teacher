@@ -17,10 +17,10 @@
 .sd-tag{font-size:13px;font-weight:800;border-radius:99px;padding:1px 9px;background:var(--line);color:var(--ink)}
 .sd-korean{background:#FBE3E0;color:#9C2F26}.sd-math{background:#FBE8D3;color:#8A4A0B}.sd-social{background:#DCE9F8;color:#1F5590}.sd-science{background:#D8EFE6;color:#165E46}.sd-together{background:#EAE2F6;color:#5B3D91}
 .sd-cp{display:flex;align-items:center;gap:8px}
-.sd-cp>span{flex:none;width:4.6em;font-size:14px;font-weight:700;color:var(--soft)}
+.sd-cp>span:first-child{flex:none;width:4.6em;font-size:14px;font-weight:700;color:var(--soft)}
 .sd-cp .sd-in{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:clamp(17px,1.9vw,20px);border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--paper);color:var(--ink)}
-.sd-cp.w .sd-in{max-width:16em}
-.sd-cp.en .sd-in{max-width:12em}
+.sd-cp.w .sd-fw{max-width:16em}
+.sd-cp.en .sd-fw{max-width:12em}
 .sd-ck{flex:none;width:1.3em;font-style:normal;color:#1F8A55;font-weight:900}
 .sd-cp.ok .sd-in{border-color:#1F8A55;background:color-mix(in srgb,#1F8A55 8%,var(--paper))}
 .sd-cp.ok .sd-ck::after{content:'✔'}
@@ -30,7 +30,7 @@
 .sd-er>b{grid-area:w;font-size:clamp(20px,2.3vw,26px)}
 .sd-er .sd-mean{grid-area:m;flex-basis:auto}
 .sd-er .sd-cp{grid-area:cp}
-@media (max-width:560px){.sd-er{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"say w" "m m" "cp cp"}.sd-cp>span{width:3.6em}}
+@media (max-width:560px){.sd-er{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"say w" "m m" "cp cp"}.sd-cp>span:first-child{width:3.6em}}
 /* ── 인쇄: 1쪽 수학(기초연산 학습지 모양), 2쪽 따라 쓰기 — 한 줄 8mm, 흐린 글씨 줄 + 같은 높이 빈 줄 ── */
 .sdp-h{margin:2.6mm 0 1.2mm;font-size:12.5pt;font-weight:800;border-bottom:1.2pt solid #2A221C;padding-bottom:.6mm}
 .sdp-h b{margin-right:4px}
@@ -68,3 +68,9 @@
  .ar-sheet.sdp .sh-ft{margin-top:auto}
  .sdp-h,.sdp-lab,.sdp-row,.sdp-pair,.sdp-er,.sdp-bxs{break-inside:avoid}
 }
+
+/* 따라 적기 칸에 흐린 글씨(2026-11-29 선생님 요청) — 칸 뒤에 글을 깔고, 쓴 글자가 그 위에 겹침 */
+.sd-fw{position:relative;flex:1 1 auto;min-width:0;display:flex;border-radius:10px;background:var(--paper)}
+.sd-cp .sd-fw .sd-in{position:relative;z-index:1;background:transparent}
+.sd-gh{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;padding:0 12px;font-size:clamp(17px,1.9vw,20px);color:var(--ink);opacity:.28;white-space:nowrap;overflow:hidden;pointer-events:none;letter-spacing:normal}
+.sd-cp.ok .sd-gh{opacity:0}

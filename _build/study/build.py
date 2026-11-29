@@ -42,7 +42,8 @@ ITEMS = {1: '① 수학 10문제 ② 교과 낱말과 뜻 따라 적기 ③ 속�
 KW = {1: '세', 3: '네', 5: '다섯'}
 def intro(g):
     b = 1 if g <= 2 else 3 if g <= 4 else 5
-    return f'날마다 {KW[b]} 가지를 해요: {ITEMS[b]}. 같은 날이면 우리 반 모두 같은 내용이고, 2쪽 학습지{"(따라 쓰기는 칸 공책)" if g <= 2 else ""}로 인쇄할 수 있어요.'
+    it = ' '.join('<span class="sd-nw">' + x.strip() + '</span>' for x in re.findall(r'[①-⑤][^①-⑤]+', ITEMS[b]))   # 항목이 줄 끝에서 갈라지지 않게, 문장마다 줄을 나눔(2026-11-29 선생님)
+    return f'날마다 {KW[b]} 가지를 해요: {it}.<br>같은 날이면 우리 반 모두 같은 내용이고, 2쪽 학습지{"(따라 쓰기는 칸 공책)" if g <= 2 else ""}로 인쇄할 수 있어요.'
 
 
 def sections(path, pat):
