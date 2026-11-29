@@ -1,6 +1,7 @@
 /* 기초 학습 › 일일학습 (2026-11-29)
    학년마다 날짜별로: ① 수학 10문제(일일수학과 같은 문제 — skills.js의 daily) ② 교과 낱말과 뜻(국어·수학·사회·과학, 1·2학년은 국어·수학·통합)
-   ③ 속담 하나 ④ 사자성어 하나 ⑤ 영어 낱말 다섯 — 같은 학년·같은 날이면 누구나 같은 내용.
+   ③ 속담 하나 ④ 사자성어 하나(5·6학년) ⑤ 영어 낱말 다섯(3~6학년) — 같은 학년·같은 날이면 누구나 같은 내용.
+   1·2학년은 ①②③, 3·4학년은 ①②③⑤, 5·6학년은 다섯 가지 모두(SD.saja·SD.en이 비면 그 가지를 뺌).
    ②~⑤는 정해진 차례(학년·묶음마다 씨앗으로 섞은 차례)를 날짜 순서로 돌아가며 씀.
    화면: 따라 적으면 ✔, 다섯 가지를 다 하면 도장. 인쇄: 하루 2쪽(앞 수학, 뒤 따라 쓰기), 수학 정답, 이번 주(월~금).
    기록은 그 기기 localStorage('hj-study-v1')에만. 수학 그리기·채점은 기초연산 app.js의 window.ARX를 씀. */
@@ -27,21 +28,31 @@ window.STUDY = function (G) {
   function perm(name, n) { if (PERM[name]) return PERM[name]; var a = [], r = rng('study:' + G + ':' + name), i; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return (PERM[name] = a) }
   function pick(name, L, s, k) { var n = L.length, P = perm(name, n), d = ((dayNo(s) * (k || 1)) % n + n) % n; return L[P[d]] }
   function day(s) {
-    var o = { m: AR.daily(G, s), w: [], p: pick('p', D0.prov, s), s: pick('s', D0.saja, s), e: [] };
+    var o = { m: AR.daily(G, s), w: [], p: pick('p', D0.prov, s), s: D0.saja.length ? pick('s', D0.saja, s) : null, e: [] };
     D0.subj.forEach(function (sb) { var w = pick('w' + sb[0], sb[1], s); o.w.push({ sb: sb[0], w: w[0], m: w[1] }) });
-    var P = perm('e', D0.en.length), d0 = dayNo(s) * 5; for (var i = 0; i < 5; i++) o.e.push(D0.en[P[((d0 + i) % D0.en.length + D0.en.length) % D0.en.length]]);
+    var P = perm('e', D0.en.length), d0 = dayNo(s) * 5; for (var i = 0; i < 5 && D0.en.length; i++) o.e.push(D0.en[P[((d0 + i) % D0.en.length + D0.en.length) % D0.en.length]]);
     return o;
   }
+
+  /* ── 학년마다 하는 가지 ── */
+  var K = ['m', 'w', 'p'].concat(D0.saja.length ? ['s'] : [], D0.en.length ? ['e'] : []), NK = K.length;
+  var LBL = { m: '수학 ', w: '교과 낱말', p: '속담', s: '사자성어', e: '영어 낱말' }, CIR = '①②③④⑤';
+  var KW = ['', '', '두', '세', '네', '다섯'][NK];
+  (function () {   // 하지 않는 가지는 숨기고 번호를 다시 붙임
+    var sec = { m: 'sdS1', w: 'sdS2', p: 'sdS3', s: 'sdS4', e: 'sdS5' };
+    Object.keys(sec).forEach(function (k) { var el = $(sec[k]), i = K.indexOf(k); if (i < 0) { el.hidden = true; el.innerHTML = '' } else el.querySelector('.sd-no').textContent = i + 1 });
+    var n = document.querySelector('.sd-calnote'); if (n) n.textContent = '⭐ ' + KW + ' 가지를 모두 마친 날 · ✔ 마친 가지 수 — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 학습으로 가요.';
+  })();
 
   /* ── 화면 ── */
   function norm(t) { return String(t).toLowerCase().replace(/[\s.,!?·'"“”‘’()~\-]/g, '') }
   function rec() { return R[ymd] = R[ymd] || {} }
   function mark() {
-    var r = R[ymd] || {}, K = ['m', 'w', 'p', 's', 'e'], n = 0;
+    var r = R[ymd] || {}, n = 0;
     K.forEach(function (k) { var ok = k === 'm' ? r.m != null : !!r[k]; if (ok) n++; var el = document.querySelector('.sd-ok[data-k="' + k + '"]'); if (el) el.textContent = ok ? (k === 'm' ? '✔ ' + r.m + '/10' : '✔ 했어요') : '' });
-    $('sdProg').innerHTML = '<b>' + n + '</b> / 5 가지 마쳤어요' + '<span class="sd-bar"><i style="width:' + (n * 20) + '%"></i></span>';
-    $('sdDone').hidden = n < 5;
-    if (n === 5) $('sdDone').innerHTML = '<p class="big">⭐ 오늘 학습을 모두 마쳤어요!</p><p>수학 ' + r.m + '/10 · 교과 낱말 · 속담 · 사자성어 · 영어 낱말</p>';
+    $('sdProg').innerHTML = '<b>' + n + '</b> / ' + NK + ' 가지 마쳤어요' + '<span class="sd-bar"><i style="width:' + Math.round(n * 100 / NK) + '%"></i></span>';
+    $('sdDone').hidden = n < NK;
+    if (n === NK) $('sdDone').innerHTML = '<p class="big">⭐ 오늘 학습을 모두 마쳤어요!</p><p>' + K.map(function (k) { return k === 'm' ? '수학 ' + r.m + '/10' : LBL[k] }).join(' · ') + '</p>';
     cal();
   }
   function copyBox(label, target, cls) {
@@ -79,14 +90,14 @@ window.STUDY = function (G) {
     // ③ 속담
     $('sdProv').innerHTML = '<div class="sd-item"><p class="sd-show"><b>' + esc(cur.p[0]) + '</b><span class="sd-mean">' + esc(cur.p[1]) + '</span></p>' + copyBox('속담', cur.p[0]) + copyBox('뜻', cur.p[1]) + '</div>';
     bind($('sdProv'), 'p');
-    // ④ 사자성어
-    $('sdSaja').innerHTML = '<div class="sd-item"><p class="sd-show"><b>' + esc(cur.s[0]) + '</b><span class="sd-hz">' + esc(cur.s[1]) + '</span><span class="sd-hun">' + esc(cur.s[3]) + '</span><span class="sd-mean">' + esc(cur.s[2]) + '</span></p>' + copyBox('사자성어', cur.s[0], 'w') + copyBox('뜻', cur.s[2]) + '</div>';
-    bind($('sdSaja'), 's');
-    // ⑤ 영어
-    h = '';
+    // ④ 사자성어(5·6학년)
+    if (cur.s) $('sdSaja').innerHTML = '<div class="sd-item"><p class="sd-show"><b>' + esc(cur.s[0]) + '</b><span class="sd-hz">' + esc(cur.s[1]) + '</span><span class="sd-hun">' + esc(cur.s[3]) + '</span><span class="sd-mean">' + esc(cur.s[2]) + '</span></p>' + copyBox('사자성어', cur.s[0], 'w') + copyBox('뜻', cur.s[2]) + '</div>';
+    if (cur.s) bind($('sdSaja'), 's');
+    // ⑤ 영어(3~6학년)
+    h = ''; if (cur.e.length) {
     cur.e.forEach(function (o, i) { h += '<div class="sd-er"><button type="button" class="ar-b sd-say" data-w="' + esc(o[0]) + '" aria-label="' + esc(o[0]) + ' 듣기">🔊</button><b lang="en">' + esc(o[0]) + '</b><span class="sd-mean">' + esc(o[1]) + '</span>' + copyBox('따라 적기', o[0], 'en') + '</div>' });
     $('sdEn').innerHTML = h; bind($('sdEn'), 'e');
-    $('sdEn').querySelectorAll('.sd-say').forEach(function (b) { b.onclick = function () { say(b.dataset.w) } });
+    $('sdEn').querySelectorAll('.sd-say').forEach(function (b) { b.onclick = function () { say(b.dataset.w) } }); }
     var r = R[ymd] || {};
     if (r.m != null) { $('sdRes').hidden = false; $('sdRes').className = 'ar-res pass'; $('sdRes').innerHTML = '<p>이 날 수학은 <b>' + r.m + '/10</b> 맞혔어요. 다시 풀어도 돼요.</p>' }
     X.kpApply(); mark();
@@ -115,8 +126,8 @@ window.STUDY = function (G) {
     for (var i = 0; i < 7; i++) h += '<span class="dy-wd">' + WD[i] + '</span>';
     for (i = 0; i < first.getDay(); i++) h += '<span></span>';
     for (var dd = 1; dd <= days; dd++) {
-      var s = y + '-' + p2(m + 1) + '-' + p2(dd), r = R[s], n = r ? ['w', 'p', 's', 'e'].filter(function (k) { return r[k] }).length + (r.m != null ? 1 : 0) : 0;
-      h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (n === 5 ? ' dy-star' : n ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (n === 5 ? '⭐' : n ? '✔ ' + n : '') + '</small></button>';
+      var s = y + '-' + p2(m + 1) + '-' + p2(dd), r = R[s], n = r ? K.filter(function (k) { return k === 'm' ? r.m != null : r[k] }).length : 0;
+      h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (n >= NK ? ' dy-star' : n ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (n >= NK ? '⭐' : n ? '✔ ' + n : '') + '</small></button>';
     }
     $('sdCal').innerHTML = h;
   }
@@ -141,15 +152,35 @@ window.STUDY = function (G) {
     return h + '</ol><p class="sh-ft">일일학습 · 초등교사 홍지희</p></div>';
   }
   function tr(t, cls) { return '<div class="sdp-pair' + (cls ? ' ' + cls : '') + '"><p class="sdp-tr">' + esc(t) + '</p><p class="sdp-bl" aria-hidden="true">' + esc(t) + '</p></div>' }
-  function copyPage(s) {
-    var o = day(s), h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + '">' + head(s, '② ~ ⑤ 흐린 글씨를 따라 쓰고, 아래 빈 줄에 한 번 더 써요', '');
-    h += '<p class="sdp-h"><b>②</b> 교과 낱말과 뜻</p>';
-    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + tr(w.w + ' : ' + w.m) + '</div>' });
-    h += '<p class="sdp-h"><b>③</b> 속담</p>' + tr(o.p[0] + ' : ' + o.p[1]);
-    h += '<p class="sdp-h"><b>④</b> 사자성어 <small><span class="sdp-hz">' + esc(o.s[1]) + '</span> · ' + esc(o.s[3]) + '</small></p>' + tr(o.s[0] + ' : ' + o.s[2]);
-    h += '<p class="sdp-h"><b>⑤</b> 영어 낱말 <small>흐린 글씨를 따라 쓰고 빈칸에 한 번 더</small></p><div class="sdp-en">';
-    o.e.forEach(function (e) { h += '<div class="sdp-er"><span class="sdp-ew"><b lang="en">' + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"></span></div>' });
-    return h + '</div><p class="sh-ft">일일학습 · 초등교사 홍지희</p></div>';
+  /* 1·2학년: 줄 대신 칸(한 글자에 한 칸) — 흐린 글씨 칸 줄 + 같은 칸 수의 빈 칸 줄. 낱말이 칸 줄 끝에서 잘리지 않게 나눔 */
+  function rows(t, n) {
+    var out = [], cur = '';
+    t.split(' ').forEach(function (w) {
+      while (w.length > n) { if (cur) { out.push(cur); cur = '' } out.push(w.slice(0, n)); w = w.slice(n) }
+      if (!w) return;
+      var add = cur ? cur + ' ' + w : w;
+      if (add.length <= n) cur = add; else { out.push(cur); cur = w }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function boxRow(t, n, fill) { var h = '<div class="sdp-bx' + (fill ? ' tr' : '') + '">'; for (var i = 0; i < n; i++) h += '<i>' + (fill && t[i] && t[i] !== ' ' ? esc(t[i]) : '') + '</i>'; return h + '</div>' }
+  function bx(t, n) { return '<div class="sdp-bxs">' + rows(t, n).map(function (r) { return boxRow(r, n, 1) + boxRow('', n) }).join('') + '</div>' }
+  function copyPage(s, cell) {
+    var o = day(s), box = G <= 2, c = cell || 10, nTag = Math.floor((182 - 15) / c), nFull = Math.floor(182 / c), no = 1;
+    var tw = function (t, tag) { return box ? bx(t, tag ? nTag : nFull) : tr(t) };
+    var last = CIR[K.length - 1];
+    var h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + (box ? ' box' : '') + '" data-s="' + s + '" style="--bx:' + c + 'mm">' + head(s, '② ~ ' + last + ' 흐린 글씨를 따라 쓰고, 아래 빈 ' + (box ? '칸' : '줄') + '에 한 번 더 써요', '');
+    h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 교과 낱말과 뜻</p>';
+    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + tw(w.w + ' : ' + w.m, 1) + '</div>' });
+    h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 속담</p>' + tw(o.p[0] + ' : ' + o.p[1]);
+    if (o.s) h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 사자성어 <small><span class="sdp-hz">' + esc(o.s[1]) + '</span> · ' + esc(o.s[3]) + '</small></p>' + tw(o.s[0] + ' : ' + o.s[2]);
+    if (o.e.length) {
+      h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 영어 낱말 <small>흐린 글씨를 따라 쓰고 빈칸에 한 번 더</small></p><div class="sdp-en">';
+      o.e.forEach(function (e) { h += '<div class="sdp-er"><span class="sdp-ew"><b lang="en">' + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"></span></div>' });
+      h += '</div>';
+    }
+    return h + '<p class="sh-ft">일일학습 · 초등교사 홍지희</p></div>';
   }
   /* 인쇄 전에 따라 쓰기 쪽이 A4 한 장(글 넓이 182mm, 높이 262mm)에 들어가는지 재고, 넘치는 날만 줄 높이·글자를 조금씩 줄임 */
   var BAND = { 1: [11, 14.5, 13, 24], 2: [9.5, 13, 11.5, 21], 3: [8.5, 12, 10.5, 19] };
@@ -157,6 +188,10 @@ window.STUDY = function (G) {
     var o = $('arOut'), keep = o.getAttribute('style') || '', mm = 96 / 25.4;
     o.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;width:182mm';
     o.querySelectorAll('.sdp').forEach(function (sh) {
+      if (sh.classList.contains('box')) {   // 칸 공책: 칸 크기를 10mm에서 8mm까지 줄이며 다시 그림
+        for (var c = 10; c >= 8 && sh.scrollHeight > 250 * mm; c -= .5) { var t = document.createElement('div'); t.innerHTML = copyPage(sh.dataset.s, c - .5); var nw = t.firstChild; sh.replaceWith(nw); sh = nw }
+        return;
+      }
       var b = BAND[Math.ceil(G / 2)].slice();
       function set() { sh.style.setProperty('--lh', b[0] + 'mm'); sh.style.setProperty('--fs', b[1] + 'pt'); sh.style.setProperty('--el', b[2] + 'mm'); sh.style.setProperty('--ef', b[3] + 'pt') }
       set();

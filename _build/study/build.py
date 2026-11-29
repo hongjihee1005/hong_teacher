@@ -24,8 +24,14 @@ OUT = ROOT / 'common' / 'study'
 NAME = {'korean': '국어', 'math': '수학', 'together': '통합', 'social': '사회', 'science': '과학'}
 SUBJ = {g: (['korean', 'math', 'together'] if g <= 2 else ['korean', 'math', 'social', 'science']) for g in range(1, 7)}
 RANGE = {1: (0, 50), 2: (0, 75), 3: (25, 100), 4: (50, 125), 5: (75, 150), 6: (75, 150)}   # 속담·사자성어 150개 중
-EN = {1: [1], 2: [1, 2], 3: [2, 3], 4: [3, 4], 5: [4, 5], 6: [5, 6]}                      # 영어 낱말 단계
-INTRO = '날마다 다섯 가지를 해요: ① 수학 10문제 ② 교과 낱말과 뜻 따라 적기 ③ 속담 ④ 사자성어 ⑤ 영어 낱말 다섯. 같은 날이면 우리 반 모두 같은 내용이고, 2쪽 학습지로 인쇄할 수 있어요.'
+EN = {1: [], 2: [], 3: [2, 3], 4: [3, 4], 5: [4, 5], 6: [5, 6]}                           # 영어 낱말 단계(1·2학년은 영어 없음 — 2026-11-29 선생님)
+SAJA = {g: g >= 5 for g in range(1, 7)}                                                     # 사자성어는 5·6학년만(1~4학년은 속담만)
+ITEMS = {1: '① 수학 10문제 ② 교과 낱말과 뜻 따라 적기 ③ 속담', 3: '① 수학 10문제 ② 교과 낱말과 뜻 따라 적기 ③ 속담 ④ 영어 낱말 다섯',
+         5: '① 수학 10문제 ② 교과 낱말과 뜻 따라 적기 ③ 속담 ④ 사자성어 ⑤ 영어 낱말 다섯'}
+KW = {1: '세', 3: '네', 5: '다섯'}
+def intro(g):
+    b = 1 if g <= 2 else 3 if g <= 4 else 5
+    return f'날마다 {KW[b]} 가지를 해요: {ITEMS[b]}. 같은 날이면 우리 반 모두 같은 내용이고, 2쪽 학습지{"(따라 쓰기는 칸 공책)" if g <= 2 else ""}로 인쇄할 수 있어요.'
 
 
 def sections(path, pat):
@@ -79,11 +85,11 @@ def load():
 def page(g, W, prov, saja, EW):
     rd = lambda p: p.read_text(encoding='utf-8')
     a, b = RANGE[g]
-    sd = {'subj': [[k, W[(k, g)]] for k in SUBJ[g]], 'name': NAME, 'prov': prov[a:b], 'saja': saja[a:b], 'en': [x for n in EN[g] for x in EW[n]]}
+    sd = {'subj': [[k, W[(k, g)]] for k in SUBJ[g]], 'name': NAME, 'prov': prov[a:b], 'saja': saja[a:b] if SAJA[g] else [], 'en': [x for n in EN[g] for x in EW[n]]}
     data = json.dumps(sd, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': INTRO, 'DESC': f'초등 {g}학년 일일학습: 날마다 수학 10문제·교과 낱말과 뜻·속담·사자성어·영어 낱말, 학습지 인쇄', 'MAIN': rd(HERE / 'study.html'),
+    rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': intro(g), 'DESC': f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', 'MAIN': rd(HERE / 'study.html'),
            'CSS': rd(AR / 'page.css').replace('{ACC}', '#2B6FB8') + '\n' + rd(HERE / 'study.css'), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '날마다 다섯 가지를 익히는 일일학습 자료입니다.'),
+           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '날마다 조금씩 익히는 일일학습 자료입니다.'),
            'SKILLS': rd(AR / 'skills.js') + '\nwindow.SD=' + data + ';\n' + rd(HERE / 'study.js'), 'PAGE': json.dumps({'study': g}), 'APP': rd(AR / 'app.js'),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
     s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(AR / 'page.html'))
