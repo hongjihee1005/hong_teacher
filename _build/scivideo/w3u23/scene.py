@@ -32,10 +32,10 @@ from kit_w3u2 import WordScene, text_card
 
 # 그림 위 자리(원본 1920×1080 픽셀) — 그림이 들어오면 열어 보고 맞춤
 P = {
-    "drum_skin": (960, 420), "drum_grain": (900, 380),
-    "glock_short": (1500, 520), "glock_long": (420, 520),
-    "phone_cup_l": (330, 560), "phone_string": (960, 470), "phone_cup_r": (1590, 560),
-    "foam": (960, 480),
+    "drum_skin": (700, 330), "drum_grain": (900, 380),
+    "glock_short": (1380, 430), "glock_long": (575, 430),
+    "phone_cup_l": (330, 560), "phone_string": (960, 493), "phone_cup_r": (1590, 560),
+    "foam": (1150, 300),
     "rice_box": (960, 560),
 }
 
@@ -156,8 +156,8 @@ class W3U23(WordScene):
         ph = F.photo("w3u23/glockenspiel", height=4.5).move_to([0, 0.05, 0])
         self.say("글로켄슈필의 음판은 길이가 달라요", "글로켄슈필의 음판은 길이가 서로 달라요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a1, t1 = F.callout(ph, P["glock_long"], "긴 음판 · 낮은 소리", to=(0.2, -1.6), size=34, color=BLUE)
-        a2, t2 = F.callout(ph, P["glock_short"], "짧은 음판 · 높은 소리", to=(0.0, -1.6), size=34)
+        a1, t1 = F.callout(ph, P["glock_long"], "긴 음판 · 낮은 소리", to=(-0.6, -1.6), size=34, color=BLUE)
+        a2, t2 = F.callout(ph, P["glock_short"], "짧은 음판 · 높은 소리", to=(0.6, -1.6), size=34)
         self.say(f"{o('짧은 음판')}을 치면 {o('높은 소리')}가 나요", "짧은 음판을 치면 높은 소리가 나요.")
         self.play(GrowArrow(a2), FadeIn(t2), run_time=0.6)
         self.say(f"{b_('긴 음판')}을 치면 {b_('낮은 소리')}가 나요", "긴 음판을 치면 낮은 소리가 나요.")
