@@ -235,6 +235,13 @@ grade1/ … grade6/
 - **4~6학년도 같은 모양(2026-10-29 선생님 요청):** `grade4|5|6/math/videos/index.html` — 4학년 56편 · 5학년 62편 · 6학년 66편(편마다 1~2분), 목록은 노션 '수학 원리 돋보기 (N학년 개념 설명 영상) > 영상 목록'에서 옮긴 `_build/video3/videos4.py`·`videos5.py`·`videos6.py`(3학년은 `videos.py`, `MINUTES`가 없으면 2~3분). 같은 `build.py`가 네 학년을 모두 만들고(기록 키 `hj-video<학년>`), 학년 수학방 `grade4~6/math/index.html` 맨 뒤에 '🎬 수학 원리 돋보기 · 영상' 카드.
 - 수학방 카드 차례(2026-10-24 선생님 요청, 1~6학년): 두 칸 `grid two mroom`에 기초연산·교과수학게임 → 1·2학기 → 홍지희 버전 1·2학기, 그 밖의 카드(6학년 쌓기나무, 3학년 영상)는 그 뒤.
 
+### 3학년 과학 영상 (`grade3/science/videos/index.html`, 2026-11-29)
+
+- 3학년 과학방 '🎬 과학 영상' 카드 → 「과학 원리 돋보기」 38편·「과학 마인드맵」 8편을 학기·단원별로(수학 영상 메뉴와 같은 모양: 학기·단원 고르기, 이어서 보기, 본 영상 표시 localStorage `hj-scivideo3`).
+- 영상 주소는 `_build/youtube/channel.json`의 '… 3학년 과학' 재생목록에서 저절로 넣음: 제목 '3학년 N화 · …' → N화, '3학년 마인드맵 N · …' → 마인드맵 N. 아직 안 올린 편은 '곧 올라와요'(누를 수 없음). 과학방 카드의 편 수(볼 수 있는 편)도 빌드가 맞춤.
+- **메뉴 HTML을 직접 고치지 마세요.** 원본 `_build/video3/build_sci.py`(영상 목록 `EPISODES`, 손 주소 `LINKS`, CSS·JS는 수학 `build.py`에서 가져옴). `python3 _build/video3/build_sci.py`(`check`는 점검만). 유튜브 가져오기 Actions(`youtube.yml`)와 자동 보완 `run_all.py`에도 들어 있음.
+- 「처음 배우는 과학」·「과학 낱말 사전」은 아직 유튜브에 없어 넣지 않음 — 올리면 재생목록 제목 꼴을 정하고 `auto_links`·`EPISODES`에 더하기.
+
 ### 4학년 수학 (`grade4/math/`, 2026-10-10)
 
 - 3학년과 같은 두 버전: `sem1/`(교과서 차시 버전) · `sem1-soop/`(이야기 버전, 홍지희 선생님 버전), 단원 앱 `u단원-주제.html` 6개씩, 활동지 `sheets/*_활동지_기본형·도전형.hwpx`. 2학기(`sem2/`, `sem2-soop/`)도 같은 짜임(2026-10-11).
