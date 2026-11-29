@@ -119,6 +119,11 @@ body.sk-open .ar-nav{margin-bottom:6px}
 .ar-cb{font-size:.5em;font-weight:800;min-width:2.1em;min-height:1.6em;border:3px solid var(--line);background:var(--paper);border-radius:.35em}
 .ar-cb:hover,.ar-cb:focus-visible{border-color:var(--acc);outline:0}
 .ar-cb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ar-pk{display:inline-flex;flex-wrap:wrap;gap:.3em;vertical-align:middle}
+.ar-pb{font:inherit;font-size:.9em;font-weight:800;min-width:2.2em;min-height:2em;border:3px solid var(--line);background:var(--paper);color:var(--ink);border-radius:.45em;cursor:pointer}
+.ar-pb:hover,.ar-pb:focus-visible{border-color:var(--acc);outline:0}
+.ar-pb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ar-pk:has(.pkv:disabled) .ar-pb{cursor:default;opacity:.85}
 /* 세로셈 */
 .ar-q.vt{display:inline-block}
 .ar-vt{border-collapse:collapse;font-weight:700;font-variant-numeric:tabular-nums;margin:0 auto}
@@ -2816,7 +2821,7 @@ window.ARP={"grade": 1};
   }
   function inp(cls, im, lab, w) { return '<input class="ar-in ' + cls + '" inputmode="' + im + '" autocomplete="off" spellcheck="false" aria-label="' + lab + '"' + (w ? ' style="width:' + w + 'ch"' : '') + '>' }
   /* 답 칸: live(입력) print(빈칸) key(정답) */
-  function slotH(a, mode, vw) {
+  function slotH(a, mode, vw, multi) {
     if (mode === 'key') return '<b class="ar-key">' + ansH(a) + '</b>';
     if (mode === 'print') {
       if (a.t === 'cmp') return '<span class="ar-circ"></span>';
@@ -2831,6 +2836,11 @@ window.ARP={"grade": 1};
     if (a.t === 'qr') return '<span class="ar-qr">' + inp('q', 'numeric', '몫', 4) + ' <span class="ar-dots">…</span> ' + inp('r', 'numeric', '나머지', 3.5) + '</span>';
     if (a.t === 'cmp') return '<span class="ar-cmp"><span class="ar-circ" aria-live="polite"></span><span class="ar-cmpb">' +
       ['<', '=', '>'].map(function (x) { return '<button type="button" class="ar-cb" data-v="' + x + '" aria-label="' + { '<': '작다', '=': '같다', '>': '크다' }[x] + '">' + esc(x) + '</button>' }).join('') + '</span></span>';
+    if (a.t === 'list' && a.mx) {   // 번호 고르기(객관식): 번호 단추를 눌러 고름(2026-11-29 선생님 요청), '모두' 문제는 여러 개
+      var MK = ['①', '②', '③', '④', '⑤', '⑥'], h = '<span class="ar-pk" data-multi="' + (multi ? 1 : 0) + '" role="group" aria-label="번호 고르기"><input type="hidden" class="ar-in pkv" value="">';
+      for (var i = 1; i <= a.mx; i++) h += '<button type="button" class="ar-pb" data-v="' + i + '" aria-pressed="false" aria-label="' + i + '번">' + MK[i - 1] + '</button>';
+      return h + '</span>';
+    }
     if (a.t === 'list') return inp('wide', 'decimal', '답(쉼표로 나누어 쓰기)', 16);
     if (a.t === 'f') return '<span class="ar-fin' + (a.form === 'improper' ? ' imp' : '') + '">' + inp('fw', 'numeric', '자연수 부분', 2.6) +
       '<span class="ar-fdi">' + inp('fn', 'numeric', '분자', 3) + '<i></i>' + inp('fdn', 'numeric', '분모', 3) + '</span></span>';
@@ -2866,7 +2876,7 @@ window.ARP={"grade": 1};
   /* 문제 한 개 */
   function qH(p, mode) {
     if (p.v) return '<div class="ar-q vt">' + vertH(p, mode) + '</div>';
-    var h = '', q = p.txt || p.q, slot = slotH(p.a, mode), used = false;
+    var S = AR.BY[p.s], h = '', q = p.txt || p.q, slot = slotH(p.a, mode, null, !!(S && /모두/.test(S.pk || ''))), used = false;
     for (var i = 0; i < q.length; i++) {
       var t = q[i];
       if (t === '○' || (t && t.k === 'b')) { h += slot; used = true }
@@ -2882,7 +2892,7 @@ window.ARP={"grade": 1};
   function askOf(s) {
     var a = s.ask; if (a === 'mixed') return '대분수로 나타내세요.'; if (a === 'improper') return '가분수로 나타내세요.';
     if (a === 'list') return '알맞은 수를 모두 쓰세요. (쉼표로 나누어 써요)';
-    if (a === 'pick') return s.pk + (/모두/.test(s.pk) ? ' (쉼표로 나누어 써요)' : '');
+    if (a === 'pick') return s.pk + (/모두/.test(s.pk) ? ' (맞는 번호를 모두 눌러요)' : '');
     if (s.ar === 'dec' && /de03|de16/.test(s.id)) return '소수로 나타내세요.';
     return AR.ASK[a] || AR.ASK.calc;
   }
@@ -2892,6 +2902,14 @@ window.ARP={"grade": 1};
   }
   function hintH(p) { var h = hintOf(AR.BY[p.s]); return h ? '<span class="ar-hint">' + esc(h) + '</span>' : '' }
   function gtag(s) { return (s.ch ? '도전 · ' : '') + s.g + '학년' }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ar-pb'); if (!b) return;
+    var g = b.closest('.ar-pk'), v = g.querySelector('.pkv'); if (!v || v.disabled) return;
+    var multi = g.dataset.multi === '1', on = b.getAttribute('aria-pressed') !== 'true';
+    g.querySelectorAll('.ar-pb').forEach(function (x) { if (x === b) x.setAttribute('aria-pressed', on ? 'true' : 'false'); else if (!multi) x.setAttribute('aria-pressed', 'false') });
+    v.value = [].filter.call(g.querySelectorAll('.ar-pb'), function (x) { return x.getAttribute('aria-pressed') === 'true' }).map(function (x) { return x.dataset.v }).join(', ');
+  });
 
   /* ── 숫자판(전자칠판·태블릿용) ── */
   var kpOn = false; try { kpOn = localStorage.getItem(KEY + '-kp') === '1' } catch (e) {}
