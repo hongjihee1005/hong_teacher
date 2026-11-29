@@ -40,9 +40,9 @@ section{margin:14px 0}
 .ar-seg>.ar-b:first-child{border-right:2px solid var(--line)}.ar-seg>.ar-b:last-child{border-left:2px solid var(--line)}
 .ar-seg>.ar-b:hover,.ar-seg>.ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .ar-seg .dy-date{display:flex;align-items:center;padding:0 6px}.ar-seg .dy-date input{border:0;background:transparent}
-.ar-b.ar-q{background:transparent;border-color:transparent;color:var(--soft,#4B5465);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-left:10px;padding-right:10px}
-.ar-b.ar-q:hover,.ar-b.ar-q:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-color:transparent}
-.ar-b.ar-q[aria-pressed="true"]{color:var(--acc);text-decoration:none;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.ar-b.ar-lt{background:transparent;border-color:transparent;color:var(--soft,#4B5465);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-left:10px;padding-right:10px}
+.ar-b.ar-lt:hover,.ar-b.ar-lt:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-color:transparent}
+.ar-b.ar-lt[aria-pressed="true"]{color:var(--acc);text-decoration:none;background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .ar-b.go{min-height:50px;padding:8px 24px;font-size:clamp(16px,1.6vw,19px);box-shadow:0 6px 16px -8px var(--acc)}
 .ar-bar>.ar-kpt{border-style:dashed}
 .ar-bar.ar-pr{gap:8px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:16px;background:color-mix(in srgb,var(--ink) 2.5%,transparent);margin:14px 0}
@@ -277,6 +277,35 @@ body.kp-on main{padding-bottom:440px}
 @media print{.ar-fig svg{height:12mm}}
 .ar-fig svg.fg-pie{height:2.6em}.ar-stage .ar-fig svg.fg-pie{height:3.2em}.ar-sk .eg .ar-fig svg.fg-pie{height:40px}.ar-fig svg.fg-dots{height:2em}
 @media print{.ar-fig svg.fg-pie{height:14mm}}
+
+/* 보기 칸·그림 줄·단위(2026-11-29 선생님: 그림과 번호가 엉켜 읽기 어려움, 단위 명료하게) */
+.ar-q.pkq,.ar-q.fq{display:block;text-align:left;width:100%}
+.ar-q.pkq .ar-qh,.ar-q.fq .ar-qh{line-height:1.65}
+.ar-opts{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:.45em;margin:.55em 0 .5em}
+@media (max-width:560px){.ar-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ar-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;padding:.4em .2em .45em;cursor:pointer;border:1.5px solid var(--line);border-radius:.7em;background:var(--paper);min-width:0}
+.ar-om{font-weight:900;font-size:1.05em;color:var(--acc)}
+.ar-ob{display:flex;align-items:center;justify-content:center;min-height:2.2em;font-size:1.2em}
+.ar-opt .ar-fig svg{max-width:100%}
+.ar-opt .ar-fig svg,.ar-figrow .ar-fig svg{height:2.7em}
+.ar-figrow{margin:.1em 0 .45em}
+.ar-qa{display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
+.ar-wu{display:inline-flex;align-items:center;gap:.25em;white-space:nowrap}
+.ar-unit{font-weight:800;font-size:.95em;color:var(--ink)}
+.sh-ps .ar-opts{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:2mm;margin:1.5mm 0}
+.sh-ps .ar-opt{padding:1mm;border-width:1px}
+@media print{.ar-opt .ar-fig svg,.ar-figrow .ar-fig svg{height:11mm}}
+.ar-hrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:10px}
+.ar-hrow>h1{margin:0}.ar-hrow>.ar-bar{margin:0}
+.sd-nw{white-space:nowrap}
+.sub{text-wrap:pretty}
+.ar-q.pkq:has(.ar-pb[data-v="1"][aria-pressed="true"]) .ar-opt[data-v="1"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="2"][aria-pressed="true"]) .ar-opt[data-v="2"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="3"][aria-pressed="true"]) .ar-opt[data-v="3"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="4"][aria-pressed="true"]) .ar-opt[data-v="4"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-q.pkq:has(.ar-pb[data-v="5"][aria-pressed="true"]) .ar-opt[data-v="5"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
+.ar-opt:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+@media print{.ar-opt{cursor:default}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2285,14 +2314,14 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 <h1>📅 5학년 일일수학</h1>
 <p class="sub">5학년 계산 10문제가 날마다 새로 나와요. 같은 날이면 우리 반 모두 같은 문제예요. 화면에서 풀고 채점하거나, 오늘·이번 주 학습지를 인쇄해요.</p>
 <section id="dyMain">
-<div class="ar-bar dy-dbar"><span class="ar-seg"><button type="button" class="ar-b" id="dyPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="dyDate"></label><button type="button" class="ar-b" id="dyNext">다음날 ▶</button></span><button type="button" class="ar-b ar-q" id="dyToday">📅 오늘로</button><span class="ar-sp"></span><span class="ar-time" id="dyTime"></span></div>
+<div class="ar-bar dy-dbar"><span class="ar-seg"><button type="button" class="ar-b" id="dyPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="dyDate"></label><button type="button" class="ar-b" id="dyNext">다음날 ▶</button></span><button type="button" class="ar-b ar-lt" id="dyToday">📅 오늘로</button><span class="ar-sp"></span><span class="ar-time" id="dyTime"></span></div>
 <h2 class="ar-skt" id="dyTitle"></h2>
 <p class="ar-note" id="dyInfo"></p>
-<div class="ar-bar"><button type="button" class="ar-b go" id="dyGrade">✅ 채점하기</button><button type="button" class="ar-b ar-q" id="dyKey" aria-pressed="false">🔑 정답 보기</button><button type="button" class="ar-b ar-q" id="dyReset">🔄 처음부터</button><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
+<div class="ar-bar"><button type="button" class="ar-b ar-lt" id="dyKey" aria-pressed="false">🔑 정답 보기</button><button type="button" class="ar-b ar-lt" id="dyReset">🔄 처음부터</button><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
 <div class="ar-bar ar-pr"><span class="ar-prl">🖨️ 인쇄</span><button type="button" class="ar-b" id="dyPrint">🖨️ 오늘 학습지</button><button type="button" class="ar-b" id="dyPrintKey">🖨️ 오늘 정답</button><button type="button" class="ar-b" id="dyWeek">🖨️ 이번 주 학습지(월~금)</button><button type="button" class="ar-b" id="dyWeekKey">🖨️ 이번 주 정답</button></div>
 <div class="ar-res" id="dyRes" hidden></div>
 <div class="ar-paper" id="dyPaper"></div>
-<div class="ar-bar ctr"><button type="button" class="ar-b go" id="dyGrade2">✅ 채점하기</button></div>
+<div class="ar-bar ctr"><button type="button" class="ar-b go" id="dyGrade">✅ 채점하기</button></div>
 <h3 class="ar-h3" id="dyCalT">📅 이번 달 도장</h3>
 <div class="dy-cal" id="dyCal"></div>
 <p class="ar-note">⭐ 10문제를 모두 맞힌 날 · ✔ 푼 날(맞힌 개수) — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 문제로 가요.</p>
@@ -2700,7 +2729,11 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 
   /* ── 문제 만들기 ── */
   function key(p) { return JSON.stringify(p.q || p.txt) }
-  function gen(id, seed) { var s = BY[id], p = s.gen(rng(seed)); delete p._v; delete p._o; delete p._ok; p.s = id; return p }
+  var UNIT = { '도': '°' };   // 글 문제의 '몇 ○일까요' 단위 → 답 칸 옆에 적는 단위(2026-11-29 선생님 요청)
+  function unitOf(p) { if (!p.txt || (p.a.t !== 'n' && p.a.t !== 'd')) return '';
+    var m = /몇 (cm²|cm³|mm|cm|km|mL|kg|m|L|g|%|도|초|분|개)(?=[을를]|일까요)/.exec(p.txt.map(function (t) { return typeof t === 'string' ? t : '' }).join(''));
+    return m ? (UNIT[m[1]] || m[1]) : '' }
+  function gen(id, seed) { var s = BY[id], p = s.gen(rng(seed)); delete p._v; delete p._o; delete p._ok; p.s = id; var u = unitOf(p); if (u) p.a.u = u; return p }
   function wsCount(s) { return s.ws ? s.ws : s.ar === 'more' ? 10 : s.ask === 'list' || s.ask === 'pick' || s.ar === 'factor' && s.id !== 'fac06' && s.id !== 'fac07' ? 10 : s.v ? 12 : s.ar === 'frac' || /fac0[67]|de03|de16/.test(s.id) ? 16 : 20 }
   function set(id, seed, n) {   // 같은 문제가 겹치지 않게 n개
     var r = rng(seed), out = [], seen = {};
@@ -2735,7 +2768,9 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   }
   /* inp: n→문자열, qr→[몫,나머지], f→[자연수,분자,분모], d→문자열, cmp→'<'…, list→문자열
      → {ok:true} | {ok:false, near:'값은 맞아요 …'} | {ok:false, empty:true} */
+  var UALT = { '°': ['°', '도'], 'mL': ['mL', 'ml'], 'L': ['L', 'l'], 'cm²': ['cm²', 'cm2'], 'cm³': ['cm³', 'cm3'] };
   function judge(a, inp) {
+    if (a.u && typeof inp === 'string') { var us = UALT[a.u] || [a.u], t0 = inp.trim(); for (var ui = 0; ui < us.length; ui++) { var uu = us[ui]; if (t0.length > uu.length && t0.slice(-uu.length) === uu) { inp = t0.slice(0, -uu.length); break } } }
     if (a.t === 'n') { var v = pInt(inp); return v === null ? { ok: false, empty: !String(inp || '').trim() } : { ok: v === a.v } }
     if (a.t === 'qr') { var q = pInt(inp[0]), r = pInt(inp[1]); if (q === null || r === null) return { ok: false, empty: q === null && r === null }; return { ok: q === a.q && r === a.r } }
     if (a.t === 'd') { var d = pDec(inp); if (!d) return { ok: false, empty: !String(inp || '').trim() }; return { ok: dcmp(d.v, d.p, a.v, a.p) === 0 } }
@@ -2810,9 +2845,9 @@ window.ARP={"daily": 5};
     return '<span class="ar-tx">' + esc(t).replace(/^ | $/g, '&nbsp;') + '</span>';
   }
   function ansH(a) {
-    if (a.t === 'n') return String(a.v);
+    if (a.t === 'n') return String(a.v) + (a.u ? ' ' + esc(a.u) : '');
     if (a.t === 'qr') return a.q + ' <span class="ar-dots">…</span> ' + a.r;
-    if (a.t === 'd') return AR.dstr(a.v, a.p);
+    if (a.t === 'd') return AR.dstr(a.v, a.p) + (a.u ? ' ' + esc(a.u) : '');
     if (a.t === 'cmp') return a.v;
     if (a.t === 'list') return a.v.join(', ');
     if (a.t === 'f') { if (a.form === 'exact') return fracH(0, a.n, a.d); if (a.n % a.d === 0) return String(a.n / a.d); if (a.form === 'improper' || a.n < a.d) return fracH(0, a.n, a.d); return fracH(Math.floor(a.n / a.d), a.n % a.d, a.d) }
@@ -2820,6 +2855,8 @@ window.ARP={"daily": 5};
   function inp(cls, im, lab, w) { return '<input class="ar-in ' + cls + '" inputmode="' + im + '" autocomplete="off" spellcheck="false" aria-label="' + lab + '"' + (w ? ' style="width:' + w + 'ch"' : '') + '>' }
   /* 답 칸: live(입력) print(빈칸) key(정답) */
   function slotH(a, mode, vw, multi) {
+    var U = a.u ? '<span class="ar-unit">' + esc(a.u) + '</span>' : '';
+    if (U) { var a0 = {}; for (var k in a) if (k !== 'u') a0[k] = a[k]; return '<span class="ar-wu">' + slotH(a0, mode, vw, multi) + U + '</span>' }
     if (mode === 'key') return '<b class="ar-key">' + ansH(a) + '</b>';
     if (mode === 'print') {
       if (a.t === 'cmp') return '<span class="ar-circ"></span>';
@@ -2875,6 +2912,19 @@ window.ARP={"daily": 5};
   function qH(p, mode) {
     if (p.v) return '<div class="ar-q vt">' + vertH(p, mode) + '</div>';
     var S = AR.BY[p.s], h = '', q = p.txt || p.q, slot = slotH(p.a, mode, null, !!(S && /모두/.test(S.pk || ''))), used = false;
+    if (p.txt) {   // 보기 번호(①~⑤)가 있는 글 문제는 보기를 칸으로 나누고, 그림이 맨 앞인 문제는 그림을 한 줄에 따로(2026-11-29 선생님: 가독성)
+      var mi = -1; for (var j = 0; j < q.length; j++) if (typeof q[j] === 'string' && /^\s*[①②③④⑤]\s*$/.test(q[j])) { mi = j; break }
+      if (mi >= 0) {
+        var head = '', ops = [], cu = null;
+        for (j = 0; j < mi; j++) head += tokH(q[j]);
+        for (j = mi; j < q.length; j++) { var tt = q[j]; if (typeof tt === 'string' && /^\s*[①②③④⑤]\s*$/.test(tt)) { cu = { m: tt.trim(), h: '' }; ops.push(cu) } else cu.h += tokH(tt) }
+        return '<div class="ar-q tx pkq"><div class="ar-qh">' + head + '</div><div class="ar-opts" style="--n:' + ops.length + '">' + ops.map(function (o, oi) { return '<div class="ar-opt" data-v="' + (oi + 1) + '"><span class="ar-om">' + o.m + '</span><span class="ar-ob">' + o.h + '</span></div>' }).join('') + '</div><div class="ar-qa"><span class="ar-op">→</span> ' + slot + '</div></div>';
+      }
+      if (q[0] && q[0].k === 'fig') {
+        var rest = ''; for (j = 1; j < q.length; j++) rest += tokH(typeof q[j] === 'string' && j === 1 ? q[j].replace(/^\s+/, '') : q[j]);
+        return '<div class="ar-q tx fq"><div class="ar-figrow">' + tokH(q[0]) + '</div><div class="ar-qh">' + rest + ' <span class="ar-op">→</span> ' + slot + '</div></div>';
+      }
+    }
     for (var i = 0; i < q.length; i++) {
       var t = q[i];
       if (t === '○' || (t && t.k === 'b')) { h += slot; used = true }
@@ -3237,7 +3287,7 @@ window.ARP={"daily": 5};
     $('dyNext').onclick = function () { load(shift(ymd, 1)) };
     $('dyToday').onclick = function () { load(today()) };
     $('dyDate').onchange = function () { if (parse(this.value)) load(this.value) };
-    $('dyGrade').onclick = grade; $('dyGrade2').onclick = grade;
+    $('dyGrade').onclick = grade;
     $('dyReset').onclick = function () { load(ymd) };
     $('dyKey').onclick = function () {
       var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3269,6 +3319,13 @@ window.ARP={"daily": 5};
   kpBuild();
   document.querySelectorAll('.ar-kpt').forEach(function (b) { b.onclick = kpToggle });
   /* 일일학습(common/study/, 2026-11-29)이 수학 10문제를 그리고 채점할 때 쓰는 도구 — study.js의 window.STUDY */
+  document.addEventListener('click', function (e) {   // 보기 칸을 눌러도 그 번호가 골라짐
+    var o = e.target.closest && e.target.closest('.ar-opt'); if (!o) return; var q = o.closest('.ar-q'); var b = q && q.querySelector('.ar-pb[data-v="' + o.dataset.v + '"]'); if (b) b.click();
+  });
+  (function () {   // 일일수학·일일학습: 날짜 막대를 제목 옆으로(2026-11-29 선생님 요청)
+    var h = document.querySelector('main > h1'), b = document.querySelector('.dy-dbar'); if (!h || !b) return;
+    var r = document.createElement('div'); r.className = 'ar-hrow'; h.parentNode.insertBefore(r, h); r.appendChild(h); r.appendChild(b);
+  })();
   window.ARX = { qH: qH, hintH: hintH, ansH: ansH, readSlot: readSlot, out: out, kpApply: kpApply, esc: esc, tm: tm };
   if (PG.study) { if (window.STUDY) window.STUDY(PG.study) } else if (PG.daily) dailyPage(); else if (PG.rank) rankPage(); else areaPage();
   kpApply();

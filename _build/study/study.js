@@ -57,7 +57,7 @@ window.STUDY = function (G) {
     cal();
   }
   function copyBox(label, target, cls) {
-    return '<label class="sd-cp' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><input class="sd-in" data-t="' + esc(target) + '" autocomplete="off" spellcheck="false" aria-label="' + label + ' 따라 적기"><i class="sd-ck" aria-hidden="true"></i></label>';
+    return '<label class="sd-cp' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><span class="sd-fw"><span class="sd-gh" aria-hidden="true">' + esc(target) + '</span><input class="sd-in" data-t="' + esc(target) + '" autocomplete="off" spellcheck="false" aria-label="' + label + ' 따라 적기"></span><i class="sd-ck" aria-hidden="true"></i></label>';
   }
   function bind(box, key, n) {   // box 안의 칸이 모두 같게 적히면 그 가지를 마침
     var ins = [].slice.call(box.querySelectorAll('.sd-in'));
