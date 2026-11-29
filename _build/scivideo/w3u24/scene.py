@@ -34,9 +34,9 @@ from kit_w3u2 import WordScene, text_card
 P = {
     "thermo": (960, 540),
     "arm_patch": (815, 485),
-    "elbow": (980, 450),
+    "elbow": (900, 550),
     "foam": (960, 560),
-    "window": (960, 450),
+    "window": (960, 300),
 }
 
 ROUTES = [(lambda: K.door_knob(0.5), "접촉", "병원체가 묻은 물건을 만진 손으로 눈·코·입을 만지면",
