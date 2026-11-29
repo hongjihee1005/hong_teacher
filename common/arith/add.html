@@ -3243,7 +3243,7 @@ window.ARP={"area": "add"};
 
   /* ── 공통 ── */
   var nav = '';
-  if (PG.daily || PG.grade) { for (var gi = 1; gi <= 6; gi++) nav += '<a href="g' + gi + '.html"' + ((PG.daily || PG.grade) === gi ? ' aria-current="page"' : '') + '>' + gi + '학년</a>' }
+  if (PG.daily || PG.grade || PG.study) { for (var gi = 1; gi <= 6; gi++) nav += '<a href="g' + gi + '.html"' + ((PG.daily || PG.grade || PG.study) === gi ? ' aria-current="page"' : '') + '>' + gi + '학년</a>' }
   else {
   AR.AREAS.forEach(function (a) { nav += '<a href="' + a.file + '"' + (PG.area === a.id ? ' aria-current="page"' : '') + '>' + a.ico + ' ' + a.name + '</a>' });
   var RK = 'rank.html'; nav += '<a href="' + RK + '" class="rk"' + (PG.rank ? ' aria-current="page"' : '') + '>🏆 급수 시험</a>';
@@ -3251,7 +3251,9 @@ window.ARP={"area": "add"};
   $('arNav').innerHTML = nav;
   kpBuild();
   document.querySelectorAll('.ar-kpt').forEach(function (b) { b.onclick = kpToggle });
-  if (PG.daily) dailyPage(); else if (PG.rank) rankPage(); else areaPage();
+  /* 일일학습(common/study/, 2026-11-29)이 수학 10문제를 그리고 채점할 때 쓰는 도구 — study.js의 window.STUDY */
+  window.ARX = { qH: qH, hintH: hintH, ansH: ansH, readSlot: readSlot, out: out, kpApply: kpApply, esc: esc, tm: tm };
+  if (PG.study) { if (window.STUDY) window.STUDY(PG.study) } else if (PG.daily) dailyPage(); else if (PG.rank) rankPage(); else areaPage();
   kpApply();
   var h = location.hostname, okHost = location.protocol === 'file:' || /github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1';
   if (okHost) document.querySelectorAll('.tolist').forEach(function (e) { e.classList.add('on') });

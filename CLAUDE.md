@@ -440,6 +440,19 @@ grade1/ … grade6/
 - **`ko·en·game.html`을 직접 고치지 마세요.** 원본은 `_build/typing/`: `build.py`(자료 읽기·점검·쪽 만들기), `page.html` + `body_practice.html`·`body_game.html`, `page.css`, `hangul.js`(조합), `app.js`(화면). `python3 _build/typing/build.py check`가 칠 수 없는 글자·띄어쓰기·겹침·편 수·게임 낱말 수, 그리고 모든 한글 글이 `hangul.js`로 똑같이 조합되는지(node) 점검합니다.
   고친 뒤 `python3 _build/typing/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음 — 속담 자료가 바뀌어도 다시 만듦). 메뉴 아이콘은 이미 있는 💻(laptop)·🌏(globe)·🎮(gamepad)를 씀(`icons.js`를 고치면 모든 메뉴 쪽이 다시 씌워지므로).
 
+### 기초 학습 › 일일학습 (`common/study/`, 2026-11-29)
+
+- 첫 화면 '기초 학습' 묶음과 `common/index.html`(타자 연습 다음)의 '📝 일일학습' 카드 → `common/study/index.html`(1~6학년 방, 손으로 고치는 메뉴) → `g1.html ~ g6.html`.
+- 학년마다 날짜별로 다섯 가지(같은 학년·같은 날이면 누구나 같은 내용, `g3.html#2026-12-01`로 바로 열기):
+  ① 수학 10문제 — 일일수학과 **같은 문제**(기초연산 `skills.js`의 `daily`), 화면에서 풀고 채점·정답 보기·숫자판 ② 교과 낱말과 뜻 따라 적기 — 하루에 과목마다 하나(1·2학년 국어·수학·통합, 3~6학년 국어·수학·사회·과학) ③ 속담 하나와 뜻 ④ 사자성어 하나(한자·훈음)와 뜻 ⑤ 영어 낱말 다섯(뜻, 🔊 en-US 듣기).
+  ②~⑤는 칸에 똑같이 따라 적으면 ✔(띄어쓰기·부호는 보지 않음), 다섯 가지를 마치면 그날 도장(달력 ⭐, 기록 localStorage `hj-study-v1`).
+  고르는 차례는 `study.js`가 학년·묶음마다 씨앗으로 한 번 섞고 날짜(2026-01-01부터 날 수) 순서로 돌림 — 교과 낱말 40일, 속담·사자성어 50~75일, 영어 30~60개마다 한 바퀴.
+- 인쇄: **하루 2쪽**(앞 ① 수학 10문제 — 기초연산 학습지 모양, 뒤 ②~⑤ 흐린 글씨 줄 + 같은 높이 빈 줄, 영어는 4줄 칸에 두 번 따라 쓰고 한 번 더) · 오늘 수학 정답 · 이번 주(월~금) 10쪽 · 이번 주 수학 정답. 줄 높이는 1·2학년 11mm · 3·4학년 9.5mm · 5·6학년 8.5mm에서 시작하고, 인쇄 직전 `fit()`이 따라 쓰기 쪽을 글 넓이 182mm로 재어 250mm가 넘는 날만 줄 높이·글자를 줄임(가장 작게 7.5mm).
+  **2026-11-29 확인:** 6개 학년 × 53주(1년)를 실제 PDF로 찍어 모두 한 주 10쪽(하루 2쪽), 312쪽 그림에서 잰 흰 여백 왼쪽 13.7mm 이상·오른쪽 14.2·위 16.2·아래 21.3mm 이상(`@page` 15mm 14mm는 기초연산 `page.css`). 인쇄 모양이나 자료를 바꾸면 같은 방법으로 다시 확인할 것 — 화면 너비에서 재면 줄바꿈이 달라 틀리게 나옴(글 넓이 182mm로 잴 것).
+- 자료: ② 낱말은 타자 연습 교과 낱말 `_build/typing/data/subj_<과목>.txt`, 뜻은 `_build/study/data/mean_<korean|math|together|social|science>.txt`(`## N학년` + `낱말|뜻`, **subj 파일과 같은 차례** — `build.py`가 점검, 뜻은 표준국어대사전 뜻을 어린이 말로·그 교과의 뜻 하나·교과서 문장을 옮기지 않음, 사전과 한 줄씩 대조하지는 않음) · ③④ `_build/words/data/proverb.txt`·`saja.txt`(쉬운 차례에서 학년마다 구간 `RANGE`) · ⑤ `_build/typing/data/en_words.txt` + 뜻 `data/en_mean.txt`(학년마다 단계 `EN`).
+- **`common/study/g*.html`을 직접 고치지 마세요.** 원본 `_build/study/`: `build.py`(자료 읽기·점검·쪽 만들기), 본문 `study.html`, 동작 `study.js`(`window.STUDY`), 모양 `study.css`. 화면 틀·수학 그리기·채점은 기초연산 `_build/arith/`(`page.html`·`page.css`·`app.js` — `app.js`가 `window.ARX`로 도구를 내주고 `PG.study`면 `STUDY`를 부름; app.js를 고치면 기초연산·일일수학·일일학습 모두 다시 빌드).
+  고친 뒤 `python3 _build/study/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음 — 기초연산·타자·속담 자료가 바뀌어도 다시 만듦, `build.py check`는 자료 점검만). 클래스 앞글자 `sd-`(화면)·`sdp-`(인쇄).
+
 ### 프로젝트 › 세계시민교육 (`project/global/`, 2026-10-05)
 
 - 첫 화면 세 번째 묶음 `<h2 class="sec-h">프로젝트</h2>`(학년 공통 · 학년별 다음)에 프로젝트마다 카드가 바로 놓입니다(2026-10-06: '💡 프로젝트' 카드 한 장 → '🌏 세계시민교육'·'📚 독서교육' 두 장으로 바꿈, 프로젝트 안에 또 프로젝트가 있어 보이지 않게). '🌏 세계시민교육' → `project/global/index.html`(영역 5개로 묶은 20개 주제) → `project/global/t01-global-citizen.html … t20-action-plan.html`.
