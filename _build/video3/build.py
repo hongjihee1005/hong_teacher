@@ -13,7 +13,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import importlib
-GRADES = {3: 'videos', 4: 'videos4', 5: 'videos5', 6: 'videos6'}
+GRADES = {1: 'videos1', 2: 'videos2', 3: 'videos', 4: 'videos4', 5: 'videos5', 6: 'videos6'}   # 1·2학년은 '개념 차근차근'에서 고른 영상(2026-11-29)
 V = None; G = 3
 OUT = None
 YT = re.compile(r'^https://(youtu\.be/[\w-]{11}|www\.youtube\.com/(watch\?v=[\w-]{11}|playlist\?list=[\w-]+|@[\w.-]+(/playlists)?))([?&][\w=&.-]*)?$')
@@ -25,7 +25,7 @@ def check():
     err = []
     codes = [e[1] for e in V.EPISODES]
     if len(set(codes)) != len(codes): err.append('화 코드가 겹침')
-    if sorted(e[0] for e in V.EPISODES) != list(range(1, len(V.EPISODES) + 1)): err.append('화 번호가 1부터 이어지지 않음')
+    if getattr(V, 'SERIES', '') != 'concept' and sorted(e[0] for e in V.EPISODES) != list(range(1, len(V.EPISODES) + 1)): err.append('화 번호가 1부터 이어지지 않음')
     units = {u for u, _ in V.UNITS}
     for e in V.EPISODES:
         if unit(e[1]) not in units: err.append(f'{e[1]}: 모르는 단원')
@@ -39,10 +39,15 @@ def check():
 
 def ep_html(e):
     n, code, ch, title = e
+    lab = getattr(V, 'CH_LABEL', '차시')
+    if getattr(V, 'ONLY_UPLOADED', False) and code not in V.LINKS:
+        return (f'<li><span class="vx-ep vx-wait"><span class="vx-no">{html.escape(ch)}<small>{lab}</small></span>'
+                f'<span class="vx-tt"><b>{html.escape(title)}</b><small>곧 올라와요</small></span></span></li>')
     u = V.LINKS.get(code) or V.CHANNEL + '/search?query=' + urllib.parse.quote(title)
+    sub = '개념 차근차근 · 유튜브에서 보기' if lab == '화' else f'{n}화 · 유튜브에서 보기'
     return (f'<li><a class="vx-ep" data-c="{html.escape(code)}" href="{html.escape(u)}" target="_blank" rel="noopener">'
-            f'<span class="vx-no">{html.escape(ch)}<small>차시</small></span>'
-            f'<span class="vx-tt"><b>{html.escape(title)}</b><small>{n}화 · 유튜브에서 보기</small></span>'
+            f'<span class="vx-no">{html.escape(ch)}<small>{lab}</small></span>'
+            f'<span class="vx-tt"><b>{html.escape(title)}</b><small>{sub}</small></span>'
             f'<span class="vx-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>'
             f'<i class="vx-seen" title="본 영상">본 영상</i></a></li>')
 
@@ -81,6 +86,8 @@ CSS = r"""<style id="vx-css">
 .vx-ep.seen .vx-tt small::after{content:" · ✓ 본 영상";color:#1F7A4D;font-weight:800}
 .vx-units button[hidden]{display:none!important}
 .vx-ep.seen .vx-play{background:#1F7A4D}
+.vx-wait{opacity:.55;cursor:default}
+.vx-wait:hover{background:var(--bg,#F6F5F1)!important;box-shadow:none!important}
 .vx-cont{display:none;align-items:stretch;gap:10px;margin:0 0 18px;padding:14px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
 .vx-js .vx-cont.on{display:flex;flex-wrap:wrap}
 .vx-cont>b{flex:0 0 100%;font-size:15px;font-weight:800;color:var(--soft);margin:0 0 2px 4px}
@@ -117,8 +124,10 @@ def build():
     b = ['<nav class="crumb"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a> '
          f'<a class="back" href="../../index.html">{G}학년</a> <a class="back" href="../index.html">수학</a></nav>',
          '<h1>🎬 수학 원리 돋보기</h1>',
-         f'<p class="sub">{G}학년 수학 개념·계산 원리를 그림으로 설명하는 영상 {total}편(편마다 {getattr(V, "MINUTES", "2~3")}분)이에요. '
-         f'단원을 고르면 차시 차례로 나와요.</p>',
+         (f'<p class="sub">초1~초6 수학 개념을 차근차근 설명하는 \'개념 차근차근\' 영상 가운데 {G}학년에 맞는 {total}편이에요(편마다 {getattr(V, "MINUTES", "2~3")}분, 지금 볼 수 있는 영상 {up}편). '
+          f'학기와 영역을 고르면 나와요. 아직 올라오지 않은 영상은 올라오는 대로 저절로 열려요.</p>' if getattr(V, 'SERIES', '') == 'concept' else
+          f'<p class="sub">{G}학년 수학 개념·계산 원리를 그림으로 설명하는 영상 {total}편(편마다 {getattr(V, "MINUTES", "2~3")}분)이에요. '
+          f'단원을 고르면 차시 차례로 나와요.</p>'),
          '<div class="vx-cont" id="vxCont" aria-label="이어서 보기"></div>',
          '<div class="vx-top"><div class="vx-seg" role="tablist" aria-label="학기">'
          '<button type="button" role="tab" data-sem="1">1학기</button><button type="button" role="tab" data-sem="2">2학기</button></div>'
@@ -129,8 +138,10 @@ def build():
             if u[0] != sem: continue
             eps = [e for e in V.EPISODES if unit(e[1]) == u]
             eps.sort(key=lambda e: int(re.split(r'\D', e[2])[0]))
-            ub.append(f'<button type="button" data-u="{u}"><i>{u[2]}</i>{html.escape(name)} <small>{len(eps)}편</small></button>')
-            secs.append(f'<section class="vx-unit" data-u="{u}"><h3 class="vx-uh">{sem}학기 {u[2]}단원 · {html.escape(name)} <small>{len(eps)}편</small></h3>'
+            if not eps: continue
+            cc = getattr(V, 'SERIES', '') == 'concept'
+            ub.append(f'<button type="button" data-u="{u}">' + ('' if cc else f'<i>{u[2]}</i>') + f'{html.escape(name)} <small>{len(eps)}편</small></button>')
+            secs.append(f'<section class="vx-unit" data-u="{u}"><h3 class="vx-uh">{sem}학기 ' + ('' if cc else f'{u[2]}단원 ') + f'· {html.escape(name)} <small>{len(eps)}편</small></h3>'
                         f'<ol class="vx-eps">' + ''.join(ep_html(e) for e in eps) + '</ol></section>')
     b.append('<div class="vx-units" aria-label="단원">' + ''.join(ub) + '</div>')
     b.append('<div class="vx-list">' + ''.join(secs) + '</div>')
@@ -147,11 +158,12 @@ def auto_links(g):
     f = ROOT / '_build/youtube/channel.json'
     if not f.exists(): return {}, None
     d = json.loads(f.read_text(encoding='utf-8'))
-    pl = [p for p in d.get('playlists', []) if f'{g}학년' in p['title'] and '수학' in p['title']]
+    concept = getattr(V, 'SERIES', '') == 'concept'
+    pl = [p for p in d.get('playlists', []) if ('차근차근' in p['title'] if concept else f'{g}학년' in p['title'] and '수학' in p['title'])]
     if not pl: return {}, None
     byn = {}
     for v in pl[0]['videos']:
-        m = re.match(rf'(?:{g}학년\s*)?0*(\d+)화\s*(.*)', v['title'])
+        m = re.match(r'개념\s*차근차근\s*0*(\d+)화\s*(.*)' if concept else rf'(?:{g}학년\s*)?0*(\d+)화\s*(.*)', v['title'])
         if m: byn.setdefault(int(m.group(1)), (v['id'], m.group(2)))
     links = {}
     for e in V.EPISODES:

@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A _build/youtube youtube grade3/math/videos grade4/math/videos grade5/math/videos grade6/math/videos grade3/science/videos grade3/science/index.html
+          git add -A _build/youtube youtube grade1/math/videos grade2/math/videos grade3/math/videos grade4/math/videos grade5/math/videos grade6/math/videos grade3/science/videos grade3/science/index.html
           if git diff --cached --quiet; then echo "새 영상 없음 — 그대로입니다."; exit 0; fi
           git commit -q -m "유튜브 영상 가져오기: 새 영상·재생목록 반영"
           for i in 1 2 3 4 5; do
