@@ -1,7 +1,8 @@
 /* 차시 설명 영상 — 1마당 차시마다 손으로 쓰는 말(학습관 m1.js·지도서 guide_m1.py에 없는 것만)
    intro: 여는 말 / after: {배워요 화면 번호: [덧붙일 화면]} (학습관 화면과 같은 꼴 say·ex)
    mis: 자주 하는 실수 [{wrong, fix, bad:{판}, good:{판}}] (어린이 말투, 지도서 mis를 바꿔 씀)
-   askAns: 생각해 봐요 질문(지도서 ask)마다 '생각 예시' 한두 문장 */
+   askAns: 생각해 봐요 질문(지도서 ask)마다 '생각 예시' 한두 문장
+   thumb: 썸네일 {title(줄바꿈 <br>, 강조 <em>), hook(아래 상자 한두 줄), board(판)} — 없으면 차시 제목과 첫 화면 판 */
 (function () {
   'use strict';
   var E = '8/8/8/8/8/8/8/8', F = 'abcdefgh';
@@ -12,6 +13,7 @@
 
   window.VIDEO_EXTRA = {
     board64: {
+      thumb: { title: '체스판은<br><em>64칸</em>', hook: '칸을 하나씩 다 세지 않고<br><b>빨리 세는 방법</b>은?', board: { pos: E, coords: false, marks: (function () { var o = rowMarks(1, 'row'); for (var r = 1; r <= 8; r++) o['h' + r] = (r === 1 ? ['row'] : []).concat([{ t: 'label', s: String(8 * r) }]); return o; })() } },
       intro: ['안녕하세요! 체스 학습관 1마당, 첫 번째 시간이에요.',
         '오늘은 체스를 하는 판, <b>체스판</b>을 처음 만나 봐요.',
         '체스판에 칸이 모두 몇 개 있는지, 귀퉁이 칸은 어디인지 함께 알아봐요.'],

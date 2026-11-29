@@ -212,7 +212,20 @@ SC.forEach((S, i) => { if (S.aid) { const next = SC[i + 1]; S.dur = Math.round((
   await pg.goto('file://' + path.join(HERE, 'stage.html'));
   for (const f of ['rules.js', 'pieces.js', 'board.js']) await pg.addScriptTag({ path: path.join(CHESS, f) });
   await pg.evaluate(() => document.fonts.ready);
-  const wraps = [], list = [], alist = []; let t = 0; const srt = []; const md = []; const chapAt = {};
+  /* 썸네일 — 유튜브용 그림(1280×720)과 영상 맨 앞 장면(같은 그림을 1920×1080으로) */
+  const TH = X.thumb || {};
+  const tdata = { series: '체스 학습관 · ' + no + '마당 ' + MD.title, no: (li + 1) + '차시', title: TH.title || L.title, hook: TH.hook || '', board: Object.assign({ coords: false }, TH.board || (scr[0] && scr[0].board) || { pos: '8/8/8/8/8/8/8/8' }) };
+  const thumbPng = path.join(OUT, LID + '_썸네일.png'), thumbBig = path.join(FR, 'thumb.png');
+  for (const [file, scale] of [[thumbPng, 1], [thumbBig, 1.5]]) {
+    const tp = await br.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: scale });
+    await tp.goto('file://' + path.join(HERE, 'thumb.html'));
+    for (const f of ['rules.js', 'pieces.js', 'board.js']) await tp.addScriptTag({ path: path.join(CHESS, f) });
+    await tp.evaluate(() => document.fonts.ready); await tp.evaluate(d => window.thumb(d), tdata); await tp.evaluate(() => document.fonts.ready);
+    await tp.screenshot({ path: file }); await tp.close();
+  }
+  const TDUR = 3;
+  const wraps = [], list = ["file '" + thumbBig + "'\nduration " + TDUR.toFixed(3)], alist = [];
+  { const seg = path.join(SG, 'thumb.wav'); cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', String(TDUR), seg]); alist.push("file '" + seg + "'"); } let t = TDUR; const srt = []; const md = []; const chapAt = {};
   for (let i = 0; i < SC.length; i++) {
     const S = SC[i], nm = String(i).padStart(4, '0'), file = path.join(FR, nm + '.png'), seg = path.join(SG, nm + '.wav');
     await pg.evaluate(s => window.render(s), S);
@@ -243,6 +256,7 @@ SC.forEach((S, i) => { if (S.aid) { const next = SC[i + 1]; S.dur = Math.round((
   function ts(x) { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), s = Math.floor(x % 60), ms = Math.round((x % 1) * 1000); return [h, m, s].map(v => String(v).padStart(2, '0')).join(':') + ',' + String(ms).padStart(3, '0'); }
   function fmt(x) { return Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0'); }
   fs.writeFileSync(path.join(OUT, LID + '.srt'), srt.map((s, i) => (i + 1) + '\n' + ts(s[0]) + ' --> ' + ts(s[1]) + '\n' + s[2] + '\n').join('\n'));
+  chapAt[0] = 0;   /* 유튜브 챕터는 0:00에서 시작해야 함(맨 앞 썸네일 3초 포함) */
   const chapTxt = CHAPS.map((c, i) => i in chapAt ? fmt(chapAt[i]) + ' ' + c : null).filter(Boolean).join('\n');
   fs.writeFileSync(path.join(OUT, LID + '_챕터.txt'), chapTxt + '\n');
   fs.writeFileSync(path.join(OUT, LID + '_대본.md'), '# ' + no + '마당 ' + (li + 1) + '차시 ' + L.title + ' — 대본\n\n영상 길이 ' + fmt(t) + ' (목소리 ' + VOICE + ')\n\n## 유튜브 챕터\n\n```\n' + chapTxt + '\n```\n\n## 읽을 말\n\n' + md.join('\n') + '\n');
