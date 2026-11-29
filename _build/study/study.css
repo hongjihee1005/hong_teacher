@@ -58,8 +58,13 @@
 .sdp-bx.tr i{border-bottom:.3pt dashed #B8AFA4}
 .sdp-bx.tr+.sdp-bx i{border-top:0}
 .sdp.box .sdp-tag{margin-top:calc(var(--bx) / 2 - 2.6mm)}
+/* 여백을 종이 안에 직접 둠(2026-11-29 선생님: 인쇄하니 좌우 여백이 없음) — 브라우저 인쇄 창에서 여백을 '없음'으로 골라도 좌우 14mm·위아래 15mm가 남게.
+   쪽 여백은 0(이름 붙은 쪽 sdp라 같은 화면의 다른 인쇄에는 영향 없음), 학습지 안쪽 여백으로 같은 자리를 만듦 → 글 넓이 182mm 그대로 */
+@page sdp{size:A4;margin:0}
 @media print{
- .ar-sheet.sdp{min-height:262mm}
+ .ar-sheet.sd-sh{page:sdp;box-sizing:border-box;width:210mm;padding:15mm 14mm!important;min-height:296mm}
+ .ar-sheet.sd-sh:not(.sdp){display:flex;flex-direction:column}
+ .ar-sheet.sdp{min-height:296mm}
  .ar-sheet.sdp .sh-ft{margin-top:auto}
  .sdp-h,.sdp-lab,.sdp-row,.sdp-pair,.sdp-er,.sdp-bxs{break-inside:avoid}
 }
