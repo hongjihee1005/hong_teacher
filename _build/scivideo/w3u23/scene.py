@@ -36,7 +36,7 @@ P = {
     "glock_short": (1380, 430), "glock_long": (575, 430),
     "phone_cup_l": (330, 560), "phone_string": (960, 493), "phone_cup_r": (1590, 560),
     "foam": (1150, 300),
-    "rice_box": (960, 560),
+    "rice_box": (900, 690),
 }
 
 
@@ -156,8 +156,8 @@ class W3U23(WordScene):
         ph = F.photo("w3u23/glockenspiel", height=4.5).move_to([0, 0.05, 0])
         self.say("글로켄슈필의 음판은 길이가 달라요", "글로켄슈필의 음판은 길이가 서로 달라요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a1, t1 = F.callout(ph, P["glock_long"], "긴 음판 · 낮은 소리", to=(-0.6, -1.6), size=34, color=BLUE)
-        a2, t2 = F.callout(ph, P["glock_short"], "짧은 음판 · 높은 소리", to=(0.6, -1.6), size=34)
+        a1, t1 = F.callout(ph, P["glock_long"], "긴 음판 · 낮은 소리", to=(-1.1, -1.6), size=34, color=BLUE)
+        a2, t2 = F.callout(ph, P["glock_short"], "짧은 음판 · 높은 소리", to=(1.1, -1.6), size=34)
         self.say(f"{o('짧은 음판')}을 치면 {o('높은 소리')}가 나요", "짧은 음판을 치면 높은 소리가 나요.")
         self.play(GrowArrow(a2), FadeIn(t2), run_time=0.6)
         self.say(f"{b_('긴 음판')}을 치면 {b_('낮은 소리')}가 나요", "긴 음판을 치면 낮은 소리가 나요.")
@@ -250,7 +250,7 @@ class W3U23(WordScene):
         ph = F.photo("w3u23/soundproof", height=4.5).move_to([0, 0.05, 0])
         self.say(f"음악실이나 방송실 벽에 붙여요", "음악실이나 방송실 벽에 방음재를 붙여 소음을 줄여요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a, t = F.callout(ph, P["foam"], "방음재", to=(2.6, 1.0))
+        a, t = F.callout(ph, P["foam"], "방음재", to=(1.6, 0.5))
         self.play(GrowArrow(a), FadeIn(t), run_time=0.6)
         self.settle()
         self.repeat("방음재")
@@ -263,7 +263,7 @@ class W3U23(WordScene):
         ph = F.photo("w3u23/rice_shaker", height=4.5).move_to([0, 0.05, 0])
         self.say(f"통에 쌀을 넣고 흔들면 {o('빗소리')}", "플라스틱 통에 쌀을 넣어 흔들면 빗소리 같은 효과음을 만들 수 있어요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a, t = F.callout(ph, P["rice_box"], "쌀을 넣은 플라스틱 통", to=(0.4, -1.6), size=34)
+        a, t = F.callout(ph, P["rice_box"], "쌀을 넣은 플라스틱 통", to=(2.6, -0.5), size=34)
         self.play(GrowArrow(a), FadeIn(t), run_time=0.6)
         self.say(f"{o('세기')}와 {o('높낮이')}를 바꾸어 장면에 어울리게",
                  "소리의 세기와 높낮이를 바꾸어 장면에 어울리는 효과음을 만들어요.")
