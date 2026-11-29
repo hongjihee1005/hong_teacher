@@ -32,9 +32,9 @@ from kit_w3u2 import WordScene, text_card
 
 # 그림 위 자리(원본 1920×1080 픽셀) — 그림이 들어오면 열어 보고 맞춤
 P = {
-    "limb": (960, 420),                                   # 지구 가장자리의 푸른 층
-    "salt": (900, 700),                                   # 염전의 흰 소금
-    "cliff": (420, 420), "cave": (500, 640), "sand": (1400, 860),
+    "limb": (960, 495),                                   # 지구 가장자리의 푸른 층
+    "salt": (760, 700),                                   # 염전의 흰 소금
+    "cliff": (600, 270), "cave": (420, 400), "sand": (1600, 800),
     "flat": (900, 780), "sea_far": (960, 300),
     "crab_claw": (650, 650),                              # f3ep07/crab
 }
@@ -105,7 +105,7 @@ class W3U22(WordScene):
         ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).move_to([3.7, 0.7, 0])
         res = M(f"육지 {o('＜')} 바다", 52).move_to([3.7, -1.0, 0])
         self.say("지구본에 붙임딱지를 붙여 세어 봐요",
-                 "지구본에 같은 크기의 붙임딱지를 붙여 육지와 바다의 개수를 세어 봐요.")
+                 "지구본에 붙임딱지를 붙여 육지와 바다의 개수를 세어 봐요.")
         self.play(FadeIn(grid, lag_ratio=0.01), run_time=1.2)
         self.say(f"육지 {land}장, 바다 {sea}장", f"붙임딱지가 육지 {land}장, 바다 {sea}장이었다면 바다가 훨씬 많아요.")
         self.play(FadeIn(bars, lag_ratio=0.3), run_time=0.8)
@@ -173,8 +173,8 @@ class W3U22(WordScene):
     def w_tide(self):
         self.section("낱말 6 · 7")
         hd = VGroup(T("밀물", 110, self.accent), T("썰물", 110, BLUE)).arrange(RIGHT, buff=1.4).move_to([0, 1.3, 0])
-        c1 = text_card([f"바닷물의 높이가 높아지면서", f"바닷물이 {o('육지 쪽으로 밀려 들어오는')} 현상"], size=34)
-        c2 = text_card([f"바닷물의 높이가 낮아지면서", f"바닷물이 {o('바다 쪽으로 빠져나가는')} 현상"], size=34)
+        c1 = text_card([f"바닷물의 높이가 높아지면서", f"바닷물이 {o('육지 쪽으로 밀려 들어오는')} 현상"], size=34, w=6.7)
+        c2 = text_card([f"바닷물의 높이가 낮아지면서", f"바닷물이 {o('바다 쪽으로 빠져나가는')} 현상"], size=34, w=6.7)
         VGroup(c1, c2).arrange(RIGHT, buff=0.3).move_to([0, -1.2, 0])
         self.say(f"{o('밀물')}과 {o('썰물')}", "여섯, 일곱 번째 낱말은 밀물과 썰물이에요. 밀물, 썰물.")
         self.play(FadeIn(hd, scale=0.8), run_time=0.8)
@@ -226,7 +226,7 @@ class W3U22(WordScene):
                         "밀물일 때 물에 잠기고, 썰물일 때 물 밖으로 드러나는 편평한 땅을 갯벌이라고 해요.",
                         sub_mean=f"밀물 때 잠기고 썰물 때 드러나는 {o('편평한 땅')}")
         ph = F.photo("w3u22/mudflat", height=4.5).move_to([0, 0.05, 0])
-        self.say("썰물 때 드러난 갯벌이에요", "썰물 때 드러난 갯벌이에요. 갯벌은 주로 고운 흙인 펄로 되어 있어요.")
+        self.say("썰물 때 드러난 갯벌이에요", "썰물 때 드러난 갯벌이에요.")
         self.play(FadeIn(ph), run_time=0.7)
         a, t = F.callout(ph, P["flat"], "갯벌", to=(2.4, 1.2))
         self.play(GrowArrow(a), FadeIn(t), run_time=0.6)
