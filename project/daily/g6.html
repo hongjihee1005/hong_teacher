@@ -33,6 +33,22 @@ section{margin:14px 0}
 .ar-b.go{background:var(--acc);border-color:var(--acc);color:#fff}
 .ar-b[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc)}
 .ar-b:disabled{opacity:.4;cursor:default}
+/* 단추 묶음 구분(2026-11-29 선생님: 단추가 붙어 있고 모양이 비슷해 헷갈림) */
+.ar-bar{gap:10px 12px}
+.ar-seg{display:inline-flex;align-items:stretch;border:2px solid var(--line);border-radius:999px;background:var(--paper);overflow:hidden}
+.ar-seg>.ar-b{border:0;border-radius:0;min-height:44px;background:transparent}
+.ar-seg>.ar-b:first-child{border-right:2px solid var(--line)}.ar-seg>.ar-b:last-child{border-left:2px solid var(--line)}
+.ar-seg>.ar-b:hover,.ar-seg>.ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ar-seg .dy-date{display:flex;align-items:center;padding:0 6px}.ar-seg .dy-date input{border:0;background:transparent}
+.ar-b.ar-q{background:transparent;border-color:transparent;color:var(--soft,#4B5465);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-left:10px;padding-right:10px}
+.ar-b.ar-q:hover,.ar-b.ar-q:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-color:transparent}
+.ar-b.ar-q[aria-pressed="true"]{color:var(--acc);text-decoration:none;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.ar-b.go{min-height:50px;padding:8px 24px;font-size:clamp(16px,1.6vw,19px);box-shadow:0 6px 16px -8px var(--acc)}
+.ar-bar>.ar-kpt{border-style:dashed}
+.ar-bar.ar-pr{gap:8px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:16px;background:color-mix(in srgb,var(--ink) 2.5%,transparent);margin:14px 0}
+.ar-prl{font-size:14px;font-weight:800;color:var(--soft,#4B5465);margin-right:4px;white-space:nowrap}
+.ar-bar.ar-pr>.ar-b{min-height:38px;padding:5px 12px;font-size:clamp(14px,1.3vw,16px);border-width:1.5px;border-radius:10px}
+@media (max-width:620px){.ar-seg>.ar-b{padding:5px 10px}.ar-prl{width:100%}}
 /* 단계 목록 */
 .ar-gh{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.8vw,32px);margin:22px 0 8px;border-bottom:3px solid var(--line);padding-bottom:2px}
 .ar-sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
@@ -119,8 +135,8 @@ body.sk-open .ar-nav{margin-bottom:6px}
 .ar-cb{font-size:.5em;font-weight:800;min-width:2.1em;min-height:1.6em;border:3px solid var(--line);background:var(--paper);border-radius:.35em}
 .ar-cb:hover,.ar-cb:focus-visible{border-color:var(--acc);outline:0}
 .ar-cb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.ar-pk{display:inline-flex;flex-wrap:wrap;gap:.3em;vertical-align:middle}
-.ar-pb{font:inherit;font-size:.9em;font-weight:800;min-width:2.2em;min-height:2em;border:3px solid var(--line);background:var(--paper);color:var(--ink);border-radius:.45em;cursor:pointer}
+.ar-pk{display:inline-flex;flex-wrap:wrap;gap:.45em;vertical-align:middle;padding:.25em .4em;border-radius:.6em;background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.ar-pb{font:inherit;font-size:.95em;font-weight:800;min-width:2.4em;min-height:2.2em;border:2px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer;box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 30%,var(--line))}
 .ar-pb:hover,.ar-pb:focus-visible{border-color:var(--acc);outline:0}
 .ar-pb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .ar-pk:has(.pkv:disabled) .ar-pb{cursor:default;opacity:.85}
@@ -2269,11 +2285,11 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 <h1>📅 6학년 일일수학</h1>
 <p class="sub">6학년 계산 10문제가 날마다 새로 나와요. 같은 날이면 우리 반 모두 같은 문제예요. 화면에서 풀고 채점하거나, 오늘·이번 주 학습지를 인쇄해요.</p>
 <section id="dyMain">
-<div class="ar-bar dy-dbar"><button type="button" class="ar-b" id="dyPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="dyDate"></label><button type="button" class="ar-b" id="dyNext">다음날 ▶</button><button type="button" class="ar-b" id="dyToday">📅 오늘</button><span class="ar-sp"></span><span class="ar-time" id="dyTime"></span></div>
+<div class="ar-bar dy-dbar"><span class="ar-seg"><button type="button" class="ar-b" id="dyPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="dyDate"></label><button type="button" class="ar-b" id="dyNext">다음날 ▶</button></span><button type="button" class="ar-b ar-q" id="dyToday">📅 오늘로</button><span class="ar-sp"></span><span class="ar-time" id="dyTime"></span></div>
 <h2 class="ar-skt" id="dyTitle"></h2>
 <p class="ar-note" id="dyInfo"></p>
-<div class="ar-bar"><button type="button" class="ar-b go" id="dyGrade">✅ 채점하기</button><button type="button" class="ar-b" id="dyKey" aria-pressed="false">🔑 정답 보기</button><button type="button" class="ar-b" id="dyReset">🔄 처음부터</button><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
-<div class="ar-bar"><button type="button" class="ar-b" id="dyPrint">🖨️ 오늘 학습지</button><button type="button" class="ar-b" id="dyPrintKey">🖨️ 오늘 정답</button><button type="button" class="ar-b" id="dyWeek">🖨️ 이번 주 학습지(월~금)</button><button type="button" class="ar-b" id="dyWeekKey">🖨️ 이번 주 정답</button></div>
+<div class="ar-bar"><button type="button" class="ar-b go" id="dyGrade">✅ 채점하기</button><button type="button" class="ar-b ar-q" id="dyKey" aria-pressed="false">🔑 정답 보기</button><button type="button" class="ar-b ar-q" id="dyReset">🔄 처음부터</button><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
+<div class="ar-bar ar-pr"><span class="ar-prl">🖨️ 인쇄</span><button type="button" class="ar-b" id="dyPrint">🖨️ 오늘 학습지</button><button type="button" class="ar-b" id="dyPrintKey">🖨️ 오늘 정답</button><button type="button" class="ar-b" id="dyWeek">🖨️ 이번 주 학습지(월~금)</button><button type="button" class="ar-b" id="dyWeekKey">🖨️ 이번 주 정답</button></div>
 <div class="ar-res" id="dyRes" hidden></div>
 <div class="ar-paper" id="dyPaper"></div>
 <div class="ar-bar ctr"><button type="button" class="ar-b go" id="dyGrade2">✅ 채점하기</button></div>
