@@ -16,8 +16,18 @@ OUT = os.path.join(HERE, "thumbs")
 SERIES = "과학 낱말 사전"
 W, H = 1280, 720
 PANEL = 600                     # 왼쪽 글 칸 너비
-BG = (242, 248, 230)            # 3학년 '관찰 공책' 바탕 #F2F8E6
-ACC = (60, 127, 54)             # 3학년 강조색 #3C7F36
+# 학년별 바탕·강조색 — sci_theme.py STYLES와 같은 값(이 파일은 manim 없이 돌도록 따로 적음)
+THEME = {
+    3: dict(bg={1: "#F2F8E6", 2: "#F2F8E6"}, acc="#3C7F36"),   # 3학년 '관찰 공책'(이미 만든 썸네일과 같게 두 학기 모두 1학기 바탕)
+    4: dict(bg={1: "#E7F4F2", 2: "#E9F2EC"}, acc="#14707A"),   # 4학년 '탐구 노트'
+    5: dict(bg={1: "#F5F1E4", 2: "#F3EEE6"}, acc="#8A5A14"),   # 5학년 '실험 기록장'
+    6: dict(bg={1: "#E4EDF7", 2: "#E7ECF5"}, acc="#23508F"),   # 6학년 '연구 설계도'
+}
+
+
+def rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 INK = (43, 43, 51)
 FONT_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 FONT_R = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
@@ -33,6 +43,10 @@ EPS = {
     "w3u23": (2, 3, ["소리의", "성질"], ["떨림", "세기", "높낮이", "방음재"], ["w3u23/drum"], 0.5),
     "w3u24": (2, 4, ["감염병과", "건강한 생활"], ["감염병", "예방 접종", "손 씻기", "기침 예절"],
               ["w3u24/handwash", "w3u24/vaccine_arm"], 0.5),
+    "w4u11": (1, 1, ["자석의", "이용"], ["극", "N극", "S극", "나침반"], ["w4u11/magnet_clips"], 0.5),
+    "w4u12": (1, 2, ["물의", "상태 변화"], ["증발", "끓음", "응결", "부피"], ["w4u12/boiling"], 0.5),
+    "w4u13": (1, 3, ["땅의", "변화"], ["침식", "퇴적", "화산", "규모"], ["w4u13/volcano"], 0.5),
+    "w4u14": (1, 4, ["다양한 생물과", "우리 생활"], ["균류", "원생생물", "세균", "생명 과학"], ["w4u14/mushrooms"], 0.5),
 }
 
 
@@ -58,6 +72,9 @@ def fit_size(draw, text, path, start, max_w):
 
 def make(ep):
     sem, unit, title, words, keys, cx = EPS[ep]
+    grade = int(ep[1])                      # w4u11 → 4학년
+    th = THEME[grade]
+    BG, ACC = rgb(th["bg"][sem]), rgb(th["acc"])
     src = next((os.path.join(HERE, "photos", k + ".jpg") for k in keys
                 if os.path.exists(os.path.join(HERE, "photos", k + ".jpg"))), None)
     if not src:
@@ -88,7 +105,7 @@ def make(ep):
     d.rounded_rectangle([x0, 52, x0 + tw + 44, 52 + 64], radius=32, fill=ACC)
     d.text((x0 + 22, 52 + 32), SERIES, font=fs, fill="white", anchor="lm")
     # 학년·학기·단원
-    d.text((x0 + 4, 150), f"3학년 {sem}학기 · {unit}단원", font=font(FONT_B, 36), fill=ACC, anchor="lm")
+    d.text((x0 + 4, 150), f"{grade}학년 {sem}학기 · {unit}단원", font=font(FONT_B, 36), fill=ACC, anchor="lm")
     # 단원 제목(크게)
     size = min(fit_size(d, t, FONT_B, 112, max_w) for t in title)
     y = 190
