@@ -798,6 +798,13 @@ html main .hj-bento .grid a.room::before,html main .hj-bento .grid a.room::after
 html main .hj-ghub{margin-top:0}
 @media (min-width:1100px){html main .hj-bento .bn-a .grid.grid.grid,html main .hj-bento .bn-d .grid.grid.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:560px){html main .hj-bento .grid.grid.grid{grid-template-columns:1fr!important}}
+/* 첫 화면 '기초 학습' 판: 성격별 줄(날마다·수학·국어·한자·그 밖에) — 2026-11-29 */
+html main .hj-bento .bn-g{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:0 8px;padding:4px 0}
+html main .hj-bento .bn-g+.bn-g{border-top:1px dashed var(--line)}
+html main .hj-bento .bn-gl{font-size:14px;font-weight:700;color:var(--soft);padding-left:6px;letter-spacing:-.02em;word-break:keep-all}
+html main .hj-bento .bn-a .bn-g .grid.grid.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:1099px){html main .hj-bento .bn-a .bn-g .grid.grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:560px){html main .hj-bento .bn-g{grid-template-columns:1fr}html main .hj-bento .bn-gl{padding:8px 6px 0}html main .hj-bento .bn-a .bn-g .grid.grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 /* 메뉴 항목 옆 짧은 표시(추천 학년 · 쓰는 방식) — 2026-10-29 */
 html .card.room .hj-mt{font-size:14px;font-weight:600;color:var(--soft,#5B6474);margin-left:10px;white-space:nowrap}
