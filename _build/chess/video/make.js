@@ -3,14 +3,15 @@
    학습관 원본(mN.js: 설명·예시·따라 하기·연습 gen)과 지도서 글(book/guide_mN.py: 자주 하는 실수·발문),
    손으로 쓰는 말(video/extra_mN.js: 여는 말·덧붙임 설명·어린이 말투 실수·생각 예시)로 장면 목록을 만들고,
    학습관과 같은 판 그림(board.js)을 크로미움으로 한 장면씩 찍어 ffmpeg로 이어 붙임.
-   나오는 것: <id>.mp4(1920×1080, 자막 그려 넣음, 소리 없음) · <id>.srt(자막) · <id>_대본.md(읽을 말 + 장면) · <id>_챕터.txt(유튜브 챕터)
-   읽는 빠르기 CPS(1초에 글자 수, 띄어쓰기 뺌) — 목소리를 넣을 때 실제 길이에 맞춰 바꿈. */
+   나오는 것: <id>.mp4(1920×1080, 자막 그려 넣음, 읽어 주는 소리) · <id>.srt(자막) · <id>_대본.md(읽을 말과 시각) · <id>_챕터.txt(유튜브 챕터)
+   소리는 tts.py(문장 하나씩), 장면 길이 = 그 문장 소리 길이 + 0.5초. 자막은 문장을 자르지 않고 어절 단위로 줄만 바꿈(wrap).
+   목소리 바꾸기: VOICE=ko-KR-InJoonNeural node make.js …  · 생각할 시간에는 1초마다 짧은 '띵' 소리. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), cp = require('child_process');
 const HERE = __dirname, CHESS = path.join(HERE, '..');
 const [MID = 'm1', LID = 'board64', OUTARG] = process.argv.slice(2);
 const OUT = OUTARG || path.join(HERE, 'out');
-const CPS = 4.2, THINK = 5;
+const THINK = 5;
 const CHAPS = ['여는 말', '배워요', '예시로 보기', '같이 풀어 봐요', '자주 하는 실수', '생각해 봐요', '정리'];
 
 /* ---- 학습관 원본 읽기 ---- */
@@ -41,24 +42,41 @@ const R = {
 
 /* ---- 글 다루기 ---- */
 const plain = s => String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-const secs = s => Math.max(2.2, plain(s).replace(/\s/g, '').length / CPS + 0.8);
-function sentences(html) { return String(html).split(/(?<=[.!?])\s+(?![^<]*>)/).map(s => s.trim()).filter(Boolean); }
-/* 자막 한 줄은 34자 안팎 — 길면 띄어쓰기·쉼표 자리에서 나눔 */
-function chunks(t) {
-  t = plain(t); if (t.length <= 36) return [t];
-  const out = []; let rest = t;
-  while (rest.length > 36) { let cut = -1; for (let i = Math.min(36, rest.length - 6); i > 12; i--) if (rest[i] === ' ') { cut = i; if (/[,.!?]/.test(rest[i - 1])) break; if (i < 28) break; }
-    if (cut < 0) cut = 34; out.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim(); }
-  if (rest) out.push(rest); return out;
+const RD = { a: '에이', b: '비', c: '씨', d: '디', e: '이', f: '에프', g: '지', h: '에이치' }, KO = ['일', '이', '삼', '사', '오', '육', '칠', '팔'];
+/* 읽어 줄 말: 기호를 말로 바꿈(칸 이름 e4 → 이 사, 8 × 8 = 64 → 8 곱하기 8은 64) */
+function speech(t) {
+  return plain(t).replace(/(\d+)\s*×\s*(\d+)\s*=\s*(\d+)/g, '$1 곱하기 $2는 $3').replace(/×/g, ' 곱하기 ')
+    .replace(/\b([a-h])([1-8])\b/g, (m, f, r) => RD[f] + ' ' + KO[+r - 1]).replace(/\s*→\s*/g, ', ').replace(/…/g, ', ').replace(/[‘’“”]/g, '');
 }
+function sentences(html) { return String(html).split(/(?<=[.!?])\s+(?![^<]*>)/).map(s => s.trim()).filter(Boolean); }
+/* 자막 줄바꿈: 한 줄 38칸(한글 1칸, 숫자·영문·띄어쓰기 0.55칸) 안에서 어절 단위로, 줄 길이가 고르게, 쉼표·마침표 뒤를 먼저 */
+const W = c => /[\u3131-\uD79D]/.test(c) ? 1 : 0.55, wid = t => [...t].reduce((a, c) => a + W(c), 0), LINE = 38;
+function wrap(t) {
+  t = plain(t); if (wid(t) <= LINE) return [t];
+  const w = t.split(' '), n = w.length, best = { s: 1e9, l: null };
+  const nl = wid(t) <= LINE * 2 ? 2 : 3;
+  function rec(i, k, acc) {
+    if (k === 1) { const l = acc.concat([w.slice(i).join(' ')]); score(l); return; }
+    for (let j = i + 1; j < n; j++) rec(j, k - 1, acc.concat([w.slice(i, j).join(' ')]));
+  }
+  function score(l) { const ws = l.map(wid); if (Math.max(...ws) > LINE + 2) return;
+    let s = Math.max(...ws) - Math.min(...ws); l.slice(0, -1).forEach(x => { const lw = x.split(' ').pop(); if (/[,.!?]$/.test(x)) s -= 6; else if (/(고|도|서|면|며|는데|지만|니까|려고)$/.test(lw)) s -= 3; if (/^[0-9]+$|^[a-h][1-8]$/.test(lw) || HOLD.test(lw)) s += 8; });
+    if (s < best.s) { best.s = s; best.l = l; } }
+  rec(0, nl, []);
+  return best.l || [t];
+}
+/* 뒤 낱말과 떨어지면 어색한 꾸미는 말(이 뒤에서는 줄을 바꾸지 않음) */
+const HOLD = /^(모두|몇|한|두|세|네|이|그|저|다|안|못|잘|더|가장|바로|아무|어느|무슨|같은|모든|이런|그런|어떤|옆으로|위아래로)$/;
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const hintText = h => typeof h === 'string' ? h : h && h.text || '';
 const hintMarks = hs => { let m = null; (hs || []).forEach(h => { if (h && h.marks) m = h.marks; }); return m; };
 
 /* ---- 장면 목록 ---- */
 const SC = []; let chap = 0;
 const base = () => ({ badge: no + '마당 · ' + (li + 1) + '차시', title: L.title, chaps: CHAPS, chap });
-/* 말하는 장면: 읽을 글(자막) 하나에 그림 하나. 길면 자막만 나눔 */
-function say(view, narr) { chunks(narr).forEach(c => SC.push(Object.assign(base(), view, { sub: c, dur: secs(c), narr: c }))); }
+/* 말하는 장면: 문장 하나를 읽는 동안 그림 하나(문장은 자르지 않고 자막에서 줄만 바꿈). 길이는 읽어 주는 소리 길이로 나중에 정함 */
+function say(view, narr) { const t = plain(narr); if (!t) return; SC.push(Object.assign(base(), view, { sub: wrap(t).map(esc).join('<br>'), subTxt: wrap(t).join('\n'), narr: t, tts: speech(t), dur: 0 })); }
+function silent(view, dur, sub, snd) { SC.push(Object.assign(base(), view, { sub: sub ? esc(sub) : '', subTxt: sub || '', narr: '', dur, snd })); }
 function lines(head, html, board) { const ls = sentences(html); ls.forEach((s, i) => say({ head, lines: ls, hl: i, board }, s)); }
 function boardOf(b) { return b ? Object.assign({ coords: true }, b) : null; }
 
@@ -73,7 +91,7 @@ function screenScenes(s, head) {
       if (f.mv) { const p = CH.board(typeof b.pos === 'string' ? b.pos.split(' ')[0] : '8/8/8/8/8/8/8/8'); p[CH.idx(f.mv[1])] = p[CH.idx(f.mv[0])]; p[CH.idx(f.mv[0])] = '.'; b.pos = p; b.arrows = (b.arrows || []).concat([[f.mv[0], f.mv[1]]]); }
       const cap = f.cap || '';
       if (cap) say({ head, lines: ls, hl: ls.length - 1, board: b, frameCap: cap }, cap);
-      else SC.push(Object.assign(base(), { head, lines: ls, hl: ls.length - 1, board: b, sub: '', dur: 2.2, narr: '' }));
+      else silent({ head, lines: ls, hl: ls.length - 1, board: b }, 2.2);
     });
   }
 }
@@ -85,7 +103,7 @@ function quiz(T, head, think, first) {
   say(ask, plain(q));
   if (think) {
     if (first) say(Object.assign({}, ask), '영상을 잠깐 멈추고 생각해 봐도 좋아요.');
-    for (let k = THINK; k >= 1; k--) SC.push(Object.assign(base(), ask, { count: k, sub: '생각해 봐요 … ' + k, dur: 1, narr: '' }));
+    for (let k = THINK; k >= 1; k--) silent(Object.assign({}, ask, { count: k }), 1, '생각해 봐요 … ' + k, 'tick');
   }
   let ansText, why = (T.hint || []).map(hintText).filter(t => t && !/반짝/.test(t) && !/[?？]\s*$/.test(plain(t))).join(' '), marks = Object.assign({}, b && b.marks);
   if (T.type === 'pick') ansText = '정답은 <b>' + T.ans + '</b>' + window.PIECES.jo(T.ans, '이에요').slice(T.ans.length) + '.';
@@ -150,7 +168,7 @@ chap = 5;
 (G.ask || []).forEach((a, i) => {
   const head = '생각해 봐요 ' + (i + 1), v = { head, q: a, board: boardOf(scr[0] && scr[0].board) };
   say(v, a);
-  for (let k = THINK + 3; k >= 1; k--) SC.push(Object.assign(base(), v, { count: k, sub: '생각해 봐요 … ' + k, dur: 1, narr: '' }));
+  for (let k = THINK + 3; k >= 1; k--) silent(Object.assign({}, v, { count: k }), 1, '생각해 봐요 … ' + k, 'tick');
   const ans = (X.askAns || [])[i];
   if (ans) { const r = Object.assign({}, v, { why: '<b>생각 예시</b> ' + ans }); sentences(ans).forEach(s => say(r, s)); }
 });
@@ -170,36 +188,58 @@ say({ card: cardEnd }, 'QR 코드를 찍으면 체스 학습관에서 오늘 배
 if (page) say({ card: cardEnd }, '교재로 공부하는 친구는 학생용 교재 ' + no + '권 ' + page + '쪽을 펴 보세요.');
 if (NEXT) say({ card: cardEnd }, '다음 시간에는 ‘' + NEXT.title + '’을 배워요. 오늘도 수고했어요!');
 
+/* ---- 읽어 주는 소리: 같은 말은 한 번만 만들고(글로 이름을 정함), 장면 길이 = 소리 길이 + 쉼 ---- */
+const crypto = require('crypto');
+const AU = path.join(OUT, 'tts'); fs.mkdirSync(AU, { recursive: true });
+const VOICE = process.env.VOICE || 'ko-KR-SunHiNeural';
+const idOf = t => crypto.createHash('md5').update(VOICE + '|' + t).digest('hex').slice(0, 16);
+const want = {}; SC.forEach(S => { if (S.tts) { S.aid = idOf(S.tts); want[S.aid] = S.tts; } });
+fs.writeFileSync(path.join(OUT, 'tts_' + LID + '.json'), JSON.stringify(Object.keys(want).map(id => ({ id, text: want[id] }))));
+cp.execFileSync('python3', [path.join(HERE, 'tts.py'), path.join(OUT, 'tts_' + LID + '.json'), AU], { stdio: 'inherit', env: Object.assign({}, process.env, { VOICE }) });
+const adur = {}; Object.keys(want).forEach(id => { adur[id] = +cp.execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(AU, id + '.mp3')]).toString().trim(); });
+const GAP = 0.5; /* 문장 사이 쉼(초) */
+SC.forEach((S, i) => { if (S.aid) { const next = SC[i + 1]; S.dur = Math.round((adur[S.aid] + GAP + (next && next.chap !== S.chap ? 0.6 : 0)) * 100) / 100; } });
+
 /* ---- 찍기 ---- */
 (async () => {
   const { chromium } = require(path.join(cp.execSync('npm root -g').toString().trim(), 'playwright'));
   const FR = path.join(OUT, 'frames_' + LID); fs.rmSync(FR, { recursive: true, force: true }); fs.mkdirSync(FR, { recursive: true });
+  const SG = path.join(OUT, 'seg_' + LID); fs.rmSync(SG, { recursive: true, force: true }); fs.mkdirSync(SG, { recursive: true });
   const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1920, height: 1080 } });
   await pg.goto('file://' + path.join(HERE, 'stage.html'));
   for (const f of ['rules.js', 'pieces.js', 'board.js']) await pg.addScriptTag({ path: path.join(CHESS, f) });
   await pg.evaluate(() => document.fonts.ready);
-  const list = []; let t = 0; const srt = []; const md = []; const chapAt = {};
+  const list = [], alist = []; let t = 0; const srt = []; const md = []; const chapAt = {};
   for (let i = 0; i < SC.length; i++) {
-    const S = SC[i], file = path.join(FR, String(i).padStart(4, '0') + '.png');
+    const S = SC[i], nm = String(i).padStart(4, '0'), file = path.join(FR, nm + '.png'), seg = path.join(SG, nm + '.wav');
     await pg.evaluate(s => window.render(s), S);
     if (i === 0) await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: file });
+    /* 이 장면의 소리: 읽는 말(뒤는 조용히) / 째깍 소리 / 조용히 — 길이를 장면과 똑같이 맞춤 */
+    const D = S.dur.toFixed(3);
+    if (S.aid) cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(AU, S.aid + '.mp3'), '-af', 'apad', '-t', D, '-ar', '44100', '-ac', '1', seg]);
+    else if (S.snd === 'tick') cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=880:duration=0.07', '-af', 'volume=0.25,apad', '-t', D, '-ar', '44100', '-ac', '1', seg]);
+    else cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', D, seg]);
+    alist.push("file '" + seg + "'");
     if (!(S.chap in chapAt)) chapAt[S.chap] = t;
-    list.push("file '" + file + "'\nduration " + S.dur.toFixed(2));
-    if (S.sub) srt.push([t, t + S.dur, S.sub]);
+    list.push("file '" + file + "'\nduration " + D);
+    if (S.subTxt) srt.push([t, t + S.dur, S.subTxt]);
     if (S.narr) md.push('- `' + fmt(t) + '` ' + S.narr);
     t += S.dur;
   }
   await br.close();
   list.push("file '" + path.join(FR, String(SC.length - 1).padStart(4, '0') + '.png') + "'");
   fs.writeFileSync(path.join(OUT, 'list_' + LID + '.txt'), list.join('\n'));
-  const mp4 = path.join(OUT, LID + '.mp4');
-  cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'list_' + LID + '.txt'), '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-movflags', '+faststart', mp4]);
+  fs.writeFileSync(path.join(OUT, 'alist_' + LID + '.txt'), alist.join('\n'));
+  const wav = path.join(OUT, LID + '_소리.wav'), mp4 = path.join(OUT, LID + '.mp4');
+  cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'alist_' + LID + '.txt'), '-c', 'copy', wav]);
+  cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'list_' + LID + '.txt'), '-i', wav,
+    '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-shortest', '-movflags', '+faststart', mp4]);
   function ts(x) { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), s = Math.floor(x % 60), ms = Math.round((x % 1) * 1000); return [h, m, s].map(v => String(v).padStart(2, '0')).join(':') + ',' + String(ms).padStart(3, '0'); }
   function fmt(x) { return Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0'); }
   fs.writeFileSync(path.join(OUT, LID + '.srt'), srt.map((s, i) => (i + 1) + '\n' + ts(s[0]) + ' --> ' + ts(s[1]) + '\n' + s[2] + '\n').join('\n'));
   const chapTxt = CHAPS.map((c, i) => i in chapAt ? fmt(chapAt[i]) + ' ' + c : null).filter(Boolean).join('\n');
   fs.writeFileSync(path.join(OUT, LID + '_챕터.txt'), chapTxt + '\n');
-  fs.writeFileSync(path.join(OUT, LID + '_대본.md'), '# ' + no + '마당 ' + (li + 1) + '차시 ' + L.title + ' — 대본\n\n영상 길이 ' + fmt(t) + ' (1초에 ' + CPS + '글자로 읽는다고 잡은 길이)\n\n## 유튜브 챕터\n\n```\n' + chapTxt + '\n```\n\n## 읽을 말\n\n' + md.join('\n') + '\n');
+  fs.writeFileSync(path.join(OUT, LID + '_대본.md'), '# ' + no + '마당 ' + (li + 1) + '차시 ' + L.title + ' — 대본\n\n영상 길이 ' + fmt(t) + ' (목소리 ' + VOICE + ')\n\n## 유튜브 챕터\n\n```\n' + chapTxt + '\n```\n\n## 읽을 말\n\n' + md.join('\n') + '\n');
   console.log('장면', SC.length, '· 길이', fmt(t), '→', mp4);
 })().catch(e => { console.error(e); process.exit(1); });
