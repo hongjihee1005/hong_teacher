@@ -2874,7 +2874,8 @@ window.STUDY = function (G) {
   function pick(name, L, s, k) { var n = L.length, P = perm(name, n), d = ((dayNo(s) * (k || 1)) % n + n) % n; return L[P[d]] }
   function day(s) {
     var o = { m: AR.daily(G, s), w: [], p: pick('p', D0.prov, s), s: D0.saja.length ? pick('s', D0.saja, s) : null, e: [] };
-    D0.subj.forEach(function (sb) { var w = pick('w' + sb[0], sb[1], s); o.w.push({ sb: sb[0], w: w[0], m: w[1] }) });
+    var skip = G <= 2 ? ((dayNo(s) % 3) + 3) % 3 : -1;   // 1·2학년은 하루에 두 과목(국어·수학·통합 중 날마다 하나씩 돌아가며 쉼 — 칸을 크게 하려고)
+    D0.subj.forEach(function (sb, i) { if (i === skip) return; var w = pick('w' + sb[0], sb[1], s); o.w.push({ sb: sb[0], w: w[0], m: w[1] }) });
     var P = perm('e', D0.en.length), d0 = dayNo(s) * 5; for (var i = 0; i < 5 && D0.en.length; i++) o.e.push(D0.en[P[((d0 + i) % D0.en.length + D0.en.length) % D0.en.length]]);
     return o;
   }
@@ -3007,7 +3008,7 @@ window.STUDY = function (G) {
   function boxRow(t, n, fill) { var h = '<div class="sdp-bx' + (fill ? ' tr' : '') + '">'; for (var i = 0; i < n; i++) h += '<i>' + (fill && t[i] && t[i] !== ' ' ? esc(t[i]) : '') + '</i>'; return h + '</div>' }
   function bx(t, n) { return '<div class="sdp-bxs">' + rows(t, n).map(function (r) { return boxRow(r, n, 1) + boxRow('', n) }).join('') + '</div>' }
   function copyPage(s, cell) {
-    var o = day(s), box = G <= 2, c = cell || 11.5, nTag = Math.floor((182 - 15) / c), nFull = Math.floor(182 / c), no = 1;
+    var o = day(s), box = G <= 2, c = cell || 13.5, nTag = Math.floor((182 - 15) / c), nFull = Math.floor(182 / c), no = 1;
     var tw = function (t, tag) { return box ? bx(t, tag ? nTag : nFull) : tr(t) };
     var last = CIR[K.length - 1];
     var h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + (box ? ' box' : '') + '" data-s="' + s + '" style="--bx:' + c + 'mm">' + head(s, '② ~ ' + last + ' 흐린 글씨를 따라 쓰고, 아래 빈 ' + (box ? '칸' : '줄') + '에 한 번 더 써요 (속담' + (o.s ? '·사자성어' : '') + '는 뜻을 써요)', '');
@@ -3029,7 +3030,7 @@ window.STUDY = function (G) {
     o.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;width:182mm';
     o.querySelectorAll('.sdp').forEach(function (sh) {
       if (sh.classList.contains('box')) {   // 칸 공책: 칸 크기를 10mm에서 8mm까지 줄이며 다시 그림
-        for (var c = 11.5; c > 9.5 && sh.scrollHeight > 262 * mm; c -= .5) { var t = document.createElement('div'); t.innerHTML = copyPage(sh.dataset.s, c - .5); var nw = t.firstChild; sh.replaceWith(nw); sh = nw }
+        for (var c = 13.5; c > 11.5 && sh.scrollHeight > 262 * mm; c -= .5) { var t = document.createElement('div'); t.innerHTML = copyPage(sh.dataset.s, c - .5); var nw = t.firstChild; sh.replaceWith(nw); sh = nw }
         return;
       }
       var b = BAND[Math.ceil(G / 2)].slice();
