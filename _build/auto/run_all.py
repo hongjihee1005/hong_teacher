@@ -87,6 +87,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('공통 기초연산', '_build/arith/', ['common/arith/[!i]*.html'], [('.', ['_build/arith/build.py'])]),
     ('공통 받아쓰기·맞춤법', '_build/dictation/', ['common/dictation/g*.html', 'grade*/korean/dictation/index.html'], [('.', ['_build/dictation/build.py'])]),
     ('공통 속담·관용어·사자성어', '_build/words/', ['common/words/[!i]*.html'], [('.', ['_build/words/build.py'])]),
+    ('기초 학습 타자 연습', ('_build/typing/', '_build/words/data/proverb.txt', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['common/typing/[!i]*.html'], [('.', ['_build/typing/build.py'])]),
     ('프로젝트 세계시민교육', '_build/gced/', ['project/global/t*.html'], [('.', ['_build/gced/build.py'])]),
     ('프로젝트 독서교육', '_build/reading/', ['project/reading/[!i]*.html'], [('.', ['_build/reading/build.py'])]),
     ('기타 교과수학게임', ('_build/mathgame/', '_build/arith/skills.js'), ['project/mathgame/g*.html'], [('.', ['_build/mathgame/build.py'])]),
