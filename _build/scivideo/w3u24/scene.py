@@ -33,7 +33,7 @@ from kit_w3u2 import WordScene, text_card
 # 그림 위 자리(원본 1920×1080 픽셀) — 그림이 들어오면 열어 보고 맞춤
 P = {
     "thermo": (960, 540),
-    "arm_patch": (1000, 480),
+    "arm_patch": (815, 485),
     "elbow": (980, 450),
     "foam": (960, 560),
     "window": (960, 450),
