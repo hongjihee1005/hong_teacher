@@ -32,7 +32,7 @@ import firstkit as F
 from kit_w3u2 import WordScene, text_card
 
 P = {
-    "ice": (900, 330), "water": (900, 700), "melt": (1500, 820),
+    "ice": (736, 480), "water": (768, 700), "melt": (1312, 784),
     "tray_bump": (960, 420),
     "towel": (900, 450),
     "bubble": (960, 600),

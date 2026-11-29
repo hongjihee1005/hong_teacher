@@ -39,7 +39,7 @@ P = {
     "fridge_mag": (1030, 864),
     "fish_clip": (955, 450),
     "compass_red": (944, 400),
-    "aq_out": (900, 540), "aq_in": (1050, 540),
+    "aq_out": (520, 520), "aq_in": (850, 520),
 }
 
 
@@ -260,8 +260,8 @@ class W4U11(WordScene):
         ph = F.photo("w4u11/aquarium", height=4.5).move_to([0, 0.05, 0])
         self.say("어항 청소 도구", "어항 청소 도구예요. 어항 밖의 자석을 움직이면 안쪽 스펀지 속 자석이 따라 움직여요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a1, t1 = F.callout(ph, P["aq_out"], "밖의 자석", to=(-2.4, 1.1), size=34)
-        a2, t2 = F.callout(ph, P["aq_in"], "안쪽 자석", to=(2.4, 1.1), size=34, color=BLUE)
+        a1, t1 = F.callout(ph, P["aq_out"], "밖의 자석", to=(-1.3, 1.3), size=34)
+        a2, t2 = F.callout(ph, P["aq_in"], "안쪽 자석", to=(2.3, 1.2), size=34, color=BLUE)
         self.play(GrowArrow(a1), FadeIn(t1), GrowArrow(a2), FadeIn(t2), run_time=0.7)
         self.say(f"{b_('다른 극')}끼리 끌어당겨 손을 대지 않고 닦아요",
                  "서로 다른 극끼리 마주 보아 끌어당기는 힘을 이용해요. 직접 손을 대지 않고 어항 안쪽 면을 닦을 수 있어요.")
