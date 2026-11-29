@@ -41,6 +41,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#FBF6EE;font-fam
 .tag.bad{background:#C9463B}.tag.good{background:#2E9A58}
 #sub{position:absolute;left:0;bottom:0;width:1920px;min-height:150px;background:rgba(42,33,27,.94);color:#fff;font-size:44px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:14px 80px;text-align:center;line-height:1.38;word-break:keep-all}
 #sub:empty{display:none}
+.nw{white-space:nowrap}
 /* 제목 장면·끝 장면 */
 #card{position:absolute;inset:96px 0 150px 0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
 body.card #card{display:flex}
@@ -51,7 +52,7 @@ body.card #boardBox,body.card #panel{display:none}
 #card .g b{color:#B4610F}
 #card .row{display:flex;gap:60px;align-items:center}
 #card img{width:260px;height:260px;image-rendering:pixelated;background:#fff;padding:14px;border-radius:16px}
-#card .info{font-size:38px;line-height:1.7;text-align:left;font-weight:600}
+#card .info{min-width:700px;font-size:38px;line-height:1.7;text-align:left;font-weight:600}
 </style></head><body>
 <div id="top"><span id="badge"></span><span id="title"></span><div id="chaps"></div></div>
 <div id="boardBox"></div>
@@ -65,7 +66,7 @@ window.render = function (S) {
   $('chaps').innerHTML = S.chaps.map(function (c, i) { return '<span class="' + (i === S.chap ? 'on' : i < S.chap ? 'done' : '') + '">' + c + '</span>'; }).join('');
   $('sub').innerHTML = S.sub || '';
   document.body.className = S.card ? 'card' : '';
-  if (S.card) { $('card').innerHTML = S.card; return; }
+  if (S.card) { $('card').innerHTML = S.card; keepAll($('card')); return; }
   if (!window._bv) window._bv = CB.make($('boardBox'), {});
   if (S.board) { $('boardBox').style.visibility = 'visible'; window._bv.set(S.board); } else $('boardBox').style.visibility = 'hidden';
   var h = '<div id="head">' + S.head + '</div>';
@@ -77,6 +78,52 @@ window.render = function (S) {
   if (S.why) h += '<div id="why">' + S.why + '</div>';
   if (S.mis) h += S.mis;
   $('panel').innerHTML = h;
+  keepAll($('panel'));
 };
+/* 줄바꿈(자막과 같은 규칙): 한 줄에 들어가면 그대로. 넘치면 어절 단위로, 줄 길이를 고르게 하되
+   문장 끝(. ! ?) 뒤 > 쉼표 뒤 > '~고·~면·~서' 뒤에서 바꾸고, '모두·몇·한 …' 뒤나 '수·것·때 …' 앞에서는 바꾸지 않음 */
+var HOLD = /^(모두|몇|한|두|세|네|이|그|저|다|안|못|잘|더|가장|바로|아무|어느|무슨|같은|모든|이런|그런|어떤|옆으로|위아래로|오른쪽|왼쪽)$/;
+var BOUND = /^(수|것|때|줄|데|만큼|뿐|번|개|칸|쪽|봐|보세요|봐요|해요|있어요|없어요|있는|없는|줘|주세요|돼요|된)/;
+function tokens(html) {   /* 띄어쓰기로 나누되 <b>…</b> 안의 띄어쓰기는 묶음 */
+  var out = [], cur = '', open = 0;
+  html.split(/ +/).forEach(function (w) { cur = cur ? cur + ' ' + w : w; open += (w.match(/<b>/g) || []).length - (w.match(/<\/b>/g) || []).length; if (open <= 0) { out.push(cur); cur = ''; open = 0; } });
+  if (cur) out.push(cur); return out;
+}
+var meter;
+function widthOf(html, el) {
+  if (!meter) { meter = document.createElement('span'); meter.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0'; document.body.appendChild(meter); }
+  var cs = getComputedStyle(el); meter.style.font = cs.font; meter.style.letterSpacing = cs.letterSpacing; meter.innerHTML = html; return meter.getBoundingClientRect().width;
+}
+function smart(seg, el, W, W1) {
+  if (W1 == null) W1 = W;
+  var tk = tokens(seg.trim()); if (tk.length < 2) return seg;
+  var ws = tk.map(function (t) { return widthOf(t, el); }), sp = widthOf('가 가', el) - 2 * widthOf('가', el);
+  var txt = tk.map(function (t) { return t.replace(/<[^>]*>/g, ''); });
+  function pen(i) {   /* i번째 낱말 뒤에서 바꿀 때 */
+    var a = txt[i], b = txt[i + 1] || '';
+    if (/[.!?]$/.test(a)) return -4e4; if (/,$/.test(a)) return -1.5e4;
+    var p = 0; if (/(고|도|서|면|며|는데|지만|니까|려고)$/.test(a)) p -= 6e3;
+    if (HOLD.test(a) || BOUND.test(b) || /^[0-9]+$/.test(a)) p += 9e4; return p;
+  }
+  var n = tk.length, best = [0], from = [-1];
+  for (var j = 1; j <= n; j++) { best[j] = Infinity;
+    for (var i = j - 1, w = 0; i >= 0; i--) { w += ws[i] + (i < j - 1 ? sp : 0); var Wl = i === 0 ? W1 : W; if (w > Wl) { if (i === 0) continue; else break; }
+      /* 줄마다: 남는 폭² + 줄 하나 늘 때마다 3만 + 너무 짧은 줄(폭의 35% 미만) 40만 + 바꾸는 자리 점수 */
+      var slack = Wl - w, c = best[i] + slack * slack / 40 + 3e4 + (w < Wl * 0.35 ? 4e5 : 0) + (j === n ? 0 : pen(j - 1));
+      if (c < best[j]) { best[j] = c; from[j] = i; } } }
+  if (best[n] === Infinity) return seg;
+  var lines = [], k = n; while (k > 0) { lines.unshift(tk.slice(from[k], k).join(' ')); k = from[k]; }
+  /* 줄 길이 고르게: 마지막 줄이 짧으면 위 DP가 이미 여유를 나눔 */
+  return lines.map(function (l) { return '<span class="nw">' + l + '</span>'; }).join('<br>');
+}
+function keepAll(root) {
+  [].forEach.call(root.querySelectorAll('#body p, #ans, #why, .mis, .g, .info'), function (el) {
+    if (el.dataset.nw) return; el.dataset.nw = 1;
+    var cs = getComputedStyle(el), W = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    var tag = el.querySelector('.tag'), pre = tag ? tag.outerHTML : '', body = el.innerHTML.replace(pre, '');
+    var W1 = tag ? W - tag.getBoundingClientRect().width - 12 : W;
+    el.innerHTML = pre + body.split(/<br\s*\/?>/).map(function (seg, i) { return widthOf(seg, el) <= (i ? W : W1) ? seg : smart(seg, el, W, i ? W : W1); }).join('<br>');
+  });
+}
 </script>
 </body></html>

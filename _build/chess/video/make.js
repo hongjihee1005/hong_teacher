@@ -59,8 +59,11 @@ function wrap(t) {
     if (k === 1) { const l = acc.concat([w.slice(i).join(' ')]); score(l); return; }
     for (let j = i + 1; j < n; j++) rec(j, k - 1, acc.concat([w.slice(i, j).join(' ')]));
   }
+  const sid = []; { let k = 0; w.forEach((x, i) => { sid.push(k); if (/[.!?]$/.test(x)) k++; }); }
+  const swid = {}; w.forEach((x, i) => { swid[sid[i]] = (swid[sid[i]] || 0) + wid(x) + 0.55; });
   function score(l) { const ws = l.map(wid); if (Math.max(...ws) > LINE + 2) return;
-    let s = Math.max(...ws) - Math.min(...ws); l.slice(0, -1).forEach(x => { const lw = x.split(' ').pop(); if (/[,.!?]$/.test(x)) s -= 6; else if (/(고|도|서|면|며|는데|지만|니까|려고)$/.test(lw)) s -= 3; if (/^[0-9]+$|^[a-h][1-8]$/.test(lw) || HOLD.test(lw)) s += 8; });
+    let s = Math.max(...ws) - Math.min(...ws); l.slice(0, -1).forEach(x => { const lw = x.split(' ').pop(); if (/[.!?]$/.test(x)) s -= 22; else if (/,$/.test(x)) s -= 6; else if (/(고|도|서|면|며|는데|지만|니까|려고)$/.test(lw)) s -= 3; if (/^[0-9]+$|^[a-h][1-8]$/.test(lw) || HOLD.test(lw)) s += 8; });
+    let at = 0; l.slice(0, -1).forEach(x => { at += x.split(' ').length; if (sid[at - 1] === sid[at] && swid[sid[at]] <= 26) s += 30; if (/^(수|것|때|줄|데|만큼|뿐|번|개|칸|쪽|봐|보세요|봐요|해요|있어요|없어요|있는|없는|줘|주세요|돼요|된)/.test(w[at] || '')) s += 20; });
     if (s < best.s) { best.s = s; best.l = l; } }
   rec(0, nl, []);
   return best.l || [t];
@@ -123,9 +126,9 @@ function quiz(T, head, think, first) {
 /* ① 여는 말 */
 chap = 0;
 const goal = L.goal || L.sum;
-const card0 = '<div class="k">' + no + '마당 ' + MD.title + ' · ' + (li + 1) + '차시</div><div class="t">' + L.title + '</div><div class="g">오늘의 목표 — ' + goal + '</div>';
+const card0 = '<div class="k">' + no + '마당 ' + MD.title + ' · ' + (li + 1) + '차시</div><div class="t">' + L.title + '</div><div class="g"><b>오늘의 목표</b><br>' + goal + '</div>';
 (X.intro || ['오늘은 ‘' + L.title + '’을 배워요.']).forEach(t => say({ card: card0 }, t));
-say({ card: card0 }, '오늘의 목표를 함께 읽어 봐요. ' + plain(goal));
+say({ card: card0 }, '오늘의 목표를 함께 읽어 봐요.'); sentences(goal).forEach(t => say({ card: card0 }, t));
 
 /* ② 배워요 · ③ 예시로 보기 (학습관 화면 차례대로, 덧붙임은 그 화면 뒤에) */
 const scr = L.screens || [];
@@ -209,12 +212,14 @@ SC.forEach((S, i) => { if (S.aid) { const next = SC[i + 1]; S.dur = Math.round((
   await pg.goto('file://' + path.join(HERE, 'stage.html'));
   for (const f of ['rules.js', 'pieces.js', 'board.js']) await pg.addScriptTag({ path: path.join(CHESS, f) });
   await pg.evaluate(() => document.fonts.ready);
-  const list = [], alist = []; let t = 0; const srt = []; const md = []; const chapAt = {};
+  const wraps = [], list = [], alist = []; let t = 0; const srt = []; const md = []; const chapAt = {};
   for (let i = 0; i < SC.length; i++) {
     const S = SC[i], nm = String(i).padStart(4, '0'), file = path.join(FR, nm + '.png'), seg = path.join(SG, nm + '.wav');
     await pg.evaluate(s => window.render(s), S);
     if (i === 0) await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: file });
+    const ws_ = await pg.evaluate(() => [].map.call(document.querySelectorAll('#body p, #ans, #why, .mis, .g, .info'), e => e.innerText));
+    wraps.push(...ws_.filter(x => x.includes('\n')));
     /* 이 장면의 소리: 읽는 말(뒤는 조용히) / 째깍 소리 / 조용히 — 길이를 장면과 똑같이 맞춤 */
     const D = S.dur.toFixed(3);
     if (S.aid) cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(AU, S.aid + '.mp3'), '-af', 'apad', '-t', D, '-ar', '44100', '-ac', '1', seg]);
@@ -241,5 +246,6 @@ SC.forEach((S, i) => { if (S.aid) { const next = SC[i + 1]; S.dur = Math.round((
   const chapTxt = CHAPS.map((c, i) => i in chapAt ? fmt(chapAt[i]) + ' ' + c : null).filter(Boolean).join('\n');
   fs.writeFileSync(path.join(OUT, LID + '_챕터.txt'), chapTxt + '\n');
   fs.writeFileSync(path.join(OUT, LID + '_대본.md'), '# ' + no + '마당 ' + (li + 1) + '차시 ' + L.title + ' — 대본\n\n영상 길이 ' + fmt(t) + ' (목소리 ' + VOICE + ')\n\n## 유튜브 챕터\n\n```\n' + chapTxt + '\n```\n\n## 읽을 말\n\n' + md.join('\n') + '\n');
+  fs.writeFileSync(path.join(OUT, LID + '_줄바꿈.txt'), [...new Set(wraps)].join('\n\n') + '\n\n--- 자막 ---\n' + srt.filter(x => x[2].includes('\n')).map(x => x[2]).join('\n\n') + '\n');
   console.log('장면', SC.length, '· 길이', fmt(t), '→', mp4);
 })().catch(e => { console.error(e); process.exit(1); });
