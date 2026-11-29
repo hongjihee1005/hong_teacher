@@ -508,6 +508,7 @@ grade1/ … grade6/
 ### 기타 › 수학게임 › 수학 교구실 (`project/mathtools/`, 2026-10-07)
 
 - 메뉴 `project/mathtools/index.html`(손으로 고치는 메뉴, 영역 3묶음: 수와 연산 · 도형과 측정 · 자료와 가능성) → 교구 8쪽: `base10`(수 모형: 백·십·일, 모으기·풀기) · `fracbar`(분수 막대: 1~12칸, 색칠, 기약분수) · `numline`(수직선: 0~10/20/100/1000·소수 한/두 자리·분수, 점 찍기, 뛰어 세기 화살표와 식) · `geoboard`(지오보드 5~11칸, 고무줄 도형, 넓이·둘레) · `pattern`(패턴 블록 6조각, 끌기·30° 돌리기·꼭짓점 붙기, 육각형=1 분수) · `angle`(각도기: 끌어 각 만들기, 예각·직각·둔각, 각 만들기 문제) · `clock`(시계: 바늘 끌기, ±분·시간, 시각 맞추기 문제) · `dice`(주사위 1·2개, 동전 1·2개, 1~1000번 던지기 → 표·막대그래프·설명).
+- **기초 학습에도 카드(2026-11-29 선생님 요청: 교육 프로그램이면서 기초 학습):** 기초 학습 메뉴 `common/index.html`(기초연산 다음)과 첫 화면 '기초 학습' 묶음에 '🧰 수학 교구실'·'📅 일일수학' 카드가 있습니다(주소는 그대로 `project/mathtools/`·`project/daily/`). 손으로 넣은 카드라 고친 뒤 `apply_theme.py`.
 - 교구 쪽: 교구 판(⛶ 크게 보기 = 전체 화면, 전자칠판용) · 쓰는 법 · 💡 수업 아이디어 · 어울리는 학년과 2022 개정 교육과정 영역(대강 맞춘 것). 기록은 남기지 않음.
 - **`project/mathtools/`의 index 말고는 직접 고치지 마세요.** 원본은 `_build/mathtools/`: 교구 목록 `tools.py`, 공통 틀 `page.html`·`page.css`·`shell.js`, 교구 `tools/<id>.js`(`window.TOOL = function (host, api)`, `api.bar(글)`)·`tools/<id>.css`.
   고친 뒤 `python3 _build/mathtools/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 교구를 더하면 `tools.py`·메뉴 카드·`run_all.py` 출력 목록을 고치고 `apply_theme.py`.
