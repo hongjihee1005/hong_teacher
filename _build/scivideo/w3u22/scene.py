@@ -105,7 +105,7 @@ class W3U22(WordScene):
         ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).move_to([3.7, 0.7, 0])
         res = M(f"육지 {o('＜')} 바다", 52).move_to([3.7, -1.0, 0])
         self.say("지구본에 붙임딱지를 붙여 세어 봐요",
-                 "지구본에 붙임딱지를 붙여 육지와 바다의 개수를 세어 봐요.")
+                 "지구본에 같은 크기의 붙임딱지를 붙여 육지와 바다의 개수를 세어 봐요.")
         self.play(FadeIn(grid, lag_ratio=0.01), run_time=1.2)
         self.say(f"육지 {land}장, 바다 {sea}장", f"붙임딱지가 육지 {land}장, 바다 {sea}장이었다면 바다가 훨씬 많아요.")
         self.play(FadeIn(bars, lag_ratio=0.3), run_time=0.8)
@@ -226,7 +226,7 @@ class W3U22(WordScene):
                         "밀물일 때 물에 잠기고, 썰물일 때 물 밖으로 드러나는 편평한 땅을 갯벌이라고 해요.",
                         sub_mean=f"밀물 때 잠기고 썰물 때 드러나는 {o('편평한 땅')}")
         ph = F.photo("w3u22/mudflat", height=4.5).move_to([0, 0.05, 0])
-        self.say("썰물 때 드러난 갯벌이에요", "썰물 때 드러난 갯벌이에요.")
+        self.say("썰물 때 드러난 갯벌이에요", "썰물 때 드러난 갯벌이에요. 갯벌은 주로 고운 흙인 펄로 되어 있어요.")
         self.play(FadeIn(ph), run_time=0.7)
         a, t = F.callout(ph, P["flat"], "갯벌", to=(2.4, 1.2))
         self.play(GrowArrow(a), FadeIn(t), run_time=0.6)
