@@ -126,7 +126,8 @@ function quiz(T, head, think, first) {
 /* ① 여는 말 */
 chap = 0;
 const goal = L.goal || L.sum;
-const card0 = '<div class="k">' + no + '마당 ' + MD.title + ' · ' + (li + 1) + '차시</div><div class="t">' + L.title + '</div><div class="g"><b>오늘의 목표</b><br>' + goal + '</div>';
+const BY = '<div class="by">만든 사람 <b>초등교사 홍지희</b></div>';
+const card0 = '<div class="k">' + no + '마당 ' + MD.title + ' · ' + (li + 1) + '차시</div><div class="t">' + L.title + '</div><div class="g"><b>오늘의 목표</b><br>' + goal + '</div>' + BY;
 (X.intro || ['오늘은 ‘' + L.title + '’을 배워요.']).forEach(t => say({ card: card0 }, t));
 say({ card: card0 }, '오늘의 목표를 함께 읽어 봐요.'); sentences(goal).forEach(t => say({ card: card0 }, t));
 
@@ -186,7 +187,7 @@ const qrData = 'data:image/png;base64,' + fs.readFileSync(qrPng).toString('base6
 const cardSum = '<div class="k">정리해요</div><div class="g">' + L.sum + '</div>';
 sentences(L.sum).forEach(s => say({ card: cardSum }, s));
 const cardEnd = '<div class="k">학습관에서 직접 해 봐요</div><div class="row"><img src="' + qrData + '"><div class="info">QR 코드를 찍으면<br><b>' + no + '마당 ' + (li + 1) + '차시</b>가 바로 열려요.' +
-  (page ? '<br>교재: 학생용 ' + no + '권 ' + page + '쪽' : '') + (NEXT ? '<br>다음 시간: <b>' + NEXT.title + '</b>' : '') + '</div></div>';
+  (page ? '<br>교재: 학생용 ' + no + '권 ' + page + '쪽' : '') + (NEXT ? '<br>다음 시간: <b>' + NEXT.title + '</b>' : '') + '</div></div>' + BY;
 say({ card: cardEnd }, 'QR 코드를 찍으면 체스 학습관에서 오늘 배운 것을 직접 해 볼 수 있어요.');
 if (page) say({ card: cardEnd }, '교재로 공부하는 친구는 학생용 교재 ' + no + '권 ' + page + '쪽을 펴 보세요.');
 if (NEXT) say({ card: cardEnd }, '다음 시간에는 ‘' + NEXT.title + '’을 배워요. 오늘도 수고했어요!');
