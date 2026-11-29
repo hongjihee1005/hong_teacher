@@ -153,28 +153,23 @@ window.STUDY = function (G) {
   }
   function tr(t, cls) { return '<div class="sdp-pair' + (cls ? ' ' + cls : '') + '"><p class="sdp-tr">' + esc(t) + '</p><p class="sdp-bl" aria-hidden="true">' + esc(t) + '</p></div>' }
   /* 1·2학년: 줄 대신 칸(한 글자에 한 칸) — 흐린 글씨 칸 줄 + 같은 칸 수의 빈 칸 줄. 낱말이 칸 줄 끝에서 잘리지 않게 나눔 */
-  function rows(t, n) {
+  function rows(t, n) {   // 원고지처럼 글자를 줄 끝까지 이어 쓰고, 줄 첫 칸에 오는 띄어쓰기 칸은 버림
     var out = [], cur = '';
-    t.split(' ').forEach(function (w) {
-      while (w.length > n) { if (cur) { out.push(cur); cur = '' } out.push(w.slice(0, n)); w = w.slice(n) }
-      if (!w) return;
-      var add = cur ? cur + ' ' + w : w;
-      if (add.length <= n) cur = add; else { out.push(cur); cur = w }
-    });
-    if (cur) out.push(cur);
+    for (var i = 0; i < t.length; i++) { var ch = t[i]; if (ch === ' ' && !cur) continue; cur += ch; if (cur.length === n) { out.push(cur); cur = '' } }
+    if (cur.trim()) out.push(cur);
     return out;
   }
   function boxRow(t, n, fill) { var h = '<div class="sdp-bx' + (fill ? ' tr' : '') + '">'; for (var i = 0; i < n; i++) h += '<i>' + (fill && t[i] && t[i] !== ' ' ? esc(t[i]) : '') + '</i>'; return h + '</div>' }
   function bx(t, n) { return '<div class="sdp-bxs">' + rows(t, n).map(function (r) { return boxRow(r, n, 1) + boxRow('', n) }).join('') + '</div>' }
   function copyPage(s, cell) {
-    var o = day(s), box = G <= 2, c = cell || 10, nTag = Math.floor((182 - 15) / c), nFull = Math.floor(182 / c), no = 1;
+    var o = day(s), box = G <= 2, c = cell || 11.5, nTag = Math.floor((182 - 15) / c), nFull = Math.floor(182 / c), no = 1;
     var tw = function (t, tag) { return box ? bx(t, tag ? nTag : nFull) : tr(t) };
     var last = CIR[K.length - 1];
-    var h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + (box ? ' box' : '') + '" data-s="' + s + '" style="--bx:' + c + 'mm">' + head(s, '② ~ ' + last + ' 흐린 글씨를 따라 쓰고, 아래 빈 ' + (box ? '칸' : '줄') + '에 한 번 더 써요', '');
+    var h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + (box ? ' box' : '') + '" data-s="' + s + '" style="--bx:' + c + 'mm">' + head(s, '② ~ ' + last + ' 흐린 글씨를 따라 쓰고, 아래 빈 ' + (box ? '칸' : '줄') + '에 한 번 더 써요 (속담' + (o.s ? '·사자성어' : '') + '는 뜻을 써요)', '');
     h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 교과 낱말과 뜻</p>';
-    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + tw(w.w + ' : ' + w.m, 1) + '</div>' });
-    h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 속담</p>' + tw(o.p[0] + ' : ' + o.p[1]);
-    if (o.s) h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 사자성어 <small><span class="sdp-hz">' + esc(o.s[1]) + '</span> · ' + esc(o.s[3]) + '</small></p>' + tw(o.s[0] + ' : ' + o.s[2]);
+    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + tw(w.w + ': ' + w.m, 1) + '</div>' });
+    h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 속담 <span class="sdp-say">' + esc(o.p[0]) + '</span></p>' + tw(o.p[1]);
+    if (o.s) h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 사자성어 <span class="sdp-say">' + esc(o.s[0]) + '</span> <small><span class="sdp-hz">' + esc(o.s[1]) + '</span> · ' + esc(o.s[3]) + '</small></p>' + tw(o.s[2]);
     if (o.e.length) {
       h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 영어 낱말 <small>흐린 글씨를 따라 쓰고 빈칸에 한 번 더</small></p><div class="sdp-en">';
       o.e.forEach(function (e) { h += '<div class="sdp-er"><span class="sdp-ew"><b lang="en">' + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"></span></div>' });
@@ -183,23 +178,24 @@ window.STUDY = function (G) {
     return h + '<p class="sh-ft">일일학습 · 초등교사 홍지희</p></div>';
   }
   /* 인쇄 전에 따라 쓰기 쪽이 A4 한 장(글 넓이 182mm, 높이 262mm)에 들어가는지 재고, 넘치는 날만 줄 높이·글자를 조금씩 줄임 */
-  var BAND = { 1: [11, 14.5, 13, 24], 2: [9.5, 13, 11.5, 21], 3: [8.5, 12, 10.5, 19] };
+  var BAND = { 1: [11, 14.5, 13, 24], 2: [11, 14, 12.5, 22], 3: [9.5, 12.5, 11, 20] }, MINLH = { 1: 10, 2: 9.5, 3: 8 };
   function fit() {
     var o = $('arOut'), keep = o.getAttribute('style') || '', mm = 96 / 25.4;
     o.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;width:182mm';
     o.querySelectorAll('.sdp').forEach(function (sh) {
       if (sh.classList.contains('box')) {   // 칸 공책: 칸 크기를 10mm에서 8mm까지 줄이며 다시 그림
-        for (var c = 10; c >= 8 && sh.scrollHeight > 250 * mm; c -= .5) { var t = document.createElement('div'); t.innerHTML = copyPage(sh.dataset.s, c - .5); var nw = t.firstChild; sh.replaceWith(nw); sh = nw }
+        for (var c = 11.5; c > 9.5 && sh.scrollHeight > 262 * mm; c -= .5) { var t = document.createElement('div'); t.innerHTML = copyPage(sh.dataset.s, c - .5); var nw = t.firstChild; sh.replaceWith(nw); sh = nw }
         return;
       }
       var b = BAND[Math.ceil(G / 2)].slice();
       function set() { sh.style.setProperty('--lh', b[0] + 'mm'); sh.style.setProperty('--fs', b[1] + 'pt'); sh.style.setProperty('--el', b[2] + 'mm'); sh.style.setProperty('--ef', b[3] + 'pt') }
       set();
-      for (var k = 0; k < 16 && sh.scrollHeight > 250 * mm && b[0] > 7.5; k++) { b[0] = Math.max(7.5, b[0] - .5); b[1] = Math.max(11, b[1] - .4); b[2] = Math.max(9.5, b[2] - .5); b[3] = Math.max(17, b[3] - .8); set() }
+      for (var k = 0; k < 16 && sh.scrollHeight > 262 * mm && b[0] > MINLH[Math.ceil(G / 2)]; k++) { b[0] = Math.max(MINLH[Math.ceil(G / 2)], b[0] - .5); b[1] = Math.max(11, b[1] - .4); b[2] = Math.max(9.5, b[2] - .5); b[3] = Math.max(17, b[3] - .8); set() }
     });
     o.setAttribute('style', keep);
   }
   function print(html) { X.out(html); fit() }
+  window.SDfit = function () { return [].map.call(document.querySelectorAll('#arOut .sdp'), function (sh) { return [sh.dataset.s, (sh.classList.contains('box') ? sh.style.getPropertyValue('--bx') : sh.style.getPropertyValue('--lh')), Math.round(sh.scrollHeight / (96 / 25.4))] }) };   // 점검용
   function week() { var d = parse(ymd), k = (d.getDay() + 6) % 7, mon = shift(ymd, -k), o = []; for (var i = 0; i < 5; i++) o.push(shift(mon, i)); return o }
   $('sdPrint').onclick = function () { print(mathPage(ymd) + copyPage(ymd)) };
   $('sdPrintKey').onclick = function () { X.out(mathPage(ymd, 1)) };

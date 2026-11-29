@@ -23,6 +23,17 @@ WD = ROOT / '_build' / 'words' / 'data'
 OUT = ROOT / 'common' / 'study'
 NAME = {'korean': '국어', 'math': '수학', 'together': '통합', 'social': '사회', 'science': '과학'}
 SUBJ = {g: (['korean', 'math', 'together'] if g <= 2 else ['korean', 'math', 'social', 'science']) for g in range(1, 7)}
+SPACE = {   # 타자 연습 낱말은 붙여 쓰므로, 일일학습에 보일 때는 띄어 씀(한글 맞춤법 제2항·사전 표기 기준)
+    '배경지식': '배경 지식', '장래희망': '장래 희망', '묶어세기': '묶어 세기',
+    '예방접종': '예방 접종', '상태변화': '상태 변화', '생명과학': '생명 과학', '생물요소': '생물 요소', '비생물요소': '비생물 요소',
+    '먹이사슬': '먹이 사슬', '먹이그물': '먹이 그물', '기후변화': '기후 변화', '탄소중립': '탄소 중립', '기상요소': '기상 요소',
+    '재생에너지': '재생 에너지', '리트머스종이': '리트머스 종이', '이동거리': '이동 거리', '증산작용': '증산 작용', '태양고도': '태양 고도',
+    '남중고도': '남중 고도', '태양에너지': '태양 에너지', '미래사회': '미래 사회', '완전탈바꿈': '완전 탈바꿈',
+    '세시풍속': '세시 풍속', '정월대보름': '정월 대보름', '통신수단': '통신 수단', '인문환경': '인문 환경', '디지털영상지도': '디지털 영상 지도',
+    '공공기관': '공공 기관', '지방자치': '지방 자치', '지방의회': '지방 의회', '경제활동': '경제 활동', '삼국통일': '삼국 통일',
+    '금속활자': '금속 활자', '세종대왕': '세종 대왕', '광개토대왕': '광개토 대왕', '비파형동검': '비파형 동검', '국민주권': '국민 주권',
+    '삼권분립': '삼권 분립', '경제성장': '경제 성장', '국제연합': '국제 연합', '세계시민': '세계 시민', '비정부기구': '비정부 기구',
+    '지속가능성': '지속 가능성', '본초자오선': '본초 자오선'}
 RANGE = {1: (0, 50), 2: (0, 75), 3: (25, 100), 4: (50, 125), 5: (75, 150), 6: (75, 150)}   # 속담·사자성어 150개 중
 EN = {1: [], 2: [], 3: [2, 3], 4: [3, 4], 5: [4, 5], 6: [5, 6]}                           # 영어 낱말 단계(1·2학년은 영어 없음 — 2026-11-29 선생님)
 SAJA = {g: g >= 5 for g in range(1, 7)}                                                     # 사자성어는 5·6학년만(1~4학년은 속담만)
@@ -78,6 +89,8 @@ def load():
         for x in M:
             if len(x) != 2 or not x[1].strip() or re.search(r'[A-Za-z0-9]', x[1]): bad.append(f'영어 뜻 이상: {x}')
         EW[int(n)] = [[a, b] for a, b in M]
+    allw = {x[0] for v in W.values() for x in v}
+    bad += [f'SPACE에 없는 낱말: {k}' for k in SPACE if k not in allw]
     if len(prov) != 150 or len(saja) != 150: bad.append('속담·사자성어 수')
     return bad, W, prov, saja, EW
 
@@ -85,7 +98,7 @@ def load():
 def page(g, W, prov, saja, EW):
     rd = lambda p: p.read_text(encoding='utf-8')
     a, b = RANGE[g]
-    sd = {'subj': [[k, W[(k, g)]] for k in SUBJ[g]], 'name': NAME, 'prov': prov[a:b], 'saja': saja[a:b] if SAJA[g] else [], 'en': [x for n in EN[g] for x in EW[n]]}
+    sd = {'subj': [[k, [[SPACE.get(a, a), m] for a, m in W[(k, g)]]] for k in SUBJ[g]], 'name': NAME, 'prov': prov[a:b], 'saja': saja[a:b] if SAJA[g] else [], 'en': [x for n in EN[g] for x in EW[n]]}
     data = json.dumps(sd, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': intro(g), 'DESC': f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', 'MAIN': rd(HERE / 'study.html'),
            'CSS': rd(AR / 'page.css').replace('{ACC}', '#2B6FB8') + '\n' + rd(HERE / 'study.css'), 'HEADSNIP': rd(OG / 'head_snip.html'),
