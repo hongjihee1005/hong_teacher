@@ -441,6 +441,15 @@ grade1/ … grade6/
 - **`ko·en·game.html`을 직접 고치지 마세요.** 원본은 `_build/typing/`: `build.py`(자료 읽기·점검·쪽 만들기), `page.html` + `body_practice.html`·`body_game.html`, `page.css`, `hangul.js`(조합), `app.js`(화면). `python3 _build/typing/build.py check`가 칠 수 없는 글자·띄어쓰기·겹침·편 수·게임 낱말 수, 그리고 모든 한글 글이 `hangul.js`로 똑같이 조합되는지(node) 점검합니다.
   고친 뒤 `python3 _build/typing/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음 — 속담 자료가 바뀌어도 다시 만듦). 메뉴 아이콘은 이미 있는 💻(laptop)·🌏(globe)·🎮(gamepad)를 씀(`icons.js`를 고치면 모든 메뉴 쪽이 다시 씌워지므로).
 
+### 기초 학습 메뉴 묶음·일일수학/일일학습 화면 (2026-11-29 선생님: '메뉴가 몰려 있어 헷갈림', '단추가 붙어 있고 모양이 비슷함')
+
+- `common/index.html`은 `<h2 class="sec-h">` 네 묶음: 📅 날마다 하기(일일학습·일일수학) · 🧮 수학(기초연산·수학 교구실) · 📖 국어·한자(받아쓰기·속담·한자) · 💻 그 밖의 기초(타자·음악이론). 첫 화면 '기초 학습' 판도 같은 네 줄(`<div class="bn-g"><span class="bn-gl">날마다</span><div class="grid hm5">…`, 모양은 `theme.css`의 '첫 화면 기초 학습 판'). 기초 학습에 방을 더하면 두 곳 모두 알맞은 줄에 넣고 `apply_theme.py`.
+- 메뉴 쪽은 제목 띠 바로 뒤에 `<h2>` 하나만 두면 제목 띠가 닫히지 않아 쪽 전체가 남색이 됨(일일학습·타자 연습 목록에서 생김 — h2를 빼서 고침). 묶음이 하나뿐이면 h2를 쓰지 말 것.
+- **일일수학·일일학습 단추**(`_build/arith/page.css` '단추 묶음 구분'): 날짜는 한 덩어리(◀ 전날 | 날짜 | 다음날 ▶, `.ar-seg`) + 글자 단추 '오늘로'로 제목 옆(`app.js`가 `main>h1`과 `.dy-dbar`를 `.ar-hrow`로 묶음), 채점하기는 10문제 맨 아래 하나(`dyGrade`·`sdGrade`), 정답 보기·처음부터는 밑줄 글자 단추(`.ar-lt` — `.ar-q`는 문제 칸 이름이라 쓰면 안 됨), 숫자판은 오른쪽 점선 단추, 인쇄 넷은 '🖨️ 인쇄' 이름표가 붙은 점선 상자(`.ar-bar.ar-pr`).
+- **보기·그림 문제:** 보기 번호(①~⑤)가 든 글 문제는 `qH`가 보기를 칸으로(`.ar-opts`·`.ar-opt`, `--n` = 보기 수, 칸을 눌러도 그 번호가 골라짐), 그림이 맨 앞인 글 문제는 그림 줄(`.ar-figrow`) 아래 글. 기초연산·일일수학·일일학습 모두.
+- **단위:** `skills.js`의 `gen`이 글 문제의 '몇 ○일까요'에서 단위를 읽어 `a.u`(mm·cm·m·km·mL·L·g·kg·cm²·cm³·%·°·초·분·개)를 붙임 → 답 칸 옆에 단위(`.ar-unit`), 정답 글에도 단위, 채점은 숫자만 써도·그 단위를 붙여 써도 맞음(다른 단위는 틀림, `UALT`).
+- 일일학습 따라 적기 칸은 뒤에 흐린 글씨(`.sd-gh`, 맞게 다 쓰면 사라짐), 소개 글은 항목을 `sd-nw`로 묶고 두 줄로(`build.py`의 `intro`).
+
 ### 기초 학습 › 일일학습 (`common/study/`, 2026-11-29)
 
 - 첫 화면 '기초 학습' 묶음과 `common/index.html`(타자 연습 다음)의 '📝 일일학습' 카드 → `common/study/index.html`(1~6학년 방, 손으로 고치는 메뉴) → `g1.html ~ g6.html`.
