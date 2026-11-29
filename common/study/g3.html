@@ -1,0 +1,1540 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3학년 일일학습 · 기초 학습 · 초등교사 홍지희</title>
+<meta name="description" content="초등 3학년 일일학습: 날마다 수학 10문제·교과 낱말과 뜻 따라 적기·속담·영어 낱말 다섯, 학습지 인쇄">
+<style>:root{--bg:#FFF8F0;--paper:#fff;--ink:#2A221C;--soft:#5C5047;--line:#EADCCB;--acc:#2B6FB8;--acc2:color-mix(in srgb,var(--acc) 14%,#fff);
+ --okc:#1F8A55;--noc:#C8402F;--keyc:#C8402F;
+ --display:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--body:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1A17;--paper:#2A2420;--ink:#F4ECE3;--soft:#CDBFB1;--line:#4A3F37;--acc2:color-mix(in srgb,var(--acc) 26%,#2A2420);--okc:#5CC98F;--noc:#F08A7A;--keyc:#F08A7A}}
+:root[data-theme="dark"]{--bg:#1E1A17;--paper:#2A2420;--ink:#F4ECE3;--soft:#CDBFB1;--line:#4A3F37;--acc2:color-mix(in srgb,var(--acc) 26%,#2A2420);--okc:#5CC98F;--noc:#F08A7A;--keyc:#F08A7A}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.9vw,20px);line-height:1.6;overflow-x:hidden}
+body,h1,h2,h3,p,li,span,div,button,a,small,b{word-break:keep-all;overflow-wrap:break-word}
+main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,36px)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,50px);margin:10px 0 0;line-height:1.2}
+.sub{color:var(--soft);margin:6px 0 14px}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+section{margin:14px 0}
+/* 영역 이동 */
+.ar-nav{display:flex;flex-wrap:wrap;gap:6px}
+.ar-nav a{text-decoration:none;color:inherit;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 13px;font-size:15px;font-weight:700}
+.ar-nav a[aria-current]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ar-nav a.rk{margin-left:auto}
+.ar-note{color:var(--soft);font-size:clamp(15px,1.5vw,18px);margin:6px 0 10px}
+/* 단추 */
+.ar-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ar-bar.ctr{justify-content:center}
+.ar-sp{flex:1}
+.ar-lab{font-weight:700;color:var(--soft)}
+.ar-grp{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ar-b{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:7px 16px;font-size:clamp(15px,1.5vw,18px);font-weight:700;min-height:44px}
+.ar-b:hover,.ar-b:focus-visible{border-color:var(--ink);outline:0}
+.ar-b.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.ar-b[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc)}
+.ar-b:disabled{opacity:.4;cursor:default}
+/* 단계 목록 */
+.ar-gh{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.8vw,32px);margin:22px 0 8px;border-bottom:3px solid var(--line);padding-bottom:2px}
+.ar-sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ar-sk{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px 14px;min-width:0}
+.ar-sk:hover,.ar-sk:focus-visible{border-color:var(--acc);outline:0}
+.ar-sk .no{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acc2);color:var(--acc);font-weight:800;font-size:18px}
+.ar-sk .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ar-sk b{font-size:clamp(18px,1.9vw,21px);line-height:1.35}
+.ar-sk small{color:var(--soft);font-size:15px;line-height:1.4}
+.ar-sk .eg{margin-top:4px;font-size:15px;color:var(--soft);overflow:hidden}
+.ar-sk .eg .ar-q{font-size:19px;min-height:0;gap:3px;justify-content:flex-start;color:var(--ink)}
+.ar-sk .eg .ar-vt{font-size:15px}
+.ar-sk .eg .ar-box{min-width:28px;height:24px}
+.ar-sk .rec{font-style:normal;font-size:14px;color:var(--okc);font-weight:700}
+/* 단계 보기 */
+/* 학년 페이지(g1.html …) 아래 '이 학년 급수 시험·일일수학' 바로 가기 */
+.ar-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:8px 0 6px}
+.ar-more a{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px 16px;color:var(--ink);text-decoration:none;min-width:0}
+.ar-more a:hover,.ar-more a:focus-visible{border-color:var(--acc);outline:0}
+.ar-more b{font-size:clamp(17px,1.7vw,20px)}.ar-more small{color:var(--soft);font-size:15px}
+.ar-skno{margin:12px 0 0;color:var(--acc);font-weight:700}
+.ar-skt{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.2vw,38px);margin:0;line-height:1.25}
+.ar-skt.sm{font-size:clamp(22px,2.6vw,30px)}
+.ar-tabs{display:flex;gap:6px;margin:12px 0 4px;border-bottom:3px solid var(--line)}
+.ar-tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;padding:8px 14px;font-weight:700;font-size:clamp(17px,1.7vw,20px);color:var(--soft)}
+.ar-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+/* 연습 */
+.ar-play{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:14px clamp(12px,3vw,28px) 18px}
+.ar-prog{height:10px;border-radius:99px;background:var(--acc2);overflow:hidden}
+.ar-prog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.ar-stat{display:flex;gap:16px;justify-content:space-between;font-weight:700;color:var(--soft);margin:6px 0 0;font-size:16px}
+.ar-ask{text-align:center;color:var(--soft);margin:10px 0 0;font-size:clamp(15px,1.5vw,18px)}
+.ar-stage{display:flex;justify-content:center;align-items:center;min-height:clamp(150px,26vh,250px);padding:10px 0;font-size:clamp(34px,6vw,60px)}
+.ar-stage .ar-q{font-size:inherit}
+.ar-stage .ar-q.vt{font-size:.82em}
+.ar-stage .ar-vt tr.va .ar-in{height:1.25em}
+body.sk-open main>h1,body.sk-open main>.sub{display:none}
+body.sk-open .ar-nav{margin-bottom:6px}
+.ar-stage.shake{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ar-msg{text-align:center;min-height:1.6em;font-weight:700;font-size:clamp(18px,2vw,24px);margin:0}
+.ar-msg.ok{color:var(--okc)}.ar-msg.no{color:var(--noc)}.ar-msg.near{color:#B07020}
+.ar-res{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:16px 20px;text-align:center}
+.ar-res .big{font-family:var(--display);font-size:clamp(26px,3.4vw,38px);margin:4px 0}
+.ar-res.pass{border-color:var(--okc)}.ar-res.fail{border-color:var(--noc)}
+.ar-res h3{margin:14px 0 6px}
+.ar-wr{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:0;margin:0;list-style:none}
+.ar-wr .ar-q{font-size:24px}
+/* 문제 모양 */
+.ar-q{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.22em;line-height:1.2;font-variant-numeric:tabular-nums}
+.ar-q.tx{font-size:.62em;gap:0}
+.ar-q.tx .ar-op{margin:0 .3em}
+.ar-hint{display:inline-block;font-size:.55em;font-weight:700;color:var(--acc);border:1.5px solid currentColor;border-radius:999px;padding:0 .55em;line-height:1.5;white-space:nowrap}
+.sh-ps .ar-hint{color:#5C5047}
+.ar-nm{font-weight:700;white-space:nowrap}
+.ar-op,.ar-pa{color:var(--soft);font-weight:700;padding:0 .04em}
+.ar-pa{margin:0 -.12em}
+.ar-tx{font-weight:600}
+.ar-dots{color:var(--soft)}
+.ar-fr{display:inline-flex;align-items:center;gap:.12em;font-weight:700;vertical-align:middle}
+.ar-fd{display:inline-flex;flex-direction:column;align-items:center;font-size:.72em;line-height:1.1}
+.ar-fd>span{padding:0 .18em}
+.ar-fd>span:first-child{border-bottom:.08em solid currentColor}
+.ar-key{color:var(--keyc);font-weight:800}
+.ar-key .ar-fd>span:first-child{border-color:var(--keyc)}
+.ar-box{display:inline-block;min-width:2.2em;height:1.15em;border:.06em solid var(--soft);border-radius:.14em;vertical-align:middle}
+.ar-box.fbx{min-width:3.4em;height:1.9em}
+.ar-circ{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border:.06em solid var(--soft);border-radius:50%;font-weight:800;color:var(--acc);line-height:1}
+.ar-line{display:inline-block;min-width:8em;border-bottom:.05em solid var(--soft);height:1em}
+/* 입력 */
+.ar-in{font:inherit;font-weight:800;color:var(--ink);background:var(--acc2);border:3px solid var(--acc);border-radius:.18em;text-align:center;padding:0 .1em;height:1.3em;width:3ch;max-width:100%;font-variant-numeric:tabular-nums}
+.ar-in:focus{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px;background:var(--paper)}
+.ar-in:disabled{opacity:1;background:var(--paper)}
+.ar-in.wide{width:12ch;font-size:.8em}
+.ar-qr{display:inline-flex;align-items:center;gap:.15em}
+.ar-fin{display:inline-flex;align-items:center;gap:.1em}
+.ar-fin .fw{width:1.6em!important;height:1.5em}
+.ar-fin.imp .fw{display:none}
+.ar-fdi{display:inline-flex;flex-direction:column;align-items:center;gap:.06em}
+.ar-fdi .ar-in{width:2.1em!important;height:1.05em;font-size:.7em}
+.ar-fdi i{display:block;width:100%;border-top:.07em solid var(--ink)}
+.ar-cmp{display:inline-flex;flex-direction:column;align-items:center;gap:.15em;vertical-align:middle}
+.ar-cmpb{display:inline-flex;gap:.15em}
+.ar-cb{font-size:.5em;font-weight:800;min-width:2.1em;min-height:1.6em;border:3px solid var(--line);background:var(--paper);border-radius:.35em}
+.ar-cb:hover,.ar-cb:focus-visible{border-color:var(--acc);outline:0}
+.ar-cb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+/* 세로셈 */
+.ar-q.vt{display:inline-block}
+.ar-vt{border-collapse:collapse;font-weight:700;font-variant-numeric:tabular-nums;margin:0 auto}
+.ar-vt td{width:.78em;text-align:center;padding:0 .04em;height:1.2em;line-height:1.2}
+.ar-vt td.o{color:var(--soft);width:.9em}
+.ar-vt td.pt{width:.3em}
+.ar-vt tr.vl td{border-bottom:.07em solid var(--ink)}
+.ar-vt tr.va td{padding-top:.12em;text-align:right}
+.ar-vt tr.va .ar-in{width:100%!important;text-align:right;padding-right:.1em}
+.ar-vt tr.vk td{color:var(--keyc)}
+.ar-vt tr.vp td{height:1.5em}
+.ar-vt tr.vp.tall td{height:3.4em}
+/* 학습지 */
+.ar-nos{display:flex;flex-wrap:wrap;gap:5px}
+.ar-nos button{min-width:44px;min-height:40px;border:2px solid var(--line);background:var(--paper);border-radius:10px;font-weight:700}
+.ar-nos button[aria-current="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ar-wsv{overflow-x:auto}
+.ar-wsv .ar-sheet{background:#fff;color:#2A221C;border:2px solid var(--line);border-radius:14px;padding:18px clamp(12px,3vw,30px);max-width:820px;margin:0 auto}
+.ar-sheet{--soft:#5C5047;--keyc:#C8402F;--ink:#2A221C}
+.sh-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;border-bottom:2px solid #2A221C;padding-bottom:6px}
+.sh-hd b{display:block;font-size:clamp(18px,2vw,22px)}
+.sh-hd span{color:#5C5047;font-size:14px}
+.sh-nm{font-size:15px}
+.sh-nm i{display:inline-block;width:6.5em;border-bottom:1px solid #2A221C;margin-right:8px}
+.sh-nm i.s{width:2.5em}
+.sh-ask{margin:8px 0 4px;font-size:15px;color:#5C5047}
+.sh-ps{display:grid;gap:4px 18px;padding:0;margin:0;list-style:none;counter-reset:q}
+.sh-ps.c1{grid-template-columns:1fr}.sh-ps.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-ps.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sh-ps li{counter-increment:q;display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #E2D6C8;font-size:clamp(19px,2.2vw,24px);min-width:0}
+.sh-ps li::before{content:"(" counter(q) ")";font-size:.62em;color:#8A7D72;flex:none;min-width:2.1em}
+.sh-ps.c3 li{align-items:flex-start;padding:10px 0 14px}
+.sh-ps .ar-q{justify-content:flex-start}
+.sh-ps .ar-q.tx{font-size:.8em}
+.sh-ft{margin:10px 0 0;text-align:right;font-size:12px;color:#8A7D72}
+@media (max-width:620px){.ar-nav a{font-size:13px;padding:3px 9px}#skBack,#skPrev,#skNext,#lvBack,#exBack{padding:5px 10px;font-size:14px;min-height:40px}.ar-bar{gap:6px}.ar-stage{font-size:clamp(28px,8.5vw,44px)}}
+@media (max-width:620px){.sh-ps.c2,.sh-ps.c3{grid-template-columns:1fr}.ar-sl{grid-template-columns:1fr}}
+/* 급수 시험 */
+.ar-lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ar-lv{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px;border-top:8px solid var(--acc)}
+.ar-lv:hover,.ar-lv:focus-visible{border-color:var(--acc);outline:0}
+.ar-lv b{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1}
+.ar-lv .lv{font-weight:700;color:var(--acc)}
+.ar-lv small{color:var(--soft);font-size:14px;line-height:1.4}
+.ar-lv .rec{font-style:normal;font-size:14px;color:var(--okc);font-weight:700}
+.ar-kinds{display:flex;flex-wrap:wrap;gap:6px}
+.ar-kinds a{text-decoration:none;color:inherit;font-size:15px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 11px}
+.ar-kinds a:hover{border-color:var(--acc)}
+.ar-h3{margin:20px 0 8px;font-size:clamp(20px,2.1vw,24px)}
+.ar-rds{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.ar-rd{display:flex;flex-direction:column;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 6px}
+.ar-rd b{font-size:20px}.ar-rd span{font-size:13px;color:var(--soft)}
+.ar-rd.done{border-color:var(--noc)}
+.ar-rd.pass{border-color:var(--okc);background:color-mix(in srgb,var(--okc) 10%,var(--paper))}
+.ar-rd:hover,.ar-rd:focus-visible{border-color:var(--acc);outline:0}
+.ar-time{font-weight:700;color:var(--soft)}
+.ar-paper{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px clamp(10px,2.5vw,24px)}
+.ex-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:0;margin:0;list-style:none;counter-reset:q}
+.ex-ps li{counter-increment:q;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 0 12px 2.6em;border-bottom:1px dashed var(--line);font-size:clamp(22px,2.6vw,30px);min-width:0}
+.ex-ps li::before{content:counter(q);position:absolute;left:0;top:14px;font-size:15px;font-weight:800;color:var(--soft);background:var(--acc2);border-radius:8px;min-width:1.9em;text-align:center}
+.ex-ps .ar-q{justify-content:flex-start}
+.ex-ps .ar-q.vt{font-size:.85em}
+.ex-mk{position:absolute;left:-.1em;top:.9em;font-size:1.2em;pointer-events:none}
+.ex-mk:empty{display:none}
+.ex-ps li.ok::before,.ex-ps li.no::before{visibility:hidden}
+.ex-ans,.ex-k{flex-basis:100%;font-size:.62em}
+@media (max-width:700px){.ex-ps{grid-template-columns:1fr}}
+/* 숫자판 */
+.ar-kp{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:50;display:grid;grid-template-columns:repeat(3,62px);gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 12px 30px -12px rgba(40,25,10,.4)}
+.ar-kp button{height:54px;border:2px solid var(--line);background:var(--bg);border-radius:12px;font-size:24px;font-weight:800;touch-action:manipulation}
+.ar-kp button:active{background:var(--acc2)}
+.ar-kp button.w{grid-column:span 3;height:46px;font-size:18px}
+.ar-kp button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+body.kp-on main{padding-bottom:440px}
+@media (min-width:1000px){body.kp-on main{padding-bottom:40px;padding-right:250px}}
+/* 맨 아래 */
+.creditbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
+.tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
+.tolist.on{display:inline-flex}
+/* 일일수학 달력 (2026-10-07) */
+.dy-dbar{align-items:center}.dy-date input{font:inherit;font-size:17px;border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--paper);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dy-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:560px}
+.dy-wd{text-align:center;font-weight:700;color:var(--soft);font-size:14px}
+.dy-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:2px;font-size:15px;line-height:1.15}
+.dy-day small{font-size:12px;min-height:1.1em}
+.dy-day.dy-done{background:color-mix(in srgb,var(--acc) 12%,var(--paper))}
+.dy-day.dy-star{background:color-mix(in srgb,#E0A21A 26%,var(--paper));border-color:#E0A21A}
+.dy-day.dy-td b{color:var(--acc);text-decoration:underline}
+.dy-day.dy-cur{outline:3px solid var(--acc);outline-offset:1px}
+#arOut{display:none}
+/* 인쇄 여백: @media 밖에 따로 적어 어느 브라우저에서도 여백이 생기게 함(2026-10-17 선생님: 일일수학 인쇄물에 여백이 없음) */
+@page{size:A4;margin:15mm 14mm}
+@media print{
+ body{background:#fff;color:#000;font-size:11pt}
+ main{padding:0;max-width:none}
+ body>*:not(main),main>*:not(#arOut),.hj-nav,.hj-navbar,#hj-home,.ar-kp{display:none!important}
+ #arOut{display:block!important}
+ .ar-sheet{border:0;padding:0;break-after:page}
+ .ar-sheet:last-child{break-after:auto}
+ .sh-ps li{font-size:17pt;padding:2.6mm 0;break-inside:avoid}
+ .sh-ps.c1 li{padding:4mm 0}
+ .sh-ps.c3 li{padding:3mm 0 6mm}
+ .sh-ps.exm li{font-size:15pt;padding:2mm 0}
+ .sh-ps li .ar-q.vt{font-size:19pt}
+ .ar-box{border-color:#555}
+ /* 한 장을 꽉 채움: 문제 줄이 같은 높이로 늘어나 문제 아래에 계산할 자리가 생김(2026-10-07) */
+ .ar-sheet{display:flex;flex-direction:column;min-height:262mm}
+ .ar-sheet .sh-ps{flex:1 1 auto;grid-auto-rows:auto;align-content:stretch}
+ .sh-ps li,.sh-ps.c3 li,.sh-ps.exm li{align-items:flex-start;padding-top:3mm}
+ .sh-ps .ar-box{min-width:2.8em;height:1.45em;border-width:1.2pt}
+ .sh-ps .ar-box.fbx{min-width:3.6em;height:2.1em}
+}
+/* 단계 카드의 글 문제 예시(.ar-q.tx)가 카드 글 칸(.ar-sk .tx: 세로 flex)과 이름이 겹쳐 낱말마다 줄이 바뀌던 것(2026-10-29 교육자팀) — 한 문장으로, 두 줄까지 */
+.ar-sk .eg .ar-q.tx{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;font-size:15px;line-height:1.45;color:var(--ink)}
+.ar-sk .eg .ar-q.tx>*{display:inline!important}
+/* 휴대폰: 카드를 덜 크게(2026-10-29 선생님 '숫자가 너무 크고 자리를 많이 차지') */
+@media (max-width:620px){
+ .ar-sl{gap:7px}
+ .ar-sk{gap:10px;padding:9px 11px;border-radius:14px}
+ .ar-sk .no{width:30px;height:30px;font-size:15px;border-radius:9px}
+ .ar-sk b{font-size:16px}
+ .ar-sk small{font-size:13px}
+ .ar-sk .eg{margin-top:2px}
+ .ar-sk .eg .ar-q{font-size:16px}
+ .ar-lvs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .ar-lv{padding:9px 11px;border-radius:14px;border-top-width:5px}
+ .ar-lv b{font-size:24px}
+ .ar-lv .lv{font-size:14px}
+ .ar-lv small{font-size:12.5px}
+}
+
+/* 분수 그림(2026-11-26) */
+.ar-fig{display:inline-flex;vertical-align:middle;color:var(--ink);margin:0 .1em}.ar-fig svg{height:1.5em;width:auto;max-width:100%;overflow:visible}
+.ar-stage .ar-fig svg{height:2.1em}.ar-sk .eg .ar-fig svg{height:28px}
+@media print{.ar-fig svg{height:12mm}}
+.ar-fig svg.fg-pie{height:2.6em}.ar-stage .ar-fig svg.fg-pie{height:3.2em}.ar-sk .eg .ar-fig svg.fg-pie{height:40px}.ar-fig svg.fg-dots{height:2em}
+@media print{.ar-fig svg.fg-pie{height:14mm}}
+
+/* ── 일일학습(2026-11-29) ── 화면 */
+.sd-prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;margin:4px 0 8px}
+.sd-bar{flex:1 1 160px;max-width:320px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.sd-bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.sd-sec{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px clamp(12px,2.4vw,22px);margin:14px 0}
+.sd-h{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-size:clamp(19px,2.2vw,24px)}
+.sd-no{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--acc);color:#fff;font-size:.8em;flex:none}
+.sd-ok{margin-left:auto;font-size:15px;color:#1F8A55;font-weight:800}
+.sd-sec .ar-paper{border:0;padding:0;margin:0}
+.sd-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.sd-item{min-width:0;border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:6px}
+.sd-show{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:clamp(18px,2vw,22px)}
+.sd-show b{font-size:1.15em}
+.sd-mean{color:var(--soft);flex-basis:100%}
+.sd-hz{font-family:'Noto Serif KR','Noto Serif JP',serif;font-size:1.05em}
+.sd-hun{font-size:.8em;color:var(--soft)}
+.sd-tag{font-size:13px;font-weight:800;border-radius:99px;padding:1px 9px;background:var(--line);color:var(--ink)}
+.sd-korean{background:#FBE3E0;color:#9C2F26}.sd-math{background:#FBE8D3;color:#8A4A0B}.sd-social{background:#DCE9F8;color:#1F5590}.sd-science{background:#D8EFE6;color:#165E46}.sd-together{background:#EAE2F6;color:#5B3D91}
+.sd-cp{display:flex;align-items:center;gap:8px}
+.sd-cp>span{flex:none;width:4.6em;font-size:14px;font-weight:700;color:var(--soft)}
+.sd-cp .sd-in{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:clamp(17px,1.9vw,20px);border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--paper);color:var(--ink)}
+.sd-cp.w .sd-in{max-width:16em}
+.sd-cp.en .sd-in{max-width:12em}
+.sd-ck{flex:none;width:1.3em;font-style:normal;color:#1F8A55;font-weight:900}
+.sd-cp.ok .sd-in{border-color:#1F8A55;background:color-mix(in srgb,#1F8A55 8%,var(--paper))}
+.sd-cp.ok .sd-ck::after{content:'✔'}
+.sd-en{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.sd-er{min-width:0;display:grid;grid-template-columns:auto 7em minmax(0,1fr);grid-template-areas:"say w m" "cp cp cp";align-items:center;gap:4px 10px;border-bottom:1px dashed var(--line);padding:4px 0 8px}
+.sd-er .sd-say{grid-area:say;min-height:40px;padding:4px 10px}
+.sd-er>b{grid-area:w;font-size:clamp(20px,2.3vw,26px)}
+.sd-er .sd-mean{grid-area:m;flex-basis:auto}
+.sd-er .sd-cp{grid-area:cp}
+@media (max-width:560px){.sd-er{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"say w" "m m" "cp cp"}.sd-cp>span{width:3.6em}}
+/* ── 인쇄: 1쪽 수학(기초연산 학습지 모양), 2쪽 따라 쓰기 — 한 줄 8mm, 흐린 글씨 줄 + 같은 높이 빈 줄 ── */
+.sdp-h{margin:2.6mm 0 1.2mm;font-size:12.5pt;font-weight:800;border-bottom:1.2pt solid #2A221C;padding-bottom:.6mm}
+.sdp-h b{margin-right:4px}
+.sdp-h small{font-weight:400;font-size:9.5pt;color:#5C5047;margin-left:6px}
+.sdp-row{display:grid;grid-template-columns:12mm minmax(0,1fr);gap:2mm;align-items:start;margin-top:1mm}
+.sdp-tag{display:inline-block;font-size:8.5pt;font-weight:800;border:1pt solid #8A7D72;border-radius:99px;padding:0 4px;margin-top:calc(var(--lh) / 2 - 2.6mm);text-align:center}
+.sdp-lab{margin:1mm 0 0;font-size:10.5pt;line-height:1.4;color:#2A221C}
+.sdp-lab b{font-size:12pt;margin-right:4px}
+.sdp-say{font-size:13.5pt;font-weight:800;color:#111;margin-left:8px;word-break:keep-all}
+.sdp-hz{font-family:'Noto Serif KR','Noto Serif JP',serif;font-size:12pt}
+.sdp-hun{font-size:9pt;color:#5C5047}
+.sdp{--lh:8.5mm;--fs:12pt;--el:10.5mm;--ef:19pt}.sdp.b1{--lh:11mm;--fs:14.5pt;--el:13mm;--ef:24pt}.sdp.b2{--lh:9.5mm;--fs:13pt;--el:11.5mm;--ef:21pt}
+.sdp-pair p{margin:0;font-size:var(--fs);line-height:var(--lh);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - .4mm),#9C9086 calc(var(--lh) - .4mm) var(--lh));word-break:keep-all}
+.sdp-tr{color:#B3A99D}
+.sdp-bl{color:transparent}
+.sdp-en{display:grid;gap:1mm}
+.sdp-er{display:grid;grid-template-columns:30mm 1fr 1fr 1fr;gap:3mm;align-items:end}
+.sdp-ew b{font-size:12.5pt}.sdp-ew small{font-size:9pt;color:#5C5047;display:block;line-height:1.2}
+.sdp-4l{position:relative;height:var(--el);border-top:.4pt solid #B8AFA4;border-bottom:.8pt solid #6F655C;background:linear-gradient(transparent calc(50% - .3pt),#C9C1B6 calc(50% - .3pt),#C9C1B6 calc(50% + .3pt),transparent calc(50% + .3pt))}
+.sdp-4l i{position:absolute;left:2mm;bottom:.2mm;font-style:normal;font-size:var(--ef);line-height:1;color:#B3A99D;font-family:'Comic Sans MS','Arial Rounded MT Bold',Arial,sans-serif}
+.sdp-bxs{display:grid;gap:0}
+.sdp-bx{display:flex;border-left:.8pt solid #6F655C}
+.sdp-bx+.sdp-bx.tr{margin-top:1.6mm}
+.sdp-bx i{flex:none;width:var(--bx);height:var(--bx);box-sizing:border-box;border:.8pt solid #6F655C;border-left:0;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bx) * .62);line-height:1;color:#B3A99D;background:linear-gradient(#E1DBD2,#E1DBD2) center/100% .3pt no-repeat,linear-gradient(#E1DBD2,#E1DBD2) center/.3pt 100% no-repeat}
+.sdp-bx.tr i{border-bottom:.3pt dashed #B8AFA4}
+.sdp-bx.tr+.sdp-bx i{border-top:0}
+.sdp.box .sdp-tag{margin-top:calc(var(--bx) / 2 - 2.6mm)}
+@media print{
+ .ar-sheet.sdp{min-height:262mm}
+ .ar-sheet.sdp .sh-ft{margin-top:auto}
+ .sdp-h,.sdp-lab,.sdp-row,.sdp-pair,.sdp-er,.sdp-bxs{break-inside:avoid}
+}
+</style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+</head><body>
+<main>
+<nav class="ar-nav" id="arNav" aria-label="학년 고르기"></nav>
+<h1>📝 3학년 일일학습</h1>
+<p class="sub">날마다 네 가지를 해요: ① 수학 10문제 ② 교과 낱말과 뜻 따라 적기 ③ 속담 ④ 영어 낱말 다섯. 같은 날이면 우리 반 모두 같은 내용이고, 2쪽 학습지로 인쇄할 수 있어요.</p>
+<section id="sdMain">
+<div class="ar-bar dy-dbar"><button type="button" class="ar-b" id="sdPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="sdDate"></label><button type="button" class="ar-b" id="sdNext">다음날 ▶</button><button type="button" class="ar-b" id="sdToday">📅 오늘</button></div>
+<h2 class="ar-skt" id="sdTitle"></h2>
+<p class="ar-note" id="sdInfo"></p>
+<div class="sd-prog" id="sdProg" aria-live="polite"></div>
+<div class="ar-bar"><button type="button" class="ar-b go" id="sdPrint">🖨️ 오늘 학습지(2쪽)</button><button type="button" class="ar-b" id="sdPrintKey">🖨️ 오늘 수학 정답</button><button type="button" class="ar-b" id="sdWeek">🖨️ 이번 주 학습지(월~금, 10쪽)</button><button type="button" class="ar-b" id="sdWeekKey">🖨️ 이번 주 수학 정답</button></div>
+
+<section class="sd-sec" id="sdS1"><h3 class="sd-h"><span class="sd-no">1</span>수학 10문제 <span class="sd-ok" data-k="m"></span></h3>
+<div class="ar-bar"><button type="button" class="ar-b go" id="sdGrade">✅ 채점하기</button><button type="button" class="ar-b" id="sdKey" aria-pressed="false">🔑 정답 보기</button><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
+<div class="ar-res" id="sdRes" hidden></div>
+<div class="ar-paper" id="sdPaper"></div></section>
+
+<section class="sd-sec" id="sdS2"><h3 class="sd-h"><span class="sd-no">2</span>교과 낱말과 뜻 따라 적기 <span class="sd-ok" data-k="w"></span></h3>
+<p class="ar-note">낱말과 뜻을 소리 내어 읽고, 아래 칸에 똑같이 따라 적어요. 똑같이 적으면 ✔가 생겨요.</p>
+<div class="sd-list" id="sdWords"></div></section>
+
+<section class="sd-sec" id="sdS3"><h3 class="sd-h"><span class="sd-no">3</span>오늘의 속담 <span class="sd-ok" data-k="p"></span></h3>
+<div class="sd-list" id="sdProv"></div></section>
+
+<section class="sd-sec" id="sdS4"><h3 class="sd-h"><span class="sd-no">4</span>오늘의 사자성어 <span class="sd-ok" data-k="s"></span></h3>
+<div class="sd-list" id="sdSaja"></div></section>
+
+<section class="sd-sec" id="sdS5"><h3 class="sd-h"><span class="sd-no">5</span>영어 낱말 다섯 개 <span class="sd-ok" data-k="e"></span></h3>
+<p class="ar-note">🔊를 눌러 듣고 따라 말한 뒤, 낱말을 따라 적어요.</p>
+<div class="sd-en" id="sdEn"></div></section>
+
+<div class="ar-res" id="sdDone" hidden></div>
+<h3 class="ar-h3" id="sdCalT">📅 이번 달 도장</h3>
+<div class="dy-cal" id="sdCal"></div>
+<p class="ar-note sd-calnote">⭐ 다섯 가지를 모두 마친 날 · ✔ 마친 가지 수 — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 학습으로 가요.</p>
+</section>
+
+<div id="arOut" aria-hidden="true"></div>
+<div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>날마다 조금씩 익히는 일일학습 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
+</main>
+<script>/* 공통 › 기초연산 — 단계(문제 유형)와 문제 생성기 (2026-10-05)
+   같은 단계 · 같은 씨앗(seed)이면 언제나 같은 문제가 나옵니다(학습지 번호, 급수 시험 회차).
+   브라우저(window.AR)와 node(check.js) 둘 다에서 씁니다.
+
+   문제 { q:[토큰…], a:답, v:세로셈 여부, txt:글 문제 }
+   토큰  {k:'n',v}=자연수  {k:'d',v,p}=소수(v÷10^p)  {k:'f',w,n,d}=분수(대분수 w n/d)  {k:'b'}=빈칸  그 밖은 문자열 '+','−','×','÷','(',')','=','○'
+   답    {t:'n',v} {t:'qr',q,r} {t:'f',n,d,form} {t:'d',v,p} {t:'cmp',v:'<'|'='|'>'} {t:'list',v:[…]}
+         분수 form: any(값만 같으면) simp(기약분수) mixed(대분수로) improper(가분수로)
+*/
+(function () {
+  'use strict';
+  /* ── 씨앗 있는 난수 ── */
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+  function rng(seed) { var a = typeof seed === 'number' ? seed >>> 0 : hash(String(seed)); return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
+  function ri(r, a, b) { return a + Math.floor(r() * (b - a + 1)) }
+  function pick(r, a) { return a[Math.floor(r() * a.length)] }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t } return a }
+  function lcm(a, b) { return a / gcd(a, b) * b }
+  var P10 = [1, 10, 100, 1000, 10000, 100000, 1000000];
+
+  /* ── 토큰 ── */
+  function N(v) { return { k: 'n', v: v } }
+  function D(v, p) { while (p > 0 && v % 10 === 0) { v /= 10; p-- } return p ? { k: 'd', v: v, p: p } : N(v) }
+  function F(n, d, w) { return { k: 'f', w: w || 0, n: n, d: d } }
+  var B = { k: 'b' };
+  function An(v) { return { t: 'n', v: v } }
+  function Ad(v, p) { while (p > 0 && v % 10 === 0) { v /= 10; p-- } return { t: 'd', v: v, p: p } }
+  function Af(n, d, form) { var g = form === 'simp' ? gcd(n, d) : 1; return { t: 'f', n: n / g, d: d / g, form: form || 'any' } }   // 4학년 분수(any)는 약분하지 않은 교과서 꼴 그대로
+  function Ac(x, y) { return { t: 'cmp', v: x < y ? '<' : x > y ? '>' : '=' } }
+  function dig(x, i) { return Math.floor(x / P10[i]) % 10 }
+  function carries(a, b) { var c = 0, k = 0; for (var i = 0; i < 7; i++) { var s = dig(a, i) + dig(b, i) + c; c = s >= 10 ? 1 : 0; k += c } return k }
+  function borrows(a, b) { var c = 0, k = 0; for (var i = 0; i < 7; i++) { var s = dig(a, i) - dig(b, i) - c; c = s < 0 ? 1 : 0; k += c } return k }
+  function mixed(n, d) { return F(n % d, d, Math.floor(n / d)) }       // 가분수 n/d → 대분수 토큰
+  function nz(r, a, b) { var v; do { v = ri(r, a, b) } while (v % 10 === 0); return v }  // 끝자리가 0이 아닌 수
+
+  function add2(a, b, v) { return { q: [N(a), '+', N(b)], a: An(a + b), v: v } }
+  function sub2(a, b, v) { return { q: [N(a), '−', N(b)], a: An(a - b), v: v } }
+  function mul2(a, b, v) { return { q: [N(a), '×', N(b)], a: An(a * b), v: v } }
+  function div2(a, b) { return { q: [N(a), '÷', N(b)], a: An(a / b) } }
+  function qr2(a, b) { return { q: [N(a), '÷', N(b)], a: { t: 'qr', q: Math.floor(a / b), r: a % b } } }
+  function until(r, f, ok) { for (var i = 0; i < 5000; i++) { var x = f(); if (ok(x)) return x } throw new Error('생성 실패') }
+
+  /* ── 혼합 계산: 식 틀(a+b×c …)에 수를 넣고, 중간 결과가 모두 0 이상 자연수이며 나눗셈이 나누어떨어질 때만 씀 ── */
+  function prec(o) { return o === '×' || o === '÷' ? 2 : 1 }
+  function evalTok(t) {   // 자연수 식 계산(실패하면 null)
+    var out = [], ops = [];
+    function ap() { var o = ops.pop(), y = out.pop(), x = out.pop(), z;
+      if (o === '+') z = x + y; else if (o === '−') z = x - y; else if (o === '×') z = x * y; else { if (y === 0 || x % y) return false; z = x / y }
+      if (z < 0) return false; out.push(z); return true }
+    for (var i = 0; i < t.length; i++) { var k = t[i];
+      if (typeof k === 'object') out.push(k.v);
+      else if (k === '(') ops.push(k);
+      else if (k === ')') { while (ops[ops.length - 1] !== '(') if (!ap()) return null; ops.pop() }
+      else { while (ops.length && ops[ops.length - 1] !== '(' && prec(ops[ops.length - 1]) >= prec(k)) if (!ap()) return null; ops.push(k) } }
+    while (ops.length) if (!ap()) return null;
+    return out[0];
+  }
+  function mixGen(r, tpls, max) {
+    return until(r, function () {
+      var tp = pick(r, tpls), t = [], i, ch;
+      for (i = 0; i < tp.length; i++) {
+        ch = tp[i];
+        if (/[a-z]/.test(ch)) {
+          var nxt = tp[i + 1], prv = tp[i - 1];
+          var muldiv = nxt === '*' || nxt === '/' || prv === '*' || prv === '/';
+          if (nxt === '/' && /[a-z]/.test(tp[i + 2] || '') ) {   // x÷y 꼴: 나누어떨어지게 미리 맞춤
+            var y = ri(r, 2, 9), qq = ri(r, 2, 12); t.push(N(y * qq)); t.push('÷'); t.push(N(y)); i += 2; continue;
+          }
+          t.push(N(muldiv ? ri(r, 2, prv === '/' ? 9 : 12) : ri(r, 3, 60)));
+        } else t.push({ '+': '+', '-': '−', '*': '×', '/': '÷', '(': '(', ')': ')' }[ch]);
+      }
+      var v = evalTok(t); return { q: t, a: An(v), _v: v };
+    }, function (x) { return x._v !== null && x._v > 0 && x._v <= max });
+  }
+
+  /* ── 분수 도우미 ── */
+  function prop(r, d1, d2) { var d = ri(r, d1, d2); return [ri(r, 1, d - 1), d] }
+  function irr(r, d1, d2) { return until(r, function () { return prop(r, d1, d2) }, function (x) { return gcd(x[0], x[1]) === 1 }) }
+
+  /* ── 소수 도우미 ── */
+  function dcmp(a, ap, b, bp) { var m = Math.max(ap, bp); return a * P10[m - ap] - b * P10[m - bp] }
+
+  /* ── 영역 ── */
+  var AREAS = [
+    { id: 'add', file: 'add.html', name: '덧셈', ico: '➕', acc: '#E0567A', de: '10까지의 덧셈부터 받아올림이 여러 번 있는 네 자리 수 덧셈까지' },
+    { id: 'sub', file: 'sub.html', name: '뺄셈', ico: '➖', acc: '#2F74E0', de: '10까지의 뺄셈부터 받아내림이 여러 번 있는 네 자리 수 뺄셈까지' },
+    { id: 'mul', file: 'mul.html', name: '곱셈', ico: '✖️', acc: '#D9731A', de: '곱셈구구 2단~9단부터 (세 자리 수)×(두 자리 수)까지' },
+    { id: 'div', file: 'div.html', name: '나눗셈', ico: '➗', acc: '#3E9A3E', de: '곱셈구구로 몫 구하기, 나머지가 있는 나눗셈, 두 자리 수로 나누기' },
+    { id: 'mix', file: 'mix.html', name: '혼합 계산', ico: '🧮', acc: '#8A55D6', de: '덧셈·뺄셈·곱셈·나눗셈이 섞인 식과 괄호가 있는 식의 계산 순서' },
+    { id: 'factor', file: 'factor.html', name: '약수와 배수', ico: '🧩', acc: '#1C8C7A', de: '약수·배수·공약수, 최대공약수·최소공배수, 약분과 통분' },
+    { id: 'frac', file: 'frac.html', name: '분수', ico: '🍕', acc: '#C0503A', de: '분수로 나타내기, 진분수·가분수·대분수, 분수의 크기 비교, 분수의 덧셈·뺄셈·곱셈·나눗셈' },
+    { id: 'dec', file: 'dec.html', name: '소수', ico: '🔢', acc: '#2B6FB8', de: '소수의 크기 비교, 분수를 소수로, 소수의 덧셈·뺄셈·곱셈·나눗셈' },
+    { id: 'more', file: 'more.html', name: '단위·도형·자료 계산', ico: '📐', acc: '#8A6D1F', de: '단위 바꾸기, 큰 수 비교, 각도, 둘레와 넓이, 어림하기, 평균, 백분율, 부피, 비례식, 원주와 원의 넓이' }
+  ];
+
+  var ASK = {
+    calc: '계산해 보세요.', blank: '□ 안에 알맞은 수를 써넣으세요.', cmp: '○ 안에 >, =, < 중 알맞은 것을 골라요.',
+    part: '분수로 나타내세요.', amt: '분수만큼은 얼마인지 구해 보세요.', pick: '알맞은 것의 번호를 모두 쓰세요. (쉼표로 나누어 써요)', qr: '몫과 나머지를 구해 보세요.', simp: '계산해서 기약분수로 나타내세요. (가분수는 대분수로 나타내도 돼요.)'
+  };
+
+  /* g: 주로 배우는 학년(참고), ch: 도전, v: 세로셈으로 보여 줌, ask: 지시문, gen(r) → 문제 */
+  var S = [
+    /* ── 덧셈 ── */
+    { id: 'add01', ar: 'add', g: 1, nm: '10까지의 덧셈', de: '(몇)+(몇), 합이 10까지', gen: function (r) { var a = ri(r, 1, 9), b = ri(r, 1, 10 - a); return add2(a, b) } },
+    { id: 'add02', ar: 'add', g: 1, nm: '10이 되는 더하기', de: '□+(몇)=10, 10 가르기와 모으기', ask: 'blank', gen: function (r) { var a = ri(r, 1, 9); return r() < .5 ? { q: [N(a), '+', B, '=', N(10)], a: An(10 - a) } : { q: [B, '+', N(a), '=', N(10)], a: An(10 - a) } } },
+    { id: 'add03', ar: 'add', g: 1, nm: '받아올림이 있는 (몇)+(몇)', de: '10을 만들어 더하기, 합이 11~18', gen: function (r) { var a = ri(r, 2, 9), b = ri(r, Math.max(2, 11 - a), 9); return add2(a, b) } },
+    { id: 'add04', ar: 'add', g: 1, nm: '(몇십몇)+(몇)', de: '받아올림이 없는 덧셈', gen: function (r) { var x = until(r, function () { return [ri(r, 10, 88), ri(r, 1, 9)] }, function (x) { return x[0] % 10 + x[1] <= 9 }); return add2(x[0], x[1]) } },
+    { id: 'add05', ar: 'add', g: 1, nm: '(몇십몇)+(몇십몇)', de: '받아올림이 없는 두 자리 수 덧셈, (몇십)+(몇십)', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 10, 88), ri(r, 10, 88)] }, function (x) { return carries(x[0], x[1]) === 0 && x[0] + x[1] < 100 }); return add2(x[0], x[1], 1) } },
+    { id: 'add06', ar: 'add', g: 1, nm: '세 수의 덧셈', de: '한 자리 수 세 개, 10을 만들어 더하기', gen: function (r) { var a = ri(r, 1, 9), b = r() < .5 ? 10 - a : ri(r, 1, 9), c = ri(r, 1, 9); if (a + b + c > 19) c = 19 - a - b > 0 ? ri(r, 1, 19 - a - b) : 1; return { q: [N(a), '+', N(b), '+', N(c)], a: An(a + b + c) } } },
+    { id: 'add07', ar: 'add', g: 2, nm: '받아올림이 있는 (두 자리)+(한 자리)', de: '일의 자리에서 받아올림', gen: function (r) { var x = until(r, function () { return [ri(r, 11, 89), ri(r, 2, 9)] }, function (x) { return x[0] % 10 + x[1] >= 10 && x[0] + x[1] < 100 }); return add2(x[0], x[1]) } },
+    { id: 'add08', ar: 'add', g: 2, nm: '받아올림이 한 번 있는 (두 자리)+(두 자리)', de: '합이 100보다 작은 덧셈', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 11, 79), ri(r, 11, 79)] }, function (x) { return x[0] % 10 + x[1] % 10 >= 10 && x[0] + x[1] < 100 }); return add2(x[0], x[1], 1) } },
+    { id: 'add09', ar: 'add', g: 2, nm: '합이 세 자리 수인 (두 자리)+(두 자리)', de: '십의 자리에서 받아올림, 받아올림 두 번', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 15, 99), ri(r, 15, 99)] }, function (x) { return x[0] + x[1] >= 100 }); return add2(x[0], x[1], 1) } },
+    { id: 'add10', ar: 'add', g: 2, nm: '덧셈식에서 □ 구하기', de: '(두 자리)+□=(두 자리)', ask: 'blank', gen: function (r) { var a = ri(r, 11, 80), c = ri(r, a + 3, 99); return r() < .5 ? { q: [N(a), '+', B, '=', N(c)], a: An(c - a) } : { q: [B, '+', N(a), '=', N(c)], a: An(c - a) } } },
+    { id: 'add11', ar: 'add', g: 3, nm: '(세 자리)+(세 자리) ①', de: '받아올림이 없거나 한 번', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 101, 899), ri(r, 101, 899)] }, function (x) { return carries(x[0], x[1]) <= 1 && x[0] + x[1] < 1000 }); return add2(x[0], x[1], 1) } },
+    { id: 'add12', ar: 'add', g: 3, nm: '(세 자리)+(세 자리) ②', de: '받아올림이 두 번 이상, 합이 네 자리 수도', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 128, 989), ri(r, 128, 989)] }, function (x) { return carries(x[0], x[1]) >= 2 }); return add2(x[0], x[1], 1) } },
+    { id: 'add13', ar: 'add', g: 3, ch: 1, nm: '(네 자리)+(네 자리)', de: '받아올림이 여러 번 있는 큰 수의 덧셈', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 1001, 8999), ri(r, 1001, 8999)] }, function (x) { return carries(x[0], x[1]) >= 2 }); return add2(x[0], x[1], 1) } },
+
+    /* ── 뺄셈 ── */
+    { id: 'sub01', ar: 'sub', g: 1, nm: '10까지의 뺄셈', de: '(몇)−(몇)', gen: function (r) { var a = ri(r, 2, 10), b = ri(r, 1, a - 1); return sub2(a, b) } },
+    { id: 'sub02', ar: 'sub', g: 1, nm: '10에서 빼기', de: '10−(몇), 10−□=(몇)', gen: function (r) { var b = ri(r, 1, 9); return r() < .65 ? sub2(10, b) : { q: [N(10), '−', B, '=', N(10 - b)], a: An(b) } } },
+    { id: 'sub03', ar: 'sub', g: 1, nm: '받아내림이 있는 (십몇)−(몇)', de: '10에서 빼고 더하기, 11~18에서 빼기', gen: function (r) { var x = until(r, function () { return [ri(r, 11, 18), ri(r, 2, 9)] }, function (x) { return x[0] % 10 < x[1] }); return sub2(x[0], x[1]) } },
+    { id: 'sub04', ar: 'sub', g: 1, nm: '(몇십몇)−(몇)', de: '받아내림이 없는 뺄셈', gen: function (r) { var x = until(r, function () { return [ri(r, 11, 99), ri(r, 1, 9)] }, function (x) { return x[0] % 10 >= x[1] }); return sub2(x[0], x[1]) } },
+    { id: 'sub05', ar: 'sub', g: 1, nm: '(몇십몇)−(몇십몇)', de: '받아내림이 없는 두 자리 수 뺄셈, (몇십)−(몇십)', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 20, 99), ri(r, 10, 89)] }, function (x) { return x[0] > x[1] && borrows(x[0], x[1]) === 0 }); return sub2(x[0], x[1], 1) } },
+    { id: 'sub06', ar: 'sub', g: 1, nm: '세 수의 덧셈과 뺄셈', de: '앞에서부터 차례대로, 한 자리 수 세 개', gen: function (r) {
+      return until(r, function () { var a = ri(r, 2, 9), b = ri(r, 1, 9), c = ri(r, 1, 9), o1 = pick(r, ['+', '−']), o2 = pick(r, ['+', '−']), t = [N(a), o1, N(b), o2, N(c)]; return { q: t, a: An(evalTok(t)), _o: o1 + o2 } }, function (x) { return x.a.v !== null && x.a.v <= 19 && x._o !== '++' }) } },
+    { id: 'sub07', ar: 'sub', g: 2, nm: '(몇십)−(몇십몇)', de: '받아내림이 있는 뺄셈, 40−17', gen: function (r) { var a = ri(r, 2, 9) * 10, b = until(r, function () { return ri(r, 11, a - 1) }, function (x) { return x % 10 }); return sub2(a, b) } },
+    { id: 'sub08', ar: 'sub', g: 2, nm: '받아내림이 있는 (두 자리)−(한 자리)', de: '일의 자리에서 받아내림', gen: function (r) { var x = until(r, function () { return [ri(r, 21, 98), ri(r, 2, 9)] }, function (x) { return x[0] % 10 < x[1] }); return sub2(x[0], x[1]) } },
+    { id: 'sub09', ar: 'sub', g: 2, nm: '받아내림이 있는 (두 자리)−(두 자리)', de: '십의 자리에서 받아내림', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 31, 98), ri(r, 12, 89)] }, function (x) { return x[0] > x[1] && x[0] % 10 < x[1] % 10 && x[1] % 10 }); return sub2(x[0], x[1], 1) } },
+    { id: 'sub10', ar: 'sub', g: 2, nm: '뺄셈식에서 □ 구하기', de: '□−(몇십몇)=(몇십몇), (몇십몇)−□=(몇십몇)', ask: 'blank', gen: function (r) { var a = ri(r, 30, 99), b = ri(r, 11, a - 5), c = a - b; return pick(r, [{ q: [N(a), '−', B, '=', N(c)], a: An(b) }, { q: [B, '−', N(b), '=', N(c)], a: An(a) }]) } },
+    { id: 'sub11', ar: 'sub', g: 3, nm: '(세 자리)−(세 자리) ①', de: '받아내림이 없거나 한 번', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 200, 999), ri(r, 101, 899)] }, function (x) { return x[0] > x[1] && borrows(x[0], x[1]) <= 1 }); return sub2(x[0], x[1], 1) } },
+    { id: 'sub12', ar: 'sub', g: 3, nm: '(세 자리)−(세 자리) ②', de: '받아내림이 두 번, 503−268처럼 0이 있는 수', v: 1, gen: function (r) { var x = until(r, function () { var a = r() < .35 ? ri(r, 2, 9) * 100 + ri(r, 0, 9) : ri(r, 201, 999); return [a, ri(r, 101, 899)] }, function (x) { return x[0] > x[1] && borrows(x[0], x[1]) >= 2 }); return sub2(x[0], x[1], 1) } },
+    { id: 'sub13', ar: 'sub', g: 3, ch: 1, nm: '(네 자리)−(네 자리)', de: '받아내림이 여러 번 있는 큰 수의 뺄셈', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 2000, 9999), ri(r, 1001, 8999)] }, function (x) { return x[0] > x[1] && borrows(x[0], x[1]) >= 2 }); return sub2(x[0], x[1], 1) } },
+
+    /* ── 곱셈 ── */
+    { id: 'mul01', ar: 'mul', g: 2, nm: '곱셈구구 2단·5단', de: '2×(몇), 5×(몇)', gen: function (r) { return mul2(pick(r, [2, 5]), ri(r, 1, 9)) } },
+    { id: 'mul02', ar: 'mul', g: 2, nm: '곱셈구구 3단·6단', de: '3×(몇), 6×(몇)', gen: function (r) { return mul2(pick(r, [3, 6]), ri(r, 1, 9)) } },
+    { id: 'mul03', ar: 'mul', g: 2, nm: '곱셈구구 4단·8단', de: '4×(몇), 8×(몇)', gen: function (r) { return mul2(pick(r, [4, 8]), ri(r, 1, 9)) } },
+    { id: 'mul04', ar: 'mul', g: 2, nm: '곱셈구구 7단·9단', de: '7×(몇), 9×(몇)', gen: function (r) { return mul2(pick(r, [7, 9]), ri(r, 1, 9)) } },
+    { id: 'mul05', ar: 'mul', g: 2, nm: '1단 곱셈구구와 0의 곱', de: '1×(몇), 0×(몇), (몇)×0', gen: function (r) { var k = ri(r, 0, 9); return pick(r, [mul2(1, k), mul2(k, 1), mul2(0, ri(r, 1, 9)), mul2(ri(r, 1, 9), 0)]) } },
+    { id: 'mul06', ar: 'mul', g: 2, nm: '곱셈구구 섞어서', de: '2단~9단 전체', gen: function (r) { return mul2(ri(r, 2, 9), ri(r, 2, 9)) } },
+    { id: 'mul07', ar: 'mul', g: 2, nm: '곱셈구구 □ 구하기', de: '(몇)×□=(몇십몇)', ask: 'blank', gen: function (r) { var a = ri(r, 2, 9), b = ri(r, 2, 9); return r() < .5 ? { q: [N(a), '×', B, '=', N(a * b)], a: An(b) } : { q: [B, '×', N(a), '=', N(a * b)], a: An(b) } } },
+    { id: 'mul08', ar: 'mul', g: 3, nm: '(몇십)×(몇)', de: '20×3, 60×7', gen: function (r) { return mul2(ri(r, 1, 9) * 10, ri(r, 2, 9)) } },
+    { id: 'mul09', ar: 'mul', g: 3, nm: '(두 자리)×(한 자리) ①', de: '올림이 없는 곱셈, 십의 자리에서만 올림', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 11, 99), ri(r, 2, 9)] }, function (x) { return (x[0] % 10) * x[1] < 10 }); return mul2(x[0], x[1], 1) } },
+    { id: 'mul10', ar: 'mul', g: 3, nm: '(두 자리)×(한 자리) ②', de: '일의 자리에서 올림이 있는 곱셈', v: 1, gen: function (r) { var x = until(r, function () { return [ri(r, 12, 99), ri(r, 2, 9)] }, function (x) { return (x[0] % 10) * x[1] >= 10 }); return mul2(x[0], x[1], 1) } },
+    { id: 'mul11', ar: 'mul', g: 3, nm: '(세 자리)×(한 자리)', de: '올림이 여러 번 있는 곱셈', v: 1, gen: function (r) { return mul2(nz(r, 102, 989), ri(r, 2, 9), 1) } },
+    { id: 'mul12', ar: 'mul', g: 3, nm: '(몇십)×(몇십), (몇십몇)×(몇십)', de: '30×40, 27×50', gen: function (r) { return r() < .45 ? mul2(ri(r, 1, 9) * 10, ri(r, 1, 9) * 10) : mul2(nz(r, 11, 99), ri(r, 2, 9) * 10) } },
+    { id: 'mul13', ar: 'mul', g: 3, nm: '(두 자리)×(두 자리)', de: '13×24, 68×57', v: 1, gen: function (r) { return mul2(nz(r, 12, 99), nz(r, 12, 99), 1) } },
+    { id: 'mul14', ar: 'mul', g: 4, nm: '(세 자리)×(두 자리)', de: '254×37', v: 1, gen: function (r) { return mul2(nz(r, 102, 989), nz(r, 12, 99), 1) } },
+    { id: 'mul15', ar: 'mul', g: 4, nm: '0이 많은 곱셈', de: '(몇백)×(몇십), (세 자리)×(몇십)', gen: function (r) { return r() < .5 ? mul2(ri(r, 1, 9) * 100, ri(r, 1, 9) * 10) : mul2(nz(r, 102, 989), ri(r, 2, 9) * 10) } },
+
+    /* ── 나눗셈 ── */
+    { id: 'div01', ar: 'div', g: 3, nm: '곱셈구구로 몫 구하기', de: '나누어떨어지는 나눗셈, 56÷8', gen: function (r) { var a = ri(r, 2, 9), b = ri(r, 2, 9); return div2(a * b, a) } },
+    { id: 'div02', ar: 'div', g: 3, nm: '나눗셈식에서 □ 구하기', de: '□÷(몇)=(몇), (몇십몇)÷□=(몇)', ask: 'blank', gen: function (r) { var a = ri(r, 2, 9), b = ri(r, 2, 9); return pick(r, [{ q: [B, '÷', N(a), '=', N(b)], a: An(a * b) }, { q: [N(a * b), '÷', B, '=', N(b)], a: An(a) }, { q: [N(a * b), '÷', N(a), '=', B], a: An(b) }]) } },
+    { id: 'div03', ar: 'div', g: 3, nm: '(몇십)÷(몇)', de: '60÷3, 70÷5 (나누어떨어짐)', gen: function (r) { return until(r, function () { var b = ri(r, 2, 9), a = ri(r, 1, 9) * 10; return div2(a, b) }, function (x) { return Number.isInteger(x.a.v) && x.a.v >= 5 }) } },
+    { id: 'div04', ar: 'div', g: 3, nm: '(두 자리)÷(한 자리)', de: '나머지가 없는 나눗셈, 48÷4, 52÷4', gen: function (r) { return until(r, function () { var b = ri(r, 2, 9), q = ri(r, 11, 49); return div2(b * q, b) }, function (x) { return x.q[0].v < 100 && x.q[0].v % 10 }) } },
+    { id: 'div05', ar: 'div', g: 3, nm: '나머지가 있는 (두 자리)÷(한 자리)', de: '17÷5, 53÷4', ask: 'qr', gen: function (r) { return until(r, function () { var b = ri(r, 2, 9), q = ri(r, 2, 40), m = ri(r, 1, b - 1); return qr2(b * q + m, b) }, function (x) { return x.q[0].v < 100 }) } },
+    { id: 'div06', ar: 'div', g: 3, nm: '(세 자리)÷(한 자리)', de: '나머지가 없는 나눗셈, 384÷6', gen: function (r) { return until(r, function () { var b = ri(r, 2, 9), q = ri(r, 12, 199); return div2(b * q, b) }, function (x) { return x.q[0].v >= 100 && x.q[0].v < 1000 }) } },
+    { id: 'div07', ar: 'div', g: 3, nm: '나머지가 있는 (세 자리)÷(한 자리)', de: '275÷4', ask: 'qr', gen: function (r) { return until(r, function () { var b = ri(r, 2, 9), q = ri(r, 12, 300), m = ri(r, 1, b - 1); return qr2(b * q + m, b) }, function (x) { return x.q[0].v >= 100 && x.q[0].v < 1000 }) } },
+    { id: 'div08', ar: 'div', g: 4, nm: '(몇백몇십)÷(몇십)', de: '240÷60, 350÷70 (나누어떨어짐)', gen: function (r) { var b = ri(r, 2, 9), q = ri(r, 2, 9); return div2(b * q * 10, b * 10) } },
+    { id: 'div09', ar: 'div', g: 4, nm: '(두 자리)÷(두 자리)', de: '나머지가 있는 나눗셈, 85÷21', ask: 'qr', gen: function (r) { return until(r, function () { var b = ri(r, 11, 32), q = ri(r, 2, 8), m = ri(r, 0, b - 1); return qr2(b * q + m, b) }, function (x) { return x.q[0].v < 100 }) } },
+    { id: 'div10', ar: 'div', g: 4, nm: '(세 자리)÷(두 자리) ①', de: '몫이 한 자리 수, 192÷24, 300÷47', ask: 'qr', gen: function (r) { return until(r, function () { var b = ri(r, 12, 99), q = ri(r, 2, 9), m = ri(r, 0, b - 1); return qr2(b * q + m, b) }, function (x) { return x.q[0].v >= 100 && x.q[0].v < 1000 }) } },
+    { id: 'div11', ar: 'div', g: 4, nm: '(세 자리)÷(두 자리) ②', de: '몫이 두 자리 수, 779÷26', ask: 'qr', gen: function (r) { return until(r, function () { var b = ri(r, 11, 49), q = ri(r, 10, 89), m = ri(r, 0, b - 1); return qr2(b * q + m, b) }, function (x) { return x.q[0].v >= 100 && x.q[0].v < 1000 }) } },
+
+    /* ── 혼합 계산 ── */
+    { id: 'mix01', ar: 'mix', g: 5, nm: '덧셈과 뺄셈이 섞인 식', de: '앞에서부터 차례로, ( ) 안을 먼저', gen: function (r) { return mixGen(r, ['a+b-c', 'a-b+c', 'a-(b+c)', 'a-(b-c)', 'a+b-c+d', 'a-b-(c-d)', '(a+b)-(c+d)'], 300) } },
+    { id: 'mix02', ar: 'mix', g: 5, nm: '곱셈과 나눗셈이 섞인 식', de: '앞에서부터 차례로, ( ) 안을 먼저', gen: function (r) { return mixGen(r, ['a/b*c', 'a*b/c', 'a/(b*c)', 'a*(b/c)', 'a/b*c/d'], 600) } },
+    { id: 'mix03', ar: 'mix', g: 5, nm: '덧셈·뺄셈·곱셈이 섞인 식', de: '곱셈을 먼저, ( ) 안을 먼저', gen: function (r) { return mixGen(r, ['a+b*c', 'a-b*c', 'a*b-c', '(a+b)*c', 'a*(b-c)', 'a+b*c-d', '(a-b)*c+d', 'a*b+c*d'], 999) } },
+    { id: 'mix04', ar: 'mix', g: 5, nm: '덧셈·뺄셈·나눗셈이 섞인 식', de: '나눗셈을 먼저, ( ) 안을 먼저', gen: function (r) { return mixGen(r, ['a+b/c', 'a-b/c', 'a/b+c', '(a+b)/c', 'a/(b-c)', 'a+b/c-d', 'a-(b+c)/d'], 300) } },
+    { id: 'mix05', ar: 'mix', g: 5, nm: '덧셈·뺄셈·곱셈·나눗셈이 섞인 식', de: '곱셈·나눗셈 먼저, ( ) 안을 먼저', gen: function (r) { return mixGen(r, ['a+b*c-d/e', 'a*b-c/d+e', '(a+b)*c-d/e', 'a-b/c*d', 'a/b+c*d-e', 'a*(b+c)-d/e', '(a-b)/c+d*e'], 999) } },
+
+    /* ── 약수와 배수 ── */
+    { id: 'fac01', ar: 'factor', g: 5, nm: '약수 모두 구하기', de: '어떤 수를 나누어떨어지게 하는 수', ask: 'list', gen: function (r) { var n = until(r, function () { return ri(r, 6, 72) }, function (n) { return fl(n).length >= 4 }); return { txt: [N(n), '의 약수를 모두 쓰세요.'], a: { t: 'list', v: fl(n) } } } },
+    { id: 'fac02', ar: 'factor', g: 5, nm: '배수 구하기', de: '작은 수부터 차례로 5개', ask: 'list', gen: function (r) { var n = ri(r, 2, 15); return { txt: [N(n), '의 배수를 작은 수부터 5개 쓰세요.'], a: { t: 'list', v: [n, n * 2, n * 3, n * 4, n * 5] } } } },
+    { id: 'fac03', ar: 'factor', g: 5, nm: '공약수 모두 구하기', de: '두 수의 공통인 약수', ask: 'list', gen: function (r) { var x = until(r, function () { var g = ri(r, 2, 12); return [g * ri(r, 1, 6), g * ri(r, 1, 6)] }, function (x) { return x[0] !== x[1] && x[0] > 3 && x[1] > 3 && x[0] <= 60 && x[1] <= 60 && fl(gcd(x[0], x[1])).length >= 2 }); return { txt: [N(x[0]), wa(x[0]), N(x[1]), '의 공약수를 모두 쓰세요.'], a: { t: 'list', v: fl(gcd(x[0], x[1])) } } } },
+    { id: 'fac04', ar: 'factor', g: 5, nm: '최대공약수', de: '두 수의 공약수 중 가장 큰 수', gen: function (r) { var x = until(r, function () { var g = ri(r, 2, 15); return [g * ri(r, 1, 7), g * ri(r, 1, 7)] }, function (x) { return x[0] !== x[1] && x[0] > 3 && x[1] > 3 && x[0] <= 90 && x[1] <= 90 }); return { txt: [N(x[0]), wa(x[0]), N(x[1]), '의 최대공약수'], a: An(gcd(x[0], x[1])) } } },
+    { id: 'fac05', ar: 'factor', g: 5, nm: '최소공배수', de: '두 수의 공배수 중 가장 작은 수', gen: function (r) { var x = until(r, function () { return [ri(r, 2, 20), ri(r, 2, 20)] }, function (x) { return x[0] < x[1] && lcm(x[0], x[1]) <= 150 && lcm(x[0], x[1]) !== x[1] || (x[0] < x[1] && x[1] % x[0] === 0 && r() < .15) }); return { txt: [N(x[0]), wa(x[0]), N(x[1]), '의 최소공배수'], a: An(lcm(x[0], x[1])) } } },
+    { id: 'fac06', ar: 'factor', g: 5, nm: '약분하여 기약분수로', de: '분모와 분자를 최대공약수로 나누기', ask: 'simp', gen: function (r) { var x = until(r, function () { var b = irr(r, 2, 12), k = ri(r, 2, 8); return [b[0] * k, b[1] * k] }, function (x) { return x[1] <= 72 }); return { q: [F(x[0], x[1])], a: Af(x[0], x[1], 'simp') } } },
+    { id: 'fac07', ar: 'factor', g: 5, nm: '통분하여 크기 비교', de: '분모가 다른 두 분수의 크기 비교', ask: 'cmp', gen: function (r) { var x = until(r, function () { return [irr(r, 2, 12), irr(r, 2, 12)] }, function (x) { return x[0][1] !== x[1][1] && (x[0][0] * x[1][1] !== x[1][0] * x[0][1] || r() < .12) }); return { q: [F(x[0][0], x[0][1]), '○', F(x[1][0], x[1][1])], a: Ac(x[0][0] * x[1][1], x[1][0] * x[0][1]) } } },
+
+    /* ── 분수 ── */
+    /* 3학년 분수(2026-11-26 선생님 요청: 전체에 대한 부분·분수만큼·진분수·가분수·대분수·바꾸기) — 교과서 3-1 '분수와 소수', 3-2 '분수' */
+    { id: 'fr33', ar: 'frac', g: 3, ws: 6, nm: '똑같이 나눈 도형 찾기', de: '크기와 모양이 같게 나누어야 분수로 나타낼 수 있어요', ask: 'pick', pk: '똑같이 나눈 도형을 모두 찾아 번호를 쓰세요.', hk: '똑같이 나눈 것 모두', gen: function (r) { return eqQ(r) } },
+    { id: 'fr24', ar: 'frac', g: 3, ws: 8, nm: '색칠한 부분을 분수로', de: '전체를 똑같이 5로 나눈 것 중 2 → 2/5', ask: 'part', gen: function (r) { var d = ri(r, 2, 12), n = ri(r, 1, d - 1);
+      return { txt: [eqFig(r, d, n), '  색칠한 부분은 전체의 몇 분의 몇일까요?'], a: { t: 'f', n: n, d: d, form: 'exact' } } } },
+    { id: 'fr25', ar: 'frac', g: 3, ws: 6, nm: '분수만큼 색칠한 그림 찾기', de: '분모만큼 똑같이 나누고 분자만큼 색칠한 그림', ask: 'pick', pk: '분수만큼 색칠한 그림을 찾아 번호를 쓰세요.', hk: '분수만큼 색칠한 그림', gen: function (r) { return shadeQ(r) } },
+    { id: 'fr26', ar: 'frac', g: 3, ws: 10, nm: '분수 읽고 쓰기', de: "'오분의 삼'은 3/5 — 분모를 먼저 읽어요", ask: 'part', gen: function (r) { var d = ri(r, 2, 12), n = ri(r, 1, d - 1);
+      return { txt: ["읽는 말이 '" + KO[d] + '분의 ' + KO[n] + "'인 분수를 쓰세요."], a: { t: 'f', n: n, d: d, form: 'exact' } } } },
+    { id: 'fr27', ar: 'frac', g: 3, ws: 12, nm: '분모와 분자 알기', de: '가로선 아래는 분모, 위는 분자', ask: 'amt', gen: function (r) { var d = ri(r, 2, 15), n = ri(r, 1, d - 1), top = r() < .5;
+      return { txt: ['분수 ', F(n, d), (top ? '의 분자는 얼마일까요?' : '의 분모는 얼마일까요?')], a: An(top ? n : d) } } },
+    { id: 'fr28', ar: 'frac', g: 3, ws: 8, nm: '남은 부분·먹은 부분을 분수로', de: '8조각 중 3조각을 먹으면 남은 것은 5/8', ask: 'part', gen: function (r) { var d = ri(r, 3, 12), n = ri(r, 1, d - 1), it = pick(r, ['피자', '케이크', '초콜릿', '수박', '김밥', '색 테이프']), left = r() < .6, u = it === '색 테이프' ? '도막' : '조각';
+      return { txt: [it + ' 하나를 똑같이 ', N(d), u + '으로 나누어 ', N(n), u + (it === '색 테이프' ? '을 썼어요. ' : '을 먹었어요. ') + (left ? '남은 것은' : (it === '색 테이프' ? '쓴 것은' : '먹은 것은')) + ' 전체의 몇 분의 몇일까요?'], a: { t: 'f', n: left ? d - n : n, d: d, form: 'exact' } } } },
+    { id: 'fr29', ar: 'frac', g: 3, ws: 8, nm: '묶음으로 분수 나타내기', de: '12개를 3개씩 묶으면 4묶음, 색칠한 3묶음은 3/4', ask: 'part', gen: function (r) { var k = ri(r, 2, 6), g = ri(r, 2, 4), m = ri(r, 1, k - 1);
+      return { txt: [Fig({ s: 'dots', d: k, g: g, on: some(r, k, m) }), '  구슬을 ', N(g), '개씩 묶었어요. 색칠한 구슬은 전체의 몇 분의 몇일까요?'], a: { t: 'f', n: m, d: k, form: 'exact' } } } },
+    { id: 'fr19', ar: 'frac', g: 3, ws: 10, nm: '전체에 대한 부분을 분수로', de: '8칸 중 3칸은 3/8, 12개를 3개씩 묶으면 9개는 12개의 3/4', ask: 'part', gen: function (r) {
+      if (r() < .4) { var d = ri(r, 2, 12), n = ri(r, 1, d - 1); return { txt: ['전체를 똑같이 ', N(d), '칸으로 나눈 것 중 ', N(n), '칸은 전체의 몇 분의 몇일까요?'], a: { t: 'f', n: n, d: d, form: 'exact' } } }
+      var k = ri(r, 2, 8), g = ri(r, 2, 6), m = ri(r, 1, k - 1), it = pick(r, ['사탕', '구슬', '딸기', '연필', '공책', '귤', '쿠키', '색종이']), u = it === '공책' ? '권' : it === '색종이' ? '장' : it === '연필' ? '자루' : '개', bc = u === '권' || u === '장';   // 받침 있는 단위는 '을·은'
+      return { txt: [it + ' ', N(k * g), u + (bc ? '을 ' : '를 '), N(g), u + '씩 묶으면 ', N(m * g), u + (bc ? '은 ' : '는 '), N(k * g), u + '의 몇 분의 몇일까요?'], a: { t: 'f', n: m, d: k, form: 'exact' } } } },
+    { id: 'fr30', ar: 'frac', g: 3, ws: 12, nm: '단위분수로 세기', de: '1/5이 3개이면 3/5, 1/4이 7개이면 7/4', ask: 'part', gen: function (r) { var d = ri(r, 2, 10), n = r() < .6 ? ri(r, 2, d - 1 > 2 ? d - 1 : 2) : ri(r, d, d * 2 + 2);
+      return { txt: [F(1, d), '이 ', N(n), '개인 수를 분수로 쓰세요.'], a: { t: 'f', n: n, d: d, form: 'exact' } } } },
+    { id: 'fr01', ar: 'frac', g: 3, nm: '분모가 같은 분수의 크기 비교', de: '분자가 클수록 큰 분수', ask: 'cmp', gen: function (r) { var d = ri(r, 3, 15), a = ri(r, 1, d - 1), b = r() < .1 ? a : ri(r, 1, d - 1); return { q: [F(a, d), '○', F(b, d)], a: Ac(a, b) } } },
+    { id: 'fr02', ar: 'frac', g: 3, nm: '단위분수의 크기 비교', de: '분모가 작을수록 큰 단위분수', ask: 'cmp', gen: function (r) { var a = ri(r, 2, 15), b = until(r, function () { return ri(r, 2, 15) }, function (b) { return b !== a }); return { q: [F(1, a), '○', F(1, b)], a: Ac(b, a) } } },
+    { id: 'fr20', ar: 'frac', g: 3, ws: 10, nm: '분수만큼은 얼마인지 알기', de: '12개의 2/3만큼은 8개, 1 m의 3/10만큼은 30 cm, 1시간의 1/4만큼은 15분', ask: 'amt', gen: function (r) {
+      var c = r();
+      if (c < .5) { var k = ri(r, 2, 8), g = ri(r, 2, 6), m = ri(r, 1, k - 1), it = pick(r, ['사탕', '구슬', '딸기', '귤', '쿠키']); return { txt: [it + ' ', N(k * g), '개의 ', F(m, k), '만큼은 몇 개일까요?'], a: An(m * g) } }
+      if (c < .75) { var d = pick(r, [2, 4, 5, 10, 20, 25, 50]), n = ri(r, 1, d - 1); return { txt: ['1 m의 ', F(n, d), '만큼은 몇 cm일까요?'], a: An(100 * n / d) } }
+      var e = pick(r, [2, 3, 4, 5, 6, 10, 12, 15, 20, 30]), f = ri(r, 1, e - 1); return { txt: ['1시간의 ', F(f, e), '만큼은 몇 분일까요?'], a: An(60 * f / e) } } },
+    { id: 'fr21', ar: 'frac', g: 3, nm: '진분수 찾기', de: '분자가 분모보다 작은 분수: 2/5, 7/9', ask: 'pick', pk: '진분수를 모두 찾아 번호를 쓰세요.', hk: '진분수 번호 모두', gen: function (r) { return kindQ(r, 0) } },
+    { id: 'fr22', ar: 'frac', g: 3, nm: '가분수 찾기', de: '분자가 분모와 같거나 큰 분수: 5/5, 9/4', ask: 'pick', pk: '가분수를 모두 찾아 번호를 쓰세요.', hk: '가분수 번호 모두', gen: function (r) { return kindQ(r, 1) } },
+    { id: 'fr23', ar: 'frac', g: 3, nm: '대분수 찾기', de: '자연수와 진분수로 이루어진 분수: 1과 2/3', ask: 'pick', pk: '대분수를 모두 찾아 번호를 쓰세요.', hk: '대분수 번호 모두', gen: function (r) { return kindQ(r, 2) } },
+    { id: 'fr31', ar: 'frac', g: 3, nm: '가분수와 대분수의 크기 비교', de: '분모가 같으면 한 가지 꼴로 바꾸어 비교', ask: 'cmp', gen: function (r) { var d = ri(r, 2, 9), w = ri(r, 1, 4), m = ri(r, 1, d - 1), v = w * d + m, x = pick(r, [v, v + ri(r, 1, d), v + ri(r, 1, d), Math.max(d, v - ri(r, 1, d)), Math.max(d, v - ri(r, 1, d))]), mx = F(m, d, w), im = F(x, d);
+      return r() < .5 ? { q: [im, '○', mx], a: Ac(x, v) } : { q: [mx, '○', im], a: Ac(v, x) } } },
+    { id: 'fr03', ar: 'frac', g: 3, nm: '가분수를 대분수로', de: '7/3 = 2와 1/3', ask: 'mixed', gen: function (r) { var d = ri(r, 2, 12), w = ri(r, 1, 6), m = ri(r, 1, d - 1); return { q: [F(w * d + m, d), '='], a: { t: 'f', n: w * d + m, d: d, form: 'mixed' } } } },
+    { id: 'fr04', ar: 'frac', g: 3, nm: '대분수를 가분수로', de: '2와 1/3 = 7/3', ask: 'improper', gen: function (r) { var d = ri(r, 2, 12), w = ri(r, 1, 6), m = ri(r, 1, d - 1); return { q: [F(m, d, w), '='], a: { t: 'f', n: w * d + m, d: d, form: 'improper' } } } },
+    { id: 'fr05', ar: 'frac', g: 4, nm: '분모가 같은 진분수의 덧셈', de: '분모는 그대로, 분자끼리 더하기', gen: function (r) { var d = ri(r, 3, 15), a = ri(r, 1, d - 1), b = ri(r, 1, d - 1); return { q: [F(a, d), '+', F(b, d)], a: Af(a + b, d) } } },
+    { id: 'fr06', ar: 'frac', g: 4, nm: '분모가 같은 진분수의 뺄셈', de: '분모는 그대로, 분자끼리 빼기, 1−(분수)', gen: function (r) { var d = ri(r, 3, 15), a = ri(r, 2, d - 1), b = ri(r, 1, a - 1); return r() < .25 ? { q: [N(1), '−', F(b, d)], a: Af(d - b, d) } : { q: [F(a, d), '−', F(b, d)], a: Af(a - b, d) } } },
+    { id: 'fr07', ar: 'frac', g: 4, nm: '분모가 같은 대분수의 덧셈', de: '자연수끼리, 분수끼리 더하기', gen: function (r) { var d = ri(r, 3, 12), a = ri(r, 1, d - 1), b = ri(r, 1, d - 1), w1 = ri(r, 1, 6), w2 = ri(r, 1, 6); return { q: [F(a, d, w1), '+', F(b, d, w2)], a: Af((w1 + w2) * d + a + b, d) } } },
+    { id: 'fr08', ar: 'frac', g: 4, nm: '분모가 같은 대분수의 뺄셈', de: '받아내림이 있는 뺄셈, (자연수)−(대분수)', gen: function (r) { return until(r, function () { var d = ri(r, 3, 12), a = ri(r, 1, d - 1), b = ri(r, 1, d - 1), w1 = ri(r, 2, 8), w2 = ri(r, 1, w1 - 1), k = r();
+      if (k < .25) return { q: [N(w1), '−', F(b, d, w2)], a: Af(w1 * d - w2 * d - b, d) };
+      return { q: [F(a, d, w1), '−', F(b, d, w2)], a: Af(w1 * d + a - w2 * d - b, d) } }, function (x) { return x.a.n > 0 }) } },
+    { id: 'fr09', ar: 'frac', g: 5, nm: '분모가 다른 진분수의 덧셈', de: '통분하여 더하고 약분하기', ask: 'simp', gen: function (r) { var x = until(r, function () { return [irr(r, 2, 12), irr(r, 2, 12)] }, function (x) { return x[0][1] !== x[1][1] && lcm(x[0][1], x[1][1]) <= 60 }); return { q: [F(x[0][0], x[0][1]), '+', F(x[1][0], x[1][1])], a: Af(x[0][0] * x[1][1] + x[1][0] * x[0][1], x[0][1] * x[1][1], 'simp') } } },
+    { id: 'fr10', ar: 'frac', g: 5, nm: '분모가 다른 진분수의 뺄셈', de: '통분하여 빼고 약분하기', ask: 'simp', gen: function (r) { var x = until(r, function () { return [irr(r, 2, 12), irr(r, 2, 12)] }, function (x) { return x[0][1] !== x[1][1] && lcm(x[0][1], x[1][1]) <= 60 && x[0][0] * x[1][1] > x[1][0] * x[0][1] }); return { q: [F(x[0][0], x[0][1]), '−', F(x[1][0], x[1][1])], a: Af(x[0][0] * x[1][1] - x[1][0] * x[0][1], x[0][1] * x[1][1], 'simp') } } },
+    { id: 'fr11', ar: 'frac', g: 5, nm: '분모가 다른 대분수의 덧셈과 뺄셈', de: '통분한 뒤 자연수끼리, 분수끼리', ask: 'simp', gen: function (r) { return until(r, function () { var p = irr(r, 2, 10), q = irr(r, 2, 10), w1 = ri(r, 1, 6), w2 = ri(r, 1, 6), o = pick(r, ['+', '−']);
+      var A = (w1 * p[1] + p[0]) * q[1], C = (w2 * q[1] + q[0]) * p[1], dd = p[1] * q[1];
+      return { q: [F(p[0], p[1], w1), o, F(q[0], q[1], w2)], a: Af(o === '+' ? A + C : A - C, dd, 'simp'), _ok: p[1] !== q[1] && lcm(p[1], q[1]) <= 40 && (o === '+' || A > C) } }, function (x) { return x._ok }) } },
+    { id: 'fr12', ar: 'frac', g: 5, nm: '(분수)×(자연수)', de: '(진분수)×(자연수), (대분수)×(자연수)', ask: 'simp', gen: function (r) { var p = irr(r, 2, 12), k = ri(r, 2, 9), w = r() < .3 ? ri(r, 1, 3) : 0; return { q: [F(p[0], p[1], w), '×', N(k)], a: Af((w * p[1] + p[0]) * k, p[1], 'simp') } } },
+    { id: 'fr13', ar: 'frac', g: 5, nm: '(자연수)×(분수)', de: '(자연수)×(진분수), (자연수)×(대분수)', ask: 'simp', gen: function (r) { var p = irr(r, 2, 12), k = ri(r, 2, 9), w = r() < .3 ? ri(r, 1, 3) : 0; return { q: [N(k), '×', F(p[0], p[1], w)], a: Af((w * p[1] + p[0]) * k, p[1], 'simp') } } },
+    { id: 'fr14', ar: 'frac', g: 5, nm: '(분수)×(분수)', de: '진분수끼리, 대분수가 있는 곱셈', ask: 'simp', gen: function (r) { var p = irr(r, 2, 10), q = irr(r, 2, 10), w1 = r() < .3 ? ri(r, 1, 3) : 0, w2 = w1 ? 0 : r() < .2 ? ri(r, 1, 2) : 0; return { q: [F(p[0], p[1], w1), '×', F(q[0], q[1], w2)], a: Af((w1 * p[1] + p[0]) * (w2 * q[1] + q[0]), p[1] * q[1], 'simp') } } },
+    { id: 'fr15', ar: 'frac', g: 6, nm: '(자연수)÷(자연수)의 몫을 분수로', de: '3÷4 = 3/4, 7÷3', ask: 'simp', gen: function (r) { var x = until(r, function () { return [ri(r, 1, 20), ri(r, 2, 9)] }, function (x) { return x[0] % x[1] }); return { q: [N(x[0]), '÷', N(x[1])], a: Af(x[0], x[1], 'simp') } } },
+    { id: 'fr16', ar: 'frac', g: 6, nm: '(분수)÷(자연수)', de: '(진분수)÷(자연수), (대분수)÷(자연수)', ask: 'simp', gen: function (r) { var p = irr(r, 2, 12), k = ri(r, 2, 9), w = r() < .3 ? ri(r, 1, 3) : 0; return { q: [F(p[0], p[1], w), '÷', N(k)], a: Af(w * p[1] + p[0], p[1] * k, 'simp') } } },
+    { id: 'fr17', ar: 'frac', g: 6, nm: '분모가 같은 (분수)÷(분수)', de: '분자끼리 나누기', ask: 'simp', gen: function (r) { var d = ri(r, 3, 15), a = ri(r, 1, d - 1), b = until(r, function () { return ri(r, 1, d - 1) }, function (b) { return b !== a }); return { q: [F(a, d), '÷', F(b, d)], a: Af(a, b, 'simp') } } },
+    { id: 'fr18', ar: 'frac', g: 6, nm: '(분수)÷(분수), (자연수)÷(분수)', de: '나누는 분수의 분모와 분자를 바꾸어 곱하기', ask: 'simp', gen: function (r) { var q = irr(r, 2, 10), k = r();
+      if (k < .3) { var n = ri(r, 2, 9); return { q: [N(n), '÷', F(q[0], q[1])], a: Af(n * q[1], q[0], 'simp') } }
+      var p = until(r, function () { return prop(r, 2, 10) }, function (p) { return p[1] !== q[1] }), w = k > .8 ? ri(r, 1, 2) : 0;
+      return { q: [F(p[0], p[1], w), '÷', F(q[0], q[1])], a: Af((w * p[1] + p[0]) * q[1], p[1] * q[0], 'simp') } } },
+
+    /* ── 소수 ── */
+    { id: 'de01', ar: 'dec', g: 3, nm: '소수 한 자리 수의 크기 비교', de: '0.1이 몇 개인지 비교하기', ask: 'cmp', gen: function (r) { var a = nz(r, 1, 99), b = r() < .4 ? Math.floor(a / 10) * 10 + nz(r, 1, 9) : nz(r, 1, 99); return { q: [D(a, 1), '○', D(b, 1)], a: Ac(a, b) } } },
+    { id: 'de02', ar: 'dec', g: 4, nm: '소수 두·세 자리 수의 크기 비교', de: '0.35와 0.4, 1.257과 1.26', ask: 'cmp', gen: function (r) { var p1 = ri(r, 1, 3), p2 = ri(r, 1, 3), a = nz(r, P10[p1 - 1] + 1, 5 * P10[p1]), b, x;
+      b = until(r, function () { return nz(r, P10[p2 - 1] + 1, 5 * P10[p2]) }, function (b) { var c = dcmp(a, p1, b, p2); return p1 !== p2 || Math.abs(c) < P10[Math.max(p1, p2)] }); return { q: [D(a, p1), '○', D(b, p2)], a: (x = dcmp(a, p1, b, p2), { t: 'cmp', v: x < 0 ? '<' : x > 0 ? '>' : '=' }) } } },
+    { id: 'de03', ar: 'dec', g: 4, nm: '분수를 소수로 (분모 10·100·1000)', de: '7/10 = 0.7, 23/100 = 0.23', gen: function (r) { var p = ri(r, 1, 3), n = nz(r, 1, P10[p] * 2 - 1); return { q: [F(n, P10[p]), '='], a: Ad(n, p) } } },
+    { id: 'de04', ar: 'dec', g: 4, nm: '소수 한 자리 수의 덧셈', de: '0.6+0.8, 3.7+2.5', v: 1, gen: function (r) { var a = nz(r, 1, 199), b = nz(r, 1, 199); return { q: [D(a, 1), '+', D(b, 1)], a: Ad(a + b, 1), v: 1 } } },
+    { id: 'de05', ar: 'dec', g: 4, nm: '소수 한 자리 수의 뺄셈', de: '1.2−0.5, 6.3−2.8', v: 1, gen: function (r) { var x = until(r, function () { return [nz(r, 5, 199), nz(r, 1, 150)] }, function (x) { return x[0] > x[1] }); return { q: [D(x[0], 1), '−', D(x[1], 1)], a: Ad(x[0] - x[1], 1), v: 1 } } },
+    { id: 'de06', ar: 'dec', g: 4, nm: '소수 두 자리 수의 덧셈', de: '0.47+0.85, 2.36+1.59', v: 1, gen: function (r) { var a = nz(r, 11, 999), b = nz(r, 11, 999); return { q: [D(a, 2), '+', D(b, 2)], a: Ad(a + b, 2), v: 1 } } },
+    { id: 'de07', ar: 'dec', g: 4, nm: '소수 두 자리 수의 뺄셈', de: '1.25−0.68, 5.03−2.47', v: 1, gen: function (r) { var x = until(r, function () { return [nz(r, 50, 999), nz(r, 11, 800)] }, function (x) { return x[0] > x[1] }); return { q: [D(x[0], 2), '−', D(x[1], 2)], a: Ad(x[0] - x[1], 2), v: 1 } } },
+    { id: 'de08', ar: 'dec', g: 4, nm: '자릿수가 다른 소수의 덧셈과 뺄셈', de: '3.5+1.27, 4−1.35', v: 1, gen: function (r) { return until(r, function () { var o = pick(r, ['+', '−']), k = r(), a, ap, b, bp;
+      if (k < .2 && o === '−') { a = ri(r, 2, 9) * 100; ap = 2; b = nz(r, 11, a - 1); bp = 2 } else { ap = 1; a = nz(r, 3, 120); bp = 2; b = nz(r, 11, 999); if (r() < .5) { var t = a; a = b; b = t; t = ap; ap = bp; bp = t } }
+      var A = a * P10[2 - ap], C = b * P10[2 - bp]; return { q: [D(a, ap), o, D(b, bp)], a: Ad(o === '+' ? A + C : A - C, 2), v: 1, _ok: o === '+' || A > C } }, function (x) { return x._ok }) } },
+    { id: 'de09', ar: 'dec', g: 5, nm: '(소수)×(자연수)', de: '0.6×4, 1.25×3', gen: function (r) { var p = ri(r, 1, 2), a = nz(r, 2, p === 1 ? 99 : 499), k = ri(r, 2, 9); return { q: [D(a, p), '×', N(k)], a: Ad(a * k, p) } } },
+    { id: 'de10', ar: 'dec', g: 5, nm: '(자연수)×(소수)', de: '3×0.7, 12×1.5', gen: function (r) { var p = ri(r, 1, 2), a = nz(r, 2, p === 1 ? 99 : 299), k = ri(r, 2, 15); return { q: [N(k), '×', D(a, p)], a: Ad(a * k, p) } } },
+    { id: 'de11', ar: 'dec', g: 5, nm: '(소수)×(소수)', de: '0.3×0.7, 1.4×2.5, 0.25×0.6', gen: function (r) { var p1 = ri(r, 1, 2), p2 = p1 === 2 ? 1 : ri(r, 1, 2), a = nz(r, 2, p1 === 1 ? 59 : 199), b = nz(r, 2, 59); return { q: [D(a, p1), '×', D(b, p2)], a: Ad(a * b, p1 + p2) } } },
+    { id: 'de12', ar: 'dec', g: 5, nm: '10·100·1000배와 0.1·0.01배', de: '소수점이 옮겨지는 곱셈', gen: function (r) { var p = ri(r, 1, 3), a = nz(r, 2, 9999), e = ri(r, 1, 3); if (r() < .5) return { q: [D(a, p), '×', N(P10[e])], a: Ad(a * P10[e], p) }; return { q: [D(a, p > 1 ? p - 1 : 0), '×', D(1, e)], a: Ad(a, (p > 1 ? p - 1 : 0) + e) } } },
+    { id: 'de13', ar: 'dec', g: 6, nm: '(소수)÷(자연수), (자연수)÷(자연수)를 소수로', de: '7.2÷3, 3÷4 = 0.75', gen: function (r) { if (r() < .3) { var k = pick(r, [2, 4, 5, 8]), a = until(r, function () { return ri(r, 1, 30) }, function (a) { return a % k }); var e = { 2: 1, 4: 2, 5: 1, 8: 3 }[k]; return { q: [N(a), '÷', N(k)], a: Ad(a * P10[e] / k, e) } }
+      var p = ri(r, 1, 2), q = nz(r, 2, p === 1 ? 99 : 299), b = ri(r, 2, 9); return { q: [D(q * b, p), '÷', N(b)], a: Ad(q, p) } } },
+    { id: 'de14', ar: 'dec', g: 6, nm: '(소수)÷(소수)', de: '7.2÷0.8, 5.25÷0.75', gen: function (r) { var p = ri(r, 1, 2), b = nz(r, 2, p === 1 ? 49 : 299), q = ri(r, 2, 15); return { q: [D(b * q, p), '÷', D(b, p)], a: An(q) } } },
+    { id: 'de15', ar: 'dec', g: 6, nm: '(자연수)÷(소수)', de: '6÷1.5, 9÷0.3', gen: function (r) { return until(r, function () { var p = ri(r, 1, 2), b = nz(r, 2, p === 1 ? 49 : 99), q = ri(r, 2, 40); return { q: [N(b * q / P10[p]), '÷', D(b, p)], a: An(q), _ok: (b * q) % P10[p] === 0 && b * q / P10[p] <= 60 } }, function (x) { return x._ok }) } },
+    { id: 'de16', ar: 'dec', g: 5, nm: '분수를 소수로 (분모 2·4·5·8·20·25)', de: '3/4 = 0.75, 7/20 = 0.35', gen: function (r) { var d = pick(r, [2, 4, 5, 8, 20, 25, 50]), n = until(r, function () { return ri(r, 1, d - 1) }, function (n) { return gcd(n, d) === 1 }), e = 0; while ((n * P10[e]) % d) e++; return { q: [F(n, d), '='], a: Ad(n * P10[e] / d, e) } } },
+    /* ── 단위·도형·자료 계산 (2026-10-24: 교과수학게임에 교과서 단원을 더 넣으려고 만듦, 글 문제) ── */
+    { id: 'ms01', ar: 'more', g: 3, nm: '길이·시간 단위 바꾸기', de: '4 cm 7 mm = 47 mm, 2 m 35 cm, 3분 25초 = 205초', gen: function (r) { var k = ri(r, 0, 3), a, b;
+      if (k === 0) { a = ri(r, 1, 30); b = ri(r, 1, 9); return { txt: [N(a), ' cm ', N(b), ' mm는 몇 mm일까요?'], a: An(a * 10 + b) } }
+      if (k === 1) { a = ri(r, 1, 9); b = ri(r, 1, 99); return { txt: [N(a), ' m ', N(b), ' cm는 몇 cm일까요?'], a: An(a * 100 + b) } }
+      if (k === 2) { a = ri(r, 1, 9); b = ri(r, 1, 999); return { txt: [N(a), ' km ', N(b), ' m는 몇 m일까요?'], a: An(a * 1000 + b) } }
+      a = ri(r, 1, 9); b = ri(r, 1, 59); return { txt: [N(a), '분 ', N(b), '초는 몇 초일까요?'], a: An(a * 60 + b) } } },
+    { id: 'ms02', ar: 'more', g: 3, nm: '원의 지름과 반지름', de: '지름은 반지름의 2배, 반지름은 지름의 반', gen: function (r) { var x = ri(r, 2, 40);
+      return r() < .5 ? { txt: ['반지름이 ', N(x), ' cm인 원의 지름은 몇 cm일까요?'], a: An(x * 2) } : { txt: ['지름이 ', N(x * 2), ' cm인 원의 반지름은 몇 cm일까요?'], a: An(x) } } },
+    { id: 'ms03', ar: 'more', g: 3, nm: '들이·무게 단위 바꾸기', de: '2 L 300 mL = 2300 mL, 3 kg 50 g = 3050 g', gen: function (r) { var a = ri(r, 1, 9), b = ri(r, 1, 999);
+      return r() < .5 ? { txt: [N(a), ' L ', N(b), ' mL는 몇 mL일까요?'], a: An(a * 1000 + b) } : { txt: [N(a), ' kg ', N(b), ' g은 몇 g일까요?'], a: An(a * 1000 + b) } } },
+    { id: 'ms04', ar: 'more', g: 4, nm: '큰 수의 크기 비교', de: '다섯 자리~아홉 자리 수, 높은 자리부터 비교', ask: 'cmp', gen: function (r) { return until(r, function () {
+      var E = function (k) { return Math.pow(10, k) }, la = ri(r, 5, 9), a = ri(r, E(la - 1), E(la) - 1), b;
+      if (r() < .25) { var lb = la + (r() < .5 ? -1 : 1); if (lb < 5) lb = 6; if (lb > 9) lb = 8; b = ri(r, E(lb - 1), E(lb) - 1) }
+      else { var i = ri(r, 0, la - 2), d = Math.floor(a / E(i)) % 10, nd = (d + ri(r, 1, 9)) % 10; b = a + (nd - d) * E(i) }
+      return { q: [N(a), '○', N(b)], a: Ac(a, b) } }, function (p) { return p.q[0].v !== p.q[2].v }) } },
+    { id: 'ms05', ar: 'more', g: 4, nm: '삼각형·사각형의 나머지 한 각', de: '삼각형 세 각의 합 180°, 사각형 네 각의 합 360°', gen: function (r) {
+      if (r() < .55) { var x = until(r, function () { var a = ri(r, 3, 22) * 5, b = ri(r, 3, 22) * 5; return [a, b, 180 - a - b] }, function (x) { return x[2] >= 15 }); return { txt: ['삼각형의 두 각이 ', N(x[0]), '°, ', N(x[1]), '°일 때, 나머지 한 각은 몇 도일까요?'], a: An(x[2]) } }
+      var y = until(r, function () { var a = ri(r, 8, 30) * 5, b = ri(r, 8, 30) * 5, c = ri(r, 8, 30) * 5; return [a, b, c, 360 - a - b - c] }, function (y) { return y[3] >= 40 && y[3] <= 170 });
+      return { txt: ['사각형의 세 각이 ', N(y[0]), '°, ', N(y[1]), '°, ', N(y[2]), '°일 때, 나머지 한 각은 몇 도일까요?'], a: An(y[3]) } } },
+    { id: 'ms06', ar: 'more', g: 4, nm: '각도의 합과 차', de: '35° + 80°, 150° − 65°', gen: function (r) { var x = until(r, function () { return [ri(r, 10, 170), ri(r, 10, 170)] }, function (x) { return x[0] + x[1] <= 360 && x[0] !== x[1] });
+      return r() < .5 ? { txt: [N(x[0]), '° + ', N(x[1]), '°는 몇 도일까요?'], a: An(x[0] + x[1]) } : { txt: [N(Math.max(x[0], x[1])), '° − ', N(Math.min(x[0], x[1])), '°는 몇 도일까요?'], a: An(Math.abs(x[0] - x[1])) } } },
+    { id: 'ms07', ar: 'more', g: 5, nm: '다각형의 둘레와 넓이', de: '직사각형·정사각형·평행사변형·삼각형의 넓이, 둘레', gen: function (r) { var k = ri(r, 0, 6), a = ri(r, 2, 20), b = ri(r, 2, 20);
+      if (k === 0) return { txt: ['가로 ', N(a), ' cm, 세로 ', N(b), ' cm인 직사각형의 넓이는 몇 cm²일까요?'], a: An(a * b) };
+      if (k === 1) return { txt: ['가로 ', N(a), ' cm, 세로 ', N(b), ' cm인 직사각형의 둘레는 몇 cm일까요?'], a: An((a + b) * 2) };
+      if (k === 2) return { txt: ['한 변이 ', N(a), ' cm인 정사각형의 넓이는 몇 cm²일까요?'], a: An(a * a) };
+      if (k === 3) return { txt: ['한 변이 ', N(a), ' cm인 정사각형의 둘레는 몇 cm일까요?'], a: An(a * 4) };
+      if (k === 4) return { txt: ['밑변 ', N(a), ' cm, 높이 ', N(b), ' cm인 평행사변형의 넓이는 몇 cm²일까요?'], a: An(a * b) };
+      if (k === 5) { if (a * b % 2) a++; return { txt: ['밑변 ', N(a), ' cm, 높이 ', N(b), ' cm인 삼각형의 넓이는 몇 cm²일까요?'], a: An(a * b / 2) } }
+      var n = pick(r, [5, 6, 8]); return { txt: ['한 변이 ', N(a), ' cm인 ', { 5: '정오각형', 6: '정육각형', 8: '정팔각형' }[n], '의 둘레는 몇 cm일까요?'], a: An(a * n) } } },
+    { id: 'ms08', ar: 'more', g: 5, nm: '어림하기 (올림·버림·반올림)', de: '3462를 반올림하여 백의 자리까지 → 3500', gen: function (r) { var pl = ri(r, 1, 3), u = P10[pl], m = pick(r, ['올림', '버림', '반올림']);
+      var x = until(r, function () { return ri(r, u * 10, Math.min(99999, u * 100 - 1)) }, function (x) { return x % u !== 0 }), y = m === '올림' ? Math.ceil(x / u) * u : m === '버림' ? Math.floor(x / u) * u : Math.floor(x / u + .5) * u;
+      return { txt: [N(x), eul(x) + ' ' + m + '하여 ' + ['', '십', '백', '천'][pl] + '의 자리까지 나타내면 얼마일까요?'], a: An(y) } } },
+    { id: 'ms09', ar: 'more', g: 5, nm: '평균 구하기', de: '자료의 값을 모두 더해 자료의 수로 나누기', gen: function (r) { var k = ri(r, 3, 5), x = until(r, function () { var o = []; for (var i = 0; i < k; i++) o.push(ri(r, 5, 99)); return o }, function (o) { return o.reduce(function (a, b) { return a + b }) % k === 0 });
+      var t = []; x.forEach(function (v, i) { if (i) t.push(', '); t.push(N(v)) }); t.push('의 평균은 얼마일까요?');
+      return { txt: t, a: An(x.reduce(function (a, b) { return a + b }) / k) } } },
+    { id: 'ms10', ar: 'more', g: 6, nm: '비율을 백분율로', de: '0.35 → 35%, 3/4 → 75%, 20명 중 7명 → 35%', gen: function (r) { var k = ri(r, 0, 2);
+      if (k === 0) { var v = until(r, function () { return ri(r, 1, 99) }, function (v) { return v % 10 !== 0 }); return { txt: ['비율 ', D(v, 2), eul(v) + ' 백분율로 나타내면 몇 %일까요?'], a: An(v) } }
+      if (k === 1) { var d = pick(r, [2, 4, 5, 10, 20, 25, 50]), n = ri(r, 1, d - 1); return { txt: ['비율 ', F(n, d), eul(n) + ' 백분율로 나타내면 몇 %일까요?'], a: An(n * 100 / d) } }
+      var b = pick(r, [10, 20, 25, 50]), c = ri(r, 1, b - 1); return { txt: ['전체 ', N(b), '명 중에서 ', N(c), '명은 전체의 몇 %일까요?'], a: An(c * 100 / b) } } },
+    { id: 'ms11', ar: 'more', g: 6, nm: '직육면체의 부피와 겉넓이', de: '부피 = 가로×세로×높이, 겉넓이 = 여섯 면의 넓이의 합', gen: function (r) { var k = ri(r, 0, 3), a = ri(r, 2, 12), b = ri(r, 2, 12), c = ri(r, 2, 12);
+      if (k === 0) return { txt: ['가로 ', N(a), ' cm, 세로 ', N(b), ' cm, 높이 ', N(c), ' cm인 직육면체의 부피는 몇 cm³일까요?'], a: An(a * b * c) };
+      if (k === 1) return { txt: ['가로 ', N(a), ' cm, 세로 ', N(b), ' cm, 높이 ', N(c), ' cm인 직육면체의 겉넓이는 몇 cm²일까요?'], a: An(2 * (a * b + b * c + c * a)) };
+      if (k === 2) return { txt: ['한 모서리가 ', N(a), ' cm인 정육면체의 부피는 몇 cm³일까요?'], a: An(a * a * a) };
+      return { txt: ['한 모서리가 ', N(a), ' cm인 정육면체의 겉넓이는 몇 cm²일까요?'], a: An(6 * a * a) } } },
+    { id: 'ms12', ar: 'more', g: 6, nm: '비례식과 비례배분', de: '3 : 4 = □ : 20, 35개를 3 : 4로 나누기', gen: function (r) { var x = until(r, function () { return [ri(r, 1, 9), ri(r, 1, 9)] }, function (x) { return x[0] !== x[1] && gcd(x[0], x[1]) === 1 }), a = x[0], b = x[1], k = ri(r, 2, 9), j = ri(r, 0, 2);
+      if (j === 0) return { txt: [N(a), ' : ', N(b), ' = □ : ', N(b * k), '에서 □는 얼마일까요?'], a: An(a * k) };
+      if (j === 1) return { txt: [N(a), ' : ', N(b), ' = ', N(a * k), ' : □에서 □는 얼마일까요?'], a: An(b * k) };
+      return { txt: ['사탕 ', N((a + b) * k), '개를 형과 동생이 ', N(a), ' : ', N(b), ro(b) + ' 나누어 가지면 형은 몇 개를 가질까요?'], a: An(a * k) } } },
+    { id: 'ms13', ar: 'more', g: 6, nm: '원주와 원의 넓이 (원주율 3.14)', de: '원주 = 지름×3.14, 넓이 = 반지름×반지름×3.14', gen: function (r) { var k = ri(r, 0, 2), x = ri(r, 2, 15);
+      if (k === 0) return { txt: ['지름이 ', N(x), ' cm인 원의 원주는 몇 cm일까요? (원주율 3.14)'], a: Ad(x * 314, 2) };
+      if (k === 1) return { txt: ['반지름이 ', N(x), ' cm인 원의 원주는 몇 cm일까요? (원주율 3.14)'], a: Ad(x * 2 * 314, 2) };
+      return { txt: ['반지름이 ', N(x), ' cm인 원의 넓이는 몇 cm²일까요? (원주율 3.14)'], a: Ad(x * x * 314, 2) } } }
+  ];
+  function eul(n) { var d = n % 10; return d === 2 || d === 4 || d === 5 || d === 9 ? '를' : '을' }   // 수를 읽은 끝소리에 맞는 조사(10·20…은 '십'으로 끝남 → 을)
+  function ro(n) { var d = n % 10; return d === 0 || d === 3 || d === 6 ? '으로' : '로' }   // 끝소리가 받침(ㄹ 빼고)이면 '으로'
+  /* ── 분수 그림(2026-11-26): 토큰 { k:'fig', s:'bar'|'pie'|'grid'|'dots'|'ubar'|'upie', d, on:[색칠한 칸 번호], … } ──
+     똑같이 나눈 막대·원·모눈, 똑같이 나누지 않은 막대(ubar, w: 칸 너비)·원(upie, w: 칸 각도 비율), 묶음 구슬(dots: k묶음 × g개, on: 색칠한 묶음) */
+  function Fig(o) { o.k = 'fig'; o.on = o.on || []; return o }
+  var GRID = { 4: [2, 2], 6: [2, 3], 8: [2, 4], 9: [3, 3], 10: [2, 5], 12: [3, 4], 15: [3, 5], 16: [4, 4] };
+  function some(r, d, n) { var a = []; for (var i = 0; i < d; i++) a.push(i); for (i = d - 1; i > 0; i--) { var j = ri(r, 0, i), t = a[i]; a[i] = a[j]; a[j] = t } return a.slice(0, n).sort(function (x, y) { return x - y }) }
+  function eqFig(r, d, n, kind) {   // 똑같이 d칸으로 나누고 n칸 색칠(모눈은 흩어서 색칠할 때도 있음)
+    var ks = ['bar', 'pie']; if (GRID[d]) ks.push('grid'); var k = kind || pick(r, ks);
+    if (k === 'grid') return Fig({ s: 'grid', d: d, rc: GRID[d], on: r() < .5 ? some(r, d, n) : some(r, d, d).slice(0, d).filter(function (x, i) { return i < n }).sort(function (x, y) { return x - y }) });
+    var st = k === 'pie' ? 0 : r() < .5 ? 0 : ri(r, 0, d - n); var on = []; for (var i = 0; i < n; i++) on.push(st + i);
+    return Fig({ s: k, d: d, on: on });
+  }
+  function uneqFig(r, d, n) {   // 똑같이 나누지 않은 그림(가장 큰 칸이 가장 작은 칸의 2배 넘게)
+    var w = until(r, function () { var a = []; for (var i = 0; i < d; i++) a.push(ri(r, 2, 9)); return a }, function (a) { return Math.max.apply(null, a) >= 2.2 * Math.min.apply(null, a) });
+    return Fig({ s: r() < .6 ? 'ubar' : 'upie', d: d, w: w, on: some(r, d, n) });
+  }
+  function figSVG(t) {
+    var C = '#F2A65A', L = 'currentColor', h = '';
+    function rect(x, y, w, hh, on) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" fill="' + (on ? C : '#fff') + '" stroke="' + L + '" stroke-width="1.6"/>' }
+    function arc(a0, a1, on) { var R = 30, cx = 32, cy = 32, p = function (a) { return [(cx + R * Math.sin(a)).toFixed(2), (cy - R * Math.cos(a)).toFixed(2)] }, A = p(a0), B2 = p(a1), big = a1 - a0 > Math.PI ? 1 : 0;
+      if (a1 - a0 >= 2 * Math.PI - 1e-6) return '<circle cx="32" cy="32" r="30" fill="' + (on ? C : '#fff') + '" stroke="' + L + '" stroke-width="1.6"/>';
+      return '<path d="M32 32L' + A[0] + ' ' + A[1] + 'A30 30 0 ' + big + ' 1 ' + B2[0] + ' ' + B2[1] + 'Z" fill="' + (on ? C : '#fff') + '" stroke="' + L + '" stroke-width="1.6" stroke-linejoin="round"/>' }
+    var on = function (i) { return t.on.indexOf(i) >= 0 }, i, x;
+    if (t.s === 'bar' || t.s === 'ubar') { var W = 140, tot = 0, ws = t.s === 'bar' ? null : t.w; if (ws) ws.forEach(function (v) { tot += v }); x = 2;
+      for (i = 0; i < t.d; i++) { var w = ws ? W * ws[i] / tot : W / t.d; h += rect(x.toFixed(2), 2, w.toFixed(2), 30, on(i)); x += w }
+      return '<svg viewBox="0 0 144 34" width="144" height="34" role="img" aria-label="막대 그림">' + h + '</svg>' }
+    if (t.s === 'pie' || t.s === 'upie') { var ws2 = t.s === 'pie' ? null : t.w, tt = 0, a = 0; if (ws2) ws2.forEach(function (v) { tt += v });
+      for (i = 0; i < t.d; i++) { var da = 2 * Math.PI * (ws2 ? ws2[i] / tt : 1 / t.d); h += arc(a, a + da, on(i)); a += da }
+      return '<svg class="fg-pie" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="원 그림">' + h + '</svg>' }
+    if (t.s === 'grid') { var R2 = t.rc[0], C2 = t.rc[1], cs = Math.min(22, 120 / C2);
+      for (i = 0; i < t.d; i++) h += rect((2 + (i % C2) * cs).toFixed(2), (2 + Math.floor(i / C2) * cs).toFixed(2), cs.toFixed(2), cs.toFixed(2), on(i));
+      return '<svg viewBox="0 0 ' + (4 + C2 * cs).toFixed(1) + ' ' + (4 + R2 * cs).toFixed(1) + '" width="' + (4 + C2 * cs).toFixed(1) + '" height="' + (4 + R2 * cs).toFixed(1) + '" role="img" aria-label="모눈 그림">' + h + '</svg>' }
+    if (t.s === 'dots') { var gs = t.g, cols = gs <= 3 ? gs : Math.ceil(gs / 2), rows = Math.ceil(gs / cols), bw = cols * 14 + 8, bh = rows * 14 + 8; x = 2;
+      for (i = 0; i < t.d; i++) { h += '<rect x="' + x + '" y="2" width="' + bw + '" height="' + bh + '" rx="7" fill="none" stroke="' + L + '" stroke-width="1.3" stroke-dasharray="3 2"/>';
+        for (var j = 0; j < gs; j++) h += '<circle cx="' + (x + 11 + (j % cols) * 14) + '" cy="' + (13 + Math.floor(j / cols) * 14) + '" r="5.2" fill="' + (on(i) ? C : '#fff') + '" stroke="' + L + '" stroke-width="1.3"/>';
+        x += bw + 5 }
+      return '<svg viewBox="0 0 ' + (x - 1) + ' ' + (bh + 4) + '" width="' + (x - 1) + '" height="' + (bh + 4) + '" class="fg-dots" role="img" aria-label="구슬 묶음 그림">' + h + '</svg>' }
+    return '';
+  }
+  var KO = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구', '십', '십일', '십이', '십삼', '십사', '십오'];
+  function pickTxt(head, items) { var MK = ['①', '②', '③', '④', '⑤'], txt = head ? head.slice() : []; items.forEach(function (t, i) { txt.push((i || head ? '    ' : '') + MK[i] + ' '); txt.push(t) }); return txt }
+  function eqQ(r) {   // 똑같이 나눈 도형 찾기: 4개 중 1~3개
+    var x = until(r, function () { var t = [], e = []; for (var i = 0; i < 4; i++) { var d = ri(r, 2, 8), ok = r() < .5; e.push(ok); t.push(ok ? eqFig(r, d, 0) : uneqFig(r, d, 0)) } return { t: t, e: e } },
+      function (x) { var c = x.e.filter(Boolean).length; return c >= 1 && c <= 3 });
+    var ans = []; x.e.forEach(function (ok, i) { if (ok) ans.push(i + 1) });
+    return { txt: pickTxt(null, x.t), a: { t: 'list', v: ans, mx: 4 } };
+  }
+  function shadeQ(r) {   // n/d만큼 색칠한 그림 찾기: 맞는 것 1개 + 분자가 다름 + 분모가 다름 + 똑같이 나누지 않음
+    var d = ri(r, 3, 10), n = ri(r, 1, d - 1), n2 = until(r, function () { return ri(r, 1, d - 1) }, function (v) { return v !== n }), d2 = until(r, function () { return ri(r, n + 1, 12) }, function (v) { return v !== d });
+    var t = [eqFig(r, d, n), eqFig(r, d, n2), eqFig(r, d2, n), uneqFig(r, d, n)], o = [0, 1, 2, 3];
+    for (var i = 3; i > 0; i--) { var j = ri(r, 0, i), k = o[i]; o[i] = o[j]; o[j] = k }
+    return { txt: pickTxt([F(n, d), '만큼 색칠한 그림'], o.map(function (k) { return t[k] })), a: { t: 'list', v: [o.indexOf(0) + 1], mx: 4 } };
+  }
+  /* 진분수(0)·가분수(1)·대분수(2) 고르기: 보기 5개 중 kind에 맞는 것의 번호를 모두. 맞는 것 1~3개, 다른 두 종류도 섞음 */
+  function kindQ(r, kind) {
+    function one(k) { var d = ri(r, 2, 9);
+      if (k === 0) return F(ri(r, 1, d - 1), d);
+      if (k === 1) return F(r() < .2 ? d : ri(r, d + 1, d * 3), d);
+      return F(ri(r, 1, d - 1), d, ri(r, 1, 4)) }
+    var x = until(r, function () { var t = [], ks = []; for (var i = 0; i < 5; i++) { var k = ri(r, 0, 2); ks.push(k); t.push(one(k)) } return { t: t, ks: ks } },
+      function (x) { var c = x.ks.filter(function (k) { return k === kind }).length, kinds = x.ks.filter(function (k, i) { return x.ks.indexOf(k) === i }).length, u = x.t.map(function (f) { return f.w + '/' + f.n + '/' + f.d });
+        return c >= 1 && c <= 3 && kinds === 3 && u.every(function (v, i) { return u.indexOf(v) === i }) });
+    var ans = []; x.ks.forEach(function (k, i) { if (k === kind) ans.push(i + 1) });   // 지시문(○○를 모두 찾아 번호를)은 화면의 지시문·이름표로
+    return { txt: pickTxt(null, x.t), a: { t: 'list', v: ans, mx: 5 } };
+  }
+  function wa(n) { var d = n % 10; return d === 2 || d === 4 || d === 5 || d === 9 ? '와 ' : '과 ' }   // 수를 읽은 끝소리에 맞는 조사(10·20…은 '십'으로 끝남 → 과)
+  function fl(n) { var o = []; for (var i = 1; i <= n; i++) if (n % i === 0) o.push(i); return o }
+
+  var BY = {}; S.forEach(function (s, i) { s.i = i; s.ask = s.ask || 'calc'; BY[s.id] = s });
+
+  /* ── 급수 시험 — 연습용으로 정한 12단계(교과서 차례를 참고) ── */
+  var LV = [
+    { id: 12, nm: '12급', lv: '1학년 수준 ①', k: ['add01', 'add02', 'sub01', 'sub02', 'add06'] },
+    { id: 11, nm: '11급', lv: '1학년 수준 ②', k: ['add03', 'sub03', 'add04', 'sub04', 'add05', 'sub05', 'sub06'] },
+    { id: 10, nm: '10급', lv: '2학년 수준 ①', k: ['add07', 'add08', 'add09', 'sub07', 'sub08', 'sub09', 'add10', 'sub10'] },
+    { id: 9, nm: '9급', lv: '2학년 수준 ②', k: ['mul01', 'mul02', 'mul03', 'mul04', 'mul05', 'mul06', 'mul07'] },
+    { id: 8, nm: '8급', lv: '3학년 수준 ①', k: ['add11', 'add12', 'sub11', 'sub12', 'div01', 'div02', 'mul08', 'mul09', 'mul10', 'fr33', 'fr24', 'fr25', 'fr26', 'fr27', 'fr28'] },
+    { id: 7, nm: '7급', lv: '3학년 수준 ②', k: ['mul11', 'mul12', 'mul13', 'div03', 'div04', 'div05', 'div06', 'div07', 'fr29', 'fr19', 'fr30', 'fr01', 'fr02', 'fr20', 'fr21', 'fr22', 'fr23', 'fr03', 'fr04', 'fr31', 'de01'] },
+    { id: 6, nm: '6급', lv: '4학년 수준 ①', k: ['mul14', 'mul15', 'div08', 'div09', 'div10', 'div11', 'add13', 'sub13'] },
+    { id: 5, nm: '5급', lv: '4학년 수준 ②', k: ['fr05', 'fr06', 'fr07', 'fr08', 'de02', 'de03', 'de04', 'de05', 'de06', 'de07', 'de08'] },
+    { id: 4, nm: '4급', lv: '5학년 수준 ①', k: ['mix01', 'mix02', 'mix03', 'mix04', 'mix05', 'fac01', 'fac03', 'fac04', 'fac05', 'fac06', 'fac07'] },
+    { id: 3, nm: '3급', lv: '5학년 수준 ②', k: ['fr09', 'fr10', 'fr11', 'fr12', 'fr13', 'fr14', 'de09', 'de10', 'de11', 'de12', 'de16'] },
+    { id: 2, nm: '2급', lv: '6학년 수준 ①', k: ['fr15', 'fr16', 'fr17', 'fr18', 'de13', 'de14', 'de15'] },
+    { id: 1, nm: '1급', lv: '6학년 수준 ② · 모두 섞어서', k: ['mul14', 'div11', 'mix05', 'fac04', 'fac05', 'fr11', 'fr14', 'fr18', 'de08', 'de11', 'de14', 'de15'] }
+  ];
+  var EXAM = { n: 20, pass: 16, rounds: 20 };
+
+  /* ── 문제 만들기 ── */
+  function key(p) { return JSON.stringify(p.q || p.txt) }
+  function gen(id, seed) { var s = BY[id], p = s.gen(rng(seed)); delete p._v; delete p._o; delete p._ok; p.s = id; return p }
+  function wsCount(s) { return s.ws ? s.ws : s.ar === 'more' ? 10 : s.ask === 'list' || s.ask === 'pick' || s.ar === 'factor' && s.id !== 'fac06' && s.id !== 'fac07' ? 10 : s.v ? 12 : s.ar === 'frac' || /fac0[67]|de03|de16/.test(s.id) ? 16 : 20 }
+  function set(id, seed, n) {   // 같은 문제가 겹치지 않게 n개
+    var r = rng(seed), out = [], seen = {};
+    for (var i = 0; out.length < n && i < n * 40; i++) { var p = gen(id, Math.floor(r() * 4294967296)), k = key(p); if (seen[k] && i < n * 30) continue; seen[k] = 1; out.push(p) }
+    return out;
+  }
+  function sheet(id, no) { return set(id, id + '#ws' + no, wsCount(BY[id])) }
+  function exam(lv, no) {
+    var L = LV.filter(function (x) { return x.id === lv })[0], r = rng('lv' + lv + '#' + no), out = [], seen = {}, ks = L.k.slice();
+    // 단계를 고르게: 섞은 차례대로 돌아가며
+    for (var i = ks.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = ks[i]; ks[i] = ks[j]; ks[j] = t }
+    for (var i = 0; out.length < EXAM.n && i < 2000; i++) { var p = gen(ks[out.length % ks.length], Math.floor(r() * 4294967296)), k = key(p); if (seen[k]) continue; seen[k] = 1; out.push(p) }
+    // 쉬운 것부터: 단계 차례로 정렬
+    return out.sort(function (a, b) { return BY[a.s].i - BY[b.s].i });
+  }
+
+  /* 일일수학(2026-10-07): 학년 g의 두 급(LV) 단계에서 날짜마다 10문제. 같은 학년·같은 날이면 언제나 같은 문제 */
+  var DAILY = { n: 10 };
+  function dailyKinds(g) { var ks = []; LV.forEach(function (L) { if (L.lv.indexOf(g + '학년') === 0) L.k.forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k) }) }); return ks }
+  function daily(g, ymd) {
+    var r = rng('daily' + g + '#' + ymd), out = [], seen = {}, ks = dailyKinds(g);
+    for (var i = ks.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = ks[i]; ks[i] = ks[j]; ks[j] = t }
+    for (var i = 0; out.length < DAILY.n && i < 2000; i++) { var p = gen(ks[out.length % ks.length], Math.floor(r() * 4294967296)), k = key(p); if (seen[k]) continue; seen[k] = 1; out.push(p) }
+    return out.sort(function (a, b) { return BY[a.s].i - BY[b.s].i });
+  }
+
+  /* ── 답 확인 ── */
+  function pInt(s) { s = String(s == null ? '' : s).replace(/[\s,]/g, ''); return /^\d+$/.test(s) ? parseInt(s, 10) : null }
+  function pDec(s) {  // '1.25' → {v:125,p:2}
+    s = String(s == null ? '' : s).replace(/\s/g, '').replace(/,/g, '.'); var m = /^(\d*)(?:\.(\d*))?$/.exec(s); if (!m || (m[1] === '' && !m[2])) return null;
+    var f = m[2] || ''; return { v: parseInt((m[1] || '0') + f, 10), p: f.length };
+  }
+  /* inp: n→문자열, qr→[몫,나머지], f→[자연수,분자,분모], d→문자열, cmp→'<'…, list→문자열
+     → {ok:true} | {ok:false, near:'값은 맞아요 …'} | {ok:false, empty:true} */
+  function judge(a, inp) {
+    if (a.t === 'n') { var v = pInt(inp); return v === null ? { ok: false, empty: !String(inp || '').trim() } : { ok: v === a.v } }
+    if (a.t === 'qr') { var q = pInt(inp[0]), r = pInt(inp[1]); if (q === null || r === null) return { ok: false, empty: q === null && r === null }; return { ok: q === a.q && r === a.r } }
+    if (a.t === 'd') { var d = pDec(inp); if (!d) return { ok: false, empty: !String(inp || '').trim() }; return { ok: dcmp(d.v, d.p, a.v, a.p) === 0 } }
+    if (a.t === 'cmp') return { ok: inp === a.v, empty: !inp };
+    if (a.t === 'list') { var xs = String(inp || '').split(/[^\d]+/).filter(Boolean).map(Number); if (!xs.length) return { ok: false, empty: true };
+      var u = xs.filter(function (x, i) { return xs.indexOf(x) === i }).sort(function (x, y) { return x - y }); var ok = u.length === a.v.length && u.every(function (x, i) { return x === a.v[i] });
+      if (!ok && u.every(function (x) { return a.v.indexOf(x) >= 0 })) return { ok: false, near: '쓴 수는 모두 맞아요. 빠진 수가 있어요.' }; return { ok: ok } }
+    if (a.t === 'f') {
+      var w = String(inp[0] || '').trim(), n = String(inp[1] || '').trim(), dd = String(inp[2] || '').trim();
+      if (!w && !n && !dd) return { ok: false, empty: true };
+      var W = w ? pInt(w) : 0, Nn = n ? pInt(n) : null, Dd = dd ? pInt(dd) : null;
+      if (W === null) return { ok: false };
+      if (Nn === null && Dd === null) { // 자연수만 씀
+        if (n || dd) return { ok: false };
+        var okI = W * a.d === a.n; if (okI && a.form === 'exact') return { ok: false, near: '값은 같아요. 분수(분모와 분자)로 써 보세요.' }; if (okI && a.form === 'improper') return { ok: false, near: '값은 맞아요. 가분수로 나타내 보세요.' }; return { ok: okI } }
+      if (Nn === null || Dd === null || Dd === 0) return { ok: false, near: '분자와 분모를 모두 써요.' };
+      var top = W * Dd + Nn, same = top * a.d === a.n * Dd;
+      if (!same) return { ok: false };
+      if (a.form === 'exact' && (W || Nn !== a.n || Dd !== a.d)) return { ok: false, near: '값은 같아요. 나눈 칸 수(묶음 수)를 분모로 써 보세요.' };
+      if (a.form === 'mixed' && (W === 0 || Nn >= Dd)) return { ok: false, near: '값은 맞아요. 대분수(자연수와 진분수)로 나타내 보세요.' };
+      if (a.form === 'improper' && W) return { ok: false, near: '값은 맞아요. 가분수로 나타내 보세요.' };
+      if (a.form === 'simp' && (gcd(Nn, Dd) !== 1 || (Nn % Dd === 0 && Nn))) return { ok: false, near: '값은 맞아요. 약분해서 기약분수로 나타내 보세요.' };
+      if (a.form === 'simp' && W && Nn >= Dd) return { ok: false, near: '값은 맞아요. 대분수의 분수 부분은 진분수로 써요.' };
+      return { ok: true };
+    }
+    return { ok: false };
+  }
+  /* 정답을 입력 꼴로(점검·정답 보기에 씀) */
+  function canon(a) {
+    if (a.t === 'n') return String(a.v);
+    if (a.t === 'qr') return [String(a.q), String(a.r)];
+    if (a.t === 'd') return dstr(a.v, a.p);
+    if (a.t === 'cmp') return a.v;
+    if (a.t === 'list') return a.v.join(', ');
+    if (a.t === 'f') { if (a.form === 'exact') return ['', String(a.n), String(a.d)]; if (a.n % a.d === 0) return [String(a.n / a.d), '', '']; if (a.form === 'improper' || a.n < a.d) return ['', String(a.n), String(a.d)]; return [String(Math.floor(a.n / a.d)), String(a.n % a.d), String(a.d)] }
+  }
+  function dstr(v, p) { var s = String(v); if (!p) return s; while (s.length <= p) s = '0' + s; return s.slice(0, s.length - p) + '.' + s.slice(s.length - p) }
+
+  var AR = { fig: figSVG, AREAS: AREAS, S: S, BY: BY, LV: LV, EXAM: EXAM, ASK: ASK, gen: gen, set: set, sheet: sheet, exam: exam, DAILY: DAILY, daily: daily, dailyKinds: dailyKinds, wsCount: wsCount, judge: judge, canon: canon, dstr: dstr, rng: rng, gcd: gcd, lcm: lcm, evalTok: evalTok, fl: fl, P10: P10 };
+  if (typeof module !== 'undefined' && module.exports) module.exports = AR; else window.AR = AR;
+})();
+
+window.SD={"subj":[["korean",[["높임말","사람이나 대상을 높여 이르는 말."],["문단","글에서 하나의 생각을 담은 덩어리."],["국어사전","우리말 낱말의 뜻을 풀어 차례대로 모은 책."],["기본형","모양이 바뀌는 낱말의 기본이 되는 형태."],["설명문","어떤 대상을 알기 쉽게 풀어 쓴 글."],["감상문","책 등을 읽거나 보고 느낀 점을 쓴 글."],["성격","사람이 가진 고유한 성질이나 품성."],["마음","생각하고 느끼는 사람의 속."],["표정","마음속 느낌이 얼굴에 드러난 모습."],["몸짓","몸을 움직이는 모양."],["말투","말을 하는 버릇이나 방식."],["원인","어떤 일이 일어나게 한 까닭."],["결과","어떤 까닭으로 생겨난 일이나 상태."],["간추리기","글의 중요한 내용만 골라 간단히 정리하기."],["요약","말이나 글의 요점을 잡아 간추림."],["대화","마주 대하여 이야기를 주고받음."],["회의","여럿이 모여 의논함."],["의견","어떤 일에 대하여 가지는 생각."],["제안","의견이나 생각을 내놓음."],["경험담","자기가 겪은 일을 이야기함."],["편지글","편지의 형식으로 쓴 글."],["문장","생각이나 느낌을 완결된 형태로 나타낸 말."],["주어","문장에서 움직임이나 상태의 주체가 되는 말."],["서술어","문장에서 주어의 움직임이나 상태를 나타내는 말."],["장소","어떤 일이 이루어지는 곳."],["시간","어떤 일이 일어나는 때."],["사건","이야기에서 일어나는 일."],["상상","겪어 보지 않은 일을 마음속으로 그려 봄."],["연극","배우가 무대에서 이야기를 보여 주는 예술."],["대본","연극이나 영화를 만들기 위해 쓴 글."],["등장인물","연극이나 이야기에 나오는 인물."],["해설","대본에서 때와 곳, 인물 등을 설명한 부분."],["지시문","대본에서 인물의 행동이나 무대를 알려 주는 글."],["대사","연극에서 배우가 하는 말."],["맞춤법","글자를 바르게 쓰기 위해 정한 규칙."],["겹받침","서로 다른 두 자음으로 된 받침."],["발음","낱말이나 글자의 소리를 내는 일."],["짐작","사정이나 형편을 어림잡아 헤아림."],["메모","잊지 않으려고 짧게 적어 둠."],["안내문","어떤 내용을 알려 주는 글."]]],["math",[["평면도형","삼각형, 원처럼 평평한 면 위에 그린 도형."],["선분","두 점을 곧게 이은 선."],["직선","선분을 양쪽으로 끝없이 늘인 곧은 선."],["반직선","한 점에서 시작해 한쪽으로 끝없이 늘인 곧은 선."],["직각","종이를 반듯하게 두 번 접었을 때 생기는 각."],["직각삼각형","한 각이 직각인 삼각형."],["직사각형","네 각이 모두 직각인 사각형."],["정사각형","네 각이 모두 직각이고 네 변의 길이가 같은 사각형."],["나눗셈","어떤 수를 똑같이 나누거나 몇 번 덜어 낼 수 있는지 구하는 계산."],["나눗셈식","나눗셈을 기호를 써서 나타낸 식."],["나누기","어떤 수를 다른 수로 똑같이 나누는 셈."],["나머지","나눗셈에서 똑같이 나누고 남은 수."],["분수","전체를 똑같이 나눈 것 중의 몇을 나타내는 수."],["분자","분수에서 가로선 위에 있는 수."],["분모","분수에서 가로선 아래에 있는 수."],["단위분수","분자가 일인 분수."],["전체","부분으로 나누기 전의 모두."],["부분","전체를 몇으로 나눈 것 가운데 하나."],["소수","영 점 일, 영 점 이처럼 소수점을 써서 나타낸 수."],["소수점","소수에서 자연수 부분과 소수 부분 사이에 찍는 점."],["밀리미터","길이의 단위로, 일 센티미터를 똑같이 열로 나눈 하나."],["킬로미터","길이의 단위로, 천 미터와 같은 길이."],["초바늘","시계에서 초를 나타내는 바늘."],["중심","원 위의 모든 점에서 같은 거리에 있는 한가운데 점."],["반지름","원의 중심과 원 위의 한 점을 이은 선분."],["지름","원의 중심을 지나도록 원 위의 두 점을 이은 선분."],["컴퍼스","원을 그리는 데 쓰는 도구."],["들이","그릇 안에 담을 수 있는 양."],["리터","들이의 단위로, 천 밀리리터와 같은 양."],["밀리리터","들이의 단위로, 일 리터를 똑같이 천으로 나눈 하나."],["무게","물건의 무거운 정도."],["그램","무게의 단위로, 일 킬로그램을 똑같이 천으로 나눈 하나."],["킬로그램","무게의 단위로, 천 그램과 같은 무게."],["저울","물건의 무게를 다는 도구."],["그림그래프","조사한 수를 그림으로 나타낸 그래프."],["자료","조사하거나 관찰하여 모은 내용."],["가분수","분자가 분모와 같거나 분모보다 큰 분수."],["진분수","분자가 분모보다 작은 분수."],["어림셈","수를 어림하여 대강 계산하는 것."],["대분수","자연수와 진분수로 이루어진 분수."]]],["social",[["고장","사람들이 모여 살아가는 곳이나 그 지역."],["장소","어떤 일이 일어나거나 무엇을 하는 곳."],["지도","땅의 모습을 줄여 약속된 기호로 나타낸 그림."],["세배","설날에 웃어른께 큰절로 하는 새해 인사."],["설날","음력 일월 일일로, 새해 첫날을 맞는 명절."],["추석","음력 팔월 보름날로, 햇곡식으로 차례를 지내는 명절."],["단오","음력 오월 오일로, 그네뛰기와 씨름을 하는 명절."],["친척","핏줄이나 혼인으로 이어진 가까운 사람들."],["방위","동서남북처럼 어떤 쪽을 나타내는 방향."],["기호","어떤 뜻을 나타내려고 정한 표시나 그림."],["안내도","어떤 곳의 위치와 길을 알기 쉽게 그린 그림."],["도구","일을 할 때 쓰는 연장이나 물건."],["한옥","우리나라 고유의 방식으로 지은 집."],["온돌","아궁이에 불을 때어 방바닥을 데우는 방식."],["화로","숯불을 담아 방을 데우거나 음식을 데우는 그릇."],["맷돌","곡식을 넣고 돌려서 가는 둥글넓적한 돌 두 짝."],["지명","마을이나 산, 강 같은 땅의 이름."],["방위표","지도에서 동서남북의 방향을 알려 주는 표시."],["백지도","땅의 윤곽만 그리고 글자를 넣지 않은 지도."],["대가족","여러 세대가 한집에 함께 사는 큰 가족."],["핵가족","부부와 결혼하지 않은 자녀로 이루어진 가족."],["초가집","짚이나 갈대로 지붕을 덮은 집."],["기와집","흙을 구워 만든 기와로 지붕을 덮은 집."],["농기구","농사를 지을 때 쓰는 도구."],["동서남북","동쪽, 서쪽, 남쪽, 북쪽의 네 방향."],["범례","지도에 쓰인 기호와 그 뜻을 모아 적은 것."],["축척","지도에서 실제 거리를 줄인 정도."],["등고선","지도에서 높이가 같은 곳을 이은 선."],["옛이야기","옛날부터 사람들 사이에 전해 내려오는 이야기."],["문화유산","조상이 남겨 후손에게 물려줄 가치가 있는 문화."],["의식주","옷과 음식과 집을 함께 이르는 말."],["세시 풍속","해마다 철이나 명절에 되풀이해 온 풍속."],["정월 대보름","음력 일월 십오일로, 오곡밥과 부럼을 먹는 명절."],["교통수단","사람이나 물건을 옮기는 데 쓰는 수단."],["통신 수단","소식이나 생각을 전하는 데 쓰는 수단."],["봉수","산 위에서 횃불과 연기로 급한 소식을 전하던 방법."],["파발","사람이 말을 타거나 달려서 나라 소식을 전하던 방법."],["자연환경","땅의 생김새나 날씨처럼 자연이 만든 환경."],["인문 환경","건물이나 도로처럼 사람이 만든 환경."],["디지털 영상 지도","인공위성이나 항공 사진으로 만든 컴퓨터 지도."]]],["science",[["무게","물체를 지구가 끌어당기는 힘의 크기."],["저울","물체의 무게를 재는 데 쓰는 도구."],["도구","어떤 일을 쉽게 하려고 쓰는 물건."],["지레","받침대를 이용해 무거운 물체를 쉽게 들어 올리는 도구."],["빗면","물체를 쉽게 올리도록 비스듬히 기울어진 평평한 면."],["도르래","바퀴에 줄을 걸어 물체를 쉽게 들어 올리는 도구."],["용수철저울","용수철이 늘어나는 길이로 무게를 재는 저울."],["날개","새나 곤충이 날 때 쓰는 몸의 부분."],["더듬이","곤충의 머리에 있어 냄새를 맡고 주변을 느끼는 부분."],["지느러미","물고기가 헤엄칠 때 쓰는 몸 밖의 얇은 부분."],["아가미","물고기가 물속에서 숨을 쉬는 기관."],["뿌리","식물을 땅에 고정하고 물을 흡수하는 부분."],["줄기","식물을 받치고 물이 이동하는 통로가 되는 부분."],["떡잎","씨에서 싹이 틀 때 가장 먼저 나오는 잎."],["선인장","사막에 살며 굵은 줄기에 물을 저장하는 식물."],["부레옥잠","잎자루의 공기주머니 덕분에 물에 떠서 사는 식물."],["사막","비가 거의 오지 않아 메마르고 모래나 돌이 많은 땅."],["극지방","남극과 북극 가까이의 매우 추운 지역."],["한살이","생물이 태어나 자라서 자손을 남기기까지의 과정."],["애벌레","알에서 깨어난 뒤 아직 어른벌레가 되지 않은 곤충."],["번데기","애벌레가 어른벌레가 되기 전에 움직임 없이 지내는 단계."],["배추흰나비","배추 같은 식물의 잎에 알을 낳는 흰 나비."],["완전 탈바꿈","알, 애벌레, 번데기, 어른벌레의 단계를 거치는 탈바꿈."],["물체","모양이 있고 공간을 차지하는 것."],["물질","물체를 만드는 재료."],["고체","담는 그릇이 바뀌어도 모양과 부피가 변하지 않는 물질."],["액체","그릇에 따라 모양은 변하지만 부피는 변하지 않는 물질."],["기체","그릇을 가득 채우며 모양과 부피가 일정하지 않은 물질."],["대기","지구를 둘러싸고 있는 공기."],["육지","지구 표면에서 물에 덮이지 않은 땅."],["바닷물","바다에 있는 짠맛이 나는 물."],["갯벌","밀물 때 잠기고 썰물 때 드러나는 바닷가의 넓은 땅."],["밀물","바닷물이 육지 쪽으로 밀려 들어오는 것."],["썰물","바닷물이 바다 쪽으로 빠져나가는 것."],["소리","물체가 떨릴 때 생겨 귀로 들을 수 있는 것."],["떨림","물체가 빠르게 흔들리는 움직임."],["높낮이","소리가 높고 낮은 정도."],["소음","듣기 싫거나 시끄러워 불편을 주는 소리."],["감염병","병원체 때문에 생기며 다른 사람에게 옮을 수 있는 병."],["예방 접종","감염병을 막으려고 미리 백신을 맞는 일."]]]],"name":{"korean":"국어","math":"수학","together":"통합","social":"사회","science":"과학"},"prov":[["고생 끝에 낙이 온다","어려운 일을 참고 이겨 내면 즐겁고 좋은 일이 생긴다는 말."],["남의 떡이 더 커 보인다","남의 것이 내 것보다 더 좋아 보인다는 말."],["수박 겉 핥기","속 내용은 모르고 겉만 대충 건드린다는 말."],["작은 고추가 더 맵다","몸집이 작은 사람이 큰 사람보다 재주가 뛰어나고 야무지다는 말."],["개구리 올챙이 적 생각 못 한다","형편이 나아진 뒤에 예전의 어렵던 때를 생각하지 못하고 잘난 체한다는 말."],["바늘 도둑이 소도둑 된다","작은 나쁜 짓도 자꾸 하면 나중에 큰 잘못을 저지르게 된다는 말."],["열 번 찍어 안 넘어가는 나무 없다","어떤 일이라도 꾸준히 노력하면 끝내 이룰 수 있다는 말."],["공든 탑이 무너지랴","정성과 힘을 다하여 한 일은 그 결과가 헛되지 않다는 말."],["말 한마디에 천 냥 빚도 갚는다","말만 잘하면 어려운 일이나 힘든 형편도 해결할 수 있다는 말."],["사공이 많으면 배가 산으로 간다","여러 사람이 저마다 자기 생각만 내세우면 일이 엉뚱하게 된다는 말."],["가는 날이 장날","일을 보러 갔는데 뜻하지 않은 일이 마침 생긴다는 말."],["꼬리가 길면 밟힌다","나쁜 일을 아무리 몰래 해도 오래 계속하면 결국 들키고 만다는 말."],["병 주고 약 준다","남을 해쳐 놓고 나서 도와주는 척한다는 말."],["땅 짚고 헤엄치기","일이 틀림없이 될 만큼 아주 쉽다는 말."],["바늘 가는 데 실 간다","사이가 아주 가까운 사람끼리 늘 붙어 다닌다는 말."],["제 눈에 안경","보잘것없는 것이라도 제 마음에 들면 좋게 보인다는 말."],["엎질러진 물","이미 저질러진 일은 다시 고치거나 되돌릴 수 없다는 말."],["무소식이 희소식","아무 소식이 없는 것은 별일 없이 잘 지낸다는 뜻이니 기쁜 소식이나 다름없다는 말."],["말이 씨가 된다","늘 말하던 것이 마침내 실제로 이루어졌을 때 하는 말."],["우는 아이 젖 준다","무슨 일이든 자기가 바라는 것을 말해야 얻을 수 있다는 말."],["누워서 침 뱉기","남을 해치려고 한 짓이 도리어 자기에게 돌아온다는 말."],["형만 한 아우 없다","아무래도 먼저 태어나 경험이 많은 형이 동생보다 낫다는 말."],["마른하늘에 날벼락","뜻밖에 갑자기 당하는 나쁜 일을 이르는 말."],["콩 한 쪽도 나누어 먹는다","아무리 작은 것이라도 서로 나누어 가질 만큼 사이가 좋다는 말."],["서당 개 삼 년이면 풍월을 읊는다","어떤 일을 오래 보고 들으면 저절로 할 줄 알게 된다는 말."],["될성부른 나무는 떡잎부터 알아본다","크게 될 사람은 어릴 때부터 남다른 데가 있다는 말."],["낫 놓고 기역 자도 모른다","기역 자 모양의 낫을 앞에 두고도 기역 자를 모른다는 뜻으로, 아주 쉬운 것도 모를 만큼 아는 것이 없다는 말."],["아니 땐 굴뚝에 연기 날까","까닭 없이 일어나는 일은 없다는 말."],["뛰는 놈 위에 나는 놈 있다","아무리 잘하는 사람이 있어도 그보다 더 뛰어난 사람이 있으니 뽐내지 말라는 말."],["가랑비에 옷 젖는 줄 모른다","아주 작은 것이라도 거듭되면 나중에 큰일이 된다는 말."],["믿는 도끼에 발등 찍힌다","잘되리라고 믿었던 일이 어긋나거나 믿었던 사람에게 도리어 피해를 입는다는 말."],["지렁이도 밟으면 꿈틀한다","아무리 순하고 약한 사람이라도 너무 업신여기면 가만있지 않는다는 말."],["똥 묻은 개가 겨 묻은 개 나무란다","자기는 더 큰 잘못이 있으면서 남의 작은 잘못을 탓한다는 말."],["까마귀 날자 배 떨어진다","아무 상관 없는 일이 공교롭게 같이 일어나 오해를 받는다는 말."],["오르지 못할 나무는 쳐다보지도 마라","도저히 할 수 없는 일은 처음부터 바라지도 말라는 말."],["핑계 없는 무덤 없다","무슨 일이든 핑계를 대려면 댈 수 있다는 말."],["급할수록 돌아가라","급할수록 서두르지 말고 침착하게 하라는 말."],["하룻강아지 범 무서운 줄 모른다","아무것도 모르는 사람이 겁 없이 함부로 덤빈다는 말."],["구슬이 서 말이라도 꿰어야 보배","아무리 좋은 것이라도 쓸모 있게 만들어 놓아야 값어치가 있다는 말."],["우물을 파도 한 우물을 파라","일을 여기저기 벌이지 말고 한 가지 일을 끝까지 하라는 말."],["목마른 놈이 우물 판다","제일 급하고 필요한 사람이 서둘러 일을 시작하게 된다는 말."],["소문난 잔치에 먹을 것 없다","소문이 났거나 기대가 컸던 것이 실제로는 별것 없다는 말."],["윗물이 맑아야 아랫물이 맑다","윗사람이 바르게 행동해야 아랫사람도 바르게 행동한다는 말."],["방귀 뀐 놈이 성낸다","잘못을 저지른 사람이 도리어 남에게 화를 낸다는 말."],["갈수록 태산","갈수록 더욱 어려운 일이 닥친다는 말."],["엎친 데 덮친다","어려운 일이 겹쳐서 일어난다는 말."],["개천에서 용 난다","어려운 환경에서 훌륭한 사람이 나온다는 말."],["달걀로 바위 치기","아무리 해도 도저히 이길 수 없는 경우를 이르는 말."],["떡 줄 사람은 꿈도 안 꾸는데 김칫국부터 마신다","해 줄 사람은 생각도 않는데 미리부터 다 된 일로 여긴다는 말."],["우물에 가 숭늉 찾는다","일의 순서도 모르고 성급하게 덤빈다는 말."],["비 온 뒤에 땅이 굳어진다","어려운 일을 겪은 뒤에 더 단단해진다는 말."],["가재는 게 편","모양이나 형편이 비슷한 것끼리 서로 편이 된다는 말."],["팔은 안으로 굽는다","자기와 가까운 사람에게 마음이 더 쏠린다는 말."],["쇠귀에 경 읽기","아무리 가르치고 일러 주어도 알아듣지 못한다는 말."],["고양이 목에 방울 달기","실제로 해내기 어려운 일을 의논하는 것을 이르는 말."],["굼벵이도 구르는 재주가 있다","잘하는 것이 없어 보이는 사람이라도 한 가지 재주는 있다는 말."],["뱁새가 황새를 따라가면 가랑이가 찢어진다","자기 힘에 맞지 않는 일을 억지로 남 따라 하면 도리어 해를 입는다는 말."],["빛 좋은 개살구","겉만 그럴듯하고 실속이 없다는 말."],["지성이면 감천","정성을 다하면 하늘도 감동하여 어려운 일도 이루어진다는 말."],["첫술에 배부르랴","무슨 일이든 한 번에 만족할 수는 없다는 말."],["하나를 보면 열을 안다","일부분만 보고도 전체를 미루어 알 수 있다는 말."],["밑 빠진 독에 물 붓기","아무리 힘이나 돈을 들여도 보람 없이 헛된 일을 이르는 말."],["배보다 배꼽이 더 크다","기본이 되는 것보다 덧붙는 것이 더 크거나 많다는 말."],["쥐구멍에도 볕 들 날 있다","몹시 고생하는 사람도 좋은 때를 만날 날이 있다는 말."],["꿈보다 해몽","하찮거나 언짢은 일을 그럴듯하게 돌려 생각하여 좋게 풀이한다는 말."],["독 안에 든 쥐","아무리 애써도 벗어날 수 없는 처지를 이르는 말."],["동에 번쩍 서에 번쩍","여기저기 빠르게 나타났다 사라진다는 말."],["불난 집에 부채질한다","남이 어려운 일을 당할 때 더 어렵게 만들거나 화난 사람을 더 화나게 한다는 말."],["서울 가서 김 서방 찾기","넓은 서울에서 이름만 듣고 김 서방을 찾는 것처럼, 실마리가 없어 막막한 일을 이르는 말."],["옷이 날개라","옷이 좋으면 사람이 돋보인다는 말."],["도둑이 제 발 저리다","잘못한 사람이 마음이 편하지 않아 스스로 드러내게 된다는 말."],["울며 겨자 먹기","싫은 일을 어쩔 수 없이 억지로 한다는 말."],["귀에 걸면 귀걸이 코에 걸면 코걸이","하나를 이렇게도 저렇게도 둘러댈 수 있다는 말."],["꿩 대신 닭","꼭 맞는 것이 없으면 그와 비슷한 것으로 대신한다는 말."],["도랑 치고 가재 잡는다","한 가지 일을 하여 두 가지 이익을 본다는 말."]],"saja":[],"en":[["book","책"],["fish","물고기"],["tree","나무"],["ball","공"],["bird","새"],["cake","케이크"],["lamp","전등, 램프"],["door","문"],["duck","오리"],["frog","개구리"],["girl","소녀, 여자아이"],["gift","선물"],["home","집, 가정"],["jump","뛰어오르다, 점프하다"],["kite","연"],["lion","사자"],["milk","우유"],["moon","달"],["cook","요리하다"],["park","공원"],["rice","밥, 쌀"],["ship","배, 선박"],["shoe","신발"],["sing","노래하다"],["star","별"],["swim","수영하다"],["blue","파란색"],["pink","분홍색"],["bear","곰"],["wolf","늑대"],["apple","사과"],["happy","행복한"],["water","물, 마실 물"],["bread","빵, 식빵"],["chair","의자"],["clock","시계"],["dance","춤추다"],["drink","마시다"],["green","초록색"],["horse","말"],["house","집, 주택"],["juice","주스"],["lemon","레몬"],["money","돈"],["mouse","생쥐, 쥐"],["music","음악"],["night","밤"],["paint","칠하다, 그리다"],["piano","피아노"],["pizza","피자"],["plant","식물"],["queen","여왕"],["river","강"],["salad","샐러드"],["sheep","양"],["smile","웃다, 미소"],["table","탁자, 식탁"],["tiger","호랑이"],["train","기차"],["white","흰색"]]};
+/* 기초 학습 › 일일학습 (2026-11-29)
+   학년마다 날짜별로: ① 수학 10문제(일일수학과 같은 문제 — skills.js의 daily) ② 교과 낱말과 뜻(국어·수학·사회·과학, 1·2학년은 국어·수학·통합)
+   ③ 속담 하나 ④ 사자성어 하나(5·6학년) ⑤ 영어 낱말 다섯(3~6학년) — 같은 학년·같은 날이면 누구나 같은 내용.
+   1·2학년은 ①②③, 3·4학년은 ①②③⑤, 5·6학년은 다섯 가지 모두(SD.saja·SD.en이 비면 그 가지를 뺌).
+   ②~⑤는 정해진 차례(학년·묶음마다 씨앗으로 섞은 차례)를 날짜 순서로 돌아가며 씀.
+   화면: 따라 적으면 ✔, 다섯 가지를 다 하면 도장. 인쇄: 하루 2쪽(앞 수학, 뒤 따라 쓰기), 수학 정답, 이번 주(월~금).
+   기록은 그 기기 localStorage('hj-study-v1')에만. 수학 그리기·채점은 기초연산 app.js의 window.ARX를 씀. */
+window.STUDY = function (G) {
+  'use strict';
+  var AR = window.AR, X = window.ARX, D0 = window.SD, $ = function (id) { return document.getElementById(id) }, esc = X.esc;
+  var KEY = 'hj-study-v1', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) {} }
+  var R = st[G] = st[G] || {};
+  var WD = '일월화수목금토', ymd = '', ps = [], graded = false, cur = null;
+  function p2(n) { return (n < 10 ? '0' : '') + n }
+  function fmt(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) }
+  function parse(s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null }
+  function today() { return fmt(new Date()) }
+  function kr(s) { var d = parse(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')' }
+  function shift(s, k) { var d = parse(s); d.setDate(d.getDate() + k); return fmt(d) }
+  function dayNo(s) { var d = parse(s); return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5) }
+
+  /* 씨앗 있는 섞기 — 묶음마다 차례를 한 번 정하고 날짜로 돌아가며 고름 */
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+  function rng(seed) { var a = hash(seed); return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
+  var PERM = {};
+  function perm(name, n) { if (PERM[name]) return PERM[name]; var a = [], r = rng('study:' + G + ':' + name), i; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return (PERM[name] = a) }
+  function pick(name, L, s, k) { var n = L.length, P = perm(name, n), d = ((dayNo(s) * (k || 1)) % n + n) % n; return L[P[d]] }
+  function day(s) {
+    var o = { m: AR.daily(G, s), w: [], p: pick('p', D0.prov, s), s: D0.saja.length ? pick('s', D0.saja, s) : null, e: [] };
+    var skip = G <= 2 ? ((dayNo(s) % 3) + 3) % 3 : -1;   // 1·2학년은 하루에 두 과목(국어·수학·통합 중 날마다 하나씩 돌아가며 쉼 — 칸을 크게 하려고)
+    D0.subj.forEach(function (sb, i) { if (i === skip) return; var w = pick('w' + sb[0], sb[1], s); o.w.push({ sb: sb[0], w: w[0], m: w[1] }) });
+    var P = perm('e', D0.en.length), d0 = dayNo(s) * 5; for (var i = 0; i < 5 && D0.en.length; i++) o.e.push(D0.en[P[((d0 + i) % D0.en.length + D0.en.length) % D0.en.length]]);
+    return o;
+  }
+
+  /* ── 학년마다 하는 가지 ── */
+  var K = ['m', 'w', 'p'].concat(D0.saja.length ? ['s'] : [], D0.en.length ? ['e'] : []), NK = K.length;
+  var LBL = { m: '수학 ', w: '교과 낱말', p: '속담', s: '사자성어', e: '영어 낱말' }, CIR = '①②③④⑤';
+  var KW = ['', '', '두', '세', '네', '다섯'][NK];
+  (function () {   // 하지 않는 가지는 숨기고 번호를 다시 붙임
+    var sec = { m: 'sdS1', w: 'sdS2', p: 'sdS3', s: 'sdS4', e: 'sdS5' };
+    Object.keys(sec).forEach(function (k) { var el = $(sec[k]), i = K.indexOf(k); if (i < 0) { el.hidden = true; el.innerHTML = '' } else el.querySelector('.sd-no').textContent = i + 1 });
+    var n = document.querySelector('.sd-calnote'); if (n) n.textContent = '⭐ ' + KW + ' 가지를 모두 마친 날 · ✔ 마친 가지 수 — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 학습으로 가요.';
+  })();
+
+  /* ── 화면 ── */
+  function norm(t) { return String(t).toLowerCase().replace(/[\s.,!?·'"“”‘’()~\-]/g, '') }
+  function rec() { return R[ymd] = R[ymd] || {} }
+  function mark() {
+    var r = R[ymd] || {}, n = 0;
+    K.forEach(function (k) { var ok = k === 'm' ? r.m != null : !!r[k]; if (ok) n++; var el = document.querySelector('.sd-ok[data-k="' + k + '"]'); if (el) el.textContent = ok ? (k === 'm' ? '✔ ' + r.m + '/10' : '✔ 했어요') : '' });
+    $('sdProg').innerHTML = '<b>' + n + '</b> / ' + NK + ' 가지 마쳤어요' + '<span class="sd-bar"><i style="width:' + Math.round(n * 100 / NK) + '%"></i></span>';
+    $('sdDone').hidden = n < NK;
+    if (n === NK) $('sdDone').innerHTML = '<p class="big">⭐ 오늘 학습을 모두 마쳤어요!</p><p>' + K.map(function (k) { return k === 'm' ? '수학 ' + r.m + '/10' : LBL[k] }).join(' · ') + '</p>';
+    cal();
+  }
+  function copyBox(label, target, cls) {
+    return '<label class="sd-cp' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><input class="sd-in" data-t="' + esc(target) + '" autocomplete="off" spellcheck="false" aria-label="' + label + ' 따라 적기"><i class="sd-ck" aria-hidden="true"></i></label>';
+  }
+  function bind(box, key, n) {   // box 안의 칸이 모두 같게 적히면 그 가지를 마침
+    var ins = [].slice.call(box.querySelectorAll('.sd-in'));
+    function chk() {
+      var all = true;
+      ins.forEach(function (x) { var ok = norm(x.value) === norm(x.dataset.t) && x.value.trim(); x.parentNode.classList.toggle('ok', !!ok); if (!ok) all = false });
+      var r = rec(); if (all && !r[key]) { r[key] = 1; save(); mark() }
+    }
+    ins.forEach(function (x) { x.oninput = chk; x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var j = ins.indexOf(x); if (ins[j + 1]) ins[j + 1].focus() } } });
+    if ((R[ymd] || {})[key]) ins.forEach(function (x) { x.value = x.dataset.t; x.parentNode.classList.add('ok') });
+  }
+  function say(t) { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u) } catch (e) {} }
+
+  function load(s) {
+    ymd = s; cur = day(s); ps = cur.m; graded = false;
+    $('sdDate').value = ymd; $('sdRes').hidden = true; $('sdKey').setAttribute('aria-pressed', 'false');
+    $('sdTitle').textContent = G + '학년 일일학습 · ' + kr(ymd) + (ymd === today() ? ' · 오늘' : '');
+    $('sdInfo').textContent = '같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.';
+    var h = '<ol class="ex-ps">';
+    ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + X.hintH(p) + X.qH(p, 'live') + '</li>' });
+    $('sdPaper').innerHTML = h + '</ol>';
+    $('sdPaper').querySelectorAll('li').forEach(function (li) {
+      li.querySelectorAll('.ar-cb').forEach(function (b) { b.onclick = function () { if (graded) return; var c = li.querySelector('.ar-circ'); c.dataset.v = b.dataset.v; c.textContent = b.dataset.v; li.querySelectorAll('.ar-cb').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false') }) } });
+      li.querySelectorAll('.ar-in').forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var all = [].slice.call($('sdPaper').querySelectorAll('.ar-in')), j = all.indexOf(x); if (all[j + 1]) all[j + 1].focus() } } });
+    });
+    window.ARok = grade;
+    // ② 교과 낱말
+    h = '';
+    cur.w.forEach(function (o) { h += '<div class="sd-item"><p class="sd-show"><span class="sd-tag sd-' + o.sb + '">' + esc(D0.name[o.sb]) + '</span><b>' + esc(o.w) + '</b><span class="sd-mean">' + esc(o.m) + '</span></p>' + copyBox('낱말', o.w, 'w') + copyBox('뜻', o.m) + '</div>' });
+    $('sdWords').innerHTML = h; bind($('sdWords'), 'w');
+    // ③ 속담
+    $('sdProv').innerHTML = '<div class="sd-item"><p class="sd-show"><b>' + esc(cur.p[0]) + '</b><span class="sd-mean">' + esc(cur.p[1]) + '</span></p>' + copyBox('속담', cur.p[0]) + copyBox('뜻', cur.p[1]) + '</div>';
+    bind($('sdProv'), 'p');
+    // ④ 사자성어(5·6학년)
+    if (cur.s) $('sdSaja').innerHTML = '<div class="sd-item"><p class="sd-show"><b>' + esc(cur.s[0]) + '</b><span class="sd-hz">' + esc(cur.s[1]) + '</span><span class="sd-hun">' + esc(cur.s[3]) + '</span><span class="sd-mean">' + esc(cur.s[2]) + '</span></p>' + copyBox('사자성어', cur.s[0], 'w') + copyBox('뜻', cur.s[2]) + '</div>';
+    if (cur.s) bind($('sdSaja'), 's');
+    // ⑤ 영어(3~6학년)
+    h = ''; if (cur.e.length) {
+    cur.e.forEach(function (o, i) { h += '<div class="sd-er"><button type="button" class="ar-b sd-say" data-w="' + esc(o[0]) + '" aria-label="' + esc(o[0]) + ' 듣기">🔊</button><b lang="en">' + esc(o[0]) + '</b><span class="sd-mean">' + esc(o[1]) + '</span>' + copyBox('따라 적기', o[0], 'en') + '</div>' });
+    $('sdEn').innerHTML = h; bind($('sdEn'), 'e');
+    $('sdEn').querySelectorAll('.sd-say').forEach(function (b) { b.onclick = function () { say(b.dataset.w) } }); }
+    var r = R[ymd] || {};
+    if (r.m != null) { $('sdRes').hidden = false; $('sdRes').className = 'ar-res pass'; $('sdRes').innerHTML = '<p>이 날 수학은 <b>' + r.m + '/10</b> 맞혔어요. 다시 풀어도 돼요.</p>' }
+    X.kpApply(); mark();
+    history.replaceState(null, '', '#' + ymd);
+  }
+  function grade() {
+    if (graded) return; var sc = 0, empty = 0;
+    $('sdPaper').querySelectorAll('li').forEach(function (li) { var p = ps[+li.dataset.i]; if (AR.judge(p.a, X.readSlot(li, p.a)).empty) empty++ });
+    if (empty && !confirm('아직 안 푼 문제가 ' + empty + '개 있어요. 채점할까요?')) return;
+    graded = true;
+    $('sdPaper').querySelectorAll('li').forEach(function (li) {
+      var p = ps[+li.dataset.i], j = AR.judge(p.a, X.readSlot(li, p.a)), mk = li.querySelector('.ex-mk');
+      if (j.ok) sc++;
+      li.classList.add(j.ok ? 'ok' : 'no'); mk.textContent = j.ok ? '⭕' : '❌';
+      if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = (j.near ? '💡 ' + esc(j.near) + ' ' : '') + '정답: <b class="ar-key">' + X.ansH(p.a) + '</b>'; li.appendChild(d) }
+      li.querySelectorAll('.ar-in').forEach(function (x) { x.disabled = true });
+    });
+    var r = rec(); if (r.m == null || sc > r.m) { r.m = sc; save() }
+    $('sdRes').hidden = false; $('sdRes').className = 'ar-res ' + (sc >= 7 ? 'pass' : 'fail');
+    $('sdRes').innerHTML = '<p class="big">' + (sc === 10 ? '⭐ 모두 맞혔어요!' : sc >= 7 ? '👍 잘했어요!' : '💪 틀린 문제를 다시 살펴봐요!') + '</p><p>10문제 중 <b>' + sc + '문제</b> 맞힘</p>';
+    window.ARok = null; mark();
+  }
+  function cal() {
+    var d0 = parse(ymd), y = d0.getFullYear(), m = d0.getMonth(), first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), td = today(), h = '';
+    $('sdCalT').textContent = '📅 ' + y + '년 ' + (m + 1) + '월 도장';
+    for (var i = 0; i < 7; i++) h += '<span class="dy-wd">' + WD[i] + '</span>';
+    for (i = 0; i < first.getDay(); i++) h += '<span></span>';
+    for (var dd = 1; dd <= days; dd++) {
+      var s = y + '-' + p2(m + 1) + '-' + p2(dd), r = R[s], n = r ? K.filter(function (k) { return k === 'm' ? r.m != null : r[k] }).length : 0;
+      h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (n >= NK ? ' dy-star' : n ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (n >= NK ? '⭐' : n ? '✔ ' + n : '') + '</small></button>';
+    }
+    $('sdCal').innerHTML = h;
+  }
+  $('sdCal').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { load(b.dataset.d); scrollTo(0, 0) } };
+  $('sdPrev').onclick = function () { load(shift(ymd, -1)) };
+  $('sdNext').onclick = function () { load(shift(ymd, 1)) };
+  $('sdToday').onclick = function () { load(today()) };
+  $('sdDate').onchange = function () { if (parse(this.value)) load(this.value) };
+  $('sdGrade').onclick = grade;
+  $('sdKey').onclick = function () {
+    var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('sdPaper').querySelectorAll('li').forEach(function (li) { var old = li.querySelector('.ex-k'); if (old) old.remove(); if (on) { var d = document.createElement('div'); d.className = 'ex-k'; d.innerHTML = '정답: <b class="ar-key">' + X.ansH(ps[+li.dataset.i].a) + '</b>'; li.appendChild(d) } });
+  };
+
+  /* ── 인쇄: 하루 2쪽 ── */
+  function head(s, what, nm) {
+    return '<div class="sh-hd"><div><b>' + G + '학년 일일학습 · ' + kr(s) + '</b><span>' + what + '</span></div>' + (nm ? '<div class="sh-nm">이름: <i></i>' + nm + '</div>' : '') + '</div>';
+  }
+  function mathPage(s, key) {
+    var q = AR.daily(G, s), h = '<div class="ar-sheet sd-sh' + (key ? ' key' : '') + '">' + head(s, key ? '① 수학 정답' : '① 수학 10문제 · 계산은 문제 아래 빈 곳에', key ? '' : '맞은 개수: <i class="s"></i> / 10') + '<ol class="sh-ps c2 exm">';
+    q.forEach(function (p) { h += '<li>' + X.hintH(p) + X.qH(p, key ? 'key' : 'print') + '</li>' });
+    return h + '</ol><p class="sh-ft">일일학습 · 초등교사 홍지희</p></div>';
+  }
+  function tr(t, cls) { return '<div class="sdp-pair' + (cls ? ' ' + cls : '') + '"><p class="sdp-tr">' + esc(t) + '</p><p class="sdp-bl" aria-hidden="true">' + esc(t) + '</p></div>' }
+  /* 1·2학년: 줄 대신 칸(한 글자에 한 칸) — 흐린 글씨 칸 줄 + 같은 칸 수의 빈 칸 줄. 낱말이 칸 줄 끝에서 잘리지 않게 나눔 */
+  function rows(t, n) {   // 원고지처럼 글자를 줄 끝까지 이어 쓰고, 줄 첫 칸에 오는 띄어쓰기 칸은 버림
+    var out = [], cur = '';
+    for (var i = 0; i < t.length; i++) { var ch = t[i]; if (ch === ' ' && !cur) continue; cur += ch; if (cur.length === n) { out.push(cur); cur = '' } }
+    if (cur.trim()) out.push(cur);
+    return out;
+  }
+  function boxRow(t, n, fill) { var h = '<div class="sdp-bx' + (fill ? ' tr' : '') + '">'; for (var i = 0; i < n; i++) h += '<i>' + (fill && t[i] && t[i] !== ' ' ? esc(t[i]) : '') + '</i>'; return h + '</div>' }
+  function bx(t, n) { return '<div class="sdp-bxs">' + rows(t, n).map(function (r) { return boxRow(r, n, 1) + boxRow('', n) }).join('') + '</div>' }
+  function copyPage(s, cell) {
+    var o = day(s), box = G <= 2, c = cell || 13.5, nTag = Math.floor((182 - 15) / c), nFull = Math.floor(182 / c), no = 1;
+    var tw = function (t, tag) { return box ? bx(t, tag ? nTag : nFull) : tr(t) };
+    var last = CIR[K.length - 1];
+    var h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + (box ? ' box' : '') + '" data-s="' + s + '" style="--bx:' + c + 'mm">' + head(s, '② ~ ' + last + ' 흐린 글씨를 따라 쓰고, 아래 빈 ' + (box ? '칸' : '줄') + '에 한 번 더 써요 (속담' + (o.s ? '·사자성어' : '') + '는 뜻을 써요)', '');
+    h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 교과 낱말과 뜻</p>';
+    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + tw(w.w + ': ' + w.m, 1) + '</div>' });
+    h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 속담 <span class="sdp-say">' + esc(o.p[0]) + '</span></p>' + tw(o.p[1]);
+    if (o.s) h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 사자성어 <span class="sdp-say">' + esc(o.s[0]) + '</span> <small><span class="sdp-hz">' + esc(o.s[1]) + '</span> · ' + esc(o.s[3]) + '</small></p>' + tw(o.s[2]);
+    if (o.e.length) {
+      h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 영어 낱말 <small>흐린 글씨를 따라 쓰고 빈칸에 한 번 더</small></p><div class="sdp-en">';
+      o.e.forEach(function (e) { h += '<div class="sdp-er"><span class="sdp-ew"><b lang="en">' + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"></span></div>' });
+      h += '</div>';
+    }
+    return h + '<p class="sh-ft">일일학습 · 초등교사 홍지희</p></div>';
+  }
+  /* 인쇄 전에 따라 쓰기 쪽이 A4 한 장(글 넓이 182mm, 높이 262mm)에 들어가는지 재고, 넘치는 날만 줄 높이·글자를 조금씩 줄임 */
+  var BAND = { 1: [11, 14.5, 13, 24], 2: [11, 14, 12.5, 22], 3: [9.5, 12.5, 11, 20] }, MINLH = { 1: 10, 2: 9.5, 3: 8 };
+  function fit() {
+    var o = $('arOut'), keep = o.getAttribute('style') || '', mm = 96 / 25.4;
+    o.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;width:182mm';
+    o.querySelectorAll('.sdp').forEach(function (sh) {
+      if (sh.classList.contains('box')) {   // 칸 공책: 칸 크기를 10mm에서 8mm까지 줄이며 다시 그림
+        for (var c = 13.5; c > 11.5 && sh.scrollHeight > 262 * mm; c -= .5) { var t = document.createElement('div'); t.innerHTML = copyPage(sh.dataset.s, c - .5); var nw = t.firstChild; sh.replaceWith(nw); sh = nw }
+        return;
+      }
+      var b = BAND[Math.ceil(G / 2)].slice();
+      function set() { sh.style.setProperty('--lh', b[0] + 'mm'); sh.style.setProperty('--fs', b[1] + 'pt'); sh.style.setProperty('--el', b[2] + 'mm'); sh.style.setProperty('--ef', b[3] + 'pt') }
+      set();
+      for (var k = 0; k < 16 && sh.scrollHeight > 262 * mm && b[0] > MINLH[Math.ceil(G / 2)]; k++) { b[0] = Math.max(MINLH[Math.ceil(G / 2)], b[0] - .5); b[1] = Math.max(11, b[1] - .4); b[2] = Math.max(9.5, b[2] - .5); b[3] = Math.max(17, b[3] - .8); set() }
+    });
+    o.setAttribute('style', keep);
+  }
+  function print(html) { X.out(html); fit() }
+  window.SDfit = function () { return [].map.call(document.querySelectorAll('#arOut .sdp'), function (sh) { return [sh.dataset.s, (sh.classList.contains('box') ? sh.style.getPropertyValue('--bx') : sh.style.getPropertyValue('--lh')), Math.round(sh.scrollHeight / (96 / 25.4))] }) };   // 점검용
+  function week() { var d = parse(ymd), k = (d.getDay() + 6) % 7, mon = shift(ymd, -k), o = []; for (var i = 0; i < 5; i++) o.push(shift(mon, i)); return o }
+  $('sdPrint').onclick = function () { print(mathPage(ymd) + copyPage(ymd)) };
+  $('sdPrintKey').onclick = function () { X.out(mathPage(ymd, 1)) };
+  $('sdWeek').onclick = function () { print(week().map(function (s) { return mathPage(s) + copyPage(s) }).join('')) };
+  $('sdWeekKey').onclick = function () { X.out(week().map(function (s) { return mathPage(s, 1) }).join('')) };
+  window.SDday = day;   // 점검(Playwright)용
+  var m = /^#(\d{4}-\d\d-\d\d)$/.exec(location.hash);
+  load(m && parse(m[1]) ? m[1] : today());
+};
+
+window.ARP={"study": 3};
+/* 공통 › 기초연산 화면 (2026-10-05)
+   영역 페이지(add.html …): 단계 고르기 → ✏️ 연습하기(한 문제씩, 바로 확인) · 🖨️ 학습지(번호 1~30, 같은 번호면 같은 문제, 정답 인쇄)
+   학년 페이지(g1.html …): 그 학년 단계만 영역별로(학년 수학방 '기초연산' 메뉴), 고르면 영역 페이지와 같은 연습·학습지
+   급수 시험(rank.html): 12급 ~ 1급, 급마다 20회, 화면에서 풀고 채점 · 시험지/정답 인쇄
+   기록은 그 기기 localStorage('hj-arith-v1')에만 저장합니다. */
+(function () {
+  'use strict';
+  var AR = window.AR, PG = window.ARP, $ = function (id) { return document.getElementById(id) };
+  var KEY = 'hj-arith-v1', st = { s: {}, r: {} };
+  try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.s && o.r) st = o } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  function tm(sec) { sec = Math.round(sec); var m = Math.floor(sec / 60), s = sec % 60; return m ? m + '분 ' + (s < 10 ? '0' : '') + s + '초' : s + '초' }
+  var AREA = {}; AR.AREAS.forEach(function (a) { AREA[a.id] = a });
+
+  /* ── 그리기 ── */
+  function fracH(w, n, d) {
+    return '<span class="ar-fr">' + (w ? '<span class="ar-fw">' + w + '</span>' : '') + '<span class="ar-fd"><span>' + n + '</span><span>' + d + '</span></span></span>';
+  }
+  function tokH(t) {
+    if (typeof t === 'object') {
+      if (t.k === 'n') return '<span class="ar-nm">' + t.v + '</span>';
+      if (t.k === 'd') return '<span class="ar-nm">' + AR.dstr(t.v, t.p) + '</span>';
+      if (t.k === 'f') return fracH(t.w, t.n, t.d);
+      if (t.k === 'fig') return '<span class="ar-fig">' + AR.fig(t) + '</span>';
+    }
+    if (t === '(' || t === ')') return '<span class="ar-pa">' + t + '</span>';
+    if (/^[+−×÷=]$/.test(t)) return '<span class="ar-op">' + t + '</span>';
+    return '<span class="ar-tx">' + esc(t).replace(/^ | $/g, '&nbsp;') + '</span>';
+  }
+  function ansH(a) {
+    if (a.t === 'n') return String(a.v);
+    if (a.t === 'qr') return a.q + ' <span class="ar-dots">…</span> ' + a.r;
+    if (a.t === 'd') return AR.dstr(a.v, a.p);
+    if (a.t === 'cmp') return a.v;
+    if (a.t === 'list') return a.v.join(', ');
+    if (a.t === 'f') { if (a.form === 'exact') return fracH(0, a.n, a.d); if (a.n % a.d === 0) return String(a.n / a.d); if (a.form === 'improper' || a.n < a.d) return fracH(0, a.n, a.d); return fracH(Math.floor(a.n / a.d), a.n % a.d, a.d) }
+  }
+  function inp(cls, im, lab, w) { return '<input class="ar-in ' + cls + '" inputmode="' + im + '" autocomplete="off" spellcheck="false" aria-label="' + lab + '"' + (w ? ' style="width:' + w + 'ch"' : '') + '>' }
+  /* 답 칸: live(입력) print(빈칸) key(정답) */
+  function slotH(a, mode, vw) {
+    if (mode === 'key') return '<b class="ar-key">' + ansH(a) + '</b>';
+    if (mode === 'print') {
+      if (a.t === 'cmp') return '<span class="ar-circ"></span>';
+      if (a.t === 'qr') return '<span class="ar-box"></span> <span class="ar-dots">…</span> <span class="ar-box"></span>';
+      if (a.t === 'f') return '<span class="ar-box fbx"></span>';
+      if (a.t === 'list') return '<span class="ar-line"></span>';
+      return '<span class="ar-box"></span>';
+    }
+    var L = String(a.t === 'n' ? a.v : a.t === 'd' ? AR.dstr(a.v, a.p) : 0).length;
+    if (a.t === 'n') return inp('', 'numeric', '답', Math.max(3, L + 1.5));
+    if (a.t === 'd') return inp('', 'decimal', '답', Math.max(4, L + 1.5));
+    if (a.t === 'qr') return '<span class="ar-qr">' + inp('q', 'numeric', '몫', 4) + ' <span class="ar-dots">…</span> ' + inp('r', 'numeric', '나머지', 3.5) + '</span>';
+    if (a.t === 'cmp') return '<span class="ar-cmp"><span class="ar-circ" aria-live="polite"></span><span class="ar-cmpb">' +
+      ['<', '=', '>'].map(function (x) { return '<button type="button" class="ar-cb" data-v="' + x + '" aria-label="' + { '<': '작다', '=': '같다', '>': '크다' }[x] + '">' + esc(x) + '</button>' }).join('') + '</span></span>';
+    if (a.t === 'list') return inp('wide', 'decimal', '답(쉼표로 나누어 쓰기)', 16);
+    if (a.t === 'f') return '<span class="ar-fin' + (a.form === 'improper' ? ' imp' : '') + '">' + inp('fw', 'numeric', '자연수 부분', 2.6) +
+      '<span class="ar-fdi">' + inp('fn', 'numeric', '분자', 3) + '<i></i>' + inp('fdn', 'numeric', '분모', 3) + '</span></span>';
+  }
+  function readSlot(el, a) {
+    var g = function (c) { var x = el.querySelector('.ar-in.' + c); return x ? x.value : '' };
+    if (a.t === 'qr') return [g('q'), g('r')];
+    if (a.t === 'f') return [g('fw'), g('fn'), g('fdn')];
+    if (a.t === 'cmp') { var c = el.querySelector('.ar-circ'); return c ? c.dataset.v || '' : '' }
+    var x = el.querySelector('.ar-in'); return x ? x.value : '';
+  }
+  /* 세로셈 */
+  function vstr(t) { return t.k === 'd' ? AR.dstr(t.v, t.p) : String(t.v) }
+  function vertH(p, mode) {
+    var x = vstr(p.q[0]), y = vstr(p.q[2]), op = p.q[1], ans = p.a.t === 'd' ? AR.dstr(p.a.v, p.a.p) : String(p.a.v);
+    var sp = function (s) { var i = s.indexOf('.'); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)] };
+    var X = sp(x), Y = sp(y), Z = sp(ans), F = Math.max(X[1].length, Y[1].length, mode === 'key' ? Z[1].length : 0);
+    var I = Math.max(X[0].length, Y[0].length) + (op === '×' ? 0 : 1);
+    if (op === '×') I = Math.max(I, X[0].length + Y[0].length + (F ? 0 : 0));
+    if (mode === 'key') I = Math.max(I, Z[0].length);
+    function row(s, o, cls) {
+      var q = sp(s), h = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="o">' + (o || '') + '</td>';
+      for (var i = 0; i < I; i++) { var k = q[0].length - I + i; h += '<td>' + (k >= 0 ? q[0][k] : '') + '</td>' }
+      if (F) { h += '<td class="pt">' + (q[1] || s.indexOf('.') >= 0 ? '.' : '') + '</td>'; for (var j = 0; j < F; j++) h += '<td>' + (q[1][j] || '') + '</td>' }
+      return h + '</tr>';
+    }
+    var cols = 1 + I + (F ? F + 1 : 0), h = '<table class="ar-vt"><tbody>' + row(x) + row(y, op, 'vl');
+    if (mode === 'key') h += row(ans, '', 'va vk');
+    else if (mode === 'print') h += '<tr class="va vp' + (op === '×' && y.replace('.', '').length > 1 ? ' tall' : '') + '"><td colspan="' + cols + '"></td></tr>';
+    else h += '<tr class="va"><td colspan="' + cols + '">' + slotH(p.a, 'live') + '</td></tr>';
+    return h + '</tbody></table>';
+  }
+  /* 문제 한 개 */
+  function qH(p, mode) {
+    if (p.v) return '<div class="ar-q vt">' + vertH(p, mode) + '</div>';
+    var h = '', q = p.txt || p.q, slot = slotH(p.a, mode), used = false;
+    for (var i = 0; i < q.length; i++) {
+      var t = q[i];
+      if (t === '○' || (t && t.k === 'b')) { h += slot; used = true }
+      else h += tokH(t);
+    }
+    if (!used) {
+      if (p.txt) h += ' <span class="ar-op">→</span> ' + slot;
+      else if (q[q.length - 1] === '=') h += slot;
+      else h += tokH('=') + slot;
+    }
+    return '<div class="ar-q' + (p.txt ? ' tx' : '') + '">' + h + '</div>';
+  }
+  function askOf(s) {
+    var a = s.ask; if (a === 'mixed') return '대분수로 나타내세요.'; if (a === 'improper') return '가분수로 나타내세요.';
+    if (a === 'list') return '알맞은 수를 모두 쓰세요. (쉼표로 나누어 써요)';
+    if (a === 'pick') return s.pk + (/모두/.test(s.pk) ? ' (쉼표로 나누어 써요)' : '');
+    if (s.ar === 'dec' && /de03|de16/.test(s.id)) return '소수로 나타내세요.';
+    return AR.ASK[a] || AR.ASK.calc;
+  }
+  function hintOf(s) {   // 급수 시험처럼 여러 단계가 섞일 때 문제 앞에 붙이는 짧은 안내
+    var a = s.ask; if (a === 'mixed') return '대분수로'; if (a === 'improper') return '가분수로'; if (a === 'simp') return '기약분수로'; if (a === 'pick') return s.hk;
+    if (/de03|de16/.test(s.id)) return '소수로'; if (a === 'qr') return '몫 … 나머지'; if (a === 'cmp') return '>, =, <'; return '';
+  }
+  function hintH(p) { var h = hintOf(AR.BY[p.s]); return h ? '<span class="ar-hint">' + esc(h) + '</span>' : '' }
+  function gtag(s) { return (s.ch ? '도전 · ' : '') + s.g + '학년' }
+
+  /* ── 숫자판(전자칠판·태블릿용) ── */
+  var kpOn = false; try { kpOn = localStorage.getItem(KEY + '-kp') === '1' } catch (e) {}
+  var lastIn = null;
+  document.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('ar-in')) lastIn = e.target });
+  function kpApply() {
+    document.querySelectorAll('.ar-in').forEach(function (x) { if (kpOn) { x.dataset.im = x.dataset.im || x.getAttribute('inputmode'); x.setAttribute('inputmode', 'none') } else if (x.dataset.im) x.setAttribute('inputmode', x.dataset.im) });
+    var k = $('arKp'); if (k) k.hidden = !kpOn;
+    document.querySelectorAll('.ar-kpt').forEach(function (b) { b.setAttribute('aria-pressed', kpOn ? 'true' : 'false') });
+    document.body.classList.toggle('kp-on', kpOn);
+  }
+  function kpTarget() {
+    if (lastIn && document.body.contains(lastIn) && lastIn.offsetParent) return lastIn;
+    var all = [].slice.call(document.querySelectorAll('.ar-in')).filter(function (x) { return x.offsetParent && !x.disabled });
+    return all.filter(function (x) { return !x.value })[0] || all[0];
+  }
+  function kpBuild() {
+    var d = document.createElement('div'); d.id = 'arKp'; d.className = 'ar-kp'; d.hidden = true; d.setAttribute('aria-label', '숫자판');
+    var ks = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '.', '⌫'], h = '';
+    ks.forEach(function (k) { h += '<button type="button" data-k="' + k + '">' + k + '</button>' });
+    h += '<button type="button" data-k="tab" class="w">다음 칸 ⇥</button><button type="button" data-k="ok" class="w go">확인 ✔</button>';
+    d.innerHTML = h; document.body.appendChild(d);
+    d.addEventListener('mousedown', function (e) { e.preventDefault() });
+    d.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k, t = kpTarget();
+      if (k === 'ok') { if (window.ARok) window.ARok(); return }
+      if (!t) return;
+      if (k === 'tab') { var all = [].slice.call(document.querySelectorAll('.ar-in')).filter(function (x) { return x.offsetParent && !x.disabled }), i = all.indexOf(t); (all[i + 1] || all[0]).focus(); return }
+      if (k === '⌫') t.value = t.value.slice(0, -1); else t.value += k;
+      t.focus(); t.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+  }
+  function kpToggle() { kpOn = !kpOn; try { localStorage.setItem(KEY + '-kp', kpOn ? '1' : '0') } catch (e) {} kpApply(); if (!kpOn && document.activeElement) document.activeElement.blur() }
+
+  /* ── 인쇄 ── */
+  function out(html) { $('arOut').innerHTML = html; setTimeout(function () { window.print() }, 350) }
+  function paperH(title, sub, ask, ps, mode, cols) {
+    var h = '<div class="ar-sheet' + (mode === 'key' ? ' key' : '') + '"><div class="sh-hd"><div><b>' + esc(title) + '</b><span>' + esc(sub) + (mode === 'key' ? ' · 정답' : '') + '</span></div>' +
+      (mode === 'key' ? '' : '<div class="sh-nm">이름: <i></i> 맞은 개수: <i class="s"></i> / ' + ps.length + '</div>') + '</div>' +
+      '<p class="sh-ask">' + esc(ask) + '</p><ol class="sh-ps c' + cols + '">';
+    ps.forEach(function (p) { h += '<li>' + qH(p, mode) + '</li>' });
+    return h + '</ol><p class="sh-ft">기초연산 · 초등교사 홍지희</p></div>';
+  }
+  function colsOf(ps) { var p = ps[0]; return p.v ? 3 : p.txt ? 1 : 2 }
+
+  /* ════════ 영역 페이지 ════════ */
+  function areaPage() {
+    // 학년 페이지(g1.html …, PG.grade): 그 학년 단계만 영역별로 모아 보여 줌 — 학년 수학방의 '기초연산' 메뉴 (2026-10-11)
+    var G = PG.grade, A = G ? null : AREA[PG.area], SS = AR.S.filter(function (s) { return G ? s.g === G : s.ar === A.id }), cur = null;
+    if (G) { var AO = AR.AREAS.map(function (a) { return a.id }); SS.sort(function (x, y) { return AO.indexOf(x.ar) - AO.indexOf(y.ar) || x.i - y.i }) }
+    function an(s) { return AREA[s.ar].name }
+    // 단계 목록
+    function rec(id) { var r = st.s[id]; return r ? '최고 ' + r.b + '/' + r.n + ' · ' + tm(r.t) + (r.b === r.n ? ' ⭐' : '') : '' }
+    function list() {
+      var h = '', g = -1;
+      SS.forEach(function (s, i) {
+        var gg = G ? AR.AREAS.indexOf(AREA[s.ar]) : s.g * 10 + (s.ch ? 1 : 0);
+        if (gg !== g) { if (g >= 0) h += '</div>'; g = gg; h += '<h2 class="ar-gh">' + (G ? AREA[s.ar].ico + ' ' + an(s) : s.g + '학년' + (s.ch ? ' · 도전' : '')) + '</h2><div class="ar-sl">' }
+        var ex = AR.gen(s.id, s.id + '#ex');
+        h += '<button type="button" class="ar-sk" data-id="' + s.id + '"><span class="no">' + (i + 1) + '</span><span class="tx"><b>' + esc(s.nm) + '</b><small>' + (G && s.ch ? '도전 · ' : '') + esc(s.de) + '</small>' +
+          '<span class="eg">' + qH(ex, 'print') + '</span><i class="rec">' + rec(s.id) + '</i></span></button>';
+      });
+      $('arList').innerHTML = h + '</div>';
+    }
+    $('arList').onclick = function (e) { var b = e.target.closest('.ar-sk'); if (b) { open(b.dataset.id, 'p'); scrollTo(0, 0) } };
+
+    function open(id, tab, ws) {
+      cur = AR.BY[id]; document.body.classList.add('sk-open'); $('arPick').hidden = true; $('arSkill').hidden = false;
+      var i = SS.indexOf(cur);
+      $('skNo').textContent = G ? G + '학년 ' + (i + 1) + '단계 · ' + an(cur) + (cur.ch ? ' · 도전' : '') : A.name + ' ' + (i + 1) + '단계 · ' + gtag(cur);
+      $('skTitle').textContent = cur.nm; $('skDe').textContent = cur.de;
+      $('skPrev').disabled = i === 0; $('skNext').disabled = i === SS.length - 1;
+      setTab(tab || 'p', ws);
+    }
+    function close() { stopTimer(); cur = null; document.body.classList.remove('sk-open'); $('arSkill').hidden = true; $('arPick').hidden = false; list(); history.replaceState(null, '', location.pathname); window.ARok = null }
+    $('skBack').onclick = close;
+    $('skPrev').onclick = function () { var i = SS.indexOf(cur); if (i > 0) open(SS[i - 1].id, 'p') };
+    $('skNext').onclick = function () { var i = SS.indexOf(cur); if (i < SS.length - 1) open(SS[i + 1].id, 'p') };
+    function setTab(t, ws) {
+      document.querySelectorAll('#skTabs [data-t]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false') });
+      $('tPrac').hidden = t !== 'p'; $('tWs').hidden = t !== 'w';
+      if (t === 'p') { prSetup(); history.replaceState(null, '', '#' + cur.id) }
+      else { stopTimer(); window.ARok = null; wsShow(ws || wsNo); }
+    }
+    $('skTabs').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t) };
+
+    /* 연습하기 */
+    var PN = 10, ps = [], k = 0, tries = 0, right = 0, wrongs = [], t0 = 0, tick = null, done = false, lock = false;
+    try { PN = +localStorage.getItem(KEY + '-n') || 10 } catch (e) {}
+    function stopTimer() { if (tick) { clearInterval(tick); tick = null } }
+    function prSetup() {
+      stopTimer();
+      $('prN').innerHTML = [10, 20, 30].map(function (n) { return '<button type="button" class="ar-b" data-n="' + n + '" aria-pressed="' + (n === PN ? 'true' : 'false') + '">' + n + '문제</button>' }).join('');
+      $('prAsk').textContent = askOf(cur);
+      start();
+    }
+    $('prN').onclick = function (e) { var b = e.target.closest('[data-n]'); if (!b) return; PN = +b.dataset.n; try { localStorage.setItem(KEY + '-n', PN) } catch (er) {} prSetup() };
+    function start() {
+      ps = AR.set(cur.id, Math.floor(Math.random() * 4294967296), PN); k = 0; right = 0; wrongs = []; done = false; t0 = Date.now();
+      $('prEnd').hidden = true; $('prPlay').hidden = false; stopTimer();
+      tick = setInterval(function () { $('prTime').textContent = '⏱️ ' + tm((Date.now() - t0) / 1000) }, 1000);
+      $('prTime').textContent = '⏱️ 0초'; show();
+    }
+    function show() {
+      tries = 0; lock = false; var p = ps[k];
+      $('prCnt').textContent = (k + 1) + ' / ' + ps.length; $('prOk').textContent = '⭕ ' + right;
+      $('prBar').style.width = (k / ps.length * 100) + '%';
+      $('prQ').innerHTML = qH(p, 'live'); $('prMsg').textContent = ''; $('prMsg').className = 'ar-msg';
+      $('prGo').hidden = false; $('prNext').hidden = true;
+      kpApply(); bindSlot($('prQ'), p.a);
+      var f = $('prQ').querySelector('.ar-in'); if (f && !kpOn) f.focus({ preventScroll: true }); else lastIn = f;
+      window.ARok = check; window.ARcur = function () { return ps[k] };   // ARcur: 점검(Playwright)용
+    }
+    function bindSlot(el, a) {
+      el.querySelectorAll('.ar-cb').forEach(function (b) {
+        b.onclick = function () { var c = b.closest('.ar-cmp').querySelector('.ar-circ'); c.dataset.v = b.dataset.v; c.textContent = b.dataset.v;
+          b.parentNode.querySelectorAll('.ar-cb').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false') });
+          if (el.id === 'prQ') check() }
+      });
+      el.querySelectorAll('.ar-in').forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (el.id === 'prQ') { if (!$('prNext').hidden) next(); else check() } } } });
+    }
+    function check() {
+      if (done || lock) return; if (!$('prNext').hidden) { next(); return }
+      var p = ps[k], r = AR.judge(p.a, readSlot($('prQ'), p.a)), m = $('prMsg');
+      if (r.empty) { m.textContent = '답을 써 주세요.'; m.className = 'ar-msg'; return }
+      if (r.ok) {
+        if (tries === 0) right++;
+        m.innerHTML = tries ? '⭕ 맞았어요!' : pick(['⭕ 맞았어요!', '⭕ 잘했어요!', '⭕ 정답!']); m.className = 'ar-msg ok'; $('prOk').textContent = '⭕ ' + right;
+        lock = true; setTimeout(next, 650); return;
+      }
+      if (r.near) { m.textContent = '💡 ' + r.near; m.className = 'ar-msg near'; return }
+      tries++;
+      if (tries === 1) { m.textContent = '❌ 다시 한 번 생각해 볼까요?'; m.className = 'ar-msg no'; var q = $('prQ'); q.classList.remove('shake'); void q.offsetWidth; q.classList.add('shake'); return }
+      wrongs.push(p);
+      m.innerHTML = '정답은 <b class="ar-key">' + ansH(p.a) + '</b> 이에요.'; m.className = 'ar-msg no';
+      $('prGo').hidden = true; $('prNext').hidden = false; $('prNext').focus({ preventScroll: true });
+    }
+    function pick(a) { return a[Math.floor(Math.random() * a.length)] }
+    function next() { if (done) return; k++; if (k < ps.length) show(); else end() }
+    $('prGo').onclick = check; $('prNext').onclick = next;
+    function end() {
+      done = true; stopTimer(); window.ARok = null; var t = (Date.now() - t0) / 1000;
+      $('prBar').style.width = '100%';
+      var r = st.s[cur.id], better = !r || right / ps.length > r.b / r.n || (right / ps.length === r.b / r.n && t < r.t);
+      if (better) { st.s[cur.id] = { b: right, n: ps.length, t: Math.round(t) }; save() }
+      var star = right === ps.length ? '🌟 모두 맞혔어요!' : right >= ps.length * .8 ? '⭐ 아주 잘했어요!' : right >= ps.length * .5 ? '👍 조금만 더 연습해요.' : '💪 앞 단계부터 다시 해 볼까요?';
+      var h = '<p class="big">' + star + '</p><p>' + ps.length + '문제 중 <b>' + right + '문제</b>를 한 번에 맞혔어요 · 걸린 시간 <b>' + tm(t) + '</b>' + (better ? ' · 🏅 새 기록' : '') + '</p>';
+      if (wrongs.length) { h += '<h3>다시 볼 문제</h3><ol class="ar-wr">'; wrongs.forEach(function (p) { h += '<li>' + qH(p, 'key') + '</li>' }); h += '</ol>' }
+      $('prRes').innerHTML = h; $('prPlay').hidden = true; $('prEnd').hidden = false;
+      var i = SS.indexOf(cur); $('prNextSk').hidden = i === SS.length - 1;
+    }
+    $('prAgain').onclick = start;
+    $('prNextSk').onclick = function () { $('skNext').click() };
+    $('prToWs').onclick = function () { setTab('w') };
+
+    /* 학습지 */
+    var wsNo = 1;
+    function wsShow(n) {
+      wsNo = n; var h = ''; for (var i = 1; i <= 30; i++) h += '<button type="button" data-w="' + i + '" aria-current="' + (i === n ? 'true' : 'false') + '">' + i + '</button>';
+      $('wsNos').innerHTML = h;
+      $('wsView').innerHTML = wsPaper(n, 'print');
+      history.replaceState(null, '', '#' + cur.id + '-ws' + n);
+    }
+    function wsPaper(n, mode) { var ps = AR.sheet(cur.id, n); return paperH(an(cur) + ' · ' + cur.nm, '학습지 ' + n + '번 · ' + gtag(cur), askOf(cur), ps, mode, colsOf(ps)) }
+    $('wsNos').onclick = function (e) { var b = e.target.closest('[data-w]'); if (b) wsShow(+b.dataset.w) };
+    $('wsPrint').onclick = function () { out(wsPaper(wsNo, 'print')) };
+    $('wsKey').onclick = function () { out(wsPaper(wsNo, 'key')) };
+    $('wsBoth').onclick = function () { out(wsPaper(wsNo, 'print') + wsPaper(wsNo, 'key')) };
+    $('wsKeyView').onclick = function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false'); $('wsView').innerHTML = wsPaper(wsNo, on ? 'key' : 'print') };
+
+    list();
+    var m = /^#([a-z]+\d+)(?:-ws(\d+))?$/.exec(location.hash);
+    if (m && AR.BY[m[1]] && SS.indexOf(AR.BY[m[1]]) >= 0) open(m[1], m[2] ? 'w' : 'p', m[2] ? Math.min(30, Math.max(1, +m[2])) : 0);
+  }
+
+  /* ════════ 급수 시험 ════════ */
+  function rankPage() {
+    var E = AR.EXAM, L = null, rd = 0, ps = [], t0 = 0, tick = null, graded = false;
+    function lvOf(id) { return AR.LV.filter(function (x) { return x.id === id })[0] }
+    function passCnt(id) { var r = st.r[id] || {}, c = 0; for (var k in r) if (r[k] >= E.pass) c++; return c }
+    function list() {
+      var h = '';
+      AR.LV.forEach(function (l) {
+        var names = l.k.map(function (k) { return AR.BY[k].nm }), ars = [];
+        l.k.forEach(function (k) { var a = AREA[AR.BY[k].ar].name; if (ars.indexOf(a) < 0) ars.push(a) });
+        var pc = passCnt(l.id);
+        h += '<button type="button" class="ar-lv" data-l="' + l.id + '"><b>' + l.nm + '</b><span class="lv">' + esc(l.lv) + '</span><small>' + esc(ars.join(' · ')) + ' — ' + names.length + '가지 문제 유형</small>' +
+          (pc ? '<i class="rec">합격 ' + pc + '회 / ' + E.rounds + '회' + (pc === E.rounds ? ' 🏆' : '') + '</i>' : '') + '</button>';
+      });
+      $('rkList').innerHTML = h;
+      $('rkInfo').textContent = '한 회 ' + E.n + '문제 중 ' + E.pass + '문제 이상 맞히면 합격이에요. 급수와 합격 기준은 이 자료에서 연습용으로 정한 것이에요.';
+    }
+    $('rkList').onclick = function (e) { var b = e.target.closest('[data-l]'); if (b) { level(+b.dataset.l); scrollTo(0, 0) } };
+    function level(id) {
+      L = lvOf(id); stop(); document.body.classList.add('sk-open'); $('rkPick').hidden = true; $('rkLevel').hidden = false; $('rkExam').hidden = true;
+      $('lvTitle').textContent = L.nm + ' · ' + L.lv;
+      $('lvKinds').innerHTML = L.k.map(function (k) { var s = AR.BY[k]; return '<a href="' + AREA[s.ar].file + '#' + s.id + '">' + esc(AREA[s.ar].name + ' · ' + s.nm) + '</a>' }).join('');
+      var h = '', r = st.r[L.id] || {};
+      for (var i = 1; i <= E.rounds; i++) h += '<button type="button" class="ar-rd' + (r[i] >= E.pass ? ' pass' : r[i] != null ? ' done' : '') + '" data-r="' + i + '"><b>' + i + '회</b><span>' + (r[i] != null ? '최고 ' + r[i] + '/' + E.n + (r[i] >= E.pass ? ' · 합격' : '') : E.n + '문제') + '</span></button>';
+      $('lvRounds').innerHTML = h; history.replaceState(null, '', '#lv' + L.id);
+    }
+    $('lvRounds').onclick = function (e) { var b = e.target.closest('[data-r]'); if (b) { exam(+b.dataset.r); scrollTo(0, 0) } };
+    $('lvBack').onclick = function () { L = null; stop(); document.body.classList.remove('sk-open'); $('rkLevel').hidden = true; $('rkPick').hidden = false; list(); history.replaceState(null, '', location.pathname) };
+    function stop() { if (tick) { clearInterval(tick); tick = null } }
+    function exam(r) {
+      rd = r; ps = AR.exam(L.id, r); graded = false; stop();
+      $('rkLevel').hidden = true; $('rkExam').hidden = false; $('exRes').hidden = true;
+      $('exTitle').textContent = L.nm + ' 시험 ' + r + '회';
+      $('exKey').setAttribute('aria-pressed', 'false');
+      var h = '<ol class="ex-ps">';
+      ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + hintH(p) + qH(p, 'live') + '</li>' });
+      $('exPaper').innerHTML = h + '</ol>';
+      $('exPaper').querySelectorAll('li').forEach(function (li) {
+        var p = ps[+li.dataset.i];
+        li.querySelectorAll('.ar-cb').forEach(function (b) { b.onclick = function () { if (graded) return; var c = li.querySelector('.ar-circ'); c.dataset.v = b.dataset.v; c.textContent = b.dataset.v; li.querySelectorAll('.ar-cb').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false') }) } });
+        li.querySelectorAll('.ar-in').forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var all = [].slice.call($('exPaper').querySelectorAll('.ar-in')), j = all.indexOf(x); if (all[j + 1]) all[j + 1].focus() } } });
+      });
+      t0 = Date.now(); $('exTime').textContent = '⏱️ 0초';
+      tick = setInterval(function () { $('exTime').textContent = '⏱️ ' + tm((Date.now() - t0) / 1000) }, 1000);
+      $('exPrev').disabled = r === 1; $('exNext').disabled = r === E.rounds;
+      kpApply(); window.ARok = grade;
+      history.replaceState(null, '', '#lv' + L.id + '-' + r);
+    }
+    function grade() {
+      if (graded) return; var sc = 0, empty = 0;
+      $('exPaper').querySelectorAll('li').forEach(function (li) { var p = ps[+li.dataset.i]; if (AR.judge(p.a, readSlot(li, p.a)).empty) empty++ });
+      if (empty && !confirm('아직 안 푼 문제가 ' + empty + '개 있어요. 채점할까요?')) return;
+      graded = true; stop(); var t = (Date.now() - t0) / 1000;
+      $('exPaper').querySelectorAll('li').forEach(function (li) {
+        var p = ps[+li.dataset.i], j = AR.judge(p.a, readSlot(li, p.a)), mk = li.querySelector('.ex-mk');
+        if (j.ok) sc++;
+        li.classList.add(j.ok ? 'ok' : 'no'); mk.textContent = j.ok ? '⭕' : '❌';
+        if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = '정답: <b class="ar-key">' + ansH(p.a) + '</b>'; li.appendChild(d) }
+        li.querySelectorAll('.ar-in').forEach(function (x) { x.disabled = true });
+      });
+      var pass = sc >= E.pass, R = st.r[L.id] = st.r[L.id] || {}, best = R[rd] == null || sc > R[rd];
+      if (best) { R[rd] = sc; save() }
+      $('exRes').hidden = false;
+      $('exRes').className = 'ar-res ' + (pass ? 'pass' : 'fail');
+      $('exRes').innerHTML = '<p class="big">' + (pass ? '🏆 합격!' : '💪 아쉬워요. 다시 도전해요!') + '</p><p>' + E.n + '문제 중 <b>' + sc + '문제</b> 맞힘 (합격 ' + E.pass + '문제) · 걸린 시간 <b>' + tm(t) + '</b>' + (best && R[rd] === sc && sc ? ' · 🏅 이 회 최고 점수' : '') + '</p>';
+      $('exRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.ARok = null;
+    }
+    $('exGrade').onclick = grade; $('exGrade2').onclick = grade;
+    $('exReset').onclick = function () { exam(rd) };
+    $('exBack').onclick = function () { stop(); level(L.id) };
+    $('exPrev').onclick = function () { if (rd > 1) exam(rd - 1) };
+    $('exNext').onclick = function () { if (rd < E.rounds) exam(rd + 1) };
+    $('exKey').onclick = function () {
+      var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('exPaper').querySelectorAll('li').forEach(function (li) {
+        var old = li.querySelector('.ex-k'); if (old) old.remove();
+        if (on) { var d = document.createElement('div'); d.className = 'ex-k'; d.innerHTML = '정답: <b class="ar-key">' + ansH(ps[+li.dataset.i].a) + '</b>'; li.appendChild(d) }
+      });
+    };
+    function examPaper(mode) {
+      var h = '<div class="ar-sheet' + (mode === 'key' ? ' key' : '') + '"><div class="sh-hd"><div><b>기초연산 ' + L.nm + ' 시험 ' + rd + '회</b><span>' + esc(L.lv) + ' · ' + E.n + '문제 · 합격 ' + E.pass + '문제' + (mode === 'key' ? ' · 정답' : '') + '</span></div>' +
+        (mode === 'key' ? '' : '<div class="sh-nm">이름: <i></i> 걸린 시간: <i class="s"></i> 점수: <i class="s"></i> / ' + E.n + '</div>') + '</div><ol class="sh-ps c2 exm">';
+      ps.forEach(function (p) { h += '<li>' + hintH(p) + qH(p, mode) + '</li>' });
+      return h + '</ol><p class="sh-ft">급수와 합격 기준은 연습용으로 정한 것입니다 · 기초연산 · 초등교사 홍지희</p></div>';
+    }
+    $('exPrint').onclick = function () { out(examPaper('print')) };
+    $('exPrintKey').onclick = function () { out(examPaper('key')) };
+
+    list();
+    var m = /^#lv(\d+)(?:-(\d+))?$/.exec(location.hash);
+    if (m && lvOf(+m[1])) { level(+m[1]); if (m[2]) exam(Math.min(E.rounds, Math.max(1, +m[2]))) }
+  }
+
+  /* ── 일일수학(2026-10-07): 학년마다 날짜별 10문제 ── */
+  function dailyPage() {
+    var G = PG.daily, N = AR.DAILY.n, ps = [], ymd = '', t0 = 0, tick = null, graded = false, WD = '일월화수목금토';
+    st.d = st.d || {}; var D = st.d[G] = st.d[G] || {};
+    function p2(n) { return (n < 10 ? '0' : '') + n }
+    function fmt(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) }
+    function parse(s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null }
+    function today() { return fmt(new Date()) }
+    function kr(s) { var d = parse(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')' }
+    function shift(s, k) { var d = parse(s); d.setDate(d.getDate() + k); return fmt(d) }
+    function stop() { if (tick) { clearInterval(tick); tick = null } }
+    function load(s) {
+      ymd = s; ps = AR.daily(G, ymd); graded = false; stop();
+      $('dyDate').value = ymd; $('dyRes').hidden = true; $('dyKey').setAttribute('aria-pressed', 'false');
+      $('dyTitle').textContent = G + '학년 일일수학 · ' + kr(ymd) + (ymd === today() ? ' · 오늘' : '');
+      $('dyInfo').textContent = '같은 날 같은 학년이면 누구나 같은 10문제예요. 다 풀고 채점해요.' + (D[ymd] != null ? ' (이 날 최고 ' + D[ymd] + '/' + N + ')' : '');
+      var h = '<ol class="ex-ps">';
+      ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + hintH(p) + qH(p, 'live') + '</li>' });
+      $('dyPaper').innerHTML = h + '</ol>';
+      $('dyPaper').querySelectorAll('li').forEach(function (li) {
+        li.querySelectorAll('.ar-cb').forEach(function (b) { b.onclick = function () { if (graded) return; var c = li.querySelector('.ar-circ'); c.dataset.v = b.dataset.v; c.textContent = b.dataset.v; li.querySelectorAll('.ar-cb').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false') }) } });
+        li.querySelectorAll('.ar-in').forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var all = [].slice.call($('dyPaper').querySelectorAll('.ar-in')), j = all.indexOf(x); if (all[j + 1]) all[j + 1].focus() } } });
+      });
+      t0 = Date.now(); $('dyTime').textContent = '⏱️ 0초';
+      tick = setInterval(function () { $('dyTime').textContent = '⏱️ ' + tm((Date.now() - t0) / 1000) }, 1000);
+      kpApply(); window.ARok = grade; cal();
+      history.replaceState(null, '', '#' + ymd);
+    }
+    function grade() {
+      if (graded) return; var sc = 0, empty = 0;
+      $('dyPaper').querySelectorAll('li').forEach(function (li) { var p = ps[+li.dataset.i]; if (AR.judge(p.a, readSlot(li, p.a)).empty) empty++ });
+      if (empty && !confirm('아직 안 푼 문제가 ' + empty + '개 있어요. 채점할까요?')) return;
+      graded = true; stop(); var t = (Date.now() - t0) / 1000;
+      $('dyPaper').querySelectorAll('li').forEach(function (li) {
+        var p = ps[+li.dataset.i], j = AR.judge(p.a, readSlot(li, p.a)), mk = li.querySelector('.ex-mk');
+        if (j.ok) sc++;
+        li.classList.add(j.ok ? 'ok' : 'no'); mk.textContent = j.ok ? '⭕' : '❌';
+        if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = (j.near ? '💡 ' + esc(j.near) + ' ' : '') + '정답: <b class="ar-key">' + ansH(p.a) + '</b>'; li.appendChild(d) }
+        li.querySelectorAll('.ar-in').forEach(function (x) { x.disabled = true });
+      });
+      var best = D[ymd] == null || sc > D[ymd]; if (best) { D[ymd] = sc; save() }
+      var streak = 0, d = ymd; while (D[d] != null) { streak++; d = shift(d, -1) }
+      $('dyRes').hidden = false; $('dyRes').className = 'ar-res ' + (sc === N ? 'pass' : sc >= N * .7 ? 'pass' : 'fail');
+      $('dyRes').innerHTML = '<p class="big">' + (sc === N ? '⭐ 모두 맞혔어요!' : sc >= N * .7 ? '👍 잘했어요!' : '💪 틀린 문제를 다시 살펴봐요!') + '</p><p>' + N + '문제 중 <b>' + sc + '문제</b> 맞힘 · 걸린 시간 <b>' + tm(t) + '</b>' + (streak > 1 ? ' · 🔥 ' + streak + '일 이어서 풀었어요' : '') + '</p>';
+      $('dyRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.ARok = null; cal();
+    }
+    function cal() {
+      var d0 = parse(ymd), y = d0.getFullYear(), m = d0.getMonth(), first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), td = today(), h = '';
+      $('dyCalT').textContent = '📅 ' + y + '년 ' + (m + 1) + '월 도장';
+      for (var i = 0; i < 7; i++) h += '<span class="dy-wd">' + WD[i] + '</span>';
+      for (i = 0; i < first.getDay(); i++) h += '<span></span>';
+      for (var dd = 1; dd <= days; dd++) { var s = y + '-' + p2(m + 1) + '-' + p2(dd), v = D[s]; h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (v === N ? ' dy-star' : v != null ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (v === N ? '⭐' : v != null ? '✔ ' + v : '') + '</small></button>' }
+      $('dyCal').innerHTML = h;
+    }
+    $('dyCal').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { load(b.dataset.d); scrollTo(0, 0) } };
+    $('dyPrev').onclick = function () { load(shift(ymd, -1)) };
+    $('dyNext').onclick = function () { load(shift(ymd, 1)) };
+    $('dyToday').onclick = function () { load(today()) };
+    $('dyDate').onchange = function () { if (parse(this.value)) load(this.value) };
+    $('dyGrade').onclick = grade; $('dyGrade2').onclick = grade;
+    $('dyReset').onclick = function () { load(ymd) };
+    $('dyKey').onclick = function () {
+      var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('dyPaper').querySelectorAll('li').forEach(function (li) { var old = li.querySelector('.ex-k'); if (old) old.remove(); if (on) { var d = document.createElement('div'); d.className = 'ex-k'; d.innerHTML = '정답: <b class="ar-key">' + ansH(ps[+li.dataset.i].a) + '</b>'; li.appendChild(d) } });
+    };
+    function paper(s, mode) {
+      var q = AR.daily(G, s), h = '<div class="ar-sheet' + (mode === 'key' ? ' key' : '') + '"><div class="sh-hd"><div><b>' + G + '학년 일일수학 · ' + kr(s) + '</b><span>' + N + '문제' + (mode === 'key' ? ' · 정답' : ' · 계산은 문제 아래 빈 곳에') + '</span></div>' +
+        (mode === 'key' ? '' : '<div class="sh-nm">이름: <i></i> 맞은 개수: <i class="s"></i> / ' + N + '</div>') + '</div><ol class="sh-ps c2 exm">';
+      q.forEach(function (p) { h += '<li>' + hintH(p) + qH(p, mode) + '</li>' });
+      return h + '</ol><p class="sh-ft">일일수학 · 초등교사 홍지희</p></div>';
+    }
+    function week() { var d = parse(ymd), k = (d.getDay() + 6) % 7, mon = shift(ymd, -k), o = []; for (var i = 0; i < 5; i++) o.push(shift(mon, i)); return o }
+    $('dyPrint').onclick = function () { out(paper(ymd, 'print')) };
+    $('dyPrintKey').onclick = function () { out(paper(ymd, 'key')) };
+    $('dyWeek').onclick = function () { out(week().map(function (s) { return paper(s, 'print') }).join('')) };
+    $('dyWeekKey').onclick = function () { out(week().map(function (s) { return paper(s, 'key') }).join('')) };
+    var m = /^#(\d{4}-\d\d-\d\d)$/.exec(location.hash);
+    load(m && parse(m[1]) ? m[1] : today());
+  }
+
+  /* ── 공통 ── */
+  var nav = '';
+  if (PG.daily || PG.grade || PG.study) { for (var gi = 1; gi <= 6; gi++) nav += '<a href="g' + gi + '.html"' + ((PG.daily || PG.grade || PG.study) === gi ? ' aria-current="page"' : '') + '>' + gi + '학년</a>' }
+  else {
+  AR.AREAS.forEach(function (a) { nav += '<a href="' + a.file + '"' + (PG.area === a.id ? ' aria-current="page"' : '') + '>' + a.ico + ' ' + a.name + '</a>' });
+  var RK = 'rank.html'; nav += '<a href="' + RK + '" class="rk"' + (PG.rank ? ' aria-current="page"' : '') + '>🏆 급수 시험</a>';
+  }
+  $('arNav').innerHTML = nav;
+  kpBuild();
+  document.querySelectorAll('.ar-kpt').forEach(function (b) { b.onclick = kpToggle });
+  /* 일일학습(common/study/, 2026-11-29)이 수학 10문제를 그리고 채점할 때 쓰는 도구 — study.js의 window.STUDY */
+  window.ARX = { qH: qH, hintH: hintH, ansH: ansH, readSlot: readSlot, out: out, kpApply: kpApply, esc: esc, tm: tm };
+  if (PG.study) { if (window.STUDY) window.STUDY(PG.study) } else if (PG.daily) dailyPage(); else if (PG.rank) rankPage(); else areaPage();
+  kpApply();
+  var h = location.hostname, okHost = location.protocol === 'file:' || /github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1';
+  if (okHost) document.querySelectorAll('.tolist').forEach(function (e) { e.classList.add('on') });
+})();
+</script>
+<a id="hj-home" href="../../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
+</body></html>
