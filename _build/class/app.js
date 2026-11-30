@@ -322,11 +322,11 @@ app('noise','tool','🔊','소음 측정기',b=>{
  b.innerHTML=`<div class="center"><div class="huge" id="f">🎤</div><div style="width:min(900px,92%);height:3rem;background:var(--bg2);border-radius:999px;overflow:hidden;position:relative">
   <div id="lv" style="height:100%;width:0;background:#4FA987;transition:width .1s"></div><div id="th" style="position:absolute;top:0;bottom:0;width:4px;background:#D2574B"></div></div>
   <div class="mid" id="msg">'시작'을 누르면 마이크로 교실 소리 크기를 봐요</div>
-  <label class="row">기준 크기 <input type="range" id="rg" min="10" max="95" value="${DB.noiseTh||60}" style="width:14rem"></label>
-  <div class="row c"><button class="btn big pri" id="go" type="button">🎤 시작</button><button class="btn big" id="st" type="button" disabled>⏹ 끝</button></div><div class="mid" id="stt"></div><div class="small" id="ct"></div>
+  <label class="row">기준 크기 <input type="range" id="rg" min="10" max="95" value="${DB.noiseTh2||55}" style="width:14rem"></label>
+  <div class="row c"><button class="btn big pri" id="go" type="button">🎤 시작</button><button class="btn big" id="st" type="button" disabled>⏹ 끝</button></div><div class="mid" id="stt"></div><div class="small" id="num"></div><div class="small" id="mic"></div><div class="small" id="ct"></div>
   <div id="lg" style="width:min(640px,92%);text-align:left"></div>
   <div class="note">소리는 녹음하거나 저장하지 않아요. 크기와 시각만 기록합니다. 처음 한 번 마이크 사용을 허락해야 해요.</div></div>`;
- const th=$('#th',b),rg=$('#rg',b);const setTh=()=>{th.style.left=rg.value+'%';DB.noiseTh=+rg.value;save()};rg.oninput=setTh;setTh();
+ const th=$('#th',b),rg=$('#rg',b);const setTh=()=>{th.style.left=rg.value+'%';DB.noiseTh2=+rg.value;save()};rg.oninput=setTh;setTh();
  const show=L=>{const el=$('#lg',b);if(!L){el.innerHTML='';return}
   el.innerHTML=`<div class="card" style="padding:.8rem 1rem;margin-top:.4rem"><div class="mid" style="margin-bottom:.3rem">📝 소리 기록${L.end?'':' (재는 중)'}</div>
    <div class="small">시작 ${hm(L.start)}${L.end?' · 끝 '+hm(L.end):''}</div>
@@ -337,14 +337,28 @@ app('noise','tool','🔊','소음 측정기',b=>{
  const stop=()=>{cancelAnimationFrame(raf);stream&&stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close();stream=null;ctx=null;
   if(log&&!log.end){log.end=Date.now();DB.noiseLog=log;save();show(log);$('#stt',b).textContent='⏱ '+hm(log.start)+' ~ '+hm(log.end)}$('#go',b).disabled=false;$('#st',b).disabled=true;$('#lv',b).style.width='0';$('#f',b).textContent='🎤';$('#msg',b).textContent="기록을 마쳤어요. '시작'을 누르면 새로 기록해요"};
  $('#st',b).onclick=stop;
- $('#go',b).onclick=async()=>{if(stream)return;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});ctx=new (window.AudioContext||window.webkitAudioContext)();const an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);
-  const buf=new Uint8Array(an.fftSize);$('#go',b).disabled=true;$('#st',b).disabled=false;let sm=0;loud=0;cnt=0;$('#ct',b).textContent='';
+ /* (2026-11-30 선생님: 시끄러운데 조용하다고 나옴) ① 브라우저의 잡음 제거·자동 음량 조절을 끔(교실 떠드는 소리를 지워 버림)
+    ② 허락 창을 거친 뒤 만든 AudioContext는 '멈춤'으로 시작해 소리가 0으로 들어오므로 resume() ③ 크기를 데시벨로 봄(-60 dB → 0, 0 dB → 100)
+    ④ 쓰는 마이크 이름과 지금 크기 숫자를 보여 주고, 3초 동안 소리가 전혀 없으면 마이크를 확인하라고 알림 */
+ $('#go',b).onclick=async()=>{if(stream)return;const md=navigator.mediaDevices;
+  if(!md||!md.getUserMedia){$('#msg',b).textContent='이 브라우저(또는 주소)에서는 마이크를 쓸 수 없어요. 크롬·엣지로 https 주소에서 열어 주세요.';return}
+  try{try{stream=await md.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e1){if(e1&&(e1.name==='NotAllowedError'||e1.name==='NotFoundError'))throw e1;stream=await md.getUserMedia({audio:true})}
+  ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended'){try{await ctx.resume()}catch(_){}}
+  const an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(stream).connect(an);
+  const tr=stream.getAudioTracks()[0];$('#mic',b).textContent='🎤 쓰는 마이크: '+((tr&&tr.label)||'기본 마이크');
+  const buf=new Float32Array(an.fftSize);$('#go',b).disabled=true;$('#st',b).disabled=false;let sm=0,silent=0,t0=performance.now();loud=0;cnt=0;$('#ct',b).textContent='';
   log={start:Date.now(),end:0,loud:[]};DB.noiseLog=log;save();show(log);$('#stt',b).textContent='⏱ 시작한 시각 '+hm(log.start);
-  const loop=()=>{an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const x=(v-128)/128;s+=x*x}const lv=Math.min(100,Math.sqrt(s/buf.length)*400);sm=sm*.8+lv*.2;
-   $('#lv',b).style.width=sm+'%';const over=sm>+rg.value;$('#lv',b).style.background=over?'#D2574B':sm>rg.value*.7?'#E39A4E':'#4FA987';
+  const loop=()=>{if(ctx.state==='suspended')ctx.resume().catch(()=>{});an.getFloatTimeDomainData(buf);let s=0,pk=0;for(const x of buf){s+=x*x;const a=Math.abs(x);if(a>pk)pk=a}const rms=Math.sqrt(s/buf.length);
+   const lv=rms>0?Math.max(0,Math.min(100,(20*Math.log10(rms)+60)/60*100)):0;sm=sm*.8+lv*.2;
+   $('#lv',b).style.width=sm+'%';$('#num',b).textContent='지금 소리 크기 '+Math.round(sm)+' / 기준 '+rg.value;
+   if(pk<1e-4)silent++;else silent=0;
+   const dead=silent>180||(tr&&tr.muted);
+   const over=sm>+rg.value;$('#lv',b).style.background=over?'#D2574B':sm>rg.value*.7?'#E39A4E':'#4FA987';
    if(over){loud++;if(loud===30){cnt++;$('#ct',b).textContent=`조금 시끄러웠던 때: ${cnt}번`;log.loud.push(Date.now());DB.noiseLog=log;save();show(log)}}else loud=0;
-   $('#f',b).textContent=over?'🙉':sm>rg.value*.7?'🙂':'😊';$('#msg',b).textContent=over?'목소리를 조금 낮춰 볼까요?':'좋아요! 이 크기를 지켜요';raf=requestAnimationFrame(loop)};loop()}
-  catch(e){$('#msg',b).textContent='마이크를 쓸 수 없어요. 마이크 허락을 확인해 주세요.'}};
+   $('#f',b).textContent=dead?'🎤':over?'🙉':sm>rg.value*.7?'🙂':'😊';
+   $('#msg',b).textContent=dead?'⚠️ 마이크에서 소리가 전혀 들어오지 않아요. 마이크가 꺼져(음소거) 있거나 다른 마이크가 골라져 있는지 확인해 주세요.':over?'목소리를 조금 낮춰 볼까요?':'좋아요! 이 크기를 지켜요';raf=requestAnimationFrame(loop)};loop()}
+  catch(e){stream&&stream.getTracks().forEach(t=>t.stop());stream=null;ctx&&ctx.close();ctx=null;const n=e&&e.name;
+   $('#msg',b).textContent=n==='NotAllowedError'?'마이크 사용이 막혀 있어요. 주소창 왼쪽 자물쇠(사이트 설정)에서 마이크를 ‘허용’으로 바꾼 뒤 다시 눌러 주세요.':n==='NotFoundError'?'연결된 마이크를 찾지 못했어요. 마이크(또는 웹캠)가 꽂혀 있는지 확인해 주세요.':n==='NotReadableError'?'다른 프로그램(줌·팀즈 등)이 마이크를 쓰고 있어요. 그 프로그램을 닫고 다시 눌러 주세요.':'마이크를 쓸 수 없어요. 마이크 허락을 확인해 주세요.'}};
  return ()=>{if(stream)stop()}});
 app('groups','tool','👨‍👩‍👧','모둠 짜기 · 발표 순서',b=>{
  let res=null,order=null,oi=0,mode='g';
