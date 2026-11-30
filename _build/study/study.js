@@ -30,7 +30,7 @@ window.STUDY = function (G) {
   function day(s) {
     var o = { m: AR.daily(G, s), w: [], p: pick('p', D0.prov, s), s: D0.saja.length ? pick('s', D0.saja, s) : null, e: [] };
     var skip = G <= 2 ? ((dayNo(s) % 3) + 3) % 3 : -1;   // 1·2학년은 하루에 두 과목(국어·수학·통합 중 날마다 하나씩 돌아가며 쉼 — 칸을 크게 하려고)
-    D0.subj.forEach(function (sb, i) { if (i === skip) return; var w = pick('w' + sb[0], sb[1], s); o.w.push({ sb: sb[0], w: w[0], m: w[1] }) });
+    D0.subj.forEach(function (sb, i) { if (i === skip) return; var w = pick('w' + sb[0], sb[1], s); o.w.push({ sb: sb[0], w: w[0], m: w[1], pic: w[2] || '' }) });
     var P = perm('e', D0.en.length), d0 = dayNo(s) * 5; for (var i = 0; i < 5 && D0.en.length; i++) o.e.push(D0.en[P[((d0 + i) % D0.en.length + D0.en.length) % D0.en.length]]);
     return o;
   }
@@ -69,6 +69,7 @@ window.STUDY = function (G) {
     ins.forEach(function (x) { x.oninput = chk; x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var j = ins.indexOf(x); if (ins[j + 1]) ins[j + 1].focus() } } });
     if ((R[ymd] || {})[key]) ins.forEach(function (x) { x.value = x.dataset.t; x.parentNode.classList.add('ok') });
   }
+  function pic(e, cls) { return e ? '<span class="' + (cls || 'sd-pic') + '" aria-hidden="true">' + esc(e) + '</span>' : '' }   // 낱말 옆 그림(이모지, data/pics.txt)
   function say(t) { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u) } catch (e) {} }
 
   function load(s) {
@@ -86,7 +87,7 @@ window.STUDY = function (G) {
     window.ARok = grade;
     // ② 교과 낱말
     h = '';
-    cur.w.forEach(function (o) { h += '<div class="sd-item"><p class="sd-show"><span class="sd-tag sd-' + o.sb + '">' + esc(D0.name[o.sb]) + '</span><b>' + esc(o.w) + '</b><span class="sd-mean">' + esc(o.m) + '</span></p>' + copyBox('낱말', o.w, 'w') + copyBox('뜻', o.m) + '</div>' });
+    cur.w.forEach(function (o) { h += '<div class="sd-item"><p class="sd-show"><span class="sd-tag sd-' + o.sb + '">' + esc(D0.name[o.sb]) + '</span>' + pic(o.pic) + '<b>' + esc(o.w) + '</b><span class="sd-mean">' + esc(o.m) + '</span></p>' + copyBox('낱말', o.w, 'w') + copyBox('뜻', o.m) + '</div>' });
     $('sdWords').innerHTML = h; bind($('sdWords'), 'w');
     // ③ 속담
     $('sdProv').innerHTML = '<div class="sd-item"><p class="sd-show"><b>' + esc(cur.p[0]) + '</b><span class="sd-mean">' + esc(cur.p[1]) + '</span></p>' + copyBox('속담', cur.p[0]) + copyBox('뜻', cur.p[1]) + '</div>';
@@ -96,7 +97,7 @@ window.STUDY = function (G) {
     if (cur.s) bind($('sdSaja'), 's');
     // ⑤ 영어(3~6학년)
     h = ''; if (cur.e.length) {
-    cur.e.forEach(function (o, i) { h += '<div class="sd-er"><button type="button" class="ar-b sd-say" data-w="' + esc(o[0]) + '" aria-label="' + esc(o[0]) + ' 듣기">🔊</button><b lang="en">' + esc(o[0]) + '</b><span class="sd-mean">' + esc(o[1]) + '</span>' + copyBox('따라 적기', o[0], 'en') + '</div>' });
+    cur.e.forEach(function (o, i) { h += '<div class="sd-er"><button type="button" class="ar-b sd-say" data-w="' + esc(o[0]) + '" aria-label="' + esc(o[0]) + ' 듣기">🔊</button><b lang="en">' + pic(o[2]) + esc(o[0]) + '</b><span class="sd-mean">' + esc(o[1]) + '</span>' + copyBox('따라 적기', o[0], 'en') + '</div>' });
     $('sdEn').innerHTML = h; bind($('sdEn'), 'e');
     $('sdEn').querySelectorAll('.sd-say').forEach(function (b) { b.onclick = function () { say(b.dataset.w) } }); }
     var r = R[ymd] || {};
@@ -168,12 +169,12 @@ window.STUDY = function (G) {
     var last = CIR[K.length - 1];
     var h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + (box ? ' box' : '') + '" data-s="' + s + '" style="--bx:' + c + 'mm">' + head(s, '② ~ ' + last + ' 흐린 글씨를 따라 쓰고, 아래 빈 ' + (box ? '칸' : '줄') + '에 한 번 더 써요 (속담' + (o.s ? '·사자성어' : '') + '는 뜻을 써요)', '');
     h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 교과 낱말과 뜻</p>';
-    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + tw(w.w + ': ' + w.m, 1) + '</div>' });
+    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-lc"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + pic(w.pic, 'sdp-pic') + '</span>' + tw(w.w + (box ? ' ' : '\u2003') + w.m, 1) + '</div>' });
     h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 속담 <span class="sdp-say">' + esc(o.p[0]) + '</span></p>' + tw(o.p[1]);
     if (o.s) h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 사자성어 <span class="sdp-say">' + esc(o.s[0]) + '</span> <small><span class="sdp-hz">' + esc(o.s[1]) + '</span> · ' + esc(o.s[3]) + '</small></p>' + tw(o.s[2]);
     if (o.e.length) {
       h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 영어 낱말 <small>흐린 글씨를 따라 쓰고 빈칸에 한 번 더</small></p><div class="sdp-en">';
-      o.e.forEach(function (e) { h += '<div class="sdp-er"><span class="sdp-ew"><b lang="en">' + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"></span></div>' });
+      o.e.forEach(function (e) { h += '<div class="sdp-er"><span class="sdp-ew"><b lang="en">' + pic(e[2], 'sdp-pic') + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"><i lang="en">' + esc(e[0]) + '</i></span><span class="sdp-4l"></span></div>' });
       h += '</div>';
     }
     return h + '<p class="sh-ft">일일학습 · 초등교사 홍지희</p></div>';

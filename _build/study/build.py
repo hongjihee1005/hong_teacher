@@ -93,13 +93,36 @@ def load():
     allw = {x[0] for v in W.values() for x in v}
     bad += [f'SPACE에 없는 낱말: {k}' for k in SPACE if k not in allw]
     if len(prov) != 150 or len(saja) != 150: bad.append('속담·사자성어 수')
+    enw = {'en:' + x[0] for v in EW.values() for x in v}
+    for k, v in pics().items():   # 그림: 있는 낱말·한 글자(+FE0F)·쪽마다 넣는 이모지 글꼴에 있는 글자
+        if k not in allw and k not in enw: bad.append(f'pics.txt에 없는 낱말: {k}')
+        if not re.fullmatch('[^\ufe0f\u200d]\ufe0f?', v): bad.append(f'pics.txt 그림은 한 글자: {k}|{v}')
     return bad, W, prov, saja, EW
+
+
+def clean(t):
+    """따라 쓰는 글에서 꼭 필요하지 않은 문장 부호를 뺌(2026-11-30 선생님 요청) — 마침표·쉼표(수 사이의 소수점·자릿점은 둠). 물음표·느낌표·따옴표·괄호는 둠."""
+    t = re.sub(r'(?<!\d)[.,]|[.,](?!\d)', '', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def pics():
+    """낱말 옆 그림(이모지 한 글자) `data/pics.txt` — `낱말|이모지`, 영어는 `en:낱말|이모지`."""
+    f = HERE / 'data' / 'pics.txt'
+    if not f.exists(): return {}
+    out = {}
+    for line in f.read_text(encoding='utf-8').splitlines():
+        if line.strip() and not line.startswith('#'):
+            k, v = line.split('|', 1); out[k.strip()] = v.strip()
+    return out
 
 
 def page(g, W, prov, saja, EW):
     rd = lambda p: p.read_text(encoding='utf-8')
-    a, b = RANGE[g]
-    sd = {'subj': [[k, [[SPACE.get(a, a), m] for a, m in W[(k, g)]]] for k in SUBJ[g]], 'name': NAME, 'prov': prov[a:b], 'saja': saja[a:b] if SAJA[g] else [], 'en': [x for n in EN[g] for x in EW[n]]}
+    a, b = RANGE[g]; P = pics()
+    sd = {'subj': [[k, [[SPACE.get(w, w), clean(m), P.get(w, '')] for w, m in W[(k, g)]]] for k in SUBJ[g]], 'name': NAME,
+          'prov': [[clean(x), clean(y)] for x, y in prov[a:b]], 'saja': [[x[0], x[1], clean(x[2]), x[3]] for x in saja[a:b]] if SAJA[g] else [],
+          'en': [[w, m, P.get('en:' + w, '')] for n in EN[g] for w, m in EW[n]]}
     data = json.dumps(sd, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': intro(g), 'DESC': f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', 'MAIN': rd(HERE / 'study.html'),
            'CSS': rd(AR / 'page.css').replace('{ACC}', '#2B6FB8') + '\n' + rd(HERE / 'study.css'), 'HEADSNIP': rd(OG / 'head_snip.html'),
