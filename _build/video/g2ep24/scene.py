@@ -42,12 +42,12 @@ class G2Ep24(LowScene):
 
     def ways(self):
         self.section("여러 가지 방법으로 세기")
-        ds = self.berries().move_to([-2.6, 0.9, 0])
+        ds = self.berries().move_to([-3.8, 0.9, 0])
         self.say("딸기는 몇 개?", "딸기가 몇 개인지 세어 볼까요? 하나씩 세면 하나, 둘, 셋 … 시간이 오래 걸리고 헷갈릴 수 있어요.")
         self.play(FadeIn(ds, lag_ratio=0.05), run_time=0.8)
         for k in range(12):
             self.play(Indicate(ds[k], scale_factor=1.3), run_time=0.12)
-        t = M(f"하나씩 · {b('뛰어 세기')} · {o('묶어 세기')}", 50).move_to([3.0, 0.9, 0])
+        t = M(f"하나씩 · {b('뛰어 세기')}\n{o('묶어 세기')}", 50).move_to([2.8, 0.9, 0])
         self.say("더 빠른 방법", "뛰어 세기나 묶어 세기를 하면 더 빨리 셀 수 있어요.")
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.0)

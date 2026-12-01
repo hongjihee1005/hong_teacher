@@ -210,3 +210,23 @@ def vcalc(a, c, res=None, op="+", carry=False, borrow=False, size=90):
                T("10", int(size * 0.45), RED).next_to(r1[2], UP, buff=0.08))
     out.add(mk)
     return out
+
+
+def cube1000(s=1.2, color=PURPLE):
+    """천 모형(비스듬히 본 정육면체, 겉면에 10×10 줄)"""
+    from manim import Line as _L
+    d = s * 0.38
+    front = flat100(color, s)
+    top = poly([(-s / 2, s / 2), (s / 2, s / 2), (s / 2 + d, s / 2 + d * 0.7), (-s / 2 + d, s / 2 + d * 0.7)], color, 0.6, 3)
+    side = poly([(s / 2, -s / 2), (s / 2 + d, -s / 2 + d * 0.7), (s / 2 + d, s / 2 + d * 0.7), (s / 2, s / 2)], color, 0.45, 3)
+    return VGroup(side, top, front)
+
+
+def place_table(digits, heads, cols, w=2.0, size=84):
+    """자리 표: heads(위 칸 이름), digits(숫자), cols(색)"""
+    g_ = VGroup()
+    for k in range(len(digits)):
+        box = Rectangle(width=w, height=1.4, stroke_color=INK, stroke_width=3)
+        hd = Rectangle(width=w, height=0.6, fill_color=cols[k], fill_opacity=0.25, stroke_color=INK, stroke_width=3).next_to(box, UP, buff=0)
+        g_.add(VGroup(hd, T(heads[k], 32, INK).move_to(hd), box, T(str(digits[k]), size, cols[k]).move_to(box)))
+    return g_.arrange(RIGHT, buff=0)

@@ -90,10 +90,13 @@ class G2Ep21(LowScene):
 
     def check(self):
         self.section("어림하고 재어 보기")
-        rows = VGroup(
-            M("물건          어림한 길이       자로 잰 길이", 44),
-            M(f"풀            약 8 cm          {g('약 9 cm')}", 44),
-            M(f"공책 짧은 쪽    약 20 cm         {g('약 19 cm')}", 44)).arrange(DOWN, buff=0.4, aligned_edge=LEFT).move_to([0, 0.6, 0])
+        hdr = VGroup(T("물건", 40, INK), T("어림한 길이", 40, INK), T("자로 잰 길이", 40, INK)).arrange(RIGHT, buff=1.2).move_to([0, 1.5, 0])
+        r1 = VGroup(T("풀", 40, INK), T("약 8 cm", 40, BLUE), T("약 9 cm", 40, GREEN))
+        r2 = VGroup(T("공책 짧은 쪽", 40, INK), T("약 20 cm", 40, BLUE), T("약 19 cm", 40, GREEN))
+        for y, r in ((0.6, r1), (-0.3, r2)):
+            for k in range(3):
+                r[k].move_to([hdr[k].get_x(), y, 0])
+        rows = VGroup(hdr, r1, r2)
         self.say("어림과 비교해요", "물건의 길이를 어림해 본 다음 자로 재어 확인해요. 어림한 길이와 자로 잰 길이가 비슷할수록 어림을 잘한 거예요.")
         self.play(FadeIn(rows[0]), run_time=0.4)
         self.play(FadeIn(rows[1]), run_time=0.5)

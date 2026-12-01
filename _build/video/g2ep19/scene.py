@@ -68,9 +68,9 @@ class G2Ep19(LowScene):
 
     def promise(self):
         self.section("1 cm 약속하기")
-        seg = Line([-1.5, 1.0, 0], [1.5, 1.0, 0], color=INK, stroke_width=4)
-        cm = VGroup(Line([-0.6, 0.85, 0], [-0.6, 1.15, 0], color=INK, stroke_width=4), Line([0.6, 0.85, 0], [0.6, 1.15, 0], color=INK, stroke_width=4),
-                    Line([-0.6, 1.0, 0], [0.6, 1.0, 0], color=RED, stroke_width=10))
+        seg = Line([-3.0, 1.0, 0], [3.0, 1.0, 0], color=INK, stroke_width=4)
+        cm = VGroup(Line([-1.0, 0.75, 0], [-1.0, 1.25, 0], color=INK, stroke_width=5), Line([1.0, 0.75, 0], [1.0, 1.25, 0], color=INK, stroke_width=5),
+                    Line([-1.0, 1.0, 0], [1.0, 1.0, 0], color=RED, stroke_width=14))
         self.say("모두 같은 길이", "그래서 사람들은 누가 재어도 똑같은 길이를 단위로 쓰기로 약속했어요. 바로 이 길이예요.")
         self.play(FadeIn(seg), Create(cm), run_time=0.8)
         t1 = M(f"쓰기 {g('1 cm')} · 읽기 {g('1 센티미터')}", 70).move_to([0, -0.4, 0])
@@ -84,7 +84,7 @@ class G2Ep19(LowScene):
 
     def count_cm(self):
         self.section("1 cm가 몇 번?")
-        u = 1.0
+        u = 1.6
         segs = VGroup(*[Rectangle(width=u, height=0.45, fill_color=BLUE if k % 2 == 0 else "#9CC3F0", fill_opacity=0.9, stroke_color=INK, stroke_width=2) for k in range(5)]).arrange(RIGHT, buff=0).move_to([0, 1.2, 0])
         self.say("1 cm가 5번", "이 막대는 1 센티미터가 몇 번일까요? 하나, 둘, 셋, 넷, 다섯. 1 센티미터가 5번이에요.")
         for k, s in enumerate(segs):
