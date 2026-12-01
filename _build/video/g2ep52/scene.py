@@ -35,10 +35,10 @@ def ograph(names, counts, mark="○", cell=0.62, maxn=6, col=BLUE):
     g_ = VGroup()
     cols = VGroup()
     for k, (nm, c) in enumerate(zip(names, counts)):
-        x = k * cell * 1.6
+        x = k * max(cell * 2.0, 1.25)
         cells = VGroup(*[Square(cell, stroke_color=INK, stroke_width=2).move_to([x, (j + 0.5) * cell, 0]) for j in range(maxn)])
         ms = VGroup(*[T(mark, int(cell * 60), col).move_to([x, (j + 0.5) * cell, 0]) for j in range(c)])
-        lab = T(nm, 30, INK).move_to([x, -0.35, 0])
+        lab = T(nm, 28, INK).move_to([x, -0.35, 0])
         cols.add(VGroup(cells, ms, lab))
     ylab = VGroup(*[T(str(j + 1), 26, SOFT).move_to([-cell * 1.1, (j + 0.5) * cell, 0]) for j in range(maxn)])
     g_.add(cols, ylab)
@@ -60,7 +60,7 @@ class G2Ep52(LowScene):
         self.qa("해 볼까요?", "그래프에서 ○가 가장 적은 동물은?", "가장 적은 동물은?",
                 "해 볼까요? 그래프에서 좋아하는 학생이 가장 적은 동물은 무엇일까요?",
                 f"○ 2개인 {g('토끼')}", f"{g('토끼')}", "○가 가장 낮게 쌓인 동물을 찾으면 돼요. 토끼가 2명으로 가장 적어요.",
-                qsize=52, qy=-1.3, ay=-1.9, pic=ograph(["강아지", "고양이", "토끼", "햄스터"], [5, 4, 2, 3], maxn=5, cell=0.5).move_to([0, 0.9, 0]))
+                qsize=52, qy=-0.75, ay=-1.6, pic=ograph(["강아지", "고양이", "토끼", "햄스터"], [5, 4, 2, 3], maxn=5, cell=0.42).move_to([0, 1.25, 0]))
         self.qa("해 볼까요? 2", "그래프에서 ○를 위에서부터 그리면 안 되는 까닭은?", "왜 아래에서부터?",
                 "하나 더 해 볼까요? 그래프의 ○는 왜 아래에서부터 빈칸 없이 채워 그려야 할까요?",
                 f"높이로 {g('많고 적음')}을 바로 비교하려고", "많고 적음을 비교하려고", "아래에서부터 빈칸 없이 그려야 ○의 높이가 수를 정확히 보여 줘서, 많고 적음을 한눈에 비교할 수 있어요.",

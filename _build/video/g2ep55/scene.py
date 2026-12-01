@@ -79,11 +79,11 @@ class G2Ep55(LowScene):
 
     def stair(self):
         self.section("계단 모양")
-        grp = VGroup(*[stairs(n, 0.45) for n in (1, 2, 3)]).arrange(RIGHT, buff=1.0, aligned_edge=DOWN).move_to([-1.6, 1.0, 0])
+        grp = VGroup(*[stairs(n, 0.45) for n in (1, 2, 3)]).arrange(RIGHT, buff=0.8, aligned_edge=DOWN).move_to([-3.0, 1.0, 0])
         labs = VGroup(*[T(f"{c}개", 36, INK).move_to([grp[k].get_x(), -0.4, 0]) for k, c in enumerate((1, 3, 6))])
         self.say("계단", "계단 모양으로 쌓았어요. 1개, 3개, 6개. 이번에는 늘어나는 수가 달라져요.")
         self.play(LaggedStart(*[FadeIn(x) for x in grp], lag_ratio=0.3), FadeIn(labs), run_time=1.2)
-        t = M(f"{o('+2')}, {o('+3')} … 다음은 {o('+4')}\n→ {g('10개')}", 52).move_to([4.2, 0.6, 0])
+        t = M(f"{o('+2')}, {o('+3')} … 다음은 {o('+4')}\n→ {g('10개')}", 48).move_to([3.4, 0.6, 0])
         self.say("2개, 3개, 4개", "2개 늘고, 3개 늘었어요. 다음에는 새 줄에 4개가 더해져 10개가 돼요.")
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.4)

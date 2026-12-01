@@ -35,10 +35,10 @@ def ograph(names, counts, mark="○", cell=0.62, maxn=6, col=BLUE):
     g_ = VGroup()
     cols = VGroup()
     for k, (nm, c) in enumerate(zip(names, counts)):
-        x = k * cell * 1.6
+        x = k * max(cell * 2.0, 1.25)
         cells = VGroup(*[Square(cell, stroke_color=INK, stroke_width=2).move_to([x, (j + 0.5) * cell, 0]) for j in range(maxn)])
         ms = VGroup(*[T(mark, int(cell * 60), col).move_to([x, (j + 0.5) * cell, 0]) for j in range(c)])
-        lab = T(nm, 30, INK).move_to([x, -0.35, 0])
+        lab = T(nm, 28, INK).move_to([x, -0.35, 0])
         cols.add(VGroup(cells, ms, lab))
     ylab = VGroup(*[T(str(j + 1), 26, SOFT).move_to([-cell * 1.1, (j + 0.5) * cell, 0]) for j in range(maxn)])
     g_.add(cols, ylab)
@@ -69,7 +69,7 @@ class G2Ep53(LowScene):
     def compare(self):
         self.section("표와 그래프 견주기")
         tb = table(["놀이", "피구", "술래", "줄넘기", "합계"], ["학생 수", "6", "4", "3", "13"], 1.15, 1.8, 30).move_to([-3.4, 1.0, 0])
-        gr = ograph(["피구", "술래", "줄넘기"], [6, 4, 3], maxn=6, cell=0.42).move_to([3.2, 0.7, 0])
+        gr = ograph(["피구", "술래", "줄넘기"], [6, 4, 3], maxn=6, cell=0.42).move_to([3.4, 0.8, 0])
         self.say("같은 자료", "우리 반이 하고 싶은 놀이를 조사해 표와 그래프로 나타냈어요. 같은 자료예요.")
         self.play(FadeIn(tb), FadeIn(gr), run_time=0.8)
         l1 = M(f"{b('표')}: 수와 합계를 바로", 44).next_to(tb, DOWN, buff=0.4)
@@ -82,8 +82,8 @@ class G2Ep53(LowScene):
 
     def read(self):
         self.section("그래프를 보고 말해요")
-        gr = ograph(["피구", "술래", "줄넘기"], [6, 4, 3], maxn=6, cell=0.45).move_to([-3.6, 0.6, 0])
-        rows = VGroup(M(f"피구를 하고 싶은 학생이 {b('가장 많아요')}", 44), M(f"줄넘기가 {o('가장 적어요')}", 44), M(f"피구는 술래잡기보다 {g('2명')} 더 많아요", 44)).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to([2.6, 0.6, 0])
+        gr = ograph(["피구", "술래", "줄넘기"], [6, 4, 3], maxn=6, cell=0.45).move_to([-4.6, 0.6, 0])
+        rows = VGroup(M(f"피구를 하고 싶은 학생이 {b('가장 많아요')}", 44), M(f"줄넘기가 {o('가장 적어요')}", 44), M(f"피구는 술래잡기보다 {g('2명')} 더 많아요", 44)).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to([1.2, 0.6, 0])
         self.say("알 수 있는 것", "그래프를 보고 알 수 있는 것을 말해 볼까요? 피구가 가장 많고, 줄넘기가 가장 적어요. 피구는 술래잡기보다 2명 더 많아요.")
         self.play(FadeIn(gr), run_time=0.5)
         for r in rows:

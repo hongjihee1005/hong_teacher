@@ -35,10 +35,10 @@ def ograph(names, counts, mark="○", cell=0.62, maxn=6, col=BLUE):
     g_ = VGroup()
     cols = VGroup()
     for k, (nm, c) in enumerate(zip(names, counts)):
-        x = k * cell * 1.6
+        x = k * max(cell * 2.0, 1.25)
         cells = VGroup(*[Square(cell, stroke_color=INK, stroke_width=2).move_to([x, (j + 0.5) * cell, 0]) for j in range(maxn)])
         ms = VGroup(*[T(mark, int(cell * 60), col).move_to([x, (j + 0.5) * cell, 0]) for j in range(c)])
-        lab = T(nm, 30, INK).move_to([x, -0.35, 0])
+        lab = T(nm, 28, INK).move_to([x, -0.35, 0])
         cols.add(VGroup(cells, ms, lab))
     ylab = VGroup(*[T(str(j + 1), 26, SOFT).move_to([-cell * 1.1, (j + 0.5) * cell, 0]) for j in range(maxn)])
     g_.add(cols, ylab)
