@@ -44,7 +44,7 @@ function wall(o) {
 }
 /* 바닥: 하고 싶은 말 줄 */
 function floor(y0, n, from) {
-  var s = C.T(20, y0, '하고 싶은 말', 4, null, 700, 'k-soft');
+  var s = '';
   for (var i = 0; i < n; i++) s += C.wline(20, y0 + 10 + i * 10, 170);
   if (from !== false) s += C.wline(140, y0 + 12 + n * 10, 36) + C.T(178, y0 + 12 + n * 10, '가', 4.2, null, 700);
   return s;
