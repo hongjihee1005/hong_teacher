@@ -33,7 +33,7 @@ import firstkit as F
 from kit_w3u2 import WordScene, text_card
 
 P = {
-    "mush": (900, 420), "log": (900, 760),
+    "mush": (780, 300), "log": (300, 560),
     "mold": (900, 450), "dish": (300, 300),
     "alga": (960, 540),
     "kimchi": (450, 600), "cheese": (1300, 600),

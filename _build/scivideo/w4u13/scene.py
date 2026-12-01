@@ -38,10 +38,10 @@ from kit_w3u2 import WordScene, text_card
 
 P = {
     "up_rock": (350, 300), "up_narrow": (1000, 500),
-    "down_sand": (500, 800), "down_wide": (1100, 550),
-    "crater": (960, 330), "ash": (960, 130), "lava": (1250, 700),
-    "granite": (560, 540), "basalt": (1360, 540),
-    "crack": (960, 650),
+    "down_sand": (300, 780), "down_wide": (1100, 550),
+    "crater": (900, 330), "ash": (860, 200), "lava": (1180, 560),
+    "granite": (500, 280), "basalt": (1400, 280),
+    "crack": (1150, 690),
 }
 
 
@@ -209,13 +209,13 @@ class W4U13(WordScene):
         self.play(FadeIn(p1), FadeIn(c1), run_time=0.6)
         self.say(f"{o('강 상류')}: 강폭이 좁고 경사가 급해요",
                  "강 상류는 강폭이 좁고 강의 경사가 급해요. 물이 빠르게 흐르고, 커다란 바위와 모난 돌이 많아요.")
-        a1, t1 = F.callout(p1, P["up_rock"], "커다란 바위", to=(1.7, 0.2), size=30)
+        a1, t1 = F.callout(p1, P["up_rock"], "커다란 바위", to=(1.5, -1.0), size=30)
         self.play(GrowArrow(a1), FadeIn(t1), run_time=0.5)
         self.settle()
         self.play(FadeIn(p2), FadeIn(c2), run_time=0.6)
         self.say(f"{b_('강 하류')}: 강폭이 넓고 경사가 완만해요",
                  "강 하류는 강폭이 넓고 강의 경사가 완만해요. 물이 느리게 흐르고, 고운 모래와 흙이 넓게 쌓여 있어요.")
-        a2, t2 = F.callout(p2, P["down_sand"], "넓게 쌓인 모래", to=(1.0, 1.0), size=30, color=BLUE)
+        a2, t2 = F.callout(p2, P["down_sand"], "넓게 쌓인 모래", to=(1.4, 1.2), size=30, color=BLUE)
         self.play(GrowArrow(a2), FadeIn(t2), run_time=0.5)
         self.settle()
         self.say(f"상류는 {o('침식')}, 하류는 {b_('퇴적')} 작용이 활발해요",
@@ -259,19 +259,20 @@ class W4U13(WordScene):
         ph = F.photo("w4u13/volcano", height=4.5).move_to([0, 0.05, 0])
         self.say("화산 활동으로 여러 가지 물질이 나와요", "화산 활동으로 여러 가지 물질이 나와요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a1, t1 = F.callout(ph, P["ash"], "화산 가스 · 화산재", to=(-3.0, -0.2), size=32, color=SOFT)
-        a2, t2 = F.callout(ph, P["lava"], "용암", to=(1.8, -0.9), size=34, color=RED)
+        a1, t1 = F.callout(ph, P["ash"], "화산 가스 · 화산재", to=(-2.9, -0.3), size=32, color=SOFT)
+        a2, t2 = F.callout(ph, P["lava"], "용암", to=(2.0, -0.9), size=34, color=RED)
         self.play(GrowArrow(a1), FadeIn(t1), GrowArrow(a2), FadeIn(t2), run_time=0.7)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        cards = VGroup(*[text_card([o(a), b], size=34, w=4.1) for a, b in
-                         [("기체", "화산 가스"), ("액체", "용암"), ("고체", "화산재 · 화산 암석 조각")]])
-        cards.arrange(RIGHT, buff=0.35).move_to([0, 0.7, 0])
+        cards = VGroup(*[text_card([o(a)] + b, size=34, w=4.1) for a, b in
+                         [("기체", ["화산 가스"]), ("액체", ["용암"]), ("고체", ["화산재", "화산 암석 조각"])]])
+        cards.arrange(RIGHT, buff=0.35, aligned_edge=UP)
+        cards.move_to([0, 0.55, 0])
         self.say(f"{o('기체 · 액체 · 고체')}로 나누어 봐요",
                  "화산 분출물에는 기체인 화산 가스, 액체인 용암, 고체인 화산재와 화산 암석 조각 등이 있어요.")
         self.play(FadeIn(cards, lag_ratio=0.2), run_time=0.9)
         self.settle()
-        nt = text_card(["화산재는 피해를 주지만,", f"오랜 시간이 지나면 {g('땅을 기름지게')} 해요"], size=32).move_to([0, -1.4, 0])
+        nt = text_card(["화산재는 피해를 주지만,", f"오랜 시간이 지나면 {g('땅을 기름지게')} 해요"], size=32).move_to([0, -1.6, 0])
         self.say(f"피해를 주지만 {g('이로운 점')}도 있어요",
                  "화산재는 마을을 뒤덮거나 비행기 운항을 어렵게 하지만, 오랜 시간이 지나면 땅을 기름지게 해요. 땅속의 열로 온천과 지열 발전도 해요.")
         self.play(FadeIn(nt, shift=UP * 0.2), run_time=0.6)
@@ -286,8 +287,8 @@ class W4U13(WordScene):
         ph = F.photo("w4u13/rocks", height=4.5).move_to([0, 0.05, 0])
         self.say(f"대표적인 화성암: {o('화강암')}과 {b_('현무암')}", "왼쪽은 화강암, 오른쪽은 현무암이에요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a1, t1 = F.callout(ph, P["granite"], "화강암", to=(-0.4, 1.55), size=36)
-        a2, t2 = F.callout(ph, P["basalt"], "현무암", to=(0.4, 1.55), size=36, color=BLUE)
+        a1, t1 = F.callout(ph, P["granite"], "화강암", to=(-1.9, 0.5), size=36)
+        a2, t2 = F.callout(ph, P["basalt"], "현무암", to=(1.9, 0.5), size=36, color=BLUE)
         self.play(GrowArrow(a1), FadeIn(t1), GrowArrow(a2), FadeIn(t2), run_time=0.7)
         self.settle()
         clear_stage(self, keep=(self.head,))
@@ -322,7 +323,7 @@ class W4U13(WordScene):
         self.say(f"큰 규모의 지진은 {r_('큰 피해')}를 줘요",
                  "큰 규모의 지진이 일어나면 땅이 갈라지고 건물이 무너지기도 해요. 2023년 튀르키예와 시리아에서 일어난 규모 7.8의 지진으로 도로가 갈라지고 끊어졌어요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a, t = F.callout(ph, P["crack"], "갈라진 도로", to=(2.6, 1.2), size=34, color=RED)
+        a, t = F.callout(ph, P["crack"], "갈라진 도로", to=(1.5, -1.0), size=34, color=RED)
         self.play(GrowArrow(a), FadeIn(t), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
