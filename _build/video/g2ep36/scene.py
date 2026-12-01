@@ -35,7 +35,7 @@ class G2Ep36(LowScene):
         self.opening()
         self.model()
         self.section("9단 만들기")
-        rows = table_rows(9, 9, 42, BLUE).move_to([-3.0, 0.4, 0])
+        rows = table_rows(9, 9, 36, BLUE).move_to([-3.0, 0.15, 0])
         self.say("9씩 커져요", "9단은 9, 18, 27, 36, 45, 54, 63, 72, 81. 9씩 커져요.")
         self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.18), run_time=2.2)
         t = M(f"십의 자리 {b('1씩 커지고')}\n일의 자리 {o('1씩 작아져요')}", 50).move_to([3.4, 0.4, 0])

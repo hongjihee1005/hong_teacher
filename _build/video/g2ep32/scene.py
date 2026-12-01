@@ -32,7 +32,7 @@ class G2Ep32(LowScene):
     OUT_DIR = HERE
 
     def build_5(self, x=-3.0):
-        rows = table_rows(5, 9, 44, GREEN).move_to([x, 0.4, 0])
+        rows = table_rows(5, 9, 36, GREEN).move_to([x, 0.15, 0])
         self.say("5단 만들기", "손이 하나씩 늘 때마다 손가락이 5개씩 늘어요. 5 곱하기 1은 5, 5 곱하기 2는 10, 5 곱하기 3은 15 … 5 곱하기 9는 45.")
         self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.18), run_time=2.2)
         return rows

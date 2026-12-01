@@ -35,7 +35,7 @@ class G2Ep35(LowScene):
         self.opening()
         self.week()
         self.section("7단 만들기")
-        rows = table_rows(7, 9, 42, PURPLE).move_to([-3.0, 0.4, 0])
+        rows = table_rows(7, 9, 36, PURPLE).move_to([-3.0, 0.15, 0])
         self.say("7씩 커져요", "7단은 7, 14, 21, 28, 35, 42, 49, 56, 63. 7씩 커져요.")
         self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.18), run_time=2.2)
         t = M(f"7씩 뛰어 세면\n7단의 곱이 차례로", 52).move_to([3.4, 0.4, 0])

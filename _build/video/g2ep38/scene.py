@@ -47,7 +47,7 @@ class G2Ep38(LowScene):
                      next_preview="2학년 39화 · 1 m는 몇 cm?")
         self.wait(0.5)
 
-    def grid(self, cell=0.5):
+    def grid(self, cell=0.44):
         g_ = VGroup()
         for r in range(10):
             for c in range(10):
@@ -65,7 +65,7 @@ class G2Ep38(LowScene):
 
     def make_table(self):
         self.section("곱셈표 만들기")
-        gd = self.grid().move_to([-2.0, 0.2, 0])
+        gd = self.grid().move_to([-2.0, 0.0, 0])
         head_ = VGroup(*[gd[k] for k in range(10)], *[gd[10 * r] for r in range(1, 10)])
         body = VGroup(*[gd[10 * r + c] for r in range(1, 10) for c in range(1, 10)])
         self.say("곱셈표", "세로줄의 수와 가로줄의 수가 만나는 칸에 두 수의 곱을 쓰면 곱셈표가 돼요.")
@@ -97,7 +97,7 @@ class G2Ep38(LowScene):
 
     def fold(self):
         self.section("곱셈표를 접어 보면")
-        gd = self.grid(0.46).move_to([-2.2, 0.2, 0])
+        gd = self.grid(0.44).move_to([-2.2, 0.0, 0])
         self.add(gd)
         diag = Line(gd[11][0].get_corner(UP + LEFT), gd[99][0].get_corner(DOWN + RIGHT), color=RED, stroke_width=5)
         self.say("대각선", "곱셈표에 1 곱하기 1부터 9 곱하기 9까지 비스듬히 선을 그어요.")
@@ -113,7 +113,7 @@ class G2Ep38(LowScene):
 
     def find12(self):
         self.section("곱셈표에서 12 찾기")
-        gd = self.grid(0.46).move_to([-2.2, 0.2, 0])
+        gd = self.grid(0.44).move_to([-2.2, 0.0, 0])
         self.add(gd)
         cells = [gd[10 * r + c] for r in range(1, 10) for c in range(1, 10) if r * c == 12]
         self.say("12는 어디에?", "곱셈표에서 12를 모두 찾아볼까요?")

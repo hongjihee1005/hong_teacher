@@ -61,7 +61,7 @@ class G2Ep31(LowScene):
 
     def build(self):
         self.section("2단 만들기")
-        rows = table_rows(2, 9, 46, GREEN).move_to([-3.0, 0.4, 0])
+        rows = table_rows(2, 9, 36, GREEN).move_to([-3.0, 0.15, 0])
         self.say("2 × 1부터", "봉지를 하나씩 늘려 볼까요? 2 곱하기 1은 2, 2 곱하기 2는 4, 2 곱하기 3은 6 … 2 곱하기 9는 18.")
         self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.2), run_time=2.2)
         plus = VGroup(*[T("+2", 30, ORANGE).move_to([rows[k].get_right()[0] + 0.6, (rows[k].get_y() + rows[k + 1].get_y()) / 2, 0]) for k in range(8)])
