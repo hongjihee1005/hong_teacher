@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:860px){.cr-view{grid-template-columns:1fr}}
 /* 도안 선 */
 .k-cut{fill:none;stroke:#111;stroke-width:.75;stroke-linejoin:round;stroke-linecap:round}
-.k-art{stroke:#333;stroke-width:.35;stroke-linejoin:round}
+.k-art{stroke:#2C333D;stroke-width:.4;stroke-linejoin:round;stroke-linecap:round}
 .k-round{stroke-linejoin:round}
 .k-thin{fill:none;stroke:#555;stroke-width:.3}
 .k-vf{fill:none;stroke:#2F6FD6;stroke-width:.5;stroke-dasharray:3 2}
@@ -63,6 +63,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .k-num circle{fill:#fff;stroke:#111;stroke-width:.4}
 .k-t{fill:#222}.k-soft,.k-hd,.k-lt{fill:#555}.k-gl{fill:#6B7480}
 .k-ot{font-weight:900;stroke:#222;stroke-width:.45;paint-order:stroke;letter-spacing:.5px}
+.k-stitch{fill:none;stroke:#8E98A4;stroke-width:.35;stroke-dasharray:1.6 1.1;stroke-linecap:round}
+.k-bt{font-weight:900;stroke:#222;stroke-width:.5;paint-order:stroke;letter-spacing:.6px}
+.k-hl{stroke:#6F7A86}
 .k-wl{stroke:#888;stroke-width:.35}
 /* 인쇄 */
 #crPrint{display:none}
@@ -2114,9 +2117,9 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 var CR = window.CR = window.CR || { designs: [], mode: 'bw' };
 CR.add = function (d) { CR.designs.push(d); };
 
-var PAL = { tree: '#3E9A58', tree2: '#2D7A45', tree3: '#5DB574', trunk: '#8A5A2E', star: '#F2C230', red: '#E0533D', blue: '#4C8FD6',
-  gold: '#E8B33A', snow: '#FFFFFF', sky: '#DDEBFA', pink: '#F29BB2', purple: '#9A6CD0', orange: '#F2994A', skin: '#F6D7B8',
-  gray: '#C9CFD6', brown: '#A0703F', mint: '#9ED8C0', cream: '#FFF3D6', navy: '#2E4A7D', ice: '#BFE0F7', wall: '#FFF7EE', floor: '#F3E4CF' };
+var PAL = { tree: '#3C8D5F', tree2: '#2E744F', tree3: '#5AAE79', trunk: '#8B5E3C', star: '#F4BF4A', red: '#D94A3F', red2: '#A9342D', blue: '#4A86C8',
+  gold: '#F3BE4B', snow: '#FFFFFF', sky: '#DCEBF8', pink: '#EE95AE', purple: '#8E6CC4', orange: '#F29A4A', skin: '#F6D7B8',
+  gray: '#C9CFD6', brown: '#A0703F', mint: '#9ED8C0', cream: '#FFF3D6', navy: '#2B4774', ice: '#C7E3F7', wall: '#FFF8EF', floor: '#F1E2CC' };
 CR.PAL = PAL;
 var f1 = function (n) { return Math.round(n * 100) / 100; };
 CR.r = f1;
@@ -2206,21 +2209,58 @@ var cols6 = ['red', 'gold', 'blue', 'pink', 'purple', 'orange'];
 CR.treeDims = function (cx, by, w, h, n, th) {
   n = n || 3; th = th == null ? h * 0.14 : th; w = Math.min(w, h * 1.08);
   var top = by - h, body = h - th, T = [];
-  for (var i = 0; i < n; i++) T.push({ hw: w / 2 * (0.42 + 0.58 * (i + 1) / n), yb: top + body * (i + 1) / n });
+  for (var i = 0; i < n; i++) {
+    var yb = top + body * (i + 1) / n;
+    T.push({ hw: w / 2 * (0.42 + 0.58 * (i + 1) / n), yb: yb, ya: i === 0 ? top : top + body * i / n - body / n * 0.55 });
+  }
   var tw = th ? Math.max(4, w * 0.1) : 0;
   return { top: top, body: body, th: th, tw: tw, pw: Math.min(w * .42, tw * 2.6), T: T, n: n };
 };
-/* 줄기 + 화분 오른쪽 윤곽(위→아래) */
-function potR(cx, by, D) {
+/* 층 하나: 바깥으로 살짝 볼록한 옆선 + 아래 물결(구름 모양) */
+CR.tierPts = function (cx, t) {
+  var h = t.yb - t.ya, hw = t.hw, R = [], k, u;
+  for (k = 1; k <= 14; k++) { u = k / 14; R.push([cx + 2 * (1 - u) * u * hw * .6 + u * u * hw, t.ya + 2 * (1 - u) * u * h * .52 + u * u * h]); }
+  var nb = Math.max(3, Math.round(hw / 5)), d = Math.min(3.2, h * .14), B = [];
+  for (var i = 0; i < nb; i++) {
+    var x1 = cx + hw - 2 * hw * i / nb, x2 = cx + hw - 2 * hw * (i + 1) / nb;
+    for (k = 1; k <= 6; k++) { u = k / 6; B.push([x1 + (x2 - x1) * u, t.yb + 4 * d * u * (1 - u) * .5 * 2]); }
+  }
+  var L = R.slice(0, -1).map(function (p) { return [2 * cx - p[0], p[1]]; }).reverse();
+  return [[cx, t.ya]].concat(R, B, L);
+};
+function potPts(cx, by, D) {
   var yb = D.T[D.n - 1].yb, y1 = yb + D.th * .3, y2 = yb + D.th * .5;
-  return [[cx + D.tw / 2, yb], [cx + D.tw / 2, y1], [cx + D.pw / 2, y1], [cx + D.pw / 2, y2], [cx + D.pw * .4, by]];
+  var R = [[cx + D.tw / 2, yb - 1], [cx + D.tw / 2, y1], [cx + D.pw / 2, y1], [cx + D.pw / 2, y2], [cx + D.pw * .4, by]];
+  return R.concat(R.map(function (p) { return [2 * cx - p[0], p[1]]; }).reverse());
 }
+/* 스티커처럼 여유를 두고 오리는 선: 좌우 대칭인 점 무리들의 윤곽을 m만큼 둥글게 넓힘 */
+CR.sticker = function (cx, polys, m) {
+  m = m || 2.2;
+  var st = .4, Y = {}, y0 = 1e9, y1 = -1e9;
+  polys.forEach(function (pp) {
+    for (var i = 0; i < pp.length; i++) {
+      var a = pp[i], b = pp[(i + 1) % pp.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .25));
+      for (var k = 0; k <= n; k++) {
+        var x = a[0] + (b[0] - a[0]) * k / n, y = a[1] + (b[1] - a[1]) * k / n, key = Math.round(y / st), r = Math.abs(x - cx);
+        if (!(key in Y) || Y[key] < r) Y[key] = r; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+  });
+  var keys = Object.keys(Y).map(Number), R = [], lo = Math.round((y0 - m) / st), hi = Math.round((y1 + m) / st), mk = Math.ceil(m / st);
+  for (var q = lo; q <= hi; q++) {
+    var best = -1;
+    for (var j = q - mk; j <= q + mk; j++) if (j in Y) { var dy = (q - j) * st; if (Math.abs(dy) <= m) best = Math.max(best, Y[j] + Math.sqrt(m * m - dy * dy)); }
+    if (best >= 0) R.push([cx + best, q * st]);
+  }
+  /* 너무 촘촘한 점 줄이기 */
+  var S = R.filter(function (p, i) { return i % 2 === 0 || i === R.length - 1; });
+  var Lf = S.map(function (p) { return [2 * cx - p[0], p[1]]; }).reverse();
+  return S.concat(Lf);
+};
 CR.treePts = function (cx, by, w, h, n, th, noTrunk) {
-  var D = CR.treeDims(cx, by, w, h, n, th), R = [];
-  D.T.forEach(function (t, i) { R.push([cx + t.hw, t.yb]); if (i < D.n - 1) R.push([cx + D.T[i + 1].hw * 0.55 / 1.55, t.yb]); });
-  if (D.th && !noTrunk) R = R.concat(potR(cx, by, D));
-  var L = R.map(function (p) { return [2 * cx - p[0], p[1]]; }).reverse();
-  return [[cx, D.top]].concat(R, L);
+  var D = CR.treeDims(cx, by, w, h, n, th), polys = D.T.map(function (t) { return CR.tierPts(cx, t); });
+  if (D.th && !noTrunk) polys.push(potPts(cx, by, D));
+  return CR.sticker(cx, polys);
 };
 /* 물결(아래로 볼록) 선: x1→x2, y, 혹 수 n, 깊이 d */
 var scallop = CR.scallop = function (x1, x2, y, n, d) {
@@ -2228,44 +2268,46 @@ var scallop = CR.scallop = function (x1, x2, y, n, d) {
   for (var i = 0; i < n; i++) o += 'Q' + f1(x1 + w * (i + .5)) + ' ' + f1(y + d) + ' ' + f1(x1 + w * (i + 1)) + ' ' + f1(y);
   return o;
 };
-/* 둥근 장식 구슬: 고리 + 뚜껑 + 반짝 */
+/* 둥근 장식 구슬: 고리 + 뚜껑 + 가운데 지그재그 띠 + 반짝 */
 CR.ball = function (x, y, r, c) {
   var s = CR.art(CR.circ(x, y, r), F(c));
+  if (r >= 2.4) { var z = 'M' + f1(x - r * .96) + ' ' + f1(y); for (var i = 1; i <= 6; i++) z += 'L' + f1(x - r * .96 + r * 1.92 * i / 6) + ' ' + f1(y + (i % 2 ? -r * .22 : 0)); s += '<path class="k-thin" d="' + z + '"/>'; }
   s += CR.art(P([[x - r * .32, y - r - r * .32], [x + r * .32, y - r - r * .32], [x + r * .32, y - r * .9], [x - r * .32, y - r * .9]]), F('gold'));
-  s += '<path class="k-thin" d="M' + f1(x - r * .55) + ' ' + f1(y - r * .1) + 'A' + f1(r * .6) + ' ' + f1(r * .6) + ' 0 0 1 ' + f1(x - r * .05) + ' ' + f1(y - r * .62) + '"/>';
+  s += '<path class="k-thin" d="M' + f1(x - r * .58) + ' ' + f1(y - r * .2) + 'A' + f1(r * .6) + ' ' + f1(r * .6) + ' 0 0 1 ' + f1(x - r * .12) + ' ' + f1(y - r * .64) + '"/>';
   return s;
 };
-/* 트리 그림(색칠 선 포함). opt: {n, trunkH, deco:장식 수, garland, cut:바깥선을 자르는 선으로} */
+/* 트리 그림(색칠 선 포함). opt: {n, trunkH, deco:장식 수, garland, cut:여유 있게 오리는 선} */
 CR.tree = function (cx, by, w, h, opt) {
   opt = opt || {};
   var D = CR.treeDims(cx, by, w, h, opt.n, opt.trunkH), s = '';
   if (D.th) {
-    var R = potR(cx, by, D), yb = D.T[D.n - 1].yb;
-    s += CR.art(P([[cx - D.tw / 2, yb - 1], [cx + D.tw / 2, yb - 1], R[1], [cx - D.tw / 2, R[1][1]]]), F('trunk'));
-    s += CR.art(P([[cx - D.pw * .46, R[3][1]], [cx + D.pw * .46, R[3][1]], R[4], [cx - D.pw * .4, by]]), F('red'));
-    s += CR.art(P([R[2], R[3], [cx - D.pw / 2, R[3][1]], [cx - D.pw / 2, R[2][1]]]), F('red'));
-    if (D.pw > 9) s += '<path class="k-thin" d="' + scallop(cx - D.pw * .4, cx + D.pw * .4, (R[3][1] + by) / 2 - 1, 3, 2) + '"/>';
+    var yb = D.T[D.n - 1].yb, y1 = yb + D.th * .3, y2 = yb + D.th * .5;
+    s += CR.art(P([[cx - D.tw / 2, yb - 1], [cx + D.tw / 2, yb - 1], [cx + D.tw / 2, y1], [cx - D.tw / 2, y1]]), F('trunk'));
+    s += '<path class="k-art" fill="' + F('red') + '" d="M' + f1(cx - D.pw * .46) + ' ' + f1(y2) + 'H' + f1(cx + D.pw * .46) + 'L' + f1(cx + D.pw * .4) + ' ' + f1(by - .8) + 'Q' + f1(cx + D.pw * .39) + ' ' + f1(by) + ' ' + f1(cx + D.pw * .32) + ' ' + f1(by) + 'H' + f1(cx - D.pw * .32) + 'Q' + f1(cx - D.pw * .39) + ' ' + f1(by) + ' ' + f1(cx - D.pw * .4) + ' ' + f1(by - .8) + 'Z"/>';
+    s += '<rect class="k-art" x="' + f1(cx - D.pw / 2) + '" y="' + f1(y1) + '" width="' + f1(D.pw) + '" height="' + f1(y2 - y1) + '" rx="' + f1((y2 - y1) * .4) + '" fill="' + F('red') + '"/>';
+    if (D.pw > 9) s += '<path class="k-thin" d="' + scallop(cx - D.pw * .36, cx + D.pw * .36, (y2 + by) / 2 - 1, 3, 1.6) + '"/>';
   }
-  /* 층(아래층부터): 아래쪽 물결 잎 무늬 */
+  /* 층(아래층부터): 둥근 겹 + 안쪽 잎결 */
   for (var i = D.n - 1; i >= 0; i--) {
-    var t = D.T[i], apex = i === 0 ? D.top : D.T[i - 1].yb - D.body / D.n * 0.55, hh = t.yb - apex;
-    s += CR.art(P([[cx, apex], [cx + t.hw, t.yb], [cx - t.hw, t.yb]]), F(i % 2 ? 'tree2' : 'tree'));
-    var yy = t.yb - Math.min(hh * .28, 6), ww = t.hw * (t.yb - yy > 0 ? (yy - apex) / hh : 1);
-    s += '<path class="k-thin" d="' + scallop(cx - ww + .4, cx + ww - .4, yy, Math.max(3, Math.round(ww / 4)), Math.min(2.6, hh * .1)) + '"/>';
+    var t = D.T[i], hh = t.yb - t.ya;
+    s += '<path class="k-art k-round" d="' + P(CR.tierPts(cx, t)) + '" fill="' + F(i % 2 ? 'tree2' : 'tree') + '"/>';
+    /* 왼쪽 잎결(빛 받는 쪽) + 오른쪽 짧은 잎결 */
+    var a = [cx - t.hw * .12, t.ya + hh * .3], b = [cx - t.hw * .6, t.yb - hh * .12];
+    s += '<path class="k-thin k-hl" d="M' + f1(a[0]) + ' ' + f1(a[1]) + 'Q' + f1(cx - t.hw * .44) + ' ' + f1(t.ya + hh * .55) + ' ' + f1(b[0]) + ' ' + f1(b[1]) + '"/>';
+    s += '<path class="k-thin" d="M' + f1(cx + t.hw * .3) + ' ' + f1(t.ya + hh * .58) + 'q' + f1(t.hw * .12) + ' ' + f1(hh * .12) + ' ' + f1(t.hw * .3) + ' ' + f1(hh * .24) + '"/>';
   }
   var k = 0;
-  /* 구슬 줄 */
   if (opt.garland) D.T.forEach(function (t, i) {
-    var y0 = t.yb - D.body / D.n * 0.5, w1 = t.hw * 0.55, sag = D.body / D.n * .28, m = Math.max(5, Math.round(w1 / 2.2));
-    for (var j = 0; j <= m; j++) { var u = j / m, x = cx - w1 + 2 * w1 * u, y = y0 + 4 * sag * u * (1 - u) - (u - .5) * 2 * (i % 2 ? 1.2 : -1.2);
+    var y0 = t.yb - (t.yb - t.ya) * 0.5, w1 = t.hw * 0.58, sag = (t.yb - t.ya) * .2, m = Math.max(5, Math.round(w1 / 2.2));
+    for (var j = 0; j <= m; j++) { var u = j / m, x = cx - w1 + 2 * w1 * u, y = y0 + 4 * sag * u * (1 - u) - (u - .5) * (i % 2 ? 2.4 : -2.4);
       s += CR.art(CR.circ(x, y, Math.max(.7, w * .009)), F(j % 2 ? 'gold' : 'snow')); }
   });
   if (opt.deco) {
     var per = Math.max(1, Math.round(opt.deco / D.n)), rr = Math.max(1.8, w * .042);
     D.T.forEach(function (t, i) {
-      var m = Math.max(1, Math.min(per + i - 1, Math.floor(t.hw * 1.4 / (rr * 3)))), y = t.yb - rr * 1.5;
+      var m = Math.max(1, Math.min(per + i - 1, Math.floor(t.hw * 1.4 / (rr * 3)))), y = t.yb - rr * 1.3;
       for (var j = 0; j < m; j++) {
-        var x = m === 1 ? cx : cx - t.hw * .6 + t.hw * 1.2 * j / (m - 1);
+        var x = m === 1 ? cx : cx - t.hw * .58 + t.hw * 1.16 * j / (m - 1);
         s += CR.ball(x, y - (j % 2) * rr * .9, rr, cols6[k++ % 6]);
       }
     });
@@ -2273,15 +2315,44 @@ CR.tree = function (cx, by, w, h, opt) {
   if (opt.cut) s += CR.cut(P(CR.treePts(cx, by, w, h, opt.n, opt.trunkH)));
   return s;
 };
-/* 별: 안쪽 별 무늬 + (sparkle) 반짝 선 */
+/* 끝이 둥근 별 경로 */
+CR.softStar = function (pts, k) {
+  k = k || .2; var n = pts.length, o = '';
+  var lerp = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+  for (var i = 0; i < n; i++) {
+    var p = pts[i], a = lerp(p, pts[(i - 1 + n) % n], i % 2 ? k * .6 : k), b = lerp(p, pts[(i + 1) % n], i % 2 ? k * .6 : k);
+    o += (i ? 'L' : 'M') + f1(a[0]) + ' ' + f1(a[1]) + 'Q' + f1(p[0]) + ' ' + f1(p[1]) + ' ' + f1(b[0]) + ' ' + f1(b[1]);
+  }
+  return o + 'Z';
+};
+/* 별: 둥근 끝 + 안쪽 별 무늬 + (sparkle) 반짝 */
 CR.star = function (cx, cy, R, opt) {
-  opt = opt || {};
-  var pts = CR.starPts(cx, cy, R, R * (opt.ri || 0.48), opt.n || 5), s = '<path class="k-art k-round" d="' + P(pts) + '" fill="' + F(opt.fill || 'star') + '"/>';
-  if (R >= 4) s += '<path class="k-thin" d="' + P(CR.starPts(cx, cy + R * .04, R * .5, R * .24, opt.n || 5)) + '"/>';
-  if (opt.sparkle) [[-1.35, -.6], [1.35, -.6], [-1.1, .95], [1.1, .95]].forEach(function (q) {
-    var x = cx + q[0] * R, y = cy + q[1] * R, l = R * .18; s += '<path class="k-thin" d="M' + f1(x - l) + ' ' + f1(y) + 'H' + f1(x + l) + 'M' + f1(x) + ' ' + f1(y - l) + 'V' + f1(y + l) + '"/>';
+  opt = opt || {}; var ri = opt.ri || 0.5, n = opt.n || 5;
+  var s = '<path class="k-art k-round" d="' + CR.softStar(CR.starPts(cx, cy, R, R * ri, n)) + '" fill="' + F(opt.fill || 'star') + '"/>';
+  if (R >= 4) s += '<path class="k-thin" d="' + CR.softStar(CR.starPts(cx, cy + R * .04, R * .48, R * .24, n), .25) + '"/>';
+  if (opt.sparkle) [[-1.35, -.6], [1.35, -.6], [-1.1, .95], [1.1, .95]].forEach(function (q, j) {
+    var x = cx + q[0] * R, y = cy + q[1] * R, l = R * (j < 2 ? .22 : .15);
+    s += '<path class="k-art" fill="' + F('gold') + '" d="M' + f1(x) + ' ' + f1(y - l) + 'Q' + f1(x) + ' ' + f1(y) + ' ' + f1(x + l) + ' ' + f1(y) + 'Q' + f1(x) + ' ' + f1(y) + ' ' + f1(x) + ' ' + f1(y + l) + 'Q' + f1(x) + ' ' + f1(y) + ' ' + f1(x - l) + ' ' + f1(y) + 'Q' + f1(x) + ' ' + f1(y) + ' ' + f1(x) + ' ' + f1(y - l) + 'Z"/>';
   });
-  return s + (opt.cut ? CR.cut(P(pts)) : '');
+  return s + (opt.cut ? CR.cut(CR.softStar(CR.starPts(cx, cy, R + 2.6, R * ri + 1.6, n), .3)) : '');
+};
+/* 리본 띠 제목: 가운데 띠 + 접힌 양 끝 꼬리 */
+CR.banner = function (cx, cy, w, h, text, size) {
+  var x1 = cx - w / 2, x2 = cx + w / 2, sag = h * .18, tl = h * .9, s = '';
+  [[-1, x1], [1, x2]].forEach(function (q) {
+    var sx = q[0], ex = q[1], ox = ex + sx * tl, y = cy + h * .32;
+    s += CR.art(P([[ex - sx * 2, y - h / 2], [ox, y - h / 2], [ox - sx * h * .32, y], [ox, y + h / 2], [ex - sx * 2, y + h / 2]]), F('red2'));
+    s += CR.art(P([[ex, cy + h / 2], [ex - sx * 2, y + h / 2], [ex - sx * 2, cy + h / 2 - .1]]), F('red2'));
+  });
+  s += '<path class="k-art k-round" fill="' + F('red') + '" d="M' + f1(x1) + ' ' + f1(cy - h / 2) + 'Q' + f1(cx) + ' ' + f1(cy - h / 2 + sag * 2) + ' ' + f1(x2) + ' ' + f1(cy - h / 2) + 'V' + f1(cy + h / 2) + 'Q' + f1(cx) + ' ' + f1(cy + h / 2 + sag * 2) + ' ' + f1(x1) + ' ' + f1(cy + h / 2) + 'Z"/>';
+  s += '<path class="k-stitch" d="M' + f1(x1 + 2) + ' ' + f1(cy - h / 2 + 1.6) + 'Q' + f1(cx) + ' ' + f1(cy - h / 2 + 1.6 + sag * 2) + ' ' + f1(x2 - 2) + ' ' + f1(cy - h / 2 + 1.6) +
+    'M' + f1(x1 + 2) + ' ' + f1(cy + h / 2 - 1.6) + 'Q' + f1(cx) + ' ' + f1(cy + h / 2 - 1.6 + sag * 2) + ' ' + f1(x2 - 2) + ' ' + f1(cy + h / 2 - 1.6) + '"/>';
+  s += '<text class="k-bt" x="' + f1(cx) + '" y="' + f1(cy + sag + size * .36) + '" font-size="' + size + '" text-anchor="middle" fill="' + (CR.mode === 'color' ? '#fff' : '#fff') + '">' + esc(text) + '</text>';
+  return s;
+};
+/* 바느질 테두리 */
+CR.frame = function (x1, y1, x2, y2, r) {
+  return '<rect class="k-stitch" x="' + f1(x1) + '" y="' + f1(y1) + '" width="' + f1(x2 - x1) + '" height="' + f1(y2 - y1) + '" rx="' + (r || 5) + '" fill="none"/>';
 };
 /* 선물 상자(앞에서 본 모습): 몸통·뚜껑·리본 십자·나비 매듭·물방울 무늬 */
 CR.gift = function (x, y, w, h, c1, c2, cut) {
@@ -2295,7 +2366,7 @@ CR.gift = function (x, y, w, h, c1, c2, cut) {
   s += '<path class="k-art" fill="' + F(c2) + '" d="M' + f1(bx) + ' ' + f1(by) + 'C' + f1(bx - L * .3) + ' ' + f1(by - H) + ' ' + f1(bx - L * 1.1) + ' ' + f1(by - H * .9) + ' ' + f1(bx - L * .9) + ' ' + f1(by - H * .2) + 'C' + f1(bx - L * .8) + ' ' + f1(by + H * .1) + ' ' + f1(bx - L * .3) + ' ' + f1(by) + ' ' + f1(bx) + ' ' + f1(by) + 'Z"/>';
   s += '<path class="k-art" fill="' + F(c2) + '" d="M' + f1(bx) + ' ' + f1(by) + 'C' + f1(bx + L * .3) + ' ' + f1(by - H) + ' ' + f1(bx + L * 1.1) + ' ' + f1(by - H * .9) + ' ' + f1(bx + L * .9) + ' ' + f1(by - H * .2) + 'C' + f1(bx + L * .8) + ' ' + f1(by + H * .1) + ' ' + f1(bx + L * .3) + ' ' + f1(by) + ' ' + f1(bx) + ' ' + f1(by) + 'Z"/>';
   s += CR.art(CR.circ(bx, by, Math.max(.9, w * .055)), F(c2));
-  if (cut) s += CR.cut(P([[x - w * .06, y - h * .26], [x + w * 1.06, y - h * .26], [x + w * 1.06, y + h], [x - w * .06, y + h]]));
+  if (cut) s += '<rect class="k-cut" x="' + f1(x - w * .06 - 2.2) + '" y="' + f1(y - h * .3 - 2.2) + '" width="' + f1(w * 1.12 + 4.4) + '" height="' + f1(h * 1.3 + 4.4) + '" rx="3"/>';
   return s;
 };
 /* 눈사람: 모자·목도리·나뭇가지 팔·볼·웃는 입 */
@@ -2407,8 +2478,8 @@ function card(o) {
 /* 뒷벽 꾸밈: 큰 글자 + 받는 사람 줄 + 눈 결정 */
 function wall(o) {
   o = o || {};
-  var s = C.OT(105, o.ty || 40, o.text || '메리 크리스마스', o.ts || 15, C.mode === 'color' ? '#E0533D' : '#fff');
-  if (o.to !== false) s += C.T(18, o.toY || 60, '', 4) + C.wline(18, o.toY || 60, 40) + C.T(60, o.toY || 60, '에게', 4.2, null, 700);
+  var ts = (o.ts || 15) * .82, txt = o.text || '메리 크리스마스', bw = txt.length * ts * .98 + 16;
+  var s = C.banner(105, (o.ty || 40) - ts * .35, bw, ts * 1.55, txt, ts);
   (o.flakes || [[22, 22, 6], [188, 24, 7], [30, 86, 5], [182, 80, 6]]).forEach(function (f) { s += C.flakeIcon(f[0], f[1], f[2]); });
   if (o.lights) {
     s += '<path class="k-art" fill="none" d="M6 24Q57 42 105 26T204 22"/>';
@@ -2425,7 +2496,7 @@ function wall(o) {
 function floor(y0, n, from) {
   var s = '';
   for (var i = 0; i < n; i++) s += C.wline(20, y0 + 10 + i * 10, 170);
-  if (from !== false) s += C.wline(140, y0 + 12 + n * 10, 36) + C.T(178, y0 + 12 + n * 10, '가', 4.2, null, 700);
+
   return s;
 }
 
@@ -2549,7 +2620,7 @@ L[1] = function () {
     time: '40분', does: ['색칠', '반 접기', '선 2개 자르기'],
     mats: ['색연필이나 사인펜', '가위'],
     steps: ['트리와 글자, 별에 색칠해요.', '가운데 파란 점선을 따라 그림이 안쪽으로 오게 반으로 접어요.', '접은 채로 굵은 선 2개를 접힌 쪽부터 선 끝까지 잘라요(선생님과 함께).',
-      '자른 두 선 사이를 반대쪽으로 접어 안으로 밀어 넣고 꾹 눌러요.', '카드를 펴면 트리가 튀어나와요! 받는 사람과 하고 싶은 말을 써요.'],
+      '자른 두 선 사이를 반대쪽으로 접어 안으로 밀어 넣고 꾹 눌러요.', '카드를 펴면 트리가 튀어나와요! 하고 싶은 말을 써요.'],
     tip: '자르는 선은 6cm 정도로 짧아요. 선 끝에서 멈춰요.',
     pages: [C.sheet({ title: NAME, grade: 1, legend: ['cut', 'vf', 'mf'], body: card({ boxes: boxes, wall: W, floor: floor(226, 4) }) })],
     done: prev({ boxes: boxes, wallArt: C.withColor(Wf) })
@@ -2566,7 +2637,7 @@ L[2] = function () {
     time: '40분', does: ['색칠', '반 접기', '자르기', '붙이기'],
     mats: ['색연필이나 사인펜', '가위', '풀'],
     steps: ['카드와 조각에 색칠해요.', '①트리와 ②별을 굵은 선을 따라 오려요.', '카드를 그림이 안쪽으로 오게 반으로 접고, 굵은 선 2개를 접힌 쪽부터 잘라요.',
-      '자른 사이를 반대쪽으로 접어 넣어 상자를 만들어요.', '상자 앞면 빗금에 트리를, 트리 꼭대기에 별을 붙여요.', '받는 사람과 하고 싶은 말을 써요.'],
+      '자른 사이를 반대쪽으로 접어 넣어 상자를 만들어요.', '상자 앞면 빗금에 트리를, 트리 꼭대기에 별을 붙여요.', '하고 싶은 말을 써요.'],
     tip: '트리는 상자 앞면보다 작아서, 카드를 닫아도 밖으로 나오지 않아요.',
     pages: [C.sheet({ title: NAME, grade: 2, part: '카드', legend: ['cut', 'vf', 'mf', 'glue'], body: card({ boxes: boxes, wall: W, floor: floor(222, 4) }) }),
       C.sheet({ title: NAME, grade: 2, part: '조각', legend: ['cut'], body: pieces })],

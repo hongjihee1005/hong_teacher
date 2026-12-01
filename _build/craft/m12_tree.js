@@ -31,8 +31,8 @@ function card(o) {
 /* 뒷벽 꾸밈: 큰 글자 + 받는 사람 줄 + 눈 결정 */
 function wall(o) {
   o = o || {};
-  var s = C.OT(105, o.ty || 40, o.text || '메리 크리스마스', o.ts || 15, C.mode === 'color' ? '#E0533D' : '#fff');
-  if (o.to !== false) s += C.T(18, o.toY || 60, '', 4) + C.wline(18, o.toY || 60, 40) + C.T(60, o.toY || 60, '에게', 4.2, null, 700);
+  var ts = (o.ts || 15) * .82, txt = o.text || '메리 크리스마스', bw = txt.length * ts * .98 + 16;
+  var s = C.banner(105, (o.ty || 40) - ts * .35, bw, ts * 1.55, txt, ts);
   (o.flakes || [[22, 22, 6], [188, 24, 7], [30, 86, 5], [182, 80, 6]]).forEach(function (f) { s += C.flakeIcon(f[0], f[1], f[2]); });
   if (o.lights) {
     s += '<path class="k-art" fill="none" d="M6 24Q57 42 105 26T204 22"/>';
@@ -49,7 +49,7 @@ function wall(o) {
 function floor(y0, n, from) {
   var s = '';
   for (var i = 0; i < n; i++) s += C.wline(20, y0 + 10 + i * 10, 170);
-  if (from !== false) s += C.wline(140, y0 + 12 + n * 10, 36) + C.T(178, y0 + 12 + n * 10, '가', 4.2, null, 700);
+
   return s;
 }
 
@@ -173,7 +173,7 @@ L[1] = function () {
     time: '40분', does: ['색칠', '반 접기', '선 2개 자르기'],
     mats: ['색연필이나 사인펜', '가위'],
     steps: ['트리와 글자, 별에 색칠해요.', '가운데 파란 점선을 따라 그림이 안쪽으로 오게 반으로 접어요.', '접은 채로 굵은 선 2개를 접힌 쪽부터 선 끝까지 잘라요(선생님과 함께).',
-      '자른 두 선 사이를 반대쪽으로 접어 안으로 밀어 넣고 꾹 눌러요.', '카드를 펴면 트리가 튀어나와요! 받는 사람과 하고 싶은 말을 써요.'],
+      '자른 두 선 사이를 반대쪽으로 접어 안으로 밀어 넣고 꾹 눌러요.', '카드를 펴면 트리가 튀어나와요! 하고 싶은 말을 써요.'],
     tip: '자르는 선은 6cm 정도로 짧아요. 선 끝에서 멈춰요.',
     pages: [C.sheet({ title: NAME, grade: 1, legend: ['cut', 'vf', 'mf'], body: card({ boxes: boxes, wall: W, floor: floor(226, 4) }) })],
     done: prev({ boxes: boxes, wallArt: C.withColor(Wf) })
@@ -190,7 +190,7 @@ L[2] = function () {
     time: '40분', does: ['색칠', '반 접기', '자르기', '붙이기'],
     mats: ['색연필이나 사인펜', '가위', '풀'],
     steps: ['카드와 조각에 색칠해요.', '①트리와 ②별을 굵은 선을 따라 오려요.', '카드를 그림이 안쪽으로 오게 반으로 접고, 굵은 선 2개를 접힌 쪽부터 잘라요.',
-      '자른 사이를 반대쪽으로 접어 넣어 상자를 만들어요.', '상자 앞면 빗금에 트리를, 트리 꼭대기에 별을 붙여요.', '받는 사람과 하고 싶은 말을 써요.'],
+      '자른 사이를 반대쪽으로 접어 넣어 상자를 만들어요.', '상자 앞면 빗금에 트리를, 트리 꼭대기에 별을 붙여요.', '하고 싶은 말을 써요.'],
     tip: '트리는 상자 앞면보다 작아서, 카드를 닫아도 밖으로 나오지 않아요.',
     pages: [C.sheet({ title: NAME, grade: 2, part: '카드', legend: ['cut', 'vf', 'mf', 'glue'], body: card({ boxes: boxes, wall: W, floor: floor(222, 4) }) }),
       C.sheet({ title: NAME, grade: 2, part: '조각', legend: ['cut'], body: pieces })],
