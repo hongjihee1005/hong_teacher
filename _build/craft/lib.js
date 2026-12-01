@@ -94,85 +94,157 @@ CR.legend = function (keys, y) {
 };
 
 /* ── 그림 조각 ── */
-/* 겹 트리: 가운데 cx, 밑 by, 폭 w, 높이 h, 층 n, 줄기 높이 th. 바깥 윤곽 점 목록 */
+var cols6 = ['red', 'gold', 'blue', 'pink', 'purple', 'orange'];
+/* 겹 트리: 가운데 cx, 밑 by, 폭 w, 높이 h, 층 n, 줄기+화분 높이 th */
 CR.treeDims = function (cx, by, w, h, n, th) {
-  n = n || 3; th = th == null ? h * 0.12 : th;
+  n = n || 3; th = th == null ? h * 0.14 : th; w = Math.min(w, h * 1.08);
   var top = by - h, body = h - th, T = [];
   for (var i = 0; i < n; i++) T.push({ hw: w / 2 * (0.42 + 0.58 * (i + 1) / n), yb: top + body * (i + 1) / n });
-  return { top: top, body: body, th: th, tw: th ? Math.max(5, w * 0.12) : 0, T: T, n: n };
+  var tw = th ? Math.max(4, w * 0.1) : 0;
+  return { top: top, body: body, th: th, tw: tw, pw: Math.min(w * .42, tw * 2.6), T: T, n: n };
 };
+/* 줄기 + 화분 오른쪽 윤곽(위→아래) */
+function potR(cx, by, D) {
+  var yb = D.T[D.n - 1].yb, y1 = yb + D.th * .3, y2 = yb + D.th * .5;
+  return [[cx + D.tw / 2, yb], [cx + D.tw / 2, y1], [cx + D.pw / 2, y1], [cx + D.pw / 2, y2], [cx + D.pw * .4, by]];
+}
 CR.treePts = function (cx, by, w, h, n, th, noTrunk) {
   var D = CR.treeDims(cx, by, w, h, n, th), R = [];
   D.T.forEach(function (t, i) { R.push([cx + t.hw, t.yb]); if (i < D.n - 1) R.push([cx + D.T[i + 1].hw * 0.55 / 1.55, t.yb]); });
-  if (D.th && !noTrunk) { R.push([cx + D.tw / 2, D.T[D.n - 1].yb]); R.push([cx + D.tw / 2, by]); }
+  if (D.th && !noTrunk) R = R.concat(potR(cx, by, D));
   var L = R.map(function (p) { return [2 * cx - p[0], p[1]]; }).reverse();
   return [[cx, D.top]].concat(R, L);
+};
+/* 물결(아래로 볼록) 선: x1→x2, y, 혹 수 n, 깊이 d */
+var scallop = CR.scallop = function (x1, x2, y, n, d) {
+  var w = (x2 - x1) / n, o = 'M' + f1(x1) + ' ' + f1(y);
+  for (var i = 0; i < n; i++) o += 'Q' + f1(x1 + w * (i + .5)) + ' ' + f1(y + d) + ' ' + f1(x1 + w * (i + 1)) + ' ' + f1(y);
+  return o;
+};
+/* 둥근 장식 구슬: 고리 + 뚜껑 + 반짝 */
+CR.ball = function (x, y, r, c) {
+  var s = CR.art(CR.circ(x, y, r), F(c));
+  s += CR.art(P([[x - r * .32, y - r - r * .32], [x + r * .32, y - r - r * .32], [x + r * .32, y - r * .9], [x - r * .32, y - r * .9]]), F('gold'));
+  s += '<path class="k-thin" d="M' + f1(x - r * .55) + ' ' + f1(y - r * .1) + 'A' + f1(r * .6) + ' ' + f1(r * .6) + ' 0 0 1 ' + f1(x - r * .05) + ' ' + f1(y - r * .62) + '"/>';
+  return s;
 };
 /* 트리 그림(색칠 선 포함). opt: {n, trunkH, deco:장식 수, garland, cut:바깥선을 자르는 선으로} */
 CR.tree = function (cx, by, w, h, opt) {
   opt = opt || {};
   var D = CR.treeDims(cx, by, w, h, opt.n, opt.trunkH), s = '';
-  if (D.th) s += CR.art(P([[cx - D.tw / 2, D.T[D.n - 1].yb - 1], [cx + D.tw / 2, D.T[D.n - 1].yb - 1], [cx + D.tw / 2, by], [cx - D.tw / 2, by]]), F('trunk'));
-  /* 층마다 따로 그려 겹친 모양이 보이게(아래층부터) */
-  for (var i = D.n - 1; i >= 0; i--) {
-    var t = D.T[i], apex = i === 0 ? D.top : D.T[i - 1].yb - D.body / D.n * 0.55;
-    s += CR.art(P([[cx, apex], [cx + t.hw, t.yb], [cx - t.hw, t.yb]]), F(i % 2 ? 'tree2' : 'tree'));
+  if (D.th) {
+    var R = potR(cx, by, D), yb = D.T[D.n - 1].yb;
+    s += CR.art(P([[cx - D.tw / 2, yb - 1], [cx + D.tw / 2, yb - 1], R[1], [cx - D.tw / 2, R[1][1]]]), F('trunk'));
+    s += CR.art(P([[cx - D.pw * .46, R[3][1]], [cx + D.pw * .46, R[3][1]], R[4], [cx - D.pw * .4, by]]), F('red'));
+    s += CR.art(P([R[2], R[3], [cx - D.pw / 2, R[3][1]], [cx - D.pw / 2, R[2][1]]]), F('red'));
+    if (D.pw > 9) s += '<path class="k-thin" d="' + scallop(cx - D.pw * .4, cx + D.pw * .4, (R[3][1] + by) / 2 - 1, 3, 2) + '"/>';
   }
-  var k = 0, cols = ['red', 'gold', 'blue', 'pink', 'purple', 'orange'];
+  /* 층(아래층부터): 아래쪽 물결 잎 무늬 */
+  for (var i = D.n - 1; i >= 0; i--) {
+    var t = D.T[i], apex = i === 0 ? D.top : D.T[i - 1].yb - D.body / D.n * 0.55, hh = t.yb - apex;
+    s += CR.art(P([[cx, apex], [cx + t.hw, t.yb], [cx - t.hw, t.yb]]), F(i % 2 ? 'tree2' : 'tree'));
+    var yy = t.yb - Math.min(hh * .28, 6), ww = t.hw * (t.yb - yy > 0 ? (yy - apex) / hh : 1);
+    s += '<path class="k-thin" d="' + scallop(cx - ww + .4, cx + ww - .4, yy, Math.max(3, Math.round(ww / 4)), Math.min(2.6, hh * .1)) + '"/>';
+  }
+  var k = 0;
+  /* 구슬 줄 */
   if (opt.garland) D.T.forEach(function (t, i) {
-    var y0 = t.yb - D.body / D.n * 0.42, w1 = t.hw * 0.62;
-    s += '<path class="k-art" fill="none" d="M' + f1(cx - w1) + ' ' + f1(y0) + 'Q' + f1(cx) + ' ' + f1(y0 + D.body / D.n * .35) + ' ' + f1(cx + w1) + ' ' + f1(y0) + '"/>';
+    var y0 = t.yb - D.body / D.n * 0.5, w1 = t.hw * 0.55, sag = D.body / D.n * .28, m = Math.max(5, Math.round(w1 / 2.2));
+    for (var j = 0; j <= m; j++) { var u = j / m, x = cx - w1 + 2 * w1 * u, y = y0 + 4 * sag * u * (1 - u) - (u - .5) * 2 * (i % 2 ? 1.2 : -1.2);
+      s += CR.art(CR.circ(x, y, Math.max(.7, w * .009)), F(j % 2 ? 'gold' : 'snow')); }
   });
   if (opt.deco) {
-    var per = Math.max(1, Math.round(opt.deco / D.n)), rr = Math.max(1.8, w * .04);
+    var per = Math.max(1, Math.round(opt.deco / D.n)), rr = Math.max(1.8, w * .042);
     D.T.forEach(function (t, i) {
-      var m = Math.max(1, Math.min(per + i - 1, Math.floor(t.hw * 1.4 / (rr * 3)))), y = t.yb - rr * 1.6;
+      var m = Math.max(1, Math.min(per + i - 1, Math.floor(t.hw * 1.4 / (rr * 3)))), y = t.yb - rr * 1.5;
       for (var j = 0; j < m; j++) {
-        var x = m === 1 ? cx : cx - t.hw * .62 + t.hw * 1.24 * j / (m - 1);
-        s += CR.art(CR.circ(x, y - (j % 2) * rr * .8, rr), F(cols[k++ % cols.length]));
+        var x = m === 1 ? cx : cx - t.hw * .6 + t.hw * 1.2 * j / (m - 1);
+        s += CR.ball(x, y - (j % 2) * rr * .9, rr, cols6[k++ % 6]);
       }
     });
   }
   if (opt.cut) s += CR.cut(P(CR.treePts(cx, by, w, h, opt.n, opt.trunkH)));
   return s;
 };
+/* 별: 안쪽 별 무늬 + (sparkle) 반짝 선 */
 CR.star = function (cx, cy, R, opt) {
   opt = opt || {};
-  var pts = CR.starPts(cx, cy, R, R * (opt.ri || 0.45), opt.n || 5);
-  return CR.art(P(pts), F(opt.fill || 'star')) + (opt.cut ? CR.cut(P(pts)) : '');
+  var pts = CR.starPts(cx, cy, R, R * (opt.ri || 0.48), opt.n || 5), s = '<path class="k-art k-round" d="' + P(pts) + '" fill="' + F(opt.fill || 'star') + '"/>';
+  if (R >= 4) s += '<path class="k-thin" d="' + P(CR.starPts(cx, cy + R * .04, R * .5, R * .24, opt.n || 5)) + '"/>';
+  if (opt.sparkle) [[-1.35, -.6], [1.35, -.6], [-1.1, .95], [1.1, .95]].forEach(function (q) {
+    var x = cx + q[0] * R, y = cy + q[1] * R, l = R * .18; s += '<path class="k-thin" d="M' + f1(x - l) + ' ' + f1(y) + 'H' + f1(x + l) + 'M' + f1(x) + ' ' + f1(y - l) + 'V' + f1(y + l) + '"/>';
+  });
+  return s + (opt.cut ? CR.cut(P(pts)) : '');
 };
-/* 선물 상자(앞에서 본 모습) */
+/* 선물 상자(앞에서 본 모습): 몸통·뚜껑·리본 십자·나비 매듭·물방울 무늬 */
 CR.gift = function (x, y, w, h, c1, c2, cut) {
-  var s = CR.art(P([[x, y + h * .22], [x + w, y + h * .22], [x + w, y + h], [x, y + h]]), F(c1 || 'red'));
-  s += CR.art(P([[x - w * .06, y], [x + w * 1.06, y], [x + w * 1.06, y + h * .22], [x - w * .06, y + h * .22]]), F(c1 || 'red'));
-  s += CR.art(P([[x + w * .42, y], [x + w * .58, y], [x + w * .58, y + h], [x + w * .42, y + h]]), F(c2 || 'gold'));
-  s += '<path class="k-art" fill="' + F(c2 || 'gold') + '" d="M' + f1(x + w / 2) + ' ' + f1(y) + 'C' + f1(x + w * .2) + ' ' + f1(y - h * .3) + ' ' + f1(x + w * .1) + ' ' + f1(y + h * .02) + ' ' + f1(x + w / 2) + ' ' + f1(y) +
-    'C' + f1(x + w * .9) + ' ' + f1(y + h * .02) + ' ' + f1(x + w * .8) + ' ' + f1(y - h * .3) + ' ' + f1(x + w / 2) + ' ' + f1(y) + 'Z"/>';
+  c1 = c1 || 'red'; c2 = c2 || 'gold';
+  var lt = y + h * .24, s = CR.art(P([[x, lt], [x + w, lt], [x + w, y + h], [x, y + h]]), F(c1));
+  [[.2, .34], [.8, .34], [.27, .74], [.73, .74]].forEach(function (q) { s += CR.art(CR.circ(x + w * q[0], lt + (y + h - lt) * q[1], Math.max(.8, w * .04)), F('snow')); });
+  s += CR.art(P([[x - w * .06, y + h * .04], [x + w * 1.06, y + h * .04], [x + w * 1.06, lt], [x - w * .06, lt]]), F(c1));
+  s += CR.art(P([[x + w * .43, y + h * .04], [x + w * .57, y + h * .04], [x + w * .57, y + h], [x + w * .43, y + h]]), F(c2));
+  /* 나비 매듭: 고리 둘 + 꼬리 둘 + 매듭 */
+  var bx = x + w / 2, by = y + h * .04, L = w * .3, H = h * .26;
+  s += '<path class="k-art" fill="' + F(c2) + '" d="M' + f1(bx) + ' ' + f1(by) + 'C' + f1(bx - L * .3) + ' ' + f1(by - H) + ' ' + f1(bx - L * 1.1) + ' ' + f1(by - H * .9) + ' ' + f1(bx - L * .9) + ' ' + f1(by - H * .2) + 'C' + f1(bx - L * .8) + ' ' + f1(by + H * .1) + ' ' + f1(bx - L * .3) + ' ' + f1(by) + ' ' + f1(bx) + ' ' + f1(by) + 'Z"/>';
+  s += '<path class="k-art" fill="' + F(c2) + '" d="M' + f1(bx) + ' ' + f1(by) + 'C' + f1(bx + L * .3) + ' ' + f1(by - H) + ' ' + f1(bx + L * 1.1) + ' ' + f1(by - H * .9) + ' ' + f1(bx + L * .9) + ' ' + f1(by - H * .2) + 'C' + f1(bx + L * .8) + ' ' + f1(by + H * .1) + ' ' + f1(bx + L * .3) + ' ' + f1(by) + ' ' + f1(bx) + ' ' + f1(by) + 'Z"/>';
+  s += CR.art(CR.circ(bx, by, Math.max(.9, w * .055)), F(c2));
   if (cut) s += CR.cut(P([[x - w * .06, y - h * .26], [x + w * 1.06, y - h * .26], [x + w * 1.06, y + h], [x - w * .06, y + h]]));
   return s;
 };
-/* 눈사람 */
+/* 눈사람: 모자·목도리·나뭇가지 팔·볼·웃는 입 */
 CR.snowman = function (cx, by, h, cut) {
   var r1 = h * .3, r2 = h * .21, s = '';
-  var c1 = [cx, by - r1], c2 = [cx, by - 2 * r1 - r2 * .8];
+  var c1 = [cx, by - r1], c2 = [cx, by - 2 * r1 - r2 * .75];
+  s += '<path class="k-art" fill="none" d="M' + f1(cx - r1 * .8) + ' ' + f1(c1[1] - r1 * .5) + 'L' + f1(cx - r1 * 1.7) + ' ' + f1(c1[1] - r1 * 1.2) + 'M' + f1(cx - r1 * 1.4) + ' ' + f1(c1[1] - r1 * .97) + 'l' + f1(-r1 * .25) + ' ' + f1(r1 * .1) +
+    'M' + f1(cx + r1 * .8) + ' ' + f1(c1[1] - r1 * .5) + 'L' + f1(cx + r1 * 1.7) + ' ' + f1(c1[1] - r1 * 1.2) + 'M' + f1(cx + r1 * 1.4) + ' ' + f1(c1[1] - r1 * .97) + 'l' + f1(r1 * .1) + ' ' + f1(-r1 * .25) + '"/>';
   s += CR.art(CR.circ(c1[0], c1[1], r1), F('snow')) + CR.art(CR.circ(c2[0], c2[1], r2), F('snow'));
-  s += CR.art(P([[cx - r2 * .9, c2[1] - r2 * .75], [cx + r2 * .9, c2[1] - r2 * .75], [cx + r2 * .6, c2[1] - r2 * 1.9], [cx - r2 * .6, c2[1] - r2 * 1.9]]), F('navy'));
-  s += CR.art(CR.circ(cx - r2 * .35, c2[1] - r2 * .15, r2 * .09), '#222') + CR.art(CR.circ(cx + r2 * .35, c2[1] - r2 * .15, r2 * .09), '#222');
-  s += CR.art(P([[cx, c2[1] + r2 * .05], [cx + r2 * .55, c2[1] + r2 * .2], [cx, c2[1] + r2 * .3]]), F('orange'));
-  s += CR.art(P([[cx - r2 * .95, c2[1] + r2 * .7], [cx + r2 * .95, c2[1] + r2 * .7], [cx + r2 * .95, c2[1] + r2 * 1.05], [cx - r2 * .95, c2[1] + r2 * 1.05]]), F('red'));
-  for (var i = 0; i < 3; i++) s += CR.art(CR.circ(cx, c1[1] - r1 * .45 + i * r1 * .42, r1 * .07), '#222');
-  if (cut) s += CR.cut(CR.circ(c1[0], c1[1], r1 + 1.5)) ;
+  /* 모자 */
+  s += CR.art(P([[cx - r2 * 1.05, c2[1] - r2 * .72], [cx + r2 * 1.05, c2[1] - r2 * .72], [cx + r2 * 1.05, c2[1] - r2 * .92], [cx - r2 * 1.05, c2[1] - r2 * .92]]), F('navy'));
+  s += CR.art(P([[cx - r2 * .66, c2[1] - r2 * .92], [cx + r2 * .66, c2[1] - r2 * .92], [cx + r2 * .6, c2[1] - r2 * 1.85], [cx - r2 * .6, c2[1] - r2 * 1.85]]), F('navy'));
+  s += CR.art(P([[cx - r2 * .64, c2[1] - r2 * 1.05], [cx + r2 * .64, c2[1] - r2 * 1.05], [cx + r2 * .63, c2[1] - r2 * 1.25], [cx - r2 * .63, c2[1] - r2 * 1.25]]), F('red'));
+  /* 얼굴 */
+  s += CR.art(CR.circ(cx - r2 * .36, c2[1] - r2 * .2, r2 * .09), '#222') + CR.art(CR.circ(cx + r2 * .36, c2[1] - r2 * .2, r2 * .09), '#222');
+  s += CR.art(CR.circ(cx - r2 * .62, c2[1] + r2 * .18, r2 * .14), F('pink')) + CR.art(CR.circ(cx + r2 * .62, c2[1] + r2 * .18, r2 * .14), F('pink'));
+  s += CR.art(P([[cx, c2[1] - r2 * .02], [cx + r2 * .6, c2[1] + r2 * .1], [cx, c2[1] + r2 * .2]]), F('orange'));
+  s += '<path class="k-art" fill="none" d="M' + f1(cx - r2 * .3) + ' ' + f1(c2[1] + r2 * .38) + 'Q' + f1(cx) + ' ' + f1(c2[1] + r2 * .58) + ' ' + f1(cx + r2 * .3) + ' ' + f1(c2[1] + r2 * .38) + '"/>';
+  /* 목도리 */
+  s += CR.art(P([[cx - r2 * .98, c2[1] + r2 * .72], [cx + r2 * .98, c2[1] + r2 * .72], [cx + r2 * .9, c2[1] + r2 * 1.05], [cx - r2 * .9, c2[1] + r2 * 1.05]]), F('red'));
+  s += CR.art(P([[cx + r2 * .25, c2[1] + r2 * .95], [cx + r2 * .62, c2[1] + r2 * .95], [cx + r2 * .72, c2[1] + r2 * 1.9], [cx + r2 * .36, c2[1] + r2 * 1.9]]), F('red'));
+  s += '<path class="k-thin" d="M' + f1(cx + r2 * .38) + ' ' + f1(c2[1] + r2 * 1.3) + 'h' + f1(r2 * .3) + 'M' + f1(cx + r2 * .42) + ' ' + f1(c2[1] + r2 * 1.6) + 'h' + f1(r2 * .3) + '"/>';
+  for (var i = 0; i < 3; i++) s += CR.art(CR.circ(cx, c1[1] - r1 * .4 + i * r1 * .4, r1 * .075), '#222');
+  if (cut) s += CR.cut(CR.circ(c1[0], c1[1], r1 + 1.5));
   return s;
 };
-/* 작은 장식: 눈 결정 기호 */
+/* 작은 장식: 눈 결정 기호(가운데 동그라미·가지 V·끝 점) */
 CR.flakeIcon = function (cx, cy, r) {
-  var d = '';
+  var d = '', s = '';
   for (var i = 0; i < 6; i++) {
-    var a = i * Math.PI / 3, e = [cx + r * Math.cos(a), cy + r * Math.sin(a)], m = [cx + r * .55 * Math.cos(a), cy + r * .55 * Math.sin(a)];
-    d += P([[cx, cy], e], false);
-    d += P([[m[0] + r * .25 * Math.cos(a + .9), m[1] + r * .25 * Math.sin(a + .9)], m, [m[0] + r * .25 * Math.cos(a - .9), m[1] + r * .25 * Math.sin(a - .9)]], false);
+    var a = i * Math.PI / 3 - Math.PI / 2, e = [cx + r * Math.cos(a), cy + r * Math.sin(a)], m = [cx + r * .55 * Math.cos(a), cy + r * .55 * Math.sin(a)];
+    d += P([[cx + r * .22 * Math.cos(a), cy + r * .22 * Math.sin(a)], e], false);
+    d += P([[m[0] + r * .3 * Math.cos(a + .8), m[1] + r * .3 * Math.sin(a + .8)], m, [m[0] + r * .3 * Math.cos(a - .8), m[1] + r * .3 * Math.sin(a - .8)]], false);
+    s += CR.art(CR.circ(e[0], e[1], r * .09), F('ice'));
   }
-  return '<path class="k-art" fill="none" d="' + d + '"/>';
+  return '<path class="k-art" fill="none" d="' + d + '"/>' + CR.art(CR.circ(cx, cy, r * .22), F('ice')) + s;
+};
+/* 위에서 매달린 장식 구슬(줄 길이 len) */
+CR.hang = function (x, y0, len, r, c) {
+  return '<path class="k-thin" d="M' + f1(x) + ' ' + f1(y0) + 'V' + f1(y0 + len - r * 1.3) + '"/>' + CR.ball(x, y0 + len, r, c);
+};
+/* 호랑가시나무 잎 두 장 + 열매 셋 */
+CR.holly = function (cx, cy, k, rot) {
+  var leaf = function (ang) {
+    var pts = [], n = 6;
+    for (var i = 0; i <= n; i++) { var u = i / n; pts.push([u * 12, -(Math.sin(u * Math.PI) * 4.2 + (i % 2 ? 1.1 : 0))]); }
+    for (i = n; i >= 0; i--) { var v = i / n; pts.push([v * 12, Math.sin(v * Math.PI) * 4.2 + (i % 2 ? 1.1 : 0)]); }
+    return '<g transform="rotate(' + ang + ')">' + CR.art(P(pts), F('tree')) + '<path class="k-thin" d="M0 0H11"/></g>';
+  };
+  return '<g transform="translate(' + f1(cx) + ' ' + f1(cy) + ') rotate(' + (rot || 0) + ') scale(' + k + ')">' + leaf(-160) + leaf(-20) +
+    CR.art(CR.circ(-2.2, 1.2, 2), F('red')) + CR.art(CR.circ(2.2, 1.2, 2), F('red')) + CR.art(CR.circ(0, -1.6, 2), F('red')) + '</g>';
+};
+/* 꼬마전구 하나(소켓 + 둥근 전구) */
+CR.bulb = function (x, y, c) {
+  return CR.art(P([[x - 1.3, y - 1], [x + 1.3, y - 1], [x + 1.3, y + 1.2], [x - 1.3, y + 1.2]]), F('gray')) +
+    '<path class="k-art" fill="' + F(c) + '" d="M' + f1(x - 2.6) + ' ' + f1(y + 3.6) + 'C' + f1(x - 2.6) + ' ' + f1(y + 1) + ' ' + f1(x + 2.6) + ' ' + f1(y + 1) + ' ' + f1(x + 2.6) + ' ' + f1(y + 3.6) + 'C' + f1(x + 2.6) + ' ' + f1(y + 6.4) + ' ' + f1(x + .6) + ' ' + f1(y + 8) + ' ' + f1(x) + ' ' + f1(y + 8) + 'C' + f1(x - .6) + ' ' + f1(y + 8) + ' ' + f1(x - 2.6) + ' ' + f1(y + 6.4) + ' ' + f1(x - 2.6) + ' ' + f1(y + 3.6) + 'Z"/>';
 };
 
 /* ── 육각형 눈송이 ──

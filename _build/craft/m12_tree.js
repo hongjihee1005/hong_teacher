@@ -35,11 +35,14 @@ function wall(o) {
   if (o.to !== false) s += C.T(18, o.toY || 60, '', 4) + C.wline(18, o.toY || 60, 40) + C.T(60, o.toY || 60, '에게', 4.2, null, 700);
   (o.flakes || [[22, 22, 6], [188, 24, 7], [30, 86, 5], [182, 80, 6]]).forEach(function (f) { s += C.flakeIcon(f[0], f[1], f[2]); });
   if (o.lights) {
-    s += '<path class="k-art" fill="none" d="M8 26Q57 42 105 26T202 26"/>';
-    for (var i = 0; i < 9; i++) { var x = 14 + i * 22.5, t = x < 105 ? (x - 8) / 97 : (x - 105) / 97, yy = 26 + 16 * 2 * t * (1 - t) * (x < 105 ? 1 : -1);
-      s += '<ellipse class="k-art" cx="' + x + '" cy="' + (yy + 4.5) + '" rx="2.6" ry="3.8" fill="' + F(['red', 'gold', 'blue', 'pink', 'purple', 'orange'][i % 6]) + '"/>'; }
+    s += '<path class="k-art" fill="none" d="M6 24Q57 42 105 26T204 22"/>';
+    for (var i = 0; i < 9; i++) { var x = 14 + i * 22.5, t = x < 105 ? (x - 6) / 99 : (x - 105) / 99,
+        yy = x < 105 ? (1 - t) * (1 - t) * 24 + 2 * (1 - t) * t * 42 + t * t * 26 : (1 - t) * (1 - t) * 26 + 2 * (1 - t) * t * 10 + t * t * 22;
+      s += C.bulb(x, yy - .5, ['red', 'gold', 'blue', 'pink', 'purple', 'orange'][i % 6]); }
   }
-  (o.stars || []).forEach(function (f) { s += C.star(f[0], f[1], f[2], { fill: 'gold' }); });
+  (o.holly || []).forEach(function (h) { s += C.holly(h[0], h[1], h[2] || 1, h[3] || 0); });
+  (o.hang || []).forEach(function (h) { s += C.hang(h[0], 12, h[1], h[2] || 4, h[3] || 'red'); });
+  (o.stars || []).forEach(function (f) { s += C.star(f[0], f[1], f[2], { fill: 'gold', sparkle: f[3] }); });
   return s;
 }
 /* 바닥: 하고 싶은 말 줄 */
@@ -95,7 +98,7 @@ function pStar(cx, cy, R, nn, label, fold) {
 }
 function pOrn(x, y, n, r, nn) {
   var s = '', cols = ['red', 'gold', 'blue', 'pink', 'purple', 'orange'];
-  for (var i = 0; i < n; i++) { var cx = x + i * (2 * r + 5); s += C.art(C.circ(cx, y, r), F(cols[i % 6])) + C.cut(C.circ(cx, y, r + 1)); }
+  for (var i = 0; i < n; i++) { var cx = x + i * (2 * r + 6); s += C.ball(cx, y, r, cols[i % 6]) + C.cut(C.circ(cx, y - r * .18, r * 1.2 + .8)); }
   return s + C.num(x - r - 5, y - r, nn);
 }
 function pGift(x, y, w, h, c1, c2, nn, lid) {
@@ -120,7 +123,7 @@ function pTiers(x, y, W, H, n, fr, nn) {
   for (i = n - 1; i >= 0; i--) {
     if (px + 2 * T[i].hw > 206) { px = x + 2; yb += Math.max.apply(null, T.map(function (t) { return t.hh; })) + 12; }
     var cx = px + T[i].hw, hh = T[i].hh, tri = [[cx, yb - hh], [cx + T[i].hw, yb], [cx - T[i].hw, yb]];
-    s += C.art(P(tri), F(cols[i % 3])) + C.cut(P(tri));
+    s += C.art(P(tri), F(cols[i % 3])) + '<path class="k-thin" d="' + C.scallop(cx - T[i].hw * .78, cx + T[i].hw * .78, yb - hh * .22, Math.max(3, Math.round(T[i].hw / 4)), Math.min(2.6, hh * .1)) + '"/>' + C.cut(P(tri));
     if (fr) for (var k = 1; k < fr; k++) { var fx = cx - T[i].hw + 2 * T[i].hw * k / fr; s += C.cutL([fx, yb], [fx, yb - Math.min(6, hh * .28)]); }
     s += C.T(cx, yb + 5, (i + 1) + '층', 3.2, 'middle', 700, 'k-soft');
     px += 2 * T[i].hw + 4;
@@ -165,7 +168,7 @@ var L = {};
 /* 1학년: 색칠 + 반 접기 + 짧은 선 2개 자르기. 트리는 앞면에 인쇄 */
 L[1] = function () {
   var boxes = [{ cx: 105, w: 44, d: 64, print: true, art: faceTree(3, 6, false, true) }];
-  var Wf = function () { return wall({ ts: 17, ty: 60, toY: 78, lights: true, flakes: [[22, 96, 6], [188, 96, 7]], stars: [[40, 116, 5], [170, 116, 5], [24, 132, 3.6], [186, 132, 3.6]] }); }, W = Wf();
+  var Wf = function () { return wall({ ts: 17, ty: 60, toY: 78, lights: true, flakes: [[24, 98, 6], [186, 98, 7]], stars: [[40, 118, 5, 1], [170, 118, 5, 1]], holly: [[26, 136, 1.2, -10], [184, 136, 1.2, 10]] }); }, W = Wf();
   return {
     time: '40분', does: ['색칠', '반 접기', '선 2개 자르기'],
     mats: ['색연필이나 사인펜', '가위'],
@@ -180,7 +183,7 @@ L[1] = function () {
 L[2] = function () {
   var art = function (x0, y0, W, H) { return C.tree(x0 + W / 2, y0 + H - 2, W - 8, H - 12, { n: 3, deco: 7 }) + C.star(x0 + W / 2, y0 + 8, 7); };
   var boxes = [{ cx: 105, w: 42, d: 62, art: art, glabel: '① 트리 붙이는 곳' }];
-  var Wf = function () { return wall({ ts: 16, ty: 58, toY: 78, lights: true, flakes: [[22, 96, 6], [188, 96, 7]], stars: [[30, 118, 5], [180, 118, 5]] }); }, W = Wf();
+  var Wf = function () { return wall({ ts: 16, ty: 58, toY: 78, lights: true, flakes: [[24, 98, 6], [186, 98, 7]], stars: [[34, 118, 5, 1], [176, 118, 5, 1]], holly: [[26, 138, 1.2, -10], [184, 138, 1.2, 10]] }); }, W = Wf();
   var pieces = pTree(70, 120, 76, 50, 3, 7, '① 트리', '1') + pStar(150, 80, 7, '2', '② 별') +
     C.T(105, 160, '선 밖으로 조금 남기고 오려도 괜찮아요', 3.6, 'middle', 700, 'k-soft');
   return {
@@ -198,7 +201,7 @@ L[2] = function () {
 L[3] = function () {
   var tArt = function (x0, y0, W, H) { return C.tree(x0 + W / 2, y0 + H - 2, W - 6, H - 12, { n: 3, deco: 6 }) + C.star(x0 + W / 2, y0 + 8, 6.5); };
   var boxes = [{ cx: 78, w: 37, d: 64, art: tArt, glabel: '① 트리' }, { cx: 158, w: 20, d: 32, art: faceGift('red', 'gold'), glabel: '③ 선물' }];
-  var Wf = function () { return wall({ ts: 15, ty: 38, toY: 62, flakes: [[24, 20, 6], [186, 22, 7], [190, 70, 5], [140, 84, 6]] }); }, W = Wf();
+  var Wf = function () { return wall({ ts: 15, ty: 38, toY: 62, flakes: [[190, 74, 5], [140, 86, 6]], hang: [[16, 20, 4, 'red'], [196, 26, 4, 'blue']], holly: [[150, 108, 1.1, 0]] }); }, W = Wf();
   var pieces = pTree(55, 95, 66, 52, 3, 0, '① 트리(장식은 ④를 붙여요)', '1') + pStar(130, 60, 6.5, '2', '② 별') +
     pGift(150, 70, 32, 24, 'red', 'gold', '3') + pOrn(110, 128, 6, 3.4, '4') + C.T(140, 138, '④ 둥근 장식 6개', 3.2, 'middle', 700, 'k-soft');
   return {
@@ -217,7 +220,7 @@ L[3] = function () {
 L[4] = function () {
   var tArt = function (x0, y0, W, H) { return C.tree(x0 + W / 2, y0 + H - 2, W - 4, H - 10, { n: 3, deco: 8, garland: true }) + C.star(x0 + W / 2, y0 + 7, 6); };
   var boxes = [{ cx: 105, w: 35, d: 66, art: tArt, glabel: '① 트리' }, { cx: 45, w: 17, d: 30, art: faceGift('blue', 'red'), glabel: '④' }, { cx: 165, w: 17, d: 26, art: faceGift('purple', 'gold'), glabel: '⑤' }];
-  var Wf = function () { return wall({ ts: 15, ty: 36, toY: 58, flakes: [[22, 20, 6], [188, 20, 7], [20, 92, 5], [190, 96, 5]] }); }, W = Wf();
+  var Wf = function () { return wall({ ts: 15, ty: 36, toY: 58, flakes: [[20, 94, 5], [190, 98, 5]], hang: [[16, 20, 4, 'red'], [196, 26, 4, 'gold']] }); }, W = Wf();
   var pieces = pTiers(16, 16, 66, 60, 3, 0, '1') + C.T(105, 88, '① 트리: 1층부터 차례로 겹쳐 붙여요(위층은 아래 끝만 풀칠)', 3.2, 'middle', 700, 'k-soft') +
     pStar(30, 112, 6, '2', '② 별') + pOrn(52, 112, 8, 3, '3') + C.T(100, 122, '③ 장식 8개', 3.2, 'middle', 700, 'k-soft') +
     pGift(150, 104, 28, 24, 'blue', 'red', '4') + pGift(150, 136, 28, 20, 'purple', 'gold', '5');
@@ -237,7 +240,7 @@ L[4] = function () {
 L[5] = function () {
   var tArt = function (x0, y0, W, H) { return C.tree(x0 + W / 2, y0 + H - 2, W - 2, H - 10, { n: 3, deco: 10, garland: true }) + C.star(x0 + W / 2, y0 + 7, 6.5); };
   var boxes = [{ cx: 105, w: 36, d: 68, art: tArt, glabel: '① 트리' }, { cx: 44, w: 17, d: 32, art: faceGift('red', 'gold'), glabel: '④' }, { cx: 166, w: 17, d: 26, art: faceGift('blue', 'gold'), glabel: '⑤' }];
-  var Wf = function () { return wall({ ts: 14, ty: 34, toY: 56, flakes: [[22, 18, 6], [188, 18, 7], [24, 96, 5], [186, 98, 5], [64, 18, 4], [150, 18, 4]] }); }, W = Wf();
+  var Wf = function () { return wall({ ts: 14, ty: 34, toY: 56, flakes: [[24, 96, 5], [186, 98, 5]], hang: [[14, 18, 4, 'red'], [32, 10, 3, 'gold'], [178, 10, 3, 'blue'], [196, 18, 4, 'pink']] }); }, W = Wf();
   var pieces = pTiers(16, 16, 68, 58, 3, 9, '1') + C.T(105, 90, '① 트리: 아래쪽 짧은 선은 가위집(바늘잎), 1층부터 겹쳐 붙여요', 3.2, 'middle', 700, 'k-soft') +
     pStar(30, 112, 8, '2', '② 입체 별', true) +
     pGift(54, 104, 26, 22, 'red', 'gold', '4', true) + pGift(54, 140, 26, 18, 'blue', 'gold', '5', true);
@@ -258,7 +261,7 @@ L[5] = function () {
 L[6] = function () {
   var tArt = function (x0, y0, W, H) { return C.tree(x0 + W / 2, y0 + H - 2, W - 2, H - 10, { n: 4, deco: 12, garland: true }) + C.star(x0 + W / 2, y0 + 7, 6.5); };
   var boxes = [{ cx: 105, w: 36, d: 70, art: tArt, glabel: '① 트리' }, { cx: 44, w: 17, d: 32, art: faceGift('red', 'gold'), glabel: '④' }, { cx: 166, w: 17, d: 26, art: faceGift('purple', 'gold'), glabel: '⑤' }];
-  var Wf = function () { return wall({ ts: 13, ty: 24, toY: 44, flakes: [[186, 52, 5], [24, 70, 4]], stars: [] }) +
+  var Wf = function () { return wall({ ts: 13, ty: 26, toY: 40, flakes: [[100, 46, 4]], stars: [], holly: [[37, 50.5, .8, 0], [173, 56.5, .8, 0]] }) +
     window2(20, 52, 34, 22) + window2(156, 58, 34, 22) + C.T(37, 82, '창문(칼집·선생님)', 2.8, 'middle', 400, 'k-soft') + C.T(173, 88, '창문(칼집·선생님)', 2.8, 'middle', 400, 'k-soft'); }, W = Wf();
   var pieces = pTiers(14, 14, 70, 60, 4, 8, '1') + C.T(105, 90, '① 트리: 가위집을 내고 1층부터 겹쳐 붙여요', 3.2, 'middle', 700, 'k-soft') +
     pStar(28, 110, 8, '2', '② 입체 별', true) +
