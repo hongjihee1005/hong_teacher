@@ -1,0 +1,71 @@
+/* 계절·행사 만들기 — 화면 (학년 고르기 → 작품 → 완성 모습·준비물·차례 + 도안 미리 보기·인쇄) */
+(function () {
+'use strict';
+var C = window.CR, $ = function (id) { return document.getElementById(id); }, esc = C.esc;
+var KEY = 'hj-craft-v1', st = { g: 3, mode: 'bw' };
+try { var sv = JSON.parse(localStorage.getItem(KEY) || '{}'); if (sv.g >= 1 && sv.g <= 6) st.g = sv.g; if (sv.mode === 'color') st.mode = 'color'; } catch (e) {}
+var save = function () { try { localStorage.setItem(KEY, JSON.stringify({ g: st.g, mode: st.mode })); } catch (e) {} };
+var LV = { 1: '간단한 도안 · 색칠 중심', 2: '간단한 도안 · 색칠 + 큰 조각 오려 붙이기', 3: '조금 복잡한 도안 · 색칠 + 오리기 + 붙이기', 4: '조금 복잡한 도안 · 조각이 많아지고 겹쳐 붙이기',
+  5: '복잡한 도안 · 여러 가지 오리기 + 여러 재료', 6: '더 복잡한 도안 · 칼집·가위집 + 여러 재료' };
+var cache = {};
+function lv(d, g) { var k = d.id + g + C.mode; if (!cache[k]) cache[k] = d.L[g](); return cache[k]; }
+function chips(a) { return '<ul class="cr-chips">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+
+function grades(box, cur, on) {
+  box.innerHTML = '';
+  for (var g = 1; g <= 6; g++) (function (g) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cr-g'; b.textContent = g + '학년';
+    b.setAttribute('aria-pressed', g === cur ? 'true' : 'false'); b.onclick = function () { on(g); }; box.appendChild(b);
+  })(g);
+}
+function list() {
+  C.mode = 'bw';
+  grades($('crGrades'), st.g, function (g) { st.g = g; save(); list(); });
+  $('crLvl').textContent = st.g + '학년: ' + LV[st.g];
+  var box = $('crList'); box.innerHTML = '';
+  C.designs.forEach(function (d) {
+    var o = lv(d, st.g), b = document.createElement('button'); b.type = 'button'; b.className = 'cr-card';
+    b.innerHTML = o.done + '<b>' + esc(d.name) + '</b><small>' + esc(d.kind) + ' · ' + esc(d.sum) + ' · ' + esc(o.time) + '</small>' + chips(o.does);
+    b.onclick = function () { location.hash = d.id + '-' + st.g; };
+    box.appendChild(b);
+  });
+}
+function view(d, g) {
+  st.g = g; save(); C.mode = st.mode;
+  var o = lv(d, g);
+  $('crPick').hidden = true; $('crView').hidden = false;
+  $('crName').textContent = d.name + ' · ' + g + '학년';
+  $('crInfo').innerHTML = o.done +
+    '<div class="cr-box"><h3>이렇게 만들어요</h3>' + chips(o.does) + '<p style="margin:6px 0 0;font-size:15px;color:var(--soft)">' + esc(LV[g]) + ' · 걸리는 시간 ' + esc(o.time) + ' · 도안 ' + o.pages.length + '쪽</p></div>' +
+    '<div class="cr-box"><h3>준비물</h3><ul>' + o.mats.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="cr-box"><h3>만드는 차례</h3><ol>' + o.steps.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></div>' +
+    '<div class="cr-box cr-tip"><b>도움말</b> ' + esc(o.tip) + '</div>' +
+    '<div class="cr-box"><h3>다른 학년은 어떻게 다를까요?</h3><div class="cr-cmp" id="crCmp"></div></div>';
+  grades($('crCmp'), g, function (n) { location.hash = d.id + '-' + n; });
+  $('crSheets').innerHTML = o.pages.map(function (p) { return '<div class="cr-pgw">' + p + '</div>'; }).join('');
+  [].forEach.call($('crMode').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.m === st.mode ? 'true' : 'false'); });
+  window.scrollTo(0, 0);
+  view.cur = [d, g];
+}
+function route() {
+  var m = /^#(\w+)-([1-6])$/.exec(location.hash), d = m && C.designs.filter(function (x) { return x.id === m[1]; })[0];
+  if (d) view(d, +m[2]); else { $('crView').hidden = true; $('crPick').hidden = false; list(); }
+}
+function doPrint(kind) {
+  var d = view.cur[0], g = view.cur[1]; C.mode = st.mode; var o = lv(d, g), h = '';
+  if (kind !== 'how') h += o.pages.map(function (p) { return '<div class="cr-pg">' + p + '</div>'; }).join('');
+  if (kind !== 'sheet') h += '<div class="cr-pg cr-how"><h2>' + esc(d.name) + ' · ' + g + '학년</h2>' + o.done +
+    '<p>' + esc(LV[g]) + ' · 걸리는 시간 ' + esc(o.time) + '</p><h3>준비물</h3><ul>' + o.mats.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+    '<h3>만드는 차례</h3><ol>' + o.steps.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><h3>도움말</h3><p>' + esc(o.tip) + '</p></div>';
+  $('crPrint').innerHTML = h; document.body.classList.add('cr-printing');
+  var done = function () { document.body.classList.remove('cr-printing'); };
+  window.addEventListener('afterprint', done, { once: true });
+  setTimeout(function () { window.print(); setTimeout(done, 1500); }, 60);
+}
+$('crBack').onclick = function () { location.hash = ''; };
+$('crPrintSheet').onclick = function () { doPrint('sheet'); };
+$('crPrintHow').onclick = function () { doPrint('how'); };
+[].forEach.call($('crMode').querySelectorAll('button'), function (b) { b.onclick = function () { st.mode = b.dataset.m; save(); view(view.cur[0], view.cur[1]); }; });
+window.addEventListener('hashchange', route);
+route();
+})();

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{TITLE} · 계절·행사 만들기 · 초등교사 홍지희</title>
+<meta name="description" content="{DESC}">
+<style>{CSS}</style>{HEADSNIP}
+</head><body>
+<main>
+<section id="crPick">
+<h1>{ICO} {TITLE}</h1>
+<p class="sub">{INTRO}</p>
+<div class="cr-grades" id="crGrades" role="group" aria-label="학년 고르기"></div>
+<p class="cr-lvl" id="crLvl"></p>
+<div class="cr-list" id="crList"></div>
+</section>
+<section id="crView" hidden>
+<div class="cr-bar"><button type="button" class="cr-btn" id="crBack">← 작품 고르기</button><h2 id="crName"></h2></div>
+<div class="cr-view">
+<div class="cr-info" id="crInfo"></div>
+<div>
+<div class="cr-bar"><span class="cr-mode" id="crMode" role="group" aria-label="인쇄 색"><button type="button" data-m="bw">흑백(색칠용)</button><button type="button" data-m="color">색깔</button></span>
+<button type="button" class="cr-btn go" id="crPrintSheet">🖨️ 도안 인쇄</button><button type="button" class="cr-btn" id="crPrintHow">🖨️ 만드는 방법 인쇄</button></div>
+<div class="cr-sheets" id="crSheets"></div>
+<p class="cr-legend">굵은 실선 = 자르는 선 · 파란 점선 = 앞으로 접기(골짜기) · 빨간 점·선 = 뒤로 접기(산) · 빗금 = 풀칠. A4에 '실제 크기'로 인쇄하세요.</p>
+</div>
+</div>
+</section>
+<div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a>{FOOT}</div>
+</main>
+<div id="crPrint"></div>
+<script>{LIB}
+{DESIGNS}
+{APP}</script>
+{HOMEFRAG}
+</body></html>

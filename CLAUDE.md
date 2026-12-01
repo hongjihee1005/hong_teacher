@@ -785,6 +785,14 @@ grade1/ … grade6/
 - **1·2학년 수학 영상(2026-11-29 선생님 요청):** `grade1/math/videos`·`grade2/math/videos`는 '개념 차근차근'(초1~초6 127편) 가운데 그 학년에 맞는 20편씩(`_build/video3/videos1.py`·`videos2.py`, 학년은 작업 브랜치 `_build/video/EPISODES_CONCEPT.md`의 '학년' 칸). 주소는 '차근차근' 재생목록의 '개념차근차근 NNN화'로 맞추고, 아직 올리지 않은 화는 '곧 올라와요'(`ONLY_UPLOADED`). 1·2학년 수학방에 '🎬 수학 원리 돋보기 · 영상' 카드.
 - GitHub Actions '유튜브 영상 가져오기'(`.github/workflows/youtube.yml`)가 한국 시각 매일 아침 6시 17분에 받아 바뀐 것만 main에 올립니다. 바로 맞추려면 Actions에서 Run workflow. 자동 보완 `run_all.py`도 `_build/youtube/`가 바뀌면 페이지를 다시 만듭니다(받기는 하지 않음).
 
+### 교실 도구 › 계절·행사 만들기 (`craft/`, 2026-12-01)
+
+- 선생님 요청: 계절·학교 행사에 맞춘 오리기·접기·만들기 미술 도안. **같은 작품을 1~6학년 단계로**(1·2학년 간단한 도안·색칠 중심 → 3·4학년 조금 복잡한 도안 + 오리기 + 붙이기 → 5·6학년 더 복잡한 도안 + 여러 가지 오리기(가위집·칼집) + 여러 재료). 첫 화면 '교실 도구'·머리 막대 교실 도구 펼침(`apply_theme.py`의 `TOOLS`)에 카드.
+- 메뉴 `craft/index.html`(손으로 고치는 메뉴, 달 10장 — 3·4·5·6·7·9·10·11·12·1·2월, 없는 달은 `a.card.room.wait` '곧 열려요', 고친 뒤 `apply_theme.py`) → 달 쪽 `craft/mNN.html`(학년 고르기 1~6 → 작품 카드 → 완성 모습·준비물·차례·도움말·다른 학년 + A4 도안 미리 보기, 흑백(색칠용)/색깔, 🖨️ 도안 인쇄·만드는 방법 인쇄, `m12.html#treepop-4`로 바로 열기, 고른 학년·색은 localStorage `hj-craft-v1`).
+- 첫 작품(2026-12-01 선생님: '한 작품 6개만 먼저'): 12월 **트리 팝업 카드**(`m12_tree.js`) — A4 세로를 가로로 반 접은 상자 팝업 카드(위 반 뒷벽·아래 반 바닥, 칼선 길이 2d → 앞면 높이 d). 앞면에 붙이는 조각은 앞면(폭 2w·높이 d)보다 작아야 카드를 닫을 때 안 삐져나옴. 1학년 트리 앞면 인쇄 · 2학년 트리·별 조각 · 3학년 상자 2개·장식·겉표지 · 4학년 상자 3개·층마다 겹쳐 붙이는 트리 · 5학년 가위집 층·접는 입체 별·열리는 선물 뚜껑·솜·리본·스팽글 · 6학년 4층·창문 쌍여닫이(칼집, 선생님)·창문 뒤 밤하늘·털실·단추. `m12_snow.js`(눈송이)는 만드는 중이라 아직 쪽에 넣지 않음(`build.py`의 `files`).
+- **`craft/m*.html`을 직접 고치지 마세요.** 원본 `_build/craft/`: 도구 `lib.js`(mm 단위 A4 SVG, 선 약속: 자르는 선 굵은 실선 `k-cut`·골짜기 접기 파란 점선 `k-vf`·산 접기 빨간 점·선 `k-mf`·풀칠 빗금 `k-glue`·펀치 `k-punch`, `CR.F(색)`은 흑백판에서 흰색), 작품 `mNN_<이름>.js`(`CR.add({month,id,name,kind,sum,L})`, `L[1]~L[6]`이 `{time,does,mats,steps,tip,pages:[svg…],done:svg}`), 화면 `page.html`·`page.css`·`app.js`, 달 목록 `build.py`의 `PAGES`. `python3 _build/craft/build.py && python3 _build/theme/apply_content_theme.py craft/m12.html`(자동 보완 `run_all.py`에도 들어 있음). 인쇄는 이름 붙은 쪽 `@page crp{margin:0}`(도안 SVG 안에 여백), 쪽 수 = 도안 `pages` 수인지 Playwright PDF로 확인함.
+- 실제 종이로 오려 접어 보지는 못함 — 선생님이 인쇄해 만들어 보고 고칠 점을 알려 주기로 함.
+
 ### 오늘의 교실 산책 (`today/`, 2026-10-01)
 
 - 첫 화면 제목 아래 '🌟 오늘의 한 줄' 띠와 `today/index.html`(오늘의 사건·명언·명화·명곡·책)은 `_build/today/`에서 만듭니다. **두 파일을 직접 고치지 마세요.**
