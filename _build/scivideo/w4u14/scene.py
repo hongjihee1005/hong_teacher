@@ -34,7 +34,7 @@ from kit_w3u2 import WordScene, text_card
 
 P = {
     "mush": (780, 300), "log": (300, 560),
-    "mold": (900, 450), "dish": (300, 300),
+    "mold": (760, 400), "dish": (300, 300),
     "alga": (960, 540),
     "kimchi": (450, 600), "cheese": (1300, 600),
     "red": (700, 600),
@@ -149,7 +149,7 @@ class W4U14(WordScene):
                         "해캄과 짚신벌레는 동물, 식물, 균류와 다른 생물이에요. 이런 생물을 원생생물이라고 해요.",
                         sub_mean=f"동물 · 식물 · 균류와 다른 생물, {o('원생생물')}")
         ph = F.photo("w4u14/spirogyra", width=6.4).move_to([-3.2, 0.3, 0])
-        self.say("연못에서 건진 해캄", "해캄이에요. 맨눈으로 보면 초록색 실처럼 가는 가닥이 엉켜 있어요.")
+        self.say("해캄을 맨눈으로 봐요", "해캄이에요. 맨눈으로 보면 초록색 실처럼 가는 가닥이 엉켜 있어요.")
         self.play(FadeIn(ph), run_time=0.6)
         c1 = F.caption(ph, g("해캄"), size=36)
         self.play(FadeIn(c1), run_time=0.4)
@@ -244,13 +244,15 @@ class W4U14(WordScene):
                         sub_mean=f"생활의 문제를 해결하는 데 도움을 주는 {o('생명 과학')}")
         ex = [(o("균류"), "곰팡이로", "질병을 치료하는 약"), (o("균류"), "균류로 만든", "생물 농약"),
               (g("원생생물"), "바닷속 원생생물로", "생물 연료"), (b_("세균"), "하수 처리장에서", "오염된 물을 정화")]
-        cards = VGroup(*[text_card(list(x), size=30, w=3.1) for x in ex]).arrange(RIGHT, buff=0.25, aligned_edge=UP)
-        cards.move_to([0, 0.55, 0])
+        cards = VGroup(*[text_card([f"{x[0]} · {x[1]}", x[2]], size=28, w=5.6) for x in ex])
+        VGroup(cards[:2].arrange(RIGHT, buff=0.3), cards[2:].arrange(RIGHT, buff=0.3)).arrange(DOWN, buff=0.25)
+        cards.move_to([0, 0.4, 0])
         self.say("생명 과학이 우리 생활에 이용되는 예",
                  "곰팡이를 이용해 질병을 치료하는 약을 만들고, 균류로 생물 농약을 만들어요. 바닷속 원생생물로 생물 연료를 만들고, 세균을 이용해 하수 처리장에서 오염된 물을 정화해요.")
         self.play(FadeIn(cards, lag_ratio=0.2), run_time=1.0)
         self.settle()
-        nt = text_card([f"생명 과학에서 이용되는 생물도 {g('소중하게')} 다루어요"], size=32).move_to([0, -1.6, 0])
+        self.play(FadeOut(cards), run_time=0.4)
+        nt = text_card([f"생명 과학에서 이용되는 생물도 {g('소중하게')} 다루어요"], size=38).move_to([0, 0.4, 0])
         self.say(f"생물도 {g('생명을 가진 존재')}예요",
                  "생명 과학에서 이용되는 생물도 생명을 가진 존재이므로 소중하게 다루어야 해요.")
         self.play(FadeIn(nt, shift=UP * 0.2), run_time=0.5)
