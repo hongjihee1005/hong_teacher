@@ -14,7 +14,7 @@ from manim import (DOWN, LEFT, RIGHT, UP, Create, Cross, Ellipse, FadeIn, FadeOu
 
 from series_style import BLUE, GREEN, INK, ORANGE, SOFT, M, T, b, g, o
 from division import clear_stage
-from lowkit import LowScene, RED, PURPLE, YELLOW, ten_frame
+from lowkit import LowScene, R, RED, PURPLE, YELLOW, ten_frame
 from conceptkit import pair_card
 
 
@@ -56,8 +56,8 @@ class G1Ep35(LowScene):
 
     def pair(self):
         self.section("10의 짝으로 생각하기")
-        card = pair_card(10, 3, "?", size=80).move_to([-3.0, 0.5, 0])
-        t = M(f"10은 3과 {g('7')}로 가를 수 있어요\n그래서 10 − 3 = {g('7')}", 56).move_to([2.8, 0.5, 0])
+        card = pair_card(10, 3, "?", size=80).move_to([-4.3, 0.5, 0])
+        t = R(M(f"10은 3과 {g('7')}로 가를 수 있어요\n그래서 10 − 3 = {g('7')}", 52), 0.5, -2.2)
         self.say("10은 3과 7", "하나씩 세지 않아도 돼요. 10은 3과 7로 가를 수 있으니, 10에서 3을 빼면 7이 남아요.")
         self.play(FadeIn(card), run_time=0.6)
         self.play(card[4][1].animate.become(T("7", 80, GREEN).move_to(card[4][0])), FadeIn(t), run_time=0.8)

@@ -13,7 +13,7 @@ from manim import (DOWN, LEFT, RIGHT, UP, Create, CurvedArrow, FadeIn, FadeOut, 
 
 from series_style import BLUE, GREEN, INK, ORANGE, SOFT, M, T, b, g, o
 from division import clear_stage
-from lowkit import LowScene, RED, PURPLE, YELLOW, stick10, tens_ones
+from lowkit import LowScene, R, RED, PURPLE, YELLOW, stick10, tens_ones
 
 
 def board(cell=0.48):
@@ -58,11 +58,11 @@ class G1Ep29(LowScene):
 
     def carry(self):
         self.section("69 다음은?")
-        grp = tens_ones(6, 9, h=1.8).move_to([-2.6, 0.8, 0])
+        grp = tens_ones(6, 9, h=1.8).move_to([-4.0, 0.8, 0])
         self.say("69에 하나를 더하면?", "69는 10개씩 묶음 6개와 낱개 9개예요. 낱개를 하나 더하면 어떻게 될까요?")
         self.play(FadeIn(grp), run_time=0.7)
-        new = tens_ones(7, 0, h=1.8).move_to([-2.6, 0.8, 0])
-        t = M(f"낱개 10개 → 묶음 1개 → {g('70')}", 56).move_to([2.8, 0.8, 0])
+        new = tens_ones(7, 0, h=1.8).move_to([-4.0, 0.8, 0])
+        t = R(M(f"낱개 10개 → 묶음 1개 → {g('70')}", 52), 0.8, -1.2)
         self.say(f"낱개 10개는 묶음 하나 → {g('70')}", "낱개가 10개가 되면 10개씩 묶음 하나로 바꿀 수 있어요. 묶음 7개, 70이 돼요.")
         self.play(grp.animate.become(new), FadeIn(t), run_time=1.2)
         self.wait(1.4)

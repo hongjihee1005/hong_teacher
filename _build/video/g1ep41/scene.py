@@ -13,7 +13,7 @@ from manim import (DOWN, LEFT, RIGHT, UP, Create, FadeIn, FadeOut, Indicate, Lag
 
 from series_style import BLUE, GREEN, INK, ORANGE, SOFT, M, T, b, g, o
 from division import clear_stage
-from lowkit import LowScene, RED, PURPLE, YELLOW, cubes
+from lowkit import LowScene, R, RED, PURPLE, YELLOW, cubes
 
 
 class G1Ep41(LowScene):
@@ -70,12 +70,12 @@ class G1Ep41(LowScene):
                 a, bb = 6 + r, 4 + c
                 sq = Square(1.25, fill_color="#FFFFFF", fill_opacity=1, stroke_color=INK, stroke_width=3)
                 cells.add(VGroup(sq, M(f"{a}+{bb}", 32).move_to(sq.get_center() + UP * 0.25), T(str(a + bb), 40, GREEN).move_to(sq.get_center() + DOWN * 0.27)))
-        cells.arrange_in_grid(rows=4, buff=0.04).move_to([-2.4, 0.3, 0])
+        cells.arrange_in_grid(rows=4, buff=0.04).move_to([-3.9, 0.3, 0])
         self.say("덧셈표를 살펴봐요", "덧셈식을 표로 늘어놓았어요. 합이 13인 식을 모두 찾아볼까요?")
         self.play(FadeIn(cells, lag_ratio=0.03), run_time=1.0)
         idx = [r * 4 + c for r in range(4) for c in range(4) if (6 + r) + (4 + c) == 13]
         self.play(*[cells[i][0].animate.set_fill(YELLOW, opacity=0.6) for i in idx], run_time=0.8)
-        t = M(f"9 + 4 · 8 + 5 · 7 + 6 · 6 + 7\n→ 한 수 {b('1 커지고')} 다른 수 {o('1 작아지면')}\n합은 {g('같아요')}", 44).move_to([3.6, 0.3, 0])
+        t = R(M(f"9 + 4 · 8 + 5 · 7 + 6 · 6 + 7\n→ 한 수 {b('1 커지고')} 다른 수 {o('1 작아지면')}\n합은 {g('같아요')}", 44), 0.3, -0.9, 6.6)
         self.say("비스듬한 줄에 13", "비스듬한 줄에 13이 모여 있어요. 한 수가 1 커지고 다른 수가 1 작아지면 합은 같아요.")
         self.play(FadeIn(t), run_time=0.6)
         self.wait(1.6)

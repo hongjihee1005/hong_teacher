@@ -13,7 +13,7 @@ from manim import (DOWN, LEFT, RIGHT, UP, Create, FadeIn, FadeOut, Indicate, Lag
 
 from series_style import BLUE, GREEN, INK, ORANGE, SOFT, M, T, b, g, o
 from division import clear_stage
-from lowkit import LowScene, RED, PURPLE, YELLOW, tens_ones
+from lowkit import LowScene, R, RED, PURPLE, YELLOW, tens_ones
 
 TEN_N = {5: "쉰", 6: "예순", 7: "일흔", 8: "여든", 9: "아흔"}
 TEN_S = {5: "오십", 6: "육십", 7: "칠십", 8: "팔십", 9: "구십"}
@@ -89,10 +89,10 @@ class G1Ep28(LowScene):
 
     def ask_cubes(self):
         self.section("묻고 답하기")
-        grp = tens_ones(5, 6, h=1.9).move_to([-2.6, 0.7, 0])
-        q = M(f"친구: \"연결 모형이 몇 개야?\"", 48).move_to([2.8, 1.5, 0])
-        a1 = M(f"나: \"10개씩 묶음 {b('5개')}, 낱개 {o('6개')}", 48).move_to([2.8, 0.6, 0])
-        a2 = M(f"그래서 {g('56')}개야!\"", 48).move_to([2.8, -0.2, 0])
+        grp = tens_ones(5, 6, h=1.9).move_to([-4.3, 0.7, 0])
+        q = R(M(f"친구: \"연결 모형이 몇 개야?\"", 48), 1.5, -1.6)
+        a1 = R(M(f"나: \"10개씩 묶음 {b('5개')}, 낱개 {o('6개')}", 48), 0.6, -1.6)
+        a2 = R(M(f"그래서 {g('56')}개야!\"", 48), -0.2, -1.6)
         self.say("친구와 묻고 답해요", "친구와 연결 모형의 수를 묻고 답해 볼까요? 친구가 몇 개냐고 물어요.")
         self.play(FadeIn(grp), FadeIn(q), run_time=0.7)
         self.say(f"묶음 5개, 낱개 6개 → {g('56')}", "10개씩 묶음 5개와 낱개 6개니까 56개라고 답해요. 오십육, 쉰여섯.")

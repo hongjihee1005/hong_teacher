@@ -45,7 +45,7 @@ class G1Ep34(LowScene):
         for a in range(1, 6):
             f = ten_frame(10, colors=[RED] * a + [BLUE] * (10 - a), cell=0.42)
             fs.add(VGroup(f, M(f"{a} + {10 - a} = {g('10')}", 40)).arrange(DOWN, buff=0.2))
-        fs.arrange(RIGHT, buff=0.45).move_to([0, 0.6, 0])
+        fs.arrange_in_grid(rows=2, buff=(0.7, 0.35)).move_to([0, 0.5, 0])
         self.say("10칸 틀을 두 색으로 채워요", "10칸 틀을 빨강과 파랑으로 채워 볼까요? 빨강이 하나씩 늘면 파랑은 하나씩 줄어요.")
         self.play(LaggedStart(*[FadeIn(x, shift=UP * 0.2) for x in fs], lag_ratio=0.3), run_time=2.0)
         self.say("1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5", "1 더하기 9, 2 더하기 8, 3 더하기 7, 4 더하기 6, 5 더하기 5. 모두 10이에요.")

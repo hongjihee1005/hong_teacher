@@ -13,7 +13,7 @@ from manim import (DOWN, LEFT, RIGHT, UP, Create, FadeIn, FadeOut, Indicate, Lag
 
 from series_style import BLUE, GREEN, INK, ORANGE, SOFT, M, T, b, g, o
 from division import clear_stage
-from lowkit import LowScene, RED, PURPLE, YELLOW, clock
+from lowkit import LowScene, R, RED, PURPLE, YELLOW, clock
 
 
 class G1Ep39(LowScene):
@@ -37,7 +37,7 @@ class G1Ep39(LowScene):
     def half(self):
         self.section("긴바늘이 반 바퀴")
         m = ValueTracker(0)
-        c = always_redraw(lambda: clock(3, m.get_value(), r=1.9, center=(-2.4, 0.4, 0)))
+        c = always_redraw(lambda: clock(3, m.get_value(), r=1.9, center=(-4.2, 0.4, 0)))
         self.add(c)
         self.say("3시에서 긴바늘이 움직여요", "3시예요. 이제 긴바늘이 천천히 돌아가요. 짧은바늘도 조금씩 움직여요.")
         self.wait(0.6)
@@ -54,10 +54,10 @@ class G1Ep39(LowScene):
 
     def read(self):
         self.section("3시 30분")
-        c = clock(3, 30, r=1.9, center=(-2.4, 0.4, 0))
+        c = clock(3, 30, r=1.9, center=(-4.2, 0.4, 0))
         self.play(FadeIn(c), run_time=0.5)
-        t = M(f"{g('3시 30분')}\n(세 시 삼십 분)", 64).move_to([3.0, 0.6, 0])
-        note = M(f"짧은바늘이 3과 4 사이면\n{o('앞의 수 3')}을 읽어요", 44).move_to([3.0, -1.2, 0])
+        t = R(M(f"{g('3시 30분')}\n(세 시 삼십 분)", 60), 0.8, -1.6)
+        note = R(M(f"짧은바늘이 3과 4 사이면\n{o('앞의 수 3')}을 읽어요", 44), -1.0, -1.6)
         self.say(f"{g('3시 30분')}", "이 시각은 3시 30분이에요. 세 시 삼십 분이라고 읽어요.")
         self.play(FadeIn(t), run_time=0.6)
         self.say("앞의 수를 읽어요", "짧은바늘이 3과 4 사이에 있을 때는 앞의 수 3을 읽어요. 4시가 아니에요.")
@@ -68,8 +68,8 @@ class G1Ep39(LowScene):
 
     def set_time(self):
         self.section("10시 30분 나타내기")
-        c = clock(10, 30, r=1.9, center=(-2.4, 0.4, 0))
-        steps = VGroup(M(f"① 긴바늘을 {b('6')}에", 48), M(f"② 짧은바늘을 {o('10과 11 사이')}에", 48)).arrange(DOWN, buff=0.4, aligned_edge=LEFT).move_to([3.0, 0.6, 0])
+        c = clock(10, 30, r=1.9, center=(-4.2, 0.4, 0))
+        steps = VGroup(M(f"① 긴바늘을 {b('6')}에", 48), M(f"② 짧은바늘을 {o('10과 11 사이')}에", 48)).arrange(DOWN, buff=0.4, aligned_edge=LEFT).move_to([0, 0.6, 0]).align_to([-1.6, 0, 0], LEFT)
         self.say("10시 30분을 나타내요", "10시 30분을 시계에 나타내 볼까요? 긴바늘을 6에 두고, 짧은바늘을 10과 11 사이 가운데에 둬요.")
         self.play(FadeIn(c), FadeIn(steps[0]), run_time=0.7)
         self.play(FadeIn(steps[1]), run_time=0.6)

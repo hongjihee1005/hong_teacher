@@ -14,7 +14,7 @@ import numpy as np
 
 from series_style import BLUE, GREEN, INK, ORANGE, SOFT, M, T, b, g, o
 from division import clear_stage
-from lowkit import LowScene, RED, PURPLE, YELLOW, clock
+from lowkit import LowScene, R, RED, PURPLE, YELLOW, clock
 
 
 class G1Ep38(LowScene):
@@ -37,7 +37,7 @@ class G1Ep38(LowScene):
 
     def hands(self):
         self.section("시계의 두 바늘")
-        c = clock(3, 0, r=1.9, center=(-2.4, 0.4, 0))
+        c = clock(3, 0, r=1.9, center=(-4.2, 0.4, 0))
         self.say("시계에는 바늘이 두 개", "시계를 볼까요? 시계에는 바늘이 두 개 있어요.")
         self.play(FadeIn(c), run_time=0.6)
         l1 = M(f"{o('짧은바늘')}: 몇 시인지", 50).move_to([3.0, 1.0, 0])
@@ -51,7 +51,7 @@ class G1Ep38(LowScene):
 
     def three(self):
         self.section("3시")
-        c = clock(3, 0, r=1.9, center=(-2.4, 0.4, 0))
+        c = clock(3, 0, r=1.9, center=(-4.2, 0.4, 0))
         self.play(FadeIn(c), run_time=0.5)
         t1 = M(f"긴바늘 → {b('12')}", 52).move_to([3.0, 1.3, 0])
         t2 = M(f"짧은바늘 → {o('3')}", 52).move_to([3.0, 0.4, 0])
@@ -68,12 +68,12 @@ class G1Ep38(LowScene):
 
     def set_nine(self):
         self.section("9시를 나타내기")
-        c = clock(12, 0, r=1.9, center=(-2.4, 0.4, 0))
+        c = clock(12, 0, r=1.9, center=(-4.2, 0.4, 0))
         self.say("9시를 시계에 나타내요", "9시를 시계에 나타내 볼까요? 긴바늘은 12에 두고, 짧은바늘을 9로 돌려요.")
         self.play(FadeIn(c), run_time=0.5)
-        c9 = clock(9, 0, r=1.9, center=(-2.4, 0.4, 0))
+        c9 = clock(9, 0, r=1.9, center=(-4.2, 0.4, 0))
         self.play(c.animate.become(c9), run_time=1.2)
-        t = M(f"긴바늘 {b('12')}, 짧은바늘 {o('9')} → {g('9시')}", 50).move_to([3.0, 0.4, 0])
+        t = R(M(f"긴바늘 {b('12')}, 짧은바늘 {o('9')} → {g('9시')}", 50), 0.4, -1.6)
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.4)
         self.settle()

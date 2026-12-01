@@ -230,3 +230,10 @@ def place_table(digits, heads, cols, w=2.0, size=84):
         hd = Rectangle(width=w, height=0.6, fill_color=cols[k], fill_opacity=0.25, stroke_color=INK, stroke_width=3).next_to(box, UP, buff=0)
         g_.add(VGroup(hd, T(heads[k], 32, INK).move_to(hd), box, T(str(digits[k]), size, cols[k]).move_to(box)))
     return g_.arrange(RIGHT, buff=0)
+
+
+def R(mob, y, x0=-0.8, wmax=7.2):
+    """오른쪽 글: 왼쪽 끝을 x0에 맞추고 너무 길면 줄임"""
+    if mob.width > wmax:
+        mob.scale(wmax / mob.width)
+    return mob.move_to([0, y, 0]).align_to([x0, 0, 0], LEFT)

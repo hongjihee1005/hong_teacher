@@ -57,9 +57,9 @@ class G1Ep30(LowScene):
 
     def sign(self):
         self.section("부등호로 나타내기")
-        e1 = VGroup(T("63", 110, BLUE), T(">", 110, GREEN), T("58", 110, ORANGE)).arrange(RIGHT, buff=0.5).move_to([0, 1.4, 0])
+        e1 = VGroup(T("63", 110, BLUE), T(">", 110, GREEN), T("58", 110, ORANGE)).arrange(RIGHT, buff=0.4).move_to([-3.4, 0.9, 0])
         r1 = M(f"63은 58보다 {b('큽니다')}", 54).next_to(e1, DOWN, buff=0.3)
-        e2 = VGroup(T("58", 110, ORANGE), T("<", 110, GREEN), T("63", 110, BLUE)).arrange(RIGHT, buff=0.5).move_to([0, -0.6, 0])
+        e2 = VGroup(T("58", 110, ORANGE), T("<", 110, GREEN), T("63", 110, BLUE)).arrange(RIGHT, buff=0.4).move_to([3.4, 0.9, 0])
         r2 = M(f"58은 63보다 {o('작습니다')}", 54).next_to(e2, DOWN, buff=0.3)
         self.say(f"> 와 &lt; 를 써요", "두 수의 크기를 비교할 때는 부등호를 써요.")
         self.play(Write(e1), run_time=0.8)
