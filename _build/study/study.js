@@ -69,7 +69,11 @@ window.STUDY = function (G) {
     ins.forEach(function (x) { x.oninput = chk; x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var j = ins.indexOf(x); if (ins[j + 1]) ins[j + 1].focus() } } });
     if ((R[ymd] || {})[key]) ins.forEach(function (x) { x.value = x.dataset.t; x.parentNode.classList.add('ok') });
   }
-  function pic(e, cls) { return e ? '<span class="' + (cls || 'sd-pic') + '" aria-hidden="true">' + esc(e) + '</span>' : '' }   // 낱말 옆 그림(이모지, data/pics.txt)
+  function pic(e, cls) {
+    if (!e) return '';
+    if (e.indexOf('fig:') === 0) { var f = window.FIG && FIG[e.slice(4)]; return f ? '<span class="' + (cls ? 'sdp-fig' : 'sd-fig') + '" aria-hidden="true">' + f() + '</span>' : '' }   // 수학 낱말: 그림 수학 사전 그림
+    return '<span class="' + (cls || 'sd-pic') + '" aria-hidden="true">' + esc(e) + '</span>';
+  }   // 낱말 옆 그림(이모지, data/pics.txt)
   function say(t) { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u) } catch (e) {} }
 
   function load(s) {
@@ -165,11 +169,12 @@ window.STUDY = function (G) {
   function bx(t, n) { return '<div class="sdp-bxs">' + rows(t, n).map(function (r) { return boxRow(r, n, 1) + boxRow('', n) }).join('') + '</div>' }
   function copyPage(s, cell) {
     var o = day(s), box = G <= 2, c = cell || 13.5, nTag = Math.floor((182 - 15) / c), nFull = Math.floor(182 / c), no = 1;
-    var tw = function (t, tag) { return box ? bx(t, tag ? nTag : nFull) : tr(t) };
+    var nFig = Math.floor((182 - 23) / c);   // 수학 그림이 있는 줄은 왼쪽 칸이 넓음(20mm)
+    var tw = function (t, tag) { return box ? bx(t, tag === 2 ? nFig : tag ? nTag : nFull) : tr(t) };
     var last = CIR[K.length - 1];
     var h = '<div class="ar-sheet sd-sh sdp b' + Math.ceil(G / 2) + (box ? ' box' : '') + '" data-s="' + s + '" style="--bx:' + c + 'mm">' + head(s, '② ~ ' + last + ' 흐린 글씨를 따라 쓰고, 아래 빈 ' + (box ? '칸' : '줄') + '에 한 번 더 써요 (속담' + (o.s ? '·사자성어' : '') + '는 뜻을 써요)', '');
     h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 교과 낱말과 뜻</p>';
-    o.w.forEach(function (w) { h += '<div class="sdp-row"><span class="sdp-lc"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + pic(w.pic, 'sdp-pic') + '</span>' + tw(w.w + (box ? ' ' : '\u2003') + w.m, 1) + '</div>' });
+    o.w.forEach(function (w) { var fg = w.pic.indexOf('fig:') === 0; h += '<div class="sdp-row' + (fg ? ' fg' : '') + '"><span class="sdp-lc"><span class="sdp-tag">' + esc(D0.name[w.sb]) + '</span>' + pic(w.pic, 'sdp-pic') + '</span>' + tw(w.w + (box ? ' ' : '\u2003') + w.m, fg ? 2 : 1) + '</div>' });
     h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 속담 <span class="sdp-say">' + esc(o.p[0]) + '</span></p>' + tw(o.p[1]);
     if (o.s) h += '<p class="sdp-h"><b>' + CIR[no++] + '</b> 사자성어 <span class="sdp-say">' + esc(o.s[0]) + '</span> <small><span class="sdp-hz">' + esc(o.s[1]) + '</span> · ' + esc(o.s[3]) + '</small></p>' + tw(o.s[2]);
     if (o.e.length) {

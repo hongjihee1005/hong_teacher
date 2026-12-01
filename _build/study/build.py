@@ -117,17 +117,31 @@ def pics():
     return out
 
 
+MD = ROOT / '_build' / 'mathdict'
+
+
+def mdfigs():
+    """수학 낱말 그림: 그림 수학 사전(terms.py)에 같은 낱말이 있으면 그 그림(figs.js의 FIG[키]) — 2026-12-01 선생님 '교과 낱말에도 넣을 수 있는 거 넣어 줘'."""
+    ns = {}; exec((MD / 'terms.py').read_text(encoding='utf-8'), ns)
+    return {t['w']: t['fig'] for t in ns['TERMS'] if t['fig']}
+
+
+def picfor(k, w, P, F):
+    if k == 'math' and w in F: return 'fig:' + F[w]
+    return P.get(w, '')
+
+
 def page(g, W, prov, saja, EW):
     rd = lambda p: p.read_text(encoding='utf-8')
-    a, b = RANGE[g]; P = pics()
-    sd = {'subj': [[k, [[SPACE.get(w, w), clean(m), P.get(w, '')] for w, m in W[(k, g)]]] for k in SUBJ[g]], 'name': NAME,
+    a, b = RANGE[g]; P = pics(); F = mdfigs()
+    sd = {'subj': [[k, [[SPACE.get(w, w), clean(m), picfor(k, w, P, F)] for w, m in W[(k, g)]]] for k in SUBJ[g]], 'name': NAME,
           'prov': [[clean(x), clean(y)] for x, y in prov[a:b]], 'saja': [[x[0], x[1], clean(x[2]), x[3]] for x in saja[a:b]] if SAJA[g] else [],
           'en': [[w, m, P.get('en:' + w, '')] for n in EN[g] for w, m in EW[n]]}
     data = json.dumps(sd, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': intro(g), 'DESC': f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', 'MAIN': rd(HERE / 'study.html'),
-           'CSS': rd(AR / 'page.css').replace('{ACC}', '#2B6FB8') + '\n' + rd(HERE / 'study.css'), 'HEADSNIP': rd(OG / 'head_snip.html'),
+           'CSS': rd(AR / 'page.css').replace('{ACC}', '#2B6FB8') + '\n' + rd(HERE / 'study.css') + '\n' + ''.join(l + '\n' for l in rd(MD / 'dict.css').splitlines() if l.startswith('.fd-')), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '날마다 조금씩 익히는 일일학습 자료입니다.'),
-           'SKILLS': rd(AR / 'skills.js') + '\nwindow.SD=' + data + ';\n' + rd(HERE / 'study.js'), 'PAGE': json.dumps({'study': g}), 'APP': rd(AR / 'app.js'),
+           'SKILLS': rd(AR / 'skills.js') + '\n' + rd(MD / 'figs.js') + '\nwindow.SD=' + data + ';\n' + rd(HERE / 'study.js'), 'PAGE': json.dumps({'study': g}), 'APP': rd(AR / 'app.js'),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
     s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(AR / 'page.html'))
     s = s.replace(' · 기초연산 · 공통 · 초등교사 홍지희', ' · 기초 학습 · 초등교사 홍지희').replace('aria-label="기초연산 영역"', 'aria-label="학년 고르기"')
