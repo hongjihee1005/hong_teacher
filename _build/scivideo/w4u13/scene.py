@@ -37,7 +37,7 @@ import firstkit as F
 from kit_w3u2 import WordScene, text_card
 
 P = {
-    "up_rock": (700, 750), "up_narrow": (1000, 500),
+    "up_rock": (350, 300), "up_narrow": (1000, 500),
     "down_sand": (500, 800), "down_wide": (1100, 550),
     "crater": (960, 330), "ash": (960, 130), "lava": (1250, 700),
     "granite": (560, 540), "basalt": (1360, 540),
@@ -209,7 +209,7 @@ class W4U13(WordScene):
         self.play(FadeIn(p1), FadeIn(c1), run_time=0.6)
         self.say(f"{o('강 상류')}: 강폭이 좁고 경사가 급해요",
                  "강 상류는 강폭이 좁고 강의 경사가 급해요. 물이 빠르게 흐르고, 커다란 바위와 모난 돌이 많아요.")
-        a1, t1 = F.callout(p1, P["up_rock"], "커다란 바위", to=(1.0, 1.0), size=30)
+        a1, t1 = F.callout(p1, P["up_rock"], "커다란 바위", to=(1.7, 0.2), size=30)
         self.play(GrowArrow(a1), FadeIn(t1), run_time=0.5)
         self.settle()
         self.play(FadeIn(p2), FadeIn(c2), run_time=0.6)
