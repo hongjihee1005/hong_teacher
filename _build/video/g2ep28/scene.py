@@ -91,7 +91,7 @@ class G2Ep28(LowScene):
 
     def same(self):
         self.section("같은 숫자, 다른 값")
-        n = VGroup(*[T("5", 150, c) for c in CL]).arrange(RIGHT, buff=0.15).move_to([0, 1.2, 0])
+        n = VGroup(*[T("5", 150, c) for c in CL]).arrange(RIGHT, buff=0.7).move_to([0, 1.2, 0])
         labs = VGroup(*[T(v, 46, c) for v, c in zip(["5000", "500", "50", "5"], CL)])
         for k in range(4):
             labs[k].next_to(n[k], DOWN, buff=0.3)

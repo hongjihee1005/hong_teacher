@@ -36,14 +36,14 @@ class G1Ep24(LowScene):
 
     def thirty_four(self):
         self.section("묶음과 낱개로 세기")
-        grp = tens_ones(3, 4, h=2.4).move_to([-2.4, 0.7, 0])
+        grp = tens_ones(3, 4, h=2.4).move_to([-4.2, 0.7, 0])
         self.say("모두 몇 개일까요?", "10개씩 묶음과 낱개가 있어요. 모두 몇 개일까요?")
         self.play(FadeIn(grp[0], lag_ratio=0.3), run_time=0.8)
         self.play(FadeIn(grp[1], lag_ratio=0.2), run_time=0.6)
-        t1 = M(f"10, 20, {b('30')} … 31, 32, 33, {g('34')}", 54).move_to([2.8, 1.2, 0])
+        t1 = M(f"10, 20, {b('30')} … 31, 32, 33, {g('34')}", 48).move_to([2.2, 1.5, 0])
         self.say("10씩 세고 이어서 하나씩", "묶음은 10씩 세어요. 10, 20, 30. 이어서 낱개를 하나씩 31, 32, 33, 34.")
         self.play(FadeIn(t1), run_time=0.6)
-        n = T("34", 140, GREEN).move_to([2.8, -0.3, 0])
+        n = T("34", 140, GREEN).move_to([2.2, 0.0, 0])
         r = M(f"{b('삼십사')}, {o('서른넷')}", 56).next_to(n, DOWN, buff=0.2)
         self.say(f"{g('34')}: 삼십사, 서른넷", "모두 34개예요. 삼십사 또는 서른넷이라고 읽어요.")
         self.play(Write(n), FadeIn(r), run_time=0.8)

@@ -18,6 +18,21 @@ from lowkit import (LowScene, RED, PURPLE, YELLOW, blocks, bar, cube, cubes, dot
                     tens_ones, unit1, cube1000, place_table, vcalc, clock, ten_frame)
 
 
+def band(start_h, start_m, end_h, end_m, x0=-5.6, x1=5.6, y=0.0, h0=None, h1=None):
+    """시간 띠: h0시 ~ h1시를 10분 칸으로, start~end 색칠"""
+    h0 = start_h if h0 is None else h0
+    h1 = (end_h + (1 if end_m else 0)) if h1 is None else h1
+    n = (h1 - h0) * 6
+    w = (x1 - x0) / n
+    cells = VGroup()
+    s = (start_h - h0) * 6 + start_m // 10
+    e = (end_h - h0) * 6 + end_m // 10
+    for k in range(n):
+        cells.add(Rectangle(width=w, height=0.6, fill_color=GREEN if s <= k < e else "#FFFFFF", fill_opacity=0.6 if s <= k < e else 1, stroke_color=INK, stroke_width=2).move_to([x0 + w * (k + 0.5), y, 0]))
+    labs = VGroup(*[T(f"{h0 + j}시", 28, INK).move_to([x0 + w * 6 * j, y + 0.55, 0]) for j in range(h1 - h0 + 1)])
+    return VGroup(cells, labs)
+
+
 import math
 import numpy as np
 
@@ -52,21 +67,6 @@ class G2Ep48(LowScene):
     EP_NO = 48
     EP_TITLE = "걸린 시간"
     OUT_DIR = HERE
-
-
-def band(start_h, start_m, end_h, end_m, x0=-5.6, x1=5.6, y=0.0, h0=None, h1=None):
-    """시간 띠: h0시 ~ h1시를 10분 칸으로, start~end 색칠"""
-    h0 = start_h if h0 is None else h0
-    h1 = (end_h + (1 if end_m else 0)) if h1 is None else h1
-    n = (h1 - h0) * 6
-    w = (x1 - x0) / n
-    cells = VGroup()
-    s = (start_h - h0) * 6 + start_m // 10
-    e = (end_h - h0) * 6 + end_m // 10
-    for k in range(n):
-        cells.add(Rectangle(width=w, height=0.6, fill_color=GREEN if s <= k < e else "#FFFFFF", fill_opacity=0.6 if s <= k < e else 1, stroke_color=INK, stroke_width=2).move_to([x0 + w * (k + 0.5), y, 0]))
-    labs = VGroup(*[T(f"{h0 + j}시", 28, INK).move_to([x0 + w * 6 * j, y + 0.55, 0]) for j in range(h1 - h0 + 1)])
-    return VGroup(cells, labs)
 
     def construct(self):
         self.opening()

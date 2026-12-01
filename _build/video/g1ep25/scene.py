@@ -62,7 +62,7 @@ class G1Ep25(LowScene):
 
     def table(self):
         self.section("수 배열표")
-        bd = board(0.6).move_to([0, 0.5, 0])
+        bd = board(0.82).move_to([0, 0.4, 0])
         self.say("1부터 50까지 수 배열표", "1부터 50까지 수를 순서대로 늘어놓은 수 배열표예요.")
         self.play(FadeIn(bd, lag_ratio=0.01), run_time=1.6)
         row = SurroundingRectangle(VGroup(*bd[20:30]), color=BLUE, buff=0.05)

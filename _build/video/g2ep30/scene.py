@@ -63,19 +63,19 @@ class G2Ep30(LowScene):
     def table(self):
         self.section("자리 표로 비교")
         def row(num, y):
-            g_ = place_table([int(c) for c in num], HEADS, CL, w=1.3, size=64).scale(0.85).move_to([-1.0, y, 0])
+            g_ = place_table([int(c) for c in num], HEADS, CL, w=1.3, size=64).scale(0.75).move_to([-2.2, y, 0])
             return g_
-        r1 = row("6347", 1.3)
-        r2 = row("6392", -0.6)
+        r1 = row("6347", 1.5)
+        r2 = row("6392", -0.5)
         self.say("6347과 6392", "6347과 6392를 자리 표에 써서 비교해 볼까요?")
         self.play(FadeIn(r1), FadeIn(r2), run_time=0.7)
         marks = [(0, "같음", SOFT), (1, "같음", SOFT), (2, "4와 9", RED)]
         for k, txt, col in marks:
-            m = T(txt, 32, col).move_to([r1[k].get_x(), 0.35, 0])
+            m = T(txt, 30, col).move_to([r1[k].get_x(), 0.5, 0])
             self.play(Indicate(r1[k][3]), Indicate(r2[k][3]), FadeIn(m), run_time=0.5)
-        t = M(f"십의 자리에서 결정 → {g('6392')}가 더 커요", 50).move_to([4.2, 0.4, 0])
+        t = M(f"십의 자리에서 결정\n→ {g('6392')}가 더 커요", 50).move_to([3.6, 0.5, 0])
         self.say("십의 자리에서", "천의 자리도, 백의 자리도 같아요. 십의 자리에서 9가 4보다 크니까 6392가 더 커요. 일의 자리는 볼 필요가 없어요.")
-        self.play(FadeIn(t.scale(0.8)), run_time=0.5)
+        self.play(FadeIn(t), run_time=0.5)
         self.wait(1.4)
         self.settle()
         clear_stage(self, 0.5)

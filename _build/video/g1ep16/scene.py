@@ -83,8 +83,8 @@ class G1Ep16(LowScene):
         card = VGroup(RoundedRectangle(width=1.6, height=2.0, corner_radius=0.2, fill_color="#FFFFFF", fill_opacity=1, stroke_color=GREEN, stroke_width=6),
                       T("3", 100, GREEN))
         card[1].move_to(card[0])
-        card.move_to([-5.0, 0.5, 0])
-        eqs = VGroup(*[M(f"{a} − {a - 3} = {g('3')}", 56) for a in range(3, 10)]).arrange_in_grid(rows=3, buff=(0.9, 0.35)).move_to([1.2, 0.4, 0])
+        card.move_to([-5.6, 0.5, 0])
+        eqs = VGroup(*[M(f"{a} − {a - 3} = {g('3')}", 50) for a in range(3, 10)]).arrange_in_grid(rows=3, buff=(0.6, 0.35)).move_to([1.0, 0.4, 0])
         self.say("이번에는 3을 골랐어요", "이번에는 3을 골랐어요. 계산한 값이 3이 되는 뺄셈식을 만들어 볼까요?")
         self.play(FadeIn(card), run_time=0.5)
         self.play(LaggedStart(*[FadeIn(e) for e in eqs], lag_ratio=0.2), run_time=1.6)
