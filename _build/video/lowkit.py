@@ -27,6 +27,26 @@ class LowScene(EpisodeScene):
         self.hide_chip()
         return super().closing(*a, **k)
 
+    def qa(self, sec, q, sub, narr, a, asub, anarr, qsize=70, asize=60, qy=1.0, ay=-1.1, pic=None, last=False):
+        """해 볼까요: 문제(글, 그림 pic 선택) → 생각해 보세요 5초 → 답"""
+        from manim import FadeIn as _F
+        from division import clear_stage as _cs
+        self.section(sec)
+        qq = M(q, qsize).move_to([0, qy, 0])
+        self.say(sub, narr)
+        self.play(*([_F(pic)] if pic is not None else []), _F(qq), run_time=0.6)
+        self.wait(0.6)
+        self.pause_screen(5)
+        self.settle()
+        aa = M(a, asize).move_to([0, ay, 0])
+        self.say(asub, anarr)
+        self.play(_F(aa), run_time=0.5)
+        self.wait(1.4)
+        self.settle()
+        _cs(self, 0.6)
+        if last:
+            self.hide_chip()
+
 
 def cube(color=BLUE, s=0.55):
     """연결 모형 한 칸(앞면 + 윗면 꼭지)"""
@@ -103,3 +123,90 @@ def tens_ones(tens, ones, tcol=BLUE, ocol=ORANGE, h=2.2):
         u.arrange_in_grid(rows=2 if ones > 5 else 1, buff=0.1)
         u.next_to(g, RIGHT, buff=0.45) if tens else None
     return VGroup(g, u)
+
+
+# ── 2학년 부품 (2026-12-01) ──
+def flat100(color=GREEN, s=1.3):
+    """백 모형(10×10 판)"""
+    from manim import Line as _L
+    sq = Square(s, fill_color=color, fill_opacity=0.85, stroke_color=INK, stroke_width=3)
+    ls = VGroup()
+    for k in range(1, 10):
+        d = -s / 2 + s * k / 10
+        ls.add(_L([d, -s / 2, 0], [d, s / 2, 0], color=INK, stroke_width=1),
+               _L([-s / 2, d, 0], [s / 2, d, 0], color=INK, stroke_width=1))
+    return VGroup(sq, ls)
+
+
+def blocks(h, t, o, s=1.3, hcol=GREEN, tcol=BLUE, ocol=ORANGE):
+    """백·십·일 모형 → VGroup(백들, 십들, 일들). 십 막대 높이 = 백 판 한 변"""
+    fl = VGroup(*[flat100(hcol, s) for _ in range(h)])
+    if h:
+        fl.arrange_in_grid(rows=1 if h <= 4 else 2, buff=0.15)
+    st = VGroup(*[stick10(tcol, s / 10 * 1.1, s) for _ in range(t)])
+    if t:
+        st.arrange(RIGHT, buff=0.1)
+    un = VGroup(*[unit1(ocol, s / 10 * 1.4) for _ in range(o)])
+    if o:
+        un.arrange_in_grid(rows=2 if o > 5 else 1, buff=0.06)
+    parts = [p for p in (fl, st, un) if len(p)]
+    VGroup(*parts).arrange(RIGHT, buff=0.4, aligned_edge=DOWN)
+    return VGroup(fl, st, un)
+
+
+def ruler(n=10, unit=1.0, x0=-5.0, y=0.0, size=26, h=0.7):
+    """n cm 자: 반환 VGroup(몸통, 눈금, 숫자), .x(v)"""
+    from manim import Line as _L
+    body = Rectangle(width=n * unit + 0.6, height=h, fill_color="#F7E7B4", fill_opacity=1, stroke_color=INK, stroke_width=3)
+    body.move_to([x0 + n * unit / 2, y, 0])
+    top = y + h / 2
+    tk, lb = VGroup(), VGroup()
+    for v in range(n + 1):
+        x = x0 + v * unit
+        tk.add(_L([x, top, 0], [x, top - h * 0.45, 0], color=INK, stroke_width=3))
+        lb.add(T(str(v), size, INK).move_to([x, top - h * 0.7, 0]))
+        if v < n:
+            xm = x + unit / 2
+            tk.add(_L([xm, top, 0], [xm, top - h * 0.28, 0], color=INK, stroke_width=2))
+    g = VGroup(body, tk, lb)
+    g.x = lambda v: x0 + v * unit
+    g.top = top
+    return g
+
+
+def bar(w, color=BLUE, h=0.4):
+    """길이 막대(색 테이프·종이띠)"""
+    return Rectangle(width=w, height=h, fill_color=color, fill_opacity=0.9, stroke_color=INK, stroke_width=3)
+
+
+def vcalc(a, c, res=None, op="+", carry=False, borrow=False, size=90):
+    """두 자리 수 세로셈. 반환 VGroup(식, 선, [답 줄], [표시]) — 답 줄은 (부호칸, 십, 일)
+    carry: 십의 자리 위에 작은 빨간 1 / borrow: 십의 자리 숫자에 빗금 + 위에 (십-1), 일의 자리 위에 10"""
+    def row(v, sign=""):
+        s = f"{v:>2}"
+        sg = T(sign or "+", size, INK)
+        if not sign:
+            sg.set_opacity(0)
+        d0 = T(s[0] if s[0] != " " else "0", size, BLUE)
+        if s[0] == " ":
+            d0.set_opacity(0)
+        return VGroup(sg, d0, T(s[1], size, ORANGE)).arrange(RIGHT, buff=0.25)
+    r1, r2 = row(a), row(c, op)
+    g_ = VGroup(r1, r2).arrange(DOWN, buff=0.15, aligned_edge=RIGHT)
+    ln = Line(g_.get_corner(DOWN + LEFT) + DOWN * 0.15, g_.get_corner(DOWN + RIGHT) + DOWN * 0.15, color=INK, stroke_width=5)
+    out = VGroup(g_, ln)
+    if res is not None:
+        r3 = row(res)
+        r3[1].set_color(GREEN); r3[2].set_color(GREEN)
+        r3.next_to(ln, DOWN, buff=0.2).align_to(g_, RIGHT)
+        out.add(r3)
+    mk = VGroup()
+    if carry:
+        mk.add(T("1", int(size * 0.5), RED).next_to(r1[1], UP, buff=0.08))
+    if borrow:
+        t = int(f"{a:>2}"[0])
+        sl = Line(r1[1].get_corner(DOWN + LEFT), r1[1].get_corner(UP + RIGHT), color=RED, stroke_width=5)
+        mk.add(sl, T(str(t - 1), int(size * 0.5), RED).next_to(r1[1], UP, buff=0.08),
+               T("10", int(size * 0.45), RED).next_to(r1[2], UP, buff=0.08))
+    out.add(mk)
+    return out
