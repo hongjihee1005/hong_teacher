@@ -107,12 +107,12 @@ class G2Ep45(LowScene):
 
     def digital(self):
         self.section("디지털시계와 견주기")
-        ck = clk(4, 17, 1.6, (-3.2, 0.4, 0))
+        ck = clk(4, 17, 1.4, (-3.2, 0.65, 0))
         dg = VGroup(RoundedRectangle(width=3.6, height=1.6, corner_radius=0.2, fill_color=INK, fill_opacity=1, stroke_width=0), T("4:17", 90, "#7CFC9A"))
-        dg[1].move_to(dg[0]); dg.move_to([2.8, 0.4, 0])
+        dg[1].move_to(dg[0]); dg.move_to([2.8, 0.65, 0])
         self.say("4:17", "디지털시계에는 4:17로 나타나요. 앞의 4는 시, 뒤의 17은 분이에요. 두 시계가 같은 시각을 나타내요.")
         self.play(FadeIn(ck), FadeIn(dg), run_time=0.7)
-        t = M("쌍점(:) 앞은 시, 뒤는 분", 50).move_to([0, -1.5, 0])
+        t = M("쌍점(:) 앞은 시, 뒤는 분", 50).move_to([0, -1.6, 0])
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.4)
         self.settle()

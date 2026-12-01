@@ -78,9 +78,9 @@ class G2Ep27(LowScene):
         self.section("여러 가지로 몇천 나타내기")
         bills = VGroup()
         for _ in range(3):
-            bl = VGroup(RoundedRectangle(width=1.9, height=0.95, corner_radius=0.1, fill_color="#B8D9B0", fill_opacity=1, stroke_color=INK, stroke_width=3), T("1000", 34, INK))
+            bl = VGroup(RoundedRectangle(width=1.7, height=0.75, corner_radius=0.1, fill_color="#B8D9B0", fill_opacity=1, stroke_color=INK, stroke_width=3), T("1000", 34, INK))
             bl[1].move_to(bl[0]); bills.add(bl)
-        bills.arrange(DOWN, buff=0.12).move_to([-3.6, 0.9, 0])
+        bills.arrange(DOWN, buff=0.1).move_to([-3.6, 1.25, 0])
         l1 = T("천 원짜리 3장 = 3000원", 36, INK).next_to(bills, DOWN, buff=0.25)
         self.say("천 원짜리 3장", "3000을 여러 가지로 나타내 볼까요? 천 원짜리 지폐 3장은 3000원이에요.")
         self.play(FadeIn(bills, lag_ratio=0.2), FadeIn(l1), run_time=0.8)
