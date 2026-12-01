@@ -13,7 +13,8 @@ from manim import DOWN, LEFT, RIGHT, UP, FadeIn, Indicate, LaggedStart, VGroup, 
 
 from series_style import BLUE, GREEN, INK, ORANGE, M, T, b, g, o
 from division import clear_stage
-from lowkit import LowScene, RED, PURPLE, cubes, dot, dots
+from lowkit import LowScene, RED, PURPLE, YELLOW, cubes, dot, dots
+from manim import RoundedRectangle, Rectangle, SurroundingRectangle, Create
 
 NATIVE = ["하나", "둘", "셋", "넷", "다섯"]
 SINO = ["일", "이", "삼", "사", "오"]
@@ -29,8 +30,10 @@ class G1Ep01(LowScene):
         self.opening()
         self.bag()
         self.five()
+        self.mine()
         self.pick()
         self.practice()
+        self.practice2()
         self.closing(f"하나씩 짚으며 세고, {b('마지막에 센 수')}가 개수예요\n1 하나 · 2 둘 · 3 셋 · 4 넷 · 5 다섯",
                      next_preview="1학년 2화 · 6부터 9까지 어떻게 셀까?")
         self.wait(0.5)
@@ -111,6 +114,44 @@ class G1Ep01(LowScene):
         self.say(f"{g('4개')}", "하나, 둘, 셋, 넷. 마지막에 센 수가 넷이니까 4개예요. 색이 달라도 모두 함께 세어요.")
         self.play(LaggedStart(*[FadeIn(n) for n in nums], lag_ratio=0.3), run_time=1.2)
         self.play(FadeIn(a), run_time=0.5)
+        self.wait(1.4)
+        self.settle()
+        clear_stage(self, 0.6)
+        self.hide_chip()
+
+    def mine(self):
+        self.section("내 필통 속 물건")
+        case = RoundedRectangle(width=9.0, height=2.6, corner_radius=0.4, stroke_color=INK, stroke_width=5, fill_color="#FFFFFF", fill_opacity=0.6).move_to([0, 0.9, 0])
+        items = VGroup(*[Rectangle(width=0.22, height=1.7, fill_color=c, fill_opacity=1, stroke_color=INK, stroke_width=3)
+                         for c in [ORANGE, BLUE, GREEN, RED, PURPLE]]).arrange(RIGHT, buff=0.75).move_to(case)
+        self.say("내 필통에는 색연필이 몇 자루?", "이번에는 내 필통 속 물건을 세어 볼까요? 필통에 색연필이 들어 있어요. 몇 자루일까요?")
+        self.play(FadeIn(case), LaggedStart(*[FadeIn(i, shift=DOWN * 0.2) for i in items], lag_ratio=0.15), run_time=1.2)
+        for k, it in enumerate(items):
+            n = T(NATIVE[k], 44, BLUE).next_to(it, DOWN, buff=0.55)
+            self.play(Indicate(it, scale_factor=1.15, color=GREEN), FadeIn(n), run_time=0.5)
+        t = M(f"다섯 → {b('5')}자루", 64).move_to([0, -2.0, 0])
+        self.say(f"다섯 → {b('5')}", "하나, 둘, 셋, 넷, 다섯. 색연필은 5자루예요. 숫자 5로 써요. 여러분 필통 속 물건도 세어 보세요.")
+        self.play(FadeIn(t), run_time=0.5)
+        self.wait(1.2)
+        self.settle()
+        clear_stage(self, 0.5)
+
+    def practice2(self):
+        self.section("해 볼까요? 2")
+        n = T("3", 140, BLUE).move_to([-4.3, 0.6, 0])
+        groups = VGroup(*[dots(k, c, cols=k, step=0.6, r=0.24) for k, c in [(2, RED), (3, GREEN), (5, ORANGE)]])
+        for k, gr in enumerate(groups):
+            gr.move_to([1.6, 1.6 - k * 1.25, 0])
+        labs = VGroup(*[T(x, 44, INK).next_to(groups[k], LEFT, buff=0.6) for k, x in enumerate(["가", "나", "다"])])
+        q = M(f"{b('3')}만큼 있는 것은 어느 것일까요?", 56).move_to([0, -2.1, 0])
+        self.say("3만큼 있는 것은?", "하나 더 해 볼까요? 숫자 3만큼 구슬이 있는 것은 가, 나, 다 가운데 어느 것일까요?")
+        self.play(Write(n), FadeIn(groups), FadeIn(labs), FadeIn(q), run_time=1.0)
+        self.wait(0.6)
+        self.pause_screen(5)
+        self.settle()
+        box = SurroundingRectangle(VGroup(labs[1], groups[1]), color=GREEN, buff=0.15)
+        self.say(f"{g('나')}: 하나, 둘, 셋", "나예요. 초록 구슬을 세면 하나, 둘, 셋. 3만큼 있어요.")
+        self.play(Create(box), run_time=0.6)
         self.wait(1.4)
         self.settle()
         clear_stage(self, 0.6)
