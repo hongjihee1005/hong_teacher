@@ -83,7 +83,8 @@ class G2Ep53(LowScene):
     def read(self):
         self.section("그래프를 보고 말해요")
         gr = ograph(["피구", "술래", "줄넘기"], [6, 4, 3], maxn=6, cell=0.45).move_to([-4.6, 0.6, 0])
-        rows = VGroup(M(f"피구를 하고 싶은 학생이 {b('가장 많아요')}", 44), M(f"줄넘기가 {o('가장 적어요')}", 44), M(f"피구는 술래잡기보다 {g('2명')} 더 많아요", 44)).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to([1.2, 0.6, 0])
+        rows = VGroup(M(f"피구를 하고 싶은 학생이 {b('가장 많아요')}", 44), M(f"줄넘기가 {o('가장 적어요')}", 44), M(f"피구는 술래잡기보다 {g('2명')} 더 많아요", 44)).arrange(DOWN, buff=0.35, aligned_edge=LEFT)
+        rows.scale(min(1, 9.2 / rows.width)).move_to([0, 0.6, 0]).align_to([-2.3, 0, 0], LEFT)
         self.say("알 수 있는 것", "그래프를 보고 알 수 있는 것을 말해 볼까요? 피구가 가장 많고, 줄넘기가 가장 적어요. 피구는 술래잡기보다 2명 더 많아요.")
         self.play(FadeIn(gr), run_time=0.5)
         for r in rows:
