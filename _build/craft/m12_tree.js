@@ -116,22 +116,28 @@ function pGift(x, y, w, h, c1, c2, nn, lid) {
 }
 /* 겹 트리 조각(층마다 따로) — 가위집 표시 fr */
 function pTiers(x, y, W, H, n, fr, nn) {
-  /* 완성 트리(W×H)를 층으로 나눈 조각 — 층 i 삼각형을 한 줄에 늘어놓음(밑선 y+hh) */
-  var D = C.treeDims(0, H, W, H, n, H * .13), s = '', px = x + 2, cols = ['tree', 'tree2', 'tree3'], T = [];
-  for (var i = 0; i < n; i++) { var t = D.T[i], apex = i === 0 ? D.top : D.T[i - 1].yb - D.body / D.n * 0.55; T.push({ hw: t.hw, hh: t.yb - apex }); }
-  var yb = y + Math.max.apply(null, T.map(function (t) { return t.hh; })) + 2;
+  /* 완성 트리(W×H)를 층으로 나눈 조각 — 둥근 층을 한 줄에 늘어놓음, 여유 있게 오리는 선 */
+  var D = C.treeDims(0, H, W, H, n, H * .13), s = '', px = x + 4, cols = ['tree', 'tree2', 'tree3'], T = [];
+  for (var i = 0; i < n; i++) { var t = D.T[i]; T.push({ hw: t.hw, hh: t.yb - t.ya }); }
+  var mh = Math.max.apply(null, T.map(function (t) { return t.hh; })), yb = y + mh + 2;
   for (i = n - 1; i >= 0; i--) {
-    if (px + 2 * T[i].hw > 206) { px = x + 2; yb += Math.max.apply(null, T.map(function (t) { return t.hh; })) + 12; }
-    var cx = px + T[i].hw, hh = T[i].hh, tri = [[cx, yb - hh], [cx + T[i].hw, yb], [cx - T[i].hw, yb]];
-    s += C.art(P(tri), F(cols[i % 3])) + '<path class="k-thin" d="' + C.scallop(cx - T[i].hw * .78, cx + T[i].hw * .78, yb - hh * .22, Math.max(3, Math.round(T[i].hw / 4)), Math.min(2.6, hh * .1)) + '"/>' + C.cut(P(tri));
-    if (fr) for (var k = 1; k < fr; k++) { var fx = cx - T[i].hw + 2 * T[i].hw * k / fr; s += C.cutL([fx, yb], [fx, yb - Math.min(6, hh * .28)]); }
-    s += C.T(cx, yb + 5, (i + 1) + '층', 3.2, 'middle', 700, 'k-soft');
-    px += 2 * T[i].hw + 4;
+    if (px + 2 * T[i].hw + 4 > 206) { px = x + 4; yb += mh + 20; }
+    var cx = px + T[i].hw, tt = { ya: yb - T[i].hh, yb: yb, hw: T[i].hw }, pts = C.tierPts(cx, tt);
+    s += '<path class="k-art k-bold" d="' + P(pts) + '" fill="' + F(cols[i % 3]) + '"/>' + C.cut(P(C.sticker(cx, [pts])));
+    if (fr) { var nb = Math.max(3, Math.round(T[i].hw / 6.5)), bw = 2 * T[i].hw / nb;
+      for (var k = 1; k < nb; k++) { var fx = cx + T[i].hw - bw * k; s += C.cutL([fx, yb + 2.2], [fx, yb - Math.min(6, T[i].hh * .28)]); } }
+    s += C.T(cx, yb + 11, (i + 1) + '층', 3.2, 'middle', 700, 'k-soft');
+    px += 2 * T[i].hw + 9;
   }
-  if (px + D.tw > 206) { px = x + 2; yb += D.th + 12; }
-  var tr = [[px, yb - D.th - 2], [px + D.tw, yb - D.th - 2], [px + D.tw, yb], [px, yb]];
-  s += C.art(P(tr), F('trunk')) + C.cut(P(tr)) + C.T(px + D.tw / 2, yb + 5, '줄기', 3.2, 'middle', 700, 'k-soft');
-  return s + C.num(x - 2, y + 2, nn);
+  if (px + D.pw + 4 > 206) { px = x + 4; yb += mh + 20; }
+  /* 줄기 + 화분 한 조각 */
+  var pcx = px + D.pw / 2, D2 = C.treeDims(pcx, yb, W, H, n, H * .13);
+  var pot = '<path class="k-art" fill="' + F('trunk') + '" d="' + P([[pcx - D.tw / 2, yb - D.th], [pcx + D.tw / 2, yb - D.th], [pcx + D.tw / 2, yb - D.th * .5], [pcx - D.tw / 2, yb - D.th * .5]]) + '"/>' +
+    '<rect class="k-art" x="' + (pcx - D.pw / 2) + '" y="' + (yb - D.th * .7) + '" width="' + D.pw + '" height="' + (D.th * .2) + '" rx="1" fill="' + F('red') + '"/>' +
+    '<path class="k-art" fill="' + F('red') + '" d="' + P([[pcx - D.pw * .46, yb - D.th * .5], [pcx + D.pw * .46, yb - D.th * .5], [pcx + D.pw * .4, yb], [pcx - D.pw * .4, yb]]) + '"/>';
+  s += pot + '<rect class="k-cut" x="' + (pcx - D.pw / 2 - 2.2) + '" y="' + (yb - D.th - 2.2) + '" width="' + (D.pw + 4.4) + '" height="' + (D.th + 4.4) + '" rx="2.5"/>';
+  s += C.T(pcx, yb + 8, '화분', 3.2, 'middle', 700, 'k-soft');
+  return s + C.num(x, y + 2, nn);
 }
 /* 카드 겉표지(바깥 아래 반에 붙임) */
 function pCover(x, y, w, h, nn, rich) {
@@ -185,12 +191,12 @@ L[2] = function () {
   var boxes = [{ cx: 105, w: 42, d: 62, art: art, glabel: '① 트리 붙이는 곳' }];
   var Wf = function () { return wall({ ts: 16, ty: 58, toY: 78, lights: true, flakes: [[24, 98, 6], [186, 98, 7]], stars: [[34, 118, 5, 1], [176, 118, 5, 1]], holly: [[26, 138, 1.2, -10], [184, 138, 1.2, 10]] }); }, W = Wf();
   var pieces = pTree(70, 120, 76, 50, 3, 7, '① 트리', '1') + pStar(150, 80, 7, '2', '② 별') +
-    C.T(105, 160, '선 밖으로 조금 남기고 오려도 괜찮아요', 3.6, 'middle', 700, 'k-soft');
+    C.T(105, 140, '선 밖으로 조금 남기고 오려도 괜찮아요', 3.6, 'middle', 700, 'k-soft') + pCover(15, 156, 180, 110, '3', false);
   return {
     time: '40분', does: ['색칠', '반 접기', '자르기', '붙이기'],
     mats: ['색연필이나 사인펜', '가위', '풀'],
     steps: ['카드와 조각에 색칠해요.', '①트리와 ②별을 굵은 선을 따라 오려요.', '카드를 그림이 안쪽으로 오게 반으로 접고, 굵은 선 2개를 접힌 쪽부터 잘라요.',
-      '자른 사이를 반대쪽으로 접어 넣어 상자를 만들어요.', '상자 앞면 빗금에 트리를, 트리 꼭대기에 별을 붙여요.', '하고 싶은 말을 써요.'],
+      '자른 사이를 반대쪽으로 접어 넣어 상자를 만들어요.', '상자 앞면 빗금에 트리를, 트리 꼭대기에 별을 붙여요.', '③겉표지를 색칠해 카드를 닫았을 때 앞쪽(아래 반 바깥)에 붙여요.', '하고 싶은 말을 써요.'],
     tip: '트리는 상자 앞면보다 작아서, 카드를 닫아도 밖으로 나오지 않아요.',
     pages: [C.sheet({ title: NAME, grade: 2, part: '카드', legend: ['cut', 'vf', 'mf', 'glue'], body: card({ boxes: boxes, wall: W, floor: floor(222, 4) }) }),
       C.sheet({ title: NAME, grade: 2, part: '조각', legend: ['cut'], body: pieces })],
@@ -223,7 +229,7 @@ L[4] = function () {
   var Wf = function () { return wall({ ts: 15, ty: 36, toY: 58, flakes: [[20, 94, 5], [190, 98, 5]], hang: [[16, 20, 4, 'red'], [196, 26, 4, 'gold']] }); }, W = Wf();
   var pieces = pTiers(16, 16, 66, 60, 3, 0, '1') + C.T(105, 88, '① 트리: 1층부터 차례로 겹쳐 붙여요(위층은 아래 끝만 풀칠)', 3.2, 'middle', 700, 'k-soft') +
     pStar(30, 112, 6, '2', '② 별') + pOrn(52, 112, 8, 3, '3') + C.T(100, 122, '③ 장식 8개', 3.2, 'middle', 700, 'k-soft') +
-    pGift(150, 104, 28, 24, 'blue', 'red', '4') + pGift(150, 136, 28, 20, 'purple', 'gold', '5');
+    pGift(126, 128, 26, 22, 'blue', 'red', '4') + pGift(170, 130, 24, 20, 'purple', 'gold', '5');
   return {
     time: '80분(2차시)', does: ['색칠', '자르기 6번', '층 겹쳐 붙이기', '조각 5종', '겉표지'],
     mats: ['색연필이나 사인펜', '가위', '풀'],
