@@ -8,7 +8,7 @@ var save = function () { try { localStorage.setItem(KEY, JSON.stringify({ g: st.
 var LV = { 1: '간단한 도안 · 색칠 중심', 2: '간단한 도안 · 색칠 + 큰 조각 오려 붙이기', 3: '조금 복잡한 도안 · 색칠 + 오리기 + 붙이기', 4: '조금 복잡한 도안 · 조각이 많아지고 겹쳐 붙이기',
   5: '복잡한 도안 · 여러 가지 오리기 + 여러 재료', 6: '더 복잡한 도안 · 칼집·가위집 + 여러 재료' };
 var cache = {};
-function lv(d, g) { var k = d.id + g + C.mode; if (!cache[k]) cache[k] = d.L[g](); return cache[k]; }
+function lv(d, g) { var k = d.id + g + C.mode; if (!cache[k]) { cache[k] = d.L[g](); cache[k].steps = ['도안 맨 위·맨 아래 띠(제목·이름·선 설명)를 굵은 선을 따라 잘라 내요.'].concat(cache[k].steps); } return cache[k]; }
 function chips(a) { return '<ul class="cr-chips">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
 
 function grades(box, cur, on) {

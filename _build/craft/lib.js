@@ -70,11 +70,14 @@ CR.sheet = function (o) {
   var s = '<svg class="cr-sheet" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif">' +
     '<defs><pattern id="hatch' + uid + '" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="2.4" fill="#fff"/><path d="M0 0V2.4" stroke="#9AA3AD" stroke-width=".6"/></pattern></defs>' +
     '<style>.k-glue{fill:url(#hatch' + uid + ')}</style><rect width="210" height="297" fill="#fff"/>';
-  s += CR.T(8, 7.5, o.title + (o.part ? ' · ' + o.part : ''), 3.3, null, 700, 'k-hd');
+  s += CR.T(10, 7.5, o.title + (o.part ? ' · ' + o.part : ''), 3.3, null, 700, 'k-hd');
   s += CR.T(202, 7.5, o.grade + '학년', 3.3, 'end', 700, 'k-hd');
   if (o.name !== false) s += CR.T(o.nameX || 150, 7.5, '이름', 3.3, 'end', 400, 'k-hd') + CR.wline(o.nameX ? o.nameX + 1.5 : 151.5, 8.2, 34);
   s += o.body;
   s += CR.legend(o.legend || ['cut'], o.legendY || 291);
+  /* 위·아래 안내 띠(12mm)는 잘라 냄 — 위아래가 같아 팝업 카드의 가운데 접는 선(148.5)이 그대로 한가운데 */
+  s += CR.cutL([0, 12], [210, 12]) + CR.cutL([0, 285], [210, 285]) + CR.sc(4, 12, 0) + CR.sc(4, 285, 0);
+  s += CR.T(206, 11, '위 띠는 잘라 내요', 2.4, 'end', 400, 'k-lt') + CR.T(206, 288.4, '아래 띠는 잘라 내요', 2.4, 'end', 400, 'k-lt');
   return s + '</svg>';
 };
 CR.legend = function (keys, y) {

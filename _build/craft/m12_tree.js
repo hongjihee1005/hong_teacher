@@ -35,8 +35,8 @@ function wall(o) {
   if (o.to !== false) s += C.T(18, o.toY || 60, '', 4) + C.wline(18, o.toY || 60, 40) + C.T(60, o.toY || 60, '에게', 4.2, null, 700);
   (o.flakes || [[22, 22, 6], [188, 24, 7], [30, 86, 5], [182, 80, 6]]).forEach(function (f) { s += C.flakeIcon(f[0], f[1], f[2]); });
   if (o.lights) {
-    s += '<path class="k-art" fill="none" d="M8 22Q57 38 105 22T202 22"/>';
-    for (var i = 0; i < 9; i++) { var x = 14 + i * 22.5, t = x < 105 ? (x - 8) / 97 : (x - 105) / 97, yy = 22 + 16 * 2 * t * (1 - t) * (x < 105 ? 1 : -1);
+    s += '<path class="k-art" fill="none" d="M8 26Q57 42 105 26T202 26"/>';
+    for (var i = 0; i < 9; i++) { var x = 14 + i * 22.5, t = x < 105 ? (x - 8) / 97 : (x - 105) / 97, yy = 26 + 16 * 2 * t * (1 - t) * (x < 105 ? 1 : -1);
       s += '<ellipse class="k-art" cx="' + x + '" cy="' + (yy + 4.5) + '" rx="2.6" ry="3.8" fill="' + F(['red', 'gold', 'blue', 'pink', 'purple', 'orange'][i % 6]) + '"/>'; }
   }
   (o.stars || []).forEach(function (f) { s += C.star(f[0], f[1], f[2], { fill: 'gold' }); });
@@ -165,7 +165,7 @@ var L = {};
 /* 1학년: 색칠 + 반 접기 + 짧은 선 2개 자르기. 트리는 앞면에 인쇄 */
 L[1] = function () {
   var boxes = [{ cx: 105, w: 44, d: 64, print: true, art: faceTree(3, 6, false, true) }];
-  var Wf = function () { return wall({ ts: 17, ty: 48, toY: 72, lights: true, flakes: [[22, 96, 6], [188, 96, 7]], stars: [[40, 116, 5], [170, 116, 5], [24, 132, 3.6], [186, 132, 3.6]] }); }, W = Wf();
+  var Wf = function () { return wall({ ts: 17, ty: 60, toY: 78, lights: true, flakes: [[22, 96, 6], [188, 96, 7]], stars: [[40, 116, 5], [170, 116, 5], [24, 132, 3.6], [186, 132, 3.6]] }); }, W = Wf();
   return {
     time: '40분', does: ['색칠', '반 접기', '선 2개 자르기'],
     mats: ['색연필이나 사인펜', '가위'],
@@ -180,7 +180,7 @@ L[1] = function () {
 L[2] = function () {
   var art = function (x0, y0, W, H) { return C.tree(x0 + W / 2, y0 + H - 2, W - 8, H - 12, { n: 3, deco: 7 }) + C.star(x0 + W / 2, y0 + 8, 7); };
   var boxes = [{ cx: 105, w: 42, d: 62, art: art, glabel: '① 트리 붙이는 곳' }];
-  var Wf = function () { return wall({ ts: 16, ty: 46, toY: 70, lights: true, flakes: [[22, 96, 6], [188, 96, 7]], stars: [[30, 118, 5], [180, 118, 5]] }); }, W = Wf();
+  var Wf = function () { return wall({ ts: 16, ty: 58, toY: 78, lights: true, flakes: [[22, 96, 6], [188, 96, 7]], stars: [[30, 118, 5], [180, 118, 5]] }); }, W = Wf();
   var pieces = pTree(70, 120, 76, 50, 3, 7, '① 트리', '1') + pStar(150, 80, 7, '2', '② 별') +
     C.T(105, 160, '선 밖으로 조금 남기고 오려도 괜찮아요', 3.6, 'middle', 700, 'k-soft');
   return {
