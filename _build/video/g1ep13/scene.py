@@ -134,14 +134,14 @@ class G1Ep13(LowScene):
 
     def practice2(self):
         self.section("해 볼까요? 2")
-        q = T("8 − 3 = 5", 120, INK).move_to([0, 1.2, 0])
-        q2 = M("이 뺄셈식을 두 가지로 읽어 보세요", 54).move_to([0, -0.2, 0])
+        q = T("8 − 3 = 5", 120, INK).move_to([0, 1.5, 0])
+        q2 = M("이 뺄셈식을 두 가지로 읽어 보세요", 54).move_to([0, 0.2, 0])
         self.say("두 가지로 읽어 보세요", "하나 더 해 볼까요? 8 빼기 3은 5. 이 뺄셈식을 두 가지로 읽어 보세요.")
         self.play(FadeIn(q), FadeIn(q2), run_time=0.6)
         self.wait(0.6)
         self.pause_screen(5)
         self.settle()
-        a = M(f"8 {o('빼기')} 3은 5와 같습니다\n8과 3의 {g('차')}는 5입니다", 54).move_to([0, -1.6, 0])
+        a = M(f"8 {o('빼기')} 3은 5와 같습니다\n8과 3의 {g('차')}는 5입니다", 54).move_to([0, -1.1, 0])
         self.say("빼기·차", "8 빼기 3은 5와 같습니다. 8과 3의 차는 5입니다.")
         self.play(FadeIn(a), run_time=0.5)
         self.wait(1.4)

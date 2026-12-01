@@ -60,7 +60,8 @@ class G1Ep14(LowScene):
         self.section("방법 2: 거꾸로 세기")
         nums = VGroup(*[T(str(k), 76, INK) for k in range(0, 10)]).arrange(RIGHT, buff=0.55).move_to([0, 0.6, 0])
         self.say("7에서 3번 거꾸로 세요", "7에서 거꾸로 3번 세어 볼까요?")
-        self.play(FadeIn(nums), Indicate(nums[7], color=RED, scale_factor=1.3), run_time=0.8)
+        self.play(FadeIn(nums), run_time=0.5)
+        self.play(nums[7].animate.set_color(RED).scale(1.15), run_time=0.4)
         for k, v in enumerate([6, 5, 4]):
             self.play(nums[v].animate.set_color(ORANGE), Indicate(nums[v], color=ORANGE, scale_factor=1.3), run_time=0.5)
         t = M(f"7 … 6, 5, {g('4')}", 60).move_to([0, -1.4, 0])
@@ -72,8 +73,8 @@ class G1Ep14(LowScene):
 
     def split(self):
         self.section("방법 3: 가르기")
-        card = pair_card(7, 3, "?", size=80).move_to([-2.8, 0.5, 0])
-        t = M(f"7은 3과 {g('4')}로 가를 수 있어요\n7 − 3 = {g('4')}", 58).move_to([2.8, 0.5, 0])
+        card = pair_card(7, 3, "?", size=80).move_to([-3.4, 0.5, 0])
+        t = M(f"7은 3과 {g('4')}로 가를 수 있어요\n7 − 3 = {g('4')}", 48).move_to([2.3, 0.5, 0])
         self.say("가르기로 생각해요", "가르기를 떠올려도 돼요. 7은 3과 4로 가를 수 있으니까, 7 빼기 3은 4예요.")
         self.play(FadeIn(card), run_time=0.6)
         self.play(card[4][1].animate.become(T("4", 80, GREEN).move_to(card[4][0])), FadeIn(t), run_time=0.8)

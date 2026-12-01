@@ -129,14 +129,14 @@ class G1Ep11(LowScene):
 
     def practice2(self):
         self.section("해 볼까요? 2")
-        q = T("2 + 6 = 8", 120, INK).move_to([0, 1.2, 0])
-        q2 = M("이 덧셈식을 두 가지로 읽어 보세요", 54).move_to([0, -0.2, 0])
+        q = T("2 + 6 = 8", 120, INK).move_to([0, 1.5, 0])
+        q2 = M("이 덧셈식을 두 가지로 읽어 보세요", 54).move_to([0, 0.2, 0])
         self.say("두 가지로 읽어 보세요", "하나 더 해 볼까요? 2 더하기 6은 8. 이 덧셈식을 두 가지로 읽어 보세요.")
         self.play(FadeIn(q), FadeIn(q2), run_time=0.6)
         self.wait(0.6)
         self.pause_screen(5)
         self.settle()
-        a = M(f"2 {b('더하기')} 6은 8과 같습니다\n2와 6의 {g('합')}은 8입니다", 54).move_to([0, -1.6, 0])
+        a = M(f"2 {b('더하기')} 6은 8과 같습니다\n2와 6의 {g('합')}은 8입니다", 54).move_to([0, -1.1, 0])
         self.say("더하기·합", "2 더하기 6은 8과 같습니다. 2와 6의 합은 8입니다.")
         self.play(FadeIn(a), run_time=0.5)
         self.wait(1.4)
