@@ -33,8 +33,8 @@ from kit_w3u2 import WordScene, text_card
 
 P = {
     "ice": (736, 480), "water": (768, 700), "melt": (1312, 784),
-    "tray_bump": (960, 420),
-    "towel": (900, 450),
+    "tray_bump": (1000, 440),
+    "towel": (736, 480),
     "bubble": (960, 600),
     "drops": (960, 520),
 }
@@ -145,7 +145,7 @@ class W4U12(WordScene):
         self.say(f"얼음이 틀 위로 {o('볼록하게')} 올라왔어요",
                  "얼음 틀에 물을 넣어 얼리면 얼음이 틀 위로 올라와요. 물이 얼면서 부피가 늘어났기 때문이에요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a, t = F.callout(ph, P["tray_bump"], "틀 위로 올라온 얼음", to=(2.2, 1.35), size=34)
+        a, t = F.callout(ph, P["tray_bump"], "틀 위로 올라온 얼음", to=(2.2, 1.0), size=34)
         self.play(GrowArrow(a), FadeIn(t), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
@@ -185,7 +185,8 @@ class W4U12(WordScene):
         self.play(GrowArrow(a), FadeIn(t), run_time=0.6)
         self.settle()
         ex = VGroup(*[F.name_tag(w, 34, INK, stroke=self.accent) for w in ["빨래 말리기", "감 말리기", "오징어 말리기"]])
-        ex.arrange(RIGHT, buff=0.35).move_to([0, -1.85, 0])
+        ex.arrange(RIGHT, buff=0.35).move_to([0, 0.3, 0])
+        self.play(FadeOut(ph), FadeOut(a), FadeOut(t), run_time=0.4)
         self.say(f"증발을 이용해요", "빨래 말리기, 감 말리기, 오징어 말리기는 모두 증발을 이용해요.")
         self.play(FadeIn(ex, lag_ratio=0.15), run_time=0.8)
         self.settle()
