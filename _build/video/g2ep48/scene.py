@@ -55,6 +55,13 @@ def clk(h, m, r=1.6, center=(0, 0, 0)):
     return VGroup(face, tk, nums, hh, mh, Dot(c, radius=0.08, color=INK))
 
 
+def R(mob, y, x0=-2.0, wmax=7.6):
+    """오른쪽 글: 왼쪽 끝을 x0에 맞추고 너무 길면 줄임"""
+    if mob.width > wmax:
+        mob.scale(wmax / mob.width)
+    return mob.move_to([0, y, 0]).align_to([x0, 0, 0], LEFT)
+
+
 def set_time(S, ck, h, m, run_time=1.0):
     """시계 바늘을 h시 m분으로 옮김(Transform)"""
     from manim import Transform

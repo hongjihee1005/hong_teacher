@@ -40,6 +40,13 @@ def clk(h, m, r=1.6, center=(0, 0, 0)):
     return VGroup(face, tk, nums, hh, mh, Dot(c, radius=0.08, color=INK))
 
 
+def R(mob, y, x0=-2.0, wmax=7.6):
+    """오른쪽 글: 왼쪽 끝을 x0에 맞추고 너무 길면 줄임"""
+    if mob.width > wmax:
+        mob.scale(wmax / mob.width)
+    return mob.move_to([0, y, 0]).align_to([x0, 0, 0], LEFT)
+
+
 def set_time(S, ck, h, m, run_time=1.0):
     """시계 바늘을 h시 m분으로 옮김(Transform)"""
     from manim import Transform
@@ -70,14 +77,14 @@ class G2Ep46(LowScene):
 
     def before(self):
         self.section("3시 5분 전")
-        ck = clk(2, 55, 1.9, (-3.0, 0.3, 0))
+        ck = clk(2, 55, 1.6, (-4.4, 0.3, 0))
         self.say("2시 55분", "이 시계는 2시 55분이에요. 3시가 되려면 몇 분이 더 지나야 할까요?")
         self.play(FadeIn(ck), run_time=0.6)
         from manim import Arc
-        arc = Arc(radius=1.6, start_angle=PI / 2 + PI / 6, angle=-PI / 6, color=RED, stroke_width=8).move_arc_center_to([-3.0, 0.3, 0])
+        arc = Arc(radius=1.35, start_angle=PI / 2 + PI / 6, angle=-PI / 6, color=RED, stroke_width=8).move_arc_center_to([-4.4, 0.3, 0])
         self.play(Create(arc), run_time=0.6)
-        t1 = M(f"5분 더 지나면 3시", 52).move_to([2.8, 1.2, 0])
-        t2 = M(f"2시 55분 = {g('3시 5분 전')}", 60).move_to([2.8, 0.0, 0])
+        t1 = R(M(f"5분 더 지나면 3시", 52), 1.2)
+        t2 = R(M(f"2시 55분 = {g('3시 5분 전')}", 60), 0.0)
         self.say("3시 5분 전", "5분이 더 지나면 3시가 돼요. 그래서 2시 55분을 3시 5분 전이라고도 말해요.")
         self.play(FadeIn(t1), run_time=0.5)
         self.play(FadeIn(t2), run_time=0.5)

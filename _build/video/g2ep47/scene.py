@@ -55,6 +55,13 @@ def clk(h, m, r=1.6, center=(0, 0, 0)):
     return VGroup(face, tk, nums, hh, mh, Dot(c, radius=0.08, color=INK))
 
 
+def R(mob, y, x0=-2.0, wmax=7.6):
+    """오른쪽 글: 왼쪽 끝을 x0에 맞추고 너무 길면 줄임"""
+    if mob.width > wmax:
+        mob.scale(wmax / mob.width)
+    return mob.move_to([0, y, 0]).align_to([x0, 0, 0], LEFT)
+
+
 def set_time(S, ck, h, m, run_time=1.0):
     """시계 바늘을 h시 m분으로 옮김(Transform)"""
     from manim import Transform
@@ -84,13 +91,13 @@ class G2Ep47(LowScene):
 
     def lap(self):
         self.section("긴바늘이 한 바퀴")
-        ck = clk(1, 0, 1.9, (-3.0, 0.3, 0))
+        ck = clk(1, 0, 1.6, (-4.4, 0.3, 0))
         self.say("1시에서 2시까지", "1시에서 긴바늘이 한 바퀴를 돌면 2시가 돼요. 긴바늘은 작은 눈금 60칸을 지나요.")
         self.play(FadeIn(ck), run_time=0.6)
         for mm in (15, 30, 45):
             set_time(self, ck, 1, mm, 0.5)
         set_time(self, ck, 2, 0, 0.5)
-        t = M(f"긴바늘 한 바퀴 = {b('60분')} = {g('1시간')}\n짧은바늘은 숫자 {o('한 칸')}", 50).move_to([2.8, 0.3, 0])
+        t = R(M(f"긴바늘 한 바퀴 = {b('60분')} = {g('1시간')}\n짧은바늘은 숫자 {o('한 칸')}", 50), 0.3)
         self.say("60분은 1시간", "60분을 1시간이라고 해요. 그동안 짧은바늘은 숫자 1에서 2로 한 칸 움직였어요.")
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.4)

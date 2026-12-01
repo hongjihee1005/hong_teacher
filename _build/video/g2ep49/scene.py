@@ -40,6 +40,13 @@ def clk(h, m, r=1.6, center=(0, 0, 0)):
     return VGroup(face, tk, nums, hh, mh, Dot(c, radius=0.08, color=INK))
 
 
+def R(mob, y, x0=-2.0, wmax=7.6):
+    """오른쪽 글: 왼쪽 끝을 x0에 맞추고 너무 길면 줄임"""
+    if mob.width > wmax:
+        mob.scale(wmax / mob.width)
+    return mob.move_to([0, y, 0]).align_to([x0, 0, 0], LEFT)
+
+
 def set_time(S, ck, h, m, run_time=1.0):
     """시계 바늘을 h시 m분으로 옮김(Transform)"""
     from manim import Transform
@@ -82,7 +89,7 @@ class G2Ep49(LowScene):
         self.play(FadeIn(secs, lag_ratio=0.15), run_time=1.2)
         labs = VGroup(*[T(str(k), 26, INK).move_to(c + 2.3 * np.array([math.sin(2 * PI * k / 24), math.cos(2 * PI * k / 24), 0])) for k in range(0, 24, 3)])
         self.play(FadeIn(labs), run_time=0.5)
-        t = M(f"0시부터 24시까지\n하루는 {g('24시간')}", 52).move_to([3.4, 0.4, 0])
+        t = R(M(f"0시부터 24시까지\n하루는 {g('24시간')}", 52), 0.4, 0.0)
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.4)
         self.settle()
@@ -90,12 +97,12 @@ class G2Ep49(LowScene):
 
     def two_laps(self):
         self.section("짧은바늘이 두 바퀴")
-        ck = clk(12, 0, 1.8, (-3.0, 0.3, 0))
+        ck = clk(12, 0, 1.6, (-4.4, 0.3, 0))
         self.say("하루에 두 바퀴", "밤 12시에서 짧은바늘이 한 바퀴 돌면 낮 12시, 또 한 바퀴 돌면 다시 밤 12시예요. 하루에 두 바퀴를 돌아요.")
         self.play(FadeIn(ck), run_time=0.5)
         for hh in (3, 6, 9, 12):
             set_time(self, ck, hh, 0, 0.35)
-        t = M(f"12시간 + 12시간 = {g('24시간')}\n1일 = 24시간", 54).move_to([2.8, 0.3, 0])
+        t = R(M(f"12시간 + 12시간 = {g('24시간')}\n1일 = 24시간", 54), 0.3)
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.2)
         self.settle()
@@ -110,8 +117,8 @@ class G2Ep49(LowScene):
         labs = VGroup(*[T(str(h), 24, INK).move_to([x0 + w * k, y + 0.5, 0]) for k, h in zip(range(0, 25, 3), [12, 3, 6, 9, 12, 3, 6, 9, 12])])
         self.say("오전, 오후", "전날 밤 12시부터 낮 12시까지를 오전, 낮 12시부터 밤 12시까지를 오후라고 해요.")
         self.play(FadeIn(cells), FadeIn(labs), run_time=0.8)
-        l1 = M(f"{b('오전')} (밤 12시 → 낮 12시)", 44).move_to([-3.0, -0.4, 0])
-        l2 = M(f"{o('오후')} (낮 12시 → 밤 12시)", 44).move_to([3.0, -0.4, 0])
+        l1 = M(f"{b('오전')} (밤 12시 → 낮 12시)", 40).move_to([-3.0, -0.4, 0])
+        l2 = M(f"{o('오후')} (낮 12시 → 밤 12시)", 40).move_to([3.2, -0.4, 0])
         self.play(FadeIn(l1), FadeIn(l2), run_time=0.6)
         self.wait(1.4)
         self.settle()

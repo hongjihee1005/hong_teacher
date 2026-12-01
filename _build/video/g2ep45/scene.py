@@ -40,6 +40,13 @@ def clk(h, m, r=1.6, center=(0, 0, 0)):
     return VGroup(face, tk, nums, hh, mh, Dot(c, radius=0.08, color=INK))
 
 
+def R(mob, y, x0=-2.0, wmax=7.6):
+    """오른쪽 글: 왼쪽 끝을 x0에 맞추고 너무 길면 줄임"""
+    if mob.width > wmax:
+        mob.scale(wmax / mob.width)
+    return mob.move_to([0, y, 0]).align_to([x0, 0, 0], LEFT)
+
+
 def set_time(S, ck, h, m, run_time=1.0):
     """시계 바늘을 h시 m분으로 옮김(Transform)"""
     from manim import Transform
@@ -61,7 +68,7 @@ class G2Ep45(LowScene):
         self.qa("해 볼까요?", "몇 시 몇 분일까요?", "몇 시 몇 분?",
                 "해 볼까요? 시계를 보고 몇 시 몇 분인지 읽어 보세요.",
                 f"10시 40분에서 3칸 더 → {g('10시 43분')}", f"{g('10시 43분')}", "짧은바늘은 10과 11 사이, 긴바늘은 8에서 작은 눈금 3칸 더 갔어요. 40분에 3분을 더해 10시 43분이에요.",
-                qsize=56, qy=-1.2, ay=-1.9, pic=clk(10, 43, 1.4, (0, 1.1, 0)))
+                qsize=56, qy=-0.5, ay=-1.5, pic=clk(10, 43, 1.2, (0, 1.3, 0)))
         self.qa("해 볼까요? 2", "6시 28분일 때 긴바늘은\n어디를 가리킬까요?", "긴바늘은 어디?",
                 "하나 더 해 볼까요? 6시 28분일 때 긴바늘은 어디를 가리킬까요?",
                 f"25분(숫자 5)에서 작은 눈금 {g('3칸')} 더", "5에서 3칸 더", "숫자 5가 25분이니까, 거기서 작은 눈금 3칸을 더 간 곳을 가리켜요.", qsize=60, last=True)
@@ -71,12 +78,12 @@ class G2Ep45(LowScene):
 
     def tick(self):
         self.section("작은 눈금 한 칸은 1분")
-        ck = clk(4, 0, 2.0, (-3.0, 0.3, 0))
+        ck = clk(4, 0, 1.6, (-4.4, 0.3, 0))
         self.say("작은 눈금", "시계에는 숫자 사이에 작은 눈금이 5칸씩 있어요. 긴바늘이 작은 눈금 한 칸을 움직이면 1분이 지나요.")
         self.play(FadeIn(ck), run_time=0.6)
         for mm in (1, 2, 3, 4, 5):
             set_time(self, ck, 4, mm, 0.35)
-        t = M(f"작은 눈금 1칸 = {b('1분')}\n한 바퀴는 {g('60칸')} = 60분", 52).move_to([3.0, 0.4, 0])
+        t = R(M(f"작은 눈금 1칸 = {b('1분')}\n한 바퀴는 {g('60칸')} = 60분", 52), 0.4)
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.2)
         self.settle()
@@ -84,12 +91,12 @@ class G2Ep45(LowScene):
 
     def read(self):
         self.section("4시 17분 읽기")
-        ck = clk(4, 17, 2.0, (-3.0, 0.3, 0))
+        ck = clk(4, 17, 1.6, (-4.4, 0.3, 0))
         self.say("4시 몇 분?", "이 시계는 몇 시 몇 분일까요? 짧은바늘은 4와 5 사이에 있어요.")
         self.play(FadeIn(ck), run_time=0.6)
-        t1 = M(f"숫자 3 → 15분", 50).move_to([2.8, 1.3, 0])
-        t2 = M(f"작은 눈금 2칸 더 → 15 + 2 = {b('17분')}", 50).move_to([2.8, 0.3, 0])
-        t3 = M(f"{g('4시 17분')}", 72).move_to([2.8, -0.8, 0])
+        t1 = R(M(f"숫자 3 → 15분", 50), 1.3)
+        t2 = R(M(f"작은 눈금 2칸 더 → 15 + 2 = {b('17분')}", 50), 0.3)
+        t3 = R(M(f"{g('4시 17분')}", 72), -0.8)
         self.say("15분에서 2칸 더", "긴바늘은 3을 지나 작은 눈금 2칸을 더 갔어요. 3은 15분이니까 2분을 더해 17분. 4시 17분이에요.")
         self.play(FadeIn(t1), run_time=0.5)
         self.play(FadeIn(t2), run_time=0.5)
