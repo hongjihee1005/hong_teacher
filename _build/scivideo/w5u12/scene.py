@@ -244,7 +244,7 @@ class W5U12(WordScene):
         clear_stage(self, keep=(self.head,))
         rows = VGroup(text_card(["빛을 렌즈에 비추면 빛이 렌즈를 통과하면서", "나아가는 방향이 꺾여요"], size=34),
                       text_card(["렌즈에서 빛이 굴절하는 성질을 이용해 만든 기구를", "일상생활에서 유용하게 이용해요"], size=34))
-        rows.arrange(DOWN, buff=0.35).move_to([0, 0.4, 0])
+        rows.arrange(DOWN, buff=0.35).move_to([0, 0.1, 0])
         self.say("렌즈와 빛의 굴절",
                  "빛을 렌즈에 비추면 빛이 렌즈를 통과하면서 나아가는 방향이 꺾여요. 렌즈에서 빛이 굴절하는 성질을 이용해 만든 기구를 "
                  "일상생활에서 유용하게 이용해요.")
