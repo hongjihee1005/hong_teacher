@@ -47,7 +47,85 @@ try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){DB={}}
 for(const k in DEF) if(DB[k]===undefined) DB[k]=JSON.parse(JSON.stringify(DEF[k]));
 for(const k in DEF.work) if(DB.work[k]===undefined) DB.work[k]=JSON.parse(JSON.stringify(DEF.work[k]));
 let saveT=0;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('이 기기에 저장하지 못했어요')}},120)}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('이 기기에 저장하지 못했어요')}cloudDirty()},120)}
+
+/* ===== 구글 드라이브에 저장(2026-12-02 선생님 요청: 선생님마다 여러 컴퓨터에서 같은 반 자료) =====
+   구글로 로그인(Google Identity Services, 브라우저에서 바로) → 그 선생님 드라이브의 파일 하나에 DB를 통째로 저장·불러오기.
+   허락 범위 drive.file: 이 앱이 만든 파일만 볼 수 있음. 서버 없음 — 사이트 주인도 다른 선생님 자료를 볼 수 없음.
+   이 기기의 연결 정보는 localStorage 'hj-class-cloud'(on·파일 id·드라이브 수정 시각 mod·맞춘 내용 표시 h·마지막 저장 시각 at). 출입증(토큰)은 메모리에만(1시간). */
+const GCID='991481167407-3614hg1n91lh1a00r8gidtdmiu47jqbf.apps.googleusercontent.com';
+const GSCOPE='https://www.googleapis.com/auth/drive.file';
+const GFILE='우리 반 교실 자료 (초등교사 홍지희 자료실).json';
+const CK='hj-class-cloud';
+let CL={};try{CL=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){CL={}}
+const FRESH=(()=>{try{return !localStorage.getItem(KEY)}catch(e){return false}})();
+const GC={tok:'',exp:0,busy:false,st:''};
+/* 출입증은 이 창(탭)을 닫을 때까지만 기억(sessionStorage) — 새로 고침해도 다시 로그인하지 않게 */
+try{const t=JSON.parse(sessionStorage.getItem('hj-class-tok')||'null');if(t&&t.exp>Date.now()){GC.tok=t.tok;GC.exp=t.exp}}catch(e){}
+function tokKeep(){try{GC.tok?sessionStorage.setItem('hj-class-tok',JSON.stringify({tok:GC.tok,exp:GC.exp})):sessionStorage.removeItem('hj-class-tok')}catch(e){}}
+let gTok=null,pushT=0;
+function clSave(){try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}}
+function packDB(){const o=JSON.parse(JSON.stringify(DB));delete o.mealCache;if(o.work)o.work.cache={at:0,items:[],src:''};return o}
+function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h}
+const curH=()=>hsh(JSON.stringify(packDB()));
+const tokOk=()=>!!GC.tok&&Date.now()<GC.exp;
+function loadGis(){return window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>no(new Error('구글 로그인 도구를 불러오지 못했어요(인터넷·학교 망 확인)'));document.head.appendChild(s)})}
+function getToken(){return loadGis().then(()=>new Promise((ok,no)=>{
+ if(!gTok)gTok=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:()=>{}});
+ gTok.callback=r=>{if(r&&r.error){no(new Error(r.error==='access_denied'?'허락하지 않았어요':'로그인하지 못했어요 ('+r.error+')'));return}
+  if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,GSCOPE)){no(new Error('드라이브 파일 허락에 체크해 주세요'));return}
+  GC.tok=r.access_token;GC.exp=Date.now()+((+r.expires_in||3600)-90)*1000;tokKeep();ok()};
+ gTok.error_callback=e=>no(new Error(e&&e.type==='popup_closed'?'로그인 창을 닫았어요':e&&e.type==='popup_failed_to_open'?'팝업이 막혀 있어요. 주소창 옆에서 팝업을 허용해 주세요':'로그인하지 못했어요'));
+ gTok.requestAccessToken({prompt:''})}))}
+async function gfetch(url,opt={}){const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+GC.tok},opt.headers||{})}));
+ if(r.status===401){GC.tok='';tokKeep();throw new Error('로그인 시간이 끝났어요')}if(!r.ok)throw new Error('드라이브 오류 ('+r.status+')');return r}
+const GD='https://www.googleapis.com/drive/v3/files',GU='https://www.googleapis.com/upload/drive/v3/files';
+async function gFind(){
+ if(CL.id){try{const j=await (await gfetch(`${GD}/${CL.id}?fields=id,modifiedTime,trashed`)).json();if(!j.trashed)return j}catch(e){if(!GC.tok)throw e}}
+ const q=encodeURIComponent(`name='${GFILE.replace(/'/g,"\\'")}' and trashed=false`);
+ const j=await (await gfetch(`${GD}?q=${q}&spaces=drive&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime)`)).json();return (j.files&&j.files[0])||null}
+async function gPull(id){return (await gfetch(`${GD}/${id}?alt=media`)).json()}
+async function gPush(){const db=packDB(),body=JSON.stringify({v:1,at:Date.now(),db});let j;
+ if(CL.id)j=await (await gfetch(`${GU}/${CL.id}?uploadType=media&fields=id,modifiedTime`,{method:'PATCH',headers:{'Content-Type':'application/json'},body})).json();
+ else{const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:GFILE,mimeType:'application/json',description:'초등교사 홍지희 자료실 · 우리 반 교실 자료(저절로 저장). 지우면 다른 컴퓨터와 맞추지 못해요.'})],{type:'application/json'}));
+  fd.append('file',new Blob([body],{type:'application/json'}));j=await (await gfetch(`${GU}?uploadType=multipart&fields=id,modifiedTime`,{method:'POST',body:fd})).json()}
+ CL.id=j.id;CL.mod=j.modifiedTime;CL.h=hsh(JSON.stringify(db));CL.at=Date.now();clSave()}
+function applyRemote(o,f){const mc=DB.mealCache||{},wc=DB.work&&DB.work.cache;
+ DB=Object.assign(JSON.parse(JSON.stringify(DEF)),(o&&o.db)||{});for(const k in DEF.work)if(DB.work[k]===undefined)DB.work[k]=JSON.parse(JSON.stringify(DEF.work[k]));
+ DB.mealCache=mc;if(wc&&wc.src===DB.work.url)DB.work.cache=wc;
+ CL.id=f.id;CL.mod=f.modifiedTime;CL.h=curH();CL.at=Date.now();clSave();
+ try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
+ if(typeof curApp!=='undefined'&&curApp)location.hash='';applyMode();refresh();loadWork(true).then(()=>{if(!curApp)renderHome()})}
+/* 이 기기에서 처음 잇기(또는 다시 연결) */
+async function cloudConnect(){if(GC.busy)return;GC.st='';GC.busy=true;cloudUI();
+ try{await getToken();const f=await gFind();
+  if(CL.on&&CL.id&&f&&f.id===CL.id){GC.busy=false;await syncNow(true);return}
+  if(!f){CL={on:true};await gPush();toast('구글 드라이브에 새로 저장했어요',2600)}
+  else{const o=await gPull(f.id),when=new Date(o.at||f.modifiedTime).toLocaleString('ko-KR');
+   if(FRESH&&!CL.on||confirm(`내 구글 드라이브에 저장된 우리 반 자료가 있어요 (${when}).\n\n[확인] 드라이브 자료로 이 컴퓨터 화면을 바꿔요.\n[취소] 이 컴퓨터 자료를 드라이브에 올려요(드라이브 자료는 덮어써요).`)){CL={on:true};applyRemote(o,f);toast('드라이브 자료를 불러왔어요',2600)}
+   else{CL={on:true,id:f.id};await gPush();toast('이 컴퓨터 자료를 드라이브에 올렸어요',2600)}}}
+ catch(e){GC.st=e.message;toast(e.message,3200)}finally{GC.busy=false;cloudUI()}}
+/* 저장·불러오기 맞추기: 드라이브가 다른 곳에서 바뀌었으면 불러오고, 이 기기에서 바뀐 것이 있으면 올림 */
+async function syncNow(force){if(!CL.on||!tokOk()||GC.busy){cloudUI();return}GC.busy=true;cloudUI();
+ try{const f=await gFind();const dirty=CL.h!==curH();
+  if(!f){CL.id='';await gPush()}
+  else if(f.id!==CL.id||f.modifiedTime!==CL.mod){const o=await gPull(f.id);
+   if(dirty&&!confirm('다른 컴퓨터에서 드라이브 자료가 바뀌었는데, 이 컴퓨터에서도 바뀐 것이 있어요.\n\n[확인] 드라이브 자료를 불러와요(이 컴퓨터에서 바꾼 것은 사라져요).\n[취소] 이 컴퓨터 자료로 드라이브를 덮어써요.')){CL.id=f.id;await gPush()}
+   else{applyRemote(o,f);toast('다른 컴퓨터에서 바뀐 자료를 불러왔어요',2600)}}
+  else if(dirty||force)await gPush();
+  GC.st=''}
+ catch(e){GC.st=e.message}finally{GC.busy=false;cloudUI()}}
+function cloudDirty(){if(!CL.on)return;clearTimeout(pushT);pushT=setTimeout(()=>syncNow(),2500);cloudUI()}
+function cloudOff(){try{if(GC.tok&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(GC.tok,()=>{})}catch(e){}GC.tok='';tokKeep();GC.st='';CL={};try{localStorage.removeItem(CK)}catch(e){}cloudUI()}
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+function cloudStatus(){if(!CL.on)return '연결 안 됨 — 이 컴퓨터에만 저장돼요.';
+ if(GC.busy)return '드라이브와 맞추는 중…';if(GC.st)return '⚠️ '+GC.st;
+ if(!tokOk())return '드라이브와 이어져 있어요. 이 화면을 새로 열었으면 「다시 연결」을 한 번 눌러 주세요(그 전까지는 이 컴퓨터에 저장).';
+ return '드라이브에 저장됨'+(CL.at?' · '+hm(CL.at):'')+(CL.h!==curH()?' · 곧 저장해요':'')}
+function cloudUI(){const c=document.getElementById('cloudc');
+ if(c){c.hidden=!CL.on;if(CL.on){c.textContent=GC.busy?'☁️ 저장 중…':!tokOk()?'☁️ 드라이브 다시 연결':GC.st?'☁️ 저장 안 됨 · 다시':'☁️ 드라이브 저장됨'+(CL.at?' '+hm(CL.at):'');c.classList.toggle('warn',!tokOk()||!!GC.st)}}
+ const s=document.getElementById('clst');if(s)s.textContent=cloudStatus()}
+
 const N=()=>Math.max(1,Math.min(40,+DB.count||25));
 const nameList=()=>lines(DB.names);
 const label=n=>{const nm=String(DB.names||'').split('\n')[n-1];return nm&&nm.trim()?nm.trim():n+'번'};
@@ -295,7 +373,7 @@ function renderWorkDash(){const el=$('#workdash');if(!el)return;const W=DB.work;
   <div class="wd-day"><b>${dayLabel(day)}</b>${today?'<span class="wd-today">오늘</span>':''}</div>
   <button class="btn" type="button" id="wdN" aria-label="뒷날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>${today?'':'<button class="btn" type="button" id="wdH">오늘로</button>'}
   <span class="sp"></span><span class="small" id="wdS">${st}</span>
-  ${W.url?'<button class="btn" type="button" id="wdR">⟳ 새로 불러오기</button>':''}<button class="btn" type="button" data-open="work">⚙️ 연결 설정</button></div>
+  ${W.url?'<button class="btn" type="button" id="wdR">⟳ 새로 불러오기</button>':''}<button class="btn" type="button" data-open="work">⚙️ 연결 설정</button>${CL.on?'':'<button class="btn" type="button" data-open="settings">☁️ 드라이브에 저장</button>'}</div>
  ${linked?'':`<div class="wd-card wd-tip"><b>학교 업무 시트를 아직 연결하지 않았어요</b><p class="small">'⚙️ 연결 설정'에서 구글 시트 주소를 붙여 넣거나 PDF를 넣으면 날짜별 학교 일정이 여기에 나와요. 내 할 일은 지금 바로 적을 수 있어요.</p></div>`}
  <div class="wd-cols">
   <section class="wd-card wd-mine" aria-labelledby="wdh1"><h2 id="wdh1">내 업무<span class="cl-n">${mine.length+my.length}</span></h2>
@@ -888,6 +966,7 @@ app('settings','teach','⚙️','선생님 설정',b=>{
   <div class="row"><span>선택한 학교: <b>${esc(n.schoolName||'없음')}</b> ${n.school?`(${esc(n.office)} / ${esc(n.school)})`:''}</span></div>
   <div class="row"><label class="row">학년 <input class="inp" id="gr" value="${esc(n.grade)}" style="width:4rem"></label><label class="row">반 <input class="inp" id="cl" value="${esc(n.cls)}" style="width:4rem"></label><label class="row">인증키(선택) <input class="inp" id="ky" value="${esc(n.key)}" style="width:14rem"></label></div>
   <div class="note">나이스 교육정보 개방 포털(open.neis.go.kr) 자료를 씁니다. 인증키가 없어도 적은 양은 불러올 수 있고, 포털에서 무료로 인증키를 받을 수 있어요. 학교 이름은 학생 화면에 나오지 않아요.</div></div>
+ <div class="card"><h3 style="margin:0">☁️ 구글 드라이브에 저장 <span class="small">(여러 컴퓨터에서 같게)</span></h3><div class="small">구글로 로그인하면 이 반 자료를 <b>내 구글 드라이브</b>의 파일 하나(「우리 반 교실 자료 …json」)에 저절로 저장해요. 집·교실 등 다른 컴퓨터에서도 같은 계정으로 연결하면 똑같이 보여요. 이 사이트는 자기가 만든 그 파일만 볼 수 있고, 만든 사람을 포함해 다른 누구도 내 자료를 볼 수 없어요. 급식 캐시처럼 다시 받을 수 있는 것은 올리지 않아요.</div><div class="small" id="clst" style="font-weight:700;margin-top:.3rem"></div><div class="row">${CL.on?`<button class="btn pri" id="clsync" type="button">${tokOk()?'🔄 지금 맞추기':'🔑 다시 연결'}</button><button class="btn" id="cloff" type="button">연결 끊기</button>`:'<button class="btn pri" id="clon" type="button">구글로 로그인해 연결하기</button>'}</div><div class="small">팝업 창이 막혀 있으면 주소창 옆 알림에서 허용해 주세요. 연결을 끊어도 드라이브의 파일은 남아 있어요.</div></div>
  <div class="card"><h3 style="margin:0">💾 자료 백업</h3><div class="row"><button class="btn" id="ex" type="button">⬇️ 파일로 내보내기</button><label class="btn">⬆️ 파일 가져오기<input type="file" id="im" accept=".json,application/json" hidden></label><button class="btn" id="rs" type="button" style="color:#D2574B">🗑️ 모두 지우기</button></div>
   <div class="small">교실 TV에서 만든 설정을 내보내 다른 기기에서 가져오면 똑같이 쓸 수 있어요.</div></div>
  <div class="row"><button class="btn big pri" id="sv" type="button">💾 저장</button></div>`;
@@ -903,9 +982,12 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    try{const rows=await neis('schoolInfo',{SCHUL_NM:q});$('#sr',b).innerHTML=`<ul class="list">${rows.slice(0,10).map((r,i)=>`<li><span class="grow">${esc(r.SCHUL_NM)} <span class="small">${esc(r.ORG_RDNMA||'')}</span></span><button class="btn sm" data-s="${i}" type="button">고르기</button></li>`).join('')}</ul>`;
     $$('[data-s]',b).forEach(x=>x.onclick=()=>{const r=rows[x.dataset.s];Object.assign(DB.neis,{office:r.ATPT_OFCDC_SC_CODE,school:r.SD_SCHUL_CODE,schoolName:r.SCHUL_NM});DB.mealCache={};save();draw();toast('학교를 정했어요');if(DB.loc.name==='부산 동구'||DB.loc.name==='우리 동네')setWxSchool(r,draw)})}
    catch(e){$('#sr',b).textContent='찾지 못했어요: '+e.message}};
+  cloudUI();if($('#clon',b))$('#clon',b).onclick=()=>cloudConnect().then(()=>{if(curApp==='settings')draw()});
+  if($('#clsync',b))$('#clsync',b).onclick=()=>(tokOk()?syncNow(true):cloudConnect()).then(()=>{if(curApp==='settings')draw()});
+  if($('#cloff',b))$('#cloff',b).onclick=()=>{if(confirm('구글 드라이브 연결을 끊을까요? 이 컴퓨터의 자료와 드라이브 파일은 그대로 남아요.')){cloudOff();draw()}};
   $('#ex',b).onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}));a.download='우리반교실-'+ymd()+'.json';a.click()};
   $('#im',b).onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(typeof o!=='object')throw 0;DB=Object.assign(JSON.parse(JSON.stringify(DEF)),o);save();toast('가져왔어요');applyMode();draw();refresh()}catch(err){toast('파일을 읽지 못했어요')}})};
-  $('#rs',b).onclick=()=>{if(confirm('이 기기에 저장된 우리 반 교실 자료를 모두 지울까요? 되돌릴 수 없어요.')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+  $('#rs',b).onclick=()=>{if(confirm('이 기기에 저장된 우리 반 교실 자료를 모두 지울까요? 되돌릴 수 없어요.'+(CL.on?' (구글 드라이브 연결도 끊어요. 드라이브 파일은 남아요.)':''))){cloudOff();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
   $('#sv',b).onclick=()=>{DB.title=$('#ti',b).value.trim()||'우리 반 교실';DB.count=Math.max(1,Math.min(40,+$('#ct',b).value||25));DB.names=$('#nm',b).value;DB.pin=$('#pn',b).value;
    $$('[data-hd]',b).forEach(x=>{if(x.checked)delete DB.hidden[x.dataset.hd];else DB.hidden[x.dataset.hd]=1});
    const la=parseFloat($('#la',b).value),lo=parseFloat($('#lo',b).value);if(isFinite(la)&&isFinite(lo)){if(la!==DB.loc.lat||lo!==DB.loc.lon)WX.t=0;DB.loc={name:$('#ln',b).value.trim()||'우리 동네',lat:la,lon:lo}}
@@ -989,4 +1071,6 @@ if(PAGE==='work'&&!DB.pin)document.body.classList.add('teacher');
 if(isT())$('#tb').textContent='🔓 선생님 모드 끄기';
 renderGroups();renderHome();tick();loadWx();route();
 loadWork().then(()=>{if(!curApp)renderHome()});setInterval(()=>loadWork().then(()=>{if(!curApp)renderHome()}),31*60e3);
+$('#cloudc').onclick=()=>{tokOk()?syncNow(true):cloudConnect()};cloudUI();if(CL.on&&tokOk())syncNow();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});setInterval(()=>syncNow(),5*60e3);
 window.HJ={A,ORDER,DB:()=>DB};
