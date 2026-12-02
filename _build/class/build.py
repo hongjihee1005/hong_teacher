@@ -9,7 +9,7 @@ css=(R/'_build/theme/theme.css').read_text(encoding='utf-8')
 def cut(a,b): i=css.index(a); return css[i:css.index(b,i)]
 site=cut('/* ───────── 정돈된 사이트 틀','/* 묶음 제목 */')+cut('/* 남색 꼬리말 */','/* ───────── 판 안의 항목')
 s=s.replace('/*SITECSS*/',site,1).replace('<!--HJTOP-->',T.topbar('class/index.html'),1).replace('<!--HJFB-->',T.footbrand(),1)
-TOPJS=(R/'_build/theme/theme.js').read_text(encoding='utf-8'); TOPJS=TOPJS[TOPJS.index('(function(){/* 위 머리 막대'):]; TOPJS=TOPJS[:TOPJS.index('})();')+5]
+TOPJS=(R/'_build/theme/theme.js').read_text(encoding='utf-8'); TOPJS=TOPJS[TOPJS.index('(function(){/* 위 머리 막대'):]; TOPJS=TOPJS[:TOPJS.index('/* 첫 화면 학년 단추')]  # 머리 막대 + 그 안의 교사 메뉴(2026-12-02)
 s=s.replace('/*TOPJS*/',TOPJS,1)
 # 첫 화면 앱 아이콘: 메뉴와 같은 선 아이콘(icons.js의 P)에서 app.js의 ICN이 쓰는 것만 window.HJ_P로
 import re,json

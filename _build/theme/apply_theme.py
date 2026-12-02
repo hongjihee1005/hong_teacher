@@ -210,6 +210,21 @@ def hero(s):
     return HERO_ON.sub(lambda m: m.group(1) + m.group(2) + '<!--hj-hero--><div class="hj-hero"><div class="hj-hero-in">'
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
+# 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
+TONLY = re.compile(r'(class|work)/index\.html|grade\d/science/labs\.html|project/escape/board\.html')
+TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
+         "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
+
+def tmark(s, rel):
+    d = posixpath.dirname(rel) or '.'
+    def f(m):
+        tag, href = m.group(0), m.group(2)
+        if re.match(r'[a-z]+:|#', href) or 'hj-tonly' in tag: return tag
+        if not TONLY.fullmatch(posixpath.normpath(posixpath.join(d, href.split('#')[0]))): return tag
+        if ' class="' in tag: return tag.replace(' class="', ' class="hj-tonly ', 1)
+        return tag[:2] + ' class="hj-tonly"' + tag[2:]
+    return re.sub(r'<a\b([^>]*?)\bhref="([^"]+)"[^>]*>', f, s)
+
 def topbar(rel):
     d = posixpath.dirname(rel) or '.'
     r = lambda p: posixpath.relpath(p, d)
@@ -221,15 +236,16 @@ def topbar(rel):
         links = ''.join(f'<a href="{r(p)}"' + (' aria-current="true"' if rel.startswith(p.rsplit('/', 1)[0] + '/') else '') + f'>{t}</a>' for t, p in tgt)
         items.append(f'<div class="hj-dd"><button class="hj-ddb{on}" type="button" aria-expanded="false" aria-controls="hj-ddm{i}">{name}{DOWN}</button>'
                      f'<div class="hj-ddm{" hj-ddm-g" if tgt is GRADES else ""}" id="hj-ddm{i}" hidden>{links}</div></div>')
-    return ('<!--hj-top--><header class="hj-top"><div class="hj-top-in">'
+    return tmark('<!--hj-top-->' + TMODE + '<header class="hj-top"><div class="hj-top-in">'
             f'<a class="hj-brand" href="{r("index.html")}">{MARK}<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a>'
             '<nav class="hj-gnav" id="hj-gnav" aria-label="주 메뉴">' + ''.join(items) + '</nav>'
             f'<button class="hj-mbtn" type="button" aria-expanded="false" aria-controls="hj-gnav" aria-label="메뉴 열기">{BURGER}<span>메뉴</span></button>'
-            '</div></header><!--/hj-top-->')
+            '</div></header><!--/hj-top-->', rel)
 
 def footbrand():
     return ('<!--hj-fb--><div class="hj-fb">' + MARK +
-            '<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></div><!--/hj-fb-->')
+            '<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span>'
+            '<i class="hj-tbr"></i><button class="hj-tbtn" type="button">선생님</button></div><!--/hj-fb-->')
 
 def chrome(s, rel):
     s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + topbar(rel), s, count=1)
@@ -258,6 +274,7 @@ def apply(f):
     if k:
         s = re.sub(r'<html([^>]*)>', lambda m: f'<html{m.group(1)} data-subj="{k}">', s, count=1)
     s = chrome(s, rel)
+    s = tmark(s, rel)
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 
