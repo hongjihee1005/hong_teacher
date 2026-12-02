@@ -61,7 +61,7 @@ class W4U24(WordScene):
         self.opening()
         self.today(["날씨", "기후", "기후변화", "폭염 · 한파", "가뭄 · 홍수 · 폭설", "산림 훼손", "해수면 상승", "친환경 기술"],
                    "오늘은 기후변화와 우리 생활 단원의 낱말 여덟 개를 배워요. 날씨, 기후, 기후변화, 폭염과 한파, "
-                   "가뭄과 홍수와 폭설, 산림 훼손, 해수면 상승, 친환경 기술이에요.", per_row=4)
+                   "가뭄과 홍수와 폭설, 산림 훼손, 해수면 상승, 친환경 기술이에요.", per_row=3)
         self.w_weather()
         self.w_climate()
         self.compare()
@@ -94,7 +94,7 @@ class W4U24(WordScene):
         pics = VGroup(*[VGroup(K.weather_pic(n, 2.2), T(t, 30)).arrange(DOWN, buff=0.2) for n, t in
                         (("폭염", "맑고 더운 날"), ("홍수", "비 오는 날"), ("폭설", "눈 오는 날"))])
         pics.arrange(RIGHT, buff=1.0).move_to([0, 0.3, 0])
-        self.say("오늘은 맑고, 내일은 비가 와요",
+        self.say("날씨는 그날그날 달라져요",
                  "날씨는 그날그날 달라져요. 비가 오는 날도, 눈이 오는 날도, 맑고 더운 날도 있어요.")
         self.play(FadeIn(pics, lag_ratio=0.25), run_time=0.9)
         self.settle()
@@ -204,17 +204,17 @@ class W4U24(WordScene):
                         "여섯 번째 낱말은 산림 훼손이에요. 산림 훼손.",
                         "땅을 개발하려고 나무를 베거나 태워요. 숲이 점점 줄어들고 있어요.",
                         sub_mean=f"{r_('숲이 줄어들어요')}")
-        trees = K.forest(3, w=2.4, h=1.5, seed=2)
-        stumps = VGroup(*[K.stump(1.5) for _ in range(3)]).arrange(RIGHT, buff=0.35)
-        fire = K.fire(0.9)
+        trees = K.forest(3, w=2.6, h=2.2, seed=2)
+        stumps = VGroup(*[K.stump(2.2) for _ in range(3)]).arrange(RIGHT, buff=0.3)
+        fire = K.fire(1.3)
         land = VGroup(trees, stumps, fire).arrange(RIGHT, buff=0.4, aligned_edge=DOWN)
         ground = K.rect(land.width + 0.6, 0.18, "#9A6A3A", sw=0).next_to(land, DOWN, buff=0)
-        ph = VGroup(land, ground).scale_to_fit_width(6.0).move_to([-3.2, 0.5, 0])
+        ph = VGroup(land, ground).scale_to_fit_width(6.2).move_to([-3.25, 0.6, 0])
         c1 = M("나무를 베거나 태워 숲이 줄어요", 32).next_to(ph, DOWN, buff=0.35)
         self.say("나무를 베거나 태워요", "땅을 개발하려고 나무를 베거나 태우면서 숲이 점점 줄어들고 있어요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
         fac = VGroup(K.factory(True), T("공장의 매연", 30)).arrange(DOWN, buff=0.2)
-        fac.scale_to_fit_height(2.2)
+        fac.scale_to_fit_height(2.6)
         nt = text_card(["농업에서 공업으로 산업이 변하면서", "공장에서 물건을 많이 생산하고", "매연이 생겨요"], size=30, w=5.8)
         VGroup(fac, nt).arrange(DOWN, buff=0.3).move_to([3.45, 0.3, 0])
         self.say("산업의 변화도 기후변화에 영향을 줘요",
@@ -249,7 +249,7 @@ class W4U24(WordScene):
         self.play(FadeIn(nt, shift=UP * 0.2), run_time=0.5)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        st = K.SeaTank(s=0.0125, cx=-0.3, cy=0.1)
+        st = K.SeaTank(s=0.0125, cx=-0.3, cy=0.75)
         box, grav, isl, hs, tr = st.box(), st.gravel(), st.island(), st.house(), st.tree()
         w = st.water(st.LV[0])
         lab = VGroup(T("자갈 = 육지", 28, INK), T("물 = 바닷물", 28, BLUE)).arrange(DOWN, buff=0.15, aligned_edge=LEFT)
@@ -260,7 +260,7 @@ class W4U24(WordScene):
         for lv in st.LV[1:]:
             self.play(Transform(w, st.water(lv)), run_time=0.8)
         self.settle()
-        nt2 = text_card(["해안가가 물에 잠겨 사람과 동식물이 살 수 있는", "육지 면적이 줄어요"], size=30).move_to([0, -2.3, 0])
+        nt2 = text_card(["해안가가 물에 잠겨 사람과 동식물이 살 수 있는", "육지 면적이 줄어요"], size=30).move_to([0, -1.45, 0])
         self.say(f"육지 면적이 {r_('줄어들어요')}",
                  "물의 높이가 높아지면서 물에 닿지 않는 자갈의 면적이 줄어들었어요. 해수면이 상승하면 해안가가 물에 잠겨 육지가 줄어들고, "
                  "해안 생태계가 파괴되어 많은 생물이 위험에 처해요.")
