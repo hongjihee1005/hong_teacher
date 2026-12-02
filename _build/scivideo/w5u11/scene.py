@@ -30,7 +30,7 @@ import firstkit as F
 from kit_w3u2 import WordScene, text_card
 
 P = {
-    "layer": (960, 420),
+    "layer": (700, 420),
     "ammonite": (960, 540),
     "track": (960, 600),
     "fern": (960, 540),
@@ -85,7 +85,7 @@ class W5U11(WordScene):
         ph = F.photo("w5u11/strata_cliff", height=4.5).move_to([0, 0.05, 0])
         self.say("바닷가 절벽의 지층", "지층은 산비탈이나 바닷가의 절벽 등에서 볼 수 있어요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a, t = F.callout(ph, P["layer"], "줄무늬", to=(2.2, 1.3), size=34)
+        a, t = F.callout(ph, P["layer"], "줄무늬", to=(2.0, 1.55), size=34)
         self.play(GrowArrow(a), FadeIn(t), run_time=0.5)
         self.settle()
         clear_stage(self, keep=(self.head,))
@@ -134,13 +134,13 @@ class W5U11(WordScene):
                                        ("gravel", "역암", "큼", "자갈 + 모래 · 진흙")):
             cols.add(VGroup(K.zoom_rock(kind, 1.2), T(name, 40, INK), T(f"알갱이: {size}", 30, ORANGE),
                             T(desc, 28, SOFT)).arrange(DOWN, buff=0.18))
-        cols.arrange(RIGHT, buff=1.0).move_to([0, 0.2, 0])
+        cols.arrange(RIGHT, buff=1.0).move_to([0, 0.55, 0])
         self.say(f"{o('이암')}(작음) · {o('사암')}(중간) · {o('역암')}(큼)",
                  "이암은 진흙이나 갯벌의 흙처럼 크기가 매우 작은 알갱이로 이루어져 있어요. 사암은 주로 모래로 이루어져 있어요. "
                  "역암은 자갈로만 이루어진 것이 아니에요. 큰 자갈에 모래나 진흙 등이 섞여 있어요.")
         self.play(FadeIn(cols, lag_ratio=0.3), run_time=1.2)
         self.settle()
-        nt = text_card([f"색깔이 아니라 {o('알갱이의 크기')}로 나눠요"], size=34).move_to([0, -2.2, 0])
+        nt = text_card([f"색깔이 아니라 {o('알갱이의 크기')}로 나눠요"], size=32).move_to([0, -2.0, 0])
         self.say("색깔이 아니라 알갱이의 크기로", "색깔이 아니라 알갱이의 크기로 나눠요.")
         self.play(FadeIn(nt), run_time=0.4)
         self.settle()
@@ -186,13 +186,13 @@ class W5U11(WordScene):
                         "다섯 번째 낱말은 산호 화석과 고사리 화석이에요. 산호 화석, 고사리 화석.",
                         "화석을 이용하면 옛날에 살았던 생물의 생김새와 생활 모습, 화석이 발견된 곳의 과거 환경을 알 수 있어요.",
                         sub_mean=f"화석으로 {o('과거 환경')}을 알아요", head_size=48)
-        c1 = VGroup(K.slab("coral", 2.6, 2.1), K.warm_sea(4.4, 2.4)).arrange(RIGHT, buff=0.3)
-        l1 = T("산호 화석 → 따뜻하고 깊이가 얕은 바다", 32, BLUE).next_to(c1, DOWN, buff=0.2)
-        g1 = VGroup(c1, l1).move_to([-3.4, 0.4, 0])
-        p2 = F.photo("w5u11/fern_fossil", width=4.8)
-        l2 = T("고사리 화석 → 따뜻하고 습기가 많은 육지", 32, GREEN)
-        g2 = Group(p2, l2).arrange(DOWN, buff=0.2).move_to([3.6, 0.4, 0])
-        g1.scale_to_fit_width(6.4).move_to([-3.4, 0.4, 0])
+        c1 = VGroup(K.slab("coral", 2.4, 2.0), K.warm_sea(3.4, 2.0)).arrange(RIGHT, buff=0.25)
+        c1.scale_to_fit_width(6.0)
+        l1 = text_card([b_("산호 화석"), "따뜻하고 깊이가 얕은 바다"], size=30, w=6.0)
+        g1 = VGroup(c1, l1).arrange(DOWN, buff=0.25).move_to([-3.3, 0.3, 0])
+        p2 = F.photo("w5u11/fern_fossil", width=5.0)
+        l2 = text_card([g("고사리 화석"), "따뜻하고 습기가 많은 육지"], size=30, w=6.0)
+        g2 = Group(p2, l2).arrange(DOWN, buff=0.25).move_to([3.4, 0.3, 0])
         self.say(f"{b_('산호 화석')}: 따뜻하고 깊이가 얕은 바다",
                  "산호 화석이 발견된 곳은 과거에 따뜻하고 깊이가 얕은 바다였어요. 산호는 식물이 아니라 동물이에요.")
         self.play(FadeIn(g1), run_time=0.7)
@@ -202,7 +202,7 @@ class W5U11(WordScene):
         self.play(FadeIn(g2), run_time=0.7)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        tw = K.trackway(w=9.0, h=3.0).move_to([0, 0.6, 0])
+        tw = K.trackway(w=9.0, h=3.0)[0].move_to([0, 0.6, 0])
         nt = text_card(["공룡 발자국 화석으로 공룡의 크기, 움직임, 종류, 무게 등을 추리할 수 있어요"], size=30).move_to([0, -1.75, 0])
         self.say("공룡 발자국 화석으로 알 수 있는 것",
                  "공룡 발자국 화석으로 공룡의 크기, 움직임, 종류, 무게 등을 추리할 수 있어요. 이처럼 화석은 과거 지구에 관한 많은 정보를 "
