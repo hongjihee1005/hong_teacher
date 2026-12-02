@@ -34,8 +34,8 @@ import firstkit as F
 from kit_w3u2 import WordScene, text_card
 
 P = {
-    "tree": (420, 330), "stream": (1150, 820), "rock": (700, 800), "butterfly": (1000, 380),
-    "clover": (900, 600),
+    "tree": (930, 220), "stream": (1380, 830), "rock": (780, 890), "butterfly": (400, 680),
+    "clover": (430, 830),
     "rabbit": (960, 560),
     "mush": (780, 300),
     "oil": (960, 700),
@@ -97,14 +97,14 @@ class W4U22(WordScene):
         ph = F.photo("w4u22/forest_eco", height=4.5).move_to([0, 0.05, 0])
         self.say("숲 생태계를 구성하는 요소를 찾아봐요", "숲 생태계를 구성하는 요소를 찾아봐요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a1, t1 = F.callout(ph, P["tree"], g("나무"), to=(-1.6, 0.9), size=34, color=GREEN)
-        a2, t2 = F.callout(ph, P["butterfly"], g("나비"), to=(1.4, 1.0), size=34, color=GREEN)
+        a1, t1 = F.callout(ph, P["tree"], g("나무"), to=(1.6, 0.4), size=34, color=GREEN)
+        a2, t2 = F.callout(ph, P["butterfly"], g("나비"), to=(-0.6, 1.2), size=34, color=GREEN)
         self.say(f"{g('생물 요소')}: 나무, 풀, 나비", "나무, 풀, 나비는 살아 있는 생물 요소예요.")
         self.play(GrowArrow(a1), FadeIn(t1), GrowArrow(a2), FadeIn(t2), run_time=0.6)
         self.settle()
-        a3, t3 = F.callout(ph, P["stream"], b_("물"), to=(1.6, -0.6), size=34, color=BLUE)
-        a4, t4 = F.callout(ph, P["rock"], b_("돌 · 흙"), to=(-1.8, -0.7), size=34, color=BLUE)
-        self.say(f"{b_('비생물 요소')}: 햇빛, 물, 공기, 흙, 돌", "햇빛, 물, 공기, 흙, 돌은 살아 있지 않은 비생물 요소예요.")
+        a3, t3 = F.callout(ph, P["stream"], b_("물"), to=(1.3, -0.7), size=34, color=BLUE)
+        a4, t4 = F.callout(ph, P["rock"], b_("흙"), to=(-1.3, -0.45), size=34, color=BLUE)
+        self.say(f"{b_('비생물 요소')}: 햇빛, 물, 공기, 흙", "햇빛, 물, 공기, 흙은 살아 있지 않은 비생물 요소예요.")
         self.play(GrowArrow(a3), FadeIn(t3), GrowArrow(a4), FadeIn(t4), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
@@ -155,7 +155,7 @@ class W4U22(WordScene):
         ph = F.photo("w4u22/clover", height=4.5).move_to([0, 0.05, 0])
         self.say("햇빛을 받는 토끼풀", "햇빛을 받고 있는 토끼풀이에요.")
         self.play(FadeIn(ph), run_time=0.6)
-        a, t = F.callout(ph, P["clover"], "토끼풀", to=(2.4, 1.2), size=36, color=GREEN)
+        a, t = F.callout(ph, P["clover"], "토끼풀 잎", to=(-1.0, 1.3), size=36, color=GREEN)
         self.play(GrowArrow(a), FadeIn(t), run_time=0.5)
         self.say(f"햇빛 등을 이용해 {g('스스로 양분')}을 만들어요",
                  "괭이밥과 개망초는 햇빛 등을 이용해 스스로 양분을 만들어요. 그래서 생산자예요.")
@@ -213,10 +213,10 @@ class W4U22(WordScene):
     # ── 생산자 · 소비자 · 분해자 견주기 ──
     def compare(self):
         self.section("견주어 봐요")
-        cards = VGroup(*[text_card(l, size=36, w=4.2) for l in
-                         ([g("생산자"), "스스로", "양분을 만들어요", "토끼풀 · 괭이밥"],
-                          [o("소비자"), "다른 생물을", "먹이로 해요", "토끼 · 애벌레 · 지렁이"],
-                          [b_("분해자"), "죽은 생물체 · 배출물을", "분해해요", "버섯 · 곰팡이 · 일부 세균"])])
+        cards = VGroup(*[text_card(l, size=32, w=4.3) for l in
+                         ([g("생산자"), "스스로 양분을", "만들어요", "토끼풀 · 괭이밥"],
+                          [o("소비자"), "다른 생물을", "먹이로 해요", "토끼 · 애벌레"],
+                          [b_("분해자"), "죽은 생물체 ·", "배출물을 분해", "버섯 · 곰팡이"])])
         cards.arrange(RIGHT, buff=0.3, aligned_edge=UP).move_to([0, 0.5, 0])
         self.say("생산자 · 소비자 · 분해자를 견주어 봐요",
                  "생산자는 스스로 양분을 만들고, 소비자는 다른 생물을 먹고, 분해자는 죽은 생물체나 배출물을 분해해 양분을 얻고 "
