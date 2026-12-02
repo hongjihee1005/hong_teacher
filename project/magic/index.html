@@ -769,11 +769,11 @@ main .grid.hj-gold{display:none!important}
 
 /* ===== 첫 화면 아래 네 묶음: 한 판 네 칸(2026-10-27 재배치) — 묶음마다 흰 카드 하나, 제목 줄에 '전체 보기', 안은 아이콘 + 이름 줄 ===== */
 html main .hj-bento{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:clamp(40px,4.4vw,60px)}
-html main .hj-bento>.bn-c{order:3}html main .hj-bento>.bn-d{order:4}
+html main .hj-bento>.bn-c{order:3}html main .hj-bento>.bn-d{order:4}html main .hj-bento>.bn-e{order:5}
 html main .hj-bento>.bn-c{grid-column:auto}
 @media (min-width:861px){html main .hj-bento{grid-template-columns:repeat(12,minmax(0,1fr))}
  html main .hj-bento>.bn-a{grid-column:span 7}html main .hj-bento>.bn-b{grid-column:span 5}
- html main .hj-bento>.bn-c{grid-column:span 5}html main .hj-bento>.bn-d{grid-column:span 7}}
+ html main .hj-bento>.bn-c{grid-column:span 4}html main .hj-bento>.bn-d{grid-column:span 5}html main .hj-bento>.bn-e{grid-column:span 3}}
 @media (max-width:860px){html main .hj-bento{grid-template-columns:1fr}}
 html main .hj-bento>.bn{display:flex;flex-direction:column;background:var(--paper,#fff);border:1px solid var(--line);border-radius:24px;padding:18px 18px 12px;
  box-shadow:0 1px 2px rgba(15,28,51,.04),0 18px 40px -30px rgba(15,28,51,.35);min-width:0}
@@ -785,7 +785,7 @@ html main .hj-bento .bn-all::after{content:"→";font-weight:700}
 html main .hj-bento .bn-all:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
 html main .hj-bento .grid.grid.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px 8px!important;padding:0!important;margin:0!important;
  background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
-html main .hj-bento .bn-b .grid.grid.grid,html main .hj-bento .bn-c .grid.grid.grid{grid-template-columns:1fr!important}
+html main .hj-bento .bn-b .grid.grid.grid,html main .hj-bento .bn-c .grid.grid.grid,html main .hj-bento .bn-e .grid.grid.grid{grid-template-columns:1fr!important}
 @media (min-width:861px){html main .hj-bento .bn-a .grid.grid.grid,html main .hj-bento .bn-d .grid.grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html main .hj-bento .bn-b .grid.grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 html main .hj-bento .grid>*{border:0!important}
@@ -796,7 +796,7 @@ html main .hj-bento .grid .room .ico.ico{width:40px!important;height:40px!import
 html main .hj-bento .grid .room .nm.nm{font-size:clamp(16px,1.35vw,18px)!important;font-weight:700!important;white-space:normal!important;letter-spacing:-.02em}
 html main .hj-bento .grid a.room::before,html main .hj-bento .grid a.room::after{display:none!important}
 html main .hj-ghub{margin-top:0}
-@media (min-width:1100px){html main .hj-bento .bn-a .grid.grid.grid,html main .hj-bento .bn-d .grid.grid.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:1100px){html main .hj-bento .bn-a .grid.grid.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:560px){html main .hj-bento .grid.grid.grid{grid-template-columns:1fr!important}}
 /* 첫 화면 '기초 학습' 판: 성격별 줄(날마다·수학·국어·한자·그 밖에) — 2026-11-29 */
 html main .hj-bento .bn-g{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:0 8px;padding:4px 0}
@@ -812,6 +812,17 @@ html .card.room .hj-mt{font-size:14px;font-weight:600;color:var(--soft,#5B6474);
 /* 메뉴 제목 띠 소개 글: 마지막 줄이 짧지 않게(2026-10-29) */
 html .hj-hero .sub{text-wrap:pretty}
 html .hj-hero h1,html main h2{text-wrap:balance}
+
+/* ───────── 항목이 적은 묶음은 그 수만큼만 칸을 나눔(2026-12-02 선생님: '옆에 한참 비어 이상함 — 다 조절하기')
+   예전엔 4칸 판에 2개만 있으면 오른쪽이 비고 칸이 좁아 이름이 세 줄로 꺾였음(맞춤법 검사기). 첫 화면 아래 묶음·학년 길잡이는 따로 정함. */
+@media (min-width:861px){
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):has(>:nth-child(5)):not(:has(>:nth-child(6))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):has(>:nth-child(7)):not(:has(>:nth-child(8))){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(.four):has(>:nth-child(4)):not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+}
 </style><!--/hj-theme--></head><body><!--hj-top--><header class="hj-top"><div class="hj-top-in"><a class="hj-brand" href="../../index.html"><span class="hj-mark" aria-hidden="true">홍</span><span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a><nav class="hj-gnav" id="hj-gnav" aria-label="주 메뉴"><div class="hj-dd"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm0">학년별 수업<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm hj-ddm-g" id="hj-ddm0" hidden><a href="../../grade1/index.html">1학년</a><a href="../../grade2/index.html">2학년</a><a href="../../grade3/index.html">3학년</a><a href="../../grade4/index.html">4학년</a><a href="../../grade5/index.html">5학년</a><a href="../../grade6/index.html">6학년</a></div></div><a class="hj-gl" href="../../common/index.html">기초 학습</a><a class="hj-gl is-on" href="../index.html">교육 프로그램</a><div class="hj-dd"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm3">교실 도구<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm" id="hj-ddm3" hidden><a href="../../class/index.html">우리 반 교실</a><a href="../../today/index.html">오늘의 교실 산책</a><a href="../stamp/index.html">도장 만들기</a><a href="../../craft/index.html">계절·행사 만들기</a><a href="../../youtube/index.html">유튜브 영상</a></div></div><a class="hj-gl" href="../../break/index.html">쉬는 시간</a><a class="hj-gl" href="../../work/index.html">업무</a></nav><button class="hj-mbtn" type="button" aria-expanded="false" aria-controls="hj-gnav" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button></div></header><!--/hj-top--><main>
 <!--hj-hero--><div class="hj-hero"><div class="hj-hero-in"><nav class="crumb" aria-label="현재 위치"><a class="c-link c-home" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><svg class="c-sep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a class="c-link" href="../index.html">교육 프로그램</a><svg class="c-sep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a class="c-link" href="../math/index.html">수학게임</a></nav>
 <h1><span class="h-ico" aria-hidden="true">🎩</span>수학 마술</h1>
