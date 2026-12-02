@@ -1043,3 +1043,10 @@ html body main h1,html body main h2,html body main h3{text-wrap:balance}}
 /* (2026-10-30 선생님: '예상 끝!' 같은 단추가 필요 이상으로 큼) 과학 한 화면 앱의 화면 안 단추를 다른 교과와 비슷하게(1920 화면 약 56px·22px).
    그림이 든 카드형 단추·분류 상자(.bin)·첫 화면 흐름 칸(.st)은 그대로 */
 @media screen{html.hs-sci:not(#hjz) body section button:not(.st):not(.bin):not(:has(img,svg:not(.hj-eis))){font-size:.8rem!important;min-height:2rem!important;padding:.25em .85em!important;border-width:2px!important}}
+
+/* 메뉴처럼 쓰는 화면의 쪽 제목·소개 글을 메인과 같게(2026-12-02 선생님: '메뉴들은 글자 모양과 크기 통일, 수업·활동 진행 부분은 달라도 됨').
+   메인(theme.css): 제목 clamp(32px,3.9vw,42px) 굵게 · 소개 19px 보통. 과목 수업 앱(data-hjsubj)은 빼고, 실험 준비 길잡이 머리만 넣음. */
+@media screen{
+html:not([data-hjsubj]) body main>h1,html:not([data-hjsubj]) body main>section>h1:first-child,html:not([data-hjsubj]) body main>header.tl-head h1,html:not([data-hjsubj]) body main>.ar-hrow>h1,html body main header.lg-head>h1{font-family:'Jua',sans-serif!important;font-weight:400!important;font-size:clamp(32px,3.9vw,42px)!important;line-height:1.25!important;letter-spacing:-.025em!important}
+html:not([data-hjsubj]) body main>h1+p.sub,html:not([data-hjsubj]) body main>section>h1+p.sub,html:not([data-hjsubj]) body main>header.tl-head .tl-desc,html body main header.lg-head .lg-lead-p{font-family:'Gowun Dodum',sans-serif!important;font-weight:400!important;font-size:19px!important;line-height:1.7!important}
+}

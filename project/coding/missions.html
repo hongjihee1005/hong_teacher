@@ -1144,6 +1144,13 @@ html body main h1,html body main h2,html body main h3{text-wrap:balance}}
    그림이 든 카드형 단추·분류 상자(.bin)·첫 화면 흐름 칸(.st)은 그대로 */
 @media screen{html.hs-sci:not(#hjz) body section button:not(.st):not(.bin):not(:has(img,svg:not(.hj-eis))){font-size:.8rem!important;min-height:2rem!important;padding:.25em .85em!important;border-width:2px!important}}
 
+/* 메뉴처럼 쓰는 화면의 쪽 제목·소개 글을 메인과 같게(2026-12-02 선생님: '메뉴들은 글자 모양과 크기 통일, 수업·활동 진행 부분은 달라도 됨').
+   메인(theme.css): 제목 clamp(32px,3.9vw,42px) 굵게 · 소개 19px 보통. 과목 수업 앱(data-hjsubj)은 빼고, 실험 준비 길잡이 머리만 넣음. */
+@media screen{
+html:not([data-hjsubj]) body main>h1,html:not([data-hjsubj]) body main>section>h1:first-child,html:not([data-hjsubj]) body main>header.tl-head h1,html:not([data-hjsubj]) body main>.ar-hrow>h1,html body main header.lg-head>h1{font-family:'Jua',sans-serif!important;font-weight:400!important;font-size:clamp(32px,3.9vw,42px)!important;line-height:1.25!important;letter-spacing:-.025em!important}
+html:not([data-hjsubj]) body main>h1+p.sub,html:not([data-hjsubj]) body main>section>h1+p.sub,html:not([data-hjsubj]) body main>header.tl-head .tl-desc,html body main header.lg-head .lg-lead-p{font-family:'Gowun Dodum',sans-serif!important;font-weight:400!important;font-size:19px!important;line-height:1.7!important}
+}
+
 /* ===== 수업 스튜디오 껍데기 v4 (2026-10-27 선생님: '디자인 구성 자체를 다시') =====
    디자인팀 두 시안 + 교육자팀 검토를 합친 최종 시안 C2의 짜임: 남색 앱 막대 · 단계 길 · 무대('지금 할 일' 머리띠) · 오른쪽 '이 단계 안내' 판(도구 · 이전/다음).
    shell.js가 엔진 요소(#steps·#hd·#ask·#body·#prev·#next…)를 그릇째 새 자리로 옮기고 html.hs를 붙인 쪽에만 적용. 화면만(@media screen) — 인쇄는 원래대로. */
@@ -1829,7 +1836,7 @@ html.hs-e:not(#hsz) .hs-ebar nav.hs-egnav a{flex:none!important;overflow:visible
    머리(제목·소개)를 작게, 탭은 얇은 밑줄 탭, 고르기 단추는 낮게. 화면만(인쇄 그대로) */
 @media screen{
 html.hj-basic body main{padding-top:20px!important}
-html.hj-basic body main>h1{display:flex;align-items:center;gap:10px;font-size:clamp(24px,2.2vw,32px)!important;line-height:1.2!important;margin:0 0 4px!important;letter-spacing:-.02em}
+html.hj-basic body main>h1{display:flex;align-items:center;gap:10px;font-size:clamp(32px,3.9vw,42px)!important;line-height:1.25!important;margin:0 0 4px!important;letter-spacing:-.02em}
 html.hj-basic body main>h1 svg,html.hj-basic body main>h1 .hj-em{width:.95em!important;height:.95em!important;font-size:1em!important;flex:none}
 html.hj-basic body main>p.sub{font-size:clamp(14.5px,1.12vw,16px)!important;line-height:1.55!important;margin:0 0 14px!important;max-width:92ch;color:var(--soft)!important;word-break:keep-all}
 html.hj-basic body main>p.mu-area{margin:0 0 2px!important;font-size:14px!important}
