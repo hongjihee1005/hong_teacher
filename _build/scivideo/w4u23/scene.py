@@ -229,8 +229,8 @@ class W4U23(WordScene):
                         "다섯 번째 낱말은 산소예요. 산소.",
                         "산소는 우리가 숨을 쉬는 데 반드시 필요하며, 다른 물질이 타는 것을 돕는 성질이 있어요.",
                         sub_mean=f"숨 쉬기 · 타는 것을 도와요")
-        ph = F.photo("w4u23/candle", width=6.4).move_to([-3.2, 0.3, 0])
-        c1 = F.caption(ph, f"{gas('산소')}는 타는 것을 도와요", size=32)
+        ph = K.pic_card(K.candle(True), "", w=4.4, h=3.6).move_to([-3.6, 0.3, 0])
+        c1 = M(f"{gas('산소')}는 타는 것을 도와요", 32).next_to(ph, DOWN, buff=0.2)
         self.say("다른 물질이 타는 것을 도와요", "산소는 다른 물질이 타는 것을 돕는 성질이 있어요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
         cards = VGroup(K.pic_card(K.o2_can(), "휴대용 산소통", w=2.7, h=2.3, size=26),

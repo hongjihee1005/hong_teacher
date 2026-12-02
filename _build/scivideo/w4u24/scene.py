@@ -204,9 +204,14 @@ class W4U24(WordScene):
                         "여섯 번째 낱말은 산림 훼손이에요. 산림 훼손.",
                         "땅을 개발하려고 나무를 베거나 태워요. 숲이 점점 줄어들고 있어요.",
                         sub_mean=f"{r_('숲이 줄어들어요')}")
-        ph = F.photo("w4u24/deforest", width=6.4).move_to([-3.2, 0.3, 0])
-        c1 = F.caption(ph, "나무를 베어 낸 숲", size=32)
-        self.say("나무를 베어 낸 숲", "나무를 베어 낸 숲이에요. 산림 훼손은 기후변화에 영향을 줘요.")
+        trees = K.forest(3, w=2.4, h=1.5, seed=2)
+        stumps = VGroup(*[K.stump(1.5) for _ in range(3)]).arrange(RIGHT, buff=0.35)
+        fire = K.fire(0.9)
+        land = VGroup(trees, stumps, fire).arrange(RIGHT, buff=0.4, aligned_edge=DOWN)
+        ground = K.rect(land.width + 0.6, 0.18, "#9A6A3A", sw=0).next_to(land, DOWN, buff=0)
+        ph = VGroup(land, ground).scale_to_fit_width(6.0).move_to([-3.2, 0.5, 0])
+        c1 = M("나무를 베거나 태워 숲이 줄어요", 32).next_to(ph, DOWN, buff=0.35)
+        self.say("나무를 베거나 태워요", "땅을 개발하려고 나무를 베거나 태우면서 숲이 점점 줄어들고 있어요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
         fac = VGroup(K.factory(True), T("공장의 매연", 30)).arrange(DOWN, buff=0.2)
         fac.scale_to_fit_height(2.2)
