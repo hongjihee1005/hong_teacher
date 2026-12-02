@@ -39,11 +39,13 @@ const DEF={
  words:'무지개\n도서관\n운동장\n선생님\n지우개\n칠판\n급식\n연필\n친구\n교실',
  evac:'', evacImg:'',
  loc:{name:'부산 동구',lat:35.1295,lon:129.0454},
- neis:{key:'',office:'',school:'',schoolName:'',grade:'',cls:''}
+ neis:{key:'',office:'',school:'',schoolName:'',grade:'',cls:''},
+ work:{url:'',kw:'',only:false,home:'t',cache:{at:0,items:[],src:''},pdf:[],pdfName:''}
 };
 let DB={};
 try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){DB={}}
 for(const k in DEF) if(DB[k]===undefined) DB[k]=JSON.parse(JSON.stringify(DEF[k]));
+for(const k in DEF.work) if(DB.work[k]===undefined) DB.work[k]=JSON.parse(JSON.stringify(DEF.work[k]));
 let saveT=0;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('이 기기에 저장하지 못했어요')}},120)}
 const N=()=>Math.max(1,Math.min(40,+DB.count||25));
@@ -206,6 +208,129 @@ app('calendar','day','📅','학급 달력',b=>{
     let n=0;rows.forEach(r=>{const d=r.AA_YMD.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3');if(r.EVENT_NM&&r.EVENT_NM!=='토요휴업일'&&!DB.cal.some(e=>e.d===d&&e.t===r.EVENT_NM)){DB.cal.push({d,t:r.EVENT_NM});n++}});save();draw();toast(n+'개 일정을 더했어요')}catch(err){toast('불러오지 못했어요: '+err.message,3500)}}};
  draw()});
 
+
+/* ===== 내 업무 일정(2026-12-02 선생님 요청): 선생님마다 자기 구글 시트를 연결하거나 PDF를 올려 '오늘 한눈에'에 오늘 업무를 띄움 =====
+   주소·자료는 이 기기 브라우저에만(DB.work). 시트는 '링크가 있는 모든 사용자 보기' 또는 '웹에 게시'여야 읽힘(gviz CSV).
+   읽는 꼴 ① 학교 행사 계획표: 탭 이름 'N월', 첫 줄 'N월 … 일'·'요일'·'행사…'·'추진업무'…, 칸 안의 줄마다 일정 하나(머리글 없는 칸은 메모라 뺌)
+           ② 양식: 날짜·끝 날짜·시간·할 일·분류·메모 */
+const WK={busy:false,err:''};
+function csvParse(t){const R=[];let row=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch==='"')q=true;else if(ch===','){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(c);R.push(row);row=[];c=''}else c+=ch}
+ if(c!==''||row.length){row.push(c);R.push(row)}return R}
+function sheetInfo(u){u=String(u||'').trim();let m=/\/spreadsheets\/d\/e\/([\w-]+)/.exec(u);
+ if(m){const g=/[?&#]gid=(\d+)/.exec(u);return {pub:1,csv:`https://docs.google.com/spreadsheets/d/e/${m[1]}/pub?output=csv${g?'&gid='+g[1]:''}`}}
+ m=/\/spreadsheets\/d\/([\w-]+)/.exec(u);if(!m)return null;const g=/[?&#]gid=(\d+)/.exec(u);
+ return {id:m[1],gid:g?g[1]:'',csv:(x)=>`https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv&`+(x?'sheet='+encodeURIComponent(x):(g?'gid='+g[1]:''))}}
+const WD='일월화수목금토';
+/* 연도 없는 날짜 → 요일이 맞는 해(올해 앞뒤), 요일이 없으면 오늘에서 가까운 해 */
+function pickYear(mo,d,wd){const y0=new Date().getFullYear(),ys=[y0,y0+1,y0-1];
+ if(wd){const k=WD.indexOf(wd);const f=ys.find(y=>new Date(y,mo-1,d).getDay()===k);if(f)return f}
+ const now=Date.now();return ys.sort((a,b)=>Math.abs(new Date(a,mo-1,d)-now)-Math.abs(new Date(b,mo-1,d)-now))[0]}
+function toYmd(y,mo,d){return y+'-'+pad(mo)+'-'+pad(d)}
+/* 글에서 날짜 하나 찾기: 2026-12-03 · 2026.12.3 · 2026. 12. 3. · 12/3 · 12.3(수) · 12월 3일 */
+function findDate(t,wdHint){t=String(t||'');let m=/(20\d\d)\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/.exec(t);
+ if(m&&+m[2]<=12&&+m[3]<=31)return {d:toYmd(+m[1],+m[2],+m[3]),i:m.index,n:m[0].length};
+ m=/(\d{1,2})\s*월\s*(\d{1,2})\s*일(?:\s*\(?([일월화수목금토])\)?)?/.exec(t)||/(?:^|[^\d.\/])(\d{1,2})\s*[./]\s*(\d{1,2})\.?\s*(?:\(([일월화수목금토])\))?/.exec(t);
+ if(m&&+m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=31){const y=pickYear(+m[1],+m[2],m[3]||wdHint);return {d:toYmd(y,+m[1],+m[2]),i:m.index,n:m[0].length}}
+ return null}
+const WCAT=h=>String(h||'').split(/[,·/(]/)[0].replace(/\s+/g,' ').trim();
+/* 표 → 일정 목록 [{d,e,tm,t,c}] */
+function tableItems(R){const H=R.findIndex(r=>r.some(c=>/날짜|일자|^\s*\d{1,2}\s*월.*일|^\s*일\s*$/.test(c)));if(H<0)return [];
+ const h=R[H].map(x=>String(x||'').trim()),fi=re=>h.findIndex(x=>re.test(x));
+ const mh=/(\d{1,2})\s*월/.exec(h.find(x=>/\d{1,2}\s*월/.test(x))||'');
+ let dc=fi(/날짜|일자|시작/);let dayMode=false;if(dc<0){dc=fi(/^\s*\d{1,2}\s*월.*일|^\s*일\s*$/);dayMode=!!mh}
+ const ec=fi(/끝|종료|까지/),wc=fi(/요일/),tc=fi(/^시간|^시각/),cc=fi(/^분류|^구분|^종류/),mc=fi(/^메모|^장소|^비고/);
+ const used=new Set([dc,ec,wc,tc,cc,mc].filter(x=>x>=0));
+ const tcols=h.map((x,i)=>i).filter(i=>!used.has(i)&&h[i]&&!/작성|주의|참고/.test(h[i]));
+ const out=[];let last=null;
+ for(const r of R.slice(H+1)){let d=null;const cell=String(r[dc]||'').trim(),wd=(String(r[wc]||'').trim().match(/[일월화수목금토]/)||[])[0];
+  if(dayMode){const n=parseInt(cell,10);if(n>=1&&n<=31)d=toYmd(pickYear(+mh[1],n,wd),+mh[1],n)}else{const f=findDate(cell,wd);d=f&&f.d}
+  if(!d){if(!cell&&last)d=last;else continue}last=d;
+  const e=ec>=0?(findDate(r[ec])||{}).d||'':'',tm=tc>=0?String(r[tc]||'').trim():'';
+  tcols.forEach(i=>{String(r[i]||'').split(/\n+/).map(x=>x.trim()).filter(x=>x&&!/^[-–—·]+$/.test(x)).forEach(t=>{
+   out.push({d,e:e>d?e:'',tm:tm||((/(\d{1,2}:\d{2})/.exec(t)||[])[1]||''),t,c:cc>=0?String(r[cc]||'').trim():(tcols.length>1||!/^할\s*일|업무|내용|일정|제목/.test(h[i])?WCAT(h[i]):''),m:mc>=0?String(r[mc]||'').trim():''})})})}
+ return out}
+async function fetchCsv(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('시트를 열지 못했어요('+r.status+')');const t=await r.text();
+ if(/^\s*</.test(t))throw new Error('공유 설정을 확인해 주세요 — "링크가 있는 모든 사용자: 뷰어"여야 읽을 수 있어요');return csvParse(t)}
+async function loadWork(force){const W=DB.work;if(!W.url||WK.busy)return;if(!force&&W.cache.src===W.url&&Date.now()-W.cache.at<30*60e3)return;
+ const S=sheetInfo(W.url);if(!S){WK.err='구글 시트 주소가 아니에요';return}WK.busy=true;WK.err='';
+ try{let items=[];
+  if(S.pub){items=tableItems(await fetchCsv(S.csv))}
+  else{/* 탭 이름이 'N월'이면 이번 달·다음 달 탭을 읽음(받은 표의 머리글 달이 맞을 때만) */
+   const now=new Date(),ms=[now.getMonth()+1,(now.getMonth()+1)%12+1];let monthTabs=0;
+   for(const mo of ms){try{const R=await fetchCsv(S.csv(mo+'월'));const hd=(R[0]||[]).join(' ');if(new RegExp('(^|\\D)'+mo+'\\s*월').test(hd)){items=items.concat(tableItems(R));monthTabs++}}catch(e){}}
+   if(!monthTabs)items=tableItems(await fetchCsv(S.csv('')))}
+  if(!items.length)throw new Error('날짜가 있는 일정을 찾지 못했어요');
+  W.cache={at:Date.now(),items,src:W.url};save()}
+ catch(e){WK.err=e.message||'불러오지 못했어요'}finally{WK.busy=false}}
+function workKw(){return String(DB.work.kw||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean)}
+function workMine(t){const k=workKw();return k.length&&k.some(x=>t.includes(x))}
+function workOn(day){const W=DB.work,all=(W.url&&W.cache.src===W.url?W.cache.items:[]).concat(W.pdf.map(x=>Object.assign({src:'pdf'},x)));
+ let L=all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e));if(W.only&&workKw().length)L=L.filter(x=>workMine(x.t));
+ return L.sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(workMine(b.t)-workMine(a.t)))}
+function workLi(x,big){const mine=workMine(x.t);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(x.c)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}<span>${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}</span></li>`}
+function workHomeHTML(){const W=DB.work;if(W.home==='off'||(!W.url&&!W.pdf.length))return '';const L=workOn(ymd()),N=5;
+ return `<div class="wk-home ${W.home==='all'?'':'t-only'}"><div class="wk-h">🗂️ 학교 일정 <button class="btn sm" data-open="work" type="button">자세히</button></div>
+ ${L.length?`<ul class="wk-l">${L.slice(0,N).map(x=>workLi(x)).join('')}</ul>${L.length>N?`<div class="small">… ${L.length-N}개 더</div>`:''}`:`<div class="small">${WK.busy?'불러오는 중…':WK.err?esc(WK.err):'오늘은 적힌 일정이 없어요'}</div>`}</div>`}
+
+/* PDF: 이 기기 안에서 글자만 읽어(pdf.js, cdnjs) 날짜가 있는 줄을 찾고 → 확인 화면에서 고쳐 저장(파일은 어디로도 보내지 않음) */
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfJs(){return window.pdfjsLib?Promise.resolve(window.pdfjsLib):new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';
+ s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(window.pdfjsLib)};s.onerror=()=>no(new Error('PDF 읽기 도구를 받지 못했어요(인터넷 연결 확인)'));document.head.appendChild(s)})}
+async function pdfLines(file){const L=await loadPdfJs(),doc=await L.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+ for(let p=1;p<=doc.numPages;p++){const tc=await (await doc.getPage(p)).getTextContent(),rows=[];
+  tc.items.forEach(it=>{const s=it.str;if(!s.trim())return;const y=it.transform[5],x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r){r={y,a:[]};rows.push(r)}r.a.push({x,s})});
+  rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.a.sort((a,b)=>a.x-b.x).map(o=>o.s).join(' ').replace(/\s+/g,' ').trim()))}
+ return out}
+function pdfItems(lines){const out=[];let cur=null;
+ lines.forEach(l=>{const f=findDate(l);if(f){cur=f.d;const rest=(l.slice(0,f.i)+' '+l.slice(f.i+f.n)).replace(/^[\s:·\-)]+|[\s:·\-(]+$/g,'').trim();if(rest.length>1)out.push({d:cur,tm:(/(\d{1,2}:\d{2})/.exec(rest)||[])[1]||'',t:rest})}
+  else if(cur&&l.length>1&&!/^[\d\s.\-]+$/.test(l))out.push({d:cur,tm:(/(\d{1,2}:\d{2})/.exec(l)||[])[1]||'',t:l})});return out}
+function pdfCheck(items,name,done){
+ const row=(x,i)=>`<tr><td><input class="inp" type="date" data-k="d" data-i="${i}" value="${x.d}" style="width:9.5rem"></td><td><input class="inp" data-k="t" data-i="${i}" value="${esc(x.t)}" style="width:100%"></td><td><input type="checkbox" data-k="x" data-i="${i}" checked aria-label="넣기"></td></tr>`;
+ modal(`<h3>PDF에서 읽은 일정 확인</h3><div class="note">「${esc(name)}」에서 날짜가 있는 줄 <b>${items.length}개</b>를 찾았어요. 날짜·내용을 고치고, 넣지 않을 줄은 체크를 빼 주세요. 학교마다 표 모양이 달라 잘못 읽은 줄이 있을 수 있어요.</div>
+ <div style="max-height:55vh;overflow:auto"><table class="wk-tb"><thead><tr><th>날짜</th><th>내용</th><th>넣기</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table></div>
+ <div class="row" style="justify-content:flex-end"><button class="btn" id="pc" type="button">취소</button><button class="btn pri" id="po" type="button">이대로 저장</button></div>`,(B,close)=>{
+  $('#pc',B).onclick=close;$('#po',B).onclick=()=>{const keep=[];items.forEach((x,i)=>{if(!$(`[data-k="x"][data-i="${i}"]`,B).checked)return;const d=$(`[data-k="d"][data-i="${i}"]`,B).value,t=$(`[data-k="t"][data-i="${i}"]`,B).value.trim();if(/^\d{4}-\d\d-\d\d$/.test(d)&&t)keep.push({d,tm:x.tm,t})});
+   DB.work.pdf=keep;DB.work.pdfName=name;save();close();toast(keep.length+'개 일정을 저장했어요');done&&done();refresh()}})}
+
+app('work','teach','🗂️','내 업무 일정',b=>{
+ const W=DB.work;let view=0;
+ const draw=()=>{const t=ymd(),S=W.url&&sheetInfo(W.url),c=W.cache.src===W.url?W.cache:null;
+  const dd=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()+view*7+i);dd.push(x)}
+  b.innerHTML=`
+  <div class="card"><h3 style="margin:0">📗 구글 시트 연결</h3>
+   <div class="row"><input class="inp" id="u" value="${esc(W.url)}" placeholder="구글 시트 주소를 붙여 넣으세요 (https://docs.google.com/spreadsheets/…)" style="flex:1;min-width:14rem"><button class="btn pri" id="go" type="button">연결 · 다시 불러오기</button>${W.url?'<button class="btn" id="un" type="button">연결 끊기</button>':''}</div>
+   <div class="small">${!W.url?'연결한 시트가 없어요.':WK.busy?'불러오는 중…':WK.err?'⚠️ '+esc(WK.err):c?`✅ 일정 ${c.items.length}개 · ${new Date(c.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}에 불러옴 (30분마다 새로 읽어요)`:''}${S&&!S.pub?' · 탭 이름이 「12월」처럼 달이면 이번 달·다음 달 탭을 함께 읽어요.':''}</div>
+   <details><summary class="small" style="cursor:pointer">시트를 연결하는 방법 · 다른 학교 선생님도 바꿀 수 있어요</summary><ol class="small wk-how">
+    <li><b>우리 학교 시트로 바꾸기:</b> 이 칸의 주소를 지우고 내 학교 업무 시트 주소를 붙여 넣은 뒤 <b>연결</b>을 누르면 바뀌어요. 그만 쓰려면 <b>연결 끊기</b>.</li>
+    <li><b>학교 시트가 없으면:</b> <button class="btn sm" id="tp" type="button">⬇️ 양식 파일 받기</button> → 구글 드라이브에 올리고 <b>Google 스프레드시트로 열기</b> → 내 업무를 적어 그 주소를 연결해요.</li>
+    <li>구글 시트 오른쪽 위 <b>공유</b> → 일반 액세스를 <b>「링크가 있는 모든 사용자 · 뷰어」</b>로 (또는 파일 → 공유 → <b>웹에 게시</b>).</li>
+    <li>주소창의 주소를 복사해 위 칸에 붙여 넣고 <b>연결</b>.</li>
+    <li>읽는 모양: ① 학교 행사 계획표처럼 탭이 「12월」, 첫 줄이 「12월 … 일 · 요일 · 행사 · 추진업무」, 칸 안의 줄마다 일정 하나 ② 첫 줄이 「날짜 · 끝 날짜 · 시간 · 할 일 · 분류 · 메모」인 표. 머리글이 빈 칸은 메모로 보고 읽지 않아요.</li>
+    <li>주소와 일정은 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 선생님은 자기 기기에서 자기 시트를 연결하면 돼요.</li>
+    <li>⚠️ 링크로 공유한 시트는 주소를 아는 사람이면 볼 수 있어요. 학생 이름·상담 내용은 적지 마세요.</li></ol></details></div>
+  <div class="card"><h3 style="margin:0">🔎 내 일정 고르기</h3>
+   <div class="row"><input class="inp" id="kw" value="${esc(W.kw)}" placeholder="예: 3-2, 3학년, 홍지희 (쉼표로)" style="flex:1;min-width:12rem"><label class="chip"><input type="checkbox" id="on" ${W.only?'checked':''}> 이 낱말이 든 것만 보기</label></div>
+   <div class="row"><span class="small">첫 화면에 보이기</span>${[['t','선생님 모드에서만'],['all','학생 화면에도'],['off','안 보이기']].map(([k,x])=>`<button class="btn sm ${W.home===k?'on':''}" data-hm="${k}" type="button">${x}</button>`).join('')}</div>
+   <div class="small">낱말이 든 일정은 색으로 표시하고 맨 위에 보여 줘요.</div></div>
+  <div class="card"><div class="row"><button class="btn sm" id="pv" type="button">◀</button><b class="disp">${view===0?'오늘부터 7일':`${dd[0].getMonth()+1}/${dd[0].getDate()} ~ ${dd[6].getMonth()+1}/${dd[6].getDate()}`}</b><button class="btn sm" id="nx" type="button">▶</button></div>
+   ${dd.map(x=>{const k=ymd(x),L=workOn(k);return L.length?`<div class="wk-day${k===t?' today':''}"><div class="wk-dh">${x.getMonth()+1}/${x.getDate()} (${DAYS[x.getDay()]})${k===t?' · 오늘':''}</div><ul class="wk-l">${L.map(y=>workLi(y,1)).join('')}</ul></div>`:''}).join('')||'<div class="small">이 기간에는 일정이 없어요.</div>'}</div>
+  <div class="card"><h3 style="margin:0">📄 PDF로 넣기 (보조)</h3>
+   <div class="row"><label class="btn">PDF 고르기<input type="file" id="pf" accept="application/pdf,.pdf" hidden></label>${W.pdf.length?`<span class="small">「${esc(W.pdfName)}」에서 ${W.pdf.length}개</span><button class="btn sm" id="pe" type="button">고치기</button><button class="btn sm" id="pd" type="button">지우기</button>`:''}</div>
+   <div class="small">주간 업무 안내·학사 일정표 PDF에서 날짜가 적힌 줄을 찾아요. 파일은 이 기기 안에서만 읽고 어디로도 보내지 않아요. 스캔한 그림 PDF는 글자를 읽지 못해요. 읽은 뒤 꼭 확인 화면에서 고쳐 주세요.</div></div>`;
+  $('#go',b).onclick=async()=>{const u=$('#u',b).value.trim();if(!sheetInfo(u)){toast('구글 시트 주소를 붙여 넣어 주세요');return}W.url=u;save();WK.busy=true;draw();WK.busy=false;await loadWork(true);draw();renderHome();if(!WK.err)toast('연결했어요')};
+  if($('#un',b))$('#un',b).onclick=()=>{if(confirm('시트 연결을 끊을까요? (시트는 그대로예요)')){W.url='';W.cache={at:0,items:[],src:''};WK.err='';save();draw();renderHome()}};
+  $('#tp',b).onclick=()=>{const t=ymd(),csv='\ufeff날짜,끝 날짜,시간,할 일,분류,메모\n'+t+',,14:50,학년 협의회,회의,연구실\n'+t+',,,학습 준비물 신청 마감,업무,\n';
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='my-work-schedule.csv';a.click()};
+  $('#kw',b).onchange=e=>{W.kw=e.target.value;save();draw();renderHome()};$('#on',b).onchange=e=>{W.only=e.target.checked;save();draw();renderHome()};
+  $$('[data-hm]',b).forEach(x=>x.onclick=()=>{W.home=x.dataset.hm;save();draw();renderHome()});
+  $('#pv',b).onclick=()=>{view--;draw()};$('#nx',b).onclick=()=>{view++;draw()};
+  $('#pf',b).onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('PDF를 읽는 중이에요…',2500);
+   try{const it=pdfItems(await pdfLines(f));if(!it.length){toast('날짜가 있는 줄을 찾지 못했어요(스캔한 그림 PDF일 수 있어요)',4000);return}pdfCheck(it,f.name,draw)}catch(err){toast('PDF를 읽지 못했어요: '+err.message,4000)}};
+  if($('#pe',b))$('#pe',b).onclick=()=>pdfCheck(W.pdf,W.pdfName,draw);
+  if($('#pd',b))$('#pd',b).onclick=()=>{if(confirm('PDF에서 넣은 일정을 지울까요?')){W.pdf=[];W.pdfName='';save();draw();renderHome()}}};
+ draw();if(W.url&&W.cache.src!==W.url)loadWork(true).then(draw);return draw},{t:1});
 /* --- 수업 도구 --- */
 app('board','tool','✍️','판서',b=>{
  b.classList.add('fill');b.innerHTML=`<div class="row" style="padding:.5rem .8rem;border-bottom:1.5px solid var(--line)" id="tl"></div><div style="flex:1;position:relative;min-height:0" id="cw"><canvas id="cv"></canvas></div>`;
@@ -748,12 +873,12 @@ const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
 const LAYOUT={class:[...PIN,'score','vote','dice','qr','goal','links','drill','reading'],
  day:['notice','weather','timetable','meal','todo','calendar','homework','birthday'],
  life:['roles','rules','seats','clean','thermo','mood','praise','ask','conflict'],
- play:['brain','quiz','twenty','wordchain','puzzle','wash','safety'],teach:['settings']};
+ play:['brain','quiz','twenty','wordchain','puzzle','wash','safety'],teach:['work','settings']};
 const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl',todo:'check',calendar:'calendar',homework:'file',birthday:'cake',
  board:'pencil',pick:'sparkle',timer:'timer',done:'hand',signal:'traffic',noise:'vol',groups:'group',curtain:'eyeoff',
  score:'trophy',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
  roles:'broom',rules:'scroll',seats:'rows',clean:'erase',thermo:'thermo',mood:'rainbow',praise:'mail',ask:'msg',conflict:'dove',
- brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',settings:'gear'};
+ brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',settings:'gear'};
 (()=>{const all=[];Object.entries(LAYOUT).forEach(([g,ids])=>ids.forEach(id=>{if(A[id]){A[id].g=g;all.push(id)}}));
  ORDER.filter(id=>!all.includes(id)).forEach(id=>all.push(id));ORDER.splice(0,ORDER.length,...all)})();
 function icoHTML(id){const P=window.HJ_P||{},k=ICN[id];return P[k]?`<svg class="cl-li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`:A[id].ico}
@@ -773,6 +898,7 @@ async function renderHome(){document.title=DB.title;$('#title').textContent=DB.t
  const nx=ni.p?{p:ni.p+1}:ni.next,ns=nx?subj(nx.p):'',pp=prepFor(ns);$('#w-prep').textContent=ns&&pp?`🎒 다음 시간(${ns}) 준비물: ${pp}`:'';
  const gp=ni.p||(ni.next&&ni.next.p);const gt=DB.goals.d===ymd()&&gp?DB.goals.p[gp]:'';$('#w-goal').innerHTML=gt?`🎯 ${gp}교시 학습 문제<br><b>${esc(gt)}</b>`:'';$('#w-goal').hidden=!gt;
  $('#w-todo').innerHTML=`<ul class="chk">${DB.todo.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${x.ok?'checked':''}><span class="${x.ok?'ok':''}">${esc(x.t)}</span></label></li>`).join('')||'<li class="small">없어요</li>'}</ul>`;
+ $('#w-work').innerHTML=workHomeHTML();
  $$('#w-todo input').forEach(x=>x.onchange=()=>{DB.todo[x.dataset.i].ok=x.checked;save();renderHome()});
  const bd=bdayToday();$('#bday').hidden=!bd.length;if(bd.length)$('#bday').innerHTML=`🎂 오늘은 ${bd.map(x=>esc(x.who)).join(', ')}의 생일이에요! 축하해 주세요 🎉`;
  const h=new Date().getHours();$('#hello').textContent=h<9?'좋은 아침이에요! ☀️':h<12?'오늘도 반가워요! 😊':h<15?'오후도 힘내요! 💪':'오늘 하루도 수고했어요! 🌙';
@@ -812,4 +938,5 @@ let lastMin=-1;setInterval(()=>{tick();const m=new Date().getMinutes();if(m!==la
 applyMode();try{if(sessionStorage.getItem('hj-class-t')==='1'&&!DB.pin)document.body.classList.add('teacher')}catch(e){}
 if(isT())$('#tb').textContent='🔓 선생님 모드 끄기';
 renderGroups();renderHome();tick();loadWx();route();
+loadWork().then(()=>{if(!curApp)renderHome()});setInterval(()=>loadWork().then(()=>{if(!curApp)renderHome()}),31*60e3);
 window.HJ={A,ORDER,DB:()=>DB};

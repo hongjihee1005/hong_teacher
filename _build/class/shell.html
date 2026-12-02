@@ -57,6 +57,16 @@ main{max-width:1500px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(12px,2vw,
 .wg .body{font-size:1rem;white-space:pre-wrap}
 .wg.notice{background:linear-gradient(160deg,color-mix(in srgb,#E07A6E 12%,var(--paper)),var(--paper) 60%)}
 .wg.notice .body{font-family:var(--display);font-size:1.3rem;line-height:1.5}
+.wk-home{margin-top:.5rem;border-top:1.5px dashed var(--line);padding-top:.5rem}
+.wk-h{display:flex;align-items:center;gap:.4rem;font-weight:700}.wk-h .btn{margin-left:auto;padding:.2rem .6rem;min-height:1.8rem;font-size:.85rem}
+.wk-l{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.25rem}
+.wk-i{font-size:.95rem;line-height:1.4;display:flex;gap:.35rem;align-items:baseline;word-break:keep-all;overflow-wrap:break-word}
+.wk-i.mine{background:color-mix(in srgb,#E39A4E 16%,transparent);border-radius:8px;padding:.1rem .35rem;font-weight:700}
+.wk-c{flex:none;font-size:.75rem;padding:0 .4rem;border-radius:99px;background:#F0ECE6;color:#5A5048}.wk-c.pdf{background:#E7EEF8}
+.wk-home .wk-i{display:block;font-size:.9rem}.wk-home .wk-c{margin-right:.3rem}.wk-h{white-space:nowrap}
+.wk-day{border-top:1px solid var(--line);padding:.5rem 0}.wk-day.today .wk-dh{color:#C2571D}.wk-dh{font-weight:700}
+.wk-how{margin:.4rem 0 0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.25rem}
+.wk-tb{width:100%;border-collapse:collapse}.wk-tb td,.wk-tb th{border-bottom:1px solid var(--line);padding:.25rem;text-align:left}
 .wg .goal{margin-top:auto;border-top:1.5px dashed var(--line);padding-top:.5rem;font-size:.95rem;color:var(--soft)}
 .wg .goal b{color:var(--ink);font-family:var(--display);font-weight:400;font-size:1.1rem}
 .tt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
@@ -310,7 +320,7 @@ html .hj-hero .hj-hero-in>h1{display:inline;margin:0 .45em 0 0}
    <div class="goal" id="w-goal"></div></div>
   <div class="wg"><h2>🗓️ 오늘 시간표<button class="btn sm ed" data-open="timetable" type="button">자세히</button></h2><ul class="tt" id="w-tt"></ul><div class="small" id="w-prep"></div></div>
   <div class="wg"><h2>🍚 오늘 급식<button class="btn sm ed" data-open="meal" type="button">자세히</button></h2><div id="w-meal"></div></div>
-  <div class="wg"><h2>✅ 할 일 · 준비물<button class="btn sm ed t-only" data-edit="todo" type="button">✏️</button></h2><div id="w-todo"></div></div>
+  <div class="wg"><h2>✅ 할 일 · 준비물<button class="btn sm ed t-only" data-edit="todo" type="button">✏️</button></h2><div id="w-todo"></div><div id="w-work"></div></div>
  </section>
  <div id="groups"></div>
  <footer class="hjfoot"><!--HJFB--><p>교실 화면과 학생 기기에서 함께 쓰는 우리 반 바탕화면입니다. 적은 내용은 이 기기에만 저장돼요.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer>
