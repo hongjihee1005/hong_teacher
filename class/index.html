@@ -2865,7 +2865,7 @@ function mealHTML(o,full){if(!o)return `<div class="small">급식표가 아직 �
 
 /* ===== 메뉴 목록 ===== */
 const G=[
- {id:'class',nm:'수업 진행',acc:'#E39A4E'},{id:'team',nm:'모둠 · 참여',acc:'#D9A93A'},{id:'learn',nm:'학습',acc:'#5E95CB'},
+ {id:'class',nm:'수업 진행',acc:'#E39A4E'},{id:'team',nm:'뽑기 · 모둠',acc:'#D9A93A'},{id:'rec',nm:'기록',acc:'#3E8E9E'},{id:'learn',nm:'학습 자료',acc:'#5E95CB'},
  {id:'day',nm:'하루 일과',acc:'#E07A6E'},{id:'life',nm:'우리 반 살림',acc:'#4FA987'},{id:'heart',nm:'마음 · 안전',acc:'#D97BA6'},
  {id:'play',nm:'쉬는 시간 놀이',acc:'#9A7BD0'},{id:'teach',nm:'선생님 전용',acc:'#8C7B6E',t:1}];
 /* 모둠·청소·룰렛 칸 색(예전 묶음 7색) */
@@ -3769,7 +3769,8 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    맨 위 '자주 쓰는 도구'(수업 중 한 손으로 바로 누르는 8개, 자리 고정) → 하루 흐름대로 묶은 판 4개(판 안은 메뉴 쪽과 같은 가로 항목).
    ICN은 메뉴와 같은 선 아이콘 이름(_build/theme/icons.js의 P, build.py가 window.HJ_P로 넣음) — 없으면 이모지. */
 const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
-const LAYOUT={class:['board','pick','timer','done','submit','signal','noise','groups','curtain'],team:['score','vote','dice','qr'],learn:['goal','links','drill','reading','homework'],
+/* 묶음(2026-12-02 선생님 요청: '기록' 묶음 — 다했어요·제출했어요·독서 기록·알림장, 비슷한 것끼리) */
+const LAYOUT={class:['board','timer','goal','signal','noise','curtain'],team:['pick','groups','score','vote','dice'],rec:['done','submit','reading','homework'],learn:['links','drill','qr'],
  day:['notice','weather','timetable','meal','todo','calendar'],
  life:['roles','rules','seats','clean','thermo','birthday'],heart:['mood','praise','ask','conflict','wash','safety'],
  play:['brain','quiz','twenty','wordchain','puzzle'],teach:['work','settings']};
