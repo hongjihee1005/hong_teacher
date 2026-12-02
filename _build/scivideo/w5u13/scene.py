@@ -204,13 +204,10 @@ class W5U13(WordScene):
         self.play(FadeIn(a), FadeIn(b), FadeIn(la), run_time=0.5)
         self.play(FadeIn(ta, shift=DOWN * 0.3), FadeIn(tb, shift=DOWN * 0.3), FadeIn(nt2), run_time=0.7)
         self.settle()
-        clear_stage(self, keep=(self.head,))
-        ph = F.photo("w5u13/tomato_float", width=6.4).move_to([-3.2, 0.3, 0])
-        c1 = F.caption(ph, "물과 진한 설탕물에 넣은 방울토마토", size=28)
-        nt3 = text_card(["설탕물 바닥에 가라앉은", "방울토마토를 떠오르게 하려면", f"설탕을 더 녹여 {o('진하게')} 해요"], size=30, w=5.8).move_to([3.45, 0.3, 0])
+        nt3 = text_card(["설탕물 바닥에 가라앉은 방울토마토를 떠오르게 하려면", f"설탕을 더 녹여 {o('진하게')} 해요"], size=30).move_to([0, -2.15, 0])
         self.say("방울토마토를 떠오르게 하려면",
-                 "방울토마토가 물에서는 가라앉고, 진한 설탕물에서는 떠올라요. 설탕을 더 녹이면 용액이 진해져 방울토마토가 떠올라요.")
-        self.play(FadeIn(ph), FadeIn(c1), FadeIn(nt3), run_time=0.6)
+                 "설탕물 바닥에 가라앉은 방울토마토를 떠오르게 하려면 설탕을 더 녹여 용액을 진하게 해요.")
+        self.play(FadeOut(la), FadeIn(nt3), run_time=0.5)
         self.settle()
         self.repeat("용액의 진하기")
 

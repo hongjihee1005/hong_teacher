@@ -204,8 +204,8 @@ class W5U12(WordScene):
         self.play(FadeIn(g2), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        ph = F.photo("w5u12/magnifier", width=6.4).move_to([-3.2, 0.3, 0])
-        c1 = F.caption(ph, "돋보기로 본 나뭇잎", size=30)
+        ph = VGroup(K.ant(1.6), K.magnifier(1.1).shift(RIGHT * 0.3 + UP * 0.2)).move_to([-3.2, 0.5, 0])
+        c1 = T("돋보기로 본 개미", 30).next_to(ph, DOWN, buff=0.4)
         self.say("돋보기로 크게 확대해서 봐요",
                  "돋보기로 물체를 관찰하면 물체가 크게 확대되어 보여요. 작은 곤충이나 식물의 잎을 관찰할 때 확대경으로 크게 볼 수 있어요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
