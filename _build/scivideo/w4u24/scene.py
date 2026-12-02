@@ -249,7 +249,7 @@ class W4U24(WordScene):
         self.play(FadeIn(nt, shift=UP * 0.2), run_time=0.5)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        st = K.SeaTank(s=0.0125, cx=-0.3, cy=0.75)
+        st = K.SeaTank(s=0.015, cx=-1.0, cy=0.85)
         box, grav, isl, hs, tr = st.box(), st.gravel(), st.island(), st.house(), st.tree()
         w = st.water(st.LV[0])
         lab = VGroup(T("자갈 = 육지", 28, INK), T("물 = 바닷물", 28, BLUE)).arrange(DOWN, buff=0.15, aligned_edge=LEFT)
