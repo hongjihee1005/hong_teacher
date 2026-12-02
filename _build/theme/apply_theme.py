@@ -211,7 +211,7 @@ def hero(s):
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
 # 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
-TONLY = re.compile(r'(class|work)/index\.html|grade\d/science/labs\.html|project/escape/board\.html')
+TONLY = re.compile(r'(class|work|craft|youtube|qr|shorturl|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
 TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
          "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
 
