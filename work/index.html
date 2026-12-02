@@ -3214,7 +3214,7 @@ app('done','tool','🙋','다했어요',b=>{
    <div class="dn-ops"><span class="t-only dn-tb"><button class="btn" id="dnAdd" type="button" ${D.tasks.length>=5?'disabled':''}>＋ 과제 추가</button><button class="btn" id="dnDel" type="button" ${D.tasks.length<=1?'disabled':''}>－ 과제 삭제</button>
     <span class="dn-seg" role="group" aria-label="누르는 방식"><button class="btn ${D.mode!=='pick'?'on':''}" data-md="seq" type="button">차례대로</button><button class="btn ${D.mode==='pick'?'on':''}" data-md="pick" type="button">고르기</button></span>
     <button class="btn ${ck?'on':''}" id="dnCk" type="button">✔ 선생님 확인${ck?' 켜짐':''}</button><button class="btn pri" id="dnRec" type="button">📋 기록</button><button class="btn" id="dnLog" type="button">📚 지난 기록</button></span>
-    <span class="dn-lg">다 한 과제 수 ${DN_BG.slice(1,D.tasks.length+1).map((c,k)=>`<i style="background:${c}"></i>${k+1}`).join(' ')}</span></div></div>
+    <span class="dn-lg">번호 색 ${D.tasks.length===1?`<i style="background:${DN_BG[1]}"></i>다 했어요`:DN_BG.slice(1,D.tasks.length+1).map((c,k)=>`<i style="background:${c}"></i>${k+1===D.tasks.length?'모두 끝':(k+1)+'개 끝'}`).join(' ')}</span></div></div>
   <div class="dn-sp"></div>
   <div class="dn-pad">${ck?'<div class="dn-hint">선생님 확인: 번호를 누르면 과제마다 ○ △ ✕를 고를 수 있어요.</div>':''}
    <div class="dn-grid" style="--c:${cols}">${Array.from({length:N()},(_,i)=>i+1).map(n=>{const k=dnCount(D,n),ab=!P.includes(n);
