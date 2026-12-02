@@ -399,6 +399,20 @@ html .hj-hero .ts-lab{color:color-mix(in srgb,var(--acc) 50%,#fff)}
 html .hj-hero .ts-go,html .hj-hero .ts-chip small{color:var(--on-navy2)}
 html .hj-hero .ts-chip>i{background:rgba(255,255,255,.1);color:color-mix(in srgb,var(--acc) 50%,#fff)}
 
+/* 휴대폰 '메뉴' 펼침을 모든 쪽에서 같게(2026-12-02 선생님: 폰 메뉴가 이상함) — 묶음마다 작은 이름표, 칸은 두 줄 같은 크기, 글자 잘림 없음.
+   우리 반 교실·업무 쪽도 build.py가 이 묶음을 가져가므로 이곳(묶음 제목 앞)에 둠 */
+@media (max-width:1000px){
+ html .hj-top.open .hj-gnav.hj-gnav{gap:0;padding:6px 16px 14px;max-height:calc(100vh - 70px);overflow-y:auto}
+ html .hj-top.open .hj-dd.hj-dd::before{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:10px 2px 8px;letter-spacing:-.01em}
+ html .hj-top.open .hj-dd.hj-dd:has(.hj-ddm-g)::before{content:"학년별 수업"}
+ html .hj-top.open .hj-dd.hj-dd:not(:has(.hj-ddm-g))::before{content:"교실 도구"}
+ html .hj-top.open .hj-ddm.hj-ddm.hj-ddm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0 0 12px!important;margin:0 0 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background:none!important}
+ html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a{display:flex!important;align-items:center!important;justify-content:center!important;height:46px!important;min-height:0!important;padding:0 8px!important;border-radius:12px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;font-size:15.5px!important;font-weight:650!important;text-align:center!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+ html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a[aria-current]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper,#fff)!important}
+ html .hj-top.open .hj-gnav.hj-gnav>a{height:50px!important;font-size:17px!important;font-weight:650!important;color:var(--ink)!important;border-bottom:1px solid var(--line);border-radius:0!important;padding:0 4px!important}
+ html .hj-top.open .hj-gnav.hj-gnav>a:last-child{border-bottom:0}
+ html .hj-top.open .hj-gnav.hj-gnav>a.is-on{color:var(--ink)!important}
+}
 /* 묶음 제목 */
 html main>h2:not(.u-toggle),html main>.sec-h{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2.3vw,28px);font-weight:800;letter-spacing:-.025em;
  margin:clamp(38px,4.2vw,56px) 0 16px}
