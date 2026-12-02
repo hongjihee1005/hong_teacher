@@ -249,7 +249,7 @@ class W4U24(WordScene):
         self.play(FadeIn(nt, shift=UP * 0.2), run_time=0.5)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        st = K.SeaTank(s=0.015, cx=-1.0, cy=0.85)
+        st = K.SeaTank(s=0.015, cx=-1.0, cy=0.6)
         box, grav, isl, hs, tr = st.box(), st.gravel(), st.island(), st.house(), st.tree()
         w = st.water(st.LV[0])
         lab = VGroup(T("자갈 = 육지", 28, INK), T("물 = 바닷물", 28, BLUE)).arrange(DOWN, buff=0.15, aligned_edge=LEFT)
@@ -260,7 +260,7 @@ class W4U24(WordScene):
         for lv in st.LV[1:]:
             self.play(Transform(w, st.water(lv)), run_time=0.8)
         self.settle()
-        nt2 = text_card(["해안가가 물에 잠겨 사람과 동식물이 살 수 있는", "육지 면적이 줄어요"], size=30).move_to([0, -1.45, 0])
+        nt2 = text_card(["해안가가 물에 잠겨 사람과 동식물이 살 수 있는", "육지 면적이 줄어요"], size=28).move_to([0, -1.8, 0])
         self.say(f"육지 면적이 {r_('줄어들어요')}",
                  "물의 높이가 높아지면서 물에 닿지 않는 자갈의 면적이 줄어들었어요. 해수면이 상승하면 해안가가 물에 잠겨 육지가 줄어들고, "
                  "해안 생태계가 파괴되어 많은 생물이 위험에 처해요.")
@@ -280,9 +280,8 @@ class W4U24(WordScene):
                  "바람, 물, 태양 빛 등 자연의 힘을 이용한 친환경 에너지를 개발해요. 휘발유 자동차를 대신하는 친환경 자동차를 만드는 "
                  "기술도 개발해요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
-        rows = VGroup(text_card(["에너지 사용 줄이기"], size=30, w=5.6), text_card(["물 절약하기"], size=30, w=5.6),
-                      text_card(["쓰레기 줄이기"], size=30, w=5.6), text_card(["폭염에 대비하기"], size=30, w=5.6))
-        rows.arrange(DOWN, buff=0.22).move_to([3.45, 0.3, 0])
+        rows = VGroup(*[text_card([t], size=30, w=5.6, pad=0.24) for t in ("에너지 사용 줄이기", "물 절약하기", "쓰레기 줄이기", "폭염에 대비하기")])
+        rows.arrange(DOWN, buff=0.18).move_to([3.45, 0.15, 0])
         self.say("우리가 생활 속에서 실천할 수 있는 방법",
                  "우리는 생활 속에서 에너지 사용 줄이기, 물 절약하기, 쓰레기 줄이기, 폭염에 대비하기를 실천할 수 있어요.")
         self.play(FadeIn(rows, lag_ratio=0.2), run_time=0.8)
