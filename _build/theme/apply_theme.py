@@ -130,7 +130,7 @@ def gdir(g, pre):
         tb, hong, ext = {}, {}, []
         for k in kids:
             lab = k['label']; sem = '1' if '1학기' in lab else '2' if '2학기' in lab else ''
-            url = pre + posixpath.normpath(base + '/' + k['href'])
+            url = k['href'] if re.match(r'https?://', k['href']) else pre + posixpath.normpath(base + '/' + k['href'])
             it = dict(k, url=url)
             if sem and '홍지희' in lab: hong[sem] = it
             elif sem and lab.replace('·', '').strip().startswith(f'{sem}학기') and len(lab) <= 6: tb[sem] = it
@@ -145,7 +145,7 @@ def gdir(g, pre):
                 else: cells.append(f'<a class="hd-sem" href="{it["url"]}">{n}학기</a>')
             return f'<div class="hd-row"><span class="hd-lab">{name}</span><div class="hd-sems">{"".join(cells)}</div></div>'
         rows = sems(tb, '교과서') + sems(hong, '홍지희 선생님 버전')
-        ex = ''.join(f'<a class="hd-ext" href="{e["url"]}"><span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span></a>'
+        ex = ''.join(f'<a class="hd-ext" href="{e["url"]}"' + (' target="_blank" rel="noopener"' if e["url"].startswith('http') else '') + '><span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span></a>'
                      for e in ext if not e['wait'])
         if ex: ex = f'<div class="hd-exts">{ex}</div>'
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
@@ -179,7 +179,7 @@ HERO_ON = re.compile(r'(<main[^>]*>)(\s*)((?:<nav class="crumb".*?</nav>\s*)?<h1
                      r'(?:\s*(?:<!--hj-today-->.*?<!--/hj-today-->|<p class="sub">.*?</p>))?)', re.S)
 # 주 메뉴(2026-10-27 선생님 요청으로 묶고 이름 지음): 학년별 수업 · 기초 학습 · 교육 프로그램 · 교실 도구 · 쉬는 시간
 GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
-TOOLS = [('우리 반 교실', 'class/index.html'), ('오늘의 교실 산책', 'today/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'), ('유튜브 영상', 'youtube/index.html')]
+TOOLS = [('우리 반 교실', 'class/index.html'), ('오늘의 교실 산책', 'today/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'), ('유튜브 영상', 'youtube/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html')]
 GNAV = [('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
         ('dd', '교실 도구', TOOLS), ('a', '쉬는 시간', 'break/index.html'), ('a', '업무', 'work/index.html')]
 # 위치 표시줄에 보이는 묶음 이름도 새 이름으로(폴더·파일 이름은 그대로). 특색교육은 교육 프로그램에 합침.
@@ -188,7 +188,7 @@ RENAME = {'공통': '기초 학습', '기타': '교육 프로그램', '특색교
 def section(rel):
     """rel이 주 메뉴의 어느 묶음에 드는지"""
     if re.match(r'grade\d/', rel): return '학년별 수업'
-    if rel.startswith(('class/', 'today/', 'project/stamp/', 'youtube/', 'craft/')): return '교실 도구'
+    if rel.startswith(('class/', 'today/', 'project/stamp/', 'youtube/', 'craft/', 'qr/', 'shorturl/')): return '교실 도구'
     if rel.startswith('common/'): return '기초 학습'
     if rel.startswith(('project/', 'special/')): return '교육 프로그램'
     if rel.startswith('break/'): return '쉬는 시간'

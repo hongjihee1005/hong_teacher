@@ -790,6 +790,13 @@ grade1/ … grade6/
 - 네이버 서치어드바이저가 사이트를 호스트 단위로만 받아서 만든 첫 화면입니다. '초등교사 홍지희 자료실'(`hong_teacher/`)·'초등 수학 게임'(`math-game/`) 카드 두 장과 네이버 소유 확인 태그(`naver-site-verification`, **지우지 마세요**), `robots.txt`(math-game 사이트맵 알림).
 - 원본 `_build/rootsite/build.py 출력폴더`. 그 저장소에 `hong_teacher/`·`math-game/` 같은 이름의 폴더를 만들면 그 사이트가 가려지니 만들지 마세요.
 
+### 교실 도구 › QR 코드 만들기 · 인터넷 주소 줄이기 (`qr/`·`shorturl/`, 2026-12-02)
+
+- 메인 첫 화면 '교실 도구' 칸과 위 메뉴 '교실 도구' 펼침(`apply_theme.py`의 `TOOLS`). QR은 이 기기 안에서 만듦(우리 반 교실과 같은 `qr.min.js`): 크게 보기·그림 복사·PNG·SVG·인쇄, `qr/index.html?u=주소`로 미리 채움, 기록 `hj-qrmaker-v1`.
+- 주소 줄이기는 무료 서비스 **is.gd**(브라우저에서 바로 부름 — CORS 허용 확인함, 원하는 이름 5~30자 `&shorturl=`). 따로 '기본 주소'(도메인)는 필요 없음. 한 번 만든 주소는 못 지움·누구나 열 수 있어 개인 정보 주소 금지 안내. 최근 30개 기록 `hj-shorturl-v1`.
+- **두 HTML을 직접 고치지 마세요.** 원본 `_build/linktools/`(`page.html`·`page.css`·`common.js`·`qr.js`·`short.js`·`build.py`), `python3 _build/linktools/build.py && python3 _build/theme/apply_content_theme.py qr/index.html shorturl/index.html`(자동 보완 `run_all.py`에도 들어 있음).
+- 네이버 국어사전(`https://ko.dict.naver.com/`, 새 창)은 맞춤법 검사기 바로 옆에: 메인 기초 학습 판 국어·한자 줄 · `common/index.html` · 1~6학년 국어방 · 맞춤법 검사기 쪽 '낱말 찾기'. 학년 길잡이(`gdir`)는 바깥 주소를 그대로 두고 새 창으로 엶.
+
 ### 교실 도구 › 유튜브 영상 (`youtube/`, 2026-11-26)
 
 - 유튜브 채널 @hongjihee1005(채널 id `UC46YYcaAMauFIT7XyDjQNTQ`)의 영상을 사이트에 연동한 쪽입니다. 첫 화면 '교실 도구' 넷째 카드 '📺 유튜브 영상', 위 메뉴 '교실 도구'에도 있음(`apply_theme.py`의 `TOOLS`).
