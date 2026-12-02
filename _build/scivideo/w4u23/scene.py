@@ -186,7 +186,7 @@ class W4U23(WordScene):
                  "공기를 빼는 장치로 용기 속 공기를 빼내면 고무풍선에 작용하는 압력이 낮아져 고무풍선이 커져요. "
                  "높은 산 정상은 산 아래보다 주위의 압력이 낮아 과자 봉지가 부풀어 올라요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
-        nt = text_card([f"압력이 높아지면 기체의 부피는 {b_('줄어들고')},", f"압력이 낮아지면 {r_('늘어나요')}"], size=30, w=6.0)
+        nt = text_card([f"압력이 높아지면", f"부피가 {b_('줄어들고')},", f"압력이 낮아지면", f"부피가 {r_('늘어나요')}"], size=36, w=5.6)
         nt.move_to([3.45, 0.3, 0])
         self.play(FadeIn(nt, shift=UP * 0.2), run_time=0.5)
         self.settle()
@@ -304,13 +304,13 @@ class W4U23(WordScene):
                         "마지막 아홉 번째 낱말은 수소예요. 수소.",
                         "수소는 오염 물질을 내보내지 않는 친환경 연료예요.",
                         sub_mean=f"{gas('수소')}는 친환경 연료예요")
-        cards = VGroup(K.pic_card(K.h2_car(), "수소 자동차", w=4.6, h=2.9, size=30),
-                       K.pic_card(K.drone(), "수소 연료 전지 드론", w=4.6, h=2.9, size=30)).arrange(RIGHT, buff=0.6).move_to([0, 0.75, 0])
+        cards = VGroup(K.pic_card(K.h2_car(), "수소 자동차", w=4.6, h=2.7, size=30),
+                       K.pic_card(K.drone(), "수소 연료 전지 드론", w=4.6, h=2.7, size=30)).arrange(RIGHT, buff=0.6).move_to([0, 0.85, 0])
         self.say("수소 자동차와 수소 연료 전지 드론",
                  "수소는 수소 자동차와 수소 연료 전지 드론에 이용돼요.")
         self.play(FadeIn(cards, lag_ratio=0.3), run_time=0.8)
         self.settle()
-        nt = text_card(["산소처럼 같은 종류의 기체라도", "여러 곳에 다양하게 이용돼요"], size=32).move_to([0, -1.75, 0])
+        nt = text_card(["산소처럼 같은 종류의 기체라도", "여러 곳에 다양하게 이용돼요"], size=32).move_to([0, -1.55, 0])
         self.say("기체는 우리 생활에 다양하게 이용돼요",
                  "산소처럼 같은 종류의 기체라도 여러 곳에 다양하게 이용돼요.")
         self.play(FadeIn(nt), run_time=0.4)
