@@ -890,7 +890,7 @@ function renderGroups(){const el=$('#groups');
  const gc=G.find(g=>g.id==='class');
  el.innerHTML=`<section class="cl-fav mix" style="--acc:${gc.acc}" aria-labelledby="cl-fav-h"><h2 class="cl-h" id="cl-fav-h">자주 쓰는 도구</h2><div class="icons">${PIN.map(id=>item(id,gc)).join('')}</div></section>
  <div class="cl-bento">${G.map(g=>{const ids=ORDER.filter(id=>A[id].g===g.id&&!PIN.includes(id));if(!ids.length)return '';
-  return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}</h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
+  return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}<span class="cl-n">${ids.length}</span></h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
 async function renderHome(){document.title=DB.title;$('#title').textContent=DB.title;
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
