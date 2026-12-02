@@ -145,7 +145,7 @@ def gdir(g, pre):
                 else: cells.append(f'<a class="hd-sem" href="{it["url"]}">{n}학기</a>')
             return f'<div class="hd-row"><span class="hd-lab">{name}</span><div class="hd-sems">{"".join(cells)}</div></div>'
         rows = sems(tb, '교과서') + sems(hong, '홍지희 선생님 버전')
-        ex = ''.join(f'<a class="hd-ext" href="{e["url"]}"' + (' target="_blank" rel="noopener"' if e["url"].startswith('http') else '') + '><span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span></a>'
+        ex = ''.join(f'<a class="hd-ext" href="{e["url"]}"' + (' target="_blank" rel="noopener"' if e["url"].startswith('http') else '') + f'><span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span></a>'
                      for e in ext if not e['wait'])
         if ex: ex = f'<div class="hd-exts">{ex}</div>'
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
