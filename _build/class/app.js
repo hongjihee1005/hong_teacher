@@ -40,7 +40,7 @@ const DEF={
  evac:'', evacImg:'',
  loc:{name:'부산 동구',lat:35.1295,lon:129.0454},
  neis:{key:'',office:'',school:'',schoolName:'',grade:'',cls:''},
- work:{url:'',kw:'',only:false,home:'t',cache:{at:0,items:[],src:''},pdf:[],pdfName:''}
+ work:{url:'',kw:'',only:false,home:'t',cache:{at:0,items:[],src:''},pdf:[],pdfName:'',my:[]}
 };
 let DB={};
 try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){DB={}}
@@ -125,8 +125,9 @@ function mealHTML(o,full){if(!o)return `<div class="small">급식표가 아직 �
 
 /* ===== 메뉴 목록 ===== */
 const G=[
- {id:'class',nm:'수업 중',acc:'#E39A4E'},{id:'day',nm:'아침 · 종례',acc:'#E07A6E'},{id:'life',nm:'학급 생활 · 마음',acc:'#4FA987'},
- {id:'play',nm:'쉬는 시간 · 안전',acc:'#9A7BD0'},{id:'teach',nm:'선생님 전용',acc:'#8C7B6E',t:1}];
+ {id:'class',nm:'수업 진행',acc:'#E39A4E'},{id:'team',nm:'모둠 · 참여',acc:'#D9A93A'},{id:'learn',nm:'학습',acc:'#5E95CB'},
+ {id:'day',nm:'하루 일과',acc:'#E07A6E'},{id:'life',nm:'우리 반 살림',acc:'#4FA987'},{id:'heart',nm:'마음 · 안전',acc:'#D97BA6'},
+ {id:'play',nm:'쉬는 시간 놀이',acc:'#9A7BD0'},{id:'teach',nm:'선생님 전용',acc:'#8C7B6E',t:1}];
 /* 모둠·청소·룰렛 칸 색(예전 묶음 7색) */
 const PAL7=['#E07A6E','#E39A4E','#5E95CB','#4FA987','#D97BA6','#9A7BD0','#D9A93A'];
 const A={};const ORDER=[];
@@ -274,6 +275,50 @@ function workHomeHTML(){const W=DB.work;if(W.home==='off'||(!W.url&&!W.pdf.lengt
  return `<div class="wk-home ${W.home==='all'?'':'t-only'}"><div class="wk-h">🗂️ 학교 일정 <button class="btn sm" data-open="work" type="button">자세히</button></div>
  ${L.length?`<ul class="wk-l">${L.slice(0,N).map(x=>workLi(x)).join('')}</ul>${L.length>N?`<div class="small">… ${L.length-N}개 더</div>`:''}`:`<div class="small">${WK.busy?'불러오는 중…':WK.err?esc(WK.err):'오늘은 적힌 일정이 없어요'}</div>`}</div>`}
 
+/* ===== 업무 쪽(work/index.html, 2026-12-02 선생님 요청: 위 메뉴 '업무' — 오늘의 업무를 내 업무 · 학교 업무로 나눠서) =====
+   같은 app.js를 body.pg-work로 엶. 학교 업무 = 연결한 시트·PDF의 그날 일정(내 낱말이 든 것은 내 업무로 옮김),
+   내 업무 = 내 낱말이 든 학교 일정 + 이 쪽에서 직접 적는 할 일(DB.work.my, 이 기기에만). 비밀번호를 정했으면 선생님 모드에서만 보임. */
+const PAGE=document.body.classList.contains('pg-work')?'work':'class';
+let WDV=0;
+function workAll(day){const W=DB.work,all=(W.url&&W.cache.src===W.url?W.cache.items:[]).concat(W.pdf.map(x=>Object.assign({src:'pdf'},x)));
+ return all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e)).sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:0)}
+function dayLabel(k){const d=new Date(k+'T00:00:00');return `${d.getMonth()+1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`}
+function renderWorkDash(){const el=$('#workdash');if(!el)return;const W=DB.work;
+ if(DB.pin&&!isT()){el.innerHTML=`<div class="wd-card wd-lock"><b>🔒 선생님 모드에서 볼 수 있어요</b><p class="small">업무 일정은 선생님 비밀번호를 정해 두어 잠겨 있어요.</p><button class="btn pri" type="button" id="wdT">선생님 모드 켜기</button></div>`;$('#wdT').onclick=()=>$('#tb').click();return}
+ const x0=new Date();x0.setDate(x0.getDate()+WDV);const day=ymd(x0),today=day===ymd();
+ const L=workAll(day),mine=L.filter(x=>workMine(x.t)),school=L.filter(x=>!workMine(x.t)),kw=workKw().length,linked=W.url||W.pdf.length;
+ const my=W.my.filter(x=>x.d===day);
+ const at=new Date(W.cache.at||0);
+ const st=WK.busy?'불러오는 중…':WK.err?'⚠️ '+esc(WK.err):W.url&&W.cache.at?`시트에서 ${at.getHours()}:${pad(at.getMinutes())}에 불러옴`:'';
+ const up=[];for(let i=1;i<=7;i++){const y=new Date(x0);y.setDate(y.getDate()+i);const k=ymd(y),l=workAll(k),m=W.my.filter(z=>z.d===k&&!z.ok);if(l.length||m.length)up.push([k,l,m])}
+ el.innerHTML=`<div class="wd-nav"><button class="btn" type="button" id="wdP" aria-label="전날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+  <div class="wd-day"><b>${dayLabel(day)}</b>${today?'<span class="wd-today">오늘</span>':''}</div>
+  <button class="btn" type="button" id="wdN" aria-label="뒷날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>${today?'':'<button class="btn" type="button" id="wdH">오늘로</button>'}
+  <span class="sp"></span><span class="small" id="wdS">${st}</span>
+  ${W.url?'<button class="btn" type="button" id="wdR">⟳ 새로 불러오기</button>':''}<button class="btn" type="button" data-open="work">⚙️ 연결 설정</button></div>
+ ${linked?'':`<div class="wd-card wd-tip"><b>학교 업무 시트를 아직 연결하지 않았어요</b><p class="small">'⚙️ 연결 설정'에서 구글 시트 주소를 붙여 넣거나 PDF를 넣으면 날짜별 학교 일정이 여기에 나와요. 내 할 일은 지금 바로 적을 수 있어요.</p></div>`}
+ <div class="wd-cols">
+  <section class="wd-card wd-mine" aria-labelledby="wdh1"><h2 id="wdh1">내 업무<span class="cl-n">${mine.length+my.length}</span></h2>
+   <form class="wd-add" id="wdF"><input class="inp" id="wdI" placeholder="할 일 적기 (예: 학부모 상담 2시)" autocomplete="off"><button class="btn pri" type="submit">더하기</button></form>
+   <ul class="wd-my">${my.map(z=>{const i=W.my.indexOf(z);return `<li><label><input type="checkbox" data-mi="${i}" ${z.ok?'checked':''}><span class="${z.ok?'ok':''}">${esc(z.t)}</span></label><button class="wd-x" type="button" data-md="${i}" aria-label="지우기">✕</button></li>`}).join('')}</ul>
+   ${mine.length?`<div class="wd-sub">학교 일정 가운데 내 일</div><ul class="wk-l">${mine.map(x=>workLi(x,1)).join('')}</ul>`:''}
+   ${!my.length&&!mine.length?`<div class="small wd-empty">${kw?'내 일이 없어요.':'⚙️ 연결 설정 › \'내 일정 고르기\'에 학년·반·이름 같은 낱말을 적으면, 학교 일정에서 그 낱말이 든 일을 이쪽으로 옮겨 보여 줘요.'}</div>`:''}
+  </section>
+  <section class="wd-card wd-school" aria-labelledby="wdh2"><h2 id="wdh2">학교 업무<span class="cl-n">${school.length}</span></h2>
+   ${school.length?`<ul class="wk-l">${school.map(x=>workLi(x,1)).join('')}</ul>`:`<div class="small wd-empty">${linked?(WK.busy?'불러오는 중…':'이날은 적힌 학교 일정이 없어요.'):'연결한 학교 일정이 없어요.'}</div>`}
+  </section>
+ </div>
+ <section class="wd-card wd-up" aria-labelledby="wdh3"><h2 id="wdh3">다가오는 일 <span class="small">(7일)</span></h2>
+  ${up.length?up.map(([k,l,m])=>`<div class="wd-ud"><div class="wd-udh">${dayLabel(k)}</div><ul class="wk-l">${m.map(z=>`<li class="wk-i mine"><span class="wk-c">내 할 일</span><span>${esc(z.t)}</span></li>`).join('')}${l.map(x=>workLi(x)).join('')}</ul></div>`).join(''):'<div class="small wd-empty">다가오는 일이 없어요.</div>'}
+ </section>`;
+ $('#wdP').onclick=()=>{WDV--;renderWorkDash()};$('#wdN').onclick=()=>{WDV++;renderWorkDash()};if($('#wdH'))$('#wdH').onclick=()=>{WDV=0;renderWorkDash()};
+ if($('#wdR'))$('#wdR').onclick=()=>{const p=loadWork(true);renderWorkDash();p.then(renderWorkDash)};
+ $('#wdF').onsubmit=e=>{e.preventDefault();const v=$('#wdI').value.trim();if(!v)return;W.my.push({d:day,t:v,ok:false});save();renderWorkDash();$('#wdI').focus()};
+ el.querySelectorAll('[data-mi]').forEach(c=>c.onchange=()=>{W.my[c.dataset.mi].ok=c.checked;save();renderWorkDash()});
+ el.querySelectorAll('[data-md]').forEach(c=>c.onclick=()=>{W.my=W.my.filter((z,j)=>j!==+c.dataset.md);save();renderWorkDash()});
+ /* 지난 할 일은 30일이 지나면 정리 */
+ const old=new Date();old.setDate(old.getDate()-30);const ok=ymd(old);if(W.my.some(z=>z.d<ok)){W.my=W.my.filter(z=>z.d>=ok);save()}}
+
 /* PDF: 이 기기 안에서 글자만 읽어(pdf.js, cdnjs) 날짜가 있는 줄을 찾고 → 확인 화면에서 고쳐 저장(파일은 어디로도 보내지 않음) */
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 function loadPdfJs(){return window.pdfjsLib?Promise.resolve(window.pdfjsLib):new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';
@@ -299,7 +344,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
  const draw=()=>{const t=ymd(),S=W.url&&sheetInfo(W.url),c=W.cache.src===W.url?W.cache:null;
   const dd=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()+view*7+i);dd.push(x)}
   b.innerHTML=`
-  <div class="card"><h3 style="margin:0">📗 구글 시트 연결</h3>
+  <div class="card t-only"><h3 style="margin:0">📗 구글 시트 연결</h3>
    <div class="row"><input class="inp" id="u" value="${esc(W.url)}" placeholder="구글 시트 주소를 붙여 넣으세요 (https://docs.google.com/spreadsheets/…)" style="flex:1;min-width:14rem"><button class="btn pri" id="go" type="button">연결 · 다시 불러오기</button>${W.url?'<button class="btn" id="un" type="button">연결 끊기</button>':''}</div>
    <div class="small">${!W.url?'연결한 시트가 없어요.':WK.busy?'불러오는 중…':WK.err?'⚠️ '+esc(WK.err):c?`✅ 일정 ${c.items.length}개 · ${new Date(c.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}에 불러옴 (30분마다 새로 읽어요)`:''}${S&&!S.pub?' · 탭 이름이 「12월」처럼 달이면 이번 달·다음 달 탭을 함께 읽어요.':''}</div>
    <details><summary class="small" style="cursor:pointer">시트를 연결하는 방법 · 다른 학교 선생님도 바꿀 수 있어요</summary><ol class="small wk-how">
@@ -310,13 +355,13 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <li>읽는 모양: ① 학교 행사 계획표처럼 탭이 「12월」, 첫 줄이 「12월 … 일 · 요일 · 행사 · 추진업무」, 칸 안의 줄마다 일정 하나 ② 첫 줄이 「날짜 · 끝 날짜 · 시간 · 할 일 · 분류 · 메모」인 표. 머리글이 빈 칸은 메모로 보고 읽지 않아요.</li>
     <li>주소와 일정은 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 선생님은 자기 기기에서 자기 시트를 연결하면 돼요.</li>
     <li>⚠️ 링크로 공유한 시트는 주소를 아는 사람이면 볼 수 있어요. 학생 이름·상담 내용은 적지 마세요.</li></ol></details></div>
-  <div class="card"><h3 style="margin:0">🔎 내 일정 고르기</h3>
+  <div class="card t-only"><h3 style="margin:0">🔎 내 일정 고르기</h3>
    <div class="row"><input class="inp" id="kw" value="${esc(W.kw)}" placeholder="예: 3-2, 3학년, 홍지희 (쉼표로)" style="flex:1;min-width:12rem"><label class="chip"><input type="checkbox" id="on" ${W.only?'checked':''}> 이 낱말이 든 것만 보기</label></div>
    <div class="row"><span class="small">첫 화면에 보이기</span>${[['t','선생님 모드에서만'],['all','학생 화면에도'],['off','안 보이기']].map(([k,x])=>`<button class="btn sm ${W.home===k?'on':''}" data-hm="${k}" type="button">${x}</button>`).join('')}</div>
    <div class="small">낱말이 든 일정은 색으로 표시하고 맨 위에 보여 줘요.</div></div>
   <div class="card"><div class="row"><button class="btn sm" id="pv" type="button">◀</button><b class="disp">${view===0?'오늘부터 7일':`${dd[0].getMonth()+1}/${dd[0].getDate()} ~ ${dd[6].getMonth()+1}/${dd[6].getDate()}`}</b><button class="btn sm" id="nx" type="button">▶</button></div>
    ${dd.map(x=>{const k=ymd(x),L=workOn(k);return L.length?`<div class="wk-day${k===t?' today':''}"><div class="wk-dh">${x.getMonth()+1}/${x.getDate()} (${DAYS[x.getDay()]})${k===t?' · 오늘':''}</div><ul class="wk-l">${L.map(y=>workLi(y,1)).join('')}</ul></div>`:''}).join('')||'<div class="small">이 기간에는 일정이 없어요.</div>'}</div>
-  <div class="card"><h3 style="margin:0">📄 PDF로 넣기 (보조)</h3>
+  <div class="card t-only"><h3 style="margin:0">📄 PDF로 넣기 (보조)</h3>
    <div class="row"><label class="btn">PDF 고르기<input type="file" id="pf" accept="application/pdf,.pdf" hidden></label>${W.pdf.length?`<span class="small">「${esc(W.pdfName)}」에서 ${W.pdf.length}개</span><button class="btn sm" id="pe" type="button">고치기</button><button class="btn sm" id="pd" type="button">지우기</button>`:''}</div>
    <div class="small">주간 업무 안내·학사 일정표 PDF에서 날짜가 적힌 줄을 찾아요. 파일은 이 기기 안에서만 읽고 어디로도 보내지 않아요. 스캔한 그림 PDF는 글자를 읽지 못해요. 읽은 뒤 꼭 확인 화면에서 고쳐 주세요.</div></div>`;
   $('#go',b).onclick=async()=>{const u=$('#u',b).value.trim();if(!sheetInfo(u)){toast('구글 시트 주소를 붙여 넣어 주세요');return}W.url=u;save();WK.busy=true;draw();WK.busy=false;await loadWork(true);draw();renderHome();if(!WK.err)toast('연결했어요')};
@@ -870,10 +915,10 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    맨 위 '자주 쓰는 도구'(수업 중 한 손으로 바로 누르는 8개, 자리 고정) → 하루 흐름대로 묶은 판 4개(판 안은 메뉴 쪽과 같은 가로 항목).
    ICN은 메뉴와 같은 선 아이콘 이름(_build/theme/icons.js의 P, build.py가 window.HJ_P로 넣음) — 없으면 이모지. */
 const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
-const LAYOUT={class:[...PIN,'score','vote','dice','qr','goal','links','drill','reading'],
- day:['notice','weather','timetable','meal','todo','calendar','homework','birthday'],
- life:['roles','rules','seats','clean','thermo','mood','praise','ask','conflict'],
- play:['brain','quiz','twenty','wordchain','puzzle','wash','safety'],teach:['work','settings']};
+const LAYOUT={class:[...PIN],team:['score','vote','dice','qr'],learn:['goal','links','drill','reading','homework'],
+ day:['notice','weather','timetable','meal','todo','calendar'],
+ life:['roles','rules','seats','clean','thermo','birthday'],heart:['mood','praise','ask','conflict','wash','safety'],
+ play:['brain','quiz','twenty','wordchain','puzzle'],teach:['work','settings']};
 const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl',todo:'check',calendar:'calendar',homework:'file',birthday:'cake',
  board:'pencil',pick:'sparkle',timer:'timer',done:'hand',signal:'traffic',noise:'vol',groups:'group',curtain:'eyeoff',
  score:'trophy',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
@@ -881,17 +926,21 @@ const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl'
  brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',settings:'gear'};
 (()=>{const all=[];Object.entries(LAYOUT).forEach(([g,ids])=>ids.forEach(id=>{if(A[id]){A[id].g=g;all.push(id)}}));
  ORDER.filter(id=>!all.includes(id)).forEach(id=>all.push(id));ORDER.splice(0,ORDER.length,...all)})();
+/* 첫 화면 칸에는 짧은 이름(긴 이름은 title·창 제목에 그대로) */
+const SHORT={groups:'모둠 짜기',vote:'투표',dice:'주사위',goal:'학습 문제',links:'수업자료실',homework:'알림장',
+ notice:'안내판',weather:'날씨',todo:'할 일',thermo:'목표 온도계',ask:'질문함',conflict:'갈등 해결',wash:'손 씻기',safety:'안전 수칙',
+ brain:'몸풀기 놀이',puzzle:'낱말 퍼즐'};
 function icoHTML(id){const P=window.HJ_P||{},k=ICN[id];return P[k]?`<svg class="cl-li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`:A[id].ico}
 
 /* ===== 바탕화면 그리기 ===== */
 function renderGroups(){const el=$('#groups');
  const item=(id,g)=>{const a=A[id],off=DB.hidden[id];
-  return `<button class="ic mix ${off?'off t-only':''} ${a.t?'t-only':''}" style="--acc:${g.acc}" data-open="${id}" type="button" title="${esc(a.nm)}"><span class="e" aria-hidden="true">${icoHTML(id)}</span><span class="n">${a.nm}</span></button>`};
+  return `<button class="ic mix ${off?'off t-only':''} ${a.t?'t-only':''}" style="--acc:${g.acc}" data-open="${id}" type="button" title="${esc(a.nm)}"><span class="e" aria-hidden="true">${icoHTML(id)}</span><span class="n">${SHORT[id]||a.nm}</span></button>`};
  const gc=G.find(g=>g.id==='class');
  el.innerHTML=`<section class="cl-fav mix" style="--acc:${gc.acc}" aria-labelledby="cl-fav-h"><h2 class="cl-h" id="cl-fav-h">자주 쓰는 도구</h2><div class="icons">${PIN.map(id=>item(id,gc)).join('')}</div></section>
  <div class="cl-bento">${G.map(g=>{const ids=ORDER.filter(id=>A[id].g===g.id&&!PIN.includes(id));if(!ids.length)return '';
   return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}<span class="cl-n">${ids.length}</span></h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
-async function renderHome(){document.title=DB.title;$('#title').textContent=DB.title;
+async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
  $('#w-tt').innerHTML=(wd>=1&&wd<=5)?B.filter(x=>subj(x.p)).map(x=>`<li class="${ni.p===x.p?'cur':m>=x.e?'past':''}"><span class="p">${x.p}교시</span>${esc(subj(x.p))}</li>`).join('')||'<li class="small">시간표가 없어요</li>':'<li class="small">주말이에요</li>';
@@ -907,7 +956,7 @@ function refresh(){renderGroups();renderHome();if(curApp&&curRefresh)try{curRefr
 
 /* ===== 창 열기 · 닫기 ===== */
 let curApp=null,curClean=null,curRefresh=null;
-function openApp(id){const a=A[id];if(!a)return;if((a.t||DB.hidden[id])&&!isT()){toast('선생님 모드에서 열 수 있어요');location.hash='';return}
+function openApp(id){const a=A[id];if(!a)return;if((a.t&&!(id==='work'&&DB.work.home==='all')||DB.hidden[id])&&!isT()){toast('선생님 모드에서 열 수 있어요');location.hash='';return}
  closeApp(true);curApp=id;const W=$('#win'),b=$('#wb');W.style.setProperty('--acc',G.find(g=>g.id===a.g).acc);$('#wt').innerHTML=`<span aria-hidden="true">${a.ico}</span> ${esc(a.nm)}`;
  b.className='wbody';b.removeAttribute('style');b.onkeydown=null;b.innerHTML='';W.hidden=false;document.body.style.overflow='hidden';
  const r=a.render(b);curClean=typeof r==='function'&&['board','timer','noise','dice','brain','wash','timetable'].includes(id)?r:null;curRefresh=typeof r==='function'&&!curClean?r:null;$('#wx').focus()}
@@ -936,6 +985,7 @@ let lastMin=-1;setInterval(()=>{tick();const m=new Date().getMinutes();if(m!==la
 
 /* ===== 시작 ===== */
 applyMode();try{if(sessionStorage.getItem('hj-class-t')==='1'&&!DB.pin)document.body.classList.add('teacher')}catch(e){}
+if(PAGE==='work'&&!DB.pin)document.body.classList.add('teacher');
 if(isT())$('#tb').textContent='🔓 선생님 모드 끄기';
 renderGroups();renderHome();tick();loadWx();route();
 loadWork().then(()=>{if(!curApp)renderHome()});setInterval(()=>loadWork().then(()=>{if(!curApp)renderHome()}),31*60e3);

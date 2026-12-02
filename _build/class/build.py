@@ -22,4 +22,13 @@ if miss: sys.exit('icons.js에 없는 아이콘: '+' '.join(miss))
 HJP='window.HJ_P='+json.dumps({k:PP[k] for k in sorted(set(need))},ensure_ascii=False)+';\n'
 s=s.replace('/*QRLIB*/',(H/'qr.min.js').read_text(encoding='utf-8')).replace('/*APPJS*/',HJP+appjs)
 (R/'class').mkdir(exist_ok=True); (R/'class'/'index.html').write_text(s,encoding='utf-8'); print('class/index.html',len(s.encode()),'bytes')
-import subprocess; subprocess.run([sys.executable,str(R/'_build/theme/apply_content_theme.py'),str(R/'class'/'index.html')],check=True)  # 메인과 같은 글꼴·단색 아이콘·색 덮개
+# 업무 쪽(2026-12-02): 같은 화면·같은 기록을 body.pg-work로 — 오늘의 내 업무 · 학교 업무(app.js의 renderWorkDash)
+w=s.replace(T.topbar('class/index.html'),T.topbar('work/index.html'),1).replace('<body class="mix">','<body class="mix pg-work">',1)
+w=w.replace('<title>우리 반 교실</title>','<title>업무 · 우리 반 교실</title>',1)
+w=w.replace('<h1 id="title">우리 반 교실</h1><p class="sub" id="hello">오늘도 반가워요!</p>','<h1 id="title">업무</h1><p class="sub" id="hello">오늘의 내 업무와 학교 업무</p>',1)
+w=w.replace('<div id="groups"></div>','<section id="workdash" aria-label="오늘의 업무"></section><div id="groups"></div>',1)
+w=w.replace('<p>교실 화면과 학생 기기에서 함께 쓰는 우리 반 바탕화면입니다. 적은 내용은 이 기기에만 저장돼요.</p>','<p>선생님의 오늘 업무를 한눈에 보는 화면입니다. 적은 내용은 이 기기에만 저장돼요(우리 반 교실과 같은 기록).</p>',1)
+assert 'pg-work' in w and 'id="workdash"' in w and 'is-on' in w
+(R/'work').mkdir(exist_ok=True); (R/'work'/'index.html').write_text(w,encoding='utf-8'); print('work/index.html',len(w.encode()),'bytes')
+import subprocess
+for f in ('class','work'): subprocess.run([sys.executable,str(R/'_build/theme/apply_content_theme.py'),str(R/f/'index.html')],check=True)  # 메인과 같은 글꼴·단색 아이콘·색 덮개  # 메인과 같은 글꼴·단색 아이콘·색 덮개
