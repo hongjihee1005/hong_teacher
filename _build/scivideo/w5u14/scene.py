@@ -109,12 +109,12 @@ class W5U14(WordScene):
         self.play(FadeIn(sk), FadeIn(nt), run_time=0.7)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        arm = K.arm_model(20, h=3.8).move_to([-3.2, 0.2, 0])
+        arm = K.arm_model(20, h=5.4).move_to([-3.2, 0.2, 0])
         nt2 = text_card(["근육은 뼈에 연결되어 있어요.", f"근육이 {o('줄어들거나 늘어나면서')}", "뼈를 움직여 몸이 움직여요"], size=32, w=6.2).move_to([3.0, 0.3, 0])
         self.say("근육이 뼈를 움직여요",
                  "근육은 뼈에 연결되어 있어요. 팔 안쪽 근육이 줄어들면 아래팔뼈가 따라 올라가 팔이 구부러져요. 근육이 줄어들거나 늘어나면서 뼈를 움직여 몸이 움직여요.")
         self.play(FadeIn(arm), FadeIn(nt2), run_time=0.6)
-        self.play(Transform(arm, K.arm_model(80, h=3.8).move_to([-3.2, 0.2, 0])), run_time=1.2)
+        self.play(Transform(arm, K.arm_model(80, h=5.4).move_to([-3.2, 0.2, 0])), run_time=1.2)
         self.settle()
         self.repeat("뼈와 근육")
 
@@ -213,13 +213,13 @@ class W5U14(WordScene):
     # ── 기관이 함께 일해요 ──
     def together(self):
         self.section("함께 일해요")
-        ph = F.photo("w5u14/jump_rope", width=6.2).move_to([-3.3, 0.3, 0])
+        ph = F.photo("w5u14/jump_rope", width=5.6).move_to([-3.7, 0.3, 0])
         c1 = F.caption(ph, "운동할 때", size=30)
         self.say("운동할 때 몸에서 일어나는 변화",
                  "운동을 하면 산소를 많이 흡수하기 위해 호흡이 빨라지고, 산소와 영양소를 온몸에 빠르게 운반하기 위해 심장이 빠르게 뛰어요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
         nt = text_card(["산소와 영양소를 온몸에 운반하고,", "이산화 탄소는 호흡기관으로,", "노폐물은 배설기관으로 운반해요",
-                        f"→ 각 기관은 {o('서로 영향을 주고받으며')} 작용해요"], size=34, w=6.4).move_to([3.4, 0.3, 0])
+                        f"→ 각 기관은 {o('서로 영향을')}", f"{o('주고받으며')} 작용해요"], size=34, w=6.8).move_to([3.0, 0.3, 0])
         self.say(f"각 기관은 {o('서로 영향을 주고받아요')}",
                  "순환기관은 산소와 영양소를 온몸에 운반하고, 이산화 탄소는 호흡기관으로, 노폐물은 배설기관으로 운반해요. "
                  "이처럼 우리 몸의 각 기관은 서로 영향을 주고받으며 작용해요.")
