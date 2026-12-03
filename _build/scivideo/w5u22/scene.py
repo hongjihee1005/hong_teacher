@@ -141,9 +141,9 @@ class W5U22(WordScene):
                         "응결은 수증기가 물로 변하는 현상이에요.",
                         sub_mean=f"수증기 → {o('물')}")
         cup = K.cup_tissue(True).scale(1.35).move_to([-3.4, 0.35, 0])
-        nt = VGroup(text_card(["얼음을 넣은 차가운 컵 밑의", "휴지가 젖었어요"], size=32, w=6.4),
-                    text_card(["공기 중의 수증기가", "차가운 컵 표면에서", f"{o('응결')}해 물방울이 되었어요"], size=32, w=6.4)
-                    ).arrange(DOWN, buff=0.25).move_to([3.3, 0.2, 0])
+        nt = VGroup(text_card(["얼음을 넣은 차가운 컵 밑의", "휴지가 젖었어요"], size=28, w=6.0),
+                    text_card(["공기 중의 수증기가", "차가운 컵 표면에서", f"{o('응결')}해 물방울이 되었어요"], size=28, w=6.0)
+                    ).arrange(DOWN, buff=0.2).move_to([3.3, -0.15, 0])
         self.say("차가운 컵 밑의 휴지가 왜 젖었을까요?",
                  "얼음을 넣은 차가운 컵 밑의 휴지가 젖었어요. 공기 중의 수증기가 차가운 컵 표면에서 응결해 물방울이 되었기 때문이에요.")
         self.play(FadeIn(cup), run_time=0.6)
@@ -304,8 +304,8 @@ class W5U22(WordScene):
         self.play(FadeIn(ta), FadeIn(tb), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        s1 = K.satellite("oct12", 4.2).move_to([-3.1, 0.65, 0])
-        s2 = K.satellite("oct22", 4.2).move_to([3.1, 0.65, 0])
+        s1 = K.satellite("oct12", 3.8).move_to([-3.1, 0.85, 0])
+        s2 = K.satellite("oct22", 3.8).move_to([3.1, 0.85, 0])
         n1 = text_card([f"{hi('고기압')}: 대체로 구름이 없거나", "적고 날씨가 맑아요"], size=30, w=5.6).next_to(s1, DOWN, buff=0.15)
         n2 = text_card([f"{lo('저기압')}: 대체로 구름이 많아", "비나 눈이 내릴 수 있어요"], size=30, w=5.6).next_to(s2, DOWN, buff=0.15)
         self.say(f"{hi('고기압')}은 대체로 맑고, {lo('저기압')}은 구름이 많아요",
@@ -339,8 +339,8 @@ class W5U22(WordScene):
                  "향 연기는 바닥 가까이에서 모래 쪽에서 따뜻한 물 쪽으로 움직였어요. 향 연기의 움직임은 눈에 보이지 않는 공기의 움직임을 보여 줘요.")
         self.play(t.animate.set_value(0.9), FadeIn(arr), run_time=2.4, rate_func=linear)
         smoke.clear_updaters()
-        b1 = K.hl_badge(True, 0.42).move_to(wb.P(235, 150) + UPS)
-        b2 = K.hl_badge(False, 0.42).move_to(wb.P(565, 150) + UPS)
+        b1 = K.hl_badge(True, 0.42).move_to(wb.P(235, 150) + UPS + UP * 0.45)
+        b2 = K.hl_badge(False, 0.42).move_to(wb.P(565, 150) + UPS + UP * 0.45)
         self.play(FadeIn(b1, scale=0.6), FadeIn(b2, scale=0.6), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
