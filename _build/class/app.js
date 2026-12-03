@@ -1243,7 +1243,7 @@ function renderGroups(){const el=$('#groups');
  const gc=G.find(g=>g.id==='class'),fv=favs();
  el.innerHTML=`<section class="cl-fav mix" style="--acc:${gc.acc}" aria-labelledby="cl-fav-h"><h2 class="cl-h" id="cl-fav-h">자주 쓰는 도구<button class="btn cl-fved t-only" id="favEd" type="button">✏️ 고르기</button></h2><div class="icons">${fv.map(id=>item(id,G.find(g=>g.id===A[id].g)||gc)).join('')||'<div class="small">선생님 모드에서 ‘고르기’로 넣어 주세요.</div>'}</div></section>
  <div class="cl-bento">${G.map(g=>{const ids=ORDER.filter(id=>A[id].g===g.id);if(!ids.length)return '';
-  return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}<span class="cl-n">${ids.length}</span></h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
+  return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}${(()=>{const sv=ids.filter(id=>!A[id].t&&!DB.hidden[id]).length;return sv===ids.length?`<span class="cl-n">${ids.length}</span>`:`<span class="cl-n t-only">${ids.length}</span>${sv?`<span class="cl-n cl-ns">${sv}</span>`:''}`})()}</h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
 async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;clsChip();
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
