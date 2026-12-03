@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """사고전략 설명 동영상 만들기 (학생용·교사용)
 
-    python3 _build/strategy/video/make.py 출력폴더 [사고전략 id …] [--kid|--teacher]
+    python3 _build/strategy/video/make.py 출력폴더 [사고전략 id …] [--kid|--teacher] [--thumbs]
 
     예) python3 _build/strategy/video/make.py ~/영상 see-think-wonder
         (id를 빼면 23편 모두, --kid / --teacher 로 한쪽만)
 
-만드는 것(사고전략마다): <id>-kid.mp4 · <id>-teacher.mp4, 같은 이름의 .srt(자막)·.md(대본)
+만드는 것(사고전략마다): <id>-kid.mp4 · <id>-teacher.mp4, 같은 이름의 .srt(자막)·.md(대본)·-thumb.jpg(유튜브 썸네일 1280×720)
+--thumbs 를 붙이면 썸네일만 만듭니다(목소리·영상 없이, 몇 초).
 대본은 사고전략 데이터(data_routines.py)에서 저절로 만들므로, 내용을 고치면 데이터를 고치고 다시 돌리면 됩니다.
 
 필요한 것: ffmpeg, node + playwright(render.js), 컴퓨터 목소리 edge-tts(pip install edge-tts).
@@ -127,6 +128,31 @@ def teacher_script(x):
     return S
 
 
+def thumb_slide(x, kind):
+    st = ST[x['stage']]
+    nm, sub = x['ko'], x['en']
+    m = re.match(r'(.+?)\((.+)\)$', nm)
+    if m:
+        nm, sub = m.group(1), m.group(2)
+    kid = kind == 'kid'
+    return dict(t='thumb', acc=st['acc'], accs=soft(st['acc'], .32), brand='', chip='', cap='', prog=0, ico=x['ico'], nm=nm, sub=sub,
+                kicker=('<span class="em">🧰</span> 생각 도구' if kid else '<span class="em">💡</span> 사고전략') + f' · {st["n"]}단계',
+                who='학생용' if kid else '교사용 안내')
+
+
+def thumbs(xs, kinds, out):
+    work = out / '_work' / 'thumbs'
+    shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+    names = [f'{x["id"]}-{k}' for x in xs for k in kinds]
+    segs = [dict(slide=thumb_slide(x, k)) for x in xs for k in kinds]
+    (work / 'segs.json').write_text(json.dumps(segs, ensure_ascii=False), encoding='utf-8')
+    subprocess.run(['node', str(HERE / 'render.js'), str(work / 'segs.json'), str(work / 'img')], check=True)
+    for i, n in enumerate(names):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'img' / f'{i:03}.png'), '-vf', 'scale=1280:720:flags=lanczos',
+                        '-q:v', '2', str(out / f'{n}-thumb.jpg')], check=True)
+    print(f'썸네일 {len(names)}개')
+
+
 TTS_CODE = r'''
 import asyncio, ssl, sys, os, edge_tts, edge_tts.communicate as C
 if os.path.exists(sys.argv[5]): C._SSL_CTX = ssl.create_default_context(cafile=sys.argv[5])
@@ -192,6 +218,9 @@ if __name__ == '__main__':
     out = pathlib.Path(args[0]).expanduser().resolve(); out.mkdir(parents=True, exist_ok=True)
     ids = args[1:] or [x['id'] for x in R]
     kinds = ['kid'] if '--kid' in sys.argv else ['teacher'] if '--teacher' in sys.argv else ['kid', 'teacher']
-    for i in ids:
-        for k in kinds:
-            build(BY_ID[i], k, out)
+    xs = [BY_ID[i] for i in ids]
+    if '--thumbs' not in sys.argv:
+        for x in xs:
+            for k in kinds:
+                build(x, k, out)
+    thumbs(xs, kinds, out)

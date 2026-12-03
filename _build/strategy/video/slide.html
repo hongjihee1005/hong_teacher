@@ -51,6 +51,16 @@ h2 .n{background:var(--acc);color:#fff;border-radius:50%;width:86px;height:86px;
 .end{align-items:center;text-align:center}
 .end .big{font-size:80px;font-weight:800;line-height:1.35}
 .end .src{font-size:30px;color:var(--soft);margin-top:48px;line-height:1.6}
+/* 썸네일(유튜브 1280×720으로 줄여 씀) */
+body.thumb #top,body.thumb #cap,body.thumb #bar{display:none}
+body.thumb{background:linear-gradient(135deg,var(--accs) 0%,#FFFCF8 62%)}
+#stage.thumb{left:110px;right:110px;top:90px;bottom:90px;display:grid;grid-template-columns:1fr 600px;gap:70px;align-items:center}
+.thumb .tk{font-size:50px;font-weight:800;color:color-mix(in srgb,var(--acc) 78%,#000);display:flex;gap:16px;align-items:center}
+.thumb .tico{font-size:170px;line-height:1;margin:26px 0 10px}
+.thumb .tnm{font-size:138px;font-weight:800;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.thumb .tsub{font-size:52px;font-weight:700;color:var(--soft);margin-top:18px}
+.thumb .twho{display:inline-block;margin-top:36px;font-size:62px;font-weight:800;color:#fff;background:var(--acc);border-radius:22px;padding:12px 38px}
+.thumb .tav{width:600px;height:600px;filter:drop-shadow(0 24px 40px rgba(80,55,30,.3))}
 </style></head><body>
 <div id="top"><div id="brand"></div><div id="tr"><div id="chip"></div><img id="logo" src="hong.png" alt=""></div></div>
 <div id="stage"></div>
@@ -64,6 +74,7 @@ function show(s){
   document.getElementById('chip').textContent = s.chip;
   document.getElementById('bar').style.width = (s.prog * 100) + '%';
   const cap = document.querySelector('#cap div'); cap.textContent = s.cap || ''; cap.parentNode.style.visibility = s.cap ? 'visible' : 'hidden';
+  document.body.className = s.t === 'thumb' ? 'thumb' : '';
   const st = document.getElementById('stage'); st.className = s.t; let h = '';
   if (s.t === 'title') h = `<div class="ico em">${s.ico}</div><h1>${E(s.ko)}</h1><div class="en">${E(s.en)}</div><div class="one">${E(s.one)}</div><div class="who">${E(s.who)}</div>`;
   else if (s.t === 'cards') h = `<h2>${E(s.h)}</h2><div class="cards" style="grid-template-columns:repeat(${s.items.length},1fr)">` + s.items.map((c, i) =>
@@ -77,6 +88,8 @@ function show(s){
   else if (s.t === 'para') h = `<h2><span class="em">${s.ico || ''}</span>${E(s.h)}</h2><div class="para">${E(s.text)}</div>`;
   else if (s.t === 'ex') h = `<h2><span class="em">📝</span>${E(s.h)}</h2>` + (s.label ? `<div><span class="label">${E(s.label)}</span></div>` : '') +
       '<div class="list">' + s.items.map((x, i) => `<div class="li${i < s.on ? ' on' : ''}${i === s.on - 1 ? ' cur' : ''}"><span class="k">${E(x[0])}</span><span>${E(x[1])}</span></div>`).join('') + '</div>';
+  else if (s.t === 'thumb') h = `<div><div class="tk">${s.kicker}</div><div class="tico em">${s.ico}</div><div class="tnm">${E(s.nm)}</div>` +
+      (s.sub ? `<div class="tsub">${E(s.sub)}</div>` : '') + `<div class="twho">${E(s.who)}</div></div><img class="tav" src="hong.png" alt="">`;
   else if (s.t === 'end') h = `<div class="big">${s.big}</div><div class="src">${s.src}</div>`;
   st.innerHTML = h;
   // 넘치면 글자를 줄여 맞춤
