@@ -186,11 +186,11 @@ class W5U21(WordScene):
         self.play(Transform(liq, K.layered(G, 1.9, 0.12)), Transform(pd, K.pad(K.OIL).move_to(pd.get_center())), run_time=1.2)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        ph = F.photo("w5u21/oil_pad", width=6.4).move_to([-3.2, 0.3, 0])
-        c1 = F.caption(ph, "기름을 흡수한 흡착포", size=30)
+        ph = F.photo("w4u22/oil_spill", width=6.4).move_to([-3.2, 0.3, 0])
+        c1 = F.caption(ph, "바다에 유출된 기름", size=30)
         nt2 = text_card(["물 위의 기름이", f"흡착포에 {o('흡수')}돼요", "국 위에 뜬 기름 떠내기도", "섞이지 않는 액체 혼합물의 분리예요"],
                         size=30, w=6.0).move_to([3.4, 0.4, 0])
-        self.say("물 위의 기름이 흡착포에 흡수돼요",
+        self.say("바다에 유출된 기름을 흡착포로 제거해요",
                  "흡착포를 대면 물 위의 기름이 흡착포에 흡수돼요. 바다에 유출된 기름을 흡착포로 제거하거나, 국 위에 뜬 기름을 떠내는 것도 "
                  "섞이지 않는 액체 혼합물을 분리하는 예예요.")
         self.play(FadeIn(ph), FadeIn(c1), run_time=0.6)
@@ -264,7 +264,7 @@ class W5U21(WordScene):
                   Transform(hp, K.hot_plate_on(False, 5.0).move_to([-3.2, -1.85, 0])), run_time=1.0)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        ph = F.photo("w5u21/salt_pan", width=6.4).move_to([-3.2, 0.3, 0])
+        ph = F.photo("w3u22/salt_pan", width=6.4).move_to([-3.2, 0.3, 0])
         c1 = F.caption(ph, "염전", size=30)
         nt4 = text_card(["염전에서 바닷물을 모아", f"햇빛과 바람으로 {o('소금')}을 얻어요", "과일을 말려 말린 과일을 만들 때도",
                          "물을 증발시켜요"], size=30, w=6.0).move_to([3.4, 0.4, 0])
