@@ -329,12 +329,12 @@ class EpisodeScene(Scene):
         self.play(FadeOut(VGroup(mag, series, ep, bar, kind)), run_time=0.6)
 
     # ── 생각해 보세요 멈춤 화면 ──
-    def pause_screen(self, seconds=5, msg="잠시 멈추고 이야기해 보세요"):
+    def pause_screen(self, seconds=5, msg="잠시 멈추고 생각해 보세요"):
         self.settle()
         self._log.append((self.now(), self._section, msg,
-                          "잠시 멈추고, 옆 친구와 이야기해 보세요."))
+                          "잠시 멈추고 생각해 보세요."))
         if VOICE:
-            seconds = max(seconds, voice_time("잠시 멈추고, 옆 친구와 이야기해 보세요.") + 1.0)
+            seconds = max(seconds, voice_time("잠시 멈추고 생각해 보세요.") + 1.0)
         cover = Rectangle(width=16, height=9, fill_color=self.bg, fill_opacity=0.93, stroke_width=0)
         icon = VGroup(
             RoundedRectangle(corner_radius=0.12, width=0.42, height=1.5, fill_color=self.accent, fill_opacity=1, stroke_width=0),
