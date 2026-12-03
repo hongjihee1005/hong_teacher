@@ -34,6 +34,9 @@ window.thumb = function (T) {
   document.getElementById('title').innerHTML = T.title;
   var h = document.getElementById('hook'); h.innerHTML = T.hook || ''; h.style.display = T.hook ? '' : 'none';
   CB.make(document.getElementById('boardBox'), {}).set(T.board);
+  /* 제목이 칸을 넘으면 글자를 줄임 */
+  var t = document.getElementById('title'), fs = 112, L = document.getElementById('left');
+  while (fs > 60 && (t.scrollWidth > 640 || L.scrollHeight > L.clientHeight)) { fs -= 4; t.style.fontSize = fs + 'px'; }
 };
 </script>
 </body></html>

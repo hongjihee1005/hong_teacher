@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), cp = require('child_process');
 const HERE = __dirname, CHESS = path.join(HERE, '..');
 const [MID = 'm1', LID = 'board64', OUTARG] = process.argv.slice(2);
-const OUT = OUTARG || path.join(HERE, 'out');
+const OUT = path.resolve(OUTARG || path.join(HERE, 'out'));
 const THINK = 5;
 const CHAPS = ['여는 말', '배워요', '예시로 보기', '같이 풀어 봐요', '자주 하는 실수', '생각해 봐요', '정리'];
 
@@ -84,7 +84,7 @@ function lines(head, html, board) { const ls = sentences(html); ls.forEach((s, i
 function boardOf(b) { return b ? Object.assign({ coords: true }, b) : null; }
 
 function screenScenes(s, head) {
-  if (s.t === 'say') return lines(head, s.text, boardOf(s.board));
+  if (s.t === 'say') { const ls = sentences(s.text), b = boardOf(s.board); ls.forEach((x, i) => say({ head, lines: ls, hl: i, board: b, big: s.big || null }, x)); return; }
   if (s.t === 'ex') {
     const ls = sentences(s.text), b0 = boardOf(s.board);
     ls.forEach((x, i) => say({ head, lines: ls, hl: i, board: b0 }, x));
@@ -101,8 +101,9 @@ function screenScenes(s, head) {
 
 /* 문제 하나: 묻기 → (생각할 시간) → 정답과 까닭 */
 function quiz(T, head, think, first) {
+  if (typeof T === 'function') T = T(R);
   const b = boardOf(T.board) || null, q = T.q;
-  const ask = { head, q, opts: T.type === 'pick' ? T.opts : null, board: b };
+  const ask = { head, q, opts: T.type === 'pick' ? T.opts : null, tray: T.type === 'place' ? T.tray : null, board: b };
   say(ask, plain(q));
   if (think) {
     if (first) say(Object.assign({}, ask), '영상을 잠깐 멈추고 생각해 봐도 좋아요.');
@@ -115,10 +116,16 @@ function quiz(T, head, think, first) {
     if (A.length >= 64) { ansText = '어느 칸을 눌러도 정답이에요.'; marks.e4 = 'ok'; }
     else { A.forEach(s => { marks[s] = (marks[s] ? [].concat(marks[s]) : []).concat(['ok']); });
       ansText = A.length === 1 ? (b && b.coords !== false ? '정답은 <b>' + A[0] + '</b> 칸이에요.' : '초록색 칸이 정답이에요.') : '초록색 칸 가운데 어느 것을 눌러도 정답이에요.'; }
+  } else if (T.type === 'place') {
+    const pos = (Array.isArray(b.pos) ? b.pos : CH.board(typeof b.pos === 'string' ? b.pos.split(' ')[0] : '8/8/8/8/8/8/8/8')).slice(), byP = {};
+    Object.keys(T.need).forEach(sq => { pos[CH.idx(sq)] = T.need[sq]; marks[sq] = 'ok'; const c = T.need[sq]; (byP[c] = byP[c] || []).push(sq); });
+    ansText = Object.keys(byP).map(c => (CH.isW(c) ? '백 ' : '흑 ') + window.PIECES.NAME[c.toUpperCase()] + ' → <b>' + byP[c].sort().join(', ') + '</b>').join('<br> ');
+    b.pos = pos;
   } else ansText = '정답을 판에서 확인해요.';
+  if (T.type === 'click' && T.all && T.ans.length > 1 && T.ans.length < 64) ansText = '초록색 칸이 모두 정답이에요.';
   const hm = hintMarks(T.hint); if (hm && T.type === 'pick') Object.keys(hm).forEach(k => { marks[k] = (marks[k] ? [].concat(marks[k]) : []).concat([].concat(hm[k]).map(v => v === 'hint' ? 'ok' : v)); });
   const rb = b ? Object.assign({}, b, { marks }) : null;
-  const rev = Object.assign({}, ask, { ans: T.type === 'pick' ? T.ans : null, ansText, why: why || null, board: rb });
+  const rev = Object.assign({}, ask, { tray: null, ans: T.type === 'pick' ? T.ans : null, ansText, why: why || null, board: rb });
   say(rev, plain(ansText));
   if (why) sentences(why).forEach(s => say(rev, s));
 }
@@ -127,6 +134,7 @@ function quiz(T, head, think, first) {
 chap = 0;
 const goal = L.goal || L.sum;
 const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(HERE, 'logo.png')).toString('base64');   /* 선생님 로고(초등교사 홍지희) */
+const FIRSTB = ((L.screens || []).find(x => x.board) || {}).board || { pos: '8/8/8/8/8/8/8/8' };   /* 판이 없는 화면에 쓸 이 차시 첫 판 */
 const BY = '<img class="logoR" src="' + LOGO + '" alt="초등교사 홍지희">';
 const card0 = '<div class="k">' + no + '마당 ' + MD.title + ' · ' + (li + 1) + '차시</div><div class="t">' + L.title + '</div><div class="g"><b>오늘의 목표</b><br>' + goal + '</div>' + BY;
 (X.intro || ['오늘은 ‘' + L.title + '’을 배워요.']).forEach(t => say({ card: card0 }, t));
@@ -143,19 +151,19 @@ scr.forEach((s, i) => {
 /* 연습 문제 뽑기(겹치지 않게) */
 const pool = []; const seen = {};
 if (L.practice && L.practice.gen) for (let k = 0; k < 80 && pool.length < 14; k++) {
-  const T = L.practice.gen(R); if (!T || !/^(pick|click)$/.test(T.type)) continue;
+  const T = L.practice.gen(R); if (!T || !/^(pick|click|place)$/.test(T.type)) continue;
   const key = plain(T.q) + JSON.stringify(T.ans) + JSON.stringify((T.board || {}).marks || {}); if (seen[key]) continue; seen[key] = 1; pool.push(T);
 }
 /* ③ 예시 더 보기: 연습 문제 앞 6개를 정답과 함께 풀어 보임 */
 chap = 2;
-say({ head: '예시로 보기 · 더 보기', lines: ['비슷한 예시를 더 보면서 익혀 봐요.'], hl: 0, board: boardOf(scr[0] && scr[0].board) }, '비슷한 예시를 더 보면서 익혀 봐요.');
+say({ head: '예시로 보기 · 더 보기', lines: ['비슷한 예시를 더 보면서 익혀 봐요.'], hl: 0, board: boardOf(FIRSTB) }, '비슷한 예시를 더 보면서 익혀 봐요.');
 pool.slice(0, 6).forEach(T => quiz(T, '예시로 보기 · 더 보기', false));
 
 /* ④ 같이 풀어 봐요: 따라 하기 + 연습 문제 뒤쪽 */
 chap = 3;
 const tasks = scr.filter(s => s.t === 'do').map(s => s.task).concat(pool.slice(6, 14));
-say({ head: '같이 풀어 봐요', lines: ['이제 직접 풀어 봐요.', '문제가 나오면 정답이 나오기 전에 먼저 답을 말해 보세요.'], hl: 1, board: boardOf(scr[0] && scr[0].board) }, '이제 직접 풀어 봐요. 문제가 나오면 정답이 나오기 전에 먼저 답을 말해 보세요.');
-tasks.filter(T => T && /^(pick|click)$/.test(T.type)).forEach((T, i) => quiz(T, '같이 풀어 봐요 ' + (i + 1), true, i === 0));
+say({ head: '같이 풀어 봐요', lines: ['이제 직접 풀어 봐요.', '문제가 나오면 정답이 나오기 전에 먼저 답을 말해 보세요.'], hl: 1, board: boardOf(FIRSTB) }, '이제 직접 풀어 봐요. 문제가 나오면 정답이 나오기 전에 먼저 답을 말해 보세요.');
+tasks.map(T => typeof T === 'function' ? T(R) : T).filter(T => T && /^(pick|click|place)$/.test(T.type)).forEach((T, i) => quiz(T, '같이 풀어 봐요 ' + (i + 1), true, i === 0));
 
 /* ⑤ 자주 하는 실수 */
 chap = 4;
@@ -164,14 +172,14 @@ MIS.forEach((m, i) => {
   const head = '자주 하는 실수 ' + (i + 1);
   const badH = '<div class="mis bad"><span class="tag bad">이런 실수</span>' + m.wrong + '</div>';
   const goodH = '<div class="mis good"><span class="tag good">이렇게 해요</span>' + m.fix + '</div>';
-  sentences(m.wrong).forEach(s => say({ head, mis: badH, board: boardOf(m.bad) }, s));
-  sentences(m.fix).forEach(s => say({ head, mis: badH + goodH, board: boardOf(m.good || m.bad) }, s));
+  sentences(m.wrong).forEach(s => say({ head, mis: badH, board: boardOf(m.bad || FIRSTB) }, s));
+  sentences(m.fix).forEach(s => say({ head, mis: badH + goodH, board: boardOf(m.good || m.bad || FIRSTB) }, s));
 });
 
 /* ⑥ 생각해 봐요 (지도서 발문) */
 chap = 5;
 (G.ask || []).forEach((a, i) => {
-  const head = '생각해 봐요 ' + (i + 1), v = { head, q: a, board: boardOf(scr[0] && scr[0].board) };
+  const head = '생각해 봐요 ' + (i + 1), v = { head, q: a, board: boardOf(FIRSTB) };
   say(v, a);
   for (let k = THINK + 3; k >= 1; k--) silent(Object.assign({}, v, { count: k }), 1, '생각해 봐요 … ' + k, 'tick');
   const ans = (X.askAns || [])[i];
@@ -195,6 +203,7 @@ if (NEXT) say({ card: cardEnd }, '다음 시간에는 ‘' + NEXT.title + '’�
 
 /* ---- 읽어 주는 소리: 같은 말은 한 번만 만들고(글로 이름을 정함), 장면 길이 = 소리 길이 + 쉼 ---- */
 const crypto = require('crypto');
+fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'sc_' + LID + '.json'), JSON.stringify(SC)); if (process.env.SCONLY) process.exit(0);
 const AU = path.join(OUT, 'tts'); fs.mkdirSync(AU, { recursive: true });
 const VOICE = process.env.VOICE || 'ko-KR-SunHiNeural';
 const idOf = t => crypto.createHash('md5').update(VOICE + '|' + t).digest('hex').slice(0, 16);
@@ -216,7 +225,7 @@ SC.forEach((S, i) => { if (S.aid) { const next = SC[i + 1]; S.dur = Math.round((
   await pg.evaluate(() => document.fonts.ready);
   /* 썸네일 — 유튜브용 그림(1280×720)과 영상 맨 앞 장면(같은 그림을 1920×1080으로) */
   const TH = X.thumb || {};
-  const tdata = { series: '체스 학습관 · ' + no + '마당 ' + MD.title, no: (li + 1) + '차시', title: TH.title || L.title, hook: TH.hook || '', logo: LOGO, board: Object.assign({ coords: false }, TH.board || (scr[0] && scr[0].board) || { pos: '8/8/8/8/8/8/8/8' }) };
+  const tdata = { series: '체스 학습관 · ' + no + '마당 ' + MD.title, no: (li + 1) + '차시', title: TH.title || L.title, hook: TH.hook || '', logo: LOGO, board: Object.assign({ coords: false }, TH.board || FIRSTB) };
   const thumbPng = path.join(OUT, LID + '_썸네일.png'), thumbBig = path.join(FR, 'thumb.png');
   for (const [file, scale] of [[thumbPng, 1], [thumbBig, 1.5]]) {
     const tp = await br.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: scale });

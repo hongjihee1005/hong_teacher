@@ -16,6 +16,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#FBF6EE;font-fam
 #boardBox .cs-board,#boardBox svg{width:100%;height:100%;display:block}
 .cs-co{font:700 26px Pretendard,sans-serif;fill:#6B4A2E}
 .cs-lb{font:800 40px Pretendard,sans-serif;fill:#1E1A17;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:7px}
+#bigBox{position:absolute;left:84px;top:122px;width:770px;height:770px;display:none;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:10px;background:#F3E6D3;border-radius:24px}
+#bigBox svg{width:340px;height:340px}
+#bigBox.n1 svg{width:520px;height:520px}
+#bigBox.n3 svg,#bigBox.n4 svg{width:300px;height:300px}
+#bigBox.n5 svg,#bigBox.n6 svg{width:230px;height:230px}
+#tray{display:flex;gap:10px;align-items:center;font-size:32px;font-weight:700;color:#7C6E62}
+#tray svg{width:84px;height:84px;background:#F3E6D3;border-radius:14px}
 #panel{position:absolute;left:930px;top:122px;width:930px;height:770px;display:flex;flex-direction:column;gap:26px}
 #head{align-self:flex-start;font-size:32px;font-weight:800;color:#fff;background:#B4610F;border-radius:14px;padding:10px 24px}
 #body{font-size:42px;line-height:1.55;font-weight:500}
@@ -45,7 +52,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#FBF6EE;font-fam
 /* 제목 장면·끝 장면 */
 #card{position:absolute;inset:96px 0 150px 0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
 body.card #card{display:flex}
-body.card #boardBox,body.card #panel{display:none}
+body.card #boardBox,body.card #bigBox,body.card #panel{display:none}
 #card .k{font-size:44px;font-weight:800;color:#B4610F}
 #card .t{font-size:104px;font-weight:900;color:#2A211B}
 #card .g{font-size:42px;font-weight:600;background:#fff;border:4px solid #E9D9C4;border-radius:24px;padding:22px 44px;max-width:1500px;line-height:1.5}
@@ -58,6 +65,7 @@ body.card #boardBox,body.card #panel{display:none}
 </style></head><body>
 <div id="top"><span id="badge"></span><span id="title"></span><div id="chaps"></div></div>
 <div id="boardBox"></div>
+<div id="bigBox"></div>
 <div id="panel"></div>
 <div id="card"></div>
 <div id="sub"></div>
@@ -70,11 +78,18 @@ window.render = function (S) {
   document.body.className = S.card ? 'card' : '';
   if (S.card) { $('card').innerHTML = S.card; keepAll($('card')); return; }
   if (!window._bv) window._bv = CB.make($('boardBox'), {});
-  if (S.board) { $('boardBox').style.visibility = 'visible'; window._bv.set(S.board); } else $('boardBox').style.visibility = 'hidden';
+  var bigEl = $('bigBox');
+  if (S.big && !S.board) {   /* 말 큰 그림(판 대신) */
+    $('boardBox').style.visibility = 'hidden'; bigEl.style.display = 'flex';
+    bigEl.innerHTML = S.big.map(function (c) { return '<svg viewBox="0 0 100 100">' + PIECES.svg(c) + '</svg>'; }).join('');
+    bigEl.className = 'n' + Math.min(S.big.length, 6);
+  } else { bigEl.style.display = 'none';
+    if (S.board) { $('boardBox').style.visibility = 'visible'; window._bv.set(S.board); } else $('boardBox').style.visibility = 'hidden'; }
   var h = '<div id="head">' + S.head + '</div>';
   if (S.lines) h += '<div id="body">' + S.lines.map(function (l, i) { return '<p class="' + (i === S.hl ? 'now' : i < S.hl ? 'past' : '') + '">' + l + '</p>'; }).join('') + '</div>';
   if (S.q) h += '<div id="body"><p class="now">' + S.q + '</p></div>';
   if (S.opts) h += '<div id="opts">' + S.opts.map(function (o) { return '<span class="' + (S.ans == null ? '' : o === S.ans ? 'ok' : 'dim') + '">' + o + '</span>'; }).join('') + '</div>';
+  if (S.tray) h += '<div id="tray">놓을 말 ' + S.tray.map(function (c) { return '<svg viewBox="0 0 100 100">' + PIECES.svg(c) + '</svg>'; }).join('') + '</div>';
   if (S.count) h += '<div id="count">' + S.count + '</div>';
   if (S.ansText) h += '<div id="ans">' + S.ansText + '</div>';
   if (S.why) h += '<div id="why">' + S.why + '</div>';
