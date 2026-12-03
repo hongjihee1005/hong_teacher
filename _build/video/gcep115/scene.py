@@ -22,6 +22,9 @@ from conceptkit import poly, regular
 from manim import Rectangle, Square, Circle, Polygon, Dot, DashedLine, PI, Sector, AnnularSector
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp115(ConceptScene):
     EP_NO = 115
     EP_TITLE = "원주와 원주율, 아르키메데스"

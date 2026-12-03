@@ -113,13 +113,107 @@ def g(s):
     return f'<span foreground="{GREEN}">{s}</span>'
 
 
+# 분수를 가로선(세로 쌓기)으로: 장면 파일에서 series_style.FRAC_STACK = True 로 켜면
+# M·T 글자 속 '3/4', '□/12' 같은 분수를 위 분자 · 가로선 · 아래 분모로 그림 (2026-12-03 선생님 요청)
+FRAC_STACK = False
+FRAC_RE = re.compile(r"(?<![0-9A-Za-z□?])([0-9]+|□|\?)/([0-9]+|□|\?)(?![0-9A-Za-z□?])")
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+PAREN_FRAC_RE = re.compile(r"\(([^()]+)\) ?/ ?\(([^()]+)\)")
+
+
+def _stack_frac(n, d, size, color, markup=False):
+    fs = size * 0.9
+    if markup:
+        top = MarkupText(f'<span weight="bold">{n}</span>', font=FONT, font_size=fs, color=color)
+        bot = MarkupText(f'<span weight="bold">{d}</span>', font=FONT, font_size=fs, color=color)
+    else:
+        top = Text(n, font=FONT, font_size=fs, color=color, weight=BOLD)
+        bot = Text(d, font=FONT, font_size=fs, color=color, weight=BOLD)
+    w = max(top.width, bot.width) + fs / 300
+    ln = Line([-w / 2, 0, 0], [w / 2, 0, 0], color=color, stroke_width=max(2.5, fs / 16))
+    top.next_to(ln, UP, buff=fs / 900)
+    bot.next_to(ln, DOWN, buff=fs / 900)
+    return VGroup(top, ln, bot)
+
+
+def _frac_line(line, size, color, maker):
+    """한 줄을 글 조각과 분수로 나눠 가로로 붙임. 조각마다 열린 <span>을 다시 열고 닫아 짝을 맞춤."""
+    parts, opened = [], []
+    state = {"start": [], "buf": ""}
+    pf = []
+
+    def _ph(m):
+        pf.append((m.group(1), m.group(2)))
+        return f"\ue000{len(pf) - 1}\ue001"
+    line = PAREN_FRAC_RE.sub(_ph, line)
+
+    def flush():
+        buf = state["buf"]
+        if _TAG_RE.sub("", buf).strip():
+            parts.append(("t", "".join(state["start"]) + buf + "</span>" * len(opened)))
+        state["buf"], state["start"] = "", list(opened)
+
+    for tk in re.split(r"(<[^>]+>)", line):
+        if not tk:
+            continue
+        if tk.startswith("</"):
+            state["buf"] += tk
+            if opened:
+                opened.pop()
+            continue
+        if tk.startswith("<"):
+            state["buf"] += tk
+            opened.append(tk)
+            continue
+        i = 0
+        for m in re.finditer("\ue000(\\d+)\ue001|" + FRAC_RE.pattern, tk):
+            state["buf"] += tk[i:m.start()]
+            flush()
+            col = color
+            for o in reversed(opened):
+                c = re.search(r'(?:foreground|color)="([^"]+)"', o)
+                if c:
+                    col = c.group(1)
+                    break
+            if m.group(1) is not None:
+                parts.append(("p", *pf[int(m.group(1))], col))
+            else:
+                parts.append(("f", m.group(2), m.group(3), col))
+            i = m.end()
+        state["buf"] += tk[i:]
+    flush()
+    mobs = [maker(p[1]) if p[0] == "t" else _stack_frac(p[1], p[2], size, p[3], markup=p[0] == "p") for p in parts]
+    return VGroup(*mobs).arrange(RIGHT, buff=size / 260)
+
+
+def _frac_text(markup, size, color, bold, markup_mode):
+    def maker(mk):
+        if markup_mode:
+            if bold:
+                mk = f'<span weight="bold">{mk}</span>'
+            return MarkupText(mk, font=FONT, font_size=size, color=color)
+        return Text(mk, font=FONT, font_size=size, color=color, weight=BOLD if bold else "NORMAL")
+    lines = [_frac_line(ln, size, color, maker) if (FRAC_RE.search(_TAG_RE.sub("", ln)) or PAREN_FRAC_RE.search(ln)) else maker(ln)
+             for ln in markup.split("\n") if _TAG_RE.sub("", ln).strip()]
+    g = VGroup(*lines).arrange(DOWN, buff=size / 160, aligned_edge=LEFT)
+    if g.width > 13.2:
+        g.scale_to_fit_width(13.2)
+    return g
+
+
 def T(s, size=48, color=INK, bold=True):
+    if FRAC_STACK and FRAC_RE.search(s):
+        return _frac_text(s, size, color, bold, False)
     return Text(s, font=FONT, font_size=size, color=color,
                 weight=BOLD if bold else "NORMAL")
 
 
 def M(markup, size=48, color=INK, bold=True):
     """색을 섞은 글자: M(f"{b('십 모형')} 4개") """
+    if FRAC_STACK and (FRAC_RE.search(_TAG_RE.sub("", markup)) or PAREN_FRAC_RE.search(markup)):
+        return _frac_text(markup, size, color, bold, True)
     # MarkupText는 weight 값을 따르지 않아 굵기를 글 안에 적음
     if bold:
         markup = f'<span weight="bold">{markup}</span>'
@@ -231,6 +325,8 @@ class EpisodeScene(Scene):
         txt = M(markup, SUB_SIZE)
         if txt.width > 12.9:
             txt.scale_to_fit_width(12.9)
+        if txt.height > SUB_H - 0.12:
+            txt.scale_to_fit_height(SUB_H - 0.12)
         band = RoundedRectangle(corner_radius=0.25, width=13.7, height=SUB_H,
                                 fill_color=PAPER, fill_opacity=0.96,
                                 stroke_color=SOFT, stroke_width=2)

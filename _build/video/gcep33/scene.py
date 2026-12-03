@@ -20,6 +20,9 @@ from storykit import book, scroll, show_sources
 from fraction import frac, frac_bar, row
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp33(ConceptScene):
     EP_NO = 33
     EP_TITLE = "분모가 같은 분수의 크기 비교"

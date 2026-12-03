@@ -23,6 +23,9 @@ from manim import Rectangle, Square, Circle, Dot, DashedLine, PI, Sector, VMobje
 from fraction import frac_bar
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp125(ConceptScene):
     EP_NO = 125
     EP_TITLE = "일이 일어날 가능성"

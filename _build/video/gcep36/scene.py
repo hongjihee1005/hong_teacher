@@ -22,6 +22,9 @@ from fraction import frac, frac_bar, row
 from decimal4 import dec_markup, dec_vertical, grid100
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp36(ConceptScene):
     EP_NO = 36
     EP_TITLE = "소수 두 자리·세 자리"

@@ -21,6 +21,9 @@ from fraction import frac, frac_bar, row
 from decimal4 import grid100
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp53(ConceptScene):
     EP_NO = 53
     EP_TITLE = "분수와 소수의 관계"

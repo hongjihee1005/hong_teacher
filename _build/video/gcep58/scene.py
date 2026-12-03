@@ -21,6 +21,9 @@ from fraction import frac, frac_bar, row
 from decimal4 import grid100
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp58(ConceptScene):
     EP_NO = 58
     EP_TITLE = "(분수) ÷ (자연수)"

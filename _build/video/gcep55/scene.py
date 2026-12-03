@@ -33,6 +33,9 @@ def square_grid(cols, rows, sc, sr, size=3.4):
     return g_
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp55(ConceptScene):
     EP_NO = 55
     EP_TITLE = "(분수) × (분수)"

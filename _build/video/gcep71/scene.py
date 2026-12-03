@@ -22,6 +22,9 @@ from manim import Rectangle
 from decimal4 import grid100
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp71(ConceptScene):
     EP_NO = 71
     EP_TITLE = "백분율"

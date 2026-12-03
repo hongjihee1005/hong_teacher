@@ -20,6 +20,9 @@ from fraction import frac, frac_bar, row
 from manim import Rectangle
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp54(ConceptScene):
     EP_NO = 54
     EP_TITLE = "(분수) × (자연수)"

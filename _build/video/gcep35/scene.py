@@ -22,6 +22,9 @@ from fraction import frac, frac_bar, row
 from decimal4 import dec_markup, dec_vertical, grid100
 
 
+import series_style
+series_style.FRAC_STACK = True  # 분수를 가로선으로(2026-12-03)
+
 class GcEp35(ConceptScene):
     EP_NO = 35
     EP_TITLE = "소수는 언제 생겼을까? 0.1"
