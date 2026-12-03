@@ -42,8 +42,8 @@ class GcEp53(ConceptScene):
     def ten(self):
         self.section("분모가 10, 100이면")
         g_ = grid100(27, size=3.0).move_to([-3.4, 0.5, 0])
-        e1 = M(f"3/10 = {g('0.3')}", 56).move_to([2.6, 1.2, 0])
-        e2 = M(f"27/100 = {g('0.27')}", 56).move_to([2.6, 0.0, 0])
+        e1 = M(f"3/10 = {g('0.3')}", 56).move_to([2.6, 1.3, 0])
+        e2 = M(f"27/100 = {g('0.27')}", 56).move_to([2.6, -0.2, 0])
         self.say("분모가 10, 100이면 바로 소수로", "분모가 10이나 100인 분수는 바로 소수로 쓸 수 있어요. 10분의 3은 0.3, 100분의 27은 0.27.")
         self.play(FadeIn(g_), FadeIn(e1), FadeIn(e2), run_time=0.8)
         self.wait(1.2)
@@ -52,10 +52,10 @@ class GcEp53(ConceptScene):
 
     def convert(self):
         self.section("분모를 10, 100으로 바꾸기")
-        rows = VGroup(M(f"1/2 = {o('5/10')} = {g('0.5')}", 54), M(f"2/5 = {o('4/10')} = {g('0.4')}", 54), M(f"3/4 = {o('75/100')} = {g('0.75')}", 54)).arrange(DOWN, buff=0.35).move_to([0, 1.0, 0])
+        rows = VGroup(M(f"1/2 = {o('5/10')} = {g('0.5')}", 54), M(f"2/5 = {o('4/10')} = {g('0.4')}", 54), M(f"3/4 = {o('75/100')} = {g('0.75')}", 54)).arrange(DOWN, buff=0.25).move_to([0, 0.75, 0])
         self.say("크기가 같은 분수로 바꾸어", "분모를 10이나 100으로 바꾸면 소수가 돼요. 2분의 1은 10분의 5, 0.5. 5분의 2는 10분의 4, 0.4. 4분의 3은 100분의 75, 0.75.")
         self.play(FadeIn(rows, lag_ratio=0.3), run_time=1.0)
-        t = M(f"거꾸로: 0.6 = 6/10 = {g('3/5')}", 50).move_to([0, -1.2, 0])
+        t = M(f"거꾸로: 0.6 = 6/10 = {g('3/5')}", 50).move_to([0, -1.95, 0])
         self.say("소수를 분수로", "거꾸로 0.6은 10분의 6, 약분하면 5분의 3이에요.")
         self.play(FadeIn(t), run_time=0.5)
         self.wait(1.2)

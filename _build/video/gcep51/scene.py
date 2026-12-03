@@ -67,13 +67,13 @@ class GcEp51(ConceptScene):
 
     def practice(self):
         self.section("연습해요")
-        q = M("2/5 + 1/2", 84).move_to([0, 1.2, 0])
+        q = M("2/5 + 1/2", 84).move_to([0, 1.4, 0])
         self.say("2/5 + 1/2", "연습해 볼까요? 5분의 2 더하기 2분의 1을 계산해 보세요.")
         self.play(Write(q), run_time=0.5)
         self.wait(0.6)
         self.pause_screen(5)
         self.settle()
-        a = M(f"4/10 + 5/10 = {g('9/10')}", 64).move_to([0, -0.4, 0])
+        a = M(f"4/10 + 5/10 = {g('9/10')}", 64).move_to([0, -0.75, 0])
         self.say(f"{g('9/10')}", "10으로 통분하면 10분의 4 더하기 10분의 5, 10분의 9예요.")
         self.play(FadeIn(a), run_time=0.5)
         self.wait(1.4)

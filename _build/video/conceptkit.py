@@ -27,6 +27,7 @@ class ConceptScene(EpisodeScene):
         from division import clear_stage as _cs
         self.section(sec)
         objs = [M(t, sz).move_to([0, y, 0]) for t, sz, y in items]
+        _unclash(objs)
         self.say(sub, narr)
         for ob in objs:
             self.play(_F(ob), run_time=0.5)
@@ -40,18 +41,39 @@ class ConceptScene(EpisodeScene):
         from division import clear_stage as _cs
         self.section("연습해요")
         qq = M(q, qsize).move_to([0, 1.2, 0])
+        aa = M(a, asize).move_to([0, -0.4, 0])
+        _unclash([qq, aa])
         self.say(sub, narr)
         self.play(_F(qq), run_time=0.5)
         self.wait(0.6)
         self.pause_screen(5)
         self.settle()
-        aa = M(a, asize).move_to([0, -0.4, 0])
         self.say(asub, anarr)
         self.play(_F(aa), run_time=0.5)
         self.wait(1.4)
         self.settle()
         _cs(self, 0.6)
         self.hide_chip()
+
+
+def _unclash(objs, gap=0.22, top=2.95, bottom=-2.45):
+    """위아래로 놓인 글이 겹치면(가로선 분수로 키가 커졌을 때) 간격을 벌려 다시 놓음. 겹치지 않으면 그대로."""
+    if len(objs) < 2:
+        return
+    if all(objs[i].get_bottom()[1] - objs[i + 1].get_top()[1] >= gap * 0.5 for i in range(len(objs) - 1)):
+        return
+    mid = (objs[0].get_top()[1] + objs[-1].get_bottom()[1]) / 2
+    y = mid + (sum(o.height for o in objs) + gap * (len(objs) - 1)) / 2
+    for o in objs:
+        o.shift([0, (y - o.height / 2) - o.get_center()[1], 0])
+        y -= o.height + gap
+    t, b = objs[0].get_top()[1], objs[-1].get_bottom()[1]
+    if t > top:
+        for o in objs:
+            o.shift([0, top - t, 0])
+    elif b < bottom:
+        for o in objs:
+            o.shift([0, min(bottom - b, top - t), 0])
 
 
 def dot(color=RED, r=0.24):

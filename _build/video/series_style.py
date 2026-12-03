@@ -120,7 +120,7 @@ FRAC_RE = re.compile(r"(?<![0-9A-Za-z□?])([0-9]+|□|\?)/([0-9]+|□|\?)(?![0-
 _TAG_RE = re.compile(r"<[^>]+>")
 
 
-PAREN_FRAC_RE = re.compile(r"\(([^()]+)\) ?/ ?\(([^()]+)\)")
+PAREN_FRAC_RE = re.compile(r"\(([^()]+)\) ?/ ?(?:\(([^()]+)\)|([0-9]+)(?![0-9A-Za-z]))")
 
 
 def _stack_frac(n, d, size, color, markup=False):
@@ -145,7 +145,7 @@ def _frac_line(line, size, color, maker):
     pf = []
 
     def _ph(m):
-        pf.append((m.group(1), m.group(2)))
+        pf.append((m.group(1), m.group(2) or m.group(3)))
         return f"\ue000{len(pf) - 1}\ue001"
     line = PAREN_FRAC_RE.sub(_ph, line)
 

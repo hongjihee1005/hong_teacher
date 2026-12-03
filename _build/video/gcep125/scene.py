@@ -37,7 +37,7 @@ class GcEp125(ConceptScene):
         line = Line([-5.5, 0.6, 0], [5.5, 0.6, 0], color=INK, stroke_width=5)
         marks = VGroup()
         for x, w_, n in [(-5.5, "불가능하다", "0"), (-2.75, "~아닐 것 같다", ""), (0, "반반이다", "1/2"), (2.75, "~일 것 같다", ""), (5.5, "확실하다", "1")]:
-            marks.add(VGroup(Line([x, 0.4, 0], [x, 0.8, 0], color=INK, stroke_width=4), M(w_, 30).move_to([x, 1.2, 0]), T(n, 40, ORANGE).move_to([x, 0.0, 0])))
+            marks.add(VGroup(Line([x, 0.4, 0], [x, 0.8, 0], color=INK, stroke_width=4), M(w_, 30).move_to([x, 1.2, 0]), T(n, 40, ORANGE).next_to([x, 0.4, 0], DOWN, buff=0.15)))
         self.say("가능성을 말과 수로", "어떤 일이 일어날 가능성은 불가능하다부터 확실하다까지 말로 나타낼 수 있고, 0부터 1까지의 수로도 나타낼 수 있어요.")
         self.play(Create(line), FadeIn(marks, lag_ratio=0.2), run_time=1.2)
         ex = M(f"동전을 던져 그림면 → {g('1/2')} · 주사위에서 7 → {o('0')} · 내일 해가 뜸 → {b('1')}", 36).move_to([0, -1.3, 0])

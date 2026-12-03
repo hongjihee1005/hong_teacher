@@ -60,6 +60,9 @@ class GcEp55(ConceptScene):
         self.play(FadeIn(sq2), run_time=0.8)
         e2 = M(f"12칸 중 6칸\n(2 × 3)/(3 × 4) = 6/12 = {g('1/2')}", 40).move_to([1.9, 1.3, 0])
         t2 = M(f"곱이 {o('3/4보다 작아요')}\n1보다 작은 수를 곱하면 작아져요", 38).next_to(e2, DOWN, buff=0.45).align_to(e2, LEFT)
+        _gp = VGroup(e2, t2)
+        if _gp.get_right()[0] > 6.7:
+            _gp.shift(LEFT * (_gp.get_right()[0] - 6.7))
         self.say("1보다 작은 수를 곱하면 작아져요", "12칸 중 6칸, 2분의 1이에요. 4분의 3보다 작아졌지요? 4분의 3의 일부만 가져왔으니까요. 1보다 작은 수를 곱하면 곱이 작아져요.")
         self.play(FadeIn(e2), FadeIn(t2), run_time=0.6)
         self.wait(1.4)
