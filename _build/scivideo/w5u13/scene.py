@@ -204,10 +204,10 @@ class W5U13(WordScene):
         self.play(FadeIn(a), FadeIn(b), FadeIn(la), run_time=0.5)
         self.play(FadeIn(ta, shift=DOWN * 0.3), FadeIn(tb, shift=DOWN * 0.3), FadeIn(nt2), run_time=0.7)
         self.settle()
-        nt3 = text_card(["설탕물 바닥에 가라앉은 방울토마토를 떠오르게 하려면", f"설탕을 더 녹여 {o('진하게')} 해요"], size=30).move_to([0, -2.15, 0])
+        nt3 = text_card(["설탕물 바닥에 가라앉은", "방울토마토를 떠오르게 하려면", f"설탕을 더 녹여 {o('진하게')} 해요"], size=32, w=4.6).move_to([4.3, 0.0, 0])
         self.say("방울토마토를 떠오르게 하려면",
                  "설탕물 바닥에 가라앉은 방울토마토를 떠오르게 하려면 설탕을 더 녹여 용액을 진하게 해요.")
-        self.play(FadeOut(la), FadeIn(nt3), run_time=0.5)
+        self.play(FadeOut(nt2), FadeIn(nt3), run_time=0.5)
         self.settle()
         self.repeat("용액의 진하기")
 
