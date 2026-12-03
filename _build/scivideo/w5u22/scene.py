@@ -89,11 +89,11 @@ class W5U22(WordScene):
                         "날씨를 표현할 때 쓰는 것을 기상 요소라고 해요.",
                         sub_mean=f"날씨를 {o('표현')}할 때 써요")
         app = K.weather_app()
-        K.fit(app, 6.4, 4.4).move_to([-3.3, 0.15, 0])
-        rows = VGroup(*[text_card([f"{o(n)}  {d}"], size=28, w=5.9) for n, d in
+        K.fit(app, 5.8, 4.0).move_to([-3.75, -0.05, 0])
+        rows = VGroup(*[text_card([f"{o(n)}  {d}"], size=30, w=6.6) for n, d in
                         (("기온", "따뜻하고 차가운 정도"), ("바람", "풍향 · 풍속"), ("습도", "공기 중 수증기가 포함된 정도"),
                          ("구름의 양", "맑음 · 흐림"), ("강수량", "비나 눈 등이 내린 정도"))])
-        rows.arrange(DOWN, buff=0.14).move_to([3.4, 0.15, 0])
+        rows.arrange(DOWN, buff=0.14).move_to([3.3, -0.05, 0])
         if rows.height > 4.4:
             rows.scale_to_fit_height(4.4)
         self.say(f"기온, 바람, 습도, 구름의 양, 강수량",
@@ -103,7 +103,7 @@ class W5U22(WordScene):
         self.settle()
         clear_stage(self, keep=(self.head,))
         nt = text_card([f"날씨는 우리 생활과 {o('밀접한 관계')}가 있어요",
-                        "기상 요소는 실제로 여러 가지 기상 장비로 측정한 값이에요"], size=32, w=11.6).move_to([0, 0.4, 0])
+                        "기상 요소는 실제로 여러 가지 기상 장비로 측정한 값이에요"], size=36, w=12.8).move_to([0, 0.4, 0])
         self.say(f"날씨는 우리 생활과 {o('밀접한 관계')}가 있어요",
                  "날씨에 따라 옷차림을 정하고, 야외 활동을 할지 정하기도 해요. 이처럼 날씨는 우리 생활과 밀접한 관계가 있어요. "
                  "기상 요소는 실제로 여러 가지 기상 장비로 측정한 값이에요.")
@@ -122,7 +122,7 @@ class W5U22(WordScene):
                  "그림처럼 부는 바람을 북동풍이라고 해요. 북동풍은 어느 쪽에서 불어오는 바람일까요?")
         self.play(FadeIn(VGroup(*cp[:-1])), run_time=0.6)
         self.play(GrowArrow(cp.arrow), run_time=1.0)
-        name = T("북동풍", 40, "#1C6FA8").next_to(cp, DOWN, buff=0.12)
+        name = T("북동풍", 40, "#1C6FA8").next_to(cp, DOWN, buff=0.3)
         self.play(FadeIn(name), run_time=0.4)
         self.pause_screen(4, "북동풍은 어디에서 불어올까요?")
         c1 = text_card([f"{o('북동쪽에서')} 불어오는 바람"], size=34, w=5.8).move_to([3.3, 1.0, 0])
@@ -141,9 +141,9 @@ class W5U22(WordScene):
                         "응결은 수증기가 물로 변하는 현상이에요.",
                         sub_mean=f"수증기 → {o('물')}")
         cup = K.cup_tissue(True).scale(1.35).move_to([-3.4, 0.35, 0])
-        nt = text_card(["얼음을 넣은 차가운 컵 밑의", "휴지가 젖었어요",
-                        f"공기 중의 수증기가 차가운 컵 표면에서", f"{o('응결')}해 물방울이 되었기 때문이에요"],
-                       size=29, w=6.4).move_to([3.3, 0.35, 0])
+        nt = VGroup(text_card(["얼음을 넣은 차가운 컵 밑의", "휴지가 젖었어요"], size=32, w=6.4),
+                    text_card(["공기 중의 수증기가", "차가운 컵 표면에서", f"{o('응결')}해 물방울이 되었어요"], size=32, w=6.4)
+                    ).arrange(DOWN, buff=0.25).move_to([3.3, 0.2, 0])
         self.say("차가운 컵 밑의 휴지가 왜 젖었을까요?",
                  "얼음을 넣은 차가운 컵 밑의 휴지가 젖었어요. 공기 중의 수증기가 차가운 컵 표면에서 응결해 물방울이 되었기 때문이에요.")
         self.play(FadeIn(cup), run_time=0.6)
@@ -173,9 +173,8 @@ class W5U22(WordScene):
         self.settle()
         clear_stage(self, keep=(self.head,))
         can = K.can_on_towel(0).scale(1.5).move_to([-3.5, 0.2, 0])
-        nt2 = text_card(["차가운 캔 표면에 물방울이 맺혔어요",
-                         f"물방울은 색깔 없이 투명해요 → 음료수가 {r_('아니에요')}",
-                         f"→ {g('이슬')}이 생기는 모습과 비슷해요"], size=28, w=6.6).move_to([3.1, 0.35, 0])
+        nt2 = text_card(["차가운 캔 표면에 물방울이 맺혔어요", "물방울은 색깔 없이 투명해요",
+                         f"→ 음료수가 {r_('아니에요')}", f"→ {g('이슬')}이 생기는 모습과 비슷해요"], size=31, w=6.8).move_to([3.1, 0.25, 0])
         self.say(f"차가운 캔 표면에 물방울이 맺혀요",
                  "냉장고에 넣어 둔 차가운 캔을 마른 수건 위에 놓으면 캔 표면에 작은 물방울이 맺히고 점점 커져요. "
                  "물방울은 색깔 없이 투명해서 음료수가 아니에요. 캔 주변 공기 중의 수증기가 차가운 캔 표면에 닿아 응결한 거예요. "
@@ -203,20 +202,19 @@ class W5U22(WordScene):
         self.settle()
         clear_stage(self, keep=(self.head,))
         jar = K.fog_jar(0.15, 0.8, True, 0.0).scale(1.15).move_to([-3.4, 0.0, 0])
-        nt2 = text_card(["따뜻한 물을 조금 넣고 향 연기를 넣은 집기병 위에",
-                         "얼음 지퍼 백을 올리면 집기병 안이 뿌옇게 흐려져요",
-                         f"수증기가 응결해 {o('작은 물방울')}로 떠 있기 때문이에요"], size=26, w=7.0).move_to([2.9, 0.35, 0])
+        nt2 = text_card(["따뜻한 물을 조금 넣고", "향 연기를 넣은 집기병 위에", "얼음 지퍼 백을 올려요",
+                         "→ 집기병 안이 뿌옇게 흐려져요"], size=31, w=6.6).move_to([2.9, 0.3, 0])
         self.say(f"집기병 안이 뿌옇게 흐려져요",
                  "따뜻한 물을 조금 넣고 향 연기를 넣은 집기병 위에 얼음 지퍼 백을 올려요. 집기병 안이 뿌옇게 흐려져요. "
                  "집기병 안 공기 중의 수증기가 응결해 작은 물방울로 떠 있기 때문이에요. 이것은 안개가 생기는 모습과 비슷해요.")
         self.play(FadeIn(jar), FadeIn(nt2), run_time=0.6)
         self.play(Transform(jar, K.fog_jar(0.15, 0.3, True, 1.0).scale(1.15).move_to(jar)), run_time=1.6)
         self.settle()
-        mis = text_card([f"안개는 눈에 보이지 않는 수증기가 {r_('아니라')}", f"수증기가 응결해 생긴 {g('작은 물방울')}이에요"],
-                        size=32, w=11.0).move_to([0, -2.1, 0])
+        mis = text_card(["집기병 안 공기 중의 수증기가", f"응결해 {o('작은 물방울')}로 떠 있어요",
+                         f"안개는 수증기가 {r_('아니라')}", f"{g('작은 물방울')}이에요"], size=31, w=6.6).move_to([2.9, 0.3, 0])
         self.say(f"안개는 수증기가 응결해 생긴 {g('작은 물방울')}이에요",
                  "안개는 수증기가 응결해 생긴 작은 물방울이에요. 수증기는 눈에 보이지 않아요.")
-        self.play(FadeOut(nt2), FadeIn(mis, shift=UP * 0.2), run_time=0.6)
+        self.play(FadeOut(nt2), FadeIn(mis), run_time=0.6)
         self.settle()
         self.repeat("안개")
 
@@ -259,10 +257,10 @@ class W5U22(WordScene):
         self.play(FadeIn(sc.clouds, shift=DOWN * 0.2), FadeIn(l3), run_time=1.0)
         self.settle()
         clear_stage(self)
-        card = text_card([f"공통점: 모두 공기 중의 수증기가 {o('응결')}해 나타나는 현상이에요",
+        card = text_card([f"공통점: 모두 공기 중의 수증기가", f"{o('응결')}해 나타나는 현상이에요",
                           f"차이점: 생기는 {g('위치')}가 달라요",
                           "이슬은 물체의 표면에, 안개는 지표면 가까이에,", "구름은 지표면으로부터 높은 곳에 있어요"],
-                         w=12.4, size=32).move_to([0, 0.5, 0])
+                         size=36).move_to([0, 0.2, 0])
         self.say(f"공통점은 {o('응결')}, 차이점은 생기는 {g('위치')}",
                  "이슬, 안개, 구름은 모두 공기 중의 수증기가 응결해 나타나는 현상이에요. 생기는 위치는 달라요. "
                  "이슬은 물체의 표면에, 안개는 지표면 가까이에, 구름은 지표면으로부터 높은 곳에 있어요.")
@@ -278,7 +276,7 @@ class W5U22(WordScene):
                         sub_mean=f"공기의 {o('무게')}")
         col = K.air_column(2.8, 3.4).move_to([-3.6, 0.35, 0])
         t1 = T("일정한 넓이", 28, ORANGE).next_to(col.area, DOWN, buff=0.45)
-        nt = text_card([f"기압은 {o('지역')}이나 {o('시간')}에 따라", "달라져요"], size=34, w=5.6).move_to([3.3, 0.4, 0])
+        nt = text_card([f"기압은 {o('지역')}이나", f"{o('시간')}에 따라 달라져요"], size=36, w=5.6).move_to([3.3, 0.4, 0])
         self.say(f"일정한 넓이를 누르는 {o('공기의 무게')}",
                  "공기에도 무게가 있어요. 일정한 넓이 위에 있는 공기가 누르는 무게가 기압이에요. 기압은 지역이나 시간에 따라 달라져요.")
         self.play(FadeIn(col), FadeIn(t1), run_time=0.7)
@@ -306,10 +304,10 @@ class W5U22(WordScene):
         self.play(FadeIn(ta), FadeIn(tb), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        s1 = K.satellite("oct12", 5.2).move_to([-3.1, 0.75, 0])
-        s2 = K.satellite("oct22", 5.2).move_to([3.1, 0.75, 0])
-        n1 = text_card([f"{hi('고기압')}: 대체로 구름이 없거나", "적고 날씨가 맑아요"], size=27, w=5.4).next_to(s1, DOWN, buff=0.15)
-        n2 = text_card([f"{lo('저기압')}: 대체로 구름이 많아", "비나 눈이 내릴 수 있어요"], size=27, w=5.4).next_to(s2, DOWN, buff=0.15)
+        s1 = K.satellite("oct12", 4.2).move_to([-3.1, 0.65, 0])
+        s2 = K.satellite("oct22", 4.2).move_to([3.1, 0.65, 0])
+        n1 = text_card([f"{hi('고기압')}: 대체로 구름이 없거나", "적고 날씨가 맑아요"], size=30, w=5.6).next_to(s1, DOWN, buff=0.15)
+        n2 = text_card([f"{lo('저기압')}: 대체로 구름이 많아", "비나 눈이 내릴 수 있어요"], size=30, w=5.6).next_to(s2, DOWN, buff=0.15)
         self.say(f"{hi('고기압')}은 대체로 맑고, {lo('저기압')}은 구름이 많아요",
                  "고기압이 위치한 지역은 저기압이 위치한 지역보다 대체로 구름이 없거나 적고 날씨가 맑아요. "
                  "저기압이 위치한 지역은 고기압이 위치한 지역보다 대체로 구름이 많아 비나 눈이 내릴 수 있어요. 또 습도가 높게 나타날 수 있어요.")
@@ -324,8 +322,8 @@ class W5U22(WordScene):
                         "아홉 번째 낱말은 바람이에요. 바람.",
                         "두 지역 사이에 기압 차이가 생기면 공기가 이동하는데, 이것을 바람이라고 해요.",
                         sub_mean=f"기압 차이로 {o('공기가 이동')}해요")
-        wb = K.WindBox(11.6)
-        UPS = UP * 0.45
+        wb = K.WindBox(10.0)
+        UPS = DOWN * 0.05
         box = wb.box().shift(UPS)
         bowls = wb.bowls().shift(UPS)
         inc = wb.incense(lid=False, smoke=True).shift(UPS)
@@ -346,9 +344,10 @@ class W5U22(WordScene):
         self.play(FadeIn(b1, scale=0.6), FadeIn(b2, scale=0.6), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        rule = text_card(["태양에 의해 가열된 따뜻한 공기는 상대적으로 가벼워 저기압,",
-                          "차가운 공기는 상대적으로 무거워 고기압이 돼요",
-                          f"바람은 {hi('고기압')}에서 {lo('저기압')}으로 불어요"], w=12.4, size=31).move_to([0, 0.4, 0])
+        rule = VGroup(text_card(["따뜻한 공기는 상대적으로 가벼워 → " + lo("저기압"),
+                                 "차가운 공기는 상대적으로 무거워 → " + hi("고기압")], size=36),
+                      text_card([f"바람은 {hi('고기압')}에서 {lo('저기압')}으로 불어요"], size=42)
+                      ).arrange(DOWN, buff=0.35).move_to([0, 0.2, 0])
         self.say(f"바람은 {hi('고기압')}에서 {lo('저기압')}으로 불어요",
                  "태양에 의해 가열된 따뜻한 공기는 주변보다 상대적으로 가벼워 저기압이 되고, 차가운 공기는 상대적으로 무거워 고기압이 돼요. "
                  "바람은 고기압에서 저기압으로 불어요.")
@@ -358,7 +357,7 @@ class W5U22(WordScene):
 
     # ── 10. 해풍 · 육풍 ──
     def sea_scene(self, night):
-        sc = K.sea_land(night, 12.6, 4.5).move_to([0, 0.2, 0])
+        sc = K.sea_land(night, 11.8, 4.2).move_to([0, 0.0, 0])
         top = sc.get_top()[1]
         lb = K.hl_badge(night, 0.4).move_to([sc.land_x, top - 1.0, 0])
         sb = K.hl_badge(not night, 0.4).move_to([sc.sea_x, top - 1.0, 0])
@@ -378,7 +377,7 @@ class W5U22(WordScene):
                         "마지막 열 번째 낱말은 해풍과 육풍이에요. 해풍, 육풍.",
                         "바다에서 부는 바람은 해풍, 육지에서 부는 바람은 육풍이에요.",
                         sub_mean=f"{o('낮')}에는 해풍, {b_('밤')}에는 육풍")
-        rule = text_card([f"육지는 바다보다 {o('빨리 가열')}되고, {o('빨리 식어요')}"], w=10.6, size=36).move_to([0, 0.5, 0])
+        rule = text_card([f"육지는 바다보다 {o('빨리 가열')}되고,", f"{o('빨리 식어요')}"], size=44).move_to([0, 0.3, 0])
         self.say(f"육지는 바다보다 빨리 가열되고, 빨리 식어요",
                  "육지와 바다는 태양에 의해 똑같이 가열되어도 온도가 높아지는 정도가 달라요. 육지는 바다보다 빨리 가열되고, 빨리 식어요.")
         self.play(FadeIn(rule, scale=0.95), run_time=0.6)

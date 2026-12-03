@@ -167,7 +167,7 @@ class W5U21(WordScene):
         fallen = K.sand_dots(-5.4, -1.0, -1.75, -1.6, 150, 2)
         self.play(Transform(sand, fallen), run_time=0.9)
         tags = VGroup(T("자갈 — 체에 남아요", 28).next_to(body, UP, buff=0.2), T("모래 — 빠져나가요", 28).next_to(tr, DOWN, buff=0.15))
-        eq = text_card(["모래 알갱이의 크기", "＜ 체의 눈 크기", "＜ 자갈 알갱이의 크기"], size=30, w=5.8).move_to([3.4, -0.8, 0])
+        eq = text_card(["모래 알갱이의 크기", "＜ 체의 눈 크기", "＜ 자갈 알갱이의 크기"], size=30, w=5.8).move_to([3.4, -1.1, 0])
         self.say("모래 ＜ 체의 눈 ＜ 자갈",
                  "모래는 체를 빠져나가고, 자갈은 체에 남아요. 체의 눈 크기는 모래 알갱이보다 크고 자갈 알갱이보다 작아야 해요.")
         self.play(FadeIn(tags), FadeIn(eq), run_time=0.6)
