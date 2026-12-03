@@ -243,7 +243,8 @@ grade1/ … grade6/
 
 - 3학년 과학방 '🎬 과학 영상' 카드 → 「과학 원리 돋보기」 38편·「과학 마인드맵」 8편을 학기·단원별로(수학 영상 메뉴와 같은 모양: 학기·단원 고르기, 이어서 보기, 본 영상 표시 localStorage `hj-scivideo3`).
 - 영상 주소는 `_build/youtube/channel.json`의 '… 3학년 과학' 재생목록에서 저절로 넣음: 제목 '3학년 N화 · …' → N화, '3학년 마인드맵 N · …' → 마인드맵 N. 아직 안 올린 편은 '곧 올라와요'(누를 수 없음). 과학방 카드의 편 수(볼 수 있는 편)도 빌드가 맞춤.
-- **메뉴 HTML을 직접 고치지 마세요.** 원본 `_build/video3/build_sci.py`(영상 목록 `EPISODES`, 손 주소 `LINKS`, CSS·JS는 수학 `build.py`에서 가져옴). `python3 _build/video3/build_sci.py`(`check`는 점검만). 유튜브 가져오기 Actions(`youtube.yml`)와 자동 보완 `run_all.py`에도 들어 있음.
+- **4학년 과학 영상(`grade4/science/videos/index.html`)·「과학 낱말 사전」(2026-12-03):** 같은 빌드가 4학년 쪽도 만듦(4학년 과학방 '🎬 과학 영상' 카드, 원리 돋보기 34편·마인드맵 7편은 올라오면 열림). 단원마다 끝에 「과학 낱말 사전」 한 편(폴더 `wNuSU`) — 채널 자료에서 제목에 '낱말'·'사전'·'N학년'·단원 이름이 든 영상을 찾고, 없으면 `WORD_LINKS`(손으로 적은 영상 ID). 5·6학년도 영상이 올라오면 `GRADES`에 더하면 됨.
+- **메뉴 HTML을 직접 고치지 마세요.** 원본 `_build/video3/build_sci.py`(영상 목록 `EPISODES3`·`EPISODES4`, 손 주소 `LINKS`, CSS·JS는 수학 `build.py`에서 가져옴). `python3 _build/video3/build_sci.py`(`check`는 점검만). 유튜브 가져오기 Actions(`youtube.yml`)와 자동 보완 `run_all.py`에도 들어 있음.
 - 「처음 배우는 과학」·「과학 낱말 사전」은 아직 유튜브에 없어 넣지 않음 — 올리면 재생목록 제목 꼴을 정하고 `auto_links`·`EPISODES`에 더하기.
 
 ### 4학년 수학 (`grade4/math/`, 2026-10-10)
