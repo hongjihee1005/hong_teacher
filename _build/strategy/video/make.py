@@ -155,7 +155,10 @@ def thumbs(xs, kinds, out):
 
 TTS_CODE = r'''
 import asyncio, ssl, sys, os, edge_tts, edge_tts.communicate as C
-if os.path.exists(sys.argv[5]): C._SSL_CTX = ssl.create_default_context(cafile=sys.argv[5])
+if os.path.exists(sys.argv[5]):
+    _ctx = ssl.create_default_context(cafile=sys.argv[5])
+    for _n in ('_SSL_CTX', 'SSL_CTX'):   # edge-tts 버전마다 이름이 다름
+        if hasattr(C, _n): setattr(C, _n, _ctx)
 asyncio.run(edge_tts.Communicate(sys.argv[1], sys.argv[3], rate=sys.argv[4]).save(sys.argv[2]))
 '''
 
@@ -204,6 +207,12 @@ def build(x, kind, out):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(work / 'v.txt'), '-i', str(work / 'a.wav'),
                     '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-tune', 'stillimage', '-crf', '22', '-preset', 'medium',
                     '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', str(mp4)], check=True)
+    th = out / f'{name}-thumb.jpg'   # 썸네일을 영상 표지(attached_pic)로 붙임
+    if th.exists():
+        tmp = work / 'cover.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-i', str(th), '-map', '0', '-map', '1', '-c', 'copy',
+                        '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', str(tmp)], check=True)
+        shutil.move(tmp, mp4)
     (out / f'{name}.srt').write_text('\n'.join(srt), encoding='utf-8')
     who = '학생용' if kind == 'kid' else '교사용'
     (out / f'{name}.md').write_text(f'# {x["ko"]} ({x["en"]}) — {who} 영상 대본\n\n길이 {t:.0f}초 · 목소리 {voice}\n\n'
@@ -219,8 +228,8 @@ if __name__ == '__main__':
     ids = args[1:] or [x['id'] for x in R]
     kinds = ['kid'] if '--kid' in sys.argv else ['teacher'] if '--teacher' in sys.argv else ['kid', 'teacher']
     xs = [BY_ID[i] for i in ids]
+    thumbs(xs, kinds, out)
     if '--thumbs' not in sys.argv:
         for x in xs:
             for k in kinds:
                 build(x, k, out)
-    thumbs(xs, kinds, out)
