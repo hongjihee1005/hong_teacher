@@ -115,7 +115,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('교실 도구 계절·행사 만들기', ('_build/craft/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['craft/m*.html'], [('.', ['_build/craft/build.py'])]),
     ('기타 도장 만들기', ('_build/stamp/stamp.html', '_build/stamp/build.py', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['project/stamp/index.html'], [('.', ['_build/stamp/build.py'])]),
     ('1~6학년 수학 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['grade1/math/videos/index.html', 'grade2/math/videos/index.html', 'grade3/math/videos/index.html', 'grade4/math/videos/index.html', 'grade5/math/videos/index.html', 'grade6/math/videos/index.html'], [('.', ['_build/video3/build.py'])]),
-    ('3학년 과학 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['grade3/science/videos/index.html', 'grade3/science/index.html'], [('.', ['_build/video3/build_sci.py'])]),
+    ('3·4학년 과학 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['grade3/science/videos/index.html', 'grade3/science/index.html', 'grade4/science/videos/index.html', 'grade4/science/index.html'], [('.', ['_build/video3/build_sci.py'])]),
     ('유튜브 영상', ('_build/youtube/', '_build/video3/head.html', '_build/video3/foot.html'), ['youtube/index.html'], [('.', ['_build/youtube/build.py'])]),
 ]
 

@@ -666,26 +666,46 @@ async function sfetch(url,opt={}){const r=await fetch(url,Object.assign({},opt,{
  if(r.status===404)throw Object.assign(new Error('시트를 찾지 못했어요'),{nf:1});
  throw new Error('구글 시트 오류 ('+r.status+')')}
 async function doneRecord(){const D=doneDay(),tasks=D.tasks.filter(t=>t.t.trim());if(!tasks.length){toast('과제 이름을 먼저 적어 주세요',2600);return}
+ /* 시트 모양(2026-12-03 선생님 요청): A열 = A1 날짜 · A2 과제 · A3부터 학생, 기록 하나 = 한 열(B, C, …) — 1행 날짜, 2행 과제, 3행부터 칸 */
  const SH='https://sheets.googleapis.com/v4/spreadsheets',q=s=>"'"+s.replace(/'/g,"''")+"'";
+ const colL=n=>{let t='';while(n>0){const m=(n-1)%26;t=String.fromCharCode(65+m)+t;n=Math.floor((n-1)/26)}return t};
+ const put=(s,a1,col)=>sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s)+'!'+a1)}?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({majorDimension:'COLUMNS',values:[col]})});
+ let id;
  toast('구글 시트에 기록하는 중…',2000);
  try{if(!tokOk())await getToken();
-  let meta=null;if(DB.doneSheet){try{meta=await sfetch(`${SH}/${DB.doneSheet}?fields=spreadsheetUrl,sheets.properties`)}catch(e){if(!e.nf)throw e}}
+  const getMeta=()=>sfetch(`${SH}/${id}?fields=spreadsheetUrl,sheets.properties`);
+  let meta=null;if(DB.doneSheet){id=DB.doneSheet;try{meta=await getMeta()}catch(e){if(!e.nf)throw e}}
   if(!meta){meta=await sfetch(SH,{method:'POST',body:JSON.stringify({properties:{title:'다했어요 기록 · '+(DB.title||'우리 반 교실')+(manyCls()?' · '+curCls().name:'')}})});DB.doneSheet=meta.spreadsheetId;DB.doneSheetUrl=meta.spreadsheetUrl;save()}
-  const id=DB.doneSheet,props=(meta.sheets||[]).map(s=>s.properties),names=props.map(p=>p.title);
+  id=DB.doneSheet;
   const hdr=['날짜','과제',...Array.from({length:N()},(_,i)=>{const n=i+1;return nmOf(n)?rno(n)+' '+nmOf(n):rno(n)+'번'})];
+  const frz=sid=>({updateSheetProperties:{properties:{sheetId:sid,gridProperties:{frozenRowCount:2,frozenColumnCount:1}},fields:'gridProperties.frozenRowCount,gridProperties.frozenColumnCount'}});
+  let props=(meta.sheets||[]).map(s=>s.properties);const names=props.map(p=>p.title);
   const need=[...new Set(tasks.map(t=>dnSubj(t.t)))].filter(s=>!names.includes(s));
-  if(need.length){const reqs=need.map(s=>({addSheet:{properties:{title:s}}}));
-   const blank=props.find(p=>/^(시트1|Sheet1)$/.test(p.title)&&!names.some(x=>x===p.title&&tasks.some(t=>dnSubj(t.t)===x)));
+  if(need.length){const reqs=need.map(s=>({addSheet:{properties:{title:s,gridProperties:{rowCount:Math.max(60,N()+10),columnCount:40,frozenRowCount:2,frozenColumnCount:1}}}}));
+   const blank=props.find(p=>/^(시트1|Sheet1)$/.test(p.title));
    if(blank&&props.length===1)reqs.push({deleteSheet:{sheetId:blank.sheetId}});
    await sfetch(`${SH}/${id}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:reqs})});
-   for(const s of need)await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s)+'!A1')}?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({values:[hdr]})})}
-  const cells=doneCells(D);
-  for(const t of tasks){const s=dnSubj(t.t),row=[D.d,t.t,...cells[D.tasks.indexOf(t)]];
-   const got=await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s)+'!A:B')}`),vals=got.values||[];
-   let r=vals.findIndex(v=>v[0]===D.d&&v[1]===t.t);
-   if(r>=0)await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s)+'!A'+(r+1))}?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({values:[row]})});
-   else await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s)+'!A1')}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,{method:'POST',body:JSON.stringify({values:[row]})});
-   await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s)+'!A1')}?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({values:[hdr]})})}
+   props=((await getMeta()).sheets||[]).map(s=>s.properties)}
+  const cells=doneCells(D),done=new Set();
+  for(const t of tasks){const s=dnSubj(t.t),pr=props.find(p=>p.title===s),col=[D.d,t.t,...cells[D.tasks.indexOf(t)]];
+   let vals=(await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s))}`)).values||[];
+   /* 예전 모양(한 줄 = 기록, B1 '과제')이면 한 번 돌려 세움 */
+   if(vals[0]&&vals[0][0]==='날짜'&&vals[0][1]==='과제'){const old=vals.slice(1).filter(r=>r.length);
+    await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s))}:clear`,{method:'POST',body:'{}'});
+    const cols=[hdr,...old.map(r=>[r[0]||'',r[1]||'',...r.slice(2)])];
+    if(pr&&(pr.gridProperties||{}).columnCount<cols.length+5)await sfetch(`${SH}/${id}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:[{appendDimension:{sheetId:pr.sheetId,dimension:'COLUMNS',length:cols.length+20}}]})}).then(()=>{pr.gridProperties.columnCount+=cols.length+20});
+    await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s)+'!A1')}?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({majorDimension:'COLUMNS',values:cols})});
+    if(pr)await sfetch(`${SH}/${id}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:[frz(pr.sheetId)]})});
+    vals=(await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s))}`)).values||[]}
+   const r1=vals[0]||[],r2=vals[1]||[],w=Math.max(r1.length,r2.length,1);
+   let c=-1;for(let k=1;k<w;k++)if(r1[k]===D.d&&r2[k]===t.t){c=k;break}
+   if(c<0)c=Math.max(w,1);
+   const gc=pr&&pr.gridProperties?pr.gridProperties.columnCount:26;
+   if(pr&&c+1>gc){await sfetch(`${SH}/${id}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:[{appendDimension:{sheetId:pr.sheetId,dimension:'COLUMNS',length:30}}]})});pr.gridProperties.columnCount=gc+30}
+   const gr=pr&&pr.gridProperties?pr.gridProperties.rowCount:1000;
+   if(pr&&hdr.length>gr){await sfetch(`${SH}/${id}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:[{appendDimension:{sheetId:pr.sheetId,dimension:'ROWS',length:hdr.length-gr+10}}]})});pr.gridProperties.rowCount=hdr.length+10}
+   await put(s,colL(c+1)+'1',col);
+   if(!done.has(s)){await put(s,'A1',hdr);done.add(s)}}
   modal(`<h3>📋 구글 시트에 기록했어요</h3><div class="note">${esc(D.d)} · 과제 ${tasks.length}개 — 과목마다 탭에, 같은 날 같은 과제는 덮어써요.</div><div class="row" style="justify-content:flex-end"><a class="btn" href="${esc(DB.doneSheetUrl||('https://docs.google.com/spreadsheets/d/'+id))}" target="_blank" rel="noopener">시트 열기</a><button class="btn pri" type="button" id="x">닫기</button></div>`,(B,c)=>$('#x',B).onclick=c)}
  catch(e){toast(e.message||'기록하지 못했어요',4200)}}
 

@@ -94,7 +94,7 @@ def submenus(s, f):
         title = clean(nm.group(1)) if nm else ''
         items = []
         for k in kids:
-            h = k['href'] if k['href'].startswith('#') else (base + '/' + k['href'] if base != '.' else k['href'])
+            h = k['href'] if k['href'].startswith(('#', 'http', 'mailto:')) else (base + '/' + k['href'] if base != '.' else k['href'])
             if k['href'].startswith('#'): h = href.group(1).split('#')[0] + k['href']
             st = f' style="--acc:{k["acc"]}"' if k['acc'] else ''
             ico = f'<span class="r-ico" aria-hidden="true">{k["ico"]}</span>' if k['ico'] else ''
