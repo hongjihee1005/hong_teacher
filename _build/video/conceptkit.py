@@ -189,3 +189,24 @@ def bar_chart(data, x0=-4.0, y0=-1.4, unit=0.35, w=0.8, gap=0.6, color="#2F6FD6"
     g_ = VGroup(ax, tk, bars, names)
     g_.bars, g_.names, g_.unit, g_.y0 = bars, names, unit, y0
     return g_
+
+
+def ladder(steps, last, size=56, dcolor=ORANGE, color=INK, col=1.3):
+    """거꾸로 나눗셈(공약수로 나누기) 모양. steps=[(나누는 수, [수들]), …], last=[남은 수들]
+    줄마다 나누는 수 오른쪽에 세로선, 수들 아래에 가로선을 그어 ㄴ 모양을 만듦."""
+    h = size / 62 * 0.95
+    sw = max(4, size / 12)
+    g = VGroup()
+    rows = [(d, nums) for d, nums in steps] + [(None, last)]
+    n = max(len(r[1]) for r in rows)
+    x_div, x0 = 0.0, 0.75 * size / 56 + 0.35
+    for i, (d, nums) in enumerate(rows):
+        y = -i * h
+        for j, v in enumerate(nums):
+            g.add(T(str(v), size, color).move_to([x0 + j * col, y, 0]))
+        if d is not None:
+            g.add(T(str(d), size, dcolor).move_to([x_div, y, 0]))
+            xl = x0 - 0.5 * col * 0.75
+            g.add(Line([xl, y + h * 0.42, 0], [xl, y - h * 0.5, 0], color=color, stroke_width=sw))
+            g.add(Line([xl, y - h * 0.5, 0], [x0 + (n - 1) * col + 0.5 * col * 0.75, y - h * 0.5, 0], color=color, stroke_width=sw))
+    return g

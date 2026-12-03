@@ -19,7 +19,7 @@ from conceptkit import ConceptScene, dot, dots, ten_frame, RED
 from items import check_mark, cross_mark
 from storykit import book, scroll, show_sources
 from fraction import frac, frac_bar, row
-from conceptkit import number_line
+from conceptkit import number_line, ladder
 
 
 class GcEp45(ConceptScene):
@@ -55,7 +55,7 @@ class GcEp45(ConceptScene):
 
     def divide(self):
         self.section("나누어 구하기")
-        rows = VGroup(M(f"{o('2')} ) 4   6", 60), M("      2   3", 60)).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([-2.6, 0.6, 0])
+        rows = ladder([(2, [4, 6])], [2, 3], size=60).move_to([-2.8, 0.6, 0])
         self.say("함께 나누고 남은 수까지 곱해요", "4와 6을 2로 나누면 2와 3. 최소공배수는 왼쪽 수와 아래에 남은 수를 모두 곱해요.")
         self.play(FadeIn(rows, lag_ratio=0.4), run_time=0.8)
         t = M(f"{o('2')} × 2 × 3 = {g('12')}", 60).move_to([2.8, 0.6, 0])
@@ -83,7 +83,7 @@ class GcEp45(ConceptScene):
         self.wait(0.6)
         self.pause_screen(5)
         self.settle()
-        a = M(f"2 ) 6 8 → 3, 4 → 2 × 3 × 4 = {g('24')}", 52).move_to([0, -0.4, 0])
+        a = VGroup(ladder([(2, [6, 8])], [3, 4], size=48), M(f"→  2 × 3 × 4 = {g('24')}", 52)).arrange(RIGHT, buff=0.7).move_to([0, -0.5, 0])
         self.say(f"{g('24')}", "2로 나누면 3과 4. 2 곱하기 3 곱하기 4, 최소공배수는 24예요.")
         self.play(FadeIn(a), run_time=0.5)
         self.wait(1.4)
