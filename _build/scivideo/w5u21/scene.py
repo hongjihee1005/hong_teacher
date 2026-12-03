@@ -29,6 +29,29 @@ import firstkit as F
 from kit_w3u2 import WordScene, text_card
 
 
+def desal_diagram():
+    """해수 담수화 장치 그림(사진 대신): 바닷물 → 필터 관 → 생활용수, 소금이 많은 물은 따로 나감"""
+    import numpy as np
+    from manim import Circle, Line, Rectangle, RoundedRectangle
+    rng = np.random.default_rng(5)
+    g_ = VGroup()
+    sea = Rectangle(width=1.8, height=1.7, fill_color="#3D8BD4", fill_opacity=1, stroke_color=INK, stroke_width=4).move_to([-2.6, 0, 0])
+    dots = VGroup(*[Circle(radius=0.045, fill_color="#FFFFFF", fill_opacity=1, stroke_color="#A9A9A9", stroke_width=1.5)
+                    .move_to([-2.6 + rng.uniform(-0.75, 0.75), rng.uniform(-0.7, 0.7), 0]) for _ in range(26)])
+    fresh = Rectangle(width=1.8, height=1.7, fill_color="#CFE9F8", fill_opacity=1, stroke_color=INK, stroke_width=4).move_to([2.6, 0, 0])
+    tubes = VGroup(*[RoundedRectangle(width=2.0, height=0.36, corner_radius=0.17, fill_color="#F4F6F8", fill_opacity=1,
+                                      stroke_color="#59636E", stroke_width=3).move_to([0, 0.55 - 0.42 * i, 0]) for i in range(4)])
+    p1 = Arrow([-1.65, 0, 0], [-1.05, 0, 0], buff=0, color="#3D8BD4", stroke_width=10, max_tip_length_to_length_ratio=0.45)
+    p2 = Arrow([1.05, 0, 0], [1.65, 0, 0], buff=0, color="#7FC1E8", stroke_width=10, max_tip_length_to_length_ratio=0.45)
+    p3 = Arrow([0, -1.0, 0], [0, -1.65, 0], buff=0, color="#2E6BA8", stroke_width=10, max_tip_length_to_length_ratio=0.45)
+    l1 = T("바닷물", 34, INK).next_to(sea, UP, buff=0.15)
+    l2 = T("필터 관", 34, INK).next_to(tubes, UP, buff=0.15)
+    l3 = T("생활용수", 34, INK).next_to(fresh, UP, buff=0.15)
+    l4 = T("소금이 많이 남은 물", 28, SOFT).next_to(p3, DOWN, buff=0.08)
+    g_.add(sea, dots, fresh, tubes, p1, p2, p3, l1, l2, l3, l4)
+    return g_
+
+
 def b_(s):
     return f'<span foreground="{BLUE}">{s}</span>'
 
@@ -144,7 +167,7 @@ class W5U21(WordScene):
         fallen = K.sand_dots(-5.4, -1.0, -1.75, -1.6, 150, 2)
         self.play(Transform(sand, fallen), run_time=0.9)
         tags = VGroup(T("자갈 — 체에 남아요", 28).next_to(body, UP, buff=0.2), T("모래 — 빠져나가요", 28).next_to(tr, DOWN, buff=0.15))
-        eq = text_card(["모래 알갱이의 크기 ＜ 체의 눈 크기 ＜ 자갈 알갱이의 크기"], size=28, w=6.4).move_to([3.4, -0.8, 0])
+        eq = text_card(["모래 알갱이의 크기", "＜ 체의 눈 크기", "＜ 자갈 알갱이의 크기"], size=30, w=5.8).move_to([3.4, -0.8, 0])
         self.say("모래 ＜ 체의 눈 ＜ 자갈",
                  "모래는 체를 빠져나가고, 자갈은 체에 남아요. 체의 눈 크기는 모래 알갱이보다 크고 자갈 알갱이보다 작아야 해요.")
         self.play(FadeIn(tags), FadeIn(eq), run_time=0.6)
@@ -226,7 +249,7 @@ class W5U21(WordScene):
                  "거름종이 위에는 물에 녹지 않는 모래가 남고, 거름종이를 빠져나간 소금물에는 물에 녹은 소금이 들어 있어요.")
         self.play(FadeIn(t1), GrowArrow(a1), FadeIn(t2), GrowArrow(a2), run_time=0.7)
         self.settle()
-        nt = text_card(["전통 장을 만들 때 메주를 건져 낸", "혼합물을 천으로 걸러 내요"], size=28, w=6.4).move_to([3.0, -2.75, 0])
+        nt = text_card(["전통 장을 만들 때 메주를 건져 낸", "혼합물을 천으로 걸러 내요"], size=30, w=6.0).move_to([3.4, -0.75, 0])
         self.say("생활 속 거름",
                  "전통 장을 만들 때 메주를 건져 낸 혼합물을 천으로 걸러 내는 것도 거름이에요.")
         self.play(FadeOut(t2), FadeOut(a2), FadeIn(nt), run_time=0.5)
@@ -297,8 +320,8 @@ class W5U21(WordScene):
                         "마지막 일곱 번째 낱말은 해수 담수화예요. 해수 담수화.",
                         "해수 담수화란 바닷물에서 소금 성분을 제거하여 생활용수로 사용할 수 있도록 만드는 과정이에요.",
                         sub_mean=f"바닷물을 {b_('생활용수')}로")
-        ph = F.photo("w5u21/desal_plant", width=6.4).move_to([-3.2, 0.3, 0])
-        c1 = F.caption(ph, "해수 담수화 시설", size=30)
+        ph = desal_diagram().scale_to_fit_width(6.6).move_to([-3.3, 0.1, 0])
+        c1 = VGroup()
         nt = text_card(["바닷물은 소금 등이 녹아 있어", "바로 사용하기 어려워요", f"해수 담수화 장치는 바닷물에서", f"소금 등을 {o('걸러 내요')}"],
                        size=30, w=6.0).move_to([3.4, 0.4, 0])
         self.say("바닷물에서 소금 등을 걸러 내요",
