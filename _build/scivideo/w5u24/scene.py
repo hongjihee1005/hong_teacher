@@ -128,8 +128,8 @@ class W5U24(WordScene):
                         "두 번째 낱말은 재생 에너지예요. 재생 에너지.",
                         "태양 빛, 바람, 물과 같은 자연에서 얻을 수 있고 계속 이용할 수 있는 에너지를 재생 에너지라고 해요.",
                         sub_mean=f"{g('계속')} 이용할 수 있는 에너지")
-        a = K.icard(K.fuel_can(), "석유에서 얻는 에너지", w=4.2, h=3.0, size=28).move_to([-3.4, 0.6, 0])
-        b = K.icard(K.windmill(1.3, 0.55), "바람에서 얻는 에너지", w=4.2, h=3.0, size=28).move_to([3.4, 0.6, 0])
+        a = K.icard(K.fuel_can(), "석유에서 얻는 에너지", w=4.2, h=3.0, size=28).move_to([-3.4, 0.35, 0])
+        b = K.icard(K.windmill(1.3, 0.55), "바람에서 얻는 에너지", w=4.2, h=3.0, size=28).move_to([3.4, 0.35, 0])
         ta = T("쓸수록 줄어들어요", 30, RED).next_to(a, DOWN, buff=0.25)
         tb = T("계속 이용해도 줄어들지 않아요", 30, GREEN).next_to(b, DOWN, buff=0.25)
         self.say("석유와 바람, 계속 이용할 수 있는 것은?",
@@ -141,9 +141,9 @@ class W5U24(WordScene):
         self.play(FadeIn(ta), FadeIn(tb), Indicate(b.box, color=GREEN, scale_factor=1.04), run_time=0.8)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        vil = K.village(W=9.4).move_to([-1.85, 0.0, 0])
-        vil.scale_to_fit_height(4.3).move_to([-2.0, 0.0, 0])
-        nt = text_card(["재생 에너지는", "태양 빛, 바람, 물,", "땅속의 열, 바다, 생물 같은", f"{g('자연')}에서 얻어요"], size=30, w=3.9).move_to([4.6, 0.0, 0])
+        vil = K.village(W=8.0)
+        vil.scale_to_fit_width(7.6).move_to([-2.85, 0.0, 0])
+        nt = text_card(["재생 에너지는", "태양 빛, 바람, 물,", "땅속의 열, 바다,", "생물 같은", f"{g('자연')}에서 얻어요"], size=32).move_to([4.0, 0.0, 0])
         self.say(f"재생 에너지는 {g('자연')}에서 얻어요",
                  "재생 에너지에는 태양 에너지, 풍력, 수력, 해양 에너지, 지열 에너지, 바이오 에너지 등이 있어요. "
                  "재생 에너지는 태양 빛, 바람, 물, 땅속의 열, 바다, 생물 같은 자연에서 얻어요.")
@@ -151,9 +151,9 @@ class W5U24(WordScene):
         self.play(FadeIn(nt), run_time=0.5)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        good = K.res_bin("좋은 점", 6.0, 3.4, GREEN, size=36)
-        hard = K.res_bin("어려운 점", 6.0, 3.4, RED, size=36)
-        VGroup(good, hard).arrange(RIGHT, buff=0.5).move_to([0, 0.25, 0])
+        good = K.res_bin("좋은 점", 6.0, 3.6, GREEN, size=36)
+        hard = K.res_bin("어려운 점", 6.0, 3.6, RED, size=36)
+        VGroup(good, hard).arrange(RIGHT, buff=0.5).move_to([0, -0.05, 0])
         gt = VGroup(T("자연에서 얻을 수 있고", 28, INK), T("계속 이용할 수 있어요", 28, INK), T("대기오염이나 기후변화에", 28, INK),
                     T("영향을 적게 줘요", 28, INK)).arrange(DOWN, buff=0.12).move_to(good.box.get_center() + DOWN * 0.3)
         ht = VGroup(T("날씨에 따라 햇빛이나 바람의 양이", 26, INK), T("달라져 항상 일정한 양을", 26, INK), T("얻기 어려워요", 26, INK),
@@ -281,10 +281,10 @@ class W5U24(WordScene):
                                (K.sea_power(), "해양 에너지", "밀물과 썰물, 파도, 바닷물의 흐름"),
                                (K.geo_power(), "지열 에너지", "땅속 깊은 곳의 열"),
                                (K.bio_farm(), "바이오 에너지", "식물, 가축의 분뇨, 음식물 쓰레기")):
-            p = K.fit(pic, 1.0, 0.8)
-            nm = T(name, 30, ORANGE)
-            hw = T(how, 26, INK)
-            box = K.R(6.3, 1.05, "#FFFDF8", rad=0.14, stroke=SOFT, sw=3)
+            p = K.fit(pic, 1.1, 0.95)
+            nm = T(name, 34, ORANGE)
+            hw = T(how, 28, INK)
+            box = K.R(6.4, 1.3, "#FFFDF8", rad=0.14, stroke=SOFT, sw=3)
             p.move_to(box.get_left() + RIGHT * 0.7)
             nm.next_to(p, RIGHT, buff=0.25).align_to(box, UP).shift(DOWN * 0.12)
             hw.next_to(nm, DOWN, buff=0.08, aligned_edge=LEFT)
@@ -292,8 +292,8 @@ class W5U24(WordScene):
                 hw.scale_to_fit_width(box.get_right()[0] - 0.15 - hw.get_left()[0])
                 hw.next_to(nm, DOWN, buff=0.08, aligned_edge=LEFT)
             rows.add(VGroup(box, p, nm, hw))
-        grid = VGroup(VGroup(*rows[:3]).arrange(DOWN, buff=0.2), VGroup(*rows[3:]).arrange(DOWN, buff=0.2)).arrange(RIGHT, buff=0.35)
-        grid.move_to([0, 0.15, 0])
+        grid = VGroup(VGroup(*rows[:3]).arrange(DOWN, buff=0.2), VGroup(*rows[3:]).arrange(DOWN, buff=0.2)).arrange(RIGHT, buff=0.3)
+        grid.move_to([0, 0.0, 0])
         self.say("무엇을 이용하는지 견주어 봐요",
                  "재생 에너지마다 무엇을 이용하는지 견주어 봐요. 태양 에너지는 태양 빛이나 태양열, 풍력은 바람, 수력은 떨어지는 물의 흐름을 이용해요. "
                  "해양 에너지는 밀물과 썰물, 파도, 바닷물의 흐름을, 지열 에너지는 땅속 깊은 곳의 열을, "
@@ -319,16 +319,16 @@ class W5U24(WordScene):
         self.play(Transform(room, off), FadeIn(nt), run_time=1.2)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        good = K.res_bin("지속가능하게 이용하는 예", 6.1, 3.6, GREEN, pic=K.ladder(), size=30)
-        bad = K.res_bin("지속가능하게 이용하지 않은 예", 6.1, 3.6, RED, pic=K.slide(), size=30)
-        VGroup(good, bad).arrange(RIGHT, buff=0.4).move_to([0, 0.25, 0])
+        good = K.res_bin("지속가능하게 이용하는 예", 6.3, 3.8, GREEN, pic=K.ladder(), size=27)
+        bad = K.res_bin("지속가능하게 이용하지 않은 예", 6.3, 3.8, RED, pic=K.slide(), size=27)
+        VGroup(good, bad).arrange(RIGHT, buff=0.3).move_to([0, -0.1, 0])
         gt = VGroup(*[T(x, 25, INK) for x in ("냉난방을 할 때 적정 온도를 유지해요", "수력, 풍력과 같은 재생 에너지를 이용해요",
                                                "가까운 곳은 걷거나 자전거를 이용해요")]).arrange(DOWN, buff=0.2)
         bt = VGroup(*[T(x, 25, INK) for x in ("창문을 열고 난방을 해서 에너지를 낭비해요", "빈방에 조명을 켜서 에너지를 낭비해요",
                                                "가까운 거리도 항상 자동차를 타고 가요")]).arrange(DOWN, buff=0.2)
         for t, b in ((gt, good), (bt, bad)):
-            if t.width > 5.7:
-                t.scale_to_fit_width(5.7)
+            if t.width > 5.9:
+                t.scale_to_fit_width(5.9)
             t.move_to(b.box.get_center() + DOWN * 0.35)
         self.say(f"{g('지속가능')}하게 이용하는 예와 그렇지 않은 예",
                  "냉난방을 할 때 적정 온도를 유지하고, 수력, 풍력과 같은 재생 에너지를 이용하고, 가까운 곳은 걷거나 자전거를 이용하는 것은 "
@@ -356,9 +356,9 @@ class W5U24(WordScene):
                         "아홉 번째 낱말은 에너지 효율이에요. 에너지 효율.",
                         "같은 밝기를 내는 두 전등 가운데 전기를 적게 쓰는 전등이 효율이 좋은 전등이에요. 같은 일을 하면서 에너지를 적게 쓸수록 에너지 효율이 높아요.",
                         sub_mean=f"같은 일, {g('적은')} 에너지")
-        h1 = K.model_house(bub=1, temp="29.8 °C", name="단열하지 않은 집", w=3.4).move_to([-4.6, 0.25, 0])
-        h2 = K.model_house(bub=2, wood=True, clay=True, temp="29.8 °C", name="단열을 한 집", w=3.4).move_to([-1.2, 0.25, 0])
-        gr = K.temp_lines(W=4.6, H=3.0).move_to([3.7, 0.35, 0])
+        h1 = K.model_house(bub=1, temp="29.8 °C", name="단열하지 않은 집", w=3.4).move_to([-4.7, -0.3, 0])
+        h2 = K.model_house(bub=2, wood=True, clay=True, temp="29.8 °C", name="단열을 한 집", w=3.4).move_to([-1.3, -0.3, 0])
+        gr = K.temp_lines(W=4.4, H=2.9).move_to([4.0, -0.2, 0])
         self.say("두 집 모형 안의 온도를 재요",
                  "두 집 모형을 손난로로 5분 동안 데운 뒤 손난로를 빼고 1분 간격으로 집 모형 안의 온도를 재요. "
                  "한 집 모형에는 뽁뽁이를 한 장 더 붙이고 우드록과 색점토로 단열을 했어요.")
@@ -379,9 +379,9 @@ class W5U24(WordScene):
         self.play(FadeIn(nt2, scale=0.95), run_time=0.6)
         self.settle()
         clear_stage(self, keep=(self.head,))
-        eh = K.eco_house(W=8.2).move_to([-2.3, 0.0, 0])
-        nt3 = text_card(["단열재, 이중창, 차양, 열 교환기는", "에너지가 빠져나가지 않게 막고,",
-                         "태양 빛과 지열 설비는", "에너지를 직접 만들어요"], size=26, w=4.6).move_to([4.4, 0.0, 0])
+        eh = K.eco_house(W=7.4).move_to([-3.1, -0.05, 0])
+        nt3 = text_card(["단열재, 이중창, 차양,", "열 교환기는", "에너지가 빠져나가지 않게 막고,",
+                         "태양 빛과 지열 설비는", "에너지를 직접 만들어요"], size=30).move_to([3.85, -0.05, 0])
         self.say("에너지를 효율적으로 이용하는 집",
                  "에너지를 효율적으로 이용하는 집에서 단열재, 이중창, 차양, 열 교환기는 에너지가 빠져나가지 않게 막고, "
                  "태양 빛과 지열 설비는 에너지를 직접 만들어요.")
