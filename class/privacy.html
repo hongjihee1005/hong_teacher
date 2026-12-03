@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 반 교실 · 개인정보처리방침</title>
+<meta name="description" content="초등교사 홍지희 자료실 '우리 반 교실'의 개인정보처리방침">
+<style>
+:root{--bg:#F6F5F1;--paper:#fff;--ink:#141A26;--soft:#4B5465;--line:#E3E0D8;--acc:#0F1C33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E131B;--paper:#161D28;--ink:#EEF1F6;--soft:#B3BCCB;--line:#2A3342;--acc:#9FB4DA}}
+:root[data-theme="dark"]{--bg:#0E131B;--paper:#161D28;--ink:#EEF1F6;--soft:#B3BCCB;--line:#2A3342;--acc:#9FB4DA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:820px;margin:0 auto;padding:32px 16px 48px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:20px;margin:26px 0 6px;color:var(--acc)}
+p,li{color:var(--ink)}
+.small{color:var(--soft);font-size:15px}
+a{color:var(--acc)}
+ul{padding-left:1.2em}
+.hj-contact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 0;font-size:15px}
+.hj-contact a{padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+footer{text-align:center;color:var(--soft);font-size:15px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1>개인정보처리방침</h1>
+<p class="small">우리 반 교실(초등교사 홍지희 자료실) · 2026년 12월 3일부터 적용</p>
+
+<p>'우리 반 교실'(<a href="index.html">https://hongjihee1005.github.io/hong_teacher/class/</a>)은 초등 교사가 교실에서 쓰는 학급 도구입니다. 이 방침은 우리 반 교실과 같은 화면을 쓰는 '업무' 쪽에 적용됩니다.</p>
+
+<h2>1. 운영자에게 보내는 정보는 없습니다</h2>
+<p>우리 반 교실에는 따로 서버가 없습니다. 선생님이 적은 학생 명단, 시간표, 다했어요·제출했어요 기록, 설정 등은 모두 <b>그 기기의 브라우저(localStorage)</b>에만 저장되며, 운영자(만든 사람)는 이 내용을 볼 수도, 받을 수도 없습니다.</p>
+
+<h2>2. 구글 계정으로 로그인할 때</h2>
+<p>선생님이 '구글 드라이브에 저장'이나 다했어요 '구글 시트에 기록'을 쓸 때만 구글 로그인을 합니다.</p>
+<ul>
+<li>요청하는 권한은 <b>이 앱이 만든 파일만 보고 고치는 권한</b>(<code>https://www.googleapis.com/auth/drive.file</code>) 하나입니다. 선생님 드라이브의 다른 파일은 읽거나 바꿀 수 없습니다.</li>
+<li>이 권한으로 하는 일: 선생님 드라이브에 자료 파일 하나(<code>우리 반 교실 자료 (초등교사 홍지희 자료실).json</code>)를 만들어 저장·불러오기, '다했어요 기록' 구글 시트를 만들어 기록하기.</li>
+<li>로그인으로 받은 출입증(액세스 토큰)은 그 브라우저 탭에만 약 1시간 보관되고, 운영자에게 보내지 않습니다.</li>
+<li>구글 사용자 데이터는 위 기능에만 쓰고, 다른 사람에게 넘기거나 광고·분석에 쓰지 않습니다. 우리 반 교실이 구글 API에서 받은 정보를 쓰는 방식은 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 서비스 사용자 데이터 정책</a>(제한적 사용 요구 사항 포함)을 따릅니다.</li>
+<li>허락을 거두려면 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">구글 계정 › 타사 앱 및 서비스</a>에서 이 앱의 액세스를 삭제하세요. 드라이브에 만들어진 파일은 선생님이 직접 지울 수 있습니다.</li>
+</ul>
+
+<h2>3. 함께 쓰는 바깥 서비스</h2>
+<p>몇몇 기능은 선생님이 켤 때 바깥 공개 서비스에서 정보를 받아 옵니다. 이때 그 서비스에는 일반적인 접속 정보(IP 주소 등)가 전달될 수 있습니다.</p>
+<ul>
+<li>날씨·미세먼지: Open-Meteo</li>
+<li>급식·시간표·학사 일정: 나이스 교육정보 개방 포털</li>
+<li>선생님이 연결한 구글 시트(학생 명단·업무 일정): 구글</li>
+<li>글꼴·일부 도구(엑셀·한글 파일 읽기 등): cdnjs, jsDelivr</li>
+</ul>
+<p>학생 명단 파일(엑셀·한글)은 그 기기 안에서만 읽고 어디로도 보내지 않습니다.</p>
+
+<h2>4. 학생 정보에 대해</h2>
+<p>학생 이름 등은 선생님이 직접 적은 것만 그 기기(및 선생님이 연결한 선생님 본인의 구글 드라이브)에 저장됩니다. 학교의 개인정보 보호 지침에 맞게 써 주세요.</p>
+
+<h2>5. 문의</h2>
+<p>궁금한 점은 아래 이메일로 보내 주세요. 이 방침이 바뀌면 이 쪽에 적용 날짜와 함께 알립니다.</p>
+</div>
+<footer>
+<p>만든 사람: 초등교사 홍지희</p>
+<p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com">✉️ hongjihee1005@gmail.com</a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener">▶ 유튜브 @hongjihee1005</a></p>
+<p><a href="index.html">우리 반 교실로</a> · <a href="../index.html">홈</a></p>
+</footer>
+</main>
+</body>
+</html>
