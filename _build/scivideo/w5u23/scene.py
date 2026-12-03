@@ -133,9 +133,9 @@ class W5U23(WordScene):
                         "온도가 다른 두 물체가 접촉하면 온도가 높은 물체에서 온도가 낮은 물체로 열이 이동해요.",
                         sub_mean=f"{r_('높은')} 쪽에서 {b_('낮은')} 쪽으로")
         HOT, COLD = K.HOT_T, K.COLD_T
-        dev = K.cyl_can(HOT[0], COLD[0], w=4.0, h=2.8).move_to([-3.6, -1.5, 0], aligned_edge=DOWN)
-        t1 = T(f"원통 {HOT[0]:.1f} °C", 32, K.HOT).move_to([-3.6, 1.9, 0])
-        t2 = T(f"캔 {COLD[0]:.1f} °C", 32, K.COLD).next_to(t1, DOWN, buff=0.15)
+        dev = K.cyl_can(HOT[0], COLD[0], w=3.6, h=2.5).move_to([-3.6, -2.2, 0], aligned_edge=DOWN)
+        t1 = T(f"원통 {HOT[0]:.1f} °C", 30, K.HOT).move_to([-4.6, 1.1, 0])
+        t2 = T(f"캔 {COLD[0]:.1f} °C", 30, K.COLD).move_to([-2.2, 1.1, 0])
         self.say("따뜻한 물이 든 원통에 차가운 물이 든 캔을 넣어요",
                  "따뜻한 물이 든 원통에 차가운 물이 든 알루미늄 캔을 넣고 1분마다 두 물의 온도를 재요.")
         self.play(FadeIn(dev), FadeIn(t1), FadeIn(t2), run_time=0.7)
@@ -145,9 +145,9 @@ class W5U23(WordScene):
                  "원통에 든 물은 45도에서 18.9도로 점점 낮아지고, 캔에 든 물은 10도에서 18도로 점점 높아졌어요. 온도는 지도서의 예시 값이에요.")
         self.play(FadeIn(gr), run_time=0.5)
         self.play(Create(gr.hot), Create(gr.cold),
-                  Transform(dev, K.cyl_can(HOT[5], COLD[5], w=4.0, h=2.8, arrows=True).move_to(dev)),
-                  Transform(t1, T(f"원통 {HOT[5]:.1f} °C", 32, K.HOT).move_to(t1)),
-                  Transform(t2, T(f"캔 {COLD[5]:.1f} °C", 32, K.COLD).move_to(t2)), run_time=2.2)
+                  Transform(dev, K.cyl_can(HOT[5], COLD[5], w=3.6, h=2.5, arrows=True).move_to(dev)),
+                  Transform(t1, T(f"원통 {HOT[5]:.1f} °C", 30, K.HOT).move_to(t1)),
+                  Transform(t2, T(f"캔 {COLD[5]:.1f} °C", 30, K.COLD).move_to(t2)), run_time=2.2)
         self.settle()
         clear_stage(self, keep=(self.head,))
         nt = text_card([f"{r_('온도가 높은 물체')}에서 {b_('온도가 낮은 물체')}로", f"{g('열')}이 이동해요",
