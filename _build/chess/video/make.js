@@ -109,7 +109,7 @@ function quiz(T, head, think, first) {
     if (first) say(Object.assign({}, ask), '영상을 잠깐 멈추고 생각해 봐도 좋아요.');
     for (let k = THINK; k >= 1; k--) silent(Object.assign({}, ask, { count: k }), 1, '생각해 봐요 … ' + k, 'tick');
   }
-  let ansText, why = (T.hint || []).map(hintText).filter(t => t && !/반짝/.test(t) && !/[?？]\s*$/.test(plain(t))).join(' '), marks = Object.assign({}, b && b.marks);
+  let ansText, ansNarr = null, placed = null, why = (T.hint || []).map(hintText).filter(t => t && !/반짝/.test(t) && !/[?？]\s*$/.test(plain(t))).join(' '), marks = Object.assign({}, b && b.marks);
   if (T.type === 'pick') ansText = '정답은 <b>' + T.ans + '</b>' + window.PIECES.jo(T.ans, '이에요').slice(T.ans.length) + '.';
   else if (T.type === 'click') {
     const A = T.ans;
@@ -119,14 +119,16 @@ function quiz(T, head, think, first) {
   } else if (T.type === 'place') {
     const pos = (Array.isArray(b.pos) ? b.pos : CH.board(typeof b.pos === 'string' ? b.pos.split(' ')[0] : '8/8/8/8/8/8/8/8')).slice(), byP = {};
     Object.keys(T.need).forEach(sq => { pos[CH.idx(sq)] = T.need[sq]; marks[sq] = 'ok'; const c = T.need[sq]; (byP[c] = byP[c] || []).push(sq); });
-    ansText = Object.keys(byP).map(c => (CH.isW(c) ? '백 ' : '흑 ') + window.PIECES.NAME[c.toUpperCase()] + ' → <b>' + byP[c].sort().join(', ') + '</b>').join('<br> ');
-    b.pos = pos;
+    const nm = c => (CH.isW(c) ? '백 ' : '흑 ') + window.PIECES.NAME[c.toUpperCase()];
+    ansText = Object.keys(byP).map(c => nm(c) + ' → <b>' + byP[c].sort().join(', ') + '</b>').join('<br> ');
+    ansNarr = Object.keys(byP).map(c => window.PIECES.jo(nm(c), '은') + ' ' + byP[c].sort().join(', ')).join(', ') + '에 놓아요.';
+    placed = pos;   /* 정답 판에만 씀(묻는 판은 그대로) */
   } else ansText = '정답을 판에서 확인해요.';
   if (T.type === 'click' && T.all && T.ans.length > 1 && T.ans.length < 64) ansText = '초록색 칸이 모두 정답이에요.';
   const hm = hintMarks(T.hint); if (hm && T.type === 'pick') Object.keys(hm).forEach(k => { marks[k] = (marks[k] ? [].concat(marks[k]) : []).concat([].concat(hm[k]).map(v => v === 'hint' ? 'ok' : v)); });
-  const rb = b ? Object.assign({}, b, { marks }) : null;
+  const rb = b ? Object.assign({}, b, { marks }, placed ? { pos: placed } : {}) : null;
   const rev = Object.assign({}, ask, { tray: null, ans: T.type === 'pick' ? T.ans : null, ansText, why: why || null, board: rb });
-  say(rev, plain(ansText));
+  say(rev, ansNarr || plain(ansText));
   if (why) sentences(why).forEach(s => say(rev, s));
 }
 

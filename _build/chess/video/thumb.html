@@ -36,7 +36,9 @@ window.thumb = function (T) {
   CB.make(document.getElementById('boardBox'), {}).set(T.board);
   /* 제목이 칸을 넘으면 글자를 줄임 */
   var t = document.getElementById('title'), fs = 112, L = document.getElementById('left');
-  while (fs > 60 && (t.scrollWidth > 640 || L.scrollHeight > L.clientHeight)) { fs -= 4; t.style.fontSize = fs + 'px'; }
+  /* 판이 x=540쯤에서 시작하므로 제목 글은 480px 안에 들어가야 함(줄마다 실제 글 폭을 잼) */
+  function tw() { var r = document.createRange(); r.selectNodeContents(t); var w = 0; [].forEach.call(r.getClientRects(), function (c) { w = Math.max(w, c.right - t.getBoundingClientRect().left); }); return w; }
+  while (fs > 60 && (tw() > 480 || L.scrollHeight > L.clientHeight)) { fs -= 4; t.style.fontSize = fs + 'px'; }
 };
 </script>
 </body></html>
