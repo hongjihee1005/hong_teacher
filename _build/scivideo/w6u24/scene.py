@@ -234,8 +234,8 @@ class W6U24(WordScene):
         fb = VGroup(K.rr(5.4, 3.0, "#E3F2DC", stroke=SOFT, r=0.15))
         ph = photo_or("w6u24/smart_farm", 5.6, fb).move_to([-3.4, 0.0, 0])
         cap = F.caption(ph, "스마트 팜", 24)
-        kn = text_card([f"{bl('과학 지식')}", "식물의 한살이", "식물이 잘 자라는 조건"], w=5.4, size=28).move_to([3.4, 0.55, 0])
-        inq = text_card([f"{g('과학적 탐구 과정')}", "물 주는 방식을 다르게 해서", "어느 쪽이 잘 자라는지 확인해요"], w=5.4, size=26).move_to([3.4, -1.45, 0])
+        kn = text_card([f"{bl('과학 지식')}", "식물의 한살이", "식물이 잘 자라는 조건"], w=5.4, size=28).move_to([3.4, 0.95, 0])
+        inq = text_card([f"{g('과학적 탐구 과정')}", "물 주는 방식을 다르게 해서", "어느 쪽이 잘 자라는지 확인해요"], w=5.4, size=26).move_to([3.4, -1.42, 0])
         self.say(f"스마트 팜 운영자에게 필요한 {bl('과학 지식')}",
                  "스마트 팜 운영자를 예로 들어 볼까요? 식물의 한살이, 식물이 잘 자라는 조건 같은 과학 지식을 알아야 해요.")
         self.play(FadeIn(ph), FadeIn(cap), FadeIn(kn), run_time=0.7)
@@ -248,7 +248,8 @@ class W6U24(WordScene):
         head = K.label("소방관", RED, 32).move_to([0, 1.55, 0])
         a = text_card([f"{bl('과학 지식')}", "연소의 조건", "이산화 탄소의 성질"], w=4.8, size=28).move_to([-3.3, -0.3, 0])
         b_ = text_card([f"{g('과학적 탐구 과정')}", "발화점 아래로 빠르게 온도를 낮추려면", "소방 헬기와 호스로 동시에 물을 뿌려야겠어"],
-                       w=7.0, size=26).move_to([2.6, -0.3, 0])
+                       w=7.0, size=26)
+        VGroup(a, b_).arrange(RIGHT, buff=0.4).move_to([0, -0.3, 0])
         self.say(f"소방관도, 요리사도 — {o('다양한 직업')}에서 과학적 요소를 찾을 수 있어요",
                  "소방관은 연소의 조건, 이산화 탄소의 성질 같은 지식을 알고, 불을 빨리 끄는 방법을 탐구해요. "
                  "과학자만이 아니라 다양한 직업에서 과학적 요소를 찾을 수 있어요.")
@@ -262,10 +263,10 @@ class W6U24(WordScene):
                         "여섯 번째 낱말은 과학적 탐구 과정이에요. 과학적 탐구 과정.",
                         "직업을 수행하면서 겪는 문제를 해결하는 과정을 과학적 탐구 과정이라고 해요.",
                         sub_mean=f"직업에서 겪는 {o('문제를 해결')}하는 과정")
-        q = text_card(["“식물에 물을 주는 방식을 다르게 해서", "어느 쪽이 잘 자라는지 확인해 보자.”"], w=9.4, size=28).move_to([0, 1.15, 0])
-        diff = K.bin_box("다르게 할 조건", 4.6, 2.9, ORANGE, 30)
-        same = K.bin_box("같게 할 조건", 6.6, 2.9, BLUE2, 30)
-        VGroup(diff, same).arrange(RIGHT, buff=0.3).move_to([0, -1.05, 0])
+        q = text_card(["“식물에 물을 주는 방식을 다르게 해서", "어느 쪽이 잘 자라는지 확인해 보자.”"], w=9.4, size=28).move_to([0, 1.1, 0])
+        diff = K.bin_box("다르게 할 조건", 4.6, 2.6, ORANGE, 30)
+        same = K.bin_box("같게 할 조건", 6.6, 2.6, BLUE2, 30)
+        VGroup(diff, same).arrange(RIGHT, buff=0.3).move_to([0, -1.15, 0])
         dw = K.word_card("물을 주는 방식", 4.0, 0.75, size=26).move_to(diff.box.get_center() + DOWN * 0.25)
         sws = VGroup(*[K.word_card(t, 3.0, 0.7, size=24) for t in ("식물의 종류와 크기", "햇빛을 받는 양", "온도", "흙의 종류와 양")])
         sws.arrange_in_grid(2, 2, buff=0.15).move_to(same.box.get_center() + DOWN * 0.25)
@@ -295,9 +296,9 @@ class W6U24(WordScene):
                         "일곱 번째 낱말은 진로 목표예요. 진로 목표.",
                         "진로 목표는 장기적인 지향점이에요. 앞으로 오랫동안 바라보며 나아갈 방향이에요.",
                         sub_mean=f"{o('장기적인')} 지향점")
-        t = text_card(["“나는 우주 비행사가 되어 우주를 탐사하고", "우주 연구를 하고 싶다.”"], w=10.4, size=32).move_to([0, 0.6, 0])
+        t = text_card(["“나는 우주 비행사가 되어 우주를 탐사하고", "우주 연구를 하고 싶다.”"], w=10.4, size=32).move_to([0, 0.3, 0])
         lab = K.label("진로 목표의 예", GREEN, 28).next_to(t, UP, buff=0.2)
-        t2 = text_card([f"과학 기술이 발달해 {o('우주 비행사')} 같은 진로가 가능해졌어요"], w=10.4, size=28).move_to([0, -1.4, 0])
+        t2 = text_card([f"과학 기술이 발달해 {o('우주 비행사')} 같은 진로가 가능해졌어요"], w=10.4, size=28).move_to([0, -1.6, 0])
         self.say("“우주 비행사가 되어 우주를 탐사하고 싶다” — 진로 목표",
                  "우주 비행사가 되고 싶은 친구의 진로 목표예요. 나는 우주 비행사가 되어 우주를 탐사하고 우주 연구를 하고 싶다.")
         self.play(FadeIn(lab), FadeIn(t), run_time=0.6)
@@ -316,8 +317,8 @@ class W6U24(WordScene):
                         sub_mean=f"목표를 이루기 위한 {o('구체적인 행동')}")
         heads = ["현재", "10년 뒤", "20년 뒤"]
         ch = K.chain(["태양계와 행성, 별의 특징을\n공부해 과학 지식을 익혀요", "관련 학과에 진학해\n우주 항공 기술을 공부해요",
-                      "우주 정거장에서 우주를 관찰하며\n탐사 계획을 세우고 기술을 개발해요"],
-                     GREEN, w=3.8, h=1.9, size=24, gap=0.55, heads=heads).move_to([0, 0.05, 0])
+                      "우주 정거장에서 우주를\n관찰하며 탐사 계획을 세우고\n기술을 개발해요"],
+                     GREEN, w=3.95, h=2.2, size=25, gap=0.45, heads=heads).move_to([0, 0.05, 0])
         self.say("우주 비행사가 되고 싶은 친구의 진로 계획",
                  "우주 비행사가 되고 싶은 친구의 진로 계획이에요. 지금은 태양계와 행성, 별의 특징을 공부해 과학 지식을 익혀요.")
         self.play(FadeIn(ch.boxes[0]), run_time=0.6)
