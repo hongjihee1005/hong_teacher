@@ -140,7 +140,7 @@ class W5U23(WordScene):
                  "따뜻한 물이 든 원통에 차가운 물이 든 알루미늄 캔을 넣고 1분마다 두 물의 온도를 재요.")
         self.play(FadeIn(dev), FadeIn(t1), FadeIn(t2), run_time=0.7)
         self.settle()
-        gr = K.temp_graph(W=6.4, H=3.9).place([3.2, 0.2, 0])
+        gr = K.temp_graph(W=6.4, H=3.6).place([3.2, -0.25, 0])
         self.say(f"원통의 물은 {r_('낮아지고')}, 캔의 물은 {b_('높아져요')}",
                  "원통에 든 물은 45도에서 18.9도로 점점 낮아지고, 캔에 든 물은 10도에서 18도로 점점 높아졌어요. 온도는 지도서의 예시 값이에요.")
         self.play(FadeIn(gr), run_time=0.5)
