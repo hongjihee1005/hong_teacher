@@ -96,6 +96,7 @@ main{max-width:1500px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(12px,2vw,
 .ic.off::after{content:"꺼짐";position:absolute;top:.4rem;right:.5rem;font-size:.7rem;background:var(--bg2);border-radius:999px;padding:0 .4rem}
 .ic .star{position:absolute;top:.35rem;left:.45rem;font-size:.8rem}
 body:not(.teacher) .t-only{display:none!important}
+body.teacher .cl-ns{display:none!important}
 
 footer.hjfoot{display:block;width:100%;margin:40px 0 0;padding:16px 0 4px;border-top:1.5px solid var(--line);text-align:center;color:var(--soft);font-size:15px;line-height:1.7;word-break:keep-all}
 .hjfoot p{margin:2px 0}
@@ -3937,7 +3938,7 @@ function renderGroups(){const el=$('#groups');
  const gc=G.find(g=>g.id==='class'),fv=favs();
  el.innerHTML=`<section class="cl-fav mix" style="--acc:${gc.acc}" aria-labelledby="cl-fav-h"><h2 class="cl-h" id="cl-fav-h">자주 쓰는 도구<button class="btn cl-fved t-only" id="favEd" type="button">✏️ 고르기</button></h2><div class="icons">${fv.map(id=>item(id,G.find(g=>g.id===A[id].g)||gc)).join('')||'<div class="small">선생님 모드에서 ‘고르기’로 넣어 주세요.</div>'}</div></section>
  <div class="cl-bento">${G.map(g=>{const ids=ORDER.filter(id=>A[id].g===g.id);if(!ids.length)return '';
-  return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}<span class="cl-n">${ids.length}</span></h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
+  return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}${(()=>{const sv=ids.filter(id=>!A[id].t&&!DB.hidden[id]).length;return sv===ids.length?`<span class="cl-n">${ids.length}</span>`:`<span class="cl-n t-only">${ids.length}</span>${sv?`<span class="cl-n cl-ns">${sv}</span>`:''}`})()}</h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
 async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;clsChip();
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
