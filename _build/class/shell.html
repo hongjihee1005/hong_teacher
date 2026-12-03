@@ -501,6 +501,17 @@ body:not(.teacher) .dn-tb{display:none}
 .dn-cols .sb-n.off{opacity:.38;border-style:dashed;cursor:default}
 .dn-cols .sb-n.on::after{border-color:#D2574B}
 .dn-none{padding:2rem;text-align:center;font-weight:700;color:var(--soft)}
+/* 다했어요 선생님 오른쪽 버튼 메뉴 · 나중에(2026-12-03) */
+.dn-cols .sb-n.later{border:2px dashed #D9921E;background:#FFF6E2}
+.dn-cols .sb-n.later small{color:#9A520C;font-weight:800}
+.dn-lt{color:#9A520C;font-weight:800}
+body.teacher .dn-cols .sb-n.off{cursor:context-menu}
+.dn-cm{position:fixed;z-index:200;min-width:12rem;background:var(--paper,#fff);color:var(--ink,#141A26);border:1px solid var(--line,#E3E0D8);border-radius:12px;box-shadow:0 10px 30px rgba(15,28,51,.22);padding:.35rem;display:flex;flex-direction:column;gap:.15rem}
+.dn-cmh{font-size:.85rem;color:var(--soft,#4B5465);padding:.25rem .6rem .35rem;border-bottom:1px solid var(--line,#E3E0D8);margin-bottom:.15rem}
+.dn-cm button{all:unset;cursor:pointer;padding:.55rem .7rem;border-radius:8px;font-weight:700;font-size:1rem}
+.dn-cm button:hover,.dn-cm button:focus-visible{background:#EEF2FA;outline:2px solid #0F1C33;outline-offset:-2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dn-cols .sb-n.later{background:#3A2A10}:root:not([data-theme="light"]) .dn-cm button:hover{background:#243049}}
+:root[data-theme="dark"] .dn-cols .sb-n.later{background:#3A2A10}:root[data-theme="dark"] .dn-cm button:hover{background:#243049}
 .dn-hist table{border-collapse:collapse;font-size:.85rem;width:100%}
 .dn-hist th,.dn-hist td{border:1px solid var(--line);padding:.25rem .45rem;text-align:left;white-space:nowrap}
 .dn-hist th{background:var(--bg2);position:sticky;top:0}
