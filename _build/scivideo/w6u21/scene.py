@@ -145,17 +145,17 @@ class W6U21(WordScene):
         gn = K.gnomon(40, 1.5, x0=-4.2, y0=-1.4, deg_label="40°", size=30, board_w=4.4, sun_d=2.2)
         steps = VGroup(*[text_card([t], size=28, w=6.2) for t in
                          ("① 그림자가 자와 나란하게 놓기", "② 각도기 중심을 그림자 끝에 맞추기", "③ 실을 그림자 끝까지 당기기")]
-                       ).arrange(DOWN, buff=0.18).move_to([3.3, 0.6, 0])
+                       ).arrange(DOWN, buff=0.18).move_to([3.3, 0.3, 0])
         self.say(f"{o('수수깡')}과 {o('실')}로 만든 측정기로 재요",
                  "수수깡과 실로 만든 측정기로 태양 고도를 재 봐요. 막대기의 그림자를 이용해요.")
         self.play(FadeIn(gn), run_time=0.8)
         for st in steps:
             self.play(FadeIn(st, shift=LEFT * 0.2), run_time=0.45)
         self.settle()
-        t = text_card([f"{o('실')}과 {o('그림자')}가 이루는 각이", "태양 고도예요"], size=28, w=6.2).move_to([3.3, -1.9, 0])
+        t = text_card([f"{o('실')}과 {o('그림자')}가 이루는 각이", "태양 고도예요"], size=30, w=6.2).move_to([3.3, 0.3, 0])
         self.say(f"실과 그림자가 이루는 각이 {o('태양 고도')}예요",
                  "실과 그림자가 이루는 각을 각도기로 읽으면 태양 고도를 알 수 있어요.")
-        self.play(FadeIn(t), Indicate(gn.arc, color=ORANGE), run_time=0.8)
+        self.play(FadeOut(steps), FadeIn(t), Indicate(gn.arc, color=ORANGE), run_time=0.8)
         self.settle()
         clear_stage(self, keep=(self.head,))
         a = K.gnomon(40, 0.9, x0=-5.6, y0=-1.2, rays=False, sun=False, deg_label="40°", size=28, board_w=2.6)
