@@ -47,6 +47,28 @@ try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){DB={}}
 for(const k in DEF) if(DB[k]===undefined) DB[k]=JSON.parse(JSON.stringify(DEF[k]));
 for(const k in DEF.work) if(DB.work[k]===undefined) DB.work[k]=JSON.parse(JSON.stringify(DEF.work[k]));
 let saveT=0;
+/* ===== 반(클래스) 여러 개(2026-12-03 선생님 요청: 전담 선생님이 3-1, 3-2 … 반마다 기록을 따로) =====
+   지금 반의 자료는 늘 DB 맨 위에 있고(앱 코드는 그대로), 다른 반의 자료는 DB.classes[i].data에 둠. 반을 바꾸면 맞바꾸고 다시 불러옴.
+   CLSK = 반마다 따로인 것(명단·기록), 그 밖(시간표·알림·날씨·나이스·업무·설정)은 모든 반이 함께 씀 */
+const CLSK=['count','names','nums','absent','done','doneLog','doneSheet','doneSheetUrl','sub','picked','pickedG','pickedGN','pickN','pickEx','pickMode','boys','grpLast','gN','gSize','score','books','bookGoal','roles','seats','clean','thermo','bdays','mood','asks','praise','hw','goals','vote'];
+const jcl=o=>JSON.parse(JSON.stringify(o));
+function clsFix(){if(!Array.isArray(DB.classes)||!DB.classes.length){DB.classes=[{id:'c'+Date.now().toString(36),name:'우리 반',data:null}];DB.cur=DB.classes[0].id}if(!DB.classes.some(c=>c.id===DB.cur))DB.cur=DB.classes[0].id}
+const curCls=()=>{clsFix();return DB.classes.find(c=>c.id===DB.cur)};
+const manyCls=()=>{clsFix();return DB.classes.length>1};
+function clsGo(id){if(id===DB.cur)return;const c=DB.classes.find(x=>x.id===id);if(!c)return;const o=curCls();
+ o.data={};CLSK.forEach(k=>{if(DB[k]!==undefined)o.data[k]=jcl(DB[k])});
+ DB.cur=id;CLSK.forEach(k=>{delete DB[k]});const d=c.data||{};CLSK.forEach(k=>{if(d[k]!==undefined)DB[k]=jcl(d[k]);else if(DEF[k]!==undefined)DB[k]=jcl(DEF[k])});c.data=null;
+ try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}try{cloudDirty()}catch(e){}
+ toast(c.name+'(으)로 바꿨어요');setTimeout(()=>{location.hash='';location.reload()},400)}
+function clsAdd(names){const have=new Set(DB.classes.map(c=>c.name));let k=0;
+ String(names||'').split(/[,\n]+/).map(x=>x.trim().slice(0,20)).filter(Boolean).forEach(nm=>{if(have.has(nm)||DB.classes.length>=30)return;have.add(nm);DB.classes.push({id:'c'+Date.now().toString(36)+(k++),name:nm,data:null})});save();return k}
+function clsPick(){modal(`<h3>🏫 어느 반 수업인가요?</h3><div class="dn-pick">${DB.classes.map(c=>`<button class="btn big ${c.id===DB.cur?'pri':''}" type="button" data-c="${c.id}">${esc(c.name)}${c.id===DB.cur?' ✔':''}</button>`).join('')}</div>
+ <div class="row" style="justify-content:space-between"><span class="small">반 만들기·이름 바꾸기는 선생님 설정에서 해요.</span><button class="btn" type="button" id="x">닫기</button></div>`,
+ (B,c)=>{$('#x',B).onclick=c;$$('[data-c]',B).forEach(y=>y.onclick=()=>{c();clsGo(y.dataset.c)})})}
+function clsChip(){const h=$('#title');if(!h)return;let x=$('#clsb');
+ if(!x){x=document.createElement('button');x.id='clsb';x.type='button';x.className='chip clsb';h.insertAdjacentElement('afterend',x);
+  x.onclick=()=>{if(!isT()){toast('반 바꾸기는 선생님 모드에서 할 수 있어요');return}clsPick()}}
+ x.hidden=!manyCls();x.textContent='🏫 '+curCls().name+' ▾'}
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('이 기기에 저장하지 못했어요')}cloudDirty()},120)}
 
 /* ===== 구글 드라이브에 저장(2026-12-02 선생님 요청: 선생님마다 여러 컴퓨터에서 같은 반 자료) =====
@@ -309,6 +331,41 @@ function sheetInfo(u){u=String(u||'').trim();let m=/\/spreadsheets\/d\/e\/([\w-]
  if(m){const g=/[?&#]gid=(\d+)/.exec(u);return {pub:1,csv:`https://docs.google.com/spreadsheets/d/e/${m[1]}/pub?output=csv${g?'&gid='+g[1]:''}`}}
  m=/\/spreadsheets\/d\/([\w-]+)/.exec(u);if(!m)return null;const g=/[?&#]gid=(\d+)/.exec(u);
  return {id:m[1],gid:g?g[1]:'',csv:(x)=>`https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv&`+(x?'sheet='+encodeURIComponent(x):(g?'gid='+g[1]:''))}}
+/* ===== 학생 명단(2026-12-03 선생님 요청): 직접 입력(번호 이름 · 번호 · 이름 · 숫자 하나 = 1~그 수) · 구글 시트 · 엑셀(.xlsx·.xls·.csv) · 한글(.hwpx) =====
+   어디서 읽든 '번호 이름' 줄로 바꿔 설정 칸에 넣고, 선생님이 확인한 뒤 저장 */
+const RS_NO=/^(\d{1,3})\s*번?$/,RS_HN=/^(번호|번)$/,RS_HM=/^(이름|성명|학생이름|학생명)$/;
+function rosterRows(rows){rows=rows.map(r=>r.map(c=>String(c==null?'':c).replace(/\s+/g,' ').trim())).filter(r=>r.some(Boolean));
+ let ni=-1,mi=-1;const hi=rows.findIndex(r=>r.some(c=>RS_HN.test(c.replace(/\s/g,''))||RS_HM.test(c.replace(/\s/g,''))));
+ if(hi>=0&&hi<6){const h=rows[hi].map(c=>c.replace(/\s/g,''));ni=h.findIndex(c=>RS_HN.test(c));mi=h.findIndex(c=>RS_HM.test(c));rows=rows.slice(hi+1)}
+ const out=[];for(const r of rows){let no=null,nm='';
+  if(ni>=0||mi>=0){if(ni>=0){const m=RS_NO.exec(r[ni]||'');if(m)no=+m[1]}if(mi>=0)nm=r[mi]||''}
+  else if(r.length===1){const m=/^(\d{1,3})\s*번?[\s.:)]*(.*)$/.exec(r[0]);if(m){no=+m[1];nm=m[2].trim()}else nm=r[0]}
+  else for(const c of r){const m=RS_NO.exec(c);if(m&&no===null){no=+m[1];continue}if(!nm&&/[가-힣A-Za-z]/.test(c))nm=c}
+  if(no===null&&!nm)continue;out.push({no,nm:nm.slice(0,20)})}
+ let last=0;out.forEach(x=>{if(x.no===null||x.no<1)x.no=last+1;last=x.no});return out.slice(0,40)}
+function rosterParse(txt){const t=String(txt||'').trim();if(!t)return null;
+ if(/^\d{1,2}$/.test(t)){const n=Math.max(1,Math.min(40,+t));return Array.from({length:n},(_,i)=>({no:i+1,nm:''}))}
+ return rosterRows(t.split(/\r?\n/).map(l=>l.split(/\t|,|;/)))}
+function rosterText(){if(!String(DB.names||'').trim()&&!numList().length)return String(N());
+ return Array.from({length:N()},(_,i)=>{const n=i+1,nm=nmOf(n);return rno(n)+(nm?' '+nm:'')}).join('\n')}
+function rosterLines(L){return L.map(x=>x.no+(x.nm?' '+x.nm:'')).join('\n')}
+function loadLib(src,ok){return ok()?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>ok()?res():rej(new Error('읽기 도구를 불러오지 못했어요'));s.onerror=()=>rej(new Error('읽기 도구를 받지 못했어요(인터넷 연결 확인)'));document.head.appendChild(s)})}
+async function rosterFile(f){const nm=f.name.toLowerCase();
+ if(/\.hwp$/.test(nm))throw new Error('한글 .hwp 파일은 읽을 수 없어요. 한글에서 [다른 이름으로 저장 → HWPX]로 저장해 올리거나, 표를 복사해 위 칸에 붙여 넣어 주세요.');
+ if(/\.(csv|txt)$/.test(nm)){const t=await f.text();return /\.csv$/.test(nm)?rosterRows(csvParse(t)):rosterParse(t)||[]}
+ if(/\.(xlsx|xls)$/.test(nm)){await loadLib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',()=>!!window.XLSX);
+  const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let best=[];
+  wb.SheetNames.forEach(sn=>{const L=rosterRows(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:false,defval:''}));if(L.length>best.length)best=L});return best}
+ if(/\.hwpx$/.test(nm)){await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',()=>!!window.JSZip);
+  const z=await JSZip.loadAsync(await f.arrayBuffer());const secs=Object.keys(z.files).filter(k=>/^Contents\/section\d+\.xml$/i.test(k)).sort();let rows=[],lines=[];
+  for(const k of secs){const d=new DOMParser().parseFromString(await z.file(k).async('string'),'application/xml');const tx=e=>[...e.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('');
+   [...d.getElementsByTagNameNS('*','tr')].forEach(tr=>rows.push([...tr.children].filter(c=>c.localName==='tc').map(tx)));
+   [...d.getElementsByTagNameNS('*','p')].forEach(pp=>{if(!pp.closest||!pp.parentElement)return;let up=pp.parentElement,inT=false;while(up){if(up.localName==='tc'){inT=true;break}up=up.parentElement}if(!inT){const t=tx(pp).trim();if(t)lines.push(t)}})}
+  const A=rosterRows(rows),B=rosterParse(lines.join('\n'))||[];return A.length>=B.length?A:B}
+ throw new Error('엑셀(.xlsx·.xls·.csv)이나 한글(.hwpx) 파일을 골라 주세요.')}
+async function rosterSheet(u){const si=sheetInfo(u);if(!si)throw new Error('구글 시트 주소가 아니에요');
+ const r=await fetch(si.pub?si.csv:si.csv());if(!r.ok)throw new Error('시트를 읽지 못했어요. 공유를 \'링크가 있는 모든 사용자 · 뷰어\'로 해 주세요.');
+ const t=await r.text();if(/^\s*</.test(t))throw new Error('시트를 읽지 못했어요. 공유를 \'링크가 있는 모든 사용자 · 뷰어\'로 해 주세요.');return rosterRows(csvParse(t))}
 const WD='일월화수목금토';
 /* 연도 없는 날짜 → 요일이 맞는 해(올해 앞뒤), 요일이 없으면 오늘에서 가까운 해 */
 function pickYear(mo,d,wd){const y0=new Date().getFullYear(),ys=[y0,y0+1,y0-1];
@@ -623,7 +680,7 @@ async function doneRecord(){const D=doneDay(),tasks=D.tasks.filter(t=>t.t.trim()
  toast('구글 시트에 기록하는 중…',2000);
  try{if(!tokOk())await getToken();
   let meta=null;if(DB.doneSheet){try{meta=await sfetch(`${SH}/${DB.doneSheet}?fields=spreadsheetUrl,sheets.properties`)}catch(e){if(!e.nf)throw e}}
-  if(!meta){meta=await sfetch(SH,{method:'POST',body:JSON.stringify({properties:{title:'다했어요 기록 · '+(DB.title||'우리 반 교실')}})});DB.doneSheet=meta.spreadsheetId;DB.doneSheetUrl=meta.spreadsheetUrl;save()}
+  if(!meta){meta=await sfetch(SH,{method:'POST',body:JSON.stringify({properties:{title:'다했어요 기록 · '+(DB.title||'우리 반 교실')+(manyCls()?' · '+curCls().name:'')}})});DB.doneSheet=meta.spreadsheetId;DB.doneSheetUrl=meta.spreadsheetUrl;save()}
   const id=DB.doneSheet,props=(meta.sheets||[]).map(s=>s.properties),names=props.map(p=>p.title);
   const hdr=['날짜','과제',...Array.from({length:N()},(_,i)=>{const n=i+1;return nmOf(n)?rno(n)+' '+nmOf(n):rno(n)+'번'})];
   const need=[...new Set(tasks.map(t=>dnSubj(t.t)))].filter(s=>!names.includes(s));
@@ -1072,11 +1129,18 @@ function schoolList(rows,attr){return `<ul class="list">${rows.slice(0,10).map((
 app('settings','teach','⚙️','선생님 설정',b=>{
  const n=DB.neis;
  const draw=()=>{b.innerHTML=`
- <div class="card"><h3 style="margin:0">🏷️ 우리 반</h3><div class="row"><label class="row">화면 제목 <input class="inp" id="ti" value="${esc(DB.title)}"></label><label class="row">학생 수 <input class="inp" id="ct" type="number" min="1" max="40" value="${N()}" style="width:5rem"></label></div>
-  <label>학생 이름 (선택, 한 줄에 한 명, 번호 순서)<textarea class="inp" id="nm" rows="4" placeholder="비워 두면 1번, 2번…으로 보여요">${esc(DB.names)}</textarea></label>
-  <div class="small">번호가 1번부터 이어지지 않으면 이름 앞에 <b>21번 구민준</b>처럼 번호를 쓰세요. 화면의 큰 번호가 그 번호로 보여요.</div>
-  <label>실제 번호 (선택, 이름이 없을 때) <input class="inp" id="nums" value="${esc(DB.nums||'')}" placeholder="예: 1-9, 11, 21-35 · 비워 두면 1번부터 차례로"></label>
-  <div class="note">⚠️ 이 페이지 주소는 누구나 열 수 있지만, 적은 내용은 <b>이 기기의 브라우저에만</b> 저장되고 다른 기기로 보내지 않아요. 그래도 공용 기기에서는 실명 대신 번호나 별명을 권해요.</div></div>
+ <div class="card"><h3 style="margin:0">🏷️ 우리 반</h3><div class="row"><label class="row">화면 제목 <input class="inp" id="ti" value="${esc(DB.title)}"></label></div></div>
+ <div class="card"><h3 style="margin:0">🏫 반(클래스)</h3>
+  <div class="small">전담 선생님은 반을 여러 개 만들어(예: 3-1, 3-2, 3-3) 반마다 <b>명단·다했어요·제출했어요·뽑기·모둠·자리·점수</b> 같은 기록을 따로 관리할 수 있어요. 시간표·안내·날씨·설정은 모든 반이 함께 써요. 반이 둘 이상이면 제목 아래 반 이름 단추로 바꿔요(선생님 모드).</div>
+  <ul class="list">${DB.classes.map(c=>`<li><input class="inp cls-n" data-c="${c.id}" value="${esc(c.name)}" maxlength="20" style="width:10rem" aria-label="반 이름">${c.id===DB.cur?'<b class="small" style="margin-left:.5rem">지금 반</b>':`<button class="btn sm" type="button" data-go="${c.id}">이 반으로</button><button class="btn sm" type="button" data-del="${c.id}">지우기</button>`}</li>`).join('')}</ul>
+  <div class="row"><input class="inp" id="clsNew" placeholder="새 반 이름 (여럿은 쉼표로: 3-1, 3-2, 3-3)" maxlength="200" style="flex:1;min-width:14rem"><button class="btn" id="clsAdd" type="button">＋ 반 만들기</button></div></div>
+ <div class="card"><h3 style="margin:0">👥 학생 명단${manyCls()?` <span class="small">— ${esc(curCls().name)}</span>`:''}</h3>
+  <div class="small">한 줄에 한 명: <b>번호 이름</b>(21 구민준) · <b>번호만</b>(21) · <b>이름만</b>(구민준 — 번호는 앞 번호 다음으로). <b>숫자 하나만</b> 쓰면(예: 25) 1~25번이 되고, 비워 두면 지금 학생 수(${N()}명)로 1번부터예요. 엑셀·한글 표를 복사해 붙여 넣어도 돼요.</div>
+  <textarea class="inp" id="rst" rows="6" placeholder="예)\n25\n또는\n1 이본이\n2 김시아\n21 구민준">${esc(rosterText())}</textarea>
+  <div class="row"><input class="inp" id="rsu" placeholder="구글 시트 주소 붙여 넣기" style="flex:1;min-width:14rem"><button class="btn" id="rsg" type="button">📄 구글 시트에서 불러오기</button><label class="btn">📁 엑셀·한글 파일<input type="file" id="rsf" accept=".xlsx,.xls,.csv,.txt,.hwpx,.hwp" hidden></label></div>
+  <div class="small">구글 시트는 공유를 '링크가 있는 모든 사용자 · 뷰어'로 해 주세요. 한글은 <b>.hwpx</b>만 읽을 수 있어요(.hwp는 한글에서 다른 이름으로 저장 → HWPX). 첫 줄에 '번호'·'이름' 칸이 있으면 그 칸을 읽어요. 불러온 명단은 위 칸에 들어가니 확인한 뒤 맨 아래 <b>저장</b>을 누르세요. 파일은 이 기기 안에서만 읽어요.</div>
+  <div id="rp" class="rs-prev"></div>
+  <div class="note">명단의 차례를 바꾸면 오늘 기록(다했어요·제출했어요)이 다른 친구에게 붙을 수 있어요. 새 학기·새 반에서 바꾸세요. ⚠️ 이 페이지 주소는 누구나 열 수 있지만, 적은 내용은 <b>이 기기의 브라우저에만</b> 저장되고 다른 기기로 보내지 않아요. 그래도 공용 기기에서는 실명 대신 번호나 별명을 권해요.</div></div>
  <div class="card"><h3 style="margin:0">🔒 선생님 비밀번호</h3><div class="row"><input class="inp" id="pn" type="password" value="${esc(DB.pin)}" placeholder="비워 두면 비밀번호 없이 열려요" autocomplete="new-password"></div>
   <div class="note">아이들이 실수로 설정을 바꾸지 않게 막는 정도의 잠금이에요. 중요한 정보를 지키는 보안 장치는 아니에요.</div></div>
  <div class="card"><h3 style="margin:0">🖥️ 화면 모드</h3><div class="row">${[['auto','자동'],['tv','교실 TV · 전자칠판 (크게)'],['dev','학생 크롬북 · 태블릿 (작게)']].map(([k,t])=>`<button class="btn ${DB.mode===k?'on':''}" data-md="${k}" type="button">${t}</button>`).join('')}</div></div>
@@ -1109,13 +1173,24 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    try{const rows=await neis('schoolInfo',{SCHUL_NM:q});$('#sr',b).innerHTML=`<ul class="list">${rows.slice(0,10).map((r,i)=>`<li><span class="grow">${esc(r.SCHUL_NM)} <span class="small">${esc(r.ORG_RDNMA||'')}</span></span><button class="btn sm" data-s="${i}" type="button">고르기</button></li>`).join('')}</ul>`;
     $$('[data-s]',b).forEach(x=>x.onclick=()=>{const r=rows[x.dataset.s];Object.assign(DB.neis,{office:r.ATPT_OFCDC_SC_CODE,school:r.SD_SCHUL_CODE,schoolName:r.SCHUL_NM});DB.mealCache={};save();draw();toast('학교를 정했어요');if(DB.loc.name==='부산 동구'||DB.loc.name==='우리 동네')setWxSchool(r,draw)})}
    catch(e){$('#sr',b).textContent='찾지 못했어요: '+e.message}};
+  const rsPrev=()=>{const L=rosterParse($('#rst',b).value),P=$('#rp',b);if(!L){P.innerHTML=`<div class="small">비어 있어요 → <b>1~${N()}번</b>(${N()}명)으로 보여요.</div>`;return}
+   const seen={},dup=[];L.forEach(x=>{if(seen[x.no])dup.push(x.no);seen[x.no]=1});
+   P.innerHTML=`<div class="small">모두 <b>${L.length}명</b> ${dup.length?`<span style="color:#C9463B">· 번호가 겹쳐요: ${[...new Set(dup)].join(', ')}</span>`:''}</div><div class="row" style="gap:.3rem">${L.map(x=>`<span class="chip"><b>${x.no}</b>${x.nm?' '+esc(x.nm):''}</span>`).join('')}</div>`};
+  $('#rst',b).oninput=rsPrev;rsPrev();
+  const rsPut=L=>{if(!L.length){toast('명단을 찾지 못했어요. 첫 줄에 \'번호\'·\'이름\' 칸이 있는지 확인해 주세요',4000);return}$('#rst',b).value=rosterLines(L);rsPrev();toast(L.length+'명을 불러왔어요. 확인한 뒤 저장을 눌러 주세요',3500)};
+  $('#rsg',b).onclick=async()=>{const u=$('#rsu',b).value.trim();if(!u){toast('구글 시트 주소를 붙여 넣어 주세요');return}$('#rsg',b).disabled=true;try{rsPut(await rosterSheet(u))}catch(e){toast(e.message,4500)}$('#rsg',b).disabled=false};
+  $('#rsf',b).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{rsPut(await rosterFile(f))}catch(err){toast(err.message,5000)}};
+  $$('.cls-n',b).forEach(x=>x.oninput=()=>{const c=DB.classes.find(y=>y.id===x.dataset.c);if(c){c.name=x.value.trim().slice(0,20)||c.name;save();clsChip()}});
+  $$('[data-go]',b).forEach(x=>x.onclick=()=>clsGo(x.dataset.go));
+  $$('[data-del]',b).forEach(x=>x.onclick=()=>{const c=DB.classes.find(y=>y.id===x.dataset.del);if(!c)return;if(!confirm(`'${c.name}' 반을 지울까요? 이 반의 명단과 기록이 모두 사라지고 되돌릴 수 없어요.`))return;DB.classes=DB.classes.filter(y=>y!==c);save();draw();clsChip()});
+  $('#clsAdd',b).onclick=()=>{const v=$('#clsNew',b).value;if(!v.trim()){toast('새 반 이름을 적어 주세요');return}const k=clsAdd(v);toast(k?k+'개 반을 만들었어요':'이미 있는 이름이에요');draw();clsChip()};
   cloudUI();if($('#clon',b))$('#clon',b).onclick=()=>cloudConnect().then(()=>{if(curApp==='settings')draw()});
   if($('#clsync',b))$('#clsync',b).onclick=()=>(tokOk()?syncNow(true):cloudConnect()).then(()=>{if(curApp==='settings')draw()});
   if($('#cloff',b))$('#cloff',b).onclick=()=>{if(confirm('구글 드라이브 연결을 끊을까요? 이 컴퓨터의 자료와 드라이브 파일은 그대로 남아요.')){cloudOff();draw()}};
   $('#ex',b).onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}));a.download='우리반교실-'+ymd()+'.json';a.click()};
   $('#im',b).onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(typeof o!=='object')throw 0;DB=Object.assign(JSON.parse(JSON.stringify(DEF)),o);save();toast('가져왔어요');applyMode();draw();refresh()}catch(err){toast('파일을 읽지 못했어요')}})};
   $('#rs',b).onclick=()=>{if(confirm('이 기기에 저장된 우리 반 교실 자료를 모두 지울까요? 되돌릴 수 없어요.'+(CL.on?' (구글 드라이브 연결도 끊어요. 드라이브 파일은 남아요.)':''))){cloudOff();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-  $('#sv',b).onclick=()=>{DB.title=$('#ti',b).value.trim()||'우리 반 교실';DB.count=Math.max(1,Math.min(40,+$('#ct',b).value||25));DB.names=$('#nm',b).value;DB.nums=$('#nums',b).value.trim();DB.pin=$('#pn',b).value;
+  $('#sv',b).onclick=()=>{DB.title=$('#ti',b).value.trim()||'우리 반 교실';{const L=rosterParse($('#rst',b).value);if(L){DB.count=L.length;DB.names=L.every((x,i)=>x.no===i+1&&!x.nm)?'':L.map(x=>x.no+'번'+(x.nm?' '+x.nm:'')).join('\n')}else DB.names='';DB.nums=''}DB.pin=$('#pn',b).value;
    $$('[data-hd]',b).forEach(x=>{if(x.checked)delete DB.hidden[x.dataset.hd];else DB.hidden[x.dataset.hd]=1});
    const la=parseFloat($('#la',b).value),lo=parseFloat($('#lo',b).value);if(isFinite(la)&&isFinite(lo)){if(la!==DB.loc.lat||lo!==DB.loc.lon)WX.t=0;DB.loc={name:$('#ln',b).value.trim()||'우리 동네',lat:la,lon:lo}}
    Object.assign(DB.neis,{grade:$('#gr',b).value.trim(),cls:$('#cl',b).value.trim(),key:$('#ky',b).value.trim()});save();toast('저장했어요');refresh();loadWx()}};draw()},{t:1});
@@ -1159,7 +1234,7 @@ function renderGroups(){const el=$('#groups');
  el.innerHTML=`<section class="cl-fav mix" style="--acc:${gc.acc}" aria-labelledby="cl-fav-h"><h2 class="cl-h" id="cl-fav-h">자주 쓰는 도구<button class="btn cl-fved t-only" id="favEd" type="button">✏️ 고르기</button></h2><div class="icons">${fv.map(id=>item(id,G.find(g=>g.id===A[id].g)||gc)).join('')||'<div class="small">선생님 모드에서 ‘고르기’로 넣어 주세요.</div>'}</div></section>
  <div class="cl-bento">${G.map(g=>{const ids=ORDER.filter(id=>A[id].g===g.id);if(!ids.length)return '';
   return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}<span class="cl-n">${ids.length}</span></h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
-async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;
+async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;clsChip();
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
  $('#w-tt').innerHTML=(wd>=1&&wd<=5)?B.filter(x=>subj(x.p)).map(x=>`<li class="${ni.p===x.p?'cur':m>=x.e?'past':''}"><span class="p">${x.p}교시</span>${esc(subj(x.p))}</li>`).join('')||'<li class="small">시간표가 없어요</li>':'<li class="small">주말이에요</li>';
@@ -1176,7 +1251,7 @@ function refresh(){renderGroups();renderHome();if(curApp&&curRefresh)try{curRefr
 /* ===== 창 열기 · 닫기 ===== */
 let curApp=null,curClean=null,curRefresh=null;
 function openApp(id){const a=A[id];if(!a)return;if((a.t&&!(id==='work'&&DB.work.home==='all')||DB.hidden[id])&&!isT()){toast('선생님 모드에서 열 수 있어요');location.hash='';return}
- closeApp(true);curApp=id;const W=$('#win'),b=$('#wb');W.style.setProperty('--acc',G.find(g=>g.id===a.g).acc);$('#wt').innerHTML=`<span aria-hidden="true">${a.ico}</span> ${esc(a.nm)}`;
+ closeApp(true);curApp=id;const W=$('#win'),b=$('#wb');W.style.setProperty('--acc',G.find(g=>g.id===a.g).acc);$('#wt').innerHTML=`<span aria-hidden="true">${a.ico}</span> ${esc(a.nm)}${manyCls()?` <span class="wt-cls">· ${esc(curCls().name)}</span>`:''}`;
  b.className='wbody';b.removeAttribute('style');b.onkeydown=null;b.innerHTML='';W.hidden=false;document.body.style.overflow='hidden';
  const r=a.render(b);curClean=typeof r==='function'&&['board','timer','noise','dice','brain','wash','timetable'].includes(id)?r:null;curRefresh=typeof r==='function'&&!curClean?r:null;$('#wx').focus()}
 function closeApp(silent){$('#modal').hidden=true;if(curClean)try{curClean()}catch(e){}curClean=null;curRefresh=null;curApp=null;$('#win').hidden=true;$('#wb').innerHTML='';document.body.style.overflow='';
