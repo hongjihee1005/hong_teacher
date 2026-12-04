@@ -3338,7 +3338,7 @@ app('done','tool','🙋','다했어요',b=>{
   $$('[data-h]',b).forEach(x=>x.onclick=()=>{const t=D.tasks[+x.dataset.h];if(t.hide)delete t.hide;else t.hide=1;save();draw()});
   /* 완료(2026-12-04): 시트에 그 과제를 올리고 지난 기록으로 옮김 — 완료 뒤에는 고칠 수 없음 */
   $$('[data-f]',b).forEach(x=>x.onclick=async()=>{const i=+x.dataset.f,t=D.tasks[i];if(!t.t.trim()){toast('과제 이름을 먼저 적어 주세요',2600);return}
-   if(!confirm(`'${t.t}'을(를) 완료할까요?\n구글 시트에 기록하고 '지난 기록'으로 옮겨요. 완료한 뒤에는 번호를 고칠 수 없어요.`))return;
+   if(!confirm(`'${t.t}'을(를) 완료할까요?\n구글 시트에 기록하고 '지난 기록'으로 옮겨요. 고칠 것이 생기면 지난 기록에서 다시 불러올 수 있어요.`))return;
    const ok=await sheetRecord([doneEntry(t)],{quiet:1});
    if(!ok&&!confirm('구글 시트에 기록하지 못했어요. 시트 없이 완료할까요? (이 기기의 지난 기록에는 남아요)'))return;
    DB.doneFin.unshift({t:t.t,d0:t.d0,fin:ymd(),done:t.done,later:t.later,abs:t.abs});DB.doneFin=DB.doneFin.slice(0,150);
@@ -3384,12 +3384,18 @@ app('done','tool','🙋','다했어요',b=>{
 function recTable(title,sub,cols){return `<h3>📚 ${esc(title)}</h3>${sub?`<div class="note">${sub}</div>`:''}<div class="dn-hist"><table><thead><tr><th>번호</th>${cols.map(c=>`<th>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${Array.from({length:N()},(_,i)=>`<tr><td>${esc(label(i+1))}</td>${cols.map(c=>`<td>${esc(c.cell(i+1))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function finList(kind,go,load){const isD=kind==='done',L=isD?(DB.doneFin||[]):(DB.subFin||[]),A=isD?doneDay().tasks:subDay().items,today=ymd(),cnt=x=>Object.keys((isD?x.done:x.on)||{}).length,name=x=>x.t||(isD?'과제':'항목');
  const old=isD?Object.keys(DB.doneLog||{}).sort().reverse():[];
- const view=x=>modal(recTable(name(x),`${mdOf(x.d0)}에 처음 냄 · ${mdOf(x.fin)}에 완료 · 'O 날짜'는 그 뒤에 한 친구`,[{h:name(x),cell:n=>isD?doneCell(x,n):subCell(x,n)}])+`<div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="bk">목록으로</button><button class="btn pri" type="button" id="x">닫기</button></div>`,(B,c)=>{$('#x',B).onclick=c;$('#bk',B).onclick=()=>finList(kind,go,load)});
+ /* 완료한 것도 다시 불러와 고칠 수 있음(2026-12-04 선생님 요청) → 다시 '✔ 완료'하면 시트의 같은 열(처음 만든 날·이름)을 덮어씀 */
+ const reopen=x=>{const max=isD?DN_MAX:5,blank=A.filter(y=>!String(y.t||'').trim()&&!cnt(y)&&!Object.keys(y.later||{}).length);
+  if(A.length-blank.length+1>max){toast(`${isD?'과제':'항목'}는 ${max}개까지예요. 지금 것을 먼저 '✔ 완료'해 주세요`,4200);return false}
+  blank.forEach(y=>A.splice(A.indexOf(y),1));
+  A.unshift(isD?{t:x.t,d0:x.d0,done:Object.assign({},x.done||{}),later:Object.assign({},x.later||{}),abs:(x.abs||[]).slice()}:{t:x.t,d0:x.d0,on:Object.assign({},x.on||{})});
+  L.splice(L.indexOf(x),1);save();toast(`'${name(x)}'을(를) 다시 불러왔어요. 고친 뒤 '✔ 완료'를 누르면 시트도 다시 적혀요`,4200);return true};
+ const view=x=>modal(recTable(name(x),`${mdOf(x.d0)}에 처음 냄 · ${mdOf(x.fin)}에 완료 · 'O 날짜'는 그 뒤에 한 친구`,[{h:name(x),cell:n=>isD?doneCell(x,n):subCell(x,n)}])+`<div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="bk">목록으로</button><button class="btn" type="button" id="x">닫기</button><button class="btn pri t-only" type="button" id="re">✏️ 다시 불러와 고치기</button></div>`,(B,c)=>{$('#x',B).onclick=c;$('#bk',B).onclick=()=>finList(kind,go,load);$('#re',B).onclick=()=>{if(reopen(x)){c();go(0)}}});
  const viewOld=d=>{const R=DB.doneLog[d];modal(recTable(d+' 다했어요 기록','불러오면 이 과제들이 다했어요 화면에 다시 나오고, 번호를 더 누른 뒤 \'✔ 완료\'를 누르면 완료한 과제로 옮겨져요.',R.tasks.map(t=>({h:t.t||'과제',cell:n=>(R.abs||[]).includes(n)?'결석':(n in (t.done||{}))?'O':(t.later||{})[n]?'나중에':'미제출'})))+`<div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="bk">목록으로</button><button class="btn" type="button" id="x">닫기</button>${load?'<button class="btn pri" type="button" id="ld">📥 다했어요 화면으로 불러오기</button>':''}</div>`,(B,c)=>{$('#x',B).onclick=c;$('#bk',B).onclick=()=>finList(kind,go,load);if(load)$('#ld',B).onclick=()=>{c();load(d)}})};
  modal(`<h3>📚 지난 기록 · ${isD?'다했어요':'제출했어요'}</h3>
   <div class="dn-sec">아직 완료하지 않은 ${isD?'과제':'항목'} <span class="small">— 누르면 화면에 다시 불러와요(번호를 계속 누를 수 있어요)</span></div>
   <div class="dn-pick">${A.map((x,i)=>x.t||cnt(x)?`<button class="btn" type="button" data-a="${i}"><b>${i+1}. ${esc(name(x))}${x.hide?' (가림)':''}</b><small>${mdOf(x.d0)}${x.d0===today?' (오늘)':''}부터 · ${cnt(x)}명</small></button>`:'').join('')||'<span class="small">없어요</span>'}</div>
-  <div class="dn-sec">완료한 ${isD?'과제':'항목'} <span class="small">— 보기만 해요</span></div>
+  <div class="dn-sec">완료한 ${isD?'과제':'항목'} <span class="small">— 눌러서 보고, 고칠 것이 있으면 다시 불러와요</span></div>
   <div class="dn-pick">${L.map((x,i)=>`<button class="btn" type="button" data-f="${i}"><b>${esc(name(x))}</b><small>${mdOf(x.d0)} ~ ${mdOf(x.fin)} · ${cnt(x)}명</small></button>`).join('')||'<span class="small">아직 없어요</span>'}</div>
   ${old.length?`<div class="dn-sec">예전 기록(날짜별) <span class="small">— 눌러서 보고 불러올 수 있어요</span></div><div class="dn-pick">${old.map(d=>`<button class="btn" type="button" data-o="${d}"><b>${d}</b><small>${esc(DB.doneLog[d].tasks.filter(t=>t.t||Object.keys(t.done||{}).length).map(t=>(t.t||'과제')+' '+Object.keys(t.done||{}).length+'명').join(' · '))}</small></button>`).join('')}</div>`:''}
   <div class="note">완료한 기록은 이 기기(드라이브에 연결했으면 드라이브)에 150개까지 남아요.</div><button class="btn pri" type="button" id="x">닫기</button>`,
@@ -3475,7 +3481,7 @@ app('submit','tool','⭕','제출했어요',b=>{
    if(Object.keys(it.on).length===N()){confetti();beep()}});
   $$('.sb-clr',b).forEach(x=>x.onclick=()=>{const it=S.items[+x.dataset.i];if(confirm(`'${it.t||'항목 '+(+x.dataset.i+1)}'의 동그라미를 모두 지울까요?`)){it.on={};save();draw()}});
   $$('[data-f]',b).forEach(x=>x.onclick=async()=>{const it=S.items[+x.dataset.f];if(!it.t.trim()){toast('항목 이름을 먼저 적어 주세요',2600);return}
-   if(!confirm(`'${it.t}'을(를) 완료할까요?\n구글 시트에 기록하고 '지난 기록'으로 옮겨요. 완료한 뒤에는 번호를 고칠 수 없어요.`))return;
+   if(!confirm(`'${it.t}'을(를) 완료할까요?\n구글 시트에 기록하고 '지난 기록'으로 옮겨요. 고칠 것이 생기면 지난 기록에서 다시 불러올 수 있어요.`))return;
    const ok=await sheetRecord([subEntry(it)],{quiet:1});
    if(!ok&&!confirm('구글 시트에 기록하지 못했어요. 시트 없이 완료할까요? (이 기기의 지난 기록에는 남아요)'))return;
    DB.subFin.unshift({t:it.t,d0:it.d0,fin:ymd(),on:it.on});DB.subFin=DB.subFin.slice(0,150);
