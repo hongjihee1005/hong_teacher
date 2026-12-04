@@ -591,7 +591,7 @@ app('pick','tool','🎯','뽑기',b=>{
 function setAbsent(cb){askText('오늘 결석한 번호 (쉼표로)',v=>{DB.absent={d:ymd(),list:realList(v)};save();cb&&cb()},{val:absentToday().map(rno).join(', '),hint:'뽑기·모둠 짜기·다했어요에서 빠져요. 오늘만 적용돼요.'})}
 /* ===== 다했어요(2026-12-02 처음, 2026-12-03 선생님 요청으로 다시): 과제 5개까지 · 화면을 세로로 나눠 과제 3개까지 함께 보임 ·
    선생님이 과제를 가리면 다음 과제가 보임(빠른 친구·느린 친구 차이가 클 때) · 내 번호를 누르면 O(다시 누르면 지움) ·
-   칸마다 '다했어요 N' 이름표 · 지난 기록 · 구글 시트 기록(O 시각·미제출·결석, 가린 과제도 기록) ===== */
+   칸마다 '다했어요 N' 이름표 · 지난 기록 · 구글 시트 기록(O·미제출·결석, 가린 과제도 기록) ===== */
 const DN_TC=['#E0827A','#E8A15C','#D9B83A','#8DBF52','#4FA987'];
 function doneDay(){let D=DB.done;
  if(!D||!Array.isArray(D.tasks)){const old=D||{};const dn={};(old.list||[]).forEach(n=>dn[n]=0);D=DB.done={d:old.d||'',tasks:[{t:old.task||'',done:dn}]}}
@@ -605,37 +605,44 @@ function doneDay(){let D=DB.done;
 const dnSubj=t=>(String(t||'').split(/[·:：\-]/)[0].trim()||'과제').replace(/[\[\]*?:\/\\']/g,'').slice(0,60)||'과제';
 const hmOf=ms=>{if(!ms)return '';const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
 app('done','tool','🙋','다했어요',b=>{
- const D=doneDay();
- const draw=()=>{const P=present(),T=isT(),n=N();D.tasks.forEach(t=>{t.later=t.later||{}});
+ /* 지난 날짜를 고르면 그날 기록을 이 화면에 다시 불러옴(2026-12-04 선생님 요청) — V = 보고 있는 날짜(없으면 오늘) */
+ let D=doneDay(),V=null;
+ const setView=d=>{const L=DB.doneLog||{};if(!d||d===ymd()||!L[d]){V=null;D=doneDay()}else{V=d;D=L[d];D.d=d;D.abs=D.abs||[];D.tasks.forEach(t=>{t.done=t.done||{};t.later=t.later||{}})}draw()};
+ const pres=()=>V?Array.from({length:N()},(_,i)=>i+1).filter(x=>!D.abs.includes(x)):present();
+ const draw=()=>{const P=pres(),T=isT(),n=N();D.tasks.forEach(t=>{t.later=t.later||{}});
   const vis=D.tasks.map((t,i)=>i).filter(i=>!D.tasks[i].hide),show=vis.slice(0,3),wait=vis.slice(3);
-  b.innerHTML=`<div class="dn-ops t-only"><button class="btn" id="dnAdd" type="button" ${D.tasks.length>=5?'disabled':''}>＋ 과제 추가</button><button class="btn" id="dnDel" type="button" ${D.tasks.length<=1?'disabled':''}>－ 과제 삭제</button>
+  b.innerHTML=`${V?`<div class="dn-past"><span>📚 <b>${esc(V)}</b> 기록을 불러왔어요${T?' · 고치면 그날 기록이 바뀌어요':''}</span><button class="btn pri" id="dnToday" type="button">오늘로 돌아가기</button></div>`:''}<div class="dn-ops t-only"><button class="btn" id="dnAdd" type="button" ${D.tasks.length>=5?'disabled':''}>＋ 과제 추가</button><button class="btn" id="dnDel" type="button" ${D.tasks.length<=1?'disabled':''}>－ 과제 삭제</button>
     <span class="dn-hd" role="group" aria-label="과제 가리기"><span class="small">보이기·가리기</span>${D.tasks.map((t,i)=>`<button class="btn dn-hb ${t.hide?'':'on'}" type="button" data-h="${i}" title="${esc(t.t||'과제 '+(i+1))}" aria-pressed="${!t.hide}">${i+1}${t.hide?' 가림':''}</button>`).join('')}</span>
     <button class="btn pri" id="dnRec" type="button">📋 기록</button><button class="btn" id="dnLog" type="button">📚 지난 기록</button></div>
   ${T&&(wait.length||D.tasks.some(t=>t.hide))?`<div class="dn-wait t-only"><span class="small">${wait.length?`한 화면에는 3개까지 보여요. ${wait.map(i=>i+1).join('·')}번은 앞 과제를 가리면 보여요.`:'가린 과제'}</span>${D.tasks.map((t,i)=>i).filter(i=>!show.includes(i)).map(i=>`<label class="dn-wi"><span class="dn-no" style="background:${DN_TC[i]}">${i+1}</span><input class="inp dn-in" data-i="${i}" value="${esc(D.tasks[i].t)}" placeholder="과제 ${i+1}" maxlength="40">${D.tasks[i].hide?'<span class="small">가림</span>':''}</label>`).join('')}</div>`:''}
   ${show.length?`<div class="sb-cols dn-cols" style="--k:${show.length}">${show.map(i=>{const t=D.tasks[i],got=P.filter(x=>x in t.done).length,lat=P.filter(x=>!(x in t.done)&&t.later[x]),rest=P.filter(x=>!(x in t.done)&&!t.later[x]);
-   return `<section class="sb-col"><div class="sb-h"><span class="dn-no" style="background:${DN_TC[i]}">${i+1}</span>${T?`<input class="inp dn-in" data-i="${i}" value="${esc(t.t)}" placeholder="과제 ${i+1}" maxlength="40">`:`<b class="sb-tt">${t.t?esc(t.t):`<span class="dn-ph">과제 ${i+1}</span>`}</b>`}</div>
+   return `<section class="sb-col"><div class="sb-h"><span class="dn-no" style="background:${DN_TC[i]}">${i+1}</span>${T?`<input class="inp dn-in" data-i="${i}" value="${esc(t.t)}" placeholder="과제 ${i+1}" maxlength="40"><button class="btn dn-fin" type="button" data-f="${i}" title="이 과제를 구글 시트에 기록하고 가려요">✔ 완료</button>`:`<b class="sb-tt">${t.t?esc(t.t):`<span class="dn-ph">과제 ${i+1}</span>`}</b>`}</div>
     <div class="sb-cnt"><b>${got}</b> / ${P.length}명${rest.length?(rest.length<=10?` · 아직: ${rest.map(rno).join(', ')}`:''):(lat.length?'':' · 모두 끝! 🎉')}${lat.length?` · <span class="dn-lt">나중에 ${lat.map(rno).join(', ')}</span>`:''}</div>
     <div class="dn-sp"></div>
     <div class="dn-lab" style="--c:${DN_TC[i]}">다했어요 ${i+1}</div>
     <div class="sb-grid">${Array.from({length:n},(_,j)=>j+1).map(x=>{const ab=!P.includes(x),on=x in t.done,lt=!on&&!ab&&!!t.later[x];return `<button class="sb-n ${on?'on':''} ${ab?'off':''} ${lt?'later':''}" type="button" data-i="${i}" data-n="${x}" ${ab&&!T?'disabled':''} aria-pressed="${on}" aria-label="${esc(label(x))} 다했어요 ${i+1} ${ab?'결석':on?'다 했음':lt?'나중에':'아직'}">${rno(x)}${nmOf(x)?`<small>${esc(nmOf(x))}</small>`:''}${ab?'<small>결석</small>':lt?'<small>나중에</small>':''}</button>`}).join('')}</div></section>`}).join('')}</div>`
    :`<div class="dn-none">모든 과제를 가렸어요. ${T?'위에서 보일 과제를 눌러 주세요.':''}</div>`}`;
   $$('.dn-in',b).forEach(x=>x.oninput=()=>{D.tasks[+x.dataset.i].t=x.value;save()});
-  $$('.sb-n',b).forEach(x=>{x.onclick=()=>{const t=D.tasks[+x.dataset.i],k=+x.dataset.n;if(!present().includes(k))return;
+  $$('.sb-n',b).forEach(x=>{x.onclick=()=>{const t=D.tasks[+x.dataset.i],k=+x.dataset.n;if(!pres().includes(k))return;
     if(k in t.done)delete t.done[k];else{t.done[k]=Date.now();delete t.later[k];beep([[1046,.12]],.15)}save();draw();
-    const P2=present();if(P2.length&&P2.every(y=>y in t.done)){confetti();beep()}};
+    const P2=pres();if(!V&&P2.length&&P2.every(y=>y in t.done)){confetti();beep()}};
    x.oncontextmenu=e=>{if(!isT())return;e.preventDefault();dnMenu(e,+x.dataset.i,+x.dataset.n)}});
+  /* 완료(2026-12-04 선생님 요청): 그날 기록을 구글 시트에 올리고 이 과제를 가림 → 다음 과제가 보임 */
+  $$('[data-f]',b).forEach(x=>x.onclick=()=>{const t=D.tasks[+x.dataset.f];if(!t.t.trim()){toast('과제 이름을 먼저 적어 주세요',2600);return}
+   t.hide=1;save();draw();doneRecord(V?D:null)});
   $$('[data-h]',b).forEach(x=>x.onclick=()=>{const t=D.tasks[+x.dataset.h];if(t.hide)delete t.hide;else t.hide=1;save();draw()});
   const q=s=>$(s,b);
   if(q('#dnAdd'))q('#dnAdd').onclick=()=>{if(D.tasks.length<5){D.tasks.push({t:'',done:{}});save();draw();const ins=$$('.dn-in',b);ins.length&&ins[ins.length-1].focus()}};
   if(q('#dnDel'))q('#dnDel').onclick=()=>{const t=D.tasks[D.tasks.length-1];if(D.tasks.length<=1)return;
    if((Object.keys(t.done).length||t.t)&&!confirm(`과제 ${D.tasks.length}${t.t?' ('+t.t+')':''}을(를) 지울까요? 이 과제의 오늘 기록도 사라져요.`))return;D.tasks.pop();save();draw()};
-  if(q('#dnRec'))q('#dnRec').onclick=()=>doneRecord();
-  if(q('#dnLog'))q('#dnLog').onclick=()=>doneHistory()};
+  if(q('#dnRec'))q('#dnRec').onclick=()=>doneRecord(V?D:null);
+  if(q('#dnLog'))q('#dnLog').onclick=()=>doneHistory(setView,V);
+  if(q('#dnToday'))q('#dnToday').onclick=()=>setView(null)};
  /* 선생님: 번호에서 오른쪽 버튼(태블릿은 길게 누르기) → 결석·나중에 (2026-12-03 선생님 요청) */
- const dnMenu=(e,i,k)=>{$$('.dn-cm').forEach(m=>m.remove());const t=D.tasks[i],ab=absentToday().includes(k),lt=!!t.later[k],on=k in t.done;
+ const dnMenu=(e,i,k)=>{$$('.dn-cm').forEach(m=>m.remove());const t=D.tasks[i],ab=(V?D.abs:absentToday()).includes(k),lt=!!t.later[k],on=k in t.done;
   const m=document.createElement('div');m.className='dn-cm';m.setAttribute('role','menu');
   m.innerHTML=`<div class="dn-cmh">${esc(label(k))} · 과제 ${i+1}</div>
-   <button type="button" role="menuitem" data-a="abs">${ab?'✔ 결석 풀기':'결석 (오늘 모든 과제)'}</button>
+   <button type="button" role="menuitem" data-a="abs">${ab?'✔ 결석 풀기':V?'결석 (그날 모든 과제)':'결석 (오늘 모든 과제)'}</button>
    ${ab?'':`<button type="button" role="menuitem" data-a="lat">${lt?'✔ 나중에 풀기':'나중에 (이 과제)'}</button>`}
    ${!ab&&(on||lt)?'<button type="button" role="menuitem" data-a="clr">표시 지우기</button>':''}`;
   document.body.appendChild(m);
@@ -644,20 +651,19 @@ app('done','tool','🙋','다했어요',b=>{
   const out=ev=>{if(!m.contains(ev.target))close()},esc_=ev=>{if(ev.key==='Escape'){ev.stopPropagation();ev.preventDefault();close()}};
   setTimeout(()=>{document.addEventListener('pointerdown',out,true);document.addEventListener('keydown',esc_,true)},0);
   $$('[data-a]',m).forEach(y=>y.onclick=()=>{const a=y.dataset.a;
-   if(a==='abs'){const L=absentToday().slice();const j=L.indexOf(k);if(j>=0)L.splice(j,1);else L.push(k);DB.absent={d:ymd(),list:L.sort((p,q)=>p-q)};D.abs=absentToday()}
+   if(a==='abs'&&V){const j=D.abs.indexOf(k);if(j>=0)D.abs.splice(j,1);else{D.abs.push(k);D.abs.sort((p,q)=>p-q)}}
+   else if(a==='abs'){const L=absentToday().slice();const j=L.indexOf(k);if(j>=0)L.splice(j,1);else L.push(k);DB.absent={d:ymd(),list:L.sort((p,q)=>p-q)};D.abs=absentToday()}
    else if(a==='lat'){if(lt)delete t.later[k];else{t.later[k]=1;delete t.done[k]}}
    else{delete t.done[k];delete t.later[k]}
    save();close();draw()});
   const f=$('[data-a]',m);f&&f.focus()};
  draw()});
 function doneCells(D){const ab=D.abs||[];return D.tasks.map(t=>Array.from({length:N()},(_,i)=>{const n=i+1;
- return ab.includes(n)?'결석':(n in (t.done||{}))?'O'+(t.done[n]?' '+hmOf(t.done[n]):''):(t.later||{})[n]?'나중에':'미제출'}))}
-function doneHistory(){const L=DB.doneLog||{},D=doneDay(),days=[D.d,...Object.keys(L).filter(k=>k!==D.d).sort().reverse()];
- const show=d=>{const R=d===D.d?D:L[d],cells=doneCells(R);
-  modal(`<h3>📚 ${esc(d)} 다했어요 기록</h3><div class="dn-hist"><table><thead><tr><th>번호</th>${R.tasks.map((t,i)=>`<th>${i+1}. ${esc(t.t)||'과제'}</th>`).join('')}</tr></thead><tbody>${Array.from({length:N()},(_,i)=>`<tr><td>${esc(label(i+1))}</td>${cells.map(c=>`<td>${esc(c[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-   <div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="bk">날짜 고르기</button><button class="btn pri" type="button" id="x">닫기</button></div>`,(B,c)=>{$('#x',B).onclick=c;$('#bk',B).onclick=pick})};
- const pick=()=>modal(`<h3>📚 지난 기록</h3><div class="note">이 기기(드라이브에 연결했으면 드라이브)에 60일까지 남아요.</div><div class="dn-pick">${days.map(d=>`<button class="btn" type="button" data-d="${d}">${d===D.d?'오늘 ':''}${d}</button>`).join('')}</div><button class="btn pri" type="button" id="x">닫기</button>`,
-  (B,c)=>{$('#x',B).onclick=c;$$('[data-d]',B).forEach(y=>y.onclick=()=>show(y.dataset.d))});pick()}
+ return ab.includes(n)?'결석':(n in (t.done||{}))?'O':(t.later||{})[n]?'나중에':'미제출'}))}
+function doneHistory(go,cur){const L=DB.doneLog||{},today=ymd(),days=[today,...Object.keys(L).filter(k=>k!==today).sort().reverse()];
+ const cnt=d=>{const R=d===today?doneDay():L[d];return R?R.tasks.filter(t=>t.t||Object.keys(t.done||{}).length).map(t=>(t.t||'과제')+' '+Object.keys(t.done||{}).length+'명').join(' · '):''};
+ modal(`<h3>📚 지난 기록</h3><div class="note">날짜를 누르면 그날 기록을 다했어요 화면에 다시 불러와요. 이 기기(드라이브에 연결했으면 드라이브)에 60일까지 남아요.</div><div class="dn-pick">${days.map(d=>`<button class="btn ${(cur||today)===d?'pri':''}" type="button" data-d="${d}"><b>${d===today?'오늘 ':''}${d}</b><small>${esc(cnt(d))}</small></button>`).join('')}</div><button class="btn" type="button" id="x">닫기</button>`,
+  (B,c)=>{$('#x',B).onclick=c;$$('[data-d]',B).forEach(y=>y.onclick=()=>{c();go(y.dataset.d)})})}
 /* 구글 시트에 기록: 드라이브 저장과 같은 로그인(drive.file) — 이 앱이 만든 시트 파일 하나에, 과목(과제 이름의 '·' 앞)마다 탭, 한 줄 = 날짜·과제 */
 async function sfetch(url,opt={}){const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+GC.tok,'Content-Type':'application/json'},opt.headers||{})}));
  if(r.ok)return r.json();let m='';try{m=(await r.json()).error.message||''}catch(e){}
@@ -665,7 +671,7 @@ async function sfetch(url,opt={}){const r=await fetch(url,Object.assign({},opt,{
  if(r.status===403&&/has not been used|disabled|SERVICE_DISABLED/i.test(m))throw new Error('구글 시트 기능이 아직 꺼져 있어요(구글 클라우드에서 Google Sheets API 사용)');
  if(r.status===404)throw Object.assign(new Error('시트를 찾지 못했어요'),{nf:1});
  throw new Error('구글 시트 오류 ('+r.status+')')}
-async function doneRecord(){const D=doneDay(),tasks=D.tasks.filter(t=>t.t.trim());if(!tasks.length){toast('과제 이름을 먼저 적어 주세요',2600);return}
+async function doneRecord(D0){const D=D0||doneDay(),tasks=D.tasks.filter(t=>t.t.trim());if(!tasks.length){toast('과제 이름을 먼저 적어 주세요',2600);return}
  /* 시트 모양(2026-12-03 선생님 요청): A열 = A1 날짜 · A2 과제 · A3부터 학생, 기록 하나 = 한 열(B, C, …) — 1행 날짜, 2행 과제, 3행부터 칸 */
  const SH='https://sheets.googleapis.com/v4/spreadsheets',q=s=>"'"+s.replace(/'/g,"''")+"'";
  const colL=n=>{let t='';while(n>0){const m=(n-1)%26;t=String.fromCharCode(65+m)+t;n=Math.floor((n-1)/26)}return t};
