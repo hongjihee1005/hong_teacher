@@ -136,7 +136,7 @@ EASY_SRC = [
 ]
 
 # ---------------- 보통: 무게 제한 + 노 젓는 이 ----------------
-ROB = [('큰 로봇', 'robot3'), ('로봇', 'robot2'), ('꼬마 로봇', 'robot1'), ('아기 로봇', 'robot0')]
+ROB = [('빨강 로봇', 'robot-r'), ('파랑 로봇', 'robot-b'), ('노랑 로봇', 'robot-y')]
 BOX = [('짐 상자', 'box'), ('수박', 'melon'), ('짐 가방', 'bag')]
 
 def normal_pool(rng):
@@ -150,13 +150,7 @@ def normal_pool(rng):
         W = rng.choice(sorted(set([ws[0], ws[0] + ws[-1] - step, ws[-1] * 2, ws[0] + step, 100, 80])))
         if W < ws[0] or W >= sum(ws) + sum(bs): continue
         s = rng.choice([2, 3])
-        its = []
-        names = ROB[:] if nr <= 3 else ROB
-        for i, w in enumerate(ws):
-            n, k = names[min(i, 3)] if nr == 2 and i == 1 else names[i]
-            its.append(I(n, k, w=w, r=1))
-        if nr == 2: its[1] = I(*ROB[2], w=ws[1], r=1)   # 큰 로봇 + 꼬마 로봇
-        # 무게가 같으면 이름이 겹치지 않게
+        its = [I(ROB[i][0], ROB[i][1], w=w, r=1) for i, w in enumerate(ws)]
         for j, w in enumerate(bs): n, k = BOX[j]; its.append(I(n, k, w=w))
         p = {'it': its, 's': s, 'W': W, 'x': []}
         m = solve(p)
@@ -166,8 +160,8 @@ def normal_pool(rng):
 
 # ---------------- 도전: 무게 + 짝 ----------------
 CASTS = [   # (지키는 이들, 동물·물건들, 될 수 있는 짝)
-    ([('로봇 사공', 'robot2')], [('강아지', 'dog'), ('고양이', 'cat'), ('생선', 'fish'), ('소시지', 'sausage')], [('강아지', '고양이'), ('고양이', '생선'), ('강아지', '소시지')]),
-    ([('로봇 사공', 'robot2')], [('여우', 'fox'), ('닭', 'hen'), ('곡식 자루', 'grain'), ('강아지', 'dog')], [('여우', '닭'), ('닭', '곡식 자루'), ('강아지', '여우')]),
+    ([('로봇 사공', 'robot-b')], [('강아지', 'dog'), ('고양이', 'cat'), ('생선', 'fish'), ('소시지', 'sausage')], [('강아지', '고양이'), ('고양이', '생선'), ('강아지', '소시지')]),
+    ([('로봇 사공', 'robot-b')], [('여우', 'fox'), ('닭', 'hen'), ('곡식 자루', 'grain'), ('강아지', 'dog')], [('여우', '닭'), ('닭', '곡식 자루'), ('강아지', '여우')]),
     ([('농부', 'farmer')], [('고양이', 'cat'), ('쥐', 'mouse'), ('치즈', 'cheese'), ('생선', 'fish')], [('고양이', '쥐'), ('쥐', '치즈'), ('고양이', '생선')]),
     ([('뱃사공', 'man')], [('여우', 'fox'), ('토끼', 'rabbit'), ('당근', 'carrot'), ('닭', 'hen')], [('여우', '토끼'), ('토끼', '당근'), ('여우', '닭')]),
     ([('할머니', 'grandma')], [('곰', 'bear'), ('꿀단지', 'honey'), ('원숭이', 'monkey'), ('바나나', 'banana')], [('곰', '꿀단지'), ('원숭이', '바나나')]),
