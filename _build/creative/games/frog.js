@@ -85,11 +85,15 @@
       if (pills.some(function (p) { return p !== v && Math.abs(X(p) - X(v)) < 22 }) || pills.indexOf(v) >= 0) return;
       h += '<text class="fg-num" x="' + X(v) + '" y="' + G.numY + '" font-size="' + G.fs + '">' + v + '</text>';
     });
-    function pill(v, cls, txt) {
-      var w = Math.max(24, String(txt).length * (G.fs * .62) + 14), x = Math.max(2, Math.min(G.W - w - 2, X(v) - w / 2));
+    function pw(txt) { return Math.max(24, String(txt).length * (G.fs * .62) + 14) }
+    function pill(v, cls, txt, dx) {
+      var w = pw(txt), x = Math.max(2, Math.min(G.W - w - 2, X(v) - w / 2 + (dx || 0)));
       h += '<g class="' + cls + '"><rect x="' + x + '" y="' + (G.numY - G.fs - 3) + '" width="' + w + '" height="' + (G.fs + 9) + '" rx="' + ((G.fs + 9) / 2) + '"/><text x="' + (x + w / 2) + '" y="' + G.numY + '" font-size="' + G.fs + '">' + txt + '</text></g>';
     }
-    if (lv !== 'hard') { pill(start, 'fg-spill', start); pill(goal, 'fg-gpill', goal) }
+    if (lv !== 'hard') {   // 출발과 목표가 가까우면 두 이름표를 서로 밀어 겹치지 않게
+      var gap = (pw(start) + pw(goal)) / 2 + 3 - Math.abs(X(goal) - X(start)), sd = goal > start ? -1 : 1, push = gap > 0 ? gap / 2 : 0;
+      pill(start, 'fg-spill', start, sd * push); pill(goal, 'fg-gpill', goal, -sd * push);
+    }
     else { pill(0, 'fg-spill', 0); if (cursor != null && cursor !== 0) pill(cursor, 'fg-cpill', cursor) }
     // 도전: 개구리마다 앉은 연잎에 점
     if (lv === 'hard') {
@@ -147,7 +151,7 @@
     hop([[0, a, b]], function () {
       pos = b; trail.push([a, b]); drawPond(); easyStat();
       if (pos === P.t) {
-        solved = true;
+        solved = true; ctx.msg('');
         var f = P.s ? P.s + ' + ' + card + ' × ' + P.k + ' = ' + P.t : card + ' × ' + P.k + ' = ' + P.t;
         ctx.done((cb ? '이렇게 ' : '딱 닿았어요! ') + card + '칸씩 ' + P.k + '번 뛰었어요. (' + f + ')' + (cb ? '' : ' · 뛴 횟수 모두 ' + jumps + '번'), jumps);
         return;
@@ -194,7 +198,7 @@
     hop([[0, a, b]], function () {
       pos = b; trail.push([a, b]); drawPond(); normalStat();
       if (pos === P.t) {
-        solved = true; normalStat();
+        solved = true; normalStat(); ctx.msg('');
         ctx.done(auto ? '이렇게 ' + P.m + '번 만에 닿을 수 있어요.' : moves + '번 만에 목표에 닿았어요! (가장 적은 횟수 ' + P.m + '번)' + (moves === P.m ? ' 가장 적은 횟수로 해냈어요!' : ''), moves);
         return;
       }
@@ -209,7 +213,7 @@
     return '<div class="fg-legend">' + P.j.map(function (j, i) { return '<span class="fg-chip" style="--fc:' + FROG[i].c + '"><svg viewBox="-17 -33 34 35" width="26" height="27" aria-hidden="true">' + frogSvg(i, 0, 0, 1, 'fgL' + i) + '</svg>' + frogNm(i) + ' <b>' + j + '칸씩</b></span>' }).join('') + '</div>'
       + '<p class="fg-goal">' + (n === 2 ? '두' : '세') + ' 개구리가 0에서 함께 출발해요. 0 말고 <b>처음으로 모두 같이 앉는 연잎</b>은 어디일까요?</p>'
       + '<div class="fg-pond"></div>'
-      + '<div class="fg-pick"><button type="button" class="fg-btn fg-arr" data-k="-1" aria-label="왼쪽 연잎">◀</button><span class="fg-sel">고른 연잎 <b id="fgSel">?</b></span><button type="button" class="fg-btn fg-arr" data-k="1" aria-label="오른쪽 연잎">▶</button><button type="button" class="fg-go" id="fgOk" disabled>이 연잎이에요!</button></div>'
+      + '<div class="fg-pick"><button type="button" class="fg-btn fg-arr" data-k="-1" aria-label="왼쪽 연잎"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="fg-sel">고른 연잎 <b id="fgSel">?</b></span><button type="button" class="fg-btn fg-arr" data-k="1" aria-label="오른쪽 연잎"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fg-go" id="fgOk" disabled>이 연잎이에요!</button></div>'
       + '<div class="fg-bar"><span class="fg-stat" id="fgStat"></span><button type="button" class="fg-btn" id="fgAll">함께 한 번 뛰기</button></div>'
       + '<p class="fg-tip">연잎을 누르거나 ← → 키로 고르고 ‘이 연잎이에요!’(Enter)를 눌러요. ‘함께 한 번 뛰기’(스페이스 키)로 따라가 볼 수도 있어요. 개구리가 앉은 연잎에는 그 개구리 색 점이 남아요.</p>';
   }
