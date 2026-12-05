@@ -12,13 +12,14 @@
   function bat(w) { var c = String(w).slice(-1), k = c.charCodeAt(0); if (k >= 0xAC00 && k <= 0xD7A3) return (k - 0xAC00) % 28 !== 0; return '013678'.indexOf(c) >= 0 }
   function jo(w, a, b) { return w + (bat(w) ? a : b) }
   function nm(i) { return P.it[i].n }
-  function list(ix, last) {   // ㄱ, ㄴ와 ㄷ  (last: '와'/'과' 짝 — 기본 쉼표만)
+  function list(ix) {   // 'ㄱ' · 'ㄱ과 ㄴ' · 'ㄱ, ㄴ과 ㄷ'
     var ns = ix.map(nm); if (ns.length < 2) return ns.join('');
-    return ns.slice(0, -1).join(', ') + ', ' + ns[ns.length - 1];
+    return ns.slice(0, -2).map(function (n) { return n + ', ' }).join('') + jo(ns[ns.length - 2], '과', '와') + ' ' + ns[ns.length - 1];
   }
-  function guardTxt() {   // '농부가' / '할머니나 아이가'
+  function obj(s) { return s + (bat(s) ? '을' : '를') }
+  function guardTxt(bare) {   // '농부가' / '할머니나 아이가' (bare: 끝 조사 없이)
     var g = []; P.it.forEach(function (t, i) { if (t.g) g.push(t.n) });
-    var s = ''; g.forEach(function (n, k) { s += k < g.length - 1 ? jo(n, '이나 ', '나 ') : jo(n, '이', '가') }); return s;
+    var s = ''; g.forEach(function (n, k) { s += k < g.length - 1 ? jo(n, '이나 ', '나 ') : bare ? n : jo(n, '이', '가') }); return s;
   }
 
   /* ---------- 그림 (viewBox 0 0 48 48) ---------- */
@@ -98,7 +99,7 @@
     if (!grp.length) return '배에 아무도 타지 않았어요. 건널 것을 눌러 배에 태워요.';
     if (!grp.some(function (i) { return P.it[i].r })) {
       var rs = []; P.it.forEach(function (t, i) { if (t.r) rs.push(i) });
-      return '배를 저을 수 있는 것이 없어요. ' + jo(list(rs), '이나', '나').replace(/(이나|나)$/, '') + (rs.length > 1 ? ' 가운데 하나가' : jo('', '', '').length ? '' : (bat(nm(rs[0])) ? '이' : '가')) + ' 타야 해요.';
+      return '배를 저을 수 있는 것이 없어요. ' + (rs.length > 1 ? list(rs) + ' 가운데 하나가' : jo(nm(rs[0]), '이', '가')) + ' 타야 해요.';
     }
     var w = grp.reduce(function (s, i) { return s + P.it[i].w }, 0);
     if (P.W && w > P.W) return '배에 실은 무게가 ' + grp.map(function (i) { return P.it[i].w }).join(' + ') + ' = <b>' + w + ' kg</b>이에요. ' + P.W + ' kg까지만 실을 수 있어요.';
@@ -132,7 +133,7 @@
     var rs = []; P.it.forEach(function (t, i) { if (t.r) rs.push(i) });
     h += '<li>' + OAR + ' 노를 저을 수 있는 것: <b>' + list(rs) + '</b> — 배가 움직이려면 꼭 타야 해요.</li>';
     P.x.forEach(function (x, k) {
-      h += '<li class="rv-pair" data-k="' + k + '">' + guardTxt() + ' 없을 때 <b>' + jo(nm(x[0]), '과', '와') + ' ' + nm(x[1]) + '</b>' + jo('', '', '') + '를 한 강가에 두면 안 돼요. <span>(' + x[2] + ')</span></li>';
+      h += '<li class="rv-pair" data-k="' + k + '">' + guardTxt() + ' 없을 때 <b>' + jo(nm(x[0]), '과', '와') + ' ' + nm(x[1]) + '</b>' + (bat(nm(x[1])) ? '을' : '를') + ' 한 강가에 두면 안 돼요. <span>(' + x[2] + ')</span></li>';
     });
     return h;
   }
@@ -183,17 +184,20 @@
     var before = { side: side.slice(), boat: boat.slice(), at: at };
     var nside = side.slice(); boat.forEach(function (i) { nside[i] = 1 - at });
     var bad0 = bankOk(nside, 0), bad1 = bankOk(nside, 1);
+    var dur = calm() ? 0 : 900, bt = host.querySelector('#rvBoat');
+    bt.classList.add('rv-mv'); later(function () { bt.classList.remove('rv-mv') }, dur + 50);
     busy = true; hintSet = null; at = 1 - at; side = nside; ctx.msg(''); paint();
-    var dur = calm() ? 0 : 900;
     later(function () {
       if (!alive()) return;
       if (bad0 >= 0 || bad1 >= 0) {
         var bk = bad0 >= 0 ? 0 : 1, pk = bad0 >= 0 ? bad0 : bad1, x = P.x[pk];
-        ctx.msg('앗! ' + (bk ? '건너편' : '이쪽') + ' 강가에 ' + guardTxt() + ' 없이 <b>' + jo(nm(x[0]), '과', '와') + ' ' + nm(x[1]) + '</b>' + (bat(nm(x[1])) ? '이' : '가') + ' 함께 남았어요. ' + x[2] + ' 건너기 전으로 돌아가요.', 'bad');
+        ctx.msg('앗! ' + (bk ? '건너편' : '이쪽') + ' 강가에 ' + guardTxt(1) + ' 없이 <b>' + jo(nm(x[0]), '과', '와') + ' ' + nm(x[1]) + '</b>' + (bat(nm(x[1])) ? '이' : '가') + ' 함께 남았어요. ' + x[2] + ' 건너기 전으로 돌아가요.', 'bad');
         paint(pk, bk);
         later(function () {
           if (!alive()) return;
-          side = before.side; boat = before.boat; at = before.at; busy = false; paint();
+          bt.classList.add('rv-mv'); later(function () { bt.classList.remove('rv-mv') }, dur + 50);
+          side = before.side; boat = before.boat; at = before.at; paint();
+          later(function () { busy = false; if (alive()) paint() }, dur);
         }, calm() ? 1400 : 1700);
         return;
       }
@@ -236,7 +240,7 @@
       var w = path(side, at); if (!w || !w.length) return false;
       var g = w[0]; hintSet = g.slice();
       paint();
-      ctx.msg('💡 <b>' + list(g) + '</b>' + (g.length > 1 ? jo('', '', '') + '을(를)'.slice(0, 0) + ' 함께' : '') + ' 태우고 건너 보세요. (여기서부터 가장 적게: ' + w.length + '번)');
+      ctx.msg('💡 <b>' + list(g) + '</b>' + (bat(nm(g[g.length - 1])) ? '을' : '를') + (g.length > 1 ? ' 함께' : '') + ' 태우고 건너 보세요. (여기서부터 가장 적게: ' + w.length + '번)');
       return true;
     },
     reveal: function () {   // 지금 상태에서 가장 적은 길로 저절로 건너 보임

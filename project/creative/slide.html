@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cr-btn:hover{border-color:var(--acc)}
 .cr-btn.go{background:var(--acc);border-color:var(--acc);color:#fff;font-family:var(--display);font-size:19px}
 .cr-host{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:200px}
-.cr-msg{margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
+.cr-msg{text-wrap:pretty;margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
 .cr-msg.ok{color:var(--ok)}.cr-msg.bad{color:var(--bad)}
 .cr-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:10px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--ok) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
 .cr-done[hidden]{display:none}
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sl-goal{margin:0;text-align:center;color:var(--soft)}
 .sl-goal b{font-family:var(--display);font-weight:400;font-size:1.2em;color:var(--acc)}
 .sl-wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 26px;width:100%}
-.sl-board{--sz:min(86vw,calc(var(--w) * 118px),calc(54vh * var(--w) / var(--h)));position:relative;width:var(--sz);aspect-ratio:var(--w)/var(--h);padding:0;border:6px solid color-mix(in srgb,var(--acc) 55%,#6b5a4c);border-radius:20px;background:color-mix(in srgb,var(--line) 40%,var(--bg));box-sizing:content-box;touch-action:manipulation}
+.sl-board{--sz:min(86vw,calc(var(--w) * 118px),calc(54vh * var(--w) / var(--h)));position:relative;width:var(--sz);height:calc(var(--sz) * var(--h) / var(--w));padding:0;border:6px solid color-mix(in srgb,var(--acc) 55%,#6b5a4c);border-radius:20px;background:color-mix(in srgb,var(--line) 40%,var(--bg));box-sizing:content-box;touch-action:manipulation}
 .sl-tile{position:absolute;left:0;top:0;width:calc(100% / var(--w));height:calc(100% / var(--h));padding:4px;border:0;background:none;cursor:pointer;font:inherit;transform:translate(calc(var(--x) * 100%),calc(var(--y) * 100%));transition:transform .16s ease-out}
 .sl-tile span{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:14px;background:var(--paper);border:3px solid color-mix(in srgb,var(--acc) 50%,var(--line));color:var(--acc);font-family:var(--display);font-size:calc(var(--sz) / var(--w) * .42);line-height:1;box-shadow:inset 0 -5px 0 color-mix(in srgb,var(--acc) 18%,transparent)}
 .sl-tile.sl-home span{background:color-mix(in srgb,var(--ok) 13%,var(--paper));border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:color-mix(in srgb,var(--ok) 70%,var(--ink))}
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .cr-how{padding:5px 14px;margin-bottom:10px}.cr-how summary{font-size:17px}
  .cr-lv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;row-gap:1px;padding:7px 12px;border-width:2px;border-radius:14px}
  .cr-lv b{font-size:clamp(18px,1.6vw,22px)}
- .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+ .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
  .cr-lv .cr-rec{justify-self:start}
  .cr-lv .cr-cnt{grid-column:3;grid-row:1;justify-self:end;font-size:13px;margin:0}
  .cr-nums{margin-top:8px}
@@ -2250,7 +2250,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
     },
     hint: function () {   // 가장 적은 길에서 지금 밀 조각 하나를 빛냄
       if (solved || auto) return false;
-      var path = solve(st, 1500);
+      var path = solve(st, 1200);
       if (!path || !path.length) { ctx.msg('지금 배치는 많이 섞여서 길을 찾기 어려워요. 🔄 처음부터를 눌러 다시 해 보세요.', 'bad'); return false }
       hintT = path[0]; paint();
       ctx.msg('💡 빛나는 ' + path[0] + '번 조각을 밀어 보세요. (여기서부터 가장 적게: ' + path.length + '번)');
@@ -2259,7 +2259,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
     reveal: function () {   // 지금 배치에서 가장 적은 길로 저절로 밀어 보여 줌
       if (solved || auto) return;
       hintT = 0;
-      var path = solve(st, 1500);
+      var path = solve(st, 1200);
       if (!path) {   // 너무 멀면 처음 배치로 돌려서
         st = P.s.slice(); moves = 0; hist = []; paint(); path = P.sol.slice();
         ctx.msg('처음 배치로 돌려서 가장 적은 횟수로 미는 방법을 보여 줄게요…');
@@ -2300,7 +2300,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   var ctx = {
     msg: function (t, k) { var m = $('crMsg'); m.innerHTML = t || ''; m.className = 'cr-msg' + (k ? ' ' + k : '') },
     done: function (t, score) {   // score: 작을수록 좋은 기록(움직인 횟수 등), 없어도 됨
-      if (solved) return; solved = true;
+      if (solved) return; solved = true; ctx.msg('');
       var key = cur.lv + '-' + cur.no, old = mine[key];
       if (!used.ans) { var r = { d: 1 }; if (score != null) r.b = old && old.b != null ? Math.min(old.b, score) : score; mine[key] = r; save(KEY, rec) }
       $('crDoneT').innerHTML = (t || '') + (used.ans ? ' <small>(정답 보기를 써서 기록은 남지 않아요)</small>' : used.hint ? ' <small>(힌트 ' + used.hint + '번)</small>' : '');
@@ -2320,9 +2320,9 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   }
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
-  $('crReset').addEventListener('click', function () { open(cur.lv, cur.no) });
-  $('crHint').addEventListener('click', function () { if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
-  $('crAns').addEventListener('click', function () { if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
+  $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });
+  $('crHint').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
+  $('crAns').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
   $('crNext').addEventListener('click', function () {
     if (cur.no < list().length) open(cur.lv, cur.no + 1);
     else { var i = D.levels.map(function (l) { return l.id }).indexOf(cur.lv); if (i < D.levels.length - 1) open(D.levels[i + 1].id, 1) }

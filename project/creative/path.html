@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cr-btn:hover{border-color:var(--acc)}
 .cr-btn.go{background:var(--acc);border-color:var(--acc);color:#fff;font-family:var(--display);font-size:19px}
 .cr-host{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:200px}
-.cr-msg{margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
+.cr-msg{text-wrap:pretty;margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
 .cr-msg.ok{color:var(--ok)}.cr-msg.bad{color:var(--bad)}
 .cr-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:10px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--ok) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
 .cr-done[hidden]{display:none}
@@ -64,7 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ph-lines line{stroke:var(--acc);stroke-width:.2;stroke-linecap:round;opacity:.55}
 .ph-grid{position:relative;display:grid;grid-template-columns:repeat(var(--n),var(--c));touch-action:none;user-select:none;-webkit-user-select:none}
 .ph-cell{position:relative;width:var(--c);height:var(--c);padding:0;border:1px solid color-mix(in srgb,var(--line) 80%,var(--ink) 20%);background:transparent;display:grid;place-items:center;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ph-v{display:grid;place-items:center;width:72%;height:72%;border-radius:50%;font-family:var(--display);font-weight:400;font-size:calc(var(--c)*.4);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.ph-v{display:grid;place-items:center;width:76%;height:76%;border-radius:50%;font-family:var(--display);font-weight:400;font-size:calc(var(--c)*.36);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
 .ph-cell.ph-has .ph-v{background:var(--paper);border:2.5px solid var(--acc)}
 .ph-cell.ph-giv .ph-v{background:var(--acc);border-color:var(--acc);color:#fff}
 .ph-cell.ph-bad .ph-v{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .cr-how{padding:5px 14px;margin-bottom:10px}.cr-how summary{font-size:17px}
  .cr-lv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;row-gap:1px;padding:7px 12px;border-width:2px;border-radius:14px}
  .cr-lv b{font-size:clamp(18px,1.6vw,22px)}
- .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+ .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
  .cr-lv .cr-rec{justify-self:start}
  .cr-lv .cr-cnt{grid-column:3;grid-row:1;justify-self:end;font-size:13px;margin:0}
  .cr-nums{margin-top:8px}
@@ -2116,7 +2116,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 <nav class="cr-gnav" aria-label="다른 창의수학게임"><a href="magic.html">마방진</a><a href="tangram.html">칠교놀이</a><a href="kenken.html">계산 스도쿠</a><a href="hanoi.html">하노이 탑</a><a href="nonogram.html">네모 로직</a><a href="make.html">목표 수 만들기</a><a href="balance.html">저울 퍼즐</a><a href="match.html">성냥개비 식 고치기</a><a href="pento.html">펜토미노 채우기</a><a href="nim.html">님 게임</a><a href="blocks.html">쌓기나무</a><a href="water.html">물통 옮기기</a><a href="baseball.html">숫자 야구</a><a href="pizza.html">분수 피자 가게</a><a href="frog.html">수직선 개구리</a><a href="kakuro.html">덧셈 십자말</a><a href="pyramid.html">수 피라미드</a><a href="path.html" aria-current="page">수 잇기 길</a><a href="lights.html">불 끄기</a><a href="slide.html">숫자 밀기</a><a href="river.html">강 건너기</a></nav>
 <h1>🧭 수 잇기 길</h1>
 <p class="sub">판 위에 1부터 마지막 수까지 한 줄로 이어지는 길이 숨어 있어요. 이웃한 수는 가로나 세로로 맞닿아 있어요. 빈칸에 알맞은 수를 넣어 길을 이어 보세요.</p>
-<details class="cr-how"><summary>이렇게 해요</summary><ul><li>칸을 누르고 수를 넣어요. 모든 칸을 한 번씩 지나는 길이에요.</li><li>1 다음 2, 2 다음 3 … 이어진 수는 <b>가로나 세로로 이웃한 칸</b>에 있어요(대각선은 안 돼요).</li><li>💡 실마리: 이미 있는 두 수 사이에 칸이 몇 개 필요한지 세어 보세요. 5와 8 사이에는 6, 7 두 칸이 있어야 해요.</li></ul></details>
+<details class="cr-how"><summary>이렇게 해요</summary><ul><li>칸을 누르고 수를 넣어요. 모든 칸을 한 번씩 지나는 길이에요.</li><li>1 다음 2, 2 다음 3 … 이어진 수는 <b>가로나 세로로 이웃한 칸</b>에 있어요(대각선은 안 돼요).</li><li><b>수가 있는 칸</b>을 누른 뒤 이웃한 빈칸을 누르거나 손가락으로 끌면 이어지는 수가 저절로 들어가요.</li><li>💡 실마리: 이미 있는 두 수 사이에 칸이 몇 개 필요한지 세어 보세요. 5와 8 사이에는 6, 7 두 칸이 있어야 해요.</li></ul></details>
 <div class="cr-levels" id="crLevels" role="tablist" aria-label="단계"></div>
 <div class="cr-nums" id="crNums" aria-label="문제 번호"></div>
 <section class="cr-play" id="crPlay" aria-live="polite">
@@ -2146,7 +2146,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
       h += '<button type="button" class="ph-cell' + (given(i) ? ' ph-giv' : '') + '" data-i="' + i + '" aria-label="' + (((i / n) | 0) + 1) + '째 줄 ' + (i % n + 1) + '째 칸"><b class="ph-v"></b></button>';
     h += '</div></div><div class="ph-pad">';
     for (var d = 1; d <= 10; d++) h += '<button type="button" class="ph-num" data-d="' + (d % 10) + '">' + (d % 10) + '</button>';
-    h += '<button type="button" class="ph-num ph-txt" data-d="back" aria-label="한 글자 지우기">⌫</button><button type="button" class="ph-num ph-txt" data-d="clear">칸 비우기</button></div>' +
+    h += '<button type="button" class="ph-num ph-txt" data-d="back">한 글자 지우기</button><button type="button" class="ph-num ph-txt" data-d="clear">칸 비우기</button></div>' +
       '<p class="ph-tip">칸을 누르고 수를 넣어요(두 자리 수는 숫자를 차례로). <b>수가 있는 칸</b>을 누른 뒤 이웃한 빈칸을 누르거나 끌면 이어지는 수가 저절로 들어가요. 키보드: 숫자 · 방향키 · Backspace</p>';
     host.innerHTML = h; paint();
   }
@@ -2214,7 +2214,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
     if (!drag || solved || busy) return;
     var i = cellAt(e.clientX, e.clientY); if (i < 0 || i === drag.last || !adj(drag.last, i)) return;
     var v = vals[drag.last];
-    if (vals[i] && drag.dir && vals[i] === v + drag.dir) { drag.last = i; sel = i; paint(); return }   // 있던 수를 따라 지나감
+    if (vals[i] && Math.abs(vals[i] - v) === 1 && (!drag.dir || vals[i] === v + drag.dir)) { drag.dir = vals[i] - v; drag.last = i; sel = i; paint(); return }   // 있던 수를 따라 지나감
     var w = follow(drag.last, i, drag.dir);
     if (!w) return;
     if (!drag.dir) drag.dir = w - v;
@@ -2309,7 +2309,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   var ctx = {
     msg: function (t, k) { var m = $('crMsg'); m.innerHTML = t || ''; m.className = 'cr-msg' + (k ? ' ' + k : '') },
     done: function (t, score) {   // score: 작을수록 좋은 기록(움직인 횟수 등), 없어도 됨
-      if (solved) return; solved = true;
+      if (solved) return; solved = true; ctx.msg('');
       var key = cur.lv + '-' + cur.no, old = mine[key];
       if (!used.ans) { var r = { d: 1 }; if (score != null) r.b = old && old.b != null ? Math.min(old.b, score) : score; mine[key] = r; save(KEY, rec) }
       $('crDoneT').innerHTML = (t || '') + (used.ans ? ' <small>(정답 보기를 써서 기록은 남지 않아요)</small>' : used.hint ? ' <small>(힌트 ' + used.hint + '번)</small>' : '');
@@ -2329,9 +2329,9 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   }
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
-  $('crReset').addEventListener('click', function () { open(cur.lv, cur.no) });
-  $('crHint').addEventListener('click', function () { if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
-  $('crAns').addEventListener('click', function () { if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
+  $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });
+  $('crHint').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
+  $('crAns').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
   $('crNext').addEventListener('click', function () {
     if (cur.no < list().length) open(cur.lv, cur.no + 1);
     else { var i = D.levels.map(function (l) { return l.id }).indexOf(cur.lv); if (i < D.levels.length - 1) open(D.levels[i + 1].id, 1) }

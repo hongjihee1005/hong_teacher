@@ -15,7 +15,7 @@
       h += '<button type="button" class="ph-cell' + (given(i) ? ' ph-giv' : '') + '" data-i="' + i + '" aria-label="' + (((i / n) | 0) + 1) + '째 줄 ' + (i % n + 1) + '째 칸"><b class="ph-v"></b></button>';
     h += '</div></div><div class="ph-pad">';
     for (var d = 1; d <= 10; d++) h += '<button type="button" class="ph-num" data-d="' + (d % 10) + '">' + (d % 10) + '</button>';
-    h += '<button type="button" class="ph-num ph-txt" data-d="back" aria-label="한 글자 지우기">⌫</button><button type="button" class="ph-num ph-txt" data-d="clear">칸 비우기</button></div>' +
+    h += '<button type="button" class="ph-num ph-txt" data-d="back">한 글자 지우기</button><button type="button" class="ph-num ph-txt" data-d="clear">칸 비우기</button></div>' +
       '<p class="ph-tip">칸을 누르고 수를 넣어요(두 자리 수는 숫자를 차례로). <b>수가 있는 칸</b>을 누른 뒤 이웃한 빈칸을 누르거나 끌면 이어지는 수가 저절로 들어가요. 키보드: 숫자 · 방향키 · Backspace</p>';
     host.innerHTML = h; paint();
   }
@@ -83,7 +83,7 @@
     if (!drag || solved || busy) return;
     var i = cellAt(e.clientX, e.clientY); if (i < 0 || i === drag.last || !adj(drag.last, i)) return;
     var v = vals[drag.last];
-    if (vals[i] && drag.dir && vals[i] === v + drag.dir) { drag.last = i; sel = i; paint(); return }   // 있던 수를 따라 지나감
+    if (vals[i] && Math.abs(vals[i] - v) === 1 && (!drag.dir || vals[i] === v + drag.dir)) { drag.dir = vals[i] - v; drag.last = i; sel = i; paint(); return }   // 있던 수를 따라 지나감
     var w = follow(drag.last, i, drag.dir);
     if (!w) return;
     if (!drag.dir) drag.dir = w - v;

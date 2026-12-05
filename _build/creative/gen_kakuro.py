@@ -91,30 +91,47 @@ def logic_solve(R, C, white, rs, sums):
     if dom and all(len(d) == 1 for d in dom.values()): return {i: next(iter(d)) for i, d in dom.items()}, rounds
     return None, rounds
 
+from itertools import combinations
+COMBO = {}
+for _n in range(2, 10):
+    for _c in combinations(range(1, 10), _n):
+        COMBO.setdefault((_n, sum(_c)), []).append(sum(1 << d for d in _c))
+_MEMO = {}
+
+def run_allowed(t, doms):
+    """묶음 하나: 칸마다 후보(비트) → 합 t를 만드는 방법에 쓰이는 수만 남긴 후보"""
+    key = (t, doms)
+    if key in _MEMO: return _MEMO[key]
+    n = len(doms); allowed = [0] * n
+    for M in COMBO.get((n, t), ()):
+        if any(not (d & M) for d in doms): continue
+        pick = [0] * n
+        def go(p, left):
+            if p == n:
+                for q in range(n): allowed[q] |= pick[q]
+                return
+            m = doms[p] & left
+            while m:
+                b = m & -m; m ^= b
+                pick[p] = b; go(p + 1, left ^ b)
+        go(0, M)
+    res = tuple(allowed); _MEMO[key] = res
+    return res
+
 def propagate(R, C, white, rs, sums):
-    dom = {i: set(range(1, 10)) for i in range(R * C) if white[i]}
+    """후보를 지울 수 없을 때까지 되풀이. ({칸: 후보 집합}, 되풀이 횟수)"""
+    dom = {i: 0b1111111110 for i in range(R * C) if white[i]}
     rounds = 0
     while True:
         rounds += 1; changed = False
         for k, (cs, _, _) in enumerate(rs):
-            t = sums[k]; allowed = [set() for _ in cs]
-            def go(p, used, s, pick):
-                if p == len(cs):
-                    if s == t:
-                        for q, v in enumerate(pick): allowed[q].add(v)
-                    return
-                rem = len(cs) - p - 1
-                for v in dom[cs[p]]:
-                    if v in used: continue
-                    ns = s + v
-                    if ns + rem > t or ns + 9 * rem < t: continue
-                    go(p + 1, used | {v}, ns, pick + [v])
-            go(0, frozenset(), 0, [])
+            al = run_allowed(sums[k], tuple(dom[i] for i in cs))
             for q, i in enumerate(cs):
-                if dom[i] - allowed[q]: dom[i] &= allowed[q]; changed = True
-                if not dom[i]: return None, rounds
+                nd = dom[i] & al[q]
+                if nd != dom[i]: dom[i] = nd; changed = True
+                if not nd: return None, rounds
         if not changed: break
-    return dom, rounds
+    return {i: {d for d in range(1, 10) if m >> d & 1} for i, m in dom.items()}, rounds
 
 def improve(rng, R, C, white, rs, val, maxd, iters):
     """찍지 않고 풀리도록 칸의 수를 하나씩 바꿔 봄(남은 후보 수가 줄거나 같으면 받아들임)"""

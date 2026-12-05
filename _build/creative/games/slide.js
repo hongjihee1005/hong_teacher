@@ -118,7 +118,7 @@
     },
     hint: function () {   // 가장 적은 길에서 지금 밀 조각 하나를 빛냄
       if (solved || auto) return false;
-      var path = solve(st, 1500);
+      var path = solve(st, 1200);
       if (!path || !path.length) { ctx.msg('지금 배치는 많이 섞여서 길을 찾기 어려워요. 🔄 처음부터를 눌러 다시 해 보세요.', 'bad'); return false }
       hintT = path[0]; paint();
       ctx.msg('💡 빛나는 ' + path[0] + '번 조각을 밀어 보세요. (여기서부터 가장 적게: ' + path.length + '번)');
@@ -127,7 +127,7 @@
     reveal: function () {   // 지금 배치에서 가장 적은 길로 저절로 밀어 보여 줌
       if (solved || auto) return;
       hintT = 0;
-      var path = solve(st, 1500);
+      var path = solve(st, 1200);
       if (!path) {   // 너무 멀면 처음 배치로 돌려서
         st = P.s.slice(); moves = 0; hist = []; paint(); path = P.sol.slice();
         ctx.msg('처음 배치로 돌려서 가장 적은 횟수로 미는 방법을 보여 줄게요…');
