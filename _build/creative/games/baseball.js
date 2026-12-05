@@ -32,7 +32,7 @@
     h += '</div><div class="nb-pad">';
     for (i = 0; i < digs.length; i++) h += '<button type="button" class="nb-key" data-d="' + digs[i] + '">' + digs[i] + '</button>';
     h += '</div><div class="nb-acts"><button type="button" class="nb-act" id="nbDel">지우기</button><button type="button" class="nb-act nb-go" id="nbGo">던지기</button></div>'
-      + '<p class="nb-tip">키보드: 숫자 · 지우기 Backspace · 던지기 Enter</p></div>'
+      + '<p class="nb-say" id="nbSay" aria-live="polite"></p><p class="nb-tip">키보드: 숫자 · 지우기 Backspace · 던지기 Enter</p></div>'
       + '<div class="nb-right"><div class="nb-logbox"><table class="nb-log"><thead><tr><th>번</th><th>던진 수</th><th>결과</th></tr></thead><tbody id="nbLog"></tbody></table><p class="nb-empty" id="nbEmpty">아직 던진 수가 없어요. 아무 수나 던져 보세요!</p></div>'
       + '<div class="nb-memo"><p class="nb-mt">메모판 <small>누를 때마다 모름 → 없음 → 있음</small></p><div class="nb-mgrid">';
     for (i = 0; i <= 9; i++) h += '<button type="button" class="nb-m" data-m="' + i + '"' + (digs.indexOf(String(i)) < 0 ? ' hidden' : '') + '>' + i + '</button>';
@@ -56,20 +56,21 @@
     });
     if (solved) host.querySelectorAll('.nb-card').forEach(function (el, i) { el.textContent = P.a[i]; el.classList.add('nb-open') });
   }
+  function say(t) { var el = host.querySelector('#nbSay'); if (el) el.textContent = t || '' }   // 입력 잘못은 입력 칸 바로 아래에
   function push(d) {
     if (solved) return;
-    if (digs.indexOf(d) < 0) { ctx.msg('이 단계에서는 ' + digs[0] + '부터 9까지의 숫자만 써요.', 'bad'); return }
-    if (cur.length >= P.n) { ctx.msg('숫자 ' + P.n + '개를 다 넣었어요. 던지기를 누르거나 지우기로 고쳐요.', 'bad'); return }
-    if (cur.indexOf(d) >= 0) { ctx.msg('같은 숫자는 두 번 쓸 수 없어요. 숫자가 모두 달라야 해요.', 'bad'); return }
-    if (d === '0' && !cur.length) { ctx.msg('맨 앞(' + placeName(0) + ')에는 0을 쓸 수 없어요.', 'bad'); return }
-    cur += d; ctx.msg(''); paint();
+    if (digs.indexOf(d) < 0) { say('이 단계에서는 ' + digs[0] + '부터 9까지의 숫자만 써요.'); return }
+    if (cur.length >= P.n) { say('숫자 ' + P.n + '개를 다 넣었어요. 던지기를 누르거나 지우기로 고쳐요.'); return }
+    if (cur.indexOf(d) >= 0) { say('같은 숫자는 두 번 쓸 수 없어요. 숫자가 모두 달라야 해요.'); return }
+    if (d === '0' && !cur.length) { say('맨 앞(' + placeName(0) + ')에는 0을 쓸 수 없어요.'); return }
+    cur += d; say(''); paint();
   }
-  function del() { if (solved || !cur) return; cur = cur.slice(0, -1); ctx.msg(''); paint() }
+  function del() { if (solved || !cur) return; cur = cur.slice(0, -1); say(''); paint() }
   function shoot() {
     if (solved) return;
-    if (cur.length !== P.n) { ctx.msg('숫자 ' + P.n + '개를 넣어야 던질 수 있어요.', 'bad'); return }
-    for (var k = 0; k < log.length; k++) if (log[k].g === cur) { ctx.msg(jo(cur, '은', '는') + ' 이미 던진 수예요. 기록 표를 살펴보세요.', 'bad'); return }
-    var r = judge(P.a, cur); log.push({ g: cur, s: r[0], b: r[1] }); var g = cur; cur = '';
+    if (cur.length !== P.n) { say('숫자 ' + P.n + '개를 넣어야 던질 수 있어요.'); return }
+    for (var k = 0; k < log.length; k++) if (log[k].g === cur) { say(jo(cur, '은', '는') + ' 이미 던진 수예요. 기록 표를 살펴보세요.'); return }
+    say(''); var r = judge(P.a, cur); log.push({ g: cur, s: r[0], b: r[1] }); var g = cur; cur = '';
     if (r[0] === P.n) { solved = true; paint(); ctx.msg(''); ctx.done(log.length + '번 만에 맞혔어요! 숨은 수는 <b>' + jo(P.a, '</b>이었어요.', '</b>였어요.'), log.length); return }
     ctx.msg(g + ' → <b>' + resText(r[0], r[1]) + '</b>' + (r[0] || r[1] ? '' : ' — ' + jo(g.split('').join(', '), '은', '는') + ' 모두 숨은 수에 없어요.'), '');
     paint();
