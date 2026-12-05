@@ -173,7 +173,8 @@ def normal_pool(rng):
         if nr + nb < 3 or nr + nb > 5: continue
         step = rng.choice([10, 10, 5])
         ws = sorted((rng.randrange(2, 9) * 10 if step == 10 else rng.randrange(4, 18) * 5 for _ in range(nr)), reverse=True)
-        bs = [rng.randrange(1, 5) * 10 if step == 10 else rng.randrange(2, 9) * 5 for _ in range(nb)]
+        BW = {10: [[10, 20, 30, 40], [10], [10, 20]], 5: [[10, 15, 20, 25, 30, 35, 40], [5, 10], [10, 15, 20]]}[step]   # 짐 상자·수박·짐 가방(말이 되는 무게)
+        bs = [rng.choice(BW[j]) for j in range(nb)]
         W = rng.choice(sorted(set([ws[0], ws[0] + ws[-1] - step, ws[-1] * 2, ws[0] + step, 100, 80])))
         if W < ws[0] or W >= sum(ws) + sum(bs): continue
         s = rng.choice([2, 3])
@@ -186,35 +187,38 @@ def normal_pool(rng):
     return out
 
 # ---------------- 도전: 무게 + 짝 ----------------
-WT = {'bear': (5, 7), 'dog': (3, 5), 'fox': (3, 4), 'monkey': (3, 4), 'cat': (2, 3), 'rabbit': (2, 3), 'hen': (1, 2), 'mouse': (1, 1),
-      'grain': (2, 3), 'honey': (1, 2), 'fish': (1, 2), 'sausage': (1, 1), 'cheese': (1, 1), 'carrot': (1, 1), 'banana': (1, 1), 'bone': (1, 1)}   # ×10 kg, 큰 동물이 더 무겁게
+WT = {'bear': [150, 180, 200], 'dog': [15, 20, 25, 30], 'fox': [10], 'monkey': [15, 20], 'cat': [5], 'rabbit': [5], 'hen': [5],
+      'grain': [20, 30], 'honey': [10], 'fish': [5]}   # kg, 실제에 가깝게(쥐·치즈·바나나·뼈다귀·당근·소시지처럼 아주 가벼운 것은 무게 문제에 넣지 않음)
 
 def hard_pool(rng):
     out = []
-    for _ in range(30000):
+    for _ in range(60000):
         k = rng.choice([3, 3, 4])
-        rowi = rng.choice([None, None, 0])
-        kinds = [x for x in NAME if x not in FREE]
+        rowi = rng.choice([None, 0, 0])
+        kinds = [x for x in NAME if x in WT]
         ch = rng.sample(kinds, k)
         if rowi is not None:
-            ra = [x for x in ANIMAL_ROW if x not in ch]
+            ra = [x for x in ANIMAL_ROW if x not in ch and x in WT]
             if not ra: continue
             ch[0] = rng.choice(ra)
         if len(set(ch)) < k: continue
         es = [(a, b) for a, b in itertools.combinations(range(k), 2) if rel(ch[a], ch[b])]
         if not es: continue
-        g = rng.choice(GUARD + [('로봇 사공', 'robot-b')]); gw = rng.randrange(4, 9) * 10
+        g = rng.choice(GUARD + [('로봇 사공', 'robot-b')]); gw = rng.choice([40, 50, 60, 70, 80] if g[1] == 'robot-b' else [60, 70, 80])
         its = [I(g[0], g[1], w=gw, r=1, g=1)]
+        if k == 3 and rng.random() < .5: its.append(I('아이', 'kid', w=rng.choice([25, 30, 35]), r=1, g=1))   # 둘째 지키는 이
         for i, x in enumerate(ch):
-            lo, hi = WT[x]; w = rng.randrange(lo, hi + 1) * 10
+            w = rng.choice(WT[x])
             its.append(I(NAME[x], x, w=w, r=1 if i == rowi else 0))
-        rest = sorted(t['w'] for t in its[1:])
-        W = rng.choice([gw + rest[0], gw + rest[-1], gw + rest[0] + rest[1], max(gw, rest[-1] + rest[0]) + 10, gw + 20, gw + 10])
-        s = rng.choice([2, 3, 3])
+        rest = sorted(t['w'] for t in its[1:]); light = min(t['w'] for t in its if t['r'])
+        W = rng.choice([gw + rest[0], gw + rest[-1], gw + rest[0] + rest[1], max(gw, rest[-1] + rest[0]) + 10, gw + 20, gw + 10, gw, gw + 5, light + rest[-1], light + rest[1]])
+        if W < light: continue
+        s = rng.choice([2, 3, 3, 3])
         if W >= sum(t['w'] for t in its): continue
         p = P(its, s, W, [(NAME[ch[a]], NAME[ch[b]]) for a, b in es])
         m = solve(p)
         if m is None or not 7 <= m <= 17: continue
+        if solve(p | {'W': 0}) == m: continue   # 무게 제한이 실제로 길을 바꾸는 문제만
         out.append(p | {'m': m})
     return out
 
