@@ -1,0 +1,59 @@
+/* 분수 피자 가게 */
+.pz-top{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,1.6fr);gap:clamp(10px,1.6vw,18px);width:100%;max-width:1040px}
+.pz-order{position:relative;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;padding:14px 14px 16px;border:2px dashed color-mix(in srgb,var(--acc) 55%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--acc) 7%,var(--paper))}
+.pz-oh{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;font-size:16px;color:var(--soft)}
+.pz-tag{font-family:var(--display);font-size:15px;color:#fff;background:var(--acc);border-radius:999px;padding:1px 10px}
+.pz-ov{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;font-family:var(--display);font-size:clamp(30px,3.6vw,40px);color:var(--ink);line-height:1}
+.pz-term{display:inline-flex;align-items:center;gap:4px}
+.pz-ov i,.pz-av i{font-style:normal;font-size:.55em;color:var(--soft);margin-left:2px}
+.pz-lim{font-size:16px;text-align:center;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:3px 10px}
+.pz-lim b{color:var(--bad);font-family:var(--display);font-weight:400;font-size:1.15em}
+/* 분수: 분자 위, 분모 아래 */
+.pz-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-family:var(--display);margin:0 1px}
+.pz-fr>span{padding:0 .14em;min-width:.9em;text-align:center}
+.pz-fr>span:first-child{border-bottom:.08em solid currentColor;padding-bottom:.06em}
+.pz-fr>span:last-child{padding-top:.06em}
+.pz-ov .pz-fr{font-size:.82em}
+.pz-mx{display:inline-flex;align-items:center;gap:.08em}
+.pz-plus,.pz-eq{margin:0 .18em;color:var(--soft)}
+/* 상자 */
+.pz-boxw{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pz-box{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;min-height:128px;padding:20px 10px 10px;border:3px solid #B88A55;border-radius:6px 6px 14px 14px;background:color-mix(in srgb,#E8C99A 55%,var(--paper))}
+.pz-box::before{content:'';position:absolute;left:-3px;right:-3px;top:-3px;height:12px;background:#B88A55;border-radius:6px 6px 0 0}
+.pz-bempty{margin:0;color:var(--soft);font-size:16px}
+.pz-bp{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pz-bw{width:clamp(78px,9vw,100px)}
+.pz-bc{font-family:var(--display);font-size:17px;color:#5A3B16;display:flex;align-items:center;gap:4px}
+.pz-amt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:6px 10px;border-radius:12px;background:var(--bg);min-height:58px}
+.pz-al{font-size:15px;color:var(--soft)}
+.pz-av{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1}
+.pz-empty{font-family:var(--body);font-size:16px;color:var(--soft)}
+.pz-cnt{text-align:center;font-size:16px;color:var(--soft)}.pz-cnt b{font-family:var(--display);font-weight:400;font-size:1.3em;color:var(--ink)}
+/* 진열대 */
+.pz-shelfh{font-family:var(--display);font-size:19px;color:var(--ink);align-self:center}
+.pz-shelfh small{font-family:var(--body);font-size:14px;color:var(--soft);margin-left:6px}
+.pz-shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,24px);width:100%;padding:10px 6px 12px;border-bottom:8px solid #B88A55;border-radius:0 0 6px 6px;background:linear-gradient(to bottom,transparent 0,color-mix(in srgb,var(--line) 25%,transparent) 100%)}
+.pz-pizza{display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(138px,17vw,196px)}
+.pz-pw{width:100%}
+.pz-svg{display:block;width:100%;height:auto;overflow:visible}
+.pz-cap{font-size:15px;color:var(--ink);text-align:center}.pz-cap b{font-family:var(--display);font-weight:400;font-size:1.25em;color:var(--acc);margin-right:2px}
+.pz-cap2{font-size:14px;color:var(--soft);text-align:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 3px}
+.pz-cap2 .pz-fr{font-size:13px}
+.pz-bc .pz-fr{font-size:15px}
+/* 피자 그림 */
+.pz-plate{fill:color-mix(in srgb,var(--line) 30%,var(--paper));stroke:var(--line);stroke-width:1.5}
+.pz-crust{fill:#D98E3A;stroke:var(--paper);stroke-width:1.6}
+.pz-cheese{fill:#F6CB5E}
+.pz-pep{fill:#C2412F}
+.pz-slot{fill:none;stroke:color-mix(in srgb,var(--soft) 45%,transparent);stroke-width:1.1;stroke-dasharray:3 2.5}
+.pz-slot.pz-taken{fill:color-mix(in srgb,var(--acc) 12%,transparent);stroke:var(--acc);stroke-width:1.5;cursor:pointer}
+.pz-pc{cursor:pointer;transition:transform .12s;transform-origin:0 0}
+.pz-pc:hover,.pz-pc:focus-visible{transform:scale(1.05)}
+.pz-pc:focus{outline:none}
+.pz-pc:focus-visible .pz-crust{stroke:var(--ink);stroke-width:2.4}
+.pz-pc.pz-glow .pz-crust{stroke:#2E9E5B;stroke-width:3.2;animation:pz-gl 1s ease-in-out infinite alternate}
+@keyframes pz-gl{from{stroke-opacity:1}to{stroke-opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pz-pc{transition:none}.pz-pc.pz-glow .pz-crust{animation:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pz-bc{color:#F1D6AE}:root:not([data-theme="light"]) .pz-box{background:color-mix(in srgb,#8A6236 35%,var(--paper))}}
+:root[data-theme="dark"] .pz-bc{color:#F1D6AE}:root[data-theme="dark"] .pz-box{background:color-mix(in srgb,#8A6236 35%,var(--paper))}
+@media (max-width:700px){.pz-top{grid-template-columns:1fr}.pz-pizza{width:clamp(132px,40vw,170px)}.pz-shelf{gap:10px 14px}}

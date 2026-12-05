@@ -1,7 +1,9 @@
 /* 물통 옮기기 */
 .wj-goal{margin:0;text-align:center;color:var(--soft);word-break:keep-all;text-wrap:balance}
+.wj-min{display:inline-block;white-space:nowrap}
 .wj-goal b{font-family:var(--display);font-weight:400;font-size:1.2em;color:var(--acc)}
 .wj-tap{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:16px;color:var(--soft);text-align:center;word-break:keep-all}
+.wj-tap span{text-wrap:balance;text-align:left}
 .wj-tap svg{flex:none;width:34px;height:28px;color:#8C98A6}
 .wj-row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(8px,2vw,28px);width:100%;max-width:calc(var(--n) * 220px);align-items:end;--jh:clamp(150px,30vh,250px)}
 .wj-col{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 12px;border:3px solid transparent;border-radius:20px;background:color-mix(in srgb,var(--line) 20%,var(--bg));min-width:0}
@@ -10,7 +12,7 @@
 .wj-col.wj-hfrom{border-color:#E0A21A;border-style:dashed}
 .wj-col.wj-hto{border-color:var(--ok);border-style:dashed}
 .wj-cap{font-family:var(--display);font-size:clamp(18px,2vw,22px);color:var(--ink);white-space:nowrap}
-.wj-jug{position:relative;display:block;width:clamp(62px,13vw,120px);height:calc(var(--jh) * var(--h));padding:0;border:4px solid #7F93A6;border-top-width:0;border-radius:6px 6px 22px 22px;background:color-mix(in srgb,#CFE6F7 30%,var(--paper));overflow:hidden;cursor:pointer;font:inherit;box-shadow:inset -8px 0 0 rgba(255,255,255,.25)}
+.wj-jug{position:relative;display:block;width:clamp(62px,13vw,120px);height:max(64px,calc(var(--jh) * var(--h)));padding:0;border:4px solid #7F93A6;border-top-width:0;border-radius:6px 6px 22px 22px;background:color-mix(in srgb,#CFE6F7 30%,var(--paper));overflow:hidden;cursor:pointer;font:inherit;box-shadow:inset -8px 0 0 rgba(255,255,255,.25)}
 .wj-jug::before{content:"";position:absolute;left:-4px;right:-4px;top:0;height:4px;background:#7F93A6;border-radius:2px;z-index:2}
 .wj-jug:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .wj-water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#5DB2EC,#2B7FC0);transition:height .5s ease}

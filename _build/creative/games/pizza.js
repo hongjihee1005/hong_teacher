@@ -10,7 +10,6 @@
   function fr(n, d) { return '<span class="pz-fr"><span>' + n + '</span><span>' + d + '</span></span>' }
   function mix(w, n, d) { return n ? (w ? '<span class="pz-mx">' + w + fr(n, d) + '</span>' : fr(n, d)) : '<span class="pz-whole">' + w + '</span>' }
   function asMixed(n, d) { var g = gcd(n, d); n /= g; d /= g; return mix(Math.floor(n / d), n % d, d) }
-  function jo(w, a, b) { var c = String(w).charCodeAt(String(w).length - 1); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 ? a : b; return /[136780]$/.test(String(w)) ? a : b }
   // 분모를 모두 L로 맞춘 정수(주문·담은 양 비교용)
   var L;
   function orderN() { return P.o.reduce(function (s, t) { return s + t[0] * L + t[1] * L / t[2] }, 0) }
@@ -32,7 +31,7 @@
     return h;
   }
   function pie(i, inBox) {
-    var d = P.p[i][0], h = '<svg class="pz-svg" viewBox="-50 -50 100 100" aria-hidden="false">';
+    var d = P.p[i][0], h = '<svg class="pz-svg" viewBox="-50 -50 100 100">';
     h += '<circle class="pz-plate" r="48"/>';
     for (var j = 0; j < d; j++) {
       var st = W[i][j], here = inBox ? st === 'box' : st === 'on', g = glow && glow[0] === i && glow[1] === j && (glow[2] === 'box') === !!inBox;
@@ -152,7 +151,7 @@
     hint: function () {
       if (solved || auto) return false;
       var t = takes(), ps = plans(); if (!ps.length) return false;
-      var best = null, bs = -1;
+      var best = null, bs = -Infinity;
       ps.forEach(function (s) { var sc = 0, n = 0; s.forEach(function (x, i) { sc += Math.min(x, t[i]); n += x }); sc = sc * 100 - n; if (sc > bs) { bs = sc; best = s } });
       var key = t.join(',') + '|' + box.length;
       for (var i = 0; i < t.length; i++) if (t[i] > best[i]) {

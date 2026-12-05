@@ -46,9 +46,9 @@
   }
   function draw() {
     var n = P.c.length, max = Math.max.apply(null, P.c);
-    var h = '<p class="wj-goal">' + goalText() + ' · 가장 적은 횟수 <b>' + P.m + '번</b></p>'
+    var h = '<p class="wj-goal">' + goalText() + ' <span class="wj-min">· 가장 적은 횟수 <b>' + P.m + '번</b></span></p>'
       + '<p class="wj-tap">' + (P.t ? '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 8h18a6 6 0 0 1 6 6v6h-6v-5H4z" fill="currentColor"/><rect x="9" y="3" width="6" height="5" rx="1.5" fill="currentColor"/><rect x="5" y="1" width="14" height="3" rx="1.5" fill="currentColor"/><path d="M25 24q-2 3 0 5q2-2 0-5z" fill="#4AA3E0"/></svg> 수도꼭지가 있어요. 물을 가득 채우거나 버릴 수 있어요.'
-        : '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 8h18a6 6 0 0 1 6 6v6h-6v-5H4z" fill="currentColor" opacity=".45"/><path d="M4 28L34 4" stroke="var(--bad)" stroke-width="3.5" stroke-linecap="round"/></svg> 수도꼭지가 없어요. 물을 더 넣거나 버릴 수 없어요.') + '</p>'
+        : '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 8h18a6 6 0 0 1 6 6v6h-6v-5H4z" fill="currentColor" opacity=".45"/><path d="M4 28L34 4" stroke="var(--bad)" stroke-width="3.5" stroke-linecap="round"/></svg> 수도꼭지가 없어요. 물을 더 넣거나 버릴 수 없어요.').replace('</svg> ', '</svg><span>') + '</span></p>'
       + '<div class="wj-row" style="--n:' + n + '">';
     for (var i = 0; i < n; i++) {
       h += '<div class="wj-col" data-i="' + i + '"><span class="wj-cap">' + nm(i) + '</span>'
