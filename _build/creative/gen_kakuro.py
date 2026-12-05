@@ -18,9 +18,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 
 LEVELS = {
-    'easy':   dict(sizes=[(4, 4), (5, 5)], black=(0.0, 0.3), maxrun=3, min2=0.65, maxd=6, minrun=0, iters=40),
-    'normal': dict(sizes=[(5, 5), (6, 6)], black=(0.1, 0.3), maxrun=4, min2=0.0, maxd=9, minrun=0, need3=4, iters=150),
-    'hard':   dict(sizes=[(7, 7)], black=(0.12, 0.28), maxrun=6, min2=0.0, maxd=9, minrun=4, need4=3, iters=400),
+    'easy':   dict(sizes=[(4, 4), (4, 5), (5, 4), (5, 5), (5, 6), (6, 5)], black=(0.0, 0.35), maxrun=4, min2=0.5, maxd=6, minrun=0, iters=60, shape=3, pool=26),
+    'normal': dict(sizes=[(5, 5), (6, 6), (6, 6)], black=(0.15, 0.35), maxrun=4, min2=0.0, maxd=9, minrun=0, need3=4, iters=250, shape=1, pool=40),
+    'hard':   dict(sizes=[(7, 7)], black=(0.18, 0.34), maxrun=5, min2=0.0, maxd=9, minrun=4, need4=3, iters=400, shape=1, pool=26),
 }
 
 def runs_of(R, C, white):
@@ -45,16 +45,29 @@ def runs_of(R, C, white):
     return out
 
 def pattern(rng, R, C, L):
-    for _ in range(500):
+    """검은 칸 몇 개를 흩어 놓고, 너무 긴 묶음은 가운데를 검게 해서(한 칸짜리가 생기지 않는 자리) 나눔"""
+    inner = [r * C + c for r in range(1, R) for c in range(1, C)]
+    for _ in range(300):
         white = [r > 0 and c > 0 for r in range(R) for c in range(C)]
-        lo, hi = L['black']; nb = round(rng.uniform(lo, hi) * (R - 1) * (C - 1))
-        inner = [r * C + c for r in range(1, R) for c in range(1, C)]
-        for i in rng.sample(inner, nb): white[i] = False
+        lo, hi = L['black']
+        for i in rng.sample(inner, round(rng.uniform(lo, hi) * len(inner) * 0.5)): white[i] = False
+        for _ in range(40):
+            rs = runs_of(R, C, white)
+            short = [x for x in rs if len(x[0]) < 2]
+            if short:   # 한 칸짜리: 그 칸을 검게
+                white[short[0][0][0]] = False; continue
+            long = [x for x in rs if len(x[0]) > L['maxrun']]
+            if not long: break
+            cs = rng.choice(long)[0]
+            ok = [i for q, i in enumerate(cs) if q >= 2 and len(cs) - q - 1 >= 2]
+            if not ok: ok = [cs[0], cs[-1]]
+            white[rng.choice(ok)] = False
         rs = runs_of(R, C, white)
-        if any(len(x[0]) < 2 for x in rs): continue
-        if any(len(x[0]) > L['maxrun'] for x in rs): continue
+        if any(len(x[0]) < 2 or len(x[0]) > L['maxrun'] for x in rs): continue
+        if any(not any(white[r * C:(r + 1) * C]) for r in (1, R - 1)) or any(not any(white[r * C + c] for r in range(R)) for c in (1, C - 1)): continue   # 가장자리 줄·칸이 모두 검으면 판이 작아짐
         cells = [i for i in range(R * C) if white[i]]
-        if len(cells) < 4: continue
+        if len(cells) < 0.5 * len(inner) or len(cells) < 4: continue
+        if (len(inner) - len(cells)) / len(inner) > L['black'][1] + 0.1: continue
         seen = {cells[0]}; st = [cells[0]]   # 이어져 있어야 함
         while st:
             i = st.pop()
@@ -154,28 +167,32 @@ def improve(rng, R, C, white, rs, val, maxd, iters):
     return val if cur == 0 else None
 
 def count_solutions(R, C, white, rs, sums, cap=2):
-    """따로 만든 되짚기 풀이기: 칸마다 1~9를 넣어 보며 모든 답을 셈(cap개에서 멈춤)"""
+    """따로 만든 되짚기 풀이기(후보 지우기 없이): 빈칸마다 넣을 수 있는 수(묶음에 아직 없고, 남은 칸으로 합을 채울 수 있는 수)를
+    세어 가장 적은 칸부터 하나씩 넣어 보며 모든 답을 셈(cap개에서 멈춤)"""
     cells = [i for i in range(R * C) if white[i]]
     runs_at = {i: [] for i in cells}
     for k, (cs, _, _) in enumerate(rs):
         for i in cs: runs_at[i].append(k)
     val = {}; n = [0]
-    def ok(i):
-        for k in runs_at[i]:
-            cs = rs[k][0]; vs = [val[j] for j in cs if j in val]
-            if len(vs) != len(set(vs)): return False
-            s = sum(vs); left = len(cs) - len(vs)
-            if s + left > sums[k] or s + 9 * left < sums[k]: return False
-        return True
-    def go(idx):
+    def fits(k, d):
+        cs = rs[k][0]; used = [val[j] for j in cs if j in val]
+        if d in used: return False
+        s = sum(used) + d; left = len(cs) - len(used) - 1
+        free = sorted(x for x in range(1, 10) if x not in used and x != d)
+        return s + sum(free[:left]) <= sums[k] <= s + sum(free[len(free) - left:]) if left else s == sums[k]
+    def go():
         if n[0] >= cap: return
-        if idx == len(cells): n[0] += 1; return
-        i = cells[idx]
-        for d in range(1, 10):
-            val[i] = d
-            if ok(i): go(idx + 1)
-            del val[i]
-    go(0)
+        best = None
+        for i in cells:
+            if i in val: continue
+            cand = [d for d in range(1, 10) if all(fits(k, d) for k in runs_at[i])]
+            if best is None or len(cand) < len(best[1]): best = (i, cand)
+            if not cand: return
+        if best is None: n[0] += 1; return
+        i, cand = best
+        for d in cand:
+            val[i] = d; go(); del val[i]
+    go()
     return n[0]
 
 def puzzle(R, C, white, rs, val):
@@ -195,12 +212,17 @@ def gen():
     rng = random.Random(20261205)
     data, seen = {}, set()
     for lv, L in LEVELS.items():
-        cand = []
-        while len(cand) < 40:
+        cand = []; shapes = {}
+        guard = 0
+        while len(cand) < L['pool']:
+            guard += 1
+            if guard > 20000: sys.exit(f'{lv}: 문제를 {L["pool"]}개 만들지 못함 — LEVELS를 고치세요')
             R, C = rng.choice(L['sizes'])
             pt = pattern(rng, R, C, L)
             if not pt: continue
             white, rs = pt
+            shp = str(R) + ''.join('1' if x else '0' for x in white)
+            if shapes.get(shp, 0) >= L['shape']: continue
             val = fill(rng, R, C, white, rs, L['maxd'])
             if not val: continue
             val = improve(rng, R, C, white, rs, val, L['maxd'], L.get('iters', 60))
@@ -211,9 +233,9 @@ def gen():
             _, _, _, _, sums = unpack(p)
             sol, rounds = logic_solve(R, C, white, rs, sums)
             if not sol or any(sol[i] != val[i] for i in val): continue
-            seen.add(key); cand.append((rounds, len(val), p))
+            shapes[shp] = shapes.get(shp, 0) + 1; seen.add(key); cand.append((rounds, len(val), p))
         cand.sort(key=lambda x: (x[1] + 3 * x[0], x[1]))
-        pick = cand[::2][:20] if lv != 'hard' else cand[-20:]
+        pick = {'easy': cand[:20], 'normal': cand[::2][:20], 'hard': cand[-20:]}[lv]
         data[lv] = [x[2] for x in sorted(pick, key=lambda x: (x[1] + 3 * x[0], x[1]))]
     return data
 
