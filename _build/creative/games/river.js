@@ -102,7 +102,7 @@
       return '배를 저을 수 있는 것이 없어요. ' + (rs.length > 1 ? list(rs) + ' 가운데 하나가' : jo(nm(rs[0]), '이', '가')) + ' 타야 해요.';
     }
     var w = grp.reduce(function (s, i) { return s + P.it[i].w }, 0);
-    if (P.W && w > P.W) return '배에 실은 무게가 ' + grp.map(function (i) { return P.it[i].w }).join(' + ') + ' = <b>' + w + ' kg</b>이에요. ' + P.W + ' kg까지만 실을 수 있어요.';
+    if (P.W && w > P.W) return '배에 실은 무게가 ' + grp.map(function (i) { return P.it[i].w }).join(' + ') + ' = <b>' + w + '&nbsp;kg</b>이에요. ' + P.W + '&nbsp;kg까지만 실을 수 있어요.';
     return '';
   }
   function path(sd, b) {   // 지금 상태 → 모두 건너편, 가장 적은 길(무리 목록)
@@ -129,7 +129,7 @@
   /* ---------- 그리기 ---------- */
   function rules() {
     var h = '<li>배에는 <b>' + P.s + '자리</b>가 있어요.</li>';
-    if (P.W) h += '<li>배에는 무게의 합이 <b>' + P.W + ' kg</b>까지만 탈 수 있어요.</li>';
+    if (P.W) h += '<li>배에는 무게의 합이 <b>' + P.W + '&nbsp;kg</b>까지만 탈 수 있어요.</li>';
     var rs = []; P.it.forEach(function (t, i) { if (t.r) rs.push(i) });
     h += '<li>' + OAR + ' 노를 저을 수 있는 것: <b>' + list(rs) + '</b> — 배가 움직이려면 꼭 타야 해요.</li>';
     P.x.forEach(function (x, k) {
@@ -158,7 +158,7 @@
     var bt = host.querySelector('#rvBoat'); bt.classList.toggle('rv-at1', at === 1);
     var w = boat.reduce(function (s, i) { return s + P.it[i].w }, 0);
     var ld = host.querySelector('#rvLoad');
-    ld.innerHTML = P.W ? (w + ' / ' + P.W + ' kg') : (boat.length + ' / ' + P.s + '자리');
+    ld.innerHTML = P.W ? (w + ' / ' + P.W + '&nbsp;kg') : (boat.length + ' / ' + P.s + '자리');
     ld.classList.toggle('rv-over', !!P.W && w > P.W);
     host.querySelectorAll('.rv-bank').forEach(function (b, k) { b.classList.toggle('rv-here', k === at); b.classList.toggle('rv-badb', badBank === k) });
     host.querySelectorAll('.rv-pair').forEach(function (li) { li.classList.toggle('rv-badp', +li.dataset.k === badPair) });
