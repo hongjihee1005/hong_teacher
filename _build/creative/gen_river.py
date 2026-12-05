@@ -109,31 +109,58 @@ def canon(p):
         if best is None or key < best: best = key
     return (p['s'], p['W'], best)
 
-# ---------------- 쉬움: 지키는 이(노 젓기) + 짝 ----------------
-FARM = lambda n='농부', k='farmer': I(n, k, r=1, g=1)
-EASY_SRC = [
-    P([FARM(), I('강아지', 'dog'), I('소시지', 'sausage')], 2, 0, [('강아지', '소시지')]),
-    P([FARM('뱃사공', 'man'), I('고양이', 'cat'), I('생선', 'fish'), I('공', 'ball')], 2, 0, [('고양이', '생선')]),
-    P([FARM(), I('여우', 'fox'), I('닭', 'hen'), I('곡식 자루', 'grain')], 2, 0, [('여우', '닭'), ('닭', '곡식 자루')]),
-    P([FARM('뱃사공', 'man'), I('강아지', 'dog'), I('고양이', 'cat'), I('생선', 'fish')], 2, 0, [('강아지', '고양이'), ('고양이', '생선')]),
-    P([FARM('할머니', 'grandma'), I('고양이', 'cat'), I('생선', 'fish'), I('쥐', 'mouse')], 3, 0, [('고양이', '생선'), ('고양이', '쥐')]),
-    P([FARM(), I('토끼', 'rabbit'), I('당근', 'carrot'), I('공', 'ball')], 2, 0, [('토끼', '당근')]),
-    P([FARM('뱃사공', 'man'), I('쥐', 'mouse'), I('치즈', 'cheese'), I('토끼', 'rabbit'), I('당근', 'carrot')], 3, 0, [('쥐', '치즈'), ('토끼', '당근')]),
-    P([FARM('할머니', 'grandma'), I('여우', 'fox'), I('토끼', 'rabbit'), I('당근', 'carrot')], 2, 0, [('여우', '토끼'), ('토끼', '당근')]),
-    P([FARM(), I('원숭이', 'monkey'), I('바나나', 'banana'), I('강아지', 'dog'), I('뼈다귀', 'bone')], 3, 0, [('원숭이', '바나나'), ('강아지', '뼈다귀')]),
-    P([FARM('뱃사공', 'man'), I('곰', 'bear'), I('꿀단지', 'honey')], 2, 0, [('곰', '꿀단지')]),
-    P([FARM(), I('닭', 'hen'), I('곡식 자루', 'grain'), I('강아지', 'dog'), I('소시지', 'sausage')], 3, 0, [('닭', '곡식 자루'), ('강아지', '소시지')]),
-    P([FARM('할머니', 'grandma'), I('강아지', 'dog'), I('고양이', 'cat'), I('쥐', 'mouse')], 3, 0, [('강아지', '고양이'), ('고양이', '쥐')]),
-    P([FARM(), I('고양이', 'cat'), I('쥐', 'mouse'), I('치즈', 'cheese')], 2, 0, [('고양이', '쥐'), ('쥐', '치즈')]),
-    P([FARM('뱃사공', 'man'), I('토끼', 'rabbit'), I('당근', 'carrot'), I('여우', 'fox')], 3, 0, [('토끼', '당근'), ('여우', '토끼')]),
-    P([FARM(), I('아이', 'kid', r=1, g=1), I('강아지', 'dog'), I('소시지', 'sausage'), I('고양이', 'cat')], 2, 0, [('강아지', '소시지'), ('강아지', '고양이')]),
-    P([FARM('할머니', 'grandma'), I('강아지', 'dog'), I('뼈다귀', 'bone'), I('공', 'ball')], 2, 0, [('강아지', '뼈다귀')]),
-    P([FARM('뱃사공', 'man'), I('원숭이', 'monkey'), I('바나나', 'banana'), I('곰', 'bear'), I('꿀단지', 'honey')], 3, 0, [('원숭이', '바나나'), ('곰', '꿀단지')]),
-    P([FARM(), I('여우', 'fox'), I('닭', 'hen'), I('곡식 자루', 'grain')], 3, 0, [('여우', '닭'), ('닭', '곡식 자루')]),
-    P([FARM('뱃사공', 'man'), I('쥐', 'mouse'), I('치즈', 'cheese'), I('공', 'ball'), I('곡식 자루', 'grain')], 2, 0, [('쥐', '치즈')]),
-    P([FARM(), I('아이', 'kid', r=1, g=1), I('여우', 'fox'), I('닭', 'hen'), I('곡식 자루', 'grain')], 2, 0, [('여우', '닭'), ('닭', '곡식 자루')]),
-    P([FARM('할머니', 'grandma'), I('강아지', 'dog'), I('여우', 'fox'), I('닭', 'hen')], 2, 0, [('강아지', '여우'), ('여우', '닭')]),
-]
+# ---------------- 등장 고르기(그림 종류마다 이름 하나) ----------------
+NAME = {'dog': '강아지', 'cat': '고양이', 'fish': '생선', 'sausage': '소시지', 'mouse': '쥐', 'cheese': '치즈', 'rabbit': '토끼', 'carrot': '당근',
+        'fox': '여우', 'hen': '닭', 'grain': '곡식 자루', 'monkey': '원숭이', 'banana': '바나나', 'bone': '뼈다귀', 'bear': '곰', 'honey': '꿀단지',
+        'ball': '공', 'bucket': '양동이'}
+ANIMAL_ROW = ('monkey', 'bear', 'dog')   # 노를 저을 수 있게 하는 동물(지키지는 못함)
+FREE = ('ball', 'bucket')                 # 아무와도 짝이 아닌 물건
+GUARD = [('농부', 'farmer'), ('뱃사공', 'man'), ('할머니', 'grandma')]
+
+def rel(a, b): return (a, b) in EAT or (b, a) in EAT
+
+def cast(k, edges, rowi, rng, tries=400):
+    """k개 자리에 그림 종류를 골라 짝 = 정확히 edges(그 밖의 둘은 아무 관계 없음)가 되게. rowi: 노 젓는 동물 자리(없으면 None)"""
+    kinds = list(NAME)
+    es = {tuple(sorted(e)) for e in edges}
+    for _ in range(tries):
+        ch = []
+        for i in range(k):
+            pool = [x for x in kinds if x not in ch and (i != rowi or x in ANIMAL_ROW)
+                    and all(rel(x, ch[j]) == ((j, i) in es) for j in range(i))]
+            if not pool: break
+            ch.append(rng.choice(pool))
+        if len(ch) == k and all(rel(ch[a], ch[b]) for a, b in es): return ch
+    return None
+
+def graphs(k):   # k개 꼭짓점의 그래프(같은 모양은 하나만)
+    allp = list(itertools.combinations(range(k), 2)); seen = set()
+    for r in range(1, len(allp) + 1):
+        for es in itertools.combinations(allp, r):
+            key = min(tuple(sorted(tuple(sorted((pm[a], pm[b]))) for a, b in es)) for pm in itertools.permutations(range(k)))
+            if key in seen: continue
+            seen.add(key); yield list(es)
+
+def easy_pool(rng):
+    out = []
+    for ng in (1, 2):
+        for k in (2, 3, 4):
+            if ng + k > 5: continue
+            for es in graphs(k):
+                for rowi in (None, 0):
+                    for s in (2, 3):
+                        out.append((ng, k, es, rowi, s))
+    res = []
+    for ng, k, es, rowi, s in out:
+        gi = rng.randrange(3); gs = [GUARD[gi]] + ([('아이', 'kid')] if ng == 2 else [])
+        ch = cast(k, es, rowi, rng)
+        if ch is None: continue
+        its = [I(n, kk, r=1, g=1) for n, kk in gs] + [I(NAME[x], x, r=1 if i == rowi else 0) for i, x in enumerate(ch)]
+        p = P(its, s, 0, [(NAME[ch[a]], NAME[ch[b]]) for a, b in es])
+        m = solve(p)
+        if m is None or not 3 <= m <= 7: continue
+        res.append(p | {'m': m})
+    return res
 
 # ---------------- 보통: 무게 제한 + 노 젓는 이 ----------------
 ROB = [('빨강 로봇', 'robot-r'), ('파랑 로봇', 'robot-b'), ('노랑 로봇', 'robot-y')]
@@ -159,83 +186,56 @@ def normal_pool(rng):
     return out
 
 # ---------------- 도전: 무게 + 짝 ----------------
-CASTS = [   # (지키는 이들, 동물·물건들, 될 수 있는 짝)
-    ([('로봇 사공', 'robot-b')], [('강아지', 'dog'), ('고양이', 'cat'), ('생선', 'fish'), ('소시지', 'sausage')], [('강아지', '고양이'), ('고양이', '생선'), ('강아지', '소시지')]),
-    ([('로봇 사공', 'robot-b')], [('여우', 'fox'), ('닭', 'hen'), ('곡식 자루', 'grain'), ('강아지', 'dog')], [('여우', '닭'), ('닭', '곡식 자루'), ('강아지', '여우')]),
-    ([('농부', 'farmer')], [('고양이', 'cat'), ('쥐', 'mouse'), ('치즈', 'cheese'), ('생선', 'fish')], [('고양이', '쥐'), ('쥐', '치즈'), ('고양이', '생선')]),
-    ([('뱃사공', 'man')], [('여우', 'fox'), ('토끼', 'rabbit'), ('당근', 'carrot'), ('닭', 'hen')], [('여우', '토끼'), ('토끼', '당근'), ('여우', '닭')]),
-    ([('할머니', 'grandma')], [('곰', 'bear'), ('꿀단지', 'honey'), ('원숭이', 'monkey'), ('바나나', 'banana')], [('곰', '꿀단지'), ('원숭이', '바나나')]),
-]
-ROWERS = {'곰': 1, '원숭이': 1, '강아지': 1, '여우': 0}   # 도전에서 노를 저을 수 있는 동물(지키지는 못함)
+WT = {'bear': (5, 7), 'dog': (3, 5), 'fox': (3, 4), 'monkey': (3, 4), 'cat': (2, 3), 'rabbit': (2, 3), 'hen': (1, 2), 'mouse': (1, 1),
+      'grain': (2, 3), 'honey': (1, 2), 'fish': (1, 2), 'sausage': (1, 1), 'cheese': (1, 1), 'carrot': (1, 1), 'banana': (1, 1), 'bone': (1, 1)}   # ×10 kg, 큰 동물이 더 무겁게
 
 def hard_pool(rng):
     out = []
-    for _ in range(9000):
-        gs, ani, prs = rng.choice(CASTS)
-        k = rng.choice([3, 3, 4]); chosen = rng.sample(ani, k)
-        names = {a for a, _ in chosen}
-        pairs = [pr for pr in prs if pr[0] in names and pr[1] in names]
-        if not pairs: continue
-        if len(pairs) > 1 and rng.random() < .3: pairs = rng.sample(pairs, len(pairs) - 1)
-        g = gs[0]; gw = rng.randrange(4, 9) * 10
+    for _ in range(30000):
+        k = rng.choice([3, 3, 4])
+        rowi = rng.choice([None, None, 0])
+        kinds = [x for x in NAME if x not in FREE]
+        ch = rng.sample(kinds, k)
+        if rowi is not None:
+            ra = [x for x in ANIMAL_ROW if x not in ch]
+            if not ra: continue
+            ch[0] = rng.choice(ra)
+        if len(set(ch)) < k: continue
+        es = [(a, b) for a, b in itertools.combinations(range(k), 2) if rel(ch[a], ch[b])]
+        if not es: continue
+        g = rng.choice(GUARD + [('로봇 사공', 'robot-b')]); gw = rng.randrange(4, 9) * 10
         its = [I(g[0], g[1], w=gw, r=1, g=1)]
-        for a, kk in chosen:
-            w = rng.randrange(1, 7) * 10 if kk not in ('fish', 'sausage', 'cheese', 'carrot', 'grain', 'honey', 'banana', 'bone') else rng.randrange(1, 4) * 10
-            its.append(I(a, kk, w=w, r=1 if ROWERS.get(a) and rng.random() < .6 else 0))
+        for i, x in enumerate(ch):
+            lo, hi = WT[x]; w = rng.randrange(lo, hi + 1) * 10
+            its.append(I(NAME[x], x, w=w, r=1 if i == rowi else 0))
         rest = sorted(t['w'] for t in its[1:])
-        W = rng.choice([gw + rest[0], gw + rest[-1], gw + rest[0] + rest[1], max(gw, rest[-1] + rest[0]) + 10, gw + 20])
+        W = rng.choice([gw + rest[0], gw + rest[-1], gw + rest[0] + rest[1], max(gw, rest[-1] + rest[0]) + 10, gw + 20, gw + 10])
         s = rng.choice([2, 3, 3])
-        p = P(its, s, W, pairs)
         if W >= sum(t['w'] for t in its): continue
+        p = P(its, s, W, [(NAME[ch[a]], NAME[ch[b]]) for a, b in es])
         m = solve(p)
         if m is None or not 7 <= m <= 17: continue
         out.append(p | {'m': m})
     return out
 
-def pick(pool, n, rng, lo=None, prefer=None):
-    seen, out = set(), []
-    rng.shuffle(pool)
-    if prefer: pool.sort(key=prefer)
-    for p in pool:
-        c = canon(p)
-        if c in seen: continue
-        seen.add(c); out.append(p)
-        if len(out) >= n: break
-    return out
+def spread(pool, n, order):   # 횟수마다 고르게, 같은 구조는 하나만
+    byM = {}
+    for p in pool: byM.setdefault(p['m'], []).append(p)
+    sel, seen = [], set()
+    while len(sel) < n and any(byM.values()):
+        for m in sorted(byM, key=order):
+            while byM[m]:
+                p = byM[m].pop(0); c = canon(p)
+                if c in seen: continue
+                seen.add(c); sel.append(p); break
+            if len(sel) >= n: break
+    return sorted(sel, key=lambda p: (p['m'], len(p['it']), p['s']))
 
 def gen():
-    rng = random.Random(20261205); data = {}
-    easy = []
-    for p in EASY_SRC:
-        m = solve(p)
-        if m is not None and 3 <= m <= 7: easy.append(p | {'m': m})
-    data['easy'] = sorted(easy, key=lambda p: (p['m'], len(p['it'])))
-    nor = normal_pool(rng)
-    # 횟수마다 고르게
-    byM = {}
-    for p in nor: byM.setdefault(p['m'], []).append(p)
-    sel, seen = [], set()
-    while len(sel) < 20 and any(byM.values()):
-        for m in sorted(byM):
-            while byM[m]:
-                p = byM[m].pop(0); c = canon(p)
-                if c in seen: continue
-                seen.add(c); sel.append(p); break
-            if len(sel) >= 20: break
-    data['normal'] = sorted(sel, key=lambda p: (p['m'], len(p['it'])))
-    hp = hard_pool(rng)
-    byM = {}
-    for p in hp: byM.setdefault(p['m'], []).append(p)
-    sel, seen = [], set()
-    while len(sel) < 20 and any(byM.values()):
-        for m in sorted(byM, key=lambda m: (m < 9, m)):   # 9번 이상을 먼저 채움
-            while byM[m]:
-                p = byM[m].pop(0); c = canon(p)
-                if c in seen: continue
-                seen.add(c); sel.append(p); break
-            if len(sel) >= 20: break
-    data['hard'] = sorted(sel, key=lambda p: (p['m'], len(p['it'])))
-    return data
+    rng = random.Random(20261205)
+    return {'easy': spread(easy_pool(rng), 20, lambda m: m),
+            'normal': spread(normal_pool(rng), 20, lambda m: m),
+            'hard': spread(hard_pool(rng), 20, lambda m: (m < 9, m))}
 
 def check(data):
     bad, allc = [], {}

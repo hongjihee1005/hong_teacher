@@ -42,12 +42,16 @@ def turns(p, n):
         if p[k] - p[k - 1] != p[k + 1] - p[k]: t += 1
     return t
 
-def longest_run(p):
-    best = run = 1
-    for k in range(1, len(p) - 1):
-        run = run + 1 if p[k] - p[k - 1] == p[k + 1] - p[k] else 1
-        best = max(best, run)
-    return best + 1
+def full_runs(p, n):   # 판 끝에서 끝까지 곧게 가는 줄(n칸)의 수
+    c = 0; run = 1
+    for k in range(1, len(p)):
+        run = run + 1 if k >= 2 and p[k] - p[k - 1] == p[k - 1] - p[k - 2] else 2
+        if run == n: c += 1
+    return c
+
+def plain(p, n):   # 너무 뻔한 길(지그재그·나선에 가까움)
+    if n == 4: return full_runs(p, n) >= 3          # 4×4는 길 모양이 38가지뿐이라 지그재그만 뺌
+    return turns(p, n) < int(n * n * .4) or full_runs(p, n) >= 2
 
 def canon(s, n):   # 돌리기·뒤집기 8가지와 거꾸로 세기를 같은 것으로 봄
     N = n * n; out = []
@@ -142,7 +146,7 @@ def make(rng, n, blanks):
     N = n * n
     while True:
         p = rand_path(rng, n)
-        if turns(p, n) < int(N * .45) or longest_run(p) >= n: continue   # 너무 뻔한 길은 버림
+        if plain(p, n): continue   # 너무 뻔한 길은 버림
         s = [0] * N
         for k, c in enumerate(p): s[c] = k + 1
         g = s[:]; order = [i for i in range(N) if s[i] not in (1, N)]; rng.shuffle(order); b = 0
@@ -162,7 +166,7 @@ def gen():
             for k in range(cnt):
                 blanks = lo + round((hi - lo) * k / (cnt - 1))
                 while True:
-                    p = make(rng, n, blanks); c = canon(p['s'], n)
+                    p = make(rng, n, blanks); c = canon(p['s'], n)   # 같은 길 모양(돌리기·뒤집기·거꾸로 포함)은 한 번만
                     if c not in seen: seen.add(c); break
                 p['_w'] = (blanks, solve(n, p['g'])[1]); ps.append(p)
             ps.sort(key=lambda p: p['_w'])

@@ -49,7 +49,7 @@
     if (!lit()) {
       solved = true; if (auto) { clearInterval(auto); auto = null } paint();
       var k = hist.length, t = byAuto ? '이렇게 누르면 모두 꺼져요. (가장 적은 횟수 ' + P.m + '번)'
-        : k + '번 눌러서 불을 모두 껐어요! (가장 적은 횟수 ' + P.m + '번)' + (k === P.m ? ' 가장 적은 횟수로 해냈어요!' : '');
+        : k + '번 눌러서 불을 모두 껐어요!' + (k === P.m ? ' 가장 적은 횟수로 해냈어요!' : ' (가장 적은 횟수 ' + P.m + '번)');
       ctx.done(t + '<br><small class="lt-think">생각해 봐요: 같은 칸을 두 번 누르면 어떻게 될까요? 누르는 차례를 바꾸면 결과가 달라질까요?</small>', k);
     }
   }

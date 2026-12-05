@@ -18,9 +18,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 
 LEVELS = {
-    'easy':   dict(sizes=[(4, 4), (5, 5)], black=(0.0, 0.3), maxrun=3, min2=0.65, maxd=6, minrun=0),
-    'normal': dict(sizes=[(5, 5), (6, 6)], black=(0.1, 0.3), maxrun=4, min2=0.0, maxd=9, minrun=0, need3=4),
-    'hard':   dict(sizes=[(7, 7)], black=(0.12, 0.28), maxrun=6, min2=0.0, maxd=9, minrun=4, need4=3),
+    'easy':   dict(sizes=[(4, 4), (5, 5)], black=(0.0, 0.3), maxrun=3, min2=0.65, maxd=6, minrun=0, iters=40),
+    'normal': dict(sizes=[(5, 5), (6, 6)], black=(0.1, 0.3), maxrun=4, min2=0.0, maxd=9, minrun=0, need3=4, iters=150),
+    'hard':   dict(sizes=[(7, 7)], black=(0.12, 0.28), maxrun=6, min2=0.0, maxd=9, minrun=4, need4=3, iters=400),
 }
 
 def runs_of(R, C, white):
@@ -87,6 +87,11 @@ def fill(rng, R, C, white, rs, maxd):
 
 def logic_solve(R, C, white, rs, sums):
     """찍지 않고 풀기: 묶음마다 후보로 합을 만드는 모든 방법을 따져 후보를 지움. (답 또는 None, 되풀이 횟수)"""
+    dom, rounds = propagate(R, C, white, rs, sums)
+    if dom and all(len(d) == 1 for d in dom.values()): return {i: next(iter(d)) for i, d in dom.items()}, rounds
+    return None, rounds
+
+def propagate(R, C, white, rs, sums):
     dom = {i: set(range(1, 10)) for i in range(R * C) if white[i]}
     rounds = 0
     while True:
@@ -109,8 +114,27 @@ def logic_solve(R, C, white, rs, sums):
                 if dom[i] - allowed[q]: dom[i] &= allowed[q]; changed = True
                 if not dom[i]: return None, rounds
         if not changed: break
-    if all(len(d) == 1 for d in dom.values()): return {i: next(iter(d)) for i, d in dom.items()}, rounds
-    return None, rounds
+    return dom, rounds
+
+def improve(rng, R, C, white, rs, val, maxd, iters):
+    """찍지 않고 풀리도록 칸의 수를 하나씩 바꿔 봄(남은 후보 수가 줄거나 같으면 받아들임)"""
+    runs_at = {i: [] for i in val}
+    for k, (cs, _, _) in enumerate(rs):
+        for i in cs: runs_at[i].append(k)
+    def score(v):
+        sums = [sum(v[i] for i in cs) for cs, _, _ in rs]
+        dom, _ = propagate(R, C, white, rs, sums)
+        return sum(len(d) - 1 for d in dom.values())
+    cur = score(val); cells = sorted(val)
+    for _ in range(iters):
+        if cur == 0: return val
+        i = rng.choice(cells); used = {val[j] for k in runs_at[i] for j in rs[k][0] if j != i}
+        ds = [d for d in range(1, maxd + 1) if d not in used and d != val[i]]
+        if not ds: continue
+        old = val[i]; val[i] = rng.choice(ds); sc = score(val)
+        if sc <= cur: cur = sc
+        else: val[i] = old
+    return val if cur == 0 else None
 
 def count_solutions(R, C, white, rs, sums, cap=2):
     """따로 만든 되짚기 풀이기: 칸마다 1~9를 넣어 보며 모든 답을 셈(cap개에서 멈춤)"""
@@ -161,6 +185,8 @@ def gen():
             if not pt: continue
             white, rs = pt
             val = fill(rng, R, C, white, rs, L['maxd'])
+            if not val: continue
+            val = improve(rng, R, C, white, rs, val, L['maxd'], L.get('iters', 60))
             if not val: continue
             p = puzzle(R, C, white, rs, val)
             key = json.dumps(p['k']) + str(p['R'])

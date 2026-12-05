@@ -81,7 +81,7 @@
     var t = takes();
     host.querySelector('#pzShelf').innerHTML = P.p.map(function (q, i) {
       return '<div class="pz-pizza"><div class="pz-pw">' + pie(i, false) + '</div><div class="pz-cap"><b>' + NM[i] + '</b> ' + q[0] + '조각으로 나눈 피자</div>'
-        + '<div class="pz-cap2">한 조각 ' + fr(1, q[0]) + '판 · 남은 조각 ' + (q[1] - t[i]) + '개</div></div>';
+        + '<div class="pz-cap2"><span>한 조각 ' + fr(1, q[0]) + '판</span><span>남은 조각 ' + (q[1] - t[i]) + '개</span></div></div>';
     }).join('');
     var bh = '';
     P.p.forEach(function (q, i) { if (t[i]) bh += '<div class="pz-bp"><div class="pz-bw">' + pie(i, true) + '</div><div class="pz-bc">' + NM[i] + ' · ' + fr(t[i], q[0]) + '</div></div>' });
