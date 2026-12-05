@@ -1,0 +1,21 @@
+/* 불 끄기 */
+.lt-goal{margin:0;text-align:center;color:var(--soft);word-break:keep-all}
+.lt-goal b{font-family:var(--display);font-weight:400;font-size:1.2em;color:var(--acc)}
+.lt-board{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(5px,1.4vw,12px);width:min(100%,calc(var(--n) * 96px),56vh);padding:clamp(8px,2vw,16px);margin:6px auto 0;border-radius:22px;background:#2B2540;box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
+.lt-cell{position:relative;aspect-ratio:1;display:grid;place-items:center;border:3px solid transparent;border-radius:16px;background:#3A3354;cursor:pointer;padding:0;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lt-cell:hover{background:#463E64}
+.lt-cell:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lt-bulb{width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#9A94AA,#5E5873 70%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:background .18s,box-shadow .18s}
+.lt-cell.lt-on .lt-bulb{background:radial-gradient(circle at 35% 32%,#FFFBE0,#FFE066 45%,#F5B700 100%);box-shadow:0 0 18px 6px rgba(255,214,64,.55),inset 0 -4px 0 rgba(180,120,0,.3)}
+.lt-cell.lt-on{background:#4A4166}
+.lt-cell.lt-hint{border-color:#7CE0A0;border-style:dashed;animation:lt-pulse 1s ease-in-out infinite}
+.lt-cell.lt-fl::after{content:"";position:absolute;inset:-3px;border-radius:16px;border:3px solid #fff;opacity:0;animation:lt-fl .4s ease-out}
+@keyframes lt-fl{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.06)}}
+@keyframes lt-pulse{50%{box-shadow:0 0 0 5px rgba(124,224,160,.35)}}
+@media (prefers-reduced-motion:reduce){.lt-cell.lt-hint{animation:none}.lt-cell.lt-fl::after{animation:none}.lt-bulb{transition:none}}
+.lt-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin-top:10px}
+.lt-cnt{font-size:18px;color:var(--soft);word-break:keep-all}.lt-cnt b{font-family:var(--display);font-weight:400;font-size:1.4em;color:var(--ink)}
+.lt-btn{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:16px;font:inherit}
+.lt-btn:disabled{opacity:.45;cursor:default}
+.lt-tip{margin:6px 0 0;font-size:15px;color:var(--soft);text-align:center;word-break:keep-all}
+.lt-think{color:var(--soft);font-size:15px}

@@ -2147,7 +2147,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 }
 </style><!--/hj-ctheme--></head><body>
 <main>
-<nav class="cr-gnav" aria-label="다른 창의수학게임"><a href="magic.html">마방진</a><a href="tangram.html">칠교놀이</a><a href="kenken.html">계산 스도쿠</a><a href="hanoi.html">하노이 탑</a><a href="nonogram.html">네모 로직</a><a href="make.html">목표 수 만들기</a><a href="balance.html">저울 퍼즐</a><a href="match.html">성냥개비 식 고치기</a><a href="pento.html">펜토미노 채우기</a><a href="nim.html">님 게임</a><a href="blocks.html">쌓기나무</a><a href="water.html">물통 옮기기</a><a href="baseball.html">숫자 야구</a><a href="pizza.html" aria-current="page">분수 피자 가게</a><a href="frog.html">수직선 개구리</a></nav>
+<nav class="cr-gnav" aria-label="다른 창의수학게임"><a href="magic.html">마방진</a><a href="tangram.html">칠교놀이</a><a href="kenken.html">계산 스도쿠</a><a href="hanoi.html">하노이 탑</a><a href="nonogram.html">네모 로직</a><a href="make.html">목표 수 만들기</a><a href="balance.html">저울 퍼즐</a><a href="match.html">성냥개비 식 고치기</a><a href="pento.html">펜토미노 채우기</a><a href="nim.html">님 게임</a><a href="blocks.html">쌓기나무</a><a href="water.html">물통 옮기기</a><a href="baseball.html">숫자 야구</a><a href="pizza.html" aria-current="page">분수 피자 가게</a><a href="frog.html">수직선 개구리</a><a href="kakuro.html">덧셈 십자말</a><a href="pyramid.html">수 피라미드</a><a href="path.html">수 잇기 길</a><a href="lights.html">불 끄기</a><a href="slide.html">숫자 밀기</a><a href="river.html">강 건너기</a></nav>
 <h1>🍕 분수 피자 가게</h1>
 <p class="sub">어서 오세요, 분수 피자 가게예요! 손님이 주문한 만큼 피자 조각을 골라 상자에 담아 주세요. 많지도 적지도 않게 딱 맞아야 해요.</p>
 <details class="cr-how"><summary>이렇게 해요</summary><ul><li>피자 조각을 <b>누르면</b> 상자에 담기고, 상자의 조각을 누르면 다시 돌아와요.</li><li>상자 아래에 지금 담은 양이 나와요. 주문과 <b>꼭 같은 양</b>이면 성공!</li><li>조각 수가 가장 적은 방법도 알려 줘요. 기록은 담은 조각 수예요(적을수록 좋아요).</li><li>💡 실마리: 피자 한 판을 몇 조각으로 똑같이 나눴는지 먼저 보세요. 4조각으로 나눈 피자의 2조각은 8조각으로 나눈 피자의 몇 조각과 같을까요?</li></ul></details>
@@ -2182,10 +2182,10 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   function boxN() { var t = takes(); return P.p.reduce(function (s, q, i) { return s + t[i] * L / q[0] }, 0) }
   function single() { return P.p.every(function (q) { return q[0] === P.p[0][0] }) }
 
-  function slice(d, j, r) {   // j번째 조각 부채꼴(위에서 시작, 시계 방향)
-    var a0 = -Math.PI / 2 + 2 * Math.PI * j / d, a1 = a0 + 2 * Math.PI / d;
-    var f = function (v) { return (Math.round(v * 100) / 100) };
-    return 'M0 0L' + f(r * Math.cos(a0)) + ' ' + f(r * Math.sin(a0)) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + f(r * Math.cos(a1)) + ' ' + f(r * Math.sin(a1)) + 'Z';
+  function slice(d, j, r) {   // j번째 조각 부채꼴(위에서 시작, 시계 방향). 반원도 바르게 눌리도록 호를 두 번에 나누고, 꼭짓점을 가운데에서 아주 조금 비킴(크롬이 가운데를 지나는 가로줄에서 누름을 못 알아보던 것)
+    var a0 = -Math.PI / 2 + 2 * Math.PI * j / d, a1 = a0 + 2 * Math.PI / d, am = (a0 + a1) / 2;
+    var pt = function (a) { return (Math.round(r * Math.cos(a) * 100) / 100) + ' ' + (Math.round(r * Math.sin(a) * 100) / 100) };
+    return 'M0.013 0.007L' + pt(a0) + 'A' + r + ' ' + r + ' 0 0 1 ' + pt(am) + 'A' + r + ' ' + r + ' 0 0 1 ' + pt(a1) + 'Z';
   }
   function tops(d, j) {   // 토핑 점(조각 가운데쯤)
     var a = -Math.PI / 2 + 2 * Math.PI * (j + .5) / d, h = '', rr = d > 8 ? [.66] : d > 4 ? [.58, .8] : [.45, .75];
@@ -2196,7 +2196,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
     return h;
   }
   function pie(i, inBox) {
-    var d = P.p[i][0], h = '<svg class="pz-svg" viewBox="-50 -50 100 100">';
+    var d = P.p[i][0], h = '<svg class="pz-svg" viewBox="-50 -50 100 100" data-pi="' + i + '" data-pb="' + (inBox ? 1 : 0) + '">';
     h += '<circle class="pz-plate" r="48"/>';
     for (var j = 0; j < d; j++) {
       var st = W[i][j], here = inBox ? st === 'box' : st === 'on', g = glow && glow[0] === i && glow[1] === j && (glow[2] === 'box') === !!inBox;
@@ -2297,10 +2297,14 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
       L = 1; P.p.forEach(function (q) { L = lcm(L, q[0]) }); P.o.forEach(function (t) { L = lcm(L, t[2]) });
       W = P.p.map(function (q) { var a = []; for (var j = 0; j < q[0]; j++) a.push(j < q[1] ? 'on' : 'gone'); return a });
       draw();
-      host.onclick = function (e) {
+      host.onclick = function (e) {   // 누른 자리의 각도로 조각을 찾음(가운데 가로줄에서 크롬이 조각을 못 알아보는 일이 있어 그림 요소에 기대지 않음)
         if (solved || auto) return;
-        var g = e.target.closest('[data-i]'); if (!g) return;
-        if (g.dataset.box === '1') back(+g.dataset.i, +g.dataset.j); else add(+g.dataset.i, +g.dataset.j);
+        var sv = e.target.closest('.pz-svg'); if (!sv) return;
+        var rc = sv.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * 100 - 50, y = (e.clientY - rc.top) / rc.height * 100 - 50;
+        if (x * x + y * y > 48 * 48) return;
+        var i = +sv.dataset.pi, d = P.p[i][0], a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += 2 * Math.PI;
+        var j = Math.min(d - 1, Math.floor(a / (2 * Math.PI / d)));
+        if (sv.dataset.pb === '1' || W[i][j] === 'box') back(i, j); else add(i, j);
       };
       host.onkeydown = function (e) {
         if (solved || auto) return;

@@ -153,7 +153,7 @@
       if (pos === P.t) {
         solved = true; ctx.msg('');
         var f = P.s ? P.s + ' + ' + card + ' × ' + P.k + ' = ' + P.t : card + ' × ' + P.k + ' = ' + P.t;
-        ctx.done((cb ? '이렇게 ' : '딱 닿았어요! ') + card + '칸씩 ' + P.k + '번 뛰었어요. (' + f + ')' + (cb ? '' : ' · 뛴 횟수 모두 ' + jumps + '번'), jumps);
+        ctx.done((cb ? '이렇게 ' : '딱 닿았어요! ') + card + '칸씩 ' + P.k + '번 뛰었어요. <span class="fg-nw">(' + f + ')</span>' + (cb ? '' : ' · 뛴 횟수 모두 ' + jumps + '번'), jumps);
         return;
       }
       if (pos > P.t) {

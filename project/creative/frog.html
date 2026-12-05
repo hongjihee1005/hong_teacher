@@ -113,6 +113,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fg-shk{animation:cr-shk .4s}
 @media (max-width:520px){.fg-card{min-width:72px;min-height:72px}.fg-card b{font-size:30px}.fg-go,.fg-mv{font-size:19px;padding:0 18px}.fg-stat,.fg-sel{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.fg-hint,.fg-shk{animation:none}.fg-go:active,.fg-mv:active,.fg-card:active{transform:none}}
+.fg-nw{white-space:nowrap}
 
 /* 머리 줄이기(2026-10-29 디자인팀: 첫 할 일·판이 화면 아래로 밀림) — 단계 카드는 한 줄 머리 + 설명 한 줄 */
 @media screen and (min-width:641px){
@@ -2317,7 +2318,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
       if (pos === P.t) {
         solved = true; ctx.msg('');
         var f = P.s ? P.s + ' + ' + card + ' × ' + P.k + ' = ' + P.t : card + ' × ' + P.k + ' = ' + P.t;
-        ctx.done((cb ? '이렇게 ' : '딱 닿았어요! ') + card + '칸씩 ' + P.k + '번 뛰었어요. (' + f + ')' + (cb ? '' : ' · 뛴 횟수 모두 ' + jumps + '번'), jumps);
+        ctx.done((cb ? '이렇게 ' : '딱 닿았어요! ') + card + '칸씩 ' + P.k + '번 뛰었어요. <span class="fg-nw">(' + f + ')</span>' + (cb ? '' : ' · 뛴 횟수 모두 ' + jumps + '번'), jumps);
         return;
       }
       if (pos > P.t) {

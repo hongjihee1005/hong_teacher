@@ -17,10 +17,10 @@
   function boxN() { var t = takes(); return P.p.reduce(function (s, q, i) { return s + t[i] * L / q[0] }, 0) }
   function single() { return P.p.every(function (q) { return q[0] === P.p[0][0] }) }
 
-  function slice(d, j, r) {   // j번째 조각 부채꼴(위에서 시작, 시계 방향)
-    var a0 = -Math.PI / 2 + 2 * Math.PI * j / d, a1 = a0 + 2 * Math.PI / d;
-    var f = function (v) { return (Math.round(v * 100) / 100) };
-    return 'M0 0L' + f(r * Math.cos(a0)) + ' ' + f(r * Math.sin(a0)) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + f(r * Math.cos(a1)) + ' ' + f(r * Math.sin(a1)) + 'Z';
+  function slice(d, j, r) {   // j번째 조각 부채꼴(위에서 시작, 시계 방향). 반원도 바르게 눌리도록 호를 두 번에 나누고, 꼭짓점을 가운데에서 아주 조금 비킴(크롬이 가운데를 지나는 가로줄에서 누름을 못 알아보던 것)
+    var a0 = -Math.PI / 2 + 2 * Math.PI * j / d, a1 = a0 + 2 * Math.PI / d, am = (a0 + a1) / 2;
+    var pt = function (a) { return (Math.round(r * Math.cos(a) * 100) / 100) + ' ' + (Math.round(r * Math.sin(a) * 100) / 100) };
+    return 'M0.013 0.007L' + pt(a0) + 'A' + r + ' ' + r + ' 0 0 1 ' + pt(am) + 'A' + r + ' ' + r + ' 0 0 1 ' + pt(a1) + 'Z';
   }
   function tops(d, j) {   // 토핑 점(조각 가운데쯤)
     var a = -Math.PI / 2 + 2 * Math.PI * (j + .5) / d, h = '', rr = d > 8 ? [.66] : d > 4 ? [.58, .8] : [.45, .75];
@@ -31,7 +31,7 @@
     return h;
   }
   function pie(i, inBox) {
-    var d = P.p[i][0], h = '<svg class="pz-svg" viewBox="-50 -50 100 100">';
+    var d = P.p[i][0], h = '<svg class="pz-svg" viewBox="-50 -50 100 100" data-pi="' + i + '" data-pb="' + (inBox ? 1 : 0) + '">';
     h += '<circle class="pz-plate" r="48"/>';
     for (var j = 0; j < d; j++) {
       var st = W[i][j], here = inBox ? st === 'box' : st === 'on', g = glow && glow[0] === i && glow[1] === j && (glow[2] === 'box') === !!inBox;
@@ -132,10 +132,14 @@
       L = 1; P.p.forEach(function (q) { L = lcm(L, q[0]) }); P.o.forEach(function (t) { L = lcm(L, t[2]) });
       W = P.p.map(function (q) { var a = []; for (var j = 0; j < q[0]; j++) a.push(j < q[1] ? 'on' : 'gone'); return a });
       draw();
-      host.onclick = function (e) {
+      host.onclick = function (e) {   // 누른 자리의 각도로 조각을 찾음(가운데 가로줄에서 크롬이 조각을 못 알아보는 일이 있어 그림 요소에 기대지 않음)
         if (solved || auto) return;
-        var g = e.target.closest('[data-i]'); if (!g) return;
-        if (g.dataset.box === '1') back(+g.dataset.i, +g.dataset.j); else add(+g.dataset.i, +g.dataset.j);
+        var sv = e.target.closest('.pz-svg'); if (!sv) return;
+        var rc = sv.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * 100 - 50, y = (e.clientY - rc.top) / rc.height * 100 - 50;
+        if (x * x + y * y > 48 * 48) return;
+        var i = +sv.dataset.pi, d = P.p[i][0], a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += 2 * Math.PI;
+        var j = Math.min(d - 1, Math.floor(a / (2 * Math.PI / d)));
+        if (sv.dataset.pb === '1' || W[i][j] === 'box') back(i, j); else add(i, j);
       };
       host.onkeydown = function (e) {
         if (solved || auto) return;
