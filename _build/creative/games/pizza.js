@@ -51,7 +51,7 @@
     if (!cnt) return '<span class="pz-empty">아직 비어 있어요</span>';
     if (single()) {
       var d = P.p[0][0], h = fr(cnt, d) + '<i>판</i>';
-      if (cnt > d) h += '<span class="pz-eq">=</span>' + mix(Math.floor(cnt / d), cnt % d, d) + '<i>판</i>';
+      if (cnt >= d) h += '<span class="pz-eq">=</span>' + mix(Math.floor(cnt / d), cnt % d, d) + '<i>판</i>';
       return h;
     }
     var by = {}, ds = [];   // 분모별로 모음

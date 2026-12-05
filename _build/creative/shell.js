@@ -29,7 +29,7 @@
   var ctx = {
     msg: function (t, k) { var m = $('crMsg'); m.innerHTML = t || ''; m.className = 'cr-msg' + (k ? ' ' + k : '') },
     done: function (t, score) {   // score: 작을수록 좋은 기록(움직인 횟수 등), 없어도 됨
-      if (solved) return; solved = true;
+      if (solved) return; solved = true; ctx.msg('');
       var key = cur.lv + '-' + cur.no, old = mine[key];
       if (!used.ans) { var r = { d: 1 }; if (score != null) r.b = old && old.b != null ? Math.min(old.b, score) : score; mine[key] = r; save(KEY, rec) }
       $('crDoneT').innerHTML = (t || '') + (used.ans ? ' <small>(정답 보기를 써서 기록은 남지 않아요)</small>' : used.hint ? ' <small>(힌트 ' + used.hint + '번)</small>' : '');
@@ -49,9 +49,9 @@
   }
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
-  $('crReset').addEventListener('click', function () { open(cur.lv, cur.no) });
-  $('crHint').addEventListener('click', function () { if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
-  $('crAns').addEventListener('click', function () { if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
+  $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });
+  $('crHint').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
+  $('crAns').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
   $('crNext').addEventListener('click', function () {
     if (cur.no < list().length) open(cur.lv, cur.no + 1);
     else { var i = D.levels.map(function (l) { return l.id }).indexOf(cur.lv); if (i < D.levels.length - 1) open(D.levels[i + 1].id, 1) }
