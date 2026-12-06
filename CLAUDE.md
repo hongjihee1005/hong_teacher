@@ -97,6 +97,7 @@ grade1/ … grade6/
 - 4학년과 같은 빌드를 `grade5/science/_build_tb/`에 복사해 씀(학년은 경로에서 읽음, 단원 이름·색·그림은 `units.py`, 작성 규칙 `BRIEF_TB.md`). 1학기 앱 27개: 1단원 지층과 화석 7 · 2단원 빛의 성질 6 · 3단원 용해와 용액 6 · 4단원 우리 몸의 구조와 기능 8. 원본 `src/uN-M.html`, **HTML 직접 고치지 말 것.** `SEM=1 python3 build.py [uN-M…]` → `python3 index_build.py` → 루트에서 `apply_theme.py`·`apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음).
 - **2학기 앱 25개(2026-10-24)**: 1단원 혼합물의 분리 6 · 2단원 날씨와 우리 생활 6 · 3단원 열과 우리 생활 8 · 4단원 자원과 에너지 5. 원본 `src2/uN-M.html`, `SEM=2 python3 build.py …`. 옛 `sem2.html`은 `sem2/index.html` 안내 페이지.
 - 단원마다 작성자가 지도서와 대조해 쓰고 다른 검토자가 다시 대조해 고침. 사진 대신 직접 그린 SVG.
+- **홍지희 선생님 버전 `sem1-hong/`(2026-12-06 선생님 요청 '5-1 → 5-2 → 6-1 → 6-2 홍지희 버전 이어서', 진행은 `_build/sciplan/PLAN_HONG.md`):** 4학년 홍지희 버전 틀을 `grade5/science/_build/`에 복사(학년은 경로에서 읽음 — `build.py`·`index_build.py`의 `G`, 단원 이름 `units.py`). 원본 `lessons_uN.py`·`examples_uN.py`(2학기 `lessons2_uN.py`·`examples2_uN.py`, `SEM=2`), 키 `sci5<학기>-uN-lM`. **HTML 직접 고치지 말 것.** `cd grade5/science/_build && python3 build.py [키…] && python3 index_build.py`, 점검 `ex_check.py N`·`check.py`(자동 보완 `run_all.py`에도 들어 있음). 1학기 27개: 1단원 7(2·3·4·5·6~7·8·9~10) · 2단원 6(2~3·4·5·6·7·8~9) · 3단원 6(2·3·4~5·6~7·8·9~10) · 4단원 8(2~8·9~10). 과학방 카드 '1학기 · 홍지희 선생님 버전', 실험 준비 길잡이 차시마다 링크(`prep5.py`의 `HONG`). 이 자료에서 더한 기록(알아맞힌 모둠원 수·검은 종이 대기·저은 횟수·용액 높이·10초 동안 쥔 횟수·지킨 날 등)·정한 값(제자리 뛰기 2분쯤·8차시 발자국 걷기/뛰기 해석)은 교사 안내에 밝힘. 6줄 넘는 예상 표는 크롬북 비교 화면이 넘쳐 1단원 2·4·5차시는 ①~⑥을 열로 둔 1줄 표.
 
 ### 6학년 과학 교과서 버전 (`grade6/science/sem1/`·`sem2/`, 2026-10-25)
 
