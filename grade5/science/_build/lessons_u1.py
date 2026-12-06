@@ -95,7 +95,7 @@ def strata(kind, ys, cols, amp=0.0, wav=120.0, ph=0.0, fx=(52, 72), sh=12, w=120
     return ''.join(out)
 
 
-def card(body, w=56):  # 표의 줄 그림 (120x100) — 줄이 여섯이라 크롬북 한 화면에 들어가게 작게(style이 엔진 CSS보다 앞섬)
+def card(body, w=36):  # 표의 줄 그림 (120x100) — 줄이 여섯이라 크롬북 한 화면에 들어가게 작게(style이 엔진 CSS보다 앞섬)
     return '<svg viewBox="0 0 120 100" style="width:' + str(w) + 'px;height:auto" role="img" aria-hidden="true">' + body + '</svg>'
 
 
