@@ -120,7 +120,7 @@ FAN = pic('<rect y="104" width="200" height="36" fill="#C9B28A"/><ellipse cx="82
 ACRYL = pic(TABLE + candle(40, 114, 26) + candle(120, 114, 26)
             + '<path d="M140 92 h30 l-3 22 h-24z" fill="#EAF6FD" stroke="#5F8FA0" stroke-width="2"/><path d="M142 100 h26 l-2 13 h-22z" fill="#E9EEF2"/>'
             + acryl(4, 20) + acryl(150, 20)
-            + '<g font-size="12" text-anchor="middle" fill="#3A4652"><text x="40" y="80">㉠</text><text x="130" y="80">㉡</text></g>', '#EEF5FB')
+            + '<g font-size="12" text-anchor="middle" fill="#3A4652"><text x="26" y="15">㉠</text><text x="172" y="15">㉡</text></g>', '#EEF5FB')
 PLATE = pic(TABLE + '<path d="M54 114 l14 -38 M146 114 l-14 -38 M100 114 v-38" stroke="#5E6873" stroke-width="3"/>'
             '<rect x="44" y="70" width="112" height="6" fill="#9AA3AD" stroke="#5E6873" stroke-width="1.5"/>'
             '<circle cx="72" cy="69" r="2" fill="#3A3A3A"/><circle cx="128" cy="69" r="2" fill="#3A3A3A"/>'
