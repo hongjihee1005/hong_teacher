@@ -73,7 +73,7 @@
   function netSVG(a, o) {
     o = o || {};
     var cube = a.L[0] === 1 && a.L[1] === 1 && a.L[2] === 1;
-    var K = o.K || (cube ? 60 : 24), pad = o.pad != null ? o.pad : (cube ? .3 : 1.5);
+    var K = o.K || (cube ? 72 : 24), pad = o.pad != null ? o.pad : (cube ? .3 : 2.2);
     var ex = o.extra || [];
     var x0 = -pad, y0 = -pad, x1 = a.W + pad, y1 = a.H + pad;
     ex.forEach(function (r) { x0 = Math.min(x0, r[0] - pad); y0 = Math.min(y0, r[1] - pad); x1 = Math.max(x1, r[0] + r[2] + pad); y1 = Math.max(y1, r[1] + r[3] + pad) });
@@ -104,8 +104,8 @@
     });
     // 길이
     (o.labels || []).forEach(function (lb) {
-      var s = sidePts(a.rects[lb[0]], lb[1]), mx = (s[0][0] + s[1][0]) / 2, my = (s[0][1] + s[1][1]) / 2, d = SIDE[lb[1]], off = .75;
-      h += '<text class="nt-len' + (lb[3] ? ' ' + lb[3] : '') + '" x="' + X(mx + d[0] * off) + '" y="' + X(my + d[1] * off) + '">' + lb[2] + '</text>';
+      var s = sidePts(a.rects[lb[0]], lb[1]), mx = (s[0][0] + s[1][0]) / 2, my = (s[0][1] + s[1][1]) / 2, d = SIDE[lb[1]], off = d[0] ? .3 : .7;
+      h += '<text class="nt-len' + (lb[3] ? ' ' + lb[3] : '') + '" x="' + X(mx + d[0] * off) + '" y="' + X(my + d[1] * off) + '" text-anchor="' + (d[0] > 0 ? 'start' : d[0] < 0 ? 'end' : 'middle') + '">' + lb[2] + '</text>';
     });
     // 점
     if (o.points) for (var k in a.pts) {
@@ -144,9 +144,9 @@
     // 가운데: 다 접은 상자의 가운데
     var cen = [0, 0, 0], n = 0;
     a.rects.forEach(function (r, i) { corners(r).forEach(function (p) { var q = F.tf(i, [p[0], p[1], 0], Math.PI / 2); cen[0] += q[0]; cen[1] += q[1]; cen[2] += q[2]; n++ }) });
-    cen = cen.map(function (x) { return x / n });
-    var spanX = a.W, spanY = a.H, S = 330 / Math.max(spanX, spanY, big * 1.8);
-    box.innerHTML = '<div class="nt-3dbox"><svg class="nt-3d" viewBox="-200 -170 400 340" role="img" aria-label="전개도를 접는 모습"></svg>'
+    var cb = cen.map(function (x) { return x / n }), cf = [a.W / 2, a.H / 2, 0];
+    var Sflat = 340 / Math.max(a.W, a.H), Sbox = 165 / big, S = Sflat;
+    box.innerHTML = '<div class="nt-3dbox"><svg class="nt-3d" viewBox="-200 -150 400 300" role="img" aria-label="전개도를 접는 모습"></svg>'
       + '<div class="nt-3dbar"><button type="button" class="nt-btn" data-a="play">▶ 다시 접기</button>'
       + '<label class="nt-rng">펼침<input type="range" min="0" max="100" value="' + (th * 100) + '" aria-label="접는 정도">접힘</label></div>'
       + '<p class="nt-tip">상자를 끌면 돌려 볼 수 있어요. 겨냥도처럼 보이지 않는 모서리는 점선으로 나타내요.</p></div>';
@@ -158,7 +158,7 @@
     }
     function facing(nv) { var x = Math.cos(az) * nv[0] - Math.sin(az) * nv[1], y = Math.sin(az) * nv[0] + Math.cos(az) * nv[1]; return y * Math.cos(el) + nv[2] * Math.sin(el) }
     function draw() {
-      var t = Math.PI / 2 * (th < .5 ? 2 * th * th : 1 - Math.pow(-2 * th + 2, 2) / 2), polys = [];
+      var ez = th < .5 ? 2 * th * th : 1 - Math.pow(-2 * th + 2, 2) / 2, t = Math.PI / 2 * ez, polys = []; S = Sflat + (Sbox - Sflat) * ez; cen = [0, 1, 2].map(function (k) { return cf[k] + (cb[k] - cf[k]) * ez });
       a.rects.forEach(function (r, i) {
         var P3 = corners(r).map(function (p) { return F.tf(i, [p[0], p[1], 0], t) }), Q = P3.map(proj);
         var nv = F.tf(i, [0, 0, 1], t, true), f = facing(nv), dep = (Q[0][2] + Q[1][2] + Q[2][2] + Q[3][2]) / 4;
@@ -169,13 +169,13 @@
       var h = '', fold = th > .999;
       polys.forEach(function (o) {
         var d = deco[o.i] || {}, pts = o.Q.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1) }).join(' ');
-        var light = o.f > 0 ? .55 + .45 * Math.min(1, o.f) : .35;
+        var light = o.f > 0 ? .72 + .28 * Math.min(1, o.f) : .45;
         h += '<polygon class="nt-p3 ' + (o.f > 0 ? (d.cls || '') : 'nt-back') + '" points="' + pts + '" style="--lt:' + light.toFixed(2) + '"/>';
         if (o.f > 0) {
           (d.edges || []).forEach(function (e) { var a1 = o.Q[SP[e[0]][0]], b1 = o.Q[SP[e[0]][1]]; h += '<line class="nt-e3 ' + e[1] + '" x1="' + a1[0].toFixed(1) + '" y1="' + a1[1].toFixed(1) + '" x2="' + b1[0].toFixed(1) + '" y2="' + b1[1].toFixed(1) + '"/>' });
           (d.pts || []).forEach(function (e) { var q = o.Q[e[0]]; h += '<circle class="nt-d3 ' + e[1] + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="7"/>' });
           if (d.pips) (({ 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] })[d.pips] || []).forEach(function (k) {
-            var q = o.map(.25 + (k % 3) * .25, .25 + Math.floor(k / 3) * .25); h += '<circle class="nt-pip3" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (S * .07).toFixed(1) + '"/>';
+            var q = o.map(.25 + (k % 3) * .25, .25 + Math.floor(k / 3) * .25); h += '<circle class="nt-pip3" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (S * .05).toFixed(1) + '"/>';
           });
         }
       });
@@ -224,7 +224,7 @@
       h += '<div class="nt-opts">' + P.o.map(function (o, i) {
         var a = analyze(o), cls = st.x[i] ? 'nt-x' : st.ok === i ? 'nt-good' : '', fc = {};
         if (st.x[i] && st.cl[i]) { fc[st.cl[i][0]] = 'nt-clash'; fc[st.cl[i][1]] = 'nt-clash' }
-        return '<button type="button" class="nt-opt ' + cls + '" data-o="' + i + '"' + (st.x[i] ? ' aria-disabled="true"' : '') + '><span class="nt-ol">' + GA[i] + '</span>' + netSVG(a, { K: 34, faceCls: fc }) + (st.x[i] ? '<span class="nt-xm" aria-hidden="true">✕</span>' : '') + '</button>';
+        return '<button type="button" class="nt-opt ' + cls + '" data-o="' + i + '"' + (st.x[i] ? ' aria-disabled="true"' : '') + '><span class="nt-ol">' + GA[i] + '</span>' + netSVG(a, { K: 30, faceCls: fc }) + (st.x[i] ? '<span class="nt-xm" aria-hidden="true">✕</span>' : '') + '</button>';
       }).join('') + '</div>';
     } else {
       var o = { label: '전개도' }, fc = {}, i;
@@ -301,7 +301,7 @@
       len: '직육면체에서 길이가 같은 모서리는 몇 개씩 있을까요?',
       miss: '다른 자리에 붙이면 어느 면과 겹칠지 접어 보며 확인해 봐요.'
     }[P.t];
-    ctx.done((byAns ? '정답을 보여 줄게요. ' : (w ? '틀린 횟수 ' + w + '번 · ' : '한 번에 맞혔어요! ')) + T + ' 아래에서 접어 보세요.<br><small class="nt-think">생각해 봐요: ' + think + '</small>', w);
+    ctx.done((byAns ? '정답을 초록색으로 보여 줬어요.' : (w ? '틀린 횟수 ' + w + '번 · ' : '한 번에 맞혔어요! ') + T) + ' 아래에서 접어 보세요.<br><small class="nt-think">생각해 봐요: ' + think + '</small>', w);
   }
   function wrong(t) { st.wrong++; ctx.msg(t, 'bad') }
   function adjOf(f) { var o = A.opp[f]; return [0, 1, 2, 3, 4, 5].filter(function (i) { return i !== f && i !== o }) }
@@ -414,7 +414,7 @@
         if (bl.length <= 1) return false;
         i = bl[0]; st.in[i] = P.a[i]; st.hk[i] = 1; delete st.bad[i];
         if (st.sel === i) st.sel = bl[1];
-        draw(); ctx.msg('💡 초록 면을 채웠어요. 이 면과 마주 보는 면의 눈 ' + (7 - P.a[i]) + '과 더하면 7이에요.'); return true;
+        draw(); ctx.msg('💡 초록 면을 채웠어요. 이 면의 눈과 마주 보는 면의 눈을 더하면 7이에요.'); return true;
       }
       if (t === 'vert') {
         if (!st.hf) {
