@@ -101,7 +101,7 @@ BOTTLE = pic('<path d="M70 60 q0 -10 10 -10 h40 q10 0 10 10 v60 h-60z" fill="#F2
 CANSET = pic(TABLE + '<rect x="56" y="40" width="88" height="76" rx="6" fill="#F4F9FC" stroke="#5F8FA0" stroke-width="2.5"/><rect x="58" y="52" width="84" height="62" rx="5" fill="#F7C9A4"/>'
              '<rect x="82" y="60" width="36" height="54" rx="5" fill="#D7DDE3" stroke="#7E8A96" stroke-width="2"/><rect x="85" y="68" width="30" height="44" rx="3" fill="#BFE0F5"/>'
              '<rect x="52" y="34" width="96" height="8" rx="3" fill="#7E8A96"/>'
-             + probe(30, 4, 70).replace('M41 34 v70', 'M41 34 q24 0 26 26 v40') + probe(148, 4, 70).replace('M159 34 v70', 'M159 34 q-50 0 -59 30 v40'), '#EEF5FB')
+             + probe(30, 4, 70).replace('M41 34 v70', 'M41 34 q24 0 26 26 v40').replace('stroke="#8A97A6" stroke-width="2.5"', 'stroke="#3A4652" stroke-width="3.5"') + probe(148, 4, 70).replace('M159 34 v70', 'M159 34 q-50 0 -59 30 v40').replace('stroke="#8A97A6" stroke-width="2.5"', 'stroke="#3A4652" stroke-width="3.5"'), '#EEF5FB')
 
 # 4차시
 GRILL = pic(TABLE + '<path d="M30 96 h140" stroke="#5E6873" stroke-width="4"/>'
