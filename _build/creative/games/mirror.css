@@ -1,0 +1,28 @@
+/* 거울 대칭 그림 */
+.mr-goal{margin:0;text-align:center;color:var(--soft);word-break:keep-all;text-wrap:pretty}
+.mr-goal b{color:var(--ink)}
+.mr-wrap{position:relative;width:min(100%,calc(var(--w) * 52px),calc(58vh * var(--w) / var(--h)));aspect-ratio:var(--w)/var(--h);margin:8px auto 0;box-sizing:border-box}
+.mr-board{display:grid;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(var(--h),1fr);width:100%;height:100%;border:2px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:6px;overflow:hidden;box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--paper)}
+.mr-c{display:block;margin:0;padding:0;min-width:0;min-height:0;width:auto;height:auto;border:0;border-radius:0;box-sizing:border-box;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 22%,transparent);background:color-mix(in srgb,var(--acc) 18%,var(--paper));cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:none}
+.mr-c:hover{background:color-mix(in srgb,var(--acc) 32%,var(--paper))}
+.mr-c.mr-g{background:color-mix(in srgb,var(--ink) 7%,var(--paper));cursor:default}
+.mr-c.mr-g:hover{background:color-mix(in srgb,var(--ink) 7%,var(--paper))}
+.mr-c.mr-on,.mr-c.mr-on:hover{background:var(--acc);box-shadow:inset 0 0 0 .5px color-mix(in srgb,#000 25%,var(--acc))}
+.mr-c.mr-g.mr-on,.mr-c.mr-g.mr-on:hover{background:color-mix(in srgb,var(--acc) 82%,var(--ink))}
+.mr-c:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;position:relative;z-index:1}
+.mr-c.mr-bad{box-shadow:inset 0 0 0 3px var(--bad)}
+.mr-c.mr-hint{box-shadow:inset 0 0 0 3px var(--ok);animation:mr-pulse 1s ease-in-out infinite}
+.mr-c.mr-src{box-shadow:inset 0 0 0 2px var(--ink);outline:2px dashed var(--paper);outline-offset:-5px}
+@keyframes mr-pulse{50%{background:color-mix(in srgb,var(--ok) 35%,var(--paper))}}
+.mr-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mr-ax{stroke:var(--bad);stroke-width:5px;stroke-linecap:round}
+.mr-pt{fill:var(--bad);stroke:var(--paper);stroke-width:.07}
+.mr-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin-top:10px}
+.mr-cnt{font-size:18px;color:var(--soft);word-break:keep-all}.mr-cnt b{font-family:var(--display);font-weight:400;font-size:1.4em;color:var(--ink)}
+.mr-keys{display:inline-flex;gap:14px}
+.mr-key{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--soft);word-break:keep-all}
+.mr-k{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.mr-kg{background:color-mix(in srgb,var(--ink) 7%,var(--paper))}.mr-ka{background:color-mix(in srgb,var(--acc) 18%,var(--paper))}
+.mr-tip{margin:6px 0 0;font-size:15px;color:var(--soft);text-align:center;word-break:keep-all;text-wrap:pretty}
+.mr-think{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){.mr-c.mr-hint{animation:none}}
