@@ -146,41 +146,46 @@ G_BOOK = ('<path d="M12 22 q24 -8 48 4 v62 q-24 -12 -48 -4z" fill="#F4EEDF" stro
           '<path d="M78 62 q8 -14 18 -4 q-4 10 -18 4z" fill="#7FB069"/><path d="M78 62 l14 -8" stroke="#4E7A3A" stroke-width="1.5"/>')
 
 # 3차시: 화단, 숲·강·바다 그림 (이름표는 생물·흙만, 생물/비생물 표시는 쓰지 않음)
-SUN = '<circle cx="214" cy="20" r="12" fill="#FFC93C"/><g stroke="#FFC93C" stroke-width="2.5" stroke-linecap="round"><path d="M196 20h-6M214 2v-6M232 20h6M214 38v6M201 7l-4-4M227 33l4 4M227 7l4-4M201 33l-4 4"/></g>'
-GARDEN = pic(SUN + '<rect y="78" width="240" height="52" fill="#B98A5A"/><rect y="74" width="240" height="8" fill="#7FB069"/>'
-             + tf(G_CLOVER, 14, 46, .38) + tf(G_CLOVER, 38, 50, .32) + tf(G_OAK, 150, 14, .62)
-             + '<ellipse cx="114" cy="84" rx="18" ry="9" fill="#9A9A96" stroke="#6E6E6A" stroke-width="1.5"/>'
-             + tf(G_MUSH, 66, 52, .3) + tf(G_TIT, 196, 54, .34)
-             + '<g fill="#222"><circle cx="58" cy="96" r="2"/><circle cx="62" cy="96" r="2.4"/><circle cx="66.5" cy="96" r="2"/></g><path d="M56 94 l-3 -3 M67 94 l3 -3" stroke="#222" stroke-width="1"/>'
-             + '<path d="M150 108 q8 -8 16 0 t16 0" stroke="#C96F72" stroke-width="5" fill="none" stroke-linecap="round"/>'
-             + lab(28, 72, '토끼풀') + lab(80, 72, '버섯') + lab(114, 100, '돌') + lab(62, 108, '개미') + lab(176, 122, '지렁이') + lab(178, 50, '소나무') + lab(214, 52, '참새') + lab(30, 124, '흙'), '#DDEFFC')
-FOREST = pic(SUN + '<rect y="84" width="240" height="46" fill="#9C7A52"/><rect y="80" width="240" height="6" fill="#6E9A3A"/>'
-             + tf(G_OAK, 2, 2, .8) + tf(G_OAK, 150, 8, .7) + tf(G_MUSH, 96, 64, .26) + tf(G_SNAKE, 112, 92, .36) + tf(G_BULBUL, 58, 10, .34)
-             + '<g transform="translate(196 76)"><ellipse cx="0" cy="0" rx="10" ry="7" fill="#9A6A3A"/><circle cx="9" cy="-6" r="5" fill="#9A6A3A"/><path d="M-8 -2 q-10 -14 2 -20" stroke="#9A6A3A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="11" cy="-7" r="1.3" fill="#222"/></g>'
-             + '<path d="M40 112 q6 -6 12 0 t12 0" stroke="#C96F72" stroke-width="4" fill="none" stroke-linecap="round"/>'
-             + lab(48, 98, '상수리나무') + lab(108, 92, '버섯') + lab(132, 126, '뱀') + lab(78, 40, '직박구리') + lab(200, 92, '다람쥐') + lab(52, 124, '지렁이') + lab(220, 122, '흙'), '#DDEFFC')
-RIVER = pic(SUN + '<rect y="58" width="240" height="72" fill="#7DB7D8"/><path d="M0 60 q30 -6 60 0 t60 0 t60 0 t60 0" stroke="#A9D3EA" stroke-width="3" fill="none"/>'
-            '<rect y="116" width="240" height="14" fill="#A08A6A"/>'
-            '<g stroke="#5E8A3A" stroke-width="3"><path d="M18 116 V40 M26 116 V46 M34 116 V38"/></g><g fill="#7A4E2A"><rect x="15" y="36" width="6" height="16" rx="3"/><rect x="31" y="34" width="6" height="16" rx="3"/></g>'
-            '<g transform="translate(176 22)"><path d="M0 30 q14 -10 26 -2 q-6 8 -26 2z" fill="#F4F4F0" stroke="#8A8A86" stroke-width="1.5"/><path d="M22 26 q4 -16 10 -18" stroke="#F4F4F0" stroke-width="4" fill="none"/><circle cx="33" cy="8" r="4" fill="#F4F4F0" stroke="#8A8A86" stroke-width="1"/><path d="M37 8 l10 2 l-10 2z" fill="#E0A020"/><path d="M8 34 v26 M14 34 v26" stroke="#8A8A86" stroke-width="1.5"/></g>'
-            + tf(G_DUCK, 84, 30, .4)
-            + '<g stroke="#3E8A3A" stroke-width="2.5" fill="none"><path d="M128 116 q-6 -14 2 -26 q6 -10 0 -20 M138 116 q6 -12 0 -24"/></g>'
-            + '<g transform="translate(70 110)"><path d="M0 4 l8 -14 l8 14z" fill="#6E5A3A" stroke="#3A2E22" stroke-width="1"/></g>'
-            + lab(30, 30, '부들') + lab(206, 18, '왜가리') + lab(108, 70, '오리') + lab(150, 86, '붕어마름') + lab(78, 104, '다슬기') + lab(222, 126, '흙'), '#DDEFFC')
+def sun(cx, cy):
+    rays = ''.join(f'<path d="M{cx + 17 * dx:.1f} {cy + 17 * dy:.1f} L{cx + 23 * dx:.1f} {cy + 23 * dy:.1f}"/>' for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)])
+    return f'<circle cx="{cx}" cy="{cy}" r="12" fill="#FFC93C"/><g stroke="#FFC93C" stroke-width="2.5" stroke-linecap="round">{rays}</g>'
+
+
+SUN = sun(214, 22)
+GARDEN = pic(sun(222, 20) + '<rect y="78" width="240" height="52" fill="#B98A5A"/><rect y="74" width="240" height="8" fill="#7FB069"/>'
+             + tf(G_CLOVER, 14, 46, .38) + tf(G_CLOVER, 38, 50, .32) + tf(G_OAK, 136, 22, .56)
+             + '<ellipse cx="114" cy="86" rx="16" ry="8" fill="#9A9A96" stroke="#6E6E6A" stroke-width="1.5"/>'
+             + tf(G_MUSH, 70, 52, .28) + tf(G_TIT, 104, 38, .32)
+             + '<g fill="#222"><circle cx="58" cy="94" r="2"/><circle cx="62" cy="94" r="2.4"/><circle cx="66.5" cy="94" r="2"/></g><path d="M56 92 l-3 -3 M67 92 l3 -3" stroke="#222" stroke-width="1"/>'
+             + '<path d="M150 98 q8 -8 16 0 t16 0" stroke="#C96F72" stroke-width="5" fill="none" stroke-linecap="round"/>'
+             + lab(36, 44, '토끼풀') + lab(86, 49, '버섯') + lab(124, 37, '새') + lab(168, 20, '나무') + lab(114, 104, '돌') + lab(62, 106, '개미') + lab(166, 112, '지렁이') + lab(24, 118, '흙'), '#DDEFFC')
+FOREST = pic(sun(134, 22) + '<rect y="84" width="240" height="46" fill="#9C7A52"/><rect y="80" width="240" height="6" fill="#6E9A3A"/>'
+             + tf(G_OAK, 2, 6, .78) + tf(G_OAK, 154, 10, .68) + tf(G_MUSH, 98, 62, .24) + tf(G_SNAKE, 142, 90, .3) + tf(G_BULBUL, 62, 22, .3)
+             + '<g transform="translate(206 76)"><ellipse cx="0" cy="0" rx="10" ry="7" fill="#9A6A3A"/><circle cx="9" cy="-6" r="5" fill="#9A6A3A"/><path d="M-8 -2 q-10 -14 2 -20" stroke="#9A6A3A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="11" cy="-7" r="1.3" fill="#222"/></g>'
+             + '<path d="M40 102 q6 -6 12 0 t12 0" stroke="#C96F72" stroke-width="4" fill="none" stroke-linecap="round"/>'
+             + lab(46, 96, '상수리나무') + lab(112, 96, '버섯') + lab(134, 112, '뱀') + lab(80, 66, '직박구리') + lab(206, 94, '다람쥐') + lab(52, 114, '지렁이') + lab(224, 118, '흙'), '#DDEFFC')
+RIVER = pic(sun(214, 22) + '<rect y="58" width="240" height="72" fill="#7DB7D8"/><path d="M0 60 q30 -6 60 0 t60 0 t60 0 t60 0" stroke="#A9D3EA" stroke-width="3" fill="none"/>'
+            '<rect y="110" width="240" height="20" fill="#A08A6A"/>'
+            '<g stroke="#5E8A3A" stroke-width="3"><path d="M18 110 V40 M26 110 V46 M34 110 V38"/></g><g fill="#7A4E2A"><rect x="15" y="36" width="6" height="16" rx="3"/><rect x="31" y="34" width="6" height="16" rx="3"/></g>'
+            '<g transform="translate(146 30)"><path d="M0 30 q14 -10 26 -2 q-6 8 -26 2z" fill="#F4F4F0" stroke="#8A8A86" stroke-width="1.5"/><path d="M22 26 q4 -16 10 -18" stroke="#F4F4F0" stroke-width="4" fill="none"/><circle cx="33" cy="8" r="4" fill="#F4F4F0" stroke="#8A8A86" stroke-width="1"/><path d="M37 8 l10 2 l-10 2z" fill="#E0A020"/><path d="M8 34 v26 M14 34 v26" stroke="#8A8A86" stroke-width="1.5"/></g>'
+            + tf(G_DUCK, 70, 32, .4)
+            + '<g stroke="#3E8A3A" stroke-width="2.5" fill="none"><path d="M112 110 q-6 -14 2 -26 q6 -10 0 -20 M122 110 q6 -12 0 -24"/></g>'
+            + '<g transform="translate(62 104)"><path d="M0 4 l8 -14 l8 14z" fill="#6E5A3A" stroke="#3A2E22" stroke-width="1"/></g>'
+            + lab(30, 30, '부들') + lab(166, 26, '왜가리') + lab(94, 30, '오리') + lab(146, 100, '붕어마름') + lab(92, 106, '다슬기') + lab(224, 122, '흙'), '#DDEFFC')
 SEA = pic(SUN + '<rect y="40" width="240" height="90" fill="#3E87B8"/><path d="M0 42 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7FB8DA" stroke-width="3" fill="none"/>'
-          '<path d="M0 118 q60 -8 120 0 t120 0 V130 H0z" fill="#D8C08A"/>'
-          '<path d="M160 18 q8 -6 14 0 q6 -6 14 0" stroke="#F4F4F0" stroke-width="3" fill="none"/>'
+          '<path d="M0 112 q60 -8 120 0 t120 0 V130 H0z" fill="#D8C08A"/>'
+          '<path d="M104 26 q8 -6 14 0 q6 -6 14 0" stroke="#F4F4F0" stroke-width="3" fill="none"/>'
           '<g transform="translate(22 62)"><path d="M0 10 q24 -22 52 -6 l10 -6 l-2 10 l6 6 l-12 0 q-26 14 -54 -4z" fill="#8FA4B8" stroke="#5E7286" stroke-width="1.5"/><circle cx="44" cy="4" r="1.6" fill="#222"/></g>'
-          '<g transform="translate(112 74)"><ellipse cx="0" cy="0" rx="18" ry="12" fill="#6E8A4A" stroke="#3E5A2A" stroke-width="2"/><circle cx="20" cy="-2" r="6" fill="#9AB07A"/><path d="M-10 10 l-8 6 M10 10 l8 6 M-10 -10 l-8 -6 M10 -10 l8 -6" stroke="#9AB07A" stroke-width="4" stroke-linecap="round"/></g>'
-          '<g transform="translate(176 58)"><path d="M-12 0 q12 -14 24 0z" fill="#E7B8D8" opacity=".9"/><path d="M-8 0 q2 12 -2 18 M0 0 v20 M8 0 q-2 12 2 18" stroke="#E7B8D8" stroke-width="2" fill="none"/></g>'
-          '<g transform="translate(200 98)"><path d="M0 0 q10 -8 20 0 q-10 8 -20 0z M20 0 l8 -6 v12z" fill="#7FA8C8"/></g>'
-          '<g stroke="#4E8A3A" stroke-width="3" fill="none"><path d="M84 120 q-6 -14 2 -28 q6 -12 -2 -22 M92 120 q6 -12 0 -24"/></g>'
-          '<g transform="translate(150 114)"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#D6542C"/><path d="M-9 -2 l-6 -6 M9 -2 l6 -6 M-6 4 l-6 4 M6 4 l6 4" stroke="#D6542C" stroke-width="2"/></g>'
-          + lab(52, 92, '돌고래') + lab(112, 98, '바다거북') + lab(178, 86, '해파리') + lab(212, 112, '고등어') + lab(88, 72, '미역') + lab(150, 104, '게') + lab(176, 14, '갈매기') + lab(34, 127, '흙'), '#DDEFFC')
+          '<g transform="translate(126 74)"><ellipse cx="0" cy="0" rx="18" ry="12" fill="#6E8A4A" stroke="#3E5A2A" stroke-width="2"/><circle cx="20" cy="-2" r="6" fill="#9AB07A"/><path d="M-10 10 l-8 6 M10 10 l8 6 M-10 -10 l-8 -6 M10 -10 l8 -6" stroke="#9AB07A" stroke-width="4" stroke-linecap="round"/></g>'
+          '<g transform="translate(184 58)"><path d="M-12 0 q12 -14 24 0z" fill="#E7B8D8" opacity=".9"/><path d="M-8 0 q2 12 -2 18 M0 0 v20 M8 0 q-2 12 2 18" stroke="#E7B8D8" stroke-width="2" fill="none"/></g>'
+          '<g transform="translate(200 94)"><path d="M0 0 q10 -8 20 0 q-10 8 -20 0z M20 0 l8 -6 v12z" fill="#7FA8C8"/></g>'
+          '<g stroke="#4E8A3A" stroke-width="3" fill="none"><path d="M90 114 q-6 -14 2 -28 q6 -12 -2 -22 M98 114 q6 -12 0 -24"/></g>'
+          '<g transform="translate(158 110)"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#D6542C"/><path d="M-9 -2 l-6 -6 M9 -2 l6 -6 M-6 4 l-6 4 M6 4 l6 4" stroke="#D6542C" stroke-width="2"/></g>'
+          + lab(48, 90, '돌고래') + lab(128, 98, '바다거북') + lab(184, 86, '해파리') + lab(214, 110, '고등어') + lab(76, 104, '미역') + lab(174, 106, '게') + lab(118, 20, '갈매기') + lab(18, 123, '흙'), '#DDEFFC')
 
 ECO_GRID = {
     'corner': '생태계',
-    'rows': [{'n': '숲 생태계 (「과학」 43쪽)'}, {'n': '강 생태계 (「과학」 44쪽)'}, {'n': '바다 생태계 (「과학」 45쪽)'}],
+    'rows': [{'n': '숲 생태계'}, {'n': '강 생태계'}, {'n': '바다 생태계'}],
     'cols': [{'n': '살아 있는 것(생물 요소)이 있나요?', 'o': '있어요', 'x': '없어요', 'ev': '생물 요소가'},
              {'n': '햇빛·공기·흙 같은 비생물 요소가 있나요?', 'o': '있어요', 'x': '없어요', 'ev': '비생물 요소가'},
              {'n': '찾은 생물 요소', 'type': 'num', 'unit': '가지', 'ev': '찾은 생물 요소'},
@@ -212,16 +217,17 @@ def _arr(x1, y1, x2, y2, c='#2F74E0'):
 
 
 AH = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#2F74E0"/></marker></defs>'
-# 단순한 먹이 관계: 토끼풀 → 애벌레 → 개구리 → 매 (세로 한 줄)
+# 단순한 먹이 관계: 토끼풀 → 애벌레 → 개구리 → 매 (가로 한 줄)
 SIMPLE_R = ('<svg viewBox="-40 0 200 100" role="img" aria-hidden="true">' + AH
-            + _arr(24, 84, 46, 64) + _arr(56, 54, 70, 38) + _arr(80, 28, 96, 18)
-            + _node(G_CLOVER, 16, 88, .14) + _node(G_CATER, 50, 60, .14) + _node(G_FROG, 76, 34, .14) + _node(G_HAWK, 104, 12, .14) + '</svg>')
-_WP = {'토끼풀': (14, 88), '산수유': (106, 88), '애벌레': (60, 80), '토끼': (14, 56), '개구리': (40, 44), '오리': (14, 22), '직박구리': (98, 52), '족제비': (78, 22), '매': (50, 10)}
+            + _arr(-14, 50, 6, 50) + _arr(36, 50, 56, 50) + _arr(86, 50, 106, 50)
+            + _node(G_CLOVER, -28, 50, .24) + _node(G_CATER, 22, 50, .24) + _node(G_FROG, 72, 50, .24) + _node(G_HAWK, 122, 50, .24) + '</svg>')
+_WP = {k: (round(x * 1.6 - 36), y) for k, (x, y) in {'토끼풀': (14, 88), '산수유': (106, 88), '애벌레': (60, 80), '토끼': (14, 56), '개구리': (40, 44), '오리': (14, 22),
+                                                    '직박구리': (98, 52), '족제비': (78, 22), '매': (50, 10)}.items()}
 _WE = [('토끼풀', '애벌레'), ('토끼풀', '토끼'), ('산수유', '애벌레'), ('산수유', '직박구리'), ('애벌레', '직박구리'), ('애벌레', '개구리'), ('애벌레', '오리'), ('개구리', '오리'),
        ('개구리', '족제비'), ('개구리', '매'), ('직박구리', '족제비'), ('직박구리', '매'), ('오리', '족제비'), ('오리', '매'), ('토끼', '족제비'), ('족제비', '매')]
 COMPLEX_R = ('<svg viewBox="-40 0 200 100" role="img" aria-hidden="true">'
-             + ''.join(f'<path d="M{_WP[a][0]} {_WP[a][1]} L{_WP[b][0]} {_WP[b][1]}" stroke="#7FA8D8" stroke-width="1.6"/>' for a, b in _WE)
-             + ''.join(f'<circle cx="{x}" cy="{y}" r="7" fill="{c}" stroke="#4E5A66" stroke-width="1"/>' for (x, y), c in zip(_WP.values(), ['#5DB35A', '#F2C230', '#8CCB5E', '#EDE8E0', '#7CC36A', '#C9A27A', '#8E96A0', '#C07A3A', '#8A6A4A']))
+             + ''.join(f'<path d="M{_WP[a][0]} {_WP[a][1]} L{_WP[b][0]} {_WP[b][1]}" stroke="#7FA8D8" stroke-width="2"/>' for a, b in _WE)
+             + ''.join(f'<circle cx="{x}" cy="{y}" r="8.5" fill="{c}" stroke="#4E5A66" stroke-width="1.2"/>' for (x, y), c in zip(_WP.values(), ['#5DB35A', '#F2C230', '#8CCB5E', '#EDE8E0', '#7CC36A', '#C9A27A', '#8E96A0', '#C07A3A', '#8A6A4A']))
              + '</svg>')
 
 WEB_GRID = {
@@ -263,7 +269,7 @@ MASKBIRD = pic('<rect y="96" width="240" height="34" fill="#C9B48A"/><path d="M2
                + '<path d="M128 104 Q112 96 112 88 Q112 80 120 84 M162 104 q12 2 16 -6" stroke="#8AA0B5" stroke-width="2.5" fill="none"/>'
                + '<path d="M106 86 q6 -4 12 0 q-2 6 -12 0" stroke="#8AA0B5" stroke-width="2" fill="none"/>', '#EAF4FB')
 TURTLE = pic('<rect width="240" height="130" fill="#2F6E9A"/><rect x="10" y="8" width="220" height="30" rx="6" fill="#FFFFFF"/>'
-             + '<text x="120" y="28" font-size="12" text-anchor="middle" font-family="sans-serif" font-weight="bold" fill="#1E3A5A">우리나라 바다거북, 플라스틱 먹고 죽어 간다.</text>'
+             + '<text x="120" y="28" font-size="10.5" text-anchor="middle" font-family="sans-serif" font-weight="bold" fill="#1E3A5A">우리나라 바다거북, 플라스틱 먹고 죽어 간다.</text>'
              + '<g transform="translate(96 84)"><ellipse cx="0" cy="0" rx="34" ry="22" fill="#6E8A4A" stroke="#3E5A2A" stroke-width="2"/><path d="M-20 -6 h40 M-14 8 h28 M0 -20 v40" stroke="#4E6A32" stroke-width="2"/>'
              + '<circle cx="40" cy="-4" r="10" fill="#9AB07A"/><circle cx="44" cy="-7" r="1.8" fill="#222"/><path d="M-20 18 l-14 10 M20 18 l14 10 M-20 -18 l-16 -10 M20 -18 l16 -10" stroke="#9AB07A" stroke-width="7" stroke-linecap="round"/></g>'
              + '<path d="M170 64 q14 -6 24 4 q4 14 -6 24 q-12 8 -20 -2 q-8 -14 2 -26z" fill="#F4F4F0" opacity=".75" stroke="#C8D0D8" stroke-width="1.5"/>'
@@ -414,7 +420,7 @@ LESSONS = [
    'note': ('<h3>발문</h3><ul><li>예상과 달랐던 칸은 어디인가요? 무엇을 보고 생각이 바뀌었나요?</li><li>생물 요소는 생태계마다 어떻게 달랐나요? 비생물 요소는요?</li></ul>')},
   {'k': 'claim', 't': '근거로 결론', 'min': 5, 'g': 'eco', 'hd': '숲, 강, 바다는 무엇으로 이루어져 있다고 말할 수 있을까요?',
    'ask': '근거 단추를 눌러 근거 칸에 넣고, 결론 칸에 생태계를 이루는 것을 써요. 다 쓰면 교과서 문장과 견줘요.',
-   'evs': ['그림: 숲의 나무와 풀은 햇빛을 받고 흙에 뿌리를 내리고 있어요.', '그림: 붕어마름과 미역은 물속에서 자라요.'],
+   'evs': ['그림: 나무와 풀은 햇빛을 받고 흙에 뿌리를 내려요. 붕어마름과 미역은 물속에서 자라요.'],
    'f1': '우리 반 조사 자료를 보니', 'f2': '그래서', 'ph': '숲, 강, 바다는 모두 ~',
    'btn': '교과서 문장과 비교하기', 'bookLabel': '교과서 문장', 'src': '「과학」 42~45쪽',
    'book': ('자연에서 동물이나 식물 등과 같이 살아 있는 것을 <b>생물 요소</b>라고 하고 햇빛, 물, 공기, 흙 등과 같이 살아 있지 않은 것을 <b>비생물 요소</b>라고 합니다. '
