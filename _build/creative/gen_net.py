@@ -303,7 +303,7 @@ def gen():
         cells, L = cuboid(); r = miss(cells, L, rng)
         if not r: continue
         cells5, cand, a = r; A5 = analyze_part(cells5, L)
-        lb = labels5(cells5, L, A5, rng)
+        lb = labels5(cells5, L, A5, rng, cand)
         if not lb: continue
         cmis.append(dict(t='miss', cells=cells5, L=L, lb=lb, c=[x[:4] for x in cand], cc=[x[4:] for x in cand], a=a, _d=rng.random()))
     for lst in (copp, clen, cedg, cmis): lst.sort(key=lambda p: p['_d'])
@@ -323,11 +323,19 @@ def analyze_part(cells, L):   # 5면 전개도: 굴리기만(직사각형·바�
     outer = [(i, k) for i in range(len(cells)) for k in range(4) if (i, k) not in inner]
     return dict(fr=fr, rects=rects, outer=outer)
 
-def labels5(cells, L, A, rng):
+def labels5(cells, L, A, rng, near=()):
+    """길이를 적을 바깥 변(놓을 자리 점선과 맞닿은 변은 빼서 글이 자리를 가리지 않게)."""
+    def touch(i, k):
+        x, y, w, h = A['rects'][i]; (ax_, ay), (bx, by) = [corners(A['rects'][i])[t] for t in side_pts(k)]
+        for c in near:
+            cx, cy, cw, ch = c[:4]
+            if min(max(ax_, bx), cx + cw) - max(min(ax_, bx), cx) > -1e-9 and min(max(ay, by), cy + ch) - max(min(ay, by), cy) > -1e-9: return True
+        return False
     out = []
     for ax in range(3):
         cand = []
         for (i, k) in A['outer']:
+            if touch(i, k): continue
             N, R, D = A['fr'][i]; v = R if k in (0, 2) else D
             if abs(v[ax]) == 1: cand.append([i, k, L[ax]])
         if not cand: return None

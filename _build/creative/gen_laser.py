@@ -34,9 +34,9 @@ def src_of(g):
 
 def targets(g): return {(r, c) for r, row in enumerate(g) for c, ch in enumerate(row) if ch == 'T'}
 
-def solve(g, d0, bm, bh, limit=MAXSOL + 1):
+def solve(g, d0, bm, bh, limit=MAXSOL + 1, work=None):
     """빛길 위 깊이 우선 탐색: 학생 거울 bm·나누는 거울 bh 이하로 모든 전구를 켜는 배치 모두(limit개 넘으면 멈춤)"""
-    H, W = len(g), len(g[0]); T = targets(g); sr, sc = src_of(g); sols = []
+    H, W = len(g), len(g[0]); T = targets(g); sr, sc = src_of(g); sols = []; cnt = [0]
     def run(dec, pend, vis, lit, um, uh):
         while pend:
             if len(sols) >= limit: return
@@ -53,6 +53,8 @@ def solve(g, d0, bm, bh, limit=MAXSOL + 1):
                 if t == 'h': pend.append((nr, nc, d))
                 continue
             key = (nr, nc)
+            cnt[0] += 1
+            if work and cnt[0] > work: sols.append(None); return
             if key in dec:
                 p = dec[key]
                 if p is None: pend.append((nr, nc, d))
@@ -72,6 +74,7 @@ def solve(g, d0, bm, bh, limit=MAXSOL + 1):
         if lit == T:
             sols.append(sorted([r, c, p[0], p[1]] for (r, c), p in dec.items() if p is not None))
     run({}, [(sr, sc, d0)], set(), set(), 0, 0)
+    if None in sols: return None    # 너무 오래 걸리는 판은 버림(생성에서만)
     return sols
 
 def shine(g, d0, place):
@@ -156,7 +159,7 @@ def make(rng, W, H, walls, fixmir, bm, bh, fixh, ntg):
     for r, c in pick: g[r][c] = 'T'
     gs = [''.join(x) for x in g]
     if (bh + fixh) and ntg > 1 and len({v[2] for v in visited if v[:2] in pick}) < 2: return None
-    sols = solve(gs, d, bm, bh)
+    sols = solve(gs, d, bm, bh, work=60000)
     if not sols or len(sols) > MAXSOL: return None
     for s in sols:
         if sum(1 for p in s if p[2] == 'm') != bm or sum(1 for p in s if p[2] == 'h') != bh: return None
