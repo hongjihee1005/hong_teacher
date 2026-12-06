@@ -13,7 +13,9 @@
 """
 import json, os, sys, base64, importlib, glob
 B = os.path.dirname(os.path.abspath(__file__))
-SEM = os.environ.get('SEM', '1')  # 2학기는 SEM=2: lessons2_uN.py·examples2_uN.py → ../sem2-hong/, 키 sci42-
+SEM = '2' if 'sem2' in sys.argv else os.environ.get('SEM', '1')  # 'sem2' 인자도 됨(자동 보완 run_all.py용)
+sys.argv = [a for a in sys.argv if a != 'sem2']
+# 2학기는 SEM=2: lessons2_uN.py·examples2_uN.py → ../sem2-hong/, 키 sci42-
 LP, EP = ('lessons_u', 'examples_u') if SEM == '1' else ('lessons2_u', 'examples2_u')
 OUT = os.path.join(B, '..', f'sem{SEM}-hong')
 sys.path.insert(0, B)

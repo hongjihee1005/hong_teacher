@@ -3,7 +3,9 @@
 lessons_u*.py 를 읽어 단원별 카드(SOOP 단계·사고전략)를 만들고, 아직 없는 단원은 '준비 중'으로 둡니다."""
 import os, re, sys, glob, importlib, html
 B = os.path.dirname(os.path.abspath(__file__))
-SEM = os.environ.get('SEM', '1')  # 2학기는 SEM=2 (lessons2_uN.py → ../sem2-hong/index.html)
+SEM = '2' if 'sem2' in sys.argv else os.environ.get('SEM', '1')  # 'sem2' 인자도 됨(자동 보완 run_all.py용)
+sys.argv = [a for a in sys.argv if a != 'sem2']
+# 2학기는 SEM=2 (lessons2_uN.py → ../sem2-hong/index.html)
 LP = 'lessons_u' if SEM == '1' else 'lessons2_u'
 sys.path.insert(0, B)
 SRC = os.path.join(B, '..', '..', '..', 'grade3', 'social', 'sem1-hong', 'index.html')  # 3학년 사회 선생님 버전 목록을 틀로 씀
