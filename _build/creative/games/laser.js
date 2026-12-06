@@ -8,7 +8,7 @@
   'use strict';
   var DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1], CS = 60;
   var FIX = { a: ['m', 0], b: ['m', 1], A: ['h', 0], B: ['h', 1] };
-  var P, ctx, host, W, H, pl, acts, solved, auto = null, cur, sel, pick, hintKey = null, beamN = null, drag = null, lpT = null;
+  var P, ctx, host, W, H, pl, acts, solved, auto = null, cur, sel, pick, hintKey = null, beamN = null, drag = null, lpT = null, kbd = false;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function refl(o, d) { return o === 0 ? d ^ 1 : 3 - d }
   function K(r, c) { return r + ',' + c }
@@ -81,7 +81,7 @@
       else if (pl[K(r, c)]) { var p = pl[K(r, c)]; h += mirrorSvg(cx, cy, p.o, p.t, false, (sel === K(r, c) ? 'lz-sel' : '') + (drag && drag.from === K(r, c) && drag.moved ? ' lz-dim' : '')) }
     }
     if (hintKey) { var hk = hintKey.split(','); h += '<rect x="' + (hk[1] * CS + 4) + '" y="' + (hk[0] * CS + 4) + '" width="' + (CS - 8) + '" height="' + (CS - 8) + '" rx="8" class="lz-hint"/>' }
-    if (cur) h += '<rect x="' + (cur[1] * CS + 2) + '" y="' + (cur[0] * CS + 2) + '" width="' + (CS - 4) + '" height="' + (CS - 4) + '" rx="8" class="lz-cur"/>';
+    if (cur && kbd) h += '<rect x="' + (cur[1] * CS + 2) + '" y="' + (cur[0] * CS + 2) + '" width="' + (CS - 4) + '" height="' + (CS - 4) + '" rx="8" class="lz-cur"/>';
     return h + '</svg>';
   }
   function trayPiece(t) {
@@ -96,7 +96,7 @@
       + '<p class="lz-cnt">켜진 전구 <b id="lzLit">0</b> / ' + nt + '</p><p class="lz-cnt">놓고 돌린 횟수 <b id="lzAct">0</b>번</p>'
       + '<button type="button" class="lz-btn" id="lzDel" disabled>고른 거울 빼기</button></div></div>'
       + '<div class="lz-legend" aria-hidden="true"><span><svg viewBox="0 0 60 60">' + torch(0, 0, 1) + '</svg>손전등</span><span><svg viewBox="0 0 60 60">' + bulb(0, 0, true) + '</svg>전구</span>'
-      + '<span><svg viewBox="0 0 60 60">' + wall(0, 0) + '</svg>벽</span><span><svg viewBox="0 0 60 60">' + mirrorSvg(30, 30, 0, 'm', true) + '</svg>고정 거울</span>'
+      + (/#/.test(P.g.join('')) ? '<span><svg viewBox="0 0 60 60">' + wall(0, 0) + '</svg>벽</span>' : '') + (/[abAB]/.test(P.g.join('')) ? '<span><svg viewBox="0 0 60 60">' + mirrorSvg(30, 30, 0, /[ab]/.test(P.g.join('')) ? 'm' : 'h', true) + '</svg>고정된 거울(움직일 수 없음)</span>' : '')
       + (P.h || /[AB]/.test(P.g.join('')) ? '<span><svg viewBox="0 0 60 60">' + mirrorSvg(30, 30, 0, 'h', false) + '</svg>빛을 나누는 거울</span>' : '') + '</div>'
       + '<p class="lz-tip">거울을 고르고 빈칸을 누르거나 끌어다 놓아요. 놓인 거울을 누르면 방향이 바뀌고, 길게 누르거나 판 밖으로 끌면 빠져요. 키보드: 방향키로 칸을 옮기고 Space로 놓기·돌리기, Delete로 빼기.</p>';
     host.innerHTML = h; paint();
@@ -109,7 +109,7 @@
       var tot = t === 'm' ? P.m : P.h; if (!tot) return;
       var l = left(t);
       tr += '<button type="button" class="lz-tp' + (pick === t ? ' lz-pick' : '') + '" data-t="' + t + '"' + (l ? '' : ' disabled') + ' aria-pressed="' + (pick === t) + '">'
-        + trayPiece(t) + '<span>' + (t === 'm' ? '거울' : '빛을 나누는 거울') + '<b>' + l + '개 남음</b></span></button>';
+        + trayPiece(t) + '<span>' + (t === 'm' ? '거울' : '나누는 거울') + '<b>' + l + '개 남음</b></span></button>';
     });
     host.querySelector('#lzTray').innerHTML = tr;
     var nl = 0; for (var k in sh.lit) nl++;
@@ -179,6 +179,7 @@
     if (!d.moved && cell && K(cell[0], cell[1]) === d.key && canPlace(cell[0], cell[1])) { cur = cell; place(cell[0], cell[1]) }
   }
   function onDown(e) {
+    kbd = false;
     if (solved || auto || (e.button != null && e.button > 0)) return;
     var tb = e.target.closest('.lz-tp');
     if (tb) { if (tb.disabled) return; drag = { tray: true, t: tb.dataset.t, x: e.clientX, y: e.clientY } }
@@ -199,6 +200,7 @@
     if (!host || !document.body.contains(host) || !host.querySelector('.lz-svg')) return;
     if (/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
     var inB = e.target && e.target.closest && e.target.closest('.lz-board');
+    if (inB || /^Arrow/.test(e.key)) kbd = true;
     var mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
     if (mv) {
       e.preventDefault();

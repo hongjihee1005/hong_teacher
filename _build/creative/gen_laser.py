@@ -151,10 +151,10 @@ def make(rng, W, H, walls, fixmir, bm, bh, fixh, ntg):
         for b in brs[:ntg]:
             cand = [v for v in tail if v[2] == b]
             pick.append(rng.choice(cand)[:2])
-    while len(pick) < ntg:
-        v = rng.choice(tail)[:2]
-        if v not in pick: pick.append(v)
-        elif len(tail) < ntg: return None
+    cells = sorted({v[:2] for v in tail if v[:2] not in pick})
+    rng.shuffle(cells)
+    if len(pick) + len(cells) < ntg: return None
+    pick += cells[:ntg - len(pick)]
     if len(set(pick)) < ntg: return None
     for r, c in pick: g[r][c] = 'T'
     gs = [''.join(x) for x in g]
@@ -195,7 +195,7 @@ def gen():
                 if not p or canon(p) in seen: continue
                 seen.add(canon(p)); got.append(p)
             got.sort(key=lambda p: (-len(p['s']), len(targets(p['g'])), sum(r.count('#') for r in p['g'])))
-            out += got; print(lv, gp['bm'], gp['bh'], gp['fixh'], gp['ntg'], 'tries', tries, file=sys.stderr, flush=True)
+            out += got
         data[lv] = out
     return data
 
