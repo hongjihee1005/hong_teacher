@@ -830,7 +830,8 @@ h1{font-size:22px}.sub{font-size:14px;margin-bottom:14px}
 .mg-door-kid .mg-door-lg{animation:mg-door-leg .36s ease-in-out infinite alternate}
 .mg-door-kid .mg-door-lg.b{animation-direction:alternate-reverse}
 .mg-door-kid.mg-door-run .mg-door-lg{animation-duration:.18s}
-.mg-door-kid.mg-door-bump{animation:mg-shk .3s}
+.mg-door-kid.mg-door-bump{animation:mg-door-bump .3s}
+@keyframes mg-door-bump{0%,100%{transform:translateX(-50%)}30%{transform:translateX(calc(-50% - 8px))}65%{transform:translateX(calc(-50% + 6px))}}
 .mg-door-kid.mg-door-hit{animation:mg-door-hit .5s ease-out}
 @keyframes mg-door-leg{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 @keyframes mg-door-hit{30%{transform:translateX(-50%) translateY(14px) scale(.94)}}
@@ -883,7 +884,8 @@ h1{font-size:22px}.sub{font-size:14px;margin-bottom:14px}
  background-color:#B4E28A;background-image:linear-gradient(45deg,#A6D97B 25%,transparent 25%,transparent 75%,#A6D97B 75%),linear-gradient(45deg,#A6D97B 25%,transparent 25%,transparent 75%,#A6D97B 75%);
  background-size:calc(var(--c) * 2) calc(var(--c) * 2);background-position:0 0,var(--c) var(--c);
  box-shadow:0 0 0 calc(var(--c) * .14) #6B4A2E,0 0 0 calc(var(--c) * .22) #8B5E3C,0 14px 30px -10px rgba(0,0,0,.5)}
-.mg-snake-b.mg-snake-hit{animation:mg-shk .35s}
+.mg-snake-b.mg-snake-hit{animation:mg-snake-bshk .35s}
+@keyframes mg-snake-bshk{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 10px))}50%{transform:translateX(calc(-50% + 8px))}75%{transform:translateX(calc(-50% - 4px))}}
 .mg-snake-fs,.mg-snake-ss{position:absolute;inset:0;pointer-events:none}
 .mg-snake-s{position:absolute;left:0;top:0;width:var(--c);height:var(--c);display:block}
 .mg-snake-s::before{content:"";position:absolute;inset:8%;border-radius:32%;background:#F59E2E;box-shadow:inset 0 calc(var(--c) * -.08) 0 rgba(0,0,0,.14)}
@@ -891,14 +893,15 @@ h1{font-size:22px}.sub{font-size:14px;margin-bottom:14px}
 .mg-snake-s.h::before{inset:2%;border-radius:38% 50% 50% 38%;background:#E9761A}
 .mg-snake-s svg{position:absolute;inset:2%;width:96%;height:96%;overflow:visible}
 .mg-snake-f{position:absolute;z-index:60;transform:translate(-50%,-50%);min-width:calc(var(--c) * .92);height:calc(var(--c) * .92);max-width:calc(var(--c) * 1.82);
- display:grid;place-items:center;padding:0 calc(var(--c) * .06);border-radius:calc(var(--c) * .46);background:#FFFDF7;color:#2A221C;border:calc(var(--c) * .07) solid var(--fc);box-shadow:0 calc(var(--c) * .06) 0 rgba(0,0,0,.2);line-height:1.05;text-align:center;white-space:nowrap;transition:opacity .3s}
-.mg-snake-lab{display:inline-flex;align-items:center;justify-content:center;transform-origin:50% 50%}
+ display:flex;align-items:center;justify-content:center;padding:0 calc(var(--c) * .06);border-radius:calc(var(--c) * .46);background:#FFFDF7;color:#2A221C;border:calc(var(--c) * .07) solid var(--fc);box-shadow:0 calc(var(--c) * .06) 0 rgba(0,0,0,.2);line-height:1.05;text-align:center;white-space:nowrap;transition:opacity .3s}
+.mg-snake-lab{flex:none;display:inline-flex;align-items:center;justify-content:center;transform-origin:50% 50%}
 .mg-snake-lab.s1{font-size:calc(var(--c) * .56)}.mg-snake-lab.s2{font-size:calc(var(--c) * .44)}.mg-snake-lab.s3{font-size:calc(var(--c) * .34)}.mg-snake-lab.s4{font-size:calc(var(--c) * .28)}.mg-snake-lab.s5{font-size:calc(var(--c) * .24)}
 .mg-snake-lab .mg-fs{font-size:.86em}
 .mg-snake-f.ok{animation:mg-snake-eat .35s ease-in forwards}
-.mg-snake-f.bad{background:#FFD5D5;border-color:#D94A4A;animation:mg-shk .35s}
+.mg-snake-f.bad{background:#FFD5D5;border-color:#D94A4A;animation:mg-snake-shk .35s}
 .mg-snake-f.bad .mg-snake-lab{text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:3px}
 .mg-snake-f.fade{opacity:0}
+@keyframes mg-snake-shk{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% - 8px),-50%)}50%{transform:translate(calc(-50% + 7px),-50%)}75%{transform:translate(calc(-50% - 4px),-50%)}}
 @keyframes mg-snake-eat{to{transform:translate(-50%,-50%) scale(.2);opacity:0}}
 .mg-snake-pad{position:absolute;z-index:12;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;grid-template:repeat(3,clamp(52px,6.2vw,78px))/repeat(3,clamp(52px,6.2vw,78px));gap:6px}
 .mg-snake-pad.port{left:50%;right:auto;transform:translateX(-50%);grid-template:repeat(3,54px)/repeat(3,64px)}
@@ -4042,6 +4045,7 @@ window.MG={"g":3,"units":[{"id":"u1","sem":"1학기 1단원","nm":"덧셈과 뺄
   function speedOf(base, step, min) { return Math.max(min, base - step * (S.level - 1)) * (D.g <= 2 ? 1.15 : 1) * lvf().sp }
 
   function start(game) {
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}   // 누른 시작 단추에 초점이 남아 Space·Enter가 판을 다시 여는 일 막기
     var two = !!GBY[game].two;
     var P = GBY[game].pl;
     S = { ks: ksFor(game), game: game, two: two, np: P[0] === P[1] ? P[0] : Math.min(P[1], Math.max(P[0], nPl)), score: 0, combo: 0, bestCombo: 0, right: 0, wrong: 0, level: 1, lives: lvf().lives, maxLives: lvf().lives, list: [], over: false, paused: true, wait: 0, t: 0 };
@@ -5270,7 +5274,7 @@ window.MG={"g":3,"units":[{"id":"u1","sem":"1학기 1단원","nm":"덧셈과 뺄
     go: function () { this.next() },
     layout: function () {   // 화면 크기에 맞춰 길 그리기(크기가 바뀔 때만)
       var P = $('mgPlay'), W = P.clientWidth, H = P.clientHeight, q = $('mgQ').getBoundingClientRect(), sr = P.getBoundingClientRect();
-      var hz = Math.round(Math.min(H * .55, Math.max(H * .27, q.bottom - sr.top + 16, H - Math.max(W * 1.15, 440))));   // 세로로 긴 화면은 길을 짧게
+      var hz = Math.round(Math.min(H * .55, Math.max(H * .27, q.bottom - sr.top + 16, H - Math.max(W * 1.45, 440))));   // 세로로 긴 화면은 길을 짧게
       if (W === this.W && H === this.H && hz === this.hz) return;
       this.W = W; this.H = H; this.hz = hz;
       var f = $('mgDoorF'); f.style.top = hz + 'px';
@@ -5334,7 +5338,7 @@ window.MG={"g":3,"units":[{"id":"u1","sem":"1학기 1단원","nm":"덧셈과 뺄
     judge: function () {
       var q = this.q, d = this.ds[this.lane], k = $('mgDoorKid'); q.done = true; k.classList.remove('mg-door-run');
       if (d.oi === q.c.ok) {
-        d.el.classList.add('open'); sfx('ok'); var c = center(d.el); burst(c[0], c[1], '#FFD93D');
+        q.ok = true; d.el.classList.add('open'); sfx('ok'); var c = center(d.el); burst(c[0], c[1], '#FFD93D');
         gain(q.dash ? 1 - q.dashT / this.dur : 0, d.el); S.wait = .75;
         this.ds.forEach(function (x) { if (x !== d) x.el.classList.add('fade') });
       } else {
@@ -5350,7 +5354,7 @@ window.MG={"g":3,"units":[{"id":"u1","sem":"1학기 1단원","nm":"덧셈과 뺄
       this.ph = (this.ph + dt * spd / (1.4 * lvf().sp)) % 1; this.scene();
       if (S.ending) return;
       var q = this.q;
-      if (S.wait > 0) { q.u += dt / .45; this.place(); S.wait -= dt; if (S.wait <= 0) this.next(); return }
+      if (S.wait > 0) { if (q.ok) { q.u += dt / .45; this.place() } S.wait -= dt; if (S.wait <= 0) this.next(); return }
       q.t += dt;
       q.u += q.dash ? dt / .35 : dt / this.dur;
       if (q.u >= 1 && !q.done) { q.u = 1; this.judge() }

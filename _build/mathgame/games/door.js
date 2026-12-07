@@ -24,7 +24,7 @@
     go: function () { this.next() },
     layout: function () {   // 화면 크기에 맞춰 길 그리기(크기가 바뀔 때만)
       var P = $('mgPlay'), W = P.clientWidth, H = P.clientHeight, q = $('mgQ').getBoundingClientRect(), sr = P.getBoundingClientRect();
-      var hz = Math.round(Math.min(H * .55, Math.max(H * .27, q.bottom - sr.top + 16, H - Math.max(W * 1.15, 440))));   // 세로로 긴 화면은 길을 짧게
+      var hz = Math.round(Math.min(H * .55, Math.max(H * .27, q.bottom - sr.top + 16, H - Math.max(W * 1.45, 440))));   // 세로로 긴 화면은 길을 짧게
       if (W === this.W && H === this.H && hz === this.hz) return;
       this.W = W; this.H = H; this.hz = hz;
       var f = $('mgDoorF'); f.style.top = hz + 'px';
@@ -88,7 +88,7 @@
     judge: function () {
       var q = this.q, d = this.ds[this.lane], k = $('mgDoorKid'); q.done = true; k.classList.remove('mg-door-run');
       if (d.oi === q.c.ok) {
-        d.el.classList.add('open'); sfx('ok'); var c = center(d.el); burst(c[0], c[1], '#FFD93D');
+        q.ok = true; d.el.classList.add('open'); sfx('ok'); var c = center(d.el); burst(c[0], c[1], '#FFD93D');
         gain(q.dash ? 1 - q.dashT / this.dur : 0, d.el); S.wait = .75;
         this.ds.forEach(function (x) { if (x !== d) x.el.classList.add('fade') });
       } else {
@@ -104,7 +104,7 @@
       this.ph = (this.ph + dt * spd / (1.4 * lvf().sp)) % 1; this.scene();
       if (S.ending) return;
       var q = this.q;
-      if (S.wait > 0) { q.u += dt / .45; this.place(); S.wait -= dt; if (S.wait <= 0) this.next(); return }
+      if (S.wait > 0) { if (q.ok) { q.u += dt / .45; this.place() } S.wait -= dt; if (S.wait <= 0) this.next(); return }
       q.t += dt;
       q.u += q.dash ? dt / .35 : dt / this.dur;
       if (q.u >= 1 && !q.done) { q.u = 1; this.judge() }

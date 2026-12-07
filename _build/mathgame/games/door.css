@@ -28,7 +28,8 @@
 .mg-door-kid .mg-door-lg{animation:mg-door-leg .36s ease-in-out infinite alternate}
 .mg-door-kid .mg-door-lg.b{animation-direction:alternate-reverse}
 .mg-door-kid.mg-door-run .mg-door-lg{animation-duration:.18s}
-.mg-door-kid.mg-door-bump{animation:mg-shk .3s}
+.mg-door-kid.mg-door-bump{animation:mg-door-bump .3s}
+@keyframes mg-door-bump{0%,100%{transform:translateX(-50%)}30%{transform:translateX(calc(-50% - 8px))}65%{transform:translateX(calc(-50% + 6px))}}
 .mg-door-kid.mg-door-hit{animation:mg-door-hit .5s ease-out}
 @keyframes mg-door-leg{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 @keyframes mg-door-hit{30%{transform:translateX(-50%) translateY(14px) scale(.94)}}
