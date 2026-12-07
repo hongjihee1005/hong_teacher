@@ -215,6 +215,7 @@
       return '<button type="button" class="mg-lv mg-lv-' + x.id + '" data-lv="' + x.id + '" aria-pressed="' + (x.id === lvSel) + '" title="' + x.de + '">' + x.nm + '</button>';
     }).join('') + '<small class="mg-lvd">' + MGC.LVS.filter(function (x) { return x.id === lvSel })[0].de + '</small>';
   }
+  /*@EXTRA_META@*/   // build.py가 games/*.meta.js(GAMES·GBY·THUMB에 더하기)를 여기 넣음 (2026-12-07)
   function pl(x) { return x.pl[0] === x.pl[1] ? x.pl[0] + '명' : x.pl[0] + '~' + x.pl[1] + '명' }
   var PICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6Z" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor" opacity=".55"/><path d="M15.5 14.3c3 .2 5.5 2.4 5.5 5.7h-4.4" fill="currentColor" opacity=".55"/></svg>';
   function gameCard(x) {
@@ -227,7 +228,7 @@
     var solo = GAMES.filter(function (x) { return !x.two }), team = GAMES.filter(function (x) { return x.two });
     $('mgGames').innerHTML =
       '<h3 class="mg-gh"><span class="mg-ghi">' + PICO.replace('opacity=".55"', 'opacity="0"').replace('opacity=".55"', 'opacity="0"') + '</span>혼자서 <small>1명 · 내 최고 기록에 도전</small></h3><div class="mg-games">' + solo.map(gameCard).join('') + '</div>' +
-      '<h3 class="mg-gh"><span class="mg-ghi">' + PICO + '</span>함께 <small>2~4명 · 한 화면에서 겨루기</small></h3><div class="mg-games">' + team.map(gameCard).join('') + '</div>';
+      '<h3 class="mg-gh"><span class="mg-ghi">' + PICO + '</span>함께 <small>2명부터 반 전체까지 · 한 화면에서</small></h3><div class="mg-games">' + team.map(gameCard).join('') + '</div>';
     var G = GBY[gSel], np = '';
     if (G.pl[0] < G.pl[1]) { np = '<span class="mg-npl">몇 명?</span>'; for (var k = G.pl[0]; k <= G.pl[1]; k++) np += '<button type="button" data-np="' + k + '" aria-pressed="' + (k === Math.min(G.pl[1], Math.max(G.pl[0], nPl))) + '">' + k + '명</button>' }
     $('mgNp').innerHTML = np; $('mgNp').hidden = !np;
@@ -328,6 +329,7 @@
   function speedOf(base, step, min) { return Math.max(min, base - step * (S.level - 1)) * (D.g <= 2 ? 1.15 : 1) * lvf().sp }
 
   function start(game) {
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}   // 누른 시작 단추에 초점이 남아 Space·Enter가 판을 다시 여는 일 막기
     var two = !!GBY[game].two;
     var P = GBY[game].pl;
     S = { ks: ksFor(game), game: game, two: two, np: P[0] === P[1] ? P[0] : Math.min(P[1], Math.max(P[0], nPl)), score: 0, combo: 0, bestCombo: 0, right: 0, wrong: 0, level: 1, lives: lvf().lives, maxLives: lvf().lives, list: [], over: false, paused: true, wait: 0, t: 0 };
@@ -1219,6 +1221,7 @@
         '<div class="mg-btns"><button type="button" class="mg-btn go" data-a="again">한 판 더</button><button type="button" class="mg-btn" data-a="menu">게임 고르기로</button></div></div>';
     }
   };
+  /*@EXTRA_GM@*/   // build.py가 games/<id>.js(GM.<id> = {…})를 여기 넣음
   drawGames();   // 게임 정의(GM.*.can)가 다 읽힌 뒤 한 번 더 그림
 })();
 (function () {

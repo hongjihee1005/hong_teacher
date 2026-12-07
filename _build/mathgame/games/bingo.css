@@ -1,0 +1,36 @@
+/* ── 혼자 빙고·빙고 대결 (2026-12-07) ── */
+.mg-bingo-bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,#FFF0F5,#FFD3E1 60%,#F9B9CF)}
+.mg-bingo-bg.duel{background:linear-gradient(90deg,#D6E9FF 0 50%,#FFE0E0 50% 100%)}
+.mg-bingo-wrap{position:absolute;z-index:5;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 58px);bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px}
+.mg-bingo-top{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(760px,100%)}
+.mg-bingo-wrap .mg-qbox,.mg-bingo-mid .mg-qbox{position:static;transform:none;max-width:100%;min-width:0;font-size:clamp(26px,4.4vw,54px);padding:6px 22px 8px}
+.mg-bingo-info{display:flex;align-items:center;gap:12px;width:min(560px,100%)}
+.mg-bingo-info .mg-qt{flex:1;margin:0;background:rgba(255,255,255,.7)}
+.mg-bingo-cnt{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 12px;box-shadow:0 3px 0 rgba(0,0,0,.1);white-space:nowrap}
+.mg-bingo-cnt small{font-family:var(--body);font-weight:700;font-size:13px;color:#7A6A5D}
+.mg-bingo-cnt i{width:14px;height:14px;border-radius:50%;border:2.5px solid #E85D8A;background:#fff}
+.mg-bingo-cnt i.on{background:#F5A300;border-color:#C27C00}
+.mg-bingo-cnt b{font-weight:400;font-size:18px;color:#B0315E;margin-left:2px}
+.mg-bingo-area{flex:1 1 auto;min-height:0;width:100%;container-type:size;display:grid;place-items:center}
+.mg-bingo-board{--n:4;width:min(100cqw,100cqh);height:min(100cqw,100cqh);display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);gap:min(1.6cqw,1.6cqh,10px);padding:min(1.8cqw,1.8cqh,12px);background:#E85D8A;border-radius:min(4cqw,4cqh,22px);box-shadow:0 8px 0 rgba(120,30,60,.25);container-type:size;box-sizing:border-box}
+.mg-bingo-board.n3{--n:3}
+.mg-bingo-side .mg-bingo-board{background:var(--pc)}
+.mg-bingo-cell{position:relative;min-width:0;min-height:0;display:grid;place-items:center;border:0;border-radius:min(2.4cqw,14px);background:#FFFDF7;color:#2A221C;font-family:var(--display);padding:2px;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.16);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s,background .25s}
+.mg-bingo-cell:hover:not(.on):not(.lost){transform:translateY(-2px)}
+.mg-bingo-cell:focus-visible{outline:4px solid #2A221C;outline-offset:2px}
+.mg-bingo-lab{position:relative;z-index:1;line-height:1.08;text-align:center;font-variant-numeric:tabular-nums}
+.mg-bingo-board .s1{font-size:11cqw}.mg-bingo-board .s2{font-size:8.4cqw}.mg-bingo-board .s3{font-size:5.6cqw}.mg-bingo-board .s4{font-size:4cqw}.mg-bingo-board .s5{font-size:3.1cqw}
+.mg-bingo-board.n3 .s1{font-size:14cqw}.mg-bingo-board.n3 .s2{font-size:11cqw}.mg-bingo-board.n3 .s3{font-size:7.4cqw}.mg-bingo-board.n3 .s4{font-size:5.3cqw}.mg-bingo-board.n3 .s5{font-size:4.1cqw}
+.mg-bingo-cell::after{content:"";position:absolute;inset:9%;border-radius:50%;border:max(3px,1.1cqw) solid #E5484D;opacity:0;transform:scale(1.5) rotate(-12deg);pointer-events:none}
+.mg-bingo-cell.on{background:#FFE9EF;cursor:default}
+.mg-bingo-side .mg-bingo-cell.on{background:color-mix(in srgb,var(--pc) 22%,#fff)}
+.mg-bingo-side .mg-bingo-cell::after{border-color:var(--pd)}
+.mg-bingo-cell.on::after{opacity:.85;transform:none;transition:opacity .15s,transform .2s cubic-bezier(.3,1.6,.6,1)}
+.mg-bingo-cell.ln{background:#FFE08A!important;box-shadow:0 0 0 3px #F5A300,0 4px 0 rgba(0,0,0,.16);animation:mg-pulse1 .45s}
+.mg-bingo-cell.no{background:#FF9A9A;animation:mg-shk .35s}
+.mg-bingo-cell.hint{animation:mg-bingo-blink .5s 3;background:#C8F2D4}
+.mg-bingo-cell.lost{background:#D9D2CB;color:#8C8077;cursor:default;box-shadow:none}
+.mg-bingo-cell.lost .mg-op{color:inherit}
+.mg-bingo-cell.lost::before{content:"";position:absolute;inset:22%;background:linear-gradient(45deg,transparent 45%,#A69B91 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#A69B91 45% 55%,transparent 55%);opacity:.7}
+@keyframes mg-bingo-blink{50%{background:#7EDC9C;transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.mg-bingo-cell,.mg-bingo-cell.on::after{transition:none}.mg-bingo-cell.ln,.mg-bingo-cell.no,.mg-bingo-cell.hint{animation:none}}

@@ -11,8 +11,9 @@ COLS = {  # 쓰는 칸(화면 순서). 고르기만 하는 단계(lab·design·b
     'pvr': ['실제 결과', '예상과 같은 점·다른 점', '왜 그럴까?'], 'csq': ['내 생각', '근거', '친구에게 묻기'],
     'iuti': ['예전 생각', '지금 생각'], 'define': ['뜻 문장 빈칸'], 'venn': ['A만', '같은 점', 'B만'], 'cse': ['이어지는 것', '더 찾은 것', '아직 궁금한 것']}
 u = sys.argv[1]
-M = importlib.import_module('lessons_u' + u)
-EX = importlib.import_module('examples_u' + u).EX if os.path.exists(f'examples_u{u}.py') else None
+LP, EP = ('lessons_u', 'examples_u') if os.environ.get('SEM', '1') == '1' else ('lessons2_u', 'examples2_u')  # 2학기는 SEM=2
+M = importlib.import_module(LP + u)
+EX = importlib.import_module(EP + u).EX if os.path.exists(f'{EP}{u}.py') else None
 bad = 0
 for L in M.LESSONS:
     ts = [s['t'] for s in L['steps']]

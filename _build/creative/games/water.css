@@ -1,0 +1,46 @@
+/* 물통 옮기기 */
+.wj-goal{margin:0;text-align:center;color:var(--soft);word-break:keep-all;text-wrap:balance}
+.wj-min{display:inline-block;white-space:nowrap}
+.wj-goal b{font-family:var(--display);font-weight:400;font-size:1.2em;color:var(--acc)}
+.wj-tap{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:16px;color:var(--soft);text-align:center;word-break:keep-all}
+.wj-tap span{text-wrap:balance;text-align:left}
+.wj-tap svg{flex:none;width:34px;height:28px;color:#8C98A6}
+.wj-row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(8px,2vw,28px);width:100%;max-width:calc(var(--n) * 220px);align-items:end;--jh:clamp(150px,30vh,250px)}
+.wj-col{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 12px;border:3px solid transparent;border-radius:20px;background:color-mix(in srgb,var(--line) 20%,var(--bg));min-width:0}
+.wj-col.wj-on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.wj-col.wj-to .wj-jug{outline:3px dashed color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:3px}
+.wj-col.wj-hfrom{border-color:#E0A21A;border-style:dashed}
+.wj-col.wj-hto{border-color:var(--ok);border-style:dashed}
+.wj-cap{font-family:var(--display);font-size:clamp(18px,2vw,22px);color:var(--ink);white-space:nowrap}
+.wj-jug{position:relative;display:block;width:clamp(62px,13vw,120px);height:max(64px,calc(var(--jh) * var(--h)));padding:0;border:4px solid #7F93A6;border-top-width:0;border-radius:6px 6px 22px 22px;background:color-mix(in srgb,#CFE6F7 30%,var(--paper));overflow:hidden;cursor:pointer;font:inherit;box-shadow:inset -8px 0 0 rgba(255,255,255,.25)}
+.wj-jug::before{content:"";position:absolute;left:-4px;right:-4px;top:0;height:4px;background:#7F93A6;border-radius:2px;z-index:2}
+.wj-jug:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wj-water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#5DB2EC,#2B7FC0);transition:height .5s ease}
+.wj-wave{position:absolute;left:0;right:0;top:-3px;height:6px;border-radius:50%;background:#8ECDF5}
+.wj-empty .wj-wave{display:none}
+.wj-amt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;text-align:center;font-family:var(--display);font-size:clamp(20px,2.4vw,28px);color:var(--ink);text-shadow:0 0 4px var(--paper),0 0 8px var(--paper)}
+.wj-jug.wj-goalhit{border-color:var(--ok)}
+.wj-jug.wj-goalhit::before{background:var(--ok)}
+.wj-acts{display:flex;flex-direction:column;gap:6px;width:100%;max-width:150px}
+.wj-act{min-height:40px;padding:4px 6px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;font-family:var(--body);font-size:15px;font-weight:700;line-height:1.2;word-break:keep-all;cursor:pointer}
+.wj-act:hover:not(:disabled){border-color:var(--acc)}
+.wj-act:disabled{opacity:.4;cursor:default}
+.wj-pour{background:color-mix(in srgb,var(--acc) 12%,var(--paper));border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.wj-act.wj-hint{border-color:#E0A21A;box-shadow:0 0 0 3px color-mix(in srgb,#E0A21A 45%,transparent)}
+.wj-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px}
+.wj-cnt{font-size:18px;color:var(--soft)}.wj-cnt b{font-family:var(--display);font-weight:400;font-size:1.4em;color:var(--ink)}
+.wj-cnt small{font-size:15px}
+.wj-btn{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:16px}
+.wj-btn:disabled{opacity:.45;cursor:default}
+.wj-tip{margin:0;font-size:15px;color:var(--soft);text-align:center;word-break:keep-all;text-wrap:pretty}
+.wj-log{width:100%;max-width:620px;max-height:190px;overflow-y:auto;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.wj-log:empty{display:none}
+.wj-log li{display:flex;gap:8px;align-items:baseline;padding:4px 12px;border-radius:10px;background:color-mix(in srgb,var(--line) 25%,var(--paper));font-size:16px;word-break:keep-all}
+.wj-log li span{flex:none;min-width:1.6em;font-family:var(--display);color:var(--acc);text-align:right}
+@media (max-width:560px){
+  .wj-row{--jh:clamp(120px,24vh,180px);gap:6px}
+  .wj-col{padding:8px 3px 10px}
+  .wj-act{font-size:14px;padding:3px 4px}
+  .wj-cap{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.wj-water{transition:none}}

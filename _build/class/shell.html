@@ -63,6 +63,25 @@ main{max-width:1500px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(12px,2vw,
 .wk-i{font-size:.95rem;line-height:1.4;display:flex;gap:.35rem;align-items:baseline;word-break:keep-all;overflow-wrap:break-word}
 .wk-i.mine{background:color-mix(in srgb,#E39A4E 16%,transparent);border-radius:8px;padding:.1rem .35rem;font-weight:700}
 .wk-c{flex:none;font-size:.75rem;padding:0 .4rem;border-radius:99px;background:#F0ECE6;color:#5A5048}.wk-c.pdf{background:#E7EEF8}.wk-c.sn{background:#E6F2EC;color:#1A6E52}
+.pg-today{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.6rem 0}.pg-today .btn small{opacity:.7;margin-left:.2rem}
+.pg-list{display:flex;flex-direction:column;gap:0;padding:.3rem 1rem}
+.pg-row{display:grid;grid-template-columns:7.5rem 1fr auto;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}.pg-row:last-child{border-bottom:0}
+.pg-nm b{font-size:1.15rem}.pg-nm small{display:block;color:var(--muted);font-size:.8rem}
+.pg-bar{height:.7rem;border-radius:99px;background:var(--bg2);overflow:hidden;margin-bottom:.3rem}.pg-bar i{display:block;height:100%;background:#5E95CB;border-radius:99px}
+.pg-act{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+.pg-st{display:inline-block;margin-left:.3rem;padding:0 .5rem;border-radius:99px;background:#F0ECE6;font-weight:700}.pg-st.ok{background:#E6F2EC;color:#1A6E52}.pg-st.mid{background:#FBF0DC;color:#8A5A08}.pg-st.bad{background:#FBE4E0;color:#A6322A}
+.pg-ut{width:100%;border-collapse:collapse;font-size:.95rem}.pg-ut th,.pg-ut td{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:left}.pg-ut td:nth-child(n+2),.pg-ut th:nth-child(n+2){text-align:center;white-space:nowrap}.pg-ut tr.now td{background:color-mix(in srgb,#5E95CB 14%,var(--paper));font-weight:700}
+@media (max-width:640px){.pg-row{grid-template-columns:1fr}.pg-act{justify-content:flex-start}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pg-st{background:#3A332C}:root:not([data-theme="light"]) .pg-st.ok{background:#1F3A30;color:#9AD7BA}:root:not([data-theme="light"]) .pg-st.mid{background:#3D3220;color:#EAC57E}:root:not([data-theme="light"]) .pg-st.bad{background:#47261F;color:#F0A296}}
+:root[data-theme="dark"] .pg-st{background:#3A332C}:root[data-theme="dark"] .pg-st.ok{background:#1F3A30;color:#9AD7BA}:root[data-theme="dark"] .pg-st.mid{background:#3D3220;color:#EAC57E}:root[data-theme="dark"] .pg-st.bad{background:#47261F;color:#F0A296}
+#pgP{display:none}
+@media print{body.hj-pprint>*:not(#pgP){display:none!important}html:has(body.hj-pprint),body.hj-pprint{background:#fff!important;padding:0!important;margin:0!important}
+ body.hj-pprint #pgP{display:block!important;color:#000;font:11pt/1.4 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+ #pgP h2{font-size:17pt;margin:0 0 4mm}#pgP h2 small,#pgP h3 small{font-size:9.5pt;font-weight:500;color:#444;margin-left:3mm}
+ #pgP section{break-inside:avoid;margin-bottom:5mm}#pgP h3{font-size:12.5pt;margin:0 0 1.5mm}
+ #pgP table{width:100%;border-collapse:collapse}#pgP th,#pgP td{border:.3mm solid #888;padding:1.2mm 2mm;text-align:left}#pgP th{background:#eee}
+ #pgP td:nth-child(2),#pgP td:nth-child(3),#pgP th:nth-child(2),#pgP th:nth-child(3){text-align:center;width:16mm;white-space:nowrap}#pgP td:nth-child(4),#pgP th:nth-child(4){width:30mm}#pgP td:nth-child(5),#pgP th:nth-child(5){width:40mm}
+ #pgP .ft{font-size:8.5pt;color:#666;text-align:right;margin-top:3mm}}
 .wk-shs{display:flex;flex-direction:column;gap:.4rem;margin:.5rem 0}
 .wk-sh{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.4rem .5rem;border:1.5px solid var(--line);border-radius:12px}
 .wk-sh.off{opacity:.6}.wk-sh .inp{width:11rem}.wk-sst{flex:1;min-width:10rem}

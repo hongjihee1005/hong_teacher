@@ -1,0 +1,26 @@
+/* 수 피라미드 */
+.py-goal{margin:0;text-align:center;color:var(--soft)}
+.py-goal b{color:var(--acc)}
+.py-pyr{--w:min(104px,calc((100vw - 60px) / var(--n) - 6px));--h:max(46px,calc(var(--w) * .62));display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%;padding:6px 0 4px}
+.py-row{display:flex;justify-content:center;gap:6px}
+.py-b{display:grid;place-items:center;width:var(--w);height:var(--h);padding:0 2px;border-radius:8px;font-family:var(--display);font-weight:400;font-size:clamp(20px,calc(var(--w) * .36),34px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.py-b.py-long{font-size:clamp(17px,calc(var(--w) * .3),30px)}
+.py-giv{background:color-mix(in srgb,var(--acc) 22%,var(--paper));border:3px solid color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:inset 0 -5px 0 color-mix(in srgb,var(--acc) 16%,transparent)}
+.py-in{background:var(--cell);border:3px dashed color-mix(in srgb,var(--acc) 45%,var(--line));cursor:pointer}
+.py-in:hover{border-style:solid}
+.py-b.py-sel{border:3px solid var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 26%,transparent)}
+.py-b.py-hs{background:color-mix(in srgb,#F2B92C 26%,var(--paper))}
+.py-b.py-hk{border:3px solid #E0A21A;box-shadow:0 0 0 5px color-mix(in srgb,#F2B92C 45%,transparent);animation:py-glow 1.2s ease-in-out infinite alternate}
+.py-b.py-no{border:3px solid var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.py-giv.py-no{color:var(--ink)}
+.py-b.py-ok{border:3px solid var(--ok);color:var(--ink)}
+.py-in.py-ok{background:color-mix(in srgb,var(--ok) 14%,var(--paper));animation:cr-pop .4s ease}
+.py-pad{display:grid;grid-template-columns:repeat(6,56px);justify-content:center;gap:8px}
+.py-del{grid-column:span 2}
+.py-num{min-width:0;height:52px;padding:0 10px;border:3px solid var(--line);border-radius:14px;background:var(--paper);font-family:var(--display);font-size:24px;box-shadow:0 4px 0 var(--line)}
+.py-num:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.py-del{font-family:var(--body);font-size:16px}
+.py-tip{margin:0;font-size:15px;color:var(--soft);text-align:center}
+@keyframes py-glow{to{box-shadow:0 0 0 9px color-mix(in srgb,#F2B92C 22%,transparent)}}
+@media (max-width:640px){.py-pad{grid-template-columns:repeat(6,46px);gap:6px}.py-num{height:48px}}
+@media (prefers-reduced-motion:reduce){.py-b.py-hk,.py-in.py-ok{animation:none}}

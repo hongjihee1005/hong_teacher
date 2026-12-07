@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cr-btn:hover{border-color:var(--acc)}
 .cr-btn.go{background:var(--acc);border-color:var(--acc);color:#fff;font-family:var(--display);font-size:19px}
 .cr-host{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:200px}
-.cr-msg{margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
+.cr-msg{text-wrap:pretty;margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
 .cr-msg.ok{color:var(--ok)}.cr-msg.bad{color:var(--bad)}
 .cr-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:10px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--ok) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
 .cr-done[hidden]{display:none}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .cr-how{padding:5px 14px;margin-bottom:10px}.cr-how summary{font-size:17px}
  .cr-lv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;row-gap:1px;padding:7px 12px;border-width:2px;border-radius:14px}
  .cr-lv b{font-size:clamp(18px,1.6vw,22px)}
- .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+ .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
  .cr-lv .cr-rec{justify-self:start}
  .cr-lv .cr-cnt{grid-column:3;grid-row:1;justify-self:end;font-size:13px;margin:0}
  .cr-nums{margin-top:8px}
@@ -2109,7 +2109,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 }
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAALgAA8AAAAABSgAAAKJAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICoNEgxUBNgIkAxILDAAEIAU4ByAXJBgMG+oDUZTNxWeIHwl2TLANROWW4GI1iOfzqno/aWLE5R12lt0DJivqRp/2JPs209fW1NXj/+9PBc2YgP+CjyyIc4kFJ0UwAQppcC6sl8slL5BW3bVHEt1jGqm8AQHcpJOJtG7buTdOdIBKAEB3p8gKbGCrZdsIkukt2n2KVNgbsCnRRDk2A6gAJ/yZdt26taN5tq/SYVZ4wWHKH0AAwGEC2bgQBCcCRBEgHTW+uGSMACg0QKFkBaiTAOiABlQFdKAzGgJURcMNdEanJmBHR1DZvopAJSD//I/8RgDhhWqOpcuUARGoCABQyF8dgob8/xjCdjtSiRsAGwAUBYEZ6DYA1AGgoOELhsNBPcigvqxwUTJ5Js/kxWfijLlHFRcpvz2emdZ335hx1xMoPkhm3nP7tYJCLbD4LjOSCycvdg7lnrRoX71fryKWrV7jmNhr0hQuuqVCtz2TF98MbrhzbVL3iWJt47qPlL7dd/dqHY+1wq7OsGK0jsVaY69VLN46I3PnhL47OD8+cmDXaPtD20LhAbVOPX14bn751HDYYI5XReSNaGZ3L6s7rWPxVti7K7JitIqveOxee8JrRMRqet0Y3cFs8CrJaNJqldXt9GCjV9UHVuGZnUZp9SqWffv+Kjm52KXPtWJUCVXBXm64ykCHMaW4hTF17Vuz8Pg3ozR63+we3W30Gr3GbBjJM5qM6mS2TDEmKPP5dQMCAAJosvDy3DE3hgYa/3V6nAA8vVunuOwUvWKfq6r9CuBEASDwXwN3TQEmepmTgLr2gRJQhRyCYKMzvgoBfYpMNER3ofAD/a0CXvz0pJBixmISZxT9KKSUYkoYgwYA+hNmgzIJPlgMiYu7purvuNEkCQ==) format('woff2');unicode-range:U+1f504,U+1f7e9}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAWEAA8AAAAACFAAAAUsAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBGBEIColYiGoBNgIkAxQLDgAEIAU4ByAXJBgOG88GUZTr0TrAlwlUbyPa4yDY08xyMuQ2EUK/0oBttMgvFhNK3Aqe5/N6z828UZJPoLaW8K7dGSjW6nvu5zv9ZaF/ZQOqoqgQiqa7vy6V5gEu/hMQQH8oL5utoFRTJik4W0g8UMmJX7JfFhlx/XTvtKK5bWEbObDoXf/kGmvqGhhgSHtQYJsoYGs35uasAYrsS2HQFxBAJ5hQpLpm/eY4UAD/AQCl+8tirGDNsq4BCV07LNfpqXmablZNLKIt5mSYGlwHG2s1alSL8nCX//b+/0yYTPmiQgBFEFqH40QQHBLw3heMNqpX7+ECoGGBdk0Wg7bnnYKQSRONT+qzS1hiQRcp4g/ZUAhauMs/t/9gt9//Ap8RBNuEWx+ntQ5rJsL956aHhnxZmwALuU6jPijkq8d5sCLIf3QAbE9Q+4PsSGv9WQoFhw2cqFxdqVAV3N/UTQUTw8zgMHfzKprbKOlTIJQ+LTTogRBXkFGKT27tZaiakI5I4Su2p6S0Ui1vXL1e7/6VloxWDIRBdEcqM3mSahUwvVMSsvLAIDopd2ovMujBleL49v2eTOs6o+HgqPTHDBK/0/2NhoyhEaz2vn6l65Pyo7FHqVGYCwvavQbOGQRcab5RHNwKCkInD1CYvt+Q0GkPxplEYmKGhvJXw7jagieZ30u6tt/q3w2V3L6uY+B9fePNTHF8G3vrrOygeeQcLf1JHfcIA6Zo7HI0aDLuTx5SVlZSynChCh6MhkBpyfKO1XNwVWAKbbDzzqEhPaDJB43fbtGr805J/6SOx7G3Deu4o4VkIdCfp7kYiOVv1S4oiLfVWYw65fYWxWCcNa71q0DHPdiyrQ7d9+BqPrhKRZGhK6oL60C7xfXJr3Zu+dJRbddgg++fPjqOcnfVuRqKIM8I9qe9YDDqDetCc8l5YefXL7vepLxcgw2+f1hKHOX+794gWPQu+xgWHcmobNws1izhCSorkWGHLP/HFXM4iplhltaqaQuWoqa/6sgeoDIM4qNNCTH1WmVbuxpldUIMiUl5A6n093Ax/RW10XI+0rIv0TKEZ8mdxO+q597C382odr8UO+89nOTz53H76up9ffOpi0lGNf6SMR0zSOO5X4GrSr0/4eWcwrrt9ObUPevNxTKEkQ5k8hv/zjeUh/HWIANNVxtcaTjh1j/GNaOmjjASzzCv99To07PT6Z7ytDvyzz/KFn/xi8D4RnylDN6IOR3aiJ8J9UpI6qwavgmR9DV9NH30xfXelB/VkZRgyt+x2ntLTcXdfeuSjdF65q5ATDZH2vaw6nv/LhaqpRWKSVU9dfME2MrmYFBJ6Fm8gT9LQDNg+9jJAaxd9e/+3hcbX/gUufk4zfxo0UgTHHRZn+g97U2CzwRIvvg3mSpDQY+7smNUtKOayu1IMDXzIzVhDKc+068s5Cg45UfIbDlFl79Mbhjc7ARZ2cgeOe3JX/5Lb2onsMHPZ++v+PjPvdWcJNXjxzcW3b5h8o8nVUd72fr5CfH9TMuVAydPDYblZVS7ubl21LiyMHrduuvtYhdXGGTAe/6fwuXc7IufTJ1xIpq0IKKiiemPIlregsSj4zNIL9zd3dzM09NMl8w93IFgCrssMkdDq88zSrD4K+EwHEDt7pxetPr3P84U2xnAgbYT/5H9enwFk9/QRgk9ZXlBbxyVeW2wFshCBJ1NvDHGCA3/r0koC0U5mbhivyBg8ram9KAXI+hPF4bSCkgfTvRmeCUlbKo7TCMm7u9slyhRzmikXvR4rbX9wmCLAgA=) format('woff2');unicode-range:U+1f4a1,U+1f4cb,U+1f511}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAQwAA8AAAAABmwAAAPYAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhjiGAgE2AiQDDAsIAAQgBTgHIBckGAgbLQXIjsO44WtEWWJx50k8/P9Ru+/9Py3r7ivIulBkaVo0BAEGmLd73kmn4d/T0kEZ6TJ5g6STixO+AExcjv+3P9DbaiJnAf1YE/NJf1kgXWhzWgKJcRZ1E1lzzfL2A4EuM+bEnqM7CWJR4f8/oHbVaEINGpuNbkjMFVfKq4jk7eFqZJTIAtCS6HD28BLrBFm3uP7/b4/7xw7pccwXkcqw453+BZ1C6CAYWZiRd5FRaRhTZrHzjKbffIagAmIrq74XmhESRVfJYAEbFQnUUh/HJ1qzx442VEZypJYhxG+1iPIQenUXZDltLTlEjJlPrkQvVRuHJljYBgZYGDpqW60+7djcVQ+vuY0ppunlIllzS9B9N1xLc1v3ksmhVCoKKBQEUCPe12t8Xs6Ha0suwckoZ/NHkq2GDBV9mbNBVSWObyt4owDJRntWRME8JRglIjnoqCygeDmKREAdtGbM2JxdFUP6yFmEOyYMyVt5XwhCthqKEiBk24Bt83aQD8v0M3UEe7Qbadyj+pbI41o5oqJYinKGXr/cU69CRf0a88NjZBKZDCUDkJCvKV/kbjhvCM7BtTS33QsuhJ8GNBoMPZIF/4p1RM1STTF+92qh1VJnCaHRUlFBHo51ASFfGT4dHdtoNUNMsKdUoKhAs69KVZEsVtVPIWKqP1lxyS5IcD4td0zITzuWJ73m9FZ+Nkw9LH4ROD8V+iBvYHC+MfNx/Opu1Mvc2q6WZmxydGhMrN+VvvGT4PD45MK8OHDQ1XyOqMXvXGCv/LM34c/jv9pVjgaeac6O8je8OZnL275RmCjqOxoR9CQiImoiD4j/DvfmYDqPRC5nMNPdVrB8KHYDThZuiNUdhUy8iGzue3exapRHuHa/3coanPkSOWoU3QzC3CrnzXItpWDstoiXraNteqKTjWdkhCc2KSAA1BMJjd6NN/bW2BguW1nG65PszGKiLO3M7LQ11Ks0rEPjnAQXTg85gFyP21p2aVWbEhAkKfAOciodmXkGBbqre8k/ynKQlDbWwRJw+s3mxP92/hZzvmlB+d6a/krWmlGvJNU5tYYv8uh/kbD18kwSL5D29wsMMdfz1foGu4tyq344CBIyFGln4rqY1VB3F1BOxYoo41RGCm1kZbQ07IWiFEZq6kpxDoiqfpSAv2QZiIAgCJR4uPqR8CWQy/yPBe4A3xSDyPEJRrE1x0rX9gLSITWkX+91bXDwUFzXoZov5UcUiCsT1GOGNJe499KcImqn1Mf6YdCjz41wkdLFCZYChHp0OB0lDT3uwPqlFFqJgS8OxxC1c0VoAafSi/lmMAAAAA==) format('woff2');unicode-range:U+1f389}</style><!--/hj-emfont--></head><body>
 <main>
-<nav class="cr-gnav" aria-label="다른 창의수학게임"><a href="magic.html">마방진</a><a href="tangram.html">칠교놀이</a><a href="kenken.html">계산 스도쿠</a><a href="hanoi.html">하노이 탑</a><a href="nonogram.html">네모 로직</a><a href="make.html">목표 수 만들기</a><a href="balance.html">저울 퍼즐</a><a href="match.html">성냥개비 식 고치기</a><a href="pento.html" aria-current="page">펜토미노 채우기</a><a href="nim.html">님 게임</a><a href="blocks.html">쌓기나무</a></nav>
+<nav class="cr-gnav" aria-label="다른 창의수학게임"><a href="magic.html">마방진</a><a href="tangram.html">칠교놀이</a><a href="kenken.html">계산 스도쿠</a><a href="hanoi.html">하노이 탑</a><a href="nonogram.html">네모 로직</a><a href="make.html">목표 수 만들기</a><a href="balance.html">저울 퍼즐</a><a href="match.html">성냥개비 식 고치기</a><a href="pento.html" aria-current="page">펜토미노 채우기</a><a href="nim.html">님 게임</a><a href="blocks.html">쌓기나무</a><a href="water.html">물통 옮기기</a><a href="baseball.html">숫자 야구</a><a href="pizza.html">분수 피자 가게</a><a href="frog.html">수직선 개구리</a><a href="kakuro.html">덧셈 십자말</a><a href="pyramid.html">수 피라미드</a><a href="path.html">수 잇기 길</a><a href="lights.html">불 끄기</a><a href="slide.html">숫자 밀기</a><a href="river.html">강 건너기</a><a href="mirror.html">거울 대칭 그림</a><a href="net.html">전개도 접기</a><a href="laser.html">빛 거울 길</a></nav>
 <h1>🟩 펜토미노 채우기</h1>
 <p class="sub">정사각형 다섯 개를 이어 붙인 조각을 펜토미노라고 해요. 모양이 12가지나 돼요! 주어진 조각을 모두 써서 판을 빈틈도 겹침도 없이 채워 보세요.</p>
 <details class="cr-how"><summary>이렇게 해요</summary><ul><li>조각을 <b>끌어서</b> 판에 놓으면 칸에 착 붙어요. 판 밖으로 나가거나 겹치면 붙지 않아요.</li><li>조각을 <b>살짝 누르면</b> 90° 돌아가요. 아래 단추로 반대로 돌리거나 <b>뒤집을</b> 수 있어요(평면도형의 밀기·돌리기·뒤집기!).</li><li>조각을 모두 놓아 판이 꽉 차면 성공. 채우는 방법이 여러 가지일 수 있고, 어떤 방법이든 맞아요.</li><li>💡 실마리: 판의 모서리와 가장자리부터 채워요. I(일자)처럼 길거나 X(십자)처럼 들어갈 곳이 적은 조각을 먼저 놓으면 쉬워져요.</li></ul></details>
@@ -2269,7 +2269,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   var ctx = {
     msg: function (t, k) { var m = $('crMsg'); m.innerHTML = t || ''; m.className = 'cr-msg' + (k ? ' ' + k : '') },
     done: function (t, score) {   // score: 작을수록 좋은 기록(움직인 횟수 등), 없어도 됨
-      if (solved) return; solved = true;
+      if (solved) return; solved = true; ctx.msg('');
       var key = cur.lv + '-' + cur.no, old = mine[key];
       if (!used.ans) { var r = { d: 1 }; if (score != null) r.b = old && old.b != null ? Math.min(old.b, score) : score; mine[key] = r; save(KEY, rec) }
       $('crDoneT').innerHTML = (t || '') + (used.ans ? ' <small>(정답 보기를 써서 기록은 남지 않아요)</small>' : used.hint ? ' <small>(힌트 ' + used.hint + '번)</small>' : '');
@@ -2289,9 +2289,9 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   }
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
-  $('crReset').addEventListener('click', function () { open(cur.lv, cur.no) });
-  $('crHint').addEventListener('click', function () { if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
-  $('crAns').addEventListener('click', function () { if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
+  $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });
+  $('crHint').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
+  $('crAns').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
   $('crNext').addEventListener('click', function () {
     if (cur.no < list().length) open(cur.lv, cur.no + 1);
     else { var i = D.levels.map(function (l) { return l.id }).indexOf(cur.lv); if (i < D.levels.length - 1) open(D.levels[i + 1].id, 1) }
@@ -2757,6 +2757,12 @@ document.addEventListener('copy',function(e){try{var t=String(getSelection());if
 /* 수학게임 방은 강조색 하나로(2026-10-29 디자인팀: 방마다 색이 달라 한 제품처럼 안 보임) */
 /* 기초 학습 방 표시(2026-10-29 기초 학습관 다시 손보기) */
 (function(){var m=location.pathname.match(/\/common\/(hanja|music|arith|dictation|words)\/(?!index\.html)[^\/]+\.html$/)||location.pathname.match(/\/project\/(global)\/(?!index\.html)[^\/]+\.html$/);if(m){document.documentElement.classList.add('hj-basic');document.documentElement.setAttribute('data-hjbasic',m[1])}})();
+/* 탐구 실험관 주소 끝 #e3(실험 id)이면 그 실험을 바로 엶 — 홍지희 버전 실험 단계의 '탐구 실험관에서 해 보기' 단추(_build/explore/hong_links.py) */
+(function(){if(!/\/science\/explore\//.test(location.pathname))return;var m,n,back;
+function start(){m=/^#([a-z][\w-]*)$/.exec(location.hash);if(!m)return;n=0;back=0;setTimeout(go,0)}window.addEventListener('hashchange',start);
+function go(){var b=document.querySelector('[data-pick="'+m[1]+'"]');if(b){b.click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return}
+var c=document.getElementById('lbChoose');if(c&&!back){back=1;c.click()}if(++n<30)setTimeout(go,120)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
 (function(){if(/\/project\/(creative|mathgame|thinking|mathpeople|mathtools|classgraph|magic|mathdict|mathplay|escape|mathart|estimate|lifemath|quizshow|coding|daily|mathboard)\/|\/break\/board\//.test(location.pathname))document.documentElement.classList.add('hj-mroom')})();
 /* 과학 한 화면 보기: 글의 위계 정리
    - '활동 이름표 + 큰 제목'을 한 줄로

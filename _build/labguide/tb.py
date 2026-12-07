@@ -199,7 +199,7 @@ def lessons(g):
             std, hhref = '', ''
             if s in hong:  # 홍지희 버전(같은 차시 묶음)이 있으면 성취기준과 링크
                 hdir, hpage = hong[s]
-                if u not in hmods: hmods[u] = load_py(SCI / hdir / f'lessons_u{u}.py', f'lg_h{g}{s}{u}')
+                if u not in hmods: hmods[u] = load_py(SCI / hdir / (f'lessons_u{u}.py' if s == 1 else f'lessons2_u{u}.py'), f'lg_h{g}{s}{u}')
                 hf = f'u{u}-l' + lesson.replace('~', '') + '.html'
                 for L in hmods[u].LESSONS:
                     if L['file'] == hf:

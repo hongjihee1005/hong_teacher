@@ -5,6 +5,7 @@
 - 사진: 이 환경에서 위키미디어를 받을 수 없어(2026-10-24) photos 값에 {'svg': '<svg …>', 'name': …}로 직접 그린 그림을 넣을 수 있습니다.
   위키미디어 사진('File:….jpg')은 캐시(_build/wmcache)에 있을 때만 씁니다.
         python3 build.py u1-l2      -> 그 차시만
+        SEM=2 python3 build.py [sci42-u2-l2 …] -> 2학기(lessons2_uN.py → ../sem2-hong/)
 - 화면 틀·엔진: 사회 선생님 버전(grade3/social/sem1-hong) 것을 그대로 쓰고(shell_head/tail, engine_social.js),
   과학 단계 3가지(pred 예상하기 · lab 실험하고 기록하기 · pvr 예상과 결과 비교)를 engine_science.js 에 더했습니다.
 - 차시 내용은 lessons_u1.py … 의 LESSONS 목록만 고칩니다. photos 값은 위키미디어 공용 파일 이름("File:….jpg")이고,
@@ -12,9 +13,15 @@
 """
 import json, os, sys, base64, importlib, glob
 B = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(B, '..', 'sem1-hong')
+SEM = '2' if 'sem2' in sys.argv else os.environ.get('SEM', '1')  # 'sem2' 인자도 됨(자동 보완 run_all.py용)
+sys.argv = [a for a in sys.argv if a != 'sem2']
+# 2학기는 SEM=2: lessons2_uN.py·examples2_uN.py → ../sem2-hong/, 키 sci42-
+LP, EP = ('lessons_u', 'examples_u') if SEM == '1' else ('lessons2_u', 'examples2_u')
+OUT = os.path.join(B, '..', f'sem{SEM}-hong')
 sys.path.insert(0, B)
 import wm  # noqa
+sys.path.insert(0, os.path.join(B, '..', '..', '..', '_build', 'explore'))
+import hong_links  # noqa — 실험 단계 → 탐구 실험관 바로 가기(_build/explore/hong_links.py)
 
 head = open(os.path.join(B, 'shell_head.html'), encoding='utf-8').read()
 tail = open(os.path.join(B, 'shell_tail.html'), encoding='utf-8').read()
@@ -56,13 +63,13 @@ def build(L, topic):
 
 if __name__ == '__main__':
     only = sys.argv[1:]
-    units = {k.split('-')[1][1:] for k in only if k.startswith('sci41-u')}  # 고른 차시의 단원 파일만 읽음(다른 작업자 파일이 고치는 중이어도 안전)
-    for mod in sorted(glob.glob(os.path.join(B, 'lessons_u*.py'))):
-        if units and os.path.basename(mod)[len('lessons_u'):-3] not in units:
+    units = {k.split('-')[1][1:] for k in only if k.startswith(f'sci4{SEM}-u')}  # 고른 차시의 단원 파일만 읽음(다른 작업자 파일이 고치는 중이어도 안전)
+    for mod in sorted(glob.glob(os.path.join(B, LP + '*.py'))):
+        if units and os.path.basename(mod)[len(LP):-3] not in units:
             continue
         M = importlib.import_module(os.path.basename(mod)[:-3])
         topic = M.TOPIC
-        ex_mod = 'examples_u' + os.path.basename(mod)[len('lessons_u'):-3]
+        ex_mod = EP + os.path.basename(mod)[len(LP):-3]
         EX = importlib.import_module(ex_mod).EX if os.path.exists(os.path.join(B, ex_mod + '.py')) else {}
         for L in M.LESSONS:  # 사고전략 칸별 예시(engine_ex.js) — 단계 이름으로 찾아 hints로 넣음
             for t, v in EX.get(L['lessonKey'], {}).items():
@@ -70,6 +77,7 @@ if __name__ == '__main__':
                 assert len(hit) == 1, (L['lessonKey'], t, len(hit))
                 assert all(len(c) in (0, 2) for c in v), (L['lessonKey'], t, '칸마다 예시 2개')
                 hit[0]['hints'] = v
+        hong_links.apply(M.LESSONS)
         topic['map'] = [{'s': L['soop'], 'f': L['file'], 'n': L['short'], 't': L['title'].split(' ', 1)[-1]} for L in M.LESSONS]
         for L in M.LESSONS:
             if not only or L['lessonKey'] in only:

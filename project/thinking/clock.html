@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cr-btn:hover{border-color:var(--acc)}
 .cr-btn.go{background:var(--acc);border-color:var(--acc);color:#fff;font-family:var(--display);font-size:19px}
 .cr-host{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:200px}
-.cr-msg{margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
+.cr-msg{text-wrap:pretty;margin:10px 0 0;text-align:center;min-height:1.5em;color:var(--soft)}
 .cr-msg.ok{color:var(--ok)}.cr-msg.bad{color:var(--bad)}
 .cr-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:10px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--ok) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
 .cr-done[hidden]{display:none}
@@ -129,7 +129,7 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 9
  .cr-how{padding:5px 14px;margin-bottom:10px}.cr-how summary{font-size:17px}
  .cr-lv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;row-gap:1px;padding:7px 12px;border-width:2px;border-radius:14px}
  .cr-lv b{font-size:clamp(18px,1.6vw,22px)}
- .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+ .cr-lv small{grid-column:1/-1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
  .cr-lv .cr-rec{justify-self:start}
  .cr-lv .cr-cnt{grid-column:3;grid-row:1;justify-self:end;font-size:13px;margin:0}
  .cr-nums{margin-top:8px}
@@ -2300,7 +2300,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   var ctx = {
     msg: function (t, k) { var m = $('crMsg'); m.innerHTML = t || ''; m.className = 'cr-msg' + (k ? ' ' + k : '') },
     done: function (t, score) {   // score: 작을수록 좋은 기록(움직인 횟수 등), 없어도 됨
-      if (solved) return; solved = true;
+      if (solved) return; solved = true; ctx.msg('');
       var key = cur.lv + '-' + cur.no, old = mine[key];
       if (!used.ans) { var r = { d: 1 }; if (score != null) r.b = old && old.b != null ? Math.min(old.b, score) : score; mine[key] = r; save(KEY, rec) }
       $('crDoneT').innerHTML = (t || '') + (used.ans ? ' <small>(정답 보기를 써서 기록은 남지 않아요)</small>' : used.hint ? ' <small>(힌트 ' + used.hint + '번)</small>' : '');
@@ -2320,9 +2320,9 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
   }
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
-  $('crReset').addEventListener('click', function () { open(cur.lv, cur.no) });
-  $('crHint').addEventListener('click', function () { if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
-  $('crAns').addEventListener('click', function () { if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
+  $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });
+  $('crHint').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved) return; used.hint++; if (window.CRG.hint() === false) used.hint-- });
+  $('crAns').addEventListener('click', function (e) { if (e.detail) this.blur(); if (solved || !confirm('정답을 볼까요? 정답을 보면 이 문제는 해결 기록이 남지 않아요.')) return; used.ans = true; window.CRG.reveal() });
   $('crNext').addEventListener('click', function () {
     if (cur.no < list().length) open(cur.lv, cur.no + 1);
     else { var i = D.levels.map(function (l) { return l.id }).indexOf(cur.lv); if (i < D.levels.length - 1) open(D.levels[i + 1].id, 1) }
@@ -2788,6 +2788,12 @@ document.addEventListener('copy',function(e){try{var t=String(getSelection());if
 /* 수학게임 방은 강조색 하나로(2026-10-29 디자인팀: 방마다 색이 달라 한 제품처럼 안 보임) */
 /* 기초 학습 방 표시(2026-10-29 기초 학습관 다시 손보기) */
 (function(){var m=location.pathname.match(/\/common\/(hanja|music|arith|dictation|words)\/(?!index\.html)[^\/]+\.html$/)||location.pathname.match(/\/project\/(global)\/(?!index\.html)[^\/]+\.html$/);if(m){document.documentElement.classList.add('hj-basic');document.documentElement.setAttribute('data-hjbasic',m[1])}})();
+/* 탐구 실험관 주소 끝 #e3(실험 id)이면 그 실험을 바로 엶 — 홍지희 버전 실험 단계의 '탐구 실험관에서 해 보기' 단추(_build/explore/hong_links.py) */
+(function(){if(!/\/science\/explore\//.test(location.pathname))return;var m,n,back;
+function start(){m=/^#([a-z][\w-]*)$/.exec(location.hash);if(!m)return;n=0;back=0;setTimeout(go,0)}window.addEventListener('hashchange',start);
+function go(){var b=document.querySelector('[data-pick="'+m[1]+'"]');if(b){b.click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return}
+var c=document.getElementById('lbChoose');if(c&&!back){back=1;c.click()}if(++n<30)setTimeout(go,120)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
 (function(){if(/\/project\/(creative|mathgame|thinking|mathpeople|mathtools|classgraph|magic|mathdict|mathplay|escape|mathart|estimate|lifemath|quizshow|coding|daily|mathboard)\/|\/break\/board\//.test(location.pathname))document.documentElement.classList.add('hj-mroom')})();
 /* 과학 한 화면 보기: 글의 위계 정리
    - '활동 이름표 + 큰 제목'을 한 줄로

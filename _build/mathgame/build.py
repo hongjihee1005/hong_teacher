@@ -30,14 +30,26 @@ def check():
     print((r.stdout + r.stderr).strip()[-3000:])
     return r.returncode == 0
 
+def extra(kind):   # 따로 만든 게임 games/<id>.js·.meta.js·.css (2026-12-07, 이름 차례)
+    d = HERE / 'games'
+    if not d.exists(): return []
+    if kind == 'meta': return sorted(d.glob('*.meta.js'))
+    if kind == 'gm': return sorted(f for f in d.glob('*.js') if not f.name.endswith('.meta.js'))
+    return sorted(d.glob('*.css'))
+
+def app(rd):
+    s = rd(HERE / 'app.js')
+    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')), 1)
+    return s.replace('/*@EXTRA_GM@*/', '\n'.join(rd(f) for f in extra('gm')), 1)
+
 def build(g, U):
     G = GRADES[g]; rd = lambda p: p.read_text(encoding='utf-8')
     gnav = ''.join(f'<a href="g{k}.html"' + (' aria-current="page"' if k == g else '') + f'>{k}학년</a>' for k in GRADES)
     data = json.dumps(dict(g=g, units=U[str(g)]), ensure_ascii=False, separators=(',', ':'))
     rep = {'G': str(g), 'ICO': G['ico'], 'INTRO': G['intro'], 'GNAV': gnav, 'DATA': data,
-           'CSS': rd(HERE / 'page.css').replace('{ACC}', G['acc']), 'HEADSNIP': rd(OG / 'head_snip.html'),
+           'CSS': (rd(HERE / 'page.css') + ''.join(rd(f) for f in extra('css'))).replace('{ACC}', G['acc']), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '학년별 단원의 계산을 게임으로 반복 연습하는 자료입니다.'),
-           'SKILLS': rd(ROOT / '_build' / 'arith' / 'skills.js'), 'CHOICES': rd(HERE / 'choices.js'), 'APP': rd(HERE / 'app.js'),
+           'SKILLS': rd(ROOT / '_build' / 'arith' / 'skills.js'), 'CHOICES': rd(HERE / 'choices.js'), 'APP': app(rd),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
     s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))   # 한 번에 바꿈(넣은 내용 속 {…}는 건드리지 않음)
     out = ROOT / 'project' / 'mathgame' / f'g{g}.html'
