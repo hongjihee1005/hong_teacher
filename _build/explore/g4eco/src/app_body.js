@@ -14,7 +14,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 const UI={fx:null,nonce:0,timers:[],draft:{},inp:{},wrong:{},fb:{},focus:0,menu:false,rail:false,speaking:false,toast:'',mq:{},a0:null,attn:false};
 function clearTimers(){UI.timers.forEach(t=>clearTimeout(t));UI.timers=[]}
 function later(fn,ms){const t=setTimeout(fn,RM?Math.min(ms,120):ms);UI.timers.push(t);return t}
-function resetUI(){clearTimers();UI.pick=null;UI.back=null;UI.ring=null;UI.bfb=null;UI.newE=null;UI.wn=0;UI.attn=false;UI.fx=null;UI.draft={};UI.inp={};UI.wrong={};UI.fb={};UI.focus=0;UI.rail=false;UI.toast='';UI.mq={};UI.a0=null;stopSay()}
+function resetUI(){clearTimers();UI.pick=null;UI.back=null;UI.ring=null;UI.bfb=null;UI.newE=null;UI.wn=0;UI.dsel=null;UI.attn=false;UI.fx=null;UI.draft={};UI.inp={};UI.wrong={};UI.fb={};UI.focus=0;UI.rail=false;UI.toast='';UI.mq={};UI.a0=null;stopSay()}
 const V=()=>EXPS[DB.cur],R=()=>DB.runs[DB.cur];
 const narrow=()=>innerWidth<=820;
 function endP(t){t=String(t).trim();return /[.?!]$/.test(t)?t:t+'.'}
@@ -73,9 +73,9 @@ function e1Scene(s){const r=R(),id=s.id,f=fid();
 /* ───────── 실험 2: 무씨 ───────── */
 function prevDay(d){const i=DAYS.indexOf(d);return i>0?DAYS[i-1]:0}
 function marks(d){const r=R(),k='mk'+d;return r.st[k]||(r.st[k]=[[],[]])}
-function dishesV(o,o2){const a=dish(0,o),b=dish(1,Object.assign({},o,o2||{}));
- if(!NAR)return [bgTop()+a+b,'60 70 840 440'];
- return [bgTop()+'<g transform="translate(-5 -22)">'+a+'</g><g transform="translate(-455 428)">'+b+'</g>','40 40 420 900']}
+function dishesV(o,o2){return [bgTop()+dish(0,o)+dish(1,Object.assign({},o,o2||{})),'60 70 840 440']}
+/* 좁은 화면에서 셀 때는 접시 하나를 크게(무씨를 누르기 쉽게) — 기록할 차례의 접시, 단추로 바꿀 수 있음 */
+function dishSel(d){return UI.dsel!=null?UI.dsel:(rowDone('w'+d)?1:0)}
 function e2Scene(s){const r=R(),id=s.id,f=fid(),B={cotton:1,wet:1,seeds:0,lid:1,ntag:1,tag:1};
  if(id==='cotton'){const on=r.done.cotton||fxOn('cotton');return dishesV({cotton:on,cottonAnim:fxOn('cotton'),tag:1})}
  if(id==='pour'){const dn=r.done.pour,fa=fxOn('pour');return dishesV({cotton:1,wet:dn||fa,wetAnim:fa,drop:fa,tag:1})}
@@ -85,7 +85,9 @@ function e2Scene(s){const r=R(),id=s.id,f=fid(),B={cotton:1,wet:1,seeds:0,lid:1,
  if(id==='pred')return dishesV(B);
  if(s.day){const d=s.day,q='q'+d,c=r.st[q]||0,give=fxOn('g'+d),look=fxOn('l'+d)||c>=2,mk=marks(d);
   if(!look)return dishesV(Object.assign({},B,{seeds:prevDay(d),lid:!give,drop:give}));
-  return dishesV(Object.assign({},B,{seeds:d,lid:0,grow:fxOn('l'+d)?prevDay(d):null,count:!UI.fx,marks:mk[0]}),{marks:mk[1]})}
+  const O=Object.assign({},B,{seeds:d,lid:0,grow:fxOn('l'+d)?prevDay(d):null,count:!UI.fx});
+  if(NAR){const k=dishSel(d);return [bgTop()+dish(k,Object.assign(O,{marks:mk[k]})),k?'520 76 370 424':'70 76 370 424']}
+  return dishesV(Object.assign(O,{marks:mk[0]}),{marks:mk[1]})}
  if(id==='plant'){const dn=r.done.plant||fxOn('plant');let g=bg({});
   if(!dn)return dishesV(Object.assign({},B,{seeds:7,lid:0}));
   else g+=potArt(300,BY-78,6)+mini(300,BY+30,'물을 준 접시에서',20)+potArt(660,BY-78,3)+mini(660,BY+30,'합성 세제 용액을 준 접시에서',20)+(fxOn('plant')?'<g'+an('lb-a-fade',0)+'>'+tweezers(380,250,-30)+'</g>':'');
@@ -192,7 +194,7 @@ function taskCard(s){const r=R(),A=acted(s),L=looked(s),D=isDone(r.step);
  const on3=s.rows.some(rowReady);
  h+=gPart(1,'해 보기',L?'ok':'cur',L&&!UI.fx?'':actBtns(s));
  let b2=L&&s.rows.some(rowReady)?'':'<p>'+esc(s.look)+'</p>';
- if(s.day&&L&&!UI.fx){const mk=marks(s.day),nm=mk[0].length+mk[1].length;b2='<p>'+esc(s.look)+'</p>'+(nm?'<div class="lb-acts"><button type="button" class="lb-act lb-act3" data-act="clrmk" data-f="clrmk">'+ic('replay')+'<span>번호 표시 지우기</span></button></div>':'')}
+ if(s.day&&L&&!UI.fx){const mk=marks(s.day),nm=mk[0].length+mk[1].length,ks=dishSel(s.day);b2='<p>'+esc(s.look)+'</p>'+(narrow()?'<div class="lb-seg lb-dsel" role="group" aria-label="볼 접시">'+['물을 준 접시','합성 세제 용액 접시'].map((t,k)=>'<button type="button" class="lb-s" data-act="dsel" data-k="'+k+'" data-f="ds'+k+'" aria-pressed="'+(ks===k)+'">'+t+'</button>').join('')+'</div>':'')+(nm?'<div class="lb-acts"><button type="button" class="lb-act lb-act3" data-act="clrmk" data-f="clrmk">'+ic('replay')+'<span>번호 표시 지우기</span></button></div>':'')}
  h+=gPart(2,'살펴보기',!A?'wait':L&&D?'ok':'cur',b2);
  const st3=D?'ok':on3?'cur':'wait';const nx=s.rows.find(k=>!rowDone(k)&&rowReady(k));h+=gPart(3,'기록하기',st3,st3==='wait'?'<p class="lb-hint2">해 보기와 살펴보기를 마치면 열려요.</p>':doneRows(s)+s.rows.filter(k=>!rowDone(k)&&k===nx).map(rowUI).join('')+(s.rows.some(k=>!rowDone(k)&&k!==nx)?'<p class="lb-hint2">이 줄을 기록하면 다음 줄이 열려요.</p>':''));
  return cardHead('할 일',stepName(s))+wrapB(h+'</ol>')}
@@ -401,6 +403,7 @@ function act(a,el){const v=V(),r=R();
  if(a==='rail'){UI.rail=!UI.rail;render();return}
  if(a==='unpick'){UI.pick=null;UI.bfb=null;render();return}
  if(a==='bhelp'){buildHelp();return}
+ if(a==='dsel'){UI.dsel=+el.dataset.k;render();return}
  if(a==='clrmk'){const m=marks(curStep().day);m[0]=[];m[1]=[];save();render();return}}
 /* 실험 단계의 행동 */
 function doX(id){const r=R(),s=curStep(),st=r.st;if(UI.fx)return;
