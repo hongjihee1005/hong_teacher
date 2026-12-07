@@ -719,6 +719,13 @@ grade1/ … grade6/
   고친 뒤 `python3 _build/chess/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 마당을 더하면 `build.py`의 `MADANG`·메뉴 카드(wait를 링크로)·PLAN.md 현황을 고치고 `apply_theme.py`. 클래스 앞글자 `cs-`. 메뉴 아이콘 ♞(knight)는 `icons.js`에 추가.
 - 확인 거리: 1마당 내용과 힌트 시간·읽는 빠르기(1초에 5글자, 어림값)는 선생님이 써 보고 고칠 점을 알려 주기로 함(PLAN.md ③).
 
+### 교육 프로그램 › 바둑 학습관 (`special/baduk/`, 2026-12-07)
+
+- 선생님 요청 '바둑 학습방도 추가하자'. 교육 프로그램 메뉴(`project/index.html`, 체스 다음)와 첫 화면 교육 프로그램 판(체스 다음)의 '⚫ 바둑' 카드 → 메뉴 `special/baduk/index.html`(손으로 고치는 메뉴, 2~6마당은 '곧 열려요' `div.card.room.wait`) → `m1.html`. **계획·현황은 `_build/baduk/PLAN.md`**(6마당, 작은 판 5·7줄 → 9줄, 19줄은 소개만, 바둑 용어는 쉬운 풀이와 함께). 2026-12-07 1마당 '바둑판과 돌, 따내기' 23차시만 열림 — 선생님이 써 보고 고칠 점을 알려 주면 다음 마당.
+- 체스 학습관과 같은 짜임·화면(학습 틀 `learn.js`를 바둑판에 맞게 옮김, 화면 모양은 체스 `chess.css`의 `cs-`를 같이 쓰고 바둑판만 `bd-`). 문제 종류 click(점 누르기)·pick·stone(흑돌 놓기, 따낸 돌을 들어냄)·game(따먹기 바둑, 학생 흑·먼저 goal점 따내면 이김). 등급 새싹 → 잎새 → 꽃 → 열매 → 나무 → 숲(이 학습관에서 정한 것, 바둑 급수 아님). 기록 localStorage `hj-baduk-v1`.
+- **`special/baduk/m*.html`을 직접 고치지 마세요.** 원본 `_build/baduk/`: 규칙 `go.js`(window.GO — 점 이름 'c3' = 왼쪽에서 셋째 세로줄(i 빼고)·아래에서 셋째 가로줄, 판 글 위 줄부터 '/'로; 따내기·자충·패·활로·인공지능 `ai`), 판 `goboard.js`, 내용 `m1.js`, `check.js`(규칙·차시 짜임·문제 수천 개 — 점 이름·빈 점·놓을 수 있는지·'N개를 따냈어요'와 실제 따낸 수·활로 정답, 따먹기 바둑은 힌트 수로 두면 이기는지). `python3 _build/baduk/build.py && python3 _build/theme/apply_content_theme.py special/baduk/m1.html`(자동 보완 `run_all.py`에도 들어 있음 — 체스 `chess.css`가 바뀌어도 다시 만듦). 손으로 쓴 국면은 틀리기 쉬우니(처음에 여섯 곳 고침) 될 수 있으면 `gen(R)`에서 규칙으로 계산.
+- 왼쪽 단원 메뉴바(`shell.js`의 체스 마당 쪽 메뉴바)는 바둑에는 아직 없음(shell.js를 고치면 모든 자료 쪽이 다시 씌워지므로 다음에 덮개를 고칠 때 함께).
+
 ### 기타 › 교과수학게임 (`project/mathgame/`, 2026-10-07)
 
 - 처음 이름은 '수학게임'이었고, 창의수학게임이 생기면서 화면에 보이는 이름을 모두 '교과수학게임'으로 바꿨습니다(첫 화면·`project/index.html`·메뉴·학년 수학방 카드·학년 페이지 제목). 폴더·파일 이름과 localStorage 키(`hj-mgame-v1`)는 그대로입니다.

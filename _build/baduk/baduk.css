@@ -1,0 +1,14 @@
+/* 바둑 학습관 — 바둑판(앞글자 bd-). 나머지 화면 모양은 체스 학습관 chess.css(cs-)를 같이 씀 */
+.bd-board{width:100%;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(60,40,20,.14),0 14px 28px -18px rgba(60,40,20,.5);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bd-svg{display:block;width:100%;height:auto;cursor:pointer}
+.bd-co{font:700 30px var(--body,sans-serif);fill:#5A3E1E}
+.bd-lb{font-family:var(--display,sans-serif);font-weight:700;fill:#1E1A17}
+.bd-lb.bd-lbw{fill:#fff}
+.bd-lb.bd-lbe{paint-order:stroke;stroke:rgba(255,245,220,.9);stroke-width:8px}
+.bd-blink{animation:csBlink 1s ease-in-out infinite}
+.bd-st.bd-new{animation:bdIn .26s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes bdIn{from{transform:scale(.4);opacity:.3}to{transform:none;opacity:1}}
+.bd-st.bd-gone{transition:opacity .3s;opacity:0}
+@media (prefers-reduced-motion:reduce){.bd-blink,.bd-st.bd-new{animation:none}.bd-st.bd-gone{transition:none}}
+.cs-run{grid-template-columns:minmax(0,max(300px,min(100%,580px,calc(100vh - 220px)))) minmax(280px,1fr)}
+@media (max-width:860px){.cs-run{grid-template-columns:minmax(0,1fr)}}
