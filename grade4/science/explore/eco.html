@@ -609,6 +609,10 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
 .lb-shimg .lb-sh-lines .lb-ln:nth-child(n+6){display:none}
 .lb-shimg .lb-sh-pic svg{height:7rem}
 .lb-shimg .lb-sh-pic figcaption{font-size:.8rem}
+/* 실험 1 관찰 그림: 단순한 모형은 좁은 세로 판, 복잡한 모형은 넓게·크게(독립 검토 2026-12-07) */
+.lb-sh-e1 .lb-sh-pics{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+.lb-sh-e1 .lb-sh-pic svg{height:8.5rem}
+.lb-shimg .lb-sh-e1 .lb-sh-pic svg{height:11rem}
 @media (max-width:820px){.lb-sheet{padding:1.1rem 1.1rem 1rem}.lb-sh-pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @page{size:A4;margin:7mm}
 @media print{
@@ -621,6 +625,7 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
  .lb-sh-name u{min-width:32mm!important}
  .lb-sh-pics{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important;gap:2.5mm!important}
  .lb-sh-pic svg{height:25mm!important}
+ .lb-sh-e1 .lb-sh-pics{grid-template-columns:minmax(0,1fr) minmax(0,3fr)!important}
  .lb-sh-pic figcaption{font-size:8.5pt!important;padding:.6mm 1mm!important}
  .lb-sh-lines{min-height:30mm!important}
  .lb-sh-lines .lb-ln{min-height:7mm!important}
@@ -788,7 +793,7 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
 .lb-seq li.lb-d{color:var(--lb-ink)}
 .lb-seq li.lb-n{color:var(--lb-ink);font-weight:800}
 .lb-seq li.lb-n b{background:var(--lb-sci);color:var(--lb-onsci);border-color:var(--lb-sci)}
-/* 실험 1은 기록 줄이 많아 쓰는 줄을 둘로(인쇄 한 쪽, 잎 모양 글을 길게 써도) */
+/* 실험 1은 기록 줄이 많아 쓰는 줄을 둘로(인쇄 한 쪽, 예상 까닭을 길게 써도) */
 @media print{.lb-sh-e1 .lb-sh-lines .lb-ln:nth-child(n+3){display:none!important}}
 /* 결과 한 장 관찰 기록: 이름 칸은 좁게, 기록은 왼쪽 정렬(긴 기록이 여러 줄로 늘어나 2쪽이 되던 것) */
 .lb-sheet .lb-tbl:not(:has(th:nth-child(3))) thead th:first-child{width:34%}
@@ -823,7 +828,7 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
 .lb-cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .55rem}
 .lb-cgrid .lb-cells.lb-c1.lb-c2{grid-template-columns:2.2rem minmax(0,1fr);gap:.25rem}
 .lb-cgrid .lb-cl{font-size:.82rem}
-/* 독립 검토: 실험 1은 기록 줄이 일곱이라 잎 모양 글을 길게 쓰면 2쪽이 되던 것 → 인쇄에서 관찰 기록 글자를 조금 작게 */
+/* 실험 1은 기록 줄이 여섯이라 인쇄에서 관찰 기록 글자를 조금 작게(한 쪽) */
 @media print{.lb-sh-e1 .lb-tbl{font-size:9.6pt!important;line-height:1.3!important}.lb-sh-e1 .lb-tbl th,.lb-sh-e1 .lb-tbl td{padding-top:.6mm!important;padding-bottom:.6mm!important}}
 
 /* 물의 상태 변화 실험관: 붓으로 그리기 · 끓을 때 올라가는 기포 */
@@ -2903,15 +2908,16 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
    매가 먹는 생물은 교과서 버전 앱과 지도서 213쪽 해설대로 직박구리·개구리·오리·족제비(「실험관찰」 25쪽 예시는 오리가 빠진 셋).
    이 실험관에서 정한 값: 날마다 싹 튼 무씨 수(물을 준 접시 1·3·5·7일째 4·15·18·18개, 합성 세제 용액을 준 접시 0·2·4·5개 —
      지도서에 개수 예시 값이 없음, 지도서 218쪽 결과 '물을 준 접시에서 많이 싹 텄다'와 맞게 정함), 무씨마다 싹 트는 날, 무씨 놓는 자리(4줄 5칸),
-     생물 카드 놓는 자리(교과서 버전 앱 판에서 세 장만 조금 옮김) — 같은 조건이면 언제나 같은 결과.
+     생물 카드 놓는 자리(교과서 버전 앱 판을 바탕으로 화살표가 카드 밑을 지나지 않게 다시 놓음) — 같은 조건이면 언제나 같은 결과.
    쓰지 않는 말은 build.py의 금지 목록(지도서 196·199쪽 범위 밖)에 있음. 먹이 관계의 두 이름(사슬·그물)은 결론 뒤 교과서 문장에서만. */
 const GROUPS=['시작','준비','예상과 관찰','정리'];
 function jo(w,a,b){const s=String(w||'').trim();const c=s.charCodeAt(s.length-1);if(c>=0xAC00&&c<=0xD7A3)return s+((c-0xAC00)%28?a:b);return s+b}
 
 /* ───────── 실험 1: 생물 카드와 먹이 관계(교과서 버전 앱 u2-3) ───────── */
 const CARDS=['토끼풀','산수유','애벌레','토끼','개구리','오리','직박구리','족제비','매'];
-/* 복잡한 모형 판의 카드 자리(교과서 버전 앱 판 800×460 — 카드를 키워 왼쪽 위 세 장만 조금 벌림) */
-const POS={'직박구리':[730,232],'산수유':[612,366],'애벌레':[400,407],'토끼풀':[188,366],'토끼':[70,282],'오리':[96,168],'개구리':[226,86],'매':[400,57],'족제비':[653,120]};
+/* 복잡한 모형 판의 카드 자리(교과서 버전 앱 판 800×460을 바탕으로, 카드를 키운 뒤 화살표가 다른 카드 밑을 지나거나 카드에 가려지지 않게 다시 놓음 —
+   매로 들어오는 화살표를 셀 때 헷갈리지 않게. 독립 검토 2026-12-07) */
+const POS={'직박구리':[726,232],'산수유':[612,367],'애벌레':[391,368],'토끼풀':[210,366],'토끼':[58,293],'오리':[127,174],'개구리':[204,50],'매':[416,50],'족제비':[529,218]};
 /* 단순한 모형: 같은 카드 4장을 한 줄로 */
 const SPOS={'매':[400,57],'개구리':[400,174],'애벌레':[400,291],'토끼풀':[400,408]};
 /* 먹이 관계: [먹이, 먹는 생물] — 화살표는 먹이 → 먹는 생물 */
