@@ -580,8 +580,8 @@ function stopRun(i){const u=UI.run;if(!u||u.stop[i]!=null)return;u.stop[i]=runSe
 function endRun(){const u=UI.run,r=R(),v=V(),M=SWM[v.no],s=curStep();UI.run=null;const msg=[];
  M.T.forEach((T,i)=>{const x=u.stop[i],w=M.who[i];
   if(x==null)msg.push(w+'의 초시계를 멈추지 못했어요.');
-  else if(x<T-SWM.early)msg.push(jo(w,'이','가')+' '+(v.no===4?'꺼지기':'불이 붙기')+' 전에 초시계를 멈췄어요.');
-  else if(x>T+SWM.late)msg.push(jo(w,'이','가')+' '+(v.no===4?'꺼지고':'불이 붙고')+' 한참 뒤에 초시계를 멈췄어요.')});
+  else if(x<T-SWM.early)msg.push((v.no===4?jo(w,'이','가')+' 꺼지기':w+'에 불이 붙기')+' 전에 초시계를 멈췄어요.');
+  else if(x>T+SWM.late)msg.push((v.no===4?jo(w,'이','가')+' 꺼지고':w+'에 불이 붙고')+' 한참 뒤에 초시계를 멈췄어요.')});
  if(msg.length){r.st.swMiss=[0,1].map(i=>u.stop[i]||0);UI.runMsg=msg.join(' ')+(v.no===4?' 촛불을 다시 켜고 처음부터 다시 재요.':' 철판이 식은 뒤 새 성냥 조각으로 처음부터 다시 재요.')}
  else{r.st.sw={};M.k.forEach((k,i)=>{r.st.sw[k]=u.stop[i]});r.st.swMiss=null;r.seen.sw=1;s.rows.forEach(k=>{if(ROWS[k].t==='num'&&!rowDone(k))r.pend[k]=1});UI.runMsg=''}
  save();render()}

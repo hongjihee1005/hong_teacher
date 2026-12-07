@@ -51,10 +51,10 @@ return {
  '산수유':tree('#7aa64a','<g fill="#ffd23f"><circle cx="-16" cy="-12" r="4"/><circle cx="6" cy="-30" r="4"/><circle cx="18" cy="-6" r="4"/><circle cx="-2" cy="-10" r="4"/></g><g fill="#d62f2f"><ellipse cx="-20" cy="2" rx="3" ry="4"/><ellipse cx="14" cy="8" rx="3" ry="4"/></g>'),
  '토끼풀':'<path d="M0 30 v-28" stroke="#4f8f3a" stroke-width="3"/><g fill="#5cae4a" stroke="#2f6a2a" stroke-width="1.2"><path d="M0 0 q-22 -8 -14 -22 q10 -4 14 22z"/><path d="M0 0 q22 -8 14 -22 q-10 -4 -14 22z"/><path d="M0 0 q-14 -20 0 -28 q14 8 0 28z"/></g><circle cx="-24" cy="-26" r="9" fill="#fff" stroke="#ccc"/><path d="M-24 -18 v40" stroke="#4f8f3a" stroke-width="2"/>'}})();
 /* 생물 카드: 흰 카드(실제 종이 카드라 어두운 화면에서도 흰색) */
-const CW=52,CH=38;
+const CW=58,CH=44;
 function cardArt(nm,x,y,o){o=o||{};const st=o.pick?'#D99A00':o.hl?'#D99A00':'#2F7D4A',sw=o.pick?5:3;
  let g='<g'+(o.anim?' '+o.anim.trim():'')+' opacity="'+(o.dim?.38:1)+'"><rect x="'+(x-CW)+'" y="'+(y-CH+4)+'" width="'+2*CW+'" height="'+2*CH+'" rx="14" fill="rgba(40,30,20,.16)"/><rect x="'+(x-CW)+'" y="'+(y-CH)+'" width="'+2*CW+'" height="'+2*CH+'" rx="14" fill="'+(o.pick?'#FFF3C4':'#FFFFFF')+'" stroke="'+st+'" stroke-width="'+sw+'"/>'+
-  '<g transform="translate('+x+' '+(y-10)+') scale(.5)">'+ART[nm]+'</g><text x="'+x+'" y="'+(y+30)+'" text-anchor="middle" font-size="18" font-weight="800" fill="#15313D">'+nm+'</text></g>';
+  '<g transform="translate('+x+' '+(y-11)+') scale(.64)">'+ART[nm]+'</g><text x="'+x+'" y="'+(y+35)+'" text-anchor="middle" font-size="19" font-weight="800" fill="#15313D">'+nm+'</text></g>';
  if(o.ring)g+='<rect class="lb-a-pulse" x="'+(x-CW-9)+'" y="'+(y-CH-9)+'" width="'+(2*CW+18)+'" height="'+(2*CH+18)+'" rx="20" fill="none" stroke="var(--lb-sci)" stroke-width="5"/>';
  if(o.hit)g='<g class="lb-hit" role="button" tabindex="0" data-node="'+nm+'" data-f="nd'+CARDS.indexOf(nm)+'" aria-pressed="'+!!o.pick+'" aria-label="'+nm+' 카드'+(o.pick?', 골랐어요':'')+'"><rect class="lb-hitc" x="'+(x-CW-4)+'" y="'+(y-CH-4)+'" width="'+(2*CW+8)+'" height="'+(2*CH+8)+'" rx="16" fill="transparent"/>'+g+'</g>';
  return g}

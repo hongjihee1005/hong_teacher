@@ -842,9 +842,9 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
 .lb-cellb{padding:0 .15rem;gap:.15rem}
 
 /* 생물과 환경 실험관: 카드 뒷면 · 놓은 화살표 수 · 결과 한 장 표 아래 설명 */
-.lb-back{display:flex;flex-direction:column;gap:.3rem;background:var(--lb-sci-soft);border:1px solid var(--lb-line);border-radius:.8rem;padding:.6rem .8rem;font-size:.92rem}
-.lb-back b{color:var(--lb-sci-ink)}
-.lb-back em{font-style:normal;font-weight:800;display:inline-block;min-width:6.4em;color:var(--lb-sub)}
+.lb-back{display:grid;grid-template-columns:auto 1fr;gap:.3rem .7rem;background:var(--lb-sci-soft);border:1px solid var(--lb-line);border-radius:.8rem;padding:.6rem .8rem;font-size:.92rem}
+.lb-back b{color:var(--lb-sci-ink);grid-column:1/3}.lb-back span{display:contents}
+.lb-back em{font-style:normal;font-weight:800;color:var(--lb-sub);white-space:nowrap}
 .lb-cnt{margin:.2rem 0}.lb-cnt b{font-size:1.05rem}
 .lb-sh-note{font-size:.78em;color:var(--lb-sub);margin:.25rem 0 0}
 .lb-hit[data-node]:hover .lb-hitc{fill:rgba(31,128,96,.08)}
@@ -3082,10 +3082,10 @@ return {
  '산수유':tree('#7aa64a','<g fill="#ffd23f"><circle cx="-16" cy="-12" r="4"/><circle cx="6" cy="-30" r="4"/><circle cx="18" cy="-6" r="4"/><circle cx="-2" cy="-10" r="4"/></g><g fill="#d62f2f"><ellipse cx="-20" cy="2" rx="3" ry="4"/><ellipse cx="14" cy="8" rx="3" ry="4"/></g>'),
  '토끼풀':'<path d="M0 30 v-28" stroke="#4f8f3a" stroke-width="3"/><g fill="#5cae4a" stroke="#2f6a2a" stroke-width="1.2"><path d="M0 0 q-22 -8 -14 -22 q10 -4 14 22z"/><path d="M0 0 q22 -8 14 -22 q-10 -4 -14 22z"/><path d="M0 0 q-14 -20 0 -28 q14 8 0 28z"/></g><circle cx="-24" cy="-26" r="9" fill="#fff" stroke="#ccc"/><path d="M-24 -18 v40" stroke="#4f8f3a" stroke-width="2"/>'}})();
 /* 생물 카드: 흰 카드(실제 종이 카드라 어두운 화면에서도 흰색) */
-const CW=52,CH=38;
+const CW=58,CH=44;
 function cardArt(nm,x,y,o){o=o||{};const st=o.pick?'#D99A00':o.hl?'#D99A00':'#2F7D4A',sw=o.pick?5:3;
  let g='<g'+(o.anim?' '+o.anim.trim():'')+' opacity="'+(o.dim?.38:1)+'"><rect x="'+(x-CW)+'" y="'+(y-CH+4)+'" width="'+2*CW+'" height="'+2*CH+'" rx="14" fill="rgba(40,30,20,.16)"/><rect x="'+(x-CW)+'" y="'+(y-CH)+'" width="'+2*CW+'" height="'+2*CH+'" rx="14" fill="'+(o.pick?'#FFF3C4':'#FFFFFF')+'" stroke="'+st+'" stroke-width="'+sw+'"/>'+
-  '<g transform="translate('+x+' '+(y-10)+') scale(.5)">'+ART[nm]+'</g><text x="'+x+'" y="'+(y+30)+'" text-anchor="middle" font-size="18" font-weight="800" fill="#15313D">'+nm+'</text></g>';
+  '<g transform="translate('+x+' '+(y-11)+') scale(.64)">'+ART[nm]+'</g><text x="'+x+'" y="'+(y+35)+'" text-anchor="middle" font-size="19" font-weight="800" fill="#15313D">'+nm+'</text></g>';
  if(o.ring)g+='<rect class="lb-a-pulse" x="'+(x-CW-9)+'" y="'+(y-CH-9)+'" width="'+(2*CW+18)+'" height="'+(2*CH+18)+'" rx="20" fill="none" stroke="var(--lb-sci)" stroke-width="5"/>';
  if(o.hit)g='<g class="lb-hit" role="button" tabindex="0" data-node="'+nm+'" data-f="nd'+CARDS.indexOf(nm)+'" aria-pressed="'+!!o.pick+'" aria-label="'+nm+' 카드'+(o.pick?', 골랐어요':'')+'"><rect class="lb-hitc" x="'+(x-CW-4)+'" y="'+(y-CH-4)+'" width="'+(2*CW+8)+'" height="'+(2*CH+8)+'" rx="16" fill="transparent"/>'+g+'</g>';
  return g}
@@ -3350,7 +3350,7 @@ function rowUI(row){const r=R(),R0=ROWS[row],x=r.rec[row]||{},done=!!x.ok,wr=UI.
   h+='<p class="lb-hint2">쓰고 싶은 것을 짧게 써요. 쓰지 않아도 돼요.</p>'+R0.f.map((f,j)=>'<label class="lb-nrow"><span>'+esc(f.l)+'</span><input class="lb-input lb-ninp" maxlength="20" autocomplete="off" data-f="nt'+row+j+'" data-nt="'+row+':'+j+'" placeholder="'+esc(R0.ph)+'" value="'+esc(D.t[j]||'')+'"'+(ok?'':' disabled')+'></label>').join('');
   h+=recB(ok)}
  if(R0.t==='num'){const op=numOpen(row);
-  h+='<div class="lb-trials"><label class="lb-trial'+(op?' lb-tcur':'')+'"><span>'+(R0.lab||'무게')+'</span><input class="lb-num lb-numw" inputmode="'+(R0.dec?'decimal':'numeric')+'" maxlength="6" autocomplete="off" data-f="in'+row+'" data-in="'+row+'" aria-label="'+esc(R0.n)+' 숫자" value="'+esc(UI.inp[row]||'')+'"'+(op?'':' disabled')+'><span>'+R0.u+'</span></label><button type="button" class="lb-mini" data-act="trial" data-row="'+row+'" data-f="tr'+row+'"'+(op?'':' disabled')+'>'+ic('check')+'적기</button></div>';
+  h+='<div class="lb-trials"><label class="lb-trial'+(op?' lb-tcur':'')+'"><span>'+(R0.lab||'무게')+'</span><input class="lb-num lb-numw" inputmode="'+(R0.dec?'decimal':'numeric')+'" maxlength="6" autocomplete="off" data-f="in'+row+'" data-in="'+row+'" aria-label="'+esc(R0.n)+' 숫자" value="'+esc(UI.inp[row]||'')+'"'+(op?'':' disabled')+'><span>'+R0.u+'</span></label><button type="button" class="lb-mini" data-act="trial" data-row="'+row+'" data-f="tr'+row+'"'+(op?'':' disabled')+'>'+ic('check')+'적기</button></div>';}
  if(UI.fb[row])h+='<div class="lb-msg '+(UI.fb[row][0]?'lb-good':'lb-try')+'" role="status">'+ic(UI.fb[row][0]?'check':'info')+'<span>'+UI.fb[row][1]+'</span></div>';
  return h+'</div>'}
 /* ───────── 할 일 카드: ① 해 보기 → ② 살펴보기 → ③ 기록하기 ───────── */
