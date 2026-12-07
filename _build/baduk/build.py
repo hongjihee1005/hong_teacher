@@ -62,6 +62,61 @@ def build_plan():
     if strip(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
+def opt(k, pairs):
+    return '<div class="bkp-opt" role="group"><span class="bkp-lb">' + k[0] + '</span>' + ''.join(f'<button type="button" data-k="{k[1]}" data-v="{v}">{t}</button>' for v, t in pairs) + '</div>'
+
+def build_print():
+    rd = lambda f: f.read_text(encoding='utf-8')
+    body = ('<section class="bkp-ctl" aria-label="고르기">'
+            + opt(('판 크기', 'n'), [(5, '5줄'), (7, '7줄'), (9, '9줄'), (13, '13줄')])
+            + opt(('바둑판', 'boards'), [(1, '1장'), (2, '2장'), (4, '4장'), (6, '6장'), (12, '12장')])
+            + opt(('좌표', 'coord'), [(1, '보이기'), (0, '숨기기')])
+            + opt(('돌', 'sets'), [(1, '1벌'), (2, '2벌'), (3, '3벌')])
+            + opt(('흑돌', 'black'), [('fill', '검게 칠함'), ('gray', '회색(잉크 아낌)'), ('line', '테두리만')])
+            + '<p class="bkp-info" id="bkInfo" aria-live="polite"></p>'
+            '<div class="bkp-btns"><button type="button" class="bkp-go" data-print="all">🖨️ 모두 인쇄</button>'
+            '<button type="button" data-print="board">바둑판만</button><button type="button" data-print="stone">돌만</button></div></section>'
+            '<ul class="bk-pnote">' + ''.join(f'<li>{x}</li>' for x in PRINT_NOTE) + '</ul>'
+            '<div class="bkp-prev" id="bkPrev"></div>')
+    css = rd(MT / 'page.css').replace('{ACC}', ACC).replace('{TOOLCSS}', PLAN_CSS + PRINT_CSS)
+    rep = {'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'), 'BODY': body,
+           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '바둑판과 돌부터 차근차근, 혼자서도 배우는 바둑 학습관입니다.'),
+           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html'),
+           'JS': (rd(HERE / 'go.js') + '\n' + rd(HERE / 'print.js')).replace('</script', '<\\/script')}
+    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'print.html'))
+    out = OUT / 'print.html'
+    old = out.read_text(encoding='utf-8') if out.exists() else ''
+    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
+    if strip(old) == s: return False
+    out.write_text(s, encoding='utf-8'); return True
+
+PRINT_NOTE = ['A4 세로로, 인쇄 창에서 <b>배율 100%(실제 크기)</b>·여백 없음(또는 최소)으로 고르세요. 판 한 칸 크기는 위에 적혀 있어요.',
+              '돌은 판 한 칸보다 조금 작은 네모 안에 그렸어요. 점선을 따라 곧게 자르면 판의 점 위에 놓아도 이웃 돌과 겹치지 않아요.',
+              '두꺼운 종이(도화지)에 인쇄하거나 바둑알·단추·병뚜껑으로 대신해도 돼요. 13줄 판은 돌이 많아 진짜 바둑알을 권해요.',
+              '돌 개수는 한 판에서 넉넉히 쓰는 어림이에요(5줄 13개·7줄 25개·9줄 41개·13줄 85개씩).']
+
+PRINT_CSS = """.bkp-ctl{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0 12px;display:grid;gap:8px}
+.bkp-opt{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.bkp-lb{min-width:5.5em;font-weight:700}
+.bkp-opt button,.bkp-btns button{border:1.5px solid var(--line);background:var(--paper);color:inherit;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.bkp-opt button.bkp-on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bkp-btns{display:flex;flex-wrap:wrap;gap:8px}
+.bkp-btns .bkp-go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.bkp-info{margin:0;color:var(--soft)}
+.bkp-grp h3{margin:14px 0 6px;font-size:clamp(16px,1.4vw,18px)}
+.bkp-row{display:flex;flex-wrap:wrap;gap:12px}
+.bkp-row .bkp-page{width:min(230px,44vw);height:auto;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.12);background:#fff}
+.bkp-print{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ body>*:not(.bkp-print){display:none!important}
+ .bkp-print{display:block!important}
+ .bkp-print .bkp-page{display:block;width:210mm;height:296.5mm;break-after:page;page-break-after:always}
+ .bkp-print .bkp-page:last-child{break-after:auto;page-break-after:auto}
+ html,body{margin:0!important;padding:0!important;background:#fff!important}
+}
+"""
+
 PLAN_CSS = """.bk-plan{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:clamp(16px,1.4vw,18px)}
 .bk-plan th,.bk-plan td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;word-break:keep-all}
 .bk-plan thead th{background:color-mix(in srgb,var(--acc) 14%,var(--paper))}
@@ -94,5 +149,5 @@ if __name__ == '__main__':
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
     if r.returncode: sys.exit('바둑 학습관 점검 실패\n' + (r.stdout + r.stderr)[-3000:])
     if sys.argv[1:] == ['check']: sys.exit(0)
-    n = sum(build(*m) for m in MADANG) + build_plan()
+    n = sum(build(*m) for m in MADANG) + build_plan() + build_print()
     print(f'바둑 학습관 {n}쪽 다시 만듦 (모두 {len(MADANG) + 1}쪽)')
