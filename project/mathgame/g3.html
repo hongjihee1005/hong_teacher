@@ -5556,7 +5556,7 @@ window.MG={"g":3,"units":[{"id":"u1","sem":"1학기 1단원","nm":"덧셈과 뺄
       this.foods.forEach(function (f) {
         f.el.style.left = ((f.x + .5) * c) + 'px'; f.el.style.top = ((f.y + .5) * c) + 'px';
         var lab = f.el.firstChild; lab.style.transform = '';
-        var mw = c * 1.7, w = lab.scrollWidth; if (w > mw) lab.style.transform = 'scale(' + (mw / w).toFixed(3) + ')';
+        var mw = c * 1.7, mh = c * .8, k = Math.min(1, mw / lab.scrollWidth, mh / lab.scrollHeight); if (k < 1) lab.style.transform = 'scale(' + k.toFixed(3) + ')';   // 긴 수·분수는 칸에 맞게 줄임
       });
     },
     turn: function (dx, dy) {
