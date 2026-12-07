@@ -25,6 +25,8 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F5EFE3
 #logo{position:absolute;right:64px;bottom:40px;width:170px;height:170px}
 #card .lg{position:absolute;right:150px;top:50%;width:440px;height:440px;margin-top:-220px}
 #card .tx{max-width:1060px}
+#think{position:absolute;left:1040px;bottom:70px;display:flex;align-items:center;gap:22px;background:#F6C453;color:#2E3B55;border-radius:40px;padding:16px 34px 16px 22px;font-size:44px;font-weight:800;box-shadow:0 6px 0 #D9A535}
+#think i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:#2E3B55;color:#fff;font-size:52px}
 #count2{margin-top:22px;display:inline-flex;align-items:center;gap:22px;background:#fff;border-radius:28px;padding:18px 36px;box-shadow:0 6px 0 #E2D6C2;font-size:46px;font-weight:800;color:#B91C1C}
 #count2 i{font-style:normal;font-size:80px;line-height:1}
 </style></head>
@@ -32,6 +34,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F5EFE3
 <div id="top"></div>
 <svg id="bd" viewBox="0 0 860 860"></svg>
 <div id="side"><div id="head"></div><div id="text"></div><div id="count" hidden></div><br><div id="count2" hidden></div></div>
+<div id="think" hidden></div>
 <div id="card" hidden></div>
 <img id="logo" src="logo.png" alt="">
 <script>
@@ -113,6 +116,8 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F5EFE3
     for (var i = 0; i < BEATS.length; i++) if (t < BEATS[i].t0 + BEATS[i].dur) { b = BEATS[i]; break; }
     var lt = t - b.t0, card = document.getElementById('card');
     var fin = Math.min(fade(lt, 0, .45), 1 - fade(lt, b.dur - .35, .35) * (b.fadeOut ? 1 : 0));
+    var th = document.getElementById('think');
+    if (b.think && !b.card && lt >= b.think.at && lt < b.think.at + b.think.sec) { th.hidden = false; th.innerHTML = '<i>' + Math.ceil(b.think.at + b.think.sec - lt) + '</i>' + (b.think.t || '생각할 시간'); th.style.opacity = fade(lt, b.think.at, .3); } else th.hidden = true;
     if (b.card) {
       card.hidden = false; card.style.opacity = fin;
       var c = b.card, items = (c.items || []).map(function (x, j) { var a = fade(lt, (c.itemAt || 1) + j * (c.gap || 1.6), .5); return '<li data-n="' + (j + 1) + '" style="opacity:' + a + ';transform:translateY(' + (20 * (1 - a)) + 'px)">' + x + '</li>'; }).join('');
