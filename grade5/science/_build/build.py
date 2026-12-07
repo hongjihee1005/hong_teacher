@@ -21,6 +21,8 @@ G = os.path.basename(os.path.dirname(os.path.dirname(B))).replace('grade', '')  
 OUT = os.path.join(B, '..', f'sem{SEM}-hong')
 sys.path.insert(0, B)
 import wm  # noqa
+sys.path.insert(0, os.path.join(B, '..', '..', '..', '_build', 'explore'))
+import hong_links  # noqa — 실험 단계 → 탐구 실험관 바로 가기(_build/explore/hong_links.py)
 
 head = open(os.path.join(B, 'shell_head.html'), encoding='utf-8').read()
 tail = open(os.path.join(B, 'shell_tail.html'), encoding='utf-8').read()
@@ -76,6 +78,7 @@ if __name__ == '__main__':
                 assert len(hit) == 1, (L['lessonKey'], t, len(hit))
                 assert all(len(c) in (0, 2) for c in v), (L['lessonKey'], t, '칸마다 예시 2개')
                 hit[0]['hints'] = v
+        hong_links.apply(M.LESSONS)
         topic['map'] = [{'s': L['soop'], 'f': L['file'], 'n': L['short'], 't': L['title'].split(' ', 1)[-1]} for L in M.LESSONS]
         for L in M.LESSONS:
             if not only or L['lessonKey'] in only:

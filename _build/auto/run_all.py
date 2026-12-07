@@ -35,19 +35,19 @@ def run(cwd, *args):
 
 
 BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 곳), [(작업 폴더, 명령)…])
-    ('과학 3-2 홍지희 버전', 'grade3/science/_build_hong2/', ['grade3/science/sem2-hong/*.html'],
+    ('과학 3-2 홍지희 버전', ('grade3/science/_build_hong2/', '_build/explore/hong_links.py'), ['grade3/science/sem2-hong/*.html'],
      [('grade3/science/_build_hong2', ['build.py']), ('grade3/science/_build_hong2', ['index_build.py'])]),
-    ('과학 3-1 홍지희 버전', 'grade3/science/_build_hong/', ['grade3/science/sem1-hong/u*.html'],
+    ('과학 3-1 홍지희 버전', ('grade3/science/_build_hong/', '_build/explore/hong_links.py'), ['grade3/science/sem1-hong/u*.html'],
      [('grade3/science/_build_hong', ['build.py'])]),  # 3-1 목록(index.html)은 손본 HTML이라 index_build.py는 돌리지 않음
-    ('과학 4학년 홍지희 버전', 'grade4/science/_build/', ['grade4/science/sem1-hong/*.html', 'grade4/science/sem2-hong/*.html'],
+    ('과학 4학년 홍지희 버전', ('grade4/science/_build/', '_build/explore/hong_links.py'), ['grade4/science/sem1-hong/*.html', 'grade4/science/sem2-hong/*.html'],
      [('grade4/science/_build', ['build.py']), ('grade4/science/_build', ['index_build.py']),
       ('grade4/science/_build', ['build.py', 'sem2']), ('grade4/science/_build', ['index_build.py', 'sem2'])]),
-    ('과학 5학년 홍지희 버전', 'grade5/science/_build/', ['grade5/science/sem1-hong/*.html', 'grade5/science/sem2-hong/*.html'],
+    ('과학 5학년 홍지희 버전', ('grade5/science/_build/', '_build/explore/hong_links.py'), ['grade5/science/sem1-hong/*.html', 'grade5/science/sem2-hong/*.html'],
      [('grade5/science/_build', ['build.py']), ('grade5/science/_build', ['index_build.py']),
       ('grade5/science/_build', ['build.py', 'sem2']), ('grade5/science/_build', ['index_build.py', 'sem2'])]),
     ('과학 5학년 교과서 버전', 'grade5/science/_build_tb/', ['grade5/science/sem1/u?-?.html', 'grade5/science/sem2/u?-?.html'],
      [('grade5/science/_build_tb', ['build.py']), ('grade5/science/_build_tb', ['index_build.py'])]),
-    ('과학 6학년 홍지희 버전', 'grade6/science/_build/', ['grade6/science/sem1-hong/*.html', 'grade6/science/sem2-hong/*.html'],
+    ('과학 6학년 홍지희 버전', ('grade6/science/_build/', '_build/explore/hong_links.py'), ['grade6/science/sem1-hong/*.html', 'grade6/science/sem2-hong/*.html'],
      [('grade6/science/_build', ['build.py']), ('grade6/science/_build', ['index_build.py']),
       ('grade6/science/_build', ['build.py', 'sem2']), ('grade6/science/_build', ['index_build.py', 'sem2'])]),
     ('과학 6학년 교과서 버전', 'grade6/science/_build_tb/', ['grade6/science/sem1/u?-?.html', 'grade6/science/sem2/u?-?.html'],

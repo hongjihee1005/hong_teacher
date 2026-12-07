@@ -11,8 +11,9 @@ R.pred=(s,id)=>{const k=s.key||'P1';const f=s.f||[];
 R.lab=(s,id)=>{const st=LS.get(LK+id+'t',[]);const tb=LS.get(LK+id+'tb',{});const T=s.table;
  const safe=s.safe?`<div class="safe">⚠️ ${s.safe.map(esc).join('<br>⚠️ ')}</div>`:'';
  const link=s.link?`<p class="labl2"><a class="ghost labgo" href="${s.link.href}" target="_blank" rel="noopener">🖥️ ${esc(s.link.label||'가상 실험실 열기')}</a> <small>${esc(s.link.note||'준비물이 없거나 다시 볼 때 써요.')}</small></p>`:'';
+ const exl=s.ex?`<p class="labl2"><a class="ghost labgo" href="${s.ex.href}" target="_blank" rel="noopener">🔬 탐구 실험관에서 해 보기</a> <small>${s.ex.no?'실험 '+esc(s.ex.no)+' · ':''}${esc(s.ex.n)} — 다시 해 보거나 집에서 복습할 때 써요.</small></p>`:''; /*hj-exlink*/
  const tbl=T?`<table class="rec"><thead><tr><th>${esc(T.corner||'')}</th>${T.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${T.rows.map((r,ri)=>`<tr><th>${esc(r)}</th>${T.cols.map((c,ci)=>`<td><input data-c="${ri}_${ci}" value="${esc(tb[ri+'_'+ci]||'')}" placeholder="${esc((T.ph&&T.ph[ci])||'')}"></td>`).join('')}</tr>`).join('')}</tbody></table>${T.note?`<p class="tnote2">${esc(T.note)}</p>`:''}`:'';
- $('body').innerHTML=`<div class="labwrap"><div class="labl"><div class="task">${s.list.map((t,i)=>`<label class="${st[i]?'done':''}"><input type="checkbox" data-t="${i}" ${st[i]?'checked':''}> ${esc(t)}</label>`).join('')}</div>${safe}</div><div class="labr">${tbl}${link}</div></div>`;
+ $('body').innerHTML=`<div class="labwrap"><div class="labl"><div class="task">${s.list.map((t,i)=>`<label class="${st[i]?'done':''}"><input type="checkbox" data-t="${i}" ${st[i]?'checked':''}> ${esc(t)}</label>`).join('')}</div>${safe}</div><div class="labr">${tbl}${link}${exl}</div></div>`;
  document.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{st[+c.dataset.t]=c.checked;LS.set(LK+id+'t',st);c.parentElement.classList.toggle('done',c.checked)});
  document.querySelectorAll('table.rec input').forEach(inp=>inp.oninput=()=>{tb[inp.dataset.c]=inp.value;LS.set(LK+id+'tb',tb)})};
 /* ⚖️ 예상과 결과 비교: 앞에서 쓴 예상을 불러와 실제 결과와 견줘요 */
