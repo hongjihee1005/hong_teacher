@@ -49,7 +49,7 @@ window.EP = {
         { at: 1.6, put: ['e2', 'b'], unlib: ['e2'] },
         { at: 3.2, put: ['b3', 'w'], unlib: ['b3'] },
         { at: 4.8, put: ['e1', 'b'], unlib: ['e1'] }, { at: 5.5, cap: ['d1', 'd2', 'd3'] },
-        { at: 5.5, count2: { label: '흑이 따낸 돌', n: 3 } },
+        { at: 5.5, count2: { label: '흑이 따낸 돌', n: 3 }, count: null, libs: [], libs2: [] },
         { at: 6.9, text: '흑이 먼저 백의 활로를 모두 막아 <em>따냈어요</em>!' }] },
 
     { dur: 17, head: '자주 하는 실수', text: '흑이 자기 활로를 막으면 어떻게 될까요?',
@@ -59,14 +59,14 @@ window.EP = {
         { at: 3.6, put: ['a3', 'w'], unlib: ['a3'] },
         { at: 5.0, put: ['d1', 'b'], unlib: ['d1'] },
         { at: 6.4, put: ['a2', 'w'], unlib: ['a2'] }, { at: 7.1, cap: ['a1', 'b1', 'b2', 'b3'] },
-        { at: 7.1, count: { label: '백이 따낸 돌', n: 4, red: true } },
+        { at: 7.1, count: { label: '백이 따낸 돌', n: 4, red: true }, count2: null, libs: [], libs2: [] },
         { at: 7.2, text: '흑이 졌어요. 내 활로 말고 <em>상대 활로</em>를 막아야 해요.' }] },
 
     { dur: 15, head: '생각해 볼까요?', text: '흑 차례예요. 어디를 막을까요?',
       stones: E2, think: { at: 1.5, sec: 4 },
       steps: [{ at: 5.8, libs2: ['f7', 'f6'], of2: 'e6' }, { at: 6.2, marks: { f7: 'ok', f6: 'ok' } },
         { at: 7.1, text: '백 덩어리의 활로예요. 흑 활로는 막지 마요.' },
-        { at: 8.4, libs: ['c7', 'c6'], of: 'd7', addMarks: { c7: 'x', c6: 'x' } }] },
+        { at: 8.4, addMarks: { c7: 'x', c6: 'x' } }] },
 
     { dur: 14, head: '생각해 볼까요?', text: '수상전을 하는 두 덩어리를 찾아봐요.',
       n: 9, stones: E7, think: { at: 1.5, sec: 4 },
@@ -85,7 +85,7 @@ window.EP = {
         { at: 8.6, put: ['d1', 'b'], unlib: ['d1'] },
         { at: 10, put: ['a2', 'w'], unlib: ['a2'] },
         { at: 11.4, put: ['d2', 'b'], unlib: ['d2'] }, { at: 12.1, cap: ['c1', 'c2', 'c3'] },
-        { at: 12.1, count2: { label: '흑이 따낸 돌', n: 3 } },
+        { at: 12.1, count2: { label: '흑이 따낸 돌', n: 3 }, count: null, libs: [], libs2: [] },
         { at: 12.7, text: '활로가 <em>많은</em> 흑이 이겼어요.' }] },
 
     { dur: 16, head: '활로가 같으면', text: '흑 2개, 백 2개로 같아요. 흑이 먼저 둬요.',
@@ -94,7 +94,7 @@ window.EP = {
         { at: 2.4, put: ['f7', 'b'], unlib: ['f7'] },
         { at: 4.0, put: ['c7', 'w'], unlib: ['c7'] },
         { at: 5.6, put: ['f6', 'b'], unlib: ['f6'] }, { at: 6.3, cap: ['e7', 'e6'] },
-        { at: 6.3, count2: { label: '흑이 따낸 돌', n: 2 } },
+        { at: 6.3, count2: { label: '흑이 따낸 돌', n: 2 }, count: null, libs: [], libs2: [] },
         { at: 8, text: '활로가 같으면 <em>먼저 두는 쪽</em>이 이겨요.' }] },
 
     { dur: 19, head: '자주 하는 실수', text: '돌이 많은 흑이 이길까요?',
@@ -106,7 +106,7 @@ window.EP = {
         { at: 8.4, put: ['a2', 'w'], unlib: ['a2'] },
         { at: 10, put: ['e1', 'b'], unlib: ['e1'] },
         { at: 11.6, put: ['a1', 'w'], unlib: ['a1'] }, { at: 12.3, cap: ['b1', 'b2', 'c1', 'c2'], unmark: ['b2'] },
-        { at: 12.3, count: { label: '백이 따낸 돌', n: 4, red: true } },
+        { at: 12.3, count: { label: '백이 따낸 돌', n: 4, red: true }, count2: null, libs: [], libs2: [] },
         { at: 12.2, text: '돌이 많아도 활로가 적은 흑이 졌어요.' }] },
 
     { dur: 15, head: '생각해 볼까요?', text: '흑이 먼저 둬요. 누가 이길까요?',
@@ -117,7 +117,7 @@ window.EP = {
         { at: 9.2, put: ['d2', 'w'], unlib: ['d2'] },
         { at: 10.8, put: ['g2', 'b'], unlib: ['g2'] },
         { at: 12.4, put: ['d1', 'w'], unlib: ['d1'] }, { at: 13.1, cap: ['e1', 'e2', 'e3'] },
-        { at: 13.1, count: { label: '백이 따낸 돌', n: 3, red: true } }] },
+        { at: 13.1, count: { label: '백이 따낸 돌', n: 3, red: true }, count2: null, libs: [], libs2: [] }] },
 
     { dur: 14, head: '생각해 볼까요?', text: '이번엔 백이 먼저 둬요. 누가 이길까요?',
       stones: E2, think: { at: 2, sec: 4 }, count: 'libs', countAt: 6.2, countLabel: '흑 활로', count2: 'libs2', count2At: 6.2, count2Label: '백 활로',
@@ -126,7 +126,7 @@ window.EP = {
         { at: 7.6, put: ['c7', 'w'], unlib: ['c7'] },
         { at: 9.2, put: ['f7', 'b'], unlib: ['f7'] },
         { at: 10.8, put: ['c6', 'w'], unlib: ['c6'] }, { at: 11.5, cap: ['d7', 'd6'] },
-        { at: 11.5, count: { label: '백이 따낸 돌', n: 2, red: true } }] },
+        { at: 11.5, count: { label: '백이 따낸 돌', n: 2, red: true }, count2: null, libs: [], libs2: [] }] },
 
     /* ===== 3. 바깥 활로부터 막기 ===== */
     { dur: 4, card: { k: '3. 바깥 활로부터 막기', t: '바깥 활로부터 막기', s: '함께 쓰는 활로는 맨 나중에!' } },
@@ -145,7 +145,7 @@ window.EP = {
         { at: 6.4, put: ['b2', 'w'], unlib: ['b2'] },
         { at: 8.0, put: ['f2', 'b'], unlib: ['f2'] },
         { at: 9.6, put: ['b1', 'w'], unlib: ['b1'] }, { at: 10.3, cap: ['c1', 'c2', 'd1'] },
-        { at: 10.3, count: { label: '백이 따낸 돌', n: 3, red: true }, marks: { d1: 'x' } },
+        { at: 10.3, count: { label: '백이 따낸 돌', n: 3, red: true }, count2: null, libs: [], libs2: [], marks: { d1: 'x' } },
         { at: 11, text: '흑이 졌어요. 함께 쓰는 활로는 <em>나중에</em>!' }] },
 
     { dur: 18, head: '바깥 활로부터', text: '이번에는 백의 바깥 활로부터 막아요.',
@@ -156,7 +156,7 @@ window.EP = {
         { at: 4.6, put: ['f1', 'b'], unlib: ['f1'] },
         { at: 6.2, put: ['b1', 'w'], unlib: ['b1'] },
         { at: 7.8, put: ['d1', 'b'], unlib: ['d1'], ring: null }, { at: 8.5, cap: ['d2', 'e2', 'e1'] },
-        { at: 8.5, count2: { label: '흑이 따낸 돌', n: 3 } },
+        { at: 8.5, count2: { label: '흑이 따낸 돌', n: 3 }, count: null, libs: [], libs2: [] },
         { at: 9.2, text: '함께 쓰는 활로를 맨 나중에 막아 <em>흑이 이겼어요</em>!' }] },
 
     { dur: 14, head: '생각해 볼까요?', text: '함께 쓰는 활로를 찾아봐요.',
@@ -189,16 +189,16 @@ window.EP = {
         { at: 6, text: '흑 집 <em>4집</em>. 경계를 마무리하는 이런 수가 <em>끝내기</em>예요.' }] },
 
     { dur: 18, head: '집을 늘리는 곳', text: '가와 나, 어디에 두면 흑 집이 늘까요?',
-      stones: Y2, count: { label: '흑 집', n: 8, unit: '집' }, countAt: .5,
+      stones: Y2,
       steps: [{ at: 0, marks: { c7: 'n:가', c5: 'n:나' } },
         { at: 7, put: ['c7', 'b'] },
-        { at: 7.8, addMarks: { a7: 'sqb', b7: 'sqb', a6: 'sqb' }, count: { label: '흑 집', n: 11, unit: '집' } },
+        { at: 7.8, addMarks: { a7: 'sqb', b7: 'sqb', a6: 'sqb' }, count: { label: '늘어난 흑 집', n: 3, unit: '집' } },
         { at: 7.9, text: '가에 두면 흑 집이 <em>3집</em> 늘어요. 나는 공배라서 0집이에요.' }] },
 
     { dur: 15, head: '자주 하는 실수', text: '흑이 공배인 나에 먼저 두면?',
-      stones: Y2, count: { label: '흑 집', n: 8, unit: '집' }, countAt: .5,
+      stones: Y2,
       steps: [{ at: 0, marks: { c7: 'n:가', c5: 'n:나' } },
-        { at: 1.4, put: ['c5', 'b'] },
+        { at: 1.4, put: ['c5', 'b'] }, { at: 2.2, count: { label: '늘어난 흑 집', n: 0, unit: '집' } },
         { at: 3.2, put: ['c7', 'w'] },
         { at: 4.2, addMarks: { c5: 'x' } },
         { at: 5.6, text: '공배는 집이 늘지 않아요. 그사이 백이 가를 막았어요.' }] },
@@ -226,7 +226,7 @@ window.EP = {
         { at: 9, put: ['c9', 'b'], unlib: ['c9'] },
         { at: 10.6, put: ['f8', 'w'], unlib: ['f8'] },
         { at: 12.2, put: ['c8', 'b'], unlib: ['c8'] }, { at: 12.9, cap: ['d9', 'd8', 'd7'] },
-        { at: 12.9, count2: { label: '흑이 따낸 돌', n: 3 } }] },
+        { at: 12.9, count2: { label: '흑이 따낸 돌', n: 3 }, count: null, libs: [], libs2: [] }] },
 
     { dur: 16, head: '정리 퀴즈', text: '백 차례예요. 백은 어디부터 막을까요?',
       stones: E5, think: { at: 1.5, sec: 4 }, count: 'libs', countAt: 6, countLabel: '흑 활로', count2: 'libs2', count2At: 6, count2Label: '백 활로', redAtOne: true,
@@ -237,7 +237,7 @@ window.EP = {
         { at: 10.8, put: ['b1', 'w'], unlib: ['b1'], unmark: ['b1'] },
         { at: 12.4, put: ['f1', 'b'], unlib: ['f1'] },
         { at: 14, put: ['d1', 'w'], unlib: ['d1'], ring: null }, { at: 14.7, cap: ['c1', 'c2'] },
-        { at: 14.7, count: { label: '백이 따낸 돌', n: 2, red: true } }] },
+        { at: 14.7, count: { label: '백이 따낸 돌', n: 2, red: true }, count2: null, libs: [], libs2: [] }] },
 
     { dur: 12, card: { k: '오늘 배운 것', t: '수상전과 끝내기', itemAt: 1, gap: 2.2,
       items: ['맞닿은 두 덩어리의 활로 경주가 <em>수상전</em>이에요.', '활로를 <em>따로따로 세어</em> 견줘요. 같으면 먼저 두는 쪽이 이겨요.', '<em>바깥 활로</em>부터 막고, 함께 쓰는 활로는 맨 나중에!', '집이 많이 늘어나는 곳부터 <em>끝내기</em>를 해요.'] } },
