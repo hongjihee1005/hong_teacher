@@ -90,6 +90,120 @@ def build_print():
     if strip(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
+def lopt(k, label, pairs, on):
+    return ('<div class="bkp-opt" role="group" aria-label="' + label + '"><span class="bkp-lb">' + label + '</span>'
+            + ''.join(f'<button type="button" data-set="{k}" data-v="{v}"' + (' class="lg-on" aria-pressed="true"' if v == on else ' aria-pressed="false"') + f'>{t}</button>' for v, t in pairs) + '</div>')
+
+def build_league():
+    rd = lambda f: f.read_text(encoding='utf-8')
+    body = ('<section id="lgSetup" class="bkp-ctl lg-setup" aria-label="새 대회 만들기"><h2>새 대회 만들기</h2>'
+            '<label class="lg-lab">대회 이름 <input id="lgTitle" maxlength="30" placeholder="우리 반 바둑 대회"></label>'
+            + lopt('rule', '규칙', [('5-1', '5줄 · 1개 따내기'), ('7-3', '7줄 · 3개'), ('9-5', '9줄 · 5개'), ('9-0', '9줄 바둑(집 세기)')], '7-3')
+            + lopt('fmt', '방식', [('league', '리그전(조마다 모두와 한 번씩)'), ('cup', '토너먼트(지면 끝)')], 'league')
+            + '<div id="lgSizeRow">' + lopt('size', '한 조', [('3', '3명쯤'), ('4', '4명쯤'), ('5', '5명쯤'), ('6', '6명쯤')], '4') + '</div>'
+            + lopt('order', '조·대진', [('mix', '무작위로 섞기'), ('list', '적은 차례대로')], 'mix')
+            + '<label class="lg-lab" for="lgNames">참가하는 사람 <small>한 줄에 한 명(쉼표도 돼요), 40명까지</small></label>'
+            '<textarea id="lgNames" rows="8" placeholder="김바둑&#10;이흑돌&#10;박백돌"></textarea>'
+            '<p class="bkp-info" id="lgCount" aria-live="polite"></p>'
+            '<div class="bkp-btns"><button type="button" id="lgClass">🍎 우리 반 교실 명단 가져오기</button>'
+            '<button type="button" class="bkp-go" id="lgStart">🏆 대진 만들기</button></div>'
+            '<ul class="bk-pnote">' + ''.join(f'<li>{x}</li>' for x in LEAGUE_NOTE) + '</ul></section>'
+            '<section id="lgBoard" class="lg-board" hidden aria-label="대회 점수판">'
+            '<div class="bkp-btns lg-tools"><button type="button" data-act="big">🔍 크게 보기</button><button type="button" data-act="print">🖨️ 대진표·순위 인쇄</button>'
+            '<button type="button" data-act="save">💾 파일로 저장</button><button type="button" data-act="load">📂 파일 불러오기</button>'
+            '<button type="button" data-act="edit">✏️ 새 대회 만들기</button><button type="button" data-act="reset">🗑️ 기록 지우기</button>'
+            '<input type="file" id="lgFile" accept=".json,application/json" hidden></div>'
+            '<div class="lg-out" aria-live="polite"></div></section>')
+    css = rd(MT / 'page.css').replace('{ACC}', ACC).replace('{TOOLCSS}', PLAN_CSS + PRINT_CSS.split('.bkp-print{display:none}')[0] + LEAGUE_CSS)
+    rep = {'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'), 'BODY': body,
+           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '바둑판과 돌부터 차근차근, 혼자서도 배우는 바둑 학습관입니다.'),
+           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html'),
+           'JS': rd(HERE / 'league.js').replace('</script', '<\\/script')}
+    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'league.html'))
+    out = OUT / 'league.html'
+    old = out.read_text(encoding='utf-8') if out.exists() else ''
+    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
+    if strip(old) == s: return False
+    out.write_text(s, encoding='utf-8'); return True
+
+LEAGUE_NOTE = ['리그전은 조 안에서 모두와 한 번씩 둬요. 사람 수가 홀수인 조는 판마다 한 명이 쉬어요. 이김 2점 · 비김 1점 · 짐 0점.',
+               '점수가 같으면 ① 둘만 같을 때는 둘이 둔 판의 결과 ② 따낸 돌 − 따인 돌 ③ 따낸 돌 수로 정해요(이 점수판에서 정한 순서). 따낸 돌은 적지 않아도 돼요.',
+               '대진은 흑과 백을 번갈아 맡게 짰어요. 위(왼쪽)에 적힌 사람이 흑으로 먼저 둬요.',
+               '조가 둘 이상이면 조 1등끼리 결승 토너먼트를 만들 수 있어요. 토너먼트에서 비기면 다시 둬요.',
+               '기록은 이 기기의 브라우저에만 남아요. 다른 컴퓨터로 옮기려면 💾 파일로 저장 → 📂 파일 불러오기를 쓰세요.']
+
+LEAGUE_CSS = """.lg-setup h2{margin:0;font-size:clamp(18px,1.6vw,21px)}
+.lg-lab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.lg-lab small{font-weight:400;color:var(--soft)}
+.lg-lab input,#lgNames{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);color:inherit}
+.lg-lab input{flex:1;min-width:12em}
+#lgNames{width:100%;box-sizing:border-box;resize:vertical}
+.bkp-opt button.lg-on{background:var(--acc);border-color:var(--acc);color:#fff}
+.lg-tools{margin:8px 0}
+.lg-tools button{border:1.5px solid var(--line);background:var(--paper);color:inherit;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.lg-head h2{margin:10px 0 2px;font-size:clamp(20px,2vw,26px)}
+.lg-head p,.lg-prog{margin:0 0 8px;color:var(--soft)}
+.lg-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px}
+.lg-group,.lg-cup{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper)}
+.lg-group h3,.lg-cup h3{margin:2px 0 8px;font-size:clamp(17px,1.5vw,20px)}
+.lg-tab{width:100%;border-collapse:collapse;margin-bottom:8px}
+.lg-tab th,.lg-tab td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:center}
+.lg-tab tbody th{text-align:left;font-weight:700}
+.lg-tab small{color:var(--soft)}
+.lg-tab .lg-pt{font-weight:800}
+.lg-tab tr.lg-top{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.lg-round h4{margin:10px 0 4px;font-size:1em;color:var(--soft)}
+.lg-match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px 8px;padding:6px 0;border-top:1px dashed var(--line)}
+.lg-pl{display:flex;align-items:center;gap:6px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.lg-w{justify-content:flex-end;text-align:right;flex-direction:row-reverse}
+.lg-pl i{flex:none;width:.95em;height:.95em;border-radius:50%;border:1.5px solid #222}
+.lg-b i{background:#222}.lg-w i{background:#fff}
+.lg-rs{display:flex;gap:3px}
+.lg-rs button,.lg-cp{border:1.5px solid var(--line);background:var(--paper);color:inherit;border-radius:8px;padding:4px 8px;font:inherit;font-size:.9em;cursor:pointer}
+.lg-rs button.lg-on{background:var(--acc);border-color:var(--acc);color:#fff}
+.lg-cap{grid-column:1/-1;font-size:.88em;color:var(--soft);text-align:center}
+.lg-cap input{width:3.4em;font:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 4px;text-align:center;background:var(--paper);color:inherit}
+.lg-done .lg-pl{opacity:.95}
+.lg-rest{margin:4px 0 0;font-size:.9em;color:var(--soft)}
+.lg-final{margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lg-final button{border:1.5px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.lg-final small{color:var(--soft)}
+.lg-cup{margin-top:14px}
+.lg-note{margin:0 0 8px;color:var(--soft)}
+.lg-bracket{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.lg-col{display:flex;flex-direction:column;gap:8px;min-width:150px}
+.lg-cms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.lg-col h4{margin:0;text-align:center;color:var(--soft)}
+.lg-cm{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:10px;padding:5px}
+.lg-cm.lg-empty{visibility:hidden}
+.lg-cp{text-align:left;display:block;width:100%;box-sizing:border-box}
+.lg-cp.lg-on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.lg-cp.lg-lose{opacity:.5;text-decoration:line-through}
+.lg-cp.lg-tbd,.lg-cp.lg-bye{cursor:default;color:var(--soft);border-style:dashed}
+.lg-cp:disabled{cursor:default}
+.lg-win{font-weight:800;font-size:1.15em;padding:6px}
+body.lg-big .tl-gnav,body.lg-big .tl-head,body.lg-big .creditbar,body.lg-big #hj-home{display:none!important}
+body.lg-big main{max-width:none!important}
+body.lg-big .lg-out{font-size:clamp(18px,1.6vw,30px)}
+body.lg-big .lg-groups{grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr))}
+@media (max-width:520px){.lg-rs button{padding:4px 5px}.lg-match{grid-template-columns:1fr}.lg-w{justify-content:flex-start;flex-direction:row;text-align:left}.lg-rs{justify-content:center}}
+@media print{body>*:not(main),.tl-gnav,.tl-head,.creditbar,.lg-tools,.lg-final,#lgSetup,#hj-home{display:none!important}
+@page{size:A4;margin:12mm}
+.lg-out{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lg-groups{display:block}
+.lg-group,.lg-cup{border-color:#888;margin-bottom:5mm;padding:2mm 3mm}
+.lg-tab{break-inside:avoid}
+.lg-round{break-inside:avoid}
+.lg-match{grid-template-columns:1fr auto 1fr auto;padding:2px 0}
+.lg-cap{grid-column:auto}
+.lg-cap input{border:none;border-bottom:1px solid #888;border-radius:0;width:2.4em}
+.lg-rs button{padding:1px 5px;color:#999;background:#fff}
+.lg-rs button.lg-on{color:#000;background:#fff;border:2px solid #000;font-weight:800}
+.lg-cp.lg-on{color:#000;background:#fff;border:2px solid #000}
+.lg-cup{break-inside:avoid}
+.lg-bracket{overflow:visible}}
+"""
+
 PRINT_NOTE = ['A4 세로로, 인쇄 창에서 <b>배율 100%(실제 크기)</b>·여백 없음(또는 최소)으로 고르세요. 판 한 칸 크기는 위에 적혀 있어요.',
               '돌은 판 한 칸보다 조금 작은 네모 안에 그렸어요. 점선을 따라 곧게 자르면 판의 점 위에 놓아도 이웃 돌과 겹치지 않아요.',
               '두꺼운 종이(도화지)에 인쇄하거나 바둑알·단추·병뚜껑으로 대신해도 돼요. 13줄 판은 돌이 많아 진짜 바둑알을 권해요.',
@@ -149,5 +263,5 @@ if __name__ == '__main__':
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
     if r.returncode: sys.exit('바둑 학습관 점검 실패\n' + (r.stdout + r.stderr)[-3000:])
     if sys.argv[1:] == ['check']: sys.exit(0)
-    n = sum(build(*m) for m in MADANG) + build_plan() + build_print()
+    n = sum(build(*m) for m in MADANG) + build_plan() + build_print() + build_league()
     print(f'바둑 학습관 {n}쪽 다시 만듦 (모두 {len(MADANG) + 1}쪽)')
