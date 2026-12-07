@@ -1243,13 +1243,32 @@ function progLeft(x){const S=progSemDef(),t=ymd();if(!S.e||t>S.e)return 0;let d=
  if(t>=S.s)n-=x.log.filter(v=>v===t).length;return Math.max(0,Math.round(n))}
 function progParse(v){return lines(v).map(l=>{l=l.replace(/\t+/g,' ').trim();const m=/^(.*?)[\s,/·:|]*(\d+)\s*(차시|시간)?\s*$/.exec(l);return m&&m[1].trim()?{n:m[1].trim(),k:+m[2]}:{n:l,k:0}}).filter(u=>u.n)}
 function progDates(x){const R=[];let c=0;x.units.forEach(u=>{const k=+u.k||0,L=x.log.slice(c,c+k).filter(Boolean);R.push({a:L[0]||'',z:x.log.length>=c+k&&k?L[L.length-1]||'':'',n:Math.max(0,Math.min(k,x.log.length-c))});c+=k});return R}
+/* 3학년 단원 목록(2026-12-07 선생님 요청 '3학년 단원 목록 미리 채워 줘') — 이 사이트 자료에서 옮김:
+   수학 grade3/math/sem1·sem2/README.md(지도서 차시 수) · 과학 grade3/science/sem1·sem2 교과서 버전 앱 차시(1차시 단원 도입 포함, '과학이 톡톡'은 뺌)
+   · 사회 grade3/social/sem1·sem2/README.md 차시 범위 · 국어 grade3/korean/sem2 차시(2학기만, 1학기 국어와 그 밖의 과목은 이 사이트에 자료가 없어 넣지 않음) */
+const PROG_TPL={
+ '3-1':{note:'과학은 \'과학이 톡톡\' 차시를 빼고 셌어요. 국어·도덕·영어·음악·미술·체육은 이 사이트에 자료가 없어 넣지 않았어요.',
+  subs:{'수학':[['1. 덧셈과 뺄셈',10],['2. 평면도형',12],['3. 나눗셈',9],['4. 곱셈',9],['5. 길이와 시간',11],['6. 분수와 소수',13]],
+   '사회':[['1. 우리가 사는 곳 · 주제 1 여러 장소',10],['1. 우리가 사는 곳 · 주제 2 도움을 주는 장소',11],['2. 일상에서 만나는 과거 · 주제 1 시간의 흐름',9],['2. 일상에서 만나는 과거 · 주제 2 과거의 모습',8],['2. 일상에서 만나는 과거 · 주제 3 지역의 달라진 생활',10]],
+   '과학':[['1. 힘과 우리 생활',10],['2. 동물의 생활',9],['3. 식물의 생활',9],['4. 생물의 한살이',11]]}},
+ '3-2':{note:'과학은 \'과학이 톡톡\' 차시를 빼고 셌어요. 국어는 각 단원 마지막 차시까지 셌고, 독서 단원은 넣지 않았어요. 도덕·영어·음악·미술·체육은 넣지 않았어요.',
+  subs:{'국어':[['1. 경험과 관련지으며 이해해요',12],['2. 유창하게 읽고 발표해요',12],['3. 정확하게 글을 써요',13],['4. 서로 존중하며 대화해요',13],['5. 사전으로 여는 세상',13],['6. 감상과 표현의 즐거움',13]],
+   '수학':[['1. 곱셈',12],['2. 나눗셈',13],['3. 원',9],['4. 분수',10],['5. 들이와 무게',12],['6. 그림그래프',8]],
+   '사회':[['1. 사회 변화와 다양한 문화',15],['2. 옛날과 오늘날의 생활 모습',27]],
+   '과학':[['1. 물체와 물질',9],['2. 지구와 바다',10],['3. 소리의 성질',10],['4. 감염병과 건강한 생활',10]]}}};
+const progSemKey=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=7?'3-1':'3-2'};
+const tplText=u=>u.map(x=>x[0]+' '+x[1]).join('\n');
+function progTplApply(key,over){const T=PROG_TPL[key],L=progSubs();let n=0,skip=[];
+ Object.entries(T.subs).forEach(([nm,U])=>{let x=L.find(y=>y.nm===nm);if(!x){x={nm,units:[],log:[]};L.push(x)}
+  if(x.units.length&&!over){skip.push(nm);return}x.units=U.map(([a,k])=>({n:a,k}));const T2=progTot(x);if(x.log.length>T2)x.log=x.log.slice(0,T2);n++});
+ save();return {n,skip}}
 app('prog','teach','📊','교과 진도표',b=>{
  const S=progSemDef();
  const md=d=>d?(+d.slice(5,7))+'/'+(+d.slice(8)):'';
  const draw=()=>{const L=progSubs(),t=ymd(),wd=new Date().getDay(),today=wd>=1&&wd<=5?(DB.tt[wd-1]||[]).map(v=>String(v||'').trim()).filter(Boolean):[];
   const tc={};today.forEach(v=>tc[v]=(tc[v]||0)+1);
   const head=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📊 교과 진도표 <span class="small">${esc(curCls().name||'')}</span></h3>
-   <div class="row"><button class="btn sm" id="ps" type="button">🗓️ 학기 ${md(S.s)} ~ ${md(S.e)}${S.off.length?' · 쉬는 날 '+S.off.length+'일':''}</button><button class="btn sm" id="pa" type="button">＋ 과목</button><button class="btn sm" id="pp" type="button">🖨️ 인쇄</button></div></div>
+   <div class="row"><button class="btn sm" id="ps" type="button">🗓️ 학기 ${md(S.s)} ~ ${md(S.e)}${S.off.length?' · 쉬는 날 '+S.off.length+'일':''}</button><button class="btn sm" id="pt" type="button">📚 3학년 단원 불러오기</button><button class="btn sm" id="pa" type="button">＋ 과목</button><button class="btn sm" id="pp" type="button">🖨️ 인쇄</button></div></div>
    ${today.length?`<div class="pg-today"><span class="small">오늘 한 수업 누르기</span>${Object.keys(tc).map(v=>{const x=L.find(y=>y.nm===v),n=x?x.log.filter(d=>d===t).length:0;return `<button class="btn${n>=tc[v]?' on':''}" data-td="${esc(v)}" type="button">${esc(v)} <small>${n}/${tc[v]}</small></button>`}).join('')}</div>`:''}
    <div class="small">과목 줄의 <b>＋1</b>을 누르면 다음 차시를 오늘 날짜로 적어요. 남은 수업 시간은 시간표와 학기 날짜(쉬는 날 뺌)로 세요 — 행사로 빠지는 시간은 세지 못하니 어림값이에요.</div></div>`;
   const rows=L.map((x,i)=>{const T=progTot(x),dn=x.log.length,c=progCur(x),left=progLeft(x),need=Math.max(0,T-dn),gap=left-need,pc=T?Math.min(100,Math.round(dn/T*100)):0;
@@ -1267,7 +1286,19 @@ app('prog','teach','📊','교과 진도표',b=>{
    if(s.log.length>=progTot(s)){toast('모든 단원을 끝냈어요');return}s.log.push(t);save();draw();toast(`${v} ${s.log.length}차시를 적었어요`)});
   $$('[data-o]',b).forEach(x=>x.onclick=()=>unit(+x.dataset.o));
   $('#ps',b).onclick=sem;$('#pa',b).onclick=()=>askText('더할 과목 이름',v=>{v=v.trim();if(!v)return;if(L.some(y=>y.nm===v)){toast('이미 있는 과목이에요');return}L.push({nm:v,units:[],log:[]});save();draw();unit(L.length-1)});
-  $('#pp',b).onclick=prt};
+  $('#pp',b).onclick=prt;$('#pt',b).onclick=tpl};
+ /* 3학년 단원 한꺼번에 넣기 */
+ const tpl=()=>{let k=progSemKey();const show=B=>{const T=PROG_TPL[k],L=progSubs();
+   $('#tl',B).innerHTML=Object.entries(T.subs).map(([nm,U])=>{const x=L.find(y=>y.nm===nm);return `<li><b>${esc(nm)}</b> <span class="small">${U.length}단원 · ${U.reduce((a,u)=>a+u[1],0)}차시${x&&x.units.length?' · 지금 단원이 있음':''}</span></li>`}).join('');
+   $('#tn',B).textContent=T.note;$$('[data-k]',B).forEach(x=>x.classList.toggle('on',x.dataset.k===k))};
+  modal(`<h3>3학년 단원 불러오기</h3><div class="row"><button class="btn" data-k="3-1" type="button">1학기</button><button class="btn" data-k="3-2" type="button">2학기</button></div>
+   <ul class="list" id="tl"></ul><div class="note" id="tn"></div>
+   <label class="small"><input type="checkbox" id="to"> 이미 단원을 넣은 과목도 바꾸기(지금까지 한 차시 수는 그대로)</label>
+   <div class="small">이 사이트의 3학년 자료에서 옮긴 목록이에요. 쓰시는 교과서·지도서와 다르면 과목마다 '단원 보기'에서 고쳐 주세요.</div>
+   <div class="row" style="justify-content:flex-end"><button class="btn" id="tc" type="button">취소</button><button class="btn pri" id="tk" type="button">넣기</button></div>`,(B,close)=>{
+   show(B);$$('[data-k]',B).forEach(x=>x.onclick=()=>{k=x.dataset.k;show(B)});$('#tc',B).onclick=close;
+   $('#tk',B).onclick=()=>{const r=progTplApply(k,$('#to',B).checked);close();draw();refresh();
+    toast(`${r.n}과목에 단원을 넣었어요`+(r.skip.length?` · ${r.skip.join('·')}${jo(r.skip[r.skip.length-1],'은','는')} 이미 있어 그대로 두었어요`:''),4000)}})};
  /* 한 과목: 단원 목록(차시 수), 단원마다 한 날, 주당 시간, 지금까지 한 차시 맞추기 */
  const unit=i=>{const L=progSubs(),x=L[i];if(!x)return;const D=progDates(x),c=progCur(x);
   modal(`<h3>${esc(x.nm)} 단원</h3>
@@ -1277,9 +1308,11 @@ app('prog','teach','📊','교과 진도표',b=>{
    <div class="row" style="align-items:center"><label class="small">과목 이름 <input class="inp" id="pn" value="${esc(x.nm)}" style="width:8rem"></label>
     <label class="small" title="시간표와 다를 때(전담 등)만 넣어요">주당 시간 <input class="inp" id="pw" type="number" min="0" max="20" value="${x.wk>0?x.wk:''}" placeholder="시간표대로" style="width:7rem"></label>
     <label class="small">지금까지 한 차시 <input class="inp" id="pd" type="number" min="0" value="${x.log.length}" style="width:6rem"></label></div>
+   ${['3-1','3-2'].some(k=>PROG_TPL[k].subs[x.nm])?`<div class="row"><select class="inp" id="pk" style="width:auto"><option value="">3학년 단원 넣기…</option>${['3-1','3-2'].filter(k=>PROG_TPL[k].subs[x.nm]).map(k=>`<option value="${k}">3학년 ${k.slice(2)}학기 ${esc(x.nm)}</option>`).join('')}</select></div>`:''}
    ${DB.classes.length>1?`<div class="row"><select class="inp" id="pc" style="width:auto"><option value="">다른 반 단원 가져오기…</option>${DB.classes.filter(k=>k.id!==DB.cur&&k.data&&k.data.prog&&(k.data.prog.subs||[]).some(y=>y.nm===x.nm&&y.units.length)).map(k=>`<option value="${k.id}">${esc(k.name)}</option>`).join('')}</select></div>`:''}
    <div class="row" style="justify-content:space-between"><button class="btn" id="px" type="button">과목 지우기</button><span class="row"><button class="btn" id="pq" type="button">닫기</button><button class="btn pri" id="po" type="button">저장</button></span></div>`,(B,close)=>{
    $('#pq',B).onclick=close;
+   if($('#pk',B))$('#pk',B).onchange=e=>{const T=PROG_TPL[e.target.value];if(T){$('#pu',B).value=tplText(T.subs[x.nm]);toast('단원을 넣었어요. 저장을 눌러 주세요')}};
    if($('#pc',B))$('#pc',B).onchange=e=>{const k=DB.classes.find(y=>y.id===e.target.value);const y=k&&k.data.prog.subs.find(z=>z.nm===x.nm);if(y){$('#pu',B).value=y.units.map(u=>u.n+' '+(+u.k||0)).join('\n');toast(`${k.name} 단원을 넣었어요. 저장을 눌러 주세요`)}};
    $('#px',B).onclick=()=>{if(confirm(`'${x.nm}' 과목과 진도 기록을 지울까요?`)){L.splice(i,1);save();close();draw()}};
    $('#po',B).onclick=()=>{const U=progParse($('#pu',B).value),nm=$('#pn',B).value.trim()||x.nm;
