@@ -18,7 +18,7 @@ window.EP = {
         { at: 1.6, put: ['b4', 'b'] },
         { at: 1.85, put: ['a4', 'b'] },
         { at: 2.6, marks: { a1: 'sqb', b1: 'sqb', c1: 'sqb', a2: 'sqb', b2: 'sqb', c2: 'sqb', a3: 'sqb', b3: 'sqb', c3: 'sqb' }, stagger: 0.1 },
-        { at: 3.6, count: { label: '흑 집', n: 9, unit: '집' } }
+        { at: 3.6, count: { label: '흑', n: 9, unit: '집' } }
       ] },
     { dur: 17, head: '귀가 집 짓기 쉬워요', text: '같은 4집을 짓는 데 돌이 몇 개 들까요?', n: 9,
       steps: [
@@ -118,23 +118,23 @@ window.EP = {
         { at: 2.2, count: { label: '흑이 따낸 돌', n: 1, unit: '개' } },
         { at: 5.5, text: '따낸 돌로 상대 집을 메워서 <em>따낸 돌 1개 = 1집</em>이에요.' },
         { at: 8.5, marks: { a9: 'sqb', b9: 'sqb', c9: 'sqb', d9: 'sqb', a8: 'sqb', b8: 'sqb', c8: 'sqb', a7: 'sqb', b7: 'sqb', c7: 'sqb', d7: 'sqb', f9: 'sqb', g9: 'sqb', h9: 'sqb', j9: 'sqb', g8: 'sqb', h8: 'sqb', j8: 'sqb', f7: 'sqb', g7: 'sqb', h7: 'sqb', j7: 'sqb', f6: 'sqb', g6: 'sqb', h6: 'sqb', j6: 'sqb', e8: 'sqb', a4: 'sqw', b4: 'sqw', c4: 'sqw', a3: 'sqw', b3: 'sqw', c3: 'sqw', d3: 'sqw', e3: 'sqw', f3: 'sqw', a2: 'sqw', b2: 'sqw', c2: 'sqw', d2: 'sqw', e2: 'sqw', f2: 'sqw', g2: 'sqw', h2: 'sqw', j2: 'sqw', a1: 'sqw', b1: 'sqw', c1: 'sqw', d1: 'sqw', e1: 'sqw', f1: 'sqw', g1: 'sqw', h1: 'sqw', j1: 'sqw' }, stagger: 0.03 },
-        { at: 10.1, count: { label: '흑 집 27 + 1 =', n: 28, unit: '집' } }
+        { at: 10.1, count: { label: '흑 27 + 1 =', n: 28, unit: '집' } }
       ] },
-    { dur: 14.5, head: '자주 하는 실수', text: '“흑 집 16집!” 맞을까요?', stones: [['c1', 'b'], ['c2', 'b'], ['c3', 'b'], ['c4', 'b'], ['c5', 'b'], ['c6', 'b'], ['c7', 'b'], ['d1', 'w'], ['d2', 'w'], ['d3', 'w'], ['d4', 'w'], ['d5', 'w'], ['e6', 'w'], ['e7', 'w']], count: { label: '흑 집?', n: 16, unit: '집', red: true }, countAt: 1.2,
+    { dur: 14.5, head: '자주 하는 실수', text: '“흑 집 16집!” 맞을까요?', stones: [['c1', 'b'], ['c2', 'b'], ['c3', 'b'], ['c4', 'b'], ['c5', 'b'], ['c6', 'b'], ['c7', 'b'], ['d1', 'w'], ['d2', 'w'], ['d3', 'w'], ['d4', 'w'], ['d5', 'w'], ['e6', 'w'], ['e7', 'w']], count: { label: '흑?', n: 16, unit: '집', red: true }, countAt: 1.2,
       steps: [
         { at: 1, marks: { a1: 'sqb', a2: 'sqb', a3: 'sqb', a4: 'sqb', a5: 'sqb', a6: 'sqb', a7: 'sqb', b1: 'sqb', b2: 'sqb', b3: 'sqb', b4: 'sqb', b5: 'sqb', b6: 'sqb', b7: 'sqb', d6: 'sqb', d7: 'sqb' } },
         { at: 5.7, marks: { a1: 'sqb', a2: 'sqb', a3: 'sqb', a4: 'sqb', a5: 'sqb', a6: 'sqb', a7: 'sqb', b1: 'sqb', b2: 'sqb', b3: 'sqb', b4: 'sqb', b5: 'sqb', b6: 'sqb', b7: 'sqb', d6: 'x', d7: 'x' } },
         { at: 5.7, ring: ['d6', 'd7'] },
         { at: 5.7, text: 'x 자리는 <em>공배</em>예요. 빼면 흑 집은 <em>14집</em>이에요.' },
-        { at: 7.2, count: { label: '흑 집', n: 14, unit: '집' } }
+        { at: 7.2, count: { label: '흑', n: 14, unit: '집' } }
       ] },
     { dur: 14, head: '생각해 볼까요?', text: '공배는 빼고, <em>흑 집</em>은 몇 집일까요?', n: 9, stones: [['c9', 'b'], ['d9', 'w'], ['e9', 'w'], ['c8', 'b'], ['e8', 'w'], ['c7', 'b'], ['d7', 'w'], ['e7', 'w'], ['c6', 'b'], ['d6', 'w'], ['e6', 'w'], ['c5', 'b'], ['d5', 'b'], ['e5', 'w'], ['f5', 'w'], ['d4', 'b'], ['e4', 'b'], ['f4', 'w'], ['g4', 'w'], ['e3', 'b'], ['f3', 'b'], ['g3', 'w'], ['h3', 'w'], ['f2', 'b'], ['h2', 'w'], ['f1', 'b'], ['g1', 'w'], ['h1', 'w']], think: { at: 1.5, sec: 4 },
       steps: [
         { at: 6.7, marks: { d8: 'tri', g2: 'tri', a9: 'sqb', b9: 'sqb', a8: 'sqb', b8: 'sqb', a7: 'sqb', b7: 'sqb', a6: 'sqb', b6: 'sqb', a5: 'sqb', b5: 'sqb', a4: 'sqb', b4: 'sqb', c4: 'sqb', a3: 'sqb', b3: 'sqb', c3: 'sqb', d3: 'sqb', a2: 'sqb', b2: 'sqb', c2: 'sqb', d2: 'sqb', e2: 'sqb', a1: 'sqb', b1: 'sqb', c1: 'sqb', d1: 'sqb', e1: 'sqb' }, stagger: 0.02 },
-        { at: 7.3, count: { label: '흑 집', n: 27, unit: '집' } },
+        { at: 7.3, count: { label: '흑', n: 27, unit: '집' } },
         { at: 6.7, text: '세모 2개는 공배예요. 흑 집은 <em>27집</em>!' }
       ] },
-    { dur: 15.5, head: '생각해 볼까요?', text: '흑 집 30집, 흑이 따낸 돌 3개. <em>흑 점수</em>는?', n: 9, stones: [['f9', 'w'], ['g9', 'b'], ['f8', 'w'], ['g8', 'b'], ['e7', 'w'], ['f7', 'w'], ['g7', 'b'], ['d6', 'w'], ['e6', 'w'], ['f6', 'b'], ['g6', 'b'], ['c5', 'w'], ['d5', 'w'], ['e5', 'b'], ['f5', 'b'], ['c4', 'w'], ['d4', 'b'], ['e4', 'b'], ['c3', 'w'], ['d3', 'b'], ['c2', 'w'], ['d2', 'b'], ['c1', 'w'], ['d1', 'b']], count: { label: '흑 집', n: 30, unit: '집' }, countAt: 0.8, think: { at: 1.8, sec: 4 },
+    { dur: 15.5, head: '생각해 볼까요?', text: '흑 집 30집, 흑이 따낸 돌 3개. <em>흑 점수</em>는?', n: 9, stones: [['f9', 'w'], ['g9', 'b'], ['f8', 'w'], ['g8', 'b'], ['e7', 'w'], ['f7', 'w'], ['g7', 'b'], ['d6', 'w'], ['e6', 'w'], ['f6', 'b'], ['g6', 'b'], ['c5', 'w'], ['d5', 'w'], ['e5', 'b'], ['f5', 'b'], ['c4', 'w'], ['d4', 'b'], ['e4', 'b'], ['c3', 'w'], ['d3', 'b'], ['c2', 'w'], ['d2', 'b'], ['c1', 'w'], ['d1', 'b']], count: { label: '흑', n: 30, unit: '집' }, countAt: 0.8, think: { at: 1.8, sec: 4 },
       steps: [
         { at: 0.5, marks: { h9: 'sqb', j9: 'sqb', h8: 'sqb', j8: 'sqb', h7: 'sqb', j7: 'sqb', h6: 'sqb', j6: 'sqb', g5: 'sqb', h5: 'sqb', j5: 'sqb', f4: 'sqb', g4: 'sqb', h4: 'sqb', j4: 'sqb', e3: 'sqb', f3: 'sqb', g3: 'sqb', h3: 'sqb', j3: 'sqb', e2: 'sqb', f2: 'sqb', g2: 'sqb', h2: 'sqb', j2: 'sqb', e1: 'sqb', f1: 'sqb', g1: 'sqb', h1: 'sqb', j1: 'sqb' }, stagger: 0.02 },
         { at: 8.5, count: { label: '흑 30 + 3 =', n: 33, unit: '집' } },
@@ -237,10 +237,10 @@ window.EP = {
         { at: 7.5, marks: { f7: 'tri', f5: 'tri' } },
         { at: 7.5, count: { label: '공배', n: 2, unit: '개' } },
         { at: 8.1, addMarks: { h9: 'sqw', j9: 'sqw', h8: 'sqw', j8: 'sqw', h7: 'sqw', j7: 'sqw', h6: 'sqw', j6: 'sqw', h5: 'sqw', j5: 'sqw', h4: 'sqw', j4: 'sqw', g3: 'sqw', h3: 'sqw', j3: 'sqw', f2: 'sqw', g2: 'sqw', h2: 'sqw', j2: 'sqw', e1: 'sqw', f1: 'sqw', g1: 'sqw', h1: 'sqw', j1: 'sqw' }, stagger: 0.02 },
-        { at: 8.7, count2: { label: '백 집', n: 24, unit: '집' } },
+        { at: 8.7, count2: { label: '백', n: 24, unit: '집' } },
         { at: 7.5, text: '공배 2개는 빼요. 백 집은 <em>24집</em>!' }
       ] },
-    { dur: 19, head: '정리 퀴즈 3', text: '따낸 돌은 흑 2개, 백 1개. 덤까지 세면 누가 이길까요?', n: 9, stones: [['c9', 'w'], ['d9', 'w'], ['e9', 'b'], ['c8', 'w'], ['d8', 'b'], ['e8', 'b'], ['c7', 'w'], ['d7', 'w'], ['e7', 'b'], ['d6', 'w'], ['e6', 'b'], ['d5', 'w'], ['e5', 'b'], ['d4', 'w'], ['e4', 'b'], ['d3', 'w'], ['e3', 'b'], ['f3', 'b'], ['d2', 'w'], ['e2', 'w'], ['f2', 'b'], ['e1', 'w'], ['f1', 'b']], count: { label: '흑 집', n: 33, unit: '집' }, count2: { label: '백 집', n: 25, unit: '집' }, countAt: 0.6, count2At: 0.6, think: { at: 2.5, sec: 4 },
+    { dur: 19, head: '정리 퀴즈 3', text: '따낸 돌은 흑 2개, 백 1개. 덤까지 세면 누가 이길까요?', n: 9, stones: [['c9', 'w'], ['d9', 'w'], ['e9', 'b'], ['c8', 'w'], ['d8', 'b'], ['e8', 'b'], ['c7', 'w'], ['d7', 'w'], ['e7', 'b'], ['d6', 'w'], ['e6', 'b'], ['d5', 'w'], ['e5', 'b'], ['d4', 'w'], ['e4', 'b'], ['d3', 'w'], ['e3', 'b'], ['f3', 'b'], ['d2', 'w'], ['e2', 'w'], ['f2', 'b'], ['e1', 'w'], ['f1', 'b']], count: { label: '흑', n: 33, unit: '집' }, count2: { label: '백', n: 25, unit: '집' }, countAt: 0.6, count2At: 0.6, think: { at: 2.5, sec: 4 },
       steps: [
         { at: 0.3, marks: { f9: 'sqb', g9: 'sqb', h9: 'sqb', j9: 'sqb', f8: 'sqb', g8: 'sqb', h8: 'sqb', j8: 'sqb', f7: 'sqb', g7: 'sqb', h7: 'sqb', j7: 'sqb', f6: 'sqb', g6: 'sqb', h6: 'sqb', j6: 'sqb', f5: 'sqb', g5: 'sqb', h5: 'sqb', j5: 'sqb', f4: 'sqb', g4: 'sqb', h4: 'sqb', j4: 'sqb', g3: 'sqb', h3: 'sqb', j3: 'sqb', g2: 'sqb', h2: 'sqb', j2: 'sqb', g1: 'sqb', h1: 'sqb', j1: 'sqb', a9: 'sqw', b9: 'sqw', a8: 'sqw', b8: 'sqw', a7: 'sqw', b7: 'sqw', a6: 'sqw', b6: 'sqw', c6: 'sqw', a5: 'sqw', b5: 'sqw', c5: 'sqw', a4: 'sqw', b4: 'sqw', c4: 'sqw', a3: 'sqw', b3: 'sqw', c3: 'sqw', a2: 'sqw', b2: 'sqw', c2: 'sqw', a1: 'sqw', b1: 'sqw', c1: 'sqw', d1: 'sqw' }, stagger: 0.02 },
         { at: 10, count: { label: '흑 33 + 2 =', n: 35, unit: '집' } },

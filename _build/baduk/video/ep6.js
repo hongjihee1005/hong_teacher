@@ -192,13 +192,13 @@ window.EP = {
       stones: Y2,
       steps: [{ at: 0, marks: { c7: 'n:가', c5: 'n:나' } },
         { at: 7, put: ['c7', 'b'] },
-        { at: 7.8, addMarks: { a7: 'sqb', b7: 'sqb', a6: 'sqb' }, count: { label: '늘어난 흑 집', n: 3, unit: '집' } },
+        { at: 7.8, addMarks: { a7: 'sqb', b7: 'sqb', a6: 'sqb' }, count: { label: '흑', n: 3, unit: '집 늘어나요' } },
         { at: 7.9, text: '가에 두면 흑 집이 <em>3집</em> 늘어요. 나는 공배라서 0집이에요.' }] },
 
     { dur: 15, head: '자주 하는 실수', text: '흑이 공배인 나에 먼저 두면?',
       stones: Y2,
       steps: [{ at: 0, marks: { c7: 'n:가', c5: 'n:나' } },
-        { at: 1.4, put: ['c5', 'b'] }, { at: 2.2, count: { label: '늘어난 흑 집', n: 0, unit: '집' } },
+        { at: 1.4, put: ['c5', 'b'] }, { at: 2.2, count: { label: '흑', n: 0, unit: '집 늘어나요' } },
         { at: 3.2, put: ['c7', 'w'] },
         { at: 4.2, addMarks: { c5: 'x' } },
         { at: 5.6, text: '공배는 집이 늘지 않아요. 그사이 백이 가를 막았어요.' }] },
@@ -207,14 +207,14 @@ window.EP = {
       stones: Y2b, think: { at: 1.5, sec: 4 },
       steps: [{ at: 0, marks: { c7: 'n:가', c4: 'n:나', d1: 'n:다' } },
         { at: 6, put: ['c4', 'b'] },
-        { at: 6.8, addMarks: { b5: 'sqb', b4: 'sqb' }, count: { label: '늘어난 흑 집', n: 2, unit: '집' } },
+        { at: 6.8, addMarks: { b5: 'sqb', b4: 'sqb' }, count: { label: '흑', n: 2, unit: '집 늘어나요' } },
         { at: 6.8, text: '나예요. <em>2집</em> 늘어요. 가는 1집, 다는 공배예요.' }] },
 
     { dur: 18, head: '생각해 볼까요?', text: '가와 나 가운데 어디가 더 클까요?',
       stones: Y4, think: { at: 1.5, sec: 4 },
       steps: [{ at: 0, marks: { c7: 'n:가', f1: 'n:나' } },
         { at: 6, put: ['c7', 'b'] },
-        { at: 6.8, addMarks: { a7: 'sqb', b7: 'sqb' }, count: { label: '늘어난 흑 집', n: 2, unit: '집' } },
+        { at: 6.8, addMarks: { a7: 'sqb', b7: 'sqb' }, count: { label: '흑', n: 2, unit: '집 늘어나요' } },
         { at: 6.8, text: '가는 흑 집이 <em>2집</em> 늘고, 나는 백 집 1집을 막아요. 가가 더 커요.' }] },
 
     /* ===== 정리 퀴즈 ===== */
