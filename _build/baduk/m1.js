@@ -1,5 +1,5 @@
-/* 바둑 학습관 1마당 · 바둑판과 돌, 따내기 (23차시) — window.MADANG
-   차시 짜임은 learn.js 맨 위 설명. 연습 문제는 gen(R)이 할 때마다 새로 만들고, 답은 규칙(go.js)으로 계산함(check.js가 여러 번 만들어 점검). */
+/* 바둑 학습관 1마당 · 바둑판과 돌, 따내기 (23걸음) — window.MADANG
+   걸음 짜임은 learn.js 맨 위 설명. 연습 문제는 gen(R)이 할 때마다 새로 만들고, 답은 규칙(go.js)으로 계산함(check.js가 여러 번 만들어 점검). */
 (function () {
   'use strict';
   var GO = window.GO, jo = GO.jo;

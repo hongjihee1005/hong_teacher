@@ -1,6 +1,6 @@
-/* 바둑 학습관 공통 틀 — 체스 학습관(_build/chess/learn.js)과 같은 짜임: 차시 목록(진도 지도) · 차시 진행(설명·예시·따라 하기·연습·마무리) · 저절로 힌트 · 읽어 주기 · 확인 시험 · 다시 보기 · 수료증
+/* 바둑 학습관 공통 틀 — 체스 학습관(_build/chess/learn.js)과 같은 짜임: 걸음 목록(진도 지도) · 걸음 진행(설명·예시·따라 하기·연습·마무리) · 저절로 힌트 · 읽어 주기 · 확인 시험 · 다시 보기 · 수료증
    마당 자료는 window.MADANG = {id:'m1', no:1, title, rank:'새싹', units:[{title, lessons:[…]}]}  (m1.js …)
-   차시 = {id, title, kind:'easy'|'one'|'deep', screens:[…], practice:{n, gen(R)}, sum}
+   걸음 = {id, title, kind:'easy'|'one'|'deep', screens:[…], practice:{n, gen(R)}, sum}
    화면 = {t:'say', text, board} | {t:'ex', text, board, frames:[{pos, marks, lines, put:[점, 'b'|'w'], cap}]} | {t:'do', task}
    판 = {pos:'판 글' 또는 배열, n, marks, lines, coords}
    문제(task) = {type:'click'|'pick'|'stone'|'game', q, board, ans, all, opts, good, hint:[글, {text, marks}], why(답)→{text, marks}, ok:'맞혔을 때 풀이'}
@@ -23,7 +23,7 @@
   if (DB.tts === undefined) DB.tts = 1; if (!DB.sp) DB.sp = 'n';
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { } }
 
-  /* ---------- 차시 목록 ---------- */
+  /* ---------- 걸음 목록 ---------- */
   var LES = [];
   MD.units.forEach(function (u, ui) { u.lessons.forEach(function (l) { l.unit = ui; l.no = LES.length + 1; LES.push(l); }); });
   function done(l) { return !!DB.l[l.id]; }
@@ -242,10 +242,10 @@
     var n = LES.filter(done).length, ri = rankIdx();
     var top = h('section', 'cs-hubtop');
     top.innerHTML = '<div class="cs-rank"><span class="cs-rk-ico">' + (ri >= 0 ? RICO[ri] : '🌰') + '</span><div><b>' + (ri >= 0 ? RANKS[ri] + ' 등급' : '아직 등급이 없어요') + '</b><small>마당 확인 시험을 통과하면 등급이 올라가요: ' + RANKS.join(' → ') + ' (이 학습관의 등급이에요. 바둑 급수와는 달라요.)</small></div></div>' +
-      '<div class="cs-prog"><div class="cs-prog-t">' + MD.no + '마당 · ' + MD.title + ' — ' + LES.length + '차시 중 <b>' + n + '</b>차시 마침</div><div class="cs-bar"><i style="width:' + Math.round(n / LES.length * 100) + '%"></i></div></div>';
+      '<div class="cs-prog"><div class="cs-prog-t">' + MD.no + '마당 · ' + MD.title + ' — ' + LES.length + '걸음 중 <b>' + n + '</b>걸음 마침</div><div class="cs-bar"><i style="width:' + Math.round(n / LES.length * 100) + '%"></i></div></div>';
     var row = h('div', 'cs-row cs-hubbtn');
     var nx = LES.findIndex(function (l) { return !done(l); });
-    row.appendChild(btn(nx < 0 ? '✅ 모든 차시를 마쳤어요 · 확인 시험 보기' : (n ? '▶ 이어서 배우기: ' : '▶ 처음부터 배우기: ') + (nx < 0 ? '' : LES[nx].no + '. ' + LES[nx].title), 'cs-main', function () { location.hash = nx < 0 ? 'exam' : 'l' + LES[nx].no; }));
+    row.appendChild(btn(nx < 0 ? '✅ 모든 걸음을 마쳤어요 · 확인 시험 보기' : (n ? '▶ 이어서 배우기: ' : '▶ 처음부터 배우기: ') + (nx < 0 ? '' : LES[nx].no + '. ' + LES[nx].title), 'cs-main', function () { location.hash = nx < 0 ? 'exam' : 'l' + LES[nx].no; }));
     if (n) row.appendChild(btn('🔁 다시 보기 3문제', '', function () { location.hash = 'review'; }));
     toolBtns(row);
     row.appendChild(btn('⚙️ 선생님 설정', '', settings));
@@ -257,13 +257,13 @@
         var i = l.no - 1, d = DB.l[l.id];
         var a = h('a', 'cs-node' + (d ? ' cs-done' : '') + (i === nx ? ' cs-now' : ''));
         a.innerHTML = '<span class="cs-no">' + l.no + '</span><span class="cs-nt">' + l.title + '</span><span class="cs-st" aria-label="별 ' + (d ? d.s : 0) + '개">' + (d ? stars(d.s) : '') + '</span>';
-        a.href = '#l' + l.no; a.title = d ? '마친 차시예요. 다시 볼 수 있어요.' : '아직 마치지 않은 차시예요.';
+        a.href = '#l' + l.no; a.title = d ? '마친 걸음이에요. 다시 볼 수 있어요.' : '아직 마치지 않은 걸음이에요.';
         path.appendChild(a);
       });
       sec.appendChild(path); app.appendChild(sec);
     });
     var ex = h('section', 'cs-unit cs-examsec'), pass = DB.pass[MD.id];
-    ex.innerHTML = '<h2 class="cs-uh"><span>마무리</span> ' + MD.no + '마당 확인 시험</h2><p>언제든 볼 수 있지만, 차시를 모두 배운 뒤에 보면 좋아요. ' + EXAM_N + '문제 중 ' + EXAM_PASS + '문제 이상 맞히면 통과, <b>' + MD.rank + ' 등급</b>을 받아요. 확인 시험에서는 힌트가 없어요.</p>';
+    ex.innerHTML = '<h2 class="cs-uh"><span>마무리</span> ' + MD.no + '마당 확인 시험</h2><p>언제든 볼 수 있지만, 걸음을 모두 배운 뒤에 보면 좋아요. ' + EXAM_N + '문제 중 ' + EXAM_PASS + '문제 이상 맞히면 통과, <b>' + MD.rank + ' 등급</b>을 받아요. 확인 시험에서는 힌트가 없어요.</p>';
     var er = h('div', 'cs-row');
     er.appendChild(btn(pass ? '📝 확인 시험 다시 보기' : '📝 확인 시험 보기', allDone() ? 'cs-main' : '', function () { location.hash = 'exam'; }));
     if (DB.ex[MD.id] !== undefined) er.appendChild(h('span', 'cs-best', '최고 점수 ' + DB.ex[MD.id] + ' / ' + EXAM_N + (pass ? ' · 통과 🏅' : '')));
@@ -284,15 +284,15 @@
     dl.appendChild(box); dl.onclick = function (e) { if (e.target === dl) dl.remove(); }; document.body.appendChild(dl); cl.focus();
   }
 
-  /* ---------- 차시 진행 ---------- */
+  /* ---------- 걸음 진행 ---------- */
   function lessonView(l) {
     clear(true);
     var steps = l.screens.slice(), nPr = l.practice ? l.practice.n : 0;
     steps = steps.concat(nPr ? [{ t: 'pr' }] : []).concat([{ t: 'sum' }]);
     var si = 0, score = { ok: 0, n: 0 }, practiced = false;
     var top = h('div', 'cs-ltop');
-    top.appendChild(btn('← 차시 목록', 'cs-back', function () { location.hash = ''; }));
-    top.appendChild(h('div', 'cs-lt', '<small>' + MD.no + '마당 · ' + (l.unit + 1) + '단원 · ' + l.no + '차시</small><b>' + l.title + '</b>'));
+    top.appendChild(btn('← 걸음 목록', 'cs-back', function () { location.hash = ''; }));
+    top.appendChild(h('div', 'cs-lt', '<small>' + MD.no + '마당 · ' + (l.unit + 1) + '단원 · ' + l.no + '걸음</small><b>' + l.title + '</b>'));
     var tools = h('div', 'cs-row cs-tools'); toolBtns(tools, true, function () { if (cur && cur.hint) cur.hint(HT.lv + 1); }); top.appendChild(tools);
     app.appendChild(top);
     var ph = h('div', 'cs-phases'); app.appendChild(ph);
@@ -307,7 +307,7 @@
     function nav(canBack) {
       var row = h('div', 'cs-row cs-navrow');
       if (canBack && si > 0) row.appendChild(btn('◀ 이전 화면', 'cs-prev', function () { si--; go(); }));
-      row.appendChild(btn(si === steps.length - 1 ? '✔ 차시 마치기' : '이어서 ▶', 'cs-main cs-go', function () { if (si === steps.length - 1) { location.hash = ''; } else { si++; go(); } }));
+      row.appendChild(btn(si === steps.length - 1 ? '✔ 걸음 마치기' : '이어서 ▶', 'cs-main cs-go', function () { if (si === steps.length - 1) { location.hash = ''; } else { si++; go(); } }));
       return row;
     }
     var goId = 0;
@@ -388,7 +388,7 @@
       var row = h('div', 'cs-row cs-navrow');
       if (nPr) row.appendChild(btn(fin ? '✏️ 연습 한 번 더' : '✏️ 연습하러 가기', fin ? '' : 'cs-main', function () { si = steps.length - 2; go(); }));
       var nx = LES[l.no];
-      row.appendChild(btn('📋 차시 목록', '', function () { location.hash = ''; }));
+      row.appendChild(btn('📋 걸음 목록', '', function () { location.hash = ''; }));
       if (nx) row.appendChild(btn('이어서 배우기 ▶ ' + nx.no + '. ' + nx.title, 'cs-main', function () { location.hash = 'l' + nx.no; }));
       else row.appendChild(btn('📝 확인 시험 보러 가기', 'cs-main', function () { location.hash = 'exam'; }));
       panel.appendChild(row); var mb = row.querySelector('.cs-main'); if (mb) mb.focus();
@@ -405,8 +405,8 @@
     if (kind === 'exam') { list = []; var sh = R.shuffle(pool); while (list.length < EXAM_N) list = list.concat(R.shuffle(sh)); list = list.slice(0, EXAM_N).sort(function (a, b) { return a.no - b.no; }); }
     else { list = pool.slice().sort(function (a, b) { return ((DB.wr[b.id] || 0) - (DB.wr[a.id] || 0)) || (Math.random() - .5); }).slice(0, 6); list = R.shuffle(list).slice(0, 3); }
     if (!list.length) { location.hash = ''; return; }
-    var top = h('div', 'cs-ltop'); top.appendChild(btn('← 차시 목록', 'cs-back', function () { location.hash = ''; }));
-    top.appendChild(h('div', 'cs-lt', kind === 'exam' ? '<small>' + MD.no + '마당 · 힌트 없이 풀어요</small><b>📝 확인 시험</b>' : '<small>배운 차시에서 골랐어요</small><b>🔁 다시 보기</b>'));
+    var top = h('div', 'cs-ltop'); top.appendChild(btn('← 걸음 목록', 'cs-back', function () { location.hash = ''; }));
+    top.appendChild(h('div', 'cs-lt', kind === 'exam' ? '<small>' + MD.no + '마당 · 힌트 없이 풀어요</small><b>📝 확인 시험</b>' : '<small>배운 걸음에서 골랐어요</small><b>🔁 다시 보기</b>'));
     var tools = h('div', 'cs-row cs-tools'); toolBtns(tools, kind !== 'exam', function () { if (cur && cur.hint) cur.hint(HT.lv + 1); }); top.appendChild(tools);
     app.appendChild(top);
     var run = h('div', 'cs-run'), bh = h('div', 'cs-bwrap'), panel = h('div', 'cs-panel'); run.appendChild(bh); run.appendChild(panel); app.appendChild(run);
@@ -415,7 +415,7 @@
     function one() {
       hush(); stopTimer(); if (cur && cur.stop) cur.stop(); panel.innerHTML = ''; bh.hidden = false; run.classList.remove('cs-nob');
       var l = list[k];
-      panel.appendChild(h('div', 'cs-phl', (kind === 'exam' ? '📝 ' : '🔁 ') + (k + 1) + ' / ' + list.length + ' <span class="cs-cnt">' + l.no + '차시 ' + l.title + '</span>'));
+      panel.appendChild(h('div', 'cs-phl', (kind === 'exam' ? '📝 ' : '🔁 ') + (k + 1) + ' / ' + list.length + ' <span class="cs-cnt">' + l.no + '걸음 ' + l.title + '</span>'));
       var T = l.practice.gen(R), nr = h('div', 'cs-row cs-navrow');
       if (kind === 'exam') T.hint = [];
       cur = runTask(T, view, panel, {
@@ -435,8 +435,8 @@
         var pass = ok >= EXAM_PASS, before = DB.pass[MD.id];
         DB.ex[MD.id] = Math.max(DB.ex[MD.id] || 0, ok); if (pass) DB.pass[MD.id] = 1; save();
         box.innerHTML = '<div class="cs-bigstar">' + (pass ? '🏅' : '💪') + '</div><p class="cs-res">' + list.length + '문제 중 <b>' + ok + '</b>문제를 한 번에 맞혔어요.</p>' +
-          (pass ? '<p><b>통과!</b> ' + (before ? '' : '이제 <b>' + MD.rank + ' 등급</b>이에요. ') + '수료증을 만들 수 있어요.</p>' : '<p>' + EXAM_PASS + '문제 이상이면 통과예요. 틀린 차시를 다시 보고 도전해요.</p>') +
-          (miss.length ? '<div class="cs-learned"><b>다시 보면 좋은 차시</b><p>' + miss.filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) { return '<a href="#l' + x.no + '">' + x.no + '. ' + x.title + '</a>'; }).join(' · ') + '</p></div>' : '');
+          (pass ? '<p><b>통과!</b> ' + (before ? '' : '이제 <b>' + MD.rank + ' 등급</b>이에요. ') + '수료증을 만들 수 있어요.</p>' : '<p>' + EXAM_PASS + '문제 이상이면 통과예요. 틀린 걸음을 다시 보고 도전해요.</p>') +
+          (miss.length ? '<div class="cs-learned"><b>다시 보면 좋은 걸음</b><p>' + miss.filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) { return '<a href="#l' + x.no + '">' + x.no + '. ' + x.title + '</a>'; }).join(' · ') + '</p></div>' : '');
         speak(list.length + '문제 중 ' + ok + '문제를 맞혔어요. ' + (pass ? '통과예요!' : '다시 도전해요.'));
       } else {
         box.innerHTML = '<div class="cs-bigstar">🔁</div><p class="cs-res">' + list.length + '문제 중 <b>' + ok + '</b>문제를 한 번에 맞혔어요.</p><p>배운 것을 잊지 않게 가끔 다시 보기를 해요.</p>';
@@ -446,7 +446,7 @@
       var row = h('div', 'cs-row cs-navrow');
       row.appendChild(btn(kind === 'exam' ? '📝 시험 한 번 더' : '🔁 다시 보기 한 번 더', '', function () { quiz(kind); }));
       if (kind === 'exam' && DB.pass[MD.id]) row.appendChild(btn('🖨️ 수료증 만들기', '', function () { location.hash = 'cert'; }));
-      row.appendChild(btn('📋 차시 목록', 'cs-main', function () { location.hash = ''; }));
+      row.appendChild(btn('📋 걸음 목록', 'cs-main', function () { location.hash = ''; }));
       panel.appendChild(row);
     }
     one();
@@ -456,7 +456,7 @@
   function cert() {
     clear();
     if (!DB.pass[MD.id]) { location.hash = ''; return; }
-    var top = h('div', 'cs-ltop'); top.appendChild(btn('← 차시 목록', 'cs-back', function () { location.hash = ''; })); top.appendChild(h('div', 'cs-lt', '<b>🖨️ 수료증 만들기</b>')); app.appendChild(top);
+    var top = h('div', 'cs-ltop'); top.appendChild(btn('← 걸음 목록', 'cs-back', function () { location.hash = ''; })); top.appendChild(h('div', 'cs-lt', '<b>🖨️ 수료증 만들기</b>')); app.appendChild(top);
     var f = h('div', 'cs-certform');
     f.innerHTML = '<label>이름 <input id="csName" maxlength="12" autocomplete="off"></label>';
     var row = h('div', 'cs-row'); f.appendChild(row); app.appendChild(f);
@@ -466,7 +466,7 @@
     function draw() {
       var nm = (document.getElementById('csName').value || '').trim();
       c.innerHTML = '<div class="cs-cin"><div class="cs-cico">' + ico + '</div><h2>수 료 증</h2><p class="cs-cnm"><span>' + (nm ? nm.replace(/[<>&]/g, '') : '　') + '</span></p>' +
-        '<p>위 어린이는 바둑 학습관 <b>' + MD.no + '마당 「' + MD.title + '」</b>의 ' + LES.length + '차시를 모두 배우고<br>확인 시험을 통과하여 <b>' + MD.rank + ' 등급</b>이 되었기에 이 증서를 줍니다.</p><p class="cs-cdate">' + ds + '</p><p class="cs-cby">바둑 학습관 · 초등교사 홍지희</p></div>';
+        '<p>위 어린이는 바둑 학습관 <b>' + MD.no + '마당 「' + MD.title + '」</b>의 ' + LES.length + '걸음을 모두 배우고<br>확인 시험을 통과하여 <b>' + MD.rank + ' 등급</b>이 되었기에 이 증서를 줍니다.</p><p class="cs-cdate">' + ds + '</p><p class="cs-cby">바둑 학습관 · 초등교사 홍지희</p></div>';
     }
     var inp = document.getElementById('csName'); inp.value = DB.nm || ''; inp.oninput = function () { DB.nm = inp.value; save(); draw(); };
     row.appendChild(btn('🖨️ 인쇄하기', 'cs-main', function () { document.body.classList.add('cs-printcert'); window.print(); setTimeout(function () { document.body.classList.remove('cs-printcert'); }, 500); }));
