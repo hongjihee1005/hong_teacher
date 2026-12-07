@@ -3,6 +3,7 @@
      보기가 4개면 정답 + 오답 둘을 골라 문 세 개(크기 비교는 >,=,< 그대로). 그대로 두면 문이 다 와서 지금 길의 문으로 지나감. */
   GM.door = {
     init: function () {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // '게임 시작' 단추에 초점이 남아 Space가 새 판을 여는 일 막기
       var self = this, tr = '';
       for (var i = 0; i < 10; i++) tr += '<div class="mg-door-tree" data-ph="' + (i / 5 % 1).toFixed(2) + '" data-side="' + (i < 5 ? -1 : 1) + '">' + this.TREE + '</div>';
       $('mgPlay').innerHTML = '<div class="mg-door-sky"><i class="mg-door-sun"></i><i class="mg-cloud c1"></i><i class="mg-cloud c2"></i></div>' +
@@ -23,11 +24,11 @@
     go: function () { this.next() },
     layout: function () {   // 화면 크기에 맞춰 길 그리기(크기가 바뀔 때만)
       var P = $('mgPlay'), W = P.clientWidth, H = P.clientHeight, q = $('mgQ').getBoundingClientRect(), sr = P.getBoundingClientRect();
-      var hz = Math.round(Math.min(H * .5, Math.max(H * .27, q.bottom - sr.top + 16)));
+      var hz = Math.round(Math.min(H * .55, Math.max(H * .27, q.bottom - sr.top + 16, H - Math.max(W * 1.15, 440))));   // 세로로 긴 화면은 길을 짧게
       if (W === this.W && H === this.H && hz === this.hz) return;
       this.W = W; this.H = H; this.hz = hz;
       var f = $('mgDoorF'); f.style.top = hz + 'px';
-      var fh = H - hz, ny = fh * .78, lw = Math.min(W * .29, fh * .64, 380), dw = Math.min(lw * .84, ny * .6);
+      var fh = H - hz, ny = fh * .78, lw = Math.min(W * .3, fh * .64, 380), dw = Math.min(lw * (W < 640 ? .9 : .84), ny * .6);
       this.fh = fh; this.ny = ny; this.lw = lw; this.dw = dw; this.cx = W / 2;
       f.style.setProperty('--dw', dw.toFixed(1) + 'px');
       f.style.setProperty('--tw', (lw * .5).toFixed(1) + 'px');
@@ -60,7 +61,7 @@
       });
       this.place();
     },
-    sOf: function (u) { return .12 + .88 * Math.pow(Math.min(u, 1.4), 1.2) },
+    sOf: function (u) { return .2 + .8 * Math.pow(Math.min(u, 1.4), 1.2) },
     place: function () {
       var q = this.q, s = this.sOf(q.u), self = this, y = s * this.ny;
       this.ds.forEach(function (d) {

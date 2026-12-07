@@ -57,7 +57,7 @@
     },
     act: function () {
       if (!S || S.paused || S.over || S.ending) return;
-      var now = Date.now(); if (now - this.last < 350) return; this.last = now;   // Enter·클릭이 한꺼번에 들어와도 한 번만
+      var now = Date.now(); if (now - this.last < 250) return; this.last = now;   // Enter·클릭이 한꺼번에 들어와도 한 번만
       if (this.phase === 'think') this.reveal(false);
       else if (this.phase === 'reveal') this.attack();
       else if (this.phase === 'after') this.next();
