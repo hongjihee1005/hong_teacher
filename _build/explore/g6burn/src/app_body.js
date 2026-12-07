@@ -15,7 +15,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 const UI={fx:null,nonce:0,timers:[],draft:{},inp:{},wrong:{},fb:{},focus:0,menu:false,rail:false,speaking:false,toast:'',mq:{},a0:null,attn:false};
 function clearTimers(){UI.timers.forEach(t=>clearTimeout(t));UI.timers=[]}
 function later(fn,ms){const t=setTimeout(fn,RM?Math.min(ms,120):ms);UI.timers.push(t);return t}
-function resetUI(){clearTimers();UI.attn=false;UI.fx=null;UI.draft={};UI.inp={};UI.wrong={};UI.fb={};UI.focus=0;UI.rail=false;UI.toast='';UI.mq={};UI.a0=null;stopSay()}
+function resetUI(){clearTimers();UI.run=null;UI.runMsg='';UI.attn=false;UI.fx=null;UI.draft={};UI.inp={};UI.wrong={};UI.fb={};UI.focus=0;UI.rail=false;UI.toast='';UI.mq={};UI.a0=null;stopSay()}
 const V=()=>EXPS[DB.cur],R=()=>DB.runs[DB.cur];
 const narrow=()=>innerWidth<=820;
 function endP(t){t=String(t).trim();return /[.?!]$/.test(t)?t:t+'.'}
@@ -34,7 +34,7 @@ function isDone(i){const r=R(),s=stepOf(i);
  if(s.k==='more')return true;
  if(s.k==='concl')return !!r.cmp;
  return !!r.fin}
-function canNext(){const r=R();return r.step<V().steps.length-1&&isDone(r.step)&&!UI.fx}
+function canNext(){const r=R();return r.step<V().steps.length-1&&isDone(r.step)&&!UI.fx&&!UI.run}
 function canGo(i){const r=R();return i>=0&&i<V().steps.length&&(i<=r.max||DB.ui.open||(i===r.max+1&&isDone(r.max)))}
 function go(i,focusHead){if(!canGo(i))return;const r=R();r.step=i;r.max=Math.max(r.max,i);resetUI();enterStep();save();render();if(focusHead!==false){const h=$('#lbH1');if(h)h.focus({preventScroll:true})}}
 function enterStep(){const v=V(),r=R(),s=stepOf(r.step);r.st=r.st||{};
@@ -137,17 +137,24 @@ function e4Scene(s){const r=R(),id=s.id,f=fid();
   if(fi===1)g+='<g'+an('lb-a-tip',0,'--rot:-28deg;animation-duration:1.8s')+'>'+spoonArt(BK4+14,BY-176,0,'#FFFFFF','#B9B2A0')+'</g>'+fallGrains(BK4,BY-168,BY-30,'#FFFFFF','#B9B2A0',BK4);
   return g}
  if(id==='pred')return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1})+qmark(430,140);
- if(id==='cover'){const ids=['cv','wt','w2'],k=seqK('cover',ids),fi=ids.indexOf(f);
-  /* 꺼지는 차례가 끝난 그림에도 남게 두 번에 나눠 지켜봄(움직임 줄이기 설정에서도 보이게, 검토 고침) */
-  if(k<1&&fi<0)return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1});
-  if(fi===0)return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1,box:1,boxAnim:1});
-  if(fi===1)return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1,box:1,fade:[1.2]});
-  if(fi===2)return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1,box:1,out:[2,0],fade:[null,1.2]});
-  if(k>=3)return g+e4Base({bk:1,ml:60,ki:1,bub:1,box:1,out:[2,1]});
-  if(k>=2)return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1,box:1,out:[1,0]});
-  return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1,box:1})}
+ if(id==='cover'){
+  /* 초시계로 재는 동안은 시간(t)에 따라 매 프레임 다시 그림(CSS 움직임 없음 — 움직임 줄이기 설정에서도 꺼진 차례가 그림에 남음) */
+  if(UI.run)return g+e4Run(runSec())+swPair(4,runVals(),[1,1]);
+  if(runDone())return g+e4Base({bk:1,ml:60,ki:1,bub:1,box:1,out:[2,1]})+swPair(4,swVals(),[1,1]);
+  return g+e4Base({lit:1,bk:1,ml:60,ki:1,bub:1})+swPair(4,missVals(),[0,0])}
  return g+e4Base({})}
 
+/* 덮은 뒤 t초: 아크릴 통이 내려오고, 꺼지기 3초 전부터 불꽃이 작아지다가 꺼짐(T는 SWM) */
+function flameS(t,T){return Math.max(.3,Math.min(1,.4+.6*(T-t)/3))}
+function e4Run(t){const T=SWM[4].T;let g='';
+ C4.forEach((x,k)=>{const on=t<T[k];g+=candleArt(x,BY,{h:CH4,small:1,lit:on,fs:on?flameS(t,T[k]):1,out:on?0:(k===0&&t>=T[1]?2:1)})});
+ g+=bubBeaker(BK4,BY,{ml:60,ki:1,bub:1});
+ const dy=t<.6?-200*Math.pow(1-t/.6,2):0;
+ BOX4.forEach(([x,y])=>{g+='<g transform="translate(0 '+dy.toFixed(1)+')">'+acrylBox(x,y,230,230,'')+'</g>'});
+ return g+mini(305,182,'㉠ 양초만',17)+mini(565,182,'㉡ 양초와 비커',17)}
+/* 초시계 두 개: 실험 4는 오른쪽에 위아래로(㉠·㉡), 실험 5는 철판 아래 양쪽(머리 부분 왼쪽·나무 부분 오른쪽) */
+function swPair(no,vals,on){const P=no===4?[[790,186],[790,330]]:[[255,330],[705,330]],M=SWM[no],z=no===4?.62:.72,f=no===4?15:17;
+ return P.map((p,i)=>stopwatch(p[0],p[1],swTxt(vals[i]),on[i],z)+mini(p[0],p[1]+(no===4?62:74),M.lab[i]+' 초시계',f)).join('')}
 /* ───── 실험 5: 철판 위의 성냥 조각 ───── */
 const HX5=350,WX5=610,PY5=PL.y;
 function e5Set(o){o=o||{};let g=plateSet(o.heat||0,o.heatAnim);
@@ -164,16 +171,17 @@ function e5Scene(s){const r=R(),id=s.id,f=fid();
   if(!a)g+='<path d="M'+(PL.cx-6)+' '+(PY5-16)+' H'+(HX5+16)+' M'+(PL.cx+6)+' '+(PY5-16)+' H'+(WX5-42)+'" stroke="var(--lb-sci)" stroke-width="3" stroke-dasharray="7 6"/><circle cx="'+PL.cx+'" cy="'+(PY5-16)+'" r="5" fill="var(--lb-sci)"/>'+mini(PL.cx,PY5-34,'같은 거리',14);
   return g}
  if(id==='pred')return g+e5Set({put:1})+qmark(PL.cx,170);
- if(id==='heat'){const ids=['lt','h1','h2'],k=seqK('heat',ids),fi=ids.indexOf(f);
-  if(fi===0)return g+e5Set({put:1,lit:1,litAnim:.9})+'<g'+an('lb-a-slide',0,'--dx:160px')+'>'+lighterArt(PL.cx+118,lampTop(BY,.9)-4,-12,1)+'</g>';
-  if(fi===1)return g+e5Set({put:1,lit:1,heat:1,heatAnim:1,hs:1,hsAnim:2.6,ws:1,wsAnim:3.2});
-  if(fi===2)return g+e5Set({put:1,lit:1,heat:1,hs:2,hsAnim:.4,ws:2,wsAnim:1.2});
-  if(k>=3)return g+e5Set({put:1,lit:1,heat:1,hs:2,ws:2});
-  if(k>=2)return g+e5Set({put:1,lit:1,heat:1,hs:1,ws:1});
-  if(k>=1)return g+e5Set({put:1,lit:1,heat:.15});
-  return g+e5Set({put:1})}
+ if(id==='heat'){const ids=['lt'],k=seqK('heat',ids),fi=ids.indexOf(f);
+  if(fi===0)return g+e5Set({put:1,lit:1,litAnim:.9})+'<g'+an('lb-a-slide',0,'--dx:160px')+'>'+lighterArt(PL.cx+118,lampTop(BY,.9)-4,-12,1)+'</g>'+swPair(5,[0,0],[0,0]);
+  if(UI.run)return g+e5Run(runSec())+swPair(5,runVals(),[1,1]);
+  if(runDone())return g+e5Set({put:1,lit:1,heat:1,hs:2,ws:2})+swPair(5,swVals(),[1,1]);
+  if(k>=1)return g+e5Set({put:1,lit:1})+swPair(5,missVals(),[0,0]);
+  return g+e5Set({put:1})+swPair(5,[0,0],[0,0])}
  return g+e5Set({})}
 
+/* 가열을 시작한 뒤 t초: 철판이 가운데부터 뜨거워지고, 머리 부분에 불이 붙었다가 다 타고, 나무 부분은 검게 변하다가 불이 붙음(T는 SWM) */
+function e5Run(t){const T=SWM[5].T;
+ return e5Set({put:1,lit:1,heat:Math.min(1,.1+.9*t/8),hs:t<T[0]?0:t<T[0]+5?1:2,ws:t<T[0]+2?0:t<T[1]?1:2})}
 /* ───── 실험 6: 푸른색 염화 코발트 종이·석회수 ───── */
 const CX6=400,PX6=BX6.x+16;
 function box6(dx,anim,paper){const {x,y,w,h}=BX6;let g=acrylBox(x+dx,y,w,h);if(paper)g=coPaper(x+dx+16,y+54,26,80,paper===2,0,1)+g;return anim?'<g'+anim+'>'+g+'</g>':g}
@@ -255,11 +263,12 @@ function predCard(){const v=V(),r=R(),lock=predLocked();let h='';
 
 function rowSum(row){const r=R(),R0=ROWS[row],x=r.rec[row]||{};
  if(R0.t==='sel'){const F=fOf(row);return F.map((f,i)=>(f.l?f.l+' ':'')+f.o[x.f[i]]).join(' · ')}
+ if(R0.t==='num')return x.v+R0.u;
  return ''}
 function rowReady(row){const r=R(),R0=ROWS[row],x=r.rec[row]||{};if(x.ok)return true;
  if(R0.t==='num')return r.pend[row]!=null;
  return R0.need.every(k=>r.seen[k])}
-function numOpen(row){return R().pend[row]!=null&&!UI.fx}
+function numOpen(row){return R().pend[row]!=null&&!UI.fx&&!UI.run}
 function rowUI(row){const r=R(),R0=ROWS[row],x=r.rec[row]||{},done=!!x.ok,wr=UI.wrong[row]||[];
  if(done&&curStep().rows&&curStep().rows.length>1)return '<div class="lb-mrow lb-mdone lb-mone" title="'+esc(rowSum(row))+'"><div class="lb-mrh"><b>'+esc(R0.n)+'</b><span class="lb-okt">'+ic('check')+'기록했어요</span></div></div>';
  if(done){let h='<div class="lb-mrow lb-mdone"><div class="lb-mrh"><b>'+esc(R0.n)+'</b><span class="lb-okt">'+ic('check')+'기록했어요</span></div><p class="lb-recsum">'+esc(rowSum(row))+'</p>';
@@ -288,6 +297,7 @@ function hintOf(s){const r=R(),id=s.id,D=isDone(r.step);
  if(s.k==='scene'){if(UI.fx)return s.look;if(r.done[id])return '잘했어요. 이어서 가요.';return s.opts?s.ask:'① '+jo(s.act,'을','를')+' 눌러요.'}
  if(D)return '다 했어요. 이어서 가요.';
  if(UI.fx)return s.look;
+ if(UI.run)return V().no===4?'촛불이 꺼지는 순간 그 촛불의 초시계 멈춤 단추를 눌러요.':'불이 붙는 순간 그 조각의 초시계 멈춤 단추를 눌러요.';
  const need=s.rows.find(k=>!rowDone(k)),R0=ROWS[need];
  if(rowReady(need)){if(R0.t==='num')return '③ '+(R0.src||'저울 화면의 숫자를')+' ‘'+R0.n+'’ 칸에 써요.';
   return R0.t==='note'?'③ 살펴본 것을 쓰고 기록해요.':'③ '+R0.n+(/\?$/.test(R0.n)?' ':': ')+'알맞은 것을 골라 기록해요.'}
@@ -310,7 +320,7 @@ function actBtns(s,cellsOnly){const A=actsOf(s),cells=A.filter(a=>a.cell),rest=c
 /* 더 알아보기(u2-1 더 알아봐요): 원본 차례대로 먼저 떨어뜨려 보고, 그다음 고름 */
 const MOREQ={1:['물질의 성질이 변한 것은 어느 쪽인가요?',['탄산수소 나트륨과 아이오딘-아이오딘화 칼륨 용액','밀가루와 아이오딘-아이오딘화 칼륨 용액'],1,'밀가루에 떨어뜨린 쪽은 청남색으로 변했고, 탄산수소 나트륨에 떨어뜨린 쪽은 용액의 색깔 그대로예요. 밀가루와 아이오딘-아이오딘화 칼륨 용액이 섞이면 물질의 성질이 변해요.']};
 function taskCard(s){const r=R(),A=acted(s),L=looked(s),D=isDone(r.step)&&(s.k!=='more'||r.more.a===MOREQ[V().no][2]);
- let h='<p class="lb-stat'+(D?' lb-statok':'')+'" role="status">'+ic(D?'check':'info')+'<span>'+esc(hintOf(s))+'</span></p><ol class="lb-guide">';
+ let h='<p class="lb-stat'+(D?' lb-statok':'')+'" role="status">'+ic(D?'check':'info')+'<span>'+esc(hintOf(s))+'</span></p>'+(UI.runMsg&&s.run?'<div class="lb-msg lb-try" role="status">'+ic('info')+'<span>'+esc(UI.runMsg)+'</span></div>':'')+'<ol class="lb-guide">';
  if(s.k==='scene'){let b1;const dn=!!r.done[s.id];
   if(s.opts&&!dn&&!fxOn(s.id))b1='<div class="lb-acts" role="group" aria-label="'+esc(s.ask)+'">'+s.opts.map((o,i)=>'<button type="button" class="lb-act lb-act2" data-act="pick" data-i="'+i+'" data-f="pk'+i+'">'+ic('place')+'<span>'+esc(o.t)+'</span></button>').join('')+'</div>';
   else if(!dn||fxOn(s.id))b1='<div class="lb-acts"><button type="button" class="lb-act" data-act="doit" data-f="doit"'+(UI.fx?' disabled':'')+'>'+ic('hand')+'<span>'+esc(s.act||'놓는 중')+'</span></button></div>';
@@ -342,6 +352,7 @@ function frameHTML(v,bl,mode){const r=R();let t=esc(v.frame);
 /* 결론 쓰기: 왼쪽 그림 자리에 내 예상과 내 기록을 크게(카드에 몰아 넣으면 글자가 작아졌음) */
 function recLines(k){const r=R(),R0=ROWS[k],x=r.rec[k]||{};if(!x.ok)return '—';
  if(R0.t==='sel')return fOf(k).map((f,i)=>'<span>'+(f.l?'<b>'+esc(f.l)+'</b> ':'')+esc(f.o[x.f[i]])+'</span>').join('');
+ if(R0.t==='num')return '<span>'+esc(x.v+R0.u)+'</span>';
  return ''}
 function recPanel(){const v=V(),r=R();let h='<div class="lb-recpanel" tabindex="0" aria-label="내 예상과 내 기록">';
  h+='<section><h2>'+ic('clip')+'내 기록</h2><table class="lb-rtbl"><tbody>'+v.rows.map(k=>'<tr><th scope="row">'+esc(ROWS[k].n)+'</th><td>'+recLines(k)+'</td></tr>').join('')+'</tbody></table></section>';
@@ -376,8 +387,9 @@ const LABNAME='burn';
 function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
  if(no===1){if(ok('bl')&&ok('fl'))S(bg({})+e1Set({inf:1,foam:1,settle:1}),'230 130 500 360','두 고무풍선을 세우고 잠시 뒤')}
  if(no===2||no===3){if(ok(no===2?'cLook':'aLook'))S(bg({})+fireObj(no,{lit:1}),'210 140 340 320','불꽃');if(ok(no===2?'cWarm':'aWarm'))S(bg({})+fireObj(no,{lit:1})+tPaper(FXC+24,fireTopY(no,0)-24,300,1,0),'210 140 600 320','열 변색 종이를 댄 모습');if(ok(no===2?'cTime':'aTime'))S(bg({})+fireObj(no,{lit:1,t:1}),'210 140 340 320','시간이 지난 뒤')}
- if(no===4){if(ok('ord')){S(bg({})+e4Base({lit:1,bk:1,ml:60,ki:1,box:1,out:[1,0]}),'140 150 680 330','잠시 지켜본 뒤');S(bg({})+e4Base({bk:1,ml:60,ki:1,box:1,out:[2,1]}),'140 150 680 330','두 촛불이 모두 꺼진 뒤')}}
- if(no===5){if(ok('first'))S(bg({})+e5Set({put:1,lit:1,heat:1,hs:1,ws:1}),'170 160 620 330','가운데를 가열한 뒤');if(ok('wood'))S(bg({})+e5Set({put:1,lit:1,heat:1,hs:2,ws:2}),'170 160 620 330','더 오래 가열한 뒤')}
+ const tv=k=>ok(k)?' · '+r.rec[k].v+'초':'';
+ if(no===4){if(ok('ord')){S(bg({})+e4Base({lit:1,bk:1,ml:60,ki:1,box:1,out:[1,0]}),'140 150 680 330','㉠ 촛불이 꺼진 뒤'+tv('tA'));S(bg({})+e4Base({bk:1,ml:60,ki:1,box:1,out:[2,1]}),'140 150 680 330','두 촛불이 모두 꺼진 뒤'+tv('tB'))}}
+ if(no===5){if(ok('first'))S(bg({})+e5Set({put:1,lit:1,heat:1,hs:1,ws:1}),'170 160 620 330','머리 부분에 불이 붙은 뒤'+tv('tH'));if(ok('wood'))S(bg({})+e5Set({put:1,lit:1,heat:1,hs:2,ws:2}),'170 160 620 330','더 오래 가열한 뒤'+tv('tW'))}
  if(no===6){if(ok('co'))S(bg({})+candleArt(CX6,BY,{h:CH4,small:1,out:1})+dropletsArt(0)+box6(0,'',2),'200 160 420 300','촛불이 꺼진 뒤 종이');if(ok('li'))S(bg({})+limeJar(480,BY,{lid:'on',cloud:.85}),'360 280 240 180','흔든 뒤 석회수')}
  return L}
 /* ───────── 결과 한 장: 관찰 그림 · 이미지로 복사/저장 ───────── */
@@ -452,15 +464,21 @@ function railHTML(){const v=V(),r=R(),N=v.steps.length;let h='<div class="lb-mto
   h+='<button type="button" class="lb-rs'+(now?' lb-now':done?' lb-done':'')+'" data-go="'+i+'" data-f="g'+i+'"'+(now?' aria-current="step"':'')+(ok?'':' disabled')+'><i>'+(done?ic('check'):i+1)+'</i>'+esc(stepName(s))+(s.k==='more'?'<small>선택</small>':'')+'<span class="lb-sr">'+(done?' (끝냄)':now?' (지금 단계)':ok?'':' (아직)')+'</span></button>'});
  h+='</div><div class="lb-rail-note"><p>아주 단순하게 만든 모형이에요. 실제로는 결과가 조금 다를 수 있어요.</p><p>만든 사람: 초등교사 홍지희</p></div></div>';
  return h}
-function actsOf(s){const r=R(),A=[],busy=!!UI.fx;
+function actsOf(s){const r=R(),A=[],busy=!!UI.fx||!!UI.run;
  if(s.k==='more'){A.push({id:s.ids[0],label:s.acts[0],dis:busy});return A}
  if(s.ids)seqActs(A,s.id,s.ids,s.acts,busy);
+ /* 초시계로 재기(실험 4·5): 시작 단추 → 재는 동안 초시계마다 멈춤 단추 */
+ if(s.run&&(r.st[s.id]||0)>=s.ids.length&&!runDone()){A.forEach(a=>a.hide=true);
+  if(!UI.run)A.push({id:'go',label:s.go,dis:!!UI.fx,icon:'hand'});
+  else SWM[V().no].lab.forEach((l,i)=>{const d=UI.run.stop[i]!=null;A.push({id:'stop'+i,label:l+' 초시계 멈춤',dis:d,pressed:d,icon:'hand'})})}
  return A}
 /* 차례대로 하는 행동: 지금 할 것 하나만 큰 단추로(한 일은 단추 위 차례 줄에 표시) */
 function seqActs(A,key,ids,L0,busy){const c=R().st[key]||0,n=ids.length;
  L0.forEach((t,i)=>A.push({id:ids[i],label:(i+1)+'/'+n+' · '+t,dis:busy||i!==c,pressed:i<c,hide:i!==Math.min(c,n-1)}))}
 /* 아래 막대: 이전 · 진행 · 이어서 */
 function footHTML(v,r,s){const N=v.steps.length;
+ /* 좁은 화면: 재는 동안 아래 막대가 초시계 멈춤 단추 둘이 됨(그림을 보며 누를 수 있게) */
+ if(narrow()&&UI.run&&s.run)return SWM[v.no].lab.map((l,i)=>'<button type="button" class="lb-btn lb-pri lb-go lb-stopf" data-act="x" data-x="stop'+i+'" data-f="stopf'+i+'"'+(UI.run.stop[i]!=null?' disabled':'')+'>'+ic('hand')+esc(l)+' 멈춤</button>').join('');
  let h='<button type="button" class="lb-btn" data-act="prev" data-f="prev"'+(r.step===0?' disabled':'')+'>'+ic('left')+'이전</button>';
  h+='<div class="lb-fmid"><span class="lb-pgn">'+(r.step+1)+' / '+N+'</span><span class="lb-prog" aria-hidden="true">'+v.steps.map((x,i)=>'<i class="'+(i<r.step?'lb-d':i===r.step?'lb-n':'')+'"></i>').join('')+'</span></div>';
  let pri='이어서',priOn=canNext(),priAct='next';if(s.k==='sheet'){pri='실험 고르기로';priOn=true;priAct='home'}
@@ -481,11 +499,11 @@ function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0
  if(no===4){if(k==='light'){g+=e4Base({lit:1,nolab:1});vb='190 300 520 160'}
   if(k==='mix'){g+=bubBeaker(BK4,BY,{ml:60})+reagent(BK4+110,BY,'#E6F2F8')+kiJar(BK4-110,BY);vb=(BK4-180)+' 260 360 200'}
   if(k==='cover'){g+=e4Base({lit:1,bk:1,ml:60,box:1,nolab:1});vb='150 180 660 280'}
-  if(k==='watch'){g+=e4Base({lit:1,bk:1,ml:60,box:1,nolab:1})+eyeLook(480,170);vb='150 130 660 330'}}
+  if(k==='watch'){g+=e4Base({lit:1,bk:1,ml:60,box:1,nolab:1})+eyeLook(480,170)+stopwatch(752,205,'00.00',0,.5);vb='150 130 660 330'}}
  if(no===5){if(k==='put'){g+=plateSet(0)+tweezArt(HX5+30,PY5-10,20,'')+matchHead(HX5,PY5,0);vb='250 180 460 270'}
   if(k==='same'){g+=plateSet(0)+matchHead(HX5,PY5,0)+matchWood(WX5,PY5,0)+'<path d="M'+(PL.cx-6)+' '+(PY5-16)+' H'+(HX5+16)+' M'+(PL.cx+6)+' '+(PY5-16)+' H'+(WX5-42)+'" stroke="var(--lb-sci)" stroke-width="4" stroke-dasharray="8 6"/><circle cx="'+PL.cx+'" cy="'+(PY5-16)+'" r="6" fill="var(--lb-sci)"/>';vb='250 180 460 270'}
-  if(k==='heat'){g+=e5Set({put:1,lit:1,nolab:1});vb='250 180 460 270'}
-  if(k==='watch'){g+=e5Set({put:1,lit:1,nolab:1})+eyeLook(PL.cx,170);vb='250 130 460 320'}}
+  if(k==='heat'){g+=e5Set({put:1,lit:1,nolab:1})+stopwatch(672,330,'00.00',0,.5);vb='250 180 460 270'}
+  if(k==='watch'){g+=e5Set({put:1,lit:1,nolab:1})+eyeLook(PL.cx,170)+stopwatch(672,330,'00.00',0,.5);vb='250 130 460 320'}}
  if(no===6){if(k==='paper'){g+=box6(0,'',0)+coPaper(PX6,BX6.y+54,26,80,0,0,1)+tweezArt(PX6+40,BX6.y+110,20,'');vb='230 180 340 280'}
   if(k==='coverA'){g+=candleArt(CX6,BY,{h:CH4,small:1,lit:1})+box6(0,'',1);vb='230 180 340 280'}
   if(k==='lime'){g+=candleArt(320,BY,{h:CH4,small:1,lit:1})+limeJar(440,BY,{lid:'side'})+box6(0,'',0);vb='230 180 340 280'}
@@ -517,7 +535,7 @@ function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fi
  return '<section class="lb-exc" aria-labelledby="lbE'+v.no+'"><div class="lb-exc-art">'+homeArt(v.no)+'</div><div class="lb-exc-b"><h2 id="lbE'+v.no+'"><em>실험 '+v.no+'</em>'+esc(v.name)+'</h2><p class="lb-exp">'+esc(v.sub)+'</p><button type="button" class="lb-pickb" data-pick="'+k+'" data-f="k'+k+'"><i>'+ic(['','flask','fire','fire','box','thermo','eye'][v.no])+'</i><span><b>'+st+'</b><span>교과서 실험</span></span>'+(r&&r.fin?'<small>'+ic('check')+'</small>':'')+'</button></div></section>'};
  return '<div class="lb-home"><div class="lb-home-h"><div class="lb-kick"><em>6학년 2학기 과학</em>2. 물질의 연소</div><h1>무엇을 실험할까요?</h1><p>실험을 한 단계씩 직접 해 보고, 내 눈으로 본 것을 기록해요.</p></div>'+
  '<div class="lb-ex lb-ex5 lb-ex6">'+['e1','e2','e3','e4','e5','e6'].map(card).join('')+'</div>'+
- '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 실험 차례와 관찰 결과는 교과서 버전 앱의 예시예요. 불꽃·열 변색 종이·석회수의 그림 색깔, 고무풍선이 부푸는 크기, 촛불이 꺼지거나 성냥 조각에 불이 붙기까지 걸리는 때는 이 실험관에서 정한 모습이에요. 실제 실험에서는 내가 관찰한 결과를 그대로 써요.</span></p></div>'}
+ '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 실험 차례와 관찰 결과는 교과서 버전 앱의 예시예요. 불꽃·열 변색 종이·석회수의 그림 색깔, 고무풍선이 부푸는 크기, 촛불이 꺼지거나 성냥 조각에 불이 붙기까지 걸리는 시간(㉠ 7초·㉡ 16초, 머리 부분 10초·나무 부분 22초)은 화면에서 기다리기 알맞게 이 실험관에서 정한 값이에요. 실제 실험에서는 내가 관찰한 결과를 그대로 써요.</span></p></div>'}
 /* ───────── 동작 ───────── */
 function fx(id,ms,after){UI.fx={id,n:++UI.nonce};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
 function doAnim(id,ms){fx(id,ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
@@ -542,16 +560,42 @@ const XMS={up:2600,wt:3200,zm:1600,hp:2600,dk:1400,tm:2600,ki:2600,cv:1700,wt4:3
 function doX(id){const r=R(),s=curStep(),st=r.st;if(UI.fx)return;
  if(s.k==='more'){if(r.seen[id])return;UI.mq.cur=id;fx(id,2600,()=>{r.seen[id]=1});return}
  r.act[s.id]=1;if(idxOf('pred')>=0&&r.step>idxOf('pred'))r.obs=1;
+ if(s.run&&id==='go'){if(!UI.run&&!runDone())startRun();return}
+ if(s.run&&/^stop\d$/.test(id)){stopRun(+id.slice(4));return}
  const i=s.ids.indexOf(id),c=st[s.id]||0;if(i<0||c!==i)return;UI.mq.cur=id;fx(id,XMS[id+(V().no===4&&id==='wt'?'4':'')]||XMS[id]||1500,()=>{st[s.id]=i+1;r.seen[id]=1})}
+
+/* ───────── 초시계(실험 4·5): 학생이 직접 시작하고 멈춤 — 멈춘 숫자는 그대로 남김 ─────────
+   꺼진(불이 붙은) 때보다 SWM.early초 넘게 이르거나 SWM.late초 넘게 늦게 멈추면 처음부터 다시 잼(이 실험관에서 정한 허용 차) */
+function runSec(){return UI.run?(performance.now()-UI.run.t0)/1000:0}
+function runVals(){const u=UI.run,t=runSec();return [0,1].map(i=>u&&u.stop[i]!=null?u.stop[i]:t)}
+function swVals(){const sw=R().st.sw||{},M=SWM[V().no];return M.k.map(k=>sw[k]||0)}
+function missVals(){const m=R().st.swMiss||[0,0];return [m[0]||0,m[1]||0]}
+function runDone(){const sw=R().st.sw,M=SWM[V().no];return !!(sw&&M.k.every(k=>sw[k]!=null))}
+function startRun(){const u={t0:performance.now(),stop:{}};UI.run=u;UI.runMsg='';render();
+ if(narrow()){const sc=$('#lbScene');if(sc){const y=sc.getBoundingClientRect().top+scrollY-64;if(Math.abs(y-scrollY)>8)scrollTo(0,Math.max(0,y))}}
+ const T=SWM[V().no].T,tick=()=>{if(UI.run!==u)return;const t=runSec(),st=[0,1].map(i=>u.stop[i]);
+  if((st.every(x=>x!=null)&&t>=Math.max(T[1],st[0],st[1])+.6)||t>=T[1]+4){endRun();return}
+  renderScene();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function stopRun(i){const u=UI.run;if(!u||u.stop[i]!=null)return;u.stop[i]=runSec();render()}
+function endRun(){const u=UI.run,r=R(),v=V(),M=SWM[v.no],s=curStep();UI.run=null;const msg=[];
+ M.T.forEach((T,i)=>{const x=u.stop[i],w=M.who[i];
+  if(x==null)msg.push(w+'의 초시계를 멈추지 못했어요.');
+  else if(x<T-SWM.early)msg.push(jo(w,'이','가')+' '+(v.no===4?'꺼지기':'불이 붙기')+' 전에 초시계를 멈췄어요.');
+  else if(x>T+SWM.late)msg.push(jo(w,'이','가')+' '+(v.no===4?'꺼지고':'불이 붙고')+' 한참 뒤에 초시계를 멈췄어요.')});
+ if(msg.length){r.st.swMiss=[0,1].map(i=>u.stop[i]||0);UI.runMsg=msg.join(' ')+(v.no===4?' 촛불을 다시 켜고 처음부터 다시 재요.':' 철판이 식은 뒤 새 성냥 조각으로 처음부터 다시 재요.')}
+ else{r.st.sw={};M.k.forEach((k,i)=>{r.st.sw[k]=u.stop[i]});r.st.swMiss=null;r.seen.sw=1;s.rows.forEach(k=>{if(ROWS[k].t==='num'&&!rowDone(k))r.pend[k]=1});UI.runMsg=''}
+ save();render()}
 
 /* 숫자 적기: 화면 숫자와 같은지만 알려 줌. 같은 값으로 다시 누르면 세지 않음 */
 function tryKey(k,val){const r=R();if(r.last[k]===val)return -1;r.last[k]=val;r.tries[k]=(r.tries[k]||0)+1;return r.tries[k]}
 function trial(row){const r=R(),R0=ROWS[row];if(!R0||R0.t!=='num'||!numOpen(row))return;const txt=String(UI.inp[row]||'').trim();
  if(!txt||!/^\d+(\.\d+)?$/.test(txt)){UI.fb[row]=[0,'숫자로 써요.'];render();return}
- if(txt===R0.v){r.rec[row]={ok:1,v:R0.v};delete r.pend[row];UI.inp[row]='';UI.mq.hl=false;UI.attn=false;UI.fb={};UI.fb[row]=[1,R0.dec?'잘 읽고 적었어요.':'잘 적었어요.'];save();render();const p=$('#lbFoot [data-act="next"]:not(:disabled)');if(p&&isDone(r.step))p.focus({preventScroll:true});return}
+ const want=typeof R0.v==='function'?R0.v():R0.v;
+ if(txt===want){r.rec[row]={ok:1,v:want};delete r.pend[row];UI.inp[row]='';UI.mq.hl=false;UI.attn=false;UI.fb={};UI.fb[row]=[1,R0.dec?'잘 읽고 적었어요.':'잘 적었어요.'];save();render();const p=$('#lbFoot [data-act="next"]:not(:disabled)');if(p&&isDone(r.step))p.focus({preventScroll:true});return}
  const t=tryKey(row+':t',txt);
  if(t===-1){UI.fb[row]=[0,'숫자가 그대로예요. 다시 봐요.'];render();return}
- if(R0.dec&&txt.indexOf('.')<0&&+txt===Math.floor(+R0.v))UI.fb[row]=[0,'소수점 아래 첫째 자리까지 써요. 화면의 숫자를 그대로 써요.'];
+ if(R0.sw){const raw=(R().st.sw||{})[R0.sw];UI.fb[row]=[0,raw!=null&&+txt===Math.floor(raw)&&txt!==want?'반올림해요. 소수점 아래 첫째 자리 숫자가 5 이상이면 올려요.':t>=2?'멈춘 초시계의 숫자를 다시 봐요. 반올림해 일의 자리까지 써요.':'초시계에 멈춘 숫자와 달라요. 다시 봐요.']}
+ else if(R0.dec&&txt.indexOf('.')<0&&+txt===Math.floor(+R0.v))UI.fb[row]=[0,'소수점 아래 첫째 자리까지 써요. 화면의 숫자를 그대로 써요.'];
  else{UI.fb[row]=[0,t>=2?'반짝이는 화면의 숫자를 한 자리씩 견주어 써요.':'화면의 숫자와 달라요. 다시 봐요.'];if(t>=2)UI.mq.hl=true}
  save();render()}
 function rowRec(row){const r=R(),R0=ROWS[row],D=UI.draft[row]||{};let ok,wrong=[],key;

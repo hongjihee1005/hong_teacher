@@ -16,6 +16,10 @@ function mini(x,y,t,sz){sz=sz||20;const w=t.length*sz*.95+16;return '<g><rect x=
 function qmark(x,y,col){return '<g'+an('lb-a-pop',.2)+'><circle cx="'+x+'" cy="'+y+'" r="28" fill="var(--w-label)" stroke="'+(col||'var(--lb-sci)')+'" stroke-width="3" stroke-dasharray="6 5"/><text x="'+x+'" y="'+(y+12)+'" text-anchor="middle" font-size="34" font-weight="800" fill="'+(col||'var(--lb-sci-ink)')+'">?</text></g>'}
 function hand(x,y,rot,s,glove){const sk=glove?'#FFFFFF':'#F2C6A0',ss=glove?'#9AA6B2':'#B9875F';return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+') scale('+(s||1)+')"><path d="M-30 -14 Q-8 -24 18 -18 L40 -16 Q48 -15 47 -9 Q46 -4 38 -4 L22 -4 Q30 2 26 9 Q22 15 10 13 L-30 14Z" fill="'+sk+'" stroke="'+ss+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M-30 -14 L-62 -14 L-62 14 L-30 14Z" fill="#5C8FCB" stroke="#3D6A9C" stroke-width="2"/></g>'}
 function shadow(cx,y,rx){return '<ellipse cx="'+cx+'" cy="'+y+'" rx="'+rx+'" ry="7" fill="var(--w-shadow)"/>'}
+/* 초시계(실험 4·5: 걸린 시간 재기). txt '07.23' · on 숫자를 밝게 */
+function stopwatch(x,y,txt,on,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><rect x="-8" y="-82" width="16" height="16" rx="3" fill="#7F8C99"/><circle r="70" fill="#F4F6F8" stroke="#3B4650" stroke-width="7"/><rect x="-56" y="-26" width="112" height="52" rx="8" fill="#16241B"/>'+
+ '<text x="0" y="14" text-anchor="middle" font-size="34" font-weight="800" font-family="ui-monospace,Menlo,Consolas,monospace" fill="'+(on?'#8EF0B2':'#5E8A6E')+'">'+txt+'</text></g>'}
+function swTxt(sec){const cs=Math.max(0,Math.floor((sec||0)*100)),a=Math.floor(cs/100),c=cs%100;return (a<10?'0':'')+a+'.'+(c<10?'0':'')+c}
 function rnd(i,s){const h=Math.sin(i*12.9898+(s||0)*78.233)*43758.5453;return h-Math.floor(h)}
 function clockArt(x,y,t,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><circle r="34" fill="#FFFFFF" stroke="#2A3342" stroke-width="5"/><path d="M0 0 V-22 M0 0 L15 8" stroke="#2A3342" stroke-width="4" stroke-linecap="round"/><circle r="3.5" fill="#2A3342"/>'+(t?'</g>'+mini(x,y+58*s,t,18):'</g>')}
 /* ───────── 실험복·보안경·장갑 ───────── */
@@ -252,5 +256,6 @@ function itemArt(k){const sc=(sv,s,y)=>'<g transform="translate(0 '+(y||0)+') sc
   tweez:tweezArt(0,52,20),
   cobalt:coPaper(-54,-40,30,80)+coPaper(-10,-40,30,80)+coPaper(34,-40,30,80),
   tape:'<circle r="38" fill="#EEF4F8" stroke="#9FB3BF" stroke-width="3"/><circle r="18" fill="var(--w-label)" stroke="#9FB3BF" stroke-width="3"/>',
-  lime:sc(limeJar(0,0,{}),.7,40)};
+  lime:sc(limeJar(0,0,{}),.7,40),
+  watch2:stopwatch(-42,8,'00.00',0,.5)+stopwatch(42,8,'00.00',0,.5)};
  return A[k]||''}
