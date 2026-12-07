@@ -37,7 +37,7 @@ function boardOf(b) { b = b || {}; return b.pos !== undefined ? (typeof b.pos ==
 function okName(s, n) { if (!/^[a-hj-t]\d{1,2}$/.test(s)) return false; const i = GO.idx(s, n); return i >= 0 && i < n * n && GO.name(i, n) === s; }
 function checkMarks(where, m, n) { Object.keys(m || {}).forEach(k => { if (!/^\d+$/.test(k) && !okName(k, n)) bad(where, '표시 점 이름이 판 밖 ' + k + ' (' + n + '줄)'); }); }
 function checkTask(where, T) {
-  if (!T || !/^(click|pick|stone|game)$/.test(T.type)) return bad(where, '문제 종류가 없음');
+  if (!T || !/^(click|pick|stone|game|line)$/.test(T.type)) return bad(where, '문제 종류가 없음');
   if (!T.q) bad(where, '질문 글이 없음');
   if (T.type === 'game') return;
   const p = boardOf(T.board), n = GO.sizeOf(p);
@@ -58,11 +58,29 @@ function checkTask(where, T) {
   } else if (T.type === 'pick') {
     if (!Array.isArray(T.opts) || T.opts.length < 2) bad(where, '보기가 모자람');
     else { if (new Set(T.opts).size !== T.opts.length) bad(where, '보기가 겹침 ' + T.opts.join('/')); if (T.opts.indexOf(T.ans) < 0) bad(where, '정답이 보기에 없음: ' + T.ans + ' / ' + T.opts.join(',') + ' — ' + T.q); }
+  } else if (T.type === 'line') {
+    if (typeof T.good !== 'function' || typeof T.reply !== 'function' || typeof T.done !== 'function') return bad(where, 'line 함수가 없음');
+    /* 첫 좋은 수만이 아니라 좋은 수 아무거나 골라 끝까지 따라가 봄 */
+    for (let rep = 0; rep < 3; rep++) {
+      let q = p.slice(), ko = T.ko ? GO.idx(T.ko, n) : -1, cap = 0, ok = false;
+      for (let k = 0; k < 40; k++) {
+        const g = T.good(q, ko); if (!g.length) { bad(where, 'line: 좋은 수가 없음 ' + GO.str(q, n) + ' — ' + T.q); break; }
+        const s = g[Math.floor(Math.random() * g.length)];
+        if (!okName(s, n)) { bad(where, 'line: 점 이름 ' + s); break; }
+        const r = GO.play(q, n, GO.idx(s, n), 'b', ko); if (r.err) { bad(where, 'line: 좋은 수에 놓을 수 없음 ' + s + ' ' + r.err + ' ' + GO.str(q, n)); break; }
+        q = r.p; ko = r.ko; cap += r.cap.length;
+        if (T.done(q, cap)) { ok = true; break; }
+        const w = T.reply(q, ko, GO.idx(s, n)); if (w < 0) continue;
+        const rw = GO.play(q, n, w, 'w', ko); if (rw.err) { bad(where, 'line: 백 대답을 둘 수 없음 ' + GO.name(w, n)); break; }
+        q = rw.p; ko = rw.ko;
+      }
+      if (!ok) { bad(where, 'line: 끝나지 않음 ' + T.q + ' ' + GO.str(p, n)); break; }
+    }
   } else if (T.type === 'stone') {
     if (!T.good || !T.good.length) return bad(where, '좋은 점이 없음');
     T.good.forEach(s => {
       if (!okName(s, n)) return bad(where, '좋은 점 이름이 이상함 ' + s);
-      const r = GO.play(p, n, GO.idx(s, n), 'b');
+      const r = GO.play(p, n, GO.idx(s, n), 'b', T.ko ? GO.idx(T.ko, n) : undefined);
       if (r.err) return bad(where, '좋은 점에 놓을 수 없음 ' + s + ' (' + r.err + ') — ' + T.q);
       const m = /(\d+)개를 따냈어요/.exec(T.ok || '');
       if (m && r.cap.length !== +m[1]) bad(where, '따낸 수가 다름: 글 ' + m[1] + ' · 실제 ' + r.cap.length + ' — ' + GO.str(p, n));
