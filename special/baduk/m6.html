@@ -3154,7 +3154,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
       }
       if (T.type === 'click') {
         if (ans.indexOf(s) >= 0) {
-          if (found[s]) return; found[s] = 1;
+          if (found[s]) return; found[s] = 1; delete hintMarks[s];
           if (!T.all || ans.every(function (a) { return found[a]; })) finish();
           else { fb.className = 'cs-fb cs-good'; fb.innerHTML = '좋아요! <b>' + Object.keys(found).length + '</b> / ' + ans.length + '개 찾았어요.'; show({}); }
         } else wrong(T.why ? T.why(s) : { text: '그 점이 아니에요.', marks: objOf(s, 'bad') });
