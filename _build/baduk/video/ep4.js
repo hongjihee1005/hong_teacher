@@ -12,6 +12,9 @@
   var LAD9 = [['c3', 'b'], ['d2', 'b'], ['e2', 'b'], ['d3', 'w']];
   var NET = [['d5', 'b'], ['e4', 'b'], ['f4', 'b'], ['d6', 'b'], ['e5', 'w'], ['g7', 'w']];
   var NET2 = [['f5', 'b'], ['e4', 'b'], ['d4', 'b'], ['f6', 'b'], ['e5', 'w'], ['b8', 'w']];
+  var SNAP7 = [['a3', 'b'], ['b3', 'b'], ['c3', 'b'], ['c2', 'b'], ['a2', 'w'], ['b2', 'w'], ['c1', 'w'], ['d1', 'w']];
+  var SNAP7X = SNAP7.concat([['a1', 'w']]);
+  var SNAP7B = [['b3', 'b'], ['c3', 'b'], ['d3', 'b'], ['a2', 'b'], ['d2', 'b'], ['a1', 'b'], ['b2', 'w'], ['c2', 'w'], ['d1', 'w'], ['e1', 'w']];
 
   window.EP = {
     no: 4, title: '양단수·축·장문',
@@ -174,6 +177,60 @@
           { at: 12, put: ['e6', 'w'], unlib: ['e6'] }, { at: 12.6, libs: ['e7'], of: 'e5' },
           { at: 13.4, put: ['e7', 'b'], unlib: ['e7'] }, { at: 14.1, cap: ['d5', 'e5', 'e6'] },
           { at: 14.1, count: { label: '흑이 따낸 돌', n: 3 } }] },
+
+      /* ---------- 4. 환격 ---------- */
+      { dur: 4, card: { k: '4. 환격', t: '한 점 주고 더 많이 잡아요' } },
+
+      { dur: 15, head: '먹여치기', text: '별 백돌의 활로는 2개예요.', stones: SNAP7,
+        count: 'libs', countLabel: '별 백돌 활로', countAt: .8, redAtOne: true,
+        steps: [{ at: 0, marks: { b2: 'star' } }, { at: .8, libs: ['a1', 'b1'], of: 'b2' },
+          { at: 4.6, put: ['b1', 'b'], unlib: ['b1'] }, { at: 5.3, ring: ['b1'], ringColor: '#16A34A' },
+          { at: 5.4, text: '흑이 <em>일부러</em> 따낼 수 있는 곳에 들어가요. <em>먹여치기</em>예요.' },
+          { at: 11.6, ring: null, put: ['a1', 'w'], unlib: ['a1'] }, { at: 12.3, cap: ['b1'] },
+          { at: 12.3, count2: { label: '백이 따낸 돌', n: 1 } }] },
+
+      { dur: 15.5, head: '환격', text: '백이 한 점을 따냈지만, 활로가 <em>1개뿐</em>이에요.', stones: SNAP7X,
+        count: 'libs', countLabel: '백 덩어리 활로', countAt: .5, redAtOne: true,
+        steps: [{ at: 0, marks: { b2: 'star' } }, { at: .5, libs: ['b1'], of: 'b2' },
+          { at: 7.2, put: ['b1', 'b'], unlib: ['b1'] }, { at: 7.9, cap: ['a1', 'a2', 'b2'], unmark: ['b2'] },
+          { at: 7.9, count: { label: '흑이 따낸 돌', n: 3 } },
+          { at: 7.9, text: '다시 두어 <em>3개</em>를 되따냈어요. <em>환격</em>이에요!' }] },
+
+      { dur: 15, head: '다른 모양', text: '먹여치면 백이 따내고, 흑이 <em>다시</em> 두어요.', stones: SNAP7B,
+        steps: [{ at: 0, marks: { b2: 'star' } },
+          { at: 1.6, put: ['c1', 'b'] }, { at: 2.2, ring: ['c1'], ringColor: '#16A34A' },
+          { at: 3.8, ring: null, put: ['b1', 'w'] }, { at: 4.5, cap: ['c1'] },
+          { at: 6.2, put: ['c1', 'b'] }, { at: 6.9, cap: ['b1', 'b2', 'c2'], unmark: ['b2'] },
+          { at: 6.9, count: { label: '흑이 따낸 돌', n: 3 } },
+          { at: 8, text: '한 점을 주고 <em>3개</em>를 되따냈어요!' }] },
+
+      { dur: 17.5, head: '자주 하는 실수', text: '반대쪽 활로에 먹여치면?', stones: SNAP7,
+        steps: [{ at: 0, marks: { b2: 'star' } }, { at: .6, libs: ['a1', 'b1'], of: 'b2' },
+          { at: 1.6, put: ['a1', 'b'], unlib: ['a1'] },
+          { at: 3.2, put: ['b1', 'w'], unlib: ['b1'] }, { at: 3.9, cap: ['a1'] },
+          { at: 4.4, libs: ['a1', 'd2', 'e1'], of: 'b2', stagger: .3, count: 'libs' },
+          { at: 4.4, text: '백이 따내며 <em>이어져</em> 활로 3개!' },
+          { at: 10.8, remove: ['b1'], libs: [], count: null, marks: { b2: 'star', a1: 'x', b1: 'ok' } },
+          { at: 10.8, text: '백이 <em>이어 살 수 없는</em> 쪽에 먹여쳐요.' }] },
+
+      { dur: 16, head: '생각해 볼까요?', text: '별 백돌을 환격으로 잡아요. 먹여칠 자리는 어디일까요?', n: 9,
+        stones: [['c3', 'b'], ['d3', 'b'], ['e3', 'b'], ['f3', 'b'], ['g3', 'b'], ['c2', 'b'], ['g2', 'b'], ['d1', 'b'],
+          ['d2', 'w'], ['e2', 'w'], ['f2', 'w'], ['g1', 'w'], ['h1', 'w']],
+        think: { at: 1.5, sec: 4 },
+        steps: [{ at: 0, marks: { e2: 'star' } },
+          { at: 9, put: ['f1', 'b'] }, { at: 9.6, ring: ['f1'], ringColor: '#16A34A' },
+          { at: 9, text: '여기에 먹여치면 <em>4개</em>를 되따내요.' },
+          { at: 11, ring: null, put: ['e1', 'w'] }, { at: 11.7, cap: ['f1'] },
+          { at: 13, put: ['f1', 'b'] }, { at: 13.7, cap: ['d2', 'e1', 'e2', 'f2'], unmark: ['e2'] },
+          { at: 13.7, count: { label: '흑이 따낸 돌', n: 4 } }] },
+
+      { dur: 16, head: '생각해 볼까요?', text: '먹여친 흑돌을 백이 따냈어요. 흑은 어디에 둘까요?',
+        stones: [['d3', 'b'], ['e3', 'b'], ['f3', 'b'], ['d2', 'b'], ['g2', 'b'], ['g1', 'b'],
+          ['e2', 'w'], ['f2', 'w'], ['f1', 'w'], ['c1', 'w'], ['d1', 'w']],
+        think: { at: 1.5, sec: 4 },
+        steps: [{ at: 8.5, put: ['e1', 'b'] }, { at: 9.2, cap: ['e2', 'f1', 'f2'] },
+          { at: 9.2, ring: ['e1'], ringColor: '#16A34A', count: { label: '흑이 따낸 돌', n: 3 } },
+          { at: 9.2, text: '따낸 바로 그 자리! 백돌 <em>3개</em>를 되따내요.' }] },
 
       /* ---------- 정리 퀴즈 ---------- */
       { dur: 4, card: { k: '정리 퀴즈', t: '배운 기술로 풀어 봐요' } },
