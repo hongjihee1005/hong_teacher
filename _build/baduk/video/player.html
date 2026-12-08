@@ -91,7 +91,9 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F5EFE3
     var R = S * .46;
     Object.keys(st.libs).forEach(function (k) { var q = xy(k), a = st.libs[k]; h.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (R * .42 * (.6 + .4 * a)) + '" fill="#2563EB" opacity="' + (.9 * a) + '" stroke="#fff" stroke-width="5"/>'); });
     Object.keys(st.xs).forEach(function (k) { var q = xy(k), a = st.xs[k], d = R * .45; h.push('<g opacity="' + a + '" stroke="#DC2626" stroke-width="12" stroke-linecap="round"><line x1="' + (q[0] - d) + '" y1="' + (q[1] - d) + '" x2="' + (q[0] + d) + '" y2="' + (q[1] + d) + '"/><line x1="' + (q[0] + d) + '" y1="' + (q[1] - d) + '" x2="' + (q[0] - d) + '" y2="' + (q[1] + d) + '"/></g>'); });
-    Object.keys(st.libs2).forEach(function (k) { var q = xy(k), a = st.libs2[k]; h.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (R * .42 * (.6 + .4 * a)) + '" fill="#DC2626" opacity="' + (.9 * a) + '" stroke="#fff" stroke-width="5"/>'); });
+    Object.keys(st.libs2).forEach(function (k) { var q = xy(k), a = st.libs2[k], r = R * .42 * (.6 + .4 * a);
+      if (st.libs[k]) { h.push('<path d="M' + q[0] + ' ' + (q[1] - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + q[0] + ' ' + (q[1] + r) + 'Z" fill="#DC2626" opacity="' + (.9 * a) + '" stroke="#fff" stroke-width="5"/>'); return; } /* 함께 쓰는 활로: 왼쪽 파랑 · 오른쪽 빨강 반쪽씩 */
+      h.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '" fill="#DC2626" opacity="' + (.9 * a) + '" stroke="#fff" stroke-width="5"/>'); });
     function stone(k, s, gone) {
       var q = xy(k), a = s.a, sc = gone ? 1 + .25 * s.lift : .7 + .3 * a, dy = gone ? -40 * s.lift : -18 * (1 - a);
       h.push('<g opacity="' + a + '" transform="translate(' + q[0] + ' ' + (q[1] + dy) + ') scale(' + sc + ')"><circle cx="4" cy="7" r="' + R + '" fill="rgba(0,0,0,.28)"/><circle r="' + R + '" fill="url(#g' + (s.c === 'b' ? 'B' : 'W') + ')"' + (s.c === 'w' ? ' stroke="#9C978C" stroke-width="2"' : '') + '/></g>');
@@ -107,7 +109,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F5EFE3
       else if (v === 'x') { d = R * .45; h.push('<g opacity="' + a + '" stroke="#DC2626" stroke-width="12" stroke-linecap="round"><line x1="' + (q[0] - d) + '" y1="' + (q[1] - d) + '" x2="' + (q[0] + d) + '" y2="' + (q[1] + d) + '"/><line x1="' + (q[0] + d) + '" y1="' + (q[1] - d) + '" x2="' + (q[0] - d) + '" y2="' + (q[1] + d) + '"/></g>'); }
       else if (v === 'ok') { h.push('<circle opacity="' + a + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (R * .45) + '" fill="none" stroke="#16A34A" stroke-width="10"/>'); }
     });
-    if (st.ring && st.ring.pts) st.ring.pts.forEach(function (k) { var q = xy(k); h.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (R + 14) + '" fill="none" stroke="' + st.ring.c + '" stroke-width="9" opacity="' + st.ring.a + '" stroke-dasharray="' + (st.ring.c === '#DC2626' ? '18 10' : 'none') + '"/>'); });
+    if (st.ring && st.ring.pts) st.ring.pts.forEach(function (k) { var q = xy(k); h.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + Math.min(R + 14, M - 8) + '" fill="none" stroke="' + st.ring.c + '" stroke-width="9" opacity="' + st.ring.a + '" stroke-dasharray="' + (st.ring.c === '#DC2626' ? '18 10' : 'none') + '"/>'); });
     if (st.label) { var q = xy(st.label.pt), w = st.label.t.length * 46 + 50, y = q[1] - 2 * S - 35; if (y < 10) y = q[1] + R + 26; h.push('<g opacity="' + st.label.a + '"><rect x="' + (q[0] - w / 2) + '" y="' + y + '" width="' + w + '" height="70" rx="35" fill="#DC2626"/><text x="' + q[0] + '" y="' + (y + 49) + '" text-anchor="middle" font-size="42" font-weight="800" fill="#fff" font-family="PT,sans-serif">' + st.label.t + '</text></g>'); }
     return h.join('');
   }
