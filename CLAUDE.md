@@ -321,6 +321,7 @@ grade1/ … grade6/
   펼친 모서리가 튀어나오는 귀·꼬리는 볼록한 종이 모서리를 접으면 늘 안쪽에 떨어지므로 '날개를 먼저 접어 내리고 그 끝을 다시 바깥으로' 접어야 함(`geo.py`의 `fk`(남는 쪽 점으로 고르는 접기)·`onto`(점을 점에 맞추는 접는 선)).
 - **`g1~g6.html`을 직접 고치지 마세요.** 원본은 `_build/origami/`입니다: 작품 `models_gN.py`(설명 문장과 그림 좌표 — 접는 선에 대해 점을 뒤집는 `geo.py` 도구로 계산), 그림 엔진 `engine.js`, 화면 `page.html`·`page.css`·`svg.css`·`app.js`, 학년별 머리말·약속은 `build.py`의 `GRADES`.
   고친 뒤 `python3 _build/origami/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 그림만 확인하려면 `cd _build/origami && python3 preview.py g1,g2 /tmp/보기.html`.
+- **사실적인 종이 그림(2026-12-08 선생님이 연하게·가운데·진하게 중 가운데를 고름):** `engine.js`의 `Paper`가 면마다 대각선 빛 그러데이션(밝게 1.2 → 어둡게 .84)·종이 결(잡음 필터 .09)·얇은 그림자(dx 1.4·dy 2.4·흐림 1.7·.3)를 넣고 테두리는 그 종이 색을 진하게, 접었다 편 자국 `L`은 어두운 골 + 밝은 줄 두 겹. 그림 id는 그림마다 `og<번호>` 앞글자(한 쪽에 엔진을 둘 넣으면 앞글자를 바꿀 것).
 - 그림 요소: 면 `P`(색 'c'·'c2' 겉, 'w'·'w2' 흰 면), 골짜기 접기 `V`(파란 점선), 산 접기 `M`(빨간 점·선), 화살표 `A`/뒤로 `B`/접었다 펴기 `U`, 자르기 `C`, 뒤집기 `FLIP`. 단계에 `fit=True`면 그림을 화면에 맞게 키웁니다(학처럼 모양이 길어지는 작품).
 - 메뉴 아이콘 🧸(teddy)·🦢(origami)는 `_build/theme/icons.js`에 추가했습니다.
 
