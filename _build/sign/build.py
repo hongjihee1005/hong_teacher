@@ -91,6 +91,8 @@ def build():
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '전자서명(그림)을 선생님 구글 드라이브에 모으는 교실 도구입니다.') + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
     s = rd(LT / 'page.html')
     for k, v in rep.items(): s = s.replace(k, v)
+    # 브라우저 자동 번역이 우리말을 엉뚱하게 바꾸지 않게(도장 만들기와 같은 문제, 2026-12-09)
+    s = s.replace('<html ', '<html translate="no" ', 1).replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="google" content="notranslate">', 1)
     js = 'window.SG_CODE=' + json.dumps(code, ensure_ascii=False).replace('</', '<\\/') + ';\n'
     s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', js + rd(LT / 'common.js')).replace('{APP}', rd(HERE / 'sign.js'))
     out = ROOT / 'sign' / 'index.html'
