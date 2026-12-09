@@ -84,7 +84,7 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
   $('#tpFix').open=false;summary()}
  function summary(){const i=st.info,el=$('#tpSum');if(!i){el.innerHTML='<p class="lt-msg">양식을 살펴보는 중…</p>';return}
   const {choicesIn,role}=T();const doc=st.doc||(st.gs?{tables:[]}:null);
-  const KIND={hwpx:'한글(HWPX)',pdf:'PDF',xlsx:'엑셀',gsheet:'구글 시트'}[st.kind];const R=[];let n=0,k=0,names=[],who='',ch=[],chFrom='',warn='',multi=false;
+  const KIND={hwpx:'한글(HWPX)',pdf:'PDF',xlsx:'엑셀',gsheet:'구글 시트'}[st.kind];const R=[];let n=0,k=0,names=[],who='',ch=[],chFrom='',warn='',multi=false,grid=null,staff=false;
   if(i.mode==='roster'&&i.list){const L=i.list;const per=Math.max(1,...L.map(s=>s.signs.length));k=per;
    n=L.length;const nums=L.map(s=>s.nv).filter(v=>v!=null);names=L.filter(s=>s.name&&nz(s.name.text)).map(s=>({no:s.nv,name:s.name.text.trim()}));
    if(!n)warn='서명 넣을 줄을 찾지 못했어요. 아래 \'미리 보기 · 자리 바로잡기\'를 열어 표의 칸 이름(번호·이름·서명)을 눌러 정해 주세요.';
@@ -96,6 +96,9 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
    if(PG){const labs=PG.pk.map(c=>T().pkLab(i.T,i.set,c)).filter(Boolean);k=1;multi=true;ch=labs;chFrom='표의 칸 이름';
     R.push(['📅','고를 칸',`<b>${labs.length}개</b> — ${labs.map(x=>'<b>'+esc(x)+'</b>').join(' · ')}<br><small>'서명' 칸이 없는 표예요. 서명하는 분이 해당하는 칸을 고르면(여러 개 가능) <b>그 줄의 고른 칸에만</b> 서명을 넣어요.</small>`])}
    else R.push(['🔁','한 사람의 서명 칸',per>1?`<b>${per}칸</b> — 같은 서명을 ${per}번 넣어요 (모두 최대 <b>${n*per}개</b>)`:'<b>1칸</b>']);
+   const rows=L.map(s=>[s.nv!=null?String(s.nv):'',s.name?s.name.text.trim():'']).filter(r=>r[0]||r[1]);
+   if(rows.length&&rows.some(r=>r[1])){const nh=head('name');grid={h:PG?ch.slice():['서명'],rows,pk:!!PG,nh:nh&&nh.length<=12?nh:'이름'}}
+   staff=!g.some(G=>G.no!=null||G.who!=null)&&names.length>0;
    if(names.length)R.push(['👥','표에 적힌 이름',`<b>${names.length}명</b> <label class="sg-tpck"><input type="checkbox" id="tpUseNames" checked> 학생 명단으로 쓰기</label>`])}
   else if(i.mode==='roster'&&i.spots){const nos=[...new Set(i.spots.map(s=>s.no))];n=nos.length;k=n?Math.round(i.spots.length/n):0;
    if(!n)warn='서명 줄을 찾지 못했어요. 아래 \'미리 보기 · 자리 바로잡기\'에서 \'서명 줄 직접 정하기\'로 정해 주세요.';
@@ -104,11 +107,12 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
    R.push(['📄','양식 짜임','<b>한 사람에 한 장</b>(회신서·동의서) — 서명한 사람마다 한 부씩 만들어요']);R.push(['✍️','한 장의 서명 자리',k?`<b>${k}곳</b>${k>1?' — 같은 서명을 모두에':''}`:'<b>0곳</b>']);
    if(i.ph&&i.ph.filter(x=>x!=='서명').length)R.push(['🔤','바꿔 넣을 글',i.ph.filter(x=>x!=='서명').map(x=>'{'+esc(x)+'}').join(' ')])}
   const tx=textOf(doc);if(!ch.length&&tx&&!multi){ch=choicesIn(tx);if(ch.length)chFrom='양식의 □ 표시'}
-  if(!who&&/보호자|학부모/.test(tx))who='보호자';
+  if(!who&&/보호자|학부모/.test(tx))who='보호자';if(who)staff=false;
   if(!multi)R.push(['☑️','고르는 칸',ch.length?`${ch.map(c=>'<b>'+esc(c)+'</b>').join(' / ')} <small>(${esc(chFrom)})</small>`:'없음 — 서명만 받아요']);
-  R.push(['🧑','서명하는 분',who?`'${esc(who)}' 칸이 있어 <b>보호자 이름</b>도 받아요`:'이름 칸 없음 — 기본값(보호자 이름)으로 받아요']);
+  if(staff)R.push(['🧑','서명하는 분',`번호·보호자 칸이 없어 <b>동료 교사·어른(이름만)</b>으로 받아요 — 서명하는 화면에 번호·보호자 칸이 나오지 않아요`]);
+  else R.push(['🧑','서명하는 분',who?`'${esc(who)}' 칸이 있어 <b>보호자 이름</b>도 받아요`:'이름 칸 없음 — 기본값(보호자 이름)으로 받아요']);
   const title=titleOf(st.doc,st.kind==='gsheet'?st.gs.title:st.name,i.set&&i.set.head);
-  st.guess={title,n,k,ch,multi,who:who?'보호자 이름':null,names};
+  st.guess={title,n,k,ch,multi,grid,aud:staff?'staff':'',who:who?'보호자 이름':null,names};
   el.innerHTML=`<p class="sg-tpf">📄 <b>${esc(st.name)}</b> <span>${KIND} · ${i.mode==='roster'?(multi?'명단형 · 칸 고르기(이름 줄 × 고를 칸)':'명단형(한 장에 여러 명)'):'개별형(한 사람에 한 장)'}</span></p>
    <ul class="sg-tpl">${R.map(r=>`<li><span class="i">${r[0]}</span><span class="k">${r[1]}</span><span class="v">${r[2]}</span></li>`).join('')}</ul>
    ${warn?`<p class="lt-msg bad">${warn}</p>`:''}
@@ -119,7 +123,7 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
   $('#tpYes').onclick=confirmIt}
  function confirmIt(){const G=st.guess||{};st.ok=true;st.tpl={kind:st.kind,mode:st.mode,name:st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name,n:G.n||0,k:G.k||0,set:st.info&&st.info.set||null};
   if(st.gs){st.tpl.url=st.gs.url;st.tpl.gid=st.gs.gid}
-  api.prefill({title:G.title,n:st.mode==='roster'?G.n:0,ch:G.ch,multi:!!G.multi,who:G.who,names:$('#tpUseNames')&&$('#tpUseNames').checked?G.names:null});
+  api.prefill({title:G.title,n:st.mode==='roster'?G.n:0,ch:G.ch,multi:!!G.multi,aud:G.aud||'',grid:G.grid||null,who:G.who,names:$('#tpUseNames')&&$('#tpUseNames').checked?G.names:null});
   fields(true);$('#tpOkL').hidden=false;$('#tpOk').checked=true;$('#tpH3').textContent='③ 서명 받기 내용 (양식에서 채운 것을 확인하고 고쳐요)';
   $('#tpOkT').textContent=`양식 '${st.tpl.name}'의 서명 자리(${st.mode==='roster'?(G.multi?G.n+'줄 × 고를 칸 '+G.ch.length+'개':G.n+'줄 × '+(G.k||1)+'칸'):(G.k||0)+'곳, 한 사람에 한 장'})를 확인했어요.`;
   $('#tcFields').scrollIntoView({behavior:'smooth'})}

@@ -9,7 +9,7 @@
    코드를 고쳤다면 [배포] → [배포 관리] → 연필 → 버전 '새 버전'으로 다시 배포해야 바뀐 것이 적용돼요. */
 const KEY = '여기에-관리-비밀번호';
 
-const VER = 3;
+const VER = 4;
 const MAXLEN = 400000;          // 서명 그림(base64) 최대 글자 수 — 약 300KB
 const HEAD = ['받은 시각', '번호', '학생 이름', '서명한 분', '고른 것', '서명 파일 ID', '서명'];
 const NCOL = 6;                 // 읽는 칸(서명 그림 칸 G는 보기용)
@@ -46,6 +46,7 @@ function doPost(e) {
     if (d.a === 'del') return out_(del_(d.f));
     if (d.a === 'peek') return out_(peek_(d.url, d.gid));
     if (d.a === 'tosheet') return out_(tosheet_(d));
+    if (d.a === 'place') return out_(place_(d));
     return out_({ ok: false, msg: '모르는 요청이에요.' });
   } catch (err) { return out_({ ok: false, msg: '처리하지 못했어요. (' + err.message + ')' }); }
 }
@@ -99,9 +100,12 @@ function save_(x) {
     ch: (Array.isArray(x.ch) ? x.ch : []).map(function (c) { return clip_(c, 30); }).filter(String).slice(0, 12), multi: !!x.multi,
     keep: clip_(x.keep, 300), n: Math.max(0, Math.min(99, Number(x.n) || 0)),
     open: x.open === undefined ? (old.open === undefined ? true : old.open) : !!x.open, at: old.at || Date.now(),
-    tpl: x.tpl === undefined ? (old.tpl || null) : tpl_(x.tpl)
+    tpl: x.tpl === undefined ? (old.tpl || null) : tpl_(x.tpl),
+    aud: x.aud === undefined ? (old.aud || '') : (x.aud === 'staff' ? 'staff' : ''), gl: old.gl || 0
   };
-  PropertiesService.getScriptProperties().setProperty('f_' + id, JSON.stringify(f));
+  const P = PropertiesService.getScriptProperties();
+  if (x.grid !== undefined) { const g = grid_(x.grid); if (g) { P.setProperty('g_' + id, JSON.stringify(g)); f.gl = g.rows.length; } else { P.deleteProperty('g_' + id); f.gl = 0; } }
+  P.setProperty('f_' + id, JSON.stringify(f));
   const b = base_(); sheet_(b, f); sub_(b, f);
   return { ok: true, form: f };
 }
@@ -126,7 +130,7 @@ function del_(id) {
   if (sh) { if (b.ss.getSheets().length === 1) b.ss.insertSheet('안내'); b.ss.deleteSheet(sh); }
   const p = PropertiesService.getScriptProperties(), fid = p.getProperty('d_' + f.id);
   if (fid) { try { DriveApp.getFolderById(fid).setTrashed(true); } catch (err) {} }
-  p.deleteProperty('d_' + f.id); p.deleteProperty('f_' + f.id);
+  p.deleteProperty('d_' + f.id); p.deleteProperty('f_' + f.id); p.deleteProperty('g_' + f.id);
   return { ok: true };
 }
 
@@ -223,7 +227,31 @@ function allForms_() {
   const all = PropertiesService.getScriptProperties().getProperties();
   return Object.keys(all).filter(function (k) { return /^f_[a-z0-9]{8}$/.test(k); }).map(function (k) { return JSON.parse(all[k]); });
 }
-function pub_(f) { return { id: f.id, t: f.t, body: f.body, who: f.who, ch: f.ch, multi: !!f.multi, keep: f.keep, open: f.open }; }
+function pub_(f) {
+  let grid = null;
+  if (f.gl) { try { grid = JSON.parse(PropertiesService.getScriptProperties().getProperty('g_' + f.id) || 'null'); } catch (err) { grid = null; } }
+  return { id: f.id, t: f.t, body: f.body, who: f.who, ch: f.ch, multi: !!f.multi, keep: f.keep, open: f.open, aud: f.aud || '', grid: grid };
+}
+/* 서명하는 화면에 보여 줄 표: {h:[누를 칸 이름], rows:[[번호, 이름]], pk:고를 칸인지} */
+function grid_(g) {
+  if (!g || typeof g !== 'object' || !Array.isArray(g.h) || !Array.isArray(g.rows)) return null;
+  const o = { h: g.h.slice(0, 16).map(function (x) { return clip_(x, 24); }), pk: !!g.pk, nh: clip_(g.nh, 12),
+    rows: g.rows.slice(0, 120).map(function (r) { return [clip_(r && r[0], 4), clip_(r && r[1], 20)]; }).filter(function (r) { return r[0] || r[1]; }) };
+  if (!o.h.length || !o.rows.length) return null;
+  return JSON.stringify(o).length < 8000 ? o : null;
+}
+/* d = {f, url, gid, items:[{r, c, png}]} — 선생님이 직접 놓은 자리에 서명 그림 */
+function place_(d) {
+  const f = form_(d.f); if (!f) return { ok: false, msg: '서명 받기를 찾지 못했어요.' };
+  const ss = book_(d.url), sh = tab_(ss, d.gid); let n = 0;
+  (d.items || []).slice(0, 400).forEach(function (it) {
+    const r = Number(it.r), c = Number(it.c), png = String(it.png || '');
+    if (!(r >= 0 && r < 2000 && c >= 0 && c < 200)) return;
+    if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(png) || png.length > MAXLEN) return;
+    picCell_(sh.getRange(r + 1, c + 1), png, sh); n++;
+  });
+  return { ok: true, n: n, url: ss.getUrl() + '#gid=' + sh.getSheetId() };
+}
 function base_() {
   const p = PropertiesService.getScriptProperties();
   let folder = null, ss = null;

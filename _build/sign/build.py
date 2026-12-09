@@ -58,12 +58,14 @@ BODY = '''<div id="tcWrap">
 <label class="lt-lab" for="fBody">안내 글 (서명하는 분이 읽을 내용)</label>
 <textarea class="lt-in" id="fBody" maxlength="3000" placeholder="예: 11월 20일(목) 3학년 현장 체험 학습(○○ 과학관)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요."></textarea>
 <div class="sg-grid" style="margin-top:4px">
+<div><label class="lt-lab" for="fAud">서명하는 분</label><select class="lt-in" id="fAud"><option value="">학생·보호자 (번호·이름)</option><option value="staff">동료 교사·어른 (이름만)</option></select></div>
 <div><label class="lt-lab" for="fChS">고르는 칸</label><select class="lt-in" id="fChS"><option value="">없음 (서명만)</option><option value="동의, 동의하지 않음">동의 / 동의하지 않음</option><option value="참석, 불참">참석 / 불참</option><option value="x">직접 쓰기</option></select>
 <input class="lt-in" id="fCh" placeholder="쉼표로 나눠요: 예) 신청, 신청 안 함" hidden style="margin-top:6px">
 <label class="sg-tpck" id="fMultiL" style="margin-top:6px"><input type="checkbox" id="fMulti"> 여러 개 고를 수 있게 (예: 해당하는 날짜 모두)</label></div>
-<div><label class="lt-lab" for="fWhoS">서명하는 분 이름 칸</label><select class="lt-in" id="fWhoS"><option value="보호자 이름">보호자 이름</option><option value="">없음 (학생이 직접 서명)</option><option value="x">직접 쓰기</option></select>
+<div id="fWhoBox"><label class="lt-lab" for="fWhoS">서명하는 분 이름 칸</label><select class="lt-in" id="fWhoS"><option value="보호자 이름">보호자 이름</option><option value="">없음 (학생이 직접 서명)</option><option value="x">직접 쓰기</option></select>
 <input class="lt-in" id="fWho" placeholder="예: 보호자 이름(관계)" hidden style="margin-top:6px"></div>
-<div><label class="lt-lab" for="fN">우리 반 학생 수</label><input class="lt-in" id="fN" type="number" min="0" max="99" inputmode="numeric" placeholder="예: 25"></div></div>
+<div><label class="lt-lab" for="fN" id="fNL">우리 반 학생 수</label><input class="lt-in" id="fN" type="number" min="0" max="99" inputmode="numeric" placeholder="예: 25"></div></div>
+<label class="sg-tpck sg-gridck" id="fGridL" hidden><input type="checkbox" id="fGrid"> <span>서명하는 화면에 <b>양식의 표</b>를 보여 주고, 서명하는 분이 <b>자기 칸을 눌러</b> 고르게 하기<small id="fGridT"></small></span></label>
 <label class="lt-lab" for="fKeep">개인 정보 안내 (서명 칸 위에 보여요)</label>
 <textarea class="lt-in" id="fKeep" maxlength="300" style="min-height:60px"></textarea>
 <label class="lt-lab" for="fRoster">학생 명단 (고르면 좋아요 · 이 기기에만 저장)</label>
@@ -90,8 +92,9 @@ BODY = '''<div id="tcWrap">
 <div id="sgForm" hidden>
 <section class="lt-card sg-doc"><div class="sg-body" id="sgBody"></div><p class="sg-keep" id="sgKeep"></p></section>
 <section class="lt-card"><h2>1. 누구인지 적어 주세요</h2>
-<div class="sg-grid"><div><label class="lt-lab" for="sgNo">학생 번호</label><input class="lt-in" id="sgNo" inputmode="numeric" maxlength="3" placeholder="예: 7" autocomplete="off"></div>
-<div><label class="lt-lab" for="sgName">학생 이름</label><input class="lt-in" id="sgName" maxlength="20" autocomplete="off"></div>
+<div id="sgGrid" hidden><p class="sg-chh" id="sgGridH"></p><div class="sg-gw"><table class="sg-gt" id="sgGridT"></table></div></div>
+<div class="sg-grid"><div id="sgNoBox"><label class="lt-lab" for="sgNo">학생 번호</label><input class="lt-in" id="sgNo" inputmode="numeric" maxlength="3" placeholder="예: 7" autocomplete="off"></div>
+<div><label class="lt-lab" for="sgName" id="sgNameL">학생 이름</label><input class="lt-in" id="sgName" maxlength="20" autocomplete="off"></div>
 <div id="sgWhoBox"><label class="lt-lab" for="sgWho" id="sgWhoL"></label><input class="lt-in" id="sgWho" maxlength="20" autocomplete="off"></div></div>
 <div id="sgCh" style="margin-top:14px"><h2>고르기</h2><p class="sg-chh"></p><div class="sg-chs" role="group"></div></div></section>
 <section class="lt-card"><h2>2. 아래 칸에 서명해 주세요</h2>

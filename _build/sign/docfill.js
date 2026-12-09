@@ -287,7 +287,8 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
   <div class="lt-row sg-dfx"><button type="button" class="lt-btn sg-dfxl">📊 양식 없이 엑셀 표로 저장 (서명 그림 포함)</button></div>
   <div class="sg-dfm" role="radiogroup" aria-label="양식 종류">
    <label><input type="radio" name="dfm-${f.id}" value="roster" checked><span><b>명단형</b><small>한 장에 반 전체 표</small></span></label>
-   <label><input type="radio" name="dfm-${f.id}" value="each"><span><b>개별형</b><small>학생마다 한 장(회신서 등)</small></span></label></div>
+   <label><input type="radio" name="dfm-${f.id}" value="each"><span><b>개별형</b><small>학생마다 한 장(회신서 등)</small></span></label>
+   <label${SET?' hidden':''}><input type="radio" name="dfm-${f.id}" value="free"><span><b>직접 놓기</b><small>서명을 골라 끌어서 네모로 자리 정하기</small></span></label></div>
   <div class="lt-row"><label class="lt-btn go sg-dffile">📂 양식 파일 고르기<input type="file" accept=".hwpx,.pdf,.xlsx,.hwp,.xls" hidden></label><span class="lt-msg sg-dfname" style="margin:0"></span></div>
   <details class="sg-dfhelp"><summary>양식은 이렇게 준비하면 잘 들어가요</summary><ul>
    <li><b>명단형</b>: 표 맨 윗줄에 '번호'(또는 '이름')와 '서명' 칸 이름이 있으면 저절로 찾아요. '보호자 이름', '동의 여부' 같은 칸도 찾아 채워요. 한 줄에 학생이 둘 이상인 표도 돼요.</li>
@@ -318,6 +319,7 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
  if(ctx.gsheet){kind='gsheet';H=gsTable(ctx.gsheet);file={name:ctx.gsheet.title||'구글 시트'};$('.sg-dfname').textContent=file.name+(ctx.gsheet.tab?' · '+ctx.gsheet.tab:'');set=ctx.set&&ctx.kind==='gsheet'?ctx.set:null;box.querySelectorAll('.sg-dfm label')[1].hidden=true;setTimeout(show,0)}
  if(ctx.file){if(ctx.mode){const r=box.querySelector('.sg-dfm input[value="'+ctx.mode+'"]');if(r)r.checked=true}setTimeout(()=>openFile(ctx.file),0)}
  function show(){gen++;if(!ppl.length&&!SET&&kind!=='gsheet'){msg('아직 받은 서명이 없어요.',1);return}
+  if(mode()==='free')return freePlace();
   if(kind==='gsheet')return hwRoster();
   if(kind==='xlsx'){if(mode()!=='roster'){body().innerHTML='<p class="lt-msg bad">엑셀 양식은 명단형만 넣을 수 있어요. 위에서 \'명단형\'을 골라 주세요.</p>';return}return hwRoster()}
   if(kind==='hwpx')return mode()==='roster'?hwRoster():hwEach();return mode()==='roster'?pdRoster():pdEach()}
@@ -383,6 +385,47 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
   ov.innerHTML=S.filter(s=>s.pi===i).map((s,k)=>{const W=s.w*sc,Hh=s.h*sc,L=(s.x-vb[0])*sc-W/2,T=(P.vp.height-(s.y-vb[1]))*sc-Hh/2;
    if(SET)return `<div class="sp set" style="left:${L}px;top:${T}px;width:${W}px;height:${Hh}px" data-k="${S.indexOf(s)}"><b>✍</b><i>${s.no!=null?s.no+'번':''}</i></div>`;
    return `<div class="sp${s.p?'':' no'}" style="left:${L}px;top:${T}px;width:${W}px;height:${Hh}px" data-k="${S.indexOf(s)}">${s.p?`<img alt="" src="${s.p.img}">`:'<b>×</b>'}<i>${s.p?esc((s.p.no!==''?s.p.no+'번 ':'')+s.p.name):(s.no!=null?s.no+'번 없음':'')}</i></div>`}).join('')})}
+ /* ── 직접 놓기: 서명 하나를 골라 끌어서 네모(표는 칸 묶음)를 만들면 그 자리에, 여러 번 ── */
+ function freePlace(){const my=gen;if(!ppl.length){body().innerHTML='<p class="lt-msg bad">아직 받은 서명이 없어요.</p>';return}
+  let sel=0,ti=0;const places=[];if(!PD){const d=set||H.detect();if(d&&H.tables[d.ti])ti=d.ti}const lab=p=>(p.no!==''?p.no+'번 ':'')+p.name;
+  const tbl=!PD;
+  body().innerHTML=`<p class="sg-dfst">① 아래에서 넣을 서명을 고르고 ② ${tbl?'표에서 칸을 누르거나 여러 칸을 끌어 고르면':'미리 보기에서 끌어서 네모를 그리면'} 그 자리에 서명이 들어가요. 서명을 바꿔 가며 몇 번이든 놓을 수 있고, 놓은 서명을 다시 누르면 빠져요.</p>
+   <div class="sg-fpal" role="listbox" aria-label="넣을 서명">${ppl.map((p,i)=>`<button type="button" class="sg-fp${i?'':' on'}" data-i="${i}" role="option"><img alt="" src="${p.img}"><span>${esc(lab(p))}</span></button>`).join('')}</div>
+   ${tbl&&H.tables.length>1?`<label class="lt-lab">표 고르기</label><select class="lt-in sg-dft">${H.tables.map((t,i)=>`<option value="${i}"${i===ti?' selected':''}>${t.name?esc(t.name):'표 '+(i+1)} (${t.rows}줄 × ${t.cols}칸) ${esc(t.cells.slice(0,3).map(c=>c.text).join(' · ').slice(0,30))}</option>`).join('')}</select>`:''}
+   <p class="sg-dfsum"></p>
+   <div class="lt-row"><button type="button" class="lt-btn go sg-dfgo" disabled>${kind==='gsheet'?'📊 이 구글 시트에 서명 넣기':`💾 서명 넣은 ${{pdf:'PDF',xlsx:'엑셀',hwpx:'한글'}[kind]} 파일 저장`}</button><button type="button" class="lt-btn sg-fclr">놓은 서명 모두 지우기</button></div>
+   ${tbl?'<div class="sg-dftw sg-ftw"><table class="sg-dftab"></table></div>':'<div class="sg-dfpages sg-fpages"></div>'}`;
+  box.querySelectorAll('.sg-fp').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;box.querySelectorAll('.sg-fp').forEach(x=>x.classList.toggle('on',x===b))});
+  const sum=()=>{$('.sg-dfsum').innerHTML=places.length?`놓은 서명 <b>${places.length}개</b> (${[...new Set(places.map(x=>lab(x.p)))].map(esc).join(', ')})`:'아직 놓은 서명이 없어요.';$('.sg-dfgo').disabled=!places.length};
+  $('.sg-fclr').onclick=()=>{places.length=0;redraw()};
+  let redraw;
+  if(tbl){const ts=$('.sg-dft');if(ts)ts.onchange=()=>{ti=+ts.value;redraw()};
+   redraw=()=>{const T=H.tables[ti];let rows='';for(let r=0;r<T.rows;r++){rows+='<tr>';T.cells.filter(c=>c.r===r).sort((a,b)=>a.c-b.c).forEach(c=>{const pl=places.find(x=>x.ti===ti&&x.r===c.r&&x.c===c.c);
+     rows+=`<td rowspan="${c.rs}" colspan="${c.cs}" data-r="${c.r}" data-c="${c.c}" class="${pl?'s':''}">${pl?thumb(pl.p)+`<em>${esc(lab(pl.p))}</em>`:`<span>${esc(c.text.slice(0,24))}</span>`}</td>`});rows+='</tr>'}
+    $('.sg-dftab').innerHTML=rows;sum()};
+   const tb=$('.sg-dftab');let st=null;const tdAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest?el.closest('.sg-ftw td'):null};
+   const mark=(a,b)=>{const r0=Math.min(+a.dataset.r,+b.dataset.r),r1=Math.max(+a.dataset.r,+b.dataset.r),c0=Math.min(+a.dataset.c,+b.dataset.c),c1=Math.max(+a.dataset.c,+b.dataset.c);
+    tb.querySelectorAll('td').forEach(td=>{const r=+td.dataset.r,c=+td.dataset.c;td.classList.toggle('drag',r>=r0&&r<=r1&&c>=c0&&c<=c1)});return{r0,r1,c0,c1}};
+   tb.onpointerdown=e=>{const td=e.target.closest('td');if(!td)return;e.preventDefault();st={a:td,b:td};mark(td,td)};
+   tb.onpointermove=e=>{if(!st)return;const td=tdAt(e);if(td){st.b=td;mark(st.a,td)}};
+   const up=e=>{if(!st)return;const {a,b}=st;st=null;const R=mark(a,b);tb.querySelectorAll('td.drag').forEach(x=>x.classList.remove('drag'));
+    if(a===b){const r=+a.dataset.r,c=+a.dataset.c,k=places.findIndex(x=>x.ti===ti&&x.r===r&&x.c===c);if(k>=0){places.splice(k,1);return redraw()}}
+    H.tables[ti].cells.forEach(c=>{if(c.r<R.r0||c.r>R.r1||c.c<R.c0||c.c>R.c1)return;const k=places.findIndex(x=>x.ti===ti&&x.r===c.r&&x.c===c.c);if(k>=0)places.splice(k,1);places.push({ti,r:c.r,c:c.c,p:ppl[sel]})});redraw()};
+   tb.onpointerup=up;tb.onpointerleave=e=>{if(st&&e.buttons===0)up(e)};redraw()}
+  else{redraw=()=>{drawSpots(places);sum()};
+   pdView(()=>places,null).then(()=>{if(my!==gen)return;box.querySelectorAll('.sg-dfpg').forEach(d=>{const i=+d.dataset.i,sc=+d.dataset.sc,ov=d.querySelector('.ov'),P=PD.pages[i],vb=P.pg.view;let a=null,rb=null;
+     const pt=e=>{const r=ov.getBoundingClientRect();return{px:e.clientX-r.left,py:e.clientY-r.top}};
+     ov.onpointerdown=e=>{const sp=e.target.closest('.sp');if(sp){e.preventDefault();places.splice(+sp.dataset.k,1);redraw();return}
+      e.preventDefault();ov.setPointerCapture(e.pointerId);a=pt(e);rb=document.createElement('div');rb.className='sg-frb';ov.appendChild(rb)};
+     ov.onpointermove=e=>{if(!a)return;const b=pt(e);Object.assign(rb.style,{left:Math.min(a.px,b.px)+'px',top:Math.min(a.py,b.py)+'px',width:Math.abs(b.px-a.px)+'px',height:Math.abs(b.py-a.py)+'px'})};
+     ov.onpointerup=e=>{if(!a)return;const b=pt(e);rb.remove();let w=Math.abs(b.px-a.px)/sc,h=Math.abs(b.py-a.py)/sc;const cx=(a.px+b.px)/2/sc,cy=(a.py+b.py)/2/sc;a=null;
+      if(w<8||h<5){w=40*PT;h=13*PT}
+      places.push({pi:i,x:cx+vb[0],y:P.vp.height-cy+vb[1],w,h,p:ppl[sel]});redraw()}});redraw()});sum()}
+  $('.sg-dfgo').onclick=async e=>{const b=e.target;b.disabled=true;const o=b.textContent;b.textContent='만드는 중…';
+   try{if(kind==='gsheet'){const r=await ctx.place(places.map(x=>({r:x.r,c:x.c,png:x.p.img})));$('.sg-dfst').innerHTML=`구글 시트에 서명 <b>${r.n}개</b>를 넣었어요. <a href="${esc(r.url)}" target="_blank" rel="noopener">시트 열어 보기</a>`;return}
+    if(kind==='pdf'){await loadLib(LIB.pl,()=>!!window.PDFLib);const d=await PD.stamp(places.map(x=>Object.assign({},x,{img:x.p.img})));save(new Blob([await d.save()],{type:'application/pdf'}),outName('서명','pdf'))}
+    else{const h=await H.fresh();places.forEach(x=>{const T=h.tables[x.ti];h.cur=T;const c=tAt(T,x.r,x.c);if(c)h.signCell(c,b64u8(x.p.img))});save(await h.build(),outName('서명',kind))}
+    msg(`서명 ${places.length}개를 넣어 저장했어요. 파일을 열어 자리와 크기를 꼭 확인해 주세요.`)}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}}}
  /* ── PDF 명단형 ── */
  function pdRoster(){const my=gen,auto=PD.detect();
   body().innerHTML=`<p class="sg-dfst"></p>
