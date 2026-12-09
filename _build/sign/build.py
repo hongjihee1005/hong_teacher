@@ -85,7 +85,7 @@ BODY = '''<div id="tcWrap">
 def build():
     code = rd(HERE / 'Code.gs')
     rep = {'{TITLE}': '서명 받기', '{ICO}': '✍️', '{BODY}': BODY,
-           '{INTRO}': '가정통신문 회신·동의서 서명을 링크 하나로 받아 선생님 구글 드라이브에 그림으로 모아요.',
+           '{INTRO}': '가정통신문 회신·동의서 서명을 링크 하나로 받아 선생님 구글 드라이브에 모아요.',
            '{DESC}': '링크를 열어 손가락으로 서명하면 선생님 구글 드라이브에 서명 그림이 모이는 교실 도구',
            '{CSS}': rd(LT / 'page.css') + '\n' + rd(HERE / 'sign.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '전자서명(그림)을 선생님 구글 드라이브에 모으는 교실 도구입니다.') + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
