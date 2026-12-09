@@ -94,7 +94,7 @@ def build():
     # 브라우저 자동 번역이 우리말을 엉뚱하게 바꾸지 않게(도장 만들기와 같은 문제, 2026-12-09)
     s = s.replace('<html ', '<html translate="no" ', 1).replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="google" content="notranslate">', 1)
     js = 'window.SG_CODE=' + json.dumps(code, ensure_ascii=False).replace('</', '<\\/') + ';\n'
-    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', js + rd(LT / 'common.js')).replace('{APP}', rd(HERE / 'sign.js'))
+    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', js + rd(LT / 'common.js')).replace('{APP}', rd(HERE / 'docfill.js') + '\n' + rd(HERE / 'sign.js'))
     out = ROOT / 'sign' / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''

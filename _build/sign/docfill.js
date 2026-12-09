@@ -1,0 +1,328 @@
+/* 서명 받기 › 양식 파일에 서명 넣기 (한글 HWPX · PDF) — 모두 이 기기 안에서만 처리, 파일은 어디로도 보내지 않음
+   window.SGD.mount(상자, {f, by, extra, esc})
+   · 명단형: 한 장에 반 전체(표) — 머리 글자(번호·이름·서명·고른 것)로 칸을 찾고, 틀리면 선생님이 눌러 바로잡음
+   · 개별형: 학생마다 한 장 — {이름}{번호}{보호자}{고른것}{날짜}{서명} 자리, '(서명)'·'(인)' 자리, 표의 '서명' 옆 빈칸 */
+(function(){
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+const LIB={zip:CDN+'jszip/3.10.1/jszip.min.js',pdf:CDN+'pdf.js/3.11.174/pdf.min.js',pdfw:CDN+'pdf.js/3.11.174/pdf.worker.min.js',pl:CDN+'pdf-lib/1.17.1/pdf-lib.min.js'};
+function loadLib(src,ok){return ok()?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>ok()?res():rej(new Error('도구를 불러오지 못했어요.'));s.onerror=()=>rej(new Error('도구를 받지 못했어요(인터넷 연결을 확인해 주세요).'));document.head.appendChild(s)})}
+const jo=(w,a,b)=>{const c=(w||'').charCodeAt((w||'').length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
+const MM=283.465; /* 한글 단위(HWPUNIT) 1mm */
+const PT=72/25.4;  /* PDF 1mm */
+const ROLE={no:'번호',name:'이름',who:'보호자',sign:'서명',ch:'고른 것'};
+const RC={no:'#2B6FB8',name:'#1F8060',who:'#7A4FB0',sign:'#C9463B',ch:'#B4610F'};
+const nz=s=>(s||'').replace(/\s+/g,'');
+function role(t){t=nz(t);if(!t||t.length>14)return'';
+ if(/서명|날인|사인|\(인\)|^인$|^확인$|^도장$/.test(t))return'sign';
+ if(/보호자|학부모|부모/.test(t)&&/이름|성명|명$/.test(t))return'who';
+ if(/번호|^번$|^no\.?$/i.test(t))return'no';
+ if(/이름|성명|학생명|^학생$/.test(t))return'name';
+ if(/동의|여부|참석|선택|희망|참가|응답/.test(t))return'ch';return''}
+const numOf=t=>{const m=nz(t).match(/^(\d{1,3})(번)?$/);return m?+m[1]:null};
+function b64u8(d){const s=atob(d.split(',')[1]);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function pngWH(u){const v=new DataView(u.buffer,u.byteOffset);return{w:v.getUint32(16),h:v.getUint32(20)}}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+const fnSafe=s=>(s||'').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40);
+const pad2=n=>String(n).padStart(2,'0');
+const dateOf=ms=>{const d=new Date(ms||Date.now());return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
+
+/* ───────── 학생(서명) 목록 ───────── */
+function people(by,extra){const L=Object.keys(by).map(Number).sort((a,b)=>a-b).map(n=>by[n]);return L.concat(extra||[]).filter(r=>r.img)}
+
+/* ═════════ 한글 HWPX ═════════ */
+const kids=(el,ln)=>[...el.childNodes].filter(n=>n.nodeType===1&&n.localName===ln);
+const kid=(el,ln)=>kids(el,ln)[0]||null;
+const all=(el,ln)=>[...el.getElementsByTagNameNS('*',ln)];
+function upTbl(n){n=n.parentNode;while(n&&n.localName!=='tbl')n=n.parentNode;return n}
+function cellParas(tc){const sl=kid(tc,'subList');return sl?kids(sl,'p'):[]}
+function cellText(tc){return cellParas(tc).map(p=>pText(p).s).join(' ')}
+/* 문단 안의 글자(텍스트 노드) — 표 안의 문단은 따로 */
+function pText(p){const nodes=[];let s='';kids(p,'run').forEach(r=>kids(r,'t').forEach(t=>t.childNodes.forEach(n=>{if(n.nodeType===3){nodes.push({n,a:s.length});s+=n.data}})));return{s,nodes}}
+function noLine(p){kids(p,'linesegarray').forEach(x=>x.remove())}
+/* 문단의 [s,e) 글자를 지우고 그 자리에 글(text) 또는 그림 run(node)을 넣음 */
+function spliceP(p,s,e,text,node){const {nodes}=pText(p);if(!nodes.length)return;
+ const ins=nodes.find(o=>o.a<=s&&s<o.a+o.n.data.length)||nodes.filter(o=>o.a+o.n.data.length===s).pop()||nodes[nodes.length-1];
+ let off=s-ins.a;
+ nodes.forEach(o=>{const a=o.a,b=a+o.n.data.length,x=Math.max(s,a),y=Math.min(e,b);if(x<y)o.n.data=o.n.data.slice(0,x-a)+o.n.data.slice(y-a)});
+ off=Math.min(Math.max(0,off),ins.n.data.length);
+ if(text!=null)ins.n.data=ins.n.data.slice(0,off)+text+ins.n.data.slice(off);
+ if(node)splitInsert(ins.n,off,node);
+ noLine(p)}
+function splitInsert(tn,off,node){const t=tn.parentNode,run=t.parentNode;const rest=tn.splitText(off);
+ const t2=t.cloneNode(false);let n=rest;while(n){const nx=n.nextSibling;t2.appendChild(n);n=nx}
+ const run2=run.cloneNode(false);run2.appendChild(t2);let m=t.nextSibling;while(m){const nx=m.nextSibling;run2.appendChild(m);m=nx}
+ run.parentNode.insertBefore(node,run.nextSibling);run.parentNode.insertBefore(run2,node.nextSibling)}
+function appendRun(p,node){const runs=kids(p,'run');const last=runs[runs.length-1];if(last)p.insertBefore(node,last.nextSibling);else{const ls=kid(p,'linesegarray');p.insertBefore(node,ls)}noLine(p)}
+function setCellText(tc,txt){const p=cellParas(tc)[0];if(!p)return;const D=p.ownerDocument,ns=p.namespaceURI,pf=p.prefix?p.prefix+':':'';
+ let run=kid(p,'run');if(!run){run=D.createElementNS(ns,pf+'run');run.setAttribute('charPrIDRef','0');appendRun(p,run)}
+ let t=kid(run,'t');if(!t){t=D.createElementNS(ns,pf+'t');run.appendChild(t)}t.appendChild(D.createTextNode(txt));noLine(p)}
+
+class Hwpx{
+ static async open(buf){await loadLib(LIB.zip,()=>!!window.JSZip);const h=new Hwpx();h.zip=await JSZip.loadAsync(buf);
+  h.secs=Object.keys(h.zip.files).filter(k=>/^Contents\/section\d+\.xml$/i.test(k)).sort((a,b)=>(+a.match(/(\d+)\.xml/i)[1])-(+b.match(/(\d+)\.xml/i)[1]));
+  if(!h.secs.length)throw new Error('한글(HWPX) 문서의 본문을 찾지 못했어요.');
+  h.src={};for(const s of h.secs)h.src[s]=await h.zip.file(s).async('string');
+  h.head=h.zip.file('Contents/header.xml')?await h.zip.file('Contents/header.xml').async('string'):'';
+  h.hpf=h.zip.file('Contents/content.hpf')?await h.zip.file('Contents/content.hpf').async('string'):'';
+  h.load();return h}
+ load(){this.docs={};const P=new DOMParser();for(const s of this.secs){const d=P.parseFromString(this.src[s],'application/xml');if(d.getElementsByTagName('parsererror').length)throw new Error('한글 문서를 읽지 못했어요(본문 XML 오류).');this.docs[s]=d}
+  this.tables=[];for(const s of this.secs)all(this.docs[s],'tbl').forEach(el=>this.tables.push(this.model(el,s)));
+  let mx=0;for(const s of this.secs){const re=/\bid="(\d+)"/g;let m;while((m=re.exec(this.src[s])))mx=Math.max(mx,+m[1])}
+  this.nid=mx+1<2e9?mx+1:1500000000+Math.floor(Math.random()*4e8);this.bins=[]}
+ model(el,sec){const cells=[];all(el,'tc').forEach(tc=>{if(upTbl(tc)!==el)return;const a=kid(tc,'cellAddr'),sp=kid(tc,'cellSpan'),sz=kid(tc,'cellSz');
+   cells.push({el:tc,r:+(a&&a.getAttribute('rowAddr')||0),c:+(a&&a.getAttribute('colAddr')||0),rs:+(sp&&sp.getAttribute('rowSpan')||1),cs:+(sp&&sp.getAttribute('colSpan')||1),w:+(sz&&sz.getAttribute('width')||0),h:+(sz&&sz.getAttribute('height')||0),text:cellText(tc).trim()})});
+  const rows=Math.max(0,...cells.map(c=>c.r+c.rs)),cols=Math.max(0,...cells.map(c=>c.c+c.cs));return{el,sec,cells,rows,cols}}
+ at(T,r,c){return T.cells.find(x=>x.r===r&&x.c<=c&&c<x.c+x.cs)||null}
+ /* 머리 줄 찾기: '서명'과 '번호' 또는 '이름'이 함께 있는 줄 */
+ detect(){for(let i=0;i<this.tables.length;i++){const T=this.tables[i];for(let r=0;r<T.rows;r++){const row=T.cells.filter(x=>x.r===r).sort((a,b)=>a.c-b.c);
+   const rl=row.map(x=>role(x.text));if(rl.includes('sign')&&(rl.includes('no')||rl.includes('name'))){const groups=[];let g={};
+    row.forEach((x,k)=>{const q=rl[k];if(!q)return;if(g[q]!=null){groups.push(g);g={}}g[q]=x.c});groups.push(g);
+    return{ti:i,hr:r+Math.max(...row.map(x=>x.rs))-1,head:r,groups:groups.filter(g=>g.sign!=null)}}}}return null}
+ /* 서명 넣을 자리 */
+ slots(set,ppl){const T=this.tables[set.ti];if(!T)return{list:[],seq:false};const list=[];
+  for(let r=set.hr+1;r<T.rows;r++)set.groups.forEach((g,gi)=>{if(g.sign==null)return;const sc=this.at(T,r,g.sign);if(!sc||sc.r!==r)return;
+   const cell=q=>g[q]!=null?this.at(T,r,g[q]):null;const nc=cell('no'),na=cell('name');
+   list.push({r,gi,sign:sc,no:nc,name:na,who:cell('who'),ch:cell('ch'),nv:nc?numOf(nc.text):null,nm:na?nz(na.text):''})});
+  const seq=list.length>0&&list.every(s=>s.nv==null&&!s.nm)&&list.every(s=>!nz(s.sign.text)||role(s.sign.text)==='sign'||/^\(?(인|서명)\)?$/.test(nz(s.sign.text)));
+  const used=new Set();
+  if(seq){list.sort((a,b)=>a.gi-b.gi||a.r-b.r);let k=0;const P=ppl.filter(p=>p.no!=='');list.forEach(s=>{s.p=P[k++]||null;s.fill=true})}
+  else list.forEach(s=>{let p=null;if(s.nv!=null)p=ppl.find(x=>+x.no===s.nv&&!used.has(x));if(!p&&s.nm)p=ppl.find(x=>nz(x.name)===s.nm&&!used.has(x));if(p)used.add(p);s.p=p});
+  return{list,seq}}
+ nextId(){return this.nid++}
+ bin(u8){const id='hjsign'+String(this.bins.length+1+(this.binBase||0)).padStart(3,'0');this.bins.push({id,u8});return id}
+ picRun(p0,u8,W,H){const D=p0.ownerDocument,ns=p0.namespaceURI,hc=D.documentElement.lookupNamespaceURI('hc')||'http://www.hancom.co.kr/hwpml/2011/core';
+  const id=this.nextId(),bin=this.bin(u8),w=Math.round(W),h=Math.round(H),cr=(kid(p0,'run')||{getAttribute:()=>'0'}).getAttribute('charPrIDRef')||'0';
+  const x=`<hp:run charPrIDRef="${cr}"><hp:pic textWrap="SQUARE" textFlow="BOTH_SIDES" reverse="0" id="${id}" zOrder="0" numberingType="PICTURE" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="${id}"><hp:offset x="0" y="0"/><hp:orgSz width="${w}" height="${h}"/><hp:curSz width="${w}" height="${h}"/><hp:flip horizontal="0" vertical="0"/><hp:rotationInfo angle="0" centerX="${w>>1}" centerY="${h>>1}" rotateimage="1"/><hp:renderingInfo><hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/></hp:renderingInfo><hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="${w}" y="0"/><hc:pt2 x="${w}" y="${h}"/><hc:pt3 x="0" y="${h}"/></hp:imgRect><hp:imgClip left="0" right="${w}" top="0" bottom="${h}"/><hp:inMargin left="0" right="0" top="0" bottom="0"/><hp:imgDim dimwidth="${w}" dimheight="${h}"/><hc:img binaryItemIDRef="${bin}" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/><hp:effects/><hp:sz width="${w}" height="${h}" widthRelTo="ABSOLUTE" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:shapeComment/></hp:pic></hp:run>`;
+  const w0=new DOMParser().parseFromString(`<w xmlns:hp="${ns}" xmlns:hc="${hc}">${x}</w>`,'application/xml');return D.importNode(w0.documentElement.firstElementChild,true)}
+ fitCell(cell,u8){const {w,h}=pngWH(u8),asp=w/h||3,tc=cell.el,tbl=upTbl(tc);
+  const mg=(tc.getAttribute('hasMargin')==='1'?kid(tc,'cellMargin'):kid(tbl,'inMargin'))||{getAttribute:k=>k==='left'||k==='right'?'510':'141'};
+  const bw=cell.w-(+mg.getAttribute('left'))-(+mg.getAttribute('right')),bh=cell.h-(+mg.getAttribute('top'))-(+mg.getAttribute('bottom'));
+  let H=bh>5*MM?Math.min(bh*.82,15*MM):6*MM,W=H*asp;const mw=(bw>8*MM?bw:30*MM)*.94;if(W>mw){W=mw;H=W/asp}return[W,H]}
+ /* 칸 하나에 서명 넣기: '(서명)'·'(인)'이 있으면 그 자리에, 없으면 끝에 */
+ signCell(cell,u8){const [W,H]=this.fitCell(cell,u8);const ps=cellParas(cell.el);if(!ps.length)return;
+  for(const p of ps){const {s}=pText(p);const m=s.match(/\(\s*(서명|인)\s*\)|\{서명\}/);if(m){spliceP(p,m.index,m.index+m[0].length,null,this.picRun(p,u8,W,H));return}}
+  const p=ps[0];appendRun(p,this.picRun(p,u8,W,H))}
+ chooseCell(cell,ch){if(!ch)return;const ps=cellParas(cell.el);const e=ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  for(const p of ps){const {s}=pText(p);let m=s.match(new RegExp('(?<![가-힣])'+e+'(\\s*)[□☐]'));if(m){const at=m.index+m[0].length-1;spliceP(p,at,at+1,'☑');return}
+   m=s.match(new RegExp('[□☐](\\s*)'+e+'(?![가-힣])'));if(m){spliceP(p,m.index,m.index+1,'☑');return}}
+  if(!nz(cell.text))setCellText(cell.el,ch);else{const p=ps[ps.length-1];const {s}=pText(p);if(s.length||pText(p).nodes.length)spliceP(p,s.length,s.length,'  ✔ '+ch);else setCellText(cell.el,'✔ '+ch)}}
+ /* 개별형: 자리 글자 바꾸기 */
+ fillOne(p0){const r=p0,u8=b64u8(r.img);const map={'이름':r.name,'번호':r.no===''?'':String(r.no),'보호자':r.who,'고른것':r.ch,'선택':r.ch,'날짜':dateOf(r.at)};const did={sign:0,text:0};
+  const paras=[];for(const s of this.secs)all(this.docs[s],'p').forEach(p=>paras.push(p));
+  const hasPh=this.secs.some(s=>/\{\s*서\s*명\s*\}/.test(this.plain(s)));
+  const marker=hasPh?/\{\s*서명\s*\}/g:(this.secs.some(s=>/\(\s*서명\s*\)/.test(this.plain(s)))?/\(\s*서명\s*\)/g:/\(\s*인\s*\)/g);
+  paras.forEach(p=>{let {s}=pText(p);if(!s)return;
+   const hits=[];let m;const re=/\{\s*(이\s*름|번\s*호|보\s*호\s*자|고\s*른\s*것|선\s*택|날\s*짜)\s*\}/g;while((m=re.exec(s)))hits.push({a:m.index,b:m.index+m[0].length,t:map[nz(m[1])]||''});
+   marker.lastIndex=0;while((m=marker.exec(s)))hits.push({a:m.index,b:m.index+m[0].length,pic:1});
+   hits.sort((x,y)=>y.a-x.a).forEach(h=>{if(h.pic){const cell=this.cellOfP(p);const [W,H]=cell?this.fitCell(cell,u8):this.fitFree(u8);spliceP(p,h.a,h.b,null,this.picRun(p,u8,W,H));did.sign++}else{spliceP(p,h.a,h.b,h.t);did.text++}})});
+  /* 표의 이름표 옆 빈칸 */
+  if(!did.sign||!did.text)this.tables.forEach(T=>T.cells.forEach(c=>{const q=role(c.text);if(!q)return;const nx=this.at(T,c.r,c.c+c.cs);if(!nx||nx.r!==c.r||nz(nx.text))return;
+   if(q==='sign'&&!did.sign){this.signCell(nx,u8);did.sign++;nx.text='·'}
+   else if(q!=='sign'&&!did.text&&q!=='ch'){const v=q==='no'?String(r.no||''):q==='name'?r.name:r.who;if(v){setCellText(nx.el,v);nx.text=v;did.tbl=(did.tbl||0)+1}}}));
+  return did}
+ plain(s){return this.src[s].replace(/<[^>]+>/g,'')}
+ cellOfP(p){const sl=p.parentNode;if(sl&&sl.localName==='subList'&&sl.parentNode&&sl.parentNode.localName==='tc'){const tc=sl.parentNode;for(const T of this.tables){const c=T.cells.find(x=>x.el===tc);if(c)return c}}return null}
+ fitFree(u8){const {w,h}=pngWH(u8),asp=w/h||3;let H=12*MM,W=H*asp;if(W>45*MM){W=45*MM;H=W/asp}return[W,H]}
+ /* 명단형 채우기 */
+ fillRoster(set,ppl){const {list,seq}=this.slots(set,ppl);let n=0;
+  list.forEach(s=>{const p=s.p;if(!p)return;const u8=b64u8(p.img);
+   if(seq){if(s.no&&!nz(s.no.text)&&p.no!=='')setCellText(s.no.el,String(p.no));if(s.name&&!nz(s.name.text))setCellText(s.name.el,p.name)}
+   if(s.who&&!nz(s.who.text)&&p.who)setCellText(s.who.el,p.who);
+   if(s.ch&&p.ch)this.chooseCell(s.ch,p.ch);
+   this.signCell(s.sign,u8);n++});return n}
+ /* 저장: mimetype 먼저(압축 없음) */
+ async build(){const ser=new XMLSerializer(),out=new JSZip();out.file('mimetype',this.zip.file('mimetype')?await this.zip.file('mimetype').async('string'):'application/hwp+zip',{compression:'STORE'});
+  let head=this.head,hpf=this.hpf;
+  if(this.bins.length){
+   const items=this.bins.map(b=>`<opf:item id="${b.id}" href="BinData/${b.id}.png" media-type="image/png" isEmbeded="1"/>`).join('');
+   hpf=hpf.includes('</opf:manifest>')?hpf.replace('</opf:manifest>',items+'</opf:manifest>'):hpf;
+   if(/<hh:binDataList\b/.test(head)){const ids=[...head.matchAll(/<hh:binItem\b[^>]*\bid="(\d+)"/g)].map(m=>+m[1]);let k=ids.length?Math.max(...ids)+1:0;
+    const add=this.bins.map(b=>`<hh:binItem id="${k++}" Type="Embedding" BinData="${b.id}.png" Format="png"/>`).join('');
+    head=/<hh:binDataList\b[^>]*\/>/.test(head)?head.replace(/<hh:binDataList\b[^>]*\/>/,`<hh:binDataList itemCnt="0">${add}</hh:binDataList>`):head.replace('</hh:binDataList>',add+'</hh:binDataList>');
+    const cnt=(head.match(/<hh:binItem\b/g)||[]).length;head=head.replace(/(<hh:binDataList\b[^>]*\bitemCnt=")\d+(")/,'$1'+cnt+'$2')}}
+  const names=[];this.zip.forEach(n=>{if(n!=='mimetype'&&!this.zip.files[n].dir)names.push(n)});
+  for(const n of names){let data;
+   if(this.docs[n]){data=ser.serializeToString(this.docs[n]);if(!/^<\?xml/.test(data)){const m=this.src[n].match(/^<\?xml[^>]*\?>/);if(m)data=m[0]+data}}
+   else if(n==='Contents/header.xml')data=head;else if(n==='Contents/content.hpf')data=hpf;else data=await this.zip.file(n).async('uint8array');
+   out.file(n,data,{compression:'DEFLATE',createFolders:false})}
+  this.bins.forEach(b=>out.file('BinData/'+b.id+'.png',b.u8,{compression:'DEFLATE',createFolders:false}));
+  return out.generateAsync({type:'blob',mimeType:'application/hwp+zip'})}
+ fresh(){const h=Object.create(Hwpx.prototype);Object.assign(h,{zip:this.zip,secs:this.secs,src:this.src,head:this.head,hpf:this.hpf});
+  const used=(this.hpf.match(/id="hjsign(\d+)"/g)||[]).map(x=>+x.match(/\d+/)[0]);h.binBase=used.length?Math.max(...used):0;h.load();return h}
+}
+
+/* ═════════ PDF ═════════ */
+class Pdf{
+ static async open(buf){await loadLib(LIB.pdf,()=>!!window.pdfjsLib);pdfjsLib.GlobalWorkerOptions.workerSrc=LIB.pdfw;
+  const p=new Pdf();p.buf=buf;p.doc=await pdfjsLib.getDocument({data:buf.slice(0),isEvalSupported:false}).promise;p.pages=[];
+  for(let i=1;i<=p.doc.numPages;i++){const pg=await p.doc.getPage(i),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+   const items=tc.items.filter(t=>t.str&&t.str.trim()).map(t=>({s:t.str,x:t.transform[4],y:t.transform[5],w:t.width,h:Math.abs(t.transform[3])||t.height||8}));
+   p.pages.push({pg,vp,items,i})}
+  return p}
+ /* 낱자가 따로 찍힌 PDF를 위해 같은 줄 가까운 글자를 이어 붙임 */
+ words(pi){const it=this.pages[pi].items.slice().sort((a,b)=>Math.abs(b.y-a.y)>2?b.y-a.y:a.x-b.x);const W=[];
+  it.forEach(t=>{const L=W[W.length-1];if(L&&Math.abs(L.y-t.y)<=2&&t.x-(L.x+L.w)<Math.max(2,t.h*.35)){L.s+=t.s;L.w=t.x+t.w-L.x;L.h=Math.max(L.h,t.h)}else W.push(Object.assign({},t))});
+  return W.map(w=>Object.assign(w,{s:w.s.trim()})).filter(w=>w.s)}
+ /* 명단형 자동 찾기: '번호' 머리 아래 숫자 줄마다 같은 높이의 '서명' 머리 가운데 */
+ detect(){const S=[];for(let pi=0;pi<this.pages.length;pi++){const W=this.words(pi);
+   const heads=W.filter(w=>role(w.s));const signs=heads.filter(w=>role(w.s)==='sign'),nos=heads.filter(w=>role(w.s)==='no');
+   nos.forEach(nh=>{const sh=signs.filter(s=>Math.abs(s.y-nh.y)<nh.h*1.6&&s.x>nh.x).sort((a,b)=>a.x-b.x)[0];if(!sh)return;
+    const cx=nh.x+nh.w/2;const nums=W.filter(w=>w.y<nh.y-1&&numOf(w.s)!=null&&Math.abs(w.x+w.w/2-cx)<Math.max(nh.w,w.w)*1.2).sort((a,b)=>b.y-a.y);
+    if(!nums.length)return;const gaps=[];for(let k=1;k<nums.length;k++)gaps.push(nums[k-1].y-nums[k].y);gaps.sort((a,b)=>a-b);
+    const gap=gaps.length?gaps[gaps.length>>1]:nums[0].h*2.2;const nxt=heads.filter(h=>h.x>sh.x+sh.w&&Math.abs(h.y-sh.y)<sh.h*1.6).sort((a,b)=>a.x-b.x)[0];
+    const sw=Math.min(nxt?nxt.x-sh.x-4:60*PT,(sh.w)*4+30*PT);
+    nums.forEach(w=>S.push({pi,no:numOf(w.s),x:sh.x+sh.w/2,y:w.y+w.h*.35,h:Math.max(6*PT,Math.min(gap*.78,14*PT)),w:Math.max(20*PT,sw)}))})}
+  return S}
+ markers(){const S=[];for(let pi=0;pi<this.pages.length;pi++){const W=this.words(pi);const pick=re=>W.filter(w=>re.test(nz(w.s)));
+   let m=pick(/\{서명\}/);if(!m.length)m=pick(/\(서명\)/);if(!m.length)m=pick(/\(인\)/);
+   m.forEach(w=>{const t=nz(w.s),k=t.search(/\{서명\}|\(서명\)|\(인\)/),fr=t.length?k/t.length:0;const x=w.x+w.w*fr+w.w*(t.match(/\{서명\}|\(서명\)|\(인\)/)[0].length/t.length)/2;
+    S.push({pi,x,y:w.y+w.h*.35,h:13*PT,w:45*PT})})}
+  return S}
+ async render(pi,cv,width){const P=this.pages[pi],sc=width/P.vp.width,vp=P.pg.getViewport({scale:sc*(window.devicePixelRatio||1)});cv.width=vp.width;cv.height=vp.height;cv.style.width=width+'px';cv.style.height=(P.vp.height*sc)+'px';
+  await P.pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;return sc}
+ /* 서명 찍기: spots=[{pi,x,y,w,h,img,label}] → PDFDocument */
+ async stamp(spots,doc){const {PDFDocument}=PDFLib;doc=doc||await PDFDocument.load(this.buf.slice(0));const cache={};const pages=doc.getPages();
+  for(const s of spots){const key=s.img;let im=cache[key];if(!im){im=cache[key]=await doc.embedPng(b64u8(s.img))}
+   const asp=im.width/im.height;let H=s.h,W=H*asp;if(W>s.w){W=s.w;H=W/asp}const pg=pages[s.pi];if(!pg)continue;
+   pg.drawImage(im,{x:s.x-W/2,y:s.y-H/2,width:W,height:H});
+   if(s.label){const lb=await labelPng(s.label);const li=await doc.embedPng(lb.u8);const lh=Math.min(3.2*PT,H*.3),lw=lh*lb.w/lb.h;pg.drawImage(li,{x:s.x-lw/2,y:s.y-H/2-lh-1,width:lw,height:lh})}}
+  return doc}
+}
+/* PDF에 한글 글꼴을 넣지 않으려고 '3번 김하늘' 같은 글을 그림으로 */
+function labelPng(t){const c=document.createElement('canvas'),x=c.getContext('2d');const f='600 48px "Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif';x.font=f;const w=Math.ceil(x.measureText(t).width)+8;c.width=w;c.height=60;x.font=f;x.fillStyle='#222';x.textBaseline='middle';x.fillText(t,4,31);
+ return{u8:b64u8(c.toDataURL('image/png')),w:c.width,h:c.height}}
+
+/* ═════════ 화면 ═════════ */
+function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by,ctx.extra);
+ box.innerHTML=`<div class="sg-df">
+  <p class="sg-dfh">받은 서명을 <b>한글(HWPX)</b>이나 <b>PDF</b> 양식 파일에 넣어 새 파일로 저장해요. 파일은 이 기기 안에서만 처리하고 어디로도 보내지 않아요.</p>
+  <div class="sg-dfm" role="radiogroup" aria-label="양식 종류">
+   <label><input type="radio" name="dfm-${f.id}" value="roster" checked><span><b>명단형</b><small>한 장에 반 전체 표</small></span></label>
+   <label><input type="radio" name="dfm-${f.id}" value="each"><span><b>개별형</b><small>학생마다 한 장(회신서 등)</small></span></label></div>
+  <div class="lt-row"><label class="lt-btn go sg-dffile">📂 양식 파일 고르기<input type="file" accept=".hwpx,.pdf,.hwp" hidden></label><span class="lt-msg sg-dfname" style="margin:0"></span></div>
+  <details class="sg-dfhelp"><summary>양식은 이렇게 준비하면 잘 들어가요</summary><ul>
+   <li><b>명단형</b>: 표 맨 윗줄에 '번호'(또는 '이름')와 '서명' 칸 이름이 있으면 저절로 찾아요. '보호자 이름', '동의 여부' 같은 칸도 찾아 채워요. 한 줄에 학생이 둘 이상인 표도 돼요.</li>
+   <li>번호·이름 칸이 비어 있는 빈 명단이면 번호 차례대로 번호·이름·서명을 채워요(한글은 왼쪽 묶음을 위에서 아래로 다 채우고 다음 묶음으로).</li>
+   <li><b>개별형</b>: 양식에 <code>{이름}</code> <code>{번호}</code> <code>{보호자}</code> <code>{고른것}</code> <code>{날짜}</code> <code>{서명}</code>을 써 두면 그 자리에 들어가요. <code>{서명}</code>이 없으면 '(서명)' 또는 '(인)' 자리에 서명을 넣어요. 표에서 '서명'·'이름' 칸 오른쪽이 비어 있으면 거기에 넣어요.</li>
+   <li>한글 <b>.hwp</b> 파일은 읽을 수 없어요. 한글에서 [다른 이름으로 저장 → 파일 형식 HWPX]로 저장해 주세요.</li>
+   <li>스캔한 PDF는 글자를 읽을 수 없어서, 미리 보기에서 서명 자리를 직접 눌러 정해요.</li></ul></details>
+  <p class="lt-msg sg-dfmsg" aria-live="polite"></p><div class="sg-dfbody"></div></div>`;
+ const $=s=>box.querySelector(s),msg=(t,bad)=>{const m=$('.sg-dfmsg');m.textContent=t||'';m.classList.toggle('bad',!!bad)};
+ let gen=0,file=null,kind='',H=null,PD=null,set=null,act='sign',gi=0,spots=[],man=null;
+ const mode=()=>box.querySelector('.sg-dfm input:checked').value;
+ box.querySelectorAll('.sg-dfm input').forEach(r=>r.onchange=()=>{if(file)show()});
+ $('.sg-dffile input').onchange=async e=>{gen++;const fl=e.target.files[0];e.target.value='';if(!fl)return;$('.sg-dfname').textContent=fl.name;$('.sg-dfbody').innerHTML='';H=PD=null;
+  try{const nm=fl.name.toLowerCase();const buf=await fl.arrayBuffer();const u=new Uint8Array(buf.slice(0,8));
+   if(/\.hwp$/.test(nm)||(u[0]===0xD0&&u[1]===0xCF))throw new Error('한글 .hwp 파일은 읽을 수 없어요. 한글에서 [다른 이름으로 저장 → 파일 형식: HWPX]로 저장해 다시 골라 주세요.');
+   if(u[0]===0x25&&u[1]===0x50){msg('PDF를 읽는 중…');kind='pdf';PD=await Pdf.open(buf)}
+   else if(u[0]===0x50&&u[1]===0x4B){msg('한글 파일을 읽는 중…');kind='hwpx';H=await Hwpx.open(buf)}
+   else throw new Error('한글(HWPX)이나 PDF 파일을 골라 주세요.');
+   file=fl;msg('');set=null;spots=[];man=null;show()}catch(err){file=null;msg(err.message,1)}};
+ function show(){gen++;if(!ppl.length){msg('아직 받은 서명이 없어요.',1);return}
+  if(kind==='hwpx')return mode()==='roster'?hwRoster():hwEach();return mode()==='roster'?pdRoster():pdEach()}
+ const body=()=>$('.sg-dfbody');
+ const thumb=p=>p?`<img alt="" src="${p.img}">`:'';
+ const outName=(sfx,ext)=>fnSafe(file.name.replace(/\.[^.]+$/,''))+'_'+sfx+'.'+ext;
+ /* ── 한글 명단형 ── */
+ function hwRoster(){if(!H.tables.length){body().innerHTML='<p class="lt-msg bad">이 문서에는 표가 없어요. 학생마다 한 장인 양식이면 위에서 \'개별형\'을 골라 주세요.</p>';return}
+  if(!set){set=H.detect()||{ti:0,hr:0,head:0,groups:[{}]};set.auto=!!H.detect()}
+  const T=H.tables[set.ti],{list,seq}=H.slots(set,ppl);
+  const placed=new Set(list.filter(s=>s.p).map(s=>s.p)),left=ppl.filter(p=>!placed.has(p)),empty=list.filter(s=>!s.p&&(s.nv!=null||s.nm));
+  const roleAt=c=>{if(c.r<set.head||c.r>set.hr)return null;for(let k=0;k<set.groups.length;k++)for(const q in set.groups[k])if(set.groups[k][q]>=c.c&&set.groups[k][q]<c.c+c.cs)return{q,k};return null};
+  const slotOf=c=>list.find(s=>s.sign===c);
+  let rows='';for(let r=0;r<T.rows;r++){rows+='<tr>';T.cells.filter(c=>c.r===r).sort((a,b)=>a.c-b.c).forEach(c=>{const ro=roleAt(c),sl=slotOf(c);
+    rows+=`<td rowspan="${c.rs}" colspan="${c.cs}" data-r="${c.r}" data-c="${c.c}" class="${ro?'h':''}${sl?' s':''}" ${ro?`style="--rc:${RC[ro.q]}"`:''}>${ro?`<i>${ROLE[ro.q]}${set.groups.length>1?' '+(ro.k+1):''}</i>`:''}${sl&&sl.p?thumb(sl.p)+(seq?`<em>${esc(sl.p.no+'번 '+sl.p.name)}</em>`:''):`<span>${esc(c.text.slice(0,24))}</span>`}</td>`});rows+='</tr>'}
+  const tsel=H.tables.length>1?`<label class="lt-lab">표 고르기</label><select class="lt-in sg-dft">${H.tables.map((t,i)=>`<option value="${i}"${i===set.ti?' selected':''}>표 ${i+1} (${t.rows}줄 × ${t.cols}칸) ${esc(t.cells.slice(0,3).map(c=>c.text).join(' · ').slice(0,30))}</option>`).join('')}</select>`:'';
+  body().innerHTML=`${tsel}<p class="sg-dfst">${set.auto&&set.groups.some(g=>g.sign!=null)?'칸 이름으로 자리를 찾았어요. 맞는지 아래 미리 보기를 확인해 주세요.':'서명 칸을 찾지 못했어요. 아래에서 칸 이름을 눌러 정해 주세요.'}</p>
+   <div class="sg-dfroles"><span>바로잡기: 단추를 고른 뒤 표의 <b>칸 이름</b>(맨 윗줄)을 누르세요</span>${Object.keys(ROLE).map(q=>`<button type="button" class="lt-btn${act===q?' on':''}" data-q="${q}" style="--rc:${RC[q]}">${ROLE[q]} 칸</button>`).join('')}<button type="button" class="lt-btn${act==='x'?' on':''}" data-q="x">칸 빼기</button>
+    ${set.groups.length>1?set.groups.map((g,k)=>`<button type="button" class="lt-btn sg-dfg${k===gi?' on':''}" data-g="${k}">묶음 ${k+1}</button>`).join(''):''}<button type="button" class="lt-btn" data-add="1">＋ 묶음 더하기 (한 줄에 학생 여럿)</button></div>
+   <div class="sg-dftw"><table class="sg-dftab">${rows}</table></div>
+   <p class="sg-dfsum">${list.length?`서명 넣을 자리 <b>${list.length}곳</b> · 넣을 서명 <b>${list.filter(s=>s.p).length}개</b>${seq?' · 빈 명단이라 번호 차례로 채워요':''}`:'서명 넣을 자리가 아직 없어요.'}
+    ${empty.length?`<br>서명이 없어 비워 둘 칸: ${empty.map(s=>esc(s.nv!=null?s.nv+'번':s.sign&&s.name?s.name.text:'')).join(', ')}`:''}
+    ${left.length&&list.length?`<br><span class="bad">표에 자리가 없어 빠지는 서명: ${left.map(p=>esc((p.no!==''?p.no+'번 ':'')+p.name)).join(', ')}</span>`:''}</p>
+   <div class="lt-row"><button type="button" class="lt-btn go sg-dfgo"${list.some(s=>s.p)?'':' disabled'}>💾 서명 넣은 한글 파일 저장</button></div>`;
+  const ts=$('.sg-dft');if(ts)ts.onchange=()=>{set={ti:+ts.value,hr:0,head:0,groups:[{}]};gi=0;hwRoster()};
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{act=b.dataset.q;hwRoster()});
+  box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gi=+b.dataset.g;hwRoster()});
+  $('[data-add]').onclick=()=>{set.groups.push({});gi=set.groups.length-1;act='no';hwRoster()};
+  $('.sg-dftab').onclick=e=>{const td=e.target.closest('td');if(!td)return;const r=+td.dataset.r,c=+td.dataset.c,cell=T.cells.find(x=>x.r===r&&x.c===c);
+   if(act==='x'){set.groups.forEach(g=>{for(const q in g)if(g[q]>=c&&g[q]<c+cell.cs)delete g[q]});}
+   else{if(r!==set.head){set.head=r;set.hr=r+cell.rs-1;set.groups=[{}];gi=0}const g=set.groups[gi]||(set.groups[gi]={});set.groups.forEach(o=>{for(const q in o)if(o[q]===c&&o!==g)delete o[q]});g[act]=c;
+    if(act==='sign'||act==='no'||act==='name'){/* 머리 줄이 여러 줄로 합쳐진 칸이면 그 아래부터 */set.hr=Math.max(set.hr,r+cell.rs-1)}}
+   set.auto=false;hwRoster()};
+  $('.sg-dfgo').onclick=async e=>{const b=e.target;b.disabled=true;const o=b.textContent;b.textContent='만드는 중…';
+   try{const h=H.fresh();const n=h.fillRoster(set,ppl);save(await h.build(),outName('서명','hwpx'));msg(`서명 ${n}개를 넣어 저장했어요. 한글에서 열어 자리와 크기를 꼭 확인해 주세요.`)}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}}}
+ /* ── 한글 개별형 ── */
+ function hwEach(){const txt=H.secs.map(s=>H.plain(s)).join(' ');const has=k=>new RegExp('\\{\\s*'+k.split('').join('\\s*')+'\\s*\\}').test(txt);
+  const ph=['이름','번호','보호자','고른것','날짜','서명'].filter(has);const mk=/\(\s*서명\s*\)/.test(txt)?'(서명)':/\(\s*인\s*\)/.test(txt)?'(인)':'';
+  const lab=H.tables.some(T=>T.cells.some(c=>role(c.text)==='sign'&&(n=>n&&n.r===c.r&&!nz(n.text))(H.at(T,c.r,c.c+c.cs))));
+  const where=ph.includes('서명')?'{서명} 자리':mk?`'${mk}' 자리`:lab?'표의 \'서명\' 칸 오른쪽 빈칸':'';
+  body().innerHTML=`<p class="sg-dfst">${where?`서명은 <b>${esc(where)}</b>에 들어가요.`:'<span class="bad">서명 넣을 자리를 찾지 못했어요. 양식에 {서명} 또는 (서명)을 써 넣고 다시 골라 주세요.</span>'}
+   ${ph.filter(x=>x!=='서명').length?`<br>바꿔 넣을 글: ${ph.filter(x=>x!=='서명').map(x=>'{'+x+'}').join(' ')}`:''}</p>
+   <p class="sg-dfsum">서명한 <b>${ppl.length}명</b>의 파일을 하나씩 만들어 zip으로 묶어 저장해요(파일 이름: 번호_이름).</p>
+   <div class="lt-row"><button type="button" class="lt-btn go sg-dfgo"${where?'':' disabled'}>💾 학생별 한글 파일 저장 (zip)</button></div>`;
+  $('.sg-dfgo').onclick=async e=>{const b=e.target;b.disabled=true;const o=b.textContent;
+   try{const z=new JSZip();let k=0;for(const p of ppl){b.textContent=`만드는 중… ${++k}/${ppl.length}`;const h=H.fresh();h.fillOne(p);z.file(`${p.no!==''?pad2(p.no)+'번_':''}${fnSafe(p.name)||'이름없음'}.hwpx`,await h.build())}
+    save(await z.generateAsync({type:'blob'}),outName('학생별','zip'));msg(`${ppl.length}명의 파일을 만들었어요. 한글에서 한두 개 열어 자리와 크기를 확인해 주세요.`)}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}}}
+ /* ── PDF 공통 미리 보기 ── */
+ async function pdView(spotsFn,onClick){const me=gen;const W=Math.min(760,body().clientWidth-4||700);const wrap=$('.sg-dfpages');wrap.innerHTML='';
+  for(let i=0;i<PD.pages.length;i++){if(gen!==me)return;const d=document.createElement('div');d.className='sg-dfpg';d.innerHTML=`<canvas></canvas><div class="ov"></div><span class="pn">${i+1}쪽</span>`;wrap.appendChild(d);d.dataset.i=i;
+   const sc=await PD.render(i,d.querySelector('canvas'),W);if(gen!==me)return;d.dataset.sc=sc;
+   d.querySelector('.ov').onclick=e=>{if(!onClick)return;const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left)/sc,y=PD.pages[i].vp.height-(e.clientY-r.top)/sc;
+    const vb=PD.pages[i].pg.view;onClick({pi:i,x:x+vb[0],y:y+vb[1]})}}
+  drawSpots(spotsFn())}
+ function drawSpots(S){if(!PD)return;box.querySelectorAll('.sg-dfpg').forEach(d=>{if(!d.dataset.sc)return;const i=+d.dataset.i,sc=+d.dataset.sc,P=PD.pages[i],vb=P.pg.view;const ov=d.querySelector('.ov');
+  ov.innerHTML=S.filter(s=>s.pi===i).map((s,k)=>{const W=s.w*sc,Hh=s.h*sc,L=(s.x-vb[0])*sc-W/2,T=(P.vp.height-(s.y-vb[1]))*sc-Hh/2;
+   return `<div class="sp${s.p?'':' no'}" style="left:${L}px;top:${T}px;width:${W}px;height:${Hh}px" data-k="${S.indexOf(s)}">${s.p?`<img alt="" src="${s.p.img}">`:'<b>×</b>'}<i>${s.p?esc((s.p.no!==''?s.p.no+'번 ':'')+s.p.name):(s.no!=null?s.no+'번 없음':'')}</i></div>`}).join('')})}
+ /* ── PDF 명단형 ── */
+ function pdRoster(){const my=gen,auto=PD.detect();
+  body().innerHTML=`<p class="sg-dfst"></p>
+   <div class="sg-dfroles"><span>찾지 못하거나 틀리면 직접 정해요:</span><button type="button" class="lt-btn" data-m="col">＋ 서명 줄 직접 정하기</button><button type="button" class="lt-btn" data-m="clear">직접 정한 줄 지우기</button>
+    <label class="sg-dfsz">서명 크기 <input type="range" min="60" max="160" value="100" class="sg-dfr"></label></div>
+   <div class="sg-dfman" hidden></div><p class="sg-dfsum"></p>
+   <div class="lt-row"><button type="button" class="lt-btn go sg-dfgo">💾 서명 넣은 PDF 저장</button></div><div class="sg-dfpages"></div>`;
+  const cols=[];let pick=null;
+  const all_=()=>{const S=[];const k=+$('.sg-dfr').value/100;const src=cols.length?[]:auto.map(s=>Object.assign({},s));
+   cols.forEach(c=>{if(!c.b)return;const n=Math.max(1,c.n);for(let j=0;j<n;j++){const t=n>1?j/(n-1):0;S.push({pi:c.a.pi,no:c.start+j,x:c.a.x+(c.b.x-c.a.x)*t,y:c.a.y+(c.b.y-c.a.y)*t,h:c.h,w:c.w})}});
+   const L=src.concat(S);L.forEach(s=>{s.h*=k;s.w*=k;s.p=ppl.find(p=>p.no!==''&&+p.no===s.no)||null});return L};
+  const refresh=()=>{if(my!==gen)return;spots=all_();const used=new Set(spots.filter(s=>s.p).map(s=>s.p)),left=ppl.filter(p=>!used.has(p));
+   $('.sg-dfst').innerHTML=cols.length?'직접 정한 서명 줄로 넣어요.':auto.length?`'번호'와 '서명' 칸 이름으로 자리 <b>${auto.length}곳</b>을 찾았어요. 아래 미리 보기를 확인해 주세요.`:'<span class="bad">서명 자리를 찾지 못했어요. \'서명 줄 직접 정하기\'로 정해 주세요.</span>';
+   $('.sg-dfsum').innerHTML=`넣을 서명 <b>${spots.filter(s=>s.p).length}개</b>${left.length&&spots.length?` · <span class="bad">자리가 없어 빠지는 서명: ${left.map(p=>esc((p.no!==''?p.no+'번 ':'')+p.name)).join(', ')}</span>`:''}`;
+   $('.sg-dfgo').disabled=!spots.some(s=>s.p);drawSpots(spots)};
+  const manUI=()=>{const m=$('.sg-dfman');if(!pick){m.hidden=true;return}m.hidden=false;
+   m.innerHTML=`<b>${pick.a?'2. 같은 줄의 마지막 학생 서명 자리를 누르세요':'1. 미리 보기에서 첫 학생의 서명 자리 가운데를 누르세요'}</b>
+    <label>첫 번호 <input class="lt-in" type="number" min="1" max="99" value="${pick.start}" data-k="start"></label><label>이 줄 학생 수 <input class="lt-in" type="number" min="1" max="60" value="${pick.n}" data-k="n"></label><button type="button" class="lt-btn" data-m="cancel">그만두기</button>`;
+   m.querySelectorAll('input').forEach(i=>i.oninput=()=>{pick[i.dataset.k]=Math.max(1,+i.value||1);if(pick.b)refresh()});m.querySelector('[data-m=cancel]').onclick=()=>{if(pick&&!pick.b)cols.pop();pick=null;manUI();refresh()}};
+  box.querySelector('[data-m=col]').onclick=()=>{const last=cols[cols.length-1];pick={start:last&&last.b?last.start+last.n:1,n:ppl.filter(p=>p.no!=='').length||1,h:9*PT,w:40*PT};cols.push(pick);manUI();msg('미리 보기에서 첫 학생의 서명 자리를 눌러 주세요.')};
+  box.querySelector('[data-m=clear]').onclick=()=>{cols.length=0;pick=null;manUI();refresh()};
+  $('.sg-dfr').oninput=refresh;
+  pdView(()=>spots,pt=>{if(!pick)return;if(!pick.a){pick.a=pt;manUI();msg('이번에는 같은 줄 마지막 학생의 서명 자리를 눌러 주세요(한 명뿐이면 같은 곳을 한 번 더).')}else{pick.b=pt.pi===pick.a.pi?pt:{pi:pick.a.pi,x:pt.x,y:pt.y};
+    const gap=pick.n>1?Math.abs(pick.a.y-pick.b.y)/(pick.n-1):12*PT;pick.h=Math.max(5*PT,Math.min(gap*.8,14*PT));pick=null;manUI();msg('');refresh()}}).then(refresh);
+  refresh();
+  $('.sg-dfgo').onclick=async e=>{const b=e.target;b.disabled=true;const o=b.textContent;b.textContent='만드는 중…';
+   try{await loadLib(LIB.pl,()=>!!window.PDFLib);const d=await PD.stamp(spots.filter(s=>s.p).map(s=>Object.assign({},s,{img:s.p.img})));save(new Blob([await d.save()],{type:'application/pdf'}),outName('서명','pdf'));msg('저장했어요. PDF를 열어 자리와 크기를 확인해 주세요.')}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}}}
+ /* ── PDF 개별형 ── */
+ function pdEach(){const my=gen,auto=PD.markers();let marks=auto.map(s=>Object.assign({},s));
+  body().innerHTML=`<p class="sg-dfst"></p>
+   <div class="sg-dfroles"><span>미리 보기를 누르면 서명 자리가 더해지고, 자리를 다시 누르면 빠져요.</span><button type="button" class="lt-btn" data-m="clear">자리 모두 지우기</button>
+    <label class="sg-dfsz">서명 크기 <input type="range" min="60" max="160" value="100" class="sg-dfr"></label><label class="lt-opts" style="margin:0"><input type="checkbox" class="sg-dflb"> 서명 아래에 '번호 이름' 작게 쓰기</label></div>
+   <p class="sg-dfsum">서명한 <b>${ppl.length}명</b>마다 양식을 한 부씩 만들어요.</p>
+   <div class="lt-row"><button type="button" class="lt-btn go sg-dfgo">💾 한 파일로 저장 (PDF)</button><button type="button" class="lt-btn sg-dfzip">학생별 파일로 저장 (zip)</button></div><div class="sg-dfpages"></div>`;
+  const ex=ppl[0];const cur=()=>{const k=+$('.sg-dfr').value/100;return marks.map(s=>Object.assign({},s,{h:s.h*k,w:s.w*k,p:ex}))};
+  const refresh=()=>{if(my!==gen)return;spots=cur();$('.sg-dfst').innerHTML=marks.length?`서명 자리 <b>${marks.length}곳</b>${auto.length&&marks.length===auto.length?'(양식의 (서명)·(인) 자리)':''}. 미리 보기는 ${esc((ex.no!==''?ex.no+'번 ':'')+ex.name)}의 서명이에요.`:'<span class="bad">서명 자리를 찾지 못했어요. 미리 보기에서 서명 넣을 곳을 눌러 주세요.</span>';
+   box.querySelectorAll('.sg-dfgo,.sg-dfzip').forEach(b=>b.disabled=!marks.length);drawSpots(spots)};
+  box.querySelector('[data-m=clear]').onclick=()=>{marks=[];refresh()};$('.sg-dfr').oninput=refresh;
+  pdView(()=>spots,pt=>{marks.push({pi:pt.pi,x:pt.x,y:pt.y,h:13*PT,w:45*PT});refresh()}).then(()=>{if(my!==gen)return;refresh();$('.sg-dfpages').addEventListener('click',e=>{const sp=e.target.closest('.sp');if(!sp)return;e.stopPropagation();marks.splice(+sp.dataset.k,1);refresh()},true)});
+  refresh();
+  const one=async(p,doc)=>{const lb=$('.sg-dflb').checked;return PD.stamp(cur().map(s=>Object.assign({},s,{img:p.img,label:lb?(p.no!==''?p.no+'번 ':'')+p.name:''})),doc)};
+  $('.sg-dfgo').onclick=async e=>{const b=e.target;b.disabled=true;const o=b.textContent;
+   try{await loadLib(LIB.pl,()=>!!window.PDFLib);const {PDFDocument}=PDFLib;const out=await PDFDocument.create();let k=0;
+    for(const p of ppl){b.textContent=`만드는 중… ${++k}/${ppl.length}`;const d=await one(p);const pg=await out.copyPages(d,d.getPageIndices());pg.forEach(x=>out.addPage(x))}
+    save(new Blob([await out.save()],{type:'application/pdf'}),outName('학생별_모음','pdf'));msg(`${ppl.length}명 × ${PD.pages.length}쪽을 한 파일로 저장했어요.`)}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}};
+  $('.sg-dfzip').onclick=async e=>{const b=e.target;b.disabled=true;const o=b.textContent;
+   try{await loadLib(LIB.pl,()=>!!window.PDFLib);await loadLib(LIB.zip,()=>!!window.JSZip);const z=new JSZip();let k=0;
+    for(const p of ppl){b.textContent=`만드는 중… ${++k}/${ppl.length}`;const d=await one(p);z.file(`${p.no!==''?pad2(p.no)+'번_':''}${fnSafe(p.name)||'이름없음'}.pdf`,await d.save())}
+    save(await z.generateAsync({type:'blob'}),outName('학생별','zip'));msg(`${ppl.length}명의 파일을 만들었어요.`)}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}}}
+}
+window.SGD={mount,_t:{Hwpx,Pdf,role,people}};
+})();

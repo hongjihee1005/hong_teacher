@@ -127,9 +127,9 @@ function teacher(){
   if(!FORMS.length){box.innerHTML='<p class="lt-msg">아직 만든 서명 받기가 없어요. 위에서 만들어 보세요.</p>';return}
   box.innerHTML=FORMS.map(f=>`<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="c">받은 서명 ${f.cnt}${f.n?' / '+f.n+'명':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>
    <div class="lt-row"><button class="lt-btn go" data-a="copy" type="button">🔗 링크 복사</button><button class="lt-btn" data-a="qr" type="button">🔳 QR 크게</button><a class="lt-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(link(f))}" target="_blank" rel="noopener">열어 보기</a>
-   <button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="print" type="button">🖨️ 인쇄</button>
+   <button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="print" type="button">🖨️ 인쇄</button><button class="lt-btn" data-a="doc" type="button">📄 한글·PDF 파일에 넣기</button>
    <button class="lt-btn" data-a="edit" type="button">고치기</button><button class="lt-btn" data-a="open" type="button">${f.open?'마감하기':'다시 받기'}</button><button class="lt-btn" data-a="del" type="button">지우기</button></div>
-   <div class="sg-view" hidden></div></div>`).join('')}
+   <div class="sg-view" hidden></div><div class="sg-dfbox" hidden></div></div>`).join('')}
  const rowsCache={};
  async function rows(f){const r=await A({a:'rows',f:f.id,img:true});if(!r.ok)throw new Error(r.msg);rowsCache[f.id]=r.rows;return r.rows}
  function latest(rs){const by={},extra=[];rs.forEach(r=>{if(r.no===''){extra.push(Object.assign({cnt:1},r));return}const o=by[r.no];by[r.no]=Object.assign({cnt:(o?o.cnt:0)+1},r)});return{by,extra}}
@@ -154,6 +154,8 @@ function teacher(){
   try{
    if(a==='view'){const v=card.querySelector('.sg-view');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='✍️ 서명 보기';return}
     b.textContent='불러오는 중…';v.innerHTML=view(f,await rows(f));v.hidden=false;b.textContent='서명 닫기';return}
+   if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='📄 한글·PDF 파일에 넣기';return}
+    b.textContent='불러오는 중…';const rs=rowsCache[f.id]||await rows(f);const {by,extra}=latest(rs);window.SGD.mount(v,{f,by,extra,esc});v.hidden=false;b.textContent='파일 넣기 닫기';return}
    if(a==='print'){b.textContent='불러오는 중…';printF(f,rowsCache[f.id]||await rows(f));b.textContent=o;return}
    if(a==='open'){const r=await A({a:'save',form:Object.assign({},f,{open:!f.open})});if(!r.ok)throw new Error(r.msg);await load();return}
    if(a==='del'){if(!confirm(`'${f.t}' 서명 받기를 지울까요?\n모인 서명 그림 폴더는 드라이브 휴지통으로, 기록 시트의 탭은 지워져요.`)||!confirm('정말 지울까요? 되돌릴 수 없어요.'))return;
