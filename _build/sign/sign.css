@@ -14,7 +14,7 @@
 .sg-tag.off{background:color-mix(in srgb,var(--bad) 12%,var(--paper));color:var(--bad)}
 .sg-view{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .sg-miss{font-size:15px;color:var(--soft);margin:0 0 10px}.sg-miss b{color:var(--bad)}
-.sg-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sg-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
 .sg-cell{border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-size:14px;background:var(--paper)}
 .sg-cell.none{background:color-mix(in srgb,var(--ink) 4%,var(--paper));color:var(--soft)}
 .sg-cell .h{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}.sg-cell .h b{font-size:15px}
@@ -139,3 +139,112 @@ div.sg-tpc{cursor:default}.sg-tpc .lt-in{width:100%;flex:none}.sg-tpc .lt-btn{mi
 .sg-gc.on{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--paper))}
 .sg-gridck{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px}
 .sg-gridck small{display:block;color:var(--muted)}
+/* 누구에게 받나요 */
+.sg-audw{margin:0 0 14px}
+.sg-aud{display:flex;gap:10px;flex-wrap:wrap}
+.sg-aud label{flex:1 1 240px;display:flex;gap:12px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:var(--paper)}
+.sg-aud label span{display:flex;flex-direction:column;gap:2px}
+.sg-aud label b{font-size:17px}
+.sg-aud label small{color:var(--muted);font-size:13px;line-height:1.45}
+.sg-aud label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--paper))}
+.sg-aud input{width:20px;height:20px}
+.sg-tag.aud{background:color-mix(in srgb,#1F8060 12%,var(--paper));color:#1F8060;margin-right:4px}
+.sg-tag.aud.t{background:color-mix(in srgb,#7A4FB0 12%,var(--paper));color:#7A4FB0}
+/* 더 쉽게 다시 짬 (2026-12-09 선생님 요청: '선생님들이 더 쉽게') */
+.sg-flow{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;counter-reset:f}
+.sg-flow li{counter-increment:f;flex:1 1 150px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--paper);border:1.5px solid var(--line);font-size:16px}
+.sg-flow li::before{content:counter(f);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.sg-flow li span{font-size:13px;color:var(--soft);margin-left:auto}
+.sg-first{font-size:16px;margin:0 0 12px}
+.sg-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;margin:0 0 14px;border-radius:16px;background:color-mix(in srgb,var(--ok,#1F8060) 8%,var(--paper));border:1.5px solid color-mix(in srgb,var(--ok,#1F8060) 30%,var(--line))}
+.sg-bar .ok{font-weight:700;font-size:16px}.sg-bar .sp{flex:1}
+.sg-bar .lt-btn,.sg-amore a.lt-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:40px;font-size:15px;padding:0 12px}
+.sg-v2{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#FFF6D9;color:#4A3A00;border:1.5px solid #E8C860;font-size:15px;line-height:1.65}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]) .sg-v2{background:#3A3010;color:#F5E6B0;border-color:#806A20}}
+html:root[data-theme="dark"] .sg-v2{background:#3A3010;color:#F5E6B0;border-color:#806A20}
+.sg-lh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.sg-lh h2{margin:0;margin-right:auto}
+.sg-lh .lt-btn{min-height:44px}
+.sg-empty{font-size:16px;color:var(--soft);margin:4px 0;padding:18px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+.sg-form.new{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.sg-newm{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ok,#1F8060) 10%,var(--paper));font-size:15px;font-weight:600}
+.sg-prog{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:15px}
+.sg-prog .c b{font-size:18px;color:var(--acc)}
+.sg-prog .bar{flex:1 1 160px;max-width:360px;height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,var(--paper));overflow:hidden}
+.sg-prog .bar i{display:block;height:100%;border-radius:999px;background:var(--acc)}
+.sg-prog .p{font-size:14px;color:var(--soft)}
+.sg-acts{display:grid;gap:6px}
+.sg-acts .g{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sg-acts .gl{flex:none;width:56px;font-size:13px;font-weight:700;color:var(--soft)}
+.sg-amore{display:inline-flex;gap:6px;flex-wrap:wrap}.sg-amore[hidden]{display:none}
+.sg-more1{background:transparent!important;border-style:dashed!important}
+.sg-form .lt-btn.bad{color:var(--bad)}
+@media (max-width:600px){.sg-acts .gl{width:100%}.sg-form .lt-btn{flex:1 1 auto}}
+.sg-vh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.sg-vh .sg-miss{margin:0;flex:1 1 280px}.sg-vh .sp{display:none}
+.sg-vh .lt-btn{min-height:38px!important;font-size:14px!important}
+.sg-chc{font-size:15px;margin:0 0 10px}.sg-chc b{color:var(--acc)}
+.sg-ex{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:14px}.sg-ex>span{font-weight:700;color:var(--soft);margin-right:2px}
+.sg-ex .lt-btn{min-height:36px;font-size:14px;padding:0 10px;border-style:dashed}
+.sg-more{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.sg-more>summary{cursor:pointer;font-weight:700;font-size:16px}.sg-more>summary small{font-weight:400;color:var(--soft);margin-left:6px;font-size:14px}
+.sg-know>summary{cursor:pointer}
+.sg-v2 a.lt-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:40px}
+/* 간단하게 (2026-12-09 선생님: '너무 복잡 — 방식만 고르게') */
+.sg-acts{display:flex;gap:8px;flex-wrap:wrap}
+.sg-acts .lt-btn{min-height:46px!important;font-size:16px!important}
+.sg-pan{margin-top:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 6%,var(--paper));border:1px solid var(--line)}
+.sg-pan p{margin:0 0 8px;font-size:15px}
+.sg-pan a.lt-btn{display:inline-flex;align-items:center;text-decoration:none}
+.sg-way .sg-tpc{padding:18px;gap:8px;min-height:170px}
+.sg-way .sg-tpc>b{font-size:20px}.sg-way .sg-tpc small b{color:var(--acc)}
+.sg-wgo{margin-top:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.sg-way button.sg-tpc .sg-wgo{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+#tpStep.picked .sg-way,#tpStep.picked>.sg-tpq{display:none}
+.sg-picked{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,var(--paper));font-size:16px}
+.sg-picked span{flex:1 1 240px}
+#tcFields .sg-aud label{flex:1 1 200px;padding:10px 14px}
+/* 누구나 쉽게 (2026-12-09 선생님: '60대 교장 선생님도 바로') — 큰 글자·한 단계씩 */
+#tcWrap{font-size:17px}
+#tcWrap .lt-lab{font-size:16px}
+#tcWrap .lt-in{font-size:17px;min-height:48px}
+.sg-big{flex:1 1 260px;font-size:19px!important}
+.sg-bigbtn{min-height:54px!important;font-size:18px!important;padding:0 22px!important;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.sg-wizc h2 small{font-size:15px;font-weight:400;color:var(--soft);margin-left:8px}
+.sg-wzi{font-size:17px;line-height:1.7;margin:6px 0 10px}
+#wzHave{min-height:42px;font-size:15px;border-style:dashed}
+.sg-wzd{list-style:none;display:flex;gap:4px;margin:16px 0 12px;padding:0;counter-reset:w}
+.sg-wzd li{counter-increment:w;flex:1;text-align:center;font-size:13px;color:var(--soft);padding-top:34px;position:relative}
+.sg-wzd li::before{content:counter(w);position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:14px;color:var(--soft)}
+.sg-wzd li.on{color:var(--ink);font-weight:700}.sg-wzd li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.sg-wzd li.done::before{content:'✓';background:color-mix(in srgb,var(--ok,#1F8060) 15%,var(--paper));border-color:var(--ok,#1F8060);color:var(--ok,#1F8060)}
+.sg-wz{padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--acc) 5%,var(--paper));border:1.5px solid var(--line);font-size:18px;line-height:1.75}
+.sg-wz h3{font-size:22px;margin:0 0 8px}
+.sg-wz p{margin:8px 0}
+.sg-wzl{margin:10px 0;padding-left:1.4em}.sg-wzl li{margin:6px 0}
+.sg-wzm{font-size:15px;color:var(--soft)}.sg-wzm.bad{color:var(--bad);font-weight:700}
+.sg-wz kbd{display:inline-block;min-width:1.6em;padding:0 6px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;background:var(--paper);font:inherit;font-size:.85em;font-weight:700;text-align:center}
+.sg-wzx{margin-top:10px;font-size:14px}.sg-wzx summary{cursor:pointer;color:var(--soft)}
+.sg-wznav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.sg-wznav span{font-size:16px;color:var(--soft);font-weight:700}
+.sg-wznav button[disabled]{visibility:hidden}
+/* 받을 칸 고르기 + 미리 보기 */
+.sg-opt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-top:6px}
+@media (max-width:820px){.sg-opt{grid-template-columns:1fr}}
+.sg-oq{font-size:17px;font-weight:700;margin:16px 0 8px}.sg-optl>.sg-oq:first-child{margin-top:4px}
+.sg-ochk,.sg-och{display:flex;gap:8px;flex-wrap:wrap}
+.sg-ochk label,.sg-och label{display:inline-flex;gap:8px;align-items:center;min-height:50px;padding:0 16px;border:2px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;font-size:17px}
+.sg-ochk input,.sg-och input{width:22px;height:22px}
+.sg-ochk label:has(input:checked),.sg-och label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--paper))}
+.sg-ochk label.dis{cursor:default;opacity:.75}.sg-ochk small{color:var(--soft);font-size:13px}
+.sg-nh{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.sg-pv{position:sticky;top:80px;border-radius:22px;border:6px solid color-mix(in srgb,var(--ink) 80%,transparent);background:var(--paper);padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.sg-pvh{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--soft);text-align:center}
+.sg-pvb{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.sg-pvb .t{font-size:16px}
+.sg-pvb .fs{display:flex;flex-direction:column;gap:6px}
+.sg-pvb .f span{display:block;font-size:12px;font-weight:700;color:var(--soft)}.sg-pvb .f i{display:block;height:26px;border:1.5px solid var(--line);border-radius:8px}
+.sg-pvb .c{display:flex;gap:6px;flex-wrap:wrap}.sg-pvb .c span{flex:1 1 80px;text-align:center;padding:6px;border:1.5px solid var(--line);border-radius:8px;font-weight:700;font-size:13px}
+.sg-pvb .pad{height:62px;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--soft);font-size:13px;background:#fff}
+.sg-pvb .go{text-align:center;padding:8px;border-radius:10px;background:var(--acc);color:#fff;font-weight:700}
+#tcFields .sg-aud label{min-height:64px}
+#tcFields .sg-aud label b{font-size:18px}
+.sg-wzn{display:inline-block;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 12px;margin-right:6px;vertical-align:3px}

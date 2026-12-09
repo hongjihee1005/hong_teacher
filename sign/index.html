@@ -70,7 +70,7 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 .sg-tag.off{background:color-mix(in srgb,var(--bad) 12%,var(--paper));color:var(--bad)}
 .sg-view{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .sg-miss{font-size:15px;color:var(--soft);margin:0 0 10px}.sg-miss b{color:var(--bad)}
-.sg-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sg-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
 .sg-cell{border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-size:14px;background:var(--paper)}
 .sg-cell.none{background:color-mix(in srgb,var(--ink) 4%,var(--paper));color:var(--soft)}
 .sg-cell .h{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}.sg-cell .h b{font-size:15px}
@@ -195,6 +195,115 @@ div.sg-tpc{cursor:default}.sg-tpc .lt-in{width:100%;flex:none}.sg-tpc .lt-btn{mi
 .sg-gc.on{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--paper))}
 .sg-gridck{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px}
 .sg-gridck small{display:block;color:var(--muted)}
+/* 누구에게 받나요 */
+.sg-audw{margin:0 0 14px}
+.sg-aud{display:flex;gap:10px;flex-wrap:wrap}
+.sg-aud label{flex:1 1 240px;display:flex;gap:12px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:var(--paper)}
+.sg-aud label span{display:flex;flex-direction:column;gap:2px}
+.sg-aud label b{font-size:17px}
+.sg-aud label small{color:var(--muted);font-size:13px;line-height:1.45}
+.sg-aud label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--paper))}
+.sg-aud input{width:20px;height:20px}
+.sg-tag.aud{background:color-mix(in srgb,#1F8060 12%,var(--paper));color:#1F8060;margin-right:4px}
+.sg-tag.aud.t{background:color-mix(in srgb,#7A4FB0 12%,var(--paper));color:#7A4FB0}
+/* 더 쉽게 다시 짬 (2026-12-09 선생님 요청: '선생님들이 더 쉽게') */
+.sg-flow{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;counter-reset:f}
+.sg-flow li{counter-increment:f;flex:1 1 150px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--paper);border:1.5px solid var(--line);font-size:16px}
+.sg-flow li::before{content:counter(f);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.sg-flow li span{font-size:13px;color:var(--soft);margin-left:auto}
+.sg-first{font-size:16px;margin:0 0 12px}
+.sg-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;margin:0 0 14px;border-radius:16px;background:color-mix(in srgb,var(--ok,#1F8060) 8%,var(--paper));border:1.5px solid color-mix(in srgb,var(--ok,#1F8060) 30%,var(--line))}
+.sg-bar .ok{font-weight:700;font-size:16px}.sg-bar .sp{flex:1}
+.sg-bar .lt-btn,.sg-amore a.lt-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:40px;font-size:15px;padding:0 12px}
+.sg-v2{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#FFF6D9;color:#4A3A00;border:1.5px solid #E8C860;font-size:15px;line-height:1.65}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]) .sg-v2{background:#3A3010;color:#F5E6B0;border-color:#806A20}}
+html:root[data-theme="dark"] .sg-v2{background:#3A3010;color:#F5E6B0;border-color:#806A20}
+.sg-lh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.sg-lh h2{margin:0;margin-right:auto}
+.sg-lh .lt-btn{min-height:44px}
+.sg-empty{font-size:16px;color:var(--soft);margin:4px 0;padding:18px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+.sg-form.new{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.sg-newm{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ok,#1F8060) 10%,var(--paper));font-size:15px;font-weight:600}
+.sg-prog{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:15px}
+.sg-prog .c b{font-size:18px;color:var(--acc)}
+.sg-prog .bar{flex:1 1 160px;max-width:360px;height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,var(--paper));overflow:hidden}
+.sg-prog .bar i{display:block;height:100%;border-radius:999px;background:var(--acc)}
+.sg-prog .p{font-size:14px;color:var(--soft)}
+.sg-acts{display:grid;gap:6px}
+.sg-acts .g{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sg-acts .gl{flex:none;width:56px;font-size:13px;font-weight:700;color:var(--soft)}
+.sg-amore{display:inline-flex;gap:6px;flex-wrap:wrap}.sg-amore[hidden]{display:none}
+.sg-more1{background:transparent!important;border-style:dashed!important}
+.sg-form .lt-btn.bad{color:var(--bad)}
+@media (max-width:600px){.sg-acts .gl{width:100%}.sg-form .lt-btn{flex:1 1 auto}}
+.sg-vh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.sg-vh .sg-miss{margin:0;flex:1 1 280px}.sg-vh .sp{display:none}
+.sg-vh .lt-btn{min-height:38px!important;font-size:14px!important}
+.sg-chc{font-size:15px;margin:0 0 10px}.sg-chc b{color:var(--acc)}
+.sg-ex{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:14px}.sg-ex>span{font-weight:700;color:var(--soft);margin-right:2px}
+.sg-ex .lt-btn{min-height:36px;font-size:14px;padding:0 10px;border-style:dashed}
+.sg-more{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.sg-more>summary{cursor:pointer;font-weight:700;font-size:16px}.sg-more>summary small{font-weight:400;color:var(--soft);margin-left:6px;font-size:14px}
+.sg-know>summary{cursor:pointer}
+.sg-v2 a.lt-btn{display:inline-flex;align-items:center;text-decoration:none;min-height:40px}
+/* 간단하게 (2026-12-09 선생님: '너무 복잡 — 방식만 고르게') */
+.sg-acts{display:flex;gap:8px;flex-wrap:wrap}
+.sg-acts .lt-btn{min-height:46px!important;font-size:16px!important}
+.sg-pan{margin-top:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 6%,var(--paper));border:1px solid var(--line)}
+.sg-pan p{margin:0 0 8px;font-size:15px}
+.sg-pan a.lt-btn{display:inline-flex;align-items:center;text-decoration:none}
+.sg-way .sg-tpc{padding:18px;gap:8px;min-height:170px}
+.sg-way .sg-tpc>b{font-size:20px}.sg-way .sg-tpc small b{color:var(--acc)}
+.sg-wgo{margin-top:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.sg-way button.sg-tpc .sg-wgo{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+#tpStep.picked .sg-way,#tpStep.picked>.sg-tpq{display:none}
+.sg-picked{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,var(--paper));font-size:16px}
+.sg-picked span{flex:1 1 240px}
+#tcFields .sg-aud label{flex:1 1 200px;padding:10px 14px}
+/* 누구나 쉽게 (2026-12-09 선생님: '60대 교장 선생님도 바로') — 큰 글자·한 단계씩 */
+#tcWrap{font-size:17px}
+#tcWrap .lt-lab{font-size:16px}
+#tcWrap .lt-in{font-size:17px;min-height:48px}
+.sg-big{flex:1 1 260px;font-size:19px!important}
+.sg-bigbtn{min-height:54px!important;font-size:18px!important;padding:0 22px!important;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.sg-wizc h2 small{font-size:15px;font-weight:400;color:var(--soft);margin-left:8px}
+.sg-wzi{font-size:17px;line-height:1.7;margin:6px 0 10px}
+#wzHave{min-height:42px;font-size:15px;border-style:dashed}
+.sg-wzd{list-style:none;display:flex;gap:4px;margin:16px 0 12px;padding:0;counter-reset:w}
+.sg-wzd li{counter-increment:w;flex:1;text-align:center;font-size:13px;color:var(--soft);padding-top:34px;position:relative}
+.sg-wzd li::before{content:counter(w);position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:14px;color:var(--soft)}
+.sg-wzd li.on{color:var(--ink);font-weight:700}.sg-wzd li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.sg-wzd li.done::before{content:'✓';background:color-mix(in srgb,var(--ok,#1F8060) 15%,var(--paper));border-color:var(--ok,#1F8060);color:var(--ok,#1F8060)}
+.sg-wz{padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--acc) 5%,var(--paper));border:1.5px solid var(--line);font-size:18px;line-height:1.75}
+.sg-wz h3{font-size:22px;margin:0 0 8px}
+.sg-wz p{margin:8px 0}
+.sg-wzl{margin:10px 0;padding-left:1.4em}.sg-wzl li{margin:6px 0}
+.sg-wzm{font-size:15px;color:var(--soft)}.sg-wzm.bad{color:var(--bad);font-weight:700}
+.sg-wz kbd{display:inline-block;min-width:1.6em;padding:0 6px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;background:var(--paper);font:inherit;font-size:.85em;font-weight:700;text-align:center}
+.sg-wzx{margin-top:10px;font-size:14px}.sg-wzx summary{cursor:pointer;color:var(--soft)}
+.sg-wznav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.sg-wznav span{font-size:16px;color:var(--soft);font-weight:700}
+.sg-wznav button[disabled]{visibility:hidden}
+/* 받을 칸 고르기 + 미리 보기 */
+.sg-opt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-top:6px}
+@media (max-width:820px){.sg-opt{grid-template-columns:1fr}}
+.sg-oq{font-size:17px;font-weight:700;margin:16px 0 8px}.sg-optl>.sg-oq:first-child{margin-top:4px}
+.sg-ochk,.sg-och{display:flex;gap:8px;flex-wrap:wrap}
+.sg-ochk label,.sg-och label{display:inline-flex;gap:8px;align-items:center;min-height:50px;padding:0 16px;border:2px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;font-size:17px}
+.sg-ochk input,.sg-och input{width:22px;height:22px}
+.sg-ochk label:has(input:checked),.sg-och label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--paper))}
+.sg-ochk label.dis{cursor:default;opacity:.75}.sg-ochk small{color:var(--soft);font-size:13px}
+.sg-nh{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.sg-pv{position:sticky;top:80px;border-radius:22px;border:6px solid color-mix(in srgb,var(--ink) 80%,transparent);background:var(--paper);padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.sg-pvh{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--soft);text-align:center}
+.sg-pvb{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.sg-pvb .t{font-size:16px}
+.sg-pvb .fs{display:flex;flex-direction:column;gap:6px}
+.sg-pvb .f span{display:block;font-size:12px;font-weight:700;color:var(--soft)}.sg-pvb .f i{display:block;height:26px;border:1.5px solid var(--line);border-radius:8px}
+.sg-pvb .c{display:flex;gap:6px;flex-wrap:wrap}.sg-pvb .c span{flex:1 1 80px;text-align:center;padding:6px;border:1.5px solid var(--line);border-radius:8px;font-weight:700;font-size:13px}
+.sg-pvb .pad{height:62px;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--soft);font-size:13px;background:#fff}
+.sg-pvb .go{text-align:center;padding:8px;border-radius:10px;background:var(--acc);color:#fff;font-weight:700}
+#tcFields .sg-aud label{min-height:64px}
+#tcFields .sg-aud label b{font-size:18px}
+.sg-wzn{display:inline-block;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 12px;margin-right:6px;vertical-align:3px}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2204,81 +2313,117 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
  html.hs-sci:not(#hsz):not(#hsz) body section label>:is(input[type=text],input:not([type]),textarea){width:100%;min-width:0}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz) body section table td.slot{min-width:5rem}
 }
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+25b6,U+25c0,U+2611,U+26a0,U+2714,U+1f501,U+1f524,U+1f533,U+1f9d1}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+1f4be,U+1f4c1,U+1f4c2,U+1f4c4,U+1f4c5,U+1f4ca,U+1f4cb,U+1f4ce,U+1f517,U+1f5a8}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAQwAA8AAAAABmwAAAPYAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhjiGAgE2AiQDDAsIAAQgBTgHIBckGAgbLQXIjsO44WtEWWJx50k8/P9Ru+/9Py3r7ivIulBkaVo0BAEGmLd73kmn4d/T0kEZ6TJ5g6STixO+AExcjv+3P9DbaiJnAf1YE/NJf1kgXWhzWgKJcRZ1E1lzzfL2A4EuM+bEnqM7CWJR4f8/oHbVaEINGpuNbkjMFVfKq4jk7eFqZJTIAtCS6HD28BLrBFm3uP7/b4/7xw7pccwXkcqw453+BZ1C6CAYWZiRd5FRaRhTZrHzjKbffIagAmIrq74XmhESRVfJYAEbFQnUUh/HJ1qzx442VEZypJYhxG+1iPIQenUXZDltLTlEjJlPrkQvVRuHJljYBgZYGDpqW60+7djcVQ+vuY0ppunlIllzS9B9N1xLc1v3ksmhVCoKKBQEUCPe12t8Xs6Ha0suwckoZ/NHkq2GDBV9mbNBVSWObyt4owDJRntWRME8JRglIjnoqCygeDmKREAdtGbM2JxdFUP6yFmEOyYMyVt5XwhCthqKEiBk24Bt83aQD8v0M3UEe7Qbadyj+pbI41o5oqJYinKGXr/cU69CRf0a88NjZBKZDCUDkJCvKV/kbjhvCM7BtTS33QsuhJ8GNBoMPZIF/4p1RM1STTF+92qh1VJnCaHRUlFBHo51ASFfGT4dHdtoNUNMsKdUoKhAs69KVZEsVtVPIWKqP1lxyS5IcD4td0zITzuWJ73m9FZ+Nkw9LH4ROD8V+iBvYHC+MfNx/Opu1Mvc2q6WZmxydGhMrN+VvvGT4PD45MK8OHDQ1XyOqMXvXGCv/LM34c/jv9pVjgaeac6O8je8OZnL275RmCjqOxoR9CQiImoiD4j/DvfmYDqPRC5nMNPdVrB8KHYDThZuiNUdhUy8iGzue3exapRHuHa/3coanPkSOWoU3QzC3CrnzXItpWDstoiXraNteqKTjWdkhCc2KSAA1BMJjd6NN/bW2BguW1nG65PszGKiLO3M7LQ11Ks0rEPjnAQXTg85gFyP21p2aVWbEhAkKfAOciodmXkGBbqre8k/ynKQlDbWwRJw+s3mxP92/hZzvmlB+d6a/krWmlGvJNU5tYYv8uh/kbD18kwSL5D29wsMMdfz1foGu4tyq344CBIyFGln4rqY1VB3F1BOxYoo41RGCm1kZbQ07IWiFEZq6kpxDoiqfpSAv2QZiIAgCJR4uPqR8CWQy/yPBe4A3xSDyPEJRrE1x0rX9gLSITWkX+91bXDwUFzXoZov5UcUiCsT1GOGNJe499KcImqn1Mf6YdCjz41wkdLFCZYChHp0OB0lDT3uwPqlFFqJgS8OxxC1c0VoAafSi/lmMAAAAA==) format('woff2');unicode-range:U+1f389}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAIwAA8AAAAAA/AAAAHXAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoEcgS4BNgIkAxALCgAEIAU4ByAXJBgKG/MCCB6HsZulpBCnzF/Fw/N2//7acyagXBlVKrfp3PvjvnyyotqblZlh/FvuQJ+8Ywrotpr/AinAJ06xhVHALQ48wYA0+L9lf7GISNIbb7oFAqXVVV8MHT52qpJy+B+Qly4ZZxSjWJdiV4n62UhFlmeVy1YolkWKLOUgyFDSZ0ZMmDDCwIbl/i+x9r9RYm38ggBKrEVDpYRQUqCqQF3ZjhUrtwZkEjJZnCF7AHIkNEWOsZJAU0lpjJVrieJyIWtY7r8K/6OpT36JnwWgLOgKSDR2EPxXwZGJn8cfThLif6VBDkoioT3GAXIApPqli+86Vii8H4c++KLM8XenFRWVOf7Zew6+eeed0scK45+9s+dQodB5xtN33zW76Ity73w64MbUY7+ffvzXuiH3X57vnu7dnPu059rexihzb2Ud+vI+ICI0x8aea3vzZt9bemvhUoU3OfXtsMb1m1+r9Ob6yF3tf6gjtf2hFiCQ4mjfwqTvF1To+2vJMiXBR+92WzEHY/R/lVT8GUrKQPBBLd0SSYyulVQgT99aKeA7Arn2EgjqZepLIi8lU57trUFZ5U22zArbrLXIZjMss8oKK22VgPxDRyhHRS/75ZGXaipslG6ZzSzxylPkAAA=) format('woff2');unicode-range:U+1f34e}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAQoAA8AAAAABmQAAAPPAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBFBEICoV4hToBNgIkAxILDAAEIAU4ByAXJBgMGxcFCB6FcTN9EVGgsrN+/QiiNZ29+w+xLJEkYYAkK19LLsJXuRpPIHRrmwzhpXeVUqaUggrIby7AiQgmIP7//3unH+/fDcoWtlmj9+559KjolxVv3QIFGNGcx/fCAAPOtmXio6BojnmPmynsvQcINMyYE4cBYRgQUcAUUDQUYQ8oKXcER4GY20Pyk5wkK4EI8kF+yLeBAh7JDajpe3IaGQi8FiT/V4v+SbAAfrEJKKQSvKAuhJqV0dAZ6To3rwoCJFkrSNEDpEegUIAMViBKXuEX2Jo1zAI2f6mpSSy0DSX/IdNV+fXlxjf4CyCVWpRdvAiwC4Sy3gZZmSBukvjLxlhBiKkGlUqI7DX8G3Gfzwyjr5bbqIpshLa2RnabamIjXpeG4Rg2UNrGsjbkRoYRb98MedtM8NFJcEOTbSxx6JIBuZIJv0oIhx08lBykhIbbkonzXGgmnraHVoub2Cte38ayxDVWrI0Oo2mxNhbyuFjyMCcuCVrjM0bYARpQF8XbOZLjxNsZ70Lq4MiHPJYVE2sg6/0IoE5gVgyfmhvRxyRg7Lcg7/bjRR7eBNQNGoPMDwOoGbWGxvHxhJxHBOSebjv81us/vgGomwwO6Ac0oEbrCSKD3MdaJCYkcNyZ79GJRXzDbH0cbhyvNPgi4/fecsCltfbUp+OvOndaVnrl5/zwN6wj8ARndcVn2mr2CjnSlfnyAVHEN399wirC54W/gXrwqLe525y/qRyKqEmI80eKo5IiPhFZtmmPYyJxqZCkU6syC07Te3hyj28JCs3AG840cwl9mBTbYlCbFBThGGGup+6j+izUotjIISYrIcSALHr89hgVr+4mGSVpdewn+vTvQZiEUZK1Mabhb+ZrkqRr4l8UMB+XN4wV2TWqOZhkSepY+q5dFK/VaRujkWx7dEA30Ga2IzSu4O6Gtfl0vHWUpKVdkRoYvz+7QTF7dgrN3owY1FnuuJahvepKv7PoFkOUPBteWZ9jtONylaHhZgSlN5OtuOFs8oeoBC2wlUQjxltRfJ94fJPBzsMZyPS+FoUnY2OjT8fkoPtW5KC799eoxx9BUGKwOUyUL+lKhmCr/aa8wc0W6wL9nq3PEZzZbhIWfimxtm7Q6gy9tVcKTI3Wy4jlj0xntPUBgECO5WPLRnpSEbevIk0RAB+Mfa50r5xsEN0pdAFQk8Lsh4cbGxSorCYCjFuRX8iDNEB5E8hVegBljSDjkjlZFKIg6YASEGj1ZS5ky1WtSLoKpGz5cuWpwl9d991CoEb0Ph0SFIAConogcqNhxBcnfGVSjucBAAA=) format('woff2');unicode-range:U+270d,U+1f465}</style><!--/hj-emfont--></head><body>
+</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+23f8,U+25b6,U+25c0,U+2611,U+26a0,U+2705,U+2714,U+2b07,U+1f310,U+1f441,U+1f4ac,U+1f501,U+1f504,U+1f524,U+1f533,U+1f9d1}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+2699,U+270f,U+1f4be,U+1f4c1,U+1f4c2,U+1f4c4,U+1f4c5,U+1f4ca,U+1f4cb,U+1f4ce,U+1f4d1,U+1f4f1,U+1f517,U+1f5a8,U+1f5d1}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAQwAA8AAAAABmwAAAPYAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhjiGAgE2AiQDDAsIAAQgBTgHIBckGAgbLQXIjsO44WtEWWJx50k8/P9Ru+/9Py3r7ivIulBkaVo0BAEGmLd73kmn4d/T0kEZ6TJ5g6STixO+AExcjv+3P9DbaiJnAf1YE/NJf1kgXWhzWgKJcRZ1E1lzzfL2A4EuM+bEnqM7CWJR4f8/oHbVaEINGpuNbkjMFVfKq4jk7eFqZJTIAtCS6HD28BLrBFm3uP7/b4/7xw7pccwXkcqw453+BZ1C6CAYWZiRd5FRaRhTZrHzjKbffIagAmIrq74XmhESRVfJYAEbFQnUUh/HJ1qzx442VEZypJYhxG+1iPIQenUXZDltLTlEjJlPrkQvVRuHJljYBgZYGDpqW60+7djcVQ+vuY0ppunlIllzS9B9N1xLc1v3ksmhVCoKKBQEUCPe12t8Xs6Ha0suwckoZ/NHkq2GDBV9mbNBVSWObyt4owDJRntWRME8JRglIjnoqCygeDmKREAdtGbM2JxdFUP6yFmEOyYMyVt5XwhCthqKEiBk24Bt83aQD8v0M3UEe7Qbadyj+pbI41o5oqJYinKGXr/cU69CRf0a88NjZBKZDCUDkJCvKV/kbjhvCM7BtTS33QsuhJ8GNBoMPZIF/4p1RM1STTF+92qh1VJnCaHRUlFBHo51ASFfGT4dHdtoNUNMsKdUoKhAs69KVZEsVtVPIWKqP1lxyS5IcD4td0zITzuWJ73m9FZ+Nkw9LH4ROD8V+iBvYHC+MfNx/Opu1Mvc2q6WZmxydGhMrN+VvvGT4PD45MK8OHDQ1XyOqMXvXGCv/LM34c/jv9pVjgaeac6O8je8OZnL275RmCjqOxoR9CQiImoiD4j/DvfmYDqPRC5nMNPdVrB8KHYDThZuiNUdhUy8iGzue3exapRHuHa/3coanPkSOWoU3QzC3CrnzXItpWDstoiXraNteqKTjWdkhCc2KSAA1BMJjd6NN/bW2BguW1nG65PszGKiLO3M7LQ11Ks0rEPjnAQXTg85gFyP21p2aVWbEhAkKfAOciodmXkGBbqre8k/ynKQlDbWwRJw+s3mxP92/hZzvmlB+d6a/krWmlGvJNU5tYYv8uh/kbD18kwSL5D29wsMMdfz1foGu4tyq344CBIyFGln4rqY1VB3F1BOxYoo41RGCm1kZbQ07IWiFEZq6kpxDoiqfpSAv2QZiIAgCJR4uPqR8CWQy/yPBe4A3xSDyPEJRrE1x0rX9gLSITWkX+91bXDwUFzXoZov5UcUiCsT1GOGNJe499KcImqn1Mf6YdCjz41wkdLFCZYChHp0OB0lDT3uwPqlFFqJgS8OxxC1c0VoAafSi/lmMAAAAA==) format('woff2');unicode-range:U+1f389}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAL4AA8AAAAABUwAAAKhAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhBiDWAE2AiQDDAsIAAQgBTgHIBckGAgbAwRRVA1OCH4kZG7qaTUMEcqgXIU2/5R/5wFuEXyN/fbd3TfDvROqRUuUriHTqITKECKlinaLDJU/tK5mz3i2dwbgJGYAiv/5P5duNizB4dhGXRcUmSJ3KPt2Rffmp1EKDf9uzZeHPMxR1EcHWezYDQSa5iyIHVVtY4BRYAgozUpcq1DZrtwQC74lP3FNtHavkiJHchg5oc7a/QM9NSD/3xvWvP/bGAK9dgmQQAAsaQihDsFY55x06eYe7DWSTMgU16R7UJCxRtV2wIUmsiaGsNRdFEEOoR4czwK0wRYghQQjCfH78zdAEmKoCTKoYhK3+AJAATBZHyuNUWj1itKHGBULLB4TtYEjM7uhhI0NfNaaTEXHDgbxnThXOBHmiIdwAaj2UdNTwyGaxSiDJCNcaZoSIULEGk+j5jEezXf9oqIZhAfGmevr77A9vbpqmqUYzYwcXKZyQDxmyAfrIq3IboX4LKYL2YIEuRbMFRjOIKI9c9SoQF897hCo6xdkUID0JI+kklOgrKpwAp/91wNVSdNag0dN1c6Fy5iLqDJZMJld1urcKjRrqWp51VU7Elt3W79SvFt98Vj7GMZyfzKVeud6weY1pQs+YRkzTxEFaekJdU4BWRcJaQdp3i3VAClLVUveUcailXGRaifXn3Gann6qgaF+yjXA2DhdTy/F0EAvtYwbacm5SEo5ycicGRJysq6KIVZUniIw6FigYJlrbrOYQMwwhUuNbb62tZlgsSYUXxVhETx/PACBHFenS5v3dj3pv3qrDj4eRNx6OI//u8ZAdRZQl0Dwr53mVgjhsawODoM5f3IHglQI2a3JFYF9yYIsSkPSRb3WoK3rmAs3Ibw5CGTGhQc37oLBgfIuCfHo56UVJUpjTSgR6Eon6MUoAA==) format('woff2');unicode-range:U+1f3eb}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAIwAA8AAAAAA/AAAAHXAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoEcgS4BNgIkAxALCgAEIAU4ByAXJBgKG/MCCB6HsZulpBCnzF/Fw/N2//7acyagXBlVKrfp3PvjvnyyotqblZlh/FvuQJ+8Ywrotpr/AinAJ06xhVHALQ48wYA0+L9lf7GISNIbb7oFAqXVVV8MHT52qpJy+B+Qly4ZZxSjWJdiV4n62UhFlmeVy1YolkWKLOUgyFDSZ0ZMmDDCwIbl/i+x9r9RYm38ggBKrEVDpYRQUqCqQF3ZjhUrtwZkEjJZnCF7AHIkNEWOsZJAU0lpjJVrieJyIWtY7r8K/6OpT36JnwWgLOgKSDR2EPxXwZGJn8cfThLif6VBDkoioT3GAXIApPqli+86Vii8H4c++KLM8XenFRWVOf7Zew6+eeed0scK45+9s+dQodB5xtN33zW76Ity73w64MbUY7+ffvzXuiH3X57vnu7dnPu059rexihzb2Ud+vI+ICI0x8aea3vzZt9bemvhUoU3OfXtsMb1m1+r9Ob6yF3tf6gjtf2hFiCQ4mjfwqTvF1To+2vJMiXBR+92WzEHY/R/lVT8GUrKQPBBLd0SSYyulVQgT99aKeA7Arn2EgjqZepLIi8lU57trUFZ5U22zArbrLXIZjMss8oKK22VgPxDRyhHRS/75ZGXaipslG6ZzSzxylPkAAA=) format('woff2');unicode-range:U+1f34e}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASwAA8AAAAABsgAAARXAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoZ0hk8BNgIkAxALCgAEIAU4ByAXJBgKG5QFID4M8GQTek8d7FAu82ZGrdYSokublA13/R3+McHzONbe33aYSnSvVqk0KpWmHhLJpIpLh3inm3Ng0JJM1RBtZoP4w9P5KSZ3EpC2BH9rIC9NNuem3JCTc3DbFIReg1zqNfjdQS4u7AaeaO6vC/KY6v95gIW2PMDMQk0yySIMs0B6SoKAdstBs/m02Iif/8vpfbsx24CLeiEGFt1Yg4o+tiyxNsKYRL3EvKVu14HVyw8QwIkQYaS03MYFEAyADQAwTr7SwIAl29IJCRsv9BWr8C7nLUq0qIF2gypIBx5WNNibAx5x9j97tbqMhso/iaXJC8EMR3BEEBzq4LMZQnV1RKSAAEVL60JJr7fXRYrggx3zGFAbLYl1jRPHJBh210uCinA9dAdq/elLgIW7QOYwNZg8xcYjyGYAhfxXWsSsEpsAANgOBpPC8yt8tAH5Vkr7GYob1B7gP7cEcuW+PPu4eVl1XQTQuditexjkEtLl7R7k5xUXqOocaI6YWbUEz/tAtLz4PncA5NN+/SrhRQsuew508g5eGTt+aCMTF625TDH39g23IKzdBsmlC38BAVzw2nB9fBZfs+fmvErb4riwQVV7+HACce/oMcjL5TeQaZJrayfQ+Y6bIBFuGEOvqncgjyXtCzhzc18E0QDE6MKjCzKt3Ow4efeVyDFadC0hkIiFk/NDBHAWui0ZkbTg5xYut4EcDeMCOhIsxnwhqwqAgzQv8RCvumTwn/61hy0vtEWe1tuddAJb+0l27H35yqH3V7m3k070TqTJqd5/Mgr//ppPRpKnRHR3BdHpfPRQt3MFEd2VeGQm+dC/7NKWh8mRCxam/dRqZImGb0pDb4pfKF8FbeNCRzqLLujHaBsnO5trJSW7upBsCBUqToxhw+l+H3mNBLWWjdrqhGlp2EdGO2Y8r9sWTvRWzBoxvOShI3JSdfDyteKO/BNNxetqn4XjjT9F422r8NKcNzznefXuQr9bu2lOmtDCBMV828rnzK99wdoPvLeue8LevnviwGvLD9Ru3IS9W8cScYRUH0p1IFxK7ft9TZfCgdU+FAkBlzg0BnvfeOTSiHrqs2Wjyq6uUaWM7anfgLqwKASEYWfPQAiy4irfefPWcnVfE1RokZPWYeraf3fhqic2l/NGSq0ab3+8YYLCZ7Xz8FT25WMtcZbevg6qIicPHcNL1kgr5kS/bfG8Mhwjoh3Uw7RsbK9ayVBJjdxnun/Y0JFRqWJDcCElu2olmTubJsdr68FggIJih1GVUH6KX0Ovb4pGVEnRqvbTGiMXMlmztcAnnxPIlpeOeDAxgxROOEcsCeOkcAwwD+ZIqSyInc8BABBAS493nWWc/3mdv7wDAA9QCze3w/qob3fAAYUo/118pwQAlNjmEGvA6G8OBXAUgJFCZIewPinCaMQ4onCDx6mAS3zWTDN8DsUllbFjsXiA0hpr7nky8RB3IsEEc/gD5sUpQXnYf6ihNAAA) format('woff2');unicode-range:U+1f648}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAOgAA8AAAAABeAAAANJAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoUMhEYBNgIkAxALCgAEIAU4ByAXJBgKG4sEEdWbIMXHYmyrhn1BKFHaFDfBVk7x8LRfv3NnZlXiF9wSSURCxKPV9yN4hNQpXbTS2bxvKA+9K8xUUlIJL0uXTHrvtz43cE7drEpwOLZR1rOwW+RXqRT8+aATv8gdr05HAnbHJhZGCCOXePsCga4Va+LMuSt3tBWoa0DpzuKjBo2jjc/EmuzJX91P0/6okSJHaqgCJVjb1vPXr593YtOgrltPl30WFIu8ANG9HZt0hNAWmAusSC8fPHwWkGQkKT6SvoCCjG3VuCKLm826dLHrWFMR0qbBclTXyPDfRfwXGunDjrFzqD6QwJYjjiQWDxzv5aOuCwQK00YHf4iDnLWe6lzbxSHOwdY/vlcL6n7hJH7lJ9irPiLkh36yv/lNwY0VkR4SNnqlQsLdy6B6+1FYQ+Kbi6urKr5RNFtvOIET4GAFVlAqhxSr12/Y1BKols18/Xyj1DJqSNzjGLG+oWzc3t5ia17gxivrm2dQ/sRuKoUnJHllKOr3yPxEaIh5xLJmrsoYjm2x1OwoGwujjE2ZCkuDORQDBdPGtBH3ppeX5/VchojUqD9H4IersGJFeYZkiTfIbBqB8iVT6HfHy8tXyXeLq4/BttNDdxfr156XcI3uof2J0WqQf7AF3u5wGix2EwHXfwXsVZs9m1UErL5e80rELA47B9vIHAZV+7N4p3fDnnaGRsNRs65k8aUVhpkKp1kvMd5pWUzC8YA+ZL+piZatbJ9+lLjYr9gqG0dluuxpy0Fkk2+9lZ6VCpWuY++wVS5N9K1sSMJAQRHDMAUFIQwT/MMrTC0D9VTr+Wq1ClO/3ywKxc7MUBSRlUIt3trjLjtdZx/V4mTFtFV+/pZyQW7n4z+K3NyMPOLjWy0TFCxvEZBMmmJyKMYfHvicqJss3mVmMErf2N5j+J66t175S69Erx/wtNBmX1Cusol9EROPNKizk9U0MQ1Woz+QcMRkp3nF5rwqnQCAQI5XH+qKRcI4Tf+1e23wG+nF8bmX/3MdvHkJaEsg+FeR7q4EAi/r2qA5Jf8TT0v5EMUfwLwh4FiyhlaUjmSI+a5B39AtMeLkSBYhEyFGgjjxstEC5ZcqgHSMPywIMkfpbAOwO7q7aPxbTzMWHQ==) format('woff2');unicode-range:U+1f467}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAATQAA8AAAAAB/gAAAR3AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBIBEICoh4iAwBNgIkAxQLDgAEIAU4ByAXJBgOG3kGCJ4FTtnJeq8bkpCETYZs4WvBP29//+6T5EuFxNzVUe+rNRNngmaAnp5g84QibEGttiigIgssu3wwD0tnMpikl30y0hzI+P//j/k6rKLhznDNOrrvLbJsOFofj+bRRDO8rH8FfsDPZW6J9SqEQamR7hhHEt347xUQEE8OcqEGjaIgiMUB/AcAXHxmLSIKospHrQblujfYuwwy6RJTooysjCN6hAyeWFY2bh0bCurkkf4fU/8S4SLqCxcBoqjJ5iEOIWI5kCE1B2by4KK6O4HBtu2MFoE5BIADLFCA6TqYQcaxxLMcZb4TSywG8iQVTvqX8p8UP/1y75s+Ixw5EWoL9FEB5cAqRJUgYqn/UgQw6EsdQXDoy0BcsVjoP/EARG+ZRTJoJpiWOIZjDVFEY5MyZVOIUVJTsifQ19fJ79dMbUVNWRBBOFnZz5hD5+08LxnZzQX7LNDcEvC3SMjwkRsmndfz0dcFwlFeoEKmuggtj0e6r70X2R9lHaJaXRYPS04NGcM3mER4K+oWlQjvcMHdxM4n70kmkRieM+twjAJ/WTJyl9y9N+y3/ReigZHJBXeYRPy0zs3vQUUZuAqXJh5ywcNQCv8A+Ht0NyrHH5hVN1FUoa//te1oesSKIzT5iAsesNSe0PvA3+f51ppyyacPbVjTg68IK7SvYHh+bQN1+zkP/CatltaFBS648xIrBbqy/2zErWcU+NXNGOeQI8yme0rKvXvj6xgkytZv4Rjgcv9kbaHfaQ2+2S7z6Gy88PPkq6FvW+tXXPC/YeEmjFLctVXf5s3hrFwgV1usFBKH/zYsiO1iAt4HF9IOn/O39loTbKmoIpsjMcG2TsiUFFuvVZ5j1quE1kimWY8LG6LkIj2kwxx9YZE5/MS5JTwiX6S17zBpTAuLcY2xNtIO0HzbvFS5mUtCXkqECSl79eVMF2t7SbdJKnPiJ/uE/5p0kCrSw94c6gRbBVqkGVoEl4WsTSqagWVOrVouFnnS+UoHbu5L1htyTNBJdzy9DEMdVg9GJpU82XbFNLlsnHTpCmVaYKI/0fpo+P5ZnT17AE9AqeEjpcbFpzDBaxBhrwH8Mz4WdWt0/AztXfwsnaque3T0GixIqHPOGtWxxSe6J16i/KtXzwBgpYp5R4G33+6q5k3WASB8f3kb5K9eVsnfKVtoiu2+Ozl5N9yaIPE9Dl7wTL+1Pc323awrbCrpMsmnyVfddjn9Q5tueqCsiWu1tlMFHZHsOsNk/8kc2Y0HOpRfr9m5N/O46ZF1BSoHjzZoJ5+SzdRpqj1K3PS4lhM1u+KOoqmdNltCg95uTeFN+y2iom+kTl63brMbbb5VUtxsq7zE0FUrOYcBuGMEWM2dkXVxg8rW+BqbEAvA49vOg7F41L8dcQeiLwGxmLDy/2mNLyIRGdUqFifg7AuGgGWiMnAZj/jRrCe6jWiZhlxY5OJIMBksJki0de0YyGAmMoK+jKPzoRtqviFMkJXLuz5iDs6j1N+WS04urgDSSoiaLjHXJqT512gIAAA=) format('woff2');unicode-range:U+270d,U+1f440,U+1f465}</style><!--/hj-emfont--></head><body>
 <main>
 <h1>✍️ 서명 받기</h1>
 <p class="sub">가정통신문 회신·동의서 서명을 링크 하나로 받아 선생님 구글 드라이브에 모아요.</p>
 <div id="tcWrap">
-<details class="lt-card" id="tcSetup" open><summary><h2 style="display:inline">1. 처음 한 번: 구글 Apps Script 준비 (10분쯤)</h2></summary>
-<p class="lt-msg" style="margin:6px 0 10px">받은 서명은 <b>선생님 구글 드라이브</b>에 저장돼요. 이를 위해 처음 한 번만 선생님 구글 계정에서 아래 순서대로 준비해 주세요(Apps Script 사용).</p>
-<ol class="sg-steps">
-<li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>에서 <b>새 프로젝트</b>를 만들고, 이름을 '전자서명 모으기'로 바꿔요.</li>
-<li>원래 있던 글을 모두 지우고, 아래 코드를 <b>복사해 붙여 넣어요</b>.</li>
-<li>맨 위 <code>KEY = '여기에-관리-비밀번호'</code>의 글자를 <b>선생님만 아는 관리 비밀번호</b>(8자 넘게, 다른 곳에 쓰지 않는 것)로 바꾸고 💾 저장해요.</li>
-<li>위 함수 고르는 칸에서 <b>setup</b>을 고르고 <b>▶ 실행</b> → '권한 검토' → 내 계정 → (확인되지 않은 앱 화면이 나오면 '고급' → '이동') → <b>허용</b>. 드라이브에 '전자서명 모음' 폴더와 '전자서명 기록' 시트가 생겨요.</li>
-<li>오른쪽 위 <b>배포 → 새 배포</b> → 톱니에서 <b>웹 앱</b> → 다음 사용자로 실행: <b>나</b>, 액세스 권한이 있는 사용자: <b>모든 사용자</b> → 배포.</li>
-<li>나온 <b>웹 앱 URL</b>(…/exec로 끝남)을 복사해 아래 '2. 연결'에 붙여 넣어요.</li></ol>
-<div class="lt-row" style="margin:12px 0 8px"><button class="lt-btn go" type="button" id="tcCopy">📋 코드 복사</button><span class="lt-msg" style="margin:0">Code.gs · 약 240줄</span></div>
-<textarea class="sg-code" id="tcCode" readonly spellcheck="false" aria-label="Apps Script 코드"></textarea>
-<p class="lt-msg">학교 구글 계정(@○○.go.kr 등)은 관리자가 '모든 사용자' 배포를 막아 두었을 수 있어요. 그럴 땐 개인 구글 계정으로 만들어 주세요. 코드를 고친 뒤에는 '배포 관리 → 연필 → 새 버전'으로 다시 배포해야 바뀐 것이 적용돼요.</p>
-</details>
+<section class="sg-bar" id="tcBar" hidden><span class="ok">✅ 내 구글 드라이브에 연결됨</span><span class="sp"></span><a class="lt-btn" id="tcFolder" target="_blank" rel="noopener">📁 서명 폴더</a><a class="lt-btn" id="tcSheet" target="_blank" rel="noopener">📊 기록 시트</a><button class="lt-btn" type="button" id="tcSet" aria-expanded="false">⚙️ 연결 설정</button></section>
+<div class="sg-v2" id="tcV2" hidden><b>Apps Script 코드를 새것으로 바꿔 주세요.</b> 지금 코드로는 교사용(이름만)·여러 개 고르기·표에서 칸 누르기·구글 시트 연결이 저장되지 않아요.<br>① 아래 <b>새 코드 복사</b>(비밀번호가 들어 있어요) → ② Apps Script 코드 칸에 <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> → 💾 저장 → ③ <b>배포 → 배포 관리 → 연필 ✏️ → 버전: 새 버전 → 배포</b> → ④ 이 화면 새로 고침. 웹 앱 주소는 그대로예요.
+<div class="lt-row" style="margin-top:8px"><button class="lt-btn go" type="button" id="tcV2Copy">📋 새 코드 복사</button><a class="lt-btn" href="https://script.google.com/home" target="_blank" rel="noopener">Apps Script 열기</a></div></div>
+<div id="tcConn">
+<p class="sg-first" id="tcFirst" hidden></p>
+<section class="lt-card sg-wizc" id="tcSetup">
+<h2>1. 처음 한 번만 준비해요 <small>10분쯤</small></h2>
+<p class="sg-wzi">받은 서명은 <b>선생님의 구글 드라이브</b>에 모여요. 그래서 처음 한 번, 구글에 <b>'서명 모으는 작은 프로그램'</b>을 만들어 이 화면과 이어 줘야 해요. 아래 단계를 <b>하나씩</b> 따라 하시면 돼요.</p>
+<button class="lt-btn" type="button" id="wzHave">이미 준비했어요 → 연결만 할게요</button>
+<ol class="sg-wzd" id="wzDots" aria-hidden="true"><li>비밀번호</li><li>구글 열기</li><li>붙여 넣기</li><li>허락하기</li><li>공개하기</li><li>연결</li></ol>
+<div class="sg-wz" data-s="1"><h3><span class="sg-wzn">1단계</span> 관리 비밀번호를 정해요</h3>
+<p>서명 받기를 만들고 볼 때 쓰는 <b>선생님만 아는 비밀번호</b>예요. 8글자 넘게, 다른 곳(메일·은행)에 쓰는 비밀번호는 쓰지 마세요.</p>
+<div class="lt-row"><input class="lt-in sg-big" id="wzPw" type="password" autocomplete="new-password" placeholder="예: 우리학교서명2026" aria-label="관리 비밀번호"><button class="lt-btn" type="button" id="wzEye" aria-label="비밀번호 보이기">👁 보기</button></div>
+<p class="sg-wzm" id="wzPwM">잊지 않게 수첩에 적어 두세요.</p></div>
+<div class="sg-wz" data-s="2" hidden><h3><span class="sg-wzn">2단계</span> 구글 프로그램 만드는 화면을 열어요</h3>
+<p>아래 단추를 누르면 <b>새 창</b>이 열려요. 구글 로그인 화면이 나오면 <b>선생님 구글 계정</b>으로 로그인하세요.</p>
+<a class="lt-btn go sg-bigbtn" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">🌐 구글 화면 새 창으로 열기</a>
+<p>글자가 적힌 큰 흰 칸(코드 칸)이 보이면 이 화면으로 돌아와 <b>다음</b>을 누르세요.</p></div>
+<div class="sg-wz" data-s="3" hidden><h3><span class="sg-wzn">3단계</span> 코드를 붙여 넣고 저장해요</h3>
+<p>아래 단추를 누르면 필요한 코드가 복사돼요(1단계에서 정한 비밀번호가 이미 들어 있어요).</p>
+<button class="lt-btn go sg-bigbtn" type="button" id="tcCopy">📋 코드 복사하기</button>
+<ol class="sg-wzl"><li>구글 창의 <b>코드 칸을 한 번 누르고</b></li><li><kbd>Ctrl</kbd>+<kbd>A</kbd> (원래 글 모두 고르기)</li><li><kbd>Ctrl</kbd>+<kbd>V</kbd> (붙여 넣기)</li><li><kbd>Ctrl</kbd>+<kbd>S</kbd> 또는 💾 단추 (저장)</li></ol>
+<p class="sg-wzm">맥은 <kbd>Ctrl</kbd> 대신 <kbd>Command</kbd>를 눌러요.</p>
+<details class="sg-wzx"><summary>코드 직접 보기</summary><textarea class="sg-code" id="tcCode" readonly spellcheck="false" aria-label="Apps Script 코드"></textarea></details></div>
+<div class="sg-wz" data-s="4" hidden><h3><span class="sg-wzn">4단계</span> 한 번 실행해서 허락해요</h3>
+<ol class="sg-wzl"><li>코드 칸 위쪽 <b>▷ 실행</b> 단추를 눌러요 (옆 칸에 <b>setup</b>이라고 적혀 있으면 돼요).</li><li><b>권한 검토</b> → 선생님 계정을 눌러요.</li><li>'확인되지 않은 앱' 화면이 나오면 <b>고급</b> → <b>(안전하지 않음)으로 이동</b>을 눌러요. 선생님이 만든 프로그램이라 괜찮아요.</li><li><b>허용</b>을 눌러요.</li></ol>
+<p>아래쪽 실행 로그에 <b>'준비 끝!'</b>이 나오면 성공이에요. 드라이브에 '전자서명 모음' 폴더가 생겨요.</p></div>
+<div class="sg-wz" data-s="5" hidden><h3><span class="sg-wzn">5단계</span> 인터넷에 공개해요 (배포)</h3>
+<ol class="sg-wzl"><li>오른쪽 위 파란 <b>배포</b> → <b>새 배포</b>를 눌러요.</li><li>왼쪽 톱니바퀴 ⚙ → <b>웹 앱</b>을 골라요.</li><li>'다음 사용자로 실행'은 <b>나</b>, '액세스 권한이 있는 사용자'는 <b>모든 사용자</b>로 바꿔요.</li><li><b>배포</b>를 누르고, 나온 <b>웹 앱 URL</b> 아래 <b>복사</b>를 눌러요.</li></ol>
+<p class="sg-wzm">학교 계정(@○○.go.kr 등)에서 '모든 사용자'가 없으면 개인 구글 계정으로 처음부터 해 주세요.</p></div>
+<div class="sg-wz" data-s="6" hidden><h3><span class="sg-wzn">6단계</span> 이 화면과 연결해요</h3>
+<p>방금 복사한 주소를 아래 <b>'2. 연결'</b>의 첫 칸에 붙여 넣고(<kbd>Ctrl</kbd>+<kbd>V</kbd>) <b>연결하기</b>를 누르세요. 비밀번호는 이미 넣어 두었어요.</p>
+<button class="lt-btn go sg-bigbtn" type="button" id="wzGoConn">⬇ 연결 칸으로 가기</button></div>
+<div class="sg-wznav"><button class="lt-btn sg-bigbtn" type="button" id="wzPrev">◀ 이전</button><span id="wzNo">1 / 6</span><button class="lt-btn go sg-bigbtn" type="button" id="wzNext">다음 ▶</button></div>
+</section>
 <section class="lt-card"><h2>2. 연결</h2>
-<label class="lt-lab" for="tcUrl">웹 앱 URL</label>
+<label class="lt-lab" for="tcUrl">웹 앱 주소 (5단계에서 복사한 것)</label>
 <input class="lt-in" id="tcUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="width:100%">
-<label class="lt-lab" for="tcKey">관리 비밀번호 (Code.gs 맨 위 KEY)</label>
-<div class="lt-row"><input class="lt-in" id="tcKey" type="password" autocomplete="off"><button class="lt-btn go" type="button" id="tcGo">연결하기</button></div>
+<label class="lt-lab" for="tcKey">관리 비밀번호 (1단계에서 정한 것)</label>
+<div class="lt-row"><input class="lt-in" id="tcKey" type="password" autocomplete="off" enterkeyhint="go"><button class="lt-btn" type="button" id="tcEye" aria-label="비밀번호 보이기">👁</button><button class="lt-btn go" type="button" id="tcGo">연결하기</button></div>
 <label class="lt-opts"><input type="checkbox" id="tcRem"> 이 기기에 비밀번호 기억하기 (내 컴퓨터일 때만)</label>
 <p class="lt-msg" id="tcMsg"></p>
-<p class="lt-msg bad" id="tcV2" hidden>Apps Script 코드가 옛것이에요. 구글 시트 연결·시트에서 서명 그림 보기·'칸 고르기'(해당하는 날짜 칸에 서명) 양식을 쓰려면 1번에서 <b>코드 복사</b> → Apps Script에 붙여 넣기(맨 위 KEY는 원래 비밀번호로 다시) → 저장 → <b>배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포</b>를 해 주세요. 웹 앱 주소는 그대로예요.</p>
-<div class="lt-row" id="tcOut" hidden style="margin-top:8px"><a class="lt-btn" id="tcFolder" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">📁 서명 폴더</a><a class="lt-btn" id="tcSheet" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">📊 기록 시트</a><button class="lt-btn" type="button" id="tcOff">연결 끊기</button></div>
+
+<div class="lt-row" id="tcOut" hidden style="margin-top:8px"><button class="lt-btn" type="button" id="tcOff">이 기기에서 연결 끊기</button></div>
 </section>
+</div>
 <div id="tcMain" hidden>
-<section class="lt-card" id="tcMake"><h2>3. 서명 받기 만들기</h2>
+<section class="lt-card" id="tcList"><div class="sg-lh"><h2>내 서명 받기</h2><button class="lt-btn" type="button" id="tcRe" title="받은 서명 수를 새로 불러와요">🔄 새로 고침</button><button class="lt-btn go" type="button" id="tcNew">＋ 새 서명 받기 만들기</button></div><div class="sg-forms" id="tcForms"></div></section>
+<section class="lt-card" id="tcMake" hidden><div class="sg-lh"><h2 id="tcMakeH">새 서명 받기 만들기</h2><button class="lt-btn" type="button" id="tcMakeX">✕ 닫기</button></div>
 <div id="tpStep">
-<p class="sg-tpq"><b>① 서명을 받아야 하는 양식을 먼저 연결해요.</b> 어디에, 몇 개의 서명이 필요한지 찾아서 보여 드리고, 맞는지 확인한 뒤에 만들어요.</p>
-<div class="sg-tpw">
-<label class="sg-tpc go"><input type="file" id="tpFile" accept=".hwpx,.pdf,.xlsx,.hwp,.xls" hidden><b>📂 양식 파일</b><small>한글(HWPX) · PDF · 엑셀(XLSX)<br>이 기기 안에서만 읽어요</small></label>
-<div class="sg-tpc"><b>📊 구글 시트</b><input class="lt-in" id="tpUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"><button class="lt-btn" type="button" id="tpGs">시트 불러오기</button><small>선생님 드라이브의 시트(공유하지 않아도 돼요)</small></div>
-<button class="sg-tpc" type="button" id="tpNone"><b>양식 없이</b><small>서명만 모아 인쇄하거나<br>엑셀 표로 받아요</small></button></div>
+<p class="sg-tpq"><b>어떤 방식으로 서명을 받을까요?</b></p>
+<div class="sg-tpw sg-way">
+<label class="sg-tpc go"><input type="file" id="tpFile" accept=".hwpx,.pdf,.xlsx,.hwp,.xls" hidden><b>📄 파일에 서명 받기</b><small>한글(HWPX)·PDF·엑셀 파일을 올리면<br>서명 자리를 찾아 <b>그 파일 안에</b> 서명을 넣어요</small><span class="sg-wgo">파일 고르기</span></label>
+<div class="sg-tpc"><b>📊 구글 시트에 서명 받기</b><small>시트 주소를 붙여 넣으면<br><b>그 시트 칸에</b> 서명 그림이 들어가요</small><input class="lt-in" id="tpUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"><button class="lt-btn" type="button" id="tpGs">시트 연결하기</button></div>
+<button class="sg-tpc" type="button" id="tpNone"><b>✍️ 서명만 모으기</b><small>파일 없이 서명만 받아요<br>나중에 인쇄하거나 엑셀로 받아요</small><span class="sg-wgo">이걸로 하기</span></button></div>
+<div class="sg-picked" id="tpPicked" hidden><span id="tpPickedT"></span><button class="lt-btn" type="button" id="tpRe">다른 방식 고르기</button></div>
 <p class="lt-msg" id="tpMsg" aria-live="polite"></p>
-<div id="tpRes" hidden><h3 class="sg-tph">② 찾은 것 — 맞는지 확인해 주세요</h3>
+<div id="tpRes" hidden><h3 class="sg-tph">찾은 서명 자리 — 맞는지 봐 주세요</h3>
 <div class="sg-tptabs" id="tpTabs" hidden></div>
 <div id="tpSum"></div>
 <details class="sg-tpfix" id="tpFix"><summary>미리 보기 · 자리 바로잡기</summary><div id="tpPrev"></div></details></div>
 </div>
 <div id="tcFields" hidden>
-<h3 class="sg-tph" id="tpH3">③ 서명 받기 내용</h3>
+<h3 class="sg-tph" id="tpH3">서명 받기 내용</h3>
 <label class="lt-lab" for="fT">제목</label><input class="lt-in" id="fT" maxlength="60" placeholder="예: 현장 체험 학습 참가 동의서" style="width:100%">
+<div class="sg-ex" id="fEx"><span>예시</span></div>
+<div class="sg-opt"><div class="sg-optl">
+<p class="sg-oq">누가 서명하나요?</p>
+<div class="sg-aud" role="radiogroup" aria-label="누가 서명하나요">
+<label><input type="radio" name="sgAud" value=""><span><b>👧 학생·학부모</b><small>가정통신문 회신·동의서</small></span></label>
+<label><input type="radio" name="sgAud" value="staff"><span><b>🧑‍🏫 교사·어른</b><small>연수·회의 참석, 업무 확인</small></span></label></div>
+<p class="sg-oq">서명할 때 적는 칸</p>
+<div class="sg-ochk"><label><input type="checkbox" id="oNo"> <b>번호</b></label><label class="dis"><input type="checkbox" checked disabled> <b>이름</b> <small>늘 받아요</small></label><label><input type="checkbox" id="oWho"> <b>보호자 이름</b></label></div>
+<p class="sg-oq">고르는 것</p>
+<div class="sg-och" role="radiogroup" aria-label="고르는 것">
+<label><input type="radio" name="oCh" value=""> 없음 (서명만)</label><label><input type="radio" name="oCh" value="동의, 동의하지 않음"> 동의 / 동의하지 않음</label><label><input type="radio" name="oCh" value="참석, 불참"> 참석 / 불참</label><label><input type="radio" name="oCh" value="신청, 신청 안 함"> 신청 / 신청 안 함</label><label><input type="radio" name="oCh" value="x"> 직접 쓰기</label></div>
+<input class="lt-in" id="fCh" placeholder="쉼표로 나눠 적어요. 예) 10월 1일, 10월 8일" hidden style="margin-top:8px;width:100%">
+<label class="sg-tpck" id="fMultiL" style="margin:8px 0 0"><input type="checkbox" id="fMulti"> 여러 개 고를 수 있게 (예: 해당하는 날짜 모두)</label>
+<div style="margin-top:14px;max-width:260px"><label class="lt-lab" for="fN" id="fNL">우리 반 학생 수</label><input class="lt-in" id="fN" type="number" min="0" max="99" inputmode="numeric" placeholder="예: 25" style="width:100%"><small class="sg-nh">적으면 아직 안 낸 사람을 알려 줘요</small></div>
+</div>
+<div class="sg-pv" aria-label="서명하는 화면 미리 보기"><p class="sg-pvh">📱 서명하는 사람이 보는 화면</p><div class="sg-pvb" id="fPv"></div></div></div>
+<div hidden><select id="fAud"><option value="">학생</option><option value="staff">이름만</option></select>
+<select id="fChS"><option value="">없음</option><option value="동의, 동의하지 않음">동의</option><option value="참석, 불참">참석</option><option value="신청, 신청 안 함">신청</option><option value="x">직접</option></select></div>
+<label class="sg-tpck sg-gridck" id="fGridL" hidden><input type="checkbox" id="fGrid"> <span>서명하는 화면에 <b>양식의 표</b>를 보여 주고, 서명하는 분이 <b>자기 칸을 눌러</b> 고르게 하기<small id="fGridT"></small></span></label>
+<details class="sg-more" id="fMore"><summary>더 정하기 <small>안내 글 · 개인 정보 안내 · 명단 — 그대로 두어도 돼요</small></summary>
 <label class="lt-lab" for="fBody">안내 글 (서명하는 분이 읽을 내용)</label>
 <textarea class="lt-in" id="fBody" maxlength="3000" placeholder="예: 11월 20일(목) 3학년 현장 체험 학습(○○ 과학관)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요."></textarea>
-<div class="sg-grid" style="margin-top:4px">
-<div><label class="lt-lab" for="fAud">서명하는 분</label><select class="lt-in" id="fAud"><option value="">학생·보호자 (번호·이름)</option><option value="staff">동료 교사·어른 (이름만)</option></select></div>
-<div><label class="lt-lab" for="fChS">고르는 칸</label><select class="lt-in" id="fChS"><option value="">없음 (서명만)</option><option value="동의, 동의하지 않음">동의 / 동의하지 않음</option><option value="참석, 불참">참석 / 불참</option><option value="x">직접 쓰기</option></select>
-<input class="lt-in" id="fCh" placeholder="쉼표로 나눠요: 예) 신청, 신청 안 함" hidden style="margin-top:6px">
-<label class="sg-tpck" id="fMultiL" style="margin-top:6px"><input type="checkbox" id="fMulti"> 여러 개 고를 수 있게 (예: 해당하는 날짜 모두)</label></div>
-<div id="fWhoBox"><label class="lt-lab" for="fWhoS">서명하는 분 이름 칸</label><select class="lt-in" id="fWhoS"><option value="보호자 이름">보호자 이름</option><option value="">없음 (학생이 직접 서명)</option><option value="x">직접 쓰기</option></select>
-<input class="lt-in" id="fWho" placeholder="예: 보호자 이름(관계)" hidden style="margin-top:6px"></div>
-<div><label class="lt-lab" for="fN" id="fNL">우리 반 학생 수</label><input class="lt-in" id="fN" type="number" min="0" max="99" inputmode="numeric" placeholder="예: 25"></div></div>
-<label class="sg-tpck sg-gridck" id="fGridL" hidden><input type="checkbox" id="fGrid"> <span>서명하는 화면에 <b>양식의 표</b>를 보여 주고, 서명하는 분이 <b>자기 칸을 눌러</b> 고르게 하기<small id="fGridT"></small></span></label>
+<div id="fWhoBox" hidden><select id="fWhoS"><option value="보호자 이름">보호자 이름</option><option value="">없음</option><option value="x">직접</option></select><input id="fWho"></div>
 <label class="lt-lab" for="fKeep">개인 정보 안내 (서명 칸 위에 보여요)</label>
 <textarea class="lt-in" id="fKeep" maxlength="300" style="min-height:60px"></textarea>
 <label class="lt-lab" for="fRoster">학생 명단 (고르면 좋아요 · 이 기기에만 저장)</label>
 <div class="lt-row"><button class="lt-btn" type="button" id="rClass">🍎 우리 반 교실 명단</button><label class="lt-btn" style="display:inline-flex;align-items:center">📂 명단 파일 (엑셀·CSV·한글)<input type="file" id="rFile" accept=".xlsx,.csv,.txt,.hwpx" hidden></label><button class="lt-btn" type="button" id="rGs">📊 구글 시트에서</button></div>
 <div class="lt-row sg-tptabs" id="rPick" hidden></div>
 <textarea class="lt-in" id="fRoster" placeholder="한 줄에 한 명: 1 김하늘" style="min-height:90px;margin-top:6px"></textarea>
-<p class="lt-msg" style="margin-top:4px">명단은 이 기기에만 저장돼요. '서명 보기'·인쇄에서 아직 안 낸 학생 이름을 보여 주고, 엑셀로 저장할 때 써요. 서명하는 화면에는 나오지 않아요.</p>
+<p class="lt-msg" style="margin-top:4px">명단은 이 기기에만 저장돼요. '서명 보기'·인쇄에서 아직 안 낸 학생 이름을 보여 주고, 엑셀로 저장할 때 써요. 서명하는 화면에는 나오지 않아요.</p></details>
 <label class="sg-agree sg-tpok" id="tpOkL" hidden><input type="checkbox" id="tpOk"><span id="tpOkT"></span></label>
-<div class="lt-row" style="margin-top:12px"><button class="lt-btn go" type="button" id="fSave">만들기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만</button><button class="lt-btn" type="button" id="tpBack">◀ 양식 다시 고르기</button></div>
+<div class="lt-row" style="margin-top:12px"><button class="lt-btn go" type="button" id="fSave">만들기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만</button><button class="lt-btn" type="button" id="tpBack">◀ 방식 다시 고르기</button></div>
 <p class="lt-msg" id="fMsg"></p></div></section>
-<section class="lt-card"><h2>4. 받은 서명</h2><div class="sg-forms" id="tcForms"></div></section>
 </div>
-<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+<details class="lt-card sg-know" id="tcKnow"><summary><h2 style="display:inline">알아 두기</h2></summary><ul class="lt-note">
 <li>서명 그림(PNG)과 번호·이름·고른 것은 <b>선생님 드라이브</b>의 '전자서명 모음' 폴더와 '전자서명 기록' 시트에만 저장돼요. 이 사이트에는 남지 않아요.</li>
 <li>서명하는 분은 링크(또는 QR)를 열어 손가락·마우스로 서명하고 '서명 내기'만 누르면 돼요. 구글 로그인은 필요 없어요.</li>
 <li>서명은 개인 정보예요. 필요한 것만 받고, 쓰임이 끝나면 '지우기'로 지워 주세요. 링크를 아는 사람은 누구나 서명을 낼 수 있으니 학급 안에서만 나눠 주세요(다른 사람의 서명은 볼 수 없어요).</li>
 <li>손으로 그린 서명 그림이 공식 서류에서 어떤 효력을 갖는지는 학교·교육청 지침을 따라 주세요.</li>
 <li>양식을 연결하면 그 파일은 <b>이 기기</b>에만 남아요(다른 기기에서 '양식 파일에 넣기'를 하면 같은 파일을 다시 골라요). 구글 시트는 선생님 Apps Script가 읽고 서명 그림을 칸에 넣어요.</li>
-<li>같은 번호로 두 번 내면 '서명 보기'·인쇄에는 마지막 것이 보이고, 시트에는 모두 남아요.</li></ul></section>
+<li>같은 번호로 두 번 내면 '서명 보기'·인쇄에는 마지막 것이 보이고, 시트에는 모두 남아요.</li></ul></details>
 </div>
 <div id="sgWrap" hidden>
 <p class="lt-msg" id="sgLoad">서명 받기를 불러오는 중이에요…</p>
@@ -2290,7 +2435,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 <div class="sg-grid"><div id="sgNoBox"><label class="lt-lab" for="sgNo">학생 번호</label><input class="lt-in" id="sgNo" inputmode="numeric" maxlength="3" placeholder="예: 7" autocomplete="off"></div>
 <div><label class="lt-lab" for="sgName" id="sgNameL">학생 이름</label><input class="lt-in" id="sgName" maxlength="20" autocomplete="off"></div>
 <div id="sgWhoBox"><label class="lt-lab" for="sgWho" id="sgWhoL"></label><input class="lt-in" id="sgWho" maxlength="20" autocomplete="off"></div></div>
-<div id="sgCh" style="margin-top:14px"><h2>고르기</h2><p class="sg-chh"></p><div class="sg-chs" role="group"></div></div></section>
+<div id="sgCh" style="margin-top:14px"><h2 id="sgChH">하나를 골라 주세요</h2><p class="sg-chh"></p><div class="sg-chs" role="group"></div></div></section>
 <section class="lt-card"><h2>2. 아래 칸에 서명해 주세요</h2>
 <div class="sg-pad" id="sgPad"><div class="ln"></div><div class="ph">여기에 손가락이나 마우스로 서명해요</div><canvas aria-label="서명 칸"></canvas></div>
 <div class="lt-row" style="margin-top:8px;justify-content:flex-end"><button class="lt-btn" type="button" id="sgUndo">↶ 한 획 지우기</button><button class="lt-btn" type="button" id="sgClear">모두 지우기</button></div>
@@ -2299,7 +2444,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
 <p class="lt-msg" id="sgMsg"></p></section>
 </div>
 <section class="lt-card sg-done" id="sgDone" hidden><div class="big" id="sgDoneT"></div><p id="sgDoneM"></p><img id="sgDoneI" alt="낸 서명"><p class="lt-msg">이 화면은 닫아도 돼요.</p>
-<button class="lt-btn" type="button" id="sgAgain">다시 서명하기</button></section>
+<button class="lt-btn" type="button" id="sgAgain">다시 서명하기 <small>(고쳐 내기·다른 사람)</small></button></section>
 </div>
 <div id="ltPrint"></div>
 <div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>전자서명(그림)을 선생님 구글 드라이브에 모으는 교실 도구입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer><a id="hj-home" href="../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script></div>
@@ -2865,7 +3010,7 @@ function guessCh(head){head=nz(head);return /동의/.test(head)?['동의','동�
 function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',file:null,gs:null,info:null,ok:false,tpl:null,doc:null};
  const msg=(t,c)=>{const m=$('#tpMsg');m.innerHTML=t||'';m.className='lt-msg'+(c?' '+c:'')};
  const fields=on=>{$('#tcFields').hidden=!on};
- const needV2=()=>{if((getV()||1)<2){msg('구글 시트를 쓰려면 Apps Script 코드를 새것으로 바꿔야 해요. 위 1번에서 <b>코드 복사</b> → Apps Script에 붙여 넣기(맨 위 KEY는 원래 비밀번호로) → 저장 → <b>배포 관리 → 연필 → 새 버전 → 배포</b>를 해 주세요.','bad');return true}return false};
+ const needV2=()=>{if((getV()||1)<2){msg('구글 시트를 쓰려면 Apps Script 코드를 새것으로 바꿔야 해요. 화면 맨 위 노란 안내대로 해 주세요.','bad');$('#tcV2').hidden=false;$('#tcV2').scrollIntoView({behavior:'smooth'});return true}return false};
  /* 양식 고르기 */
  $('#tpFile').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;
   try{msg('양식을 읽는 중…');const buf=await fl.arrayBuffer();const nm=fl.name.toLowerCase(),u=new Uint8Array(buf.slice(0,4));
@@ -2878,14 +3023,16 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
    Object.assign(st,{kind,mode,name:fl.name,file:{name:fl.name,buf},gs:null,doc,ok:false,info:null});msg('');start()}catch(err){msg(esc(err.message),'bad')}};
  $('#tpGs').onclick=async()=>{const url=$('#tpUrl').value.trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/.test(url))return msg('구글 시트 주소(https://docs.google.com/spreadsheets/d/…)를 붙여 넣어 주세요.','bad');
   if(needV2())return;const gid=(/[#&?]gid=(\d+)/.exec(url)||[])[1]||'';
-  try{msg('구글 시트를 읽는 중…');const r=await A({a:'peek',url,gid});if(!r.ok)throw new Error(r.msg&&/모르는 요청/.test(r.msg)?'Apps Script 코드가 옛것이에요. 1번의 코드를 다시 붙여 넣고 새 버전으로 배포해 주세요.':(r.msg||'시트를 읽지 못했어요.'));
+  try{msg('구글 시트를 읽는 중…');const r=await A({a:'peek',url,gid});if(!r.ok)throw new Error(r.msg&&/모르는 요청/.test(r.msg)?'Apps Script 코드가 옛것이에요. 화면 맨 위 노란 안내대로 새 코드를 붙여 넣고 새 버전으로 배포해 주세요.':(r.msg||'시트를 읽지 못했어요.'));
    const g={url,gid:String(r.gid),title:r.title,tab:r.tab,vals:r.vals,merges:r.merges};Object.assign(st,{kind:'gsheet',mode:'roster',name:r.title+' · '+r.tab,file:null,gs:g,doc:null,ok:false,info:null});
    st.tabs=r.tabs;msg('');start()}catch(err){msg(esc(err.message)+' (내 드라이브에 있는 시트인지, 주소가 맞는지 확인해 주세요)','bad')}};
- $('#tpNone').onclick=()=>{Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:true,info:null});$('#tpRes').hidden=true;msg('양식 없이 만들어요. 서명은 나중에 인쇄하거나 엑셀·한글·PDF 파일에 넣을 수 있어요.');
-  $('#tpOkL').hidden=true;fields(true);$('#tpH3').textContent='② 서명 받기 내용';$('#fT').focus()};
- $('#tpBack').onclick=()=>{fields(false);st.ok=false;$('#tpStep').hidden=false;$('#tpStep').scrollIntoView({behavior:'smooth'})};
+ const picked=t=>{$('#tpStep').classList.toggle('picked',!!t);$('#tpPicked').hidden=!t;$('#tpPickedT').innerHTML=t||''};
+ $('#tpNone').onclick=()=>{Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:true,info:null});$('#tpRes').hidden=true;msg('');picked('<b>✍️ 서명만 모으기</b> · 서명은 나중에 인쇄하거나 엑셀·한글·PDF 파일에 넣을 수 있어요.');
+  $('#tpOkL').hidden=true;fields(true);$('#tpH3').textContent='서명 받기 내용';$('#fT').focus()};
+ const back=()=>{reset();$('#tpStep').scrollIntoView({behavior:'smooth'})};
+ $('#tpBack').onclick=back;$('#tpRe').onclick=back;
  /* 분석: docfill을 '설정 모드'로 붙여 자리 찾기·바로잡기를 함께 씀 */
- function start(){$('#tpRes').hidden=false;fields(false);st.ok=false;const box=$('#tpPrev');
+ function start(){$('#tpRes').hidden=false;fields(false);st.ok=false;const box=$('#tpPrev');picked((st.kind==='gsheet'?'<b>📊 구글 시트에 서명 받기</b> · ':'<b>📄 파일에 서명 받기</b> · ')+esc(st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name));
   if(st.kind==='gsheet'&&st.tabs&&st.tabs.length>1){$('#tpTabs').hidden=false;$('#tpTabs').innerHTML='<span>시트 탭:</span>'+st.tabs.map(t=>`<button type="button" class="lt-btn${String(t.gid)===st.gs.gid?' on':''}" data-gid="${t.gid}">${esc(t.name)}</button>`).join('');
    $('#tpTabs').querySelectorAll('[data-gid]').forEach(b=>b.onclick=()=>{$('#tpUrl').value=st.gs.url.replace(/#.*$/,'')+'#gid='+b.dataset.gid;$('#tpGs').click()})}else $('#tpTabs').hidden=true;
   window.SGD.mount(box,{f:{id:'tp',t:'',who:''},by:{},extra:[],esc,setup:true,file:st.file,gsheet:st.gs,mode:st.mode,onSet:i=>{st.info=i;st.mode=i.mode;summary()}});
@@ -2932,7 +3079,7 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
  function confirmIt(){const G=st.guess||{};st.ok=true;st.tpl={kind:st.kind,mode:st.mode,name:st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name,n:G.n||0,k:G.k||0,set:st.info&&st.info.set||null};
   if(st.gs){st.tpl.url=st.gs.url;st.tpl.gid=st.gs.gid}
   api.prefill({title:G.title,n:st.mode==='roster'?G.n:0,ch:G.ch,multi:!!G.multi,aud:G.aud||'',grid:G.grid||null,who:G.who,names:$('#tpUseNames')&&$('#tpUseNames').checked?G.names:null});
-  fields(true);$('#tpOkL').hidden=false;$('#tpOk').checked=true;$('#tpH3').textContent='③ 서명 받기 내용 (양식에서 채운 것을 확인하고 고쳐요)';
+  fields(true);$('#tpOkL').hidden=false;$('#tpOk').checked=true;$('#tpH3').textContent='서명 받기 내용 (파일에서 찾아 채웠어요 · 고칠 것만 고쳐요)';$('#tpRes').hidden=true;
   $('#tpOkT').textContent=`양식 '${st.tpl.name}'의 서명 자리(${st.mode==='roster'?(G.multi?G.n+'줄 × 고를 칸 '+G.ch.length+'개':G.n+'줄 × '+(G.k||1)+'칸'):(G.k||0)+'곳, 한 사람에 한 장'})를 확인했어요.`;
   $('#tcFields').scrollIntoView({behavior:'smooth'})}
  /* 학생 명단 가져오기 */
@@ -2949,7 +3096,8 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
  $('#rGs').onclick=async()=>{const url=prompt('학생 명단이 있는 구글 시트 주소를 붙여 넣어 주세요(선생님 드라이브의 시트).');if(!url)return;if(needV2())return;
   try{const r=await A({a:'peek',url:url.trim(),gid:(/[#&?]gid=(\d+)/.exec(url)||[])[1]||''});if(!r.ok)throw new Error(r.msg);
    const {Hwpx}=T();putRoster(rosterFromTables(window.SGD._t.gsT({vals:r.vals,merges:r.merges,tab:r.tab}).tables),r.title)}catch(err){api.fmsg('시트를 읽지 못했어요: '+err.message,'bad')}};
- return{st,reset(){Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:false,info:null,tpl:null});$('#tpRes').hidden=true;$('#tpStep').hidden=false;fields(false);$('#tpOkL').hidden=true;$('#tpBack').hidden=false;msg('');$('#tpH3').textContent='③ 서명 받기 내용'},
+ function reset(){Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:false,info:null,tpl:null});$('#tpRes').hidden=true;$('#tpStep').hidden=false;fields(false);$('#tpOkL').hidden=true;$('#tpBack').hidden=false;msg('');picked('');$('#tpH3').textContent='서명 받기 내용';const fi=$('#tpFile');if(fi)fi.value=''}
+ return{st,reset,
   edit(){$('#tpStep').hidden=true;$('#tpBack').hidden=true;fields(true);$('#tpOkL').hidden=true;$('#tpH3').textContent='서명 받기 고치기'},
   async saved(id){if(st.file)await tput(id,{name:st.file.name,buf:st.file.buf,at:Date.now()}).catch(()=>{})}}}
 window.SGC={init,rosterText,rosterSave,rosterMap,tget,tput,tdel,classList,rosterFromTables,rosterFromText,choicesIn:()=>T().choicesIn,titleOf};
@@ -3004,8 +3152,8 @@ function signer(k,dom,fid){
   $('#sgKeep').textContent=F.keep||'';$('#sgKeep').hidden=!F.keep;
   $('#sgWhoL').textContent=F.who||'';$('#sgWhoBox').hidden=!F.who;
   const ch=$('#sgCh');ch.hidden=!(F.ch&&F.ch.length);ch.querySelector('.sg-chs').innerHTML=(F.ch||[]).map(c=>`<label><input type="${F.multi?'checkbox':'radio'}" name="sgc" value="${esc(c)}"> ${esc(c)}</label>`).join('');
-  if(F.multi&&F.ch&&F.ch.length){const h=ch.querySelector('.sg-chh');if(h)h.textContent='해당하는 것을 모두 골라 주세요. 고른 칸에 서명이 들어가요.'}
-  if(F.aud==='staff'){$('#sgNoBox').hidden=true;$('#sgWhoBox').hidden=true;$('#sgNameL').textContent='이름'}
+  if(F.multi&&F.ch&&F.ch.length){$('#sgChH').textContent='해당하는 것을 모두 골라 주세요'}
+  if(F.aud==='staff'){$('#sgNoBox').hidden=true;$('#sgWhoBox').hidden=!F.who;$('#sgNameL').textContent=F.who?'학생 이름':'이름'}
   if(F.grid&&F.grid.rows&&F.grid.rows.length)gridUI(F.grid);
   if(!F.open)return err('이 서명 받기는 마감되었어요. 선생님께 여쭤 주세요.');
   const prev=store(mark);
@@ -3032,7 +3180,7 @@ function signer(k,dom,fid){
   const no=$('#sgNo').value.trim(),name=$('#sgName').value.trim(),who=$('#sgWho').value.trim(),c=GS&&GS.G.pk?[...GS.cols].sort((a,b)=>a-b).map(i=>GS.G.h[i]).join(', '):[...document.querySelectorAll('[name=sgc]:checked')].map(x=>x.value).join(', ');
   if(GS&&GS.row<0)return m.textContent='위 표에서 내 칸을 눌러 주세요.';
   if(no&&!/^\d{1,3}$/.test(no))return m.textContent='번호는 숫자로 적어 주세요.';
-  if(!name)return m.textContent=(F.aud==='staff'?'':'학생 ')+'이름을 적어 주세요.',$('#sgName').focus();
+  if(!name)return m.textContent=(F.aud==='staff'&&!F.who?'':'학생 ')+'이름을 적어 주세요.',$('#sgName').focus();
   if(F.who&&!who)return m.textContent=jo(F.who,'을','를')+' 적어 주세요.',$('#sgWho').focus();
   if(F.ch&&F.ch.length&&!c)return m.textContent=F.multi?'위에서 해당하는 것을 하나 넘게 골라 주세요.':'위에서 하나를 골라 주세요.';
   if(pad.ink()<40)return m.textContent='서명 칸에 서명해 주세요. (너무 짧으면 받지 않아요)';
@@ -3051,8 +3199,22 @@ function teacher(){
  const S=store(K)||{url:'',n:0};
  let key='';try{key=sessionStorage.getItem(KK)||localStorage.getItem(KK)||''}catch(e){}
  if(!S.n){try{const c=JSON.parse(localStorage.getItem('hj-class-v1')||'null');if(c&&c.count)S.n=Number(c.count)||0}catch(e){}}
- $('#tcCode').value=window.SG_CODE;
- $('#tcCopy').onclick=e=>copyText(window.SG_CODE,e.currentTarget);
+ /* 처음 준비: 한 단계씩 (2026-12-09 선생님: '60대 교장 선생님도 바로') — ①에서 정한 비밀번호를 넣은 코드를 복사 */
+ const codeWith=k=>k?window.SG_CODE.replace("const KEY = '여기에-관리-비밀번호';","const KEY = '"+k.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"';"):window.SG_CODE;
+ let wz=1;const WN=6;
+ function wzShow(n){wz=Math.max(1,Math.min(WN,n));document.querySelectorAll('.sg-wz').forEach(d=>d.hidden=+d.dataset.s!==wz);
+  document.querySelectorAll('#wzDots li').forEach((d,i)=>{d.classList.toggle('on',i+1===wz);d.classList.toggle('done',i+1<wz)});$('#wzNo').textContent=wz+' / '+WN;
+  $('#wzPrev').disabled=wz===1;$('#wzNext').hidden=wz===WN;$('#tcCode').value=codeWith($('#wzPw').value.trim())}
+ $('#wzPrev').onclick=()=>{wzShow(wz-1)};
+ $('#wzNext').onclick=()=>{if(wz===1){const v=$('#wzPw').value.trim();if(v.length<8){$('#wzPwM').className='sg-wzm bad';$('#wzPwM').textContent='8글자 넘게 적어 주세요.';$('#wzPw').focus();return}$('#tcKey').value=v}
+  wzShow(wz+1);$('#tcSetup').scrollIntoView({behavior:'smooth',block:'start'})};
+ $('#wzPw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#wzNext').click()}});
+ $('#wzPw').oninput=()=>{const n=$('#wzPw').value.trim().length;$('#wzPwM').className='sg-wzm'+(n&&n<8?' bad':'');$('#wzPwM').textContent=n&&n<8?`지금 ${n}글자예요. 8글자 넘게 적어 주세요.`:'잊지 않게 수첩에 적어 두세요.'};
+ $('#wzEye').onclick=()=>{const i=$('#wzPw'),sh=i.type==='password';i.type=sh?'text':'password';$('#wzEye').textContent=sh?'🙈 가리기':'👁 보기'};
+ $('#tcCopy').onclick=e=>{const k=$('#wzPw').value.trim();if(k.length<8){wzShow(1);$('#wzPwM').className='sg-wzm bad';$('#wzPwM').textContent='먼저 비밀번호를 정해 주세요.';return}copyText(codeWith(k),e.currentTarget)};
+ $('#wzGoConn').onclick=()=>{const k=$('#wzPw').value.trim();if(k)$('#tcKey').value=k;$('#tcUrl').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('#tcUrl').focus(),400)};
+ $('#wzHave').onclick=()=>{$('#tcSetup').hidden=true;$('#tcFirst').hidden=true;$('#tcUrl').focus()};
+ wzShow(1);
  $('#tcUrl').value=S.url||'';$('#tcKey').value=key;$('#tcRem').checked=!!(()=>{try{return localStorage.getItem(KK)}catch(e){}})();
  $('#fN').value=S.n||'';
  let FORMS=[],open={};
@@ -3060,8 +3222,14 @@ function teacher(){
  const link=f=>{const p=parse(S.url);return new URL('index.html?k='+p.k+(p.d?'&d='+p.d:'')+'&f='+f.id,location.href).href};
  const msg=(t,c)=>{const m=$('#tcMsg');m.textContent=t;m.className='lt-msg'+(c?' '+c:'')};
  async function A(d){const p=parse(S.url);if(!p)throw new Error('웹 앱 주소가 올바르지 않아요.');return call(exec(p.k,p.d),Object.assign({key},d))}
- function conn(on){$('#tcMain').hidden=!on;$('#tcSetup').open=!on;$('#tcOut').hidden=!on;$('#tcGo').textContent=on?'다시 연결':'연결하기'}
- $('#tcGo').onclick=async()=>{const u=$('#tcUrl').value.trim(),kk=$('#tcKey').value;
+ function conn(on){$('#tcMain').hidden=!on;$('#tcSetup').hidden=on;$('#tcOut').hidden=!on;$('#tcGo').textContent=on?'다시 연결':'연결하기';
+  $('#tcBar').hidden=!on;$('#tcConn').hidden=on;$('#tcSet').setAttribute('aria-expanded','false');if(on)$('#tcKnow').open=false;if(!on)$('#tcV2').hidden=true}
+ $('#tcSet').onclick=()=>{const h=!$('#tcConn').hidden;$('#tcConn').hidden=h;$('#tcSet').setAttribute('aria-expanded',String(!h));if(!h)$('#tcConn').scrollIntoView({behavior:'smooth'})};
+ $('#tcKey').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#tcGo').click()}});
+ $('#tcUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#tcKey').focus()}});
+ $('#tcEye').onclick=()=>{const i=$('#tcKey'),sh=i.type==='password';i.type=sh?'text':'password';$('#tcEye').setAttribute('aria-label',sh?'비밀번호 가리기':'비밀번호 보이기')};
+ $('#tcV2Copy').onclick=e=>copyText(codeWith(key),e.currentTarget);
+ $('#tcGo').onclick=async()=>{const u=$('#tcUrl').value.replace(/\s+/g,''),kk=$('#tcKey').value.trim();$('#tcUrl').value=u;
   if(/googleusercontent\.com/i.test(u))return msg('이 주소는 웹 앱을 연 뒤 바뀐 주소예요. Apps Script의 [배포] → [배포 관리]에서 \'웹 앱 URL\'(script.google.com/macros/s/…/exec)을 복사해 붙여 넣어 주세요.','bad');
   if(!parse(u))return msg('웹 앱 주소를 붙여 넣어 주세요. https://script.google.com/macros/s/…/exec 꼴이에요.','bad');
   if(!kk)return msg('Code.gs 맨 위에 적은 관리 비밀번호를 넣어 주세요.','bad');
@@ -3071,51 +3239,104 @@ function teacher(){
  $('#tcOff').onclick=()=>{if(!confirm('이 기기에서 연결 정보(주소·비밀번호)를 지울까요? 드라이브에 모인 서명은 그대로 남아요.'))return;
   S.url='';key='';store(K,S);try{sessionStorage.removeItem(KK);localStorage.removeItem(KK)}catch(e){}
   $('#tcUrl').value='';$('#tcKey').value='';conn(false);msg('연결을 끊었어요.')};
+ let lastLoad=0;
  async function load(){try{const r=await A({a:'list'});
    if(!r.ok){conn(false);return msg(r.msg||'연결하지 못했어요.','bad')}
-   FORMS=r.forms;S.v=r.v||1;$('#tcV2').hidden=S.v>=4;$('#tcFolder').href=r.folder;$('#tcSheet').href=r.sheet;conn(true);msg('연결됐어요.','ok');render()}
+   FORMS=r.forms;S.v=r.v||1;$('#tcFolder').href=r.folder;$('#tcSheet').href=r.sheet;conn(true);$('#tcV2').hidden=S.v>=4;msg('연결됐어요.','ok');lastLoad=Date.now();render();if(!FORMS.length&&$('#tcMake').hidden)openMake()}
   catch(e){conn(false);msg(e.message+' (주소·배포 설정을 확인해 주세요)','bad')}}
  /* 만들기·고치기 */
  const chSel=$('#fChS'),whoSel=$('#fWhoS');
- const sync=()=>{const st=$('#fAud').value==='staff';$('#fWhoBox').hidden=st;if(st)whoSel.value='';$('#fNL').textContent=st?'서명할 사람 수':'우리 반 학생 수';
+ const CHS=['','동의, 동의하지 않음','참석, 불참','신청, 신청 안 함'];
+ const sync=()=>{const st=$('#fAud').value==='staff',who=whoSel.value==='x'?$('#fWho').value.trim()||'보호자 이름':whoSel.value;
+  $('#fNL').textContent=st?'서명할 사람 수':'우리 반 학생 수';document.querySelector('label[for=fRoster]').textContent=st&&!who?'명단 (고르면 좋아요 · 이 기기에만 저장)':'학생 명단 (고르면 좋아요 · 이 기기에만 저장)';
   $('#fGridL').hidden=!GRID;if(GRID)$('#fGridT').textContent=` — 표의 ${GRID.rows.length}줄${GRID.pk?' × 고를 칸 '+GRID.h.length+'개':''}. 링크를 받은 사람은 표에 적힌 이름을 볼 수 있어요.`;
-  $('#fCh').hidden=chSel.value!=='x';$('#fMultiL').hidden=!chSel.value;$('#fWho').hidden=whoSel.value!=='x'};chSel.onchange=whoSel.onchange=sync;$('#fAud').onchange=()=>{if($('#fAud').value!=='staff'&&!whoSel.value)whoSel.value='보호자 이름';sync()};
+  $('#fCh').hidden=chSel.value!=='x';$('#fMultiL').hidden=!chSel.value;
+  /* 미리 보기: 서명하는 화면에 나올 칸 */
+  const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(x=>x.trim()).filter(Boolean),multi=$('#fMulti').checked&&chs.length>1;
+  const box=l=>`<div class="f"><span>${esc(l)}</span><i></i></div>`;
+  $('#fPv').innerHTML=`<b class="t">${esc($('#fT').value.trim()||'제목')}</b><div class="fs">${st?'':box('번호')}${box(st&&!who?'이름':'학생 이름')}${who?box(who):''}</div>`+
+   (chs.length?`<div class="c">${chs.map(c=>`<span>${multi?'☐':'○'} ${esc(c)}</span>`).join('')}</div>`:'')+`<div class="pad">✍️ 여기에 서명</div><div class="go">서명 내기</div>`};
+ const optsFromHidden=()=>{$('#oNo').checked=$('#fAud').value!=='staff';$('#oWho').checked=!!whoSel.value;
+  const v=chSel.value;document.querySelectorAll('[name=oCh]').forEach(x=>x.checked=x.value===v);
+  const stu=$('#oNo').checked||$('#oWho').checked;document.querySelectorAll('[name=sgAud]').forEach(x=>x.checked=x.value===(stu?'':'staff'));document.body.classList.toggle('sg-staff',!stu)};
+ const optsToHidden=()=>{$('#fAud').value=$('#oNo').checked?'':'staff';if(!$('#oWho').checked)whoSel.value='';else if(!whoSel.value)whoSel.value='보호자 이름';
+  const r=document.querySelector('[name=oCh]:checked');chSel.value=r?r.value:'';const stu=$('#oNo').checked||$('#oWho').checked;document.querySelectorAll('[name=sgAud]').forEach(x=>x.checked=x.value===(stu?'':'staff'));document.body.classList.toggle('sg-staff',!stu);sync()};
+ const setAud=v=>{$('#fAud').value=v;optsFromHidden()};
+ ['#oNo','#oWho'].forEach(i=>$(i).onchange=optsToHidden);document.querySelectorAll('[name=oCh]').forEach(x=>x.onchange=()=>{optsToHidden();if(x.value==='x')$('#fCh').focus()});
+ $('#fCh').oninput=$('#fMulti').onchange=$('#fT').oninput=sync;
+ /* 누가 서명하나요: 알맞게 미리 골라 줌(그다음 체크로 바꿀 수 있음) */
+ document.querySelectorAll('[name=sgAud]').forEach(x=>x.onchange=()=>{const t=x.value==='staff';$('#oNo').checked=!t;$('#oWho').checked=!t;
+  const r=document.querySelector('[name=oCh]:checked');if(t&&r&&r.value==='동의, 동의하지 않음')document.querySelector('[name=oCh][value=""]').checked=true;if(!t&&(!r||!r.value))document.querySelector('[name=oCh][value="동의, 동의하지 않음"]').checked=true;
+  optsToHidden();exRender()});
  let GRID=null,GRIDNEW=false;
  let editId='';
  const fmsg=(t,c)=>{const fm=$('#fMsg');fm.className='lt-msg'+(c?' '+c:'');fm.textContent=t};
  const C=window.SGC.init({A,esc,$,getV:()=>S.v,fmsg,prefill(g){
    if(g.title)$('#fT').value=g.title;if(g.n)$('#fN').value=g.n;
-   const ch=(g.ch||[]).join(', ');chSel.value=['','동의, 동의하지 않음','참석, 불참'].includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
-   if(g.who)whoSel.value='보호자 이름';if(g.names&&g.names.length){$('#fRoster').value=g.names.filter(x=>x.name).map(x=>(x.no!=null?x.no+' ':'')+x.name).join('\n')}if(g.multi!=null)$('#fMulti').checked=!!g.multi;
-   if(g.aud!=null)$('#fAud').value=g.aud;GRID=g.grid||null;GRIDNEW=true;$('#fGrid').checked=!!(GRID&&g.aud==='staff');sync()}});
- function fill(f){editId=f?f.id:'';$('#fT').value=f?f.t:'';$('#fBody').value=f?f.body:'';$('#fRoster').value=f?window.SGC.rosterText(f.id):'';if(f)C.edit();else C.reset();
-  const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=['','동의, 동의하지 않음','참석, 불참'].includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
+   const ch=(g.ch||[]).join(', ');chSel.value=CHS.includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
+   whoSel.value=g.who?'보호자 이름':'';if(g.names&&g.names.length){$('#fRoster').value=g.names.filter(x=>x.name).map(x=>(x.no!=null?x.no+' ':'')+x.name).join('\n')}if(g.multi!=null)$('#fMulti').checked=!!g.multi;
+   setAud(g.aud==='staff'?'staff':'');GRID=g.grid||null;GRIDNEW=true;$('#fGrid').checked=!!(GRID&&$('#fAud').value==='staff');sync();exRender()}});
+ function fill(f){editId=f?f.id:'';$('#fT').value=f?f.t:'';$('#fBody').value=f?f.body:'';$('#fRoster').value=f?window.SGC.rosterText(f.id):'';$('#fMore').open=!!$('#fRoster').value.trim();if(f)C.edit();else C.reset();
+  const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=CHS.includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
   const who=f?f.who:'보호자 이름';whoSel.value=['','보호자 이름'].includes(who)?who:'x';$('#fWho').value=whoSel.value==='x'?who:'';
   $('#fKeep').value=f?f.keep:'이 서명은 확인하는 데에만 쓰고, 학년이 끝나면 지웁니다.';if(f&&f.n)$('#fN').value=f.n;
-  $('#fSave').textContent=f?'고친 것 저장':'만들기';$('#fMulti').checked=!!(f&&f.multi);$('#fAud').value=f&&f.aud||'';GRID=f&&f.gl?{rows:{length:f.gl},h:[]}:null;GRIDNEW=false;$('#fGrid').checked=!!GRID;$('#fCancel').hidden=!f;sync()}
- $('#fCancel').onclick=()=>fill(null);
+  $('#fSave').textContent=f?'고친 것 저장':'만들기';$('#fMulti').checked=!!(f&&f.multi);setAud(f?f.aud||'':'');GRID=f&&f.gl?{rows:{length:f.gl},h:[]}:null;GRIDNEW=false;$('#fGrid').checked=!!GRID;$('#fCancel').hidden=!f;sync()}
+ $('#fCancel').onclick=()=>closeMake();
+ /* 예시로 채우기 (2026-12-09 선생님 요청: 더 쉽게) */
+ const EX={'':[
+   {t:'현장 체험 학습 참가 동의서',b:'○월 ○일(○) ○학년 현장 체험 학습(장소: ○○)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요.',ch:'동의, 동의하지 않음'},
+   {t:'가정통신문 확인',b:'보내 드린 가정통신문(○○ 안내)을 읽으셨으면 아래에 서명해 주세요.',ch:''},
+   {t:'방과후 학교 신청',b:'○○ 방과후 학교 프로그램에 신청하시면 \'신청\'을 고르고 서명해 주세요.',ch:'신청, 신청 안 함'},
+   {t:'개인 정보 수집·이용 동의서',b:'○○ 활동을 위해 학생 이름·사진을 수집·이용합니다. 수집 항목: ○○ / 이용 목적: ○○ / 보관 기간: ○○. 동의 여부를 고르고 서명해 주세요.',ch:'동의, 동의하지 않음'}],
+  staff:[
+   {t:'교직원 연수 참석 확인',b:'○월 ○일(○) ○○ 연수에 참석하신 선생님은 아래에 서명해 주세요.',ch:''},
+   {t:'협의회 회의록 확인',b:'○월 ○일 ○○ 협의회 회의록을 확인하셨으면 서명해 주세요.',ch:''},
+   {t:'동아리 활동 참석',b:'참석하신 날짜를 모두 고르고 서명해 주세요.',ch:'x',multi:1},
+   {t:'업무 확인',b:'○○ 업무 안내를 확인하셨으면 서명해 주세요.',ch:''}]};
+ function exRender(){const a=$('#fAud').value==='staff'?'staff':'';$('#fEx').hidden=!!C.st.kind;$('#fEx').innerHTML='<span>예시</span>'+EX[a].map((x,i)=>`<button class="lt-btn" type="button" data-x="${i}">${esc(x.t)}</button>`).join('')}
+ $('#fEx').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=EX[$('#fAud').value==='staff'?'staff':''][+b.dataset.x];
+  if(($('#fT').value.trim()||$('#fBody').value.trim())&&!confirm('제목과 안내 글을 예시로 바꿀까요?'))return;
+  $('#fT').value=x.t;$('#fBody').value=x.b;chSel.value=x.ch;if(x.ch==='x'){$('#fCh').value='10월 1일, 10월 8일, 10월 15일'}$('#fMulti').checked=!!x.multi;optsFromHidden();sync();$('#fMore').open=true;$('#fBody').focus();
+  fmsg('예시를 넣었어요. ○ 표시를 우리 학교·반에 맞게 고쳐 주세요.','ok')};
+ function openMake(f,dup){$('#tcMake').hidden=false;$('#tcNew').hidden=true;fill(f||null);
+  if(dup){editId='';$('#fT').value=f.t+' (복사)';$('#fSave').textContent='만들기';$('#fCancel').hidden=true;DUP=f;$('#tcMakeH').textContent='복사해서 새로 만들기';$('#tpH3').textContent='새 서명 받기 내용 (복사한 것)';
+   if(f.gl){const q=parse(S.url);get(exec(q.k,q.d)+'?a=form&f='+f.id).then(r=>{if(r.ok&&r.form.grid){GRID=r.form.grid;GRIDNEW=true;$('#fGrid').checked=true;sync()}}).catch(()=>{})}}
+  else{DUP=null;$('#tcMakeH').textContent=f?'고치기: '+f.t:'새 서명 받기 만들기'}
+  exRender();setTimeout(()=>$('#tcMake').scrollIntoView({behavior:'smooth',block:'start'}),30)}
+ function closeMake(){fill(null);DUP=null;$('#tcMake').hidden=true;$('#tcNew').hidden=false}
+ let DUP=null;
+ $('#tcNew').onclick=()=>openMake();$('#tcMakeX').onclick=()=>closeMake();
+ $('#tcRe').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await load();b.disabled=false};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#tcMain').hidden&&Date.now()-lastLoad>20000)load()});
  $('#fSave').onclick=async()=>{const t=$('#fT').value.trim(),fm=$('#fMsg');if(!t){fm.className='lt-msg bad';return fm.textContent='제목을 적어 주세요.'}
   const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
   if(chs.length===1){fm.className='lt-msg bad';return fm.textContent='고르는 칸은 둘 넘게 적어 주세요(쉼표로 나눔).'}
   const who=whoSel.value==='x'?$('#fWho').value.trim():whoSel.value;
   if(!editId&&!$('#tpOkL').hidden&&!$('#tpOk').checked){fm.className='lt-msg bad';return fm.textContent='양식에서 찾은 서명 자리와 개수를 확인했는지 체크해 주세요.'}
+  const aud=$('#fAud').value,useGrid=!!(GRID&&$('#fGrid').checked);
+  if((S.v||1)<4&&(aud==='staff'||useGrid||(chs.length>1&&$('#fMulti').checked))){fm.className='lt-msg bad';fm.innerHTML=`선생님 Apps Script 코드가 옛것(버전 ${S.v||1})이라 <b>${[aud==='staff'?'교사·어른용(이름만)':'',chs.length>1&&$('#fMulti').checked?'여러 개 고르기':'',useGrid?'표 보여 주기':''].filter(Boolean).join('·')}</b> 기능이 저장되지 않아요. 화면 맨 위 노란 안내대로 새 코드를 붙여 넣고 새 버전으로 배포한 뒤, 이 화면을 새로 고침하고 다시 눌러 주세요.`;$('#tcV2').hidden=false;$('#tcV2').scrollIntoView({behavior:'smooth'});return}
   S.n=Number($('#fN').value)||0;store(K,S);
   fm.className='lt-msg';fm.textContent='저장하는 중…';
-  const form={id:editId,t,body:$('#fBody').value,ch:chs,multi:chs.length>1&&$('#fMulti').checked,aud:$('#fAud').value,who,keep:$('#fKeep').value,n:S.n};if(!editId)form.tpl=C.st.ok&&C.st.tpl?C.st.tpl:null;
+  const form={id:editId,t,body:$('#fBody').value,ch:chs,multi:chs.length>1&&$('#fMulti').checked,aud:$('#fAud').value,who,keep:$('#fKeep').value,n:S.n};if(!editId)form.tpl=C.st.ok&&C.st.tpl?C.st.tpl:DUP&&DUP.tpl?DUP.tpl:null;
   if(GRID&&!$('#fGrid').checked)form.grid=null;else if(GRID&&GRIDNEW&&$('#fGrid').checked)form.grid=GRID;
   try{const r=await A({a:'save',form});
    if(!r.ok){fm.className='lt-msg bad';return fm.textContent=r.msg}
-   window.SGC.rosterSave(r.form.id,$('#fRoster').value.trim());if(!editId)await C.saved(r.form.id);
-   const done=editId?'고쳤어요.':'만들었어요. 아래 4번에서 링크를 보내세요.';fm.textContent='';fill(null);const tm=$('#tpMsg');tm.className='lt-msg ok';tm.textContent=done;await load();open[r.form.id]=open[r.form.id]||0}
+   window.SGC.rosterSave(r.form.id,$('#fRoster').value.trim());if(!editId){await C.saved(r.form.id);if(DUP&&!(C.st.ok&&C.st.file)){const fl=await window.SGC.tget(DUP.id);if(fl)await window.SGC.tput(r.form.id,fl).catch(()=>{})}}
+   const was=editId;fm.textContent='';closeMake();await load();
+   const card=document.querySelector(`.sg-form[data-id="${r.form.id}"]`);if(card){card.classList.add('new');const n=document.createElement('p');n.className='sg-newm';n.textContent=was?'고쳤어요.':'만들었어요! 이제 아래에서 링크를 보내거나 QR을 띄워 주세요.';card.querySelector('.sg-fh').after(n);if(!was){card.querySelector('.sg-sendp').hidden=false;card.querySelector('[data-a=send]').setAttribute('aria-expanded','true')}card.scrollIntoView({behavior:'smooth',block:'center'})}}
   catch(e){fm.className='lt-msg bad';fm.textContent=e.message}};
  /* 목록 */
  function render(){const box=$('#tcForms');
-  if(!FORMS.length){box.innerHTML='<p class="lt-msg">아직 만든 서명 받기가 없어요. 위에서 만들어 보세요.</p>';return}
-  box.innerHTML=FORMS.map(f=>`<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="c">받은 서명 ${f.cnt}${f.n?' / '+f.n+'명':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>${f.tpl&&f.tpl.kind?`<p class="sg-ftp">📎 ${esc(f.tpl.name)} · ${f.tpl.mode==='roster'?'서명 자리 '+f.tpl.n+'줄'+(f.tpl.k>1?' × '+f.tpl.k+'칸':''):'한 사람에 한 장 · 서명 자리 '+f.tpl.k+'곳'}</p>`:''}
-   <div class="lt-row"><button class="lt-btn go" data-a="copy" type="button">🔗 링크 복사</button><button class="lt-btn" data-a="qr" type="button">🔳 QR 크게</button><a class="lt-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(link(f))}" target="_blank" rel="noopener">열어 보기</a>
-   <button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="print" type="button">🖨️ 인쇄</button><button class="lt-btn" data-a="doc" type="button">📄 ${f.tpl&&f.tpl.kind==='gsheet'?'구글 시트·파일에 넣기':'양식 파일에 넣기'}</button>
-   <button class="lt-btn" data-a="edit" type="button">고치기</button><button class="lt-btn" data-a="open" type="button">${f.open?'마감하기':'다시 받기'}</button><button class="lt-btn" data-a="del" type="button">지우기</button></div>
-   <div class="sg-view" hidden></div><div class="sg-dfbox" hidden></div></div>`).join('')}
+  if(!FORMS.length){box.innerHTML='<p class="sg-empty">아직 만든 서명 받기가 없어요. 만들면 여기에 모여요.</p>';return}
+  box.innerHTML=FORMS.map(f=>{const pc=f.n?Math.min(100,Math.round(f.cnt/f.n*100)):0,gs=f.tpl&&f.tpl.kind==='gsheet';
+   return `<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="sg-tag aud${f.aud==='staff'&&!f.who?' t':''}">${f.aud==='staff'?(f.who?'👧 이름·'+esc(f.who):'🧑‍🏫 이름만'):'👧 번호·이름'+(f.who?'·'+esc(f.who):'')}${f.ch&&f.ch.length?' · 고르기':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>
+   <div class="sg-prog"><span class="c">받은 서명 <b>${f.cnt}</b>${f.n?' / '+f.n+'명':'명'}</span>${f.n?`<span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${f.n}" aria-valuenow="${f.cnt}" aria-label="받은 서명"><i style="width:${pc}%"></i></span><span class="p">${f.cnt>=f.n?'모두 받았어요 🎉':'아직 '+(f.n-f.cnt)+'명'}</span>`:''}</div>
+   ${f.tpl&&f.tpl.kind?`<p class="sg-ftp">📎 ${esc(f.tpl.name)} · ${f.tpl.mode==='roster'?'서명 자리 '+f.tpl.n+'줄'+(f.tpl.k>1?' × '+f.tpl.k+'칸':''):'한 사람에 한 장 · 서명 자리 '+f.tpl.k+'곳'}</p>`:''}
+   <div class="sg-acts">
+    <button class="lt-btn go" data-a="send" type="button" aria-expanded="false">🔗 보내기</button><button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="doc" type="button">${gs?'📊 시트에 서명 넣기':f.tpl&&f.tpl.kind?'📄 파일에 서명 넣기':'📄 파일로 받기'}</button><button class="lt-btn sg-more1" data-a="more" type="button" aria-expanded="false">⋯ 더 보기</button></div>
+   <div class="sg-pan sg-sendp" hidden><p>서명할 분에게 링크를 보내거나, 교실 화면에 QR을 띄워 주세요.</p><div class="lt-row"><button class="lt-btn go" data-a="copy" type="button">🔗 링크 복사</button><button class="lt-btn" data-a="msg" type="button">💬 안내문과 함께 복사</button><button class="lt-btn" data-a="qr" type="button">🔳 QR 크게 보기</button><a class="lt-btn" href="${esc(link(f))}" target="_blank" rel="noopener">👀 서명 화면 미리 보기</a></div></div>
+   <div class="sg-pan sg-amore" hidden><div class="lt-row"><button class="lt-btn" data-a="print" type="button">🖨️ 서명 모아 인쇄</button><button class="lt-btn" data-a="edit" type="button">✏️ 고치기</button><button class="lt-btn" data-a="dup" type="button">📑 복사해서 새로 만들기</button><button class="lt-btn" data-a="open" type="button">${f.open?'⏸ 마감하기':'▶ 다시 받기'}</button><button class="lt-btn bad" data-a="del" type="button">🗑 지우기</button></div></div>
+   <div class="sg-view" hidden></div><div class="sg-dfbox" hidden></div></div>`}).join('')}
  const rowsCache={};
  async function rows(f){const r=await A({a:'rows',f:f.id,img:true});if(!r.ok)throw new Error(r.msg);rowsCache[f.id]=r.rows;return r.rows}
  function latest(rs){const by={},extra=[];rs.forEach(r=>{if(r.no===''){extra.push(Object.assign({cnt:1},r));return}const o=by[r.no];by[r.no]=Object.assign({cnt:(o?o.cnt:0)+1},r)});return{by,extra}}
@@ -3123,7 +3344,12 @@ function teacher(){
   const miss=[];for(let i=1;i<=n;i++)if(!by[i])miss.push(RM[i]?i+'번 '+RM[i]:i);
   const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
   const cell=(r,no)=>r?`<div class="sg-cell"><div class="h"><b>${r.no!==''?r.no+'번 ':''}${esc(r.name)}</b>${r.ch?`<span>${esc(r.ch)}</span>`:''}</div>${r.img?`<img alt="${esc(r.name)} 서명" src="${r.img}">`:''}<div class="t">${esc(r.who)}${r.who?' · ':''}${fmt(r.at)}</div>${r.cnt>1?`<div class="r">${r.cnt}번 냄 · 마지막 것</div>`:''}</div>`:`<div class="sg-cell none"><div class="h"><b>${no}번${RM[no]?' '+esc(RM[no]):''}</b><span>아직</span></div></div>`;
-  return `<p class="sg-miss">${n?(miss.length?`아직 안 낸 번호 <b>${miss.length}명</b>: ${esc(miss.join(', '))}`:'모두 냈어요! 🎉'):'학생 수를 적으면 아직 안 낸 번호를 알려 줘요.'}</p>
+  const cc={};[...Object.values(by),...extra].forEach(r=>String(r.ch||'').split(/,\s*/).filter(Boolean).forEach(c=>cc[c]=(cc[c]||0)+1));
+  const chs=(f.ch||[]).length?f.ch.map(c=>`${esc(c)} <b>${cc[c]||0}</b>`).join(' · '):'';
+  const mt=miss.length?`[${f.t}] 아직 서명하지 않은 ${f.aud==='staff'?'분':'번호'}: ${miss.join(', ')}`:'';
+  return `<div class="sg-vh"><p class="sg-miss">${n?(miss.length?`아직 안 낸 ${f.aud==='staff'?'':'번호 '}<b>${miss.length}명</b>: ${esc(miss.join(', '))}`:'모두 냈어요! 🎉'):(f.aud==='staff'?'서명할 사람 수나 명단을 적으면 아직 안 낸 분을 알려 줘요.':'학생 수를 적으면 아직 안 낸 번호를 알려 줘요.')}</p>
+   <span class="sp"></span>${mt?`<button class="lt-btn" type="button" data-a="miss" data-t="${esc(mt)}">📋 안 낸 사람 복사</button>`:''}<button class="lt-btn" type="button" data-a="reload">🔄 새로 고침</button></div>
+   ${chs?`<p class="sg-chc">고른 것: ${chs}</p>`:''}
    <div class="sg-cells">${nos.map(no=>cell(by[no],no)).join('')}${extra.map(r=>cell(r)).join('')}</div>
    <p class="lt-msg">서명 그림 파일은 <a href="${esc($('#tcFolder').href)}" target="_blank" rel="noopener">드라이브 폴더</a>, 목록은 <a href="${esc($('#tcSheet').href)}" target="_blank" rel="noopener">기록 시트</a>(탭 이름 ${f.id})에도 있어요.</p>`}
  function printF(f,rs){const {by,extra}=latest(rs),RM=window.SGC.rosterMap(window.SGC.rosterText(f.id)),n=Math.max(f.n||0,...Object.keys(RM).map(Number));const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
@@ -3134,13 +3360,17 @@ function teacher(){
  window.addEventListener('afterprint',()=>{const p=$('#ltPrint');p.className='';p.innerHTML=''});
  $('#tcForms').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.sg-form'),f=FORMS.find(x=>x.id===card.dataset.id),a=b.dataset.a;if(!f)return;
   if(a==='copy')return copyText(link(f),b);
+  if(a==='miss')return copyText(b.dataset.t,b);
   if(a==='qr')return showFull(qrSvg(link(f),'M'),f.t);
-  if(a==='edit'){fill(f);$('#tcMake').scrollIntoView({behavior:'smooth'});return}
+  if(a==='edit')return openMake(f);
+  if(a==='dup')return openMake(f,true);
+  if(a==='msg'){const who=f.aud==='staff'?'':'(휴대폰에서 손가락으로 서명하면 돼요. 로그인은 필요 없어요.)';return copyText(`[${f.t}]\n아래 링크를 열어 ${f.ch&&f.ch.length?'고르고 ':''}서명해 주세요.${who?' '+who:''}\n${link(f)}`,b)}
+  if(a==='more'||a==='send'){const m=card.querySelector(a==='more'?'.sg-amore':'.sg-sendp');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));return}
   const o=b.textContent;b.disabled=true;
   try{
-   if(a==='view'){const v=card.querySelector('.sg-view');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='✍️ 서명 보기';return}
-    b.textContent='불러오는 중…';v.innerHTML=view(f,await rows(f));v.hidden=false;b.textContent='서명 닫기';return}
-   if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='📄 양식 파일에 넣기';return}
+   if(a==='view'||a==='reload'){const v=card.querySelector('.sg-view'),vb=card.querySelector('[data-a=view]');if(a==='view'&&!v.hidden){v.hidden=true;vb.textContent='✍️ 서명 보기';return}
+    b.textContent='불러오는 중…';const rs=await rows(f);const {by,extra}=latest(rs);f.cnt=Object.keys(by).length+extra.length;v.innerHTML=view(f,rs);v.hidden=false;vb.textContent='✍️ 서명 닫기';if(a==='reload')b.textContent=o;return}
+   if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent=b.dataset.o||o;return}b.dataset.o=o;
     b.textContent='불러오는 중…';const rs=rowsCache[f.id]||await rows(f);const {by,extra}=latest(rs);const ctx={f,by,extra,esc,roster:window.SGC.rosterMap(window.SGC.rosterText(f.id))};const tp=f.tpl;let note='';
     if(tp&&tp.kind==='gsheet'){const r=await A({a:'peek',url:tp.url,gid:tp.gid});if(r.ok){Object.assign(ctx,{gsheet:{url:tp.url,gid:String(r.gid),title:r.title,tab:r.tab,vals:r.vals,merges:r.merges},kind:'gsheet',set:tp.set,
        place:async items=>{const q=await A({a:'place',f:f.id,url:tp.url,gid:String(r.gid),items});if(!q.ok)throw new Error(q.msg);return q},

@@ -57,7 +57,7 @@ function guessCh(head){head=nz(head);return /동의/.test(head)?['동의','동�
 function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',file:null,gs:null,info:null,ok:false,tpl:null,doc:null};
  const msg=(t,c)=>{const m=$('#tpMsg');m.innerHTML=t||'';m.className='lt-msg'+(c?' '+c:'')};
  const fields=on=>{$('#tcFields').hidden=!on};
- const needV2=()=>{if((getV()||1)<2){msg('구글 시트를 쓰려면 Apps Script 코드를 새것으로 바꿔야 해요. 위 1번에서 <b>코드 복사</b> → Apps Script에 붙여 넣기(맨 위 KEY는 원래 비밀번호로) → 저장 → <b>배포 관리 → 연필 → 새 버전 → 배포</b>를 해 주세요.','bad');return true}return false};
+ const needV2=()=>{if((getV()||1)<2){msg('구글 시트를 쓰려면 Apps Script 코드를 새것으로 바꿔야 해요. 화면 맨 위 노란 안내대로 해 주세요.','bad');$('#tcV2').hidden=false;$('#tcV2').scrollIntoView({behavior:'smooth'});return true}return false};
  /* 양식 고르기 */
  $('#tpFile').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;
   try{msg('양식을 읽는 중…');const buf=await fl.arrayBuffer();const nm=fl.name.toLowerCase(),u=new Uint8Array(buf.slice(0,4));
@@ -70,14 +70,16 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
    Object.assign(st,{kind,mode,name:fl.name,file:{name:fl.name,buf},gs:null,doc,ok:false,info:null});msg('');start()}catch(err){msg(esc(err.message),'bad')}};
  $('#tpGs').onclick=async()=>{const url=$('#tpUrl').value.trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/.test(url))return msg('구글 시트 주소(https://docs.google.com/spreadsheets/d/…)를 붙여 넣어 주세요.','bad');
   if(needV2())return;const gid=(/[#&?]gid=(\d+)/.exec(url)||[])[1]||'';
-  try{msg('구글 시트를 읽는 중…');const r=await A({a:'peek',url,gid});if(!r.ok)throw new Error(r.msg&&/모르는 요청/.test(r.msg)?'Apps Script 코드가 옛것이에요. 1번의 코드를 다시 붙여 넣고 새 버전으로 배포해 주세요.':(r.msg||'시트를 읽지 못했어요.'));
+  try{msg('구글 시트를 읽는 중…');const r=await A({a:'peek',url,gid});if(!r.ok)throw new Error(r.msg&&/모르는 요청/.test(r.msg)?'Apps Script 코드가 옛것이에요. 화면 맨 위 노란 안내대로 새 코드를 붙여 넣고 새 버전으로 배포해 주세요.':(r.msg||'시트를 읽지 못했어요.'));
    const g={url,gid:String(r.gid),title:r.title,tab:r.tab,vals:r.vals,merges:r.merges};Object.assign(st,{kind:'gsheet',mode:'roster',name:r.title+' · '+r.tab,file:null,gs:g,doc:null,ok:false,info:null});
    st.tabs=r.tabs;msg('');start()}catch(err){msg(esc(err.message)+' (내 드라이브에 있는 시트인지, 주소가 맞는지 확인해 주세요)','bad')}};
- $('#tpNone').onclick=()=>{Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:true,info:null});$('#tpRes').hidden=true;msg('양식 없이 만들어요. 서명은 나중에 인쇄하거나 엑셀·한글·PDF 파일에 넣을 수 있어요.');
-  $('#tpOkL').hidden=true;fields(true);$('#tpH3').textContent='② 서명 받기 내용';$('#fT').focus()};
- $('#tpBack').onclick=()=>{fields(false);st.ok=false;$('#tpStep').hidden=false;$('#tpStep').scrollIntoView({behavior:'smooth'})};
+ const picked=t=>{$('#tpStep').classList.toggle('picked',!!t);$('#tpPicked').hidden=!t;$('#tpPickedT').innerHTML=t||''};
+ $('#tpNone').onclick=()=>{Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:true,info:null});$('#tpRes').hidden=true;msg('');picked('<b>✍️ 서명만 모으기</b> · 서명은 나중에 인쇄하거나 엑셀·한글·PDF 파일에 넣을 수 있어요.');
+  $('#tpOkL').hidden=true;fields(true);$('#tpH3').textContent='서명 받기 내용';$('#fT').focus()};
+ const back=()=>{reset();$('#tpStep').scrollIntoView({behavior:'smooth'})};
+ $('#tpBack').onclick=back;$('#tpRe').onclick=back;
  /* 분석: docfill을 '설정 모드'로 붙여 자리 찾기·바로잡기를 함께 씀 */
- function start(){$('#tpRes').hidden=false;fields(false);st.ok=false;const box=$('#tpPrev');
+ function start(){$('#tpRes').hidden=false;fields(false);st.ok=false;const box=$('#tpPrev');picked((st.kind==='gsheet'?'<b>📊 구글 시트에 서명 받기</b> · ':'<b>📄 파일에 서명 받기</b> · ')+esc(st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name));
   if(st.kind==='gsheet'&&st.tabs&&st.tabs.length>1){$('#tpTabs').hidden=false;$('#tpTabs').innerHTML='<span>시트 탭:</span>'+st.tabs.map(t=>`<button type="button" class="lt-btn${String(t.gid)===st.gs.gid?' on':''}" data-gid="${t.gid}">${esc(t.name)}</button>`).join('');
    $('#tpTabs').querySelectorAll('[data-gid]').forEach(b=>b.onclick=()=>{$('#tpUrl').value=st.gs.url.replace(/#.*$/,'')+'#gid='+b.dataset.gid;$('#tpGs').click()})}else $('#tpTabs').hidden=true;
   window.SGD.mount(box,{f:{id:'tp',t:'',who:''},by:{},extra:[],esc,setup:true,file:st.file,gsheet:st.gs,mode:st.mode,onSet:i=>{st.info=i;st.mode=i.mode;summary()}});
@@ -124,7 +126,7 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
  function confirmIt(){const G=st.guess||{};st.ok=true;st.tpl={kind:st.kind,mode:st.mode,name:st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name,n:G.n||0,k:G.k||0,set:st.info&&st.info.set||null};
   if(st.gs){st.tpl.url=st.gs.url;st.tpl.gid=st.gs.gid}
   api.prefill({title:G.title,n:st.mode==='roster'?G.n:0,ch:G.ch,multi:!!G.multi,aud:G.aud||'',grid:G.grid||null,who:G.who,names:$('#tpUseNames')&&$('#tpUseNames').checked?G.names:null});
-  fields(true);$('#tpOkL').hidden=false;$('#tpOk').checked=true;$('#tpH3').textContent='③ 서명 받기 내용 (양식에서 채운 것을 확인하고 고쳐요)';
+  fields(true);$('#tpOkL').hidden=false;$('#tpOk').checked=true;$('#tpH3').textContent='서명 받기 내용 (파일에서 찾아 채웠어요 · 고칠 것만 고쳐요)';$('#tpRes').hidden=true;
   $('#tpOkT').textContent=`양식 '${st.tpl.name}'의 서명 자리(${st.mode==='roster'?(G.multi?G.n+'줄 × 고를 칸 '+G.ch.length+'개':G.n+'줄 × '+(G.k||1)+'칸'):(G.k||0)+'곳, 한 사람에 한 장'})를 확인했어요.`;
   $('#tcFields').scrollIntoView({behavior:'smooth'})}
  /* 학생 명단 가져오기 */
@@ -141,7 +143,8 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
  $('#rGs').onclick=async()=>{const url=prompt('학생 명단이 있는 구글 시트 주소를 붙여 넣어 주세요(선생님 드라이브의 시트).');if(!url)return;if(needV2())return;
   try{const r=await A({a:'peek',url:url.trim(),gid:(/[#&?]gid=(\d+)/.exec(url)||[])[1]||''});if(!r.ok)throw new Error(r.msg);
    const {Hwpx}=T();putRoster(rosterFromTables(window.SGD._t.gsT({vals:r.vals,merges:r.merges,tab:r.tab}).tables),r.title)}catch(err){api.fmsg('시트를 읽지 못했어요: '+err.message,'bad')}};
- return{st,reset(){Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:false,info:null,tpl:null});$('#tpRes').hidden=true;$('#tpStep').hidden=false;fields(false);$('#tpOkL').hidden=true;$('#tpBack').hidden=false;msg('');$('#tpH3').textContent='③ 서명 받기 내용'},
+ function reset(){Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:false,info:null,tpl:null});$('#tpRes').hidden=true;$('#tpStep').hidden=false;fields(false);$('#tpOkL').hidden=true;$('#tpBack').hidden=false;msg('');picked('');$('#tpH3').textContent='서명 받기 내용';const fi=$('#tpFile');if(fi)fi.value=''}
+ return{st,reset,
   edit(){$('#tpStep').hidden=true;$('#tpBack').hidden=true;fields(true);$('#tpOkL').hidden=true;$('#tpH3').textContent='서명 받기 고치기'},
   async saved(id){if(st.file)await tput(id,{name:st.file.name,buf:st.file.buf,at:Date.now()}).catch(()=>{})}}}
 window.SGC={init,rosterText,rosterSave,rosterMap,tget,tput,tdel,classList,rosterFromTables,rosterFromText,choicesIn:()=>T().choicesIn,titleOf};
