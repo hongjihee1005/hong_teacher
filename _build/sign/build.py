@@ -24,7 +24,7 @@ BODY = '''<div id="tcWrap">
 <li>위 함수 고르는 칸에서 <b>setup</b>을 고르고 <b>▶ 실행</b> → '권한 검토' → 내 계정 → (확인되지 않은 앱 화면이 나오면 '고급' → '이동') → <b>허용</b>. 드라이브에 '전자서명 모음' 폴더와 '전자서명 기록' 시트가 생겨요.</li>
 <li>오른쪽 위 <b>배포 → 새 배포</b> → 톱니에서 <b>웹 앱</b> → 다음 사용자로 실행: <b>나</b>, 액세스 권한이 있는 사용자: <b>모든 사용자</b> → 배포.</li>
 <li>나온 <b>웹 앱 URL</b>(…/exec로 끝남)을 복사해 아래 '2. 연결'에 붙여 넣어요.</li></ol>
-<div class="lt-row" style="margin:12px 0 8px"><button class="lt-btn go" type="button" id="tcCopy">📋 코드 복사</button><span class="lt-msg" style="margin:0">Code.gs · 약 150줄</span></div>
+<div class="lt-row" style="margin:12px 0 8px"><button class="lt-btn go" type="button" id="tcCopy">📋 코드 복사</button><span class="lt-msg" style="margin:0">Code.gs · 약 240줄</span></div>
 <textarea class="sg-code" id="tcCode" readonly spellcheck="false" aria-label="Apps Script 코드"></textarea>
 <p class="lt-msg">학교 구글 계정(@○○.go.kr 등)은 관리자가 '모든 사용자' 배포를 막아 두었을 수 있어요. 그럴 땐 개인 구글 계정으로 만들어 주세요. 코드를 고친 뒤에는 '배포 관리 → 연필 → 새 버전'으로 다시 배포해야 바뀐 것이 적용돼요.</p>
 </details>
@@ -35,10 +35,25 @@ BODY = '''<div id="tcWrap">
 <div class="lt-row"><input class="lt-in" id="tcKey" type="password" autocomplete="off"><button class="lt-btn go" type="button" id="tcGo">연결하기</button></div>
 <label class="lt-opts"><input type="checkbox" id="tcRem"> 이 기기에 비밀번호 기억하기 (내 컴퓨터일 때만)</label>
 <p class="lt-msg" id="tcMsg"></p>
+<p class="lt-msg bad" id="tcV2" hidden>Apps Script 코드가 옛것(버전 1)이에요. 구글 시트 연결·시트에서 서명 그림 보기를 쓰려면 1번에서 <b>코드 복사</b> → Apps Script에 붙여 넣기(맨 위 KEY는 원래 비밀번호로 다시) → 저장 → <b>배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포</b>를 해 주세요. 웹 앱 주소는 그대로예요.</p>
 <div class="lt-row" id="tcOut" hidden style="margin-top:8px"><a class="lt-btn" id="tcFolder" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">📁 서명 폴더</a><a class="lt-btn" id="tcSheet" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">📊 기록 시트</a><button class="lt-btn" type="button" id="tcOff">연결 끊기</button></div>
 </section>
 <div id="tcMain" hidden>
 <section class="lt-card" id="tcMake"><h2>3. 서명 받기 만들기</h2>
+<div id="tpStep">
+<p class="sg-tpq"><b>① 서명을 받아야 하는 양식을 먼저 연결해요.</b> 어디에, 몇 개의 서명이 필요한지 찾아서 보여 드리고, 맞는지 확인한 뒤에 만들어요.</p>
+<div class="sg-tpw">
+<label class="sg-tpc go"><input type="file" id="tpFile" accept=".hwpx,.pdf,.xlsx,.hwp,.xls" hidden><b>📂 양식 파일</b><small>한글(HWPX) · PDF · 엑셀(XLSX)<br>이 기기 안에서만 읽어요</small></label>
+<div class="sg-tpc"><b>📊 구글 시트</b><input class="lt-in" id="tpUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"><button class="lt-btn" type="button" id="tpGs">시트 불러오기</button><small>선생님 드라이브의 시트(공유하지 않아도 돼요)</small></div>
+<button class="sg-tpc" type="button" id="tpNone"><b>양식 없이</b><small>서명만 모아 인쇄하거나<br>엑셀 표로 받아요</small></button></div>
+<p class="lt-msg" id="tpMsg" aria-live="polite"></p>
+<div id="tpRes" hidden><h3 class="sg-tph">② 찾은 것 — 맞는지 확인해 주세요</h3>
+<div class="sg-tptabs" id="tpTabs" hidden></div>
+<div id="tpSum"></div>
+<details class="sg-tpfix" id="tpFix"><summary>미리 보기 · 자리 바로잡기</summary><div id="tpPrev"></div></details></div>
+</div>
+<div id="tcFields" hidden>
+<h3 class="sg-tph" id="tpH3">③ 서명 받기 내용</h3>
 <label class="lt-lab" for="fT">제목</label><input class="lt-in" id="fT" maxlength="60" placeholder="예: 현장 체험 학습 참가 동의서" style="width:100%">
 <label class="lt-lab" for="fBody">안내 글 (서명하는 분이 읽을 내용)</label>
 <textarea class="lt-in" id="fBody" maxlength="3000" placeholder="예: 11월 20일(목) 3학년 현장 체험 학습(○○ 과학관)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요."></textarea>
@@ -50,8 +65,14 @@ BODY = '''<div id="tcWrap">
 <div><label class="lt-lab" for="fN">우리 반 학생 수</label><input class="lt-in" id="fN" type="number" min="0" max="99" inputmode="numeric" placeholder="예: 25"></div></div>
 <label class="lt-lab" for="fKeep">개인 정보 안내 (서명 칸 위에 보여요)</label>
 <textarea class="lt-in" id="fKeep" maxlength="300" style="min-height:60px"></textarea>
-<div class="lt-row" style="margin-top:12px"><button class="lt-btn go" type="button" id="fSave">만들기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만</button></div>
-<p class="lt-msg" id="fMsg"></p></section>
+<label class="lt-lab" for="fRoster">학생 명단 (고르면 좋아요 · 이 기기에만 저장)</label>
+<div class="lt-row"><button class="lt-btn" type="button" id="rClass">🍎 우리 반 교실 명단</button><label class="lt-btn" style="display:inline-flex;align-items:center">📂 명단 파일 (엑셀·CSV·한글)<input type="file" id="rFile" accept=".xlsx,.csv,.txt,.hwpx" hidden></label><button class="lt-btn" type="button" id="rGs">📊 구글 시트에서</button></div>
+<div class="lt-row sg-tptabs" id="rPick" hidden></div>
+<textarea class="lt-in" id="fRoster" placeholder="한 줄에 한 명: 1 김하늘" style="min-height:90px;margin-top:6px"></textarea>
+<p class="lt-msg" style="margin-top:4px">명단은 이 기기에만 저장돼요. '서명 보기'·인쇄에서 아직 안 낸 학생 이름을 보여 주고, 엑셀로 저장할 때 써요. 서명하는 화면에는 나오지 않아요.</p>
+<label class="sg-agree sg-tpok" id="tpOkL" hidden><input type="checkbox" id="tpOk"><span id="tpOkT"></span></label>
+<div class="lt-row" style="margin-top:12px"><button class="lt-btn go" type="button" id="fSave">만들기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만</button><button class="lt-btn" type="button" id="tpBack">◀ 양식 다시 고르기</button></div>
+<p class="lt-msg" id="fMsg"></p></div></section>
 <section class="lt-card"><h2>4. 받은 서명</h2><div class="sg-forms" id="tcForms"></div></section>
 </div>
 <section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
@@ -59,6 +80,7 @@ BODY = '''<div id="tcWrap">
 <li>서명하는 분은 링크(또는 QR)를 열어 손가락·마우스로 서명하고 '서명 내기'만 누르면 돼요. 구글 로그인은 필요 없어요.</li>
 <li>서명은 개인 정보예요. 필요한 것만 받고, 쓰임이 끝나면 '지우기'로 지워 주세요. 링크를 아는 사람은 누구나 서명을 낼 수 있으니 학급 안에서만 나눠 주세요(다른 사람의 서명은 볼 수 없어요).</li>
 <li>손으로 그린 서명 그림이 공식 서류에서 어떤 효력을 갖는지는 학교·교육청 지침을 따라 주세요.</li>
+<li>양식을 연결하면 그 파일은 <b>이 기기</b>에만 남아요(다른 기기에서 '양식 파일에 넣기'를 하면 같은 파일을 다시 골라요). 구글 시트는 선생님 Apps Script가 읽고 서명 그림을 칸에 넣어요.</li>
 <li>같은 번호로 두 번 내면 '서명 보기'·인쇄에는 마지막 것이 보이고, 시트에는 모두 남아요.</li></ul></section>
 </div>
 <div id="sgWrap" hidden>
@@ -94,7 +116,7 @@ def build():
     # 브라우저 자동 번역이 우리말을 엉뚱하게 바꾸지 않게(도장 만들기와 같은 문제, 2026-12-09)
     s = s.replace('<html ', '<html translate="no" ', 1).replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="google" content="notranslate">', 1)
     js = 'window.SG_CODE=' + json.dumps(code, ensure_ascii=False).replace('</', '<\\/') + ';\n'
-    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', js + rd(LT / 'common.js')).replace('{APP}', rd(HERE / 'docfill.js') + '\n' + rd(HERE / 'sign.js'))
+    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', js + rd(LT / 'common.js')).replace('{APP}', rd(HERE / 'docfill.js') + '\n' + rd(HERE / 'connect.js') + '\n' + rd(HERE / 'sign.js'))
     out = ROOT / 'sign' / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''

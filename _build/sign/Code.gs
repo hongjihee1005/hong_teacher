@@ -9,9 +9,10 @@
    코드를 고쳤다면 [배포] → [배포 관리] → 연필 → 버전 '새 버전'으로 다시 배포해야 바뀐 것이 적용돼요. */
 const KEY = '여기에-관리-비밀번호';
 
-const VER = 1;
+const VER = 2;
 const MAXLEN = 400000;          // 서명 그림(base64) 최대 글자 수 — 약 300KB
-const HEAD = ['받은 시각', '번호', '학생 이름', '서명한 분', '고른 것', '서명 파일 ID'];
+const HEAD = ['받은 시각', '번호', '학생 이름', '서명한 분', '고른 것', '서명 파일 ID', '서명'];
+const NCOL = 6;                 // 읽는 칸(서명 그림 칸 G는 보기용)
 
 function setup() {
   const b = base_();
@@ -43,6 +44,8 @@ function doPost(e) {
     if (d.a === 'save') return out_(save_(d.form || {}));
     if (d.a === 'rows') return out_(rows_(d.f, !!d.img));
     if (d.a === 'del') return out_(del_(d.f));
+    if (d.a === 'peek') return out_(peek_(d.url, d.gid));
+    if (d.a === 'tosheet') return out_(tosheet_(d));
     return out_({ ok: false, msg: '모르는 요청이에요.' });
   } catch (err) { return out_({ ok: false, msg: '처리하지 못했어요. (' + err.message + ')' }); }
 }
@@ -69,7 +72,10 @@ function sign_(d) {
     const stamp = Utilities.formatDate(now, Session.getScriptTimeZone(), 'yyyyMMdd-HHmmss');
     const fname = (no ? ('0' + no).slice(-2) + '번_' : '') + safe_(name) + '_' + stamp + '.png';
     const file = sub_(b, f).createFile(Utilities.newBlob(bytes, 'image/png', fname));
-    sheet_(b, f).appendRow([now, no ? Number(no) : '', name, who, ch, file.getId()]);
+    const sh = sheet_(b, f);
+    sh.appendRow([now, no ? Number(no) : '', name, who, ch, file.getId()]);
+    picCell_(sh.getRange(sh.getLastRow(), 7), png, sh);   // 시트에서 바로 보이는 서명 그림
+
     return { ok: true, at: now.getTime() };
   } finally { lock.releaseLock(); }
 }
@@ -79,7 +85,7 @@ function list_() {
   const b = base_(), forms = allForms_();
   forms.forEach(function (f) { const sh = b.ss.getSheetByName(f.id); f.cnt = sh ? Math.max(0, sh.getLastRow() - 1) : 0; });
   forms.sort(function (x, y) { return y.at - x.at; });
-  return { ok: true, forms: forms, folder: b.folder.getUrl(), sheet: b.ss.getUrl() };
+  return { ok: true, v: VER, forms: forms, folder: b.folder.getUrl(), sheet: b.ss.getUrl() };
 }
 
 function save_(x) {
@@ -89,7 +95,8 @@ function save_(x) {
     id: id, t: clip_(x.t, 60) || '서명 받기', body: clip_(x.body, 3000), who: clip_(x.who, 20),
     ch: (Array.isArray(x.ch) ? x.ch : []).map(function (c) { return clip_(c, 30); }).filter(String).slice(0, 6),
     keep: clip_(x.keep, 300), n: Math.max(0, Math.min(99, Number(x.n) || 0)),
-    open: x.open === undefined ? (old.open === undefined ? true : old.open) : !!x.open, at: old.at || Date.now()
+    open: x.open === undefined ? (old.open === undefined ? true : old.open) : !!x.open, at: old.at || Date.now(),
+    tpl: x.tpl === undefined ? (old.tpl || null) : tpl_(x.tpl)
   };
   PropertiesService.getScriptProperties().setProperty('f_' + id, JSON.stringify(f));
   const b = base_(); sheet_(b, f); sub_(b, f);
@@ -100,7 +107,7 @@ function rows_(id, withImg) {
   const f = form_(id); if (!f) return { ok: false, msg: '서명 받기를 찾지 못했어요.' };
   const sh = base_().ss.getSheetByName(f.id);
   const last = sh ? sh.getLastRow() : 0;
-  const vals = last > 1 ? sh.getRange(2, 1, last - 1, HEAD.length).getValues() : [];
+  const vals = last > 1 ? sh.getRange(2, 1, last - 1, NCOL).getValues() : [];
   const rows = vals.map(function (r) {
     const o = { at: r[0] instanceof Date ? r[0].getTime() : 0, no: r[1] === '' ? '' : Number(r[1]), name: String(r[2]), who: String(r[3]), ch: String(r[4]), fid: String(r[5]) };
     if (withImg && o.fid) { try { o.img = 'data:image/png;base64,' + Utilities.base64Encode(DriveApp.getFileById(o.fid).getBlob().getBytes()); } catch (err) { o.img = ''; } }
@@ -118,6 +125,76 @@ function del_(id) {
   if (fid) { try { DriveApp.getFolderById(fid).setTrashed(true); } catch (err) {} }
   p.deleteProperty('d_' + f.id); p.deleteProperty('f_' + f.id);
   return { ok: true };
+}
+
+/* ── 서명 받을 구글 시트(선생님 것) ── */
+function book_(url) {
+  if (!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/.test(String(url || ''))) throw new Error('구글 시트 주소가 아니에요.');
+  return SpreadsheetApp.openByUrl(url);
+}
+function tab_(ss, gid) {
+  const tabs = ss.getSheets();
+  return tabs.filter(function (t) { return String(t.getSheetId()) === String(gid); })[0] || tabs[0];
+}
+function peek_(url, gid) {
+  const ss = book_(url), sh = tab_(ss, gid);
+  const R = Math.min(sh.getLastRow(), 300), C = Math.min(sh.getLastColumn(), 30);
+  const vals = R && C ? sh.getRange(1, 1, R, C).getDisplayValues() : [];
+  const merges = R && C ? sh.getRange(1, 1, R, C).getMergedRanges().map(function (m) { return [m.getRow() - 1, m.getColumn() - 1, m.getNumRows(), m.getNumColumns()]; }) : [];
+  return { ok: true, title: ss.getName(), tab: sh.getName(), gid: sh.getSheetId(),
+    tabs: ss.getSheets().map(function (t) { return { name: t.getName(), gid: t.getSheetId() }; }), vals: vals, merges: merges };
+}
+/* d = {f, url, gid, hr, map:{no,name,who,ch,sign,sx:[]}[], seq} — 번호(없으면 이름)로 줄을 찾아 서명 그림을 칸에 넣음 */
+function tosheet_(d) {
+  const f = form_(d.f); if (!f) return { ok: false, msg: '서명 받기를 찾지 못했어요.' };
+  const ss = book_(d.url), sh = tab_(ss, d.gid);
+  const res = rows_(f.id, false); if (!res.ok) return res;
+  const by = {}, byName = {};
+  res.rows.forEach(function (r) { if (r.no !== '') by[r.no] = r; else byName[String(r.name).replace(/\s+/g, '')] = r; });
+  const R = sh.getLastRow(), C = Math.max(sh.getLastColumn(), 1);
+  const vals = R > d.hr + 1 ? sh.getRange(d.hr + 2, 1, R - d.hr - 1, C).getDisplayValues() : [];
+  const nameOf = {}; res.rows.forEach(function (r) { nameOf[String(r.name).replace(/\s+/g, '')] = r; });
+  const used = {}; let n = 0, k = 0;
+  const seqList = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (x) { return by[x]; });
+  for (let i = 0; i < vals.length; i++) {
+    const row = d.hr + 2 + i;
+    (d.map || []).forEach(function (g) {
+      if (g.sign == null) return;
+      let r = null;
+      if (d.seq) r = seqList[k++] || null;
+      else {
+        const nv = g.no != null ? String(vals[i][g.no] || '').replace(/[^0-9]/g, '') : '';
+        const nm = g.name != null ? String(vals[i][g.name] || '').replace(/\s+/g, '') : '';
+        if (nv && by[Number(nv)]) r = by[Number(nv)]; else if (nm && nameOf[nm]) r = nameOf[nm];
+      }
+      if (!r || !r.fid || used[r.fid + ':' + g.sign]) return;
+      used[r.fid + ':' + g.sign] = 1;
+      let png = '';
+      try { png = 'data:image/png;base64,' + Utilities.base64Encode(DriveApp.getFileById(r.fid).getBlob().getBytes()); } catch (err) { return; }
+      if (d.seq) { if (g.no != null && !vals[i][g.no]) sh.getRange(row, g.no + 1).setValue(r.no); if (g.name != null && !vals[i][g.name]) sh.getRange(row, g.name + 1).setValue(r.name); }
+      if (g.who != null && r.who && !vals[i][g.who]) sh.getRange(row, g.who + 1).setValue(r.who);
+      if (g.ch != null && r.ch) sh.getRange(row, g.ch + 1).setValue(vals[i][g.ch] ? vals[i][g.ch] + '  ✔ ' + r.ch : r.ch);
+      [g.sign].concat(g.sx || []).forEach(function (c) { picCell_(sh.getRange(row, c + 1), png, sh); n++; });
+    });
+  }
+  return { ok: true, n: n, url: ss.getUrl() + '#gid=' + sh.getSheetId() };
+}
+/* 칸 안에 그림(CellImage) — 안 되면 칸 위에 떠 있는 그림 */
+function picCell_(rg, png, sh) {
+  try {
+    rg.setValue(SpreadsheetApp.newCellImage().setSourceUrl(png).setAltTextTitle('서명').build());
+    if (sh.getRowHeight(rg.getRow()) < 40) sh.setRowHeight(rg.getRow(), 40);
+  } catch (err) {
+    try { sh.insertImage(Utilities.newBlob(Utilities.base64Decode(png.split(',')[1]), 'image/png', 'sign.png'), rg.getColumn(), rg.getRow()); } catch (e2) {}
+  }
+}
+function tpl_(t) {
+  if (!t || typeof t !== 'object') return null;
+  const o = { kind: clip_(t.kind, 8), mode: clip_(t.mode, 8), name: clip_(t.name, 80), n: Math.max(0, Math.min(999, Number(t.n) || 0)), k: Math.max(0, Math.min(20, Number(t.k) || 0)) };
+  if (t.url && /^https:\/\/docs\.google\.com\/spreadsheets\/d\//.test(t.url)) o.url = clip_(t.url, 300);
+  if (t.gid != null) o.gid = clip_(t.gid, 20);
+  if (t.set) { const j = JSON.stringify(t.set); if (j.length < 3000) o.set = JSON.parse(j); }
+  return o;
 }
 
 /* ── 도우미 ── */
@@ -148,10 +225,11 @@ function base_() {
 function sheet_(b, f) {
   let sh = b.ss.getSheetByName(f.id);
   if (!sh) {
-    sh = b.ss.insertSheet(f.id); sh.appendRow(HEAD); sh.setFrozenRows(1);
+    sh = b.ss.insertSheet(f.id); sh.appendRow(HEAD); sh.setFrozenRows(1); sh.setColumnWidth(7, 160);
     const first = b.ss.getSheets()[0];
     if (first.getName() !== f.id && first.getLastRow() === 0 && /^(Sheet1|시트1|안내)$/.test(first.getName())) b.ss.deleteSheet(first);
   }
+  if (!sh.getRange(1, 7).getValue()) { sh.getRange(1, 7).setValue('서명'); sh.setColumnWidth(7, 160); }   // 버전 1에서 만든 탭
   sh.getRange(1, 8).setValue(f.t);   // 시트 탭 옆에 제목을 적어 둠(H1)
   return sh;
 }

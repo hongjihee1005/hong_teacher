@@ -101,13 +101,18 @@ function teacher(){
   $('#tcUrl').value='';$('#tcKey').value='';conn(false);msg('연결을 끊었어요.')};
  async function load(){try{const r=await A({a:'list'});
    if(!r.ok){conn(false);return msg(r.msg||'연결하지 못했어요.','bad')}
-   FORMS=r.forms;$('#tcFolder').href=r.folder;$('#tcSheet').href=r.sheet;conn(true);msg('연결됐어요.','ok');render()}
+   FORMS=r.forms;S.v=r.v||1;$('#tcV2').hidden=S.v>=2;$('#tcFolder').href=r.folder;$('#tcSheet').href=r.sheet;conn(true);msg('연결됐어요.','ok');render()}
   catch(e){conn(false);msg(e.message+' (주소·배포 설정을 확인해 주세요)','bad')}}
  /* 만들기·고치기 */
  const chSel=$('#fChS'),whoSel=$('#fWhoS');
  const sync=()=>{$('#fCh').hidden=chSel.value!=='x';$('#fWho').hidden=whoSel.value!=='x'};chSel.onchange=whoSel.onchange=sync;
  let editId='';
- function fill(f){editId=f?f.id:'';$('#fT').value=f?f.t:'';$('#fBody').value=f?f.body:'';
+ const fmsg=(t,c)=>{const fm=$('#fMsg');fm.className='lt-msg'+(c?' '+c:'');fm.textContent=t};
+ const C=window.SGC.init({A,esc,$,getV:()=>S.v,fmsg,prefill(g){
+   if(g.title)$('#fT').value=g.title;if(g.n)$('#fN').value=g.n;
+   const ch=(g.ch||[]).join(', ');chSel.value=['','동의, 동의하지 않음','참석, 불참'].includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
+   if(g.who)whoSel.value='보호자 이름';if(g.names&&g.names.length){$('#fRoster').value=g.names.filter(x=>x.name).map(x=>(x.no!=null?x.no+' ':'')+x.name).join('\n')}sync()}});
+ function fill(f){editId=f?f.id:'';$('#fT').value=f?f.t:'';$('#fBody').value=f?f.body:'';$('#fRoster').value=f?window.SGC.rosterText(f.id):'';if(f)C.edit();else C.reset();
   const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=['','동의, 동의하지 않음','참석, 불참'].includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
   const who=f?f.who:'보호자 이름';whoSel.value=['','보호자 이름'].includes(who)?who:'x';$('#fWho').value=whoSel.value==='x'?who:'';
   $('#fKeep').value=f?f.keep:'이 서명은 확인하는 데에만 쓰고, 학년이 끝나면 지웁니다.';if(f&&f.n)$('#fN').value=f.n;
@@ -117,32 +122,35 @@ function teacher(){
   const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
   if(chs.length===1){fm.className='lt-msg bad';return fm.textContent='고르는 칸은 둘 넘게 적어 주세요(쉼표로 나눔).'}
   const who=whoSel.value==='x'?$('#fWho').value.trim():whoSel.value;
+  if(!editId&&!$('#tpOkL').hidden&&!$('#tpOk').checked){fm.className='lt-msg bad';return fm.textContent='양식에서 찾은 서명 자리와 개수를 확인했는지 체크해 주세요.'}
   S.n=Number($('#fN').value)||0;store(K,S);
   fm.className='lt-msg';fm.textContent='저장하는 중…';
-  try{const r=await A({a:'save',form:{id:editId,t,body:$('#fBody').value,ch:chs,who,keep:$('#fKeep').value,n:S.n}});
+  const form={id:editId,t,body:$('#fBody').value,ch:chs,who,keep:$('#fKeep').value,n:S.n};if(!editId)form.tpl=C.st.ok&&C.st.tpl?C.st.tpl:null;
+  try{const r=await A({a:'save',form});
    if(!r.ok){fm.className='lt-msg bad';return fm.textContent=r.msg}
-   fm.className='lt-msg ok';fm.textContent=editId?'고쳤어요.':'만들었어요. 아래에서 링크를 보내세요.';fill(null);await load();open[r.form.id]=open[r.form.id]||0}
+   window.SGC.rosterSave(r.form.id,$('#fRoster').value.trim());if(!editId)await C.saved(r.form.id);
+   const done=editId?'고쳤어요.':'만들었어요. 아래 4번에서 링크를 보내세요.';fm.textContent='';fill(null);const tm=$('#tpMsg');tm.className='lt-msg ok';tm.textContent=done;await load();open[r.form.id]=open[r.form.id]||0}
   catch(e){fm.className='lt-msg bad';fm.textContent=e.message}};
  /* 목록 */
  function render(){const box=$('#tcForms');
   if(!FORMS.length){box.innerHTML='<p class="lt-msg">아직 만든 서명 받기가 없어요. 위에서 만들어 보세요.</p>';return}
-  box.innerHTML=FORMS.map(f=>`<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="c">받은 서명 ${f.cnt}${f.n?' / '+f.n+'명':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>
+  box.innerHTML=FORMS.map(f=>`<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="c">받은 서명 ${f.cnt}${f.n?' / '+f.n+'명':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>${f.tpl&&f.tpl.kind?`<p class="sg-ftp">📎 ${esc(f.tpl.name)} · ${f.tpl.mode==='roster'?'서명 자리 '+f.tpl.n+'줄'+(f.tpl.k>1?' × '+f.tpl.k+'칸':''):'한 사람에 한 장 · 서명 자리 '+f.tpl.k+'곳'}</p>`:''}
    <div class="lt-row"><button class="lt-btn go" data-a="copy" type="button">🔗 링크 복사</button><button class="lt-btn" data-a="qr" type="button">🔳 QR 크게</button><a class="lt-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(link(f))}" target="_blank" rel="noopener">열어 보기</a>
-   <button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="print" type="button">🖨️ 인쇄</button><button class="lt-btn" data-a="doc" type="button">📄 한글·PDF 파일에 넣기</button>
+   <button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="print" type="button">🖨️ 인쇄</button><button class="lt-btn" data-a="doc" type="button">📄 ${f.tpl&&f.tpl.kind==='gsheet'?'구글 시트·파일에 넣기':'양식 파일에 넣기'}</button>
    <button class="lt-btn" data-a="edit" type="button">고치기</button><button class="lt-btn" data-a="open" type="button">${f.open?'마감하기':'다시 받기'}</button><button class="lt-btn" data-a="del" type="button">지우기</button></div>
    <div class="sg-view" hidden></div><div class="sg-dfbox" hidden></div></div>`).join('')}
  const rowsCache={};
  async function rows(f){const r=await A({a:'rows',f:f.id,img:true});if(!r.ok)throw new Error(r.msg);rowsCache[f.id]=r.rows;return r.rows}
  function latest(rs){const by={},extra=[];rs.forEach(r=>{if(r.no===''){extra.push(Object.assign({cnt:1},r));return}const o=by[r.no];by[r.no]=Object.assign({cnt:(o?o.cnt:0)+1},r)});return{by,extra}}
- function view(f,rs){const {by,extra}=latest(rs),n=f.n||Math.max(0,...Object.keys(by).map(Number));
-  const miss=[];for(let i=1;i<=n;i++)if(!by[i])miss.push(i);
+ function view(f,rs){const {by,extra}=latest(rs),RM=window.SGC.rosterMap(window.SGC.rosterText(f.id)),n=Math.max(f.n||0,...Object.keys(RM).map(Number),f.n?0:Math.max(0,...Object.keys(by).map(Number)));
+  const miss=[];for(let i=1;i<=n;i++)if(!by[i])miss.push(RM[i]?i+'번 '+RM[i]:i);
   const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
-  const cell=(r,no)=>r?`<div class="sg-cell"><div class="h"><b>${r.no!==''?r.no+'번 ':''}${esc(r.name)}</b>${r.ch?`<span>${esc(r.ch)}</span>`:''}</div>${r.img?`<img alt="${esc(r.name)} 서명" src="${r.img}">`:''}<div class="t">${esc(r.who)}${r.who?' · ':''}${fmt(r.at)}</div>${r.cnt>1?`<div class="r">${r.cnt}번 냄 · 마지막 것</div>`:''}</div>`:`<div class="sg-cell none"><div class="h"><b>${no}번</b><span>아직</span></div></div>`;
-  return `<p class="sg-miss">${n?(miss.length?`아직 안 낸 번호 <b>${miss.length}명</b>: ${miss.join(', ')}`:'모두 냈어요! 🎉'):'학생 수를 적으면 아직 안 낸 번호를 알려 줘요.'}</p>
+  const cell=(r,no)=>r?`<div class="sg-cell"><div class="h"><b>${r.no!==''?r.no+'번 ':''}${esc(r.name)}</b>${r.ch?`<span>${esc(r.ch)}</span>`:''}</div>${r.img?`<img alt="${esc(r.name)} 서명" src="${r.img}">`:''}<div class="t">${esc(r.who)}${r.who?' · ':''}${fmt(r.at)}</div>${r.cnt>1?`<div class="r">${r.cnt}번 냄 · 마지막 것</div>`:''}</div>`:`<div class="sg-cell none"><div class="h"><b>${no}번${RM[no]?' '+esc(RM[no]):''}</b><span>아직</span></div></div>`;
+  return `<p class="sg-miss">${n?(miss.length?`아직 안 낸 번호 <b>${miss.length}명</b>: ${esc(miss.join(', '))}`:'모두 냈어요! 🎉'):'학생 수를 적으면 아직 안 낸 번호를 알려 줘요.'}</p>
    <div class="sg-cells">${nos.map(no=>cell(by[no],no)).join('')}${extra.map(r=>cell(r)).join('')}</div>
    <p class="lt-msg">서명 그림 파일은 <a href="${esc($('#tcFolder').href)}" target="_blank" rel="noopener">드라이브 폴더</a>, 목록은 <a href="${esc($('#tcSheet').href)}" target="_blank" rel="noopener">기록 시트</a>(탭 이름 ${f.id})에도 있어요.</p>`}
- function printF(f,rs){const {by,extra}=latest(rs),n=f.n||0;const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
-  const tr=(r,no)=>r?`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.who)}</td><td>${esc(r.ch)}</td><td>${r.img?`<img src="${r.img}" alt="">`:''}</td><td>${fmt(r.at)}</td></tr>`:`<tr><td class="no">${no}</td><td></td><td></td><td></td><td class="no">미제출</td><td></td></tr>`;
+ function printF(f,rs){const {by,extra}=latest(rs),RM=window.SGC.rosterMap(window.SGC.rosterText(f.id)),n=Math.max(f.n||0,...Object.keys(RM).map(Number));const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
+  const tr=(r,no)=>r?`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.who)}</td><td>${esc(r.ch)}</td><td>${r.img?`<img src="${r.img}" alt="">`:''}</td><td>${fmt(r.at)}</td></tr>`:`<tr><td class="no">${no}</td><td>${esc(RM[no]||'')}</td><td></td><td></td><td class="no">미제출</td><td></td></tr>`;
   const p=$('#ltPrint');p.className='sg-pr';p.innerHTML=`<h1>${esc(f.t)}</h1><p class="m">받은 서명 ${rs.length?Object.keys(by).length+extra.length:0}명${n?' / '+n+'명':''} · 인쇄 ${fmt(Date.now())}</p>
    <table><thead><tr><th style="width:9%">번호</th><th style="width:16%">학생 이름</th><th style="width:16%">${esc(f.who||'서명한 분')}</th><th style="width:15%">고른 것</th><th>서명</th><th style="width:14%">받은 시각</th></tr></thead><tbody>${nos.map(no=>tr(by[no],no)).join('')}${extra.map(r=>tr(r)).join('')}</tbody></table>`;
   const imgs=[...p.querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o}))).then(()=>setTimeout(()=>print(),80))}
@@ -155,12 +163,17 @@ function teacher(){
   try{
    if(a==='view'){const v=card.querySelector('.sg-view');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='✍️ 서명 보기';return}
     b.textContent='불러오는 중…';v.innerHTML=view(f,await rows(f));v.hidden=false;b.textContent='서명 닫기';return}
-   if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='📄 한글·PDF 파일에 넣기';return}
-    b.textContent='불러오는 중…';const rs=rowsCache[f.id]||await rows(f);const {by,extra}=latest(rs);window.SGD.mount(v,{f,by,extra,esc});v.hidden=false;b.textContent='파일 넣기 닫기';return}
+   if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='📄 양식 파일에 넣기';return}
+    b.textContent='불러오는 중…';const rs=rowsCache[f.id]||await rows(f);const {by,extra}=latest(rs);const ctx={f,by,extra,esc,roster:window.SGC.rosterMap(window.SGC.rosterText(f.id))};const tp=f.tpl;let note='';
+    if(tp&&tp.kind==='gsheet'){const r=await A({a:'peek',url:tp.url,gid:tp.gid});if(r.ok){Object.assign(ctx,{gsheet:{url:tp.url,gid:String(r.gid),title:r.title,tab:r.tab,vals:r.vals,merges:r.merges},kind:'gsheet',set:tp.set,
+       toSheet:async(set,seq)=>{const T0=window.SGD._t.gsT({vals:r.vals,merges:r.merges}).tables[0];const g=set.groups.map(G=>Object.assign({},G));const q=await A({a:'tosheet',f:f.id,url:tp.url,gid:String(r.gid),hr:set.hr,map:g,seq:!!seq});if(!q.ok)throw new Error(q.msg);return q}})}
+      else note='연결한 구글 시트를 읽지 못했어요: '+(r.msg||'')}
+    else if(tp&&tp.kind){const fl=await window.SGC.tget(f.id);if(fl)Object.assign(ctx,{file:fl,mode:tp.mode,kind:tp.kind,set:tp.set});else note=`만들 때 연결한 양식 '${tp.name}'이 이 기기에는 없어요. 아래에서 그 파일을 다시 골라 주세요.`}
+    window.SGD.mount(v,ctx);if(tp&&tp.kind)v.querySelector('.sg-dfh').insertAdjacentHTML('afterend',`<p class="sg-dftp">연결한 양식: <b>${esc(tp.name)}</b>${note?`<br><span class="bad">${esc(note)}</span>`:' — 만들 때 확인한 자리대로 넣어요.'}</p>`);v.hidden=false;b.textContent='파일 넣기 닫기';return}
    if(a==='print'){b.textContent='불러오는 중…';printF(f,rowsCache[f.id]||await rows(f));b.textContent=o;return}
    if(a==='open'){const r=await A({a:'save',form:Object.assign({},f,{open:!f.open})});if(!r.ok)throw new Error(r.msg);await load();return}
    if(a==='del'){if(!confirm(`'${f.t}' 서명 받기를 지울까요?\n모인 서명 그림 폴더는 드라이브 휴지통으로, 기록 시트의 탭은 지워져요.`)||!confirm('정말 지울까요? 되돌릴 수 없어요.'))return;
-    const r=await A({a:'del',f:f.id});if(!r.ok)throw new Error(r.msg);await load();return}
+    const r=await A({a:'del',f:f.id});if(!r.ok)throw new Error(r.msg);window.SGC.rosterSave(f.id,'');window.SGC.tdel(f.id);await load();return}
   }catch(err){alert(err.message)}finally{b.disabled=false;if(b.isConnected&&b.textContent==='불러오는 중…')b.textContent=o}};
  fill(null);
  if(S.url&&key){msg('연결하는 중…');load()}else conn(false);
