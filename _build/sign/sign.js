@@ -1,0 +1,170 @@
+/* 서명 받기 — 주소에 ?k=(배포 ID)&f=(서명 받기 ID)가 있으면 서명하는 화면, 없으면 선생님 화면 */
+(function(){
+const K='hj-sign-v1',KK='hj-sign-key';
+const P=new URLSearchParams(location.search);
+const idOk=s=>/^[\w-]{20,140}$/.test(s||'');
+const domOk=s=>/^[a-z0-9.-]{3,80}$/i.test(s||'');
+const exec=(k,d)=>'https://script.google.com/'+(d?'a/macros/'+d:'macros')+'/s/'+k+'/exec';
+const jo=(w,a,b)=>{const c=(w||'').charCodeAt((w||'').length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
+async function call(url,d){const r=await fetch(url,{method:'POST',body:JSON.stringify(d),redirect:'follow'});const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error('Apps Script 답을 읽지 못했어요. 배포의 액세스 권한이 \'모든 사용자\'인지 확인해 주세요.')}}
+async function get(url){const r=await fetch(url,{redirect:'follow'});const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error('서명 받기에 연결하지 못했어요.')}}
+const fmt=ms=>{if(!ms)return'';const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+/* ───────── 서명 패드 ───────── */
+function Pad(box){
+ const cv=box.querySelector('canvas'),x=cv.getContext('2d');let S=[],cur=null,dpr=1;
+ function size(){dpr=Math.max(1,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);draw()}
+ function line(ctx,s,k){if(!s.length)return;ctx.beginPath();ctx.moveTo(s[0][0]*k,s[0][1]*k);
+  if(s.length===1){ctx.lineTo(s[0][0]*k+.1,s[0][1]*k+.1)}else{for(let i=1;i<s.length-1;i++){const m=[(s[i][0]+s[i+1][0])/2,(s[i][1]+s[i+1][1])/2];ctx.quadraticCurveTo(s[i][0]*k,s[i][1]*k,m[0]*k,m[1]*k)}const l=s[s.length-1];ctx.lineTo(l[0]*k,l[1]*k)}ctx.stroke()}
+ function style(ctx,w){ctx.strokeStyle='#111';ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round'}
+ function draw(){x.clearRect(0,0,cv.width,cv.height);style(x,3*dpr);S.forEach(s=>line(x,s,dpr));box.classList.toggle('has',S.length>0);box.dispatchEvent(new Event('change'))}
+ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur=[pt(e)];S.push(cur);draw()});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(v=>cur.push(pt(v)));draw()});
+ const up=()=>{cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ new ResizeObserver(size).observe(cv);size();
+ return{
+  clear(){S=[];draw()},undo(){S.pop();draw()},
+  ink(){let n=0;S.forEach(s=>{for(let i=1;i<s.length;i++)n+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1])});return n},
+  png(){let a=1e9,b=1e9,c=-1e9,d=-1e9;S.forEach(s=>s.forEach(p=>{a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}));
+   const pad=8;a-=pad;b-=pad;c+=pad;d+=pad;const w=c-a,h=d-b,k=Math.min(2,600/w,300/h);
+   const o=document.createElement('canvas');o.width=Math.max(1,Math.round(w*k));o.height=Math.max(1,Math.round(h*k));const y=o.getContext('2d');
+   y.translate(-a*k,-b*k);style(y,3*k);S.forEach(s=>line(y,s,k));return o.toDataURL('image/png')}}
+}
+
+/* ───────── 서명하는 화면 ───────── */
+function signer(k,dom,fid){
+ document.documentElement.classList.add('sg-signer');
+ $('#tcWrap').hidden=true;$('#sgWrap').hidden=false;
+ const url=exec(k,dom),mark='hj-sign-done:'+k+':'+fid;
+ const err=m=>{$('#sgForm').hidden=true;$('#sgDone').hidden=true;$('#sgErr').hidden=false;$('#sgErrM').textContent=m};
+ let F=null,pad=null,busy=false;
+ get(url+'?a=form&f='+encodeURIComponent(fid)).then(r=>{
+  if(!r.ok)return err(r.msg||'서명 받기를 열지 못했어요.');
+  F=r.form;$('#sgLoad').hidden=true;
+  document.title=F.t+' · 서명 받기';$('h1').textContent='✍️ '+F.t;
+  $('#sgBody').textContent=F.body||'';$('#sgBody').hidden=!F.body;
+  $('#sgKeep').textContent=F.keep||'';$('#sgKeep').hidden=!F.keep;
+  $('#sgWhoL').textContent=F.who||'';$('#sgWhoBox').hidden=!F.who;
+  const ch=$('#sgCh');ch.hidden=!(F.ch&&F.ch.length);ch.querySelector('.sg-chs').innerHTML=(F.ch||[]).map(c=>`<label><input type="radio" name="sgc" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+  if(!F.open)return err('이 서명 받기는 마감되었어요. 선생님께 여쭤 주세요.');
+  const prev=store(mark);
+  if(prev){done(prev,true)}else{$('#sgForm').hidden=false;pad=pad||Pad($('#sgPad'))}
+ }).catch(e=>err(e.message+' 인터넷 연결을 확인하고 다시 열어 주세요.'));
+ function done(info,old){$('#sgForm').hidden=true;$('#sgDone').hidden=false;
+  $('#sgDoneT').textContent=old?'이 기기에서 이미 서명을 냈어요.':'서명을 잘 받았어요. 고맙습니다!';
+  $('#sgDoneM').textContent=(info.no?info.no+'번 ':'')+info.name+(info.ch?' · '+info.ch:'')+(info.at?' · '+fmt(info.at):'');
+  $('#sgDoneI').src=info.png||'';$('#sgDoneI').hidden=!info.png}
+ $('#sgAgain').onclick=()=>{$('#sgDone').hidden=true;$('#sgForm').hidden=false;pad=pad||Pad($('#sgPad'));pad.clear()};
+ $('#sgClear').onclick=()=>pad&&pad.clear();$('#sgUndo').onclick=()=>pad&&pad.undo();
+ $('#sgSend').onclick=async()=>{if(busy||!pad)return;const m=$('#sgMsg');m.className='lt-msg bad';
+  const no=$('#sgNo').value.trim(),name=$('#sgName').value.trim(),who=$('#sgWho').value.trim(),c=(document.querySelector('[name=sgc]:checked')||{}).value||'';
+  if(no&&!/^\d{1,3}$/.test(no))return m.textContent='번호는 숫자로 적어 주세요.';
+  if(!name)return m.textContent='학생 이름을 적어 주세요.',$('#sgName').focus();
+  if(F.who&&!who)return m.textContent=jo(F.who,'을','를')+' 적어 주세요.',$('#sgWho').focus();
+  if(F.ch&&F.ch.length&&!c)return m.textContent='위에서 하나를 골라 주세요.';
+  if(pad.ink()<40)return m.textContent='서명 칸에 서명해 주세요. (너무 짧으면 받지 않아요)';
+  if(!$('#sgOk').checked)return m.textContent='위 내용을 읽었다는 칸에 표시해 주세요.';
+  busy=true;const b=$('#sgSend');b.disabled=true;b.textContent='보내는 중…';m.className='lt-msg';m.textContent='';
+  const png=pad.png();
+  try{const r=await call(url,{a:'sign',f:fid,no,name,who,ch:c,png});
+   if(!r.ok){m.className='lt-msg bad';m.textContent=r.msg||'보내지 못했어요.'}
+   else{const info={no,name,ch:c,at:r.at,png};store(mark,info);done(info,false)}}
+  catch(e){m.className='lt-msg bad';m.textContent='보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
+  busy=false;b.disabled=false;b.textContent='서명 내기'};
+}
+
+/* ───────── 선생님 화면 ───────── */
+function teacher(){
+ const S=store(K)||{url:'',n:0};
+ let key='';try{key=sessionStorage.getItem(KK)||localStorage.getItem(KK)||''}catch(e){}
+ if(!S.n){try{const c=JSON.parse(localStorage.getItem('hj-class-v1')||'null');if(c&&c.count)S.n=Number(c.count)||0}catch(e){}}
+ $('#tcCode').value=window.SG_CODE;
+ $('#tcCopy').onclick=e=>copyText(window.SG_CODE,e.currentTarget);
+ $('#tcUrl').value=S.url||'';$('#tcKey').value=key;$('#tcRem').checked=!!(()=>{try{return localStorage.getItem(KK)}catch(e){}})();
+ $('#fN').value=S.n||'';
+ let FORMS=[],open={};
+ const parse=u=>{const m=/script\.google\.com\/(?:a\/macros\/([a-z0-9.-]+)|macros)\/s\/([\w-]{20,140})\/(?:exec|dev)/i.exec(u||'');return m?{k:m[2],d:m[1]||''}:null};
+ const link=f=>{const p=parse(S.url);return new URL('index.html?k='+p.k+(p.d?'&d='+p.d:'')+'&f='+f.id,location.href).href};
+ const msg=(t,c)=>{const m=$('#tcMsg');m.textContent=t;m.className='lt-msg'+(c?' '+c:'')};
+ async function A(d){const p=parse(S.url);if(!p)throw new Error('웹 앱 주소가 올바르지 않아요.');return call(exec(p.k,p.d),Object.assign({key},d))}
+ function conn(on){$('#tcMain').hidden=!on;$('#tcSetup').open=!on;$('#tcOut').hidden=!on;$('#tcGo').textContent=on?'다시 연결':'연결하기'}
+ $('#tcGo').onclick=async()=>{const u=$('#tcUrl').value.trim(),kk=$('#tcKey').value;
+  if(!parse(u))return msg('웹 앱 주소를 붙여 넣어 주세요. https://script.google.com/macros/s/…/exec 꼴이에요.','bad');
+  if(!kk)return msg('Code.gs 맨 위에 적은 관리 비밀번호를 넣어 주세요.','bad');
+  S.url=u;key=kk;store(K,S);
+  try{sessionStorage.setItem(KK,kk);if($('#tcRem').checked)localStorage.setItem(KK,kk);else localStorage.removeItem(KK)}catch(e){}
+  msg('연결하는 중…');await load()};
+ $('#tcOff').onclick=()=>{if(!confirm('이 기기에서 연결 정보(주소·비밀번호)를 지울까요? 드라이브에 모인 서명은 그대로 남아요.'))return;
+  S.url='';key='';store(K,S);try{sessionStorage.removeItem(KK);localStorage.removeItem(KK)}catch(e){}
+  $('#tcUrl').value='';$('#tcKey').value='';conn(false);msg('연결을 끊었어요.')};
+ async function load(){try{const r=await A({a:'list'});
+   if(!r.ok){conn(false);return msg(r.msg||'연결하지 못했어요.','bad')}
+   FORMS=r.forms;$('#tcFolder').href=r.folder;$('#tcSheet').href=r.sheet;conn(true);msg('연결됐어요.','ok');render()}
+  catch(e){conn(false);msg(e.message+' (주소·배포 설정을 확인해 주세요)','bad')}}
+ /* 만들기·고치기 */
+ const chSel=$('#fChS'),whoSel=$('#fWhoS');
+ const sync=()=>{$('#fCh').hidden=chSel.value!=='x';$('#fWho').hidden=whoSel.value!=='x'};chSel.onchange=whoSel.onchange=sync;
+ let editId='';
+ function fill(f){editId=f?f.id:'';$('#fT').value=f?f.t:'';$('#fBody').value=f?f.body:'';
+  const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=['','동의, 동의하지 않음','참석, 불참'].includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
+  const who=f?f.who:'보호자 이름';whoSel.value=['','보호자 이름'].includes(who)?who:'x';$('#fWho').value=whoSel.value==='x'?who:'';
+  $('#fKeep').value=f?f.keep:'이 서명은 확인하는 데에만 쓰고, 학년이 끝나면 지웁니다.';if(f&&f.n)$('#fN').value=f.n;
+  $('#fSave').textContent=f?'고친 것 저장':'만들기';$('#fCancel').hidden=!f;sync()}
+ $('#fCancel').onclick=()=>fill(null);
+ $('#fSave').onclick=async()=>{const t=$('#fT').value.trim(),fm=$('#fMsg');if(!t){fm.className='lt-msg bad';return fm.textContent='제목을 적어 주세요.'}
+  const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+  if(chs.length===1){fm.className='lt-msg bad';return fm.textContent='고르는 칸은 둘 넘게 적어 주세요(쉼표로 나눔).'}
+  const who=whoSel.value==='x'?$('#fWho').value.trim():whoSel.value;
+  S.n=Number($('#fN').value)||0;store(K,S);
+  fm.className='lt-msg';fm.textContent='저장하는 중…';
+  try{const r=await A({a:'save',form:{id:editId,t,body:$('#fBody').value,ch:chs,who,keep:$('#fKeep').value,n:S.n}});
+   if(!r.ok){fm.className='lt-msg bad';return fm.textContent=r.msg}
+   fm.className='lt-msg ok';fm.textContent=editId?'고쳤어요.':'만들었어요. 아래에서 링크를 보내세요.';fill(null);await load();open[r.form.id]=open[r.form.id]||0}
+  catch(e){fm.className='lt-msg bad';fm.textContent=e.message}};
+ /* 목록 */
+ function render(){const box=$('#tcForms');
+  if(!FORMS.length){box.innerHTML='<p class="lt-msg">아직 만든 서명 받기가 없어요. 위에서 만들어 보세요.</p>';return}
+  box.innerHTML=FORMS.map(f=>`<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="c">받은 서명 ${f.cnt}${f.n?' / '+f.n+'명':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>
+   <div class="lt-row"><button class="lt-btn go" data-a="copy" type="button">🔗 링크 복사</button><button class="lt-btn" data-a="qr" type="button">🔳 QR 크게</button><a class="lt-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(link(f))}" target="_blank" rel="noopener">열어 보기</a>
+   <button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="print" type="button">🖨️ 인쇄</button>
+   <button class="lt-btn" data-a="edit" type="button">고치기</button><button class="lt-btn" data-a="open" type="button">${f.open?'마감하기':'다시 받기'}</button><button class="lt-btn" data-a="del" type="button">지우기</button></div>
+   <div class="sg-view" hidden></div></div>`).join('')}
+ const rowsCache={};
+ async function rows(f){const r=await A({a:'rows',f:f.id,img:true});if(!r.ok)throw new Error(r.msg);rowsCache[f.id]=r.rows;return r.rows}
+ function latest(rs){const by={},extra=[];rs.forEach(r=>{if(r.no===''){extra.push(Object.assign({cnt:1},r));return}const o=by[r.no];by[r.no]=Object.assign({cnt:(o?o.cnt:0)+1},r)});return{by,extra}}
+ function view(f,rs){const {by,extra}=latest(rs),n=f.n||Math.max(0,...Object.keys(by).map(Number));
+  const miss=[];for(let i=1;i<=n;i++)if(!by[i])miss.push(i);
+  const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
+  const cell=(r,no)=>r?`<div class="sg-cell"><div class="h"><b>${r.no!==''?r.no+'번 ':''}${esc(r.name)}</b>${r.ch?`<span>${esc(r.ch)}</span>`:''}</div>${r.img?`<img alt="${esc(r.name)} 서명" src="${r.img}">`:''}<div class="t">${esc(r.who)}${r.who?' · ':''}${fmt(r.at)}</div>${r.cnt>1?`<div class="r">${r.cnt}번 냄 · 마지막 것</div>`:''}</div>`:`<div class="sg-cell none"><div class="h"><b>${no}번</b><span>아직</span></div></div>`;
+  return `<p class="sg-miss">${n?(miss.length?`아직 안 낸 번호 <b>${miss.length}명</b>: ${miss.join(', ')}`:'모두 냈어요! 🎉'):'학생 수를 적으면 아직 안 낸 번호를 알려 줘요.'}</p>
+   <div class="sg-cells">${nos.map(no=>cell(by[no],no)).join('')}${extra.map(r=>cell(r)).join('')}</div>
+   <p class="lt-msg">서명 그림 파일은 <a href="${esc($('#tcFolder').href)}" target="_blank" rel="noopener">드라이브 폴더</a>, 목록은 <a href="${esc($('#tcSheet').href)}" target="_blank" rel="noopener">기록 시트</a>(탭 이름 ${f.id})에도 있어요.</p>`}
+ function printF(f,rs){const {by,extra}=latest(rs),n=f.n||0;const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
+  const tr=(r,no)=>r?`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.who)}</td><td>${esc(r.ch)}</td><td>${r.img?`<img src="${r.img}" alt="">`:''}</td><td>${fmt(r.at)}</td></tr>`:`<tr><td class="no">${no}</td><td></td><td></td><td></td><td class="no">미제출</td><td></td></tr>`;
+  const p=$('#ltPrint');p.className='sg-pr';p.innerHTML=`<h1>${esc(f.t)}</h1><p class="m">받은 서명 ${rs.length?Object.keys(by).length+extra.length:0}명${n?' / '+n+'명':''} · 인쇄 ${fmt(Date.now())}</p>
+   <table><thead><tr><th style="width:9%">번호</th><th style="width:16%">학생 이름</th><th style="width:16%">${esc(f.who||'서명한 분')}</th><th style="width:15%">고른 것</th><th>서명</th><th style="width:14%">받은 시각</th></tr></thead><tbody>${nos.map(no=>tr(by[no],no)).join('')}${extra.map(r=>tr(r)).join('')}</tbody></table>`;
+  const imgs=[...p.querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o}))).then(()=>setTimeout(()=>print(),80))}
+ window.addEventListener('afterprint',()=>{const p=$('#ltPrint');p.className='';p.innerHTML=''});
+ $('#tcForms').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.sg-form'),f=FORMS.find(x=>x.id===card.dataset.id),a=b.dataset.a;if(!f)return;
+  if(a==='copy')return copyText(link(f),b);
+  if(a==='qr')return showFull(qrSvg(link(f),'M'),f.t);
+  if(a==='edit'){fill(f);$('#tcMake').scrollIntoView({behavior:'smooth'});return}
+  const o=b.textContent;b.disabled=true;
+  try{
+   if(a==='view'){const v=card.querySelector('.sg-view');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='✍️ 서명 보기';return}
+    b.textContent='불러오는 중…';v.innerHTML=view(f,await rows(f));v.hidden=false;b.textContent='서명 닫기';return}
+   if(a==='print'){b.textContent='불러오는 중…';printF(f,rowsCache[f.id]||await rows(f));b.textContent=o;return}
+   if(a==='open'){const r=await A({a:'save',form:Object.assign({},f,{open:!f.open})});if(!r.ok)throw new Error(r.msg);await load();return}
+   if(a==='del'){if(!confirm(`'${f.t}' 서명 받기를 지울까요?\n모인 서명 그림 폴더는 드라이브 휴지통으로, 기록 시트의 탭은 지워져요.`)||!confirm('정말 지울까요? 되돌릴 수 없어요.'))return;
+    const r=await A({a:'del',f:f.id});if(!r.ok)throw new Error(r.msg);await load();return}
+  }catch(err){alert(err.message)}finally{b.disabled=false;if(b.isConnected&&b.textContent==='불러오는 중…')b.textContent=o}};
+ fill(null);
+ if(S.url&&key){msg('연결하는 중…');load()}else conn(false);
+}
+
+const k=P.get('k'),f=P.get('f'),d=P.get('d')||'';
+if(k||f){if(idOk(k)&&/^[a-z0-9]{8}$/.test(f||'')&&(!d||domOk(d)))signer(k,d,f);
+ else{$('#tcWrap').hidden=true;$('#sgWrap').hidden=false;$('#sgLoad').hidden=true;$('#sgErr').hidden=false;$('#sgErrM').textContent='링크가 잘못되었어요. 선생님께 링크를 다시 받아 주세요.'}}
+else teacher();
+})();

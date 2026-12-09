@@ -1,0 +1,59 @@
+/* 서명 받기(sg-) — 교실 도구 page.css 뒤에 붙음 */
+.sg-steps{margin:0;padding-left:1.4em;font-size:16px}.sg-steps li{margin:6px 0}
+.sg-steps b{color:var(--acc)}
+.sg-code{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));color:var(--ink);resize:vertical}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px}
+.sg-grid .lt-in{flex:none;width:100%}
+.sg-forms{display:grid;gap:12px}
+.sg-form{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.sg-form.off{opacity:.78;border-style:dashed}
+.sg-fh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.sg-fh b{font-size:19px}.sg-fh .c{font-weight:700;color:var(--acc)}.sg-fh .s{font-size:14px;color:var(--soft)}
+.sg-form .lt-btn{min-height:42px;font-size:15px;padding:0 12px}
+.sg-tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--acc)}
+.sg-tag.off{background:color-mix(in srgb,var(--bad) 12%,var(--paper));color:var(--bad)}
+.sg-view{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.sg-miss{font-size:15px;color:var(--soft);margin:0 0 10px}.sg-miss b{color:var(--bad)}
+.sg-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sg-cell{border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-size:14px;background:var(--paper)}
+.sg-cell.none{background:color-mix(in srgb,var(--ink) 4%,var(--paper));color:var(--soft)}
+.sg-cell .h{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}.sg-cell .h b{font-size:15px}
+.sg-cell img{display:block;width:100%;height:64px;object-fit:contain;background:#fff;border-radius:8px;margin-top:4px}
+.sg-cell .t{font-size:12px;color:var(--soft)}
+.sg-cell .r{font-size:12px;color:var(--bad)}
+/* 서명하는 쪽 */
+.sg-doc h2{font-size:24px}
+.sg-body{font-size:18px;line-height:1.7;white-space:pre-wrap}
+.sg-keep{font-size:15px;color:var(--soft);margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 6%,var(--paper))}
+.sg-chs{display:flex;gap:10px;flex-wrap:wrap}
+.sg-chs label{flex:1 1 140px;display:flex;gap:8px;align-items:center;justify-content:center;min-height:54px;padding:0 14px;border:2px solid var(--line);border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;background:var(--paper)}
+.sg-chs input{width:20px;height:20px}
+.sg-chs label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--paper))}
+.sg-pad{position:relative;border:2px dashed var(--line);border-radius:18px;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.sg-pad canvas{display:block;width:100%;height:230px;border-radius:16px;cursor:crosshair;touch-action:none}
+.sg-pad .ph{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#9AA1AD;font-size:20px;pointer-events:none}
+.sg-pad .ln{position:absolute;left:8%;right:8%;bottom:52px;border-bottom:1.5px solid #D7D2C8;pointer-events:none}
+.sg-pad.has .ph{display:none}
+.sg-agree{display:flex;gap:10px;align-items:flex-start;font-size:17px;margin:14px 0 4px;cursor:pointer}
+.sg-agree input{width:22px;height:22px;margin-top:3px;flex:none}
+.sg-send{width:100%;min-height:58px!important;font-size:20px!important;margin-top:10px}
+.sg-done{text-align:center}
+.sg-done .big{font-size:26px;font-weight:700;color:var(--ok);margin:4px 0 8px}
+.sg-done img{max-width:min(100%,360px);background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px auto;display:block}
+.sg-err{color:var(--bad);font-size:18px}
+html.sg-signer .sub{display:none}
+/* 인쇄 */
+#ltPrint.sg-pr{display:none}
+@media print{
+ @page sgp{size:A4;margin:14mm}
+ #ltPrint.sg-pr{display:block!important;padding:0!important;page:sgp}
+ .sg-pr h1{font-size:16pt;margin:0 0 2mm;color:#000}
+ .sg-pr .m{font-size:10pt;color:#333;margin:0 0 4mm}
+ .sg-pr table{width:100%;border-collapse:collapse;font-size:10.5pt;color:#000}
+ .sg-pr th,.sg-pr td{border:.3mm solid #555;padding:1.2mm 2mm;text-align:center;vertical-align:middle}
+ .sg-pr th{background:#eee}
+ .sg-pr tr{break-inside:avoid}
+ .sg-pr img{height:13mm;max-width:52mm;object-fit:contain;display:block;margin:0 auto}
+ .sg-pr td.no{color:#999}
+}
+#tcWrap textarea.lt-in,#tcWrap select.lt-in{width:100%}
