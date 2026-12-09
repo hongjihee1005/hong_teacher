@@ -90,6 +90,7 @@ function teacher(){
  async function A(d){const p=parse(S.url);if(!p)throw new Error('웹 앱 주소가 올바르지 않아요.');return call(exec(p.k,p.d),Object.assign({key},d))}
  function conn(on){$('#tcMain').hidden=!on;$('#tcSetup').open=!on;$('#tcOut').hidden=!on;$('#tcGo').textContent=on?'다시 연결':'연결하기'}
  $('#tcGo').onclick=async()=>{const u=$('#tcUrl').value.trim(),kk=$('#tcKey').value;
+  if(/googleusercontent\.com/i.test(u))return msg('이 주소는 웹 앱을 연 뒤 바뀐 주소예요. Apps Script의 [배포] → [배포 관리]에서 \'웹 앱 URL\'(script.google.com/macros/s/…/exec)을 복사해 붙여 넣어 주세요.','bad');
   if(!parse(u))return msg('웹 앱 주소를 붙여 넣어 주세요. https://script.google.com/macros/s/…/exec 꼴이에요.','bad');
   if(!kk)return msg('Code.gs 맨 위에 적은 관리 비밀번호를 넣어 주세요.','bad');
   S.url=u;key=kk;store(K,S);
