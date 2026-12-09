@@ -140,7 +140,7 @@ function base_() {
   const p = PropertiesService.getScriptProperties();
   let folder = null, ss = null;
   try { const id = p.getProperty('folder'); if (id) { folder = DriveApp.getFolderById(id); if (folder.isTrashed()) folder = null; } } catch (err) { folder = null; }
-  if (!folder) { folder = DriveApp.createFolder('전자서명 모음 (초등교사 홍지희 자료실)'); p.setProperty('folder', folder.getId()); p.deleteProperty('sheet'); }
+  if (!folder) { folder = DriveApp.createFolder('전자서명 모음'); p.setProperty('folder', folder.getId()); p.deleteProperty('sheet'); }
   try { const id = p.getProperty('sheet'); if (id) ss = SpreadsheetApp.openById(id); } catch (err) { ss = null; }
   if (!ss) { ss = SpreadsheetApp.create('전자서명 기록'); DriveApp.getFileById(ss.getId()).moveTo(folder); p.setProperty('sheet', ss.getId()); }
   return { folder: folder, ss: ss };

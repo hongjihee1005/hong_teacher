@@ -843,7 +843,7 @@ grade1/ … grade6/
 
 ### 교실 도구 › 서명 받기 (`sign/index.html`, 2026-12-09)
 
-- 선생님 요청 '전자서명(이미지) 취합 웹앱'. 교실 도구 카드·머리 막대 펼침(`TOOLS`, 선생님 전용 `TONLY`). 정적 사이트라 저장은 **선생님이 만드는 Apps Script 웹 앱**(`_build/sign/Code.gs` — 화면 '1. 처음 한 번'에서 복사해 감, 맨 위 `KEY`에 관리 비밀번호, `setup` 실행, 웹 앱·나로 실행·모든 사용자 배포)이 선생님 드라이브 '전자서명 모음' 폴더(서명 받기마다 하위 폴더, PNG `07번_이름_시각.png`)와 '전자서명 기록' 시트(서명 받기마다 탭 = id)에 함. 서명 받기 설정은 스크립트 속성 `f_<id>`.
+- 선생님 요청 '전자서명(이미지) 취합 웹앱'. 교실 도구 카드·머리 막대 펼침(`TOOLS`, 2026-12-09 선생님 요청으로 모두에게 보임 — 다른 선생님도 각자 자기 드라이브로 씀). 정적 사이트라 저장은 **선생님이 만드는 Apps Script 웹 앱**(`_build/sign/Code.gs` — 화면 '1. 처음 한 번'에서 복사해 감, 맨 위 `KEY`에 관리 비밀번호, `setup` 실행, 웹 앱·나로 실행·모든 사용자 배포)이 선생님 드라이브 '전자서명 모음' 폴더(서명 받기마다 하위 폴더, PNG `07번_이름_시각.png`)와 '전자서명 기록' 시트(서명 받기마다 탭 = id)에 함. 서명 받기 설정은 스크립트 속성 `f_<id>`.
 - 주소에 `?k=<배포 ID>&f=<서명 받기 id 8자>`(학교 계정은 `&d=도메인`)이면 서명하는 화면(번호·학생 이름·서명한 분·고르기·서명 패드·읽었음 표시 → '서명 내기', 로그인 없음, 낸 기기는 localStorage `hj-sign-done:…`), 없으면 선생님 화면(연결 `hj-sign-v1`, 비밀번호는 sessionStorage `hj-sign-key`(기억하기면 localStorage) → 만들기·링크 복사·QR·서명 보기(아직 안 낸 번호)·A4 인쇄·마감·지우기). 학생 수 기본값은 우리 반 교실 `hj-class-v1`의 count.
 - **`sign/index.html`을 직접 고치지 마세요.** 원본 `_build/sign/`(`build.py`·`sign.js`·`sign.css`·`Code.gs`, 틀은 교실 도구 `_build/linktools/page.html`·`page.css`·`common.js`). `python3 _build/sign/build.py && python3 _build/theme/apply_content_theme.py sign/index.html`(자동 보완 `run_all.py`에도 들어 있음). Code.gs를 고치면 이미 배포한 선생님은 코드를 다시 붙여 넣고 새 버전으로 배포해야 함.
 
