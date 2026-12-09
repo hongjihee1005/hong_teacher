@@ -2388,16 +2388,17 @@ function tDetect(tables){for(let i=0;i<tables.length;i++){const T=tables[i];for(
     row.forEach((x,k)=>{const q=rl[k];if(!q)return;if(q==='sign'&&g.sign!=null){(g.sx=g.sx||[]).push(x.c);return}if(g[q]!=null){groups.push(g);g={}}g[q]=x.c});groups.push(g);
     return{ti:i,hr:r+Math.max(...row.map(x=>x.rs))-1,head:r,groups:groups.filter(g=>g.sign!=null)}}}}return tPick(tables)}
 /* 칸 고르기 양식: '서명' 칸 없이 이름 줄 × 고를 칸(날짜 등) — 서명하는 분이 고른 칸에 서명 */
+const isMark=t=>/^[(（]?(인|서명|날인|사인|싸인|도장)[)）]?$/.test(nz(t));
 const nameLike=t=>/^[가-힣]{2,5}$/.test(nz(t))||/^[A-Za-z][A-Za-z .'-]{1,24}$/.test((t||'').trim());
 function pkLab(T,set,c){const out=[];for(let r=set.head;r<=set.hr;r++){const x=tAt(T,r,c);if(x&&x.text.trim()&&!out.includes(x.text.trim()))out.push(x.text.trim())}return out.join(' ')}
-function tPick(tables){for(let i=0;i<tables.length;i++){const T=tables[i];for(let r=0;r<Math.min(T.rows-2,6);r++){const row=T.cells.filter(x=>x.r===r).sort((a,b)=>a.c-b.c);if(row.length<3)continue;
+function tPick(tables){for(let i=0;i<tables.length;i++){const T=tables[i];for(let r=0;r<Math.min(T.rows-2,6);r++){const row=T.cells.filter(x=>x.r===r).sort((a,b)=>a.c-b.c);if(row.length<3||row.some(x=>isMark(x.text)))continue;
    let hr=r+Math.max(...row.map(x=>x.rs))-1;
    /* 두 줄 머리(10월 → 1일·2일) */
    if(row.some(x=>x.cs>1&&x.text.trim())&&hr+1<T.rows-1){const sub=T.cells.filter(x=>x.r===hr+1);if(sub.length&&sub.every(x=>!nameLike(x.text)&&numOf(x.text)==null))hr++}
    const body=[];for(let k=hr+1;k<T.rows;k++)body.push(k);if(body.length<2)continue;
    const col=c=>body.map(k=>tAt(T,k,c)).filter(x=>x&&x.c===c&&x.r>hr);
    let nameC=null,noC=null;const pk=[];
-   for(let c=0;c<T.cols;c++){const h=tAt(T,hr,c);if(!h||h.c!==c)continue;const ro=role(pkLab(T,{head:r,hr},c)),v=col(c),full=v.filter(x=>nz(x.text));
+   for(let c=0;c<T.cols;c++){const h=tAt(T,hr,c);if(!h||h.c!==c)continue;const ro=role(pkLab(T,{head:r,hr},c)),v=col(c),full=v.filter(x=>nz(x.text)&&!isMark(x.text));
     if(nameC==null&&(ro==='name'||(!ro||ro==='no')&&full.filter(x=>nameLike(x.text)).length>=2&&full.filter(x=>nameLike(x.text)).length>=full.length*.6&&ro!=='no')){nameC=c;continue}
     if(noC==null&&(ro==='no'||full.length>=2&&full.every(x=>numOf(x.text)!=null))){noC=c;continue}
     if(ro)continue;const lab=pkLab(T,{head:r,hr},c);if(!lab||lab.length>16||/비고|합계|^계$|메모|특이|참고/.test(nz(lab)))continue;if(full.length>Math.max(1,v.length*.3))continue;pk.push(c)}
@@ -2670,7 +2671,11 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
   box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{act=b.dataset.q;hwRoster()});
   box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gi=+b.dataset.g;hwRoster()});
   $('[data-add]').onclick=()=>{set.groups.push({});gi=set.groups.length-1;act='no';hwRoster()};
-  $('.sg-dftab').onclick=e=>{const td=e.target.closest('td');if(!td)return;const r=+td.dataset.r,c=+td.dataset.c,cell=T.cells.find(x=>x.r===r&&x.c===c);
+  $('.sg-dftab').onclick=e=>{const td=e.target.closest('td');if(!td)return;let r=+td.dataset.r,c=+td.dataset.c,cell=T.cells.find(x=>x.r===r&&x.c===c);
+   /* '고를 칸'으로 빈칸·(인) 칸을 누르면 그 위의 칸 이름(날짜)을 누른 것으로 */
+   if(act==='pk'&&(!nz(cell.text)||isMark(cell.text))){for(let k=r-1;k>=0;k--){const up=tAt(T,k,c);if(up&&nz(up.text)&&!isMark(up.text)&&!nameLike(up.text)){r=up.r;c=up.c;cell=up;break}}}
+   /* 이름 칸으로 사람 이름을 누르면 그 칸이 든 세로줄 전체(맨 윗줄 위치 유지) */
+   if(act==='name'&&nameLike(cell.text)&&r>set.head){const top=tAt(T,set.head,c);if(top&&top.c===c){r=top.r;cell=top}}
    const inc=v=>v>=c&&v<c+cell.cs,drop=o=>{for(const q in o){if(Array.isArray(o[q])){o[q]=o[q].filter(v=>!inc(v));if(!o[q].length)delete o[q]}else if(inc(o[q]))delete o[q]}};
    if(act==='x'){set.groups.forEach(g=>drop(g))}
    else{if(r<set.head||r>set.hr){set.head=r;set.hr=r+cell.rs-1;set.groups=[{}];gi=0}const g=set.groups[gi]||(set.groups[gi]={});set.groups.forEach(drop);
