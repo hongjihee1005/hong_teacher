@@ -9,7 +9,7 @@
    코드를 고쳤다면 [배포] → [배포 관리] → 연필 → 버전 '새 버전'으로 다시 배포해야 바뀐 것이 적용돼요. */
 const KEY = '여기에-관리-비밀번호';
 
-const VER = 2;
+const VER = 3;
 const MAXLEN = 400000;          // 서명 그림(base64) 최대 글자 수 — 약 300KB
 const HEAD = ['받은 시각', '번호', '학생 이름', '서명한 분', '고른 것', '서명 파일 ID', '서명'];
 const NCOL = 6;                 // 읽는 칸(서명 그림 칸 G는 보기용)
@@ -55,11 +55,14 @@ function sign_(d) {
   const f = form_(d.f);
   if (!f) return { ok: false, msg: '서명 받기를 찾지 못했어요.' };
   if (!f.open) return { ok: false, msg: '이 서명 받기는 마감되었어요. 선생님께 여쭤 주세요.' };
-  const no = String(d.no || '').trim(), name = clip_(d.name, 20), who = clip_(d.who, 20), ch = clip_(d.ch, 30);
+  const no = String(d.no || '').trim(), name = clip_(d.name, 20), who = clip_(d.who, 20), ch = clip_(d.ch, 400);
   if (no && !/^\d{1,3}$/.test(no)) return { ok: false, msg: '번호는 숫자로 적어 주세요.' };
   if (!name) return { ok: false, msg: '학생 이름을 적어 주세요.' };
   if (f.who && !who) return { ok: false, msg: jo_(f.who, '을', '를') + ' 적어 주세요.' };
-  if (f.ch && f.ch.length && f.ch.indexOf(ch) < 0) return { ok: false, msg: '고르는 칸에서 하나를 골라 주세요.' };
+  if (f.ch && f.ch.length) {
+    const picked = f.multi ? ch.split(/\s*,\s*/).filter(String) : [ch];
+    if (!picked.length || picked.some(function (c) { return f.ch.indexOf(c) < 0; })) return { ok: false, msg: f.multi ? '고르는 칸에서 해당하는 것을 골라 주세요.' : '고르는 칸에서 하나를 골라 주세요.' };
+  }
   const png = String(d.png || '');
   const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(png);
   if (!m || png.length > MAXLEN) return { ok: false, msg: '서명 그림이 올바르지 않아요. 다시 서명해 주세요.' };
@@ -93,7 +96,7 @@ function save_(x) {
   const old = form_(id) || {};
   const f = {
     id: id, t: clip_(x.t, 60) || '서명 받기', body: clip_(x.body, 3000), who: clip_(x.who, 20),
-    ch: (Array.isArray(x.ch) ? x.ch : []).map(function (c) { return clip_(c, 30); }).filter(String).slice(0, 6),
+    ch: (Array.isArray(x.ch) ? x.ch : []).map(function (c) { return clip_(c, 30); }).filter(String).slice(0, 12), multi: !!x.multi,
     keep: clip_(x.keep, 300), n: Math.max(0, Math.min(99, Number(x.n) || 0)),
     open: x.open === undefined ? (old.open === undefined ? true : old.open) : !!x.open, at: old.at || Date.now(),
     tpl: x.tpl === undefined ? (old.tpl || null) : tpl_(x.tpl)
@@ -159,7 +162,8 @@ function tosheet_(d) {
   for (let i = 0; i < vals.length; i++) {
     const row = d.hr + 2 + i;
     (d.map || []).forEach(function (g) {
-      if (g.sign == null) return;
+      if (g.sign == null && !(g.pkl && g.pkl.length)) return;
+      const gk = g.sign != null ? g.sign : 'p' + g.pkl[0].c;
       let r = null;
       if (d.seq) r = seqList[k++] || null;
       else {
@@ -167,14 +171,21 @@ function tosheet_(d) {
         const nm = g.name != null ? String(vals[i][g.name] || '').replace(/\s+/g, '') : '';
         if (nv && by[Number(nv)]) r = by[Number(nv)]; else if (nm && nameOf[nm]) r = nameOf[nm];
       }
-      if (!r || !r.fid || used[r.fid + ':' + g.sign]) return;
-      used[r.fid + ':' + g.sign] = 1;
+      if (!r || !r.fid || used[r.fid + ':' + gk]) return;
+      let cols = g.sign != null ? [g.sign].concat(g.sx || []) : [];
+      if (g.sign == null) {  /* 칸 고르기: 고른 칸 이름과 같은 칸에만 */
+        const nzf = function (t) { return String(t || '').replace(/\s+/g, ''); };
+        const picked = String(r.ch || '').split(/\s*,\s*/).map(nzf).filter(String);
+        cols = g.pkl.filter(function (o) { return picked.indexOf(nzf(o.label)) >= 0; }).map(function (o) { return Number(o.c); });
+        if (!cols.length) return;
+      }
+      used[r.fid + ':' + gk] = 1;
       let png = '';
       try { png = 'data:image/png;base64,' + Utilities.base64Encode(DriveApp.getFileById(r.fid).getBlob().getBytes()); } catch (err) { return; }
       if (d.seq) { if (g.no != null && !vals[i][g.no]) sh.getRange(row, g.no + 1).setValue(r.no); if (g.name != null && !vals[i][g.name]) sh.getRange(row, g.name + 1).setValue(r.name); }
       if (g.who != null && r.who && !vals[i][g.who]) sh.getRange(row, g.who + 1).setValue(r.who);
       if (g.ch != null && r.ch) sh.getRange(row, g.ch + 1).setValue(vals[i][g.ch] ? vals[i][g.ch] + '  ✔ ' + r.ch : r.ch);
-      [g.sign].concat(g.sx || []).forEach(function (c) { picCell_(sh.getRange(row, c + 1), png, sh); n++; });
+      cols.forEach(function (c) { picCell_(sh.getRange(row, c + 1), png, sh); n++; });
     });
   }
   return { ok: true, n: n, url: ss.getUrl() + '#gid=' + sh.getSheetId() };
@@ -212,7 +223,7 @@ function allForms_() {
   const all = PropertiesService.getScriptProperties().getProperties();
   return Object.keys(all).filter(function (k) { return /^f_[a-z0-9]{8}$/.test(k); }).map(function (k) { return JSON.parse(all[k]); });
 }
-function pub_(f) { return { id: f.id, t: f.t, body: f.body, who: f.who, ch: f.ch, keep: f.keep, open: f.open }; }
+function pub_(f) { return { id: f.id, t: f.t, body: f.body, who: f.who, ch: f.ch, multi: !!f.multi, keep: f.keep, open: f.open }; }
 function base_() {
   const p = PropertiesService.getScriptProperties();
   let folder = null, ss = null;

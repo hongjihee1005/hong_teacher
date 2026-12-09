@@ -35,7 +35,7 @@ BODY = '''<div id="tcWrap">
 <div class="lt-row"><input class="lt-in" id="tcKey" type="password" autocomplete="off"><button class="lt-btn go" type="button" id="tcGo">연결하기</button></div>
 <label class="lt-opts"><input type="checkbox" id="tcRem"> 이 기기에 비밀번호 기억하기 (내 컴퓨터일 때만)</label>
 <p class="lt-msg" id="tcMsg"></p>
-<p class="lt-msg bad" id="tcV2" hidden>Apps Script 코드가 옛것(버전 1)이에요. 구글 시트 연결·시트에서 서명 그림 보기를 쓰려면 1번에서 <b>코드 복사</b> → Apps Script에 붙여 넣기(맨 위 KEY는 원래 비밀번호로 다시) → 저장 → <b>배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포</b>를 해 주세요. 웹 앱 주소는 그대로예요.</p>
+<p class="lt-msg bad" id="tcV2" hidden>Apps Script 코드가 옛것이에요. 구글 시트 연결·시트에서 서명 그림 보기·'칸 고르기'(해당하는 날짜 칸에 서명) 양식을 쓰려면 1번에서 <b>코드 복사</b> → Apps Script에 붙여 넣기(맨 위 KEY는 원래 비밀번호로 다시) → 저장 → <b>배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포</b>를 해 주세요. 웹 앱 주소는 그대로예요.</p>
 <div class="lt-row" id="tcOut" hidden style="margin-top:8px"><a class="lt-btn" id="tcFolder" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">📁 서명 폴더</a><a class="lt-btn" id="tcSheet" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">📊 기록 시트</a><button class="lt-btn" type="button" id="tcOff">연결 끊기</button></div>
 </section>
 <div id="tcMain" hidden>
@@ -59,7 +59,8 @@ BODY = '''<div id="tcWrap">
 <textarea class="lt-in" id="fBody" maxlength="3000" placeholder="예: 11월 20일(목) 3학년 현장 체험 학습(○○ 과학관)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요."></textarea>
 <div class="sg-grid" style="margin-top:4px">
 <div><label class="lt-lab" for="fChS">고르는 칸</label><select class="lt-in" id="fChS"><option value="">없음 (서명만)</option><option value="동의, 동의하지 않음">동의 / 동의하지 않음</option><option value="참석, 불참">참석 / 불참</option><option value="x">직접 쓰기</option></select>
-<input class="lt-in" id="fCh" placeholder="쉼표로 나눠요: 예) 신청, 신청 안 함" hidden style="margin-top:6px"></div>
+<input class="lt-in" id="fCh" placeholder="쉼표로 나눠요: 예) 신청, 신청 안 함" hidden style="margin-top:6px">
+<label class="sg-tpck" id="fMultiL" style="margin-top:6px"><input type="checkbox" id="fMulti"> 여러 개 고를 수 있게 (예: 해당하는 날짜 모두)</label></div>
 <div><label class="lt-lab" for="fWhoS">서명하는 분 이름 칸</label><select class="lt-in" id="fWhoS"><option value="보호자 이름">보호자 이름</option><option value="">없음 (학생이 직접 서명)</option><option value="x">직접 쓰기</option></select>
 <input class="lt-in" id="fWho" placeholder="예: 보호자 이름(관계)" hidden style="margin-top:6px"></div>
 <div><label class="lt-lab" for="fN">우리 반 학생 수</label><input class="lt-in" id="fN" type="number" min="0" max="99" inputmode="numeric" placeholder="예: 25"></div></div>
@@ -92,7 +93,7 @@ BODY = '''<div id="tcWrap">
 <div class="sg-grid"><div><label class="lt-lab" for="sgNo">학생 번호</label><input class="lt-in" id="sgNo" inputmode="numeric" maxlength="3" placeholder="예: 7" autocomplete="off"></div>
 <div><label class="lt-lab" for="sgName">학생 이름</label><input class="lt-in" id="sgName" maxlength="20" autocomplete="off"></div>
 <div id="sgWhoBox"><label class="lt-lab" for="sgWho" id="sgWhoL"></label><input class="lt-in" id="sgWho" maxlength="20" autocomplete="off"></div></div>
-<div id="sgCh" style="margin-top:14px"><h2>고르기</h2><div class="sg-chs" role="radiogroup"></div></div></section>
+<div id="sgCh" style="margin-top:14px"><h2>고르기</h2><p class="sg-chh"></p><div class="sg-chs" role="group"></div></div></section>
 <section class="lt-card"><h2>2. 아래 칸에 서명해 주세요</h2>
 <div class="sg-pad" id="sgPad"><div class="ln"></div><div class="ph">여기에 손가락이나 마우스로 서명해요</div><canvas aria-label="서명 칸"></canvas></div>
 <div class="lt-row" style="margin-top:8px;justify-content:flex-end"><button class="lt-btn" type="button" id="sgUndo">↶ 한 획 지우기</button><button class="lt-btn" type="button" id="sgClear">모두 지우기</button></div>

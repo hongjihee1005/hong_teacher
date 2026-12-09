@@ -46,7 +46,8 @@ function signer(k,dom,fid){
   $('#sgBody').textContent=F.body||'';$('#sgBody').hidden=!F.body;
   $('#sgKeep').textContent=F.keep||'';$('#sgKeep').hidden=!F.keep;
   $('#sgWhoL').textContent=F.who||'';$('#sgWhoBox').hidden=!F.who;
-  const ch=$('#sgCh');ch.hidden=!(F.ch&&F.ch.length);ch.querySelector('.sg-chs').innerHTML=(F.ch||[]).map(c=>`<label><input type="radio" name="sgc" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+  const ch=$('#sgCh');ch.hidden=!(F.ch&&F.ch.length);ch.querySelector('.sg-chs').innerHTML=(F.ch||[]).map(c=>`<label><input type="${F.multi?'checkbox':'radio'}" name="sgc" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+  if(F.multi&&F.ch&&F.ch.length){const h=ch.querySelector('.sg-chh');if(h)h.textContent='해당하는 것을 모두 골라 주세요. 고른 칸에 서명이 들어가요.'}
   if(!F.open)return err('이 서명 받기는 마감되었어요. 선생님께 여쭤 주세요.');
   const prev=store(mark);
   if(prev){done(prev,true)}else{$('#sgForm').hidden=false;pad=pad||Pad($('#sgPad'))}
@@ -58,11 +59,11 @@ function signer(k,dom,fid){
  $('#sgAgain').onclick=()=>{$('#sgDone').hidden=true;$('#sgForm').hidden=false;pad=pad||Pad($('#sgPad'));pad.clear()};
  $('#sgClear').onclick=()=>pad&&pad.clear();$('#sgUndo').onclick=()=>pad&&pad.undo();
  $('#sgSend').onclick=async()=>{if(busy||!pad)return;const m=$('#sgMsg');m.className='lt-msg bad';
-  const no=$('#sgNo').value.trim(),name=$('#sgName').value.trim(),who=$('#sgWho').value.trim(),c=(document.querySelector('[name=sgc]:checked')||{}).value||'';
+  const no=$('#sgNo').value.trim(),name=$('#sgName').value.trim(),who=$('#sgWho').value.trim(),c=[...document.querySelectorAll('[name=sgc]:checked')].map(x=>x.value).join(', ');
   if(no&&!/^\d{1,3}$/.test(no))return m.textContent='번호는 숫자로 적어 주세요.';
   if(!name)return m.textContent='학생 이름을 적어 주세요.',$('#sgName').focus();
   if(F.who&&!who)return m.textContent=jo(F.who,'을','를')+' 적어 주세요.',$('#sgWho').focus();
-  if(F.ch&&F.ch.length&&!c)return m.textContent='위에서 하나를 골라 주세요.';
+  if(F.ch&&F.ch.length&&!c)return m.textContent=F.multi?'위에서 해당하는 것을 하나 넘게 골라 주세요.':'위에서 하나를 골라 주세요.';
   if(pad.ink()<40)return m.textContent='서명 칸에 서명해 주세요. (너무 짧으면 받지 않아요)';
   if(!$('#sgOk').checked)return m.textContent='위 내용을 읽었다는 칸에 표시해 주세요.';
   busy=true;const b=$('#sgSend');b.disabled=true;b.textContent='보내는 중…';m.className='lt-msg';m.textContent='';
@@ -101,22 +102,22 @@ function teacher(){
   $('#tcUrl').value='';$('#tcKey').value='';conn(false);msg('연결을 끊었어요.')};
  async function load(){try{const r=await A({a:'list'});
    if(!r.ok){conn(false);return msg(r.msg||'연결하지 못했어요.','bad')}
-   FORMS=r.forms;S.v=r.v||1;$('#tcV2').hidden=S.v>=2;$('#tcFolder').href=r.folder;$('#tcSheet').href=r.sheet;conn(true);msg('연결됐어요.','ok');render()}
+   FORMS=r.forms;S.v=r.v||1;$('#tcV2').hidden=S.v>=3;$('#tcFolder').href=r.folder;$('#tcSheet').href=r.sheet;conn(true);msg('연결됐어요.','ok');render()}
   catch(e){conn(false);msg(e.message+' (주소·배포 설정을 확인해 주세요)','bad')}}
  /* 만들기·고치기 */
  const chSel=$('#fChS'),whoSel=$('#fWhoS');
- const sync=()=>{$('#fCh').hidden=chSel.value!=='x';$('#fWho').hidden=whoSel.value!=='x'};chSel.onchange=whoSel.onchange=sync;
+ const sync=()=>{$('#fCh').hidden=chSel.value!=='x';$('#fMultiL').hidden=!chSel.value;$('#fWho').hidden=whoSel.value!=='x'};chSel.onchange=whoSel.onchange=sync;
  let editId='';
  const fmsg=(t,c)=>{const fm=$('#fMsg');fm.className='lt-msg'+(c?' '+c:'');fm.textContent=t};
  const C=window.SGC.init({A,esc,$,getV:()=>S.v,fmsg,prefill(g){
    if(g.title)$('#fT').value=g.title;if(g.n)$('#fN').value=g.n;
    const ch=(g.ch||[]).join(', ');chSel.value=['','동의, 동의하지 않음','참석, 불참'].includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
-   if(g.who)whoSel.value='보호자 이름';if(g.names&&g.names.length){$('#fRoster').value=g.names.filter(x=>x.name).map(x=>(x.no!=null?x.no+' ':'')+x.name).join('\n')}sync()}});
+   if(g.who)whoSel.value='보호자 이름';if(g.names&&g.names.length){$('#fRoster').value=g.names.filter(x=>x.name).map(x=>(x.no!=null?x.no+' ':'')+x.name).join('\n')}if(g.multi!=null)$('#fMulti').checked=!!g.multi;sync()}});
  function fill(f){editId=f?f.id:'';$('#fT').value=f?f.t:'';$('#fBody').value=f?f.body:'';$('#fRoster').value=f?window.SGC.rosterText(f.id):'';if(f)C.edit();else C.reset();
   const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=['','동의, 동의하지 않음','참석, 불참'].includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
   const who=f?f.who:'보호자 이름';whoSel.value=['','보호자 이름'].includes(who)?who:'x';$('#fWho').value=whoSel.value==='x'?who:'';
   $('#fKeep').value=f?f.keep:'이 서명은 확인하는 데에만 쓰고, 학년이 끝나면 지웁니다.';if(f&&f.n)$('#fN').value=f.n;
-  $('#fSave').textContent=f?'고친 것 저장':'만들기';$('#fCancel').hidden=!f;sync()}
+  $('#fSave').textContent=f?'고친 것 저장':'만들기';$('#fMulti').checked=!!(f&&f.multi);$('#fCancel').hidden=!f;sync()}
  $('#fCancel').onclick=()=>fill(null);
  $('#fSave').onclick=async()=>{const t=$('#fT').value.trim(),fm=$('#fMsg');if(!t){fm.className='lt-msg bad';return fm.textContent='제목을 적어 주세요.'}
   const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
@@ -125,7 +126,7 @@ function teacher(){
   if(!editId&&!$('#tpOkL').hidden&&!$('#tpOk').checked){fm.className='lt-msg bad';return fm.textContent='양식에서 찾은 서명 자리와 개수를 확인했는지 체크해 주세요.'}
   S.n=Number($('#fN').value)||0;store(K,S);
   fm.className='lt-msg';fm.textContent='저장하는 중…';
-  const form={id:editId,t,body:$('#fBody').value,ch:chs,who,keep:$('#fKeep').value,n:S.n};if(!editId)form.tpl=C.st.ok&&C.st.tpl?C.st.tpl:null;
+  const form={id:editId,t,body:$('#fBody').value,ch:chs,multi:chs.length>1&&$('#fMulti').checked,who,keep:$('#fKeep').value,n:S.n};if(!editId)form.tpl=C.st.ok&&C.st.tpl?C.st.tpl:null;
   try{const r=await A({a:'save',form});
    if(!r.ok){fm.className='lt-msg bad';return fm.textContent=r.msg}
    window.SGC.rosterSave(r.form.id,$('#fRoster').value.trim());if(!editId)await C.saved(r.form.id);
@@ -166,7 +167,7 @@ function teacher(){
    if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent='📄 양식 파일에 넣기';return}
     b.textContent='불러오는 중…';const rs=rowsCache[f.id]||await rows(f);const {by,extra}=latest(rs);const ctx={f,by,extra,esc,roster:window.SGC.rosterMap(window.SGC.rosterText(f.id))};const tp=f.tpl;let note='';
     if(tp&&tp.kind==='gsheet'){const r=await A({a:'peek',url:tp.url,gid:tp.gid});if(r.ok){Object.assign(ctx,{gsheet:{url:tp.url,gid:String(r.gid),title:r.title,tab:r.tab,vals:r.vals,merges:r.merges},kind:'gsheet',set:tp.set,
-       toSheet:async(set,seq)=>{const T0=window.SGD._t.gsT({vals:r.vals,merges:r.merges}).tables[0];const g=set.groups.map(G=>Object.assign({},G));const q=await A({a:'tosheet',f:f.id,url:tp.url,gid:String(r.gid),hr:set.hr,map:g,seq:!!seq});if(!q.ok)throw new Error(q.msg);return q}})}
+       toSheet:async(set,seq)=>{const T0=window.SGD._t.gsT({vals:r.vals,merges:r.merges}).tables[0];const g=set.groups.map(G=>{const o=Object.assign({},G);if(G.pk)o.pkl=G.pk.map(c=>({c,label:window.SGD._t.pkLab(T0,set,c)}));return o});const q=await A({a:'tosheet',f:f.id,url:tp.url,gid:String(r.gid),hr:set.hr,map:g,seq:!!seq});if(!q.ok)throw new Error(q.msg);return q}})}
       else note='연결한 구글 시트를 읽지 못했어요: '+(r.msg||'')}
     else if(tp&&tp.kind){const fl=await window.SGC.tget(f.id);if(fl)Object.assign(ctx,{file:fl,mode:tp.mode,kind:tp.kind,set:tp.set});else note=`만들 때 연결한 양식 '${tp.name}'이 이 기기에는 없어요. 아래에서 그 파일을 다시 골라 주세요.`}
     window.SGD.mount(v,ctx);if(tp&&tp.kind)v.querySelector('.sg-dfh').insertAdjacentHTML('afterend',`<p class="sg-dftp">연결한 양식: <b>${esc(tp.name)}</b>${note?`<br><span class="bad">${esc(note)}</span>`:' — 만들 때 확인한 자리대로 넣어요.'}</p>`);v.hidden=false;b.textContent='파일 넣기 닫기';return}
