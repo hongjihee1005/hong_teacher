@@ -50,13 +50,15 @@ BODY = '''<div id="tcWrap">
 <button class="lt-btn go sg-bigbtn" type="button" id="wzGoConn">⬇ 연결 칸으로 가기</button></div>
 <div class="sg-wznav"><button class="lt-btn sg-bigbtn" type="button" id="wzPrev">◀ 이전</button><span id="wzNo">1 / 6</span><button class="lt-btn go sg-bigbtn" type="button" id="wzNext">다음 ▶</button></div>
 </section>
-<section class="lt-card"><h2>2. 연결</h2>
+<section class="lt-card" id="tcConnCard"><h2 id="tcConnH">2. 연결</h2>
+<p class="sg-back" id="tcBack" hidden>👋 다시 오셨네요! <b>관리 비밀번호만 넣고 [연결하기]</b>를 누르면 <b>내 서명 받기 목록</b>(보내기 링크·받은 서명)이 나와요. 처음 준비는 다시 하지 않아도 돼요.<br><small>내 컴퓨터라면 아래 <b>‘이 기기에 비밀번호 기억하기’</b>를 켜 두면 다음부터는 바로 열려요.</small></p>
 <label class="lt-lab" for="tcUrl">웹 앱 주소 (5단계에서 복사한 것)</label>
 <input class="lt-in" id="tcUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="width:100%">
 <label class="lt-lab" for="tcKey">관리 비밀번호 (1단계에서 정한 것)</label>
 <div class="lt-row"><input class="lt-in" id="tcKey" type="password" autocomplete="off" enterkeyhint="go"><button class="lt-btn" type="button" id="tcEye" aria-label="비밀번호 보이기">👁</button><button class="lt-btn go" type="button" id="tcGo">연결하기</button></div>
 <label class="lt-opts"><input type="checkbox" id="tcRem"> 이 기기에 비밀번호 기억하기 (내 컴퓨터일 때만)</label>
 <p class="lt-msg" id="tcMsg"></p>
+<button class="lt-btn" type="button" id="tcShowSetup" hidden>처음 준비 안내 다시 보기</button>
 
 <div class="lt-row" id="tcOut" hidden style="margin-top:8px"><button class="lt-btn" type="button" id="tcOff">이 기기에서 연결 끊기</button></div>
 </section>

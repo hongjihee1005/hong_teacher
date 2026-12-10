@@ -117,7 +117,7 @@ function teacher(){
  const link=f=>{const p=parse(S.url);return new URL('index.html?k='+p.k+(p.d?'&d='+p.d:'')+'&f='+f.id,location.href).href};
  const msg=(t,c)=>{const m=$('#tcMsg');m.textContent=t;m.className='lt-msg'+(c?' '+c:'')};
  async function A(d){const p=parse(S.url);if(!p)throw new Error('웹 앱 주소가 올바르지 않아요.');return call(exec(p.k,p.d),Object.assign({key},d))}
- function conn(on){$('#tcMain').hidden=!on;$('#tcSetup').hidden=on;$('#tcOut').hidden=!on;$('#tcGo').textContent=on?'다시 연결':'연결하기';
+ function conn(on){$('#tcMain').hidden=!on;if(on){$('#tcBack').hidden=true;$('#tcShowSetup').hidden=true;$('#tcConnH').textContent='2. 연결'}$('#tcSetup').hidden=on;$('#tcOut').hidden=!on;$('#tcGo').textContent=on?'다시 연결':'연결하기';
   $('#tcBar').hidden=!on;$('#tcConn').hidden=on;$('#tcSet').setAttribute('aria-expanded','false');if(on)$('#tcKnow').open=false;if(!on)$('#tcV2').hidden=true}
  $('#tcSet').onclick=()=>{const h=!$('#tcConn').hidden;$('#tcConn').hidden=h;$('#tcSet').setAttribute('aria-expanded',String(!h));if(!h)$('#tcConn').scrollIntoView({behavior:'smooth'})};
  $('#tcKey').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#tcGo').click()}});
@@ -294,7 +294,8 @@ function teacher(){
     const r=await A({a:'del',f:f.id});if(!r.ok)throw new Error(r.msg);window.SGC.rosterSave(f.id,'');window.SGC.tdel(f.id);await load();return}
   }catch(err){alert(err.message)}finally{b.disabled=false;if(b.isConnected&&b.textContent==='불러오는 중…')b.textContent=o}};
  fill(null);
- if(S.url&&key){msg('연결하는 중…');load()}else conn(false);
+ if(S.url&&key){msg('연결하는 중…');load()}else{conn(false);if(S.url){$('#tcSetup').hidden=true;$('#tcBack').hidden=false;$('#tcShowSetup').hidden=false;$('#tcConnH').textContent='내 서명 받기 열기';setTimeout(()=>$('#tcKey').focus(),50)}}
+ $('#tcShowSetup').onclick=()=>{$('#tcSetup').hidden=false;$('#tcShowSetup').hidden=true;$('#tcSetup').scrollIntoView({behavior:'smooth'})};
 }
 
 const k=P.get('k'),f=P.get('f'),d=P.get('d')||'';
