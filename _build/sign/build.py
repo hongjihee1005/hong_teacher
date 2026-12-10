@@ -64,7 +64,6 @@ BODY = '''<div id="tcWrap">
 </section>
 </div>
 <div id="tcMain" hidden>
-<section class="lt-card" id="tcList"><div class="sg-lh"><h2>내 서명 받기</h2><button class="lt-btn" type="button" id="tcRe" title="받은 서명 수를 새로 불러와요">🔄 새로 고침</button><button class="lt-btn go" type="button" id="tcNew">＋ 새 서명 받기 만들기</button></div><div class="sg-forms" id="tcForms"></div></section>
 <section class="lt-card" id="tcMake" hidden><div class="sg-lh"><h2 id="tcMakeH">새 서명 받기 만들기</h2><button class="lt-btn" type="button" id="tcMakeX">✕ 닫기</button></div>
 <div id="tpStep">
 <p class="sg-tpq"><b>어떤 방식으로 서명을 받을까요?</b></p>
@@ -82,6 +81,9 @@ BODY = '''<div id="tcWrap">
 <div id="tcFields" hidden>
 <h3 class="sg-tph" id="tpH3">서명 받기 내용</h3>
 <label class="lt-lab" for="fT">제목</label><input class="lt-in" id="fT" maxlength="60" placeholder="예: 현장 체험 학습 참가 동의서" style="width:100%">
+<label class="lt-lab" for="fBody">안내 글 (서명하는 분이 읽을 내용)</label>
+<textarea class="lt-in" id="fBody" style="min-height:84px" maxlength="3000" placeholder="예: 11월 20일(목) 3학년 현장 체험 학습(○○ 과학관)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요."></textarea>
+
 <div class="sg-ex" id="fEx"><span>예시</span></div>
 <div class="sg-opt"><div class="sg-optl">
 <p class="sg-oq">누가 서명하나요?</p>
@@ -101,9 +103,7 @@ BODY = '''<div id="tcWrap">
 <div hidden><select id="fAud"><option value="">학생</option><option value="staff">이름만</option></select>
 <select id="fChS"><option value="">없음</option><option value="동의, 동의하지 않음">동의</option><option value="참석, 불참">참석</option><option value="신청, 신청 안 함">신청</option><option value="x">직접</option></select></div>
 <label class="sg-tpck sg-gridck" id="fGridL" hidden><input type="checkbox" id="fGrid"> <span>서명하는 화면에 <b>양식의 표</b>를 보여 주고, 서명하는 분이 <b>자기 칸을 눌러</b> 고르게 하기<small id="fGridT"></small></span></label>
-<details class="sg-more" id="fMore"><summary>더 정하기 <small>안내 글 · 개인 정보 안내 · 명단 — 그대로 두어도 돼요</small></summary>
-<label class="lt-lab" for="fBody">안내 글 (서명하는 분이 읽을 내용)</label>
-<textarea class="lt-in" id="fBody" maxlength="3000" placeholder="예: 11월 20일(목) 3학년 현장 체험 학습(○○ 과학관)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요."></textarea>
+<details class="sg-more" id="fMore"><summary>더 정하기 <small>개인 정보 안내 · 학생 명단 — 그대로 두어도 돼요</small></summary>
 <div id="fWhoBox" hidden><select id="fWhoS"><option value="보호자 이름">보호자 이름</option><option value="">없음</option><option value="x">직접</option></select><input id="fWho"></div>
 <label class="lt-lab" for="fKeep">개인 정보 안내 (서명 칸 위에 보여요)</label>
 <textarea class="lt-in" id="fKeep" maxlength="300" style="min-height:60px"></textarea>
@@ -115,6 +115,7 @@ BODY = '''<div id="tcWrap">
 <label class="sg-agree sg-tpok" id="tpOkL" hidden><input type="checkbox" id="tpOk"><span id="tpOkT"></span></label>
 <div class="lt-row" style="margin-top:12px"><button class="lt-btn go" type="button" id="fSave">만들기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만</button><button class="lt-btn" type="button" id="tpBack">◀ 방식 다시 고르기</button></div>
 <p class="lt-msg" id="fMsg"></p></div></section>
+<section class="lt-card" id="tcList"><div class="sg-lh"><h2>내 서명 받기</h2><button class="lt-btn" type="button" id="tcRe" title="받은 서명 수를 새로 불러와요">🔄 새로 고침</button><button class="lt-btn go" type="button" id="tcNew">＋ 새 서명 받기 만들기</button></div><div class="sg-forms" id="tcForms"></div></section>
 </div>
 <details class="lt-card sg-know" id="tcKnow"><summary><h2 style="display:inline">알아 두기</h2></summary><ul class="lt-note">
 <li>서명 그림(PNG)과 번호·이름·고른 것은 <b>선생님 드라이브</b>의 '전자서명 모음' 폴더와 '전자서명 기록' 시트에만 저장돼요. 이 사이트에는 남지 않아요.</li>

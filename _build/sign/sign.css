@@ -10,7 +10,7 @@
 .sg-fh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
 .sg-fh b{font-size:19px}.sg-fh .c{font-weight:700;color:var(--acc)}.sg-fh .s{font-size:14px;color:var(--soft)}
 .sg-form .lt-btn{min-height:42px;font-size:15px;padding:0 12px}
-.sg-tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--acc)}
+.sg-tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--acc)}
 .sg-tag.off{background:color-mix(in srgb,var(--bad) 12%,var(--paper));color:var(--bad)}
 .sg-view{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .sg-miss{font-size:15px;color:var(--soft);margin:0 0 10px}.sg-miss b{color:var(--bad)}
@@ -257,3 +257,18 @@ html:root[data-theme="dark"] .sg-v2{background:#3A3010;color:#F5E6B0;border-colo
 .sg-dhint{font-size:14px;color:var(--soft);margin:8px 0 0}
 /* 다시 온 선생님: 비밀번호만 */
 .sg-back{background:color-mix(in srgb,#2563eb 8%,var(--paper));border:1px solid color-mix(in srgb,#2563eb 30%,var(--line));border-radius:12px;padding:12px 14px;margin:4px 0 12px;font-size:17px;line-height:1.6}
+/* 배치 다듬기(2026-12-10): 열린 판의 단추 표시 · 지우기 따로 · 연결 막대 · 휴대폰 */
+.sg-acts .lt-btn[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--paper))}
+.sg-acts .lt-btn.go[aria-expanded="true"]{background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.sg-more1{background:var(--paper)!important;border-style:solid!important}
+.sg-amore{display:block}.sg-amore[hidden]{display:none}.sg-amore .lt-row{align-items:center}.sg-amore .sg-gap{flex:1 1 12px}
+.sg-bar .lt-btn{gap:6px}
+.sg-view,.sg-dfbox{margin-top:10px}
+@media (max-width:600px){
+ .sg-bar .ok{width:100%}.sg-bar .sp{display:none}
+ .sg-bar .lt-btn{flex:1 1 0;justify-content:center;padding:0 6px;font-size:14px}
+ .sg-prog .bar{flex:1 1 100%;max-width:none;order:3}
+ .sg-amore .sg-gap{flex-basis:100%;height:0}
+ .sg-amore .lt-btn.bad{flex:1 1 100%}
+}
+.sg-pvb .bd{margin:2px 0 8px;font-size:12px;line-height:1.45;color:var(--soft);white-space:pre-wrap;word-break:keep-all}

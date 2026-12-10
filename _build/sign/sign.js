@@ -149,7 +149,7 @@ function teacher(){
   /* 미리 보기: 서명하는 화면에 나올 칸 */
   const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(x=>x.trim()).filter(Boolean),multi=$('#fMulti').checked&&chs.length>1;
   const box=l=>`<div class="f"><span>${esc(l)}</span><i></i></div>`;
-  $('#fPv').innerHTML=`<b class="t">${esc($('#fT').value.trim()||'제목')}</b><div class="fs">${st?'':box('번호')}${box(st&&!who?'이름':'학생 이름')}${who?box(who):''}</div>`+
+  $('#fPv').innerHTML=`<b class="t">${esc($('#fT').value.trim()||'제목')}</b>${(()=>{const bd=$('#fBody').value.trim();return bd?`<p class="bd">${esc(bd.length>90?bd.slice(0,90)+'…':bd)}</p>`:''})()}<div class="fs">${st?'':box('번호')}${box(st&&!who?'이름':'학생 이름')}${who?box(who):''}</div>`+
    (chs.length?`<div class="c">${chs.map(c=>`<span>${multi?'☐':'○'} ${esc(c)}</span>`).join('')}</div>`:'')+`<div class="pad">✍️ 여기에 서명</div><div class="go">서명 내기</div>`};
  const optsFromHidden=()=>{$('#oNo').checked=$('#fAud').value!=='staff';$('#oWho').checked=!!whoSel.value;
   const v=chSel.value;document.querySelectorAll('[name=oCh]').forEach(x=>x.checked=x.value===v);
@@ -158,7 +158,7 @@ function teacher(){
   const r=document.querySelector('[name=oCh]:checked');chSel.value=r?r.value:'';const stu=$('#oNo').checked||$('#oWho').checked;document.querySelectorAll('[name=sgAud]').forEach(x=>x.checked=x.value===(stu?'':'staff'));document.body.classList.toggle('sg-staff',!stu);sync()};
  const setAud=v=>{$('#fAud').value=v;optsFromHidden()};
  ['#oNo','#oWho'].forEach(i=>$(i).onchange=optsToHidden);document.querySelectorAll('[name=oCh]').forEach(x=>x.onchange=()=>{optsToHidden();if(x.value==='x')$('#fCh').focus()});
- $('#fCh').oninput=$('#fMulti').onchange=$('#fT').oninput=sync;
+ $('#fCh').oninput=$('#fMulti').onchange=$('#fT').oninput=$('#fBody').oninput=sync;
  /* 누가 서명하나요: 알맞게 미리 골라 줌(그다음 체크로 바꿀 수 있음) */
  document.querySelectorAll('[name=sgAud]').forEach(x=>x.onchange=()=>{const t=x.value==='staff';$('#oNo').checked=!t;$('#oWho').checked=!t;
   const r=document.querySelector('[name=oCh]:checked');if(t&&r&&r.value==='동의, 동의하지 않음')document.querySelector('[name=oCh][value=""]').checked=true;if(!t&&(!r||!r.value))document.querySelector('[name=oCh][value="동의, 동의하지 않음"]').checked=true;
@@ -191,7 +191,7 @@ function teacher(){
  function exRender(){const a=$('#fAud').value==='staff'?'staff':'';$('#fEx').hidden=!!C.st.kind;$('#fEx').innerHTML='<span>예시</span>'+EX[a].map((x,i)=>`<button class="lt-btn" type="button" data-x="${i}">${esc(x.t)}</button>`).join('')}
  $('#fEx').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=EX[$('#fAud').value==='staff'?'staff':''][+b.dataset.x];
   if(($('#fT').value.trim()||$('#fBody').value.trim())&&!confirm('제목과 안내 글을 예시로 바꿀까요?'))return;
-  $('#fT').value=x.t;$('#fBody').value=x.b;chSel.value=x.ch;if(x.ch==='x'){$('#fCh').value='10월 1일, 10월 8일, 10월 15일'}$('#fMulti').checked=!!x.multi;optsFromHidden();sync();$('#fMore').open=true;$('#fBody').focus();
+  $('#fT').value=x.t;$('#fBody').value=x.b;chSel.value=x.ch;if(x.ch==='x'){$('#fCh').value='10월 1일, 10월 8일, 10월 15일'}$('#fMulti').checked=!!x.multi;optsFromHidden();sync();$('#fBody').focus();
   fmsg('예시를 넣었어요. ○ 표시를 우리 학교·반에 맞게 고쳐 주세요.','ok')};
  function openMake(f,dup){$('#tcMake').hidden=false;$('#tcNew').hidden=true;fill(f||null);
   if(dup){editId='';$('#fT').value=f.t+' (복사)';$('#fSave').textContent='만들기';$('#fCancel').hidden=true;DUP=f;$('#tcMakeH').textContent='복사해서 새로 만들기';$('#tpH3').textContent='새 서명 받기 내용 (복사한 것)';
@@ -228,9 +228,9 @@ function teacher(){
    ${prog(f)}
    ${f.tpl&&f.tpl.kind?`<p class="sg-ftp">📎 ${esc(f.tpl.name)} · ${f.tpl.mode==='roster'?'서명 자리 '+f.tpl.n+'줄'+(f.tpl.k>1?' × '+f.tpl.k+'칸':''):'한 사람에 한 장 · 서명 자리 '+f.tpl.k+'곳'}</p>`:''}
    <div class="sg-acts">
-    <button class="lt-btn go" data-a="send" type="button" aria-expanded="false">🔗 보내기</button><button class="lt-btn" data-a="view" type="button">✍️ 서명 보기</button><button class="lt-btn" data-a="doc" type="button">${gs?'📊 시트에 서명 넣기':f.tpl&&f.tpl.kind?'📄 파일에 서명 넣기':'📄 파일로 받기'}</button><button class="lt-btn sg-more1" data-a="more" type="button" aria-expanded="false">⋯ 더 보기</button></div>
+    <button class="lt-btn go" data-a="send" type="button" aria-expanded="false">🔗 보내기</button><button class="lt-btn" data-a="view" type="button" aria-expanded="false">✍️ 서명 보기</button><button class="lt-btn" data-a="doc" type="button" aria-expanded="false">${gs?'📊 시트에 서명 넣기':f.tpl&&f.tpl.kind?'📄 파일에 서명 넣기':'📄 파일로 받기'}</button><button class="lt-btn sg-more1" data-a="more" type="button" aria-expanded="false">⋯ 더 보기</button></div>
    <div class="sg-pan sg-sendp" hidden><p>서명할 분에게 링크를 보내거나, 교실 화면에 QR을 띄워 주세요.</p><div class="lt-row"><button class="lt-btn go" data-a="copy" type="button">🔗 링크 복사</button><button class="lt-btn" data-a="msg" type="button">💬 안내문과 함께 복사</button><button class="lt-btn" data-a="qr" type="button">🔳 QR 크게 보기</button><a class="lt-btn" href="${esc(link(f))}" target="_blank" rel="noopener">👀 서명 화면 미리 보기</a></div></div>
-   <div class="sg-pan sg-amore" hidden><div class="lt-row"><button class="lt-btn" data-a="print" type="button">🖨️ 서명 모아 인쇄</button><button class="lt-btn" data-a="edit" type="button">✏️ 고치기</button><button class="lt-btn" data-a="dup" type="button">📑 복사해서 새로 만들기</button><button class="lt-btn" data-a="open" type="button">${f.open?'⏸ 마감하기':'▶ 다시 받기'}</button><button class="lt-btn bad" data-a="del" type="button">🗑 지우기</button></div></div>
+   <div class="sg-pan sg-amore" hidden><div class="lt-row"><button class="lt-btn" data-a="print" type="button">🖨️ 서명 모아 인쇄</button><button class="lt-btn" data-a="edit" type="button">✏️ 고치기</button><button class="lt-btn" data-a="dup" type="button">📑 복사해서 새로 만들기</button><button class="lt-btn" data-a="open" type="button">${f.open?'⏸ 마감하기':'▶ 다시 받기'}</button><span class="sg-gap"></span><button class="lt-btn bad" data-a="del" type="button">🗑 서명 받기 지우기</button></div></div>
    <div class="sg-view" hidden></div><div class="sg-dfbox" hidden></div></div>`}).join('')}
  function prog(f){const pc=f.n?Math.min(100,Math.round(f.cnt/f.n*100)):0;return `<div class="sg-prog"><span class="c">받은 서명 <b>${f.cnt}</b>${f.n?' / '+f.n+'명':'명'}</span>${f.n?`<span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${f.n}" aria-valuenow="${f.cnt}" aria-label="받은 서명"><i style="width:${pc}%"></i></span><span class="p">${f.cnt>=f.n?'모두 받았어요 🎉':'아직 '+(f.n-f.cnt)+'명'}</span>`:''}</div>`}
  const rowsCache={};
@@ -263,6 +263,8 @@ function teacher(){
    <table><thead><tr><th style="width:9%">번호</th><th style="width:16%">학생 이름</th><th style="width:16%">${esc(f.who||'서명한 분')}</th><th style="width:15%">고른 것</th><th>서명</th><th style="width:14%">받은 시각</th></tr></thead><tbody>${nos.map(no=>tr(by[no],no)).join('')}${extra.map(r=>tr(r)).join('')}${missN.map(x=>`<tr><td></td><td>${esc(x)}</td><td></td><td></td><td class="no">미제출</td><td></td></tr>`).join('')}</tbody></table>`;
   const imgs=[...p.querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o}))).then(()=>setTimeout(()=>print(),80))}
  window.addEventListener('afterprint',()=>{const p=$('#ltPrint');p.className='';p.innerHTML=''});
+ /* 한 카드에서는 판을 하나만 열어요 */
+ function shut(card,keep){[['send','.sg-sendp'],['more','.sg-amore'],['view','.sg-view'],['doc','.sg-dfbox']].forEach(([k,sel])=>{if(k===keep)return;const v=card.querySelector(sel),bt=card.querySelector(`.sg-acts [data-a=${k}]`);if(!v||v.hidden)return;v.hidden=true;if(!bt)return;bt.setAttribute('aria-expanded','false');if(k==='view')bt.textContent='✍️ 서명 보기';if(k==='doc'&&bt.dataset.o)bt.textContent=bt.dataset.o})}
  $('#tcForms').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.sg-form'),f=FORMS.find(x=>x.id===card.dataset.id),a=b.dataset.a;if(!f)return;
   if(a==='copy')return copyText(link(f),b);
   if(a==='miss')return copyText(b.dataset.t,b);
@@ -270,19 +272,20 @@ function teacher(){
   if(a==='edit')return openMake(f);
   if(a==='dup')return openMake(f,true);
   if(a==='msg'){const who=f.aud==='staff'?'':'(휴대폰에서 손가락으로 서명하면 돼요. 로그인은 필요 없어요.)';return copyText(`[${f.t}]\n아래 링크를 열어 ${f.ch&&f.ch.length?'고르고 ':''}서명해 주세요.${who?' '+who:''}\n${link(f)}`,b)}
+  if(['send','more','view','doc'].includes(a))shut(card,a);
   if(a==='more'||a==='send'){const m=card.querySelector(a==='more'?'.sg-amore':'.sg-sendp');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));return}
   const o=b.textContent;b.disabled=true;
   try{
-   if(a==='view'||a==='reload'){const v=card.querySelector('.sg-view'),vb=card.querySelector('[data-a=view]');if(a==='view'&&!v.hidden){v.hidden=true;vb.textContent='✍️ 서명 보기';return}
-    b.textContent='불러오는 중…';const rs=await rows(f);const {by,extra}=latest(rs);f.cnt=Object.keys(by).length+extra.length;card.querySelector('.sg-prog').outerHTML=prog(f);v.innerHTML=view(f,rs);v.hidden=false;vb.textContent='✍️ 서명 닫기';if(a==='reload')b.textContent=o;return}
-   if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent=b.dataset.o||o;return}b.dataset.o=o;
+   if(a==='view'||a==='reload'){const v=card.querySelector('.sg-view'),vb=card.querySelector('[data-a=view]');if(a==='view'&&!v.hidden){v.hidden=true;vb.textContent='✍️ 서명 보기';vb.setAttribute('aria-expanded','false');return}
+    b.textContent='불러오는 중…';const rs=await rows(f);const {by,extra}=latest(rs);f.cnt=Object.keys(by).length+extra.length;card.querySelector('.sg-prog').outerHTML=prog(f);v.innerHTML=view(f,rs);v.hidden=false;vb.textContent='✍️ 서명 닫기';vb.setAttribute('aria-expanded','true');if(a==='reload')b.textContent=o;return}
+   if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent=b.dataset.o||o;b.setAttribute('aria-expanded','false');return}b.dataset.o=o;
     b.textContent='불러오는 중…';const rs=rowsCache[f.id]||await rows(f);const {by,extra}=latest(rs);const ctx={f,by,extra,esc,roster:window.SGC.rosterMap(window.SGC.rosterText(f.id))};const tp=f.tpl;let note='';
     if(tp&&tp.kind==='gsheet'){const r=await A({a:'peek',url:tp.url,gid:tp.gid});if(r.ok){Object.assign(ctx,{gsheet:{url:tp.url,gid:String(r.gid),title:r.title,tab:r.tab,vals:r.vals,merges:r.merges},kind:'gsheet',set:tp.set,
        place:async items=>{const q=await A({a:'place',f:f.id,url:tp.url,gid:String(r.gid),items});if(!q.ok)throw new Error(q.msg);return q},
        toSheet:async(set,seq)=>{const T0=window.SGD._t.gsT({vals:r.vals,merges:r.merges}).tables[0];const g=set.groups.map(G=>{const o=Object.assign({},G);if(G.pk)o.pkl=G.pk.map(c=>({c,label:window.SGD._t.pkLab(T0,set,c)}));return o});const q=await A({a:'tosheet',f:f.id,url:tp.url,gid:String(r.gid),hr:set.hr,map:g,seq:!!seq});if(!q.ok)throw new Error(q.msg);return q}})}
       else note='연결한 구글 시트를 읽지 못했어요: '+(r.msg||'')}
     else if(tp&&tp.kind){const fl=await window.SGC.tget(f.id);if(fl)Object.assign(ctx,{file:fl,mode:tp.mode,kind:tp.kind,set:tp.set});else note=`만들 때 연결한 양식 '${tp.name}'이 이 기기에는 없어요. 아래에서 그 파일을 다시 골라 주세요.`}
-    window.SGD.mount(v,ctx);if(tp&&tp.kind)v.querySelector('.sg-dfh').insertAdjacentHTML('afterend',`<p class="sg-dftp">연결한 양식: <b>${esc(tp.name)}</b>${note?`<br><span class="bad">${esc(note)}</span>`:' — 만들 때 확인한 자리대로 넣어요.'}</p>`);v.hidden=false;b.textContent='파일 넣기 닫기';return}
+    window.SGD.mount(v,ctx);if(tp&&tp.kind)v.querySelector('.sg-dfh').insertAdjacentHTML('afterend',`<p class="sg-dftp">연결한 양식: <b>${esc(tp.name)}</b>${note?`<br><span class="bad">${esc(note)}</span>`:' — 만들 때 확인한 자리대로 넣어요.'}</p>`);v.hidden=false;b.textContent='파일 넣기 닫기';b.setAttribute('aria-expanded','true');return}
    if(a==='delr'){const r0=(rowsCache[f.id]||[]).find(x=>x.fid===b.dataset.fid);
     if((S.v||1)<5){$('#tcV2').hidden=false;$('#tcV2').scrollIntoView({behavior:'smooth',block:'center'});alert('서명을 하나씩 지우려면 Apps Script 코드를 새것으로 바꿔야 해요.\n화면 맨 위 노란 안내대로 새 코드를 붙여 넣고 새 버전으로 배포해 주세요.\n(그 전에는 기록 시트에서 그 줄을 지워도 돼요.)');return}
     if(!confirm(`${r0?(r0.no!==''?r0.no+'번 ':'')+r0.name+' ('+fmt(r0.at)+')':'이'} 서명을 지울까요?\n기록 시트에서 그 줄이 지워지고, 서명 그림 파일은 드라이브 휴지통으로 가요.`))return;
