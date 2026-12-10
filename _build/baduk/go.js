@@ -76,9 +76,9 @@
   }
   /* 단계별 실수: [아무 수 확률, 따내기·살리기를 놓칠 확률] */
   var LV = { 1: [.45, .5], 2: [.25, .25], 3: [.1, .05], 9: [0, 0] };
-  function ai(p, n, c, lv, rnd) {
+  function ai(p, n, c, lv, rnd, koPt) {
     rnd = rnd || Math.random; var L = LV[lv] || LV[2];
-    var ms = legal(p, n, c), best = [], bs = -1e9, all = [];
+    var ms = legal(p, n, c, koPt), best = [], bs = -1e9, all = [];
     ms.forEach(function (i) { var s = score(p, n, i, c); if (s === null) return; s += rnd() * 3; all.push([i, s]); if (s > bs) { bs = s; best = [i]; } });
     if (!all.length) return -1;
     if (lv < 9) {
@@ -88,6 +88,73 @@
     }
     return best[0];
   }
+
+
+  /* ---------- 수읽기(2마당~): 잡을 수 있나 ----------
+     attack(p, n, t, d, wide): 흑(c) 차례, 백 덩어리 t를 d수 안에 잡는 흑의 수들(점 번호). wide면 첫 수로 활로의 이웃 점(장문)까지 봄
+     defend(p, n, t, d): 상대 차례, 덩어리 t가 살아 나가면 true. 활로 4개 이상이면 살아 나간 것으로 봄 */
+  function attack(p, n, t, d, wide, c) {
+    c = c || 'b'; var o = other(c); if (p[t] !== o) return [];
+    var L = libs(p, n, t), out = [];
+    if (L.length === 1) { var r1 = play(p, n, L[0], c); return r1.err ? [] : [L[0]]; }
+    if (d <= 0 || L.length > (wide ? 3 : 2)) return [];
+    var cand = L.slice();
+    if (wide) L.forEach(function (j) { nb(j, n).concat(diag(j, n)).forEach(function (k) { if (p[k] === '.' && cand.indexOf(k) < 0) cand.push(k); }); });
+    cand.forEach(function (m) {
+      var r = play(p, n, m, c); if (r.err) return;
+      if (r.p[t] !== o) { out.push(m); return; }
+      if (libs(r.p, n, m).length === 1 && !r.cap.length && L.indexOf(m) < 0) return;
+      if (!defend(r.p, n, t, d - 1, c)) out.push(m);
+    });
+    return out;
+  }
+  function defend(p, n, t, d, c) {
+    c = c || 'b'; var o = other(c); if (p[t] !== o) return false;
+    var L = libs(p, n, t); if (L.length >= 4) return true;
+    if (L.length >= 3 && d <= 0) return true;
+    var mv = L.slice();
+    group(p, n, t).forEach(function (k) { nb(k, n).forEach(function (j) { if (p[j] === c) { var gl = libs(p, n, j); if (gl.length === 1 && mv.indexOf(gl[0]) < 0) mv.push(gl[0]); } }); });
+    if (!mv.length) return false;
+    for (var a = 0; a < mv.length; a++) {
+      var r = play(p, n, mv[a], o); if (r.err) continue;
+      var tt = r.p[t] === o ? t : mv[a];
+      if (libs(r.p, n, tt).length >= 4) return true;
+      if (!attack(r.p, n, tt, d, false, c).length) return true;
+    }
+    return false;
+  }
+  /* 집(눈): 빈 점 i를 c의 돌이 모두 둘러쌌는가, 진짜 집인가(대각선 규칙: 가장자리·귀는 상대 돌 0개, 가운데는 1개까지) */
+  function eyeOf(p, n, i, c) {
+    if (p[i] !== '.' || !nb(i, n).every(function (j) { return p[j] === c; })) return 0;
+    var bad = diag(i, n).filter(function (j) { return p[j] === other(c); }).length, e = edge(i, n);
+    return (e ? bad === 0 : bad <= 1) ? 2 : 1; /* 2 진짜 집 · 1 옥집 */
+  }
+  /* 빈 곳 덩어리와 둘레 색: [{pts, by:'b'|'w'|''}] */
+  function regions(p, n) {
+    var seen = {}, out = [];
+    for (var i = 0; i < p.length; i++) if (p[i] === '.' && !seen[i]) {
+      var st = [i], pts = [], col = {}; seen[i] = 1;
+      while (st.length) { var k = st.pop(); pts.push(k); nb(k, n).forEach(function (j) { if (p[j] === '.') { if (!seen[j]) { seen[j] = 1; st.push(j); } } else col[p[j]] = 1; }); }
+      var cs = Object.keys(col); out.push({ pts: pts.sort(function (a, b) { return a - b; }), by: cs.length === 1 ? cs[0] : '' });
+    }
+    return out;
+  }
+  /* 집 세기(판의 돌은 모두 산 돌로 봄): {b, w 집 수, sb, sw 돌 수, tb, tw 집 점들, dame 공배} */
+  function area(p, n) {
+    var o = { b: 0, w: 0, sb: 0, sw: 0, tb: [], tw: [], dame: [] };
+    p.forEach(function (c) { if (c === 'b') o.sb++; else if (c === 'w') o.sw++; });
+    regions(p, n).forEach(function (r) { if (r.by === 'b') { o.b += r.pts.length; o.tb = o.tb.concat(r.pts); } else if (r.by === 'w') { o.w += r.pts.length; o.tw = o.tw.concat(r.pts); } else o.dame = o.dame.concat(r.pts); });
+    return o;
+  }
+  /* 판 돌리기·뒤집기(문제 모양을 여러 방향으로): k 0~7 */
+  function xform(p, n, k) {
+    var q = empty(n);
+    for (var i = 0; i < n * n; i++) { var x = i % n, y = (i - x) / n, a = x, b = y;
+      if (k & 1) a = n - 1 - a; if (k & 2) b = n - 1 - b; if (k & 4) { var t2 = a; a = b; b = t2; }
+      q[b * n + a] = p[i]; }
+    return q;
+  }
+  function xpt(i, n, k) { var x = i % n, y = (i - x) / n, a = x, b = y; if (k & 1) a = n - 1 - a; if (k & 2) b = n - 1 - b; if (k & 4) { var t2 = a; a = b; b = t2; } return b * n + a; }
 
   /* 받침에 맞는 조사: jo('흑돌', '이') → '흑돌이' */
   var PAIR = { '을': ['을', '를'], '은': ['은', '는'], '이': ['이', '가'], '이에요': ['이에요', '예요'], '과': ['과', '와'], '으로': ['으로', '로'] };
@@ -100,5 +167,5 @@
   function jo(w, t) { var b = batchim(w), pr = PAIR[t]; if (!pr) return w + t; if (t === '으로') return w + (b && b !== 8 ? '으로' : '로'); return w + (b ? pr[0] : pr[1]); }
 
   G.GO = { COL: COL, name: name, idx: idx, empty: empty, parse: parse, str: str, sizeOf: sizeOf, nb: nb, diag: diag, group: group, libs: libs, groups: groups, other: other,
-    play: play, legal: legal, stars: stars, edge: edge, score: score, ai: ai, jo: jo, CNAME: { b: '흑', w: '백' } };
+    play: play, legal: legal, attack: attack, defend: defend, eyeOf: eyeOf, regions: regions, area: area, xform: xform, xpt: xpt, stars: stars, edge: edge, score: score, ai: ai, jo: jo, CNAME: { b: '흑', w: '백' } };
 })(typeof window !== 'undefined' ? window : globalThis);

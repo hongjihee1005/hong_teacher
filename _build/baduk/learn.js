@@ -5,7 +5,9 @@
    판 = {pos:'판 글' 또는 배열, n, marks, lines, coords}
    문제(task) = {type:'click'|'pick'|'stone'|'game', q, board, ans, all, opts, good, hint:[글, {text, marks}], why(답)→{text, marks}, ok:'맞혔을 때 풀이'}
      click: 점 누르기(ans 점 이름들, all이면 모두) · pick: 보기 고르기 · stone: 흑돌 하나 놓기(good 좋은 점들, 놓으면 따낸 돌을 들어냄)
-     game: 따먹기 바둑 {game:{n, goal, lv, pos}} — 학생 흑, 먼저 goal점을 따내면 이김 */
+     game: 따먹기 바둑 {game:{n, goal, lv, pos}} — 학생 흑, 먼저 goal점을 따내면 이김(패 규칙 지킴)
+     line: 여러 수 이어 두기(2마당~) {good(p, ko)→좋은 점 이름들, reply(p, ko, 흑이 둔 점)→백이 둘 점(없으면 -1), done(p, 따낸 수)→성공, after(p)→안내 글}
+     stone·line에 ko:'점 이름'을 주면 그 점은 패라서 바로 되따낼 수 없음 */
 (function () {
   'use strict';
   var GO = window.GO, GB = window.GB, MD = window.MADANG, jo = GO.jo;
@@ -93,14 +95,14 @@
     var q = h('div', 'cs-q', T.q), fb = h('div', 'cs-fb'), hb = h('div', 'cs-hint'), area = h('div', 'cs-area'), nextRow = h('div', 'cs-row');
     hb.hidden = true;
     panel.appendChild(q); panel.appendChild(area); panel.appendChild(hb); panel.appendChild(fb); panel.appendChild(nextRow);
-    var gm = T.type === 'game' ? newGame() : null, busy = false;
-    function newGame() { var g = T.game; pos = g.pos ? boardOf({ pos: g.pos }) : GO.empty(g.n); n = GO.sizeOf(pos); return { p: pos, cap: { b: 0, w: 0 }, last: -1, moves: 0, over: false }; }
+    var gm = T.type === 'game' ? newGame() : null, busy = false, lko = T.ko ? GO.idx(T.ko, n) : -1, lcap = 0, lastPt = -1;
+    function newGame() { var g = T.game; pos = g.pos ? boardOf({ pos: g.pos }) : GO.empty(g.n); n = GO.sizeOf(pos); return { p: pos, cap: { b: 0, w: 0 }, last: -1, moves: 0, over: false, ko: -1 }; }
     function add(m, src) { Object.keys(src || {}).forEach(function (k) { var key = /^\d+$/.test(k) ? GO.name(+k, n) : k, v = src[k]; m[key] = (m[key] || []).concat(Array.isArray(v) ? v : [v]); }); }
     function draw(extra) {
       var m = {}; add(m, baseMarks); add(m, dynMarks()); add(m, hintMarks); Object.keys(found).forEach(function (s) { add(m, objOf(s, 'ok')); }); add(m, extra);
       view.set({ pos: gm ? gm.p : pos, marks: m, lines: B.lines || [], coords: !!B.coords });
     }
-    function dynMarks() { var m = {}; if (gm && gm.last >= 0 && gm.p[gm.last] !== '.') m[GO.name(gm.last, n)] = 'tri'; return m; }
+    function dynMarks() { var m = {}; if (gm && gm.last >= 0 && gm.p[gm.last] !== '.') m[GO.name(gm.last, n)] = 'tri'; if (T.type === 'line' && lastPt >= 0 && pos[lastPt] !== '.') m[GO.name(lastPt, n)] = 'tri'; return m; }
     function objOf(k, v) { var o = {}; o[k] = v; return o; }
     var lastExtra = {};
     function show(extra) { lastExtra = extra || {}; draw(lastExtra); }
@@ -118,7 +120,8 @@
     function answerMarks(m) {
       if (T.type === 'click') ans.forEach(function (s) { if (!found[s]) m[s] = 'hint'; });
       if (T.type === 'stone' && T.good && T.good.length) m[T.good[0]] = 'hint';
-      if (T.type === 'game' && !gm.over) { var a = GO.ai(gm.p, n, 'b', 9); if (a >= 0) m[GO.name(a, n)] = 'hint'; }
+      if (T.type === 'game' && !gm.over) { var a = GO.ai(gm.p, n, 'b', 9, null, gm.ko); if (a >= 0) m[GO.name(a, n)] = 'hint'; }
+      if (T.type === 'line' && !over) { var g0 = T.good(pos, lko); if (g0.length) m[g0[0]] = 'hint'; }
     }
     T.kind = T.kind || opt.kind; window.csNow = T;
     var tok = ++TASKTOK, timerTask = { kind: T.kind, hint: hint };
@@ -171,10 +174,10 @@
       if (opt.onEnd) { sk = btn('건너뛰기 ▶', '', function () { sk.remove(); b.remove(); finished = true; stopTimer(); opt.onEnd(false, nextRow); }); nextRow.appendChild(sk); }
     }
     function gameMove(i, c, cb) {
-      var r = GO.play(gm.p, n, i, c); busy = true;
+      var r = GO.play(gm.p, n, i, c, gm.ko); busy = true;
       view.put(i, c, r.cap, 260, function () {
         if (finished) return;
-        gm.p = r.p; gm.last = i; gm.moves++; gm.cap[c] += r.cap.length; busy = false; show({});
+        gm.p = r.p; gm.ko = r.ko; gm.last = i; gm.moves++; gm.cap[c] += r.cap.length; busy = false; show({});
         if (gm.cap[c] >= T.game.goal) return gameOver(c);
         if (gm.moves >= (T.game.max || 80)) return gameOver('d');
         cb();
@@ -184,14 +187,14 @@
       if (finished || busy) return; var s = GO.name(i, n);
       if (T.type === 'game') {
         if (gm.over) return;
-        var r = GO.play(gm.p, n, i, 'b');
-        if (r.err) { fb.className = 'cs-fb cs-badfb'; fb.innerHTML = r.err === 'occ' ? '그 점에는 벌써 돌이 있어요. 빈 점에 놓아요.' : '그 점에 놓으면 내 돌이 숨 쉴 곳(활로)이 하나도 없어서 놓을 수 없어요.'; return; }
+        var r = GO.play(gm.p, n, i, 'b', gm.ko);
+        if (r.err) { fb.className = 'cs-fb cs-badfb'; fb.innerHTML = r.err === 'occ' ? '그 점에는 벌써 돌이 있어요. 빈 점에 놓아요.' : r.err === 'ko' ? '<b>패</b>예요. 상대가 방금 따낸 돌을 바로 되따낼 수 없어요. 다른 곳에 한 번 두고 와요.' : '그 점에 놓으면 내 돌이 숨 쉴 곳(활로)이 하나도 없어서 놓을 수 없어요.'; return; }
         hintMarks = {};
         gameMove(i, 'b', function () {
           fb.className = 'cs-fb'; fb.innerHTML = '🤖 인공지능 차례예요 …'; busy = true;
           setTimeout(function () {
             if (finished || gm.over) return;
-            var a = GO.ai(gm.p, n, 'w', T.game.lv || 1);
+            var a = GO.ai(gm.p, n, 'w', T.game.lv || 1, null, gm.ko);
             if (a < 0) { busy = false; return gameOver('d'); }
             gameMove(a, 'w', function () { fb.className = 'cs-fb'; fb.innerHTML = '내 차례예요. ' + capText(); if (HT.lv < 3) HT.lv = 0; else { var mm = {}; answerMarks(mm); hintMarks = mm; show({}); } armTimer(); });
           }, 420);
@@ -199,17 +202,38 @@
         return;
       }
       if (T.type === 'stone') {
-        var r2 = GO.play(pos, n, i, 'b');
+        var r2 = GO.play(pos, n, i, 'b', T.ko ? GO.idx(T.ko, n) : undefined);
         if (r2.err === 'occ') { fb.className = 'cs-fb cs-badfb'; fb.innerHTML = '그 점에는 벌써 돌이 있어요. 돌은 <b>빈 점</b>에만 놓아요.'; show(objOf(s, 'bad')); return; }
         if (T.good.indexOf(s) < 0) return wrong(T.why ? T.why(s) : { text: '그 점이 아니에요.', marks: objOf(s, 'bad') });
-        if (r2.err) return wrong({ text: '그 점에는 놓을 수 없어요.', marks: objOf(s, 'bad') });
+        if (r2.err) return wrong({ text: r2.err === 'ko' ? '패라서 바로 되따낼 수 없어요.' : '그 점에는 놓을 수 없어요.', marks: objOf(s, 'bad') });
         busy = true; hintMarks = {};
         view.put(i, 'b', r2.cap, 320, function () { if (tok !== TASKTOK) return; pos = r2.p; busy = false; finish(); });
         return;
       }
+      if (T.type === 'line') {
+        var r3 = GO.play(pos, n, i, 'b', lko);
+        if (r3.err === 'occ') { fb.className = 'cs-fb cs-badfb'; fb.innerHTML = '그 점에는 벌써 돌이 있어요. 돌은 <b>빈 점</b>에만 놓아요.'; show(objOf(s, 'bad')); return; }
+        if (T.good(pos, lko).indexOf(s) < 0) return wrong(T.why ? T.why(s, pos) : { text: r3.err === 'ko' ? '패라서 바로 되따낼 수 없어요.' : r3.err ? '그 점에는 놓을 수 없어요.' : '그 수로는 안 돼요.', marks: objOf(s, 'bad') });
+        busy = true; hintMarks = {};
+        view.put(i, 'b', r3.cap, 320, function () {
+          if (tok !== TASKTOK) return; pos = r3.p; lko = r3.ko; lcap += r3.cap.length; lastPt = i;
+          if (T.done(pos, lcap)) { busy = false; return finish(); }
+          var w = T.reply(pos, lko, i);
+          if (w < 0) { busy = false; show({}); return; }
+          setTimeout(function () {
+            if (tok !== TASKTOK) return; var rw = GO.play(pos, n, w, 'w', lko);
+            view.put(w, 'w', rw.cap, 320, function () {
+              if (tok !== TASKTOK) return; pos = rw.p; lko = rw.ko; lastPt = w; busy = false;
+              fb.className = 'cs-fb'; fb.innerHTML = T.after ? T.after(pos) : '백이 두었어요. 이어서 흑돌을 놓아요.';
+              if (HT.lv >= 3) { var mm = {}; answerMarks(mm); hintMarks = mm; } show({}); armTimer();
+            });
+          }, 380);
+        });
+        return;
+      }
       if (T.type === 'click') {
         if (ans.indexOf(s) >= 0) {
-          if (found[s]) return; found[s] = 1;
+          if (found[s]) return; found[s] = 1; delete hintMarks[s];
           if (!T.all || ans.every(function (a) { return found[a]; })) finish();
           else { fb.className = 'cs-fb cs-good'; fb.innerHTML = '좋아요! <b>' + Object.keys(found).length + '</b> / ' + ans.length + '개 찾았어요.'; show({}); }
         } else wrong(T.why ? T.why(s) : { text: '그 점이 아니에요.', marks: objOf(s, 'bad') });
