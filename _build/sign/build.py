@@ -16,7 +16,7 @@ rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 
 BODY = '''<div id="tcWrap">
 <section class="sg-bar" id="tcBar" hidden><span class="ok">✅ 내 구글 드라이브에 연결됨</span><span class="sp"></span><a class="lt-btn" id="tcFolder" target="_blank" rel="noopener">📁 서명 폴더</a><a class="lt-btn" id="tcSheet" target="_blank" rel="noopener">📊 기록 시트</a><button class="lt-btn" type="button" id="tcSet" aria-expanded="false">⚙️ 연결 설정</button></section>
-<div class="sg-v2" id="tcV2" hidden><b>Apps Script 코드를 새것으로 바꿔 주세요.</b> 지금 코드로는 교사용(이름만)·여러 개 고르기·표에서 칸 누르기·구글 시트 연결이 저장되지 않아요.<br>① 아래 <b>새 코드 복사</b>(비밀번호가 들어 있어요) → ② Apps Script 코드 칸에 <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> → 💾 저장 → ③ <b>배포 → 배포 관리 → 연필 ✏️ → 버전: 새 버전 → 배포</b> → ④ 이 화면 새로 고침. 웹 앱 주소는 그대로예요.
+<div class="sg-v2" id="tcV2" hidden><b>Apps Script 코드를 새것으로 바꿔 주세요.</b> 지금 코드로는 <b>서명 하나씩 지우기</b>가 되지 않고, 아주 옛 코드면 교사용(이름만)·여러 개 고르기·표에서 칸 누르기·구글 시트 연결도 저장되지 않아요.<br>① 아래 <b>새 코드 복사</b>(비밀번호가 들어 있어요) → ② Apps Script 코드 칸에 <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> → 💾 저장 → ③ <b>배포 → 배포 관리 → 연필 ✏️ → 버전: 새 버전 → 배포</b> → ④ 이 화면 새로 고침. 웹 앱 주소는 그대로예요.
 <div class="lt-row" style="margin-top:8px"><button class="lt-btn go" type="button" id="tcV2Copy">📋 새 코드 복사</button><a class="lt-btn" href="https://script.google.com/home" target="_blank" rel="noopener">Apps Script 열기</a></div></div>
 <div id="tcConn">
 <p class="sg-first" id="tcFirst" hidden></p>

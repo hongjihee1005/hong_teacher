@@ -9,7 +9,7 @@
    코드를 고쳤다면 [배포] → [배포 관리] → 연필 → 버전 '새 버전'으로 다시 배포해야 바뀐 것이 적용돼요. */
 const KEY = '여기에-관리-비밀번호';
 
-const VER = 4;
+const VER = 5;
 const MAXLEN = 400000;          // 서명 그림(base64) 최대 글자 수 — 약 300KB
 const HEAD = ['받은 시각', '번호', '학생 이름', '서명한 분', '고른 것', '서명 파일 ID', '서명'];
 const NCOL = 6;                 // 읽는 칸(서명 그림 칸 G는 보기용)
@@ -44,6 +44,7 @@ function doPost(e) {
     if (d.a === 'save') return out_(save_(d.form || {}));
     if (d.a === 'rows') return out_(rows_(d.f, !!d.img));
     if (d.a === 'del') return out_(del_(d.f));
+    if (d.a === 'delrow') return out_(delrow_(d.f, d.fid));
     if (d.a === 'peek') return out_(peek_(d.url, d.gid));
     if (d.a === 'tosheet') return out_(tosheet_(d));
     if (d.a === 'place') return out_(place_(d));
@@ -87,7 +88,11 @@ function sign_(d) {
 /* ── 선생님 ── */
 function list_() {
   const b = base_(), forms = allForms_();
-  forms.forEach(function (f) { const sh = b.ss.getSheetByName(f.id); f.cnt = sh ? Math.max(0, sh.getLastRow() - 1) : 0; });
+  forms.forEach(function (f) {   // 같은 번호(번호가 없으면 같은 이름)로 다시 낸 것은 한 사람으로 셈
+    const sh = b.ss.getSheetByName(f.id), last = sh ? sh.getLastRow() : 0, seen = {};
+    if (last > 1) sh.getRange(2, 2, last - 1, 2).getValues().forEach(function (r) { seen[r[0] !== '' ? 'n' + r[0] : 'm' + String(r[1]).replace(/\s+/g, '')] = 1; });
+    f.cnt = Object.keys(seen).length;
+  });
   forms.sort(function (x, y) { return y.at - x.at; });
   return { ok: true, v: VER, forms: forms, folder: b.folder.getUrl(), sheet: b.ss.getUrl() };
 }
@@ -132,6 +137,23 @@ function del_(id) {
   if (fid) { try { DriveApp.getFolderById(fid).setTrashed(true); } catch (err) {} }
   p.deleteProperty('d_' + f.id); p.deleteProperty('f_' + f.id); p.deleteProperty('g_' + f.id);
   return { ok: true };
+}
+
+/* 서명 하나 지우기: 기록 시트의 그 줄을 지우고, 서명 그림 파일은 드라이브 휴지통으로 */
+function delrow_(id, fid) {
+  const f = form_(id); if (!f) return { ok: false, msg: '서명 받기를 찾지 못했어요.' };
+  fid = String(fid || ''); if (!/^[\w-]{10,}$/.test(fid)) return { ok: false, msg: '지울 서명을 찾지 못했어요.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = base_().ss.getSheetByName(f.id), last = sh ? sh.getLastRow() : 0;
+    if (last > 1) {
+      const ids = sh.getRange(2, 6, last - 1, 1).getValues();
+      for (let i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === fid) sh.deleteRow(i + 2);
+    }
+    try { DriveApp.getFileById(fid).setTrashed(true); } catch (err) {}
+    return { ok: true };
+  } finally { lock.releaseLock(); }
 }
 
 /* ── 서명 받을 구글 시트(선생님 것) ── */
