@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);font-size:16px;color:var(--sub)}
 <div class="bar"><h2>항목별 근거</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="copy">표 복사</button><button class="pri" id="dl">2027 요구서 초안 받기 (.xlsx)</button></div></div>
 <div id="msg" role="status"></div>
 <div id="rows"></div>
-<div class="bar" style="margin-top:36px"><h2>작년 파일에 없는 필수 편성 사업</h2></div>
+<div class="bar" style="margin-top:36px" id="missH"><h2 id="missT">작년 파일에 없는 필수 편성 사업</h2></div>
 <p class="note" style="margin:0 0 8px">이 부서 담당(추정)으로 묶인 지침상 반드시 편성 사업 가운데 작년 항목과 연결되지 않은 것입니다. 추가하면 위 목록과 내려받는 파일에 붉은 줄로 들어갑니다.</p>
 <div id="miss"></div>
 </div></section>
@@ -240,8 +240,8 @@ function render(){
     <div class="mid"><label class="note" for="a${i}">2027 요구액(원)</label><input id="a${i}" type="text" inputmode="numeric" value="${won(x.amt27)}" data-k="amt27">
     <div class="d num">${d===0?"작년과 같음":(d>0?"+":"")+won(d)+"원"}</div>
     <select data-k="st" aria-label="처리">${["유지","조정","삭제"].map(s=>`<option${s===x.st?" selected":""}>${s}</option>`).join("")}</select>${x.added?`<button data-k="rm">목록에서 빼기</button>`:""}</div>
-    <div class="ev">${ruleBlock(x)}${x.ch.map(([k,m])=>`<div class="c"><span class="chip">2027 ${esc(k)}</span>${esc(m)}</div>`).join("")}${x.ca.map(m=>`<div class="x"><span class="chip w">주의</span>${esc(m)}</div>`).join("")}${optList(x)}</div></div>`}).join(""):`<p class="empty">작년 파일을 올리면 여기에 항목별 근거가 나옵니다.</p>`;
-  let lastD="";$("#miss").innerHTML=miss.length?miss.map(r=>`${dept===ALL&&r.d!==lastD?`<h3 class="grp">${esc(lastD=r.d)}</h3>`:""}<div class="row"><div class="o"><div class="biz">${esc(r.g)} · 부록 ${esc(r.p)} · 담당(추정) ${esc(r.d)}</div><div class="it">${esc(r.n)}</div></div><div class="mid"><button class="pri" data-add="${r.i}">요구서에 추가</button></div><div class="ev"><div>${esc(r.k)}</div><details><summary>지침 원문 보기</summary><pre class="t">${esc(r.t)}</pre></details></div></div>`).join(""):`<p class="empty">이 부서로 묶인 필수 사업은 모두 작년 항목과 연결되었습니다.</p>`;
+    <div class="ev">${ruleBlock(x)}${x.ch.map(([k,m])=>`<div class="c"><span class="chip">2027 ${esc(k)}</span>${esc(m)}</div>`).join("")}${x.ca.map(m=>`<div class="x"><span class="chip w">주의</span>${esc(m)}</div>`).join("")}${optList(x)}</div></div>`}).join(""):`<div class="empty"><p style="margin:0 0 8px"><b>${esc(dept)}</b>${dept===ALL?"":"의"} 작년 예산요구서 파일을 위 \'작년 파일 올리기\'에 올리면 여기에 항목마다 2027 지침 근거가 나옵니다.${dept!=="교육과정부"&&!files.length?" (예시 파일은 교육과정부만 있습니다.)":""}</p><p style="margin:0">파일이 없어도 아래 <a href="#missH">${esc(dept===ALL?"모든 부서":dept)} 필수 편성 사업 ${missing().length}개</a>는 지금 바로 볼 수 있습니다.</p></div>`;
+  $("#missT").textContent=(dept===ALL?"모든 부서":dept)+" — 작년 파일에 없는 필수 편성 사업";let lastD="";$("#miss").innerHTML=miss.length?miss.map(r=>`${dept===ALL&&r.d!==lastD?`<h3 class="grp">${esc(lastD=r.d)}</h3>`:""}<div class="row"><div class="o"><div class="biz">${esc(r.g)} · 부록 ${esc(r.p)} · 담당(추정) ${esc(r.d)}</div><div class="it">${esc(r.n)}</div></div><div class="mid"><button class="pri" data-add="${r.i}">요구서에 추가</button></div><div class="ev"><div>${esc(r.k)}</div><details><summary>지침 원문 보기</summary><pre class="t">${esc(r.t)}</pre></details></div></div>`).join(""):`<p class="empty">이 부서로 묶인 필수 사업은 모두 작년 항목과 연결되었습니다.</p>`;
 }
 function missing(){const got=new Set(items.map(x=>x.match));return deptRules(dept).filter(r=>!got.has(r.i))}
 async function readFile(f){
@@ -287,7 +287,7 @@ function table(){
   const R=items.map((x,i)=>{const r=x.match!=null?RULES[x.match]:null;return[i+1,x.biz,x.item,x.unit??"",x.qty??"",x.cnt??"",x.amt26,x.st==="삭제"?0:+x.amt27||0,(x.st==="삭제"?0:+x.amt27||0)-x.amt26,x.st,x.added?"작년 없음(2027 지침 필수 편성)":`${x.file} / ${x.sheet} / ${x.row}행`,r?`${r.g} ${r.n} (부록 ${r.p})`:"학교 자체(지침 연결 없음)",r?r.k:"",x.ch.map(c=>c[1]).join("\n"),x.ca.join("\n")]});
   return{H,R};
 }
-$("#copy").addEventListener("click",async()=>{const{H,R}=table();const tsv=[H,...R].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");try{await navigator.clipboard.writeText(tsv);$("#msg").textContent="표를 복사했습니다. 엑셀이나 한글 표에 붙여 넣으세요."}catch(e){$("#msg").textContent="복사가 막혔습니다. 내려받기 버튼을 써 주세요."}});
+$("#copy").addEventListener("click",async()=>{const{H,R}=table();const tsv=[H,...R].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");try{await navigator.clipboard.writeText(tsv);$("#msg").textContent="표를 복사했습니다. 엑셀이나 한글 표에 붙여 넣으세요."}catch(e){const t=document.createElement("textarea");t.value=tsv;t.style.cssText="position:fixed;left:-9999px";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}t.remove();$("#msg").textContent=ok?"표를 복사했습니다. 엑셀이나 한글 표에 붙여 넣으세요.":"복사가 막혔습니다. 내려받기 버튼을 써 주세요."}});
 async function makeXlsx(){
   const{H,R}=table(),title=`2027학년도 예산편성 요구서(초안) — ${dept}`;
   if(window.ExcelJS){
@@ -314,7 +314,7 @@ $("#dl").addEventListener("click",async()=>{
   try{
     const data=await makeXlsx(),filename=`2027_예산요구서_초안_${dept.replace(/[·\s]/g,"")}.xlsx`;
     let dl=null;try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(_){}
-    if(!dl){$("#msg").textContent="이 화면에서는 파일 내려받기가 막혀 있습니다. '표 복사'로 엑셀에 붙여 넣어 주세요.";return}
+    if(!dl){const u=URL.createObjectURL(new Blob([data],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$("#msg").textContent=filename+" 을(를) 내려받았습니다.";return}
     try{await dl.save({filename,data})}catch(e){await dl.save({filename,data:new Blob([data],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})})}
     $("#msg").textContent=filename+" 을(를) 내려받았습니다.";
   }catch(e){$("#msg").textContent="내려받지 못했습니다: "+(e&&e.message||e)}
