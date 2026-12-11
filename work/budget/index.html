@@ -267,7 +267,7 @@ $("#file").addEventListener("change",e=>{load(e.target.files);e.target.value=""}
 ["dragover","dragenter"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("on")}));
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("on")}));
 drop.addEventListener("drop",e=>load(e.dataTransfer.files));
-$("#dept").addEventListener("change",e=>{dept=e.target.value;try{localStorage.setItem("bgt-dept",dept)}catch(_){}items.forEach(x=>{if(!x.added&&!x.manual)analyze(x)});render()});
+$("#dept").addEventListener("change",e=>{dept=e.target.value;try{localStorage.setItem("bgt-dept",dept)}catch(_){}if(sampleOn){showSample();return}items.forEach(x=>{if(!x.added&&!x.manual)analyze(x)});render()});
 $("#maps").addEventListener("change",e=>{const t=e.target,f=files[t.dataset.f],s=f&&f.sheets[t.dataset.s];if(!s)return;const k=t.dataset.k;
   if(k==="use")s.use=t.checked;else{s.m=s.m||{hdr:0,map:{}};if(k==="hdr")s.m.hdr=Math.max(0,(+t.value||1)-1);else s.m.map[k]=t.value===""?null:+t.value;s.use=true}
   items=items.filter(x=>x.added||x.file!==f.name||x.sheet!==s.name);build()});
@@ -319,8 +319,12 @@ $("#dl").addEventListener("click",async()=>{
 let tries=0;
 function boot(){
   if(!window.XLSX){if(++tries>80){$("#msg").textContent="엑셀 도구를 불러오지 못했습니다. 새로고침해 주세요.";return}setTimeout(boot,150);return}
-  files=[{name:SAMPLE.name,sheets:[{name:"Sheet1",aoa:SAMPLE.aoa,m:detect(SAMPLE.aoa),use:true}]}];
-  if(dept!=="교육과정부"&&sampleOn){dept="교육과정부";$("#dept").value=dept}
+  if(sampleOn)showSample();
+}
+/* 예시 파일은 교육과정부 것이라 교육과정부를 골랐을 때만 보여 줌. 다른 부서는 빈 목록 + 그 부서의 필수 사업 */
+function showSample(){
+  items=[];
+  files=dept==="교육과정부"&&window.XLSX?[{name:SAMPLE.name,sheets:[{name:"Sheet1",aoa:SAMPLE.aoa,m:detect(SAMPLE.aoa),use:true}]}]:[];
   build();
 }
 render();boot();
