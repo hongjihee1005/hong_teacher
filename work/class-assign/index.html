@@ -225,6 +225,11 @@ details ol{padding-left:1.3em;max-width:80ch}
 .tb{justify-content:flex-start;text-align:left;width:100%;min-width:0}
 .tb em{margin-left:auto;white-space:nowrap}
 .tb .x{margin-left:-4px}
+#sortRow .srt{min-width:min(100%,24em)}
+#sortRow button{min-height:38px;font-size:14px}
+#sortRow button[aria-pressed=true]{background:var(--board);border-color:var(--board);color:var(--boardink);font-weight:700}
+#sortTag{min-height:38px;font-size:14px;width:auto}#sortTag.on{border-color:var(--board);outline:2px solid var(--board)}
+@media(max-width:600px){#sortRow .srt{flex:1 1 100%}#sortTag{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -336,6 +341,7 @@ details ol{padding-left:1.3em;max-width:80ch}
  <div class="card"><div class="scroll"><table id="sum"></table></div><ul class="notes" id="notes"></ul></div>
  <div class="two"><div class="card" id="mxw"></div><div class="card" id="ovw"></div></div>
  <p class="hint">휴대폰에서는 블록 왼쪽 등수 부분을 잡고 끄세요. 눌러서 고른 뒤 다른 반 학생이나 노란 점선 칸을 눌러도 됩니다. 반 위쪽에 이전 반, 특이사항, 쌍둥이 인원이 나오고 옮길 때마다 바뀝니다. 빨간색은 조건을 어긴 곳, 보라색은 같은 반에 이름이 같은 학생입니다.</p>
+ <div class="row" id="sortRow" style="margin:0 0 8px;gap:6px 10px"><span class="help">반 안 정렬</span><span class="btns srt" role="group" aria-label="반 안 정렬"><button type="button" data-sort="cls" aria-pressed="true">이전 반별</button><button type="button" data-sort="rank" aria-pressed="false">등수순</button><button type="button" data-sort="name" aria-pressed="false">이름순</button><button type="button" data-sort="birth" aria-pressed="false">생일순</button></span><select id="sortTag" aria-label="특이사항별로 모으기"><option value="">특이사항별 ▾</option></select></div>
  <div class="row" id="pcRow" style="margin:0 0 10px;gap:6px 12px"><label class="chk" style="min-height:36px"><input type="checkbox" id="pcOn" checked> 이전 반별 색으로 보기</label><span id="pcLeg" class="row" style="gap:4px 10px;font-size:15px"></span></div>
  <div class="board" id="classes"></div>
  <details>
@@ -753,7 +759,7 @@ function render(){
   $('#errs2').innerHTML=(errs.length?`<div class="errbox" style="margin-top:16px"><h3>배정 조건 오류 ${errs.length}건이 남아 있습니다</h3><ul><li><a href="#step-result">3단계에서 확인하기</a></li></ul></div>`:'')+(NB.warn.length?`<div class="errbox" style="margin-top:16px"><h3>번호 확인</h3><ul>${NB.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:'');
   $('#classes').innerHTML=C.map((c,k)=>`<div class="cls${k===selK?' mine':''}${ek[k]?' bad':''}" data-k="${k}"><header><span class="sign">${k+1}반${ek[k]?`<span class="ec">오류 ${ek[k]}</span>`:''}</span><span class="meta">${c.n}명${c.out?` (전출 ${c.out})`:''}, 남 ${c.male} 여 ${c.fem}<br>${avgLabel()} ${c.avg==null?'-':c.avg.toFixed(1)}</span></header>
     <button class="here" type="button" data-k="${k}">여기로 옮기기</button>${clsSummary(c)}
-    <ol>${c.m.sort((a,b)=>(GRK()?gOrd(a)-gOrd(b):0)||a.out-b.out||(CLSMODE?natCmp(a.cur,b.cur)||a.rank-b.rank:a.rank-b.rank)).map((s,i,arr)=>`${GRK()&&(i===0||arr[i-1].gender!==s.gender)?`<li class="gsep">${s.gender?esc(s.gender)+'학생':'성별 미상'} ${arr.filter(x=>x.gender===s.gender).length}명</li>`:''}<li data-id="${s.id}" class="${pcc(s)}${s.id===sel?' sel':''}${why.has(s.id)?' err':''}${s.out?' out':''}${DUPIN.has(s.id)?' dup':''}"><span class="rk">${VNUM?NB.num.get(s.id)+'번':s.out?'전출':(GRK()?esc(s.gender):'')+s.rank+'등'}</span><span class="nm">${esc(s.name)}<span class="g">${esc(s.gender)}${CLSMODE?', 현 '+esc(s.cur):''}</span></span><span class="sc">${VNUM?(s.out?'전출':(GRK()?esc(s.gender):'')+s.rank+'등')+(s.bt&&$('#numOrder').value==='birth'?', '+esc(s.bt):''):s.val==null?'-':MODE==='rank'?'원 '+esc(s.val)+'등':esc(s.val)}</span><span class="tg">${s.tags.map(t=>`<span class="chip" style="background:${tagColor(t)}">${esc(t)}</span>`).join('')}${s.out?'<span class="bdg ob">전출 예정</span>':''}${DUPS.has(s.id)?`<span class="bdg db">${esc(DUPS.get(s.id))}</span>`:''}${combosOf(s,T).length?`<span class="bdg">겹침 ${s.tags.filter(t=>T.includes(t)).length}개</span>`:''}${RU.fix.has(s.id)?`<span class="bdg">${RU.fix.get(s.id)+1}반 고정</span>`:''}${twinOf.has(s.id)?`<span class="bdg">쌍둥이 ${twinOf.get(s.id)}</span>`:''}</span>${why.has(s.id)?`<span class="why">오류: ${esc(why.get(s.id).join(', '))}</span>`:''}</li>`).join('')}</ol></div>`).join('');
+    <ol>${c.m.sort(viewCmp).map((s,i,arr)=>`${GRK()&&(i===0||arr[i-1].gender!==s.gender)?`<li class="gsep">${s.gender?esc(s.gender)+'학생':'성별 미상'} ${arr.filter(x=>x.gender===s.gender).length}명</li>`:''}<li data-id="${s.id}" class="${pcc(s)}${s.id===sel?' sel':''}${why.has(s.id)?' err':''}${s.out?' out':''}${DUPIN.has(s.id)?' dup':''}"><span class="rk">${VNUM?NB.num.get(s.id)+'번':s.out?'전출':(GRK()?esc(s.gender):'')+s.rank+'등'}</span><span class="nm">${esc(s.name)}<span class="g">${esc(s.gender)}${CLSMODE?', 현 '+esc(s.cur):''}</span></span><span class="sc">${VNUM?(s.out?'전출':(GRK()?esc(s.gender):'')+s.rank+'등')+(s.bt&&($('#numOrder').value==='birth'||VSORT==='birth')?', '+esc(s.bt):''):VSORT==='birth'?(s.bt?esc(s.bt):'생일 없음'):s.val==null?'-':MODE==='rank'?'원 '+esc(s.val)+'등':esc(s.val)}</span><span class="tg">${s.tags.map(t=>`<span class="chip" style="background:${tagColor(t)}">${esc(t)}</span>`).join('')}${s.out?'<span class="bdg ob">전출 예정</span>':''}${DUPS.has(s.id)?`<span class="bdg db">${esc(DUPS.get(s.id))}</span>`:''}${combosOf(s,T).length?`<span class="bdg">겹침 ${s.tags.filter(t=>T.includes(t)).length}개</span>`:''}${RU.fix.has(s.id)?`<span class="bdg">${RU.fix.get(s.id)+1}반 고정</span>`:''}${twinOf.has(s.id)?`<span class="bdg">쌍둥이 ${twinOf.get(s.id)}</span>`:''}</span>${why.has(s.id)?`<span class="why">오류: ${esc(why.get(s.id).join(', '))}</span>`:''}</li>`).join('')}</ol></div>`).join('');
   const CBs=[...new Set(C.flatMap(c=>c.cb))].sort();
   $('#ovw').innerHTML=CBs.length?`<div class="mx"><h3>특이사항이 겹치는 학생 (반별 인원)</h3><div class="scroll"><table><thead><tr><th>겹침</th>${C.map((c,k)=>`<th>새 ${k+1}반</th>`).join('')}<th>합계</th></tr></thead><tbody>${CBs.map(x=>{const r=C.map(c=>c.cb.filter(y=>y===x).length);return `<tr><td><b>${esc(x)}</b></td>${r.map(v=>`<td${spread(r)>1?' class="w"':''}>${v}</td>`).join('')}<td>${r.reduce((a,b)=>a+b,0)}</td></tr>`}).join('')}</tbody></table></div></div>`
     :`<p class="hint">특이사항이 2개 이상 겹치는 학생은 없습니다.</p>`;
@@ -761,9 +767,30 @@ function render(){
     $('#mxw').innerHTML=`<div class="mx"><h3>현재 반에서 새 반으로 간 학생 수</h3>${(()=>{const w=Math.max(...M.map(r=>spread(r)));return `<p class="notes"><span class="${w>1?'no':'ok'}">${w>1?'새 반 사이 차이가 '+w+'명인 현재 반이 있습니다.':'모든 현재 반 학생이 새 반마다 1명 이하 차이로 고르게 나뉘었습니다.'}</span></p>`})()}<div class="scroll"><table><thead><tr><th>현재 반</th>${C.map((c,k)=>`<th>새 ${k+1}반</th>`).join('')}<th>합계</th></tr></thead><tbody>${CURS.map((c,i)=>`<tr><td><b>${esc(c)}</b></td>${M[i].map(v=>`<td${spread(M[i])>1?' class="w"':''}>${v}</td>`).join('')}<td>${M[i].reduce((a,b)=>a+b,0)}</td></tr>`).join('')}</tbody></table></div></div>`}
   else $('#mxw').innerHTML='';
   $('#undo').disabled=!undo.length;pill();
-  $('#pcRow').hidden=!HASCLS;$('#pcLeg').innerHTML=$('#pcOn').checked?CURS.map((c,i)=>`<span><i class="pdot pc${i%12}"></i>이전 ${esc(c)} <small class="help">${PCN[i%12]}</small></span>`).join(''):'';
+  sortBtns();$('#pcRow').hidden=!HASCLS;$('#pcLeg').innerHTML=$('#pcOn').checked?CURS.map((c,i)=>`<span><i class="pdot pc${i%12}"></i>이전 ${esc(c)} <small class="help">${PCN[i%12]}</small></span>`).join(''):'';
 }
 
+/* 반 안 정렬(2026-12-11): 기본은 이전 반끼리 모으고(옮겨 온 학생도 같은 이전 반 곁으로), 이름순·생년월일순 단추 */
+let VSORT='cls';
+const vName=(a,b)=>a.name<b.name?-1:a.name>b.name?1:0;
+const vTags=()=>TAGS.filter(t=>t!==OUTT&&S.some(s=>s.tags.includes(t)));
+function viewCmp(a,b){const tg=VSORT.startsWith('tag:')?VSORT.slice(4):null;
+  return (GRK()?gOrd(a)-gOrd(b):0)||a.out-b.out||(
+  tg!=null?(b.tags.includes(tg)-a.tags.includes(tg))||(HASCLS?natCmp(a.cur,b.cur):0)||a.rank-b.rank:
+  VSORT==='name'?vName(a,b):
+  VSORT==='birth'?((a.birth??9e9)-(b.birth??9e9))||vName(a,b):
+  VSORT==='rank'?a.rank-b.rank||vName(a,b):
+  (HASCLS?natCmp(a.cur,b.cur):0)||a.rank-b.rank||vName(a,b))}
+function sortBtns(){const hasB=S.some(s=>s.birth!=null),T=vTags();
+  if(VSORT==='birth'&&!hasB||VSORT==='cls'&&!HASCLS||VSORT.startsWith('tag:')&&!T.includes(VSORT.slice(4)))VSORT=HASCLS?'cls':'rank';
+  document.querySelectorAll('#sortRow [data-sort]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.sort===VSORT));
+    if(b.dataset.sort==='cls')b.hidden=!HASCLS;
+    if(b.dataset.sort==='birth'){b.disabled=!hasB;b.title=hasB?'':'명단에 생년월일 열이 없습니다'}});
+  const sel=$('#sortTag');sel.hidden=!T.length;
+  sel.innerHTML=`<option value="">특이사항별 ▾</option>`+T.map(t=>`<option value="${esc(t)}">${esc(t)} 먼저 모으기</option>`).join('');
+  sel.value=VSORT.startsWith('tag:')?VSORT.slice(4):'';sel.classList.toggle('on',!!sel.value)}
+$('#sortRow').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b||b.disabled)return;VSORT=b.dataset.sort;if(A)render()});
+$('#sortTag').addEventListener('change',e=>{VSORT=e.target.value?'tag:'+e.target.value:(HASCLS?'cls':'rank');if(A)render()});
 const gOrd=s=>s.gender==='남'?0:s.gender==='여'?1:2;
 const PCN=["빨강", "주황", "노랑", "초록", "파랑", "남색", "보라", "하늘", "연두", "분홍", "민트", "살구"];
 const pcc=s=>HASCLS&&$('#pcOn').checked?'pc'+(CURS.indexOf(s.cur)%12):'';
