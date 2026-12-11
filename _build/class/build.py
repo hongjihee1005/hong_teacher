@@ -28,9 +28,9 @@ w=w.replace('<title>우리 반 교실</title>','<title>업무 · 우리 반 교�
 w=w.replace('<h1 id="title">우리 반 교실</h1><p class="sub" id="hello">오늘도 반가워요!</p>','<h1 id="title">업무</h1><p class="sub" id="hello">오늘의 내 업무와 학교 업무</p>',1)
 w=w.replace('<div id="groups"></div>','<section id="workdash" aria-label="오늘의 업무"></section><div id="groups"></div>',1)
 # 업무 도구(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 도구를 더하면 이 줄에 링크를 더함
-w=w.replace('<section id="workdash" aria-label="오늘의 업무"></section>','<section id="workdash" aria-label="오늘의 업무"></section><nav class="wk-tools" aria-label="업무 도구"><a href="class-assign/index.html"><b>🧮 반편성 도우미</b><small>새 학년 반 나누기 · 명단은 이 기기 안에서만</small></a></nav>',1)
+w=w.replace('<section id="workdash" aria-label="오늘의 업무"></section>','<section id="workdash" aria-label="오늘의 업무"></section><nav class="wk-tools" aria-label="업무 도구"><a href="class-assign/index.html"><b>🧮 반편성 도우미</b><small>새 학년 반 나누기 · 명단은 이 기기 안에서만</small></a><a href="budget/index.html"><b>💰 예산요구서 근거 찾기</b><small>작년 요구서 → 2027 지침 근거·초안 · 파일은 이 기기 안에서만</small></a></nav>',1)
 w=w.replace('</head>','<style>.wk-tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 1.4rem}.wk-tools a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:14px;background:var(--card,#fff);border:1px solid rgba(43,74,124,.18);color:inherit;text-decoration:none;min-width:240px}.wk-tools a:hover{border-color:#2B4A7C}.wk-tools b{font-size:1.05em}.wk-tools small{opacity:.7}</style></head>',1)
-assert 'class-assign/index.html' in w
+assert 'class-assign/index.html' in w and 'budget/index.html' in w
 w=w.replace('<p>교실 화면과 학생 기기에서 함께 쓰는 우리 반 바탕화면입니다. 적은 내용은 이 기기에만 저장돼요.</p>','<p>선생님의 오늘 업무를 한눈에 보는 화면입니다. 적은 내용은 이 기기에만 저장돼요(우리 반 교실과 같은 기록).</p>',1)
 assert 'pg-work' in w and 'id="workdash"' in w and 'is-on' in w
 (R/'work').mkdir(exist_ok=True); (R/'work'/'index.html').write_text(w,encoding='utf-8'); print('work/index.html',len(w.encode()),'bytes')
