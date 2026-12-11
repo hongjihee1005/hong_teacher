@@ -1071,4 +1071,4 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 
 - 선생님 요청 '업무 메뉴에 올려줘'. 위 메뉴 '업무'를 펼침으로 바꿈(`apply_theme.py`의 `WORK`: 오늘의 업무 · 반편성 도우미, 펼침 단추 자체에 `hj-tonly` — 선생님 모드에서만 보임), 메인 첫 화면 업무 판(`index.html`의 `section.bn-e`)과 업무 쪽(`_build/class/build.py`가 넣는 `.wk-tools` 줄)에 카드. `TONLY`에 `work/class-assign` 추가.
 - 새 학년 반편성: 명단(엑셀·CSV·한글 HWPX·워드·PDF·붙여넣기)을 읽어 S자 배정, 특이사항 고르게, 고정·분리·쌍둥이·전출 예정, 결과 끌어 옮기기, 명렬표(엑셀·HWPX) 저장. 명단은 브라우저 안에서만 계산(서버 없음). 라이브러리는 cdnjs(SheetJS·JSZip·pdf.js 등).
-- **이 HTML(+`logo.png`)이 원본**(빌드 없음, claude.ai 아티팩트에서 만든 것에 '← 업무' 단추만 더함). 자체 디자인·글꼴(고운돋움)이라 **공통 덮개를 입히지 않음** — `apply_content_theme.py`의 `target()`이 `work/class-assign/`을 뺌(입히면 단계 이름이 사라지고 글자가 안 보였음). 업무 도구를 더하면 `WORK`·`.wk-tools`·`bn-e`에 함께 넣을 것.
+- **이 HTML(+`logo.png`)이 원본**(빌드 없음, claude.ai 아티팩트에서 만든 것에 '← 업무' 단추와 사이트 남색 머리 막대(`.top`, 선생님 요청 2026-12-11 — 나머지 초록 색은 그대로)를 더함). 자체 디자인·글꼴(고운돋움)이라 **공통 덮개를 입히지 않음** — `apply_content_theme.py`의 `target()`이 `work/class-assign/`을 뺌(입히면 단계 이름이 사라지고 글자가 안 보였음). 업무 도구를 더하면 `WORK`·`.wk-tools`·`bn-e`에 함께 넣을 것.
