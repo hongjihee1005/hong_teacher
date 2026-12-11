@@ -14,7 +14,7 @@
    COLOUR white ground, chalkboard green for headers and the active step, pencil yellow only for selection and the main action, crayon colours for tag blocks
    TYPE Gowun Dodum throughout (the teacher chose it to match her logo); Noto Sans KR as fallback
    LAYOUT compact green header, sticky step tabs, one step visible at a time; cards in a grid; phone stacks to one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b1f1d,#e6ebe8);--mut:light-dark(#5f6964,#9aa6a0);--line:light-dark(#dde3df,#2b3430);--soft:light-dark(#f4f7f5,#1a201d);--board:light-dark(#1f4d3a,#1b4232);--boardink:#f3f7f2;--pen:#ffc933;--penink:#2a2100;--ok:light-dark(#1f7a4a,#6fd39d);--okbg:light-dark(#e8f5ed,#15291f);--warn:light-dark(#c8341f,#ff7a63);--warnbg:light-dark(#fdeae6,#3a1d18);--dup:#8a4fd0;--dupbg:light-dark(#f3ebff,#2a2140)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b1f1d,#e6ebe8);--mut:light-dark(#5f6964,#9aa6a0);--line:light-dark(#dde3df,#2b3430);--soft:light-dark(#f4f7f5,#1a201d);--board:light-dark(#1A2E50,#3D5F96);--boardink:#f3f7f2;--pen:#ffc933;--penink:#2a2100;--ok:light-dark(#1f7a4a,#6fd39d);--okbg:light-dark(#e8f5ed,#15291f);--warn:light-dark(#c8341f,#ff7a63);--warnbg:light-dark(#fdeae6,#3a1d18);--dup:#8a4fd0;--dupbg:light-dark(#f3ebff,#2a2140)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -85,7 +85,7 @@ label.f:first-of-type{margin-top:0}
 .opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;line-height:1.35}
 .opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--board);flex:none}
 .opt small{display:block;color:var(--mut);font-size:15px}
-.opt:has(input:checked){border-color:var(--board);background:light-dark(#eef5f0,#17261e)}
+.opt:has(input:checked){border-color:var(--board);background:light-dark(#EEF2F9,#18213A)}
 .chk input[type=text]{width:5.5em;height:auto;min-height:40px;flex:none}
 .chk small.help{font-size:15px}
 @media(max-width:420px){.fg{grid-template-columns:minmax(0,1fr);gap:4px}.fg>label,.fg .lb{margin-top:8px}}
@@ -152,7 +152,7 @@ tfoot td{color:var(--mut);font-size:15px;border-bottom:0}
 .cls{background:var(--soft);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cls header{background:var(--board);color:var(--boardink);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .cls .sign{font-size:28px}
-.cls .meta{font-size:14px;color:#cfe0d6;text-align:right;line-height:1.35}
+.cls .meta{font-size:14px;color:#D5DDEA;text-align:right;line-height:1.35}
 .cls .ec{background:#c8341f;color:#fff;font:500 13px "Gowun Dodum","Noto Sans KR",sans-serif;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
 .cls.bad{border:2px solid var(--warn)}
 .cls .here{display:none;margin:8px 10px 0;width:calc(100% - 20px);justify-content:center;min-height:38px;border:2px dashed var(--pen);background:transparent;font-size:15px}
@@ -208,6 +208,8 @@ details ol{padding-left:1.3em;max-width:80ch}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){.tw{grid-template-columns:minmax(0,1fr) auto}.tw input{grid-column:1/-1}table{font-size:14px}th,td{padding:6px 5px}.next button{flex:1;justify-content:center}.board,.board.wide{grid-template-columns:minmax(0,1fr)}}
 .back{color:inherit;text-decoration:none;font-weight:700;padding:6px 12px;border:1px solid currentColor;border-radius:999px;opacity:.8}.back:hover{opacity:1}
+@media(max-width:600px){.tops{flex-wrap:nowrap;gap:6px;width:100%}.tops .back{padding:3px 9px;font-size:13px;white-space:nowrap;flex:none}.theme{flex:none}.theme button{min-height:28px;padding:0 8px;font-size:12px}.pill{font-size:12px;padding:4px 9px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}} /* 휴대폰: 머리 막대 단추 한 줄(2026-12-11) */
+.pill .ps{display:none}@media(max-width:600px){.pill .pl{display:none}.pill .ps{display:inline}}
 </style>
 </head>
 <body>
@@ -669,9 +671,10 @@ function refresh(){
 }
 function clearRes(){['#sum','#classes','#rosters','#ovw','#mxw','#notes','#errs','#errs2'].forEach(q=>$(q).innerHTML='');$('#rtitle').textContent='배정 결과';
   $('#classes').innerHTML=`<p class="hint">${S.length<2?'1단계에서 명단을 먼저 불러오세요.':'2단계에서 ‘반 배정하기’를 누르면 결과가 여기에 나옵니다.'}</p>`;$('#rosters').innerHTML=$('#classes').innerHTML}
-function pill(){const p=$('#pill');if(!S.length){p.textContent='명단을 불러오세요';p.className='pill';return}
-  let t=`학생 ${S.length}명, ${NC}개 반`,bad=false;if(A){const n=stats().errs.length;t+=n?`, 오류 ${n}건`:', 배정 완료';bad=n>0}else t+=', 배정 전';
-  p.textContent=t;p.className='pill'+(bad?' bad':'')}
+function pill(){const p=$('#pill'),put=(t,sh,c)=>{p.innerHTML=`<span class="pl">${t}</span><span class="ps">${sh}</span>`;p.title=t;p.className='pill'+c};
+  if(!S.length){put('명단을 불러오세요','명단 없음','');return}
+  let t=`학생 ${S.length}명, ${NC}개 반`,sh=`${S.length}명·${NC}반`,bad=false;if(A){const n=stats().errs.length;t+=n?`, 오류 ${n}건`:', 배정 완료';sh+=n?`·오류 ${n}`:'·완료';bad=n>0}else{t+=', 배정 전';sh+='·배정 전'}
+  put(t,sh,bad?' bad':'')}
 const STEPS=['list','rules','result','save'];
 function show(){let h=location.hash.replace('#step-','');if(!STEPS.includes(h))h='list';
   if((h==='result'||h==='save')&&!A&&S.length>=2)run(false);
