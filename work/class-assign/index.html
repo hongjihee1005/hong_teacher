@@ -230,6 +230,7 @@ details ol{padding-left:1.3em;max-width:80ch}
 #sortRow button[aria-pressed=true]{background:var(--board);border-color:var(--board);color:var(--boardink);font-weight:700}
 #sortTag{min-height:38px;font-size:14px;width:auto}#sortTag.on{border-color:var(--board);outline:2px solid var(--board)}
 @media(max-width:600px){#sortRow .srt{flex:1 1 100%;gap:4px}#sortRow .srt>button{font-size:13px;padding:0 2px}#sortTag{flex:1 1 100%}}
+.draft{margin:0 0 14px;padding:12px 16px;border:2px solid var(--pen);border-radius:12px;background:light-dark(#fffbea,#26220f);line-height:1.6}.draft b{margin-right:4px}
 </style>
 </head>
 <body>
@@ -337,6 +338,7 @@ details ol{padding-left:1.3em;max-width:80ch}
 <section class="panel" id="p-result" hidden>
  <div class="phead"><div><h2 id="rtitle">배정 결과</h2><p>학생 블록을 끌어 다른 반에 놓으면 옮겨지고, 다른 학생 위에 놓으면 서로 바뀝니다.</p></div>
   <div class="bar btns stack-m"><button id="undo" type="button" disabled>되돌리기</button><button id="again" type="button">다른 경우로 다시 섞기</button><a class="btn go" href="#step-save">명렬표 저장으로</a></div></div>
+ <div class="draft" role="note"><b>자동 배정 결과는 초안입니다.</b> 이대로 반편성이 끝난 것이 아닙니다. 근무하는 학교의 기준과 학생들의 사정에 맞춰 꼭 다시 편성하고, 학년 협의회나 담임 선생님들과 함께 학생 한 명 한 명의 배정을 확인한 뒤 확정하세요.</div>
  <div id="errs"></div>
  <div class="card"><div class="scroll"><table id="sum"></table></div><ul class="notes" id="notes"></ul></div>
  <div class="two"><div class="card" id="mxw"></div><div class="card" id="ovw"></div></div>
