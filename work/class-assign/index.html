@@ -219,6 +219,12 @@ details ol{padding-left:1.3em;max-width:80ch}
  .btns{display:grid;width:100%}.btns>button,.btns>.btn{padding:0 6px;font-size:14px;white-space:nowrap}
  .btns.stack-m{grid-auto-flow:row}
  .fmt{gap:6px}.fmt span{flex:0 0 calc((100% - 12px)/3);min-width:0;padding:4px 2px;font-size:13px;white-space:nowrap}.fmt .xl{display:none}}
+/* 특이사항 칩 같은 너비(2026-12-11): 칸 맞춤, 이름은 왼쪽·인원은 오른쪽 */
+.zone{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5em),1fr));gap:8px}
+.zone>.help{grid-column:1/-1}
+.tb{justify-content:flex-start;text-align:left;width:100%;min-width:0}
+.tb em{margin-left:auto;white-space:nowrap}
+.tb .x{margin-left:-4px}
 </style>
 </head>
 <body>
