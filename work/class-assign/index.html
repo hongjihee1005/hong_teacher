@@ -210,6 +210,15 @@ details ol{padding-left:1.3em;max-width:80ch}
 .back{color:inherit;text-decoration:none;font-weight:700;padding:6px 12px;border:1px solid currentColor;border-radius:999px;opacity:.8}.back:hover{opacity:1}
 @media(max-width:600px){.tops{flex-wrap:nowrap;gap:6px;width:100%}.tops .back{padding:3px 9px;font-size:13px;white-space:nowrap;flex:none}.theme{flex:none}.theme button{min-height:28px;padding:0 8px;font-size:12px}.pill{font-size:12px;padding:4px 9px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}} /* 휴대폰: 머리 막대 단추 한 줄(2026-12-11) */
 .pill .ps{display:none}@media(max-width:600px){.pill .pl{display:none}.pill .ps{display:inline}}
+/* 단추 묶음 크기 맞춤(2026-12-11): 한 묶음 안 단추는 모두 같은 너비, 휴대폰에서는 줄마다 꽉 차게 */
+.btns{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;max-width:100%;vertical-align:middle}
+.btns>button,.btns>.btn{justify-content:center;text-align:center}
+.drop .btns{margin:0 auto}
+.fmt span{min-width:5.5em;text-align:center}.fmt .xl{font-style:normal}
+@media(max-width:600px){.drop{padding:18px 12px}
+ .btns{display:grid;width:100%}.btns>button,.btns>.btn{padding:0 6px;font-size:14px;white-space:nowrap}
+ .btns.stack-m{grid-auto-flow:row}
+ .fmt{gap:6px}.fmt span{flex:0 0 calc((100% - 12px)/3);min-width:0;padding:4px 2px;font-size:13px;white-space:nowrap}.fmt .xl{display:none}}
 </style>
 </head>
 <body>
@@ -235,8 +244,8 @@ details ol{padding-left:1.3em;max-width:80ch}
   <div class="card">
    <div class="drop" id="drop">
     <h3>파일을 여기에 끌어다 놓으세요</h3>
-    <div class="fmt"><span>엑셀 xlsx, xls</span><span>CSV</span><span>한글 HWPX</span><span>워드 docx</span><span>PDF</span></div>
-    <div class="row" style="justify-content:center"><button id="open" type="button" class="go">파일 열기</button><button id="sample" type="button">예시 명단</button><button id="clear" type="button">비우기</button></div>
+    <div class="fmt"><span>엑셀<i class="xl"> xlsx, xls</i></span><span>CSV</span><span>한글 HWPX</span><span>워드 docx</span><span>PDF</span></div>
+    <div class="btns"><button id="open" type="button" class="go">파일 열기</button><button id="sample" type="button">예시 명단</button><button id="clear" type="button">비우기</button></div>
     <input id="file" type="file" accept=".xlsx,.xls,.xlsm,.csv,.txt,.tsv,.hwpx,.hwp,.docx,.doc,.pdf" hidden>
    </div>
    <label class="f" for="list" style="margin-top:16px">명단 내용 <small class="help" style="display:block;font-weight:400">엑셀이나 한글의 표를 칸째로 복사해 붙여 넣어도 됩니다. 캡처한 그림은 읽을 수 없습니다.</small></label>
@@ -249,7 +258,7 @@ details ol{padding-left:1.3em;max-width:80ch}
    <div class="status" id="status"></div>
    <div id="tagRead"></div>
    <div class="tpl"><b>샘플 명단 양식 내려받기</b><span class="help">이 열 구성 그대로 만든 파일입니다. 예시 학생 대신 실제 명단을 넣고 ‘파일 열기’로 불러오세요.</span>
-     <div class="row"><button type="button" id="tplOne" class="dark">엑셀 (한 시트)</button><button type="button" id="tplPer">엑셀 (반마다 시트)</button><button type="button" id="tplHwp">한글 (HWPX)</button></div></div>
+     <div class="btns stack-m"><button type="button" id="tplOne" class="dark">엑셀 (한 시트)</button><button type="button" id="tplPer">엑셀 (반마다 시트)</button><button type="button" id="tplHwp">한글 (HWPX)</button></div></div>
    <details style="margin-top:14px;border:0;padding:0" open>
     <summary>이렇게 준비하면 잘 읽힙니다</summary>
     <ul class="guide">
@@ -316,7 +325,7 @@ details ol{padding-left:1.3em;max-width:80ch}
 
 <section class="panel" id="p-result" hidden>
  <div class="phead"><div><h2 id="rtitle">배정 결과</h2><p>학생 블록을 끌어 다른 반에 놓으면 옮겨지고, 다른 학생 위에 놓으면 서로 바뀝니다.</p></div>
-  <div class="bar"><button id="undo" type="button" disabled>되돌리기</button><button id="again" type="button">다른 경우로 다시 섞기</button><a class="btn go" href="#step-save">명렬표 저장으로</a></div></div>
+  <div class="bar btns stack-m"><button id="undo" type="button" disabled>되돌리기</button><button id="again" type="button">다른 경우로 다시 섞기</button><a class="btn go" href="#step-save">명렬표 저장으로</a></div></div>
  <div id="errs"></div>
  <div class="card"><div class="scroll"><table id="sum"></table></div><ul class="notes" id="notes"></ul></div>
  <div class="two"><div class="card" id="mxw"></div><div class="card" id="ovw"></div></div>
@@ -370,7 +379,7 @@ details ol{padding-left:1.3em;max-width:80ch}
     <span class="lb">제목</span>
     <div class="row"><label class="chk"><input type="text" id="hYear" aria-label="학년도"> 학년도</label><label class="chk"><input type="text" id="hGrade" aria-label="새 학년" placeholder="예) 5"> 학년</label></div>
     <span class="lb">양식</span>
-    <div><div class="row"><span id="hTplName" class="tplname">기본 샘플 양식</span><button type="button" id="hUp">내 양식 올리기</button><button type="button" id="hReset" hidden>샘플 양식으로 되돌리기</button><button type="button" id="hSample">샘플 양식 내려받기</button></div>
+    <div><div class="row"><span id="hTplName" class="tplname">기본 샘플 양식</span><span class="btns stack-m"><button type="button" id="hUp">내 양식 올리기</button><button type="button" id="hReset" hidden>샘플 양식으로 되돌리기</button><button type="button" id="hSample">샘플 양식 내려받기</button></span></div>
      <div class="help" id="hCols" style="margin-top:4px"></div></div>
    </div>
    <input id="hFile" type="file" accept=".hwpx" hidden>
