@@ -14,7 +14,7 @@
    COLOUR white ground, chalkboard green for headers and the active step, pencil yellow only for selection and the main action, crayon colours for tag blocks
    TYPE Gowun Dodum throughout (the teacher chose it to match her logo); Noto Sans KR as fallback
    LAYOUT compact green header, sticky step tabs, one step visible at a time; cards in a grid; phone stacks to one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b1f1d,#e6ebe8);--mut:light-dark(#5f6964,#9aa6a0);--line:light-dark(#dde3df,#2b3430);--soft:light-dark(#f4f7f5,#1a201d);--board:light-dark(#1A2E50,#3D5F96);--boardink:#f3f7f2;--pen:#ffc933;--penink:#2a2100;--ok:light-dark(#1f7a4a,#6fd39d);--okbg:light-dark(#e8f5ed,#15291f);--warn:light-dark(#c8341f,#ff7a63);--warnbg:light-dark(#fdeae6,#3a1d18);--dup:#8a4fd0;--dupbg:light-dark(#f3ebff,#2a2140)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b1f1d,#e6ebe8);--mut:light-dark(#525b57,#9aa6a0);--line:light-dark(#dde3df,#2b3430);--soft:light-dark(#f4f7f5,#1a201d);--board:light-dark(#1A2E50,#3D5F96);--boardink:#f3f7f2;--pen:#ffc933;--penink:#2a2100;--ok:light-dark(#1f7a4a,#6fd39d);--okbg:light-dark(#e8f5ed,#15291f);--warn:light-dark(#b02a17,#ff7a63);--warnbg:light-dark(#fdeae6,#3a1d18);--dup:#8a4fd0;--dupbg:light-dark(#f3ebff,#2a2140)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -397,7 +397,7 @@ details ol{padding-left:1.3em;max-width:80ch}
 {
 const $=q=>document.querySelector(q);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLORS=['#2f6fde','#1b7d45','#c98200','#7a4fd0','#c2389b','#0e8a8f','#8a5a2b','#475569','#5b7a1e'];
+const COLORS=['#2f6fde','#1b7d45','#9a6400','#7a4fd0','#c2389b','#0b7a7e','#8a5a2b','#475569','#5b7a1e'];
 const YES=/^(o|○|◯|●|v|✓|✔|y|yes|1|예|해당|있음)$/i, NO=/^(x|×|-|0|n|no|아니오|없음|해당없음)$/i;
 let HASCLS=false,CLSMODE=false,CURS=[],S=[],TAGS=[],ACTIVE=new Set(),PAIRS=[],A=null,NC=4,MODE='score',undo=[],sel=null,seed=1;
 
