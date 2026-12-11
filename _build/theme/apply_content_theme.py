@@ -67,6 +67,7 @@ def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git')) or '/_' in rel: return False
     if rel.startswith('class/') and rel != 'class/index.html': return False
+    if rel.startswith('work/class-assign/'): return False   # 반편성 도우미(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음
     if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s: return False   # 옛 주소 안내, 메뉴 페이지
     return '</head>' in s
 

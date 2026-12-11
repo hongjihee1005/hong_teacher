@@ -180,8 +180,10 @@ HERO_ON = re.compile(r'(<main[^>]*>)(\s*)((?:<nav class="crumb".*?</nav>\s*)?<h1
 # 주 메뉴(2026-10-27 선생님 요청으로 묶고 이름 지음): 학년별 수업 · 기초 학습 · 교육 프로그램 · 교실 도구 · 쉬는 시간
 GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
 TOOLS = [('오늘의 교실 산책', 'today/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'), ('유튜브 영상', 'youtube/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'), ('서명 받기', 'sign/index.html')]
+# 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
+WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html')]
 GNAV = [('a', '우리 반 교실', 'class/index.html'), ('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
-        ('dd', '교실 도구', TOOLS), ('a', '쉬는 시간', 'break/index.html'), ('a', '업무', 'work/index.html')]
+        ('dd', '교실 도구', TOOLS), ('a', '쉬는 시간', 'break/index.html'), ('dd', '업무', WORK)]
 # 위치 표시줄에 보이는 묶음 이름도 새 이름으로(폴더·파일 이름은 그대로). 특색교육은 교육 프로그램에 합침.
 RENAME = {'공통': '기초 학습', '기타': '교육 프로그램', '특색교육': '교육 프로그램'}
 
@@ -211,7 +213,7 @@ def hero(s):
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
 # 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
-TONLY = re.compile(r'(class|work|craft|youtube|qr|shorturl|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
+TONLY = re.compile(r'(class|work|work/class-assign|craft|youtube|qr|shorturl|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
 TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
          "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
 
@@ -234,7 +236,7 @@ def topbar(rel):
         if kind == 'a':
             items.append(f'<a class="hj-gl{on}" href="{r(tgt)}">{name}</a>'); continue
         links = ''.join(f'<a href="{r(p)}"' + (' aria-current="true"' if rel.startswith(p.rsplit('/', 1)[0] + '/') else '') + f'>{t}</a>' for t, p in tgt)
-        items.append(f'<div class="hj-dd"><button class="hj-ddb{on}" type="button" aria-expanded="false" aria-controls="hj-ddm{i}">{name}{DOWN}</button>'
+        items.append(f'<div class="hj-dd{" hj-tonly" if tgt is WORK else ""}"><button class="hj-ddb{on}" type="button" aria-expanded="false" aria-controls="hj-ddm{i}">{name}{DOWN}</button>'
                      f'<div class="hj-ddm{" hj-ddm-g" if tgt is GRADES else ""}" id="hj-ddm{i}" hidden>{links}</div></div>')
     return tmark('<!--hj-top-->' + TMODE + '<header class="hj-top"><div class="hj-top-in">'
             f'<a class="hj-brand" href="{r("index.html")}">{MARK}<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a>'
