@@ -202,3 +202,14 @@ T.append(dict(no=5, slug='sugungga', area=GK, ico='🥁', gr='3~6', title='판�
          dict(k='box', q='토끼가 꾀를 내는 장면을 그려 보세요.', mm=52),
          dict(k='write', q='내가 넣고 싶은 추임새를 지어 보세요.', lines=1)],
   sum=['<b>판소리</b>: 소리꾼 한 사람 + 고수(북), 창·아니리·발림, 추임새', '「수궁가」: 토끼와 자라 이야기(별주부전)', '대목: 토끼 화상 · 범 내려온다 · 고고천변', '여러 사람이 배역을 나누면 <b>창극</b>']))
+
+# ── 갈래별로 모으기(2026-12-12 선생님: '오페라를 누르면 다른 오페라들도') — 갈래마다 다섯 편, 번호는 여기서 다시 매김
+from works_opera import T as _OP
+from works_ballet import T as _BA
+from works_musical import T as _MU
+from works_story import T as _ST
+from works_gukak import T as _GK
+_FIRST = {t['area']: t for t in T}
+T = [_FIRST[OP]] + _OP + [_FIRST[BA]] + _BA + [_FIRST[MU]] + _MU + [_FIRST[ST]] + _ST + [_FIRST[GK]] + _GK
+for _i, _t in enumerate(T): _t['no'] = _i + 1
+AREAS = [OP, BA, MU, ST, GK]
