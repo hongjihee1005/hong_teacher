@@ -3223,24 +3223,33 @@ function figSegs(cfg) {
 function numbers(body, api, items, opts = {}) {
   const ins = [];
   const wrap = h("div");
+  /*hj-unit2*/ /* a: [3, 200], units: ["L", "mL"] 이면 '□ L □ mL'처럼 칸을 단위마다 하나씩 */
   items.forEach(it => {
-    const inp = h("input", { type: "number", inputmode: "numeric", style: "width:6em;font-size:1.2em", "aria-label": it.q });
-    ins.push({ inp, a: it.a });
-    wrap.append(h("div", { class: "qitem" }, h("span", { class: "jua" }, it.q + " "), inp, it.unit ? h("span", {}, " " + it.unit) : null));
+    const multi = Array.isArray(it.a);
+    const boxes = (multi ? it.a : [it.a]).map((_, k) => h("input", { type: "number", inputmode: "numeric", style: `width:${multi ? 5 : 6}em;font-size:1.2em`, "aria-label": multi ? `${it.q} ${it.units[k]}` : it.q }));
+    ins.push({ inp: boxes[0], boxes, a: multi ? it.a : [it.a], units: multi ? it.units : null });
+    const row = h("div", { class: "qitem" }, h("span", { class: "jua" }, it.q + " "));
+    boxes.forEach((bx, k) => { row.append(bx); if (multi) row.append(h("span", { class: "jua" }, ` ${it.units[k]} `)); });
+    if (!multi && it.unit) row.append(h("span", {}, " " + it.unit));
+    wrap.append(row);
   });
+  const unitAns = it => Array.isArray(it.a) ? it.a.map((v, k) => `${v} ${it.units[k]}`).join(" ") : `${it.a}${it.unit ? " " + it.unit : ""}`;
+  const shown = x => x.units ? x.boxes.map((bx, k) => `${bx.value} ${x.units[k]}`).join(" ") : x.inp.value;
+  const wrongK = x => x.boxes.findIndex((bx, k) => String(bx.value).trim() === "" || Number(bx.value) !== x.a[k]);
   api.provide && api.provide({
     words: opts.words || [],
-    answers: items.map(it => `${it.q} ${it.a}${it.unit ? " " + it.unit : ""}`)
+    answers: items.map(it => `${it.q} ${unitAns(it)}`)
   });
   body.append(wrap, h("div", { class: "actions" }, h("button", { class: "big", onclick: () => {
     api.tryOnce(); let ok = true;
-    ins.forEach(({ inp, a }) => { const v = Number(inp.value); const good = v === a; inp.style.borderColor = good ? "var(--ok)" : "var(--no)"; if (!good) ok = false; });
-    const given = ins.map(x => x.inp.value).join(", ");
+    ins.forEach(x => x.boxes.forEach((bx, k) => { const good = String(bx.value).trim() !== "" && Number(bx.value) === x.a[k]; bx.style.borderColor = good ? "var(--ok)" : "var(--no)"; if (!good) ok = false; }));
+    const given = ins.map(shown).join(", ");
     if (ok) return api.done(given, opts.ok);
-    const bad = ins.find(({ inp, a }) => Number(inp.value) !== a);
-    const item = items[ins.indexOf(bad)];
-    const why = item && item.why && item.why[String(Number(bad.inp.value))];
-    api.fail(why || opts.bad || "빨간 칸을 다시 계산해 봐요.", given);
+    const bad = ins.find(x => wrongK(x) >= 0);
+    const item = items[ins.indexOf(bad)], k = wrongK(bad);
+    const wm = item && item.why && (bad.units ? (Array.isArray(item.why) ? item.why[k] : null) : item.why);
+    const why = wm && wm[String(Number(bad.boxes[k].value))];
+    api.fail(why || opts.bad || (bad.units ? `빨간 칸을 다시 계산해 봐요. ${bad.units[0]} 칸과 ${bad.units[1]} 칸에 각각 써요.` : "빨간 칸을 다시 계산해 봐요."), given);
   } }, "확인하기")));
 }
 
@@ -3592,7 +3601,7 @@ const LESSONS = [
       { q: "1 L보다 500 mL 더 많은 들이를 바르게 쓴 것은?", o: ["1 L 500 mL", "1500 L"], a: 0 }]) },
     { inst: "단위 사이의 관계를 정리해요.", render: (b, a) => blanks(b, a, ["1 L는 ", { o: ["100 mL", "1000 mL"], a: 1 }, "와 같아요. 1 L보다 ", { o: ["적은", "많은"], a: 0 }, " 양은 mL로 나타내면 편해요."]) },
     { name: "약속하기 — 두 가지로 나타내기", inst: "‘몇 L 몇 mL’와 ‘몇 mL’로 바꾸어 보세요.", render: (b, a) => numbers(b, a, [
-      { q: "2 L = 몇 mL?", a: 2000 }, { q: "1 L 500 mL = 몇 mL?", a: 1500 }, { q: "3200 mL = 3 L 몇 mL?", a: 200 }],
+      { q: "2 L = 몇 mL?", a: 2000 }, { q: "1 L 500 mL = 몇 mL?", a: 1500 }, { q: "3200 mL =", a: [3, 200], units: ["L", "mL"] }],
       { ok: "L와 mL를 자유롭게 바꿀 수 있어요." }) },
     { inst: "알맞은 단위를 골라 보세요.", render: (b, a) => quiz(b, a, [
       { q: "우유갑 하나의 들이에 알맞은 것은?", o: ["200 mL", "200 L"], a: 0 },
@@ -3600,7 +3609,7 @@ const LESSONS = [
       { q: "물약병에 든 물약의 양에 알맞은 것은?", o: ["50 mL", "50 L"], a: 0 }]) }
   ],
   challenge: { inst: "단위를 바꾸어 비교해 보세요.", render: (b, a) => numbers(b, a, [
-    { q: "2 L 700 mL = 몇 mL? ", a: 2700 }, { q: "4050 mL = 4 L 몇 mL? ", a: 50 },
+    { q: "2 L 700 mL = 몇 mL? ", a: 2700 }, { q: "4050 mL =", a: [4, 50], units: ["L", "mL"] },
     { q: "1 L 500 mL와 1400 mL 중 큰 쪽은 몇 mL? ", a: 1500 }],
     { ok: "단위를 같게 맞추면 크기를 비교할 수 있어요." }) }
 },
@@ -3630,14 +3639,14 @@ const LESSONS = [
   summary: "L는 L끼리, mL는 mL끼리 계산해요. mL가 1000이거나 넘으면 1 L로 받아올리고, 모자라면 1 L를 1000 mL로 바꾸어 받아내려요.",
   steps: [
     { name: "같은 단위끼리", inst: "멸치 육수 1 L 300 mL와 다시마 육수 2 L 400 mL를 합해요. L는 L끼리, mL는 mL끼리 더해 보세요.", render: (b, a) => numbers(b, a, [
-      { q: "1 L 300 mL + 2 L 400 mL = 몇 L?", a: 3 }, { q: "그때 mL는?", a: 700 }],
+      { q: "1 L 300 mL + 2 L 400 mL =", a: [3, 700], units: ["L", "mL"] }],
       { ok: "육수는 모두 3 L 700 mL예요." }) },
     { name: "받아올림", inst: "mL가 1000을 넘으면 어떻게 할까요?", render: (b, a) => numbers(b, a, [
-      { q: "1 L 800 mL + 1 L 500 mL 에서 mL끼리 더하면?", a: 1300 }, { q: "1000 mL를 1 L로 올리면 모두 몇 L?", a: 3 }, { q: "남은 mL는?", a: 300 }],
+      { q: "1 L 800 mL + 1 L 500 mL 에서 mL끼리 더하면?", a: 1300 }, { q: "1000 mL를 1 L로 올리면 모두", a: [3, 300], units: ["L", "mL"] }],
       { ok: "3 L 300 mL예요." }) },
     { inst: "계산 방법을 정리해요.", render: (b, a) => blanks(b, a, ["들이의 계산은 ", { o: ["같은 단위끼리", "아무렇게나"], a: 0 }, " 해요. mL가 1000이거나 넘으면 ", { o: ["1 L로 올려요", "그냥 둬요"], a: 0 }, "."]) },
     { name: "약속하기 — 받아내림", inst: "빼기도 해 보세요.", render: (b, a) => numbers(b, a, [
-      { q: "3 L 200 mL − 1 L 500 mL 에서 1 L를 1000 mL로 바꾸면 mL는?", a: 1200 }, { q: "답은 몇 L?", a: 1 }, { q: "그때 mL는?", a: 700 }],
+      { q: "3 L 200 mL − 1 L 500 mL 에서 1 L를 1000 mL로 바꾸면 mL는?", a: 1200 }, { q: "답은", a: [1, 700], units: ["L", "mL"] }],
       { ok: "1 L 700 mL예요." }) },
     { inst: "스스로 계산해 보세요.", render: (b, a) => numbers(b, a, [
       { q: "2 L 400 mL + 1 L 300 mL 는 모두 몇 mL?", a: 3700, why: { "37": "L와 mL를 그냥 붙여 썼어요. 1 L는 1000 mL예요." } },
@@ -3685,7 +3694,7 @@ const LESSONS = [
       { q: "1 kg은 몇 g일까요?", o: ["100 g", "1000 g"], a: 1 },
       { q: "1 kg 500 g은 몇 g과 같을까요?", o: ["150 g", "1500 g"], a: 1 }]) },
     { name: "읽고 쓰기", inst: "단위를 바꾸어 보세요.", render: (b, a) => numbers(b, a, [
-      { q: "3 kg = 몇 g?", a: 3000 }, { q: "2 kg 400 g = 몇 g?", a: 2400 }, { q: "1800 g = 1 kg 몇 g?", a: 800 }],
+      { q: "3 kg = 몇 g?", a: 3000 }, { q: "2 kg 400 g = 몇 g?", a: 2400 }, { q: "1800 g =", a: [1, 800], units: ["kg", "g"] }],
       { ok: "kg과 g을 자유롭게 바꿀 수 있어요." }) },
     { inst: "관계를 정리해요.", render: (b, a) => blanks(b, a, ["1 kg은 ", { o: ["1000 g", "100 g"], a: 0 }, "과 같아요. 아주 무거운 것은 ", { o: ["t(톤)", "mL"], a: 0 }, " 단위를 써요."]) },
     { name: "약속하기 — t 알아보기", inst: "아주 무거운 것의 단위도 알아봐요.", render: (b, a) => quiz(b, a, [
@@ -3732,13 +3741,13 @@ const LESSONS = [
   summary: "kg은 kg끼리, g은 g끼리 계산해요. g이 1000이거나 넘으면 1 kg으로 받아올리고, 모자라면 1 kg을 1000 g으로 바꾸어 받아내려요.",
   steps: [
     { name: "같은 단위끼리", inst: "어묵 2 kg 300 g과 1 kg 400 g을 합해요. kg은 kg끼리, g은 g끼리 더해요.", render: (b, a) => numbers(b, a, [
-      { q: "2 kg 300 g + 1 kg 400 g 은 몇 kg?", a: 3 }, { q: "그때 g은?", a: 700 }], { ok: "어묵은 모두 3 kg 700 g이에요." }) },
+      { q: "2 kg 300 g + 1 kg 400 g =", a: [3, 700], units: ["kg", "g"] }], { ok: "어묵은 모두 3 kg 700 g이에요." }) },
     { name: "받아올림", inst: "g이 1000을 넘을 때예요.", render: (b, a) => numbers(b, a, [
-      { q: "1 kg 700 g + 2 kg 600 g 에서 g끼리 더하면?", a: 1300 }, { q: "1000 g을 1 kg으로 올리면 모두 몇 kg?", a: 4 }, { q: "남은 g은?", a: 300 }],
+      { q: "1 kg 700 g + 2 kg 600 g 에서 g끼리 더하면?", a: 1300 }, { q: "1000 g을 1 kg으로 올리면 모두", a: [4, 300], units: ["kg", "g"] }],
       { ok: "4 kg 300 g이에요." }) },
     { inst: "계산 방법을 정리해요.", render: (b, a) => blanks(b, a, ["무게의 계산도 ", { o: ["같은 단위끼리", "아무렇게나"], a: 0 }, " 해요. g이 1000이거나 넘으면 ", { o: ["1 kg으로 올려요", "그냥 둬요"], a: 0 }, "."]) },
     { name: "약속하기 — 받아내림", inst: "빼기도 해 보세요.", render: (b, a) => numbers(b, a, [
-      { q: "4 kg 200 g − 1 kg 600 g 에서 1 kg을 1000 g으로 바꾸면 g은?", a: 1200 }, { q: "답은 몇 kg?", a: 2 }, { q: "그때 g은?", a: 600 }],
+      { q: "4 kg 200 g − 1 kg 600 g 에서 1 kg을 1000 g으로 바꾸면 g은?", a: 1200 }, { q: "답은", a: [2, 600], units: ["kg", "g"] }],
       { ok: "2 kg 600 g이에요." }) },
     { inst: "스스로 계산해 보세요.", render: (b, a) => numbers(b, a, [
       { q: "1 kg 500 g + 2 kg 800 g 은 모두 몇 g?", a: 4300 },
@@ -3813,7 +3822,7 @@ const LESSONS = [
   steps: [
     { name: "확인 1", inst: "눈금 읽기", render: (b, a) => simBeakerRead(b, a, { items: [{ v: 600 }, { v: 300 }], tip: "눈금을 읽어 보세요." }) },
     { name: "확인 2", inst: "단위 바꾸기", render: (b, a) => numbers(b, a, [
-      { q: "2 L 600 mL = 몇 mL?", a: 2600 }, { q: "3200 g = 3 kg 몇 g?", a: 200 }, { q: "1 t = 몇 kg?", a: 1000 }], { ok: "정확해요!" }) },
+      { q: "2 L 600 mL = 몇 mL?", a: 2600 }, { q: "3200 g =", a: [3, 200], units: ["kg", "g"] }, { q: "1 t = 몇 kg?", a: 1000 }], { ok: "정확해요!" }) },
     { name: "확인 3", inst: "더하기와 빼기", render: (b, a) => numbers(b, a, [
       { q: "1 L 800 mL + 2 L 400 mL 는 모두 몇 mL?", a: 4200 },
       { q: "4 kg 100 g − 1 kg 500 g 은 모두 몇 g?", a: 2600 }], { ok: "받아올림·받아내림까지 정확해요." }) },
