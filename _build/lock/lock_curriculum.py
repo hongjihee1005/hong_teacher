@@ -50,6 +50,8 @@ PLAIN = '''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <footer><p>만든 사람: 초등교사 홍지희</p></footer>
 </main></body></html>'''
 
+UNIFY = '''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="hj-unify">body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif!important;font-size:17px!important;line-height:1.6!important;letter-spacing:-.005em}h1{font-size:clamp(28px,3vw,34px)!important;font-weight:800!important;letter-spacing:-.025em;line-height:1.3!important}p{font-size:17px}.soft{font-size:17px!important}.back{font-size:15px!important;font-weight:600;border-width:1px!important;padding:6px 16px!important}.box{border-width:1px!important;border-radius:18px!important;box-shadow:0 1px 3px rgba(15,28,51,.06)}.go{border-width:1px!important}.go b{font-size:19px!important;font-weight:700!important}.go small{font-size:14.5px!important;opacity:.85}.lock{font-size:15px!important}.lock button{font-size:14px!important;font-weight:700!important;padding:5px 12px!important}input,button{font-family:inherit!important}button{font-size:16px!important}input{font-size:17px!important;border-width:1px!important}button.ghost{border-width:1px!important}footer{font-size:14px!important}</style>'''
+
 CSS = ''':root{--bg:#F2F5FA;--paper:#fff;--ink:#1F2A44;--soft:#4F5B75;--line:#D3DCEB;--acc:#2B4A7C;--bad:#C0392B}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--paper:#18223A;--ink:#EEF2F9;--soft:#AEB9CF;--line:#2B3A5A;--acc:#3D5F96;--bad:#FF8A7A}}
 :root[data-theme="dark"]{--bg:#0F1726;--paper:#18223A;--ink:#EEF2F9;--soft:#AEB9CF;--line:#2B3A5A;--acc:#3D5F96;--bad:#FF8A7A}
@@ -84,7 +86,7 @@ PAGE = '''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>교육과정 길잡이 · 업무 (잠금)</title>
-<style>__CSS__</style></head><body><main>
+<style>__CSS__</style>__UNIFY__</head><body><main>
 <a class="back" href="../index.html">← 업무</a>
 <div class="box">
 <h1>🔒 교육과정 길잡이</h1>
@@ -96,6 +98,7 @@ PAGE = '''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <footer><p>만든 사람: 초등교사 홍지희</p></footer>
 </main>
 <script>
+const UNIFY=__UNIFYJS__;
 const SALT="__SALT__", IT=__IT__, BLOBS="__BLOB__", SK="hj-curri-pw";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open_(pw){
@@ -110,7 +113,7 @@ async function go(pw,quiet){
   if(!(window.crypto&&crypto.subtle)){ m.textContent='이 화면에서는 잠금을 풀 수 없어요. 크롬 브라우저에서 https:// 주소로 열어 주세요.'; return; }
   b.disabled=true; m.style.color='var(--soft)'; m.textContent='여는 중이에요…';
   try{ const h=await open_(pw); try{sessionStorage.setItem(SK,pw)}catch(e){}
-       document.open(); document.write(h); document.close(); }
+       document.open(); document.write(h.replace('</head>',UNIFY+'</head>')); document.close(); }
   catch(e){ try{sessionStorage.removeItem(SK)}catch(_){}
        m.style.color=''; m.textContent=quiet?'':'비밀번호가 맞지 않아요. (입력한 글자: '+pw.length+'글자) 👁 보기로 확인해 보세요.'; b.disabled=false; document.getElementById('pw').select(); }
 }
@@ -120,7 +123,7 @@ let saved=null; try{saved=sessionStorage.getItem(SK)}catch(e){}
 if(saved) go(saved,true); else document.getElementById('pw').focus();
 </script></body></html>
 '''
-page = (PAGE.replace('__CSS__', CSS).replace('__SALT__', b(salt)).replace('__IT__', str(it))
+page = (PAGE.replace('__CSS__', CSS).replace('__UNIFY__', UNIFY).replace('__UNIFYJS__', __import__('json').dumps(UNIFY)).replace('__SALT__', b(salt)).replace('__IT__', str(it))
         .replace('"__BLOB__"', '[' + ','.join('"' + x + '"' for x in blobs) + ']'))
 assert guide not in page and deploy not in page and pw not in page
 OUT.parent.mkdir(parents=True, exist_ok=True)
