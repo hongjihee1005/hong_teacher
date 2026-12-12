@@ -881,3 +881,10 @@ html body main .hj-grp>h2::after,html body main .hj-grp>.sec-h::after{display:no
 @media (min-width:521px) and (max-width:860px){html body main .grid.list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 html body main .grid.list>*{border:0!important;box-shadow:none!important}
 html body{margin:0}
+/* 화면 폭(2026-12-12 선생님: 양옆이 너무 빔 — 화면의 90%, 가장 넓어도 1600px; 1311px 아래는 예전과 같음) */
+html main,html .hj-top-in{max-width:min(1600px,max(1180px,90vw))!important}
+html body main .hj-hero .sub,html body main>p:not([class]),html body main .gsub{max-width:42em!important}
+@media (min-width:1300px){
+ html body main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(.hj-grp>.grid):is(:has(>:nth-child(7)),:has(>:nth-child(4)):not(:has(>:nth-child(5)))){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html body main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(.hj-grp>.grid):has(>:nth-child(5)):not(:has(>:nth-child(7))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body main .hj-grp>.grid:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))!important}}

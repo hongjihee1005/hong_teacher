@@ -250,7 +250,7 @@ canvas{touch-action:none;display:block}
 /* ───── 메뉴와 같은 틀(2026-10-29 선생님 요청): 위 머리 막대 · 남색 제목 띠 · 판 안의 항목 · 남색 꼬리말 ─────
    머리 막대·제목 띠·꼬리말 모양은 build.py가 메뉴 덮개(theme.css)에서 그대로 가져와 아래 자리에 넣음 */
 /*SITECSS*/
-html main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+html main{max-width:min(1600px,max(1180px,90vw));margin:0 auto;padding:0 clamp(16px,3vw,40px)}
 html.m-tv main,html.m-tv .hj-top-in{max-width:1500px}
 .hj-hero .bar{position:static;z-index:auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:24px 0 0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .hj-hero .bar .clock{color:#fff;font-family:var(--body);font-weight:800;letter-spacing:-.03em;font-size:clamp(2.3rem,4.2vw,3.4rem)}

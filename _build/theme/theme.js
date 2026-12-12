@@ -112,3 +112,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(p.n<=4&&(!prev||adj))cur.push(p);else{if(cur.length>1)runs.push(cur);cur=p.n<=4?[p]:[]}});if(cur.length>1)runs.push(cur);
  runs.forEach(function(run){var box=document.createElement('div');box.className='hj-grps';run[0].h.parentNode.insertBefore(box,run[0].h);
   run.forEach(function(p){var s=document.createElement('section');s.className='hj-grp';for(var k=p.i;k<=p.end;k++)s.appendChild(kids[k]);box.appendChild(s)})})})();
+/* 선생님 칸이 빠져 빈 묶음이 되면 그 제목도 숨김 */
+(function(){function go(){document.querySelectorAll('main h2').forEach(function(h){var g=h.nextElementSibling;if(g&&/\bgrid\b/.test(g.className)&&!g.children.length)h.style.display='none'})}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,0)})();
