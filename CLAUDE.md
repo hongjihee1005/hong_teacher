@@ -735,6 +735,13 @@ grade1/ … grade6/
 - 선생님 요청으로 교육 프로그램(`project/index.html`, 독서교육 다음)과 첫 화면 교육 프로그램 판에 '🏆 독서골든벨' 카드. 손으로 고치는 메뉴(고친 뒤 `apply_theme.py`) — 책 카드(지금 「만복이네 떡집」 하나)와 선생님 방 만들기(`?host=1`)·학생 참여하기 링크.
 - 앱은 **따로 저장소 `hongjihee1005/golden-bell-manbok`**(https://hongjihee1005.github.io/golden-bell-manbok/, 원본 `src/`, 빌드 `src/build.js`)에 있음. 새 책을 더하면 그 저장소에 앱을 만들고 이 메뉴에 카드를 더할 것.
 
+### 교육 프로그램 › 창체 자료실 (`project/changche/index.html`, 2026-12-12)
+
+- 선생님 결정: 창체(범교과) 자료는 선생님이 claude.ai 아티팩트 '창체 자료실'에서 만들어 그 안의 자료실에 올리고, 다른 선생님들은 이 사이트에서 **로그인 없이** 보고 내려받음. 교육 프로그램 메뉴(`project/index.html`, 독서골든벨 다음)와 첫 화면 교육 프로그램 판에 '📗 창체 자료실' 카드(모두에게 보임).
+- 화면은 아티팩트와 같은 파일을 씀: `_build/changche/app.html`은 아티팩트 index.html을 그대로 복사한 것이고, `window.HJ_SITE`가 있으면 사이트 판(만들기 탭 없음, Claude 목소리 대신 브라우저 음성, 내려받기는 영어 파일 이름 `changche-<자료 id>-lesson<N>-worksheet|answer|slides|video` — 한글 이름은 브라우저에 따라 'download'로 바뀜, 한글 .hwpx는 압축 없이 바로)으로 움직임. `#<자료 id>`로 그 자료를 바로 엶.
+- 자료 `_build/changche/data/sets.json`(`{"v":1,"at":…,"sets":[…]}`)은 아티팩트 자료 찾기 탭 아래 '사이트용 파일 저장'(담당 선생님만)으로 받은 `changche_sets.json`을 그대로 덮어씀(Claude가 아티팩트 자료를 읽어 넣어도 됨). **선생님이 '사이트에 올려 줘'라고 할 때만 바꿀 것.** 7대 표준안 원문(근거 자료)은 넣지 않음 — 자료에는 새로 쓴 문장과 출처 주소만.
+- **`project/changche/index.html`을 직접 고치지 마세요.** `python3 _build/changche/build.py`(`check`는 점검만: id·학년·차시·학습지/PPT/영상·근거 키·https 출처). 자동 보완 `run_all.py`에도 들어 있음. 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`). 아티팩트 화면을 고치면 그 index.html을 `app.html`로 다시 복사하고 빌드.
+
 ### 교육 프로그램 › 루빅스 큐브 학습관 (`special/cube/`, 2026-12-07)
 
 - `_build/LATER.md`의 계획(방과후 한 학기 20차시·40분)대로 만듦. 교육 프로그램 메뉴(`project/index.html`, 체스 다음)와 첫 화면 '교육 프로그램' 판에 '🧊 루빅스 큐브' 카드 → 메뉴 `special/cube/index.html`(손으로 고치는 메뉴, `apply_theme.py`) → `m1.html`(1마당 3×3 처음 맞추기 1~11차시) · `m2.html`(2마당 더 빠르게 12~15) · `m3.html`(3마당 큐브 넓히기 16~20) + 도구 `helper.html`(큐브 도우미: 펼친 그림에 색 넣기/섞기 기호 → 지금 단계·다음 할 일) · `timer.html`(타이머·다섯 번 평균·그래프·대회 순위표) · `cards.html`(공식 카드·기호 카드·기록표·막힘 진단표·펼친 그림 활동지, 각 A4 1쪽) · `mosaic.html`(모자이크 설계·큐브별 카드 인쇄, 그림 파일은 기기 안에서만).
