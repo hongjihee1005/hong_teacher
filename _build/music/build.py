@@ -57,12 +57,12 @@ def build(i):
     d = dict(t); d['no'] = f"{t['no']:02d}"
     data = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rep = {'{NO}': d['no'], '{TITLE}': t['title'], '{GOAL}': t['goal'], '{AREA}': t['area'], '{ICO}': t['ico'], '{GRTAG}': f'<span class="hj-grtag">추천 {GR[t["no"]]}학년 <small>참고용</small></span>', '{PREV}': prev, '{NEXT}': nxt,
-           '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{DESIGN}': rd(HERE / 'design.css'), '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '초등 음악 교과서의 음악 개념을 주제별로 정리한 자료입니다.'),
            '{GLYPHS}': rd(HERE / 'glyphs.json').strip(), '{ENGINE}': rd(HERE / 'engine.js'), '{APP}': rd(HERE / 'app.js'),
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
     s = rd(HERE / 'page.html')
-    for k in ('{CSS}', '{HEADSNIP}', '{FOOT}', '{GLYPHS}', '{ENGINE}', '{APP}', '{HOMEFRAG}', '{PREV}', '{NEXT}', '{NO}', '{TITLE}', '{GOAL}', '{GRTAG}', '{AREA}', '{ICO}'):
+    for k in ('{DESIGN}', '{CSS}', '{HEADSNIP}', '{FOOT}', '{GLYPHS}', '{ENGINE}', '{APP}', '{HOMEFRAG}', '{PREV}', '{NEXT}', '{NO}', '{TITLE}', '{GOAL}', '{GRTAG}', '{AREA}', '{ICO}'):
         s = s.replace(k, rep[k])
     s = s.replace('{DATA}', data)
     s = s.replace('<nav class="mu-pn">', allnav(i) + '<nav class="mu-pn">', 1)
