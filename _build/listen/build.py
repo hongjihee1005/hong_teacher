@@ -92,12 +92,12 @@ def build(i):
     ], 'app.js')
     rep = {'{NO}': d['no'], '{TITLE}': t['title'], '{BY}': html.escape(t['by']), '{GOAL}': t['goal'], '{AREA}': t['area'], '{ICO}': t['ico'],
            '{GRTAG}': f'<span class="hj-grtag">추천 {t["gr"]}학년 <small>참고용</small></span>', '{PREV}': prev, '{NEXT}': nxt,
-           '{CSS}': rd(MUS / 'page.css') + CSS, '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{DESIGN}': rd(MUS / 'design.css'), '{CSS}': rd(MUS / 'page.css') + CSS, '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '오페라·발레·뮤지컬·이야기 음악·국악 공연을 감상하는 자료입니다.'),
            '{GLYPHS}': rd(MUS / 'glyphs.json').strip(), '{ENGINE}': rd(MUS / 'engine.js'), '{APP}': app,
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
     s = page
-    for k in ('{CSS}', '{HEADSNIP}', '{FOOT}', '{GLYPHS}', '{ENGINE}', '{APP}', '{HOMEFRAG}', '{PREV}', '{NEXT}', '{NO}', '{TITLE}', '{BY}', '{GOAL}', '{GRTAG}', '{AREA}', '{ICO}'):
+    for k in ('{DESIGN}', '{CSS}', '{HEADSNIP}', '{FOOT}', '{GLYPHS}', '{ENGINE}', '{APP}', '{HOMEFRAG}', '{PREV}', '{NEXT}', '{NO}', '{TITLE}', '{BY}', '{GOAL}', '{GRTAG}', '{AREA}', '{ICO}'):
         s = s.replace(k, rep[k])
     s = s.replace('{DATA}', data)
     s = s.replace('<nav class="mu-pn">', allnav(i) + '<nav class="mu-pn">', 1)

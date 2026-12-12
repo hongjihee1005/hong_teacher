@@ -2666,6 +2666,215 @@ window.MT={"no":"20","slug":"orchestra","area":"악기와 합주","ico":"🎼","
 })();
 </script>
 <a id="hj-home" href="../../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
+<style id="hj-mdesign">/* 음악이론·음악 감상실 화면 디자인 B안 '음악회 프로그램북'(2026-12-12 선생님이 디자인팀 시안 셋 중 고름) — 화면에서만(@media screen), 인쇄 활동지는 page.css 그대로. page.html 끝 <style id="hj-mdesign">로 들어가 덮개보다 뒤에 놓임 */
+/* 음악이론·음악 감상실 시안 B — 따뜻한 음악회 프로그램북(2026-12-12)
+   화면에만 씌움(인쇄 활동지 그대로). 무대 머리판 → 막마다 나눈 단원 → 악보 종이 카드 → 티켓 카드 → 커튼콜 핵심 정리 */
+@media screen{
+
+/* ---------- 색 ---------- */
+html:not(#hjm){
+ --mz-page:#F6F0E6;--mz-paper:#FFFDF8;--mz-paper2:#FAF4EA;--mz-line:#E5D9C6;--mz-line2:#D8C8AE;
+ --mz-ink:#221A2E;--mz-soft:#594E5F;--mz-plum:#5B3A9E;--mz-plumbg:#EFE6FA;
+ --mz-stage:#1F1634;--mz-curtain:#5A1F45;--mz-gold:#E7C36C;--mz-goldt:#8A6414;
+ --mz-cream:#FFF7E6;--mz-shadow:rgba(64,36,84,.16);
+ --bg:var(--mz-page);--paper:var(--mz-paper);--ink:var(--mz-ink);--soft:var(--mz-soft);--line:var(--mz-line);--acc2:var(--mz-plumbg)}
+@media (prefers-color-scheme:dark){html:not(#hjm):not([data-theme="light"]){
+ --mz-page:#110E17;--mz-paper:#1B1723;--mz-paper2:#211C2B;--mz-line:#352D44;--mz-line2:#463B58;
+ --mz-ink:#F1EBF6;--mz-soft:#C2B8CE;--mz-plum:#C9B0F7;--mz-plumbg:#2E2445;
+ --mz-stage:#251943;--mz-curtain:#5C2149;--mz-gold:#E7C36C;--mz-goldt:#E7C36C;
+ --mz-cream:#FFF7E6;--mz-shadow:rgba(0,0,0,.45)}}
+html:not(#hjm)[data-theme="dark"]{
+ --mz-page:#110E17;--mz-paper:#1B1723;--mz-paper2:#211C2B;--mz-line:#352D44;--mz-line2:#463B58;
+ --mz-ink:#F1EBF6;--mz-soft:#C2B8CE;--mz-plum:#C9B0F7;--mz-plumbg:#2E2445;
+ --mz-stage:#251943;--mz-curtain:#5C2149;--mz-gold:#E7C36C;--mz-goldt:#E7C36C;
+ --mz-cream:#FFF7E6;--mz-shadow:rgba(0,0,0,.45)}
+
+html:not(#hjm) body{background:var(--mz-page)!important;color:var(--mz-ink)}
+html:not(#hjm) body main{counter-reset:mzact;color:var(--mz-ink)}
+
+/* ---------- 무대 머리판: 영역 · 제목 · 지은이 · 목표 · 단추가 한 판 ---------- */
+html:not(#hjm) body main>:is(p.mu-area,h1,p.ls-by,p.sub,div.mu-top){
+ background-color:var(--mz-stage)!important;margin:0!important;
+ padding-left:clamp(20px,3.6vw,48px)!important;padding-right:clamp(20px,3.6vw,48px)!important;max-width:none!important}
+/* 막 위의 커튼 장식(위쪽 물결 + 금색 테) + 은은한 조명 */
+html:not(#hjm) body main>p.mu-area{
+ border-radius:22px 22px 0 0;padding-top:42px!important;padding-bottom:6px!important;
+ color:var(--mz-gold)!important;font-size:15px!important;font-weight:800!important;letter-spacing:.06em;
+ background-image:
+  radial-gradient(circle at 50% 0,var(--mz-curtain) 12.5px,transparent 13px),
+  radial-gradient(circle at 50% 0,var(--mz-gold) 14px,transparent 14.5px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 15px),
+  linear-gradient(var(--mz-curtain),var(--mz-curtain)),
+  radial-gradient(ellipse 48% 100% at 50% 0,rgba(255,236,190,.13),transparent 100%);
+ background-size:30px 26px,30px 28px,100% 13px,100% 13px,100% 100%;
+ background-repeat:repeat-x,repeat-x,no-repeat,no-repeat,no-repeat;
+ background-position:center 0,center 0,0 0,0 0,0 0}
+html:not(#hjm) body main>p.mu-area .hj-em,html:not(#hjm) body main>p.mu-area svg{color:var(--mz-gold)!important}
+html:not(#hjm) body main>h1{
+ color:var(--mz-cream)!important;font-size:clamp(30px,4.2vw,48px)!important;font-weight:800!important;
+ line-height:1.22!important;letter-spacing:-.02em;padding-top:4px!important;padding-bottom:6px!important}
+html:not(#hjm) body main>p.ls-by{color:#E9D9AE!important;font-size:16px!important;font-weight:600;padding-bottom:8px!important;padding-top:0!important}
+html:not(#hjm) body main>p.ls-by::before{content:"";display:inline-block;width:28px;height:2px;background:var(--mz-gold);vertical-align:.32em;margin-right:10px;opacity:.8}
+html:not(#hjm) body main>p.sub{
+ color:#E4DBEE!important;font-size:clamp(16px,1.5vw,18px)!important;line-height:1.6!important;padding-top:6px!important;padding-bottom:16px!important}
+html:not(#hjm) body main>p.sub .hj-grtag{background:rgba(231,195,108,.14)!important;color:var(--mz-gold)!important;border:1px solid rgba(231,195,108,.5);font-size:14px}
+html:not(#hjm) body main>p.sub .hj-grtag small{color:#DCCDA8!important}
+/* 무대 바닥: 단추 줄 + 아래 조명 + 금색 무대 끝선 */
+html:not(#hjm) body main>div.mu-top{
+ border-radius:0 0 22px 22px;padding-top:4px!important;padding-bottom:26px!important;margin-bottom:26px!important;gap:10px!important;
+ background-image:radial-gradient(ellipse 60% 90% at 50% 120%,rgba(231,195,108,.2),transparent 100%);
+ box-shadow:inset 0 -5px 0 rgba(231,195,108,.55),0 14px 30px -18px rgba(31,22,52,.6)}
+html:not(#hjm) body main>div.mu-top .mu-b{min-height:44px}
+html:not(#hjm) body main>div.mu-top>.mu-b.go{background:var(--mz-gold)!important;border-color:var(--mz-gold)!important;color:#1F1634!important;font-size:16px!important;padding:8px 18px!important;box-shadow:0 6px 16px -8px rgba(231,195,108,.8)}
+html:not(#hjm) body main>div.mu-top>.mu-b.go:hover{filter:brightness(1.06)}
+html:not(#hjm) body main>div.mu-top .mu-pg{border:1.5px dashed rgba(231,195,108,.5)!important;background:rgba(255,255,255,.03)}
+html:not(#hjm) body main>div.mu-top .mu-pg>b{color:#EADFC2!important}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{background:rgba(255,255,255,.07)!important;border:1.5px solid rgba(255,247,230,.32)!important;color:var(--mz-cream)!important;font-size:15px!important}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:focus-visible{border-color:var(--mz-gold)!important;background:rgba(231,195,108,.14)!important}
+html:not(#hjm) body main>div.mu-top .mu-b:focus-visible{outline:3px solid var(--mz-gold);outline-offset:2px}
+
+/* ---------- 차례 막대(좁은 화면) ---------- */
+html:not(#hjm) body main nav.mu-toc{border-bottom:1px solid var(--mz-line);background:color-mix(in srgb,var(--mz-page) 94%,transparent)}
+html:not(#hjm) body main nav.mu-toc a{background:var(--mz-paper);border:1.5px solid var(--mz-line2);color:var(--mz-ink);border-radius:10px;font-size:15px;padding:5px 12px}
+html:not(#hjm) body main nav.mu-toc a.on{background:var(--mz-stage);border-color:var(--mz-stage);color:var(--mz-cream)}
+
+/* ---------- 막(단원) ---------- */
+html:not(#hjm) body main>section[id^="s"]{counter-increment:mzact;margin:38px 0 0}
+html:not(#hjm) body main>section[id^="s"]>h2{
+ display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;border-bottom:0!important;padding:0!important;margin:0 0 16px!important;
+ font-size:clamp(25px,2.7vw,32px)!important;font-weight:800;color:var(--mz-ink);letter-spacing:-.01em}
+html:not(#hjm) body main>section[id^="s"]>h2::before{
+ content:counter(mzact);flex:none;display:grid;place-items:center;min-width:46px;height:46px;padding:0 6px;border-radius:12px;
+ background:var(--mz-stage);color:var(--mz-gold);font:700 21px/1 Georgia,'Times New Roman',serif;letter-spacing:.02em;
+ box-shadow:inset 0 0 0 2px var(--mz-stage),inset 0 0 0 3.5px rgba(231,195,108,.55)}
+html:not(#hjm) body main>section[id^="s"]>h2::after{
+ content:"";flex:1 1 60px;min-width:40px;height:6px;align-self:center;
+ border-top:1.5px solid var(--mz-line2);border-bottom:1.5px solid var(--mz-line2);opacity:.9}
+html:not(#hjm) body main>section[id^="s"]>h2 .hj-em,html:not(#hjm) body main>section[id^="s"]>h2>svg{color:var(--mz-plum)!important}
+html:not(#hjm) body main>section[id^="s"]>h2 small{font-size:15px!important;font-weight:700;color:var(--mz-plum)!important;background:var(--mz-plumbg);border-radius:999px;padding:3px 12px;margin:0!important}
+
+/* ---------- 악보 종이 카드 ---------- */
+html:not(#hjm) body main article.mu-sec{
+ background-color:var(--mz-paper)!important;border:1px solid var(--mz-line)!important;border-radius:18px!important;
+ padding:20px clamp(16px,2.4vw,28px) 22px!important;margin:0 0 16px!important;
+ box-shadow:inset 0 0 0 6px var(--mz-paper),inset 0 0 0 7px color-mix(in srgb,var(--mz-line) 70%,transparent),0 10px 26px -18px var(--mz-shadow);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='56'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23D9C9AE' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23D9C9AE' stop-opacity='.75'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23g)' stroke-width='1.2'%3E%3Cpath d='M0 14h230M0 22h230M0 30h230M0 38h230M0 46h230'/%3E%3C/g%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 22px top 12px}
+html:not(#hjm) body main article.mu-sec h3{position:relative;display:flex;align-items:center;gap:10px;font-size:clamp(21px,2.2vw,25px)!important;font-weight:800;color:var(--mz-ink);margin:0 0 8px!important}
+html:not(#hjm) body main article.mu-sec h3::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);background:var(--mz-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--mz-gold) 25%,transparent)}
+html:not(#hjm) body main .mu-p{color:var(--mz-ink)}
+html:not(#hjm) body main .mu-p b{color:var(--mz-plum)}
+html:not(#hjm) body main .cap{color:var(--mz-soft)!important}
+html:not(#hjm) body main .cap b{color:var(--mz-ink)}
+
+/* 악보 자리: 따뜻한 종이(어두운 모드에서도 밝게 — 악보 잉크가 진함) */
+html:not(#hjm) body main .svgw{background:#FFFCF4!important;border:1px solid #E6D9C2;border-radius:14px!important;padding:6px 12px!important}
+html:not(#hjm) body main .mu-tb .svgw{border:0;background:transparent!important}
+
+/* 단추 */
+html:not(#hjm) body main .mu-b{background:var(--mz-paper);border:1.5px solid var(--mz-line2);color:var(--mz-ink);min-height:42px;transition:border-color .15s,transform .15s,background .15s}
+html:not(#hjm) body main .mu-b:hover,html:not(#hjm) body main .mu-b:focus-visible{border-color:var(--mz-plum);transform:translateY(-1px)}
+html:not(#hjm) body main .mu-b:focus-visible{outline:3px solid color-mix(in srgb,var(--mz-plum) 45%,transparent);outline-offset:1px}
+html:not(#hjm) body main .mu-b.go{background:var(--mz-plum);border-color:var(--mz-plum);color:#fff}
+html:not(#hjm) body main .mu-b[aria-pressed="true"]{background:var(--mz-plumbg);border-color:var(--mz-plum)}
+html:not(#hjm) body main .mu-b.ok{background:#E3F4E9!important;border-color:#2E8B57!important;color:#1F5F3B!important}
+html:not(#hjm) body main .mu-b.no{background:#FBE7E4!important;border-color:#C0392B!important;color:#8E2A20!important}
+@media (prefers-color-scheme:dark){html:not(#hjm):not([data-theme="light"]) body main .mu-b.go{color:#1B1230}}
+html:not(#hjm)[data-theme="dark"] body main .mu-b.go{color:#1B1230}
+
+/* 셈여림 같은 고르기 칸: 작은 표 같은 단추 */
+html:not(#hjm) body main .mu-li{background:var(--mz-paper2);border:1.5px solid var(--mz-line);border-radius:12px;padding:9px 14px;transition:border-color .15s,transform .15s}
+html:not(#hjm) body main .mu-li:hover,html:not(#hjm) body main .mu-li:focus-visible{border-color:var(--mz-plum);transform:translateY(-1px)}
+html:not(#hjm) body main .mu-li b{color:var(--mz-plum)}
+html:not(#hjm) body main .mu-li span{color:var(--mz-ink)}
+html:not(#hjm) body main .mu-li i{color:var(--mz-soft)}
+
+/* 장단 칸 */
+html:not(#hjm) body main .mu-jang .jrow{background:var(--mz-line);padding:3px;border-radius:12px;gap:3px}
+html:not(#hjm) body main .jc{background:var(--mz-paper);border:0;border-radius:8px;color:var(--mz-ink);padding:12px 0}
+html:not(#hjm) body main .jc.b1{box-shadow:inset 0 4px 0 var(--mz-plum);border-left:0}
+html:not(#hjm) body main .jc.on{background:var(--mz-stage);color:var(--mz-gold);box-shadow:inset 0 4px 0 var(--mz-gold)}
+html:not(#hjm) body main .bt{background:var(--mz-paper);border-color:var(--mz-line)}
+html:not(#hjm) body main .bt.on{background:var(--mz-plum);color:#fff}
+
+/* 표: 프로그램북의 출연진 표 */
+html:not(#hjm) body main .mu-tb{border-collapse:separate!important;border-spacing:0;border:1px solid var(--mz-line2);border-radius:12px;overflow:hidden;background:var(--mz-paper)!important;font-size:16.5px}
+html:not(#hjm) body main .mu-tb th,html:not(#hjm) body main .mu-tb td{border:0!important;border-bottom:1px solid var(--mz-line)!important;padding:9px 12px}
+html:not(#hjm) body main .mu-tb th{background:var(--mz-plumbg)!important;color:var(--mz-ink);font-weight:800;border-bottom:2px solid var(--mz-line2)!important}
+html:not(#hjm) body main .mu-tb tr>*+*{border-left:1px solid var(--mz-line)!important}
+html:not(#hjm) body main .mu-tb tbody tr:nth-child(even) td{background:var(--mz-paper2)}
+html:not(#hjm) body main .mu-tb tr:last-child td{border-bottom:0!important}
+
+/* 줄거리: 장면 목록 */
+html:not(#hjm) body main ol.ls-story{list-style:none;padding:0!important;margin:6px 0 0!important;counter-reset:mzsc;display:flex!important;flex-direction:column;gap:0!important}
+html:not(#hjm) body main ol.ls-story>li{counter-increment:mzsc;position:relative;padding:11px 4px 11px 48px;border-bottom:1.5px dashed var(--mz-line)}
+html:not(#hjm) body main ol.ls-story>li:last-child{border-bottom:0}
+html:not(#hjm) body main ol.ls-story>li::before{content:counter(mzsc);position:absolute;left:2px;top:9px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--mz-stage);color:var(--mz-gold);font:700 16px/1 Georgia,serif}
+html:not(#hjm) body main ol.ls-story>li>b:first-child{display:inline-block;min-width:7.5em;margin-right:8px;color:var(--mz-plum)}
+html:not(#hjm) body main .ls-ask{background:var(--mz-plumbg)!important;border-left:4px solid var(--mz-plum)}
+
+/* ---------- 티켓 카드(악기·추천 음악·춤곡) ---------- */
+html:not(#hjm) body main .mu-cards{gap:14px}
+html:not(#hjm) body main .mu-card{
+ position:relative;background-color:var(--mz-paper)!important;border:1px solid var(--mz-line2)!important;border-radius:14px!important;
+ padding:14px 16px 12px 32px!important;
+ background-image:radial-gradient(circle,var(--mz-line2) 1.2px,transparent 1.6px),linear-gradient(var(--cc,var(--mz-plum)),var(--cc,var(--mz-plum)))!important;
+ background-size:3px 9px,14px 100%!important;background-repeat:repeat-y,no-repeat!important;background-position:19px 0,0 0!important;
+ -webkit-mask:radial-gradient(circle 7px at 20px 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 20px 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
+ mask:radial-gradient(circle 7px at 20px 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 20px 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
+ transition:transform .15s}
+html:not(#hjm) body main .mu-card:hover{transform:translateY(-2px)}
+html:not(#hjm) body main .mu-card b{color:var(--mz-plum)}
+html:not(#hjm) body main .mu-card .sub2{color:var(--mz-soft)!important;font-size:14.5px}
+html:not(#hjm) body main .mu-card p{color:var(--mz-ink);font-size:16px}
+html:not(#hjm) body main .mu-yt{color:var(--mz-plum)!important;border-top:1.5px dashed var(--mz-line2);padding-top:9px;margin-top:auto;font-size:14.5px}
+html:not(#hjm) body main .mu-yt:hover{text-decoration:underline}
+
+/* ---------- 확인 문제 ---------- */
+html:not(#hjm) body main .mu-q{background:var(--mz-paper)!important;border:1px solid var(--mz-line)!important;border-radius:16px!important;padding:16px 20px!important;margin:0 0 12px!important;box-shadow:0 8px 20px -18px var(--mz-shadow)}
+html:not(#hjm) body main .mu-q[data-ok]{border-color:#2E8B57!important;box-shadow:inset 5px 0 0 #2E8B57,0 8px 20px -18px var(--mz-shadow)}
+html:not(#hjm) body main .mu-q .qq{font-size:clamp(17px,1.6vw,19px);color:var(--mz-ink)}
+html:not(#hjm) body main .mu-q .qq>b:first-child{display:inline-grid;place-items:center;min-width:32px;height:32px;margin-right:8px;border-radius:50%;background:var(--mz-plumbg);color:var(--mz-plum);font-size:16px}
+html:not(#hjm) body main .mu-q .qopts{gap:8px}
+html:not(#hjm) body main .mu-q .qopts .mu-b{border-radius:12px;padding:8px 16px}
+
+/* ---------- 커튼콜: 핵심 정리 ---------- */
+html:not(#hjm) body main .mu-sum ul{
+ background-color:var(--mz-stage)!important;border:0!important;border-radius:22px!important;color:#EFE7F6!important;
+ padding:46px clamp(22px,3.6vw,48px) 26px calc(clamp(22px,3.6vw,48px) + 1.1em)!important;
+ background-image:radial-gradient(circle at 50% 0,var(--mz-curtain) 12.5px,transparent 13px),radial-gradient(circle at 50% 0,var(--mz-gold) 14px,transparent 14.5px),repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 15px),linear-gradient(var(--mz-curtain),var(--mz-curtain)),radial-gradient(ellipse 60% 70% at 50% 115%,rgba(231,195,108,.18),transparent 100%);
+ background-size:30px 26px,30px 28px,100% 13px,100% 13px,100% 100%;background-repeat:repeat-x,repeat-x,no-repeat,no-repeat,no-repeat;background-position:center 0,center 0,0 0,0 0,0 0;
+ box-shadow:inset 0 -5px 0 rgba(231,195,108,.55),0 14px 30px -18px rgba(31,22,52,.6)}
+html:not(#hjm) body main .mu-sum li{margin:8px 0;font-size:clamp(17px,1.7vw,19px);line-height:1.6}
+html:not(#hjm) body main .mu-sum li::marker{color:var(--mz-gold)}
+html:not(#hjm) body main .mu-sum :is(b,strong){color:var(--mz-gold)!important}
+html:not(#hjm) body main .mu-sum .svgw{margin:6px 0}
+
+/* ---------- 그 밖 ---------- */
+html:not(#hjm) body main .mu-note{color:var(--mz-soft)}
+html:not(#hjm) body main .mu-cmpi{border-color:var(--mz-line2);background:var(--mz-paper2)}
+html:not(#hjm) body main .mu-pn{margin-top:30px}
+html:not(#hjm) body main .mu-pn a{background:var(--mz-paper);border:1.5px solid var(--mz-line2);border-radius:14px;padding:11px 18px;color:var(--mz-ink);box-shadow:0 8px 18px -16px var(--mz-shadow);transition:border-color .15s,transform .15s}
+html:not(#hjm) body main .mu-pn a:hover,html:not(#hjm) body main .mu-pn a:focus-visible{border-color:var(--mz-plum);color:var(--mz-plum);transform:translateY(-1px)}
+html:not(#hjm) body main .mu-sheetv{border-color:var(--mz-line2)}
+
+
+/* 어두운 모드: 종이의 오선 무늬를 더 옅게 */
+@media (prefers-color-scheme:dark){html:not(#hjm):not([data-theme="light"]) body main article.mu-sec{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='56'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23B9A6D6' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23B9A6D6' stop-opacity='.22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23g)' stroke-width='1.2'%3E%3Cpath d='M0 14h230M0 22h230M0 30h230M0 38h230M0 46h230'/%3E%3C/g%3E%3C/svg%3E")!important}}
+html:not(#hjm)[data-theme="dark"] body main article.mu-sec{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='56'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23B9A6D6' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23B9A6D6' stop-opacity='.22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23g)' stroke-width='1.2'%3E%3Cpath d='M0 14h230M0 22h230M0 30h230M0 38h230M0 46h230'/%3E%3C/g%3E%3C/svg%3E")!important}
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width:620px){
+ html:not(#hjm) body main>:is(p.mu-area,h1,p.ls-by,p.sub,div.mu-top){padding-left:18px!important;padding-right:18px!important}
+ html:not(#hjm) body main>p.mu-area{border-radius:18px 18px 0 0;padding-top:36px!important;font-size:14px!important;background-size:24px 22px,24px 24px,100% 11px,100% 11px,100% 100%}
+ html:not(#hjm) body main>div.mu-top{border-radius:0 0 18px 18px;padding-bottom:20px!important}
+ html:not(#hjm) body main>section[id^="s"]>h2::before{min-width:38px;height:38px;font-size:18px;border-radius:10px}
+ html:not(#hjm) body main article.mu-sec{background-size:150px auto;padding:16px 15px 18px!important}
+ html:not(#hjm) body main ol.ls-story>li>b:first-child{display:block;min-width:0}
+ html:not(#hjm) body main .mu-sum ul{padding-top:40px!important;background-size:24px 22px,24px 24px,100% 11px,100% 11px,100% 100%}
+}
+}
+</style>
 <!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
 var I={stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',play:'<path d="M7 4.8v14.4L19 12Z" fill="currentColor"/>',pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/>',house:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>',
