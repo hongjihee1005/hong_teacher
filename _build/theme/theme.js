@@ -115,3 +115,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 선생님 칸이 빠져 빈 묶음이 되면 그 제목도 숨김 */
 (function(){function go(){document.querySelectorAll('main h2').forEach(function(h){var g=h.nextElementSibling;if(g&&/\bgrid\b/.test(g.className)&&!g.children.length)h.style.display='none'})}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,0)})();
+/* 학년만 늘어선 메뉴(2026-12-12 선생님: 큰 숫자 옆 '학년'만 어색) → 학년 카드 판 */
+(function(){function go(){document.querySelectorAll('main .grid:not(.six):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.hj-grades)').forEach(function(g){
+ var cs=[].filter.call(g.children,function(c){return c.matches('a.card,div.card')&&!c.classList.contains('hj-tonly')});if(cs.length<3)return;
+ if(!cs.every(function(c){var n=c.querySelector('.nm'),t=n?n.textContent.trim():'';return /^\d학년$/.test(t)||(t==='학년'&&c.querySelector('.hj-gn'))}))return;
+ g.classList.add('hj-grades');cs.forEach(function(c){var m=c.querySelector('small');if(m)m.innerHTML=m.innerHTML.replace(/ · /g,'\u00a0· ')})})}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,0);addEventListener('load',go)})();
+/* 묶음 설명을 제목 옆으로(2026-12-12 선생님): h2 바로 뒤 p.gsub를 h2 안 오른쪽 글로 — 자리가 모자라면 h2가 줄을 바꿔 아래로 */
+(function(){document.querySelectorAll('main h2').forEach(function(h){var p=h.nextElementSibling;if(!p||!p.matches('p.gsub')||h.querySelector('.hj-hd'))return;
+ var s=document.createElement('span');s.className='hj-hd';s.innerHTML=p.innerHTML;h.appendChild(s);p.remove()})})();
+/* 설명 글은 문장 사이에서만 줄바꿈(2026-12-12 선생님: 중간에 끊어지지 않게) — 문장마다 span.hj-sen(inline-block), 한 줄보다 긴 문장만 안에서 줄을 바꿈 */
+(function(){var END=/([가-힣)」』"”'’]\.|[!?])(\s+)/g;
+function go(el){if(el.dataset.sen||el.querySelector('input,button,select,textarea,.card,.hj-sen'))return;el.dataset.sen='1';
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n,cuts=[];
+ while(n=w.nextNode()){if(n.nodeType===1){if(n.tagName==='BR')cuts.push({br:n});continue}var m;END.lastIndex=0;while(m=END.exec(n.nodeValue))cuts.push({node:n,end:m.index+m[1].length,off:m.index+m[0].length})}
+ if(!cuts.length)return;var pts=[{start:true}].concat(cuts);
+ for(var i=pts.length-1;i>=0;i--){var r=document.createRange();
+  if(i===0)r.setStart(el,0);else if(pts[i].br)r.setStartAfter(pts[i].br);else r.setStart(pts[i].node,pts[i].off);
+  if(i===pts.length-1)r.setEnd(el,el.childNodes.length);else if(pts[i+1].br)r.setEndBefore(pts[i+1].br);else r.setEnd(pts[i+1].node,pts[i+1].end);
+  if(!r.toString().trim())continue;var s=document.createElement('span');s.className='hj-sen';s.appendChild(r.extractContents());r.insertNode(s)}}
+function run(){document.querySelectorAll('main .hj-hero .sub,main .hj-hd,main p:not(.hjfoot p)').forEach(function(e){if(e.closest('.card,.room,.hjfoot,.hj-gold,.today-strip'))return;go(e)})}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run)})();
+/* 꼬리말 '만든 사람' 줄 숨김 표시 */
+(function(){document.querySelectorAll('main>.hjfoot>p').forEach(function(p){if(/^\s*만든 사람/.test(p.textContent))p.classList.add('hj-made')})})();

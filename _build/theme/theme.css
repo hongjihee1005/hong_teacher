@@ -883,8 +883,68 @@ html body main .grid.list>*{border:0!important;box-shadow:none!important}
 html body{margin:0}
 /* 화면 폭(2026-12-12 선생님: 양옆이 너무 빔 — 화면의 90%, 가장 넓어도 1600px; 1311px 아래는 예전과 같음) */
 html main,html .hj-top-in{max-width:min(1600px,max(1180px,90vw))!important}
-html body main .hj-hero .sub,html body main>p:not([class]),html body main .gsub{max-width:42em!important}
+html body main .hj-hero .sub,html body main>p:not([class]),html body main .gsub{max-width:none!important}
 @media (min-width:1300px){
  html body main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(.hj-grp>.grid):is(:has(>:nth-child(7)),:has(>:nth-child(4)):not(:has(>:nth-child(5)))){grid-template-columns:repeat(4,minmax(0,1fr))!important}
  html body main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(.hj-grp>.grid):has(>:nth-child(5)):not(:has(>:nth-child(7))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
  html body main .hj-grp>.grid:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* 학년만 늘어선 메뉴: '1학년'을 한 덩어리로, 설명을 보이는 학년 카드 판 */
+html:not(#hjz) body main .grid.hj-grades{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+@media (max-width:1100px){html:not(#hjz) body main .grid.hj-grades{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:560px){html:not(#hjz) body main .grid.hj-grades{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+html:not(#hjz) body main .grid.hj-grades>.card.card{position:relative;display:flex!important;flex-flow:row wrap!important;align-items:baseline!important;align-content:flex-start;gap:8px 0!important;min-height:150px;padding:22px 20px 44px!important;background:var(--paper,#fff)!important;border:1px solid var(--line,#E3E0D8)!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(15,28,51,.05)!important;transition:border-color .15s,transform .15s,box-shadow .15s}
+html:not(#hjz) body main .grid.hj-grades>a.card.card:hover{border-color:var(--ink,#141A26)!important;transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,28,51,.10)!important}
+html:not(#hjz) body main .grid.hj-grades>.card .ico.ico{display:inline-block!important;width:auto!important;height:auto!important;min-width:0!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;color:var(--ink,#141A26)!important}
+html:not(#hjz) body main .grid.hj-grades>.card .ico .hj-gn{font-size:clamp(22px,1.8vw,26px)!important;font-weight:800!important;letter-spacing:-.02em;line-height:1.2;font-family:inherit!important}
+html:not(#hjz) body main .grid.hj-grades>.card .nm.nm{display:inline!important;font-size:clamp(22px,1.8vw,26px)!important;font-weight:800!important;letter-spacing:-.02em;line-height:1.2!important;margin:0!important;white-space:nowrap;color:var(--ink,#141A26)!important}
+html:not(#hjz) body main .grid.hj-grades>.card small{display:block!important;flex:0 0 100%!important;margin:0!important;font-size:var(--t-sm,14.5px)!important;line-height:1.5!important;color:var(--soft,#4B5465)!important;text-wrap:pretty}
+html:not(#hjz) body main .grid.hj-grades>.card::after{content:"→"!important;display:block!important;opacity:1!important;position:absolute;right:18px;bottom:14px;font-size:18px;color:var(--muted,#8A90A0);transition:transform .15s}
+html:not(#hjz) body main .grid.hj-grades>a.card:hover::after{transform:translateX(3px);color:var(--ink,#141A26)}
+html:not(#hjz) body main .grid.hj-grades>.card .hj-sub,html:not(#hjz) body main .grid.hj-grades>.card .hj-dd{display:none!important}
+/* 펼침 단추가 없는 항목은 오른쪽 자리를 비워 두지 않음(이름이 좁게 꺾이던 것) */
+html:not(#hjz) body main .grid>a.room:not(.wide),html:not(#hjz) body main .grid>div.room:not(.wide){padding-right:18px!important}
+/* 첫 화면 남색 띠 줄이기(2026-12-12 선생님): '초등교사 홍지희' 제목·소개는 화면에서 숨기고(머리 막대에 이름이 있음) 오늘의 한 줄만 */
+html:not(#hjz) body main .hj-hero:has(.today-strip) h1,html:not(#hjz) body main .hj-hero:has(.today-strip) .sub{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+html:not(#hjz) body main .hj-hero:has(.today-strip){padding-top:22px!important;padding-bottom:22px!important}
+html:not(#hjz) body main .hj-hero:has(.today-strip) .today-strip{margin-top:0!important}
+html:not(#hjz) body main .hj-hero .today-strip .ts-chip{padding-top:9px!important;padding-bottom:9px!important;min-height:0!important}
+html:not(#hjz) body main .hj-hero .today-strip .ts-chip i{width:34px!important;height:34px!important}
+html:not(#hjz) body main .hj-hero .today-strip .ts-go{margin-top:12px!important}
+/* 제목 옆 설명(2026-12-12 선생님): 쪽 제목 옆에 소개 글, 묶음 제목 옆에 묶음 설명 — 자리가 모자라면 아래 줄 */
+html:not(#hjz) body main .hj-hero-in:not(:has(.today-strip))>h1{display:inline-flex!important;vertical-align:baseline;margin-right:22px!important}
+html:not(#hjz) body main .hj-hero-in:not(:has(.today-strip))>h1+.sub{display:inline-block!important;vertical-align:baseline;margin-top:6px!important}
+html:not(#hjz) body main h2:has(>.hj-hd){flex-wrap:wrap!important;align-items:baseline!important;column-gap:16px!important;row-gap:4px!important}
+html:not(#hjz) body main h2>.hj-hd{font-size:var(--t-body,16px)!important;font-weight:500!important;letter-spacing:0!important;color:var(--soft,#4B5465)!important;line-height:1.5}
+html:not(#hjz) body main .hj-hero .today-strip .ts-chips{border-top:0!important}
+/* 남색 띠·꼬리말 높이 줄이기(2026-12-12 선생님) */
+html:not(#hjz) body main .hj-hero:not(:has(.today-strip)){padding-top:clamp(16px,1.8vw,22px)!important;padding-bottom:clamp(20px,2.2vw,28px)!important}
+html:not(#hjz) body main .hj-hero .crumb{margin-bottom:6px!important}
+html:not(#hjz) body main>.hjfoot{padding-top:22px!important;padding-bottom:24px!important;margin-top:clamp(40px,4.5vw,64px)!important;font-size:14px!important;line-height:1.6!important}
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-tbr{display:none!important}
+html:not(#hjz) body main>.hjfoot .hj-fb{flex-wrap:nowrap!important;gap:11px!important}
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-tbtn{margin:0 0 0 6px!important;padding:4px 11px!important}
+@media (min-width:861px){
+ html:not(#hjz) body main>.hjfoot{grid-template-columns:auto minmax(0,1fr) auto!important;column-gap:40px!important;align-items:center!important}
+ html:not(#hjz) body main>.hjfoot .hj-fb{grid-row:1/span 6!important;align-self:center}
+ html:not(#hjz) body main>.hjfoot>.hj-contact{grid-column:3!important;grid-row:1/span 6!important;align-self:center;margin:0!important;flex-wrap:nowrap}}
+@media (max-width:860px){html:not(#hjz) body main>.hjfoot{grid-template-columns:1fr!important}html:not(#hjz) body main>.hjfoot>*{grid-column:1!important;grid-row:auto!important}html:not(#hjz) body main>.hjfoot .hj-fb{margin-bottom:8px}html:not(#hjz) body main>.hjfoot>.hj-contact{margin-top:8px!important}}
+html .hj-sen{display:inline-block;max-width:100%;vertical-align:baseline}
+/* 꼬리말 간단히(2026-12-12 선생님: 위아래 모두 '초등교사 홍지희'라 겹침) — 작은 로고 · 선생님 단추 · 설명 · 이메일 · 유튜브 아이콘 */
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-bt{display:none!important}
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-mark{width:30px!important;height:30px!important;font-size:14px!important;border-radius:9px!important}
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-tbtn{margin:0 0 0 4px!important;padding:6px 14px!important;font-size:14px!important;font-weight:700!important;color:#fff!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important}
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-tbtn:hover{background:rgba(255,255,255,.22)!important}
+html:not(#hjz) body main>.hjfoot .hj-made{display:none!important}
+html:not(#hjz) body main>.hjfoot .hj-contact a[href*="youtube"]{padding-left:10px!important;padding-right:10px!important;gap:0!important}
+html:not(#hjz) body main>.hjfoot .hj-contact a[href*="youtube"] span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+html:not(#hjz) body main :is(.hj-hero .sub,.hj-hero p,p.gsub,.hj-hd,.td-note),html:not(#hjz) body main>p,html:not(#hjz) body main .hj-grp>p{max-width:none!important}
+html:not(#hjz) body main h2:has(>.hj-hd){display:flex!important}
+/* 꼬리말 더 얇게(2026-12-12 선생님: 동그란 단추들이 촌스러움) — 선생님 단추만 테두리, 이메일·유튜브는 글자·아이콘 링크 */
+html:not(#hjz) body main>.hjfoot{padding-top:14px!important;padding-bottom:14px!important;font-size:13.5px!important}
+html:not(#hjz) body main>.hjfoot .hj-contact a{border:0!important;background:none!important;box-shadow:none!important;padding:4px 2px!important;min-height:0!important;color:var(--on-navy2,#B9C3D6)!important;font-size:13.5px!important}
+html:not(#hjz) body main>.hjfoot .hj-contact a:hover{color:#fff!important;text-decoration:underline}
+html:not(#hjz) body main>.hjfoot .hj-contact{gap:18px!important}
+html:not(#hjz) body main>.hjfoot .hj-contact a svg{width:18px!important;height:18px!important}
+html:not(#hjz) body main>.hjfoot .hj-contact a[href*="youtube"] svg{width:22px!important;height:22px!important}
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-mark{width:26px!important;height:26px!important;font-size:13px!important;border-radius:8px!important}
+html:not(#hjz) body main>.hjfoot .hj-fb .hj-tbtn{padding:4px 12px!important;font-size:13px!important}
