@@ -1509,3 +1509,10 @@ html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades .card.room>.nm,html
 html:not(#hjz):not(#hjy):not(#hjx) body main .grid>a.card:not(.room){background-image:none!important}
 html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades .card.room>.hj-mt{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-width:0!important}
 @media (min-width:1100px){html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* 꼬리말은 내용이 짧아도 화면 맨 아래에(2026-12-12 선생님) — 위 '꼬리말 높이 줄이기'의 margin-top이 margin-top:auto를 덮던 것 */
+html:not(#hjz):not(#hjy):not(#hjx) body main:has(>.hjfoot)>.hjfoot{margin-top:auto!important}
+html:not(#hjz) body main:has(>.hjfoot)::after{height:clamp(40px,4.5vw,64px)!important}
+/* 첫 화면 업무 판은 좁아 한 칸 목록(2026-12-12 선생님: '예산요구/서'처럼 낱말이 끊김) */
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-e .grid.grid{grid-template-columns:minmax(0,1fr)!important}
+/* 메뉴 항목 이름은 낱말 가운데서 끊지 않음 */
+html body main .grid .room .nm{overflow-wrap:normal!important;word-break:keep-all!important}
