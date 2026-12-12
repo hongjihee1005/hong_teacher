@@ -823,3 +823,61 @@ html .hj-hero h1,html main h2{text-wrap:balance}
  html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* ───────── 글자 단계 통일(2026-12-12 선생님: '메인 다음 화면은 글씨가 너무 큼 — 사이트 전체 글자 크기를 단계별로 통일, 외톨이 낱말·어색하게 끊긴 줄 없게')
+   기준은 첫 화면. 단계: 제목 --t1 · 소개 --t-lead · 묶음 제목 --t2 · 소제목 --t3 · 항목 이름 --t-item · 본문 --t-body · 작은 글 --t-sm · 꼬리표 --t-xs.
+   메뉴 쪽(이 파일)과 자료 쪽(content.css 끝)이 같은 값을 씀 — 값을 바꾸면 두 곳 모두. 첫 화면 학년 길잡이(hd-)·기초 학습 판(hj-bento)은 원래 값이 기준이라 건드리지 않음. */
+:root{--t1:clamp(30px,3.3vw,42px);--t-lead:clamp(16px,1.4vw,18px);--t2:clamp(19px,1.75vw,22px);--t3:clamp(17px,1.45vw,19px);
+ --t-item:clamp(16px,1.35vw,18px);--t-body:clamp(15.5px,1.3vw,17px);--t-sm:clamp(13.5px,1.1vw,14.5px);--t-xs:13px}
+html body main h1,html body .hj-hero h1{font-size:var(--t1)!important;line-height:1.25}
+html body .hj-hero .sub,html body main>.sub,html body main>p.sub{font-size:var(--t-lead)!important;line-height:1.65}
+html body main>h2:not(.u-toggle),html body main>.sec-h,html body main section>h2,html body main .duo>section>h2{font-size:var(--t2)!important}
+html body main h3{font-size:var(--t3)!important}
+html body .crumb{font-size:var(--t-sm)!important}
+html body main .gsub,html body main>p:not(.sub),html body main .card .de,html body main .info .v,html body main .verify{font-size:var(--t-body)!important}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room .nm,html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid) .card.card .nm{font-size:var(--t-item)!important;font-weight:750!important}
+/* 아이콘 단계(같은 뜻은 icons.js의 같은 선 아이콘, 크기는 단계마다 한 값): 쪽 제목 칸 --i1 58 · 과목 칸 --i2 46 · 메뉴 항목 --i3 40 · 칩·단추 안 --i4 28 */
+:root{--i1:58px;--i2:46px;--i3:40px;--i4:28px}
+html body main .grid .room.room .ico,html body main .hj-bento .grid .room .ico{width:var(--i3)!important;height:var(--i3)!important;font-size:21px!important;border-radius:50%}
+html body main .grid .room.room .ico svg,html body main .hj-bento .grid .room .ico svg{width:21px!important;height:21px!important}
+html body main .room small,html body main .card small,html body main .hj-mt{font-size:var(--t-sm)!important}
+html body main .unit summary,html body main .u-toggle,html body main .unit>h2,html body main .unit .uh{font-size:var(--t3)!important}
+html body main .u-chip,html body main .tab,html body main .ubtn,html body main .r-item,html body main .info .k{font-size:var(--t-sm)!important}
+html body main .tag,html body main .cnt-b,html body main .u-cnt,html body main .legend span{font-size:var(--t-xs)!important}
+html body .hjfoot{font-size:var(--t-sm)!important}
+@media (min-width:1700px){html main .grid .room.room .nm{font-size:var(--t-item)!important}html main .grid .room.room .ico{width:var(--i3)!important;height:var(--i3)!important}
+ html main>.sec-h,html main .duo>section>h2{font-size:var(--t2)!important}}
+/* 줄바꿈: 낱말 가운데서 끊지 않고(keep-all), 마지막 줄에 한두 글자만 남지 않게(pretty), 제목은 줄 길이를 고르게(balance) */
+html body{word-break:keep-all;overflow-wrap:break-word}
+html body :is(h1,h2,h3,h4,.nm,.sec-h,.hd-nm,.ts-q,.td-q){text-wrap:balance}
+html body :is(p,li,dd,dt,small,.sub,.gsub,.de,figcaption,blockquote,label,.hj-mt){text-wrap:pretty}
+/* 빈 여백 줄이기(2026-12-12 선생님: '빈 여백이 너무 많지 않아? 전체 디자인과 배치도 확인'):
+   항목이 4개 이하인 묶음이 이어지면 theme.js가 두 묶음씩 나란히(.hj-grps) 놓음 — 2개짜리 묶음이 화면 폭 전체를 차지해 오른쪽이 비던 것.
+   묶음 사이 간격·제목 띠 아래 첫 간격도 줄임. */
+html body main>h2:not(.u-toggle),html body main>.sec-h,html body main .duo>section>h2{margin:30px 0 12px!important}
+html body main>.hj-hero+h2,html body main>.hj-hero+.sec-h,html body main>.hj-hero+.hj-grps{margin-top:8px!important}
+html body main .hj-grps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;margin:30px 0 0;align-items:start}
+html body main>.hj-hero+.hj-grps{margin-top:8px}
+html body main .hj-grp{min-width:0;display:flex;flex-direction:column}
+html body main .hj-grp>h2,html body main .hj-grp>.sec-h{margin:0 0 12px!important}
+html body main .hj-grp>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:0!important;flex:1}
+html body main .hj-grp>.grid:not(:has(>:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+@media (max-width:860px){html body main .hj-grps{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:520px){html body main .hj-grp>.grid{grid-template-columns:minmax(0,1fr)!important}}
+/* 판 안 항목 높이: 84px → 64px(아이콘 40px에 맞춤). 첫 화면 학년 길잡이·기초 학습 판은 따로 정함 */
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.room.room,html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.rw>.room.room{min-height:64px!important;padding-top:12px!important;padding-bottom:12px!important}
+/* 판 안 항목 모양 하나로(2026-12-12): 아이콘 왼쪽 + 이름, 이름 아래 작은 설명(개수·추천 학년). 아이콘이 위·옆으로 섞이거나
+   이름 옆 설명 때문에 '사고력 / 수학'처럼 이름이 꺾이던 것, 항목 사이 끊긴 가로줄을 없앰 */
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide){display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;column-gap:14px!important;row-gap:2px!important;align-items:center!important;align-content:center!important;border-top:0!important;border-left:0!important;border-right:0!important}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room.wide>.head{display:contents!important}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide) .ico{grid-row:1/3;grid-column:1;margin:0!important;align-self:center}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide) .nm{grid-column:2;grid-row:1;align-self:end;white-space:normal}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide) :is(.hj-mt,.cnt-b){grid-column:2;grid-row:2;align-self:start;justify-self:start;display:block!important;background:none!important;padding:0!important;margin:0!important;font-size:var(--t-sm)!important;font-weight:500!important;color:var(--soft)!important;line-height:1.4}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.room.room.wide,html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.rw>.room.room.wide{border:0!important;box-shadow:none!important}
+html body main .hj-grp>h2::after,html body main .hj-grp>.sec-h::after{display:none!important}
+/* 과목방 목록(grid.list, 3학년 과학·사회): 한 줄짜리 긴 목록 → 다른 판처럼 칸 나눔, 항목 사이 끊긴 줄 없앰 */
+@media (min-width:861px){html body main .grid.list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body main .grid.list:not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (min-width:521px) and (max-width:860px){html body main .grid.list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body main .grid.list>*{border:0!important;box-shadow:none!important}
+html body{margin:0}

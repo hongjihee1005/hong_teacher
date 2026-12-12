@@ -1208,6 +1208,40 @@ html:not([data-hjsubj]) body main>h1,html:not([data-hjsubj]) body main>section>h
 html:not([data-hjsubj]) body main>h1+p.sub,html:not([data-hjsubj]) body main>section>h1+p.sub,html:not([data-hjsubj]) body main>header.tl-head .tl-desc,html body main header.lg-head .lg-lead-p{font-family:'Gowun Dodum',sans-serif!important;font-weight:400!important;font-size:19px!important;line-height:1.7!important}
 }
 
+/* 글자 단계 통일(2026-12-12 선생님: '사이트 전체 글자 크기를 단계별로 통일, 외톨이 낱말·어색하게 끊긴 줄 없게').
+   theme.css 끝의 단계 값과 같음(바꾸면 두 곳 모두). 과목 수업 앱(data-hjsubj)의 활동 글자는 그대로 두고 줄바꿈만 다듬음.
+   도구·게임·기초 학습 쪽은 쪽 제목·소개·이름표 없는 소제목·문단만 단계에 맞춤(이름표(class)가 붙은 글은 그 활동의 모양이라 그대로). */
+:root{--t1:clamp(30px,3.3vw,42px);--t-lead:clamp(16px,1.4vw,18px);--t2:clamp(19px,1.75vw,22px);--t3:clamp(17px,1.45vw,19px);
+ --t-item:clamp(16px,1.35vw,18px);--t-body:clamp(15.5px,1.3vw,17px);--t-sm:clamp(13.5px,1.1vw,14.5px);--t-xs:13px}
+@media screen{
+html:not([data-hjsubj]):not(#hjz) body main>h1,html:not([data-hjsubj]):not(#hjz) body main>section>h1:first-child,html:not([data-hjsubj]):not(#hjz) body main>header.tl-head h1,html:not([data-hjsubj]):not(#hjz) body main>.ar-hrow>h1,html:not(#hjz) body main header.lg-head>h1,html.hj-basic:not(#hjz) body main>h1{font-size:var(--t1)!important}
+html:not([data-hjsubj]):not(#hjz) body main>h1+p.sub,html:not([data-hjsubj]):not(#hjz) body main>section>h1+p.sub,html:not([data-hjsubj]):not(#hjz) body main>header.tl-head .tl-desc,html:not(#hjz) body main header.lg-head .lg-lead-p,html:not([data-hjsubj]):not(#hjz) body main>p.sub{font-size:var(--t-lead)!important;line-height:1.65!important}
+html:not([data-hjsubj]):not(#hjz) body main :is(h2,h3):not([class]):not(.hj-hero *){font-weight:800}
+html:not([data-hjsubj]):not(#hjz) body main>h2:not([class]),html:not([data-hjsubj]):not(#hjz) body main>section>h2:not([class]),html:not([data-hjsubj]):not(#hjz) body main>header+section h2:not([class]){font-size:var(--t2)!important;line-height:1.35!important}
+html:not([data-hjsubj]):not(#hjz) body main>h3:not([class]),html:not([data-hjsubj]):not(#hjz) body main>section>h3:not([class]){font-size:var(--t3)!important}
+html:not([data-hjsubj]):not(#hjz) body main>p:not([class]),html:not([data-hjsubj]):not(#hjz) body main>section>p:not([class]){font-size:var(--t-body)!important;line-height:1.7!important}
+html:not(#hjz) body :is(.hjfoot,.foot,footer)>p:not(.hj-contact){font-size:var(--t-sm)!important}
+}
+/* 줄바꿈: 낱말 가운데서 끊지 않고, 마지막 줄에 한두 글자만 남지 않게(pretty), 제목은 줄 길이를 고르게(balance) — 모든 자료 쪽 */
+html body{word-break:keep-all;overflow-wrap:break-word}
+html body :is(h1,h2,h3,h4,h5,.title,.ttl,.nm){text-wrap:balance}
+html body :is(p,li,dd,dt,small,blockquote,figcaption,.sub,.desc,.tl-desc,.inst,.hint,.fb,.tip,.note,.q){text-wrap:pretty}
+/* 도구·게임·기초 학습 쪽의 바탕 글자(쪽마다 16~22px로 달랐음) → 한 값. em으로 정한 단추·카드도 함께 맞춰짐 */
+:root{--t-base:clamp(16px,1.4vw,18px)}
+@media screen{html:not([data-hjsubj]):not(.hs-sci):not(#hjz) body{font-size:var(--t-base)!important}
+html:not([data-hjsubj]):not(#hjz) body main :is(.dt-h,.wd-h,.ar-skt,.cb-uh,.qs-h,.cg-gt),html:not([data-hjsubj]):not(#hjz) body main section.lg-sec>h2{font-size:var(--t2)!important;line-height:1.35!important}
+html:not([data-hjsubj]):not(#hjz) body main :is(.sd-h,.ar-h3,.cl-lv),html:not([data-hjsubj]):not(#hjz) body main :is(section,div,article)>h3:not([class]){font-size:var(--t3)!important;line-height:1.4!important}
+html:not([data-hjsubj]):not(#hjz) body main :is(section,div,article)>h4:not([class]){font-size:var(--t-item)!important}}
+/* 아이콘 단계(2026-12-12 선생님: '단계에 따라 아이콘 모양은 통일, 크기도 통일'). theme.css의 --i1~--i4와 같은 값.
+   쪽 제목 옆 아이콘은 모두 같은 칸(56px, 옅은 바탕 둥근 네모, 안쪽 30px) — 칸이 72·60·48px이거나 칸 없이 40~53px로 제각각이었음.
+   글 속 아이콘은 글자 크기를 따라가므로(1.12em) 글자 단계가 같으면 아이콘도 같음. */
+:root{--i1:56px;--i2:46px;--i3:40px;--i4:28px;--i1-in:30px}
+@media screen{
+html:not([data-hjsubj]):not(#hjz) body main :is(.tl-head .tl-ico,.mp-head .mp-ico),html:not([data-hjsubj]):not(#hjz) body main h1>.hj-em:first-child{display:inline-grid!important;place-items:center;flex:none;width:var(--i1)!important;height:var(--i1)!important;border-radius:16px!important;background:color-mix(in srgb,var(--acc,#B45309) 12%,var(--paper,#fff))!important;font-size:var(--i1-in)!important;line-height:1!important;vertical-align:middle!important;margin-inline-end:.35em!important;padding:0!important;box-sizing:border-box}
+html:not([data-hjsubj]):not(#hjz) body main :is(.tl-head .tl-ico,.mp-head .mp-ico) :is(.hj-em,svg),html:not([data-hjsubj]):not(#hjz) body main h1>.hj-em:first-child>svg{width:var(--i1-in)!important;height:var(--i1-in)!important;font-size:var(--i1-in)!important;margin:0!important;vertical-align:0!important}
+html:not([data-hjsubj]):not(#hjz) body main :is(.tl-head .tl-ico,.mp-head .mp-ico) .hj-em{display:inline-grid;place-items:center}
+}
+
 /* ===== 수업 스튜디오 껍데기 v4 (2026-10-27 선생님: '디자인 구성 자체를 다시') =====
    디자인팀 두 시안 + 교육자팀 검토를 합친 최종 시안 C2의 짜임: 남색 앱 막대 · 단계 길 · 무대('지금 할 일' 머리띠) · 오른쪽 '이 단계 안내' 판(도구 · 이전/다음).
    shell.js가 엔진 요소(#steps·#hd·#ask·#body·#prev·#next…)를 그릇째 새 자리로 옮기고 html.hs를 붙인 쪽에만 적용. 화면만(@media screen) — 인쇄는 원래대로. */
@@ -3137,6 +3171,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function wire(){document.querySelectorAll('.frameline input:not([data-hjsz])').forEach(function(i){i.dataset.hjsz='1';i.addEventListener('input',function(){size(i)});size(i)})}
  document.addEventListener('click',function(e){if(e.target.closest('.chips,.chip,button'))setTimeout(function(){document.querySelectorAll('.frameline input').forEach(size)},30)},true);
  wire();var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(wire,30)}).observe(document.body,{childList:true,subtree:true});addEventListener('resize',function(){document.querySelectorAll('.frameline input').forEach(size)})})();
+
+/* 외톨이 낱말 막기(2026-12-12 선생님: '외톨이 단어나 중간에 끊어진 문장 없도록'):
+   글이 두 줄 넘게 꺾였는데 마지막 줄에 한두 글자(낱말 하나)만 남으면 바로 앞 빈칸을 붙는 빈칸(U+00A0)으로 바꿔
+   앞 낱말과 함께 다음 줄로 넘김. 넘쳐서 밖으로 삐져나오면 되돌림. 단추·입력 칸·이름표(label) 안 글은 앱이 글자를 읽을 수 있어 건드리지 않음. */
+(function(){if(window.__hjOrph)return;window.__hjOrph=1;
+var SEL='h1,h2,h3,h4,p,li,dd,dt,small,figcaption,blockquote,td,th,.nm,.sub,.desc,.hj-mt';
+var NO='button,label,option,select,textarea,input,a[role=button],[contenteditable],svg,code,pre,script,style,.hj-ei-t,.hj-nob';
+function lastWord(e){var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,list=[];while(n=tw.nextNode())if(n.data.trim())list.push(n);
+ for(var i=list.length-1;i>=0;i--){var d=list[i].data.replace(/\s+$/,''),k=d.lastIndexOf(' ');if(k>=0)return {n:list[i],k:k,w:d.slice(k+1)};if(d.trim().length>4)return null}return null}
+function fix(e){if(e.closest(NO))return;var t=e.textContent;if(t.length<8||t.length>1200||e.__hjT===t)return;e.__hjT=t;
+ var cs=getComputedStyle(e);if(cs.whiteSpace.indexOf('nowrap')===0||cs.display==='none')return;
+ var lw=lastWord(e);if(!lw)return;var core=lw.w.replace(/[\s.,!?·…)\]’”"'~:;]/g,'');if(!core||core.length>2)return;
+ var r=document.createRange();r.setStart(lw.n,lw.k+1);r.setEnd(lw.n,lw.n.data.replace(/\s+$/,'').length);var a=r.getClientRects();if(!a.length)return;
+ var r0=document.createRange();r0.selectNodeContents(e);var all=r0.getClientRects();if(all.length<2)return;
+ var top0=all[0].top,lt=a[a.length-1].top,h=a[0].height||10;if(Math.abs(lt-top0)<h*.5)return;           // 한 줄이면 그대로
+ var bf=document.createRange();bf.setStart(lw.n,lw.k);bf.setEnd(lw.n,lw.k+1);var b=bf.getClientRects()[0];
+ if(b&&Math.abs(b.top-lt)<h*.5)return;                                                                     // 앞 낱말도 같은 줄이면 외톨이 아님
+ var sw=e.scrollWidth,d=lw.n.data;lw.n.data=d.slice(0,lw.k)+' '+d.slice(lw.k+1);e.__hjT=e.textContent;
+ if(e.scrollWidth>Math.max(sw,e.clientWidth)+1){lw.n.data=d;e.__hjT=e.textContent}}
+function run(){var L=document.querySelectorAll(SEL),n=0;for(var i=0;i<L.length&&n<2500;i++){var e=L[i];if(!e.offsetParent)continue;n++;try{fix(e)}catch(x){}}}
+var tm=0;function later(ms){clearTimeout(tm);tm=setTimeout(run,ms||250)}
+function go(){run();(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){later(60)});
+ addEventListener('resize',function(){document.querySelectorAll(SEL).forEach(function(e){e.__hjT=0});later(300)});
+ try{new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
 /* ===== 수업 스튜디오 껍데기 v4 (2026-10-27) — 짜임은 shell.css 맨 위 설명 =====
    엔진이 innerHTML로 다시 그리는 그릇(단계 막대·본문)과 글만 바꾸는 요소(질문·안내·다음 단추)는 노드째 옮기므로 엔진 코드·이벤트는 그대로.

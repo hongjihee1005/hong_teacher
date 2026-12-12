@@ -855,6 +855,64 @@ html .hj-hero h1,html main h2{text-wrap:balance}
  html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html main .grid:not(.hj-bento .grid):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.six):not(:has(>:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* ───────── 글자 단계 통일(2026-12-12 선생님: '메인 다음 화면은 글씨가 너무 큼 — 사이트 전체 글자 크기를 단계별로 통일, 외톨이 낱말·어색하게 끊긴 줄 없게')
+   기준은 첫 화면. 단계: 제목 --t1 · 소개 --t-lead · 묶음 제목 --t2 · 소제목 --t3 · 항목 이름 --t-item · 본문 --t-body · 작은 글 --t-sm · 꼬리표 --t-xs.
+   메뉴 쪽(이 파일)과 자료 쪽(content.css 끝)이 같은 값을 씀 — 값을 바꾸면 두 곳 모두. 첫 화면 학년 길잡이(hd-)·기초 학습 판(hj-bento)은 원래 값이 기준이라 건드리지 않음. */
+:root{--t1:clamp(30px,3.3vw,42px);--t-lead:clamp(16px,1.4vw,18px);--t2:clamp(19px,1.75vw,22px);--t3:clamp(17px,1.45vw,19px);
+ --t-item:clamp(16px,1.35vw,18px);--t-body:clamp(15.5px,1.3vw,17px);--t-sm:clamp(13.5px,1.1vw,14.5px);--t-xs:13px}
+html body main h1,html body .hj-hero h1{font-size:var(--t1)!important;line-height:1.25}
+html body .hj-hero .sub,html body main>.sub,html body main>p.sub{font-size:var(--t-lead)!important;line-height:1.65}
+html body main>h2:not(.u-toggle),html body main>.sec-h,html body main section>h2,html body main .duo>section>h2{font-size:var(--t2)!important}
+html body main h3{font-size:var(--t3)!important}
+html body .crumb{font-size:var(--t-sm)!important}
+html body main .gsub,html body main>p:not(.sub),html body main .card .de,html body main .info .v,html body main .verify{font-size:var(--t-body)!important}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room .nm,html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid) .card.card .nm{font-size:var(--t-item)!important;font-weight:750!important}
+/* 아이콘 단계(같은 뜻은 icons.js의 같은 선 아이콘, 크기는 단계마다 한 값): 쪽 제목 칸 --i1 58 · 과목 칸 --i2 46 · 메뉴 항목 --i3 40 · 칩·단추 안 --i4 28 */
+:root{--i1:58px;--i2:46px;--i3:40px;--i4:28px}
+html body main .grid .room.room .ico,html body main .hj-bento .grid .room .ico{width:var(--i3)!important;height:var(--i3)!important;font-size:21px!important;border-radius:50%}
+html body main .grid .room.room .ico svg,html body main .hj-bento .grid .room .ico svg{width:21px!important;height:21px!important}
+html body main .room small,html body main .card small,html body main .hj-mt{font-size:var(--t-sm)!important}
+html body main .unit summary,html body main .u-toggle,html body main .unit>h2,html body main .unit .uh{font-size:var(--t3)!important}
+html body main .u-chip,html body main .tab,html body main .ubtn,html body main .r-item,html body main .info .k{font-size:var(--t-sm)!important}
+html body main .tag,html body main .cnt-b,html body main .u-cnt,html body main .legend span{font-size:var(--t-xs)!important}
+html body .hjfoot{font-size:var(--t-sm)!important}
+@media (min-width:1700px){html main .grid .room.room .nm{font-size:var(--t-item)!important}html main .grid .room.room .ico{width:var(--i3)!important;height:var(--i3)!important}
+ html main>.sec-h,html main .duo>section>h2{font-size:var(--t2)!important}}
+/* 줄바꿈: 낱말 가운데서 끊지 않고(keep-all), 마지막 줄에 한두 글자만 남지 않게(pretty), 제목은 줄 길이를 고르게(balance) */
+html body{word-break:keep-all;overflow-wrap:break-word}
+html body :is(h1,h2,h3,h4,.nm,.sec-h,.hd-nm,.ts-q,.td-q){text-wrap:balance}
+html body :is(p,li,dd,dt,small,.sub,.gsub,.de,figcaption,blockquote,label,.hj-mt){text-wrap:pretty}
+/* 빈 여백 줄이기(2026-12-12 선생님: '빈 여백이 너무 많지 않아? 전체 디자인과 배치도 확인'):
+   항목이 4개 이하인 묶음이 이어지면 theme.js가 두 묶음씩 나란히(.hj-grps) 놓음 — 2개짜리 묶음이 화면 폭 전체를 차지해 오른쪽이 비던 것.
+   묶음 사이 간격·제목 띠 아래 첫 간격도 줄임. */
+html body main>h2:not(.u-toggle),html body main>.sec-h,html body main .duo>section>h2{margin:30px 0 12px!important}
+html body main>.hj-hero+h2,html body main>.hj-hero+.sec-h,html body main>.hj-hero+.hj-grps{margin-top:8px!important}
+html body main .hj-grps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;margin:30px 0 0;align-items:start}
+html body main>.hj-hero+.hj-grps{margin-top:8px}
+html body main .hj-grp{min-width:0;display:flex;flex-direction:column}
+html body main .hj-grp>h2,html body main .hj-grp>.sec-h{margin:0 0 12px!important}
+html body main .hj-grp>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:0!important;flex:1}
+html body main .hj-grp>.grid:not(:has(>:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+@media (max-width:860px){html body main .hj-grps{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:520px){html body main .hj-grp>.grid{grid-template-columns:minmax(0,1fr)!important}}
+/* 판 안 항목 높이: 84px → 64px(아이콘 40px에 맞춤). 첫 화면 학년 길잡이·기초 학습 판은 따로 정함 */
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.room.room,html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.rw>.room.room{min-height:64px!important;padding-top:12px!important;padding-bottom:12px!important}
+/* 판 안 항목 모양 하나로(2026-12-12): 아이콘 왼쪽 + 이름, 이름 아래 작은 설명(개수·추천 학년). 아이콘이 위·옆으로 섞이거나
+   이름 옆 설명 때문에 '사고력 / 수학'처럼 이름이 꺾이던 것, 항목 사이 끊긴 가로줄을 없앰 */
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide){display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;column-gap:14px!important;row-gap:2px!important;align-items:center!important;align-content:center!important;border-top:0!important;border-left:0!important;border-right:0!important}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room.wide>.head{display:contents!important}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide) .ico{grid-row:1/3;grid-column:1;margin:0!important;align-self:center}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide) .nm{grid-column:2;grid-row:1;align-self:end;white-space:normal}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six) .room.room:is(:has(.hj-mt),.wide) :is(.hj-mt,.cnt-b){grid-column:2;grid-row:2;align-self:start;justify-self:start;display:block!important;background:none!important;padding:0!important;margin:0!important;font-size:var(--t-sm)!important;font-weight:500!important;color:var(--soft)!important;line-height:1.4}
+html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.room.room.wide,html body main .grid:not(.hj-bento .grid):not(.hj-gdir .grid):not(.six)>.rw>.room.room.wide{border:0!important;box-shadow:none!important}
+html body main .hj-grp>h2::after,html body main .hj-grp>.sec-h::after{display:none!important}
+/* 과목방 목록(grid.list, 3학년 과학·사회): 한 줄짜리 긴 목록 → 다른 판처럼 칸 나눔, 항목 사이 끊긴 줄 없앰 */
+@media (min-width:861px){html body main .grid.list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body main .grid.list:not(:has(>:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (min-width:521px) and (max-width:860px){html body main .grid.list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body main .grid.list>*{border:0!important;box-shadow:none!important}
+html body{margin:0}
 </style><!--/hj-theme--></head><body><!--hj-top--><script>(function(){var h=document.documentElement;h.classList.add('hj-tm');try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script><header class="hj-top"><div class="hj-top-in"><a class="hj-brand" href="../../index.html"><span class="hj-mark" aria-hidden="true">홍</span><span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a><nav class="hj-gnav" id="hj-gnav" aria-label="주 메뉴"><a class="hj-tonly hj-gl" href="../../class/index.html">우리 반 교실</a><div class="hj-dd"><button class="hj-ddb is-on" type="button" aria-expanded="false" aria-controls="hj-ddm1">학년별 수업<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm hj-ddm-g" id="hj-ddm1" hidden><a href="../../grade1/index.html">1학년</a><a href="../../grade2/index.html">2학년</a><a href="../index.html" aria-current="true">3학년</a><a href="../../grade4/index.html">4학년</a><a href="../../grade5/index.html">5학년</a><a href="../../grade6/index.html">6학년</a></div></div><a class="hj-gl" href="../../common/index.html">기초 학습</a><a class="hj-gl" href="../../project/index.html">교육 프로그램</a><div class="hj-dd"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm4">교실 도구<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm" id="hj-ddm4" hidden><a href="../../today/index.html">오늘의 교실 산책</a><a class="hj-tonly" href="../../project/stamp/index.html">도장 만들기</a><a class="hj-tonly" href="../../craft/index.html">계절·행사 만들기</a><a class="hj-tonly" href="../../youtube/index.html">유튜브 영상</a><a class="hj-tonly" href="../../qr/index.html">QR 코드 만들기</a><a class="hj-tonly" href="../../shorturl/index.html">인터넷 주소 줄이기</a><a href="../../sign/index.html">서명 받기</a></div></div><a class="hj-gl" href="../../break/index.html">쉬는 시간</a><div class="hj-dd hj-tonly"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm6">업무<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm" id="hj-ddm6" hidden><a class="hj-tonly" href="../../work/index.html">오늘의 업무</a><a class="hj-tonly" href="../../work/class-assign/index.html">반편성 도우미</a><a class="hj-tonly" href="../../work/budget/index.html">예산요구서 근거 찾기</a><a class="hj-tonly" href="../../work/curriculum/index.html">교육과정 길잡이</a></div></div></nav><button class="hj-mbtn" type="button" aria-expanded="false" aria-controls="hj-gnav" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button></div></header><!--/hj-top--><main>
 <!--hj-hero--><div class="hj-hero"><div class="hj-hero-in"><nav class="crumb" aria-label="현재 위치"><a class="c-link c-home" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><svg class="c-sep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a class="c-link" href="../index.html">3학년</a></nav>
 <h1><span class="h-ico" aria-hidden="true">📖</span>3학년 국어방</h1>
@@ -1153,4 +1211,39 @@ function pick(g,save){tabs.forEach(function(t){var on=t.dataset.g===g;t.setAttri
 var g0='3';try{g0=localStorage.getItem(K)||'3'}catch(e){}pick(g0,false);
 tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();pick(t.dataset.g,true)});
  t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();pick(n.dataset.g,true)})})})();
+
+/* 외톨이 낱말 막기(2026-12-12 선생님: '외톨이 단어나 중간에 끊어진 문장 없도록'):
+   글이 두 줄 넘게 꺾였는데 마지막 줄에 한두 글자(낱말 하나)만 남으면 바로 앞 빈칸을 붙는 빈칸(U+00A0)으로 바꿔
+   앞 낱말과 함께 다음 줄로 넘김. 넘쳐서 밖으로 삐져나오면 되돌림. 단추·입력 칸·이름표(label) 안 글은 앱이 글자를 읽을 수 있어 건드리지 않음. */
+(function(){if(window.__hjOrph)return;window.__hjOrph=1;
+var SEL='h1,h2,h3,h4,p,li,dd,dt,small,figcaption,blockquote,td,th,.nm,.sub,.desc,.hj-mt';
+var NO='button,label,option,select,textarea,input,a[role=button],[contenteditable],svg,code,pre,script,style,.hj-ei-t,.hj-nob';
+function lastWord(e){var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,list=[];while(n=tw.nextNode())if(n.data.trim())list.push(n);
+ for(var i=list.length-1;i>=0;i--){var d=list[i].data.replace(/\s+$/,''),k=d.lastIndexOf(' ');if(k>=0)return {n:list[i],k:k,w:d.slice(k+1)};if(d.trim().length>4)return null}return null}
+function fix(e){if(e.closest(NO))return;var t=e.textContent;if(t.length<8||t.length>1200||e.__hjT===t)return;e.__hjT=t;
+ var cs=getComputedStyle(e);if(cs.whiteSpace.indexOf('nowrap')===0||cs.display==='none')return;
+ var lw=lastWord(e);if(!lw)return;var core=lw.w.replace(/[\s.,!?·…)\]’”"'~:;]/g,'');if(!core||core.length>2)return;
+ var r=document.createRange();r.setStart(lw.n,lw.k+1);r.setEnd(lw.n,lw.n.data.replace(/\s+$/,'').length);var a=r.getClientRects();if(!a.length)return;
+ var r0=document.createRange();r0.selectNodeContents(e);var all=r0.getClientRects();if(all.length<2)return;
+ var top0=all[0].top,lt=a[a.length-1].top,h=a[0].height||10;if(Math.abs(lt-top0)<h*.5)return;           // 한 줄이면 그대로
+ var bf=document.createRange();bf.setStart(lw.n,lw.k);bf.setEnd(lw.n,lw.k+1);var b=bf.getClientRects()[0];
+ if(b&&Math.abs(b.top-lt)<h*.5)return;                                                                     // 앞 낱말도 같은 줄이면 외톨이 아님
+ var sw=e.scrollWidth,d=lw.n.data;lw.n.data=d.slice(0,lw.k)+' '+d.slice(lw.k+1);e.__hjT=e.textContent;
+ if(e.scrollWidth>Math.max(sw,e.clientWidth)+1){lw.n.data=d;e.__hjT=e.textContent}}
+function run(){var L=document.querySelectorAll(SEL),n=0;for(var i=0;i<L.length&&n<2500;i++){var e=L[i];if(!e.offsetParent)continue;n++;try{fix(e)}catch(x){}}}
+var tm=0;function later(ms){clearTimeout(tm);tm=setTimeout(run,ms||250)}
+function go(){run();(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){later(60)});
+ addEventListener('resize',function(){document.querySelectorAll(SEL).forEach(function(e){e.__hjT=0});later(300)});
+ try{new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* 항목이 적은 묶음을 두 개씩 나란히(2026-12-12): main 바로 아래 [h2 (+p.gsub) + .grid] 짝을 찾아, 항목 4개 이하인 짝이 둘 이상 이어지면 .hj-grps로 묶음 */
+(function(){var m=document.querySelector('main');if(!m||document.querySelector('.hj-grps'))return;
+ var kids=[].slice.call(m.children),pairs=[],i;
+ for(i=0;i<kids.length;i++){var h=kids[i];if(!/^H2$/.test(h.tagName)||h.classList.contains('u-toggle'))continue;var j=i+1,g=kids[j];if(g&&g.matches&&g.matches('p.gsub')){j++;g=kids[j]}
+  if(g&&g.classList&&g.classList.contains('grid')&&!g.classList.contains('hj-gold')&&getComputedStyle(g).display!=='none')pairs.push({i:i,end:j,h:h,g:g,n:g.children.length})}
+ var runs=[],cur=[];pairs.forEach(function(p,k){var prev=cur[cur.length-1],adj=prev&&kids.indexOf(p.h)===prev.end+1;
+  if(p.n<=4&&(!prev||adj))cur.push(p);else{if(cur.length>1)runs.push(cur);cur=p.n<=4?[p]:[]}});if(cur.length>1)runs.push(cur);
+ runs.forEach(function(run){var box=document.createElement('div');box.className='hj-grps';run[0].h.parentNode.insertBefore(box,run[0].h);
+  run.forEach(function(p){var s=document.createElement('section');s.className='hj-grp';for(var k=p.i;k<=p.end;k++)s.appendChild(kids[k]);box.appendChild(s)})})})();
 </script><!--/hj-theme-js--></body></html>
