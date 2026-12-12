@@ -40,12 +40,19 @@ def check():
         for s in t['sheet']:
             if s['k'] == 'choice' and not 0 <= s['a'] < len(s['o']): print(t['no'], '활동지 정답', s['q']); bad += 1
             if s['k'] == 'match' and len(s['l']) != len(s['r']): print(t['no'], '잇기 개수', s['q']); bad += 1
+            if s['k'] == 'box' and sum(1 for x in t['sheet'] if x['k'] == 'box') > 1: print(t['no'], '그림 칸이 둘 이상'); bad += 1
             if s['k'] not in ('choice', 'match', 'write', 'box'): print(t['no'], '활동지 종류', s['k']); bad += 1
+    slugs = [t['slug'] for t in WORKS]
+    if len(set(slugs)) != len(slugs): print('slug 겹침'); bad += 1
     return bad
 
 def allnav(i):
-    out = ['<nav class="mu-all" hidden aria-label="모든 작품"><div class="mu-ag"><b>음악 감상실</b>']
+    """갈래별 모든 작품 — 덮개가 넓은 화면 왼쪽 메뉴바에 보여 줌. 화면 본문에서는 숨김"""
+    out, area = ['<nav class="mu-all" hidden aria-label="모든 작품">'], None
     for j, t in enumerate(WORKS):
+        if t['area'] != area:
+            if area is not None: out.append('</div>')
+            area = t['area']; out.append(f'<div class="mu-ag"><b>{html.escape(area)}</b>')
         cur = ' aria-current="page"' if j == i else ''
         out.append(f'<a href="{fname(t)}"{cur}><span>{t["no"]:02d}</span>{html.escape(t["title"])}</a>')
     out.append('</div></nav>')
