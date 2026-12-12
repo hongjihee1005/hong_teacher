@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>교육과정 길잡이 · 업무 (잠금)</title>
+<style>:root{--bg:#F2F5FA;--paper:#fff;--ink:#1F2A44;--soft:#4F5B75;--line:#D3DCEB;--acc:#2B4A7C;--bad:#C0392B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--paper:#18223A;--ink:#EEF2F9;--soft:#AEB9CF;--line:#2B3A5A;--acc:#3D5F96;--bad:#FF8A7A}}
+:root[data-theme="dark"]{--bg:#0F1726;--paper:#18223A;--ink:#EEF2F9;--soft:#AEB9CF;--line:#2B3A5A;--acc:#3D5F96;--bad:#FF8A7A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(19px,2.1vw,22px);line-height:1.55;word-break:keep-all}
+main{max-width:640px;margin:0 auto;padding:clamp(20px,6vh,72px) 16px}
+.back{display:inline-block;color:var(--ink);text-decoration:none;background:var(--paper);border:3px solid var(--line);border-radius:999px;padding:4px 18px;font-size:.85em}
+.box{background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:24px;margin-top:18px}
+h1{font-size:clamp(26px,3.6vw,36px);margin:0 0 6px}
+p{margin:8px 0}.soft{color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input{flex:1 1 12rem;min-width:0;font:inherit;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--acc)}
+button{font:inherit;font-weight:700;padding:10px 22px;border:0;border-radius:14px;background:var(--acc);color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+.mask{-webkit-text-security:disc;text-security:disc}
+button.ghost{background:var(--bg);color:var(--ink);border:3px solid var(--line);font-weight:600;padding:10px 14px}
+#msg{min-height:1.6em;color:var(--bad)}
+footer{color:var(--soft);font-size:.8em;text-align:center;margin-top:28px}</style></head><body><main>
+<a class="back" href="../index.html">← 업무</a>
+<div class="box">
+<h1>🔒 교육과정 길잡이</h1>
+<p class="soft">선생님 본인만 쓰는 업무 자료입니다. 비밀번호를 넣으면 열려요. 안 열리면 👁 보기를 눌러 입력한 글자를 확인해 보세요.</p>
+<form class="row" id="f"><input id="pw" type="text" class="mask" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ko" placeholder="비밀번호" aria-label="비밀번호"><button type="button" id="eye" class="ghost">👁 보기</button><button id="go">열기</button></form>
+<p id="msg" role="status"></p>
+<p class="soft" style="font-size:.8em">이 페이지의 내용은 비밀번호로 암호화되어 있어, 비밀번호를 모르면 파일을 내려받아도 읽을 수 없어요.</p>
+</div>
+<footer><p>만든 사람: 초등교사 홍지희</p></footer>
+</main>
+<script>
+const SALT="9rGdUU+p4SJm4y+qWuTjhg==", IT=600000, BLOBS=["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"], SK="hj-curri-pw";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().normalize('NFC')),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:IT,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  for(const B of BLOBS){ const buf=b64(B);
+    try{ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12)); return new TextDecoder().decode(plain); }catch(e){} }
+  throw new Error('bad');
+}
+async function go(pw,quiet){
+  const m=document.getElementById('msg'), b=document.getElementById('go');
+  if(!(window.crypto&&crypto.subtle)){ m.textContent='이 화면에서는 잠금을 풀 수 없어요. 크롬 브라우저에서 https:// 주소로 열어 주세요.'; return; }
+  b.disabled=true; m.style.color='var(--soft)'; m.textContent='여는 중이에요…';
+  try{ const h=await open_(pw); try{sessionStorage.setItem(SK,pw)}catch(e){}
+       document.open(); document.write(h); document.close(); }
+  catch(e){ try{sessionStorage.removeItem(SK)}catch(_){}
+       m.style.color=''; m.textContent=quiet?'':'비밀번호가 맞지 않아요. (입력한 글자: '+pw.length+'글자) 👁 보기로 확인해 보세요.'; b.disabled=false; document.getElementById('pw').select(); }
+}
+document.getElementById('eye').onclick=()=>{ const i=document.getElementById('pw'); const on=i.classList.toggle('mask'); document.getElementById('eye').textContent=on?'👁 보기':'🙈 숨기기'; i.focus(); };
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); setTimeout(()=>{ const pw=document.getElementById('pw').value; if(pw) go(pw); },30);});
+let saved=null; try{saved=sessionStorage.getItem(SK)}catch(e){}
+if(saved) go(saved,true); else document.getElementById('pw').focus();
+</script></body></html>
