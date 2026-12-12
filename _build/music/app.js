@@ -171,7 +171,7 @@
   function showSlide(k) {
     si = Math.max(0, Math.min(SL.length - 1, k)); MU.stop();
     $('slBody').innerHTML = SL[si]; $('slNo').textContent = (si + 1) + ' / ' + SL.length; initGames($('slBody'));
-    $('slPrev').disabled = si === 0; $('slNext').disabled = si === SL.length - 1;
+    $('slides').style.setProperty('--slp', ((si + 1) / SL.length * 100) + '%'); $('slPrev').disabled = si === 0; $('slNext').disabled = si === SL.length - 1;
   }
   $('muSlides').onclick = function () { buildSlides(); $('slides').hidden = false; document.body.classList.add('sl-on'); showSlide(0); var el = $('slides'); if (el.requestFullscreen) el.requestFullscreen().catch(function () { }) };
   function closeSlides() { $('slides').hidden = true; document.body.classList.remove('sl-on'); MU.stop(); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }) }
