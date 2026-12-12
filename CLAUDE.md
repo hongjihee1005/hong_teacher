@@ -419,6 +419,12 @@ grade1/ … grade6/
 - **`t*.html`을 직접 고치지 마세요.** 원본은 `_build/music/`: 내용 `topics_a.py`(01~07)·`topics_b.py`(08~14)·`topics_c.py`(15~22), 화면 `page.html`·`page.css`·`app.js`, 엔진 `engine.js`.
   고친 뒤 `python3 _build/music/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음, `build.py`가 정답 번호 등을 먼저 점검). 주제를 더하면 `common/music/index.html`(메뉴)에도 카드를 더하고 `apply_theme.py`.
 
+### 기초 학습 › 음악 감상실 (`common/listen/`, 2026-12-12)
+
+- 선생님 요청 '음악 시간 감상 수업 — 오페라·뮤지컬·발레 같은 것', 자리는 기초 학습(선생님이 고름), 갈래는 오페라·발레·뮤지컬·이야기 관현악·국악 공연 모두, '예시로 다 보고 싶어'라 갈래마다 한 편씩 예시 다섯 편: `w01-magic-flute`(오페라 「마술피리」) · `w02-nutcracker`(발레 「호두까기 인형」) · `w03-sound-of-music`(뮤지컬 「사운드 오브 뮤직」) · `w04-peter-wolf`(「피터와 늑대」) · `w05-sugungga`(판소리 「수궁가」). 메뉴 `common/listen/index.html`(손으로 고치는 메뉴, 한 판에 카드 다섯 장, 고친 뒤 `apply_theme.py`), `common/index.html` 그 밖의 기초(음악이론 다음)와 첫 화면 기초 학습 판 '그 밖에' 줄에 카드.
+- 쪽 짜임은 음악이론과 같음(작품 이야기·줄거리·인물/악기 카드 → 들으며 해 보기 → 확인 문제 → 공연 찾아보기 → 핵심 정리, 슬라이드, A4 한 장 감상 활동지 — 그림 칸 `box`). **가락·노랫말은 싣지 않고**(뮤지컬은 저작물) 소리는 유튜브 **검색** 링크만(특정 영상 주소 없음). 줄거리·인물·악기·연도는 널리 알려진 사실을 어린이 말로 다시 씀(공연에 따라 이름·장면이 다름을 화면에 적음). 아이콘은 이미 있는 것(🎤🦢🎶🎻🥁)만.
+- **`common/listen/w*.html`을 직접 고치지 마세요.** 원본 `_build/listen/`: 내용 `works.py`, `build.py`가 음악이론의 `page.html`·`page.css`·`app.js`·`engine.js`를 빌려 글 몇 곳을 바꿈(찾지 못하면 멈춤 — 음악이론 틀을 고치면 이 방도 다시 빌드). `python3 _build/listen/build.py && python3 _build/theme/apply_content_theme.py common/listen/w*.html`(자동 보완 `run_all.py`에도 들어 있음, `build.py check`는 점검만). 작품을 더하면 `works.py`에 넣고 메뉴 카드를 더한 뒤 `apply_theme.py`. 활동지는 A4 한 장인지 PDF로 확인할 것.
+
 ### 공통 › 기초연산 (`common/arith/`, 2026-10-05)
 
 - '🎒 공통' → `common/index.html` → `common/arith/index.html`(메뉴: 영역 9개 + 급수 시험) → 영역 페이지 `add.html`(덧셈 13단계) · `sub.html`(뺄셈 13) · `mul.html`(곱셈 15) · `div.html`(나눗셈 11) · `mix.html`(혼합 계산 5) · `factor.html`(약수와 배수 7) · `frac.html`(분수 18) · `dec.html`(소수 16) · `more.html`(단위·도형·자료 계산 13, 2026-10-24) — 모두 111단계, 그리고 `rank.html`(급수 시험).
