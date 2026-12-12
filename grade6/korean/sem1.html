@@ -1012,6 +1012,535 @@ html:not(#hjz) body main .td-card .td-more{background:none!important;border:0!im
 html:not(#hjz) body main .td-card .td-more:hover{background:var(--bg2,#EFEDE7)!important;color:var(--ink)!important}
 html:not(#hjz) body main .td-card .td-hint{margin:2px 0 14px!important;font-size:14.5px!important;color:var(--muted,#8A90A0)!important}
 html:not(#hjz) body main .td-card .td-why{background:var(--bg,#F6F5F1)!important;border:0!important;border-radius:12px!important}
+
+/* ===== 메뉴 디자인 시안 G(2026-12-12 선생님이 고름: C 정돈된 목록 + B 네모 아이콘 타일) — 아래 묶음 전체 ===== */
+/* ============================================================
+   시안 G · 정돈된 목록 + 네모 아이콘 타일 (C의 목록 판 + B의 타일·카드 느낌)
+   ============================================================ */
+html:not(#hjz){
+  --c-bg:#F2F3F5; --c-panel:#FFFFFF; --c-ink:#111827; --c-ink2:#4B5563;
+  --c-mute:#6B7280; --c-line:#E5E7EB; --c-line2:#EEF0F3; --c-hover:#F5F7FA;
+  --c-navy:#0F1C33; --c-link:#1D4ED8; --c-ico:#334155; --c-chev:#A3AAB6;
+  --c-chev-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){
+  html:not(#hjz):not([data-theme="light"]){
+    --c-bg:#0B111C; --c-panel:#151C29; --c-ink:#EEF1F6; --c-ink2:#C3CAD6;
+    --c-mute:#97A0AF; --c-line:#263042; --c-line2:#222B3B; --c-hover:#1C2535;
+    --c-link:#8AB4FF; --c-ico:#C9D3E3; --c-chev:#5E6879;
+  }
+}
+html[data-theme="dark"]:not(#hjz){
+  --c-bg:#0B111C; --c-panel:#151C29; --c-ink:#EEF1F6; --c-ink2:#C3CAD6;
+  --c-mute:#97A0AF; --c-line:#263042; --c-line2:#222B3B; --c-hover:#1C2535;
+  --c-link:#8AB4FF; --c-ico:#C9D3E3; --c-chev:#5E6879;
+}
+
+html:not(#hjz) body{ background:var(--c-bg) !important; color:var(--c-ink) !important; }
+
+/* ---------- 남색 제목 띠: 낮고 단정하게 ---------- */
+html:not(#hjz):not(#hjy) body .hj-hero{ padding-top:22px !important; padding-bottom:22px !important; }
+html:not(#hjz):not(#hjy) body .hj-hero h1{ font-size:clamp(26px,2.6vw,32px) !important; letter-spacing:-.02em !important; }
+html:not(#hjz):not(#hjy) body .hj-hero .h-ico{ display:none !important; }
+html:not(#hjz):not(#hjy) body .hj-hero .sub{ font-size:15.5px !important; line-height:1.55 !important; color:rgba(255,255,255,.78) !important; }
+html:not(#hjz):not(#hjy) body .hj-hero .crumb{ margin-bottom:6px !important; }
+
+/* ---------- 묶음 제목: 판 위의 작은 굵은 글 ---------- */
+html:not(#hjz):not(#hjy) body main > h2.sec-h,
+html:not(#hjz):not(#hjy) body .hj-grp > h2.sec-h{
+  font-size:15px !important; font-weight:700 !important; color:var(--c-ink2) !important;
+  letter-spacing:.01em !important; margin:34px 4px 10px !important; padding:0 !important;
+  border:0 !important; background:none !important; display:flex !important; align-items:baseline !important; gap:10px !important; flex-wrap:wrap !important;
+}
+html:not(#hjz):not(#hjy) body main > h2.sec-h::before,
+html:not(#hjz):not(#hjy) body main > h2.sec-h::after,
+html:not(#hjz):not(#hjy) body .hj-grp > h2.sec-h::before,
+html:not(#hjz):not(#hjy) body .hj-grp > h2.sec-h::after{ display:none !important; }
+html:not(#hjz):not(#hjy) body h2.sec-h .hj-hd{ font-size:14.5px !important; font-weight:500 !important; color:var(--c-mute) !important; margin:0 !important; }
+
+/* ---------- 목록 판 ---------- */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold){
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  column-gap:28px !important; row-gap:0 !important;
+  background:var(--c-panel) !important; border:1px solid var(--c-line) !important;
+  border-radius:14px !important; box-shadow:0 1px 2px rgba(16,24,40,.04) !important;
+  padding:4px 14px !important; overflow:hidden !important;
+}
+/* 마지막 줄 구분선 지우기 (두 칸) */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :last-child:nth-child(n):nth-child(n),
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(odd):nth-last-child(2):nth-child(n){ background-image:none !important; }
+@media (max-width:760px){
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold){ grid-template-columns:1fr !important; }
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(odd):nth-last-child(2){ background-image:linear-gradient(var(--c-line2),var(--c-line2)) !important; }
+}
+html:not(#hjz):not(#hjy) body main > .hj-hero + h2.sec-h{ margin-top:22px !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold)::before,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold)::after{ display:none !important; }
+
+/* 한 칸(줄) — 구분선은 아이콘 오른쪽부터 */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > .rw,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > a.card,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > div.card{
+  position:relative !important; margin:0 0 -1px 0 !important; padding:0 !important;
+  background:linear-gradient(var(--c-line2),var(--c-line2)) no-repeat right bottom / calc(100% - 48px) 1px !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important; min-width:0 !important;
+  width:auto !important; height:auto !important; transform:none !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) div.card.room{
+  display:grid !important; grid-template-columns:30px minmax(0,1fr) 14px !important;
+  grid-template-rows:auto auto !important; column-gap:16px !important; row-gap:2px !important;
+  align-items:center !important; align-content:center !important;
+  min-height:64px !important; padding:12px 10px 12px 6px !important; margin:0 !important;
+  background:transparent !important; border:0 !important; border-radius:8px !important;
+  box-shadow:none !important; transform:none !important; text-decoration:none !important; color:var(--c-ink) !important;
+  width:100% !important; box-sizing:border-box !important; transition:background-color .12s !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room:hover{ background:var(--c-hover) !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room:focus-visible{ outline:2px solid var(--c-link) !important; outline-offset:-2px !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room::before{ display:none !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room::after{
+  content:"" !important; display:block !important; position:static !important; grid-column:3 !important; grid-row:1 / span 2 !important;
+  width:14px !important; height:14px !important; background:var(--c-chev) !important; border:0 !important; opacity:1 !important;
+  -webkit-mask:var(--c-chev-svg) center/contain no-repeat !important; mask:var(--c-chev-svg) center/contain no-repeat !important;
+  transform:none !important; inset:auto !important; box-shadow:none !important; align-self:center !important; justify-self:end !important; margin:0 !important;
+}
+/* 선 아이콘 — 동그라미 바탕 없음 */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .ico{
+  grid-column:1 !important; grid-row:1 / span 2 !important; width:26px !important; height:26px !important;
+  background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  color:var(--c-ico) !important; display:grid !important; place-items:center !important; margin:0 !important; padding:0 !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .ico svg{ width:24px !important; height:24px !important; stroke-width:1.7 !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .ico::before,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .ico::after{ display:none !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .nm{
+  grid-column:2 !important; grid-row:1 !important; font-size:17px !important; font-weight:600 !important;
+  line-height:1.35 !important; color:var(--c-ink) !important; margin:0 !important; letter-spacing:-.01em !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .nm:only-of-type{ grid-row:1 / span 2 !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .hj-mt{
+  grid-column:2 !important; grid-row:2 !important; display:block !important; font-size:14.5px !important;
+  font-weight:500 !important; color:var(--c-mute) !important; margin:0 !important; line-height:1.4 !important;
+  background:none !important; padding:0 !important; border:0 !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > small,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .sum,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .units{ display:none !important; }
+/* 메타가 없는 줄은 이름을 가운데로 */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room:not(:has(> .hj-mt)) > .nm{ grid-row:1 / span 2 !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room.wait{ opacity:.55 !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room.wait::after{ display:none !important; }
+
+/* 펼침 단추: 꺾쇠 왼쪽의 작은 글자 단추 */
+html:not(#hjz):not(#hjy) body main .grid .rw > .r-tg{
+  right:34px !important; top:50% !important; transform:translateY(-50%) !important;
+  width:30px !important; height:30px !important; border-radius:6px !important; background:none !important;
+  border:0 !important; box-shadow:none !important; color:var(--c-mute) !important; opacity:.0 !important; z-index:2 !important;
+}
+html:not(#hjz):not(#hjy) body main .grid .rw:hover > .r-tg,
+html:not(#hjz):not(#hjy) body main .grid .rw > .r-tg:focus-visible,
+html:not(#hjz):not(#hjy) body main .grid .rw > .r-tg[aria-expanded="true"]{ opacity:1 !important; }
+html:not(#hjz):not(#hjy) body main .grid .rw > .r-tg:hover{ background:var(--c-line2) !important; }
+html:not(#hjz):not(#hjy) body main .grid .rw > .r-sub{ grid-column:1/-1 !important; }
+
+/* 두 묶음 나란히 */
+html:not(#hjz):not(#hjy) body .hj-grps{ column-gap:24px !important; }
+
+/* ============ 오늘의 교실 산책 ============ */
+html:not(#hjz):not(#hjy) body .td-grid{ gap:18px !important; }
+html:not(#hjz):not(#hjy) body .td-card{
+  background:var(--c-panel) !important; border:1px solid var(--c-line) !important; border-radius:14px !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04) !important; padding:0 !important; overflow:hidden !important;
+}
+html:not(#hjz):not(#hjy) body .td-card::before,html:not(#hjz):not(#hjy) body .td-card::after{ display:none !important; }
+html:not(#hjz):not(#hjy) body .td-top{
+  display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important;
+  padding:14px 20px 12px !important; margin:0 !important; border-bottom:1px solid var(--c-line2) !important; flex-wrap:wrap !important;
+}
+html:not(#hjz):not(#hjy) body .td-top .tag{
+  background:none !important; border:0 !important; border-radius:0 !important; padding:0 !important; margin:0 !important;
+  font-size:15px !important; font-weight:700 !important; color:var(--c-ink) !important; box-shadow:none !important;
+  display:inline-flex !important; align-items:center !important; gap:8px !important; letter-spacing:0 !important; height:auto !important;
+}
+html:not(#hjz):not(#hjy) body .td-top .tag .hj-ii{ color:var(--c-ico) !important; }
+html:not(#hjz):not(#hjy) body .td-top .tag .hj-ii svg{ width:18px !important; height:18px !important; }
+html:not(#hjz):not(#hjy) body .td-btns{ display:flex !important; gap:4px !important; margin-left:auto !important; }
+html:not(#hjz):not(#hjy) body .td-more{
+  background:none !important; border:0 !important; border-radius:6px !important; box-shadow:none !important;
+  color:var(--c-link) !important; font-size:15px !important; font-weight:600 !important; padding:6px 8px !important;
+  display:inline-flex !important; align-items:center !important; gap:6px !important; min-height:0 !important; height:auto !important;
+}
+html:not(#hjz):not(#hjy) body .td-more:hover{ background:var(--c-hover) !important; text-decoration:underline !important; text-underline-offset:3px !important; }
+html:not(#hjz):not(#hjy) body .td-more .hj-ii svg{ width:17px !important; height:17px !important; }
+html:not(#hjz):not(#hjy) body .td-hint{
+  margin:16px 22px 0 !important; font-size:14.5px !important; color:var(--c-mute) !important; font-weight:500 !important;
+}
+html:not(#hjz):not(#hjy) body .td-body{ padding:6px 22px 20px !important; }
+html:not(#hjz):not(#hjy) body .td-when{ font-size:14.5px !important; color:var(--c-mute) !important; font-weight:600 !important; margin:4px 0 6px !important; }
+html:not(#hjz):not(#hjy) body .td-head{ display:flex !important; align-items:flex-start !important; gap:12px !important; margin:4px 0 8px !important; }
+html:not(#hjz):not(#hjy) body .td-ico{
+  background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  width:28px !important; height:28px !important; flex:0 0 28px !important; color:var(--c-ico) !important; margin-top:3px !important;
+  display:grid !important; place-items:center !important;
+}
+html:not(#hjz):not(#hjy) body .td-ico svg{ width:26px !important; height:26px !important; stroke-width:1.6 !important; }
+html:not(#hjz):not(#hjy) body .td-t{ font-size:24px !important; font-weight:700 !important; color:var(--c-ink) !important; letter-spacing:-.02em !important; line-height:1.3 !important; }
+html:not(#hjz):not(#hjy) body .td-meta{ display:block !important; font-size:15px !important; color:var(--c-mute) !important; margin-top:2px !important; }
+html:not(#hjz):not(#hjy) body .td-s{ font-size:16.5px !important; line-height:1.65 !important; color:var(--c-ink2) !important; margin:4px 0 12px !important; }
+html:not(#hjz):not(#hjy) body .td-q{ font-size:24px !important; font-weight:700 !important; color:var(--c-ink) !important; margin:10px 0 6px !important; padding:0 !important; border:0 !important; background:none !important; }
+html:not(#hjz):not(#hjy) body .td-w{ font-size:15.5px !important; color:var(--c-mute) !important; margin-bottom:10px !important; }
+/* 추천 까닭·학년·때: 설정 화면 같은 줄 목록 */
+html:not(#hjz):not(#hjy) body .td-why{
+  background:none !important; border:0 !important; border-top:1px solid var(--c-line2) !important; border-radius:0 !important;
+  padding:0 !important; margin:12px 0 4px !important;
+}
+html:not(#hjz):not(#hjy) body .td-why > div{
+  display:grid !important; grid-template-columns:92px minmax(0,1fr) !important; gap:12px !important;
+  padding:11px 0 !important; border-bottom:1px solid var(--c-line2) !important; margin:0 !important;
+}
+html:not(#hjz):not(#hjy) body .td-why dt{ font-size:15px !important; font-weight:600 !important; color:var(--c-mute) !important; margin:0 !important; }
+html:not(#hjz):not(#hjy) body .td-why dd{ font-size:15.5px !important; color:var(--c-ink) !important; margin:0 !important; line-height:1.5 !important; }
+html:not(#hjz):not(#hjy) body .td-link{
+  display:inline-flex !important; align-items:center !important; gap:4px !important; margin-top:12px !important;
+  font-size:15px !important; font-weight:600 !important; color:var(--c-link) !important;
+  text-decoration:none !important; border:0 !important; background:none !important; padding:0 !important;
+}
+html:not(#hjz):not(#hjy) body .td-link::after{
+  content:"" !important; width:12px !important; height:12px !important; background:currentColor !important; display:inline-block !important;
+  -webkit-mask:var(--c-chev-svg) center/contain no-repeat !important; mask:var(--c-chev-svg) center/contain no-repeat !important;
+}
+html:not(#hjz):not(#hjy) body .td-link:hover{ text-decoration:underline !important; text-underline-offset:3px !important; }
+html:not(#hjz):not(#hjy) body .td-note{ font-size:14.5px !important; color:var(--c-mute) !important; }
+
+/* ============ 첫 화면 ============ */
+/* 오늘의 한 줄 */
+html:not(#hjz):not(#hjy) body .today-strip{ gap:18px !important; }
+html:not(#hjz):not(#hjy) body .ts-chip{ background:none !important; border:0 !important; border-radius:8px !important; box-shadow:none !important; }
+html:not(#hjz):not(#hjy) body .ts-chip:hover{ background:rgba(255,255,255,.07) !important; }
+html:not(#hjz):not(#hjy) body .ts-chip i{ background:none !important; border:0 !important; }
+
+/* 학년 탭: 밑줄 글자 탭 */
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tabs{ border-bottom:1px solid var(--c-line) !important; gap:0 !important; margin-bottom:16px !important; }
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab{
+  background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  font-size:17px !important; font-weight:600 !important; color:var(--c-mute) !important; padding:12px 6px !important;
+}
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab b{ font-weight:700 !important; }
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab.on,
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab[aria-selected="true"]{ color:var(--c-ink) !important; }
+
+/* 과목 칸 */
+html:not(#hjz):not(#hjy) body .hd-col{
+  background:var(--c-panel) !important; border:1px solid var(--c-line) !important; border-radius:14px !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04) !important; padding:4px 0 6px !important; overflow:hidden !important;
+}
+html:not(#hjz):not(#hjy) body .hd-col::before{ display:none !important; }
+html:not(#hjz):not(#hjy) body .hd-head{
+  display:flex !important; align-items:center !important; gap:10px !important; padding:14px 18px !important; margin:0 !important;
+  border:0 !important; border-bottom:1px solid var(--c-line) !important; background:none !important; text-decoration:none !important;
+}
+html:not(#hjz):not(#hjy) body .hd-head:hover{ background:var(--c-hover) !important; }
+html:not(#hjz):not(#hjy) body .hd-head .r-ico,
+html:not(#hjz):not(#hjy) body .hd-ext .r-ico{
+  background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  width:24px !important; height:24px !important; flex:0 0 24px !important; color:var(--c-ico) !important;
+}
+html:not(#hjz):not(#hjy) body .hd-head .r-ico svg{ width:22px !important; height:22px !important; }
+html:not(#hjz):not(#hjy) body .hd-nm{ font-size:20px !important; font-weight:700 !important; color:var(--c-ink) !important; }
+html:not(#hjz):not(#hjy) body .hd-head::after{
+  content:"" !important; margin-left:auto !important; width:14px !important; height:14px !important; background:var(--c-chev) !important;
+  -webkit-mask:var(--c-chev-svg) center/contain no-repeat !important; mask:var(--c-chev-svg) center/contain no-repeat !important;
+  border:0 !important; position:static !important; transform:none !important;
+}
+html:not(#hjz):not(#hjy) body .hd-head > svg,
+html:not(#hjz):not(#hjy) body .hd-head .hd-go{ display:none !important; }
+html:not(#hjz):not(#hjy) body .hd-row{ padding:12px 18px 4px !important; margin:0 !important; border:0 !important; }
+html:not(#hjz):not(#hjy) body .hd-lab{ font-size:14px !important; font-weight:700 !important; color:var(--c-mute) !important; margin:0 0 4px !important; display:block !important; }
+html:not(#hjz):not(#hjy) body .hd-sems{ display:flex !important; flex-direction:column !important; gap:0 !important; }
+html:not(#hjz):not(#hjy) body .hd-sem{
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  background:none !important; border:0 !important; border-bottom:1px solid var(--c-line2) !important; border-radius:0 !important;
+  box-shadow:none !important; padding:10px 2px !important; min-height:0 !important; height:auto !important;
+  font-size:17px !important; font-weight:600 !important; color:var(--c-ink) !important; text-align:left !important; text-decoration:none !important;
+}
+html:not(#hjz):not(#hjy) body .hd-sem:last-child{ border-bottom:0 !important; }
+html:not(#hjz):not(#hjy) body a.hd-sem:hover{ background:var(--c-hover) !important; }
+html:not(#hjz):not(#hjy) body a.hd-sem::after{
+  content:"" !important; width:13px !important; height:13px !important; background:var(--c-chev) !important; flex:0 0 13px !important;
+  -webkit-mask:var(--c-chev-svg) center/contain no-repeat !important; mask:var(--c-chev-svg) center/contain no-repeat !important;
+}
+html:not(#hjz):not(#hjy) body .hd-sem.hd-wait{ color:var(--c-mute) !important; font-weight:500 !important; flex-direction:row !important; line-height:1.4 !important; }
+html:not(#hjz):not(#hjy) body .hd-sem.hd-wait small{ font-size:13px !important; color:var(--c-mute) !important; }
+html:not(#hjz):not(#hjy) body .hd-sem.hd-wait::after{ content:"준비 중" !important; font-size:13.5px !important; color:var(--c-mute) !important; }
+html:not(#hjz):not(#hjy) body .hd-sem.hd-wait small{ display:none !important; }
+html:not(#hjz):not(#hjy) body .hd-exts{ border-top:1px solid var(--c-line) !important; margin:10px 0 0 !important; padding:4px 0 0 !important; }
+html:not(#hjz):not(#hjy) body .hd-ext{
+  display:flex !important; align-items:center !important; gap:12px !important; padding:10px 18px !important;
+  background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  font-size:16px !important; font-weight:500 !important; color:var(--c-ink2) !important; text-decoration:none !important;
+}
+html:not(#hjz):not(#hjy) body .hd-ext:hover{ background:var(--c-hover) !important; }
+html:not(#hjz):not(#hjy) body .hd-ext .r-ico svg{ width:19px !important; height:19px !important; }
+html:not(#hjz):not(#hjy) body .hd-ext::after{
+  content:"" !important; margin-left:auto !important; width:12px !important; height:12px !important; background:var(--c-chev) !important; flex:0 0 12px !important;
+  -webkit-mask:var(--c-chev-svg) center/contain no-repeat !important; mask:var(--c-chev-svg) center/contain no-repeat !important;
+}
+html:not(#hjz):not(#hjy) body .hd-ext.hd-wide{
+  background:var(--c-panel) !important; border:1px solid var(--c-line) !important; border-radius:14px !important;
+  padding:16px 20px !important; font-size:17px !important; font-weight:600 !important; color:var(--c-ink) !important;
+}
+html:not(#hjz):not(#hjy) body .hd-ext.hd-wide:hover{ background:var(--c-hover) !important; }
+html:not(#hjz):not(#hjy) body .hd-ext.hd-wide > svg{ display:none !important; }
+
+/* 아래 네 묶음 */
+html:not(#hjz):not(#hjy) body .hj-bento{ gap:20px !important; }
+html:not(#hjz):not(#hjy) body .hj-bento .bn{
+  background:var(--c-panel) !important; border:1px solid var(--c-line) !important; border-radius:14px !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04) !important; padding:0 0 6px !important; overflow:hidden !important;
+}
+html:not(#hjz):not(#hjy) body .hj-bento .bn-h{
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  padding:16px 20px 12px !important; margin:0 !important; border-bottom:1px solid var(--c-line) !important;
+}
+html:not(#hjz):not(#hjy) body .hj-bento .bn-h h2.sec-h{ font-size:19px !important; font-weight:700 !important; color:var(--c-ink) !important; margin:0 !important; padding:0 !important; border:0 !important; }
+html:not(#hjz):not(#hjy) body .hj-bento .bn-h h2.sec-h::before,html:not(#hjz):not(#hjy) body .hj-bento .bn-h h2.sec-h::after{ display:none !important; }
+html:not(#hjz):not(#hjy) body .hj-bento .bn-all{
+  font-size:15px !important; font-weight:600 !important; color:var(--c-link) !important; background:none !important;
+  border:0 !important; padding:4px 0 !important; text-decoration:none !important;
+}
+html:not(#hjz):not(#hjy) body .hj-bento .bn-all:hover{ text-decoration:underline !important; text-underline-offset:3px !important; }
+html:not(#hjz):not(#hjy) body .hj-bento .bn-g{
+  display:grid !important; grid-template-columns:76px minmax(0,1fr) !important; gap:0 8px !important; align-items:start !important;
+  padding:2px 14px 0 20px !important; margin:0 !important; border:0 !important; border-bottom:1px solid var(--c-line) !important;
+}
+html:not(#hjz):not(#hjy) body .hj-bento .bn-g:last-child{ border-bottom:0 !important; }
+html:not(#hjz):not(#hjy) body .hj-bento .bn-gl{ font-size:14px !important; font-weight:700 !important; color:var(--c-mute) !important; padding-top:22px !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold){
+  background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:0 !important;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr)) !important; column-gap:18px !important;
+}
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) a.card.room{ min-height:56px !important; padding:10px 8px 10px 2px !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) > a.card{ background-size:calc(100% - 44px) 1px !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) .card.room > .nm{ font-size:17px !important; }
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width:640px){
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold){ padding:4px 10px !important; border-radius:12px !important; }
+  html:not(#hjz):not(#hjy) body .td-top{ padding:12px 14px 10px !important; }
+  html:not(#hjz):not(#hjy) body .td-hint{ margin:14px 16px 0 !important; }
+  html:not(#hjz):not(#hjy) body .td-body{ padding:4px 16px 18px !important; }
+  html:not(#hjz):not(#hjy) body .td-t,html:not(#hjz):not(#hjy) body .td-q{ font-size:21px !important; }
+  html:not(#hjz):not(#hjy) body .td-why > div{ grid-template-columns:78px minmax(0,1fr) !important; }
+  html:not(#hjz):not(#hjy) body .td-more{ padding:6px 6px !important; }
+  html:not(#hjz):not(#hjy) body .hj-bento .bn-g{ grid-template-columns:1fr !important; padding:0 12px !important; }
+  html:not(#hjz):not(#hjy) body .hj-bento .bn-gl{ padding-top:12px !important; }
+}
+
+/* 오늘의 교실 산책: 카드 안 여백 정리 */
+html:not(#hjz):not(#hjy) body main .td-grid > .td-card.td-card{ padding:0 !important; display:block !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-top .tag,
+html:not(#hjz):not(#hjy) body main .td-card .td-top .tag *{ color:var(--c-ink) !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-top .tag .hj-ii{ color:var(--c-ico) !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-more,
+html:not(#hjz):not(#hjy) body main .td-card .td-more *{ color:var(--c-link) !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-more{ font-size:15px !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-hint{ margin:16px 22px 0 !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-why{ background:none !important; border-radius:0 !important; display:block !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-why > div{ background:none !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-when{ color:var(--c-mute) !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-link{ border:0 !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-ico{ width:28px !important; height:28px !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-top > *{ align-self:center !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-top{ min-height:58px !important; padding:8px 14px 8px 22px !important; }
+/* 첫 화면 아래 묶음: 줄 구분선과 여백 */
+html:not(#hjz):not(#hjy) body main .hj-bento .bn > .grid.grid{ padding:0 18px !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .bn-g > .grid.grid{ padding:0 !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card{
+  background:linear-gradient(var(--c-line2),var(--c-line2)) no-repeat right bottom / calc(100% - 44px) 1px !important;
+}
+html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card:hover{ background-color:var(--c-hover) !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card:last-child,
+html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card:nth-child(odd):nth-last-child(2){ background-image:none !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(even):nth-last-child(2):nth-child(n),
+html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card:nth-child(even):nth-last-child(2){ background-image:none !important; }
+@media (max-width:760px){
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(even):nth-last-child(2),
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(odd):nth-last-child(2),
+  html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card:nth-child(n):nth-last-child(2){ background-image:linear-gradient(var(--c-line2),var(--c-line2)) !important; }
+  html:not(#hjz):not(#hjy) body main .hj-bento .bn-g > .grid.grid,
+  html:not(#hjz):not(#hjy) body main .hj-bento .bn > .grid.grid{ grid-template-columns:1fr !important; }
+}
+@media (max-width:640px){
+  html:not(#hjz):not(#hjy) body main .td-card .td-hint{ margin:14px 16px 0 !important; }
+  html:not(#hjz):not(#hjy) body main .td-card .td-top{ padding:8px 8px 8px 16px !important; }
+}
+/* 줄이 하나뿐인 판은 한 칸으로 */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold):not(:has(> :nth-child(2))){ grid-template-columns:1fr !important; }
+
+/* ==================== 시안 G 덧붙임 ==================== */
+html:not(#hjz){ --g-tile:#EEF1F6; --g-tileline:rgba(15,28,51,.07); --g-icoink:#24345A; --g-sh:0 1px 2px rgba(16,24,40,.05),0 1px 0 rgba(16,24,40,.02); --g-shh:0 2px 4px rgba(15,28,51,.05),0 10px 22px -12px rgba(15,28,51,.22); }
+@media (prefers-color-scheme:dark){ html:not(#hjz):not([data-theme="light"]){ --g-tile:#1F2838; --g-tileline:rgba(255,255,255,.06); --g-icoink:#C9D6EE; --g-sh:none; --g-shh:0 10px 22px -12px rgba(0,0,0,.6); } }
+html[data-theme="dark"]:not(#hjz){ --g-tile:#1F2838; --g-tileline:rgba(255,255,255,.06); --g-icoink:#C9D6EE; --g-sh:none; --g-shh:0 10px 22px -12px rgba(0,0,0,.6); }
+
+/* 묶음 제목: B처럼 굵게 + 남색 짧은 막대 (줄은 없이) */
+html:not(#hjz):not(#hjy) body main > h2.sec-h,
+html:not(#hjz):not(#hjy) body .hj-grp > h2.sec-h{
+  font-size:20px !important; font-weight:800 !important; color:var(--c-ink) !important; letter-spacing:-.01em !important;
+  margin:36px 2px 12px !important; padding:0 0 0 14px !important; line-height:1.3 !important;
+  background:linear-gradient(var(--c-navy),var(--c-navy)) 0 50%/4px 18px no-repeat !important;
+}
+@media (prefers-color-scheme:dark){ html:not(#hjz):not([data-theme="light"]) body main > h2.sec-h,html:not(#hjz):not([data-theme="light"]) body .hj-grp > h2.sec-h{ background-image:linear-gradient(#8FA6CF,#8FA6CF) !important; } }
+html:not(#hjz):not(#hjy) body h2.sec-h .hj-hd{ font-size:15px !important; }
+
+/* 목록 판: 카드 느낌을 조금 더 */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold){
+  box-shadow:var(--g-sh) !important; padding:6px 10px !important; column-gap:12px !important; border-radius:14px !important;
+}
+/* 한 줄: 누를 수 있는 칸이 분명하게 — 둥근 칸 + 머물면 옅은 바탕·테두리 */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > .rw,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > a.card,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > div.card{
+  background-size:calc(100% - 74px) 1px !important; background-position:right 10px bottom !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) div.card.room{
+  grid-template-columns:42px minmax(0,1fr) 16px !important; column-gap:14px !important;
+  min-height:70px !important; padding:12px 14px 12px 10px !important; border-radius:10px !important;
+  box-shadow:inset 0 0 0 1px transparent !important;
+  transition:background-color .14s, box-shadow .14s !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room:hover{
+  background:var(--c-hover) !important; box-shadow:inset 0 0 0 1px var(--c-line) !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room:hover::after{ background:var(--c-ink2) !important; transform:translateX(2px) !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room::after{ width:15px !important; height:15px !important; transition:transform .14s !important; }
+/* B의 네모 아이콘 타일 — 색은 한 계열로 조용하게 */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .ico{
+  width:42px !important; height:42px !important; border-radius:10px !important;
+  background:color-mix(in srgb,var(--acc,#24406E) 7%,var(--g-tile)) !important;
+  box-shadow:inset 0 0 0 1px var(--g-tileline) !important;
+  color:color-mix(in srgb,var(--acc,#24406E) 35%,var(--g-icoink)) !important;
+}
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .ico svg{ width:21px !important; height:21px !important; stroke-width:1.8 !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .nm{ font-size:17.5px !important; font-weight:700 !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .hj-mt{ font-size:15px !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room.wait{ opacity:.6 !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room.wait > .ico{ background:transparent !important; box-shadow:inset 0 0 0 1px var(--c-line) !important; }
+html:not(#hjz):not(#hjy) body main .grid .rw > .r-tg{ right:38px !important; border-radius:8px !important; }
+
+/* ===== 오늘의 교실 산책: C의 글자 링크 + 타일 아이콘 ===== */
+html:not(#hjz):not(#hjy) body main .td-grid > .td-card.td-card{ box-shadow:var(--g-sh) !important; }
+html:not(#hjz):not(#hjy) body .td-top{ background:color-mix(in srgb,var(--c-hover) 70%,var(--c-panel)) !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-top .tag{ font-size:16px !important; font-weight:800 !important; gap:10px !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-top .tag .hj-ii{
+  width:32px !important; height:32px !important; border-radius:8px !important; display:inline-grid !important; place-items:center !important;
+  background:var(--g-tile) !important; box-shadow:inset 0 0 0 1px var(--g-tileline) !important; color:var(--g-icoink) !important;
+}
+html:not(#hjz):not(#hjy) body main .td-card .td-ico{
+  width:48px !important; height:48px !important; flex:0 0 48px !important; border-radius:11px !important; margin-top:0 !important;
+  background:var(--g-tile) !important; box-shadow:inset 0 0 0 1px var(--g-tileline) !important; color:var(--g-icoink) !important;
+}
+html:not(#hjz):not(#hjy) body main .td-card .td-ico svg{ width:24px !important; height:24px !important; }
+html:not(#hjz):not(#hjy) body .td-head{ align-items:center !important; gap:14px !important; }
+html:not(#hjz):not(#hjy) body main .td-card .td-more{ font-size:15px !important; padding:6px 8px !important; }
+html:not(#hjz):not(#hjy) body .td-link{ font-size:15.5px !important; }
+
+/* ===== 첫 화면 ===== */
+/* 학년 탭: C의 밑줄 탭, 고른 학년은 남색 굵은 밑줄 */
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab{ position:relative !important; }
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab:hover{ color:var(--c-ink) !important; }
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab.on,
+html:not(#hjz):not(#hjy) body .hj-ghub .hd-tab[aria-selected="true"]{ font-weight:800 !important; }
+/* 과목 칸: 머리 아이콘을 타일로 */
+html:not(#hjz):not(#hjy) body .hd-col{ box-shadow:var(--g-sh) !important; }
+html:not(#hjz):not(#hjy) body .hd-head{ gap:12px !important; padding:14px 16px !important; }
+html:not(#hjz):not(#hjy) body .hd-head .r-ico{
+  width:40px !important; height:40px !important; flex:0 0 40px !important; border-radius:10px !important;
+  background:color-mix(in srgb,var(--acc,#24406E) 9%,var(--g-tile)) !important; box-shadow:inset 0 0 0 1px var(--g-tileline) !important;
+  color:color-mix(in srgb,var(--acc,#24406E) 45%,var(--g-icoink)) !important; display:grid !important; place-items:center !important;
+}
+html:not(#hjz):not(#hjy) body .hd-ext .r-ico{
+  width:30px !important; height:30px !important; flex:0 0 30px !important; border-radius:8px !important;
+  background:var(--g-tile) !important; box-shadow:inset 0 0 0 1px var(--g-tileline) !important; color:var(--g-icoink) !important;
+  display:grid !important; place-items:center !important;
+}
+html:not(#hjz):not(#hjy) body .hd-ext .r-ico svg{ width:17px !important; height:17px !important; }
+html:not(#hjz):not(#hjy) body .hd-ext{ padding:8px 16px !important; font-size:16px !important; color:var(--c-ink) !important; }
+html:not(#hjz):not(#hjy) body .hd-sem{ border-radius:8px !important; padding:10px 8px !important; }
+html:not(#hjz):not(#hjy) body .hd-ext.hd-wide{ box-shadow:var(--g-sh) !important; padding:12px 18px !important; }
+html:not(#hjz):not(#hjy) body .hd-ext.hd-wide .r-ico{ width:36px !important; height:36px !important; flex-basis:36px !important; }
+/* 아래 네 묶음 */
+html:not(#hjz):not(#hjy) body .hj-bento .bn{ box-shadow:var(--g-sh) !important; }
+html:not(#hjz):not(#hjy) body .hj-bento .bn-h h2.sec-h{ font-size:19px !important; font-weight:800 !important; padding-left:14px !important; background:linear-gradient(var(--c-navy),var(--c-navy)) 0 50%/4px 18px no-repeat !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) a.card.room{ min-height:58px !important; grid-template-columns:36px minmax(0,1fr) 14px !important; column-gap:12px !important; padding:9px 10px 9px 6px !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) .card.room > .ico{ width:36px !important; height:36px !important; border-radius:9px !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) .card.room > .ico svg{ width:19px !important; height:19px !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card{ background-size:calc(100% - 58px) 1px !important; }
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) .card.room > .nm{ font-size:17px !important; font-weight:600 !important; }
+
+/* 줄 구분선: 배경 대신 ::before (직접 놓인 카드에서도 보이게) */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > *,
+html:not(#hjz):not(#hjy) body main .hj-bento .grid.grid > a.card.card{ background-image:none !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) div.card.room{ position:relative !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room::before,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) div.card.room::before{
+  content:"" !important; display:block !important; position:absolute !important; left:66px !important; right:10px !important; bottom:0 !important;
+  top:auto !important; height:1px !important; width:auto !important; background:var(--c-line) !important; border:0 !important; transform:none !important; opacity:1 !important; pointer-events:none !important; z-index:1 !important; clip-path:none !important; visibility:visible !important; mask:none !important; -webkit-mask:none !important;
+}
+html:not(#hjz):not(#hjy) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) a.card.room::before{ left:54px !important; }
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) a.card.room:hover::before{ opacity:0 !important; }
+/* 마지막 줄은 선 없음 (두 칸) */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :last-child.card.room::before,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :last-child > .card.room::before,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(odd):nth-last-child(2).card.room::before,
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(odd):nth-last-child(2) > .card.room::before{ display:none !important; }
+@media (max-width:760px){
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(odd):nth-last-child(2).card.room::before,
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(odd):nth-last-child(2) > .card.room::before{ display:block !important; }
+}
+/* 아이콘 타일 색: 조금 더 또렷하게(그래도 한 계열) */
+html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) .card.room > .ico{
+  background:color-mix(in srgb,var(--acc,#24406E) 11%,var(--g-tile)) !important;
+  color:color-mix(in srgb,var(--acc,#24406E) 42%,var(--g-icoink)) !important;
+}
+/* 첫 화면 오늘의 한 줄 띠를 조금 낮게 */
+html:not(#hjz):not(#hjy) body .hj-hero:has(.today-strip){ padding-top:14px !important; padding-bottom:14px !important; }
+/* 국어 칸 아래 링크 아이콘 자리 맞추기 */
+html:not(#hjz):not(#hjy) body .hd-ext{ padding-left:18px !important; padding-right:18px !important; }
+@media (min-width:761px){
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(even):nth-last-child(2).card.room::before,
+  html:not(#hjz):not(#hjy) body main .grid:not(.td-grid):not(.hj-gold) > :nth-child(even):nth-last-child(2) > .card.room::before{ display:none !important; }
+}
+/* 시안 G 맞춤(2026-12-12): 학년만 늘어선 메뉴는 '1학년' 한 덩어리 + 설명 줄, 번호 타일 없음 */
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades>.card .ico{display:none!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades>.card{padding-left:18px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades>.card::before{left:18px!important}
+@media (min-width:1100px){html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* 자료 카드(이름표·설명이 있는 a.card, .room 아님)는 목록 줄이 아니라 칸으로 */
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid:has(>a.card:not(.room)){grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid>a.card:not(.room)::before{display:none!important}
+/* 시안 G 아이콘 조금 작게(2026-12-12 선생님: 글자와 비슷하게) */
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid:not(.td-grid):not(.hj-gold) a.card.room{grid-template-columns:32px minmax(0,1fr) 16px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid:not(.td-grid):not(.hj-gold) .card.room>.ico{width:32px!important;height:32px!important;border-radius:8px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid:not(.td-grid):not(.hj-gold) .card.room>.ico svg{width:17px!important;height:17px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) a.card.room{grid-template-columns:30px minmax(0,1fr) 14px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) .card.room>.ico{width:30px!important;height:30px!important;border-radius:8px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) .card.room>.ico svg{width:16px!important;height:16px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-head .r-ico{width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:8px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-head .r-ico svg{width:18px!important;height:18px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-ext .r-ico{width:26px!important;height:26px!important;flex:0 0 26px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-ext.hd-wide .r-ico{width:30px!important;height:30px!important;flex-basis:30px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .td-card .td-ico{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:9px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .td-card .td-ico svg{width:19px!important;height:19px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .td-card .td-top .tag .hj-ii{width:26px!important;height:26px!important;border-radius:7px!important}
+/* 학년 줄: 아이콘 칸 없이 이름·설명이 꺾쇠와 겹치지 않게 */
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades:not(.td-grid):not(.hj-gold) a.card.room.room{grid-template-columns:minmax(0,1fr) 16px!important;column-gap:14px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades .card.room>.nm,html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades .card.room>.hj-mt{grid-column:1!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid>a.card:not(.room){background-image:none!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades .card.room>.hj-mt{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-width:0!important}
+@media (min-width:1100px){html:not(#hjz):not(#hjy):not(#hjx) body main .grid.hj-grades{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style><!--/hj-theme--></head><body><!--hj-top--><script>(function(){var h=document.documentElement;h.classList.add('hj-tm');try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script><header class="hj-top"><div class="hj-top-in"><a class="hj-brand" href="../../index.html"><span class="hj-mark" aria-hidden="true">홍</span><span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a><nav class="hj-gnav" id="hj-gnav" aria-label="주 메뉴"><a class="hj-tonly hj-gl" href="../../class/index.html">우리 반 교실</a><div class="hj-dd"><button class="hj-ddb is-on" type="button" aria-expanded="false" aria-controls="hj-ddm1">학년별 수업<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm hj-ddm-g" id="hj-ddm1" hidden><a href="../../grade1/index.html">1학년</a><a href="../../grade2/index.html">2학년</a><a href="../../grade3/index.html">3학년</a><a href="../../grade4/index.html">4학년</a><a href="../../grade5/index.html">5학년</a><a href="../index.html" aria-current="true">6학년</a></div></div><a class="hj-gl" href="../../common/index.html">기초 학습</a><a class="hj-gl" href="../../project/index.html">교육 프로그램</a><div class="hj-dd"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm4">교실 도구<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm" id="hj-ddm4" hidden><a href="../../today/index.html">오늘의 교실 산책</a><a class="hj-tonly" href="../../project/stamp/index.html">도장 만들기</a><a class="hj-tonly" href="../../craft/index.html">계절·행사 만들기</a><a class="hj-tonly" href="../../youtube/index.html">유튜브 영상</a><a class="hj-tonly" href="../../qr/index.html">QR 코드 만들기</a><a class="hj-tonly" href="../../shorturl/index.html">인터넷 주소 줄이기</a><a href="../../sign/index.html">서명 받기</a></div></div><a class="hj-gl" href="../../break/index.html">쉬는 시간</a><div class="hj-dd hj-tonly"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm6">업무<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm" id="hj-ddm6" hidden><a class="hj-tonly" href="../../work/index.html">오늘의 업무</a><a class="hj-tonly" href="../../work/class-assign/index.html">반편성 도우미</a><a class="hj-tonly" href="../../work/budget/index.html">예산요구서 근거 찾기</a><a class="hj-tonly" href="../../work/curriculum/index.html">교육과정 길잡이</a></div></div></nav><button class="hj-mbtn" type="button" aria-expanded="false" aria-controls="hj-gnav" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button></div></header><!--/hj-top--><main>
 <!--hj-hero--><div class="hj-hero"><div class="hj-hero-in"><nav class="crumb" aria-label="현재 위치"><a class="c-link c-home" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><svg class="c-sep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a class="c-link" href="../index.html">6학년</a><svg class="c-sep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a class="c-link" href="index.html">국어방</a></nav>
 <h1><span class="h-ico" aria-hidden="true">📖</span>6학년 1학기 국어</h1>
@@ -1347,7 +1876,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
 (function(){function go(){document.querySelectorAll('main .grid:not(.six):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.hj-grades)').forEach(function(g){
  var cs=[].filter.call(g.children,function(c){return c.matches('a.card,div.card')&&!c.classList.contains('hj-tonly')});if(cs.length<3)return;
  if(!cs.every(function(c){var n=c.querySelector('.nm'),t=n?n.textContent.trim():'';return /^\d학년$/.test(t)||(t==='학년'&&c.querySelector('.hj-gn'))}))return;
- g.classList.add('hj-grades');cs.forEach(function(c){var m=c.querySelector('small');if(m)m.innerHTML=m.innerHTML.replace(/ · /g,'\u00a0· ')})})}
+ g.classList.add('hj-grades');cs.forEach(function(c){var n=c.querySelector('.nm'),gn=c.querySelector('.hj-gn');if(n&&n.textContent.trim()==='학년'&&gn)n.textContent=gn.textContent+'학년';var m=c.querySelector('small');if(m&&!c.querySelector('.hj-mt')){var t=document.createElement('span');t.className='hj-mt';t.textContent=m.textContent.replace(/ · /g,'\u00a0· ');n.after(t)}})})}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,0);addEventListener('load',go)})();
 /* 묶음 설명을 제목 옆으로(2026-12-12 선생님): h2 바로 뒤 p.gsub를 h2 안 오른쪽 글로 — 자리가 모자라면 h2가 줄을 바꿔 아래로 */
 (function(){document.querySelectorAll('main h2').forEach(function(h){var p=h.nextElementSibling;if(!p||!p.matches('p.gsub')||h.querySelector('.hj-hd'))return;

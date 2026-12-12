@@ -119,7 +119,7 @@ if(document.readyState!=='loading')go();else document.addEventListener('DOMConte
 (function(){function go(){document.querySelectorAll('main .grid:not(.six):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.hj-grades)').forEach(function(g){
  var cs=[].filter.call(g.children,function(c){return c.matches('a.card,div.card')&&!c.classList.contains('hj-tonly')});if(cs.length<3)return;
  if(!cs.every(function(c){var n=c.querySelector('.nm'),t=n?n.textContent.trim():'';return /^\d학년$/.test(t)||(t==='학년'&&c.querySelector('.hj-gn'))}))return;
- g.classList.add('hj-grades');cs.forEach(function(c){var m=c.querySelector('small');if(m)m.innerHTML=m.innerHTML.replace(/ · /g,'\u00a0· ')})})}
+ g.classList.add('hj-grades');cs.forEach(function(c){var n=c.querySelector('.nm'),gn=c.querySelector('.hj-gn');if(n&&n.textContent.trim()==='학년'&&gn)n.textContent=gn.textContent+'학년';var m=c.querySelector('small');if(m&&!c.querySelector('.hj-mt')){var t=document.createElement('span');t.className='hj-mt';t.textContent=m.textContent.replace(/ · /g,'\u00a0· ');n.after(t)}})})}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,0);addEventListener('load',go)})();
 /* 묶음 설명을 제목 옆으로(2026-12-12 선생님): h2 바로 뒤 p.gsub를 h2 안 오른쪽 글로 — 자리가 모자라면 h2가 줄을 바꿔 아래로 */
 (function(){document.querySelectorAll('main h2').forEach(function(h){var p=h.nextElementSibling;if(!p||!p.matches('p.gsub')||h.querySelector('.hj-hd'))return;
