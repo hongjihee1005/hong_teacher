@@ -159,7 +159,7 @@ def enrich(t):
             if x.get('w') == 'table' and len(x.get('head', [])) == 2 and x['head'][1] == '뜻' and x['head'][0] in ('낱말', '이름'):
                 items = []
                 for r in x['rows']:
-                    k = TERMS.get(r[0])
+                    k = TERMS.get(r[0]) or INSTR.get(r[0])
                     if not k: sys.exit(f'terms.py: 낱말 "{r[0]}"의 그림이 정해지지 않음(TERMS에 넣으세요)')
                     items.append(dict(t=r[0], d=r[1], p=k[0], q=k[1])); used.append(k[0])
                 nx = dict(w='terms', items=items)
