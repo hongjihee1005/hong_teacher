@@ -14,6 +14,9 @@ const PICS={
  ride:['🚗','🚌','🚓','🚒','🚑','🚕','🚜','🚲','🚀','🚁','🛸','🚂','🚢','⛵','🛵','🚚']};
 PICS.mix=[];{const L=['animal','fruit','nature','ride'],m=Math.max(...L.map(k=>PICS[k].length));for(let i=0;i<m;i++)L.forEach(k=>{if(PICS[k][i])PICS.mix.push(PICS[k][i])})}
 const COLORS=['#D9473A','#E07A1C','#B88A00','#3E9A3A','#16867F','#2A6DB5','#6A4BB0','#C23F8A','#8A5A2B','#4F6378'];
+const CNAMES=['빨강','주황','노랑','초록','청록','파랑','보라','분홍','갈색','회색'];
+/* 옅은 바탕 색: 글자 색을 흰색에 섞음(색칠 바탕, 2026-12-13 선생님 요청 '모양, 색도 선택') */
+const tint=(hex,a)=>{const n=parseInt(hex.slice(1),16),m=c=>Math.round(255-(255-c)*a);return '#'+[n>>16,(n>>8)&255,n&255].map(c=>m(c).toString(16).padStart(2,'0')).join('')};
 const PICFONT="'HJ Emoji','Noto Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
 
 /* 글꼴 — 구글 글꼴(SIL OFL)에서 쓰는 글자만 받아 넣음(text=). b 이름 굵기, r 작은 글 굵기 */
@@ -53,7 +56,7 @@ const KINDS={
 const pickDef=(...ids)=>ids.find(id=>SHX[id])||(DB[0]&&DB[0].id)||'custom';
 
 /* ── 상태 ── */
-const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:0,code:0},lines:'2',nlines:'1',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
+const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:0,code:0},lines:'2',nlines:'1',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',shape:'round',fill:'0',font:'noto',
  per:{locker:{sheet:'',copies:1,full:false,newpg:false,paper:'label',pc:2,pr:8},book:{sheet:'',copies:3,full:false,newpg:false,paper:'label',pc:3,pr:7},sticker:{sheet:'',copies:13,full:true,newpg:true,paper:'label',pc:5,pr:13}},
  custom:{c:2,r:8,w:99.1,h:33.9,gx:2.5,gy:0,t:'',l:'',auto:true},quick:{w:'',h:''},start:1,off:{},pics:{}};
 DEF.per.locker.sheet=pickDef(...((window.LBDEF||{}).locker||[]));
@@ -83,7 +86,7 @@ function parseRoster(t){
 const roster=()=>parseRoster(S.names);
 
 function picFor(st,i){if(!S.pic)return '';const o=S.pics[st.no];if(o)return o;const L=PICS[S.pic]||PICS.animal;return L[i%L.length]}
-const colFor=i=>S.color==='1'?COLORS[i%COLORS.length]:'#222';
+const colFor=i=>S.color==='1'?COLORS[i%COLORS.length]:S.color==='0'?'#222':(/^#[0-9A-F]{6}$/i.test(S.color)?S.color:'#222');
 const picSvg=(ch,col,cls)=>ch?`<svg class="${cls||'lb-pic'}" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="82" fill="${col}" style="font-family:${PICFONT}">${ch}</text></svg>`:'';
 /* 넣을 것: 학교·학년·반은 윗줄, 번호는 동그라미, 학번(예: 3201)은 번호가 없으면 동그라미 자리에, 있으면 윗줄 끝에 */
 const codeOf=st=>{const g=String(S.grade).trim(),b=String(S.ban).trim();return g&&b?`${g}${b}${String(st.no).padStart(2,'0')}`:''};
@@ -113,7 +116,7 @@ function nameHtml(st,info){const L=splitName(st.nm,+S.nlines||1);
  return inl(info.inline)+`<span class="lb-nmw">${L.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`}
 const nmK=st=>Math.max(1,splitName(st.nm,+S.nlines||1).length);
 function badge(st,col){const W=S.show,v=W.no?String(st.no):W.code?codeOf(st):'';if(!v)return '';
- return `<b class="lb-no${v.length>2?' wide':''}" style="${S.color==='1'?`background:${col};color:#fff`:''}">${v}</b>`}
+ return `<b class="lb-no${v.length>2?' wide':''}" style="${S.color!=='0'?`background:${col};color:#fff`:''}">${v}</b>`}
 
 /* ── 칸 그리기 ── */
 const mm=v=>(+v).toFixed(2)+'mm';
@@ -135,9 +138,13 @@ function labelCell(st,i,g){
   tx=info.rows.map(r=>`<div class="lb-top" data-fit="${(tH*.78).toFixed(2)}" style="height:${mm(tH)}">${esc(r)}</div>`).join('')
    +`<div class="lb-nm" data-fit="${((ih-n*tH)*.66/(k>1?k*.8:1)).toFixed(2)}" style="height:${mm(ih-n*tH)}">${no}${nm}</div>`;
  }
- const rad=circ?'50%':mm(Math.min(w,h)*.16);
- const fr=S.frame==='1'?` style="border-color:${S.color==='1'?col:'#444'};border-width:${mm(Math.max(.35,Math.min(w,h)*.022))};border-radius:${rad}"`:'';
- return `<div class="lb-in${S.frame==='1'?' fr':''}"${fr}><div class="lb-inner${circ?' circ':''}" style="padding:${mm(pad*.7)} ${mm(pad)};gap:${mm(pad*.8)}">`
+ const sh=circ?'circle':S.shape||'round',m=Math.min(w,h);
+ const rad=circ?'50%':sh==='square'?'0':sh==='pill'?mm(m/2):mm(m*.16);
+ const bw=sh==='double'?Math.max(.9,m*.05):Math.max(.35,m*.022),bc=S.color!=='0'?col:'#444';
+ const fr=S.frame==='1',fl=S.fill==='1',bg=fl?(S.color!=='0'?tint(col,.13):'#EEF0F2'):'';
+ const sty=(fr?`border-color:${bc};border-width:${mm(bw)};border-style:${sh==='double'?'double':sh==='dash'?'dashed':'solid'};`:'')+(fr||fl?`border-radius:${rad};`:'')+(bg?`background:${bg};`:'');
+ const px=sh==='pill'&&!circ?Math.max(pad,h*.32):pad;
+ return `<div class="lb-in${fr?' fr':fl?' fl':''}"${sty?` style="${sty}"`:''}><div class="lb-inner${circ?' circ':''}" style="padding:${mm(pad*.7)} ${mm(px)};gap:${mm(pad*.8)}">`
   +(ch?`<div class="lb-pw" style="width:${mm(ps)};height:${mm(ps)}">${picSvg(ch,col)}</div>`:'')
   +`<div class="lb-tx">${tx}</div></div></div>`}
 
@@ -222,7 +229,7 @@ function render(){
  save();
  document.body.dataset.kind=S.kind;
  $$('#lbKinds button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===S.kind)));
- [['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[k]))));
+ [['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame'],['segShape','shape'],['segFill','fill']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[k]))));
  $$('#lbFonts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.font)));
  $$('#segNL button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.nlines)));
  $$('#segLines button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.lines)));
@@ -230,7 +237,7 @@ function render(){
  {const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),need=[];
   if(W.code&&(!g||!b))need.push('학번을 넣으려면 2번에 학년과 반을 적어 주세요.');
   else{if(W.grade&&!g)need.push('학년 칸이 비어 있어요.');if(W.ban&&!b)need.push('반 칸이 비어 있어요.')}
-  const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요. 번호와 함께 고르면 학번은 윗줄에 나와요.';h.classList.toggle('bad',!!need.length)}
+  const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번: 3학년 2반 1번 → 3201';h.classList.toggle('bad',!!need.length)}
  const p=S.per[S.kind];
  if(p){
   $$('#segPaper button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===p.paper)));
@@ -420,6 +427,7 @@ function find(q){q=String(q||'').trim().toLowerCase().replace(/\s+/g,'');const b
  box.innerHTML=h}
 
 /* ── 연결 ── */
+$('#segColor .lb-bw').insertAdjacentHTML('beforebegin',COLORS.map((c,i)=>`<button type="button" class="lb-sw" data-v="${c}" title="${CNAMES[i]}" aria-label="${CNAMES[i]}" style="--sw:${c}"></button>`).join(''));
 $('#lbKinds').innerHTML=Object.entries(KINDS).map(([k,v])=>`<button type="button" role="radio" data-k="${k}"><span class="i">${v.ico}</span><b>${v.nm}</b><small>${v.sub}</small></button>`).join('');
 $('#lbKinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.kind=b.dataset.k;S.start=1;$('#lbStart').value=1;cur=0;render()};
 $('#lbFonts').innerHTML=FONTS.map(f=>`<button type="button" data-f="${f.k}" style="font-family:${famOf(f).replace(/"/g,'&quot;')};font-weight:${f.b}">${f.nm}</button>`).join('');
@@ -434,7 +442,7 @@ $('#lbBrand').onchange=()=>{const b=$('#lbBrand').value;if(b==='_custom'){setShe
 $('#lbSheet').onchange=()=>setSheet($('#lbSheet').value);
 $('#lbFind').oninput=()=>find($('#lbFind').value);
 $('#lbFound').onclick=e=>{const b=e.target.closest('.lb-fd');if(!b)return;if(b.dataset.id)setSheet(b.dataset.id);else useSize(+b.dataset.w,+b.dataset.h);$('#lbFound').innerHTML='';$('#lbFind').value=''};
-[['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;cur=0;render()}});
+[['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame'],['segShape','shape'],['segFill','fill']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;cur=0;render()}});
 $('#segNL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.nlines=b.dataset.v;render()};
 $('#segLines').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lines=b.dataset.v;render()};
 [['lbPc','pc',10],['lbPr','pr',30]].forEach(([id,k,mx])=>{$('#'+id).oninput=()=>{const v=parseInt($('#'+id).value);if(v>0&&S.per[S.kind]){S.per[S.kind][k]=Math.min(mx,v);S.start=1;reNames()}}});

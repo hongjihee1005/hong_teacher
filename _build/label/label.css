@@ -151,3 +151,48 @@ body[data-paper="label"] [data-paper="plain"],body[data-paper="plain"] [data-pap
 .lb-row2.lb-even{align-items:end}
 .lb-row2 .lt-in{flex:0 0 auto}
 .lb-row2 select.lb-sel{text-overflow:ellipsis}
+/* ── 통일 디자인(2026-12-13 선생님: '가독성 있고 간략하고 세련되게, 통일되게') ──
+   이름표 14px 굵게 회색 · 입력 칸 46px · 고르기 단추 38px · 도움말 13.5px 한 가지 */
+.lb-set .lt-card,.lb-view .lt-card{padding:18px 20px;border-radius:18px}
+.lb-set .lt-card h2,.lb-view .lt-card h2{font-size:18px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lb-set .lt-lab,.lb-row2 label,.lb-row2b label,.lb-row3 label,.lb-custom label,.lb-ol,.lb-pgl{font-size:14px;font-weight:700;color:var(--soft)}
+.lb-set .lt-lab{margin:14px 0 6px}
+.lb-set .lt-in{font-size:17px;padding:0 12px;height:46px;border-radius:12px;border-width:1px}
+.lb-set textarea.lt-in{height:auto;padding:10px 12px;line-height:1.5}
+.lb-set select.lt-in{padding-right:8px}
+.lb-row2b .lt-in{font-size:18px}
+.lb-seg{gap:6px}
+.lb-seg button,.lb-fonts button{min-height:38px;padding:0 12px;font-size:15px;border-radius:10px;border-width:1px;line-height:1.2}
+.lb-fonts button{font-size:16px}
+.lb-seg button:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.lb-seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.lb-opt{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0}
+.lb-optf{align-items:start}.lb-optf .lb-ol{padding-top:9px}
+.lb-ol{flex:none}
+.lt-msg.lb-showhint,.lb-set .lt-msg{font-size:13.5px;line-height:1.5;margin:6px 0 0}
+.lb-sum{font-size:13.5px;line-height:1.55;border-radius:10px}
+.lb-kinds{gap:8px}
+.lb-kinds button{min-height:60px;padding:10px 12px;border-radius:12px;border-width:1px}
+.lb-kinds button b{font-size:16px}.lb-kinds button small{font-size:13px}
+.lb-kinds button .i{font-size:22px}
+.lb-quick{border-width:1.5px}
+.lb-quick h2 small{font-size:13.5px;margin:0}
+.lt-btn.sm{min-height:36px;font-size:14.5px;border-width:1px;border-radius:10px}
+.lb-acts .lt-btn{min-height:42px;font-size:15px;border-radius:10px;border-width:1px}
+.lb-chk{font-size:15px}
+.lb-list summary{font-size:15px}
+.lb-notes .lt-note{font-size:14px;line-height:1.6;margin:0;padding-left:1.1em}
+.lb-notes .lt-note li+li{margin-top:2px}
+/* 색 견본 */
+.lb-colors{align-items:center}
+.lb-colors .lb-sw{width:30px;min-height:30px;height:30px;padding:0;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.lb-colors .lb-sw[aria-pressed="true"]{background:var(--sw);border-color:#fff;box-shadow:0 0 0 2.5px var(--ink)}
+.lb-colors .lb-multi i,.lb-colors .lb-bw i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.lb-colors .lb-multi i{background:conic-gradient(#D9473A,#E07A1C,#B88A00,#3E9A3A,#2A6DB5,#6A4BB0,#C23F8A,#D9473A)}
+.lb-colors .lb-bw i{background:linear-gradient(90deg,#222 50%,#fff 50%);box-shadow:0 0 0 1px #999}
+/* 모양 그림 */
+.lb-shapes i{display:inline-block;width:20px;height:13px;margin-right:6px;vertical-align:-2px;border:1.6px solid currentColor;box-sizing:border-box}
+.lb-shapes .sh-round{border-radius:4px}.lb-shapes .sh-square{border-radius:0}.lb-shapes .sh-pill{border-radius:7px}
+.lb-shapes .sh-double{border:3.5px double currentColor;border-radius:4px}.lb-shapes .sh-dash{border-style:dashed;border-radius:4px}
+.lb-in.fl{inset:1.2mm}
+@media (max-width:620px){.lb-opt{grid-template-columns:52px minmax(0,1fr);gap:8px}}

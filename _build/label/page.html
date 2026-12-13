@@ -42,17 +42,19 @@
 <button type="button" data-v="grade">학년</button><button type="button" data-v="ban">반</button><button type="button" data-v="no">번호</button><button type="button" data-v="code">학번 <small>예: 3201</small></button><button type="button" data-v="school">학교</button></div>
 <p class="lt-msg lb-showhint" id="lbShowHint">여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요.</p></div></div>
 <div class="lb-opt lb-optf"><span class="lb-ol">이름</span><div><div class="lb-seg" id="segNL"><button type="button" data-v="1">1줄</button><button type="button" data-v="2">2줄</button><button type="button" data-v="3">3줄</button></div>
-<p class="lt-msg lb-showhint"><span class="lb-sen">'초등교사 홍지희'를 2줄로 하면 '초등교사 / 홍지희'가 돼요.</span> <span class="lb-sen">띄어쓰기에서 고르게 나눠요.</span> <span class="lb-sen">원하는 자리에서 나누려면 명단에 '/'를 쓰세요.</span></p></div></div>
+<p class="lt-msg lb-showhint"><span class="lb-sen">2줄이면 '초등교사 / 홍지희'처럼 나눠요.</span> <span class="lb-sen">나눌 자리는 명단에 '/'로 정해요.</span></p></div></div>
 <div class="lb-opt lb-optf"><span class="lb-ol">학년 반</span><div><div class="lb-seg" id="segLines"><button type="button" data-v="1">이름 앞에</button><button type="button" data-v="2">윗줄 한 줄</button><button type="button" data-v="3">윗줄 두 줄</button></div>
-<p class="lt-msg lb-showhint"><span class="lb-sen">학교, 학년, 반, 학번을</span> <span class="lb-sen">이름 앞에 작게 쓰거나</span> <span class="lb-sen">이름 위에 한 줄 또는 두 줄로 써요.</span></p></div></div>
+</div></div>
 <div class="lb-opt"><span class="lb-ol">그림</span><div class="lb-seg lb-wrapseg" id="segPic"><button type="button" data-v="">없음</button><button type="button" data-v="animal">동물</button><button type="button" data-v="fruit">과일과 채소</button><button type="button" data-v="nature">꽃과 자연</button><button type="button" data-v="ride">탈것</button><button type="button" data-v="mix">모두 섞기</button></div></div>
-<div class="lb-opt"><span class="lb-ol">색</span><div class="lb-seg" id="segColor"><button type="button" data-v="1">색깔</button><button type="button" data-v="0">흑백</button></div></div>
+<div class="lb-opt"><span class="lb-ol">색</span><div class="lb-seg lb-wrapseg lb-colors" id="segColor"><button type="button" data-v="1" class="lb-multi"><i></i>여러 색</button><button type="button" data-v="0" class="lb-bw"><i></i>흑백</button></div></div>
 <div class="lb-opt" data-only="book"><span class="lb-ol">과목 칸</span><div class="lb-seg" id="segSubj"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
 <div class="lb-opt" data-only="desk"><span class="lb-ol">크기</span><div class="lb-seg" id="segDesk"><button type="button" data-v="2">알맞게 (한 장에 2개)</button><button type="button" data-v="1">크게 (한 장에 1개)</button></div></div>
 <div class="lb-opt" data-only="desk"><span class="lb-ol">뒷면</span><div class="lb-seg" id="segBack"><button type="button" data-v="1">뒷면에도 이름</button><button type="button" data-v="0">비워 두기</button></div></div>
 <div class="lb-opt lb-optf"><span class="lb-ol">글꼴</span><div class="lb-seg lb-fonts" id="lbFonts"></div></div>
 <p class="lt-msg bad" id="lbFontMsg"></p>
-<div class="lb-opt" data-not="desk"><span class="lb-ol">테두리</span><div class="lb-seg" id="segFrame"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
+<div class="lb-opt" data-not="desk"><span class="lb-ol">모양</span><div class="lb-seg lb-wrapseg lb-shapes" id="segShape"><button type="button" data-v="round"><i class="sh-round"></i>둥근 네모</button><button type="button" data-v="square"><i class="sh-square"></i>네모</button><button type="button" data-v="pill"><i class="sh-pill"></i>알약</button><button type="button" data-v="double"><i class="sh-double"></i>두 줄</button><button type="button" data-v="dash"><i class="sh-dash"></i>점선</button></div></div>
+<div class="lb-opt" data-not="desk"><span class="lb-ol">테두리</span><div class="lb-seg" id="segFrame"><button type="button" data-v="1">선 넣기</button><button type="button" data-v="0">선 빼기</button></div></div>
+<div class="lb-opt" data-not="desk"><span class="lb-ol">바탕</span><div class="lb-seg" id="segFill"><button type="button" data-v="0">흰색</button><button type="button" data-v="1">옅은 색</button></div></div>
 </section>
 
 <section class="lt-card" data-not="desk"><h2>4. 종이</h2>
@@ -84,7 +86,7 @@
 <label><span>첫 장은 몇 번째 칸부터</span><input class="lt-in" id="lbStart" type="number" min="1" step="1" value="1"></label></div>
 <label class="lb-chk lb-mt"><input type="checkbox" id="lbFull"> 학생마다 한 장 가득</label>
 <label class="lb-chk lb-mt"><input type="checkbox" id="lbNewPg"> 학생마다 새 장에서 시작</label>
-<p class="lt-msg"><span class="lb-sen">'첫 장은 몇 번째 칸부터'는 쓰다 남은 라벨지에 이어서 인쇄할 때 써요.</span> <span class="lb-sen">칸 번호는 왼쪽 위부터 오른쪽으로 셉니다.</span></p>
+<p class="lt-msg"><span class="lb-sen">쓰다 남은 라벨지에 이어 인쇄할 때는</span> <span class="lb-sen">'첫 장은 몇 번째 칸부터'를 바꿔요.</span> <span class="lb-sen">칸은 왼쪽 위부터 오른쪽으로 셉니다.</span></p>
 </section>
 </div>
 
@@ -97,14 +99,13 @@
 <p class="lt-msg" id="lbExpMsg" aria-live="polite"></p>
 <div class="lb-stage" id="lbStage"></div>
 <p class="lt-msg bad" id="lbWarn"></p></section>
-<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
-<li>인쇄 창에서 <b>배율은 '100%' 또는 '실제 크기'</b>, <b>여백은 '없음'</b>으로 하세요. '페이지에 맞춤'이면 칸이 어긋나요.</li>
-<li>라벨지는 먼저 <b>'칸 맞추기 시험 인쇄'</b>를 보통 종이에 찍어 라벨지와 겹쳐 비춰 보세요. 어긋나면 '직접 입력'에서 여백을 고치면 돼요.</li>
-<li>라벨지 목록의 칸 수와 칸 크기는 라벨 판매처의 종합 규격표에서 옮겼어요. 여백은 규격표에 없어 대부분 종이 가운데로 맞춘 값이니, 처음 쓰는 라벨지는 꼭 시험 인쇄로 확인하세요. 목록에 없으면 포장에 적힌 칸 크기(예: 99.1x33.9)를 적으면 칸 수와 여백을 자동으로 맞춰요.</li>
-<li><b>PDF 파일과 한글(HWPX) 파일</b>은 쪽마다 미리 보기와 똑같은 그림 한 장이 들어가요. 다른 컴퓨터에서 인쇄할 때 좋고, 한글에서 글자를 고칠 수는 없어요(이름을 고치려면 여기서 고친 뒤 다시 저장).</li>
-<li>글꼴은 구글 글꼴(무료 글꼴)에서 쓰는 글자만 받아 와요. 학교 망에서 막히면 컴퓨터에 있는 글꼴로 나와요.</li>
-<li>책상 이름표는 보통 A4 종이(두꺼운 종이면 더 좋아요)에 인쇄해, 가운데 점선을 따라 반으로 접어 세워요.</li>
-<li>명단은 이 기기 브라우저에만 저장돼요. 어디로도 보내지 않아요. 다 쓴 뒤 다른 사람이 쓰는 컴퓨터라면 명단을 지워 주세요.</li></ul>
+<section class="lt-card lb-notes"><h2>알아 두기</h2><ul class="lt-note">
+<li>인쇄 창에서 <b>배율&nbsp;100%</b>(실제 크기), <b>여백&nbsp;없음</b>으로 하세요.</li>
+<li>라벨지는 먼저 <b>칸 맞추기 시험 인쇄</b>를 보통 종이에 찍어 겹쳐 보세요. 어긋나면 '직접 입력'에서 여백을 고쳐요.</li>
+<li>라벨지 목록의 칸 수와 크기는 판매처 규격표에서 옮겼고, 여백은 대부분 가운데로 맞춘 값이에요.</li>
+<li>PDF와 한글 파일은 쪽마다 그림 한 장이라 글자를 고칠 수 없어요.</li>
+<li>책상 이름표는 A4 종이에 인쇄해 가운데 점선에서 반으로 접어요.</li>
+<li>명단은 이 기기에만 저장돼요. 함께 쓰는 컴퓨터라면 다 쓴 뒤 지워 주세요.</li></ul>
 <div class="lt-row lb-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="lbClear">명단과 설정 지우기</button></div></section>
 </div>
 </div>

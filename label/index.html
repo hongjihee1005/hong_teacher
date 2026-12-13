@@ -207,6 +207,51 @@ body[data-paper="label"] [data-paper="plain"],body[data-paper="plain"] [data-pap
 .lb-row2.lb-even{align-items:end}
 .lb-row2 .lt-in{flex:0 0 auto}
 .lb-row2 select.lb-sel{text-overflow:ellipsis}
+/* ── 통일 디자인(2026-12-13 선생님: '가독성 있고 간략하고 세련되게, 통일되게') ──
+   이름표 14px 굵게 회색 · 입력 칸 46px · 고르기 단추 38px · 도움말 13.5px 한 가지 */
+.lb-set .lt-card,.lb-view .lt-card{padding:18px 20px;border-radius:18px}
+.lb-set .lt-card h2,.lb-view .lt-card h2{font-size:18px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lb-set .lt-lab,.lb-row2 label,.lb-row2b label,.lb-row3 label,.lb-custom label,.lb-ol,.lb-pgl{font-size:14px;font-weight:700;color:var(--soft)}
+.lb-set .lt-lab{margin:14px 0 6px}
+.lb-set .lt-in{font-size:17px;padding:0 12px;height:46px;border-radius:12px;border-width:1px}
+.lb-set textarea.lt-in{height:auto;padding:10px 12px;line-height:1.5}
+.lb-set select.lt-in{padding-right:8px}
+.lb-row2b .lt-in{font-size:18px}
+.lb-seg{gap:6px}
+.lb-seg button,.lb-fonts button{min-height:38px;padding:0 12px;font-size:15px;border-radius:10px;border-width:1px;line-height:1.2}
+.lb-fonts button{font-size:16px}
+.lb-seg button:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.lb-seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.lb-opt{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0}
+.lb-optf{align-items:start}.lb-optf .lb-ol{padding-top:9px}
+.lb-ol{flex:none}
+.lt-msg.lb-showhint,.lb-set .lt-msg{font-size:13.5px;line-height:1.5;margin:6px 0 0}
+.lb-sum{font-size:13.5px;line-height:1.55;border-radius:10px}
+.lb-kinds{gap:8px}
+.lb-kinds button{min-height:60px;padding:10px 12px;border-radius:12px;border-width:1px}
+.lb-kinds button b{font-size:16px}.lb-kinds button small{font-size:13px}
+.lb-kinds button .i{font-size:22px}
+.lb-quick{border-width:1.5px}
+.lb-quick h2 small{font-size:13.5px;margin:0}
+.lt-btn.sm{min-height:36px;font-size:14.5px;border-width:1px;border-radius:10px}
+.lb-acts .lt-btn{min-height:42px;font-size:15px;border-radius:10px;border-width:1px}
+.lb-chk{font-size:15px}
+.lb-list summary{font-size:15px}
+.lb-notes .lt-note{font-size:14px;line-height:1.6;margin:0;padding-left:1.1em}
+.lb-notes .lt-note li+li{margin-top:2px}
+/* 색 견본 */
+.lb-colors{align-items:center}
+.lb-colors .lb-sw{width:30px;min-height:30px;height:30px;padding:0;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.lb-colors .lb-sw[aria-pressed="true"]{background:var(--sw);border-color:#fff;box-shadow:0 0 0 2.5px var(--ink)}
+.lb-colors .lb-multi i,.lb-colors .lb-bw i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.lb-colors .lb-multi i{background:conic-gradient(#D9473A,#E07A1C,#B88A00,#3E9A3A,#2A6DB5,#6A4BB0,#C23F8A,#D9473A)}
+.lb-colors .lb-bw i{background:linear-gradient(90deg,#222 50%,#fff 50%);box-shadow:0 0 0 1px #999}
+/* 모양 그림 */
+.lb-shapes i{display:inline-block;width:20px;height:13px;margin-right:6px;vertical-align:-2px;border:1.6px solid currentColor;box-sizing:border-box}
+.lb-shapes .sh-round{border-radius:4px}.lb-shapes .sh-square{border-radius:0}.lb-shapes .sh-pill{border-radius:7px}
+.lb-shapes .sh-double{border:3.5px double currentColor;border-radius:4px}.lb-shapes .sh-dash{border-style:dashed;border-radius:4px}
+.lb-in.fl{inset:1.2mm}
+@media (max-width:620px){.lb-opt{grid-template-columns:52px minmax(0,1fr);gap:8px}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2653,17 +2698,19 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <button type="button" data-v="grade">학년</button><button type="button" data-v="ban">반</button><button type="button" data-v="no">번호</button><button type="button" data-v="code">학번 <small>예: 3201</small></button><button type="button" data-v="school">학교</button></div>
 <p class="lt-msg lb-showhint" id="lbShowHint">여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요.</p></div></div>
 <div class="lb-opt lb-optf"><span class="lb-ol">이름</span><div><div class="lb-seg" id="segNL"><button type="button" data-v="1">1줄</button><button type="button" data-v="2">2줄</button><button type="button" data-v="3">3줄</button></div>
-<p class="lt-msg lb-showhint"><span class="lb-sen">'초등교사 홍지희'를 2줄로 하면 '초등교사 / 홍지희'가 돼요.</span> <span class="lb-sen">띄어쓰기에서 고르게 나눠요.</span> <span class="lb-sen">원하는 자리에서 나누려면 명단에 '/'를 쓰세요.</span></p></div></div>
+<p class="lt-msg lb-showhint"><span class="lb-sen">2줄이면 '초등교사 / 홍지희'처럼 나눠요.</span> <span class="lb-sen">나눌 자리는 명단에 '/'로 정해요.</span></p></div></div>
 <div class="lb-opt lb-optf"><span class="lb-ol">학년 반</span><div><div class="lb-seg" id="segLines"><button type="button" data-v="1">이름 앞에</button><button type="button" data-v="2">윗줄 한 줄</button><button type="button" data-v="3">윗줄 두 줄</button></div>
-<p class="lt-msg lb-showhint"><span class="lb-sen">학교, 학년, 반, 학번을</span> <span class="lb-sen">이름 앞에 작게 쓰거나</span> <span class="lb-sen">이름 위에 한 줄 또는 두 줄로 써요.</span></p></div></div>
+</div></div>
 <div class="lb-opt"><span class="lb-ol">그림</span><div class="lb-seg lb-wrapseg" id="segPic"><button type="button" data-v="">없음</button><button type="button" data-v="animal">동물</button><button type="button" data-v="fruit">과일과 채소</button><button type="button" data-v="nature">꽃과 자연</button><button type="button" data-v="ride">탈것</button><button type="button" data-v="mix">모두 섞기</button></div></div>
-<div class="lb-opt"><span class="lb-ol">색</span><div class="lb-seg" id="segColor"><button type="button" data-v="1">색깔</button><button type="button" data-v="0">흑백</button></div></div>
+<div class="lb-opt"><span class="lb-ol">색</span><div class="lb-seg lb-wrapseg lb-colors" id="segColor"><button type="button" data-v="1" class="lb-multi"><i></i>여러 색</button><button type="button" data-v="0" class="lb-bw"><i></i>흑백</button></div></div>
 <div class="lb-opt" data-only="book"><span class="lb-ol">과목 칸</span><div class="lb-seg" id="segSubj"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
 <div class="lb-opt" data-only="desk"><span class="lb-ol">크기</span><div class="lb-seg" id="segDesk"><button type="button" data-v="2">알맞게 (한 장에 2개)</button><button type="button" data-v="1">크게 (한 장에 1개)</button></div></div>
 <div class="lb-opt" data-only="desk"><span class="lb-ol">뒷면</span><div class="lb-seg" id="segBack"><button type="button" data-v="1">뒷면에도 이름</button><button type="button" data-v="0">비워 두기</button></div></div>
 <div class="lb-opt lb-optf"><span class="lb-ol">글꼴</span><div class="lb-seg lb-fonts" id="lbFonts"></div></div>
 <p class="lt-msg bad" id="lbFontMsg"></p>
-<div class="lb-opt" data-not="desk"><span class="lb-ol">테두리</span><div class="lb-seg" id="segFrame"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
+<div class="lb-opt" data-not="desk"><span class="lb-ol">모양</span><div class="lb-seg lb-wrapseg lb-shapes" id="segShape"><button type="button" data-v="round"><i class="sh-round"></i>둥근 네모</button><button type="button" data-v="square"><i class="sh-square"></i>네모</button><button type="button" data-v="pill"><i class="sh-pill"></i>알약</button><button type="button" data-v="double"><i class="sh-double"></i>두 줄</button><button type="button" data-v="dash"><i class="sh-dash"></i>점선</button></div></div>
+<div class="lb-opt" data-not="desk"><span class="lb-ol">테두리</span><div class="lb-seg" id="segFrame"><button type="button" data-v="1">선 넣기</button><button type="button" data-v="0">선 빼기</button></div></div>
+<div class="lb-opt" data-not="desk"><span class="lb-ol">바탕</span><div class="lb-seg" id="segFill"><button type="button" data-v="0">흰색</button><button type="button" data-v="1">옅은 색</button></div></div>
 </section>
 
 <section class="lt-card" data-not="desk"><h2>4. 종이</h2>
@@ -2695,7 +2742,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <label><span>첫 장은 몇 번째 칸부터</span><input class="lt-in" id="lbStart" type="number" min="1" step="1" value="1"></label></div>
 <label class="lb-chk lb-mt"><input type="checkbox" id="lbFull"> 학생마다 한 장 가득</label>
 <label class="lb-chk lb-mt"><input type="checkbox" id="lbNewPg"> 학생마다 새 장에서 시작</label>
-<p class="lt-msg"><span class="lb-sen">'첫 장은 몇 번째 칸부터'는 쓰다 남은 라벨지에 이어서 인쇄할 때 써요.</span> <span class="lb-sen">칸 번호는 왼쪽 위부터 오른쪽으로 셉니다.</span></p>
+<p class="lt-msg"><span class="lb-sen">쓰다 남은 라벨지에 이어 인쇄할 때는</span> <span class="lb-sen">'첫 장은 몇 번째 칸부터'를 바꿔요.</span> <span class="lb-sen">칸은 왼쪽 위부터 오른쪽으로 셉니다.</span></p>
 </section>
 </div>
 
@@ -2708,14 +2755,13 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <p class="lt-msg" id="lbExpMsg" aria-live="polite"></p>
 <div class="lb-stage" id="lbStage"></div>
 <p class="lt-msg bad" id="lbWarn"></p></section>
-<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
-<li>인쇄 창에서 <b>배율은 '100%' 또는 '실제 크기'</b>, <b>여백은 '없음'</b>으로 하세요. '페이지에 맞춤'이면 칸이 어긋나요.</li>
-<li>라벨지는 먼저 <b>'칸 맞추기 시험 인쇄'</b>를 보통 종이에 찍어 라벨지와 겹쳐 비춰 보세요. 어긋나면 '직접 입력'에서 여백을 고치면 돼요.</li>
-<li>라벨지 목록의 칸 수와 칸 크기는 라벨 판매처의 종합 규격표에서 옮겼어요. 여백은 규격표에 없어 대부분 종이 가운데로 맞춘 값이니, 처음 쓰는 라벨지는 꼭 시험 인쇄로 확인하세요. 목록에 없으면 포장에 적힌 칸 크기(예: 99.1x33.9)를 적으면 칸 수와 여백을 자동으로 맞춰요.</li>
-<li><b>PDF 파일과 한글(HWPX) 파일</b>은 쪽마다 미리 보기와 똑같은 그림 한 장이 들어가요. 다른 컴퓨터에서 인쇄할 때 좋고, 한글에서 글자를 고칠 수는 없어요(이름을 고치려면 여기서 고친 뒤 다시 저장).</li>
-<li>글꼴은 구글 글꼴(무료 글꼴)에서 쓰는 글자만 받아 와요. 학교 망에서 막히면 컴퓨터에 있는 글꼴로 나와요.</li>
-<li>책상 이름표는 보통 A4 종이(두꺼운 종이면 더 좋아요)에 인쇄해, 가운데 점선을 따라 반으로 접어 세워요.</li>
-<li>명단은 이 기기 브라우저에만 저장돼요. 어디로도 보내지 않아요. 다 쓴 뒤 다른 사람이 쓰는 컴퓨터라면 명단을 지워 주세요.</li></ul>
+<section class="lt-card lb-notes"><h2>알아 두기</h2><ul class="lt-note">
+<li>인쇄 창에서 <b>배율&nbsp;100%</b>(실제 크기), <b>여백&nbsp;없음</b>으로 하세요.</li>
+<li>라벨지는 먼저 <b>칸 맞추기 시험 인쇄</b>를 보통 종이에 찍어 겹쳐 보세요. 어긋나면 '직접 입력'에서 여백을 고쳐요.</li>
+<li>라벨지 목록의 칸 수와 크기는 판매처 규격표에서 옮겼고, 여백은 대부분 가운데로 맞춘 값이에요.</li>
+<li>PDF와 한글 파일은 쪽마다 그림 한 장이라 글자를 고칠 수 없어요.</li>
+<li>책상 이름표는 A4 종이에 인쇄해 가운데 점선에서 반으로 접어요.</li>
+<li>명단은 이 기기에만 저장돼요. 함께 쓰는 컴퓨터라면 다 쓴 뒤 지워 주세요.</li></ul>
 <div class="lt-row lb-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="lbClear">명단과 설정 지우기</button></div></section>
 </div>
 </div>
@@ -2744,6 +2790,9 @@ const PICS={
  ride:['🚗','🚌','🚓','🚒','🚑','🚕','🚜','🚲','🚀','🚁','🛸','🚂','🚢','⛵','🛵','🚚']};
 PICS.mix=[];{const L=['animal','fruit','nature','ride'],m=Math.max(...L.map(k=>PICS[k].length));for(let i=0;i<m;i++)L.forEach(k=>{if(PICS[k][i])PICS.mix.push(PICS[k][i])})}
 const COLORS=['#D9473A','#E07A1C','#B88A00','#3E9A3A','#16867F','#2A6DB5','#6A4BB0','#C23F8A','#8A5A2B','#4F6378'];
+const CNAMES=['빨강','주황','노랑','초록','청록','파랑','보라','분홍','갈색','회색'];
+/* 옅은 바탕 색: 글자 색을 흰색에 섞음(색칠 바탕, 2026-12-13 선생님 요청 '모양, 색도 선택') */
+const tint=(hex,a)=>{const n=parseInt(hex.slice(1),16),m=c=>Math.round(255-(255-c)*a);return '#'+[n>>16,(n>>8)&255,n&255].map(c=>m(c).toString(16).padStart(2,'0')).join('')};
 const PICFONT="'HJ Emoji','Noto Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
 
 /* 글꼴 — 구글 글꼴(SIL OFL)에서 쓰는 글자만 받아 넣음(text=). b 이름 굵기, r 작은 글 굵기 */
@@ -2783,7 +2832,7 @@ const KINDS={
 const pickDef=(...ids)=>ids.find(id=>SHX[id])||(DB[0]&&DB[0].id)||'custom';
 
 /* ── 상태 ── */
-const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:0,code:0},lines:'2',nlines:'1',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
+const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:0,code:0},lines:'2',nlines:'1',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',shape:'round',fill:'0',font:'noto',
  per:{locker:{sheet:'',copies:1,full:false,newpg:false,paper:'label',pc:2,pr:8},book:{sheet:'',copies:3,full:false,newpg:false,paper:'label',pc:3,pr:7},sticker:{sheet:'',copies:13,full:true,newpg:true,paper:'label',pc:5,pr:13}},
  custom:{c:2,r:8,w:99.1,h:33.9,gx:2.5,gy:0,t:'',l:'',auto:true},quick:{w:'',h:''},start:1,off:{},pics:{}};
 DEF.per.locker.sheet=pickDef(...((window.LBDEF||{}).locker||[]));
@@ -2813,7 +2862,7 @@ function parseRoster(t){
 const roster=()=>parseRoster(S.names);
 
 function picFor(st,i){if(!S.pic)return '';const o=S.pics[st.no];if(o)return o;const L=PICS[S.pic]||PICS.animal;return L[i%L.length]}
-const colFor=i=>S.color==='1'?COLORS[i%COLORS.length]:'#222';
+const colFor=i=>S.color==='1'?COLORS[i%COLORS.length]:S.color==='0'?'#222':(/^#[0-9A-F]{6}$/i.test(S.color)?S.color:'#222');
 const picSvg=(ch,col,cls)=>ch?`<svg class="${cls||'lb-pic'}" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="82" fill="${col}" style="font-family:${PICFONT}">${ch}</text></svg>`:'';
 /* 넣을 것: 학교·학년·반은 윗줄, 번호는 동그라미, 학번(예: 3201)은 번호가 없으면 동그라미 자리에, 있으면 윗줄 끝에 */
 const codeOf=st=>{const g=String(S.grade).trim(),b=String(S.ban).trim();return g&&b?`${g}${b}${String(st.no).padStart(2,'0')}`:''};
@@ -2843,7 +2892,7 @@ function nameHtml(st,info){const L=splitName(st.nm,+S.nlines||1);
  return inl(info.inline)+`<span class="lb-nmw">${L.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`}
 const nmK=st=>Math.max(1,splitName(st.nm,+S.nlines||1).length);
 function badge(st,col){const W=S.show,v=W.no?String(st.no):W.code?codeOf(st):'';if(!v)return '';
- return `<b class="lb-no${v.length>2?' wide':''}" style="${S.color==='1'?`background:${col};color:#fff`:''}">${v}</b>`}
+ return `<b class="lb-no${v.length>2?' wide':''}" style="${S.color!=='0'?`background:${col};color:#fff`:''}">${v}</b>`}
 
 /* ── 칸 그리기 ── */
 const mm=v=>(+v).toFixed(2)+'mm';
@@ -2865,9 +2914,13 @@ function labelCell(st,i,g){
   tx=info.rows.map(r=>`<div class="lb-top" data-fit="${(tH*.78).toFixed(2)}" style="height:${mm(tH)}">${esc(r)}</div>`).join('')
    +`<div class="lb-nm" data-fit="${((ih-n*tH)*.66/(k>1?k*.8:1)).toFixed(2)}" style="height:${mm(ih-n*tH)}">${no}${nm}</div>`;
  }
- const rad=circ?'50%':mm(Math.min(w,h)*.16);
- const fr=S.frame==='1'?` style="border-color:${S.color==='1'?col:'#444'};border-width:${mm(Math.max(.35,Math.min(w,h)*.022))};border-radius:${rad}"`:'';
- return `<div class="lb-in${S.frame==='1'?' fr':''}"${fr}><div class="lb-inner${circ?' circ':''}" style="padding:${mm(pad*.7)} ${mm(pad)};gap:${mm(pad*.8)}">`
+ const sh=circ?'circle':S.shape||'round',m=Math.min(w,h);
+ const rad=circ?'50%':sh==='square'?'0':sh==='pill'?mm(m/2):mm(m*.16);
+ const bw=sh==='double'?Math.max(.9,m*.05):Math.max(.35,m*.022),bc=S.color!=='0'?col:'#444';
+ const fr=S.frame==='1',fl=S.fill==='1',bg=fl?(S.color!=='0'?tint(col,.13):'#EEF0F2'):'';
+ const sty=(fr?`border-color:${bc};border-width:${mm(bw)};border-style:${sh==='double'?'double':sh==='dash'?'dashed':'solid'};`:'')+(fr||fl?`border-radius:${rad};`:'')+(bg?`background:${bg};`:'');
+ const px=sh==='pill'&&!circ?Math.max(pad,h*.32):pad;
+ return `<div class="lb-in${fr?' fr':fl?' fl':''}"${sty?` style="${sty}"`:''}><div class="lb-inner${circ?' circ':''}" style="padding:${mm(pad*.7)} ${mm(px)};gap:${mm(pad*.8)}">`
   +(ch?`<div class="lb-pw" style="width:${mm(ps)};height:${mm(ps)}">${picSvg(ch,col)}</div>`:'')
   +`<div class="lb-tx">${tx}</div></div></div>`}
 
@@ -2952,7 +3005,7 @@ function render(){
  save();
  document.body.dataset.kind=S.kind;
  $$('#lbKinds button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===S.kind)));
- [['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[k]))));
+ [['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame'],['segShape','shape'],['segFill','fill']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[k]))));
  $$('#lbFonts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.font)));
  $$('#segNL button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.nlines)));
  $$('#segLines button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.lines)));
@@ -2960,7 +3013,7 @@ function render(){
  {const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),need=[];
   if(W.code&&(!g||!b))need.push('학번을 넣으려면 2번에 학년과 반을 적어 주세요.');
   else{if(W.grade&&!g)need.push('학년 칸이 비어 있어요.');if(W.ban&&!b)need.push('반 칸이 비어 있어요.')}
-  const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요. 번호와 함께 고르면 학번은 윗줄에 나와요.';h.classList.toggle('bad',!!need.length)}
+  const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번: 3학년 2반 1번 → 3201';h.classList.toggle('bad',!!need.length)}
  const p=S.per[S.kind];
  if(p){
   $$('#segPaper button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===p.paper)));
@@ -3150,6 +3203,7 @@ function find(q){q=String(q||'').trim().toLowerCase().replace(/\s+/g,'');const b
  box.innerHTML=h}
 
 /* ── 연결 ── */
+$('#segColor .lb-bw').insertAdjacentHTML('beforebegin',COLORS.map((c,i)=>`<button type="button" class="lb-sw" data-v="${c}" title="${CNAMES[i]}" aria-label="${CNAMES[i]}" style="--sw:${c}"></button>`).join(''));
 $('#lbKinds').innerHTML=Object.entries(KINDS).map(([k,v])=>`<button type="button" role="radio" data-k="${k}"><span class="i">${v.ico}</span><b>${v.nm}</b><small>${v.sub}</small></button>`).join('');
 $('#lbKinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.kind=b.dataset.k;S.start=1;$('#lbStart').value=1;cur=0;render()};
 $('#lbFonts').innerHTML=FONTS.map(f=>`<button type="button" data-f="${f.k}" style="font-family:${famOf(f).replace(/"/g,'&quot;')};font-weight:${f.b}">${f.nm}</button>`).join('');
@@ -3164,7 +3218,7 @@ $('#lbBrand').onchange=()=>{const b=$('#lbBrand').value;if(b==='_custom'){setShe
 $('#lbSheet').onchange=()=>setSheet($('#lbSheet').value);
 $('#lbFind').oninput=()=>find($('#lbFind').value);
 $('#lbFound').onclick=e=>{const b=e.target.closest('.lb-fd');if(!b)return;if(b.dataset.id)setSheet(b.dataset.id);else useSize(+b.dataset.w,+b.dataset.h);$('#lbFound').innerHTML='';$('#lbFind').value=''};
-[['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;cur=0;render()}});
+[['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame'],['segShape','shape'],['segFill','fill']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;cur=0;render()}});
 $('#segNL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.nlines=b.dataset.v;render()};
 $('#segLines').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lines=b.dataset.v;render()};
 [['lbPc','pc',10],['lbPr','pr',30]].forEach(([id,k,mx])=>{$('#'+id).oninput=()=>{const v=parseInt($('#'+id).value);if(v>0&&S.per[S.kind]){S.per[S.kind][k]=Math.min(mx,v);S.start=1;reNames()}}});
