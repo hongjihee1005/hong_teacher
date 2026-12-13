@@ -41,14 +41,23 @@ a.forEach(function(n){var v=n.nodeValue;if(!/[·\-–\/()]/.test(v)||/^https?:|@
 var top=document.querySelector('.hj-top');if(!top)return;
 /* 교사 메뉴(2026-12-02): 켜지 않은 기기에서는 교사용 항목을 지움(칸 수 계산이 맞게), 꼬리말 '선생님' 단추로 비밀번호를 넣어 켬 */
 (function(){var H=document.documentElement,TK='hj-teacher',TH='0852a11a21216be74d8ce359a17cc20179f4bd9d1d72e31926a63ab76174a7cd',FIND='https://script.google.com/macros/s/AKfycbwbCR4HlnjGRCgiw-4QokCxKdwHycQK62KY-ElSnr3uksLg3pe4v4OwedJXejVUtGmG/exec'/* 비밀번호 찾기: 선생님 구글 Apps Script 웹 앱 주소(비면 단추 없음) */,isT=H.classList.contains('hj-t');
- if(!isT)[].forEach.call(document.querySelectorAll('.hj-tonly'),function(e){e.parentNode&&e.parentNode.removeChild(e)});
- var b=document.querySelector('.hj-tbtn');if(!b)return;b.textContent=isT?'교사 메뉴 끄기':'선생님';
+ /* 선생님 도구 안내(2026-12-13 선생님: '교실 도구에 없는데?' → 숨긴 자리에 '선생님 모드에서 보여요' 한 줄) */
+ var lost=[];if(!isT)[].forEach.call(document.querySelectorAll('.hj-tonly'),function(e){var p=e.parentNode;if(!p)return;
+  if(e.tagName==='A'&&p.matches&&p.matches('.hj-ddm,main .grid')){var k=lost.filter(function(x){return x.p===p})[0];if(k)k.n++;else lost.push({p:p,n:1})}
+  p.removeChild(e)});
+ var b=document.querySelector('.hj-tbtn');
+ lost.forEach(function(x){if(!document.contains(x.p)||!x.p.children.length)return;var m=x.p.classList.contains('hj-ddm');
+  var h=document.createElement(b?'button':'p');if(b)h.type='button';h.className='hj-thint'+(m?' in':'');
+  h.innerHTML='<span class="hj-thl" aria-hidden="true"></span><span class="hj-tht"><b>선생님 도구 '+x.n+'개</b> <span>선생님 모드에서 보여요</span></span>'+(b?'<span class="hj-tgo">켜기</span>':'');
+  if(b)h.addEventListener('click',function(e){e.stopPropagation();b.scrollIntoView({block:'center'});b.click()});
+  if(m)x.p.appendChild(h);else x.p.parentNode.insertBefore(h,x.p.nextSibling)});
+ if(!b)return;b.textContent=isT?'교사 메뉴 끄기':'선생님';
  b.setAttribute('aria-label',isT?'이 기기에서 교사 메뉴 끄기':'교사 메뉴 켜기');
  function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('hj-teacher:'+t)).then(function(d){return [].map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
  b.addEventListener('click',function(){
   if(isT){if(confirm('이 기기에서 교사 메뉴를 끌까요?\n(다시 켜려면 비밀번호가 필요해요)')){try{localStorage.removeItem(TK)}catch(e){}location.reload()}return}
   var d=document.createElement('div');d.className='hj-tdlg';d.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="hj-tdh"><h2 id="hj-tdh">교사 메뉴 켜기</h2>'+
-   '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 업무·우리 반 교실 같은 선생님용 메뉴가 보여요. 학생과 같이 쓰는 컴퓨터에서는 다 쓴 뒤 꺼 주세요.</p>'+
+   '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 선생님 도구(우리 반 교실, 업무, 교실 도구의 이름표·라벨 인쇄·QR 코드·도장 만들기 등)가 보여요. 학생과 같이 쓰는 컴퓨터에서는 다 쓴 뒤 꺼 주세요.</p>'+
    '<input type="password" autocomplete="current-password" aria-label="비밀번호"><p class="hj-terr" aria-live="polite"></p>'+
    (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p><button type="button" class="hj-tfind">비밀번호 찾기 (메일로 받기)</button></p>':'')+'<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div></form>';
   document.body.appendChild(d);var f=d.querySelector('form'),inp=d.querySelector('input'),er=d.querySelector('.hj-terr');

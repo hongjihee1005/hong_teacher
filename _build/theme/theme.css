@@ -1538,3 +1538,13 @@ html:not(#hjz):not(#hjy):not(#hjx) body main .grid:has(>a.card[href$=".hwpx"])>a
   html:not(#hjz):not(#hjy):not(#hjx) body main .grid:has(>a.card[href$=".hwpx"])>a.card[href$=".html"] .de{flex-basis:100%!important}
 }
 html:not(#hjz):not(#hjy):not(#hjx) body main .grid:has(>a.card[href$=".hwpx"])>a.card[href$=".html"]{padding-bottom:14px!important;border-bottom:1px solid var(--c-line,#E5E7EB)!important;margin-bottom:8px!important;border-radius:0!important}
+
+/* 선생님 도구 안내 줄(2026-12-13): 교사 메뉴를 켜지 않은 기기에서 숨긴 도구가 있는 자리에 한 줄 */
+html .hj-thint{display:flex;align-items:center;gap:8px;margin:10px 16px 4px;width:calc(100% - 32px);padding:8px 12px;border:1px dashed var(--line2,#D4D0C6);border-radius:12px;background:transparent;font:inherit;font-size:14px;color:var(--soft,#4B5465);text-align:left;cursor:pointer;box-sizing:border-box;word-break:keep-all}
+html p.hj-thint{cursor:default}
+html .hj-thint b{color:var(--ink,#141A26);font-weight:700}
+html .hj-thint:hover{border-color:currentColor}
+html .hj-thint.in{grid-column:1/-1;margin:2px 0 0;width:100%}
+html .hj-tht{flex:1;min-width:0}html .hj-tht>b,html .hj-tht>span{display:inline-block}
+html .hj-tgo{flex:none;font-weight:700;color:var(--ink,#141A26);text-decoration:underline;text-underline-offset:3px}
+html .hj-thl{flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
