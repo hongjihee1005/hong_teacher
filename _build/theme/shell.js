@@ -483,3 +483,29 @@
   run();new MutationObserver(later).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 })();
 
+/* M5 다크 모드 · 수학 앱(2026-12-13): 수학 앱이 흰 바탕(#fff)·검은 글자를 코드와 style 속성에 직접 적어 둔 곳(보기 카드·넣는 상자·차시 카드 등)을
+   다크 모드일 때만 찾아 표시(data-m5dk)하고, CSS가 어두운 판 색·밝은 글자로 바꿈. 크기는 건드리지 않음. */
+(function(){
+  var H=document.documentElement;if(!/(^|\s)hs-math(\s|$)/.test(H.className)&&!document.querySelector('main.lesson,main.map'))return;
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function dark(){var t=H.getAttribute('data-theme');if(t==='dark')return true;if(t==='light')return false;return !!(mq&&mq.matches);}
+  function rgb(s){var m=(s||'').match(/[\d.]+/g);if(!m||m.length<3)return null;if(m.length>3&&+m[3]<.6)return null;return [+m[0],+m[1],+m[2]];}
+  function lum(c){return (c[0]*299+c[1]*587+c[2]*114)/1000;}
+  var SKIP=/^(CANVAS|IMG|SVG|VIDEO|IFRAME|svg|path|rect|circle|g|text|line|polygon|polyline|ellipse|use)$/;
+  function clear(){document.querySelectorAll('[data-m5dk]').forEach(function(e){e.removeAttribute('data-m5dk')});}
+  function bgOf(e){for(var x=e;x&&x.nodeType===1;x=x.parentElement){var c=rgb(getComputedStyle(x).backgroundColor);if(c)return c;}return [14,19,27];}
+  function run(){
+    if(!dark()){clear();return;}
+    var all=document.body.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){var e=all[i];if(SKIP.test(e.tagName)||e.closest('svg')||e.hasAttribute('data-m5dk'))continue;
+      var cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=='none')continue;
+      var c=rgb(cs.backgroundColor);if(c&&lum(c)>238&&!/(^|\s)(hs-|hj-ei)/.test(e.className&&e.className.baseVal===undefined?e.className:''))e.setAttribute('data-m5dk','bg');}
+    for(i=0;i<all.length;i++){e=all[i];if(SKIP.test(e.tagName)||e.closest('svg')||e.hasAttribute('data-m5dk'))continue;
+      var has=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.textContent.trim()){has=true;break;}
+      if(!has)continue;var f=rgb(getComputedStyle(e).color);if(!f||lum(f)>90||Math.max(f[0],f[1],f[2])-Math.min(f[0],f[1],f[2])>50)continue;if(lum(bgOf(e))<110)e.setAttribute('data-m5dk','fg');}
+  }
+  var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},60);}
+  run();new MutationObserver(later).observe(document.body,{subtree:true,childList:true});
+  if(mq&&mq.addEventListener)mq.addEventListener('change',function(){clear();run();});
+  new MutationObserver(function(){clear();run();}).observe(H,{attributes:true,attributeFilter:['data-theme']});
+})();
