@@ -5,13 +5,14 @@
   python yt_upload.py            폴더를 계속 지켜보다가 새 영상이 생기면 올림 (창을 닫으면 멈춤)
   python yt_upload.py --once     지금 있는 영상만 올리고 끝냄 (작업 스케줄러용)
   python yt_upload.py --dry-run  실제로 올리지 않고 무엇을 올릴지만 보여 줌
+  python yt_upload.py --thumbs     이미 올린 영상에 썸네일만 넣기 (4_thumbs.bat)
   python yt_upload.py --login    구글 로그인만 다시 함
 
 폴더 규칙
   - 지켜보는 폴더에 영상 파일을 넣으면 파일 이름이 제목이 됩니다.
       예) '3학년 12화 · 분수의 크기.mp4' → 제목 '3학년 12화 · 분수의 크기'
   - 같은 이름의 .txt 파일이 있으면 첫 줄은 제목, 나머지는 설명이 됩니다.
-  - 같은 이름의 .jpg/.png 파일이 있으면 미리보기 이미지(썸네일)로 올립니다.
+  - 같은 이름(끝에 '_썸네일'이 붙어도 됨)의 .jpg/.png 파일이 있으면 미리보기 이미지(썸네일)로 올립니다.
   - 하위 폴더에 넣으면 그 폴더 이름과 같은 재생목록에 넣습니다.
       예) '유튜브올리기/3학년 수학/○○.mp4' → 재생목록 '3학년 수학'
   - 다 올린 영상은 done_folder로 옮기고, 기록은 uploaded.json에 남깁니다.
@@ -129,6 +130,20 @@ def finished_writing(p: Path, wait=5):
         return False
 
 
+THUMB_TAILS = ("", "_썸네일", " 썸네일", "-썸네일", "_thumbnail", "_thumb")
+IMG_EXTS = (".jpg", ".jpeg", ".png")
+
+
+def find_thumb(folder: Path, stem: str):
+    """영상과 같은 이름(또는 끝에 '_썸네일'이 붙은 이름)의 그림을 찾음."""
+    for tail in THUMB_TAILS:
+        for ext in IMG_EXTS:
+            f = folder / f"{stem}{tail}{ext}"
+            if f.exists():
+                return f
+    return None
+
+
 def meta_for(p: Path, cfg):
     title = p.stem.replace("_", " ").strip()
     desc = cfg["default_description"]
@@ -141,11 +156,7 @@ def meta_for(p: Path, cfg):
         if rest:
             desc = rest
     title = title.replace("<", "").replace(">", "")[:100]  # 유튜브 제목은 100자까지, < > 금지
-    thumb = None
-    for ext in (".jpg", ".jpeg", ".png"):
-        if p.with_suffix(ext).exists():
-            thumb = p.with_suffix(ext)
-            break
+    thumb = find_thumb(p.parent, p.stem)
     playlist = None
     root = Path(cfg["watch_folder"]).resolve()
     if cfg["playlist_from_subfolder"] and p.resolve().parent != root:
@@ -307,6 +318,56 @@ def move_done(p, thumb, cfg):
             shutil.move(str(f), str(target))
 
 
+def add_thumbs(cfg, dry=False):
+    """이미 올린 영상(uploaded.json에 적힌 것)에 썸네일만 넣기."""
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+    rec = load_record()
+    root = Path(cfg["watch_folder"]).resolve()
+    done = Path(cfg["done_folder"]) if cfg["done_folder"] else None
+    yt, n, miss = None, 0, []
+    for key, r in rec.items():
+        if r.get("thumb"):
+            continue
+        orig = Path(r["file"])
+        folders = [orig.parent]
+        if done:
+            try:
+                folders.append(done / orig.resolve().parent.relative_to(root))
+            except ValueError:
+                folders.append(done)
+        thumb = None
+        for f in folders:
+            thumb = find_thumb(f, orig.stem)
+            if thumb:
+                break
+        if not thumb:
+            miss.append(orig.stem)
+            continue
+        if dry:
+            log(f" · {r['title']} ← {thumb.name}")
+            continue
+        if yt is None:
+            yt = youtube_client()
+        try:
+            yt.thumbnails().set(videoId=r["id"], media_body=MediaFileUpload(str(thumb))).execute()
+        except HttpError as e:
+            if is_quota(e):
+                raise QuotaExceeded() from e
+            log(f" ✗ {r['title']}: 썸네일을 넣지 못했습니다 — {e}")
+            continue
+        r["thumb"] = thumb.name
+        save_record(rec)
+        log(f" ✓ {r['title']} ← {thumb.name}")
+        if done and root in thumb.resolve().parents and done.resolve() not in thumb.resolve().parents:
+            dest = done / thumb.resolve().parent.relative_to(root)
+            dest.mkdir(parents=True, exist_ok=True)
+            if not (dest / thumb.name).exists():
+                shutil.move(str(thumb), str(dest / thumb.name))
+        n += 1
+    log(f"썸네일 {n}개를 넣었습니다." + (f" 그림을 못 찾은 영상 {len(miss)}개: " + ", ".join(miss[:10]) if miss else ""))
+
+
 # ---------- 한 바퀴 ----------
 
 def run_once(cfg, dry=False, yt=None):
@@ -345,12 +406,19 @@ def main():
     ap = argparse.ArgumentParser(description="폴더의 동영상을 유튜브에 저절로 올립니다.")
     ap.add_argument("--once", action="store_true", help="한 번만 확인하고 끝냄")
     ap.add_argument("--dry-run", action="store_true", help="실제로 올리지 않고 목록만 보여 줌")
+    ap.add_argument("--thumbs", action="store_true", help="이미 올린 영상에 썸네일만 넣기")
     ap.add_argument("--login", action="store_true", help="구글 로그인을 다시 함")
     a = ap.parse_args()
     cfg = load_config()
     if a.login:
         youtube_client(force_login=True)
         log("로그인을 마쳤습니다.")
+        return
+    if a.thumbs:
+        try:
+            add_thumbs(cfg, dry=a.dry_run)
+        except QuotaExceeded:
+            log("오늘 할당량을 다 썼습니다. 내일(한국 오후 4~5시 뒤) 다시 실행하면 남은 것만 넣습니다.")
         return
     log(f"지켜보는 폴더: {cfg['watch_folder']}  (공개 범위: {cfg['privacy']})")
     yt = None
