@@ -162,7 +162,7 @@ def youtube_client(force_login=False):
         from google_auth_oauthlib.flow import InstalledAppFlow
         from googleapiclient.discovery import build
     except ImportError:
-        sys.exit("필요한 프로그램이 없습니다. 먼저 '설치하기.bat'을 실행하세요.\n"
+        sys.exit("필요한 프로그램이 없습니다. 먼저 '1_install.bat'을 실행하세요.\n"
                  "(또는: pip install -r requirements.txt)")
     creds = None
     if TOKEN.exists() and not force_login:
