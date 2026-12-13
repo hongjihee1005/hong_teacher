@@ -45,11 +45,12 @@ https://www.python.org/downloads/ 에서 설치(설치 화면 아래 **'Add pyth
 
 ## 꼭 알아 둘 것
 - **하루 올릴 수 있는 수**: API 할당량은 기본 하루 10,000점이고, 구글 문서의 할당량 계산표에는 영상 하나 올리기(`videos.insert`)가 1,600점으로 적혀 있어 **하루 6개쯤**입니다(2026-12-11 확인, 바뀔 수 있으니 구글 클라우드 콘솔 '할당량' 화면에서 확인. 더 필요하면 구글에 늘려 달라고 신청). 다 쓰면 프로그램이 알려 주고 기다렸다가 이어서 올립니다(미국 태평양 시간 자정, 한국 오후 4~5시에 다시 채워짐). 채널 자체의 하루 업로드 한도도 따로 있습니다.
-- **검수 전 프로젝트는 비공개로만 올라갑니다**: 2020년 7월 28일 뒤에 만든 확인되지 않은 API 프로젝트로 올린 영상은 `privacy`를 public으로 해도 유튜브가 **비공개로 잠급니다.** 유튜브 스튜디오에서 손으로 공개로 바꾸거나, 구글의 API 감사(검수)를 받아야 바로 공개됩니다. 그래서 기본값을 `private`로 두었습니다.
+- **검수 전 프로젝트는 비공개로 잠길 수 있습니다**: 확인되지 않은 API 프로젝트로 올린 영상은 유튜브가 '비공개(잠김)'으로 바꿀 수 있고, 잠긴 영상은 스튜디오에서 공개로 바꿀 수 없으며 이의 신청도 안 됩니다(유튜브 고객센터 '비공개로 잠긴 동영상'). 그때는 유튜브 사이트에서 다시 올리거나 구글 API 감사를 받아야 합니다. 2026년에 이 제한이 풀렸다는 글도 있으나 공식 문서로 확인하지 못했습니다. 기본값은 `private`(선생님이 고른 비공개 — 잠김과 다름).
 - 동의 화면이 '테스트' 상태면 로그인(token)이 7일마다 풀릴 수 있습니다. 그러면 브라우저 로그인이 다시 뜹니다.
 - 원본: 이 폴더의 `yt_upload.py`. 비밀 파일(`client_secret.json`·`token.json`)과 기록은 `.gitignore`로 저장소에 올리지 않습니다.
 
 ## 출처
+- 비공개로 잠긴 동영상: https://support.google.com/youtube/answer/7300965
 - YouTube Data API `videos.insert`: https://developers.google.com/youtube/v3/docs/videos/insert
 - 할당량 계산: https://developers.google.com/youtube/v3/determine_quota_cost
 - 업로드 예제(재시도 방식): https://developers.google.com/youtube/v3/guides/uploading_a_video
