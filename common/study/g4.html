@@ -395,6 +395,12 @@ body.kp-on main{padding-bottom:440px}
 .sdp-row.fg{grid-template-columns:20mm minmax(0,1fr)}
 .sdp-fig{display:block;line-height:0}.sdp-fig .fd-svg{width:19mm;height:auto}
 
+/* 머리 설명은 맨 아래 '일일학습 쓰는 법'으로(2026-12-13 선생님: 설명이 너무 김) */
+.sd-help{margin:22px 0 6px;font-size:15px;color:var(--soft)}
+.sd-help summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.sd-help p{margin:8px 0 0;line-height:1.7}
+main>p.sub:empty{display:none!important}
+
 .fd-svg{display:block}
 .fd-f{fill:color-mix(in srgb,var(--acc) 30%,var(--paper));stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
 .fd-f2{fill:color-mix(in srgb,#3B6FD6 30%,var(--paper));stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
@@ -2824,11 +2830,11 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <main>
 <nav class="ar-nav" id="arNav" aria-label="학년 고르기"></nav>
 <h1>📝 4학년 일일학습</h1>
-<p class="sub">날마다 네 가지를 해요: <span class="sd-nw">① 수학 10문제</span> <span class="sd-nw">② 교과 낱말과 뜻 따라 적기</span> <span class="sd-nw">③ 속담</span> <span class="sd-nw">④ 영어 낱말 다섯</span>.<br>같은 날이면 우리 반 모두 같은 내용이고, 2쪽 학습지로 인쇄할 수 있어요.</p>
+<p class="sub"></p>
 <section id="sdMain">
 <div class="ar-bar dy-dbar"><span class="ar-seg"><button type="button" class="ar-b" id="sdPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="sdDate"></label><button type="button" class="ar-b" id="sdNext">다음날 ▶</button></span><button type="button" class="ar-b ar-lt" id="sdToday">📅 오늘로</button></div>
 <h2 class="ar-skt" id="sdTitle"></h2>
-<p class="ar-note" id="sdInfo"></p>
+<p class="ar-note" id="sdInfo" hidden></p>
 <div class="sd-prog" id="sdProg" aria-live="polite"></div>
 <div class="ar-bar ar-pr"><span class="ar-prl">🖨️ 인쇄</span><button type="button" class="ar-b" id="sdPrint">🖨️ 오늘 학습지(2쪽)</button><button type="button" class="ar-b" id="sdPrintKey">🖨️ 오늘 수학 정답</button><button type="button" class="ar-b" id="sdWeek">🖨️ 이번 주 학습지(월~금, 10쪽)</button><button type="button" class="ar-b" id="sdWeekKey">🖨️ 이번 주 수학 정답</button></div>
 
@@ -2856,6 +2862,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <h3 class="ar-h3" id="sdCalT">📅 이번 달 도장</h3>
 <div class="dy-cal" id="sdCal"></div>
 <p class="ar-note sd-calnote">⭐ 다섯 가지를 모두 마친 날 · ✔ 마친 가지 수 — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 학습으로 가요.</p>
+<details class="sd-help"><summary>일일학습 쓰는 법</summary><p>날마다 네 가지를 해요: <span class="sd-nw">① 수학 10문제</span> <span class="sd-nw">② 교과 낱말과 뜻 따라 적기</span> <span class="sd-nw">③ 속담</span> <span class="sd-nw">④ 영어 낱말 다섯</span>.<br>같은 날이면 우리 반 모두 같은 내용이고, 2쪽 학습지로 인쇄할 수 있어요.<br>같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.</p></details>
 </section>
 
 <div id="arOut" aria-hidden="true"></div>
@@ -3524,7 +3531,7 @@ window.STUDY = function (G) {
   function load(s) {
     ymd = s; cur = day(s); ps = cur.m; graded = false;
     $('sdDate').value = ymd; $('sdRes').hidden = true; $('sdKey').setAttribute('aria-pressed', 'false');
-    $('sdTitle').textContent = G + '학년 일일학습 · ' + kr(ymd) + (ymd === today() ? ' · 오늘' : '');
+    $('sdTitle').textContent = kr(ymd) + (ymd === today() ? ' · 오늘' : '');
     $('sdInfo').textContent = '같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.';
     var h = '<ol class="ex-ps">';
     ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + X.hintH(p) + X.qH(p, 'live') + '</li>' });

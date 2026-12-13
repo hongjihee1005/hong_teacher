@@ -119,8 +119,9 @@ def lessons_html(fn, les):
             f'<ol class="les-l">{items}</ol></details>\n')
 
 
-SHEET = ('<a class="card" href="sheets/{n}단원_{nb}_활동지_기본형.hwpx"><span class="tag" style="background:#1C8C7A">🖨️ 활동지</span><span class="nm">📄 기본형</span><span class="de">낱말 상자·빈칸 문장·예시로 도와줍니다</span></a>\n'
-         '<a class="card" href="sheets/{n}단원_{nb}_활동지_도전형.hwpx"><span class="tag" style="background:#2F74E0">🖨️ 활동지</span><span class="nm">📄 도전형</span><span class="de">도움을 빼고 서술형·심화 문제를 더했습니다</span></a>\n')
+SHEET = ('<a class="card" href="sheets/{n}단원_{nb}_활동지_기초형.hwpx"><span class="tag" style="background:#7A8C1C">🖨️ 활동지</span><span class="nm">📄 기초</span><span class="de">개념 따라 쓰기와 기초 문제 몇 개</span></a>\n'
+         '<a class="card" href="sheets/{n}단원_{nb}_활동지_기본형.hwpx"><span class="tag" style="background:#1C8C7A">🖨️ 활동지</span><span class="nm">📄 기본</span><span class="de">낱말 상자·빈칸 문장·예시로 도와줍니다</span></a>\n'
+         '<a class="card" href="sheets/{n}단원_{nb}_활동지_도전형.hwpx"><span class="tag" style="background:#2F74E0">🖨️ 활동지</span><span class="nm">📄 심화</span><span class="de">도움을 빼고 서술형·심화 문제를 더했습니다</span></a>\n')
 
 LES_CSS = ('\nhtml details.les{margin:12px 0 0;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:8px 16px}'
            '\nhtml details.les summary{cursor:pointer;font-weight:700;color:var(--soft);font-size:clamp(17px,1.7vw,20px)}'
@@ -171,7 +172,7 @@ def build(sem):
     body = [f'<h1>6학년 {LB} 수학 학습 자료</h1>\n',
             '<p class="sub">2022 개정 교육과정 · 교과서 차시 그대로 만든 자료입니다.<br>\n'
             '모든 차시가 <b>만져 보기 → 그려 보기 → 말해 보기 → 약속하기 → 확인하기</b> 다섯 계단과 ★도전 계단으로 되어 있어요.</p>\n',
-            '<p class="gsub">단원을 누르면 그 단원의 <b>💻 웹앱</b>과 <b>🖨️ 활동지(기본형·도전형)</b>가 나와요. <b>📋 차시 목록</b>에서 차시를 누르면 그 차시가 바로 열려요.</p>\n']
+            '<p class="gsub">단원을 누르면 그 단원의 <b>💻 웹앱</b>과 <b>🖨️ 활동지(기초·기본·심화)</b>가 나와요. <b>📋 차시 목록</b>에서 차시를 누르면 그 차시가 바로 열려요.</p>\n']
     for n, slug, nm, nb, emo in UNITS:
         tb = D[n]['tb']; fn = f'u{n}-{slug}.html'
         body.append(f'<h2>{emo} {n}단원 · {nm}</h2>\n<div class="grid">\n'
@@ -190,7 +191,7 @@ def build(sem):
                 + _story + '</div>\n')
     body.append('<h2>💡 쓰는 방법</h2>\n'
                 '<p class="gsub"><b>💻 웹앱</b> — 전자칠판이나 크롬북에서 바로 씁니다. 앞 계단을 해결해야 다음 계단이 열리고, 막히면 도움이 단서 → 낱말 → 답 따라 쓰기 세 단계로 나옵니다. 주소 끝에 <code>#3</code>처럼 차시 번호를 붙이면 그 차시가 바로 열려요.</p>\n'
-                '<p class="gsub"><b>🖨️ 활동지</b> — 흑백 인쇄용 hwpx입니다. <b>기본형</b>은 낱말 상자와 빈칸 문장으로 돕고, <b>도전형</b>은 도움을 빼고 서술형·심화를 더했습니다. 맨 뒤에 교사용 정답이 붙어 있으니 배부 전에 마지막 장을 빼세요.<br>인쇄할 때는 한글 인쇄 창의 <b>「인쇄 방식」을 「자동 인쇄」</b>로 두세요. 그것이 실제 크기입니다(「공급 용지에 맞추어」로 하면 줄어듭니다). 맨 윗줄에 10 cm 눈금자가 있으니, 처음 한 장만 뽑아 자를 대어 10 cm가 나오는지 확인하시면 됩니다.</p>\n')
+                '<p class="gsub"><b>🖨️ 활동지</b> — 흑백 인쇄용 hwpx입니다. <b>기초</b>는 개념 따라 쓰기와 기초 문제 몇 개, <b>기본</b>은 낱말 상자와 빈칸 문장으로 돕고, <b>심화</b>는 도움을 빼고 서술형·심화를 더했습니다. 맨 뒤에 교사용 정답이 붙어 있으니 배부 전에 마지막 장을 빼세요.<br>인쇄할 때는 한글 인쇄 창의 <b>「인쇄 방식」을 「자동 인쇄」</b>로 두세요. 그것이 실제 크기입니다(「공급 용지에 맞추어」로 하면 줄어듭니다).</p>\n')
     open(f'{R}/grade6/math/{TBD}/index.html', 'w', encoding='utf-8').write(
         page(R + '/grade3/math/sem1/index.html', f'6학년 {LB} 수학 · 초등교사 홍지희', None, ''.join(body), LB, TBD))
 

@@ -138,7 +138,7 @@ def page(g, W, prov, saja, EW):
           'prov': [[clean(x), clean(y)] for x, y in prov[a:b]], 'saja': [[x[0], x[1], clean(x[2]), x[3]] for x in saja[a:b]] if SAJA[g] else [],
           'en': [[w, m, P.get('en:' + w, '')] for n in EN[g] for w, m in EW[n]]}
     data = json.dumps(sd, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': intro(g), 'DESC': f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', 'MAIN': rd(HERE / 'study.html'),
+    rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': '',  'DESC': f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', 'MAIN': rd(HERE / 'study.html').replace('<!--sd-help-->', '<details class="sd-help"><summary>일일학습 쓰는 법</summary><p>' + intro(g) + '<br>같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.</p></details>'),
            'CSS': rd(AR / 'page.css').replace('{ACC}', '#2B6FB8') + '\n' + rd(HERE / 'study.css') + '\n' + ''.join(l + '\n' for l in rd(MD / 'dict.css').splitlines() if l.startswith('.fd-')), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '날마다 조금씩 익히는 일일학습 자료입니다.'),
            'SKILLS': rd(AR / 'skills.js') + '\n' + rd(MD / 'figs.js') + '\nwindow.SD=' + data + ';\n' + rd(HERE / 'study.js'), 'PAGE': json.dumps({'study': g}), 'APP': rd(AR / 'app.js'),

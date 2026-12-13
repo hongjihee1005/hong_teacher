@@ -79,7 +79,7 @@ window.STUDY = function (G) {
   function load(s) {
     ymd = s; cur = day(s); ps = cur.m; graded = false;
     $('sdDate').value = ymd; $('sdRes').hidden = true; $('sdKey').setAttribute('aria-pressed', 'false');
-    $('sdTitle').textContent = G + '학년 일일학습 · ' + kr(ymd) + (ymd === today() ? ' · 오늘' : '');
+    $('sdTitle').textContent = kr(ymd) + (ymd === today() ? ' · 오늘' : '');
     $('sdInfo').textContent = '같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.';
     var h = '<ol class="ex-ps">';
     ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + X.hintH(p) + X.qH(p, 'live') + '</li>' });
