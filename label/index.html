@@ -2756,7 +2756,7 @@ const KINDS={
 const pickDef=(...ids)=>ids.find(id=>SHX[id])||(DB[0]&&DB[0].id)||'custom';
 
 /* ── 상태 ── */
-const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:1,code:0},lines:'2',nlines:'1',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
+const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:0,code:0},lines:'2',nlines:'1',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
  per:{locker:{sheet:'',copies:1,full:false,newpg:false,paper:'label',pc:2,pr:8},book:{sheet:'',copies:3,full:false,newpg:false,paper:'label',pc:3,pr:7},sticker:{sheet:'',copies:13,full:true,newpg:true,paper:'label',pc:5,pr:13}},
  custom:{c:2,r:8,w:99.1,h:33.9,gx:2.5,gy:0,t:'',l:'',auto:true},start:1,off:{},pics:{}};
 DEF.per.locker.sheet=pickDef(...((window.LBDEF||{}).locker||[]));
