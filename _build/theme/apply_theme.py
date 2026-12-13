@@ -179,7 +179,7 @@ HERO_ON = re.compile(r'(<main[^>]*>)(\s*)((?:<nav class="crumb".*?</nav>\s*)?<h1
                      r'(?:\s*(?:<!--hj-today-->.*?<!--/hj-today-->|<p class="sub">.*?</p>))?)', re.S)
 # 주 메뉴(2026-10-27 선생님 요청으로 묶고 이름 지음): 학년별 수업 · 기초 학습 · 교육 프로그램 · 교실 도구 · 쉬는 시간
 GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
-TOOLS = [('오늘의 교실 산책', 'today/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'), ('유튜브 영상', 'youtube/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'), ('서명 받기', 'sign/index.html')]
+TOOLS = [('오늘의 교실 산책', 'today/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'), ('유튜브 영상', 'youtube/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'), ('서명 받기', 'sign/index.html'), ('이름표·라벨 인쇄', 'label/index.html')]
 # 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
 WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('교육과정 길잡이', 'work/curriculum/index.html')]  # 예산 근거 찾기 2026-12-11, 교육과정 길잡이(비밀번호 잠금) 2026-12-12
 GNAV = [('a', '우리 반 교실', 'class/index.html'), ('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
@@ -191,7 +191,7 @@ def section(rel):
     """rel이 주 메뉴의 어느 묶음에 드는지"""
     if re.match(r'grade\d/', rel): return '학년별 수업'
     if rel.startswith('class/'): return '우리 반 교실'
-    if rel.startswith(('today/', 'project/stamp/', 'youtube/', 'craft/', 'qr/', 'shorturl/')): return '교실 도구'
+    if rel.startswith(('today/', 'project/stamp/', 'youtube/', 'craft/', 'qr/', 'shorturl/', 'label/')): return '교실 도구'
     if rel.startswith('common/'): return '기초 학습'
     if rel.startswith(('project/', 'special/')): return '교육 프로그램'
     if rel.startswith('break/'): return '쉬는 시간'
@@ -213,7 +213,7 @@ def hero(s):
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
 # 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
-TONLY = re.compile(r'(class|work|work/class-assign|work/budget|work/curriculum|craft|youtube|qr|shorturl|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
+TONLY = re.compile(r'(class|work|work/class-assign|work/budget|work/curriculum|craft|youtube|qr|shorturl|label|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
 TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
          "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
 

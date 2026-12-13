@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{TITLE} · 교실 도구 · 초등교사 홍지희</title>
+<meta name="description" content="{INTRO}">
+<style>{CSS}</style>{HEADSNIP}
+</head><body>
+<main class="lb-main">
+<h1>🖨️ {TITLE}</h1>
+<p class="sub">{INTRO}</p>
+<div class="lb-wrap">
+<div class="lb-set">
+<section class="lt-card"><h2>1. 무엇을 만들까요?</h2>
+<div class="lb-kinds" id="lbKinds" role="radiogroup" aria-label="만들 것"></div></section>
+
+<section class="lt-card"><h2>2. 우리 반 명단</h2>
+<div class="lb-row3">
+<label><span>학교 (없어도 돼요)</span><input class="lt-in" id="lbSchool" placeholder="예: 동그라미초"></label>
+<label><span>학년</span><input class="lt-in" id="lbGrade" inputmode="numeric" placeholder="3"></label>
+<label><span>반</span><input class="lt-in" id="lbBan" placeholder="2"></label></div>
+<label class="lt-lab" for="lbNames">한 줄에 한 명 · '번호 이름' (엑셀에서 두 칸을 복사해 붙여 넣어도 돼요)</label>
+<textarea class="lt-in" id="lbNames" rows="7" placeholder="1 김하늘&#10;2 이바다&#10;3 박구름"></textarea>
+<div class="lt-row lb-mt">
+<button class="lt-btn" type="button" id="lbFromClass">🍎 우리 반 교실에서 가져오기</button>
+<select class="lt-in lb-sel" id="lbClassSel" hidden aria-label="가져올 반"></select>
+<span class="lt-msg" id="lbRosterMsg"></span></div>
+<details class="lb-list" id="lbListBox"><summary>학생별로 고르기 · 그림 바꾸기 <span id="lbListCnt"></span></summary>
+<p class="lt-msg">체크를 끄면 그 학생은 인쇄하지 않아요. 그림을 누르면 다른 그림으로 바꿀 수 있어요.</p>
+<div class="lt-row lb-mt"><button class="lt-btn sm" type="button" id="lbAllOn">모두 고르기</button><button class="lt-btn sm" type="button" id="lbAllOff">모두 끄기</button><button class="lt-btn sm" type="button" id="lbPicReset">그림 처음대로</button></div>
+<div class="lb-tbl" id="lbTbl"></div></details></section>
+
+<section class="lt-card"><h2>3. 꾸미기</h2>
+<div class="lb-opt"><span class="lb-ol">번호</span><div class="lb-seg" id="segNo"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
+<div class="lb-opt"><span class="lb-ol">그림</span><div class="lb-seg lb-wrapseg" id="segPic"><button type="button" data-v="">없음</button><button type="button" data-v="animal">동물</button><button type="button" data-v="fruit">과일·채소</button><button type="button" data-v="nature">꽃·자연</button><button type="button" data-v="ride">탈것</button><button type="button" data-v="mix">모두 섞기</button></div></div>
+<div class="lb-opt"><span class="lb-ol">색</span><div class="lb-seg" id="segColor"><button type="button" data-v="1">색깔</button><button type="button" data-v="0">흑백</button></div></div>
+<div class="lb-opt"><span class="lb-ol">학년·반</span><div class="lb-seg" id="segCls"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
+<div class="lb-opt" data-only="book"><span class="lb-ol">과목 칸</span><div class="lb-seg" id="segSubj"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
+<div class="lb-opt" data-only="desk"><span class="lb-ol">크기</span><div class="lb-seg" id="segDesk"><button type="button" data-v="2">알맞게 (한 장에 2개)</button><button type="button" data-v="1">크게 (한 장에 1개)</button></div></div>
+<div class="lb-opt" data-only="desk"><span class="lb-ol">뒷면</span><div class="lb-seg" id="segBack"><button type="button" data-v="1">뒷면에도 이름</button><button type="button" data-v="0">비워 두기</button></div></div>
+<div class="lb-opt lb-optf"><span class="lb-ol">글꼴</span><div class="lb-seg lb-fonts" id="lbFonts"></div></div>
+<p class="lt-msg bad" id="lbFontMsg"></p>
+<div class="lb-opt" data-not="desk"><span class="lb-ol">테두리</span><div class="lb-seg" id="segFrame"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
+</section>
+
+<section class="lt-card" data-not="desk"><h2>4. 종이</h2>
+<div class="lb-opt"><span class="lb-ol">어디에</span><div class="lb-seg" id="segPaper"><button type="button" data-v="label">라벨지에</button><button type="button" data-v="plain">보통 A4 종이에 (자르는 선)</button></div></div>
+<label class="lt-lab" for="lbFind"><span data-paper="label">라벨지 찾기 — 제품 번호, 칸 수, 칸 크기 아무거나 적어 보세요</span><span data-paper="plain">칸 나누기 — 라벨지 칸 모양을 빌려 써요. 칸 수나 칸 크기를 적어도 돼요</span></label>
+<input class="lt-in lb-find" id="lbFind" type="search" autocomplete="off" placeholder="예: 3107 · V3240 · 16칸 · 99.1x33.9">
+<div class="lb-found" id="lbFound"></div>
+<div class="lb-row2 lb-mt">
+<label><span>회사</span><select class="lt-in lb-sel wide" id="lbBrand"></select></label>
+<label id="lbSheetRow"><span>제품</span><select class="lt-in lb-sel wide" id="lbSheet"></select></label></div>
+<div class="lb-custom" id="lbCustom" hidden>
+<label><span>가로 칸 수</span><input class="lt-in" type="number" min="1" max="10" step="1" data-k="c"></label>
+<label><span>세로 칸 수</span><input class="lt-in" type="number" min="1" max="40" step="1" data-k="r"></label>
+<label><span>칸 가로 (mm)</span><input class="lt-in" type="number" min="5" max="210" step="0.1" data-k="w"></label>
+<label><span>칸 세로 (mm)</span><input class="lt-in" type="number" min="5" max="297" step="0.1" data-k="h"></label>
+<label><span>칸 사이 가로 (mm)</span><input class="lt-in" type="number" min="0" max="50" step="0.1" data-k="gx"></label>
+<label><span>칸 사이 세로 (mm)</span><input class="lt-in" type="number" min="0" max="50" step="0.1" data-k="gy"></label>
+<label><span>위 여백 (mm)</span><input class="lt-in" type="number" min="0" max="100" step="0.1" data-k="t"></label>
+<label><span>왼쪽 여백 (mm)</span><input class="lt-in" type="number" min="0" max="100" step="0.1" data-k="l"></label>
+<label class="lb-chk lb-wide"><input type="checkbox" id="lbAuto"> 여백은 종이 가운데로 자동으로 맞추기</label></div>
+<p class="lb-sum" id="lbSheetSum"></p>
+<div class="lb-row3 lb-mt">
+<label><span>학생마다 몇 개</span><input class="lt-in" id="lbCopies" type="number" min="1" max="400" step="1"></label>
+<label><span>첫 장은 몇 번째 칸부터</span><input class="lt-in" id="lbStart" type="number" min="1" step="1" value="1"></label>
+<label class="lb-chk"><input type="checkbox" id="lbFull"> 학생마다 한 장 가득</label></div>
+<label class="lb-chk lb-mt"><input type="checkbox" id="lbNewPg"> 학생마다 새 장에서 시작</label>
+<p class="lt-msg">'첫 장은 몇 번째 칸부터'는 쓰다 남은 라벨지에 이어서 인쇄할 때 써요. 칸 번호는 왼쪽 위부터 오른쪽으로 셉니다.</p>
+</section>
+</div>
+
+<div class="lb-view">
+<section class="lt-card lb-pv"><h2>미리 보기 <span class="lb-pinfo" id="lbInfo"></span></h2>
+<div class="lt-row lb-acts">
+<button class="lt-btn go" type="button" id="lbPrint">🖨️ 인쇄하기</button>
+<button class="lt-btn" type="button" id="lbPdf">📄 PDF로 저장</button><button class="lt-btn" type="button" id="lbHwpx">📝 한글(HWPX)로 저장</button><button class="lt-btn" data-paper="label" type="button" id="lbTest" data-not="desk">📏 칸 맞추기 시험 인쇄</button>
+<span class="lb-pager"><button class="lt-btn sm" type="button" id="lbPrev" aria-label="앞 장">◀</button><span id="lbPgNo">1 / 1</span><button class="lt-btn sm" type="button" id="lbNext" aria-label="다음 장">▶</button></span></div>
+<p class="lt-msg" id="lbExpMsg" aria-live="polite"></p>
+<div class="lb-stage" id="lbStage"></div>
+<p class="lt-msg bad" id="lbWarn"></p></section>
+<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+<li>인쇄 창에서 <b>배율은 '100%' 또는 '실제 크기'</b>, <b>여백은 '없음'</b>으로 하세요. '페이지에 맞춤'이면 칸이 어긋나요.</li>
+<li>라벨지는 먼저 <b>'칸 맞추기 시험 인쇄'</b>를 보통 종이에 찍어 라벨지와 겹쳐 비춰 보세요. 어긋나면 '직접 입력'에서 여백을 고치면 돼요.</li>
+<li>라벨지 목록의 칸 수·칸 크기는 라벨 판매처의 종합 규격표에서 옮겼어요. 여백은 규격표에 없어 대부분 종이 가운데로 맞춘 값이니, 처음 쓰는 라벨지는 꼭 시험 인쇄로 확인하세요. 목록에 없으면 포장에 적힌 칸 크기(예: 99.1x33.9)를 적으면 칸 수와 여백을 자동으로 맞춰요.</li>
+<li><b>PDF·한글(HWPX) 파일</b>은 쪽마다 미리 보기와 똑같은 그림 한 장이 들어가요. 다른 컴퓨터에서 인쇄할 때 좋고, 한글에서 글자를 고칠 수는 없어요(이름을 고치려면 여기서 고친 뒤 다시 저장).</li>
+<li>글꼴은 구글 글꼴(무료 글꼴)에서 쓰는 글자만 받아 와요. 학교 망에서 막히면 컴퓨터에 있는 글꼴로 나와요.</li>
+<li>책상 이름표는 보통 A4 종이(두꺼운 종이면 더 좋아요)에 인쇄해, 가운데 점선을 따라 반으로 접어 세워요.</li>
+<li>명단은 이 기기 브라우저에만 저장돼요. 어디로도 보내지 않아요. 다 쓴 뒤 다른 사람이 쓰는 컴퓨터라면 명단을 지워 주세요.</li></ul>
+<div class="lt-row lb-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="lbClear">명단과 설정 지우기</button></div></section>
+</div>
+</div>
+<div id="lbPick" class="lb-pick" hidden role="dialog" aria-label="그림 고르기"></div>
+<div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a>{FOOT}</div>
+</main>
+<div id="lbPrintHost"></div>
+<script>{SHEETS}
+{HWPX}</script>
+<script>{APP}</script>
+</body></html>
