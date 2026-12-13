@@ -16,6 +16,7 @@ sys.path.insert(0, str(HERE))
 from topics_a import T as A
 from topics_b import T as B
 from topics_c import T as C
+import copy, terms
 TOPICS = A + B + C
 
 # 추천 학년(참고용, 2026-10-29) — 초등 음악 교과서에서 주로 다루는 때를 대강 맞춘 것
@@ -35,6 +36,7 @@ def check():
             if not 0 <= q['a'] < len(q['o']): print(t['no'], '정답 번호', q['q']); bad += 1
         for s in t['sheet']:
             if s['k'] == 'choice' and not 0 <= s['a'] < len(s['o']): print(t['no'], '활동지 정답', s['q']); bad += 1
+    bad += terms.check()
     return bad
 
 def allnav(i):
@@ -54,7 +56,7 @@ def build(i):
     t = TOPICS[i]; rd = lambda p: p.read_text(encoding='utf-8')
     prev = f'<a href="{fname(TOPICS[i - 1])}">← {TOPICS[i - 1]["no"]}. {TOPICS[i - 1]["title"]}</a>' if i else '<a href="index.html">← 음악이론 목록</a>'
     nxt = f'<a href="{fname(TOPICS[i + 1])}">{TOPICS[i + 1]["no"]}. {TOPICS[i + 1]["title"]} →</a>' if i + 1 < len(TOPICS) else '<a href="index.html">음악이론 목록 →</a>'
-    d = dict(t); d['no'] = f"{t['no']:02d}"
+    d = copy.deepcopy(t); d['no'] = f"{t['no']:02d}"; d['pics'] = terms.pics_for(terms.enrich(d))
     data = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rep = {'{NO}': d['no'], '{TITLE}': t['title'], '{GOAL}': t['goal'], '{AREA}': t['area'], '{ICO}': t['ico'], '{GRTAG}': f'<span class="hj-grtag">추천 {GR[t["no"]]}학년 <small>참고용</small></span>', '{PREV}': prev, '{NEXT}': nxt,
            '{DESIGN}': rd(HERE / 'design.css'), '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),

@@ -3,6 +3,9 @@
   var D = window.MT, $ = function (id) { return document.getElementById(id) }, esc = MU.esc, WS = [];
   function wid(spec) { WS.push(spec); return WS.length - 1 }
   function yt(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) }
+  /* 낱말·악기 그림과 사진·영상 찾기(2026-12-13, 그림은 terms.py·pics/) */
+  function gim(q) { return 'https://www.google.com/search?tbm=isch&safe=active&q=' + encodeURIComponent(q) }
+  function pic(k, alt) { var p = (D.pics || {})[k]; return p ? '<span class="mu-pic" role="img" aria-label="' + esc(alt) + ' 그림">' + p + '</span>' : '' }
 
   /* ── 위젯 ── */
   function staffBox(o, opt) {
@@ -47,9 +50,14 @@
       return '<div class="mu-w mu-jang" data-wid="' + k + '"><p class="cap"><b>' + o.name + '</b> ' + (o.sub || '') + '</p><div class="jrow" style="--cols:' + o.cells.length + ';--per:' + per + '">' + cells + '</div>' +
         '<div class="mu-ctl"><button type="button" class="mu-b go" data-act="jang">▶ 장단 듣기(2번)</button><button type="button" class="mu-b" data-act="stop">■ 멈춤</button></div></div>';
     },
+    terms: function (o) {
+      return '<div class="mu-w mu-terms">' + o.items.map(function (it) {
+        return '<div class="mu-term">' + pic(it.p, it.t) + '<div class="mu-tt"><b>' + it.t + '</b><p>' + it.d + '</p><span class="mu-tl"><a href="' + gim(it.q) + '" target="_blank" rel="noopener">📷 사진 찾기</a><a href="' + yt(it.q) + '" target="_blank" rel="noopener">🎬 영상 찾기</a></span></div></div>';
+      }).join('') + '</div><p class="mu-note mu-tnote">그림은 이해를 돕는 간단한 그림이에요. ‘사진 찾기’·‘영상 찾기’는 검색 결과가 새 창으로 열려요(선생님이 먼저 보고 골라 주세요).</p>';
+    },
     cards: function (o) {
       return '<div class="mu-cards">' + o.items.map(function (it) {
-        return '<div class="mu-card"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '><b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 소리 찾아 듣기</a>' : '') + '</div>';
+        return '<div class="mu-card' + (it.p ? ' haspic' : '') + '"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '>' + (it.p ? pic(it.p, it.t) : '') + '<b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.pq ? '<a class="mu-yt mu-ph" href="' + gim(it.pq) + '" target="_blank" rel="noopener">📷 사진 찾기</a>' : '') + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 소리 찾아 듣기</a>' : '') + '</div>';
       }).join('') + '</div>';
     },
     round: function (o) {

@@ -16,6 +16,8 @@ MUS = ROOT / '_build' / 'music'
 OG = ROOT / '_build' / 'origami'
 sys.path.insert(0, str(HERE))
 from works import T as WORKS
+sys.path.insert(0, str(MUS))
+import copy, terms
 
 def fname(t): return f"w{t['no']:02d}-{t['slug']}.html"
 
@@ -44,6 +46,7 @@ def check():
             if s['k'] not in ('choice', 'match', 'write', 'box'): print(t['no'], '활동지 종류', s['k']); bad += 1
     slugs = [t['slug'] for t in WORKS]
     if len(set(slugs)) != len(slugs): print('slug 겹침'); bad += 1
+    bad += terms.check()
     return bad
 
 def allnav(i):
@@ -68,7 +71,7 @@ def build(i):
     t = WORKS[i]; rd = lambda p: p.read_text(encoding='utf-8')
     prev = f'<a href="{fname(WORKS[i - 1])}">← {WORKS[i - 1]["title"]}</a>' if i else '<a href="index.html">← 음악 감상실 목록</a>'
     nxt = f'<a href="{fname(WORKS[i + 1])}">{WORKS[i + 1]["title"]} →</a>' if i + 1 < len(WORKS) else '<a href="index.html">음악 감상실 목록 →</a>'
-    d = dict(t); d['no'] = f"{t['no']:02d}"
+    d = copy.deepcopy(t); d['no'] = f"{t['no']:02d}"; d['pics'] = terms.pics_for(terms.enrich(d))
     data = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = subs(rd(MUS / 'page.html'), [
         ('<title>{NO}. {TITLE} · 음악이론 · 공통 · 초등교사 홍지희</title>', '<title>{TITLE} · 음악 감상실 · 기초 학습 · 초등교사 홍지희</title>'),
