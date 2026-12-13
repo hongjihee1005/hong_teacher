@@ -24,7 +24,8 @@ import random
 import shutil
 import sys
 import time
-from datetime import datetime
+import re
+from datetime import datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +47,10 @@ DEFAULTS = {
     "playlist_from_subfolder": True,
     "create_missing_playlist": False,
     "check_every_minutes": 5,
+    "schedule": False,            # true면 '예약'으로 올림(정한 때에 저절로 공개)
+    "schedule_times": ["08:00"],  # 공개할 시각(여럿 쓰면 하루에 여러 편)
+    "schedule_every_days": 1,     # 며칠마다
+    "schedule_start": "",         # 첫 공개 날짜 'YYYY-MM-DD', 비우면 다음 빈 시각부터
     "extensions": [".mp4", ".mov", ".m4v", ".avi", ".mkv", ".wmv", ".webm"],
 }
 
@@ -147,9 +152,19 @@ def find_thumb(folder: Path, stem: str):
 def meta_for(p: Path, cfg):
     title = p.stem.replace("_", " ").strip()
     desc = cfg["default_description"]
+    when = None
     txt = p.with_suffix(".txt")
     if txt.exists():
         lines = txt.read_text(encoding="utf-8-sig").splitlines()
+        keep = []
+        for ln in lines:
+            m = re.match(r"\s*예약\s*[:：]\s*(\d{4}-\d{1,2}-\d{1,2})\s+(\d{1,2}):(\d{2})", ln)
+            if m:
+                y, mo, d = map(int, m.group(1).split("-"))
+                when = datetime(y, mo, d, int(m.group(2)), int(m.group(3)))
+            else:
+                keep.append(ln)
+        lines = keep
         if lines and lines[0].strip():
             title = lines[0].strip()
         rest = "\n".join(lines[1:]).strip()
@@ -161,7 +176,34 @@ def meta_for(p: Path, cfg):
     root = Path(cfg["watch_folder"]).resolve()
     if cfg["playlist_from_subfolder"] and p.resolve().parent != root:
         playlist = p.parent.name
-    return title, desc[:5000], thumb, playlist
+    return title, desc[:5000], thumb, playlist, when
+
+
+def next_slot(rec, cfg, now=None):
+    """예약 시각 고르기: 이미 예약한 시각은 건너뛰고 다음 빈 시각."""
+    now = now or datetime.now()
+    taken = {r.get("publish") for r in rec.values() if r.get("publish")}
+    times = []
+    for t in cfg["schedule_times"] or ["08:00"]:
+        h, m = str(t).strip().split(":")
+        times.append((int(h), int(m)))
+    times.sort()
+    every = max(1, int(cfg["schedule_every_days"] or 1))
+    day = now.date()
+    if cfg["schedule_start"]:
+        day = datetime.strptime(cfg["schedule_start"], "%Y-%m-%d").date()
+    for _ in range(3650):
+        for h, m in times:
+            dt = datetime(day.year, day.month, day.day, h, m)
+            if dt > now + timedelta(minutes=30) and dt.isoformat(timespec="minutes") not in taken:
+                return dt
+        day += timedelta(days=every)
+    raise ValueError("예약할 시각을 찾지 못했습니다.")
+
+
+def publish_iso(dt):
+    """컴퓨터 시간대(한국이면 +09:00)를 붙인 시각."""
+    return dt.astimezone().isoformat(timespec="seconds")
 
 
 # ---------- 유튜브 ----------
@@ -204,7 +246,7 @@ def is_quota(err):
     return False
 
 
-def upload(yt, p, title, desc, cfg):
+def upload(yt, p, title, desc, cfg, when=None):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
     body = {
@@ -219,6 +261,9 @@ def upload(yt, p, title, desc, cfg):
             "selfDeclaredMadeForKids": bool(cfg["made_for_kids"]),
         },
     }
+    if when:  # 예약은 비공개로 올리고 publishAt에 저절로 공개됨
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_iso(when)
     media = MediaFileUpload(str(p), chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp, tries, last = None, 0, -1
@@ -378,12 +423,21 @@ def run_once(cfg, dry=False, yt=None):
     log(f"올릴 영상 {len(vids)}개를 찾았습니다.")
     n = 0
     for p in vids:
-        title, desc, thumb, playlist = meta_for(p, cfg)
+        title, desc, thumb, playlist, when = meta_for(p, cfg)
+        if when and when <= datetime.now() + timedelta(minutes=30):
+            log(f" · {p.name}: .txt의 예약 시각 {when:%Y-%m-%d %H:%M}이 이미 지났거나 너무 가까워 예약하지 않습니다.")
+            when = None
+            if cfg["schedule"]:
+                when = next_slot(rec, cfg)
+        elif not when and cfg["schedule"]:
+            when = next_slot(rec, cfg)
         if dry:
+            if when:  # 미리 보기에서도 다음 영상이 같은 시각을 받지 않게
+                rec[f"dry|{p}"] = {"publish": when.isoformat(timespec="minutes")}
             log(f" · {p.name} → 제목 '{title}'"
                 + (f", 재생목록 '{playlist}'" if playlist else "")
                 + (f", 미리보기 {thumb.name}" if thumb else "")
-                + f", 공개 범위 {cfg['privacy']}")
+                + (f", 예약 공개 {when:%Y-%m-%d %H:%M}" if when else f", 공개 범위 {cfg['privacy']}"))
             continue
         if not finished_writing(p):
             log(f" · {p.name}: 아직 복사·저장 중이라 다음에 올립니다.")
@@ -391,9 +445,12 @@ def run_once(cfg, dry=False, yt=None):
         if yt is None:
             yt = youtube_client()
         key = file_key(p)
-        log(f" ▶ {p.name} 올리기 시작 (제목: {title})")
-        vid = upload(yt, p, title, desc, cfg)
+        log(f" ▶ {p.name} 올리기 시작 (제목: {title}"
+            + (f", 예약 {when:%m월 %d일 %H:%M} 공개)" if when else ")"))
+        vid = upload(yt, p, title, desc, cfg, when)
         rec[key] = {"id": vid, "title": title, "file": str(p), "at": datetime.now().isoformat(timespec="seconds")}
+        if when:
+            rec[key]["publish"] = when.isoformat(timespec="minutes")
         save_record(rec)  # 올린 즉시 적어 두어야 두 번 올리지 않음
         log(f"   다 올렸습니다: https://youtu.be/{vid}")
         after_upload(yt, vid, thumb, playlist, cfg)

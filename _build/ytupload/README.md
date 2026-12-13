@@ -37,6 +37,22 @@ https://www.python.org/downloads/ 에서 설치(설치 화면 아래 **'Add pyth
 | `default_description`·`tags` | 설명 글(.txt가 없을 때)·태그 |
 | `check_every_minutes` | 몇 분마다 폴더를 볼지 |
 
+## 예약으로 올리기
+`config.json`에서 `"schedule": true`로 바꾸면 영상을 **예약**(비공개로 올렸다가 정한 때 저절로 공개)으로 올립니다.
+
+| 설정 | 뜻 |
+|---|---|
+| `schedule` | `true` = 예약, `false` = `privacy` 그대로 |
+| `schedule_times` | 공개 시각. `["08:00"]`이면 하루 한 편, `["08:00", "15:00"]`이면 하루 두 편 |
+| `schedule_every_days` | 며칠마다(1 = 날마다, 7 = 일주일마다) |
+| `schedule_start` | 첫 공개 날짜 `"2026-12-20"`. 비우면(`""`) 다음 빈 시각부터 |
+
+- 영상을 여러 개 넣으면 파일 이름 차례대로 빈 시각을 하나씩 받습니다(예: 040화 내일 8시, 041화 모레 8시 …). 이미 예약한 시각은 `uploaded.json`에 적혀 있어 겹치지 않습니다.
+- 한 영상만 시각을 정하려면 같은 이름의 `.txt`에 `예약: 2026-12-20 08:00` 한 줄을 넣습니다(설명에는 들어가지 않음).
+- 시각은 이 컴퓨터의 시간대(한국 시간)로 셉니다. 30분 안쪽이나 지난 시각은 예약하지 않습니다.
+- `2_preview.bat`으로 어떤 영상이 언제 공개될지 먼저 볼 수 있습니다.
+- 검수 전 API 프로젝트로 올린 영상이 '비공개로 잠기면' 예약 시각이 되어도 공개되지 않을 수 있습니다.
+
 ## 쓰는 법
 - `3_run.bat`(유튜브 자동 올리기): 창을 켜 두는 동안 폴더를 계속 지켜봄.
 - `2_preview.bat`(올릴 목록 미리 보기): 실제로 올리지 않고 무엇이 어떤 제목으로 올라갈지만 보여 줌(처음에 꼭 해 보기).
@@ -50,6 +66,7 @@ https://www.python.org/downloads/ 에서 설치(설치 화면 아래 **'Add pyth
 - 원본: 이 폴더의 `yt_upload.py`. 비밀 파일(`client_secret.json`·`token.json`)과 기록은 `.gitignore`로 저장소에 올리지 않습니다.
 
 ## 출처
+- 예약 공개(status.publishAt): https://developers.google.com/youtube/v3/docs/videos#status.publishAt
 - 비공개로 잠긴 동영상: https://support.google.com/youtube/answer/7300965
 - YouTube Data API `videos.insert`: https://developers.google.com/youtube/v3/docs/videos/insert
 - 할당량 계산: https://developers.google.com/youtube/v3/determine_quota_cost
