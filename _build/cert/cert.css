@@ -1,0 +1,93 @@
+/* 상장·수료증 만들기 — 원본 _build/cert/cert.css */
+main.cf-main{max-width:1400px}
+.cf-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px;align-items:start}
+@media (min-width:1080px){.cf-wrap{grid-template-columns:minmax(0,500px) minmax(0,1fr)}.cf-view{position:sticky;top:12px}}
+.cf-mt{margin-top:10px}
+.cf-w{width:100%;flex:none}
+.cf-hint{font-weight:400;font-size:13.5px}
+.cf-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cf-kinds button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:64px}
+.cf-kinds button b{font-size:17px}.cf-kinds button small{font-size:13.5px;color:var(--soft);line-height:1.35}
+.cf-kinds button[aria-checked="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--paper))}
+.cf-row3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr);gap:8px;align-items:end}
+.cf-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;margin-top:12px}
+.cf-row3 label,.cf-row2 label{display:flex;flex-direction:column;gap:4px;font-size:14.5px;font-weight:700;color:var(--soft);min-width:0}
+.cf-row3 .lt-in,.cf-row2 .lt-in{flex:none;width:100%;padding:10px 12px;font-size:17px}
+.cf-sel{flex:0 1 auto;padding:10px 12px;font-size:16px}
+.cf-blank{margin-top:10px;font-size:15.5px;color:var(--soft)}
+.cf-blank .lt-in{display:inline-block;width:5em;flex:none;padding:6px 8px;font-size:16px}
+.cf-blank[hidden]{display:none}
+.cf-opt{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.cf-ol{flex:0 0 72px;font-weight:700;font-size:15.5px;color:var(--soft)}
+.cf-seg{display:flex;flex-wrap:wrap;gap:6px}
+.cf-seg button{font:inherit;font-size:15.5px;min-height:40px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cf-seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.cf-frames button,.cf-embs button{flex-direction:column;min-height:0;padding:6px 8px 4px;gap:2px;font-size:13.5px}
+.cf-frames svg,.cf-embs svg{width:46px;height:56px;display:block;background:#fff;border-radius:6px}
+.cf-embs svg{height:40px;width:40px}
+.cf-frames button[aria-pressed="true"],.cf-embs button[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cf-colors button{width:40px;min-width:40px;padding:0;justify-content:center;background:var(--sw)!important;border-color:var(--sw)}
+.cf-colors button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--sw)}
+.cf-fonts button{font-size:17px;min-height:42px}
+.cf-noin{display:inline-flex;align-items:center;gap:6px;font-size:15.5px}
+.cf-noin .lt-in{flex:none;width:5.5em;padding:6px 8px;font-size:16px}
+.cf-noin[hidden]{display:none}
+.lt-btn.sm{min-height:38px;font-size:15px;padding:0 12px}
+body:not([data-kind="award"]) [data-only="award"],body:not([data-kind="done"]) [data-only="done"],body:not([data-kind="appoint"]) [data-only="appoint"]{display:none!important}
+.cf-list{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.cf-list summary{cursor:pointer;font-weight:700;font-size:16px}
+.cf-tbl{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:380px;overflow:auto}
+.cf-tr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1.6fr);gap:6px;align-items:center;padding:4px 6px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+body[data-kind="appoint"] .cf-tr,body[data-kind="done"] .cf-tr{grid-template-columns:minmax(0,9em) minmax(0,1fr)}
+.cf-tr label{display:flex;gap:6px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;cursor:pointer}
+.cf-tr input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:none}
+.cf-tr .lt-in{flex:none;width:100%;padding:6px 8px;font-size:15px;border-radius:10px}
+.cf-tr.off{opacity:.5}
+.cf-pinfo{font-size:15px;color:var(--soft);font-weight:400}
+.cf-acts{margin-bottom:12px}
+.cf-pager{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:15.5px}
+.cf-stage{position:relative;overflow:hidden;background:color-mix(in srgb,var(--line) 55%,var(--bg));border-radius:14px;min-height:120px}
+.cf-scale{transform-origin:0 0}
+.cf-scale .cf-pg{box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.cf-empty{padding:40px 16px;text-align:center;color:var(--soft)}
+#cfPrintHost{display:none}
+#cfPrintHost.cf-measure{display:block;position:absolute;left:-10000px;top:0}
+@media (max-width:620px){.cf-kinds{grid-template-columns:minmax(0,1fr)}.cf-row3,.cf-row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cf-row3>label:first-child{grid-column:1/-1}.cf-row2{grid-template-columns:minmax(0,1fr)}.cf-ol{flex-basis:56px}.cf-pager{margin-left:0}
+ .cf-tr,body[data-kind="appoint"] .cf-tr,body[data-kind="done"] .cf-tr{grid-template-columns:minmax(0,1fr)}}
+
+/* ── 종이(화면·인쇄 같은 모양, 단위 mm) ── */
+.cf-pg{position:relative;width:210mm;height:297mm;background:#fff;color:#1B1F27;overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
+.cf-pg.l{width:297mm;height:210mm}
+.cf-c{position:absolute;overflow:hidden}
+.cf-fr{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cf-in{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;--k:1}
+.cf-no{flex:none;align-self:flex-start;font-size:calc(var(--u)*4.4mm);color:#4B5465;white-space:nowrap;margin:calc(var(--u)*1mm) 0 calc(var(--u)*-3mm) calc(var(--u)*4mm)}
+.cf-g{flex:1 1 0;max-height:calc(var(--u)*14mm)}
+.cf-emb{flex:none;width:calc(var(--u)*var(--k)*24mm);height:calc(var(--u)*var(--k)*24mm);margin-bottom:calc(var(--u)*var(--k)*1mm)}
+.cf-emb svg{width:100%;height:100%;display:block;overflow:visible}
+.cf-t{flex:none;font-size:calc(var(--u)*var(--k)*21mm);line-height:1.15;font-weight:var(--fb);letter-spacing:.5em;margin-right:-.5em;white-space:nowrap}
+.cf-t.long{letter-spacing:.15em;margin-right:-.15em}
+.cf-aw{flex:none;font-size:calc(var(--u)*var(--k)*9mm);font-weight:var(--fb);margin-top:calc(var(--u)*var(--k)*3mm);white-space:nowrap;padding:0 .7em .1em;border-bottom:calc(var(--u)*.5mm) solid var(--cc)}
+.cf-who{flex:none;display:flex;align-items:baseline;justify-content:center;gap:.6em;margin-top:calc(var(--u)*var(--k)*8mm);font-size:calc(var(--u)*var(--k)*6.6mm);white-space:nowrap}
+.cf-who .cl{color:#3A4150}
+.cf-who .lb{color:#4B5465}
+.cf-who b{font-size:1.35em;font-weight:var(--fb);letter-spacing:.12em}
+.cf-who .bl{display:inline-block;width:6em;border-bottom:calc(var(--u)*.35mm) solid #555}
+.cf-body{flex:none;align-self:stretch;margin-top:calc(var(--u)*var(--k)*9mm);font-size:calc(var(--u)*var(--k)*7mm);line-height:1.95;text-align:center;text-wrap:pretty;white-space:pre-line}
+.cf-sp{flex:1 1 0;min-height:calc(var(--u)*var(--k)*6mm)}
+.cf-date{flex:none;font-size:calc(var(--u)*var(--k)*6.4mm);letter-spacing:.06em}
+.cf-gv{flex:none;position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:.5em;margin-top:calc(var(--u)*var(--k)*7mm);font-size:calc(var(--u)*var(--k)*6.6mm);white-space:nowrap}
+.cf-gv b{font-size:1.25em;font-weight:var(--fb);letter-spacing:.15em}
+.cf-seal{display:inline-block;width:calc(var(--u)*var(--k)*17mm);height:calc(var(--u)*var(--k)*17mm);margin-left:-.4em;vertical-align:middle;flex:none}
+.cf-seal svg{width:100%;height:100%;display:block}
+.cf-cut{position:absolute;top:0;bottom:0;left:148.5mm;border-left:.3mm dashed #9AA3AE}
+@page cfp{size:A4 portrait;margin:0}
+@page cfl{size:A4 landscape;margin:0}
+@media print{
+ html.cf-printing,html.cf-printing body{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important}
+ html.cf-printing body>*:not(#cfPrintHost){display:none!important}
+ html.cf-printing #cfPrintHost{display:block!important;position:static!important;margin:0!important}
+ html.cf-printing .cf-pg{page:cfp;break-after:page;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html.cf-printing .cf-pg.l{page:cfl}
+ html.cf-printing .cf-pg:last-child{break-after:auto}
+}

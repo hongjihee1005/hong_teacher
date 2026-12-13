@@ -888,6 +888,14 @@ grade1/ … grade6/
 - **라벨지 목록** `_build/label/make_sheets.py` → `sheets.js`(직접 고치지 말 것): 칸 수·칸 크기는 라벨몰 '라벨용지 종합 규격표'(bitmall.kr/labels/, 2026-12-13), LS-3100은 컴퓨존 상품 페이지. **여백·칸 사이는 규격표에 없어 가운데로 맞춘 값**(남는 길이 ÷ (칸 수+1)이 6mm 이하면 가로 2.5·세로 0, 넘으면 여백과 칸 사이를 같게) — 화면에 밝히고 시험 인쇄를 권함. V3240만 라벨몰 상품 안내의 여백(위 13.79·왼쪽 5.08·가로 2.54). 실제 라벨지에 찍어 맞춰 보지는 못함.
 - **`label/index.html`을 직접 고치지 마세요.** 원본 `_build/label/`(`build.py`·`page.html`·`label.css`·`label.js`·`sheets.js`·`make_sheets.py`, 화면 틀은 `_build/linktools/page.css`). `python3 _build/label/build.py && python3 _build/theme/apply_content_theme.py label/index.html`(자동 보완 `run_all.py`에도 들어 있음).
 
+### 교실 도구 › 상장·수료증 만들기 (`cert/index.html`, 2026-12-13)
+
+- 선생님 요청(`_build/LATER.md` 후보 '상장·수료증 만들기'). 교실 도구 카드(메인 `index.html` 교실 도구 칸, 이름표·라벨 다음)·머리 막대 펼침(`TOOLS`), 선생님 메뉴(`TONLY`에 `cert`). 명단('번호 이름', 우리 반 교실 `hj-class-v1` 명단·학교 이름 `neis.schoolName` 가져오기)으로 학생마다 한 장 — **상장**(학생마다 다른 상 이름·까닭, 예시 상 36가지 `AWARDS`를 '골고루 나눠 주기'·'다른 상으로 바꾸기') · **수료증**(마친 과정) · **임명장**(1인 1역 `ROLES` 25가지를 차례로). 명단이 없으면 이름 칸을 비운 상장 N장.
+- 본문은 고칠 수 있고 `{이름} {상} {까닭} {역할} {과정} {학년} {반}` 자리에 저절로 들어감, `{상을}`·`{역할로}`처럼 쓰면 받침에 맞는 조사(`josa`, 숫자 끝도 읽음). 날짜·주는 사람(소속을 비우면 '학교 N학년 N반 담임교사')·상장 번호(제 2026-N 호)·**이름 도장**(주는 사람 이름을 붉은 네모 안에 오른쪽 줄부터, 세 글자면 '인'을 붙임 — 학교장 직인은 그리지 않고 공식 상장은 학교 직인을 받으라고 안내).
+- 꾸미기: A4 세로·A4 가로·A5(A4 가로 한 장에 두 장, 가운데 자르는 선) · 테두리 다섯(겹선·무늬 띠·물결·별과 꽃·단정, 모두 코드로 그린 SVG) · 색 여덟 · 그림(메달·월계관·트로피·별) · 바탕 흰색/옅은 색 · 글꼴 12가지(구글 글꼴에서 쓰는 글자만 받아 `hjl-` 이름으로, 기본 나눔명조). 글이 길면 `fit()`이 `--k`로 줄이고 자리가 남으면 1.3배까지 키움.
+- 인쇄는 이름 붙은 쪽(`@page cfp`·`cfl`, 여백 0 — 테두리 안에 여백), PDF(jsPDF)·한글 HWPX(JSZip, 쪽마다 그림 한 장, 가로 상장은 세워 넣음 — 이름표·라벨과 같은 틀·방식, 실제 한글 프로그램에서는 열어 보지 못함). 기록 localStorage `hj-cert-v1`(이 기기에만).
+- **`cert/index.html`을 직접 고치지 마세요.** 원본 `_build/cert/`(`build.py`·`page.html`·`cert.css`·`cert.js`, 화면 틀 `_build/linktools/page.css`). `python3 _build/cert/build.py && python3 _build/theme/apply_content_theme.py cert/index.html`(`check`는 예시 상·역할 점검만 — 까닭 글이 '…하여/…며'처럼 이어지는 꼴인지, 자동 보완 `run_all.py`에도 들어 있음).
+
 ### 교실 도구 › 유튜브 영상 (`youtube/`, 2026-11-26)
 
 - 유튜브 채널 @hongjihee1005(채널 id `UC46YYcaAMauFIT7XyDjQNTQ`)의 영상을 사이트에 연동한 쪽입니다. 첫 화면 '교실 도구' 넷째 카드 '📺 유튜브 영상', 위 메뉴 '교실 도구'에도 있음(`apply_theme.py`의 `TOOLS`).
