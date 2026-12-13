@@ -55,7 +55,7 @@ const pickDef=(...ids)=>ids.find(id=>SHX[id])||(DB[0]&&DB[0].id)||'custom';
 /* ── 상태 ── */
 const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:0,code:0},lines:'2',nlines:'1',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
  per:{locker:{sheet:'',copies:1,full:false,newpg:false,paper:'label',pc:2,pr:8},book:{sheet:'',copies:3,full:false,newpg:false,paper:'label',pc:3,pr:7},sticker:{sheet:'',copies:13,full:true,newpg:true,paper:'label',pc:5,pr:13}},
- custom:{c:2,r:8,w:99.1,h:33.9,gx:2.5,gy:0,t:'',l:'',auto:true},start:1,off:{},pics:{}};
+ custom:{c:2,r:8,w:99.1,h:33.9,gx:2.5,gy:0,t:'',l:'',auto:true},quick:{w:'',h:''},start:1,off:{},pics:{}};
 DEF.per.locker.sheet=pickDef(...((window.LBDEF||{}).locker||[]));
 DEF.per.book.sheet=pickDef(...((window.LBDEF||{}).book||[]));
 DEF.per.sticker.sheet=pickDef(...((window.LBDEF||{}).sticker||[]));
@@ -251,6 +251,13 @@ function render(){
  $('#lbTbl').innerHTML=R.map((st,i)=>{const ch=picFor(st,i);return `<div class="lb-tr${S.off[st.no]?' off':''}"><label><input type="checkbox" data-no="${st.no}"${S.off[st.no]?'':' checked'}> <b>${st.no}</b> ${esc(st.nm||'')}</label>`
   +(S.pic?`<button type="button" class="lb-pbtn" data-no="${st.no}" aria-label="${st.no}번 그림 바꾸기">${picSvg(ch,colFor(i))}</button>`:'')+'</div>'}).join('')||'<p class="lt-msg">명단을 먼저 넣어 주세요.</p>';
  draw();refreshFont()}
+function quickSum(w,h){const el=$('#lbQsum');if(!el)return;
+ const p=S.per[S.kind],R=roster().filter(x=>!S.off[x.no]);
+ if($('#lbQw').value===''&&$('#lbQh').value===''){el.innerHTML='라벨지 포장에 적힌 <b>한 칸의 가로·세로</b>를 넣으면 A4 한 장에 몇 칸 들어가는지 계산해 오른쪽에 바로 만들어요.';return}
+ if(!(w>=10&&w<=204&&h>=8&&h<=289)){el.innerHTML='<span class="bad">가로는 10~204 mm, 세로는 8~289 mm 사이로 넣어 주세요.</span>';return}
+ const g=geom();if(!p||p.sheet!=='custom'||!g){el.textContent='';return}
+ el.innerHTML=`칸 ${r1(g.w)} × ${r1(g.h)} mm → A4 한 장에 <b>가로 ${g.c}칸 × 세로 ${g.r}줄 = ${g.c*g.r}칸</b> (여백은 가운데로 자동)`
+  +(R.length?` · 학생 ${R.length}명 → <b>A4 ${PG.length}장</b>`:' · 명단을 넣어 주세요')+`<br><small>오른쪽 미리 보기에서 인쇄하거나 PDF·한글로 저장해요. 꾸미기·라벨 종류는 아래에서 바꿀 수 있어요.</small>`}
 function sheetSum(g){const s=curSheet();
  return `<b>${esc(s.brand==='직접 입력'||s.brand==='보통 A4 종이'?s.brand:s.brand+' '+s.code)}</b> · ${g.c*g.r}칸 (가로 ${g.c}칸 × 세로 ${g.r}줄) · 칸 ${r1(g.w)} × ${r1(g.h)} mm · 위 여백 ${r1(g.t)} · 왼쪽 여백 ${r1(g.l)} · 칸 사이 ${r1(g.gx)} / ${r1(g.gy)} mm`
   +(s.note?`<br><small>${esc(s.note)}</small>`:'')}
@@ -267,7 +274,7 @@ function draw(){
  const R=roster().filter(x=>!S.off[x.no]);
  $('#lbInfo').textContent=PG.length?`· ${R.length}명 · A4 ${PG.length}장`:'';
  $$('#lbPrint,#lbPdf,#lbHwpx').forEach(b=>b.disabled=!PG.length||busy);
- $('#lbWarn').textContent=warnText()}
+ $('#lbWarn').textContent=warnText();quickSum(parseFloat($('#lbQw').value),parseFloat($('#lbQh').value))}
 function scale(){const st=$('#lbStage'),sc=st.querySelector('.lb-scale');if(!sc)return;const pg=sc.firstElementChild,W=pg.offsetWidth,H=pg.offsetHeight;
  const k=Math.min(1,(st.clientWidth-2)/W,Math.max(.4,(innerHeight-(innerWidth>=1080?190:120))/H));sc.style.transform=`scale(${k})`;sc.style.width=W+'px';
  sc.style.marginLeft=Math.max(0,(st.clientWidth-W*k)/2)+'px';st.style.height=(H*k+2)+'px'}
@@ -383,7 +390,7 @@ function rosterOf(d){const n=Math.max(0,Math.min(60,+d.count||0)),names=String(d
 function useClass(c){
  const t=rosterOf(c.d);if(!t){$('#lbRosterMsg').textContent='그 반에는 아직 명단이 없어요.';return}
  if(S.names.trim()&&S.names.trim()!==t&&!confirm('지금 적힌 명단을 우리 반 교실 명단으로 바꿀까요?'))return;
- S.names=t;$('#lbNames').value=t;S.off={};S.pics={};
+ S.names=t;$('#lbNames').value=t;$('#lbQnames').value=t;S.off={};S.pics={};
  const m=/(\d)\s*학년\s*(\d+)\s*반/.exec((c.d.title||'')+' '+c.name)||/(\d)\s*-\s*(\d+)/.exec(c.name);
  if(m){S.grade=m[1];S.ban=m[2];$('#lbGrade').value=m[1];$('#lbBan').value=m[2]}
  render();$('#lbRosterMsg').textContent=`${roster().length}명을 가져왔어요.`}
@@ -437,7 +444,14 @@ $('#segPaper').onclick=e=>{const b=e.target.closest('button');if(!b||!S.per[S.ki
 const deb=(f,ms)=>{let t;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
 $('#lbNames').value=S.names;$('#lbSchool').value=S.school;$('#lbGrade').value=S.grade;$('#lbBan').value=S.ban;$('#lbStart').value=S.start;
 const reNames=deb(render,300);
-$('#lbNames').oninput=()=>{S.names=$('#lbNames').value;reNames()};
+$('#lbNames').oninput=()=>{S.names=$('#lbNames').value;$('#lbQnames').value=S.names;reNames()};
+/* 빠르게 만들기(2026-12-13 선생님 요청): 한 칸의 가로·세로 + 명단 → 칸 수·여백을 계산해 바로 미리 보기 */
+$('#lbQnames').value=S.names;$('#lbQw').value=S.quick.w;$('#lbQh').value=S.quick.h;
+$('#lbQnames').oninput=()=>{S.names=$('#lbQnames').value;$('#lbNames').value=S.names;reNames()};
+const quickGo=deb(()=>{const w=parseFloat($('#lbQw').value),h=parseFloat($('#lbQh').value);S.quick={w:$('#lbQw').value,h:$('#lbQh').value};
+ if(!(w>=10&&w<=204&&h>=8&&h<=289)){save();quickSum(w,h);return}
+ if(S.kind==='desk')S.kind='locker';S.per[S.kind].paper='label';useSize(w,h)},400);
+['lbQw','lbQh'].forEach(id=>$('#'+id).oninput=quickGo);
 [['lbSchool','school'],['lbGrade','grade'],['lbBan','ban']].forEach(([id,k])=>{$('#'+id).oninput=()=>{S[k]=$('#'+id).value;reNames()}});
 $$('#lbCustom [data-k]').forEach(x=>x.oninput=()=>{const k=x.dataset.k,v=parseFloat(x.value);
  if(k==='t'||k==='l'){S.custom[k]=isNaN(v)?'':Math.max(0,v);reNames();return}
@@ -456,7 +470,7 @@ $('#lbPrev').onclick=()=>{if(cur>0){cur--;draw()}};$('#lbNext').onclick=()=>{if(
 $('#lbPrint').onclick=()=>doPrint(false);$('#lbTest').onclick=()=>doPrint(true);
 $('#lbPdf').onclick=()=>exportAs('pdf');$('#lbHwpx').onclick=()=>exportAs('hwpx');
 $('#lbClear').onclick=()=>{if(!confirm('이 기기에 저장한 명단과 설정을 지울까요?'))return;try{localStorage.removeItem(KEY)}catch(e){}S=JSON.parse(JSON.stringify(DEF));
- ['lbNames','lbSchool','lbGrade','lbBan'].forEach(id=>$('#'+id).value='');render()};
+ ['lbNames','lbQnames','lbQw','lbQh','lbSchool','lbGrade','lbBan'].forEach(id=>$('#'+id).value='');render()};
 window.LBAPP={pages:()=>PG,state:()=>S};
 render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
