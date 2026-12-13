@@ -47,7 +47,25 @@ def check():
     m = re.search(r'const ROLES=\[(.*?)\];', js, re.S)
     roles = re.findall(r"'([^']+)'", m.group(1))
     assert len(set(roles)) == len(roles) and len(roles) >= 20, '역할 목록'
-    return len(pairs), len(roles)
+    # 본문 예시: 자리 글자가 아는 것뿐인지, 종류마다 넉넉한지, 이름이 겹치지 않는지
+    m = re.search(r'const BODIES=\{(.*?)\n\}\s*;', js, re.S) or re.search(r'const BODIES=\{(.*?)\]\]\};', js, re.S)
+    assert m, 'BODIES를 찾지 못함'
+    keys = set('이름 상 까닭 역할 과정 학년 반 학교 우리반 날짜 선생님'.split())
+    nb = 0
+    for kind in ('award', 'done', 'appoint'):
+        seg = re.search(kind + r':\[(.*?)\]\](?:,\n|\})', m.group(0), re.S)
+        assert seg, kind
+        rows = re.findall(r"\['([^']+)','([^']+)',('(?:[^'\\]|\\.)*'|BODY\.\w+)", seg.group(1))
+        names = [r[1] for r in rows]
+        assert len(rows) >= 12, f'{kind} 본문 예시가 {len(rows)}개뿐'
+        assert len(set(names)) == len(names), f'{kind} 본문 예시 이름이 겹침'
+        for g, nm, txt in rows:
+            for k in re.findall(r'\{([^}]*)\}', txt):
+                base = re.sub(r'(을|를|이라|이|가|은|는|으로|로|과|와|라|아|야)$', '', k)
+                assert k in keys or base in keys, f'{kind} {nm}: 모르는 자리 {{{k}}}'
+            assert '{까닭}.' not in txt and '{까닭},' not in txt, f'{nm}: 까닭 뒤가 어색함'
+        nb += len(rows)
+    return len(pairs), len(roles), nb
 
 
 def build():
@@ -75,6 +93,6 @@ def build():
 if __name__ == '__main__':
     import sys
     if sys.argv[1:] == ['check']:
-        print('점검 통과: 예시 상 %d개, 역할 %d개' % check())
+        print('점검 통과: 예시 상 %d개, 역할 %d개, 본문 예시 %d개' % check())
     else:
         print('상장·수료증 만들기', '다시 만듦' if build() else '바뀐 것 없음')

@@ -27,8 +27,11 @@
 </section>
 
 <section class="lt-card"><h2>3. 무엇이라고 쓸까요?</h2>
-<label class="lt-lab" for="cfTitle">제목</label>
+<p class="lt-msg">종이에 들어가는 글을 위에서 아래 차례대로 모두 고칠 수 있어요. 칸을 비우면 그 줄은 빠져요.</p>
+<label class="lt-lab" for="cfTitle">① 제목</label>
 <input class="lt-in cf-w" id="cfTitle">
+<label class="lt-lab" for="cfSub">② 제목 아래 줄 <small class="cf-hint">상장은 {상}, 임명장은 {역할} 자리. 비우면 빠져요.</small></label>
+<input class="lt-in cf-w" id="cfSub">
 <div data-only="award">
 <div class="cf-row2">
 <label><span>상 이름 (모두 같을 때)</span><input class="lt-in" id="cfAward" list="cfAwardList" placeholder="예: 독서왕상"></label>
@@ -44,9 +47,23 @@
 <div class="lt-row cf-mt" id="cfListBtns"></div>
 <div class="cf-tbl" id="cfTbl"></div></details>
 
-<label class="lt-lab" for="cfBody">본문 <small class="cf-hint">{이름} {상} {까닭} {역할} {과정} {학년} {반} 자리에 저절로 들어가요. {상을}, {역할로}처럼 쓰면 받침에 맞게 바꿔요.</small></label>
-<textarea class="lt-in" id="cfBody" rows="4"></textarea>
+<div class="cf-opt cf-mt"><span class="cf-ol">③ 이름 줄</span><div class="lt-row">
+<div class="cf-seg" id="segWho"><button type="button" data-v="1">보이기</button><button type="button" data-v="0">빼기</button></div>
+<label class="cf-noin" id="cfWhoIn">앞 글자 <input class="lt-in" id="cfWhoLb" placeholder="이름"></label></div></div>
+
+<label class="lt-lab" for="cfTpl">④ 본문 — 예시 문구 고르기 <small class="cf-hint" id="cfTplCnt"></small></label>
+<select class="lt-in cf-w" id="cfTpl"></select>
+<label class="lt-lab" for="cfBody">본문 고치기 <small class="cf-hint">Enter를 누르면 종이에서도 줄이 바뀌어요. 빈 줄은 한 줄 띄우기.</small></label>
+<textarea class="lt-in" id="cfBody" rows="7"></textarea>
+<details class="cf-keys"><summary>자리 글자 (눌러서 넣기)</summary>
+<p class="lt-msg">눌러 넣거나 그대로 적으면 학생마다 알맞은 글이 들어가요. {상을}, {역할로}, {이름이}처럼 뒤에 조사를 붙이면 받침에 맞게 바꿔요.</p>
+<div class="lt-row" id="cfKeys"></div></details>
+<div class="cf-opt cf-mt"><span class="cf-ol">글 맞춤</span><div class="cf-seg" id="segAlign"><button type="button" data-v="c">가운데</button><button type="button" data-v="l">왼쪽부터</button></div></div>
 <div class="lt-row cf-mt"><button class="lt-btn sm" type="button" id="cfBodyReset">처음 문구로 되돌리기</button></div>
+
+<label class="lt-lab" for="cfExtra">⑤ 덧붙이는 글 <small class="cf-hint">본문 아래 작은 글씨 (예: 선생님의 한마디). 비우면 빠져요.</small></label>
+<textarea class="lt-in" id="cfExtra" rows="2" placeholder="예: 늘 응원할게요!"></textarea>
+<p class="cf-hint">⑥ 날짜 · ⑦ 주는 사람은 아래에서 고쳐요. 날짜를 지우면 날짜 줄이 빠져요.</p>
 
 <div class="cf-row2 cf-mt">
 <label><span>날짜</span><input class="lt-in" id="cfDate" type="date"></label>

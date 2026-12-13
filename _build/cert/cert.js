@@ -57,6 +57,67 @@ const BODY={award:'위 어린이는 {까닭} 다른 친구들에게 본보기가
  done:'위 어린이는 {과정을} 성실하게 마쳤으므로 이 증서를 줍니다.',
  appoint:'위 어린이를 우리 반 {역할로} 임명합니다. 맡은 일을 책임 있게 해내어 함께 웃는 교실을 만들어 주기 바랍니다.'};
 const REASON0='늘 바른 마음으로 즐겁게 생활하며';
+/* 본문 예시 — [묶음, 이름, 글, 제목(있으면 제목도 바꿈)]. \n은 줄 바꿈. {까닭}은 '…하여/…며'처럼 이어지는 꼴로 들어감 */
+const BODIES={
+award:[
+ ['칭찬하는 글 (까닭이 들어가요)','본보기가 되었어요 (처음 문구)',BODY.award],
+ ['칭찬하는 글 (까닭이 들어가요)','즐거운 교실','위 어린이는 {까닭} 우리 반을 더 즐겁고 따뜻한 곳으로 만들었으므로 그 고운 마음을 칭찬하며 이 상장을 줍니다.'],
+ ['칭찬하는 글 (까닭이 들어가요)','모두에게 기쁨','{이름} 어린이는 {까닭} 친구들과 선생님에게 큰 기쁨을 주었으므로 이 상을 주어 칭찬합니다.'],
+ ['칭찬하는 글 (까닭이 들어가요)','우리 반의 자랑','위 어린이는 {까닭} 우리 반의 자랑이 되었습니다. 그 모습을 오래 기억하며 이 상장을 줍니다.'],
+ ['칭찬하는 글 (까닭이 들어가요)','짧게','위 어린이는 {까닭} 이 상장을 주어 칭찬합니다.'],
+ ['격려하는 글','앞으로 더 큰 꿈을','위 어린이는 {까닭} 친구들에게 힘이 되었으므로 이 상장을 주어 칭찬하며 앞으로 더 큰 꿈을 펼치기를 바랍니다.'],
+ ['격려하는 글','빛나는 한 해','위 어린이는 {까닭} 빛나는 한 해를 보냈습니다. 지금처럼 밝고 씩씩하게 자라기를 바라며 이 상장을 줍니다.'],
+ ['격려하는 글','어제보다 오늘 더','위 어린이는 {까닭} 어제보다 오늘 더 멋지게 자랐습니다. 그 노력과 성장을 칭찬하며 이 상장을 줍니다.'],
+ ['격려하는 글','새 학년에서도','위 어린이는 한 해 동안 {까닭} 우리 반을 빛냈습니다. 새 학년에서도 꿈을 활짝 펼치기를 바라며 이 상장을 줍니다.'],
+ ['공식 상장 꼴 (까닭 없이)','모범 어린이','위 어린이는 생활 태도가 바르고 학업에 성실하여 다른 어린이의 모범이 되므로 이 상장을 주어 칭찬합니다.'],
+ ['공식 상장 꼴 (까닭 없이)','학급 발전','위 어린이는 품행이 바르고 맡은 일을 성실히 하여 학급 발전에 이바지하였으므로 이 상장을 줍니다.'],
+ ['공식 상장 꼴 (까닭 없이)','대회 입상','위 어린이는 ○○ 대회에서 위와 같이 우수한 성적을 거두었으므로 이 상장을 주어 칭찬합니다.'],
+ ['공식 상장 꼴 (까닭 없이)','아주 짧게','위 어린이를 칭찬하며 이 상장을 줍니다.'],
+ ['행사','운동회','위 어린이는 운동회에서 끝까지 최선을 다하고 친구들을 힘껏 응원하여 모두가 즐거운 운동회를 만들었으므로 이 상장을 줍니다.'],
+ ['행사','독서 행사','위 어린이는 독서 행사에서 많은 책을 즐겁게 읽고 생각을 친구들과 나누었으므로 이 상장을 주어 칭찬합니다.'],
+ ['행사','발표회·학예회','위 어린이는 발표회 무대에서 그동안 갈고닦은 솜씨를 자신 있게 뽐내어 큰 박수를 받았으므로 이 상장을 줍니다.'],
+ ['행사','과제·작품 전시','위 어린이는 정성을 다해 만든 작품으로 친구들에게 새로운 생각을 나누어 주었으므로 이 상장을 주어 칭찬합니다.'],
+ ['친구·가족과 함께','친구들이 뽑은 상','우리 반 친구들은 {이름} 어린이가 {까닭} 우리 반을 빛낸 친구라고 뽑았습니다. 친구들의 마음을 모아 이 상을 드립니다.'],
+ ['친구·가족과 함께','가족께도 고마움을','위 어린이는 {까닭} 학교생활을 훌륭하게 해냈습니다. 늘 곁에서 응원해 주신 가족께도 고마운 마음을 전하며 이 상장을 드립니다.'],
+ ['편지·시처럼 (줄이 바뀌어요)','선생님의 편지','사랑하는 {이름}에게\n\n{까닭} 우리 반을 따뜻하게 해 준\n너의 한 해를 마음 깊이 칭찬해.\n늘 고마웠어. 앞으로도 지금처럼 씩씩하게 자라렴.'],
+ ['편지·시처럼 (줄이 바뀌어요)','동시','반짝반짝 빛나던 너의 하루하루\n{까닭}\n모두를 웃게 했지.\n\n그 고운 마음에\n이 상을 보낸다.'],
+ ['편지·시처럼 (줄이 바뀌어요)','세 줄 칭찬','참 잘했어요!\n{까닭} 멋진 모습을 보여 주었어요.\n정말 자랑스러워요.'],
+ ['다른 이름의 상장 (제목도 바뀌어요)','칭찬장','{이름} 어린이는 {까닭} 친구들에게 웃음과 힘을 주었으므로 선생님이 마음을 담아 이 칭찬장을 줍니다.','칭찬장'],
+ ['다른 이름의 상장 (제목도 바뀌어요)','감사장','{이름} 어린이에게\n\n{까닭} 우리 반을 위해 애써 준 마음을 잊지 않겠습니다.\n그 마음에 깊이 감사하며 이 감사장을 드립니다.','감사장'],
+ ['다른 이름의 상장 (제목도 바뀌어요)','표창장','위 어린이는 {까닭} 학교생활에서 남다른 모범을 보였으므로 이에 표창합니다.','표창장'],
+ ['직접 쓰기','빈 칸에서 처음부터 쓰기','']],
+done:[
+ ['기본','성실하게 마쳤어요 (처음 문구)',BODY.done],
+ ['기본','모든 과정 이수','위 어린이는 {과정}의 모든 과정을 성실히 이수하였으므로 이 수료증을 줍니다.'],
+ ['기본','빠짐없이 참여','위 어린이는 {과정}에 빠짐없이 참여하며 끝까지 배우고 익혔으므로 그 노력을 칭찬하며 이 증서를 줍니다.'],
+ ['기본','짧게 증명','위 어린이는 {과정을} 모두 마쳤음을 증명합니다.'],
+ ['방과후·동아리','꾸준한 연습','위 어린이는 {과정}에서 꾸준히 연습하고 친구들과 즐겁게 배우며 모든 시간을 마쳤으므로 이 수료증을 줍니다.'],
+ ['방과후·동아리','실력을 인정해요','위 어린이는 {과정을} 마치고 마지막 확인 활동을 해냈으므로 그 실력을 인정하여 이 증서를 줍니다.'],
+ ['방과후·동아리','한 걸음 더 자랐어요','위 어린이는 {과정}에서 배운 것을 바탕으로 한 걸음 더 자랐으므로 이를 축하하며 이 수료증을 줍니다.'],
+ ['학교 교육·체험','안전 교육','위 어린이는 {과정을} 이수하여 생활 속에서 안전을 지키는 방법을 익혔으므로 이를 증명합니다.'],
+ ['학교 교육·체험','학년을 마쳤어요','위 어린이는 이번 학년의 모든 교육 과정을 마쳤으므로 이 증서를 주어 축하합니다.'],
+ ['학교 교육·체험','캠프·체험 활동','위 어린이는 {과정}에 참여하여 친구들과 함께 배우고 체험하며 소중한 추억을 만들었으므로 이 증서를 줍니다.'],
+ ['편지·시처럼 (줄이 바뀌어요)','선생님의 편지','{이름}에게\n\n{과정을} 끝까지 함께해 주어 고마워.\n처음엔 어려웠던 것도 하나씩 해내는 모습이 정말 멋졌어.\n오늘 배운 것을 오래오래 간직하렴.'],
+ ['편지·시처럼 (줄이 바뀌어요)','동시','처음엔 낯설었던 것도\n하나씩 익혀\n마침내 해냈어요.\n\n{과정을} 끝까지 마친\n너의 노력을 축하해.'],
+ ['다른 이름의 증서 (제목도 바뀌어요)','인증서','위 어린이는 {과정을} 마치고 정해진 목표를 이루었으므로 이를 인증합니다.','인증서'],
+ ['다른 이름의 증서 (제목도 바뀌어요)','참가증','위 어린이는 {과정}에 참가하여 끝까지 즐겁게 활동하였으므로 이 참가증을 줍니다.','참가증'],
+ ['다른 이름의 증서 (제목도 바뀌어요)','졸업 축하','위 어린이는 초등학교의 모든 과정을 마쳤으므로 졸업을 축하하며 이 증서를 줍니다.','졸업 축하장'],
+ ['직접 쓰기','빈 칸에서 처음부터 쓰기','']],
+appoint:[
+ ['기본','책임 있게 (처음 문구)',BODY.appoint],
+ ['기본','짧게','위 어린이를 {역할로} 임명합니다.'],
+ ['기본','공식 꼴','위 어린이를 {우리반} {역할로} 임명함.'],
+ ['학급 임원','친구들이 뽑았어요','위 어린이는 친구들의 믿음을 받아 {우리반} {역할로} 뽑혔으므로 이에 임명합니다. 친구들의 목소리에 귀 기울이며 우리 반을 이끌어 주기 바랍니다.'],
+ ['학급 임원','맡는 기간 적기','위 어린이를 {우리반} {역할로} 임명합니다.\n\n맡는 기간: {날짜}부터 한 학기 동안'],
+ ['1인 1역','고마운 손길','위 어린이를 {역할로} 임명합니다. 작은 일도 정성껏 해내어 모두가 편안한 교실을 만들어 주세요.'],
+ ['1인 1역','나의 약속','위 어린이를 {역할로} 임명합니다.\n\n나의 약속\n하나, 맡은 일을 날마다 잊지 않고 해요.\n둘, 친구들에게 친절하게 대해요.\n셋, 어려울 때는 함께 의논해요.'],
+ ['1인 1역','하는 일 적기','위 어린이를 {역할로} 임명합니다.\n하는 일: ○○○○\n우리 반을 위해 책임 있게 해내 주기 바랍니다.'],
+ ['편지처럼 (줄이 바뀌어요)','선생님의 편지','{이름}에게\n\n오늘부터 너는 우리 반의 {역할}이야.\n작은 일 같아도 너 덕분에 우리 반이 더 편해질 거야.\n믿고 맡길게!'],
+ ['편지처럼 (줄이 바뀌어요)','응원','{이름} 어린이, {역할}의 일을 맡아 주어 고마워요.\n작은 손길 하나가 우리 반을 더 좋게 바꿀 거예요.'],
+ ['다른 이름 (제목도 바뀌어요)','위촉장','위 어린이를 {역할로} 위촉합니다. 맡은 일에 정성을 다해 주기 바랍니다.','위촉장'],
+ ['다른 이름 (제목도 바뀌어요)','도우미 증서','위 어린이는 오늘부터 우리 반 {역할}입니다. 이 증서를 가지고 맡은 일을 즐겁게 해내 주세요.','도우미 증서'],
+ ['직접 쓰기','빈 칸에서 처음부터 쓰기','']]};
+const SUB={award:'{상}',done:'',appoint:'{역할}'};
 
 const COLORS=[['#A8781E','금색'],['#22406E','남색'],['#B23A30','빨강'],['#2F7A4A','초록'],['#6A4BB0','보라'],['#C23F7A','분홍'],['#2A6DB5','파랑'],['#333333','검정']];
 const FRAMES=[['classic','겹선'],['gold','무늬 띠'],['wave','물결'],['cute','별과 꽃'],['simple','단정']];
@@ -82,11 +143,11 @@ const FK=Object.fromEntries(FONTS.map(f=>[f.k,f]));
 const famOf=f=>`'hjl-${f.g}','Nanum Myeongjo','AppleMyungjo','Batang','Pretendard Variable',Pretendard,serif`;
 
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const DEF={kind:'award',school:'',grade:'',ban:'',names:'',blankN:1,title:{award:'상장',done:'수료증',appoint:'임명장'},body:Object.assign({},BODY),
+const DEF={kind:'award',school:'',grade:'',ban:'',names:'',blankN:1,title:{award:'상장',done:'수료증',appoint:'임명장'},body:Object.assign({},BODY),sub:Object.assign({},SUB),extra:{award:'',done:'',appoint:''},whoOn:'1',whoLb:'이름',align:'c',
  award:'',reason:'',course:'',role:'',date:'',giver:'',org:'',noOn:'0',noPre:'',noStart:1,seal:'0',
  size:'p',frame:'classic',color:'#A8781E',emb:'medal',fill:'0',font:'myeongjo',ov:{},off:{},shift:0};
 let S;try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
-['title','body'].forEach(k=>{S[k]=Object.assign({},DEF[k],S[k]||{})});
+['title','body','sub','extra'].forEach(k=>{S[k]=Object.assign({},DEF[k],S[k]||{})});
 if(!S.date)S.date=today();
 if(!S.noPre)S.noPre=S.date.slice(0,4)+'-';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -111,16 +172,20 @@ function lastSound(w){const t=String(w||'').replace(/[\s)\]}」』"'’”.,!?·
  if(/\d/.test(c))return '2459'.includes(c)?'v':'178'.includes(c)?'l':'c';
  return 'v'}
 function josa(w,p){const s=lastSound(w);if(!s)return p;const v=s==='v',l=s==='l';
- const T={'을':['을','를'],'를':['을','를'],'이':['이','가'],'가':['이','가'],'은':['은','는'],'는':['은','는'],'과':['과','와'],'와':['과','와'],'이라':['이라','라'],'라':['이라','라']};
+ const T={'을':['을','를'],'를':['을','를'],'이':['이','가'],'가':['이','가'],'은':['은','는'],'는':['은','는'],'과':['과','와'],'와':['과','와'],'이라':['이라','라'],'라':['이라','라'],'아':['아','야'],'야':['아','야']};
  if(p==='으로'||p==='로')return v||l?'로':'으로';
  const t=T[p];return t?(v?t[1]:t[0]):p}
 
 /* ── 학생 한 명의 글 ── */
 function valsOf(st){const o=S.ov[st.no]||{};
  const aw=(o.a||'').trim()||S.award.trim(),rs=(o.r||'').trim()||S.reason.trim()||(AWX[aw]||'')||REASON0;
- return {이름:st.nm||'　　　',상:aw,까닭:rs,역할:(o.o||'').trim()||S.role.trim(),과정:S.course.trim(),학년:String(S.grade).trim(),반:String(S.ban).trim()}}
-function fillBody(st){const V=valsOf(st);
- return String(S.body[S.kind]||'').replace(/\{(이름|상|까닭|역할|과정|학년|반)(을|를|이라|이|가|은|는|으로|로|과|와|라)?\}/g,(m,k,p)=>{const v=V[k]||'';return v+(p&&v?josa(v,p):p&&!v?'':'')})}
+ const g=String(S.grade).trim(),b=String(S.ban).trim();
+ return {이름:st.nm||'　　　',상:aw,까닭:rs,역할:(o.o||'').trim()||S.role.trim(),과정:S.course.trim(),학년:g,반:b,학교:S.school.trim(),우리반:g&&b?`${g}학년 ${b}반`:'우리 반',날짜:dateText(),선생님:S.giver.trim()}}
+const PH=/\{(이름|상|까닭|역할|과정|학년|반|학교|우리반|날짜|선생님)(을|를|이라|이|가|은|는|으로|로|과|와|라|아|야)?\}/g;
+function fillText(t,st){const V=valsOf(st);
+ return String(t||'').replace(/\r/g,'').replace(PH,(m,k,p)=>{const v=V[k]||'';return v+(p&&v?josa(v,p):'')})
+  .split('\n').map(l=>l.replace(/[ \t]{2,}/g,' ').trim()).join('\n').replace(/^\n+|\n+$/g,'')}
+function fillBody(st){const o=S.ov[st.no]||{};return fillText((o.b||'').trim()?o.b:S.body[S.kind],st)}
 const dateText=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(S.date||'');return m?`${m[1]}년 ${+m[2]}월 ${+m[3]}일`:''};
 function orgText(){if(S.org.trim())return S.org.trim();const g=String(S.grade).trim(),b=String(S.ban).trim(),sc=S.school.trim();
  const cls=g&&b?`${g}학년 ${b}반`:'';return (sc||cls)?[sc,cls,'담임교사'].filter(Boolean).join(' '):''}
@@ -184,20 +249,21 @@ function certHtml(st,i,x,y,W,H){
  const inX=fr.b+(H<W?16:12)*u,inT=fr.b+8*u,inB=fr.b+8*u;
  const V=valsOf(st),title=S.title[S.kind]||'';
  const no=S.noOn==='1'?`<div class="cf-no">제 ${esc(S.noPre)}${(+S.noStart||1)+i} 호</div>`:'';
- const aw=S.kind==='award'?V.상:S.kind==='appoint'?V.역할:'';
+ const aw=fillText(S.sub[S.kind],st);
  const cls=V.학년&&V.반?`${V.학년}학년 ${V.반}반`:'';
- const who=`<div class="cf-who">${cls?`<span class="cl">${esc(cls)}</span>`:''}<span class="lb">이름</span>${st.nm?`<b>${esc(st.nm)}</b>`:'<span class="bl"></span>'}</div>`;
+ const lb=String(S.whoLb||'').trim();
+ const who=S.whoOn==='0'?'':`<div class="cf-who">${cls?`<span class="cl">${esc(cls)}</span>`:''}${lb?`<span class="lb">${esc(lb)}</span>`:''}${st.nm?`<b>${esc(st.nm)}</b>`:'<span class="bl"></span>'}</div>`;
  const org=orgText(),gv=S.giver.trim();
  const seal=S.seal==='1'&&gv?`<span class="cf-seal">${sealSvg(gv,fam)}</span>`:'';
  const gvl=org||gv?`<div class="cf-gv">${org?`<span>${esc(org)}</span>`:''}${gv?`<b>${esc(gv)}</b>`:''}${seal}</div>`:'';
- const dt=dateText();
+ const dt=dateText(),ex=fillText(S.extra[S.kind],st);
  return `<div class="cf-c" style="left:${r2(x)}mm;top:${r2(y)}mm;width:${r2(W)}mm;height:${r2(H)}mm;--u:${r2(u)};--cc:${col};--fb:${f.b};font-family:${esc(fam)}">`
   +`<svg class="cf-fr" viewBox="0 0 ${r2(W)} ${r2(H)}" preserveAspectRatio="none" aria-hidden="true">${fr.svg}</svg>`
   +`<div class="cf-in" style="left:${r2(inX)}mm;right:${r2(inX)}mm;top:${r2(inT)}mm;bottom:${r2(inB)}mm">`+no
   +(S.emb?`<div class="cf-emb">${embSvg(S.emb,col)}</div>`:`<div style="height:calc(var(--u)*var(--k)*8mm);flex:none"></div>`)
   +`<div class="cf-t${[...title].length>3?' long':''}" style="color:${col}">${esc(title)}</div>`
   +(aw?`<div class="cf-aw">${esc(aw)}</div>`:'')
-  +`<div class="cf-g"></div>`+who+`<div class="cf-g"></div><div class="cf-body">${esc(fillBody(st))}</div><div class="cf-sp"></div>`
+  +`<div class="cf-g"></div>`+who+`<div class="cf-g"></div><div class="cf-body${S.align==='l'?' l':''}">${esc(fillBody(st))}</div>${ex?`<div class="cf-ex${S.align==='l'?' l':''}">${esc(ex)}</div>`:''}<div class="cf-sp"></div>`
   +(dt?`<div class="cf-date">${esc(dt)}</div>`:'')+gvl+`</div></div>`}
 
 function list(){const R=roster().filter(x=>!S.off[x.no]);
@@ -242,7 +308,9 @@ function render(){
  setPressed('segNo',S.noOn);setPressed('segSeal',S.seal);setPressed('segSize',S.size);setPressed('segFrame',S.frame);setPressed('segColor',S.color);setPressed('segEmb',S.emb);setPressed('segFill',S.fill);
  $$('#cfFonts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.font)));
  $('#cfNoIn').hidden=S.noOn!=='1';
- $('#cfTitle').value=S.title[S.kind]||'';$('#cfBody').value=S.body[S.kind]||'';
+ $('#cfTitle').value=S.title[S.kind]||'';$('#cfBody').value=S.body[S.kind]||'';$('#cfSub').value=S.sub[S.kind]||'';$('#cfExtra').value=S.extra[S.kind]||'';
+ setPressed('segWho',S.whoOn);setPressed('segAlign',S.align);$('#cfWhoIn').hidden=S.whoOn==='0';$('#cfWhoLb').value=S.whoLb;
+ renderTpl();renderKeys();
  $('#cfBlankRow').hidden=!!roster().length;
  renderTable();draw();refreshFont()}
 function renderTable(){
@@ -257,9 +325,18 @@ function renderTable(){
   +'<button class="lt-btn sm" type="button" data-a="on">모두 고르기</button><button class="lt-btn sm" type="button" data-a="off">모두 끄기</button>';
  $('#cfTbl').innerHTML=R.map(st=>{const o=S.ov[st.no]||{},off=!!S.off[st.no];
   const nm=`<label><input type="checkbox" data-no="${st.no}"${off?'':' checked'}> ${st.no} ${esc(st.nm||'(이름 없음)')}</label>`;
-  if(k==='award')return `<div class="cf-tr${off?' off':''}">${nm}<input class="lt-in" data-no="${st.no}" data-f="a" list="cfAwardList" value="${esc(o.a||'')}" placeholder="${esc(S.award||'상 이름')}" aria-label="${st.no}번 상 이름"><input class="lt-in" data-no="${st.no}" data-f="r" value="${esc(o.r||'')}" placeholder="${esc(S.reason||AWX[o.a]||'까닭')}" aria-label="${st.no}번 까닭"></div>`;
-  if(k==='appoint')return `<div class="cf-tr${off?' off':''}">${nm}<input class="lt-in" data-no="${st.no}" data-f="o" list="cfRoleList" value="${esc(o.o||'')}" placeholder="${esc(S.role||'맡은 일')}" aria-label="${st.no}번 맡은 일"></div>`;
-  return `<div class="cf-tr${off?' off':''}">${nm}<span></span></div>`}).join('')}
+  const bd=`<details class="cf-tb"${(o.b||'').trim()?' open':''}><summary>이 학생만 본문 따로 쓰기${(o.b||'').trim()?' ✓':''}</summary><textarea class="lt-in" rows="3" data-no="${st.no}" data-f="b" placeholder="비우면 공통 본문이 들어가요" aria-label="${st.no}번 본문">${esc(o.b||'')}</textarea></details>`;
+  if(k==='award')return `<div class="cf-tr${off?' off':''}">${nm}<input class="lt-in" data-no="${st.no}" data-f="a" list="cfAwardList" value="${esc(o.a||'')}" placeholder="${esc(S.award||'상 이름')}" aria-label="${st.no}번 상 이름"><input class="lt-in" data-no="${st.no}" data-f="r" value="${esc(o.r||'')}" placeholder="${esc(S.reason||AWX[o.a]||'까닭')}" aria-label="${st.no}번 까닭">${bd}</div>`;
+  if(k==='appoint')return `<div class="cf-tr${off?' off':''}">${nm}<input class="lt-in" data-no="${st.no}" data-f="o" list="cfRoleList" value="${esc(o.o||'')}" placeholder="${esc(S.role||'맡은 일')}" aria-label="${st.no}번 맡은 일">${bd}</div>`;
+  return `<div class="cf-tr${off?' off':''}">${nm}<span></span>${bd}</div>`}).join('')}
+const TPLTITLES=new Set(Object.values(BODIES).flat().map(t=>t[3]).filter(Boolean));
+function renderTpl(){const L=BODIES[S.kind]||[],cur=S.body[S.kind]||'';let g='',h='<option value="">— 예시 문구를 골라 주세요 —</option>';
+ L.forEach((t,i)=>{if(t[0]!==g){if(g)h+='</optgroup>';g=t[0];h+=`<optgroup label="${esc(g)}">`}
+  const pv=t[2]?' · '+t[2].replace(/\n+/g,' / ').slice(0,34)+(t[2].length>34?'…':''):'';h+=`<option value="${i}">${esc(t[1]+pv)}</option>`});
+ $('#cfTpl').innerHTML=h+'</optgroup>';const m=L.findIndex(t=>t[2]===cur&&(t[2]||!cur));$('#cfTpl').value=m>=0?String(m):'';
+ $('#cfTplCnt').textContent=`예시 ${L.filter(t=>t[2]).length}가지`}
+const KEYS={award:['이름','상','까닭'],done:['이름','과정'],appoint:['이름','역할']};
+function renderKeys(){$('#cfKeys').innerHTML=[...KEYS[S.kind],'학교','우리반','학년','반','날짜','선생님'].map(k=>`<button class="lt-btn sm" type="button" data-k="{${k}}">{${k}}</button>`).join('')}
 function warnText(){const w=[],R=roster();
  if(!R.length)w.push('명단이 없어 이름 칸을 비워 둔 상장을 만들어요.');
  if(S.kind==='done'&&!S.course.trim()&&/\{과정/.test(S.body.done))w.push('마친 과정을 적어 주세요.');
@@ -422,9 +499,20 @@ $('#cfAward').onchange=()=>{const r=AWX[S.award.trim()];if(r&&!S.reason.trim()){
 $('#cfNoStart').oninput=()=>{const v=parseInt($('#cfNoStart').value);if(v>0){S.noStart=v;reDraw()}};
 $('#cfBlankN').oninput=()=>{const v=parseInt($('#cfBlankN').value);if(v>0){S.blankN=Math.min(100,v);reDraw()}};
 $('#cfTitle').oninput=()=>{S.title[S.kind]=$('#cfTitle').value;reDraw()};
-$('#cfBody').oninput=()=>{S.body[S.kind]=$('#cfBody').value;reDraw()};
-$('#cfBodyReset').onclick=()=>{S.body[S.kind]=BODY[S.kind];S.title[S.kind]=KINDS[S.kind].title;render()};
-$('#cfTbl').oninput=e=>{const x=e.target.closest('input.lt-in');if(!x)return;const no=x.dataset.no,o=S.ov[no]||(S.ov[no]={});o[x.dataset.f]=x.value;reDraw()};
+$('#cfBody').oninput=()=>{S.body[S.kind]=$('#cfBody').value;reDraw();clearTimeout(reAll.t3);reAll.t3=setTimeout(renderTpl,600)};
+$('#cfSub').oninput=()=>{S.sub[S.kind]=$('#cfSub').value;reDraw()};
+$('#cfExtra').oninput=()=>{S.extra[S.kind]=$('#cfExtra').value;reDraw()};
+$('#cfWhoLb').oninput=()=>{S.whoLb=$('#cfWhoLb').value;reDraw()};
+[['segWho','whoOn'],['segAlign','align']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;render()}});
+$('#cfTpl').onchange=()=>{const t=(BODIES[S.kind]||[])[+$('#cfTpl').value];if(!t)return;const cur=(S.body[S.kind]||'').trim();
+ if(cur&&!(BODIES[S.kind]||[]).some(x=>x[2]===cur)&&!confirm('지금 본문을 예시 문구로 바꿀까요? 고쳐 쓴 글은 사라져요.')){renderTpl();return}
+ S.body[S.kind]=t[2];if(t[3])S.title[S.kind]=t[3];else if(TPLTITLES.has(S.title[S.kind]))S.title[S.kind]=KINDS[S.kind].title;
+ render();if(!t[2])$('#cfBody').focus()};
+let lastTxt='cfBody';['cfBody','cfExtra','cfSub','cfTitle'].forEach(id=>$('#'+id).addEventListener('focus',()=>{lastTxt=id}));
+$('#cfKeys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const el=$('#'+lastTxt),v=el.value,a=el.selectionStart??v.length,z=el.selectionEnd??v.length;
+ el.value=v.slice(0,a)+b.dataset.k+v.slice(z);el.focus();el.selectionStart=el.selectionEnd=a+b.dataset.k.length;el.dispatchEvent(new Event('input'))};
+$('#cfBodyReset').onclick=()=>{S.body[S.kind]=BODY[S.kind];S.title[S.kind]=KINDS[S.kind].title;S.sub[S.kind]=SUB[S.kind];S.extra[S.kind]='';render()};
+$('#cfTbl').oninput=e=>{const x=e.target.closest('input.lt-in,textarea');if(!x)return;const no=x.dataset.no,o=S.ov[no]||(S.ov[no]={});o[x.dataset.f]=x.value;reDraw()};
 $('#cfTbl').onchange=e=>{const c=e.target.closest('input[type=checkbox]');
  if(c){if(c.checked)delete S.off[c.dataset.no];else S.off[c.dataset.no]=1;render();return}
  const x=e.target.closest('input[data-f="a"]');if(x){const o=S.ov[x.dataset.no]||(S.ov[x.dataset.no]={}),r=AWX[x.value.trim()];if(r&&!(o.r||'').trim()){o.r=r;renderTable();draw()}}};
@@ -441,7 +529,7 @@ $('#cfPrev').onclick=()=>{if(cur>0){cur--;draw()}};$('#cfNext').onclick=()=>{if(
 $('#cfPrint').onclick=()=>doPrint();
 $('#cfPdf').onclick=()=>exportAs('pdf');$('#cfHwpx').onclick=()=>exportAs('hwpx');
 $('#cfClear').onclick=()=>{if(!confirm('이 기기에 저장한 명단과 설정을 지울까요?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-window.CFAPP={pages:()=>PG,state:()=>S,josa,fillBody};
+window.CFAPP={pages:()=>PG,state:()=>S,josa,fillBody,fillText,BODIES};
 render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
 })();
