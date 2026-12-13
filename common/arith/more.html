@@ -3664,7 +3664,8 @@ window.ARP={"area": "more"};
       ymd = s; ps = AR.daily(G, ymd); graded = false; stop();
       $('dyDate').value = ymd; $('dyRes').hidden = true; $('dyKey').setAttribute('aria-pressed', 'false');
       $('dyTitle').textContent = G + '학년 일일수학 · ' + kr(ymd) + (ymd === today() ? ' · 오늘' : '');
-      $('dyInfo').textContent = '같은 날 같은 학년이면 누구나 같은 10문제예요. 다 풀고 채점해요.' + (D[ymd] != null ? ' (이 날 최고 ' + D[ymd] + '/' + N + ')' : '');
+      $('dyInfo').textContent = D[ymd] != null ? '이 날 최고 기록 ' + D[ymd] + '/' + N : ''; $('dyInfo').hidden = D[ymd] == null;
+      $('dyToday').hidden = ymd === today(); $('dyGrade').hidden = false; $('dyReset').hidden = true;
       var h = '<ol class="ex-ps">';
       ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + hintH(p) + qH(p, 'live') + '</li>' });
       $('dyPaper').innerHTML = h + '</ol>';
@@ -3694,6 +3695,7 @@ window.ARP={"area": "more"};
       $('dyRes').hidden = false; $('dyRes').className = 'ar-res ' + (sc === N ? 'pass' : sc >= N * .7 ? 'pass' : 'fail');
       $('dyRes').innerHTML = '<p class="big">' + (sc === N ? '⭐ 모두 맞혔어요!' : sc >= N * .7 ? '👍 잘했어요!' : '💪 틀린 문제를 다시 살펴봐요!') + '</p><p>' + N + '문제 중 <b>' + sc + '문제</b> 맞힘 · 걸린 시간 <b>' + tm(t) + '</b>' + (streak > 1 ? ' · 🔥 ' + streak + '일 이어서 풀었어요' : '') + '</p>';
       $('dyRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('dyGrade').hidden = true; $('dyReset').hidden = false;
       window.ARok = null; cal();
     }
     function cal() {
@@ -3710,7 +3712,7 @@ window.ARP={"area": "more"};
     $('dyToday').onclick = function () { load(today()) };
     $('dyDate').onchange = function () { if (parse(this.value)) load(this.value) };
     $('dyGrade').onclick = grade;
-    $('dyReset').onclick = function () { load(ymd) };
+    $('dyReset').onclick = function () { var y = scrollY; load(ymd); scrollTo(0, y) };
     $('dyKey').onclick = function () {
       var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
       $('dyPaper').querySelectorAll('li').forEach(function (li) { var old = li.querySelector('.ex-k'); if (old) old.remove(); if (on) { var d = document.createElement('div'); d.className = 'ex-k'; d.innerHTML = '정답: <b class="ar-key">' + ansH(ps[+li.dataset.i].a) + '</b>'; li.appendChild(d) } });

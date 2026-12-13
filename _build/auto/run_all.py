@@ -191,6 +191,11 @@ def math_inject(todo):
         P = importlib.import_module('pics')
         try: P.main(); todo += P.TODO
         except Exception: ERR.append('수학 pics.py\n' + traceback.format_exc()[-1200:])
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, '_build/mathgs/apply.py')], capture_output=True, text=True)
+            if r.returncode: ERR.append('수학 구글 시트 연결(mathgs/apply.py)\n' + (r.stdout + r.stderr)[-1200:])
+            else: LOG.append('수학 앱 구글 시트 연결 조각 확인')
+        except Exception: ERR.append('수학 mathgs/apply.py\n' + traceback.format_exc()[-1200:])
     finally:
         os.chdir(here)
 

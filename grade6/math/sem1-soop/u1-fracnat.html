@@ -5142,6 +5142,93 @@ window.addEventListener('hashchange',()=>{ const L=wantedLesson(); if(L && S.stu
 <a id="hj-home" href="../../../index.html" aria-label="첫 화면으로 가기" hidden>🏠 홈</a><style>#hj-home{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:4px;font:700 18px/1 "Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1F2A44;background:#fff;border:3px solid #1F2A44;border-radius:999px;padding:9px 16px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.18);opacity:.92}#hj-home[hidden]{display:none}#hj-home:hover,#hj-home:focus-visible{opacity:1;outline:3px solid #2F74E0;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:#22304C;color:#F2F5FB;border-color:#B7C3DB}}:root[data-theme="dark"] #hj-home{background:#22304C;color:#F2F5FB;border-color:#B7C3DB}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
 <style id="hj-actbar">.work > div .actions{bottom:var(--hjbar,0px)}</style>
 <script id="hj-actbar-js">(function(){let w=false;const f=()=>{if(w)return;w=true;requestAnimationFrame(()=>{w=false;const a=document.querySelector(".work > .actions");document.documentElement.style.setProperty("--hjbar",(a?a.offsetHeight:0)+"px");});};["scroll","resize","click","input","pointerup","load"].forEach(e=>window.addEventListener(e,f,{passive:true}));f();})();</script>
+<!--hj-gs--><style id="hj-gs-css">.hj-gs{margin:.6em 0 1em;padding:.7em 1em;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--paper,#fff);text-align:left}
+.hj-gs summary{cursor:pointer;font-size:1.02em}
+.hj-gs-st{font-size:.85em;padding:.1em .6em;border-radius:99px;background:#eee;color:#555;margin-left:.4em}
+.hj-gs-st.on{background:#E3F2EA;color:#1A6E52}
+.hj-gs-in p{margin:.6em 0;line-height:1.6}
+.hj-gs-in ol{margin:.4em 0;padding-left:1.4em;line-height:1.7}
+.hj-gs-in li{margin:.45em 0}
+.hj-gs-in input{font:inherit;padding:.35em .5em;border:1px solid var(--line,#ccc);border-radius:8px;margin:.2em .3em .2em 0;max-width:100%;box-sizing:border-box}
+.hj-gs-in button,.hj-gs-in a{font:inherit;font-size:.92em;padding:.35em .8em;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,#fff);color:inherit;cursor:pointer;text-decoration:none;margin:.2em .3em .2em 0;display:inline-block}
+.hj-gs-row{display:flex;flex-wrap:wrap;align-items:center;gap:.2em;margin:.4em 0}
+.hj-gs-row input{flex:1 1 18em}
+.hj-gs-msg{font-size:.9em;color:var(--muted,#666)}
+.hj-gs-in .hj-gs-lt{border:0;text-decoration:underline;color:var(--muted,#666);margin-left:auto}
+@media print{.hj-gs{display:none}}
+</style><script id="hj-gs">/*hj-gs*/(function(){
+  var K='hj-math-gs', PK='hj-math-gs-pin';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return '';}}
+  function norm(v){
+    v=String(v||'').trim(); if(!v) return '';
+    if(/^AKfy[\w-]{20,}$/.test(v)) return 'https://script.google.com/macros/s/'+v+'/exec';
+    var m=v.match(/^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+\/|macros\/)s\/[\w-]{20,}\/(?:exec|dev)/);
+    return m ? m[0].replace(/\/dev$/,'/exec') : null;
+  }
+  function short(u){var m=u.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec$/);return m?m[1]:u;}
+  // 학생용 주소(?gs=…)로 열면 이 기기에 저장
+  try{
+    var q=new URLSearchParams(location.search), g=q.get('gs');
+    if(g!==null){var n=norm(g); if(n) ls(K,n); q.delete('gs');
+      var s=q.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+  }catch(e){}
+  function url(){var u=ls(K); return norm(u)||'';}
+  function apply(){try{ if(typeof CONFIG!=='undefined') CONFIG.endpoint=url(); }catch(e){} }
+  apply();
+  function link(){var u=url(); if(!u) return ''; return location.origin+location.pathname+'?gs='+encodeURIComponent(short(u));}
+  function E(t,a,h){var e=document.createElement(t); if(a) for(var k in a) e.setAttribute(k,a[k]); if(h!=null) e.innerHTML=h; return e;}
+  function copy(t,btn){var done=function(){var o=btn.textContent;btn.textContent='복사했어요';setTimeout(function(){btn.textContent=o;},1500);};
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(done,function(){prompt('아래 글을 복사하세요',t);}); else prompt('아래 글을 복사하세요',t);}
+  var CODE="/**\n * 수학 개념 계단 앱 — 반 전체 기록을 구글 시트에 모으는 앱스 스크립트 (3~6학년 모든 단원 공용)\n *\n * 앱 HTML은 내려받지 않습니다. 이 코드만 붙여 넣으면 됩니다.\n * 1) 구글 시트를 새로 만들고 [확장 프로그램] > [Apps Script]를 엽니다.\n * 2) 이 코드를 Code.gs에 통째로 붙여 넣고 저장합니다.\n *    (수학 앱의 '선생님' 화면에서 비밀번호를 정하고 '코드 복사'를 누르면 아래 TEACHER_PIN이 이미 바뀌어 있어요.)\n * 3) [배포] > [새 배포] > 유형: 웹 앱 / 다음 사용자 인증 정보로 실행: 나 / 액세스 권한: 모든 사용자 > [배포]\n *    (처음 한 번은 '액세스 승인'을 눌러 허락합니다.)\n * 4) 나온 웹 앱 주소(…/exec)를 복사해 수학 앱의 '선생님' 화면 > '구글 시트 연결' 칸에 붙여 넣습니다.\n * 5) 그 화면의 '학생용 주소'를 학생들에게 알려 주면, 학생 기록이 이 시트의 '학습기록' 탭에 모입니다.\n *    한 번 연결한 기기는 3~6학년 다른 수학 앱에서도 같은 시트로 보냅니다.\n */\nconst TEACHER_PIN = '1234';        // ← 꼭 바꿔 주세요(기록을 볼 때 씁니다)\nconst SHEET_NAME = '학습기록';\nconst HEADERS = ['시각', '반', '번호', '이름', '단원', '차시', '차시 제목', '계단', '계단 이름', '해결', '시도 횟수', '학생 답', '수준'];\nconst VERSION = 'hj-math-2';\n\nfunction doGet(e) {\n  const p = (e && e.parameter) || {};\n  if (p.pin !== undefined) {                                          // 선생님 화면에서 기록 보기\n    try { return json_({ rows: getRecords(p.pin) }); }\n    catch (err) { return json_({ error: err.message }); }\n  }\n  return json_({ ok: true, v: VERSION });                            // 연결 확인\n}\n\nfunction doPost(e) {                                                   // 학생 기록 받기\n  saveRecord(JSON.parse(e.postData.contents));\n  return json_({ ok: true });\n}\n\nfunction sheet_() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  let sh = ss.getSheetByName(SHEET_NAME);\n  if (!sh) { sh = ss.insertSheet(SHEET_NAME); sh.appendRow(HEADERS); sh.setFrozenRows(1); }\n  return sh;\n}\n\nfunction cell_(v, n) {                                                 // 수식처럼 읽히지 않게\n  v = String(v == null ? '' : v).slice(0, n || 400);\n  return /^[=+\\-@]/.test(v) ? \"'\" + v : v;\n}\n\nfunction saveRecord(r) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(10000);                                                // 여러 학생이 동시에 보내도 줄이 섞이지 않게\n  try {\n    sheet_().appendRow([new Date(), cell_(r.ban, 20), cell_(r.no, 20), cell_(r.name, 40), cell_(r.unit, 60),\n      cell_(r.chasi, 20), cell_(r.title, 120), cell_(r.step, 10), cell_(r.stepName, 60),\n      r.ok ? 'O' : 'X', Number(r.tries) || 0, cell_(r.answer, 400), cell_(r.level, 20)]);\n  } finally { lock.releaseLock(); }\n  return true;\n}\n\nfunction getRecords(pin) {\n  if (String(pin) !== String(TEACHER_PIN)) throw new Error('비밀번호가 맞지 않아요.');\n  const values = sheet_().getDataRange().getValues();\n  const un = v => String(v).replace(/^'/, '');\n  return values.slice(1).map(v => ({\n    time: v[0] instanceof Date ? v[0].toISOString() : String(v[0]), ban: un(v[1]), no: un(v[2]), name: un(v[3]),\n    unit: un(v[4]), chasi: un(v[5]), title: un(v[6]), step: un(v[7]), stepName: un(v[8]), ok: v[9] === 'O',\n    tries: v[10], answer: un(v[11]), level: un(v[12])\n  }));\n}\n\nfunction json_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+  function panel(main){
+    var box=E('details',{'class':'hj-gs'}); var u=url();
+    if(!u) box.open=true;
+    box.innerHTML='<summary><b>구글 시트 연결</b> <span class="hj-gs-st"></span></summary><div class="hj-gs-in"></div>';
+    var st=box.querySelector('.hj-gs-st'), inn=box.querySelector('.hj-gs-in');
+    function draw(){
+      u=url(); st.textContent=u?'연결됨':'연결 안 됨'; st.className='hj-gs-st'+(u?' on':'');
+      var ip=main.querySelector('p.inst'); if(ip) ip.textContent=u?'구글 시트에 모인 반 전체 기록을 봅니다.':'지금은 구글 시트와 연결되지 않은 상태예요(이 기기 기록만 보여요).';
+      inn.innerHTML='';
+      if(u){
+        inn.append(E('p',null,'학생들이 아래 <b>학생용 주소</b>로 한 번 열면, 그 기기의 기록이 선생님 구글 시트로 갑니다. 3~6학년 다른 수학 앱에서도 같은 시트로 보냅니다.'));
+        var r=E('div',{'class':'hj-gs-row'}); var i=E('input',{readonly:'',value:link(),'aria-label':'학생용 주소'});
+        var b1=E('button',{type:'button'},'주소 복사'); b1.onclick=function(){copy(link(),b1);};
+        var base=location.pathname.split('/grade')[0];
+        var b2=E('a',{href:base+'/qr/index.html?u='+encodeURIComponent(link()),target:'_blank',rel:'noopener'},'QR 코드');
+        r.append(i,b1,b2); inn.append(r);
+        var r2=E('div',{'class':'hj-gs-row'}); var b3=E('button',{type:'button'},'연결 확인'); var msg=E('span',{'class':'hj-gs-msg'});
+        b3.onclick=function(){msg.textContent='확인하는 중…';fetch(u).then(function(x){return x.json();}).then(function(j){msg.textContent=j&&j.ok?'잘 연결되어 있어요.':'답이 이상해요. 새 코드로 다시 배포해 주세요.';}).catch(function(){msg.textContent='연결하지 못했어요. 주소와 액세스 권한(모든 사용자)을 확인해 주세요.';});};
+        var b4=E('button',{type:'button','class':'hj-gs-lt'},'이 기기에서 연결 끊기'); b4.onclick=function(){if(confirm('이 기기에서 구글 시트 연결을 끊을까요? (시트의 기록은 그대로예요)')){ls(K,null);apply();draw();}};
+        r2.append(b3,msg,b4); inn.append(r2);
+      } else {
+        inn.append(E('p',null,'연결하지 않으면 기록은 이 기기에만 남습니다. 반 전체 기록을 구글 시트에 모으려면 처음 한 번 아래 차례대로 하세요. <b>앱을 내려받을 필요는 없습니다.</b>'));
+        var ol=E('ol');
+        var l1=E('li',null,'기록을 볼 때 쓸 <b>비밀번호</b>를 정하고 코드를 복사합니다. ');
+        var pin=E('input',{type:'password',placeholder:'비밀번호(숫자)',inputmode:'numeric','aria-label':'비밀번호',style:'width:9em'}); pin.value=ls(PK);
+        var bc=E('button',{type:'button'},'코드 복사');
+        bc.onclick=function(){var p=pin.value.trim(); if(!p){alert('비밀번호를 먼저 정해 주세요.');pin.focus();return;} ls(PK,p);
+          copy(CODE.replace("const TEACHER_PIN = '1234';","const TEACHER_PIN = '"+p.replace(/[\\']/g,'')+"';"),bc);};
+        l1.append(pin,bc); ol.append(l1);
+        ol.append(E('li',null,'새 구글 시트를 만들고 <b>[확장 프로그램] → [Apps Script]</b>를 엽니다. 원래 있던 글을 모두 지우고 복사한 코드를 붙여 넣은 뒤 저장합니다.'));
+        ol.append(E('li',null,'<b>[배포] → [새 배포] → 웹 앱</b>, 실행: <b>나</b>, 액세스 권한: <b>모든 사용자</b> → 배포. 처음 한 번은 허락을 누릅니다.'));
+        var l4=E('li',null,'나온 <b>웹 앱 주소</b>(…/exec)를 붙여 넣고 연결합니다. ');
+        var iu=E('input',{placeholder:'https://script.google.com/macros/s/…/exec','aria-label':'웹 앱 주소',style:'width:min(100%,26em)'});
+        var bs=E('button',{type:'button'},'연결'); var m4=E('span',{'class':'hj-gs-msg'});
+        bs.onclick=function(){var n=norm(iu.value); if(!n){m4.textContent='웹 앱 주소(script.google.com/…/exec)가 아니에요.';return;} ls(K,n); apply(); draw();};
+        l4.append(iu,bs,m4); ol.append(l4);
+        inn.append(ol);
+      }
+    }
+    draw();
+    var h2=main.querySelector('h2'); (h2&&h2.nextSibling)?main.insertBefore(box,h2.nextSibling.nextSibling||null):main.prepend(box);
+  }
+  function watch(){
+    var app=document.getElementById('app')||document.body;
+    new MutationObserver(function(){var m=app.querySelector('main.teacher'); if(m&&!m.querySelector('.hj-gs')){apply();panel(m);}}).observe(app,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watch); else watch();
+})();
+</script><!--/hj-gs-->
 <!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
 var I={stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',play:'<path d="M7 4.8v14.4L19 12Z" fill="currentColor"/>',pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/>',house:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>',

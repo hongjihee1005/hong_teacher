@@ -2720,13 +2720,13 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <p class="sub">6학년 계산 10문제가 날마다 새로 나와요. 같은 날이면 우리 반 모두 같은 문제예요. 화면에서 풀고 채점하거나, 오늘·이번 주 학습지를 인쇄해요.</p>
 <section id="dyMain">
 <div class="ar-bar dy-dbar"><span class="ar-seg"><button type="button" class="ar-b" id="dyPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="dyDate"></label><button type="button" class="ar-b" id="dyNext">다음날 ▶</button></span><button type="button" class="ar-b ar-lt" id="dyToday">📅 오늘로</button><span class="ar-sp"></span><span class="ar-time" id="dyTime"></span></div>
-<h2 class="ar-skt" id="dyTitle"></h2>
-<p class="ar-note" id="dyInfo"></p>
-<div class="ar-bar"><button type="button" class="ar-b ar-lt" id="dyKey" aria-pressed="false">🔑 정답 보기</button><button type="button" class="ar-b ar-lt" id="dyReset">🔄 처음부터</button><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
+<h2 class="ar-skt" id="dyTitle" hidden></h2>
+<p class="ar-note" id="dyInfo" hidden></p>
+<div class="ar-bar"><button type="button" class="ar-b ar-lt" id="dyKey" aria-pressed="false" hidden>🔑 정답 보기</button><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
 <div class="ar-bar ar-pr"><span class="ar-prl">🖨️ 인쇄</span><button type="button" class="ar-b" id="dyPrint">🖨️ 오늘 학습지</button><button type="button" class="ar-b" id="dyPrintKey">🖨️ 오늘 정답</button><button type="button" class="ar-b" id="dyWeek">🖨️ 이번 주 학습지(월~금)</button><button type="button" class="ar-b" id="dyWeekKey">🖨️ 이번 주 정답</button></div>
 <div class="ar-res" id="dyRes" hidden></div>
 <div class="ar-paper" id="dyPaper"></div>
-<div class="ar-bar ctr"><button type="button" class="ar-b go" id="dyGrade">✅ 채점하기</button></div>
+<div class="ar-bar ctr"><button type="button" class="ar-b go" id="dyGrade">✅ 채점하기</button><button type="button" class="ar-b go" id="dyReset" hidden>🔄 다시 풀기</button></div>
 <h3 class="ar-h3" id="dyCalT">📅 이번 달 도장</h3>
 <div class="dy-cal" id="dyCal"></div>
 <p class="ar-note">⭐ 10문제를 모두 맞힌 날 · ✔ 푼 날(맞힌 개수) — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 문제로 가요.</p>
@@ -3647,7 +3647,8 @@ window.ARP={"daily": 6};
       ymd = s; ps = AR.daily(G, ymd); graded = false; stop();
       $('dyDate').value = ymd; $('dyRes').hidden = true; $('dyKey').setAttribute('aria-pressed', 'false');
       $('dyTitle').textContent = G + '학년 일일수학 · ' + kr(ymd) + (ymd === today() ? ' · 오늘' : '');
-      $('dyInfo').textContent = '같은 날 같은 학년이면 누구나 같은 10문제예요. 다 풀고 채점해요.' + (D[ymd] != null ? ' (이 날 최고 ' + D[ymd] + '/' + N + ')' : '');
+      $('dyInfo').textContent = D[ymd] != null ? '이 날 최고 기록 ' + D[ymd] + '/' + N : ''; $('dyInfo').hidden = D[ymd] == null;
+      $('dyToday').hidden = ymd === today(); $('dyGrade').hidden = false; $('dyReset').hidden = true;
       var h = '<ol class="ex-ps">';
       ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + hintH(p) + qH(p, 'live') + '</li>' });
       $('dyPaper').innerHTML = h + '</ol>';
@@ -3677,6 +3678,7 @@ window.ARP={"daily": 6};
       $('dyRes').hidden = false; $('dyRes').className = 'ar-res ' + (sc === N ? 'pass' : sc >= N * .7 ? 'pass' : 'fail');
       $('dyRes').innerHTML = '<p class="big">' + (sc === N ? '⭐ 모두 맞혔어요!' : sc >= N * .7 ? '👍 잘했어요!' : '💪 틀린 문제를 다시 살펴봐요!') + '</p><p>' + N + '문제 중 <b>' + sc + '문제</b> 맞힘 · 걸린 시간 <b>' + tm(t) + '</b>' + (streak > 1 ? ' · 🔥 ' + streak + '일 이어서 풀었어요' : '') + '</p>';
       $('dyRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('dyGrade').hidden = true; $('dyReset').hidden = false;
       window.ARok = null; cal();
     }
     function cal() {
@@ -3693,7 +3695,7 @@ window.ARP={"daily": 6};
     $('dyToday').onclick = function () { load(today()) };
     $('dyDate').onchange = function () { if (parse(this.value)) load(this.value) };
     $('dyGrade').onclick = grade;
-    $('dyReset').onclick = function () { load(ymd) };
+    $('dyReset').onclick = function () { var y = scrollY; load(ymd); scrollTo(0, y) };
     $('dyKey').onclick = function () {
       var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
       $('dyPaper').querySelectorAll('li').forEach(function (li) { var old = li.querySelector('.ex-k'); if (old) old.remove(); if (on) { var d = document.createElement('div'); d.className = 'ex-k'; d.innerHTML = '정답: <b class="ar-key">' + ansH(ps[+li.dataset.i].a) + '</b>'; li.appendChild(d) } });

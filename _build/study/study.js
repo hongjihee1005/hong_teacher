@@ -79,7 +79,8 @@ window.STUDY = function (G) {
   function load(s) {
     ymd = s; cur = day(s); ps = cur.m; graded = false;
     $('sdDate').value = ymd; $('sdRes').hidden = true; $('sdKey').setAttribute('aria-pressed', 'false');
-    $('sdTitle').textContent = kr(ymd) + (ymd === today() ? ' · 오늘' : '');
+    $('sdTitle').textContent = kr(ymd); $('sdToday').hidden = ymd === today();
+    $('sdGrade').hidden = false; $('sdAgain').hidden = true;
     $('sdInfo').textContent = '같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.';
     var h = '<ol class="ex-ps">';
     ps.forEach(function (p, i) { h += '<li data-i="' + i + '"><span class="ex-mk"></span>' + X.hintH(p) + X.qH(p, 'live') + '</li>' });
@@ -124,6 +125,7 @@ window.STUDY = function (G) {
     var r = rec(); if (r.m == null || sc > r.m) { r.m = sc; save() }
     $('sdRes').hidden = false; $('sdRes').className = 'ar-res ' + (sc >= 7 ? 'pass' : 'fail');
     $('sdRes').innerHTML = '<p class="big">' + (sc === 10 ? '⭐ 모두 맞혔어요!' : sc >= 7 ? '👍 잘했어요!' : '💪 틀린 문제를 다시 살펴봐요!') + '</p><p>10문제 중 <b>' + sc + '문제</b> 맞힘</p>';
+    $('sdGrade').hidden = true; $('sdAgain').hidden = false;
     window.ARok = null; mark();
   }
   function cal() {
@@ -143,6 +145,7 @@ window.STUDY = function (G) {
   $('sdToday').onclick = function () { load(today()) };
   $('sdDate').onchange = function () { if (parse(this.value)) load(this.value) };
   $('sdGrade').onclick = grade;
+  $('sdAgain').onclick = function () { var y = scrollY; load(ymd); scrollTo(0, y) };
   $('sdKey').onclick = function () {
     var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false');
     $('sdPaper').querySelectorAll('li').forEach(function (li) { var old = li.querySelector('.ex-k'); if (old) old.remove(); if (on) { var d = document.createElement('div'); d.className = 'ex-k'; d.innerHTML = '정답: <b class="ar-key">' + X.ansH(ps[+li.dataset.i].a) + '</b>'; li.appendChild(d) } });
