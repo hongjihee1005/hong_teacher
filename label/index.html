@@ -252,6 +252,17 @@ body[data-paper="label"] [data-paper="plain"],body[data-paper="plain"] [data-pap
 .lb-shapes .sh-double{border:3.5px double currentColor;border-radius:4px}.lb-shapes .sh-dash{border-style:dashed;border-radius:4px}
 .lb-in.fl{inset:1.2mm}
 @media (max-width:620px){.lb-opt{grid-template-columns:52px minmax(0,1fr);gap:8px}}
+/* 종이에 놓는 방법 */
+.lb-lay{margin-top:14px}
+.lb-ol2{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.lb-layseg{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.lb-layseg button{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;min-height:56px}
+.lb-layseg button>span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lb-layseg b{font-size:15px}.lb-layseg small{font-size:13px;color:var(--soft);font-weight:400}
+.lb-layseg button[aria-pressed="true"] small{color:#fff;opacity:.85}
+.lb-mini{flex:none;display:grid;grid-template-columns:repeat(4,7px);grid-auto-rows:6px;gap:2px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:3px}
+.lb-mini b{border-radius:1px;background:#E7EAEE}
+.lb-mini .c1{background:#D9473A}.lb-mini .c2{background:#2A6DB5}.lb-mini .c3{background:#3E9A3A}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2740,8 +2751,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <div class="lb-row2 lb-even lb-mt">
 <label><span>학생마다 몇 개</span><input class="lt-in" id="lbCopies" type="number" min="1" max="400" step="1"></label>
 <label><span>첫 장은 몇 번째 칸부터</span><input class="lt-in" id="lbStart" type="number" min="1" step="1" value="1"></label></div>
-<label class="lb-chk lb-mt"><input type="checkbox" id="lbFull"> 학생마다 한 장 가득</label>
-<label class="lb-chk lb-mt"><input type="checkbox" id="lbNewPg"> 학생마다 새 장에서 시작</label>
+<div class="lb-lay"><span class="lb-ol2">종이에 놓는 방법</span><div class="lb-seg lb-layseg" id="segLay"><button type="button" data-v="flow"><i class="lb-mini" aria-hidden="true"><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c2"></b><b class="c2"></b><b class="c2"></b><b class="c3"></b><b class="c3"></b><b class="c3"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b></i><span><b>이어서 채우기</b><small>여러 학생을 빈칸 없이 이어서, 종이를 아껴요</small></span></button><button type="button" data-v="page"><i class="lb-mini" aria-hidden="true"><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b></i><span><b>학생마다 다른 장</b><small>한 장에 한 학생만, 장째로 나눠 줘요</small></span></button><button type="button" data-v="full"><i class="lb-mini" aria-hidden="true"><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b></i><span><b>한 장 가득</b><small>한 학생 이름으로 한 장을 모두 채워요</small></span></button></div></div>
 <p class="lt-msg"><span class="lb-sen">쓰다 남은 라벨지에 이어 인쇄할 때는</span> <span class="lb-sen">'첫 장은 몇 번째 칸부터'를 바꿔요.</span> <span class="lb-sen">칸은 왼쪽 위부터 오른쪽으로 셉니다.</span></p>
 </section>
 </div>
@@ -3023,7 +3033,7 @@ function render(){
   const s=p.sheet==='custom'?null:SHX[p.sheet],brand=p.sheet==='custom'?'_custom':(s?s.brand:BRANDS[0]);
   $('#lbBrand').value=brand;if(brand!=='_custom')fillProducts(brand);if(s)$('#lbSheet').value=s.id;
   $('#lbCustom').hidden=p.sheet!=='custom';$('#lbSheetRow').hidden=p.sheet==='custom';
-  $('#lbCopies').value=p.copies;$('#lbCopies').disabled=p.full;$('#lbFull').checked=p.full;$('#lbNewPg').checked=p.newpg;
+  $('#lbCopies').value=p.copies;$('#lbCopies').disabled=p.full;{const v=p.full?'full':p.newpg?'page':'flow';$$('#segLay button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
   $$('#lbCustom [data-k]').forEach(x=>{if(document.activeElement!==x)x.value=S.custom[x.dataset.k]});
   $('#lbAuto').checked=!!S.custom.auto;$$('#lbCustom [data-k=t],#lbCustom [data-k=l]').forEach(x=>x.disabled=!!S.custom.auto);
   const g=geom();$('#lbStart').max=g?g.c*g.r:1;
@@ -3243,8 +3253,8 @@ $$('#lbCustom [data-k]').forEach(x=>x.oninput=()=>{const k=x.dataset.k,v=parseFl
 $('#lbAuto').onchange=()=>{S.custom.auto=$('#lbAuto').checked;if(!S.custom.auto){const g=geom();S.custom.t=r1(g.t);S.custom.l=r1(g.l)}render()};
 $('#lbCopies').oninput=()=>{const v=parseInt($('#lbCopies').value);if(v>0){S.per[S.kind].copies=v;reNames()}};
 $('#lbStart').oninput=()=>{const v=parseInt($('#lbStart').value);if(v>0){S.start=v;reNames()}};
-$('#lbFull').onchange=()=>{S.per[S.kind].full=$('#lbFull').checked;if(S.per[S.kind].full)S.per[S.kind].newpg=true;render()};
-$('#lbNewPg').onchange=()=>{S.per[S.kind].newpg=$('#lbNewPg').checked;render()};
+/* 종이에 놓는 방법(2026-12-13 선생님: 체크 칸 두 개가 무슨 뜻인지 모르겠다 → 그림 있는 세 가지 고르기) */
+$('#segLay').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=S.per[S.kind];p.full=b.dataset.v==='full';p.newpg=b.dataset.v!=='flow';cur=0;render()};
 $('#lbTbl').onclick=e=>{const b=e.target.closest('.lb-pbtn');if(b)openPick(+b.dataset.no,b)};
 $('#lbTbl').onchange=e=>{const c=e.target.closest('input[type=checkbox]');if(!c)return;if(c.checked)delete S.off[c.dataset.no];else S.off[c.dataset.no]=1;render()};
 $('#lbAllOn').onclick=()=>{S.off={};render()};

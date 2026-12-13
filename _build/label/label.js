@@ -247,7 +247,7 @@ function render(){
   const s=p.sheet==='custom'?null:SHX[p.sheet],brand=p.sheet==='custom'?'_custom':(s?s.brand:BRANDS[0]);
   $('#lbBrand').value=brand;if(brand!=='_custom')fillProducts(brand);if(s)$('#lbSheet').value=s.id;
   $('#lbCustom').hidden=p.sheet!=='custom';$('#lbSheetRow').hidden=p.sheet==='custom';
-  $('#lbCopies').value=p.copies;$('#lbCopies').disabled=p.full;$('#lbFull').checked=p.full;$('#lbNewPg').checked=p.newpg;
+  $('#lbCopies').value=p.copies;$('#lbCopies').disabled=p.full;{const v=p.full?'full':p.newpg?'page':'flow';$$('#segLay button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
   $$('#lbCustom [data-k]').forEach(x=>{if(document.activeElement!==x)x.value=S.custom[x.dataset.k]});
   $('#lbAuto').checked=!!S.custom.auto;$$('#lbCustom [data-k=t],#lbCustom [data-k=l]').forEach(x=>x.disabled=!!S.custom.auto);
   const g=geom();$('#lbStart').max=g?g.c*g.r:1;
@@ -467,8 +467,8 @@ $$('#lbCustom [data-k]').forEach(x=>x.oninput=()=>{const k=x.dataset.k,v=parseFl
 $('#lbAuto').onchange=()=>{S.custom.auto=$('#lbAuto').checked;if(!S.custom.auto){const g=geom();S.custom.t=r1(g.t);S.custom.l=r1(g.l)}render()};
 $('#lbCopies').oninput=()=>{const v=parseInt($('#lbCopies').value);if(v>0){S.per[S.kind].copies=v;reNames()}};
 $('#lbStart').oninput=()=>{const v=parseInt($('#lbStart').value);if(v>0){S.start=v;reNames()}};
-$('#lbFull').onchange=()=>{S.per[S.kind].full=$('#lbFull').checked;if(S.per[S.kind].full)S.per[S.kind].newpg=true;render()};
-$('#lbNewPg').onchange=()=>{S.per[S.kind].newpg=$('#lbNewPg').checked;render()};
+/* 종이에 놓는 방법(2026-12-13 선생님: 체크 칸 두 개가 무슨 뜻인지 모르겠다 → 그림 있는 세 가지 고르기) */
+$('#segLay').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=S.per[S.kind];p.full=b.dataset.v==='full';p.newpg=b.dataset.v!=='flow';cur=0;render()};
 $('#lbTbl').onclick=e=>{const b=e.target.closest('.lb-pbtn');if(b)openPick(+b.dataset.no,b)};
 $('#lbTbl').onchange=e=>{const c=e.target.closest('input[type=checkbox]');if(!c)return;if(c.checked)delete S.off[c.dataset.no];else S.off[c.dataset.no]=1;render()};
 $('#lbAllOn').onclick=()=>{S.off={};render()};
