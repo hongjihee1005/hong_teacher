@@ -623,3 +623,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function wire(){document.querySelectorAll('.frameline input:not([data-hjsz])').forEach(function(i){i.dataset.hjsz='1';i.addEventListener('input',function(){size(i)});size(i)})}
  document.addEventListener('click',function(e){if(e.target.closest('.chips,.chip,button'))setTimeout(function(){document.querySelectorAll('.frameline input').forEach(size)},30)},true);
  wire();var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(wire,30)}).observe(document.body,{childList:true,subtree:true});addEventListener('resize',function(){document.querySelectorAll('.frameline input').forEach(size)})})();
+
+/* 외톨이 낱말 막기(2026-12-12 선생님: '외톨이 단어나 중간에 끊어진 문장 없도록'):
+   글이 두 줄 넘게 꺾였는데 마지막 줄에 한두 글자(낱말 하나)만 남으면 바로 앞 빈칸을 붙는 빈칸(U+00A0)으로 바꿔
+   앞 낱말과 함께 다음 줄로 넘김. 넘쳐서 밖으로 삐져나오면 되돌림. 단추·입력 칸·이름표(label) 안 글은 앱이 글자를 읽을 수 있어 건드리지 않음. */
+(function(){if(window.__hjOrph)return;window.__hjOrph=1;
+var SEL='h1,h2,h3,h4,p,li,dd,dt,small,figcaption,blockquote,td,th,.nm,.sub,.desc,.hj-mt';
+var NO='button,label,option,select,textarea,input,a[role=button],[contenteditable],svg,code,pre,script,style,.hj-ei-t,.hj-nob';
+function lastWord(e){var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,list=[];while(n=tw.nextNode())if(n.data.trim())list.push(n);
+ for(var i=list.length-1;i>=0;i--){var d=list[i].data.replace(/\s+$/,''),k=d.lastIndexOf(' ');if(k>=0)return {n:list[i],k:k,w:d.slice(k+1)};if(d.trim().length>4)return null}return null}
+function fix(e){if(e.closest(NO))return;var t=e.textContent;if(t.length<8||t.length>1200||e.__hjT===t)return;e.__hjT=t;
+ var cs=getComputedStyle(e);if(cs.whiteSpace.indexOf('nowrap')===0||cs.display==='none')return;
+ var lw=lastWord(e);if(!lw)return;var core=lw.w.replace(/[\s.,!?·…)\]’”"'~:;]/g,'');if(!core||core.length>2)return;
+ var r=document.createRange();r.setStart(lw.n,lw.k+1);r.setEnd(lw.n,lw.n.data.replace(/\s+$/,'').length);var a=r.getClientRects();if(!a.length)return;
+ var r0=document.createRange();r0.selectNodeContents(e);var all=r0.getClientRects();if(all.length<2)return;
+ var top0=all[0].top,lt=a[a.length-1].top,h=a[0].height||10;if(Math.abs(lt-top0)<h*.5)return;           // 한 줄이면 그대로
+ var bf=document.createRange();bf.setStart(lw.n,lw.k);bf.setEnd(lw.n,lw.k+1);var b=bf.getClientRects()[0];
+ if(b&&Math.abs(b.top-lt)<h*.5)return;                                                                     // 앞 낱말도 같은 줄이면 외톨이 아님
+ var sw=e.scrollWidth,d=lw.n.data;lw.n.data=d.slice(0,lw.k)+' '+d.slice(lw.k+1);e.__hjT=e.textContent;
+ if(e.scrollWidth>Math.max(sw,e.clientWidth)+1){lw.n.data=d;e.__hjT=e.textContent}}
+function run(){var L=document.querySelectorAll(SEL),n=0;for(var i=0;i<L.length&&n<2500;i++){var e=L[i];if(!e.offsetParent)continue;n++;try{fix(e)}catch(x){}}}
+var tm=0;function later(ms){clearTimeout(tm);tm=setTimeout(run,ms||250)}
+function go(){run();(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){later(60)});
+ addEventListener('resize',function(){document.querySelectorAll(SEL).forEach(function(e){e.__hjT=0});later(300)});
+ try{new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

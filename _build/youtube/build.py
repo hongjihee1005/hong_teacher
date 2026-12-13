@@ -77,7 +77,7 @@ CSS = r"""<style id="yt-css">
 .yt-th img{display:block;width:100%;height:100%;object-fit:cover}
 .yt-pb{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(15,28,51,.78)}
 .yt-pb svg{width:16px;height:16px;fill:#fff;margin-left:2px}
-.yt-tt{font-weight:800;font-size:16.5px;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.yt-tt{font-weight:800;font-size:16.5px;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .yt-v small{font-size:13.5px;color:var(--soft);font-weight:600}
 .yt-v.seen small::after{content:" · ✓ 본 영상";color:#1F7A4D;font-weight:800}
 .yt-more{margin:12px 2px 0;font-size:15px;color:var(--soft)}

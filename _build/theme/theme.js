@@ -36,7 +36,7 @@ if(hs.length&&!location.hash){var last=null;try{last=localStorage.getItem(LK)}ca
 document.querySelectorAll('.ubtn').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.u==='0')return;
  var pane=b.closest('.pane')||document;setTimeout(function(){pane.querySelectorAll('.ugrp[data-u="'+b.dataset.u+'"] .u-toggle[aria-expanded="false"]').forEach(function(t){t.click()})},0)})});})();
 (function(){var WJ='⁠';var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement&&!n.parentElement.closest('script,style,svg,input,textarea')?1:2}}),a=[],n;while(n=w.nextNode())a.push(n);
-a.forEach(function(n){var v=n.nodeValue;if(!/[·\-–\/()]/.test(v)||/^https?:|@/.test(v.trim()))return;var t=v.replace(/\S+/g,function(k){return k.length>7?k.replace(/(\S)([·‧])/g,'$1'+WJ+'$2'):k.replace(/(\S)([·‧–\/])(?=\S)/g,'$1'+WJ+'$2'+WJ)}).replace(/([가-힣A-Za-z0-9])-(?=[가-힣A-Za-z0-9])/g,'$1'+WJ+'-'+WJ).replace(/(\S)\((?=\S)/g,'$1'+WJ+'(').replace(/\)(?=[가-힣])/g,')'+WJ);if(t!==v)n.nodeValue=t})})();
+a.forEach(function(n){var v=n.nodeValue;if(!/[·\-–\/()]/.test(v)||/^https?:|@/.test(v.trim()))return;var t=v.replace(/\S+/g,function(k){return k.length>7?k.replace(/(\S)([·‧])/g,'$1'+WJ+'$2'):k.replace(/(\S)([·‧–\/])(?=\S)/g,'$1'+WJ+'$2'+WJ)}).replace(/([가-힣A-Za-z0-9])-(?=[가-힣A-Za-z0-9])/g,'$1'+WJ+'-').replace(/(\S)\((?=\S)/g,'$1'+WJ+'(').replace(/\)(?=[가-힣])/g,')'+WJ);if(t!==v)n.nodeValue=t})})();
 (function(){/* 위 머리 막대: 펼침 메뉴(학년별 수업·교실 도구) · 좁은 화면 메뉴 · 내리면 그림자 */
 var top=document.querySelector('.hj-top');if(!top)return;
 /* 교사 메뉴(2026-12-02): 켜지 않은 기기에서는 교사용 항목을 지움(칸 수 계산이 맞게), 꼬리말 '선생님' 단추로 비밀번호를 넣어 켬 */
@@ -77,3 +77,64 @@ function pick(g,save){tabs.forEach(function(t){var on=t.dataset.g===g;t.setAttri
 var g0='3';try{g0=localStorage.getItem(K)||'3'}catch(e){}pick(g0,false);
 tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();pick(t.dataset.g,true)});
  t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();pick(n.dataset.g,true)})})})();
+
+/* 외톨이 낱말 막기(2026-12-12 선생님: '외톨이 단어나 중간에 끊어진 문장 없도록'):
+   글이 두 줄 넘게 꺾였는데 마지막 줄에 한두 글자(낱말 하나)만 남으면 바로 앞 빈칸을 붙는 빈칸(U+00A0)으로 바꿔
+   앞 낱말과 함께 다음 줄로 넘김. 넘쳐서 밖으로 삐져나오면 되돌림. 단추·입력 칸·이름표(label) 안 글은 앱이 글자를 읽을 수 있어 건드리지 않음. */
+(function(){if(window.__hjOrph)return;window.__hjOrph=1;
+var SEL='h1,h2,h3,h4,p,li,dd,dt,small,figcaption,blockquote,td,th,.nm,.sub,.desc,.hj-mt';
+var NO='button,label,option,select,textarea,input,a[role=button],[contenteditable],svg,code,pre,script,style,.hj-ei-t,.hj-nob';
+function lastWord(e){var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,list=[];while(n=tw.nextNode())if(n.data.trim())list.push(n);
+ for(var i=list.length-1;i>=0;i--){var d=list[i].data.replace(/\s+$/,''),k=d.lastIndexOf(' ');if(k>=0)return {n:list[i],k:k,w:d.slice(k+1)};if(d.trim().length>4)return null}return null}
+function fix(e){if(e.closest(NO))return;var t=e.textContent;if(t.length<8||t.length>1200||e.__hjT===t)return;e.__hjT=t;
+ var cs=getComputedStyle(e);if(cs.whiteSpace.indexOf('nowrap')===0||cs.display==='none')return;
+ var lw=lastWord(e);if(!lw)return;var core=lw.w.replace(/[\s.,!?·…)\]’”"'~:;]/g,'');if(!core||core.length>2)return;
+ var r=document.createRange();r.setStart(lw.n,lw.k+1);r.setEnd(lw.n,lw.n.data.replace(/\s+$/,'').length);var a=r.getClientRects();if(!a.length)return;
+ var r0=document.createRange();r0.selectNodeContents(e);var all=r0.getClientRects();if(all.length<2)return;
+ var top0=all[0].top,lt=a[a.length-1].top,h=a[0].height||10;if(Math.abs(lt-top0)<h*.5)return;           // 한 줄이면 그대로
+ var bf=document.createRange();bf.setStart(lw.n,lw.k);bf.setEnd(lw.n,lw.k+1);var b=bf.getClientRects()[0];
+ if(b&&Math.abs(b.top-lt)<h*.5)return;                                                                     // 앞 낱말도 같은 줄이면 외톨이 아님
+ var sw=e.scrollWidth,d=lw.n.data;lw.n.data=d.slice(0,lw.k)+' '+d.slice(lw.k+1);e.__hjT=e.textContent;
+ if(e.scrollWidth>Math.max(sw,e.clientWidth)+1){lw.n.data=d;e.__hjT=e.textContent}}
+function run(){var L=document.querySelectorAll(SEL),n=0;for(var i=0;i<L.length&&n<2500;i++){var e=L[i];if(!e.offsetParent)continue;n++;try{fix(e)}catch(x){}}}
+var tm=0;function later(ms){clearTimeout(tm);tm=setTimeout(run,ms||250)}
+function go(){run();(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){later(60)});
+ addEventListener('resize',function(){document.querySelectorAll(SEL).forEach(function(e){e.__hjT=0});later(300)});
+ try{new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* 항목이 적은 묶음을 두 개씩 나란히(2026-12-12): main 바로 아래 [h2 (+p.gsub) + .grid] 짝을 찾아, 항목 4개 이하인 짝이 둘 이상 이어지면 .hj-grps로 묶음 */
+(function(){var m=document.querySelector('main');if(!m||document.querySelector('.hj-grps'))return;
+ var kids=[].slice.call(m.children),pairs=[],i;
+ for(i=0;i<kids.length;i++){var h=kids[i];if(!/^H2$/.test(h.tagName)||h.classList.contains('u-toggle'))continue;var j=i+1,g=kids[j];if(g&&g.matches&&g.matches('p.gsub')){j++;g=kids[j]}
+  if(g&&g.classList&&g.classList.contains('grid')&&!g.classList.contains('hj-gold')&&getComputedStyle(g).display!=='none')pairs.push({i:i,end:j,h:h,g:g,n:g.children.length})}
+ var runs=[],cur=[];pairs.forEach(function(p,k){var prev=cur[cur.length-1],adj=prev&&kids.indexOf(p.h)===prev.end+1;
+  if(p.n<=4&&(!prev||adj))cur.push(p);else{if(cur.length>1)runs.push(cur);cur=p.n<=4?[p]:[]}});if(cur.length>1)runs.push(cur);
+ runs.forEach(function(run){var box=document.createElement('div');box.className='hj-grps';run[0].h.parentNode.insertBefore(box,run[0].h);
+  run.forEach(function(p){var s=document.createElement('section');s.className='hj-grp';for(var k=p.i;k<=p.end;k++)s.appendChild(kids[k]);box.appendChild(s)})})})();
+/* 선생님 칸이 빠져 빈 묶음이 되면 그 제목도 숨김 */
+(function(){function go(){document.querySelectorAll('main h2').forEach(function(h){var g=h.nextElementSibling;if(g&&/\bgrid\b/.test(g.className)&&!g.children.length)h.style.display='none'})}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,0)})();
+/* 학년만 늘어선 메뉴(2026-12-12 선생님: 큰 숫자 옆 '학년'만 어색) → 학년 카드 판 */
+(function(){function go(){document.querySelectorAll('main .grid:not(.six):not(.hj-gold):not(.hm1):not(.hm2):not(.hm5):not(.hj-grades)').forEach(function(g){
+ var cs=[].filter.call(g.children,function(c){return c.matches('a.card,div.card')&&!c.classList.contains('hj-tonly')});if(cs.length<3)return;
+ if(!cs.every(function(c){var n=c.querySelector('.nm'),t=n?n.textContent.trim():'';return /^\d학년$/.test(t)||(t==='학년'&&c.querySelector('.hj-gn'))}))return;
+ g.classList.add('hj-grades');cs.forEach(function(c){var n=c.querySelector('.nm'),gn=c.querySelector('.hj-gn');if(n&&n.textContent.trim()==='학년'&&gn)n.textContent=gn.textContent+'학년';var m=c.querySelector('small');if(m&&!c.querySelector('.hj-mt')){var t=document.createElement('span');t.className='hj-mt';t.textContent=m.textContent.replace(/ · /g,'\u00a0· ');n.after(t)}})})}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,0);addEventListener('load',go)})();
+/* 묶음 설명을 제목 옆으로(2026-12-12 선생님): h2 바로 뒤 p.gsub를 h2 안 오른쪽 글로 — 자리가 모자라면 h2가 줄을 바꿔 아래로 */
+(function(){document.querySelectorAll('main h2').forEach(function(h){var p=h.nextElementSibling;if(!p||!p.matches('p.gsub')||h.querySelector('.hj-hd'))return;
+ var s=document.createElement('span');s.className='hj-hd';s.innerHTML=p.innerHTML;h.appendChild(s);p.remove()})})();
+/* 설명 글은 문장 사이에서만 줄바꿈(2026-12-12 선생님: 중간에 끊어지지 않게) — 문장마다 span.hj-sen(inline-block), 한 줄보다 긴 문장만 안에서 줄을 바꿈 */
+(function(){var END=/([가-힣)」』"”'’]\.|[!?])(\s+)/g;
+function go(el){if(el.dataset.sen||el.querySelector('input,button,select,textarea,.card,.hj-sen'))return;el.dataset.sen='1';
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n,cuts=[];
+ while(n=w.nextNode()){if(n.nodeType===1){if(n.tagName==='BR')cuts.push({br:n});continue}var m;END.lastIndex=0;while(m=END.exec(n.nodeValue))cuts.push({node:n,end:m.index+m[1].length,off:m.index+m[0].length})}
+ if(!cuts.length)return;var pts=[{start:true}].concat(cuts);
+ for(var i=pts.length-1;i>=0;i--){var r=document.createRange();
+  if(i===0)r.setStart(el,0);else if(pts[i].br)r.setStartAfter(pts[i].br);else r.setStart(pts[i].node,pts[i].off);
+  if(i===pts.length-1)r.setEnd(el,el.childNodes.length);else if(pts[i+1].br)r.setEndBefore(pts[i+1].br);else r.setEnd(pts[i+1].node,pts[i+1].end);
+  if(!r.toString().trim())continue;var s=document.createElement('span');s.className='hj-sen';s.appendChild(r.extractContents());r.insertNode(s)}}
+function run(){document.querySelectorAll('main .hj-hero .sub,main .hj-hd,main p:not(.hjfoot p)').forEach(function(e){if(e.closest('.card,.room,.hjfoot,.hj-gold,.today-strip'))return;go(e)})}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run)})();
+/* 꼬리말 '만든 사람' 줄 숨김 표시 */
+(function(){document.querySelectorAll('main>.hjfoot>p').forEach(function(p){if(/^\s*만든 사람/.test(p.textContent))p.classList.add('hj-made')})})();

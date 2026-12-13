@@ -464,3 +464,22 @@
   function fit(){r.style.top=Math.max(0,bar.getBoundingClientRect().bottom)+'px'}fit();addEventListener('scroll',fit,{passive:true});addEventListener('resize',function(){fit();draw()});return true}
  if(!go()){var n=0,iv=setInterval(function(){if(go()||++n>50)clearInterval(iv)},100)}
 })();
+
+/* 수업 화면 M5: 단계 이름에 맞는 아이콘(data-m5i) */
+/* 시안 M5·M6 — 단계 이름에 맞는 아이콘을 고르는 작은 조각 (data-m5i 속성만 붙임) */
+(function(){
+  var MAP=[['scale',/비교/],['pencil',/설계|계획|쓰기|그리기/],['chart',/자료판|그래프|결과 정리|표로/],
+    ['check',/결론|평가|OX|확인 문제/],['star',/개념|확인|도전|스스로/],['bulb',/예상|떠올|짐작/],
+    ['flask',/실험/],['search',/관찰|탐구|찾|살펴/],['hand',/만져|만들|조작/],['chat',/말해|말하|이야기|토의|나누|관련짓|발표/],
+    ['book',/읽|감상|도감/],['eye',/사진|보기|한눈|영상/],['flag',/생각|정리|배울|마무리|다짐/]];
+  function pick(t){t=(t||'').replace(/\s+/g,' ').trim();for(var i=0;i<MAP.length;i++)if(MAP[i][1].test(t))return MAP[i][0];return 'spark';}
+  function nm(e){var l=e.querySelector('.hj-stt,.hj-st,.lbl,b');return (e.getAttribute('title')||'')+' '+(l?l.textContent:e.textContent);}
+  function set(e,v){if(e.getAttribute('data-m5i')!==v)e.setAttribute('data-m5i',v);}
+  function run(){
+    document.querySelectorAll('.hs-steps>.st,.hs-mpath>.stair,.hs-cflow .hs-plan>.st,.hs-srail .hs-sst,#hjScPlan>.st').forEach(function(e){set(e,pick(nm(e)))});
+    document.querySelectorAll('.hs-stage').forEach(function(st){var root=st.closest('.hs-root,main.lesson,body');var cur=root&&root.querySelector('.hs-steps>.st.now,.hs-mpath>.stair.cur');if(cur)set(st,cur.getAttribute('data-m5i')||pick(nm(cur)));});
+  }
+  var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;run();});}
+  run();new MutationObserver(later).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+})();
+
