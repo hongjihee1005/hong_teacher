@@ -19,7 +19,7 @@ OG = ROOT / '_build' / 'origami'
 rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 
 TITLE = '이름표·라벨 인쇄'
-INTRO = '명단을 한 번 넣으면 책상 이름표·사물함 라벨·공책 라벨·이름 스티커를 한꺼번에 인쇄해요.'
+INTRO = '명단을 한 번 넣으면 책상 이름표, 사물함 라벨, 공책 라벨, 이름 스티커를 한꺼번에 인쇄해요.'
 FOOT = '학급 명단으로 이름표와 라벨을 한꺼번에 인쇄하는 교실 도구입니다.'
 
 

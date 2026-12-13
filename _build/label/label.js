@@ -43,13 +43,13 @@ function geomOf(s){const g=Object.assign({},s);
  if(g.l==null||g.l==='')g.l=Math.max(0,(210-g.c*g.w-(g.c-1)*g.gx)/2);
  if(g.t==null||g.t==='')g.t=Math.max(0,(297-g.r*g.h-(g.r-1)*g.gy)/2);return g}
 const r1=v=>Math.round(v*100)/100;
-const shLabel=s=>`${s.code} · ${s.c*s.r}칸 (${s.c}×${s.r}) · ${r1(s.w)}×${r1(s.h)} mm${s.shape==='circle'?' · 동그라미':''}`;
+const shLabel=s=>`${s.code}, ${s.c*s.r}칸 (${s.c}×${s.r}), ${r1(s.w)}×${r1(s.h)} mm${s.shape==='circle'?', 동그라미':''}`;
 
 const KINDS={
- desk:{nm:'책상 이름표',ico:'🪑',sub:'반으로 접어 책상 위에 세워요 · 보통 A4 종이'},
- locker:{nm:'사물함·신발장 라벨',ico:'🗄️',sub:'라벨지에 인쇄해 붙여요'},
- book:{nm:'공책·교과서 라벨',ico:'📒',sub:'과목을 적는 칸이 있어요'},
- sticker:{nm:'작은 이름 스티커',ico:'✏️',sub:'연필·학용품에 붙이는 작은 스티커'}};
+ desk:{nm:'책상 이름표',ico:'🪑',sub:'A4 종이를 반으로 접어 세워요'},
+ locker:{nm:'사물함, 신발장 라벨',ico:'🗄️',sub:'라벨지에 인쇄해 붙여요'},
+ book:{nm:'공책, 교과서 라벨',ico:'📒',sub:'과목을 적는 칸이 있어요'},
+ sticker:{nm:'작은 이름 스티커',ico:'✏️',sub:'연필과 학용품에 붙여요'}};
 const pickDef=(...ids)=>ids.find(id=>SHX[id])||(DB[0]&&DB[0].id)||'custom';
 
 /* ── 상태 ── */
@@ -94,9 +94,9 @@ function infoParts(st){const W=S.show,g=String(S.grade).trim(),b=String(S.ban).t
 /* 글 줄 수(S.lines): 1줄 = 이름 앞에 작게 한 줄로, 2줄 = 윗줄 하나 + 이름, 3줄 = 윗줄 둘(학교 / 학년 반·번호) + 이름 */
 function infoRows(st){const {a,code}=infoParts(st),L=+S.lines||2;
  if(L===1)return {inline:[...a,code].filter(Boolean).join(' '),rows:[]};
- if(L===2){const x=a.join(' ')+(code?(a.length?' · ':'')+code:'');return {inline:'',rows:x?[x]:[]}}
+ if(L===2){const x=[...a,code].filter(Boolean).join(' ');return {inline:'',rows:x?[x]:[]}}
  const all=[...a];if(code)all.push(code);
- return {inline:'',rows:all.length<=1?all:[all[0],all.slice(1).join(' · ')]}}
+ return {inline:'',rows:all.length<=1?all:[all[0],all.slice(1).join(' ')]}}
 const inl=t=>t?`<span class="lb-inf">${esc(t)}</span>`:'';
 /* 이름 줄 수(S.nlines, 선생님 요청 2026-12-13): '초등교사 홍지희' → 1줄 그대로, 2줄 '초등교사 / 홍지희'.
    띄어쓰기에서 나누되 줄 길이가 고르게(가장 긴 줄이 가장 짧게). 이름에 '/'를 쓰면 그 자리에서 나눔. */
@@ -230,7 +230,7 @@ function render(){
  {const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),need=[];
   if(W.code&&(!g||!b))need.push('학번을 넣으려면 2번에 학년과 반을 적어 주세요.');
   else{if(W.grade&&!g)need.push('학년 칸이 비어 있어요.');if(W.ban&&!b)need.push('반 칸이 비어 있어요.')}
-  const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요. 번호와 함께 고르면 윗줄에 나와요.';h.classList.toggle('bad',!!need.length)}
+  const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요. 번호와 함께 고르면 학번은 윗줄에 나와요.';h.classList.toggle('bad',!!need.length)}
  const p=S.per[S.kind];
  if(p){
   $$('#segPaper button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===p.paper)));
@@ -253,13 +253,13 @@ function render(){
  draw();refreshFont()}
 function quickSum(w,h){const el=$('#lbQsum');if(!el)return;
  const p=S.per[S.kind],R=roster().filter(x=>!S.off[x.no]);
- if($('#lbQw').value===''&&$('#lbQh').value===''){el.innerHTML='라벨지 포장에 적힌 <b>한 칸의 가로·세로</b>를 넣으면 A4 한 장에 몇 칸 들어가는지 계산해 오른쪽에 바로 만들어요.';return}
+ if($('#lbQw').value===''&&$('#lbQh').value===''){el.innerHTML='<span class="lb-sen">라벨지 포장에 적힌 <b>한 칸의 가로와 세로</b>를 넣으면</span> <span class="lb-sen">A4 한 장에 몇 칸 들어가는지 계산해</span> <span class="lb-sen">오른쪽에 바로 만들어요.</span>';return}
  if(!(w>=10&&w<=204&&h>=8&&h<=289)){el.innerHTML='<span class="bad">가로는 10~204 mm, 세로는 8~289 mm 사이로 넣어 주세요.</span>';return}
  const g=geom();if(!p||p.sheet!=='custom'||!g){el.textContent='';return}
- el.innerHTML=`칸 ${r1(g.w)} × ${r1(g.h)} mm → A4 한 장에 <b>가로 ${g.c}칸 × 세로 ${g.r}줄 = ${g.c*g.r}칸</b> (여백은 가운데로 자동)`
-  +(R.length?` · 학생 ${R.length}명 → <b>A4 ${PG.length}장</b>`:' · 명단을 넣어 주세요')+`<br><small>오른쪽 미리 보기에서 인쇄하거나 PDF·한글로 저장해요. 꾸미기·라벨 종류는 아래에서 바꿀 수 있어요.</small>`}
+ el.innerHTML=`<span class="lb-sen">칸 ${r1(g.w)} × ${r1(g.h)} mm이면 A4 한 장에</span> <span class="lb-sen"><b>가로 ${g.c}칸 × 세로 ${g.r}줄 = ${g.c*g.r}칸</b>이 들어가요.</span> <span class="lb-sen">여백은 가운데로 자동으로 맞춰요.</span>`
+  +(R.length?`<br>학생 ${R.length}명이면 <b>A4 ${PG.length}장</b>이에요.`:'<br>명단을 넣어 주세요.')+`<br><small><span class="lb-sen">오른쪽 미리 보기에서 인쇄하거나 PDF, 한글 파일로 저장해요.</span> <span class="lb-sen">꾸미기와 라벨 종류는 아래에서 바꿀 수 있어요.</span></small>`}
 function sheetSum(g){const s=curSheet();
- return `<b>${esc(s.brand==='직접 입력'||s.brand==='보통 A4 종이'?s.brand:s.brand+' '+s.code)}</b> · ${g.c*g.r}칸 (가로 ${g.c}칸 × 세로 ${g.r}줄) · 칸 ${r1(g.w)} × ${r1(g.h)} mm · 위 여백 ${r1(g.t)} · 왼쪽 여백 ${r1(g.l)} · 칸 사이 ${r1(g.gx)} / ${r1(g.gy)} mm`
+ return `<b>${esc(s.brand==='직접 입력'||s.brand==='보통 A4 종이'?s.brand:s.brand+' '+s.code)}</b> ${g.c*g.r}칸 (가로 ${g.c}칸 × 세로 ${g.r}줄)<br><span class="lb-sen">칸 ${r1(g.w)} × ${r1(g.h)} mm,</span> <span class="lb-sen">여백 위 ${r1(g.t)} mm, 왼쪽 ${r1(g.l)} mm,</span> <span class="lb-sen">칸 사이 가로 ${r1(g.gx)} mm, 세로 ${r1(g.gy)} mm</span>`
   +(s.note?`<br><small>${esc(s.note)}</small>`:'')}
 function warnText(){
  const g=geom();if(S.kind!=='desk'&&g){if(g.c*g.r>400)return '칸이 너무 많아요(400칸까지).';if(g.l+g.c*g.w+(g.c-1)*g.gx>210.6||g.t+g.r*g.h+(g.r-1)*g.gy>297.6)return '칸이 A4 종이 밖으로 나가요. 칸 크기와 여백을 확인해 주세요.'}
@@ -272,7 +272,7 @@ function draw(){
  $('#lbPgNo').textContent=(PG.length?cur+1:0)+' / '+PG.length;
  $('#lbPrev').disabled=cur<=0;$('#lbNext').disabled=cur>=PG.length-1;
  const R=roster().filter(x=>!S.off[x.no]);
- $('#lbInfo').textContent=PG.length?`· ${R.length}명 · A4 ${PG.length}장`:'';
+ $('#lbInfo').textContent=PG.length?`${R.length}명, A4 ${PG.length}장`:'';
  $$('#lbPrint,#lbPdf,#lbHwpx').forEach(b=>b.disabled=!PG.length||busy);
  $('#lbWarn').textContent=warnText();quickSum(parseFloat($('#lbQw').value),parseFloat($('#lbQh').value))}
 function scale(){const st=$('#lbStage'),sc=st.querySelector('.lb-scale');if(!sc)return;const pg=sc.firstElementChild,W=pg.offsetWidth,H=pg.offsetHeight;
@@ -330,7 +330,7 @@ async function exportAs(kind){
    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
    const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
    cv.forEach((c,i)=>{if(i)doc.addPage('a4','portrait');doc.addImage(c.toDataURL('image/jpeg',.93),'JPEG',0,0,210,297,undefined,'FAST')});
-   doc.setProperties({title:'이름표·라벨',creator:'초등교사 홍지희 · 이름표·라벨 인쇄'});
+   doc.setProperties({title:'이름표·라벨',creator:'초등교사 홍지희'});
    saveBlob(doc.output('blob'),fname('pdf'));
   }else{
    msg.textContent='한글 파일을 만들고 있어요…';
@@ -370,7 +370,7 @@ async function makeHwpx(pngs,prv){
 
 /* ── 그림 고르기 ── */
 function openPick(no,btn){const pk=$('#lbPick');
- const G=[['동물','animal'],['과일·채소','fruit'],['꽃·자연','nature'],['탈것','ride']];
+ const G=[['동물','animal'],['과일과 채소','fruit'],['꽃과 자연','nature'],['탈것','ride']];
  const i=roster().findIndex(x=>x.no===no);
  pk.innerHTML=`<div class="lb-pkh"><b>${no}번 그림 고르기</b><button type="button" class="lt-btn sm" data-x>닫기</button></div>`
   +G.map(([n,k])=>`<div class="lb-pkg"><span>${n}</span><div>${PICS[k].map(ch=>`<button type="button" data-ch="${ch}" aria-label="${n} 그림">${picSvg(ch,colFor(i))}</button>`).join('')}</div></div>`).join('');
@@ -413,9 +413,9 @@ function find(q){q=String(q||'').trim().toLowerCase().replace(/\s+/g,'');const b
   if(sz){const w=+sz[1],h=+sz[2];return (Math.abs(s.w-w)<=.6&&Math.abs(s.h-h)<=.6)||(Math.abs(s.w-h)<=.6&&Math.abs(s.h-w)<=.6)}
   if(cnt)return s.c*s.r===+cnt[1];
   const qq=q.replace(/-/g,'');return code.includes(qq)||(s.brand.toLowerCase().replace(/\s/g,'')+code).includes(qq)||(s.alias||'').toLowerCase().replace(/[\s-]/g,'').includes(qq)});
- let h=L.slice(0,12).map(s=>`<button type="button" class="lb-fd" data-id="${s.id}"><b>${esc(s.brand)} ${esc(s.code)}</b><small>${s.c*s.r}칸 · ${r1(s.w)}×${r1(s.h)} mm</small></button>`).join('');
+ let h=L.slice(0,12).map(s=>`<button type="button" class="lb-fd" data-id="${s.id}"><b>${esc(s.brand)} ${esc(s.code)}</b><small>${s.c*s.r}칸, ${r1(s.w)}×${r1(s.h)} mm</small></button>`).join('');
  if(L.length>12)h+=`<span class="lt-msg">… ${L.length-12}개 더 있어요. 더 자세히 적어 보세요.</span>`;
- if(sz){const w=+sz[1],hh=+sz[2];if(w>5&&hh>5&&w<=210&&hh<=297)h+=`<button type="button" class="lb-fd use" data-w="${w}" data-h="${hh}"><b>이 크기로 직접 맞추기</b><small>칸 ${w}×${hh} mm · 칸 수와 여백을 자동으로 계산</small></button>`}
+ if(sz){const w=+sz[1],hh=+sz[2];if(w>5&&hh>5&&w<=210&&hh<=297)h+=`<button type="button" class="lb-fd use" data-w="${w}" data-h="${hh}"><b>이 크기로 직접 맞추기</b><small>칸 ${w}×${hh} mm, 칸 수와 여백을 자동으로 계산</small></button>`}
  if(!h)h='<span class="lt-msg">찾는 라벨지가 없어요. 칸 크기를 "가로x세로"(예: 99.1x33.9)로 적으면 자동으로 맞춰 드려요.</span>';
  box.innerHTML=h}
 
@@ -429,7 +429,7 @@ $('#lbFonts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.font
  for(const f of FONTS){const u=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.g).replace(/%20/g,'+')}${f.w?':wght@'+f.w:''}&text=${encodeURIComponent(f.nm)}&display=swap`;
   const r=await fetch(u);if(r.ok)all+=(await r.text()).replace(/font-family:\s*'([^']+)'/g,(m,n)=>`font-family:'hjl-${n}'`)}
  const st=document.createElement('style');st.id='lbFontBtnCss';st.textContent=all;document.head.insertBefore(st,document.head.firstChild)}catch(e){}})();
-$('#lbBrand').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('')+'<option value="_custom">직접 입력 (칸 수·크기를 내가 적기)</option>';
+$('#lbBrand').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('')+'<option value="_custom">직접 입력 (칸 수와 크기를 직접 적기)</option>';
 $('#lbBrand').onchange=()=>{const b=$('#lbBrand').value;if(b==='_custom'){setSheet('custom');return}fillProducts(b);setSheet($('#lbSheet').value)};
 $('#lbSheet').onchange=()=>setSheet($('#lbSheet').value);
 $('#lbFind').oninput=()=>find($('#lbFind').value);

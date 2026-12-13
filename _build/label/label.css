@@ -141,3 +141,13 @@ body[data-paper="label"] [data-paper="plain"],body[data-paper="plain"] [data-pap
 .lb-x{font-size:22px;color:var(--soft);padding-bottom:10px}
 #lbQnames{width:100%}
 .lb-qsum{display:block!important}.lb-qsum .bad{color:var(--bad)}
+/* 줄바꿈 다듬기(2026-12-13 선생님 요청: 어색한 줄바꿈·외톨이 낱말) */
+.lb-row2.lb-even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:620px){.lb-row2.lb-even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lb-set,.lb-view{word-break:keep-all;overflow-wrap:break-word}
+.lb-set :is(p,small,label,summary,li,.lb-sum),.lb-view :is(p,li){text-wrap:pretty}
+.lb-kinds small{text-wrap:balance}
+.lb-sen{display:inline-block;max-width:100%}
+.lb-row2.lb-even{align-items:end}
+.lb-row2 .lt-in{flex:0 0 auto}
+.lb-row2 select.lb-sel{text-overflow:ellipsis}

@@ -14,7 +14,7 @@
 <label><span>한 칸의 가로 (mm)</span><input class="lt-in" id="lbQw" type="number" min="10" max="210" step="0.1" inputmode="decimal" placeholder="예: 99.1"></label>
 <span class="lb-x">×</span>
 <label><span>한 칸의 세로 (mm)</span><input class="lt-in" id="lbQh" type="number" min="8" max="297" step="0.1" inputmode="decimal" placeholder="예: 33.9"></label></div>
-<label class="lt-lab" for="lbQnames">학생 명단 (한 줄에 한 명 · '번호 이름' · 엑셀에서 붙여 넣어도 돼요)</label>
+<label class="lt-lab" for="lbQnames">학생 명단 (한 줄에 한 명씩 '번호 이름', 엑셀에서 붙여 넣어도 돼요)</label>
 <textarea class="lt-in" id="lbQnames" rows="5" placeholder="1 김하늘&#10;2 이바다&#10;3 박구름"></textarea>
 <p class="lb-sum lb-qsum" id="lbQsum"></p></section>
 
@@ -26,14 +26,14 @@
 <label><span>학교 (없어도 돼요)</span><input class="lt-in" id="lbSchool" placeholder="예: 동그라미초"></label>
 <label><span>학년</span><input class="lt-in" id="lbGrade" inputmode="numeric" placeholder="3"></label>
 <label><span>반</span><input class="lt-in" id="lbBan" placeholder="2"></label></div>
-<label class="lt-lab" for="lbNames">한 줄에 한 명 · '번호 이름' (엑셀에서 두 칸을 복사해 붙여 넣어도 돼요)</label>
+<label class="lt-lab" for="lbNames">한 줄에 한 명씩 '번호 이름' (엑셀에서 두 칸을 복사해 붙여 넣어도 돼요)</label>
 <textarea class="lt-in" id="lbNames" rows="7" placeholder="1 김하늘&#10;2 이바다&#10;3 박구름"></textarea>
 <div class="lt-row lb-mt">
 <button class="lt-btn" type="button" id="lbFromClass">🍎 우리 반 교실에서 가져오기</button>
 <select class="lt-in lb-sel" id="lbClassSel" hidden aria-label="가져올 반"></select>
 <span class="lt-msg" id="lbRosterMsg"></span></div>
-<details class="lb-list" id="lbListBox"><summary>학생별로 고르기 · 그림 바꾸기 <span id="lbListCnt"></span></summary>
-<p class="lt-msg">체크를 끄면 그 학생은 인쇄하지 않아요. 그림을 누르면 다른 그림으로 바꿀 수 있어요.</p>
+<details class="lb-list" id="lbListBox"><summary>학생별로 고르고 그림 바꾸기 <span id="lbListCnt"></span></summary>
+<p class="lt-msg"><span class="lb-sen">체크를 끄면 그 학생은 인쇄하지 않아요.</span> <span class="lb-sen">그림을 누르면 다른 그림으로 바꿔요.</span></p>
 <div class="lt-row lb-mt"><button class="lt-btn sm" type="button" id="lbAllOn">모두 고르기</button><button class="lt-btn sm" type="button" id="lbAllOff">모두 끄기</button><button class="lt-btn sm" type="button" id="lbPicReset">그림 처음대로</button></div>
 <div class="lb-tbl" id="lbTbl"></div></details></section>
 
@@ -41,11 +41,11 @@
 <div class="lb-opt lb-optf"><span class="lb-ol">넣을 것</span><div><div class="lb-seg lb-wrapseg" id="segShow" role="group" aria-label="넣을 것 (여러 개 고를 수 있어요)">
 <button type="button" data-v="grade">학년</button><button type="button" data-v="ban">반</button><button type="button" data-v="no">번호</button><button type="button" data-v="code">학번 <small>예: 3201</small></button><button type="button" data-v="school">학교</button></div>
 <p class="lt-msg lb-showhint" id="lbShowHint">여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요.</p></div></div>
-<div class="lb-opt lb-optf"><span class="lb-ol">이름 줄 수</span><div><div class="lb-seg" id="segNL"><button type="button" data-v="1">1줄</button><button type="button" data-v="2">2줄</button><button type="button" data-v="3">3줄</button></div>
-<p class="lt-msg lb-showhint">'초등교사 홍지희' → 1줄: 초등교사 홍지희 · 2줄: 초등교사 / 홍지희. 띄어쓰기에서 고르게 나눠요. 원하는 자리에서 나누려면 명단에 '/'를 쓰세요(예: 초등교사/홍지희).</p></div></div>
-<div class="lb-opt lb-optf"><span class="lb-ol">학년·반 자리</span><div><div class="lb-seg" id="segLines"><button type="button" data-v="1">이름 앞에</button><button type="button" data-v="2">윗줄 한 줄</button><button type="button" data-v="3">윗줄 두 줄</button></div>
-<p class="lt-msg lb-showhint">학교·학년·반·학번을 어디에 쓸지: 이름 앞에 작게 · 윗줄 한 줄 · 윗줄 두 줄(학교 / 학년 반·학번)</p></div></div>
-<div class="lb-opt"><span class="lb-ol">그림</span><div class="lb-seg lb-wrapseg" id="segPic"><button type="button" data-v="">없음</button><button type="button" data-v="animal">동물</button><button type="button" data-v="fruit">과일·채소</button><button type="button" data-v="nature">꽃·자연</button><button type="button" data-v="ride">탈것</button><button type="button" data-v="mix">모두 섞기</button></div></div>
+<div class="lb-opt lb-optf"><span class="lb-ol">이름</span><div><div class="lb-seg" id="segNL"><button type="button" data-v="1">1줄</button><button type="button" data-v="2">2줄</button><button type="button" data-v="3">3줄</button></div>
+<p class="lt-msg lb-showhint"><span class="lb-sen">'초등교사 홍지희'를 2줄로 하면 '초등교사 / 홍지희'가 돼요.</span> <span class="lb-sen">띄어쓰기에서 고르게 나눠요.</span> <span class="lb-sen">원하는 자리에서 나누려면 명단에 '/'를 쓰세요.</span></p></div></div>
+<div class="lb-opt lb-optf"><span class="lb-ol">학년 반</span><div><div class="lb-seg" id="segLines"><button type="button" data-v="1">이름 앞에</button><button type="button" data-v="2">윗줄 한 줄</button><button type="button" data-v="3">윗줄 두 줄</button></div>
+<p class="lt-msg lb-showhint"><span class="lb-sen">학교, 학년, 반, 학번을</span> <span class="lb-sen">이름 앞에 작게 쓰거나</span> <span class="lb-sen">이름 위에 한 줄 또는 두 줄로 써요.</span></p></div></div>
+<div class="lb-opt"><span class="lb-ol">그림</span><div class="lb-seg lb-wrapseg" id="segPic"><button type="button" data-v="">없음</button><button type="button" data-v="animal">동물</button><button type="button" data-v="fruit">과일과 채소</button><button type="button" data-v="nature">꽃과 자연</button><button type="button" data-v="ride">탈것</button><button type="button" data-v="mix">모두 섞기</button></div></div>
 <div class="lb-opt"><span class="lb-ol">색</span><div class="lb-seg" id="segColor"><button type="button" data-v="1">색깔</button><button type="button" data-v="0">흑백</button></div></div>
 <div class="lb-opt" data-only="book"><span class="lb-ol">과목 칸</span><div class="lb-seg" id="segSubj"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
 <div class="lb-opt" data-only="desk"><span class="lb-ol">크기</span><div class="lb-seg" id="segDesk"><button type="button" data-v="2">알맞게 (한 장에 2개)</button><button type="button" data-v="1">크게 (한 장에 1개)</button></div></div>
@@ -57,8 +57,8 @@
 
 <section class="lt-card" data-not="desk"><h2>4. 종이</h2>
 <div class="lb-opt"><span class="lb-ol">어디에</span><div class="lb-seg" id="segPaper"><button type="button" data-v="label">라벨지에</button><button type="button" data-v="plain">보통 A4 종이에 (자르는 선)</button></div></div>
-<div data-paper="label"><label class="lt-lab" for="lbFind">라벨지 찾기 — 제품 번호, 칸 수, 칸 크기 아무거나 적어 보세요</label>
-<input class="lt-in lb-find" id="lbFind" type="search" autocomplete="off" placeholder="예: 3107 · V3240 · 16칸 · 99.1x33.9">
+<div data-paper="label"><label class="lt-lab" for="lbFind">라벨지 찾기 (제품 번호, 칸 수, 칸 크기 중 아무거나)</label>
+<input class="lt-in lb-find" id="lbFind" type="search" autocomplete="off" placeholder="예: 3107, V3240, 16칸, 99.1x33.9">
 <div class="lb-found" id="lbFound"></div>
 <div class="lb-row2 lb-mt">
 <label><span>회사</span><select class="lt-in lb-sel wide" id="lbBrand"></select></label>
@@ -79,12 +79,12 @@
 <label>세로 <input class="lt-in" id="lbPr" type="number" min="1" max="30" step="1"> 줄</label>
 <div class="lb-seg" id="lbPgQuick"><button type="button" data-v="2x4">2×4</button><button type="button" data-v="2x8">2×8</button><button type="button" data-v="3x7">3×7</button><button type="button" data-v="3x10">3×10</button><button type="button" data-v="4x10">4×10</button><button type="button" data-v="5x13">5×13</button></div></div>
 <p class="lb-sum" id="lbSheetSum"></p>
-<div class="lb-row3 lb-mt">
+<div class="lb-row2 lb-even lb-mt">
 <label><span>학생마다 몇 개</span><input class="lt-in" id="lbCopies" type="number" min="1" max="400" step="1"></label>
-<label><span>첫 장은 몇 번째 칸부터</span><input class="lt-in" id="lbStart" type="number" min="1" step="1" value="1"></label>
-<label class="lb-chk"><input type="checkbox" id="lbFull"> 학생마다 한 장 가득</label></div>
+<label><span>첫 장은 몇 번째 칸부터</span><input class="lt-in" id="lbStart" type="number" min="1" step="1" value="1"></label></div>
+<label class="lb-chk lb-mt"><input type="checkbox" id="lbFull"> 학생마다 한 장 가득</label>
 <label class="lb-chk lb-mt"><input type="checkbox" id="lbNewPg"> 학생마다 새 장에서 시작</label>
-<p class="lt-msg">'첫 장은 몇 번째 칸부터'는 쓰다 남은 라벨지에 이어서 인쇄할 때 써요. 칸 번호는 왼쪽 위부터 오른쪽으로 셉니다.</p>
+<p class="lt-msg"><span class="lb-sen">'첫 장은 몇 번째 칸부터'는 쓰다 남은 라벨지에 이어서 인쇄할 때 써요.</span> <span class="lb-sen">칸 번호는 왼쪽 위부터 오른쪽으로 셉니다.</span></p>
 </section>
 </div>
 
@@ -100,8 +100,8 @@
 <section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
 <li>인쇄 창에서 <b>배율은 '100%' 또는 '실제 크기'</b>, <b>여백은 '없음'</b>으로 하세요. '페이지에 맞춤'이면 칸이 어긋나요.</li>
 <li>라벨지는 먼저 <b>'칸 맞추기 시험 인쇄'</b>를 보통 종이에 찍어 라벨지와 겹쳐 비춰 보세요. 어긋나면 '직접 입력'에서 여백을 고치면 돼요.</li>
-<li>라벨지 목록의 칸 수·칸 크기는 라벨 판매처의 종합 규격표에서 옮겼어요. 여백은 규격표에 없어 대부분 종이 가운데로 맞춘 값이니, 처음 쓰는 라벨지는 꼭 시험 인쇄로 확인하세요. 목록에 없으면 포장에 적힌 칸 크기(예: 99.1x33.9)를 적으면 칸 수와 여백을 자동으로 맞춰요.</li>
-<li><b>PDF·한글(HWPX) 파일</b>은 쪽마다 미리 보기와 똑같은 그림 한 장이 들어가요. 다른 컴퓨터에서 인쇄할 때 좋고, 한글에서 글자를 고칠 수는 없어요(이름을 고치려면 여기서 고친 뒤 다시 저장).</li>
+<li>라벨지 목록의 칸 수와 칸 크기는 라벨 판매처의 종합 규격표에서 옮겼어요. 여백은 규격표에 없어 대부분 종이 가운데로 맞춘 값이니, 처음 쓰는 라벨지는 꼭 시험 인쇄로 확인하세요. 목록에 없으면 포장에 적힌 칸 크기(예: 99.1x33.9)를 적으면 칸 수와 여백을 자동으로 맞춰요.</li>
+<li><b>PDF 파일과 한글(HWPX) 파일</b>은 쪽마다 미리 보기와 똑같은 그림 한 장이 들어가요. 다른 컴퓨터에서 인쇄할 때 좋고, 한글에서 글자를 고칠 수는 없어요(이름을 고치려면 여기서 고친 뒤 다시 저장).</li>
 <li>글꼴은 구글 글꼴(무료 글꼴)에서 쓰는 글자만 받아 와요. 학교 망에서 막히면 컴퓨터에 있는 글꼴로 나와요.</li>
 <li>책상 이름표는 보통 A4 종이(두꺼운 종이면 더 좋아요)에 인쇄해, 가운데 점선을 따라 반으로 접어 세워요.</li>
 <li>명단은 이 기기 브라우저에만 저장돼요. 어디로도 보내지 않아요. 다 쓴 뒤 다른 사람이 쓰는 컴퓨터라면 명단을 지워 주세요.</li></ul>
