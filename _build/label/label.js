@@ -53,8 +53,8 @@ const KINDS={
 const pickDef=(...ids)=>ids.find(id=>SHX[id])||(DB[0]&&DB[0].id)||'custom';
 
 /* ── 상태 ── */
-const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:1,code:0},pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
- per:{locker:{sheet:'',copies:1,full:false,newpg:false,paper:'label'},book:{sheet:'',copies:3,full:false,newpg:false,paper:'label'},sticker:{sheet:'',copies:13,full:true,newpg:true,paper:'label'}},
+const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:1,code:0},lines:'2',pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
+ per:{locker:{sheet:'',copies:1,full:false,newpg:false,paper:'label',pc:2,pr:8},book:{sheet:'',copies:3,full:false,newpg:false,paper:'label',pc:3,pr:7},sticker:{sheet:'',copies:13,full:true,newpg:true,paper:'label',pc:5,pr:13}},
  custom:{c:2,r:8,w:99.1,h:33.9,gx:2.5,gy:0,t:'',l:'',auto:true},start:1,off:{},pics:{}};
 DEF.per.locker.sheet=pickDef(...((window.LBDEF||{}).locker||[]));
 DEF.per.book.sheet=pickDef(...((window.LBDEF||{}).book||[]));
@@ -87,10 +87,17 @@ const colFor=i=>S.color==='1'?COLORS[i%COLORS.length]:'#222';
 const picSvg=(ch,col,cls)=>ch?`<svg class="${cls||'lb-pic'}" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="82" fill="${col}" style="font-family:${PICFONT}">${ch}</text></svg>`:'';
 /* 넣을 것: 학교·학년·반은 윗줄, 번호는 동그라미, 학년반번호(예: 3201)는 번호가 없으면 동그라미 자리에, 있으면 윗줄 끝에 */
 const codeOf=st=>{const g=String(S.grade).trim(),b=String(S.ban).trim();return g&&b?`${g}${b}${String(st.no).padStart(2,'0')}`:''};
-function topLine(st){const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),a=[];
+function infoParts(st){const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),a=[];
  if(W.school&&S.school.trim())a.push(S.school.trim());
  const gb=(W.grade&&g?g+'학년':'')+(W.grade&&g&&W.ban&&b?' ':'')+(W.ban&&b?b+'반':'');if(gb)a.push(gb);
- let t=a.join(' ');if(W.code&&W.no&&codeOf(st))t+=(t?' · ':'')+codeOf(st);return t}
+ return {a,code:W.code&&W.no&&codeOf(st)?codeOf(st):''}}
+/* 글 줄 수(S.lines): 1줄 = 이름 앞에 작게 한 줄로, 2줄 = 윗줄 하나 + 이름, 3줄 = 윗줄 둘(학교 / 학년 반·번호) + 이름 */
+function infoRows(st){const {a,code}=infoParts(st),L=+S.lines||2;
+ if(L===1)return {inline:[...a,code].filter(Boolean).join(' '),rows:[]};
+ if(L===2){const x=a.join(' ')+(code?(a.length?' · ':'')+code:'');return {inline:'',rows:x?[x]:[]}}
+ const all=[...a];if(code)all.push(code);
+ return {inline:'',rows:all.length<=1?all:[all[0],all.slice(1).join(' · ')]}}
+const inl=t=>t?`<span class="lb-inf">${esc(t)}</span>`:'';
 function badge(st,col){const W=S.show,v=W.no?String(st.no):W.code?codeOf(st):'';if(!v)return '';
  return `<b class="lb-no${v.length>2?' wide':''}" style="${S.color==='1'?`background:${col};color:#fff`:''}">${v}</b>`}
 
@@ -98,22 +105,21 @@ function badge(st,col){const W=S.show,v=W.no?String(st.no):W.code?codeOf(st):'';
 const mm=v=>(+v).toFixed(2)+'mm';
 function labelCell(st,i,g){
  const w=g.w,h=g.h,circ=g.shape==='circle',pad=Math.max(1.2,Math.min(w,h)*(circ?.17:.08)),ih=h-2*pad,iw=w-2*pad;
- const ch=picFor(st,i),col=colFor(i),top=topLine(st),book=S.kind==='book';
+ const ch=picFor(st,i),col=colFor(i),info=infoRows(st),book=S.kind==='book';
  const ps=ch?Math.min(ih*(book?.58:.82),iw*(book||S.kind==='sticker'?.26:.32)):0;
  const no=badge(st,col);
- const nm=esc(st.nm||'')||'<span class="lb-blank">　</span>';
+ const nm=inl(info.inline)+(esc(st.nm||'')||'<span class="lb-blank">　</span>');
  let tx='';
  if(book){
-  const sub=S.subj==='1';
-  const rows=[top?1:0,sub?1.25:0,1.7].filter(x=>x),tot=rows.reduce((a,b)=>a+b,0);
-  const u=ih/tot;
-  tx=(top?`<div class="lb-top" data-fit="${(u*.72).toFixed(2)}" style="height:${mm(u)}">${esc(top)}</div>`:'')
+  const sub=S.subj==='1',n=info.rows.length;
+  const tot=n*1+(sub?1.25:0)+1.7,u=ih/tot;
+  tx=info.rows.map(r=>`<div class="lb-top" data-fit="${(u*.72).toFixed(2)}" style="height:${mm(u)}">${esc(r)}</div>`).join('')
    +(sub?`<div class="lb-subj" style="height:${mm(u*1.25)};font-size:${mm(Math.min(u*.62,5))}"><span>과목</span><i></i></div>`:'')
    +`<div class="lb-nm" data-fit="${(u*1.7*.74).toFixed(2)}" style="height:${mm(u*1.7)}">${no}${nm}</div>`;
  }else{
-  const tH=top?Math.min(ih*.28,6):0;
-  tx=(top?`<div class="lb-top" data-fit="${(tH*.78).toFixed(2)}" style="height:${mm(tH)}">${esc(top)}</div>`:'')
-   +`<div class="lb-nm" data-fit="${((ih-tH)*.66).toFixed(2)}" style="height:${mm(ih-tH)}">${no}${nm}</div>`;
+  const n=info.rows.length,tH=n?Math.min(ih*(n>1?.2:.28),n>1?5:6):0;
+  tx=info.rows.map(r=>`<div class="lb-top" data-fit="${(tH*.78).toFixed(2)}" style="height:${mm(tH)}">${esc(r)}</div>`).join('')
+   +`<div class="lb-nm" data-fit="${((ih-n*tH)*.66).toFixed(2)}" style="height:${mm(ih-n*tH)}">${no}${nm}</div>`;
  }
  const rad=circ?'50%':mm(Math.min(w,h)*.16);
  const fr=S.frame==='1'?` style="border-color:${S.color==='1'?col:'#444'};border-width:${mm(Math.max(.35,Math.min(w,h)*.022))};border-radius:${rad}"`:'';
@@ -122,16 +128,17 @@ function labelCell(st,i,g){
   +`<div class="lb-tx">${tx}</div></div></div>`}
 
 function deskHalf(st,i,W,H){
- const ch=picFor(st,i),col=colFor(i),top=topLine(st),pad=Math.min(9,H*.1),ih=H-2*pad;
+ const ch=picFor(st,i),col=colFor(i),info=infoRows(st),pad=Math.min(9,H*.1),ih=H-2*pad;
  const ps=ch?Math.min(ih*.92,W*.3):0;
- const no=badge(st,col);
- const tH=top?ih*.2:0;
+ const no=badge(st,col),n=info.rows.length,tH=n?ih*(n>1?.16:.2):0;
  return `<div class="lb-inner" style="padding:${mm(pad)} ${mm(pad*1.6)};gap:${mm(pad*1.2)}">`
   +(ch?`<div class="lb-pw" style="width:${mm(ps)};height:${mm(ps)}">${picSvg(ch,col)}</div>`:'')
-  +`<div class="lb-tx">${top?`<div class="lb-top" data-fit="${(tH*.8).toFixed(2)}" style="height:${mm(tH)}">${esc(top)}</div>`:''}`
-  +`<div class="lb-nm big" data-fit="${((ih-tH)*.62).toFixed(2)}" style="height:${mm(ih-tH)}">${no}${esc(st.nm||'')||'<span class="lb-blank">　</span>'}</div></div></div>`}
+  +`<div class="lb-tx">${info.rows.map(r=>`<div class="lb-top" data-fit="${(tH*.8).toFixed(2)}" style="height:${mm(tH)}">${esc(r)}</div>`).join('')}`
+  +`<div class="lb-nm big" data-fit="${((ih-n*tH)*.62).toFixed(2)}" style="height:${mm(ih-n*tH)}">${no}${inl(info.inline)}${esc(st.nm||'')||'<span class="lb-blank">　</span>'}</div></div></div>`}
 
 function curSheet(){const p=S.per[S.kind];if(!p)return null;
+ if(p.paper==='plain'){const c=Math.max(1,Math.min(10,+p.pc||2)),r=Math.max(1,Math.min(30,+p.pr||8)),M=8;   /* 보통 A4: 여백 8mm 안을 칸으로 똑같이 나눔 */
+  return {c,r,w:(210-2*M)/c,h:(297-2*M)/r,gx:0,gy:0,t:M,l:M,code:'보통 A4 종이',brand:'보통 A4 종이',note:'칸 사이 선을 따라 잘라 써요.'}}
  if(p.sheet==='custom'){const c=S.custom,g={c:+c.c,r:+c.r,w:+c.w,h:+c.h,gx:+c.gx||0,gy:+c.gy||0,shape:'',code:'직접 입력',brand:'직접 입력'};
   if(!c.auto){g.t=c.t===''?null:+c.t;g.l=c.l===''?null:+c.l}return g}
  return SHX[p.sheet]||null}
@@ -203,6 +210,7 @@ function render(){
  $$('#lbKinds button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===S.kind)));
  [['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[k]))));
  $$('#lbFonts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.font)));
+ $$('#segLines button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.lines)));
  $$('#segShow button').forEach(b=>b.setAttribute('aria-pressed',String(!!S.show[b.dataset.v])));
  {const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),need=[];
   if(W.code&&(!g||!b))need.push('학년반번호를 넣으려면 2번에 학년과 반을 적어 주세요.');
@@ -212,6 +220,8 @@ function render(){
  const p=S.per[S.kind];
  if(p){
   $$('#segPaper button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===p.paper)));
+  [['lbPc','pc'],['lbPr','pr']].forEach(([id,k])=>{if(document.activeElement!==$('#'+id))$('#'+id).value=p[k]});
+  $$('#lbPgQuick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===p.pc+'x'+p.pr)));
   document.body.dataset.paper=p.paper;
   const s=p.sheet==='custom'?null:SHX[p.sheet],brand=p.sheet==='custom'?'_custom':(s?s.brand:BRANDS[0]);
   $('#lbBrand').value=brand;if(brand!=='_custom')fillProducts(brand);if(s)$('#lbSheet').value=s.id;
@@ -228,7 +238,7 @@ function render(){
   +(S.pic?`<button type="button" class="lb-pbtn" data-no="${st.no}" aria-label="${st.no}번 그림 바꾸기">${picSvg(ch,colFor(i))}</button>`:'')+'</div>'}).join('')||'<p class="lt-msg">명단을 먼저 넣어 주세요.</p>';
  draw();refreshFont()}
 function sheetSum(g){const s=curSheet();
- return `<b>${esc(s.brand==='직접 입력'?'직접 입력':s.brand+' '+s.code)}</b> · ${g.c*g.r}칸 (${g.c}줄 × ${g.r}줄) · 칸 ${r1(g.w)} × ${r1(g.h)} mm · 위 여백 ${r1(g.t)} · 왼쪽 여백 ${r1(g.l)} · 칸 사이 ${r1(g.gx)} / ${r1(g.gy)} mm`
+ return `<b>${esc(s.brand==='직접 입력'||s.brand==='보통 A4 종이'?s.brand:s.brand+' '+s.code)}</b> · ${g.c*g.r}칸 (가로 ${g.c}칸 × 세로 ${g.r}줄) · 칸 ${r1(g.w)} × ${r1(g.h)} mm · 위 여백 ${r1(g.t)} · 왼쪽 여백 ${r1(g.l)} · 칸 사이 ${r1(g.gx)} / ${r1(g.gy)} mm`
   +(s.note?`<br><small>${esc(s.note)}</small>`:'')}
 function warnText(){
  const g=geom();if(S.kind!=='desk'&&g){if(g.c*g.r>400)return '칸이 너무 많아요(400칸까지).';if(g.l+g.c*g.w+(g.c-1)*g.gx>210.6||g.t+g.r*g.h+(g.r-1)*g.gy>297.6)return '칸이 A4 종이 밖으로 나가요. 칸 크기와 여백을 확인해 주세요.'}
@@ -404,6 +414,9 @@ $('#lbSheet').onchange=()=>setSheet($('#lbSheet').value);
 $('#lbFind').oninput=()=>find($('#lbFind').value);
 $('#lbFound').onclick=e=>{const b=e.target.closest('.lb-fd');if(!b)return;if(b.dataset.id)setSheet(b.dataset.id);else useSize(+b.dataset.w,+b.dataset.h);$('#lbFound').innerHTML='';$('#lbFind').value=''};
 [['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;cur=0;render()}});
+$('#segLines').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lines=b.dataset.v;render()};
+[['lbPc','pc',10],['lbPr','pr',30]].forEach(([id,k,mx])=>{$('#'+id).oninput=()=>{const v=parseInt($('#'+id).value);if(v>0&&S.per[S.kind]){S.per[S.kind][k]=Math.min(mx,v);S.start=1;reNames()}}});
+$('#lbPgQuick').onclick=e=>{const b=e.target.closest('button');if(!b||!S.per[S.kind])return;const [c,r]=b.dataset.v.split('x').map(Number);Object.assign(S.per[S.kind],{pc:c,pr:r});S.start=1;$('#lbStart').value=1;render()};
 $('#segShow').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.show[b.dataset.v]=S.show[b.dataset.v]?0:1;render()};
 $('#segPaper').onclick=e=>{const b=e.target.closest('button');if(!b||!S.per[S.kind])return;S.per[S.kind].paper=b.dataset.v;render()};
 const deb=(f,ms)=>{let t;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};

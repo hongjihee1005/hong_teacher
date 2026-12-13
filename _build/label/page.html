@@ -32,6 +32,8 @@
 <div class="lb-opt lb-optf"><span class="lb-ol">넣을 것</span><div><div class="lb-seg lb-wrapseg" id="segShow" role="group" aria-label="넣을 것 (여러 개 고를 수 있어요)">
 <button type="button" data-v="school">학교</button><button type="button" data-v="grade">학년</button><button type="button" data-v="ban">반</button><button type="button" data-v="no">번호</button><button type="button" data-v="code">학년반번호 <small>예: 3201</small></button></div>
 <p class="lt-msg lb-showhint" id="lbShowHint">여러 개 고를 수 있어요. 학년반번호는 3학년 2반 1번이면 3201처럼 써요.</p></div></div>
+<div class="lb-opt lb-optf"><span class="lb-ol">글 줄 수</span><div><div class="lb-seg" id="segLines"><button type="button" data-v="1">1줄</button><button type="button" data-v="2">2줄</button><button type="button" data-v="3">3줄</button></div>
+<p class="lt-msg lb-showhint">1줄: 학교·학년·반을 이름 앞에 작게 · 2줄: 윗줄 + 이름 · 3줄: 학교 / 학년 반·번호 / 이름</p></div></div>
 <div class="lb-opt"><span class="lb-ol">그림</span><div class="lb-seg lb-wrapseg" id="segPic"><button type="button" data-v="">없음</button><button type="button" data-v="animal">동물</button><button type="button" data-v="fruit">과일·채소</button><button type="button" data-v="nature">꽃·자연</button><button type="button" data-v="ride">탈것</button><button type="button" data-v="mix">모두 섞기</button></div></div>
 <div class="lb-opt"><span class="lb-ol">색</span><div class="lb-seg" id="segColor"><button type="button" data-v="1">색깔</button><button type="button" data-v="0">흑백</button></div></div>
 <div class="lb-opt" data-only="book"><span class="lb-ol">과목 칸</span><div class="lb-seg" id="segSubj"><button type="button" data-v="1">넣기</button><button type="button" data-v="0">빼기</button></div></div>
@@ -44,7 +46,7 @@
 
 <section class="lt-card" data-not="desk"><h2>4. 종이</h2>
 <div class="lb-opt"><span class="lb-ol">어디에</span><div class="lb-seg" id="segPaper"><button type="button" data-v="label">라벨지에</button><button type="button" data-v="plain">보통 A4 종이에 (자르는 선)</button></div></div>
-<label class="lt-lab" for="lbFind"><span data-paper="label">라벨지 찾기 — 제품 번호, 칸 수, 칸 크기 아무거나 적어 보세요</span><span data-paper="plain">칸 나누기 — 라벨지 칸 모양을 빌려 써요. 칸 수나 칸 크기를 적어도 돼요</span></label>
+<div data-paper="label"><label class="lt-lab" for="lbFind">라벨지 찾기 — 제품 번호, 칸 수, 칸 크기 아무거나 적어 보세요</label>
 <input class="lt-in lb-find" id="lbFind" type="search" autocomplete="off" placeholder="예: 3107 · V3240 · 16칸 · 99.1x33.9">
 <div class="lb-found" id="lbFound"></div>
 <div class="lb-row2 lb-mt">
@@ -60,6 +62,11 @@
 <label><span>위 여백 (mm)</span><input class="lt-in" type="number" min="0" max="100" step="0.1" data-k="t"></label>
 <label><span>왼쪽 여백 (mm)</span><input class="lt-in" type="number" min="0" max="100" step="0.1" data-k="l"></label>
 <label class="lb-chk lb-wide"><input type="checkbox" id="lbAuto"> 여백은 종이 가운데로 자동으로 맞추기</label></div>
+</div>
+<div data-paper="plain" class="lb-pgrid"><span class="lb-pgl">한 장을</span>
+<label>가로 <input class="lt-in" id="lbPc" type="number" min="1" max="10" step="1"> 칸</label><span>×</span>
+<label>세로 <input class="lt-in" id="lbPr" type="number" min="1" max="30" step="1"> 줄</label>
+<div class="lb-seg" id="lbPgQuick"><button type="button" data-v="2x4">2×4</button><button type="button" data-v="2x8">2×8</button><button type="button" data-v="3x7">3×7</button><button type="button" data-v="3x10">3×10</button><button type="button" data-v="4x10">4×10</button><button type="button" data-v="5x13">5×13</button></div></div>
 <p class="lb-sum" id="lbSheetSum"></p>
 <div class="lb-row3 lb-mt">
 <label><span>학생마다 몇 개</span><input class="lt-in" id="lbCopies" type="number" min="1" max="400" step="1"></label>
