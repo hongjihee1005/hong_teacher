@@ -53,7 +53,7 @@ const KINDS={
 const pickDef=(...ids)=>ids.find(id=>SHX[id])||(DB[0]&&DB[0].id)||'custom';
 
 /* ── 상태 ── */
-const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',no:'1',pic:'animal',color:'1',cls:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
+const DEF={kind:'locker',school:'',grade:'',ban:'',names:'',show:{school:1,grade:1,ban:1,no:1,code:0},pic:'animal',color:'1',subj:'1',desk:'2',back:'1',frame:'1',font:'noto',
  per:{locker:{sheet:'',copies:1,full:false,newpg:false,paper:'label'},book:{sheet:'',copies:3,full:false,newpg:false,paper:'label'},sticker:{sheet:'',copies:13,full:true,newpg:true,paper:'label'}},
  custom:{c:2,r:8,w:99.1,h:33.9,gx:2.5,gy:0,t:'',l:'',auto:true},start:1,off:{},pics:{}};
 DEF.per.locker.sheet=pickDef(...((window.LBDEF||{}).locker||[]));
@@ -63,6 +63,8 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
 ['locker','book','sticker'].forEach(k=>{S.per[k]=Object.assign({},DEF.per[k],S.per&&S.per[k]);if(S.per[k].sheet!=='custom'&&!SHX[S.per[k].sheet])S.per[k].sheet=DEF.per[k].sheet});
 S.custom=Object.assign({},DEF.custom,S.custom);if(!FK[S.font])S.font='noto';
+if(S.no!==undefined||S.cls!==undefined){S.show={school:S.cls!=='0'?1:0,grade:S.cls!=='0'?1:0,ban:S.cls!=='0'?1:0,no:S.no!=='0'?1:0,code:0};delete S.no;delete S.cls}   /* 옛 설정(번호·학년반 넣기/빼기) */
+S.show=Object.assign({},DEF.show,S.show);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ── 명단 읽기 ── */
@@ -83,16 +85,22 @@ const roster=()=>parseRoster(S.names);
 function picFor(st,i){if(!S.pic)return '';const o=S.pics[st.no];if(o)return o;const L=PICS[S.pic]||PICS.animal;return L[i%L.length]}
 const colFor=i=>S.color==='1'?COLORS[i%COLORS.length]:'#222';
 const picSvg=(ch,col,cls)=>ch?`<svg class="${cls||'lb-pic'}" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="82" fill="${col}" style="font-family:${PICFONT}">${ch}</text></svg>`:'';
-const clsLine=()=>{if(S.cls!=='1')return '';const g=String(S.grade).trim(),b=String(S.ban).trim();
- const a=(g?g+'학년 ':'')+(b?b+'반':'');return ((S.school.trim()?S.school.trim()+' ':'')+a).trim()};
+/* 넣을 것: 학교·학년·반은 윗줄, 번호는 동그라미, 학년반번호(예: 3201)는 번호가 없으면 동그라미 자리에, 있으면 윗줄 끝에 */
+const codeOf=st=>{const g=String(S.grade).trim(),b=String(S.ban).trim();return g&&b?`${g}${b}${String(st.no).padStart(2,'0')}`:''};
+function topLine(st){const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),a=[];
+ if(W.school&&S.school.trim())a.push(S.school.trim());
+ const gb=(W.grade&&g?g+'학년':'')+(W.grade&&g&&W.ban&&b?' ':'')+(W.ban&&b?b+'반':'');if(gb)a.push(gb);
+ let t=a.join(' ');if(W.code&&W.no&&codeOf(st))t+=(t?' · ':'')+codeOf(st);return t}
+function badge(st,col){const W=S.show,v=W.no?String(st.no):W.code?codeOf(st):'';if(!v)return '';
+ return `<b class="lb-no${v.length>2?' wide':''}" style="${S.color==='1'?`background:${col};color:#fff`:''}">${v}</b>`}
 
 /* ── 칸 그리기 ── */
 const mm=v=>(+v).toFixed(2)+'mm';
 function labelCell(st,i,g){
  const w=g.w,h=g.h,circ=g.shape==='circle',pad=Math.max(1.2,Math.min(w,h)*(circ?.17:.08)),ih=h-2*pad,iw=w-2*pad;
- const ch=picFor(st,i),col=colFor(i),top=clsLine(),book=S.kind==='book';
+ const ch=picFor(st,i),col=colFor(i),top=topLine(st),book=S.kind==='book';
  const ps=ch?Math.min(ih*(book?.58:.82),iw*(book||S.kind==='sticker'?.26:.32)):0;
- const no=S.no==='1'?`<b class="lb-no" style="${S.color==='1'?`background:${col};color:#fff`:''}">${st.no}</b>`:'';
+ const no=badge(st,col);
  const nm=esc(st.nm||'')||'<span class="lb-blank">　</span>';
  let tx='';
  if(book){
@@ -114,9 +122,9 @@ function labelCell(st,i,g){
   +`<div class="lb-tx">${tx}</div></div></div>`}
 
 function deskHalf(st,i,W,H){
- const ch=picFor(st,i),col=colFor(i),top=clsLine(),pad=Math.min(9,H*.1),ih=H-2*pad;
+ const ch=picFor(st,i),col=colFor(i),top=topLine(st),pad=Math.min(9,H*.1),ih=H-2*pad;
  const ps=ch?Math.min(ih*.92,W*.3):0;
- const no=S.no==='1'?`<b class="lb-no" style="${S.color==='1'?`background:${col};color:#fff`:''}">${st.no}</b>`:'';
+ const no=badge(st,col);
  const tH=top?ih*.2:0;
  return `<div class="lb-inner" style="padding:${mm(pad)} ${mm(pad*1.6)};gap:${mm(pad*1.2)}">`
   +(ch?`<div class="lb-pw" style="width:${mm(ps)};height:${mm(ps)}">${picSvg(ch,col)}</div>`:'')
@@ -167,7 +175,7 @@ function fit(root){root.querySelectorAll('[data-fit]').forEach(el=>{let f=+el.da
 
 /* ── 글꼴 받기 ── */
 const FCACHE={};let fontKey='';
-function usedText(){const s=new Set('0123456789학년반과목뒷면접는선자르는'.split(''));
+function usedText(){const s=new Set('0123456789·학년반과목뒷면접는선자르는'.split(''));
  [S.school,S.grade,S.ban].forEach(t=>[...String(t)].forEach(c=>s.add(c)));
  roster().forEach(st=>[...String(st.nm)].forEach(c=>s.add(c)));
  return [...s].filter(c=>!/\s/.test(c)).sort().join('')}
@@ -193,8 +201,14 @@ function render(){
  save();
  document.body.dataset.kind=S.kind;
  $$('#lbKinds button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===S.kind)));
- [['segNo','no'],['segPic','pic'],['segColor','color'],['segCls','cls'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[k]))));
+ [['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[k]))));
  $$('#lbFonts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.font)));
+ $$('#segShow button').forEach(b=>b.setAttribute('aria-pressed',String(!!S.show[b.dataset.v])));
+ {const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),need=[];
+  if(W.code&&(!g||!b))need.push('학년반번호를 넣으려면 2번에 학년과 반을 적어 주세요.');
+  else{if(W.grade&&!g)need.push('학년 칸이 비어 있어요.');if(W.ban&&!b)need.push('반 칸이 비어 있어요.')}
+  if(W.school&&!S.school.trim())need.push('학교 칸이 비어 있어 학교 이름은 빠져요.');
+  const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학년반번호는 3학년 2반 1번이면 3201처럼 써요. 번호와 함께 고르면 윗줄에 나와요.';h.classList.toggle('bad',!!need.length)}
  const p=S.per[S.kind];
  if(p){
   $$('#segPaper button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===p.paper)));
@@ -389,7 +403,8 @@ $('#lbBrand').onchange=()=>{const b=$('#lbBrand').value;if(b==='_custom'){setShe
 $('#lbSheet').onchange=()=>setSheet($('#lbSheet').value);
 $('#lbFind').oninput=()=>find($('#lbFind').value);
 $('#lbFound').onclick=e=>{const b=e.target.closest('.lb-fd');if(!b)return;if(b.dataset.id)setSheet(b.dataset.id);else useSize(+b.dataset.w,+b.dataset.h);$('#lbFound').innerHTML='';$('#lbFind').value=''};
-[['segNo','no'],['segPic','pic'],['segColor','color'],['segCls','cls'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;cur=0;render()}});
+[['segPic','pic'],['segColor','color'],['segSubj','subj'],['segDesk','desk'],['segBack','back'],['segFrame','frame']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;cur=0;render()}});
+$('#segShow').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.show[b.dataset.v]=S.show[b.dataset.v]?0:1;render()};
 $('#segPaper').onclick=e=>{const b=e.target.closest('button');if(!b||!S.per[S.kind])return;S.per[S.kind].paper=b.dataset.v;render()};
 const deb=(f,ms)=>{let t;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
 $('#lbNames').value=S.names;$('#lbSchool').value=S.school;$('#lbGrade').value=S.grade;$('#lbBan').value=S.ban;$('#lbStart').value=S.start;
