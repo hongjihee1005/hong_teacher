@@ -206,6 +206,20 @@ html:not(#hjm)[data-theme="dark"] body :where(main,#slides) article.mu-sec{backg
  html:not(#hjm) body :where(main,#slides) .mu-sum ul{padding-top:40px!important;background-size:24px 22px,24px 24px,100% 11px,100% 11px,100% 100%}
 }
 
+/* ---------- 낱말 그림 카드(티켓 모양과 맞춤) ---------- */
+html:not(#hjm) body :where(main,#slides) .mu-term{background:var(--mz-paper);border:1px solid var(--mz-line2);border-radius:16px;box-shadow:0 8px 20px -16px var(--mz-shadow);transition:transform .15s}
+html:not(#hjm) body :where(main,#slides) .mu-term:hover{transform:translateY(-2px)}
+html:not(#hjm) body :where(main,#slides) .mu-pic{background:#FFF7E6;border-bottom:1.5px dashed var(--mz-line2)}
+html:not(#hjm) body :where(main,#slides) .mu-tt b{color:var(--mz-plum)}
+html:not(#hjm) body :where(main,#slides) .mu-tt p{color:var(--mz-ink)}
+html:not(#hjm) body :where(main,#slides) .mu-tl a{color:var(--mz-plum)}
+html:not(#hjm) body :where(main,#slides) .mu-card .mu-ph+.mu-yt{border-top:0;padding-top:2px}
+html:not(#hjm) #slides #slBody .mu-terms{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+html:not(#hjm) #slides #slBody .mu-tt p{font-size:.7em}
+html:not(#hjm) #slides #slBody .mu-tl a{font-size:.6em}
+html:not(#hjm) #slides #slBody .mu-tt b{font-size:.95em}
+html:not(#hjm) #slides #slBody .mu-pic svg{max-height:min(150px,18vh)}
+
 /* ---------- 슬라이드로 보기: 무대 위 프로그램 한 장 ---------- */
 html:not(#hjm) #slides{
  background-color:var(--mz-stage)!important;color:var(--mz-cream);
