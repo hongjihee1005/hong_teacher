@@ -147,3 +147,24 @@ function run(){document.querySelectorAll('main .hj-hero .sub,main .hj-hd,main p:
 if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run)})();
 /* 꼬리말 '만든 사람' 줄 숨김 표시 */
 (function(){document.querySelectorAll('main>.hjfoot>p').forEach(function(p){if(/^\s*만든 사람/.test(p.textContent))p.classList.add('hj-made')})})();
+/* 묶음 제목 옆 '사용법 영상' 단추: 누르면 영상 목록 → 고르면 이 화면에서 재생 (2026-12-14) */
+(function(){var bs=document.querySelectorAll('button.hj-vid');if(!bs.length)return;
+var pop=null,dlg=null,last=null;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function close(){if(pop){pop.remove();pop=null;if(last)last.setAttribute('aria-expanded','false')}}
+function play(v){close();if(dlg)dlg.remove();dlg=document.createElement('div');dlg.className='hj-vdlg';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label',v[1]);
+ dlg.innerHTML='<div class="hj-vbox"><div class="hj-vhd"><b>'+esc(v[1])+'</b><button type="button" class="hj-vx" aria-label="닫기">✕</button></div><div class="hj-vfr"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v[0])+'?autoplay=1&rel=0" title="'+esc(v[1])+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="hj-vft"><a href="https://www.youtube.com/watch?v='+encodeURIComponent(v[0])+'" target="_blank" rel="noopener">유튜브에서 보기</a></div></div>';
+ document.body.appendChild(dlg);var x=dlg.querySelector('.hj-vx');x.focus();
+ function shut(){dlg.remove();dlg=null;document.removeEventListener('keydown',k);if(last)last.focus()}
+ function k(e){if(e.key==='Escape')shut()}
+ x.onclick=shut;dlg.addEventListener('click',function(e){if(e.target===dlg)shut()});document.addEventListener('keydown',k)}
+bs.forEach(function(b){b.setAttribute('aria-expanded','false');b.addEventListener('click',function(e){e.stopPropagation();var was=pop&&last===b;close();if(was)return;last=b;
+ var L;try{L=JSON.parse(b.dataset.v)}catch(_){return}
+ pop=document.createElement('div');pop.className='hj-vpop';pop.setAttribute('role','menu');
+ pop.innerHTML='<p class="hj-vph">'+esc(b.dataset.n)+' 사용법 영상</p>'+L.map(function(v,i){return '<button type="button" role="menuitem" data-i="'+i+'"><span class="hj-vpt">'+esc(v[1])+'</span>'+(v[2]?'<span class="hj-vpl">'+esc(v[2])+'</span>':'')+'</button>'}).join('');
+ document.body.appendChild(pop);b.setAttribute('aria-expanded','true');
+ var r=b.getBoundingClientRect(),w=Math.min(400,window.innerWidth-24);pop.style.width=w+'px';
+ var left=Math.max(12,Math.min(r.left,window.innerWidth-12-w));pop.style.left=(left+window.scrollX)+'px';pop.style.top=(r.bottom+window.scrollY+6)+'px';
+ pop.addEventListener('click',function(ev){var t=ev.target.closest('button[data-i]');if(t)play(L[+t.dataset.i]);ev.stopPropagation()});
+ var f=pop.querySelector('button');if(f&&e.detail===0)f.focus()})});
+document.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop){close();if(last)last.focus()}})})();

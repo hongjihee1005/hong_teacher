@@ -254,6 +254,46 @@ def chrome(s, rel):
     s = s.replace('<footer class="hjfoot">', '<footer class="hjfoot">' + footbrand(), 1)
     return hero(s)
 
+# 메인 첫 화면 묶음 제목 옆 '사용법 영상' 단추 (2026-12-14 선생님 요청)
+# 채널 자료(_build/youtube/channel.json)에서 '[초등교사 홍지희]' 영상을 제목 낱말로 골라 붙임
+# — 새 사용법 영상을 올리면 제목 낱말이 맞는 묶음에 저절로 들어감(유튜브 가져오기 Actions 뒤 apply_theme)
+VIDS = [
+    ('학년별 수업', ['자료실둘러보기', '수업 자료로 수업하기', '탐구 실험관']),
+    ('기초 학습', ['일일학습', '받아쓰기', '기초연산']),
+    ('교육 프로그램', ['창의수학게임', '방탈출', '교과수학게임']),
+    ('교실 도구', ['우리반교실', '서명받기']),
+    ('업무', ['반편성', '업무일정']),
+]
+def vids(s, rel):
+    s = re.sub(r'<!--hj-vid-->.*?<!--/hj-vid-->', '', s, flags=re.S)
+    if rel != 'index.html': return s
+    import json, html as H
+    try: d = json.loads((ROOT / '_build/youtube/channel.json').read_text(encoding='utf-8'))
+    except Exception: return s
+    seen, allv = set(), []
+    for v in [x for pl in d.get('playlists', []) for x in pl.get('videos', [])] + d.get('recent', []):
+        t = v.get('title', '')
+        if not t.startswith('[초등교사 홍지희]'): continue
+        k = re.sub(r'\s+', '', t)
+        if k in seen: continue
+        seen.add(k); allv.append(v)
+    for name, keys in VIDS:
+        got = []
+        for ki, key in enumerate(keys):
+            for v in allv:
+                if key.replace(' ', '') in re.sub(r'\s+', '', v['title']) and v not in got:
+                    m = re.search(r'(\d+)\s*[-:]', v['title'][12:])
+                    got.append((ki, int(m.group(1)) if m else 0, v))
+        got.sort(key=lambda x: (x[0], x[1]))
+        if not got: continue
+        data = [[v['id'], re.sub(r'^\[초등교사 홍지희\]\s*', '', v['title']), v.get('len', '')] for _, _, v in got]
+        b = ('<!--hj-vid--><button class="hj-vid" type="button" aria-haspopup="dialog" data-v="'
+             + H.escape(json.dumps(data, ensure_ascii=False)) + '" data-n="' + name + '">'
+             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="currentColor"/><path d="m10 9 5 3-5 3z" fill="#fff"/></svg>'
+             f'<span class="hj-vw">사용법 </span>영상 <b>{len(data)}</b></button><!--/hj-vid-->')
+        s = s.replace(f'<h2 class="sec-h">{name}</h2>', f'<h2 class="sec-h">{name}{b}</h2>', 1)
+    return s
+
 def apply(f):
     s = f.read_text(encoding='utf-8'); o = s
     if not is_menu(f, s): return False
@@ -277,6 +317,7 @@ def apply(f):
         s = re.sub(r'<html([^>]*)>', lambda m: f'<html{m.group(1)} data-subj="{k}">', s, count=1)
     s = chrome(s, rel)
     s = tmark(s, rel)
+    s = vids(s, rel)
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 

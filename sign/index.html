@@ -53,6 +53,11 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
  #ltPrint .u{font-size:11pt;color:#333;word-break:break-all;text-align:center;max-width:170mm}
 }
 #ltPrint{display:none}
+/* 위 남색 막대의 '홈 · 자료 목록'과 본문 왼쪽 끝을 맞춤(2026-12-13 선생님: 교실 도구 쪽마다 홈 단추 자리가 달라 보임).
+   막대 안쪽 여백(shell.css .hs-ebar: max(20px,(100vw-1240px)/2))과 같은 식 */
+@media screen{html.hs-e main{max-width:none;padding-left:max(20px,calc((100vw - 1240px) / 2));padding-right:max(20px,calc((100vw - 1240px) / 2))}}
+@media screen and (max-width:640px){html.hs-e main{padding-left:12px;padding-right:12px}}
+@media screen{html.hs-e main .lt-card>:is(textarea,input).lt-in{display:block;width:100%;box-sizing:border-box}}
 
 /* 서명 받기(sg-) — 교실 도구 page.css 뒤에 붙음 */
 .sg-steps{margin:0;padding-left:1.4em;font-size:16px}.sg-steps li{margin:6px 0}

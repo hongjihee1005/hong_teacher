@@ -1548,3 +1548,31 @@ html .hj-thint.in{grid-column:1/-1;margin:2px 0 0;width:100%}
 html .hj-tht{flex:1;min-width:0}html .hj-tht>b,html .hj-tht>span{display:inline-block}
 html .hj-tgo{flex:none;font-weight:700;color:var(--ink,#141A26);text-decoration:underline;text-underline-offset:3px}
 html .hj-thl{flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+/* 묶음 제목 옆 '사용법 영상' 단추·목록·재생 창 (2026-12-14) */
+html body main h2.sec-h{position:relative}
+html body .hj-vid{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:5px 11px 5px 8px;border:1px solid var(--line);border-radius:999px;background:var(--paper,#fff);color:var(--soft);font:inherit;font-size:var(--t-xs,13px)!important;font-weight:650;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;vertical-align:middle;line-height:1.2}
+html body .hj-vid svg{width:18px;height:18px;flex:none;color:#E0322B}
+html body .hj-vid b{font-weight:800;color:var(--ink)}
+html body .hj-vid:hover,html body .hj-vid[aria-expanded="true"]{border-color:color-mix(in srgb,#E0322B 45%,var(--line));color:var(--ink)}
+html body .hj-vid:focus-visible{outline:3px solid color-mix(in srgb,#E0322B 50%,transparent);outline-offset:2px}
+html body .hj-vpop{position:absolute;z-index:120;background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(15,28,51,.16);padding:8px;font-size:var(--t-sm,14.5px);font-weight:500;letter-spacing:0;text-wrap:auto}
+html body .hj-vpop .hj-vph{margin:4px 8px 6px;font-size:13px;font-weight:700;color:var(--soft)}
+html body .hj-vpop button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;cursor:pointer;word-break:keep-all}
+html body .hj-vpop button::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#E0322B;opacity:.75}
+html body .hj-vpop button:hover,html body .hj-vpop button:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);outline:none}
+html body .hj-vpt{flex:1;line-height:1.4}
+html body .hj-vpl{flex:none;font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+html body .hj-vdlg{position:fixed;inset:0;z-index:200;background:rgba(10,16,28,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+html body .hj-vbox{width:min(1100px,100%,calc((100vh - 140px) * 16 / 9));background:var(--paper,#fff);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+html body .hj-vhd{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px}
+html body .hj-vhd b{flex:1;font-size:16px;font-weight:750;color:var(--ink);word-break:keep-all}
+html body .hj-vx{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:18px;cursor:pointer}
+html body .hj-vfr{position:relative;aspect-ratio:16/9;background:#000}
+html body .hj-vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+html body .hj-vft{padding:10px 18px;text-align:right;font-size:14px}
+html body .hj-vft a{color:var(--soft)}
+@media (max-width:560px){html body .hj-vid{margin-left:8px;padding:4px 9px 4px 7px}}
+@media print{html body .hj-vid,html body .hj-vpop,html body .hj-vdlg{display:none!important}}
+html main .hj-bento .bn-all{white-space:nowrap}
+html main .hj-bento .bn-h>h2.sec-h{min-width:0}
+@media (min-width:861px) and (max-width:1599px){html main .hj-bento .bn-e .hj-vw{display:none}html main .hj-bento .bn-e .hj-vid{margin-left:8px}}

@@ -23,6 +23,9 @@
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+/* 자료실 판: 위 남색 막대의 '홈 · 자료 목록'과 왼쪽 끝을 맞춤(2026-12-13) */
+@media screen{html.hs-e .wrap{max-width:none;padding-left:max(20px,calc((100vw - 1240px) / 2));padding-right:max(20px,calc((100vw - 1240px) / 2))}}
+@media screen and (max-width:640px){html.hs-e .wrap{padding-left:12px;padding-right:12px}}
 header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
 .logo{width:46px;height:46px;border:3px solid var(--red);border-radius:10px;color:var(--red);display:grid;place-items:center;font-family:var(--f-logo);font-size:24px;transform:rotate(-4deg);flex:none}
 h1{font-size:22px;margin:0;letter-spacing:-.02em}

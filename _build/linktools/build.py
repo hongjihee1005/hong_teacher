@@ -15,7 +15,7 @@ rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 QR_BODY = '''<section class="lt-card"><h2>1. 무엇을 담을까요?</h2>
 <textarea class="lt-in" id="qT" placeholder="인터넷 주소나 글을 붙여 넣어요 (예: https://…)"></textarea>
 <label class="lt-lab" for="qC">QR 아래에 쓸 이름 (없어도 돼요)</label>
-<input class="lt-in" id="qC" placeholder="예: 3-2 학급 누리집 · 오늘의 활동지">
+<input class="lt-in" id="qC" placeholder="예: 3-2 학급 누리집, 오늘의 활동지">
 <div class="lt-opts" role="radiogroup" aria-label="튼튼함"><span>튼튼함:</span>
 <label><input type="radio" name="ec" value="L"> 보통(점이 덜 촘촘)</label><label><input type="radio" name="ec" value="M" checked> 알맞음</label><label><input type="radio" name="ec" value="H"> 아주 튼튼(조금 가려져도 읽힘)</label></div></section>
 <section class="lt-card"><h2>2. QR 코드</h2>
