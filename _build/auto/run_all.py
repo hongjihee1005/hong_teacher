@@ -124,6 +124,8 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('교육 프로그램 루빅스 큐브 학습관', ('_build/cube/', '_build/mathtools/page.css', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['special/cube/m*.html', 'special/cube/helper.html', 'special/cube/timer.html', 'special/cube/cards.html', 'special/cube/mosaic.html'], [('.', ['_build/cube/build.py'])]),
     ('교실 도구 QR·주소 줄이기', ('_build/linktools/', '_build/class/qr.min.js', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['qr/index.html', 'shorturl/index.html'], [('.', ['_build/linktools/build.py'])]),
     ('교실 도구 서명 받기', ('_build/sign/', '_build/linktools/page.html', '_build/linktools/page.css', '_build/linktools/common.js', '_build/class/qr.min.js', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['sign/index.html'], [('.', ['_build/sign/build.py'])]),
+    ('교실 도구 이름표·라벨 인쇄', ('_build/label/', '_build/linktools/page.css', 'grade4/math/_build/sheets/base/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['label/index.html'], [('.', ['_build/label/build.py'])]),
+    ('교실 도구 상장·수료증 만들기', ('_build/cert/', '_build/linktools/page.css', 'grade4/math/_build/sheets/base/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['cert/index.html'], [('.', ['_build/cert/build.py'])]),
     ('교육 프로그램 창체 자료실', ('_build/changche/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['project/changche/index.html'], [('.', ['_build/changche/build.py'])]),
     ('교실 도구 계절·행사 만들기', ('_build/craft/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['craft/m*.html'], [('.', ['_build/craft/build.py'])]),
     ('기타 도장 만들기', ('_build/stamp/stamp.html', '_build/stamp/build.py', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['project/stamp/index.html'], [('.', ['_build/stamp/build.py'])]),
@@ -191,6 +193,11 @@ def math_inject(todo):
         P = importlib.import_module('pics')
         try: P.main(); todo += P.TODO
         except Exception: ERR.append('수학 pics.py\n' + traceback.format_exc()[-1200:])
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, '_build/mathgs/apply.py')], capture_output=True, text=True)
+            if r.returncode: ERR.append('수학 구글 시트 연결(mathgs/apply.py)\n' + (r.stdout + r.stderr)[-1200:])
+            else: LOG.append('수학 앱 구글 시트 연결 조각 확인')
+        except Exception: ERR.append('수학 mathgs/apply.py\n' + traceback.format_exc()[-1200:])
     finally:
         os.chdir(here)
 

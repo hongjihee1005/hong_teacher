@@ -1,37 +1,31 @@
 /**
- * 4학년 1학기 수학 개념 계단 — 학생 기록 저장용 구글 앱스 스크립트
+ * 수학 개념 계단 앱 — 반 전체 기록을 구글 시트에 모으는 앱스 스크립트 (3~6학년 모든 단원 공용)
+ *
+ * 앱 HTML은 내려받지 않습니다. 이 코드만 붙여 넣으면 됩니다.
  * 1) 구글 시트를 새로 만들고 [확장 프로그램] > [Apps Script]를 엽니다.
- * 2) 이 코드를 Code.gs에 붙여 넣고, [+] > HTML 로 아래 이름의 파일을 만들어 각 앱 HTML 전체를 붙여 넣습니다.
- *    - 단원 모음 페이지: 배포 주소 그대로 (HTML 파일 이름 index_hub)
- *    - 1단원 큰 수:      ?page=bignum (index_bignum)
- *    - 2단원 각도:       ?page=angle (index_angle)
- *    - 3단원 곱셈과 나눗셈:  ?page=muldiv (index_muldiv)
- *    - 4단원 평면도형의 이동: ?page=move (index_move)
- *    - 5단원 막대그래프:    ?page=bargraph (index_bargraph)
- *    - 6단원 규칙과 관계:   ?page=pattern (index_pattern)
- *    (교과서 버전과 이야기 버전 중 쓰려는 앱을 붙여 넣으면 됩니다. 두 버전을 함께 쓰려면 스크립트를 하나 더 만드세요.)
- * 3) 아래 TEACHER_PIN을 선생님만 아는 숫자로 바꿉니다.
- * 4) [배포] > [새 배포] > 유형: 웹 앱 / 실행: 나 / 액세스 권한: 학생들이 열 수 있는 범위로 배포합니다.
+ * 2) 이 코드를 Code.gs에 통째로 붙여 넣고 저장합니다.
+ *    (수학 앱의 '선생님' 화면에서 비밀번호를 정하고 '코드 복사'를 누르면 아래 TEACHER_PIN이 이미 바뀌어 있어요.)
+ * 3) [배포] > [새 배포] > 유형: 웹 앱 / 다음 사용자 인증 정보로 실행: 나 / 액세스 권한: 모든 사용자 > [배포]
+ *    (처음 한 번은 '액세스 승인'을 눌러 허락합니다.)
+ * 4) 나온 웹 앱 주소(…/exec)를 복사해 수학 앱의 '선생님' 화면 > '구글 시트 연결' 칸에 붙여 넣습니다.
+ * 5) 그 화면의 '학생용 주소'를 학생들에게 알려 주면, 학생 기록이 이 시트의 '학습기록' 탭에 모입니다.
+ *    한 번 연결한 기기는 3~6학년 다른 수학 앱에서도 같은 시트로 보냅니다.
  */
-const TEACHER_PIN = '1234';        // ← 꼭 바꿔 주세요
+const TEACHER_PIN = '1234';        // ← 꼭 바꿔 주세요(기록을 볼 때 씁니다)
 const SHEET_NAME = '학습기록';
 const HEADERS = ['시각', '반', '번호', '이름', '단원', '차시', '차시 제목', '계단', '계단 이름', '해결', '시도 횟수', '학생 답', '수준'];
+const VERSION = 'hj-math-2';
 
 function doGet(e) {
-  if (e && e.parameter && e.parameter.pin !== undefined) {           // 교사용 조회(외부 주소로 열었을 때)
-    try { return json_({ rows: getRecords(e.parameter.pin) }); }
+  const p = (e && e.parameter) || {};
+  if (p.pin !== undefined) {                                          // 선생님 화면에서 기록 보기
+    try { return json_({ rows: getRecords(p.pin) }); }
     catch (err) { return json_({ error: err.message }); }
   }
-  const page = (e && e.parameter && e.parameter.page) || 'hub';   // 기본은 단원 모음 페이지
-  const files = { hub: 'index_hub', bignum: 'index_bignum', angle: 'index_angle', muldiv: 'index_muldiv', move: 'index_move', bargraph: 'index_bargraph', pattern: 'index_pattern' };
-  const file = files[page] || 'index_hub';
-  return HtmlService.createHtmlOutputFromFile(file)
-    .setTitle('4학년 1학기 수학 개념 계단')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return json_({ ok: true, v: VERSION });                            // 연결 확인
 }
 
-function doPost(e) {                                                   // 앱을 다른 곳에 올렸을 때 기록 받기
+function doPost(e) {                                                   // 학생 기록 받기
   saveRecord(JSON.parse(e.postData.contents));
   return json_({ ok: true });
 }
@@ -43,12 +37,18 @@ function sheet_() {
   return sh;
 }
 
+function cell_(v, n) {                                                 // 수식처럼 읽히지 않게
+  v = String(v == null ? '' : v).slice(0, n || 400);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
 function saveRecord(r) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);                                                // 여러 학생이 동시에 보내도 줄이 섞이지 않게
   try {
-    sheet_().appendRow([new Date(), r.ban, r.no, r.name, r.unit, r.chasi, r.title, r.step, r.stepName,
-      r.ok ? 'O' : 'X', r.tries, String(r.answer || '').slice(0, 400), r.level]);
+    sheet_().appendRow([new Date(), cell_(r.ban, 20), cell_(r.no, 20), cell_(r.name, 40), cell_(r.unit, 60),
+      cell_(r.chasi, 20), cell_(r.title, 120), cell_(r.step, 10), cell_(r.stepName, 60),
+      r.ok ? 'O' : 'X', Number(r.tries) || 0, cell_(r.answer, 400), cell_(r.level, 20)]);
   } finally { lock.releaseLock(); }
   return true;
 }
@@ -56,9 +56,11 @@ function saveRecord(r) {
 function getRecords(pin) {
   if (String(pin) !== String(TEACHER_PIN)) throw new Error('비밀번호가 맞지 않아요.');
   const values = sheet_().getDataRange().getValues();
+  const un = v => String(v).replace(/^'/, '');
   return values.slice(1).map(v => ({
-    time: v[0] instanceof Date ? v[0].toISOString() : String(v[0]), ban: String(v[1]), no: v[2], name: v[3],
-    unit: v[4], chasi: v[5], title: v[6], step: v[7], stepName: v[8], ok: v[9] === 'O', tries: v[10], answer: v[11], level: v[12]
+    time: v[0] instanceof Date ? v[0].toISOString() : String(v[0]), ban: un(v[1]), no: un(v[2]), name: un(v[3]),
+    unit: un(v[4]), chasi: un(v[5]), title: un(v[6]), step: un(v[7]), stepName: un(v[8]), ok: v[9] === 'O',
+    tries: v[10], answer: un(v[11]), level: un(v[12])
   }));
 }
 

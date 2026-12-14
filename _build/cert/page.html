@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{TITLE} · 교실 도구 · 초등교사 홍지희</title>
+<meta name="description" content="{INTRO}">
+<style>{CSS}</style>{HEADSNIP}
+</head><body>
+<main class="cf-main">
+<h1>🏅 {TITLE}</h1>
+<p class="sub">{INTRO}</p>
+<div class="cf-wrap">
+<div class="cf-set">
+<section class="lt-card"><h2>1. 무엇을 만들까요?</h2>
+<div class="cf-kinds" id="cfKinds" role="radiogroup" aria-label="만들 것"></div></section>
+
+<section class="lt-card"><h2>2. 우리 반 명단</h2>
+<div class="cf-row3">
+<label><span>학교</span><input class="lt-in" id="cfSchool" placeholder="예: 동그라미초등학교"></label>
+<label><span>학년</span><input class="lt-in" id="cfGrade" inputmode="numeric" placeholder="3"></label>
+<label><span>반</span><input class="lt-in" id="cfBan" placeholder="2"></label></div>
+<label class="lt-lab" for="cfNames">한 줄에 한 명씩 '번호 이름' (엑셀에서 두 칸을 복사해 붙여 넣어도 돼요)</label>
+<textarea class="lt-in" id="cfNames" rows="6" placeholder="1 김하늘&#10;2 이바다&#10;3 박구름"></textarea>
+<div class="lt-row cf-mt">
+<button class="lt-btn" type="button" id="cfFromClass">🍎 우리 반 교실에서 가져오기</button>
+<select class="lt-in cf-sel" id="cfClassSel" hidden aria-label="가져올 반"></select>
+<span class="lt-msg" id="cfRosterMsg"></span></div>
+<div class="cf-blank" id="cfBlankRow"><label>명단 없이 이름 칸을 비운 채로 <input class="lt-in" id="cfBlankN" type="number" min="1" max="100" step="1"> 장 만들기</label></div>
+</section>
+
+<section class="lt-card"><h2>3. 무엇이라고 쓸까요?</h2>
+<p class="lt-msg">종이에 들어가는 글을 위에서 아래 차례대로 모두 고칠 수 있어요. 칸을 비우면 그 줄은 빠져요.</p>
+<label class="lt-lab" for="cfTitle">① 제목</label>
+<input class="lt-in cf-w" id="cfTitle">
+<label class="lt-lab" for="cfSub">② 제목 아래 줄 <small class="cf-hint">상장은 {상}, 임명장은 {역할} 자리. 비우면 빠져요.</small></label>
+<input class="lt-in cf-w" id="cfSub">
+<div data-only="award">
+<div class="cf-row2">
+<label><span>상 이름 (모두 같을 때)</span><input class="lt-in" id="cfAward" list="cfAwardList" placeholder="예: 독서왕상"></label>
+<label><span>까닭 (모두 같을 때)</span><input class="lt-in" id="cfReason" placeholder="예: 책을 즐겨 읽으며 생각을 넓혀"></label></div>
+<datalist id="cfAwardList"></datalist></div>
+<div data-only="done"><label class="lt-lab" for="cfCourse">마친 과정</label>
+<input class="lt-in cf-w" id="cfCourse" placeholder="예: 2026학년도 방과후 체스 교실(20차시)"></div>
+<div data-only="appoint"><label class="lt-lab" for="cfRole">맡은 일 (모두 같을 때)</label>
+<input class="lt-in cf-w" id="cfRole" list="cfRoleList" placeholder="예: 학급 회장"><datalist id="cfRoleList"></datalist></div>
+
+<details class="cf-list" id="cfListBox"><summary><span id="cfListTitle">학생마다 다르게 쓰기</span> <span id="cfListCnt"></span></summary>
+<p class="lt-msg" id="cfListHelp"></p>
+<div class="lt-row cf-mt" id="cfListBtns"></div>
+<div class="cf-tbl" id="cfTbl"></div></details>
+
+<div class="cf-opt cf-mt"><span class="cf-ol">③ 이름 줄</span><div class="lt-row">
+<div class="cf-seg" id="segWho"><button type="button" data-v="1">보이기</button><button type="button" data-v="0">빼기</button></div>
+<label class="cf-noin" id="cfWhoIn">앞 글자 <input class="lt-in" id="cfWhoLb" placeholder="이름"></label></div></div>
+
+<label class="lt-lab" for="cfTpl">④ 본문 — 예시 문구 고르기 <small class="cf-hint" id="cfTplCnt"></small></label>
+<select class="lt-in cf-w" id="cfTpl"></select>
+<label class="lt-lab" for="cfBody">본문 고치기 <small class="cf-hint">Enter를 누르면 종이에서도 줄이 바뀌어요. 빈 줄은 한 줄 띄우기.</small></label>
+<textarea class="lt-in" id="cfBody" rows="7"></textarea>
+<details class="cf-keys"><summary>자리 글자 (눌러서 넣기)</summary>
+<p class="lt-msg">눌러 넣거나 그대로 적으면 학생마다 알맞은 글이 들어가요. {상을}, {역할로}, {이름이}처럼 뒤에 조사를 붙이면 받침에 맞게 바꿔요.</p>
+<div class="lt-row" id="cfKeys"></div></details>
+<div class="cf-opt cf-mt"><span class="cf-ol">글 맞춤</span><div class="cf-seg" id="segAlign"><button type="button" data-v="c">가운데</button><button type="button" data-v="l">왼쪽부터</button></div></div>
+<div class="lt-row cf-mt"><button class="lt-btn sm" type="button" id="cfBodyReset">처음 문구로 되돌리기</button></div>
+
+<label class="lt-lab" for="cfExtra">⑤ 덧붙이는 글 <small class="cf-hint">본문 아래 작은 글씨 (예: 선생님의 한마디). 비우면 빠져요.</small></label>
+<textarea class="lt-in" id="cfExtra" rows="2" placeholder="예: 늘 응원할게요!"></textarea>
+<p class="cf-hint">⑥ 날짜 · ⑦ 주는 사람은 아래에서 고쳐요. 날짜를 지우면 날짜 줄이 빠져요.</p>
+
+<div class="cf-row2 cf-mt">
+<label><span>날짜</span><input class="lt-in" id="cfDate" type="date"></label>
+<label><span>주는 사람 이름</span><input class="lt-in" id="cfGiver" placeholder="예: 홍길동"></label></div>
+<label class="lt-lab" for="cfOrg">주는 사람 소속 (비우면 학교·학년·반으로 저절로)</label>
+<input class="lt-in cf-w" id="cfOrg" placeholder="예: 동그라미초등학교 3학년 2반 담임교사">
+<div class="cf-opt cf-mt"><span class="cf-ol">상장 번호</span><div class="lt-row">
+<div class="cf-seg" id="segNo"><button type="button" data-v="0">넣지 않기</button><button type="button" data-v="1">넣기</button></div>
+<span class="cf-noin" id="cfNoIn">제 <input class="lt-in" id="cfNoPre" placeholder="2026-"> <input class="lt-in" id="cfNoStart" type="number" min="1" step="1"> 호부터</span></div></div>
+<div class="cf-opt"><span class="cf-ol">도장</span><div class="cf-seg" id="segSeal"><button type="button" data-v="0">넣지 않기</button><button type="button" data-v="1">이름 도장</button></div></div>
+<p class="lt-msg" id="cfSealMsg">이름 도장은 주는 사람 이름을 붉은 네모 안에 넣어 그려요. 학교장 이름으로 주는 공식 상장은 학교 직인을 받으세요.</p>
+</section>
+
+<section class="lt-card"><h2>4. 꾸미기</h2>
+<div class="cf-opt"><span class="cf-ol">크기</span><div class="cf-seg" id="segSize"><button type="button" data-v="p">A4 세로</button><button type="button" data-v="l">A4 가로</button><button type="button" data-v="a5">A5 (A4 한 장에 두 장)</button></div></div>
+<div class="cf-opt cf-optf"><span class="cf-ol">테두리</span><div class="cf-seg cf-frames" id="segFrame"></div></div>
+<div class="cf-opt"><span class="cf-ol">색</span><div class="cf-seg cf-colors" id="segColor"></div></div>
+<div class="cf-opt cf-optf"><span class="cf-ol">그림</span><div class="cf-seg cf-embs" id="segEmb"></div></div>
+<div class="cf-opt"><span class="cf-ol">바탕</span><div class="cf-seg" id="segFill"><button type="button" data-v="0">흰색</button><button type="button" data-v="1">옅은 색</button></div></div>
+<div class="cf-opt cf-optf"><span class="cf-ol">글꼴</span><div class="cf-seg cf-fonts" id="cfFonts"></div></div>
+<p class="lt-msg bad" id="cfFontMsg"></p>
+</section>
+</div>
+
+<div class="cf-view">
+<section class="lt-card cf-pv"><h2>미리 보기 <span class="cf-pinfo" id="cfInfo"></span></h2>
+<div class="lt-row cf-acts">
+<button class="lt-btn go" type="button" id="cfPrint">🖨️ 인쇄하기</button>
+<button class="lt-btn" type="button" id="cfPdf">📄 PDF로 저장</button><button class="lt-btn" type="button" id="cfHwpx">📝 한글(HWPX)로 저장</button>
+<span class="cf-pager"><button class="lt-btn sm" type="button" id="cfPrev" aria-label="앞 장">◀</button><span id="cfPgNo">1 / 1</span><button class="lt-btn sm" type="button" id="cfNext" aria-label="다음 장">▶</button></span></div>
+<p class="lt-msg" id="cfExpMsg" aria-live="polite"></p>
+<div class="cf-stage" id="cfStage"></div>
+<p class="lt-msg bad" id="cfWarn"></p></section>
+<section class="lt-card cf-notes"><h2>알아 두기</h2><ul class="lt-note">
+<li>인쇄 창에서 <b>배율&nbsp;100%</b>(실제 크기), <b>여백&nbsp;없음</b>으로 하세요. 테두리 안쪽에 여백이 들어 있어요.</li>
+<li>상장 종이(두꺼운 종이)에 찍을 때는 먼저 보통 종이에 한 장 찍어 보세요.</li>
+<li>글이 길면 글자가 저절로 작아져 한 장에 들어가요.</li>
+<li>PDF와 한글 파일은 쪽마다 그림 한 장이라 글자를 고칠 수 없어요. 한글 파일에는 가로 상장을 세워서 넣어요.</li>
+<li>명단은 이 기기에만 저장돼요. 함께 쓰는 컴퓨터라면 다 쓴 뒤 지워 주세요.</li></ul>
+<div class="lt-row cf-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="cfClear">명단과 설정 지우기</button></div></section>
+</div>
+</div>
+<div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a>{FOOT}</div>
+</main>
+<div id="cfPrintHost"></div>
+<script>{HWPX}</script>
+<script>{APP}</script>
+</body></html>

@@ -372,6 +372,13 @@ class Sheet:
                 zi.external_attr = 0o644 << 16
                 z.writestr(zi, data)
         os.replace(tmp, path)
+        if '활동지' in os.path.basename(path):   # 자·제목·낱말 상자·쪽 나누기 정리(2026-12-13, _build/sheets_fix/sheetfix.py)
+            import importlib.util
+            sp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '_build', 'sheets_fix', 'sheetfix.py')
+            spec = importlib.util.spec_from_file_location('sheetfix', sp)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mod.fix_file(path)
         return path
 
 

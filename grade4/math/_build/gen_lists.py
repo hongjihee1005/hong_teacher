@@ -119,8 +119,9 @@ def lessons_html(fn, les):
             f'<ol class="les-l">{items}</ol></details>\n')
 
 
-SHEET = ('<a class="card" href="sheets/{n}단원_{nb}_활동지_기본형.hwpx"><span class="tag" style="background:#1C8C7A">🖨️ 활동지</span><span class="nm">📄 기본형</span><span class="de">낱말 상자·빈칸 문장·예시로 도와줍니다</span></a>\n'
-         '<a class="card" href="sheets/{n}단원_{nb}_활동지_도전형.hwpx"><span class="tag" style="background:#2F74E0">🖨️ 활동지</span><span class="nm">📄 도전형</span><span class="de">도움을 빼고 서술형·심화 문제를 더했습니다</span></a>\n')
+SHEET = ('<a class="card" href="sheets/{n}단원_{nb}_활동지_기초형.hwpx"><span class="tag" style="background:#7A8C1C">🖨️ 활동지</span><span class="nm">📄 기초</span><span class="de">개념 따라 쓰기와 기초 문제 몇 개</span></a>\n'
+         '<a class="card" href="sheets/{n}단원_{nb}_활동지_기본형.hwpx"><span class="tag" style="background:#1C8C7A">🖨️ 활동지</span><span class="nm">📄 기본</span><span class="de">낱말 상자·빈칸 문장·예시로 도와줍니다</span></a>\n'
+         '<a class="card" href="sheets/{n}단원_{nb}_활동지_도전형.hwpx"><span class="tag" style="background:#2F74E0">🖨️ 활동지</span><span class="nm">📄 심화</span><span class="de">도움을 빼고 서술형·심화 문제를 더했습니다</span></a>\n')
 
 LES_CSS = ('\nhtml details.les{margin:12px 0 0;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:8px 16px}'
            '\nhtml details.les summary{cursor:pointer;font-weight:700;color:var(--soft);font-size:clamp(17px,1.7vw,20px)}'
@@ -157,7 +158,7 @@ def build(sem):
     body = [f'<h1>4학년 {LB} 수학 학습 자료</h1>\n',
             '<p class="sub">2022 개정 교육과정 · 교과서 차시 그대로 만든 자료입니다.<br>\n'
             '모든 차시가 <b>만져 보기 → 그려 보기 → 말해 보기 → 약속하기 → 확인하기</b> 다섯 계단과 ★도전 계단으로 되어 있어요.</p>\n',
-            '<p class="gsub">단원을 누르면 그 단원의 <b>💻 웹앱</b>과 <b>🖨️ 활동지(기본형·도전형)</b>가 나와요. <b>📋 차시 목록</b>에서 차시를 누르면 그 차시가 바로 열려요.</p>\n']
+            '<p class="gsub">단원을 누르면 그 단원의 <b>💻 웹앱</b>과 <b>🖨️ 활동지(기초·기본·심화)</b>가 나와요. <b>📋 차시 목록</b>에서 차시를 누르면 그 차시가 바로 열려요.</p>\n']
     for n, slug, nm, nb, emo in UNITS:
         tb = D[n]['tb']; fn = f'u{n}-{slug}.html'
         body.append(f'<h2>{emo} {n}단원 · {nm}</h2>\n<div class="grid">\n'
@@ -171,7 +172,7 @@ def build(sem):
                 '</div>\n')
     body.append('<h2>💡 쓰는 방법</h2>\n'
                 '<p class="gsub"><b>💻 웹앱</b> — 전자칠판이나 크롬북에서 바로 씁니다. 앞 계단을 해결해야 다음 계단이 열리고, 막히면 도움이 단서 → 낱말 → 답 따라 쓰기 세 단계로 나옵니다. 주소 끝에 <code>#3</code>처럼 차시 번호를 붙이면 그 차시가 바로 열려요.</p>\n'
-                '<p class="gsub"><b>🖨️ 활동지</b> — 흑백 인쇄용 hwpx입니다. <b>기본형</b>은 낱말 상자와 빈칸 문장으로 돕고, <b>도전형</b>은 도움을 빼고 서술형·심화를 더했습니다. 맨 뒤에 교사용 정답이 붙어 있으니 배부 전에 마지막 장을 빼세요.<br>인쇄할 때는 한글 인쇄 창의 <b>「인쇄 방식」을 「자동 인쇄」</b>로 두세요. 그것이 실제 크기입니다(「공급 용지에 맞추어」로 하면 줄어듭니다). 맨 윗줄에 10 cm 눈금자가 있으니, 처음 한 장만 뽑아 자를 대어 10 cm가 나오는지 확인하시면 됩니다.</p>\n')
+                '<p class="gsub"><b>🖨️ 활동지</b> — 흑백 인쇄용 hwpx입니다. <b>기초</b>는 개념 따라 쓰기와 기초 문제 몇 개, <b>기본</b>은 낱말 상자와 빈칸 문장으로 돕고, <b>심화</b>는 도움을 빼고 서술형·심화를 더했습니다. 맨 뒤에 교사용 정답이 붙어 있으니 배부 전에 마지막 장을 빼세요.<br>인쇄할 때는 한글 인쇄 창의 <b>「인쇄 방식」을 「자동 인쇄」</b>로 두세요. 그것이 실제 크기입니다(「공급 용지에 맞추어」로 하면 줄어듭니다).</p>\n')
     open(f'{R}/grade4/math/{TBD}/index.html', 'w', encoding='utf-8').write(
         page(R + '/grade3/math/sem1/index.html', f'4학년 {LB} 수학 · 초등교사 홍지희', None, ''.join(body)))
 
@@ -240,22 +241,21 @@ def build(sem):
 ## 반 전체 기록을 모으려면
 
 앱 하나하나는 기기에만 기록을 남깁니다. 반 전체 기록을 한곳에 모으려면
-구글 앱스 스크립트를 한 번 배포해야 합니다.
+구글 앱스 스크립트를 한 번 배포해 수학 앱에 주소를 넣으면 됩니다.
 
-1. 새 구글 시트를 만들고 **[확장 프로그램] → [Apps Script]** 를 엽니다.
-2. `../{STD}/Code.gs`를 붙여 넣고 맨 위 `TEACHER_PIN`을 선생님만 아는 숫자로 바꿉니다.
-3. **[+] → HTML** 로 {pages} 파일을 만들어 이 폴더의 HTML을 통째로 붙여 넣습니다.
-4. **[배포] → [새 배포] → 웹 앱**, 실행: 나, 액세스: 학교 도메인 내 모든 사용자.
-5. 나온 주소 뒤에 `?page={first}`처럼 붙여 학생들에게 알려 주면 됩니다.
+1. 수학 앱(아무 단원) 위 **[선생님]** 단추 → **구글 시트 연결**을 엽니다.
+2. 기록을 볼 때 쓸 비밀번호를 정하고 **코드 복사**를 누릅니다.
+3. 새 구글 시트 → **[확장 프로그램] → [Apps Script]** 에 복사한 코드를 붙여 넣고 저장합니다.
+4. **[배포] → [새 배포] → 웹 앱**, 실행: 나, 액세스 권한: 모든 사용자 → 배포합니다.
+5. 나온 웹 앱 주소(…/exec)를 그 칸에 붙여 넣고 **연결**을 누른 뒤, 화면의 **학생용 주소**(또는 QR 코드)를 학생들에게 알려 줍니다.
 
-또는 이 폴더를 GitHub Pages로 그대로 열고, 각 HTML 안의 `endpoint: ""` 에
-앱스 스크립트 배포 주소만 넣어도 됩니다.
+앱 HTML은 내려받거나 붙여 넣지 않아도 됩니다. 학생 기기는 학생용 주소로 한 번 열면 기억하고,
+3~6학년 다른 수학 앱에서도 같은 시트로 기록을 보냅니다. 같은 코드가 이 폴더의 `Code.gs`에도 있습니다.
 
 ## 인쇄할 때
 
 - 한글 인쇄 창의 **「인쇄 방식」을 「자동 인쇄」로 두세요.** 그것이 실제 크기입니다.
   「공급 용지에 맞추어」로 하면 종이에 맞춰 줄어듭니다.
-- 활동지 맨 윗줄에 **10 cm 눈금자**가 인쇄됩니다. 처음 한 장만 뽑아 자를 대어 10 cm가 나오는지 확인하면 됩니다.
   짧게 나오면 프린터 쪽 설정 문제이니, 인쇄 창의 **「설정」** 버튼에서 '용지에 맞춤'이나 '배율'을 꺼 주세요.
 {C['print_units']}
 - 각 파일 맨 뒤에 **교사용 정답**이 있습니다. 배부 전에 마지막 장을 빼고 인쇄하세요.
@@ -293,12 +293,7 @@ def build(sem):
 ''')
 
     # ---------- Code.gs ----------
-    cg = open(R + '/grade3/math/sem1-soop/Code.gs', encoding='utf-8').read()
-    lines = ''.join(f' *    - {n}단원 {nm}:{" " * max(1, 9 - len(nm))}?page={slug} (index_{slug})\n' for n, slug, nm, nb, e in UNITS)
-    cg = re.sub(r' \*    - 1단원 덧셈과 뺄셈.*?\(index_fracdec\)\n', lines, cg, flags=re.S)
-    cg = cg.replace('3학년 1학기', f'4학년 {LB}')
-    files = ', '.join(f"{slug}: 'index_{slug}'" for n, slug, nm, nb, e in UNITS)
-    cg = re.sub(r"const files = \{ hub: 'index_hub', .*?\};", "const files = { hub: 'index_hub', " + files + " };", cg)
+    cg = open(R + '/_build/mathgs/Code.gs', encoding='utf-8').read()   # 3~6학년 공용(주소만 넣으면 기록)
     open(f'{R}/grade4/math/{STD}/Code.gs', 'w', encoding='utf-8').write(cg)
 
     # ---------- 전체 안내 ----------
@@ -401,17 +396,18 @@ def build(sem):
 
 ## 6. 반 전체 기록 모으기 (Code.gs)
 
-1. 새 구글 시트를 만들고 **[확장 프로그램] → [Apps Script]** 를 엽니다.
-2. `Code.gs`를 붙여 넣고 맨 위 `TEACHER_PIN`을 선생님만 아는 숫자로 바꿉니다.
-3. **[+] → HTML** 로 {pages} 파일을 만들어 쓰려는 버전의 앱 HTML을 통째로 붙여 넣습니다(두 버전을 함께 쓰려면 스크립트를 하나 더 만드세요).
-4. **[배포] → [새 배포] → 웹 앱**, 실행: 나, 액세스: 학교 도메인 내 모든 사용자.
-5. 나온 주소 뒤에 `?page={first}`처럼 붙여 학생들에게 알려 줍니다.
+1. 수학 앱(아무 단원) 위 **[선생님]** 단추 → **구글 시트 연결**을 엽니다.
+2. 기록을 볼 때 쓸 비밀번호를 정하고 **코드 복사**를 누릅니다.
+3. 새 구글 시트 → **[확장 프로그램] → [Apps Script]** 에 복사한 코드를 붙여 넣고 저장합니다.
+4. **[배포] → [새 배포] → 웹 앱**, 실행: 나, 액세스 권한: 모든 사용자 → 배포합니다.
+5. 나온 웹 앱 주소(…/exec)를 그 칸에 붙여 넣고 **연결**을 누른 뒤, 화면의 **학생용 주소**(또는 QR 코드)를 학생들에게 알려 줍니다.
 
-또는 GitHub Pages 주소를 그대로 쓰고, 각 HTML 안의 `endpoint: ""`에 배포 주소만 넣어도 됩니다.
+앱 HTML은 내려받거나 붙여 넣지 않아도 됩니다. 학생 기기는 학생용 주소로 한 번 열면 기억하고,
+3~6학년 다른 수학 앱에서도 같은 시트로 기록을 보냅니다. 같은 코드가 이 폴더의 `Code.gs`에도 있습니다.
 
 ## 7. 인쇄
 
-한글 인쇄 창의 「인쇄 방식」을 「자동 인쇄」(실제 크기)로 두세요. 활동지 첫 줄의 10 cm 눈금자에 자를 대어 확인합니다.
+한글 인쇄 창의 「인쇄 방식」을 「자동 인쇄」(실제 크기)로 두세요.
 활동지 맨 뒤 마지막 한 장이 교사용 정답입니다. 학생용으로 뽑을 때는 그 한 장을 빼세요.
 ''')
     print('ok', sem, {n: (count(D[n]['tb']['lessons']), D[n]['st'] and count(D[n]['st']['lessons'])) for n in D})

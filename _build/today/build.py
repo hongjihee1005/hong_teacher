@@ -105,8 +105,8 @@ var $=function(s){return document.getElementById(s)};
 $('hjtq').textContent='“'+q.t+'” — '+q.w;
 $('hjte').textContent=(r.today?'오늘 · ':'곧 · ')+r.e.t;$('hjta').textContent=a.t;$('hjtm').textContent=m.t.replace(/[「」]/g,'');$('hjtb').textContent=b.t;})();'''
 strip = ('<!--hj-today--><p class="sub">오늘도 한 걸음씩, 함께 자라는 배움터예요.</p>'
- '<div class="today-strip"><a class="ts-main" href="today/index.html"><span class="ts-lab">🌟 오늘의 한 줄</span>'
- '<span class="ts-q" id="hjtq">“천 리 길도 한 걸음부터.” — 노자</span><span class="ts-go">오늘의 교실 산책 →</span></a>'
+ '<div class="today-strip"><a class="ts-main" href="today/index.html"><span class="ts-lab"><span class="ts-lt">🌟 오늘의 교실 산책</span><span class="ts-more">모두 보기 ›</span></span>'
+ '<span class="ts-q" id="hjtq">“천 리 길도 한 걸음부터.” — 노자</span></a>'
  '<div class="ts-chips">'
  '<a class="ts-chip" href="today/index.html#event"><i>📅</i><span><small>오늘의 사건</small><b id="hjte">역사 속 오늘</b></span></a>'
  '<a class="ts-chip" href="today/index.html#art"><i>🖼️</i><span><small>명화</small><b id="hjta">오늘의 그림</b></span></a>'
