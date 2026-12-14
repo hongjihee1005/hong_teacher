@@ -24,7 +24,7 @@ def fname(t): return f"w{t['no']:02d}-{t['slug']}.html"
 CSS = '''
 .ls-by{margin:-.2rem 0 .6rem;color:var(--muted,#555);font-size:.98rem}
 .ls-story{margin:.3rem 0 0;padding-left:1.4rem;display:grid;gap:.45rem}
-.ls-story li{line-height:1.65}.ls-story b{display:inline-block;min-width:5.2em;margin-right:.4rem;color:var(--hjs-ink,#5B3FA8)}
+.ls-story li{line-height:1.65}.ls-story li>b:first-child{display:inline-block;min-width:5.2em;margin-right:.4rem;color:var(--hjs-ink,#5B3FA8)}
 .ls-ask{margin:.5rem 0 0;padding:.6rem .9rem .6rem 1.8rem;border-radius:12px;background:rgba(91,63,168,.07)}
 .ls-ask li{margin:.2rem 0}
 .ws-box{border:1.4px solid #777;border-radius:3mm;margin-top:2mm}
