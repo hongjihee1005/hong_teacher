@@ -17,16 +17,16 @@ OG = ROOT / '_build' / 'origami'
 rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 
 PAGES = {
-  'capture': dict(title='화면 캡처', ico='📸',
+  'capture': dict(title='화면 캡처', ico='📸', hh='Win+Shift+S로 찍어 글자 적기', s3='이 창으로 돌아오기', s3s='글자·그리기 화면이 저절로 열려요',
       intro='Win+Shift+S로 어느 화면이든 끌어서 찍고 이 창으로 돌아오면, 찍은 그림에 바로 글자를 적거나 펜·화살표로 표시할 수 있어요.',
       note='<li>끌어서 고른 부분은 놓는 순간 캡처되어 저절로 복사돼요. 한글·PPT·패들렛 등에 바로 Ctrl+V로 붙여 넣을 수 있어요.</li>'
            '<li>캡처하면 글자·그리기 화면이 열려요. 글자(누른 곳에 적기)·펜·형광펜·네모·화살표, 색 6가지, 크기 3가지, 되돌리기가 있어요. 적은 뒤 \'그림 복사\'·\'그림 저장\'을 누르면 적은 것까지 함께 담겨요.</li>',
       foot='화면을 찍어 필요한 부분만 그림으로 저장하는 교실 도구입니다.'),
-  'zoom': dict(title='부분 확대', ico='🔍',
+  'zoom': dict(title='부분 확대', ico='🔍', hh='Win+Shift+S로 찍어 크게 보기', s3='이 창으로 돌아오기', s3s='고른 부분이 화면 가득 크게 보여요',
       intro='화면에서 보여 주고 싶은 부분을 끌어서 고르면 크게 띄워요. 다른 프로그램을 열어도 늘 맨 위에 떠 있어요.',
       note='<li>크게 띄운 창은 크롬·엣지(116 이상)에서 다른 프로그램 위에도 늘 떠 있어요. 창 가장자리를 끌어 크기를 바꾸고, 마우스 휠이나 ＋로 더 키울 수 있어요. 다른 브라우저에서는 이 창 안에서 화면 가득 크게 보여 줘요.</li><li>Win+Shift+S로 찍고 돌아왔을 때는 먼저 이 창에서 크게 보이고, \'📌 맨 위에 크게 띄우기\'를 누르면 떠 있는 창이 돼요.</li><li>크게 보기에서 \'✏️ 글자·그리기\'를 누르면 그 부분에 글자를 적거나 표시할 수 있어요.</li><li>\'움직이는 화면으로\'를 켜면 고른 부분을 실시간으로 크게 보여 줘요(동영상·실험 장면). 같은 모니터를 크게 보면 거울처럼 겹쳐 보이니, 이때는 \'띄워 두기\'로 작게 띄워 쓰거나 모니터를 두 대 쓸 때 쓰세요.</li>',
       foot='화면에서 고른 부분을 크게 보여 주는 교실 도구입니다.'),
-  'pin': dict(title='화면 띄워 두기', ico='📌',
+  'pin': dict(title='화면 띄워 두기', ico='📌', hh='Win+Shift+S로 찍어 맨 위에 띄우기', s3='돌아와서 \'📌 띄우기\' 누르기', s3s='다른 프로그램 위에 늘 떠 있어요',
       intro='화면에서 고른 부분을 그림으로 만들어, 다른 프로그램을 열어도 늘 맨 위에 떠 있게 해요.',
       note='<li>띄운 그림은 크롬·엣지(116 이상)에서 다른 프로그램 위에도 늘 떠 있어요. 한 번에 하나만 띄울 수 있고, 새로 띄우면 앞의 것은 닫혀요.</li>'
            '<li>띄운 창 위에 마우스를 올리면 ＋·－(확대), 저장, 닫기 단추가 나와요. 가장자리를 끌어 크기를 바꾸세요.</li>'
@@ -43,7 +43,7 @@ def other(key):
 
 def build(key):
     P = PAGES[key]
-    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{MODE}': key, '{OTHER}': other(key), '{NOTE}': P['note'],
+    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{MODE}': key, '{OTHER}': other(key), '{NOTE}': P['note'], '{HH}': P['hh'], '{S3}': P['s3'], '{S3S}': P['s3s'],
            '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css'),
            '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}

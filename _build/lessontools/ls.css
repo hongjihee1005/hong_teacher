@@ -73,3 +73,14 @@
 #lsMsg:empty{display:none}
 @media (max-width:760px){.ls-flow,.ls-alt{grid-template-columns:1fr}.ls-flow li+li::before{display:none}}
 .ls-alt .ls-tile{align-items:flex-start!important;text-align:left!important;justify-content:flex-start!important}.ls-alt .ls-tile>*{text-align:left!important}
+
+/* 띄워 두기: 방금 찍은 그림 판 */
+.ls-ready{border:2px solid var(--acc,#1A2E50)}
+.ls-ready h2{margin:0 0 10px}
+.ls-rbox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+.ls-rbox canvas{width:100%;max-height:300px;object-fit:contain;background:#E9E7E1;border-radius:10px;display:block}
+.ls-rbtns{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.ls-ready.ls-flash{animation:lsfl 1s ease}
+@keyframes lsfl{0%{box-shadow:0 0 0 6px rgba(43,74,124,.45)}100%{box-shadow:0 0 0 0 rgba(43,74,124,0)}}
+@media (prefers-reduced-motion:reduce){.ls-ready.ls-flash{animation:none}}
+@media (max-width:760px){.ls-rbox{grid-template-columns:1fr}}

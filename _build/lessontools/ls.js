@@ -496,12 +496,26 @@
           c.getContext('2d').drawImage(bm, 0, 0);
           shot = c; fromLive = false; sel = { x: 0, y: 0, w: c.width, h: c.height };
           if (MODE === 'zoom') zoomOpen();
-          else { openEd(false); if (MODE === 'pin') toast('📌 아래 \'띄워 두기\'를 누르면 맨 위에 떠 있어요'); else toast('✏️ 방금 찍은 그림이에요 · 글자를 적어 보세요'); }
+          else if (MODE === 'pin') ready(c);
+          else { openEd(false); toast('✏️ 방금 찍은 그림이에요 · 글자를 적어 보세요'); }
         });
       });
     }).catch(function (e) {
       if (e && e.name === 'NotAllowedError') { clipOn = false; localStorage.removeItem(KEY); clipUi(); cmsg('클립보드 보기가 막혀 있어요. 주소창 왼쪽 자물쇠 → \'클립보드\'를 허용으로 바꾼 뒤 다시 켜 주세요.', 'bad'); }
     }).then(function () { reading = false; });
+  }
+  // 띄워 두기: 찍어 온 그림을 쪽 맨 위 판에 보여 주고, 누르면 띄움(PIP는 누름이 있어야 열림)
+  function ready(c) {
+    var R = $('#lsReady'); if (!R) { openEd(false); return; }
+    var rc = $('#lsRc'); rc.width = c.width; rc.height = c.height; rc.getContext('2d').drawImage(c, 0, 0);
+    R.hidden = false; R.classList.remove('ls-flash'); void R.offsetWidth; R.classList.add('ls-flash');
+    R.scrollIntoView({ block: 'start', behavior: 'smooth' }); $('#lsRPin').focus({ preventScroll: true });
+  }
+  if ($('#lsRPin')) {
+    var useR = function () { var rc = $('#lsRc'), c = document.createElement('canvas'); c.width = rc.width; c.height = rc.height; c.getContext('2d').drawImage(rc, 0, 0); shot = c; fromLive = false; sel = { x: 0, y: 0, w: c.width, h: c.height }; return c; };
+    $('#lsRPin').onclick = function () { pin(false, useR()); };
+    $('#lsREd').onclick = function () { useR(); openEd(false); };
+    $('#lsRX').onclick = function () { $('#lsReady').hidden = true; };
   }
   if ($('#lsClipOn')) {
     $('#lsClipOn').onclick = function () {
