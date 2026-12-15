@@ -203,6 +203,7 @@
   function copy(btn, c, quiet) {
     c = c || crop();
     if (!(navigator.clipboard && window.ClipboardItem)) { if (!quiet) alert('이 브라우저에서는 그림 복사가 안 돼요. \'그림 저장\'을 쓰세요.'); return; }
+    own = { w: c.width, h: c.height };
     navigator.clipboard.write([new ClipboardItem({ 'image/png': blobOf(c) })]).then(function () {
       if (quiet) { toast('📋 복사했어요 · 한글·PPT 등에 Ctrl+V로 붙여 넣으세요'); return; }
       var o = btn.textContent; btn.textContent = '✔ 복사했어요'; setTimeout(function () { btn.textContent = o; }, 1500);
@@ -444,6 +445,75 @@
   if (!canShare()) {
     $('#lsGo').disabled = true; [].forEach.call(document.querySelectorAll('[data-wait]'), function (b) { b.disabled = true; });
     $('#lsState').textContent = '이 기기에서는 화면 연결이 안 돼요 · 아래 \'그림 붙여 넣기\'를 쓰세요';
+  }
+  /* ---------- Win+Shift+S 잇기: 돌아오면 클립보드 그림을 저절로 ---------- */
+  var own = null, sig = null, clipOn = false, reading = false, KEY = 'hj-lsclip';
+  function cmsg(t) { var st = $('#lsClipSt'); st.textContent = t; st.className = 'ls-state bad'; }
+  function canClip() { return !!(navigator.clipboard && navigator.clipboard.read && window.isSecureContext !== false); }
+  function sigOf(b) {
+    return b.arrayBuffer().then(function (ab) {
+      var u = new Uint8Array(ab), h = 2166136261, st = Math.max(1, Math.floor(u.length / 4096));
+      for (var i = 0; i < u.length; i += st) { h ^= u[i]; h = Math.imul(h, 16777619); }
+      return u.length + ':' + (h >>> 0);
+    });
+  }
+  function readClip() {
+    return navigator.clipboard.read().then(function (items) {
+      for (var i = 0; i < items.length; i++) {
+        var t = items[i].types.filter(function (x) { return x.indexOf('image/') === 0; })[0];
+        if (t) return items[i].getType(t);
+      }
+      return null;
+    });
+  }
+  function clipUi() {
+    var st = $('#lsClipSt'), b = $('#lsClipOn');
+    if (!st) return;
+    if (!canClip()) { st.textContent = '이 브라우저에서는 저절로 가져오기가 안 돼요 · 찍은 뒤 이 창에서 Ctrl+V를 누르세요'; b.hidden = true; return; }
+    st.textContent = clipOn ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '꺼져 있어요';
+    st.className = 'ls-state' + (clipOn ? ' on' : '');
+    b.textContent = clipOn ? '끄기' : '✅ 켜기';
+    b.classList.toggle('go', !clipOn);
+  }
+  function check(baseline) {
+    if (!clipOn || reading || document.hidden || !document.hasFocus()) return;
+    if (!$('#lsSel').hidden || !$('#lsEd').hidden || !$('#lsZoom').hidden) return;
+    reading = true;
+    readClip().then(function (b) {
+      if (!b) { if (baseline) sig = 'none'; return; }
+      return sigOf(b).then(function (g) {
+        if (g === sig) return;
+        var first = sig === null; sig = g;
+        if (baseline || first) return;
+        return createImageBitmap(b).then(function (bm) {
+          if (own && own.w === bm.width && own.h === bm.height) { own = null; return; }   // 이 쪽에서 복사한 것
+          var c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+          c.getContext('2d').drawImage(bm, 0, 0);
+          shot = c; fromLive = false; sel = { x: 0, y: 0, w: c.width, h: c.height };
+          if (MODE === 'zoom') zoomOpen();
+          else { openEd(false); if (MODE === 'pin') toast('📌 아래 \'띄워 두기\'를 누르면 맨 위에 떠 있어요'); else toast('✏️ 방금 찍은 그림이에요 · 글자를 적어 보세요'); }
+        });
+      });
+    }).catch(function (e) {
+      if (e && e.name === 'NotAllowedError') { clipOn = false; localStorage.removeItem(KEY); clipUi(); cmsg('클립보드 보기가 막혀 있어요. 주소창 왼쪽 자물쇠 → \'클립보드\'를 허용으로 바꾼 뒤 다시 켜 주세요.', 'bad'); }
+    }).then(function () { reading = false; });
+  }
+  if ($('#lsClipOn')) {
+    $('#lsClipOn').onclick = function () {
+      if (clipOn) { clipOn = false; localStorage.removeItem(KEY); clipUi(); return; }
+      readClip().then(function (b) {
+        clipOn = true; localStorage.setItem(KEY, '1'); clipUi();
+        return b ? sigOf(b).then(function (g) { sig = g; }) : (sig = 'none');
+      }).catch(function (e) {
+        cmsg(e && e.name === 'NotAllowedError' ? '클립보드 보기를 허용해야 쓸 수 있어요. 주소창 왼쪽 자물쇠 → \'클립보드\' → 허용.' : '클립보드를 읽지 못했어요. (' + (e && e.message || e) + ')', 'bad');
+      });
+    };
+    clipOn = canClip() && localStorage.getItem(KEY) === '1';
+    clipUi();
+    if (clipOn) setTimeout(function () { check(true); }, 300);
+    window.addEventListener('focus', function () { setTimeout(check, 250); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 250); });
+    setInterval(check, 1200);
   }
   window.LSTEST = { useCanvas: function (c) { shot = c; fromLive = false; sel = null; openSel(); } };
 })();

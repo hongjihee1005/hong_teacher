@@ -109,6 +109,9 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 
 .ls-big{font-size:20px;min-height:58px;padding:0 28px}
 .ls-conrow{margin-top:6px;align-items:center}
+.ls-rec{font-size:14px;background:var(--ok,#18A558);color:#fff;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.ls-steps{margin:0 0 14px;padding-left:22px;line-height:1.85;font-size:17px}
+.ls-state.bad{color:var(--bad,#C62828)}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2516,13 +2519,19 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#m5h):not(#m5i):not(#m5j):not(#m5k):not(#m5l):not(#m5m):not(#m5n):not(#m5o) .hs-stage .hs-ask{font-size:19px!important}
 html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#m5h):not(#m5i):not(#m5j):not(#m5k):not(#m5l):not(#m5m):not(#m5n):not(#m5o)[data-hjsubj] #stage p.lead{font-size:21px!important}
 }
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAALAAA8AAAAABPQAAAJnAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBKBEICoJsglwBNgIkAxQLDgAEIAU4ByAXJBgOG9EDCB6JcazIRghUL0QQb/f/VZ+ZK34LKzJ1ikwprPRlSzWSHCWoYv2fuBloiwLrouUUrUFZlxXYBEnDQsomjmVj/tMDveD727xWj3pkRDK3Xp7eIFA12FCxeu3m3cpy+D8grw6IexUozCrcRwztJdlnTk7dequQIovUgWvRkmuHl+Wu27ZtneXDG/8vnflfnZYVvyBA+n4MVxFCWaC3wGDpklNOvTAgyZCkuJf0NMiRYTTRDpMeislU/UBuPqrKkjS8Ma73pMH/tf4Pf/PdL59//3FP/Cw4qA7ZTC/UxEETjOtNkzFpME3Ofy2KJH6ND6QgxP9VQRHUUcQ5eAqQAyAk2aB2u93tXnb7p3svfziu++yz2h2f7DlyxUvR/Ylrl1/68Uk3RlwhQO0Kl8uu/bh6+Ub76IB9WL389vfjP8CystYdn8V1n07dfZ/mbWYnHtp3f9jAVjrl5NS8/WPXfjJzxO6Nl+7ru6b3rLeevGzJyacuWWpLHOi39rkly2/8s+fQzAXLT1229PTl2/7eOXfn2n0e27X6uGNXKX625p91rNXHHrta8dNVxx63+qzt271jVHckW6M6o66skSNGFdgQ8uiuVccdV9aOwSM0Z9N1w+q3vPrNFy/O6h7sPP4wvbeee+j4W9qPXLqonaLnHTqOVRk+4QAQyOK269tjWot/LdfK4JtP5pwSm/31n8rU4tsoSyD4S6M6HgL8lVTmKHnW41QiTIg8coEXzZalBKpLhspEXpE0yf5rUNe000lOcZEzHed8+5zkNKc41YUyIP/aDciM9tuMIo+8MlqoAdhpf+n9CYocAAA=) format('woff2');unicode-range:U+2714,U+2b1c,U+1f501}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+23f1,U+2702,U+270f,U+1f4be,U+1f4cb,U+1f4cc,U+1f50d,U+1f58d}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAS4AA8AAAAAByAAAARgAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgB4EQgKh1SGaAE2AiQDDgsKAAQgBTgHIBckGAobowVRVG7yID8SY2fIYa2XwlSZSlv58HT7/txm4tQjsc0T0a5rDYSv+qDivwEP8gIPnJO3xhKJZh1tr2i9XWhAJ+0A+bFARteLX7dhmlwOR45RS+0A/wAIABFsYAeSkpZTCAFoAPgfAADQIpqsBBfgBnM3AcTOtlAaNHOMxPpcDqEIxwAIOAAEWJsulaYj4T/9//md/4mBR0V+AUAAEvxOtQOEICAQ0IDJiA04Iy2tgyShn6IKh6yE4FdBAvSAAuAyiyJF/URpCqI8DQe0R4MAJ3CMSfJTdb+YgJAeAFC4w/NAQH75gw9wQH696keNPPn/AgDgVwEAI4BkAEQHYA78QaIQNxOBWKxH0/YOJjRNm/zoaNAkV5MJmYYxLDKQXwXHEAY8Pxmz15gJxQ1CxETCb+so2XWRqIRRqLBZpWg8SjcmkWk0JUXKCqhUWEWjIbLlTnFB0TMVE6CMl8u36TIo2XCBUXTPOD+ZkSiAlesNVDe1lPX0ltUXVtQVt9SWF9aX1Up65NcJKWEU1wBXRc1EUlg2MTE2LlcTmfVmItvhPig1jEIFFvu2ERtNDnWURXL1cyBzwn09QUeijIL8Jv6WY5g9WCf/qFitLi5RqYpUHzKKc/dGJybGx5J3jIVGY2S1kf5Ak/1FRwofKlPuKivkcWefE9mNkpNtHzyzufAMnorkbkf906+Wye48cd3yglFY7tAwkCvjChKrqpPAnZdUVZ0ocZD6Ob7vWPsb+1tiMVuc5KRzHN8JR51T0s/sz4k/sj/W4uOnK6TFUXcI/CB8Wlu9/0C1dnpBy6fnDg15WoyVOSsWzjndsnC+Vjdv4SK29jztwtmRN48WTQr3aWJettfPmfJekTtdpT1w4L3qaUnVpoqKzdV1DTvmeDlLo9vPehjUbSou29RYXb55U0XmrwUdLOvJsh22Ay9zdWdZ9wdZn4zqT0u2zdtn99G+0DXjStWxYIuClrsZjuuqhcbn/sv5fe7rTuxtCrYwNI+RDa6/Lxk1N7TQZrJnR6X4swACh3kJEGtW3yl1cU12df1pwMriP7dbeZqnSyTmaV5WsrBvzfUz3ClPZ8eEDxPsMo2KbK3XOnXqmeoKTHlmXQb60SZCrw0ORlvzOswdrvx4e49ZxYbkjoAzYcUMI60QX4/uCVqbTBesT1ltXGhinFtqus2kaC49lgA029RGzVXgRhXO4tuls+zBzQfN34yx7AL+oyptILW54D9MU9Ie6rDvHCvU25b9vbQCWTRP38nKwX7zR2kmEXnSCP/cyC31S/2cvG1sWt3NR1aFOKxweUU5rds0LF1l47x25ZzQwHVNb0UBAEAAUGRJlCKpu0Y/5lcBIwAAaFWhLbp8539HhYt5TwEIwIlz/G0iIg8cx04zAd5hivoCrcAe/1+VBjQOQpTBHOj7OLADBUILwYEeMOsQQAz9k/loQguG0Ik69KMETWhDC1oxCAoAAPo9zAOnicFZNRGa0EIXEA/BapxS/kscAAA=) format('woff2');unicode-range:U+1f4f8,U+1f5bc}</style><!--/hj-emfont--></head><body data-mode="pin">
+</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAMUAA8AAAAABZAAAAK8AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBPBEICoNwg0oBNgIkAxYLEAAEIAU4ByAXJBgQG1cEUZQLxgmCHwt2rBVuPYwOCKLe7v97zu4VH4FvM4Mrh5Upo4oaO/6nv/mgb1FgXbRQIluDsmEDbCzgsMgCK+wCqvMNEiYYf9Fv7mqvPYixTs6S9nYDAlgJJRyprW/ZETM6wH8AQLcGyVoMYMgxbAMJbxPaYwYrr91lUKKJamAuAsXcSDOLGtq0aaAy0vHfNPKfHUwj5QsgAPB2IBILgmBGAF8ECEVNGTJ0ogAoNEChZC2oEwDogAbEojQD0RAwpWH9BJ1KwI4ZhR7pSDAk+KaE/nP9B/ju9Zf/fvBePiMYZId0xTGGtQ4QkmAAaCTBF6CTlFCAgfxz8VDIV3kEGBHkP1YATAA4ATOwFfgCAOgAAIBCUGjuoBC32z3Z6x20/JHMmPfYNmPFQ6bNfWCdvqJmxjGZ98i6/Eri1O67fe0Bc4N67Xo47SDsPH23KHhsizv1mnHe937I3MqpD25Jxb6/oO9Zpy+/03yXG9JcKx7LvEfpHbdRk05tYI8u26WkXGrIYOV8PPLwQIfafn1rMD6e/6Gj+lLbt28txkc1ffvVtpyXUrupZODxR5klbduWRm4vyop5c/D7s4as9ML2HQp9O/z48LQph+yojs1Tu/jX+eZc35taUTZ4aFl589RuAfWnyyoX/nzXI7uocmhF+fDKNr/b57ev70L1R7VtayNivNE4iPHEbAXRUTEByeXY36GmX7+wqE/tqLZrWsyLsC+59PLpuRxvd8/x3Y2+rcf26L/EvW9qiRtS43r0k9SgN+gGAAJosqxfh4HePq7Sr2abGYCXD/OG+Llf/w5b0o03SMCMgrD2Ga41kQL8ajNjeLr2jqEoNBCdJbroCGMiF61DkDlFOBqiW1A4Af1WATtO2jOIIUxiJP0YTxcGMYwhDGUiGgDoL1iAeOJOruRpt8RmsIQIVVfTnYGIDgA=) format('woff2');unicode-range:U+2705,U+2714,U+2b1c,U+1f501}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+23f1,U+2702,U+270f,U+1f4be,U+1f4cb,U+1f4cc,U+1f50d,U+1f58d}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAS4AA8AAAAAByAAAARgAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgB4EQgKh1SGaAE2AiQDDgsKAAQgBTgHIBckGAobowVRVG7yID8SY2fIYa2XwlSZSlv58HT7/txm4tQjsc0T0a5rDYSv+qDivwEP8gIPnJO3xhKJZh1tr2i9XWhAJ+0A+bFARteLX7dhmlwOR45RS+0A/wAIABFsYAeSkpZTCAFoAPgfAADQIpqsBBfgBnM3AcTOtlAaNHOMxPpcDqEIxwAIOAAEWJsulaYj4T/9//md/4mBR0V+AUAAEvxOtQOEICAQ0IDJiA04Iy2tgyShn6IKh6yE4FdBAvSAAuAyiyJF/URpCqI8DQe0R4MAJ3CMSfJTdb+YgJAeAFC4w/NAQH75gw9wQH696keNPPn/AgDgVwEAI4BkAEQHYA78QaIQNxOBWKxH0/YOJjRNm/zoaNAkV5MJmYYxLDKQXwXHEAY8Pxmz15gJxQ1CxETCb+so2XWRqIRRqLBZpWg8SjcmkWk0JUXKCqhUWEWjIbLlTnFB0TMVE6CMl8u36TIo2XCBUXTPOD+ZkSiAlesNVDe1lPX0ltUXVtQVt9SWF9aX1Up65NcJKWEU1wBXRc1EUlg2MTE2LlcTmfVmItvhPig1jEIFFvu2ERtNDnWURXL1cyBzwn09QUeijIL8Jv6WY5g9WCf/qFitLi5RqYpUHzKKc/dGJybGx5J3jIVGY2S1kf5Ak/1FRwofKlPuKivkcWefE9mNkpNtHzyzufAMnorkbkf906+Wye48cd3yglFY7tAwkCvjChKrqpPAnZdUVZ0ocZD6Ob7vWPsb+1tiMVuc5KRzHN8JR51T0s/sz4k/sj/W4uOnK6TFUXcI/CB8Wlu9/0C1dnpBy6fnDg15WoyVOSsWzjndsnC+Vjdv4SK29jztwtmRN48WTQr3aWJettfPmfJekTtdpT1w4L3qaUnVpoqKzdV1DTvmeDlLo9vPehjUbSou29RYXb55U0XmrwUdLOvJsh22Ay9zdWdZ9wdZn4zqT0u2zdtn99G+0DXjStWxYIuClrsZjuuqhcbn/sv5fe7rTuxtCrYwNI+RDa6/Lxk1N7TQZrJnR6X4swACh3kJEGtW3yl1cU12df1pwMriP7dbeZqnSyTmaV5WsrBvzfUz3ClPZ8eEDxPsMo2KbK3XOnXqmeoKTHlmXQb60SZCrw0ORlvzOswdrvx4e49ZxYbkjoAzYcUMI60QX4/uCVqbTBesT1ltXGhinFtqus2kaC49lgA029RGzVXgRhXO4tuls+zBzQfN34yx7AL+oyptILW54D9MU9Ie6rDvHCvU25b9vbQCWTRP38nKwX7zR2kmEXnSCP/cyC31S/2cvG1sWt3NR1aFOKxweUU5rds0LF1l47x25ZzQwHVNb0UBAEAAUGRJlCKpu0Y/5lcBIwAAaFWhLbp8539HhYt5TwEIwIlz/G0iIg8cx04zAd5hivoCrcAe/1+VBjQOQpTBHOj7OLADBUILwYEeMOsQQAz9k/loQguG0Ik69KMETWhDC1oxCAoAAPo9zAOnicFZNRGa0EIXEA/BapxS/kscAAA=) format('woff2');unicode-range:U+1f4f8,U+1f5bc}</style><!--/hj-emfont--></head><body data-mode="pin">
 <main>
 <h1>📌 화면 띄워 두기</h1>
 <p class="sub">화면에서 고른 부분을 그림으로 만들어, 다른 프로그램을 열어도 늘 맨 위에 떠 있게 해요.</p>
 <nav class="ls-other" aria-label="다른 교실 도구"><a href="capture.html">📸 화면 캡처</a><a href="zoom.html">🔍 부분 확대</a><b aria-current="page">📌 화면 띄워 두기</b></nav>
-<section class="lt-card ls-main"><h2>끌어서 고르기</h2>
-<div class="lt-row"><button class="lt-btn go ls-big" type="button" id="lsGo">✂️ 화면 끌어서 고르기</button></div>
+<section class="lt-card ls-main"><h2>Win+Shift+S로 찍기 <small class="ls-rec">추천</small></h2>
+<ol class="ls-steps"><li>아래 <b>'켜기'</b>를 한 번 누르고, 브라우저가 묻으면 <b>'허용'</b>을 누르세요. (처음 한 번만)</li>
+<li>어느 화면에서든 <b>Win+Shift+S</b>를 누르고 찍을 부분을 <b>끌어서 고르세요</b>.</li>
+<li>이 창으로 돌아오면 찍은 그림이 <b>저절로 펼쳐져요</b>. 글자·펜·화살표를 넣으세요.</li></ol>
+<div class="lt-row"><button class="lt-btn go ls-big" type="button" id="lsClipOn">✅ 켜기</button><span class="ls-state" id="lsClipSt">꺼져 있어요</span></div>
+<p class="ls-tip">이 쪽을 열어 두어야 해요(다른 탭 뒤에 있어도 돼요). 크롬북은 <b>Ctrl+Shift+창 보기 키</b>로 찍으세요.</p></section>
+<section class="lt-card"><h2>브라우저로 화면 골라 찍기</h2>
+<div class="lt-row"><button class="lt-btn go" type="button" id="lsGo">✂️ 화면 끌어서 고르기</button></div>
 <p class="ls-tip"><b>처음 한 번</b>은 어떤 화면을 찍을지 고르는 창이 떠요. 찍고 싶은 <b>프로그램 창</b>(교과서 뷰어·PPT·한글 등)이나 <b>탭</b>을 고르고 '공유'를 누르면, 그 화면이 바로 펼쳐져요. 그 위를 <b>끌어서 네모로 고르면 끝</b>이에요.<br>그 뒤로는 이 단추를 누를 때마다 바로 펼쳐져요.</p>
 <div class="lt-row ls-conrow"><span class="ls-state" id="lsState">아직 찍을 화면을 고르지 않았어요</span><button class="lt-btn" type="button" id="lsCon" hidden>🔁 다른 화면 고르기</button><button class="lt-btn" type="button" id="lsOff" hidden>연결 끊기</button></div>
 <p class="lt-msg" id="lsMsg" role="status"></p></section>
@@ -2767,6 +2776,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
   function copy(btn, c, quiet) {
     c = c || crop();
     if (!(navigator.clipboard && window.ClipboardItem)) { if (!quiet) alert('이 브라우저에서는 그림 복사가 안 돼요. \'그림 저장\'을 쓰세요.'); return; }
+    own = { w: c.width, h: c.height };
     navigator.clipboard.write([new ClipboardItem({ 'image/png': blobOf(c) })]).then(function () {
       if (quiet) { toast('📋 복사했어요 · 한글·PPT 등에 Ctrl+V로 붙여 넣으세요'); return; }
       var o = btn.textContent; btn.textContent = '✔ 복사했어요'; setTimeout(function () { btn.textContent = o; }, 1500);
@@ -3008,6 +3018,75 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
   if (!canShare()) {
     $('#lsGo').disabled = true; [].forEach.call(document.querySelectorAll('[data-wait]'), function (b) { b.disabled = true; });
     $('#lsState').textContent = '이 기기에서는 화면 연결이 안 돼요 · 아래 \'그림 붙여 넣기\'를 쓰세요';
+  }
+  /* ---------- Win+Shift+S 잇기: 돌아오면 클립보드 그림을 저절로 ---------- */
+  var own = null, sig = null, clipOn = false, reading = false, KEY = 'hj-lsclip';
+  function cmsg(t) { var st = $('#lsClipSt'); st.textContent = t; st.className = 'ls-state bad'; }
+  function canClip() { return !!(navigator.clipboard && navigator.clipboard.read && window.isSecureContext !== false); }
+  function sigOf(b) {
+    return b.arrayBuffer().then(function (ab) {
+      var u = new Uint8Array(ab), h = 2166136261, st = Math.max(1, Math.floor(u.length / 4096));
+      for (var i = 0; i < u.length; i += st) { h ^= u[i]; h = Math.imul(h, 16777619); }
+      return u.length + ':' + (h >>> 0);
+    });
+  }
+  function readClip() {
+    return navigator.clipboard.read().then(function (items) {
+      for (var i = 0; i < items.length; i++) {
+        var t = items[i].types.filter(function (x) { return x.indexOf('image/') === 0; })[0];
+        if (t) return items[i].getType(t);
+      }
+      return null;
+    });
+  }
+  function clipUi() {
+    var st = $('#lsClipSt'), b = $('#lsClipOn');
+    if (!st) return;
+    if (!canClip()) { st.textContent = '이 브라우저에서는 저절로 가져오기가 안 돼요 · 찍은 뒤 이 창에서 Ctrl+V를 누르세요'; b.hidden = true; return; }
+    st.textContent = clipOn ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '꺼져 있어요';
+    st.className = 'ls-state' + (clipOn ? ' on' : '');
+    b.textContent = clipOn ? '끄기' : '✅ 켜기';
+    b.classList.toggle('go', !clipOn);
+  }
+  function check(baseline) {
+    if (!clipOn || reading || document.hidden || !document.hasFocus()) return;
+    if (!$('#lsSel').hidden || !$('#lsEd').hidden || !$('#lsZoom').hidden) return;
+    reading = true;
+    readClip().then(function (b) {
+      if (!b) { if (baseline) sig = 'none'; return; }
+      return sigOf(b).then(function (g) {
+        if (g === sig) return;
+        var first = sig === null; sig = g;
+        if (baseline || first) return;
+        return createImageBitmap(b).then(function (bm) {
+          if (own && own.w === bm.width && own.h === bm.height) { own = null; return; }   // 이 쪽에서 복사한 것
+          var c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+          c.getContext('2d').drawImage(bm, 0, 0);
+          shot = c; fromLive = false; sel = { x: 0, y: 0, w: c.width, h: c.height };
+          if (MODE === 'zoom') zoomOpen();
+          else { openEd(false); if (MODE === 'pin') toast('📌 아래 \'띄워 두기\'를 누르면 맨 위에 떠 있어요'); else toast('✏️ 방금 찍은 그림이에요 · 글자를 적어 보세요'); }
+        });
+      });
+    }).catch(function (e) {
+      if (e && e.name === 'NotAllowedError') { clipOn = false; localStorage.removeItem(KEY); clipUi(); cmsg('클립보드 보기가 막혀 있어요. 주소창 왼쪽 자물쇠 → \'클립보드\'를 허용으로 바꾼 뒤 다시 켜 주세요.', 'bad'); }
+    }).then(function () { reading = false; });
+  }
+  if ($('#lsClipOn')) {
+    $('#lsClipOn').onclick = function () {
+      if (clipOn) { clipOn = false; localStorage.removeItem(KEY); clipUi(); return; }
+      readClip().then(function (b) {
+        clipOn = true; localStorage.setItem(KEY, '1'); clipUi();
+        return b ? sigOf(b).then(function (g) { sig = g; }) : (sig = 'none');
+      }).catch(function (e) {
+        cmsg(e && e.name === 'NotAllowedError' ? '클립보드 보기를 허용해야 쓸 수 있어요. 주소창 왼쪽 자물쇠 → \'클립보드\' → 허용.' : '클립보드를 읽지 못했어요. (' + (e && e.message || e) + ')', 'bad');
+      });
+    };
+    clipOn = canClip() && localStorage.getItem(KEY) === '1';
+    clipUi();
+    if (clipOn) setTimeout(function () { check(true); }, 300);
+    window.addEventListener('focus', function () { setTimeout(check, 250); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 250); });
+    setInterval(check, 1200);
   }
   window.LSTEST = { useCanvas: function (c) { shot = c; fromLive = false; sel = null; openSel(); } };
 })();
