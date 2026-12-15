@@ -89,6 +89,22 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 #lsCount{position:fixed;right:24px;bottom:24px;z-index:210;min-width:120px;padding:16px 22px;border-radius:20px;background:#0F1C33;color:#fff;font-size:40px;font-weight:800;line-height:1;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 #lsCount[hidden]{display:none}
 #lsCount small{display:block;font-size:15px;font-weight:700;margin-top:6px;opacity:.85}
+.ls-etop{align-items:flex-start}
+.ls-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ls-ov .ls-tools button{min-height:40px;padding:0 12px;font-size:15px}
+.ls-ov .ls-tools button.on{background:#fff;color:#0F1C33;border-color:#fff}
+.ls-ti{font:900 18px/1 Georgia,serif;margin-right:2px}
+.ls-sep{width:1px;height:28px;background:rgba(255,255,255,.3);margin:0 4px}
+.ls-cols{display:inline-flex;gap:6px}
+.ls-ov .ls-tools .ls-col{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.5)}
+.ls-ov .ls-tools .ls-col.on{background:var(--c);outline:3px solid #fff;outline-offset:2px}
+.ls-estage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;padding:10px}
+.ls-estage canvas{max-width:100%;max-height:100%;display:block;cursor:text;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.ls-estage.draw canvas{cursor:crosshair}
+#lsTx{position:absolute;z-index:3;min-width:6em;font-weight:800;line-height:1.25;padding:2px 4px;background:rgba(255,255,255,.85);border:2px dashed #1F5FD1;border-radius:6px;resize:none;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;outline:0}
+#lsTx[hidden]{display:none}
+.ls-ehint{flex-basis:100%;text-align:center;font-size:14px;opacity:.8}
+.ls-toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:230;background:#1F7A4D;color:#fff;font-weight:700;font-size:16px;padding:10px 18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 @media print{.ls-ov,#lsCount{display:none!important}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
@@ -2497,7 +2513,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#m5h):not(#m5i):not(#m5j):not(#m5k):not(#m5l):not(#m5m):not(#m5n):not(#m5o) .hs-stage .hs-ask{font-size:19px!important}
 html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#m5h):not(#m5i):not(#m5j):not(#m5k):not(#m5l):not(#m5m):not(#m5n):not(#m5o)[data-hjsubj] #stage p.lead{font-size:21px!important}
 }
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAI4AA8AAAAAA+gAAAHhAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBMEQgKgUSBVQE2AiQDEgsMAAQgBTgHIBckGAwb6gIAHgl27Mha3TnmeHh+Hd+5b2ZBM22F6oYORbP+tlTr7S3OC9b/dwbaC/jm3MLaadleGNgHH9hUrtsvntpEBuWNk4aY+tVL9IJAcTXVFgMHj5yoqBz+/wfkxavFCYUo1KHQSaJ2dmTPLE7lS5YplCKLlHgvsrduUY1DxowZom/dUv/KFFn5ryTqd+ILAiiyEnUVE0JRgYoCNaUtS5ZuDEgyJClOkC6BhAwVZQIV5bqiuKKSVLdUk4otav4r8/8/de27L8/fPy6IBfgQzrw4KoVAZuhRtwiQw9aQapQtu+3408nbz8W+Z89K9GTSrB03NXxib9+tjxcdu7CjEgLb9j4uTpE/2pQPi3P8/qIH7etNHL51SuVBFTvcutCyT6/FS3v1bk9MqzL4aq++B38WzGjfre/SPr2X9x3ze3zn8YOnuDhh4Ly5AxR+JptXzTVw7tyBCj8dMHfewFVjxy5Bg/L18Q3KNTCA+vUaKPxMnQcCWRxLFV8OnVOm59eiJYqCN086LYljv/4Va134NopKIPgwV7ypA/lVVdSk5FmBpSJnTeQChdS9p4ShpLZM5MUkpalDUDI+crxFlthkpXnWm2KRZZZYaqMMyF87gCLKvlgr8siLNRQwijdNU4vcH8YDAA==) format('woff2');unicode-range:U+2714,U+2b1c}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+23f1,U+2702,U+1f4be,U+1f4cb,U+1f4cc,U+1f50d,U+1f5a5}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAS4AA8AAAAAByAAAARgAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgB4EQgKh1SGaAE2AiQDDgsKAAQgBTgHIBckGAobowVRVG7yID8SY2fIYa2XwlSZSlv58HT7/txm4tQjsc0T0a5rDYSv+qDivwEP8gIPnJO3xhKJZh1tr2i9XWhAJ+0A+bFARteLX7dhmlwOR45RS+0A/wAIABFsYAeSkpZTCAFoAPgfAADQIpqsBBfgBnM3AcTOtlAaNHOMxPpcDqEIxwAIOAAEWJsulaYj4T/9//md/4mBR0V+AUAAEvxOtQOEICAQ0IDJiA04Iy2tgyShn6IKh6yE4FdBAvSAAuAyiyJF/URpCqI8DQe0R4MAJ3CMSfJTdb+YgJAeAFC4w/NAQH75gw9wQH696keNPPn/AgDgVwEAI4BkAEQHYA78QaIQNxOBWKxH0/YOJjRNm/zoaNAkV5MJmYYxLDKQXwXHEAY8Pxmz15gJxQ1CxETCb+so2XWRqIRRqLBZpWg8SjcmkWk0JUXKCqhUWEWjIbLlTnFB0TMVE6CMl8u36TIo2XCBUXTPOD+ZkSiAlesNVDe1lPX0ltUXVtQVt9SWF9aX1Up65NcJKWEU1wBXRc1EUlg2MTE2LlcTmfVmItvhPig1jEIFFvu2ERtNDnWURXL1cyBzwn09QUeijIL8Jv6WY5g9WCf/qFitLi5RqYpUHzKKc/dGJybGx5J3jIVGY2S1kf5Ak/1FRwofKlPuKivkcWefE9mNkpNtHzyzufAMnorkbkf906+Wye48cd3yglFY7tAwkCvjChKrqpPAnZdUVZ0ocZD6Ob7vWPsb+1tiMVuc5KRzHN8JR51T0s/sz4k/sj/W4uOnK6TFUXcI/CB8Wlu9/0C1dnpBy6fnDg15WoyVOSsWzjndsnC+Vjdv4SK29jztwtmRN48WTQr3aWJettfPmfJekTtdpT1w4L3qaUnVpoqKzdV1DTvmeDlLo9vPehjUbSou29RYXb55U0XmrwUdLOvJsh22Ay9zdWdZ9wdZn4zqT0u2zdtn99G+0DXjStWxYIuClrsZjuuqhcbn/sv5fe7rTuxtCrYwNI+RDa6/Lxk1N7TQZrJnR6X4swACh3kJEGtW3yl1cU12df1pwMriP7dbeZqnSyTmaV5WsrBvzfUz3ClPZ8eEDxPsMo2KbK3XOnXqmeoKTHlmXQb60SZCrw0ORlvzOswdrvx4e49ZxYbkjoAzYcUMI60QX4/uCVqbTBesT1ltXGhinFtqus2kaC49lgA029RGzVXgRhXO4tuls+zBzQfN34yx7AL+oyptILW54D9MU9Ie6rDvHCvU25b9vbQCWTRP38nKwX7zR2kmEXnSCP/cyC31S/2cvG1sWt3NR1aFOKxweUU5rds0LF1l47x25ZzQwHVNb0UBAEAAUGRJlCKpu0Y/5lcBIwAAaFWhLbp8539HhYt5TwEIwIlz/G0iIg8cx04zAd5hivoCrcAe/1+VBjQOQpTBHOj7OLADBUILwYEeMOsQQAz9k/loQguG0Ik69KMETWhDC1oxCAoAAPo9zAOnicFZNRGa0EIXEA/BapxS/kscAAA=) format('woff2');unicode-range:U+1f4f8,U+1f5bc}</style><!--/hj-emfont--></head><body data-mode="pin">
+</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAI4AA8AAAAAA+gAAAHhAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBMEQgKgUSBVQE2AiQDEgsMAAQgBTgHIBckGAwb6gIAHgl27Mha3TnmeHh+Hd+5b2ZBM22F6oYORbP+tlTr7S3OC9b/dwbaC/jm3MLaadleGNgHH9hUrtsvntpEBuWNk4aY+tVL9IJAcTXVFgMHj5yoqBz+/wfkxavFCYUo1KHQSaJ2dmTPLE7lS5YplCKLlHgvsrduUY1DxowZom/dUv/KFFn5ryTqd+ILAiiyEnUVE0JRgYoCNaUtS5ZuDEgyJClOkC6BhAwVZQIV5bqiuKKSVLdUk4otav4r8/8/de27L8/fPy6IBfgQzrw4KoVAZuhRtwiQw9aQapQtu+3408nbz8W+Z89K9GTSrB03NXxib9+tjxcdu7CjEgLb9j4uTpE/2pQPi3P8/qIH7etNHL51SuVBFTvcutCyT6/FS3v1bk9MqzL4aq++B38WzGjfre/SPr2X9x3ze3zn8YOnuDhh4Ly5AxR+JptXzTVw7tyBCj8dMHfewFVjxy5Bg/L18Q3KNTCA+vUaKPxMnQcCWRxLFV8OnVOm59eiJYqCN086LYljv/4Va134NopKIPgwV7ypA/lVVdSk5FmBpSJnTeQChdS9p4ShpLZM5MUkpalDUDI+crxFlthkpXnWm2KRZZZYaqMMyF87gCLKvlgr8siLNRQwijdNU4vcH8YDAA==) format('woff2');unicode-range:U+2714,U+2b1c}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+23f1,U+2702,U+270f,U+1f4be,U+1f4cb,U+1f4cc,U+1f50d,U+1f58d,U+1f5a5}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAS4AA8AAAAAByAAAARgAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgB4EQgKh1SGaAE2AiQDDgsKAAQgBTgHIBckGAobowVRVG7yID8SY2fIYa2XwlSZSlv58HT7/txm4tQjsc0T0a5rDYSv+qDivwEP8gIPnJO3xhKJZh1tr2i9XWhAJ+0A+bFARteLX7dhmlwOR45RS+0A/wAIABFsYAeSkpZTCAFoAPgfAADQIpqsBBfgBnM3AcTOtlAaNHOMxPpcDqEIxwAIOAAEWJsulaYj4T/9//md/4mBR0V+AUAAEvxOtQOEICAQ0IDJiA04Iy2tgyShn6IKh6yE4FdBAvSAAuAyiyJF/URpCqI8DQe0R4MAJ3CMSfJTdb+YgJAeAFC4w/NAQH75gw9wQH696keNPPn/AgDgVwEAI4BkAEQHYA78QaIQNxOBWKxH0/YOJjRNm/zoaNAkV5MJmYYxLDKQXwXHEAY8Pxmz15gJxQ1CxETCb+so2XWRqIRRqLBZpWg8SjcmkWk0JUXKCqhUWEWjIbLlTnFB0TMVE6CMl8u36TIo2XCBUXTPOD+ZkSiAlesNVDe1lPX0ltUXVtQVt9SWF9aX1Up65NcJKWEU1wBXRc1EUlg2MTE2LlcTmfVmItvhPig1jEIFFvu2ERtNDnWURXL1cyBzwn09QUeijIL8Jv6WY5g9WCf/qFitLi5RqYpUHzKKc/dGJybGx5J3jIVGY2S1kf5Ak/1FRwofKlPuKivkcWefE9mNkpNtHzyzufAMnorkbkf906+Wye48cd3yglFY7tAwkCvjChKrqpPAnZdUVZ0ocZD6Ob7vWPsb+1tiMVuc5KRzHN8JR51T0s/sz4k/sj/W4uOnK6TFUXcI/CB8Wlu9/0C1dnpBy6fnDg15WoyVOSsWzjndsnC+Vjdv4SK29jztwtmRN48WTQr3aWJettfPmfJekTtdpT1w4L3qaUnVpoqKzdV1DTvmeDlLo9vPehjUbSou29RYXb55U0XmrwUdLOvJsh22Ay9zdWdZ9wdZn4zqT0u2zdtn99G+0DXjStWxYIuClrsZjuuqhcbn/sv5fe7rTuxtCrYwNI+RDa6/Lxk1N7TQZrJnR6X4swACh3kJEGtW3yl1cU12df1pwMriP7dbeZqnSyTmaV5WsrBvzfUz3ClPZ8eEDxPsMo2KbK3XOnXqmeoKTHlmXQb60SZCrw0ORlvzOswdrvx4e49ZxYbkjoAzYcUMI60QX4/uCVqbTBesT1ltXGhinFtqus2kaC49lgA029RGzVXgRhXO4tuls+zBzQfN34yx7AL+oyptILW54D9MU9Ie6rDvHCvU25b9vbQCWTRP38nKwX7zR2kmEXnSCP/cyC31S/2cvG1sWt3NR1aFOKxweUU5rds0LF1l47x25ZzQwHVNb0UBAEAAUGRJlCKpu0Y/5lcBIwAAaFWhLbp8539HhYt5TwEIwIlz/G0iIg8cx04zAd5hivoCrcAe/1+VBjQOQpTBHOj7OLADBUILwYEeMOsQQAz9k/loQguG0Ik69KMETWhDC1oxCAoAAPo9zAOnicFZNRGa0EIXEA/BapxS/kscAAA=) format('woff2');unicode-range:U+1f4f8,U+1f5bc}</style><!--/hj-emfont--></head><body data-mode="pin">
 <main>
 <h1>📌 화면 띄워 두기</h1>
 <p class="sub">화면에서 고른 부분을 그림으로 만들어, 다른 프로그램을 열어도 늘 맨 위에 떠 있게 해요.</p>
@@ -2522,11 +2538,24 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <div id="lsSel" class="ls-ov" hidden>
 <div class="ls-top"><span id="lsSelHint">끌어서 고를 부분을 네모로 정하세요</span><button type="button" class="ls-x" id="lsSelX" aria-label="닫기">✕ 닫기</button></div>
 <div class="ls-stage" id="lsStage"><canvas id="lsCv"></canvas><div class="ls-box" id="lsBox" hidden></div></div>
-<div class="ls-bar" id="lsBar"><button type="button" data-act="all">⬜ 화면 전체</button><button type="button" data-act="zoom" class="need">🔍 크게 보기</button><button type="button" data-act="pin" class="need">📌 띄워 두기</button><button type="button" data-act="copy" class="need">📋 그림 복사</button><button type="button" data-act="save" class="need">💾 그림 저장</button></div>
+<div class="ls-bar" id="lsBar"><button type="button" data-act="all">⬜ 화면 전체</button><button type="button" data-act="edit" class="need">✏️ 글자·그리기</button><button type="button" data-act="zoom" class="need">🔍 크게 보기</button><button type="button" data-act="pin" class="need">📌 띄워 두기</button><button type="button" data-act="copy" class="need">📋 그림 복사</button><button type="button" data-act="save" class="need">💾 그림 저장</button></div>
 </div>
 <div id="lsZoom" class="ls-ov dark" hidden>
-<div class="ls-top"><span>크게 보기 · Esc를 누르면 닫혀요</span><span class="ls-zb"><label class="ls-live" id="lsLiveL"><input type="checkbox" id="lsLive"> 움직이는 화면으로</label><button type="button" id="lsZPin">📌 띄워 두기</button><button type="button" id="lsZBack">✂️ 다시 고르기</button><button type="button" class="ls-x" id="lsZX">✕ 닫기</button></span></div>
+<div class="ls-top"><span>크게 보기 · Esc를 누르면 닫혀요</span><span class="ls-zb"><label class="ls-live" id="lsLiveL"><input type="checkbox" id="lsLive"> 움직이는 화면으로</label><button type="button" id="lsZPin">📌 띄워 두기</button><button type="button" id="lsZEd">✏️ 글자·그리기</button><button type="button" id="lsZBack">✂️ 다시 고르기</button><button type="button" class="ls-x" id="lsZX">✕ 닫기</button></span></div>
 <div class="ls-zstage"><canvas id="lsZc"></canvas></div>
+</div>
+<div id="lsEd" class="ls-ov" hidden>
+<div class="ls-top ls-etop"><div class="ls-tools" role="toolbar" aria-label="글자·그리기 도구">
+<button type="button" data-tool="text" class="on"><b class="ls-ti">T</b> 글자</button><button type="button" data-tool="pen">✏️ 펜</button><button type="button" data-tool="hl">🖍 형광펜</button><button type="button" data-tool="rect">▢ 네모</button><button type="button" data-tool="arrow">➜ 화살표</button>
+<span class="ls-sep"></span>
+<span class="ls-cols" role="radiogroup" aria-label="색"><button type="button" class="ls-col on" data-col="#E5383B" style="--c:#E5383B" aria-label="빨강"></button><button type="button" class="ls-col" data-col="#1F5FD1" style="--c:#1F5FD1" aria-label="파랑"></button><button type="button" class="ls-col" data-col="#111111" style="--c:#111111" aria-label="검정"></button><button type="button" class="ls-col" data-col="#FFD23F" style="--c:#FFD23F" aria-label="노랑"></button><button type="button" class="ls-col" data-col="#18A558" style="--c:#18A558" aria-label="초록"></button><button type="button" class="ls-col" data-col="#FFFFFF" style="--c:#FFFFFF" aria-label="흰색"></button></span>
+<span class="ls-sep"></span>
+<button type="button" data-size="1">작게</button><button type="button" data-size="2" class="on">보통</button><button type="button" data-size="3">크게</button>
+<span class="ls-sep"></span>
+<button type="button" id="lsUndo">↶ 되돌리기</button><button type="button" id="lsClear">모두 지우기</button></div>
+<button type="button" class="ls-x" id="lsEdX" aria-label="닫기">✕ 닫기</button></div>
+<div class="ls-estage" id="lsEStage"><canvas id="lsEc"></canvas><textarea id="lsTx" rows="1" hidden placeholder="글자를 적고 Enter"></textarea></div>
+<div class="ls-bar"><span class="ls-ehint" id="lsEHint">그림 위를 누르고 글자를 적어요 (Enter: 넣기 · Shift+Enter: 줄 바꿈)</span><button type="button" id="lsECopy">📋 그림 복사</button><button type="button" id="lsESave">💾 그림 저장</button><button type="button" id="lsEPin">📌 띄워 두기</button><button type="button" id="lsEZoom">🔍 크게 보기</button><button type="button" id="lsEBack">✂️ 다시 고르기</button></div>
 </div>
 <div id="lsCount" hidden></div>
 <script>/* 교실 도구 · 화면 캡처 / 부분 확대 / 띄워 두기 (2026-12-15 선생님 요청)
@@ -2674,7 +2703,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
   function openSel() {
     cv.width = shot.width; cv.height = shot.height; cv.getContext('2d').drawImage(shot, 0, 0);
     $('#lsSel').hidden = false; boxEl.hidden = true; sel = null; barState();
-    $('#lsSelHint').textContent = MODE === 'zoom' ? '크게 볼 부분을 끌어서 네모로 고르세요' : MODE === 'pin' ? '띄워 둘 부분을 끌어서 네모로 고르세요' : '저장할 부분을 끌어서 네모로 고르세요';
+    $('#lsSelHint').textContent = MODE === 'zoom' ? '크게 볼 부분을 끌어서 네모로 고르세요' : MODE === 'pin' ? '띄워 둘 부분을 끌어서 네모로 고르세요' : '캡처할 부분을 끌어서 네모로 고르세요 · 놓으면 바로 캡처돼요';
   }
   function closeSel() { $('#lsSel').hidden = true; }
   function barState() { [].forEach.call(document.querySelectorAll('#lsBar .need'), function (b) { b.disabled = !sel; }); }
@@ -2703,15 +2732,15 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
     if (!sel || sel.w < 10 * k || sel.h < 10 * k) { sel = null; drawBox(); barState(); return; }
     sel = { x: Math.round(sel.x), y: Math.round(sel.y), w: Math.round(sel.w), h: Math.round(sel.h) };
     barState();
-    if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin();
+    if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin(); else openEd(true);
   });
   window.addEventListener('resize', drawBox);
   $('#lsSelX').onclick = closeSel;
   $('#lsBar').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var a = b.dataset.act;
-    if (a === 'all') { sel = { x: 0, y: 0, w: shot.width, h: shot.height }; drawBox(); barState(); if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin(); return; }
-    if (a === 'zoom') zoomOpen(); else if (a === 'pin') pin(); else if (a === 'copy') copy(b); else if (a === 'save') save();
+    if (a === 'all') { sel = { x: 0, y: 0, w: shot.width, h: shot.height }; drawBox(); barState(); if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin(); else openEd(true); return; }
+    if (a === 'zoom') zoomOpen(); else if (a === 'pin') pin(); else if (a === 'copy') copy(b); else if (a === 'save') save(); else if (a === 'edit') openEd(false);
   });
 
   function crop() {
@@ -2726,21 +2755,138 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
     });
   }
-  function copy(btn) {
-    var c = crop();
-    if (!(navigator.clipboard && window.ClipboardItem)) { alert('이 브라우저에서는 그림 복사가 안 돼요. \'그림 저장\'을 쓰세요.'); return; }
-    navigator.clipboard.write([new ClipboardItem({ 'image/png': blobOf(c) })]).then(function () {
-      var o = btn.textContent; btn.textContent = '✔ 복사했어요'; setTimeout(function () { btn.textContent = o; }, 1500);
-    }).catch(function () { alert('그림을 복사하지 못했어요. \'그림 저장\'을 쓰세요.'); });
+  function toast(t) {
+    var d = document.createElement('div'); d.className = 'ls-toast'; d.textContent = t; d.setAttribute('role', 'status');
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200);
   }
+  function copy(btn, c, quiet) {
+    c = c || crop();
+    if (!(navigator.clipboard && window.ClipboardItem)) { if (!quiet) alert('이 브라우저에서는 그림 복사가 안 돼요. \'그림 저장\'을 쓰세요.'); return; }
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': blobOf(c) })]).then(function () {
+      if (quiet) { toast('📋 복사했어요 · 한글·PPT 등에 Ctrl+V로 붙여 넣으세요'); return; }
+      var o = btn.textContent; btn.textContent = '✔ 복사했어요'; setTimeout(function () { btn.textContent = o; }, 1500);
+    }).catch(function () { if (!quiet) alert('그림을 복사하지 못했어요. \'그림 저장\'을 쓰세요.'); });
+  }
+
+  /* ---------- 글자·그리기 ---------- */
+  var ec = $('#lsEc'), est = $('#lsEStage'), tx = $('#lsTx');
+  var base = null, ops = [], tool = 'text', col = '#E5383B', size = 2, cur = null, txAt = null;
+  var SZ = { 1: [3, 22], 2: [6, 34], 3: [11, 54] };   // [선 굵기, 글자 크기] — 화면 픽셀
+  function kk() { return base.width / ec.getBoundingClientRect().width; }   // 그림 픽셀 / 화면 픽셀
+  function epos(e) { var r = ec.getBoundingClientRect(), k = base.width / r.width; return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }; }
+  function rgba(c, a) { var n = parseInt(c.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+  function edge(c) { return /^#(FFFFFF|FFD23F)$/i.test(c) ? '#111' : '#fff'; }
+  var FONT = '"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  function drawOp(x, o) {
+    x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+    if (o.t === 'pen' || o.t === 'hl') {
+      x.strokeStyle = o.t === 'hl' ? rgba(o.c, 0.38) : o.c; x.lineWidth = o.w;
+      x.beginPath(); o.p.forEach(function (q, i) { i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y); });
+      if (o.p.length === 1) x.lineTo(o.p[0].x + 0.1, o.p[0].y);
+      x.stroke();
+    } else if (o.t === 'rect') {
+      x.strokeStyle = o.c; x.lineWidth = o.w; x.strokeRect(Math.min(o.a.x, o.b.x), Math.min(o.a.y, o.b.y), Math.abs(o.b.x - o.a.x), Math.abs(o.b.y - o.a.y));
+    } else if (o.t === 'arrow') {
+      var ang = Math.atan2(o.b.y - o.a.y, o.b.x - o.a.x), h = o.w * 3.2;
+      x.strokeStyle = x.fillStyle = o.c; x.lineWidth = o.w;
+      x.beginPath(); x.moveTo(o.a.x, o.a.y); x.lineTo(o.b.x - Math.cos(ang) * h * 0.8, o.b.y - Math.sin(ang) * h * 0.8); x.stroke();
+      x.beginPath(); x.moveTo(o.b.x, o.b.y);
+      x.lineTo(o.b.x - h * Math.cos(ang - 0.45), o.b.y - h * Math.sin(ang - 0.45));
+      x.lineTo(o.b.x - h * Math.cos(ang + 0.45), o.b.y - h * Math.sin(ang + 0.45)); x.closePath(); x.fill();
+    } else if (o.t === 'text') {
+      x.font = '800 ' + o.s + 'px ' + FONT; x.textBaseline = 'top';
+      x.lineWidth = Math.max(2, o.s / 7); x.strokeStyle = edge(o.c); x.fillStyle = o.c;
+      o.v.split('\n').forEach(function (ln, i) { var y = o.y + i * o.s * 1.25; x.strokeText(ln, o.x, y); x.fillText(ln, o.x, y); });
+    }
+    x.restore();
+  }
+  function render() {
+    var x = ec.getContext('2d'); x.clearRect(0, 0, ec.width, ec.height); x.drawImage(base, 0, 0);
+    ops.forEach(function (o) { drawOp(x, o); }); if (cur) drawOp(x, cur);
+  }
+  function result() { commitText(); cur = null; render(); var c = document.createElement('canvas'); c.width = ec.width; c.height = ec.height; c.getContext('2d').drawImage(ec, 0, 0); return c; }
+  function openEd(autoCopy) {
+    if (!sel) return;
+    base = crop(); ops = []; cur = null; ec.width = base.width; ec.height = base.height;
+    closeSel(); $('#lsEd').hidden = false; render(); setTool(tool);
+    if (autoCopy) copy(null, base, true);
+  }
+  function closeEd() { commitText(); $('#lsEd').hidden = true; }
+  function setTool(t) {
+    commitText(); tool = t;
+    [].forEach.call(document.querySelectorAll('[data-tool]'), function (b) { b.classList.toggle('on', b.dataset.tool === t); });
+    est.classList.toggle('draw', t !== 'text');
+    $('#lsEHint').textContent = t === 'text' ? '그림 위를 누르고 글자를 적어요 (Enter: 넣기 · Shift+Enter: 줄 바꿈)' : t === 'pen' ? '끌어서 그려요' : t === 'hl' ? '끌어서 형광펜으로 칠해요' : t === 'rect' ? '끌어서 네모를 그려요' : '끌어서 화살표를 그려요';
+  }
+  function txStyle() {
+    var fs = SZ[size][1]; tx.style.fontSize = fs + 'px'; tx.style.color = col;
+    tx.style.background = edge(col) === '#111' ? 'rgba(40,40,40,.75)' : 'rgba(255,255,255,.85)';
+  }
+  function fitTx() { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; tx.style.width = 'auto'; tx.style.width = Math.max(120, tx.scrollWidth + 8) + 'px'; }
+  function startText(e) {
+    commitText();
+    var p = epos(e), sr = est.getBoundingClientRect();
+    txAt = { x: p.x, y: p.y, c: col, s: SZ[size][1] * kk() };
+    tx.value = ''; txStyle(); tx.hidden = false;
+    tx.style.left = (e.clientX - sr.left) + 'px'; tx.style.top = (e.clientY - sr.top) + 'px';
+    fitTx(); tx.focus(); setTimeout(function () { if (txAt) tx.focus(); }, 0);
+  }
+  function commitText() {
+    if (!txAt) return;
+    var v = tx.value.replace(/\s+$/, ''); tx.hidden = true;
+    if (v) { ops.push({ t: 'text', x: txAt.x + 4 * kk(), y: txAt.y + 2 * kk(), c: txAt.c, s: txAt.s, v: v }); }
+    txAt = null; render();
+  }
+  tx.addEventListener('input', fitTx);
+  tx.addEventListener('keydown', function (e) {
+    e.stopPropagation();
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); commitText(); }
+    else if (e.key === 'Escape') { txAt = null; tx.hidden = true; }
+  });
+  tx.addEventListener('blur', function () { setTimeout(commitText, 0); });
+  est.addEventListener('pointerdown', function (e) {
+    if (e.button || e.target === tx || !base) return;
+    if (e.target !== ec) { commitText(); return; }
+    if (tool === 'text') { e.preventDefault(); startText(e); return; }
+    commitText(); est.setPointerCapture(e.pointerId);
+    var p = epos(e), w = SZ[size][0] * kk() * (tool === 'hl' ? 3.5 : 1);
+    cur = (tool === 'pen' || tool === 'hl') ? { t: tool, c: col, w: w, p: [p] } : { t: tool, c: col, w: w, a: p, b: p };
+    render();
+  });
+  est.addEventListener('pointermove', function (e) {
+    if (!cur) return; var p = epos(e);
+    if (cur.p) cur.p.push(p); else cur.b = p; render();
+  });
+  est.addEventListener('pointerup', function () {
+    if (!cur) return;
+    var ok = cur.p ? true : Math.hypot(cur.b.x - cur.a.x, cur.b.y - cur.a.y) > 4 * kk();
+    if (ok) ops.push(cur); cur = null; render();
+  });
+  [].forEach.call(document.querySelectorAll('[data-tool]'), function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
+  [].forEach.call(document.querySelectorAll('[data-col]'), function (b) {
+    b.onclick = function () { col = b.dataset.col; [].forEach.call(document.querySelectorAll('[data-col]'), function (x) { x.classList.toggle('on', x === b); }); if (txAt) { txAt.c = col; txStyle(); tx.focus(); } };
+  });
+  [].forEach.call(document.querySelectorAll('[data-size]'), function (b) {
+    b.onclick = function () { size = +b.dataset.size; [].forEach.call(document.querySelectorAll('[data-size]'), function (x) { x.classList.toggle('on', x === b); }); if (txAt) { txAt.s = SZ[size][1] * kk(); txStyle(); fitTx(); tx.focus(); } };
+  });
+  $('#lsUndo').onclick = function () { commitText(); ops.pop(); render(); };
+  $('#lsClear').onclick = function () { commitText(); if (ops.length && confirm('적은 글자와 그림을 모두 지울까요?')) { ops = []; render(); } };
+  $('#lsEdX').onclick = closeEd;
+  $('#lsECopy').onclick = function () { copy(this, result()); };
+  $('#lsESave').onclick = function () { save(result()); };
+  $('#lsEPin').onclick = function () { var c = result(); closeEd(); pin(false, c); };
+  $('#lsEZoom').onclick = function () { var c = result(); closeEd(); zoomOpen(c); };
+  $('#lsEBack').onclick = function () { closeEd(); openSel(); };
+  window.addEventListener('resize', function () { if (txAt) commitText(); });
 
   /* ---------- 크게 보기 ---------- */
   var zc = $('#lsZc'), live = 0, zsel = null;
-  function zoomOpen() {
+  function zoomOpen(c) {
     if (!sel) return;
     zsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
-    zc.width = zsel.w; zc.height = zsel.h; zc.getContext('2d').drawImage(shot, zsel.x, zsel.y, zsel.w, zsel.h, 0, 0, zsel.w, zsel.h);
-    $('#lsLiveL').hidden = !(fromLive && stream); $('#lsLive').checked = false;
+    zc.width = zsel.w; zc.height = zsel.h;
+    if (c && c.getContext) zc.getContext('2d').drawImage(c, 0, 0); else { c = null; zc.getContext('2d').drawImage(shot, zsel.x, zsel.y, zsel.w, zsel.h, 0, 0, zsel.w, zsel.h); }
+    $('#lsLiveL').hidden = !(fromLive && stream) || !!c; $('#lsLive').checked = false;
     closeSel(); $('#lsZoom').hidden = false;
     try { if (!document.fullscreenElement && $('#lsZoom').requestFullscreen) $('#lsZoom').requestFullscreen().catch(function () {}); } catch (e) {}
   }
@@ -2757,6 +2903,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
   }
   $('#lsLive').onchange = function () { if (this.checked) { video.play().catch(function () {}); live = requestAnimationFrame(liveLoop); } else stopLive(); };
   $('#lsZX').onclick = zoomClose;
+  $('#lsZEd').onclick = function () { zoomClose(); openEd(false); };
   $('#lsZBack').onclick = function () { zoomClose(); openSel(); };
   $('#lsZPin').onclick = function () { var lv = $('#lsLive').checked; zoomClose(); pin(lv); };
 
@@ -2767,10 +2914,10 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
     var k = Math.min(1, sw * 0.45 / w, sh * 0.5 / h);
     return { w: Math.max(240, Math.round(w * k)), h: Math.max(160, Math.round(h * k) + 44) };
   }
-  function pin(liveOn) {
+  function pin(liveOn, given) {
     if (!sel) return;
-    var c = crop(), z = pinSize(c.width, c.height), lsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
-    var canLive = fromLive && !!stream;
+    var c = given || crop(), z = pinSize(c.width, c.height), lsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
+    var canLive = fromLive && !!stream && !given;
     if (window.documentPictureInPicture && documentPictureInPicture.requestWindow) {
       documentPictureInPicture.requestWindow({ width: z.w, height: z.h }).then(function (pw) {
         pipWin = pw; fillPip(pw, c, canLive ? lsel : null, liveOn);
@@ -2849,6 +2996,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
     if (e.key !== 'Escape') return;
     if (timer) { cancelWait(); msg('찍기를 취소했어요.'); }
     else if (!$('#lsZoom').hidden) zoomClose();
+    else if (!$('#lsEd').hidden) closeEd();
     else if (!$('#lsSel').hidden) closeSel();
   });
   if (!canShare()) {

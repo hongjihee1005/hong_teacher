@@ -28,4 +28,20 @@
 #lsCount{position:fixed;right:24px;bottom:24px;z-index:210;min-width:120px;padding:16px 22px;border-radius:20px;background:#0F1C33;color:#fff;font-size:40px;font-weight:800;line-height:1;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 #lsCount[hidden]{display:none}
 #lsCount small{display:block;font-size:15px;font-weight:700;margin-top:6px;opacity:.85}
+.ls-etop{align-items:flex-start}
+.ls-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ls-ov .ls-tools button{min-height:40px;padding:0 12px;font-size:15px}
+.ls-ov .ls-tools button.on{background:#fff;color:#0F1C33;border-color:#fff}
+.ls-ti{font:900 18px/1 Georgia,serif;margin-right:2px}
+.ls-sep{width:1px;height:28px;background:rgba(255,255,255,.3);margin:0 4px}
+.ls-cols{display:inline-flex;gap:6px}
+.ls-ov .ls-tools .ls-col{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.5)}
+.ls-ov .ls-tools .ls-col.on{background:var(--c);outline:3px solid #fff;outline-offset:2px}
+.ls-estage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;padding:10px}
+.ls-estage canvas{max-width:100%;max-height:100%;display:block;cursor:text;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.ls-estage.draw canvas{cursor:crosshair}
+#lsTx{position:absolute;z-index:3;min-width:6em;font-weight:800;line-height:1.25;padding:2px 4px;background:rgba(255,255,255,.85);border:2px dashed #1F5FD1;border-radius:6px;resize:none;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;outline:0}
+#lsTx[hidden]{display:none}
+.ls-ehint{flex-basis:100%;text-align:center;font-size:14px;opacity:.8}
+.ls-toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:230;background:#1F7A4D;color:#fff;font-weight:700;font-size:16px;padding:10px 18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 @media print{.ls-ov,#lsCount{display:none!important}}
