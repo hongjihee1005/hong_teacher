@@ -84,3 +84,70 @@
 @keyframes lsfl{0%{box-shadow:0 0 0 6px rgba(43,74,124,.45)}100%{box-shadow:0 0 0 0 rgba(43,74,124,0)}}
 @media (prefers-reduced-motion:reduce){.ls-ready.ls-flash{animation:none}}
 @media (max-width:760px){.ls-rbox{grid-template-columns:1fr}}
+
+/* ===== 2026-12-15 다듬기: 알약 단추 줄이고 정돈 ===== */
+/* 쪽 위 도구 바꾸기 → 밑줄 탭 */
+.ls-other{gap:0;margin:-4px 0 22px;border-bottom:1px solid var(--line)}
+.ls-other a,.ls-other b{border:0;border-radius:0;background:none;padding:10px 16px 11px;margin-bottom:-1px;font-size:16px;color:var(--soft);border-bottom:2.5px solid transparent}
+.ls-other b{background:none;color:var(--ink);border-bottom-color:var(--acc)}
+.ls-other a:hover{color:var(--ink);border-bottom-color:var(--line)}
+.ls-rec{display:inline;background:none;color:var(--acc);font-size:13px;font-weight:800;letter-spacing:.04em;padding:0;margin:0 8px 0 0;border:0;vertical-align:2px}
+.ls-hero h2{margin:0 0 14px}
+.ls-big{border-radius:12px;min-height:52px;padding:0 26px;font-size:18px}
+.ls-flow li{background:var(--paper);border-color:var(--line)}
+.ls-n{background:none;color:var(--acc);border:2px solid var(--acc);width:26px;height:26px;font-size:14px}
+.ls-tile,.ls-more{border-radius:14px}
+
+/* ===== 겹 화면(고르기·글자·크게 보기) ===== */
+.ls-ov{background:#161C27}
+.ls-ov.dark{background:#0B0F16}
+.ls-top{background:#0F1520;border-bottom:1px solid rgba(255,255,255,.08);padding:8px 12px;font-size:15px;font-weight:600;color:rgba(255,255,255,.85);min-height:56px}
+.ls-bar{background:#0F1520;border-top:1px solid rgba(255,255,255,.08);padding:8px 12px;justify-content:space-between;align-items:center}
+/* 기본 단추: 테두리 없는 글자 단추 */
+.ls-ov button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.88);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.ls-ov button:hover{background:rgba(255,255,255,.09);color:#fff}
+.ls-ov button:disabled{opacity:.35;background:transparent}
+.ls-ov button:focus-visible{outline:2px solid #8DB4FF;outline-offset:1px}
+/* 주된 단추 하나만 채움 */
+.ls-ov button.ls-pri{background:#fff;color:#0F1C33;font-weight:800;padding:0 18px}
+.ls-ov button.ls-pri:hover{background:#E8EEF8}
+.ls-ov button.ls-pri:disabled{background:rgba(255,255,255,.25);color:#0F1C33}
+.ls-grp{display:flex;gap:2px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.ls-ov .ls-x{width:40px;padding:0;justify-content:center;font-size:18px;margin-left:auto}
+.ls-zb{gap:2px}
+.ls-live{font-size:15px;font-weight:600;padding:0 10px;color:rgba(255,255,255,.85)}
+.ls-live input{width:18px;height:18px;accent-color:#8DB4FF}
+.ls-box{border:2px solid #fff;outline:1px dashed rgba(15,28,51,.6);outline-offset:-3px}
+
+/* 글자·그리기 도구 막대: 가운데 한 판 */
+.ls-etop{justify-content:center;position:relative;align-items:center;padding-right:60px}
+.ls-etop .ls-x{position:absolute;right:10px;top:8px}
+.ls-tools{gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:5px 8px}
+.ls-seg{display:inline-flex;gap:2px;align-items:center}
+.ls-ov .ls-tools button{min-height:38px;padding:0 11px;font-size:15px;border:0;background:transparent}
+.ls-ov .ls-tools button.on{background:rgba(255,255,255,.16);color:#fff;border:0}
+.ls-ov .ls-tools button:hover:not(.on){background:rgba(255,255,255,.08)}
+.ls-ti{font:800 17px/1 Georgia,serif}
+.ls-sep{height:24px;background:rgba(255,255,255,.14);margin:0}
+.ls-cols{gap:4px}
+.ls-ov .ls-tools .ls-col{width:26px;height:26px;min-height:26px;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);margin:0 2px}
+.ls-ov .ls-tools .ls-col:hover{background:var(--c);transform:scale(1.1)}
+.ls-ov .ls-tools .ls-col.on{outline:2px solid #fff;outline-offset:3px;background:var(--c)}
+.ls-sz{display:block;border-radius:50%;background:currentColor}
+[data-size="1"] .ls-sz{width:5px;height:5px}[data-size="2"] .ls-sz{width:9px;height:9px}[data-size="3"] .ls-sz{width:14px;height:14px}
+.ls-ov .ls-tools [data-size]{width:38px;padding:0;justify-content:center}
+.ls-ov .ls-tools .ls-ic{width:38px;padding:0;justify-content:center;font-size:17px}
+.ls-ehint{flex-basis:auto;text-align:left;font-size:14px;color:rgba(255,255,255,.6);opacity:1;font-weight:500}
+.ls-estage canvas,.ls-stage canvas{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.ls-toast{background:#0F1C33;border:1px solid rgba(255,255,255,.15);border-radius:10px}
+
+@media (max-width:760px){
+ .ls-bar{justify-content:center}.ls-grp{margin-left:0;justify-content:center}
+ .ls-ehint{flex-basis:100%;text-align:center}
+ .ls-etop{padding-right:52px}.ls-tools{gap:6px;padding:4px}
+ .ls-ov .ls-tools button{padding:0 8px;font-size:14px}
+}
+.ls-ov .ls-tools button{white-space:nowrap}
+.ls-seg{flex-wrap:wrap}
+#lsSel .ls-top{flex-wrap:nowrap}#lsSel .ls-top>span{flex:1;min-width:0}
+@media (max-width:760px){.ls-top{font-size:14px}.ls-tools{justify-content:center}}

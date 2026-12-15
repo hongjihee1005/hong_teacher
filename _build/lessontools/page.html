@@ -9,7 +9,7 @@
 <p class="sub">{INTRO}</p>
 <nav class="ls-other" aria-label="다른 교실 도구">{OTHER}</nav>
 <section class="lt-card ls-hero">
-<h2>{HH} <small class="ls-rec">추천</small></h2>
+<h2><span class="ls-rec">추천</span>{HH}</h2>
 <ol class="ls-flow">
 <li><b class="ls-n">1</b><span class="ls-keys"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><small>어느 화면에서든 누르기</small></li>
 <li><b class="ls-n">2</b><span class="ls-fl">끌어서 고르기</span><small>찍을 부분을 네모로</small></li>
@@ -48,26 +48,26 @@
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a>{FOOT}</div>
 </main>
 <div id="lsSel" class="ls-ov" hidden>
-<div class="ls-top"><span id="lsSelHint">끌어서 고를 부분을 네모로 정하세요</span><button type="button" class="ls-x" id="lsSelX" aria-label="닫기">✕ 닫기</button></div>
+<div class="ls-top"><span id="lsSelHint">끌어서 고를 부분을 네모로 정하세요</span><button type="button" class="ls-x" id="lsSelX" aria-label="닫기" title="닫기 (Esc)">✕</button></div>
 <div class="ls-stage" id="lsStage"><canvas id="lsCv"></canvas><div class="ls-box" id="lsBox" hidden></div></div>
-<div class="ls-bar" id="lsBar"><button type="button" data-act="all">⬜ 화면 전체</button><button type="button" data-act="edit" class="need">✏️ 글자·그리기</button><button type="button" data-act="zoom" class="need">🔍 크게 보기</button><button type="button" data-act="pin" class="need">📌 띄워 두기</button><button type="button" data-act="copy" class="need">📋 그림 복사</button><button type="button" data-act="save" class="need">💾 그림 저장</button></div>
+<div class="ls-bar" id="lsBar"><button type="button" data-act="all">⬜ 화면 전체</button><span class="ls-grp"><button type="button" data-act="edit" class="need">✏️ 글자·그리기</button><button type="button" data-act="zoom" class="need">🔍 크게 보기</button><button type="button" data-act="pin" class="need">📌 띄워 두기</button><button type="button" data-act="save" class="need">💾 저장</button><button type="button" data-act="copy" class="need ls-pri">📋 그림 복사</button></span></div>
 </div>
 <div id="lsZoom" class="ls-ov dark" hidden>
-<div class="ls-top"><span>크게 보기 · Esc를 누르면 닫혀요</span><span class="ls-zb"><label class="ls-live" id="lsLiveL"><input type="checkbox" id="lsLive"> 움직이는 화면으로</label><button type="button" id="lsZPin">📌 띄워 두기</button><button type="button" id="lsZEd">✏️ 글자·그리기</button><button type="button" id="lsZBack">✂️ 다시 고르기</button><button type="button" class="ls-x" id="lsZX">✕ 닫기</button></span></div>
+<div class="ls-top"><span>크게 보기 · Esc를 누르면 닫혀요</span><span class="ls-zb"><label class="ls-live" id="lsLiveL"><input type="checkbox" id="lsLive"> 움직이는 화면으로</label><button type="button" id="lsZBack">✂️ 다시 고르기</button><button type="button" id="lsZEd">✏️ 글자·그리기</button><button type="button" id="lsZPin" class="ls-pri">📌 띄워 두기</button><button type="button" class="ls-x" id="lsZX" aria-label="닫기" title="닫기 (Esc)">✕</button></span></div>
 <div class="ls-zstage"><canvas id="lsZc"></canvas></div>
 </div>
 <div id="lsEd" class="ls-ov" hidden>
 <div class="ls-top ls-etop"><div class="ls-tools" role="toolbar" aria-label="글자·그리기 도구">
-<button type="button" data-tool="text" class="on"><b class="ls-ti">T</b> 글자</button><button type="button" data-tool="pen">✏️ 펜</button><button type="button" data-tool="hl">🖍 형광펜</button><button type="button" data-tool="rect">▢ 네모</button><button type="button" data-tool="arrow">➜ 화살표</button>
+<span class="ls-seg ls-tseg"><button type="button" data-tool="text" class="on"><b class="ls-ti">T</b> 글자</button><button type="button" data-tool="pen">✏️ 펜</button><button type="button" data-tool="hl">🖍 형광펜</button><button type="button" data-tool="rect">▢ 네모</button><button type="button" data-tool="arrow">➜ 화살표</button></span>
 <span class="ls-sep"></span>
 <span class="ls-cols" role="radiogroup" aria-label="색"><button type="button" class="ls-col on" data-col="#E5383B" style="--c:#E5383B" aria-label="빨강"></button><button type="button" class="ls-col" data-col="#1F5FD1" style="--c:#1F5FD1" aria-label="파랑"></button><button type="button" class="ls-col" data-col="#111111" style="--c:#111111" aria-label="검정"></button><button type="button" class="ls-col" data-col="#FFD23F" style="--c:#FFD23F" aria-label="노랑"></button><button type="button" class="ls-col" data-col="#18A558" style="--c:#18A558" aria-label="초록"></button><button type="button" class="ls-col" data-col="#FFFFFF" style="--c:#FFFFFF" aria-label="흰색"></button></span>
 <span class="ls-sep"></span>
-<button type="button" data-size="1">작게</button><button type="button" data-size="2" class="on">보통</button><button type="button" data-size="3">크게</button>
+<span class="ls-seg" role="radiogroup" aria-label="굵기"><button type="button" data-size="1" aria-label="가늘게" title="가늘게"><i class="ls-sz"></i></button><button type="button" data-size="2" class="on" aria-label="보통" title="보통"><i class="ls-sz"></i></button><button type="button" data-size="3" aria-label="굵게" title="굵게"><i class="ls-sz"></i></button></span>
 <span class="ls-sep"></span>
-<button type="button" id="lsUndo">↶ 되돌리기</button><button type="button" id="lsClear">모두 지우기</button></div>
-<button type="button" class="ls-x" id="lsEdX" aria-label="닫기">✕ 닫기</button></div>
+<button type="button" id="lsUndo" class="ls-ic" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)">↶</button><button type="button" id="lsClear" class="ls-ic" aria-label="모두 지우기" title="모두 지우기">🗑️</button></div>
+<button type="button" class="ls-x" id="lsEdX" aria-label="닫기" title="닫기 (Esc)">✕</button></div>
 <div class="ls-estage" id="lsEStage"><canvas id="lsEc"></canvas><textarea id="lsTx" rows="1" hidden placeholder="글자를 적고 Enter"></textarea></div>
-<div class="ls-bar"><span class="ls-ehint" id="lsEHint">그림 위를 누르고 글자를 적어요 (Enter: 넣기 · Shift+Enter: 줄 바꿈)</span><button type="button" id="lsECopy">📋 그림 복사</button><button type="button" id="lsESave">💾 그림 저장</button><button type="button" id="lsEPin">📌 띄워 두기</button><button type="button" id="lsEZoom">🔍 크게 보기</button><button type="button" id="lsEBack">✂️ 다시 고르기</button></div>
+<div class="ls-bar ls-ebar"><span class="ls-ehint" id="lsEHint">그림 위를 누르고 글자를 적어요 (Enter: 넣기 · Shift+Enter: 줄 바꿈)</span><span class="ls-grp"><button type="button" id="lsEBack">✂️ 다시 고르기</button><button type="button" id="lsEZoom">🔍 크게 보기</button><button type="button" id="lsEPin">📌 띄워 두기</button><button type="button" id="lsESave">💾 저장</button><button type="button" id="lsECopy" class="ls-pri">📋 그림 복사</button></span></div>
 </div>
 <div id="lsCount" hidden></div>
 <script>{APP}</script>
