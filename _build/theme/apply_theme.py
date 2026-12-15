@@ -288,9 +288,9 @@ def vids(s, rel):
         if not got: continue
         data = [[v['id'], re.sub(r'^\[초등교사 홍지희\]\s*', '', v['title']), v.get('len', '')] for _, _, v in got]
         b = ('<!--hj-vid--><button class="hj-vid" type="button" aria-haspopup="dialog" data-v="'
-             + H.escape(json.dumps(data, ensure_ascii=False)) + '" data-n="' + name + '">'
+             + H.escape(json.dumps(data, ensure_ascii=False)) + '" data-n="' + name + '" title="사용법 영상 ' + str(len(data)) + '개">'
              '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="currentColor"/><path d="m10 9 5 3-5 3z" fill="#fff"/></svg>'
-             f'<span class="hj-vw">사용법 </span>영상 <b>{len(data)}</b></button><!--/hj-vid-->')
+             f'<span class="hj-vw">사용법 </span><span class="hj-vw2">영상 </span><b>{len(data)}</b></button><!--/hj-vid-->')
         s = s.replace(f'<h2 class="sec-h">{name}</h2>', f'<h2 class="sec-h">{name}{b}</h2>', 1)
     return s
 

@@ -1586,3 +1586,11 @@ html main .hj-bento .bn-h>h2.sec-h{min-width:0}
 html body main .hj-bento .bn-h{flex-wrap:wrap;row-gap:4px}
 html body main .hj-bento .bn-h>h2.sec-h{min-width:max-content!important;display:flex;align-items:center;white-space:nowrap}
 html body main .hj-bento .bn-h>.bn-all{margin-left:auto;white-space:nowrap}
+
+/* 첫 화면 네 칸 묶음 제목의 사용법 영상: 아이콘 + 개수만(2026-12-15 선생님: '영상 2'와 '전체 보기'가 두 줄이 됨) */
+html body main .hj-bento .hj-vid .hj-vw,html body main .hj-bento .hj-vid .hj-vw2{display:none!important}
+html body main .hj-bento .bn-h{column-gap:8px!important}
+html body main .hj-bento .hj-vid{gap:4px;padding:4px 9px 4px 7px;margin-left:8px}
+/* 칸이 좁은 곳(업무 칸 861~1079px, 아주 좁은 휴대폰)은 '전체 보기'를 화살표만으로 — 글은 읽어 주기용으로 남김 */
+@media (min-width:861px) and (max-width:1079px){html:not(#hjz):not(#hjy) body main .hj-bento .bn-e .bn-h>.bn-all{font-size:0!important;gap:0!important;padding:4px 8px!important}html:not(#hjz):not(#hjy) body main .hj-bento .bn-e .bn-h>.bn-all::after{font-size:18px}html:not(#hjz):not(#hjy) body main .hj-bento .bn-e .bn-h{padding-right:12px!important}}
+@media (max-width:359px){html:not(#hjz):not(#hjy) body main .hj-bento .bn-h>.bn-all{font-size:0!important;gap:0!important;padding:4px 8px!important}html:not(#hjz):not(#hjy) body main .hj-bento .bn-h>.bn-all::after{font-size:18px}}
