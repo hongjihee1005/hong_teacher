@@ -3522,6 +3522,8 @@ function findDate(t,wdHint){t=String(t||'');let m=/(20\d\d)\s*[-./년]\s*(\d{1,2
  m=/(\d{1,2})\s*월\s*(\d{1,2})\s*일(?:\s*\(?([일월화수목금토])\)?)?/.exec(t)||/(?:^|[^\d.\/])(\d{1,2})\s*[./]\s*(\d{1,2})\.?\s*(?:\(([일월화수목금토])\))?/.exec(t);
  if(m&&+m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=31){const y=pickYear(+m[1],+m[2],m[3]||wdHint);return {d:toYmd(y,+m[1],+m[2]),i:m.index,n:m[0].length}}
  return null}
+/* 꼬리표 이름(2026-12-15 선생님: 행사 계획표의 '추진업무'는 내 업무가 아니라 학교 추진업무) — 읽어 둔 일정에도 보일 때 바꿈 */
+const wcLab=c=>/^추진\s*업무$/.test(c)?'학교 추진업무':c;
 const WCAT=h=>String(h||'').split(/[,·/(]/)[0].replace(/\s+/g,' ').trim();
 /* 표 → 일정 목록 [{d,e,tm,t,c}] */
 function tableItems(R){const H=R.findIndex(r=>r.some(c=>/날짜|일자|^\s*\d{1,2}\s*월.*일|^\s*일\s*$/.test(c)));if(H<0)return [];
@@ -3636,7 +3638,7 @@ function workMine(t){if(t&&typeof t==='object'){if(t.src==='cal'&&t.pri)return t
 function workOn(day){const W=DB.work,all=workItems();
  let L=all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e));if(W.only&&workKw().length)L=L.filter(x=>workMine(x));
  return L.sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(workMine(b)-workMine(a)))}
-function workLi(x,big){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(x.c)}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal">📅 ${esc(x.cn||'캘린더')}</span>`:''}<span>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}${x.ed?' <span class="small wk-edm">(고침)</span>':''}</span>${big&&x.ck&&(isT()||!DB.pin)?`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="이 사이트에서만 고치기" title="이 사이트에서만 고치기">✏️</button><button class="wk-cb" type="button" data-chide="${esc(x.ck)}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (구글 캘린더는 그대로)">✕</button></span>`:''}</li>`}
+function workLi(x,big){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(wcLab(x.c))}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal">📅 ${esc(x.cn||'캘린더')}</span>`:''}<span>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}${x.ed?' <span class="small wk-edm">(고침)</span>':''}</span>${big&&x.ck&&(isT()||!DB.pin)?`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="이 사이트에서만 고치기" title="이 사이트에서만 고치기">✏️</button><button class="wk-cb" type="button" data-chide="${esc(x.ck)}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (구글 캘린더는 그대로)">✕</button></span>`:''}</li>`}
 function workHomeHTML(){const W=DB.work;if(W.home==='off'||!workLinked())return '';const L=workOn(ymd()),N=5;
  return `<div class="wk-home ${W.home==='all'?'':'t-only'}"><div class="wk-h">🗂️ 학교 일정 <button class="btn sm" data-open="work" type="button">자세히</button></div>
  ${L.length?`<ul class="wk-l">${L.slice(0,N).map(x=>workLi(x)).join('')}</ul>${L.length>N?`<div class="small">… ${L.length-N}개 더</div>`:''}`:`<div class="small">${WK.busy?'불러오는 중…':WK.err?esc(WK.err):'오늘은 적힌 일정이 없어요'}</div>`}</div>`}
