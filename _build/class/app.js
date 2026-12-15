@@ -516,11 +516,18 @@ function renderWorkDash(){const el=$('#workdash');if(!el)return;const W=DB.work;
  const at=new Date(workAt()),nsh=wsheets().length,ncal=wcal().on?1:0;
  const st=WK.busy?'불러오는 중…':WK.err?'⚠️ '+esc(WK.err):(nsh||ncal)&&workAt()?`${[nsh?'시트'+(nsh>1?' '+nsh+'개':''):'',ncal?'캘린더':''].filter(Boolean).join('·')}에서 ${at.getHours()}:${pad(at.getMinutes())}에 불러옴`:'';
  const up=[];for(let i=1;i<=7;i++){const y=new Date(x0);y.setDate(y.getDate()+i);const k=ymd(y),l=workAll(k),m=W.my.filter(z=>z.d===k&&!z.ok);if(l.length||m.length)up.push([k,l,m])}
- el.innerHTML=`<div class="wd-nav"><button class="btn" type="button" id="wdP" aria-label="전날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
-  <div class="wd-day"><b>${dayLabel(day)}</b>${today?'<span class="wd-today">오늘</span>':''}</div>
-  <button class="btn" type="button" id="wdN" aria-label="뒷날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>${today?'':'<button class="wd-home" type="button" id="wdH" title="오늘 날짜로 돌아가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>오늘로</button>'}
-  <span class="sp"></span><span class="small" id="wdS">${st}</span>
-  ${nsh||ncal?'<button class="btn" type="button" id="wdR">⟳ 새로 불러오기</button>':''}<button class="btn" type="button" data-open="work">⚙️ 연결 설정</button>${CL.on?'':'<button class="btn" type="button" data-open="settings">☁️ 드라이브에 저장</button>'}</div>
+ const tab=(v,l,t)=>`<button class="wt-t${WDV===v?' on':''}" type="button" data-wdv="${v}"${WDV===v?' aria-current="date"':''}${t?` title="${t}"`:''}>${l}</button>`;
+ const tdy=new Date(),md=`${tdy.getMonth()+1}/${tdy.getDate()}`;
+ el.innerHTML=`<div class="wd-nav wd-tabs" role="navigation" aria-label="날짜 고르기">
+  <button class="wt-t wt-ar" type="button" id="wdP" aria-label="전날" title="전날"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+  ${tab(-1,'어제')}${tab(0,'오늘 <span class="wt-md">'+md+'</span>')}${tab(1,'내일')}
+  <button class="wt-t wt-ar" type="button" id="wdN" aria-label="뒷날" title="뒷날"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  ${WDV<-1||WDV>1?`<span class="wt-t on wt-far" aria-current="date">${dayLabel(day)}</span>`:''}
+  <span class="wt-cal"><button class="wt-t wt-ic" type="button" id="wdC" aria-label="날짜 고르기" title="날짜 고르기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><input type="date" id="wdD" value="${day}" tabindex="-1" aria-hidden="true"></span>
+  <span class="sp"></span>
+  <span class="wt-st" id="wdS">${st}</span>
+  ${nsh||ncal?`<button class="wt-ib" type="button" id="wdR" aria-label="새로 불러오기" title="새로 불러오기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>`:''}
+  <button class="wt-gh" type="button" data-open="work" title="연결 설정"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>${CL.on?'':'<button class="wt-gh" type="button" data-open="settings">드라이브에 저장</button>'}</div>
  ${linked?'':`<div class="wd-card wd-tip"><b>학교 업무 시트를 아직 연결하지 않았어요</b><p class="small">'⚙️ 연결 설정'에서 구글 시트 주소를 붙여 넣거나 PDF를 넣으면 날짜별 학교 일정이 여기에 나와요. 내 할 일은 지금 바로 적을 수 있어요.</p></div>`}
  <div class="wd-cols">
   <section class="wd-card wd-mine" aria-labelledby="wdh1"><h2 id="wdh1">내 업무<span class="cl-n">${mine.length+my.length}</span></h2>
@@ -536,7 +543,8 @@ function renderWorkDash(){const el=$('#workdash');if(!el)return;const W=DB.work;
  <section class="wd-card wd-up" aria-labelledby="wdh3"><h2 id="wdh3">다가오는 일 <span class="small">(7일)</span></h2>
   ${up.length?up.map(([k,l,m])=>`<div class="wd-ud"><div class="wd-udh">${dayLabel(k)}</div><ul class="wk-l">${m.map(z=>`<li class="wk-i mine"><span class="wk-c">내 할 일</span><span>${esc(z.t)}</span></li>`).join('')}${l.map(x=>workLi(x)).join('')}</ul></div>`).join(''):'<div class="small wd-empty">다가오는 일이 없어요.</div>'}
  </section>`;
- $('#wdP').onclick=()=>{WDV--;renderWorkDash()};$('#wdN').onclick=()=>{WDV++;renderWorkDash()};if($('#wdH'))$('#wdH').onclick=()=>{WDV=0;renderWorkDash()};
+ $('#wdP').onclick=()=>{WDV--;renderWorkDash()};$('#wdN').onclick=()=>{WDV++;renderWorkDash()};el.querySelectorAll('[data-wdv]').forEach(b=>b.onclick=()=>{WDV=+b.dataset.wdv;renderWorkDash()});
+ {const di=$('#wdD');$('#wdC').onclick=()=>{try{di.showPicker()}catch(e){di.focus();di.click()}};di.onchange=()=>{if(!di.value)return;const a=new Date(di.value+'T00:00:00'),b=new Date(ymd()+'T00:00:00');WDV=Math.round((a-b)/864e5);renderWorkDash()}}
  if($('#wdR'))$('#wdR').onclick=()=>{const p=loadWork(true);renderWorkDash();p.then(renderWorkDash)};
  $('#wdF').onsubmit=e=>{e.preventDefault();const v=$('#wdI').value.trim();if(!v)return;W.my.push({d:day,t:v,ok:false});save();renderWorkDash();$('#wdI').focus()};
  el.querySelectorAll('[data-mi]').forEach(c=>c.onchange=()=>{W.my[c.dataset.mi].ok=c.checked;save();renderWorkDash()});
@@ -1593,7 +1601,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hid
 $('#wfs').onclick=()=>fsToggle();$('#fsb').onclick=()=>fsToggle();
 
 /* ===== 선생님 모드 ===== */
-function setTeacher(on){document.body.classList.toggle('teacher',on);$('#tb').textContent=on?'🔓 선생님 모드 끄기':'🔒 선생님';try{sessionStorage.setItem('hj-class-t',on?'1':'')}catch(e){}refresh()}
+function setTeacher(on){document.body.classList.toggle('teacher',on);$('#tb').textContent=on?'🔓 선생님 모드 끄기':'🔒 선생님';$('#tb').title=on?'선생님 모드 끄기':'선생님 모드 켜기';try{sessionStorage.setItem('hj-class-t',on?'1':'')}catch(e){}refresh()}
 $('#tb').onclick=()=>{if(isT()){setTeacher(false);return}if(!DB.pin){setTeacher(true);toast('선생님 모드예요. ✏️ 단추로 내용을 고칠 수 있어요',2600);return}
  askText('선생님 비밀번호',v=>{if(v===DB.pin){setTeacher(true)}else toast('비밀번호가 달라요')},{type:'password'})};
 function applyMode(){const h=document.documentElement;h.classList.toggle('m-tv',DB.mode==='tv');h.classList.toggle('m-dev',DB.mode==='dev')}
@@ -1608,7 +1616,7 @@ let lastMin=-1;setInterval(()=>{tick();const m=new Date().getMinutes();if(m!==la
 /* ===== 시작 ===== */
 applyMode();try{if(sessionStorage.getItem('hj-class-t')==='1'&&!DB.pin)document.body.classList.add('teacher')}catch(e){}
 if(PAGE==='work'&&!DB.pin)document.body.classList.add('teacher');
-if(isT())$('#tb').textContent='🔓 선생님 모드 끄기';
+if(isT()){$('#tb').textContent='🔓 선생님 모드 끄기';$('#tb').title='선생님 모드 끄기'}
 renderGroups();renderHome();tick();loadWx();route();
 loadWork().then(()=>{if(!curApp)renderHome()});setInterval(()=>loadWork().then(()=>{if(!curApp)renderHome()}),31*60e3);
 $('#cloudc').onclick=()=>{tokOk()?syncNow(true):cloudConnect()};cloudUI();if(CL.on&&tokOk())syncNow();
