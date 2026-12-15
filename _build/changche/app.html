@@ -110,6 +110,7 @@ button{cursor:pointer}
 .scene svg{display:block;width:100%;height:auto}
 .sr{font-size:11px;color:#6b6b6b;margin-inline-start:6px;white-space:nowrap}
 .maker{margin-top:8px;text-align:end;font-size:12px;color:#555;font-weight:600}
+.maker img{height:38px;width:38px;border-radius:50%;object-fit:cover;vertical-align:middle}
 .slide{position:relative}.smk{position:absolute;right:2.5%;bottom:3%;font-size:clamp(9px,1.2vw,12px);color:#6E6A64;background:rgba(251,248,243,.85);padding:1px 6px;border-radius:4px}.slide.cover .smk{color:#D9D2C7;background:transparent}
 .screen .vmk{position:absolute;top:4%;left:4%;background:rgba(20,22,24,.6);color:#fff;border-radius:6px;padding:3px 10px;font-size:clamp(10px,1.4vw,13px)}
 .srcs{border-top:1px solid #bbb;margin-top:14px;padding-top:8px;font-size:12px;color:#555;line-height:1.5}.srcs a{color:#555}.srcs b{display:block;margin-bottom:2px}
@@ -185,6 +186,7 @@ footer a{color:var(--accink)}
     <p>제작: 초등교사 홍지희</p>
   </footer>
 </main>
+
 <script>
 {
 const AREAS=[
@@ -332,7 +334,9 @@ function htmlToHwpx(bodyHTML,c){
   const tpl=document.createElement("template");tpl.innerHTML=bodyHTML;[...tpl.content.childNodes].forEach(block);
   /* 첫 문단에는 쪽 설정(secPr)이 들어갑니다 */
   const secPr=HWPX_T.secPr.replace(/<hp:pagePr [^>]*>/,`<hp:pagePr landscape="${land?"NARROWLY":"WIDELY"}" width="${pageW}" height="${pageH}" gutterType="LEFT_ONLY">`).replace(/<hp:margin [^>]*\/>/,`<hp:margin header="0" footer="${c.footer?2835:0}" gutter="0" left="${mar}" right="${mar}" top="${mar}" bottom="${mar}"/>`);
-  const first=`<hp:p id="0" paraPrIDRef="${PP()}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${CP()}">${secPr}${HWPX_T.colCtrl}${c.footer?`<hp:ctrl><hp:footer id="1" applyPageType="BOTH"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="BOTTOM" linkListIDRef="0" linkListNextIDRef="0" textWidth="${textW}" textHeight="2835" hasTextRef="0" hasNumRef="0"><hp:p id="${pid++}" paraPrIDRef="${PP("RIGHT")}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${CP({pt:9,color:"555555"})}"><hp:t>${xe(c.footer)}</hp:t></hp:run></hp:p></hp:subList></hp:footer></hp:ctrl>`:""}</hp:run><hp:run charPrIDRef="${CP({pt:2})}"><hp:t/></hp:run></hp:p>`;
+  const LW=2835;/* 10mm */
+  const logoRun=u8=>`<hp:run charPrIDRef="${CP({pt:9})}"><hp:pic textWrap="SQUARE" textFlow="BOTH_SIDES" reverse="0" id="${pid+900}" zOrder="0" numberingType="PICTURE" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="${pid+900}"><hp:offset x="0" y="0"/><hp:orgSz width="${LW}" height="${LW}"/><hp:curSz width="${LW}" height="${LW}"/><hp:flip horizontal="0" vertical="0"/><hp:rotationInfo angle="0" centerX="${LW>>1}" centerY="${LW>>1}" rotateimage="1"/><hp:renderingInfo><hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/></hp:renderingInfo><hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="${LW}" y="0"/><hc:pt2 x="${LW}" y="${LW}"/><hc:pt3 x="0" y="${LW}"/></hp:imgRect><hp:imgClip left="0" right="${LW}" top="0" bottom="${LW}"/><hp:inMargin left="0" right="0" top="0" bottom="0"/><hp:imgDim dimwidth="${LW}" dimheight="${LW}"/><hc:img binaryItemIDRef="hjlogo" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/><hp:effects/><hp:sz width="${LW}" height="${LW}" widthRelTo="ABSOLUTE" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:shapeComment>제작: 초등교사 홍지희</hp:shapeComment></hp:pic></hp:run>`;
+  const first=`<hp:p id="0" paraPrIDRef="${PP()}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${CP()}">${secPr}${HWPX_T.colCtrl}${c.footer||c.footerImg?`<hp:ctrl><hp:footer id="1" applyPageType="BOTH"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="BOTTOM" linkListIDRef="0" linkListNextIDRef="0" textWidth="${textW}" textHeight="2835" hasTextRef="0" hasNumRef="0"><hp:p id="${pid++}" paraPrIDRef="${PP("RIGHT")}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">${c.footerImg?logoRun(c.footerImg):`<hp:run charPrIDRef="${CP({pt:9,color:"555555"})}"><hp:t>${xe(c.footer)}</hp:t></hp:run>`}</hp:p></hp:subList></hp:footer></hp:ctrl>`:""}</hp:run><hp:run charPrIDRef="${CP({pt:2})}"><hp:t/></hp:run></hp:p>`;
   const section=HWPX_T.secOpen+first+body+"</hs:sec>";
   /* 만든 모양을 header.xml 목록에 더합니다 */
   H=H.replace(/<hh:charProperties itemCnt="\d+">/,`<hh:charProperties itemCnt="${baseCp+cps.length}">`).replace("</hh:charProperties>",cps.join("")+"</hh:charProperties>")
@@ -342,7 +346,7 @@ function htmlToHwpx(bodyHTML,c){
   const hpf=HWPX_T.hpf.replace('<opf:meta name="creator" content="text"/>',`<opf:meta name="creator" content="text">${xe(c.creator||"")}</opf:meta>`).replace(/(<opf:meta name="(?:CreatedDate|ModifiedDate)" content="text">)[^<]*/g,"$1"+now).replace("<opf:title/>",`<opf:title>${xe((tpl.content.querySelector("h1")||{}).textContent||"")}</opf:title>`);
   const files=[{name:"mimetype",data:"application/hwp+zip"},{name:"version.xml",data:HWPX_T.version},{name:"Contents/header.xml",data:H},{name:"Contents/section0.xml",data:section},
     {name:"Preview/PrvText.txt",data:plain.join("").replace(/\n+/g,"\r\n").slice(0,1000)},{name:"settings.xml",data:HWPX_T.settings},{name:"META-INF/container.rdf",data:HWPX_T.rdf},
-    {name:"Contents/content.hpf",data:hpf},{name:"META-INF/container.xml",data:HWPX_T.container},{name:"META-INF/manifest.xml",data:HWPX_T.manifest}];
+    {name:"Contents/content.hpf",data:c.footerImg?hpf.replace("</opf:manifest>",'<opf:item id="hjlogo" href="BinData/hjlogo.png" media-type="image/png" isEmbeded="1"/></opf:manifest>'):hpf},...(c.footerImg?[{name:"BinData/hjlogo.png",data:c.footerImg}]:[]),{name:"META-INF/container.xml",data:HWPX_T.container},{name:"META-INF/manifest.xml",data:HWPX_T.manifest}];
   return new Blob([zipStore(files)],{type:"application/hwp+zip"})}
 
 /* ---------- 기본 ---------- */
@@ -399,7 +403,7 @@ function wsHTML(set,L,key){let qn=0;const used=[];L.ws.forEach(q=>(q.src||[]).fo
   if(q.k==='check')return `<div class="q">${h}<table class="ctab"><tr><th>점검할 것</th><th>확인</th></tr>${it.map(t=>`<tr><td>${esc(Array.isArray(t)?t[0]:t)}</td><td></td></tr>`).join('')}</table></div>`;
   return `<div class="q">${h}<div class="lines">${Array.from({length:(q.n||2)+1},(_,i)=>`<div><span class="ans">${esc(ans[i]||'')}</span></div>`).join('')}</div></div>`;}).join('');
  return `<div class="paper ${key?'key':''}"><div class="hd"><h2>${esc(L.t)} <span class="stamp">정답지</span></h2><div class="who">${set.grade}학년 <u></u>반 <u></u>번 이름 <u style="width:90px"></u></div></div>
-<div class="goal">배움 목표: ${esc(L.g)}</div>${body}<div class="srcs"><b>근거 자료</b>${used.map((k,i)=>`<div>${NUM[i]||''} ${srcA(set,k)}</div>`).join('')}${set.adj?`<div>학년 수준 맞춤: ${esc(set.adj)}</div>`:''}</div><div class="maker">${MAKER}</div></div>`}
+<div class="goal">배움 목표: ${esc(L.g)}</div>${body}<div class="srcs"><b>근거 자료</b>${used.map((k,i)=>`<div>${NUM[i]||''} ${srcA(set,k)}</div>`).join('')}${set.adj?`<div>학년 수준 맞춤: ${esc(set.adj)}</div>`:''}</div><div class="maker"><img src="${logoSrc()}" alt="${MAKER}" title="${MAKER}"></div></div>`}
 function pptHTML(set,L,i){const sl=L.ppt;i=Math.max(0,Math.min(i,sl.length-1));const s=sl[i];const t=s.cv?L.t:s.t;
  return `<div class="deck"><div class="slide ${s.cv?'cover':''} fade"><div class="tx"><small>${esc(s.cv?set.sub+' '+(S.les+1)+'차시':s.s)}</small><h3>${esc(t)}</h3>${s.cv?`<p style="margin:0;font-size:clamp(12px,1.8vw,17px)">${esc(L.g)}</p>`:`<ul>${(s.b||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`}</div><div class="art">${artOf(s.art)}</div>${logoImg('slogo')}<div class="smk">${MAKER}</div></div>
 <div class="sctl"><button class="btn ghost" id="sp" ${i===0?'disabled':''}>이전</button><span>${i+1} / ${sl.length}</span><button class="btn ghost" id="sn" ${i===sl.length-1?'disabled':''}>다음</button></div>
@@ -450,13 +454,19 @@ const M=()=>S.mk;
 const subNow=()=>AREAS[M().area].subs[M().sub];
 function bandItems(){const m=M();if(!S.bidx)return[];const sa=STD_AREA[subNow().n];if(!sa)return[];return S.bidx.filter(b=>b.band===BAND(m.grade)&&b.area===sa)}
 function webItems(){return WEB.filter(w=>w.area===subNow().n)}
-function mkView(){const m=M();
+function batchNeed(){return S.batch.sets.filter(x=>{const d=S.drafts.find(d=>d.id===x.id),p=S.sets.find(d=>d.id===x.id);const old=o=>o&&o.batch&&o.lessons.length<x.lessons.length;return (!d||old(d))&&(!p||old(p))})}
+function batchPanel(){if(SITE||!S.batch)return '';const bmiss=batchNeed();
+ if(bmiss.length&&!S.uid)return `<div class="panel warn"><h3>준비된 초안 ${bmiss.length}개</h3><p class="note">${S.ready?'로그인한 계정을 확인하지 못해 가져올 수 없습니다. claude.ai에 로그인한 상태에서 이 화면을 새로 고쳐 주세요.':'계정을 확인하는 중입니다.'}</p></div>`;
+ return bmiss.length?`<div class="panel warn"><h3>준비된 초안 ${bmiss.length}개 (${esc(S.batch.name||'')})</h3><p class="hint">Claude가 근거 자료와 대조해 미리 만들어 둔 자료입니다. 가져오면 아래 '내가 저장한 초안'에 들어갑니다. 하나씩 열어 확인하고 고친 뒤 '자료실에 올리기'를 누르면 다른 선생님들이 볼 수 있습니다.</p><button class="btn" id="impBatch">초안 ${bmiss.length}개 가져오기</button><p class="hint" id="impmsg"></p></div>`:'';}
+function mkView(){const m=M();const batchBox='';
  if(!S.db)return '<div class="panel"><p class="note">claude.ai에 로그인한 상태로 열어야 만들 수 있습니다.</p></div>';
- const drafts=S.drafts.length?`<div class="panel"><h3>내가 저장한 초안</h3><div class="cards">${S.drafts.map(d=>`<button class="card" data-draft="${esc(d.id)}"><small>초${d.grade} · ${esc(d.area)}${S.sets.find(s=>s.id===d.id)?' · 자료실에 있음':''}</small><b>${esc(d.sub)}</b><span>${d.lessons.length}차시</span></button>`).join('')}</div></div>`:'';
+ const dsort=[...S.drafts].sort((a,b)=>(a.grade-b.grade)||String(a.id).localeCompare(String(b.id)));
+ const nPub=dsort.filter(d=>S.sets.find(s=>s.id===d.id)).length;
+ const drafts=S.drafts.length?`<div class="panel"><h3>내가 저장한 초안 <small class="hint">(${S.drafts.length}개 중 ${nPub}개 자료실에 올림)</small></h3><div class="cards">${dsort.map(d=>`<button class="card" data-draft="${esc(d.id)}"><small>초${d.grade} · ${esc(d.area)}${S.sets.find(s=>s.id===d.id)?' · 자료실에 있음':''}</small><b>${esc(d.sub)}</b><span>${d.lessons.length}차시</span></button>`).join('')}</div></div>`:'';
  const logoBox=S.owner?`<div class="panel"><h3>로고 (PPT·영상에 들어감)</h3><div class="row">${logoImg('lprev')}<input type="file" id="lfile" accept="image/png,image/jpeg,image/webp"></div><p class="hint" id="lmsg" style="margin:6px 0 0">PNG·JPG 그림을 고르면 모든 자료의 PPT와 영상 로고가 바뀝니다.</p></div>`:'';
  const basisBox=S.bidx===null?'<p class="note">근거 자료 목록을 불러오는 중입니다.</p>':S.bidx.length?`<p class="hint">근거 자료: 학교안전교육 7대 표준안 ${S.bidx.length}개 주제가 들어 있습니다.</p>`:!S.owner?'<p class="note">담당 선생님이 근거 자료를 넣으면 만들 수 있습니다.</p>':`<div class="panel warn"><h3>근거 자료 넣기 (처음 한 번)</h3><p class="hint">'안전표준안_근거.json' 파일을 고르세요. 화면에는 보이지 않고, 자료를 만들 때 Claude에게만 보냅니다.</p><input type="file" id="bfile" accept=".json"></div>`;
  if(m.step===0){const bi=bandItems(),wi=webItems();const can=bi.length+wi.length>0;
-  return `${drafts}${logoBox}<div class="panel"><h2>새 자료 만들기</h2>${basisBox}
+  return `${batchBox}${drafts}${logoBox}<div class="panel"><h2>새 자료 만들기</h2>${basisBox}
 <div class="sec"><h3>학년</h3><div class="pick">${[1,2,3,4,5,6].map(g=>`<button data-mg="${g}" class="${g===m.grade?'on':''}">초${g}</button>`).join('')}</div></div>
 <div class="grid2"><div class="areas">${AREAS.map((a,i)=>`<button data-ma="${i}" class="${i===m.area?'on':''}">${esc(a.n)}</button>`).join('')}</div>
 <div><div class="subs">${AREAS[m.area].subs.map((s,i)=>`<button data-ms="${i}" class="${i===m.sub?'on':''}">${esc(s.n)}</button>`).join('')}</div>
@@ -549,12 +559,16 @@ async function makeAll(){const m=M();const id=`g${m.grade}-${m.area}-${m.sub}-${
 async function regen(){const m=M();const i=S.les;m.busy='다시 만드는 중…';render();
  try{const L=m.set.lessons[i];const nl=await makeLesson(i,{t:L.t,g:L.g,a:L.a||'',src:L.src||m.pick});m.set.lessons[i]=nl;m.set.src=buildSrcMap(m.set.lessons);S.msg=`${i+1}차시를 다시 만들었습니다. 아직 저장하지 않았습니다.`}
  catch(e){S.msg='다시 만들지 못했습니다: '+(e.code||e.message||e)}m.busy='';render()}
-const dpath=()=>'data/users/'+S.uid+'/drafts';
+const dpath=()=>'data/users/'+S.uid+'/lists/drafts';
 async function save(col){const set=JSON.parse(JSON.stringify(M().set));set.at=Date.now();set.src=buildSrcMap(set.lessons);
  if(col==='drafts'){if(!S.uid)throw {message:'로그인 정보를 확인하지 못했습니다'};col=dpath()}set.by=S.uid||'';
  try{await S.db.doc(col+'/'+set.id).set(set);S.msg=col.startsWith('sets')?'자료실에 올렸습니다. 다른 선생님들이 바로 볼 수 있습니다.':'초안을 저장했습니다.';if(col==='sets'&&S.uid)await S.db.doc(dpath()+'/'+set.id).set(set)}
  catch(e){S.msg='저장하지 못했습니다: '+(e.code||e.message||e)}render()}
 
+async function importBatch(){const say=t=>{const m=$('#impmsg');if(m)m.textContent=t};const bt=$('#impBatch');if(bt)bt.disabled=true;
+ const list=batchNeed();let n=0;
+ try{for(const x of list){await S.db.doc(dpath()+'/'+x.id).set({...x,by:S.uid||'',at:Date.now()});n++;say(`${n}/${list.length}개 넣는 중…`)}say(`초안 ${n}개를 넣었습니다.`)}
+ catch(e){say(`${n}개를 넣고 멈췄습니다: ${e.code||e.message||e}. 다시 눌러 주세요.`);if(bt)bt.disabled=false}}
 /* ---------- 로고 ---------- */
 async function loadLogo(f){const say=t=>{const m=$('#lmsg');if(m)m.textContent=t};
  try{const u=URL.createObjectURL(f);const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('그림을 열 수 없습니다'));im.src=u});
@@ -562,6 +576,9 @@ async function loadLogo(f){const say=t=>{const m=$('#lmsg');if(m)m.textContent=t
   const d=c.toDataURL('image/png');await S.db.doc('brand/logo').set({img:d,at:Date.now()});say('로고를 바꿨습니다.')}
  catch(e){say('바꾸지 못했습니다: '+(e.code||e.message||e))}}
 async function logoPng(){return logoSrc()}
+function logoU8(){const b=atob(logoSrc().split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+const LOGO_EMU=360000;/* 10mm */
+const LOGOP=`<w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${LOGO_EMU}" cy="${LOGO_EMU}"/><wp:docPr id="1" name="logo" descr="제작: 초등교사 홍지희"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${LOGO_EMU}" cy="${LOGO_EMU}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
 /* ---------- 근거 자료 넣기 ---------- */
 async function loadBasis(file){const box=$('#bfile').parentElement;const say=t=>{let p=box.querySelector('.bmsg');if(!p){p=document.createElement('p');p.className='hint bmsg';box.append(p)}p.textContent=t};
  try{const j=JSON.parse(await file.text());if(j.kind!=='changche-basis'||!Array.isArray(j.items))throw new Error('근거 자료 파일이 아닙니다');
@@ -583,12 +600,13 @@ function docxXML(set,L,key){const P=(t,o={})=>`<w:p><w:pPr>${o.c?'<w:jc w:val="c
   else if(q.k==='check')b+=T([['점검할 것','확인'],...it.map(t=>[Array.isArray(t)?t[0]:t,''])],[7600,1400]);
   else if(q.k==='blank')b+=P(key?String(q.text).replace(/\[(.+?)\]/g,'【$1】'):String(q.text).replace(/\[(.+?)\]/g,'(          )'));
   else{if(q.k==='scene')b+=P('(그림은 PPT·화면 자료를 보세요)',{sz:24,col:'666666'});for(let j=0;j<=(q.n||2);j++)b+=P(A(ans[j]||'')||' ',{line:1})}});
- b+=P('근거 자료',{b:1,sz:22})+used.map((k,i)=>P(`${NUM[i]} ${srcOf(set,k).t} ${srcOf(set,k).u}`,{sz:20,col:'555555'})).join('')+(set.adj?P('학년 수준 맞춤: '+set.adj,{sz:20,col:'555555'}):'')+P(MAKER,{sz:22,b:1});
+ b+=P('근거 자료',{b:1,sz:22})+used.map((k,i)=>P(`${NUM[i]} ${srcOf(set,k).t} ${srcOf(set,k).u}`,{sz:20,col:'555555'})).join('')+(set.adj?P('학년 수준 맞춤: '+set.adj,{sz:20,col:'555555'}):'')+LOGOP;
  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`}
 async function docxBlob(set,L,key){const JSZip=await lib('JSZip','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip();
- z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
- z.file('word/document.xml',docxXML(set,L,key));return z.generateAsync({type:'blob'})}
+ z.file('word/document.xml',docxXML(set,L,key));z.file('word/media/logo.png',logoU8());
+ z.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/></Relationships>');return z.generateAsync({type:'blob'})}
 function svgPng(svg,w=960,h=540){return new Promise(ok=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);ok(c.toDataURL('image/png'))};img.onerror=()=>ok(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
 async function pptBlob(set,L){const P=await lib('PptxGenJS','https://cdnjs.cloudflare.com/ajax/libs/PptxGenJS/3.12.0/pptxgen.bundle.js');const p=new P();p.layout='LAYOUT_16x9';const F='맑은 고딕';const LG=await logoPng();
  for(const [i,s] of L.ppt.entries()){const sl=p.addSlide();const cv=!!s.cv;sl.background={color:cv?'2F3437':'FBF8F3'};const ink=cv?'F6F1E8':'22272A';
@@ -618,7 +636,7 @@ function hwpxHTML(set,L,key){const A=s=>key?s:'';const used=[];L.ws.forEach(q=>(
   else if(q.k==='check')h+=`<table><tr><th>점검할 것</th><th>확인</th></tr>${it.map(t=>`<tr><td>${esc(Array.isArray(t)?t[0]:t)}</td><td></td></tr>`).join('')}</table>`;
   else if(q.k==='blank')h+=`<p>${esc(String(q.text).replace(/\[(.+?)\]/g,(_,w)=>key?'【'+w+'】':'(            )'))}</p>`;
   else{if(q.k==='scene')h+='<p>(그림은 PPT·화면 자료를 보세요)</p>';h+=`<table><tr><th>쓰는 칸</th></tr>${Array.from({length:(q.n||2)+1},(_,j)=>`<tr><td>${esc(A(ans[j]||''))||' '}</td></tr>`).join('')}</table>`}});
- h+=`<h2>근거 자료</h2>${used.map((k,i)=>`<p>${NUM[i]} ${esc(srcOf(set,k).t)} ${esc(srcOf(set,k).u)}</p>`).join('')}${set.adj?`<p>학년 수준 맞춤: ${esc(set.adj)}</p>`:''}<p style="text-align:right"><b>${MAKER}</b></p>`;
+ h+=`<h2>근거 자료</h2>${used.map((k,i)=>`<p>${NUM[i]} ${esc(srcOf(set,k).t)} ${esc(srcOf(set,k).u)}</p>`).join('')}${set.adj?`<p>학년 수준 맞춤: ${esc(set.adj)}</p>`:''}`;
  return h}
 async function saveHwpx(blob,name,say){const buf=new Uint8Array(await blob.arrayBuffer());
  try{await S.dl.save({filename:name,data:buf.slice()});return name}
@@ -629,7 +647,7 @@ async function download(kind){const set=curSet();const L=set.lessons[S.les];cons
  if(!S.dl){say('이 화면에서는 내려받기를 쓸 수 없습니다.');return}
  const base=`${set.sub}_초${set.grade}_${S.les+1}차시`;
  try{say('파일을 만드는 중…');let data,name;
-  if(kind==='hws'||kind==='hkey'){const k=kind==='hkey';const blob=htmlToHwpx(hwpxHTML(set,L,k),{size:13,font:'맑은 고딕',footer:MAKER,creator:'초등교사 홍지희'});const nm=await saveHwpx(blob,`${base}_${k?'정답지':'학습지'}.hwpx`,say);say(nm+' 을(를) 내려받았습니다. 압축 파일이면 풀어서 한글로 여세요.');return}
+  if(kind==='hws'||kind==='hkey'){const k=kind==='hkey';const blob=htmlToHwpx(hwpxHTML(set,L,k),{size:13,font:'맑은 고딕',footerImg:logoU8(),creator:'초등교사 홍지희'});const nm=await saveHwpx(blob,`${base}_${k?'정답지':'학습지'}.hwpx`,say);say(nm+' 을(를) 내려받았습니다. 압축 파일이면 풀어서 한글로 여세요.');return}
   if(kind==='ws'||kind==='key'){data=await docxBlob(set,L,kind==='key');name=`${base}_${kind==='key'?'정답지':'학습지'}.docx`}
   else if(kind==='ppt'){data=await pptBlob(set,L);name=`${base}_수업PPT.pptx`}
   else{data=await webmBlob(set,L,say);name=`${base}_영상.webm`}
@@ -664,14 +682,14 @@ function browserSpeak(txt,fb){
 
 /* ---------- 그리기·이벤트 ---------- */
 function render(){stopV();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$('#mkTab').hidden=!S.db;
- $('#view').innerHTML=S.tab==='make'?mkView():libView()}
+ $('#view').innerHTML=batchPanel()+(S.tab==='make'?mkView():libView())}
 const repv=()=>{stopV();const s=curSet();if(s)$('#pv').innerHTML=pv(s)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;const m=M();
  if(d.tab){S.tab=d.tab;S.les=0;S.slide=0;S.kind='ws';S.keyOn=false;render()}
  else if(d.fg!==undefined){S.f.g=+d.fg;render()}else if(d.fa!==undefined){S.f.a=+d.fa;render()}
  else if(d.open){if(SITE)history.replaceState(null,'','#'+d.open);S.cur=d.open;S.les=0;S.slide=0;S.kind='ws';S.keyOn=false;render();scrollTo({top:0})}
  else if(d.back){if(SITE)history.replaceState(null,'',location.pathname);S.cur=null;render()}
- else if(b.id==='expSite')exportSite();
+ else if(b.id==='expSite')exportSite();else if(b.id==='impBatch')importBatch();
  else if(d.l!==undefined){S.les=+d.l;S.slide=0;render()}
  else if(d.k){S.kind=d.k;S.slide=0;repv();document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k===S.kind))}
  else if(d.sl!==undefined){S.slide=+d.sl;repv()}else if(b.id==='sp'){S.slide--;repv()}else if(b.id==='sn'){S.slide++;repv()}
@@ -705,6 +723,7 @@ render();
   S.dl={save:async({filename,data})=>{/* 한글 파일 이름은 브라우저에 따라 'download'로 바뀌어 영어 이름으로 저장 */const cs=curSet();const W={'학습지':'worksheet','정답지':'answer','수업PPT':'slides','영상':'video'};const kw=Object.keys(W).find(k=>filename.includes(k));if(cs&&kw)filename=`changche-${cs.id}-lesson${S.les+1}-${W[kw]}.${filename.split('.').pop()}`;else filename=filename.replace(/[^\x20-\x7e]/g,'')||'changche';const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
   const h=location.hash.slice(1);if(h&&S.sets.some(x=>x.id===h))S.cur=h;S.ready=true;render();return}
  const C=window.claude;if(!C||!C.use){S.ready=true;render();return}
+ if(!SITE){try{const el=document.getElementById('hjBatch');const j=el?JSON.parse(el.textContent):null;if(j&&Array.isArray(j.sets))S.batch=j}catch(e){}}
  const [db,user,sample,dl,tts]=await Promise.all(['db','user','sample','downloads','tts'].map(n=>C.use(n).catch(()=>null)));
  S.db=db;S.dl=dl;S.tts=tts;try{S.uid=user?await user.id():null}catch(e){S.uid=null}if(tts&&tts.onState)tts.onState(({state,reason})=>{const m=$('#vstat');if(m&&!/시험/.test(S.vstat||''))m.textContent='Claude 목소리 상태: '+state+(reason?' ('+reason+')':'')});S.owner=user?((await user.isOwner().catch(()=>false))??false):false;S.sample=sample;
  if(!db){S.ready=true;render();return}
