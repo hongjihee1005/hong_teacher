@@ -62,7 +62,7 @@ main{max-width:1500px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(12px,2vw,
 .wk-l{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.25rem}
 .wk-i{font-size:.95rem;line-height:1.4;display:flex;gap:.35rem;align-items:baseline;word-break:keep-all;overflow-wrap:break-word}
 .wk-i.mine{background:color-mix(in srgb,#E39A4E 16%,transparent);border-radius:8px;padding:.1rem .35rem;font-weight:700}
-.wk-c{flex:none;font-size:.75rem;padding:0 .4rem;border-radius:99px;background:#F0ECE6;color:#5A5048}.wk-c.pdf{background:#E7EEF8}.wk-c.sn{background:#E6F2EC;color:#1A6E52}.wk-c.cal{background:#EAF0FA;color:#24609F}.wk-cnm{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wk-cal .wk-sst{margin-left:auto;white-space:nowrap;flex:none}.wk-cal .wk-cst{flex:1;min-width:12rem}.wk-dot{width:.8rem;height:.8rem;border-radius:50%;flex:none}.wk-tm{font-weight:700;font-variant-numeric:tabular-nums}
+.wk-c{flex:none;font-size:.75rem;padding:0 .4rem;border-radius:99px;background:#F0ECE6;color:#5A5048}.wk-c.pdf{background:#E7EEF8}.wk-c.sn{background:#E6F2EC;color:#1A6E52}.wk-c.cal{background:#EAF0FA;color:#24609F}.wk-cnm{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wk-cal .wk-sst{margin-left:auto;white-space:nowrap;flex:none}.wk-cal .wk-cst{flex:1;min-width:12rem}.wk-dot{width:.8rem;height:.8rem;border-radius:50%;flex:none}.wk-tm{font-weight:700;font-variant-numeric:tabular-nums}.wk-ca{margin-left:auto;display:inline-flex;gap:.15rem;flex:none;align-self:center}.wk-cb{border:0;background:none;color:var(--soft);padding:.15rem .4rem;border-radius:8px;font-size:.85rem;min-height:1.9rem;min-width:1.9rem;cursor:pointer}.wk-cb:hover{background:var(--bg2);color:var(--ink)}.wk-edm{color:var(--soft)}.wk-ef{display:grid;gap:.6rem;margin:.6rem 0}.wk-ef label{display:grid;gap:.25rem;font-weight:600}
 .pg-today{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.6rem 0}.pg-today .btn small{opacity:.7;margin-left:.2rem}
 .pg-list{display:flex;flex-direction:column;gap:0;padding:.3rem 1rem}
 .pg-row{display:grid;grid-template-columns:7.5rem 1fr auto;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}.pg-row:last-child{border-bottom:0}
@@ -3561,7 +3561,10 @@ let cTok=null;
 function ctokKeep(){try{CT.tok?sessionStorage.setItem('hj-class-ctok',JSON.stringify({tok:CT.tok,exp:CT.exp})):sessionStorage.removeItem('hj-class-ctok')}catch(e){}}
 const calTokOk=()=>!!CT.tok&&Date.now()<CT.exp;
 function wcal(){const W=DB.work;if(!W.cal||typeof W.cal!=='object')W.cal={on:false,list:[],cache:{at:0,items:[]}};const C=W.cal;
- if(!Array.isArray(C.list))C.list=[];if(!C.cache||!Array.isArray(C.cache.items))C.cache={at:0,items:[]};return C}
+ if(!Array.isArray(C.list))C.list=[];if(!C.cache||!Array.isArray(C.cache.items))C.cache={at:0,items:[]};
+ if(!C.hide||typeof C.hide!=='object')C.hide={};if(!C.edit||typeof C.edit!=='object')C.edit={};return C}
+/* 이 사이트에서만 숨기기·고치기(2026-12-15 선생님 요청: 구글 캘린더는 그대로 두고) — C.hide={열쇠:1}, C.edit={열쇠:{t,tm,m}} */
+const calKey=x=>x.cid+'|'+(x.eid||x.d+'|'+x.t);
 function calToken(){return loadGis().then(()=>new Promise((ok,no)=>{
  if(!cTok)cTok=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:CSCOPE,callback:()=>{}});
  cTok.callback=r=>{if(r&&r.error){no(new Error(r.error==='access_denied'?'허락하지 않았어요':'로그인하지 못했어요 ('+r.error+')'));return}
@@ -3584,7 +3587,7 @@ async function calEvents(c){const a=new Date(),z=new Date();a.setDate(a.getDate(
   (j.items||[]).forEach(v=>{if(v.status==='cancelled'||!v.start)return;let d,e='',tm='';
    if(v.start.date){d=v.start.date;if(v.end&&v.end.date){const x=new Date(v.end.date+'T00:00:00');x.setDate(x.getDate()-1);const k=ymd(x);if(k>d)e=k}}
    else if(v.start.dateTime){const s=new Date(v.start.dateTime);d=ymd(s);tm=chm(s);if(v.end&&v.end.dateTime){const k=ymd(new Date(new Date(v.end.dateTime).getTime()-1));if(k>d)e=k}}
-   if(!d)return;out.push({d,e,tm,t:String(v.summary||'(제목 없음)').trim(),m:String(v.location||'').trim(),src:'cal',cid:c.id})});
+   if(!d)return;out.push({eid:String(v.id||''),d,e,tm,t:String(v.summary||'(제목 없음)').trim(),m:String(v.location||'').trim(),src:'cal',cid:c.id})});
   pt=j.nextPageToken||''}while(pt&&++n<8);return out}
 async function loadCal(force){const C=wcal();if(!C.on)return;
  if(!force&&C.cache.at&&Date.now()-C.cache.at<30*60e3)return;
@@ -3595,7 +3598,20 @@ async function loadCal(force){const C=wcal();if(!C.on)return;
   C.cache={at:Date.now(),items};CT.err='';save()}
  catch(e){CT.err=e.message||'캘린더를 읽지 못했어요'}}
 function calItems(){const C=wcal();if(!C.on)return [];const nm={};C.list.forEach(x=>{if(x.on)nm[x.id]=x.primary?'내 캘린더':x.name});const pr={};C.list.forEach(x=>pr[x.id]=x.primary);
- return C.cache.items.filter(x=>x.cid in nm).map(x=>Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid]}))}
+ return C.cache.items.filter(x=>x.cid in nm&&!C.hide[calKey(x)]).map(x=>{const k=calKey(x),ed=C.edit[k];
+  return Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid],ck:k},ed?{t:ed.t||x.t,tm:ed.tm!==undefined?ed.tm:x.tm,m:ed.m!==undefined?ed.m:x.m,ed:1}:{})})}
+function calFind(k){return wcal().cache.items.find(x=>calKey(x)===k)}
+function calRedraw(){try{refresh()}catch(e){}}
+function calHide(k){const C=wcal(),x=calFind(k);C.hide[k]=1;save();calRedraw();toast(`'${x?x.t:'일정'}'${jo(x?x.t:'일정','을','를')} 이 사이트에서만 숨겼어요 (구글 캘린더는 그대로예요)`,3200)}
+function calEdit(k){const C=wcal(),x=calFind(k);if(!x)return;const ed=C.edit[k]||{},cur={t:ed.t||x.t,tm:ed.tm!==undefined?ed.tm:x.tm,m:ed.m!==undefined?ed.m:(x.m||'')};
+ modal(`<h3>일정 고치기</h3><div class="note">이 사이트에서만 바뀌어요. 구글 캘린더의 일정은 그대로예요.</div>
+  <div class="wk-ef"><label>제목<input class="inp" id="ceT" value="${esc(cur.t)}" maxlength="120"></label><label>시각<input class="inp" id="ceM" type="time" value="${esc(cur.tm||'')}"></label><label>메모<input class="inp" id="ceN" value="${esc(cur.m)}" maxlength="120" placeholder="예: 장소·준비물"></label></div>
+  <div class="small">원래 제목: ${esc(x.t)}${x.tm?' · '+x.tm:''}</div>
+  <div class="row" style="justify-content:flex-end">${C.edit[k]?'<button class="btn" id="ceR" type="button">원래대로</button>':''}<button class="btn" id="ceX" type="button">숨기기</button><button class="btn" id="ceC" type="button">취소</button><button class="btn pri" id="ceO" type="button">저장</button></div>`,(B,close)=>{
+  $('#ceC',B).onclick=close;$('#ceX',B).onclick=()=>{close();calHide(k)};if($('#ceR',B))$('#ceR',B).onclick=()=>{delete C.edit[k];save();close();calRedraw();toast('원래 일정으로 되돌렸어요')};
+  $('#ceO',B).onclick=()=>{const t=$('#ceT',B).value.trim(),tm=$('#ceM',B).value,m=$('#ceN',B).value.trim();if(!t){toast('제목을 적어 주세요');return}
+   if(t===x.t&&tm===(x.tm||'')&&m===(x.m||''))delete C.edit[k];else C.edit[k]={t,tm,m};save();close();calRedraw();toast('이 사이트에서만 고쳤어요')};
+  setTimeout(()=>$('#ceT',B).focus(),50)})}
 function workItems(){const sh=wsheets(),many=sh.length>1;let out=[];sh.forEach(x=>{if(x.on&&x.cache.src===x.url)out=out.concat(x.cache.items.map(y=>Object.assign({},y,many?{sn:x.name||'시트'}:{})))});
  return out.concat(DB.work.pdf.map(x=>Object.assign({src:'pdf'},x)),calItems())}
 function workLinked(){return wsheets().length||DB.work.pdf.length||wcal().on}
@@ -3620,7 +3636,7 @@ function workMine(t){if(t&&typeof t==='object'){if(t.src==='cal'&&t.pri)return t
 function workOn(day){const W=DB.work,all=workItems();
  let L=all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e));if(W.only&&workKw().length)L=L.filter(x=>workMine(x));
  return L.sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(workMine(b)-workMine(a)))}
-function workLi(x,big){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(x.c)}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal">📅 ${esc(x.cn||'캘린더')}</span>`:''}<span>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}</span></li>`}
+function workLi(x,big){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(x.c)}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal">📅 ${esc(x.cn||'캘린더')}</span>`:''}<span>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}${x.ed?' <span class="small wk-edm">(고침)</span>':''}</span>${big&&x.ck&&(isT()||!DB.pin)?`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="이 사이트에서만 고치기" title="이 사이트에서만 고치기">✏️</button><button class="wk-cb" type="button" data-chide="${esc(x.ck)}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (구글 캘린더는 그대로)">✕</button></span>`:''}</li>`}
 function workHomeHTML(){const W=DB.work;if(W.home==='off'||!workLinked())return '';const L=workOn(ymd()),N=5;
  return `<div class="wk-home ${W.home==='all'?'':'t-only'}"><div class="wk-h">🗂️ 학교 일정 <button class="btn sm" data-open="work" type="button">자세히</button></div>
  ${L.length?`<ul class="wk-l">${L.slice(0,N).map(x=>workLi(x)).join('')}</ul>${L.length>N?`<div class="small">… ${L.length-N}개 더</div>`:''}`:`<div class="small">${WK.busy?'불러오는 중…':WK.err?esc(WK.err):'오늘은 적힌 일정이 없어요'}</div>`}</div>`}
@@ -3716,7 +3732,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <label class="chip" title="이 캘린더의 일정을 보이기"><input type="checkbox" data-con="${i}" ${x.on?'checked':''}> 보기</label>
     <span class="wk-cnm"><span class="wk-dot" style="background:${esc(x.color)}" aria-hidden="true"></span>${esc(x.primary?'내 캘린더':x.name)}${x.on&&C.cache.at?` <span class="small">· ${n}개</span>`:''}</span></div>`}).join(''):'<div class="small">캘린더 목록을 아직 읽지 못했어요.</div>'}</div>
     <div class="row"><span class="small wk-cst">${WK.busy?'불러오는 중…':CT.err?'⚠️ '+esc(CT.err):C.cache.at?'✅ '+new Date(C.cache.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'에 읽음 · 일정 '+calItems().length+'개':''}</span>
-     <button class="btn sm pri" id="crl" type="button">⟳ 새로 읽기</button><button class="btn sm" id="cdl" type="button">연결 끊기</button></div>`
+     <button class="btn sm pri" id="crl" type="button">⟳ 새로 읽기</button>${Object.keys(C.hide).length?`<button class="btn sm" id="chu" type="button">숨긴 일정 ${Object.keys(C.hide).length}개 다시 보이기</button>`:''}${Object.keys(C.edit).length?`<button class="btn sm" id="ceu" type="button">고친 일정 ${Object.keys(C.edit).length}개 원래대로</button>`:''}<button class="btn sm" id="cdl" type="button">연결 끊기</button></div>`
    :`<div class="row"><button class="btn pri" id="cgo" type="button">📅 내 구글 캘린더 연결하기</button></div>`}
    <div class="small">구글로 로그인해 <b>캘린더 보기</b>를 허락하면 2주 전부터 두 달 반 뒤까지의 일정을 읽어 와요. <b>읽기만 하고 캘린더를 바꾸지 않아요.</b> '내 캘린더' 일정은 내 업무로, 휴일·공유 캘린더 일정은 학교 업무 쪽으로 보여요(내 낱말이 들면 내 업무).</div>
    <details><summary class="small" style="cursor:pointer">처음 연결할 때 · 알아 두기</summary><ol class="small wk-how">
@@ -3724,6 +3740,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <li><b>'Google에서 확인하지 않은 앱'</b> 화면이 나오면 <b>고급 → (안전하지 않음)으로 이동</b>을 눌러요. 캘린더 읽기는 구글 검토가 필요한 허락이라, 검토를 받기 전에는 이 화면이 나와요.</li>
     <li>로그인은 이 창에서 1시간 유지돼요. 지나면 읽어 둔 일정은 그대로 보이고, <b>⟳ 새로 읽기</b>를 누르면 다시 읽어요.</li>
     <li>여러 캘린더가 있으면 '보기'로 고를 수 있어요(처음에는 내 캘린더만 켜져 있어요).</li>
+    <li>일정 옆 <b>✏️</b>로 제목·시각·메모를, <b>✕</b>로 숨기기를 <b>이 사이트에서만</b> 할 수 있어요. 구글 캘린더는 그대로예요. 되돌리려면 위의 '다시 보이기'·'원래대로'.</li>
     <li>일정은 <b>이 기기의 브라우저에만</b> 저장되고 어디로도 보내지 않아요. 구글 드라이브 저장을 켜도 캘린더 일정은 올리지 않아요.</li></ol></details></div>
   <div class="card t-only"><h3 style="margin:0">🔎 내 일정 고르기</h3>
    <div class="wk-set">
@@ -3749,8 +3766,10 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     toast(CT.err?'⚠️ '+CT.err:'캘린더를 읽었어요 · 일정 '+calItems().length+'개',3500)}catch(e){toast(e.message,3500)}finally{draw();renderHome()}};
   if($('#cgo',b))$('#cgo',b).onclick=e=>calGo(e.currentTarget);
   if($('#crl',b))$('#crl',b).onclick=e=>calGo(e.currentTarget);
+  if($('#chu',b))$('#chu',b).onclick=()=>{if(confirm('이 사이트에서 숨긴 캘린더 일정을 모두 다시 보이게 할까요?')){C.hide={};save();draw();renderHome()}};
+  if($('#ceu',b))$('#ceu',b).onclick=()=>{if(confirm('이 사이트에서 고친 캘린더 일정을 모두 원래대로 되돌릴까요?')){C.edit={};save();draw();renderHome()}};
   if($('#cdl',b))$('#cdl',b).onclick=()=>{if(confirm('구글 캘린더 연결을 끊을까요? (캘린더는 그대로예요)')){const tk=CT.tok;try{if(tk&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(tk)}catch(e){}
-   const n=wcal();n.on=false;n.list=[];n.cache={at:0,items:[]};CT.tok='';CT.err='';ctokKeep();save();draw();renderHome()}};
+   const n=wcal();n.on=false;n.list=[];n.cache={at:0,items:[]};n.hide={};n.edit={};CT.tok='';CT.err='';ctokKeep();save();draw();renderHome()}};
   $$('[data-con]',b).forEach(c=>c.onchange=async()=>{C.list[+c.dataset.con].on=c.checked;save();draw();renderHome();
    if(c.checked&&calTokOk()){await loadWork(true,'cal');draw();renderHome()}else if(c.checked)toast('⟳ 새로 읽기를 누르면 이 캘린더 일정을 읽어요',3000)});
   $$('[data-son]',b).forEach(c=>c.onchange=()=>{SH[+c.dataset.son].on=c.checked;save();draw();renderHome()});
@@ -4707,7 +4726,8 @@ function closeApp(silent){$('#modal').hidden=true;if(curClean)try{curClean()}cat
  if('speechSynthesis' in window)speechSynthesis.cancel();if(!silent){renderHome()}}
 function route(){const id=location.hash.slice(1);if(id&&A[id])openApp(decodeURIComponent(id));else if(curApp)closeApp()}
 window.addEventListener('hashchange',route);
-document.addEventListener('click',e=>{if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}const o=e.target.closest('[data-open]');if(o){e.preventDefault();location.hash=o.dataset.open;return}
+document.addEventListener('click',e=>{if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}
+ {const ch=e.target.closest('[data-chide]'),ce=e.target.closest('[data-cedit]');if(ch){e.preventDefault();e.stopPropagation();calHide(ch.dataset.chide);return}if(ce){e.preventDefault();e.stopPropagation();calEdit(ce.dataset.cedit);return}}const o=e.target.closest('[data-open]');if(o){e.preventDefault();location.hash=o.dataset.open;return}
  const ed=e.target.closest('[data-edit]');if(ed){if(ed.dataset.edit==='notice')editText('오늘의 안내',DB.notice,v=>DB.notice=v);else editTodo()}});
 $('#wx').onclick=()=>{if(location.hash.length>1)location.hash='';else closeApp()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden){$('#modal').hidden=true;return}if(curApp)location.hash=''}});
