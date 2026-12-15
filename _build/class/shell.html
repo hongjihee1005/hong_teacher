@@ -89,6 +89,19 @@ main{max-width:1500px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(12px,2vw,
 .wk-home .wk-i{display:block;font-size:.9rem}.wk-home .wk-c{margin-right:.3rem}.wk-h{white-space:nowrap}
 .wk-day{border-top:1px solid var(--line);padding:.5rem 0}.wk-day.today .wk-dh{color:#C2571D}.wk-dh{font-weight:700}
 .wk-how{margin:.4rem 0 0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.25rem}
+/* (2026-12-15) 시트 추가 칸·내 일정 고르기 정리 */
+.wk-add{margin:.7rem 0 .3rem;padding-top:.7rem;border-top:1.5px dashed var(--line)}.wk-addh{font-weight:700;font-size:.95rem;margin-bottom:.35rem}
+.wk-set{display:grid;grid-template-columns:6.5rem 1fr;gap:.9rem 1rem;align-items:start;margin-top:.7rem}
+.wk-lb{font-weight:700;padding-top:.6rem}.wk-fv{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.wk-ck{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;cursor:pointer;width:max-content;max-width:100%}.wk-ck input{width:1.15rem;height:1.15rem}
+.wk-seg{display:inline-flex;flex-wrap:wrap;width:max-content;max-width:100%;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.wk-seg button{font:inherit;font-weight:600;font-size:.95rem;min-height:2.6rem;padding:.3rem 1rem;border:0;border-left:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.wk-seg button:first-child{border-left:0}.wk-seg button:hover{background:var(--bg2)}
+.wk-seg button.on{background:#0F1C33;color:#fff}
+.wk-sh .btn.pri,.wk-set .btn.pri{background:#0F1C33;border-color:#0F1C33;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wk-sh .btn.pri,:root:not([data-theme="light"]) .wk-set .btn.pri,:root:not([data-theme="light"]) .wk-seg button.on{background:#4A6FB0;border-color:#4A6FB0;color:#fff}}
+:root[data-theme="dark"] .wk-sh .btn.pri,:root[data-theme="dark"] .wk-set .btn.pri,:root[data-theme="dark"] .wk-seg button.on{background:#4A6FB0;border-color:#4A6FB0;color:#fff}
+@media (max-width:640px){.wk-set{grid-template-columns:1fr;gap:.35rem}.wk-lb{padding-top:.4rem}}
 .wk-tb{width:100%;border-collapse:collapse}.wk-tb td,.wk-tb th{border-bottom:1px solid var(--line);padding:.25rem;text-align:left}
 .wg .goal{margin-top:auto;border-top:1.5px dashed var(--line);padding-top:.5rem;font-size:.95rem;color:var(--soft)}
 .wg .goal b{color:var(--ink);font-family:var(--display);font-weight:400;font-size:1.1rem}

@@ -89,6 +89,19 @@ main{max-width:1500px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(12px,2vw,
 .wk-home .wk-i{display:block;font-size:.9rem}.wk-home .wk-c{margin-right:.3rem}.wk-h{white-space:nowrap}
 .wk-day{border-top:1px solid var(--line);padding:.5rem 0}.wk-day.today .wk-dh{color:#C2571D}.wk-dh{font-weight:700}
 .wk-how{margin:.4rem 0 0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.25rem}
+/* (2026-12-15) 시트 추가 칸·내 일정 고르기 정리 */
+.wk-add{margin:.7rem 0 .3rem;padding-top:.7rem;border-top:1.5px dashed var(--line)}.wk-addh{font-weight:700;font-size:.95rem;margin-bottom:.35rem}
+.wk-set{display:grid;grid-template-columns:6.5rem 1fr;gap:.9rem 1rem;align-items:start;margin-top:.7rem}
+.wk-lb{font-weight:700;padding-top:.6rem}.wk-fv{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.wk-ck{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;cursor:pointer;width:max-content;max-width:100%}.wk-ck input{width:1.15rem;height:1.15rem}
+.wk-seg{display:inline-flex;flex-wrap:wrap;width:max-content;max-width:100%;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.wk-seg button{font:inherit;font-weight:600;font-size:.95rem;min-height:2.6rem;padding:.3rem 1rem;border:0;border-left:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.wk-seg button:first-child{border-left:0}.wk-seg button:hover{background:var(--bg2)}
+.wk-seg button.on{background:#0F1C33;color:#fff}
+.wk-sh .btn.pri,.wk-set .btn.pri{background:#0F1C33;border-color:#0F1C33;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wk-sh .btn.pri,:root:not([data-theme="light"]) .wk-set .btn.pri,:root:not([data-theme="light"]) .wk-seg button.on{background:#4A6FB0;border-color:#4A6FB0;color:#fff}}
+:root[data-theme="dark"] .wk-sh .btn.pri,:root[data-theme="dark"] .wk-set .btn.pri,:root[data-theme="dark"] .wk-seg button.on{background:#4A6FB0;border-color:#4A6FB0;color:#fff}
+@media (max-width:640px){.wk-set{grid-template-columns:1fr;gap:.35rem}.wk-lb{padding-top:.4rem}}
 .wk-tb{width:100%;border-collapse:collapse}.wk-tb td,.wk-tb th{border-bottom:1px solid var(--line);padding:.25rem;text-align:left}
 .wg .goal{margin-top:auto;border-top:1.5px dashed var(--line);padding-top:.5rem;font-size:.95rem;color:var(--soft)}
 .wg .goal b{color:var(--ink);font-family:var(--display);font-weight:400;font-size:1.1rem}
@@ -3633,23 +3646,29 @@ app('work','teach','🗂️','내 업무 일정',b=>{
   <div class="card t-only"><h3 style="margin:0">📗 구글 시트 연결 <span class="small">${SH.length?SH.length+'개':''}</span></h3>
    ${SH.length?`<div class="wk-shs">${SH.map((x,i)=>{const c=x.cache.src===x.url?x.cache:null,e=WKE[x.id];return `<div class="wk-sh${x.on?'':' off'}">
     <label class="chip" title="이 시트의 일정을 보이기"><input type="checkbox" data-son="${i}" ${x.on?'checked':''}> 보기</label>
-    <input class="inp" data-snm="${i}" value="${esc(x.name||'')}" placeholder="이름 (예: 학교 전체)" maxlength="20" aria-label="시트 이름">
+    <input class="inp" data-snm="${i}" value="${esc(x.name||'')}" placeholder="이름 (예: 학교 전체)" maxlength="20" aria-label="시트 이름"><button class="btn sm pri" data-ssv="${i}" type="button" hidden>이름 저장</button>
     <span class="small wk-sst" title="${esc(x.url)}">${WK.busy&&!c?'불러오는 중…':e?'⚠️ '+esc(e):c?`✅ ${c.items.length}개 · ${new Date(c.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}`:'아직 불러오지 않았어요'}</span>
     <a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener" title="시트 열기">열기</a><button class="btn sm" data-srl="${i}" type="button" title="다시 불러오기">⟳</button><button class="btn sm" data-sdl="${i}" type="button">끊기</button></div>`}).join('')}</div>`:'<div class="small">연결한 시트가 없어요.</div>'}
-   <div class="row wk-add"><input class="inp" id="nn" placeholder="이름 (예: 학교 전체 · 3학년 · 방과후 업무)" maxlength="20" style="width:15rem"><input class="inp" id="u" placeholder="구글 시트 주소를 붙여 넣으세요 (https://docs.google.com/spreadsheets/…)" style="flex:1;min-width:14rem"><button class="btn pri" id="go" type="button">＋ 시트 더하기</button></div>
+   <div class="wk-add"><div class="wk-addh">새 시트 추가</div><div class="row"><input class="inp" id="nn" placeholder="이름 (예: 학교 전체 · 3학년 · 방과후 업무)" maxlength="20" style="width:15rem"><input class="inp" id="u" placeholder="구글 시트 주소를 붙여 넣으세요 (https://docs.google.com/spreadsheets/…)" style="flex:1;min-width:14rem"><button class="btn pri" id="go" type="button">＋ 시트 추가하기</button></div></div>
    <div class="small">학교 전체 · 학년 · 업무별처럼 <b>시트를 몇 개든</b> 더할 수 있어요. 일정에는 시트 이름이 꼬리표로 붙고, '보기'를 끄면 그 시트 일정만 잠시 숨겨요. 30분마다 새로 읽고, 탭 이름이 「12월」처럼 달이면 이번 달·다음 달 탭을 함께 읽어요.</div>
    <details><summary class="small" style="cursor:pointer">시트를 연결하는 방법 · 다른 학교 선생님도 바꿀 수 있어요</summary><ol class="small wk-how">
-    <li><b>시트 더하기:</b> 이름을 적고(예: 학교 전체) 시트 주소를 붙여 넣은 뒤 <b>＋ 시트 더하기</b>. 그만 쓰려면 그 줄의 <b>끊기</b>(시트 파일은 그대로예요).</li>
+    <li><b>시트 추가:</b> 이름을 적고(예: 학교 전체) 시트 주소를 붙여 넣은 뒤 <b>＋ 시트 추가하기</b>를 누르면 바로 저장돼요. 이름을 고치면 옆의 <b>이름 저장</b>을 눌러요. 그만 쓰려면 그 줄의 <b>끊기</b>(시트 파일은 그대로예요).</li>
     <li><b>학교 시트가 없으면:</b> <button class="btn sm" id="tp" type="button">⬇️ 양식 파일 받기</button> → 구글 드라이브에 올리고 <b>Google 스프레드시트로 열기</b> → 내 업무를 적어 그 주소를 연결해요.</li>
     <li>구글 시트 오른쪽 위 <b>공유</b> → 일반 액세스를 <b>「링크가 있는 모든 사용자 · 뷰어」</b>로 (또는 파일 → 공유 → <b>웹에 게시</b>).</li>
-    <li>주소창의 주소를 복사해 위 칸에 붙여 넣고 <b>연결</b>.</li>
+    <li>주소창의 주소를 복사해 위 칸에 붙여 넣고 <b>＋ 시트 추가하기</b>.</li>
     <li>읽는 모양: ① 학교 행사 계획표처럼 탭이 「12월」, 첫 줄이 「12월 … 일 · 요일 · 행사 · 추진업무」, 칸 안의 줄마다 일정 하나 ② 첫 줄이 「날짜 · 끝 날짜 · 시간 · 할 일 · 분류 · 메모」인 표. 머리글이 빈 칸은 메모로 보고 읽지 않아요.</li>
     <li>주소와 일정은 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 선생님은 자기 기기에서 자기 시트를 연결하면 돼요.</li>
     <li>⚠️ 링크로 공유한 시트는 주소를 아는 사람이면 볼 수 있어요. 학생 이름·상담 내용은 적지 마세요.</li></ol></details></div>
   <div class="card t-only"><h3 style="margin:0">🔎 내 일정 고르기</h3>
-   <div class="row"><input class="inp" id="kw" value="${esc(W.kw)}" placeholder="예: 3-2, 3학년, 홍지희 (쉼표로)" style="flex:1;min-width:12rem"><label class="chip"><input type="checkbox" id="on" ${W.only?'checked':''}> 이 낱말이 든 것만 보기</label></div>
-   <div class="row"><span class="small">첫 화면에 보이기</span>${[['t','선생님 모드에서만'],['all','학생 화면에도'],['off','안 보이기']].map(([k,x])=>`<button class="btn sm ${W.home===k?'on':''}" data-hm="${k}" type="button">${x}</button>`).join('')}</div>
-   <div class="small">낱말이 든 일정은 색으로 표시하고 맨 위에 보여 줘요.</div></div>
+   <div class="wk-set">
+    <label class="wk-lb" for="kw">내 낱말</label>
+    <div class="wk-fv"><div class="row"><input class="inp" id="kw" value="${esc(W.kw)}" placeholder="예: 3-2, 3학년, 홍지희" style="flex:1;min-width:12rem"><button class="btn pri" id="kws" type="button" hidden>낱말 저장</button></div>
+     <div class="small">쉼표로 여러 개 적어요. 낱말이 든 일정은 색으로 표시하고 맨 위에 보여 줘요.</div>
+     <label class="wk-ck"><input type="checkbox" id="on" ${W.only?'checked':''}> 이 낱말이 든 일정만 보기</label></div>
+    <span class="wk-lb">첫 화면에</span>
+    <div class="wk-fv"><div class="wk-seg" role="radiogroup" aria-label="첫 화면에 보이기">${[['t','선생님 모드에서만'],['all','학생 화면에도'],['off','안 보이기']].map(([k,x])=>`<button class="${W.home===k?'on':''}" data-hm="${k}" type="button" role="radio" aria-checked="${W.home===k}">${x}</button>`).join('')}</div>
+     <div class="small">'오늘 한눈에'의 할 일 칸 아래에 학교 일정을 보여 줄지 정해요.</div></div>
+   </div></div>
   <div class="card"><div class="row"><button class="btn sm" id="pv" type="button">◀</button><b class="disp">${view===0?'오늘부터 7일':`${dd[0].getMonth()+1}/${dd[0].getDate()} ~ ${dd[6].getMonth()+1}/${dd[6].getDate()}`}</b><button class="btn sm" id="nx" type="button">▶</button></div>
    ${dd.map(x=>{const k=ymd(x),L=workOn(k);return L.length?`<div class="wk-day${k===t?' today':''}"><div class="wk-dh">${x.getMonth()+1}/${x.getDate()} (${DAYS[x.getDay()]})${k===t?' · 오늘':''}</div><ul class="wk-l">${L.map(y=>workLi(y,1)).join('')}</ul></div>`:''}).join('')||'<div class="small">이 기간에는 일정이 없어요.</div>'}</div>
   <div class="card t-only"><h3 style="margin:0">📄 PDF로 넣기 (보조)</h3>
@@ -3660,12 +3679,15 @@ app('work','teach','🗂️','내 업무 일정',b=>{
    const x={id:'s'+Date.now().toString(36),name:nm||('시트 '+(SH.length+1)),url:u,on:true,cache:{at:0,items:[],src:''}};SH.push(x);save();draw();
    await loadWork(true,x);draw();renderHome();toast(WKE[x.id]?'⚠️ '+WKE[x.id]:`'${x.name}'${jo(x.name,'을','를')} 연결했어요 · 일정 ${x.cache.items.length}개`,3500)};
   $$('[data-son]',b).forEach(c=>c.onchange=()=>{SH[+c.dataset.son].on=c.checked;save();draw();renderHome()});
-  $$('[data-snm]',b).forEach(c=>c.onchange=()=>{SH[+c.dataset.snm].name=c.value.trim();save();draw();renderHome()});
+  /* (2026-12-15 선생님: 저장 단추가 없어 헷갈림) 이름을 고치면 '이름 저장'이 나타나고, 누르거나 Enter로 저장 */
+  $$('[data-snm]',b).forEach(c=>{const i=+c.dataset.snm,bt=$(`[data-ssv="${i}"]`,b),sv=()=>{const v=c.value.trim();if(!v){toast('이름을 적어 주세요');return}SH[i].name=v;save();draw();renderHome();toast('이름을 저장했어요')};
+   c.oninput=()=>{bt.hidden=c.value.trim()===(SH[i].name||'')};c.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sv()}};bt.onclick=sv});
   $$('[data-srl]',b).forEach(c=>c.onclick=async()=>{const x=SH[+c.dataset.srl];c.disabled=true;await loadWork(true,x);draw();renderHome()});
   $$('[data-sdl]',b).forEach(c=>c.onclick=()=>{const x=SH[+c.dataset.sdl];if(confirm(`'${x.name||'시트'}' 연결을 끊을까요? (시트 파일은 그대로예요)`)){SH.splice(SH.indexOf(x),1);delete WKE[x.id];WK.err=workErr();save();draw();renderHome()}});
   $('#tp',b).onclick=()=>{const t=ymd(),csv='\ufeff날짜,끝 날짜,시간,할 일,분류,메모\n'+t+',,14:50,학년 협의회,회의,연구실\n'+t+',,,학습 준비물 신청 마감,업무,\n';
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='my-work-schedule.csv';a.click()};
-  $('#kw',b).onchange=e=>{W.kw=e.target.value;save();draw();renderHome()};$('#on',b).onchange=e=>{W.only=e.target.checked;save();draw();renderHome()};
+  {const kw=$('#kw',b),ks=$('#kws',b),sv=()=>{W.kw=kw.value.trim();save();draw();renderHome();toast(W.kw?'내 낱말을 저장했어요':'내 낱말을 비웠어요')};
+   kw.oninput=()=>{ks.hidden=kw.value.trim()===(W.kw||'').trim()};kw.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sv()}};ks.onclick=sv}$('#on',b).onchange=e=>{W.only=e.target.checked;save();draw();renderHome()};
   $$('[data-hm]',b).forEach(x=>x.onclick=()=>{W.home=x.dataset.hm;save();draw();renderHome()});
   $('#pv',b).onclick=()=>{view--;draw()};$('#nx',b).onclick=()=>{view++;draw()};
   $('#pf',b).onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('PDF를 읽는 중이에요…',2500);
