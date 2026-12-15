@@ -1576,3 +1576,8 @@ html body .hj-vft a{color:var(--soft)}
 html main .hj-bento .bn-all{white-space:nowrap}
 html main .hj-bento .bn-h>h2.sec-h{min-width:0}
 @media (min-width:861px) and (max-width:1599px){html main .hj-bento .bn-e .hj-vw{display:none}html main .hj-bento .bn-e .hj-vid{margin-left:8px}}
+
+/* 첫 화면 묶음 제목 줄: 영상 단추와 '전체 보기'가 겹치지 않게(2026-12-15 선생님: 화면 크기를 바꾸면 겹침) — 제목은 줄이지 않고, 자리가 모자라면 '전체 보기'가 아래 줄 오른쪽으로 */
+html body main .hj-bento .bn-h{flex-wrap:wrap;row-gap:4px}
+html body main .hj-bento .bn-h>h2.sec-h{min-width:max-content!important;display:flex;align-items:center;white-space:nowrap}
+html body main .hj-bento .bn-h>.bn-all{margin-left:auto;white-space:nowrap}
