@@ -35,9 +35,9 @@
   }
   function ui() {
     var on = !!stream;
-    $('#lsCon').hidden = on; $('#lsOff').hidden = !on;
+    $('#lsCon').hidden = !on; $('#lsOff').hidden = !on;
     var st = $('#lsState');
-    st.textContent = on ? '✔ 연결됨 · ' + surfName(stream.getVideoTracks()[0]) : '아직 연결하지 않았어요';
+    st.textContent = on ? '✔ 연결됨 · ' + surfName(stream.getVideoTracks()[0]) : '아직 찍을 화면을 고르지 않았어요';
     st.className = 'ls-state' + (on ? ' on' : '');
   }
   function stop() {
@@ -46,17 +46,17 @@
   }
   function connect() {
     if (!canShare()) { msg('이 기기·브라우저에서는 화면 연결이 안 돼요. 아래 \'그림 붙여 넣기\'를 쓰세요.', 'bad'); return Promise.resolve(false); }
-    var opt = { video: { displaySurface: 'monitor', frameRate: 30 }, audio: false, selfBrowserSurface: 'include', surfaceSwitching: 'include', monitorTypeSurfaces: 'include' };
+    var opt = { video: { displaySurface: 'window', frameRate: 30 }, audio: false, selfBrowserSurface: 'include', surfaceSwitching: 'include', monitorTypeSurfaces: 'include' };
     return navigator.mediaDevices.getDisplayMedia(opt).then(function (s) {
       stop(); stream = s;
       video = document.createElement('video'); video.muted = true; video.playsInline = true; video.srcObject = s;
       var tr = s.getVideoTracks()[0];
-      tr.addEventListener('ended', function () { stream = null; video = null; ui(); stopLive(); msg('화면 연결이 끝났어요. 다시 찍으려면 \'화면 연결하기\'를 누르세요.'); });
+      tr.addEventListener('ended', function () { stream = null; video = null; ui(); stopLive(); msg('화면 연결이 끝났어요. \'화면 끌어서 고르기\'를 누르면 다시 고를 수 있어요.'); });
       return new Promise(function (ok) {
         var done = function () { ok(true); };
         video.onloadedmetadata = done; setTimeout(done, 1500);
         video.play().catch(function () {});
-      }).then(function () { ui(); msg('연결됐어요. 이제 찍을 수 있어요.', 'ok'); return true; });
+      }).then(function () { ui(); msg(''); return new Promise(function (ok) { setTimeout(function () { ok(true); }, 450); }); });
     }).catch(function (e) {
       msg(e && e.name === 'NotAllowedError' ? '화면 연결을 취소했어요.' : '화면을 연결하지 못했어요. (' + (e && e.message || e) + ')', 'bad');
       return false;
@@ -86,7 +86,7 @@
     var go = stream ? Promise.resolve(true) : connect();
     go.then(function (ok) {
       if (!ok) return;
-      if (!wait) { snap(); return; }
+      if (!wait) { snap(true); return; }
       var left = wait, box = $('#lsCount');
       var show = function () { box.innerHTML = left + '<small>초 뒤 찍어요 · Esc 취소</small>'; };
       box.hidden = false; show(); beep(880, 0.08);
@@ -98,10 +98,10 @@
       }, 1000);
     });
   }
-  function snap() {
+  function snap(now) {
     grab().then(function (c) {
       shutter(); shot = c; fromLive = true; sel = null;
-      if (document.hidden || !document.hasFocus()) {
+      if (document.hidden || (!now && !document.hasFocus())) {
         pending = true; document.title = '📸 찍었어요 · ' + baseTitle;
         msg('찍었어요! 이 창으로 돌아오면 고르는 화면이 열려요.', 'ok');
       } else openSel();
@@ -114,6 +114,7 @@
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(back, 120); });
   window.addEventListener('focus', function () { setTimeout(back, 120); });
+  setInterval(function () { if (pending && !document.hidden && document.hasFocus()) back(); }, 400);
 
   /* ---------- 그림 붙여 넣기 ---------- */
   function useBlob(b) {
@@ -429,7 +430,8 @@
   }
 
   /* ---------- 단추·키 ---------- */
-  $('#lsCon').onclick = function () { audio(); connect(); };
+  $('#lsGo').onclick = function () { take(0); };
+  $('#lsCon').onclick = function () { audio(); connect().then(function (ok) { if (ok) snap(true); }); };
   $('#lsOff').onclick = function () { stop(); msg('연결을 끊었어요.'); };
   [].forEach.call(document.querySelectorAll('[data-wait]'), function (b) { b.onclick = function () { take(+b.dataset.wait); }; });
   document.addEventListener('keydown', function (e) {
@@ -440,7 +442,7 @@
     else if (!$('#lsSel').hidden) closeSel();
   });
   if (!canShare()) {
-    $('#lsCon').disabled = true; [].forEach.call(document.querySelectorAll('[data-wait]'), function (b) { b.disabled = true; });
+    $('#lsGo').disabled = true; [].forEach.call(document.querySelectorAll('[data-wait]'), function (b) { b.disabled = true; });
     $('#lsState').textContent = '이 기기에서는 화면 연결이 안 돼요 · 아래 \'그림 붙여 넣기\'를 쓰세요';
   }
   window.LSTEST = { useCanvas: function (c) { shot = c; fromLive = false; sel = null; openSel(); } };

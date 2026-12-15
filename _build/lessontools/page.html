@@ -8,13 +8,14 @@
 <h1>{ICO} {TITLE}</h1>
 <p class="sub">{INTRO}</p>
 <nav class="ls-other" aria-label="다른 교실 도구">{OTHER}</nav>
-<section class="lt-card"><h2>1. 찍을 화면 연결하기</h2>
-<div class="lt-row"><button class="lt-btn go" type="button" id="lsCon">🖥️ 화면 연결하기</button><button class="lt-btn" type="button" id="lsOff" hidden>연결 끊기</button><span class="ls-state" id="lsState">아직 연결하지 않았어요</span></div>
-<p class="ls-tip">창이 뜨면 <b>'전체 화면'</b>을 고르세요. 그러면 교과서 뷰어·PPT·동영상처럼 다른 프로그램 화면도 찍을 수 있어요. 한 번 연결하면 이 쪽을 닫을 때까지 계속 쓸 수 있어요.</p></section>
-<section class="lt-card"><h2>2. 찍기</h2>
-<div class="lt-row"><button class="lt-btn go" type="button" data-wait="3">⏱ 3초 뒤 찍기</button><button class="lt-btn" type="button" data-wait="5">⏱ 5초 뒤</button><button class="lt-btn" type="button" data-wait="10">⏱ 10초 뒤</button><button class="lt-btn" type="button" data-wait="0">📸 바로 찍기</button></div>
-<p class="ls-tip">기다리는 동안 보여 줄 창으로 가세요. 1초마다 '삑' 소리가 나고 '찰칵' 하면 찍혀요. 이 창으로 돌아오면 고르는 화면이 열려요.<br>'바로 찍기'는 지금 보이는 화면을 그대로 찍어요.</p>
+<section class="lt-card ls-main"><h2>끌어서 고르기</h2>
+<div class="lt-row"><button class="lt-btn go ls-big" type="button" id="lsGo">✂️ 화면 끌어서 고르기</button></div>
+<p class="ls-tip"><b>처음 한 번</b>은 어떤 화면을 찍을지 고르는 창이 떠요. 찍고 싶은 <b>프로그램 창</b>(교과서 뷰어·PPT·한글 등)이나 <b>탭</b>을 고르고 '공유'를 누르면, 그 화면이 바로 펼쳐져요. 그 위를 <b>끌어서 네모로 고르면 끝</b>이에요.<br>그 뒤로는 이 단추를 누를 때마다 바로 펼쳐져요.</p>
+<div class="lt-row ls-conrow"><span class="ls-state" id="lsState">아직 찍을 화면을 고르지 않았어요</span><button class="lt-btn" type="button" id="lsCon" hidden>🔁 다른 화면 고르기</button><button class="lt-btn" type="button" id="lsOff" hidden>연결 끊기</button></div>
 <p class="lt-msg" id="lsMsg" role="status"></p></section>
+<section class="lt-card"><h2>다른 창으로 가서 찍기</h2>
+<div class="lt-row"><button class="lt-btn" type="button" data-wait="3">⏱ 3초 뒤 찍기</button><button class="lt-btn" type="button" data-wait="5">⏱ 5초 뒤</button><button class="lt-btn" type="button" data-wait="10">⏱ 10초 뒤</button></div>
+<p class="ls-tip">'전체 화면'을 연결했을 때 쓰세요. 누른 뒤 보여 줄 창으로 가면 1초마다 '삑', '찰칵' 하면 찍혀요. 이 창으로 돌아오면 끌어서 고르는 화면이 열려요.</p></section>
 <section class="lt-card"><h2>또는 그림 붙여 넣기</h2>
 <div class="ls-drop" id="lsDrop" tabindex="0">여기를 누르고 <b>Ctrl+V</b>로 붙여 넣거나, 그림 파일을 끌어 놓으세요.<br><button class="lt-btn" type="button" id="lsFileB">🖼️ 그림 파일 고르기</button><input type="file" id="lsFile" accept="image/*" hidden></div>
 <p class="ls-tip">화면 연결이 안 되는 기기에서도 쓸 수 있어요. Windows는 <b>Win+Shift+S</b>, 크롬북은 <b>Ctrl+Shift+창 보기 키</b>로 찍은 뒤 여기에 붙여 넣으세요.</p></section>
