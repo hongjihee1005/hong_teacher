@@ -3065,29 +3065,51 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
   function fillPip(pw, c, lsel, liveOn) {
     var d = pw.document;
     d.title = '띄운 그림 · 교실 도구';
+    var ic = function (path) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>'; };
     d.head.innerHTML = '<meta charset="utf-8"><style>' +
-      'html,body{margin:0;height:100%;background:#0B0F16;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}' +
-      '.wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}' +
-      'canvas{width:100%;height:100%;object-fit:contain;transform-origin:center;display:block}' +
-      '.bar{position:absolute;left:0;right:0;top:0;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;padding:5px;background:linear-gradient(rgba(11,15,22,.85),rgba(11,15,22,0));opacity:0;transition:opacity .2s}' +
-      'body:hover .bar,.bar:focus-within{opacity:1}' +
-      'button,label{font:700 13px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#fff;background:rgba(15,28,51,.9);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 9px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}' +
-      'button:hover{background:#2B4A7C}</style>';
-    d.body.innerHTML = '<div class="wrap"><canvas></canvas></div><div class="bar">' +
-      (lsel ? '<label><input type="checkbox" class="lv"> 움직이는 화면</label>' : '') +
-      '<button class="zi" title="더 크게">＋</button><button class="zo" title="작게">－</button><button class="sv">💾 저장</button><button class="cl">✕ 닫기</button></div>';
+      'html,body{margin:0;height:100%;background:#0E131B;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}' +
+      '.wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}' +
+      '.wrap.zm{cursor:grab}.wrap.zm:active{cursor:grabbing}' +
+      'canvas{width:100%;height:100%;object-fit:contain;transform-origin:center;display:block;transition:transform .12s ease-out}' +
+      '.wrap.drag canvas{transition:none}' +
+      '.bar{position:absolute;left:50%;bottom:10px;transform:translate(-50%,6px);display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:rgba(15,21,32,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.1);opacity:0;transition:opacity .18s,transform .18s;white-space:nowrap}' +
+      'body:hover .bar,.bar:focus-within,body.peek .bar{opacity:1;transform:translate(-50%,0)}' +
+      'button{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.88);cursor:pointer;padding:0}' +
+      'button:hover{background:rgba(255,255,255,.12);color:#fff}button:focus-visible{outline:2px solid #8DB4FF;outline-offset:-2px}' +
+      '.pct{min-width:44px;text-align:center;font-size:12px;font-weight:700;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;cursor:pointer;border-radius:6px;padding:4px 2px}.pct:hover{color:#fff}' +
+      '.sep{width:1px;height:20px;background:rgba(255,255,255,.14);margin:0 4px}' +
+      'label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:rgba(255,255,255,.8);padding:0 8px;cursor:pointer}' +
+      'label input{appearance:none;-webkit-appearance:none;width:26px;height:15px;border-radius:8px;background:rgba(255,255,255,.22);position:relative;margin:0;cursor:pointer;transition:background .15s}' +
+      'label input::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:left .15s}' +
+      'label input:checked{background:#3F7BE0}label input:checked::after{left:13px}' +
+      '.cl:hover{background:rgba(229,56,59,.85)}' +
+      '@media (max-width:300px){.pct,.sep,label{display:none}}' +
+      '@media (prefers-reduced-motion:reduce){canvas,.bar{transition:none}}</style>';
+    d.body.innerHTML = '<div class="wrap"><canvas></canvas></div><div class="bar" role="toolbar" aria-label="띄운 그림 도구">' +
+      (lsel ? '<label title="고른 부분을 실시간으로 보여 줘요"><input type="checkbox" class="lv"> 실시간</label><span class="sep"></span>' : '') +
+      '<button class="zo" title="작게" aria-label="작게">' + ic('<path d="M5 12h14"/>') + '</button>' +
+      '<span class="pct" title="처음 크기로 (두 번 누르기)" role="button" tabindex="0">100%</span>' +
+      '<button class="zi" title="크게 (마우스 휠도 돼요)" aria-label="크게">' + ic('<path d="M12 5v14M5 12h14"/>') + '</button>' +
+      '<span class="sep"></span>' +
+      '<button class="sv" title="그림 저장" aria-label="그림 저장">' + ic('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>') + '</button>' +
+      '<button class="cl" title="닫기" aria-label="닫기">' + ic('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>';
     var pc = d.querySelector('canvas'); pc.width = c.width; pc.height = c.height; pc.getContext('2d').drawImage(c, 0, 0);
-    var zoom = 1, ox = 0, oy = 0, raf = 0;
-    var tf = function () { pc.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + zoom + ')'; };
-    d.querySelector('.zi').onclick = function () { zoom = Math.min(8, zoom * 1.25); tf(); };
-    d.querySelector('.zo').onclick = function () { zoom = Math.max(1, zoom / 1.25); if (zoom === 1) { ox = oy = 0; } tf(); };
+    var zoom = 1, ox = 0, oy = 0, raf = 0, pct = d.querySelector('.pct'), wrap = d.querySelector('.wrap');
+    var tf = function () { pc.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + zoom + ')'; pct.textContent = Math.round(zoom * 100) + '%'; wrap.classList.toggle('zm', zoom > 1); };
+    var setZ = function (z) { zoom = Math.max(1, Math.min(8, z)); if (zoom === 1) ox = oy = 0; tf(); };
+    var reset = function () { setZ(1); };
+    d.querySelector('.zi').onclick = function () { setZ(zoom * 1.25); };
+    d.querySelector('.zo').onclick = function () { setZ(zoom / 1.25); };
+    pct.onclick = reset; pct.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reset(); } };
     d.querySelector('.cl').onclick = function () { pw.close(); };
     d.querySelector('.sv').onclick = function () { save(pc); };
-    d.addEventListener('wheel', function (e) { e.preventDefault(); zoom = Math.max(1, Math.min(8, zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); if (zoom === 1) ox = oy = 0; tf(); }, { passive: false });
-    var dg = null, wrap = d.querySelector('.wrap');
-    wrap.addEventListener('pointerdown', function (e) { if (zoom > 1) { dg = { x: e.clientX - ox, y: e.clientY - oy }; wrap.setPointerCapture(e.pointerId); } });
+    d.addEventListener('wheel', function (e) { e.preventDefault(); setZ(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive: false });
+    wrap.addEventListener('dblclick', reset);
+    d.body.classList.add('peek'); pw.setTimeout(function () { d.body.classList.remove('peek'); }, 2200);
+    var dg = null;
+    wrap.addEventListener('pointerdown', function (e) { if (zoom > 1) { dg = { x: e.clientX - ox, y: e.clientY - oy }; wrap.classList.add('drag'); wrap.setPointerCapture(e.pointerId); } });
     wrap.addEventListener('pointermove', function (e) { if (dg) { ox = e.clientX - dg.x; oy = e.clientY - dg.y; tf(); } });
-    wrap.addEventListener('pointerup', function () { dg = null; });
+    wrap.addEventListener('pointerup', function () { dg = null; wrap.classList.remove('drag'); });
     var lv = d.querySelector('.lv');
     var loop = function () {
       if (!stream || !video || !lv.checked) { raf = 0; return; }
@@ -3118,7 +3140,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
   function pinPopup(c) {   // 맨 위에 떠 있지는 않는 작은 창
     var z = pinSize(c.width, c.height), w = window.open('', 'hjpin' + Date.now(), 'popup,width=' + z.w + ',height=' + z.h);
     if (!w) { alert('작은 창을 열지 못했어요. 브라우저의 팝업 차단을 풀어 주세요.'); return; }
-    w.document.write('<!doctype html><meta charset="utf-8"><title>띄운 그림</title><style>html,body{margin:0;height:100%;background:#0B0F16}img{width:100%;height:100%;object-fit:contain;display:block}</style><img src="' + c.toDataURL('image/png') + '">');
+    w.document.write('<!doctype html><meta charset="utf-8"><title>띄운 그림</title><style>html,body{margin:0;height:100%;background:#0E131B}img{width:100%;height:100%;object-fit:contain;display:block}</style><img src="' + c.toDataURL('image/png') + '">');
     w.document.close();
     closeSel(); msg('이 브라우저는 \'늘 맨 위에 떠 있기\'를 지원하지 않아 작은 창으로 열었어요. 크롬·엣지에서는 다른 프로그램 위에도 떠 있어요.');
   }
