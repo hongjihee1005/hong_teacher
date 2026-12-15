@@ -520,5 +520,12 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 250); });
     setInterval(check, 1200);
   }
+  /* ---------- 다른 방법 칸 펼치기 ---------- */
+  var tiles = [].slice.call(document.querySelectorAll('.ls-tile'));
+  function openPane(k) {
+    tiles.forEach(function (t) { t.setAttribute('aria-expanded', t.dataset.pane === k ? 'true' : 'false'); });
+    [].forEach.call(document.querySelectorAll('.ls-pane'), function (p) { p.hidden = p.dataset.pane !== k; });
+  }
+  tiles.forEach(function (t) { t.onclick = function () { openPane(t.getAttribute('aria-expanded') === 'true' ? '' : t.dataset.pane); }; });
   window.LSTEST = { useCanvas: function (c) { shot = c; fromLive = false; sel = null; openSel(); } };
 })();

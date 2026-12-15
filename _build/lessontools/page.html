@@ -8,28 +8,39 @@
 <h1>{ICO} {TITLE}</h1>
 <p class="sub">{INTRO}</p>
 <nav class="ls-other" aria-label="다른 교실 도구">{OTHER}</nav>
-<section class="lt-card ls-main"><h2>Win+Shift+S로 찍기 <small class="ls-rec">추천</small></h2>
-<ol class="ls-steps"><li>아래 <b>'켜기'</b>를 한 번 누르고, 브라우저가 묻으면 <b>'허용'</b>을 누르세요. (처음 한 번만)</li>
-<li>어느 화면에서든 <b>Win+Shift+S</b>를 누르고 찍을 부분을 <b>끌어서 고르세요</b>.</li>
-<li>이 창으로 돌아오면 찍은 그림이 <b>저절로 펼쳐져요</b>. 글자·펜·화살표를 넣으세요.</li></ol>
-<div class="lt-row"><button class="lt-btn go ls-big" type="button" id="lsClipOn">✅ 켜기</button><span class="ls-state" id="lsClipSt">꺼져 있어요</span></div>
-<p class="ls-tip">이 쪽을 열어 두어야 해요(다른 탭 뒤에 있어도 돼요). 크롬북은 <b>Ctrl+Shift+창 보기 키</b>로 찍으세요.</p></section>
-<section class="lt-card"><h2>브라우저로 화면 골라 찍기</h2>
-<div class="lt-row"><button class="lt-btn go" type="button" id="lsGo">✂️ 화면 끌어서 고르기</button></div>
-<p class="ls-tip"><b>처음 한 번</b>은 어떤 화면을 찍을지 고르는 창이 떠요. 찍고 싶은 <b>프로그램 창</b>(교과서 뷰어·PPT·한글 등)이나 <b>탭</b>을 고르고 '공유'를 누르면, 그 화면이 바로 펼쳐져요. 그 위를 <b>끌어서 네모로 고르면 끝</b>이에요.<br>그 뒤로는 이 단추를 누를 때마다 바로 펼쳐져요.</p>
-<div class="lt-row ls-conrow"><span class="ls-state" id="lsState">아직 찍을 화면을 고르지 않았어요</span><button class="lt-btn" type="button" id="lsCon" hidden>🔁 다른 화면 고르기</button><button class="lt-btn" type="button" id="lsOff" hidden>연결 끊기</button></div>
-<p class="lt-msg" id="lsMsg" role="status"></p></section>
-<section class="lt-card"><h2>다른 창으로 가서 찍기</h2>
-<div class="lt-row"><button class="lt-btn" type="button" data-wait="3">⏱ 3초 뒤 찍기</button><button class="lt-btn" type="button" data-wait="5">⏱ 5초 뒤</button><button class="lt-btn" type="button" data-wait="10">⏱ 10초 뒤</button></div>
-<p class="ls-tip">'전체 화면'을 연결했을 때 쓰세요. 누른 뒤 보여 줄 창으로 가면 1초마다 '삑', '찰칵' 하면 찍혀요. 이 창으로 돌아오면 끌어서 고르는 화면이 열려요.</p></section>
-<section class="lt-card"><h2>또는 그림 붙여 넣기</h2>
+<section class="lt-card ls-hero">
+<h2>Win+Shift+S로 찍기 <small class="ls-rec">추천</small></h2>
+<ol class="ls-flow">
+<li><b class="ls-n">1</b><span class="ls-keys"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><small>어느 화면에서든 누르기</small></li>
+<li><b class="ls-n">2</b><span class="ls-fl">끌어서 고르기</span><small>찍을 부분을 네모로</small></li>
+<li><b class="ls-n">3</b><span class="ls-fl">이 창으로 돌아오기</span><small>그림이 저절로 펼쳐져요</small></li>
+</ol>
+<div class="ls-onrow"><button class="lt-btn go ls-big" type="button" id="lsClipOn">✅ 켜기</button><span class="ls-state" id="lsClipSt">꺼져 있어요</span></div>
+<p class="ls-tip">처음 한 번만 '켜기'를 누르고 브라우저가 물으면 '허용'을 누르세요. 이 쪽은 열어 두세요(다른 탭 뒤에 있어도 돼요). 크롬북은 <b>Ctrl+Shift+창 보기 키</b>.</p>
+</section>
+<h2 class="ls-alth">다른 방법</h2>
+<div class="ls-alt" role="tablist">
+<button class="ls-tile" type="button" data-pane="share" aria-expanded="false">🖥️ 브라우저로 골라 찍기<small>프로그램 창을 골라 바로 끌기</small></button>
+<button class="ls-tile" type="button" data-pane="wait" aria-expanded="false">⏱ 몇 초 뒤 찍기<small>전체 화면을 연결했을 때</small></button>
+<button class="ls-tile" type="button" data-pane="paste" aria-expanded="false">🖼️ 그림 붙여 넣기<small>Ctrl+V 또는 그림 파일</small></button>
+</div>
+<section class="lt-card ls-pane" data-pane="share" hidden>
+<div class="lt-row"><button class="lt-btn go" type="button" id="lsGo">✂️ 화면 끌어서 고르기</button><span class="ls-state" id="lsState">아직 찍을 화면을 고르지 않았어요</span><button class="lt-btn" type="button" id="lsCon" hidden>🔁 다른 화면 고르기</button><button class="lt-btn" type="button" id="lsOff" hidden>연결 끊기</button></div>
+<p class="ls-tip">처음 누르면 찍을 화면을 고르는 창이 떠요. <b>프로그램 창</b>(교과서 뷰어·PPT·한글 등)을 고르고 '공유'를 누르면 그 화면이 펼쳐지고, 그 뒤로는 누를 때마다 바로 펼쳐져요.</p>
+</section>
+<section class="lt-card ls-pane" data-pane="wait" hidden>
+<div class="lt-row"><button class="lt-btn" type="button" data-wait="3">⏱ 3초 뒤</button><button class="lt-btn" type="button" data-wait="5">⏱ 5초 뒤</button><button class="lt-btn" type="button" data-wait="10">⏱ 10초 뒤</button></div>
+<p class="ls-tip">처음엔 찍을 화면을 고르는 창이 떠요('전체 화면'을 고르세요). 누른 뒤 보여 줄 창으로 가면 1초마다 '삑', '찰칵' 하면 찍혀요.</p>
+</section>
+<section class="lt-card ls-pane" data-pane="paste" hidden>
 <div class="ls-drop" id="lsDrop" tabindex="0">여기를 누르고 <b>Ctrl+V</b>로 붙여 넣거나, 그림 파일을 끌어 놓으세요.<br><button class="lt-btn" type="button" id="lsFileB">🖼️ 그림 파일 고르기</button><input type="file" id="lsFile" accept="image/*" hidden></div>
-<p class="ls-tip">화면 연결이 안 되는 기기에서도 쓸 수 있어요. Windows는 <b>Win+Shift+S</b>, 크롬북은 <b>Ctrl+Shift+창 보기 키</b>로 찍은 뒤 여기에 붙여 넣으세요.</p></section>
-<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+</section>
+<p class="lt-msg" id="lsMsg" role="status"></p>
+<details class="ls-more"><summary>알아 두기</summary><ul class="lt-note">
 {NOTE}
 <li>찍은 화면은 이 기기 안에서만 다뤄요. 어디로도 보내지 않고, 저장하지 않으면 쪽을 닫을 때 사라져요.</li>
 <li>화면 연결은 컴퓨터·크롬북의 크롬·엣지·웨일에서 돼요. 태블릿·휴대폰에서는 '그림 붙여 넣기'를 쓰세요.</li>
-<li>화면을 연결하는 동안 브라우저가 '화면 공유 중' 표시를 보여 줘요. 다 쓰면 '연결 끊기'를 누르세요.</li></ul></section>
+<li>화면을 연결하는 동안 브라우저가 '화면 공유 중' 표시를 보여 줘요. 다 쓰면 '연결 끊기'를 누르세요.</li></ul></details>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a>{FOOT}</div>
 </main>
 <div id="lsSel" class="ls-ov" hidden>
