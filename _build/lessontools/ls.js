@@ -1,4 +1,4 @@
-/* 수업 도구 · 화면 캡처 / 부분 확대 / 띄워 두기 (2026-12-15 선생님 요청)
+/* 교실 도구 · 화면 캡처 / 부분 확대 / 띄워 두기 (2026-12-15 선생님 요청)
    화면 연결(getDisplayMedia) → 찍기 → 끌어서 고르기 → 저장·복사·크게 보기·띄워 두기(Document Picture-in-Picture: 다른 프로그램 위에도 떠 있음).
    찍은 화면은 이 기기 안에서만 다룸. */
 (function () {
@@ -251,7 +251,7 @@
   }
   function fillPip(pw, c, lsel, liveOn) {
     var d = pw.document;
-    d.title = '띄운 그림 · 수업 도구';
+    d.title = '띄운 그림 · 교실 도구';
     d.head.innerHTML = '<meta charset="utf-8"><style>' +
       'html,body{margin:0;height:100%;background:#0B0F16;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}' +
       '.wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}' +

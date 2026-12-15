@@ -866,13 +866,13 @@ grade1/ … grade6/
 - **두 HTML을 직접 고치지 마세요.** 원본 `_build/linktools/`(`page.html`·`page.css`·`common.js`·`qr.js`·`short.js`·`build.py`), `python3 _build/linktools/build.py && python3 _build/theme/apply_content_theme.py qr/index.html shorturl/index.html`(자동 보완 `run_all.py`에도 들어 있음).
 - 네이버 국어사전(`https://ko.dict.naver.com/`, 새 창)은 맞춤법 검사기 바로 옆에: 메인 기초 학습 판 국어·한자 줄 · `common/index.html` · 1~6학년 국어방 · 맞춤법 검사기 쪽 '낱말 찾기'. 학년 길잡이(`gdir`)는 바깥 주소를 그대로 두고 새 창으로 엶.
 
-### 수업 도구 › 화면 캡처 · 부분 확대 · 화면 띄워 두기 (`lesson-tools/`, 2026-12-15)
+### 교실 도구 › 화면 캡처 · 부분 확대 · 화면 띄워 두기 (`lesson-tools/`, 2026-12-15)
 
-- 선생님 요청: 캡처·끌어서 고른 부분 확대·고른 부분을 그림으로 만들어 늘 맨 위에 띄워 두기, 메뉴 이름 '수업 도구'. 위 메뉴 '수업 도구' 펼침(`apply_theme.py`의 `LESSON`, 교육 프로그램과 교실 도구 사이, `section()`이 `lesson-tools/`를 '수업 도구'로 봄) · 메인 교실 도구 칸 카드(오늘의 교실 산책 다음) → 메뉴 `lesson-tools/index.html`(손으로 고치는 메뉴, `apply_theme.py`) → `capture.html` · `zoom.html` · `pin.html`. 모두에게 보임(`TONLY`에 넣지 않음).
+- 선생님 요청: 캡처·끌어서 고른 부분 확대·고른 부분을 그림으로 만들어 늘 맨 위에 띄워 두기. 처음(2026-12-15)엔 위 메뉴 '수업 도구'로 따로 두었다가 같은 날 선생님 요청으로 **교실 도구 아래로 옮김** — 교실 도구 펼침(`TOOLS` 끝 세 항목) · 메인 교실 도구 칸 카드 세 장(상장·수료증 다음), `section()`은 `lesson-tools/`를 교실 도구로 봄. 폴더 이름 `lesson-tools/`는 그대로, `lesson-tools/index.html`(손으로 고치는 작은 메뉴 '화면 도구', 도구 쪽 '자료 목록으로'가 가리킴). 모두에게 보임(`TONLY`에 넣지 않음).
 - 세 쪽은 같은 앱(`data-mode`만 다름 — 끌어서 고른 뒤 먼저 하는 일): ① 화면 연결(`getDisplayMedia`, '전체 화면'을 고르면 다른 프로그램도 찍힘, 쪽을 닫을 때까지 유지) ② 찍기 3·5·10초 뒤(1초마다 삑·찰칵, 그동안 보여 줄 창으로 감, 다른 창에 있을 때 찍으면 이 창으로 돌아올 때 고르기 화면이 열림)·바로 찍기, 또는 그림 붙여 넣기(Ctrl+V·파일·끌어 놓기 — 화면 연결이 안 되는 태블릿용) ③ 끌어서 네모로 고르기 → 화면 전체·크게 보기(전체 화면, 연결한 화면이면 '움직이는 화면으로' 실시간)·띄워 두기·그림 복사·PNG 저장(`capture-날짜.png`).
 - 띄워 두기: Document Picture-in-Picture(크롬·엣지 116+, 다른 프로그램 위에도 늘 떠 있음, 한 번에 하나, 마우스를 올리면 ＋·－·휠 확대·끌어 옮기기·저장·닫기, '움직이는 화면' 켜기) → 안 되면 동영상 PIP → 작은 창(맨 위 아님). 찍은 화면은 이 기기 안에서만.
 - 이 환경(헤드리스)은 화면이 없어 실제 화면 연결·PIP 창은 시험하지 못함 — 고르기·크게 보기는 시험 그림(`window.LSTEST.useCanvas`)으로 확인함.
-- **`lesson-tools/*.html`(index 말고)을 직접 고치지 마세요.** 원본 `_build/lessontools/`(`build.py`·`page.html`·`ls.css`·`ls.js`, 화면 틀 `_build/linktools/page.css`). `python3 _build/lessontools/build.py && python3 _build/theme/apply_content_theme.py lesson-tools/capture.html lesson-tools/zoom.html lesson-tools/pin.html`(자동 보완 `run_all.py`에도 들어 있음). 도구를 더하면 `build.py`의 `PAGES`·메뉴 카드·`LESSON`·`run_all.py` 출력 목록을 고칠 것.
+- **`lesson-tools/*.html`(index 말고)을 직접 고치지 마세요.** 원본 `_build/lessontools/`(`build.py`·`page.html`·`ls.css`·`ls.js`, 화면 틀 `_build/linktools/page.css`). `python3 _build/lessontools/build.py && python3 _build/theme/apply_content_theme.py lesson-tools/capture.html lesson-tools/zoom.html lesson-tools/pin.html`(자동 보완 `run_all.py`에도 들어 있음). 도구를 더하면 `build.py`의 `PAGES`·메뉴 카드·`TOOLS`·메인 카드·`run_all.py` 출력 목록을 고칠 것.
 
 ### 교실 도구 › 서명 받기 (`sign/index.html`, 2026-12-09)
 
