@@ -1,0 +1,8 @@
+/* 포스트잇 보드 쪽(postit.html)만 — 보드 자체 모양은 board.css(맨 위 창에도 그대로 들어감) */
+.pb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.pb-hd h2{margin:0 auto 0 0}
+.pb-hold{position:relative;height:clamp(380px,58vh,560px);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pb-away{position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;background:color-mix(in srgb,var(--acc,#2B4A7C) 6%,var(--paper,#fff))}
+.pb-away[hidden]{display:none}
+.pb-file{position:absolute;width:1px;height:1px;opacity:0}
+.pb-msg:empty{display:none}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """교실 도구 › 화면 캡처 · 부분 확대 · 띄워 두기 (2026-12-15 선생님 요청)
 
-    python3 _build/lessontools/build.py      # lesson-tools/capture.html · zoom.html · pin.html
+    python3 _build/lessontools/build.py      # lesson-tools/capture.html · zoom.html · pin.html · postit.html(포스트잇 보드, 따로 앱)
 
 세 쪽은 같은 앱(ls.js)이고 끌어서 고른 뒤 먼저 하는 일만 다름(data-mode).
 화면 연결은 getDisplayMedia, 띄워 두기는 Document Picture-in-Picture(크롬·엣지 116+, 다른 프로그램 위에도 떠 있음) →
@@ -57,5 +57,31 @@ def build(key):
     if strip(old) == strip(s): return False
     out.write_text(s, encoding='utf-8'); return True
 
+# 포스트잇 보드(2026-12-16 선생님 요청: 화면 띄워 두기와 합치지 말고 따로 — 비교해 보고 필요 없으면 숨김)
+# 원본 postit.html(틀)·postit.js(보드 앱)·board.css(보드 모양, 맨 위 창에도 그대로 넣음)·postit.css(쪽 모양)
+POSTIT = dict(title='포스트잇 보드', ico='📝',
+    intro='Win+Shift+S로 찍은 그림이나 글을 Ctrl+V로 붙이면, 다른 프로그램 위에 늘 떠 있는 작은 창에 포스트잇이 한 장씩 모여요.',
+    foot='찍은 화면을 포스트잇으로 모아 늘 맨 위에 띄워 두는 교실 도구입니다.')
+
+def build_postit():
+    P = POSTIT
+    nav = ''.join(f'<a href="{k}.html">{Q["ico"]} {Q["title"]}</a>' for k, Q in PAGES.items()) + f'<b aria-current="page">{P["ico"]} {P["title"]}</b>'
+    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{OTHER}': nav,
+           '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css') + '\n' + rd(HERE / 'postit.css'),
+           '{BOARDCSS}': rd(HERE / 'board.css'),
+           '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
+    s = rd(HERE / 'postit.html')
+    for k, v in rep.items(): s = s.replace(k, v)
+    s = s.replace('{APP}', rd(HERE / 'postit.js'))
+    return write(ROOT / 'lesson-tools' / 'postit.html', s)
+
+def write(out, s):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    old = out.read_text(encoding='utf-8') if out.exists() else ''
+    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons|emfont)-->.*?<!--/hj-c(?:theme|icons|emfont)-->|<!--hj-emfont-->.*?<!--/hj-emfont-->', '', t, flags=re.S)
+    if strip(old) == strip(s): return False
+    out.write_text(s, encoding='utf-8'); return True
+
 if __name__ == '__main__':
-    print(f'교실 도구 {sum(build(k) for k in PAGES)}쪽 다시 만듦')
+    print(f'교실 도구 {sum(build(k) for k in PAGES) + build_postit()}쪽 다시 만듦')
