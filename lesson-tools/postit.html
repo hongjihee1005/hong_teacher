@@ -146,21 +146,94 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 @media (prefers-reduced-motion:reduce){.ls-ready.ls-flash{animation:none}}
 @media (max-width:760px){.ls-rbox{grid-template-columns:1fr}}
 
+/* ===== 2026-12-15 다듬기: 알약 단추 줄이고 정돈 ===== */
+/* 쪽 위 도구 바꾸기 → 밑줄 탭 */
+.ls-other{gap:0;margin:-4px 0 22px;border-bottom:1px solid var(--line)}
+.ls-other a,.ls-other b{border:0;border-radius:0;background:none;padding:10px 16px 11px;margin-bottom:-1px;font-size:16px;color:var(--soft);border-bottom:2.5px solid transparent}
+.ls-other b{background:none;color:var(--ink);border-bottom-color:var(--acc)}
+.ls-other a:hover{color:var(--ink);border-bottom-color:var(--line)}
+.ls-rec{display:inline;background:none;color:var(--acc);font-size:13px;font-weight:800;letter-spacing:.04em;padding:0;margin:0 8px 0 0;border:0;vertical-align:2px}
+.ls-hero h2{margin:0 0 14px}
+.ls-big{border-radius:12px;min-height:52px;padding:0 26px;font-size:18px}
+.ls-flow li{background:var(--paper);border-color:var(--line)}
+.ls-n{background:none;color:var(--acc);border:2px solid var(--acc);width:26px;height:26px;font-size:14px}
+.ls-tile,.ls-more{border-radius:14px}
+
+/* ===== 겹 화면(고르기·글자·크게 보기) ===== */
+.ls-ov{background:#161C27}
+.ls-ov.dark{background:#0B0F16}
+.ls-top{background:#0F1520;border-bottom:1px solid rgba(255,255,255,.08);padding:8px 12px;font-size:15px;font-weight:600;color:rgba(255,255,255,.85);min-height:56px}
+.ls-bar{background:#0F1520;border-top:1px solid rgba(255,255,255,.08);padding:8px 12px;justify-content:space-between;align-items:center}
+/* 기본 단추: 테두리 없는 글자 단추 */
+.ls-ov button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.88);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.ls-ov button:hover{background:rgba(255,255,255,.09);color:#fff}
+.ls-ov button:disabled{opacity:.35;background:transparent}
+.ls-ov button:focus-visible{outline:2px solid #8DB4FF;outline-offset:1px}
+/* 주된 단추 하나만 채움 */
+.ls-ov button.ls-pri{background:#fff;color:#0F1C33;font-weight:800;padding:0 18px}
+.ls-ov button.ls-pri:hover{background:#E8EEF8}
+.ls-ov button.ls-pri:disabled{background:rgba(255,255,255,.25);color:#0F1C33}
+.ls-grp{display:flex;gap:2px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.ls-ov .ls-x{width:40px;padding:0;justify-content:center;font-size:18px;margin-left:auto}
+.ls-zb{gap:2px}
+.ls-live{font-size:15px;font-weight:600;padding:0 10px;color:rgba(255,255,255,.85)}
+.ls-live input{width:18px;height:18px;accent-color:#8DB4FF}
+.ls-box{border:2px solid #fff;outline:1px dashed rgba(15,28,51,.6);outline-offset:-3px}
+
+/* 글자·그리기 도구 막대: 가운데 한 판 */
+.ls-etop{justify-content:center;position:relative;align-items:center;padding-right:60px}
+.ls-etop .ls-x{position:absolute;right:10px;top:8px}
+.ls-tools{gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:5px 8px}
+.ls-seg{display:inline-flex;gap:2px;align-items:center}
+.ls-ov .ls-tools button{min-height:38px;padding:0 11px;font-size:15px;border:0;background:transparent}
+.ls-ov .ls-tools button.on{background:rgba(255,255,255,.16);color:#fff;border:0}
+.ls-ov .ls-tools button:hover:not(.on){background:rgba(255,255,255,.08)}
+.ls-ti{font:800 17px/1 Georgia,serif}
+.ls-sep{height:24px;background:rgba(255,255,255,.14);margin:0}
+.ls-cols{gap:4px}
+.ls-ov .ls-tools .ls-col{width:26px;height:26px;min-height:26px;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);margin:0 2px}
+.ls-ov .ls-tools .ls-col:hover{background:var(--c);transform:scale(1.1)}
+.ls-ov .ls-tools .ls-col.on{outline:2px solid #fff;outline-offset:3px;background:var(--c)}
+.ls-sz{display:block;border-radius:50%;background:currentColor}
+[data-size="1"] .ls-sz{width:5px;height:5px}[data-size="2"] .ls-sz{width:9px;height:9px}[data-size="3"] .ls-sz{width:14px;height:14px}
+.ls-ov .ls-tools [data-size]{width:38px;padding:0;justify-content:center}
+.ls-ov .ls-tools .ls-ic{width:38px;padding:0;justify-content:center;font-size:17px}
+.ls-ehint{flex-basis:auto;text-align:left;font-size:14px;color:rgba(255,255,255,.6);opacity:1;font-weight:500}
+.ls-estage canvas,.ls-stage canvas{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.ls-toast{background:#0F1C33;border:1px solid rgba(255,255,255,.15);border-radius:10px}
+
+@media (max-width:760px){
+ .ls-bar{justify-content:center}.ls-grp{margin-left:0;justify-content:center}
+ .ls-ehint{flex-basis:100%;text-align:center}
+ .ls-etop{padding-right:52px}.ls-tools{gap:6px;padding:4px}
+ .ls-ov .ls-tools button{padding:0 8px;font-size:14px}
+}
+.ls-ov .ls-tools button{white-space:nowrap}
+.ls-seg{flex-wrap:wrap}
+#lsSel .ls-top{flex-wrap:nowrap}#lsSel .ls-top>span{flex:1;min-width:0}
+@media (max-width:760px){.ls-top{font-size:14px}.ls-tools{justify-content:center}}
+
 /* 포스트잇 보드 쪽(postit.html)만 — 보드 자체 모양은 board.css(맨 위 창에도 그대로 들어감) */
-.pb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.pb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:12px}
 .pb-hd h2{margin:0 auto 0 0}
+/* 테두리 없는 글자 단추(보조) — 주된 단추는 lt-btn go 하나만 */
+.pb-tbtn{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--soft);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.pb-tbtn:hover{background:color-mix(in srgb,var(--acc,#2B4A7C) 8%,transparent);color:var(--ink)}
+.pb-tbtn:focus-visible{outline:2px solid var(--acc,#2B4A7C);outline-offset:2px}
+.pb-card .pb-msg{margin:0 0 10px}
 .pb-hold{position:relative;height:clamp(380px,58vh,560px);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.pb-away{position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;background:color-mix(in srgb,var(--acc,#2B4A7C) 6%,var(--paper,#fff))}
+.pb-away{position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:8px;padding:20px;text-align:center;color:var(--soft);font-size:15px;background:color-mix(in srgb,var(--acc,#2B4A7C) 6%,var(--paper,#fff))}
 .pb-away[hidden]{display:none}
 .pb-file{position:absolute;width:1px;height:1px;opacity:0}
 .pb-msg:empty{display:none}
+.pb-away b{color:var(--ink);font-size:18px}
 </style>
-<style id="pb-board-css">.pb-root{--pb-navy:#27467a;--pb-line:#dfe3ea;--pb-ink:#1f2633;position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:0;font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--pb-ink);background:#eef1f5;overflow:hidden;-webkit-user-select:none;user-select:none;color-scheme:light}
+<style id="pb-board-css">.pb-root{--pb-navy:#2B4A7C;--pb-line:#dfe3ea;--pb-ink:#1f2633;position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:0;font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--pb-ink);background:#eef1f5;overflow:hidden;-webkit-user-select:none;user-select:none;color-scheme:light}
 .pb-root *{box-sizing:border-box}
-.pb-bar{flex:none;display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;background:#fff;border-bottom:1px solid var(--pb-line)}
+.pb-bar{flex:none;display:flex;align-items:center;gap:2px;padding:6px 8px 6px 14px;background:#fff;border-bottom:1px solid var(--pb-line)}
 .pb-count{margin-right:auto;font-size:14px;font-weight:700;white-space:nowrap}
-.pb-btn{appearance:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border:1px solid var(--pb-line);border-radius:9px;background:#fff;color:var(--pb-ink);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
-.pb-btn:hover{background:#f2f5f9}
+.pb-btn{appearance:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#3b4454;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.pb-btn:hover{background:#eef1f5;color:var(--pb-ink)}
 .pb-btn svg{width:15px;height:15px}
 .pb-btn.pb-warn{color:#b42318}
 .pb-btn:focus-visible,.pb-ic:focus-visible,.pb-sw:focus-visible{outline:2px solid var(--pb-navy);outline-offset:1px}
@@ -190,7 +263,7 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 .pb-sw[aria-pressed=true]{outline:2px solid var(--pb-navy);outline-offset:1px}
 .pb-nav{flex:none;display:none;align-items:center;justify-content:center;gap:10px;padding:5px;background:#fff;border-top:1px solid var(--pb-line)}
 .pb-pos{min-width:48px;text-align:center;font-size:13px;font-weight:700}
-.pb-nav .pb-ic{width:34px;height:30px;border:1px solid var(--pb-line);background:#fff}
+.pb-nav .pb-ic{width:38px;height:32px;border:0;background:transparent}
 .pb-root.pb-single .pb-note{display:none}
 .pb-root.pb-single .pb-note.pb-cur{display:flex;left:6px!important;top:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;z-index:1!important}
 .pb-root.pb-single .pb-size{display:none}
@@ -198,7 +271,7 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 .pb-root.pb-single .pb-nav{display:flex}
 .pb-root.pb-small .pb-bar{display:none}
 .pb-root.pb-drop .pb-area{outline:3px dashed var(--pb-navy);outline-offset:-8px}
-.pb-toast{position:absolute;left:50%;bottom:52px;z-index:99999;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 12px;border-radius:9px;background:#1f2633;color:#fff;font-size:13px;line-height:1.4;text-align:center;pointer-events:none}
+.pb-toast{position:absolute;left:50%;bottom:52px;z-index:99999;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:10px;background:#0F1C33;border:1px solid rgba(255,255,255,.15);color:#fff;font-size:13px;font-weight:600;line-height:1.4;text-align:center;pointer-events:none}
 .pb-toast[hidden]{display:none}
 html.pb-pip,html.pb-pip body{height:100%;margin:0;background:#eef1f5}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
@@ -2614,24 +2687,24 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <p class="sub">Win+Shift+S로 찍은 그림이나 글을 Ctrl+V로 붙이면, 다른 프로그램 위에 늘 떠 있는 작은 창에 포스트잇이 한 장씩 모여요.</p>
 <nav class="ls-other" aria-label="다른 교실 도구"><a href="capture.html">📸 화면 캡처</a><a href="zoom.html">🔍 부분 확대</a><a href="pin.html">📌 화면 띄워 두기</a><b aria-current="page">📝 포스트잇 보드</b></nav>
 <section class="lt-card ls-hero">
-<h2>Win+Shift+S로 찍고 Ctrl+V로 붙이기 <small class="ls-rec">추천</small></h2>
+<h2><span class="ls-rec">추천</span>Win+Shift+S로 찍고 Ctrl+V로 붙이기</h2>
 <ol class="ls-flow">
 <li><b class="ls-n">1</b><span class="ls-keys"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><small>어느 화면에서든 누르기</small></li>
 <li><b class="ls-n">2</b><span class="ls-fl">끌어서 고르기</span><small>찍을 부분을 네모로</small></li>
-<li><b class="ls-n">3</b><span class="ls-fl">돌아와서 <span class="ls-keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></span><small>맨 위 창에 포스트잇으로 붙어요 · 또 붙이면 한 장 더</small></li>
+<li><b class="ls-n">3</b><span class="ls-fl">돌아와서 <span class="ls-keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></span><small>맨 위 창에 포스트잇으로 떠요 · 또 붙이면 한 장 더</small></li>
 </ol>
-<div class="ls-onrow"><button class="lt-btn go ls-big" type="button" id="pb-open">📌 맨 위에 띄우기</button><button class="lt-btn" type="button" id="pb-auto">✅ 켜기</button><span class="ls-state" id="pb-autost">저절로 가져오기 꺼져 있어요</span></div>
-<p class="ls-tip">'켜기'를 해 두면 찍고 돌아와서 화면을 <b>한 번 누르기만 해도</b> 떠요(처음 한 번 브라우저가 물으면 '허용'). 떠 있는 창을 누르고 있으면 그 창에 바로 한 장 더 붙어요. 크롬북은 <b>Ctrl+Shift+창 보기 키</b>.</p>
-<p class="lt-msg pb-msg" id="pb-status" role="status"></p>
+<div class="ls-onrow"><button class="lt-btn go ls-big" type="button" id="pb-auto">✅ 켜기</button><span class="ls-state" id="pb-autost">꺼져 있어요</span></div>
+<p class="ls-tip">처음 한 번만 '켜기'를 누르고 브라우저가 물으면 '허용'을 누르세요. 켜 두면 Ctrl+V 없이 이 쪽을 <b>한 번 누르기만 해도</b> 떠요. 크롬북은 <b>Ctrl+Shift+창 보기 키</b>.</p>
 </section>
 <section class="lt-card pb-card">
-<div class="pb-hd"><h2>📝 포스트잇 보드</h2><button class="lt-btn" type="button" id="pb-pick">🖼️ 그림 파일로 붙이기</button><input class="pb-file" id="pb-file" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true"></div>
-<div class="pb-hold" id="pb-holder"><div class="pb-away" id="pb-away" hidden><b>포스트잇이 맨 위 창에 떠 있어요</b><button class="lt-btn" type="button" id="pb-back">이 쪽으로 가져오기</button></div></div>
-<p class="ls-tip">머리 부분을 끌면 옮겨지고, 오른쪽 아래 모서리를 끌면 크기가 바뀌어요. 창을 작게 줄이면 한 장씩 ◀ ▶로 넘겨 봐요.</p>
+<div class="pb-hd"><h2>붙인 포스트잇</h2><button class="pb-tbtn" type="button" id="pb-pick">🖼️ 그림 파일로 붙이기</button><button class="lt-btn go" type="button" id="pb-open">📌 맨 위에 띄우기</button><input class="pb-file" id="pb-file" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true"></div>
+<p class="lt-msg pb-msg" id="pb-status" role="status"></p>
+<div class="pb-hold" id="pb-holder"><div class="pb-away" id="pb-away" hidden><b>포스트잇이 맨 위 창에 떠 있어요</b><span>창을 닫거나 아래 단추를 누르면 이 쪽으로 돌아와요.</span><button class="pb-tbtn" type="button" id="pb-back">↩ 이 쪽으로 가져오기</button></div></div>
+<p class="ls-tip">머리 부분을 끌면 옮겨지고, 오른쪽 아래 모서리를 끌면 크기가 바뀌어요. 맨 위 창을 작게 줄이면 한 장씩 ◀ ▶로 넘겨 봐요.</p>
 </section>
 <details class="ls-more"><summary>알아 두기</summary><ul class="lt-note">
 <li>맨 위 창은 크롬·엣지(116 이상)에서 다른 프로그램 위에도 늘 떠 있어요. 브라우저가 맨 위 창을 한 번에 하나만 열어 줘서, 포스트잇은 그 창 하나 안에 여러 장 모여요. 창은 화면 어디로든 옮기고 가장자리를 끌어 크기를 바꿀 수 있어요.</li>
-<li>포스트잇마다 🎨 색(노랑·분홍·민트·하늘·보라·흰색), ✎ 짧은 메모, ✕ 떼기가 있어요. 위 줄 '＋ 글'로 글만 적은 포스트잇도 붙일 수 있어요.</li>
+<li>포스트잇마다 색 점(노랑·분홍·민트·하늘·보라·흰색), ✎ 짧은 메모, ✕ 떼기가 있어요. 위 줄 '＋ 글'로 글만 적은 포스트잇도 붙일 수 있어요. 떠 있는 창을 누르고 Ctrl+V를 하면 그 창에 바로 한 장 더 붙어요.</li>
 <li>브라우저는 사람이 화면을 누르거나 키를 누를 때만 맨 위 창을 열어 줘요. 그래서 Ctrl+V나 한 번 누르기가 꼭 필요해요.</li>
 <li>붙인 그림은 이 기기 안에서만 다뤄요. 어디로도 보내지 않고, 이 쪽을 닫으면 포스트잇도 사라져요.</li>
 <li>웨일·사파리 등 맨 위 창을 지원하지 않는 브라우저에서는 이 쪽 안의 보드에만 붙어요.</li></ul></details>
@@ -3040,17 +3113,17 @@ function onChange(){
   openBtn.disabled = !canPip;
   autoBtn.setAttribute('aria-pressed', String(auto));
   autoBtn.textContent = auto ? '끄기' : '✅ 켜기';
-  autoBtn.classList.toggle('go', false);
+  autoBtn.classList.toggle('go', !auto);
   const ast = $('pb-autost');
-  if (ast) { ast.textContent = auto ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '저절로 가져오기 꺼져 있어요'; ast.className = 'ls-state' + (auto ? ' on' : ''); }
+  if (ast) { ast.textContent = auto ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '꺼져 있어요'; ast.className = 'ls-state' + (auto ? ' on' : ''); }
   let msg = statusMsg, warn = statusWarn;
   if (!msg) {
     if (pip) msg = `맨 위 창에 포스트잇 ${notes.length}장이 떠 있어요 · Ctrl+V로 한 장 더`;
-    else if (canPip) msg = '준비됨 · Win+Shift+S로 찍고 이 페이지에서 Ctrl+V를 누르세요';
+    else if (canPip) msg = '';
     else if (inFrame) { msg = '다른 쪽 안에 들어 있어 맨 위 창은 열리지 않아요. 붙이기·옮기기·색·메모는 아래 보드에서 할 수 있어요.'; warn = true; }
     else { msg = '이 브라우저는 맨 위 창을 지원하지 않아요(크롬·엣지 116 이상). 대신 아래 보드에 붙여 둘게요.'; warn = true; }
   }
-  statusEl.textContent = (warn ? '⚠ ' : '✓ ') + msg;
+  statusEl.textContent = msg || '';
   statusEl.className = 'lt-msg pb-msg ' + (warn ? 'bad' : 'ok');
 }
 

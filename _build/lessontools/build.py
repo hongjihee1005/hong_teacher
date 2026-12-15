@@ -34,9 +34,9 @@ PAGES = {
       foot='고른 화면을 그림으로 만들어 늘 맨 위에 띄워 두는 교실 도구입니다.'),
 }
 
-def other(key):
+def other(key):   # 쪽 위 밑줄 탭 — 세 쪽 + 포스트잇 보드(POSTIT, 아래)
     out = []
-    for k, P in PAGES.items():
+    for k, P in list(PAGES.items()) + [('postit', POSTIT)]:
         t = P['ico'] + ' ' + P['title']
         out.append(f'<b aria-current="page">{t}</b>' if k == key else f'<a href="{k}.html">{t}</a>')
     return ''.join(out)
@@ -65,8 +65,7 @@ POSTIT = dict(title='포스트잇 보드', ico='📝',
 
 def build_postit():
     P = POSTIT
-    nav = ''.join(f'<a href="{k}.html">{Q["ico"]} {Q["title"]}</a>' for k, Q in PAGES.items()) + f'<b aria-current="page">{P["ico"]} {P["title"]}</b>'
-    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{OTHER}': nav,
+    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{OTHER}': other('postit'),
            '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css') + '\n' + rd(HERE / 'postit.css'),
            '{BOARDCSS}': rd(HERE / 'board.css'),
            '{HEADSNIP}': rd(OG / 'head_snip.html'),

@@ -401,17 +401,17 @@ function onChange(){
   openBtn.disabled = !canPip;
   autoBtn.setAttribute('aria-pressed', String(auto));
   autoBtn.textContent = auto ? '끄기' : '✅ 켜기';
-  autoBtn.classList.toggle('go', false);
+  autoBtn.classList.toggle('go', !auto);
   const ast = $('pb-autost');
-  if (ast) { ast.textContent = auto ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '저절로 가져오기 꺼져 있어요'; ast.className = 'ls-state' + (auto ? ' on' : ''); }
+  if (ast) { ast.textContent = auto ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '꺼져 있어요'; ast.className = 'ls-state' + (auto ? ' on' : ''); }
   let msg = statusMsg, warn = statusWarn;
   if (!msg) {
     if (pip) msg = `맨 위 창에 포스트잇 ${notes.length}장이 떠 있어요 · Ctrl+V로 한 장 더`;
-    else if (canPip) msg = '준비됨 · Win+Shift+S로 찍고 이 페이지에서 Ctrl+V를 누르세요';
+    else if (canPip) msg = '';
     else if (inFrame) { msg = '다른 쪽 안에 들어 있어 맨 위 창은 열리지 않아요. 붙이기·옮기기·색·메모는 아래 보드에서 할 수 있어요.'; warn = true; }
     else { msg = '이 브라우저는 맨 위 창을 지원하지 않아요(크롬·엣지 116 이상). 대신 아래 보드에 붙여 둘게요.'; warn = true; }
   }
-  statusEl.textContent = (warn ? '⚠ ' : '✓ ') + msg;
+  statusEl.textContent = msg || '';
   statusEl.className = 'lt-msg pb-msg ' + (warn ? 'bad' : 'ok');
 }
 
