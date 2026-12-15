@@ -526,8 +526,8 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <div class="wk-fv"><div class="row"><input class="inp" id="kw" value="${esc(W.kw)}" placeholder="예: 3-2, 3학년, 홍지희" style="flex:1;min-width:12rem"><button class="btn pri" id="kws" type="button" hidden>낱말 저장</button></div>
      <div class="small">쉼표로 여러 개 적어요. 낱말이 든 일정은 색으로 표시하고 맨 위에 보여 줘요.</div>
      <label class="wk-ck"><input type="checkbox" id="on" ${W.only?'checked':''}> 이 낱말이 든 일정만 보기</label></div>
-    <span class="wk-lb">첫 화면에</span>
-    <div class="wk-fv"><div class="wk-seg" role="radiogroup" aria-label="첫 화면에 보이기">${[['t','선생님 모드에서만'],['all','학생 화면에도'],['off','안 보이기']].map(([k,x])=>`<button class="${W.home===k?'on':''}" data-hm="${k}" type="button" role="radio" aria-checked="${W.home===k}">${x}</button>`).join('')}</div>
+    <span class="wk-lb wk-l2">첫 화면에</span>
+    <div class="wk-fv wk-l2"><div class="wk-seg" role="radiogroup" aria-label="첫 화면에 보이기">${[['t','선생님 모드에서만'],['all','학생 화면에도'],['off','안 보이기']].map(([k,x])=>`<button class="${W.home===k?'on':''}" data-hm="${k}" type="button" role="radio" aria-checked="${W.home===k}">${x}</button>`).join('')}</div>
      <div class="small">'오늘 한눈에'의 할 일 칸 아래에 학교 일정을 보여 줄지 정해요.</div></div>
    </div></div>
   <div class="card"><div class="row"><button class="btn sm" id="pv" type="button">◀</button><b class="disp">${view===0?'오늘부터 7일':`${dd[0].getMonth()+1}/${dd[0].getDate()} ~ ${dd[6].getMonth()+1}/${dd[6].getDate()}`}</b><button class="btn sm" id="nx" type="button">▶</button></div>
