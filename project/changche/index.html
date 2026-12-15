@@ -165,7 +165,7 @@ footer{margin-top:28px;font-size:13px;color:var(--sub);border-top:1px solid var(
 footer a{color:var(--accink)}
 @media(max-width:820px){.hero,.grid2,.res{grid-template-columns:minmax(0,1fr)}.paper{padding:18px;aspect-ratio:auto}.slide{grid-template-columns:minmax(0,1fr)}.slide .art{display:none}.lc{grid-template-columns:minmax(0,1fr)}.lc .no{width:38px;height:38px}.lc .ctl{flex-direction:row}.ord{grid-template-columns:minmax(0,1fr)}}
 
-.slogo{position:absolute;left:2.5%;bottom:3%;width:clamp(22px,4vw,40px);height:clamp(22px,4vw,40px);object-fit:contain}.vlogo{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:6px}.screen .vmk{display:flex;align-items:center}.lprev{width:56px;height:56px;object-fit:contain}
+.slogo{position:absolute;left:2.5%;bottom:3%;width:clamp(22px,4vw,40px);height:clamp(22px,4vw,40px);object-fit:contain}.vlogo{width:clamp(26px,4.5vw,44px);height:clamp(26px,4.5vw,44px);object-fit:contain;vertical-align:middle}.screen .vmk{display:flex;align-items:center;background:rgba(255,255,255,.85);padding:3px;border-radius:50%}.lprev{width:56px;height:56px;object-fit:contain}
 .tabsTop{display:flex;gap:6px;margin-inline-start:auto}.tabsTop button{background:transparent;border:1px solid #5A6064;color:#F6F1E8;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer;min-height:40px}.tabsTop button.on{background:#B8573A;border-color:#B8573A}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
 .card{display:flex;flex-direction:column;gap:4px;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;cursor:pointer}.card:hover{border-color:var(--acc)}.card small{color:var(--accink);font-weight:600}.card b{font-size:18px}.card span{color:var(--sub);font-size:14px}
@@ -406,12 +406,12 @@ function wsHTML(set,L,key){let qn=0;const used=[];L.ws.forEach(q=>(q.src||[]).fo
  return `<div class="paper ${key?'key':''}"><div class="hd"><h2>${esc(L.t)} <span class="stamp">정답지</span></h2><div class="who">${set.grade}학년 <u></u>반 <u></u>번 이름 <u style="width:90px"></u></div></div>
 <div class="goal">배움 목표: ${esc(L.g)}</div>${body}<div class="srcs"><b>근거 자료</b>${used.map((k,i)=>`<div>${NUM[i]||''} ${srcA(set,k)}</div>`).join('')}${set.adj?`<div>학년 수준 맞춤: ${esc(set.adj)}</div>`:''}</div><div class="maker"><img src="${logoSrc()}" alt="${MAKER}" title="${MAKER}"></div></div>`}
 function pptHTML(set,L,i){const sl=L.ppt;i=Math.max(0,Math.min(i,sl.length-1));const s=sl[i];const t=s.cv?L.t:s.t;
- return `<div class="deck"><div class="slide ${s.cv?'cover':''} fade"><div class="tx"><small>${esc(s.cv?set.sub+' '+(S.les+1)+'차시':s.s)}</small><h3>${esc(t)}</h3>${s.cv?`<p style="margin:0;font-size:clamp(12px,1.8vw,17px)">${esc(L.g)}</p>`:`<ul>${(s.b||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`}</div><div class="art">${artOf(s.art)}</div>${logoImg('slogo')}<div class="smk">${MAKER}</div></div>
+ return `<div class="deck"><div class="slide ${s.cv?'cover':''} fade"><div class="tx"><small>${esc(s.cv?set.sub+' '+(S.les+1)+'차시':s.s)}</small><h3>${esc(t)}</h3>${s.cv?`<p style="margin:0;font-size:clamp(12px,1.8vw,17px)">${esc(L.g)}</p>`:`<ul>${(s.b||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`}</div><div class="art">${artOf(s.art)}</div>${logoImg('slogo')}</div>
 <div class="sctl"><button class="btn ghost" id="sp" ${i===0?'disabled':''}>이전</button><span>${i+1} / ${sl.length}</span><button class="btn ghost" id="sn" ${i===sl.length-1?'disabled':''}>다음</button></div>
 <div class="thumbs">${sl.map((x,j)=>`<button data-sl="${j}" class="${j===i?'on':''}">${j+1}. ${esc(x.cv?'표지':x.s)}</button>`).join('')}</div>
 <div class="snote"><b>발표자 노트</b> · ${esc(s.n)}<br><b>근거</b> · ${srcLine(set,s.src)}</div></div>`}
 function vidHTML(set,L){const sc=L.vid;
- return `<div class="player"><div class="screen" id="scr"><div class="stage fade">${artOf(sc[0].art)}</div><div class="ttl">${S.les+1}차시 · ${esc(L.t)}</div><div class="vmk">${logoImg('vlogo')}${MAKER}</div><div class="cap">${esc(sc[0].s)}</div></div>
+ return `<div class="player"><div class="screen" id="scr"><div class="stage fade">${artOf(sc[0].art)}</div><div class="ttl">${S.les+1}차시 · ${esc(L.t)}</div><div class="vmk">${logoImg('vlogo')}</div><div class="cap">${esc(sc[0].s)}</div></div>
 <div class="vctl"><button class="btn" id="vplay">▶ 재생</button><button class="btn ghost" id="vstop">처음으로</button><button class="btn ghost" id="vtest">소리 시험</button><div class="vbar">${sc.map((_,j)=>`<span class="${j===0?'on':''}"></span>`).join('')}</div></div>
 <p class="voicemsg" id="vstat">${esc(S.vstat||"")}</p><p class="voicemsg" id="vmsg">${S.tts?'Claude 목소리로 읽어 줍니다. 소리가 안 나면 컴퓨터 소리 크기와 브라우저 탭 음소거를 확인해 주세요.':'이 브라우저의 한국어 음성으로 읽습니다. 음성이 없으면 자막만 나옵니다.'}</p>
 <div class="script panel"><b>영상 대본 (장면 ${sc.length}개)</b><ol>${sc.map((x,j)=>`<li class="${j===0?'on':''}">${esc(x.s)}<div class="srcmini">근거: ${srcLine(set,x.src)}</div></li>`).join('')}</ol></div></div>`}
@@ -617,8 +617,7 @@ async function pptBlob(set,L){const P=await lib('PptxGenJS','https://cdnjs.cloud
   else sl.addText((s.b||[]).map(t=>({text:t,options:{bullet:true}})),{x:.5,y:2.0,w:5,h:3,fontFace:F,fontSize:20,color:ink,valign:'top',paraSpaceAfter:8});
   const img=await svgPng(artOf(s.art));if(img)sl.addImage({data:img,x:5.6,y:1.2,w:4.1,h:2.31});
   if(LG)sl.addImage({data:LG,x:.35,y:4.95,w:.5,h:.5,sizing:{type:'contain',w:.5,h:.5}});
-  sl.addText(MAKER,{x:6.6,y:5.15,w:3.2,h:.3,fontFace:F,fontSize:10,color:cv?'D9D2C7':'6E6A64',align:'right'});
-  sl.addNotes(`${s.n||''}\n근거: ${(s.src||[]).map(k=>srcOf(set,k).t+' '+srcOf(set,k).u).join(' / ')||'없음'}\n${MAKER}`)}
+  sl.addNotes(`${s.n||''}\n근거: ${(s.src||[]).map(k=>srcOf(set,k).t+' '+srcOf(set,k).u).join(' / ')||'없음'}`)}
  return p.write({outputType:'blob'})}
 async function webmBlob(set,L,say){const sc=L.vid;const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d');
  if(!c.captureStream||!window.MediaRecorder)throw new Error('이 브라우저는 영상 파일 만들기를 지원하지 않습니다');
@@ -626,7 +625,7 @@ async function webmBlob(set,L,say){const sc=L.vid;const c=document.createElement
  const lg=new Image();await new Promise(r=>{lg.onload=r;lg.onerror=r;lg.src=logoSrc()});
  const st=c.captureStream(30);const rec=new MediaRecorder(st,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
  const wrap=(t,w)=>{const out=[];let line='';for(const ch2 of t){if(x.measureText(line+ch2).width>w){out.push(line);line=ch2}else line+=ch2}if(line)out.push(line);return out};
- const draw=j=>{x.fillStyle='#fff';x.fillRect(0,0,1280,720);try{x.drawImage(imgs[j],0,0,1280,720)}catch(e){}x.font='bold 40px sans-serif';const ls=wrap(sc[j].s,1100);const h=ls.length*54+36;x.fillStyle='rgba(20,22,24,.8)';x.fillRect(64,720-h-40,1152,h);x.fillStyle='#fff';x.textAlign='center';ls.forEach((l,k)=>x.fillText(l,640,720-h-40+60+k*54));x.font='24px sans-serif';x.textAlign='left';x.fillStyle='rgba(20,22,24,.65)';x.fillRect(40,30,390,60);try{const k=Math.min(48/lg.width,48/lg.height);x.drawImage(lg,48,36,lg.width*k,lg.height*k)}catch(e){}x.fillStyle='#fff';x.fillText(MAKER,108,69)};
+ const draw=j=>{x.fillStyle='#fff';x.fillRect(0,0,1280,720);try{x.drawImage(imgs[j],0,0,1280,720)}catch(e){}x.font='bold 40px sans-serif';const ls=wrap(sc[j].s,1100);const h=ls.length*54+36;x.fillStyle='rgba(20,22,24,.8)';x.fillRect(64,720-h-40,1152,h);x.fillStyle='#fff';x.textAlign='center';ls.forEach((l,k)=>x.fillText(l,640,720-h-40+60+k*54));x.font='24px sans-serif';x.textAlign='left';x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(72,66,32,0,7);x.fill();try{const k=Math.min(56/lg.width,56/lg.height);x.drawImage(lg,72-lg.width*k/2,66-lg.height*k/2,lg.width*k,lg.height*k)}catch(e){}};
  rec.start();for(let j=0;j<sc.length;j++){say(`영상 만드는 중… ${j+1}/${sc.length}장면`);const dur=Math.max(3000,sc[j].s.length*180);const t0=performance.now();while(performance.now()-t0<dur){draw(j);await new Promise(r=>setTimeout(r,100))}}
  rec.stop();await new Promise(r=>rec.onstop=r);return new Blob(ch,{type:'video/webm'})}
 function hwpxHTML(set,L,key){const A=s=>key?s:'';const used=[];L.ws.forEach(q=>(q.src||[]).forEach(k=>{if(!used.includes(k))used.push(k)}));
@@ -678,8 +677,8 @@ function speak(){const txt=curVid()[vi].s,fb=()=>{vt=setTimeout(next,Math.max(25
    ttsBad=true;vmsg('Claude 목소리를 쓸 수 없어('+(c||'오류')+') 브라우저 음성으로 바꿉니다.');browserSpeak(txt,fb)});return}
  browserSpeak(txt,fb)}
 function browserSpeak(txt,fb){
- try{if(!window.speechSynthesis){vmsg('이 화면에서는 소리를 낼 수 없어 자막만 나옵니다.');fb();return}const u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;else vmsg('이 브라우저에 한국어 음성이 없어 소리가 나지 않을 수 있습니다. 크롬이나 엣지에서 열어 보세요.');let done=false;
-  u.onend=()=>{if(!done){done=true;vt=setTimeout(next,400)}};u.onerror=()=>{if(!done){done=true;fb()}};speechSynthesis.speak(u);vt=setTimeout(()=>{if(!done){done=true;next()}},txt.length*260+4000)}catch(e){vmsg('소리를 낼 수 없어 자막만 나옵니다.');fb()}}
+ try{if(!window.speechSynthesis){vmsg('이 화면에서는 소리를 낼 수 없어 자막만 나옵니다.');fb();return}try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}const u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;else vmsg('이 브라우저에 한국어 음성이 없어 소리가 나지 않을 수 있습니다. 크롬이나 엣지에서 열어 보세요.');let done=false;
+  u.onend=()=>{if(!done){done=true;vt=setTimeout(next,400)}};u.onerror=ev=>{const er=ev&&ev.error;if(er==='interrupted'||er==='canceled')return;vmsg('브라우저 음성 오류('+(er||'알 수 없음')+')로 자막만 나옵니다.');if(!done){done=true;fb()}};speechSynthesis.speak(u);vt=setTimeout(()=>{if(!done){done=true;next()}},txt.length*260+4000)}catch(e){vmsg('소리를 낼 수 없어 자막만 나옵니다.');fb()}}
 
 /* ---------- 그리기·이벤트 ---------- */
 function render(){stopV();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$('#mkTab').hidden=!S.db;
