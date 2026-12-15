@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{TITLE} · 수업 도구 · 초등교사 홍지희</title>
+<meta name="description" content="{INTRO}">
+<style>{CSS}</style>{HEADSNIP}
+</head><body data-mode="{MODE}">
+<main>
+<h1>{ICO} {TITLE}</h1>
+<p class="sub">{INTRO}</p>
+<nav class="ls-other" aria-label="다른 수업 도구">{OTHER}</nav>
+<section class="lt-card"><h2>1. 찍을 화면 연결하기</h2>
+<div class="lt-row"><button class="lt-btn go" type="button" id="lsCon">🖥️ 화면 연결하기</button><button class="lt-btn" type="button" id="lsOff" hidden>연결 끊기</button><span class="ls-state" id="lsState">아직 연결하지 않았어요</span></div>
+<p class="ls-tip">창이 뜨면 <b>'전체 화면'</b>을 고르세요. 그러면 교과서 뷰어·PPT·동영상처럼 다른 프로그램 화면도 찍을 수 있어요. 한 번 연결하면 이 쪽을 닫을 때까지 계속 쓸 수 있어요.</p></section>
+<section class="lt-card"><h2>2. 찍기</h2>
+<div class="lt-row"><button class="lt-btn go" type="button" data-wait="3">⏱ 3초 뒤 찍기</button><button class="lt-btn" type="button" data-wait="5">⏱ 5초 뒤</button><button class="lt-btn" type="button" data-wait="10">⏱ 10초 뒤</button><button class="lt-btn" type="button" data-wait="0">📸 바로 찍기</button></div>
+<p class="ls-tip">기다리는 동안 보여 줄 창으로 가세요. 1초마다 '삑' 소리가 나고 '찰칵' 하면 찍혀요. 이 창으로 돌아오면 고르는 화면이 열려요.<br>'바로 찍기'는 지금 보이는 화면을 그대로 찍어요.</p>
+<p class="lt-msg" id="lsMsg" role="status"></p></section>
+<section class="lt-card"><h2>또는 그림 붙여 넣기</h2>
+<div class="ls-drop" id="lsDrop" tabindex="0">여기를 누르고 <b>Ctrl+V</b>로 붙여 넣거나, 그림 파일을 끌어 놓으세요.<br><button class="lt-btn" type="button" id="lsFileB">🖼️ 그림 파일 고르기</button><input type="file" id="lsFile" accept="image/*" hidden></div>
+<p class="ls-tip">화면 연결이 안 되는 기기에서도 쓸 수 있어요. Windows는 <b>Win+Shift+S</b>, 크롬북은 <b>Ctrl+Shift+창 보기 키</b>로 찍은 뒤 여기에 붙여 넣으세요.</p></section>
+<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+{NOTE}
+<li>찍은 화면은 이 기기 안에서만 다뤄요. 어디로도 보내지 않고, 저장하지 않으면 쪽을 닫을 때 사라져요.</li>
+<li>화면 연결은 컴퓨터·크롬북의 크롬·엣지·웨일에서 돼요. 태블릿·휴대폰에서는 '그림 붙여 넣기'를 쓰세요.</li>
+<li>화면을 연결하는 동안 브라우저가 '화면 공유 중' 표시를 보여 줘요. 다 쓰면 '연결 끊기'를 누르세요.</li></ul></section>
+<div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a>{FOOT}</div>
+</main>
+<div id="lsSel" class="ls-ov" hidden>
+<div class="ls-top"><span id="lsSelHint">끌어서 고를 부분을 네모로 정하세요</span><button type="button" class="ls-x" id="lsSelX" aria-label="닫기">✕ 닫기</button></div>
+<div class="ls-stage" id="lsStage"><canvas id="lsCv"></canvas><div class="ls-box" id="lsBox" hidden></div></div>
+<div class="ls-bar" id="lsBar"><button type="button" data-act="all">⬜ 화면 전체</button><button type="button" data-act="zoom" class="need">🔍 크게 보기</button><button type="button" data-act="pin" class="need">📌 띄워 두기</button><button type="button" data-act="copy" class="need">📋 그림 복사</button><button type="button" data-act="save" class="need">💾 그림 저장</button></div>
+</div>
+<div id="lsZoom" class="ls-ov dark" hidden>
+<div class="ls-top"><span>크게 보기 · Esc를 누르면 닫혀요</span><span class="ls-zb"><label class="ls-live" id="lsLiveL"><input type="checkbox" id="lsLive"> 움직이는 화면으로</label><button type="button" id="lsZPin">📌 띄워 두기</button><button type="button" id="lsZBack">✂️ 다시 고르기</button><button type="button" class="ls-x" id="lsZX">✕ 닫기</button></span></div>
+<div class="ls-zstage"><canvas id="lsZc"></canvas></div>
+</div>
+<div id="lsCount" hidden></div>
+<script>{APP}</script>
+</body></html>

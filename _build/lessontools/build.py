@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""수업 도구 › 화면 캡처 · 부분 확대 · 띄워 두기 (2026-12-15 선생님 요청)
+
+    python3 _build/lessontools/build.py      # lesson-tools/capture.html · zoom.html · pin.html
+
+세 쪽은 같은 앱(ls.js)이고 끌어서 고른 뒤 먼저 하는 일만 다름(data-mode).
+화면 연결은 getDisplayMedia, 띄워 두기는 Document Picture-in-Picture(크롬·엣지 116+, 다른 프로그램 위에도 떠 있음) →
+안 되면 동영상 PIP → 작은 창. 찍은 화면은 이 기기 안에서만.
+메뉴 lesson-tools/index.html은 손으로 고치는 메뉴(고친 뒤 apply_theme.py).
+화면 틀은 교실 도구 _build/linktools/page.css를 같이 씀.
+고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py lesson-tools/*.html (자동 보완 run_all.py에도 들어 있음).
+"""
+import re, pathlib
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+OG = ROOT / '_build' / 'origami'
+rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
+
+PAGES = {
+  'capture': dict(title='화면 캡처', ico='📸',
+      intro='화면을 찍고 필요한 부분만 끌어서 골라 그림으로 저장하거나 복사해요.',
+      note='<li>고른 부분은 그림(PNG)으로 저장하거나 복사해 한글·PPT·패들렛 등에 바로 붙여 넣을 수 있어요.</li>',
+      foot='화면을 찍어 필요한 부분만 그림으로 저장하는 수업 도구입니다.'),
+  'zoom': dict(title='부분 확대', ico='🔍',
+      intro='화면에서 보여 주고 싶은 부분을 끌어서 고르면 화면 가득 크게 보여 줘요.',
+      note='<li>\'움직이는 화면으로\'를 켜면 고른 부분을 실시간으로 크게 보여 줘요(동영상·실험 장면). 같은 모니터를 크게 보면 거울처럼 겹쳐 보이니, 이때는 \'띄워 두기\'로 작게 띄워 쓰거나 모니터를 두 대 쓸 때 쓰세요.</li>',
+      foot='화면에서 고른 부분을 크게 보여 주는 수업 도구입니다.'),
+  'pin': dict(title='화면 띄워 두기', ico='📌',
+      intro='화면에서 고른 부분을 그림으로 만들어, 다른 프로그램을 열어도 늘 맨 위에 떠 있게 해요.',
+      note='<li>띄운 그림은 크롬·엣지(116 이상)에서 다른 프로그램 위에도 늘 떠 있어요. 한 번에 하나만 띄울 수 있고, 새로 띄우면 앞의 것은 닫혀요.</li>'
+           '<li>띄운 창 위에 마우스를 올리면 ＋·－(확대), 저장, 닫기 단추가 나와요. 가장자리를 끌어 크기를 바꾸세요.</li>'
+           '<li>웨일·사파리 등에서는 동영상 창이나 보통 작은 창으로 열려 맨 위에 있지 않을 수 있어요.</li>',
+      foot='고른 화면을 그림으로 만들어 늘 맨 위에 띄워 두는 수업 도구입니다.'),
+}
+
+def other(key):
+    out = []
+    for k, P in PAGES.items():
+        t = P['ico'] + ' ' + P['title']
+        out.append(f'<b aria-current="page">{t}</b>' if k == key else f'<a href="{k}.html">{t}</a>')
+    return ''.join(out)
+
+def build(key):
+    P = PAGES[key]
+    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{MODE}': key, '{OTHER}': other(key), '{NOTE}': P['note'],
+           '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css'),
+           '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
+    s = rd(HERE / 'page.html')
+    for k, v in rep.items(): s = s.replace(k, v)
+    s = s.replace('{APP}', rd(HERE / 'ls.js'))
+    out = ROOT / 'lesson-tools' / f'{key}.html'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    old = out.read_text(encoding='utf-8') if out.exists() else ''
+    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons|emfont)-->.*?<!--/hj-c(?:theme|icons|emfont)-->|<!--hj-emfont-->.*?<!--/hj-emfont-->', '', t, flags=re.S)
+    if strip(old) == strip(s): return False
+    out.write_text(s, encoding='utf-8'); return True
+
+if __name__ == '__main__':
+    print(f'수업 도구 {sum(build(k) for k in PAGES)}쪽 다시 만듦')

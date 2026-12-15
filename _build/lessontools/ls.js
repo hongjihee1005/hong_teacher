@@ -1,0 +1,328 @@
+/* 수업 도구 · 화면 캡처 / 부분 확대 / 띄워 두기 (2026-12-15 선생님 요청)
+   화면 연결(getDisplayMedia) → 찍기 → 끌어서 고르기 → 저장·복사·크게 보기·띄워 두기(Document Picture-in-Picture: 다른 프로그램 위에도 떠 있음).
+   찍은 화면은 이 기기 안에서만 다룸. */
+(function () {
+  'use strict';
+  var MODE = document.body.dataset.mode || 'capture';   // capture | zoom | pin
+  var $ = function (s) { return document.querySelector(s); };
+  var stream = null, video = null;
+  var shot = null;          // 찍은 그림(캔버스)
+  var fromLive = false;     // 연결한 화면에서 찍었는지(움직이는 화면으로 볼 수 있음)
+  var sel = null;           // 고른 곳 {x,y,w,h} — 찍은 그림의 화소
+  var pending = false;      // 다른 창에 있을 때 찍음 → 돌아오면 고르기
+  var timer = null, ac = null;
+
+  function msg(t, c) { var m = $('#lsMsg'); m.textContent = t || ''; m.className = 'lt-msg' + (c ? ' ' + c : ''); }
+
+  /* ---------- 소리(삑·찰칵) ---------- */
+  function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } return ac; }
+  function beep(f, d, v) {
+    var a = ac; if (!a) return;
+    try {
+      var o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+      o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v || 0.18, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.02);
+    } catch (e) {}
+  }
+  function shutter() { beep(1800, 0.05, 0.2); setTimeout(function () { beep(900, 0.09, 0.2); }, 70); }
+
+  /* ---------- 화면 연결 ---------- */
+  function canShare() { return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia); }
+  function surfName(tr) {
+    var s = (tr.getSettings && tr.getSettings().displaySurface) || '';
+    return s === 'monitor' ? '전체 화면' : s === 'window' ? '창 하나' : s === 'browser' ? '브라우저 탭' : '화면';
+  }
+  function ui() {
+    var on = !!stream;
+    $('#lsCon').hidden = on; $('#lsOff').hidden = !on;
+    var st = $('#lsState');
+    st.textContent = on ? '✔ 연결됨 · ' + surfName(stream.getVideoTracks()[0]) : '아직 연결하지 않았어요';
+    st.className = 'ls-state' + (on ? ' on' : '');
+  }
+  function stop() {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null; video = null; ui(); stopLive();
+  }
+  function connect() {
+    if (!canShare()) { msg('이 기기·브라우저에서는 화면 연결이 안 돼요. 아래 \'그림 붙여 넣기\'를 쓰세요.', 'bad'); return Promise.resolve(false); }
+    var opt = { video: { displaySurface: 'monitor', frameRate: 30 }, audio: false, selfBrowserSurface: 'include', surfaceSwitching: 'include', monitorTypeSurfaces: 'include' };
+    return navigator.mediaDevices.getDisplayMedia(opt).then(function (s) {
+      stop(); stream = s;
+      video = document.createElement('video'); video.muted = true; video.playsInline = true; video.srcObject = s;
+      var tr = s.getVideoTracks()[0];
+      tr.addEventListener('ended', function () { stream = null; video = null; ui(); stopLive(); msg('화면 연결이 끝났어요. 다시 찍으려면 \'화면 연결하기\'를 누르세요.'); });
+      return new Promise(function (ok) {
+        var done = function () { ok(true); };
+        video.onloadedmetadata = done; setTimeout(done, 1500);
+        video.play().catch(function () {});
+      }).then(function () { ui(); msg('연결됐어요. 이제 찍을 수 있어요.', 'ok'); return true; });
+    }).catch(function (e) {
+      msg(e && e.name === 'NotAllowedError' ? '화면 연결을 취소했어요.' : '화면을 연결하지 못했어요. (' + (e && e.message || e) + ')', 'bad');
+      return false;
+    });
+  }
+  function grab() {
+    var tr = stream && stream.getVideoTracks()[0];
+    if (!tr) return Promise.reject(new Error('연결된 화면이 없어요'));
+    var viaVideo = function () {
+      var c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+      if (!c.width) throw new Error('화면을 아직 받지 못했어요');
+      c.getContext('2d').drawImage(video, 0, 0); return c;
+    };
+    if (window.ImageCapture) {
+      return new ImageCapture(tr).grabFrame().then(function (bm) {
+        var c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+        c.getContext('2d').drawImage(bm, 0, 0); return c;
+      }).catch(viaVideo);
+    }
+    return Promise.resolve().then(viaVideo);
+  }
+
+  /* ---------- 찍기(기다렸다가) ---------- */
+  function cancelWait() { if (timer) clearInterval(timer); timer = null; $('#lsCount').hidden = true; }
+  function take(wait) {
+    audio(); cancelWait();
+    var go = stream ? Promise.resolve(true) : connect();
+    go.then(function (ok) {
+      if (!ok) return;
+      if (!wait) { snap(); return; }
+      var left = wait, box = $('#lsCount');
+      var show = function () { box.innerHTML = left + '<small>초 뒤 찍어요 · Esc 취소</small>'; };
+      box.hidden = false; show(); beep(880, 0.08);
+      msg(wait + '초 안에 보여 줄 창으로 가세요.');
+      timer = setInterval(function () {
+        left--;
+        if (left <= 0) { cancelWait(); snap(); return; }
+        show(); beep(880, 0.08);
+      }, 1000);
+    });
+  }
+  function snap() {
+    grab().then(function (c) {
+      shutter(); shot = c; fromLive = true; sel = null;
+      if (document.hidden || !document.hasFocus()) {
+        pending = true; document.title = '📸 찍었어요 · ' + baseTitle;
+        msg('찍었어요! 이 창으로 돌아오면 고르는 화면이 열려요.', 'ok');
+      } else openSel();
+    }).catch(function (e) { msg('찍지 못했어요. (' + e.message + ')', 'bad'); });
+  }
+  var baseTitle = document.title;
+  function back() {
+    if (!pending) return;
+    pending = false; document.title = baseTitle; msg(''); openSel();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(back, 120); });
+  window.addEventListener('focus', function () { setTimeout(back, 120); });
+
+  /* ---------- 그림 붙여 넣기 ---------- */
+  function useBlob(b) {
+    if (!b || !/^image\//.test(b.type)) { msg('그림 파일만 쓸 수 있어요.', 'bad'); return; }
+    var url = URL.createObjectURL(b), img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0); URL.revokeObjectURL(url);
+      shot = c; fromLive = false; sel = null; openSel();
+    };
+    img.onerror = function () { msg('그림을 열지 못했어요.', 'bad'); };
+    img.src = url;
+  }
+  document.addEventListener('paste', function (e) {
+    var it = e.clipboardData && e.clipboardData.items; if (!it) return;
+    for (var i = 0; i < it.length; i++) if (it[i].type.indexOf('image/') === 0) { e.preventDefault(); useBlob(it[i].getAsFile()); return; }
+  });
+  var drop = $('#lsDrop');
+  ['dragenter', 'dragover'].forEach(function (k) { drop.addEventListener(k, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (k) { drop.addEventListener(k, function () { drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) useBlob(f); });
+  $('#lsFileB').onclick = function (e) { e.stopPropagation(); $('#lsFile').click(); };
+  $('#lsFile').onchange = function () { if (this.files[0]) useBlob(this.files[0]); this.value = ''; };
+
+  /* ---------- 끌어서 고르기 ---------- */
+  var cv = $('#lsCv'), stage = $('#lsStage'), boxEl = $('#lsBox');
+  function openSel() {
+    cv.width = shot.width; cv.height = shot.height; cv.getContext('2d').drawImage(shot, 0, 0);
+    $('#lsSel').hidden = false; boxEl.hidden = true; sel = null; barState();
+    $('#lsSelHint').textContent = MODE === 'zoom' ? '크게 볼 부분을 끌어서 네모로 고르세요' : MODE === 'pin' ? '띄워 둘 부분을 끌어서 네모로 고르세요' : '저장할 부분을 끌어서 네모로 고르세요';
+  }
+  function closeSel() { $('#lsSel').hidden = true; }
+  function barState() { [].forEach.call(document.querySelectorAll('#lsBar .need'), function (b) { b.disabled = !sel; }); }
+  function drawBox() {
+    if (!sel) { boxEl.hidden = true; return; }
+    var r = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = r.width / shot.width;
+    boxEl.hidden = false;
+    boxEl.style.left = (r.left - sr.left + sel.x * k) + 'px'; boxEl.style.top = (r.top - sr.top + sel.y * k) + 'px';
+    boxEl.style.width = sel.w * k + 'px'; boxEl.style.height = sel.h * k + 'px';
+  }
+  var drag = null;
+  function pt(e) {
+    var r = cv.getBoundingClientRect(), k = shot.width / r.width;
+    return { x: Math.max(0, Math.min(shot.width, (e.clientX - r.left) * k)), y: Math.max(0, Math.min(shot.height, (e.clientY - r.top) * k)) };
+  }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.button) return; drag = pt(e); stage.setPointerCapture(e.pointerId); sel = { x: drag.x, y: drag.y, w: 0, h: 0 }; drawBox();
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag) return; var p = pt(e);
+    sel = { x: Math.min(drag.x, p.x), y: Math.min(drag.y, p.y), w: Math.abs(p.x - drag.x), h: Math.abs(p.y - drag.y) }; drawBox();
+  });
+  stage.addEventListener('pointerup', function () {
+    if (!drag) return; drag = null;
+    var k = shot.width / cv.getBoundingClientRect().width;
+    if (!sel || sel.w < 10 * k || sel.h < 10 * k) { sel = null; drawBox(); barState(); return; }
+    sel = { x: Math.round(sel.x), y: Math.round(sel.y), w: Math.round(sel.w), h: Math.round(sel.h) };
+    barState();
+    if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin();
+  });
+  window.addEventListener('resize', drawBox);
+  $('#lsSelX').onclick = closeSel;
+  $('#lsBar').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var a = b.dataset.act;
+    if (a === 'all') { sel = { x: 0, y: 0, w: shot.width, h: shot.height }; drawBox(); barState(); if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin(); return; }
+    if (a === 'zoom') zoomOpen(); else if (a === 'pin') pin(); else if (a === 'copy') copy(b); else if (a === 'save') save();
+  });
+
+  function crop() {
+    var c = document.createElement('canvas'); c.width = sel.w; c.height = sel.h;
+    c.getContext('2d').drawImage(shot, sel.x, sel.y, sel.w, sel.h, 0, 0, sel.w, sel.h); return c;
+  }
+  function blobOf(c) { return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error('그림을 만들지 못했어요')); }, 'image/png'); }); }
+  function stamp() { var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); }
+  function save(c) {
+    blobOf(c || crop()).then(function (b) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'capture-' + stamp() + '.png';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    });
+  }
+  function copy(btn) {
+    var c = crop();
+    if (!(navigator.clipboard && window.ClipboardItem)) { alert('이 브라우저에서는 그림 복사가 안 돼요. \'그림 저장\'을 쓰세요.'); return; }
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': blobOf(c) })]).then(function () {
+      var o = btn.textContent; btn.textContent = '✔ 복사했어요'; setTimeout(function () { btn.textContent = o; }, 1500);
+    }).catch(function () { alert('그림을 복사하지 못했어요. \'그림 저장\'을 쓰세요.'); });
+  }
+
+  /* ---------- 크게 보기 ---------- */
+  var zc = $('#lsZc'), live = 0, zsel = null;
+  function zoomOpen() {
+    if (!sel) return;
+    zsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
+    zc.width = zsel.w; zc.height = zsel.h; zc.getContext('2d').drawImage(shot, zsel.x, zsel.y, zsel.w, zsel.h, 0, 0, zsel.w, zsel.h);
+    $('#lsLiveL').hidden = !(fromLive && stream); $('#lsLive').checked = false;
+    closeSel(); $('#lsZoom').hidden = false;
+    try { if (!document.fullscreenElement && $('#lsZoom').requestFullscreen) $('#lsZoom').requestFullscreen().catch(function () {}); } catch (e) {}
+  }
+  function zoomClose() {
+    stopLive(); $('#lsZoom').hidden = true;
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  }
+  function stopLive() { if (live) cancelAnimationFrame(live); live = 0; var l = $('#lsLive'); if (l) l.checked = false; }
+  function liveLoop() {
+    if (!stream || !video || $('#lsZoom').hidden) { stopLive(); return; }
+    var sx = video.videoWidth / shot.width;   // 찍은 뒤 화면 크기가 바뀌었을 때
+    zc.getContext('2d').drawImage(video, zsel.x * sx, zsel.y * sx, zsel.w * sx, zsel.h * sx, 0, 0, zsel.w, zsel.h);
+    live = requestAnimationFrame(liveLoop);
+  }
+  $('#lsLive').onchange = function () { if (this.checked) { video.play().catch(function () {}); live = requestAnimationFrame(liveLoop); } else stopLive(); };
+  $('#lsZX').onclick = zoomClose;
+  $('#lsZBack').onclick = function () { zoomClose(); openSel(); };
+  $('#lsZPin').onclick = function () { var lv = $('#lsLive').checked; zoomClose(); pin(lv); };
+
+  /* ---------- 띄워 두기(늘 맨 위) ---------- */
+  var pipWin = null, pipVid = null;
+  function pinSize(w, h) {
+    var sw = screen.availWidth || 1280, sh = screen.availHeight || 800;
+    var k = Math.min(1, sw * 0.45 / w, sh * 0.5 / h);
+    return { w: Math.max(240, Math.round(w * k)), h: Math.max(160, Math.round(h * k) + 44) };
+  }
+  function pin(liveOn) {
+    if (!sel) return;
+    var c = crop(), z = pinSize(c.width, c.height), lsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
+    var canLive = fromLive && !!stream;
+    if (window.documentPictureInPicture && documentPictureInPicture.requestWindow) {
+      documentPictureInPicture.requestWindow({ width: z.w, height: z.h }).then(function (pw) {
+        pipWin = pw; fillPip(pw, c, canLive ? lsel : null, liveOn);
+        closeSel(); msg('띄워 두었어요. 다른 프로그램을 열어도 맨 위에 떠 있어요. 창 가장자리를 끌어 크기를 바꿀 수 있어요.', 'ok');
+      }).catch(function () { pinVideo(c) || pinPopup(c); });
+      return;
+    }
+    pinVideo(c) || pinPopup(c);
+  }
+  function fillPip(pw, c, lsel, liveOn) {
+    var d = pw.document;
+    d.title = '띄운 그림 · 수업 도구';
+    d.head.innerHTML = '<meta charset="utf-8"><style>' +
+      'html,body{margin:0;height:100%;background:#0B0F16;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}' +
+      '.wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}' +
+      'canvas{max-width:100%;max-height:100%;transform-origin:center;display:block}' +
+      '.bar{position:absolute;left:0;right:0;top:0;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;padding:5px;background:linear-gradient(rgba(11,15,22,.85),rgba(11,15,22,0));opacity:0;transition:opacity .2s}' +
+      'body:hover .bar,.bar:focus-within{opacity:1}' +
+      'button,label{font:700 13px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#fff;background:rgba(15,28,51,.9);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 9px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}' +
+      'button:hover{background:#2B4A7C}</style>';
+    d.body.innerHTML = '<div class="wrap"><canvas></canvas></div><div class="bar">' +
+      (lsel ? '<label><input type="checkbox" class="lv"> 움직이는 화면</label>' : '') +
+      '<button class="zi" title="더 크게">＋</button><button class="zo" title="작게">－</button><button class="sv">💾 저장</button><button class="cl">✕ 닫기</button></div>';
+    var pc = d.querySelector('canvas'); pc.width = c.width; pc.height = c.height; pc.getContext('2d').drawImage(c, 0, 0);
+    var zoom = 1, ox = 0, oy = 0, raf = 0;
+    var tf = function () { pc.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + zoom + ')'; };
+    d.querySelector('.zi').onclick = function () { zoom = Math.min(8, zoom * 1.25); tf(); };
+    d.querySelector('.zo').onclick = function () { zoom = Math.max(1, zoom / 1.25); if (zoom === 1) { ox = oy = 0; } tf(); };
+    d.querySelector('.cl').onclick = function () { pw.close(); };
+    d.querySelector('.sv').onclick = function () { save(pc); };
+    d.addEventListener('wheel', function (e) { e.preventDefault(); zoom = Math.max(1, Math.min(8, zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); if (zoom === 1) ox = oy = 0; tf(); }, { passive: false });
+    var dg = null, wrap = d.querySelector('.wrap');
+    wrap.addEventListener('pointerdown', function (e) { if (zoom > 1) { dg = { x: e.clientX - ox, y: e.clientY - oy }; wrap.setPointerCapture(e.pointerId); } });
+    wrap.addEventListener('pointermove', function (e) { if (dg) { ox = e.clientX - dg.x; oy = e.clientY - dg.y; tf(); } });
+    wrap.addEventListener('pointerup', function () { dg = null; });
+    var lv = d.querySelector('.lv');
+    var loop = function () {
+      if (!stream || !video || !lv.checked) { raf = 0; return; }
+      var sx = video.videoWidth / shot.width;
+      pc.getContext('2d').drawImage(video, lsel.x * sx, lsel.y * sx, lsel.w * sx, lsel.h * sx, 0, 0, lsel.w, lsel.h);
+      raf = pw.requestAnimationFrame(loop);
+    };
+    if (lv) {
+      lv.onchange = function () { if (lv.checked && !raf) { video.play().catch(function () {}); raf = pw.requestAnimationFrame(loop); } };
+      if (liveOn) { lv.checked = true; lv.onchange(); }
+    }
+    pw.addEventListener('pagehide', function () { pipWin = null; });
+  }
+  function pinVideo(c) {   // 그림 PIP(동영상 PIP) — 사파리·옛 크롬
+    if (!document.pictureInPictureEnabled || !HTMLCanvasElement.prototype.captureStream) return false;
+    try {
+      var pc = document.createElement('canvas'); pc.width = c.width; pc.height = c.height;
+      var x = pc.getContext('2d'); x.drawImage(c, 0, 0);
+      var st = pc.captureStream(2); var tick = setInterval(function () { x.drawImage(c, 0, 0); }, 500);
+      pipVid = pipVid || document.createElement('video'); pipVid.muted = true; pipVid.playsInline = true; pipVid.srcObject = st;
+      pipVid.play().then(function () { return pipVid.requestPictureInPicture(); }).then(function () {
+        closeSel(); msg('띄워 두었어요. 다른 프로그램을 열어도 맨 위에 떠 있어요.', 'ok');
+        pipVid.addEventListener('leavepictureinpicture', function () { clearInterval(tick); }, { once: true });
+      }).catch(function () { clearInterval(tick); pinPopup(c); });
+      return true;
+    } catch (e) { return false; }
+  }
+  function pinPopup(c) {   // 맨 위에 떠 있지는 않는 작은 창
+    var z = pinSize(c.width, c.height), w = window.open('', 'hjpin' + Date.now(), 'popup,width=' + z.w + ',height=' + z.h);
+    if (!w) { alert('작은 창을 열지 못했어요. 브라우저의 팝업 차단을 풀어 주세요.'); return; }
+    w.document.write('<!doctype html><meta charset="utf-8"><title>띄운 그림</title><style>html,body{margin:0;height:100%;background:#0B0F16}img{width:100%;height:100%;object-fit:contain;display:block}</style><img src="' + c.toDataURL('image/png') + '">');
+    w.document.close();
+    closeSel(); msg('이 브라우저는 \'늘 맨 위에 떠 있기\'를 지원하지 않아 작은 창으로 열었어요. 크롬·엣지에서는 다른 프로그램 위에도 떠 있어요.');
+  }
+
+  /* ---------- 단추·키 ---------- */
+  $('#lsCon').onclick = function () { audio(); connect(); };
+  $('#lsOff').onclick = function () { stop(); msg('연결을 끊었어요.'); };
+  [].forEach.call(document.querySelectorAll('[data-wait]'), function (b) { b.onclick = function () { take(+b.dataset.wait); }; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (timer) { cancelWait(); msg('찍기를 취소했어요.'); }
+    else if (!$('#lsZoom').hidden) zoomClose();
+    else if (!$('#lsSel').hidden) closeSel();
+  });
+  if (!canShare()) {
+    $('#lsCon').disabled = true; [].forEach.call(document.querySelectorAll('[data-wait]'), function (b) { b.disabled = true; });
+    $('#lsState').textContent = '이 기기에서는 화면 연결이 안 돼요 · 아래 \'그림 붙여 넣기\'를 쓰세요';
+  }
+  window.LSTEST = { useCanvas: function (c) { shot = c; fromLive = false; sel = null; openSel(); } };
+})();
