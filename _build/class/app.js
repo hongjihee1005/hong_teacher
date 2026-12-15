@@ -88,7 +88,7 @@ try{const t=JSON.parse(sessionStorage.getItem('hj-class-tok')||'null');if(t&&t.e
 function tokKeep(){try{GC.tok?sessionStorage.setItem('hj-class-tok',JSON.stringify({tok:GC.tok,exp:GC.exp})):sessionStorage.removeItem('hj-class-tok')}catch(e){}}
 let gTok=null,pushT=0;
 function clSave(){try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}}
-function packDB(){const o=JSON.parse(JSON.stringify(DB));delete o.mealCache;if(o.work){o.work.cache={at:0,items:[],src:''};(o.work.sheets||[]).forEach(x=>x.cache={at:0,items:[],src:''})}return o}
+function packDB(){const o=JSON.parse(JSON.stringify(DB));delete o.mealCache;if(o.work){o.work.cache={at:0,items:[],src:''};(o.work.sheets||[]).forEach(x=>x.cache={at:0,items:[],src:''});if(o.work.cal)o.work.cal.cache={at:0,items:[]}}return o}
 function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h}
 const curH=()=>hsh(JSON.stringify(packDB()));
 const tokOk=()=>!!GC.tok&&Date.now()<GC.exp;
@@ -113,9 +113,9 @@ async function gPush(){const db=packDB(),body=JSON.stringify({v:1,at:Date.now(),
  else{const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:GFILE,mimeType:'application/json',description:'초등교사 홍지희 자료실 · 우리 반 교실 자료(저절로 저장). 지우면 다른 컴퓨터와 맞추지 못해요.'})],{type:'application/json'}));
   fd.append('file',new Blob([body],{type:'application/json'}));j=await (await gfetch(`${GU}?uploadType=multipart&fields=id,modifiedTime`,{method:'POST',body:fd})).json()}
  CL.id=j.id;CL.mod=j.modifiedTime;CL.h=hsh(JSON.stringify(db));CL.at=Date.now();clSave()}
-function applyRemote(o,f){const mc=DB.mealCache||{},wc=DB.work&&DB.work.cache,wcs={};((DB.work&&DB.work.sheets)||[]).forEach(x=>{if(x.cache)wcs[x.url]=x.cache});
+function applyRemote(o,f){const mc=DB.mealCache||{},wc=DB.work&&DB.work.cache,wcs={},ccc=DB.work&&DB.work.cal&&DB.work.cal.cache;((DB.work&&DB.work.sheets)||[]).forEach(x=>{if(x.cache)wcs[x.url]=x.cache});
  DB=Object.assign(JSON.parse(JSON.stringify(DEF)),(o&&o.db)||{});for(const k in DEF.work)if(DB.work[k]===undefined)DB.work[k]=JSON.parse(JSON.stringify(DEF.work[k]));
- DB.mealCache=mc;if(wc&&wc.src===DB.work.url)DB.work.cache=wc;(DB.work.sheets||[]).forEach(x=>{const c=wcs[x.url];if(c&&c.src===x.url)x.cache=c});
+ DB.mealCache=mc;if(wc&&wc.src===DB.work.url)DB.work.cache=wc;(DB.work.sheets||[]).forEach(x=>{const c=wcs[x.url];if(c&&c.src===x.url)x.cache=c});if(ccc&&DB.work.cal)DB.work.cal.cache=ccc;
  CL.id=f.id;CL.mod=f.modifiedTime;CL.h=curH();CL.at=Date.now();clSave();
  try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
  if(typeof curApp!=='undefined'&&curApp)location.hash='';applyMode();refresh();loadWork(true).then(()=>{if(!curApp)renderHome()})}
@@ -406,11 +406,59 @@ function wsheets(){const W=DB.work;if(!Array.isArray(W.sheets))W.sheets=[];
  if(W.url){if(!W.sheets.some(x=>x.url===W.url))W.sheets.unshift({id:'s'+Date.now().toString(36),name:'학교 일정',url:W.url,on:true,cache:W.cache&&W.cache.src===W.url?W.cache:{at:0,items:[],src:''}});W.url='';W.cache={at:0,items:[],src:''};save()}
  W.sheets.forEach(x=>{if(!x.cache)x.cache={at:0,items:[],src:''};if(x.on===undefined)x.on=true});return W.sheets}
 const WKE={};
+/* 구글 캘린더 연결(2026-12-15 선생님 요청, 방법 1): 드라이브 저장과 같은 구글 로그인(GCID)에 '캘린더 보기'(calendar.readonly) 허락을 따로 받아
+   선생님 캘린더의 일정을 브라우저에서 바로 읽음(서버 없음). 2주 전 ~ 75일 뒤, 반복 일정은 하나씩 펼침. DB.work.cal={on,list:[{id,name,primary,color,on}],cache:{at,items}}
+   출입증은 이 탭에만(sessionStorage 'hj-class-ctok', 1시간) — 지나면 읽어 둔 일정은 그대로 보이고 '⟳ 새로 읽기'(누를 때 구글 창)로 다시 읽음.
+   '내 캘린더'(primary) 일정은 선생님 자기 일정이라 '내 업무'로 보고, 휴일·공유 캘린더는 학교 업무 쪽(낱말이 들면 내 업무)(workMine). 구글 클라우드에서 Google Calendar API를 켜야 함. calendar.readonly는 구글이 '민감한 범위'로 봐서
+   검토 전에는 '확인되지 않은 앱' 화면이 나오고, 검토 전 허락한 사용자 수는 100명까지. */
+const CSCOPE='https://www.googleapis.com/auth/calendar.readonly';
+const CT={tok:'',exp:0,err:''};
+try{const t=JSON.parse(sessionStorage.getItem('hj-class-ctok')||'null');if(t&&t.exp>Date.now()){CT.tok=t.tok;CT.exp=t.exp}}catch(e){}
+let cTok=null;
+function ctokKeep(){try{CT.tok?sessionStorage.setItem('hj-class-ctok',JSON.stringify({tok:CT.tok,exp:CT.exp})):sessionStorage.removeItem('hj-class-ctok')}catch(e){}}
+const calTokOk=()=>!!CT.tok&&Date.now()<CT.exp;
+function wcal(){const W=DB.work;if(!W.cal||typeof W.cal!=='object')W.cal={on:false,list:[],cache:{at:0,items:[]}};const C=W.cal;
+ if(!Array.isArray(C.list))C.list=[];if(!C.cache||!Array.isArray(C.cache.items))C.cache={at:0,items:[]};return C}
+function calToken(){return loadGis().then(()=>new Promise((ok,no)=>{
+ if(!cTok)cTok=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:CSCOPE,callback:()=>{}});
+ cTok.callback=r=>{if(r&&r.error){no(new Error(r.error==='access_denied'?'허락하지 않았어요':'로그인하지 못했어요 ('+r.error+')'));return}
+  if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,CSCOPE)){no(new Error('구글 창에서 \'캘린더 보기\'에 체크해 주세요'));return}
+  CT.tok=r.access_token;CT.exp=Date.now()+((+r.expires_in||3600)-90)*1000;ctokKeep();ok()};
+ cTok.error_callback=e=>no(new Error(e&&e.type==='popup_closed'?'로그인 창을 닫았어요':e&&e.type==='popup_failed_to_open'?'팝업이 막혀 있어요. 주소창 옆에서 팝업을 허용해 주세요':'로그인하지 못했어요'));
+ cTok.requestAccessToken({prompt:''})}))}
+async function cfetch(path){const r=await fetch('https://www.googleapis.com/calendar/v3/'+path,{headers:{Authorization:'Bearer '+CT.tok}});
+ if(r.status===401){CT.tok='';ctokKeep();throw new Error('로그인 시간이 끝났어요 — ⟳ 새로 읽기를 눌러 주세요')}
+ if(r.status===403){let m='';try{m=((await r.json()).error||{}).message||''}catch(e){}
+  throw new Error(/has not been used|disabled|not enabled/i.test(m)?'구글 클라우드에서 Google Calendar API가 꺼져 있어요':'캘린더를 읽을 허락이 없어요 (403)')}
+ if(!r.ok)throw new Error('캘린더를 읽지 못했어요 ('+r.status+')');return r.json()}
+const chm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+async function calList(){const j=await cfetch('users/me/calendarList?minAccessRole=reader&maxResults=250');
+ return (j.items||[]).filter(x=>!x.deleted).map(x=>({id:x.id,name:x.summaryOverride||x.summary||'캘린더',primary:!!x.primary,color:x.backgroundColor||'#4A6FB0'}))}
+async function calEvents(c){const a=new Date(),z=new Date();a.setDate(a.getDate()-14);a.setHours(0,0,0,0);z.setDate(z.getDate()+75);
+ const out=[];let pt='',n=0;
+ do{const q=new URLSearchParams({singleEvents:'true',orderBy:'startTime',timeMin:a.toISOString(),timeMax:z.toISOString(),maxResults:'250'});if(pt)q.set('pageToken',pt);
+  const j=await cfetch('calendars/'+encodeURIComponent(c.id)+'/events?'+q);
+  (j.items||[]).forEach(v=>{if(v.status==='cancelled'||!v.start)return;let d,e='',tm='';
+   if(v.start.date){d=v.start.date;if(v.end&&v.end.date){const x=new Date(v.end.date+'T00:00:00');x.setDate(x.getDate()-1);const k=ymd(x);if(k>d)e=k}}
+   else if(v.start.dateTime){const s=new Date(v.start.dateTime);d=ymd(s);tm=chm(s);if(v.end&&v.end.dateTime){const k=ymd(new Date(new Date(v.end.dateTime).getTime()-1));if(k>d)e=k}}
+   if(!d)return;out.push({d,e,tm,t:String(v.summary||'(제목 없음)').trim(),m:String(v.location||'').trim(),src:'cal',cid:c.id})});
+  pt=j.nextPageToken||''}while(pt&&++n<8);return out}
+async function loadCal(force){const C=wcal();if(!C.on)return;
+ if(!force&&C.cache.at&&Date.now()-C.cache.at<30*60e3)return;
+ if(!calTokOk()){CT.err=C.cache.at?'':'⟳ 새로 읽기를 눌러 캘린더에 다시 로그인해 주세요';return}
+ try{const L=await calList(),old={};C.list.forEach(x=>old[x.id]=x.on);
+  C.list=L.map(x=>Object.assign(x,{on:x.id in old?old[x.id]:x.primary}));
+  let items=[];for(const c of C.list.filter(x=>x.on))items=items.concat(await calEvents(c));
+  C.cache={at:Date.now(),items};CT.err='';save()}
+ catch(e){CT.err=e.message||'캘린더를 읽지 못했어요'}}
+function calItems(){const C=wcal();if(!C.on)return [];const nm={};C.list.forEach(x=>{if(x.on)nm[x.id]=x.primary?'내 캘린더':x.name});const pr={};C.list.forEach(x=>pr[x.id]=x.primary);
+ return C.cache.items.filter(x=>x.cid in nm).map(x=>Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid]}))}
 function workItems(){const sh=wsheets(),many=sh.length>1;let out=[];sh.forEach(x=>{if(x.on&&x.cache.src===x.url)out=out.concat(x.cache.items.map(y=>Object.assign({},y,many?{sn:x.name||'시트'}:{})))});
- return out.concat(DB.work.pdf.map(x=>Object.assign({src:'pdf'},x)))}
-function workLinked(){return wsheets().length||DB.work.pdf.length}
-function workErr(){const sh=wsheets(),e=sh.filter(x=>WKE[x.id]);return e.length?(sh.length>1?e.map(x=>(x.name||'시트')+': '+WKE[x.id]).join(' · '):WKE[e[0].id]):''}
-function workAt(){return Math.max(0,...wsheets().filter(x=>x.cache.src===x.url).map(x=>x.cache.at||0))}
+ return out.concat(DB.work.pdf.map(x=>Object.assign({src:'pdf'},x)),calItems())}
+function workLinked(){return wsheets().length||DB.work.pdf.length||wcal().on}
+function workErr(){const sh=wsheets(),e=sh.filter(x=>WKE[x.id]);const a=e.length?(sh.length>1?e.map(x=>(x.name||'시트')+': '+WKE[x.id]).join(' · '):WKE[e[0].id]):'';
+ const c=wcal().on&&CT.err?'캘린더: '+CT.err:'';return [a,c].filter(Boolean).join(' · ')}
+function workAt(){return Math.max(0,...wsheets().filter(x=>x.cache.src===x.url).map(x=>x.cache.at||0),wcal().on?wcal().cache.at||0:0)}
 async function loadSheet(x,force){if(!force&&x.cache.src===x.url&&Date.now()-x.cache.at<30*60e3)return;
  const S=sheetInfo(x.url);if(!S){WKE[x.id]='구글 시트 주소가 아니에요';return}delete WKE[x.id];
  try{let items=[];
@@ -422,14 +470,14 @@ async function loadSheet(x,force){if(!force&&x.cache.src===x.url&&Date.now()-x.c
   if(!items.length)throw new Error('날짜가 있는 일정을 찾지 못했어요');
   x.cache={at:Date.now(),items,src:x.url};save()}
  catch(e){WKE[x.id]=e.message||'불러오지 못했어요'}}
-async function loadWork(force,only){const sh=wsheets().filter(x=>!only||x===only);if(!sh.length||WK.busy)return;
- WK.busy=true;try{await Promise.all(sh.map(x=>loadSheet(x,force)))}finally{WK.busy=false;WK.err=workErr()}}
+async function loadWork(force,only){const sh=wsheets().filter(x=>!only||x===only),cal=(!only||only==='cal')&&wcal().on;if((!sh.length&&!cal)||WK.busy)return;
+ WK.busy=true;try{await Promise.all(sh.map(x=>loadSheet(x,force)).concat(cal?[loadCal(force)]:[]))}finally{WK.busy=false;WK.err=workErr()}}
 function workKw(){return String(DB.work.kw||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean)}
-function workMine(t){const k=workKw();return k.length&&k.some(x=>t.includes(x))}
+function workMine(t){if(t&&typeof t==='object'){if(t.src==='cal'&&t.pri)return true;t=t.t}const k=workKw();return k.length&&k.some(x=>t.includes(x))}
 function workOn(day){const W=DB.work,all=workItems();
- let L=all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e));if(W.only&&workKw().length)L=L.filter(x=>workMine(x.t));
- return L.sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(workMine(b.t)-workMine(a.t)))}
-function workLi(x,big){const mine=workMine(x.t);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(x.c)}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}<span>${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}</span></li>`}
+ let L=all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e));if(W.only&&workKw().length)L=L.filter(x=>workMine(x));
+ return L.sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(workMine(b)-workMine(a)))}
+function workLi(x,big){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(x.c)}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal">📅 ${esc(x.cn||'캘린더')}</span>`:''}<span>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}</span></li>`}
 function workHomeHTML(){const W=DB.work;if(W.home==='off'||!workLinked())return '';const L=workOn(ymd()),N=5;
  return `<div class="wk-home ${W.home==='all'?'':'t-only'}"><div class="wk-h">🗂️ 학교 일정 <button class="btn sm" data-open="work" type="button">자세히</button></div>
  ${L.length?`<ul class="wk-l">${L.slice(0,N).map(x=>workLi(x)).join('')}</ul>${L.length>N?`<div class="small">… ${L.length-N}개 더</div>`:''}`:`<div class="small">${WK.busy?'불러오는 중…':WK.err?esc(WK.err):'오늘은 적힌 일정이 없어요'}</div>`}</div>`}
@@ -445,22 +493,22 @@ function dayLabel(k){const d=new Date(k+'T00:00:00');return `${d.getMonth()+1}�
 function renderWorkDash(){const el=$('#workdash');if(!el)return;const W=DB.work;
  if(DB.pin&&!isT()){el.innerHTML=`<div class="wd-card wd-lock"><b>🔒 선생님 모드에서 볼 수 있어요</b><p class="small">업무 일정은 선생님 비밀번호를 정해 두어 잠겨 있어요.</p><button class="btn pri" type="button" id="wdT">선생님 모드 켜기</button></div>`;$('#wdT').onclick=()=>$('#tb').click();return}
  const x0=new Date();x0.setDate(x0.getDate()+WDV);const day=ymd(x0),today=day===ymd();
- const L=workAll(day),mine=L.filter(x=>workMine(x.t)),school=L.filter(x=>!workMine(x.t)),kw=workKw().length,linked=workLinked();
+ const L=workAll(day),mine=L.filter(x=>workMine(x)),school=L.filter(x=>!workMine(x)),kw=workKw().length,linked=workLinked();
  const my=W.my.filter(x=>x.d===day);
- const at=new Date(workAt()),nsh=wsheets().length;
- const st=WK.busy?'불러오는 중…':WK.err?'⚠️ '+esc(WK.err):nsh&&workAt()?`시트${nsh>1?' '+nsh+'개':''}에서 ${at.getHours()}:${pad(at.getMinutes())}에 불러옴`:'';
+ const at=new Date(workAt()),nsh=wsheets().length,ncal=wcal().on?1:0;
+ const st=WK.busy?'불러오는 중…':WK.err?'⚠️ '+esc(WK.err):(nsh||ncal)&&workAt()?`${[nsh?'시트'+(nsh>1?' '+nsh+'개':''):'',ncal?'캘린더':''].filter(Boolean).join('·')}에서 ${at.getHours()}:${pad(at.getMinutes())}에 불러옴`:'';
  const up=[];for(let i=1;i<=7;i++){const y=new Date(x0);y.setDate(y.getDate()+i);const k=ymd(y),l=workAll(k),m=W.my.filter(z=>z.d===k&&!z.ok);if(l.length||m.length)up.push([k,l,m])}
  el.innerHTML=`<div class="wd-nav"><button class="btn" type="button" id="wdP" aria-label="전날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
   <div class="wd-day"><b>${dayLabel(day)}</b>${today?'<span class="wd-today">오늘</span>':''}</div>
   <button class="btn" type="button" id="wdN" aria-label="뒷날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>${today?'':'<button class="btn" type="button" id="wdH">오늘로</button>'}
   <span class="sp"></span><span class="small" id="wdS">${st}</span>
-  ${nsh?'<button class="btn" type="button" id="wdR">⟳ 새로 불러오기</button>':''}<button class="btn" type="button" data-open="work">⚙️ 연결 설정</button>${CL.on?'':'<button class="btn" type="button" data-open="settings">☁️ 드라이브에 저장</button>'}</div>
+  ${nsh||ncal?'<button class="btn" type="button" id="wdR">⟳ 새로 불러오기</button>':''}<button class="btn" type="button" data-open="work">⚙️ 연결 설정</button>${CL.on?'':'<button class="btn" type="button" data-open="settings">☁️ 드라이브에 저장</button>'}</div>
  ${linked?'':`<div class="wd-card wd-tip"><b>학교 업무 시트를 아직 연결하지 않았어요</b><p class="small">'⚙️ 연결 설정'에서 구글 시트 주소를 붙여 넣거나 PDF를 넣으면 날짜별 학교 일정이 여기에 나와요. 내 할 일은 지금 바로 적을 수 있어요.</p></div>`}
  <div class="wd-cols">
   <section class="wd-card wd-mine" aria-labelledby="wdh1"><h2 id="wdh1">내 업무<span class="cl-n">${mine.length+my.length}</span></h2>
    <form class="wd-add" id="wdF"><input class="inp" id="wdI" placeholder="할 일 적기 (예: 학부모 상담 2시)" autocomplete="off"><button class="btn pri" type="submit">더하기</button></form>
    <ul class="wd-my">${my.map(z=>{const i=W.my.indexOf(z);return `<li><label><input type="checkbox" data-mi="${i}" ${z.ok?'checked':''}><span class="${z.ok?'ok':''}">${esc(z.t)}</span></label><button class="wd-x" type="button" data-md="${i}" aria-label="지우기">✕</button></li>`}).join('')}</ul>
-   ${mine.length?`<div class="wd-sub">학교 일정 가운데 내 일</div><ul class="wk-l">${mine.map(x=>workLi(x,1)).join('')}</ul>`:''}
+   ${mine.length?`<div class="wd-sub">${mine.some(x=>x.src==='cal')?(mine.every(x=>x.src==='cal')?'내 캘린더':'학교 일정·내 캘린더'):'학교 일정 가운데 내 일'}</div><ul class="wk-l">${mine.map(x=>workLi(x,1)).join('')}</ul>`:''}
    ${!my.length&&!mine.length?`<div class="small wd-empty">${kw?'내 일이 없어요.':'⚙️ 연결 설정 › \'내 일정 고르기\'에 학년·반·이름 같은 낱말을 적으면, 학교 일정에서 그 낱말이 든 일을 이쪽으로 옮겨 보여 줘요.'}</div>`:''}
   </section>
   <section class="wd-card wd-school" aria-labelledby="wdh2"><h2 id="wdh2">학교 업무<span class="cl-n">${school.length}</span></h2>
@@ -500,7 +548,7 @@ function pdfCheck(items,name,done){
 
 app('work','teach','🗂️','내 업무 일정',b=>{
  const W=DB.work;let view=0;
- const SH=wsheets();
+ const SH=wsheets(),C=wcal();
  const draw=()=>{const t=ymd();
   const dd=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()+view*7+i);dd.push(x)}
   b.innerHTML=`
@@ -520,6 +568,20 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <li>읽는 모양: ① 학교 행사 계획표처럼 탭이 「12월」, 첫 줄이 「12월 … 일 · 요일 · 행사 · 추진업무」, 칸 안의 줄마다 일정 하나 ② 첫 줄이 「날짜 · 끝 날짜 · 시간 · 할 일 · 분류 · 메모」인 표. 머리글이 빈 칸은 메모로 보고 읽지 않아요.</li>
     <li>주소와 일정은 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 선생님은 자기 기기에서 자기 시트를 연결하면 돼요.</li>
     <li>⚠️ 링크로 공유한 시트는 주소를 아는 사람이면 볼 수 있어요. 학생 이름·상담 내용은 적지 마세요.</li></ol></details></div>
+  <div class="card t-only wk-cal"><h3 style="margin:0">📅 구글 캘린더 연결 <span class="small">${C.on?'연결됨':''}</span></h3>
+   ${C.on?`<div class="wk-shs">${C.list.length?C.list.map((x,i)=>{const n=C.cache.items.filter(y=>y.cid===x.id).length;return `<div class="wk-sh${x.on?'':' off'}">
+    <label class="chip" title="이 캘린더의 일정을 보이기"><input type="checkbox" data-con="${i}" ${x.on?'checked':''}> 보기</label>
+    <span class="wk-cnm"><span class="wk-dot" style="background:${esc(x.color)}" aria-hidden="true"></span>${esc(x.primary?'내 캘린더':x.name)}${x.on&&C.cache.at?` <span class="small">· ${n}개</span>`:''}</span></div>`}).join(''):'<div class="small">캘린더 목록을 아직 읽지 못했어요.</div>'}</div>
+    <div class="row"><span class="small wk-cst">${WK.busy?'불러오는 중…':CT.err?'⚠️ '+esc(CT.err):C.cache.at?'✅ '+new Date(C.cache.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'에 읽음 · 일정 '+calItems().length+'개':''}</span>
+     <button class="btn sm pri" id="crl" type="button">⟳ 새로 읽기</button><button class="btn sm" id="cdl" type="button">연결 끊기</button></div>`
+   :`<div class="row"><button class="btn pri" id="cgo" type="button">📅 내 구글 캘린더 연결하기</button></div>`}
+   <div class="small">구글로 로그인해 <b>캘린더 보기</b>를 허락하면 2주 전부터 두 달 반 뒤까지의 일정을 읽어 와요. <b>읽기만 하고 캘린더를 바꾸지 않아요.</b> '내 캘린더' 일정은 내 업무로, 휴일·공유 캘린더 일정은 학교 업무 쪽으로 보여요(내 낱말이 들면 내 업무).</div>
+   <details><summary class="small" style="cursor:pointer">처음 연결할 때 · 알아 두기</summary><ol class="small wk-how">
+    <li>구글 창에서 계정을 고르고 <b>'Google Calendar의 모든 캘린더 보기'</b>에 체크한 뒤 계속을 눌러요.</li>
+    <li><b>'Google에서 확인하지 않은 앱'</b> 화면이 나오면 <b>고급 → (안전하지 않음)으로 이동</b>을 눌러요. 캘린더 읽기는 구글 검토가 필요한 허락이라, 검토를 받기 전에는 이 화면이 나와요.</li>
+    <li>로그인은 이 창에서 1시간 유지돼요. 지나면 읽어 둔 일정은 그대로 보이고, <b>⟳ 새로 읽기</b>를 누르면 다시 읽어요.</li>
+    <li>여러 캘린더가 있으면 '보기'로 고를 수 있어요(처음에는 내 캘린더만 켜져 있어요).</li>
+    <li>일정은 <b>이 기기의 브라우저에만</b> 저장되고 어디로도 보내지 않아요. 구글 드라이브 저장을 켜도 캘린더 일정은 올리지 않아요.</li></ol></details></div>
   <div class="card t-only"><h3 style="margin:0">🔎 내 일정 고르기</h3>
    <div class="wk-set">
     <label class="wk-lb" for="kw">내 낱말</label>
@@ -539,6 +601,15 @@ app('work','teach','🗂️','내 업무 일정',b=>{
    if(SH.some(x=>x.url===u)){toast('이미 연결한 시트예요');return}
    const x={id:'s'+Date.now().toString(36),name:nm||('시트 '+(SH.length+1)),url:u,on:true,cache:{at:0,items:[],src:''}};SH.push(x);save();draw();
    await loadWork(true,x);draw();renderHome();toast(WKE[x.id]?'⚠️ '+WKE[x.id]:`'${x.name}'${jo(x.name,'을','를')} 연결했어요 · 일정 ${x.cache.items.length}개`,3500)};
+  /* 구글 캘린더(2026-12-15) */
+  const calGo=async bt=>{if(bt)bt.disabled=true;try{await calToken();C.on=true;CT.err='';save();draw();await loadWork(true,'cal');
+    toast(CT.err?'⚠️ '+CT.err:'캘린더를 읽었어요 · 일정 '+calItems().length+'개',3500)}catch(e){toast(e.message,3500)}finally{draw();renderHome()}};
+  if($('#cgo',b))$('#cgo',b).onclick=e=>calGo(e.currentTarget);
+  if($('#crl',b))$('#crl',b).onclick=e=>calGo(e.currentTarget);
+  if($('#cdl',b))$('#cdl',b).onclick=()=>{if(confirm('구글 캘린더 연결을 끊을까요? (캘린더는 그대로예요)')){const tk=CT.tok;try{if(tk&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(tk)}catch(e){}
+   const n=wcal();n.on=false;n.list=[];n.cache={at:0,items:[]};CT.tok='';CT.err='';ctokKeep();save();draw();renderHome()}};
+  $$('[data-con]',b).forEach(c=>c.onchange=async()=>{C.list[+c.dataset.con].on=c.checked;save();draw();renderHome();
+   if(c.checked&&calTokOk()){await loadWork(true,'cal');draw();renderHome()}else if(c.checked)toast('⟳ 새로 읽기를 누르면 이 캘린더 일정을 읽어요',3000)});
   $$('[data-son]',b).forEach(c=>c.onchange=()=>{SH[+c.dataset.son].on=c.checked;save();draw();renderHome()});
   /* (2026-12-15 선생님: 저장 단추가 없어 헷갈림) 이름을 고치면 '이름 저장'이 나타나고, 누르거나 Enter로 저장 */
   $$('[data-snm]',b).forEach(c=>{const i=+c.dataset.snm,bt=$(`[data-ssv="${i}"]`,b),sv=()=>{const v=c.value.trim();if(!v){toast('이름을 적어 주세요');return}SH[i].name=v;save();draw();renderHome();toast('이름을 저장했어요')};
