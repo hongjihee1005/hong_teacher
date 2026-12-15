@@ -2746,14 +2746,14 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
     if (!sel || sel.w < 10 * k || sel.h < 10 * k) { sel = null; drawBox(); barState(); return; }
     sel = { x: Math.round(sel.x), y: Math.round(sel.y), w: Math.round(sel.w), h: Math.round(sel.h) };
     barState();
-    if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin(); else openEd(true);
+    if (MODE === 'zoom') zoomTop(); else if (MODE === 'pin') pin(); else openEd(true);
   });
   window.addEventListener('resize', drawBox);
   $('#lsSelX').onclick = closeSel;
   $('#lsBar').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var a = b.dataset.act;
-    if (a === 'all') { sel = { x: 0, y: 0, w: shot.width, h: shot.height }; drawBox(); barState(); if (MODE === 'zoom') zoomOpen(); else if (MODE === 'pin') pin(); else openEd(true); return; }
+    if (a === 'all') { sel = { x: 0, y: 0, w: shot.width, h: shot.height }; drawBox(); barState(); if (MODE === 'zoom') zoomTop(); else if (MODE === 'pin') pin(); else openEd(true); return; }
     if (a === 'zoom') zoomOpen(); else if (a === 'pin') pin(); else if (a === 'copy') copy(b); else if (a === 'save') save(); else if (a === 'edit') openEd(false);
   });
 
@@ -2896,12 +2896,14 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 
   /* ---------- 크게 보기 ---------- */
   var zc = $('#lsZc'), live = 0, zsel = null;
+  var zGiven = null;
   function zoomOpen(c) {
     if (!sel) return;
     zsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
     zc.width = zsel.w; zc.height = zsel.h;
     if (c && c.getContext) zc.getContext('2d').drawImage(c, 0, 0); else { c = null; zc.getContext('2d').drawImage(shot, zsel.x, zsel.y, zsel.w, zsel.h, 0, 0, zsel.w, zsel.h); }
     $('#lsLiveL').hidden = !(fromLive && stream) || !!c; $('#lsLive').checked = false;
+    zGiven = c || null; $('#lsZPin').textContent = MODE === 'zoom' ? '📌 맨 위에 크게 띄우기' : '📌 띄워 두기';
     closeSel(); $('#lsZoom').hidden = false;
     try { if (!document.fullscreenElement && $('#lsZoom').requestFullscreen) $('#lsZoom').requestFullscreen().catch(function () {}); } catch (e) {}
   }
@@ -2920,24 +2922,27 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
   $('#lsZX').onclick = zoomClose;
   $('#lsZEd').onclick = function () { zoomClose(); openEd(false); };
   $('#lsZBack').onclick = function () { zoomClose(); openSel(); };
-  $('#lsZPin').onclick = function () { var lv = $('#lsLive').checked; zoomClose(); pin(lv); };
+  $('#lsZPin').onclick = function () { var lv = $('#lsLive').checked, g = zGiven; zoomClose(); pin(lv, g, MODE === 'zoom'); };
+  function zoomTop() {   // 부분 확대: 고르면 바로 맨 위에 크게 띄움(안 되면 이 창 안에서 크게 보기)
+    if (window.documentPictureInPicture && documentPictureInPicture.requestWindow) pin(false, null, true); else zoomOpen();
+  }
 
   /* ---------- 띄워 두기(늘 맨 위) ---------- */
   var pipWin = null, pipVid = null;
-  function pinSize(w, h) {
+  function pinSize(w, h, big) {
     var sw = screen.availWidth || 1280, sh = screen.availHeight || 800;
-    var k = Math.min(1, sw * 0.45 / w, sh * 0.5 / h);
+    var k = big ? Math.min(6, sw * 0.9 / w, (sh * 0.88 - 44) / h) : Math.min(1, sw * 0.45 / w, sh * 0.5 / h);
     return { w: Math.max(240, Math.round(w * k)), h: Math.max(160, Math.round(h * k) + 44) };
   }
-  function pin(liveOn, given) {
+  function pin(liveOn, given, big) {
     if (!sel) return;
-    var c = given || crop(), z = pinSize(c.width, c.height), lsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
+    var c = given || crop(), z = pinSize(c.width, c.height, big), lsel = { x: sel.x, y: sel.y, w: sel.w, h: sel.h };
     var canLive = fromLive && !!stream && !given;
     if (window.documentPictureInPicture && documentPictureInPicture.requestWindow) {
       documentPictureInPicture.requestWindow({ width: z.w, height: z.h }).then(function (pw) {
         pipWin = pw; fillPip(pw, c, canLive ? lsel : null, liveOn);
-        closeSel(); msg('띄워 두었어요. 다른 프로그램을 열어도 맨 위에 떠 있어요. 창 가장자리를 끌어 크기를 바꿀 수 있어요.', 'ok');
-      }).catch(function () { pinVideo(c) || pinPopup(c); });
+        closeSel(); msg(big ? '크게 띄웠어요. 다른 프로그램을 열어도 맨 위에 떠 있어요. 창 가장자리를 끌어 크기를 바꾸고, 휠·＋로 더 키울 수 있어요.' : '띄워 두었어요. 다른 프로그램을 열어도 맨 위에 떠 있어요. 창 가장자리를 끌어 크기를 바꿀 수 있어요.', 'ok');
+      }).catch(function () { if (big) zoomOpen(given); else pinVideo(c) || pinPopup(c); });
       return;
     }
     pinVideo(c) || pinPopup(c);
@@ -2948,7 +2953,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
     d.head.innerHTML = '<meta charset="utf-8"><style>' +
       'html,body{margin:0;height:100%;background:#0B0F16;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}' +
       '.wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}' +
-      'canvas{max-width:100%;max-height:100%;transform-origin:center;display:block}' +
+      'canvas{width:100%;height:100%;object-fit:contain;transform-origin:center;display:block}' +
       '.bar{position:absolute;left:0;right:0;top:0;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;padding:5px;background:linear-gradient(rgba(11,15,22,.85),rgba(11,15,22,0));opacity:0;transition:opacity .2s}' +
       'body:hover .bar,.bar:focus-within{opacity:1}' +
       'button,label{font:700 13px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#fff;background:rgba(15,28,51,.9);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 9px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}' +
