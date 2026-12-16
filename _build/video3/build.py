@@ -100,6 +100,25 @@ html:not(.vx-js) .vx-units,html:not(.vx-js) .vx-seg{display:none}
 :root[data-theme="dark"] .vx-ep.seen .vx-tt small::after{color:#7FD3A6}
 </style>"""
 
+# 2026-12-16 선생님 요청: 수학 원리 돋보기 알약 단추 없애기(교실 도구 네 쪽과 같은 모양) — 학기는 밑줄 탭, 단원은 테두리 없는 글자 단추(고른 단원만 옅게 채움).
+# 수학 영상 메뉴(1~6학년)에만 넣음 — 과학 영상(build_sci.py)은 CSS만 가져가므로 그대로.
+CSS_FLAT = r"""<style id="vx-flat-css">
+.vx-top{gap:8px 16px;border-bottom:1px solid var(--line);margin:0 0 16px}
+.vx-seg{padding:0;border-radius:0;background:none;gap:0}
+.vx-seg button{height:auto;padding:10px 18px 11px;border-radius:0;margin-bottom:-1px;border-bottom:2.5px solid transparent;color:var(--soft)}
+.vx-seg button:hover{color:var(--ink);border-bottom-color:var(--line)}
+.vx-seg button[aria-selected="true"]{background:none;box-shadow:none;color:var(--ink);border-bottom-color:var(--ink)}
+.vx-pl{margin-bottom:4px}
+.vx-units{gap:4px 6px}
+.vx-units button{min-height:44px;padding:0 14px 0 10px;border:0;border-radius:10px;background:transparent;color:var(--soft);gap:7px}
+.vx-units button i{min-width:0;height:auto;padding:0;border-radius:0;background:none;font-size:15px;color:inherit}
+.vx-units button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.vx-units button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.vx-units button[aria-pressed="true"] i{background:none;color:inherit}
+.vx-units button[aria-pressed="true"] small{opacity:1;color:var(--soft)}
+.vx-cont .vx-tag{border-radius:6px}
+</style>"""
+
 JS = r"""<script>(function(){var H=document.documentElement,K='__KEY__',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.seen=S.seen||{};
  function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
  var units=[].slice.call(document.querySelectorAll('.vx-unit')),ubtn=[].slice.call(document.querySelectorAll('.vx-units button')),sbtn=[].slice.call(document.querySelectorAll('.vx-seg button'));
@@ -145,7 +164,7 @@ def build():
                         f'<ol class="vx-eps">' + ''.join(ep_html(e) for e in eps) + '</ol></section>')
     b.append('<div class="vx-units" aria-label="단원">' + ''.join(ub) + '</div>')
     b.append('<div class="vx-list">' + ''.join(secs) + '</div>')
-    head = (HERE / 'head.html').read_text(encoding='utf-8').replace('{TITLE}', f'수학 원리 돋보기 · {G}학년 수학 · 초등교사 홍지희').replace('</head>', CSS + '</head>', 1)
+    head = (HERE / 'head.html').read_text(encoding='utf-8').replace('{TITLE}', f'수학 원리 돋보기 · {G}학년 수학 · 초등교사 홍지희').replace('</head>', CSS + CSS_FLAT + '</head>', 1)
     foot = (HERE / 'foot.html').read_text(encoding='utf-8').replace('{FOOT}', f'{G}학년 수학 개념을 설명하는 영상 모음입니다. 영상은 유튜브 @hongjihee1005 채널에 있습니다.').replace('</main>', '</main>' + JS.replace('__KEY__', f'hj-video{G}'), 1)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(head + '\n'.join(b) + '\n' + foot, encoding='utf-8')
