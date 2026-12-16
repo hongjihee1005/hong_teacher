@@ -2259,5 +2259,7 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
   else{if(!W.hideS||typeof W.hideS!=='object')W.hideS={};W.hideS[k]=1}
   SV();run();var nb=el.querySelector('.tw-ed .tw-edit');if(nb)nb.focus()}});
  el.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-ed');ED[c]=!ED[c];run();var nb=el.querySelector('[data-ed="'+c+'"]');if(nb)nb.focus()}})}
- run()})();
+ run();
+ /* 업무 쪽·우리 반 교실(다른 탭)에서 바꾸면 이 쪽도 맞춤 */
+ window.addEventListener('storage',function(e){if(e.key==='hj-class-v1')run()})})();
 </script><!--/hj-theme-js--></body></html>
