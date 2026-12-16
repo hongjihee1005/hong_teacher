@@ -45,9 +45,12 @@ a{color:var(--acci)}
 .tk-hd h1{overflow-wrap:anywhere;margin:6px 0 2px;font-size:clamp(28px,3.6vw,42px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tk-en{margin:0;color:var(--soft);font-size:.95em}
 .tk-one{margin:10px 0 0;font-size:1.05em}
-.tk-tabs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);padding:8px 0;margin-bottom:6px}
-.tk-tabs button{font:inherit;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:9px 16px;min-height:48px;cursor:pointer}
-.tk-tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tk-tabs{display:flex;gap:2px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 0;margin:0 0 10px;box-shadow:inset 0 -1.5px 0 var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tk-tabs::-webkit-scrollbar{display:none}
+.tk-tabs button{flex:none;font:inherit;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);color:var(--soft);background:none;border:0;border-radius:0;padding:10px 16px 13px;min-height:50px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}
+.tk-tabs button:hover{color:var(--ink);box-shadow:inset 0 -3px 0 var(--line)}
+.tk-tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.tk-tabs button[aria-selected="true"]{color:var(--acci);box-shadow:inset 0 -3px 0 var(--acc)}
 .tk-pane{display:none;scroll-margin-top:76px}.tk-pane.on{display:block}
 .tk-pane>h2{font-size:clamp(23px,2.6vw,30px);margin:26px 0 8px}
 .sec{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;margin:14px 0}
@@ -67,7 +70,7 @@ a{color:var(--acci)}
 .tbl th,.tbl td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
 .tbl th{background:var(--accs);font-family:var(--display)}
 .tblw{overflow-x:auto;margin:10px 0}
-.chip{display:inline-block;font-weight:700;font-size:.82em;border-radius:999px;padding:1px 10px;background:color-mix(in srgb,var(--c,var(--acc)) 16%,var(--paper));color:color-mix(in srgb,var(--c,var(--acc)) 78%,var(--ink));white-space:nowrap}
+.chip{display:inline-block;font-weight:700;font-size:.82em;border-radius:6px;padding:1px 8px;background:color-mix(in srgb,var(--c,var(--acc)) 16%,var(--paper));color:color-mix(in srgb,var(--c,var(--acc)) 78%,var(--ink));white-space:nowrap}
 .rlinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:8px}
 .rlink{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .rlink:hover{border-color:var(--acc)}
@@ -78,11 +81,16 @@ a{color:var(--acci)}
 .flow b{font-family:var(--display);color:var(--acci)}
 .src{color:var(--soft);font-size:.86em;line-height:1.7;border-top:1.5px dashed var(--line);margin-top:30px;padding-top:14px}
 .src p{margin:4px 0}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.btn{font:inherit;font-family:var(--display);font-weight:700;font-size:17px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0}
+.btn{font:inherit;font-family:var(--display);font-weight:700;font-size:17px;border:0;background:none;color:var(--acci);border-radius:10px;padding:8px 8px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btns>.btn:first-child:not(.main){margin-left:-8px}
+.btn:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.btn.main{background:var(--acc);color:#fff;border-radius:12px;padding:10px 20px}
+.btn.main:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
 .end{display:flex;justify-content:center;margin-top:30px}
-.tolist{display:none;align-items:center;gap:8px;font-family:var(--display);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
+.tolist{display:none;align-items:center;gap:8px;font-family:var(--display);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:var(--acci);border:0!important;background:none;border-radius:10px;padding:8px 10px}
+.tolist:hover{text-decoration:underline;text-underline-offset:4px}
 .tolist.on{display:inline-flex}
 /* 학생용 */
 .kid{font-size:clamp(19px,2vw,25px)}
@@ -476,7 +484,7 @@ def menu(title, depth, crumbs, h1, sub, inner, acc='#8A63D2', tabs_js=False):
             f'{FOOT}</main>{js}\n</body></html>\n')
 
 def card(href, tag, nm, de, color=None):
-    st = f' style="background:{color}"' if color else ''
+    st = f' style="--c:{color}"' if color else ''
     return f'<a class="card" href="{href}"><span class="tag"{st}>{tag}</span><span class="nm">{nm}</span><span class="de">{de}</span></a>'
 
 def tabbar(items):
@@ -493,46 +501,68 @@ def three_cards(page, nm, color):
 INK = {1: '#A9560F', 2: '#B23656', 3: '#2560A8', 4: '#1B7456', 5: '#6A44B5'}
 INKD = {1: '#F2A560', 2: '#F08AA3', 3: '#7DB1EE', 4: '#5FCFA6', 5: '#B79BF0'}
 def n_of(s): return len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']])
-def stepper(href, cur=None, cls='', tab=False):
+def stepper(href, cur=None, cls='', tab=False, cnt=None):
     li = ''
     for s in STAGES:
         on = ' tk5-on' if s['n'] == cur else ''
         attr = f' data-pane="{s["id"]}" role="tab"' if tab else ''
         li += (f'<li class="tk5-li{on}" style="--c:{INK[s["n"]]};--cd:{INKD[s["n"]]}"><a class="tk5-a{" tk5i" if tab else ""}" href="{href(s)}"{attr}>'
-               f'<span class="tk5-n" aria-hidden="true">{s["n"]}</span><span class="tk5-t"><span class="tk5-k">{s["n"]}단계 · {E(s["short"])}</span>'
-               f'<b>{E(s["name"])}</b><span class="tk5-q">“{E(s["q"])}”</span><span class="tk5-c">사고전략 {n_of(s)}개</span></span></a></li>')
+               f'<span class="tk5-n" aria-hidden="true">{s["n"]:02d}</span><span class="tk5-t"><span class="tk5-k">{s["n"]}단계 · {E(s["short"])}</span>'
+               f'<b>{E(s["name"])}</b><span class="tk5-q">“{E(s["q"])}”</span><span class="tk5-c">사고전략 {(cnt or n_of)(s)}개</span></span></a></li>')
     return f'<ol class="tk5{(" " + cls) if cls else ""}" aria-label="탐구 5단계">{li}</ol>'
 def stage_head(s, sub=''):
-    return (f'<div class="tk5-hd" style="--c:{INK[s["n"]]};--cd:{INKD[s["n"]]}"><span class="tk5-big" aria-hidden="true">{s["n"]}</span>'
+    return (f'<div class="tk5-hd" style="--c:{INK[s["n"]]};--cd:{INKD[s["n"]]}"><span class="tk5-big" aria-hidden="true">{s["n"]:02d}</span>'
             f'<div><p class="tk5-k">탐구 {s["n"]}단계 · {E(s["short"])}</p><h2 id="h-{s["id"]}">{E(s["name"])}</h2>'
             f'<p class="tk5-q">“{E(s["q"])}”</p>{("<p class=" + chr(34) + "tk5-p" + chr(34) + ">" + sub + "</p>") if sub else ""}</div></div>')
 TK5_CSS = (
- 'main .tk5{list-style:none;margin:14px 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:none}'
- 'main .tk5-li{position:relative;min-width:0}'
- 'main .tk5-li:not(:last-child)::after{content:"";position:absolute;top:34px;right:-12px;width:10px;height:10px;border-top:2.5px solid #9AA3B2;border-right:2.5px solid #9AA3B2;transform:rotate(45deg);z-index:1}'
- 'main .tk5 a.tk5-a{display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;padding:16px 16px 14px;border-radius:16px;background:var(--paper,#fff);border:1.5px solid #E3E0D8;border-top:6px solid var(--c);text-decoration:none!important;color:inherit;transition:transform .15s,box-shadow .15s}'
- 'main .tk5 a.tk5-a:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(15,28,51,.45)}'
- 'main .tk5 a.tk5-a:focus-visible{outline:3px solid var(--c);outline-offset:3px}'
- 'main .tk5-n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;font-weight:800;font-size:21px;line-height:1}'
- 'main .tk5-t{display:flex;flex-direction:column;gap:4px;min-width:0}'
- 'main .tk5-k{font-size:13.5px;font-weight:700;color:var(--c);letter-spacing:-.01em;margin:0}'
- 'main .tk5-t b{font-size:18px;font-weight:800;line-height:1.3;word-break:keep-all;color:inherit}'
- 'main .tk5-q{font-size:14.5px;line-height:1.5;color:#4B5465;word-break:keep-all;margin:0}'
- 'main .tk5-c{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:#4B5465}'
- 'main .tk5-li.tk5-on a.tk5-a,main .tk5-li a.tk5-a[aria-selected="true"]{background:color-mix(in srgb,var(--c) 9%,var(--paper,#fff));border-color:var(--c);box-shadow:0 0 0 1.5px var(--c) inset}'
- 'main .tk5-hd{display:flex;gap:18px;align-items:flex-start;margin:30px 0 14px;padding:18px 22px;border-radius:16px;background:color-mix(in srgb,var(--c) 8%,var(--paper,#fff));border-left:7px solid var(--c)}'
- 'main .tk5-big{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--c);color:#fff;font-weight:800;font-size:30px;line-height:1}'
- 'main .tk5-hd h2{margin:2px 0 4px!important;padding:0!important;border:0!important;font-size:24px}'
- 'main .tk5-hd h2::before{display:none!important}'
- 'main .tk5-hd .tk5-q{font-size:16px}main .tk5-p{margin:6px 0 0;font-size:15px;line-height:1.6;color:#4B5465;word-break:keep-all}'
- 'main .tk5-sec,main .pane{scroll-margin-top:84px}html body main nav.tk5nav{position:static!important;padding:0!important;margin:14px 0 0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:block!important}main nav.tk5nav .tk5{margin-bottom:6px}'
+ # 세련되게 다듬기(2026-12-16 선생님: '디자인 안 예쁘다, 세련된 느낌이 없음') — 색 상자·색 띠를 빼고, 한 장의 판 위에 가는 줄로 나누고,
+ # 단계 색은 가는 숫자(01~05)와 짧은 선에만 씀. 꼬리표는 바탕 없는 작은 색 글자.
+ 'main .tk5{list-style:none;margin:18px 0 30px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line,#E6E3DC);border:1px solid var(--line,#E6E3DC);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(15,28,51,.04),0 18px 40px -28px rgba(15,28,51,.28)}'
+ 'main .tk5-li{position:relative;min-width:0;background:var(--paper,#fff)}'
+ 'main .tk5 a.tk5-a{position:relative;display:flex;flex-direction:column;gap:14px;height:100%;box-sizing:border-box;padding:24px 22px 20px;background:none;border:0;text-decoration:none!important;color:inherit;transition:background-color .2s}'
+ 'main .tk5 a.tk5-a::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}'
+ 'main .tk5 a.tk5-a:hover{background:color-mix(in srgb,var(--c) 4%,var(--paper,#fff))}'
+ 'main .tk5 a.tk5-a:hover::before{transform:scaleX(1)}'
+ 'main .tk5 a.tk5-a:focus-visible{outline:2px solid var(--c);outline-offset:-4px;border-radius:16px}'
+ 'main .tk5-n{display:block;width:auto;height:auto;background:none;color:var(--c);font-size:38px;font-weight:300;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}'
+ 'main .tk5-t{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}'
+ 'main .tk5-k{font-size:12.5px;font-weight:600;color:var(--soft,#6B7385);letter-spacing:.02em;margin:0}'
+ 'main .tk5-t b{font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;color:var(--ink,#141A26)}'
+ 'main .tk5-q{font-size:14px;line-height:1.6;color:var(--soft,#5B6475);word-break:keep-all;margin:0}'
+ 'main .tk5-c{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--c)}'
+ 'main .tk5-c::after{content:"";width:6px;height:6px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);transition:transform .2s}'
+ 'main .tk5 a.tk5-a:hover .tk5-c::after{transform:translateX(3px) rotate(45deg)}'
+ 'main .tk5-li.tk5-on a.tk5-a,main .tk5-li a.tk5-a[aria-selected="true"]{background:color-mix(in srgb,var(--c) 6%,var(--paper,#fff))}'
+ 'main .tk5-li.tk5-on a.tk5-a::before,main .tk5-li a.tk5-a[aria-selected="true"]::before{transform:scaleX(1)}'
+ # 단계 머리: 색 띠 없이 가는 큰 숫자 + 아래 가는 줄과 짧은 색 선
+ 'main .tk5-hd{position:relative;display:flex;gap:22px;align-items:flex-start;margin:64px 0 22px;padding:0 0 18px;background:none;border:0;border-bottom:1px solid var(--line,#E6E3DC);border-radius:0}'
+ 'main .tk5-hd::after{content:"";position:absolute;left:0;bottom:-1px;width:88px;height:2px;background:var(--c)}'
+ 'main .tk5-big{flex:none;display:block;width:auto;height:auto;background:none;color:var(--c);font-size:64px;font-weight:200;line-height:.86;margin-top:4px;letter-spacing:-.06em;font-variant-numeric:tabular-nums}'
+ 'main .tk5-hd .tk5-k{font-size:12.5px}'
+ 'main .tk5-hd h2{margin:6px 0 6px!important;padding:0!important;border:0!important;font-size:clamp(22px,2.2vw,27px)!important;font-weight:800;letter-spacing:-.03em}'
+ 'main .tk5-hd h2::before,main .tk5-hd h2::after{display:none!important}'
+ 'main .tk5-hd .tk5-q{font-size:15.5px}main .tk5-p{margin:8px 0 0;font-size:15px;line-height:1.7;color:var(--soft,#5B6475);word-break:keep-all;max-width:62em}'
+ 'main .tk5-sec,main .pane{scroll-margin-top:84px}html body main nav.tk5nav{position:static!important;padding:0!important;margin:18px 0 0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:block!important;border:0!important;box-shadow:none!important}main nav.tk5nav .tk5{margin-bottom:6px}'
+ 'main .tk5nav+.pane .tk5-hd,main .tk5-jump+.tk5-sec .tk5-hd{margin-top:44px}'
  'main .tk5-more{margin-top:28px}'
- '@media (max-width:1100px){main .tk5{grid-template-columns:repeat(3,minmax(0,1fr))}main .tk5-li:nth-child(3)::after{display:none}}'
- '@media (max-width:700px){main .tk5{grid-template-columns:1fr;gap:10px}main .tk5-li::after{display:none}main .tk5 a.tk5-a{flex-direction:row;align-items:flex-start;border-top-width:1.5px;border-left:6px solid var(--c)}main .tk5-li:not(:last-child)::before{content:"";position:absolute;left:31px;bottom:-11px;height:12px;border-left:2.5px dashed #9AA3B2}main .tk5-hd{padding:14px 16px;gap:12px}main .tk5-big{width:44px;height:44px;font-size:24px}}'
- '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .tk5-li,:root:not([data-theme="light"]) main .tk5-hd{--c:var(--cd)!important}:root:not([data-theme="light"]) main .tk5-n,:root:not([data-theme="light"]) main .tk5-big{color:#0E131B}:root:not([data-theme="light"]) main .tk5 a.tk5-a{border-color:#2C3546;border-top-color:var(--c)}:root:not([data-theme="light"]) main .tk5-q,:root:not([data-theme="light"]) main .tk5-c,:root:not([data-theme="light"]) main .tk5-p{color:#B9C1CF}}'
- ':root[data-theme="dark"] main .tk5-li,:root[data-theme="dark"] main .tk5-hd{--c:var(--cd)!important}:root[data-theme="dark"] main .tk5-n,:root[data-theme="dark"] main .tk5-big{color:#0E131B}:root[data-theme="dark"] main .tk5 a.tk5-a{border-color:#2C3546;border-top-color:var(--c)}:root[data-theme="dark"] main .tk5-q,:root[data-theme="dark"] main .tk5-c,:root[data-theme="dark"] main .tk5-p{color:#B9C1CF}'
+ '@media (max-width:900px){main .tk5{grid-template-columns:1fr}main .tk5 a.tk5-a{flex-direction:row;align-items:flex-start;gap:18px;padding:18px 18px}main .tk5 a.tk5-a::before{right:auto;bottom:0;width:3px;height:auto;transform:scaleY(0);transform-origin:top}main .tk5 a.tk5-a:hover::before,main .tk5-li.tk5-on a.tk5-a::before,main .tk5-li a.tk5-a[aria-selected="true"]::before{transform:scaleY(1)}main .tk5-n{font-size:30px;width:44px;flex:none}main .tk5-q{display:none}main .tk5-c{padding-top:2px}}'
+ '@media (max-width:600px){main .tk5-hd{gap:14px;margin-top:48px}main .tk5-big{font-size:46px}}'
+ '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .tk5-li,:root:not([data-theme="light"]) main .tk5-hd{--c:var(--cd)!important}:root:not([data-theme="light"]) main .tk5{box-shadow:none}}'
+ ':root[data-theme="dark"] main .tk5-li,:root[data-theme="dark"] main .tk5-hd{--c:var(--cd)!important}:root[data-theme="dark"] main .tk5{box-shadow:none}'
+ # 카드 꼬리표: 바탕 없는 작은 단계 색 글자(알약·네모 모두 없음)
+ 'html:not(#tkz):not(#tky):not(#tkx):not(#tkw) body main a.card .tag[style]{background:none!important;color:var(--c)!important;border:0!important;border-radius:0!important;padding:0!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.01em;box-shadow:none!important}'
+ '@media (prefers-color-scheme:dark){html:not([data-theme="light"]):not(#tkz):not(#tky):not(#tkx):not(#tkw) body main a.card .tag[style]{color:color-mix(in srgb,var(--c) 45%,#fff)!important}}'
+ 'html[data-theme="dark"]:not(#tkz):not(#tky):not(#tkx):not(#tkw) body main a.card .tag[style]{color:color-mix(in srgb,var(--c) 45%,#fff)!important}'
+ # 23가지 쪽 위 건너뛰기 줄: 같은 판을 낮게
+ 'main .tk5.tk5-jump{margin:14px 0 8px;border-radius:16px;box-shadow:none}'
+ 'main .tk5-jump a.tk5-a{flex-direction:row;align-items:center;gap:12px;padding:14px 16px}'
+ 'main .tk5-jump .tk5-n{font-size:22px;font-weight:300;flex:none}'
+ 'main .tk5-jump .tk5-k,main .tk5-jump .tk5-q{display:none}'
+ 'main .tk5-jump .tk5-t{gap:2px}'
+ 'main .tk5-jump .tk5-t b{font-size:15px}'
+ 'main .tk5-jump .tk5-c{margin:0;padding:0;font-size:12.5px;font-weight:600;color:var(--soft,#6B7385)}main .tk5-jump .tk5-c::after{display:none}'
+ '@media (max-width:900px){main .tk5-jump a.tk5-a{padding:12px 16px}main .tk5-jump .tk5-n{width:auto}}'
 )
-
 def root_menu():
     inner = ('<h2>탐구 5단계로 고르기</h2><p class="gsub">수업 흐름의 어느 단계인지 고르면 그 단계의 안내·활동지·사고전략이 나와요.</p>'
              + stepper(lambda s: f'stage/index.html#{s["id"]}')
@@ -551,7 +581,7 @@ def stage_menu():
         panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel" aria-labelledby="h-{s["id"]}">' + stage_head(s, E(s['purpose']))
                   + '<div class="grid">' + three_cards(f'{s["id"]}.html', f'{s["n"]}단계', INK[s['n']]) + '</div>'
                   f'<h3 class="unit">{s["n"]}단계에 쓰기 좋은 사고전략 <small>{len(rs)}개</small></h3><div class="grid">'
-                  + ''.join(card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', s['acc']) for x in rs)
+                  + ''.join(card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', INK[s['n']]) for x in rs)
                   + '</div></section>\n')
     inner = '<nav class="tabs tk5nav" aria-label="탐구 단계 고르기">' + stepper(lambda s: f'#{s["id"]}', tab=True) + '</nav>\n' + panes
     return menu('탐구 단계별 사고전략', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧭 탐구 단계별 사고전략',
@@ -565,7 +595,7 @@ def subj_menu():
         panes += (f'<section class="pane" id="{j["id"]}" role="tabpanel"><h2>{j["ico"]} {E(j["nm"])}</h2><p class="gsub">{E(j["why"])}</p><div class="grid">'
                   + three_cards(f'{j["id"]}.html', j['nm'], j['acc']) + '</div>'
                   f'<h3 class="unit">{E(j["nm"])}에 추천하는 사고전략 <small>{len(j["picks"])}개</small></h3><div class="grid">'
-                  + ''.join(card(f'../routines/{rfile(BY_ID[i])}', f'{n}단계 · {BY_ID[i]["en"]}', f'{BY_ID[i]["ico"]} {E(BY_ID[i]["ko"])}', E(t), ST[n]['acc']) for n, i, t in j['picks'])
+                  + ''.join(card(f'../routines/{rfile(BY_ID[i])}', f'{n}단계 · {BY_ID[i]["en"]}', f'{BY_ID[i]["ico"]} {E(BY_ID[i]["ko"])}', E(t), INK[n]) for n, i, t in j['picks'])
                   + '</div></section>\n')
     inner = tabbar(items) + '\n' + panes
     return menu('교과별 사고전략', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '📚 교과별 사고전략',
@@ -573,10 +603,10 @@ def subj_menu():
 
 def routine_menu():
     def grid(xs):
-        return '<div class="grid">' + ''.join(card(rfile(x), x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']), ST[x['stage']]['acc']) for x in xs) + '</div>'
+        return '<div class="grid">' + ''.join(card(rfile(x), x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']), INK[x['stage']]) for x in xs) + '</div>'
     secs = ''.join(f'<section class="tk5-sec" id="{s["id"]}">' + stage_head(s) + grid([x for x in R if x['stage'] == s['n']]) + '</section>\n' for s in STAGES)
     inner = ('<p class="gsub" id="all">탐구 단계 차례로 놓았어요. 위 단계를 누르면 그 단계로 내려가요. 카드를 누르면 교사용 안내 · 학생용 안내 · 활동지를 볼 수 있어요.</p>'
-             + stepper(lambda s: f'#{s["id"]}') + secs)
+             + stepper(lambda s: f'#{s["id"]}', cls='tk5-jump', cnt=lambda s: len([x for x in R if x['stage'] == s['n']])) + secs)
     return menu('사고전략 23가지', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧩 사고전략 23가지',
                 'Project Zero 사고 루틴 가운데 초등 교실에서 쓰기 좋은 23가지를 탐구 5단계로 나누어 골랐어요. 이름 옆 영어는 원래 이름이에요.', inner)
 

@@ -29,7 +29,7 @@ FOOTTXT = '덧셈·뺄셈·곱셈·나눗셈·분수·소수의 기초 계산을
 def page(fname, title, ico, acc, intro, main, pg, desc, tolist=None):
     rd = lambda p: p.read_text(encoding='utf-8')
     rep = {'TITLE': title, 'ICO': ico, 'INTRO': intro, 'DESC': desc, 'MAIN': main,
-           'CSS': rd(HERE / 'page.css').replace('{ACC}', acc), 'HEADSNIP': rd(OG / 'head_snip.html'),
+           'CSS': rd(HERE / 'page.css').replace('{ACC}', acc) + '\n' + rd(HERE / 'flat.css'), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', FOOTTXT),
            'SKILLS': rd(HERE / 'skills.js'), 'PAGE': json.dumps(pg, ensure_ascii=False), 'APP': rd(HERE / 'app.js'),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
