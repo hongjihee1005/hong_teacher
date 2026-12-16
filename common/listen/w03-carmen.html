@@ -3149,12 +3149,12 @@ window.MT={"no":"03","slug":"carmen","area":"오페라","ico":"🎤","gr":"5~6",
       path.add(new T.LineCurve3(pt(0, a0), pt(1, a1))); path.add(new T.LineCurve3(pt(1, a1), pt(0, a2)));
     }
     g.add(new T.Mesh(new T.TubeGeometry(path, N * 8, 0.026, 5, false), cord));
-    var yeol = new T.Mesh(new T.CylinderGeometry(0.035, 0.045, 2.6, 8), mat(0xE7C36C, { roughness: 0.5 }));
-    yeol.rotation.set(0, 0.35, Math.PI / 2); yeol.position.set(1.15, -1.25, 1.75); g.add(yeol);
+    var yeol = new T.Mesh(new T.CylinderGeometry(0.035, 0.045, 2.3, 8), mat(0xE7C36C, { roughness: 0.5 }));
+    yeol.rotation.set(0, 0.3, Math.PI / 2); yeol.position.set(1.0, -1.42, 1.45); g.add(yeol);
     var gung = new T.Group(), wood = mat(0xB5763A, { roughness: 0.6 });
     var hd = new T.Mesh(new T.CylinderGeometry(0.045, 0.05, 2.0, 8), wood); hd.rotation.z = Math.PI / 2; gung.add(hd);
     var ball = new T.Mesh(new T.SphereGeometry(0.2, 18, 12), wood); ball.position.x = -1.05; gung.add(ball);
-    gung.rotation.y = -0.4; gung.position.set(-1.1, -1.28, 1.7); g.add(gung);
+    gung.rotation.y = -0.35; gung.position.set(-0.9, -1.28, 1.45); g.add(gung);
     return { labels: [['북편', -2.3, 1.55, 0], ['채편', 2.25, 1.45, 0]], floor: -1.48 };
   }
 
@@ -3172,11 +3172,11 @@ window.MT={"no":"03","slug":"carmen","area":"오페라","ico":"🎤","gr":"5~6",
     if (!r.getContext()) return;
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     var sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 4 / 3, 0.1, 50), g = new T.Group();
-    sc.add(new T.HemisphereLight(0xFFFFFF, 0xCDB8F0, 1.6));
-    var sun = new T.DirectionalLight(0xFFFFFF, 2.2); sun.position.set(-3, 5, 4); sc.add(sun);
+    sc.add(new T.HemisphereLight(0xFFFFFF, 0xCDB8F0, 2.3));
+    var sun = new T.DirectionalLight(0xFFFFFF, 2.5); sun.position.set(-3, 5, 4); sc.add(sun);
     var back = new T.DirectionalLight(0xFFE9C4, 0.8); back.position.set(4, 2, -3); sc.add(back);
     var info = M3D[k](g); sc.add(g); sc.add(shadow(info.floor));
-    cam.position.set(1.4, 2.5, 8.6); cam.lookAt(0, -0.25, 0);
+    cam.position.set(1.5, 2.9, 10.6); cam.lookAt(0, -0.3, 0);
     var tags = info.labels.map(function (l) { var s = document.createElement('span'); s.className = 'p3-tag'; s.textContent = l[0]; box.appendChild(s); return { el: s, p: new T.Vector3(l[1], l[2], l[3]) } });
     var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = '↔ 끌어서 돌려 보기'; box.appendChild(hint);
     box.insertBefore(cv, box.firstChild); box.classList.add('is3d');
