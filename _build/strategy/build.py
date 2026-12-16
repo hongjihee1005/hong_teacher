@@ -471,43 +471,114 @@ def menu(title, depth, crumbs, h1, sub, inner, acc='#8A63D2', tabs_js=False):
     js = f'<script>{MENU_JS}</script>' if tabs_js else ''
     return (f'<!DOCTYPE html>\n<html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'<title>{E(title)}</title>\n<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-            f'<style>{MENU_CSS}\n:root{{--acc:{acc}}}\n.room{{display:flex;flex-direction:column;gap:6px;border-radius:20px;padding:16px 20px;text-decoration:none;color:inherit}}\n</style>{FOOTCSS}</head><body><main>\n{cr}\n<h1>{h1}</h1>\n'
+            f'<style>{MENU_CSS}\n:root{{--acc:{acc}}}\n.room{{display:flex;flex-direction:column;gap:6px;border-radius:20px;padding:16px 20px;text-decoration:none;color:inherit}}\n</style>'
+            f'<style id="tk-stage-css">{STAGE_CSS}</style>{FOOTCSS}</head><body><main>\n{cr}\n<h1>{h1}</h1>\n'
             f'<p class="sub">{sub}</p>\n{inner}\n<div class="verify"><p>{SRC_LINE.format(u=TOOLBOX)}</p><p>{E(LICENSE)}</p></div>\n'
             f'{FOOT}</main>{js}\n</body></html>\n')
 
+# 단계 구분(2026-12-16 선생님 요청 '사고전략 메뉴도 구분되게'): 단계마다 색 번호(tk-n), 밑줄 탭(tk-ul),
+# 카드 꼬리표를 그 단계 색으로(tk-c), '전체'는 단계 묶음(tk-grp). 덮개(hj-theme)보다 뒤에 들어가지 않으므로 선택자를 높여 둠.
+_P = 'html:not(#tkz) body main'
+STAGE_CSS = (
+    f'{_P} .tk-n{{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-style:normal;'
+    'font-family:var(--body);font-weight:800;font-size:15px;line-height:1;letter-spacing:0;'
+    'background:color-mix(in srgb,var(--c) 18%,var(--paper));color:color-mix(in srgb,var(--c) 52%,var(--ink))}'
+    # 밑줄 탭
+    f'{_P} .tabs.tk-ul{{gap:0 2px;padding:0;margin:20px 0 14px;border:0;box-shadow:inset 0 -1px 0 var(--line);background:var(--bg);flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;'
+    '-webkit-backdrop-filter:none;backdrop-filter:none}'
+    f'{_P} .tabs.tk-ul .tab{{flex:none;white-space:nowrap;border:0;border-radius:0;background:none;box-shadow:none;min-height:0;'
+    'padding:12px 14px 10px;margin:0;border-bottom:3px solid transparent;color:var(--soft);gap:8px}'
+    f'{_P} .tabs.tk-ul .tab:hover{{color:var(--ink);background:none;border-bottom-color:var(--line)}}'
+    f'{_P} .tabs.tk-ul .tab[aria-selected="true"]{{color:var(--ink);background:none;border-bottom-color:var(--c,var(--ink))}}'
+    f'{_P} .tabs.tk-ul .tab[aria-selected="true"] .tk-n{{background:var(--c);color:#fff}}'
+    f'{_P} .tabs.tk-ul .tab .cnt,{_P} .tabs.tk-ul .tab[aria-selected="true"] .cnt{{background:none;color:var(--soft);min-width:0;height:auto;padding:0;font-weight:600}}'
+    # 카드 꼬리표
+    f'{_P} .tk-c .tag{{background:color-mix(in srgb,var(--c) 15%,var(--paper))!important;color:color-mix(in srgb,var(--c) 52%,var(--ink))!important}}'
+    # 단계 묶음 머리
+    f'{_P} .tk-sh{{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:34px 0 0;padding:0 0 10px;border-bottom:2px solid color-mix(in srgb,var(--c) 45%,var(--paper));'
+    'font-family:var(--display);font-weight:700;font-size:clamp(21px,2.1vw,25px);letter-spacing:-.02em;line-height:1.35}'
+    f'{_P} .tk-grp:first-of-type .tk-sh{{margin-top:12px}}'
+    f'{_P} .tk-sh .tk-n{{width:34px;height:34px;font-size:17px;background:var(--c);color:#fff}}'
+    f'{_P} .tk-sh small{{font-family:var(--body);font-size:.68em;font-weight:600;color:var(--soft)}}'
+    f'{_P} .tk-sh .tk-q{{flex-basis:100%;padding-left:44px;font-family:var(--body);font-size:clamp(16px,1.4vw,17.5px);font-weight:500;color:var(--soft);letter-spacing:0}}'
+    f'{_P} h2 .tk-n{{width:36px;height:36px;font-size:18px;margin-right:10px;vertical-align:.12em;background:var(--c);color:#fff}}'
+    # 첫 쪽 5단계 흐름 줄
+    f'{_P} .tk-flow{{list-style:none;margin:14px 0 0;padding:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;'
+    'background:var(--paper);border:1px solid var(--line);border-radius:24px}'
+    f'{_P} .tk-flow li{{position:relative;margin:0}}'
+    f'{_P} .tk-flow a{{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:16px 14px;border-radius:16px;text-decoration:none;color:var(--ink)}}'
+    f'{_P} .tk-flow a:hover,{_P} .tk-flow a:focus-visible{{background:color-mix(in srgb,var(--c) 9%,var(--paper))}}'
+    f'{_P} .tk-flow b{{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.5vw,19px);line-height:1.4}}'
+    f'{_P} .tk-flow small{{color:var(--soft);font-size:15px;line-height:1.5}}'
+    f'{_P} .tk-flow .tk-n{{width:34px;height:34px;font-size:17px;background:var(--c);color:#fff}}'
+    f'{_P} .tk-flow li+li::before{{content:"";position:absolute;left:-6px;top:30px;width:8px;height:8px;border-top:2px solid var(--line2,var(--line));'
+    'border-right:2px solid var(--line2,var(--line));transform:rotate(45deg)}'
+    '@media (max-width:860px){'
+    f'{_P} .tk-flow{{grid-template-columns:1fr;gap:0}}'
+    f'{_P} .tk-flow li+li{{border-top:1px solid var(--line)}}'
+    f'{_P} .tk-flow li+li::before{{content:none}}'
+    f'{_P} .tk-flow a{{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:12px}}'
+    f'{_P} .tk-flow small{{flex-basis:100%;padding-left:46px}}}}'
+)
+
+def snum(s):
+    return f'<i class="tk-n" style="--c:{s["acc"]}" aria-hidden="true">{s["n"]}</i>'
+
 def card(href, tag, nm, de, color=None):
-    st = f' style="background:{color}"' if color else ''
-    return f'<a class="card" href="{href}"><span class="tag"{st}>{tag}</span><span class="nm">{nm}</span><span class="de">{de}</span></a>'
+    """color를 주면 카드 꼬리표를 그 색(단계·교과 색)으로 칠함"""
+    if color:
+        # href를 style보다 앞에: 덮개(apply_content_theme.py)가 class 다음 href로 자료 목록(hj-list)을 읽음
+        return (f'<a class="card tk-c" href="{href}" style="--c:{color}"><span class="tag">{tag}</span>'
+                f'<span class="nm">{nm}</span><span class="de">{de}</span></a>')
+    return f'<a class="card" href="{href}"><span class="tag">{tag}</span><span class="nm">{nm}</span><span class="de">{de}</span></a>'
 
 def tabbar(items):
-    return ('<nav class="tabs" role="tablist" aria-label="고르기">' + ''.join(
-        f'<a class="tab" role="tab" href="#{i}" data-pane="{i}">{lab}<span class="cnt">{c}</span></a>' for i, lab, c in items) + '</nav>')
+    """items: (id, 이름 html, 수[, 색]) — 밑줄 탭. 색이 있으면 고른 탭 밑줄이 그 색"""
+    def one(it):
+        i, lab, c = it[:3]
+        st = f' style="--c:{it[3]}"' if len(it) > 3 and it[3] else ''
+        return f'<a class="tab" role="tab" href="#{i}" data-pane="{i}"{st}>{lab}<span class="cnt">{c}</span></a>'
+    return '<nav class="tabs tk-ul" role="tablist" aria-label="고르기">' + ''.join(one(it) for it in items) + '</nav>'
 
 def three_cards(page, nm, color):
     return (card(f'{page}#teacher', '교사용', f'🧑‍🏫 {nm} 교사용 안내', '목적, 사고전략 고르기, 수업 예시, 발문, 평가 관점', color)
             + card(f'{page}#student', '학생용', f'🌱 {nm} 학생용 안내', '교실 화면에 크게 띄워 학생과 함께 보는 안내', color)
             + card(f'{page}#sheet', '활동지', f'🖨️ {nm} 활동지', '화면에서 쓰거나 A4로 인쇄', color))
 
+def stage_flow():
+    """첫 쪽: 탐구 5단계를 차례대로 한 줄에 — 누르면 그 단계 탭이 열림"""
+    cnt = lambda s: len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']])
+    return ('<h2>🧭 탐구 5단계</h2><p class="gsub">탐구 수업의 흐름대로 다섯 단계예요. 단계를 누르면 그 단계의 안내와 사고전략이 열려요.</p>'
+            '<ol class="tk-flow">' + ''.join(
+                f'<li><a href="stage/index.html#{s["id"]}" style="--c:{s["acc"]}">{snum(s)}<b>{E(s["name"])}</b>'
+                f'<small>{E(s["short"])} · 사고전략 {cnt(s)}개</small></a></li>' for s in STAGES) + '</ol>')
+
 def root_menu():
     inner = ('<div class="grid">'
              '<a class="card room" style="--acc:#E8913A" href="stage/index.html"><span class="ico">🧭</span><span class="nm">탐구 단계별</span><small>관찰·질문 → 생각 나누기 → 깊이 파고들기 → 정리 → 되돌아보기, 5단계마다 교사용·학생용 안내와 활동지</small></a>'
              '<a class="card room" style="--acc:#2B6FB8" href="subject/index.html"><span class="ico">📚</span><span class="nm">교과별</span><small>국어·수학·사회·과학·도덕·실과·체육·음악·미술·영어 10개 교과의 추천 사고전략과 수업 예시</small></a>'
              '<a class="card room" style="--acc:#8A63D2" href="routines/index.html"><span class="ico">🧩</span><span class="nm">사고전략 23가지</span><small>See-Think-Wonder부터 I Used to Think까지, 전략마다 교사용·학생용 안내와 활동지</small></a>'
-             '</div>\n<h2>💡 처음이라면</h2><p class="gsub">사고전략이 무엇인지, 어떻게 시작하는지부터 읽어 보세요.</p><div class="grid">'
+             '</div>\n' + stage_flow() + '\n<h2>💡 처음이라면</h2><p class="gsub">사고전략이 무엇인지, 어떻게 시작하는지부터 읽어 보세요.</p><div class="grid">'
              + three_cards('guide.html', '사고전략', '#8A63D2') + '</div>')
     return menu('사고전략 · 초등교사 홍지희', 1, [('../project/index.html', '교육 프로그램')], '💡 사고전략',
                 '하버드 대학교 Project Zero의 사고 루틴(Thinking Routines)을 탐구 단계별·교과별로 정리했어요.<br>모든 자료에 교사용 안내 · 학생용 안내 · 활동지가 있어요.', inner)
 
 def stage_menu():
-    items = [(s['id'], f'{s["ico"]} {s["n"]}. {s["name"]}', len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']])) for s in STAGES]
+    items = [(s['id'], f'{snum(s)}{E(s["name"])}', len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']]), s['acc']) for s in STAGES]
     panes = ''
     for s in STAGES:
-        rs = [x for x in R if x['stage'] == s['n'] or s['n'] in x['also']]
-        panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel"><h2>{s["ico"]} {s["n"]}단계 {E(s["name"])}</h2>'
+        rs = [x for x in R if x['stage'] == s['n']] + [x for x in R if x['stage'] != s['n'] and s['n'] in x['also']]   # 이 단계 전략 먼저
+        def rcard(x):
+            if x['stage'] == s['n']:
+                return card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', s['acc'])
+            h = ST[x['stage']]   # 다른 단계 사고전략을 이 단계에도 쓰는 경우: 꼬리표는 원래 단계 색
+            return card(f'../routines/{rfile(x)}', f'{x["stage"]}단계 전략 · {x["en"]}', f'{x["ico"]} {E(x["ko"])}',
+                        f'{x["stage"]}단계({E(h["name"])}) 사고전략을 이 단계에서도 써요. ' + E(x['one']), h['acc'])
+        panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel" style="--c:{s["acc"]}"><h2>{snum(s)}{s["n"]}단계 {E(s["name"])}</h2>'
                   f'<p class="gsub">{E(s["short"])} · “{E(s["q"])}” — {E(s["purpose"])}</p><div class="grid">'
                   + three_cards(f'{s["id"]}.html', f'{s["n"]}단계', s['acc']) + '</div>'
-                  f'<h3 class="unit">이 단계의 사고전략 <small>{len(rs)}개</small></h3><div class="grid">'
-                  + ''.join(card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', s['acc']) for x in rs)
+                  f'<h3 class="unit" style="--acc-mid:{s["acc"]}">이 단계의 사고전략 <small>{len(rs)}개</small></h3><div class="grid">'
+                  + ''.join(rcard(x) for x in rs)
                   + '</div></section>\n')
     inner = tabbar(items) + '\n' + panes
     return menu('탐구 단계별 사고전략', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧭 탐구 단계별 사고전략',
@@ -528,12 +599,20 @@ def subj_menu():
                 '초등 10개 교과에서 사고전략을 어떻게 쓸 수 있는지 정리했어요. 교과마다 교사용 안내(추천 전략·수업 예시), 학생용 안내, 교과 맞춤 활동지가 있어요.', inner, tabs_js=True)
 
 def routine_menu():
-    items = [('all', '🧩 전체', len(R))] + [(s['id'], f'{s["ico"]} {s["n"]}단계', len([x for x in R if x['stage'] == s['n']])) for s in STAGES]
+    items = [('all', '전체', len(R))] + [(s['id'], f'{snum(s)}{s["n"]}단계', len([x for x in R if x['stage'] == s['n']]), s['acc']) for s in STAGES]
     def grid(xs):
-        return '<div class="grid">' + ''.join(card(rfile(x), f'{x["stage"]}단계 · {ST[x["stage"]]["name"]}', f'{x["ico"]} {E(x["ko"])}', f'{E(x["en"])} — {E(x["one"])}', ST[x['stage']]['acc']) for x in xs) + '</div>'
-    panes = f'<section class="pane" id="all" role="tabpanel"><h2>🧩 사고전략 전체</h2><p class="gsub">탐구 단계 순서로 놓았어요. 카드를 누르면 교사용 안내 · 학생용 안내 · 활동지를 볼 수 있어요.</p>{grid(R)}</section>\n'
+        return '<div class="grid">' + ''.join(card(rfile(x), f'{x["stage"]}단계 · {E(x["en"])}', f'{x["ico"]} {E(x["ko"])}', E(x['one']), ST[x['stage']]['acc']) for x in xs) + '</div>'
+    def head(s, n):
+        return (f'<h3 class="tk-sh" style="--c:{s["acc"]}">{snum(s)}{s["n"]}단계 {E(s["name"])} <small>{n}개</small>'
+                f'<span class="tk-q">“{E(s["q"])}”</span></h3>')
+    groups = ''
     for s in STAGES:
-        panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel"><h2>{s["ico"]} {s["n"]}단계 {E(s["name"])}</h2><p class="gsub">“{E(s["q"])}”</p>'
+        xs = [x for x in R if x['stage'] == s['n']]
+        groups += f'<div class="tk-grp" style="--c:{s["acc"]}">{head(s, len(xs))}{grid(xs)}</div>'
+    panes = (f'<section class="pane" id="all" role="tabpanel"><h2>🧩 사고전략 전체</h2><p class="gsub">탐구 단계별로 묶었어요. '
+             f'카드를 누르면 교사용 안내 · 학생용 안내 · 활동지를 볼 수 있어요.</p>{groups}</section>\n')
+    for s in STAGES:
+        panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel"><h2>{snum(s)}{s["n"]}단계 {E(s["name"])}</h2><p class="gsub">“{E(s["q"])}”</p>'
                   + grid([x for x in R if x['stage'] == s['n']]) + '</section>\n')
     return menu('사고전략 23가지', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧩 사고전략 23가지',
                 'Project Zero 사고 루틴 가운데 초등 교실에서 쓰기 좋은 23가지를 골랐어요. 이름 옆 영어는 원래 이름이에요.', tabbar(items) + '\n' + panes, tabs_js=True)
