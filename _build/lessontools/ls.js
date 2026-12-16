@@ -497,7 +497,7 @@
     var st = $('#lsClipSt'), b = $('#lsClipOn');
     if (!st) return;
     if (!canClip()) { st.textContent = '이 브라우저에서는 저절로 가져오기가 안 돼요 · 찍은 뒤 이 창에서 Ctrl+V를 누르세요'; b.hidden = true; return; }
-    st.textContent = clipOn ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '꺼져 있어요';
+    st.textContent = clipOn ? '✔ 켜져 있어요' : '꺼져 있어요';
     st.className = 'ls-state' + (clipOn ? ' on' : '');
     b.textContent = clipOn ? '끄기' : '✅ 켜기';
     b.classList.toggle('go', !clipOn);

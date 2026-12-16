@@ -151,3 +151,10 @@
 .ls-seg{flex-wrap:wrap}
 #lsSel .ls-top{flex-wrap:nowrap}#lsSel .ls-top>span{flex:1;min-width:0}
 @media (max-width:760px){.ls-top{font-size:14px}.ls-tools{justify-content:center}}
+/* 2026-12-16 '켜기'를 제목 줄 오른쪽으로(선생님 요청: 단추가 너무 큼) */
+.ls-hhead{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:0 0 14px}
+.ls-hhead h2{margin:0}
+.ls-hhead .ls-onrow{gap:10px;margin-left:auto;flex-wrap:nowrap}
+.ls-hhead .ls-state{font-size:14px;text-align:right;max-width:340px}
+.ls-hhead .lt-btn{min-height:40px;padding:0 16px;font-size:16px;border-radius:10px;flex:none}
+@media (max-width:640px){.ls-hhead .ls-onrow{margin-left:0;flex-wrap:wrap}.ls-hhead .ls-state{text-align:left}}

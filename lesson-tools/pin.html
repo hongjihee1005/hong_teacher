@@ -212,6 +212,13 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 .ls-seg{flex-wrap:wrap}
 #lsSel .ls-top{flex-wrap:nowrap}#lsSel .ls-top>span{flex:1;min-width:0}
 @media (max-width:760px){.ls-top{font-size:14px}.ls-tools{justify-content:center}}
+/* 2026-12-16 '켜기'를 제목 줄 오른쪽으로(선생님 요청: 단추가 너무 큼) */
+.ls-hhead{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:0 0 14px}
+.ls-hhead h2{margin:0}
+.ls-hhead .ls-onrow{gap:10px;margin-left:auto;flex-wrap:nowrap}
+.ls-hhead .ls-state{font-size:14px;text-align:right;max-width:340px}
+.ls-hhead .lt-btn{min-height:40px;padding:0 16px;font-size:16px;border-radius:10px;flex:none}
+@media (max-width:640px){.ls-hhead .ls-onrow{margin-left:0;flex-wrap:wrap}.ls-hhead .ls-state{text-align:left}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2625,14 +2632,13 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
 <p class="sub">화면에서 고른 부분을 그림으로 만들어, 다른 프로그램을 열어도 늘 맨 위에 떠 있게 해요.</p>
 <nav class="ls-other" aria-label="다른 교실 도구"><a href="capture.html">📸 화면 캡처</a><a href="zoom.html">🔍 부분 확대</a><b aria-current="page">📌 화면 띄워 두기</b><a href="postit.html">📝 포스트잇 보드</a></nav>
 <section class="lt-card ls-hero">
-<h2><span class="ls-rec">추천</span>Win+Shift+S로 찍어 맨 위에 띄우기</h2>
+<div class="ls-hhead"><h2><span class="ls-rec">추천</span>Win+Shift+S로 찍어 맨 위에 띄우기</h2><div class="ls-onrow"><span class="ls-state" id="lsClipSt">꺼져 있어요</span><button class="lt-btn go" type="button" id="lsClipOn">✅ 켜기</button></div></div>
 <ol class="ls-flow">
 <li><b class="ls-n">1</b><span class="ls-keys"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><small>어느 화면에서든 누르기</small></li>
 <li><b class="ls-n">2</b><span class="ls-fl">끌어서 고르기</span><small>찍을 부분을 네모로</small></li>
 <li><b class="ls-n">3</b><span class="ls-fl">돌아와서 '📌 띄우기' 누르기</span><small>다른 프로그램 위에 늘 떠 있어요</small></li>
 </ol>
-<div class="ls-onrow"><button class="lt-btn go ls-big" type="button" id="lsClipOn">✅ 켜기</button><span class="ls-state" id="lsClipSt">꺼져 있어요</span></div>
-<p class="ls-tip">처음 한 번만 '켜기'를 누르고 브라우저가 물으면 '허용'을 누르세요. 이 쪽은 열어 두세요(다른 탭 뒤에 있어도 돼요). 크롬북은 <b>Ctrl+Shift+창 보기 키</b>.</p>
+<p class="ls-tip">처음 한 번만 오른쪽 위 '켜기'를 누르고 브라우저가 물으면 '허용'을 누르세요. 이 쪽은 열어 두세요(다른 탭 뒤에 있어도 돼요). 크롬북은 <b>Ctrl+Shift+창 보기 키</b>.</p>
 </section>
 <section class="lt-card ls-ready" id="lsReady" hidden aria-live="polite">
 <h2>📌 방금 찍은 그림</h2>
@@ -3185,7 +3191,7 @@ html:not(#m5a):not(#m5b):not(#m5c):not(#m5d):not(#m5e):not(#m5f):not(#m5g):not(#
     var st = $('#lsClipSt'), b = $('#lsClipOn');
     if (!st) return;
     if (!canClip()) { st.textContent = '이 브라우저에서는 저절로 가져오기가 안 돼요 · 찍은 뒤 이 창에서 Ctrl+V를 누르세요'; b.hidden = true; return; }
-    st.textContent = clipOn ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '꺼져 있어요';
+    st.textContent = clipOn ? '✔ 켜져 있어요' : '꺼져 있어요';
     st.className = 'ls-state' + (clipOn ? ' on' : '');
     b.textContent = clipOn ? '끄기' : '✅ 켜기';
     b.classList.toggle('go', !clipOn);

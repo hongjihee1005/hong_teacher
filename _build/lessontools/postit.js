@@ -462,7 +462,7 @@ function onChange(){
   autoBtn.textContent = auto ? '끄기' : '✅ 켜기';
   autoBtn.classList.toggle('go', !auto);
   const ast = $('pb-autost');
-  if (ast) { ast.textContent = auto ? '✔ 켜짐 · Win+Shift+S로 찍고 이 창으로 돌아오세요' : '꺼져 있어요'; ast.className = 'ls-state' + (auto ? ' on' : ''); }
+  if (ast) { ast.textContent = auto ? '✔ 켜져 있어요' : '꺼져 있어요'; ast.className = 'ls-state' + (auto ? ' on' : ''); }
   let msg = statusMsg, warn = statusWarn;
   if (!msg) {
     if (pip) msg = `맨 위 창에 포스트잇 ${notes.length}장이 떠 있어요 · Ctrl+V로 한 장 더`;
