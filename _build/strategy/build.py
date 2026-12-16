@@ -471,7 +471,7 @@ def menu(title, depth, crumbs, h1, sub, inner, acc='#8A63D2', tabs_js=False):
     js = f'<script>{MENU_JS}</script>' if tabs_js else ''
     return (f'<!DOCTYPE html>\n<html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'<title>{E(title)}</title>\n<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
-            f'<style>{MENU_CSS}\n:root{{--acc:{acc}}}\n.room{{display:flex;flex-direction:column;gap:6px;border-radius:20px;padding:16px 20px;text-decoration:none;color:inherit}}\n</style>{FOOTCSS}</head><body><main>\n{cr}\n<h1>{h1}</h1>\n'
+            f'<style>{MENU_CSS}\n:root{{--acc:{acc}}}\n.room{{display:flex;flex-direction:column;gap:6px;border-radius:20px;padding:16px 20px;text-decoration:none;color:inherit}}\n{TK5_CSS}</style>{FOOTCSS}</head><body><main>\n{cr}\n<h1>{h1}</h1>\n'
             f'<p class="sub">{sub}</p>\n{inner}\n<div class="verify"><p>{SRC_LINE.format(u=TOOLBOX)}</p><p>{E(LICENSE)}</p></div>\n'
             f'{FOOT}</main>{js}\n</body></html>\n')
 
@@ -488,30 +488,74 @@ def three_cards(page, nm, color):
             + card(f'{page}#student', '학생용', f'🌱 {nm} 학생용 안내', '교실 화면에 크게 띄워 학생과 함께 보는 안내', color)
             + card(f'{page}#sheet', '활동지', f'🖨️ {nm} 활동지', '화면에서 쓰거나 A4로 인쇄', color))
 
+
+# 탐구 5단계 길(2026-12-16 선생님: '사고전략 메뉴도 5단계 구분되게') — 단계 색 띠·큰 번호·화살표로 차례가 보이게
+INK = {1: '#A9560F', 2: '#B23656', 3: '#2560A8', 4: '#1B7456', 5: '#6A44B5'}
+INKD = {1: '#F2A560', 2: '#F08AA3', 3: '#7DB1EE', 4: '#5FCFA6', 5: '#B79BF0'}
+def n_of(s): return len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']])
+def stepper(href, cur=None, cls='', tab=False):
+    li = ''
+    for s in STAGES:
+        on = ' tk5-on' if s['n'] == cur else ''
+        attr = f' data-pane="{s["id"]}" role="tab"' if tab else ''
+        li += (f'<li class="tk5-li{on}" style="--c:{INK[s["n"]]};--cd:{INKD[s["n"]]}"><a class="tk5-a{" tk5i" if tab else ""}" href="{href(s)}"{attr}>'
+               f'<span class="tk5-n" aria-hidden="true">{s["n"]}</span><span class="tk5-t"><span class="tk5-k">{s["n"]}단계 · {E(s["short"])}</span>'
+               f'<b>{E(s["name"])}</b><span class="tk5-q">“{E(s["q"])}”</span><span class="tk5-c">사고전략 {n_of(s)}개</span></span></a></li>')
+    return f'<ol class="tk5{(" " + cls) if cls else ""}" aria-label="탐구 5단계">{li}</ol>'
+def stage_head(s, sub=''):
+    return (f'<div class="tk5-hd" style="--c:{INK[s["n"]]};--cd:{INKD[s["n"]]}"><span class="tk5-big" aria-hidden="true">{s["n"]}</span>'
+            f'<div><p class="tk5-k">탐구 {s["n"]}단계 · {E(s["short"])}</p><h2 id="h-{s["id"]}">{E(s["name"])}</h2>'
+            f'<p class="tk5-q">“{E(s["q"])}”</p>{("<p class=" + chr(34) + "tk5-p" + chr(34) + ">" + sub + "</p>") if sub else ""}</div></div>')
+TK5_CSS = (
+ 'main .tk5{list-style:none;margin:14px 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:none}'
+ 'main .tk5-li{position:relative;min-width:0}'
+ 'main .tk5-li:not(:last-child)::after{content:"";position:absolute;top:34px;right:-12px;width:10px;height:10px;border-top:2.5px solid #9AA3B2;border-right:2.5px solid #9AA3B2;transform:rotate(45deg);z-index:1}'
+ 'main .tk5 a.tk5-a{display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;padding:16px 16px 14px;border-radius:16px;background:var(--paper,#fff);border:1.5px solid #E3E0D8;border-top:6px solid var(--c);text-decoration:none!important;color:inherit;transition:transform .15s,box-shadow .15s}'
+ 'main .tk5 a.tk5-a:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(15,28,51,.45)}'
+ 'main .tk5 a.tk5-a:focus-visible{outline:3px solid var(--c);outline-offset:3px}'
+ 'main .tk5-n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;font-weight:800;font-size:21px;line-height:1}'
+ 'main .tk5-t{display:flex;flex-direction:column;gap:4px;min-width:0}'
+ 'main .tk5-k{font-size:13.5px;font-weight:700;color:var(--c);letter-spacing:-.01em;margin:0}'
+ 'main .tk5-t b{font-size:18px;font-weight:800;line-height:1.3;word-break:keep-all;color:inherit}'
+ 'main .tk5-q{font-size:14.5px;line-height:1.5;color:#4B5465;word-break:keep-all;margin:0}'
+ 'main .tk5-c{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:#4B5465}'
+ 'main .tk5-li.tk5-on a.tk5-a,main .tk5-li a.tk5-a[aria-selected="true"]{background:color-mix(in srgb,var(--c) 9%,var(--paper,#fff));border-color:var(--c);box-shadow:0 0 0 1.5px var(--c) inset}'
+ 'main .tk5-hd{display:flex;gap:18px;align-items:flex-start;margin:30px 0 14px;padding:18px 22px;border-radius:16px;background:color-mix(in srgb,var(--c) 8%,var(--paper,#fff));border-left:7px solid var(--c)}'
+ 'main .tk5-big{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--c);color:#fff;font-weight:800;font-size:30px;line-height:1}'
+ 'main .tk5-hd h2{margin:2px 0 4px!important;padding:0!important;border:0!important;font-size:24px}'
+ 'main .tk5-hd h2::before{display:none!important}'
+ 'main .tk5-hd .tk5-q{font-size:16px}main .tk5-p{margin:6px 0 0;font-size:15px;line-height:1.6;color:#4B5465;word-break:keep-all}'
+ 'main .tk5-sec,main .pane{scroll-margin-top:84px}html body main nav.tk5nav{position:static!important;padding:0!important;margin:14px 0 0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:block!important}main nav.tk5nav .tk5{margin-bottom:6px}'
+ 'main .tk5-more{margin-top:28px}'
+ '@media (max-width:1100px){main .tk5{grid-template-columns:repeat(3,minmax(0,1fr))}main .tk5-li:nth-child(3)::after{display:none}}'
+ '@media (max-width:700px){main .tk5{grid-template-columns:1fr;gap:10px}main .tk5-li::after{display:none}main .tk5 a.tk5-a{flex-direction:row;align-items:flex-start;border-top-width:1.5px;border-left:6px solid var(--c)}main .tk5-li:not(:last-child)::before{content:"";position:absolute;left:31px;bottom:-11px;height:12px;border-left:2.5px dashed #9AA3B2}main .tk5-hd{padding:14px 16px;gap:12px}main .tk5-big{width:44px;height:44px;font-size:24px}}'
+ '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .tk5-li,:root:not([data-theme="light"]) main .tk5-hd{--c:var(--cd)!important}:root:not([data-theme="light"]) main .tk5-n,:root:not([data-theme="light"]) main .tk5-big{color:#0E131B}:root:not([data-theme="light"]) main .tk5 a.tk5-a{border-color:#2C3546;border-top-color:var(--c)}:root:not([data-theme="light"]) main .tk5-q,:root:not([data-theme="light"]) main .tk5-c,:root:not([data-theme="light"]) main .tk5-p{color:#B9C1CF}}'
+ ':root[data-theme="dark"] main .tk5-li,:root[data-theme="dark"] main .tk5-hd{--c:var(--cd)!important}:root[data-theme="dark"] main .tk5-n,:root[data-theme="dark"] main .tk5-big{color:#0E131B}:root[data-theme="dark"] main .tk5 a.tk5-a{border-color:#2C3546;border-top-color:var(--c)}:root[data-theme="dark"] main .tk5-q,:root[data-theme="dark"] main .tk5-c,:root[data-theme="dark"] main .tk5-p{color:#B9C1CF}'
+)
+
 def root_menu():
-    inner = ('<div class="grid">'
-             '<a class="card room" style="--acc:#E8913A" href="stage/index.html"><span class="ico">🧭</span><span class="nm">탐구 단계별</span><small>관찰·질문 → 생각 나누기 → 깊이 파고들기 → 정리 → 되돌아보기, 5단계마다 교사용·학생용 안내와 활동지</small></a>'
+    inner = ('<h2>탐구 5단계로 고르기</h2><p class="gsub">수업 흐름의 어느 단계인지 고르면 그 단계의 안내·활동지·사고전략이 나와요.</p>'
+             + stepper(lambda s: f'stage/index.html#{s["id"]}')
+             + '<h2>다른 방법으로 찾기</h2><div class="grid">'
              '<a class="card room" style="--acc:#2B6FB8" href="subject/index.html"><span class="ico">📚</span><span class="nm">교과별</span><small>국어·수학·사회·과학·도덕·실과·체육·음악·미술·영어 10개 교과의 추천 사고전략과 수업 예시</small></a>'
-             '<a class="card room" style="--acc:#8A63D2" href="routines/index.html"><span class="ico">🧩</span><span class="nm">사고전략 23가지</span><small>See-Think-Wonder부터 I Used to Think까지, 전략마다 교사용·학생용 안내와 활동지</small></a>'
-             '</div>\n<h2>💡 처음이라면</h2><p class="gsub">사고전략이 무엇인지, 어떻게 시작하는지부터 읽어 보세요.</p><div class="grid">'
-             + three_cards('guide.html', '사고전략', '#8A63D2') + '</div>')
+             '<a class="card room" style="--acc:#8A63D2" href="routines/index.html"><span class="ico">🧩</span><span class="nm">사고전략 23가지</span><small>탐구 5단계 차례로 모아 본 23가지 — 전략마다 교사용·학생용 안내와 활동지</small></a>'
+             '<a class="card room" style="--acc:#8A63D2" href="guide.html"><span class="ico">💡</span><span class="nm">처음이라면 — 사고전략 시작 안내</span><small>사고전략이 무엇인지, 어떻게 시작하는지 — 교사용·학생용 안내와 탐구 5단계 활동지</small></a>'
+             '</div>')
     return menu('사고전략 · 초등교사 홍지희', 1, [('../project/index.html', '교육 프로그램')], '💡 사고전략',
-                '하버드 대학교 Project Zero의 사고 루틴(Thinking Routines)을 탐구 단계별·교과별로 정리했어요.<br>모든 자료에 교사용 안내 · 학생용 안내 · 활동지가 있어요.', inner)
+                '하버드 대학교 Project Zero의 사고 루틴(Thinking Routines)을 탐구 5단계별·교과별로 정리했어요.<br>모든 자료에 교사용 안내 · 학생용 안내 · 활동지가 있어요.', inner)
 
 def stage_menu():
-    items = [(s['id'], f'{s["ico"]} {s["n"]}. {s["name"]}', len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']])) for s in STAGES]
     panes = ''
     for s in STAGES:
         rs = [x for x in R if x['stage'] == s['n'] or s['n'] in x['also']]
-        panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel"><h2>{s["ico"]} {s["n"]}단계 {E(s["name"])}</h2>'
-                  f'<p class="gsub">{E(s["short"])} · “{E(s["q"])}” — {E(s["purpose"])}</p><div class="grid">'
-                  + three_cards(f'{s["id"]}.html', f'{s["n"]}단계', s['acc']) + '</div>'
-                  f'<h3 class="unit">이 단계의 사고전략 <small>{len(rs)}개</small></h3><div class="grid">'
+        panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel" aria-labelledby="h-{s["id"]}">' + stage_head(s, E(s['purpose']))
+                  + '<div class="grid">' + three_cards(f'{s["id"]}.html', f'{s["n"]}단계', INK[s['n']]) + '</div>'
+                  f'<h3 class="unit">{s["n"]}단계에 쓰기 좋은 사고전략 <small>{len(rs)}개</small></h3><div class="grid">'
                   + ''.join(card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', s['acc']) for x in rs)
                   + '</div></section>\n')
-    inner = tabbar(items) + '\n' + panes
+    inner = '<nav class="tabs tk5nav" aria-label="탐구 단계 고르기">' + stepper(lambda s: f'#{s["id"]}', tab=True) + '</nav>\n' + panes
     return menu('탐구 단계별 사고전략', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧭 탐구 단계별 사고전략',
-                '탐구 수업의 흐름에 따라 다섯 단계로 나누었어요. 단계마다 교사용 안내, 학생용 안내, 활동지, 그리고 그 단계에 쓰기 좋은 사고전략이 있어요.<br><small>' + E(STAGE_NOTE) + '</small>',
+                '탐구 수업의 흐름에 따라 다섯 단계로 나누었어요. 단계를 고르면 교사용 안내, 학생용 안내, 활동지, 그리고 그 단계에 쓰기 좋은 사고전략이 나와요.<br><small>' + E(STAGE_NOTE) + '</small>',
                 inner, tabs_js=True)
 
 def subj_menu():
@@ -528,15 +572,13 @@ def subj_menu():
                 '초등 10개 교과에서 사고전략을 어떻게 쓸 수 있는지 정리했어요. 교과마다 교사용 안내(추천 전략·수업 예시), 학생용 안내, 교과 맞춤 활동지가 있어요.', inner, tabs_js=True)
 
 def routine_menu():
-    items = [('all', '🧩 전체', len(R))] + [(s['id'], f'{s["ico"]} {s["n"]}단계', len([x for x in R if x['stage'] == s['n']])) for s in STAGES]
     def grid(xs):
-        return '<div class="grid">' + ''.join(card(rfile(x), f'{x["stage"]}단계 · {ST[x["stage"]]["name"]}', f'{x["ico"]} {E(x["ko"])}', f'{E(x["en"])} — {E(x["one"])}', ST[x['stage']]['acc']) for x in xs) + '</div>'
-    panes = f'<section class="pane" id="all" role="tabpanel"><h2>🧩 사고전략 전체</h2><p class="gsub">탐구 단계 순서로 놓았어요. 카드를 누르면 교사용 안내 · 학생용 안내 · 활동지를 볼 수 있어요.</p>{grid(R)}</section>\n'
-    for s in STAGES:
-        panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel"><h2>{s["ico"]} {s["n"]}단계 {E(s["name"])}</h2><p class="gsub">“{E(s["q"])}”</p>'
-                  + grid([x for x in R if x['stage'] == s['n']]) + '</section>\n')
+        return '<div class="grid">' + ''.join(card(rfile(x), x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']), ST[x['stage']]['acc']) for x in xs) + '</div>'
+    secs = ''.join(f'<section class="tk5-sec" id="{s["id"]}">' + stage_head(s) + grid([x for x in R if x['stage'] == s['n']]) + '</section>\n' for s in STAGES)
+    inner = ('<p class="gsub" id="all">탐구 단계 차례로 놓았어요. 위 단계를 누르면 그 단계로 내려가요. 카드를 누르면 교사용 안내 · 학생용 안내 · 활동지를 볼 수 있어요.</p>'
+             + stepper(lambda s: f'#{s["id"]}') + secs)
     return menu('사고전략 23가지', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧩 사고전략 23가지',
-                'Project Zero 사고 루틴 가운데 초등 교실에서 쓰기 좋은 23가지를 골랐어요. 이름 옆 영어는 원래 이름이에요.', tabbar(items) + '\n' + panes, tabs_js=True)
+                'Project Zero 사고 루틴 가운데 초등 교실에서 쓰기 좋은 23가지를 탐구 5단계로 나누어 골랐어요. 이름 옆 영어는 원래 이름이에요.', inner)
 
 def main():
     for d in ('', 'stage', 'subject', 'routines'):
