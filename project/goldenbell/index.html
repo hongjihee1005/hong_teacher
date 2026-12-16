@@ -2083,6 +2083,7 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
   my.forEach(function(z){if(z.d===k&&!z.ok)up.push('<li><span class="tw-t">'+md+'</span><span class="tw-x">'+E(z.t)+'</span><span class="tw-tg me">할 일</span></li>')})}
  var st='';if(linked&&at){var d=new Date(at),old=Date.now()-at>36e5*12;st=(d.toDateString()===now.toDateString()?'':(d.getMonth()+1)+'/'+d.getDate()+' ')+d.getHours()+':'+P(d.getMinutes())+'에 불러온 일정'+(old?' · 업무 쪽을 열면 새로 불러와요':'')}
  else if(linked)st='업무 쪽을 열면 일정을 불러와요';
+ if(C&&C.on&&!(C.cache&&C.cache.at))st=(at?st+' · ':'')+'구글 캘린더 일정은 업무 쪽에서 ⟳ 새로 읽기를 누르면 보여요';
  el.innerHTML='<div class="tw-h"><h2 class="tw-ttl">오늘의 업무</h2><span class="tw-d">'+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+DAYS[now.getDay()]+'요일</span>'+(st?'<span class="tw-st">'+E(st)+'</span>':'')+'<a class="tw-all" href="'+WK+'">업무 쪽 열기 ›</a></div>'
   +'<div class="tw-g"><div class="tw-c"><h3>내 업무 <small>'+mineL.length+'</small></h3>'+ul(mineL,'오늘 적은 할 일이 없어요')+'</div>'
   +'<div class="tw-c"><h3>학교 업무 <small>'+S.length+'</small></h3>'+ul(S.map(li),linked?'오늘은 학교 일정이 없어요':'시트·캘린더를 아직 연결하지 않았어요')+'</div>'

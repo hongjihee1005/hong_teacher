@@ -3623,7 +3623,8 @@ async function loadCal(force){const C=wcal();if(!C.on)return;
  try{const L=await calList(),old={};C.list.forEach(x=>old[x.id]=x.on);
   C.list=L.map(x=>Object.assign(x,{on:x.id in old?old[x.id]:x.primary}));
   let items=[];for(const c of C.list.filter(x=>x.on))items=items.concat(await calEvents(c));
-  C.cache={at:Date.now(),items};CT.err='';save()}
+  /* 읽는 동안 드라이브에서 자료를 다시 불러와 DB가 바뀌었을 수 있어(2026-12-16 선생님: 캘린더 일정이 안 보임) 지금 DB의 캘린더 칸에 넣음 */
+  const N=wcal();if(N!==C){N.list=C.list;N.on=N.on||C.on}N.cache={at:Date.now(),items};CT.err='';save()}
  catch(e){CT.err=e.message||'캘린더를 읽지 못했어요'}}
 function calItems(){const C=wcal();if(!C.on)return [];const nm={};C.list.forEach(x=>{if(x.on)nm[x.id]=x.primary?'내 캘린더':x.name});const pr={};C.list.forEach(x=>pr[x.id]=x.primary);
  return C.cache.items.filter(x=>x.cid in nm&&!C.hide[calKey(x)]).map(x=>{const k=calKey(x),ed=C.edit[k];
@@ -3655,7 +3656,7 @@ async function loadSheet(x,force){if(!force&&x.cache.src===x.url&&Date.now()-x.c
    for(const mo of ms){try{const R=await fetchCsv(S.csv(mo+'월'));const hd=(R[0]||[]).join(' ');if(new RegExp('(^|\\D)'+mo+'\\s*월').test(hd)){items=items.concat(tableItems(R));monthTabs++}}catch(e){}}
    if(!monthTabs)items=tableItems(await fetchCsv(S.csv('')))}
   if(!items.length)throw new Error('날짜가 있는 일정을 찾지 못했어요');
-  x.cache={at:Date.now(),items,src:x.url};save()}
+  const nx=wsheets().find(y=>y.id===x.id&&y.url===x.url)||x;nx.cache={at:Date.now(),items,src:x.url};if(nx!==x)x.cache=nx.cache;save()}
  catch(e){WKE[x.id]=e.message||'불러오지 못했어요'}}
 async function loadWork(force,only){const sh=wsheets().filter(x=>!only||x===only),cal=(!only||only==='cal')&&wcal().on;if((!sh.length&&!cal)||WK.busy)return;
  WK.busy=true;try{await Promise.all(sh.map(x=>loadSheet(x,force)).concat(cal?[loadCal(force)]:[]))}finally{WK.busy=false;WK.err=workErr()}}
