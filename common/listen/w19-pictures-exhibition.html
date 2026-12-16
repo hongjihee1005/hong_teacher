@@ -3764,35 +3764,58 @@ window.MT={"no":"19","slug":"pictures-exhibition","area":"이야기 관현악","
     tri.position.set(1.55, -0.75, 0.7); g.add(tri);
     return { labels: [['큰북', -1.25, 1.15, -0.4], ['작은북', -0.1, -0.35, 0.7], ['심벌즈', 1.7, 1.35, -0.2], ['트라이앵글', 2.1, -0.55, 0.7]], floor: -1.45, ry: -0.15 };
   }
+  /* 실로폰: 길이가 차츰 짧아지는 나무 건반 한 줄, 건반을 받치는 두 줄 받침(마디 자리), 밑에 매달린 울림관, 양 끝 다리, 건반 위에 얹은 채 두 개 */
   function xylophone(g) {
-    var rail = mat(0x6E4320, { roughness: 0.6 }), bar = mat(0xA35B2C, { roughness: 0.4 }), steel = gloss(METAL), N = 15, W = 4.2;
-    [-1, 1].forEach(function (s) { var r = new T.Mesh(new T.BoxGeometry(W + 0.3, 0.1, 0.08), rail); r.position.set(0, 0.0, s * 0.55); r.rotation.y = s * -0.06; g.add(r) });
+    var rail = mat(0x5B3519, { roughness: 0.6 }), steel = gloss(METAL), felt = mat(0xC8453A, { roughness: 0.85 }), stick = mat(0xE7C36C, { roughness: 0.5 }), N = 15, W = 4.0;
+    var X = function (i) { return -W / 2 + i * W / (N - 1) }, Lf = function (i) { return 1.45 - i * 0.04 };
     for (var i = 0; i < N; i++) {
-      var x = -W / 2 + 0.14 + i * (W - 0.28) / (N - 1), L = 1.55 - i * 0.045, b = new T.Mesh(new T.BoxGeometry(0.22, 0.08, L), bar); b.position.set(x, 0.1, 0); g.add(b);
-      var t = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 1.1 - i * 0.045, 14), steel); t.position.set(x, -0.55 + i * 0.022, 0); g.add(t);
+      var L = Lf(i), b = new T.Mesh(new T.BoxGeometry(0.23, 0.09, L), mat(i % 2 ? 0xB0622E : 0xA45628, { roughness: 0.42 })); b.position.set(X(i), 0.12, 0); g.add(b);
+      var tl = 0.95 - i * 0.04, t = new T.Mesh(new T.CylinderGeometry(0.075, 0.075, tl, 14), steel); t.position.set(X(i), -0.06 - tl / 2, 0); g.add(t);
     }
-    [[-W / 2, -1], [W / 2, 1]].forEach(function (q) { g.add(rod(new T.Vector3(q[0], -0.05, -0.5), new T.Vector3(q[0], -1.4, -0.5), 0.04, rail)); g.add(rod(new T.Vector3(q[0], -0.05, 0.5), new T.Vector3(q[0], -1.4, 0.5), 0.04, rail)) });
-    [[-0.5, 0.35], [0.4, -0.3]].forEach(function (q) { var m = mallet(1.6, 0.11, 0xC8453A); m.rotation.set(-1.15, 0, q[1]); m.position.set(q[0], 0.25, 1.55); g.add(m) });
-    return { labels: [['나무 건반', -1.4, 0.55, 0], ['채', 0.95, 0.3, 1.0]], floor: -1.45, cam: [1.0, 4.2, 9.8], look: [0, -0.35, 0] };
+    [-1, 1].forEach(function (s) { g.add(rod(new T.Vector3(X(0) - 0.2, 0.04, s * 0.28 * Lf(0)), new T.Vector3(X(N - 1) + 0.2, 0.04, s * 0.28 * Lf(N - 1)), 0.05, rail)) });
+    /* 양 끝 다리: 받침 끝에서 바닥으로 벌어지는 두 다리, 그 사이 가로대, 두 가로대를 잇는 긴 막대 */
+    var YB = -1.15, f = (0.02 - YB) / 1.44;
+    [[0, -0.2], [N - 1, 0.2]].forEach(function (q) {
+      var x = X(q[0]) + q[1], z0 = 0.28 * Lf(q[0]);
+      [-1, 1].forEach(function (s) { g.add(rod(new T.Vector3(x, 0.02, s * z0), new T.Vector3(x + q[1] * 0.4, -1.42, s * 0.55), 0.045, rail)) });
+      var xb = x + q[1] * 0.4 * f, zb = z0 + (0.55 - z0) * f; g.add(rod(new T.Vector3(xb, YB, -zb), new T.Vector3(xb, YB, zb), 0.035, rail));
+    });
+    g.add(rod(new T.Vector3(X(0) - 0.2 - 0.08 * f, YB, 0), new T.Vector3(X(N - 1) + 0.2 + 0.08 * f, YB, 0), 0.04, rail));
+    /* 채 두 개: 머리는 건반 위에 얹고 자루는 앞으로 */
+    [[X(4), -0.15, X(2) - 0.15, 1.05], [X(10), -0.2, X(12) + 0.15, 1.0]].forEach(function (q) {
+      q = [q[0], 0.27, q[1], q[2], 0.21, q[3]];
+      var h = new T.Mesh(new T.SphereGeometry(0.11, 16, 12), felt); h.position.set(q[0], q[1], q[2]); g.add(h);
+      g.add(rod(new T.Vector3(q[0], q[1], q[2]), new T.Vector3(q[3], q[4], q[5]), 0.025, stick));
+    });
+    return { labels: [['나무 건반', 0.2, 0.5, -0.7], ['채', -1.6, 0.45, 1.05], ['울림관', 1.7, -0.85, 0.3]], floor: -1.45, cam: [1.0, 4.4, 9.8], look: [0, -0.4, 0], ry: -0.3 };
   }
-  /* 피아노(그랜드): 굽은 몸통, 받침대로 연 뚜껑, 흰 건반·검은 건반, 안쪽의 줄과 해머 */
+  /* 피아노(그랜드): 건반이 앞(+z), 굽은 몸통은 뒤로 뻗음. 왼쪽 긴 쪽에 경첩, 오른쪽을 받침대로 연 뚜껑, 안쪽의 줄과 해머, 다리 셋과 페달 */
   function piano(g) {
-    var blk = mat(0x1A1620, { roughness: 0.25 }), ivory = mat(0xFFFDF6, { roughness: 0.4 }), gold = mat(0xD9B25A, { roughness: 0.35, metalness: 0.4 }), felt = mat(0xC8453A, { roughness: 0.9 });
+    var blk = mat(0x1A1620, { roughness: 0.25 }), lidm = mat(0x1A1620, { roughness: 0.25, side: T.DoubleSide }), ivory = mat(0xFFFDF6, { roughness: 0.4 }),
+      gold = mat(0xD9B25A, { roughness: 0.35, metalness: 0.4, side: T.DoubleSide }), felt = mat(0xC8453A, { roughness: 0.9 }), wire = mat(0xE8E2D4, { roughness: 0.3, metalness: 0.4 }), p = new T.Group();
     var sh = new T.Shape(); sh.moveTo(-1.1, 0); sh.lineTo(1.1, 0); sh.lineTo(1.1, 0.35); sh.bezierCurveTo(1.1, 1.2, 0.0, 1.0, -0.2, 2.2); sh.quadraticCurveTo(-0.4, 2.85, -1.1, 2.85); sh.lineTo(-1.1, 0);
     var hole = new T.Path(); hole.moveTo(-1.02, 0.08); hole.lineTo(1.02, 0.08); hole.lineTo(1.02, 0.35); hole.bezierCurveTo(1.02, 1.15, -0.06, 0.98, -0.27, 2.18); hole.quadraticCurveTo(-0.45, 2.77, -1.02, 2.77); hole.lineTo(-1.02, 0.08); sh.holes.push(hole);
-    var cs = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: false, curveSegments: 30 }), blk); cs.rotation.x = Math.PI / 2; cs.position.y = 0.42; g.add(cs);
-    var flr = new T.Shape(sh.getPoints()); var plate = new T.Mesh(new T.ShapeGeometry(flr), gold); plate.rotation.x = Math.PI / 2; plate.position.y = 0.08; g.add(plate);
-    for (var i = 0; i < 18; i++) { var x = -0.95 + i * 0.11, len = 2.55 - Math.max(0, x + 0.2) * 1.35; g.add(rod(new T.Vector3(x, 0.14, -0.25), new T.Vector3(x - 0.05, 0.14, -0.25 - len), 0.008, mat(0xE8E2D4, { roughness: 0.3, metalness: 0.4 }))) }
-    for (var h = 0; h < 22; h++) { var hm = new T.Mesh(new T.BoxGeometry(0.05, 0.08, 0.06), felt); hm.position.set(-0.98 + h * 0.094, 0.18, -0.18); g.add(hm) }
-    var kb = new T.Mesh(new T.BoxGeometry(2.3, 0.12, 0.5), blk); kb.position.set(0, 0.02, 0.25); g.add(kb);
-    var NW = 22; for (var k = 0; k < NW; k++) { var wk = new T.Mesh(new T.BoxGeometry(2.0 / NW - 0.01, 0.06, 0.38), ivory); wk.position.set(-1.0 + (k + 0.5) * 2.0 / NW, 0.11, 0.3); g.add(wk); if ([0, 1, 3, 4, 5].indexOf(k % 7) >= 0 && k < NW - 1) { var bk = new T.Mesh(new T.BoxGeometry(0.05, 0.06, 0.24), blk); bk.position.set(-1.0 + (k + 1) * 2.0 / NW, 0.15, 0.23); g.add(bk) } }
-    var lid = new T.Group(), ls = new T.Mesh(new T.ShapeGeometry(new T.Shape(sh.getPoints())), mat(0x1A1620, { roughness: 0.25, side: T.DoubleSide })); ls.rotation.x = Math.PI / 2; ls.position.set(1.1, 0, 0); lid.add(ls);
-    lid.position.set(-1.1, 0.43, 0); lid.rotation.z = 0.68; g.add(lid);
-    g.add(rod(new T.Vector3(0.75, 0.42, -1.1), new T.Vector3(0.55, 1.45, -1.1), 0.02, blk));
-    [[-0.95, 0.2], [0.95, 0.2], [-0.75, -2.5]].forEach(function (q) { g.add(rod(new T.Vector3(q[0], -0.02, q[1]), new T.Vector3(q[0], -1.25, q[1]), 0.07, blk, 0.05)) });
-    var lyre = new T.Mesh(new T.BoxGeometry(0.25, 0.9, 0.06), blk); lyre.position.set(0, -0.8, 0.3); g.add(lyre);
-    g.scale.setScalar(1.1); g.position.set(0, 0.1, 0.7);
-    return { labels: [['건반', 0.35, 0.25, 0.75], ['줄과 해머(안쪽)', -0.4, 0.45, -1.2]], floor: -1.3, cam: [3.4, 4.4, 9.2], look: [0, -0.2, -0.6], ry: -0.55 };
+    /* 눕힌 모양: 모양의 y가 뒤(-z)로, 두께는 위(+y)로 */
+    var cs = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: false, curveSegments: 30 }), blk); cs.rotation.x = -Math.PI / 2; p.add(cs);
+    var base = new T.Mesh(new T.ShapeGeometry(new T.Shape(sh.getPoints()), 30), blk); base.rotation.x = -Math.PI / 2; base.position.y = 0.01; p.add(base);
+    var plate = new T.Mesh(new T.ShapeGeometry(new T.Shape(hole.getPoints()), 30), gold); plate.rotation.x = -Math.PI / 2; plate.position.y = 0.12; p.add(plate);
+    var HP = hole.getPoints(60), far = function (x) { var m = 0.3; HP.forEach(function (q) { if (Math.abs(q.x - x) < 0.07 && q.y > m) m = q.y }); return m };
+    for (var i = 0; i < 18; i++) { var x = -0.95 + i * 0.11, len = far(x) - 0.42; p.add(rod(new T.Vector3(x, 0.17, -0.3), new T.Vector3(x - 0.04, 0.17, -0.3 - len), 0.008, wire)) }
+    for (var h = 0; h < 20; h++) { var hm = new T.Mesh(new T.BoxGeometry(0.06, 0.07, 0.06), felt); hm.position.set(-0.95 + h * 0.1, 0.22, -0.2); p.add(hm) }
+    /* 건반: 몸통 앞에 튀어나온 건반 받침과 양 끝 막음 */
+    var kb = new T.Mesh(new T.BoxGeometry(2.2, 0.14, 0.55), blk); kb.position.set(0, 0.17, 0.27); p.add(kb);
+    [-1.05, 1.05].forEach(function (x) { var c = new T.Mesh(new T.BoxGeometry(0.1, 0.24, 0.55), blk); c.position.set(x, 0.24, 0.27); p.add(c) });
+    var NW = 21, KW = 2.0 / NW; for (var k = 0; k < NW; k++) { var wk = new T.Mesh(new T.BoxGeometry(KW - 0.012, 0.06, 0.42), ivory); wk.position.set(-1.0 + (k + 0.5) * KW, 0.27, 0.32); p.add(wk); if ([0, 1, 3, 4, 5].indexOf(k % 7) >= 0 && k < NW - 1) { var bk = new T.Mesh(new T.BoxGeometry(0.055, 0.07, 0.26), blk); bk.position.set(-1.0 + (k + 1) * KW, 0.31, 0.24); p.add(bk) } }
+    var fb = new T.Mesh(new T.BoxGeometry(2.0, 0.2, 0.05), blk); fb.position.set(0, 0.38, 0.06); p.add(fb);
+    /* 뚜껑: 왼쪽 곧은 옆면(x=-1.1)에 경첩, 오른쪽을 올려 받침대로 받침 */
+    var A = 0.6, lid = new T.Group(), ls = new T.Mesh(new T.ShapeGeometry(new T.Shape(sh.getPoints()), 30), lidm); ls.rotation.x = -Math.PI / 2; ls.position.x = 1.1; lid.add(ls);
+    lid.position.set(-1.1, 0.43, 0); lid.rotation.z = A; p.add(lid);
+    var d = 1.7; p.add(rod(new T.Vector3(0.5, 0.42, -0.95), new T.Vector3(-1.1 + d * Math.cos(A), 0.43 + d * Math.sin(A) - 0.02, -0.95), 0.018, blk));
+    [[-0.92, -0.25], [0.92, -0.25], [-0.75, -2.45]].forEach(function (q) { p.add(rod(new T.Vector3(q[0], 0.0, q[1]), new T.Vector3(q[0], -1.3, q[1]), 0.06, blk, 0.085)) });
+    var ly = new T.Mesh(new T.BoxGeometry(0.2, 1.05, 0.04), blk); ly.position.set(0, -0.72, -0.1); p.add(ly);
+    [-0.07, 0, 0.07].forEach(function (x) { var pd = new T.Mesh(new T.BoxGeometry(0.04, 0.03, 0.16), gold); pd.position.set(x, -1.22, 0.0); p.add(pd) });
+    p.scale.setScalar(1.2); p.position.set(0, 0.1, 1.3); g.add(p);
+    return { labels: [['건반', 0.7, 0.5, 2.0], ['줄과 해머(안쪽)', -0.55, 0.5, -0.5]], floor: -1.48, cam: [2.6, 4.8, 9.4], look: [0, -0.2, 0], ry: 0.15 };
   }
 
   /* ── 사람이 나오는 그림(판소리 18, 합주 20, 목소리 21): 단순한 도형으로 만든 사람 ──
