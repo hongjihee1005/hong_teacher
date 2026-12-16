@@ -57,18 +57,20 @@ html:not(#hjm) body main>div.mu-top{
  background-image:radial-gradient(ellipse 60% 90% at 50% 120%,rgba(231,195,108,.2),transparent 100%);
  box-shadow:inset 0 -5px 0 rgba(231,195,108,.55),0 14px 30px -18px rgba(31,22,52,.6)}
 html:not(#hjm) body main>div.mu-top .mu-b{min-height:44px}
-html:not(#hjm) body main>div.mu-top>.mu-b.go{background:var(--mz-gold)!important;border-color:var(--mz-gold)!important;color:#1F1634!important;font-size:16px!important;padding:8px 18px!important;box-shadow:0 6px 16px -8px rgba(231,195,108,.8)}
+/* 위쪽 버튼(2026-12-16 유리 막대): 알약 모양 대신 둥근 네모, 활동지 버튼 셋은 반투명 한 줄 막대 */
+html:not(#hjm) body main>div.mu-top>.mu-b.go{background:linear-gradient(180deg,#F3D58A,#E2B85A)!important;border:0!important;color:#1F1634!important;font-size:16px!important;font-weight:800!important;border-radius:12px!important;min-height:48px;padding:0 22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -6px rgba(226,184,90,.7)}
 html:not(#hjm) body main>div.mu-top>.mu-b.go:hover{filter:brightness(1.06)}
-html:not(#hjm) body main>div.mu-top .mu-pg{border:1.5px dashed rgba(231,195,108,.5)!important;background:rgba(255,255,255,.03)}
-html:not(#hjm) body main>div.mu-top .mu-pg>b{color:#EADFC2!important}
-html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{background:rgba(255,255,255,.07)!important;border:1.5px solid rgba(255,247,230,.32)!important;color:var(--mz-cream)!important;font-size:15px!important}
-html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:focus-visible{border-color:var(--mz-gold)!important;background:rgba(231,195,108,.14)!important}
+html:not(#hjm) body main>div.mu-top .mu-pg{border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.06)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px!important;padding:4px!important;gap:0!important;min-height:48px;box-sizing:border-box}
+html:not(#hjm) body main>div.mu-top .mu-pg>b{display:inline-flex;align-items:center;height:24px;font-size:13px!important;font-weight:700;color:rgba(255,247,230,.6)!important;padding:0 12px 0 10px;margin:0;border-right:1px solid rgba(255,255,255,.14)}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{background:transparent!important;border:0!important;border-radius:10px!important;color:var(--mz-cream)!important;font-size:15px!important;font-weight:700!important;min-height:40px;padding:0 14px!important}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:focus-visible{background:rgba(255,255,255,.1)!important;color:#fff!important}
 html:not(#hjm) body main>div.mu-top .mu-b:focus-visible{outline:3px solid var(--mz-gold);outline-offset:2px}
 
-/* ---------- 차례 막대(좁은 화면) ---------- */
-html:not(#hjm) body :where(main,#slides) nav.mu-toc{border-bottom:1px solid var(--mz-line);background:color-mix(in srgb,var(--mz-page) 94%,transparent)}
-html:not(#hjm) body :where(main,#slides) nav.mu-toc a{background:var(--mz-paper);border:1.5px solid var(--mz-line2);color:var(--mz-ink);border-radius:10px;font-size:15px;padding:5px 12px}
-html:not(#hjm) body :where(main,#slides) nav.mu-toc a.on{background:var(--mz-stage);border-color:var(--mz-stage);color:var(--mz-cream)}
+/* 차례 막대(2026-12-16 유리 막대와 맞춤): 칸 테두리 없이 글자만, 지금 보는 곳은 금색 밑줄 */
+html:not(#hjm) body :where(main,#slides) nav.mu-toc{gap:28px;padding:0 4px;border-bottom:1.5px solid var(--mz-line);background:color-mix(in srgb,var(--mz-page) 94%,transparent)}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1.5px;color:var(--mz-soft);font-size:15px;padding:13px 2px 11px;transition:color .15s,border-color .15s}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a:hover{color:var(--mz-ink)}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a.on{background:transparent;color:var(--mz-ink);border-bottom-color:var(--mz-gold)}
 
 /* ---------- 막(단원) ---------- */
 html:not(#hjm) body main>section[id^="s"]{counter-increment:mzact;margin:38px 0 0}
@@ -199,6 +201,9 @@ html:not(#hjm)[data-theme="dark"] body :where(main,#slides) article.mu-sec{backg
 
 /* ---------- 휴대폰 ---------- */
 @media (max-width:620px){
+ html:not(#hjm) body :where(main,#slides) nav.mu-toc{gap:18px}
+ html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{padding:0 10px!important;font-size:14px!important}
+ html:not(#hjm) body main>div.mu-top .mu-pg>b{padding:0 8px 0 6px}
  html:not(#hjm) body main>:is(p.mu-area,h1,p.ls-by,p.sub,div.mu-top){padding-left:18px!important;padding-right:18px!important}
  html:not(#hjm) body main>p.mu-area{border-radius:18px 18px 0 0;padding-top:36px!important;font-size:14px!important;background-size:24px 22px,24px 24px,100% 11px,100% 11px,100% 100%}
  html:not(#hjm) body main>div.mu-top{border-radius:0 0 18px 18px;padding-bottom:20px!important}

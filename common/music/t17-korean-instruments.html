@@ -230,6 +230,46 @@ section[id^="s"]{scroll-margin-top:64px}
 .mu-pic .p3-hint{position:absolute;right:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;color:#5B3A9E;opacity:.85;pointer-events:none;transition:opacity .4s}
 }
 @media print{.mu-pic>canvas,.mu-pic .p3-tag,.mu-pic .p3-hint{display:none}.mu-pic>svg{display:block}}
+/* 악기 카드 크게 보기(2026-12-16) */
+.mu-card[data-pop]{cursor:zoom-in;transition:transform .15s,box-shadow .15s}
+.mu-card[data-pop]:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,33,64,.14)}
+.mu-card[data-pop]:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+body.mu-popon{overflow:hidden}
+.mu-pop{position:fixed;inset:0;z-index:9000;background:rgba(24,18,40,.58);display:flex;align-items:center;justify-content:center;padding:16px;animation:mupopf .18s ease-out}
+.mu-pop .mu-popc{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;cursor:auto;padding:16px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:mupopz .22s cubic-bezier(.2,.9,.3,1.2)}
+.mu-pop .mu-popc .mu-pic{margin:-16px -22px 12px;border-radius:12px 12px 0 0}
+.mu-pop .mu-popc .mu-pic svg{max-height:min(48vh,380px)}
+.mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(48vh,380px)}
+.mu-pop .mu-popc b{font-size:clamp(24px,3vw,30px)}
+.mu-pop .mu-popc .sub2{font-size:17px}
+.mu-pop .mu-popc p{font-size:19px;line-height:1.6}
+.mu-pop .mu-popc .mu-yt{font-size:16px;margin-top:6px}
+.mu-popx{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px;font-weight:800;cursor:pointer;color:#2A2140}
+.mu-popx:hover{background:#fff}
+@keyframes mupopf{from{opacity:0}to{opacity:1}}
+@keyframes mupopz{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mu-pop,.mu-pop .mu-popc{animation:none}.mu-card[data-pop]{transition:none}}
+@media print{.mu-pop{display:none!important}}
+/* 오케스트라 입체 자리 · 진짜 소리 단추(2026-12-16 밤) */
+.mu-pic.orch3d{display:block;min-height:clamp(280px,44vw,430px);margin:10px 0 6px;border-radius:16px;overflow:hidden}
+.mu-pic.orch3d.is3d{min-height:0}
+#slides .mu-pic.orch3d{min-height:min(340px,46vh)}
+#slides .mu-pic.orch3d.is3d{min-height:0}
+.mu-pic.orch3d.is3d>canvas{height:clamp(280px,44vw,430px);touch-action:pan-y;cursor:grab}
+#slides .mu-pic.orch3d.is3d>canvas{height:min(340px,46vh)}
+.mu-pic.orch3d .p3-tag{font-size:13px;padding:4px 9px}
+.mu-pic.orch3d.is3d+.orch{display:none}
+.orch-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
+.orch-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--oc,#5B3A9E);border-left-width:6px;border-radius:12px;background:#FFFDF8;color:#2A221C;padding:9px 12px;cursor:pointer;font:inherit;min-height:48px}
+.orch-b b{font-size:15px}.orch-b span{font-size:12.5px;color:#6A5F55;line-height:1.35}
+.orch-b:hover{background:#FFF4DE}.orch-b:focus-visible{outline:3px solid #5B3A9E;outline-offset:2px}
+.orch-b.on{background:var(--oc,#5B3A9E);color:#fff}.orch-b.on span{color:rgba(255,255,255,.9)}
+.orch-b.o-str{--oc:#B07A3B}.orch-b.o-ww{--oc:#3E8E6B}.orch-b.o-br{--oc:#B8860B}.orch-b.o-pc{--oc:#C0503A}.orch-b.o-all{--oc:#5B3A9E}
+.orch-now{min-height:1.4em;margin:2px 0 6px;font-weight:700;color:#5B3A9E}
+.mu-snd{display:inline-flex;align-items:center;gap:4px;margin:2px 6px 4px 0;border:1.5px solid var(--cc,#5B3A9E);border-radius:10px;background:#FFFDF8;color:#2A221C;font:600 13.5px/1 inherit;padding:8px 11px;min-height:36px;cursor:pointer;white-space:nowrap}
+.mu-snd:hover{background:#FFF4DE}.mu-snd.on{background:var(--cc,#5B3A9E);color:#fff}
+.mu-snd:focus-visible{outline:3px solid #5B3A9E;outline-offset:2px}
+@media print{.mu-pic.orch3d,.orch-btns,.orch-now,.mu-snd{display:none!important}.mu-pic.orch3d+.orch{display:flex!important}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2692,7 +2732,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <section id="s4"><h2>🎵 추천 음악</h2><p class="mu-note">제목을 누르면 유튜브 검색 결과가 열려요. 선생님이 먼저 들어 보고 골라 주세요.</p><div id="muMusic"></div></section>
 <section id="s5"><h2>📌 핵심 정리</h2><div id="muSum" class="mu-sum"></div></section>
 <nav class="mu-all" hidden aria-label="모든 주제"><div class="mu-ag"><b>악보 읽기</b><a href="t01-staff.html"><span>01</span>오선과 음자리표</a><a href="t02-solfa.html"><span>02</span>계이름과 음이름</a><a href="t03-notes.html"><span>03</span>음표와 박</a><a href="t04-rests.html"><span>04</span>쉼표</a><a href="t05-dotted.html"><span>05</span>점음표와 붙임줄</a><a href="t06-meter.html"><span>06</span>박자와 박자표</a><a href="t07-repeat.html"><span>07</span>도돌이표와 악보 길찾기</a></div><div class="mu-ag"><b>빠르기와 셈여림</b><a href="t08-tempo.html"><span>08</span>빠르기</a><a href="t09-dynamics.html"><span>09</span>셈여림</a><a href="t10-articulation.html"><span>10</span>이음줄·스타카토 등 나타냄표</a></div><div class="mu-ag"><b>음계와 화음</b><a href="t11-scale.html"><span>11</span>음계와 온음·반음</a><a href="t12-major-minor.html"><span>12</span>장조와 단조</a><a href="t13-keys.html"><span>13</span>조표: 올림표·내림표와 여러 조</a><a href="t14-chords.html"><span>14</span>화음과 주요 3화음</a></div><div class="mu-ag"><b>국악</b><a href="t15-jangdan.html"><span>15</span>장단과 장구</a><a href="t16-jeongganbo.html"><span>16</span>정간보와 국악의 음</a><a href="t17-korean-instruments.html" aria-current="page"><span>17</span>우리나라 악기</a><a href="t18-pansori.html"><span>18</span>판소리와 민요</a></div><div class="mu-ag"><b>악기와 합주</b><a href="t19-western-instruments.html"><span>19</span>서양 악기</a><a href="t20-orchestra.html"><span>20</span>오케스트라와 합주</a><a href="t21-voices.html"><span>21</span>목소리와 노래 부르는 방법</a><a href="t22-form.html"><span>22</span>음악의 짜임(형식)</a></div></nav><nav class="mu-pn"><a href="t16-jeongganbo.html">← 16. 정간보와 국악의 음</a><a href="t18-pansori.html">18. 판소리와 민요 →</a></nav>
-<p class="mu-note mu-credit">소리는 컴퓨터로 흉내 낸 소리예요(실제 악기 소리와 달라요). 악보 기호: Noto Music 글꼴(SIL OFL 1.1).</p>
+<p class="mu-note mu-credit">피아노 소리는 실제 그랜드 피아노 녹음이에요(Salamander Grand Piano, Alexander Holm, CC BY 3.0). 오케스트라 악기 소리도 실제 녹음이에요(VSCO 2 Community Edition, CC0). 장구 같은 다른 소리는 컴퓨터로 흉내 낸 소리예요. 악보 기호: Noto Music 글꼴(SIL OFL 1.1).</p>
 <div id="muOut" aria-hidden="true"></div>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>초등 음악 교과서의 음악 개념을 주제별로 정리한 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
@@ -2858,8 +2898,41 @@ var MU = (function () {
   var AC = null, master = null, playing = [];
   function ctx() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); master = AC.createGain(); master.gain.value = .8; master.connect(AC.destination); } if (AC.state === 'suspended') AC.resume(); return AC }
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12) }
+  /* 피아노 소리(2026-12-16 밤): 진짜 그랜드 피아노 녹음(Salamander Grand Piano V3, Alexander Holm, CC BY 3.0 — common/lib/piano/)을
+     단3도마다 21개(C2~C7) 불러와, 가장 가까운 녹음의 재생 빠르기로 음 높이를 맞춤. 쪽을 연 뒤 잠깐 있다가 미리 받아 두고,
+     처음 누를 때 아직이면 2.5초까지만 기다림. 못 불러온 음·브라우저는 아래 컴퓨터로 흉내 낸 소리. */
+  var PIANO = {}, pstate = 0, pwait = [], praw = null, PLIST = [];
+  for (var po = 2; po <= 7; po++) ['C', 'Ds', 'Fs', 'A'].forEach(function (n, i) { if (po < 7 || !i) PLIST.push([n + po, 12 * (po + 1) + i * 3]) });
+  function pianoFetch() {
+    if (!praw && window.fetch && window.Promise) praw = Promise.all(PLIST.map(function (x) {
+      return fetch('../lib/piano/' + x[0] + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : null }).then(function (b) { return [x[1], b] }, function () { return [x[1], null] });
+    }));
+    return praw;
+  }
+  function pflush() { var q = pwait; pwait = []; q.forEach(function (f) { f() }) }
+  function whenPiano(fn) {
+    var a = ctx(); if (!a) return;
+    if (!pstate) {
+      if (!pianoFetch()) pstate = 3;
+      else {
+        pstate = 1; setTimeout(pflush, 2500);
+        praw.then(function (arr) {
+          return Promise.all(arr.map(function (x) { return x[1] && new Promise(function (ok) { a.decodeAudioData(x[1], function (b) { PIANO[x[0]] = b; ok() }, function () { ok() }) }) }));
+        }).then(function () { pstate = 2; pflush() }, function () { pstate = 3; pflush() });
+      }
+    }
+    if (pstate === 1) pwait.push(fn); else fn();
+  }
+  function pianoNear(m) { var b = null; for (var k in PIANO) { k = +k; if (b === null || Math.abs(k - m) < Math.abs(b - m)) b = k } return b !== null && Math.abs(b - m) <= 6 ? b : null }
   function tone(m, t, dur, vol, wave) {
     var a = ctx(); if (!a) return;
+    var pk = wave ? null : pianoNear(m);
+    if (pk !== null) {
+      var s = a.createBufferSource(), pg = a.createGain(), pv = Math.min(1.9, 1.15 * (vol == null ? 1 : vol)), pend = t + Math.max(.15, dur);
+      s.buffer = PIANO[pk]; s.playbackRate.value = Math.pow(2, (m - pk) / 12);
+      pg.gain.setValueAtTime(pv, t); pg.gain.setValueAtTime(pv, pend); pg.gain.exponentialRampToValueAtTime(.001, pend + .35);
+      s.connect(pg); pg.connect(master); s.start(t); s.stop(pend + .4); playing.push(s); return;
+    }
     var g = a.createGain(), o1 = a.createOscillator(), o2 = a.createOscillator(), g2 = a.createGain();
     o1.type = wave || 'triangle'; o2.type = 'sine'; o1.frequency.value = hz(m); o2.frequency.value = hz(m) * 2; g2.gain.value = .25;
     o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
@@ -2892,12 +2965,13 @@ var MU = (function () {
     else if (sym === '더러러러') { for (var i = 0; i < 4; i++) deok(t + i * beat / 4, .55) }
   }
   function click(t, strong) { var a = ctx(); if (!a) return; drum(t, strong ? 1500 : 1000, strong ? 1200 : 800, .05, strong ? .5 : .3) }
-  function stop() { playing.forEach(function (o) { try { o.stop() } catch (e) { } }); playing = []; clearTimers() }
+  function stop() { otok++; pwait = []; playing.forEach(function (o) { try { o.stop() } catch (e) { } }); playing = []; clearTimers() }
   var timers = [];
   function clearTimers() { timers.forEach(clearTimeout); timers = []; document.querySelectorAll('.mu-staff .nt.on, .mu-staff .nt.on2').forEach(function (e) { e.classList.remove('on', 'on2') }) }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)) }
   /* 악보 문자열 연주. o: {n, key, bpm, vol, el(악보 svg, 지금 음 표시), done} */
-  function play(o) {
+  function play(o) { if (o.keep) return play0(o); stop(); whenPiano(function () { play0(o) }) }
+  function play0(o) {
     if (!o.keep) stop(); var a = ctx(); if (!a) return;
     var T = tokens(o.n || '').filter(function (t) { return t.k === 'note' || t.k === 'rest' }), bpm = o.bpm || 96, beat = 60 / bpm, t0 = o.start || a.currentTime + .08, t = t0, i = 0;
     var vol = o.vol, svg = o.el, cls = o.cls || 'on';
@@ -2918,15 +2992,48 @@ var MU = (function () {
     return t - t0;
   }
   /* 돌림노래: mode 1 = 처음 모둠만, 2 = 두 번째 모둠만(들어가기 전 박을 똑딱으로), 'all' = 함께. o: {n, key, bpm, delay(박), beats(한 마디 박 수), el} */
-  function round(o, mode) {
+  function round(o, mode) { stop(); whenPiano(function () { round0(o, mode) }) }
+  function round0(o, mode) {
     stop(); var a = ctx(); if (!a) return;
     var beat = 60 / (o.bpm || 100), st = a.currentTime + .12, d = (o.delay || 8) * beat, per = o.beats || 4;
     if (mode === 1 || mode === 'all') play({ n: o.n, key: o.key, bpm: o.bpm, el: o.el, keep: true, start: st, cls: 'on' });
     if (mode === 2) for (var k = 0; k < (o.delay || 8); k++) click(st + k * beat, k % per === 0);
-    if (mode === 2 || mode === 'all') play({ n: o.n, key: o.key, bpm: o.bpm, el: o.el, keep: true, start: st + d, cls: 'on2', wave: mode === 'all' ? 'sine' : null, vol: mode === 'all' ? .85 : 1 });
+    if (mode === 2 || mode === 'all') play({ n: o.n, key: o.key, bpm: o.bpm, el: o.el, keep: true, start: st + d, cls: 'on2', vol: mode === 'all' ? .85 : 1 });
   }
-  function playMidi(m, dur) { var a = ctx(); if (a) tone(m, a.currentTime + .02, dur || .6) }
-  return { staff: staff, play: play, round: round, stop: stop, playMidi: playMidi, janggu: janggu, click: click, ctx: ctx, tokens: tokens, parsePitch: parsePitch, midi: midi, gyeName: gyeName, eumName: eumName, GYE: GYE, EUM: EUM, EN: EN, esc: esc, later: later };
+  /* 오케스트라 악기 소리(2026-12-16 밤): 진짜 악기 녹음(VSCO 2 Community Edition, CC0 — common/lib/orch/)을 누를 때 처음 한 번 받아 둠.
+     list = [{k:'vln', at:초, semi:반음 옮김, vol, dur}] — onStep(x)는 소리마다 시작할 때, 끝나면 onStep(null). 못 받으면 조용히 넘어감. */
+  var ORCH = {}, ofetch = {}, otok = 0;
+  function orchGet(k) {
+    var a = ctx();
+    if (!ofetch[k]) ofetch[k] = (!a || !window.fetch || !window.Promise) ? null : fetch('../lib/orch/' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : null }).then(function (b) {
+      return b && new Promise(function (ok) { a.decodeAudioData(b, function (x) { ORCH[k] = x; ok(x) }, function () { ok(null) }) });
+    }, function () { return null });
+    return ofetch[k];
+  }
+  function inst(list, onStep) {
+    stop(); var a = ctx(); if (!a || !window.Promise) return false;
+    var tok = otok, keys = [];
+    list.forEach(function (x) { if (keys.indexOf(x.k) < 0) keys.push(x.k) });
+    Promise.all(keys.map(orchGet)).then(function () {
+      if (tok !== otok) return;
+      var t0 = a.currentTime + .05, end = 0;
+      list.forEach(function (x) {
+        var b = ORCH[x.k]; if (!b) return;
+        var s = a.createBufferSource(), g = a.createGain(), r = Math.pow(2, (x.semi || 0) / 12), t = t0 + (x.at || 0),
+          d = Math.min(x.dur || 9, b.duration / r), v = x.vol == null ? 1 : x.vol;
+        s.buffer = b; s.playbackRate.value = r;
+        g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + Math.max(.05, d - .3)); g.gain.linearRampToValueAtTime(0.0001, t + d);
+        s.connect(g); g.connect(master); s.start(t); s.stop(t + d + .02); playing.push(s);
+        end = Math.max(end, t + d);
+        if (onStep) later(function () { onStep(x) }, (t - a.currentTime) * 1000);
+      });
+      if (onStep) later(function () { onStep(null) }, (end - a.currentTime) * 1000 + 60);
+    });
+    return true;
+  }
+  function playMidi(m, dur) { whenPiano(function () { tone(m, ctx().currentTime + .02, dur || .6) }) }
+  if (window.fetch && window.Promise) window.addEventListener('load', function () { if (document.querySelector('[data-wid]')) setTimeout(pianoFetch, 1200) });
+  return { inst: inst, orchGet: orchGet, pianoState: function () { return [pstate, Object.keys(PIANO).length] }, staff: staff, play: play, round: round, stop: stop, playMidi: playMidi, janggu: janggu, click: click, ctx: ctx, tokens: tokens, parsePitch: parsePitch, midi: midi, gyeName: gyeName, eumName: eumName, GYE: GYE, EUM: EUM, EN: EN, esc: esc, later: later };
 })();
 
 window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","title":"우리나라 악기","goal":"소리 내는 방법에 따라 국악기를 나누고, 사물놀이 악기를 알아봐요.","learn":[{"h":"줄을 퉁기거나 문지르는 악기(현악기)","w":{"w":"cards","items":[{"t":"가야금","sub":"줄 12개(정악·산조 가야금)","d":"오동나무 통에 명주실 줄을 걸고 손가락으로 뜯거나 퉁겨요. 맑고 부드러운 소리.","q":"국립국악원 가야금 연주","c":"#B07A3B","p":"gayageum","pq":"가야금 악기"},{"t":"거문고","sub":"줄 6개","d":"술대(대나무 막대)로 줄을 내려치거나 뜯어요. 굵고 깊은 소리.","q":"국립국악원 거문고 연주","c":"#B07A3B","p":"geomungo","pq":"거문고 악기"},{"t":"해금","sub":"줄 2개","d":"두 줄 사이에 낀 활대로 문질러 소리 내요. 사람 목소리처럼 애절한 소리.","q":"국립국악원 해금 연주","c":"#B07A3B","p":"haegeum","pq":"해금 악기"},{"t":"아쟁","sub":"활로 문지르는 악기","d":"개나리 나무 활대 등으로 줄을 문질러요. 낮고 굵은 소리.","q":"국립국악원 아쟁 연주","c":"#B07A3B","p":"ajaeng","pq":"아쟁 악기"}]}},{"h":"입으로 부는 악기(관악기)","w":{"w":"cards","items":[{"t":"대금","sub":"가로로 부는 대나무 피리","d":"청공에 붙인 얇은 갈대 막(청)이 떨려 맑고 시원한 소리가 나요.","q":"국립국악원 대금 청성곡","c":"#3E8E6B","p":"daegeum","pq":"대금 악기"},{"t":"소금","sub":"작은 대금","d":"대금보다 작아서 높고 맑은 소리가 나요.","q":"국립국악원 소금 연주","c":"#3E8E6B","p":"sogeum","pq":"소금 국악기"},{"t":"단소","sub":"세로로 부는 짧은 피리","d":"학교에서 많이 배우는 국악기예요. 맑고 청아한 소리.","q":"단소 연주","c":"#3E8E6B","p":"danso","pq":"단소 악기"},{"t":"피리","sub":"세로로 부는, 겹서가 있는 악기","d":"대나무 관에 겹서(서)를 꽂아 불어요. 크고 힘찬 소리로 가락을 이끌어요.","q":"국립국악원 피리 연주","c":"#3E8E6B","p":"piri","pq":"국악 피리"},{"t":"태평소","sub":"‘날라리’라고도 해요","d":"소리가 아주 크고 화려해서 농악·행진 음악에 써요.","q":"태평소 연주","c":"#3E8E6B","p":"taepyeongso","pq":"태평소 악기"}]}},{"h":"두드리는 악기(타악기)","w":{"w":"cards","items":[{"t":"장구","sub":"북편 + 채편","d":"장단을 이끄는 대표 타악기. ‘덩 쿵 덕’","q":"장구 장단","c":"#C0503A","p":"janggu","pq":"장구 악기"},{"t":"북","sub":"판소리의 고수","d":"판소리에서 고수가 북으로 장단을 맞춰요. 사물놀이에서도 써요.","q":"판소리 고수 북","c":"#C0503A","p":"buk","pq":"국악 북"},{"t":"꽹과리","sub":"사물놀이를 이끄는 악기","d":"작은 놋쇠 악기로 날카롭고 큰 소리. 상쇠가 연주를 이끌어요.","q":"꽹과리 연주","c":"#C0503A","p":"kkwaenggwari","pq":"꽹과리"},{"t":"징","sub":"울림이 긴 악기","d":"큰 놋쇠 악기로 ‘징~’ 하고 길게 울려 장단의 큰 마디를 알려 줘요.","q":"징 소리","c":"#C0503A","p":"jing","pq":"징 악기"}]}}],"act":[{"h":"사물놀이","p":"<p><b>사물놀이<\/b>는 <b>꽹과리·징·장구·북<\/b> 네 가지 타악기로 연주하는 음악이에요. 1978년에 처음 무대에서 연주했어요. 각 악기를 자연에 빗대어 <b>꽹과리는 천둥, 징은 바람, 장구는 비, 북은 구름<\/b>이라고 말하기도 해요.<\/p>","w":{"w":"cards","items":[{"t":"꽹과리","sub":"천둥","d":"날카롭고 빠른 소리로 이끌어요.","p":"kkwaenggwari","pq":"꽹과리"},{"t":"징","sub":"바람","d":"길게 울려 감싸요.","p":"jing","pq":"징 악기"},{"t":"장구","sub":"비","d":"장단을 촘촘히 채워요.","p":"janggu","pq":"장구 악기"},{"t":"북","sub":"구름","d":"묵직하게 받쳐 줘요.","p":"buk","pq":"국악 북"}]}},{"h":"만드는 재료로 나누기(팔음)","p":"<p>옛날에는 악기를 만드는 재료에 따라 <b>금(쇠)·석(돌)·사(실)·죽(대나무)·포(박)·토(흙)·혁(가죽)·목(나무)<\/b> 여덟 가지로 나누기도 했어요. 예) 가야금 = 사(실), 대금 = 죽(대나무), 장구 = 혁(가죽).<\/p>"}],"quiz":[{"q":"활대로 줄을 문질러 소리 내는 국악기는?","o":["가야금","해금","거문고","장구"],"a":1},{"q":"술대로 줄을 내려치거나 뜯는 6줄 악기는?","o":["거문고","가야금","아쟁","해금"],"a":0},{"q":"가로로 부는 국악기는?","o":["단소","피리","대금","태평소"],"a":2},{"q":"사물놀이 악기가 아닌 것은?","o":["꽹과리","징","가야금","북"],"a":2},{"q":"사물놀이에서 연주를 이끄는 악기는?","o":["꽹과리","징","북","장구"],"a":0}],"music":[{"t":"「청성곡」","by":"대금 독주","why":"대금의 맑고 높은 소리를 느낄 수 있는 대표 독주곡이에요.","q":"대금 청성곡"},{"t":"「가야금 산조」","by":"가야금 독주","why":"느린 장단에서 빠른 장단으로 점점 빨라지며 가야금의 여러 소리를 들려줘요.","q":"가야금 산조"},{"t":"사물놀이","by":"꽹과리·징·장구·북","why":"네 악기가 주고받으며 점점 빨라지는 신나는 연주를 들어 보세요.","q":"사물놀이 연주"}],"sheet":[{"k":"write","q":"국악기를 소리 내는 방법에 따라 나눠 보세요: 가야금, 대금, 장구, 해금, 단소, 징","lines":3,"a":"줄(현악기): 가야금·해금 / 부는(관악기): 대금·단소 / 두드리는(타악기): 장구·징"},{"k":"match","q":"사물놀이 악기와 빗댄 자연을 이어 보세요.","l":["꽹과리","징","장구","북"],"r":["구름","비","천둥","바람"],"a":"꽹과리-천둥, 징-바람, 장구-비, 북-구름"},{"k":"choice","q":"줄이 2개이고 활대로 문지르는 악기는?","o":["해금","가야금","거문고"],"a":0},{"k":"write","q":"가장 마음에 드는 국악기와 그 까닭을 써 보세요.","lines":2}],"sum":["줄 악기: <b>가야금<\/b>(12줄, 뜯기) · <b>거문고<\/b>(6줄, 술대) · <b>해금<\/b>(2줄, 활) · 아쟁","부는 악기: <b>대금<\/b>(가로) · 소금 · <b>단소<\/b> · <b>피리<\/b> · 태평소","두드리는 악기: 장구 · 북 · 꽹과리 · 징","<b>사물놀이<\/b> = 꽹과리·징·장구·북"],"pics":{"ajaeng":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(-14 80 64)\"><path d=\"M24,46 C14,48 10,50 6,52 M24,74 C14,72 10,70 6,68\" fill=\"none\" stroke-width=\"1.2\"/><rect x=\"22\" y=\"44\" width=\"124\" height=\"32\" rx=\"8\" fill=\"#7A4A22\"/><rect x=\"132\" y=\"44\" width=\"16\" height=\"32\" rx=\"6\" fill=\"#7A4A22\"/><rect x=\"22\" y=\"44\" width=\"10\" height=\"32\" rx=\"4\" fill=\"#7A4A22\"/><path d=\"M8,54.8 L30,47 L136,47\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M8,56.3 L30,50.7 L136,50.7\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M8,57.8 L30,54.4 L136,54.4\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M8,59.3 L30,58.1 L136,58.1\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M8,60.7 L30,61.9 L136,61.9\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M8,62.2 L30,65.6 L136,65.6\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M8,63.7 L30,69.3 L136,69.3\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M8,65.2 L30,73 L136,73\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.6\"/><path d=\"M53.4,48.8 L56,45.2 L58.6,48.8 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M60.3,52.5 L62.9,48.9 L65.5,52.5 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M67.1,56.2 L69.7,52.6 L72.3,56.2 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M74,59.9 L76.6,56.3 L79.2,59.9 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M80.8,63.7 L83.4,60.1 L86,63.7 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M87.7,67.4 L90.3,63.8 L92.9,67.4 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M94.5,71.1 L97.1,67.5 L99.7,71.1 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M101.4,74.8 L104,71.2 L106.6,74.8 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><\/g><path d=\"M46,100 L110,16\" stroke-width=\"5\"/><path d=\"M46,100 L110,16\" stroke=\"#E7C36C\" stroke-width=\"2.6\"/><\/g><\/svg>","buk":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M62,22 L110,22 C124,22 132,40 132,62 C132,84 124,102 110,102 L62,102 Z\" fill=\"#C8453A\"/><ellipse cx=\"62\" cy=\"62\" rx=\"36\" ry=\"40\" fill=\"#F3C9A1\"/><ellipse cx=\"62\" cy=\"62\" rx=\"30\" ry=\"34\" fill=\"none\" stroke=\"#B5763A\" stroke-width=\"1.6\"/><circle cx=\"95\" cy=\"62\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"91.7\" cy=\"78.1\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"82.6\" cy=\"90.9\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"69.3\" cy=\"98.1\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"54.7\" cy=\"98.1\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"41.4\" cy=\"90.9\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"32.3\" cy=\"78.1\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"29\" cy=\"62\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"32.3\" cy=\"45.9\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"41.4\" cy=\"33.1\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"54.7\" cy=\"25.9\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"69.3\" cy=\"25.9\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"82.6\" cy=\"33.1\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"91.7\" cy=\"45.9\" r=\"1.4\" fill=\"#2A2140\" stroke-width=\"0\"/><path d=\"M100,24 C112,40 112,84 100,100\" fill=\"none\" stroke=\"#E7C36C\" stroke-width=\"3\"/><path d=\"M92,112 L146,74\" stroke-width=\"7\"/><path d=\"M92,112 L146,74\" stroke=\"#B5763A\" stroke-width=\"4\"/><\/g><\/svg>","daegeum":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(-10 80 60)\"><rect x=\"8\" y=\"53.0\" width=\"144\" height=\"14\" rx=\"5.6\" fill=\"#E7C36C\"/><path d=\"M30,53.0 L30,67.0\" stroke=\"#B5763A\" stroke-width=\"2\"/><path d=\"M62,53.0 L62,67.0\" stroke=\"#B5763A\" stroke-width=\"2\"/><path d=\"M96,53.0 L96,67.0\" stroke=\"#B5763A\" stroke-width=\"2\"/><path d=\"M128,53.0 L128,67.0\" stroke=\"#B5763A\" stroke-width=\"2\"/><circle cx=\"22\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"70\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"90\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"100\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"110\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"120\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"140\" cy=\"60\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><ellipse cx=\"48\" cy=\"60\" rx=\"4\" ry=\"3.4\" fill=\"#FFFDF8\" stroke-width=\"1.2\"/><\/g><\/g><\/svg>","danso":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M74,22 L86,14 L86,104 C86,107 74,107 74,104 Z\" fill=\"#E7C36C\"/><path d=\"M78,20 C78,26 82,26 82,17\" fill=\"#FFFDF8\" stroke-width=\"1.2\"/><path d=\"M74,40 L86,40\" stroke=\"#B5763A\" stroke-width=\"2\"/><path d=\"M74,72 L86,72\" stroke=\"#B5763A\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"52\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"62\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"82\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"92\" r=\"2.6\" fill=\"#2A2140\" stroke-width=\"0\"/><\/g><\/svg>","gayageum":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(-16 80 60)\"><path d=\"M24,46 C14,48 10,50 6,52 M24,74 C14,72 10,70 6,68\" fill=\"none\" stroke-width=\"1.2\"/><rect x=\"22\" y=\"44\" width=\"124\" height=\"32\" rx=\"8\" fill=\"#B5763A\"/><rect x=\"132\" y=\"44\" width=\"16\" height=\"32\" rx=\"6\" fill=\"#7A4A22\"/><rect x=\"22\" y=\"44\" width=\"10\" height=\"32\" rx=\"4\" fill=\"#7A4A22\"/><path d=\"M8,54.8 L30,47 L136,47\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,55.7 L30,49.4 L136,49.4\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,56.7 L30,51.7 L136,51.7\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,57.6 L30,54.1 L136,54.1\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,58.6 L30,56.5 L136,56.5\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,59.5 L30,58.8 L136,58.8\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,60.5 L30,61.2 L136,61.2\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,61.4 L30,63.5 L136,63.5\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,62.4 L30,65.9 L136,65.9\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,63.3 L30,68.3 L136,68.3\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,64.3 L30,70.6 L136,70.6\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M8,65.2 L30,73 L136,73\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"0.8\"/><path d=\"M53.4,48.8 L56,45.2 L58.6,48.8 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M57.8,51.2 L60.4,47.6 L63,51.2 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M62.1,53.5 L64.7,49.9 L67.3,53.5 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M66.5,55.9 L69.1,52.3 L71.7,55.9 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M70.9,58.3 L73.5,54.7 L76.1,58.3 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M75.2,60.6 L77.8,57 L80.4,60.6 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M79.6,63 L82.2,59.4 L84.8,63 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M83.9,65.3 L86.5,61.7 L89.1,65.3 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M88.3,67.7 L90.9,64.1 L93.5,67.7 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M92.7,70.1 L95.3,66.5 L97.9,70.1 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M97,72.4 L99.6,68.8 L102.2,72.4 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M101.4,74.8 L104,71.2 L106.6,74.8 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><\/g><\/g><\/svg>","geomungo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(-14 80 64)\"><path d=\"M24,46 C14,48 10,50 6,52 M24,74 C14,72 10,70 6,68\" fill=\"none\" stroke-width=\"1.2\"/><rect x=\"22\" y=\"44\" width=\"124\" height=\"32\" rx=\"8\" fill=\"#7A4A22\"/><rect x=\"132\" y=\"44\" width=\"16\" height=\"32\" rx=\"6\" fill=\"#7A4A22\"/><rect x=\"22\" y=\"44\" width=\"10\" height=\"32\" rx=\"4\" fill=\"#7A4A22\"/><path d=\"M8,54.8 L30,47 L136,47\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.2\"/><path d=\"M8,56.9 L30,52.2 L136,52.2\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.2\"/><path d=\"M8,59 L30,57.4 L136,57.4\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.2\"/><path d=\"M8,61 L30,62.6 L136,62.6\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.2\"/><path d=\"M8,63.1 L30,67.8 L136,67.8\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.2\"/><path d=\"M8,65.2 L30,73 L136,73\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"1.2\"/><rect x=\"44\" y=\"51\" width=\"4.0\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"52\" y=\"51\" width=\"3.9\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"60\" y=\"51\" width=\"3.7\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"68\" y=\"51\" width=\"3.5\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"76\" y=\"51\" width=\"3.4\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"84\" y=\"51\" width=\"3.2\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"92\" y=\"51\" width=\"3.1\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"100\" y=\"51\" width=\"3.0\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"108\" y=\"51\" width=\"2.8\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"116\" y=\"51\" width=\"2.7\" height=\"16\" rx=\"1\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M120.2,48.8 L122,45.2 L123.8,48.8 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M124.2,69.6 L126,66 L127.8,69.6 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><path d=\"M125.2,74.8 L127,71.2 L128.8,74.8 Z\" fill=\"#E7C36C\" stroke-width=\"1\"/><\/g><path d=\"M66,22 L118,6\" stroke=\"#2A2140\" stroke-width=\"5\"/><path d=\"M66,22 L118,6\" stroke=\"#E7C36C\" stroke-width=\"2.4\"/><\/g><\/svg>","haegeum":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,6 L80,92\" stroke-width=\"6\"/><path d=\"M80,6 L80,92\" stroke=\"#7A4A22\" stroke-width=\"3\"/><path d=\"M80,20 L94,20 M80,32 L94,32\" stroke-width=\"5\"/><path d=\"M80,20 L94,20 M80,32 L94,32\" stroke=\"#B5763A\" stroke-width=\"2.4\"/><path d=\"M84,22 L84,92 M88,34 L88,92\" stroke-width=\"1\"/><path d=\"M78,52 L90,52\" stroke=\"#C8453A\" stroke-width=\"2\"/><rect x=\"62\" y=\"88\" width=\"36\" height=\"22\" rx=\"6\" fill=\"#7A4A22\"/><ellipse cx=\"80\" cy=\"99\" rx=\"11\" ry=\"8\" fill=\"#F3C9A1\"/><path d=\"M86,92 L86,96\" stroke-width=\"1\"/><rect x=\"82\" y=\"95\" width=\"8\" height=\"3\" fill=\"#B5763A\" stroke-width=\"1\"/><path d=\"M24,64 C60,58 110,58 146,64\" fill=\"none\" stroke-width=\"5\"/><path d=\"M24,64 C60,58 110,58 146,64\" fill=\"none\" stroke=\"#B5763A\" stroke-width=\"2.4\"/><path d=\"M28,68 L142,68\" stroke=\"#FFFDF8\" stroke-width=\"2\"/><path d=\"M28,68 L24,64 M142,68 L146,64\" stroke-width=\"1.4\"/><path d=\"M84,58 L84,72 M88,58 L88,72\" stroke-width=\"1\"/><\/g><\/svg>","janggu":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M36,30 C56,34 70,54 80,56 C90,54 104,34 124,30 L124,90 C104,86 90,66 80,64 C70,66 56,86 36,90 Z\" fill=\"#C8453A\"/><path d=\"M34,34 L126,40.5\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,40.5 L126,34\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,47 L126,53.5\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,53.5 L126,47\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,60 L126,66.5\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,66.5 L126,60\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,73 L126,79.5\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,79.5 L126,73\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,86 L126,92.5\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><path d=\"M34,92.5 L126,86\" stroke=\"#3B6FB6\" stroke-width=\"1.4\"/><ellipse cx=\"32\" cy=\"60\" rx=\"10\" ry=\"36\" fill=\"#FFFDF8\"/><ellipse cx=\"32\" cy=\"60\" rx=\"5\" ry=\"24\" fill=\"none\" stroke-width=\"1.2\"/><ellipse cx=\"128\" cy=\"60\" rx=\"10\" ry=\"36\" fill=\"#FFFDF8\"/><ellipse cx=\"128\" cy=\"60\" rx=\"5\" ry=\"24\" fill=\"none\" stroke-width=\"1.2\"/><path d=\"M50,10 L100,4\" stroke-width=\"4\"/><path d=\"M50,10 L100,4\" stroke=\"#E7C36C\" stroke-width=\"2\"/><path d=\"M66,112 L116,104\" stroke-width=\"4\"/><path d=\"M66,112 L116,104\" stroke=\"#B5763A\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"112\" r=\"5\" fill=\"#B5763A\"/><\/g><\/svg>","jing":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M58,22 C58,8 82,8 82,22\" fill=\"none\" stroke=\"#C8453A\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"64\" r=\"46\" fill=\"#D9A441\"/><circle cx=\"70\" cy=\"64\" r=\"38\" fill=\"#E7C36C\" stroke-width=\"1.6\"/><circle cx=\"70\" cy=\"64\" r=\"10\" fill=\"#D9A441\" stroke-width=\"1.4\"/><path d=\"M48,48 C54,38 62,34 72,33\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"2.6\"/><path d=\"M118,84 L150,20\" stroke-width=\"6\"/><path d=\"M118,84 L150,20\" stroke=\"#B5763A\" stroke-width=\"3\"/><ellipse cx=\"116\" cy=\"90\" rx=\"10\" ry=\"12\" fill=\"#C8453A\"/><\/g><\/svg>","kkwaenggwari":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M66,22 C62,12 70,6 74,14 M74,22 C78,12 86,10 84,24\" fill=\"none\" stroke=\"#C8453A\" stroke-width=\"2.4\"/><circle cx=\"72\" cy=\"58\" r=\"34\" fill=\"#D9A441\"/><circle cx=\"72\" cy=\"58\" r=\"27\" fill=\"#E7C36C\" stroke-width=\"1.6\"/><path d=\"M58,46 C62,40 68,38 74,38\" fill=\"none\" stroke=\"#FFFDF8\" stroke-width=\"2.4\"/><path d=\"M100,104 L146,46\" stroke-width=\"5\"/><path d=\"M100,104 L146,46\" stroke=\"#B5763A\" stroke-width=\"2.4\"/><circle cx=\"96\" cy=\"108\" r=\"7\" fill=\"#B5763A\"/><\/g><\/svg>","piri":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"74\" y=\"36\" width=\"12\" height=\"74\" rx=\"4\" fill=\"#E7C36C\"/><path d=\"M74,58 L86,58\" stroke=\"#B5763A\" stroke-width=\"2\"/><path d=\"M74,86 L86,86\" stroke=\"#B5763A\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"46\" r=\"2.3\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"52\" r=\"2.3\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"64\" r=\"2.3\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"70\" r=\"2.3\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"76\" r=\"2.3\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"94\" r=\"2.3\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"80\" cy=\"100\" r=\"2.3\" fill=\"#2A2140\" stroke-width=\"0\"/><path d=\"M71,8 C71,6 89,6 89,8 L84,34 L76,34 Z\" fill=\"#B5763A\"/><rect x=\"75\" y=\"26\" width=\"10\" height=\"5\" fill=\"#C8453A\" stroke-width=\"1.4\"/><\/g><\/svg>","sogeum":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(-10 80 60)\"><rect x=\"32\" y=\"56.0\" width=\"96\" height=\"8\" rx=\"3.2\" fill=\"#E7C36C\"/><path d=\"M52,56.0 L52,64.0\" stroke=\"#B5763A\" stroke-width=\"2\"/><path d=\"M92,56.0 L92,64.0\" stroke=\"#B5763A\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"60\" r=\"1.8\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"74\" cy=\"60\" r=\"1.8\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"84\" cy=\"60\" r=\"1.8\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"94\" cy=\"60\" r=\"1.8\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"104\" cy=\"60\" r=\"1.8\" fill=\"#2A2140\" stroke-width=\"0\"/><circle cx=\"114\" cy=\"60\" r=\"1.8\" fill=\"#2A2140\" stroke-width=\"0\"/><\/g><\/g><\/svg>","taepyeongso":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(-14 80 60)\"><path d=\"M77,22 L83,22 L86,80 L74,80 Z\" fill=\"#7A4A22\"/><path d=\"M74,78 L86,78 C88,92 98,104 108,110 L52,110 C62,104 72,92 74,78 Z\" fill=\"#D9A441\"/><ellipse cx=\"80\" cy=\"110\" rx=\"28\" ry=\"4\" fill=\"#E7C36C\"/><circle cx=\"80\" cy=\"34\" r=\"2\" fill=\"#E7C36C\" stroke-width=\"1\"/><circle cx=\"80\" cy=\"42\" r=\"2\" fill=\"#E7C36C\" stroke-width=\"1\"/><circle cx=\"80\" cy=\"50\" r=\"2\" fill=\"#E7C36C\" stroke-width=\"1\"/><circle cx=\"80\" cy=\"58\" r=\"2\" fill=\"#E7C36C\" stroke-width=\"1\"/><circle cx=\"80\" cy=\"66\" r=\"2\" fill=\"#E7C36C\" stroke-width=\"1\"/><circle cx=\"80\" cy=\"72\" r=\"2\" fill=\"#E7C36C\" stroke-width=\"1\"/><rect x=\"76\" y=\"14\" width=\"8\" height=\"9\" rx=\"2\" fill=\"#D9A441\"/><ellipse cx=\"80\" cy=\"14\" rx=\"7\" ry=\"2.4\" fill=\"#D9A441\"/><path d=\"M78.5,12 L79,5 L81,5 L81.5,12\" fill=\"#E7C36C\" stroke-width=\"1.2\"/><\/g><\/g><\/svg>"}};
@@ -2989,7 +3096,7 @@ window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","t
     },
     cards: function (o) {
       return '<div class="mu-cards">' + o.items.map(function (it) {
-        return '<div class="mu-card' + (it.p ? ' haspic' : '') + '"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '>' + (it.p ? pic(it.p, it.t) : '') + '<b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.pq ? '<a class="mu-yt mu-ph" href="' + gim(it.pq) + '" target="_blank" rel="noopener">📷 사진 찾기</a>' : '') + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 소리 찾아 듣기</a>' : '') + '</div>';
+        return '<div class="mu-card' + (it.p ? ' haspic' : '') + '"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '>' + (it.p ? pic(it.p, it.t) : '') + '<b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.snd ? '<button type="button" class="mu-snd" data-snd="' + it.snd + '">▶ 진짜 소리</button>' : '') + (it.pq ? '<a class="mu-yt mu-ph" href="' + gim(it.pq) + '" target="_blank" rel="noopener">📷 사진 찾기</a>' : '') + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 소리 찾아 듣기</a>' : '') + '</div>';
       }).join('') + '</div>';
     },
     round: function (o) {
@@ -3144,7 +3251,7 @@ window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","t
   var LIB = '../lib/three.min.js', T, loading = null, LIVE = [], seen = typeof WeakSet === 'function' ? new WeakSet() : null;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var M3D = { janggu: janggu, buk: buk, kkwaenggwari: kkwaenggwari, jing: jing, gayageum: gayageum, geomungo: geomungo, haegeum: haegeum, ajaeng: ajaeng,
-    daegeum: daegeum, sogeum: sogeum, danso: danso, piri: piri, taepyeongso: taepyeongso };
+    daegeum: daegeum, sogeum: sogeum, danso: danso, piri: piri, taepyeongso: taepyeongso, orch: orch };
 
   function lib(cb) {
     if (window.THREE) return cb();
@@ -3403,6 +3510,125 @@ window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","t
     return { labels: [pin('서', p, 0.35, 1.8, 0), pin('동팔랑', p, 1.35, -1.25, 0)], floor: -1.6 };
   }
 
+  /* 오케스트라 자리(음악이론 20, 2026-12-16 밤): 무대 위 반원 자리 — 지휘자 앞 현악기, 그 뒤 목관, 금관, 맨 뒤 타악기(뒤로 갈수록 높은 단).
+     연주자를 누르면 그 악기, 지휘자를 누르면 모두 함께 소리(window.MUorch — 아래 소리 단추와 함께 씀). 소리 나는 무리는 빛나며 들썩임. */
+  function orch(g) {
+    var ORC = window.MUorch = window.MUorch || { hl: [] };
+    var CZ = 2.7, FAM = { str: 0xC98B4A, ww: 0x3E8E6B, br: 0xD4A325, pc: 0xC0503A },
+      wood = mat(0x8E5427, { roughness: 0.45 }), dark = mat(0x2A2140, { roughness: 0.7 }), skin = mat(0xE9C4A0, { roughness: 0.8 }),
+      gold = mat(0xE2B44A, { roughness: 0.28, metalness: 0.55 }), silver = mat(0xD8DCE4, { roughness: 0.25, metalness: 0.6 }),
+      black = mat(0x1E1A22, { roughness: 0.5 }), copper = mat(0xC7774A, { roughness: 0.3, metalness: 0.45 }), hide = mat(0xFFF6E2, { roughness: 0.85 }),
+      PL = [], cond = null;
+    function at(r, deg) { var a = deg * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r + CZ] }
+    function riser(r0, r1, h, a0, a1, c) {
+      var sh = new T.Shape(), A0 = (a0 - 90) * Math.PI / 180, A1 = (a1 - 90) * Math.PI / 180;
+      sh.absarc(0, 0, r1, A0, A1, false); sh.absarc(0, 0, r0, A1, A0, true);
+      var m = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 40 }), mat(c, { roughness: 0.7 }));
+      m.rotation.x = Math.PI / 2; m.position.set(0, h, CZ); g.add(m);
+    }
+    /* 연주자 한 명: 의자·몸·머리 + 악기 모양. sit=false면 서서 연주 */
+    function man(sec, ins, r, deg, y) {
+      var p = at(r, deg), w = new T.Group(), body = mat(FAM[sec], { roughness: 0.6 }), sit = !/cb|timp|bd|cym/.test(ins), b0 = sit ? 0.3 : 0.05;
+      w.position.set(p[0], y, p[1]);
+      if (sit) {
+        var seat = new T.Mesh(new T.BoxGeometry(0.3, 0.05, 0.28), dark); seat.position.y = 0.26; w.add(seat);
+        var back = new T.Mesh(new T.BoxGeometry(0.3, 0.3, 0.04), dark); back.position.set(0, 0.42, 0.13); w.add(back);
+        [[-0.12, -0.11], [0.12, -0.11], [-0.12, 0.11], [0.12, 0.11]].forEach(function (q) { var l = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 0.26, 6), dark); l.position.set(q[0], 0.13, q[1]); w.add(l) });
+      }
+      var tor = new T.Mesh(new T.CylinderGeometry(0.11, 0.15, 0.42, 14), body); tor.position.y = b0 + 0.24; w.add(tor);
+      var head = new T.Mesh(new T.SphereGeometry(0.105, 16, 12), skin); head.position.y = b0 + 0.56; w.add(head);
+      var hair = new T.Mesh(new T.SphereGeometry(0.108, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), black); hair.position.y = b0 + 0.575; hair.rotation.x = 0.25; w.add(hair);
+      if (!sit) { [-0.06, 0.06].forEach(function (x) { var l = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.3, 8), black); l.position.set(x, 0.18, 0); w.add(l) }); tor.position.y = 0.5; head.position.y = 0.82; hair.position.y = 0.835 }
+      var hy = head.position.y;
+      function add(geo, m, x, yy, z, rx, ry, rz) { var o = new T.Mesh(geo, m); o.position.set(x, yy, z); o.rotation.set(rx || 0, ry || 0, rz || 0); w.add(o); return o }
+      if (ins === 'vln' || ins === 'vla') {
+        var s = ins === 'vla' ? 1.15 : 1, v = add(new T.SphereGeometry(0.1, 14, 10), wood, -0.12, hy - 0.12, -0.08, 0, 0, 0.5); v.scale.set(0.75 * s, 0.4 * s, 1.15 * s);
+        add(new T.CylinderGeometry(0.006, 0.006, 0.42, 4), dark, 0.08, hy - 0.16, -0.16, 1.2, 0, 1.1);
+      } else if (ins === 'vc') {
+        var c = add(new T.SphereGeometry(0.16, 16, 12), wood, 0, 0.42, -0.2); c.scale.set(0.8, 1.45, 0.45);
+        add(new T.CylinderGeometry(0.012, 0.012, 0.36, 6), dark, 0, 0.78, -0.2);
+      } else if (ins === 'cb') {
+        var d = add(new T.SphereGeometry(0.2, 16, 12), wood, 0.08, 0.52, -0.2); d.scale.set(0.85, 1.75, 0.45);
+        add(new T.CylinderGeometry(0.014, 0.014, 0.5, 6), dark, 0.08, 1.06, -0.2);
+      } else if (ins === 'fl') add(new T.CylinderGeometry(0.014, 0.014, 0.5, 8), silver, 0.16, hy - 0.08, -0.1, 0, 0, Math.PI / 2 - 0.15);
+      else if (ins === 'ob' || ins === 'cl') { add(new T.CylinderGeometry(0.018, 0.03, 0.4, 8), black, 0, hy - 0.22, -0.2, 0.55) }
+      else if (ins === 'bn') add(new T.CylinderGeometry(0.035, 0.035, 0.75, 10), wood, 0.1, hy - 0.18, -0.12, 0.2, 0, -0.25);
+      else if (ins === 'hn') { add(new T.TorusGeometry(0.13, 0.03, 8, 24), gold, 0.12, hy - 0.3, -0.12, 0, 1.2); add(new T.ConeGeometry(0.08, 0.14, 14, 1, true), gold, 0.24, hy - 0.36, -0.02, 0, 0, -1.2) }
+      else if (ins === 'tp') { add(new T.CylinderGeometry(0.02, 0.02, 0.3, 8), gold, 0, hy - 0.04, -0.26, Math.PI / 2 - 0.2); add(new T.ConeGeometry(0.06, 0.1, 14, 1, true), gold, 0, hy - 0.08, -0.44, -Math.PI / 2 - 0.2) }
+      else if (ins === 'tb') { add(new T.CylinderGeometry(0.02, 0.02, 0.6, 8), gold, 0, hy - 0.12, -0.38, Math.PI / 2 - 0.3); add(new T.ConeGeometry(0.08, 0.14, 14, 1, true), gold, 0, hy - 0.2, -0.7, -Math.PI / 2 - 0.3) }
+      else if (ins === 'tu') { add(new T.CylinderGeometry(0.07, 0.11, 0.5, 14), gold, 0.02, 0.6, -0.18); add(new T.ConeGeometry(0.17, 0.2, 18, 1, true), gold, 0.02, 0.92, -0.18, Math.PI) }
+      else if (ins === 'timp') {
+        [[-0.36, -0.36, 0.3], [0, -0.48, 0.34], [0.36, -0.36, 0.3]].forEach(function (q) {
+          var k = add(new T.SphereGeometry(q[2], 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), copper, q[0], 0.62, q[1]); k.material.side = T.DoubleSide;
+          add(new T.CylinderGeometry(q[2], q[2], 0.02, 24), hide, q[0], 0.63, q[1]);
+          add(new T.CylinderGeometry(0.02, 0.02, 0.3, 6), dark, q[0], 0.17, q[1]);
+        });
+      } else if (ins === 'bd') {
+        add(new T.CylinderGeometry(0.34, 0.34, 0.24, 24), mat(0xF2E7D3, { roughness: 0.8 }), 0, 0.52, -0.38, 0, 0, Math.PI / 2);
+        add(new T.TorusGeometry(0.34, 0.025, 8, 28), mat(FAM.pc), 0.12, 0.52, -0.38, 0, Math.PI / 2); add(new T.TorusGeometry(0.34, 0.025, 8, 28), mat(FAM.pc), -0.12, 0.52, -0.38, 0, Math.PI / 2);
+      } else if (ins === 'cym') {
+        [-0.2, 0.2].forEach(function (x) { add(new T.CylinderGeometry(0.17, 0.17, 0.012, 24), gold, x, 0.75, -0.18, 0, 0, Math.PI / 2 + (x > 0 ? -0.3 : 0.3)) });
+      }
+      w.lookAt(0, y, CZ); /* 지휘자 쪽 보기 */
+      w.rotation.y += Math.PI;
+      w.userData.pick = { sec: sec, ins: ins }; w.userData.y = y; w.userData.mats = [body];
+      g.add(w); PL.push(w); return w;
+    }
+    /* 무대·단 */
+    var stage = new T.Mesh(new T.CylinderGeometry(6.6, 6.7, 0.18, 72, 1, false, Math.PI / 2, Math.PI), mat(0xC9955E, { roughness: 0.6 }));
+    stage.position.set(0, -0.09, CZ); g.add(stage);
+    var apron = new T.Mesh(new T.BoxGeometry(13.4, 0.18, 0.8), mat(0xC9955E, { roughness: 0.6 })); apron.position.set(0, -0.09, CZ + 0.4); g.add(apron);
+    riser(2.95, 3.85, 0.18, -52, 52, 0xB98450); riser(3.85, 4.85, 0.36, -62, 62, 0xAE7A47); riser(4.85, 6.0, 0.54, -50, 50, 0xA2703F);
+    /* 현악기: 앞 두 줄(왼쪽 바이올린 → 비올라 → 첼로, 오른쪽 끝 콘트라베이스) */
+    [['vln', -74], ['vln', -54], ['vln', -34], ['vln', -14], ['vla', 8], ['vla', 28], ['vc', 50], ['vc', 72]].forEach(function (q) { man('str', q[0], 1.75, q[1], 0) });
+    [['vln', -70], ['vln', -54], ['vln', -38], ['vln', -22], ['vla', -4], ['vla', 12], ['vc', 30], ['vc', 46], ['cb', 64], ['cb', 78]].forEach(function (q) { man('str', q[0], 2.5, q[1], 0) });
+    /* 목관: 플루트·오보에 / 클라리넷·바순 */
+    [['fl', -36], ['fl', -24], ['ob', -12], ['ob', 0], ['cl', 12], ['cl', 24], ['bn', 36], ['bn', 47]].forEach(function (q) { man('ww', q[0], 3.4, q[1], 0.18) });
+    /* 금관: 왼쪽 호른, 가운데 트럼펫, 오른쪽 트롬본·튜바 */
+    [['hn', -54], ['hn', -44], ['hn', -34], ['tp', -14], ['tp', -4], ['tp', 6], ['tb', 22], ['tb', 32], ['tb', 42], ['tu', 54]].forEach(function (q) { man('br', q[0], 4.35, q[1], 0.36) });
+    /* 타악기: 큰북 · 팀파니 · 심벌즈 */
+    man('pc', 'bd', 5.45, -26, 0.54); man('pc', 'timp', 5.45, 0, 0.54); man('pc', 'cym', 5.45, 26, 0.54);
+    /* 지휘자: 지휘대 위, 관객을 등지고 섬 */
+    cond = new T.Group(); cond.position.set(0, 0, CZ);
+    var pod = new T.Mesh(new T.BoxGeometry(0.62, 0.2, 0.62), mat(0x6B3F86, { roughness: 0.55 })); pod.position.y = 0.1; cond.add(pod);
+    var cb2 = mat(0x2A2140, { roughness: 0.55 });
+    [-0.07, 0.07].forEach(function (x) { var l = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 0.36, 8), black); l.position.set(x, 0.38, 0); cond.add(l) });
+    var ct = new T.Mesh(new T.CylinderGeometry(0.13, 0.17, 0.5, 14), cb2); ct.position.y = 0.8; cond.add(ct);
+    var ch = new T.Mesh(new T.SphereGeometry(0.12, 16, 12), skin); ch.position.y = 1.16; cond.add(ch);
+    var chh = new T.Mesh(new T.SphereGeometry(0.124, 16, 8, 0, Math.PI * 2, 0, Math.PI / 1.6), black); chh.position.y = 1.17; chh.rotation.x = -0.3; cond.add(chh);
+    var arm = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.4, 8), cb2); arm.position.set(0.2, 1.0, -0.12); arm.rotation.set(-0.9, 0, -0.5); cond.add(arm);
+    var baton = new T.Mesh(new T.CylinderGeometry(0.006, 0.01, 0.38, 6), mat(0xFFFFFF)); baton.position.set(0.3, 1.2, -0.36); baton.rotation.set(-1.0, 0, -0.4); cond.add(baton);
+    cond.userData.pick = { sec: 'all' }; g.add(cond);
+
+    /* 소리 나는 동안 빛나고 들썩이기 */
+    var on = null, sts = [];
+    function hi(x) {
+      on = x;
+      PL.forEach(function (w) {
+        var p = w.userData.pick, lit = x && (x.sec === 'all' || (p.sec === x.sec && (!x.ins || x.ins === p.ins)));
+        w.userData.lit = !!lit; w.userData.mats[0].emissive.setHex(lit ? FAM[p.sec] : 0); w.userData.mats[0].emissiveIntensity = lit ? 0.9 : 0; w.scale.setScalar(lit ? 1.12 : 1);
+        if (!lit) w.position.y = w.userData.y;
+      });
+      sts.forEach(function (o) { o.st.dirty = true; o.st.anim = x ? bob : null; o.kick() });
+    }
+    function bob(now) {
+      var t = now / 1000;
+      PL.forEach(function (w, i) { if (w.userData.lit) w.position.y = w.userData.y + Math.abs(Math.sin(t * 5 + i * 0.7)) * 0.05 });
+      baton.rotation.z = -0.4 + Math.sin(t * 4) * 0.35;
+      return !!on;
+    }
+    ORC.hl.push(hi);
+    return {
+      labels: [['현악기', at(2.1, -48)[0], 1.05, at(2.1, -48)[1]], ['목관악기', 0, 1.25, at(3.4, 0)[1]], ['금관악기', at(4.35, -44)[0], 1.5, at(4.35, -44)[1]],
+        ['타악기', 0, 1.75, at(5.45, 0)[1]], ['지휘자', 0, 1.55, CZ]],
+      floor: null, cam: [0, 5.6, 9.4], look: [0, 0.35, -0.35], spin: false, ry: 0, rx: 0, ryLim: 0.7, rxLim: [-0.15, 0.25],
+      hint: '누르면 소리 · 끌어서 돌려 보기',
+      fov: function (a) { return Math.max(28, 2 * Math.atan(Math.tan(23.5 * Math.PI / 180) / a) * 180 / Math.PI) }, /* 좁은 화면에서도 양 끝이 보이게 */
+      pick: function (p) { if (ORC.play) ORC.play(p.sec, p.ins) },
+      live: function (st, kick) { sts.push({ st: st, kick: kick }) }
+    };
+  }
+
   function shadow(y) {
     var c = document.createElement('canvas'); c.width = c.height = 64;
     var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 32);
@@ -3411,21 +3637,30 @@ window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","t
     m.rotation.x = -Math.PI / 2; m.position.y = y; return m;
   }
 
+  /* 그리는 판(WebGL)은 쪽 전체에서 하나만 만들어 함께 씀: 브라우저가 한 쪽에 여는 WebGL 판 수에 한도가 있어(휴대폰은 더 적음)
+     그림마다 하나씩 열면 국악기 13개 쪽에서 먼저 연 그림이 하얗게 사라짐. 각 그림 칸에는 보통 캔버스를 두고 그린 결과를 옮겨 그림. */
+  var R = null;
+  function rend() {
+    if (R) return R;
+    try { R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' }) } catch (e) { return null }
+    if (!R.getContext()) { R = null; return null }
+    R.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R = null; LIVE.forEach(function (st) { st.dirty = true }) });
+    return R;
+  }
   function mount(box) {
-    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r;
-    try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
-    if (!r.getContext()) return;
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r = rend(), c2 = cv.getContext('2d');
+    if (!r || !c2) return;
     var sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 4 / 3, 0.1, 50), g = new T.Group();
     sc.add(new T.HemisphereLight(0xFFFFFF, 0xCDB8F0, 2.3));
     var sun = new T.DirectionalLight(0xFFFFFF, 2.5); sun.position.set(-3, 5, 4); sc.add(sun);
     var back = new T.DirectionalLight(0xFFE9C4, 0.8); back.position.set(4, 2, -3); sc.add(back);
-    var info = M3D[k](g); sc.add(g); sc.add(shadow(info.floor));
-    cam.position.set(1.5, 2.9, 10.6); cam.lookAt(0, -0.3, 0);
+    var info = M3D[k](g); sc.add(g); if (info.floor != null) sc.add(shadow(info.floor));
+    var cp = info.cam || [1.5, 2.9, 10.6], lk = info.look || [0, -0.3, 0]; cam.position.set(cp[0], cp[1], cp[2]); cam.lookAt(lk[0], lk[1], lk[2]);
     var tags = info.labels.map(function (l) { var s = document.createElement('span'); s.className = 'p3-tag'; s.textContent = l[0]; box.appendChild(s); return { el: s, p: new T.Vector3(l[1], l[2], l[3]) } });
-    var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = '↔ 끌어서 돌려 보기'; box.appendChild(hint);
+    var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = info.hint || '↔ 끌어서 돌려 보기'; box.appendChild(hint);
     box.insertBefore(cv, box.firstChild); box.classList.add('is3d');
-    var st = { box: box, r: r, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm, ry: -0.35, rx: 0.08, w: 0, h: 0, last: 0, dirty: true };
+    var st = { box: box, cv: cv, c2: c2, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm && info.spin !== false, ry: info.ry == null ? -0.35 : info.ry, rx: info.rx == null ? 0.08 : info.rx, w: 0, h: 0, last: 0, dirty: true, anim: null, fov: info.fov };
+    var yl = info.ryLim || 99, xl = info.rxLim || [-0.45, 0.6];
     g.rotation.set(st.rx, st.ry, 0);
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, ry: st.ry, rx: st.rx, id: e.pointerId, moved: false } });
@@ -3434,23 +3669,40 @@ window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","t
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
       if (!drag.moved) { drag.moved = true; try { cv.setPointerCapture(e.pointerId) } catch (er) {} st.spin = false; hint.style.opacity = 0; box.classList.add('grab') }
-      st.ry = drag.ry + dx * 0.012; st.rx = Math.max(-0.45, Math.min(0.6, drag.rx + dy * 0.008)); st.dirty = true; kick(st);
+      st.ry = Math.max(-yl, Math.min(yl, drag.ry + dx * 0.012)); st.rx = Math.max(xl[0], Math.min(xl[1], drag.rx + dy * 0.008)); st.dirty = true; kick(st);
     });
-    var up = function () { drag = null; box.classList.remove('grab') };
+    /* 누를 수 있는 입체 그림(오케스트라): 끌지 않고 누르면 그 자리의 물체를 info.pick에 알려 줌 */
+    function hit(e) {
+      var rc = cv.getBoundingClientRect(), v = new T.Vector2((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1), ray = new T.Raycaster();
+      g.updateMatrixWorld(); ray.setFromCamera(v, cam); var h = ray.intersectObjects(g.children, true);
+      for (var i = 0; i < h.length; i++) { var o = h[i].object; while (o && !o.userData.pick) o = o.parent; if (o) return o.userData.pick }
+      return null;
+    }
+    if (info.pick) cv.addEventListener('pointermove', function (e) { if (!drag && e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'pointer' : '' });
+    var up = function (e) {
+      if (drag && drag.moved) box._drag = Date.now();
+      else if (drag && info.pick && e && e.type === 'pointerup') { var p = hit(e); if (p) info.pick(p) }
+      drag = null; box.classList.remove('grab');
+    };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    if (info.live) info.live(st, function () { kick() });
     LIVE.push(st); vis.observe(box); kick(st);
   }
 
   function size(st) {
-    var w = st.box.clientWidth, h = st.box.querySelector('canvas').clientHeight;
-    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.r.setSize(w, h, false); st.cam.aspect = w / h; st.cam.fov = w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
+    var w = st.box.clientWidth, h = st.cv.clientHeight, pr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.cv.width = Math.round(w * pr); st.cv.height = Math.round(h * pr); st.cam.aspect = w / h; st.cam.fov = st.fov ? st.fov(w / h) : w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
   }
   function draw(st, now) {
     size(st);
     if (st.spin) { st.ry += Math.min(now - (st.last || now), 50) * 0.00035; st.dirty = true }
+    if (st.anim) { if (st.anim(now) === false) st.anim = null; st.dirty = true }
     st.last = now;
     if (!st.dirty) return;
-    st.g.rotation.set(st.rx, st.ry, 0); st.r.render(st.sc, st.cam); st.dirty = false;
+    var r = rend(); if (!r || !st.w) return;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(st.w, st.h, false);
+    st.g.rotation.set(st.rx, st.ry, 0); r.render(st.sc, st.cam); st.dirty = false;
+    st.c2.clearRect(0, 0, st.cv.width, st.cv.height); st.c2.drawImage(r.domElement, 0, 0, st.cv.width, st.cv.height);
     st.g.updateMatrixWorld();
     st.tags.forEach(function (t) {
       var v = t.p.clone().applyMatrix4(st.g.matrixWorld).project(st.cam);
@@ -3462,8 +3714,8 @@ window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","t
   function loop(now) {
     raf = 0; var more = false;
     LIVE = LIVE.filter(function (st) {
-      if (!document.body.contains(st.box)) { st.r.dispose(); st.r.forceContextLoss && st.r.forceContextLoss(); return false }
-      if (st.on && !document.hidden) { draw(st, now); if (st.spin) more = true }
+      if (!document.body.contains(st.box)) return false;
+      if (st.on && !document.hidden) { draw(st, now); if (st.spin || st.anim) more = true }
       return true;
     });
     if (more) kick();
@@ -3485,6 +3737,121 @@ window.MT={"no":"17","slug":"korean-instruments","area":"국악","ico":"🪕","t
   if (window.MutationObserver) new MutationObserver(function () { scan() }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('visibilitychange', function () { LIVE.forEach(function (st) { st.last = 0; st.dirty = true }); kick() });
   window.addEventListener('resize', kick);
+})();
+
+// 악기 카드 크게 보기(2026-12-16): 그림 있는 카드를 누르면 가운데에 크게 떠요
+(function () {
+  var ov = null, last = null;
+  function close() { if (!ov) return; ov.remove(); ov = null; document.body.classList.remove('mu-popon'); if (last) try { last.focus() } catch (e) {} }
+  function open(card) {
+    close(); last = card;
+    var sv = card.querySelector('.mu-pic>svg'), pc = card.querySelector('.mu-pic');
+    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic'; body.style.cssText = card.getAttribute('style') || '';
+    var html = '';
+    if (sv) html += '<span class="mu-pic" data-k="' + pc.getAttribute('data-k') + '" role="img" aria-label="' + (pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>';
+    [].forEach.call(card.children, function (c) { if (!c.classList.contains('mu-pic')) html += c.outerHTML });
+    body.innerHTML = html;
+    ov = document.createElement('div'); ov.className = 'mu-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var t = card.querySelector('b'); ov.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'mu-popx'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
+    body.insertBefore(x, body.firstChild); ov.appendChild(body); document.body.appendChild(ov);
+    document.body.classList.add('mu-popon'); x.onclick = close;
+    ov.addEventListener('click', function (e) { if (e.target === ov) close() });
+    x.focus();
+  }
+  function prep() {
+    document.querySelectorAll('.mu-card.haspic:not([data-pop])').forEach(function (c) {
+      if (c.closest('#slides') || c.closest('.mu-pop')) return;
+      c.setAttribute('data-pop', '1'); c.tabIndex = 0; c.setAttribute('role', 'button');
+      var t = c.querySelector('b'); c.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.mu-card[data-pop]'); if (!c || e.target.closest('a, button')) return;
+    var pc = c.querySelector('.mu-pic'); if (pc && pc._drag && Date.now() - pc._drag < 500) return;
+    open(c);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ov && e.key === 'Escape') { close(); return }
+    var c = document.activeElement; if (c && c.matches && c.matches('.mu-card[data-pop]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c) }
+  });
+  prep(); if (window.MutationObserver) new MutationObserver(prep).observe(document.body, { childList: true, subtree: true });
+})();
+
+// 오케스트라 진짜 소리(2026-12-16 밤): 악기 무리 단추(음악이론 20 자리 그림 밑) · 서양 악기 카드의 ▶ 진짜 소리(19). 녹음은 VSCO 2 CE(CC0, ../lib/orch/)
+(function () {
+  if (!window.MU || !MU.inst) return;
+  var ORC = window.MUorch = window.MUorch || { hl: [] };
+  var NAME = { vln: '바이올린', vla: '비올라', vc: '첼로', cb: '콘트라베이스', hp: '하프', fl: '플루트', ob: '오보에', cl: '클라리넷', bn: '바순', hn: '호른', tp: '트럼펫', tb: '트롬본', tu: '튜바',
+    timp: '팀파니', bd: '큰북', sn: '작은북', cym: '심벌즈', tri: '트라이앵글', xy: '실로폰' };
+  var SEC = { str: ['현악기', ['vln', 'vla', 'vc', 'cb']], ww: ['목관악기', ['fl', 'ob', 'cl', 'bn']], br: ['금관악기', ['hn', 'tp', 'tb', 'tu']], pc: ['타악기', ['timp', 'bd', 'cym', 'tri']] };
+  var SEMI = { vln: 2, vc: -2, cb: 1, ob: -2, tp: -2 }; /* 함께 울릴 때 바장조 화음(파·라·도)이 되도록 반음 옮김 */
+  var OF = {}; Object.keys(SEC).forEach(function (s) { SEC[s][1].forEach(function (k) { OF[k] = s }) });
+  function tune(sec) {
+    var ks = SEC[sec][1], L = [], t = ks.length * 1.05 + 0.15;
+    ks.forEach(function (k, i) { L.push({ k: k, at: i * 1.05, dur: 0.95, semi: SEMI[k] || 0, sec: sec, ins: k, name: NAME[k] }) });
+    if (sec === 'pc') L.push({ k: 'timp', at: t, dur: 2.4, vol: 0.8, sec: sec, name: '타악기 모두 함께' }, { k: 'bd', at: t, vol: 0.6 }, { k: 'cym', at: t, dur: 2.6, vol: 0.45 });
+    else ks.forEach(function (k, i) { L.push({ k: k, at: t, dur: 2.6, vol: 0.45, semi: SEMI[k] || 0, sec: sec, name: i ? '' : SEC[sec][0] + ' 모두 함께' }) });
+    return L;
+  }
+  function all() {
+    var L = [{ k: 'timp', at: 0, dur: 2.8, vol: 0.75, sec: 'all', name: '오케스트라 모두 함께' }, { k: 'cym', at: 0, dur: 2.8, vol: 0.35 }];
+    ['str', 'ww', 'br'].forEach(function (s) { SEC[s][1].forEach(function (k) { L.push({ k: k, at: 0, dur: 2.8, vol: 0.27, semi: SEMI[k] || 0 }) }) });
+    return L;
+  }
+  var cur = null;
+  function show(x, btn) {
+    if (x && !x.name) return;
+    document.querySelectorAll('.orch-now').forEach(function (e) { e.textContent = x ? '지금 소리: ' + x.name : '' });
+    ORC.hl.forEach(function (f) { f(x || null) });
+    if (!x && cur) { cur.classList.remove('on'); cur = null }
+  }
+  function go(L, btn) {
+    if (cur) cur.classList.remove('on');
+    cur = btn || null; if (cur) cur.classList.add('on');
+    MU.inst(L, function (x) { show(x) });
+  }
+  /* 3D 그림에서 누른 연주자(ins) 하나, 또는 무리 전체 */
+  ORC.play = function (sec, ins, btn) {
+    if (sec === 'all') return go(all(), btn);
+    if (ins) return go([{ k: ins, at: 0, dur: 2.4, sec: sec, ins: ins, name: NAME[ins] }], btn);
+    go(tune(sec), btn);
+  };
+  function snd(key) {
+    if (key === 'perc') return [{ k: 'sn', at: 0, dur: 0.8, name: '작은북' }, { k: 'bd', at: 0.85, dur: 0.8, name: '큰북' }, { k: 'cym', at: 1.7, dur: 1.3, name: '심벌즈' }, { k: 'tri', at: 3.0, dur: 2, name: '트라이앵글' }];
+    return [{ k: key, at: 0, dur: 2.6, name: NAME[key] }];
+  }
+
+  /* 음악이론 20: 납작한 자리 그림 위에 입체 그림 칸, 밑에 무리별 소리 단추 */
+  document.querySelectorAll('.orch').forEach(function (o) {
+    var box = document.createElement('div'); box.className = 'mu-pic orch3d'; box.setAttribute('data-k', 'orch');
+    box.setAttribute('role', 'img'); box.setAttribute('aria-label', '오케스트라 자리 입체 그림: 지휘자 앞부터 현악기, 목관악기, 금관악기, 타악기');
+    if (window.WebGLRenderingContext && window.IntersectionObserver) {
+      o.parentNode.insertBefore(box, o);
+      /* 입체 그림을 못 그리면(WebGL 판을 못 열거나 three.js를 못 불러옴) 빈 칸을 거두고 납작한 그림만 둠 */
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { if (!box.classList.contains('is3d')) box.remove() }, 9000) } });
+      io.observe(box);
+    }
+    var row = document.createElement('div'); row.className = 'orch-btns'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', '악기 무리 진짜 소리 듣기');
+    row.innerHTML = [['str', '바이올린·비올라·첼로·콘트라베이스'], ['ww', '플루트·오보에·클라리넷·바순'], ['br', '호른·트럼펫·트롬본·튜바'], ['pc', '팀파니·큰북·심벌즈·트라이앵글'], ['all', '지휘자 손짓에 맞춰 다 같이']].map(function (q) {
+      return '<button type="button" class="orch-b o-' + q[0] + '" data-sec="' + q[0] + '"><b>▶ ' + (q[0] === 'all' ? '모두 함께' : SEC[q[0]][0]) + '</b><span>' + q[1] + '</span></button>';
+    }).join('');
+    var now = document.createElement('p'); now.className = 'orch-now'; now.setAttribute('aria-live', 'polite');
+    o.parentNode.insertBefore(now, o.nextSibling); o.parentNode.insertBefore(row, o.nextSibling);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.orch-b, .mu-snd'); if (!b) return;
+    if (b.classList.contains('on')) { MU.stop(); show(null); return }
+    if (b.classList.contains('orch-b')) return ORC.play(b.getAttribute('data-sec'), null, b);
+    var k = b.getAttribute('data-snd');
+    if (k === 'pno') {
+      MU.stop(); if (cur) cur.classList.remove('on'); cur = null;
+      [60, 64, 67, 72].forEach(function (m, i) { setTimeout(function () { MU.playMidi(m, i < 3 ? 0.5 : 1.4) }, i * 380) });
+      setTimeout(function () { [60, 64, 67].forEach(function (m) { MU.playMidi(m, 1.6) }) }, 1600);
+      return;
+    }
+    go(snd(k), b);
+  });
 })();
 </script>
 <a id="hj-home" href="../../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
@@ -3547,18 +3914,20 @@ html:not(#hjm) body main>div.mu-top{
  background-image:radial-gradient(ellipse 60% 90% at 50% 120%,rgba(231,195,108,.2),transparent 100%);
  box-shadow:inset 0 -5px 0 rgba(231,195,108,.55),0 14px 30px -18px rgba(31,22,52,.6)}
 html:not(#hjm) body main>div.mu-top .mu-b{min-height:44px}
-html:not(#hjm) body main>div.mu-top>.mu-b.go{background:var(--mz-gold)!important;border-color:var(--mz-gold)!important;color:#1F1634!important;font-size:16px!important;padding:8px 18px!important;box-shadow:0 6px 16px -8px rgba(231,195,108,.8)}
+/* 위쪽 버튼(2026-12-16 유리 막대): 알약 모양 대신 둥근 네모, 활동지 버튼 셋은 반투명 한 줄 막대 */
+html:not(#hjm) body main>div.mu-top>.mu-b.go{background:linear-gradient(180deg,#F3D58A,#E2B85A)!important;border:0!important;color:#1F1634!important;font-size:16px!important;font-weight:800!important;border-radius:12px!important;min-height:48px;padding:0 22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -6px rgba(226,184,90,.7)}
 html:not(#hjm) body main>div.mu-top>.mu-b.go:hover{filter:brightness(1.06)}
-html:not(#hjm) body main>div.mu-top .mu-pg{border:1.5px dashed rgba(231,195,108,.5)!important;background:rgba(255,255,255,.03)}
-html:not(#hjm) body main>div.mu-top .mu-pg>b{color:#EADFC2!important}
-html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{background:rgba(255,255,255,.07)!important;border:1.5px solid rgba(255,247,230,.32)!important;color:var(--mz-cream)!important;font-size:15px!important}
-html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:focus-visible{border-color:var(--mz-gold)!important;background:rgba(231,195,108,.14)!important}
+html:not(#hjm) body main>div.mu-top .mu-pg{border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.06)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px!important;padding:4px!important;gap:0!important;min-height:48px;box-sizing:border-box}
+html:not(#hjm) body main>div.mu-top .mu-pg>b{display:inline-flex;align-items:center;height:24px;font-size:13px!important;font-weight:700;color:rgba(255,247,230,.6)!important;padding:0 12px 0 10px;margin:0;border-right:1px solid rgba(255,255,255,.14)}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{background:transparent!important;border:0!important;border-radius:10px!important;color:var(--mz-cream)!important;font-size:15px!important;font-weight:700!important;min-height:40px;padding:0 14px!important}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:focus-visible{background:rgba(255,255,255,.1)!important;color:#fff!important}
 html:not(#hjm) body main>div.mu-top .mu-b:focus-visible{outline:3px solid var(--mz-gold);outline-offset:2px}
 
-/* ---------- 차례 막대(좁은 화면) ---------- */
-html:not(#hjm) body :where(main,#slides) nav.mu-toc{border-bottom:1px solid var(--mz-line);background:color-mix(in srgb,var(--mz-page) 94%,transparent)}
-html:not(#hjm) body :where(main,#slides) nav.mu-toc a{background:var(--mz-paper);border:1.5px solid var(--mz-line2);color:var(--mz-ink);border-radius:10px;font-size:15px;padding:5px 12px}
-html:not(#hjm) body :where(main,#slides) nav.mu-toc a.on{background:var(--mz-stage);border-color:var(--mz-stage);color:var(--mz-cream)}
+/* 차례 막대(2026-12-16 유리 막대와 맞춤): 칸 테두리 없이 글자만, 지금 보는 곳은 금색 밑줄 */
+html:not(#hjm) body :where(main,#slides) nav.mu-toc{gap:28px;padding:0 4px;border-bottom:1.5px solid var(--mz-line);background:color-mix(in srgb,var(--mz-page) 94%,transparent)}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1.5px;color:var(--mz-soft);font-size:15px;padding:13px 2px 11px;transition:color .15s,border-color .15s}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a:hover{color:var(--mz-ink)}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a.on{background:transparent;color:var(--mz-ink);border-bottom-color:var(--mz-gold)}
 
 /* ---------- 막(단원) ---------- */
 html:not(#hjm) body main>section[id^="s"]{counter-increment:mzact;margin:38px 0 0}
@@ -3689,6 +4058,9 @@ html:not(#hjm)[data-theme="dark"] body :where(main,#slides) article.mu-sec{backg
 
 /* ---------- 휴대폰 ---------- */
 @media (max-width:620px){
+ html:not(#hjm) body :where(main,#slides) nav.mu-toc{gap:18px}
+ html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{padding:0 10px!important;font-size:14px!important}
+ html:not(#hjm) body main>div.mu-top .mu-pg>b{padding:0 8px 0 6px}
  html:not(#hjm) body main>:is(p.mu-area,h1,p.ls-by,p.sub,div.mu-top){padding-left:18px!important;padding-right:18px!important}
  html:not(#hjm) body main>p.mu-area{border-radius:18px 18px 0 0;padding-top:36px!important;font-size:14px!important;background-size:24px 22px,24px 24px,100% 11px,100% 11px,100% 100%}
  html:not(#hjm) body main>div.mu-top{border-radius:0 0 18px 18px;padding-bottom:20px!important}

@@ -57,7 +57,7 @@
     },
     cards: function (o) {
       return '<div class="mu-cards">' + o.items.map(function (it) {
-        return '<div class="mu-card' + (it.p ? ' haspic' : '') + '"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '>' + (it.p ? pic(it.p, it.t) : '') + '<b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.pq ? '<a class="mu-yt mu-ph" href="' + gim(it.pq) + '" target="_blank" rel="noopener">📷 사진 찾기</a>' : '') + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 소리 찾아 듣기</a>' : '') + '</div>';
+        return '<div class="mu-card' + (it.p ? ' haspic' : '') + '"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '>' + (it.p ? pic(it.p, it.t) : '') + '<b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.snd ? '<button type="button" class="mu-snd" data-snd="' + it.snd + '">▶ 진짜 소리</button>' : '') + (it.pq ? '<a class="mu-yt mu-ph" href="' + gim(it.pq) + '" target="_blank" rel="noopener">📷 사진 찾기</a>' : '') + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 소리 찾아 듣기</a>' : '') + '</div>';
       }).join('') + '</div>';
     },
     round: function (o) {
@@ -212,7 +212,7 @@
   var LIB = '../lib/three.min.js', T, loading = null, LIVE = [], seen = typeof WeakSet === 'function' ? new WeakSet() : null;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var M3D = { janggu: janggu, buk: buk, kkwaenggwari: kkwaenggwari, jing: jing, gayageum: gayageum, geomungo: geomungo, haegeum: haegeum, ajaeng: ajaeng,
-    daegeum: daegeum, sogeum: sogeum, danso: danso, piri: piri, taepyeongso: taepyeongso };
+    daegeum: daegeum, sogeum: sogeum, danso: danso, piri: piri, taepyeongso: taepyeongso, orch: orch };
 
   function lib(cb) {
     if (window.THREE) return cb();
@@ -471,6 +471,125 @@
     return { labels: [pin('서', p, 0.35, 1.8, 0), pin('동팔랑', p, 1.35, -1.25, 0)], floor: -1.6 };
   }
 
+  /* 오케스트라 자리(음악이론 20, 2026-12-16 밤): 무대 위 반원 자리 — 지휘자 앞 현악기, 그 뒤 목관, 금관, 맨 뒤 타악기(뒤로 갈수록 높은 단).
+     연주자를 누르면 그 악기, 지휘자를 누르면 모두 함께 소리(window.MUorch — 아래 소리 단추와 함께 씀). 소리 나는 무리는 빛나며 들썩임. */
+  function orch(g) {
+    var ORC = window.MUorch = window.MUorch || { hl: [] };
+    var CZ = 2.7, FAM = { str: 0xC98B4A, ww: 0x3E8E6B, br: 0xD4A325, pc: 0xC0503A },
+      wood = mat(0x8E5427, { roughness: 0.45 }), dark = mat(0x2A2140, { roughness: 0.7 }), skin = mat(0xE9C4A0, { roughness: 0.8 }),
+      gold = mat(0xE2B44A, { roughness: 0.28, metalness: 0.55 }), silver = mat(0xD8DCE4, { roughness: 0.25, metalness: 0.6 }),
+      black = mat(0x1E1A22, { roughness: 0.5 }), copper = mat(0xC7774A, { roughness: 0.3, metalness: 0.45 }), hide = mat(0xFFF6E2, { roughness: 0.85 }),
+      PL = [], cond = null;
+    function at(r, deg) { var a = deg * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r + CZ] }
+    function riser(r0, r1, h, a0, a1, c) {
+      var sh = new T.Shape(), A0 = (a0 - 90) * Math.PI / 180, A1 = (a1 - 90) * Math.PI / 180;
+      sh.absarc(0, 0, r1, A0, A1, false); sh.absarc(0, 0, r0, A1, A0, true);
+      var m = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 40 }), mat(c, { roughness: 0.7 }));
+      m.rotation.x = Math.PI / 2; m.position.set(0, h, CZ); g.add(m);
+    }
+    /* 연주자 한 명: 의자·몸·머리 + 악기 모양. sit=false면 서서 연주 */
+    function man(sec, ins, r, deg, y) {
+      var p = at(r, deg), w = new T.Group(), body = mat(FAM[sec], { roughness: 0.6 }), sit = !/cb|timp|bd|cym/.test(ins), b0 = sit ? 0.3 : 0.05;
+      w.position.set(p[0], y, p[1]);
+      if (sit) {
+        var seat = new T.Mesh(new T.BoxGeometry(0.3, 0.05, 0.28), dark); seat.position.y = 0.26; w.add(seat);
+        var back = new T.Mesh(new T.BoxGeometry(0.3, 0.3, 0.04), dark); back.position.set(0, 0.42, 0.13); w.add(back);
+        [[-0.12, -0.11], [0.12, -0.11], [-0.12, 0.11], [0.12, 0.11]].forEach(function (q) { var l = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 0.26, 6), dark); l.position.set(q[0], 0.13, q[1]); w.add(l) });
+      }
+      var tor = new T.Mesh(new T.CylinderGeometry(0.11, 0.15, 0.42, 14), body); tor.position.y = b0 + 0.24; w.add(tor);
+      var head = new T.Mesh(new T.SphereGeometry(0.105, 16, 12), skin); head.position.y = b0 + 0.56; w.add(head);
+      var hair = new T.Mesh(new T.SphereGeometry(0.108, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), black); hair.position.y = b0 + 0.575; hair.rotation.x = 0.25; w.add(hair);
+      if (!sit) { [-0.06, 0.06].forEach(function (x) { var l = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.3, 8), black); l.position.set(x, 0.18, 0); w.add(l) }); tor.position.y = 0.5; head.position.y = 0.82; hair.position.y = 0.835 }
+      var hy = head.position.y;
+      function add(geo, m, x, yy, z, rx, ry, rz) { var o = new T.Mesh(geo, m); o.position.set(x, yy, z); o.rotation.set(rx || 0, ry || 0, rz || 0); w.add(o); return o }
+      if (ins === 'vln' || ins === 'vla') {
+        var s = ins === 'vla' ? 1.15 : 1, v = add(new T.SphereGeometry(0.1, 14, 10), wood, -0.12, hy - 0.12, -0.08, 0, 0, 0.5); v.scale.set(0.75 * s, 0.4 * s, 1.15 * s);
+        add(new T.CylinderGeometry(0.006, 0.006, 0.42, 4), dark, 0.08, hy - 0.16, -0.16, 1.2, 0, 1.1);
+      } else if (ins === 'vc') {
+        var c = add(new T.SphereGeometry(0.16, 16, 12), wood, 0, 0.42, -0.2); c.scale.set(0.8, 1.45, 0.45);
+        add(new T.CylinderGeometry(0.012, 0.012, 0.36, 6), dark, 0, 0.78, -0.2);
+      } else if (ins === 'cb') {
+        var d = add(new T.SphereGeometry(0.2, 16, 12), wood, 0.08, 0.52, -0.2); d.scale.set(0.85, 1.75, 0.45);
+        add(new T.CylinderGeometry(0.014, 0.014, 0.5, 6), dark, 0.08, 1.06, -0.2);
+      } else if (ins === 'fl') add(new T.CylinderGeometry(0.014, 0.014, 0.5, 8), silver, 0.16, hy - 0.08, -0.1, 0, 0, Math.PI / 2 - 0.15);
+      else if (ins === 'ob' || ins === 'cl') { add(new T.CylinderGeometry(0.018, 0.03, 0.4, 8), black, 0, hy - 0.22, -0.2, 0.55) }
+      else if (ins === 'bn') add(new T.CylinderGeometry(0.035, 0.035, 0.75, 10), wood, 0.1, hy - 0.18, -0.12, 0.2, 0, -0.25);
+      else if (ins === 'hn') { add(new T.TorusGeometry(0.13, 0.03, 8, 24), gold, 0.12, hy - 0.3, -0.12, 0, 1.2); add(new T.ConeGeometry(0.08, 0.14, 14, 1, true), gold, 0.24, hy - 0.36, -0.02, 0, 0, -1.2) }
+      else if (ins === 'tp') { add(new T.CylinderGeometry(0.02, 0.02, 0.3, 8), gold, 0, hy - 0.04, -0.26, Math.PI / 2 - 0.2); add(new T.ConeGeometry(0.06, 0.1, 14, 1, true), gold, 0, hy - 0.08, -0.44, -Math.PI / 2 - 0.2) }
+      else if (ins === 'tb') { add(new T.CylinderGeometry(0.02, 0.02, 0.6, 8), gold, 0, hy - 0.12, -0.38, Math.PI / 2 - 0.3); add(new T.ConeGeometry(0.08, 0.14, 14, 1, true), gold, 0, hy - 0.2, -0.7, -Math.PI / 2 - 0.3) }
+      else if (ins === 'tu') { add(new T.CylinderGeometry(0.07, 0.11, 0.5, 14), gold, 0.02, 0.6, -0.18); add(new T.ConeGeometry(0.17, 0.2, 18, 1, true), gold, 0.02, 0.92, -0.18, Math.PI) }
+      else if (ins === 'timp') {
+        [[-0.36, -0.36, 0.3], [0, -0.48, 0.34], [0.36, -0.36, 0.3]].forEach(function (q) {
+          var k = add(new T.SphereGeometry(q[2], 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), copper, q[0], 0.62, q[1]); k.material.side = T.DoubleSide;
+          add(new T.CylinderGeometry(q[2], q[2], 0.02, 24), hide, q[0], 0.63, q[1]);
+          add(new T.CylinderGeometry(0.02, 0.02, 0.3, 6), dark, q[0], 0.17, q[1]);
+        });
+      } else if (ins === 'bd') {
+        add(new T.CylinderGeometry(0.34, 0.34, 0.24, 24), mat(0xF2E7D3, { roughness: 0.8 }), 0, 0.52, -0.38, 0, 0, Math.PI / 2);
+        add(new T.TorusGeometry(0.34, 0.025, 8, 28), mat(FAM.pc), 0.12, 0.52, -0.38, 0, Math.PI / 2); add(new T.TorusGeometry(0.34, 0.025, 8, 28), mat(FAM.pc), -0.12, 0.52, -0.38, 0, Math.PI / 2);
+      } else if (ins === 'cym') {
+        [-0.2, 0.2].forEach(function (x) { add(new T.CylinderGeometry(0.17, 0.17, 0.012, 24), gold, x, 0.75, -0.18, 0, 0, Math.PI / 2 + (x > 0 ? -0.3 : 0.3)) });
+      }
+      w.lookAt(0, y, CZ); /* 지휘자 쪽 보기 */
+      w.rotation.y += Math.PI;
+      w.userData.pick = { sec: sec, ins: ins }; w.userData.y = y; w.userData.mats = [body];
+      g.add(w); PL.push(w); return w;
+    }
+    /* 무대·단 */
+    var stage = new T.Mesh(new T.CylinderGeometry(6.6, 6.7, 0.18, 72, 1, false, Math.PI / 2, Math.PI), mat(0xC9955E, { roughness: 0.6 }));
+    stage.position.set(0, -0.09, CZ); g.add(stage);
+    var apron = new T.Mesh(new T.BoxGeometry(13.4, 0.18, 0.8), mat(0xC9955E, { roughness: 0.6 })); apron.position.set(0, -0.09, CZ + 0.4); g.add(apron);
+    riser(2.95, 3.85, 0.18, -52, 52, 0xB98450); riser(3.85, 4.85, 0.36, -62, 62, 0xAE7A47); riser(4.85, 6.0, 0.54, -50, 50, 0xA2703F);
+    /* 현악기: 앞 두 줄(왼쪽 바이올린 → 비올라 → 첼로, 오른쪽 끝 콘트라베이스) */
+    [['vln', -74], ['vln', -54], ['vln', -34], ['vln', -14], ['vla', 8], ['vla', 28], ['vc', 50], ['vc', 72]].forEach(function (q) { man('str', q[0], 1.75, q[1], 0) });
+    [['vln', -70], ['vln', -54], ['vln', -38], ['vln', -22], ['vla', -4], ['vla', 12], ['vc', 30], ['vc', 46], ['cb', 64], ['cb', 78]].forEach(function (q) { man('str', q[0], 2.5, q[1], 0) });
+    /* 목관: 플루트·오보에 / 클라리넷·바순 */
+    [['fl', -36], ['fl', -24], ['ob', -12], ['ob', 0], ['cl', 12], ['cl', 24], ['bn', 36], ['bn', 47]].forEach(function (q) { man('ww', q[0], 3.4, q[1], 0.18) });
+    /* 금관: 왼쪽 호른, 가운데 트럼펫, 오른쪽 트롬본·튜바 */
+    [['hn', -54], ['hn', -44], ['hn', -34], ['tp', -14], ['tp', -4], ['tp', 6], ['tb', 22], ['tb', 32], ['tb', 42], ['tu', 54]].forEach(function (q) { man('br', q[0], 4.35, q[1], 0.36) });
+    /* 타악기: 큰북 · 팀파니 · 심벌즈 */
+    man('pc', 'bd', 5.45, -26, 0.54); man('pc', 'timp', 5.45, 0, 0.54); man('pc', 'cym', 5.45, 26, 0.54);
+    /* 지휘자: 지휘대 위, 관객을 등지고 섬 */
+    cond = new T.Group(); cond.position.set(0, 0, CZ);
+    var pod = new T.Mesh(new T.BoxGeometry(0.62, 0.2, 0.62), mat(0x6B3F86, { roughness: 0.55 })); pod.position.y = 0.1; cond.add(pod);
+    var cb2 = mat(0x2A2140, { roughness: 0.55 });
+    [-0.07, 0.07].forEach(function (x) { var l = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 0.36, 8), black); l.position.set(x, 0.38, 0); cond.add(l) });
+    var ct = new T.Mesh(new T.CylinderGeometry(0.13, 0.17, 0.5, 14), cb2); ct.position.y = 0.8; cond.add(ct);
+    var ch = new T.Mesh(new T.SphereGeometry(0.12, 16, 12), skin); ch.position.y = 1.16; cond.add(ch);
+    var chh = new T.Mesh(new T.SphereGeometry(0.124, 16, 8, 0, Math.PI * 2, 0, Math.PI / 1.6), black); chh.position.y = 1.17; chh.rotation.x = -0.3; cond.add(chh);
+    var arm = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.4, 8), cb2); arm.position.set(0.2, 1.0, -0.12); arm.rotation.set(-0.9, 0, -0.5); cond.add(arm);
+    var baton = new T.Mesh(new T.CylinderGeometry(0.006, 0.01, 0.38, 6), mat(0xFFFFFF)); baton.position.set(0.3, 1.2, -0.36); baton.rotation.set(-1.0, 0, -0.4); cond.add(baton);
+    cond.userData.pick = { sec: 'all' }; g.add(cond);
+
+    /* 소리 나는 동안 빛나고 들썩이기 */
+    var on = null, sts = [];
+    function hi(x) {
+      on = x;
+      PL.forEach(function (w) {
+        var p = w.userData.pick, lit = x && (x.sec === 'all' || (p.sec === x.sec && (!x.ins || x.ins === p.ins)));
+        w.userData.lit = !!lit; w.userData.mats[0].emissive.setHex(lit ? FAM[p.sec] : 0); w.userData.mats[0].emissiveIntensity = lit ? 0.9 : 0; w.scale.setScalar(lit ? 1.12 : 1);
+        if (!lit) w.position.y = w.userData.y;
+      });
+      sts.forEach(function (o) { o.st.dirty = true; o.st.anim = x ? bob : null; o.kick() });
+    }
+    function bob(now) {
+      var t = now / 1000;
+      PL.forEach(function (w, i) { if (w.userData.lit) w.position.y = w.userData.y + Math.abs(Math.sin(t * 5 + i * 0.7)) * 0.05 });
+      baton.rotation.z = -0.4 + Math.sin(t * 4) * 0.35;
+      return !!on;
+    }
+    ORC.hl.push(hi);
+    return {
+      labels: [['현악기', at(2.1, -48)[0], 1.05, at(2.1, -48)[1]], ['목관악기', 0, 1.25, at(3.4, 0)[1]], ['금관악기', at(4.35, -44)[0], 1.5, at(4.35, -44)[1]],
+        ['타악기', 0, 1.75, at(5.45, 0)[1]], ['지휘자', 0, 1.55, CZ]],
+      floor: null, cam: [0, 5.6, 9.4], look: [0, 0.35, -0.35], spin: false, ry: 0, rx: 0, ryLim: 0.7, rxLim: [-0.15, 0.25],
+      hint: '누르면 소리 · 끌어서 돌려 보기',
+      fov: function (a) { return Math.max(28, 2 * Math.atan(Math.tan(23.5 * Math.PI / 180) / a) * 180 / Math.PI) }, /* 좁은 화면에서도 양 끝이 보이게 */
+      pick: function (p) { if (ORC.play) ORC.play(p.sec, p.ins) },
+      live: function (st, kick) { sts.push({ st: st, kick: kick }) }
+    };
+  }
+
   function shadow(y) {
     var c = document.createElement('canvas'); c.width = c.height = 64;
     var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 32);
@@ -479,21 +598,30 @@
     m.rotation.x = -Math.PI / 2; m.position.y = y; return m;
   }
 
+  /* 그리는 판(WebGL)은 쪽 전체에서 하나만 만들어 함께 씀: 브라우저가 한 쪽에 여는 WebGL 판 수에 한도가 있어(휴대폰은 더 적음)
+     그림마다 하나씩 열면 국악기 13개 쪽에서 먼저 연 그림이 하얗게 사라짐. 각 그림 칸에는 보통 캔버스를 두고 그린 결과를 옮겨 그림. */
+  var R = null;
+  function rend() {
+    if (R) return R;
+    try { R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' }) } catch (e) { return null }
+    if (!R.getContext()) { R = null; return null }
+    R.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R = null; LIVE.forEach(function (st) { st.dirty = true }) });
+    return R;
+  }
   function mount(box) {
-    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r;
-    try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
-    if (!r.getContext()) return;
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r = rend(), c2 = cv.getContext('2d');
+    if (!r || !c2) return;
     var sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 4 / 3, 0.1, 50), g = new T.Group();
     sc.add(new T.HemisphereLight(0xFFFFFF, 0xCDB8F0, 2.3));
     var sun = new T.DirectionalLight(0xFFFFFF, 2.5); sun.position.set(-3, 5, 4); sc.add(sun);
     var back = new T.DirectionalLight(0xFFE9C4, 0.8); back.position.set(4, 2, -3); sc.add(back);
-    var info = M3D[k](g); sc.add(g); sc.add(shadow(info.floor));
-    cam.position.set(1.5, 2.9, 10.6); cam.lookAt(0, -0.3, 0);
+    var info = M3D[k](g); sc.add(g); if (info.floor != null) sc.add(shadow(info.floor));
+    var cp = info.cam || [1.5, 2.9, 10.6], lk = info.look || [0, -0.3, 0]; cam.position.set(cp[0], cp[1], cp[2]); cam.lookAt(lk[0], lk[1], lk[2]);
     var tags = info.labels.map(function (l) { var s = document.createElement('span'); s.className = 'p3-tag'; s.textContent = l[0]; box.appendChild(s); return { el: s, p: new T.Vector3(l[1], l[2], l[3]) } });
-    var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = '↔ 끌어서 돌려 보기'; box.appendChild(hint);
+    var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = info.hint || '↔ 끌어서 돌려 보기'; box.appendChild(hint);
     box.insertBefore(cv, box.firstChild); box.classList.add('is3d');
-    var st = { box: box, r: r, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm, ry: -0.35, rx: 0.08, w: 0, h: 0, last: 0, dirty: true };
+    var st = { box: box, cv: cv, c2: c2, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm && info.spin !== false, ry: info.ry == null ? -0.35 : info.ry, rx: info.rx == null ? 0.08 : info.rx, w: 0, h: 0, last: 0, dirty: true, anim: null, fov: info.fov };
+    var yl = info.ryLim || 99, xl = info.rxLim || [-0.45, 0.6];
     g.rotation.set(st.rx, st.ry, 0);
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, ry: st.ry, rx: st.rx, id: e.pointerId, moved: false } });
@@ -502,23 +630,40 @@
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
       if (!drag.moved) { drag.moved = true; try { cv.setPointerCapture(e.pointerId) } catch (er) {} st.spin = false; hint.style.opacity = 0; box.classList.add('grab') }
-      st.ry = drag.ry + dx * 0.012; st.rx = Math.max(-0.45, Math.min(0.6, drag.rx + dy * 0.008)); st.dirty = true; kick(st);
+      st.ry = Math.max(-yl, Math.min(yl, drag.ry + dx * 0.012)); st.rx = Math.max(xl[0], Math.min(xl[1], drag.rx + dy * 0.008)); st.dirty = true; kick(st);
     });
-    var up = function () { drag = null; box.classList.remove('grab') };
+    /* 누를 수 있는 입체 그림(오케스트라): 끌지 않고 누르면 그 자리의 물체를 info.pick에 알려 줌 */
+    function hit(e) {
+      var rc = cv.getBoundingClientRect(), v = new T.Vector2((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1), ray = new T.Raycaster();
+      g.updateMatrixWorld(); ray.setFromCamera(v, cam); var h = ray.intersectObjects(g.children, true);
+      for (var i = 0; i < h.length; i++) { var o = h[i].object; while (o && !o.userData.pick) o = o.parent; if (o) return o.userData.pick }
+      return null;
+    }
+    if (info.pick) cv.addEventListener('pointermove', function (e) { if (!drag && e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'pointer' : '' });
+    var up = function (e) {
+      if (drag && drag.moved) box._drag = Date.now();
+      else if (drag && info.pick && e && e.type === 'pointerup') { var p = hit(e); if (p) info.pick(p) }
+      drag = null; box.classList.remove('grab');
+    };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    if (info.live) info.live(st, function () { kick() });
     LIVE.push(st); vis.observe(box); kick(st);
   }
 
   function size(st) {
-    var w = st.box.clientWidth, h = st.box.querySelector('canvas').clientHeight;
-    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.r.setSize(w, h, false); st.cam.aspect = w / h; st.cam.fov = w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
+    var w = st.box.clientWidth, h = st.cv.clientHeight, pr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.cv.width = Math.round(w * pr); st.cv.height = Math.round(h * pr); st.cam.aspect = w / h; st.cam.fov = st.fov ? st.fov(w / h) : w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
   }
   function draw(st, now) {
     size(st);
     if (st.spin) { st.ry += Math.min(now - (st.last || now), 50) * 0.00035; st.dirty = true }
+    if (st.anim) { if (st.anim(now) === false) st.anim = null; st.dirty = true }
     st.last = now;
     if (!st.dirty) return;
-    st.g.rotation.set(st.rx, st.ry, 0); st.r.render(st.sc, st.cam); st.dirty = false;
+    var r = rend(); if (!r || !st.w) return;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(st.w, st.h, false);
+    st.g.rotation.set(st.rx, st.ry, 0); r.render(st.sc, st.cam); st.dirty = false;
+    st.c2.clearRect(0, 0, st.cv.width, st.cv.height); st.c2.drawImage(r.domElement, 0, 0, st.cv.width, st.cv.height);
     st.g.updateMatrixWorld();
     st.tags.forEach(function (t) {
       var v = t.p.clone().applyMatrix4(st.g.matrixWorld).project(st.cam);
@@ -530,8 +675,8 @@
   function loop(now) {
     raf = 0; var more = false;
     LIVE = LIVE.filter(function (st) {
-      if (!document.body.contains(st.box)) { st.r.dispose(); st.r.forceContextLoss && st.r.forceContextLoss(); return false }
-      if (st.on && !document.hidden) { draw(st, now); if (st.spin) more = true }
+      if (!document.body.contains(st.box)) return false;
+      if (st.on && !document.hidden) { draw(st, now); if (st.spin || st.anim) more = true }
       return true;
     });
     if (more) kick();
@@ -553,4 +698,119 @@
   if (window.MutationObserver) new MutationObserver(function () { scan() }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('visibilitychange', function () { LIVE.forEach(function (st) { st.last = 0; st.dirty = true }); kick() });
   window.addEventListener('resize', kick);
+})();
+
+// 악기 카드 크게 보기(2026-12-16): 그림 있는 카드를 누르면 가운데에 크게 떠요
+(function () {
+  var ov = null, last = null;
+  function close() { if (!ov) return; ov.remove(); ov = null; document.body.classList.remove('mu-popon'); if (last) try { last.focus() } catch (e) {} }
+  function open(card) {
+    close(); last = card;
+    var sv = card.querySelector('.mu-pic>svg'), pc = card.querySelector('.mu-pic');
+    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic'; body.style.cssText = card.getAttribute('style') || '';
+    var html = '';
+    if (sv) html += '<span class="mu-pic" data-k="' + pc.getAttribute('data-k') + '" role="img" aria-label="' + (pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>';
+    [].forEach.call(card.children, function (c) { if (!c.classList.contains('mu-pic')) html += c.outerHTML });
+    body.innerHTML = html;
+    ov = document.createElement('div'); ov.className = 'mu-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var t = card.querySelector('b'); ov.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'mu-popx'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
+    body.insertBefore(x, body.firstChild); ov.appendChild(body); document.body.appendChild(ov);
+    document.body.classList.add('mu-popon'); x.onclick = close;
+    ov.addEventListener('click', function (e) { if (e.target === ov) close() });
+    x.focus();
+  }
+  function prep() {
+    document.querySelectorAll('.mu-card.haspic:not([data-pop])').forEach(function (c) {
+      if (c.closest('#slides') || c.closest('.mu-pop')) return;
+      c.setAttribute('data-pop', '1'); c.tabIndex = 0; c.setAttribute('role', 'button');
+      var t = c.querySelector('b'); c.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.mu-card[data-pop]'); if (!c || e.target.closest('a, button')) return;
+    var pc = c.querySelector('.mu-pic'); if (pc && pc._drag && Date.now() - pc._drag < 500) return;
+    open(c);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ov && e.key === 'Escape') { close(); return }
+    var c = document.activeElement; if (c && c.matches && c.matches('.mu-card[data-pop]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c) }
+  });
+  prep(); if (window.MutationObserver) new MutationObserver(prep).observe(document.body, { childList: true, subtree: true });
+})();
+
+// 오케스트라 진짜 소리(2026-12-16 밤): 악기 무리 단추(음악이론 20 자리 그림 밑) · 서양 악기 카드의 ▶ 진짜 소리(19). 녹음은 VSCO 2 CE(CC0, ../lib/orch/)
+(function () {
+  if (!window.MU || !MU.inst) return;
+  var ORC = window.MUorch = window.MUorch || { hl: [] };
+  var NAME = { vln: '바이올린', vla: '비올라', vc: '첼로', cb: '콘트라베이스', hp: '하프', fl: '플루트', ob: '오보에', cl: '클라리넷', bn: '바순', hn: '호른', tp: '트럼펫', tb: '트롬본', tu: '튜바',
+    timp: '팀파니', bd: '큰북', sn: '작은북', cym: '심벌즈', tri: '트라이앵글', xy: '실로폰' };
+  var SEC = { str: ['현악기', ['vln', 'vla', 'vc', 'cb']], ww: ['목관악기', ['fl', 'ob', 'cl', 'bn']], br: ['금관악기', ['hn', 'tp', 'tb', 'tu']], pc: ['타악기', ['timp', 'bd', 'cym', 'tri']] };
+  var SEMI = { vln: 2, vc: -2, cb: 1, ob: -2, tp: -2 }; /* 함께 울릴 때 바장조 화음(파·라·도)이 되도록 반음 옮김 */
+  var OF = {}; Object.keys(SEC).forEach(function (s) { SEC[s][1].forEach(function (k) { OF[k] = s }) });
+  function tune(sec) {
+    var ks = SEC[sec][1], L = [], t = ks.length * 1.05 + 0.15;
+    ks.forEach(function (k, i) { L.push({ k: k, at: i * 1.05, dur: 0.95, semi: SEMI[k] || 0, sec: sec, ins: k, name: NAME[k] }) });
+    if (sec === 'pc') L.push({ k: 'timp', at: t, dur: 2.4, vol: 0.8, sec: sec, name: '타악기 모두 함께' }, { k: 'bd', at: t, vol: 0.6 }, { k: 'cym', at: t, dur: 2.6, vol: 0.45 });
+    else ks.forEach(function (k, i) { L.push({ k: k, at: t, dur: 2.6, vol: 0.45, semi: SEMI[k] || 0, sec: sec, name: i ? '' : SEC[sec][0] + ' 모두 함께' }) });
+    return L;
+  }
+  function all() {
+    var L = [{ k: 'timp', at: 0, dur: 2.8, vol: 0.75, sec: 'all', name: '오케스트라 모두 함께' }, { k: 'cym', at: 0, dur: 2.8, vol: 0.35 }];
+    ['str', 'ww', 'br'].forEach(function (s) { SEC[s][1].forEach(function (k) { L.push({ k: k, at: 0, dur: 2.8, vol: 0.27, semi: SEMI[k] || 0 }) }) });
+    return L;
+  }
+  var cur = null;
+  function show(x, btn) {
+    if (x && !x.name) return;
+    document.querySelectorAll('.orch-now').forEach(function (e) { e.textContent = x ? '지금 소리: ' + x.name : '' });
+    ORC.hl.forEach(function (f) { f(x || null) });
+    if (!x && cur) { cur.classList.remove('on'); cur = null }
+  }
+  function go(L, btn) {
+    if (cur) cur.classList.remove('on');
+    cur = btn || null; if (cur) cur.classList.add('on');
+    MU.inst(L, function (x) { show(x) });
+  }
+  /* 3D 그림에서 누른 연주자(ins) 하나, 또는 무리 전체 */
+  ORC.play = function (sec, ins, btn) {
+    if (sec === 'all') return go(all(), btn);
+    if (ins) return go([{ k: ins, at: 0, dur: 2.4, sec: sec, ins: ins, name: NAME[ins] }], btn);
+    go(tune(sec), btn);
+  };
+  function snd(key) {
+    if (key === 'perc') return [{ k: 'sn', at: 0, dur: 0.8, name: '작은북' }, { k: 'bd', at: 0.85, dur: 0.8, name: '큰북' }, { k: 'cym', at: 1.7, dur: 1.3, name: '심벌즈' }, { k: 'tri', at: 3.0, dur: 2, name: '트라이앵글' }];
+    return [{ k: key, at: 0, dur: 2.6, name: NAME[key] }];
+  }
+
+  /* 음악이론 20: 납작한 자리 그림 위에 입체 그림 칸, 밑에 무리별 소리 단추 */
+  document.querySelectorAll('.orch').forEach(function (o) {
+    var box = document.createElement('div'); box.className = 'mu-pic orch3d'; box.setAttribute('data-k', 'orch');
+    box.setAttribute('role', 'img'); box.setAttribute('aria-label', '오케스트라 자리 입체 그림: 지휘자 앞부터 현악기, 목관악기, 금관악기, 타악기');
+    if (window.WebGLRenderingContext && window.IntersectionObserver) {
+      o.parentNode.insertBefore(box, o);
+      /* 입체 그림을 못 그리면(WebGL 판을 못 열거나 three.js를 못 불러옴) 빈 칸을 거두고 납작한 그림만 둠 */
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { if (!box.classList.contains('is3d')) box.remove() }, 9000) } });
+      io.observe(box);
+    }
+    var row = document.createElement('div'); row.className = 'orch-btns'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', '악기 무리 진짜 소리 듣기');
+    row.innerHTML = [['str', '바이올린·비올라·첼로·콘트라베이스'], ['ww', '플루트·오보에·클라리넷·바순'], ['br', '호른·트럼펫·트롬본·튜바'], ['pc', '팀파니·큰북·심벌즈·트라이앵글'], ['all', '지휘자 손짓에 맞춰 다 같이']].map(function (q) {
+      return '<button type="button" class="orch-b o-' + q[0] + '" data-sec="' + q[0] + '"><b>▶ ' + (q[0] === 'all' ? '모두 함께' : SEC[q[0]][0]) + '</b><span>' + q[1] + '</span></button>';
+    }).join('');
+    var now = document.createElement('p'); now.className = 'orch-now'; now.setAttribute('aria-live', 'polite');
+    o.parentNode.insertBefore(now, o.nextSibling); o.parentNode.insertBefore(row, o.nextSibling);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.orch-b, .mu-snd'); if (!b) return;
+    if (b.classList.contains('on')) { MU.stop(); show(null); return }
+    if (b.classList.contains('orch-b')) return ORC.play(b.getAttribute('data-sec'), null, b);
+    var k = b.getAttribute('data-snd');
+    if (k === 'pno') {
+      MU.stop(); if (cur) cur.classList.remove('on'); cur = null;
+      [60, 64, 67, 72].forEach(function (m, i) { setTimeout(function () { MU.playMidi(m, i < 3 ? 0.5 : 1.4) }, i * 380) });
+      setTimeout(function () { [60, 64, 67].forEach(function (m) { MU.playMidi(m, 1.6) }) }, 1600);
+      return;
+    }
+    go(snd(k), b);
+  });
 })();
