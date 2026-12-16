@@ -323,7 +323,7 @@ app('calendar','day','📅','학급 달력',b=>{
    주소·자료는 이 기기 브라우저에만(DB.work). 시트는 '링크가 있는 모든 사용자 보기' 또는 '웹에 게시'여야 읽힘(gviz CSV).
    읽는 꼴 ① 학교 행사 계획표: 탭 이름 'N월', 첫 줄 'N월 … 일'·'요일'·'행사…'·'추진업무'…, 칸 안의 줄마다 일정 하나(머리글 없는 칸은 메모라 뺌)
            ② 양식: 날짜·끝 날짜·시간·할 일·분류·메모 */
-const WK={busy:false,err:''};
+const WK={busy:false,err:'',p:null};
 function csvParse(t){const R=[];let row=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
  else if(ch==='"')q=true;else if(ch===','){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(c);R.push(row);row=[];c=''}else c+=ch}
@@ -450,7 +450,7 @@ async function calEvents(c){const a=new Date(),z=new Date();a.setDate(a.getDate(
   pt=j.nextPageToken||''}while(pt&&++n<8);return out}
 async function loadCal(force){const C=wcal();if(!C.on)return;
  if(!force&&C.cache.at&&Date.now()-C.cache.at<30*60e3)return;
- if(!calTokOk()){CT.err=C.cache.at?'':'⟳ 새로 읽기를 눌러 캘린더에 다시 로그인해 주세요';return}
+ if(!calTokOk()){CT.err=C.cache.at?'':'이 컴퓨터에서는 캘린더 로그인이 한 번 더 필요해요 — ⟳ 새로 읽기를 눌러 주세요';return}
  try{const L=await calList(),old={};C.list.forEach(x=>old[x.id]=x.on);
   C.list=L.map(x=>Object.assign(x,{on:x.id in old?old[x.id]:x.primary}));
   let items=[];for(const c of C.list.filter(x=>x.on))items=items.concat(await calEvents(c));
@@ -488,8 +488,10 @@ async function loadSheet(x,force){if(!force&&x.cache.src===x.url&&Date.now()-x.c
   if(!items.length)throw new Error('날짜가 있는 일정을 찾지 못했어요');
   x.cache={at:Date.now(),items,src:x.url};save()}
  catch(e){WKE[x.id]=e.message||'불러오지 못했어요'}}
-async function loadWork(force,only){const sh=wsheets().filter(x=>!only||x===only),cal=(!only||only==='cal')&&wcal().on;if((!sh.length&&!cal)||WK.busy)return;
- WK.busy=true;try{await Promise.all(sh.map(x=>loadSheet(x,force)).concat(cal?[loadCal(force)]:[]))}finally{WK.busy=false;WK.err=workErr()}}
+/* 이미 불러오는 중이면 끝날 때까지 기다렸다가 이어서 읽음(2026-12-16: 예전엔 그냥 건너뛰어, 다른 컴퓨터에서 시트를 읽는 사이 캘린더를 연결하면 캘린더 일정을 읽지 않았음) */
+async function loadWork(force,only){while(WK.busy&&WK.p)await WK.p.catch(()=>{});if(WK.busy)return;
+ const sh=wsheets().filter(x=>!only||x===only),cal=(!only||only==='cal')&&wcal().on;if(!sh.length&&!cal)return;
+ WK.busy=true;WK.p=Promise.all(sh.map(x=>loadSheet(x,force)).concat(cal?[loadCal(force)]:[]));try{await WK.p}finally{WK.busy=false;WK.err=workErr()}}
 function workKw(){return String(DB.work.kw||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean)}
 function workMine(t){if(t&&typeof t==='object'){if(t.src==='cal'&&t.pri)return true;t=t.t}const k=workKw();return k.length&&k.some(x=>t.includes(x))}
 function workOn(day){const W=DB.work,all=workItems();
@@ -545,7 +547,7 @@ function renderWorkDash(){const el=$('#workdash');if(!el)return;const W=DB.work;
  </section>`;
  $('#wdP').onclick=()=>{WDV--;renderWorkDash()};$('#wdN').onclick=()=>{WDV++;renderWorkDash()};el.querySelectorAll('[data-wdv]').forEach(b=>b.onclick=()=>{WDV=+b.dataset.wdv;renderWorkDash()});
  {const di=$('#wdD');$('#wdC').onclick=()=>{try{di.showPicker()}catch(e){di.focus();di.click()}};di.onchange=()=>{if(!di.value)return;const a=new Date(di.value+'T00:00:00'),b=new Date(ymd()+'T00:00:00');WDV=Math.round((a-b)/864e5);renderWorkDash()}}
- if($('#wdR'))$('#wdR').onclick=()=>{const p=loadWork(true);renderWorkDash();p.then(renderWorkDash)};
+ if($('#wdR'))$('#wdR').onclick=async()=>{if(wcal().on&&!calTokOk()){try{await calToken();CT.err=''}catch(e){toast(e.message,3500)}}const p=loadWork(true);renderWorkDash();await p;renderWorkDash();renderHome()};
  $('#wdF').onsubmit=e=>{e.preventDefault();const v=$('#wdI').value.trim();if(!v)return;W.my.push({d:day,t:v,ok:false});save();renderWorkDash();$('#wdI').focus()};
  el.querySelectorAll('[data-mi]').forEach(c=>c.onchange=()=>{W.my[c.dataset.mi].ok=c.checked;save();renderWorkDash()});
  el.querySelectorAll('[data-md]').forEach(c=>c.onclick=()=>{W.my=W.my.filter((z,j)=>j!==+c.dataset.md);save();renderWorkDash()});
@@ -597,7 +599,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
   <div class="card t-only wk-cal"><h3 style="margin:0">📅 구글 캘린더 연결 <span class="small">${C.on?'연결됨':''}</span></h3>
    ${C.on?`<div class="wk-shs">${C.list.length?C.list.map((x,i)=>{const n=C.cache.items.filter(y=>y.cid===x.id).length;return `<div class="wk-sh${x.on?'':' off'}">
     <label class="chip" title="이 캘린더의 일정을 보이기"><input type="checkbox" data-con="${i}" ${x.on?'checked':''}> 보기</label>
-    <span class="wk-cnm"><span class="wk-dot" style="background:${esc(x.color)}" aria-hidden="true"></span>${esc(x.primary?'내 캘린더':x.name)}${x.on&&C.cache.at?` <span class="small">· ${n}개</span>`:''}</span></div>`}).join(''):'<div class="small">캘린더 목록을 아직 읽지 못했어요.</div>'}</div>
+    <span class="wk-cnm"><span class="wk-dot" style="background:${esc(x.color)}" aria-hidden="true"></span>${esc(x.primary?'내 캘린더':x.name)}${x.primary&&x.id.includes('@')?` <span class="small">(${esc(x.id)})</span>`:''}${x.on&&C.cache.at?` <span class="small">· ${n}개</span>`:''}</span></div>`}).join(''):'<div class="small">캘린더 목록을 아직 읽지 못했어요.</div>'}</div>
     <div class="row"><span class="small wk-cst">${WK.busy?'불러오는 중…':CT.err?'⚠️ '+esc(CT.err):C.cache.at?'✅ '+new Date(C.cache.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'에 읽음 · 일정 '+calItems().length+'개':''}</span>
      <button class="btn sm pri" id="crl" type="button">⟳ 새로 읽기</button>${Object.keys(C.hide).length?`<button class="btn sm" id="chu" type="button">숨긴 일정 ${Object.keys(C.hide).length}개 다시 보이기</button>`:''}${Object.keys(C.edit).length?`<button class="btn sm" id="ceu" type="button">고친 일정 ${Object.keys(C.edit).length}개 원래대로</button>`:''}<button class="btn sm" id="cdl" type="button">연결 끊기</button></div>`
    :`<div class="row"><button class="btn pri" id="cgo" type="button">📅 내 구글 캘린더 연결하기</button></div>`}
@@ -606,6 +608,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <li>구글 창에서 계정을 고르고 <b>'Google Calendar의 모든 캘린더 보기'</b>에 체크한 뒤 계속을 눌러요.</li>
     <li><b>'Google에서 확인하지 않은 앱'</b> 화면이 나오면 <b>고급 → (안전하지 않음)으로 이동</b>을 눌러요. 캘린더 읽기는 구글 검토가 필요한 허락이라, 검토를 받기 전에는 이 화면이 나와요.</li>
     <li>로그인은 이 창에서 1시간 유지돼요. 지나면 읽어 둔 일정은 그대로 보이고, <b>⟳ 새로 읽기</b>를 누르면 다시 읽어요.</li>
+    <li><b>다른 컴퓨터에서는</b> 드라이브 저장으로 '연결됨'은 넘어가도 일정은 넘어가지 않아요. 그 컴퓨터에서 <b>⟳ 새로 읽기</b>를 한 번 눌러 로그인하면 보여요.</li>
     <li>여러 캘린더가 있으면 '보기'로 고를 수 있어요(처음에는 내 캘린더만 켜져 있어요).</li>
     <li>일정 옆 <b>✏️</b>로 제목·시각·메모를, <b>✕</b>로 숨기기를 <b>이 사이트에서만</b> 할 수 있어요. 구글 캘린더는 그대로예요. 되돌리려면 위의 '다시 보이기'·'원래대로'.</li>
     <li>일정은 <b>이 기기의 브라우저에만</b> 저장되고 어디로도 보내지 않아요. 구글 드라이브 저장을 켜도 캘린더 일정은 올리지 않아요.</li></ol></details></div>
@@ -630,7 +633,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
    await loadWork(true,x);draw();renderHome();toast(WKE[x.id]?'⚠️ '+WKE[x.id]:`'${x.name}'${jo(x.name,'을','를')} 연결했어요 · 일정 ${x.cache.items.length}개`,3500)};
   /* 구글 캘린더(2026-12-15) */
   const calGo=async bt=>{if(bt)bt.disabled=true;try{await calToken();C.on=true;CT.err='';save();draw();await loadWork(true,'cal');
-    toast(CT.err?'⚠️ '+CT.err:'캘린더를 읽었어요 · 일정 '+calItems().length+'개',3500)}catch(e){toast(e.message,3500)}finally{draw();renderHome()}};
+    const n=calItems().length,pm=C.list.find(x=>x.primary);toast(CT.err?'⚠️ '+CT.err:n?'캘린더를 읽었어요 · 일정 '+n+'개':`캘린더를 읽었는데 2주 전~두 달 반 뒤에 일정이 없어요${pm?' ('+pm.id+')':''} — 다른 구글 계정이면 연결 끊기 뒤 다시 연결해 주세요`,n?3500:6000)}catch(e){toast(e.message,3500)}finally{draw();renderHome()}};
   if($('#cgo',b))$('#cgo',b).onclick=e=>calGo(e.currentTarget);
   if($('#crl',b))$('#crl',b).onclick=e=>calGo(e.currentTarget);
   if($('#chu',b))$('#chu',b).onclick=()=>{if(confirm('이 사이트에서 숨긴 캘린더 일정을 모두 다시 보이게 할까요?')){C.hide={};save();draw();renderHome()}};
