@@ -400,6 +400,27 @@ body.kp-on main{padding-bottom:440px}
 .sd-help summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .sd-help p{margin:8px 0 0;line-height:1.7}
 main>p.sub:empty{display:none!important}
+/* ── 2026-12-16 알약 단추 정리(선생님 요청: 교실 도구 네 쪽처럼) — 화면에서만, 일일학습 쪽에만 ──
+   날짜·숫자판·듣기·인쇄는 테두리 없는 글자 단추, 채점하기만 채운 단추 하나(둥근 네모), 이름표는 글자 이름표 */
+@media screen{
+.ar-seg{border:0;border-radius:0;background:transparent;overflow:visible;gap:4px;align-items:center}
+.ar-seg>.ar-b,.ar-seg>.ar-b:first-child,.ar-seg>.ar-b:last-child{border:0;border-radius:10px;background:transparent;min-height:42px;padding:0 12px;color:var(--soft)}
+.ar-seg>.ar-b:hover,.ar-seg>.ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ar-seg .dy-date{padding:0 2px}
+.ar-seg .dy-date input{border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--paper)}
+.ar-bar.ar-pr{border:0;border-radius:14px;padding:6px 10px;gap:2px 4px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.ar-bar.ar-pr>.ar-b{border:0;border-radius:10px;background:transparent;min-height:40px;padding:0 12px;color:var(--ink)}
+.ar-bar.ar-pr>.ar-b:hover,.ar-bar.ar-pr>.ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.ar-bar>.ar-kpt{border:0;border-radius:10px;background:transparent;color:var(--soft);min-height:40px;padding:0 12px}
+.ar-bar>.ar-kpt:hover,.ar-bar>.ar-kpt:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ar-bar>.ar-kpt[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.ar-b.go{border-radius:12px;min-height:50px;padding:0 26px;box-shadow:none}
+.sd-say,.sd-er .sd-say{border:0;border-radius:10px;background:transparent;min-width:42px;min-height:42px;padding:0;justify-content:center}
+.sd-say:hover,.sd-say:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sd-sec .ar-hint{border:0;border-radius:0;padding:0;font-weight:800;letter-spacing:.02em}
+.sd-sec .ar-pb{border-radius:.45em;border-width:1.5px;box-shadow:none}
+.sd-tag{border-radius:6px}
+}
 
 .fd-svg{display:block}
 .fd-f{fill:color-mix(in srgb,var(--acc) 30%,var(--paper));stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
