@@ -168,3 +168,38 @@ bs.forEach(function(b){b.setAttribute('aria-expanded','false');b.addEventListene
  pop.addEventListener('click',function(ev){var t=ev.target.closest('button[data-i]');if(t)play(L[+t.dataset.i]);ev.stopPropagation()});
  var f=pop.querySelector('button');if(f&&e.detail===0)f.focus()})});
 document.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop){close();if(last)last.focus()}})})();
+
+/* 첫 화면 '오늘의 업무'(2026-12-16 선생님: 오늘의 교실 산책과 학년별 수업 사이에) — 우리 반 교실·업무 쪽이 이 기기에 남긴 기록(localStorage hj-class-v1)을 읽어 보여 줌.
+   시트·캘린더는 여기서 새로 받지 않음(업무 쪽·우리 반 교실을 열면 새로 읽음). 연결한 것도 적은 할 일도 없으면 보이지 않음. 선생님 모드에서만(hj-tonly). */
+(function(){var el=document.getElementById('hjTwork');if(!el)return;var D;try{D=JSON.parse(localStorage.getItem('hj-class-v1')||'null')}catch(e){}
+ var W=D&&D.work,WK='work/ind'+'ex.html';if(!W)return;
+ function E(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function P(n){return(n<10?'0':'')+n}function K(d){return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())}
+ var sh=(W.sheets||[]).slice();if(W.url&&W.cache)sh.unshift({url:W.url,on:true,cache:W.cache,name:'학교 일정'});
+ var many=sh.length>1,all=[],at=0;
+ sh.forEach(function(x){var c=x.cache;if(x.on===false||!c||c.src!==x.url||!c.items)return;at=Math.max(at,c.at||0);c.items.forEach(function(y){var o=Object.assign({},y);if(many)o.sn=x.name||'시트';all.push(o)})});
+ (W.pdf||[]).forEach(function(x){all.push(Object.assign({src:'pdf'},x))});
+ var C=W.cal,cal=C&&C.on&&C.cache&&C.cache.items;
+ if(cal){var nm={},pr={},hide=C.hide||{},ed=C.edit||{};(C.list||[]).forEach(function(x){if(x.on){nm[x.id]=x.primary?'내 캘린더':x.name}pr[x.id]=x.primary});at=Math.max(at,C.cache.at||0);
+  cal.forEach(function(x){var k=x.cid+'|'+(x.eid||x.d+'|'+x.t);if(!(x.cid in nm)||hide[k])return;var o=Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid]}),e=ed[k];
+   if(e){if(e.t)o.t=e.t;if(e.tm!==undefined)o.tm=e.tm}all.push(o)})}
+ var my=W.my||[],linked=sh.length||(W.pdf||[]).length||(C&&C.on);if(!linked&&!my.length)return;
+ var kw=String(W.kw||'').split(/[,\n]/).map(function(x){return x.trim()}).filter(Boolean);
+ function mine(x){if(x.src==='cal'&&x.pri)return true;return kw.length&&kw.some(function(k){return String(x.t||'').indexOf(k)>=0})}
+ function on(day){return all.filter(function(x){return x.d===day||(x.e&&x.d<=day&&day<=x.e)}).sort(function(a,b){var p=a.tm||'99',q=b.tm||'99';return p<q?-1:p>q?1:0})}
+ var now=new Date(),today=K(now),L=on(today),M=L.filter(mine),S=L.filter(function(x){return!mine(x)}),myT=my.filter(function(x){return x.d===today});
+ var DAYS='일월화수목금토';
+ function li(x){var tag=x.src==='cal'?'<span class="tw-tg cal">'+E(x.cn||'캘린더')+'</span>':x.sn?'<span class="tw-tg">'+E(x.sn)+'</span>':x.src==='pdf'?'<span class="tw-tg">PDF</span>':'';
+  var tm=x.tm?x.tm:x.e?'~'+(+x.e.slice(5,7))+'/'+(+x.e.slice(8)):'';return '<li><span class="tw-t">'+E(tm)+'</span><span class="tw-x">'+E(x.t)+'</span>'+tag+'</li>'}
+ function ul(a,empty,n){n=n||4;if(!a.length)return '<p class="tw-e">'+empty+'</p>';return '<ul>'+a.slice(0,n).join('')+'</ul>'+(a.length>n?'<a class="tw-more" href="'+WK+'">'+(a.length-n)+'개 더 보기</a>':'')}
+ var mineL=myT.map(function(z){return '<li class="'+(z.ok?'tw-ok':'')+'"><span class="tw-k" aria-label="'+(z.ok?'한 일':'할 일')+'">'+(z.ok?'✓':'')+'</span><span class="tw-x">'+E(z.t)+'</span></li>'}).concat(M.map(li));
+ var up=[];for(var i=1;i<=7;i++){var y=new Date(now);y.setDate(y.getDate()+i);var k=K(y),md=(y.getMonth()+1)+'/'+y.getDate();
+  on(k).forEach(function(x){if(!x.e||x.d===k)up.push('<li><span class="tw-t">'+md+'</span><span class="tw-x">'+E(x.t)+'</span></li>')});
+  my.forEach(function(z){if(z.d===k&&!z.ok)up.push('<li><span class="tw-t">'+md+'</span><span class="tw-x">'+E(z.t)+'</span><span class="tw-tg me">할 일</span></li>')})}
+ var st='';if(linked&&at){var d=new Date(at),old=Date.now()-at>36e5*12;st=(d.toDateString()===now.toDateString()?'':(d.getMonth()+1)+'/'+d.getDate()+' ')+d.getHours()+':'+P(d.getMinutes())+'에 불러온 일정'+(old?' · 업무 쪽을 열면 새로 불러와요':'')}
+ else if(linked)st='업무 쪽을 열면 일정을 불러와요';
+ el.innerHTML='<div class="tw-h"><h2 class="tw-ttl">오늘의 업무</h2><span class="tw-d">'+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+DAYS[now.getDay()]+'요일</span>'+(st?'<span class="tw-st">'+E(st)+'</span>':'')+'<a class="tw-all" href="'+WK+'">업무 쪽 열기 ›</a></div>'
+  +'<div class="tw-g"><div class="tw-c"><h3>내 업무 <small>'+mineL.length+'</small></h3>'+ul(mineL,'오늘 적은 할 일이 없어요')+'</div>'
+  +'<div class="tw-c"><h3>학교 업무 <small>'+S.length+'</small></h3>'+ul(S.map(li),linked?'오늘은 학교 일정이 없어요':'시트·캘린더를 아직 연결하지 않았어요')+'</div>'
+  +'<div class="tw-c"><h3>다가오는 일 <small>7일</small></h3>'+ul(up,'7일 안에 적힌 일이 없어요')+'</div></div>';
+ el.hidden=false})();
