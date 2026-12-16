@@ -7,3 +7,9 @@
 .ck-grab{fill:transparent;cursor:grab}.ck-gh{stroke:#E5534B55;stroke-width:3}.ck-gm{stroke:#2B6FB855;stroke-width:3}
 .ck-pin{fill:var(--ink)}
 .ck-dig{margin:0;font-variant-numeric:tabular-nums}.ck-say{margin:0 0 8px;font-size:22px;color:var(--soft)}
+/* 시간 옮기기 8개(2026-12-17): 뒤로 4 · 앞으로 4로 이어 붙인 한 묶음, 좁으면 4×2 */
+.ck-move{flex-direction:column;gap:6px}
+.ck-grp{display:grid;grid-template-columns:repeat(4,1fr)}
+.ck-grp .tl-btn{min-width:0}
+.ck-grp .tl-btn:nth-child(n+5){border-top:1.5px solid var(--line)}
+.ck-grp .tl-btn:nth-child(4n+1){border-left:0}

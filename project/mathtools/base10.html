@@ -13,11 +13,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px)}
 button{font:inherit;color:inherit;cursor:pointer}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.2vw,46px);margin:0;line-height:1.15}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);margin:0 0 6px;color:var(--acc)}
-.tl-gnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.tl-gnav a{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:3px 13px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--soft);text-decoration:none;font-family:var(--display);font-size:16px}
-.tl-gnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .tl-head>div{flex:1 1 260px;min-width:0}
+.tl-head{position:relative}
 .tl-ico{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:color-mix(in srgb,var(--acc) 14%,var(--paper));font-size:38px}
 .tl-desc{margin:2px 0 0;color:var(--soft)}
 .tl-rec{margin:4px 0 0;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--acc) 80%,var(--ink))}
@@ -26,9 +24,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .tl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .tl-bt{font-family:var(--display);font-size:clamp(20px,2.2vw,26px)}
 .tl-sp{flex:1}
-.tl-btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:16px}
-.tl-btn:hover{border-color:var(--acc)}
-.tl-btn[aria-pressed="true"],.tl-btn.tl-go{background:var(--acc);border-color:var(--acc);color:#fff}
 .tl-host{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:260px}
 .tl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 .tl-msg{margin:0;text-align:center;min-height:1.4em;color:var(--soft)}
@@ -40,7 +35,61 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .creditbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
 .tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
 .tolist.on{display:inline-flex}
-@media print{.tl-gnav,.tl-bar,.tl-how,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}@page{size:A4;margin:12mm}}
+@media print{.tl-pick,.tl-gnav,.tl-bar,.tl-how,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}@page{size:A4;margin:12mm}}
+/* ── 단추와 메뉴 정리(2026-12-17 선생님: 알약 단추가 많고 메뉴가 너무 나열돼 읽기 어려움) ──
+   네모난 단추(모서리 10px) · 고르는 것은 한 틀 안의 '골라 쓰기' 막대(.tl-seg) · 이어진 단추 묶음(.tl-grp)
+   · 켜고 끄는 단추는 체크 표시 · 지우기류는 조용한 글자 단추 · 줄마다 작은 이름표(.tl-lab) */
+.tl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 15px;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);background:var(--paper);border-radius:10px;font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+.tl-btn:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--paper))}
+.tl-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.tl-btn.tl-go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.tl-btn.tl-go:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+/* 켜고 끄는 단추: 체크 칸 */
+.tl-btn[data-a][aria-pressed]::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid color-mix(in srgb,var(--line) 40%,var(--soft));border-radius:5px;background:var(--paper) center/12px no-repeat}
+.tl-btn[data-a][aria-pressed="true"]::before{border-color:var(--acc);background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3 4.8 8.8 9.8 3.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* 지우기·처음부터: 조용한 글자 단추 */
+.tl-btn:is([data-a="clr"],[data-a="reset"]){border-color:transparent;background:transparent;color:var(--soft);font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--soft) 40%,transparent);text-underline-offset:4px}
+.tl-btn:is([data-a="clr"],[data-a="reset"]):hover{color:var(--ink);background:color-mix(in srgb,var(--line) 35%,transparent)}
+/* 고르기 막대: 하나만 고르는 것 */
+.tl-seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg)}
+.tl-seg .tl-btn{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--soft);font-weight:600;padding:5px 14px}
+.tl-seg .tl-btn:hover{background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink)}
+.tl-seg .tl-btn[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+.tl-seg .tl-btn::before{display:none}
+/* 이어진 단추 묶음 */
+.tl-grp{display:inline-flex;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;overflow:hidden;background:var(--paper)}
+.tl-grp .tl-btn{border:0;border-radius:0;min-width:56px;padding:6px 13px}
+.tl-grp .tl-btn+.tl-btn{border-left:1.5px solid var(--line)}
+/* 묶음 이름표와 줄 */
+.tl-g{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.tl-lab{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:.02em}
+.tl-ctl{gap:10px 18px}
+.tl-ctl .tl-sep{width:1px;align-self:stretch;min-height:30px;background:var(--line)}
+/* 다른 교구 고르기(머리 오른쪽): 8개를 늘어놓지 않고 영역별로 접어 둠 */
+.tl-pick,.tl-pick *,.tl-seg,.tl-grp,.tl-btn{box-sizing:border-box}
+.tl-pick{flex:none;align-self:flex-start;position:relative;z-index:30}
+.tl-pick>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;background:var(--paper);font-size:16px;font-weight:700;cursor:pointer;user-select:none}
+.tl-pick>summary::-webkit-details-marker{display:none}
+.tl-pick>summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.tl-pick[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.tl-pick>summary:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.tl-pickp{position:absolute;right:0;top:calc(100% + 8px);display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:6px 18px;width:max-content;max-width:calc(100vw - 32px);padding:14px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(40,25,10,.35)}
+.tl-pickg b{display:block;margin:0 0 4px;padding:0 8px;font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.04em}
+.tl-pickg a{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600}
+.tl-pickg a:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.tl-pickg a[aria-current="page"]{background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800}
+.tl-pickg a[aria-current="page"]::after{content:"지금";margin-left:auto;font-size:12px;font-weight:800;opacity:.8}
+.tl-pickall{grid-column:1/-1;display:block;margin-top:4px;padding:9px 8px 2px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-decoration:none}
+.tl-pickall:hover{color:var(--ink)}
+@media (max-width:640px){
+ .tl-btn{font-size:15px;padding:6px 12px}
+ .tl-pick{position:static;width:100%;order:3}
+ .tl-pick>summary{width:100%;justify-content:space-between}
+ .tl-pickp{position:static;margin-top:8px;grid-template-columns:1fr;width:auto;max-width:none;box-shadow:none}
+ .tl-seg{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .tl-grp{width:100%}.tl-grp .tl-btn{flex:1;min-width:0;padding:6px 6px}
+ .tl-ctl .tl-sep{display:none}
+}
 .bt-board{display:grid;grid-template-columns:1.6fr 1.3fr 1fr;gap:10px;width:100%;min-height:250px}
 .bt-col{border:2px dashed var(--line);border-radius:16px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .bt-lab{font-family:var(--display);font-size:22px;text-align:center}.bt-lab small{margin-left:6px;font-family:var(--body);font-size:15px;color:var(--soft)}
@@ -51,9 +100,18 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .bt-o{width:clamp(10px,1.1vw,12px);aspect-ratio:1;background:#8DD49C;border-color:#2E6B3B}
 .bt-p:hover{outline:3px solid var(--bad);outline-offset:1px}
 .bt-val{gap:14px}.bt-eq{font-size:18px;color:var(--soft)}
-.bt-ctl{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:3px 6px 3px 14px}
-.bt-ctl .tl-btn{min-width:44px;justify-content:center;font-size:22px;padding:2px 10px}
-.bt-in{width:5em;height:40px;font-size:20px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.bt-ctl{display:inline-flex;align-items:stretch;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;overflow:hidden;background:var(--paper)}
+.bt-ctl>b{display:flex;align-items:center;padding:0 14px;font-size:16px;background:var(--bg);border-right:1.5px solid var(--line)}
+.bt-ctl .tl-btn{min-width:48px;border:0;border-radius:0;font-size:22px;font-weight:500;padding:2px 10px}
+.bt-ctl .tl-btn+.tl-btn{border-left:1.5px solid var(--line)}
+/* 단추 정리(2026-12-17): 바꾸기 4개는 2×2 표처럼, 수 넣기는 칸과 단추를 붙여서 */
+.bt-regs{gap:8px 12px}
+.bt-reg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,560px)}
+.bt-reg .tl-btn{width:100%}
+.bt-put{display:inline-flex;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;overflow:hidden;background:var(--paper)}
+.bt-put .tl-btn{border:0;border-radius:0;border-left:1.5px solid var(--line)}
+.bt-in{width:5em;height:42px;font-size:20px;text-align:center;border:0;background:var(--paper);color:var(--ink)}
+@media (max-width:640px){.bt-steps{display:grid;grid-template-columns:1fr;width:100%}.bt-ctl{width:100%}.bt-ctl>b{flex:1}.bt-reg{grid-template-columns:1fr;width:100%}.bt-regs>.tl-lab{width:100%;text-align:center}}
 .tl-btn:disabled{opacity:.4;cursor:default}
 @media (max-width:640px){.bt-board{grid-template-columns:1fr}}
 /* 입체 수 모형(three.js, 2026-12-17): 그릴 수 있을 때만 납작한 판 대신 보임 */
@@ -79,7 +137,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
  h1{font-size:28px}
  .tl-head{gap:6px 12px}
  .tl-head .sub{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
- .tl-gnav{gap:5px}.tl-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
@@ -2528,8 +2585,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAXEAA8AAAAAD5gAAAVqAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBGBEICpgglWYBNgIkAxQLDgAEIAU4ByAXJBgOG0sNII6UrsZS/ve06Z+7bGwX0d0XlQlRoQ0RrUHNFFqHugjyxZXE/9Ka2r/roOUHIUcsbNXQmalLOQ8ZACkEySDUlCFUVdVTKIyoMNNiwrhBbDLq9EOeImy6rbYPAv4HQAAERCEGVFPXuiNCwQNAMwAA4AVGKxEEBOUHbQIoJnxB4cdgTq/UBHGkIM7tDtg5uEPxZH27dvWwxqmaQ0YGlMBup986QQAqQMrGIQwEQqgGGFdHgZsyZOhEwh0NBR0crVzNq1NqAhqspBRbm0GmKSAoPNIwOJxJ4OJUAc3PCTH3w9/oVxDcUKK1BvSgbqHCDnIHNAXAgX7bJUCFGk8kP8CD/v4heHleAjVD6AOCB8Conth8NG+Al+PxtogwhBYJPB/DR41UCkreMTbWL5Kbn3HYR06fTE6/LLq9MhweKIfSOp840xDs0iS4CPIZpzKHuXydn3n9rTyeztQFo2kMBrp8eZ2v+7p02nmqRbdDXtHtN/e4cSahi9dj6XjSM9ik/je0Xb+ZnFtEt+nV58Z2G0T3Jjg2Gp96+g90zeaUyz5y7ontcjqK3ZEpcHg6HvOGjSci6wToRc7ZdEzzZ/v4rY5O23ZFK0rWboTD20loe68z5ic3yHk6Rj75VHB19giu53mmrSfhuNZ46BQcHXvv8ZNzu+C6RO60wx/KXCl+3JpePW7GjGnTSYX+pMPUpWH6tJCmF7e4DhM5/aLovkNhtxdw3BL/iR0U+rtvkPO64LoKx7VuNAPTZ4jTuriuEwkkkvOG6L4GrDMgwHFVGClp+M3UfeoJTZshTiuhqpaG2pym2nk9ltWenjp/6MeXDv7We+nSQoQirZ8/tRqaEprXlKOvbdsr6PMhuV1rV/dYUbtn6IQed/es8dtnzixEKNL6CcOqoemDV3fJnfJ5wZYefXtTlW2xcbHUFlX9eve4YAmkWoKtlroelpaJI/ZZDIV/N8ptUGVDWlJhqTF5bry10hmfnPxJa43MBqpibRoL/07cZ9nb27JmsKWbsOpV+rsbvjSqf9eINdoHKatW3zG36ihoflcb/QcevzJnJKn6iPPN2SOEDytLEtkPDw2VO8wrKzP3JLedX2wcpatNz61TiYEXg+I3lri6ZKc2VZTEbRz0IiCoc+vSdbWmUcXz26asyaxMX7lDX3npf5ZoLfnwH3e2WTlf2SdXtCvn51aYbsXUSnL64ZxPo6WsVHuqPcuU+an1cros1UW/CqoYynYMeP29qnty2vvauFxz5Lhw68XEH9gcc/e0tO5mNuc9TU24NXKcOTdO+35asqo7wjsg+Oc+ViD459a7Otru2+79Yt9pr9/1ZycrEGzvZIVqz2DbTlsZfkUE+FsaV2F8rqZGG1/Tp29NUsLLBCrr0KFsR9r0pIal8doajfPP6MVRZxb9fNRGHOrw0zIrflqQswIhq5ZqPPv+lONlw2nbaSYnyLJeZiZmVsI3kMZGoHAy8y+x4RarJP0dWhOYyJKcMPWE7YRB1rFzh2ww4ZXD7YyYxBkfzmT/kjSijpTCuZhUOneUkBnj+DUmp8mHIlGTeFkAB7JWkoVd4+xopblHn/XaEiLKXlfmnnZlhwTo2myJUitoke6QSMKHvia0SI+2lewYVEnsVSB2Bys8BpUSOs/Yzsy9SkZsRJrM2WEMeug9fbwfvakG3E54SUFLPh7wZ1YfjeX3UDEUPva+t3BIOPtw4GjY7OCn/wmIuzD0Z6BeSOtgx+HTQuGFeMVXGAroWIYby0XgMCgjWLEX4hkElnOIgQLEhyXdasAGCFDac+0xCEMwCSPRD+PRZcFhNj4UE6EY99L3MA/eRtop14p44sOSQFNJSOO6hrzcnMQDAAAA) format('woff2');unicode-range:U+1f4a1,U+1f4cb,U+1f9ee}</style><!--/hj-emfont--></head><body>
 <main>
-<nav class="tl-gnav" aria-label="다른 교구"><a href="base10.html" aria-current="page">수 모형</a><a href="fracbar.html">분수 막대</a><a href="geoboard.html">지오보드</a><a href="pattern.html">패턴 블록</a><a href="angle.html">각도기</a><a href="clock.html">시계</a><a href="numline.html">수직선</a><a href="dice.html">주사위·동전</a></nav>
-<header class="tl-head"><span class="tl-ico" aria-hidden="true">🧮</span><div><h1>수 모형</h1><p class="tl-desc">백·십·일 모형을 놓고 모으고 풀며 자릿값과 받아올림·받아내림을 보여 줘요.</p><p class="tl-rec">어울리는 때: 1~3학년 · 수와 연산(세 자리 수, 덧셈과 뺄셈)</p></div></header>
+<header class="tl-head"><span class="tl-ico" aria-hidden="true">🧮</span><div><h1>수 모형</h1><p class="tl-desc">백·십·일 모형을 놓고 모으고 풀며 자릿값과 받아올림·받아내림을 보여 줘요.</p><p class="tl-rec">어울리는 때: 1~3학년 · 수와 연산(세 자리 수, 덧셈과 뺄셈)</p></div><details class="tl-pick"><summary>다른 교구</summary><nav class="tl-pickp" aria-label="다른 교구"><div class="tl-pickg"><b>수와 연산</b><a href="base10.html" aria-current="page">수 모형</a><a href="fracbar.html">분수 막대</a><a href="numline.html">수직선</a></div><div class="tl-pickg"><b>도형과 측정</b><a href="geoboard.html">지오보드</a><a href="pattern.html">패턴 블록</a><a href="angle.html">각도기</a><a href="clock.html">시계</a></div><div class="tl-pickg"><b>자료와 가능성</b><a href="dice.html">주사위·동전</a></div><a class="tl-pickall" href="index.html">교구 메뉴 모두 보기</a></nav></details><script>(function(d){document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})(document.currentScript.previousElementSibling)</script></header>
 <section class="tl-stage" id="tlStage" aria-label="수 모형 교구">
 <div class="tl-bar"><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><button type="button" class="tl-btn" id="tlFull">⛶ 크게 보기</button></div>
 <div class="tl-host" id="tlHost"></div>
@@ -2545,9 +2601,9 @@ window.TOOL = function (host, api) {
   var S = { h: 1, t: 2, o: 4 }, show = true, NM = { h: '백 모형', t: '십 모형', o: '일 모형' }, V = { h: 100, t: 10, o: 1 };
   var op = '', V3 = null;   /* op: 방금 한 일(입체 그림이 어떻게 움직일지 고름), V3: 입체 그림(못 그리면 null) */
   host.innerHTML = '<div class="bt-board"></div><p class="tl-row bt-val"></p>'
-    + '<div class="tl-row">' + ['h', 't', 'o'].map(function (k) { return '<span class="bt-ctl"><b>' + NM[k] + '</b><button type="button" class="tl-btn" data-k="' + k + '" data-d="-1">−</button><button type="button" class="tl-btn" data-k="' + k + '" data-d="1">+</button></span>' }).join('') + '</div>'
-    + '<div class="tl-row"><button type="button" class="tl-btn" data-r="ot">일 10개 → 십 1개 (모으기)</button><button type="button" class="tl-btn" data-r="to">십 1개 → 일 10개 (풀기)</button><button type="button" class="tl-btn" data-r="th">십 10개 → 백 1개</button><button type="button" class="tl-btn" data-r="ht">백 1개 → 십 10개</button></div>'
-    + '<div class="tl-row"><label>수 넣기 <input class="bt-in" inputmode="numeric" maxlength="3" aria-label="수 넣기"></label><button type="button" class="tl-btn" data-a="set">놓기</button><button type="button" class="tl-btn" data-a="show" aria-pressed="true">수 보이기</button><button type="button" class="tl-btn" data-a="clr">모두 치우기</button></div><p class="tl-msg"></p>';
+    + '<div class="tl-row bt-steps">' + ['h', 't', 'o'].map(function (k) { return '<span class="bt-ctl"><b>' + NM[k] + '</b><button type="button" class="tl-btn" data-k="' + k + '" data-d="-1">−</button><button type="button" class="tl-btn" data-k="' + k + '" data-d="1">+</button></span>' }).join('') + '</div>'
+    + '<div class="tl-row bt-regs"><span class="tl-lab">바꾸기</span><span class="bt-reg"><button type="button" class="tl-btn" data-r="ot">일 10개 → 십 1개 (모으기)</button><button type="button" class="tl-btn" data-r="to">십 1개 → 일 10개 (풀기)</button><button type="button" class="tl-btn" data-r="th">십 10개 → 백 1개 (모으기)</button><button type="button" class="tl-btn" data-r="ht">백 1개 → 십 10개 (풀기)</button></span></div>'
+    + '<div class="tl-row tl-ctl"><span class="tl-g"><label class="tl-lab" for="btIn">수 넣기</label><span class="bt-put"><input class="bt-in" id="btIn" inputmode="numeric" maxlength="3" aria-label="수 넣기"><button type="button" class="tl-btn" data-a="set">놓기</button></span></span><button type="button" class="tl-btn" data-a="show" aria-pressed="true">수 보이기</button><button type="button" class="tl-btn" data-a="clr">모두 치우기</button></div><p class="tl-msg"></p>';
   var msg = host.querySelector('.tl-msg');
   function piece(k) { return '<button type="button" class="bt-p bt-' + k + '" data-k="' + k + '" aria-label="' + NM[k] + ' 빼기"></button>' }
   function draw() {

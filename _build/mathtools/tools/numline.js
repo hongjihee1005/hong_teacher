@@ -9,7 +9,7 @@ window.TOOL = function (host, api) {
     { id: 'f', nm: '0~2 (소수 두 자리)', a: 0, b: 2, maj: .1, min: .01, d: 2 },
     { id: 'g', nm: '0~3 (분수)', a: 0, b: 3, maj: 1, min: 0, d: 0, frac: true }];
   var cur = R[0], den = 4, marks = [], hops = null, W = 1000, H = 230, X0 = 50, X1 = 950, Y = 150;
-  host.innerHTML = '<div class="tl-row nl-ranges">' + R.map(function (r) { return '<button type="button" class="tl-btn" data-r="' + r.id + '">' + r.nm + '</button>' }).join('') + '<label class="nl-den" hidden>분모 <select>' + [2, 3, 4, 5, 6, 8, 10].map(function (n) { return '<option' + (n === 4 ? ' selected' : '') + '>' + n + '</option>' }).join('') + '</select></label></div>'
+  host.innerHTML = '<div class="tl-row nl-ranges"><span class="tl-seg" role="group" aria-label="수직선 범위">' + R.map(function (r) { return '<button type="button" class="tl-btn" data-r="' + r.id + '">' + r.nm + '</button>' }).join('') + '</span><label class="nl-den" hidden>분모 <select>' + [2, 3, 4, 5, 6, 8, 10].map(function (n) { return '<option' + (n === 4 ? ' selected' : '') + '>' + n + '</option>' }).join('') + '</select></label></div>'
     + '<svg class="tl-svg nl-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="수직선"></svg>'
     + '<div class="tl-row nl-hop"><b>뛰어 세기</b><label>시작 <input data-k="s" value="0" inputmode="decimal"></label><label>한 번에 <input data-k="j" value="2" inputmode="decimal"></label><label>몇 번 <input data-k="n" value="4" inputmode="numeric"></label><button type="button" class="tl-btn tl-go" data-a="hop">뛰기</button><button type="button" class="tl-btn" data-a="clr">지우기</button></div><p class="tl-msg">수직선을 누르면 그 자리에 점이 찍혀요(가장 가까운 눈금).</p>';
   var svg = host.querySelector('svg'), msg = host.querySelector('.tl-msg');

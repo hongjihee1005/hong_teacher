@@ -2,8 +2,8 @@
 window.TOOL = function (host, api) {
   var M = 9 * 60 + 30, dig = true, goal = null, R = 170, C = 200, nums = true;
   host.innerHTML = '<div class="ck-wrap"><svg class="tl-svg ck-svg" viewBox="0 0 400 400" role="img" aria-label="바늘 시계"></svg><div class="ck-side"><p class="ck-dig tl-big"></p><p class="ck-say"></p>'
-    + '<div class="tl-row">' + [['-60', '−1시간'], ['-10', '−10분'], ['-1', '−1분'], ['1', '+1분'], ['5', '+5분'], ['10', '+10분'], ['30', '+30분'], ['60', '+1시간']].map(function (x) { return '<button type="button" class="tl-btn" data-m="' + x[0] + '">' + x[1] + '</button>' }).join('') + '</div>'
-    + '<div class="tl-row"><button type="button" class="tl-btn" data-a="dig" aria-pressed="true">디지털 시계 보이기</button><button type="button" class="tl-btn" data-a="min" aria-pressed="true">분 숫자 보이기</button><button type="button" class="tl-btn tl-go" data-a="q">🎯 시각 맞추기 문제</button></div><p class="tl-msg">바늘을 끌어서 돌려 보세요. 긴바늘을 한 바퀴 돌리면 짧은바늘은 숫자 한 칸을 가요.</p></div></div>';
+    + '<div class="tl-row ck-move"><span class="tl-lab">시간 옮기기</span><span class="tl-grp ck-grp">' + [['-60', '−1시간'], ['-10', '−10분'], ['-1', '−1분'], ['1', '+1분'], ['5', '+5분'], ['10', '+10분'], ['30', '+30분'], ['60', '+1시간']].map(function (x) { return '<button type="button" class="tl-btn" data-m="' + x[0] + '">' + x[1] + '</button>' }).join('') + '</span></div>'
+    + '<div class="tl-row tl-ctl"><button type="button" class="tl-btn" data-a="dig" aria-pressed="true">디지털 시계 보이기</button><button type="button" class="tl-btn" data-a="min" aria-pressed="true">분 숫자 보이기</button><button type="button" class="tl-btn tl-go" data-a="q">🎯 시각 맞추기 문제</button></div><p class="tl-msg">바늘을 끌어서 돌려 보세요. 긴바늘을 한 바퀴 돌리면 짧은바늘은 숫자 한 칸을 가요.</p></div></div>';
   var svg = host.querySelector('svg'), msg = host.querySelector('.tl-msg');
   function P(deg, r) { var t = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)] }
   function hm(m) { m = ((m % 720) + 720) % 720; var h = Math.floor(m / 60), mi = m % 60; return [h === 0 ? 12 : h, mi] }

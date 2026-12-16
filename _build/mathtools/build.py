@@ -39,9 +39,22 @@ def video(t):
             f'<script>(function(v){{var i=new Image();i.onerror=function(){{v.poster="{MAIN}{v["poster"]}"}};i.src=v.getAttribute("poster")}})(document.currentScript.previousElementSibling)</script>'
             f'<p class="tl-vidcap">{v["cap"]}</p></section>\n')
 
+AREAS = [('수와 연산', ['base10', 'fracbar', 'numline']), ('도형과 측정', ['geoboard', 'pattern', 'angle', 'clock']), ('자료와 가능성', ['dice'])]
+def pick(t):
+    """다른 교구 고르기(2026-12-17 선생님: 메뉴가 너무 나열됨) — 8개를 늘어놓지 않고 메뉴(index)와 같은 영역 3묶음으로 접어 둠."""
+    by = {x['id']: x for x in TOOLS}
+    left = [x['id'] for x in TOOLS if not any(x['id'] in ids for _, ids in AREAS)]
+    areas = AREAS + ([('그 밖의 교구', left)] if left else [])
+    g = ''.join('<div class="tl-pickg"><b>' + nm + '</b>' + ''.join(
+        f'<a href="{i}.html"' + (' aria-current="page"' if i == t['id'] else '') + f'>{by[i]["title"]}</a>' for i in ids if i in by) + '</div>' for nm, ids in areas)
+    return ('<details class="tl-pick"><summary>다른 교구</summary><nav class="tl-pickp" aria-label="다른 교구">' + g
+            + '<a class="tl-pickall" href="index.html">교구 메뉴 모두 보기</a></nav></details>'
+            '<script>(function(d){document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});'
+            'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})(document.currentScript.previousElementSibling)</script>')
+
 def build(t):
     rd = lambda f: f.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is t else '') + f'>{x["title"]}</a>' for x in TOOLS)
+    gnav = pick(t)
     rep = {'TITLE': t['title'], 'DESC': t['desc'], 'ICO': t['ico'], 'REC': t['rec'], 'GNAV': gnav,
            'HOW': '<ul>' + ''.join(f'<li>{x}</li>' for x in t['how']) + '</ul>', 'IDEAS': ''.join(f'<li>{x}</li>' for x in t['ideas']),
            'DATA': json.dumps({'id': t['id']}), 'TOOL': rd(HERE / 'tools' / f"{t['id']}.js"), 'SHELL': rd(HERE / 'shell.js'),

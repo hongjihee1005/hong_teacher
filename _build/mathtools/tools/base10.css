@@ -8,9 +8,18 @@
 .bt-o{width:clamp(10px,1.1vw,12px);aspect-ratio:1;background:#8DD49C;border-color:#2E6B3B}
 .bt-p:hover{outline:3px solid var(--bad);outline-offset:1px}
 .bt-val{gap:14px}.bt-eq{font-size:18px;color:var(--soft)}
-.bt-ctl{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:3px 6px 3px 14px}
-.bt-ctl .tl-btn{min-width:44px;justify-content:center;font-size:22px;padding:2px 10px}
-.bt-in{width:5em;height:40px;font-size:20px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.bt-ctl{display:inline-flex;align-items:stretch;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;overflow:hidden;background:var(--paper)}
+.bt-ctl>b{display:flex;align-items:center;padding:0 14px;font-size:16px;background:var(--bg);border-right:1.5px solid var(--line)}
+.bt-ctl .tl-btn{min-width:48px;border:0;border-radius:0;font-size:22px;font-weight:500;padding:2px 10px}
+.bt-ctl .tl-btn+.tl-btn{border-left:1.5px solid var(--line)}
+/* 단추 정리(2026-12-17): 바꾸기 4개는 2×2 표처럼, 수 넣기는 칸과 단추를 붙여서 */
+.bt-regs{gap:8px 12px}
+.bt-reg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,560px)}
+.bt-reg .tl-btn{width:100%}
+.bt-put{display:inline-flex;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;overflow:hidden;background:var(--paper)}
+.bt-put .tl-btn{border:0;border-radius:0;border-left:1.5px solid var(--line)}
+.bt-in{width:5em;height:42px;font-size:20px;text-align:center;border:0;background:var(--paper);color:var(--ink)}
+@media (max-width:640px){.bt-steps{display:grid;grid-template-columns:1fr;width:100%}.bt-ctl{width:100%}.bt-ctl>b{flex:1}.bt-reg{grid-template-columns:1fr;width:100%}.bt-regs>.tl-lab{width:100%;text-align:center}}
 .tl-btn:disabled{opacity:.4;cursor:default}
 @media (max-width:640px){.bt-board{grid-template-columns:1fr}}
 /* 입체 수 모형(three.js, 2026-12-17): 그릴 수 있을 때만 납작한 판 대신 보임 */
