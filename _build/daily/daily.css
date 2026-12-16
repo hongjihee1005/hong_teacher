@@ -67,3 +67,19 @@ html.hs-e:not(#hsz):not(#dyz) .hs-ebar nav.hs-egnav a[aria-current="page"],html.
 #dyPaper .ar-om{font-size:.78em;font-weight:800;color:var(--soft)}
 #dyPaper .ex-ans,#dyPaper .ex-k{margin-top:6px;font-size:.6em;color:var(--soft)}
 }
+@media screen{
+/* 문제 칸: 흰 판 안에서는 테두리 대신 옅은 회색 면(상자 안 상자 줄이기), 작은 답 칸은 덜 둥글게 */
+#dyPaper .ex-ps li{border-color:transparent!important;background:color-mix(in srgb,var(--ink) 3.2%,var(--paper))}
+#dyPaper .ex-ps li:focus-within{border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important;background:var(--paper)}
+#dyPaper .ex-ps li.ok{border-color:color-mix(in srgb,#1F8A55 40%,transparent)!important}
+#dyPaper .ex-ps li.no{border-color:color-mix(in srgb,#C8402F 35%,transparent)!important}
+#dyPaper .ex-ps li::before{background:var(--paper)}
+#dyPaper .ar-in{border-radius:6px}
+#dyPaper .ar-opt{background:var(--paper)}
+}
+@media screen and (min-width:701px){
+/* 숫자판은 인쇄 줄 오른쪽 끝으로 */
+#dyMain>.ar-bar:has(>.ar-kpt){height:50px;margin:0 0 -50px;align-items:center;justify-content:flex-end;position:relative;z-index:1;pointer-events:none}
+#dyMain>.ar-bar:has(>.ar-kpt)>*{pointer-events:auto}
+#dyMain>.ar-bar:has(>.ar-kpt)+.ar-bar.ar-pr{margin-top:0;min-height:50px;box-sizing:border-box;padding-right:130px}
+}
