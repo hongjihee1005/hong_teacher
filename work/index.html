@@ -3659,8 +3659,11 @@ function calEdit(k){const C=wcal(),x=calFind(k);if(!x)return;const ed=C.edit[k]|
   $('#ceO',B).onclick=()=>{const t=$('#ceT',B).value.trim(),tm=$('#ceM',B).value,m=$('#ceN',B).value.trim();if(!t){toast('제목을 적어 주세요');return}
    if(t===x.t&&tm===(x.tm||'')&&m===(x.m||''))delete C.edit[k];else C.edit[k]={t,tm,m};save();close();calRedraw();toast('이 사이트에서만 고쳤어요')};
   setTimeout(()=>$('#ceT',B).focus(),50)})}
-function workItems(){const sh=wsheets(),many=sh.length>1;let out=[];sh.forEach(x=>{if(x.on&&x.cache.src===x.url)out=out.concat(x.cache.items.map(y=>Object.assign({},y,many?{sn:x.name||'시트'}:{})))});
- return out.concat(DB.work.pdf.map(x=>Object.assign({src:'pdf'},x)),calItems())}
+/* 학교 일정(시트·PDF) 숨기기(2026-12-16 선생님 요청: 첫 화면 오늘의 업무의 ✕) — DB.work.hideS={열쇠:1}, 열쇠 = 's|날짜|제목'(PDF는 'p|…'). 첫 화면 theme.js도 같은 열쇠 */
+const skey=x=>(x.src==='pdf'?'p':'s')+'|'+x.d+'|'+x.t;
+function whideS(){const W=DB.work;if(!W.hideS||typeof W.hideS!=='object')W.hideS={};return W.hideS}
+function workItems(){const sh=wsheets(),many=sh.length>1,hs=whideS();let out=[];sh.forEach(x=>{if(x.on&&x.cache.src===x.url)out=out.concat(x.cache.items.map(y=>Object.assign({},y,many?{sn:x.name||'시트'}:{})))});
+ return out.concat(DB.work.pdf.map(x=>Object.assign({src:'pdf'},x))).filter(x=>!hs[skey(x)]).concat(calItems())}
 function workLinked(){return wsheets().length||DB.work.pdf.length||wcal().on}
 function workErr(){const sh=wsheets(),e=sh.filter(x=>WKE[x.id]);const a=e.length?(sh.length>1?e.map(x=>(x.name||'시트')+': '+WKE[x.id]).join(' · '):WKE[e[0].id]):'';
  const c=wcal().on&&CT.err?'캘린더: '+CT.err:'';return [a,c].filter(Boolean).join(' · ')}
@@ -3772,7 +3775,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <input class="inp" data-snm="${i}" value="${esc(x.name||'')}" placeholder="이름 (예: 학교 전체)" maxlength="20" aria-label="시트 이름"><button class="btn sm pri" data-ssv="${i}" type="button" hidden>이름 저장</button>
     <span class="small wk-sst" title="${esc(x.url)}">${WK.busy&&!c?'불러오는 중…':e?'⚠️ '+esc(e):c?`✅ ${c.items.length}개 · ${new Date(c.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}`:'아직 불러오지 않았어요'}</span>
     <a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener" title="시트 열기">열기</a><button class="btn sm" data-srl="${i}" type="button" title="다시 불러오기">⟳</button><button class="btn sm" data-sdl="${i}" type="button">끊기</button></div>`}).join('')}</div>`:'<div class="small">연결한 시트가 없어요.</div>'}
-   <div class="wk-add"><div class="wk-addh">새 시트 추가</div><div class="row"><input class="inp" id="nn" placeholder="이름 (예: 학교 전체 · 3학년 · 방과후 업무)" maxlength="20" style="width:15rem"><input class="inp" id="u" placeholder="구글 시트 주소를 붙여 넣으세요 (https://docs.google.com/spreadsheets/…)" style="flex:1;min-width:14rem"><button class="btn pri" id="go" type="button">＋ 시트 추가하기</button></div></div>
+   <div class="wk-add"><div class="wk-addh">새 시트 추가</div><div class="row"><input class="inp" id="nn" placeholder="이름 (예: 학교 전체 · 3학년 · 방과후 업무)" maxlength="20" style="width:15rem"><input class="inp" id="u" placeholder="구글 시트 주소를 붙여 넣으세요 (https://docs.google.com/spreadsheets/…)" style="flex:1;min-width:14rem"><button class="btn pri" id="go" type="button">＋ 시트 추가하기</button></div></div>${Object.keys(whideS()).length?`<div class="row" style="margin-top:8px"><button class="btn sm" id="shu" type="button">숨긴 학교 일정 ${Object.keys(whideS()).length}개 다시 보이기</button></div>`:''}
    <div class="small">학교 전체 · 학년 · 업무별처럼 <b>시트를 몇 개든</b> 더할 수 있어요. 일정에는 시트 이름이 꼬리표로 붙고, '보기'를 끄면 그 시트 일정만 잠시 숨겨요. 30분마다 새로 읽고, 탭 이름이 「12월」처럼 달이면 이번 달·다음 달 탭을 함께 읽어요.</div>
    <details><summary class="small" style="cursor:pointer">시트를 연결하는 방법 · 다른 학교 선생님도 바꿀 수 있어요</summary><ol class="small wk-how">
     <li><b>시트 추가:</b> 이름을 적고(예: 학교 전체) 시트 주소를 붙여 넣은 뒤 <b>＋ 시트 추가하기</b>를 누르면 바로 저장돼요. 이름을 고치면 옆의 <b>이름 저장</b>을 눌러요. 그만 쓰려면 그 줄의 <b>끊기</b>(시트 파일은 그대로예요).</li>
@@ -3812,6 +3815,7 @@ app('work','teach','🗂️','내 업무 일정',b=>{
   <div class="card t-only"><h3 style="margin:0">📄 PDF로 넣기 (보조)</h3>
    <div class="row"><label class="btn">PDF 고르기<input type="file" id="pf" accept="application/pdf,.pdf" hidden></label>${W.pdf.length?`<span class="small">「${esc(W.pdfName)}」에서 ${W.pdf.length}개</span><button class="btn sm" id="pe" type="button">고치기</button><button class="btn sm" id="pd" type="button">지우기</button>`:''}</div>
    <div class="small">주간 업무 안내·학사 일정표 PDF에서 날짜가 적힌 줄을 찾아요. 파일은 이 기기 안에서만 읽고 어디로도 보내지 않아요. 스캔한 그림 PDF는 글자를 읽지 못해요. 읽은 뒤 꼭 확인 화면에서 고쳐 주세요.</div></div>`;
+  if($('#shu',b))$('#shu',b).onclick=()=>{if(confirm('이 사이트에서 숨긴 학교 일정(시트·PDF)을 모두 다시 보이게 할까요?')){DB.work.hideS={};save();draw();renderHome()}};
   $('#go',b).onclick=async()=>{const u=$('#u',b).value.trim(),nm=$('#nn',b).value.trim();if(!sheetInfo(u)){toast('구글 시트 주소를 붙여 넣어 주세요');return}
    if(SH.some(x=>x.url===u)){toast('이미 연결한 시트예요');return}
    const x={id:'s'+Date.now().toString(36),name:nm||('시트 '+(SH.length+1)),url:u,on:true,cache:{at:0,items:[],src:''}};SH.push(x);save();draw();
