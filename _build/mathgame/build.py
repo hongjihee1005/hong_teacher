@@ -10,7 +10,7 @@
 목록 project/mathgame/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py).
 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음). 여러 번 실행해도 안전합니다.
 """
-import re, sys, json, pathlib, subprocess
+import base64, re, sys, json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OG = ROOT / '_build' / 'origami'
@@ -37,9 +37,35 @@ def extra(kind):   # 따로 만든 게임 games/<id>.js·.meta.js·.css (2026-12
     if kind == 'gm': return sorted(f for f in d.glob('*.js') if not f.name.endswith('.meta.js'))
     return sorted(d.glob('*.css'))
 
+def thumbs():   # 게임 카드 그림: thumbs3d/<id>.webp를 data URI로 넣음 (수학 사이트로 html만 복사되므로 파일로 두지 않음, 2026-12-16)
+    out = []
+    for f in sorted((HERE / 'thumbs3d').glob('*.webp')):
+        b64 = base64.b64encode(f.read_bytes()).decode()
+        out.append(f"THUMB['{f.stem}'] = '<svg viewBox=\"0 0 160 100\" aria-hidden=\"true\"><image href=\"data:image/webp;base64,{b64}\" width=\"160\" height=\"100\"/></svg>';")
+    return '\n'.join(out)
+
+def fx3d_css():   # 게임 화면 입체 그림: fx3d/fx3d.css의 중괄호 두 겹 이름을 fx3d/<이름>.webp data URI로 (2026-12-16)
+    d = HERE / 'fx3d'
+    if not (d / 'fx3d.css').exists(): return ''
+    css = (d / 'fx3d.css').read_text(encoding='utf-8')
+    def url(m):
+        f = d / (m.group(1) + '.webp')
+        return 'url(data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode() + ')'
+    css = re.sub(r'\{\{(\w+)\}\}', url, css)
+    assert '{{' not in css
+    return css
+
+def fx3d_js():   # 게임 인물·물건 입체 그림: fx3d/fx3d.js의 중괄호 두 겹 이름을 data:image/webp 주소로 (2026-12-16)
+    d = HERE / 'fx3d'
+    if not (d / 'fx3d.js').exists(): return ''
+    js = (d / 'fx3d.js').read_text(encoding='utf-8')
+    js = re.sub(r'\{\{(\w+)\}\}', lambda m: 'data:image/webp;base64,' + base64.b64encode((d / (m.group(1) + '.webp')).read_bytes()).decode(), js)
+    assert '{{' not in js
+    return js
+
 def app(rd):
     s = rd(HERE / 'app.js')
-    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')), 1)
+    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')) + '\n' + thumbs() + '\n' + fx3d_js(), 1)
     return s.replace('/*@EXTRA_GM@*/', '\n'.join(rd(f) for f in extra('gm')), 1)
 
 def build(g, U):
@@ -47,7 +73,7 @@ def build(g, U):
     gnav = ''.join(f'<a href="g{k}.html"' + (' aria-current="page"' if k == g else '') + f'>{k}학년</a>' for k in GRADES)
     data = json.dumps(dict(g=g, units=U[str(g)]), ensure_ascii=False, separators=(',', ':'))
     rep = {'G': str(g), 'ICO': G['ico'], 'INTRO': G['intro'], 'GNAV': gnav, 'DATA': data,
-           'CSS': (rd(HERE / 'page.css') + ''.join(rd(f) for f in extra('css'))).replace('{ACC}', G['acc']), 'HEADSNIP': rd(OG / 'head_snip.html'),
+           'CSS': (rd(HERE / 'page.css') + ''.join(rd(f) for f in extra('css'))).replace('{ACC}', G['acc']) + fx3d_css(), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '학년별 단원의 계산을 게임으로 반복 연습하는 자료입니다.'),
            'SKILLS': rd(ROOT / '_build' / 'arith' / 'skills.js'), 'CHOICES': rd(HERE / 'choices.js'), 'APP': app(rd),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
