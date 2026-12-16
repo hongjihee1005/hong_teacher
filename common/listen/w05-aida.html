@@ -219,6 +219,17 @@ section[id^="s"]{scroll-margin-top:64px}
 .mu-card.haspic .mu-pic{margin:-10px -14px 8px;border-radius:12px 12px 0 0}
 .mu-card.haspic .mu-pic svg{max-height:130px;margin:0 auto}
 .mu-card .mu-ph+.mu-yt{margin-top:2px}
+/* 입체 그림(three.js, app.js 끝 — 2026-12-16 예시: 장구) — 화면에서만, 인쇄는 평면 그림 */
+@media screen{
+.mu-pic.is3d{position:relative}
+.mu-pic.is3d>svg{display:none}
+.mu-pic.is3d>canvas{display:block;width:100%;height:150px;touch-action:pan-y;cursor:grab}
+.mu-pic.is3d.grab>canvas{cursor:grabbing}
+#slides .mu-pic.is3d>canvas{height:min(200px,26vh)}
+.mu-pic .p3-tag{position:absolute;transform:translate(-50%,-50%);font:700 12px/1 system-ui,sans-serif;color:#2A2140;background:rgba(255,253,248,.92);border:1.5px solid #5B3A9E;border-radius:999px;padding:3px 7px;pointer-events:none;white-space:nowrap}
+.mu-pic .p3-hint{position:absolute;right:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;color:#5B3A9E;opacity:.85;pointer-events:none;transition:opacity .4s}
+}
+@media print{.mu-pic>canvas,.mu-pic .p3-tag,.mu-pic .p3-hint{display:none}.mu-pic>svg{display:block}}
 
 .ls-by{margin:-.2rem 0 .6rem;color:var(--muted,#555);font-size:.98rem}
 .ls-story{margin:.3rem 0 0;padding-left:1.4rem;display:grid;gap:.45rem}
@@ -2897,7 +2908,7 @@ window.MT={"no":"05","slug":"aida","area":"오페라","ico":"🎤","gr":"5~6","t
   function yt(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) }
   /* 낱말·악기 그림과 사진·영상 찾기(2026-12-13, 그림은 terms.py·pics/) */
   function gim(q) { return 'https://www.google.com/search?tbm=isch&safe=active&q=' + encodeURIComponent(q) }
-  function pic(k, alt) { var p = (D.pics || {})[k]; return p ? '<span class="mu-pic" role="img" aria-label="' + esc(alt) + ' 그림">' + p + '</span>' : '' }
+  function pic(k, alt) { var p = (D.pics || {})[k]; return p ? '<span class="mu-pic" data-k="' + esc(k) + '" role="img" aria-label="' + esc(alt) + ' 그림">' + p + '</span>' : '' }
 
   /* ── 위젯 ── */
   function staffBox(o, opt) {
@@ -3096,6 +3107,139 @@ window.MT={"no":"05","slug":"aida","area":"오페라","ico":"🎤","gr":"5~6","t
   var on = function (id) { as.forEach(function (a) { var m = a.getAttribute('href') === '#' + id; a.classList.toggle('on', m); if (m && a.scrollIntoView && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - 20 }) };
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) on(e.target.id) }) }, { rootMargin: '-30% 0px -60% 0px' });
   as.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s) });
+})();
+
+/* 입체 그림(three.js r159, 2026-12-16 예시 — 장구): 그림 key가 M3D에 있으면 화면에서만 평면 SVG 대신 손가락·마우스로 돌려 보는 입체 그림.
+   three.min.js(../lib/)는 그 그림이 화면 가까이 왔을 때 한 번만 불러옴. WebGL이 없거나 못 불러오면 평면 그림 그대로. 인쇄는 평면 그림. */
+(function () {
+  if (!window.IntersectionObserver || !window.WebGLRenderingContext) return;
+  var LIB = '../lib/three.min.js', T, loading = null, LIVE = [], seen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var M3D = { janggu: janggu };
+
+  function lib(cb) {
+    if (window.THREE) return cb();
+    if (!loading) {
+      loading = [];
+      var sc = document.createElement('script'); sc.src = LIB; sc.async = true;
+      sc.onload = function () { var q = loading; loading = 'done'; q.forEach(function (f) { f() }) };
+      sc.onerror = function () { loading = 'fail' };
+      document.head.appendChild(sc);
+    }
+    if (loading === 'done') cb(); else if (loading !== 'fail') loading.push(cb);
+  }
+  function mat(c, o) { o = o || {}; o.color = c; if (o.roughness == null) o.roughness = 0.55; o.metalness = 0; return new T.MeshStandardMaterial(o) }
+
+  /* 장구: 왼쪽 북편(궁편)·오른쪽 채편, 잘록한 허리, 두 가죽면을 잇는 조임줄, 열채·궁채 */
+  function janggu(g) {
+    var red = mat(0xC8453A, { roughness: 0.38, side: T.DoubleSide }), hide = mat(0xFFF6E2, { roughness: 0.85 }),
+      hoop = mat(0x2A2140, { roughness: 0.6 }), cord = mat(0x3B6FB6, { roughness: 0.7 });
+    var prof = [[1.0, -2.0], [0.97, -1.78], [0.86, -1.45], [0.64, -1.1], [0.42, -0.78], [0.3, -0.5], [0.23, -0.25], [0.21, 0],
+      [0.23, 0.25], [0.29, 0.5], [0.4, 0.78], [0.6, 1.1], [0.81, 1.45], [0.91, 1.78], [0.94, 2.0]].map(function (a) { return new T.Vector2(a[0], a[1]) });
+    var body = new T.Mesh(new T.LatheGeometry(prof, 40), red); body.rotation.z = -Math.PI / 2; g.add(body);
+    var R = [1.3, 1.2], X = [-2.04, 2.04];
+    [0, 1].forEach(function (i) {
+      var face = new T.Mesh(new T.CylinderGeometry(R[i], R[i], 0.1, 48), hide); face.rotation.z = Math.PI / 2; face.position.x = X[i]; g.add(face);
+      var ring = new T.Mesh(new T.TorusGeometry(R[i], 0.06, 8, 48), hoop); ring.rotation.y = Math.PI / 2; ring.position.x = X[i] + (i ? 0.03 : -0.03); g.add(ring);
+      var inner = new T.Mesh(new T.TorusGeometry(R[i] * 0.62, 0.018, 6, 40), hoop); inner.rotation.y = Math.PI / 2; inner.position.x = X[i] + (i ? 0.06 : -0.06); g.add(inner);
+    });
+    var N = 12, path = new T.CurvePath(), pt = function (i, a) { return new T.Vector3(X[i] + (i ? -0.04 : 0.04), Math.cos(a) * R[i] * 0.97, Math.sin(a) * R[i] * 0.97) };
+    for (var k = 0; k < N; k++) {
+      var a0 = k * 2 * Math.PI / N, a1 = a0 + Math.PI / N, a2 = a0 + 2 * Math.PI / N;
+      path.add(new T.LineCurve3(pt(0, a0), pt(1, a1))); path.add(new T.LineCurve3(pt(1, a1), pt(0, a2)));
+    }
+    g.add(new T.Mesh(new T.TubeGeometry(path, N * 8, 0.026, 5, false), cord));
+    var yeol = new T.Mesh(new T.CylinderGeometry(0.035, 0.045, 2.6, 8), mat(0xE7C36C, { roughness: 0.5 }));
+    yeol.rotation.set(0, 0.35, Math.PI / 2); yeol.position.set(1.15, -1.25, 1.75); g.add(yeol);
+    var gung = new T.Group(), wood = mat(0xB5763A, { roughness: 0.6 });
+    var hd = new T.Mesh(new T.CylinderGeometry(0.045, 0.05, 2.0, 8), wood); hd.rotation.z = Math.PI / 2; gung.add(hd);
+    var ball = new T.Mesh(new T.SphereGeometry(0.2, 18, 12), wood); ball.position.x = -1.05; gung.add(ball);
+    gung.rotation.y = -0.4; gung.position.set(-1.1, -1.28, 1.7); g.add(gung);
+    return { labels: [['북편', -2.3, 1.55, 0], ['채편', 2.25, 1.45, 0]], floor: -1.48 };
+  }
+
+  function shadow(y) {
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(42,33,64,.42)'); gr.addColorStop(1, 'rgba(42,33,64,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    var m = new T.Mesh(new T.PlaneGeometry(6.4, 3.6), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.y = y; return m;
+  }
+
+  function mount(box) {
+    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r;
+    try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
+    if (!r.getContext()) return;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 4 / 3, 0.1, 50), g = new T.Group();
+    sc.add(new T.HemisphereLight(0xFFFFFF, 0xCDB8F0, 1.6));
+    var sun = new T.DirectionalLight(0xFFFFFF, 2.2); sun.position.set(-3, 5, 4); sc.add(sun);
+    var back = new T.DirectionalLight(0xFFE9C4, 0.8); back.position.set(4, 2, -3); sc.add(back);
+    var info = M3D[k](g); sc.add(g); sc.add(shadow(info.floor));
+    cam.position.set(1.4, 2.5, 8.6); cam.lookAt(0, -0.25, 0);
+    var tags = info.labels.map(function (l) { var s = document.createElement('span'); s.className = 'p3-tag'; s.textContent = l[0]; box.appendChild(s); return { el: s, p: new T.Vector3(l[1], l[2], l[3]) } });
+    var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = '↔ 끌어서 돌려 보기'; box.appendChild(hint);
+    box.insertBefore(cv, box.firstChild); box.classList.add('is3d');
+    var st = { box: box, r: r, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm, ry: -0.35, rx: 0.08, w: 0, h: 0, last: 0, dirty: true };
+    g.rotation.set(st.rx, st.ry, 0);
+    var drag = null;
+    cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, ry: st.ry, rx: st.rx, id: e.pointerId, moved: false } });
+    cv.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+      if (!drag.moved) { drag.moved = true; try { cv.setPointerCapture(e.pointerId) } catch (er) {} st.spin = false; hint.style.opacity = 0; box.classList.add('grab') }
+      st.ry = drag.ry + dx * 0.012; st.rx = Math.max(-0.45, Math.min(0.6, drag.rx + dy * 0.008)); st.dirty = true; kick(st);
+    });
+    var up = function () { drag = null; box.classList.remove('grab') };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    LIVE.push(st); vis.observe(box); kick(st);
+  }
+
+  function size(st) {
+    var w = st.box.clientWidth, h = st.box.querySelector('canvas').clientHeight;
+    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.r.setSize(w, h, false); st.cam.aspect = w / h; st.cam.fov = w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
+  }
+  function draw(st, now) {
+    size(st);
+    if (st.spin) { st.ry += Math.min(now - (st.last || now), 50) * 0.00035; st.dirty = true }
+    st.last = now;
+    if (!st.dirty) return;
+    st.g.rotation.set(st.rx, st.ry, 0); st.r.render(st.sc, st.cam); st.dirty = false;
+    st.g.updateMatrixWorld();
+    st.tags.forEach(function (t) {
+      var v = t.p.clone().applyMatrix4(st.g.matrixWorld).project(st.cam);
+      t.el.style.left = ((v.x + 1) / 2 * 100).toFixed(1) + '%'; t.el.style.top = ((1 - v.y) / 2 * 100).toFixed(1) + '%';
+    });
+  }
+  var raf = 0;
+  function kick() { if (!raf) raf = requestAnimationFrame(loop) }
+  function loop(now) {
+    raf = 0; var more = false;
+    LIVE = LIVE.filter(function (st) {
+      if (!document.body.contains(st.box)) { st.r.dispose(); st.r.forceContextLoss && st.r.forceContextLoss(); return false }
+      if (st.on && !document.hidden) { draw(st, now); if (st.spin) more = true }
+      return true;
+    });
+    if (more) kick();
+  }
+  var vis = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { LIVE.forEach(function (st) { if (st.box === e.target) { st.on = e.isIntersecting; st.last = 0; st.dirty = true } }) });
+    kick();
+  });
+  var near = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); lib(function () { T = window.THREE; mount(e.target) }) } });
+  }, { rootMargin: '300px 0px' });
+  function scan() {
+    [].forEach.call(document.querySelectorAll('.mu-pic[data-k]'), function (b) {
+      if (!M3D[b.getAttribute('data-k')] || b.classList.contains('is3d') || (seen ? seen.has(b) : b._p3)) return;
+      if (seen) seen.add(b); else b._p3 = 1; near.observe(b);
+    });
+  }
+  scan();
+  if (window.MutationObserver) new MutationObserver(function () { scan() }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('visibilitychange', function () { LIVE.forEach(function (st) { st.last = 0; st.dirty = true }); kick() });
+  window.addEventListener('resize', kick);
 })();
 </script>
 <a id="hj-home" href="../../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
