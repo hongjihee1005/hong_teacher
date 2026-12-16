@@ -613,6 +613,10 @@ grade1/ … grade6/
 - **`project/mathtools/`의 index 말고는 직접 고치지 마세요.** 원본은 `_build/mathtools/`: 교구 목록 `tools.py`, 공통 틀 `page.html`·`page.css`·`shell.js`, 교구 `tools/<id>.js`(`window.TOOL = function (host, api)`, `api.bar(글)`)·`tools/<id>.css`.
   고친 뒤 `python3 _build/mathtools/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 교구를 더하면 `tools.py`·메뉴 카드·`run_all.py` 출력 목록을 고치고 `apply_theme.py`.
   클래스 앞글자: 공통 `tl-`, 교구마다 `bt-` `fr-` `nl-` `gb-` `pb-` `ag-` `ck-` `dc-`. 한 쪽에 svg가 여럿이면 `host.querySelector('svg')` 말고 클래스로 찾을 것(패턴 블록에서 조각 그림 svg를 잘못 잡은 적 있음). 메뉴 아이콘 🧰(toolbox)·📌(pin)·🔷(diamond)·🎩(hat)는 `icons.js`에 추가.
+- **입체 그림과 설명 영상(2026-12-17):** `base10`·`dice`는 three.js(`common/lib/three.min.js`, 수학 사이트에서는 MAIN 주소로 넘어감) 입체 판을 2D 판 위에 그립니다. 교구 규칙·문제·판정은 그대로이고 입체 판은 보여 주기만 합니다.
+  수 모형: `V3.sync(op)`로 2D 상태를 따라가고 모으기·풀기는 움직임으로 보여 줌. 끌면 돌리고, 조각을 누르면 하나 빼기(2D와 같은 동작), 두 번 누르면 시점 처음으로. 좁은 화면은 위에 백, 아래에 십·일을 나란히. WebGL이 안 되면 2D만 남음.
+  주사위·동전: `V3.show(n)`이 2D `roll()` 결과대로 굴러 떨어짐(움직임 줄이기 설정이면 바로 멈춤). 굴리는 동안 결과 표를 흐리게, 글 결과(`.dc-show`)는 화면엔 숨기되 읽기 도구용으로 남김.
+  설명 영상: `tools.py`의 `video=dict(title, src, poster, cap)` → `build.py`의 `video()`가 쓰는 법 아래에 영상 칸(`{VIDEO}`)을 넣음. 파일은 `project/mathtools/media/`(수학 사이트에서는 MAIN 주소로 넘어감). 지금은 base10의 '27 + 15 받아올림'(HyperFrames+three.js 15초 + Motion Canvas 세로셈 10초). 원본과 다시 만드는 법은 프로젝트 파일 `수학교구실/받아올림영상_세도구_원본/README.md`. 영상 칸 꾸밈은 `tools/base10.css`(다른 교구 쪽이 바뀌지 않게).
 
 ### 기타 › 수학게임 › 우리 반 그래프 (`project/classgraph/`, 2026-10-07)
 

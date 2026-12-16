@@ -28,6 +28,17 @@ def check():
         if not (HERE / 'tools' / f"{t['id']}.css").exists(): bad.append(f"{t['id']}: css 없음")
     return bad
 
+MAIN = 'https://hongjihee1005.github.io/hong_teacher/project/mathtools/'
+def video(t):
+    """설명 영상(있는 교구만, 2026-12-17). 수학 사이트(html만 복사)에서는 media/가 없으니 자료실 주소로 한 번 더 찾음(포스터도)."""
+    v = t.get('video')
+    if not v: return ''
+    return (f'<section class="tl-vid"><h2>🎬 영상으로 보기: {v["title"]}</h2>'
+            f'<video controls preload="none" playsinline width="1280" height="720" poster="{v["poster"]}">'
+            f'<source src="{v["src"]}" type="video/mp4"><source src="{MAIN}{v["src"]}" type="video/mp4"></video>'
+            f'<script>(function(v){{var i=new Image();i.onerror=function(){{v.poster="{MAIN}{v["poster"]}"}};i.src=v.getAttribute("poster")}})(document.currentScript.previousElementSibling)</script>'
+            f'<p class="tl-vidcap">{v["cap"]}</p></section>\n')
+
 def build(t):
     rd = lambda f: f.read_text(encoding='utf-8')
     gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is t else '') + f'>{x["title"]}</a>' for x in TOOLS)
@@ -37,7 +48,7 @@ def build(t):
            'CSS': rd(HERE / 'page.css').replace('{ACC}', t['acc']).replace('{TOOLCSS}', rd(HERE / 'tools' / f"{t['id']}.css")),
            'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '화면에서 직접 만지며 배우는 수학 교구 자료입니다.'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
+           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html'), 'VIDEO': video(t)}
     s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
     out = OUT / f"{t['id']}.html"; out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''

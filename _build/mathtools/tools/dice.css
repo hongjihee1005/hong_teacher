@@ -13,3 +13,13 @@
 .dc-bar b{position:relative;top:24px;font-size:14px;white-space:nowrap;font-weight:400}
 .dc-c{font-size:14px;font-family:var(--display);text-align:center;line-height:1.1}.dc-c small{display:block;font-family:var(--body);font-size:11px;color:var(--soft)}
 .dc-res{padding-bottom:28px}
+/* 입체 주사위·동전(three.js, 2026-12-17): 그릴 수 있을 때만 납작한 그림 대신 보임. 굴러가는 동안 표·그래프를 잠깐 옅게 */
+.dc-3d{position:relative;width:100%;max-width:640px;margin:0 auto}
+.dc-cv{display:block;width:100%;height:clamp(200px,20vw,250px)}
+.dc-cap{margin:0;text-align:center;font-family:var(--display);font-size:24px;color:var(--ink);min-height:1.3em}
+.dc-cap-wait{font-family:var(--body);font-size:19px;color:var(--soft)}
+.dc-on3d .dc-show{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dc-res{transition:opacity .25s}.dc-rolling .dc-res{opacity:.3}
+@media (max-width:640px){.dc-cv{height:200px}}
+@media print{.dc-3d{display:none}.dc-on3d .dc-show{position:static;width:auto;height:auto;min-height:110px;clip:auto}}
+@media (prefers-reduced-motion:reduce){.dc-res{transition:none}}
