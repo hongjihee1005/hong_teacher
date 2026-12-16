@@ -501,14 +501,14 @@ def three_cards(page, nm, color):
 INK = {1: '#A9560F', 2: '#B23656', 3: '#2560A8', 4: '#1B7456', 5: '#6A44B5'}
 INKD = {1: '#F2A560', 2: '#F08AA3', 3: '#7DB1EE', 4: '#5FCFA6', 5: '#B79BF0'}
 def n_of(s): return len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']])
-def stepper(href, cur=None, cls='', tab=False):
+def stepper(href, cur=None, cls='', tab=False, cnt=None):
     li = ''
     for s in STAGES:
         on = ' tk5-on' if s['n'] == cur else ''
         attr = f' data-pane="{s["id"]}" role="tab"' if tab else ''
         li += (f'<li class="tk5-li{on}" style="--c:{INK[s["n"]]};--cd:{INKD[s["n"]]}"><a class="tk5-a{" tk5i" if tab else ""}" href="{href(s)}"{attr}>'
                f'<span class="tk5-n" aria-hidden="true">{s["n"]}</span><span class="tk5-t"><span class="tk5-k">{s["n"]}단계 · {E(s["short"])}</span>'
-               f'<b>{E(s["name"])}</b><span class="tk5-q">“{E(s["q"])}”</span><span class="tk5-c">사고전략 {n_of(s)}개</span></span></a></li>')
+               f'<b>{E(s["name"])}</b><span class="tk5-q">“{E(s["q"])}”</span><span class="tk5-c">사고전략 {(cnt or n_of)(s)}개</span></span></a></li>')
     return f'<ol class="tk5{(" " + cls) if cls else ""}" aria-label="탐구 5단계">{li}</ol>'
 def stage_head(s, sub=''):
     return (f'<div class="tk5-hd" style="--c:{INK[s["n"]]};--cd:{INKD[s["n"]]}"><span class="tk5-big" aria-hidden="true">{s["n"]}</span>'
@@ -549,7 +549,7 @@ TK5_CSS = (
  'main .tk5-jump a.tk5-a{flex-direction:row!important;align-items:center!important;gap:10px;padding:9px 12px!important;border-top-width:1.5px!important;border-left:5px solid var(--c)!important;border-radius:12px}'
  'main .tk5-jump .tk5-n{width:30px;height:30px;font-size:16px;border-radius:9px;flex:none}'
  'main .tk5-jump .tk5-k,main .tk5-jump .tk5-q{display:none}'
- 'main .tk5-jump .tk5-t{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 8px}'
+ 'main .tk5-jump .tk5-t{gap:1px}'
  'main .tk5-jump .tk5-t b{font-size:16px}'
  'main .tk5-jump .tk5-c{margin:0;padding:0;font-size:13px;font-weight:600}'
 )
@@ -596,7 +596,7 @@ def routine_menu():
         return '<div class="grid">' + ''.join(card(rfile(x), x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']), INK[x['stage']]) for x in xs) + '</div>'
     secs = ''.join(f'<section class="tk5-sec" id="{s["id"]}">' + stage_head(s) + grid([x for x in R if x['stage'] == s['n']]) + '</section>\n' for s in STAGES)
     inner = ('<p class="gsub" id="all">탐구 단계 차례로 놓았어요. 위 단계를 누르면 그 단계로 내려가요. 카드를 누르면 교사용 안내 · 학생용 안내 · 활동지를 볼 수 있어요.</p>'
-             + stepper(lambda s: f'#{s["id"]}', cls='tk5-jump') + secs)
+             + stepper(lambda s: f'#{s["id"]}', cls='tk5-jump', cnt=lambda s: len([x for x in R if x['stage'] == s['n']])) + secs)
     return menu('사고전략 23가지', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧩 사고전략 23가지',
                 'Project Zero 사고 루틴 가운데 초등 교실에서 쓰기 좋은 23가지를 탐구 5단계로 나누어 골랐어요. 이름 옆 영어는 원래 이름이에요.', inner)
 
