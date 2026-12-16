@@ -567,7 +567,7 @@ def stage_menu():
     items = [(s['id'], f'{snum(s)}{E(s["name"])}', len([x for x in R if x['stage'] == s['n'] or s['n'] in x['also']]), s['acc']) for s in STAGES]
     panes = ''
     for s in STAGES:
-        rs = [x for x in R if x['stage'] == s['n'] or s['n'] in x['also']]
+        rs = [x for x in R if x['stage'] == s['n']] + [x for x in R if x['stage'] != s['n'] and s['n'] in x['also']]   # 이 단계 전략 먼저
         def rcard(x):
             if x['stage'] == s['n']:
                 return card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', s['acc'])
