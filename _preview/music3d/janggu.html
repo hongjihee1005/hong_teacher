@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>장구 그림 비교 (미리 보기)</title>
+<style>body{margin:0;padding:24px;background:#F3F0F7;font-family:system-ui,sans-serif;color:#2A2140}
+.row{display:flex;gap:24px;flex-wrap:wrap}.card{width:300px;background:#FFFDF8;border:1px solid #E4DCC8;border-radius:12px;overflow:hidden}
+.pic{background:#FFF7E6;height:170px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1.5px dashed #D9CBA8}
+.pic svg{max-height:150px;width:auto;height:150px}.cap{padding:10px 14px;font-weight:700}
+.tag{position:absolute;transform:translate(-50%,-50%);font:700 12px/1 system-ui,sans-serif;background:rgba(255,253,248,.92);border:1.5px solid #5B3A9E;border-radius:999px;padding:3px 7px}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body>
+<div class="row" id="row"><div class="card"><div class="pic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><g stroke="#2A2140" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M36,30 C56,34 70,54 80,56 C90,54 104,34 124,30 L124,90 C104,86 90,66 80,64 C70,66 56,86 36,90 Z" fill="#C8453A"/><path d="M34,34 L126,40.5" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,40.5 L126,34" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,47 L126,53.5" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,53.5 L126,47" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,60 L126,66.5" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,66.5 L126,60" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,73 L126,79.5" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,79.5 L126,73" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,86 L126,92.5" stroke="#3B6FB6" stroke-width="1.4"/><path d="M34,92.5 L126,86" stroke="#3B6FB6" stroke-width="1.4"/><ellipse cx="32" cy="60" rx="10" ry="36" fill="#FFFDF8"/><ellipse cx="32" cy="60" rx="5" ry="24" fill="none" stroke-width="1.2"/><ellipse cx="128" cy="60" rx="10" ry="36" fill="#FFFDF8"/><ellipse cx="128" cy="60" rx="5" ry="24" fill="none" stroke-width="1.2"/><path d="M50,10 L100,4" stroke-width="4"/><path d="M50,10 L100,4" stroke="#E7C36C" stroke-width="2"/><path d="M66,112 L116,104" stroke-width="4"/><path d="M66,112 L116,104" stroke="#B5763A" stroke-width="2"/><circle cx="62" cy="112" r="5" fill="#B5763A"/></g></svg></div><div class="cap">지금 그림 (평면)</div></div></div>
+<script type="module">
+import * as T from 'three'; import { SVGRenderer } from './SVGRenderer.js';
+  function mat(c, o) { o = o || {}; o.color = c; if (o.roughness == null) o.roughness = 0.55; o.metalness = 0; return new T.MeshStandardMaterial(o) }
+
+  /* 장구: 왼쪽 북편(궁편)·오른쪽 채편, 잘록한 허리, 두 가죽면을 잇는 조임줄, 열채·궁채 */
+  function janggu(g) {
+    var red = mat(0xC8453A, { roughness: 0.38, side: T.DoubleSide }), hide = mat(0xFFF6E2, { roughness: 0.85 }),
+      hoop = mat(0x2A2140, { roughness: 0.6 }), cord = mat(0x3B6FB6, { roughness: 0.7 });
+    var prof = [[1.0, -2.0], [0.97, -1.78], [0.86, -1.45], [0.64, -1.1], [0.42, -0.78], [0.3, -0.5], [0.23, -0.25], [0.21, 0],
+      [0.23, 0.25], [0.29, 0.5], [0.4, 0.78], [0.6, 1.1], [0.81, 1.45], [0.91, 1.78], [0.94, 2.0]].map(function (a) { return new T.Vector2(a[0], a[1]) });
+    var body = new T.Mesh(new T.LatheGeometry(prof, 40), red); body.rotation.z = -Math.PI / 2; g.add(body);
+    var R = [1.3, 1.2], X = [-2.04, 2.04];
+    [0, 1].forEach(function (i) {
+      var face = new T.Mesh(new T.CylinderGeometry(R[i], R[i], 0.1, 48), hide); face.rotation.z = Math.PI / 2; face.position.x = X[i]; g.add(face);
+      var ring = new T.Mesh(new T.TorusGeometry(R[i], 0.06, 8, 48), hoop); ring.rotation.y = Math.PI / 2; ring.position.x = X[i] + (i ? 0.03 : -0.03); g.add(ring);
+      var inner = new T.Mesh(new T.TorusGeometry(R[i] * 0.62, 0.018, 6, 40), hoop); inner.rotation.y = Math.PI / 2; inner.position.x = X[i] + (i ? 0.06 : -0.06); g.add(inner);
+    });
+    var N = 12, path = new T.CurvePath(), pt = function (i, a) { return new T.Vector3(X[i] + (i ? -0.04 : 0.04), Math.cos(a) * R[i] * 0.97, Math.sin(a) * R[i] * 0.97) };
+    for (var k = 0; k < N; k++) {
+      var a0 = k * 2 * Math.PI / N, a1 = a0 + Math.PI / N, a2 = a0 + 2 * Math.PI / N;
+      path.add(new T.LineCurve3(pt(0, a0), pt(1, a1))); path.add(new T.LineCurve3(pt(1, a1), pt(0, a2)));
+    }
+    g.add(new T.Mesh(new T.TubeGeometry(path, N * 8, 0.026, 5, false), cord));
+    var yeol = new T.Mesh(new T.CylinderGeometry(0.035, 0.045, 2.6, 8), mat(0xE7C36C, { roughness: 0.5 }));
+    yeol.rotation.set(0, 0.35, Math.PI / 2); yeol.position.set(1.15, -1.25, 1.75); g.add(yeol);
+    var gung = new T.Group(), wood = mat(0xB5763A, { roughness: 0.6 });
+    var hd = new T.Mesh(new T.CylinderGeometry(0.045, 0.05, 2.0, 8), wood); hd.rotation.z = Math.PI / 2; gung.add(hd);
+    var ball = new T.Mesh(new T.SphereGeometry(0.2, 18, 12), wood); ball.position.x = -1.05; gung.add(ball);
+    gung.rotation.y = -0.4; gung.position.set(-1.1, -1.28, 1.7); g.add(gung);
+    return { labels: [['북편', -2.3, 1.55, 0], ['채편', 2.25, 1.45, 0]], floor: -1.48 };
+  }
+const views=[[-0.35,0.08,'새 그림 (입체) — 처음 모습'],[0.55,0.25,'돌려 본 모습 ①'],[-1.25,-0.05,'돌려 본 모습 ②']];
+for (const [ry,rx,cap] of views){
+  const card=document.createElement('div');card.className='card';card.innerHTML='<div class="pic"></div><div class="cap">'+cap+'</div>';row.appendChild(card);
+  const box=card.firstChild, W=300,H=170;
+  const sc=new T.Scene(), cam=new T.PerspectiveCamera(28,W/H,0.1,50), g=new T.Group();
+  sc.add(new T.AmbientLight(0xFFFFFF,0.55)); const sun=new T.DirectionalLight(0xFFFFFF,0.75); sun.position.set(-3,5,4); sc.add(sun);
+  const back=new T.DirectionalLight(0xFFE9C4,0.25); back.position.set(4,2,-3); sc.add(back);
+  const info=janggu(g); sc.add(g); cam.position.set(1.4,2.5,8.6); cam.lookAt(0,-0.25,0);
+  g.rotation.set(rx,ry,0); g.updateMatrixWorld();
+  const r=new SVGRenderer(); r.setSize(W,H); r.setQuality('high'); r.render(sc,cam); box.appendChild(r.domElement);
+  for (const l of info.labels){const v=new T.Vector3(l[1],l[2],l[3]).applyMatrix4(g.matrixWorld).project(cam);const s=document.createElement('span');s.className='tag';s.textContent=l[0];s.style.left=((v.x+1)/2*100)+'%';s.style.top=((1-v.y)/2*100)+'%';box.appendChild(s)}
+}
+</script></body></html>
