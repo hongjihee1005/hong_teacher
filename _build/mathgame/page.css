@@ -658,3 +658,87 @@ h1{font-size:22px}.sub{font-size:14px;margin-bottom:14px}
 .mg-lv:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
 .mg-lv[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .mg-lvd{flex-basis:100%;font-size:13px;color:var(--soft)}
+/* ===== 알약 단추 없애기·세련되게(2026-12-16 선생님: '교과 수학 게임이 촌스럽다, 알약 버튼 없애고 전체 디자인 손봐줘') — 사고전략 메뉴·일일학습과 같은 규칙:
+   단원은 테두리 없는 글자 단추(고른 것만 옅게 채움), 난이도·인원은 밑줄 탭, 이름표는 작은 네모, 채운 단추는 '게임 시작' 하나(둥근 네모), 카드는 가는 선 ===== */
+@media screen{
+.sub{margin:6px 0 22px;max-width:46em;line-height:1.6}
+.mg-sec{margin:0 0 26px}
+.mg-h{align-items:baseline;gap:12px;font-size:clamp(17px,1.35vw,19px);font-weight:700;letter-spacing:-.01em;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.mg-no{font-weight:300;font-size:1.15em;letter-spacing:.02em;color:var(--acc);font-variant-numeric:tabular-nums}
+.mg-no::before{content:"0"}
+.mg-no::after{content:none}
+/* 단원: 글자 단추 */
+.mg-units{gap:2px 2px;margin:0 0 10px;align-items:center}
+.mg-unit{border:0;background:none;box-shadow:none;border-radius:8px;padding:7px 11px;gap:7px;color:var(--soft);transition:background-color .12s,color .12s}
+.mg-unit:hover{transform:none;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+.mg-unit[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:color-mix(in srgb,var(--acc) 72%,var(--ink));box-shadow:none}
+.mg-un{font-weight:600;font-size:15px}
+.mg-unit[aria-pressed="true"] .mg-un{font-weight:800}
+.mg-unit.all,.mg-unit.all[aria-pressed="true"]{border:0}
+.mg-unit.all::before{content:"";align-self:stretch;width:1px;margin:2px 10px 2px -6px;background:var(--line)}
+.mg-sem{border-radius:4px;padding:0 5px;font-size:11.5px;font-weight:700;line-height:1.55;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--soft)}
+.mg-unit[aria-pressed="true"] .mg-sem{background:color-mix(in srgb,var(--acc) 20%,var(--paper));color:color-mix(in srgb,var(--acc) 80%,var(--ink))}
+/* 고른 단원 줄·계산 고르기 */
+.mg-sk-h{padding:0 11px;font-size:13.5px}
+.mg-skt{font-weight:600;text-decoration-thickness:1px}
+.mg-skills .mg-chips{border-radius:10px;padding:10px 12px;gap:6px}
+.mg-chip{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:4px 10px 4px 7px}
+.mg-chip[aria-pressed="true"]{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--paper))}
+.mg-ck{border-radius:3px;border-width:1.5px;width:14px;height:14px}
+/* 난이도: 밑줄 탭 */
+.mg-lvs{gap:0;align-items:flex-end;margin:16px 0 0;padding:0 11px}
+.mg-lvh{flex-basis:auto;margin:0 20px 9px 0;font-size:13.5px;font-weight:600}
+.mg-lv{flex:0 0 auto;border:0;border-radius:0;background:none;padding:6px 2px 8px;margin:0 20px 0 0;font-size:15px;font-weight:600;color:var(--soft);box-shadow:none}
+.mg-lv:hover{color:var(--ink)}
+.mg-lv[aria-pressed="true"]{background:none;color:var(--ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--acc)}
+.mg-lvd{margin-top:6px;font-size:13px}
+/* 게임 카드: 가는 선 */
+.mg-gh{font-size:14px;font-weight:800;margin:20px 0 10px;gap:8px}
+.mg-gh small{font-weight:500;font-size:13px}
+.mg-games{gap:14px}
+.mg-game{border:1px solid var(--line);border-radius:12px;box-shadow:none;background:var(--paper);transition:border-color .12s,box-shadow .12s}
+.mg-game:hover{transform:none;border-color:color-mix(in srgb,var(--acc) 50%,var(--line));box-shadow:0 8px 20px -16px rgba(20,26,38,.45)}
+.mg-game[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.mg-game[aria-pressed="true"]::after{width:20px;height:20px;font-size:12px;right:8px;top:8px;box-shadow:0 0 0 2px var(--paper)}
+.mg-thumb>svg{border-bottom:1px solid var(--line)}
+.mg-pl{left:8px;top:8px;border-radius:4px;padding:1px 6px 1px 4px;gap:3px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#3B2F27;box-shadow:none}
+.mg-gn{font-size:15px;font-weight:700;padding:10px 12px 0}
+.mg-best{padding:2px 12px 12px;font-weight:500}
+.mg-game.no{border:1px dashed var(--line);background:transparent;opacity:.5}
+/* 아래 '게임 시작' 막대 */
+.mg-gobar{border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px -20px rgba(20,26,38,.55);padding:8px 8px 8px 18px;background:color-mix(in srgb,var(--paper) 96%,transparent)}
+.mg-sel{font-size:14.5px}
+.mg-selpl{border-radius:4px;padding:1px 6px;font-size:12.5px;vertical-align:1px}
+.mg-np{gap:2px;margin-right:6px}
+.mg-npl{font-size:13.5px;margin-right:8px}
+.mg-np button{border:0;border-radius:0;background:none;padding:4px 6px 6px;margin:0 4px;font-family:inherit;font-weight:600;font-size:15px;color:var(--soft)}
+.mg-np button:hover{color:var(--ink)}
+.mg-np button[aria-pressed="true"]{background:none;color:var(--ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--acc)}
+.mg-start{border-radius:10px;font-size:16px;font-weight:800;padding:10px 26px;box-shadow:none}
+.mg-start:hover{filter:brightness(1.06)}
+.mg-start:active{transform:translateY(1px)}
+/* 점수 안내·자료 목록 */
+.mg-how{border-top:1px solid var(--line);margin-top:18px;padding:12px 2px 0}
+.mg-how summary{font-size:14px;font-weight:600}
+.tolist{border:0;background:none;border-radius:0;padding:4px 2px;font-family:inherit;font-weight:600;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* 학년 이동(덮개가 옮기지 않았을 때) */
+.mg-gnav{gap:2px 16px}
+.mg-gnav a{border:0;border-radius:0;background:none;min-height:0;padding:4px 0 6px;font-family:inherit;font-weight:600;font-size:15px;color:var(--soft)}
+.mg-gnav a:hover{color:var(--ink)}
+.mg-gnav a[aria-current="page"]{background:none;color:var(--ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--acc)}
+}
+@media screen and (max-width:640px){
+.mg-units{gap:2px}
+.mg-unit{padding:6px 9px}
+.mg-un{font-size:14px}
+.mg-sk-h,.mg-lvs{padding:0 9px}
+.mg-gobar{border-radius:12px;padding:6px}
+.mg-start{width:100%}
+}
+/* 넓은 화면 왼쪽 메뉴바: '모두 섞기'도 점선 없이 같은 글자 단추 */
+@media screen and (min-width:1200px){
+.hs-mgrail .mg-unit.all{border:0;justify-content:flex-start;margin-top:6px;padding-top:9px;border-radius:0 0 10px 10px;box-shadow:inset 0 1px 0 var(--line)}
+.hs-mgrail .mg-unit.all::before{content:none}
+.hs-mgrail .mg-unit[aria-pressed="true"] .mg-sem{background:var(--acc);color:#fff}
+.hs-mgrail .mg-sk-h,.hs-mgrail .mg-lvs{padding:0 4px}
+}
