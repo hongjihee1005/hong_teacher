@@ -10,7 +10,10 @@ const IC = {
   pen: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
   left: svg('<path d="m15 6-6 6 6 6"/>'),
-  right: svg('<path d="m9 6 6 6-6 6"/>')
+  right: svg('<path d="m9 6 6 6-6 6"/>'),
+  min: svg('<path d="M5 18h14"/>'),
+  max: svg('<rect x="5" y="5" width="14" height="14" rx="1.5"/>'),
+  rest: svg('<rect x="4" y="8" width="12" height="12" rx="1.5"/><path d="M8 8V5.5A1.5 1.5 0 0 1 9.5 4H18.5A1.5 1.5 0 0 1 20 5.5V14.5A1.5 1.5 0 0 1 18.5 16H16"/>')
 };
 const BOARD_CSS = $('pb-board-css').textContent;
 const KEY = 'hj-pbclip';   // '켜기'(저절로 가져오기) 기억
@@ -24,6 +27,10 @@ root.innerHTML = `
     <button class="pb-btn" type="button" data-act="text" title="글 포스트잇 한 장 더하기">${IC.plus}글</button>
     <button class="pb-btn" type="button" data-act="single">한 장씩</button>
     <button class="pb-btn pb-warn" type="button" data-act="clear">모두 지우기</button>
+    <span class="pb-win" role="group" aria-label="보드 크기">
+      <button class="pb-ic" type="button" data-act="min" title="최소화" aria-label="최소화">${IC.min}</button>
+      <button class="pb-ic" type="button" data-act="max" title="최대화" aria-label="최대화">${IC.max}</button>
+    </span>
   </div>
   <div class="pb-area">
     <div class="pb-empty"><div><b>Win+Shift+S</b>로 찍고 <span class="pb-key">Ctrl</span>+<span class="pb-key">V</span></div><div>찍은 그림이 여기에 포스트잇으로 붙어요</div></div>
@@ -43,6 +50,8 @@ const singleBtn = root.querySelector('[data-act=single]');
 const clearBtn = root.querySelector('[data-act=clear]');
 const prevBtn = root.querySelector('[data-act=prev]');
 const nextBtn = root.querySelector('[data-act=next]');
+const minBtn = root.querySelector('[data-act=min]');
+const maxBtn = root.querySelector('[data-act=max]');
 
 const notes = [];
 let seq = 0, z = 10, cur = -1, forceSingle = false, newColor = COLORS[0][1], clearArmed = 0, toastTimer = 0;
@@ -53,6 +62,7 @@ function toast(msg){
 }
 function areaSize(){ return { W: area.clientWidth, H: area.clientHeight }; }
 function isSmall(){
+  if (winState === 'min') return false;
   const r = root.getBoundingClientRect();
   return r.width > 0 && (r.width < 360 || r.height < 260);
 }
@@ -207,6 +217,8 @@ root.addEventListener('click', e => {
   const act = b.dataset.act;
   if (act === 'text') { const n = addNote('text', ''); n.memo.focus(); }
   if (act === 'single') { forceSingle = !forceSingle; update(); }
+  if (act === 'min') setWin(winState === 'min' ? 'normal' : 'min');
+  if (act === 'max') setWin(winState === 'max' ? 'normal' : 'max');
   if (act === 'prev') step(-1);
   if (act === 'next') step(1);
   if (act === 'clear') {
@@ -232,6 +244,51 @@ function onKey(e){
   if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
   if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
 }
+
+/* ------------------------------------------------ 창처럼 최소화·최대화 (2026-12-16 선생님 요청)
+   이 쪽 안: 최대화 = 보드가 화면 가득, 최소화 = 위 줄만 남김(Esc로 원래대로).
+   맨 위 창: 창 크기 자체를 resizeTo로 바꿈(맨 위 창 안을 누를 때만 허용, 브라우저가 최대·최소 크기를 정함). */
+let winState = 'normal', winSaved = null;
+function winHost(){ return root.ownerDocument.defaultView; }
+function resizePip(w, h){
+  try { pip.resizeTo(Math.round(w), Math.round(h)); return true; }
+  catch (err) { console.warn('맨 위 창 크기 바꾸기 실패:', err); return false; }
+}
+function setWin(next){
+  const prev = winState;
+  if (next === prev) return;
+  if (pip && winHost() === pip) {
+    if (prev === 'normal') winSaved = { w: pip.outerWidth, h: pip.outerHeight };
+    let ok = true;
+    if (next === 'max') ok = resizePip(pip.screen.availWidth, pip.screen.availHeight);
+    else if (next === 'min') ok = resizePip(Math.min(360, pip.outerWidth), (pip.outerHeight - pip.innerHeight) + 48);
+    else if (winSaved) ok = resizePip(winSaved.w, winSaved.h);
+    if (!ok && next === 'max') { toast('브라우저가 크기 바꾸기를 막았어요. 창 가장자리를 끌어 주세요.'); return; }
+  }
+  winState = next;
+  root.classList.toggle('pb-min', next === 'min');
+  if (!pip) {
+    holder.classList.toggle('pb-full', next === 'max');
+    holder.classList.toggle('pb-mini', next === 'min');
+    document.documentElement.classList.toggle('pb-noscroll', next === 'max');
+  }
+  minBtn.title = next === 'min' ? '원래 크기' : '최소화';
+  maxBtn.title = next === 'max' ? '원래 크기' : '최대화';
+  minBtn.innerHTML = next === 'min' ? IC.rest : IC.min;
+  maxBtn.innerHTML = next === 'max' ? IC.rest : IC.max;
+  minBtn.setAttribute('aria-label', minBtn.title); maxBtn.setAttribute('aria-label', maxBtn.title);
+  requestAnimationFrame(relayout);
+}
+function resetWin(){
+  winState = 'normal'; winSaved = null;
+  root.classList.remove('pb-min');
+  holder.classList.remove('pb-full', 'pb-mini');
+  document.documentElement.classList.remove('pb-noscroll');
+  minBtn.title = '최소화'; maxBtn.title = '최대화';
+  minBtn.setAttribute('aria-label', '최소화'); maxBtn.setAttribute('aria-label', '최대화');
+  minBtn.innerHTML = IC.min; maxBtn.innerHTML = IC.max;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pip && winState !== 'normal' && !isEditable(e.target)) setWin('normal'); });
 
 /* ------------------------------------------------ 붙이기 */
 function isEditable(t){
@@ -292,6 +349,7 @@ function openPip(opt = {}){
   const w = Math.min(560, Math.max(380, Math.round(screen.availWidth * 0.26)));
   opening = documentPictureInPicture.requestWindow({ width: w, height: Math.round(w * 0.85) })
     .then(win => {
+      resetWin();
       pip = win;
       const d = win.document;
       d.documentElement.classList.add('pb-pip');
@@ -306,6 +364,7 @@ function openPip(opt = {}){
       win.addEventListener('pagehide', () => {
         holder.appendChild(root);
         pip = null;
+        resetWin();
         requestAnimationFrame(relayout);
       });
       pendingOpen = false; statusMsg = ''; statusWarn = false;

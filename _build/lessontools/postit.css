@@ -12,3 +12,7 @@
 .pb-file{position:absolute;width:1px;height:1px;opacity:0}
 .pb-msg:empty{display:none}
 .pb-away b{color:var(--ink);font-size:18px}
+/* 보드 최대화(이 쪽 안) = 화면 가득, 최소화 = 위 줄만 */
+.pb-hold.pb-full{position:fixed;inset:0;z-index:9000;height:auto;border:0;border-radius:0;background:#eef1f5}
+.pb-hold.pb-mini{height:auto}
+html.pb-noscroll,html.pb-noscroll body{overflow:hidden}
