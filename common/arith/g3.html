@@ -306,6 +306,47 @@ body.kp-on main{padding-bottom:440px}
 .ar-q.pkq:has(.ar-pb[data-v="5"][aria-pressed="true"]) .ar-opt[data-v="5"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));box-shadow:0 0 0 2px var(--acc)}
 .ar-opt:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
 @media print{.ar-opt{cursor:default}}
+
+/* ── 기초연산 화면 다듬기(2026-12-16 선생님 요청: 일일학습·일일수학과 같은 모양) — 기초연산 쪽에만, 화면에서만 ──
+   알약 단추 → 테두리 없는 글자 단추, 채운 단추는 확인·채점 하나, 얇은 선 카드, 위 남색 대신 연한 표시 */
+@media screen{
+.ar-b{border-radius:10px;border-width:1.5px}
+.ar-bar>.ar-b:not(.go):not(.ar-kpt),.ar-grp>.ar-b{border-color:transparent;background:transparent;color:var(--soft)}
+.ar-bar>.ar-b:not(.go):not(.ar-kpt):hover,.ar-bar>.ar-b:not(.go):not(.ar-kpt):focus-visible,.ar-grp>.ar-b:hover,.ar-grp>.ar-b:focus-visible{border-color:transparent;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ar-grp{gap:2px}
+.ar-grp>.ar-b[aria-pressed="true"]{border-color:transparent;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.ar-bar>.ar-kpt{border:0;background:transparent;color:var(--soft)}
+.ar-bar>.ar-kpt:hover,.ar-bar>.ar-kpt:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ar-bar>.ar-kpt[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.ar-b.go{border-radius:12px;box-shadow:none}
+.ar-tabs{border-bottom-width:1px}
+.ar-tabs button{border-bottom-width:2.5px;margin-bottom:-1px}
+/* 단계 카드·급수 카드·회차 칸: 얇은 선 */
+.ar-sk{border-width:1px;border-radius:16px;transition:border-color .15s,box-shadow .15s}
+.ar-sk:hover,.ar-sk:focus-visible{border-color:color-mix(in srgb,var(--ink) 35%,var(--line));box-shadow:0 10px 22px -18px rgba(15,28,51,.4)}
+.ar-sk .no{width:32px;height:32px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft);font-size:15px}
+.ar-lv{border-width:1px;border-top:3px solid var(--acc);border-radius:16px}
+.ar-lv:hover,.ar-lv:focus-visible{border-color:color-mix(in srgb,var(--ink) 35%,var(--line));border-top-color:var(--acc)}
+.ar-kinds a{border-width:1px;border-radius:6px}
+.ar-rd{border-width:1px;border-radius:12px}
+.ar-nos button{border-width:1px}
+.ar-paper,.ar-res{border-width:1px}
+.ar-stage .ar-in{border-width:2px}
+/* 시험지 문제 칸: 옅은 회색 면 카드 */
+.ar-paper .ex-ps{gap:12px}
+.ar-paper .ex-ps li{border:1px solid transparent!important;border-radius:14px;padding:16px 18px 16px 54px;background:color-mix(in srgb,var(--ink) 3.2%,var(--paper))}
+.ar-paper .ex-ps li:focus-within{border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important;background:var(--paper)}
+.ar-paper .ex-ps li::before{left:16px;top:16px;min-width:0;width:26px;height:26px;line-height:23px;box-sizing:border-box;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);font-size:13px;color:var(--soft)}
+.ar-paper .ex-mk{left:12px;top:12px;font-size:1.05em}
+.ar-paper .ar-in{background:var(--paper);border:1.5px solid color-mix(in srgb,var(--ink) 24%,var(--line));border-radius:6px}
+.ar-paper .ar-hint{display:block;flex-basis:100%;width:100%;font-size:13px;font-weight:700;color:var(--soft);border:0;border-radius:0;padding:0;margin:0 0 6px}
+.ar-paper .ar-pk{background:none;padding:0;gap:6px}
+.ar-paper .ar-pb{border:1.5px solid color-mix(in srgb,var(--ink) 18%,var(--line));border-radius:10px}
+/* 왼쪽 '다른 쪽' 영역 단추: 테두리 없는 글자, 지금 쪽은 연한 면 */
+html body .hs-artrail nav#arNav a{border-color:transparent!important;background:none!important;color:var(--soft,#4B5465)!important}
+html body .hs-artrail nav#arNav a:hover{background:color-mix(in srgb,var(--ink,#141A26) 6%,transparent)!important;color:var(--ink,#141A26)!important}
+html body .hs-artrail nav#arNav a[aria-current="page"]{background:color-mix(in srgb,var(--acc) 12%,transparent)!important;color:var(--acc)!important}
+}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
