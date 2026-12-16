@@ -55,9 +55,17 @@ def fx3d_css():   # 게임 화면 입체 그림: fx3d/fx3d.css의 중괄호 두 
     assert '{{' not in css
     return css
 
+def fx3d_js():   # 게임 인물·물건 입체 그림: fx3d/fx3d.js의 중괄호 두 겹 이름을 data:image/webp 주소로 (2026-12-16)
+    d = HERE / 'fx3d'
+    if not (d / 'fx3d.js').exists(): return ''
+    js = (d / 'fx3d.js').read_text(encoding='utf-8')
+    js = re.sub(r'\{\{(\w+)\}\}', lambda m: 'data:image/webp;base64,' + base64.b64encode((d / (m.group(1) + '.webp')).read_bytes()).decode(), js)
+    assert '{{' not in js
+    return js
+
 def app(rd):
     s = rd(HERE / 'app.js')
-    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')) + '\n' + thumbs(), 1)
+    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')) + '\n' + thumbs() + '\n' + fx3d_js(), 1)
     return s.replace('/*@EXTRA_GM@*/', '\n'.join(rd(f) for f in extra('gm')), 1)
 
 def build(g, U):

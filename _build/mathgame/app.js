@@ -266,9 +266,10 @@
     var f = document.createElement('div'); f.className = 'mg-float ' + (cls || ''); f.innerHTML = txt; f.style.left = x + 'px'; f.style.top = y + 'px';
     stage.appendChild(f); setTimeout(function () { f.remove() }, 1000);
   }
-  function burst(x, y, col) {
-    for (var i = 0; i < 12; i++) {
-      var d = document.createElement('i'), a = Math.PI * 2 * i / 12 + Math.random() * .4, r = 50 + Math.random() * 50;
+  function burst(x, y, col) {   // 맞혔을 때: Motion Canvas 터짐 그림 + 색 조각 8개(모둠 색이 보이게) (2026-12-16)
+    pop3d(x, y);
+    for (var i = 0; i < 8; i++) {
+      var d = document.createElement('i'), a = Math.PI * 2 * i / 8 + Math.random() * .4, r = 70 + Math.random() * 50;
       d.className = 'mg-bit'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.background = col || BCOL[i % BCOL.length];
       d.style.setProperty('--dx', Math.cos(a) * r + 'px'); d.style.setProperty('--dy', Math.sin(a) * r + 'px');
       stage.appendChild(d); setTimeout(function (dd) { return function () { dd.remove() } }(d), 700);
@@ -314,7 +315,7 @@
     var n = 3, c = document.createElement('div'), my = S; c.className = 'mg-count'; stage.appendChild(c);
     (function step() {
       if (S !== my) return c.remove();
-      c.innerHTML = S.game === 'balloon' ? '<i class="mg-cd3d r' + (3 - n) + '" role="img" aria-label="' + (n ? n : '시작!') + '"></i>' : '<b>' + (n ? n : '시작!') + '</b>';   // 풍선 게임은 HyperFrames로 만든 입체 세기(fx3d/count.webp) c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); sfx(n ? 'tick' : 'go');
+      c.innerHTML = '<i class="mg-cd3d r' + (3 - n) + '" role="img" aria-label="' + (n ? n : '시작!') + '"></i>';   // 3·2·1·시작!: HyperFrames로 만든 입체 숫자(fx3d/count.webp), 모든 게임 (2026-12-16)
       if (n-- > 0) setTimeout(step, 650); else setTimeout(function () { c.remove(); if (S === my) fn() }, 450);
     })();
   }
