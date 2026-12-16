@@ -57,8 +57,9 @@ var top=document.querySelector('.hj-top');if(!top)return;
  b.addEventListener('click',function(){
   if(isT){if(confirm('이 기기에서 교사 메뉴를 끌까요?\n(다시 켜려면 비밀번호가 필요해요)')){try{localStorage.removeItem(TK)}catch(e){}location.reload()}return}
   var d=document.createElement('div');d.className='hj-tdlg';d.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="hj-tdh"><h2 id="hj-tdh">교사 메뉴 켜기</h2>'+
-   '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 선생님 도구(우리 반 교실, 업무, 교실 도구의 이름표·라벨 인쇄·QR 코드·도장 만들기 등)가 보여요. 학생과 같이 쓰는 컴퓨터에서는 다 쓴 뒤 꺼 주세요.</p>'+
+   '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 우리 반 교실·업무 메뉴와 선생님 도구가 보여요. 같이 쓰는 컴퓨터에서는 쓴 뒤 꺼 주세요.</p>'+
    '<input type="password" autocomplete="current-password" aria-label="비밀번호"><p class="hj-terr" aria-live="polite"></p>'+
+   '<p class="hj-tmail">비밀번호는 <a href="mailto:hongjihee1005@gmail.com">hongjihee1005@gmail.com</a>으로 문의해 주세요.</p>'+
    (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p><button type="button" class="hj-tfind">비밀번호 찾기 (메일로 받기)</button></p>':'')+'<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div></form>';
   document.body.appendChild(d);var f=d.querySelector('form'),inp=d.querySelector('input'),er=d.querySelector('.hj-terr');
   function close(){d.parentNode&&d.parentNode.removeChild(d);b.focus()}
