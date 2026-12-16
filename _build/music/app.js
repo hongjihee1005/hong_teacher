@@ -479,11 +479,19 @@
     m.rotation.x = -Math.PI / 2; m.position.y = y; return m;
   }
 
+  /* 그리는 판(WebGL)은 쪽 전체에서 하나만 만들어 함께 씀: 브라우저가 한 쪽에 여는 WebGL 판 수에 한도가 있어(휴대폰은 더 적음)
+     그림마다 하나씩 열면 국악기 13개 쪽에서 먼저 연 그림이 하얗게 사라짐. 각 그림 칸에는 보통 캔버스를 두고 그린 결과를 옮겨 그림. */
+  var R = null;
+  function rend() {
+    if (R) return R;
+    try { R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' }) } catch (e) { return null }
+    if (!R.getContext()) { R = null; return null }
+    R.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R = null; LIVE.forEach(function (st) { st.dirty = true }) });
+    return R;
+  }
   function mount(box) {
-    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r;
-    try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
-    if (!r.getContext()) return;
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r = rend(), c2 = cv.getContext('2d');
+    if (!r || !c2) return;
     var sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 4 / 3, 0.1, 50), g = new T.Group();
     sc.add(new T.HemisphereLight(0xFFFFFF, 0xCDB8F0, 2.3));
     var sun = new T.DirectionalLight(0xFFFFFF, 2.5); sun.position.set(-3, 5, 4); sc.add(sun);
@@ -493,7 +501,7 @@
     var tags = info.labels.map(function (l) { var s = document.createElement('span'); s.className = 'p3-tag'; s.textContent = l[0]; box.appendChild(s); return { el: s, p: new T.Vector3(l[1], l[2], l[3]) } });
     var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = '↔ 끌어서 돌려 보기'; box.appendChild(hint);
     box.insertBefore(cv, box.firstChild); box.classList.add('is3d');
-    var st = { box: box, r: r, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm, ry: -0.35, rx: 0.08, w: 0, h: 0, last: 0, dirty: true };
+    var st = { box: box, cv: cv, c2: c2, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm, ry: -0.35, rx: 0.08, w: 0, h: 0, last: 0, dirty: true };
     g.rotation.set(st.rx, st.ry, 0);
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, ry: st.ry, rx: st.rx, id: e.pointerId, moved: false } });
@@ -504,21 +512,24 @@
       if (!drag.moved) { drag.moved = true; try { cv.setPointerCapture(e.pointerId) } catch (er) {} st.spin = false; hint.style.opacity = 0; box.classList.add('grab') }
       st.ry = drag.ry + dx * 0.012; st.rx = Math.max(-0.45, Math.min(0.6, drag.rx + dy * 0.008)); st.dirty = true; kick(st);
     });
-    var up = function () { drag = null; box.classList.remove('grab') };
+    var up = function () { if (drag && drag.moved) box._drag = Date.now(); drag = null; box.classList.remove('grab') };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     LIVE.push(st); vis.observe(box); kick(st);
   }
 
   function size(st) {
-    var w = st.box.clientWidth, h = st.box.querySelector('canvas').clientHeight;
-    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.r.setSize(w, h, false); st.cam.aspect = w / h; st.cam.fov = w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
+    var w = st.box.clientWidth, h = st.cv.clientHeight, pr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.cv.width = Math.round(w * pr); st.cv.height = Math.round(h * pr); st.cam.aspect = w / h; st.cam.fov = w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
   }
   function draw(st, now) {
     size(st);
     if (st.spin) { st.ry += Math.min(now - (st.last || now), 50) * 0.00035; st.dirty = true }
     st.last = now;
     if (!st.dirty) return;
-    st.g.rotation.set(st.rx, st.ry, 0); st.r.render(st.sc, st.cam); st.dirty = false;
+    var r = rend(); if (!r || !st.w) return;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(st.w, st.h, false);
+    st.g.rotation.set(st.rx, st.ry, 0); r.render(st.sc, st.cam); st.dirty = false;
+    st.c2.clearRect(0, 0, st.cv.width, st.cv.height); st.c2.drawImage(r.domElement, 0, 0, st.cv.width, st.cv.height);
     st.g.updateMatrixWorld();
     st.tags.forEach(function (t) {
       var v = t.p.clone().applyMatrix4(st.g.matrixWorld).project(st.cam);
@@ -530,7 +541,7 @@
   function loop(now) {
     raf = 0; var more = false;
     LIVE = LIVE.filter(function (st) {
-      if (!document.body.contains(st.box)) { st.r.dispose(); st.r.forceContextLoss && st.r.forceContextLoss(); return false }
+      if (!document.body.contains(st.box)) return false;
       if (st.on && !document.hidden) { draw(st, now); if (st.spin) more = true }
       return true;
     });
@@ -553,4 +564,43 @@
   if (window.MutationObserver) new MutationObserver(function () { scan() }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('visibilitychange', function () { LIVE.forEach(function (st) { st.last = 0; st.dirty = true }); kick() });
   window.addEventListener('resize', kick);
+})();
+
+// 악기 카드 크게 보기(2026-12-16): 그림 있는 카드를 누르면 가운데에 크게 떠요
+(function () {
+  var ov = null, last = null;
+  function close() { if (!ov) return; ov.remove(); ov = null; document.body.classList.remove('mu-popon'); if (last) try { last.focus() } catch (e) {} }
+  function open(card) {
+    close(); last = card;
+    var sv = card.querySelector('.mu-pic>svg'), pc = card.querySelector('.mu-pic');
+    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic'; body.style.cssText = card.getAttribute('style') || '';
+    var html = '';
+    if (sv) html += '<span class="mu-pic" data-k="' + pc.getAttribute('data-k') + '" role="img" aria-label="' + (pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>';
+    [].forEach.call(card.children, function (c) { if (!c.classList.contains('mu-pic')) html += c.outerHTML });
+    body.innerHTML = html;
+    ov = document.createElement('div'); ov.className = 'mu-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var t = card.querySelector('b'); ov.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'mu-popx'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
+    body.insertBefore(x, body.firstChild); ov.appendChild(body); document.body.appendChild(ov);
+    document.body.classList.add('mu-popon'); x.onclick = close;
+    ov.addEventListener('click', function (e) { if (e.target === ov) close() });
+    x.focus();
+  }
+  function prep() {
+    document.querySelectorAll('.mu-card.haspic:not([data-pop])').forEach(function (c) {
+      if (c.closest('#slides') || c.closest('.mu-pop')) return;
+      c.setAttribute('data-pop', '1'); c.tabIndex = 0; c.setAttribute('role', 'button');
+      var t = c.querySelector('b'); c.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.mu-card[data-pop]'); if (!c || e.target.closest('a')) return;
+    var pc = c.querySelector('.mu-pic'); if (pc && pc._drag && Date.now() - pc._drag < 500) return;
+    open(c);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ov && e.key === 'Escape') { close(); return }
+    var c = document.activeElement; if (c && c.matches && c.matches('.mu-card[data-pop]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c) }
+  });
+  prep(); if (window.MutationObserver) new MutationObserver(prep).observe(document.body, { childList: true, subtree: true });
 })();
