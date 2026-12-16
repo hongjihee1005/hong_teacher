@@ -1084,3 +1084,16 @@ html:not([data-hjsubj]):not(#hjz) body main :is(.tl-head .tl-ico,.mp-head .mp-ic
 html:not([data-hjsubj]):not(#hjz) body main :is(.tl-head .tl-ico,.mp-head .mp-ico) :is(.hj-em,svg),html:not([data-hjsubj]):not(#hjz) body main h1>.hj-em:first-child>svg{width:var(--i1-in)!important;height:var(--i1-in)!important;font-size:var(--i1-in)!important;margin:0!important;vertical-align:0!important}
 html:not([data-hjsubj]):not(#hjz) body main :is(.tl-head .tl-ico,.mp-head .mp-ico) .hj-em{display:inline-grid;place-items:center}
 }
+/* ===== 알약 단추 정리(2026-12-16 선생님: '사이트 전체에 꼭 필요한 알약 단추만 남기고 나머지는 세련되게') — 수업 자료 덮개 =====
+   다음·수업 시작·확인 같은 꼭 필요한 채운 단추는 그대로 두고, 그 밖의 단추·꼬리표는 크기 그대로 모양만 바꿈 */
+@media screen{
+/* 교사 안내·홈·도구·안내 창 단추: 알약 → 둥근 네모 글자 단추 */
+html:not(#pz1) body .tnote,html:not(#pz1) body .tool.hj-hometool,html:not(#pz1) body .hj-cvtools .hj-tool2,html:not(#pz1) body .screen:not(#cover) .topbar .tool,html.hj-scmenu:not(#pz1) body>nav .hj-sctools button{border-radius:10px!important}
+html:not(#pz1) body .hj-tbar>button,html:not(#pz1) body .hj-mail button,html:not(#pz1) #hj-player button,html:not(#pz1) #hj-done .hj-db{border-radius:10px!important}
+html[data-hjsubj]:not(#pz1) body .howbtn,html[data-hjsubj]:not(#hjz):not(#pz1) body :is(.howbtn,.mid-btn){border-radius:10px!important;box-shadow:none!important}
+html.hj-scmenu:not(#pz1) #ovBar .hj-pn button{border-radius:10px!important}
+html:not(#pz1) body a.hj-homemini{border-radius:10px!important}
+/* 개수·꼬리표: 알약 → 작은 네모 */
+html:not(#pz1) body .wbar .wcount,html:not(#pz1) body .hj-grtag,html:not(#pz1) body #cMap .cur .hj-today,html[data-hjsubj]:not(#pz1) body #lesson .pic>b{border-radius:6px!important}
+html[data-hjsubj]:not(#hjz):not(#hjz):not(#pz1) body section:is(#stage,#lesson) .topbar .st.now{border-radius:8px!important}
+}

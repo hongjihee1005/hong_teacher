@@ -239,7 +239,7 @@ def build(g, units, episodes, links, pl, words):
     b.append('<div class="vx-list">' + ''.join(secs) + '</div>')
     head = ((HERE / 'head.html').read_text(encoding='utf-8')
             .replace('{TITLE}', f'{g}학년 과학 영상 · {g}학년 과학 · 초등교사 홍지희')
-            .replace('</head>', B.CSS + CSS_MORE + '</head>', 1))
+            .replace('</head>', B.CSS + B.CSS_FLAT + CSS_MORE + '</head>', 1))
     js = B.JS.replace('__KEY__', f'hj-scivideo{g}').replace("'.vx-list .vx-ep'", "'.vx-list a.vx-ep'")
     foot = ((HERE / 'foot.html').read_text(encoding='utf-8')
             .replace('{FOOT}', f'{g}학년 과학 개념을 설명하는 영상 모음입니다. 영상은 유튜브 @hongjihee1005 채널에 있습니다.')

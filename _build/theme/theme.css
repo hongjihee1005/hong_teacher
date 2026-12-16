@@ -1633,3 +1633,16 @@ html body main .hj-twork[hidden]{display:none!important}
 :root[data-theme="dark"] .hj-twork .tw-ed .tw-edit{background:#5A7FBF}:root[data-theme="dark"] .hj-twork .tw-del{color:#F2A9A0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hj-twork .tw-t{color:#8AB0FF}:root:not([data-theme="light"]) .hj-twork .tw-tg.cal{background:rgba(95,207,166,.15);color:#5FCFA6}:root:not([data-theme="light"]) .hj-twork .tw-tg.cal.tk{background:rgba(240,138,180,.16);color:#F2A9C4}:root:not([data-theme="light"]) .hj-twork .tw-tg.me{background:rgba(242,165,96,.15);color:#F2A560}:root:not([data-theme="light"]) .hj-twork .tw-ttl::before{background:#8AB0FF}}
 :root[data-theme="dark"] .hj-twork .tw-t{color:#8AB0FF}:root[data-theme="dark"] .hj-twork .tw-tg.cal{background:rgba(95,207,166,.15);color:#5FCFA6}:root[data-theme="dark"] .hj-twork .tw-tg.cal.tk{background:rgba(240,138,180,.16);color:#F2A9C4}:root[data-theme="dark"] .hj-twork .tw-tg.me{background:rgba(242,165,96,.15);color:#F2A560}:root[data-theme="dark"] .hj-twork .tw-ttl::before{background:#8AB0FF}
+/* ===== 알약 단추 정리(2026-12-16 선생님: '사이트 전체에 꼭 필요한 알약 단추만 남기고 나머지는 세련되게') — 메뉴 쪽 =====
+   크기·여백은 그대로 두고 모양만: 단추는 테두리 없는 글자 단추(누르면 옅은 면), 꼬리표·개수는 작은 네모(6px) */
+html:not(#pz1):not(#pz2) body .hj-vid{border-color:transparent;background:transparent;border-radius:8px}
+html:not(#pz1):not(#pz2) body .hj-vid:hover,html:not(#pz1):not(#pz2) body .hj-vid[aria-expanded="true"]{border-color:transparent;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html:not(#pz1) .legend span,html:not(#pz1) .card .legend span,html:not(#pz1) .cnt-b,html:not(#pz1) .u-cnt,html:not(#pz1) .td-top .tag,html:not(#pz1) main .u-toggle .u-last{border-radius:6px}
+html:not(#pz1) .ubtn{border-radius:10px;border-color:transparent;background:transparent}
+html:not(#pz1) .ubtn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html:not(#pz1) .ubtn[aria-pressed="true"],html:not(#pz1) .ubtn.on,html:not(#pz1) .ubtn[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);border-color:transparent}
+html:not(#pz1) .td-more{border-color:transparent;background:transparent;border-radius:10px}
+html:not(#pz1) .td-more:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html:not(#pz1) .hj-gdir .hd-foot .hd-ext{border-radius:12px}
+html:not(#pz1):not(#hjz) body main>.hjfoot .hj-fb .hj-tbtn,html:not(#pz1) .hj-fb .hj-tbtn{border-radius:8px}
+html:not(#pz1) main .hj-bento .bn-all{border-radius:8px}
