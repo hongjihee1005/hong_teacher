@@ -17,7 +17,7 @@ def page(g):
     rd = lambda p: p.read_text(encoding='utf-8')
     intro = f'{g}학년 계산 10문제가 날마다 새로 나와요. 같은 날이면 우리 반 모두 같은 문제예요. 화면에서 풀고 채점하거나, 오늘·이번 주 학습지를 인쇄해요.'
     rep = {'TITLE': f'{g}학년 일일수학', 'ICO': '📅', 'INTRO': intro, 'DESC': f'초등 {g}학년 일일수학: 날마다 계산 10문제, 채점·도장 달력·학습지 인쇄', 'MAIN': rd(AR / 'daily.html'),
-           'CSS': rd(AR / 'page.css').replace('{ACC}', '#D9731A'), 'HEADSNIP': rd(OG / 'head_snip.html'),
+           'CSS': rd(AR / 'page.css').replace('{ACC}', '#D9731A') + '\n' + rd(HERE / 'daily.css'), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '날마다 계산 10문제를 푸는 일일수학 자료입니다.'),
            'SKILLS': rd(AR / 'skills.js'), 'PAGE': json.dumps({'daily': g}), 'APP': rd(AR / 'app.js'),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
