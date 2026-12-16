@@ -852,8 +852,8 @@ html main .hj-bento>.bn-c{order:3}html main .hj-bento>.bn-d{order:4}html main .h
 html main .hj-bento>.bn-c{grid-column:auto}
 @media (min-width:861px){html main .hj-bento{grid-template-columns:repeat(12,minmax(0,1fr))}
  html main .hj-bento>.bn-a{grid-column:span 7}html main .hj-bento>.bn-b{grid-column:span 5}
- html main .hj-bento>.bn-c{grid-column:span 4}html main .hj-bento>.bn-d{grid-column:span 5}html main .hj-bento>.bn-e{grid-column:span 3}
- html.hj-tm:not(.hj-t) main .hj-bento>.bn-c{grid-column:span 5}html.hj-tm:not(.hj-t) main .hj-bento>.bn-d{grid-column:span 7}}
+ html main .hj-bento>.bn-c{grid-column:span 6}html main .hj-bento>.bn-d{grid-column:span 3}html main .hj-bento>.bn-e{grid-column:span 3}
+ html.hj-tm:not(.hj-t) main .hj-bento>.bn-c{grid-column:span 6}html.hj-tm:not(.hj-t) main .hj-bento>.bn-d{grid-column:span 6}}
 @media (max-width:860px){html main .hj-bento{grid-template-columns:1fr}}
 html main .hj-bento>.bn{display:flex;flex-direction:column;background:var(--paper,#fff);border:1px solid var(--line);border-radius:24px;padding:18px 18px 12px;
  box-shadow:0 1px 2px rgba(15,28,51,.04),0 18px 40px -30px rgba(15,28,51,.35);min-width:0}
@@ -1594,6 +1594,11 @@ html:not(#hjz):not(#hjy):not(#hjx) body main:has(>.hjfoot)>.hjfoot{margin-top:au
 html:not(#hjz) body main:has(>.hjfoot)::after{height:clamp(40px,4.5vw,64px)!important}
 /* 첫 화면 업무 판은 좁아 한 칸 목록(2026-12-12 선생님: '예산요구/서'처럼 낱말이 끊김) */
 html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-e .grid.grid{grid-template-columns:minmax(0,1fr)!important}
+/* 첫 화면 교실 도구 판 넓히기(2026-12-16 선생님: 교실 도구 항목이 많아 이름이 두 줄로 꺾임 → 교실 도구를 넓히고 쉬는 시간은 좁게, 이름은 한 줄로)
+   12칸 중 선생님 모드: 교실 도구 6칸(항목 두 칸씩) · 쉬는 시간 3칸(항목 한 칸씩 세로로) · 업무 3칸 / 학생 화면: 교실 도구 6칸 · 쉬는 시간 6칸 */
+@media (min-width:861px){
+ html.hj-t:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-d .grid.grid{grid-template-columns:minmax(0,1fr)!important}
+ html.hj-t:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-d .grid.grid>a.card.card:nth-child(n):nth-last-child(2){background-image:linear-gradient(var(--c-line2),var(--c-line2))!important}}
 /* 메뉴 항목 이름은 낱말 가운데서 끊지 않음 */
 html body main .grid .room .nm{overflow-wrap:normal!important;word-break:keep-all!important}
 
