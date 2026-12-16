@@ -45,9 +45,12 @@ a{color:var(--acci)}
 .tk-hd h1{overflow-wrap:anywhere;margin:6px 0 2px;font-size:clamp(28px,3.6vw,42px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tk-en{margin:0;color:var(--soft);font-size:.95em}
 .tk-one{margin:10px 0 0;font-size:1.05em}
-.tk-tabs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);padding:8px 0;margin-bottom:6px}
-.tk-tabs button{font:inherit;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:9px 16px;min-height:48px;cursor:pointer}
-.tk-tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tk-tabs{display:flex;gap:2px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 0;margin:0 0 10px;box-shadow:inset 0 -1.5px 0 var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tk-tabs::-webkit-scrollbar{display:none}
+.tk-tabs button{flex:none;font:inherit;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);color:var(--soft);background:none;border:0;border-radius:0;padding:10px 16px 13px;min-height:50px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}
+.tk-tabs button:hover{color:var(--ink);box-shadow:inset 0 -3px 0 var(--line)}
+.tk-tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.tk-tabs button[aria-selected="true"]{color:var(--acci);box-shadow:inset 0 -3px 0 var(--acc)}
 .tk-pane{display:none;scroll-margin-top:76px}.tk-pane.on{display:block}
 .tk-pane>h2{font-size:clamp(23px,2.6vw,30px);margin:26px 0 8px}
 .sec{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;margin:14px 0}
@@ -67,7 +70,7 @@ a{color:var(--acci)}
 .tbl th,.tbl td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
 .tbl th{background:var(--accs);font-family:var(--display)}
 .tblw{overflow-x:auto;margin:10px 0}
-.chip{display:inline-block;font-weight:700;font-size:.82em;border-radius:999px;padding:1px 10px;background:color-mix(in srgb,var(--c,var(--acc)) 16%,var(--paper));color:color-mix(in srgb,var(--c,var(--acc)) 78%,var(--ink));white-space:nowrap}
+.chip{display:inline-block;font-weight:700;font-size:.82em;border-radius:6px;padding:1px 8px;background:color-mix(in srgb,var(--c,var(--acc)) 16%,var(--paper));color:color-mix(in srgb,var(--c,var(--acc)) 78%,var(--ink));white-space:nowrap}
 .rlinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:8px}
 .rlink{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .rlink:hover{border-color:var(--acc)}
@@ -78,11 +81,16 @@ a{color:var(--acci)}
 .flow b{font-family:var(--display);color:var(--acci)}
 .src{color:var(--soft);font-size:.86em;line-height:1.7;border-top:1.5px dashed var(--line);margin-top:30px;padding-top:14px}
 .src p{margin:4px 0}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.btn{font:inherit;font-family:var(--display);font-weight:700;font-size:17px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0}
+.btn{font:inherit;font-family:var(--display);font-weight:700;font-size:17px;border:0;background:none;color:var(--acci);border-radius:10px;padding:8px 8px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btns>.btn:first-child:not(.main){margin-left:-8px}
+.btn:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.btn.main{background:var(--acc);color:#fff;border-radius:12px;padding:10px 20px}
+.btn.main:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
 .end{display:flex;justify-content:center;margin-top:30px}
-.tolist{display:none;align-items:center;gap:8px;font-family:var(--display);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
+.tolist{display:none;align-items:center;gap:8px;font-family:var(--display);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:var(--acci);border:0!important;background:none;border-radius:10px;padding:8px 10px}
+.tolist:hover{text-decoration:underline;text-underline-offset:4px}
 .tolist.on{display:inline-flex}
 /* 학생용 */
 .kid{font-size:clamp(19px,2vw,25px)}
@@ -476,7 +484,7 @@ def menu(title, depth, crumbs, h1, sub, inner, acc='#8A63D2', tabs_js=False):
             f'{FOOT}</main>{js}\n</body></html>\n')
 
 def card(href, tag, nm, de, color=None):
-    st = f' style="background:{color}"' if color else ''
+    st = f' style="--c:{color}"' if color else ''
     return f'<a class="card" href="{href}"><span class="tag"{st}>{tag}</span><span class="nm">{nm}</span><span class="de">{de}</span></a>'
 
 def tabbar(items):
@@ -531,8 +539,20 @@ TK5_CSS = (
  '@media (max-width:700px){main .tk5{grid-template-columns:1fr;gap:10px}main .tk5-li::after{display:none}main .tk5 a.tk5-a{flex-direction:row;align-items:flex-start;border-top-width:1.5px;border-left:6px solid var(--c)}main .tk5-li:not(:last-child)::before{content:"";position:absolute;left:31px;bottom:-11px;height:12px;border-left:2.5px dashed #9AA3B2}main .tk5-hd{padding:14px 16px;gap:12px}main .tk5-big{width:44px;height:44px;font-size:24px}}'
  '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .tk5-li,:root:not([data-theme="light"]) main .tk5-hd{--c:var(--cd)!important}:root:not([data-theme="light"]) main .tk5-n,:root:not([data-theme="light"]) main .tk5-big{color:#0E131B}:root:not([data-theme="light"]) main .tk5 a.tk5-a{border-color:#2C3546;border-top-color:var(--c)}:root:not([data-theme="light"]) main .tk5-q,:root:not([data-theme="light"]) main .tk5-c,:root:not([data-theme="light"]) main .tk5-p{color:#B9C1CF}}'
  ':root[data-theme="dark"] main .tk5-li,:root[data-theme="dark"] main .tk5-hd{--c:var(--cd)!important}:root[data-theme="dark"] main .tk5-n,:root[data-theme="dark"] main .tk5-big{color:#0E131B}:root[data-theme="dark"] main .tk5 a.tk5-a{border-color:#2C3546;border-top-color:var(--c)}:root[data-theme="dark"] main .tk5-q,:root[data-theme="dark"] main .tk5-c,:root[data-theme="dark"] main .tk5-p{color:#B9C1CF}'
+ # 알약 없애기(2026-12-16 선생님 요청): 카드 꼬리표는 단계 색 작은 네모, 23가지 쪽 위 다섯 칸은 작은 건너뛰기 줄
+ 'html:not(#tkz):not(#tky):not(#tkx):not(#tkw) body main a.card .tag[style]{background:color-mix(in srgb,var(--c) 11%,var(--paper,#fff))!important;color:color-mix(in srgb,var(--c) 82%,#1F2A44)!important;border:0!important;border-radius:6px!important;padding:2px 8px!important;font-weight:800!important;box-shadow:none!important}'
+ '@media (prefers-color-scheme:dark){html:not([data-theme="light"]):not(#tkz):not(#tky):not(#tkx):not(#tkw) body main a.card .tag[style]{background:color-mix(in srgb,var(--c) 30%,var(--paper,#222))!important;color:color-mix(in srgb,var(--c) 35%,#fff)!important}}'
+ 'html[data-theme="dark"]:not(#tkz):not(#tky):not(#tkx):not(#tkw) body main a.card .tag[style]{background:color-mix(in srgb,var(--c) 30%,var(--paper,#222))!important;color:color-mix(in srgb,var(--c) 35%,#fff)!important}'
+ 'main .tk5.tk5-jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}'
+ 'main .tk5-jump .tk5-li{flex:1 1 180px}'
+ 'main .tk5-jump .tk5-li::after,main .tk5-jump .tk5-li::before{display:none!important}'
+ 'main .tk5-jump a.tk5-a{flex-direction:row!important;align-items:center!important;gap:10px;padding:9px 12px!important;border-top-width:1.5px!important;border-left:5px solid var(--c)!important;border-radius:12px}'
+ 'main .tk5-jump .tk5-n{width:30px;height:30px;font-size:16px;border-radius:9px;flex:none}'
+ 'main .tk5-jump .tk5-k,main .tk5-jump .tk5-q{display:none}'
+ 'main .tk5-jump .tk5-t{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 8px}'
+ 'main .tk5-jump .tk5-t b{font-size:16px}'
+ 'main .tk5-jump .tk5-c{margin:0;padding:0;font-size:13px;font-weight:600}'
 )
-
 def root_menu():
     inner = ('<h2>탐구 5단계로 고르기</h2><p class="gsub">수업 흐름의 어느 단계인지 고르면 그 단계의 안내·활동지·사고전략이 나와요.</p>'
              + stepper(lambda s: f'stage/index.html#{s["id"]}')
@@ -551,7 +571,7 @@ def stage_menu():
         panes += (f'<section class="pane" id="{s["id"]}" role="tabpanel" aria-labelledby="h-{s["id"]}">' + stage_head(s, E(s['purpose']))
                   + '<div class="grid">' + three_cards(f'{s["id"]}.html', f'{s["n"]}단계', INK[s['n']]) + '</div>'
                   f'<h3 class="unit">{s["n"]}단계에 쓰기 좋은 사고전략 <small>{len(rs)}개</small></h3><div class="grid">'
-                  + ''.join(card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', s['acc']) for x in rs)
+                  + ''.join(card(f'../routines/{rfile(x)}', x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']) + ' — 교사용·학생용·활동지', INK[s['n']]) for x in rs)
                   + '</div></section>\n')
     inner = '<nav class="tabs tk5nav" aria-label="탐구 단계 고르기">' + stepper(lambda s: f'#{s["id"]}', tab=True) + '</nav>\n' + panes
     return menu('탐구 단계별 사고전략', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧭 탐구 단계별 사고전략',
@@ -565,7 +585,7 @@ def subj_menu():
         panes += (f'<section class="pane" id="{j["id"]}" role="tabpanel"><h2>{j["ico"]} {E(j["nm"])}</h2><p class="gsub">{E(j["why"])}</p><div class="grid">'
                   + three_cards(f'{j["id"]}.html', j['nm'], j['acc']) + '</div>'
                   f'<h3 class="unit">{E(j["nm"])}에 추천하는 사고전략 <small>{len(j["picks"])}개</small></h3><div class="grid">'
-                  + ''.join(card(f'../routines/{rfile(BY_ID[i])}', f'{n}단계 · {BY_ID[i]["en"]}', f'{BY_ID[i]["ico"]} {E(BY_ID[i]["ko"])}', E(t), ST[n]['acc']) for n, i, t in j['picks'])
+                  + ''.join(card(f'../routines/{rfile(BY_ID[i])}', f'{n}단계 · {BY_ID[i]["en"]}', f'{BY_ID[i]["ico"]} {E(BY_ID[i]["ko"])}', E(t), INK[n]) for n, i, t in j['picks'])
                   + '</div></section>\n')
     inner = tabbar(items) + '\n' + panes
     return menu('교과별 사고전략', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '📚 교과별 사고전략',
@@ -573,10 +593,10 @@ def subj_menu():
 
 def routine_menu():
     def grid(xs):
-        return '<div class="grid">' + ''.join(card(rfile(x), x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']), ST[x['stage']]['acc']) for x in xs) + '</div>'
+        return '<div class="grid">' + ''.join(card(rfile(x), x['en'], f'{x["ico"]} {E(x["ko"])}', E(x['one']), INK[x['stage']]) for x in xs) + '</div>'
     secs = ''.join(f'<section class="tk5-sec" id="{s["id"]}">' + stage_head(s) + grid([x for x in R if x['stage'] == s['n']]) + '</section>\n' for s in STAGES)
     inner = ('<p class="gsub" id="all">탐구 단계 차례로 놓았어요. 위 단계를 누르면 그 단계로 내려가요. 카드를 누르면 교사용 안내 · 학생용 안내 · 활동지를 볼 수 있어요.</p>'
-             + stepper(lambda s: f'#{s["id"]}') + secs)
+             + stepper(lambda s: f'#{s["id"]}', cls='tk5-jump') + secs)
     return menu('사고전략 23가지', 2, [('../../project/index.html', '교육 프로그램'), ('../index.html', '💡 사고전략')], '🧩 사고전략 23가지',
                 'Project Zero 사고 루틴 가운데 초등 교실에서 쓰기 좋은 23가지를 탐구 5단계로 나누어 골랐어요. 이름 옆 영어는 원래 이름이에요.', inner)
 
