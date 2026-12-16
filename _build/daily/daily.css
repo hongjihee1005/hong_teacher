@@ -1,0 +1,85 @@
+/* ── 일일수학 화면 다듬기(2026-12-16 선생님 요청: 일일학습과 같은 모양으로) — 일일수학 쪽에만, 화면에서만 ──
+   알약 단추 → 테두리 없는 글자 단추, 채운 단추는 채점하기 하나, 얇은 선 판·흰 답 칸·얇은 동그라미 번호 */
+@media screen{
+/* 위 학년 고르기: 흰 막대 위 흐린 흰 글자 → 회색 글자, 지금 학년은 밑줄 */
+html.hs-e:not(#hsz):not(#dyz) .hs-ebar nav.hs-egnav a{background:none!important;border:0!important;border-radius:0!important;color:var(--soft)!important;padding:0 8px!important;box-shadow:inset 0 -2px 0 transparent}
+html.hs-e:not(#hsz):not(#dyz) .hs-ebar nav.hs-egnav a:hover{color:var(--ink)!important}
+html.hs-e:not(#hsz):not(#dyz) .hs-ebar nav.hs-egnav a[aria-current="page"],html.hs-e:not(#hsz):not(#dyz) .hs-ebar nav.hs-egnav a.on{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--ink)}
+/* 날짜 줄 */
+.ar-seg{border:0;border-radius:0;background:transparent;overflow:visible;gap:4px;align-items:center}
+.ar-seg>.ar-b,.ar-seg>.ar-b:first-child,.ar-seg>.ar-b:last-child{border:0;border-radius:10px;background:transparent;min-height:42px;padding:0 12px;color:var(--soft)}
+.ar-seg>.ar-b:hover,.ar-seg>.ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ar-seg .dy-date{padding:0 2px}
+.ar-seg .dy-date input{border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--paper)}
+.ar-b.ar-lt{border:0;background:transparent;border-radius:10px}
+/* 인쇄 줄: 위아래 얇은 선 사이 한 줄 */
+.ar-bar.ar-pr{border:0;border-radius:0;background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0;margin:6px 0 14px;gap:2px 4px}
+.ar-bar.ar-pr .ar-prl{font-size:13px;font-weight:800;color:var(--soft);margin:0 6px 0 2px;letter-spacing:.02em}
+.ar-bar.ar-pr>.ar-b{border:0;border-radius:10px;background:transparent;min-height:40px;padding:0 12px;color:var(--soft);font-weight:700}
+.ar-bar.ar-pr>.ar-b:hover,.ar-bar.ar-pr>.ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+/* 숫자판 */
+.ar-bar>.ar-kpt{border:0;border-radius:10px;background:transparent;color:var(--soft);min-height:40px;padding:0 12px}
+.ar-bar>.ar-kpt:hover,.ar-bar>.ar-kpt:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ar-bar>.ar-kpt[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+/* 문제 판: 얇은 선 판 */
+#dyPaper.ar-paper{border:1px solid var(--line);border-radius:18px;padding:12px clamp(14px,2.6vw,28px) 14px;box-shadow:0 1px 2px rgba(15,28,51,.04),0 12px 28px -24px rgba(15,28,51,.22)}
+#dyPaper .ex-ps li{border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+#dyPaper .ex-ps li::before{top:16px;min-width:0;width:26px;height:26px;line-height:23px;box-sizing:border-box;border-radius:50%;background:none;border:1.5px solid var(--line);font-size:13px;color:var(--soft)}
+#dyPaper .ar-in{background:var(--paper);border-width:2px;border-color:color-mix(in srgb,var(--acc) 60%,var(--line));border-radius:.2em}
+#dyPaper .ar-in:focus{border-color:var(--acc);outline:3px solid color-mix(in srgb,var(--acc) 22%,transparent);outline-offset:1px}
+#dyPaper .ar-hint{border:0;border-radius:0;padding:0;font-weight:800;letter-spacing:.02em}
+#dyPaper .ar-pb{border-radius:.45em;border-width:1.5px;box-shadow:none}
+/* 채점하기: 채운 단추 하나 */
+.ar-b.go{border-radius:12px;min-height:50px;padding:0 26px;box-shadow:none}
+.ar-bar.ctr{margin-top:16px}
+/* 도장 달력: 얇은 칸 */
+.dy-cal{gap:6px}
+.dy-day{border-width:1px;border-radius:12px;min-height:50px}
+.dy-day:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+.dy-day.dy-cur{outline:2px solid var(--acc);outline-offset:1px}
+.dy-day.dy-td b{text-decoration:none;color:var(--acc)}
+#dyMain>.ar-note{font-size:14px;color:var(--soft)}
+}
+/* ── 2026-12-16 문제 칸 정리(선생님: 문제 자체도 촌스러움) — 화면에서만 ──
+   문제마다 얇은 선 카드, 숫자는 덜 굵게, 파란 이름표 → 작은 회색 이름표, 답 칸·고르기 단추는 차분한 회색 테두리 */
+@media screen{
+#dyPaper .ex-ps{gap:12px;margin-top:4px}
+#dyPaper .ex-ps li{border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;border-radius:14px;padding:16px 18px 16px 54px;background:var(--paper);align-content:center;font-size:clamp(20px,2.3vw,26px);transition:border-color .15s}
+#dyPaper .ex-ps li:focus-within{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))!important}
+#dyPaper .ex-ps li::before{left:16px;top:16px}
+#dyPaper .ex-mk{left:12px;top:12px;font-size:1.05em}
+#dyPaper .ex-ps li.ok{border-color:color-mix(in srgb,#1F8A55 45%,var(--line))!important}
+#dyPaper .ex-ps li.no{border-color:color-mix(in srgb,#C8402F 40%,var(--line))!important}
+#dyPaper .ar-q{font-weight:700}
+#dyPaper .ar-vt{font-weight:700}
+#dyPaper .ar-op,#dyPaper .ar-dots{color:var(--soft);font-weight:500}
+#dyPaper .ar-hint{display:block;flex-basis:100%;width:100%;font-size:13px;font-weight:700;color:var(--soft);border:0;border-radius:0;padding:0;margin:0 0 6px;letter-spacing:.01em;line-height:1.4}
+#dyPaper .ar-q.tx .ar-qh{font-weight:600;line-height:1.6}
+#dyPaper .ar-in{background:var(--paper);border:1.5px solid color-mix(in srgb,var(--ink) 24%,var(--line));border-radius:8px}
+#dyPaper .ar-in:focus{border-color:var(--acc);outline:3px solid color-mix(in srgb,var(--acc) 20%,transparent);outline-offset:1px}
+#dyPaper .ar-pk{background:none;padding:0;gap:6px}
+#dyPaper .ar-pb{border:1.5px solid color-mix(in srgb,var(--ink) 18%,var(--line));border-radius:10px;font-weight:700;min-width:2.3em;min-height:2.1em}
+#dyPaper .ar-pb:hover,#dyPaper .ar-pb:focus-visible{border-color:color-mix(in srgb,var(--ink) 45%,var(--line))}
+#dyPaper .ar-pb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+#dyPaper .ar-opts{gap:8px}
+#dyPaper .ar-opt{border:1px solid var(--line);border-radius:12px;padding:.45em .2em .5em;transition:border-color .15s}
+#dyPaper .ar-opt:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
+#dyPaper .ar-om{font-size:.78em;font-weight:800;color:var(--soft)}
+#dyPaper .ex-ans,#dyPaper .ex-k{margin-top:6px;font-size:.6em;color:var(--soft)}
+}
+@media screen{
+/* 문제 칸: 흰 판 안에서는 테두리 대신 옅은 회색 면(상자 안 상자 줄이기), 작은 답 칸은 덜 둥글게 */
+#dyPaper .ex-ps li{border-color:transparent!important;background:color-mix(in srgb,var(--ink) 3.2%,var(--paper))}
+#dyPaper .ex-ps li:focus-within{border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important;background:var(--paper)}
+#dyPaper .ex-ps li.ok{border-color:color-mix(in srgb,#1F8A55 40%,transparent)!important}
+#dyPaper .ex-ps li.no{border-color:color-mix(in srgb,#C8402F 35%,transparent)!important}
+#dyPaper .ex-ps li::before{background:var(--paper)}
+#dyPaper .ar-in{border-radius:6px}
+#dyPaper .ar-opt{background:var(--paper)}
+}
+@media screen and (min-width:701px){
+/* 숫자판은 인쇄 줄 오른쪽 끝으로 */
+#dyMain>.ar-bar:has(>.ar-kpt){height:50px;margin:0 0 -50px;align-items:center;justify-content:flex-end;position:relative;z-index:1;pointer-events:none}
+#dyMain>.ar-bar:has(>.ar-kpt)>*{pointer-events:auto}
+#dyMain>.ar-bar:has(>.ar-kpt)+.ar-bar.ar-pr{margin-top:0;min-height:50px;box-sizing:border-box;padding-right:130px}
+}

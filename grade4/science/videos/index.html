@@ -78,6 +78,50 @@ html:not(.vx-js) .vx-units,html:not(.vx-js) .vx-seg{display:none}
 @media (max-width:760px){.vx-eps{grid-template-columns:1fr}.vx-pl{margin-left:0}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vx-ep.seen .vx-tt small::after{color:#7FD3A6}}
 :root[data-theme="dark"] .vx-ep.seen .vx-tt small::after{color:#7FD3A6}
+</style><style id="vx-flat-css">
+.vx-top{gap:8px 16px;border-bottom:1px solid var(--line);margin:0 0 16px}
+.vx-seg{padding:0;border-radius:0;background:none;gap:0}
+.vx-seg button{height:auto;padding:10px 18px 11px;border-radius:0;margin-bottom:-1px;border-bottom:2.5px solid transparent;color:var(--soft)}
+.vx-seg button:hover{color:var(--ink);border-bottom-color:var(--line)}
+.vx-seg button[aria-selected="true"]{background:none;box-shadow:none;color:var(--ink);border-bottom-color:var(--ink)}
+.vx-pl{margin-bottom:4px}
+.vx-units{gap:4px 6px}
+.vx-units button{min-height:44px;padding:0 14px 0 10px;border:0;border-radius:10px;background:transparent;color:var(--soft);gap:7px}
+.vx-units button i{min-width:0;height:auto;padding:0;border-radius:0;background:none;font-size:15px;color:inherit}
+.vx-units button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.vx-units button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.vx-units button[aria-pressed="true"] i{background:none;color:inherit}
+.vx-units button[aria-pressed="true"] small{opacity:1;color:var(--soft)}
+.vx-cont .vx-tag{border-radius:6px}
+/* ── 2026-12-16 더 세련되게(선생님 요청): 얇은 선·흰 카드, 단원 번호는 작은 동그라미 ── */
+.vx-units{gap:2px 4px;margin:0 0 20px}
+.vx-units button{padding:0 14px 0 8px;font-weight:700}
+.vx-units button i{display:grid;place-items:center;width:24px;min-width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13px;font-weight:800}
+.vx-units button[aria-pressed="true"]{background:none;color:var(--ink)}
+.vx-units button[aria-pressed="true"] i{background:var(--ink);box-shadow:none;color:var(--paper)}
+.vx-unit{border-radius:18px;padding:22px 24px 24px;box-shadow:0 1px 2px rgba(15,28,51,.04),0 12px 28px -24px rgba(15,28,51,.22)}
+.vx-uh{border-bottom:0;padding-bottom:0;margin:0 0 16px!important;font-size:clamp(19px,1.8vw,22px)!important}
+.vx-eps{gap:12px}
+.vx-ep{min-height:78px;padding:12px 14px 12px 0;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s,transform .15s}
+.vx-ep:hover,.vx-ep:focus-visible{background:var(--paper);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 45%,var(--line)),0 10px 22px -16px rgba(15,28,51,.35);transform:translateY(-1px)}
+.vx-no{width:68px;height:auto;align-self:stretch;border-radius:0;background:none;box-shadow:inset -1px 0 0 var(--line);font-size:19px;color:var(--ink)}
+.vx-no small{font-size:11.5px;margin-top:3px}
+.vx-tt b{font-size:clamp(16.5px,1.5vw,18.5px)}
+.vx-tt small{font-size:13px}
+.vx-play{width:38px;height:38px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .15s,box-shadow .15s}
+.vx-play svg{fill:var(--ink);width:16px;height:16px}
+.vx-ep:hover .vx-play,.vx-ep:focus-visible .vx-play{background:var(--ink);box-shadow:none}
+.vx-ep:hover .vx-play svg,.vx-ep:focus-visible .vx-play svg{fill:var(--paper)}
+.vx-ep.seen .vx-play{background:none;box-shadow:inset 0 0 0 1.5px #1F7A4D}
+.vx-ep.seen .vx-play svg{fill:#1F7A4D}
+.vx-wait{box-shadow:inset 0 0 0 1px var(--line)!important}
+.vx-wait:hover{background:var(--paper)!important;transform:none}
+.vx-cont{border-radius:18px;padding:16px 18px;gap:12px}
+.vx-cont>b{font-size:13px;letter-spacing:.04em}
+.vx-cont .vx-tag{top:-9px;left:14px;font-size:11.5px;padding:2px 8px;background:var(--ink);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.vx-ep{transition:none}.vx-ep:hover{transform:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vx-ep.seen .vx-play{box-shadow:inset 0 0 0 1.5px #7FD3A6}:root:not([data-theme="light"]) .vx-ep.seen .vx-play svg{fill:#7FD3A6}}
+:root[data-theme="dark"] .vx-ep.seen .vx-play{box-shadow:inset 0 0 0 1.5px #7FD3A6}:root[data-theme="dark"] .vx-ep.seen .vx-play svg{fill:#7FD3A6}
 </style><style id="vx-sci-css">.vx-wait{opacity:.55}.vx-wait .vx-tt small{font-weight:700}.vx-units button.vx-none{opacity:.6}</style><!--hj-theme--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><style id="hj-theme">/* hj-theme · 은은하고 따뜻한 파스텔 · 메뉴 페이지 공통 */
 html:root{--bg:#FFFCF8;--bg2:#FCF3E9;--paper:#FFFFFF;--ink:#2A221C;--soft:#5C5047;--line:#F0E5D9;--line2:#E3D3C2;--focus:#D58A5E;
  --acc:#EE9566;
@@ -1713,6 +1757,19 @@ html body main .hj-twork[hidden]{display:none!important}
 :root[data-theme="dark"] .hj-twork .tw-ed .tw-edit{background:#5A7FBF}:root[data-theme="dark"] .hj-twork .tw-del{color:#F2A9A0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hj-twork .tw-t{color:#8AB0FF}:root:not([data-theme="light"]) .hj-twork .tw-tg.cal{background:rgba(95,207,166,.15);color:#5FCFA6}:root:not([data-theme="light"]) .hj-twork .tw-tg.cal.tk{background:rgba(240,138,180,.16);color:#F2A9C4}:root:not([data-theme="light"]) .hj-twork .tw-tg.me{background:rgba(242,165,96,.15);color:#F2A560}:root:not([data-theme="light"]) .hj-twork .tw-ttl::before{background:#8AB0FF}}
 :root[data-theme="dark"] .hj-twork .tw-t{color:#8AB0FF}:root[data-theme="dark"] .hj-twork .tw-tg.cal{background:rgba(95,207,166,.15);color:#5FCFA6}:root[data-theme="dark"] .hj-twork .tw-tg.cal.tk{background:rgba(240,138,180,.16);color:#F2A9C4}:root[data-theme="dark"] .hj-twork .tw-tg.me{background:rgba(242,165,96,.15);color:#F2A560}:root[data-theme="dark"] .hj-twork .tw-ttl::before{background:#8AB0FF}
+/* ===== 알약 단추 정리(2026-12-16 선생님: '사이트 전체에 꼭 필요한 알약 단추만 남기고 나머지는 세련되게') — 메뉴 쪽 =====
+   크기·여백은 그대로 두고 모양만: 단추는 테두리 없는 글자 단추(누르면 옅은 면), 꼬리표·개수는 작은 네모(6px) */
+html:not(#pz1):not(#pz2) body .hj-vid{border-color:transparent;background:transparent;border-radius:8px}
+html:not(#pz1):not(#pz2) body .hj-vid:hover,html:not(#pz1):not(#pz2) body .hj-vid[aria-expanded="true"]{border-color:transparent;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html:not(#pz1) .legend span,html:not(#pz1) .card .legend span,html:not(#pz1) .cnt-b,html:not(#pz1) .u-cnt,html:not(#pz1) .td-top .tag,html:not(#pz1) main .u-toggle .u-last{border-radius:6px}
+html:not(#pz1) .ubtn{border-radius:10px;border-color:transparent;background:transparent}
+html:not(#pz1) .ubtn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html:not(#pz1) .ubtn[aria-pressed="true"],html:not(#pz1) .ubtn.on,html:not(#pz1) .ubtn[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);border-color:transparent}
+html:not(#pz1) .td-more{border-color:transparent;background:transparent;border-radius:10px}
+html:not(#pz1) .td-more:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html:not(#pz1) .hj-gdir .hd-foot .hd-ext{border-radius:12px}
+html:not(#pz1):not(#hjz) body main>.hjfoot .hj-fb .hj-tbtn,html:not(#pz1) .hj-fb .hj-tbtn{border-radius:8px}
+html:not(#pz1) main .hj-bento .bn-all{border-radius:8px}
 </style><!--/hj-theme--></head><body><!--hj-top--><script>(function(){var h=document.documentElement;h.classList.add('hj-tm');try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script><header class="hj-top"><div class="hj-top-in"><a class="hj-brand" href="../../../index.html"><span class="hj-mark" aria-hidden="true">홍</span><span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a><nav class="hj-gnav" id="hj-gnav" aria-label="주 메뉴"><a class="hj-tonly hj-gl" href="../../../class/index.html">우리 반 교실</a><div class="hj-dd"><button class="hj-ddb is-on" type="button" aria-expanded="false" aria-controls="hj-ddm1">학년별 수업<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm hj-ddm-g" id="hj-ddm1" hidden><a href="../../../grade1/index.html">1학년</a><a href="../../../grade2/index.html">2학년</a><a href="../../../grade3/index.html">3학년</a><a href="../../index.html" aria-current="true">4학년</a><a href="../../../grade5/index.html">5학년</a><a href="../../../grade6/index.html">6학년</a></div></div><a class="hj-gl" href="../../../common/index.html">기초 학습</a><a class="hj-gl" href="../../../project/index.html">교육 프로그램</a><div class="hj-dd"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm4">교실 도구<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm" id="hj-ddm4" hidden><a href="../../../today/index.html">오늘의 교실 산책</a><a class="hj-tonly" href="../../../project/stamp/index.html">도장 만들기</a><a class="hj-tonly" href="../../../craft/index.html">계절·행사 만들기</a><a class="hj-tonly" href="../../../youtube/index.html">유튜브 영상</a><a class="hj-tonly" href="../../../qr/index.html">QR 코드 만들기</a><a class="hj-tonly" href="../../../shorturl/index.html">인터넷 주소 줄이기</a><a href="../../../sign/index.html">서명 받기</a><a class="hj-tonly" href="../../../label/index.html">이름표·라벨 인쇄</a><a class="hj-tonly" href="../../../cert/index.html">상장·수료증 만들기</a><a href="../../../lesson-tools/capture.html">화면 캡처</a><a href="../../../lesson-tools/zoom.html">부분 확대</a><a href="../../../lesson-tools/pin.html">화면 띄워 두기</a><a href="../../../lesson-tools/postit.html">포스트잇 보드</a></div></div><a class="hj-gl" href="../../../break/index.html">쉬는 시간</a><div class="hj-dd hj-tonly"><button class="hj-ddb" type="button" aria-expanded="false" aria-controls="hj-ddm6">업무<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hj-ddm" id="hj-ddm6" hidden><a class="hj-tonly" href="../../../work/index.html">오늘의 업무</a><a class="hj-tonly" href="../../../work/class-assign/index.html">반편성 도우미</a><a class="hj-tonly" href="../../../work/budget/index.html">예산요구서 근거 찾기</a><a class="hj-tonly" href="../../../work/curriculum/index.html">교육과정 길잡이</a><a class="hj-tonly" href="../../../work/changche/index.html">창체 자료 만들기</a></div></div></nav><button class="hj-mbtn" type="button" aria-expanded="false" aria-controls="hj-gnav" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button></div></header><!--/hj-top--><main>
 <!--hj-hero--><div class="hj-hero"><div class="hj-hero-in"><nav class="crumb" aria-label="현재 위치"><a class="c-link c-home" href="../../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><svg class="c-sep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a class="c-link" href="../../index.html">4학년</a><svg class="c-sep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a class="c-link" href="../index.html">과학</a></nav>
 <h1><span class="h-ico" aria-hidden="true">🎬</span>4학년 과학 영상</h1>

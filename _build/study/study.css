@@ -154,3 +154,40 @@ html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a[aria-current="page"],html.
 .dy-day.dy-td b{text-decoration:none;color:var(--acc)}
 .sd-calnote{font-size:14px;color:var(--soft)}
 }
+/* ── 2026-12-16 문제 칸 정리(선생님: 문제 자체도 촌스러움) — 화면에서만 ──
+   문제마다 얇은 선 카드, 숫자는 덜 굵게, 파란 이름표 → 작은 회색 이름표, 답 칸·고르기 단추는 차분한 회색 테두리 */
+@media screen{
+.sd-sec .ex-ps{gap:12px;margin-top:4px}
+.sd-sec .ex-ps li{border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;border-radius:14px;padding:16px 18px 16px 54px;background:var(--paper);align-content:center;font-size:clamp(20px,2.3vw,26px);transition:border-color .15s}
+.sd-sec .ex-ps li:focus-within{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))!important}
+.sd-sec .ex-ps li::before{left:16px;top:16px}
+.sd-sec .ex-mk{left:12px;top:12px;font-size:1.05em}
+.sd-sec .ex-ps li.ok{border-color:color-mix(in srgb,#1F8A55 45%,var(--line))!important}
+.sd-sec .ex-ps li.no{border-color:color-mix(in srgb,#C8402F 40%,var(--line))!important}
+.sd-sec .ar-q{font-weight:700}
+.sd-sec .ar-vt{font-weight:700}
+.sd-sec .ar-op,.sd-sec .ar-dots{color:var(--soft);font-weight:500}
+.sd-sec .ar-hint{display:block;flex-basis:100%;width:100%;font-size:13px;font-weight:700;color:var(--soft);border:0;border-radius:0;padding:0;margin:0 0 6px;letter-spacing:.01em;line-height:1.4}
+.sd-sec .ar-q.tx .ar-qh{font-weight:600;line-height:1.6}
+.sd-sec .ar-in{background:var(--paper);border:1.5px solid color-mix(in srgb,var(--ink) 24%,var(--line));border-radius:8px}
+.sd-sec .ar-in:focus{border-color:var(--acc);outline:3px solid color-mix(in srgb,var(--acc) 20%,transparent);outline-offset:1px}
+.sd-sec .ar-pk{background:none;padding:0;gap:6px}
+.sd-sec .ar-pb{border:1.5px solid color-mix(in srgb,var(--ink) 18%,var(--line));border-radius:10px;font-weight:700;min-width:2.3em;min-height:2.1em}
+.sd-sec .ar-pb:hover,.sd-sec .ar-pb:focus-visible{border-color:color-mix(in srgb,var(--ink) 45%,var(--line))}
+.sd-sec .ar-pb[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sd-sec .ar-opts{gap:8px}
+.sd-sec .ar-opt{border:1px solid var(--line);border-radius:12px;padding:.45em .2em .5em;transition:border-color .15s}
+.sd-sec .ar-opt:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
+.sd-sec .ar-om{font-size:.78em;font-weight:800;color:var(--soft)}
+.sd-sec .ex-ans,.sd-sec .ex-k{margin-top:6px;font-size:.6em;color:var(--soft)}
+}
+@media screen{
+/* 문제 칸: 흰 판 안에서는 테두리 대신 옅은 회색 면(상자 안 상자 줄이기), 작은 답 칸은 덜 둥글게 */
+.sd-sec .ex-ps li{border-color:transparent!important;background:color-mix(in srgb,var(--ink) 3.2%,var(--paper))}
+.sd-sec .ex-ps li:focus-within{border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important;background:var(--paper)}
+.sd-sec .ex-ps li.ok{border-color:color-mix(in srgb,#1F8A55 40%,transparent)!important}
+.sd-sec .ex-ps li.no{border-color:color-mix(in srgb,#C8402F 35%,transparent)!important}
+.sd-sec .ex-ps li::before{background:var(--paper)}
+.sd-sec .ar-in{border-radius:6px}
+.sd-sec .ar-opt{background:var(--paper)}
+}
