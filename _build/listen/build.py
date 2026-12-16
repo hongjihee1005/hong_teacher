@@ -84,7 +84,7 @@ def build(i):
         ('<h2>✏️ 연습 문제 <small', '<h2>✏️ 확인 문제 <small'),
         ('<h2>🎵 추천 음악</h2><p class="mu-note">제목을 누르면 유튜브 검색 결과가 열려요. 선생님이 먼저 들어 보고 골라 주세요.</p>',
          '<h2>🎬 공연 찾아보기</h2><p class="mu-note">‘찾아 듣기’를 누르면 유튜브 검색 결과가 새 창으로 열려요. 공연·연주마다 길이와 내용이 다르니 선생님이 먼저 보고 골라 주세요.</p>'),
-        ('<p class="mu-note mu-credit">소리는 컴퓨터로 흉내 낸 소리예요(실제 악기 소리와 달라요). 악보 기호: Noto Music 글꼴(SIL OFL 1.1).</p>',
+        ('<p class="mu-note mu-credit">피아노 소리는 실제 그랜드 피아노 녹음이에요(Salamander Grand Piano, Alexander Holm, CC BY 3.0). 오케스트라 악기 소리도 실제 녹음이에요(VSCO 2 Community Edition, CC0). 장구 같은 다른 소리는 컴퓨터로 흉내 낸 소리예요. 악보 기호: Noto Music 글꼴(SIL OFL 1.1).</p>',
          '<p class="mu-note mu-credit">줄거리와 인물 소개는 널리 알려진 내용을 어린이 말로 다시 쓴 것이에요. 노랫말과 악보는 싣지 않았어요. 공연에 따라 인물 이름·장면이 조금씩 달라요.</p>'),
     ], 'page.html')
     app = subs(rd(MUS / 'app.js'), [

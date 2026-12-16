@@ -230,6 +230,46 @@ section[id^="s"]{scroll-margin-top:64px}
 .mu-pic .p3-hint{position:absolute;right:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;color:#5B3A9E;opacity:.85;pointer-events:none;transition:opacity .4s}
 }
 @media print{.mu-pic>canvas,.mu-pic .p3-tag,.mu-pic .p3-hint{display:none}.mu-pic>svg{display:block}}
+/* 악기 카드 크게 보기(2026-12-16) */
+.mu-card[data-pop]{cursor:zoom-in;transition:transform .15s,box-shadow .15s}
+.mu-card[data-pop]:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,33,64,.14)}
+.mu-card[data-pop]:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+body.mu-popon{overflow:hidden}
+.mu-pop{position:fixed;inset:0;z-index:9000;background:rgba(24,18,40,.58);display:flex;align-items:center;justify-content:center;padding:16px;animation:mupopf .18s ease-out}
+.mu-pop .mu-popc{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;cursor:auto;padding:16px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:mupopz .22s cubic-bezier(.2,.9,.3,1.2)}
+.mu-pop .mu-popc .mu-pic{margin:-16px -22px 12px;border-radius:12px 12px 0 0}
+.mu-pop .mu-popc .mu-pic svg{max-height:min(48vh,380px)}
+.mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(48vh,380px)}
+.mu-pop .mu-popc b{font-size:clamp(24px,3vw,30px)}
+.mu-pop .mu-popc .sub2{font-size:17px}
+.mu-pop .mu-popc p{font-size:19px;line-height:1.6}
+.mu-pop .mu-popc .mu-yt{font-size:16px;margin-top:6px}
+.mu-popx{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px;font-weight:800;cursor:pointer;color:#2A2140}
+.mu-popx:hover{background:#fff}
+@keyframes mupopf{from{opacity:0}to{opacity:1}}
+@keyframes mupopz{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mu-pop,.mu-pop .mu-popc{animation:none}.mu-card[data-pop]{transition:none}}
+@media print{.mu-pop{display:none!important}}
+/* 오케스트라 입체 자리 · 진짜 소리 단추(2026-12-16 밤) */
+.mu-pic.orch3d{display:block;min-height:clamp(280px,44vw,430px);margin:10px 0 6px;border-radius:16px;overflow:hidden}
+.mu-pic.orch3d.is3d{min-height:0}
+#slides .mu-pic.orch3d{min-height:min(340px,46vh)}
+#slides .mu-pic.orch3d.is3d{min-height:0}
+.mu-pic.orch3d.is3d>canvas{height:clamp(280px,44vw,430px);touch-action:pan-y;cursor:grab}
+#slides .mu-pic.orch3d.is3d>canvas{height:min(340px,46vh)}
+.mu-pic.orch3d .p3-tag{font-size:13px;padding:4px 9px}
+.mu-pic.orch3d.is3d+.orch{display:none}
+.orch-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
+.orch-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--oc,#5B3A9E);border-left-width:6px;border-radius:12px;background:#FFFDF8;color:#2A221C;padding:9px 12px;cursor:pointer;font:inherit;min-height:48px}
+.orch-b b{font-size:15px}.orch-b span{font-size:12.5px;color:#6A5F55;line-height:1.35}
+.orch-b:hover{background:#FFF4DE}.orch-b:focus-visible{outline:3px solid #5B3A9E;outline-offset:2px}
+.orch-b.on{background:var(--oc,#5B3A9E);color:#fff}.orch-b.on span{color:rgba(255,255,255,.9)}
+.orch-b.o-str{--oc:#B07A3B}.orch-b.o-ww{--oc:#3E8E6B}.orch-b.o-br{--oc:#B8860B}.orch-b.o-pc{--oc:#C0503A}.orch-b.o-all{--oc:#5B3A9E}
+.orch-now{min-height:1.4em;margin:2px 0 6px;font-weight:700;color:#5B3A9E}
+.mu-snd{display:inline-flex;align-items:center;gap:4px;margin:2px 6px 4px 0;border:1.5px solid var(--cc,#5B3A9E);border-radius:10px;background:#FFFDF8;color:#2A221C;font:600 13.5px/1 inherit;padding:8px 11px;min-height:36px;cursor:pointer;white-space:nowrap}
+.mu-snd:hover{background:#FFF4DE}.mu-snd.on{background:var(--cc,#5B3A9E);color:#fff}
+.mu-snd:focus-visible{outline:3px solid #5B3A9E;outline-offset:2px}
+@media print{.mu-pic.orch3d,.orch-btns,.orch-now,.mu-snd{display:none!important}.mu-pic.orch3d+.orch{display:flex!important}}
 
 .ls-by{margin:-.2rem 0 .6rem;color:var(--muted,#555);font-size:.98rem}
 .ls-story{margin:.3rem 0 0;padding-left:1.4rem;display:grid;gap:.45rem}
@@ -2867,8 +2907,41 @@ var MU = (function () {
   var AC = null, master = null, playing = [];
   function ctx() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); master = AC.createGain(); master.gain.value = .8; master.connect(AC.destination); } if (AC.state === 'suspended') AC.resume(); return AC }
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12) }
+  /* 피아노 소리(2026-12-16 밤): 진짜 그랜드 피아노 녹음(Salamander Grand Piano V3, Alexander Holm, CC BY 3.0 — common/lib/piano/)을
+     단3도마다 21개(C2~C7) 불러와, 가장 가까운 녹음의 재생 빠르기로 음 높이를 맞춤. 쪽을 연 뒤 잠깐 있다가 미리 받아 두고,
+     처음 누를 때 아직이면 2.5초까지만 기다림. 못 불러온 음·브라우저는 아래 컴퓨터로 흉내 낸 소리. */
+  var PIANO = {}, pstate = 0, pwait = [], praw = null, PLIST = [];
+  for (var po = 2; po <= 7; po++) ['C', 'Ds', 'Fs', 'A'].forEach(function (n, i) { if (po < 7 || !i) PLIST.push([n + po, 12 * (po + 1) + i * 3]) });
+  function pianoFetch() {
+    if (!praw && window.fetch && window.Promise) praw = Promise.all(PLIST.map(function (x) {
+      return fetch('../lib/piano/' + x[0] + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : null }).then(function (b) { return [x[1], b] }, function () { return [x[1], null] });
+    }));
+    return praw;
+  }
+  function pflush() { var q = pwait; pwait = []; q.forEach(function (f) { f() }) }
+  function whenPiano(fn) {
+    var a = ctx(); if (!a) return;
+    if (!pstate) {
+      if (!pianoFetch()) pstate = 3;
+      else {
+        pstate = 1; setTimeout(pflush, 2500);
+        praw.then(function (arr) {
+          return Promise.all(arr.map(function (x) { return x[1] && new Promise(function (ok) { a.decodeAudioData(x[1], function (b) { PIANO[x[0]] = b; ok() }, function () { ok() }) }) }));
+        }).then(function () { pstate = 2; pflush() }, function () { pstate = 3; pflush() });
+      }
+    }
+    if (pstate === 1) pwait.push(fn); else fn();
+  }
+  function pianoNear(m) { var b = null; for (var k in PIANO) { k = +k; if (b === null || Math.abs(k - m) < Math.abs(b - m)) b = k } return b !== null && Math.abs(b - m) <= 6 ? b : null }
   function tone(m, t, dur, vol, wave) {
     var a = ctx(); if (!a) return;
+    var pk = wave ? null : pianoNear(m);
+    if (pk !== null) {
+      var s = a.createBufferSource(), pg = a.createGain(), pv = Math.min(1.9, 1.15 * (vol == null ? 1 : vol)), pend = t + Math.max(.15, dur);
+      s.buffer = PIANO[pk]; s.playbackRate.value = Math.pow(2, (m - pk) / 12);
+      pg.gain.setValueAtTime(pv, t); pg.gain.setValueAtTime(pv, pend); pg.gain.exponentialRampToValueAtTime(.001, pend + .35);
+      s.connect(pg); pg.connect(master); s.start(t); s.stop(pend + .4); playing.push(s); return;
+    }
     var g = a.createGain(), o1 = a.createOscillator(), o2 = a.createOscillator(), g2 = a.createGain();
     o1.type = wave || 'triangle'; o2.type = 'sine'; o1.frequency.value = hz(m); o2.frequency.value = hz(m) * 2; g2.gain.value = .25;
     o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
@@ -2901,12 +2974,13 @@ var MU = (function () {
     else if (sym === '더러러러') { for (var i = 0; i < 4; i++) deok(t + i * beat / 4, .55) }
   }
   function click(t, strong) { var a = ctx(); if (!a) return; drum(t, strong ? 1500 : 1000, strong ? 1200 : 800, .05, strong ? .5 : .3) }
-  function stop() { playing.forEach(function (o) { try { o.stop() } catch (e) { } }); playing = []; clearTimers() }
+  function stop() { otok++; pwait = []; playing.forEach(function (o) { try { o.stop() } catch (e) { } }); playing = []; clearTimers() }
   var timers = [];
   function clearTimers() { timers.forEach(clearTimeout); timers = []; document.querySelectorAll('.mu-staff .nt.on, .mu-staff .nt.on2').forEach(function (e) { e.classList.remove('on', 'on2') }) }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)) }
   /* 악보 문자열 연주. o: {n, key, bpm, vol, el(악보 svg, 지금 음 표시), done} */
-  function play(o) {
+  function play(o) { if (o.keep) return play0(o); stop(); whenPiano(function () { play0(o) }) }
+  function play0(o) {
     if (!o.keep) stop(); var a = ctx(); if (!a) return;
     var T = tokens(o.n || '').filter(function (t) { return t.k === 'note' || t.k === 'rest' }), bpm = o.bpm || 96, beat = 60 / bpm, t0 = o.start || a.currentTime + .08, t = t0, i = 0;
     var vol = o.vol, svg = o.el, cls = o.cls || 'on';
@@ -2927,15 +3001,48 @@ var MU = (function () {
     return t - t0;
   }
   /* 돌림노래: mode 1 = 처음 모둠만, 2 = 두 번째 모둠만(들어가기 전 박을 똑딱으로), 'all' = 함께. o: {n, key, bpm, delay(박), beats(한 마디 박 수), el} */
-  function round(o, mode) {
+  function round(o, mode) { stop(); whenPiano(function () { round0(o, mode) }) }
+  function round0(o, mode) {
     stop(); var a = ctx(); if (!a) return;
     var beat = 60 / (o.bpm || 100), st = a.currentTime + .12, d = (o.delay || 8) * beat, per = o.beats || 4;
     if (mode === 1 || mode === 'all') play({ n: o.n, key: o.key, bpm: o.bpm, el: o.el, keep: true, start: st, cls: 'on' });
     if (mode === 2) for (var k = 0; k < (o.delay || 8); k++) click(st + k * beat, k % per === 0);
-    if (mode === 2 || mode === 'all') play({ n: o.n, key: o.key, bpm: o.bpm, el: o.el, keep: true, start: st + d, cls: 'on2', wave: mode === 'all' ? 'sine' : null, vol: mode === 'all' ? .85 : 1 });
+    if (mode === 2 || mode === 'all') play({ n: o.n, key: o.key, bpm: o.bpm, el: o.el, keep: true, start: st + d, cls: 'on2', vol: mode === 'all' ? .85 : 1 });
   }
-  function playMidi(m, dur) { var a = ctx(); if (a) tone(m, a.currentTime + .02, dur || .6) }
-  return { staff: staff, play: play, round: round, stop: stop, playMidi: playMidi, janggu: janggu, click: click, ctx: ctx, tokens: tokens, parsePitch: parsePitch, midi: midi, gyeName: gyeName, eumName: eumName, GYE: GYE, EUM: EUM, EN: EN, esc: esc, later: later };
+  /* 오케스트라 악기 소리(2026-12-16 밤): 진짜 악기 녹음(VSCO 2 Community Edition, CC0 — common/lib/orch/)을 누를 때 처음 한 번 받아 둠.
+     list = [{k:'vln', at:초, semi:반음 옮김, vol, dur}] — onStep(x)는 소리마다 시작할 때, 끝나면 onStep(null). 못 받으면 조용히 넘어감. */
+  var ORCH = {}, ofetch = {}, otok = 0;
+  function orchGet(k) {
+    var a = ctx();
+    if (!ofetch[k]) ofetch[k] = (!a || !window.fetch || !window.Promise) ? null : fetch('../lib/orch/' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : null }).then(function (b) {
+      return b && new Promise(function (ok) { a.decodeAudioData(b, function (x) { ORCH[k] = x; ok(x) }, function () { ok(null) }) });
+    }, function () { return null });
+    return ofetch[k];
+  }
+  function inst(list, onStep) {
+    stop(); var a = ctx(); if (!a || !window.Promise) return false;
+    var tok = otok, keys = [];
+    list.forEach(function (x) { if (keys.indexOf(x.k) < 0) keys.push(x.k) });
+    Promise.all(keys.map(orchGet)).then(function () {
+      if (tok !== otok) return;
+      var t0 = a.currentTime + .05, end = 0;
+      list.forEach(function (x) {
+        var b = ORCH[x.k]; if (!b) return;
+        var s = a.createBufferSource(), g = a.createGain(), r = Math.pow(2, (x.semi || 0) / 12), t = t0 + (x.at || 0),
+          d = Math.min(x.dur || 9, b.duration / r), v = x.vol == null ? 1 : x.vol;
+        s.buffer = b; s.playbackRate.value = r;
+        g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + Math.max(.05, d - .3)); g.gain.linearRampToValueAtTime(0.0001, t + d);
+        s.connect(g); g.connect(master); s.start(t); s.stop(t + d + .02); playing.push(s);
+        end = Math.max(end, t + d);
+        if (onStep) later(function () { onStep(x) }, (t - a.currentTime) * 1000);
+      });
+      if (onStep) later(function () { onStep(null) }, (end - a.currentTime) * 1000 + 60);
+    });
+    return true;
+  }
+  function playMidi(m, dur) { whenPiano(function () { tone(m, ctx().currentTime + .02, dur || .6) }) }
+  if (window.fetch && window.Promise) window.addEventListener('load', function () { if (document.querySelector('[data-wid]')) setTimeout(pianoFetch, 1200) });
+  return { inst: inst, orchGet: orchGet, pianoState: function () { return [pstate, Object.keys(PIANO).length] }, staff: staff, play: play, round: round, stop: stop, playMidi: playMidi, janggu: janggu, click: click, ctx: ctx, tokens: tokens, parsePitch: parsePitch, midi: midi, gyeName: gyeName, eumName: eumName, GYE: GYE, EUM: EUM, EN: EN, esc: esc, later: later };
 })();
 
 window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":"3~4","title":"뮤지컬 「오즈의 마법사」","by":"해럴드 알런 작곡 · 입 하버그 작사 · 1939년 미국 할리우드 영화","goal":"영화로 만든 뮤지컬 「오즈의 마법사」를 감상하며, 노래가 인물의 바람과 모험을 어떻게 나타내는지 알아봐요.","learn":[{"h":"영화로 만든 뮤지컬","p":"<p>「오즈의 마법사」는 무대보다 <b>1939년 영화<\/b>로 가장 유명한 뮤지컬이에요. 배우가 연기하다가 노래하고 춤추는 장면을 카메라로 찍어 만들었어요. 영화에서는 도로시의 집이 있는 <b>캔자스<\/b>는 갈색빛 흑백 화면으로, 신기한 나라 <b>오즈<\/b>는 알록달록한 <b>색깔 화면<\/b>으로 보여 줘요.<\/p>","w":{"w":"table","head":["","캔자스","오즈"],"rows":[["화면","갈색빛 흑백","알록달록한 색깔"],["느낌","조용하고 쓸쓸함","신기하고 화려함"],["나오는 것","농장 · 회오리바람","노란 벽돌 길 · 에메랄드 시"]]}},{"h":"알아 두면 좋은 낱말","w":{"w":"terms","items":[{"t":"영화 뮤지컬","d":"노래와 춤이 이야기를 이끄는 영화","p":"filmmusical","q":"영화 뮤지컬"},{"t":"컬러 화면","d":"여러 가지 색깔로 보이는 화면. 오즈에 도착하면 화면에 색이 나타나요.","p":"colorscreen","q":"오즈의 마법사 컬러 화면"},{"t":"주제곡","d":"작품을 대표하는 노래","p":"themesong","q":"뮤지컬 주제곡"},{"t":"회오리바람","d":"빙글빙글 돌며 세게 부는 바람(토네이도). 도로시의 집을 날려 보내요.","p":"tornado","q":"회오리바람 토네이도"}]}},{"h":"작품 이야기","p":"<p>미국 작가 <b>프랭크 바움<\/b>이 1900년에 쓴 동화가 바탕이에요. 영화의 노래는 <b>해럴드 알런<\/b>이 곡을 짓고 <b>입 하버그<\/b>가 노랫말을 썼어요. 주인공 도로시는 <b>주디 갈런드<\/b>가 맡았고, 영화에서 부른 「무지개 너머」는 아카데미상(영화 노래상)을 받았어요.<\/p>"},{"h":"줄거리 한눈에","w":{"w":"html","h":"<ol class=\"ls-story\"><li><b>회오리바람<\/b> 캔자스에 사는 도로시와 강아지 토토가 회오리바람에 집째 날아가요.<\/li><li><b>오즈에 도착<\/b> 알록달록한 오즈에 내려앉은 도로시는 빨간 구두를 신고, 집에 가려면 마법사를 만나라는 말을 들어요.<\/li><li><b>세 친구<\/b> 노란 벽돌 길을 따라가며 뇌를 바라는 허수아비, 마음을 바라는 양철 나무꾼, 용기를 바라는 사자를 만나요.<\/li><li><b>마녀와 맞서요<\/b> 친구들은 서로 도우며 서쪽 나쁜 마녀를 물리쳐요.<\/li><li><b>집으로<\/b> 도로시는 빨간 구두의 뒤꿈치를 세 번 맞부딪치며 “집만 한 곳은 없어” 하고 말하고, 캔자스로 돌아와요.<\/li><\/ol>"}},{"h":"노래로 만나는 장면","p":"<p>노래마다 인물의 <b>바람<\/b>이 담겨 있어요. (노랫말과 가락은 저작물이라 여기에는 싣지 않았어요. 영상으로 들어 보세요.)<\/p>","w":{"w":"cards","items":[{"t":"「무지개 너머 (Over the Rainbow)」","sub":"캔자스 농장 장면","d":"도로시가 걱정 없는 먼 곳을 꿈꾸며 조용히 부르는 노래예요. 천천히, 부드럽게 흘러가요.","q":"오즈의 마법사 Over the Rainbow 주디 갈런드","c":"#2F74E0"},{"t":"「노란 벽돌 길을 따라가요 (Follow the Yellow Brick Road)」","sub":"길을 떠나는 장면","d":"오즈 사람들이 도로시를 배웅하며 부르는 노래예요. 발걸음처럼 통통 튀어요.","q":"오즈의 마법사 Follow the Yellow Brick Road","c":"#B4610F"},{"t":"「뇌가 있다면 (If I Only Had a Brain)」","sub":"허수아비를 만나는 장면","d":"허수아비가 “생각할 수 있으면 좋겠다”며 흐느적흐느적 춤추며 불러요. 양철 나무꾼·사자도 같은 가락으로 자기 바람을 노래해요.","q":"오즈의 마법사 If I Only Had a Brain","c":"#3E8E6B"},{"t":"「마법사를 만나러 가요 (We're Off to See the Wizard)」","sub":"친구들과 함께 가는 장면","d":"친구가 하나씩 늘 때마다 함께 부르는 노래예요. 부르는 사람이 많아질수록 소리가 커져요.","q":"오즈의 마법사 We're Off to See the Wizard","c":"#C9463B"}]}}],"act":[{"h":"① 「무지개 너머」 느낌 말하기","p":"<p>눈을 감고 노래를 들어 보세요. 도로시는 어떤 곳을 꿈꾸고 있을까요?<\/p><ul class=\"ls-ask\"><li>빠르기는 빠른가요, 느린가요? 목소리는 큰가요, 작은가요?<\/li><li>내가 가 보고 싶은 ‘무지개 너머’는 어떤 곳인가요?<\/li><\/ul>"},{"h":"② 흑백 화면과 색깔 화면 비교하기","p":"<p>영화에서 도로시가 오즈의 문을 여는 장면을 찾아보세요. 화면이 갑자기 색깔로 바뀌어요.<\/p><ul class=\"ls-ask\"><li>화면이 바뀔 때 음악은 어떻게 달라지나요?<\/li><li>감독은 왜 두 곳을 다른 색으로 보여 주었을까요?<\/li><\/ul>"},{"h":"③ 같은 가락, 다른 바람","p":"<p>허수아비·양철 나무꾼·사자는 비슷한 가락에 서로 다른 바람을 담아 노래해요. 모둠에서 인물 하나를 골라 <b>그 인물처럼 몸짓<\/b>을 하며 들어 보세요.<\/p><ul class=\"ls-ask\"><li>세 인물의 목소리와 몸짓은 어떻게 다른가요?<\/li><li>나는 무엇을 더 갖고 싶나요? (생각하는 힘 · 따뜻한 마음 · 용기)<\/li><\/ul>"}],"quiz":[{"q":"「오즈의 마법사」가 가장 유명해진 것은 무엇 덕분인가요?","o":["1939년 영화","오페라","발레 공연","라디오 방송"],"a":0},{"q":"도로시가 캔자스 농장에서 먼 곳을 꿈꾸며 부르는 노래는?","o":["「무지개 너머」","「도레미 송」","「투모로우」","「에델바이스」"],"a":0},{"q":"허수아비가 가장 바라는 것은?","o":["용기","마음","뇌(생각하는 힘)","빨간 구두"],"a":2},{"q":"영화에서 오즈는 어떻게 보이나요?","o":["갈색빛 흑백 화면","알록달록한 색깔 화면","그림자 그림","화면 없이 소리만"],"a":1},{"q":"도로시가 집으로 돌아가는 방법은?","o":["배를 탄다","빨간 구두 뒤꿈치를 세 번 맞부딪친다","노래 대회에서 이긴다","마녀에게 부탁한다"],"a":1}],"music":[{"t":"「무지개 너머 (Over the Rainbow)」","by":"도로시(주디 갈런드)","why":"천천히 흐르는 노래예요. 목소리의 높낮이를 따라 손으로 무지개를 그려 보세요.","q":"오즈의 마법사 Over the Rainbow 주디 갈런드"},{"t":"「노란 벽돌 길을 따라가요 (Follow the Yellow Brick Road)」","by":"오즈 사람들","why":"걷는 발걸음 같은 박자를 느껴 보세요.","q":"오즈의 마법사 Follow the Yellow Brick Road"},{"t":"「뇌가 있다면 (If I Only Had a Brain)」","by":"허수아비","why":"흐느적거리는 춤과 노래가 잘 어울려요.","q":"오즈의 마법사 If I Only Had a Brain"},{"t":"「마법사를 만나러 가요 (We're Off to See the Wizard)」","by":"도로시와 친구들","why":"부르는 사람이 늘어나며 소리가 커지는 것을 들어 보세요.","q":"오즈의 마법사 We're Off to See the Wizard"}],"sheet":[{"k":"choice","q":"영화 「오즈의 마법사」에서 도로시가 처음 부르는 노래는?","o":["「무지개 너머」","「뇌가 있다면」","「마법사를 만나러 가요」"],"a":0},{"k":"match","q":"인물과 바라는 것을 이어 보세요.","l":["허수아비","양철 나무꾼","사자"],"r":["용기","뇌(생각하는 힘)","마음"],"a":"허수아비-뇌(생각하는 힘), 양철 나무꾼-마음, 사자-용기"},{"k":"write","q":"「무지개 너머」를 듣고 떠오른 느낌을 낱말 세 개로 써 보세요.","lines":1,"a":"(예) 잔잔해요, 꿈꾸는 것 같아요, 쓸쓸해요"},{"k":"box","q":"내가 꿈꾸는 ‘무지개 너머’의 나라를 그려 보세요.","mm":52},{"k":"write","q":"내가 도로시와 함께 노란 벽돌 길을 간다면 무엇을 바라는 노래를 부르고 싶나요? 그 까닭도 써 보세요.","lines":3,"a":"(예) 친구와 사이좋게 지내는 마음을 바라는 노래를 부르고 싶어요. 요즘 친구와 다투었기 때문이에요."}],"sum":["「오즈의 마법사」: 해럴드 알런 작곡 · 입 하버그 작사, <b>1939년 영화<\/b>로 가장 유명한 뮤지컬","캔자스는 갈색빛 흑백, 오즈는 색깔 화면 — 화면과 음악이 함께 바뀌어요","무지개 너머 · 노란 벽돌 길을 따라가요 · 뇌가 있다면 · 마법사를 만나러 가요","노래마다 인물의 바람(뇌 · 마음 · 용기 · 집)이 담겨 있어요"],"pics":{"colorscreen":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"64\" y1=\"8\" x2=\"78\" y2=\"22\"/><line x1=\"98\" y1=\"6\" x2=\"82\" y2=\"22\"/><rect x=\"16\" y=\"22\" width=\"128\" height=\"84\" rx=\"10\" fill=\"#B5763A\"/><rect x=\"26\" y=\"30\" width=\"80\" height=\"66\" rx=\"6\" fill=\"#9A9A9A\"/><path d=\"M66 30h34a6 6 0 0 1 6 6v54a6 6 0 0 1-6 6h-34z\" fill=\"#FFFDF8\"/><rect x=\"66\" y=\"31\" width=\"39\" height=\"10.8\" rx=\"0\" fill=\"#C8453A\" stroke=\"none\"/><rect x=\"66\" y=\"41.8\" width=\"39\" height=\"10.8\" rx=\"0\" fill=\"#E8873A\" stroke=\"none\"/><rect x=\"66\" y=\"52.6\" width=\"39\" height=\"10.8\" rx=\"0\" fill=\"#E7C36C\" stroke=\"none\"/><rect x=\"66\" y=\"63.4\" width=\"39\" height=\"10.8\" rx=\"0\" fill=\"#3E8E5E\" stroke=\"none\"/><rect x=\"66\" y=\"74.2\" width=\"39\" height=\"10.8\" rx=\"0\" fill=\"#3B6FB6\" stroke=\"none\"/><rect x=\"66\" y=\"85\" width=\"39\" height=\"10.8\" rx=\"0\" fill=\"#5B3A9E\" stroke=\"none\"/><rect x=\"26\" y=\"30\" width=\"80\" height=\"66\" rx=\"6\" fill=\"none\"/><line x1=\"66\" y1=\"30\" x2=\"66\" y2=\"96\" stroke-width=\"1.4\"/><path d=\"M36 44h20M34 56h24M38 68h16M34 80h22\" fill=\"none\" stroke-width=\"2\" stroke=\"#C8C8C8\"/><circle cx=\"124\" cy=\"44\" r=\"7\" fill=\"#7A4A22\"/><circle cx=\"124\" cy=\"64\" r=\"5\" fill=\"#7A4A22\"/><rect x=\"116\" y=\"78\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#2A2140\"/><rect x=\"30\" y=\"106\" width=\"14\" height=\"6\" rx=\"0\" fill=\"#7A4A22\"/><rect x=\"116\" y=\"106\" width=\"14\" height=\"6\" rx=\"0\" fill=\"#7A4A22\"/><\/g><\/svg>","filmmusical":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"48\" cy=\"32\" r=\"22\" fill=\"#B8BCC8\"/><circle cx=\"108\" cy=\"32\" r=\"22\" fill=\"#B8BCC8\"/><circle cx=\"48\" cy=\"32\" r=\"4\" fill=\"#2A2140\"/><circle cx=\"60\" cy=\"32\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"51.7\" cy=\"43.4\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"38.3\" cy=\"39.1\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"38.3\" cy=\"24.9\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"51.7\" cy=\"20.6\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"108\" cy=\"32\" r=\"4\" fill=\"#2A2140\"/><circle cx=\"120\" cy=\"32\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"111.7\" cy=\"43.4\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"98.3\" cy=\"39.1\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"98.3\" cy=\"24.9\" r=\"5\" fill=\"#FFFDF8\"/><circle cx=\"111.7\" cy=\"20.6\" r=\"5\" fill=\"#FFFDF8\"/><rect x=\"56\" y=\"58\" width=\"48\" height=\"8\" rx=\"1\" fill=\"#2A2140\"/><path d=\"M14 78q66-14 132 0v24q-66-14-132 0z\" fill=\"#2A2140\"/><rect x=\"18\" y=\"78.3\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"18\" y=\"96.3\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"37\" y=\"75.4\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"37\" y=\"93.4\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"56\" y=\"73.1\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"56\" y=\"91.1\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"75\" y=\"72\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"75\" y=\"90\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"94\" y=\"72.4\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"94\" y=\"90.4\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"113\" y=\"74.1\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"113\" y=\"92.1\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"132\" y=\"76.7\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><rect x=\"132\" y=\"94.7\" width=\"7\" height=\"3\" rx=\"0\" fill=\"#FFFDF8\" stroke=\"none\"/><ellipse cx=\"40\" cy=\"92\" rx=\"2.8\" ry=\"2.1\" fill=\"#E7C36C\"/><path d=\"M42.8 92V82.2q4.2 2.1 3.5 6.3\" fill=\"none\" stroke-width=\"1.6\" stroke=\"#E7C36C\"/><ellipse cx=\"80\" cy=\"88\" rx=\"2.8\" ry=\"2.1\" fill=\"#E7C36C\"/><path d=\"M82.8 88V78.2q4.2 2.1 3.5 6.3\" fill=\"none\" stroke-width=\"1.6\" stroke=\"#E7C36C\"/><ellipse cx=\"118\" cy=\"92\" rx=\"2.8\" ry=\"2.1\" fill=\"#E7C36C\"/><path d=\"M120.8 92V82.2q4.2 2.1 3.5 6.3\" fill=\"none\" stroke-width=\"1.6\" stroke=\"#E7C36C\"/><\/g><\/svg>","themesong":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"80,6 93,42 132,42 101,66 112,104 80,82 48,104 59,66 28,42 67,42\" fill=\"#E7C36C\"/><ellipse cx=\"74\" cy=\"66\" rx=\"9\" ry=\"7\" fill=\"#5B3A9E\"/><path d=\"M83 66V34q12 4 12 16\" fill=\"none\" stroke-width=\"3\"/><\/g><\/svg>","tornado":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><g stroke=\"#2A2140\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M20 14q60-14 120 0q-6 12-26 18q-4 14-18 20q-2 14-10 22q0 12-6 26q-4-12-4-22q-8-6-12-18q-18-6-24-20q-18-8-20-26z\" fill=\"#B8BCC8\"/><path d=\"M28 20q52 12 104 0M44 34q36 10 72 0M58 50q20 8 40 0M66 66q10 6 22 0M70 82q6 4 12 0\" fill=\"none\" stroke-width=\"1.4\"/><polygon points=\"126,70 140,58 154,70\" fill=\"#C8453A\"/><rect x=\"129\" y=\"70\" width=\"22\" height=\"18\" rx=\"0\" fill=\"#E7C36C\"/><rect x=\"136\" y=\"76\" width=\"8\" height=\"12\" rx=\"0\" fill=\"#7A4A22\"/><path d=\"M114 66q-6-6-2-12M118 92q-8 0-10-8\" fill=\"none\" stroke-width=\"1.4\"/><\/g><\/svg>"}};
@@ -2998,7 +3105,7 @@ window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":
     },
     cards: function (o) {
       return '<div class="mu-cards">' + o.items.map(function (it) {
-        return '<div class="mu-card' + (it.p ? ' haspic' : '') + '"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '>' + (it.p ? pic(it.p, it.t) : '') + '<b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.pq ? '<a class="mu-yt mu-ph" href="' + gim(it.pq) + '" target="_blank" rel="noopener">📷 사진 찾기</a>' : '') + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 찾아 듣기</a>' : '') + '</div>';
+        return '<div class="mu-card' + (it.p ? ' haspic' : '') + '"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '>' + (it.p ? pic(it.p, it.t) : '') + '<b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p>' + (it.snd ? '<button type="button" class="mu-snd" data-snd="' + it.snd + '">▶ 진짜 소리</button>' : '') + (it.pq ? '<a class="mu-yt mu-ph" href="' + gim(it.pq) + '" target="_blank" rel="noopener">📷 사진 찾기</a>' : '') + (it.q ? '<a class="mu-yt" href="' + yt(it.q) + '" target="_blank" rel="noopener">🔎 찾아 듣기</a>' : '') + '</div>';
       }).join('') + '</div>';
     },
     round: function (o) {
@@ -3154,7 +3261,7 @@ window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":
   var LIB = '../lib/three.min.js', T, loading = null, LIVE = [], seen = typeof WeakSet === 'function' ? new WeakSet() : null;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var M3D = { janggu: janggu, buk: buk, kkwaenggwari: kkwaenggwari, jing: jing, gayageum: gayageum, geomungo: geomungo, haegeum: haegeum, ajaeng: ajaeng,
-    daegeum: daegeum, sogeum: sogeum, danso: danso, piri: piri, taepyeongso: taepyeongso };
+    daegeum: daegeum, sogeum: sogeum, danso: danso, piri: piri, taepyeongso: taepyeongso, orch: orch };
 
   function lib(cb) {
     if (window.THREE) return cb();
@@ -3413,6 +3520,125 @@ window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":
     return { labels: [pin('서', p, 0.35, 1.8, 0), pin('동팔랑', p, 1.35, -1.25, 0)], floor: -1.6 };
   }
 
+  /* 오케스트라 자리(음악이론 20, 2026-12-16 밤): 무대 위 반원 자리 — 지휘자 앞 현악기, 그 뒤 목관, 금관, 맨 뒤 타악기(뒤로 갈수록 높은 단).
+     연주자를 누르면 그 악기, 지휘자를 누르면 모두 함께 소리(window.MUorch — 아래 소리 단추와 함께 씀). 소리 나는 무리는 빛나며 들썩임. */
+  function orch(g) {
+    var ORC = window.MUorch = window.MUorch || { hl: [] };
+    var CZ = 2.7, FAM = { str: 0xC98B4A, ww: 0x3E8E6B, br: 0xD4A325, pc: 0xC0503A },
+      wood = mat(0x8E5427, { roughness: 0.45 }), dark = mat(0x2A2140, { roughness: 0.7 }), skin = mat(0xE9C4A0, { roughness: 0.8 }),
+      gold = mat(0xE2B44A, { roughness: 0.28, metalness: 0.55 }), silver = mat(0xD8DCE4, { roughness: 0.25, metalness: 0.6 }),
+      black = mat(0x1E1A22, { roughness: 0.5 }), copper = mat(0xC7774A, { roughness: 0.3, metalness: 0.45 }), hide = mat(0xFFF6E2, { roughness: 0.85 }),
+      PL = [], cond = null;
+    function at(r, deg) { var a = deg * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r + CZ] }
+    function riser(r0, r1, h, a0, a1, c) {
+      var sh = new T.Shape(), A0 = (a0 - 90) * Math.PI / 180, A1 = (a1 - 90) * Math.PI / 180;
+      sh.absarc(0, 0, r1, A0, A1, false); sh.absarc(0, 0, r0, A1, A0, true);
+      var m = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 40 }), mat(c, { roughness: 0.7 }));
+      m.rotation.x = Math.PI / 2; m.position.set(0, h, CZ); g.add(m);
+    }
+    /* 연주자 한 명: 의자·몸·머리 + 악기 모양. sit=false면 서서 연주 */
+    function man(sec, ins, r, deg, y) {
+      var p = at(r, deg), w = new T.Group(), body = mat(FAM[sec], { roughness: 0.6 }), sit = !/cb|timp|bd|cym/.test(ins), b0 = sit ? 0.3 : 0.05;
+      w.position.set(p[0], y, p[1]);
+      if (sit) {
+        var seat = new T.Mesh(new T.BoxGeometry(0.3, 0.05, 0.28), dark); seat.position.y = 0.26; w.add(seat);
+        var back = new T.Mesh(new T.BoxGeometry(0.3, 0.3, 0.04), dark); back.position.set(0, 0.42, 0.13); w.add(back);
+        [[-0.12, -0.11], [0.12, -0.11], [-0.12, 0.11], [0.12, 0.11]].forEach(function (q) { var l = new T.Mesh(new T.CylinderGeometry(0.015, 0.015, 0.26, 6), dark); l.position.set(q[0], 0.13, q[1]); w.add(l) });
+      }
+      var tor = new T.Mesh(new T.CylinderGeometry(0.11, 0.15, 0.42, 14), body); tor.position.y = b0 + 0.24; w.add(tor);
+      var head = new T.Mesh(new T.SphereGeometry(0.105, 16, 12), skin); head.position.y = b0 + 0.56; w.add(head);
+      var hair = new T.Mesh(new T.SphereGeometry(0.108, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), black); hair.position.y = b0 + 0.575; hair.rotation.x = 0.25; w.add(hair);
+      if (!sit) { [-0.06, 0.06].forEach(function (x) { var l = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.3, 8), black); l.position.set(x, 0.18, 0); w.add(l) }); tor.position.y = 0.5; head.position.y = 0.82; hair.position.y = 0.835 }
+      var hy = head.position.y;
+      function add(geo, m, x, yy, z, rx, ry, rz) { var o = new T.Mesh(geo, m); o.position.set(x, yy, z); o.rotation.set(rx || 0, ry || 0, rz || 0); w.add(o); return o }
+      if (ins === 'vln' || ins === 'vla') {
+        var s = ins === 'vla' ? 1.15 : 1, v = add(new T.SphereGeometry(0.1, 14, 10), wood, -0.12, hy - 0.12, -0.08, 0, 0, 0.5); v.scale.set(0.75 * s, 0.4 * s, 1.15 * s);
+        add(new T.CylinderGeometry(0.006, 0.006, 0.42, 4), dark, 0.08, hy - 0.16, -0.16, 1.2, 0, 1.1);
+      } else if (ins === 'vc') {
+        var c = add(new T.SphereGeometry(0.16, 16, 12), wood, 0, 0.42, -0.2); c.scale.set(0.8, 1.45, 0.45);
+        add(new T.CylinderGeometry(0.012, 0.012, 0.36, 6), dark, 0, 0.78, -0.2);
+      } else if (ins === 'cb') {
+        var d = add(new T.SphereGeometry(0.2, 16, 12), wood, 0.08, 0.52, -0.2); d.scale.set(0.85, 1.75, 0.45);
+        add(new T.CylinderGeometry(0.014, 0.014, 0.5, 6), dark, 0.08, 1.06, -0.2);
+      } else if (ins === 'fl') add(new T.CylinderGeometry(0.014, 0.014, 0.5, 8), silver, 0.16, hy - 0.08, -0.1, 0, 0, Math.PI / 2 - 0.15);
+      else if (ins === 'ob' || ins === 'cl') { add(new T.CylinderGeometry(0.018, 0.03, 0.4, 8), black, 0, hy - 0.22, -0.2, 0.55) }
+      else if (ins === 'bn') add(new T.CylinderGeometry(0.035, 0.035, 0.75, 10), wood, 0.1, hy - 0.18, -0.12, 0.2, 0, -0.25);
+      else if (ins === 'hn') { add(new T.TorusGeometry(0.13, 0.03, 8, 24), gold, 0.12, hy - 0.3, -0.12, 0, 1.2); add(new T.ConeGeometry(0.08, 0.14, 14, 1, true), gold, 0.24, hy - 0.36, -0.02, 0, 0, -1.2) }
+      else if (ins === 'tp') { add(new T.CylinderGeometry(0.02, 0.02, 0.3, 8), gold, 0, hy - 0.04, -0.26, Math.PI / 2 - 0.2); add(new T.ConeGeometry(0.06, 0.1, 14, 1, true), gold, 0, hy - 0.08, -0.44, -Math.PI / 2 - 0.2) }
+      else if (ins === 'tb') { add(new T.CylinderGeometry(0.02, 0.02, 0.6, 8), gold, 0, hy - 0.12, -0.38, Math.PI / 2 - 0.3); add(new T.ConeGeometry(0.08, 0.14, 14, 1, true), gold, 0, hy - 0.2, -0.7, -Math.PI / 2 - 0.3) }
+      else if (ins === 'tu') { add(new T.CylinderGeometry(0.07, 0.11, 0.5, 14), gold, 0.02, 0.6, -0.18); add(new T.ConeGeometry(0.17, 0.2, 18, 1, true), gold, 0.02, 0.92, -0.18, Math.PI) }
+      else if (ins === 'timp') {
+        [[-0.36, -0.36, 0.3], [0, -0.48, 0.34], [0.36, -0.36, 0.3]].forEach(function (q) {
+          var k = add(new T.SphereGeometry(q[2], 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), copper, q[0], 0.62, q[1]); k.material.side = T.DoubleSide;
+          add(new T.CylinderGeometry(q[2], q[2], 0.02, 24), hide, q[0], 0.63, q[1]);
+          add(new T.CylinderGeometry(0.02, 0.02, 0.3, 6), dark, q[0], 0.17, q[1]);
+        });
+      } else if (ins === 'bd') {
+        add(new T.CylinderGeometry(0.34, 0.34, 0.24, 24), mat(0xF2E7D3, { roughness: 0.8 }), 0, 0.52, -0.38, 0, 0, Math.PI / 2);
+        add(new T.TorusGeometry(0.34, 0.025, 8, 28), mat(FAM.pc), 0.12, 0.52, -0.38, 0, Math.PI / 2); add(new T.TorusGeometry(0.34, 0.025, 8, 28), mat(FAM.pc), -0.12, 0.52, -0.38, 0, Math.PI / 2);
+      } else if (ins === 'cym') {
+        [-0.2, 0.2].forEach(function (x) { add(new T.CylinderGeometry(0.17, 0.17, 0.012, 24), gold, x, 0.75, -0.18, 0, 0, Math.PI / 2 + (x > 0 ? -0.3 : 0.3)) });
+      }
+      w.lookAt(0, y, CZ); /* 지휘자 쪽 보기 */
+      w.rotation.y += Math.PI;
+      w.userData.pick = { sec: sec, ins: ins }; w.userData.y = y; w.userData.mats = [body];
+      g.add(w); PL.push(w); return w;
+    }
+    /* 무대·단 */
+    var stage = new T.Mesh(new T.CylinderGeometry(6.6, 6.7, 0.18, 72, 1, false, Math.PI / 2, Math.PI), mat(0xC9955E, { roughness: 0.6 }));
+    stage.position.set(0, -0.09, CZ); g.add(stage);
+    var apron = new T.Mesh(new T.BoxGeometry(13.4, 0.18, 0.8), mat(0xC9955E, { roughness: 0.6 })); apron.position.set(0, -0.09, CZ + 0.4); g.add(apron);
+    riser(2.95, 3.85, 0.18, -52, 52, 0xB98450); riser(3.85, 4.85, 0.36, -62, 62, 0xAE7A47); riser(4.85, 6.0, 0.54, -50, 50, 0xA2703F);
+    /* 현악기: 앞 두 줄(왼쪽 바이올린 → 비올라 → 첼로, 오른쪽 끝 콘트라베이스) */
+    [['vln', -74], ['vln', -54], ['vln', -34], ['vln', -14], ['vla', 8], ['vla', 28], ['vc', 50], ['vc', 72]].forEach(function (q) { man('str', q[0], 1.75, q[1], 0) });
+    [['vln', -70], ['vln', -54], ['vln', -38], ['vln', -22], ['vla', -4], ['vla', 12], ['vc', 30], ['vc', 46], ['cb', 64], ['cb', 78]].forEach(function (q) { man('str', q[0], 2.5, q[1], 0) });
+    /* 목관: 플루트·오보에 / 클라리넷·바순 */
+    [['fl', -36], ['fl', -24], ['ob', -12], ['ob', 0], ['cl', 12], ['cl', 24], ['bn', 36], ['bn', 47]].forEach(function (q) { man('ww', q[0], 3.4, q[1], 0.18) });
+    /* 금관: 왼쪽 호른, 가운데 트럼펫, 오른쪽 트롬본·튜바 */
+    [['hn', -54], ['hn', -44], ['hn', -34], ['tp', -14], ['tp', -4], ['tp', 6], ['tb', 22], ['tb', 32], ['tb', 42], ['tu', 54]].forEach(function (q) { man('br', q[0], 4.35, q[1], 0.36) });
+    /* 타악기: 큰북 · 팀파니 · 심벌즈 */
+    man('pc', 'bd', 5.45, -26, 0.54); man('pc', 'timp', 5.45, 0, 0.54); man('pc', 'cym', 5.45, 26, 0.54);
+    /* 지휘자: 지휘대 위, 관객을 등지고 섬 */
+    cond = new T.Group(); cond.position.set(0, 0, CZ);
+    var pod = new T.Mesh(new T.BoxGeometry(0.62, 0.2, 0.62), mat(0x6B3F86, { roughness: 0.55 })); pod.position.y = 0.1; cond.add(pod);
+    var cb2 = mat(0x2A2140, { roughness: 0.55 });
+    [-0.07, 0.07].forEach(function (x) { var l = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 0.36, 8), black); l.position.set(x, 0.38, 0); cond.add(l) });
+    var ct = new T.Mesh(new T.CylinderGeometry(0.13, 0.17, 0.5, 14), cb2); ct.position.y = 0.8; cond.add(ct);
+    var ch = new T.Mesh(new T.SphereGeometry(0.12, 16, 12), skin); ch.position.y = 1.16; cond.add(ch);
+    var chh = new T.Mesh(new T.SphereGeometry(0.124, 16, 8, 0, Math.PI * 2, 0, Math.PI / 1.6), black); chh.position.y = 1.17; chh.rotation.x = -0.3; cond.add(chh);
+    var arm = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.4, 8), cb2); arm.position.set(0.2, 1.0, -0.12); arm.rotation.set(-0.9, 0, -0.5); cond.add(arm);
+    var baton = new T.Mesh(new T.CylinderGeometry(0.006, 0.01, 0.38, 6), mat(0xFFFFFF)); baton.position.set(0.3, 1.2, -0.36); baton.rotation.set(-1.0, 0, -0.4); cond.add(baton);
+    cond.userData.pick = { sec: 'all' }; g.add(cond);
+
+    /* 소리 나는 동안 빛나고 들썩이기 */
+    var on = null, sts = [];
+    function hi(x) {
+      on = x;
+      PL.forEach(function (w) {
+        var p = w.userData.pick, lit = x && (x.sec === 'all' || (p.sec === x.sec && (!x.ins || x.ins === p.ins)));
+        w.userData.lit = !!lit; w.userData.mats[0].emissive.setHex(lit ? FAM[p.sec] : 0); w.userData.mats[0].emissiveIntensity = lit ? 0.9 : 0; w.scale.setScalar(lit ? 1.12 : 1);
+        if (!lit) w.position.y = w.userData.y;
+      });
+      sts.forEach(function (o) { o.st.dirty = true; o.st.anim = x ? bob : null; o.kick() });
+    }
+    function bob(now) {
+      var t = now / 1000;
+      PL.forEach(function (w, i) { if (w.userData.lit) w.position.y = w.userData.y + Math.abs(Math.sin(t * 5 + i * 0.7)) * 0.05 });
+      baton.rotation.z = -0.4 + Math.sin(t * 4) * 0.35;
+      return !!on;
+    }
+    ORC.hl.push(hi);
+    return {
+      labels: [['현악기', at(2.1, -48)[0], 1.05, at(2.1, -48)[1]], ['목관악기', 0, 1.25, at(3.4, 0)[1]], ['금관악기', at(4.35, -44)[0], 1.5, at(4.35, -44)[1]],
+        ['타악기', 0, 1.75, at(5.45, 0)[1]], ['지휘자', 0, 1.55, CZ]],
+      floor: null, cam: [0, 5.6, 9.4], look: [0, 0.35, -0.35], spin: false, ry: 0, rx: 0, ryLim: 0.7, rxLim: [-0.15, 0.25],
+      hint: '누르면 소리 · 끌어서 돌려 보기',
+      fov: function (a) { return Math.max(28, 2 * Math.atan(Math.tan(23.5 * Math.PI / 180) / a) * 180 / Math.PI) }, /* 좁은 화면에서도 양 끝이 보이게 */
+      pick: function (p) { if (ORC.play) ORC.play(p.sec, p.ins) },
+      live: function (st, kick) { sts.push({ st: st, kick: kick }) }
+    };
+  }
+
   function shadow(y) {
     var c = document.createElement('canvas'); c.width = c.height = 64;
     var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 32);
@@ -3421,21 +3647,30 @@ window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":
     m.rotation.x = -Math.PI / 2; m.position.y = y; return m;
   }
 
+  /* 그리는 판(WebGL)은 쪽 전체에서 하나만 만들어 함께 씀: 브라우저가 한 쪽에 여는 WebGL 판 수에 한도가 있어(휴대폰은 더 적음)
+     그림마다 하나씩 열면 국악기 13개 쪽에서 먼저 연 그림이 하얗게 사라짐. 각 그림 칸에는 보통 캔버스를 두고 그린 결과를 옮겨 그림. */
+  var R = null;
+  function rend() {
+    if (R) return R;
+    try { R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' }) } catch (e) { return null }
+    if (!R.getContext()) { R = null; return null }
+    R.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R = null; LIVE.forEach(function (st) { st.dirty = true }) });
+    return R;
+  }
   function mount(box) {
-    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r;
-    try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
-    if (!r.getContext()) return;
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var k = box.getAttribute('data-k'), cv = document.createElement('canvas'), r = rend(), c2 = cv.getContext('2d');
+    if (!r || !c2) return;
     var sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 4 / 3, 0.1, 50), g = new T.Group();
     sc.add(new T.HemisphereLight(0xFFFFFF, 0xCDB8F0, 2.3));
     var sun = new T.DirectionalLight(0xFFFFFF, 2.5); sun.position.set(-3, 5, 4); sc.add(sun);
     var back = new T.DirectionalLight(0xFFE9C4, 0.8); back.position.set(4, 2, -3); sc.add(back);
-    var info = M3D[k](g); sc.add(g); sc.add(shadow(info.floor));
-    cam.position.set(1.5, 2.9, 10.6); cam.lookAt(0, -0.3, 0);
+    var info = M3D[k](g); sc.add(g); if (info.floor != null) sc.add(shadow(info.floor));
+    var cp = info.cam || [1.5, 2.9, 10.6], lk = info.look || [0, -0.3, 0]; cam.position.set(cp[0], cp[1], cp[2]); cam.lookAt(lk[0], lk[1], lk[2]);
     var tags = info.labels.map(function (l) { var s = document.createElement('span'); s.className = 'p3-tag'; s.textContent = l[0]; box.appendChild(s); return { el: s, p: new T.Vector3(l[1], l[2], l[3]) } });
-    var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = '↔ 끌어서 돌려 보기'; box.appendChild(hint);
+    var hint = document.createElement('span'); hint.className = 'p3-hint'; hint.textContent = info.hint || '↔ 끌어서 돌려 보기'; box.appendChild(hint);
     box.insertBefore(cv, box.firstChild); box.classList.add('is3d');
-    var st = { box: box, r: r, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm, ry: -0.35, rx: 0.08, w: 0, h: 0, last: 0, dirty: true };
+    var st = { box: box, cv: cv, c2: c2, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm && info.spin !== false, ry: info.ry == null ? -0.35 : info.ry, rx: info.rx == null ? 0.08 : info.rx, w: 0, h: 0, last: 0, dirty: true, anim: null, fov: info.fov };
+    var yl = info.ryLim || 99, xl = info.rxLim || [-0.45, 0.6];
     g.rotation.set(st.rx, st.ry, 0);
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, ry: st.ry, rx: st.rx, id: e.pointerId, moved: false } });
@@ -3444,23 +3679,40 @@ window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
       if (!drag.moved) { drag.moved = true; try { cv.setPointerCapture(e.pointerId) } catch (er) {} st.spin = false; hint.style.opacity = 0; box.classList.add('grab') }
-      st.ry = drag.ry + dx * 0.012; st.rx = Math.max(-0.45, Math.min(0.6, drag.rx + dy * 0.008)); st.dirty = true; kick(st);
+      st.ry = Math.max(-yl, Math.min(yl, drag.ry + dx * 0.012)); st.rx = Math.max(xl[0], Math.min(xl[1], drag.rx + dy * 0.008)); st.dirty = true; kick(st);
     });
-    var up = function () { drag = null; box.classList.remove('grab') };
+    /* 누를 수 있는 입체 그림(오케스트라): 끌지 않고 누르면 그 자리의 물체를 info.pick에 알려 줌 */
+    function hit(e) {
+      var rc = cv.getBoundingClientRect(), v = new T.Vector2((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1), ray = new T.Raycaster();
+      g.updateMatrixWorld(); ray.setFromCamera(v, cam); var h = ray.intersectObjects(g.children, true);
+      for (var i = 0; i < h.length; i++) { var o = h[i].object; while (o && !o.userData.pick) o = o.parent; if (o) return o.userData.pick }
+      return null;
+    }
+    if (info.pick) cv.addEventListener('pointermove', function (e) { if (!drag && e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'pointer' : '' });
+    var up = function (e) {
+      if (drag && drag.moved) box._drag = Date.now();
+      else if (drag && info.pick && e && e.type === 'pointerup') { var p = hit(e); if (p) info.pick(p) }
+      drag = null; box.classList.remove('grab');
+    };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    if (info.live) info.live(st, function () { kick() });
     LIVE.push(st); vis.observe(box); kick(st);
   }
 
   function size(st) {
-    var w = st.box.clientWidth, h = st.box.querySelector('canvas').clientHeight;
-    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.r.setSize(w, h, false); st.cam.aspect = w / h; st.cam.fov = w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
+    var w = st.box.clientWidth, h = st.cv.clientHeight, pr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w && h && (w !== st.w || h !== st.h)) { st.w = w; st.h = h; st.cv.width = Math.round(w * pr); st.cv.height = Math.round(h * pr); st.cam.aspect = w / h; st.cam.fov = st.fov ? st.fov(w / h) : w / h < 1.25 ? 36 : 28; st.cam.updateProjectionMatrix(); st.dirty = true }
   }
   function draw(st, now) {
     size(st);
     if (st.spin) { st.ry += Math.min(now - (st.last || now), 50) * 0.00035; st.dirty = true }
+    if (st.anim) { if (st.anim(now) === false) st.anim = null; st.dirty = true }
     st.last = now;
     if (!st.dirty) return;
-    st.g.rotation.set(st.rx, st.ry, 0); st.r.render(st.sc, st.cam); st.dirty = false;
+    var r = rend(); if (!r || !st.w) return;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(st.w, st.h, false);
+    st.g.rotation.set(st.rx, st.ry, 0); r.render(st.sc, st.cam); st.dirty = false;
+    st.c2.clearRect(0, 0, st.cv.width, st.cv.height); st.c2.drawImage(r.domElement, 0, 0, st.cv.width, st.cv.height);
     st.g.updateMatrixWorld();
     st.tags.forEach(function (t) {
       var v = t.p.clone().applyMatrix4(st.g.matrixWorld).project(st.cam);
@@ -3472,8 +3724,8 @@ window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":
   function loop(now) {
     raf = 0; var more = false;
     LIVE = LIVE.filter(function (st) {
-      if (!document.body.contains(st.box)) { st.r.dispose(); st.r.forceContextLoss && st.r.forceContextLoss(); return false }
-      if (st.on && !document.hidden) { draw(st, now); if (st.spin) more = true }
+      if (!document.body.contains(st.box)) return false;
+      if (st.on && !document.hidden) { draw(st, now); if (st.spin || st.anim) more = true }
       return true;
     });
     if (more) kick();
@@ -3495,6 +3747,121 @@ window.MT={"no":"12","slug":"wizard-of-oz","area":"뮤지컬","ico":"🎶","gr":
   if (window.MutationObserver) new MutationObserver(function () { scan() }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('visibilitychange', function () { LIVE.forEach(function (st) { st.last = 0; st.dirty = true }); kick() });
   window.addEventListener('resize', kick);
+})();
+
+// 악기 카드 크게 보기(2026-12-16): 그림 있는 카드를 누르면 가운데에 크게 떠요
+(function () {
+  var ov = null, last = null;
+  function close() { if (!ov) return; ov.remove(); ov = null; document.body.classList.remove('mu-popon'); if (last) try { last.focus() } catch (e) {} }
+  function open(card) {
+    close(); last = card;
+    var sv = card.querySelector('.mu-pic>svg'), pc = card.querySelector('.mu-pic');
+    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic'; body.style.cssText = card.getAttribute('style') || '';
+    var html = '';
+    if (sv) html += '<span class="mu-pic" data-k="' + pc.getAttribute('data-k') + '" role="img" aria-label="' + (pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>';
+    [].forEach.call(card.children, function (c) { if (!c.classList.contains('mu-pic')) html += c.outerHTML });
+    body.innerHTML = html;
+    ov = document.createElement('div'); ov.className = 'mu-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var t = card.querySelector('b'); ov.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'mu-popx'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
+    body.insertBefore(x, body.firstChild); ov.appendChild(body); document.body.appendChild(ov);
+    document.body.classList.add('mu-popon'); x.onclick = close;
+    ov.addEventListener('click', function (e) { if (e.target === ov) close() });
+    x.focus();
+  }
+  function prep() {
+    document.querySelectorAll('.mu-card.haspic:not([data-pop])').forEach(function (c) {
+      if (c.closest('#slides') || c.closest('.mu-pop')) return;
+      c.setAttribute('data-pop', '1'); c.tabIndex = 0; c.setAttribute('role', 'button');
+      var t = c.querySelector('b'); c.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.mu-card[data-pop]'); if (!c || e.target.closest('a, button')) return;
+    var pc = c.querySelector('.mu-pic'); if (pc && pc._drag && Date.now() - pc._drag < 500) return;
+    open(c);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ov && e.key === 'Escape') { close(); return }
+    var c = document.activeElement; if (c && c.matches && c.matches('.mu-card[data-pop]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c) }
+  });
+  prep(); if (window.MutationObserver) new MutationObserver(prep).observe(document.body, { childList: true, subtree: true });
+})();
+
+// 오케스트라 진짜 소리(2026-12-16 밤): 악기 무리 단추(음악이론 20 자리 그림 밑) · 서양 악기 카드의 ▶ 진짜 소리(19). 녹음은 VSCO 2 CE(CC0, ../lib/orch/)
+(function () {
+  if (!window.MU || !MU.inst) return;
+  var ORC = window.MUorch = window.MUorch || { hl: [] };
+  var NAME = { vln: '바이올린', vla: '비올라', vc: '첼로', cb: '콘트라베이스', hp: '하프', fl: '플루트', ob: '오보에', cl: '클라리넷', bn: '바순', hn: '호른', tp: '트럼펫', tb: '트롬본', tu: '튜바',
+    timp: '팀파니', bd: '큰북', sn: '작은북', cym: '심벌즈', tri: '트라이앵글', xy: '실로폰' };
+  var SEC = { str: ['현악기', ['vln', 'vla', 'vc', 'cb']], ww: ['목관악기', ['fl', 'ob', 'cl', 'bn']], br: ['금관악기', ['hn', 'tp', 'tb', 'tu']], pc: ['타악기', ['timp', 'bd', 'cym', 'tri']] };
+  var SEMI = { vln: 2, vc: -2, cb: 1, ob: -2, tp: -2 }; /* 함께 울릴 때 바장조 화음(파·라·도)이 되도록 반음 옮김 */
+  var OF = {}; Object.keys(SEC).forEach(function (s) { SEC[s][1].forEach(function (k) { OF[k] = s }) });
+  function tune(sec) {
+    var ks = SEC[sec][1], L = [], t = ks.length * 1.05 + 0.15;
+    ks.forEach(function (k, i) { L.push({ k: k, at: i * 1.05, dur: 0.95, semi: SEMI[k] || 0, sec: sec, ins: k, name: NAME[k] }) });
+    if (sec === 'pc') L.push({ k: 'timp', at: t, dur: 2.4, vol: 0.8, sec: sec, name: '타악기 모두 함께' }, { k: 'bd', at: t, vol: 0.6 }, { k: 'cym', at: t, dur: 2.6, vol: 0.45 });
+    else ks.forEach(function (k, i) { L.push({ k: k, at: t, dur: 2.6, vol: 0.45, semi: SEMI[k] || 0, sec: sec, name: i ? '' : SEC[sec][0] + ' 모두 함께' }) });
+    return L;
+  }
+  function all() {
+    var L = [{ k: 'timp', at: 0, dur: 2.8, vol: 0.75, sec: 'all', name: '오케스트라 모두 함께' }, { k: 'cym', at: 0, dur: 2.8, vol: 0.35 }];
+    ['str', 'ww', 'br'].forEach(function (s) { SEC[s][1].forEach(function (k) { L.push({ k: k, at: 0, dur: 2.8, vol: 0.27, semi: SEMI[k] || 0 }) }) });
+    return L;
+  }
+  var cur = null;
+  function show(x, btn) {
+    if (x && !x.name) return;
+    document.querySelectorAll('.orch-now').forEach(function (e) { e.textContent = x ? '지금 소리: ' + x.name : '' });
+    ORC.hl.forEach(function (f) { f(x || null) });
+    if (!x && cur) { cur.classList.remove('on'); cur = null }
+  }
+  function go(L, btn) {
+    if (cur) cur.classList.remove('on');
+    cur = btn || null; if (cur) cur.classList.add('on');
+    MU.inst(L, function (x) { show(x) });
+  }
+  /* 3D 그림에서 누른 연주자(ins) 하나, 또는 무리 전체 */
+  ORC.play = function (sec, ins, btn) {
+    if (sec === 'all') return go(all(), btn);
+    if (ins) return go([{ k: ins, at: 0, dur: 2.4, sec: sec, ins: ins, name: NAME[ins] }], btn);
+    go(tune(sec), btn);
+  };
+  function snd(key) {
+    if (key === 'perc') return [{ k: 'sn', at: 0, dur: 0.8, name: '작은북' }, { k: 'bd', at: 0.85, dur: 0.8, name: '큰북' }, { k: 'cym', at: 1.7, dur: 1.3, name: '심벌즈' }, { k: 'tri', at: 3.0, dur: 2, name: '트라이앵글' }];
+    return [{ k: key, at: 0, dur: 2.6, name: NAME[key] }];
+  }
+
+  /* 음악이론 20: 납작한 자리 그림 위에 입체 그림 칸, 밑에 무리별 소리 단추 */
+  document.querySelectorAll('.orch').forEach(function (o) {
+    var box = document.createElement('div'); box.className = 'mu-pic orch3d'; box.setAttribute('data-k', 'orch');
+    box.setAttribute('role', 'img'); box.setAttribute('aria-label', '오케스트라 자리 입체 그림: 지휘자 앞부터 현악기, 목관악기, 금관악기, 타악기');
+    if (window.WebGLRenderingContext && window.IntersectionObserver) {
+      o.parentNode.insertBefore(box, o);
+      /* 입체 그림을 못 그리면(WebGL 판을 못 열거나 three.js를 못 불러옴) 빈 칸을 거두고 납작한 그림만 둠 */
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { if (!box.classList.contains('is3d')) box.remove() }, 9000) } });
+      io.observe(box);
+    }
+    var row = document.createElement('div'); row.className = 'orch-btns'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', '악기 무리 진짜 소리 듣기');
+    row.innerHTML = [['str', '바이올린·비올라·첼로·콘트라베이스'], ['ww', '플루트·오보에·클라리넷·바순'], ['br', '호른·트럼펫·트롬본·튜바'], ['pc', '팀파니·큰북·심벌즈·트라이앵글'], ['all', '지휘자 손짓에 맞춰 다 같이']].map(function (q) {
+      return '<button type="button" class="orch-b o-' + q[0] + '" data-sec="' + q[0] + '"><b>▶ ' + (q[0] === 'all' ? '모두 함께' : SEC[q[0]][0]) + '</b><span>' + q[1] + '</span></button>';
+    }).join('');
+    var now = document.createElement('p'); now.className = 'orch-now'; now.setAttribute('aria-live', 'polite');
+    o.parentNode.insertBefore(now, o.nextSibling); o.parentNode.insertBefore(row, o.nextSibling);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.orch-b, .mu-snd'); if (!b) return;
+    if (b.classList.contains('on')) { MU.stop(); show(null); return }
+    if (b.classList.contains('orch-b')) return ORC.play(b.getAttribute('data-sec'), null, b);
+    var k = b.getAttribute('data-snd');
+    if (k === 'pno') {
+      MU.stop(); if (cur) cur.classList.remove('on'); cur = null;
+      [60, 64, 67, 72].forEach(function (m, i) { setTimeout(function () { MU.playMidi(m, i < 3 ? 0.5 : 1.4) }, i * 380) });
+      setTimeout(function () { [60, 64, 67].forEach(function (m) { MU.playMidi(m, 1.6) }) }, 1600);
+      return;
+    }
+    go(snd(k), b);
+  });
 })();
 </script>
 <a id="hj-home" href="../../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
@@ -3557,18 +3924,20 @@ html:not(#hjm) body main>div.mu-top{
  background-image:radial-gradient(ellipse 60% 90% at 50% 120%,rgba(231,195,108,.2),transparent 100%);
  box-shadow:inset 0 -5px 0 rgba(231,195,108,.55),0 14px 30px -18px rgba(31,22,52,.6)}
 html:not(#hjm) body main>div.mu-top .mu-b{min-height:44px}
-html:not(#hjm) body main>div.mu-top>.mu-b.go{background:var(--mz-gold)!important;border-color:var(--mz-gold)!important;color:#1F1634!important;font-size:16px!important;padding:8px 18px!important;box-shadow:0 6px 16px -8px rgba(231,195,108,.8)}
+/* 위쪽 버튼(2026-12-16 유리 막대): 알약 모양 대신 둥근 네모, 활동지 버튼 셋은 반투명 한 줄 막대 */
+html:not(#hjm) body main>div.mu-top>.mu-b.go{background:linear-gradient(180deg,#F3D58A,#E2B85A)!important;border:0!important;color:#1F1634!important;font-size:16px!important;font-weight:800!important;border-radius:12px!important;min-height:48px;padding:0 22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -6px rgba(226,184,90,.7)}
 html:not(#hjm) body main>div.mu-top>.mu-b.go:hover{filter:brightness(1.06)}
-html:not(#hjm) body main>div.mu-top .mu-pg{border:1.5px dashed rgba(231,195,108,.5)!important;background:rgba(255,255,255,.03)}
-html:not(#hjm) body main>div.mu-top .mu-pg>b{color:#EADFC2!important}
-html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{background:rgba(255,255,255,.07)!important;border:1.5px solid rgba(255,247,230,.32)!important;color:var(--mz-cream)!important;font-size:15px!important}
-html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:focus-visible{border-color:var(--mz-gold)!important;background:rgba(231,195,108,.14)!important}
+html:not(#hjm) body main>div.mu-top .mu-pg{border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.06)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px!important;padding:4px!important;gap:0!important;min-height:48px;box-sizing:border-box}
+html:not(#hjm) body main>div.mu-top .mu-pg>b{display:inline-flex;align-items:center;height:24px;font-size:13px!important;font-weight:700;color:rgba(255,247,230,.6)!important;padding:0 12px 0 10px;margin:0;border-right:1px solid rgba(255,255,255,.14)}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{background:transparent!important;border:0!important;border-radius:10px!important;color:var(--mz-cream)!important;font-size:15px!important;font-weight:700!important;min-height:40px;padding:0 14px!important}
+html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjm) body main>div.mu-top .mu-pg .mu-b:focus-visible{background:rgba(255,255,255,.1)!important;color:#fff!important}
 html:not(#hjm) body main>div.mu-top .mu-b:focus-visible{outline:3px solid var(--mz-gold);outline-offset:2px}
 
-/* ---------- 차례 막대(좁은 화면) ---------- */
-html:not(#hjm) body :where(main,#slides) nav.mu-toc{border-bottom:1px solid var(--mz-line);background:color-mix(in srgb,var(--mz-page) 94%,transparent)}
-html:not(#hjm) body :where(main,#slides) nav.mu-toc a{background:var(--mz-paper);border:1.5px solid var(--mz-line2);color:var(--mz-ink);border-radius:10px;font-size:15px;padding:5px 12px}
-html:not(#hjm) body :where(main,#slides) nav.mu-toc a.on{background:var(--mz-stage);border-color:var(--mz-stage);color:var(--mz-cream)}
+/* 차례 막대(2026-12-16 유리 막대와 맞춤): 칸 테두리 없이 글자만, 지금 보는 곳은 금색 밑줄 */
+html:not(#hjm) body :where(main,#slides) nav.mu-toc{gap:28px;padding:0 4px;border-bottom:1.5px solid var(--mz-line);background:color-mix(in srgb,var(--mz-page) 94%,transparent)}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1.5px;color:var(--mz-soft);font-size:15px;padding:13px 2px 11px;transition:color .15s,border-color .15s}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a:hover{color:var(--mz-ink)}
+html:not(#hjm) body :where(main,#slides) nav.mu-toc a.on{background:transparent;color:var(--mz-ink);border-bottom-color:var(--mz-gold)}
 
 /* ---------- 막(단원) ---------- */
 html:not(#hjm) body main>section[id^="s"]{counter-increment:mzact;margin:38px 0 0}
@@ -3699,6 +4068,9 @@ html:not(#hjm)[data-theme="dark"] body :where(main,#slides) article.mu-sec{backg
 
 /* ---------- 휴대폰 ---------- */
 @media (max-width:620px){
+ html:not(#hjm) body :where(main,#slides) nav.mu-toc{gap:18px}
+ html:not(#hjm) body main>div.mu-top .mu-pg .mu-b{padding:0 10px!important;font-size:14px!important}
+ html:not(#hjm) body main>div.mu-top .mu-pg>b{padding:0 8px 0 6px}
  html:not(#hjm) body main>:is(p.mu-area,h1,p.ls-by,p.sub,div.mu-top){padding-left:18px!important;padding-right:18px!important}
  html:not(#hjm) body main>p.mu-area{border-radius:18px 18px 0 0;padding-top:36px!important;font-size:14px!important;background-size:24px 22px,24px 24px,100% 11px,100% 11px,100% 100%}
  html:not(#hjm) body main>div.mu-top{border-radius:0 0 18px 18px;padding-bottom:20px!important}

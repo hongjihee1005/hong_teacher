@@ -224,7 +224,7 @@ var MU = (function () {
     else if (sym === '더러러러') { for (var i = 0; i < 4; i++) deok(t + i * beat / 4, .55) }
   }
   function click(t, strong) { var a = ctx(); if (!a) return; drum(t, strong ? 1500 : 1000, strong ? 1200 : 800, .05, strong ? .5 : .3) }
-  function stop() { pwait = []; playing.forEach(function (o) { try { o.stop() } catch (e) { } }); playing = []; clearTimers() }
+  function stop() { otok++; pwait = []; playing.forEach(function (o) { try { o.stop() } catch (e) { } }); playing = []; clearTimers() }
   var timers = [];
   function clearTimers() { timers.forEach(clearTimeout); timers = []; document.querySelectorAll('.mu-staff .nt.on, .mu-staff .nt.on2').forEach(function (e) { e.classList.remove('on', 'on2') }) }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)) }
@@ -259,7 +259,38 @@ var MU = (function () {
     if (mode === 2) for (var k = 0; k < (o.delay || 8); k++) click(st + k * beat, k % per === 0);
     if (mode === 2 || mode === 'all') play({ n: o.n, key: o.key, bpm: o.bpm, el: o.el, keep: true, start: st + d, cls: 'on2', vol: mode === 'all' ? .85 : 1 });
   }
+  /* 오케스트라 악기 소리(2026-12-16 밤): 진짜 악기 녹음(VSCO 2 Community Edition, CC0 — common/lib/orch/)을 누를 때 처음 한 번 받아 둠.
+     list = [{k:'vln', at:초, semi:반음 옮김, vol, dur}] — onStep(x)는 소리마다 시작할 때, 끝나면 onStep(null). 못 받으면 조용히 넘어감. */
+  var ORCH = {}, ofetch = {}, otok = 0;
+  function orchGet(k) {
+    var a = ctx();
+    if (!ofetch[k]) ofetch[k] = (!a || !window.fetch || !window.Promise) ? null : fetch('../lib/orch/' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : null }).then(function (b) {
+      return b && new Promise(function (ok) { a.decodeAudioData(b, function (x) { ORCH[k] = x; ok(x) }, function () { ok(null) }) });
+    }, function () { return null });
+    return ofetch[k];
+  }
+  function inst(list, onStep) {
+    stop(); var a = ctx(); if (!a || !window.Promise) return false;
+    var tok = otok, keys = [];
+    list.forEach(function (x) { if (keys.indexOf(x.k) < 0) keys.push(x.k) });
+    Promise.all(keys.map(orchGet)).then(function () {
+      if (tok !== otok) return;
+      var t0 = a.currentTime + .05, end = 0;
+      list.forEach(function (x) {
+        var b = ORCH[x.k]; if (!b) return;
+        var s = a.createBufferSource(), g = a.createGain(), r = Math.pow(2, (x.semi || 0) / 12), t = t0 + (x.at || 0),
+          d = Math.min(x.dur || 9, b.duration / r), v = x.vol == null ? 1 : x.vol;
+        s.buffer = b; s.playbackRate.value = r;
+        g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + Math.max(.05, d - .3)); g.gain.linearRampToValueAtTime(0.0001, t + d);
+        s.connect(g); g.connect(master); s.start(t); s.stop(t + d + .02); playing.push(s);
+        end = Math.max(end, t + d);
+        if (onStep) later(function () { onStep(x) }, (t - a.currentTime) * 1000);
+      });
+      if (onStep) later(function () { onStep(null) }, (end - a.currentTime) * 1000 + 60);
+    });
+    return true;
+  }
   function playMidi(m, dur) { whenPiano(function () { tone(m, ctx().currentTime + .02, dur || .6) }) }
-  if (window.fetch && window.Promise) window.addEventListener('load', function () { setTimeout(pianoFetch, 1200) });
-  return { pianoState: function () { return [pstate, Object.keys(PIANO).length] }, staff: staff, play: play, round: round, stop: stop, playMidi: playMidi, janggu: janggu, click: click, ctx: ctx, tokens: tokens, parsePitch: parsePitch, midi: midi, gyeName: gyeName, eumName: eumName, GYE: GYE, EUM: EUM, EN: EN, esc: esc, later: later };
+  if (window.fetch && window.Promise) window.addEventListener('load', function () { if (document.querySelector('[data-wid]')) setTimeout(pianoFetch, 1200) });
+  return { inst: inst, orchGet: orchGet, pianoState: function () { return [pstate, Object.keys(PIANO).length] }, staff: staff, play: play, round: round, stop: stop, playMidi: playMidi, janggu: janggu, click: click, ctx: ctx, tokens: tokens, parsePitch: parsePitch, midi: midi, gyeName: gyeName, eumName: eumName, GYE: GYE, EUM: EUM, EN: EN, esc: esc, later: later };
 })();
