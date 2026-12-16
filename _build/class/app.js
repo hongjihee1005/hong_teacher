@@ -413,11 +413,14 @@ const WKE={};
    출입증은 이 탭에만(sessionStorage 'hj-class-ctok', 1시간) — 지나면 읽어 둔 일정은 그대로 보이고 '⟳ 새로 읽기'(누를 때 구글 창)로 다시 읽음.
    '내 캘린더'(primary) 일정은 선생님 자기 일정이라 '내 업무'로 보고, 휴일·공유 캘린더는 학교 업무 쪽(낱말이 들면 내 업무)(workMine). 구글 클라우드에서 Google Calendar API를 켜야 함. calendar.readonly는 구글이 '민감한 범위'로 봐서
    검토 전에는 '확인되지 않은 앱' 화면이 나오고, 검토 전 허락한 사용자 수는 100명까지. */
-const CSCOPE='https://www.googleapis.com/auth/calendar.readonly';
-const CT={tok:'',exp:0,err:''};
-try{const t=JSON.parse(sessionStorage.getItem('hj-class-ctok')||'null');if(t&&t.exp>Date.now()){CT.tok=t.tok;CT.exp=t.exp}}catch(e){}
+/* 구글 할 일(2026-12-16 선생님 요청: 캘린더에서 동그라미가 붙은 '할 일'이 안 보임 — 할 일은 캘린더 일정이 아니라 Tasks API로 따로 읽음):
+   같은 로그인에 '할 일 보기'(tasks.readonly)도 함께 받음. 허락하지 않으면 캘린더만 읽음. 할 일은 목록마다 C.list에 {id:'@t:<목록 id>',task:1}로 넣고(처음엔 켜짐) 마감 날짜(시각은 API가 주지 않음)로 둠, '내 업무'로 봄, 한 일은 ok.
+   구글 클라우드에서 Google Tasks API를 켜야 함. */
+const CAL_S='https://www.googleapis.com/auth/calendar.readonly',TSCOPE='https://www.googleapis.com/auth/tasks.readonly',CSCOPE=CAL_S+' '+TSCOPE;
+const CT={tok:'',exp:0,err:'',tk:false};
+try{const t=JSON.parse(sessionStorage.getItem('hj-class-ctok')||'null');if(t&&t.exp>Date.now()){CT.tok=t.tok;CT.exp=t.exp;CT.tk=!!t.tk}}catch(e){}
 let cTok=null;
-function ctokKeep(){try{CT.tok?sessionStorage.setItem('hj-class-ctok',JSON.stringify({tok:CT.tok,exp:CT.exp})):sessionStorage.removeItem('hj-class-ctok')}catch(e){}}
+function ctokKeep(){try{CT.tok?sessionStorage.setItem('hj-class-ctok',JSON.stringify({tok:CT.tok,exp:CT.exp,tk:CT.tk})):sessionStorage.removeItem('hj-class-ctok')}catch(e){}}
 const calTokOk=()=>!!CT.tok&&Date.now()<CT.exp;
 function wcal(){const W=DB.work;if(!W.cal||typeof W.cal!=='object')W.cal={on:false,list:[],cache:{at:0,items:[]}};const C=W.cal;
  if(!Array.isArray(C.list))C.list=[];if(!C.cache||!Array.isArray(C.cache.items))C.cache={at:0,items:[]};
@@ -427,14 +430,15 @@ const calKey=x=>x.cid+'|'+(x.eid||x.d+'|'+x.t);
 function calToken(){return loadGis().then(()=>new Promise((ok,no)=>{
  if(!cTok)cTok=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:CSCOPE,callback:()=>{}});
  cTok.callback=r=>{if(r&&r.error){no(new Error(r.error==='access_denied'?'허락하지 않았어요':'로그인하지 못했어요 ('+r.error+')'));return}
-  if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,CSCOPE)){no(new Error('구글 창에서 \'캘린더 보기\'에 체크해 주세요'));return}
+  if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,CAL_S)){no(new Error('구글 창에서 \'캘린더 보기\'에 체크해 주세요'));return}
+  CT.tk=google.accounts.oauth2.hasGrantedAllScopes?google.accounts.oauth2.hasGrantedAllScopes(r,TSCOPE):true;
   CT.tok=r.access_token;CT.exp=Date.now()+((+r.expires_in||3600)-90)*1000;ctokKeep();ok()};
  cTok.error_callback=e=>no(new Error(e&&e.type==='popup_closed'?'로그인 창을 닫았어요':e&&e.type==='popup_failed_to_open'?'팝업이 막혀 있어요. 주소창 옆에서 팝업을 허용해 주세요':'로그인하지 못했어요'));
  cTok.requestAccessToken({prompt:''})}))}
-async function cfetch(path){const r=await fetch('https://www.googleapis.com/calendar/v3/'+path,{headers:{Authorization:'Bearer '+CT.tok}});
+async function cfetch(path,base){const r=await fetch((base||'https://www.googleapis.com/calendar/v3/')+path,{headers:{Authorization:'Bearer '+CT.tok}});
  if(r.status===401){CT.tok='';ctokKeep();throw new Error('로그인 시간이 끝났어요 — ⟳ 새로 읽기를 눌러 주세요')}
  if(r.status===403){let m='';try{m=((await r.json()).error||{}).message||''}catch(e){}
-  throw new Error(/has not been used|disabled|not enabled/i.test(m)?'구글 클라우드에서 Google Calendar API가 꺼져 있어요':'캘린더를 읽을 허락이 없어요 (403)')}
+  throw new Error(/has not been used|disabled|not enabled/i.test(m)?'구글 클라우드에서 Google '+(base?'Tasks':'Calendar')+' API가 꺼져 있어요':'캘린더를 읽을 허락이 없어요 (403)')}
  if(!r.ok)throw new Error('캘린더를 읽지 못했어요 ('+r.status+')');return r.json()}
 const chm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 async function calList(){const j=await cfetch('users/me/calendarList?minAccessRole=reader&maxResults=250');
@@ -448,16 +452,30 @@ async function calEvents(c){const a=new Date(),z=new Date();a.setDate(a.getDate(
    else if(v.start.dateTime){const s=new Date(v.start.dateTime);d=ymd(s);tm=chm(s);if(v.end&&v.end.dateTime){const k=ymd(new Date(new Date(v.end.dateTime).getTime()-1));if(k>d)e=k}}
    if(!d)return;out.push({eid:String(v.id||''),d,e,tm,t:String(v.summary||'(제목 없음)').trim(),m:String(v.location||'').trim(),src:'cal',cid:c.id})});
   pt=j.nextPageToken||''}while(pt&&++n<8);return out}
+const TBASE='https://tasks.googleapis.com/tasks/v1/';
+async function taskLists(){const j=await cfetch('users/@me/lists?maxResults=100',TBASE);
+ return (j.items||[]).map(x=>({id:'@t:'+x.id,name:x.title||'할 일',primary:false,task:1,color:'#B0175A'}))}
+async function taskItems(c){const a=new Date(),z=new Date();a.setDate(a.getDate()-14);a.setHours(0,0,0,0);z.setDate(z.getDate()+75);
+ const out=[];let pt='',n=0;
+ do{const q=new URLSearchParams({showCompleted:'true',showHidden:'true',maxResults:'100',dueMin:a.toISOString(),dueMax:z.toISOString()});if(pt)q.set('pageToken',pt);
+  const j=await cfetch('lists/'+encodeURIComponent(c.id.slice(3))+'/tasks?'+q,TBASE);
+  (j.items||[]).forEach(v=>{if(v.deleted||!v.due||!v.title)return;
+   out.push({eid:String(v.id||''),d:String(v.due).slice(0,10),e:'',tm:'',t:String(v.title).trim(),m:String(v.notes||'').trim().split('\n')[0].slice(0,120),src:'cal',cid:c.id,task:1,ok:v.status==='completed'?1:0})});
+  pt=j.nextPageToken||''}while(pt&&++n<8);return out}
 async function loadCal(force){const C=wcal();if(!C.on)return;
  if(!force&&C.cache.at&&Date.now()-C.cache.at<30*60e3)return;
  if(!calTokOk()){CT.err=C.cache.at?'':'⟳ 새로 읽기를 눌러 캘린더에 다시 로그인해 주세요';return}
- try{const L=await calList(),old={};C.list.forEach(x=>old[x.id]=x.on);
-  C.list=L.map(x=>Object.assign(x,{on:x.id in old?old[x.id]:x.primary}));
-  let items=[];for(const c of C.list.filter(x=>x.on))items=items.concat(await calEvents(c));
+ try{const L=await calList(),old={};C.list.forEach(x=>old[x.id]=x.on);let terr='';
+  if(CT.tk){try{L.push(...await taskLists())}catch(e){terr=e.message||'할 일을 읽지 못했어요'}}
+  if(!CT.tk||terr)C.list.filter(x=>x.task).forEach(x=>L.push(x));
+  C.list=L.map(x=>Object.assign(x,{on:x.id in old?old[x.id]:(x.primary||!!x.task)}));
+  let items=[];for(const c of C.list.filter(x=>x.on&&!x.task))items=items.concat(await calEvents(c));
+  if(CT.tk&&!terr){for(const c of C.list.filter(x=>x.on&&x.task)){try{items=items.concat(await taskItems(c))}catch(e){terr=e.message||'할 일을 읽지 못했어요';break}}}
+  if(!CT.tk||terr)items=items.filter(x=>!x.task).concat(C.cache.items.filter(x=>x.task&&C.list.some(c=>c.id===x.cid&&c.on)));
   /* 읽는 동안 드라이브에서 자료를 다시 불러와 DB가 바뀌었을 수 있어(2026-12-16 선생님: 캘린더 일정이 안 보임) 지금 DB의 캘린더 칸에 넣음 */
-  const N=wcal();if(N!==C){N.list=C.list;N.on=N.on||C.on}N.cache={at:Date.now(),items};CT.err='';save()}
+  const N=wcal();if(N!==C){N.list=C.list;N.on=N.on||C.on}N.cache={at:Date.now(),items};CT.err=terr?'할 일: '+terr:'';save()}
  catch(e){CT.err=e.message||'캘린더를 읽지 못했어요'}}
-function calItems(){const C=wcal();if(!C.on)return [];const nm={};C.list.forEach(x=>{if(x.on)nm[x.id]=x.primary?'내 캘린더':x.name});const pr={};C.list.forEach(x=>pr[x.id]=x.primary);
+function calItems(){const C=wcal();if(!C.on)return [];const nm={};C.list.forEach(x=>{if(x.on)nm[x.id]=x.primary?'내 캘린더':x.task?(x.name&&!/^(내 할 일 목록|My Tasks)$/.test(x.name)?'할 일 · '+x.name:'할 일'):x.name});const pr={};C.list.forEach(x=>pr[x.id]=x.primary||!!x.task);
  return C.cache.items.filter(x=>x.cid in nm&&!C.hide[calKey(x)]).map(x=>{const k=calKey(x),ed=C.edit[k];
   return Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid],ck:k},ed?{t:ed.t||x.t,tm:ed.tm!==undefined?ed.tm:x.tm,m:ed.m!==undefined?ed.m:x.m,ed:1}:{})})}
 function calFind(k){return wcal().cache.items.find(x=>calKey(x)===k)}
@@ -496,7 +514,7 @@ function workMine(t){if(t&&typeof t==='object'){if(t.src==='cal'&&t.pri)return t
 function workOn(day){const W=DB.work,all=workItems();
  let L=all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e));if(W.only&&workKw().length)L=L.filter(x=>workMine(x));
  return L.sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(workMine(b)-workMine(a)))}
-function workLi(x,big){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(wcLab(x.c))}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal">📅 ${esc(x.cn||'캘린더')}</span>`:''}<span>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}${x.ed?' <span class="small wk-edm">(고침)</span>':''}</span>${big&&x.ck&&(isT()||!DB.pin)?`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="이 사이트에서만 고치기" title="이 사이트에서만 고치기">✏️</button><button class="wk-cb" type="button" data-chide="${esc(x.ck)}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (구글 캘린더는 그대로)">✕</button></span>`:''}</li>`}
+function workLi(x,big){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(wcLab(x.c))}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal${x.task?' tk':''}">${x.task?(x.ok?'✅':'☑️'):'📅'} ${esc(x.cn||'캘린더')}</span>`:''}<span${x.ok?' class="wk-done"':''}>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}${x.ed?' <span class="small wk-edm">(고침)</span>':''}</span>${big&&x.ck&&(isT()||!DB.pin)?`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="이 사이트에서만 고치기" title="이 사이트에서만 고치기">✏️</button><button class="wk-cb" type="button" data-chide="${esc(x.ck)}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (구글 캘린더는 그대로)">✕</button></span>`:''}</li>`}
 function workHomeHTML(){const W=DB.work;if(W.home==='off'||!workLinked())return '';const L=workOn(ymd()),N=5;
  return `<div class="wk-home ${W.home==='all'?'':'t-only'}"><div class="wk-h">🗂️ 학교 일정 <button class="btn sm" data-open="work" type="button">자세히</button></div>
  ${L.length?`<ul class="wk-l">${L.slice(0,N).map(x=>workLi(x)).join('')}</ul>${L.length>N?`<div class="small">… ${L.length-N}개 더</div>`:''}`:`<div class="small">${WK.busy?'불러오는 중…':WK.err?esc(WK.err):'오늘은 적힌 일정이 없어요'}</div>`}</div>`}
@@ -602,9 +620,9 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <div class="row"><span class="small wk-cst">${WK.busy?'불러오는 중…':CT.err?'⚠️ '+esc(CT.err):C.cache.at?'✅ '+new Date(C.cache.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'에 읽음 · 일정 '+calItems().length+'개':''}</span>
      <button class="btn sm pri" id="crl" type="button">⟳ 새로 읽기</button>${Object.keys(C.hide).length?`<button class="btn sm" id="chu" type="button">숨긴 일정 ${Object.keys(C.hide).length}개 다시 보이기</button>`:''}${Object.keys(C.edit).length?`<button class="btn sm" id="ceu" type="button">고친 일정 ${Object.keys(C.edit).length}개 원래대로</button>`:''}<button class="btn sm" id="cdl" type="button">연결 끊기</button></div>`
    :`<div class="row"><button class="btn pri" id="cgo" type="button">📅 내 구글 캘린더 연결하기</button></div>`}
-   <div class="small">구글로 로그인해 <b>캘린더 보기</b>를 허락하면 2주 전부터 두 달 반 뒤까지의 일정을 읽어 와요. <b>읽기만 하고 캘린더를 바꾸지 않아요.</b> '내 캘린더' 일정은 내 업무로, 휴일·공유 캘린더 일정은 학교 업무 쪽으로 보여요(내 낱말이 들면 내 업무).</div>
+   <div class="small">구글로 로그인해 <b>캘린더 보기</b>와 <b>할 일 보기</b>를 허락하면 2주 전부터 두 달 반 뒤까지의 일정과 할 일(동그라미가 붙은 것, 마감 날짜만)을 읽어 와요. <b>읽기만 하고 캘린더를 바꾸지 않아요.</b> '내 캘린더' 일정은 내 업무로, 휴일·공유 캘린더 일정은 학교 업무 쪽으로 보여요(내 낱말이 들면 내 업무).</div>
    <details><summary class="small" style="cursor:pointer">처음 연결할 때 · 알아 두기</summary><ol class="small wk-how">
-    <li>구글 창에서 계정을 고르고 <b>'Google Calendar의 모든 캘린더 보기'</b>에 체크한 뒤 계속을 눌러요.</li>
+    <li>구글 창에서 계정을 고르고 <b>'Google Calendar의 모든 캘린더 보기'</b>와 <b>'Google Tasks의 할 일 보기'</b>에 체크한 뒤 계속을 눌러요.</li>
     <li><b>'Google에서 확인하지 않은 앱'</b> 화면이 나오면 <b>고급 → (안전하지 않음)으로 이동</b>을 눌러요. 캘린더 읽기는 구글 검토가 필요한 허락이라, 검토를 받기 전에는 이 화면이 나와요.</li>
     <li>로그인은 이 창에서 1시간 유지돼요. 지나면 읽어 둔 일정은 그대로 보이고, <b>⟳ 새로 읽기</b>를 누르면 다시 읽어요.</li>
     <li>여러 캘린더가 있으면 '보기'로 고를 수 있어요(처음에는 내 캘린더만 켜져 있어요).</li>
