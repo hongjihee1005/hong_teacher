@@ -44,6 +44,17 @@ def thumbs():   # 게임 카드 그림: thumbs3d/<id>.webp를 data URI로 넣음
         out.append(f"THUMB['{f.stem}'] = '<svg viewBox=\"0 0 160 100\" aria-hidden=\"true\"><image href=\"data:image/webp;base64,{b64}\" width=\"160\" height=\"100\"/></svg>';")
     return '\n'.join(out)
 
+def fx3d_css():   # 게임 화면 입체 그림: fx3d/fx3d.css의 중괄호 두 겹 이름을 fx3d/<이름>.webp data URI로 (2026-12-16)
+    d = HERE / 'fx3d'
+    if not (d / 'fx3d.css').exists(): return ''
+    css = (d / 'fx3d.css').read_text(encoding='utf-8')
+    def url(m):
+        f = d / (m.group(1) + '.webp')
+        return 'url(data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode() + ')'
+    css = re.sub(r'\{\{(\w+)\}\}', url, css)
+    assert '{{' not in css
+    return css
+
 def app(rd):
     s = rd(HERE / 'app.js')
     s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')) + '\n' + thumbs(), 1)
@@ -54,7 +65,7 @@ def build(g, U):
     gnav = ''.join(f'<a href="g{k}.html"' + (' aria-current="page"' if k == g else '') + f'>{k}학년</a>' for k in GRADES)
     data = json.dumps(dict(g=g, units=U[str(g)]), ensure_ascii=False, separators=(',', ':'))
     rep = {'G': str(g), 'ICO': G['ico'], 'INTRO': G['intro'], 'GNAV': gnav, 'DATA': data,
-           'CSS': (rd(HERE / 'page.css') + ''.join(rd(f) for f in extra('css'))).replace('{ACC}', G['acc']), 'HEADSNIP': rd(OG / 'head_snip.html'),
+           'CSS': (rd(HERE / 'page.css') + ''.join(rd(f) for f in extra('css'))).replace('{ACC}', G['acc']) + fx3d_css(), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '학년별 단원의 계산을 게임으로 반복 연습하는 자료입니다.'),
            'SKILLS': rd(ROOT / '_build' / 'arith' / 'skills.js'), 'CHOICES': rd(HERE / 'choices.js'), 'APP': app(rd),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}

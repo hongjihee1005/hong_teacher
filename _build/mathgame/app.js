@@ -274,6 +274,10 @@
       stage.appendChild(d); setTimeout(function (dd) { return function () { dd.remove() } }(d), 700);
     }
   }
+  function pop3d(x, y) {   // 맞혔을 때 터지는 효과(Motion Canvas 그림 15장, fx3d/pop.webp) (2026-12-16)
+    var d = document.createElement('i'); d.className = 'mg-pop3d'; d.style.left = x + 'px'; d.style.top = y + 'px';
+    stage.appendChild(d); setTimeout(function () { d.remove() }, 1050);
+  }
   function banner(txt, cls) {
     var b = document.createElement('div'); b.className = 'mg-banner ' + (cls || ''); b.innerHTML = txt; stage.appendChild(b);
     setTimeout(function () { b.remove() }, 1300);
@@ -310,7 +314,7 @@
     var n = 3, c = document.createElement('div'), my = S; c.className = 'mg-count'; stage.appendChild(c);
     (function step() {
       if (S !== my) return c.remove();
-      c.innerHTML = '<b>' + (n ? n : '시작!') + '</b>'; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); sfx(n ? 'tick' : 'go');
+      c.innerHTML = S.game === 'balloon' ? '<i class="mg-cd3d r' + (3 - n) + '" role="img" aria-label="' + (n ? n : '시작!') + '"></i>' : '<b>' + (n ? n : '시작!') + '</b>';   // 풍선 게임은 HyperFrames로 만든 입체 세기(fx3d/count.webp) c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); sfx(n ? 'tick' : 'go');
       if (n-- > 0) setTimeout(step, 650); else setTimeout(function () { c.remove(); if (S === my) fn() }, 450);
     })();
   }
@@ -388,11 +392,11 @@
     go: function () { this.next() },
     next: function () {
       var f = $('mgField'); f.innerHTML = ''; var q = this.q = makeP(); q.t = 0; q.done = false; $('mgQ').innerHTML = qbox(q);
-      var n = q.c.opts.length, lanes = shuf(n === 3 ? [.2, .5, .8] : [.13, .38, .63, .88]), dl = shuf([0, .45, .9, 1.35].slice(0, n)), cols = shuf(BCOL.slice());
+      var n = q.c.opts.length, lanes = shuf(n === 3 ? [.2, .5, .8] : [.13, .38, .63, .88]), dl = shuf([0, .45, .9, 1.35].slice(0, n)), ks = shuf([0, 1, 2, 3, 4, 5, 6, 7]);   // 입체 풍선 8색(fx3d) (2026-12-16)
       var H = f.clientHeight, dur = speedOf(9.5, .7, 4.4);
       this.bs = q.c.opts.map(function (o, i) {
         var el = document.createElement('div'); el.className = 'mg-bal'; el.style.left = (lanes[i] * 100) + '%';
-        el.innerHTML = balloonSvg(cols[i]) + '<span class="mg-lab ' + szCls(o) + '">' + aH(o) + '</span>';
+        el.innerHTML = '<i class="mg-bsvg mg-b3d k' + ks[i] + '" aria-hidden="true"></i><span class="mg-lab ' + szCls(o) + '">' + aH(o) + '</span>';
         el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', plain(o));
         f.appendChild(el);
         var b = { el: el, i: i, y: 0, d: dl[i], ph: Math.random() * 6, v: (H + el.offsetHeight + 20) / dur, h: el.offsetHeight, live: true };
@@ -406,7 +410,7 @@
       var q = this.q; if (!S || S.paused || S.over || q.done || !b.live || b.d > 0) return;
       var c = center(b.el);
       if (b.i === q.c.ok) {
-        q.done = true; b.live = false; b.el.classList.add('pop'); burst(c[0], c[1] - 20); sfx('pop'); sfx('ok');
+        q.done = true; b.live = false; b.el.classList.add('pop'); pop3d(c[0], c[1] - 20); sfx('pop'); sfx('ok');
         gain(1 - q.t / this.dur, b.el); S.wait = .55;
         this.bs.forEach(function (x) { if (x !== b) { x.live = false; x.el.classList.add('fade') } });
       } else {

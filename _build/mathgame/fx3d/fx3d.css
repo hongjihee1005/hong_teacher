@@ -1,0 +1,20 @@
+/* 풍선 터뜨리기 입체 화면(2026-12-16 선생님: 'HyperFrames·three.js·Motion Canvas로 수학 게임 바꾸기, 게임 내용은 그대로'):
+   하늘·언덕·구름·풍선 8색 = three.js 그림, 맞혔을 때 터지는 효과 = Motion Canvas 15장, 3·2·1·시작! = HyperFrames(three.js 풍선 + Motion Canvas 효과) 26장.
+   그림은 fx3d/*.webp를 build.py가 중괄호 두 겹 이름 자리에 data URI로 넣음. 규칙·문제·움직임은 그대로 */
+.mg-g-balloon .mg-sky{background:#cfe1f4 {{sky}} center bottom/cover no-repeat}
+.mg-g-balloon .mg-sun,.mg-g-balloon .mg-hills{display:none}
+.mg-g-balloon .mg-cloud{width:200px;height:auto;aspect-ratio:240/113;border-radius:0;background:{{cloud}} center/contain no-repeat;opacity:.95}
+.mg-g-balloon .mg-cloud::before,.mg-g-balloon .mg-cloud::after{display:none}
+.mg-b3d{display:block;width:100%;aspect-ratio:200/320;background:center/contain no-repeat}
+.mg-b3d.k0{background-image:{{bal_cor}}}.mg-b3d.k1{background-image:{{bal_mus}}}.mg-b3d.k2{background-image:{{bal_sky}}}.mg-b3d.k3{background-image:{{bal_sag}}}
+.mg-b3d.k4{background-image:{{bal_lav}}}.mg-b3d.k5{background-image:{{bal_pink}}}.mg-b3d.k6{background-image:{{bal_teal}}}.mg-b3d.k7{background-image:{{bal_ora}}}
+.mg-g-balloon .mg-bal .mg-lab{top:33%}
+.mg-pop3d{position:absolute;z-index:31;width:min(44vmin,280px);aspect-ratio:1;margin:calc(min(44vmin,280px) / -2) 0 0 calc(min(44vmin,280px) / -2);pointer-events:none;background:{{pop}} 0 0/1500% 100% no-repeat;animation:mg-pop3d 1s steps(15,jump-none) forwards}
+@keyframes mg-pop3d{from{background-position-x:0}to{background-position-x:100%}}
+.mg-g-balloon .mg-count{background:rgba(20,14,8,.1)}
+.mg-cd3d{display:block;width:min(40vmin,280px);aspect-ratio:1;background:{{count}} 0 0/700% 400% no-repeat;animation:mg-cd3d .6s steps(7,jump-none) forwards}
+.mg-cd3d.r1{background-position-y:33.333%}.mg-cd3d.r2{background-position-y:66.667%}
+.mg-cd3d.r3{background-position-y:100%;animation:mg-cd3d4 .45s steps(5,jump-none) forwards}
+@keyframes mg-cd3d{from{background-position-x:0}to{background-position-x:100%}}
+@keyframes mg-cd3d4{from{background-position-x:0}to{background-position-x:66.667%}}
+@media (prefers-reduced-motion:reduce){.mg-pop3d{animation:none;opacity:0}.mg-cd3d{animation:none;background-position-x:50%}.mg-cd3d.r3{background-position-x:66.667%}}
