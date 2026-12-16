@@ -10,7 +10,7 @@
 목록 project/mathgame/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py).
 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음). 여러 번 실행해도 안전합니다.
 """
-import re, sys, json, pathlib, subprocess
+import base64, re, sys, json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OG = ROOT / '_build' / 'origami'
@@ -37,9 +37,16 @@ def extra(kind):   # 따로 만든 게임 games/<id>.js·.meta.js·.css (2026-12
     if kind == 'gm': return sorted(f for f in d.glob('*.js') if not f.name.endswith('.meta.js'))
     return sorted(d.glob('*.css'))
 
+def thumbs():   # 게임 카드 그림: thumbs3d/<id>.webp를 data URI로 넣음 (수학 사이트로 html만 복사되므로 파일로 두지 않음, 2026-12-16)
+    out = []
+    for f in sorted((HERE / 'thumbs3d').glob('*.webp')):
+        b64 = base64.b64encode(f.read_bytes()).decode()
+        out.append(f"THUMB['{f.stem}'] = '<svg viewBox=\"0 0 160 100\" aria-hidden=\"true\"><image href=\"data:image/webp;base64,{b64}\" width=\"160\" height=\"100\"/></svg>';")
+    return '\n'.join(out)
+
 def app(rd):
     s = rd(HERE / 'app.js')
-    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')), 1)
+    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')) + '\n' + thumbs(), 1)
     return s.replace('/*@EXTRA_GM@*/', '\n'.join(rd(f) for f in extra('gm')), 1)
 
 def build(g, U):
