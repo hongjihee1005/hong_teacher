@@ -698,6 +698,7 @@ grade1/ … grade6/
 - 학년 g의 문제는 기초연산 급수의 그 학년 두 급(`LV`의 'g학년 수준 ①②') 단계에서 고르고, **같은 학년·같은 날이면 언제나 같은 10문제**(`skills.js`의 `daily(g, 'YYYY-MM-DD')`, 씨앗 'daily'+학년+날짜, 쉬운 단계부터 정렬).
   화면: 날짜(◀ 전날·다음날 ▶·📅 오늘·날짜 고르기, `g3.html#2026-10-08`) · 풀고 ✅ 채점(틀리면 정답, 모양만 다르면 '💡 값은 맞아요') · 🔑 정답 보기 · 숫자판 · 🔥 이어 푼 날 수 · 📅 이달 도장 달력(⭐ 10/10, ✔ 맞힌 개수, 날짜를 누르면 그날로) · 🖨️ 오늘 학습지/정답(A4 한 장 꽉 채움) · 이번 주(월~금) 학습지/정답 5쪽.
   기록은 기초연산과 같은 localStorage `hj-arith-v1`의 `d[학년][날짜]`.
+- **화면 다듬기(2026-12-16 선생님 요청: 일일학습과 같은 모양, 문제 칸도 정리):** 일일수학 쪽에만 쓰는 CSS `_build/daily/daily.css`(build.py가 기초연산 page.css 뒤에 붙임 — 기초연산 쪽은 그대로): 글자 단추·인쇄 줄 얇은 선·숫자판은 인쇄 줄 오른쪽·채점하기만 채운 단추, 문제 칸은 옅은 회색 면 카드(번호 얇은 동그라미, 회색 이름표, 덜 굵은 숫자, 회색 테두리 답 칸). 일일학습도 같은 문제 칸 모양(`study.css` 끝, `.sd-sec` 범위).
 - **`project/daily/g*.html`을 직접 고치지 마세요.** 원본은 기초연산 `_build/arith/`(`skills.js`의 `daily`, `app.js`의 `dailyPage`, 본문 `daily.html`, `page.css` '일일수학 달력')와 `_build/daily/build.py`. `node _build/arith/check.js`가 6개 학년 × 400일 문제 수·겹침·같은 날 같은 문제를 점검. 고친 뒤 `python3 _build/daily/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음 — 기초연산 원본이 바뀌어도 다시 만듦).
 
 ### 기타 › 도장 만들기 (`project/stamp/index.html`, 2026-10-09)
