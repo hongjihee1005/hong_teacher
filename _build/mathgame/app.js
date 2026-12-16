@@ -163,11 +163,27 @@
   function recKey(game) { var ks = kList(); return D.g + '|' + uSel.id + (ks.length < uSel.k.length ? ':' + ks.join(',') : '') + '|' + game + (lvSel !== 'm' ? '@' + lvSel : '') }   // 기본은 예전 기록 그대로
 
   var skOpen = false;   // 계산 고르기 칩은 눌러야 펼침(2026-10-29 디자인 다시)
-  function drawUnits() {   // 단원은 한 줄 알약(짧은 이름), 고른 단원의 온이름은 아래 칸 제목에
-    $('mgUnits').innerHTML = units.map(function (u) {
-      var on = u === uSel, tag = u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : '');
-      return '<button type="button" class="mg-unit' + (u.id === 'all' ? ' all' : '') + '" data-u="' + u.id + '" aria-pressed="' + on + '" title="' + esc((u.sem ? u.sem + ' · ' : '') + u.nm + ' (계산 ' + u.k.length + '가지)') + '">' +
-        (tag ? '<span class="mg-sem">' + esc(tag) + '</span>' : '') + '<span class="mg-un">' + esc(u.sh || u.nm) + '</span></button>';
+  function unitBtn(u, tag) {
+    var on = u === uSel;
+    return '<button type="button" class="mg-unit' + (u.id === 'all' ? ' all' : '') + '" data-u="' + u.id + '" aria-pressed="' + on + '" title="' + esc((u.sem ? u.sem + ' · ' : '') + u.nm + ' (계산 ' + u.k.length + '가지)') + '">' +
+      (tag ? '<span class="mg-sem">' + esc(tag) + '</span>' : '') + '<span class="mg-un">' + esc(u.sh || u.nm) + '</span></button>';
+  }
+  function semOf(u) {   // 한 학기 단원이면 '1학기'·'2학기', 두 학기에 걸치거나 도전·모두 섞기면 ''
+    var m = (u.sem || '').match(/[12]학기/g);
+    return m && m.length === 1 ? m[0] : '';
+  }
+  function drawUnits() {   // 학기가 있는 학년(3~6)은 1학기·2학기·더 해 보기 줄로 나눔(2026-12-16), 1·2학년은 한 줄
+    var byRow = units.some(function (u) { return semOf(u) });
+    $('mgUnits').classList.toggle('rows', byRow);
+    $('mgUnits').innerHTML = !byRow ? units.map(function (u) {
+      return unitBtn(u, u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : ''));
+    }).join('') : [['1학기'], ['2학기'], ['', '더 해 보기']].map(function (r) {
+      var us = units.filter(function (u) { return semOf(u) === r[0] });
+      if (!us.length) return '';
+      return '<div class="mg-urow"><span class="mg-ulab">' + (r[1] || r[0]) + '</span><div class="mg-uits">' + us.map(function (u) {
+        var n = r[0] && (u.sem.match(/(\d+)단원/) || [])[1];
+        return unitBtn(u, n ? n + '단원' : u.id === 'all' ? '' : (u.ss || u.sem));
+      }).join('') + '</div></div>';
     }).join('');
     var nOn = uSel.k.filter(function (k) { return kOn[k] }).length;
     $('mgSkills').classList.toggle('open', skOpen);

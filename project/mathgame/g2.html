@@ -755,6 +755,24 @@ html body .hs-mgrail nav.mg-gnav a[aria-current="page"]{background:none!importan
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a{background:none!important;border:0!important;border-radius:0!important;color:var(--soft)!important;padding:0 8px!important;box-shadow:inset 0 -2px 0 transparent}
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a:hover{color:var(--ink)!important}
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a[aria-current="page"]{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--ink)}
+/* 단원: 학기별 줄(2026-12-16) — 3~6학년은 1학기·2학기·더 해 보기 세 줄, 줄 머리에 학기, 단추 앞에 'N단원' */
+.mg-units.rows{display:block;margin:0 0 10px}
+.mg-urow{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.mg-urow:last-child{border-bottom:0}
+.mg-ulab{font-size:13.5px;font-weight:800;color:color-mix(in srgb,var(--soft) 70%,var(--paper))}
+.mg-uits{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.mg-units.rows .mg-unit.all,.mg-units.rows .mg-unit.all[aria-pressed="true"]{border:1.5px dashed var(--line);padding:5px 13px;margin-left:4px}
+.mg-units.rows .mg-unit.all[aria-pressed="true"]{border-color:transparent}
+.mg-units.rows .mg-unit.all::before{content:none}
+@media screen and (max-width:640px){.mg-urow{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0}.mg-ulab{padding:0 2px}}
+@media screen and (min-width:1200px){
+.hs-mgrail .mg-units.rows{display:block}
+.hs-mgrail .mg-urow{display:block;padding:0 0 6px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.hs-mgrail .mg-urow:last-child{border-bottom:0;margin:0}
+.hs-mgrail .mg-ulab{display:block;padding:2px 10px 4px;font-size:12.5px}
+.hs-mgrail .mg-uits{flex-direction:column;align-items:stretch;gap:2px}
+.hs-mgrail .mg-units.rows .mg-unit.all,.hs-mgrail .mg-units.rows .mg-unit.all[aria-pressed="true"]{border:0;box-shadow:none;margin:0;padding:7px 10px;border-radius:10px}
+}
 /* ── 혼자 빙고·빙고 대결 (2026-12-07) ── */
 .mg-bingo-bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,#FFF0F5,#FFD3E1 60%,#F9B9CF)}
 .mg-bingo-bg.duel{background:linear-gradient(90deg,#D6E9FF 0 50%,#FFE0E0 50% 100%)}
@@ -4577,11 +4595,27 @@ window.MG={"g":2,"units":[{"id":"u1","nm":"받아올림이 있는 덧셈","k":["
   function recKey(game) { var ks = kList(); return D.g + '|' + uSel.id + (ks.length < uSel.k.length ? ':' + ks.join(',') : '') + '|' + game + (lvSel !== 'm' ? '@' + lvSel : '') }   // 기본은 예전 기록 그대로
 
   var skOpen = false;   // 계산 고르기 칩은 눌러야 펼침(2026-10-29 디자인 다시)
-  function drawUnits() {   // 단원은 한 줄 알약(짧은 이름), 고른 단원의 온이름은 아래 칸 제목에
-    $('mgUnits').innerHTML = units.map(function (u) {
-      var on = u === uSel, tag = u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : '');
-      return '<button type="button" class="mg-unit' + (u.id === 'all' ? ' all' : '') + '" data-u="' + u.id + '" aria-pressed="' + on + '" title="' + esc((u.sem ? u.sem + ' · ' : '') + u.nm + ' (계산 ' + u.k.length + '가지)') + '">' +
-        (tag ? '<span class="mg-sem">' + esc(tag) + '</span>' : '') + '<span class="mg-un">' + esc(u.sh || u.nm) + '</span></button>';
+  function unitBtn(u, tag) {
+    var on = u === uSel;
+    return '<button type="button" class="mg-unit' + (u.id === 'all' ? ' all' : '') + '" data-u="' + u.id + '" aria-pressed="' + on + '" title="' + esc((u.sem ? u.sem + ' · ' : '') + u.nm + ' (계산 ' + u.k.length + '가지)') + '">' +
+      (tag ? '<span class="mg-sem">' + esc(tag) + '</span>' : '') + '<span class="mg-un">' + esc(u.sh || u.nm) + '</span></button>';
+  }
+  function semOf(u) {   // 한 학기 단원이면 '1학기'·'2학기', 두 학기에 걸치거나 도전·모두 섞기면 ''
+    var m = (u.sem || '').match(/[12]학기/g);
+    return m && m.length === 1 ? m[0] : '';
+  }
+  function drawUnits() {   // 학기가 있는 학년(3~6)은 1학기·2학기·더 해 보기 줄로 나눔(2026-12-16), 1·2학년은 한 줄
+    var byRow = units.some(function (u) { return semOf(u) });
+    $('mgUnits').classList.toggle('rows', byRow);
+    $('mgUnits').innerHTML = !byRow ? units.map(function (u) {
+      return unitBtn(u, u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : ''));
+    }).join('') : [['1학기'], ['2학기'], ['', '더 해 보기']].map(function (r) {
+      var us = units.filter(function (u) { return semOf(u) === r[0] });
+      if (!us.length) return '';
+      return '<div class="mg-urow"><span class="mg-ulab">' + (r[1] || r[0]) + '</span><div class="mg-uits">' + us.map(function (u) {
+        var n = r[0] && (u.sem.match(/(\d+)단원/) || [])[1];
+        return unitBtn(u, n ? n + '단원' : u.id === 'all' ? '' : (u.ss || u.sem));
+      }).join('') + '</div></div>';
     }).join('');
     var nOn = uSel.k.filter(function (k) { return kOn[k] }).length;
     $('mgSkills').classList.toggle('open', skOpen);
