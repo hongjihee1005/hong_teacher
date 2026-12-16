@@ -3137,13 +3137,14 @@ window.MT={"no":"01","slug":"staff","area":"악보 읽기","ico":"🎼","title":
   as.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s) });
 })();
 
-/* 입체 그림(three.js r159, 2026-12-16 — 장구, 12-16 저녁 북·꽹과리·징 더함): 그림 key가 M3D에 있으면 화면에서만 평면 SVG 대신 손가락·마우스로 돌려 보는 입체 그림.
+/* 입체 그림(three.js r159, 2026-12-16 — 장구, 12-16 저녁 북·꽹과리·징, 밤에 국악기 나머지 9개 더함): 그림 key가 M3D에 있으면 화면에서만 평면 SVG 대신 손가락·마우스로 돌려 보는 입체 그림.
    three.min.js(../lib/)는 그 그림이 화면 가까이 왔을 때 한 번만 불러옴. WebGL이 없거나 못 불러오면 평면 그림 그대로. 인쇄는 평면 그림. */
 (function () {
   if (!window.IntersectionObserver || !window.WebGLRenderingContext) return;
   var LIB = '../lib/three.min.js', T, loading = null, LIVE = [], seen = typeof WeakSet === 'function' ? new WeakSet() : null;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var M3D = { janggu: janggu, buk: buk, kkwaenggwari: kkwaenggwari, jing: jing };
+  var M3D = { janggu: janggu, buk: buk, kkwaenggwari: kkwaenggwari, jing: jing, gayageum: gayageum, geomungo: geomungo, haegeum: haegeum, ajaeng: ajaeng,
+    daegeum: daegeum, sogeum: sogeum, danso: danso, piri: piri, taepyeongso: taepyeongso };
 
   function lib(cb) {
     if (window.THREE) return cb();
@@ -3244,6 +3245,162 @@ window.MT={"no":"01","slug":"staff","area":"악보 읽기","ico":"🎼","title":
     var head = new T.Mesh(new T.SphereGeometry(0.32, 20, 14), red); head.scale.set(1, 0.85, 1); head.position.y = -1.08; chae.add(head);
     chae.rotation.set(0, 0, -0.5); chae.position.set(-1.65, -0.45, 0.8); g.add(chae);
     return { labels: [['끈', 0, 1.95, 0], ['징채', -2.7, -1.0, 0.8]], floor: -1.75 };
+  }
+
+  /* ── 국악기 나머지(12-16 밤): 가야금·거문고·아쟁(누워 있는 줄 악기), 해금, 대금·소금·단소·피리·태평소 ── */
+  function rod(a, b, r, m, r2) {
+    var d = new T.Vector3().subVectors(b, a), L = d.length(), c = new T.Mesh(new T.CylinderGeometry(r2 == null ? r : r2, r, L, 8), m);
+    c.position.copy(a).addScaledVector(d, 0.5); c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return c;
+  }
+  function pin(t, o, x, y, z) { o.updateWorldMatrix(true, false); var v = o.localToWorld(new T.Vector3(x, y, z)); return [t, v.x, v.y, v.z] }
+  var SILK = 0xFFF6E2, BAMBOO = 0xE7C36C, NODE = 0xB98431, INK = 0x2A2140;
+
+  /* 누워 있는 줄 악기의 몸통: 윗면이 볼록한 긴 나무 통, 양 끝, 줄, 줄을 받치는 기러기발(안족), 왼쪽 끝에 늘어진 부들 */
+  function zither(o) {
+    var w = new T.Group(), L = o.L, W = o.W, H = o.H, sh = new T.Shape();
+    sh.moveTo(-W / 2, 0); sh.lineTo(W / 2, 0); sh.lineTo(W / 2, H * 0.6); sh.quadraticCurveTo(0, H * 1.25, -W / 2, H * 0.6); sh.lineTo(-W / 2, 0);
+    var geo = new T.ExtrudeGeometry(sh, { depth: L, bevelEnabled: false, curveSegments: 16 }); geo.translate(0, 0, -L / 2);
+    var body = new T.Mesh(geo, mat(o.body, { roughness: 0.6 })); body.rotation.y = Math.PI / 2; w.add(body);
+    var surf = function (z) { var t = (1 - 2 * Math.min(Math.abs(z), W / 2) / W) / 2; return 0.6 * H * ((1 - t) * (1 - t) + t * t) + 2.5 * H * t * (1 - t) };
+    var end = mat(o.end, { roughness: 0.55 }), sY = surf(0) + o.lift, x0 = -L / 2 + 0.32, x1 = L / 2 - 0.42;
+    var cap = new T.Mesh(new T.BoxGeometry(0.3, H * 1.2, W * 1.03), end); cap.position.set(L / 2 - 0.15, H * 0.6, 0); w.add(cap);
+    var cap2 = new T.Mesh(new T.BoxGeometry(0.2, H * 1.1, W * 1.03), end); cap2.position.set(-L / 2 + 0.1, H * 0.55, 0); w.add(cap2);
+    [x0, x1].forEach(function (x) { var b = new T.Mesh(new T.BoxGeometry(0.06, sY - H * 0.5, W * 0.92), end); b.position.set(x, (sY + H * 0.5) / 2, 0); w.add(b) });
+    var silk = mat(SILK, { roughness: 0.5 }), foot = mat(0xF3E6C8, { roughness: 0.5 }), Z = [];
+    for (var i = 0; i < o.n; i++) {
+      var z = -o.sw / 2 + i * o.sw / (o.n - 1); Z.push(z);
+      w.add(rod(new T.Vector3(x0, sY, z), new T.Vector3(x1, sY, z), o.sr, silk));
+      w.add(rod(new T.Vector3(x0, sY, z), new T.Vector3(-L / 2 - 0.45, -0.3, z * 0.75), 0.016, silk));
+      var bx = o.br && o.br(i);
+      if (bx != null) { var hb = sY - surf(z) + 0.01, c = new T.Mesh(new T.ConeGeometry(0.06, hb, 4), foot); c.position.set(bx, surf(z) + hb / 2 - 0.005, z); c.rotation.y = Math.PI / 4; w.add(c) }
+    }
+    return { w: w, sY: sY, Z: Z, surf: surf };
+  }
+  function lay(g, z, tilt, slant) { var m = new T.Group(); z.w.rotation.x = tilt; m.add(z.w); m.rotation.z = slant; m.scale.setScalar(1.28); m.position.y = -0.2; g.add(m); return m }
+
+  /* 가야금: 오동나무 통, 열두 줄, 줄마다 기러기발(안족)이 비스듬히 줄지어 섬 */
+  function gayageum(g) {
+    var z = zither({ L: 4.8, W: 1.0, H: 0.22, n: 12, sw: 0.78, sr: 0.011, lift: 0.13, body: 0xB98146, end: 0x6E4320, br: function (i) { return -1.0 + i * 0.19 } });
+    lay(g, z, 0.85, 0.14);
+    return { labels: [pin('안족', z.w, -0.6, z.sY + 0.12, -0.75), pin('줄 12개', z.w, 1.2, z.sY, 0.75)], floor: -1.25 };
+  }
+  /* 거문고: 짙은 몸통, 여섯 줄, 가운데 줄들 밑의 괘, 대나무 술대 */
+  function geomungo(g) {
+    var z = zither({ L: 4.8, W: 0.95, H: 0.24, n: 6, sw: 0.66, sr: 0.016, lift: 0.17, body: 0x8A5428, end: 0x4E2E14, br: function (i) { return i === 0 || i > 3 ? -1.45 - i * 0.04 : null } });
+    var gwae = mat(0xE7C36C, { roughness: 0.55 }), zA = z.Z[1] - 0.06, zB = z.Z[3] + 0.06;
+    for (var k = 0; k < 11; k++) {
+      var x = -0.95 + k * 0.27 - k * k * 0.006, h = z.sY - z.surf(0) - 0.012 - k * 0.004, b = new T.Mesh(new T.BoxGeometry(0.06, h, zB - zA), gwae);
+      b.position.set(x, z.surf(0) + h / 2, (zA + zB) / 2); z.w.add(b);
+    }
+    var dm = new T.Mesh(new T.BoxGeometry(0.5, 0.02, 0.7), mat(0x3A2412, { roughness: 0.8 })); dm.position.set(1.75, z.surf(0) + 0.005, 0); z.w.add(dm);
+    z.w.add(rod(new T.Vector3(0.9, z.sY + 0.5, 0.85), new T.Vector3(2.5, z.sY + 0.22, 0.25), 0.04, mat(0xE7C36C, { roughness: 0.5 }), 0.025));
+    lay(g, z, 0.85, 0.14);
+    return { labels: [pin('괘', z.w, 0.1, z.sY + 0.12, -0.75), pin('술대', z.w, 2.75, z.sY + 0.25, 0.25)], floor: -1.25 };
+  }
+  /* 아쟁: 굵은 줄, 기러기발, 줄을 문지르는 개나리 활대 */
+  function ajaeng(g) {
+    var z = zither({ L: 4.6, W: 1.0, H: 0.26, n: 7, sw: 0.74, sr: 0.02, lift: 0.16, body: 0x7A4A22, end: 0x4E2E14, br: function (i) { return -0.6 + i * 0.16 } });
+    var bow = mat(0xE7C36C, { roughness: 0.65 }), a = new T.Vector3(0.85, z.sY + 0.04, 1.05), b = new T.Vector3(1.65, z.sY + 0.04, -1.15);
+    z.w.add(rod(a, b, 0.04, bow));
+    [0.25, 0.55, 0.8].forEach(function (t) { var n = new T.Mesh(new T.TorusGeometry(0.045, 0.012, 6, 12), mat(NODE)); n.position.lerpVectors(a, b, t); n.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3().subVectors(b, a).normalize()); z.w.add(n) });
+    lay(g, z, 0.85, 0.14);
+    return { labels: [pin('안족', z.w, -0.6, z.sY + 0.12, -0.8), pin('활대', z.w, 1.95, z.sY + 0.1, -1.2)], floor: -1.25 };
+  }
+
+  /* 해금: 세로로 선 대(입죽), 아래 둥근 울림통, 두 줄, 두 줄 사이에 낀 활대, 줄을 감는 주아, 줄을 대에 묶는 산성 */
+  function haegeum(g) {
+    var dark = mat(0x6E4320, { roughness: 0.6 }), wood = mat(0xB5763A, { roughness: 0.6 }), silk = mat(SILK, { roughness: 0.5 });
+    var tong = new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 0.5, 40), dark); tong.rotation.x = Math.PI / 2; tong.position.set(0, -1.0, 0); g.add(tong);
+    var face = new T.Mesh(new T.CylinderGeometry(0.43, 0.43, 0.02, 40), mat(0xF3C9A1, { roughness: 0.8 })); face.rotation.x = Math.PI / 2; face.position.set(0, -1.0, 0.255); g.add(face);
+    g.add(rod(new T.Vector3(0, -0.52, -0.02), new T.Vector3(0, 2.0, -0.02), 0.055, dark, 0.045));
+    [1.68, 1.4].forEach(function (y) { g.add(rod(new T.Vector3(-0.1, y, -0.02), new T.Vector3(0.48, y, -0.02), 0.04, wood, 0.05)); var k = new T.Mesh(new T.SphereGeometry(0.07, 12, 8), wood); k.position.set(0.5, y, -0.02); g.add(k) });
+    var br = new T.Mesh(new T.BoxGeometry(0.16, 0.08, 0.26), mat(0xF3E6C8)); br.position.set(0, -0.86, 0.38); g.add(br);
+    [[0.32, 1.68], [0.48, 1.4]].forEach(function (s) {
+      g.add(rod(new T.Vector3(0, -1.5, 0.27), new T.Vector3(0, -0.82, s[0]), 0.016, silk));
+      g.add(rod(new T.Vector3(0, -0.82, s[0]), new T.Vector3(0, s[1], 0.04), 0.016, silk));
+    });
+    var san = new T.Mesh(new T.TorusGeometry(0.13, 0.03, 8, 20), mat(0xC8453A, { roughness: 0.7 })); san.rotation.x = Math.PI / 2; san.position.set(0, 0.95, 0.08); g.add(san);
+    var hz = 0.4, hy = -0.36;
+    g.add(rod(new T.Vector3(-1.85, hy, hz), new T.Vector3(1.85, hy, hz), 0.02, silk));
+    var cv = new T.QuadraticBezierCurve3(new T.Vector3(-1.92, hy + 0.02, hz), new T.Vector3(0, hy + 0.32, hz + 0.32), new T.Vector3(1.92, hy + 0.02, hz));
+    g.add(new T.Mesh(new T.TubeGeometry(cv, 40, 0.04, 6, false), wood));
+    return { labels: [['울림통', 0.95, -1.25, 0.1], ['활대', -2.15, -0.15, 0.4]], floor: -1.55 };
+  }
+
+  /* 대나무 관(세로로 세운 모양): 마디, 구멍(손가락 구멍·취구), 열린 끝 */
+  function pipe(o) {
+    var p = new T.Group(), L = o.L, r = o.r, ink = mat(INK, { roughness: 0.8 });
+    var tube = new T.Mesh(new T.CylinderGeometry(r, r * (o.taper || 1), L, 28), mat(o.c || BAMBOO, { roughness: 0.45 })); p.add(tube);
+    var endD = new T.Mesh(new T.CircleGeometry(r * 0.62, 20), ink); endD.rotation.x = Math.PI / 2; endD.position.y = -L / 2 - 0.002; p.add(endD);
+    (o.nodes || []).forEach(function (y) { var n = new T.Mesh(new T.TorusGeometry(r * 1.01, r * 0.11, 6, 28), mat(NODE, { roughness: 0.5 })); n.rotation.x = Math.PI / 2; n.position.y = y; p.add(n) });
+    (o.holes || []).forEach(function (h) {
+      var d = new T.Vector3(Math.sin(h.a), 0, Math.cos(h.a)), m = new T.Mesh(new T.CylinderGeometry(h.s, h.s, 0.03, 16), h.c ? mat(h.c, { roughness: 0.7 }) : ink);
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); m.position.copy(d).multiplyScalar(r * 0.99); m.position.y = h.y; if (h.e) m.scale.set(1, 1, h.e); p.add(m);
+      if (h.ring) { var rg = new T.Mesh(new T.TorusGeometry(h.s * 1.15, 0.012, 6, 18), ink); rg.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), d); rg.position.copy(m.position).addScaledVector(d, 0.01); p.add(rg) }
+    });
+    return p;
+  }
+  /* 가로로 부는 관: 세로 관을 눕혀 구멍이 위·앞을 보게 함 */
+  function flute(g, o, slant) {
+    var a = -0.85, H = [{ y: o.chwi, a: a, s: o.r * 0.42, e: 1.35 }];
+    if (o.cheong != null) H.push({ y: o.cheong, a: a, s: o.r * 0.55, c: 0xFFF6E2, ring: 1 });
+    o.fing.forEach(function (y) { H.push({ y: y, a: a, s: o.r * 0.33 }) });
+    var p = pipe({ L: o.L, r: o.r, nodes: o.nodes, holes: H }), m = new T.Group();
+    p.rotation.z = -Math.PI / 2; m.add(p); m.rotation.z = slant; m.scale.setScalar(o.k || 1.3); m.position.y = -0.1; g.add(m); return p;
+  }
+
+  /* 대금: 가로로 긴 대나무 관, 취구, 갈대 막(청)을 붙인 청공, 손가락 구멍 여섯 */
+  function daegeum(g) {
+    var o = { L: 4.7, r: 0.19, chwi: -1.85, cheong: -1.2, fing: [-0.1, 0.25, 0.6, 0.95, 1.3, 1.65], nodes: [-1.55, -0.45, 0.78, 1.95] };
+    var p = flute(g, o, 0.16);
+    return { labels: [pin('취구', p, -0.5, -1.95, 0.3), pin('청공', p, 0.45, -1.2, 0.3)], floor: -1.1 };
+  }
+  /* 소금: 대금보다 짧고 가는 가로 관 */
+  function sogeum(g) {
+    var o = { L: 3.0, r: 0.13, k: 1.45, chwi: -1.1, fing: [-0.2, 0.08, 0.36, 0.64, 0.92, 1.2], nodes: [-0.75, 0.5] };
+    var p = flute(g, o, 0.16);
+    return { labels: [pin('취구', p, -0.42, -1.15, 0.2), pin('손가락 구멍', p, 0.42, 0.5, 0.25)], floor: -1.0 };
+  }
+  /* 단소: 세로로 짧은 대나무 관, 위 끝을 비스듬히 깎은 취구 */
+  function danso(g) {
+    var L = 2.9, r = 0.14, p = pipe({ L: L, r: r, nodes: [-1.0, 0.95], holes: [-0.75, -0.35, 0.05, 0.45].map(function (y) { return { y: y, a: 0.15, s: 0.05 } }).concat([{ y: 0.72, a: Math.PI, s: 0.045 }]) });
+    var top = p.children[0].geometry, pos = top.attributes.position;
+    for (var i = 0; i < pos.count; i++) if (pos.getY(i) > L / 2 - 0.001) { var zz = pos.getZ(i) / r; pos.setY(i, L / 2 - 0.22 * (1 + zz) / 2); }
+    pos.needsUpdate = true; top.computeVertexNormals();
+    var mouth = new T.Mesh(new T.CircleGeometry(r * 0.66, 24), mat(INK, { roughness: 0.8 })); mouth.scale.set(1, 1.05, 1);
+    mouth.rotation.x = -Math.PI / 2 + Math.atan(0.11 / r); mouth.position.y = L / 2 - 0.11 + 0.004; p.add(mouth);
+    var notch = new T.Mesh(new T.BoxGeometry(0.07, 0.07, 0.03), mat(INK)); notch.position.set(0, L / 2 - 0.25, r * 0.97); p.add(notch);
+    p.rotation.z = 0.06; p.scale.setScalar(1.15); p.position.y = -0.15; g.add(p);
+    return { labels: [pin('취구', p, 0.5, L / 2 - 0.05, 0), pin('손가락 구멍', p, 0.95, -0.35, 0)], floor: -1.85 };
+  }
+  /* 피리: 짧은 대나무 관에 갈대로 만든 굵은 겹서를 꽂음 */
+  function piri(g) {
+    var L = 2.0, r = 0.12, H = [-0.75, -0.55, -0.3, -0.1, 0.12, 0.32, 0.52].map(function (y) { return { y: y, a: 0.15, s: 0.042 } }).concat([{ y: 0.7, a: Math.PI, s: 0.04 }]);
+    var p = pipe({ L: L, r: r, nodes: [-0.42, 0.22], holes: H });
+    var band = new T.Mesh(new T.CylinderGeometry(0.095, 0.1, 0.14, 20), mat(0xC8453A, { roughness: 0.6 })); band.position.y = L / 2 + 0.07; p.add(band);
+    var ring = new T.Mesh(new T.CylinderGeometry(0.075, 0.09, 0.06, 20), mat(INK)); ring.position.y = L / 2 + 0.17; p.add(ring);
+    var reed = new T.Mesh(new T.CylinderGeometry(0.26, 0.08, 0.72, 24), mat(0xB5763A, { roughness: 0.55 })); reed.scale.z = 0.3; reed.position.y = L / 2 + 0.56; p.add(reed);
+    p.scale.setScalar(1.25); p.position.y = -0.6; p.rotation.z = 0.05; g.add(p);
+    return { labels: [pin('겹서', p, 0.85, L / 2 + 0.62, 0), pin('대나무 관', p, 0.85, -0.45, 0)], floor: -1.95 };
+  }
+  /* 태평소: 나무 관 위에 작은 서, 아래에 쇠로 만든 나팔(동팔랑) */
+  function taepyeongso(g) {
+    var p = new T.Group(), V = function (a) { return new T.Vector2(a[0], a[1]) }, gold = mat(0xE0A83C, { roughness: 0.32, metalness: 0.35, side: T.DoubleSide });
+    var rr = function (y) { return 0.075 + (1.25 - y) / 1.8 * 0.085 };
+    p.add(new T.Mesh(new T.LatheGeometry([[0.06, 1.25], [0.075, 1.25], [rr(-0.55), -0.55], [0.05, -0.55]].map(function (a) { return V(a) }), 28), mat(0x7A4A22, { roughness: 0.55 })));
+    p.add(new T.Mesh(new T.LatheGeometry([[0.14, -0.48], [0.17, -0.7], [0.26, -0.98], [0.45, -1.28], [0.78, -1.5], [1.0, -1.58]].map(V), 48), gold));
+    var lip = new T.Mesh(new T.TorusGeometry(1.0, 0.025, 6, 48), gold); lip.rotation.x = Math.PI / 2; lip.position.y = -1.58; p.add(lip);
+    p.add(rod(new T.Vector3(0, 1.22, 0), new T.Vector3(0, 1.62, 0), 0.06, gold, 0.045));
+    var disc = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.03, 28), gold); disc.position.y = 1.55; p.add(disc);
+    var seo = new T.Mesh(new T.CylinderGeometry(0.06, 0.035, 0.3, 12), mat(0xEAD9A8, { roughness: 0.6 })); seo.scale.z = 0.45; seo.position.y = 1.76; p.add(seo);
+    var ink = mat(INK), rim = mat(0xE7C36C, { roughness: 0.4 });
+    [1.0, 0.78, 0.56, 0.34, 0.12, -0.1, -0.32].forEach(function (y) {
+      var d = new T.Vector3(0.15, 0, 0.99).normalize(), R = rr(y), h = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 0.02, 12), ink);
+      h.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); h.position.copy(d).multiplyScalar(R); h.position.y = y; p.add(h);
+      var t = new T.Mesh(new T.TorusGeometry(0.042, 0.013, 6, 16), rim); t.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), d); t.position.copy(d).multiplyScalar(R + 0.005); t.position.y = y; p.add(t);
+    });
+    p.rotation.z = 0.2; p.position.set(0.15, 0.05, 0); g.add(p);
+    return { labels: [pin('서', p, 0.35, 1.8, 0), pin('동팔랑', p, 1.35, -1.25, 0)], floor: -1.6 };
   }
 
   function shadow(y) {
