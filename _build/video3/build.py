@@ -117,6 +117,35 @@ CSS_FLAT = r"""<style id="vx-flat-css">
 .vx-units button[aria-pressed="true"] i{background:none;color:inherit}
 .vx-units button[aria-pressed="true"] small{opacity:1;color:var(--soft)}
 .vx-cont .vx-tag{border-radius:6px}
+/* ── 2026-12-16 더 세련되게(선생님 요청): 얇은 선·흰 카드, 단원 번호는 작은 동그라미 ── */
+.vx-units{gap:2px 4px;margin:0 0 20px}
+.vx-units button{padding:0 14px 0 8px;font-weight:700}
+.vx-units button i{display:grid;place-items:center;width:24px;min-width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);font-size:13px;font-weight:800}
+.vx-units button[aria-pressed="true"]{background:none;color:var(--ink)}
+.vx-units button[aria-pressed="true"] i{background:var(--ink);box-shadow:none;color:var(--paper)}
+.vx-unit{border-radius:18px;padding:22px 24px 24px;box-shadow:0 1px 2px rgba(15,28,51,.04),0 12px 28px -24px rgba(15,28,51,.22)}
+.vx-uh{border-bottom:0;padding-bottom:0;margin:0 0 16px!important;font-size:clamp(19px,1.8vw,22px)!important}
+.vx-eps{gap:12px}
+.vx-ep{min-height:78px;padding:12px 14px 12px 0;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s,transform .15s}
+.vx-ep:hover,.vx-ep:focus-visible{background:var(--paper);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 45%,var(--line)),0 10px 22px -16px rgba(15,28,51,.35);transform:translateY(-1px)}
+.vx-no{width:68px;height:auto;align-self:stretch;border-radius:0;background:none;box-shadow:inset -1px 0 0 var(--line);font-size:19px;color:var(--ink)}
+.vx-no small{font-size:11.5px;margin-top:3px}
+.vx-tt b{font-size:clamp(16.5px,1.5vw,18.5px)}
+.vx-tt small{font-size:13px}
+.vx-play{width:38px;height:38px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .15s,box-shadow .15s}
+.vx-play svg{fill:var(--ink);width:16px;height:16px}
+.vx-ep:hover .vx-play,.vx-ep:focus-visible .vx-play{background:var(--ink);box-shadow:none}
+.vx-ep:hover .vx-play svg,.vx-ep:focus-visible .vx-play svg{fill:var(--paper)}
+.vx-ep.seen .vx-play{background:none;box-shadow:inset 0 0 0 1.5px #1F7A4D}
+.vx-ep.seen .vx-play svg{fill:#1F7A4D}
+.vx-wait{box-shadow:inset 0 0 0 1px var(--line)!important}
+.vx-wait:hover{background:var(--paper)!important;transform:none}
+.vx-cont{border-radius:18px;padding:16px 18px;gap:12px}
+.vx-cont>b{font-size:13px;letter-spacing:.04em}
+.vx-cont .vx-tag{top:-9px;left:14px;font-size:11.5px;padding:2px 8px;background:var(--ink);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.vx-ep{transition:none}.vx-ep:hover{transform:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vx-ep.seen .vx-play{box-shadow:inset 0 0 0 1.5px #7FD3A6}:root:not([data-theme="light"]) .vx-ep.seen .vx-play svg{fill:#7FD3A6}}
+:root[data-theme="dark"] .vx-ep.seen .vx-play{box-shadow:inset 0 0 0 1.5px #7FD3A6}:root[data-theme="dark"] .vx-ep.seen .vx-play svg{fill:#7FD3A6}
 </style>"""
 
 JS = r"""<script>(function(){var H=document.documentElement,K='__KEY__',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.seen=S.seen||{};
