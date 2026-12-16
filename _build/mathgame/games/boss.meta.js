@@ -18,8 +18,3 @@
       '<g class="mg-boss-m0"><path d="M88 96q12 10 24 0" fill="none" stroke="#2A1B4B" stroke-width="4" stroke-linecap="round"/><path d="M104 99l3 6 3-7Z" fill="#fff"/></g>' +
       '<g class="mg-boss-m1"><ellipse cx="100" cy="100" rx="8" ry="6" fill="#2A1B4B"/></g></svg>';
   };
-  THUMB.boss = '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#2B2466"/><circle cx="24" cy="18" r="1.6" fill="#fff"/><circle cx="140" cy="14" r="1.4" fill="#fff"/><circle cx="120" cy="40" r="1.2" fill="#fff"/>' +
-    '<rect x="40" y="9" width="80" height="9" rx="4.5" fill="#463E8C"/><rect x="40" y="9" width="50" height="9" rx="4.5" fill="#FF6B6B"/>' +
-    '<g transform="translate(52 22) scale(.36)">' + BOSS_SVG().replace(/<\/?svg[^>]*>/g, '') + '</g>' +
-    [0, 1, 2, 3].map(function (i) { return '<rect x="' + (12 + i * 37) + '" y="84" width="30" height="11" rx="5" fill="' + ['#4DA3FF', '#FF6B6B', '#3DBE6B', '#F5B82E'][i] + '"/>' }).join('') +
-    '<path d="M36 82 62 60M130 82 104 60" stroke="#FFE07A" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/></svg>';

@@ -69,40 +69,7 @@
     '<path d="M44 14 36 2M76 14l8-12" stroke="#6BCB77" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="2" r="4" fill="#FFD93D"/><circle cx="84" cy="2" r="4" fill="#FFD93D"/>' +
     '<circle cx="24" cy="62" r="4" fill="#FFD93D"/><circle cx="44" cy="68" r="4" fill="#FFD93D"/><circle cx="76" cy="68" r="4" fill="#FFD93D"/><circle cx="96" cy="62" r="4" fill="#FFD93D"/></svg>';
   var CANNON = '<svg viewBox="0 0 100 70" aria-hidden="true"><rect x="42" y="0" width="16" height="40" rx="6" fill="#C9D3E8"/><rect x="40" y="0" width="20" height="10" rx="4" fill="#FF6B6B"/><path d="M8 70q4-36 42-36t42 36Z" fill="#4DA3FF"/><circle cx="50" cy="52" r="8" fill="#FFD93D"/></svg>';
-  var THUMB = {
-    balloon: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#BFE6FF"/><circle cx="132" cy="22" r="12" fill="#FFE07A"/><path d="M0 84q40-16 80 0t80 0v16H0Z" fill="#9BD37C"/>' +
-      '<g transform="translate(26 14) scale(.42)">' + balloonSvg('#FF6B6B').replace(/<\/?svg[^>]*>/g, '') + '</g><g transform="translate(66 26) scale(.42)">' + balloonSvg('#4DA3FF').replace(/<\/?svg[^>]*>/g, '') + '</g><g transform="translate(104 10) scale(.42)">' + balloonSvg('#FFB238').replace(/<\/?svg[^>]*>/g, '') + '</g></svg>',
-    mole: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#A8DA7E"/><ellipse cx="80" cy="84" rx="44" ry="11" fill="#5B3A22"/><g transform="translate(50 26) scale(.5)">' + MOLE.replace(/<\/?svg[^>]*>/g, '') + '</g>' +
-      '<path d="M36 90q44 12 88 0v10H36Z" fill="#7BBF52"/><g transform="translate(104 4) rotate(25) scale(.55)">' + HAMMER.replace(/<\/?svg[^>]*>/g, '') + '</g></svg>',
-    tower: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#FFD6A5"/><circle cx="128" cy="30" r="14" fill="#FF9F68"/><path d="M0 70h20V50h18v20h14V44h20v56H0Zm110 30V56h16v-14h18v58Z" fill="#C79BC6" opacity=".7"/><rect y="88" width="160" height="12" fill="#8CCB62"/>' +
-      '<rect x="56" y="74" width="48" height="14" rx="3" fill="#FF6B6B"/><rect x="58" y="60" width="44" height="14" rx="3" fill="#FFB238"/><rect x="55" y="46" width="48" height="14" rx="3" fill="#6BCB77"/><rect x="57" y="32" width="45" height="14" rx="3" fill="#4DA3FF"/>' +
-      '<path d="M80 4v12" stroke="#5C5047" stroke-width="2"/><rect x="64" y="14" width="34" height="12" rx="3" fill="#B07CFF"/><path d="M20 6h120" stroke="#5C5047" stroke-width="3"/></svg>',
-    memory: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#2E7D5B"/>' +
-      [0, 1, 2, 3].map(function (c) { return [0, 1].map(function (r) { var up = (c + r) % 3 === 0; return '<rect x="' + (14 + c * 35) + '" y="' + (12 + r * 42) + '" width="29" height="36" rx="5" fill="' + (up ? '#FFFDF7' : '#FF8C6B') + '"/>' + (up ? '<text x="' + (28.5 + c * 35) + '" y="' + (35 + r * 42) + '" font-size="12" text-anchor="middle" fill="#2A221C">' + (r ? '12' : '3×4') + '</text>' : '<circle cx="' + (28.5 + c * 35) + '" cy="' + (30 + r * 42) + '" r="7" fill="none" stroke="#FFD6C9" stroke-width="2"/>') }).join('') }).join('') + '</svg>',
-    vault: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#E7EDF5"/><rect x="34" y="10" width="92" height="80" rx="10" fill="#7C8BA3"/><rect x="42" y="18" width="76" height="64" rx="6" fill="#9AA8BF"/>' +
-      '<circle cx="66" cy="50" r="16" fill="#C9D3E2" stroke="#5E6C84" stroke-width="3"/><path d="M66 38v24M54 50h24" stroke="#5E6C84" stroke-width="3"/>' + [0, 1, 2, 3, 4].map(function (i) { return '<circle cx="104" cy="' + (26 + i * 12) + '" r="4" fill="' + (i < 2 ? '#6BCB77' : '#3E4A60') + '"/>' }).join('') + '</svg>',
-    sort: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#FFF1D6"/><rect y="78" width="160" height="22" fill="#C68A4A"/>' +
-      [0, 1, 2, 3].map(function (i) { var h = 18 + i * 14; return '<rect x="' + (18 + i * 34) + '" y="' + (76 - h) + '" width="26" height="' + h + '" rx="5" fill="' + ['#4DA3FF', '#6BCB77', '#FFB238', '#FF6B6B'][i] + '"/><text x="' + (31 + i * 34) + '" y="94" font-size="12" text-anchor="middle" fill="#fff">' + (i + 1) + '</text>' }).join('') + '</svg>',
-    invader: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#1B1F4B"/><circle cx="20" cy="18" r="1.5" fill="#fff"/><circle cx="140" cy="26" r="1.5" fill="#fff"/><circle cx="110" cy="10" r="1.2" fill="#fff"/>' +
-      '<g transform="translate(52 10) scale(.46)">' + ALIEN.replace(/<\/?svg[^>]*>/g, '') + '</g><path d="M80 82 82 44" stroke="#FF6B6B" stroke-width="3"/><path d="M0 100V84h20V74h16v10h20V70h18v30Zm100 0V78h18V66h16v12h26v22Z" fill="#2E2A73"/><g transform="translate(64 74) scale(.32)">' + CANNON.replace(/<\/?svg[^>]*>/g, '') + '</g></svg>',
-    race: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#BFE6FF"/><rect y="40" width="160" height="60" fill="#D9644A"/><path d="M0 55h160M0 70h160M0 85h160" stroke="#fff" stroke-width="1.5" opacity=".8"/>' +
-      '<path d="M138 40v60" stroke="#fff" stroke-width="6" stroke-dasharray="5 5"/><circle cx="40" cy="48" r="6" fill="#4DA3FF"/><circle cx="70" cy="63" r="6" fill="#FF6B6B"/><circle cx="56" cy="78" r="6" fill="#3DBE6B"/><circle cx="92" cy="93" r="5" fill="#F5B82E"/><path d="M128 10v26l18-8Z" fill="#FFD93D"/><path d="M128 8v30" stroke="#5C5047" stroke-width="2"/></svg>',
-    buzz: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#2B1E66"/><circle cx="80" cy="44" r="40" fill="#FFD93D" opacity=".18"/><path d="M80 18c-11 0-18 8-18 19v12l-6 8h48l-6-8V37c0-11-7-19-18-19Z" fill="#FFC530"/><circle cx="80" cy="64" r="5" fill="#FFC530"/>' +
-      '<circle cx="18" cy="22" r="11" fill="#4DA3FF"/><circle cx="142" cy="22" r="11" fill="#FF6B6B"/><circle cx="18" cy="80" r="11" fill="#3DBE6B"/><circle cx="142" cy="80" r="11" fill="#F5B82E"/></svg>',
-    land: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#A8DA7E"/><g transform="translate(46 8)">' +
-      [0, 1, 2, 3].map(function (r) { return [0, 1, 2, 3].map(function (c) { var k = (r * 4 + c) % 5; return '<rect x="' + c * 17 + '" y="' + r * 21 + '" width="15" height="19" rx="3" fill="' + (k === 1 ? '#4DA3FF' : k === 3 ? '#FF6B6B' : '#FFFDF7') + '"/>' }).join('') }).join('') + '</g></svg>',
-    rocket: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#1B1F4B"/><circle cx="28" cy="20" r="1.6" fill="#fff"/><circle cx="60" cy="70" r="1.3" fill="#fff"/><circle cx="140" cy="16" r="1.8" fill="#fff"/><circle cx="118" cy="60" r="1.2" fill="#fff"/><circle cx="20" cy="80" r="1.4" fill="#fff"/>' +
-      '<circle cx="130" cy="78" r="18" fill="#B07CFF"/><ellipse cx="130" cy="78" rx="28" ry="5" fill="none" stroke="#E0C9FF" stroke-width="2.5"/><g transform="translate(66 10) rotate(18) scale(.72)">' + ROCKET.replace(/<\/?svg[^>]*>/g, '') + '</g></svg>',
-    ox: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#FFF3D9"/><rect x="22" y="12" width="116" height="28" rx="10" fill="#fff"/><text x="80" y="33" font-size="17" text-anchor="middle" fill="#2A221C">7 × 8 = 54</text>' +
-      '<circle cx="52" cy="70" r="20" fill="none" stroke="#2E9E5B" stroke-width="8"/><path d="M98 54l28 32M126 54 98 86" stroke="#E9524A" stroke-width="8" stroke-linecap="round"/></svg>',
-    ladder: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#FFF1D6"/>' +
-      [0, 1, 2, 3].map(function (r) { return [0, 1, 2, 3, 4, 5].map(function (c) { return '<rect x="' + (14 + c * 22) + '" y="' + (8 + r * 22) + '" width="21" height="21" fill="' + ((r + c) % 2 ? '#FFE2A8' : '#FFF8E6') + '"/>' }).join('') }).join('') +
-      '<path d="M40 82 62 26M48 84 70 28M43 74h8M47 62h8M52 50h8M56 38h8" stroke="#B5793F" stroke-width="3" stroke-linecap="round"/><path d="M118 22q-24 20 6 34t-20 30" fill="none" stroke="#4DA3FF" stroke-width="7" stroke-linecap="round"/>' +
-      '<circle cx="32" cy="84" r="6" fill="#4DA3FF"/><circle cx="96" cy="40" r="6" fill="#FF6B6B"/></svg>',
-    tug: '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#CDEBFF"/><rect y="62" width="160" height="38" fill="#E8C98F"/><path d="M80 52v40" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/>' +
-      '<path d="M30 60h100" stroke="#B5793F" stroke-width="4"/><path d="M80 56l-6 10h12Z" fill="#E9524A"/>' +
-      '<g transform="translate(6 30) scale(.5)">' + kidSvg('#4DA3FF').replace(/<\/?svg[^>]*>/g, '') + '</g><g transform="translate(154 30) scale(-.5 .5)">' + kidSvg('#FF6B6B').replace(/<\/?svg[^>]*>/g, '') + '</g></svg>'
-  };
+  var THUMB = {};   // 게임 카드 그림: thumbs3d/<id>.webp(three.js 입체 그림)를 build.py가 아래 EXTRA_META 자리에 넣음 (2026-12-16)
 
   /* ── 문제·보기 그리기 ── */
   function frH(t) {
@@ -299,13 +266,18 @@
     var f = document.createElement('div'); f.className = 'mg-float ' + (cls || ''); f.innerHTML = txt; f.style.left = x + 'px'; f.style.top = y + 'px';
     stage.appendChild(f); setTimeout(function () { f.remove() }, 1000);
   }
-  function burst(x, y, col) {
-    for (var i = 0; i < 12; i++) {
-      var d = document.createElement('i'), a = Math.PI * 2 * i / 12 + Math.random() * .4, r = 50 + Math.random() * 50;
+  function burst(x, y, col) {   // 맞혔을 때: Motion Canvas 터짐 그림 + 색 조각 8개(모둠 색이 보이게) (2026-12-16)
+    pop3d(x, y);
+    for (var i = 0; i < 8; i++) {
+      var d = document.createElement('i'), a = Math.PI * 2 * i / 8 + Math.random() * .4, r = 70 + Math.random() * 50;
       d.className = 'mg-bit'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.background = col || BCOL[i % BCOL.length];
       d.style.setProperty('--dx', Math.cos(a) * r + 'px'); d.style.setProperty('--dy', Math.sin(a) * r + 'px');
       stage.appendChild(d); setTimeout(function (dd) { return function () { dd.remove() } }(d), 700);
     }
+  }
+  function pop3d(x, y) {   // 맞혔을 때 터지는 효과(Motion Canvas 그림 15장, fx3d/pop.webp) (2026-12-16)
+    var d = document.createElement('i'); d.className = 'mg-pop3d'; d.style.left = x + 'px'; d.style.top = y + 'px';
+    stage.appendChild(d); setTimeout(function () { d.remove() }, 1050);
   }
   function banner(txt, cls) {
     var b = document.createElement('div'); b.className = 'mg-banner ' + (cls || ''); b.innerHTML = txt; stage.appendChild(b);
@@ -343,7 +315,7 @@
     var n = 3, c = document.createElement('div'), my = S; c.className = 'mg-count'; stage.appendChild(c);
     (function step() {
       if (S !== my) return c.remove();
-      c.innerHTML = '<b>' + (n ? n : '시작!') + '</b>'; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); sfx(n ? 'tick' : 'go');
+      c.innerHTML = '<i class="mg-cd3d r' + (3 - n) + '" role="img" aria-label="' + (n ? n : '시작!') + '"></i>';   // 3·2·1·시작!: HyperFrames로 만든 입체 숫자(fx3d/count.webp), 모든 게임 (2026-12-16)
       if (n-- > 0) setTimeout(step, 650); else setTimeout(function () { c.remove(); if (S === my) fn() }, 450);
     })();
   }
@@ -421,11 +393,11 @@
     go: function () { this.next() },
     next: function () {
       var f = $('mgField'); f.innerHTML = ''; var q = this.q = makeP(); q.t = 0; q.done = false; $('mgQ').innerHTML = qbox(q);
-      var n = q.c.opts.length, lanes = shuf(n === 3 ? [.2, .5, .8] : [.13, .38, .63, .88]), dl = shuf([0, .45, .9, 1.35].slice(0, n)), cols = shuf(BCOL.slice());
+      var n = q.c.opts.length, lanes = shuf(n === 3 ? [.2, .5, .8] : [.13, .38, .63, .88]), dl = shuf([0, .45, .9, 1.35].slice(0, n)), ks = shuf([0, 1, 2, 3, 4, 5, 6, 7]);   // 입체 풍선 8색(fx3d) (2026-12-16)
       var H = f.clientHeight, dur = speedOf(9.5, .7, 4.4);
       this.bs = q.c.opts.map(function (o, i) {
         var el = document.createElement('div'); el.className = 'mg-bal'; el.style.left = (lanes[i] * 100) + '%';
-        el.innerHTML = balloonSvg(cols[i]) + '<span class="mg-lab ' + szCls(o) + '">' + aH(o) + '</span>';
+        el.innerHTML = '<i class="mg-bsvg mg-b3d k' + ks[i] + '" aria-hidden="true"></i><span class="mg-lab ' + szCls(o) + '">' + aH(o) + '</span>';
         el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', plain(o));
         f.appendChild(el);
         var b = { el: el, i: i, y: 0, d: dl[i], ph: Math.random() * 6, v: (H + el.offsetHeight + 20) / dur, h: el.offsetHeight, live: true };
@@ -439,7 +411,7 @@
       var q = this.q; if (!S || S.paused || S.over || q.done || !b.live || b.d > 0) return;
       var c = center(b.el);
       if (b.i === q.c.ok) {
-        q.done = true; b.live = false; b.el.classList.add('pop'); burst(c[0], c[1] - 20); sfx('pop'); sfx('ok');
+        q.done = true; b.live = false; b.el.classList.add('pop'); pop3d(c[0], c[1] - 20); sfx('pop'); sfx('ok');
         gain(1 - q.t / this.dur, b.el); S.wait = .55;
         this.bs.forEach(function (x) { if (x !== b) { x.live = false; x.el.classList.add('fade') } });
       } else {

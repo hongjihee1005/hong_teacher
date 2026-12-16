@@ -10,6 +10,3 @@
   }
   GAMES.push({ id: 'bingo', pl: [1, 1], nm: '혼자 빙고', de: '문제의 답이 적힌 칸을 판에서 찾아 콕! 가로·세로·대각선 한 줄이면 빙고, 3줄을 만들면 이겨요.', stars: [1, 2, 3], noTxt: '크기 비교·여러 수 쓰기 문제는 빙고 판에 쓰지 않아요.' });
   GBY.bingo = GAMES[GAMES.length - 1];
-  THUMB.bingo = '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="14" fill="#FFE3EC"/><circle cx="20" cy="18" r="5" fill="#FFB3C8"/><circle cx="142" cy="84" r="7" fill="#FFB3C8"/>' +
-    bingoThumbBoard(40, 8, 84, '#E85D8A', [0, 5, 10, 15, 3, 9, 12], [0, 5, 10, 15]) +
-    '<path d="M48 16 116 84" stroke="#F5A300" stroke-width="3.5" stroke-linecap="round" opacity=".85"/></svg>';
