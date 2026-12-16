@@ -13,3 +13,19 @@
 .bt-in{width:5em;height:40px;font-size:20px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .tl-btn:disabled{opacity:.4;cursor:default}
 @media (max-width:640px){.bt-board{grid-template-columns:1fr}}
+/* 입체 수 모형(three.js, 2026-12-17): 그릴 수 있을 때만 납작한 판 대신 보임 */
+.bt-3d{position:relative;width:100%;margin:0 0 4px}
+.bt-cv{display:block;width:100%;height:clamp(250px,25vw,360px);touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.bt-tags{position:absolute;inset:0;pointer-events:none}
+.bt-tag{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:15px;color:var(--soft);line-height:1.2}
+.bt-tag b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--ink);margin-right:2px}
+.bt-tip{margin:2px 0 0;text-align:center;font-size:13.5px;color:var(--soft);opacity:.85}
+.bt-on3d .bt-board{display:none}
+@media (max-width:640px){.bt-cv{height:min(88vw,400px)}}
+@media print{.bt-3d{display:none}.bt-on3d .bt-board{display:grid}}
+/* 설명 영상(27 + 15 받아올림, 2026-12-17): 쓰는 법 아래 */
+.tl-vid{margin:16px 0 0;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 18px 12px}
+.tl-vid h2{margin:2px 0 10px;font-family:var(--display);font-weight:400;font-size:20px}
+.tl-vid video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:16/9;margin:0 auto;border-radius:12px;background:#FBF6EE}
+.tl-vidcap{margin:8px 0 0;text-align:center;color:var(--soft);font-size:15px}
+@media print{.tl-vid{display:none}}
