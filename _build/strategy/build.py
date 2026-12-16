@@ -484,10 +484,10 @@ STAGE_CSS = (
     'font-family:var(--body);font-weight:800;font-size:15px;line-height:1;letter-spacing:0;'
     'background:color-mix(in srgb,var(--c) 18%,var(--paper));color:color-mix(in srgb,var(--c) 52%,var(--ink))}'
     # 밑줄 탭
-    f'{_P} .tabs.tk-ul{{gap:0 2px;padding:0;margin:20px 0 14px;border-bottom:1px solid var(--line);background:var(--bg);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;'
+    f'{_P} .tabs.tk-ul{{gap:0 2px;padding:0;margin:20px 0 14px;border:0;box-shadow:inset 0 -1px 0 var(--line);background:var(--bg);flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;'
     '-webkit-backdrop-filter:none;backdrop-filter:none}'
     f'{_P} .tabs.tk-ul .tab{{flex:none;white-space:nowrap;border:0;border-radius:0;background:none;box-shadow:none;min-height:0;'
-    'padding:12px 14px 11px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--soft);gap:8px}'
+    'padding:12px 14px 10px;margin:0;border-bottom:3px solid transparent;color:var(--soft);gap:8px}'
     f'{_P} .tabs.tk-ul .tab:hover{{color:var(--ink);background:none;border-bottom-color:var(--line)}}'
     f'{_P} .tabs.tk-ul .tab[aria-selected="true"]{{color:var(--ink);background:none;border-bottom-color:var(--c,var(--ink))}}'
     f'{_P} .tabs.tk-ul .tab[aria-selected="true"] .tk-n{{background:var(--c);color:#fff}}'
