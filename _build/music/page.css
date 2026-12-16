@@ -215,3 +215,14 @@ section[id^="s"]{scroll-margin-top:64px}
 .mu-card.haspic .mu-pic{margin:-10px -14px 8px;border-radius:12px 12px 0 0}
 .mu-card.haspic .mu-pic svg{max-height:130px;margin:0 auto}
 .mu-card .mu-ph+.mu-yt{margin-top:2px}
+/* 입체 그림(three.js, app.js 끝 — 2026-12-16 예시: 장구) — 화면에서만, 인쇄는 평면 그림 */
+@media screen{
+.mu-pic.is3d{position:relative}
+.mu-pic.is3d>svg{display:none}
+.mu-pic.is3d>canvas{display:block;width:100%;height:150px;touch-action:pan-y;cursor:grab}
+.mu-pic.is3d.grab>canvas{cursor:grabbing}
+#slides .mu-pic.is3d>canvas{height:min(200px,26vh)}
+.mu-pic .p3-tag{position:absolute;transform:translate(-50%,-50%);font:700 12px/1 system-ui,sans-serif;color:#2A2140;background:rgba(255,253,248,.92);border:1.5px solid #5B3A9E;border-radius:999px;padding:3px 7px;pointer-events:none;white-space:nowrap}
+.mu-pic .p3-hint{position:absolute;right:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;color:#5B3A9E;opacity:.85;pointer-events:none;transition:opacity .4s}
+}
+@media print{.mu-pic>canvas,.mu-pic .p3-tag,.mu-pic .p3-hint{display:none}.mu-pic>svg{display:block}}
