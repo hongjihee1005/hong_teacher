@@ -535,9 +535,9 @@ TK5_CSS = (
  'main .tk5-li.tk5-on a.tk5-a,main .tk5-li a.tk5-a[aria-selected="true"]{background:color-mix(in srgb,var(--c) 6%,var(--paper,#fff))}'
  'main .tk5-li.tk5-on a.tk5-a::before,main .tk5-li a.tk5-a[aria-selected="true"]::before{transform:scaleX(1)}'
  # 단계 머리: 색 띠 없이 가는 큰 숫자 + 아래 가는 줄과 짧은 색 선
- 'main .tk5-hd{position:relative;display:flex;gap:22px;align-items:flex-end;margin:64px 0 22px;padding:0 0 18px;background:none;border:0;border-bottom:1px solid var(--line,#E6E3DC);border-radius:0}'
+ 'main .tk5-hd{position:relative;display:flex;gap:22px;align-items:flex-start;margin:64px 0 22px;padding:0 0 18px;background:none;border:0;border-bottom:1px solid var(--line,#E6E3DC);border-radius:0}'
  'main .tk5-hd::after{content:"";position:absolute;left:0;bottom:-1px;width:88px;height:2px;background:var(--c)}'
- 'main .tk5-big{flex:none;display:block;width:auto;height:auto;background:none;color:var(--c);font-size:64px;font-weight:200;line-height:.86;letter-spacing:-.06em;font-variant-numeric:tabular-nums}'
+ 'main .tk5-big{flex:none;display:block;width:auto;height:auto;background:none;color:var(--c);font-size:64px;font-weight:200;line-height:.86;margin-top:4px;letter-spacing:-.06em;font-variant-numeric:tabular-nums}'
  'main .tk5-hd .tk5-k{font-size:12.5px}'
  'main .tk5-hd h2{margin:6px 0 6px!important;padding:0!important;border:0!important;font-size:clamp(22px,2.2vw,27px)!important;font-weight:800;letter-spacing:-.03em}'
  'main .tk5-hd h2::before,main .tk5-hd h2::after{display:none!important}'
