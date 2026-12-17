@@ -79,8 +79,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ── 문제·보기 글 ── */
 .mg-q{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.22em;line-height:1.15;font-variant-numeric:tabular-nums}
-.mg-q.tx{gap:.1em}
+.mg-q.tx{display:inline-block;max-width:100%;line-height:1.3;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 .mg-q.tx .mg-tx{font-size:.62em}
+.mg-w{display:inline-flex;align-items:center;white-space:nowrap;gap:.06em;vertical-align:middle}
+.mg-ph{white-space:nowrap}.mg-figb{display:block;margin:0 0 .15em}.mg-sen{display:inline-block;max-width:100%;text-wrap:balance}
 .mg-op{color:#B4610F;margin:0 .04em}
 .mg-fr{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle}
 .mg-fs{display:inline-flex;flex-direction:column;align-items:center;font-size:.78em;line-height:1.08}
@@ -98,22 +100,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mg-stage[hidden]{display:none}
 .mg-play{position:absolute;inset:0}
 .mg-hud{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
-.mg-hb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#3B2F27;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.mg-hb svg{width:24px;height:24px}
-.mg-hb:active{transform:translateY(2px);box-shadow:none}
-.mg-pill{display:inline-flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.mg-pill small{font-family:var(--body);font-size:14px;font-weight:700;color:#7A6A5D}
-.mg-pill b{font-weight:400;font-size:clamp(20px,2.4vw,28px);font-variant-numeric:tabular-nums;min-width:1.2em;text-align:center}
+/* 위 막대(2026-12-17 선생님: 알약이 많고 모두 알약이라 별로) — 숫자 한 칸 + 단추 한 묶음, 둥근 네모(모서리 12px) */
+.mg-stat,.mg-ctl{display:flex;align-items:center;height:46px;background:rgba(255,255,255,.93);border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.1),0 6px 16px -8px rgba(0,0,0,.35)}
+.mg-stat{flex:0 1 auto;min-width:0;padding:0 4px}
+.mg-stat>*+*{border-left:1px solid #E9E0D6}
+.mg-hb{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;border:0;background:transparent;color:#3B2F27;box-shadow:none;cursor:pointer}
+.mg-hb:hover{background:rgba(59,47,39,.08)}
+.mg-hb svg{width:22px;height:22px}
+.mg-hb:active{transform:translateY(1px);background:rgba(59,47,39,.12)}
+.mg-hb:focus-visible{outline:3px solid rgba(194,65,12,.45);outline-offset:-2px}
+.mg-ctl{flex:none;gap:2px;padding:0 3px}
+.mg-ctl .mg-hq{position:relative;margin-left:5px;color:#A6342A}
+.mg-ctl .mg-hq::before{content:"";position:absolute;left:-4px;top:9px;bottom:9px;width:1px;background:#E9E0D6}
+.mg-pill{display:inline-flex;align-items:baseline;gap:6px;background:none;border-radius:0;padding:0 13px;box-shadow:none;white-space:nowrap}
+.mg-pill small{font-family:var(--body);font-size:13px;font-weight:700;color:#8A7A6D}
+.mg-pill b{font-weight:400;font-size:clamp(19px,2.2vw,25px);font-variant-numeric:tabular-nums;min-width:1.1em;text-align:center;color:#2A221C}
 .mg-score b{color:#C2410C}
-.mg-combo.hot{background:#FFE08A;animation:mg-pulse .6s ease-in-out infinite alternate}
-.mg-pill b.mg-hud-t{font-size:clamp(18px,2vw,24px);color:#3B2F27}
+.mg-combo{transition:background-color .2s}
+.mg-combo.hot{background:#FFE7A3;border-radius:8px;animation:mg-pulse .6s ease-in-out infinite alternate}
+.mg-combo.hot+*{border-left-color:transparent}
+.mg-pill b.mg-hud-t{font-size:clamp(17px,1.9vw,22px);color:#3B2F27}
 .mg-sp{flex:1}
-.mg-hearts{display:flex;gap:2px;background:rgba(255,255,255,.9);border-radius:999px;padding:6px 10px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.mg-heart svg{display:block;width:28px;height:28px;fill:#F0445A;transition:transform .3s,fill .3s}
+.mg-hearts{display:flex;align-items:center;gap:2px;background:none;border-radius:0;padding:0 10px;box-shadow:none}
+.mg-heart svg{display:block;width:24px;height:24px;fill:#F0445A;transition:transform .3s,fill .3s}
 .mg-heart.gone svg{fill:#D9D2CB;transform:scale(.8)}
 .mg-qbox{position:absolute;z-index:10;top:calc(max(10px,env(safe-area-inset-top)) + 62px);left:50%;transform:translateX(-50%);max-width:calc(100% - 28px);min-width:min(320px,calc(100% - 28px));
  display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.96);border-radius:24px;padding:8px 26px 10px;box-shadow:0 6px 0 rgba(0,0,0,.12),0 18px 30px -18px rgba(0,0,0,.45);font-size:clamp(30px,5.2vw,62px);text-align:center}
-@media (max-width:640px){.mg-hud .mg-pill small{display:none}.mg-hb{width:38px;height:38px}.mg-hb svg{width:21px;height:21px}.mg-heart svg{width:20px;height:20px}.mg-hud{gap:4px}.mg-pill{padding:4px 9px}.mg-hud [data-a="full"]{display:none}.mg-hearts{padding:5px 7px}}
+@media (max-width:640px){.mg-hud .mg-pill small{display:none}.mg-stat,.mg-ctl{height:40px;border-radius:10px}.mg-hb{width:34px;height:34px;border-radius:8px}.mg-hb svg{width:20px;height:20px}.mg-heart svg{width:20px;height:20px}.mg-hud{gap:6px}.mg-pill{padding:0 9px}.mg-hud [data-a="full"]{display:none}.mg-hearts{padding:0 7px}}
 @media (max-width:640px){.mg-hud .mg-pill:not(.mg-score):not(.mg-time):not(:has(.mg-hud-t)){display:none}.mg-hud .mg-score small,.mg-hud .mg-time small{display:inline;font-size:12px}}
 
 /* 뜨는 것들 */
@@ -543,6 +556,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mg-dice b{font-weight:400;font-size:clamp(18px,2vw,24px)}.mg-dice span{width:clamp(54px,8vh,80px);height:clamp(54px,8vh,80px)}.mg-dice svg{width:100%;height:100%}
 .mg-dice:disabled{opacity:.6}.mg-dice:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 var(--pd,#1F6FC4)}
 @media (max-width:760px){.mg-ldwrap{flex-direction:column}.mg-ldside{width:auto;flex-direction:row;flex-wrap:wrap;align-items:stretch}.mg-lpls{flex-direction:row;flex-wrap:wrap;flex:1 1 100%}.mg-lpl{flex:1}.mg-ldmsg{flex:1;min-height:0}.mg-dice{margin-top:0;flex-direction:row;padding:8px 14px}}
+/* 멈춤·결과 카드 다시(2026-12-17 선생님: '게임이 끝났을 때 디자인도 세련되고 깔끔하게') — 알약 없이: 새 기록은 글자 표시, 기록 셋은 한 판에 나란히, 단추는 둥근 네모 */
+.mg-card{border-radius:22px;padding:26px clamp(18px,4vw,38px) 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55),0 0 0 1px rgba(60,40,20,.06)}
+.mg-card h2{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.01em}
+.mg-why{font-size:14px;letter-spacing:.04em;color:#9A8B7E;margin:0 0 2px}
+.mg-stars{gap:4px;margin:10px 0 2px}
+.mg-st svg{width:clamp(40px,6.5vw,54px)}
+.mg-st.on svg{filter:drop-shadow(0 2px 0 #E19A00)}
+.mg-card .mg-big{margin:2px 0 0;font-size:18px;color:#7A6A5D;line-height:1}
+.mg-big b{font-size:clamp(56px,8.5vw,76px);letter-spacing:-.02em;margin-right:6px;line-height:1}
+.mg-card .mg-new{display:inline-flex;align-items:center;gap:5px;background:none;border-radius:0;padding:0;margin:8px 0 0;font-family:var(--body);font-size:15px;font-weight:800;color:#B4610F;animation:none}
+.mg-new svg{width:17px;height:17px;fill:#FFC530}
+.mg-card .mg-old{font-size:15px;margin:8px 0 0}
+.mg-stats{gap:6px;margin:16px 0 4px;font-size:15px}
+.mg-stats span{border-radius:10px;padding:6px 12px}
+.mg-stats.solo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#F6F0E8;border-radius:14px;padding:12px 4px}
+.mg-stats.solo span{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border-radius:0;padding:0 8px}
+.mg-stats.solo span+span{border-left:1px solid #E5DACD}
+.mg-stats.solo b{margin:0;font-size:28px;line-height:1.1;color:#2A221C}
+.mg-stats.solo small{font-size:13px;font-weight:600;color:#8A7A6D;line-height:1.3;word-break:keep-all}
+.mg-card .mg-perfect{font-family:var(--body);font-size:15px;font-weight:700;margin:12px 0 0}
+.mg-wl{border:1px solid #EADCCB;border-radius:14px;margin:14px 0 4px}
+.mg-wl summary{font-size:16px}
+.mg-btns{gap:8px;margin-top:20px}
+.mg-btn{min-width:9.5em;border:1.5px solid #E2D6C8;border-radius:12px;padding:11px 22px;font-size:18px;box-shadow:none;transition:background-color .15s,border-color .15s}
+.mg-btn:hover{border-color:#CDBBA6;background:#FBF7F2}
+.mg-btn.go{box-shadow:none}
+.mg-btn.go:hover{background:color-mix(in srgb,var(--acc) 88%,#000);border-color:color-mix(in srgb,var(--acc) 88%,#000)}
+.mg-btn.go:active{transform:translateY(1px);box-shadow:none}
+@media (max-width:480px){.mg-btns .mg-btn{flex:1 1 0;min-width:0;padding:10px 12px}.mg-stats.solo small{font-size:12px}}
 /* 휴대폰: '게임 시작' 막대 얇게(2026-10-29 디자인팀) */
 @media (max-width:600px){.mg-gobar{padding:6px;gap:6px;bottom:8px;border-radius:18px}.mg-sel{display:none}.mg-start{width:100%;font-size:21px;padding:8px 18px}}
 /* ===== 디자인 다시 ②(2026-10-29 선생님: '안 예쁘다') — 한 줄 흐름: 무엇을(단원 알약) → 어떤 게임(그림 카드) → 시작 막대.
@@ -751,21 +793,61 @@ html body .hs-mgrail nav.mg-gnav a[aria-current="page"]{background:none!importan
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a{background:none!important;border:0!important;border-radius:0!important;color:var(--soft)!important;padding:0 8px!important;box-shadow:inset 0 -2px 0 transparent}
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a:hover{color:var(--ink)!important}
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a[aria-current="page"]{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--ink)}
-/* 단원: 학기별 줄(2026-12-16) — 3~6학년은 1학기·2학기·더 해 보기 세 줄, 줄 머리에 학기, 단추 앞에 'N단원' */
-.mg-units.rows{display:block;margin:0 0 10px}
-.mg-urow{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
-.mg-urow:last-child{border-bottom:0}
-.mg-ulab{font-size:13.5px;font-weight:800;color:color-mix(in srgb,var(--soft) 70%,var(--paper))}
+/* ===== 메뉴 줄 줄이기(2026-12-17 선생님: '메뉴가 세로로 여러 줄, 합칠 수 있는 것은 합쳐서 배치 다시') — 수학 교구실(PR 61)과 같은 네모 고르기 막대:
+   ① 학기 고르기 막대 + 그 학기 단원 한 줄 + 모두 섞기  ② 고른 내용·계산 고르기 | 난이도 막대  — 여섯 줄 → 두 줄. 넓은 화면 왼쪽 메뉴바는 학기별 묶음 그대로 ===== */
+.mg-seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.mg-seg .mg-segb,.mg-lvs .mg-seg .mg-lv{position:relative;flex:0 0 auto;min-height:34px;margin:0;border:0;border-radius:9px;background:transparent;box-shadow:none;color:var(--soft);font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.2;padding:5px 14px;cursor:pointer;white-space:nowrap}
+.mg-seg .mg-segb:hover,.mg-lvs .mg-seg .mg-lv:hover{background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink)}
+.mg-seg .mg-segb[aria-pressed="true"],.mg-lvs .mg-seg .mg-lv[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+.mg-seg .mg-segb:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px}
+.mg-seg .mg-segb.has[aria-pressed="false"]::after{content:"";position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+/* ① 단원 한 줄 */
+.mg-units.rows{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.mg-units.rows .mg-urow{display:none}
+.mg-units.rows .mg-urow.on{display:block;flex:0 1 auto;min-width:0}
+.mg-units.rows .mg-ulab{display:none}
 .mg-uits{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
-.mg-units.rows .mg-unit.all,.mg-units.rows .mg-unit.all[aria-pressed="true"]{border:1.5px dashed var(--line);padding:5px 13px;margin-left:4px}
-.mg-units.rows .mg-unit.all[aria-pressed="true"]{border-color:transparent}
+.mg-uall{display:flex;align-items:center}
+.mg-uall::before{content:"";align-self:stretch;width:1px;min-height:22px;margin:4px 10px 4px 0;background:var(--line)}
+.mg-units.rows .mg-unit.all,.mg-units.rows .mg-unit.all[aria-pressed="true"]{border:0;margin:0;padding:7px 11px}
 .mg-units.rows .mg-unit.all::before{content:none}
-@media screen and (max-width:640px){.mg-urow{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0}.mg-ulab{padding:0 2px}}
+/* ② 고른 내용·계산 고르기와 난이도를 한 줄에 */
+.mg-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 0 0;border-top:1px dashed var(--line)}
+.mg-opts .mg-skills{display:contents}
+.mg-opts .mg-sk-h{flex:1 1 auto;min-width:0;padding:0 2px}
+.mg-opts .mg-skills .mg-chips{order:3;flex:1 0 100%;margin:0}
+.mg-opts .mg-lvs{order:2;flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0;padding:0}
+.mg-opts .mg-lvh{flex:none;margin:0;font-size:13.5px;font-weight:700;color:var(--soft)}
+.mg-opts .mg-lvd{flex:none;margin:0;font-size:12.5px;color:var(--soft);max-width:13em;line-height:1.35}
+@media screen and (max-width:900px){.mg-opts .mg-lvd{display:none}}
+@media screen and (max-width:640px){
+.mg-units.rows{gap:8px}
+.mg-units.rows>.mg-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.mg-units.rows .mg-urow.on{flex:1 1 100%}
+.mg-uall::before{content:none}
+.mg-opts .mg-lvs{flex:1 1 100%}
+.mg-opts .mg-lvs .mg-seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+}
+/* 넓은 화면 왼쪽 메뉴바: 막대 없이 학기별 묶음(이름표+단원 세로 목록), 계산·난이도는 아래로 쌓기 */
 @media screen and (min-width:1200px){
 .hs-mgrail .mg-units.rows{display:block}
-.hs-mgrail .mg-urow{display:block;padding:0 0 6px;margin:0 0 6px;border-bottom:1px solid var(--line)}
-.hs-mgrail .mg-urow:last-child{border-bottom:0;margin:0}
-.hs-mgrail .mg-ulab{display:block;padding:2px 10px 4px;font-size:12.5px}
+.hs-mgrail .mg-units.rows>.mg-seg{display:none}
+.hs-mgrail .mg-units.rows .mg-urow,.hs-mgrail .mg-units.rows .mg-urow.on{display:block;padding:0 0 6px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.hs-mgrail .mg-units.rows .mg-ulab{display:block;padding:2px 10px 4px;font-size:12.5px;font-weight:800;color:color-mix(in srgb,var(--soft) 70%,var(--paper))}
 .hs-mgrail .mg-uits{flex-direction:column;align-items:stretch;gap:2px}
-.hs-mgrail .mg-units.rows .mg-unit.all,.hs-mgrail .mg-units.rows .mg-unit.all[aria-pressed="true"]{border:0;box-shadow:none;margin:0;padding:7px 10px;border-radius:10px}
+.hs-mgrail .mg-uall{display:block}
+.hs-mgrail .mg-uall::before{content:none}
+.hs-mgrail .mg-units.rows .mg-unit.all,.hs-mgrail .mg-units.rows .mg-unit.all[aria-pressed="true"]{display:flex;width:100%;border:0;box-shadow:none;margin:0;padding:7px 10px;border-radius:10px}
+.hs-mgrail .mg-opts{display:block;border-top:0;padding:0}
+.hs-mgrail .mg-opts .mg-skills{display:block}
+.hs-mgrail .mg-opts .mg-lvs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0 4px}
+.hs-mgrail .mg-opts .mg-lvh{flex-basis:100%}
+.hs-mgrail .mg-opts .mg-lvs .mg-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.hs-mgrail .mg-opts .mg-lvd{display:block;flex-basis:100%;max-width:none}
 }
+/* 게임 화면은 어두운 화면에서도 밝은 바탕 그대로라 그림 선도 밝은 화면과 같은 색으로(2026-12-17) */
+.mg-stage .mg-fig{color:#2A221C}
+/* 보기 고르기 글 문제: 머리말 한 줄, 번호+보기는 한 덩어리로 줄 맞춰(2026-12-17) */
+.mg-q.tx .mg-pkh{display:block}
+.mg-q.tx .mg-pkg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em .8em;margin-top:.12em}
+.mg-q.tx .mg-pki{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap}

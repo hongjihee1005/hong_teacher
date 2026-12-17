@@ -83,8 +83,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ── 문제·보기 글 ── */
 .mg-q{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.22em;line-height:1.15;font-variant-numeric:tabular-nums}
-.mg-q.tx{gap:.1em}
+.mg-q.tx{display:inline-block;max-width:100%;line-height:1.3;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 .mg-q.tx .mg-tx{font-size:.62em}
+.mg-w{display:inline-flex;align-items:center;white-space:nowrap;gap:.06em;vertical-align:middle}
+.mg-ph{white-space:nowrap}.mg-figb{display:block;margin:0 0 .15em}.mg-sen{display:inline-block;max-width:100%;text-wrap:balance}
 .mg-op{color:#B4610F;margin:0 .04em}
 .mg-fr{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle}
 .mg-fs{display:inline-flex;flex-direction:column;align-items:center;font-size:.78em;line-height:1.08}
@@ -102,22 +104,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mg-stage[hidden]{display:none}
 .mg-play{position:absolute;inset:0}
 .mg-hud{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
-.mg-hb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#3B2F27;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.mg-hb svg{width:24px;height:24px}
-.mg-hb:active{transform:translateY(2px);box-shadow:none}
-.mg-pill{display:inline-flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.9);border-radius:999px;padding:5px 14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.mg-pill small{font-family:var(--body);font-size:14px;font-weight:700;color:#7A6A5D}
-.mg-pill b{font-weight:400;font-size:clamp(20px,2.4vw,28px);font-variant-numeric:tabular-nums;min-width:1.2em;text-align:center}
+/* 위 막대(2026-12-17 선생님: 알약이 많고 모두 알약이라 별로) — 숫자 한 칸 + 단추 한 묶음, 둥근 네모(모서리 12px) */
+.mg-stat,.mg-ctl{display:flex;align-items:center;height:46px;background:rgba(255,255,255,.93);border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.1),0 6px 16px -8px rgba(0,0,0,.35)}
+.mg-stat{flex:0 1 auto;min-width:0;padding:0 4px}
+.mg-stat>*+*{border-left:1px solid #E9E0D6}
+.mg-hb{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;border:0;background:transparent;color:#3B2F27;box-shadow:none;cursor:pointer}
+.mg-hb:hover{background:rgba(59,47,39,.08)}
+.mg-hb svg{width:22px;height:22px}
+.mg-hb:active{transform:translateY(1px);background:rgba(59,47,39,.12)}
+.mg-hb:focus-visible{outline:3px solid rgba(194,65,12,.45);outline-offset:-2px}
+.mg-ctl{flex:none;gap:2px;padding:0 3px}
+.mg-ctl .mg-hq{position:relative;margin-left:5px;color:#A6342A}
+.mg-ctl .mg-hq::before{content:"";position:absolute;left:-4px;top:9px;bottom:9px;width:1px;background:#E9E0D6}
+.mg-pill{display:inline-flex;align-items:baseline;gap:6px;background:none;border-radius:0;padding:0 13px;box-shadow:none;white-space:nowrap}
+.mg-pill small{font-family:var(--body);font-size:13px;font-weight:700;color:#8A7A6D}
+.mg-pill b{font-weight:400;font-size:clamp(19px,2.2vw,25px);font-variant-numeric:tabular-nums;min-width:1.1em;text-align:center;color:#2A221C}
 .mg-score b{color:#C2410C}
-.mg-combo.hot{background:#FFE08A;animation:mg-pulse .6s ease-in-out infinite alternate}
-.mg-pill b.mg-hud-t{font-size:clamp(18px,2vw,24px);color:#3B2F27}
+.mg-combo{transition:background-color .2s}
+.mg-combo.hot{background:#FFE7A3;border-radius:8px;animation:mg-pulse .6s ease-in-out infinite alternate}
+.mg-combo.hot+*{border-left-color:transparent}
+.mg-pill b.mg-hud-t{font-size:clamp(17px,1.9vw,22px);color:#3B2F27}
 .mg-sp{flex:1}
-.mg-hearts{display:flex;gap:2px;background:rgba(255,255,255,.9);border-radius:999px;padding:6px 10px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.mg-heart svg{display:block;width:28px;height:28px;fill:#F0445A;transition:transform .3s,fill .3s}
+.mg-hearts{display:flex;align-items:center;gap:2px;background:none;border-radius:0;padding:0 10px;box-shadow:none}
+.mg-heart svg{display:block;width:24px;height:24px;fill:#F0445A;transition:transform .3s,fill .3s}
 .mg-heart.gone svg{fill:#D9D2CB;transform:scale(.8)}
 .mg-qbox{position:absolute;z-index:10;top:calc(max(10px,env(safe-area-inset-top)) + 62px);left:50%;transform:translateX(-50%);max-width:calc(100% - 28px);min-width:min(320px,calc(100% - 28px));
  display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.96);border-radius:24px;padding:8px 26px 10px;box-shadow:0 6px 0 rgba(0,0,0,.12),0 18px 30px -18px rgba(0,0,0,.45);font-size:clamp(30px,5.2vw,62px);text-align:center}
-@media (max-width:640px){.mg-hud .mg-pill small{display:none}.mg-hb{width:38px;height:38px}.mg-hb svg{width:21px;height:21px}.mg-heart svg{width:20px;height:20px}.mg-hud{gap:4px}.mg-pill{padding:4px 9px}.mg-hud [data-a="full"]{display:none}.mg-hearts{padding:5px 7px}}
+@media (max-width:640px){.mg-hud .mg-pill small{display:none}.mg-stat,.mg-ctl{height:40px;border-radius:10px}.mg-hb{width:34px;height:34px;border-radius:8px}.mg-hb svg{width:20px;height:20px}.mg-heart svg{width:20px;height:20px}.mg-hud{gap:6px}.mg-pill{padding:0 9px}.mg-hud [data-a="full"]{display:none}.mg-hearts{padding:0 7px}}
 @media (max-width:640px){.mg-hud .mg-pill:not(.mg-score):not(.mg-time):not(:has(.mg-hud-t)){display:none}.mg-hud .mg-score small,.mg-hud .mg-time small{display:inline;font-size:12px}}
 
 /* 뜨는 것들 */
@@ -547,6 +560,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mg-dice b{font-weight:400;font-size:clamp(18px,2vw,24px)}.mg-dice span{width:clamp(54px,8vh,80px);height:clamp(54px,8vh,80px)}.mg-dice svg{width:100%;height:100%}
 .mg-dice:disabled{opacity:.6}.mg-dice:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 var(--pd,#1F6FC4)}
 @media (max-width:760px){.mg-ldwrap{flex-direction:column}.mg-ldside{width:auto;flex-direction:row;flex-wrap:wrap;align-items:stretch}.mg-lpls{flex-direction:row;flex-wrap:wrap;flex:1 1 100%}.mg-lpl{flex:1}.mg-ldmsg{flex:1;min-height:0}.mg-dice{margin-top:0;flex-direction:row;padding:8px 14px}}
+/* 멈춤·결과 카드 다시(2026-12-17 선생님: '게임이 끝났을 때 디자인도 세련되고 깔끔하게') — 알약 없이: 새 기록은 글자 표시, 기록 셋은 한 판에 나란히, 단추는 둥근 네모 */
+.mg-card{border-radius:22px;padding:26px clamp(18px,4vw,38px) 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55),0 0 0 1px rgba(60,40,20,.06)}
+.mg-card h2{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.01em}
+.mg-why{font-size:14px;letter-spacing:.04em;color:#9A8B7E;margin:0 0 2px}
+.mg-stars{gap:4px;margin:10px 0 2px}
+.mg-st svg{width:clamp(40px,6.5vw,54px)}
+.mg-st.on svg{filter:drop-shadow(0 2px 0 #E19A00)}
+.mg-card .mg-big{margin:2px 0 0;font-size:18px;color:#7A6A5D;line-height:1}
+.mg-big b{font-size:clamp(56px,8.5vw,76px);letter-spacing:-.02em;margin-right:6px;line-height:1}
+.mg-card .mg-new{display:inline-flex;align-items:center;gap:5px;background:none;border-radius:0;padding:0;margin:8px 0 0;font-family:var(--body);font-size:15px;font-weight:800;color:#B4610F;animation:none}
+.mg-new svg{width:17px;height:17px;fill:#FFC530}
+.mg-card .mg-old{font-size:15px;margin:8px 0 0}
+.mg-stats{gap:6px;margin:16px 0 4px;font-size:15px}
+.mg-stats span{border-radius:10px;padding:6px 12px}
+.mg-stats.solo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#F6F0E8;border-radius:14px;padding:12px 4px}
+.mg-stats.solo span{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border-radius:0;padding:0 8px}
+.mg-stats.solo span+span{border-left:1px solid #E5DACD}
+.mg-stats.solo b{margin:0;font-size:28px;line-height:1.1;color:#2A221C}
+.mg-stats.solo small{font-size:13px;font-weight:600;color:#8A7A6D;line-height:1.3;word-break:keep-all}
+.mg-card .mg-perfect{font-family:var(--body);font-size:15px;font-weight:700;margin:12px 0 0}
+.mg-wl{border:1px solid #EADCCB;border-radius:14px;margin:14px 0 4px}
+.mg-wl summary{font-size:16px}
+.mg-btns{gap:8px;margin-top:20px}
+.mg-btn{min-width:9.5em;border:1.5px solid #E2D6C8;border-radius:12px;padding:11px 22px;font-size:18px;box-shadow:none;transition:background-color .15s,border-color .15s}
+.mg-btn:hover{border-color:#CDBBA6;background:#FBF7F2}
+.mg-btn.go{box-shadow:none}
+.mg-btn.go:hover{background:color-mix(in srgb,var(--acc) 88%,#000);border-color:color-mix(in srgb,var(--acc) 88%,#000)}
+.mg-btn.go:active{transform:translateY(1px);box-shadow:none}
+@media (max-width:480px){.mg-btns .mg-btn{flex:1 1 0;min-width:0;padding:10px 12px}.mg-stats.solo small{font-size:12px}}
 /* 휴대폰: '게임 시작' 막대 얇게(2026-10-29 디자인팀) */
 @media (max-width:600px){.mg-gobar{padding:6px;gap:6px;bottom:8px;border-radius:18px}.mg-sel{display:none}.mg-start{width:100%;font-size:21px;padding:8px 18px}}
 /* ===== 디자인 다시 ②(2026-10-29 선생님: '안 예쁘다') — 한 줄 흐름: 무엇을(단원 알약) → 어떤 게임(그림 카드) → 시작 막대.
@@ -755,24 +797,64 @@ html body .hs-mgrail nav.mg-gnav a[aria-current="page"]{background:none!importan
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a{background:none!important;border:0!important;border-radius:0!important;color:var(--soft)!important;padding:0 8px!important;box-shadow:inset 0 -2px 0 transparent}
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a:hover{color:var(--ink)!important}
 html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a[aria-current="page"]{background:none!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--ink)}
-/* 단원: 학기별 줄(2026-12-16) — 3~6학년은 1학기·2학기·더 해 보기 세 줄, 줄 머리에 학기, 단추 앞에 'N단원' */
-.mg-units.rows{display:block;margin:0 0 10px}
-.mg-urow{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
-.mg-urow:last-child{border-bottom:0}
-.mg-ulab{font-size:13.5px;font-weight:800;color:color-mix(in srgb,var(--soft) 70%,var(--paper))}
+/* ===== 메뉴 줄 줄이기(2026-12-17 선생님: '메뉴가 세로로 여러 줄, 합칠 수 있는 것은 합쳐서 배치 다시') — 수학 교구실(PR 61)과 같은 네모 고르기 막대:
+   ① 학기 고르기 막대 + 그 학기 단원 한 줄 + 모두 섞기  ② 고른 내용·계산 고르기 | 난이도 막대  — 여섯 줄 → 두 줄. 넓은 화면 왼쪽 메뉴바는 학기별 묶음 그대로 ===== */
+.mg-seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.mg-seg .mg-segb,.mg-lvs .mg-seg .mg-lv{position:relative;flex:0 0 auto;min-height:34px;margin:0;border:0;border-radius:9px;background:transparent;box-shadow:none;color:var(--soft);font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.2;padding:5px 14px;cursor:pointer;white-space:nowrap}
+.mg-seg .mg-segb:hover,.mg-lvs .mg-seg .mg-lv:hover{background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink)}
+.mg-seg .mg-segb[aria-pressed="true"],.mg-lvs .mg-seg .mg-lv[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+.mg-seg .mg-segb:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px}
+.mg-seg .mg-segb.has[aria-pressed="false"]::after{content:"";position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+/* ① 단원 한 줄 */
+.mg-units.rows{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.mg-units.rows .mg-urow{display:none}
+.mg-units.rows .mg-urow.on{display:block;flex:0 1 auto;min-width:0}
+.mg-units.rows .mg-ulab{display:none}
 .mg-uits{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
-.mg-units.rows .mg-unit.all,.mg-units.rows .mg-unit.all[aria-pressed="true"]{border:1.5px dashed var(--line);padding:5px 13px;margin-left:4px}
-.mg-units.rows .mg-unit.all[aria-pressed="true"]{border-color:transparent}
+.mg-uall{display:flex;align-items:center}
+.mg-uall::before{content:"";align-self:stretch;width:1px;min-height:22px;margin:4px 10px 4px 0;background:var(--line)}
+.mg-units.rows .mg-unit.all,.mg-units.rows .mg-unit.all[aria-pressed="true"]{border:0;margin:0;padding:7px 11px}
 .mg-units.rows .mg-unit.all::before{content:none}
-@media screen and (max-width:640px){.mg-urow{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0}.mg-ulab{padding:0 2px}}
+/* ② 고른 내용·계산 고르기와 난이도를 한 줄에 */
+.mg-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 0 0;border-top:1px dashed var(--line)}
+.mg-opts .mg-skills{display:contents}
+.mg-opts .mg-sk-h{flex:1 1 auto;min-width:0;padding:0 2px}
+.mg-opts .mg-skills .mg-chips{order:3;flex:1 0 100%;margin:0}
+.mg-opts .mg-lvs{order:2;flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0;padding:0}
+.mg-opts .mg-lvh{flex:none;margin:0;font-size:13.5px;font-weight:700;color:var(--soft)}
+.mg-opts .mg-lvd{flex:none;margin:0;font-size:12.5px;color:var(--soft);max-width:13em;line-height:1.35}
+@media screen and (max-width:900px){.mg-opts .mg-lvd{display:none}}
+@media screen and (max-width:640px){
+.mg-units.rows{gap:8px}
+.mg-units.rows>.mg-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.mg-units.rows .mg-urow.on{flex:1 1 100%}
+.mg-uall::before{content:none}
+.mg-opts .mg-lvs{flex:1 1 100%}
+.mg-opts .mg-lvs .mg-seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+}
+/* 넓은 화면 왼쪽 메뉴바: 막대 없이 학기별 묶음(이름표+단원 세로 목록), 계산·난이도는 아래로 쌓기 */
 @media screen and (min-width:1200px){
 .hs-mgrail .mg-units.rows{display:block}
-.hs-mgrail .mg-urow{display:block;padding:0 0 6px;margin:0 0 6px;border-bottom:1px solid var(--line)}
-.hs-mgrail .mg-urow:last-child{border-bottom:0;margin:0}
-.hs-mgrail .mg-ulab{display:block;padding:2px 10px 4px;font-size:12.5px}
+.hs-mgrail .mg-units.rows>.mg-seg{display:none}
+.hs-mgrail .mg-units.rows .mg-urow,.hs-mgrail .mg-units.rows .mg-urow.on{display:block;padding:0 0 6px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.hs-mgrail .mg-units.rows .mg-ulab{display:block;padding:2px 10px 4px;font-size:12.5px;font-weight:800;color:color-mix(in srgb,var(--soft) 70%,var(--paper))}
 .hs-mgrail .mg-uits{flex-direction:column;align-items:stretch;gap:2px}
-.hs-mgrail .mg-units.rows .mg-unit.all,.hs-mgrail .mg-units.rows .mg-unit.all[aria-pressed="true"]{border:0;box-shadow:none;margin:0;padding:7px 10px;border-radius:10px}
+.hs-mgrail .mg-uall{display:block}
+.hs-mgrail .mg-uall::before{content:none}
+.hs-mgrail .mg-units.rows .mg-unit.all,.hs-mgrail .mg-units.rows .mg-unit.all[aria-pressed="true"]{display:flex;width:100%;border:0;box-shadow:none;margin:0;padding:7px 10px;border-radius:10px}
+.hs-mgrail .mg-opts{display:block;border-top:0;padding:0}
+.hs-mgrail .mg-opts .mg-skills{display:block}
+.hs-mgrail .mg-opts .mg-lvs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0 4px}
+.hs-mgrail .mg-opts .mg-lvh{flex-basis:100%}
+.hs-mgrail .mg-opts .mg-lvs .mg-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.hs-mgrail .mg-opts .mg-lvd{display:block;flex-basis:100%;max-width:none}
 }
+/* 게임 화면은 어두운 화면에서도 밝은 바탕 그대로라 그림 선도 밝은 화면과 같은 색으로(2026-12-17) */
+.mg-stage .mg-fig{color:#2A221C}
+/* 보기 고르기 글 문제: 머리말 한 줄, 번호+보기는 한 덩어리로 줄 맞춰(2026-12-17) */
+.mg-q.tx .mg-pkh{display:block}
+.mg-q.tx .mg-pkg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em .8em;margin-top:.12em}
+.mg-q.tx .mg-pki{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap}
 /* ── 혼자 빙고·빙고 대결 (2026-12-07) ── */
 .mg-bingo-bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,#FFF0F5,#FFD3E1 60%,#F9B9CF)}
 .mg-bingo-bg.duel{background:linear-gradient(90deg,#D6E9FF 0 50%,#FFE0E0 50% 100%)}
@@ -3707,7 +3789,7 @@ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#pz1) body>nav :is(.hj-n
 /* 과학 한 화면 앱 위 막대: 홈·자료 목록·단계 목록·전체 보기 회색 알약 → 글자 단추(크기 그대로) */
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a){background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:10px!important}
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAANYAA8AAAAABbwAAAL+AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBKBEICoQog2QBNgIkAxgLEgAEIAU4ByAXJBgSG2EEUZSsyb8QPxbijffMpkb+0RAdEMTzeVW9n7QyspbE4LQ9C+NsYGheI1pclV6MAxTiraL+h26mXTTFwiIKbU5r8xqAAQaU4fi3AbIG0NPzi75tS8riHoFJaue2z96AAAaBBCM1ap1eEIUO8D8AoBt+MhMTmDJMi0CCdUW7Ti/l7uhiUqKJUqQUmqIUK7O1G18tSA51+t8y4J8jOIh86SEAifcDEYoNQbAigCcCBKJG984mGEChAQolM0HtAUAHNCCSUO3QdEGoYaR2x8gFDKwoVKhTjHfMgn8u/4PA8765/+XG2xuD5TOCYY4QDdBMJcJGECLG20UTMA8sKHX459IoKORr+KFgQZD/MQCwAuD6EnI98GsCOqrLPKaG2dFR111dYzQHi7/r2FFTsi7pvMbTvOPOmovJSXdRznpvbbyS342xX7smZdevO1RevUrplSvjUt74yusjuJa92+kY9iuFVXffdig9Yxiw2HEDw34tnquDW0OQgziIoRk9YEc5mIwWVb89L4a0vlwNtqh7q7wmLTZ4Mr4sk46vvMpYXN8Y/dGj34hq+P2LMR///3Is+98/H7IJUmeF/zh45uCPMz9Onzn9g94Hv4ws5Ys7n3/Yu7m9adOjefM7mKLFC4QAQEdkqnkQSosjtGve9RbET0YKrYZ07N+mYVpytf3h0dViq7Zp0DC9XUhpm8IaAVFdmie9L6pTvU7tavEp6VUzSmJb+zyqVz/83Kk1b94eqlvarFqzbtVMQzL+/91RNyp33YQ1fZu5Hetd47epV/edVbvXrtW2RZ3kluHNRt6uEhiW8C4xM6X+6OUrSuY+rtG1S3XM171rD+xCjS5damC+Vr1L1xoyEAQggCZTmlmXjOosFn61OlgBuHs1q/fcU/R/W22R5jOAFQWAwK/hGLEERPQxK0bRtRf0gSeGjaTPCnXkUUkvCAz3bYpgNES3oXCGMBVwBH+yGTEpMxU+A19iclIyJlAA0O9QgY2J62czIW0xYlUby4XVk5qSrfsTAQAAAA==) format('woff2');unicode-range:U+2716,U+2795,U+2796,U+2797,U+1f522}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAYwAA8AAAAAEHQAAAXWAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBJBEICplslngBNgIkAxYLEAAEIAU4ByAXJBgQG+0NAI7UUC08WxbQps0eR+QO8buICFXSGPHWIaIVF2gdqk5SU0VeTGoS//+31urMnHDnK6VgEopFHq2QZt4s8lcGM4suIZGKiFaihRIuFHohJyDcGHXzQ56eZ9ucqQUB/QAIAIdQhIOKSztWIgAsAHwEAAAsJ9JSSAFpc+k6gML9SyQ+9Gc0MqWUIQkxymWDi4EvAOeWdelSBnOk/KP/0A8y4OeiZ3xOHS1MEkYiEARCgAropoaCmTBg4FjCkIaECoaW7ua5NRUBGSs2ho7VoKpKwMksEsHPH0xgIuUflNejMfzrZ/Q/CMqQodYCul8/zbpAvg/KKGBAz5ooICnGXakAWIxHRAakoNd/8bGGE+gjuEvlHlZAUlfIsOi37GvJUc/hEQg5AlpxLBvOhg6VcTJWyREySTKWnArPTtnjJbtXIrtP4p0eCTY3c5oSqw8ezfA+RZwDzmccThvk8Fbf9/g6uN3VVIPhNAJ9Hd5m1Re8NVWNh3Prdnt4py+l4eLR6BqPO6fykLt/Rb0P6bx6Pdk38E7948+hXdbwznWwrdXdc/ee6YD18We8ZN8aUXPEnXCVd8LmrtzfufBgSCP1wYOUuW6/6svwkssVVZuayiTTyrWweaq45HlHU+5eJPuRcOHQPc5R7baPfNBMv/EQbOfb7T4MW2X3rT6yb+Yc50hVLp8WeuN9sDHef9SUKZMmkxy9SY2JccHkSb6YbI9w7CGy+3jeeZXoTg9gu8w/YBfX23mR7Bc4xznYztdNmTR5gBsYef9xisl5Nbm15TXWKtKq+zeroymYPIWfVOO4QMQRT/aLvPM8sA8CB9s5bqqQ4TdT/drfNWkKP8lEhXnaksz2JbMaFpUcmTh74Lendz3rvnChpT6N82dPbGe5d81qn6kp6dxN+uMAY23J8oYlJVsHjmm4tnWFzzp1qqU+jfPHDGpnub+A5TXGCT+22NDQszsVWubr5hs6o7BX94aTOR8ScvzMOaUNOXkxQ7bnaFu+bid0QqEFibEts3RxM6PMBfaouCxdiU60gArFTu1avo7ZnrOte86K/jl13LLHyZ+v+VmneK7ki1U345ctv5rSoZJTPlfofDvvPE5JjZX34GenZAzhvi4wxYh/3dIWuFKWFqRtjes8u7VumLok2Vgq5z887Be11uSoyUhon2+KXNvv4QdOYSxNVpfoh7We3Tl+RVpB8lKXpuD0ezHGbPr6jTMjRTZb1sPIW2Wzjfn6y+ElBiF5T+b3YYb0BGuCNV2f9r35TLJgKA17LM0fKLr6PPlTXh+X+KUq0pgSMirIfCrmL3FGSn1iYn2KOOMLZXGQOWRUijFS9WVinLweQRXw+7eHGfD7t2NTpeWG5fp/1kZrWdPLKg62Vpkh39rf0mhpg/+hHjyLH9UyyqgsVkUV9+hZHBv9KJraVFS0sUCHHpsZH6UqVtpfhs0PNTjso0PX4mUFAiJnzY+cbrOMtmB0jTrkWavQ0CFfpKamBcS8Pzty1NnALI3LpYn6eGdUbDMB5Vx3ufbNrqgocNDIswEmY6MrOpLOnXMRdlf8s8iMf+ZkLoH/soX2MdtfClGC9ojliChEC4JGEPViNaO/vBUNQQwjdQMebIkIzRCl0aJIBiG6/0HLQa2gFk2FoNUTEIJcImEDEclgLKRuQEPyqIggdmfIWjwYkESRIeex4BTWxEBGogQK+4OYFoLg80RcX8Pic2729KKRw3JnF+88u8gAK9MzL0V0QMwryQwhedenFTFP1reDLOrXKsRnQYhD6EFi06PoyqOWo4tPVyQ8xCkQcS363fWaHp5vHlUDykW4TEILXr3obumhzHkewAdAtX3paTnAH7rnw77A6X73XllsTDUB7yr5XGIPF/ZsFQAVg5X8goGYwCUyI5lgvOqflAD4S7ZBvg2BiQzCIQGxgVG1AqgNBMjqReXohwEYh6HohdGo2WBQ7RmIsZBMvecXmAVVRqpVZ4pYYgNjQf2JS2Rq/R8dPmIBAAAA) format('woff2');unicode-range:U+1f4a1,U+1f4cb,U+1f4d0,U+1f9ee}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAM8AA8AAAAABVwAAALlAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhCiDfwE2AiQDDAsIAAQgBTgHIBckGAgbKgQILgpjY2b0O868aMLAeMpF+Yoq6Cn//uszMx9GBDiCV9B9tRGUMt8gFCKAIaDh/WvvgjCe5GAPU90c4EnaDkm/MY9gKwYSLO4SE0Va+c+K8D+X0zubtgaNTXSChwc8we69T3c8VlkYSMpjW+GistACydzFCqURrdFlyM8bEBBMKumoo0uXBAJxAP8BAC7YaS/wA79yv30Apdc19h6zTVhohJ+RlakomIEK5KruPqMStPyL+C9g4b9QCFioX0AA6seBTIIQIhABsQhIxayZU9YEA4DBAgajvQBzAgA4wAK5se7AokJbgsGRiUxwCN6Ixdn6hAAIBaAQADBQzB6Efr4EMOr8fwQDlwH85/uBM6AIAMDR3NlMn9xeshi8fTjx9u1gd3cKgro3j8sXNbt06ZL/b5Mnzvr/XHp4D9YdAytTU4sXRtVYyr17+dZbvNs3w2tH8JJmFc2f93OXMnnOz4lo7zbw7tBpMSkpFbpWO6M2IL2G7LHbFQE7oeQAICV05AI/N0njt/0cYWYn3VzgHR1xYLq4YexuVUCNLd6H27IbHvgfSp26J77ShR5rTrJ5byNiumOCfF2HNvV0qJRtaoWgrdz0bxclRn74jqvoKIuT4UvdNfX3RTnLz/foSqBYWOXysAKeAqdMMgqvD7flbUTMtA3y2Q5ttBrLBe1lRpF30CIevGNpXKmHfffGih2JZLVCEZb/R0+bDmzsZLLCYkbbowwRxcVKKiPnZ+doHcuUXuyZ7sR+IQlpr2BgM5zGMSvtEu+c1WpDdZUlK6veu6iKqmEm8vrG9gxt6GSwvY+WF7o7VI9YJJR+A4MBCgfeRXmFthMABFhta7pU/p4bzPtaSCAAT+5UzpF7YMh/B8n/MhCIWY7/vwwuVEEXEqRAmLf2BXMBjK8VnNmypNlmSMciF4QhHLRKEJp+5CCzmMMqFjKN5YxhFvOYw1xWYgHAPWYrtKLId6M5uaBclAuYmLEBFxoA) format('woff2');unicode-range:U+1f9e9}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAPkAA8AAAAABegAAAOKAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoUUhHsBNgIkAxALCgAEIAU4ByAXJBgKG8AEIC4GnDLFjlQ4YlzncdIMHWP5Roy71/npYwTRoc1eSsVgqYABqgU0ZDGJxqj+d3qR6j+/7jv3zXzQC7JBDAlu6gpt65ZgRbj+qX8HzrkK0PhPt9TGLIpITF2An7M0bfoguA8/zt7fdrCQoAZVOYJKTpcO/pf3o6AEIu66m9AEBkgb+M6fz3M5vdv/RmtTekeBZdgLbE9qWzgFxwLcguHYFgUUUOCa6twgkR4qacbcSHn8ggCU4eRGtjWuviDAA/wjIMvMSDrlgJyOaIcQn2cyZ8aSXqmhoxAqoRCVkCAXcXS283CArc32j8/EUnhA0ZBk0odA92yTgUCQmqB2to4VjCfmEoAEDjbMSCdp6UhFIFHRDxNrpAgmDnIDgrhrefAgMElVTAOyHL5R+yBQrEIeSGbKwg5C/tOoJNBvawoQq9I/g0TiXhFQAXxBBANIxuiuyMtTlG/IO5mVBetvMnk5e3pikRwvthNvZv6ie8y84baD6xwUl1rH23mn1Pv7nOT9grYErldvyvE2cePbeyxf11mEO5ncWYST6Vqj1/OdOXBq3CXnL1i+hM9QOnENveNHyUp1F7fsH898Jh1UVuGxV3SZfc8bjR7Q5MbMf94fH2P5WtSsUiX3V/XEMzv+ASe/C8RE9wOChh7B4x+1JFYK2lsbgur/N1PdsfXCh9MxkW17b5cRDdVsrtPl0g+ozof6DjrOAkytEXd5/yK5IG5ffluB5lDM/vn1+056YWzMjbw/21CVum628RLaOrYZImNuZtvCrSqYB6sHqWlRla4QX+v2+4oxWw/VBfaN9lkdH0pNVZZKZdms3Y6BTsPkUlXolZsYpmZhqeZoS5/2KjahoTbKWlnTykpTw25ppaGp8Hsx+viawNSXMPlt032NpA5bW1yS7kdA0Uf+byXbZeMxkl3irZS2pt3UtOTceIlG1uNV7tq97+rTGP4+rxUGIdeQEJl9JlGh3KzU6m/vsy8VaSERJ4s+B53M5ZpM7IQ2vEyOG6OLAb/av126d6gvKPhdhThHl8KkMGpGaz7T63fHw6wtbbVMgZ8EIEOazlt/sREcRYI0GAG8XfUS2h2y/7eQDsVnoAi2Mfwn5suKBYjZIimoylLfTQgXFkXChU+KJQFeS3DjQDQmMKiBsE2AKo42ySvqq0nriLFEGUMlPTA0V15bw5ngPK5/PKExyYK6g1mRdUiu7mIgAAAA) format('woff2');unicode-range:U+1f355}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAJIAA8AAAAABAAAAAHwAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBEEQgKgWiBUQE2AiQDEAsKAAQgBTgHIBckGAob2gIALgpjY9nYCYuQNrLRpgt30wbmv4iHp/1+nTtvMLVG8mjJQ/sNi1BpVFK0UmHF6oaydf/Pj8v3D2Q1EychKznNTah0EkNZaE4HDjn6dvUQcoi1TKj2z39qVsudQJpAkFKA0W3JcZI+Pljz3FoQBJ4EnkFAlO5Q0VmmbBIdEKjVb1DshJOzgSRDGSDXdsQTVFCxVvEMYrA6xRe1iVPfVJGiiFTmAexwtdv3D9IiEBqm/2+qKiXqqSqhbwRQVQIwrEYI1QLtAv3SXV19NwIkBZIUTyC9AyQUaFcItMuWUa1aYrhh7jDRVCa/9+cvvgSAEGVqQQbVSNgCLgHIAEijwx3D79qy2hPU/xJp0wd1JKeh5fpJ32Z1yfwrZdjT2b6XOyLs6limjmxKSus2Ub+jtXGOMiyqb96Ch5ma4pn1nSynP3e9t+Ri8cWku6MyhjWMxiIRjSMVfzdv2meh4LpOnWpM7wK6mOEDyv9Wpkjkpt7dvqHP82Zm/9V4Gj/3hs8P5k7SJWM2M2B32ClAoIjHy+n7iTKm75911eBXG3X92tvJItwC1RIIniS10z4wIIsE/Fz8VQ+SskbItrY0YJQMKkSukTQyvzWo1+hYjTo9mlXolKdGgzr1umGB/NMgK9F8b1TkyDXjgsFKOiE+Yg4cAAA=) format('woff2');unicode-range:U+2b50}</style><!--/hj-emfont--></head><body>
+</style><!--/hj-ctheme--></head><body>
 <main>
 <nav class="mg-gnav" aria-label="다른 학년"><a href="g1.html">1학년</a><a href="g2.html">2학년</a><a href="g3.html">3학년</a><a href="g4.html">4학년</a><a href="g5.html" aria-current="page">5학년</a><a href="g6.html">6학년</a></nav>
 <h1>⭐ 5학년 교과수학게임</h1>
@@ -3716,8 +3798,8 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <section class="mg-sec" aria-labelledby="mgH1">
 <h2 class="mg-h" id="mgH1"><span class="mg-no">1</span>무엇을 연습할까요</h2>
 <div class="mg-units" id="mgUnits"></div>
-<div class="mg-skills" id="mgSkills" aria-label="이 단원의 계산 단계"></div>
-<div class="mg-lvs" id="mgLvs" role="group" aria-label="난이도"></div>
+<div class="mg-opts"><div class="mg-skills" id="mgSkills" aria-label="이 단원의 계산 단계"></div>
+<div class="mg-lvs" id="mgLvs" role="group" aria-label="난이도"></div></div>
 </section>
 <section class="mg-sec" aria-labelledby="mgH2">
 <h2 class="mg-h" id="mgH2"><span class="mg-no">2</span>어떤 게임으로</h2>
@@ -4520,8 +4602,53 @@ window.MG={"g":5,"units":[{"id":"u1","sem":"1학기 1단원","nm":"자연수의 
     if (t.k === 'b') return '<span class="mg-blank" aria-label="빈칸">?</span>';
     return '';
   }
+  function txH(q) {   // 글 문제: 어절(띄어쓰기) 단위로 묶어 낱말 가운데서 줄이 바뀌지 않게 — '10권을'처럼 수와 뒤에 붙는 말도 한 덩어리 (2026-12-17 선생님: 문제 문장이 중간에서 끊김)
+    // 문장이 둘 이상이면 문장마다 새 줄에서 시작, '남은 것은'·'몇 분의 몇'처럼 뜻이 붙어 있는 말은 한 줄에 둡니다.
+    // 보기 고르기 문제(①②③…)는 머리말 한 줄 + 번호와 보기를 한 덩어리씩 — 번호가 줄 끝에 홀로 떨어지지 않게
+    var mi = q.map(function (t) { return typeof t === 'string' && /^\s*[①-⑤]\s*$/.test(t) });
+    if (mi.indexOf(true) >= 0) {
+      var head = q.slice(0, mi.indexOf(true)), its = [];
+      q.forEach(function (t, i) {
+        if (i < head.length) return;
+        if (mi[i]) { its.push('<span class="mg-tx mg-pkm">' + t.trim() + '</span>'); return }
+        var x = typeof t === 'string' ? (t.trim() ? '<span class="mg-tx">' + esc(t.trim()) + '</span>' : '') : tokH(t);
+        its[its.length - 1] += x;
+      });
+      return (head.length ? '<span class="mg-pkh">' + txH(head) + '</span>' : '') +
+        '<span class="mg-pkg">' + its.map(function (x) { return '<span class="mg-pki">' + x + '</span>' }).join('') + '</span>';
+    }
+    var ws = [], h = '', raw = '';
+    function flush() { if (h) ws.push({ h: '<span class="mg-w">' + h + '</span>', r: raw }); h = ''; raw = '' }
+    q.forEach(function (t) {
+      if (t && t.k === 'fig') { flush(); ws.push({ h: '<span class="mg-figb">' + tokH(t) + '</span>', r: '', fig: 1 }); return }   // 그림은 글줄과 따로 한 줄
+      if (typeof t !== 'string' || t === '○') { h += tokH(t); raw += '#'; return }
+      if (/^[+−×÷=()]$/.test(t)) { flush(); ws.push({ h: tokH(t), r: t }); return }
+      t.replace(/쓰세요\./, '고르세요.').split(/(\s+)/).forEach(function (x) {
+        if (!x) return;
+        if (/^\s+$/.test(x)) flush(); else { h += '<span class="mg-tx">' + esc(x) + '</span>'; raw += x }
+      });
+    });
+    flush();
+    // 붙여 둘 말: 앞말에 붙는 '것·수·때', 뒷말과 붙는 '몇', 따옴표 안의 말('구분의 사')
+    var ph = [];
+    function qOpen(s) { return (s.match(/['"‘’“”]/g) || []).length % 2 === 1 }
+    ws.forEach(function (w) {
+      var last = ph[ph.length - 1];
+      if (last && !w.fig && !last.fig && (qOpen(last.r) || /^(것|수|때)(은|는|이|가|을|를|도|와|과|의|에|에는|만|으로|로)?[.?!,]?$/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
+      else ph.push({ h: w.h, r: w.r, fig: w.fig });
+    });
+    var figs = '', sens = [[]];
+    ph.forEach(function (w, i) {
+      if (w.fig) { figs += w.h; return }
+      sens[sens.length - 1].push(w.r.indexOf(' ') > 0 ? '<span class="mg-ph">' + w.h + '</span>' : w.h);
+      if (/[.?!]$/.test(w.r) && i < ph.length - 1) sens.push([]);
+    });
+    if (sens.length < 2) return figs + sens[0].join(' ');
+    return figs + sens.map(function (x) { return '<span class="mg-sen">' + x.join(' ') + '</span>' }).join(' ');
+  }
   function qH(p) {
-    var q = p.txt || p.q, h = q.map(tokH).join(''), hasB = q.some(function (t) { return t === '○' || (t && t.k === 'b') });
+    if (p.txt) return '<span class="mg-q tx">' + txH(p.txt) + '</span>';
+    var q = p.q, h = q.map(tokH).join(''), hasB = q.some(function (t) { return t === '○' || (t && t.k === 'b') });
     if (!hasB && !p.txt) h += (q[q.length - 1] === '=' ? '' : tokH('=')) + '<span class="mg-blank">?</span>';
     return '<span class="mg-q' + (p.txt ? ' tx' : '') + '">' + h + '</span>';
   }
@@ -4604,19 +4731,26 @@ window.MG={"g":5,"units":[{"id":"u1","sem":"1학기 1단원","nm":"자연수의 
     var m = (u.sem || '').match(/[12]학기/g);
     return m && m.length === 1 ? m[0] : '';
   }
-  function drawUnits() {   // 학기가 있는 학년(3~6)은 1학기·2학기·더 해 보기 줄로 나눔(2026-12-16), 1·2학년은 한 줄
+  var TABS = [['1학기', '1학기'], ['2학기', '2학기'], ['', '더 해 보기']], semTab = null;   // 학기 고르기 막대(2026-12-17)
+  function drawUnits() {   // 3~6학년: 학기 고르기 막대 + 그 학기 단원 한 줄 + 모두 섞기(2026-12-17, 줄 수 줄이기). 1·2학년은 한 줄. 넓은 화면 왼쪽 메뉴바는 학기별 묶음 그대로
     var byRow = units.some(function (u) { return semOf(u) });
     $('mgUnits').classList.toggle('rows', byRow);
-    $('mgUnits').innerHTML = !byRow ? units.map(function (u) {
-      return unitBtn(u, u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : ''));
-    }).join('') : [['1학기'], ['2학기'], ['', '더 해 보기']].map(function (r) {
-      var us = units.filter(function (u) { return semOf(u) === r[0] });
-      if (!us.length) return '';
-      return '<div class="mg-urow"><span class="mg-ulab">' + (r[1] || r[0]) + '</span><div class="mg-uits">' + us.map(function (u) {
-        var n = r[0] && (u.sem.match(/(\d+)단원/) || [])[1];
-        return unitBtn(u, n ? n + '단원' : u.id === 'all' ? '' : (u.ss || u.sem));
-      }).join('') + '</div></div>';
-    }).join('');
+    if (!byRow) {
+      $('mgUnits').innerHTML = units.map(function (u) { return unitBtn(u, u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : '')) }).join('');
+    } else {
+      var tabs = TABS.filter(function (r) { return units.some(function (u) { return u.id !== 'all' && semOf(u) === r[0] }) });
+      var selT = uSel.id === 'all' ? null : semOf(uSel);
+      if (semTab === null || !tabs.some(function (r) { return r[0] === semTab })) semTab = selT !== null ? selT : tabs[0][0];
+      $('mgUnits').innerHTML = '<span class="mg-seg" role="group" aria-label="학기">' + tabs.map(function (r) {
+        return '<button type="button" class="mg-segb' + (r[0] === selT ? ' has' : '') + '" data-stab="' + r[0] + '" aria-pressed="' + (r[0] === semTab) + '">' + r[1] + '</button>';
+      }).join('') + '</span>' + tabs.map(function (r) {
+        var us = units.filter(function (u) { return u.id !== 'all' && semOf(u) === r[0] });
+        return '<div class="mg-urow' + (r[0] === semTab ? ' on' : '') + '"><span class="mg-ulab">' + r[1] + '</span><div class="mg-uits">' + us.map(function (u) {
+          var n = r[0] && (u.sem.match(/(\d+)단원/) || [])[1];
+          return unitBtn(u, n ? n + '단원' : (u.ss || u.sem));
+        }).join('') + '</div></div>';
+      }).join('') + '<span class="mg-uall">' + unitBtn(ALL, '') + '</span>';
+    }
     var nOn = uSel.k.filter(function (k) { return kOn[k] }).length;
     $('mgSkills').classList.toggle('open', skOpen);
     $('mgSkills').innerHTML = '<p class="mg-sk-h"><b>' + esc((uSel.sem ? uSel.sem + ' ' : uSel.id === 'all' ? D.g + '학년 ' : '') + uSel.nm) + '</b><span class="mg-skn">계산 ' + (nOn < uSel.k.length ? nOn + ' / ' : '') + uSel.k.length + '가지</span><button type="button" class="mg-skt" aria-expanded="' + skOpen + '">' + (skOpen ? '접기' : '계산 고르기') + '</button></p><div class="mg-chips">' + uSel.k.map(function (k) {
@@ -4626,9 +4760,9 @@ window.MG={"g":5,"units":[{"id":"u1","sem":"1학기 1단원","nm":"자연수의 
     }).join('') + '</div>';
   }
   function drawLvs() {
-    $('mgLvs').innerHTML = '<span class="mg-lvh">난이도</span>' + MGC.LVS.map(function (x) {
-      return '<button type="button" class="mg-lv mg-lv-' + x.id + '" data-lv="' + x.id + '" aria-pressed="' + (x.id === lvSel) + '" title="' + x.de + '">' + x.nm + '</button>';
-    }).join('') + '<small class="mg-lvd">' + MGC.LVS.filter(function (x) { return x.id === lvSel })[0].de + '</small>';
+    $('mgLvs').innerHTML = '<span class="mg-lvh">난이도</span><span class="mg-seg">' + MGC.LVS.map(function (x) {
+      return '<button type="button" class="mg-segb mg-lv mg-lv-' + x.id + '" data-lv="' + x.id + '" aria-pressed="' + (x.id === lvSel) + '" title="' + x.de + '">' + x.nm + '</button>';
+    }).join('') + '</span><small class="mg-lvd">' + MGC.LVS.filter(function (x) { return x.id === lvSel })[0].de + '</small>';
   }
     /* 혼자 빙고·빙고 대결(2026-12-07) — 카드 그림 */
   function bingoThumbBoard(x, y, s, col, marks, line) {   // 4×4 작은 판: marks = 칠한 칸 번호, line = 금색 줄 칸 번호
@@ -4737,6 +4871,7 @@ THUMB['vault'] = '<svg viewBox="0 0 160 100" aria-hidden="true"><image href="dat
   }
   function remember() { last[D.g] = { u: uSel.id, k: kList().length < uSel.k.length ? kList() : [], game: gSel, np: nPl, lv: lvSel }; save(KEY + '-last', last) }
   $('mgUnits').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-stab]'); if (t) { semTab = t.dataset.stab; drawUnits(); return }
     var b = e.target.closest('.mg-unit'); if (!b) return;
     uSel = units.filter(function (u) { return u.id === b.dataset.u })[0]; resetK(); drawUnits(); drawGames(); remember();
   });
@@ -4759,7 +4894,7 @@ THUMB['vault'] = '<svg viewBox="0 0 160 100" aria-hidden="true"><image href="dat
     var m = /^#(u\d+|all)(?:-(\w+))?$/.exec(location.hash); if (!m) return;
     var u = units.filter(function (x) { return x.id === m[1] })[0]; if (u) { uSel = u; resetK() }
     if (m[2] && GBY[m[2]]) gSel = m[2];
-    drawUnits(); drawGames();
+    semTab = null; drawUnits(); drawGames();
   }
   drawUnits(); drawLvs(); drawGames(); fromHash(); window.addEventListener('hashchange', fromHash);
 
@@ -4779,16 +4914,16 @@ THUMB['vault'] = '<svg viewBox="0 0 160 100" aria-hidden="true"><image href="dat
     el.addEventListener('pointerdown', function (e) { if (e.button > 0) return; e.preventDefault(); el._pt = Date.now(); fn(e) });
     el.addEventListener('click', function (e) { if (Date.now() - (el._pt || 0) < 700) return; fn(e) });
   }
-  function hud(game) {
+  function hud(game) {   // 위 막대(2026-12-17 선생님: 알약이 많고 모두 알약이라 별로) — 숫자는 한 칸(점수·연속·레벨·시간), 단추는 한 묶음(멈춤·전체 화면·소리·그만)
     var one = !GBY[game].two;
-    return '<div class="mg-hud">' +
-      '<button type="button" class="mg-hb" data-a="quit" aria-label="그만하기">' + ICO.x + '</button>' +
-      '<button type="button" class="mg-hb" data-a="pause" aria-label="잠깐 멈추기">' + ICO.pause + '</button>' +
-      (one ? '<span class="mg-pill mg-score"><small>점수</small><b id="mgScore">0</b></span><span class="mg-pill mg-combo" id="mgComboP"><small>연속</small><b id="mgCombo">0</b></span><span class="mg-pill"><small>레벨</small><b id="mgLv">1</b></span>' : '<span class="mg-pill"><b class="mg-hud-t">' + esc(GBY[game].nm) + '</b></span>') +
-      '<span class="mg-sp"></span>' +
+    return '<div class="mg-hud"><div class="mg-stat">' +
+      (one ? '<span class="mg-pill mg-score"><small>점수</small><b id="mgScore">0</b></span><span class="mg-pill mg-combo" id="mgComboP"><small>연속</small><b id="mgCombo">0</b></span><span class="mg-pill mg-lvp"><small>레벨</small><b id="mgLv">1</b></span>' : '<span class="mg-pill"><b class="mg-hud-t">' + esc(GBY[game].nm) + '</b></span>') +
       (GBY[game].timer ? '<span class="mg-pill mg-time"><small>남은 시간</small><b id="mgTime"></b></span>' : GBY[game].pill ? '<span class="mg-pill mg-time"><small>' + GBY[game].pill + '</small><b id="mgPill">0</b></span>' : one ? '<span class="mg-hearts" id="mgHearts" aria-label="하트"></span>' : '') +
-      '<button type="button" class="mg-hb" data-a="full" aria-label="전체 화면">' + ICO.full + '</button>' +
-      '<button type="button" class="mg-hb" data-a="mute" aria-label="소리 켜기·끄기" aria-pressed="' + muted + '">' + (muted ? ICO.mute : ICO.vol) + '</button></div>';
+      '</div><span class="mg-sp"></span><div class="mg-ctl">' +
+      '<button type="button" class="mg-hb" data-a="pause" aria-label="잠깐 멈추기" title="잠깐 멈추기">' + ICO.pause + '</button>' +
+      '<button type="button" class="mg-hb" data-a="full" aria-label="전체 화면" title="전체 화면">' + ICO.full + '</button>' +
+      '<button type="button" class="mg-hb" data-a="mute" aria-label="소리 켜기·끄기" title="소리 켜기·끄기" aria-pressed="' + muted + '">' + (muted ? ICO.mute : ICO.vol) + '</button>' +
+      '<button type="button" class="mg-hb mg-hq" data-a="quit" aria-label="그만하기" title="그만하기">' + ICO.x + '</button></div></div>';
   }
   function setHud() {
     if (!S || S.two) return;
@@ -4907,9 +5042,9 @@ THUMB['vault'] = '<svg viewBox="0 0 160 100" aria-hidden="true"><image href="dat
         (hintOf(w.p) ? '<span class="mg-hint">' + esc(hintOf(w.p)) + '</span>' : '') + '<span class="mg-wa">정답 <b>' + aH(w.a) + '</b>' + (w.pick ? ' · 내가 고른 답 ' + aH(w.pick) : ' · 놓쳤어요') + '</span></li>';
     }).join('');
     o.innerHTML = '<div class="mg-card mg-res"><p class="mg-why">' + esc(why) + '</p><h2>게임 끝!</h2><div class="mg-stars">' + sh + '</div>' +
-      '<p class="mg-big"><b>' + S.score + '</b>점</p>' + (best && S.score ? '<p class="mg-new">새 최고 기록!</p>' : old ? '<p class="mg-old">최고 기록 ' + old + '점</p>' : '') +
+      '<p class="mg-big"><b>' + S.score + '</b>점</p>' + (best && S.score ? '<p class="mg-new">' + ICO.star + '새 최고 기록!</p>' : old ? '<p class="mg-old">최고 기록 ' + old + '점</p>' : '') +
       (GM[S.game].endText ? '<p class="mg-old">' + esc(GM[S.game].endText()) + '</p>' : '') +
-      (GM[S.game].endText ? '' : '<div class="mg-stats"><span>맞힌 문제 <b>' + S.right + '</b></span><span>틀리거나 놓친 문제 <b>' + S.wrong + '</b></span><span>최고 연속 <b>' + S.bestCombo + '</b></span></div>') +
+      (GM[S.game].endText ? '' : '<div class="mg-stats solo"><span><b>' + S.right + '</b><small>맞힌 문제</small></span><span><b>' + S.wrong + '</b><small>틀리거나 놓친 문제</small></span><span><b>' + S.bestCombo + '</b><small>최고 연속</small></span></div>') +
       (wl ? '<details class="mg-wl"' + (S.wrong <= 4 ? ' open' : '') + '><summary>틀린 문제 다시 보기 (' + S.list.length + ')</summary><ul>' + wl + '</ul></details>' : S.right && !GM[S.game].endText ? '<p class="mg-perfect">하나도 안 틀렸어요! 정말 멋져요.</p>' : '') +
       '<div class="mg-btns"><button type="button" class="mg-btn go" data-a="again">한 판 더</button><button type="button" class="mg-btn" data-a="menu">게임 고르기로</button></div></div>';
     stage.appendChild(o); sfx('end');
