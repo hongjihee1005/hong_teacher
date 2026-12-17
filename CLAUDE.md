@@ -621,6 +621,7 @@ grade1/ … grade6/
   수 모형: `V3.sync(op)`로 2D 상태를 따라가고 모으기·풀기는 움직임으로 보여 줌. 끌면 돌리고, 조각을 누르면 하나 빼기(2D와 같은 동작), 두 번 누르면 시점 처음으로. 좁은 화면은 위에 백, 아래에 십·일을 나란히. WebGL이 안 되면 2D만 남음.
   주사위·동전: `V3.show(n)`이 2D `roll()` 결과대로 굴러 떨어짐(움직임 줄이기 설정이면 바로 멈춤). 굴리는 동안 결과 표를 흐리게, 글 결과(`.dc-show`)는 화면엔 숨기되 읽기 도구용으로 남김.
   설명 영상: `tools.py`의 `video=dict(title, src, poster, cap)` → `build.py`의 `video()`가 쓰는 법 아래에 영상 칸(`{VIDEO}`)을 넣음. 파일은 `project/mathtools/media/`(수학 사이트에서는 MAIN 주소로 넘어감). 지금은 base10의 '27 + 15 받아올림'(HyperFrames+three.js 15초 + Motion Canvas 세로셈 10초). 원본과 다시 만드는 법은 프로젝트 파일 `수학교구실/받아올림영상_세도구_원본/README.md`. 영상 칸 꾸밈은 `tools/base10.css`(다른 교구 쪽이 바뀌지 않게).
+- **단추·메뉴 정리(2026-12-17 선생님: 알약 단추가 많고 메뉴가 너무 나열돼 읽기 어려움):** 알약(999px) 단추를 쓰지 않습니다. `page.css` 공통 꼴: `.tl-btn` 네모 단추(모서리 10px) · `.tl-go` 주된 단추(채움) · 켜고 끄는 단추(`data-a`+`aria-pressed`)는 체크 칸 · `data-a="clr"`/`"reset"`은 조용한 글자 단추 · 하나만 고르는 줄은 `<span class="tl-seg">` 고르기 막대 · 이어진 단추는 `<span class="tl-grp">` · 줄 이름표 `.tl-lab` · 묶음 `.tl-g`, 줄 `.tl-row tl-ctl`. 위쪽 막대에 교구 8개를 늘어놓던 `nav.tl-gnav`는 없애고, 머리 오른쪽 '다른 교구'(`details.tl-pick`, `build.py`의 `AREAS`·`pick()`, 메뉴와 같은 영역 3묶음)로 접었습니다. 교구를 더하면 `AREAS`에도 넣기(빠지면 '그 밖의 교구').
 
 ### 기타 › 수학게임 › 우리 반 그래프 (`project/classgraph/`, 2026-10-07)
 

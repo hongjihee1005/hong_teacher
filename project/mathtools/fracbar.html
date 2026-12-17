@@ -13,11 +13,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px)}
 button{font:inherit;color:inherit;cursor:pointer}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.2vw,46px);margin:0;line-height:1.15}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);margin:0 0 6px;color:var(--acc)}
-.tl-gnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.tl-gnav a{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:3px 13px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--soft);text-decoration:none;font-family:var(--display);font-size:16px}
-.tl-gnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .tl-head>div{flex:1 1 260px;min-width:0}
+.tl-head{position:relative}
 .tl-ico{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:color-mix(in srgb,var(--acc) 14%,var(--paper));font-size:38px}
 .tl-desc{margin:2px 0 0;color:var(--soft)}
 .tl-rec{margin:4px 0 0;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--acc) 80%,var(--ink))}
@@ -26,9 +24,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .tl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .tl-bt{font-family:var(--display);font-size:clamp(20px,2.2vw,26px)}
 .tl-sp{flex:1}
-.tl-btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:16px}
-.tl-btn:hover{border-color:var(--acc)}
-.tl-btn[aria-pressed="true"],.tl-btn.tl-go{background:var(--acc);border-color:var(--acc);color:#fff}
 .tl-host{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:260px}
 .tl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 .tl-msg{margin:0;text-align:center;min-height:1.4em;color:var(--soft)}
@@ -40,7 +35,61 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .creditbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
 .tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
 .tolist.on{display:inline-flex}
-@media print{.tl-gnav,.tl-bar,.tl-how,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}@page{size:A4;margin:12mm}}
+@media print{.tl-pick,.tl-gnav,.tl-bar,.tl-how,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}@page{size:A4;margin:12mm}}
+/* ── 단추와 메뉴 정리(2026-12-17 선생님: 알약 단추가 많고 메뉴가 너무 나열돼 읽기 어려움) ──
+   네모난 단추(모서리 10px) · 고르는 것은 한 틀 안의 '골라 쓰기' 막대(.tl-seg) · 이어진 단추 묶음(.tl-grp)
+   · 켜고 끄는 단추는 체크 표시 · 지우기류는 조용한 글자 단추 · 줄마다 작은 이름표(.tl-lab) */
+.tl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 15px;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);background:var(--paper);border-radius:10px;font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+.tl-btn:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--paper))}
+.tl-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.tl-btn.tl-go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.tl-btn.tl-go:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+/* 켜고 끄는 단추: 체크 칸 */
+.tl-btn[data-a][aria-pressed]::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid color-mix(in srgb,var(--line) 40%,var(--soft));border-radius:5px;background:var(--paper) center/12px no-repeat}
+.tl-btn[data-a][aria-pressed="true"]::before{border-color:var(--acc);background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3 4.8 8.8 9.8 3.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* 지우기·처음부터: 조용한 글자 단추 */
+.tl-btn:is([data-a="clr"],[data-a="reset"]){border-color:transparent;background:transparent;color:var(--soft);font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--soft) 40%,transparent);text-underline-offset:4px}
+.tl-btn:is([data-a="clr"],[data-a="reset"]):hover{color:var(--ink);background:color-mix(in srgb,var(--line) 35%,transparent)}
+/* 고르기 막대: 하나만 고르는 것 */
+.tl-seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg)}
+.tl-seg .tl-btn{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--soft);font-weight:600;padding:5px 14px}
+.tl-seg .tl-btn:hover{background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink)}
+.tl-seg .tl-btn[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+.tl-seg .tl-btn::before{display:none}
+/* 이어진 단추 묶음 */
+.tl-grp{display:inline-flex;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;overflow:hidden;background:var(--paper)}
+.tl-grp .tl-btn{border:0;border-radius:0;min-width:56px;padding:6px 13px}
+.tl-grp .tl-btn+.tl-btn{border-left:1.5px solid var(--line)}
+/* 묶음 이름표와 줄 */
+.tl-g{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.tl-lab{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:.02em}
+.tl-ctl{gap:10px 18px}
+.tl-ctl .tl-sep{width:1px;align-self:stretch;min-height:30px;background:var(--line)}
+/* 다른 교구 고르기(머리 오른쪽): 8개를 늘어놓지 않고 영역별로 접어 둠 */
+.tl-pick,.tl-pick *,.tl-seg,.tl-grp,.tl-btn{box-sizing:border-box}
+.tl-pick{flex:none;align-self:flex-start;position:relative;z-index:30}
+.tl-pick>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;background:var(--paper);font-size:16px;font-weight:700;cursor:pointer;user-select:none}
+.tl-pick>summary::-webkit-details-marker{display:none}
+.tl-pick>summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.tl-pick[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.tl-pick>summary:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.tl-pickp{position:absolute;right:0;top:calc(100% + 8px);display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:6px 18px;width:max-content;max-width:calc(100vw - 32px);padding:14px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(40,25,10,.35)}
+.tl-pickg b{display:block;margin:0 0 4px;padding:0 8px;font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.04em}
+.tl-pickg a{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600}
+.tl-pickg a:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.tl-pickg a[aria-current="page"]{background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800}
+.tl-pickg a[aria-current="page"]::after{content:"지금";margin-left:auto;font-size:12px;font-weight:800;opacity:.8}
+.tl-pickall{grid-column:1/-1;display:block;margin-top:4px;padding:9px 8px 2px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-decoration:none}
+.tl-pickall:hover{color:var(--ink)}
+@media (max-width:640px){
+ .tl-btn{font-size:15px;padding:6px 12px}
+ .tl-pick{position:static;width:100%;order:3}
+ .tl-pick>summary{width:100%;justify-content:space-between}
+ .tl-pickp{position:static;margin-top:8px;grid-template-columns:1fr;width:auto;max-width:none;box-shadow:none}
+ .tl-seg{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .tl-grp{width:100%}.tl-grp .tl-btn{flex:1;min-width:0;padding:6px 6px}
+ .tl-ctl .tl-sep{display:none}
+}
 .fr-rows{display:flex;flex-direction:column;gap:6px;width:100%}
 .fr-row{display:grid;grid-template-columns:1fr 120px 36px;align-items:center;gap:8px}
 .fr-bar{display:flex;height:clamp(40px,5vw,54px);border:2.5px solid var(--ink);border-radius:6px;overflow:hidden}
@@ -51,8 +100,10 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .fr-f i{font-style:normal}.fr-f i:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
 .fr-val{font-family:var(--display);font-size:22px}
 .fr-x{border:0;background:none;color:var(--soft);font-size:18px}
-.fr-n{font-size:18px;height:38px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.fr-n{font-size:18px;height:42px;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;padding:0 8px;background:var(--paper);color:var(--ink)}
 @media (max-width:560px){.fr-row{grid-template-columns:1fr 84px 28px}.fr-cell .fr-f{font-size:10px}}
+.fr-add .fr-n{border:0;border-radius:0;height:auto;min-height:42px;padding:0 8px 0 12px}
+.fr-add .tl-btn{border-left:1.5px solid var(--line)}
 
 /* 휴대폰 머리 줄이기(2026-10-29 디자인팀) */
 @media (max-width:600px){
@@ -60,7 +111,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
  h1{font-size:28px}
  .tl-head{gap:6px 12px}
  .tl-head .sub{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
- .tl-gnav{gap:5px}.tl-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
@@ -2509,8 +2559,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASsAA8AAAAAB0AAAARVAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICodchn8BNgIkAxILDAAEIAU4ByAXJBgMG9QFEB6prX4w+ZT/QZv2/rKx3YjZhKiQODH3Ci1nUHeuZo6cuJIELACI/4nL6Rf9GhR2YZs1+jVbwxbIGoJlEu5B0bSlFpikTrewSY+NUc3RlSrFQ8Tn9QsgABwc4QxKS88thT5YAJgDAAAsZ0srMKATprMRkfNcI9CgnTE3NNFhSEDMBBcCZIDqY2lGQUEGklyN5vR6tYbAAOk3BwigoNcb7AoDEAj6DGC5yRHMREfnKAEAA0HpYmgFYi4BIAveszyNlisGCSMAR7Hw3aYLFgTG1UhrMgdw/Ye/0a8gKNgQaBJ0NhEJBKFaEzcwoN925oKg6g8h5F0EmgOHSeoAghlkCVANQB+8UdQ2HgaRHMs6s469hpwhWwJcDGcOqEmiJkmiIXm5isRCJadLvuVHT3pCnOBkEPCK4wFdMnX5Y5UmR6kspwr00wBaZerQ8ivqirIdx+Or9qt4uUZYc/Wke4VKKSo9pmwXoHlM/rpNJNnMy62et2jBet21ETZYPlI2P81v8r6g7gWFS8WJreMmLwdl6eHT+FGHBcuaCmTwxsOMJkhtv54r27qzdkWv2QCqMm75rJPCh1dJcsLZ5tgjTlau5GRPQq22HIPLWfuPQ2m9QkOSbZwsj5VtN2JDvDXaFgwfmpmZmiYjNJMZJk1seorD0zRBdoBIouF5+U14ylXAwuv8nfZxzfKrJLnCyS7B5WhKSbAQB2eLF9csFZ+YlHZ+fH7fb/VLloAFa6LSyYCLLlqcHWwuzq/T+bwjpFK8qma5WNE5UnNLsVpTNDtLLLOmMNIlVtR/dlVFyMTn4ZtrGusppfB1y9et85HSVF9zVqT1EekmidJrRAkePbtFFhF/Z9nkIaUQvp4RMZZei9ySkiVuXjGWYkvbQlCKbV5WxN8eu0Vv1otWt4uquJXP/d5d/6Wl8e8mfJrpXe+Vq24Kc0o5k9+NLTV7HzwX+nsaNfBSYVAP92FytIftD/cskrcLVyQHKLzypVGWfWZiv5B0I177tM1tQ7SsIsgnOzHadUPbUy1nHJLuZya26ouS5nuvDkj2W7HdPPn8/7YeSdEf/iMPEhpKDRtC+CJDaUii1XVnsbWN34HgT52sA32KfIoCrQI+TbrgZ2Od7vRcJ7HTdnvLi++Nqr183zd1DRE6DNklnfP4wXaBsNrXt1pou+A9kzSHHeXCEFfT9329sk7YlUD354Yk7Nfl7iwtvFN4+5eiHUUZO/8sC7QidBop2gt3FMbi14iF9ps5K8ItxCTN1C2toTHN0/2ZO8WWlMSSRl339NrdTNNMJH86ve54sDk5HTcgXEMABPTGdcdN3Q0mot/1eX0AwPuqiA7ew9hrD+kb6z4CoA/mjvinopyvzwqLXvpQbqzgK3RCuAIGSRBcOmQJvg8B2xg4QwBiDcDAGDAFAgzlRxajDR0YQy+aMIwKtKELHejEKAQAALDvYTFUhky/D4lYYg08QeXE+TKVes86HwM=) format('woff2');unicode-range:U+1f4a1,U+1f4cb}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAPkAA8AAAAABegAAAOKAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoUUhHsBNgIkAxALCgAEIAU4ByAXJBgKG8AEIC4GnDLFjlQ4YlzncdIMHWP5Roy71/npYwTRoc1eSsVgqYABqgU0ZDGJxqj+d3qR6j+/7jv3zXzQC7JBDAlu6gpt65ZgRbj+qX8HzrkK0PhPt9TGLIpITF2An7M0bfoguA8/zt7fdrCQoAZVOYJKTpcO/pf3o6AEIu66m9AEBkgb+M6fz3M5vdv/RmtTekeBZdgLbE9qWzgFxwLcguHYFgUUUOCa6twgkR4qacbcSHn8ggCU4eRGtjWuviDAA/wjIMvMSDrlgJyOaIcQn2cyZ8aSXqmhoxAqoRCVkCAXcXS283CArc32j8/EUnhA0ZBk0odA92yTgUCQmqB2to4VjCfmEoAEDjbMSCdp6UhFIFHRDxNrpAgmDnIDgrhrefAgMElVTAOyHL5R+yBQrEIeSGbKwg5C/tOoJNBvawoQq9I/g0TiXhFQAXxBBANIxuiuyMtTlG/IO5mVBetvMnk5e3pikRwvthNvZv6ie8y84baD6xwUl1rH23mn1Pv7nOT9grYErldvyvE2cePbeyxf11mEO5ncWYST6Vqj1/OdOXBq3CXnL1i+hM9QOnENveNHyUp1F7fsH898Jh1UVuGxV3SZfc8bjR7Q5MbMf94fH2P5WtSsUiX3V/XEMzv+ASe/C8RE9wOChh7B4x+1JFYK2lsbgur/N1PdsfXCh9MxkW17b5cRDdVsrtPl0g+ozof6DjrOAkytEXd5/yK5IG5ffluB5lDM/vn1+056YWzMjbw/21CVum628RLaOrYZImNuZtvCrSqYB6sHqWlRla4QX+v2+4oxWw/VBfaN9lkdH0pNVZZKZdms3Y6BTsPkUlXolZsYpmZhqeZoS5/2KjahoTbKWlnTykpTw25ppaGp8Hsx+viawNSXMPlt032NpA5bW1yS7kdA0Uf+byXbZeMxkl3irZS2pt3UtOTceIlG1uNV7tq97+rTGP4+rxUGIdeQEJl9JlGh3KzU6m/vsy8VaSERJ4s+B53M5ZpM7IQ2vEyOG6OLAb/av126d6gvKPhdhThHl8KkMGpGaz7T63fHw6wtbbVMgZ8EIEOazlt/sREcRYI0GAG8XfUS2h2y/7eQDsVnoAi2Mfwn5suKBYjZIimoylLfTQgXFkXChU+KJQFeS3DjQDQmMKiBsE2AKo42ySvqq0nriLFEGUMlPTA0V15bw5ngPK5/PKExyYK6g1mRdUiu7mIgAAAA) format('woff2');unicode-range:U+1f355}</style><!--/hj-emfont--></head><body>
 <main>
-<nav class="tl-gnav" aria-label="다른 교구"><a href="base10.html">수 모형</a><a href="fracbar.html" aria-current="page">분수 막대</a><a href="geoboard.html">지오보드</a><a href="pattern.html">패턴 블록</a><a href="angle.html">각도기</a><a href="clock.html">시계</a><a href="numline.html">수직선</a><a href="dice.html">주사위·동전</a></nav>
-<header class="tl-head"><span class="tl-ico" aria-hidden="true">🍕</span><div><h1>분수 막대</h1><p class="tl-desc">같은 길이의 막대를 여러 칸으로 나누고 색칠해 분수의 크기를 견줘요.</p><p class="tl-rec">어울리는 때: 3~6학년 · 수와 연산(분수, 크기가 같은 분수, 분수의 덧셈·뺄셈)</p></div></header>
+<header class="tl-head"><span class="tl-ico" aria-hidden="true">🍕</span><div><h1>분수 막대</h1><p class="tl-desc">같은 길이의 막대를 여러 칸으로 나누고 색칠해 분수의 크기를 견줘요.</p><p class="tl-rec">어울리는 때: 3~6학년 · 수와 연산(분수, 크기가 같은 분수, 분수의 덧셈·뺄셈)</p></div><details class="tl-pick"><summary>다른 교구</summary><nav class="tl-pickp" aria-label="다른 교구"><div class="tl-pickg"><b>수와 연산</b><a href="base10.html">수 모형</a><a href="fracbar.html" aria-current="page">분수 막대</a><a href="numline.html">수직선</a></div><div class="tl-pickg"><b>도형과 측정</b><a href="geoboard.html">지오보드</a><a href="pattern.html">패턴 블록</a><a href="angle.html">각도기</a><a href="clock.html">시계</a></div><div class="tl-pickg"><b>자료와 가능성</b><a href="dice.html">주사위·동전</a></div><a class="tl-pickall" href="index.html">교구 메뉴 모두 보기</a></nav></details><script>(function(d){document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})(document.currentScript.previousElementSibling)</script></header>
 <section class="tl-stage" id="tlStage" aria-label="분수 막대 교구">
 <div class="tl-bar"><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><button type="button" class="tl-btn" id="tlFull">⛶ 크게 보기</button></div>
 <div class="tl-host" id="tlHost"></div>
@@ -2524,7 +2573,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 window.TOOL = function (host, api) {
   var COL = ['#E5534B', '#E0861A', '#D9B21A', '#3E9A3E', '#2B8C9E', '#3B6FD6', '#7B4FB0', '#C2479A'];
   var rows = [1, 2, 3, 4, 6, 8, 12].map(function (n) { return { n: n, on: {} } }), lab = true;
-  host.innerHTML = '<div class="fr-rows"></div><div class="tl-row"><label>칸 수 <select class="fr-n" aria-label="새 막대 칸 수">' + Array.from({ length: 12 }, function (_, i) { return '<option' + (i === 4 ? ' selected' : '') + '>' + (i + 1) + '</option>' }).join('') + '</select></label><button type="button" class="tl-btn" data-a="add">막대 더하기</button><button type="button" class="tl-btn" data-a="lab" aria-pressed="true">분수 글자 보이기</button><button type="button" class="tl-btn" data-a="clr">색칠 지우기</button><button type="button" class="tl-btn" data-a="reset">처음 막대로</button></div><p class="tl-msg">칸을 누르면 색칠돼요. 막대마다 오른쪽에 색칠한 만큼의 분수가 나와요. 크기가 같은 분수를 찾아보세요!</p>';
+  host.innerHTML = '<div class="fr-rows"></div><div class="tl-row tl-ctl"><span class="tl-g"><label class="tl-lab" for="frN">새 막대</label><span class="tl-grp fr-add"><select class="fr-n" id="frN" aria-label="새 막대 칸 수">' + Array.from({ length: 12 }, function (_, i) { return '<option' + (i === 4 ? ' selected' : '') + '>' + (i + 1) + '</option>' }).join('') + '</select><button type="button" class="tl-btn" data-a="add">막대 더하기</button></span></span><button type="button" class="tl-btn" data-a="lab" aria-pressed="true">분수 글자 보이기</button><button type="button" class="tl-btn" data-a="clr">색칠 지우기</button><button type="button" class="tl-btn" data-a="reset">처음 막대로</button></div><p class="tl-msg">칸을 누르면 색칠돼요. 막대마다 오른쪽에 색칠한 만큼의 분수가 나와요. 크기가 같은 분수를 찾아보세요!</p>';
   function gcd(a, b) { return b ? gcd(b, a % b) : a }
   function draw() {
     host.querySelector('.fr-rows').innerHTML = rows.map(function (r, i) {

@@ -2,7 +2,7 @@
 window.TOOL = function (host, api) {
   var A = 50, pro = true, goal = null, done = false, W = 640, H = 380, O = [320, 320], R = 260;
   host.innerHTML = '<svg class="tl-svg ag-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="각과 각도기"></svg><p class="tl-row"><span class="tl-big ag-val"></span><span class="ag-kind"></span></p>'
-    + '<div class="tl-row"><button type="button" class="tl-btn" data-a="pro" aria-pressed="true">각도기 보이기</button><button type="button" class="tl-btn" data-d="-5">−5°</button><button type="button" class="tl-btn" data-d="-1">−1°</button><button type="button" class="tl-btn" data-d="1">+1°</button><button type="button" class="tl-btn" data-d="5">+5°</button><button type="button" class="tl-btn tl-go" data-a="q">🎯 각 만들기 문제</button></div><p class="tl-msg">빨간 점을 끌어 각을 만들어 보세요.</p>';
+    + '<div class="tl-row tl-ctl"><span class="tl-g"><span class="tl-lab">각도 조절</span><span class="tl-grp"><button type="button" class="tl-btn" data-d="-5">−5°</button><button type="button" class="tl-btn" data-d="-1">−1°</button><button type="button" class="tl-btn" data-d="1">+1°</button><button type="button" class="tl-btn" data-d="5">+5°</button></span></span><button type="button" class="tl-btn" data-a="pro" aria-pressed="true">각도기 보이기</button><span class="tl-sep"></span><button type="button" class="tl-btn tl-go" data-a="q">🎯 각 만들기 문제</button></div><p class="tl-msg">빨간 점을 끌어 각을 만들어 보세요.</p>';
   var svg = host.querySelector('svg'), msg = host.querySelector('.tl-msg');
   function P(a, r) { var t = a * Math.PI / 180; return [O[0] + r * Math.cos(t), O[1] - r * Math.sin(t)] }
   function draw() {
