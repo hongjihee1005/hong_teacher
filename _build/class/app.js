@@ -1105,6 +1105,58 @@ app('groups','tool','👨‍👩‍👧','모둠 짜기 · 발표 순서',b=>{
   $$('[data-m]',b).forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});$('#ab',b).onclick=()=>setAbsent(draw);
   if(mode==='g')$('#go',b).onclick=()=>{const k=Math.max(2,Math.min(12,+$('#gn',b).value||6));DB.gN=k;save();const s=shuffle(present());res=Array.from({length:k},()=>[]);s.forEach((n,i)=>res[i%k].push(n));res.forEach(g=>g.sort((a,c)=>a-c));DB.grpLast=res;DB.pickedG=[];save();draw()};
   else{$('#mk',b).onclick=()=>{order=shuffle(present());oi=0;draw()};if(order){$('#nx',b).onclick=()=>{if(oi<order.length-1){oi++;draw()}};$('#pv',b).onclick=()=>{if(oi>0){oi--;draw()}}}}};draw()});
+/* 사다리타기(2026-12-17 선생님 요청: '뽑기·모둠에 사다리타기, 인원이나 모둠 선택'): 👤 인원(2~12명) / 👨‍👩‍👧 모둠(모둠 점수판 이름을 씀) 고르기.
+   위 칸·아래 칸은 바로 고쳐 쓰기. 아래 칸 빠른 채우기: 당첨 1개+꽝 / 순서 1~n. 🎲 학생 무작위로 채우기(결석 빼고).
+   공을 누르면 그 줄이 색 선으로 내려가고 도착한 칸에 이름이 붙음. 🙈 가리기를 켜면 처음 출발할 때까지 사다리를 가림. 사다리는 이웃 두 줄 사이에 가로줄이 꼭 하나 이상 */
+app('ladder','tool','🪜','사다리타기',b=>{
+ let mode=DB.ladM||'p',hide=DB.ladH!==false,top=[],bot=[],rungs=[],done={},busy=0;const LV=11;
+ const N0=()=>mode==='g'?Math.max(2,Math.min(10,DB.score.teams.length)):Math.max(2,Math.min(12,DB.ladN||6));let n=N0();
+ const defTop=i=>mode==='g'?(DB.score.teams[i]||`${i+1}모둠`):`${i+1}번`;
+ const fill=k=>{top=Array.from({length:n},(_,i)=>defTop(i));if(k||bot.length!==n)bot=k==='ord'?Array.from({length:n},(_,i)=>`${i+1}등`):(()=>{const r=Array(n).fill('꽝');r[rnd(n)]='🎁 당첨';return r})()};
+ const gen=()=>{rungs=Array.from({length:LV},()=>Array(n-1).fill(false));
+  for(let r=0;r<LV;r++)for(let c=0;c<n-1;c++)if(!(c>0&&rungs[r][c-1])&&Math.random()<.42)rungs[r][c]=true;
+  for(let c=0;c<n-1;c++)if(!rungs.some(row=>row[c])){const ok=[...Array(LV).keys()].filter(r=>!(c>0&&rungs[r][c-1])&&!(c<n-2&&rungs[r][c+1]));const r=ok.length?ok[rnd(ok.length)]:rnd(LV);rungs[r][c]=true;if(c>0)rungs[r][c-1]=false;if(c<n-2)rungs[r][c+1]=false}
+  done={}};
+ const X=c=>c*100+50,Y=r=>(r+1)*600/(LV+1);
+ const path=s=>{let c=s;const p=[[X(c),0]];for(let r=0;r<LV;r++){const nc=c<n-1&&rungs[r][c]?c+1:c>0&&rungs[r][c-1]?c-1:c;if(nc!==c){p.push([X(c),Y(r)],[X(nc),Y(r)]);c=nc}}p.push([X(c),600]);return {p,end:c}};
+ const col=i=>PAL7[i%7];
+ const draw=()=>{const svgL=[...Array(n).keys()].map(c=>`<line x1="${X(c)}" y1="0" x2="${X(c)}" y2="600"/>`).join('')+rungs.map((row,r)=>row.map((on,c)=>on?`<line x1="${X(c)}" y1="${Y(r)}" x2="${X(c+1)}" y2="${Y(r)}"/>`:'').join('')).join('');
+  const who={};Object.entries(done).forEach(([i,e])=>who[e]=+i);
+  b.innerHTML=`<div class="tabs"><button class="btn ${mode==='p'?'on':''}" data-m="p" type="button">👤 인원</button><button class="btn ${mode==='g'?'on':''}" data-m="g" type="button">👨‍👩‍👧 모둠</button></div>
+  <div class="row c ld-ctl"><label class="row">${mode==='g'?'모둠 수':'인원'} <input class="inp" id="ln" type="number" min="2" max="${mode==='g'?10:12}" value="${n}" style="width:4.6rem"></label>
+   ${mode==='p'?`<button class="btn" id="rf" type="button" title="결석한 친구는 빼고 무작위로">🎲 학생 이름 채우기</button>`:''}
+   <span class="ld-dv"></span><span class="small">아래 칸</span><button class="btn sm" id="pw" type="button">🎁 당첨·꽝</button><button class="btn sm" id="po" type="button">🔢 순서</button>
+   <span class="ld-dv"></span><button class="btn ${hide?'on':''}" id="hd" type="button" title="처음 출발할 때까지 사다리를 가려요">🙈 가리기</button><button class="btn" id="nw" type="button">🔀 새 사다리</button></div>
+  <div class="ld" style="--n:${n}">
+   <div class="ld-row">${top.map((t,i)=>`<div class="ld-cell" style="--c:${col(i)}"><button class="ld-ball${i in done?' used':''}" data-s="${i}" type="button" title="${esc(t)} 출발">${i in done?'✓':'▼'}</button><input class="ld-in" data-t="${i}" value="${esc(t)}" aria-label="위 ${i+1}번째 칸"></div>`).join('')}</div>
+   <div class="ld-mid"><svg viewBox="0 0 ${n*100} 600" preserveAspectRatio="none"><g class="ld-g">${svgL}</g><g id="tr"></g></svg>${hide&&!Object.keys(done).length?'<div class="ld-cover">🙈 사다리를 가렸어요<br><span class="small">위의 공을 누르면 출발해요</span></div>':''}</div>
+   <div class="ld-row">${bot.map((t,i)=>`<div class="ld-cell" style="${i in who?`--c:${col(who[i])}`:''}"><input class="ld-in${i in who?' hit':''}" data-b="${i}" value="${esc(t)}" aria-label="아래 ${i+1}번째 칸"><div class="ld-who">${i in who?esc(top[who[i]]):''}</div></div>`).join('')}</div>
+  </div>
+  <div class="row c"><button class="btn big pri" id="all" type="button">▶ 모두 출발</button>${Object.keys(done).length?'<button class="btn" id="rs" type="button">↺ 결과 지우기</button>':''}</div>`;
+  const tr=$('#tr',b);Object.keys(done).forEach(i=>{const {p}=path(+i);tr.insertAdjacentHTML('beforeend',`<polyline points="${p.map(q=>q.join(',')).join(' ')}" style="stroke:${col(+i)}"/>`)});
+  $$('[data-m]',b).forEach(x=>x.onclick=()=>{if(busy)return;mode=x.dataset.m;DB.ladM=mode;save();n=N0();fill(1);gen();draw()});
+  $('#ln',b).onchange=e=>{if(busy)return;n=Math.max(2,Math.min(mode==='g'?10:12,+e.target.value||n));if(mode==='p'){DB.ladN=n;save()}else{const T=DB.score.teams;while(T.length<n){T.push(`${T.length+1}모둠`);DB.score.pts.push(0)}}fill(1);gen();draw()};
+  $$('[data-t]',b).forEach(x=>x.oninput=()=>{top[+x.dataset.t]=x.value});$$('[data-b]',b).forEach(x=>x.oninput=()=>{bot[+x.dataset.b]=x.value});
+  if($('#rf',b))$('#rf',b).onclick=()=>{if(busy)return;const s=shuffle(present());if(s.length<n){toast(`출석한 학생이 ${s.length}명이라 ${s.length}명만 채웠어요`)}top=top.map((t,i)=>s[i]?label(s[i]):t);done={};draw()};
+  $('#pw',b).onclick=()=>{if(busy)return;fill('win');top=$$('[data-t]',b).map(x=>x.value);done={};draw()};
+  $('#po',b).onclick=()=>{if(busy)return;fill('ord');top=$$('[data-t]',b).map(x=>x.value);done={};draw()};
+  $('#hd',b).onclick=()=>{hide=!hide;DB.ladH=hide;save();draw()};
+  $('#nw',b).onclick=()=>{if(busy)return;gen();draw()};
+  if($('#rs',b))$('#rs',b).onclick=()=>{if(busy)return;done={};draw()};
+  $$('[data-s]',b).forEach(x=>x.onclick=()=>run([+x.dataset.s]));
+  $('#all',b).onclick=()=>run([...Array(n).keys()].filter(i=>!(i in done)))};
+ const run=list=>{if(busy||!list.length)return;const go=list.filter(i=>!(i in done));if(!go.length)return;busy=1;const cv=$('.ld-cover',b);if(cv)cv.remove();
+  const tr=$('#tr',b);let k=0;
+  const one=()=>{if(!b.isConnected)return;if(k>=go.length){busy=0;draw();return}const i=go[k++],{p,end}=path(i);
+   const segs=p.slice(1).map((q,j)=>Math.hypot(q[0]-p[j][0],q[1]-p[j][1])),tot=segs.reduce((x,y)=>x+y,0),dur=Math.min(2600,900+tot*1.1),t0=performance.now();
+   const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');pl.style.stroke=col(i);tr.appendChild(pl);let lastSeg=-1;
+   const step=t=>{if(!b.isConnected)return;const d=Math.min(1,(t-t0)/dur)*tot;let acc=0,pts=[p[0]],j=0;for(;j<segs.length;j++){if(acc+segs[j]>=d){const f=segs[j]?(d-acc)/segs[j]:1;pts.push([p[j][0]+(p[j+1][0]-p[j][0])*f,p[j][1]+(p[j+1][1]-p[j][1])*f]);break}acc+=segs[j];pts.push(p[j+1])}
+    if(j!==lastSeg&&j<segs.length&&p[j][1]===p[j+1][1]){beep([[700+j*15,.03]],.05)}lastSeg=j;
+    pl.setAttribute('points',pts.map(q=>q.join(',')).join(' '));
+    if(d<tot)requestAnimationFrame(step);else{done[i]=end;beep([[660,.08],[0,.03],[990,.14]],.12);
+     const bc=$(`[data-b="${end}"]`,b);if(bc){bc.classList.add('hit');bc.parentNode.style.setProperty('--c',col(i));bc.nextElementSibling.textContent=top[i]}const bl=$(`[data-s="${i}"]`,b);if(bl){bl.classList.add('used');bl.textContent='✓'}
+     setTimeout(one,go.length>1?250:0)}};requestAnimationFrame(step)};one()};
+ fill(1);gen();draw()});
 app('score','tool','🏆','모둠 점수판',b=>{
  /* 줄 맞춤(2026-12-17 선생님 요청: 모둠 수에 맞춰 자동 배열): 3모둠까지는 한 줄, 4모둠부터는 두 줄에 고르게 나눔
     (2→2, 3→3, 4→2+2, 5→3+2, 6→3+3, 7→4+3, 8→4+4, 9→5+4, 10→5+5). 세로로 긴 화면(전자칠판 세로·태블릿 세로)은 2칸씩, 820px 이하 좁은 화면도 2칸.
@@ -1663,13 +1715,13 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    ICN은 메뉴와 같은 선 아이콘 이름(_build/theme/icons.js의 P, build.py가 window.HJ_P로 넣음) — 없으면 이모지. */
 const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
 /* 묶음(2026-12-02 선생님 요청: '기록' 묶음 — 다했어요·제출했어요·독서 기록·알림장, 비슷한 것끼리) */
-const LAYOUT={class:['board','timer','goal','signal','noise','curtain'],team:['pick','groups','score','vote','dice'],rec:['done','submit','reading','homework'],learn:['links','drill','qr'],
+const LAYOUT={class:['board','timer','goal','signal','noise','curtain'],team:['pick','groups','ladder','score','vote','dice'],rec:['done','submit','reading','homework'],learn:['links','drill','qr'],
  day:['notice','weather','timetable','meal','todo','calendar'],
  life:['roles','rules','seats','clean','thermo','birthday'],heart:['mood','praise','ask','conflict','wash','safety'],
  play:['brain','quiz','twenty','wordchain','puzzle'],teach:['work','prog','settings']};
 const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl',todo:'check',calendar:'calendar',homework:'file',birthday:'cake',
  board:'pencil',pick:'sparkle',timer:'timer',done:'hand',submit:'ocircle',signal:'traffic',noise:'vol',groups:'group',curtain:'eyeoff',
- score:'trophy',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
+ score:'trophy',ladder:'ladder',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
  roles:'broom',rules:'scroll',seats:'rows',clean:'erase',thermo:'thermo',mood:'rainbow',praise:'mail',ask:'msg',conflict:'dove',
  brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',prog:'listnum',settings:'gear'};
 (()=>{const all=[];Object.entries(LAYOUT).forEach(([g,ids])=>ids.forEach(id=>{if(A[id]){A[id].g=g;all.push(id)}}));

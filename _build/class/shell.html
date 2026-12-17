@@ -476,6 +476,23 @@ html body #win>.wbar .btn{border-radius:10px}
 #win .bd-tb.save{border:1px solid var(--line2);background:var(--paper)}
 #win .bd-tl .inp{min-height:38px;font-size:.95rem}
 #win .wbody.fill:has(> .bd-tl){gap:0}
+#win .ld-ctl{gap:8px}
+#win .ld-dv{width:1px;height:26px;background:var(--line);margin:0 4px}
+#win .ld{flex:1;min-height:300px;width:min(100%,calc(var(--n)*170px));margin:0 auto;display:grid;grid-template-rows:auto minmax(180px,1fr) auto;gap:8px}
+#win .ld-row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+#win .ld-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px;min-width:0}
+#win .ld-ball{width:clamp(34px,4.2vmin,46px);aspect-ratio:1;border-radius:50%;border:0;background:var(--c);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000),0 4px 10px rgba(0,0,0,.15);transition:transform .1s}
+#win .ld-ball:active{transform:translateY(2px)}
+#win .ld-ball.used{opacity:.55;box-shadow:none}
+#win .ld-in{width:100%;min-width:0;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(.85rem,min(2.2vmin,calc(120vw / var(--n) / 9)),1.3rem);border:1.5px solid var(--line);border-radius:10px;padding:6px 2px;background:var(--paper);color:var(--ink);text-overflow:ellipsis}
+#win .ld-in:focus{outline:2px solid var(--acc);outline-offset:1px}
+#win .ld-in.hit{background:var(--c);color:#fff;border-color:transparent}
+#win .ld-who{min-height:1.3em;font-weight:800;color:var(--c,var(--soft));font-size:.95rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#win .ld-mid{position:relative;min-height:0}
+#win .ld-mid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#win .ld-g line{stroke:#5b6372;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#win .ld-mid polyline{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#win .ld-cover{position:absolute;inset:-4px 0;border-radius:14px;background:repeating-linear-gradient(45deg,#e9ecf1 0 16px,#f3f5f8 16px 32px);border:2px dashed var(--line2);display:grid;place-content:center;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,3vmin,1.7rem);color:var(--soft);line-height:1.5}
 #win .bd-txm,#win .bd-txm canvas{cursor:text}
 /* 모드 단추 묶음은 창 가운데(2026-12-17 선생님: 한쪽으로 쏠림) */
 #win .wbody .tabs{align-self:center;justify-content:center}
