@@ -228,3 +228,11 @@ svg.hzan text{font:700 7px sans-serif;fill:#D0342C;transition:opacity .2s}
 /* 급 고르기 줄(2026-10-29) — 덮개가 남색 막대 안으로 옮김, 덮개가 없을 때 모양 */
 .hz-gr{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.hz-gr a{text-decoration:none;color:inherit;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700}.hz-gr a[aria-current]{background:var(--acc);border-color:var(--acc);color:#fff}
 @media print{.hz-gr{display:none!important}}
+
+/* 제목 옆 짧은 소개(2026-12-17 선생님: 제목 '8급 한자' 옆에 작게). 좁은 화면에서는 제목 아래로 내려감 */
+@media screen{
+html.hj-basic:not(#hz) body main>h1.hz-h1{display:inline-flex!important;vertical-align:baseline;margin:0 18px 8px 0!important}
+html:not(#hz) body main>p.hz-meta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;vertical-align:baseline;margin:0 0 10px;font-size:15.5px;line-height:1.5;color:var(--soft);word-break:keep-all}
+html body main>p.hz-meta .hj-grtag{margin-left:0}
+}
+@media screen and (max-width:640px){html:not(#hz) body main>p.hz-meta{display:flex;font-size:14px;margin:2px 0 8px}}
