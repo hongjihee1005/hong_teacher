@@ -54,7 +54,7 @@ def build(g):
     rep = {
       '{G}': str(g), '{ICO}': G['ico'], '{INTRO}': G['intro'], '{LIST}': ', '.join(m['name'] for m in ms),
       '{RULES}': ''.join(f'<li>{r}</li>' for r in G['rules']), '{CSS}': css, '{HEADSNIP}': rd('head_snip.html'),
-      '{FOOT}': rd('foot.html'), '{ENGINE}': rd('engine.js'), '{APP}': rd('app.js'), '{HOMEFRAG}': rd('home.html').replace('{HOME}', '../../index.html'),
+      '{FOOT}': rd('foot.html'), '{ENGINE}': rd('engine.js') + rd('fold3d.js'), '{APP}': rd('app.js'), '{HOMEFRAG}': rd('home.html').replace('{HOME}', '../../index.html'),
     }
     s = rd('page.html')
     for k, v in rep.items(): s = s.replace(k, v)
