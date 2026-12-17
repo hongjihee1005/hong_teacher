@@ -39,8 +39,10 @@ window.TOOL = function (host, api) {
   host.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.k) { K = b.dataset.k; draw() }
-    if (b.dataset.a === 'print') { document.documentElement.classList.add('sh-printing'); setTimeout(function () { window.print(); setTimeout(function () { document.documentElement.classList.remove('sh-printing') }, 500) }, 60) }
+    if (b.dataset.a === 'print') { document.documentElement.classList.add('sh-printing'); setTimeout(function () { window.print() }, 60) }
   });
+  /* 인쇄 창이 닫힌 뒤에 원래 화면으로(웨일·사파리처럼 print()가 바로 돌아오는 브라우저에서 미리 보기가 화면 전체로 바뀌던 것) */
+  window.addEventListener('afterprint', function () { document.documentElement.classList.remove('sh-printing') });
   host.querySelector('.sh-c').onchange = function () { cols = +this.value; draw() };
   host.querySelector('.sh-m').onchange = function () { maxv = +this.value; draw() };
   host.querySelector('.sh-d').onchange = function () { useData = this.checked && !!CG.load(); draw() };

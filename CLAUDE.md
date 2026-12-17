@@ -640,6 +640,7 @@ grade1/ … grade6/
 - 자료는 그 기기 localStorage(`hj-cgraph-v1` 그래프 자료, `hj-cgraph-survey` 설문)에만.
 - **`project/classgraph/`의 index 말고는 직접 고치지 마세요.** 원본 `_build/classgraph/`: 쪽 목록·설명 `build.py`의 `PAGES`, 틀 `page.html`(수학 교구실의 `page.css`·`shell.js`를 같이 씀), 공통 `common.js`(저장·예시), 쪽마다 `survey|graph|sheet.js`·`.css`.
   고친 뒤 `python3 _build/classgraph/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 클래스 앞글자 `cg-`(그래프)·`sv-`(설문)·`sh-`(활동지). 인쇄는 `display:none`으로 나머지를 숨김(`visibility`로 숨기면 빈 쪽이 생김).
+  **활동지 인쇄 여백(2026-12-17 선생님: 인쇄 단추를 누르면 여백이 안 맞음):** `sheet.css`에서 활동지 `#shSheet`는 이름 붙은 쪽 `@page shsheet{margin:0}` + 종이 안 여백(padding 14mm 15mm, 210mm×296mm, 넘치면 잘림)이라 인쇄 창 여백 설정(기본·없음·최소)과 상관없이 같은 여백·A4 1쪽(감상실 활동지와 같은 방법). `sh-printing` 표시는 시간이 아니라 `afterprint`로 지움(웨일·사파리처럼 `print()`가 바로 돌아오는 브라우저에서 인쇄 미리 보기가 화면 전체로 바뀌던 것). 고치면 네 종류를 여백 '기본'·'없음'으로 PDF로 찍어 1쪽인지 볼 것.
 
 ### 기타 › 수학게임 › 수학 마술 (`project/magic/`, 2026-10-07)
 

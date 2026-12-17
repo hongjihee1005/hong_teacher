@@ -105,12 +105,16 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .sh-strip{width:100%;max-width:640px;display:block;margin:0 auto}.sh-circle{width:min(80mm,70%);display:block;margin:0 auto}
 .sh-wr{display:flex;flex-direction:column;flex:1}.sh-lines{flex:1;min-height:36mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 9.4mm,#999 9.4mm,#999 10mm);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:A4;margin:14mm 15mm}
+/* 인쇄 여백(2026-12-17 선생님: 인쇄 버튼을 누르면 여백이 안 맞음): 종이 여백을 0으로 하고 활동지 안쪽 여백(14mm 15mm)으로 잡아,
+   인쇄 창의 '여백' 설정(기본·없음·최소)과 상관없이 같은 여백이 나오게 함. 높이 296mm 한 쪽. */
+@page shsheet{size:A4;margin:0}
 @media print{
  html.sh-printing body>*:not(main),html.sh-printing main>*:not(#tlStage),html.sh-printing #tlStage>*:not(#tlHost),html.sh-printing #tlHost>*:not(#shSheet){display:none!important}
- html.sh-printing,html.sh-printing body{background:#fff!important}
- html.sh-printing main{padding:0;max-width:none}html.sh-printing #tlStage{border:0;padding:0;margin:0}
- html.sh-printing #shSheet{max-width:none;border:0;padding:0}
- html.sh-printing .sh-pg{min-height:262mm}
+ html.sh-printing,html.sh-printing body{background:#fff!important;margin:0!important;padding:0!important}
+ html.sh-printing main{padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+ html.sh-printing #tlStage,html.sh-printing #tlHost{border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:none!important}
+ html.sh-printing #shSheet{page:shsheet;box-sizing:border-box;width:210mm;max-width:none;height:296mm;overflow:hidden;margin:0;border:0;border-radius:0;padding:14mm 15mm}
+ html.sh-printing .sh-pg{height:100%;min-height:0}
  html.sh-printing .sh-grid{height:110mm}
 }
 
@@ -2633,8 +2637,10 @@ window.TOOL = function (host, api) {
   host.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.k) { K = b.dataset.k; draw() }
-    if (b.dataset.a === 'print') { document.documentElement.classList.add('sh-printing'); setTimeout(function () { window.print(); setTimeout(function () { document.documentElement.classList.remove('sh-printing') }, 500) }, 60) }
+    if (b.dataset.a === 'print') { document.documentElement.classList.add('sh-printing'); setTimeout(function () { window.print() }, 60) }
   });
+  /* 인쇄 창이 닫힌 뒤에 원래 화면으로(웨일·사파리처럼 print()가 바로 돌아오는 브라우저에서 미리 보기가 화면 전체로 바뀌던 것) */
+  window.addEventListener('afterprint', function () { document.documentElement.classList.remove('sh-printing') });
   host.querySelector('.sh-c').onchange = function () { cols = +this.value; draw() };
   host.querySelector('.sh-m').onchange = function () { maxv = +this.value; draw() };
   host.querySelector('.sh-d').onchange = function () { useData = this.checked && !!CG.load(); draw() };
