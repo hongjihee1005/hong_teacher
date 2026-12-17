@@ -426,6 +426,7 @@ grade1/ … grade6/
 - **`t*.html`을 직접 고치지 마세요.** 원본은 `_build/music/`: 내용 `topics_a.py`(01~07)·`topics_b.py`(08~14)·`topics_c.py`(15~22), 화면 `page.html`·`page.css`·`app.js`, 엔진 `engine.js`.
   고친 뒤 `python3 _build/music/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음, `build.py`가 정답 번호 등을 먼저 점검). 주제를 더하면 `_build/music/menu.py`의 `GROUPS`(영역별 주제 번호 범위)와 `DESC`(카드 아랫줄)를 고치고 `python3 _build/music/menu.py && python3 _build/theme/apply_theme.py common/music/index.html && python3 _build/theme/apply_content_theme.py common/music/index.html`.
 - **음악이론 목록을 사고전략 메뉴 모양으로(2026-12-17, 선생님: '음악 이론쪽 디자인을 사고전략쪽 디자인처럼')**: `common/music/index.html` 본문(영웅 띠 뒤~꼬리말 앞)은 이제 `_build/music/menu.py`가 만든다 — 손으로 고치면 다음 실행 때 덮어씀. 위는 영역 5개를 한 장의 흰 판에 가는 큰 숫자 01~05로, 아래는 영역마다 큰 숫자 머리 + 주제 카드(꼬리표는 바탕 없는 작은 색 글자). CSS는 `_build/strategy/build.py`의 `TK5_CSS`를 그대로 읽어 `<style id="mu-tk5">`로 넣음(`<!--hj-theme-->` 앞에 둬야 apply_theme가 지우지 않음). 영역 색은 사고전략 다섯 단계 잉크와 같음. 주제 페이지 22개(t01~t22)의 모양은 이번에 바꾸지 않음.
+- **음악이론 주제 화면도 사고전략 모양으로(2026-12-17, 선생님: '이 수준에서도 디자인 바꿔줘')**: 주제 페이지 22개는 이제 `_build/music/design_tk.css`(화면에서만, 인쇄 활동지는 page.css 그대로)를 쓴다 — 머리판은 영역 색을 옅게 깐 둥근 판, '슬라이드로 보기'만 영역 색으로 채우고 활동지 단추는 글자 단추, 단원 제목은 가는 큰 숫자 01~05 + 가는 선, 설명·카드·문제는 흰 판 + 가는 선, 핵심 정리는 옅은 영역 색 판, 슬라이드도 회색 바탕 위 흰 판. 영역 색은 `build.py`의 `AREA_INK`(menu.py `GROUPS`와 같은 색)가 주제마다 `--ac`/`--acd`로 넣음. 음악 감상실은 여전히 `design.css`(음악회 프로그램북)를 쓰고, design.css의 B안 설명(위)은 이제 감상실에만 해당.
 
 ### 기초 학습 › 음악 감상실 (`common/listen/`, 2026-12-12)
 
