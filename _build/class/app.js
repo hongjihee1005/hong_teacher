@@ -732,40 +732,48 @@ app('board','tool','✍️','판서',b=>{
  const cv=$('#cv',b),cw=$('#cw',b),ctx=cv.getContext('2d');let strokes=[],cur=null,col='#222222',w=5,er=false,bg='white';
  const COLS=['#222222','#D2574B','#2F6FD0','#2E8B57','#E08A1E','#FFFFFF'];
  const tl=$('#tl',b);/* (2026-12-17 선생님: 하위 페이지 디자인 다듬기) 색은 동그란 견본(고른 색에 테두리) · 굵기는 붙은 분할 단추(선 굵기 그림) · 지우개·되돌리기·모두 지우기는 테두리 없는 글자 단추 · 칠판 종류·그림 저장은 오른쪽 끝 */
- tl.innerHTML=`<span class="bd-g">${COLS.map(c=>`<button class="bd-sw${c===col?' on':''}" data-c="${c}" type="button" aria-label="색 ${c}" title="펜 색" style="background:${c}"></button>`).join('')}</span><span class="bd-sep"></span>
-  <span class="bd-g bd-seg">${[[3,'가늘게',2],[6,'보통',4],[14,'굵게',8]].map(([v,t,h])=>`<button class="${v===6?'on':''}" data-w="${v}" type="button"><i style="height:${h}px"></i>${t}</button>`).join('')}</span><span class="bd-sep"></span>
-  <button class="bd-tb" id="tx" type="button" title="칠판을 누른 곳에 글자를 적어요">🔤 글자</button><button class="bd-tb" id="er" type="button">🧽 지우개</button><button class="bd-tb" id="un" type="button">↶ 되돌리기</button><button class="bd-tb" id="cl" type="button">🗑️ 모두 지우기</button><span class="bd-sp"></span>
+ tl.innerHTML=`<span class="bd-g" id="sws"></span><span class="bd-sep"></span>
+  <span class="bd-g bd-seg" id="fsz" hidden title="글자 크기">${[[28,'작게',14],[40,'보통',18],[56,'크게',23],[80,'아주 크게',29]].map(([v,t,p])=>`<button class="${v===40?'on':''}" data-fs="${v}" type="button" title="글자 ${t}" aria-label="글자 ${t}"><b style="font-size:${p}px">가</b></button>`).join('')}</span>
+  <span class="bd-g bd-seg" id="wsg">${[[3,'가늘게',2],[6,'보통',4],[14,'굵게',8]].map(([v,t,h])=>`<button class="${v===6?'on':''}" data-w="${v}" type="button"><i style="height:${h}px"></i>${t}</button>`).join('')}</span><span class="bd-sep"></span>
+  <button class="bd-tb" id="hl" type="button" title="반투명하게 칠해요(아래 글씨가 비쳐요)">🖍️ 형광펜</button><button class="bd-tb" id="tx" type="button" title="칠판을 누른 곳에 글자를 적어요">🔤 글자</button><button class="bd-tb" id="er" type="button">🧽 지우개</button><button class="bd-tb" id="un" type="button">↶ 되돌리기</button><button class="bd-tb" id="cl" type="button">🗑️ 모두 지우기</button><span class="bd-sp"></span>
   <select class="inp" id="bg" title="칠판 종류"><option value="white">흰 칠판</option><option value="black">초록 칠판</option><option value="grid">모눈</option><option value="line">줄 공책</option></select>
-  <button class="bd-tb save" id="sv" type="button">💾 그림 저장</button>`;
+  <button class="bd-tb save" id="sv" type="button" title="판서를 그림 파일로 저장">💾 저장</button>`;
  w=6;
+  /* 형광펜·글자 크기(2026-12-17 선생님 요청): 형광펜을 켜면 견본이 형광 5색으로 바뀌고 반투명(.42)으로 칠함(흰 칠판은 multiply라 아래 글씨가 비침). 굵기는 HW로 넓게.
+     글자 모드에서는 굵기 칸 대신 글자 크기 칸(작게 28·보통 40·크게 56·아주 크게 80px)이 보임 */
+  const HCOLS=['#FFD43B','#69DB7C','#FF8CC6','#4DABF7','#FFA94D'],HW={3:14,6:24,14:40};let hl=false,hc=HCOLS[0],fs=40;
+  const sws=()=>{const L=hl?HCOLS:COLS,cur=hl?hc:col;$('#sws',b).innerHTML=L.map(c=>`<button class="bd-sw${c===cur?' on':''}${hl?' hl':''}" data-c="${c}" type="button" aria-label="색 ${c}" title="${hl?'형광펜':'펜'} 색" style="background:${c}"></button>`).join('')};sws();
+  const setHl=on=>{hl=on;$('#hl',b).classList.toggle('on',on);if(on){er=false;$('#er',b).classList.remove('on');if(tx)setTx(false)}sws()};
   /* 글자 쓰기(2026-12-17 선생님 요청: '판서에 타이핑도 가능하도록'): '🔤 글자'를 켜고 칠판을 누르면 그 자리에 글자 칸이 뜸.
      Enter = 적기(Shift+Enter 줄 바꿈), Esc = 취소, 다른 곳 누르기 = 적기. 색은 펜 색, 크기는 굵기(가늘게 28·보통 40·굵게 64px). 적은 글자는 strokes에 {t:1}로 들어가 되돌리기·지우개·그림 저장이 그대로 됨 */
   let tx=false,ed=null;const FS={3:28,6:40,14:64};const fnt=px=>`700 ${px}px Pretendard,'Pretendard Variable',sans-serif`;
-  const txt=s=>{const W=cv.clientWidth,H=cv.clientHeight,px=s.f*H;ctx.globalCompositeOperation='source-over';ctx.fillStyle=s.c;ctx.font=fnt(px);ctx.textBaseline='top';
+  const txt=s=>{const W=cv.clientWidth,H=cv.clientHeight,px=s.f*H;ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=s.c;ctx.font=fnt(px);ctx.textBaseline='top';
    s.s.split('\n').forEach((l,i)=>ctx.fillText(l,s.x*W,s.y*H+i*px*1.3))};
   const edFit=()=>{if(!ed)return;const px=parseFloat(ed.style.fontSize);ctx.font=fnt(px);const L=ed.value.split('\n');
    ed.style.width=Math.max(px*4,...L.map(l=>ctx.measureText(l).width))+px+'px';ed.style.height=L.length*px*1.3+px*.5+'px'};
   const edDone=ok=>{if(!ed)return;const e2=ed;ed=null;const v=e2.value.replace(/\s+$/,'');
    if(ok&&v.trim()){strokes.push({t:1,s:v,x:+e2.dataset.x,y:+e2.dataset.y,c:e2.style.color,f:parseFloat(e2.style.fontSize)/cv.clientHeight});redraw()}e2.remove()};
-  const edOpen=([x,y])=>{const W=cv.clientWidth,H=cv.clientHeight,px=FS[w]||40;const t=document.createElement('textarea');t.className='bd-ed';t.rows=1;t.spellcheck=false;
+  const edOpen=([x,y])=>{const W=cv.clientWidth,H=cv.clientHeight,px=fs;const t=document.createElement('textarea');t.className='bd-ed';t.rows=1;t.spellcheck=false;
    t.dataset.x=x;t.dataset.y=y;Object.assign(t.style,{left:x*W+'px',top:y*H+'px',font:fnt(px),fontSize:px+'px',color:col,lineHeight:'1.3'});
    t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();edDone(true)}else if(e.key==='Escape'){e.preventDefault();edDone(false)}};
    t.oninput=edFit;t.onblur=()=>setTimeout(()=>{if(ed===t)edDone(true)},0);cw.appendChild(t);ed=t;edFit();t.focus()};
-  const setTx=on=>{tx=on;$('#tx',b).classList.toggle('on',on);cw.classList.toggle('bd-txm',on);if(on){er=false;$('#er',b).classList.remove('on')}else edDone(true)};
-  tl.addEventListener('pointerdown',e=>{if(ed&&e.target.closest('[data-c],[data-w]'))e.preventDefault()});
+  const setTx=on=>{tx=on;$('#tx',b).classList.toggle('on',on);cw.classList.toggle('bd-txm',on);$('#fsz',b).hidden=!on;$('#wsg',b).hidden=on;if(on){er=false;$('#er',b).classList.remove('on');if(hl)setHl(false)}else edDone(true)};
+  tl.addEventListener('pointerdown',e=>{if(ed&&e.target.closest('[data-c],[data-w],[data-fs]'))e.preventDefault()});
  const fit=()=>{const r=cw.getBoundingClientRect(),dp=window.devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;cv.style.width=r.width+'px';cv.style.height=r.height+'px';ctx.setTransform(dp,0,0,dp,0,0);redraw()};
- const line=s=>{ctx.globalCompositeOperation=s.er?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.er?s.w*4:s.w;ctx.lineCap='round';ctx.lineJoin='round';
-  const W=cv.clientWidth,H=cv.clientHeight;ctx.beginPath();s.p.forEach(([x,y],i)=>i?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H));if(s.p.length===1)ctx.lineTo(s.p[0][0]*W+.1,s.p[0][1]*H);ctx.stroke()};
+ const line=s=>{ctx.globalAlpha=s.h?.42:1;ctx.globalCompositeOperation=s.er?'destination-out':s.h&&bg!=='black'?'multiply':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.er?s.w*4:s.w;ctx.lineCap='round';ctx.lineJoin='round';
+  const W=cv.clientWidth,H=cv.clientHeight;ctx.beginPath();s.p.forEach(([x,y],i)=>i?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H));if(s.p.length===1)ctx.lineTo(s.p[0][0]*W+.1,s.p[0][1]*H);ctx.stroke();ctx.globalAlpha=1};
  const redraw=()=>{ctx.clearRect(0,0,cv.width,cv.height);strokes.forEach(s=>s.t?txt(s):line(s))};
  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
- cv.onpointerdown=e=>{if(tx){e.preventDefault();if(ed)edDone(true);else edOpen(pt(e));return}cv.setPointerCapture(e.pointerId);cur={c:col,w,er,p:[pt(e)]};strokes.push(cur);line(cur)};
- cv.onpointermove=e=>{if(!cur)return;cur.p.push(pt(e));const s={...cur,p:cur.p.slice(-2)};line(s)};
+ cv.onpointerdown=e=>{if(tx){e.preventDefault();if(ed)edDone(true);else edOpen(pt(e));return}cv.setPointerCapture(e.pointerId);cur=hl&&!er?{c:hc,w:HW[w]||24,h:1,p:[pt(e)]}:{c:col,w,er,p:[pt(e)]};strokes.push(cur);line(cur)};
+ cv.onpointermove=e=>{if(!cur)return;cur.p.push(pt(e));if(cur.h){redraw();return}const s={...cur,p:cur.p.slice(-2)};line(s)};
  cv.onpointerup=cv.onpointercancel=()=>{cur=null};
- const setBg=v=>{bg=v;cw.className='bd-'+v;if(v==='black'&&col==='#222222')col='#FFFFFF';if(v!=='black'&&col==='#FFFFFF')col='#222222';if(ed)ed.style.color=col;$$('[data-c]',tl).forEach(x=>x.classList.toggle('on',x.dataset.c===col))};
- tl.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.c){col=t.dataset.c;er=false;$('#er',b).classList.remove('on');$$('[data-c]',tl).forEach(x=>x.classList.toggle('on',x===t));if(ed){ed.style.color=col;ed.focus()}}
-   if(t.dataset.w){w=+t.dataset.w;$$('[data-w]',tl).forEach(x=>x.classList.toggle('on',x===t));if(ed){const px=FS[w];ed.style.font=fnt(px);ed.style.fontSize=px+'px';ed.style.lineHeight='1.3';edFit();ed.focus()}}
+ const setBg=v=>{bg=v;cw.className='bd-'+v;if(v==='black'&&col==='#222222')col='#FFFFFF';if(v!=='black'&&col==='#FFFFFF')col='#222222';if(ed)ed.style.color=col;sws();redraw()};
+ tl.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.c){if(hl)hc=t.dataset.c;else col=t.dataset.c;er=false;$('#er',b).classList.remove('on');$$('[data-c]',tl).forEach(x=>x.classList.toggle('on',x===t));if(ed){ed.style.color=col;ed.focus()}}
+   if(t.dataset.fs){fs=+t.dataset.fs;$$('[data-fs]',tl).forEach(x=>x.classList.toggle('on',x===t));if(ed){ed.style.font=fnt(fs);ed.style.fontSize=fs+'px';ed.style.lineHeight='1.3';edFit();ed.focus()}}
+   if(t.id==='hl')setHl(!hl);
+   if(t.dataset.w){w=+t.dataset.w;$$('[data-w]',tl).forEach(x=>x.classList.toggle('on',x===t))}
    if(t.id==='tx')setTx(!tx);
-   if(t.id==='er'){er=!er;t.classList.toggle('on',er);if(er&&tx)setTx(false)}if(t.id==='un'){if(ed)edDone(false);else{strokes.pop();redraw()}}if(t.id==='cl'&&strokes.length&&confirm('판서를 모두 지울까요?')){edDone(false);strokes=[];redraw()}
+   if(t.id==='er'){er=!er;t.classList.toggle('on',er);if(er&&tx)setTx(false);if(er&&hl)setHl(false)}if(t.id==='un'){if(ed)edDone(false);else{strokes.pop();redraw()}}if(t.id==='cl'&&strokes.length&&confirm('판서를 모두 지울까요?')){edDone(false);strokes=[];redraw()}
   if(t.id==='sv'){edDone(true);const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;const x=c2.getContext('2d');x.fillStyle=bg==='black'?'#24302A':'#fff';x.fillRect(0,0,c2.width,c2.height);x.drawImage(cv,0,0);
    const a=document.createElement('a');a.download='판서-'+ymd()+'.png';a.href=c2.toDataURL('image/png');a.click()}};
  $('#bg',b).onchange=e=>setBg(e.target.value);setBg('white');
