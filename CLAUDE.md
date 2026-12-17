@@ -565,6 +565,7 @@ grade1/ … grade6/
   고친 뒤 `python3 _build/gced/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음, `build.py`가 정답 번호·잇기 개수·유네스코 주제 번호·생각 칸 id 등을 먼저 점검, `build.py check`는 점검만). 주제를 더하면 `project/global/index.html`(메뉴)에도 카드를 더하고 `apply_theme.py`.
 - 메뉴 아이콘 🕊(dove)·🙌✋🙋(hand)는 `_build/theme/icons.js`에 추가했습니다.
 - **화면 디자인 다시·알약 단추 정리(2026-12-17 선생님: '세계시민교육 메뉴 아래에 있는 화면 디자인 다시 해 주고, 알약 버튼 정리해 줘'):** 음악이론 주제 화면(PR 64 `_build/music/design_tk.css`)과 같은 '사고전략 모양'을 `_build/gced/design.css`(화면에서만, 인쇄 활동지는 그대로)로 가져와 `page.html` 끝 `<style id="hj-gdesign">`에 넣음. `build.py`가 주제마다 영역 색(`AREA_INK`, 영역 5개 — 첫걸음 청록·정체성 보라·지구촌 문제 파랑·지속가능발전 초록·참여와 실천 주황)을 앞에 붙임. 머리판은 영역·제목·목표·이름표 두 줄(유네스코 주제 번호+이름 · 배움 영역, 줄마다 작은 회색 이름, `app.js`의 `gcChips`)을 묶은 옅은 영역 색 판 하나. 위쪽 단추는 '슬라이드로 보기'만 채운 네모 단추, 활동지 셋은 '📄 활동지' 묶음(`.mu-pg`)의 글자 단추, 차례는 밑줄 탭. 나누기(`sort`)는 한 판으로 붙은 고르기 막대, 상황 고르기는 넓은 네모 단추, 슬라이드에 진행 막대(`.sl-prog`). 알약(999px)은 쓰지 않음.
+- **번호 카드(2026-12-18 선생님: 음악이론 목록 번호 카드 그림 + '둘 다', '알약 모양 버튼도 조절하기'):** 목록 `project/global/index.html`은 이제 `_build/gced/menu.py`로 만듦(음악이론 `menu.py`와 같음, 모양은 `_build/strategy/build.py`의 `TK5_CSS`, 색은 `AREA_INK`, 책 묶음과 출처 줄은 그대로). 주제 화면의 세 가지 배움(인지·사회정서·행동)은 머리판 아래 번호 카드 01~03(`#gcDom`, 다루는 영역은 제 색, 아닌 영역은 옅게). 머리판 이름표는 유네스코 주제 한 줄(음악이론 추천 학년 이름표 모양). 떠 있는 홈 단추·연락처·책 메뉴 항목 등 남은 알약은 이 메뉴에서 네모(10~12px).
 
 ### 프로젝트 › 독서교육 추천도서 (`project/reading/`, 2026-10-05)
 

@@ -33,6 +33,31 @@ html:not(#hjg) body main>div.gc-chips .gc-t{display:inline-flex;align-items:cent
  border-radius:8px!important;padding:3px 9px!important;font-size:13.5px!important;font-weight:700;line-height:1.4;white-space:nowrap}
 html:not(#hjg) body main>div.gc-chips .gc-t i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;opacity:.75}
 html:not(#hjg) body main>div.gc-chips .gc-t svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 남은 알약(999px) 모양 → 네모(2026-12-18 선생님: '알약 모양 버튼도 조절하기'): 왼쪽 아래 떠 있는 홈 단추, 꼬리말 연락처 */
+html:not(#hjg):not(#hjg1):not(#hjg2):not(#hjg3) body :is(#hj-home,.hj-contact a,a.hj-homemini){border-radius:12px!important}
+/* 세 가지 배움 번호 카드(2026-12-18 선생님: 음악이론 목록의 번호 카드처럼) — 한 장의 흰 판을 가는 줄로 세 칸, 가는 큰 숫자 01~03 + 짧은 색 선.
+   이 주제가 다루는 영역은 제 색, 아닌 영역은 회색으로 옅게 */
+html:not(#hjg) body main>ol.gc-d3{list-style:none;margin:18px 0 22px!important;padding:0!important;max-width:none!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+ background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(15,28,51,.04),0 18px 40px -28px rgba(15,28,51,.28)}
+html:not(#hjg) body main>ol.gc-d3>li.gc-d3i{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:22px 22px 18px;border:0;border-radius:0;background:var(--paper);opacity:1;--k:var(--soft)}
+html:not(#hjg) body main>ol.gc-d3>li.gc-d3i.on{--k:var(--c)}
+html:not(#hjg) body main>ol.gc-d3>li.gc-d3i.on::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+html:not(#hjg) body main>ol.gc-d3 .n{display:block;color:var(--k);font-size:38px;font-weight:300;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-bottom:8px}
+html:not(#hjg) body main>ol.gc-d3 .k{font-size:12.5px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+html:not(#hjg) body main>ol.gc-d3 b{font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+html:not(#hjg) body main>ol.gc-d3 .q{font-size:14px;line-height:1.6;color:var(--soft);word-break:keep-all}
+html:not(#hjg) body main>ol.gc-d3 .c{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--k)}
+html:not(#hjg) body main>ol.gc-d3>li:not(.on) :is(.n,b,.q,.k,.c){opacity:.5}
+html:not(#hjg) body main>ol.gc-d3>li:not(.on) .c{font-weight:600}
+@media (prefers-color-scheme:dark){html:not(#hjg):not([data-theme="light"]) body main>ol.gc-d3>li{--c:var(--cd)}html:not(#hjg):not([data-theme="light"]) body main>ol.gc-d3{box-shadow:none}}
+html:not(#hjg)[data-theme="dark"] body main>ol.gc-d3>li{--c:var(--cd)}html:not(#hjg)[data-theme="dark"] body main>ol.gc-d3{box-shadow:none}
+@media (max-width:640px){
+ html:not(#hjg) body main>ol.gc-d3{grid-template-columns:1fr;border-radius:16px}
+ html:not(#hjg) body main>ol.gc-d3>li.gc-d3i{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;padding:14px 16px}
+ html:not(#hjg) body main>ol.gc-d3>li.gc-d3i.on::before{right:auto;bottom:0;width:3px;height:auto}
+ html:not(#hjg) body main>ol.gc-d3 .n{grid-row:1/5;font-size:30px;margin:2px 0 0}
+ html:not(#hjg) body main>ol.gc-d3 .c{padding-top:4px}
+}
 
 /* 위쪽 단추: '슬라이드로 보기'만 영역 색으로 채우고, 활동지 단추는 글자 단추 */
 html:not(#hjg) body main>div.mu-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px!important;margin:18px 0 6px!important;padding:0!important;background:none!important}

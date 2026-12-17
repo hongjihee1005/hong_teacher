@@ -7,7 +7,7 @@
     — 세 학습 영역(인지 · 사회정서 · 행동)과 9개 주제. 주제마다 un=[주제 번호], dom=[영역]으로 연결해 화면에 표시.
 내용: topics_a.py(01~08 세계시민·정체성·다양성·인권) · topics_b.py(09~13 지구촌 문제·평화) · topics_c.py(14~20 지속가능발전·참여와 실천)
 화면: page.html + page.css + app.js (음악이론 틀을 고쳐 씀, 악보·소리 엔진 없음) + design.css(2026-12-17 화면 디자인, 화면에서만 — 주제마다 영역 색 AREA_INK)
-목록 project/global/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py). 주제를 더하면 목록에도 카드를 더하세요.
+목록 project/global/index.html은 _build/gced/menu.py로 만듦(2026-12-18, 음악이론 목록과 같은 번호 카드 01~05). 주제를 더하면 menu.py의 NAMES·DESC와 AREA_INK를 고치세요.
 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음).
 """
 import re, sys, json, pathlib
