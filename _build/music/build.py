@@ -52,6 +52,15 @@ def allnav(i):
     out.append('</div></nav>')
     return ''.join(out)
 
+# 주제 화면의 영역 색(2026-12-17 사고전략 모양): menu.py GROUPS와 같은 색. (첫 주제, 끝 주제, 밝은 화면 색, 어두운 화면 색)
+AREA_INK = [(1, 7, '#6A44B5', '#B79BF0'), (8, 10, '#A9560F', '#F2A560'), (11, 14, '#2560A8', '#7DB1EE'), (15, 18, '#B23656', '#F08AA3'), (19, 22, '#1B7456', '#5FCFA6')]
+
+def area_vars(no):
+    for lo, hi, c, cd in AREA_INK:
+        if lo <= int(no) <= hi:
+            return f'html:not(#hjm){{--ac:{c};--acd:{cd}}}\n'
+    return ''
+
 def build(i):
     t = TOPICS[i]; rd = lambda p: p.read_text(encoding='utf-8')
     prev = f'<a href="{fname(TOPICS[i - 1])}">← {TOPICS[i - 1]["no"]}. {TOPICS[i - 1]["title"]}</a>' if i else '<a href="index.html">← 음악이론 목록</a>'
@@ -59,7 +68,7 @@ def build(i):
     d = copy.deepcopy(t); d['no'] = f"{t['no']:02d}"; d['pics'] = terms.pics_for(terms.enrich(d))
     data = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     rep = {'{NO}': d['no'], '{TITLE}': t['title'], '{GOAL}': t['goal'], '{AREA}': t['area'], '{ICO}': t['ico'], '{GRTAG}': f'<span class="hj-grtag">추천 {GR[t["no"]]}학년 <small>참고용</small></span>', '{PREV}': prev, '{NEXT}': nxt,
-           '{DESIGN}': rd(HERE / 'design.css'), '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{DESIGN}': area_vars(t['no']) + rd(HERE / 'design_tk.css'), '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '초등 음악 교과서의 음악 개념을 주제별로 정리한 자료입니다.'),
            '{GLYPHS}': rd(HERE / 'glyphs.json').strip(), '{ENGINE}': rd(HERE / 'engine.js'), '{APP}': rd(HERE / 'app.js'),
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
