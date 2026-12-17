@@ -6,3 +6,14 @@
 .pb-pc{stroke:#333;stroke-width:2;stroke-linejoin:round;cursor:grab}
 .pb-sel{stroke:#000;stroke-width:4;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 @media (max-width:640px){.pb-grp{display:grid;grid-template-columns:repeat(2,1fr)}.pb-grp .tl-btn:nth-child(n+3){border-top:1.5px solid var(--line)}.pb-grp .tl-btn:nth-child(3){border-left:0}}
+
+/* 입체 패턴 블록(three.js, 2026-12-17): 그릴 수 있을 때만 원래 그림은 투명하게 두고 끌기·누르기만 받음 */
+.pb-stack{position:relative;width:100%;max-width:1100px;border-radius:14px;overflow:hidden}
+.pb-stack .pb-svg{position:relative;z-index:1}
+.pb-cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+@media screen{
+ .pb-on3d .pb-stack{background:color-mix(in srgb,var(--line) 25%,var(--paper))}
+ .pb-on3d .pb-bg{fill:transparent}
+ .pb-on3d .pb-pc{fill:transparent!important;stroke:transparent;filter:none}
+}
+@media print{.pb-cv{display:none}}

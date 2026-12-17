@@ -95,7 +95,11 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .fr-bar{display:flex;height:clamp(40px,5vw,54px);border:2.5px solid var(--ink);border-radius:6px;overflow:hidden}
 .fr-cell{flex:1;min-width:0;border:0;border-left:2px solid var(--ink);background:var(--paper);padding:0;font-size:clamp(12px,1.4vw,17px);color:var(--soft);display:grid;place-items:center}
 .fr-cell:first-child{border-left:0}
-.fr-cell.fr-on{background:var(--c);color:#fff}
+.fr-cell.fr-on{background:linear-gradient(var(--c),var(--c)) left/100% 100% no-repeat,var(--paper);color:#fff}
+/* 색칠 움직임(2026-12-17): 누른 칸이 왼쪽부터 차오름 */
+.fr-cell.fr-new{animation:frfill .3s ease-out}
+@keyframes frfill{from{background-size:0 100%;color:var(--soft)}}
+@media (prefers-reduced-motion:reduce){.fr-cell.fr-new{animation:none}}
 .fr-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05}
 .fr-f i{font-style:normal}.fr-f i:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
 .fr-val{font-family:var(--display);font-size:22px}
@@ -104,6 +108,13 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 @media (max-width:560px){.fr-row{grid-template-columns:1fr 84px 28px}.fr-cell .fr-f{font-size:10px}}
 .fr-add .fr-n{border:0;border-radius:0;height:auto;min-height:42px;padding:0 8px 0 12px}
 .fr-add .tl-btn{border-left:1.5px solid var(--line)}
+
+/* 설명 영상(영상 있는 교구 쪽에만 붙음: build.py, 2026-12-17) */
+.tl-vid{margin:16px 0 0;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 18px 12px}
+.tl-vid h2{margin:2px 0 10px;font-family:var(--display);font-weight:400;font-size:20px}
+.tl-vid video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:16/9;margin:0 auto;border-radius:12px;background:#FBF6EE}
+.tl-vidcap{margin:8px 0 0;text-align:center;color:var(--soft);font-size:15px}
+@media print{.tl-vid{display:none}}
 
 /* 휴대폰 머리 줄이기(2026-10-29 디자인팀) */
 @media (max-width:600px){
@@ -2565,6 +2576,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="tl-host" id="tlHost"></div>
 </section>
 <details class="tl-how" open><summary>쓰는 법</summary><ul><li>막대의 칸을 누르면 색칠돼요. 오른쪽에 색칠한 만큼의 분수(기약분수도 함께)가 나와요.</li><li>‘막대 더하기’로 원하는 칸 수(1~12)의 막대를 더하고, ✕로 막대를 빼요.</li><li>‘분수 글자 보이기’를 끄면 칸 안의 단위분수 글자가 사라져요.</li></ul></details>
+<section class="tl-vid"><h2>🎬 영상으로 보기: 2분의 1 = 4분의 2 = 8분의 4</h2><video controls preload="none" playsinline width="1280" height="720" poster="media/fracbar_half_equal.jpg"><source src="media/fracbar_half_equal.mp4" type="video/mp4"><source src="https://hongjihee1005.github.io/hong_teacher/project/mathtools/media/fracbar_half_equal.mp4" type="video/mp4"></video><script>(function(v){var i=new Image();i.onerror=function(){v.poster="https://hongjihee1005.github.io/hong_teacher/project/mathtools/media/fracbar_half_equal.jpg"};i.src=v.getAttribute("poster")})(document.currentScript.previousElementSibling)</script><p class="tl-vidcap">2칸·4칸·8칸 막대를 차례로 색칠해, 칸을 2배로 나누면 색칠한 칸도 2배가 되어 크기가 같음을 보여 줘요. (12초, 실로폰·피아노 효과음)</p></section>
 <section class="tl-ideas"><h2>💡 수업에서 이렇게 써 보세요</h2><ul><li>1/2과 크기가 같은 분수 찾기: 2칸·4칸·6칸·8칸·12칸 막대를 색칠해 견주기.</li><li>1/3과 1/4 중 어느 것이 더 클까? — 단위분수는 분모가 클수록 작다는 것 보이기.</li><li>2/3 + 1/6: 6칸 막대로 바꿔 더하기(통분).</li></ul></section>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>화면에서 직접 만지며 배우는 수학 교구 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
@@ -2572,21 +2584,21 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 /* 분수 막대: 같은 길이의 막대를 n칸으로 나누고 칸을 눌러 색칠 — 크기가 같은 분수 비교 */
 window.TOOL = function (host, api) {
   var COL = ['#E5534B', '#E0861A', '#D9B21A', '#3E9A3E', '#2B8C9E', '#3B6FD6', '#7B4FB0', '#C2479A'];
-  var rows = [1, 2, 3, 4, 6, 8, 12].map(function (n) { return { n: n, on: {} } }), lab = true;
+  var rows = [1, 2, 3, 4, 6, 8, 12].map(function (n) { return { n: n, on: {} } }), lab = true, nw = '';
   host.innerHTML = '<div class="fr-rows"></div><div class="tl-row tl-ctl"><span class="tl-g"><label class="tl-lab" for="frN">새 막대</label><span class="tl-grp fr-add"><select class="fr-n" id="frN" aria-label="새 막대 칸 수">' + Array.from({ length: 12 }, function (_, i) { return '<option' + (i === 4 ? ' selected' : '') + '>' + (i + 1) + '</option>' }).join('') + '</select><button type="button" class="tl-btn" data-a="add">막대 더하기</button></span></span><button type="button" class="tl-btn" data-a="lab" aria-pressed="true">분수 글자 보이기</button><button type="button" class="tl-btn" data-a="clr">색칠 지우기</button><button type="button" class="tl-btn" data-a="reset">처음 막대로</button></div><p class="tl-msg">칸을 누르면 색칠돼요. 막대마다 오른쪽에 색칠한 만큼의 분수가 나와요. 크기가 같은 분수를 찾아보세요!</p>';
   function gcd(a, b) { return b ? gcd(b, a % b) : a }
   function draw() {
     host.querySelector('.fr-rows').innerHTML = rows.map(function (r, i) {
       var k = Object.keys(r.on).length, c = COL[i % COL.length], h = '';
-      for (var j = 0; j < r.n; j++) h += '<button type="button" class="fr-cell' + (r.on[j] ? ' fr-on' : '') + '" data-r="' + i + '" data-j="' + j + '" style="--c:' + c + '" aria-label="' + r.n + '칸 중 ' + (j + 1) + '번째">' + (lab ? (r.n === 1 ? '1' : '<span class="fr-f"><i>1</i><i>' + r.n + '</i></span>') : '') + '</button>';
+      for (var j = 0; j < r.n; j++) h += '<button type="button" class="fr-cell' + (r.on[j] ? ' fr-on' : '') + (nw === i + ',' + j ? ' fr-new' : '') + '" data-r="' + i + '" data-j="' + j + '" style="--c:' + c + '" aria-label="' + r.n + '칸 중 ' + (j + 1) + '번째">' + (lab ? (r.n === 1 ? '1' : '<span class="fr-f"><i>1</i><i>' + r.n + '</i></span>') : '') + '</button>';
       var g = k ? gcd(k, r.n) : 1, val = k === 0 ? '0' : k === r.n ? '1' : '<span class="fr-f"><i>' + k + '</i><i>' + r.n + '</i></span>' + (g > 1 ? ' = <span class="fr-f"><i>' + k / g + '</i><i>' + r.n / g + '</i></span>' : '');
       return '<div class="fr-row"><div class="fr-bar">' + h + '</div><div class="fr-val">' + val + '</div><button type="button" class="fr-x" data-del="' + i + '" aria-label="이 막대 빼기">✕</button></div>';
     }).join('');
-    api.bar('분수 막대');
+    api.bar('분수 막대'); nw = '';
   }
   host.onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.j != null) { var r = rows[+b.dataset.r], j = +b.dataset.j; if (r.on[j]) delete r.on[j]; else r.on[j] = 1 }
+    if (b.dataset.j != null) { var r = rows[+b.dataset.r], j = +b.dataset.j; if (r.on[j]) delete r.on[j]; else { r.on[j] = 1; nw = b.dataset.r + ',' + j } }
     else if (b.dataset.del != null) rows.splice(+b.dataset.del, 1);
     else if (b.dataset.a === 'add') { if (rows.length < 12) rows.push({ n: +host.querySelector('.fr-n').value, on: {} }) }
     else if (b.dataset.a === 'lab') { lab = !lab; b.setAttribute('aria-pressed', lab ? 'true' : 'false') }

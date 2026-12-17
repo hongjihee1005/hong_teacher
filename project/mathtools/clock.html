@@ -105,6 +105,17 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .ck-grp .tl-btn{min-width:0}
 .ck-grp .tl-btn:nth-child(n+5){border-top:1.5px solid var(--line)}
 .ck-grp .tl-btn:nth-child(4n+1){border-left:0}
+/* 바늘 움직임(2026-12-17): 긴바늘이 지나간 자리 */
+.ck-sw{fill:color-mix(in srgb,#2B6FB8 16%,transparent);stroke:none}.ck-sw2{fill:color-mix(in srgb,#2B6FB8 30%,transparent)}
+.ck-gone{display:block;font-size:17px;color:#2B6FB8;margin-top:2px}.ck-gone b{font-family:var(--display);font-weight:400;font-size:21px}
+:root[data-theme="dark"] .ck-gone{color:#8DB8E8}
+
+/* 설명 영상(영상 있는 교구 쪽에만 붙음: build.py, 2026-12-17) */
+.tl-vid{margin:16px 0 0;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 18px 12px}
+.tl-vid h2{margin:2px 0 10px;font-family:var(--display);font-weight:400;font-size:20px}
+.tl-vid video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:16/9;margin:0 auto;border-radius:12px;background:#FBF6EE}
+.tl-vidcap{margin:8px 0 0;text-align:center;color:var(--soft);font-size:15px}
+@media print{.tl-vid{display:none}}
 
 /* 휴대폰 머리 줄이기(2026-10-29 디자인팀) */
 @media (max-width:600px){
@@ -2565,7 +2576,8 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="tl-bar"><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><button type="button" class="tl-btn" id="tlFull">⛶ 크게 보기</button></div>
 <div class="tl-host" id="tlHost"></div>
 </section>
-<details class="tl-how" open><summary>쓰는 법</summary><ul><li>파란 긴바늘이나 빨간 짧은바늘의 끝을 끌어 돌려요. 긴바늘을 한 바퀴 돌리면 짧은바늘이 한 칸 움직여요.</li><li>±1분·±10분·+30분·±1시간 단추로 시간이 흐르는 모습을 보여 줘요.</li><li>‘시각 맞추기 문제’는 디지털 시각을 보여 주고, 학생이 바늘을 그 시각으로 맞추면 성공!</li></ul></details>
+<details class="tl-how" open><summary>쓰는 법</summary><ul><li>파란 긴바늘이나 빨간 짧은바늘의 끝을 끌어 돌려요. 긴바늘을 한 바퀴 돌리면 짧은바늘이 한 칸 움직여요.</li><li>±1분·±10분·+30분·±1시간 단추를 누르면 바늘이 천천히 돌고, 긴바늘이 지나간 자리가 색칠돼요.</li><li>‘시각 맞추기 문제’는 디지털 시각을 보여 주고, 학생이 바늘을 그 시각으로 맞추면 성공!</li></ul></details>
+<section class="tl-vid"><h2>🎬 영상으로 보기: 긴바늘 한 바퀴 = 1시간</h2><video controls preload="none" playsinline width="1280" height="720" poster="media/clock_hour_3to4.jpg"><source src="media/clock_hour_3to4.mp4" type="video/mp4"><source src="https://hongjihee1005.github.io/hong_teacher/project/mathtools/media/clock_hour_3to4.mp4" type="video/mp4"></video><script>(function(v){var i=new Image();i.onerror=function(){v.poster="https://hongjihee1005.github.io/hong_teacher/project/mathtools/media/clock_hour_3to4.jpg"};i.src=v.getAttribute("poster")})(document.currentScript.previousElementSibling)</script><p class="tl-vidcap">3시에서 긴바늘이 한 바퀴 도는 동안 짧은바늘은 3에서 4로 한 칸 가요. 60분 = 1시간. (14초, 똑딱 소리·실로폰·피아노 효과음)</p></section>
 <section class="tl-ideas"><h2>💡 수업에서 이렇게 써 보세요</h2><ul><li>“2시 30분에서 50분 뒤는?” — +10분을 다섯 번 눌러 확인.</li><li>디지털 시계를 끄고 바늘만 보고 읽기.</li><li>분 숫자(5, 10, 15 …)를 끄고 긴바늘 읽기 연습.</li></ul></section>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>화면에서 직접 만지며 배우는 수학 교구 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
@@ -2579,35 +2591,60 @@ window.TOOL = function (host, api) {
   var svg = host.querySelector('svg'), msg = host.querySelector('.tl-msg');
   function P(deg, r) { var t = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)] }
   function hm(m) { m = ((m % 720) + 720) % 720; var h = Math.floor(m / 60), mi = m % 60; return [h === 0 ? 12 : h, mi] }
+  /* 바늘 움직임(2026-12-17 선생님: 세 도구로 — 시계는 움직임이 가장 도움 됨): 시간 옮기기 단추를 누르면 바늘이 순간이동하지 않고 시간이 흐르듯 돌아감.
+     긴바늘이 도는 동안 짧은바늘도 조금씩 따라가는 모습이 보이고, 긴바늘이 지나간 자리는 옅은 부채꼴로 남아 '몇 분 지났는지'를 보여 줌(단추를 이어 누르면 쌓임).
+     끌기·문제를 내면 지나간 자리는 지워짐. 움직임 줄이기 설정이면 바로 바뀜. */
+  var S = M, tw = null, sw = null, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(d) {
+    var to = (tw ? tw.to : S) + d;
+    if (!sw) sw = { from: tw ? tw.from0 : S };
+    M = ((to % 720) + 720) % 720;
+    if (reduce) { tw = null; S = to; draw(); return }
+    tw = { a: S, to: to, from0: sw.from, t0: performance.now(), dur: Math.min(2400, 380 + Math.abs(to - S) * 22) };
+    requestAnimationFrame(step);
+  }
+  function step(now) {
+    if (!tw) return; var x = Math.max(0, Math.min(1, (now - tw.t0) / tw.dur)), e = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    S = tw.a + (tw.to - tw.a) * e;
+    if (x >= 1) { S = tw.to; tw = null } draw(); if (tw) requestAnimationFrame(step);
+  }
+  function stop() { tw = null; sw = null; S = M }
+  function arc(a0, a1, r) { var p0 = P(a0, r), p1 = P(a1, r), big = Math.abs(a1 - a0) > 180 ? 1 : 0, sweep = a1 > a0 ? 1 : 0; return 'M' + C + ' ' + C + ' L' + p0[0] + ' ' + p0[1] + ' A' + r + ' ' + r + ' 0 ' + big + ' ' + sweep + ' ' + p1[0] + ' ' + p1[1] + ' Z' }
   function draw() {
     var h = '<circle cx="' + C + '" cy="' + C + '" r="' + R + '" class="ck-face"/>';
+    if (sw && Math.abs(S - sw.from) > 0.01) {
+      var dm = S - sw.from, full = Math.floor(Math.abs(dm) / 60), a0 = (((sw.from % 60) + 60) % 60) * 6, rem = (Math.abs(dm) % 60) * 6 * (dm > 0 ? 1 : -1);
+      if (full) h += '<circle cx="' + C + '" cy="' + C + '" r="' + (R * .8) + '" class="ck-sw"/>';
+      if (Math.abs(rem) > 0.05) h += '<path d="' + arc(a0, a0 + rem, R * .8) + '" class="ck-sw' + (full ? ' ck-sw2' : '') + '"/>';
+    }
     for (var i = 0; i < 60; i++) { var a = P(i * 6, R - 4), b = P(i * 6, R - (i % 5 ? 12 : 22)); h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" class="' + (i % 5 ? 'ck-t' : 'ck-t5') + '"/>' }
     for (i = 1; i <= 12; i++) { var p = P(i * 30, R - 46); h += '<text x="' + p[0] + '" y="' + (p[1] + 11) + '" class="ck-n" text-anchor="middle">' + i + '</text>'; if (nums) { var q = P(i * 30, R + 16); h += '<text x="' + q[0] + '" y="' + (q[1] + 5) + '" class="ck-mn" text-anchor="middle">' + (i * 5 % 60) + '</text>' } }
-    var t = hm(M), hd = P((M % 720) / 2, R * .5), md = P((M % 60) * 6, R * .8);
+    var Sm = ((S % 720) + 720) % 720, t = hm(tw ? Math.floor(Sm + 1e-6) : M), hd = P(Sm / 2, R * .5), md = P((Sm % 60) * 6, R * .8);
     h += '<line x1="' + C + '" y1="' + C + '" x2="' + hd[0] + '" y2="' + hd[1] + '" class="ck-hh"/><line x1="' + C + '" y1="' + C + '" x2="' + md[0] + '" y2="' + md[1] + '" class="ck-mh"/><circle cx="' + hd[0] + '" cy="' + hd[1] + '" r="14" class="ck-grab ck-gh" data-h="h"/><circle cx="' + md[0] + '" cy="' + md[1] + '" r="14" class="ck-grab ck-gm" data-h="m"/><circle cx="' + C + '" cy="' + C + '" r="8" class="ck-pin"/>';
     svg.innerHTML = h;
     var hide = goal != null;
     host.querySelector('.ck-dig').textContent = dig && !hide ? t[0] + ':' + String(t[1]).padStart(2, '0') : hide ? goal[0] + ':' + String(goal[1]).padStart(2, '0') : '';
-    host.querySelector('.ck-say').textContent = hide ? '바늘을 이 시각으로 맞춰요!' : t[0] + '시 ' + (t[1] ? t[1] + '분' : '정각');
+    var gone = sw && !hide ? Math.round((tw ? tw.to : S) - sw.from) : 0, gt = Math.abs(gone) >= 60 ? Math.floor(Math.abs(gone) / 60) + '시간' + (Math.abs(gone) % 60 ? ' ' + Math.abs(gone) % 60 + '분' : '') : Math.abs(gone) + '분';
+    host.querySelector('.ck-say').innerHTML = hide ? '바늘을 이 시각으로 맞춰요!' : t[0] + '시 ' + (t[1] ? t[1] + '분' : '정각') + (gone && !tw ? '<small class="ck-gone">처음보다 <b>' + gt + '</b> ' + (gone > 0 ? '뒤' : '전') + '</small>' : '');
     api.bar('시계');
-    if (goal && t[0] === goal[0] && t[1] === goal[1]) { msg.innerHTML = '🎉 맞아요! <b>' + goal[0] + '시 ' + goal[1] + '분</b>이에요.'; msg.style.color = 'var(--ok)'; goal = null; setTimeout(draw, 0) }
+    if (goal && !tw && t[0] === goal[0] && t[1] === goal[1]) { msg.innerHTML = '🎉 맞아요! <b>' + goal[0] + '시 ' + goal[1] + '분</b>이에요.'; msg.style.color = 'var(--ok)'; goal = null; setTimeout(draw, 0) }
   }
   var hand = null, last = null;
   function ang(e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * 400 / r.width - C, y = (e.clientY - r.top) * 400 / r.height - C; return (Math.atan2(y, x) * 180 / Math.PI + 90 + 360) % 360 }
-  svg.addEventListener('pointerdown', function (e) { var g = e.target.closest('.ck-grab'); hand = g ? g.dataset.h : 'm'; last = ang(e); svg.setPointerCapture(e.pointerId) });
+  svg.addEventListener('pointerdown', function (e) { var g = e.target.closest('.ck-grab'); stop(); hand = g ? g.dataset.h : 'm'; last = ang(e); svg.setPointerCapture(e.pointerId); draw() });
   svg.addEventListener('pointermove', function (e) {
     if (!hand) return; var a = ang(e), d = a - last; if (d > 180) d -= 360; if (d < -180) d += 360; last = a;
     if (hand === 'h') M = Math.round(M + d * 2);
     if (hand === 'm') { var base = Math.floor(M / 60) * 60, mm = Math.round(a / 6) % 60; var cand = [base - 60 + mm, base + mm, base + 60 + mm]; M = cand.reduce(function (x, y) { return Math.abs(y - M) < Math.abs(x - M) ? y : x }) }
-    M = ((M % 720) + 720) % 720; draw();
+    M = ((M % 720) + 720) % 720; S = M; draw();
   });
   svg.addEventListener('pointerup', function () { hand = null });
   host.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.m) { M = ((M + +b.dataset.m) % 720 + 720) % 720 }
+    if (b.dataset.m) { go(+b.dataset.m); return }
     if (b.dataset.a === 'dig') { dig = !dig; b.setAttribute('aria-pressed', dig ? 'true' : 'false') }
     if (b.dataset.a === 'min') { nums = !nums; b.setAttribute('aria-pressed', nums ? 'true' : 'false') }
-    if (b.dataset.a === 'q') { goal = [1 + Math.floor(Math.random() * 12), Math.floor(Math.random() * 12) * 5]; msg.style.color = ''; msg.textContent = '디지털 시계에 나온 시각으로 바늘을 맞춰 보세요.' }
+    if (b.dataset.a === 'q') { stop(); goal = [1 + Math.floor(Math.random() * 12), Math.floor(Math.random() * 12) * 5]; msg.style.color = ''; msg.textContent = '디지털 시계에 나온 시각으로 바늘을 맞춰 보세요.' }
     draw();
   });
   draw();
