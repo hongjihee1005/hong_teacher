@@ -18,10 +18,29 @@
       '<span class="og-meta"><span><i class="og-sw" style="background:' + m.color + '"></i>' + esc(m.paper) + '</span></span></button>';
   }).join('');
 
-  var cur = null, k = 0;
-  function show() {
+  var cur = null, k = 0, stop = null, MV = 'og-move';
+  /* 접는 움직임(fold3d.js) 켜고 끄기 — 이 기기에 기억 */
+  var mvBox = $('ogMove'), canMove = OG3.ok();
+  try { if (localStorage.getItem(MV) === '0') mvBox.checked = false; } catch (e) {}
+  if (!canMove) mvBox.closest('.og-anim').hidden = true;
+  mvBox.onchange = function () { try { localStorage.setItem(MV, mvBox.checked ? '1' : '0'); } catch (e) {} replayBtn(); };
+  function moving() { return canMove && mvBox.checked; }
+  function halt() { if (stop) { var s = stop; stop = null; s(); } }
+  function replayBtn() { $('ogReplay').hidden = !(cur !== null && moving() && k > 0 && OG3.plan(M[cur].steps[k - 1].d)); }
+  /* from 단계 그림에서 접어 보이고 to 단계로 */
+  function fold(from, to) {
+    halt(); k = from; show();
+    var m = M[cur], busy = true;
+    $('ogFig').classList.add('og-busy');
+    stop = OG3.play(m.steps[from], m.color, $('ogFig'), function () {
+      if (!busy) return; busy = false; stop = null; $('ogFig').classList.remove('og-busy'); k = to; show(true);
+    });
+  }
+  function show(fade) {
     var m = M[cur], n = m.steps.length, last = k === n - 1;
-    $('ogFig').innerHTML = svg(m, k);
+    $('ogFig').querySelectorAll('svg').forEach(function (s) { s.remove(); });
+    $('ogFig').insertAdjacentHTML('afterbegin', svg(m, k));
+    if (fade) { var sv = $('ogFig').querySelector('svg'); sv.classList.add('og-in'); }
     $('ogFig').querySelector('svg').setAttribute('aria-label', (k + 1) + '단계 그림: ' + m.steps[k].t);
     $('ogNum').textContent = (k + 1) + ' / ' + n + ' 단계';
     $('ogTxt').textContent = m.steps[k].t;
@@ -32,9 +51,10 @@
     for (var i = 0; i < n; i++) d += '<button type="button" data-k="' + i + '" class="' + (i === k ? 'on' : i < k ? 'past' : '') + '" aria-label="' + (i + 1) + '단계로"' + (i === k ? ' aria-current="step"' : '') + '>' + (i + 1) + '</button>';
     $('ogDots').innerHTML = d;
     $('ogDone').hidden = true;
+    replayBtn();
   }
   function open(i, step) {
-    cur = i; k = step || 0;
+    halt(); cur = i; k = step || 0;
     var m = M[i];
     $('ogName').textContent = m.name;
     $('ogTip').textContent = '💡 ' + m.tip;
@@ -46,7 +66,7 @@
     window.scrollTo(0, 0);
   }
   function close() {
-    cur = null; $('ogView').hidden = true; $('ogPick').hidden = false;
+    halt(); cur = null; $('ogView').hidden = true; $('ogPick').hidden = false;
     history.replaceState(null, '', location.pathname + location.search);
   }
   function sheet() {
@@ -62,17 +82,21 @@
     var c = e.target.closest('.og-card,[data-i]');
     if (c && c.dataset.i != null) { open(+c.dataset.i); return; }
     var d = e.target.closest('#ogDots button');
-    if (d) { k = +d.dataset.k; show(); return; }
+    if (d) { halt(); k = +d.dataset.k; show(); return; }
   });
-  $('ogPrev').onclick = function () { if (k > 0) { k--; show(); } };
+  $('ogPrev').onclick = function () { halt(); if (k > 0) { k--; show(); } };
   $('ogNext').onclick = function () {
-    if (k < M[cur].steps.length - 1) { k++; show(); }
+    if (stop) { halt(); return; }                       /* 움직이는 중에 또 누르면 바로 다음 그림 */
+    if (k < M[cur].steps.length - 1) {
+      if (moving() && OG3.plan(M[cur].steps[k].d)) fold(k, k + 1); else { k++; show(); }
+    }
     else { $('ogDone').hidden = false; $('ogDone').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   };
   $('ogBack').onclick = close; $('ogBack2').onclick = close;
   $('ogAll').onclick = sheet;
   $('ogPrint').onclick = function () { if ($('ogSheet').hidden) sheet(); setTimeout(function () { window.print() }, 200); };
-  $('ogAgain').onclick = function () { k = 0; show(); };
+  $('ogAgain').onclick = function () { halt(); k = 0; show(); };
+  $('ogReplay').onclick = function () { if (k > 0) fold(k - 1, k); };
   document.addEventListener('keydown', function (e) {
     if (cur === null || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); $('ogNext').click(); }
