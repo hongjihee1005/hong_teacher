@@ -226,26 +226,58 @@ section[id^="s"]{scroll-margin-top:64px}
 .mu-pic .p3-hint{position:absolute;right:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;color:#5B3A9E;opacity:.85;pointer-events:none;transition:opacity .4s}
 }
 @media print{.mu-pic>canvas,.mu-pic .p3-tag,.mu-pic .p3-hint{display:none}.mu-pic>svg{display:block}}
-/* 악기 카드 크게 보기(2026-12-16) */
-.mu-card[data-pop]{cursor:zoom-in;transition:transform .15s,box-shadow .15s}
+/* 그림 크게 보기(2026-12-16 악기 카드, 2026-12-17 감상실 낱말 그림 카드도 · 큰 창 · 돌리기 단추) */
+.mu-card[data-pop],.mu-term[data-pop]{cursor:zoom-in;transition:transform .15s,box-shadow .15s}
 .mu-card[data-pop]:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,33,64,.14)}
 .mu-card[data-pop]:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.mu-card[data-pop] a,.mu-term[data-pop] a{cursor:pointer}
+.mu-pic{position:relative}
+.mu-zoom{position:absolute;left:8px;bottom:6px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(42,33,64,.2);background:rgba(255,255,255,.95);color:#2A2140;font:700 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(15,28,51,.12)}
+.mu-zoom span{font-size:14px}
+.mu-zoom:hover{background:#fff;border-color:rgba(42,33,64,.45)}
+.mu-zoom:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#slides .mu-zoom{display:none}
 body.mu-popon{overflow:hidden}
-.mu-pop{position:fixed;inset:0;z-index:9000;background:rgba(24,18,40,.58);display:flex;align-items:center;justify-content:center;padding:16px;animation:mupopf .18s ease-out}
-.mu-pop .mu-popc{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;cursor:auto;padding:16px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:mupopz .22s cubic-bezier(.2,.9,.3,1.2)}
-.mu-pop .mu-popc .mu-pic{margin:-16px -22px 12px;border-radius:12px 12px 0 0}
-.mu-pop .mu-popc .mu-pic svg{max-height:min(48vh,380px)}
-.mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(48vh,380px)}
-.mu-pop .mu-popc b{font-size:clamp(24px,3vw,30px)}
+.mu-pop{position:fixed;inset:0;z-index:9000;background:rgba(15,18,28,.62);display:flex;align-items:center;justify-content:center;padding:16px;animation:mupopf .18s ease-out}
+.mu-pop .mu-popc{position:relative;width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;cursor:auto;padding:16px 24px 20px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:mupopz .22s cubic-bezier(.2,.9,.3,1.2)}
+.mu-pop .mu-popc .mu-pic{margin:-16px -24px 0;border-radius:20px 20px 0 0;border-bottom:1px solid var(--line)}
+.mu-pop .mu-popc .mu-pic svg{max-height:min(58vh,520px);margin:0 auto}
+.mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(58vh,520px);touch-action:none}
+.mu-pop .mu-popc .mu-pic .p3-tag{font-size:14px;padding:4px 9px}
+.mu-pop .mu-popc .mu-pic .p3-hint{font-size:13px;right:12px;bottom:10px}
+.mu-pop .mu-popc b{font-size:clamp(24px,3vw,30px);margin-top:12px}
 .mu-pop .mu-popc .sub2{font-size:17px}
-.mu-pop .mu-popc p{font-size:19px;line-height:1.6}
+.mu-pop .mu-popc p{font-size:19px;line-height:1.6;margin:4px 0 8px}
 .mu-pop .mu-popc .mu-yt{font-size:16px;margin-top:6px}
-.mu-popx{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px;font-weight:800;cursor:pointer;color:#2A2140}
-.mu-popx:hover{background:#fff}
+.mu-pop .mu-popc .mu-tl{display:flex;flex-wrap:wrap;gap:8px 16px}
+.mu-pop .mu-popc .mu-tl a{font-size:16px}
+.mu-p3c{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mu-p3l{font:700 13px/1 system-ui,sans-serif;color:var(--soft);margin-right:4px}
+.mu-p3c button{height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px/1 system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.mu-p3c button:hover{border-color:var(--acc);background:var(--acc2)}
+.mu-p3c button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mu-p3c button.q{margin-left:auto;border-color:transparent;background:transparent;color:var(--soft)}
+.mu-p3c button.q:hover{color:var(--ink);background:transparent;text-decoration:underline}
+.mu-pop .mu-pic:not(.is3d)+.mu-p3c{display:none}
+.mu-popx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:10px;border:1px solid rgba(42,33,64,.2);background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:18px;font-weight:800;cursor:pointer;color:#2A2140}
+.mu-popx:hover{background:#fff;border-color:rgba(42,33,64,.45)}
+.mu-popx:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (max-width:640px){
+  .mu-pop{padding:10px}
+  .mu-pop .mu-popc{padding:14px 16px 16px;max-height:calc(100vh - 20px)}
+  .mu-pop .mu-popc .mu-pic{margin:-14px -16px 0}
+  .mu-pop .mu-popc .mu-pic svg{max-height:min(48vh,92vw)}
+  .mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(48vh,92vw)}
+  .mu-p3c{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mu-p3l{grid-column:1/-1;margin:0 0 2px}
+  .mu-p3c button{padding:0 4px;font-size:14px}
+  .mu-p3c button.q{grid-column:1/-1;margin:0;height:32px}
+  .mu-pop .mu-popc p{font-size:17px}
+}
 @keyframes mupopf{from{opacity:0}to{opacity:1}}
-@keyframes mupopz{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mu-pop,.mu-pop .mu-popc{animation:none}.mu-card[data-pop]{transition:none}}
-@media print{.mu-pop{display:none!important}}
+@keyframes mupopz{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mu-pop,.mu-pop .mu-popc{animation:none}.mu-card[data-pop],.mu-term[data-pop]{transition:none}}
+@media print{.mu-pop,.mu-zoom{display:none!important}}
 /* 오케스트라 입체 자리 · 진짜 소리 단추(2026-12-16 밤) */
 .mu-pic.orch3d{display:block;min-height:clamp(280px,44vw,430px);margin:10px 0 6px;border-radius:16px;overflow:hidden}
 .mu-pic.orch3d.is3d{min-height:0}
