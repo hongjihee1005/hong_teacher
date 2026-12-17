@@ -685,15 +685,16 @@ app('work','teach','🗂️','내 업무 일정',b=>{
  draw();if(SH.some(x=>x.cache.src!==x.url))loadWork(false).then(draw);return draw},{t:1});
 /* --- 수업 도구 --- */
 app('board','tool','✍️','판서',b=>{
- b.classList.add('fill');b.innerHTML=`<div class="row" style="padding:.5rem .8rem;border-bottom:1.5px solid var(--line)" id="tl"></div><div style="flex:1;position:relative;min-height:0" id="cw"><canvas id="cv"></canvas></div>`;
+ b.classList.add('fill');b.innerHTML=`<div class="bd-tl" id="tl"></div><div style="flex:1;position:relative;min-height:0" id="cw"><canvas id="cv"></canvas></div>`;
  b.style.display='flex';b.style.flexDirection='column';
  const cv=$('#cv',b),cw=$('#cw',b),ctx=cv.getContext('2d');let strokes=[],cur=null,col='#222222',w=5,er=false,bg='white';
  const COLS=['#222222','#D2574B','#2F6FD0','#2E8B57','#E08A1E','#FFFFFF'];
- const tl=$('#tl',b);tl.innerHTML=COLS.map(c=>`<button class="btn sm" data-c="${c}" type="button" aria-label="색" style="width:2.4rem;background:${c};border-color:${c==='#FFFFFF'?'#bbb':c}"></button>`).join('')+
-  `<button class="btn sm" data-w="3" type="button">가늘게</button><button class="btn sm on" data-w="6" type="button">보통</button><button class="btn sm" data-w="14" type="button">굵게</button>
-  <button class="btn sm" id="er" type="button">🧽 지우개</button><button class="btn sm" id="un" type="button">↶ 되돌리기</button><button class="btn sm" id="cl" type="button">🗑️ 모두 지우기</button>
-  <select class="inp" id="bg" style="min-height:2.1rem"><option value="white">흰 칠판</option><option value="black">초록 칠판</option><option value="grid">모눈</option><option value="line">줄 공책</option></select>
-  <button class="btn sm" id="sv" type="button">💾 그림 저장</button>`;
+ const tl=$('#tl',b);/* (2026-12-17 선생님: 하위 페이지 디자인 다듬기) 색은 동그란 견본(고른 색에 테두리) · 굵기는 붙은 분할 단추(선 굵기 그림) · 지우개·되돌리기·모두 지우기는 테두리 없는 글자 단추 · 칠판 종류·그림 저장은 오른쪽 끝 */
+ tl.innerHTML=`<span class="bd-g">${COLS.map(c=>`<button class="bd-sw${c===col?' on':''}" data-c="${c}" type="button" aria-label="색 ${c}" title="펜 색" style="background:${c}"></button>`).join('')}</span><span class="bd-sep"></span>
+  <span class="bd-g bd-seg">${[[3,'가늘게',2],[6,'보통',4],[14,'굵게',8]].map(([v,t,h])=>`<button class="${v===6?'on':''}" data-w="${v}" type="button"><i style="height:${h}px"></i>${t}</button>`).join('')}</span><span class="bd-sep"></span>
+  <button class="bd-tb" id="er" type="button">🧽 지우개</button><button class="bd-tb" id="un" type="button">↶ 되돌리기</button><button class="bd-tb" id="cl" type="button">🗑️ 모두 지우기</button><span class="bd-sp"></span>
+  <select class="inp" id="bg" title="칠판 종류"><option value="white">흰 칠판</option><option value="black">초록 칠판</option><option value="grid">모눈</option><option value="line">줄 공책</option></select>
+  <button class="bd-tb save" id="sv" type="button">💾 그림 저장</button>`;
  w=6;
  const fit=()=>{const r=cw.getBoundingClientRect(),dp=window.devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;cv.style.width=r.width+'px';cv.style.height=r.height+'px';ctx.setTransform(dp,0,0,dp,0,0);redraw()};
  const line=s=>{ctx.globalCompositeOperation=s.er?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.er?s.w*4:s.w;ctx.lineCap='round';ctx.lineJoin='round';
@@ -703,8 +704,8 @@ app('board','tool','✍️','판서',b=>{
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur={c:col,w,er,p:[pt(e)]};strokes.push(cur);line(cur)};
  cv.onpointermove=e=>{if(!cur)return;cur.p.push(pt(e));const s={...cur,p:cur.p.slice(-2)};line(s)};
  cv.onpointerup=cv.onpointercancel=()=>{cur=null};
- const setBg=v=>{bg=v;cw.className='bd-'+v;if(v==='black'&&col==='#222222')col='#FFFFFF';if(v!=='black'&&col==='#FFFFFF')col='#222222'};
- tl.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.c){col=t.dataset.c;er=false;$('#er',b).classList.remove('on')}
+ const setBg=v=>{bg=v;cw.className='bd-'+v;if(v==='black'&&col==='#222222')col='#FFFFFF';if(v!=='black'&&col==='#FFFFFF')col='#222222';$$('[data-c]',tl).forEach(x=>x.classList.toggle('on',x.dataset.c===col))};
+ tl.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.c){col=t.dataset.c;er=false;$('#er',b).classList.remove('on');$$('[data-c]',tl).forEach(x=>x.classList.toggle('on',x===t))}
   if(t.dataset.w){w=+t.dataset.w;$$('[data-w]',tl).forEach(x=>x.classList.toggle('on',x===t))}
   if(t.id==='er'){er=!er;t.classList.toggle('on',er)}if(t.id==='un'){strokes.pop();redraw()}if(t.id==='cl'&&strokes.length&&confirm('판서를 모두 지울까요?')){strokes=[];redraw()}
   if(t.id==='sv'){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;const x=c2.getContext('2d');x.fillStyle=bg==='black'?'#24302A':'#fff';x.fillRect(0,0,c2.width,c2.height);x.drawImage(cv,0,0);
