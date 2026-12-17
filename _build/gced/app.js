@@ -88,15 +88,14 @@
   });
 
   /* ── 페이지 그리기 ── */
-  /* 이름표 두 줄: 유네스코 주제(번호 + 이름) · 배움 영역(2026-12-18 세 칸 카드: 다루는 영역은 진하게, 아닌 영역은 옅게) */
+  /* 이름표 두 줄: 유네스코 주제(번호 + 이름) · 배움 영역(2026-12-18 음악이론의 추천 학년 이름표와 같은 모양, 다루는 영역만 작은 그림과 함께) */
   var DOM3 = [['인지', '알고 이해해요', 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.9 10.6c.6.6.9 1.4.9 2.4h6c0-1 .3-1.8.9-2.4A6 6 0 0 0 12 3z'],
     ['사회정서', '함께 느껴요', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],
     ['행동', '실천해요', 'M6 21V4M6 4h11l-2.5 4L17 12H6']];
   $('gcChips').innerHTML = '<p class="gc-tg"><b class="gc-lab">유네스코 주제</b>' + D.un.map(function (n) { return '<span class="gc-t"><i>' + n + '</i>' + UNT[n] + '</span>' }).join('') + '</p>' +
-    '<div class="gc-tg gc-dm"><b class="gc-lab">배움 영역</b><div class="gc-dg">' + DOM3.map(function (d) {
-      var on = D.dom.indexOf(d[0]) > -1;
-      return '<span class="gc-d' + (on ? ' on' : '') + '"' + (on ? '' : ' aria-hidden="true"') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d[2] + '"/></svg><span><b>' + d[0] + '</b><small>' + d[1] + '</small></span></span>';
-    }).join('') + '</div></div>';
+    '<p class="gc-tg"><b class="gc-lab">배움 영역</b>' + DOM3.filter(function (d) { return D.dom.indexOf(d[0]) > -1 }).map(function (d) {
+      return '<span class="gc-t d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d[2] + '"/></svg>' + d[0] + '</span>';
+    }).join('') + '</p>';
   function sec(c) { return '<article class="mu-sec"><h3>' + c.h + '</h3>' + (c.p ? '<div class="mu-p">' + c.p + '</div>' : '') + widget(c.w) + '</article>' }
   function qcard(q, i) {
     return '<div class="mu-q" data-q="' + i + '"><p class="qq"><b>' + (i + 1) + '.</b> ' + q.q + '</p><div class="qopts">' + q.o.map(function (o, k) { return '<button type="button" class="mu-b" data-act="qa" data-v="' + k + '">' + '①②③④⑤'[k] + ' ' + o + '</button>' }).join('') + '</div><p class="qmsg" aria-live="polite"></p></div>';
