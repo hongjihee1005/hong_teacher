@@ -1,9 +1,13 @@
 /* 시계: 긴바늘·짧은바늘을 끌어 시각 맞추기(긴바늘을 돌리면 짧은바늘도 따라 움직임), 디지털 시계, 몇 분 뒤 */
 window.TOOL = function (host, api) {
   var M = 9 * 60 + 30, dig = true, goal = null, R = 170, C = 200, nums = true;
-  host.innerHTML = '<div class="ck-wrap"><svg class="tl-svg ck-svg" viewBox="0 0 400 400" role="img" aria-label="바늘 시계"></svg><div class="ck-side"><p class="ck-dig tl-big"></p><p class="ck-say"></p>'
-    + '<div class="tl-row ck-move"><span class="tl-lab">시간 옮기기</span><span class="tl-grp ck-grp">' + [['-60', '−1시간'], ['-10', '−10분'], ['-1', '−1분'], ['1', '+1분'], ['5', '+5분'], ['10', '+10분'], ['30', '+30분'], ['60', '+1시간']].map(function (x) { return '<button type="button" class="tl-btn" data-m="' + x[0] + '">' + x[1] + '</button>' }).join('') + '</span></div>'
-    + '<div class="tl-row tl-ctl"><button type="button" class="tl-btn" data-a="dig" aria-pressed="true">디지털 시계 보이기</button><button type="button" class="tl-btn" data-a="min" aria-pressed="true">분 숫자 보이기</button><button type="button" class="tl-btn tl-go" data-a="q">🎯 시각 맞추기 문제</button></div><p class="tl-msg">바늘을 끌어서 돌려 보세요. 긴바늘을 한 바퀴 돌리면 짧은바늘은 숫자 한 칸을 가요.</p></div></div>';
+  /* 오른쪽 판(2026-12-17 선생님: 메뉴들이 너무 붙어 있다): 시각 → 시간 옮기기 → 보기 → 문제 → 안내를 덩어리로 나누고 사이를 넉넉히 띄움.
+     시간 옮기기 8개는 붙인 한 묶음 대신 낱낱의 단추(사이 8px), 덩어리 사이에는 가는 선. */
+  host.innerHTML = '<div class="ck-wrap"><svg class="tl-svg ck-svg" viewBox="0 0 400 400" role="img" aria-label="바늘 시계"></svg><div class="ck-side">'
+    + '<div class="ck-read"><p class="ck-dig tl-big"></p><p class="ck-say"></p></div>'
+    + '<div class="ck-sec ck-move"><span class="tl-lab">시간 옮기기</span><div class="ck-grp">' + [['-60', '−1시간'], ['-10', '−10분'], ['-1', '−1분'], ['1', '+1분'], ['5', '+5분'], ['10', '+10분'], ['30', '+30분'], ['60', '+1시간']].map(function (x) { return '<button type="button" class="tl-btn" data-m="' + x[0] + '">' + x[1] + '</button>' }).join('') + '</div></div>'
+    + '<div class="ck-sec"><span class="tl-lab">보기</span><div class="ck-opt"><button type="button" class="tl-btn" data-a="dig" aria-pressed="true">디지털 시계 보이기</button><button type="button" class="tl-btn" data-a="min" aria-pressed="true">분 숫자 보이기</button></div></div>'
+    + '<div class="ck-sec ck-q"><button type="button" class="tl-btn tl-go" data-a="q">🎯 시각 맞추기 문제</button><p class="tl-msg ck-msg">바늘을 끌어서 돌려 보세요. 긴바늘을 한 바퀴 돌리면 짧은바늘은 숫자 한 칸을 가요.</p></div></div></div>';
   var svg = host.querySelector('svg'), msg = host.querySelector('.tl-msg');
   function P(deg, r) { var t = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)] }
   function hm(m) { m = ((m % 720) + 720) % 720; var h = Math.floor(m / 60), mi = m % 60; return [h === 0 ? 12 : h, mi] }

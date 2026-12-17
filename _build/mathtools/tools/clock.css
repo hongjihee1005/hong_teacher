@@ -1,18 +1,22 @@
-.ck-wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;width:100%}
-.ck-svg{max-width:440px;flex:1 1 300px}.ck-side{flex:1 1 320px;max-width:520px;text-align:center}
+.ck-wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px clamp(24px,4vw,56px);width:100%}
+.ck-svg{max-width:440px;flex:1 1 300px}.ck-side{flex:1 1 320px;max-width:460px;text-align:center}
 .ck-face{fill:var(--paper);stroke:var(--ink);stroke-width:6}
 .ck-t{stroke:var(--soft);stroke-width:1.5}.ck-t5{stroke:var(--ink);stroke-width:3.5}
 .ck-n{font-family:var(--display);font-size:32px;fill:var(--ink)}.ck-mn{font-size:13px;fill:#2B6FB8;font-weight:700}
 .ck-hh{stroke:#E5534B;stroke-width:11;stroke-linecap:round}.ck-mh{stroke:#2B6FB8;stroke-width:7;stroke-linecap:round}
 .ck-grab{fill:transparent;cursor:grab}.ck-gh{stroke:#E5534B55;stroke-width:3}.ck-gm{stroke:#2B6FB855;stroke-width:3}
 .ck-pin{fill:var(--ink)}
-.ck-dig{margin:0;font-variant-numeric:tabular-nums}.ck-say{margin:0 0 8px;font-size:22px;color:var(--soft)}
-/* 시간 옮기기 8개(2026-12-17): 뒤로 4 · 앞으로 4로 이어 붙인 한 묶음, 좁으면 4×2 */
-.ck-move{flex-direction:column;gap:6px}
-.ck-grp{display:grid;grid-template-columns:repeat(4,1fr)}
-.ck-grp .tl-btn{min-width:0}
-.ck-grp .tl-btn:nth-child(n+5){border-top:1.5px solid var(--line)}
-.ck-grp .tl-btn:nth-child(4n+1){border-left:0}
+.ck-dig{margin:0;font-variant-numeric:tabular-nums}.ck-say{margin:4px 0 0;font-size:22px;color:var(--soft)}
+/* 오른쪽 판 덩어리(2026-12-17 선생님: 너무 붙어 있다 → 여백): 시각 · 시간 옮기기 · 보기 · 문제와 안내를 가는 선으로 나누고 위아래 18px씩 띄움 */
+.ck-side{display:flex;flex-direction:column;align-items:stretch}
+.ck-read{padding:0 0 18px}
+.ck-sec{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0;border-top:1px solid var(--line)}
+.ck-sec:last-child{padding-bottom:4px}
+.ck-grp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:400px}
+.ck-grp .tl-btn{min-width:0;padding:6px 4px;font-variant-numeric:tabular-nums}
+.ck-opt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px}
+.ck-q .tl-go{min-width:220px}
+.ck-msg{max-width:340px;font-size:15px;line-height:1.55}
 /* 바늘 움직임(2026-12-17): 긴바늘이 지나간 자리 */
 .ck-sw{fill:color-mix(in srgb,#2B6FB8 16%,transparent);stroke:none}.ck-sw2{fill:color-mix(in srgb,#2B6FB8 30%,transparent)}
 .ck-gone{display:block;font-size:17px;color:#2B6FB8;margin-top:2px}.ck-gone b{font-family:var(--display);font-weight:400;font-size:21px}
