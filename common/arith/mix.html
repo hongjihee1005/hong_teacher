@@ -363,12 +363,15 @@ html:not(#hjz) body.sk-open main>h1,html:not(#hjz) body.sk-open main>.sub{displa
 .ar-step .ar-b+.ar-b{border-left:1px solid var(--line)}
 .ar-step .ar-b:disabled{opacity:.35}
 /* 머리판 */
-.ar-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px clamp(16px,2.4vw,26px) 16px;margin:0 0 14px}
+.ar-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px clamp(16px,2.4vw,26px);margin:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center}
+/* 연습하기·학습지 막대는 단계 이름 오른쪽에(2026-12-17 선생님: 제목판을 낮춰 계산할 곳을 넓게) */
+.ar-head>*:not(.ar-tabs){grid-column:1}
+html:not(#hjz) body main .ar-head>.ar-tabs{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0!important}
 html:not(#hjz) body main .ar-head p.ar-skno{margin:0 0 2px;font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--acc)}
 html:not(#hjz) body main .ar-head h2.ar-skt{margin:0;font-family:var(--display,inherit);font-size:clamp(26px,2.8vw,34px)!important;line-height:1.25!important}
 html:not(#hjz) body main .ar-head p.ar-note{margin:4px 0 0;font-size:16px;color:var(--soft)}
 /* 연습하기 · 학습지: 한 틀 안의 고르기 막대 */
-html:not(#hjz) body main .ar-head .ar-tabs{display:inline-flex!important;width:auto;gap:3px!important;margin:14px 0 0!important;padding:4px!important;border:1px solid var(--line)!important;border-radius:13px;background:var(--bg)!important}
+html:not(#hjz) body main .ar-head .ar-tabs{display:inline-flex!important;width:auto;gap:3px!important;margin:0!important;padding:4px!important;border:1px solid var(--line)!important;border-radius:13px;background:var(--bg)!important}
 html:not(#hjz) body main .ar-head .ar-tabs button{margin:0!important;border:0!important;border-radius:9px!important;min-height:40px;padding:6px 18px!important;font-size:16px!important;font-weight:600;color:var(--soft)!important;display:inline-flex;align-items:center;gap:6px;background:none!important}
 html:not(#hjz) body main .ar-head .ar-tabs button:not([aria-selected="true"]):hover{color:var(--ink)!important;background:color-mix(in srgb,var(--paper) 70%,transparent)!important}
 html:not(#hjz) body main .ar-head .ar-tabs button[aria-selected="true"]{background:var(--paper)!important;color:color-mix(in srgb,var(--acc) 85%,var(--ink))!important;font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
@@ -424,7 +427,8 @@ html:not(#hjz) body main .ar-head .ar-tabs button[aria-selected="true"]{backgrou
 .ar-top{margin-bottom:10px}
 .ar-top .ar-b{padding:6px 8px;font-size:15px}
 .ar-step .ar-b{padding:6px 10px;font-size:15px}
-.ar-head{padding:14px 14px 14px;border-radius:16px}
+.ar-head{padding:12px 14px;border-radius:16px;grid-template-columns:minmax(0,1fr)}
+html:not(#hjz) body main .ar-head>.ar-tabs{grid-column:1;grid-row:auto;margin:10px 0 0!important}
 html:not(#hjz) body main .ar-head .ar-tabs{display:flex!important}html:not(#hjz) body main .ar-head .ar-tabs button{flex:1;justify-content:center;padding:6px 8px!important}
 .ar-set .ar-grp>.ar-b{padding:4px 10px}
 .ar-meter{gap:10px;font-size:14px}
