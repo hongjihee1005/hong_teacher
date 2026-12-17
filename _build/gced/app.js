@@ -88,7 +88,9 @@
   });
 
   /* ── 페이지 그리기 ── */
-  $('gcChips').innerHTML = D.un.map(function (n) { return '<span>유네스코 주제 ' + n + ' · ' + UNT[n] + '</span>' }).join('') + D.dom.map(function (d) { return '<span class="d">' + d + '</span>' }).join('');
+  /* 이름표 두 줄: 유네스코 주제(번호 + 이름) · 배움 영역(2026-12-17 알약 → 작은 네모, 줄마다 이름표) */
+  $('gcChips').innerHTML = '<p class="gc-tg"><b class="gc-lab">유네스코 주제</b>' + D.un.map(function (n) { return '<span class="gc-t"><i>' + n + '</i>' + UNT[n] + '</span>' }).join('') + '</p>' +
+    '<p class="gc-tg"><b class="gc-lab">배움 영역</b>' + D.dom.map(function (d) { return '<span class="gc-t d">' + d + '</span>' }).join('') + '</p>';
   function sec(c) { return '<article class="mu-sec"><h3>' + c.h + '</h3>' + (c.p ? '<div class="mu-p">' + c.p + '</div>' : '') + widget(c.w) + '</article>' }
   function qcard(q, i) {
     return '<div class="mu-q" data-q="' + i + '"><p class="qq"><b>' + (i + 1) + '.</b> ' + q.q + '</p><div class="qopts">' + q.o.map(function (o, k) { return '<button type="button" class="mu-b" data-act="qa" data-v="' + k + '">' + '①②③④⑤'[k] + ' ' + o + '</button>' }).join('') + '</div><p class="qmsg" aria-live="polite"></p></div>';
@@ -134,6 +136,7 @@
     si = Math.max(0, Math.min(SL.length - 1, k));
     $('slBody').innerHTML = SL[si]; $('slNo').textContent = (si + 1) + ' / ' + SL.length; fillThinks($('slBody'));
     $('slPrev').disabled = si === 0; $('slNext').disabled = si === SL.length - 1;
+    $('slides').style.setProperty('--slp', ((si + 1) / SL.length * 100) + '%');
   }
   $('muSlides').onclick = function () { buildSlides(); $('slides').hidden = false; document.body.classList.add('sl-on'); showSlide(0); var el = $('slides'); if (el.requestFullscreen) el.requestFullscreen().catch(function () { }) };
   function closeSlides() { $('slides').hidden = true; document.body.classList.remove('sl-on'); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }) }

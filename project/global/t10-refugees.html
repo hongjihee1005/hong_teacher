@@ -20,14 +20,14 @@ section>h2{font-family:var(--display);font-weight:400;font-size:clamp(25px,3vw,3
 section>h2 small{font-family:var(--body);font-size:16px;color:var(--soft);margin-left:8px}
 .mu-top,.mu-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mu-ctl{margin:8px 0 0}
-.mu-b{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:7px 15px;font-size:clamp(15px,1.5vw,18px);font-weight:700}
+.mu-b{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px 15px;font-size:clamp(15px,1.5vw,18px);font-weight:700}
 .mu-b:hover,.mu-b:focus-visible{border-color:var(--ink);outline:0}
 .mu-b.go{background:var(--acc);border-color:var(--acc);color:#fff}
 .mu-b[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc)}
 .mu-b.ok{background:#E3F4E9;border-color:#2E8B57;color:#1F5F3B}
 .mu-b.no{background:#FBE7E4;border-color:#C0392B;color:#8E2A20}
 .mu-toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-.mu-toc a{text-decoration:none;color:inherit;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.mu-toc a{text-decoration:none;color:inherit;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;padding:4px 2px;font-size:15px;font-weight:700}
 .mu-sec{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin:0 0 14px}
 .mu-sec h3{margin:0 0 6px;font-size:clamp(21px,2.3vw,26px)}
 .mu-p p{margin:6px 0}
@@ -93,7 +93,7 @@ section>h2 small{font-family:var(--body);font-size:16px;color:var(--soft);margin
 .sl-nav{display:flex;justify-content:center;gap:12px}
 body.sl-on{overflow:hidden}
 .creditbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
-.tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
+.tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 22px}
 .tolist.on{display:inline-flex}
 @media print{
  @page{size:A4;margin:12mm}
@@ -103,9 +103,12 @@ body.sl-on{overflow:hidden}
  #muOut{display:block!important}
 }
 /* 세계시민교육 전용 */
-.gc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.gc-chips span{background:var(--acc2);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
-.gc-chips span.d{background:var(--paper);border:2px solid var(--line)}
+.gc-chips{margin:0 0 14px}
+.gc-tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.gc-lab{font-size:13px;color:var(--soft);margin-right:4px}
+.gc-t{display:inline-flex;align-items:center;gap:6px;background:var(--acc2);color:var(--ink);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700}
+.gc-t i{font-style:normal;color:var(--acc)}
+.gc-t.d{background:var(--paper);border:1px solid var(--line)}
 .gc-sdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
 .gc-sdg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:96px;border:0;border-radius:14px;padding:10px 12px;background:var(--c);color:#fff}
 .gc-sdg button b{font-size:28px;line-height:1;color:#fff!important}
@@ -2593,9 +2596,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="gc-chips" id="gcChips"></div>
 <div class="mu-top">
 <button type="button" class="mu-b go" id="muSlides">🖥️ 슬라이드로 보기</button>
-<button type="button" class="mu-b" id="muPreview" aria-expanded="false">📄 활동지 미리 보기</button>
-<button type="button" class="mu-b" id="muPrint">🖨️ 활동지 인쇄</button>
-<button type="button" class="mu-b" id="muPrintKey">🖨️ 활동지 정답 인쇄</button>
+<div class="mu-pg" role="group" aria-label="활동지"><b>📄 활동지</b><button type="button" class="mu-b" id="muPreview" aria-expanded="false">미리 보기</button><button type="button" class="mu-b" id="muPrint">🖨️ 인쇄</button><button type="button" class="mu-b" id="muPrintKey">🖨️ 정답</button></div>
 </div>
 <div id="muSheetView" class="mu-sheetv" hidden></div>
 <nav class="mu-toc"><a href="#s1">📖 배우기</a><a href="#s2">💬 생각하고 해 보기</a><a href="#s3">✏️ 확인 문제</a><a href="#s4">🎬 함께 볼 자료</a><a href="#s5">📌 핵심 정리</a></nav>
@@ -2609,7 +2610,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div id="muOut" aria-hidden="true"></div>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>유네스코 세계시민교육의 주제와 학습 목표에 맞춰 주제별로 정리한 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
-<div id="slides" hidden><div class="sl-bar"><span id="slNo"></span><span class="sl-t">난민, 고향을 떠난 사람들</span><button type="button" class="mu-b" id="slClose">✕ 닫기</button></div><div id="slBody"></div>
+<div id="slides" hidden><div class="sl-bar"><span id="slNo"></span><span class="sl-t">난민, 고향을 떠난 사람들</span><button type="button" class="mu-b" id="slClose">✕ 닫기</button></div><div class="sl-prog" aria-hidden="true"><i></i></div><div id="slBody"></div>
 <div class="sl-nav"><button type="button" class="mu-b" id="slPrev">← 이전</button><button type="button" class="mu-b go" id="slNext">다음 →</button></div></div>
 <script>window.GC={"no":"10","slug":"refugees","area":"지구촌 문제와 평화","ico":"🕊️","title":"난민, 고향을 떠난 사람들","un":[2,6,8],"dom":["인지","사회정서"],"goal":"난민이 누구인지, 왜 고향을 떠나는지 알고, 난민의 마음에 공감해 봐요.","learn":[{"h":"난민","p":"<p><b>난민<\/b>은 인종·종교·국적·정치적 의견 등을 까닭으로 박해를 받을 위험이 있어서, 또는 전쟁을 피해 <b>자기 나라를 떠날 수밖에 없었던 사람<\/b>이에요(1951년 「난민 지위에 관한 협약」).<\/p><p>나라 안에서 집을 떠나 피란한 사람은 <b>국내 실향민<\/b>이라고 불러요.<\/p>"},{"h":"얼마나 많을까요?","p":"<p>유엔난민기구(UNHCR)에 따르면 전쟁·박해·폭력 등으로 집을 떠나야 했던 사람(강제 이주민)이 세계에 <b>1억 명이 넘어요<\/b>(2024년). 그 가운데 많은 수가 어린이예요.<\/p><p>6월 20일은 <b>세계 난민의 날<\/b>이에요.<\/p>"},{"h":"우리 역사 속 피란","p":"<p>우리나라도 6·25 전쟁 때 많은 사람이 고향을 떠나 피란했어요. 일제 강점기에는 독립운동가들이 나라 밖에서 활동하기도 했어요. 난민 이야기는 먼 나라만의 이야기가 아니에요.<\/p>"}],"act":[{"h":"가방 하나만 챙길 수 있다면","p":"<p>지금 당장 집을 떠나야 해요. 작은 가방 하나만 가져갈 수 있어요.<\/p>","w":{"w":"think","id":"bag","q":"무엇을 챙길까요? 세 가지와 그 까닭을 써 보세요. 그리고 두고 가야 하는 것을 생각하면 어떤 마음이 드나요?"}},{"h":"난민 친구가 우리 반에 온다면","w":{"w":"pick","q":"말이 잘 통하지 않는 친구가 우리 반에 왔어요. 가장 좋은 행동은?","o":[["말이 안 통하니까 그냥 둔다","처음엔 말보다 표정과 몸짓으로도 마음을 전할 수 있어요.",false],["웃으며 이름을 묻고, 몸짓·그림으로 학교 생활을 알려 준다","좋아요! 환영하는 마음이 가장 큰 힘이 돼요.",true],["왜 우리나라에 왔냐고 계속 묻는다","아픈 기억이 있을 수 있어요. 친구가 말하고 싶을 때까지 기다려 주세요.",false]]}},{"h":"공감 편지","w":{"w":"think","id":"letter","q":"고향을 떠나온 친구에게 짧은 환영 편지를 써 보세요."}}],"quiz":[{"q":"박해나 전쟁을 피해 자기 나라를 떠날 수밖에 없었던 사람은?","o":["난민","관광객","유학생","외교관"],"a":0},{"q":"세계 난민의 날은?","o":["6월 20일","12월 10일","4월 22일","3월 22일"],"a":0},{"q":"난민을 돕는 유엔 기구는?","o":["유엔난민기구(UNHCR)","세계보건기구(WHO)","국제올림픽위원회","세계무역기구"],"a":0},{"q":"나라 안에서 집을 떠나 피란한 사람을 부르는 말은?","o":["국내 실향민","이민자","여행자","귀화인"],"a":0},{"q":"난민 친구를 대하는 바른 태도는?","o":["환영하고 기다려 준다","놀린다","따돌린다","아픈 기억을 자꾸 묻는다"],"a":0}],"media":[{"kind":"book","t":"「The Journey(여행)」","by":"프란체스카 산나 글·그림","why":"전쟁을 피해 먼 길을 떠나는 가족의 이야기를 아이의 눈으로 그린 그림책이에요. 우리말 번역판을 찾아보세요.","q":"프란체스카 산나 여행 그림책 난민"},{"kind":"video","t":"난민 어린이 이야기","by":"유엔난민기구(UNHCR) 한국대표부","why":"난민 어린이의 생활과 꿈을 소개한 영상을 찾아보세요.","q":"유엔난민기구 난민 어린이 이야기"}],"sheet":[{"k":"write","q":"난민은 어떤 사람인지 써 보세요.","lines":2,"ex":true,"a":"인종·종교·국적·정치적 의견 등으로 박해받을 위험이 있거나 전쟁을 피해 자기 나라를 떠날 수밖에 없었던 사람"},{"k":"choice","q":"세계 난민의 날은?","o":["6월 20일","5월 5일","10월 24일","12월 10일"],"a":0},{"k":"write","q":"가방 하나만 챙겨 떠나야 한다면 무엇을 챙길지, 그때 어떤 마음일지 써 보세요.","lines":3}],"sum":["<b>난민<\/b>: 박해·전쟁을 피해 자기 나라를 떠날 수밖에 없었던 사람(1951년 난민 협약)","강제로 집을 떠난 사람이 세계에 1억 명 넘음(유엔난민기구, 2024년)","<b>6월 20일<\/b> 세계 난민의 날 · 돕는 기구: <b>유엔난민기구(UNHCR)<\/b>","우리 역사에도 피란의 기억이 있어요. 환영하고 공감하기"]};
 /* 세계시민교육 주제 페이지: 배우기 · 생각하고 해 보기 · 확인 문제 · 함께 볼 자료 · 활동지(인쇄) · 슬라이드 (자료 window.GC — topics_*.py) */
@@ -2702,7 +2703,9 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
   });
 
   /* ── 페이지 그리기 ── */
-  $('gcChips').innerHTML = D.un.map(function (n) { return '<span>유네스코 주제 ' + n + ' · ' + UNT[n] + '</span>' }).join('') + D.dom.map(function (d) { return '<span class="d">' + d + '</span>' }).join('');
+  /* 이름표 두 줄: 유네스코 주제(번호 + 이름) · 배움 영역(2026-12-17 알약 → 작은 네모, 줄마다 이름표) */
+  $('gcChips').innerHTML = '<p class="gc-tg"><b class="gc-lab">유네스코 주제</b>' + D.un.map(function (n) { return '<span class="gc-t"><i>' + n + '</i>' + UNT[n] + '</span>' }).join('') + '</p>' +
+    '<p class="gc-tg"><b class="gc-lab">배움 영역</b>' + D.dom.map(function (d) { return '<span class="gc-t d">' + d + '</span>' }).join('') + '</p>';
   function sec(c) { return '<article class="mu-sec"><h3>' + c.h + '</h3>' + (c.p ? '<div class="mu-p">' + c.p + '</div>' : '') + widget(c.w) + '</article>' }
   function qcard(q, i) {
     return '<div class="mu-q" data-q="' + i + '"><p class="qq"><b>' + (i + 1) + '.</b> ' + q.q + '</p><div class="qopts">' + q.o.map(function (o, k) { return '<button type="button" class="mu-b" data-act="qa" data-v="' + k + '">' + '①②③④⑤'[k] + ' ' + o + '</button>' }).join('') + '</div><p class="qmsg" aria-live="polite"></p></div>';
@@ -2748,6 +2751,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
     si = Math.max(0, Math.min(SL.length - 1, k));
     $('slBody').innerHTML = SL[si]; $('slNo').textContent = (si + 1) + ' / ' + SL.length; fillThinks($('slBody'));
     $('slPrev').disabled = si === 0; $('slNext').disabled = si === SL.length - 1;
+    $('slides').style.setProperty('--slp', ((si + 1) / SL.length * 100) + '%');
   }
   $('muSlides').onclick = function () { buildSlides(); $('slides').hidden = false; document.body.classList.add('sl-on'); showSlide(0); var el = $('slides'); if (el.requestFullscreen) el.requestFullscreen().catch(function () { }) };
   function closeSlides() { $('slides').hidden = true; document.body.classList.remove('sl-on'); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }) }
@@ -2765,6 +2769,263 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
   if (ok) document.querySelectorAll('.tolist').forEach(function (e) { e.classList.add('on') });
 })();
 </script>
+<style id="hj-gdesign">html:not(#hjg){--ac:#2560A8;--acd:#7DB1EE}
+/* 세계시민교육 주제 화면 디자인(2026-12-17 선생님: '세계시민교육 메뉴 아래 화면 디자인 다시 해 주고, 알약 버튼 정리해 줘')
+   음악이론 주제 화면(_build/music/design_tk.css, PR 64)과 같은 '사고전략 모양'을 가져와 세계시민교육에 맞춤 — 화면에서만(@media screen), 인쇄 활동지는 page.css 그대로.
+   build.py가 주제마다 영역 색(--ac 밝은 화면, --acd 어두운 화면)을 맨 앞에 넣음(AREA_INK, 영역 5개).
+   알약(999px) 단추를 쓰지 않음: 단추는 모서리 10~12px 네모, 이름표는 8px 네모, 차례는 밑줄 탭.
+   머리판(영역·제목·목표·이름표 두 줄)은 영역 색을 옅게 깐 둥근 판 하나, 단원 제목은 가는 큰 숫자 01~05 + 가는 선. */
+@media screen{
+
+/* ---------- 색 ---------- */
+html:not(#hjg){--mk:var(--ac,#1F7A8C);--mkt:color-mix(in srgb,var(--mk) 9%,#fff);--mkl:color-mix(in srgb,var(--mk) 28%,#fff);--mkon:#fff;--tk-pic:#F5F6F8}
+@media (prefers-color-scheme:dark){html:not(#hjg):not([data-theme="light"]){--mk:var(--acd,#6CC4D4);--mkt:color-mix(in srgb,var(--mk) 13%,#171E2A);--mkl:color-mix(in srgb,var(--mk) 40%,#171E2A);--mkon:#0E131B;--tk-pic:#EEF0F3}}
+html:not(#hjg)[data-theme="dark"]{--mk:var(--acd,#6CC4D4);--mkt:color-mix(in srgb,var(--mk) 13%,#171E2A);--mkl:color-mix(in srgb,var(--mk) 40%,#171E2A);--mkon:#0E131B;--tk-pic:#EEF0F3}
+html:not(#hjg),html:not(#hjg) body{--acc:var(--mk)!important;--acc2:var(--mkt)!important}
+html:not(#hjg) body main{counter-reset:tkact}
+
+/* ---------- 머리판: 영역 색을 옅게 깐 둥근 판 하나(사고전략 자세히 보기 화면과 같은 모양) ---------- */
+html:not(#hjg) body main>:is(p.mu-area,h1,p.sub,div.gc-chips){
+ background:var(--mkt)!important;margin:0!important;max-width:none!important;
+ padding-left:clamp(20px,2.8vw,32px)!important;padding-right:clamp(20px,2.8vw,32px)!important}
+html:not(#hjg) body main>p.mu-area{border-radius:20px 20px 0 0;padding-top:clamp(24px,2.6vw,32px)!important;padding-bottom:6px!important;
+ color:var(--mk)!important;font-size:15px!important;font-weight:700!important;letter-spacing:0}
+html:not(#hjg) body main>p.mu-area :is(.hj-em,svg){color:var(--mk)!important}
+html:not(#hjg) body main>h1{color:var(--ink)!important;font-family:inherit!important;font-size:clamp(30px,3.8vw,44px)!important;font-weight:800!important;
+ line-height:1.25!important;letter-spacing:-.025em;padding-top:2px!important;padding-bottom:8px!important}
+html:not(#hjg) body main>p.sub{color:var(--soft)!important;font-size:clamp(16px,1.5vw,18px)!important;line-height:1.65!important;
+ padding-top:4px!important;padding-bottom:14px!important}
+/* 이름표 두 줄(유네스코 주제 · 배움 영역): 줄 앞 작은 회색 이름 + 작은 네모 이름표 */
+html:not(#hjg) body main>div.gc-chips{border-radius:0 0 20px 20px;padding-top:12px!important;padding-bottom:clamp(20px,2.4vw,28px)!important;
+ border-top:1px solid color-mix(in srgb,var(--mk) 16%,transparent)}
+html:not(#hjg) body main>div.gc-chips .gc-tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px}
+html:not(#hjg) body main>div.gc-chips .gc-tg:last-child{margin-bottom:0}
+html:not(#hjg) body main>div.gc-chips .gc-lab{flex:none;min-width:6.2em;color:var(--soft);font-size:13.5px;font-weight:700;margin:0}
+html:not(#hjg) body main>div.gc-chips .gc-t{display:inline-flex;align-items:center;gap:7px;background:var(--paper)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--mk) 22%,var(--line))!important;
+ border-radius:8px!important;padding:4px 10px!important;font-size:14px!important;font-weight:700;line-height:1.35}
+html:not(#hjg) body main>div.gc-chips .gc-t i{font-style:normal;color:var(--mk);font-weight:800;font-variant-numeric:tabular-nums}
+html:not(#hjg) body main>div.gc-chips .gc-t.d{background:color-mix(in srgb,var(--mk) 12%,transparent)!important;border-color:transparent!important;color:var(--mk)!important}
+
+/* 위쪽 단추: '슬라이드로 보기'만 영역 색으로 채우고, 활동지 단추는 글자 단추 */
+html:not(#hjg) body main>div.mu-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px!important;margin:18px 0 6px!important;padding:0!important;background:none!important}
+html:not(#hjg) body main>div.mu-top>.mu-b.go{background:var(--mk)!important;border:0!important;color:var(--mkon)!important;border-radius:12px!important;
+ min-height:46px;padding:0 20px!important;font-size:16px!important;font-weight:700!important;box-shadow:none!important}
+html:not(#hjg) body main>div.mu-top>.mu-b.go:hover{filter:brightness(1.07)}
+html:not(#hjg) body main>div.mu-top .mu-pg{border:0!important;background:none!important;border-radius:0!important;padding:0!important;gap:2px!important}
+html:not(#hjg) body main>div.mu-top .mu-pg>b{font-size:14px!important;font-weight:700;color:var(--soft)!important;margin:0 4px 0 0;padding:0}
+html:not(#hjg) body main>div.mu-top .mu-pg .mu-b{background:none!important;border:0!important;border-radius:10px!important;color:var(--mk)!important;
+ font-size:15.5px!important;font-weight:700!important;min-height:44px;padding:0 10px!important;box-shadow:none!important;transform:none!important}
+html:not(#hjg) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjg) body main>div.mu-top .mu-pg .mu-b:focus-visible{background:var(--mkt)!important}
+html:not(#hjg) body main>div.mu-top .mu-pg .mu-b[aria-expanded="true"]{background:var(--mkt)!important}
+html:not(#hjg) body main>div.mu-top .mu-b:focus-visible{outline:2px solid var(--mk);outline-offset:2px}
+
+/* 차례(왼쪽 메뉴바가 없는 좁은 화면): 밑줄 탭 */
+html:not(#hjg) body :where(main,#slides) nav.mu-toc{gap:22px;padding:0 2px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+html:not(#hjg) body :where(main,#slides) nav.mu-toc a{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;color:var(--soft);font-size:15.5px;font-weight:700;padding:13px 2px 11px}
+html:not(#hjg) body :where(main,#slides) nav.mu-toc a:hover{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) nav.mu-toc a.on{background:transparent;color:var(--mk);border-bottom-color:var(--mk)}
+
+/* ---------- 단원 제목: 가는 큰 숫자 + 제목 + 가는 선 ---------- */
+html:not(#hjg) body main>section[id^="s"]{counter-increment:tkact;margin:40px 0 0}
+html:not(#hjg) body main>section[id^="s"]>h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;border-bottom:0!important;padding:0!important;margin:0 0 18px!important;
+ font-family:inherit!important;font-size:clamp(23px,2.4vw,28px)!important;font-weight:800!important;color:var(--ink)!important;letter-spacing:-.02em}
+html:not(#hjg) body main>section[id^="s"]>h2::before{content:counter(tkact,decimal-leading-zero);flex:none;color:var(--mk);font-size:clamp(32px,3.2vw,40px);font-weight:300;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+html:not(#hjg) body main>section[id^="s"]>h2::after{content:"";flex:1 1 40px;min-width:30px;height:1px;background:var(--line);align-self:center}
+html:not(#hjg) body main>section[id^="s"]>h2 :is(.hj-em,svg){color:var(--soft)!important}
+html:not(#hjg) body main>section[id^="s"]>h2 small{order:3;font-size:14px!important;font-weight:700;color:var(--mk)!important;background:var(--mkt);border-radius:8px;padding:3px 10px;margin:0!important}
+html:not(#hjg) body main>section[id^="s"]>h2 small:empty{display:none}
+
+/* ---------- 흰 판(배우기·해 보기 묶음) ---------- */
+html:not(#hjg) body :where(main,#slides) article.mu-sec{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;
+ padding:22px clamp(16px,2.4vw,28px) 24px!important;margin:0 0 16px!important;box-shadow:0 1px 2px rgba(15,28,51,.04),0 16px 36px -30px rgba(15,28,51,.3)!important;background-image:none!important}
+html:not(#hjg) body :where(main,#slides) article.mu-sec h3{display:block;font-family:inherit!important;font-size:clamp(20px,2vw,23px)!important;font-weight:800!important;color:var(--ink)!important;letter-spacing:-.02em;margin:0 0 12px!important}
+html:not(#hjg) body :where(main,#slides) article.mu-sec h3::after{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--mk);margin-top:9px}
+html:not(#hjg) body :where(main,#slides) .mu-p{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .mu-p b{color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .cap{color:var(--soft)!important}
+html:not(#hjg) body :where(main,#slides) .cap b{color:var(--ink)}
+
+/* 단추: 흰 바탕 + 가는 선, 누르면 영역 색 */
+html:not(#hjg) body :where(main,#slides) .mu-b{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:42px;box-shadow:none;transition:border-color .15s,color .15s,background .15s}
+html:not(#hjg) body :where(main,#slides) .mu-b:hover,html:not(#hjg) body :where(main,#slides) .mu-b:focus-visible{border-color:var(--mk);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-b:focus-visible{outline:2px solid color-mix(in srgb,var(--mk) 45%,transparent);outline-offset:1px}
+html:not(#hjg) body :where(main,#slides) .mu-b.go{background:var(--mk);border-color:var(--mk);color:var(--mkon)}
+html:not(#hjg) body :where(main,#slides) .mu-b[aria-pressed="true"]{background:var(--mkt);border-color:var(--mk);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-b.ok{background:#E6F4EE!important;border-color:#1B7456!important;color:#14563F!important}
+html:not(#hjg) body :where(main,#slides) .mu-b.no{background:#FBE9EC!important;border-color:#B23656!important;color:#8A2942!important}
+
+/* 고르기 칸 */
+html:not(#hjg) body :where(main,#slides) .mu-li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 14px;transition:border-color .15s}
+html:not(#hjg) body :where(main,#slides) .mu-li:hover,html:not(#hjg) body :where(main,#slides) .mu-li:focus-visible{border-color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-li b{color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-li span{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .mu-li i{color:var(--soft)}
+
+/* 표 */
+html:not(#hjg) body :where(main,#slides) .mu-tb{border-collapse:separate!important;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)!important;font-size:16.5px}
+html:not(#hjg) body :where(main,#slides) .mu-tb th,html:not(#hjg) body :where(main,#slides) .mu-tb td{border:0!important;border-bottom:1px solid var(--line)!important;padding:10px 12px}
+html:not(#hjg) body :where(main,#slides) .mu-tb th{background:var(--mkt)!important;color:var(--ink);font-weight:800}
+html:not(#hjg) body :where(main,#slides) .mu-tb tr>*+*{border-left:1px solid var(--line)!important}
+html:not(#hjg) body :where(main,#slides) .mu-tb tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 55%,var(--paper))}
+html:not(#hjg) body :where(main,#slides) .mu-tb tr:last-child td{border-bottom:0!important}
+
+/* ---------- 카드(악기·추천 음악·춤곡) ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-cards{gap:14px}
+html:not(#hjg) body :where(main,#slides) .mu-card{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:14px 16px 12px!important;
+ box-shadow:0 1px 2px rgba(15,28,51,.04);transition:border-color .15s,box-shadow .15s,transform .15s}
+html:not(#hjg) body :where(main,#slides) .mu-card:hover{border-color:var(--mkl)!important;box-shadow:0 14px 30px -22px rgba(15,28,51,.35)}
+html:not(#hjg) body :where(main,#slides) .mu-card[data-pop]:hover{transform:translateY(-2px)}
+html:not(#hjg) body :where(main,#slides) .mu-card b{color:var(--ink);font-weight:800;letter-spacing:-.02em}
+html:not(#hjg) body :where(main,#slides) .mu-card .sub2{color:var(--mk)!important;font-size:13.5px;font-weight:700}
+html:not(#hjg) body :where(main,#slides) .mu-card p{color:var(--soft);font-size:16px;line-height:1.6}
+html:not(#hjg) body :where(main,#slides) .mu-yt{color:var(--mk)!important;font-size:14.5px;font-weight:700}
+html:not(#hjg) body :where(main,#slides) .mu-yt:hover{text-decoration:underline}
+
+/* ---------- 확인 문제 ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-q{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px 22px!important;margin:0 0 12px!important;box-shadow:0 1px 2px rgba(15,28,51,.04)}
+html:not(#hjg) body :where(main,#slides) .mu-q[data-ok]{border-color:#1B7456!important;box-shadow:inset 3px 0 0 #1B7456!important}
+html:not(#hjg) body :where(main,#slides) .mu-q .qq{font-size:clamp(17px,1.6vw,19px);color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .mu-q .qq>b:first-child{display:inline-block;min-width:0;margin-right:10px;background:none;color:var(--mk);font-size:24px;font-weight:300;letter-spacing:-.04em;vertical-align:-.08em}
+html:not(#hjg) body :where(main,#slides) .mu-q .qopts{gap:8px}
+html:not(#hjg) body :where(main,#slides) .mu-q .qopts .mu-b{border-radius:12px;padding:8px 16px}
+
+/* ---------- 핵심 정리: 머리판과 같은 옅은 영역 색 판 ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-sum ul{background:var(--mkt)!important;border:0!important;border-radius:20px!important;color:var(--ink)!important;
+ padding:22px clamp(20px,2.8vw,32px) 22px calc(clamp(20px,2.8vw,32px) + 1.1em)!important;box-shadow:none!important;background-image:none!important}
+html:not(#hjg) body :where(main,#slides) .mu-sum li{margin:8px 0;font-size:clamp(17px,1.7vw,19px);line-height:1.65}
+html:not(#hjg) body :where(main,#slides) .mu-sum li::marker{color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-sum :is(b,strong){color:var(--mk)!important}
+
+/* ---------- 그 밖 ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-note{color:var(--soft)}
+html:not(#hjg) body :where(main,#slides) .mu-pn{margin-top:32px}
+html:not(#hjg) body :where(main,#slides) .mu-pn a{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 18px;color:var(--ink);font-weight:700;box-shadow:none;transition:border-color .15s,color .15s}
+html:not(#hjg) body :where(main,#slides) .mu-pn a:hover,html:not(#hjg) body :where(main,#slides) .mu-pn a:focus-visible{border-color:var(--mk);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-sheetv{border-color:var(--line);border-radius:16px}
+
+/* ---------- 왼쪽 메뉴바: 지금 보는 곳은 옅은 영역 색 + 왼쪽 선, 영역 이름은 영역마다 제 색 ---------- */
+html:not(#hjg) .hs-trail .hs-tra{color:var(--mk)!important}
+html:not(#hjg) .hs-trail .hs-trs a.on{background:var(--mkt)!important;color:var(--ink)!important}
+html:not(#hjg) .hs-trail .hs-trs a.on .hs-trn{background:var(--mk)!important;border-color:var(--mk)!important;color:var(--mkon)!important}
+html:not(#hjg) .hs-trail .hs-trall a[aria-current]{background:var(--mkt)!important;color:var(--mk)!important;box-shadow:inset 3px 0 0 var(--mk);border-radius:0 9px 9px 0;font-weight:700}
+html:not(#hjg) .hs-trail .hs-trall a[aria-current] span{color:var(--mk)!important;opacity:1}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag>b{color:var(--g,var(--mk))!important}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(1){--g:#1F7A8C}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(2){--g:#6A44B5}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(3){--g:#2560A8}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(4){--g:#1B7456}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(5){--g:#B4531A}
+@media (prefers-color-scheme:dark){
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(1){--g:#6CC4D4}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(2){--g:#B79BF0}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(3){--g:#7DB1EE}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(4){--g:#5FCFA6}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(5){--g:#F2A560}}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(1){--g:#6CC4D4}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(2){--g:#B79BF0}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(3){--g:#7DB1EE}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(4){--g:#5FCFA6}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(5){--g:#F2A560}
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width:620px){
+ html:not(#hjg) body :where(main,#slides) nav.mu-toc{gap:16px}
+ html:not(#hjg) body main>:is(p.mu-area,h1,p.sub,div.gc-chips){padding-left:18px!important;padding-right:18px!important}
+ html:not(#hjg) body main>p.mu-area{border-radius:16px 16px 0 0;padding-top:20px!important;font-size:14px!important}
+ html:not(#hjg) body main>div.gc-chips{border-radius:0 0 16px 16px;padding-bottom:18px!important}
+ html:not(#hjg) body main>div.gc-chips .gc-lab{min-width:0;flex-basis:100%;margin-bottom:-2px}
+ html:not(#hjg) body main>div.gc-chips .gc-t{font-size:13.5px!important}
+ html:not(#hjg) body main>div.mu-top{gap:4px 10px!important}
+ html:not(#hjg) body main>div.mu-top>.mu-b.go{width:100%;justify-content:center}
+ html:not(#hjg) body main>div.mu-top .mu-pg .mu-b{padding:0 8px!important;font-size:14.5px!important}
+ html:not(#hjg) body main>section[id^="s"]>h2::before{font-size:30px}
+ html:not(#hjg) body :where(main,#slides) article.mu-sec{padding:18px 15px 20px!important;border-radius:16px!important}
+ html:not(#hjg) body :where(main,#slides) .mu-sum ul{padding:18px 18px 18px 36px!important;border-radius:16px!important}
+}
+
+/* ---------- 슬라이드로 보기: 회색 바탕 위 흰 판 한 장 ---------- */
+html:not(#hjg) #slides{background:var(--bg)!important;color:var(--ink);padding:14px clamp(14px,3vw,44px) 12px!important;gap:10px}
+html:not(#hjg) #slides .sl-bar{color:var(--soft);font-size:16px;max-width:1180px;width:100%;margin:0 auto}
+html:not(#hjg) #slides #slNo{display:inline-block;min-width:0;color:var(--mk);font-size:26px;font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+html:not(#hjg) #slides .sl-t{font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(#hjg) #slides .sl-bar .mu-b{background:none!important;border:0!important;color:var(--soft)!important;min-height:40px;font-weight:700}
+html:not(#hjg) #slides .sl-bar .mu-b:hover,html:not(#hjg) #slides .sl-bar .mu-b:focus-visible{background:var(--paper)!important;color:var(--ink)!important}
+html:not(#hjg) #slides .sl-prog{max-width:1180px;width:100%;margin:0 auto;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+html:not(#hjg) #slides .sl-prog>i{display:block;height:100%;width:var(--slp,0%);background:var(--mk);border-radius:3px;transition:width .3s}
+html:not(#hjg) #slides #slBody{max-width:1180px;margin:0 auto;box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+ padding:clamp(20px,2.6vw,36px) clamp(22px,3.6vw,52px);box-shadow:0 1px 2px rgba(15,28,51,.04),0 24px 50px -36px rgba(15,28,51,.4)}
+html:not(#hjg) #slides #slBody>h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;color:var(--ink)!important;font-family:inherit!important;font-weight:800!important;letter-spacing:-.02em;margin:0 0 20px!important}
+html:not(#hjg) #slides #slBody>h2::after{content:"";flex:1 1 60px;min-width:40px;height:1px;background:var(--line)}
+html:not(#hjg) #slides #slBody>h2 :is(.hj-em,svg){color:var(--mk)!important}
+html:not(#hjg) #slides #slBody .mu-p{font-size:inherit;line-height:1.65}
+/* 첫 장: 머리판과 같은 옅은 영역 색 */
+html:not(#hjg) #slides #slBody:has(>.sl-title){background:var(--mkt);border-color:transparent}
+html:not(#hjg) #slides .sl-title{min-height:100%;gap:14px}
+html:not(#hjg) #slides .sl-title .sl-area{color:var(--mk)!important;font-size:clamp(16px,1.6vw,20px);font-weight:700}
+html:not(#hjg) #slides .sl-title h2{color:var(--ink)!important;font-family:inherit!important;font-weight:800!important;margin:0!important;letter-spacing:-.03em}
+html:not(#hjg) #slides .sl-title h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--mk);margin:22px auto 0}
+html:not(#hjg) #slides .sl-title p{color:var(--soft);max-width:34em;margin:0;line-height:1.6}
+/* 마지막 장: 가는 큰 숫자 목록 */
+html:not(#hjg) #slides #slBody:has(>.sl-sum)>h2{color:var(--ink)!important}
+html:not(#hjg) #slides .sl-sum{list-style:none;padding:0;margin:0;counter-reset:tkcc}
+html:not(#hjg) #slides .sl-sum li{counter-increment:tkcc;position:relative;padding:12px 0 12px 64px;margin:0;line-height:1.6;border-bottom:1px solid var(--line)}
+html:not(#hjg) #slides .sl-sum li:last-child{border-bottom:0}
+html:not(#hjg) #slides .sl-sum li::before{content:counter(tkcc,decimal-leading-zero);position:absolute;left:0;top:10px;color:var(--mk);font-size:1.45em;font-weight:300;line-height:1;letter-spacing:-.05em}
+html:not(#hjg) #slides .sl-sum :is(b,strong){color:var(--mk)!important}
+html:not(#hjg) #slides #slBody .mu-tb{font-size:.78em}
+html:not(#hjg) #slides #slBody .mu-card p{font-size:.72em}
+html:not(#hjg) #slides #slBody .mu-card .sub2,html:not(#hjg) #slides #slBody .mu-yt{font-size:.62em!important}
+html:not(#hjg) #slides #slBody .mu-q .qq{font-size:1em}
+/* 아래 단추 */
+html:not(#hjg) #slides .sl-nav{gap:12px}
+html:not(#hjg) #slides .sl-nav .mu-b{min-height:52px;min-width:140px;border-radius:14px;font-size:18px;font-weight:700;background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+html:not(#hjg) #slides .sl-nav .mu-b.go{background:var(--mk)!important;border-color:var(--mk)!important;color:var(--mkon)!important}
+html:not(#hjg) #slides .sl-nav .mu-b:hover:not(:disabled){border-color:var(--mk)!important}
+html:not(#hjg) #slides .sl-nav .mu-b:disabled{opacity:.4}
+@media (max-width:620px){
+ html:not(#hjg) #slides{padding:10px 10px 10px!important}
+ html:not(#hjg) #slides #slBody{border-radius:16px;padding:18px 16px}
+ html:not(#hjg) #slides .sl-nav .mu-b{min-width:0;flex:1}
+ html:not(#hjg) #slides .sl-sum li{padding-left:50px}
+}
+
+/* ---------- 세계시민교육 활동(SDG 칸 · 고르기 · 나누기 · 생각 쓰기 · 동심원) ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-card{box-shadow:inset 0 3px 0 var(--cc,transparent),0 1px 2px rgba(15,28,51,.04)!important}
+html:not(#hjg) body :where(main,#slides) .gc-sdg{gap:10px}
+html:not(#hjg) body :where(main,#slides) .gc-sdg button{border-radius:12px;min-height:92px;transition:transform .15s,filter .15s}
+html:not(#hjg) body :where(main,#slides) .gc-sdg button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+html:not(#hjg) body :where(main,#slides) .gc-sdg button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+html:not(#hjg) body :where(main,#slides) .gc-sdgd{background:var(--mkt);border-radius:12px;border-left:3px solid var(--mk);padding:12px 16px;color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .gc-sdgd b{color:var(--mk)}
+/* 상황 고르기: 한 줄에 하나씩 넓은 네모 단추 */
+html:not(#hjg) body :where(main,#slides) .gc-pick .qq{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .gc-pick .po{gap:8px}
+html:not(#hjg) body :where(main,#slides) .gc-pick .po .mu-b{width:100%;justify-content:flex-start;text-align:left;border-radius:12px;min-height:48px;padding:10px 16px;font-weight:600;line-height:1.45}
+html:not(#hjg) body :where(main,#slides) .gc-fb{color:var(--ink)}
+/* 나누기: 줄마다 오른쪽에 한 판으로 붙은 고르기 막대 */
+html:not(#hjg) body :where(main,#slides) .gc-sort .row{border-top:1px solid var(--line);padding:12px 0;gap:8px 14px}
+html:not(#hjg) body :where(main,#slides) .gc-sort .row:first-of-type{border-top:0}
+html:not(#hjg) body :where(main,#slides) .gc-sort .it{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs{display:inline-flex;flex-wrap:nowrap;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b{border:0!important;border-radius:0!important;min-height:42px;padding:0 16px;background:transparent;color:var(--soft)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b+.mu-b{border-left:1px solid var(--line)!important}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b:hover{background:var(--mkt);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .why{color:var(--soft)}
+/* 생각 쓰기 칸 */
+html:not(#hjg) body :where(main,#slides) .gc-think label{color:var(--ink);margin:2px 0 8px}
+html:not(#hjg) body :where(main,#slides) .gc-think textarea{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+html:not(#hjg) body :where(main,#slides) .gc-think textarea:focus{border-color:var(--mk);box-shadow:0 0 0 3px color-mix(in srgb,var(--mk) 18%,transparent)}
+html:not(#hjg) body :where(main,#slides) .gc-circles div{border-width:2px}
+/* 자료 목록으로: 둥근 네모 */
+html:not(#hjg) body main .tolist{border:1px solid var(--line)!important;border-radius:12px!important;background:var(--paper)!important;font-family:inherit!important;font-size:16px!important;font-weight:700;padding:10px 18px!important}
+html:not(#hjg) body main .tolist:hover{border-color:var(--mk)!important;color:var(--mk)}
+@media (max-width:620px){
+ html:not(#hjg) body :where(main,#slides) .gc-sort .bs{width:100%}
+ html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b{flex:1;justify-content:center;padding:0 8px}
+ html:not(#hjg) body :where(main,#slides) .gc-sdg{grid-template-columns:repeat(2,1fr)}
+}
+}
+</style>
 <a id="hj-home" href="../../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
 <!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
