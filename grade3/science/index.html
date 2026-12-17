@@ -596,6 +596,8 @@ html .hj-ddm:not(.hj-ddm-g){grid-template-columns:1fr;width:236px;left:0;transfo
 html .hj-ddm:not(.hj-ddm-g) a{justify-content:flex-start;background:none;border-color:transparent}
 html .hj-ddm:not(.hj-ddm-g) a:hover{background:var(--bg2)}
 html .hj-ddm:not(.hj-ddm-g) a[aria-current]{background:var(--bg2);color:var(--ink);border-color:transparent}
+/* 맨 오른쪽 '업무' 펼침은 오른쪽 끝에 맞춤(2026-12-17, 창 밖으로 나가던 것) */
+html .hj-gnav>.hj-dd:last-child .hj-ddm{left:auto;right:0;transform:none}
 @media (max-width:1000px){html .hj-top.open .hj-ddm:not(.hj-ddm-g){grid-template-columns:repeat(3,minmax(0,1fr))}
  html .hj-top.open .hj-ddm:not(.hj-ddm-g) a{justify-content:center;background:var(--bg);border-color:var(--line)}
  html .hj-top.open .hj-dd+.hj-dd::before{content:"교실 도구";display:block;font-size:13px;font-weight:700;color:var(--soft);margin:6px 2px 6px}
@@ -1986,7 +1988,9 @@ var top=document.querySelector('.hj-top');if(!top)return;
    if(!(window.crypto&&crypto.subtle)){er.textContent='이 화면에서는 켤 수 없어요(인터넷 주소로 열어 주세요).';return}
    sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})})})();
 var dds=[].slice.call(top.querySelectorAll('.hj-ddb')),mb=top.querySelector('.hj-mbtn');
-function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!o}
+/* 펼친 메뉴가 화면 밖으로 나가면 안으로 당김(2026-12-17 선생님: '업무 하위 메뉴가 창 밖으로 나온다') */
+function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');var m=document.getElementById(b.getAttribute('aria-controls'));m.hidden=!o;m.style.translate='';
+ if(o&&!top.classList.contains('open')){var r=m.getBoundingClientRect(),W=document.documentElement.clientWidth,d=r.right>W-12?W-12-r.right:r.left<12?12-r.left:0;if(d)m.style.translate=Math.round(d)+'px 0'}}
 function closeAll(ex){dds.forEach(function(b){if(b!==ex)setDD(b,false)})}
 function setM(o){top.classList.toggle('open',o);if(mb){mb.setAttribute('aria-expanded',o?'true':'false');mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')}}
 dds.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')!=='true';closeAll(b);setDD(b,o)})});
