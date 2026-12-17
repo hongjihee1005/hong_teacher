@@ -93,6 +93,7 @@
     var ws = [], h = '', raw = '';
     function flush() { if (h) ws.push({ h: '<span class="mg-w">' + h + '</span>', r: raw }); h = ''; raw = '' }
     q.forEach(function (t) {
+      if (t && t.k === 'fig') { flush(); ws.push({ h: '<span class="mg-figb">' + tokH(t) + '</span>', r: '', fig: 1 }); return }   // 그림은 글줄과 따로 한 줄
       if (typeof t !== 'string' || t === '○') { h += tokH(t); raw += '#'; return }
       if (/^[+−×÷=()]$/.test(t)) { flush(); ws.push({ h: tokH(t), r: t }); return }
       t.replace(/쓰세요\./, '고르세요.').split(/(\s+)/).forEach(function (x) {
@@ -105,16 +106,17 @@
     var ph = [];
     ws.forEach(function (w) {
       var last = ph[ph.length - 1];
-      if (last && (/^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
-      else ph.push({ h: w.h, r: w.r });
+      if (last && !w.fig && !last.fig && (/^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
+      else ph.push({ h: w.h, r: w.r, fig: w.fig });
     });
-    var sens = [[]];
+    var figs = '', sens = [[]];
     ph.forEach(function (w, i) {
+      if (w.fig) { figs += w.h; return }
       sens[sens.length - 1].push(w.h.indexOf(' ') > 0 ? '<span class="mg-ph">' + w.h + '</span>' : w.h);
       if (/[.?!]$/.test(w.r) && i < ph.length - 1) sens.push([]);
     });
-    if (sens.length < 2) return sens[0].join(' ');
-    return sens.map(function (x) { return '<span class="mg-sen">' + x.join(' ') + '</span>' }).join(' ');
+    if (sens.length < 2) return figs + sens[0].join(' ');
+    return figs + sens.map(function (x) { return '<span class="mg-sen">' + x.join(' ') + '</span>' }).join(' ');
   }
   function qH(p) {
     if (p.txt) return '<span class="mg-q tx">' + txH(p.txt) + '</span>';

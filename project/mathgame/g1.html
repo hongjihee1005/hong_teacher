@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mg-q.tx{display:inline-block;max-width:100%;line-height:1.3;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 .mg-q.tx .mg-tx{font-size:.62em}
 .mg-w{display:inline-flex;align-items:center;white-space:nowrap;gap:.06em;vertical-align:middle}
-.mg-ph{white-space:nowrap}.mg-sen{display:inline-block;max-width:100%;text-wrap:balance}
+.mg-ph{white-space:nowrap}.mg-figb{display:block;margin:0 0 .15em}.mg-sen{display:inline-block;max-width:100%;text-wrap:balance}
 .mg-op{color:#B4610F;margin:0 .04em}
 .mg-fr{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle}
 .mg-fs{display:inline-flex;flex-direction:column;align-items:center;font-size:.78em;line-height:1.08}
@@ -4601,6 +4601,7 @@ window.MG={"g":1,"units":[{"id":"u1","nm":"10까지의 덧셈과 뺄셈","k":["a
     var ws = [], h = '', raw = '';
     function flush() { if (h) ws.push({ h: '<span class="mg-w">' + h + '</span>', r: raw }); h = ''; raw = '' }
     q.forEach(function (t) {
+      if (t && t.k === 'fig') { flush(); ws.push({ h: '<span class="mg-figb">' + tokH(t) + '</span>', r: '', fig: 1 }); return }   // 그림은 글줄과 따로 한 줄
       if (typeof t !== 'string' || t === '○') { h += tokH(t); raw += '#'; return }
       if (/^[+−×÷=()]$/.test(t)) { flush(); ws.push({ h: tokH(t), r: t }); return }
       t.replace(/쓰세요\./, '고르세요.').split(/(\s+)/).forEach(function (x) {
@@ -4613,16 +4614,17 @@ window.MG={"g":1,"units":[{"id":"u1","nm":"10까지의 덧셈과 뺄셈","k":["a
     var ph = [];
     ws.forEach(function (w) {
       var last = ph[ph.length - 1];
-      if (last && (/^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
-      else ph.push({ h: w.h, r: w.r });
+      if (last && !w.fig && !last.fig && (/^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
+      else ph.push({ h: w.h, r: w.r, fig: w.fig });
     });
-    var sens = [[]];
+    var figs = '', sens = [[]];
     ph.forEach(function (w, i) {
+      if (w.fig) { figs += w.h; return }
       sens[sens.length - 1].push(w.h.indexOf(' ') > 0 ? '<span class="mg-ph">' + w.h + '</span>' : w.h);
       if (/[.?!]$/.test(w.r) && i < ph.length - 1) sens.push([]);
     });
-    if (sens.length < 2) return sens[0].join(' ');
-    return sens.map(function (x) { return '<span class="mg-sen">' + x.join(' ') + '</span>' }).join(' ');
+    if (sens.length < 2) return figs + sens[0].join(' ');
+    return figs + sens.map(function (x) { return '<span class="mg-sen">' + x.join(' ') + '</span>' }).join(' ');
   }
   function qH(p) {
     if (p.txt) return '<span class="mg-q tx">' + txH(p.txt) + '</span>';
