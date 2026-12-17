@@ -1731,6 +1731,18 @@
     var st = { box: box, cv: cv, c2: c2, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm && info.spin !== false, ry: info.ry == null ? -0.35 : info.ry, rx: info.rx == null ? 0.08 : info.rx, w: 0, h: 0, last: 0, dirty: true, anim: null, fov: info.fov };
     var yl = info.ryLim || 99, xl = info.rxLim || [-0.45, 0.6];
     g.rotation.set(st.rx, st.ry, 0);
+    /* 크게 보기 창의 돌리기 단추(2026-12-17): 천천히 돌아 그 각도에 멈춤 */
+    var ry0 = st.ry, rx0 = st.rx;
+    function tween(ry, rx) {
+      var a = st.ry, b = st.rx, t0 = 0; st.spin = false; hint.style.opacity = 0;
+      st.tw = function (now) { if (!t0) t0 = now; var k = calm ? 1 : Math.min(1, (now - t0) / 360); k = 1 - Math.pow(1 - k, 3); st.ry = a + (ry - a) * k; st.rx = b + (rx - b) * k; return k < 1 };
+      kick();
+    }
+    box._p3 = {
+      turn: function (d) { tween(Math.max(-yl, Math.min(yl, st.ry + d)), st.rx) },
+      tilt: function (d) { tween(st.ry, Math.max(xl[0], Math.min(xl[1], st.rx + d))) },
+      home: function () { tween(ry0, rx0) }
+    };
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, ry: st.ry, rx: st.rx, id: e.pointerId, moved: false } });
     cv.addEventListener('pointermove', function (e) {
@@ -1766,6 +1778,7 @@
     size(st);
     if (st.spin) { st.ry += Math.min(now - (st.last || now), 50) * 0.00035; st.dirty = true }
     if (st.anim) { if (st.anim(now) === false) st.anim = null; st.dirty = true }
+    if (st.tw) { if (st.tw(now) === false) st.tw = null; st.dirty = true }
     st.last = now;
     if (!st.dirty) return;
     var r = rend(); if (!r || !st.w) return;
@@ -1784,7 +1797,7 @@
     raf = 0; var more = false;
     LIVE = LIVE.filter(function (st) {
       if (!document.body.contains(st.box)) return false;
-      if (st.on && !document.hidden) { draw(st, now); if (st.spin || st.anim) more = true }
+      if (st.on && !document.hidden) { draw(st, now); if (st.spin || st.anim || st.tw) more = true }
       return true;
     });
     if (more) kick();
@@ -1808,40 +1821,63 @@
   window.addEventListener('resize', kick);
 })();
 
-// 악기 카드 크게 보기(2026-12-16): 그림 있는 카드를 누르면 가운데에 크게 떠요
+// 그림 크게 보기(2026-12-16 악기 카드, 2026-12-17 선생님: '음악감상실 설명 그림을 누르면 팝업처럼 크게 돌려 보게'):
+// 그림 있는 카드(.mu-card.haspic)와 낱말 그림 카드(.mu-term)를 누르거나 그림 왼쪽 아래 '크게 보기' 단추를 누르면 가운데 창에 크게 떠요.
+// 창 안 입체 그림은 끌어서 돌리고, 밑 단추로 왼쪽·오른쪽·위·아래로 돌리거나 처음 모습으로. Esc·바깥·✕로 닫힘.
 (function () {
-  var ov = null, last = null;
+  var ov = null, last = null, SEL = '.mu-card.haspic, .mu-term';
   function close() { if (!ov) return; ov.remove(); ov = null; document.body.classList.remove('mu-popon'); if (last) try { last.focus() } catch (e) {} }
-  function open(card) {
-    close(); last = card;
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+  function open(card, from) {
+    close(); last = from || card;
+    var term = card.classList.contains('mu-term');
     var sv = card.querySelector('.mu-pic>svg'), pc = card.querySelector('.mu-pic');
-    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic'; body.style.cssText = card.getAttribute('style') || '';
+    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic' + (term ? ' mu-popt' : ''); body.style.cssText = card.getAttribute('style') || '';
     var html = '';
-    if (sv) html += '<span class="mu-pic" data-k="' + pc.getAttribute('data-k') + '" role="img" aria-label="' + (pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>';
-    [].forEach.call(card.children, function (c) { if (!c.classList.contains('mu-pic')) html += c.outerHTML });
+    if (sv) html += '<span class="mu-pic" data-k="' + esc(pc.getAttribute('data-k')) + '" role="img" aria-label="' + esc(pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>'
+      + '<div class="mu-p3c" role="group" aria-label="그림 돌리기"><span class="mu-p3l">돌려 보기</span>'
+      + '<button type="button" data-t="-0.79" aria-label="왼쪽으로 돌리기">◀ 왼쪽</button><button type="button" data-t="0.79" aria-label="오른쪽으로 돌리기">오른쪽 ▶</button>'
+      + '<button type="button" data-x="0.3" aria-label="위에서 보기">▲ 위</button><button type="button" data-x="-0.3" aria-label="아래에서 보기">▼ 아래</button>'
+      + '<button type="button" class="q" data-h="1">↺ 처음 모습</button></div>';
+    var src = term ? card.querySelector('.mu-tt') : card;
+    [].forEach.call(src ? src.children : [], function (c) { if (!c.classList.contains('mu-pic') && !c.classList.contains('mu-zoom')) html += c.outerHTML });
     body.innerHTML = html;
     ov = document.createElement('div'); ov.className = 'mu-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     var t = card.querySelector('b'); ov.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
     var x = document.createElement('button'); x.type = 'button'; x.className = 'mu-popx'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
     body.insertBefore(x, body.firstChild); ov.appendChild(body); document.body.appendChild(ov);
     document.body.classList.add('mu-popon'); x.onclick = close;
-    ov.addEventListener('click', function (e) { if (e.target === ov) close() });
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) { close(); return }
+      var bt = e.target.closest && e.target.closest('.mu-p3c button'), big = body.querySelector('.mu-pic');
+      if (!bt || !big || !big._p3) return;
+      if (bt.hasAttribute('data-h')) big._p3.home();
+      else if (bt.hasAttribute('data-x')) big._p3.tilt(+bt.getAttribute('data-x'));
+      else big._p3.turn(+bt.getAttribute('data-t'));
+    });
     x.focus();
   }
   function prep() {
-    document.querySelectorAll('.mu-card.haspic:not([data-pop])').forEach(function (c) {
-      if (c.closest('#slides') || c.closest('.mu-pop')) return;
-      c.setAttribute('data-pop', '1'); c.tabIndex = 0; c.setAttribute('role', 'button');
-      var t = c.querySelector('b'); c.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    document.querySelectorAll(SEL).forEach(function (c) {
+      if (c.hasAttribute('data-pop') || c.closest('#slides') || c.closest('.mu-pop')) return;
+      var pc = c.querySelector('.mu-pic'); if (!pc) return;
+      c.setAttribute('data-pop', '1');
+      var t = c.querySelector('b'), name = (t ? t.textContent : '') + ' 크게 보기';
+      if (!c.classList.contains('mu-term')) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', name) }
+      var z = document.createElement('button'); z.type = 'button'; z.className = 'mu-zoom'; z.setAttribute('aria-label', name); z.innerHTML = '<span aria-hidden="true">⤢</span> 크게 보기';
+      pc.appendChild(z);
     });
   }
   document.addEventListener('click', function (e) {
-    var c = e.target.closest && e.target.closest('.mu-card[data-pop]'); if (!c || e.target.closest('a, button')) return;
+    var z = e.target.closest && e.target.closest('.mu-zoom');
+    if (z) { var zc = z.closest('[data-pop]'); if (zc) { e.preventDefault(); open(zc, z) } return }
+    var c = e.target.closest && e.target.closest('.mu-card[data-pop], .mu-term[data-pop]'); if (!c || e.target.closest('a, button')) return;
     var pc = c.querySelector('.mu-pic'); if (pc && pc._drag && Date.now() - pc._drag < 500) return;
     open(c);
   });
   document.addEventListener('keydown', function (e) {
     if (ov && e.key === 'Escape') { close(); return }
+    if (ov && e.key === 'Tab') { var f = ov.querySelectorAll('button, a[href]'); if (f.length) { var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus() } } return }
     var c = document.activeElement; if (c && c.matches && c.matches('.mu-card[data-pop]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c) }
   });
   prep(); if (window.MutationObserver) new MutationObserver(prep).observe(document.body, { childList: true, subtree: true });
