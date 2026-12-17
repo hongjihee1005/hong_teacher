@@ -622,6 +622,8 @@ html body #win>.wbar .btn{border-radius:10px}
 #win .set-w .card{padding:16px 18px;gap:10px}
 #win .set-w h3{font-size:1.08rem}
 #win .set-w .row{gap:8px}
+#win .set-w .nz-row{flex-wrap:wrap;row-gap:8px}
+#win .set-w .nz-dv{width:1px;height:24px;background:var(--line);margin:0 4px}
 #win .set-w .inp{min-height:2.25rem;padding:.25rem .6rem;border-radius:9px;font-size:.95rem}
 #win .set-w textarea.inp{padding:.45rem .6rem}
 #win .set-w .btn:not(.big){min-height:2.25rem;padding:.2rem .8rem;border-radius:9px;font-size:.93rem;border-width:1px}
@@ -5102,9 +5104,8 @@ app('settings','teach','⚙️','선생님 설정',b=>{
   <div class="row"><input class="inp" id="ln" value="${esc(DB.loc.name)}" style="width:10rem"><label class="row">위도 <input class="inp" id="la" value="${DB.loc.lat}" style="width:7rem"></label><label class="row">경도 <input class="inp" id="lo" value="${DB.loc.lon}" style="width:7rem"></label></div></details>
   <div class="small">학교를 고르면 학교 주소로 위치를 찾아 그 동네 날씨·미세먼지를 보여 줘요. 처음 기본값은 부산 동구예요.</div></div>
  <div class="card"><h3 style="margin:0">🍚 나이스 연결 (급식·시간표·학사 일정)</h3>
-  <div class="row"><input class="inp" id="sq" placeholder="학교 이름으로 찾기" style="width:14rem"><button class="btn" id="ss" type="button">🔍 찾기</button></div><div id="sr"></div>
+  <div class="row nz-row"><input class="inp" id="sq" placeholder="학교 이름으로 찾기" style="width:13rem"><button class="btn" id="ss" type="button">🔍 찾기</button><span class="nz-dv"></span><label class="row">학년 <input class="inp" id="gr" value="${esc(n.grade)}" style="width:3.2rem" inputmode="numeric"></label><label class="row">반 <input class="inp" id="cl" value="${esc(n.cls)}" style="width:3.2rem" inputmode="numeric"></label><label class="row">인증키(선택) <input class="inp" id="ky" value="${esc(n.key)}" style="width:13rem"></label></div><div id="sr"></div>
   <div class="row"><span>선택한 학교: <b>${esc(n.schoolName||'없음')}</b> ${n.school?`(${esc(n.office)} / ${esc(n.school)})`:''}</span></div>
-  <div class="row"><label class="row">학년 <input class="inp" id="gr" value="${esc(n.grade)}" style="width:4rem"></label><label class="row">반 <input class="inp" id="cl" value="${esc(n.cls)}" style="width:4rem"></label><label class="row">인증키(선택) <input class="inp" id="ky" value="${esc(n.key)}" style="width:14rem"></label></div>
   <div class="row bf-set"><span>⏰ 우리 학교 시간: ${bellOk()?`<b>${bells().filter(x=>x.p).map(x=>x.p+'교시 '+hm0(x.st)+'~'+hm0(x.et)).slice(0,2).join(', ')} …</b> (${bells().filter(x=>x.p).length}교시)`:'<b style="color:#D2574B">아직 안 적었어요</b>'}</span><button class="btn ${bellOk()?'':'pri'}" id="bfs" type="button">${bellOk()?'✏️ 고치기':'⏰ 시간 입력'}</button><span class="small">학교마다 달라 나이스에서 불러올 수 없어요. 한 번만 적으면 돼요.</span></div>
   <div class="note">나이스 교육정보 개방 포털(open.neis.go.kr) 자료를 씁니다. 인증키가 없어도 적은 양은 불러올 수 있고, 포털에서 무료로 인증키를 받을 수 있어요. 학교 이름은 학생 화면에 나오지 않아요.</div></div>
  <div class="card"><h3 style="margin:0">☁️ 구글 드라이브에 저장 <span class="small">(여러 컴퓨터에서 같게)</span></h3><div class="small">구글로 로그인하면 이 반 자료를 <b>내 구글 드라이브</b>의 파일 하나(「우리 반 교실 자료 …json」)에 저절로 저장해요. 집·교실 등 다른 컴퓨터에서도 같은 계정으로 연결하면 똑같이 보여요. 이 사이트는 자기가 만든 그 파일만 볼 수 있고, 만든 사람을 포함해 다른 누구도 내 자료를 볼 수 없어요. 급식 캐시처럼 다시 받을 수 있는 것은 올리지 않아요.</div><div class="small" id="clst" style="font-weight:700;margin-top:.3rem"></div><div class="row">${CL.on?`<button class="btn pri" id="clsync" type="button">${tokOk()?'🔄 지금 맞추기':'🔑 다시 연결'}</button><button class="btn" id="cloff" type="button">연결 끊기</button>`:'<button class="btn pri" id="clon" type="button">구글로 로그인해 연결하기</button>'}</div><div class="small">팝업 창이 막혀 있으면 주소창 옆 알림에서 허용해 주세요. 연결을 끊어도 드라이브의 파일은 남아 있어요.</div></div>
