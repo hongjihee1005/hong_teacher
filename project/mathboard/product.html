@@ -13,11 +13,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px)}
 button{font:inherit;color:inherit;cursor:pointer}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.2vw,46px);margin:0;line-height:1.15}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);margin:0 0 6px;color:var(--acc)}
-.tl-gnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.tl-gnav a{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:3px 13px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--soft);text-decoration:none;font-family:var(--display);font-size:16px}
-.tl-gnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .tl-head>div{flex:1 1 260px;min-width:0}
+.tl-head{position:relative}
 .tl-ico{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:color-mix(in srgb,var(--acc) 14%,var(--paper));font-size:38px}
 .tl-desc{margin:2px 0 0;color:var(--soft)}
 .tl-rec{margin:4px 0 0;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--acc) 80%,var(--ink))}
@@ -26,9 +24,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .tl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .tl-bt{font-family:var(--display);font-size:clamp(20px,2.2vw,26px)}
 .tl-sp{flex:1}
-.tl-btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:16px}
-.tl-btn:hover{border-color:var(--acc)}
-.tl-btn[aria-pressed="true"],.tl-btn.tl-go{background:var(--acc);border-color:var(--acc);color:#fff}
 .tl-host{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:260px}
 .tl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 .tl-msg{margin:0;text-align:center;min-height:1.4em;color:var(--soft)}
@@ -40,7 +35,61 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
 .creditbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
 .tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
 .tolist.on{display:inline-flex}
-@media print{.tl-gnav,.tl-bar,.tl-how,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}@page{size:A4;margin:12mm}}
+@media print{.tl-pick,.tl-gnav,.tl-bar,.tl-how,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}@page{size:A4;margin:12mm}}
+/* ── 단추와 메뉴 정리(2026-12-17 선생님: 알약 단추가 많고 메뉴가 너무 나열돼 읽기 어려움) ──
+   네모난 단추(모서리 10px) · 고르는 것은 한 틀 안의 '골라 쓰기' 막대(.tl-seg) · 이어진 단추 묶음(.tl-grp)
+   · 켜고 끄는 단추는 체크 표시 · 지우기류는 조용한 글자 단추 · 줄마다 작은 이름표(.tl-lab) */
+.tl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 15px;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);background:var(--paper);border-radius:10px;font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+.tl-btn:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--paper))}
+.tl-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.tl-btn.tl-go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.tl-btn.tl-go:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+/* 켜고 끄는 단추: 체크 칸 */
+.tl-btn[data-a][aria-pressed]::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid color-mix(in srgb,var(--line) 40%,var(--soft));border-radius:5px;background:var(--paper) center/12px no-repeat}
+.tl-btn[data-a][aria-pressed="true"]::before{border-color:var(--acc);background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3 4.8 8.8 9.8 3.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* 지우기·처음부터: 조용한 글자 단추 */
+.tl-btn:is([data-a="clr"],[data-a="reset"]){border-color:transparent;background:transparent;color:var(--soft);font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--soft) 40%,transparent);text-underline-offset:4px}
+.tl-btn:is([data-a="clr"],[data-a="reset"]):hover{color:var(--ink);background:color-mix(in srgb,var(--line) 35%,transparent)}
+/* 고르기 막대: 하나만 고르는 것 */
+.tl-seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg)}
+.tl-seg .tl-btn{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--soft);font-weight:600;padding:5px 14px}
+.tl-seg .tl-btn:hover{background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink)}
+.tl-seg .tl-btn[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+.tl-seg .tl-btn::before{display:none}
+/* 이어진 단추 묶음 */
+.tl-grp{display:inline-flex;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;overflow:hidden;background:var(--paper)}
+.tl-grp .tl-btn{border:0;border-radius:0;min-width:56px;padding:6px 13px}
+.tl-grp .tl-btn+.tl-btn{border-left:1.5px solid var(--line)}
+/* 묶음 이름표와 줄 */
+.tl-g{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.tl-lab{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:.02em}
+.tl-ctl{gap:10px 18px}
+.tl-ctl .tl-sep{width:1px;align-self:stretch;min-height:30px;background:var(--line)}
+/* 다른 교구 고르기(머리 오른쪽): 8개를 늘어놓지 않고 영역별로 접어 둠 */
+.tl-pick,.tl-pick *,.tl-seg,.tl-grp,.tl-btn{box-sizing:border-box}
+.tl-pick{flex:none;align-self:flex-start;position:relative;z-index:30}
+.tl-pick>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border:1.5px solid color-mix(in srgb,var(--line) 70%,var(--soft) 30%);border-radius:10px;background:var(--paper);font-size:16px;font-weight:700;cursor:pointer;user-select:none}
+.tl-pick>summary::-webkit-details-marker{display:none}
+.tl-pick>summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.tl-pick[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.tl-pick>summary:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.tl-pickp{position:absolute;right:0;top:calc(100% + 8px);display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:6px 18px;width:max-content;max-width:calc(100vw - 32px);padding:14px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(40,25,10,.35)}
+.tl-pickg b{display:block;margin:0 0 4px;padding:0 8px;font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.04em}
+.tl-pickg a{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600}
+.tl-pickg a:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.tl-pickg a[aria-current="page"]{background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:color-mix(in srgb,var(--acc) 85%,var(--ink));font-weight:800}
+.tl-pickg a[aria-current="page"]::after{content:"지금";margin-left:auto;font-size:12px;font-weight:800;opacity:.8}
+.tl-pickall{grid-column:1/-1;display:block;margin-top:4px;padding:9px 8px 2px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-decoration:none}
+.tl-pickall:hover{color:var(--ink)}
+@media (max-width:640px){
+ .tl-btn{font-size:15px;padding:6px 12px}
+ .tl-pick{position:static;width:100%;order:3}
+ .tl-pick>summary{width:100%;justify-content:space-between}
+ .tl-pickp{position:static;margin-top:8px;grid-template-columns:1fr;width:auto;max-width:none;box-shadow:none}
+ .tl-seg{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .tl-grp{width:100%}.tl-grp .tl-btn{flex:1;min-width:0;padding:6px 6px}
+ .tl-ctl .tl-sep{display:none}
+}
 /* 오목·바둑 (bd-) */
 .bd-tabs{display:flex;gap:6px;justify-content:center}
 .bd-tab{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 18px;font-weight:700;min-height:44px}
@@ -172,7 +221,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,26px);m
  h1{font-size:28px}
  .tl-head{gap:6px 12px}
  .tl-head .sub{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
- .tl-gnav{gap:5px}.tl-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
