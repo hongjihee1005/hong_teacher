@@ -76,8 +76,21 @@ PAGES = [
            '이 판은 상·마 자리를 ‘마상마상’ 한 가지로 시작하고, 빅장(두 궁이 마주 보는 것) 규칙은 쓰지 않아요.',
            '🤖 인공지능과: 나는 초(아래, 먼저), 인공지능은 한(위). 한 수 시간(60초 → 40초), 시간이 다 되면 그 판은 져요. 이기면 다음 단계가 열려요.',
            '👫 친구와 둘이: 한 화면에서 번갈아 두고, 한 수 시간(없음·60·90·120초)과 무르기가 있어요.'],
+      video=dict(title='장기 말이 움직이는 길', src='media/janggi_moves.mp4', poster='media/janggi_moves.jpg',
+                 cap='차·포·마·상·졸·궁(사)이 갈 수 있는 자리를 입체 판에서 하나씩 보여 줘요 (33초, 소리 있음).'),
       ideas=['처음에는 말 하나씩 움직이는 길을 익히는 놀이(1·2단계)로 시작하기.', '남은 말 점수(차 13 · 포 7 …)를 더해 보며 누가 앞서는지 계산해 보기.']),
 ]
+
+MAIN = 'https://hongjihee1005.github.io/hong_teacher/break/board/'
+def video(t):
+    """설명 영상(장기만, 2026-12-17). 수학교구실 video()와 같은 꼴. 수학 사이트(html만 복사)에서는 media/가 없으니 자료실 주소로 한 번 더 찾음(포스터도)."""
+    v = t.get('video')
+    if not v: return ''
+    return (f'<section class="tl-vid"><h2>🎬 영상으로 보기: {v["title"]}</h2>'
+            f'<video controls preload="none" playsinline width="1280" height="720" poster="{v["poster"]}">'
+            f'<source src="{v["src"]}" type="video/mp4"><source src="{MAIN}{v["src"]}" type="video/mp4"></video>'
+            f'<script>(function(v){{var i=new Image();i.onerror=function(){{v.poster="{MAIN}{v["poster"]}"}};i.src=v.getAttribute("poster")}})(document.currentScript.previousElementSibling)</script>'
+            f'<p class="tl-vidcap">{v["cap"]}</p></section>\n')
 
 def build(t):
     rd = lambda f: f.read_text(encoding='utf-8')
@@ -87,10 +100,10 @@ def build(t):
            'HOW': '<ul>' + ''.join(f'<li>{x}</li>' for x in t['how']) + '</ul>', 'IDEAS': ''.join(f'<li>{x}</li>' for x in t['ideas']),
            'DATA': json.dumps({'id': t['id'], 'game': t['id'], 'levels': t['levels'], 'make': t.get('make', '')}, ensure_ascii=False).replace('</', '<\\/'),
            'ENGINE': eng, 'ENGSRC': json.dumps(eng, ensure_ascii=False).replace('</', '<\\/'),
-           'TOOL': rd(HERE / t['view']) + '\n' + rd(HERE / 'play.js') if t.get('view') else rd(HERE / 'board.js'), 'SHELL': rd(MT / 'shell.js'),
-           'CSS': rd(MT / 'page.css').replace('{ACC}', t['acc']).replace('{TOOLCSS}', rd(HERE / 'board.css') + (rd(HERE / 'play.css') if t.get('view') else '')), 'HEADSNIP': rd(OG / 'head_snip.html'),
+           'TOOL': rd(HERE / t['view']) + '\n' + rd(HERE / 'play.js') if t.get('view') else rd(HERE / 'board.js'), 'BTHREE': rd(HERE / 'board3d.js'), 'SHELL': rd(MT / 'shell.js'),
+           'CSS': rd(MT / 'page.css').replace('{ACC}', t['acc']).replace('{TOOLCSS}', rd(HERE / 'board.css') + (rd(HERE / 'play.css') if t.get('view') else '') + rd(HERE / 'board3d.css')), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '쉬는 시간에 인공지능이나 친구와 함께 즐기는 판 놀이(오목·바둑·사목·오셀로·장기) 자료입니다.'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
+           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html'), 'VIDEO': video(t)}
     s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
     out = OUT / f"{t['id']}.html"; out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''
