@@ -58,7 +58,7 @@ def build(t):
     rep = {'TITLE': t['title'], 'DESC': t['desc'], 'ICO': t['ico'], 'REC': t['rec'], 'GNAV': gnav,
            'HOW': '<ul>' + ''.join(f'<li>{x}</li>' for x in t['how']) + '</ul>', 'IDEAS': ''.join(f'<li>{x}</li>' for x in t['ideas']),
            'DATA': json.dumps({'id': t['id']}), 'TOOL': rd(HERE / 'tools' / f"{t['id']}.js"), 'SHELL': rd(HERE / 'shell.js'),
-           'CSS': rd(HERE / 'page.css').replace('{ACC}', t['acc']).replace('{TOOLCSS}', rd(HERE / 'tools' / f"{t['id']}.css")),
+           'CSS': rd(HERE / 'page.css').replace('{ACC}', t['acc']).replace('{TOOLCSS}', rd(HERE / 'tools' / f"{t['id']}.css") + ('\n' + rd(HERE / 'video.css') if t.get('video') else '')),
            'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '화면에서 직접 만지며 배우는 수학 교구 자료입니다.'),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html'), 'VIDEO': video(t)}
