@@ -648,3 +648,6 @@ function go(){run();(document.fonts&&document.fonts.ready||Promise.resolve()).th
  addEventListener('resize',function(){document.querySelectorAll(SEL).forEach(function(e){e.__hjT=0});later(300)});
  try{new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* hj-watch · 교실 화면 모니터 연결(2026-12-17 선생님 요청). 주소에 ?room=이 있거나 이 기기에서 수업에 참여한 적이 있을 때만 작은 연결 단추가 보임 */
+(function(){if(window.__hjWatch)return;window.__hjWatch=1;var s=document.createElement('script');s.src='https://class-screen-monitor.onrender.com/watch.js';s.async=true;(document.body||document.documentElement).appendChild(s)})();

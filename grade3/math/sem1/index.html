@@ -2208,4 +2208,7 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
  run();
  /* 업무 쪽·우리 반 교실(다른 탭)에서 바꾸면 이 쪽도 맞춤 */
  window.addEventListener('storage',function(e){if(e.key==='hj-class-v1')run()})})();
+
+/* hj-watch · 교실 화면 모니터 연결(2026-12-17 선생님 요청). 주소에 ?room=이 있거나 이 기기에서 수업에 참여한 적이 있을 때만 작은 연결 단추가 보임 */
+(function(){if(window.__hjWatch)return;window.__hjWatch=1;var s=document.createElement('script');s.src='https://class-screen-monitor.onrender.com/watch.js';s.async=true;(document.body||document.documentElement).appendChild(s)})();
 </script><!--/hj-theme-js--></body></html>

@@ -3847,6 +3847,9 @@ function go(){run();(document.fonts&&document.fonts.ready||Promise.resolve()).th
  try{new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(x){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
+/* hj-watch · 교실 화면 모니터 연결(2026-12-17 선생님 요청). 주소에 ?room=이 있거나 이 기기에서 수업에 참여한 적이 있을 때만 작은 연결 단추가 보임 */
+(function(){if(window.__hjWatch)return;window.__hjWatch=1;var s=document.createElement('script');s.src='https://class-screen-monitor.onrender.com/watch.js';s.async=true;(document.body||document.documentElement).appendChild(s)})();
+
 /* ===== 수업 스튜디오 껍데기 v4 (2026-10-27) — 짜임은 shell.css 맨 위 설명 =====
    엔진이 innerHTML로 다시 그리는 그릇(단계 막대·본문)과 글만 바꾸는 요소(질문·안내·다음 단추)는 노드째 옮기므로 엔진 코드·이벤트는 그대로.
    단계 이름·다음 단계·세부 차례는 단계 막대와 엔진 글을 보고 따라 적음.
