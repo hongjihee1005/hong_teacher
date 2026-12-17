@@ -51,7 +51,7 @@ let saveT=0;
 /* ===== 반(클래스) 여러 개(2026-12-03 선생님 요청: 전담 선생님이 3-1, 3-2 … 반마다 기록을 따로) =====
    지금 반의 자료는 늘 DB 맨 위에 있고(앱 코드는 그대로), 다른 반의 자료는 DB.classes[i].data에 둠. 반을 바꾸면 맞바꾸고 다시 불러옴.
    CLSK = 반마다 따로인 것(명단·기록), 그 밖(시간표·알림·날씨·나이스·업무·설정)은 모든 반이 함께 씀 */
-const CLSK=['count','names','nums','absent','done','doneLog','doneFin','subFin','doneSheet','doneSheetUrl','sub','picked','pickedG','pickedGN','pickN','pickEx','pickMode','boys','grpLast','gN','gSize','score','books','bookGoal','roles','seats','clean','thermo','bdays','mood','asks','praise','hw','goals','vote','prog'];
+const CLSK=['count','names','nums','absent','done','doneLog','doneFin','subFin','doneSheet','doneSheetUrl','sub','gdone','gsub','gdoneFin','gsubFin','picked','pickedG','pickedGN','pickN','pickEx','pickMode','boys','grpLast','gN','gSize','score','books','bookGoal','roles','seats','clean','thermo','bdays','mood','asks','praise','hw','goals','vote','prog'];
 const jcl=o=>JSON.parse(JSON.stringify(o));
 function clsFix(){if(!Array.isArray(DB.classes)||!DB.classes.length){DB.classes=[{id:'c'+Date.now().toString(36),name:'우리 반',data:null}];DB.cur=DB.classes[0].id}if(!DB.classes.some(c=>c.id===DB.cur))DB.cur=DB.classes[0].id}
 const curCls=()=>{clsFix();return DB.classes.find(c=>c.id===DB.cur)};
@@ -958,7 +958,7 @@ async function sheetRecord(entries,opt={}){entries=entries.filter(e=>e.t.trim())
    await sfetch(`${SH}/${id}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:reqs})});
    props=((await getMeta()).sheets||[]).map(s=>s.properties)}
   const did=new Set();
-  for(const e of entries){const s=e.tab,pr=props.find(p=>p.title===s),hdr=['날짜',e.lab,...names],col=[e.d,e.t,...e.cells];
+  for(const e of entries){const s=e.tab,pr=props.find(p=>p.title===s),hdr=['날짜',e.lab,...(e.rows||names)],col=[e.d,e.t,...e.cells];
    let vals=(await sfetch(`${SH}/${id}/values/${encodeURIComponent(q(s))}`)).values||[];
    /* 예전 모양(한 줄 = 기록, B1 '과제')이면 한 번 돌려 세움 */
    if(vals[0]&&vals[0][0]==='날짜'&&vals[0][1]==='과제'){const old=vals.slice(1).filter(r=>r.length);
@@ -1022,6 +1022,46 @@ app('submit','tool','⭕','제출했어요',b=>{
 const T={dur:300,end:0,left:300,run:false,beeped:false};
 function tLeft(){return T.run?Math.max(0,(T.end-Date.now())/1000):T.left}
 const fmt=s=>{s=Math.ceil(s);return pad(Math.floor(s/60))+':'+pad(s%60)};
+/* ===== 모둠 다했어요 · 모둠 제출(2026-12-17 선생님 요청: '다했어요·제출했어요를 모둠별로도, 우리 모둠 다했어요·우리 모둠 제출했어요'):
+   학생 판과 같은 흐름 — 과제(항목) 5개까지 세로 칸, 모둠 칸을 누르면 ✓(누른 시각), 날이 바뀌어도 남고 늦게 한 모둠은 날짜 표시.
+   모둠 이름·수는 모둠 점수판(DB.score.teams)과 같음. '✔ 완료' → 구글 시트('모둠 다했어요'/'모둠 제출' 탭, 줄 = 모둠 이름)에 올리고 지난 기록으로 ===== */
+function grpBoard(kind){const isD=kind==='gdone',W=isD?'과제':'항목',ON=isD?'다했어요':'제출했어요',TAB=isD?'모둠 다했어요':'모둠 제출',FIN=kind+'Fin';
+ const day=()=>{let G=DB[kind];if(!G||!Array.isArray(G.items)||!G.items.length)G=DB[kind]={items:[{t:'',on:{},d0:ymd()}]};
+  G.items.forEach(it=>{it.on=it.on||{};if(!it.d0)it.d0=ymd();if(!String(it.t||'').trim()&&!Object.keys(it.on).length)it.d0=ymd()});DB[FIN]=DB[FIN]||[];return G};
+ const teams=()=>DB.score.teams;
+ const entry=it=>({tab:TAB,lab:W,d:it.d0,t:it.t,rows:teams().slice(),cells:teams().map((_,i)=>{if(i in it.on){const l=lateOf(it.on[i],it.d0);return l?'O '+l:'O'}return isD?'아직':'미제출'})});
+ const hm=ms=>{const d=new Date(ms);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+ return b=>{let G=day();
+  const draw=()=>{G=day();const T=isT(),TM=teams(),k=TM.length,K=G.items.length,today=ymd();
+   b.innerHTML=`<div class="sb-ops t-only"><button class="btn" id="gAdd" type="button" ${K>=5?'disabled':''}>＋ ${W} 추가</button><button class="btn" id="gDel" type="button" ${K<=1?'disabled':''}>－ ${W} 삭제</button>
+    <button class="btn" id="gNm" type="button">✏️ 모둠 이름·수</button><button class="btn pri" id="gRec" type="button">📋 기록</button><button class="btn" id="gLog" type="button">📚 지난 기록</button>
+    <span class="small">모둠 이름은 모둠 점수판과 같아요. 다 되면 '✔ 완료'로 구글 시트에 남겨요.</span></div>
+   <div class="sb-cols" style="--k:${K}">${G.items.map((it,i)=>{const got=TM.filter((_,j)=>j in it.on).length,rest=TM.map((t,j)=>j).filter(j=>!(j in it.on));
+    return `<section class="sb-col"><div class="sb-h"><span class="dn-no" style="background:${DN_TC[i]}">${i+1}</span>${T?`<input class="inp gb-in" data-i="${i}" value="${esc(it.t)}" placeholder="${W} ${i+1}${isD?' (예: 모둠 토의지)':' (예: 모둠 보고서)'}" maxlength="40">`:`<b class="sb-tt">${it.t?esc(it.t):`<span class="dn-ph">${W} ${i+1}</span>`}</b>`}${it.d0!==today?`<span class="dn-d0" title="처음 낸 날">${mdOf(it.d0)} ${W}</span>`:''}${T?`<button class="btn dn-fin" type="button" data-f="${i}" title="구글 시트에 기록하고 지난 기록으로 옮겨요">✔ 완료</button>`:''}</div>
+     <div class="sb-cnt"><b>${got}</b> / ${k}모둠 ${ON}${rest.length?` · 아직: ${rest.map(j=>esc(TM[j])).join(', ')}`:' · 모두 끝! 🎉'}${T&&got?` <button class="btn sb-clr" type="button" data-i="${i}">모두 지우기</button>`:''}</div>
+     <div class="gb-grid" style="--gk:${k}">${TM.map((t,j)=>{const on=j in it.on,la=on?lateOf(it.on[j],it.d0):'';return `<button class="gb-t${on?' on':''}" type="button" data-i="${i}" data-g="${j}" style="--c:${PAL7[j%7]}" aria-pressed="${on}" aria-label="${esc(t)} ${esc(it.t||W+' '+(i+1))} ${on?ON:'아직'}">
+      <span class="gb-ck">${on?'✓':''}</span><b>${esc(t)}</b><small>${on?(la?la+' '+ON:hm(it.on[j])+' '+ON):'우리 모둠 '+ON}</small></button>`}).join('')}</div></section>`}).join('')}</div>`;
+   $$('.gb-in',b).forEach(x=>x.oninput=()=>{G.items[+x.dataset.i].t=x.value;save()});
+   $$('.gb-t',b).forEach(x=>x.onclick=()=>{const it=G.items[+x.dataset.i],j=+x.dataset.g;
+    if(j in it.on){if(!confirm(`${teams()[j]}의 '${ON}'를 취소할까요?`))return;delete it.on[j]}else{it.on[j]=Date.now();beep([[880,.08],[0,.03],[1175,.12]],.15)}save();draw();
+    if(teams().every((_,q)=>q in it.on)){confetti();beep()}});
+   $$('.sb-clr',b).forEach(x=>x.onclick=()=>{const it=G.items[+x.dataset.i];if(confirm(`'${it.t||W+' '+(+x.dataset.i+1)}'의 표시를 모두 지울까요?`)){it.on={};save();draw()}});
+   $$('[data-f]',b).forEach(x=>x.onclick=async()=>{const it=G.items[+x.dataset.f];if(!it.t.trim()){toast(`${W} 이름을 먼저 적어 주세요`,2600);return}
+    if(!confirm(`'${it.t}'${jo(it.t,'을','를')} 완료할까요?\n구글 시트('${TAB}' 탭)에 기록하고 '지난 기록'으로 옮겨요.`))return;
+    const ok=await sheetRecord([entry(it)],{quiet:1});
+    if(!ok&&!confirm('구글 시트에 기록하지 못했어요. 시트 없이 완료할까요? (이 기기의 지난 기록에는 남아요)'))return;
+    DB[FIN].unshift({t:it.t,d0:it.d0,fin:ymd(),on:it.on,teams:teams().slice()});DB[FIN]=DB[FIN].slice(0,150);
+    G.items.splice(G.items.indexOf(it),1);if(!G.items.length)G.items.push({t:'',on:{},d0:ymd()});save();draw();toast(`'${it.t}' 완료${ok?' · 구글 시트에 기록했어요':''}`,3200)});
+   const q=x=>$(x,b);
+   q('#gAdd').onclick=()=>{if(G.items.length<5){G.items.push({t:'',on:{},d0:ymd()});save();draw()}};
+   q('#gDel').onclick=()=>{const it=G.items[G.items.length-1];if(G.items.length<=1)return;if((Object.keys(it.on).length||it.t)&&!confirm(`${W} ${G.items.length}${it.t?' ('+it.t+')':''}을(를) 지울까요? (시트에 남기려면 '✔ 완료'를 눌러요)`))return;G.items.pop();save();draw()};
+   q('#gNm').onclick=()=>editText('모둠 이름 (한 줄에 하나, 2~10모둠) — 모둠 점수판에도 같이 바뀌어요',teams().join('\n'),v=>{const L=lines(v).slice(0,10);if(L.length<2){toast('모둠은 2개 이상이어야 해요',2600);return}const S2=DB.score;S2.teams=L;while(S2.pts.length<L.length)S2.pts.push(0);S2.pts.length=L.length});
+   q('#gRec').onclick=()=>{const L=G.items.filter(it=>it.t.trim());if(!L.length){toast(`${W} 이름을 먼저 적어 주세요`,2600);return}sheetRecord(L.map(entry))};
+   q('#gLog').onclick=()=>{const L=DB[FIN]||[];modal(`<h3>📚 ${TAB} · 지난 기록</h3>${L.length?`<div class="list">${L.map(x=>{const tm=x.teams||teams(),got=tm.filter((_,j)=>j in (x.on||{}));return `<div class="card" style="padding:.7rem 1rem"><b>${esc(x.t)}</b> <span class="small">${mdOf(x.d0)} 시작 · ${mdOf(x.fin)} 완료 · ${got.length}/${tm.length}모둠</span>${got.length<tm.length?`<div class="small">아직: ${tm.filter((_,j)=>!(j in (x.on||{}))).map(esc).join(', ')}</div>`:''}</div>`}).join('')}</div>`:'<div class="note">아직 완료한 기록이 없어요.</div>'}
+    <div class="row" style="justify-content:flex-end">${DB.doneSheetUrl?`<a class="btn" href="${esc(DB.doneSheetUrl)}" target="_blank" rel="noopener">시트 열기</a>`:''}<button class="btn pri" type="button" id="x">닫기</button></div>`,(B,c)=>$('#x',B).onclick=c)}};
+  draw();return draw}}
+app('gdone','tool','🙋','모둠 다했어요',grpBoard('gdone'));
+app('gsub','tool','⭕','모둠 제출했어요',grpBoard('gsub'));
 app('timer','tool','⏱️','타이머',b=>{
  let sw={run:false,base:0,start:0},mode='t',raf=0;
  const draw=()=>{b.innerHTML=`<div class="tabs"><button class="btn ${mode==='t'?'on':''}" data-m="t" type="button">⏳ 타이머</button><button class="btn ${mode==='s'?'on':''}" data-m="s" type="button">⏱️ 스톱워치</button></div>
@@ -1715,19 +1755,19 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    ICN은 메뉴와 같은 선 아이콘 이름(_build/theme/icons.js의 P, build.py가 window.HJ_P로 넣음) — 없으면 이모지. */
 const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
 /* 묶음(2026-12-02 선생님 요청: '기록' 묶음 — 다했어요·제출했어요·독서 기록·알림장, 비슷한 것끼리) */
-const LAYOUT={class:['board','timer','goal','signal','noise','curtain'],team:['pick','groups','ladder','score','vote','dice'],rec:['done','submit','reading','homework'],learn:['links','drill','qr'],
+const LAYOUT={class:['board','timer','goal','signal','noise','curtain'],team:['pick','groups','ladder','score','vote','dice'],rec:['done','submit','gdone','gsub','reading','homework'],learn:['links','drill','qr'],
  day:['notice','weather','timetable','meal','todo','calendar'],
  life:['roles','rules','seats','clean','thermo','birthday'],heart:['mood','praise','ask','conflict','wash','safety'],
  play:['brain','quiz','twenty','wordchain','puzzle'],teach:['work','prog','settings']};
 const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl',todo:'check',calendar:'calendar',homework:'file',birthday:'cake',
  board:'pencil',pick:'sparkle',timer:'timer',done:'hand',submit:'ocircle',signal:'traffic',noise:'vol',groups:'group',curtain:'eyeoff',
- score:'trophy',ladder:'ladder',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
+ score:'trophy',gdone:'hand',gsub:'ocircle',ladder:'ladder',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
  roles:'broom',rules:'scroll',seats:'rows',clean:'erase',thermo:'thermo',mood:'rainbow',praise:'mail',ask:'msg',conflict:'dove',
  brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',prog:'listnum',settings:'gear'};
 (()=>{const all=[];Object.entries(LAYOUT).forEach(([g,ids])=>ids.forEach(id=>{if(A[id]){A[id].g=g;all.push(id)}}));
  ORDER.filter(id=>!all.includes(id)).forEach(id=>all.push(id));ORDER.splice(0,ORDER.length,...all)})();
 /* 첫 화면 칸에는 짧은 이름(긴 이름은 title·창 제목에 그대로) */
-const SHORT={groups:'모둠 짜기',vote:'투표',dice:'주사위',goal:'학습 문제',links:'수업자료실',homework:'알림장',
+const SHORT={gdone:'모둠 다했어요',gsub:'모둠 제출',groups:'모둠 짜기',vote:'투표',dice:'주사위',goal:'학습 문제',links:'수업자료실',homework:'알림장',
  notice:'안내판',weather:'날씨',todo:'할 일',thermo:'목표 온도계',ask:'질문함',conflict:'갈등 해결',wash:'손 씻기',safety:'안전 수칙',
  brain:'몸풀기 놀이',puzzle:'낱말 퍼즐'};
 function icoHTML(id){const P=window.HJ_P||{},k=ICN[id];return P[k]?`<svg class="cl-li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`:A[id].ico}
