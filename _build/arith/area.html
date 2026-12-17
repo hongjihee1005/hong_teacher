@@ -3,28 +3,31 @@
 <div id="arList"></div>
 </section>
 <section id="arSkill" hidden>
-<div class="ar-bar"><button type="button" class="ar-b" id="skBack">← 단계 고르기</button><span class="ar-sp"></span><button type="button" class="ar-b" id="skPrev">← 이전 단계</button><button type="button" class="ar-b" id="skNext">다음 단계 →</button></div>
+<!-- 단계 화면(2026-12-17 선생님: 메뉴가 흩어져 한눈에 안 들어옴) — 위 한 줄(목록·이전·다음) → 머리판(단계 이름·연습/학습지) → 활동판(설정 줄 + 문제) -->
+<div class="ar-top"><button type="button" class="ar-b ar-back" id="skBack">← 단계 목록</button><span class="ar-sp"></span><span class="ar-step" role="group" aria-label="단계 옮기기"><button type="button" class="ar-b" id="skPrev">← 이전 단계</button><button type="button" class="ar-b" id="skNext">다음 단계 →</button></span></div>
+<div class="ar-head">
 <p class="ar-skno" id="skNo"></p>
 <h2 class="ar-skt" id="skTitle"></h2>
 <p class="ar-note" id="skDe"></p>
 <div class="ar-tabs" id="skTabs" role="tablist"><button type="button" role="tab" data-t="p" aria-selected="true">✏️ 연습하기</button><button type="button" role="tab" data-t="w" aria-selected="false">🖨️ 학습지</button></div>
-<div id="tPrac">
-<div class="ar-bar"><span class="ar-lab">문제 수</span><span id="prN" class="ar-grp"></span><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
+</div>
+<div id="tPrac" class="ar-card">
+<div class="ar-bar ar-set"><span class="ar-lab">문제 수</span><span id="prN" class="ar-grp"></span><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
 <div id="prPlay" class="ar-play">
-<div class="ar-prog"><i id="prBar"></i></div>
-<div class="ar-stat"><span id="prCnt"></span><span id="prOk"></span><span id="prTime"></span></div>
+<div class="ar-meter"><span id="prCnt"></span><div class="ar-prog"><i id="prBar"></i></div><span id="prOk"></span><span id="prTime"></span></div>
 <p class="ar-ask" id="prAsk"></p>
 <div class="ar-stage" id="prQ"></div>
 <p class="ar-msg" id="prMsg" aria-live="polite"></p>
-<div class="ar-bar ctr"><button type="button" class="ar-b go" id="prGo">확인 ✔</button><button type="button" class="ar-b go" id="prNext" hidden>다음 문제 →</button></div>
+<div class="ar-bar ctr ar-act"><button type="button" class="ar-b go" id="prGo">확인 ✔</button><button type="button" class="ar-b go" id="prNext" hidden>다음 문제 →</button></div>
 </div>
 <div id="prEnd" class="ar-res" hidden><div id="prRes"></div>
 <div class="ar-bar ctr"><button type="button" class="ar-b go" id="prAgain">🔄 다시 하기</button><button type="button" class="ar-b" id="prNextSk">다음 단계 →</button><button type="button" class="ar-b" id="prToWs">🖨️ 학습지</button></div></div>
 </div>
 <div id="tWs" hidden>
-<div class="ar-bar"><span class="ar-lab">학습지 번호</span></div>
-<div class="ar-nos" id="wsNos"></div>
-<div class="ar-bar"><button type="button" class="ar-b go" id="wsPrint">🖨️ 학습지 인쇄</button><button type="button" class="ar-b" id="wsKey">🖨️ 정답 인쇄</button><button type="button" class="ar-b" id="wsBoth">🖨️ 학습지 + 정답</button><button type="button" class="ar-b" id="wsKeyView" aria-pressed="false">🔑 정답 보기</button></div>
+<div class="ar-card ar-wcard">
+<div class="ar-wrow"><span class="ar-lab">학습지 번호</span><div class="ar-nos" id="wsNos"></div></div>
+<div class="ar-bar ar-wact"><span class="ar-lab">인쇄</span><span class="ar-pgrp"><button type="button" class="ar-b go" id="wsPrint">🖨️ 학습지</button><button type="button" class="ar-b" id="wsKey">정답</button><button type="button" class="ar-b" id="wsBoth">학습지 + 정답</button></span><span class="ar-sp"></span><button type="button" class="ar-b" id="wsKeyView" aria-pressed="false">🔑 정답 보기</button></div>
+</div>
 <div class="ar-wsv" id="wsView"></div>
 </div>
 </section>
