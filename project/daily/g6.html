@@ -3447,11 +3447,11 @@ window.ARP={"daily": 6};
         var head = '', ops = [], cu = null;
         for (j = 0; j < mi; j++) head += tokH(q[j]);
         for (j = mi; j < q.length; j++) { var tt = q[j]; if (typeof tt === 'string' && /^\s*[①②③④⑤]\s*$/.test(tt)) { cu = { m: tt.trim(), h: '' }; ops.push(cu) } else cu.h += tokH(tt) }
-        return '<div class="ar-q tx pkq"><div class="ar-qh">' + head + '</div><div class="ar-opts" style="--n:' + ops.length + '">' + ops.map(function (o, oi) { return '<div class="ar-opt" data-v="' + (oi + 1) + '"><span class="ar-om">' + o.m + '</span><span class="ar-ob">' + o.h + '</span></div>' }).join('') + '</div><div class="ar-qa"><span class="ar-op">→</span> ' + slot + '</div></div>';
+        return '<div class="ar-q tx pkq"><div class="ar-qh">' + head + '</div><div class="ar-opts" style="--n:' + ops.length + '">' + ops.map(function (o, oi) { return '<div class="ar-opt" data-v="' + (oi + 1) + '"><span class="ar-om">' + o.m + '</span><span class="ar-ob">' + o.h + '</span></div>' }).join('') + '</div><div class="ar-qa"><span class="ar-op ar-to">→</span> ' + slot + '</div></div>';
       }
       if (q[0] && q[0].k === 'fig') {
         var rest = ''; for (j = 1; j < q.length; j++) rest += tokH(typeof q[j] === 'string' && j === 1 ? q[j].replace(/^\s+/, '') : q[j]);
-        return '<div class="ar-q tx fq"><div class="ar-figrow">' + tokH(q[0]) + '</div><div class="ar-qh">' + rest + ' <span class="ar-op">→</span> ' + slot + '</div></div>';
+        return '<div class="ar-q tx fq"><div class="ar-figrow">' + tokH(q[0]) + '</div><div class="ar-qh">' + rest + ' <span class="ar-op ar-to">→</span> ' + slot + '</div></div>';
       }
     }
     for (var i = 0; i < q.length; i++) {
@@ -3460,7 +3460,7 @@ window.ARP={"daily": 6};
       else h += tokH(t);
     }
     if (!used) {
-      if (p.txt) h += ' <span class="ar-op">→</span> ' + slot;
+      if (p.txt) h += ' <span class="ar-op ar-to">→</span> ' + slot;   // ar-to: 답 칸 앞 화살표(연습 화면에서는 줄바꿈으로 — 2026-12-17)
       else if (q[q.length - 1] === '=') h += slot;
       else h += tokH('=') + slot;
     }
