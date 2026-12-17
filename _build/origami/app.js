@@ -60,7 +60,7 @@
     $('ogTip').textContent = '💡 ' + m.tip;
     $('ogPick').hidden = true; $('ogView').hidden = false; $('ogSheet').hidden = true;
     $('ogAll').setAttribute('aria-expanded', 'false');
-    $('ogOther').innerHTML = M.map(function (o, j) { return j === i ? '' : '<button type="button" class="og-btn" data-i="' + j + '">' + esc(o.name) + ' 접기</button>' }).join('');
+    $('ogOther').innerHTML = M.map(function (o, j) { return j === i ? '' : '<button type="button" class="og-ob" data-i="' + j + '"><span class="og-oth">' + svg(o, o.steps.length - 1) + '</span>' + esc(o.name) + '</button>' }).join('');
     show();
     if (location.hash !== '#' + m.id) history.replaceState(null, '', '#' + m.id);
     window.scrollTo(0, 0);
