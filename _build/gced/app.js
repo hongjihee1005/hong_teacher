@@ -14,8 +14,9 @@
   var W = {
     html: function (o) { return '<div class="mu-w">' + o.h + '</div>' },
     cards: function (o) {
-      return '<div class="mu-cards">' + o.items.map(function (it) {
-        return '<div class="mu-card"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '><b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p></div>';
+      var n = o.items.length, col = n === 5 ? 3 : Math.min(n, 4);
+      return '<div class="mu-cards gc-nc c' + col + '">' + o.items.map(function (it, i) {
+        return '<div class="mu-card"' + (it.c ? ' style="--cc:' + it.c + '"' : '') + '><span class="n" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span><b>' + it.t + '</b>' + (it.sub ? '<span class="sub2">' + it.sub + '</span>' : '') + '<p>' + it.d + '</p></div>';
       }).join('') + '</div>';
     },
     table: function (o) { return '<div class="mu-w mu-tbw"><table class="mu-tb"><thead><tr>' + o.head.map(function (h) { return '<th>' + h + '</th>' }).join('') + '</tr></thead><tbody>' + o.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>' }).join('') + '</tr>' }).join('') + '</tbody></table></div>' },
