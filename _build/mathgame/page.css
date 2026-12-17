@@ -851,3 +851,6 @@ html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a[aria-current="page"]{backg
 .mg-q.tx .mg-pkh{display:block}
 .mg-q.tx .mg-pkg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em .8em;margin-top:.12em}
 .mg-q.tx .mg-pki{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap}
+/* 문제 상자가 길어져도 두더지 구멍·탑이 상자 아래에서 시작하게(2026-12-17) */
+.mg-holes{top:max(calc(max(10px,env(safe-area-inset-top)) + 190px),calc(var(--qb,0px) + 14px))}
+.mg-tw{top:max(calc(max(10px,env(safe-area-inset-top)) + 62px + clamp(54px,8vw,90px) + 40px),calc(var(--qb,0px) + 30px))}

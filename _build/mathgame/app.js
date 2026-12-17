@@ -366,6 +366,15 @@
     S.combo = 0; S.lives--; setHud(); stage.classList.remove('mg-shake'); void stage.offsetWidth; stage.classList.add('mg-shake');
     if (S.lives <= 0) { S.ending = 1; setTimeout(function () { end('하트를 모두 썼어요') }, 700) }
   }
+  /* 문제 상자가 화면 위에 떠 있는 게임: 상자 아래 끝을 --qb로 알려 보기 자리가 그 아래에서 시작하게(2026-12-17) */
+  var qRO = null;
+  function watchQ() {
+    if (qRO) { qRO.disconnect(); qRO = null }
+    stage.style.removeProperty('--qb');
+    var q = $('mgQ'); if (!q || typeof ResizeObserver === 'undefined') return;
+    function put() { if (getComputedStyle(q).position !== 'absolute') { stage.style.removeProperty('--qb'); return } var r = q.getBoundingClientRect(), s = stage.getBoundingClientRect(); stage.style.setProperty('--qb', Math.round(r.bottom - s.top) + 'px') }
+    qRO = new ResizeObserver(put); qRO.observe(q); qRO.observe(stage); put();
+  }
   function qbox(q) { return (hintOf(q.p) ? '<span class="mg-hint">' + esc(hintOf(q.p)) + '</span>' : '') + qH(q.p) }
   function speedOf(base, step, min) { return Math.max(min, base - step * (S.level - 1)) * (D.g <= 2 ? 1.15 : 1) * lvf().sp }
 
@@ -376,7 +385,7 @@
     S = { ks: ksFor(game), game: game, two: two, np: P[0] === P[1] ? P[0] : Math.min(P[1], Math.max(P[0], nPl)), score: 0, combo: 0, bestCombo: 0, right: 0, wrong: 0, level: 1, lives: lvf().lives, maxLives: lvf().lives, list: [], over: false, paused: true, wait: 0, t: 0 };
     stage.className = 'mg-stage mg-g-' + game; stage.hidden = false; document.body.classList.add('mg-playing');
     stage.innerHTML = hud(game) + '<div class="mg-play" id="mgPlay"></div>';
-    GM[game].init(); setHud();
+    GM[game].init(); setHud(); watchQ();
     var my = S;
     countdown(function () { if (S !== my) return; S.paused = !!stage.querySelector('.mg-pause'); S.started = true; GM[game].go(); lastT = performance.now(); loop() });
   }
