@@ -789,7 +789,7 @@ grade1/ … grade6/
 - 왼쪽 단원 메뉴바(`shell.js`의 체스 마당 쪽 메뉴바)는 바둑에는 아직 없음(shell.js를 고치면 모든 자료 쪽이 다시 씌워지므로 다음에 덮개를 고칠 때 함께).
 ### 교육 프로그램 › 독서골든벨 (`project/goldenbell/index.html`, 2026-12-11)
 
-- 선생님 요청으로 교육 프로그램(`project/index.html`, 독서교육 다음)과 첫 화면 교육 프로그램 판에 '🏆 독서골든벨' 카드. 손으로 고치는 메뉴(고친 뒤 `apply_theme.py`) — 책 카드(「만복이네 떡집」 · 2026-12-14 「나는 3학년 2반 7번 애벌레」 — 같은 저장소 `caterpillar/`)와 책마다 선생님 방 만들기(`?host=1`)·학생 참여하기 링크.
+- 선생님 요청으로 교육 프로그램(`project/index.html`, 독서교육 다음)과 첫 화면 교육 프로그램 판에 '🏆 독서골든벨' 카드. 손으로 고치는 메뉴(고친 뒤 `apply_theme.py`) — 책 카드(「만복이네 떡집」 · 2026-12-14 「나는 3학년 2반 7번 애벌레」 — 같은 저장소 `caterpillar/` · 2026-12-17 「기호 3번 안석뽕」 — `seokppong/`)와 책마다 선생님 방 만들기(`?host=1`)·학생 참여하기 링크.
 - 앱은 **따로 저장소 `hongjihee1005/golden-bell-manbok`**(https://hongjihee1005.github.io/golden-bell-manbok/, 원본 `src/`, 빌드 `src/build.js`)에 있음. 새 책을 더하면 그 저장소에 앱을 만들고 이 메뉴에 카드를 더할 것.
 
 ### 교육 프로그램 › 창체 자료실 (`project/changche/index.html`, 2026-12-12)
