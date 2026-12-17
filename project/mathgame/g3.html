@@ -86,6 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mg-q.tx{display:inline-block;max-width:100%;line-height:1.3;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 .mg-q.tx .mg-tx{font-size:.62em}
 .mg-w{display:inline-flex;align-items:center;white-space:nowrap;gap:.06em;vertical-align:middle}
+.mg-ph{white-space:nowrap}.mg-sen{display:inline-block;max-width:100%;text-wrap:balance}
 .mg-op{color:#B4610F;margin:0 .04em}
 .mg-fr{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle}
 .mg-fs{display:inline-flex;flex-direction:column;align-items:center;font-size:.78em;line-height:1.08}
@@ -4596,18 +4597,32 @@ window.MG={"g":3,"units":[{"id":"u1","sem":"1학기 1단원","nm":"덧셈과 뺄
     return '';
   }
   function txH(q) {   // 글 문제: 어절(띄어쓰기) 단위로 묶어 낱말 가운데서 줄이 바뀌지 않게 — '10권을'처럼 수와 뒤에 붙는 말도 한 덩어리 (2026-12-17 선생님: 문제 문장이 중간에서 끊김)
-    var out = [], w = '';
-    function flush() { if (w) out.push('<span class="mg-w">' + w + '</span>'); w = '' }
+    // 문장이 둘 이상이면 문장마다 새 줄에서 시작, '남은 것은'·'몇 분의 몇'처럼 뜻이 붙어 있는 말은 한 줄에 둡니다.
+    var ws = [], h = '', raw = '';
+    function flush() { if (h) ws.push({ h: '<span class="mg-w">' + h + '</span>', r: raw }); h = ''; raw = '' }
     q.forEach(function (t) {
-      if (typeof t !== 'string' || t === '○') { w += tokH(t); return }
-      if (/^[+−×÷=()]$/.test(t)) { flush(); out.push(tokH(t)); return }
+      if (typeof t !== 'string' || t === '○') { h += tokH(t); raw += '#'; return }
+      if (/^[+−×÷=()]$/.test(t)) { flush(); ws.push({ h: tokH(t), r: t }); return }
       t.replace(/쓰세요\./, '고르세요.').split(/(\s+)/).forEach(function (x) {
         if (!x) return;
-        if (/^\s+$/.test(x)) flush(); else w += '<span class="mg-tx">' + esc(x) + '</span>';
+        if (/^\s+$/.test(x)) flush(); else { h += '<span class="mg-tx">' + esc(x) + '</span>'; raw += x }
       });
     });
     flush();
-    return out.join(' ');
+    // 붙여 둘 말: 앞말에 붙는 '것·수·때', 뒷말과 붙는 '몇'
+    var ph = [];
+    ws.forEach(function (w) {
+      var last = ph[ph.length - 1];
+      if (last && (/^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
+      else ph.push({ h: w.h, r: w.r });
+    });
+    var sens = [[]];
+    ph.forEach(function (w, i) {
+      sens[sens.length - 1].push(w.h.indexOf(' ') > 0 ? '<span class="mg-ph">' + w.h + '</span>' : w.h);
+      if (/[.?!]$/.test(w.r) && i < ph.length - 1) sens.push([]);
+    });
+    if (sens.length < 2) return sens[0].join(' ');
+    return sens.map(function (x) { return '<span class="mg-sen">' + x.join(' ') + '</span>' }).join(' ');
   }
   function qH(p) {
     if (p.txt) return '<span class="mg-q tx">' + txH(p.txt) + '</span>';
