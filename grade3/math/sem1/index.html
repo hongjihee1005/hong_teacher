@@ -2138,8 +2138,8 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
  sh.forEach(function(x){var c=x.cache;if(x.on===false||!c||c.src!==x.url||!c.items)return;at=Math.max(at,c.at||0);c.items.forEach(function(y){var o=Object.assign({},y);if(many)o.sn=x.name||'시트';o.hk='s:'+SK(o);if(!HS[SK(o)])all.push(o)})});
  (W.pdf||[]).forEach(function(x){var o=Object.assign({src:'pdf'},x);o.hk='s:'+SK(o);if(!HS[SK(o)])all.push(o)});
  var C=W.cal,cal=C&&C.on&&C.cache&&C.cache.items;
- if(cal){var nm={},pr={},hide=C.hide||{},ed=C.edit||{};(C.list||[]).forEach(function(x){if(x.on){nm[x.id]=x.primary?'내 캘린더':x.task?(x.name&&!/^(내 할 일 목록|My Tasks)$/.test(x.name)?'할 일 · '+x.name:'할 일'):x.name}pr[x.id]=x.primary||!!x.task});at=Math.max(at,C.cache.at||0);
-  cal.forEach(function(x){var k=x.cid+'|'+(x.eid||x.d+'|'+x.t);if(!(x.cid in nm)||hide[k])return;var o=Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid],hk:'c:'+k}),e=ed[k];
+ if(cal){var nm={},pr={},ow={},hide=C.hide||{},ed=C.edit||{};(C.list||[]).forEach(function(x){if(x.on){nm[x.id]=x.primary?'내 캘린더':x.task?(x.name&&!/^(내 할 일 목록|My Tasks)$/.test(x.name)?'할 일 · '+x.name:'할 일'):x.name}pr[x.id]=x.primary||!!x.task;ow[x.id]=!!(x.own||x.primary||x.task)});at=Math.max(at,C.cache.at||0);
+  cal.forEach(function(x){var k=x.cid+'|'+(x.eid||x.d+'|'+x.t);if(!(x.cid in nm)||hide[k])return;var o=Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid],own:!!(ow[x.cid]&&x.eid),hk:(ow[x.cid]&&x.eid?'g:':'c:')+k}),e=ed[k];
    if(e){if(e.t)o.t=e.t;if(e.tm!==undefined)o.tm=e.tm}all.push(o)})}
  var my=W.my||[],linked=sh.length||(W.pdf||[]).length||(C&&C.on);if(!linked&&!my.length){el.hidden=true;return}
  var kw=String(W.kw||'').split(/[,\n]/).map(function(x){return x.trim()}).filter(Boolean);
@@ -2148,7 +2148,7 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
  var now=new Date(),today=K(now),L=on(today),M=L.filter(mine),S=L.filter(function(x){return!mine(x)}),myT=my.filter(function(x){return x.d===today});
  var DAYS='일월화수목금토';
  function XB(k,lab){return '<button class="tw-del" type="button" data-tx="'+E(k)+'" aria-label="'+E(lab)+'" title="'+E(lab)+'">✕</button>'}
- function HB(x){return XB(x.hk,x.src==='cal'?'이 사이트에서만 숨기기 (구글 '+(x.task?'할 일':'캘린더')+'은 그대로)':'이 사이트에서만 숨기기 (시트는 그대로)')}
+ function HB(x){return XB(x.hk,x.own?'구글 '+(x.task?'할 일':'캘린더')+'에서 지우기':x.src==='cal'?'이 사이트에서만 숨기기 (구글 '+(x.task?'할 일':'캘린더')+'은 그대로)':'이 사이트에서만 숨기기 (시트는 그대로)')}
  function li(x){var tag=x.src==='cal'?'<span class="tw-tg cal'+(x.task?' tk':'')+'">'+E(x.cn||'캘린더')+'</span>':x.sn?'<span class="tw-tg">'+E(x.sn)+'</span>':x.src==='pdf'?'<span class="tw-tg">PDF</span>':'';
   var tm=x.tm?x.tm:x.e?'~'+(+x.e.slice(5,7))+'/'+(+x.e.slice(8)):'';return '<li'+(x.ok?' class="tw-ok"':'')+'><span class="tw-t">'+E(tm)+'</span><span class="tw-x">'+E(x.t)+'</span>'+tag+HB(x)+'</li>'}
  function ul(a,empty,n){n=n||4;if(!a.length)return '<p class="tw-e">'+empty+'</p>';return '<ul>'+a.slice(0,n).join('')+'</ul>'+(a.length>n?'<a class="tw-more" href="'+WK+'">'+(a.length-n)+'개 더 보기</a>':'')}
@@ -2170,9 +2170,19 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
  el.hidden=false;
  el.querySelectorAll('[data-tx]').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-tx'),t=v.charAt(0),k=v.slice(2),nm=(b.parentNode.querySelector('.tw-x')||{}).textContent||'';
   if(t==='m'){var i=+k;if(!W.my||!W.my[i])return;W.my.splice(i,1)}
+  else if(t==='g'){gdel(k,nm);return}
   else if(t==='c'){if(!C.hide||typeof C.hide!=='object')C.hide={};C.hide[k]=1}
   else{if(!W.hideS||typeof W.hideS!=='object')W.hideS={};W.hideS[k]=1}
   SV();run();var nb=el.querySelector('.tw-ed .tw-edit');if(nb)nb.focus()}});
+ /* 내 캘린더·할 일 지우기(2026-12-17 선생님 요청): 이 탭에 구글 허락이 살아 있으면 확인 뒤 바로 지우고, 아니면 업무 쪽(#cdel=)에서 지움 — 구글 로그인 창은 업무 쪽에 있음 */
+ function gdel(k,nm){var it=null;(C.cache.items||[]).forEach(function(x){if(x.cid+'|'+(x.eid||x.d+'|'+x.t)===k)it=x});if(!it)return;var g=it.task?'구글 할 일':'구글 캘린더',tk=null;
+  try{tk=JSON.parse(sessionStorage.getItem('hj-class-ctok')||'null')}catch(e){}
+  if(!tk||!(tk.exp>Date.now())||!(it.task?tk.tw:tk.cw)){if(confirm(g+'에서 지우려면 업무 쪽에서 구글 로그인을 해야 해요.\n업무 쪽을 열어 지울까요?'))location.href=WK+'#cdel='+encodeURIComponent(k);return}
+  var lc=nm.charCodeAt(nm.length-1)-44032,jo=lc>=0&&lc<11172&&lc%28?'을':'를';if(!confirm("'"+nm+"'"+jo+' '+g+'에서 지울까요?\n휴대폰·다른 컴퓨터에서도 사라지고 되돌릴 수 없어요.'))return;
+  var u=it.task?'https://tasks.googleapis.com/tasks/v1/lists/'+encodeURIComponent(it.cid.slice(3))+'/tasks/'+encodeURIComponent(it.eid):'https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(it.cid)+'/events/'+encodeURIComponent(it.eid);
+  fetch(u,{method:'DELETE',headers:{Authorization:'Bearer '+tk.tok}}).then(function(r){if(!(r.ok||r.status===404||r.status===410))throw r.status;
+   var D2=JSON.parse(localStorage.getItem('hj-class-v1')||'null'),Q=D2&&D2.work&&D2.work.cal;if(Q&&Q.cache){Q.cache.items=(Q.cache.items||[]).filter(function(x){return x.cid+'|'+(x.eid||x.d+'|'+x.t)!==k});localStorage.setItem('hj-class-v1',JSON.stringify(D2))}run()})
+  .catch(function(s){alert('지우지 못했어요'+(s?' ('+s+')':'')+'. 업무 쪽에서 다시 해 주세요.')})}
  el.querySelectorAll('[data-ed]').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-ed');ED[c]=!ED[c];run();var nb=el.querySelector('[data-ed="'+c+'"]');if(nb)nb.focus()}})}
  run();
  /* 업무 쪽·우리 반 교실(다른 탭)에서 바꾸면 이 쪽도 맞춤 */

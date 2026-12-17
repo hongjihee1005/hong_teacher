@@ -416,11 +416,14 @@ const WKE={};
 /* 구글 할 일(2026-12-16 선생님 요청: 캘린더에서 동그라미가 붙은 '할 일'이 안 보임 — 할 일은 캘린더 일정이 아니라 Tasks API로 따로 읽음):
    같은 로그인에 '할 일 보기'(tasks.readonly)도 함께 받음. 허락하지 않으면 캘린더만 읽음. 할 일은 목록마다 C.list에 {id:'@t:<목록 id>',task:1}로 넣고(처음엔 켜짐) 마감 날짜(시각은 API가 주지 않음)로 둠, '내 업무'로 봄, 한 일은 ok.
    구글 클라우드에서 Google Tasks API를 켜야 함. */
-const CAL_S='https://www.googleapis.com/auth/calendar.readonly',TSCOPE='https://www.googleapis.com/auth/tasks.readonly',CSCOPE=CAL_S+' '+TSCOPE;
-const CT={tok:'',exp:0,err:'',tk:false};
-try{const t=JSON.parse(sessionStorage.getItem('hj-class-ctok')||'null');if(t&&t.exp>Date.now()){CT.tok=t.tok;CT.exp=t.exp;CT.tk=!!t.tk}}catch(e){}
+/* 구글 캘린더 지우기·고치기(2026-12-17 선생님 요청: '구글 캘린더는 내 것이니까 지워지거나 고치게, 학교 업무 시트는 수정되면 안 됨'):
+   내가 주인(owner)인 캘린더의 일정과 구글 할 일만 구글에서 지우고 고침 — 캘린더 'calendar.events', 할 일 'tasks' 허락을 함께 받음(CT.cw·CT.tw).
+   휴일·공유 캘린더와 학교 시트·PDF는 지금처럼 읽기만 하고 이 사이트에서만 숨김. 지우기는 확인 창을 거침. */
+const CAL_S='https://www.googleapis.com/auth/calendar.readonly',CALW='https://www.googleapis.com/auth/calendar.events',TSCOPE='https://www.googleapis.com/auth/tasks.readonly',TSW='https://www.googleapis.com/auth/tasks',CSCOPE=[CAL_S,CALW,TSW].join(' ');
+const CT={tok:'',exp:0,err:'',tk:false,cw:false,tw:false};
+try{const t=JSON.parse(sessionStorage.getItem('hj-class-ctok')||'null');if(t&&t.exp>Date.now()){CT.tok=t.tok;CT.exp=t.exp;CT.tk=!!t.tk;CT.cw=!!t.cw;CT.tw=!!t.tw}}catch(e){}
 let cTok=null;
-function ctokKeep(){try{CT.tok?sessionStorage.setItem('hj-class-ctok',JSON.stringify({tok:CT.tok,exp:CT.exp,tk:CT.tk})):sessionStorage.removeItem('hj-class-ctok')}catch(e){}}
+function ctokKeep(){try{CT.tok?sessionStorage.setItem('hj-class-ctok',JSON.stringify({tok:CT.tok,exp:CT.exp,tk:CT.tk,cw:CT.cw,tw:CT.tw})):sessionStorage.removeItem('hj-class-ctok')}catch(e){}}
 const calTokOk=()=>!!CT.tok&&Date.now()<CT.exp;
 function wcal(){const W=DB.work;if(!W.cal||typeof W.cal!=='object')W.cal={on:false,list:[],cache:{at:0,items:[]}};const C=W.cal;
  if(!Array.isArray(C.list))C.list=[];if(!C.cache||!Array.isArray(C.cache.items))C.cache={at:0,items:[]};
@@ -431,7 +434,8 @@ function calToken(){return loadGis().then(()=>new Promise((ok,no)=>{
  if(!cTok)cTok=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:CSCOPE,callback:()=>{}});
  cTok.callback=r=>{if(r&&r.error){no(new Error(r.error==='access_denied'?'허락하지 않았어요':'로그인하지 못했어요 ('+r.error+')'));return}
   if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,CAL_S)){no(new Error('구글 창에서 \'캘린더 보기\'에 체크해 주세요'));return}
-  CT.tk=google.accounts.oauth2.hasGrantedAllScopes?google.accounts.oauth2.hasGrantedAllScopes(r,TSCOPE):true;
+  const G=s=>google.accounts.oauth2.hasGrantedAllScopes?google.accounts.oauth2.hasGrantedAllScopes(r,s):true;
+  CT.tw=G(TSW);CT.tk=CT.tw||G(TSCOPE);CT.cw=G(CALW);
   CT.tok=r.access_token;CT.exp=Date.now()+((+r.expires_in||3600)-90)*1000;ctokKeep();ok()};
  cTok.error_callback=e=>no(new Error(e&&e.type==='popup_closed'?'로그인 창을 닫았어요':e&&e.type==='popup_failed_to_open'?'팝업이 막혀 있어요. 주소창 옆에서 팝업을 허용해 주세요':'로그인하지 못했어요'));
  cTok.requestAccessToken({prompt:''})}))}
@@ -442,7 +446,7 @@ async function cfetch(path,base){const r=await fetch((base||'https://www.googlea
  if(!r.ok)throw new Error('캘린더를 읽지 못했어요 ('+r.status+')');return r.json()}
 const chm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 async function calList(){const j=await cfetch('users/me/calendarList?minAccessRole=reader&maxResults=250');
- return (j.items||[]).filter(x=>!x.deleted).map(x=>({id:x.id,name:x.summaryOverride||x.summary||'캘린더',primary:!!x.primary,color:x.backgroundColor||'#4A6FB0'}))}
+ return (j.items||[]).filter(x=>!x.deleted).map(x=>({id:x.id,name:x.summaryOverride||x.summary||'캘린더',primary:!!x.primary,own:x.accessRole==='owner',color:x.backgroundColor||'#4A6FB0'}))}
 async function calEvents(c){const a=new Date(),z=new Date();a.setDate(a.getDate()-14);a.setHours(0,0,0,0);z.setDate(z.getDate()+75);
  const out=[];let pt='',n=0;
  do{const q=new URLSearchParams({singleEvents:'true',orderBy:'startTime',timeMin:a.toISOString(),timeMax:z.toISOString(),maxResults:'250'});if(pt)q.set('pageToken',pt);
@@ -475,9 +479,9 @@ async function loadCal(force){const C=wcal();if(!C.on)return;
   /* 읽는 동안 드라이브에서 자료를 다시 불러와 DB가 바뀌었을 수 있어(2026-12-16 선생님: 캘린더 일정이 안 보임) 지금 DB의 캘린더 칸에 넣음 */
   const N=wcal();if(N!==C){N.list=C.list;N.on=N.on||C.on}N.cache={at:Date.now(),items};CT.err=terr?'할 일: '+terr:'';save()}
  catch(e){CT.err=e.message||'캘린더를 읽지 못했어요'}}
-function calItems(){const C=wcal();if(!C.on)return [];const nm={};C.list.forEach(x=>{if(x.on)nm[x.id]=x.primary?'내 캘린더':x.task?(x.name&&!/^(내 할 일 목록|My Tasks)$/.test(x.name)?'할 일 · '+x.name:'할 일'):x.name});const pr={};C.list.forEach(x=>pr[x.id]=x.primary||!!x.task);
+function calItems(){const C=wcal();if(!C.on)return [];const nm={};C.list.forEach(x=>{if(x.on)nm[x.id]=x.primary?'내 캘린더':x.task?(x.name&&!/^(내 할 일 목록|My Tasks)$/.test(x.name)?'할 일 · '+x.name:'할 일'):x.name});const pr={},ow={};C.list.forEach(x=>{pr[x.id]=x.primary||!!x.task;ow[x.id]=!!(x.own||x.primary||x.task)});
  return C.cache.items.filter(x=>x.cid in nm&&!C.hide[calKey(x)]).map(x=>{const k=calKey(x),ed=C.edit[k];
-  return Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid],ck:k},ed?{t:ed.t||x.t,tm:ed.tm!==undefined?ed.tm:x.tm,m:ed.m!==undefined?ed.m:x.m,ed:1}:{})})}
+  return Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid],own:!!ow[x.cid],ck:k},ed?{t:ed.t||x.t,tm:ed.tm!==undefined?ed.tm:x.tm,m:ed.m!==undefined?ed.m:x.m,ed:1}:{})})}
 function calFind(k){return wcal().cache.items.find(x=>calKey(x)===k)}
 function calRedraw(){try{refresh()}catch(e){}}
 function calHide(k){const C=wcal(),x=calFind(k);C.hide[k]=1;save();calRedraw();toast(`'${x?x.t:'일정'}'${jo(x?x.t:'일정','을','를')} 이 사이트에서만 숨겼어요 (구글 캘린더는 그대로예요)`,3200)}
@@ -490,6 +494,44 @@ function calEdit(k){const C=wcal(),x=calFind(k);if(!x)return;const ed=C.edit[k]|
   $('#ceO',B).onclick=()=>{const t=$('#ceT',B).value.trim(),tm=$('#ceM',B).value,m=$('#ceN',B).value.trim();if(!t){toast('제목을 적어 주세요');return}
    if(t===x.t&&tm===(x.tm||'')&&m===(x.m||''))delete C.edit[k];else C.edit[k]={t,tm,m};save();close();calRedraw();toast('이 사이트에서만 고쳤어요')};
   setTimeout(()=>$('#ceT',B).focus(),50)})}
+/* 구글에 쓰기(2026-12-17) — 내 캘린더 일정·할 일만. 허락(CT.cw·CT.tw)이 없거나 시간이 지났으면 구글 창으로 다시 받음 */
+async function gw(method,path,body,base){const r=await fetch((base||'https://www.googleapis.com/calendar/v3/')+path,{method,headers:Object.assign({Authorization:'Bearer '+CT.tok},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
+ if(r.status===401){CT.tok='';ctokKeep();throw new Error('로그인 시간이 끝났어요 — 다시 눌러 주세요')}
+ if(r.status===404||r.status===410)return null;
+ if(r.status===403){let m='';try{m=((await r.json()).error||{}).message||''}catch(e){}throw new Error(/insufficient|scope/i.test(m)?'구글 창에서 \'일정 고치기\' 허락에 체크해 주세요':/has not been used|disabled|not enabled/i.test(m)?'구글 클라우드에서 Google '+(base?'Tasks':'Calendar')+' API가 꺼져 있어요':'고칠 허락이 없어요 (403)')}
+ if(!r.ok)throw new Error('구글에 저장하지 못했어요 ('+r.status+')');return r.status===204?{}:r.json()}
+async function gwTok(task){if(!calTokOk()||!(task?CT.tw:CT.cw))await calToken();if(!(task?CT.tw:CT.cw))throw new Error('구글 창에서 \''+(task?'할 일 고치기':'일정 고치기')+'\' 허락에 체크해 주세요')}
+const gpath=x=>x.task?'lists/'+encodeURIComponent(x.cid.slice(3))+'/tasks/'+encodeURIComponent(x.eid):'calendars/'+encodeURIComponent(x.cid)+'/events/'+encodeURIComponent(x.eid);
+const gname=x=>x.task?'구글 할 일':'구글 캘린더';
+function calOwn(k){const x=calFind(k);if(!x||!x.eid)return null;const c=wcal().list.find(y=>y.id===x.cid);return c&&(c.own||c.primary||c.task)?x:null}
+function calDelAsk(k){const x=calOwn(k);if(!x){calHide(k);return}const C=wcal();
+ modal(`<h3>'${esc(x.t)}' 지우기</h3><div class="note">${gname(x)}에서 지우면 휴대폰·다른 컴퓨터의 ${gname(x)}에서도 사라지고 되돌릴 수 없어요.${x.task?'':' 반복 일정이면 이날 하루만 지워요.'}</div>
+  <div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="cdC" type="button">취소</button><button class="btn" id="cdH" type="button">이 사이트에서만 숨기기</button><button class="btn pri wk-danger" id="cdD" type="button">${gname(x)}에서 지우기</button></div>`,(B,close)=>{
+  $('#cdC',B).onclick=close;$('#cdH',B).onclick=()=>{close();calHide(k)};
+  $('#cdD',B).onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;try{await gwTok(x.task);await gw('DELETE',gpath(x),null,x.task?TBASE:'');
+   const N=wcal();N.cache.items=N.cache.items.filter(y=>calKey(y)!==k);delete N.hide[k];delete N.edit[k];save();close();calRedraw();toast(`'${x.t}'${jo(x.t,'을','를')} ${gname(x)}에서 지웠어요`,3200)}
+   catch(er){bt.disabled=false;toast(er.message||'지우지 못했어요',4200)}};setTimeout(()=>$('#cdC',B).focus(),50)})}
+function calEditG(k){const x=calOwn(k);if(!x){calEdit(k);return}const C=wcal(),T=!!x.task;
+ modal(`<h3>${T?'할 일':'일정'} 고치기</h3><div class="note">${gname(x)}에 저장돼요. 휴대폰·다른 컴퓨터의 ${gname(x)}도 함께 바뀌어요.</div>
+  <div class="wk-ef"><label>제목<input class="inp" id="ceT" value="${esc(x.t)}" maxlength="200"></label><label>날짜<input class="inp" id="ceD" type="date" value="${esc(x.d)}"></label>${T?`<label class="wk-ck"><input type="checkbox" id="ceK"${x.ok?' checked':''}> 한 일로 표시</label>`:`<label>시각<input class="inp" id="ceM" type="time" value="${esc(x.tm||'')}"><span class="small">비우면 하루 종일</span></label><label>장소<input class="inp" id="ceN" value="${esc(x.m||'')}" maxlength="200"></label>`}</div>
+  <div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="ceX" type="button">지우기…</button><button class="btn" id="ceC" type="button">취소</button><button class="btn pri" id="ceO" type="button">${gname(x)}에 저장</button></div>`,(B,close)=>{
+  $('#ceC',B).onclick=close;$('#ceX',B).onclick=()=>{close();calDelAsk(k)};
+  $('#ceO',B).onclick=async e=>{const t=$('#ceT',B).value.trim(),d=$('#ceD',B).value||x.d;if(!t){toast('제목을 적어 주세요');return}const bt=e.currentTarget;bt.disabled=true;
+   try{await gwTok(T);let upd={t,d};
+    if(T){const ok=$('#ceK',B).checked;const body={title:t,due:d+'T00:00:00.000Z',status:ok?'completed':'needsAction'};if(!ok)body.completed=null;
+     if(!await gw('PATCH',gpath(x),body,TBASE))throw new Error('구글 할 일에서 찾지 못했어요');upd.ok=ok?1:0}
+    else{const tm=$('#ceM',B).value,m=$('#ceN',B).value.trim(),body={summary:t,location:m};upd.tm=tm;upd.m=m;
+     if(d!==x.d||tm!==(x.tm||'')){const v=await cfetch(gpath(x));const tz=(v.start&&v.start.timeZone)||Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if(tm){let dur=36e5;if(v.start.dateTime&&v.end&&v.end.dateTime)dur=Math.max(0,new Date(v.end.dateTime)-new Date(v.start.dateTime));const s=new Date(d+'T'+tm+':00'),z=new Date(s.getTime()+dur);
+       body.start={dateTime:s.toISOString(),timeZone:tz,date:null};body.end={dateTime:z.toISOString(),timeZone:tz,date:null};upd.e=ymd(new Date(z.getTime()-1))>d?ymd(new Date(z.getTime()-1)):''}
+      else{let n=1;if(v.start.date&&v.end&&v.end.date)n=Math.max(1,Math.round((new Date(v.end.date+'T00:00:00')-new Date(v.start.date+'T00:00:00'))/864e5));const z=new Date(d+'T00:00:00');z.setDate(z.getDate()+n);
+       body.start={date:d,dateTime:null,timeZone:null};body.end={date:ymd(z),dateTime:null,timeZone:null};const l=new Date(z);l.setDate(l.getDate()-1);upd.e=ymd(l)>d?ymd(l):''}}
+     if(!await gw('PATCH',gpath(x),body))throw new Error('구글 캘린더에서 찾지 못했어요')}
+    const N=wcal(),it=N.cache.items.find(y=>calKey(y)===k);if(it)Object.assign(it,upd);delete N.edit[k];save();close();calRedraw();toast(`${gname(x)}에 저장했어요`,2800)}
+   catch(er){bt.disabled=false;toast(er.message||'저장하지 못했어요',4200)}};
+  setTimeout(()=>$('#ceT',B).focus(),50)})}
+/* 첫 화면에서 넘어온 지우기(#cdel=열쇠) — 구글 로그인 창은 누름이 있어야 열려서 이 쪽의 확인 창 단추로 지움 */
+function calDelHash(){const h=location.hash.match(/^#cdel=(.+)$/);if(!h)return;let k='';try{k=decodeURIComponent(h[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);if(k&&calFind(k))setTimeout(()=>calDelAsk(k),300)}
 /* 학교 일정(시트·PDF) 숨기기(2026-12-16 선생님 요청: 첫 화면 오늘의 업무의 ✕) — DB.work.hideS={열쇠:1}, 열쇠 = 's|날짜|제목'(PDF는 'p|…'). 첫 화면 theme.js도 같은 열쇠 */
 const skey=x=>(x.src==='pdf'?'p':'s')+'|'+x.d+'|'+x.t;
 function whideS(){const W=DB.work;if(!W.hideS||typeof W.hideS!=='object')W.hideS={};return W.hideS}
@@ -517,7 +559,7 @@ function workMine(t){if(t&&typeof t==='object'){if(t.src==='cal'&&t.pri)return t
 function workOn(day){const W=DB.work,all=workItems();
  let L=all.filter(x=>x.d===day||(x.e&&x.d<=day&&day<=x.e));if(W.only&&workKw().length)L=L.filter(x=>workMine(x));
  return L.sort((a,b)=>(a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:(workMine(b)-workMine(a)))}
-function workLi(x,big,ed){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(wcLab(x.c))}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal${x.task?' tk':''}">${x.task?(x.ok?'✅':'☑️'):'📅'} ${esc(x.cn||'캘린더')}</span>`:''}<span${x.ok?' class="wk-done"':''}>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}${x.ed?' <span class="small wk-edm">(고침)</span>':''}</span>${ed&&(isT()||!DB.pin)?(x.ck?`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="이 사이트에서만 고치기" title="이 사이트에서만 고치기">✏️</button><button class="wk-cb wk-cx" type="button" data-chide="${esc(x.ck)}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (구글 캘린더는 그대로)">✕</button></span>`:x.src!=='cal'?`<span class="wk-ca"><button class="wk-cb wk-cx" type="button" data-shide="${esc(skey(x))}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (시트는 그대로)">✕</button></span>`:''):''}</li>`}
+function workLi(x,big,ed){const mine=workMine(x);return `<li class="wk-i${mine?' mine':''}">${x.c?`<span class="wk-c">${esc(wcLab(x.c))}</span>`:''}${x.sn?`<span class="wk-c sn">${esc(x.sn)}</span>`:''}${x.src==='pdf'?'<span class="wk-c pdf">PDF</span>':''}${x.src==='cal'?`<span class="wk-c cal${x.task?' tk':''}">${x.task?(x.ok?'✅':'☑️'):'📅'} ${esc(x.cn||'캘린더')}</span>`:''}<span${x.ok?' class="wk-done"':''}>${x.src==='cal'&&x.tm?`<b class="wk-tm">${x.tm}</b> `:''}${esc(x.t)}${x.e?` <span class="small">(~${+x.e.slice(5,7)}/${+x.e.slice(8)})</span>`:''}${big&&x.m?` <span class="small">· ${esc(x.m)}</span>`:''}${x.ed?' <span class="small wk-edm">(고침)</span>':''}</span>${ed&&(isT()||!DB.pin)?(x.ck?(x.own&&x.eid?`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="${gname(x)}에서 고치기" title="${gname(x)}에서 고치기">✏️</button><button class="wk-cb wk-cx" type="button" data-chide="${esc(x.ck)}" aria-label="지우기" title="${gname(x)}에서 지우기 또는 이 사이트에서만 숨기기">✕</button></span>`:`<span class="wk-ca"><button class="wk-cb" type="button" data-cedit="${esc(x.ck)}" aria-label="이 사이트에서만 고치기" title="이 사이트에서만 고치기">✏️</button><button class="wk-cb wk-cx" type="button" data-chide="${esc(x.ck)}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (구글 캘린더는 그대로)">✕</button></span>`):x.src!=='cal'?`<span class="wk-ca"><button class="wk-cb wk-cx" type="button" data-shide="${esc(skey(x))}" aria-label="이 사이트에서만 숨기기" title="이 사이트에서만 숨기기 (시트는 그대로)">✕</button></span>`:''):''}</li>`}
 function workHomeHTML(){const W=DB.work;if(W.home==='off'||!workLinked())return '';const L=workOn(ymd()),N=5;
  return `<div class="wk-home ${W.home==='all'?'':'t-only'}"><div class="wk-h">🗂️ 학교 일정 <button class="btn sm" data-open="work" type="button">자세히</button></div>
  ${L.length?`<ul class="wk-l">${L.slice(0,N).map(x=>workLi(x)).join('')}</ul>${L.length>N?`<div class="small">… ${L.length-N}개 더</div>`:''}`:`<div class="small">${WK.busy?'불러오는 중…':WK.err?esc(WK.err):'오늘은 적힌 일정이 없어요'}</div>`}</div>`}
@@ -627,13 +669,13 @@ app('work','teach','🗂️','내 업무 일정',b=>{
     <div class="row"><span class="small wk-cst">${WK.busy?'불러오는 중…':CT.err?'⚠️ '+esc(CT.err):C.cache.at?'✅ '+new Date(C.cache.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'에 읽음 · 일정 '+calItems().length+'개':''}</span>
      <button class="btn sm pri" id="crl" type="button">⟳ 새로 읽기</button>${Object.keys(C.hide).length?`<button class="btn sm" id="chu" type="button">숨긴 일정 ${Object.keys(C.hide).length}개 다시 보이기</button>`:''}${Object.keys(C.edit).length?`<button class="btn sm" id="ceu" type="button">고친 일정 ${Object.keys(C.edit).length}개 원래대로</button>`:''}<button class="btn sm" id="cdl" type="button">연결 끊기</button></div>`
    :`<div class="row"><button class="btn pri" id="cgo" type="button">📅 내 구글 캘린더 연결하기</button></div>`}
-   <div class="small">구글로 로그인해 <b>캘린더 보기</b>와 <b>할 일 보기</b>를 허락하면 2주 전부터 두 달 반 뒤까지의 일정과 할 일(동그라미가 붙은 것, 마감 날짜만)을 읽어 와요. <b>읽기만 하고 캘린더를 바꾸지 않아요.</b> '내 캘린더' 일정은 내 업무로, 휴일·공유 캘린더 일정은 학교 업무 쪽으로 보여요(내 낱말이 들면 내 업무).</div>
+   <div class="small">구글로 로그인해 <b>캘린더</b>와 <b>할 일</b> 허락을 하면 2주 전부터 두 달 반 뒤까지의 일정과 할 일(동그라미가 붙은 것, 마감 날짜만)을 읽어 와요. <b>내 캘린더·내 할 일만</b> 여기서 고치거나 지울 수 있고, 휴일·공유 캘린더는 읽기만 해요. '내 캘린더' 일정은 내 업무로, 휴일·공유 캘린더 일정은 학교 업무 쪽으로 보여요(내 낱말이 들면 내 업무).</div>
    <details><summary class="small" style="cursor:pointer">처음 연결할 때 · 알아 두기</summary><ol class="small wk-how">
-    <li>구글 창에서 계정을 고르고 <b>'Google Calendar의 모든 캘린더 보기'</b>와 <b>'Google Tasks의 할 일 보기'</b>에 체크한 뒤 계속을 눌러요.</li>
+    <li>구글 창에서 계정을 고르고 <b>캘린더 보기</b>·<b>캘린더 일정 보기·수정·삭제</b>·<b>Google Tasks의 할 일 만들기·수정·삭제</b>에 모두 체크한 뒤 계속을 눌러요.</li>
     <li><b>'Google에서 확인하지 않은 앱'</b> 화면이 나오면 <b>고급 → (안전하지 않음)으로 이동</b>을 눌러요. 캘린더 읽기는 구글 검토가 필요한 허락이라, 검토를 받기 전에는 이 화면이 나와요.</li>
     <li>로그인은 이 창에서 1시간 유지돼요. 지나면 읽어 둔 일정은 그대로 보이고, <b>⟳ 새로 읽기</b>를 누르면 다시 읽어요.</li>
     <li>여러 캘린더가 있으면 '보기'로 고를 수 있어요(처음에는 내 캘린더만 켜져 있어요).</li>
-    <li>일정 옆 <b>✏️</b>로 제목·시각·메모를, <b>✕</b>로 숨기기를 <b>이 사이트에서만</b> 할 수 있어요. 구글 캘린더는 그대로예요. 되돌리려면 위의 '다시 보이기'·'원래대로'.</li>
+    <li>칸 제목 옆 <b>편집</b>을 누르면 일정 옆에 <b>✏️</b>·<b>✕</b>가 나와요. <b>내 캘린더·내 할 일</b>은 ✏️로 고치면 구글에도 저장되고, ✕를 누르면 '구글에서 지우기'와 '이 사이트에서만 숨기기' 중에 골라요(지운 것은 되돌릴 수 없어요). 휴일·공유 캘린더는 이 사이트에서만 숨기거나 고쳐요. 학교 시트·PDF 일정은 바꾸지 않고 이 사이트에서만 숨겨요.</li>
     <li>일정은 <b>이 기기의 브라우저에만</b> 저장되고 어디로도 보내지 않아요. 구글 드라이브 저장을 켜도 캘린더 일정은 올리지 않아요.</li></ol></details></div>
   <div class="card t-only"><h3 style="margin:0">🔎 내 일정 고르기</h3>
    <div class="wk-set">
@@ -1677,7 +1719,7 @@ function route(){const id=location.hash.slice(1);if(id&&A[id])openApp(decodeURIC
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}
  {const sh=e.target.closest('[data-shide]');if(sh){e.preventDefault();e.stopPropagation();whideS()[sh.dataset.shide]=1;save();calRedraw();toast('이 사이트에서만 숨겼어요 (시트는 그대로예요)',2600);return}}
- {const ch=e.target.closest('[data-chide]'),ce=e.target.closest('[data-cedit]');if(ch){e.preventDefault();e.stopPropagation();calHide(ch.dataset.chide);return}if(ce){e.preventDefault();e.stopPropagation();calEdit(ce.dataset.cedit);return}}const o=e.target.closest('[data-open]');if(o){e.preventDefault();location.hash=o.dataset.open;return}
+ {const ch=e.target.closest('[data-chide]'),ce=e.target.closest('[data-cedit]');if(ch){e.preventDefault();e.stopPropagation();calDelAsk(ch.dataset.chide);return}if(ce){e.preventDefault();e.stopPropagation();calEditG(ce.dataset.cedit);return}}const o=e.target.closest('[data-open]');if(o){e.preventDefault();location.hash=o.dataset.open;return}
  const ed=e.target.closest('[data-edit]');if(ed){if(ed.dataset.edit==='notice')editText('오늘의 안내',DB.notice,v=>DB.notice=v);else editTodo()}});
 $('#wx').onclick=()=>{if(location.hash.length>1)location.hash='';else closeApp()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden){$('#modal').hidden=true;return}if(curApp)location.hash=''}});
@@ -1701,7 +1743,7 @@ applyMode();try{if(sessionStorage.getItem('hj-class-t')==='1'&&!DB.pin)document.
 if(PAGE==='work'&&!DB.pin)document.body.classList.add('teacher');
 if(isT()){$('#tb').textContent='🔓 선생님 모드 끄기';$('#tb').title='선생님 모드 끄기'}
 renderGroups();renderHome();tick();loadWx();route();
-loadWork().then(()=>{if(!curApp)renderHome()});setInterval(()=>loadWork().then(()=>{if(!curApp)renderHome()}),31*60e3);
+loadWork().then(()=>{if(!curApp)renderHome();calDelHash()});setInterval(()=>loadWork().then(()=>{if(!curApp)renderHome()}),31*60e3);
 $('#cloudc').onclick=()=>{tokOk()?syncNow(true):cloudConnect()};cloudUI();if(CL.on&&tokOk())syncNow();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});setInterval(()=>syncNow(),5*60e3);
 window.HJ={A,ORDER,DB:()=>DB};
