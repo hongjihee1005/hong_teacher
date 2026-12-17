@@ -400,6 +400,25 @@ h1,h2,h3,.disp,.bar .clock,.bar .date,.bar .date b,.chip.now,.chip.next,.chip.ti
 @media (max-width:640px){.cl-bento{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 <style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}@media print{.hj-contact a{border:0;padding:0}}</style>
+<style id="cls-win-refine">
+/* 앱 창(하위 페이지) 다듬기 (2026-12-17 선생님: '하위 페이지 디자인 수정, 알약 단추는 꼭 필요한 것 빼고 없애거나 다듬기')
+   - 모드 바꾸기(.tabs·뽑기 .pk-seg) → 한 판에 붙은 분할 단추(둥근 네모), 고른 칸만 흰 바탕
+   - 창 안 단추·이름표 → 알약 대신 둥근 네모, 테두리는 가늘게 / 창 위 막대 닫기·전체 화면도 둥근 네모 */
+html body #win>.wbar .btn{border-radius:10px}
+#win .wbody .tabs,#win .wbody .pk-seg{display:inline-flex;flex-wrap:wrap;align-self:flex-start;width:max-content;max-width:100%;gap:2px;padding:4px;margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+#win .wbody .pk-seg{align-self:center;justify-content:center}
+#win .wbody :is(.tabs,.pk-seg) .btn{border:0;background:transparent;border-radius:9px;min-height:40px;padding:.25rem 1rem;font-size:1rem;color:var(--soft);box-shadow:none}
+#win .wbody :is(.tabs,.pk-seg) .btn:hover{background:color-mix(in srgb,var(--paper) 55%,transparent);color:var(--ink)}
+#win .wbody :is(.tabs,.pk-seg) .btn.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(15,28,51,.14),0 0 0 1px var(--line)}
+#win .wbody .btn{border-radius:10px;border-width:1px}
+#win .wbody .btn.sm{border-radius:8px}
+#win .wbody .btn.big{border-radius:12px}
+#win .wbody .inp{border-radius:10px;border-width:1px}
+#win .wbody .card{border-width:1px;border-radius:16px}
+#win .wbody .chip,#win .wbody .lv,#win .wbody .pg-st,#win .wbody .wk-c,#win .wbody .dn-d0{border-radius:6px}
+.cl-h .cl-n{border-radius:6px}
+.toast{border-radius:12px}
+</style>
 </head><body class="mix">
 <!--HJTOP-->
 <main>
