@@ -1085,7 +1085,7 @@ app('dice','tool','🎲','주사위 · 룰렛 · 동전',b=>{
  let mode='d',n=1,ang=0,raf=0;const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
  const pips=v=>Array.from({length:9},(_,i)=>`<i class="${PIP[v].includes(i)?'d':''}"></i>`).join('');
  const ROT={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};let spin=0,tmo=0;
- const die=v=>{const [x,y]=ROT[v];return `<div class="d3" data-v="${v}"><div class="d3c" style="transform:rotateX(${x}deg) rotateY(${y}deg)">${[1,2,3,4,5,6].map(k=>`<div class="d3f f${k}">${pips(k)}</div>`).join('')}</div></div>`};
+ const die=v=>{const [x,y]=ROT[v];return `<div class="d3" data-v="${v}"><div class="d3c" style="transform:rotateX(${x}deg) rotateY(${y}deg)">${[1,2,3,4,5,6].map(k=>`<i class="d3k f${k}"></i>`).join('')}${[1,2,3,4,5,6].map(k=>`<div class="d3f f${k}">${pips(k)}</div>`).join('')}</div></div>`};
  const draw=()=>{cancelAnimationFrame(raf);b.innerHTML=`<div class="tabs">${[['d','🎲 주사위'],['r','🎡 룰렛'],['c','🪙 동전']].map(([k,t])=>`<button class="btn ${mode===k?'on':''}" data-m="${k}" type="button">${t}</button>`).join('')}</div><div class="center" id="st"></div>`;
   $$('[data-m]',b).forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});const st=$('#st',b);
   if(mode==='d'){clearTimeout(tmo);st.innerHTML=`<div class="row c d3row" id="ds">${Array.from({length:n},()=>die(1+rnd(6))).join('')}</div><div class="big" id="sm"></div>
@@ -1100,18 +1100,31 @@ app('dice','tool','🎲','주사위 · 룰렛 · 동전',b=>{
    $('#go',st).onclick=()=>{const c=$('#cn',st),v=rnd(2);spin++;clearTimeout(tmo);$('#cr',st).textContent='';c.classList.remove('toss');void c.offsetWidth;c.classList.add('toss');
     $('.c3c',c).style.transform=`rotateX(${360*(spin*5)+(v?0:180)}deg)`;beep([[700,.04],[0,.06],[900,.04]],.1);
     tmo=setTimeout(()=>{if(!st.isConnected)return;$('#cr',st).textContent=v?'앞면이 나왔어요!':'뒷면이 나왔어요!';beep([[520,.08]],.1)},1300)}}
-  else{const items=lines(DB.roulette);st.innerHTML=`<div style="position:relative"><canvas id="wh" width="440" height="440" style="width:min(440px,70vmin);height:min(440px,70vmin)"></canvas><div class="rl-pin" id="pin"></div></div>
-   <div class="big" id="rr"></div><div class="row c"><button class="btn big pri" id="go" type="button">🎡 돌리기</button><button class="btn" id="e" type="button">✏️ 칸 바꾸기</button></div>`;
-   const cv=$('#wh',st),x=cv.getContext('2d'),k=Math.max(1,items.length);
-   const paint=(hi=-1)=>{x.clearRect(0,0,440,440);x.beginPath();x.arc(220,220,218,0,7);x.fillStyle='#3b3f4a';x.fill();for(let i=0;i<k;i++){const a0=ang+i*2*Math.PI/k-Math.PI/2,a1=a0+2*Math.PI/k;x.beginPath();x.moveTo(220,220);x.arc(220,220,204,a0,a1);x.fillStyle='#fff';x.fill();x.fillStyle=PAL7[i%7];x.globalAlpha=hi<0||hi===i?(i%2?.8:1):.25;x.fill();x.globalAlpha=1;x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=2;x.stroke();
-    x.save();x.translate(220,220);x.rotate((a0+a1)/2);x.fillStyle='#fff';x.font='bold 24px Jua, sans-serif';x.textAlign='right';x.fillText((items[i]||'').slice(0,8),195,8);x.restore()}
-    for(let i=0;i<k;i++){const p=ang+i*2*Math.PI/k-Math.PI/2;x.beginPath();x.arc(220+211*Math.cos(p),220+211*Math.sin(p),4.5,0,7);x.fillStyle='#ffd43b';x.fill()}
-    const g=x.createRadialGradient(214,212,4,220,220,30);g.addColorStop(0,'#fff');g.addColorStop(1,'#cfd4dc');x.beginPath();x.arc(220,220,28,0,7);x.fillStyle=g;x.fill();x.strokeStyle='#3b3f4a';x.lineWidth=4;x.stroke()};paint();
+  else{const items=lines(DB.roulette);st.innerHTML=`<div class="rl"><canvas id="wh" width="900" height="900"></canvas><div class="rl-pin" id="pin"></div><button class="rl-hub" id="hub" type="button">GO</button></div>
+   <div class="rl-res" id="rr"></div><div class="row c"><button class="btn big pri" id="go" type="button">🎡 돌리기</button><button class="btn" id="e" type="button">✏️ 칸 바꾸기</button></div>`;
+   const cv=$('#wh',st),x=cv.getContext('2d'),k=Math.max(1,items.length),W=2*Math.PI/k,C=450,R=400,NB=24;let busy=0,lit=0;
+   const fs=k<=6?44:k<=8?40:k<=10?34:k<=12?30:26;
+   const paint=(hi=-1)=>{x.clearRect(0,0,900,900);
+    x.beginPath();x.arc(C,C,446,0,7);const rim=x.createLinearGradient(0,0,0,900);rim.addColorStop(0,'#4a5160');rim.addColorStop(1,'#22262e');x.fillStyle=rim;x.fill();
+    for(let i=0;i<k;i++){const a0=ang+i*W-Math.PI/2,a1=a0+W,dim=hi>=0&&hi!==i;x.beginPath();x.moveTo(C,C);x.arc(C,C,R,a0,a1);x.closePath();
+     const g=x.createRadialGradient(C,C,40,C,C,R);g.addColorStop(0,'#fff');g.addColorStop(.25,PAL7[i%7]);g.addColorStop(1,PAL7[i%7]);if(dim){x.fillStyle='#f1f3f5';x.fill()}x.fillStyle=g;x.globalAlpha=dim?.3:1;x.fill();
+     if(k%2===0&&i%2){x.fillStyle='rgba(0,0,0,.08)';x.fill()}x.globalAlpha=1;x.strokeStyle='#fff';x.lineWidth=3;x.stroke();
+     const m=(a0+a1)/2,left=Math.cos(m)<0,t=(items[i]||'').slice(0,10);x.save();x.translate(C,C);x.rotate(left?m+Math.PI:m);
+     let f=fs;x.font=`bold ${f}px Jua, sans-serif`;while(f>18&&x.measureText(t).width>R-110){f-=2;x.font=`bold ${f}px Jua, sans-serif`}
+     x.textAlign=left?'left':'right';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle=dim?'rgba(0,0,0,0)':'rgba(0,0,0,.25)';x.fillStyle=dim?'rgba(60,64,72,.55)':'#fff';
+     const px=left?-(R-30):R-30;x.strokeText(t,px,0);x.fillText(t,px,0);x.restore()}
+    if(hi>=0){const a0=ang+hi*W-Math.PI/2;x.beginPath();x.moveTo(C,C);x.arc(C,C,R,a0,a0+W);x.closePath();x.strokeStyle='#ffd43b';x.lineWidth=10;x.stroke()}
+    for(let j=0;j<NB;j++){const p=j*2*Math.PI/NB,on=busy?(j+lit)%2===0:hi>=0?(j+lit)%2===0:true;x.beginPath();x.arc(C+423*Math.cos(p),C+423*Math.sin(p),10,0,7);
+     x.fillStyle=on?'#ffe066':'#6b5a1e';x.shadowColor=on?'#ffd43b':'transparent';x.shadowBlur=on?18:0;x.fill();x.shadowBlur=0}};
+   paint();
    $('#e',st).onclick=()=>editText('룰렛 칸 (한 줄에 하나, 2~16개)',DB.roulette,v=>{DB.roulette=lines(v).slice(0,16).join('\n')});
-   $('#go',st).onclick=()=>{const t0=performance.now(),dur=3800,start=ang,spin=8*Math.PI+Math.random()*2*Math.PI;$('#rr',st).textContent='';
-    const pin=$('#pin',st);let last=Math.floor(ang/(2*Math.PI/k));
-    const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);ang=start+spin*e;paint();const s=Math.floor(ang/(2*Math.PI/k));if(s!==last){last=s;pin.classList.remove('tick');void pin.offsetWidth;pin.classList.add('tick');if(p<.97)beep([[1200,.012]],.04)}
-     if(p<1)raf=requestAnimationFrame(step);else{const a=((-ang)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const i=Math.floor(a/(2*Math.PI/k))%k;paint(i);$('#rr',st).textContent='👉 '+items[i];beep()}};raf=requestAnimationFrame(step)}}};
+   const go=()=>{if(busy||k<2)return;busy=1;const t0=performance.now(),dur=4800,start=ang,spin=10*Math.PI+Math.random()*2*Math.PI,rr=$('#rr',st);rr.classList.remove('pop');rr.textContent='';
+    const pin=$('#pin',st);let last=Math.floor(ang/W),lb=0;
+    const step=t=>{if(!st.isConnected)return;const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);ang=start+spin*e;if(t-lb>90){lb=t;lit++}paint();
+     const s=Math.floor(ang/W);if(s!==last){last=s;pin.classList.remove('tick');void pin.offsetWidth;pin.classList.add('tick');beep([[1100,.012]],.04)}
+     if(p<1)raf=requestAnimationFrame(step);else{busy=0;const a=((-ang)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),i=Math.floor(a/W)%k;paint(i);rr.textContent='🎉 '+items[i];void rr.offsetWidth;rr.classList.add('pop');beep();
+      let n2=0;const blink=()=>{if(!st.isConnected||busy||n2++>9)return;lit++;paint(i);setTimeout(blink,220)};setTimeout(blink,220)}};raf=requestAnimationFrame(step)};
+   $('#go',st).onclick=go;$('#hub',st).onclick=go}};
  draw();return ()=>cancelAnimationFrame(raf)});
 app('curtain','tool','🙈','화면 가리개',b=>{
  const draw=()=>{const L=lines(DB.curtain);b.innerHTML=`<div class="row"><button class="btn" id="all" type="button">👀 모두 열기</button><button class="btn" id="hide" type="button">🙈 모두 가리기</button><button class="btn" id="e" type="button">✏️ 내용 적기</button><button class="btn pri" id="bk" type="button">⬛ 화면 끄기 (선생님 보기)</button></div>
