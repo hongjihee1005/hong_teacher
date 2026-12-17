@@ -618,6 +618,16 @@ html body #win>.wbar .btn{border-radius:10px}
 #win .bd-tb.save{border:1px solid var(--line2);background:var(--paper)}
 #win .bd-tl .inp{min-height:38px;font-size:.95rem}
 #win .wbody.fill:has(> .bd-tl){gap:0}
+/* 선생님 설정 창: 칸·단추 작게(2026-12-17 선생님: '여기 메뉴 버튼이 너무 크다') */
+#win .set-w .card{padding:16px 18px;gap:10px}
+#win .set-w h3{font-size:1.08rem}
+#win .set-w .row{gap:8px}
+#win .set-w .inp{min-height:2.25rem;padding:.25rem .6rem;border-radius:9px;font-size:.95rem}
+#win .set-w textarea.inp{padding:.45rem .6rem}
+#win .set-w .btn:not(.big){min-height:2.25rem;padding:.2rem .8rem;border-radius:9px;font-size:.93rem;border-width:1px}
+#win .set-w .btn.sm{min-height:1.9rem;padding:.1rem .6rem;font-size:.85rem}
+#win .set-w .btn svg{width:16px;height:16px}
+#win .set-w .note{font-size:.85rem;padding:8px 12px}
 #win .gb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;align-content:start}
 #win .gb-t{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:clamp(84px,13vh,130px);padding:10px 8px;border-radius:14px;border:2px solid color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 8%,var(--paper));color:var(--ink);cursor:pointer;transition:transform .08s}
 #win .gb-t:active{transform:scale(.97)}
@@ -5063,6 +5073,7 @@ app('prog','teach','📊','교과 진도표',b=>{
 app('settings','teach','⚙️','선생님 설정',b=>{
  const n=DB.neis;
  /* 학교 고르기 등으로 다시 그려도 아직 저장하지 않은 칸(제목·명단·비밀번호·학년·반 …)은 그대로 둠(2026-12-10 — 고르면 적던 명단이 사라지던 것) */
+ b.classList.add('set-w');/* (2026-12-17 선생님: '메뉴 버튼이 너무 크다') 설정 창은 칸·단추를 작게 — CSS #win .set-w */
  const KEEP=['ti','rst','pn','gr','cl','ky','ln','la','lo','rsu','wq','sq','clsNew'];
  const draw=()=>{const kept={},hd={};if(b.querySelector('#sv')){KEEP.forEach(k=>{const e=b.querySelector('#'+k);if(e)kept[k]=e.value});$$('[data-hd]',b).forEach(x=>hd[x.dataset.hd]=x.checked)}
   draw0();Object.entries(kept).forEach(([k,v])=>{const e=b.querySelector('#'+k);if(e&&e.value!==v){e.value=v;if(k==='rst')e.dispatchEvent(new Event('input'))}});$$('[data-hd]',b).forEach(x=>{if(x.dataset.hd in hd)x.checked=hd[x.dataset.hd]})};
@@ -5268,7 +5279,9 @@ var top=document.querySelector('.hj-top');if(!top)return;
    if(!(window.crypto&&crypto.subtle)){er.textContent='이 화면에서는 켤 수 없어요(인터넷 주소로 열어 주세요).';return}
    sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})})})();
 var dds=[].slice.call(top.querySelectorAll('.hj-ddb')),mb=top.querySelector('.hj-mbtn');
-function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!o}
+/* 펼친 메뉴가 화면 밖으로 나가면 안으로 당김(2026-12-17 선생님: '업무 하위 메뉴가 창 밖으로 나온다') */
+function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');var m=document.getElementById(b.getAttribute('aria-controls'));m.hidden=!o;m.style.translate='';
+ if(o&&!top.classList.contains('open')){var r=m.getBoundingClientRect(),W=document.documentElement.clientWidth,d=r.right>W-12?W-12-r.right:r.left<12?12-r.left:0;if(d)m.style.translate=Math.round(d)+'px 0'}}
 function closeAll(ex){dds.forEach(function(b){if(b!==ex)setDD(b,false)})}
 function setM(o){top.classList.toggle('open',o);if(mb){mb.setAttribute('aria-expanded',o?'true':'false');mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')}}
 dds.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')!=='true';closeAll(b);setDD(b,o)})});

@@ -71,7 +71,9 @@ var top=document.querySelector('.hj-top');if(!top)return;
    if(!(window.crypto&&crypto.subtle)){er.textContent='이 화면에서는 켤 수 없어요(인터넷 주소로 열어 주세요).';return}
    sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})})})();
 var dds=[].slice.call(top.querySelectorAll('.hj-ddb')),mb=top.querySelector('.hj-mbtn');
-function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!o}
+/* 펼친 메뉴가 화면 밖으로 나가면 안으로 당김(2026-12-17 선생님: '업무 하위 메뉴가 창 밖으로 나온다') */
+function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');var m=document.getElementById(b.getAttribute('aria-controls'));m.hidden=!o;m.style.translate='';
+ if(o&&!top.classList.contains('open')){var r=m.getBoundingClientRect(),W=document.documentElement.clientWidth,d=r.right>W-12?W-12-r.right:r.left<12?12-r.left:0;if(d)m.style.translate=Math.round(d)+'px 0'}}
 function closeAll(ex){dds.forEach(function(b){if(b!==ex)setDD(b,false)})}
 function setM(o){top.classList.toggle('open',o);if(mb){mb.setAttribute('aria-expanded',o?'true':'false');mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')}}
 dds.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')!=='true';closeAll(b);setDD(b,o)})});

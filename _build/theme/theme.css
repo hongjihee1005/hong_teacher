@@ -552,6 +552,8 @@ html .hj-ddm:not(.hj-ddm-g){grid-template-columns:1fr;width:236px;left:0;transfo
 html .hj-ddm:not(.hj-ddm-g) a{justify-content:flex-start;background:none;border-color:transparent}
 html .hj-ddm:not(.hj-ddm-g) a:hover{background:var(--bg2)}
 html .hj-ddm:not(.hj-ddm-g) a[aria-current]{background:var(--bg2);color:var(--ink);border-color:transparent}
+/* 맨 오른쪽 '업무' 펼침은 오른쪽 끝에 맞춤(2026-12-17, 창 밖으로 나가던 것) */
+html .hj-gnav>.hj-dd:last-child .hj-ddm{left:auto;right:0;transform:none}
 @media (max-width:1000px){html .hj-top.open .hj-ddm:not(.hj-ddm-g){grid-template-columns:repeat(3,minmax(0,1fr))}
  html .hj-top.open .hj-ddm:not(.hj-ddm-g) a{justify-content:center;background:var(--bg);border-color:var(--line)}
  html .hj-top.open .hj-dd+.hj-dd::before{content:"교실 도구";display:block;font-size:13px;font-weight:700;color:var(--soft);margin:6px 2px 6px}

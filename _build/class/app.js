@@ -1705,6 +1705,7 @@ app('prog','teach','📊','교과 진도표',b=>{
 app('settings','teach','⚙️','선생님 설정',b=>{
  const n=DB.neis;
  /* 학교 고르기 등으로 다시 그려도 아직 저장하지 않은 칸(제목·명단·비밀번호·학년·반 …)은 그대로 둠(2026-12-10 — 고르면 적던 명단이 사라지던 것) */
+ b.classList.add('set-w');/* (2026-12-17 선생님: '메뉴 버튼이 너무 크다') 설정 창은 칸·단추를 작게 — CSS #win .set-w */
  const KEEP=['ti','rst','pn','gr','cl','ky','ln','la','lo','rsu','wq','sq','clsNew'];
  const draw=()=>{const kept={},hd={};if(b.querySelector('#sv')){KEEP.forEach(k=>{const e=b.querySelector('#'+k);if(e)kept[k]=e.value});$$('[data-hd]',b).forEach(x=>hd[x.dataset.hd]=x.checked)}
   draw0();Object.entries(kept).forEach(([k,v])=>{const e=b.querySelector('#'+k);if(e&&e.value!==v){e.value=v;if(k==='rst')e.dispatchEvent(new Event('input'))}});$$('[data-hd]',b).forEach(x=>{if(x.dataset.hd in hd)x.checked=hd[x.dataset.hd]})};
