@@ -90,6 +90,19 @@
   }
   function txH(q) {   // 글 문제: 어절(띄어쓰기) 단위로 묶어 낱말 가운데서 줄이 바뀌지 않게 — '10권을'처럼 수와 뒤에 붙는 말도 한 덩어리 (2026-12-17 선생님: 문제 문장이 중간에서 끊김)
     // 문장이 둘 이상이면 문장마다 새 줄에서 시작, '남은 것은'·'몇 분의 몇'처럼 뜻이 붙어 있는 말은 한 줄에 둡니다.
+    // 보기 고르기 문제(①②③…)는 머리말 한 줄 + 번호와 보기를 한 덩어리씩 — 번호가 줄 끝에 홀로 떨어지지 않게
+    var mi = q.map(function (t) { return typeof t === 'string' && /^\s*[①-⑤]\s*$/.test(t) });
+    if (mi.indexOf(true) >= 0) {
+      var head = q.slice(0, mi.indexOf(true)), its = [];
+      q.forEach(function (t, i) {
+        if (i < head.length) return;
+        if (mi[i]) { its.push('<span class="mg-tx mg-pkm">' + t.trim() + '</span>'); return }
+        var x = typeof t === 'string' ? (t.trim() ? '<span class="mg-tx">' + esc(t.trim()) + '</span>' : '') : tokH(t);
+        its[its.length - 1] += x;
+      });
+      return (head.length ? '<span class="mg-pkh">' + txH(head) + '</span>' : '') +
+        '<span class="mg-pkg">' + its.map(function (x) { return '<span class="mg-pki">' + x + '</span>' }).join('') + '</span>';
+    }
     var ws = [], h = '', raw = '';
     function flush() { if (h) ws.push({ h: '<span class="mg-w">' + h + '</span>', r: raw }); h = ''; raw = '' }
     q.forEach(function (t) {
@@ -107,7 +120,7 @@
     function qOpen(s) { return (s.match(/['"‘’“”]/g) || []).length % 2 === 1 }
     ws.forEach(function (w) {
       var last = ph[ph.length - 1];
-      if (last && !w.fig && !last.fig && (qOpen(last.r) || /^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
+      if (last && !w.fig && !last.fig && (qOpen(last.r) || /^(것|수|때)(은|는|이|가|을|를|도|와|과|의|에|에는|만|으로|로)?[.?!,]?$/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
       else ph.push({ h: w.h, r: w.r, fig: w.fig });
     });
     var figs = '', sens = [[]];

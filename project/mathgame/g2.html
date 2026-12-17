@@ -851,6 +851,10 @@ html.hs-e:not(#hsz):not(#sdz) .hs-ebar nav.hs-egnav a[aria-current="page"]{backg
 }
 /* 게임 화면은 어두운 화면에서도 밝은 바탕 그대로라 그림 선도 밝은 화면과 같은 색으로(2026-12-17) */
 .mg-stage .mg-fig{color:#2A221C}
+/* 보기 고르기 글 문제: 머리말 한 줄, 번호+보기는 한 덩어리로 줄 맞춰(2026-12-17) */
+.mg-q.tx .mg-pkh{display:block}
+.mg-q.tx .mg-pkg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em .8em;margin-top:.12em}
+.mg-q.tx .mg-pki{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap}
 /* ── 혼자 빙고·빙고 대결 (2026-12-07) ── */
 .mg-bingo-bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,#FFF0F5,#FFD3E1 60%,#F9B9CF)}
 .mg-bingo-bg.duel{background:linear-gradient(90deg,#D6E9FF 0 50%,#FFE0E0 50% 100%)}
@@ -4600,6 +4604,19 @@ window.MG={"g":2,"units":[{"id":"u1","nm":"받아올림이 있는 덧셈","k":["
   }
   function txH(q) {   // 글 문제: 어절(띄어쓰기) 단위로 묶어 낱말 가운데서 줄이 바뀌지 않게 — '10권을'처럼 수와 뒤에 붙는 말도 한 덩어리 (2026-12-17 선생님: 문제 문장이 중간에서 끊김)
     // 문장이 둘 이상이면 문장마다 새 줄에서 시작, '남은 것은'·'몇 분의 몇'처럼 뜻이 붙어 있는 말은 한 줄에 둡니다.
+    // 보기 고르기 문제(①②③…)는 머리말 한 줄 + 번호와 보기를 한 덩어리씩 — 번호가 줄 끝에 홀로 떨어지지 않게
+    var mi = q.map(function (t) { return typeof t === 'string' && /^\s*[①-⑤]\s*$/.test(t) });
+    if (mi.indexOf(true) >= 0) {
+      var head = q.slice(0, mi.indexOf(true)), its = [];
+      q.forEach(function (t, i) {
+        if (i < head.length) return;
+        if (mi[i]) { its.push('<span class="mg-tx mg-pkm">' + t.trim() + '</span>'); return }
+        var x = typeof t === 'string' ? (t.trim() ? '<span class="mg-tx">' + esc(t.trim()) + '</span>' : '') : tokH(t);
+        its[its.length - 1] += x;
+      });
+      return (head.length ? '<span class="mg-pkh">' + txH(head) + '</span>' : '') +
+        '<span class="mg-pkg">' + its.map(function (x) { return '<span class="mg-pki">' + x + '</span>' }).join('') + '</span>';
+    }
     var ws = [], h = '', raw = '';
     function flush() { if (h) ws.push({ h: '<span class="mg-w">' + h + '</span>', r: raw }); h = ''; raw = '' }
     q.forEach(function (t) {
@@ -4617,7 +4634,7 @@ window.MG={"g":2,"units":[{"id":"u1","nm":"받아올림이 있는 덧셈","k":["
     function qOpen(s) { return (s.match(/['"‘’“”]/g) || []).length % 2 === 1 }
     ws.forEach(function (w) {
       var last = ph[ph.length - 1];
-      if (last && !w.fig && !last.fig && (qOpen(last.r) || /^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
+      if (last && !w.fig && !last.fig && (qOpen(last.r) || /^(것|수|때)(은|는|이|가|을|를|도|와|과|의|에|에는|만|으로|로)?[.?!,]?$/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
       else ph.push({ h: w.h, r: w.r, fig: w.fig });
     });
     var figs = '', sens = [[]];
