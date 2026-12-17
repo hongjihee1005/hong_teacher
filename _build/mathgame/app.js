@@ -102,17 +102,18 @@
       });
     });
     flush();
-    // 붙여 둘 말: 앞말에 붙는 '것·수·때', 뒷말과 붙는 '몇'
+    // 붙여 둘 말: 앞말에 붙는 '것·수·때', 뒷말과 붙는 '몇', 따옴표 안의 말('구분의 사')
     var ph = [];
+    function qOpen(s) { return (s.match(/['"‘’“”]/g) || []).length % 2 === 1 }
     ws.forEach(function (w) {
       var last = ph[ph.length - 1];
-      if (last && !w.fig && !last.fig && (/^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
+      if (last && !w.fig && !last.fig && (qOpen(last.r) || /^(것|수|때)/.test(w.r) || /^(몇|분의)$/.test(last.r.split(' ').pop()))) { last.h += ' ' + w.h; last.r += ' ' + w.r }
       else ph.push({ h: w.h, r: w.r, fig: w.fig });
     });
     var figs = '', sens = [[]];
     ph.forEach(function (w, i) {
       if (w.fig) { figs += w.h; return }
-      sens[sens.length - 1].push(w.h.indexOf(' ') > 0 ? '<span class="mg-ph">' + w.h + '</span>' : w.h);
+      sens[sens.length - 1].push(w.r.indexOf(' ') > 0 ? '<span class="mg-ph">' + w.h + '</span>' : w.h);
       if (/[.?!]$/.test(w.r) && i < ph.length - 1) sens.push([]);
     });
     if (sens.length < 2) return figs + sens[0].join(' ');
