@@ -1083,24 +1083,35 @@ app('vote','tool','🗳️','투표 · 의견 모으기',b=>{
   $('#rs',b).onclick=()=>{V.cnt=V.opts.map(()=>0);V.show=false;save();draw()}};draw()});
 app('dice','tool','🎲','주사위 · 룰렛 · 동전',b=>{
  let mode='d',n=1,ang=0,raf=0;const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
- const face=v=>`<div class="dice">${Array.from({length:9},(_,i)=>`<i class="${PIP[v].includes(i)?'d':''}"></i>`).join('')}</div>`;
+ const pips=v=>Array.from({length:9},(_,i)=>`<i class="${PIP[v].includes(i)?'d':''}"></i>`).join('');
+ const ROT={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};let spin=0,tmo=0;
+ const die=v=>{const [x,y]=ROT[v];return `<div class="d3" data-v="${v}"><div class="d3c" style="transform:rotateX(${x}deg) rotateY(${y}deg)">${[1,2,3,4,5,6].map(k=>`<div class="d3f f${k}">${pips(k)}</div>`).join('')}</div></div>`};
  const draw=()=>{cancelAnimationFrame(raf);b.innerHTML=`<div class="tabs">${[['d','🎲 주사위'],['r','🎡 룰렛'],['c','🪙 동전']].map(([k,t])=>`<button class="btn ${mode===k?'on':''}" data-m="${k}" type="button">${t}</button>`).join('')}</div><div class="center" id="st"></div>`;
   $$('[data-m]',b).forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});const st=$('#st',b);
-  if(mode==='d'){st.innerHTML=`<div class="row c" id="ds">${Array.from({length:n},()=>face(1+rnd(6))).join('')}</div><div class="big" id="sm"></div>
+  if(mode==='d'){clearTimeout(tmo);st.innerHTML=`<div class="row c d3row" id="ds">${Array.from({length:n},()=>die(1+rnd(6))).join('')}</div><div class="big" id="sm"></div>
    <div class="row c"><button class="btn big pri" id="go" type="button">🎲 굴리기</button>${[1,2,3].map(k=>`<button class="btn ${n===k?'on':''}" data-n="${k}" type="button">${k}개</button>`).join('')}</div>`;
    $$('[data-n]',st).forEach(x=>x.onclick=()=>{n=+x.dataset.n;draw()});
-   $('#go',st).onclick=()=>{const v=Array.from({length:n},()=>1+rnd(6));$('#ds',st).innerHTML=v.map(face).join('');$$('.dice',st).forEach(d=>d.classList.add('roll'));beep([[300,.05],[0,.05],[400,.05],[0,.05],[600,.1]],.12);$('#sm',st).textContent=n>1?'합: '+v.reduce((a,c)=>a+c,0):''}}
-  else if(mode==='c'){st.innerHTML=`<div class="coin" id="cn">앞</div><div class="big" id="cr"></div><button class="btn big pri" id="go" type="button">🪙 던지기</button>`;
-   $('#go',st).onclick=()=>{const c=$('#cn',st);c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');const v=rnd(2);setTimeout(()=>{c.textContent=v?'앞':'뒤';$('#cr',st).textContent=v?'앞면이 나왔어요!':'뒷면이 나왔어요!'},900)}}
-  else{const items=lines(DB.roulette);st.innerHTML=`<div style="position:relative"><canvas id="wh" width="440" height="440" style="width:min(440px,70vmin);height:min(440px,70vmin)"></canvas><div style="position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:2.4rem">🔻</div></div>
+   $('#go',st).onclick=()=>{const v=Array.from({length:n},()=>1+rnd(6));spin++;clearTimeout(tmo);$('#sm',st).textContent='';
+    $$('.d3',st).forEach((d,i)=>{const [x,y]=ROT[v[i]],c=$('.d3c',d);d.dataset.v=v[i];d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');
+     c.style.transform=`rotateX(${x+360*(spin*2+rnd(2))}deg) rotateY(${y+360*(spin*2+rnd(2))}deg) rotateZ(${360*(spin%2)}deg)`});
+    beep([[300,.05],[0,.05],[400,.05],[0,.05],[600,.1]],.12);
+    tmo=setTimeout(()=>{if(!st.isConnected)return;$('#sm',st).textContent=n>1?'합: '+v.reduce((a,c)=>a+c,0):v[0]+'!'},1150)}}
+  else if(mode==='c'){clearTimeout(tmo);st.innerHTML=`<div class="c3" id="cn"><div class="c3c">${[-3,-2,-1,0,1,2,3].map(z=>`<i class="c3e" style="--z:${z}"></i>`).join('')}<div class="c3f">앞</div><div class="c3f bk">뒤</div></div></div><div class="big" id="cr"></div><button class="btn big pri" id="go" type="button">🪙 던지기</button>`;
+   $('#go',st).onclick=()=>{const c=$('#cn',st),v=rnd(2);spin++;clearTimeout(tmo);$('#cr',st).textContent='';c.classList.remove('toss');void c.offsetWidth;c.classList.add('toss');
+    $('.c3c',c).style.transform=`rotateX(${360*(spin*5)+(v?0:180)}deg)`;beep([[700,.04],[0,.06],[900,.04]],.1);
+    tmo=setTimeout(()=>{if(!st.isConnected)return;$('#cr',st).textContent=v?'앞면이 나왔어요!':'뒷면이 나왔어요!';beep([[520,.08]],.1)},1300)}}
+  else{const items=lines(DB.roulette);st.innerHTML=`<div style="position:relative"><canvas id="wh" width="440" height="440" style="width:min(440px,70vmin);height:min(440px,70vmin)"></canvas><div class="rl-pin" id="pin"></div></div>
    <div class="big" id="rr"></div><div class="row c"><button class="btn big pri" id="go" type="button">🎡 돌리기</button><button class="btn" id="e" type="button">✏️ 칸 바꾸기</button></div>`;
    const cv=$('#wh',st),x=cv.getContext('2d'),k=Math.max(1,items.length);
-   const paint=()=>{x.clearRect(0,0,440,440);for(let i=0;i<k;i++){const a0=ang+i*2*Math.PI/k-Math.PI/2,a1=a0+2*Math.PI/k;x.beginPath();x.moveTo(220,220);x.arc(220,220,210,a0,a1);x.fillStyle=PAL7[i%7];x.globalAlpha=i%2?.75:1;x.fill();x.globalAlpha=1;
+   const paint=(hi=-1)=>{x.clearRect(0,0,440,440);x.beginPath();x.arc(220,220,218,0,7);x.fillStyle='#3b3f4a';x.fill();for(let i=0;i<k;i++){const a0=ang+i*2*Math.PI/k-Math.PI/2,a1=a0+2*Math.PI/k;x.beginPath();x.moveTo(220,220);x.arc(220,220,204,a0,a1);x.fillStyle='#fff';x.fill();x.fillStyle=PAL7[i%7];x.globalAlpha=hi<0||hi===i?(i%2?.8:1):.25;x.fill();x.globalAlpha=1;x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=2;x.stroke();
     x.save();x.translate(220,220);x.rotate((a0+a1)/2);x.fillStyle='#fff';x.font='bold 24px Jua, sans-serif';x.textAlign='right';x.fillText((items[i]||'').slice(0,8),195,8);x.restore()}
-    x.beginPath();x.arc(220,220,24,0,7);x.fillStyle='#fff';x.fill()};paint();
+    for(let i=0;i<k;i++){const p=ang+i*2*Math.PI/k-Math.PI/2;x.beginPath();x.arc(220+211*Math.cos(p),220+211*Math.sin(p),4.5,0,7);x.fillStyle='#ffd43b';x.fill()}
+    const g=x.createRadialGradient(214,212,4,220,220,30);g.addColorStop(0,'#fff');g.addColorStop(1,'#cfd4dc');x.beginPath();x.arc(220,220,28,0,7);x.fillStyle=g;x.fill();x.strokeStyle='#3b3f4a';x.lineWidth=4;x.stroke()};paint();
    $('#e',st).onclick=()=>editText('룰렛 칸 (한 줄에 하나, 2~16개)',DB.roulette,v=>{DB.roulette=lines(v).slice(0,16).join('\n')});
    $('#go',st).onclick=()=>{const t0=performance.now(),dur=3800,start=ang,spin=8*Math.PI+Math.random()*2*Math.PI;$('#rr',st).textContent='';
-    const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);ang=start+spin*e;paint();if(p<1)raf=requestAnimationFrame(step);else{const a=((-ang)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const i=Math.floor(a/(2*Math.PI/k))%k;$('#rr',st).textContent='👉 '+items[i];beep()}};raf=requestAnimationFrame(step)}}};
+    const pin=$('#pin',st);let last=Math.floor(ang/(2*Math.PI/k));
+    const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);ang=start+spin*e;paint();const s=Math.floor(ang/(2*Math.PI/k));if(s!==last){last=s;pin.classList.remove('tick');void pin.offsetWidth;pin.classList.add('tick');if(p<.97)beep([[1200,.012]],.04)}
+     if(p<1)raf=requestAnimationFrame(step);else{const a=((-ang)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const i=Math.floor(a/(2*Math.PI/k))%k;paint(i);$('#rr',st).textContent='👉 '+items[i];beep()}};raf=requestAnimationFrame(step)}}};
  draw();return ()=>cancelAnimationFrame(raf)});
 app('curtain','tool','🙈','화면 가리개',b=>{
  const draw=()=>{const L=lines(DB.curtain);b.innerHTML=`<div class="row"><button class="btn" id="all" type="button">👀 모두 열기</button><button class="btn" id="hide" type="button">🙈 모두 가리기</button><button class="btn" id="e" type="button">✏️ 내용 적기</button><button class="btn pri" id="bk" type="button">⬛ 화면 끄기 (선생님 보기)</button></div>
