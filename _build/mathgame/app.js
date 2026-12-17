@@ -88,8 +88,23 @@
     if (t.k === 'b') return '<span class="mg-blank" aria-label="빈칸">?</span>';
     return '';
   }
+  function txH(q) {   // 글 문제: 어절(띄어쓰기) 단위로 묶어 낱말 가운데서 줄이 바뀌지 않게 — '10권을'처럼 수와 뒤에 붙는 말도 한 덩어리 (2026-12-17 선생님: 문제 문장이 중간에서 끊김)
+    var out = [], w = '';
+    function flush() { if (w) out.push('<span class="mg-w">' + w + '</span>'); w = '' }
+    q.forEach(function (t) {
+      if (typeof t !== 'string' || t === '○') { w += tokH(t); return }
+      if (/^[+−×÷=()]$/.test(t)) { flush(); out.push(tokH(t)); return }
+      t.replace(/쓰세요\./, '고르세요.').split(/(\s+)/).forEach(function (x) {
+        if (!x) return;
+        if (/^\s+$/.test(x)) flush(); else w += '<span class="mg-tx">' + esc(x) + '</span>';
+      });
+    });
+    flush();
+    return out.join(' ');
+  }
   function qH(p) {
-    var q = p.txt || p.q, h = q.map(tokH).join(''), hasB = q.some(function (t) { return t === '○' || (t && t.k === 'b') });
+    if (p.txt) return '<span class="mg-q tx">' + txH(p.txt) + '</span>';
+    var q = p.q, h = q.map(tokH).join(''), hasB = q.some(function (t) { return t === '○' || (t && t.k === 'b') });
     if (!hasB && !p.txt) h += (q[q.length - 1] === '=' ? '' : tokH('=')) + '<span class="mg-blank">?</span>';
     return '<span class="mg-q' + (p.txt ? ' tx' : '') + '">' + h + '</span>';
   }
@@ -172,19 +187,26 @@
     var m = (u.sem || '').match(/[12]학기/g);
     return m && m.length === 1 ? m[0] : '';
   }
-  function drawUnits() {   // 학기가 있는 학년(3~6)은 1학기·2학기·더 해 보기 줄로 나눔(2026-12-16), 1·2학년은 한 줄
+  var TABS = [['1학기', '1학기'], ['2학기', '2학기'], ['', '더 해 보기']], semTab = null;   // 학기 고르기 막대(2026-12-17)
+  function drawUnits() {   // 3~6학년: 학기 고르기 막대 + 그 학기 단원 한 줄 + 모두 섞기(2026-12-17, 줄 수 줄이기). 1·2학년은 한 줄. 넓은 화면 왼쪽 메뉴바는 학기별 묶음 그대로
     var byRow = units.some(function (u) { return semOf(u) });
     $('mgUnits').classList.toggle('rows', byRow);
-    $('mgUnits').innerHTML = !byRow ? units.map(function (u) {
-      return unitBtn(u, u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : ''));
-    }).join('') : [['1학기'], ['2학기'], ['', '더 해 보기']].map(function (r) {
-      var us = units.filter(function (u) { return semOf(u) === r[0] });
-      if (!us.length) return '';
-      return '<div class="mg-urow"><span class="mg-ulab">' + (r[1] || r[0]) + '</span><div class="mg-uits">' + us.map(function (u) {
-        var n = r[0] && (u.sem.match(/(\d+)단원/) || [])[1];
-        return unitBtn(u, n ? n + '단원' : u.id === 'all' ? '' : (u.ss || u.sem));
-      }).join('') + '</div></div>';
-    }).join('');
+    if (!byRow) {
+      $('mgUnits').innerHTML = units.map(function (u) { return unitBtn(u, u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : '')) }).join('');
+    } else {
+      var tabs = TABS.filter(function (r) { return units.some(function (u) { return u.id !== 'all' && semOf(u) === r[0] }) });
+      var selT = uSel.id === 'all' ? null : semOf(uSel);
+      if (semTab === null || !tabs.some(function (r) { return r[0] === semTab })) semTab = selT !== null ? selT : tabs[0][0];
+      $('mgUnits').innerHTML = '<span class="mg-seg" role="group" aria-label="학기">' + tabs.map(function (r) {
+        return '<button type="button" class="mg-segb' + (r[0] === selT ? ' has' : '') + '" data-stab="' + r[0] + '" aria-pressed="' + (r[0] === semTab) + '">' + r[1] + '</button>';
+      }).join('') + '</span>' + tabs.map(function (r) {
+        var us = units.filter(function (u) { return u.id !== 'all' && semOf(u) === r[0] });
+        return '<div class="mg-urow' + (r[0] === semTab ? ' on' : '') + '"><span class="mg-ulab">' + r[1] + '</span><div class="mg-uits">' + us.map(function (u) {
+          var n = r[0] && (u.sem.match(/(\d+)단원/) || [])[1];
+          return unitBtn(u, n ? n + '단원' : (u.ss || u.sem));
+        }).join('') + '</div></div>';
+      }).join('') + '<span class="mg-uall">' + unitBtn(ALL, '') + '</span>';
+    }
     var nOn = uSel.k.filter(function (k) { return kOn[k] }).length;
     $('mgSkills').classList.toggle('open', skOpen);
     $('mgSkills').innerHTML = '<p class="mg-sk-h"><b>' + esc((uSel.sem ? uSel.sem + ' ' : uSel.id === 'all' ? D.g + '학년 ' : '') + uSel.nm) + '</b><span class="mg-skn">계산 ' + (nOn < uSel.k.length ? nOn + ' / ' : '') + uSel.k.length + '가지</span><button type="button" class="mg-skt" aria-expanded="' + skOpen + '">' + (skOpen ? '접기' : '계산 고르기') + '</button></p><div class="mg-chips">' + uSel.k.map(function (k) {
@@ -194,9 +216,9 @@
     }).join('') + '</div>';
   }
   function drawLvs() {
-    $('mgLvs').innerHTML = '<span class="mg-lvh">난이도</span>' + MGC.LVS.map(function (x) {
-      return '<button type="button" class="mg-lv mg-lv-' + x.id + '" data-lv="' + x.id + '" aria-pressed="' + (x.id === lvSel) + '" title="' + x.de + '">' + x.nm + '</button>';
-    }).join('') + '<small class="mg-lvd">' + MGC.LVS.filter(function (x) { return x.id === lvSel })[0].de + '</small>';
+    $('mgLvs').innerHTML = '<span class="mg-lvh">난이도</span><span class="mg-seg">' + MGC.LVS.map(function (x) {
+      return '<button type="button" class="mg-segb mg-lv mg-lv-' + x.id + '" data-lv="' + x.id + '" aria-pressed="' + (x.id === lvSel) + '" title="' + x.de + '">' + x.nm + '</button>';
+    }).join('') + '</span><small class="mg-lvd">' + MGC.LVS.filter(function (x) { return x.id === lvSel })[0].de + '</small>';
   }
   /*@EXTRA_META@*/   // build.py가 games/*.meta.js(GAMES·GBY·THUMB에 더하기)를 여기 넣음 (2026-12-07)
   function pl(x) { return x.pl[0] === x.pl[1] ? x.pl[0] + '명' : x.pl[0] + '~' + x.pl[1] + '명' }
@@ -219,6 +241,7 @@
   }
   function remember() { last[D.g] = { u: uSel.id, k: kList().length < uSel.k.length ? kList() : [], game: gSel, np: nPl, lv: lvSel }; save(KEY + '-last', last) }
   $('mgUnits').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-stab]'); if (t) { semTab = t.dataset.stab; drawUnits(); return }
     var b = e.target.closest('.mg-unit'); if (!b) return;
     uSel = units.filter(function (u) { return u.id === b.dataset.u })[0]; resetK(); drawUnits(); drawGames(); remember();
   });
@@ -241,7 +264,7 @@
     var m = /^#(u\d+|all)(?:-(\w+))?$/.exec(location.hash); if (!m) return;
     var u = units.filter(function (x) { return x.id === m[1] })[0]; if (u) { uSel = u; resetK() }
     if (m[2] && GBY[m[2]]) gSel = m[2];
-    drawUnits(); drawGames();
+    semTab = null; drawUnits(); drawGames();
   }
   drawUnits(); drawLvs(); drawGames(); fromHash(); window.addEventListener('hashchange', fromHash);
 
@@ -261,16 +284,16 @@
     el.addEventListener('pointerdown', function (e) { if (e.button > 0) return; e.preventDefault(); el._pt = Date.now(); fn(e) });
     el.addEventListener('click', function (e) { if (Date.now() - (el._pt || 0) < 700) return; fn(e) });
   }
-  function hud(game) {
+  function hud(game) {   // 위 막대(2026-12-17 선생님: 알약이 많고 모두 알약이라 별로) — 숫자는 한 칸(점수·연속·레벨·시간), 단추는 한 묶음(멈춤·전체 화면·소리·그만)
     var one = !GBY[game].two;
-    return '<div class="mg-hud">' +
-      '<button type="button" class="mg-hb" data-a="quit" aria-label="그만하기">' + ICO.x + '</button>' +
-      '<button type="button" class="mg-hb" data-a="pause" aria-label="잠깐 멈추기">' + ICO.pause + '</button>' +
-      (one ? '<span class="mg-pill mg-score"><small>점수</small><b id="mgScore">0</b></span><span class="mg-pill mg-combo" id="mgComboP"><small>연속</small><b id="mgCombo">0</b></span><span class="mg-pill"><small>레벨</small><b id="mgLv">1</b></span>' : '<span class="mg-pill"><b class="mg-hud-t">' + esc(GBY[game].nm) + '</b></span>') +
-      '<span class="mg-sp"></span>' +
+    return '<div class="mg-hud"><div class="mg-stat">' +
+      (one ? '<span class="mg-pill mg-score"><small>점수</small><b id="mgScore">0</b></span><span class="mg-pill mg-combo" id="mgComboP"><small>연속</small><b id="mgCombo">0</b></span><span class="mg-pill mg-lvp"><small>레벨</small><b id="mgLv">1</b></span>' : '<span class="mg-pill"><b class="mg-hud-t">' + esc(GBY[game].nm) + '</b></span>') +
       (GBY[game].timer ? '<span class="mg-pill mg-time"><small>남은 시간</small><b id="mgTime"></b></span>' : GBY[game].pill ? '<span class="mg-pill mg-time"><small>' + GBY[game].pill + '</small><b id="mgPill">0</b></span>' : one ? '<span class="mg-hearts" id="mgHearts" aria-label="하트"></span>' : '') +
-      '<button type="button" class="mg-hb" data-a="full" aria-label="전체 화면">' + ICO.full + '</button>' +
-      '<button type="button" class="mg-hb" data-a="mute" aria-label="소리 켜기·끄기" aria-pressed="' + muted + '">' + (muted ? ICO.mute : ICO.vol) + '</button></div>';
+      '</div><span class="mg-sp"></span><div class="mg-ctl">' +
+      '<button type="button" class="mg-hb" data-a="pause" aria-label="잠깐 멈추기" title="잠깐 멈추기">' + ICO.pause + '</button>' +
+      '<button type="button" class="mg-hb" data-a="full" aria-label="전체 화면" title="전체 화면">' + ICO.full + '</button>' +
+      '<button type="button" class="mg-hb" data-a="mute" aria-label="소리 켜기·끄기" title="소리 켜기·끄기" aria-pressed="' + muted + '">' + (muted ? ICO.mute : ICO.vol) + '</button>' +
+      '<button type="button" class="mg-hb mg-hq" data-a="quit" aria-label="그만하기" title="그만하기">' + ICO.x + '</button></div></div>';
   }
   function setHud() {
     if (!S || S.two) return;
@@ -389,9 +412,9 @@
         (hintOf(w.p) ? '<span class="mg-hint">' + esc(hintOf(w.p)) + '</span>' : '') + '<span class="mg-wa">정답 <b>' + aH(w.a) + '</b>' + (w.pick ? ' · 내가 고른 답 ' + aH(w.pick) : ' · 놓쳤어요') + '</span></li>';
     }).join('');
     o.innerHTML = '<div class="mg-card mg-res"><p class="mg-why">' + esc(why) + '</p><h2>게임 끝!</h2><div class="mg-stars">' + sh + '</div>' +
-      '<p class="mg-big"><b>' + S.score + '</b>점</p>' + (best && S.score ? '<p class="mg-new">새 최고 기록!</p>' : old ? '<p class="mg-old">최고 기록 ' + old + '점</p>' : '') +
+      '<p class="mg-big"><b>' + S.score + '</b>점</p>' + (best && S.score ? '<p class="mg-new">' + ICO.star + '새 최고 기록!</p>' : old ? '<p class="mg-old">최고 기록 ' + old + '점</p>' : '') +
       (GM[S.game].endText ? '<p class="mg-old">' + esc(GM[S.game].endText()) + '</p>' : '') +
-      (GM[S.game].endText ? '' : '<div class="mg-stats"><span>맞힌 문제 <b>' + S.right + '</b></span><span>틀리거나 놓친 문제 <b>' + S.wrong + '</b></span><span>최고 연속 <b>' + S.bestCombo + '</b></span></div>') +
+      (GM[S.game].endText ? '' : '<div class="mg-stats solo"><span><b>' + S.right + '</b><small>맞힌 문제</small></span><span><b>' + S.wrong + '</b><small>틀리거나 놓친 문제</small></span><span><b>' + S.bestCombo + '</b><small>최고 연속</small></span></div>') +
       (wl ? '<details class="mg-wl"' + (S.wrong <= 4 ? ' open' : '') + '><summary>틀린 문제 다시 보기 (' + S.list.length + ')</summary><ul>' + wl + '</ul></details>' : S.right && !GM[S.game].endText ? '<p class="mg-perfect">하나도 안 틀렸어요! 정말 멋져요.</p>' : '') +
       '<div class="mg-btns"><button type="button" class="mg-btn go" data-a="again">한 판 더</button><button type="button" class="mg-btn" data-a="menu">게임 고르기로</button></div></div>';
     stage.appendChild(o); sfx('end');
