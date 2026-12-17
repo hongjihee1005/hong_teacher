@@ -20,11 +20,9 @@ STROKES = json.loads((HERE / 'data' / 'strokes.json').read_text(encoding='utf-8'
 def fname(lid): return 'lv' + lid + '.html'
 
 def intro(d):
-    s = f"한국어문회 한자능력검정 {d['name']}: 이 급에서 새로 배우는 한자 {d['nnew']}자, 이 급까지 모두 {d['ncum']}자예요."
-    s += f" 모의 시험은 {d['total']}문항 중 {d['pass_']}문항 이상 맞으면 합격 기준이에요."
-    if d['wr']: s += f" 한자 쓰기 문제는 {d['wr']}까지의 한자에서 나와요."
-    s += f" <span class=\"hj-grtag\">{GRADE.get(d['name'], '도전 · 6학년 이상')} <small>참고용</small></span>"
-    return s
+    """제목 옆 짧은 한 줄(2026-12-17 선생님): 급 이름 · 그 급까지의 배정한자 수 · 추천 학년 이름표"""
+    return (f"한국어문회 한자능력검정 {d['name']} {d['ncum']}자"
+            f" <span class=\"hj-grtag\">{GRADE.get(d['name'], '도전 · 6학년 이상')}</span>")
 
 GRADE = {'8급': '추천 1~2학년', '7급Ⅱ': '추천 2~3학년', '7급': '추천 2~3학년', '6급Ⅱ': '추천 3~4학년', '6급': '추천 3~4학년',
          '5급Ⅱ': '추천 5~6학년', '5급': '추천 5~6학년'}   # 이 자료에서 정한 참고용(2026-10-29 교육자팀). 4급Ⅱ 이상은 '도전'
