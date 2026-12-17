@@ -1044,8 +1044,11 @@ app('noise','tool','🔊','소음 측정기',b=>{
 app('groups','tool','👨‍👩‍👧','모둠 짜기 · 발표 순서',b=>{
  let res=null,order=null,oi=0,mode='g';
  const draw=()=>{b.innerHTML=`<div class="tabs"><button class="btn ${mode==='g'?'on':''}" data-m="g" type="button">👨‍👩‍👧 모둠 짜기</button><button class="btn ${mode==='o'?'on':''}" data-m="o" type="button">🔢 발표 순서</button><button class="btn" id="ab" type="button">😷 오늘 결석</button></div>`+
-  (mode==='g'?`<div class="row"><label class="row">모둠 수 <input class="inp" id="gn" type="number" min="2" max="12" value="${DB.gN||6}" style="width:5rem"></label><button class="btn pri big" id="go" type="button">🔀 섞어서 짜기</button></div>
-   <div class="cols">${res?res.map((g,i)=>`<div class="card mix" style="--acc:${PAL7[i%7]}"><div class="mid" style="color:var(--ink-acc)">${i+1}모둠</div><div class="disp" style="font-size:1.5rem">${g.map(label).join(' · ')}</div></div>`).join(''):'<div class="small">모둠 수를 정하고 섞어서 짜기를 눌러요. 결석한 친구는 빠져요.</div>'}</div>`
+  /* (2026-12-17 선생님: '메뉴가 한쪽으로 쏠림 → 창 크기에 맞춰 가운데') 조작 줄은 가운데, 짜기 전에는 화면 한가운데, 결과는 점수판과 같은 줄 맞춤(3모둠까지 한 줄·4모둠부터 두 줄, 세로 화면 2칸) */
+  (mode==='g'?(()=>{const ctl=`<div class="row c"><label class="row">모둠 수 <input class="inp" id="gn" type="number" min="2" max="12" value="${DB.gN||6}" style="width:5rem"></label><button class="btn pri big" id="go" type="button">🔀 ${res?'다시 섞기':'섞어서 짜기'}</button></div>`;
+   if(!res)return `<div class="center">${ctl}<div class="small">모둠 수를 정하고 섞어서 짜기를 눌러요. 결석한 친구는 빠져요.</div></div>`;
+   const k=res.length,port=b.clientWidth<b.clientHeight,c=port?Math.min(2,k):(k<=3?k:Math.ceil(k/2));
+   return ctl+`<div class="gp-grid" style="--sc:${c}">${res.map((g,i)=>`<div class="card mix" style="--acc:${PAL7[i%7]}"><div class="mid" style="color:var(--ink-acc)">${i+1}모둠</div><div class="disp gp-mem">${g.map(label).join(' · ')}</div></div>`).join('')}</div>`})()
   :`<div class="center">${order?`<div class="huge">${esc(label(order[oi]))}</div><div class="mid">${oi+1}번째 / ${order.length}명</div><div class="row c"><button class="btn big" id="pv" type="button">◀ 앞</button><button class="btn big pri" id="nx" type="button">다음 ▶</button></div>
    <div class="row c">${order.map((n,i)=>`<span class="chip" style="${i===oi?'background:#FFE2B8':i<oi?'opacity:.45':''}">${i+1}. ${esc(label(n))}</span>`).join('')}</div>`:''}
    <button class="btn big ${order?'':'pri'}" id="mk" type="button">🔀 발표 순서 새로 정하기</button></div>`);
@@ -1053,8 +1056,15 @@ app('groups','tool','👨‍👩‍👧','모둠 짜기 · 발표 순서',b=>{
   if(mode==='g')$('#go',b).onclick=()=>{const k=Math.max(2,Math.min(12,+$('#gn',b).value||6));DB.gN=k;save();const s=shuffle(present());res=Array.from({length:k},()=>[]);s.forEach((n,i)=>res[i%k].push(n));res.forEach(g=>g.sort((a,c)=>a-c));DB.grpLast=res;DB.pickedG=[];save();draw()};
   else{$('#mk',b).onclick=()=>{order=shuffle(present());oi=0;draw()};if(order){$('#nx',b).onclick=()=>{if(oi<order.length-1){oi++;draw()}};$('#pv',b).onclick=()=>{if(oi>0){oi--;draw()}}}}};draw()});
 app('score','tool','🏆','모둠 점수판',b=>{
- const S=DB.score;const draw=()=>{const mx=Math.max(...S.pts);b.innerHTML=`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))">${S.teams.map((t,i)=>`<div class="card mix" style="--acc:${PAL7[i%7]};text-align:center;${S.pts[i]===mx&&mx>0?'border-color:#E3B23C;border-width:4px':''}">
-  <div class="mid">${S.pts[i]===mx&&mx>0?'👑 ':''}${esc(t)}</div><div class="huge" style="font-size:clamp(3rem,10vmin,6rem)">${S.pts[i]}</div>
+ /* 줄 맞춤(2026-12-17 선생님 요청: 모둠 수에 맞춰 자동 배열): 3모둠까지는 한 줄, 4모둠부터는 두 줄에 고르게 나눔
+    (2→2, 3→3, 4→2+2, 5→3+2, 6→3+3, 7→4+3, 8→4+4, 9→5+4, 10→5+5). 세로로 긴 화면(전자칠판 세로·태블릿 세로)은 2칸씩, 820px 이하 좁은 화면도 2칸.
+    창 크기가 바뀌면 다시 맞춤. 칸은 화면 높이를 꽉 채우고 점수 글자도 칸 크기에 맞춰 커짐 */
+ const S=DB.score;
+ const fitRC=n=>{if(b.clientWidth<b.clientHeight){const c=Math.min(2,n);return [Math.ceil(n/c),c]}const r=n<=3?1:2;return [r,Math.ceil(n/r)]};
+ const ro=new ResizeObserver(()=>{const g=$('.sc-grid',b);if(!g){ro.disconnect();return}const [r,c]=fitRC(S.teams.length);g.style.setProperty('--sr',r);g.style.setProperty('--sc',c)});ro.observe(b);
+ const draw=()=>{const mx=Math.max(...S.pts),n=S.teams.length,[rows,cols]=fitRC(n);
+  b.innerHTML=`<div class="sc-grid" style="--sc:${cols};--sr:${rows}">${S.teams.map((t,i)=>`<div class="card mix${S.pts[i]===mx&&mx>0?' top':''}" style="--acc:${PAL7[i%7]}">
+  <div class="mid">${S.pts[i]===mx&&mx>0?'👑 ':''}${esc(t)}</div><div class="huge">${S.pts[i]}</div>
   <div class="row c"><button class="btn" data-i="${i}" data-v="-1" type="button">−1</button><button class="btn pri" data-i="${i}" data-v="1" type="button">+1</button><button class="btn" data-i="${i}" data-v="5" type="button">+5</button></div></div>`).join('')}</div>
   <div class="row"><label class="row">모둠 수 <input class="inp" id="n" type="number" min="2" max="10" value="${S.teams.length}" style="width:5rem"></label><button class="btn" id="nm" type="button">✏️ 모둠 이름</button><button class="btn" id="rs" type="button">🔄 점수 0으로</button></div>`;
   $$('[data-v]',b).forEach(x=>x.onclick=()=>{S.pts[x.dataset.i]=Math.max(0,S.pts[x.dataset.i]+(+x.dataset.v));if(+x.dataset.v>0)beep([[880+S.pts[x.dataset.i]*10,.12]],.12);save();draw()});
