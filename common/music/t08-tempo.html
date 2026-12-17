@@ -230,26 +230,58 @@ section[id^="s"]{scroll-margin-top:64px}
 .mu-pic .p3-hint{position:absolute;right:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;color:#5B3A9E;opacity:.85;pointer-events:none;transition:opacity .4s}
 }
 @media print{.mu-pic>canvas,.mu-pic .p3-tag,.mu-pic .p3-hint{display:none}.mu-pic>svg{display:block}}
-/* 악기 카드 크게 보기(2026-12-16) */
-.mu-card[data-pop]{cursor:zoom-in;transition:transform .15s,box-shadow .15s}
+/* 그림 크게 보기(2026-12-16 악기 카드, 2026-12-17 감상실 낱말 그림 카드도 · 큰 창 · 돌리기 단추) */
+.mu-card[data-pop],.mu-term[data-pop]{cursor:zoom-in;transition:transform .15s,box-shadow .15s}
 .mu-card[data-pop]:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,33,64,.14)}
 .mu-card[data-pop]:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.mu-card[data-pop] a,.mu-term[data-pop] a{cursor:pointer}
+.mu-pic{position:relative}
+.mu-zoom{position:absolute;left:8px;bottom:6px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(42,33,64,.2);background:rgba(255,255,255,.95);color:#2A2140;font:700 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(15,28,51,.12)}
+.mu-zoom span{font-size:14px}
+.mu-zoom:hover{background:#fff;border-color:rgba(42,33,64,.45)}
+.mu-zoom:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#slides .mu-zoom{display:none}
 body.mu-popon{overflow:hidden}
-.mu-pop{position:fixed;inset:0;z-index:9000;background:rgba(24,18,40,.58);display:flex;align-items:center;justify-content:center;padding:16px;animation:mupopf .18s ease-out}
-.mu-pop .mu-popc{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;cursor:auto;padding:16px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:mupopz .22s cubic-bezier(.2,.9,.3,1.2)}
-.mu-pop .mu-popc .mu-pic{margin:-16px -22px 12px;border-radius:12px 12px 0 0}
-.mu-pop .mu-popc .mu-pic svg{max-height:min(48vh,380px)}
-.mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(48vh,380px)}
-.mu-pop .mu-popc b{font-size:clamp(24px,3vw,30px)}
+.mu-pop{position:fixed;inset:0;z-index:9000;background:rgba(15,18,28,.62);display:flex;align-items:center;justify-content:center;padding:16px;animation:mupopf .18s ease-out}
+.mu-pop .mu-popc{position:relative;width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;cursor:auto;padding:16px 24px 20px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:mupopz .22s cubic-bezier(.2,.9,.3,1.2)}
+.mu-pop .mu-popc .mu-pic{margin:-16px -24px 0;border-radius:20px 20px 0 0;border-bottom:1px solid var(--line)}
+.mu-pop .mu-popc .mu-pic svg{max-height:min(58vh,520px);margin:0 auto}
+.mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(58vh,520px);touch-action:none}
+.mu-pop .mu-popc .mu-pic .p3-tag{font-size:14px;padding:4px 9px}
+.mu-pop .mu-popc .mu-pic .p3-hint{font-size:13px;right:12px;bottom:10px}
+.mu-pop .mu-popc b{font-size:clamp(24px,3vw,30px);margin-top:12px}
 .mu-pop .mu-popc .sub2{font-size:17px}
-.mu-pop .mu-popc p{font-size:19px;line-height:1.6}
+.mu-pop .mu-popc p{font-size:19px;line-height:1.6;margin:4px 0 8px}
 .mu-pop .mu-popc .mu-yt{font-size:16px;margin-top:6px}
-.mu-popx{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px;font-weight:800;cursor:pointer;color:#2A2140}
-.mu-popx:hover{background:#fff}
+.mu-pop .mu-popc .mu-tl{display:flex;flex-wrap:wrap;gap:8px 16px}
+.mu-pop .mu-popc .mu-tl a{font-size:16px}
+.mu-p3c{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mu-p3l{font:700 13px/1 system-ui,sans-serif;color:var(--soft);margin-right:4px}
+.mu-p3c button{height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px/1 system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.mu-p3c button:hover{border-color:var(--acc);background:var(--acc2)}
+.mu-p3c button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mu-p3c button.q{margin-left:auto;border-color:transparent;background:transparent;color:var(--soft)}
+.mu-p3c button.q:hover{color:var(--ink);background:transparent;text-decoration:underline}
+.mu-pop .mu-pic:not(.is3d)+.mu-p3c{display:none}
+.mu-popx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:10px;border:1px solid rgba(42,33,64,.2);background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:18px;font-weight:800;cursor:pointer;color:#2A2140}
+.mu-popx:hover{background:#fff;border-color:rgba(42,33,64,.45)}
+.mu-popx:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (max-width:640px){
+  .mu-pop{padding:10px}
+  .mu-pop .mu-popc{padding:14px 16px 16px;max-height:calc(100vh - 20px)}
+  .mu-pop .mu-popc .mu-pic{margin:-14px -16px 0}
+  .mu-pop .mu-popc .mu-pic svg{max-height:min(48vh,92vw)}
+  .mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(48vh,92vw)}
+  .mu-p3c{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mu-p3l{grid-column:1/-1;margin:0 0 2px}
+  .mu-p3c button{padding:0 4px;font-size:14px}
+  .mu-p3c button.q{grid-column:1/-1;margin:0;height:32px}
+  .mu-pop .mu-popc p{font-size:17px}
+}
 @keyframes mupopf{from{opacity:0}to{opacity:1}}
-@keyframes mupopz{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mu-pop,.mu-pop .mu-popc{animation:none}.mu-card[data-pop]{transition:none}}
-@media print{.mu-pop{display:none!important}}
+@keyframes mupopz{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mu-pop,.mu-pop .mu-popc{animation:none}.mu-card[data-pop],.mu-term[data-pop]{transition:none}}
+@media print{.mu-pop,.mu-zoom{display:none!important}}
 /* 오케스트라 입체 자리 · 진짜 소리 단추(2026-12-16 밤) */
 .mu-pic.orch3d{display:block;min-height:clamp(280px,44vw,430px);margin:10px 0 6px;border-radius:16px;overflow:hidden}
 .mu-pic.orch3d.is3d{min-height:0}
@@ -2715,7 +2747,7 @@ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#pz1) body>nav :is(.hj-n
 /* 과학 한 화면 앱 위 막대: 홈·자료 목록·단계 목록·전체 보기 회색 알약 → 글자 단추(크기 그대로) */
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a){background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:10px!important}
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
-</style><meta name="hj-list" content="[[&quot;t01-staff.html&quot;, &quot;오선과 음자리표&quot;, &quot;주제 01&quot;], [&quot;t02-solfa.html&quot;, &quot;계이름과 음이름&quot;, &quot;주제 02&quot;], [&quot;t03-notes.html&quot;, &quot;음표와 박&quot;, &quot;주제 03&quot;], [&quot;t04-rests.html&quot;, &quot;쉼표&quot;, &quot;주제 04&quot;], [&quot;t05-dotted.html&quot;, &quot;점음표와 붙임줄&quot;, &quot;주제 05&quot;], [&quot;t06-meter.html&quot;, &quot;박자와 박자표&quot;, &quot;주제 06&quot;], [&quot;t07-repeat.html&quot;, &quot;도돌이표와 악보 길찾기&quot;, &quot;주제 07&quot;], [&quot;t08-tempo.html&quot;, &quot;빠르기&quot;, &quot;주제 08&quot;], [&quot;t09-dynamics.html&quot;, &quot;셈여림&quot;, &quot;주제 09&quot;], [&quot;t10-articulation.html&quot;, &quot;이음줄·스타카토 등 나타냄표&quot;, &quot;주제 10&quot;], [&quot;t11-scale.html&quot;, &quot;음계와 온음·반음&quot;, &quot;주제 11&quot;], [&quot;t12-major-minor.html&quot;, &quot;장조와 단조&quot;, &quot;주제 12&quot;], [&quot;t13-keys.html&quot;, &quot;조표: 올림표·내림표와 여러 조&quot;, &quot;주제 13&quot;], [&quot;t14-chords.html&quot;, &quot;화음과 주요 3화음&quot;, &quot;주제 14&quot;], [&quot;t15-jangdan.html&quot;, &quot;장단과 장구&quot;, &quot;주제 15&quot;], [&quot;t16-jeongganbo.html&quot;, &quot;정간보와 국악의 음&quot;, &quot;주제 16&quot;], [&quot;t17-korean-instruments.html&quot;, &quot;우리나라 악기&quot;, &quot;주제 17&quot;], [&quot;t18-pansori.html&quot;, &quot;판소리와 민요&quot;, &quot;주제 18&quot;], [&quot;t19-western-instruments.html&quot;, &quot;서양 악기&quot;, &quot;주제 19&quot;], [&quot;t20-orchestra.html&quot;, &quot;오케스트라와 합주&quot;, &quot;주제 20&quot;], [&quot;t21-voices.html&quot;, &quot;목소리와 노래 부르는 방법&quot;, &quot;주제 21&quot;], [&quot;t22-form.html&quot;, &quot;음악의 짜임(형식)&quot;, &quot;주제 22&quot;]]"><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAMsAA8AAAAABeAAAALTAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBUBEICoQkg10BNgIkAxgLEgAEIAU4ByAXJBgSG4IEAI6UrsZS8DzvX3nu+yNFWrkLtbBisyMGofpNOsX/319Nd5be7i1ynaKLdB9aNxVgHNgifezC0qbxJQqoCcuNqfH0FSG6tmcTIICFjvghsfGpuZjQAfwHAHSWdrIaPeg767eA+K0Lmo961dzm1CvRRBHMRqfYHWDiZEJGRgIDAuz/jcP/2UAh5RcgAOBMDgRgRhBMCNASATqiJjU0jhcAhQYolKwGdR0AHaABIXnP8FHIVKBhge/QkQg4MKEwBNgD14deDE+Nzvvn/A/xjg+/3o96nf7yivuMNCEQaYOupTA+H21A6MD1gEaHXgR0dHgqoKej8wAD/c+pQSFNFx4FI4L8xwKACQBXptwGokAAHfx2UCgEhbgsLi2mZcv2dUu9Mm2OzzptmYcps92WqZpTNdQrh1Zb7caNtQ+yj3plTsGkicrui35hXZY3YZLPkXXEw+zc8RNOuCOeWpbmTxzvnrL08/fXnfybH19Qn769YvbLrx+Ll/mIlzle3rLUzTPbM4xZet/WVzBt2otigzdONr3icM7gqqrBGHyxVRWxIzKJrayMxeAdXFkVm1Rd0Su/16PTHMqGdsxLVg4mqipw3y65OrvpBk7wIzBn8bVO8RFZcYM2L4gTcYMzIzvFXVuck56csHZmeGqdnnn5qttFZVaTHqlj/P3LmafIGpjrmbTX32/vZK9n7yTt5TKPZ/JeP7/O4/U9eEC5j896W37oUPm7WTNP2aGD78pnzvTgoZs5C17Nq3+S6TmVMybVFVWtP1U8TtD3zh9wA/2f0+eerx/7LYMGrEn3nwcAATRZsvznrZsVzj6/TVYTAO88XRv0naL7d9wcYngImFAACPw8nSWiA0Q3ZoI0Ou0njSSdvQTt2S7krjZmHqFbCj80RGdG4YD8vwrYcJBNHQ1MYDhVjKWAOobQQCPj0QBA95Z50Ji4vtsNyaS6VoXGp0yIrugGAAA=) format('woff2');unicode-range:U+2194,U+25b6,U+274c,U+2b55,U+1f3b5}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAA5EAA8AAAAAFaAAAA3tAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBZBEICqM4nRwBNgIkAyALGgAEIAU4ByAXJBgaG2URKK4G7IZ4wzASpWnEkjgaGFZ0er1V66dx77sPelumkIiblByKKlTtpLRoDM9vs/dVjP9JCaPAYmtjjYko43sbIXysU2i3uxkNuB2oK1i3kUuXpasiFqmrPnfXmmyImS3zVU4vJdta8l8CwP937dNOFrPI6rsF8vK+7J9z8pKFLOcvFQBnfhFcXR0ps8iugKrC9lR4y6o2fe17g9O2W7YIwSzxtv53uvcBBAAYQAWhAPEyfpICb0ACAPAP4vok2B9aAXAAyPG4jQCgULYK0QXy3HzxJJwb5A65QZpBKwLAZm+wrL9QyAcpTMIwqiE8wFpCg0OALJCIvA58NtRbmmZFIV0FbjX6okoIzGqJSBGgFW33ybMiUlqPSeCU3qK+wh0wSj2AA5Gh+WNMQsQ3C9IQ96puocj1F4L7P9Az3RIti3q6esNwJTNlhV9R8gyGLLiQQCr847YAAkCDqwCTGe8Q7wqCYs/REoAG0A8OIOh2DIBg2EkAARPdi8OAcWZCFvRLcrekRYR345aYEoN3OzcdkIEevIAFIDQPBLRCvIf2RXS0F55IDCZ64UYp6/HUY2H4KDLez9c77iV6kwk5Jy00u9eEhDomTylygbRmr4evLy0NY483Q7W70FEyeXw07IFRwvidG6z9zoeQ5ZFrALG9cDwA+L79uQ6Ty1RZAoMQUMjxAlfjqME24Hrk6PTQ2Q9bn9vvv+6B44W8isdsrlgKWZylsNVeCrDDF1rvyuffQ2x3AL59FFGVKMYhHkoRpzKjE35IqxOCLOz1lxBbL70FAGzXSuRi2Rpn0mmnn3w9Yrsx8tQ5gGkGa+uk4sNXRxnXNNN0m4MwJ2SRy12ITSxbf8RPu2YDzdDhCMjZuhGY7eW9t8Kqr0+ffc0lv+caf9guktpzXC65yxWP7bNL7Xaptq+QY/bPZjhyza+rJyKXs2ELrf3yhJ32EUftGRu6aRuORobJD10a3bU91Ljm5Ij2dmcG24Vxxn0pWhNVazBCBJAFUYAxXFJrMul8DeubMXfEjQBKTKZCKuo2NmE2h7UTgiwuBLFdYK1tDgD4HHK0HVbZztAsp2HrSWA+ZRJL7yx1XuZ4UaZdK4fJJ7wD4P5AP+Z01tgnM1icAuQua+CI1ObpxZpsujo/S2GyJMvPrNV0DOAdI6QnYes+PfLO+ckFxpIPka6pgNousUHzRQy65JoMDtplkMvFBxdP5SqrxOnkwH5a1noYtjZHrtPaENuhqHLoiMfU3ld1PT7Rx1nkn0urVHNpZYBHY81jRw6gDfLgppvvC9KrnZNM8lSpd0svrGsex9pIA0FNXJ1l7BLbB0uTGQ7a1YW+cN3fbjwdGjBobaqPlF/dEgVaW2HrwewurH/AyjC5Zh6SwTUPyQxrrLOhC68lc72uUnwG1FvGWMHgwciqz/VOrL4Qc/FYNCxwUNnaFw219EZpmdZZCLAOVPl8Kgel3mdct/za3D7nJOiQI738HMvpYB2XrRzkMPVgXY/qiGPgcB/sYW14ImSdvtbqHFdrkkulBtNOR+tcESyGYTKDsdtuupghyHLfEEsBtsf1G2BrJ2Tx2/s9Osm6VHcZMulP03ykKQUmP4qaqzRLf081nUSa25gtWX/Gnb9ZXjpCc/LaczdMVsa6VkZrzdjaFnoLMLdXuM/zsrhciKldgGK22+HaMCQYy4yU1Qch/rJQOKaBEFBHj9YqMJeRQopFShAzbUgtlGfKAUZTrnGOJgJKQ1ihLAkOCxQTKggBudFyiARiRiEjU4R9snHIWANAzEtDCaSMwbghbJzzTYwmmwvysjhho9UOKGaH3NoJ4SxdiMnWMerbYXW3++1BeS4Xgsi37+1i73KGUrY6WIjt0H6W7Gm+ec7GrcDDbIdhmVEOW51y8x0EyTPlILZ7kLvlNAwDQy1+Qzs81hmI/52pbzclX99mBd78drDBlOubZz6FEDafQBDbsQCC7QwE+cqpueRchwPw24GcnFfkwtxtd2GDtfNWRzuAub02gsIyZtOKU6XHudbf3/I5fjwDgwA0SrN+f80Xwf3+QzzrWFU6e7ICjYJ07HTF5FnP9YvKRB1BpaJS1xQVGPjcAWBb/hOSOqPmPX5WN6Kj08R+8jxqbmeHCLa3jt3RQQCE6Vqz1+FKL14u9lq3gUAgt249ca8oN6zL6J1GuPCtZs9+1fsFC+H2HAh+4YI3FBwAI+j94fSCkWw9OxmKf3EahR2f5439L1Ok7GCLykQbP5/y0P+Nl/C/rVetFK1kz5sq8ic00rwO5U2ePLsVpjQSRP7/RqzNU62VTKxFIxZWjxFsLNQuItAedi5Mo8J6sDRV6rM2MOzQ6dnhcU1jLqzt9/LhrKssz+AJS5aYC2TzyqtE/9RVV8wZ8PIaU5QQR43gRfN2n/njrNhnNDfllcjrz8Hvv7/u2O/1fG7yR7Fi22rlOFGBzFTyICEtoDRzenqmILtkcXfTm7xSHpefVixMC5FvzGIsyc6V5cjyzX5ox9YQvmaBVDQzcz4mDC4YtC3ihhu3WIt3eF4cMlR5cANnfAwVMioydM++Zvaxqlrt+WmsW5oYd7fhiRtL4NRPTnm9NSYCd/QIeBYNvJkHDm0FnvXi2N8y+zJ7v4ec/onzfDD4dOZP8Yx8MwAU0vxSLjmrRp3mwPNrItNKEQiINuz7lp4C8rNCdkpFfaIK50fuEPN3/hmrsJiihCadaIdoGvhdBXhQ2NVEViyJR2bxChW8yPDb4dC0rKxpa4ZWJlK7mkXmkSx/qhcFJyLk5xS8AeREvqr58EmjupwvnpgoMffX1i/fFHBIlTBRnH9FoX39pubQEX7V/qHlyvizWzsali3+J0dpUdbtr5yevMKTZ7qlUmm1t0zciRNTTbe0eqX67jxufF3jvf+jmptqduy8RV9Ev7VzR01Ts+T/hOoXibyjR+MTst4tKC8tnTP/Ixb8jX/shGya9MPi0tLS8gXvhRJu3U1NrX+XwCcKhZh8s75QqdLMu0YWKRTXAaEbHdw0g/ZsCjuPCjSk+wKXhjJ/H5qGVFBwKK7K1/uqYLUnF43lB69Fc0lNwelwZrpPUxABo1JohHOxgrizBCqTWnQBlWfADJSRAfv8bj3DY28kRs+iLwqMweZGv9zKFO7gKyf+YxlxWTCh2Y/KoqI0Mm2c9hi6elAnYOKud6DTFcQGtLGQyIxcOZ0xw9Q7ctLKwN2RZwLVOqm3FyBPn7PsoaTq87cpde21wM5wW+CUNAXvey2FUvtdwUubYlOgHq0N2f/tzqofOmi/78xL6q3LvxB4OHJN4NgRvTa/GRPnj0LV5J4wFEYFPj1h7tke4hhBTApV+AClMqmE2+EC1h0ClXWsOpm3bHJO3HrWvjGHWRKYtgLgxv9CfzbyBquJGuMa38gd3+iKaaLeYD0b+Qsd4MavoCKSwyvgC8ZlL59MbJhPI9Pw+yH0xR08lUX9f8sTrvLFobhKChf5sovvPY7KpKHT1/s1T+gjCSIb6Pfkzen1r1ZlUlNiBDFi8WuJPBblMhpwyS83XUAvbHq5ZEHDj5UelL/Op85/LJUT+TuYwq0v50ZjMYsCs+gYfW/kqLUCNeWN4K2GNLVo2VG+Dv7OC/TbORaVidFzyU1B6T6Z6XBTcC7pfrO8kNiINiiI05dvL29OX00TRNbTvw2fDzPQ6AyYP09NORgm8EFRuCdMTY6lO1KlcT7JXxOBZ+whX2+BGg/IW5JishnpU+PiMmaM0Di0fZ6CHt9CKtc+rumBniVYNfzSuTnDZGBymBkSG4ZWDfz6OdG5FVSigkSoO8EsTsidufnzZzIxnUDcmJn589FZPLb5UHf9C0VXl6K/3kKgE/0KS30/FVrq/0VPR9cYNq6tMcZU5MUVJiQUxmXoXr/WpccXcBJ+jufrXr5axBNGgf4bt4hgw7qQ6KcvXwOTytiGHd5K6KucurqLQUklwQ2O2Uc4NAINhN4majkcbSIziaPRchILdoCkHA5Hk8RM5Gg1nKQCyYweRROfc+/ywIFpF9YPgMoLiqZnB06rblZWDygHfps2oL5n4mzT3nzf1iJQzzoLsgUtmVDshYKKpdMGCnvWcp4qT3MPDKwYmHTgacGevIbCrH/UOdSpohbOhqLCs2C0iDNnBbcoBZSH5ZwFDenLJMts8ZKmhw0FPf/MpP6+2nlPwdOln6+Jri3TDqh+vxUgeiladoeoDM37XX1PXE1VUI8dGMoiclbnlkz73eoeV7vHW3TupOp7VldTf73Qw/m883Qu633BDsCJzuIw01sFn1lD3n7+IX41Od8MKHkUQM6lAO9MmL5UV9dMy1CLk2dOOf50ZhM3lZhjaSvDS6UBzGTLoOJmJhtggnEZ3VI6PLO4eCaf1z/LDFLmj00nnDF2OPPGSxQAXChcFbOT+S4vNW8dz5b8zehm/B2VHT5D3ruw40z/VRe55MGOozuRq57golLzAeg6vydMybzOzE6DHfv84PjscDSvmCCUlC7Lc39CyCKdr/GYS+nFo+ufyMsP8uMultTe2BXp3hDCuM5g3EiCJ2s8FvZ7nj9+npOy67zxPOgkAmsQocU3jXtyC0kJP2hM78kjl2cT9Sy9eKibftzzOoB/x0Nv8j8CjjHCIkGxottjC5L7W1AAlHUGaBMYQM/dAiFvV9MfyAPyAegUC9oN2HXvEqIEoAF3gDx8+AQHgMCQlzYrRQEt0IMq8CtQgnIg/+NZ/akiUAncT+O1j0EriKOIfAUO8lg92yfyDDTS97ple92mEsijfBPkAQ==) format('woff2');unicode-range:U+23f1,U+270f,U+1f4c4,U+1f4cb,U+1f4cc,U+1f4d6,U+1f50e,U+1f5a5,U+1f5a8}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+1f3a7,U+1f3ac,U+1f4f7}</style><!--/hj-emfont--></head><body>
+</style><meta name="hj-list" content="[[&quot;t01-staff.html&quot;, &quot;오선과 음자리표&quot;, &quot;주제 01&quot;], [&quot;t02-solfa.html&quot;, &quot;계이름과 음이름&quot;, &quot;주제 02&quot;], [&quot;t03-notes.html&quot;, &quot;음표와 박&quot;, &quot;주제 03&quot;], [&quot;t04-rests.html&quot;, &quot;쉼표&quot;, &quot;주제 04&quot;], [&quot;t05-dotted.html&quot;, &quot;점음표와 붙임줄&quot;, &quot;주제 05&quot;], [&quot;t06-meter.html&quot;, &quot;박자와 박자표&quot;, &quot;주제 06&quot;], [&quot;t07-repeat.html&quot;, &quot;도돌이표와 악보 길찾기&quot;, &quot;주제 07&quot;], [&quot;t08-tempo.html&quot;, &quot;빠르기&quot;, &quot;주제 08&quot;], [&quot;t09-dynamics.html&quot;, &quot;셈여림&quot;, &quot;주제 09&quot;], [&quot;t10-articulation.html&quot;, &quot;이음줄·스타카토 등 나타냄표&quot;, &quot;주제 10&quot;], [&quot;t11-scale.html&quot;, &quot;음계와 온음·반음&quot;, &quot;주제 11&quot;], [&quot;t12-major-minor.html&quot;, &quot;장조와 단조&quot;, &quot;주제 12&quot;], [&quot;t13-keys.html&quot;, &quot;조표: 올림표·내림표와 여러 조&quot;, &quot;주제 13&quot;], [&quot;t14-chords.html&quot;, &quot;화음과 주요 3화음&quot;, &quot;주제 14&quot;], [&quot;t15-jangdan.html&quot;, &quot;장단과 장구&quot;, &quot;주제 15&quot;], [&quot;t16-jeongganbo.html&quot;, &quot;정간보와 국악의 음&quot;, &quot;주제 16&quot;], [&quot;t17-korean-instruments.html&quot;, &quot;우리나라 악기&quot;, &quot;주제 17&quot;], [&quot;t18-pansori.html&quot;, &quot;판소리와 민요&quot;, &quot;주제 18&quot;], [&quot;t19-western-instruments.html&quot;, &quot;서양 악기&quot;, &quot;주제 19&quot;], [&quot;t20-orchestra.html&quot;, &quot;오케스트라와 합주&quot;, &quot;주제 20&quot;], [&quot;t21-voices.html&quot;, &quot;목소리와 노래 부르는 방법&quot;, &quot;주제 21&quot;], [&quot;t22-form.html&quot;, &quot;음악의 짜임(형식)&quot;, &quot;주제 22&quot;]]"><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAANIAA8AAAAABkAAAALxAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBZBEICoRshBUBNgIkAxoLFAAEIAU4ByAXJBgUG9IECI6UrsZS8Dxv13vum1kh0hcZgxXoGl6E6n/SKf59+lM1F3oZW2AN0SClc1otV1pApamlj/Qv1A3Y63lLUqCFtc22HYw9ItPM7AqDvj0AAax0JAApq6jrjhkd4D8AoFvbyWYMYEg17AEJkCOan5Gqud1lUKKJEizGo9gXZGZvZWNjJUVBjv+m8f/s4HLkFyAA4dOBICwIghkBWiJAR9SsUaOnC4BCAxRKNoO6BYAOaEBYNJ+OhqyGhvU3dDoDbtxoEOQI3h5+JfxeZF1sj3+u//O1H369n/S64XX5yxueC9KEoHg74mSa5qLyBkQM3g40MfwK0MXwe8AgRtYBoxjbA5jEfy4XCmm6nAtmBPmPFfAW0BxY8ZwBCQU6IrTUiAoKcVvd2pfHtWzZfsRan8xb4rfNW+dlzmKPda7mUqNGKqc2nCBOm3qmzjRNXuh6widLes2a6aL+2Be2dT1mzPLHuhz3srj79Bl7PFFPrWt7zpzumbP28/fXtPrmxxfap2+vWPzy68e+6/xKlSU+1brWo7LYO5yytnLs7zVv3muVQ9U023yPY91KhwwpxegvGzKobEJnygYPLsPoKx08pKx66KCcnjmPzpnSvssdxscPLuWGDGL9k5qhXZtuY1dKR4ld5l+k/wjutvpmp4qoLuUlu1dgT3lp5+hO5TdXd2uoqdy6sKUua+h87UbSj+lMVDmzY8X9a5330aW4u3fWgcCAA7N93gOzfBpZvN7ZBwIC+l5fliIFzXNq0duBR48OfLdoobUcPfJu4MKFKVL0Fy5CmqfMO5nfbfCCWSP6DNl+tu80wZDbs+g2hj/nLj7f3qd7Soq2NGS3A4AAmqy5Puh4zSBX3m+zzQzAO2/6KH9F9H+nLGHGh4AZ9bj8G/vWKAqik8wol679ZDRlurQ0QubyXgSwEFe5Rc4pAtAQ3YLCCdF/FbDjpCsjGMUMxjOEqfRiBGMYxWimowGA/pZlKJK4P5+E1IXIVG/TUyOI3swA) format('woff2');unicode-range:U+2194,U+25b6,U+25c0,U+274c,U+2b55,U+1f3b5}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAA5EAA8AAAAAFaAAAA3tAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBZBEICqM4nRwBNgIkAyALGgAEIAU4ByAXJBgaG2URKK4G7IZ4wzASpWnEkjgaGFZ0er1V66dx77sPelumkIiblByKKlTtpLRoDM9vs/dVjP9JCaPAYmtjjYko43sbIXysU2i3uxkNuB2oK1i3kUuXpasiFqmrPnfXmmyImS3zVU4vJdta8l8CwP937dNOFrPI6rsF8vK+7J9z8pKFLOcvFQBnfhFcXR0ps8iugKrC9lR4y6o2fe17g9O2W7YIwSzxtv53uvcBBAAYQAWhAPEyfpICb0ACAPAP4vok2B9aAXAAyPG4jQCgULYK0QXy3HzxJJwb5A65QZpBKwLAZm+wrL9QyAcpTMIwqiE8wFpCg0OALJCIvA58NtRbmmZFIV0FbjX6okoIzGqJSBGgFW33ybMiUlqPSeCU3qK+wh0wSj2AA5Gh+WNMQsQ3C9IQ96puocj1F4L7P9Az3RIti3q6esNwJTNlhV9R8gyGLLiQQCr847YAAkCDqwCTGe8Q7wqCYs/REoAG0A8OIOh2DIBg2EkAARPdi8OAcWZCFvRLcrekRYR345aYEoN3OzcdkIEevIAFIDQPBLRCvIf2RXS0F55IDCZ64UYp6/HUY2H4KDLez9c77iV6kwk5Jy00u9eEhDomTylygbRmr4evLy0NY483Q7W70FEyeXw07IFRwvidG6z9zoeQ5ZFrALG9cDwA+L79uQ6Ty1RZAoMQUMjxAlfjqME24Hrk6PTQ2Q9bn9vvv+6B44W8isdsrlgKWZylsNVeCrDDF1rvyuffQ2x3AL59FFGVKMYhHkoRpzKjE35IqxOCLOz1lxBbL70FAGzXSuRi2Rpn0mmnn3w9Yrsx8tQ5gGkGa+uk4sNXRxnXNNN0m4MwJ2SRy12ITSxbf8RPu2YDzdDhCMjZuhGY7eW9t8Kqr0+ffc0lv+caf9guktpzXC65yxWP7bNL7Xaptq+QY/bPZjhyza+rJyKXs2ELrf3yhJ32EUftGRu6aRuORobJD10a3bU91Ljm5Ij2dmcG24Vxxn0pWhNVazBCBJAFUYAxXFJrMul8DeubMXfEjQBKTKZCKuo2NmE2h7UTgiwuBLFdYK1tDgD4HHK0HVbZztAsp2HrSWA+ZRJL7yx1XuZ4UaZdK4fJJ7wD4P5AP+Z01tgnM1icAuQua+CI1ObpxZpsujo/S2GyJMvPrNV0DOAdI6QnYes+PfLO+ckFxpIPka6pgNousUHzRQy65JoMDtplkMvFBxdP5SqrxOnkwH5a1noYtjZHrtPaENuhqHLoiMfU3ld1PT7Rx1nkn0urVHNpZYBHY81jRw6gDfLgppvvC9KrnZNM8lSpd0svrGsex9pIA0FNXJ1l7BLbB0uTGQ7a1YW+cN3fbjwdGjBobaqPlF/dEgVaW2HrwewurH/AyjC5Zh6SwTUPyQxrrLOhC68lc72uUnwG1FvGWMHgwciqz/VOrL4Qc/FYNCxwUNnaFw219EZpmdZZCLAOVPl8Kgel3mdct/za3D7nJOiQI738HMvpYB2XrRzkMPVgXY/qiGPgcB/sYW14ImSdvtbqHFdrkkulBtNOR+tcESyGYTKDsdtuupghyHLfEEsBtsf1G2BrJ2Tx2/s9Osm6VHcZMulP03ykKQUmP4qaqzRLf081nUSa25gtWX/Gnb9ZXjpCc/LaczdMVsa6VkZrzdjaFnoLMLdXuM/zsrhciKldgGK22+HaMCQYy4yU1Qch/rJQOKaBEFBHj9YqMJeRQopFShAzbUgtlGfKAUZTrnGOJgJKQ1ihLAkOCxQTKggBudFyiARiRiEjU4R9snHIWANAzEtDCaSMwbghbJzzTYwmmwvysjhho9UOKGaH3NoJ4SxdiMnWMerbYXW3++1BeS4Xgsi37+1i73KGUrY6WIjt0H6W7Gm+ec7GrcDDbIdhmVEOW51y8x0EyTPlILZ7kLvlNAwDQy1+Qzs81hmI/52pbzclX99mBd78drDBlOubZz6FEDafQBDbsQCC7QwE+cqpueRchwPw24GcnFfkwtxtd2GDtfNWRzuAub02gsIyZtOKU6XHudbf3/I5fjwDgwA0SrN+f80Xwf3+QzzrWFU6e7ICjYJ07HTF5FnP9YvKRB1BpaJS1xQVGPjcAWBb/hOSOqPmPX5WN6Kj08R+8jxqbmeHCLa3jt3RQQCE6Vqz1+FKL14u9lq3gUAgt249ca8oN6zL6J1GuPCtZs9+1fsFC+H2HAh+4YI3FBwAI+j94fSCkWw9OxmKf3EahR2f5439L1Ok7GCLykQbP5/y0P+Nl/C/rVetFK1kz5sq8ic00rwO5U2ePLsVpjQSRP7/RqzNU62VTKxFIxZWjxFsLNQuItAedi5Mo8J6sDRV6rM2MOzQ6dnhcU1jLqzt9/LhrKssz+AJS5aYC2TzyqtE/9RVV8wZ8PIaU5QQR43gRfN2n/njrNhnNDfllcjrz8Hvv7/u2O/1fG7yR7Fi22rlOFGBzFTyICEtoDRzenqmILtkcXfTm7xSHpefVixMC5FvzGIsyc6V5cjyzX5ox9YQvmaBVDQzcz4mDC4YtC3ihhu3WIt3eF4cMlR5cANnfAwVMioydM++Zvaxqlrt+WmsW5oYd7fhiRtL4NRPTnm9NSYCd/QIeBYNvJkHDm0FnvXi2N8y+zJ7v4ec/onzfDD4dOZP8Yx8MwAU0vxSLjmrRp3mwPNrItNKEQiINuz7lp4C8rNCdkpFfaIK50fuEPN3/hmrsJiihCadaIdoGvhdBXhQ2NVEViyJR2bxChW8yPDb4dC0rKxpa4ZWJlK7mkXmkSx/qhcFJyLk5xS8AeREvqr58EmjupwvnpgoMffX1i/fFHBIlTBRnH9FoX39pubQEX7V/qHlyvizWzsali3+J0dpUdbtr5yevMKTZ7qlUmm1t0zciRNTTbe0eqX67jxufF3jvf+jmptqduy8RV9Ev7VzR01Ts+T/hOoXibyjR+MTst4tKC8tnTP/Ixb8jX/shGya9MPi0tLS8gXvhRJu3U1NrX+XwCcKhZh8s75QqdLMu0YWKRTXAaEbHdw0g/ZsCjuPCjSk+wKXhjJ/H5qGVFBwKK7K1/uqYLUnF43lB69Fc0lNwelwZrpPUxABo1JohHOxgrizBCqTWnQBlWfADJSRAfv8bj3DY28kRs+iLwqMweZGv9zKFO7gKyf+YxlxWTCh2Y/KoqI0Mm2c9hi6elAnYOKud6DTFcQGtLGQyIxcOZ0xw9Q7ctLKwN2RZwLVOqm3FyBPn7PsoaTq87cpde21wM5wW+CUNAXvey2FUvtdwUubYlOgHq0N2f/tzqofOmi/78xL6q3LvxB4OHJN4NgRvTa/GRPnj0LV5J4wFEYFPj1h7tke4hhBTApV+AClMqmE2+EC1h0ClXWsOpm3bHJO3HrWvjGHWRKYtgLgxv9CfzbyBquJGuMa38gd3+iKaaLeYD0b+Qsd4MavoCKSwyvgC8ZlL59MbJhPI9Pw+yH0xR08lUX9f8sTrvLFobhKChf5sovvPY7KpKHT1/s1T+gjCSIb6Pfkzen1r1ZlUlNiBDFi8WuJPBblMhpwyS83XUAvbHq5ZEHDj5UelL/Op85/LJUT+TuYwq0v50ZjMYsCs+gYfW/kqLUCNeWN4K2GNLVo2VG+Dv7OC/TbORaVidFzyU1B6T6Z6XBTcC7pfrO8kNiINiiI05dvL29OX00TRNbTvw2fDzPQ6AyYP09NORgm8EFRuCdMTY6lO1KlcT7JXxOBZ+whX2+BGg/IW5JishnpU+PiMmaM0Di0fZ6CHt9CKtc+rumBniVYNfzSuTnDZGBymBkSG4ZWDfz6OdG5FVSigkSoO8EsTsidufnzZzIxnUDcmJn589FZPLb5UHf9C0VXl6K/3kKgE/0KS30/FVrq/0VPR9cYNq6tMcZU5MUVJiQUxmXoXr/WpccXcBJ+jufrXr5axBNGgf4bt4hgw7qQ6KcvXwOTytiGHd5K6KucurqLQUklwQ2O2Uc4NAINhN4majkcbSIziaPRchILdoCkHA5Hk8RM5Gg1nKQCyYweRROfc+/ywIFpF9YPgMoLiqZnB06rblZWDygHfps2oL5n4mzT3nzf1iJQzzoLsgUtmVDshYKKpdMGCnvWcp4qT3MPDKwYmHTgacGevIbCrH/UOdSpohbOhqLCs2C0iDNnBbcoBZSH5ZwFDenLJMts8ZKmhw0FPf/MpP6+2nlPwdOln6+Jri3TDqh+vxUgeiladoeoDM37XX1PXE1VUI8dGMoiclbnlkz73eoeV7vHW3TupOp7VldTf73Qw/m883Qu633BDsCJzuIw01sFn1lD3n7+IX41Od8MKHkUQM6lAO9MmL5UV9dMy1CLk2dOOf50ZhM3lZhjaSvDS6UBzGTLoOJmJhtggnEZ3VI6PLO4eCaf1z/LDFLmj00nnDF2OPPGSxQAXChcFbOT+S4vNW8dz5b8zehm/B2VHT5D3ruw40z/VRe55MGOozuRq57golLzAeg6vydMybzOzE6DHfv84PjscDSvmCCUlC7Lc39CyCKdr/GYS+nFo+ufyMsP8uMultTe2BXp3hDCuM5g3EiCJ2s8FvZ7nj9+npOy67zxPOgkAmsQocU3jXtyC0kJP2hM78kjl2cT9Sy9eKibftzzOoB/x0Nv8j8CjjHCIkGxottjC5L7W1AAlHUGaBMYQM/dAiFvV9MfyAPyAegUC9oN2HXvEqIEoAF3gDx8+AQHgMCQlzYrRQEt0IMq8CtQgnIg/+NZ/akiUAncT+O1j0EriKOIfAUO8lg92yfyDDTS97ple92mEsijfBPkAQ==) format('woff2');unicode-range:U+23f1,U+270f,U+1f4c4,U+1f4cb,U+1f4cc,U+1f4d6,U+1f50e,U+1f5a5,U+1f5a8}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+1f3a7,U+1f3ac,U+1f4f7}</style><!--/hj-emfont--></head><body>
 <main>
 <p class="mu-area">⏱️ 빠르기와 셈여림 · 08</p>
 <h1>빠르기</h1>
@@ -4770,6 +4802,18 @@ window.MT={"no":"08","slug":"tempo","area":"빠르기와 셈여림","ico":"⏱�
     var st = { box: box, cv: cv, c2: c2, sc: sc, cam: cam, g: g, tags: tags, on: false, spin: !calm && info.spin !== false, ry: info.ry == null ? -0.35 : info.ry, rx: info.rx == null ? 0.08 : info.rx, w: 0, h: 0, last: 0, dirty: true, anim: null, fov: info.fov };
     var yl = info.ryLim || 99, xl = info.rxLim || [-0.45, 0.6];
     g.rotation.set(st.rx, st.ry, 0);
+    /* 크게 보기 창의 돌리기 단추(2026-12-17): 천천히 돌아 그 각도에 멈춤 */
+    var ry0 = st.ry, rx0 = st.rx;
+    function tween(ry, rx) {
+      var a = st.ry, b = st.rx, t0 = 0; st.spin = false; hint.style.opacity = 0;
+      st.tw = function (now) { if (!t0) t0 = now; var k = calm ? 1 : Math.min(1, (now - t0) / 360); k = 1 - Math.pow(1 - k, 3); st.ry = a + (ry - a) * k; st.rx = b + (rx - b) * k; return k < 1 };
+      kick();
+    }
+    box._p3 = {
+      turn: function (d) { tween(Math.max(-yl, Math.min(yl, st.ry + d)), st.rx) },
+      tilt: function (d) { tween(st.ry, Math.max(xl[0], Math.min(xl[1], st.rx + d))) },
+      home: function () { tween(ry0, rx0) }
+    };
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, ry: st.ry, rx: st.rx, id: e.pointerId, moved: false } });
     cv.addEventListener('pointermove', function (e) {
@@ -4805,6 +4849,7 @@ window.MT={"no":"08","slug":"tempo","area":"빠르기와 셈여림","ico":"⏱�
     size(st);
     if (st.spin) { st.ry += Math.min(now - (st.last || now), 50) * 0.00035; st.dirty = true }
     if (st.anim) { if (st.anim(now) === false) st.anim = null; st.dirty = true }
+    if (st.tw) { if (st.tw(now) === false) st.tw = null; st.dirty = true }
     st.last = now;
     if (!st.dirty) return;
     var r = rend(); if (!r || !st.w) return;
@@ -4823,7 +4868,7 @@ window.MT={"no":"08","slug":"tempo","area":"빠르기와 셈여림","ico":"⏱�
     raf = 0; var more = false;
     LIVE = LIVE.filter(function (st) {
       if (!document.body.contains(st.box)) return false;
-      if (st.on && !document.hidden) { draw(st, now); if (st.spin || st.anim) more = true }
+      if (st.on && !document.hidden) { draw(st, now); if (st.spin || st.anim || st.tw) more = true }
       return true;
     });
     if (more) kick();
@@ -4847,40 +4892,63 @@ window.MT={"no":"08","slug":"tempo","area":"빠르기와 셈여림","ico":"⏱�
   window.addEventListener('resize', kick);
 })();
 
-// 악기 카드 크게 보기(2026-12-16): 그림 있는 카드를 누르면 가운데에 크게 떠요
+// 그림 크게 보기(2026-12-16 악기 카드, 2026-12-17 선생님: '음악감상실 설명 그림을 누르면 팝업처럼 크게 돌려 보게'):
+// 그림 있는 카드(.mu-card.haspic)와 낱말 그림 카드(.mu-term)를 누르거나 그림 왼쪽 아래 '크게 보기' 단추를 누르면 가운데 창에 크게 떠요.
+// 창 안 입체 그림은 끌어서 돌리고, 밑 단추로 왼쪽·오른쪽·위·아래로 돌리거나 처음 모습으로. Esc·바깥·✕로 닫힘.
 (function () {
-  var ov = null, last = null;
+  var ov = null, last = null, SEL = '.mu-card.haspic, .mu-term';
   function close() { if (!ov) return; ov.remove(); ov = null; document.body.classList.remove('mu-popon'); if (last) try { last.focus() } catch (e) {} }
-  function open(card) {
-    close(); last = card;
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+  function open(card, from) {
+    close(); last = from || card;
+    var term = card.classList.contains('mu-term');
     var sv = card.querySelector('.mu-pic>svg'), pc = card.querySelector('.mu-pic');
-    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic'; body.style.cssText = card.getAttribute('style') || '';
+    var body = document.createElement('div'); body.className = 'mu-popc mu-card haspic' + (term ? ' mu-popt' : ''); body.style.cssText = card.getAttribute('style') || '';
     var html = '';
-    if (sv) html += '<span class="mu-pic" data-k="' + pc.getAttribute('data-k') + '" role="img" aria-label="' + (pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>';
-    [].forEach.call(card.children, function (c) { if (!c.classList.contains('mu-pic')) html += c.outerHTML });
+    if (sv) html += '<span class="mu-pic" data-k="' + esc(pc.getAttribute('data-k')) + '" role="img" aria-label="' + esc(pc.getAttribute('aria-label') || '') + '">' + sv.outerHTML + '</span>'
+      + '<div class="mu-p3c" role="group" aria-label="그림 돌리기"><span class="mu-p3l">돌려 보기</span>'
+      + '<button type="button" data-t="-0.79" aria-label="왼쪽으로 돌리기">◀ 왼쪽</button><button type="button" data-t="0.79" aria-label="오른쪽으로 돌리기">오른쪽 ▶</button>'
+      + '<button type="button" data-x="0.3" aria-label="위에서 보기">▲ 위</button><button type="button" data-x="-0.3" aria-label="아래에서 보기">▼ 아래</button>'
+      + '<button type="button" class="q" data-h="1">↺ 처음 모습</button></div>';
+    var src = term ? card.querySelector('.mu-tt') : card;
+    [].forEach.call(src ? src.children : [], function (c) { if (!c.classList.contains('mu-pic') && !c.classList.contains('mu-zoom')) html += c.outerHTML });
     body.innerHTML = html;
     ov = document.createElement('div'); ov.className = 'mu-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     var t = card.querySelector('b'); ov.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
     var x = document.createElement('button'); x.type = 'button'; x.className = 'mu-popx'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
     body.insertBefore(x, body.firstChild); ov.appendChild(body); document.body.appendChild(ov);
     document.body.classList.add('mu-popon'); x.onclick = close;
-    ov.addEventListener('click', function (e) { if (e.target === ov) close() });
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) { close(); return }
+      var bt = e.target.closest && e.target.closest('.mu-p3c button'), big = body.querySelector('.mu-pic');
+      if (!bt || !big || !big._p3) return;
+      if (bt.hasAttribute('data-h')) big._p3.home();
+      else if (bt.hasAttribute('data-x')) big._p3.tilt(+bt.getAttribute('data-x'));
+      else big._p3.turn(+bt.getAttribute('data-t'));
+    });
     x.focus();
   }
   function prep() {
-    document.querySelectorAll('.mu-card.haspic:not([data-pop])').forEach(function (c) {
-      if (c.closest('#slides') || c.closest('.mu-pop')) return;
-      c.setAttribute('data-pop', '1'); c.tabIndex = 0; c.setAttribute('role', 'button');
-      var t = c.querySelector('b'); c.setAttribute('aria-label', (t ? t.textContent : '') + ' 크게 보기');
+    document.querySelectorAll(SEL).forEach(function (c) {
+      if (c.hasAttribute('data-pop') || c.closest('#slides') || c.closest('.mu-pop')) return;
+      var pc = c.querySelector('.mu-pic'); if (!pc) return;
+      c.setAttribute('data-pop', '1');
+      var t = c.querySelector('b'), name = (t ? t.textContent : '') + ' 크게 보기';
+      if (!c.classList.contains('mu-term')) { c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', name) }
+      var z = document.createElement('button'); z.type = 'button'; z.className = 'mu-zoom'; z.setAttribute('aria-label', name); z.innerHTML = '<span aria-hidden="true">⤢</span> 크게 보기';
+      pc.appendChild(z);
     });
   }
   document.addEventListener('click', function (e) {
-    var c = e.target.closest && e.target.closest('.mu-card[data-pop]'); if (!c || e.target.closest('a, button')) return;
+    var z = e.target.closest && e.target.closest('.mu-zoom');
+    if (z) { var zc = z.closest('[data-pop]'); if (zc) { e.preventDefault(); open(zc, z) } return }
+    var c = e.target.closest && e.target.closest('.mu-card[data-pop], .mu-term[data-pop]'); if (!c || e.target.closest('a, button')) return;
     var pc = c.querySelector('.mu-pic'); if (pc && pc._drag && Date.now() - pc._drag < 500) return;
     open(c);
   });
   document.addEventListener('keydown', function (e) {
     if (ov && e.key === 'Escape') { close(); return }
+    if (ov && e.key === 'Tab') { var f = ov.querySelectorAll('button, a[href]'); if (f.length) { var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus() } } return }
     var c = document.activeElement; if (c && c.matches && c.matches('.mu-card[data-pop]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c) }
   });
   prep(); if (window.MutationObserver) new MutationObserver(prep).observe(document.body, { childList: true, subtree: true });
