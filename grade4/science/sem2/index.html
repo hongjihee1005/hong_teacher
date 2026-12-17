@@ -1653,7 +1653,7 @@ html body main .hj-twork[hidden]{display:none!important}
 .hj-twork .tw-k{flex:none;width:16px;height:16px;border:1.8px solid #9AA3B2;border-radius:4px;font-size:12px;line-height:13px;text-align:center;align-self:center;color:#1A6E52}
 .hj-twork .tw-ok .tw-x{text-decoration:line-through;color:var(--soft,#6B7280)}
 .hj-twork .tw-tg{flex:none;font-size:11.5px;font-weight:700;color:#4B5465;background:rgba(127,127,127,.12);border-radius:5px;padding:1px 6px}
-.hj-twork .tw-tg.cal{color:#1A6E52;background:#E6F4EE}.hj-twork .tw-tg.cal.tk{color:#9B1650;background:#F8E8EF}.hj-twork .tw-tg.me{color:#9A520C;background:#FBEFE2}
+.hj-twork .tw-tg.cal{color:#1A6E52;background:#E6F4EE}.hj-twork .tw-tg.cal.tk{color:#9B1650;background:#F8E8EF}.hj-twork .tw-tg.me{color:#9A520C;background:#FBEFE2}.hj-twork .tw-tg.nis{color:#5B3E96;background:#EFE9F8}
 .hj-twork .tw-e{margin:4px 0;font-size:14.5px;color:var(--soft,#6B7280)}
 .hj-twork .tw-more{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:700;color:inherit}
 @media (max-width:900px){.hj-twork .tw-g{grid-template-columns:1fr}}
@@ -2102,22 +2102,38 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
    시트·캘린더는 여기서 새로 받지 않음(업무 쪽·우리 반 교실을 열면 새로 읽음). 연결한 것도 적은 할 일도 없으면 보이지 않음. 선생님 모드에서만(hj-tonly). */
 /* ✕(2026-12-16 선생님 요청: 구글 캘린더는 개인 일정이 있을 수 있어) — 캘린더 일정은 cal.hide, 시트·PDF 일정은 work.hideS에 넣어 이 사이트에서만 숨기고(원본은 그대로),
    내가 적은 할 일(work.my)은 지움. 바로 앞 하나는 '되돌리기'. 우리 반 교실·업무 쪽(app.js)과 같은 열쇠 — 드라이브 저장은 업무 쪽을 열 때 올라감. */
-(function(){var el=document.getElementById('hjTwork');if(!el)return;var ED={};
+(function(){var el=document.getElementById('hjTwork');if(!el)return;var ED={},NB=0;
+ /* 인증키가 없으면 나이스가 한 번에 5개만 줘서 5개가 넘는 기간은 반으로 나눠 다시 읽음(app.js neisGet과 같음) */
+ function nload(NS,src){function P2(n){return(n<10?'0':'')+n}function F(d){return d.getFullYear()+P2(d.getMonth()+1)+P2(d.getDate())}
+  function raw(a,b){var q='Type=json&pIndex=1&pSize='+(NS.key?1000:5)+(NS.key?'&KEY='+encodeURIComponent(NS.key):'')+'&ATPT_OFCDC_SC_CODE='+encodeURIComponent(NS.office)+'&SD_SCHUL_CODE='+encodeURIComponent(NS.school)+'&AA_FROM_YMD='+F(a)+'&AA_TO_YMD='+F(b);
+   return fetch('https://open.neis.go.kr/hub/SchoolSchedule?'+q).then(function(r){return r.json()}).then(function(j){if(j.RESULT){if(/INFO-200/.test(j.RESULT.CODE||''))return{n:0,rows:[]};throw 0}
+    var S=j.SchoolSchedule||[];return{n:+(((S[0]||{}).head||[{}])[0].list_total_count)||0,rows:(S[1]&&S[1].row)||[]}})}
+  function get(a,b){return raw(a,b).then(function(r){var days=Math.round((b-a)/864e5);if(r.n<=r.rows.length||days<1)return r.rows;var m=new Date(a);m.setDate(m.getDate()+Math.floor(days/2));var m2=new Date(m);m2.setDate(m2.getDate()+1);
+   return Promise.all([get(a,m),get(m2,b)]).then(function(x){return x[0].concat(x[1])})})}
+  var a=new Date();a.setDate(a.getDate()-14);var b=new Date();b.setDate(b.getDate()+75);
+  get(a,b).then(function(rows){var L=rows.filter(function(r){return r.EVENT_NM&&r.AA_YMD&&!/토요휴업일/.test(r.EVENT_NM)}).map(function(r){var w=String(r.AA_YMD);return{d:w.slice(0,4)+'-'+w.slice(4,6)+'-'+w.slice(6,8),t:String(r.EVENT_NM).trim()}}).sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});
+   var out=[],last={};L.forEach(function(x){var p=last[x.t];if(p&&(p.e||p.d)===x.d)return;if(p&&(new Date(x.d+'T00:00')-new Date((p.e||p.d)+'T00:00'))/864e5<=3)p.e=x.d;else{var o={d:x.d,t:x.t};out.push(o);last[x.t]=o}});
+   var D2=JSON.parse(localStorage.getItem('hj-class-v1')||'null');if(!D2||!D2.work)return;var n2=D2.neis||{};if(n2.office+'/'+n2.school!==src)return;
+   if(!D2.work.neis||typeof D2.work.neis!=='object')D2.work.neis={};D2.work.neis.cache={at:Date.now(),src:src,items:out};localStorage.setItem('hj-class-v1',JSON.stringify(D2));run()}).catch(function(){})}
  function run(){var D;try{D=JSON.parse(localStorage.getItem('hj-class-v1')||'null')}catch(e){}
  var W=D&&D.work,WK='work/ind'+'ex.html';if(!W){el.hidden=true;return}
  function SV(){try{localStorage.setItem('hj-class-v1',JSON.stringify(D))}catch(e){}}
- var HS=W.hideS&&typeof W.hideS==='object'?W.hideS:{};function SK(x){return(x.src==='pdf'?'p':'s')+'|'+x.d+'|'+x.t}
+ var HS=W.hideS&&typeof W.hideS==='object'?W.hideS:{};function SK(x){return(x.src==='pdf'?'p':x.src==='neis'?'n':'s')+'|'+x.d+'|'+x.t}
  function E(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function P(n){return(n<10?'0':'')+n}function K(d){return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())}
  var sh=(W.sheets||[]).slice();if(W.url&&W.cache)sh.unshift({url:W.url,on:true,cache:W.cache,name:'학교 일정'});
  var many=sh.length>1,all=[],at=0;
  sh.forEach(function(x){var c=x.cache;if(x.on===false||!c||c.src!==x.url||!c.items)return;at=Math.max(at,c.at||0);c.items.forEach(function(y){var o=Object.assign({},y);if(many)o.sn=x.name||'시트';o.hk='s:'+SK(o);if(!HS[SK(o)])all.push(o)})});
  (W.pdf||[]).forEach(function(x){var o=Object.assign({src:'pdf'},x);o.hk='s:'+SK(o);if(!HS[SK(o)])all.push(o)});
+ /* 나이스 학사 일정(2026-12-17) — 업무 쪽(app.js loadNeis)과 같은 자료, 여기서도 6시간 지났으면 새로 읽음 */
+ var NS=D.neis||{},nsrc=NS.office&&NS.school?NS.office+'/'+NS.school:'',N=W.neis||{},nOn=!!nsrc&&!N.off;
+ if(nOn&&N.cache&&N.cache.src===nsrc){at=Math.max(at,N.cache.at||0);(N.cache.items||[]).forEach(function(x){var o=Object.assign({src:'neis'},x);o.hk='s:'+SK(o);if(!HS[SK(o)])all.push(o)})}
+ if(nOn&&!NB&&!(N.cache&&N.cache.src===nsrc&&Date.now()-(N.cache.at||0)<6*36e5)){NB=1;nload(NS,nsrc)}
  var C=W.cal,cal=C&&C.on&&C.cache&&C.cache.items;
  if(cal){var nm={},pr={},ow={},hide=C.hide||{},ed=C.edit||{};(C.list||[]).forEach(function(x){if(x.on){nm[x.id]=x.primary?'내 캘린더':x.task?(x.name&&!/^(내 할 일 목록|My Tasks)$/.test(x.name)?'할 일 · '+x.name:'할 일'):x.name}pr[x.id]=x.primary||!!x.task;ow[x.id]=!!(x.own||x.primary||x.task)});at=Math.max(at,C.cache.at||0);
   cal.forEach(function(x){var k=x.cid+'|'+(x.eid||x.d+'|'+x.t);if(!(x.cid in nm)||hide[k])return;var o=Object.assign({},x,{cn:nm[x.cid],pri:!!pr[x.cid],own:!!(ow[x.cid]&&x.eid),hk:(ow[x.cid]&&x.eid?'g:':'c:')+k}),e=ed[k];
    if(e){if(e.t)o.t=e.t;if(e.tm!==undefined)o.tm=e.tm}all.push(o)})}
- var my=W.my||[],linked=sh.length||(W.pdf||[]).length||(C&&C.on);if(!linked&&!my.length){el.hidden=true;return}
+ var my=W.my||[],linked=sh.length||(W.pdf||[]).length||(C&&C.on)||nOn;if(!linked&&!my.length){el.hidden=true;return}
  var kw=String(W.kw||'').split(/[,\n]/).map(function(x){return x.trim()}).filter(Boolean);
  function mine(x){if(x.src==='cal'&&x.pri)return true;return kw.length&&kw.some(function(k){return String(x.t||'').indexOf(k)>=0})}
  function on(day){return all.filter(function(x){return x.d===day||(x.e&&x.d<=day&&day<=x.e)}).sort(function(a,b){var p=a.tm||'99',q=b.tm||'99';return p<q?-1:p>q?1:0})}
@@ -2125,7 +2141,7 @@ document.addEventListener('click',close);document.addEventListener('keydown',fun
  var DAYS='일월화수목금토';
  function XB(k,lab){return '<button class="tw-del" type="button" data-tx="'+E(k)+'" aria-label="'+E(lab)+'" title="'+E(lab)+'">✕</button>'}
  function HB(x){return XB(x.hk,x.own?'구글 '+(x.task?'할 일':'캘린더')+'에서 지우기':x.src==='cal'?'이 사이트에서만 숨기기 (구글 '+(x.task?'할 일':'캘린더')+'은 그대로)':'이 사이트에서만 숨기기 (시트는 그대로)')}
- function li(x){var tag=x.src==='cal'?'<span class="tw-tg cal'+(x.task?' tk':'')+'">'+E(x.cn||'캘린더')+'</span>':x.sn?'<span class="tw-tg">'+E(x.sn)+'</span>':x.src==='pdf'?'<span class="tw-tg">PDF</span>':'';
+ function li(x){var tag=x.src==='cal'?'<span class="tw-tg cal'+(x.task?' tk':'')+'">'+E(x.cn||'캘린더')+'</span>':x.sn?'<span class="tw-tg">'+E(x.sn)+'</span>':x.src==='pdf'?'<span class="tw-tg">PDF</span>':x.src==='neis'?'<span class="tw-tg nis">나이스</span>':'';
   var tm=x.tm?x.tm:x.e?'~'+(+x.e.slice(5,7))+'/'+(+x.e.slice(8)):'';return '<li'+(x.ok?' class="tw-ok"':'')+'><span class="tw-t">'+E(tm)+'</span><span class="tw-x">'+E(x.t)+'</span>'+tag+HB(x)+'</li>'}
  function ul(a,empty,n){n=n||4;if(!a.length)return '<p class="tw-e">'+empty+'</p>';return '<ul>'+a.slice(0,n).join('')+'</ul>'+(a.length>n?'<a class="tw-more" href="'+WK+'">'+(a.length-n)+'개 더 보기</a>':'')}
  var mineL=myT.map(function(z){return '<li class="'+(z.ok?'tw-ok':'')+'"><span class="tw-k" aria-label="'+(z.ok?'한 일':'할 일')+'">'+(z.ok?'✓':'')+'</span><span class="tw-x">'+E(z.t)+'</span>'+XB('m:'+my.indexOf(z),'할 일 지우기')+'</li>'}).concat(M.map(li));
