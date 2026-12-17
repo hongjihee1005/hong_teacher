@@ -347,6 +347,101 @@ html body .hs-artrail nav#arNav a{border-color:transparent!important;background:
 html body .hs-artrail nav#arNav a:hover{background:color-mix(in srgb,var(--ink,#141A26) 6%,transparent)!important;color:var(--ink,#141A26)!important}
 html body .hs-artrail nav#arNav a[aria-current="page"]{background:color-mix(in srgb,var(--acc) 12%,transparent)!important;color:var(--acc)!important}
 }
+/* ── 단계 화면 메뉴 다시 묶기·문제와 답 칸 띄우기(2026-12-17 선생님: '메뉴가 흩어져 한눈에 안 들어옴, 문제와 답 쓰는 곳이 너무 붙어 있음') ──
+   위 한 줄(← 단계 목록 | 이전·다음 한 묶음) → 머리판(단계 이름 + 연습하기/학습지 고르기 막대) → 활동판 하나(설정 줄 · 진행 줄 · 문제 · 답 칸 · 확인)
+   고르기 막대는 수학 교구실 tl-seg와 같은 모양. 기초연산 단계 화면(영역 9쪽 + 학년 6쪽)에만, 화면에서만. */
+@media screen{
+.ar-card[hidden],.ar-play[hidden],.ar-res[hidden]{display:none!important}
+/* 단계 화면에서는 위 큰 영역 제목을 숨기고(머리판에 영역·단계가 다 있음) 단계 이름을 크게 */
+html:not(#hjz) body.sk-open main>h1,html:not(#hjz) body.sk-open main>.sub{display:none!important}
+/* 위 한 줄 */
+.ar-top{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
+.ar-top .ar-b{min-height:40px;padding:6px 12px;border:0;background:transparent;color:var(--soft);font-weight:700;border-radius:10px}
+.ar-top .ar-b:hover,.ar-top .ar-b:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ar-step{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.ar-step .ar-b{border-radius:0;min-height:40px;padding:6px 14px;color:var(--ink)}
+.ar-step .ar-b+.ar-b{border-left:1px solid var(--line)}
+.ar-step .ar-b:disabled{opacity:.35}
+/* 머리판 */
+.ar-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px clamp(16px,2.4vw,26px) 16px;margin:0 0 14px}
+html:not(#hjz) body main .ar-head p.ar-skno{margin:0 0 2px;font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--acc)}
+html:not(#hjz) body main .ar-head h2.ar-skt{margin:0;font-family:var(--display,inherit);font-size:clamp(26px,2.8vw,34px)!important;line-height:1.25!important}
+html:not(#hjz) body main .ar-head p.ar-note{margin:4px 0 0;font-size:16px;color:var(--soft)}
+/* 연습하기 · 학습지: 한 틀 안의 고르기 막대 */
+html:not(#hjz) body main .ar-head .ar-tabs{display:inline-flex!important;width:auto;gap:3px!important;margin:14px 0 0!important;padding:4px!important;border:1px solid var(--line)!important;border-radius:13px;background:var(--bg)!important}
+html:not(#hjz) body main .ar-head .ar-tabs button{margin:0!important;border:0!important;border-radius:9px!important;min-height:40px;padding:6px 18px!important;font-size:16px!important;font-weight:600;color:var(--soft)!important;display:inline-flex;align-items:center;gap:6px;background:none!important}
+html:not(#hjz) body main .ar-head .ar-tabs button:not([aria-selected="true"]):hover{color:var(--ink)!important;background:color-mix(in srgb,var(--paper) 70%,transparent)!important}
+html:not(#hjz) body main .ar-head .ar-tabs button[aria-selected="true"]{background:var(--paper)!important;color:color-mix(in srgb,var(--acc) 85%,var(--ink))!important;font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+/* 활동판: 설정 줄 + 문제를 한 판에 */
+.ar-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ar-card>.ar-play,.ar-card>.ar-res{border:0!important;border-radius:0;background:none}
+.ar-set{margin:0!important;padding:10px clamp(14px,2.4vw,24px);border-bottom:1px solid var(--line);gap:8px 10px!important}
+.ar-set .ar-lab,.ar-card .ar-lab{font-size:14px;font-weight:700;color:var(--soft)}
+.ar-set .ar-grp{gap:3px!important;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.ar-set .ar-grp>.ar-b{min-height:36px;padding:4px 14px;border-radius:8px!important;border:0!important;font-size:15px;font-weight:600}
+.ar-set .ar-grp>.ar-b[aria-pressed="true"]{background:var(--paper)!important;color:color-mix(in srgb,var(--acc) 85%,var(--ink))!important;font-weight:800;box-shadow:0 1px 2px rgba(40,25,10,.12),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+.ar-set>.ar-kpt{min-height:38px;padding:5px 12px;border-radius:10px!important;font-size:15px}
+.ar-card>.ar-play{padding:16px clamp(16px,3vw,32px) 22px}
+/* 진행 줄: 번호 · 막대 · 맞은 수 · 시간을 한 줄에 */
+.ar-meter{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+.ar-meter .ar-prog{flex:1;height:8px;min-width:60px}
+.ar-meter>span{flex:none;white-space:nowrap}
+/* 지시문: 문제 위 작은 이름표 */
+.ar-card .ar-ask{display:table;margin:22px auto 0;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--ink) 4.5%,transparent);font-size:15px;color:var(--soft)}
+.ar-card .ar-ask:empty{display:none}
+/* 문제 칸: 위아래 여백을 고르게, 확인 단추를 문제 가까이 */
+.ar-card .ar-stage{min-height:clamp(130px,20vh,210px);padding:22px 0 10px}
+/* 글 문제는 답 칸을 다음 줄로 — 문제 글과 답 칸 사이를 띄움(화살표 → 대신 빈 줄) */
+.ar-stage .ar-q .ar-to{display:block;width:100%;flex:0 0 100%;height:clamp(16px,2.2vw,26px);margin:0;overflow:hidden;font-size:0;line-height:0;color:transparent}
+.ar-stage .ar-q.tx{row-gap:0;line-height:1.35}
+.ar-stage .ar-q.tx>.ar-in.wide{width:min(14ch,100%);height:1.45em;font-size:.82em;border-width:2.5px;border-radius:12px}
+.ar-stage .ar-q.tx>.ar-in:not(.wide),.ar-stage .ar-q.tx>:is(.ar-qr,.ar-wu,.ar-fin,.ar-cmp,.ar-pk){margin-top:0}
+.ar-stage .ar-qa{margin-top:.7em}
+.ar-stage .ar-qa .ar-to{display:none}
+.ar-stage .ar-q.fq .ar-qh .ar-to{height:clamp(12px,1.6vw,20px)}
+.ar-card .ar-msg{min-height:1.5em;margin:4px 0 0}
+.ar-card .ar-act{margin:8px 0 0!important}
+.ar-card .ar-act .ar-b.go{min-width:150px;justify-content:center}
+/* 학습지: 번호 고르기와 인쇄를 한 판에 */
+.ar-wcard{margin:0 0 14px}
+.ar-wrow{display:flex;align-items:flex-start;gap:12px;padding:14px clamp(14px,2.4vw,24px);border-bottom:1px solid var(--line)}
+.ar-wrow>.ar-lab{flex:none;padding-top:8px;min-width:76px}
+.ar-wcard .ar-nos{flex:1;display:grid!important;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px!important}
+.ar-wcard .ar-nos button{min-width:0!important;min-height:36px!important;border:1px solid transparent!important;background:transparent!important;border-radius:8px!important;font-size:15px;font-weight:600;color:var(--soft)}
+.ar-wcard .ar-nos button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)!important;color:var(--ink)}
+.ar-wcard .ar-nos button[aria-current="true"]{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;font-weight:800}
+.ar-wact{margin:0!important;padding:10px clamp(14px,2.4vw,24px);gap:8px 12px!important}
+.ar-wact>.ar-lab{min-width:76px}
+.ar-pgrp{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.ar-pgrp>.ar-b{border:0!important;border-radius:0!important;min-height:40px;padding:6px 16px;font-size:15px;box-shadow:none!important;color:var(--ink)!important;background:transparent!important}
+.ar-pgrp>.ar-b+.ar-b{border-left:1px solid var(--line)!important}
+.ar-pgrp>.ar-b.go{background:var(--acc)!important;color:#fff!important;font-weight:800}
+.ar-pgrp>.ar-b:not(.go):hover{background:color-mix(in srgb,var(--ink) 6%,transparent)!important}
+.ar-wact>#wsKeyView{min-height:40px;padding:6px 12px;font-size:15px}
+}
+/* 휴대폰 */
+@media screen and (max-width:620px){
+.ar-top{margin-bottom:10px}
+.ar-top .ar-b{padding:6px 8px;font-size:15px}
+.ar-step .ar-b{padding:6px 10px;font-size:15px}
+.ar-head{padding:14px 14px 14px;border-radius:16px}
+html:not(#hjz) body main .ar-head .ar-tabs{display:flex!important}html:not(#hjz) body main .ar-head .ar-tabs button{flex:1;justify-content:center;padding:6px 8px!important}
+.ar-set .ar-grp>.ar-b{padding:4px 10px}
+.ar-meter{gap:10px;font-size:14px}
+.ar-card .ar-ask{font-size:14px;margin-top:16px}
+.ar-card .ar-stage{min-height:120px;padding:16px 0 6px}
+.ar-wrow{flex-direction:column;gap:6px}.ar-wrow>.ar-lab{padding-top:0}
+.ar-wcard .ar-nos{width:100%;grid-template-columns:repeat(10,minmax(0,1fr))}
+.ar-wact>.ar-lab{display:none}.ar-pgrp{flex:1 1 100%;display:flex}.ar-pgrp>.ar-b{flex:1 1 auto;justify-content:center;padding:6px 8px;white-space:nowrap}.ar-wact>#wsKeyView{margin-left:auto}
+}
+/* 넓은 화면 왼쪽 메뉴바의 '다른 쪽' 영역: 한 줄에 하나(이름이 잘리지 않게) */
+@media screen and (min-width:1200px){
+html body .hs-artrail nav#arNav{grid-template-columns:1fr!important;gap:1px!important}
+/* 단계 화면에서는 왼쪽 '1 ○학년' 차례 한 줄이 쓸모없어 숨기고 영역 목록을 위로 */
+html body.sk-open .hs-artrail .hs-trs{display:none!important}
+html body.sk-open .hs-artrail .hs-arnav{margin-top:0!important;padding-top:0!important;border-top:0!important}
+html body .hs-artrail nav#arNav a{justify-content:flex-start!important;grid-column:auto!important;margin-left:0!important;min-height:36px;font-size:14.5px!important;padding:4px 10px!important}
+}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2802,28 +2897,31 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div id="arList"></div>
 </section>
 <section id="arSkill" hidden>
-<div class="ar-bar"><button type="button" class="ar-b" id="skBack">← 단계 고르기</button><span class="ar-sp"></span><button type="button" class="ar-b" id="skPrev">← 이전 단계</button><button type="button" class="ar-b" id="skNext">다음 단계 →</button></div>
+<!-- 단계 화면(2026-12-17 선생님: 메뉴가 흩어져 한눈에 안 들어옴) — 위 한 줄(목록·이전·다음) → 머리판(단계 이름·연습/학습지) → 활동판(설정 줄 + 문제) -->
+<div class="ar-top"><button type="button" class="ar-b ar-back" id="skBack">← 단계 목록</button><span class="ar-sp"></span><span class="ar-step" role="group" aria-label="단계 옮기기"><button type="button" class="ar-b" id="skPrev">← 이전 단계</button><button type="button" class="ar-b" id="skNext">다음 단계 →</button></span></div>
+<div class="ar-head">
 <p class="ar-skno" id="skNo"></p>
 <h2 class="ar-skt" id="skTitle"></h2>
 <p class="ar-note" id="skDe"></p>
 <div class="ar-tabs" id="skTabs" role="tablist"><button type="button" role="tab" data-t="p" aria-selected="true">✏️ 연습하기</button><button type="button" role="tab" data-t="w" aria-selected="false">🖨️ 학습지</button></div>
-<div id="tPrac">
-<div class="ar-bar"><span class="ar-lab">문제 수</span><span id="prN" class="ar-grp"></span><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
+</div>
+<div id="tPrac" class="ar-card">
+<div class="ar-bar ar-set"><span class="ar-lab">문제 수</span><span id="prN" class="ar-grp"></span><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
 <div id="prPlay" class="ar-play">
-<div class="ar-prog"><i id="prBar"></i></div>
-<div class="ar-stat"><span id="prCnt"></span><span id="prOk"></span><span id="prTime"></span></div>
+<div class="ar-meter"><span id="prCnt"></span><div class="ar-prog"><i id="prBar"></i></div><span id="prOk"></span><span id="prTime"></span></div>
 <p class="ar-ask" id="prAsk"></p>
 <div class="ar-stage" id="prQ"></div>
 <p class="ar-msg" id="prMsg" aria-live="polite"></p>
-<div class="ar-bar ctr"><button type="button" class="ar-b go" id="prGo">확인 ✔</button><button type="button" class="ar-b go" id="prNext" hidden>다음 문제 →</button></div>
+<div class="ar-bar ctr ar-act"><button type="button" class="ar-b go" id="prGo">확인 ✔</button><button type="button" class="ar-b go" id="prNext" hidden>다음 문제 →</button></div>
 </div>
 <div id="prEnd" class="ar-res" hidden><div id="prRes"></div>
 <div class="ar-bar ctr"><button type="button" class="ar-b go" id="prAgain">🔄 다시 하기</button><button type="button" class="ar-b" id="prNextSk">다음 단계 →</button><button type="button" class="ar-b" id="prToWs">🖨️ 학습지</button></div></div>
 </div>
 <div id="tWs" hidden>
-<div class="ar-bar"><span class="ar-lab">학습지 번호</span></div>
-<div class="ar-nos" id="wsNos"></div>
-<div class="ar-bar"><button type="button" class="ar-b go" id="wsPrint">🖨️ 학습지 인쇄</button><button type="button" class="ar-b" id="wsKey">🖨️ 정답 인쇄</button><button type="button" class="ar-b" id="wsBoth">🖨️ 학습지 + 정답</button><button type="button" class="ar-b" id="wsKeyView" aria-pressed="false">🔑 정답 보기</button></div>
+<div class="ar-card ar-wcard">
+<div class="ar-wrow"><span class="ar-lab">학습지 번호</span><div class="ar-nos" id="wsNos"></div></div>
+<div class="ar-bar ar-wact"><span class="ar-lab">인쇄</span><span class="ar-pgrp"><button type="button" class="ar-b go" id="wsPrint">🖨️ 학습지</button><button type="button" class="ar-b" id="wsKey">정답</button><button type="button" class="ar-b" id="wsBoth">학습지 + 정답</button></span><span class="ar-sp"></span><button type="button" class="ar-b" id="wsKeyView" aria-pressed="false">🔑 정답 보기</button></div>
+</div>
 <div class="ar-wsv" id="wsView"></div>
 </div>
 </section>
@@ -3419,11 +3517,11 @@ window.ARP={"area": "dec"};
         var head = '', ops = [], cu = null;
         for (j = 0; j < mi; j++) head += tokH(q[j]);
         for (j = mi; j < q.length; j++) { var tt = q[j]; if (typeof tt === 'string' && /^\s*[①②③④⑤]\s*$/.test(tt)) { cu = { m: tt.trim(), h: '' }; ops.push(cu) } else cu.h += tokH(tt) }
-        return '<div class="ar-q tx pkq"><div class="ar-qh">' + head + '</div><div class="ar-opts" style="--n:' + ops.length + '">' + ops.map(function (o, oi) { return '<div class="ar-opt" data-v="' + (oi + 1) + '"><span class="ar-om">' + o.m + '</span><span class="ar-ob">' + o.h + '</span></div>' }).join('') + '</div><div class="ar-qa"><span class="ar-op">→</span> ' + slot + '</div></div>';
+        return '<div class="ar-q tx pkq"><div class="ar-qh">' + head + '</div><div class="ar-opts" style="--n:' + ops.length + '">' + ops.map(function (o, oi) { return '<div class="ar-opt" data-v="' + (oi + 1) + '"><span class="ar-om">' + o.m + '</span><span class="ar-ob">' + o.h + '</span></div>' }).join('') + '</div><div class="ar-qa"><span class="ar-op ar-to">→</span> ' + slot + '</div></div>';
       }
       if (q[0] && q[0].k === 'fig') {
         var rest = ''; for (j = 1; j < q.length; j++) rest += tokH(typeof q[j] === 'string' && j === 1 ? q[j].replace(/^\s+/, '') : q[j]);
-        return '<div class="ar-q tx fq"><div class="ar-figrow">' + tokH(q[0]) + '</div><div class="ar-qh">' + rest + ' <span class="ar-op">→</span> ' + slot + '</div></div>';
+        return '<div class="ar-q tx fq"><div class="ar-figrow">' + tokH(q[0]) + '</div><div class="ar-qh">' + rest + ' <span class="ar-op ar-to">→</span> ' + slot + '</div></div>';
       }
     }
     for (var i = 0; i < q.length; i++) {
@@ -3432,7 +3530,7 @@ window.ARP={"area": "dec"};
       else h += tokH(t);
     }
     if (!used) {
-      if (p.txt) h += ' <span class="ar-op">→</span> ' + slot;
+      if (p.txt) h += ' <span class="ar-op ar-to">→</span> ' + slot;   // ar-to: 답 칸 앞 화살표(연습 화면에서는 줄바꿈으로 — 2026-12-17)
       else if (q[q.length - 1] === '=') h += slot;
       else h += tokH('=') + slot;
     }
