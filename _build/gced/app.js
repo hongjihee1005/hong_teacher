@@ -88,7 +88,17 @@
   });
 
   /* ── 페이지 그리기 ── */
-  $('gcChips').innerHTML = D.un.map(function (n) { return '<span>유네스코 주제 ' + n + ' · ' + UNT[n] + '</span>' }).join('') + D.dom.map(function (d) { return '<span class="d">' + d + '</span>' }).join('');
+  /* 머리판 이름표: 유네스코 주제(번호 + 이름). 세 가지 배움(인지·사회정서·행동)은 그 아래 음악이론 목록 같은 번호 카드 01~03
+     (2026-12-18 선생님: 음악이론 목록의 번호 카드처럼 — 이 주제가 다루는 영역은 색, 아닌 영역은 옅게) */
+  var DOM3 = [['인지', '세계와 지구촌 문제를 알고 이해해요', '#2560A8', '#7DB1EE'],
+    ['사회정서', '다른 사람과 함께 느끼고 존중해요', '#B23656', '#F08AA3'],
+    ['행동', '책임 있게 생각하고 실천해요', '#1B7456', '#5FCFA6']];
+  $('gcChips').innerHTML = '<p class="gc-tg"><b class="gc-lab">유네스코 주제</b>' + D.un.map(function (n) { return '<span class="gc-t"><i>' + n + '</i>' + UNT[n] + '</span>' }).join('') + '</p>';
+  $('gcDom').innerHTML = DOM3.map(function (d, i) {
+    var on = D.dom.indexOf(d[0]) > -1;
+    return '<li class="gc-d3i' + (on ? ' on' : '') + '" style="--c:' + d[2] + ';--cd:' + d[3] + '"><span class="n" aria-hidden="true">0' + (i + 1) + '</span>' +
+      '<span class="k">배움 영역</span><b>' + d[0] + '</b><span class="q">' + d[1] + '</span><span class="c">' + (on ? '이 주제에서 배워요' : '이 주제에서는 다루지 않아요') + '</span></li>';
+  }).join('');
   function sec(c) { return '<article class="mu-sec"><h3>' + c.h + '</h3>' + (c.p ? '<div class="mu-p">' + c.p + '</div>' : '') + widget(c.w) + '</article>' }
   function qcard(q, i) {
     return '<div class="mu-q" data-q="' + i + '"><p class="qq"><b>' + (i + 1) + '.</b> ' + q.q + '</p><div class="qopts">' + q.o.map(function (o, k) { return '<button type="button" class="mu-b" data-act="qa" data-v="' + k + '">' + '①②③④⑤'[k] + ' ' + o + '</button>' }).join('') + '</div><p class="qmsg" aria-live="polite"></p></div>';
@@ -134,6 +144,7 @@
     si = Math.max(0, Math.min(SL.length - 1, k));
     $('slBody').innerHTML = SL[si]; $('slNo').textContent = (si + 1) + ' / ' + SL.length; fillThinks($('slBody'));
     $('slPrev').disabled = si === 0; $('slNext').disabled = si === SL.length - 1;
+    $('slides').style.setProperty('--slp', ((si + 1) / SL.length * 100) + '%');
   }
   $('muSlides').onclick = function () { buildSlides(); $('slides').hidden = false; document.body.classList.add('sl-on'); showSlide(0); var el = $('slides'); if (el.requestFullscreen) el.requestFullscreen().catch(function () { }) };
   function closeSlides() { $('slides').hidden = true; document.body.classList.remove('sl-on'); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }) }

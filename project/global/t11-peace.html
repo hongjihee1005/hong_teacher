@@ -20,14 +20,14 @@ section>h2{font-family:var(--display);font-weight:400;font-size:clamp(25px,3vw,3
 section>h2 small{font-family:var(--body);font-size:16px;color:var(--soft);margin-left:8px}
 .mu-top,.mu-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mu-ctl{margin:8px 0 0}
-.mu-b{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:7px 15px;font-size:clamp(15px,1.5vw,18px);font-weight:700}
+.mu-b{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px 15px;font-size:clamp(15px,1.5vw,18px);font-weight:700}
 .mu-b:hover,.mu-b:focus-visible{border-color:var(--ink);outline:0}
 .mu-b.go{background:var(--acc);border-color:var(--acc);color:#fff}
 .mu-b[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc)}
 .mu-b.ok{background:#E3F4E9;border-color:#2E8B57;color:#1F5F3B}
 .mu-b.no{background:#FBE7E4;border-color:#C0392B;color:#8E2A20}
 .mu-toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-.mu-toc a{text-decoration:none;color:inherit;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.mu-toc a{text-decoration:none;color:inherit;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;padding:4px 2px;font-size:15px;font-weight:700}
 .mu-sec{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin:0 0 14px}
 .mu-sec h3{margin:0 0 6px;font-size:clamp(21px,2.3vw,26px)}
 .mu-p p{margin:6px 0}
@@ -93,7 +93,7 @@ section>h2 small{font-family:var(--body);font-size:16px;color:var(--soft);margin
 .sl-nav{display:flex;justify-content:center;gap:12px}
 body.sl-on{overflow:hidden}
 .creditbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
-.tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
+.tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 22px}
 .tolist.on{display:inline-flex}
 @media print{
  @page{size:A4;margin:12mm}
@@ -103,9 +103,16 @@ body.sl-on{overflow:hidden}
  #muOut{display:block!important}
 }
 /* 세계시민교육 전용 */
-.gc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.gc-chips span{background:var(--acc2);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
-.gc-chips span.d{background:var(--paper);border:2px solid var(--line)}
+.gc-chips{margin:0 0 14px}
+.gc-d3{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gc-d3i{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;opacity:.5}
+.gc-d3i.on{opacity:1}
+.gc-d3i .n{font-size:24px;color:var(--acc)}.gc-d3i .k,.gc-d3i .q,.gc-d3i .c{font-size:13px;color:var(--soft)}
+.gc-tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.gc-lab{font-size:13px;color:var(--soft);margin-right:4px}
+.gc-t{display:inline-flex;align-items:center;gap:6px;background:var(--acc2);color:var(--ink);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700}
+.gc-t i{font-style:normal;color:var(--acc)}
+.gc-t.d{background:var(--paper);border:1px solid var(--line)}
 .gc-sdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
 .gc-sdg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:96px;border:0;border-radius:14px;padding:10px 12px;background:var(--c);color:#fff}
 .gc-sdg button b{font-size:28px;line-height:1;color:#fff!important}
@@ -2585,17 +2592,16 @@ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#pz1) body>nav :is(.hj-n
 /* 과학 한 화면 앱 위 막대: 홈·자료 목록·단계 목록·전체 보기 회색 알약 → 글자 단추(크기 그대로) */
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a){background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:10px!important}
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAANgAA8AAAAABcQAAAMHAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBKBEICoQ8g28BNgIkAxQLDgAEIAU4ByAXJBgOG2QEKB6FTdktVvGcHU6cH8WDkkUXD/+NfbtvZhBRD3EPia2QxKNah9Bcq3ndb8C4f+8bCaKTkAAMwjPy2tIGuTi1nNtlW5EF4P/zl9PDOSqeQzSkG5te0eHFW/D4QvlFY4GvBR5g4KnTjTzFQ00tEkqcMHx9g0B9HdEZMXN2XBrkFagAKPXbxUHIUGtErVNAdD7W5JcqUvOGTWqlyJGIV6MmqTaqa+mcJYmRCOraqEKduhpl6oL4BwLUx0FX1BNCXYGWCHREqtpT1SYBSUaS4iCQ7gAoyOgpBhtJiV3K6v9O2lhQX11J6tqoz0LbVf/UKiC++fiPcv/sPP4ikGyIXiioNWWduKD7xOEyPSAdV+gatSpJ/Ds5DLWEqKA+qL0C6mLNLSAyulgCIak1sKW2nnLOa7jrQMoRSUKZnR21lWz7Wynp7Z3ktuRDIobS2tqXEKx+KDqjo43QPcMT0VyeLuajuEIqhigCTs4smbyESLyiCTyGiEG9Dl9lfAv9yRRf5YSS3XscaznJg0Domfklod9K+YmhH3n2uszdt2+VwqdLjEh5OZRXevHExfFaxFUEWmycOvW402yrZeEhq+O5ZFZoknWn8MdTKxJiIucHhlajhKQHjzTYLO0dq9gx4tODpcuQPC2N2Lll2Hmri0TcqrppooRI7Noy6AxEUqNBA4pwso9RsL+/mTk4UEr2L7wvGBjQoAEGBqG1mnEXbM0O3utw2qz7YYjz2vb25GerH8lBc8etr/0c3rkw/Pf75ezCt+qpEi3m9jOHY8cS27u2tp8u2NGxj0v+t2kd6gzpHb390/FP3eJXuQ/eSptF/YmXuh/Gpm9WlGcn+E3M8uqr08R/NuDqZDBwCzf6367pRzYDH13hMQCBHPuZ+XF/C9Um/pdvUBe8J7pXxh6JUnNSr2fte6CuNGv9FKjf18GjJNXFqpI/qWK6WPdMHINEtraNZGYEbks6I4tST9IY0Q8axp9crlyldnWKtchUrlqlKm2kgPLOKJAUTT/dSXjRR2ltnUfZjfKCewAA) format('woff2');unicode-range:U+274c,U+2b55,U+1f4ac}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+270f,U+1f4c4,U+1f4cb,U+1f4cc,U+1f4d6,U+1f4da,U+1f50e,U+1f5a5,U+1f5a8}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAT8AA8AAAAAB7QAAASmAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgB4EQgKiGiHdAE2AiQDDgsKAAQgBTgHIBckGAobLwYIHgd2w9eEk2ERSkp+LEYGvWc/m6T1kWyPexIfYPxR+f/bNaSXj5q6pIAwQd7qzf7p3mlj6w8kWxTyt4DufvPu1f47GtPWBl8m4dwWBZSYZG2NmEwNDkpZpt0pwfP+9wMQAGLowxAkPNLAAiEEBwD/AQAATsyRaeABPDfefIAY2gvsXZQxqlIlHkNYwpxacCcvBE5GyYy1EcH/lP4T1PyTAsZCvvAgEqJ48zaGCAQEQgZQH9MH017uGYocCywUhkzLcGhAlgPcmDkj4RVIZViIsxyMFcr53BoBI5BPK4AUvDsaykqBywME5PN4BWAsbAJgUpb8V7SI4Xc1FktJEcAEAIIWK1Shpo0jVlbG4boUn9tZhG5eAhjvlE7YI4N33bpBZO8gBuZLJt6NYzsPbhXfuZNOD2+n0aMDZ5Kd8RsUxRQ9sdxKR8B3DvGEWxj4sGvPkW1K26hFJgSDKKh6WJf2HRamm4NoqIWNHu4KBNwFAvfgbYd7RvTSag86kvfHUcMJOHMlI54wL0vTDkAlgBtFWW6yOEjSlOTdqx9hge138QmXr9KddNnhIDn9ygXjfAkDix02L6+7lXrrFhpdXbKyy/qcuOaMJ12UTLwbd3A56ZOa6d27Eky49ehiaTduVydawpSRbnRJqJjpunLU2cKLx9JtraMb3ZXpkxpGirzJwBjrSADFAE9O/PCHyzV3THHUozDIot45HG1A3TKsq0lKuFtDy4aVXFRUzYtfClmYyOxAR1mUbZM5YCrjs+V076xrtBwMK6Dqa+lupc4R8SENy56/3tuJfydq8DJ/c2fxw54lDZuntj+p3Tle8b57YuWM6bJGLxdvH9v1RatPFJb6BSXE+sJTldNPpzhR6MRr8HwurPvz5K/zuEgPo1AdLY7tTEUBey/Cy5UOsmlxLzgtK/Nsj6UM36WZhPyEcrDWJmAyxuB8GIyj2or6QHnfot2Uli3mPl4vK12FJufw7KBgeCE7hXCCZZykq35Gn1+3EjO+bD9thpqWWliAtqqRh7uRcaC9PZxnnlxgNXX70C4xJ5uJs3pyQ5i8t6eSury6iKBApkOwi682Vf/JowrUrDpuV9Rw5iwrSmXBSdagaBUtb+ToYCBgyXHcEcHEIiNqbGYiUeSf8h+WYm92i2OclZAdt4qQ55WhPZGT2oqK+4tBqKVRIEM8i52tg7OCuI3wmyRel4Tv4UiBlhRtGV8pcaOgvQElT4gxLY8Jb3N/CBursKAGtSdn84RJw/IIwCfhSWnHlErLEGtTGmawpX/XjH1lImftMZZDKgh5cfBBy5sfLb4WdzilSpYlpyIIeVpyd4ui4W2kF6uFeN4Ata2QNQaTckaLIFK34RjR0YYP+L7BPV8/EX7v+qKO56YexpFNbPXfeofqp+PrHaSJQXtz60etb36YopEFNN8QACwZf3WjV4YDsf9XoUQIAHh826McD5CW/zaJGP4lAEIwrwP/v6TYWrIQy3lCNJ0s+w4VgAj285o4ogk1YAFBusXAECwIJwIDRYC9SQApFJGMUpSjFTUoRBNoJZW1uQItYIHEyj3CMKaI8sK+cYQTmYNEiJBnMgTXJA==) format('woff2');unicode-range:U+1f389,U+1f3ac}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASAAA8AAAAABqAAAAQnAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoZMhhoBNgIkAxALCgAEIAU4ByAXJBgKG18FYC4G7Gblgo4yNm2ENq2Esmg430zwT46h7ycpMw1ZIdhO9eqmp0iB3E0Boyc02w2WWOeZRZn/S7CBBJ2HYQQvDbDLOhiTHCagvcmuHmQDPCidj/+JW2rZ91EWftSFGFj2v3spzPZ9Qhv6fpqGE7KJzNRuQxxh2X3aamk/eiHAl3iJ1N6ZCgLeOID/AO443wjNUcBqmcdhTInCE/uQahPqH+RhZGUIHQQyYN7c7RrKSACak3n/GY3/uHBD+sIhoPHapEzmgxDeLITvxzM71tZ2kuDUYPuq0RxmziRUgblOpwT9iATW4ks7sgNPYVGY5IB/FWP31ae/9Jkg4g9WLrRO9oQQ9i8ZBn1dxKem+r+DgETe4wQVg05D0vEdPDsD/FdHIH1TcHjfOXa8eUBiEgwTBCfv26KgkwRBIIS6C6BbuR2AQgcPrsIy0Wr9fvtH13URhoEYFnjoVP8BHL9C4kPEfYRM2SL7x32Ao+XpexMUc3bX4LPgAjse2F8LCWDbnOUQ5gtftNt6jWC9I0iMPLYCiH9XnjvGPvQKxLgTCi844rwDxw297kUuB7Ck0KJlAP5zTl686GC73w8vwUl8mK8AyHW/raz9OfovxAzbOWfddEq58SLH1vqBGw4ci77LMAAd4NL5qFfguGQWPgNtPeuydO00zuhUjcvy3HrShXhYjC/+gsCrD6tng4acHvcsSZnp//Ytt/zvZJvAPvbJyrQV2cVJUyMG674mOXq0z5u2bcH6hIiuumdzrqSBYYmR3vIjf2pdvVwaKKvnifFQQWDD7EC37thZWRJ4xOgtzLesk5V4DfpGJebPih4nPNVrte8sVeYZlrECZutH3WSZMSLxSa38S6QMfoT0X6j9+R9LMsdoE3zW33NulBc939b+Odg7lfXzfQ4xVDs0RJlvq677VIWoMdfPD4cV5z/Jt2/neg2tYZ8dWzDVsTg1cEd2iUyUViBdn4FWJtV7SkJmT4JqA+zj8jzTnRtSmuTiV8m17htXzUiJXrt30dG+VYaR+Au8dgRObfQNi2vzXbfPnhedn4vK3NVHj4iz579Utc2d4wUGF6g73o9GP5AkWYpDb6w9M7p8UmFkdrbZmrkv3inST5/rB8SsIdgqW291aRdsCkxPMkcPVD989TvePoazeF0IdFGkkqkOsIZz+6NnJpiSl8x211XN3XkvrC660b1Yr1V6FDfFbWBO+HX0OoZIQlUT/ZxqzCZNdoinFA1OOgllZM7r9FHXSS1Q2lBaX5zLWlQJACDAavY9Z94oEdR/9fbzBuC5za9mu7733zbWCc9rAHhjwuzfRO6b/Rhi7zlvKHP2E7U4bmoBTsV4XhB8Z0hkkfPBEAhKK/DH3VFWs5ZtbGI5m5miBeuxtI6tWKjpnjHWhgpOVpecnE86mpVvtpn2unWVcgAA) format('woff2');unicode-range:U+1f54a}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAVQAA8AAAAAB/AAAAT2AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICokMiCsBNgIkAxILDAAEIAU4ByAXJBgMG4AGo6JezU1dkL84sI2tBT3jqYQYTGiaBu0GtJ9/1cYe/wrLF6wF8TX223d3XxX1LJZENKkkr5ZoDI1GCmQSybwxVJUBPJVGSgWDxIvcmq4TtvBYMJ6rMBm2QyhkZW0eo1FYDmPGyii9/wD8n2vqOuimGcgDG/2LXjftjSrEwmQaTZt4CdmAYcvh8Cp6+XoBAjhJJBmprm3uxo4B+A8AGGeMbGEBS75lByT5vKPPmFASbp9FiRZ1KlZRKDR2rta1tdVRnrr9b4v5c8OukN8IAkZsc+GpOBAEuxnCo4molcmpRcCqQtuykq0htidRFupjmaU0zRMvk1njNBpyWWtuWFCpnj+fNoQdv/stzwhe5UZTDmegiAvbAZ5wXijkpcUbNPIZ5qFflf9cO2DBY6VtQZBtUD2UaefqwFGZtPIynuFa3oBbxOm2u92o8UwH90JvnoJjuxJ5Pq2TZaoAUwX00F6VKzWMenaXYSuIFu5tjRTSoGpH7ruCcSWPDPFmysTPEapal2UKzzJcVU/9EFtTz5LNhpVox44sjSYeor3qt2lqQ6ufPsvqxGyBfrgbQfX5UYhtbc3qV+8esRc+fPtSoOr56/tsIGsIp/To3at1+cWbB2z3Xz/PYIBxrKj0LQkBfctcfnY209l23L5X7mc7uM3SOn8yHlsGq6u04CKUUxvn0+5NSGHu7tDaYFtEwoTIsGmOHu0uGWC3Bnwa1igjBsDoYgvSOHet7+zZaJ5Cs+m4JRZ0DyMLJslAKN/1vntXgH1bBSNrAbZzogWtTz8/TPdgm4/7BVpH69miQP/HAmFywoyI1BSPcMfkdJPeFN2t6pjCw35Es1W3kgfD0GcZdBj0++RBTVjVbRfdIruN0tpkD6oxiFejGwQqP5AKYF/97VFk6uvwq6f/YJ3EDcG4FMF63jrBbUW8AMufQAAZFM5qUqqDjDGMCN9SC7XC2ZI8hL0NYxHQOxXFLT4RpEzwkm/J9B3l9sZZcLLC5qYqp1OE1bwEAhLpQUVBEU9TcxIj44vTgnxwfGQsAUsGoKcYhrWruR3qHO+P0Ix4hAlFxgpaqcUKZibExWYmJsjSFcgEN1JzvaiVGo7HxdKe5OT4s2pbGxOKFCdniD5WjBLOi4pDaCkAj7KFpBKgj7GvrRd/rIgI+OLsXINc2DoTWZPdlkaoMr3Gc94tvLwt3ufOtXjz8nq3nKt5IEQykCQ5Ihhjd38gQ1k5Y+D+vRhyrcGM+/ctVvNXZFVgsX9ycd5UnKVhpIj7/j1e3QYAnFxCsdsJDgXS4jc4xgttprTDmD42turivoaeCmkv0xyIrgV0fCX6mZa3LFlDVg5jXXQdhdf5/0ZB20wVlaDvZq6t5K8qrXFBSg00NxEnmlQPj3VhGlWDLFWEzLNP0PYG7h7xZuXybevVUVKOqhpy/tuqtnRMWEp3R42SIqDzSRuDt7CFCYTEof5zxfUe6thBQsvbrdXIn1Z42MUFj1hZ4REXZxxyEMdgTABJtKJzNG9fLK39CyOhebiCTc37fXFycWPT3q1nAoAAWjbLXls7B31Or3aXHYAbsw7PnX/847C1HgB2FB7xE005czsFj+vseC+jH5gCg1PIlAHBauEsc2wQ/KIiGY0YR77mhakt4J5udTLOJEvMMcw8fYadnkamWETjI5prNiiKX96oxHC4JKRfnLmq33Z9A4iMGAAAAA==) format('woff2');unicode-range:U+1f44d,U+1f914}</style><!--/hj-emfont--></head><body>
+</style><meta name="hj-list" content="[[&quot;t01-global-citizen.html&quot;, &quot;세계시민이란 무엇일까요?&quot;, &quot;주제 01&quot;], [&quot;t02-connected.html&quot;, &quot;서로 이어진 지구촌&quot;, &quot;주제 02&quot;], [&quot;t03-identity.html&quot;, &quot;나는 누구일까요? 여러 겹의 나&quot;, &quot;주제 03&quot;], [&quot;t04-culture.html&quot;, &quot;서로 다른 문화 존중하기&quot;, &quot;주제 04&quot;], [&quot;t05-stereotype.html&quot;, &quot;편견과 고정관념 알아차리기&quot;, &quot;주제 05&quot;], [&quot;t06-discrimination.html&quot;, &quot;차별 없는 세상 만들기&quot;, &quot;주제 06&quot;], [&quot;t07-human-rights.html&quot;, &quot;인권과 세계인권선언&quot;, &quot;주제 07&quot;], [&quot;t08-child-rights.html&quot;, &quot;어린이의 권리&quot;, &quot;주제 08&quot;], [&quot;t09-poverty.html&quot;, &quot;빈곤과 불평등&quot;, &quot;주제 09&quot;], [&quot;t10-refugees.html&quot;, &quot;난민, 고향을 떠난 사람들&quot;, &quot;주제 10&quot;], [&quot;t11-peace.html&quot;, &quot;갈등과 평화&quot;, &quot;주제 11&quot;], [&quot;t12-un.html&quot;, &quot;국제기구와 국제 협력&quot;, &quot;주제 12&quot;], [&quot;t13-sdgs.html&quot;, &quot;지속가능발전과 SDGs 17가지 목표&quot;, &quot;주제 13&quot;], [&quot;t14-climate.html&quot;, &quot;기후 변화와 우리&quot;, &quot;주제 14&quot;], [&quot;t15-water.html&quot;, &quot;깨끗한 물과 위생&quot;, &quot;주제 15&quot;], [&quot;t16-consumption.html&quot;, &quot;책임 있는 소비와 공정무역&quot;, &quot;주제 16&quot;], [&quot;t17-biodiversity.html&quot;, &quot;생물 다양성과 바다·숲 지키기&quot;, &quot;주제 17&quot;], [&quot;t18-digital.html&quot;, &quot;디지털 세계시민&quot;, &quot;주제 18&quot;], [&quot;t19-participation.html&quot;, &quot;함께 목소리 내고 참여하기&quot;, &quot;주제 19&quot;], [&quot;t20-action-plan.html&quot;, &quot;나의 세계시민 실천 계획&quot;, &quot;주제 20&quot;]]"><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAANgAA8AAAAABcQAAAMHAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBKBEICoQ8g28BNgIkAxQLDgAEIAU4ByAXJBgOG2QEKB6FTdktVvGcHU6cH8WDkkUXD/+NfbtvZhBRD3EPia2QxKNah9Bcq3ndb8C4f+8bCaKTkAAMwjPy2tIGuTi1nNtlW5EF4P/zl9PDOSqeQzSkG5te0eHFW/D4QvlFY4GvBR5g4KnTjTzFQ00tEkqcMHx9g0B9HdEZMXN2XBrkFagAKPXbxUHIUGtErVNAdD7W5JcqUvOGTWqlyJGIV6MmqTaqa+mcJYmRCOraqEKduhpl6oL4BwLUx0FX1BNCXYGWCHREqtpT1SYBSUaS4iCQ7gAoyOgpBhtJiV3K6v9O2lhQX11J6tqoz0LbVf/UKiC++fiPcv/sPP4ikGyIXiioNWWduKD7xOEyPSAdV+gatSpJ/Ds5DLWEqKA+qL0C6mLNLSAyulgCIak1sKW2nnLOa7jrQMoRSUKZnR21lWz7Wynp7Z3ktuRDIobS2tqXEKx+KDqjo43QPcMT0VyeLuajuEIqhigCTs4smbyESLyiCTyGiEG9Dl9lfAv9yRRf5YSS3XscaznJg0Domfklod9K+YmhH3n2uszdt2+VwqdLjEh5OZRXevHExfFaxFUEWmycOvW402yrZeEhq+O5ZFZoknWn8MdTKxJiIucHhlajhKQHjzTYLO0dq9gx4tODpcuQPC2N2Lll2Hmri0TcqrppooRI7Noy6AxEUqNBA4pwso9RsL+/mTk4UEr2L7wvGBjQoAEGBqG1mnEXbM0O3utw2qz7YYjz2vb25GerH8lBc8etr/0c3rkw/Pf75ezCt+qpEi3m9jOHY8cS27u2tp8u2NGxj0v+t2kd6gzpHb390/FP3eJXuQ/eSptF/YmXuh/Gpm9WlGcn+E3M8uqr08R/NuDqZDBwCzf6367pRzYDH13hMQCBHPuZ+XF/C9Um/pdvUBe8J7pXxh6JUnNSr2fte6CuNGv9FKjf18GjJNXFqpI/qWK6WPdMHINEtraNZGYEbks6I4tST9IY0Q8axp9crlyldnWKtchUrlqlKm2kgPLOKJAUTT/dSXjRR2ltnUfZjfKCewAA) format('woff2');unicode-range:U+274c,U+2b55,U+1f4ac}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+270f,U+1f4c4,U+1f4cb,U+1f4cc,U+1f4d6,U+1f4da,U+1f50e,U+1f5a5,U+1f5a8}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAT8AA8AAAAAB7QAAASmAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgB4EQgKiGiHdAE2AiQDDgsKAAQgBTgHIBckGAobLwYIHgd2w9eEk2ERSkp+LEYGvWc/m6T1kWyPexIfYPxR+f/bNaSXj5q6pIAwQd7qzf7p3mlj6w8kWxTyt4DufvPu1f47GtPWBl8m4dwWBZSYZG2NmEwNDkpZpt0pwfP+9wMQAGLowxAkPNLAAiEEBwD/AQAATsyRaeABPDfefIAY2gvsXZQxqlIlHkNYwpxacCcvBE5GyYy1EcH/lP4T1PyTAsZCvvAgEqJ48zaGCAQEQgZQH9MH017uGYocCywUhkzLcGhAlgPcmDkj4RVIZViIsxyMFcr53BoBI5BPK4AUvDsaykqBywME5PN4BWAsbAJgUpb8V7SI4Xc1FktJEcAEAIIWK1Shpo0jVlbG4boUn9tZhG5eAhjvlE7YI4N33bpBZO8gBuZLJt6NYzsPbhXfuZNOD2+n0aMDZ5Kd8RsUxRQ9sdxKR8B3DvGEWxj4sGvPkW1K26hFJgSDKKh6WJf2HRamm4NoqIWNHu4KBNwFAvfgbYd7RvTSag86kvfHUcMJOHMlI54wL0vTDkAlgBtFWW6yOEjSlOTdqx9hge138QmXr9KddNnhIDn9ygXjfAkDix02L6+7lXrrFhpdXbKyy/qcuOaMJ12UTLwbd3A56ZOa6d27Eky49ehiaTduVydawpSRbnRJqJjpunLU2cKLx9JtraMb3ZXpkxpGirzJwBjrSADFAE9O/PCHyzV3THHUozDIot45HG1A3TKsq0lKuFtDy4aVXFRUzYtfClmYyOxAR1mUbZM5YCrjs+V076xrtBwMK6Dqa+lupc4R8SENy56/3tuJfydq8DJ/c2fxw54lDZuntj+p3Tle8b57YuWM6bJGLxdvH9v1RatPFJb6BSXE+sJTldNPpzhR6MRr8HwurPvz5K/zuEgPo1AdLY7tTEUBey/Cy5UOsmlxLzgtK/Nsj6UM36WZhPyEcrDWJmAyxuB8GIyj2or6QHnfot2Uli3mPl4vK12FJufw7KBgeCE7hXCCZZykq35Gn1+3EjO+bD9thpqWWliAtqqRh7uRcaC9PZxnnlxgNXX70C4xJ5uJs3pyQ5i8t6eSury6iKBApkOwi682Vf/JowrUrDpuV9Rw5iwrSmXBSdagaBUtb+ToYCBgyXHcEcHEIiNqbGYiUeSf8h+WYm92i2OclZAdt4qQ55WhPZGT2oqK+4tBqKVRIEM8i52tg7OCuI3wmyRel4Tv4UiBlhRtGV8pcaOgvQElT4gxLY8Jb3N/CBursKAGtSdn84RJw/IIwCfhSWnHlErLEGtTGmawpX/XjH1lImftMZZDKgh5cfBBy5sfLb4WdzilSpYlpyIIeVpyd4ui4W2kF6uFeN4Ata2QNQaTckaLIFK34RjR0YYP+L7BPV8/EX7v+qKO56YexpFNbPXfeofqp+PrHaSJQXtz60etb36YopEFNN8QACwZf3WjV4YDsf9XoUQIAHh826McD5CW/zaJGP4lAEIwrwP/v6TYWrIQy3lCNJ0s+w4VgAj285o4ogk1YAFBusXAECwIJwIDRYC9SQApFJGMUpSjFTUoRBNoJZW1uQItYIHEyj3CMKaI8sK+cYQTmYNEiJBnMgTXJA==) format('woff2');unicode-range:U+1f389,U+1f3ac}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASAAA8AAAAABqAAAAQnAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoZMhhoBNgIkAxALCgAEIAU4ByAXJBgKG18FYC4G7Gblgo4yNm2ENq2Esmg430zwT46h7ycpMw1ZIdhO9eqmp0iB3E0Boyc02w2WWOeZRZn/S7CBBJ2HYQQvDbDLOhiTHCagvcmuHmQDPCidj/+JW2rZ91EWftSFGFj2v3spzPZ9Qhv6fpqGE7KJzNRuQxxh2X3aamk/eiHAl3iJ1N6ZCgLeOID/AO443wjNUcBqmcdhTInCE/uQahPqH+RhZGUIHQQyYN7c7RrKSACak3n/GY3/uHBD+sIhoPHapEzmgxDeLITvxzM71tZ2kuDUYPuq0RxmziRUgblOpwT9iATW4ks7sgNPYVGY5IB/FWP31ae/9Jkg4g9WLrRO9oQQ9i8ZBn1dxKem+r+DgETe4wQVg05D0vEdPDsD/FdHIH1TcHjfOXa8eUBiEgwTBCfv26KgkwRBIIS6C6BbuR2AQgcPrsIy0Wr9fvtH13URhoEYFnjoVP8BHL9C4kPEfYRM2SL7x32Ao+XpexMUc3bX4LPgAjse2F8LCWDbnOUQ5gtftNt6jWC9I0iMPLYCiH9XnjvGPvQKxLgTCi844rwDxw297kUuB7Ck0KJlAP5zTl686GC73w8vwUl8mK8AyHW/raz9OfovxAzbOWfddEq58SLH1vqBGw4ci77LMAAd4NL5qFfguGQWPgNtPeuydO00zuhUjcvy3HrShXhYjC/+gsCrD6tng4acHvcsSZnp//Ytt/zvZJvAPvbJyrQV2cVJUyMG674mOXq0z5u2bcH6hIiuumdzrqSBYYmR3vIjf2pdvVwaKKvnifFQQWDD7EC37thZWRJ4xOgtzLesk5V4DfpGJebPih4nPNVrte8sVeYZlrECZutH3WSZMSLxSa38S6QMfoT0X6j9+R9LMsdoE3zW33NulBc939b+Odg7lfXzfQ4xVDs0RJlvq677VIWoMdfPD4cV5z/Jt2/neg2tYZ8dWzDVsTg1cEd2iUyUViBdn4FWJtV7SkJmT4JqA+zj8jzTnRtSmuTiV8m17htXzUiJXrt30dG+VYaR+Au8dgRObfQNi2vzXbfPnhedn4vK3NVHj4iz579Utc2d4wUGF6g73o9GP5AkWYpDb6w9M7p8UmFkdrbZmrkv3inST5/rB8SsIdgqW291aRdsCkxPMkcPVD989TvePoazeF0IdFGkkqkOsIZz+6NnJpiSl8x211XN3XkvrC660b1Yr1V6FDfFbWBO+HX0OoZIQlUT/ZxqzCZNdoinFA1OOgllZM7r9FHXSS1Q2lBaX5zLWlQJACDAavY9Z94oEdR/9fbzBuC5za9mu7733zbWCc9rAHhjwuzfRO6b/Rhi7zlvKHP2E7U4bmoBTsV4XhB8Z0hkkfPBEAhKK/DH3VFWs5ZtbGI5m5miBeuxtI6tWKjpnjHWhgpOVpecnE86mpVvtpn2unWVcgAA) format('woff2');unicode-range:U+1f54a}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAVQAA8AAAAAB/AAAAT2AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICokMiCsBNgIkAxILDAAEIAU4ByAXJBgMG4AGo6JezU1dkL84sI2tBT3jqYQYTGiaBu0GtJ9/1cYe/wrLF6wF8TX223d3XxX1LJZENKkkr5ZoDI1GCmQSybwxVJUBPJVGSgWDxIvcmq4TtvBYMJ6rMBm2QyhkZW0eo1FYDmPGyii9/wD8n2vqOuimGcgDG/2LXjftjSrEwmQaTZt4CdmAYcvh8Cp6+XoBAjhJJBmprm3uxo4B+A8AGGeMbGEBS75lByT5vKPPmFASbp9FiRZ1KlZRKDR2rta1tdVRnrr9b4v5c8OukN8IAkZsc+GpOBAEuxnCo4molcmpRcCqQtuykq0htidRFupjmaU0zRMvk1njNBpyWWtuWFCpnj+fNoQdv/stzwhe5UZTDmegiAvbAZ5wXijkpcUbNPIZ5qFflf9cO2DBY6VtQZBtUD2UaefqwFGZtPIynuFa3oBbxOm2u92o8UwH90JvnoJjuxJ5Pq2TZaoAUwX00F6VKzWMenaXYSuIFu5tjRTSoGpH7ruCcSWPDPFmysTPEapal2UKzzJcVU/9EFtTz5LNhpVox44sjSYeor3qt2lqQ6ufPsvqxGyBfrgbQfX5UYhtbc3qV+8esRc+fPtSoOr56/tsIGsIp/To3at1+cWbB2z3Xz/PYIBxrKj0LQkBfctcfnY209l23L5X7mc7uM3SOn8yHlsGq6u04CKUUxvn0+5NSGHu7tDaYFtEwoTIsGmOHu0uGWC3Bnwa1igjBsDoYgvSOHet7+zZaJ5Cs+m4JRZ0DyMLJslAKN/1vntXgH1bBSNrAbZzogWtTz8/TPdgm4/7BVpH69miQP/HAmFywoyI1BSPcMfkdJPeFN2t6pjCw35Es1W3kgfD0GcZdBj0++RBTVjVbRfdIruN0tpkD6oxiFejGwQqP5AKYF/97VFk6uvwq6f/YJ3EDcG4FMF63jrBbUW8AMufQAAZFM5qUqqDjDGMCN9SC7XC2ZI8hL0NYxHQOxXFLT4RpEzwkm/J9B3l9sZZcLLC5qYqp1OE1bwEAhLpQUVBEU9TcxIj44vTgnxwfGQsAUsGoKcYhrWruR3qHO+P0Ix4hAlFxgpaqcUKZibExWYmJsjSFcgEN1JzvaiVGo7HxdKe5OT4s2pbGxOKFCdniD5WjBLOi4pDaCkAj7KFpBKgj7GvrRd/rIgI+OLsXINc2DoTWZPdlkaoMr3Gc94tvLwt3ufOtXjz8nq3nKt5IEQykCQ5Ihhjd38gQ1k5Y+D+vRhyrcGM+/ctVvNXZFVgsX9ycd5UnKVhpIj7/j1e3QYAnFxCsdsJDgXS4jc4xgttprTDmD42turivoaeCmkv0xyIrgV0fCX6mZa3LFlDVg5jXXQdhdf5/0ZB20wVlaDvZq6t5K8qrXFBSg00NxEnmlQPj3VhGlWDLFWEzLNP0PYG7h7xZuXybevVUVKOqhpy/tuqtnRMWEp3R42SIqDzSRuDt7CFCYTEof5zxfUe6thBQsvbrdXIn1Z42MUFj1hZ4REXZxxyEMdgTABJtKJzNG9fLK39CyOhebiCTc37fXFycWPT3q1nAoAAWjbLXls7B31Or3aXHYAbsw7PnX/847C1HgB2FB7xE005czsFj+vseC+jH5gCg1PIlAHBauEsc2wQ/KIiGY0YR77mhakt4J5udTLOJEvMMcw8fYadnkamWETjI5prNiiKX96oxHC4JKRfnLmq33Z9A4iMGAAAAA==) format('woff2');unicode-range:U+1f44d,U+1f914}</style><!--/hj-emfont--></head><body>
 <main>
 <p class="mu-area">🕊️ 지구촌 문제와 평화 · 11</p>
 <h1>갈등과 평화</h1>
 <p class="sub">평화의 뜻을 넓게 이해하고, 갈등을 폭력 없이 대화로 풀어 가는 방법을 연습해요.</p>
 <div class="gc-chips" id="gcChips"></div>
+<ol class="gc-d3" id="gcDom" aria-label="세 가지 배움 영역"></ol>
 <div class="mu-top">
 <button type="button" class="mu-b go" id="muSlides">🖥️ 슬라이드로 보기</button>
-<button type="button" class="mu-b" id="muPreview" aria-expanded="false">📄 활동지 미리 보기</button>
-<button type="button" class="mu-b" id="muPrint">🖨️ 활동지 인쇄</button>
-<button type="button" class="mu-b" id="muPrintKey">🖨️ 활동지 정답 인쇄</button>
+<div class="mu-pg" role="group" aria-label="활동지"><b>📄 활동지</b><button type="button" class="mu-b" id="muPreview" aria-expanded="false">미리 보기</button><button type="button" class="mu-b" id="muPrint">🖨️ 인쇄</button><button type="button" class="mu-b" id="muPrintKey">🖨️ 정답</button></div>
 </div>
 <div id="muSheetView" class="mu-sheetv" hidden></div>
 <nav class="mu-toc"><a href="#s1">📖 배우기</a><a href="#s2">💬 생각하고 해 보기</a><a href="#s3">✏️ 확인 문제</a><a href="#s4">🎬 함께 볼 자료</a><a href="#s5">📌 핵심 정리</a></nav>
@@ -2609,7 +2615,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div id="muOut" aria-hidden="true"></div>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>유네스코 세계시민교육의 주제와 학습 목표에 맞춰 주제별로 정리한 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
-<div id="slides" hidden><div class="sl-bar"><span id="slNo"></span><span class="sl-t">갈등과 평화</span><button type="button" class="mu-b" id="slClose">✕ 닫기</button></div><div id="slBody"></div>
+<div id="slides" hidden><div class="sl-bar"><span id="slNo"></span><span class="sl-t">갈등과 평화</span><button type="button" class="mu-b" id="slClose">✕ 닫기</button></div><div class="sl-prog" aria-hidden="true"><i></i></div><div id="slBody"></div>
 <div class="sl-nav"><button type="button" class="mu-b" id="slPrev">← 이전</button><button type="button" class="mu-b go" id="slNext">다음 →</button></div></div>
 <script>window.GC={"no":"11","slug":"peace","area":"지구촌 문제와 평화","ico":"🕊️","title":"갈등과 평화","un":[2,7,8],"dom":["사회정서","행동"],"goal":"평화의 뜻을 넓게 이해하고, 갈등을 폭력 없이 대화로 풀어 가는 방법을 연습해요.","learn":[{"h":"평화","p":"<p><b>평화<\/b>는 전쟁이 없는 것만이 아니에요. 따돌림·차별·가난처럼 사람을 아프게 하는 것이 없고, 모두가 <b>안전하고 존중받으며 함께 사는 상태<\/b>예요.<\/p>","w":{"w":"cards","items":[{"t":"소극적 평화","sub":"눈에 보이는 폭력이 없는 상태","d":"전쟁·싸움·때리기가 없는 것","c":"#2F74E0"},{"t":"적극적 평화","sub":"모두가 존중받는 상태","d":"차별·가난·따돌림 같은 보이지 않는 폭력까지 없어진 것","c":"#3E9A3E"}]}},{"h":"갈등은 나쁜 걸까요?","p":"<p><b>갈등<\/b>은 생각이나 바라는 것이 서로 달라 부딪치는 거예요. 사람이 함께 살면 갈등은 생길 수밖에 없어요. 중요한 것은 갈등을 <b>폭력이 아닌 대화로 푸는 것<\/b>이에요. 잘 풀면 서로를 더 잘 알게 돼요.<\/p>"},{"h":"평화롭게 갈등 풀기 4단계","w":{"w":"table","head":["단계","하는 일","말 예시"],"rows":[["① 멈추기","화가 나면 숨을 고르고 마음을 가라앉혀요.","“잠깐, 숨 좀 쉴게.”"],["② 말하기","‘나’를 주어로 내 마음을 말해요(나 전달법).","“네가 내 지우개를 말없이 가져가서 나는 속상했어.”"],["③ 듣기","상대의 마음을 끝까지 들어요.","“너는 급해서 그랬구나.”"],["④ 함께 정하기","둘 다 괜찮은 방법을 찾아요.","“다음엔 빌려 달라고 말해 줘.”"]]}}],"act":[{"h":"나 전달법 연습","p":"<p>‘너는 왜 맨날 그래!’ 대신, <b>상황 + 내 마음 + 바라는 것<\/b>으로 말해 봐요.<\/p>","w":{"w":"think","id":"imsg","q":"친구가 줄을 서 있는데 새치기를 했어요. 나 전달법으로 말해 보세요.","ph":"네가 ○○해서 나는 ○○했어. 다음에는 ○○해 줄래?"}},{"h":"어떻게 풀까요?","w":{"w":"pick","q":"쉬는 시간에 공 하나를 두 모둠이 서로 쓰겠다고 다퉈요.","o":[["힘센 쪽이 가져간다","힘으로 정하면 다른 쪽은 억울하고 갈등이 다시 생겨요.",false],["시간을 나누거나 함께 놀 방법을 의논한다","모두가 받아들일 수 있는 방법을 찾았어요!",true],["아무도 못 쓰게 공을 숨긴다","갈등은 피했지만 아무도 즐겁지 않아요.",false]]}},{"h":"평화의 낱말","w":{"w":"think","id":"word","q":"‘평화’ 하면 떠오르는 낱말이나 그림을 적어 보고, 우리 반을 더 평화롭게 만들 방법을 써 보세요."}}],"quiz":[{"q":"평화에 대한 설명으로 가장 알맞은 것은?","o":["전쟁만 없으면 된다","모두가 안전하고 존중받으며 함께 사는 상태","내 마음대로 하는 상태","갈등이 하나도 없는 상태"],"a":1},{"q":"갈등에 대한 설명으로 바른 것은?","o":["갈등은 늘 나쁘다","함께 살면 생길 수 있고, 대화로 풀 수 있다","힘으로 풀어야 한다","피하면 저절로 없어진다"],"a":1},{"q":"나 전달법으로 말한 것은?","o":["“너 때문에 다 망했어!”","“네가 늦게 와서 나는 걱정했어.”","“너는 맨날 그래.”","“저리 가.”"],"a":1},{"q":"평화롭게 갈등을 푸는 첫 단계는?","o":["멈추고 마음 가라앉히기","소리 지르기","다른 친구에게 이르기","모른 척하기"],"a":0},{"q":"유엔이 정한 세계 평화의 날은?","o":["9월 21일","12월 25일","6월 5일","1월 1일"],"a":0}],"media":[{"kind":"book","t":"「적」","by":"다비드 칼리 글, 세르주 블로크 그림","why":"서로를 ‘적’이라고만 배운 두 병사가 상대도 나와 같은 사람임을 깨닫는 이야기예요."},{"kind":"book","t":"「평화란 어떤 걸까?」","by":"하마다 게이코 글·그림","why":"한국·중국·일본 그림책 작가들이 함께 만든 ‘평화 그림책’ 가운데 한 권이에요."}],"sheet":[{"k":"write","q":"평화의 뜻을 내 말로 써 보세요.","lines":2,"ex":true,"a":"전쟁이나 폭력이 없을 뿐 아니라, 모두가 안전하고 존중받으며 함께 사는 상태"},{"k":"write","q":"평화롭게 갈등 풀기 4단계를 차례로 써 보세요.","lines":1,"a":"멈추기 → 말하기(나 전달법) → 듣기 → 함께 정하기"},{"k":"write","q":"최근 겪은 갈등을 나 전달법으로 다시 말해 보세요.","lines":3}],"sum":["<b>평화<\/b>: 폭력이 없고 모두가 안전하고 존중받는 상태(적극적 평화)","<b>갈등<\/b>은 생길 수 있어요. 폭력이 아닌 <b>대화<\/b>로 풀어요.","4단계: 멈추기 → 말하기(나 전달법) → 듣기 → 함께 정하기","9월 21일은 유엔이 정한 세계 평화의 날"]};
 /* 세계시민교육 주제 페이지: 배우기 · 생각하고 해 보기 · 확인 문제 · 함께 볼 자료 · 활동지(인쇄) · 슬라이드 (자료 window.GC — topics_*.py) */
@@ -2702,7 +2708,17 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
   });
 
   /* ── 페이지 그리기 ── */
-  $('gcChips').innerHTML = D.un.map(function (n) { return '<span>유네스코 주제 ' + n + ' · ' + UNT[n] + '</span>' }).join('') + D.dom.map(function (d) { return '<span class="d">' + d + '</span>' }).join('');
+  /* 머리판 이름표: 유네스코 주제(번호 + 이름). 세 가지 배움(인지·사회정서·행동)은 그 아래 음악이론 목록 같은 번호 카드 01~03
+     (2026-12-18 선생님: 음악이론 목록의 번호 카드처럼 — 이 주제가 다루는 영역은 색, 아닌 영역은 옅게) */
+  var DOM3 = [['인지', '세계와 지구촌 문제를 알고 이해해요', '#2560A8', '#7DB1EE'],
+    ['사회정서', '다른 사람과 함께 느끼고 존중해요', '#B23656', '#F08AA3'],
+    ['행동', '책임 있게 생각하고 실천해요', '#1B7456', '#5FCFA6']];
+  $('gcChips').innerHTML = '<p class="gc-tg"><b class="gc-lab">유네스코 주제</b>' + D.un.map(function (n) { return '<span class="gc-t"><i>' + n + '</i>' + UNT[n] + '</span>' }).join('') + '</p>';
+  $('gcDom').innerHTML = DOM3.map(function (d, i) {
+    var on = D.dom.indexOf(d[0]) > -1;
+    return '<li class="gc-d3i' + (on ? ' on' : '') + '" style="--c:' + d[2] + ';--cd:' + d[3] + '"><span class="n" aria-hidden="true">0' + (i + 1) + '</span>' +
+      '<span class="k">배움 영역</span><b>' + d[0] + '</b><span class="q">' + d[1] + '</span><span class="c">' + (on ? '이 주제에서 배워요' : '이 주제에서는 다루지 않아요') + '</span></li>';
+  }).join('');
   function sec(c) { return '<article class="mu-sec"><h3>' + c.h + '</h3>' + (c.p ? '<div class="mu-p">' + c.p + '</div>' : '') + widget(c.w) + '</article>' }
   function qcard(q, i) {
     return '<div class="mu-q" data-q="' + i + '"><p class="qq"><b>' + (i + 1) + '.</b> ' + q.q + '</p><div class="qopts">' + q.o.map(function (o, k) { return '<button type="button" class="mu-b" data-act="qa" data-v="' + k + '">' + '①②③④⑤'[k] + ' ' + o + '</button>' }).join('') + '</div><p class="qmsg" aria-live="polite"></p></div>';
@@ -2748,6 +2764,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
     si = Math.max(0, Math.min(SL.length - 1, k));
     $('slBody').innerHTML = SL[si]; $('slNo').textContent = (si + 1) + ' / ' + SL.length; fillThinks($('slBody'));
     $('slPrev').disabled = si === 0; $('slNext').disabled = si === SL.length - 1;
+    $('slides').style.setProperty('--slp', ((si + 1) / SL.length * 100) + '%');
   }
   $('muSlides').onclick = function () { buildSlides(); $('slides').hidden = false; document.body.classList.add('sl-on'); showSlide(0); var el = $('slides'); if (el.requestFullscreen) el.requestFullscreen().catch(function () { }) };
   function closeSlides() { $('slides').hidden = true; document.body.classList.remove('sl-on'); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }) }
@@ -2765,6 +2782,288 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
   if (ok) document.querySelectorAll('.tolist').forEach(function (e) { e.classList.add('on') });
 })();
 </script>
+<style id="hj-gdesign">html:not(#hjg){--ac:#2560A8;--acd:#7DB1EE}
+/* 세계시민교육 주제 화면 디자인(2026-12-17 선생님: '세계시민교육 메뉴 아래 화면 디자인 다시 해 주고, 알약 버튼 정리해 줘')
+   음악이론 주제 화면(_build/music/design_tk.css, PR 64)과 같은 '사고전략 모양'을 가져와 세계시민교육에 맞춤 — 화면에서만(@media screen), 인쇄 활동지는 page.css 그대로.
+   build.py가 주제마다 영역 색(--ac 밝은 화면, --acd 어두운 화면)을 맨 앞에 넣음(AREA_INK, 영역 5개).
+   알약(999px) 단추를 쓰지 않음: 단추는 모서리 10~12px 네모, 이름표는 8px 네모, 차례는 밑줄 탭.
+   머리판(영역·제목·목표·이름표 두 줄)은 영역 색을 옅게 깐 둥근 판 하나, 단원 제목은 가는 큰 숫자 01~05 + 가는 선. */
+@media screen{
+
+/* ---------- 색 ---------- */
+html:not(#hjg){--mk:var(--ac,#1F7A8C);--mkt:color-mix(in srgb,var(--mk) 9%,#fff);--mkl:color-mix(in srgb,var(--mk) 28%,#fff);--mkon:#fff;--tk-pic:#F5F6F8}
+@media (prefers-color-scheme:dark){html:not(#hjg):not([data-theme="light"]){--mk:var(--acd,#6CC4D4);--mkt:color-mix(in srgb,var(--mk) 13%,#171E2A);--mkl:color-mix(in srgb,var(--mk) 40%,#171E2A);--mkon:#0E131B;--tk-pic:#EEF0F3}}
+html:not(#hjg)[data-theme="dark"]{--mk:var(--acd,#6CC4D4);--mkt:color-mix(in srgb,var(--mk) 13%,#171E2A);--mkl:color-mix(in srgb,var(--mk) 40%,#171E2A);--mkon:#0E131B;--tk-pic:#EEF0F3}
+html:not(#hjg),html:not(#hjg) body{--acc:var(--mk)!important;--acc2:var(--mkt)!important}
+html:not(#hjg) body main{counter-reset:tkact}
+
+/* ---------- 머리판: 영역 색을 옅게 깐 둥근 판 하나(사고전략 자세히 보기 화면과 같은 모양) ---------- */
+html:not(#hjg) body main>:is(p.mu-area,h1,p.sub,div.gc-chips){
+ background:var(--mkt)!important;margin:0!important;max-width:none!important;
+ padding-left:clamp(20px,2.8vw,32px)!important;padding-right:clamp(20px,2.8vw,32px)!important}
+html:not(#hjg) body main>p.mu-area{border-radius:20px 20px 0 0;padding-top:clamp(24px,2.6vw,32px)!important;padding-bottom:6px!important;
+ color:var(--mk)!important;font-size:15px!important;font-weight:700!important;letter-spacing:0}
+html:not(#hjg) body main>p.mu-area :is(.hj-em,svg){color:var(--mk)!important}
+html:not(#hjg) body main>h1{color:var(--ink)!important;font-family:inherit!important;font-size:clamp(30px,3.8vw,44px)!important;font-weight:800!important;
+ line-height:1.25!important;letter-spacing:-.025em;padding-top:2px!important;padding-bottom:8px!important}
+html:not(#hjg) body main>p.sub{color:var(--soft)!important;font-size:clamp(16px,1.5vw,18px)!important;line-height:1.65!important;
+ padding-top:4px!important;padding-bottom:14px!important}
+/* 이름표 두 줄(유네스코 주제 · 배움 영역): 음악이론 주제 화면의 '추천 학년' 이름표와 같은 모양(2026-12-18 선생님: 음악이론에 있는 것처럼)
+   — 영역 색을 옅게 깐 8px 네모, 테두리 없음, 머리판 안에 선 없이 이어짐 */
+html:not(#hjg) body main>div.gc-chips{border-radius:0 0 20px 20px;padding-top:0!important;padding-bottom:clamp(22px,2.6vw,30px)!important}
+html:not(#hjg) body main>div.gc-chips .gc-tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+html:not(#hjg) body main>div.gc-chips .gc-tg:last-child{margin-bottom:0}
+html:not(#hjg) body main>div.gc-chips .gc-lab{flex:none;color:var(--soft);font-size:13.5px;font-weight:600;margin:0 4px 0 0}
+html:not(#hjg) body main>div.gc-chips .gc-t{display:inline-flex;align-items:center;gap:5px;background:color-mix(in srgb,var(--mk) 12%,transparent)!important;color:var(--mk)!important;border:0!important;
+ border-radius:8px!important;padding:3px 9px!important;font-size:13.5px!important;font-weight:700;line-height:1.4;white-space:nowrap}
+html:not(#hjg) body main>div.gc-chips .gc-t i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;opacity:.75}
+html:not(#hjg) body main>div.gc-chips .gc-t svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 남은 알약(999px) 모양 → 네모(2026-12-18 선생님: '알약 모양 버튼도 조절하기'): 왼쪽 아래 떠 있는 홈 단추, 꼬리말 연락처 */
+html:not(#hjg):not(#hjg1):not(#hjg2):not(#hjg3) body :is(#hj-home,.hj-contact a,a.hj-homemini){border-radius:12px!important}
+/* 세 가지 배움 번호 카드(2026-12-18 선생님: 음악이론 목록의 번호 카드처럼) — 한 장의 흰 판을 가는 줄로 세 칸, 가는 큰 숫자 01~03 + 짧은 색 선.
+   이 주제가 다루는 영역은 제 색, 아닌 영역은 회색으로 옅게 */
+html:not(#hjg) body main>ol.gc-d3{list-style:none;margin:18px 0 22px!important;padding:0!important;max-width:none!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+ background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(15,28,51,.04),0 18px 40px -28px rgba(15,28,51,.28)}
+html:not(#hjg) body main>ol.gc-d3>li.gc-d3i{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:22px 22px 18px;border:0;border-radius:0;background:var(--paper);opacity:1;--k:var(--soft)}
+html:not(#hjg) body main>ol.gc-d3>li.gc-d3i.on{--k:var(--c)}
+html:not(#hjg) body main>ol.gc-d3>li.gc-d3i.on::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+html:not(#hjg) body main>ol.gc-d3 .n{display:block;color:var(--k);font-size:38px;font-weight:300;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-bottom:8px}
+html:not(#hjg) body main>ol.gc-d3 .k{font-size:12.5px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+html:not(#hjg) body main>ol.gc-d3 b{font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+html:not(#hjg) body main>ol.gc-d3 .q{font-size:14px;line-height:1.6;color:var(--soft);word-break:keep-all}
+html:not(#hjg) body main>ol.gc-d3 .c{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--k)}
+html:not(#hjg) body main>ol.gc-d3>li:not(.on) :is(.n,b,.q,.k,.c){opacity:.5}
+html:not(#hjg) body main>ol.gc-d3>li:not(.on) .c{font-weight:600}
+@media (prefers-color-scheme:dark){html:not(#hjg):not([data-theme="light"]) body main>ol.gc-d3>li{--c:var(--cd)}html:not(#hjg):not([data-theme="light"]) body main>ol.gc-d3{box-shadow:none}}
+html:not(#hjg)[data-theme="dark"] body main>ol.gc-d3>li{--c:var(--cd)}html:not(#hjg)[data-theme="dark"] body main>ol.gc-d3{box-shadow:none}
+@media (max-width:640px){
+ html:not(#hjg) body main>ol.gc-d3{grid-template-columns:1fr;border-radius:16px}
+ html:not(#hjg) body main>ol.gc-d3>li.gc-d3i{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;padding:14px 16px}
+ html:not(#hjg) body main>ol.gc-d3>li.gc-d3i.on::before{right:auto;bottom:0;width:3px;height:auto}
+ html:not(#hjg) body main>ol.gc-d3 .n{grid-row:1/5;font-size:30px;margin:2px 0 0}
+ html:not(#hjg) body main>ol.gc-d3 .c{padding-top:4px}
+}
+
+/* 위쪽 단추: '슬라이드로 보기'만 영역 색으로 채우고, 활동지 단추는 글자 단추 */
+html:not(#hjg) body main>div.mu-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px!important;margin:18px 0 6px!important;padding:0!important;background:none!important}
+html:not(#hjg) body main>div.mu-top>.mu-b.go{background:var(--mk)!important;border:0!important;color:var(--mkon)!important;border-radius:12px!important;
+ min-height:46px;padding:0 20px!important;font-size:16px!important;font-weight:700!important;box-shadow:none!important}
+html:not(#hjg) body main>div.mu-top>.mu-b.go:hover{filter:brightness(1.07)}
+html:not(#hjg) body main>div.mu-top .mu-pg{border:0!important;background:none!important;border-radius:0!important;padding:0!important;gap:2px!important}
+html:not(#hjg) body main>div.mu-top .mu-pg>b{font-size:14px!important;font-weight:700;color:var(--soft)!important;margin:0 4px 0 0;padding:0}
+html:not(#hjg) body main>div.mu-top .mu-pg .mu-b{background:none!important;border:0!important;border-radius:10px!important;color:var(--mk)!important;
+ font-size:15.5px!important;font-weight:700!important;min-height:44px;padding:0 10px!important;box-shadow:none!important;transform:none!important}
+html:not(#hjg) body main>div.mu-top .mu-pg .mu-b:hover,html:not(#hjg) body main>div.mu-top .mu-pg .mu-b:focus-visible{background:var(--mkt)!important}
+html:not(#hjg) body main>div.mu-top .mu-pg .mu-b[aria-expanded="true"]{background:var(--mkt)!important}
+html:not(#hjg) body main>div.mu-top .mu-b:focus-visible{outline:2px solid var(--mk);outline-offset:2px}
+
+/* 차례(왼쪽 메뉴바가 없는 좁은 화면): 밑줄 탭 */
+html:not(#hjg) body :where(main,#slides) nav.mu-toc{gap:22px;padding:0 2px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+html:not(#hjg) body :where(main,#slides) nav.mu-toc a{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;color:var(--soft);font-size:15.5px;font-weight:700;padding:13px 2px 11px}
+html:not(#hjg) body :where(main,#slides) nav.mu-toc a:hover{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) nav.mu-toc a.on{background:transparent;color:var(--mk);border-bottom-color:var(--mk)}
+
+/* ---------- 단원 제목: 가는 큰 숫자 + 제목 + 가는 선 ---------- */
+html:not(#hjg) body main>section[id^="s"]{counter-increment:tkact;margin:40px 0 0}
+html:not(#hjg) body main>section[id^="s"]>h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;border-bottom:0!important;padding:0!important;margin:0 0 18px!important;
+ font-family:inherit!important;font-size:clamp(23px,2.4vw,28px)!important;font-weight:800!important;color:var(--ink)!important;letter-spacing:-.02em}
+html:not(#hjg) body main>section[id^="s"]>h2::before{content:counter(tkact,decimal-leading-zero);flex:none;color:var(--mk);font-size:clamp(32px,3.2vw,40px);font-weight:300;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+html:not(#hjg) body main>section[id^="s"]>h2::after{content:"";flex:1 1 40px;min-width:30px;height:1px;background:var(--line);align-self:center}
+html:not(#hjg) body main>section[id^="s"]>h2 :is(.hj-em,svg){color:var(--soft)!important}
+html:not(#hjg) body main>section[id^="s"]>h2 small{order:3;font-size:14px!important;font-weight:700;color:var(--mk)!important;background:var(--mkt);border-radius:8px;padding:3px 10px;margin:0!important}
+html:not(#hjg) body main>section[id^="s"]>h2 small:empty{display:none}
+
+/* ---------- 흰 판(배우기·해 보기 묶음) ---------- */
+html:not(#hjg) body :where(main,#slides) article.mu-sec{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;
+ padding:22px clamp(16px,2.4vw,28px) 24px!important;margin:0 0 16px!important;box-shadow:0 1px 2px rgba(15,28,51,.04),0 16px 36px -30px rgba(15,28,51,.3)!important;background-image:none!important}
+html:not(#hjg) body :where(main,#slides) article.mu-sec h3{display:block;font-family:inherit!important;font-size:clamp(20px,2vw,23px)!important;font-weight:800!important;color:var(--ink)!important;letter-spacing:-.02em;margin:0 0 12px!important}
+html:not(#hjg) body :where(main,#slides) article.mu-sec h3::after{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--mk);margin-top:9px}
+html:not(#hjg) body :where(main,#slides) .mu-p{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .mu-p b{color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .cap{color:var(--soft)!important}
+html:not(#hjg) body :where(main,#slides) .cap b{color:var(--ink)}
+
+/* 단추: 흰 바탕 + 가는 선, 누르면 영역 색 */
+html:not(#hjg) body :where(main,#slides) .mu-b{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:42px;box-shadow:none;transition:border-color .15s,color .15s,background .15s}
+html:not(#hjg) body :where(main,#slides) .mu-b:hover,html:not(#hjg) body :where(main,#slides) .mu-b:focus-visible{border-color:var(--mk);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-b:focus-visible{outline:2px solid color-mix(in srgb,var(--mk) 45%,transparent);outline-offset:1px}
+html:not(#hjg) body :where(main,#slides) .mu-b.go{background:var(--mk);border-color:var(--mk);color:var(--mkon)}
+html:not(#hjg) body :where(main,#slides) .mu-b[aria-pressed="true"]{background:var(--mkt);border-color:var(--mk);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-b.ok{background:#E6F4EE!important;border-color:#1B7456!important;color:#14563F!important}
+html:not(#hjg) body :where(main,#slides) .mu-b.no{background:#FBE9EC!important;border-color:#B23656!important;color:#8A2942!important}
+
+/* 고르기 칸 */
+html:not(#hjg) body :where(main,#slides) .mu-li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 14px;transition:border-color .15s}
+html:not(#hjg) body :where(main,#slides) .mu-li:hover,html:not(#hjg) body :where(main,#slides) .mu-li:focus-visible{border-color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-li b{color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-li span{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .mu-li i{color:var(--soft)}
+
+/* 표 */
+html:not(#hjg) body :where(main,#slides) .mu-tb{border-collapse:separate!important;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)!important;font-size:16.5px}
+html:not(#hjg) body :where(main,#slides) .mu-tb th,html:not(#hjg) body :where(main,#slides) .mu-tb td{border:0!important;border-bottom:1px solid var(--line)!important;padding:10px 12px}
+html:not(#hjg) body :where(main,#slides) .mu-tb th{background:var(--mkt)!important;color:var(--ink);font-weight:800}
+html:not(#hjg) body :where(main,#slides) .mu-tb tr>*+*{border-left:1px solid var(--line)!important}
+html:not(#hjg) body :where(main,#slides) .mu-tb tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 55%,var(--paper))}
+html:not(#hjg) body :where(main,#slides) .mu-tb tr:last-child td{border-bottom:0!important}
+
+/* ---------- 카드(악기·추천 음악·춤곡) ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-cards{gap:14px}
+html:not(#hjg) body :where(main,#slides) .mu-card{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:14px 16px 12px!important;
+ box-shadow:0 1px 2px rgba(15,28,51,.04);transition:border-color .15s,box-shadow .15s,transform .15s}
+html:not(#hjg) body :where(main,#slides) .mu-card:hover{border-color:var(--mkl)!important;box-shadow:0 14px 30px -22px rgba(15,28,51,.35)}
+html:not(#hjg) body :where(main,#slides) .mu-card[data-pop]:hover{transform:translateY(-2px)}
+html:not(#hjg) body :where(main,#slides) .mu-card b{color:var(--ink);font-weight:800;letter-spacing:-.02em}
+html:not(#hjg) body :where(main,#slides) .mu-card .sub2{color:var(--mk)!important;font-size:13.5px;font-weight:700}
+html:not(#hjg) body :where(main,#slides) .mu-card p{color:var(--soft);font-size:16px;line-height:1.6}
+html:not(#hjg) body :where(main,#slides) .mu-yt{color:var(--mk)!important;font-size:14.5px;font-weight:700}
+html:not(#hjg) body :where(main,#slides) .mu-yt:hover{text-decoration:underline}
+
+/* ---------- 확인 문제 ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-q{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px 22px!important;margin:0 0 12px!important;box-shadow:0 1px 2px rgba(15,28,51,.04)}
+html:not(#hjg) body :where(main,#slides) .mu-q[data-ok]{border-color:#1B7456!important;box-shadow:inset 3px 0 0 #1B7456!important}
+html:not(#hjg) body :where(main,#slides) .mu-q .qq{font-size:clamp(17px,1.6vw,19px);color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .mu-q .qq>b:first-child{display:inline-block;min-width:0;margin-right:10px;background:none;color:var(--mk);font-size:24px;font-weight:300;letter-spacing:-.04em;vertical-align:-.08em}
+html:not(#hjg) body :where(main,#slides) .mu-q .qopts{gap:8px}
+html:not(#hjg) body :where(main,#slides) .mu-q .qopts .mu-b{border-radius:12px;padding:8px 16px}
+
+/* ---------- 핵심 정리: 머리판과 같은 옅은 영역 색 판 ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-sum ul{background:var(--mkt)!important;border:0!important;border-radius:20px!important;color:var(--ink)!important;
+ padding:22px clamp(20px,2.8vw,32px) 22px calc(clamp(20px,2.8vw,32px) + 1.1em)!important;box-shadow:none!important;background-image:none!important}
+html:not(#hjg) body :where(main,#slides) .mu-sum li{margin:8px 0;font-size:clamp(17px,1.7vw,19px);line-height:1.65}
+html:not(#hjg) body :where(main,#slides) .mu-sum li::marker{color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-sum :is(b,strong){color:var(--mk)!important}
+
+/* ---------- 그 밖 ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-note{color:var(--soft)}
+html:not(#hjg) body :where(main,#slides) .mu-pn{margin-top:32px}
+html:not(#hjg) body :where(main,#slides) .mu-pn a{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 18px;color:var(--ink);font-weight:700;box-shadow:none;transition:border-color .15s,color .15s}
+html:not(#hjg) body :where(main,#slides) .mu-pn a:hover,html:not(#hjg) body :where(main,#slides) .mu-pn a:focus-visible{border-color:var(--mk);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .mu-sheetv{border-color:var(--line);border-radius:16px}
+
+/* ---------- 왼쪽 메뉴바: 지금 보는 곳은 옅은 영역 색 + 왼쪽 선, 영역 이름은 영역마다 제 색 ---------- */
+html:not(#hjg) .hs-trail .hs-tra{color:var(--mk)!important}
+html:not(#hjg) .hs-trail .hs-trs a.on{background:var(--mkt)!important;color:var(--ink)!important}
+html:not(#hjg) .hs-trail .hs-trs a.on .hs-trn{background:var(--mk)!important;border-color:var(--mk)!important;color:var(--mkon)!important}
+html:not(#hjg) .hs-trail .hs-trall a[aria-current]{background:var(--mkt)!important;color:var(--mk)!important;box-shadow:inset 3px 0 0 var(--mk);border-radius:0 9px 9px 0;font-weight:700}
+html:not(#hjg) .hs-trail .hs-trall a[aria-current] span{color:var(--mk)!important;opacity:1}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag>b{color:var(--g,var(--mk))!important}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(1){--g:#1F7A8C}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(2){--g:#6A44B5}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(3){--g:#2560A8}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(4){--g:#1B7456}
+html:not(#hjg) .hs-trail .hs-trall .mu-ag:nth-of-type(5){--g:#B4531A}
+@media (prefers-color-scheme:dark){
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(1){--g:#6CC4D4}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(2){--g:#B79BF0}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(3){--g:#7DB1EE}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(4){--g:#5FCFA6}
+ html:not(#hjg):not([data-theme="light"]) .hs-trail .hs-trall .mu-ag:nth-of-type(5){--g:#F2A560}}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(1){--g:#6CC4D4}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(2){--g:#B79BF0}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(3){--g:#7DB1EE}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(4){--g:#5FCFA6}
+html:not(#hjg)[data-theme="dark"] .hs-trail .hs-trall .mu-ag:nth-of-type(5){--g:#F2A560}
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width:620px){
+ html:not(#hjg) body :where(main,#slides) nav.mu-toc{gap:16px}
+ html:not(#hjg) body main>:is(p.mu-area,h1,p.sub,div.gc-chips){padding-left:18px!important;padding-right:18px!important}
+ html:not(#hjg) body main>p.mu-area{border-radius:16px 16px 0 0;padding-top:20px!important;font-size:14px!important}
+ html:not(#hjg) body main>div.gc-chips{border-radius:0 0 16px 16px;padding-bottom:18px!important}
+ html:not(#hjg) body main>div.gc-chips .gc-lab{min-width:0;flex-basis:100%;margin-bottom:-2px}
+ html:not(#hjg) body main>div.gc-chips .gc-t{font-size:13.5px!important;white-space:normal}
+ html:not(#hjg) body main>div.mu-top{gap:4px 10px!important}
+ html:not(#hjg) body main>div.mu-top>.mu-b.go{width:100%;justify-content:center}
+ html:not(#hjg) body main>div.mu-top .mu-pg .mu-b{padding:0 8px!important;font-size:14.5px!important}
+ html:not(#hjg) body main>section[id^="s"]>h2::before{font-size:30px}
+ html:not(#hjg) body :where(main,#slides) article.mu-sec{padding:18px 15px 20px!important;border-radius:16px!important}
+ html:not(#hjg) body :where(main,#slides) .mu-sum ul{padding:18px 18px 18px 36px!important;border-radius:16px!important}
+}
+
+/* ---------- 슬라이드로 보기: 회색 바탕 위 흰 판 한 장 ---------- */
+html:not(#hjg) #slides{background:var(--bg)!important;color:var(--ink);padding:14px clamp(14px,3vw,44px) 12px!important;gap:10px}
+html:not(#hjg) #slides .sl-bar{color:var(--soft);font-size:16px;max-width:1180px;width:100%;margin:0 auto}
+html:not(#hjg) #slides #slNo{display:inline-block;min-width:0;color:var(--mk);font-size:26px;font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+html:not(#hjg) #slides .sl-t{font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(#hjg) #slides .sl-bar .mu-b{background:none!important;border:0!important;color:var(--soft)!important;min-height:40px;font-weight:700}
+html:not(#hjg) #slides .sl-bar .mu-b:hover,html:not(#hjg) #slides .sl-bar .mu-b:focus-visible{background:var(--paper)!important;color:var(--ink)!important}
+html:not(#hjg) #slides .sl-prog{max-width:1180px;width:100%;margin:0 auto;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+html:not(#hjg) #slides .sl-prog>i{display:block;height:100%;width:var(--slp,0%);background:var(--mk);border-radius:3px;transition:width .3s}
+html:not(#hjg) #slides #slBody{max-width:1180px;margin:0 auto;box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+ padding:clamp(20px,2.6vw,36px) clamp(22px,3.6vw,52px);box-shadow:0 1px 2px rgba(15,28,51,.04),0 24px 50px -36px rgba(15,28,51,.4)}
+html:not(#hjg) #slides #slBody>h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;color:var(--ink)!important;font-family:inherit!important;font-weight:800!important;letter-spacing:-.02em;margin:0 0 20px!important}
+html:not(#hjg) #slides #slBody>h2::after{content:"";flex:1 1 60px;min-width:40px;height:1px;background:var(--line)}
+html:not(#hjg) #slides #slBody>h2 :is(.hj-em,svg){color:var(--mk)!important}
+html:not(#hjg) #slides #slBody .mu-p{font-size:inherit;line-height:1.65}
+/* 첫 장: 머리판과 같은 옅은 영역 색 */
+html:not(#hjg) #slides #slBody:has(>.sl-title){background:var(--mkt);border-color:transparent}
+html:not(#hjg) #slides .sl-title{min-height:100%;gap:14px}
+html:not(#hjg) #slides .sl-title .sl-area{color:var(--mk)!important;font-size:clamp(16px,1.6vw,20px);font-weight:700}
+html:not(#hjg) #slides .sl-title h2{color:var(--ink)!important;font-family:inherit!important;font-weight:800!important;margin:0!important;letter-spacing:-.03em}
+html:not(#hjg) #slides .sl-title h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--mk);margin:22px auto 0}
+html:not(#hjg) #slides .sl-title p{color:var(--soft);max-width:34em;margin:0;line-height:1.6}
+/* 마지막 장: 가는 큰 숫자 목록 */
+html:not(#hjg) #slides #slBody:has(>.sl-sum)>h2{color:var(--ink)!important}
+html:not(#hjg) #slides .sl-sum{list-style:none;padding:0;margin:0;counter-reset:tkcc}
+html:not(#hjg) #slides .sl-sum li{counter-increment:tkcc;position:relative;padding:12px 0 12px 64px;margin:0;line-height:1.6;border-bottom:1px solid var(--line)}
+html:not(#hjg) #slides .sl-sum li:last-child{border-bottom:0}
+html:not(#hjg) #slides .sl-sum li::before{content:counter(tkcc,decimal-leading-zero);position:absolute;left:0;top:10px;color:var(--mk);font-size:1.45em;font-weight:300;line-height:1;letter-spacing:-.05em}
+html:not(#hjg) #slides .sl-sum :is(b,strong){color:var(--mk)!important}
+html:not(#hjg) #slides #slBody .mu-tb{font-size:.78em}
+html:not(#hjg) #slides #slBody .mu-card p{font-size:.72em}
+html:not(#hjg) #slides #slBody .mu-card .sub2,html:not(#hjg) #slides #slBody .mu-yt{font-size:.62em!important}
+html:not(#hjg) #slides #slBody .mu-q .qq{font-size:1em}
+/* 아래 단추 */
+html:not(#hjg) #slides .sl-nav{gap:12px}
+html:not(#hjg) #slides .sl-nav .mu-b{min-height:52px;min-width:140px;border-radius:14px;font-size:18px;font-weight:700;background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+html:not(#hjg) #slides .sl-nav .mu-b.go{background:var(--mk)!important;border-color:var(--mk)!important;color:var(--mkon)!important}
+html:not(#hjg) #slides .sl-nav .mu-b:hover:not(:disabled){border-color:var(--mk)!important}
+html:not(#hjg) #slides .sl-nav .mu-b:disabled{opacity:.4}
+@media (max-width:620px){
+ html:not(#hjg) #slides{padding:10px 10px 10px!important}
+ html:not(#hjg) #slides #slBody{border-radius:16px;padding:18px 16px}
+ html:not(#hjg) #slides .sl-nav .mu-b{min-width:0;flex:1}
+ html:not(#hjg) #slides .sl-sum li{padding-left:50px}
+}
+
+/* ---------- 세계시민교육 활동(SDG 칸 · 고르기 · 나누기 · 생각 쓰기 · 동심원) ---------- */
+html:not(#hjg) body :where(main,#slides) .mu-card{box-shadow:inset 0 3px 0 var(--cc,transparent),0 1px 2px rgba(15,28,51,.04)!important}
+html:not(#hjg) body :where(main,#slides) .gc-sdg{gap:10px}
+html:not(#hjg) body :where(main,#slides) .gc-sdg button{border-radius:12px;min-height:92px;transition:transform .15s,filter .15s}
+html:not(#hjg) body :where(main,#slides) .gc-sdg button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+html:not(#hjg) body :where(main,#slides) .gc-sdg button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+html:not(#hjg) body :where(main,#slides) .gc-sdgd{background:var(--mkt);border-radius:12px;border-left:3px solid var(--mk);padding:12px 16px;color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .gc-sdgd b{color:var(--mk)}
+/* 상황 고르기: 한 줄에 하나씩 넓은 네모 단추 */
+html:not(#hjg) body :where(main,#slides) .gc-pick .qq{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .gc-pick .po{gap:8px}
+html:not(#hjg) body :where(main,#slides) .gc-pick .po .mu-b{width:100%;justify-content:flex-start;text-align:left;border-radius:12px;min-height:48px;padding:10px 16px;font-weight:600;line-height:1.45}
+html:not(#hjg) body :where(main,#slides) .gc-fb{color:var(--ink)}
+/* 나누기: 줄마다 오른쪽에 한 판으로 붙은 고르기 막대 */
+html:not(#hjg) body :where(main,#slides) .gc-sort .row{border-top:1px solid var(--line);padding:12px 0;gap:8px 14px}
+html:not(#hjg) body :where(main,#slides) .gc-sort .row:first-of-type{border-top:0}
+html:not(#hjg) body :where(main,#slides) .gc-sort .it{color:var(--ink)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs{display:inline-flex;flex-wrap:nowrap;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b{border:0!important;border-radius:0!important;min-height:42px;padding:0 16px;background:transparent;color:var(--soft)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b+.mu-b{border-left:1px solid var(--line)!important}
+html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b:hover{background:var(--mkt);color:var(--mk)}
+html:not(#hjg) body :where(main,#slides) .gc-sort .why{color:var(--soft)}
+/* 생각 쓰기 칸 */
+html:not(#hjg) body :where(main,#slides) .gc-think label{color:var(--ink);margin:2px 0 8px}
+html:not(#hjg) body :where(main,#slides) .gc-think textarea{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+html:not(#hjg) body :where(main,#slides) .gc-think textarea:focus{border-color:var(--mk);box-shadow:0 0 0 3px color-mix(in srgb,var(--mk) 18%,transparent)}
+html:not(#hjg) body :where(main,#slides) .gc-circles div{border-width:2px}
+/* 자료 목록으로: 둥근 네모 */
+html:not(#hjg) body main .tolist{border:1px solid var(--line)!important;border-radius:12px!important;background:var(--paper)!important;font-family:inherit!important;font-size:16px!important;font-weight:700;padding:10px 18px!important}
+html:not(#hjg) body main .tolist:hover{border-color:var(--mk)!important;color:var(--mk)}
+@media (max-width:620px){
+ html:not(#hjg) body :where(main,#slides) .gc-sort .bs{width:100%}
+ html:not(#hjg) body :where(main,#slides) .gc-sort .bs .mu-b{flex:1;justify-content:center;padding:0 8px}
+ html:not(#hjg) body :where(main,#slides) .gc-sdg{grid-template-columns:repeat(2,1fr)}
+}
+}
+</style>
 <a id="hj-home" href="../../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
 <!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
