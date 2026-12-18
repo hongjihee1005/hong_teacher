@@ -442,4 +442,8 @@ S.page2 = function () {
   s += C.T(105, 123.6, '①③ 아래 날개는 뒤로 접어(산 접기) 풀칠해 붙여요 — 조각이 카드에서 살짝 떠서 입체로 보여요', 2.9, 'middle', 400, 'k-soft');
   return C.sheet({ title: '트리 팝업 카드', grade: 3, part: '조각', legend: ['cut', 'mf', 'glue'], body: s });
 };
+/* 다른 견본(m12_new.js)이 같은 도구를 쓰도록 내보냄 */
+S.kit = { setup: setup, sh: sh, ln: ln, circ: circ, rrect: rrect, ell: ell, poly: poly, curve: curve, fromD: fromD, uni: uni, band: band,
+  tree: tree, gift: gift, ball: ball, star: star, starD: starD, spark: spark, flake: flake, holly: holly, snowman: snowman, cane: cane, bell: bell,
+  lights: lights, hills: hills, house: house, letters: letters, cutOf: cutOf, F: F, NI: NI, INK: INK };
 })();
