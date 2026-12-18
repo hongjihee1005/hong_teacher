@@ -1,19 +1,40 @@
 /* 계절·행사 만들기 — 12월 도안 견본 (2026-12-18, 견본: 사이트에는 아직 넣지 않음)
    SVG(바탕, lib.js 도구) + Paper.js(부드러운 곡선, 모양 합치기·잘라 내기, 선 위 같은 간격 배치, 오리는 여유선)
    + perfect-freehand(펜으로 그은 듯 굵기가 변하는 테두리) + simplex-noise(모양을 살짝 흔들어 자로 잰 느낌 없애기)
-   + Rough.js(무늬·주름 같은 가는 손그림 선).
+   + Rough.js(무늬·주름 같은 가는 손그림 선)
+   + Clipper2(clipper2-ts: 조각 둘레 오리는 여유선을 어디서나 같은 폭으로, 풀칠 날개를 붙여 한 선으로)
+   + chroma.js(컬러판 색을 OKLCH에서 밝기·채도를 맞추고 종이색을 살짝 섞어 서로 어울리게)
+   + opentype.js(글꼴 글자를 선으로 바꿔 색칠하는 꾸밈 글자로 — 글꼴이 없는 컴퓨터에서도 똑같이 인쇄됨).
    선 약속: 색칠 선 = 손그림 선(Rough.js, 진한 회색), 자르는 선 = 반듯한 굵은 검은 실선(lib.js k-cut)
    → 흑백 인쇄에서도 '색칠할 선'과 '오릴 선'이 섞이지 않음.
-   쓰는 법: lib.js · paper-core.min.js · rough.js · perfect-freehand.min.js · simplex-noise.min.js를 먼저 불러온 뒤, CR.mode('bw'|'color')를 정하고 CR.sample.page1() / page2(). */
+   쓰는 법: lib.js · paper-core.min.js · rough.js · perfect-freehand.min.js · simplex-noise.min.js · clipper2.min.js · chroma.min.js · opentype.min.js · hjxmas_font.js를 먼저 불러온 뒤, CR.mode('bw'|'color')를 정하고 CR.sample.page1() / page2(). */
 (function () {
 'use strict';
-var C = window.CR, P = C.P, F = C.F, pp = window.paper, rough = window.rough;
+var C = window.CR, P = C.P, pp = window.paper, rough = window.rough;
+var CL = window.Clipper2, chroma = window.chroma, opentype = window.opentype;
 var getStroke = window.perfectFreehand.getStroke, SN = window.SimplexNoise, noise;
 var S = C.sample = {};
 var INK = '#262B33', gen, seed;
 var RO = { roughness: .85, bowing: .6, maxRandomnessOffset: .5, disableMultiStroke: true, preserveVertices: true, curveFitting: .95 };
 var rnd = function (d) { return String(d).replace(/-?\d*\.\d+(e-?\d+)?/g, function (m) { return String(Math.round(+m * 100) / 100); }); };
 
+/* ── chroma.js: 컬러판 팔레트 맞추기 ──
+   OKLCH(사람 눈에 고른 색 공간)에서 ① 진한 색은 밝기 차이를 조금 좁히고(.5~.8) 채도를 .15 아래로 맞추고 ② 옅은 바탕색은 밝기 .93 위, 채도 .05 아래로
+   ③ 모든 색에 따뜻한 종이색을 조금(진한 색 6%, 옅은 색 25%) 섞음 → 형광처럼 튀는 색 없이 한 벌처럼 보임. 흰 눈은 흰색 그대로. */
+var HAR = null;
+function harmony() {
+  var paperC = chroma('#FFF5E6'), out = {};
+  Object.keys(C.PAL).forEach(function (k) {
+    if (k === 'snow') { out[k] = '#FFFFFF'; return; }
+    var o = chroma(C.PAL[k]).oklch(), L = o[0], Ch = o[1] || 0, H = isNaN(o[2]) ? 0 : o[2], light = L > .86;
+    if (light) { L = Math.max(L, .93); Ch = Math.min(Ch, .05); }
+    else { L = Math.min(.8, Math.max(.5, .63 + (L - .63) * .85)); Ch = Math.min(Ch, .15); }
+    out[k] = chroma.mix(chroma.oklch(L, Ch, H), paperC, light ? .25 : .06, 'oklab').hex();
+  });
+  return out;
+}
+var F = function (k) { if (C.mode !== 'color') return '#fff'; HAR = HAR || harmony(); return HAR[k] || C.PAL[k] || k; };
+S.palette = function () { HAR = HAR || harmony(); return { before: C.PAL, after: HAR }; };
 function setup() {
   if (!pp.project) pp.setup(typeof document !== 'undefined' ? document.createElement('canvas') : new pp.Size(210, 297));
   pp.project.clear(); gen = rough.generator(); seed = 11;
@@ -105,15 +126,66 @@ function band(path, w, n) {
   b.smooth({ type: 'catmull-rom', factor: .5 });
   return uni([b, circ(path.firstSegment.point.x, path.firstSegment.point.y, w / 2), circ(path.lastSegment.point.x, path.lastSegment.point.y, w / 2)]);
 }
-/* 오리는 여유선: 모양을 합친 겉 테두리를 m만큼 둥글게 넓힘(테두리를 따라 원을 합침) */
-function offset(items, m) {
-  var u = outer(uni(items.map(function (i) { return i.clone(NI); })));
-  var L = u.length, n = Math.ceil(L / .6), cs = [u];
-  for (var i = 0; i < n; i++) { var p = u.getPointAt(Math.min(L - 1e-4, L * i / n)); cs.push(circ(p.x, p.y, m)); }
-  while (cs.length > 1) { var nx = []; for (var j = 0; j < cs.length; j += 2) nx.push(j + 1 < cs.length ? cs[j].unite(cs[j + 1], NI) : cs[j]); cs = nx; }
-  var r = outer(cs[0]); r.simplify(.08); return r;
+/* ── Clipper2: 모양 넓히기·합치기(mm 소수 좌표 그대로, 0.01mm까지) ── */
+var K = CL.Clipper, NZ = CL.FillRule.NonZero;
+function toPD(items) {
+  var out = [];
+  items.forEach(function (it) {
+    (it.children || [it]).forEach(function (c) {
+      var q = c.clone(NI); q.flatten(.1);
+      var a = q.segments.map(function (sg) { return { x: sg.point.x, y: sg.point.y }; });
+      if (a.length >= 3) out.push(a);
+    });
+  });
+  return out;
 }
-var cutOf = function (items, m) { return C.cut(pd(offset(items, m))); };
+var fromPts = function (pts) { return [pts.map(function (q) { return { x: q[0], y: q[1] }; })]; };
+var pDD = function (Q) { return Q.map(function (p) { return 'M' + p.map(function (q) { return f2(q.x) + ' ' + f2(q.y); }).join('L') + 'Z'; }).join(''); };
+var pDItem = function (Q) { return new pp.CompoundPath({ children: Q.map(function (p) { return new pp.Path({ segments: p.map(function (q) { return [q.x, q.y]; }), closed: true, insert: false }); }), insert: false }); };
+/* 모양들을 합친 뒤 m만큼 고르게 넓힘(모서리는 둥글게) */
+function grow(items, m) { return K.inflatePathsD(K.unionD(toPD(items), NZ), m, CL.JoinType.Round, CL.EndType.Polygon, 2, 2); }
+/* 가장 큰 바깥 고리만(오리는 선에는 구멍이 없음) */
+function biggest(Q) { var b = null, ba = 0; Q.forEach(function (p) { var a = Math.abs(K.areaD(p)); if (a > ba) { ba = a; b = p; } }); return b; }
+function outerP(Q) { return [K.simplifyPathD(biggest(Q), .02, true)]; }
+/* 바깥 고리 모두(구멍 빼고) — 'ㅋ'과 'ㅡ'처럼 떨어진 조각도 각자 테두리 */
+function outerRings(Q) { var pos = K.isPositiveD(biggest(Q)); return Q.filter(function (p) { return K.isPositiveD(p) === pos; }); }
+/* 오리는 여유선(+ 풀칠 날개): 날개는 조각 아래 곧은 변에 붙은 사다리꼴. 붙는 곳은 산 접기(뒤로), 날개는 풀칠 빗금.
+   여유선과 날개를 Clipper2로 합쳐 한 번에 오리는 한 선이 되게 함. tab: {w 날개 폭, d 날개 길이, cx 가운데} */
+function cutOf(items, m, tab) {
+  var G = grow(items, m), s = '';
+  if (tab) {
+    var b = uni(items.map(function (i) { return i.clone(NI); })).bounds, y0 = b.bottom + m, cx = tab.cx == null ? b.center.x : tab.cx,
+      hw = tab.w / 2, d = tab.d || 6, k = Math.min(1.8, d * .3);
+    G = K.unionD(G, fromPts([[cx - hw, y0 - .8], [cx + hw, y0 - .8], [cx + hw - k, y0 + d], [cx - hw + k, y0 + d]]), NZ, 2);
+    s += C.glue(P([[cx - hw + .8, y0 + .8], [cx + hw - .8, y0 + .8], [cx + hw - k - .4, y0 + d - .8], [cx - hw + k + .4, y0 + d - .8]]), cx, y0 + d / 2 + 1.1, '풀');
+    s += C.mf([cx - hw, y0], [cx + hw, y0]);
+  }
+  return s + C.cut(pDD(outerP(G)));
+}
+
+/* ── opentype.js: 색칠하는 꾸밈 글자 ──
+   글꼴(배민 주아체에서 필요한 글자만 남긴 HJ Xmas Letters, SIL OFL)의 글자 모양을 선으로 바꾸고,
+   Clipper2로 글자마다 둥글게 넓힌 테두리를 만들어 '바깥 테두리 + 안쪽 글자' 두 칸을 칠하게 함. */
+var FONT = null;
+function font() {
+  if (FONT) return FONT;
+  var bin = atob(window.HJ_XMAS_FONT), u = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return (FONT = opentype.parse(u.buffer));
+}
+/* cx 가운데, by 글자 바닥선, size 글자 크기(mm), maxW 넘으면 줄임, o: {pad 테두리 폭, rim 테두리 색들, fill 안쪽 색} */
+function letters(text, cx, by, size, maxW, o) {
+  o = o || {};
+  var f = font(), opt = { kerning: true, letterSpacing: o.ls || .04 }, w = f.getAdvanceWidth(text, size, opt);
+  if (maxW && w > maxW) { size *= maxW / w; w = maxW; }
+  var pad = o.pad || size * .085, s = '', rim = o.rim || ['red'], gi = 0;
+  f.getPaths(text, cx - w / 2, by, size, opt).forEach(function (gp) {
+    var d = gp.toPathData(2); if (!d) return;
+    var U = K.unionD(toPD([pp.PathItem.create(d)]), NZ), R = K.inflatePathsD(U, pad, CL.JoinType.Round, CL.EndType.Polygon, 2, 2);
+    s += sh(pDItem(outerRings(R)), rim[gi++ % rim.length], .55) + sh(pDItem(U), o.fill || 'snow', .38);
+  });
+  return s;
+}
 
 /* ── 그림 조각 ── */
 /* 트리 한 층: 둥근 꼭대기 + 살짝 벌어지는 옆선 + 아래 물결 */
@@ -312,7 +384,7 @@ S.page1 = function () {
   var Y0 = 148.5, b = { cx: 105, w: 44, d: 64 }, x1 = b.cx - b.w, x2 = b.cx + b.w, s = '';
   /* 뒷벽(위 반) */
   s += lights([[3, 20], [30, 30], [62, 23], [105, 31], [148, 23], [180, 30], [207, 20]], 11);
-  s += ribbon(105, 55, 116, 19, '메리 크리스마스', 15.5);
+  s += letters('메리 크리스마스', 105, 64, 22, 172, { ls: .2, rim: ['red', 'tree', 'gold', 'blue'], fill: 'snow' });
   s += snowman(31, 144, 54) + flake(14, 88, 7) + spark(52, 92, 2.4) + spark(10, 116, 1.8);
   s += gift(160, 110, 26, 34, 'red', 'gold').svg + gift(186, 122, 17, 22, 'blue', 'snow').svg + flake(194, 88, 6.5) + spark(166, 92, 2.4);
   /* 상자 앞면(인쇄되어 튀어나오는 트리) */
@@ -337,13 +409,13 @@ S.page2 = function () {
   var s = '';
   /* ① 트리(앞면 74×64 안): 장식 붙일 자리는 점선 동그라미 */
   var T = tree(48, 104, 60, 54, { n: 3, garland: true, dots: [[42, 70], [55, 72], [37, 88], [48, 91], [60, 87]], gw: 1.2 });
-  s += T.svg + cutOf(T.shapes, 2.4) + C.num(18, 52, '1') + C.T(48, 116, '① 트리(점선 자리에 ④ 장식)', 3.3, 'middle', 700, 'k-soft');
+  s += T.svg + cutOf(T.shapes, 2.2, { w: 13, d: 6 }) + C.num(18, 52, '1') + C.T(48, 117.5, '① 트리(점선 자리에 ④ 장식)', 3.3, 'middle', 700, 'k-soft');
   /* ② 별 */
   var stR = 8, st = fromD(starD(112, 44, stR));
   s += star(112, 44, stR) + spark(124, 36, 2) + cutOf([st, circ(124, 36, 2)], 2.2) + C.num(100, 33, '2') + C.T(114, 62, '② 별', 3.3, 'middle', 700, 'k-soft');
   /* ③ 선물(작은 상자 앞면 40×32 안) */
   var G = gift(150, 32, 34, 27, 'red', 'gold');
-  s += G.svg + cutOf(G.shapes, 2.2) + C.num(146, 28, '3') + C.T(167, 68, '③ 선물', 3.3, 'middle', 700, 'k-soft');
+  s += G.svg + cutOf(G.shapes, 2.2, { w: 22, d: 6 }) + C.num(146, 28, '3') + C.T(186, 64, '③ 선물', 3.3, 'start', 700, 'k-soft');
   /* ④ 장식 6개: 공 둘 · 종 둘 · 막대사탕 둘 */
   var ox = 104, oy = 98, k;
   for (k = 0; k < 2; k++) { var bx = ox + k * 16, c = ['red', 'blue'][k];
@@ -364,9 +436,10 @@ S.page2 = function () {
   var T2 = tree(x + 36, y + h - 14, 46, 74, { n: 3, star: 5.5, garland: true, gw: 1.2, balls: [[x + 30, y + 72, 2.8], [x + 44, y + 74, 2.8], [x + 27, y + 96, 3], [x + 44, y + 100, 3], [x + 36, y + 86, 2.8]] });
   s += T2.svg + house(x + 76, y + h - 24, 34, 36) + snowman(x + 142, y + h - 12, 62);
   s += gift(x + 56, y + h - 26, 15, 16, 'purple', 'gold').svg;
-  s += C.OT(x + 112, y + 26, 'Merry Christmas', 13) + flake(x + 72, y + 40, 6) + flake(x + 168, y + 54, 5);
+  s += letters('Merry Christmas', x + 114, y + 30, 14, 92, { rim: ['red', 'tree'], fill: 'snow' }) + flake(x + 72, y + 40, 6) + flake(x + 168, y + 54, 5);
   s += C.cut(P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]])) + C.num(x - 4, y - 1, '5');
   s += C.T(105, y + h + 6, '⑤ 겉표지 — 카드를 닫았을 때 앞쪽(아래 반 바깥)에 붙여요', 3.2, 'middle', 700, 'k-soft');
-  return C.sheet({ title: '트리 팝업 카드', grade: 3, part: '조각', legend: ['cut'], body: s });
+  s += C.T(105, 123.6, '①③ 아래 날개는 뒤로 접어(산 접기) 풀칠해 붙여요 — 조각이 카드에서 살짝 떠서 입체로 보여요', 2.9, 'middle', 400, 'k-soft');
+  return C.sheet({ title: '트리 팝업 카드', grade: 3, part: '조각', legend: ['cut', 'mf', 'glue'], body: s });
 };
 })();

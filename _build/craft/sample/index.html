@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12월 도안 견본 (SVG · Rough.js · Paper.js)</title>
+<title>12월 도안 견본 (SVG · Rough.js · Paper.js · perfect-freehand · simplex-noise · Clipper2 · chroma.js · opentype.js)</title>
 <style>
 body{margin:0;background:#F6F5F1;color:#141A26;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 main{max-width:1100px;margin:0 auto;padding:20px}
@@ -32,7 +32,7 @@ h1{font-size:26px;margin:0 0 6px}.sub{color:#4B5465;margin:0 0 14px}
 #crPrint{display:none}
 </style></head><body><main>
 <h1>12월 도안 견본</h1>
-<p class="sub">트리 팝업 카드 1학년 카드 · 3학년 조각. 테두리는 perfect-freehand(펜 굵기 변화), 모양은 Paper.js와 simplex-noise(살짝 흔든 모양), 무늬 같은 가는 선은 Rough.js로 그렸어요. 견본이라 아직 사이트 메뉴에는 없어요.</p>
+<p class="sub">트리 팝업 카드 1학년 카드 · 3학년 조각. 테두리는 perfect-freehand(펜 굵기 변화), 모양은 Paper.js와 simplex-noise(살짝 흔든 모양), 가는 선은 Rough.js, 오리는 여유선과 풀칠 날개는 Clipper2, 컬러판 색은 chroma.js, “메리 크리스마스” 꾸밈 글자는 opentype.js(배민 주아체에서 필요한 글자만, SIL OFL)로 만들었어요. 견본이라 아직 사이트 메뉴에는 없어요.</p>
 <div class="bar"><button data-m="bw" aria-pressed="true">흑백(색칠용)</button><button data-m="color" aria-pressed="false">컬러</button><button id="pr">인쇄</button></div>
 <div class="pages" id="pages"></div>
 </main>
@@ -40,6 +40,10 @@ h1{font-size:26px;margin:0 0 6px}.sub{color:#4B5465;margin:0 0 14px}
 <script src="../../../common/lib/rough.js"></script>
 <script src="../../../common/lib/perfect-freehand.min.js"></script>
 <script src="../../../common/lib/simplex-noise.min.js"></script>
+<script src="../../../common/lib/clipper2.min.js"></script>
+<script src="../../../common/lib/chroma.min.js"></script>
+<script src="../../../common/lib/opentype.min.js"></script>
+<script src="hjxmas_font.js"></script>
 <script src="../lib.js"></script>
 <script src="m12_sample.js"></script>
 <script>
