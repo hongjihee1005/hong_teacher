@@ -1,12 +1,14 @@
 /* 계절·행사 만들기 — 12월 도안 견본 (2026-12-18, 견본: 사이트에는 아직 넣지 않음)
    SVG(바탕, lib.js 도구) + Paper.js(부드러운 곡선, 모양 합치기·잘라 내기, 선 위 같은 간격 배치, 오리는 여유선)
-   + Rough.js(손으로 그린 듯한 색칠 선).
+   + perfect-freehand(펜으로 그은 듯 굵기가 변하는 테두리) + simplex-noise(모양을 살짝 흔들어 자로 잰 느낌 없애기)
+   + Rough.js(무늬·주름 같은 가는 손그림 선).
    선 약속: 색칠 선 = 손그림 선(Rough.js, 진한 회색), 자르는 선 = 반듯한 굵은 검은 실선(lib.js k-cut)
    → 흑백 인쇄에서도 '색칠할 선'과 '오릴 선'이 섞이지 않음.
-   쓰는 법: lib.js · paper-core.min.js · rough.js를 먼저 불러온 뒤, CR.mode('bw'|'color')를 정하고 CR.sample.page1() / page2(). */
+   쓰는 법: lib.js · paper-core.min.js · rough.js · perfect-freehand.min.js · simplex-noise.min.js를 먼저 불러온 뒤, CR.mode('bw'|'color')를 정하고 CR.sample.page1() / page2(). */
 (function () {
 'use strict';
 var C = window.CR, P = C.P, F = C.F, pp = window.paper, rough = window.rough;
+var getStroke = window.perfectFreehand.getStroke, SN = window.SimplexNoise, noise;
 var S = C.sample = {};
 var INK = '#262B33', gen, seed;
 var RO = { roughness: .85, bowing: .6, maxRandomnessOffset: .5, disableMultiStroke: true, preserveVertices: true, curveFitting: .95 };
@@ -15,6 +17,7 @@ var rnd = function (d) { return String(d).replace(/-?\d*\.\d+(e-?\d+)?/g, functi
 function setup() {
   if (!pp.project) pp.setup(typeof document !== 'undefined' ? document.createElement('canvas') : new pp.Size(210, 297));
   pp.project.clear(); gen = rough.generator(); seed = 11;
+  noise = SN.createNoise2D(prng(20261218)); nseed = 0;
 }
 /* ── 손그림 선 ── */
 function rs(d, w) {
@@ -26,7 +29,54 @@ function rs(d, w) {
 }
 var pd = function (it) { return typeof it === 'string' ? it : rnd(it.pathData); };
 /* 칠하는 칸: 바탕(흑백판이면 흰색 — 뒤에 있는 선을 가림) + 손그림 테두리 */
-function sh(it, col, w) { var d = pd(it); return (col ? '<path d="' + d + '" fill="' + F(col) + '"/>' : '') + rs(d, w || .5); }
+/* 같은 결과가 나오도록 씨앗 있는 난수(mulberry32) */
+function prng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var PX = 20, nseed = 0, f2 = function (v) { return Math.round(v * 100) / 100; };
+/* simplex-noise: 테두리를 0.5mm 간격 점으로 바꾸고, 각 점을 바깥쪽(법선 방향)으로 살짝 밀고 당김.
+   크기에 맞춰 흔들림 폭을 정함(작은 별 ≈0.1mm, 큰 트리 ≈0.35mm) → 모양은 그대로, 자로 잰 느낌만 사라짐 */
+function wob(it) {
+  var item = typeof it === 'string' ? pp.PathItem.create(it) : it, kids = item.children || [item], b = item.bounds;
+  var dim = Math.max(b.width, b.height), amp = Math.max(.08, Math.min(.34, dim * .014)), fq = Math.max(.06, Math.min(.22, 2.6 / dim)), k = nseed += 37.1, out = [];
+  kids.forEach(function (c) {
+    if (!c.curves || !c.curves.length) return;
+    var pts = [];
+    c.curves.forEach(function (cv) {
+      var n = Math.max(1, Math.ceil(cv.length / .6));
+      for (var i = 0; i < n; i++) {
+        var t = cv.getTimeAt(cv.length * i / n) || 0, q = cv.getPointAtTime(t), nm = cv.getNormalAtTime(t);
+        var dd = amp * noise(q.x * fq + k, q.y * fq - k);
+        pts.push([q.x + nm.x * dd, q.y + nm.y * dd]);
+      }
+    });
+    if (!c.closed) { var e = c.lastSegment.point; pts.push([e.x, e.y]); }
+    out.push({ pts: pts, closed: c.closed });
+  });
+  return out;
+}
+/* perfect-freehand: 점마다 펜 누르는 힘(0.25~0.85)을 노이즈로 바꿔 굵기가 자연스럽게 변하는 테두리를 만듦 */
+function pen(sub, w) {
+  var pts = sub.pts, k = nseed += 11.3, len = 0, P2 = [];
+  for (var i = 0; i < pts.length; i++) {
+    if (i) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    P2.push([pts[i][0] * PX, pts[i][1] * PX, .55 + .3 * noise(len * .09 + k, k)]);
+  }
+  if (sub.closed) P2 = P2.concat(P2.slice(0, 3));
+  /* perfect-freehand는 화면 픽셀 크기를 생각하고 만들어져서, mm 좌표를 PX배로 키워 계산한 뒤 다시 줄임 */
+  var o = getStroke(P2, { size: w * 1.05 * PX, thinning: .6, smoothing: .5, streamline: .1, simulatePressure: false, last: true,
+    start: { cap: true, taper: sub.closed ? 0 : w * 4 * PX }, end: { cap: true, taper: sub.closed ? 0 : w * 4 * PX } })
+    .map(function (q) { return [q[0] / PX, q[1] / PX]; });
+  if (o.length < 3) return '';
+  var d = 'M' + f2(o[0][0]) + ' ' + f2(o[0][1]) + 'Q';
+  for (var j = 0; j < o.length; j++) { var a = o[j], c = o[(j + 1) % o.length]; d += f2(a[0]) + ' ' + f2(a[1]) + ' ' + f2((a[0] + c[0]) / 2) + ' ' + f2((a[1] + c[1]) / 2) + ' '; }
+  return '<path d="' + d + 'Z" fill="' + INK + '"/>';
+}
+var f1 = function (v) { return Math.round(v * 10) / 10; };
+var polyD = function (W) { return W.map(function (sb) { return 'M' + sb.pts.map(function (q) { return f1(q[0]) + ' ' + f1(q[1]); }).join('L') + (sb.closed ? 'Z' : ''); }).join(''); };
+/* 칠하는 칸: 흔든 모양으로 바탕(흑백판이면 흰색 — 뒤 선을 가림) + 펜 테두리 */
+function sh(it, col, w) {
+  var W = wob(it);
+  return (col ? '<path d="' + polyD(W) + '" fill="' + F(col) + '"/>' : '') + W.map(function (sb) { return pen(sb, w || .5); }).join('');
+}
 var ln = function (it, w) { return rs(pd(it), w || .32); };
 
 /* ── Paper.js 도형 ── */
@@ -237,8 +287,12 @@ function hills(x, y, w, h, base, amp, n, col, ph) {
   var pts = [];
   for (var i = 0; i <= n; i++) pts.push([x - 4 + (w + 8) * i / n, base + amp * Math.sin(i * 1.7 + (ph || 0))]);
   var top = curve(pts); top.add([x + w + 4, y + h + 4]); top.add([x - 4, y + h + 4]); top.closed = true;
-  return sh(top.intersect(rrect(x, y, w, h), NI), col, .45);
+  /* 겉표지 가장자리는 자르는 선이라, 언덕은 조금 크게 그리고 겉표지 안쪽만 보이게 잘라 냄(흔들린 선이 자르는 선에 겹치지 않게) */
+  var id = 'hc' + (++hid);
+  return '<clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/></clipPath><g clip-path="url(#' + id + ')">' +
+    sh(top.intersect(rrect(x - 3, y, w + 6, h + 3), NI), col, .45) + '</g>';
 }
+var hid = 0;
 /* 작은 집 */
 function house(x, by, w, h) {
   var s = '', wy = by - h * .62;
