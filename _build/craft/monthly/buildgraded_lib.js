@@ -1,7 +1,7 @@
 // 학년 단계 도안 공통 (buildgraded.js·gen_site.js가 씀)
 const { f, mk, page, rect, circ, rpoly, starPts, INK, SUB } = require('./lib');
 const M = require('./months'), S = require('./sets');
-require('./gx3');
+require('./gx3'); require('./gx45'); require('./gx67'); require('./gx911'); require('./gx121');
 const ACT = ['', '색칠하고 네모 선을 따라 오려요', '큰 조각을 네모 선 따라 오려 붙여요', '모양 선을 따라 오려 붙여요', '내가 그린 조각을 더해 꾸며요', '용수철과 받침으로 입체를 더해요', '열리는 창문과 여러 재료를 더해요'];
 const lab = (g, x, y, s, size = 3.6) => g.T(x, y, s, size, { font: 'NanumGothic', weight: 700, fill: SUB });
 
