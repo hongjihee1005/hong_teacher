@@ -33,6 +33,7 @@ const PAGES = { m3: ['m3', 's3'], m4: ['m4', 's4'], m5: ['m5', 's5'], m6: ['m6',
 const MON = { m3: 3, m4: 4, m5: 5, m6: 6, m7: 7, m9: 9, m10: 10, m11: 11, m12: 12, m1: 1 };
 
 function grade(key, d, I, G, nPages) {
+  if (d.gx && d.gx[G] && d.gx[G].info) { const x = d.gx[G].info; return { time: x.time, does: x.does.slice(), mats: x.mats.slice(), steps: x.steps.slice(), tip: x.tip, np: nPages }; }
   const pre = G <= 2 ? ['그림에 색칠해요.', '조각은 그림 둘레 네모 선을 따라 오려요.'] : ['그림에 색칠해요.', '굵은 선을 따라 조각을 오려요.'];
   const post = G === 4 ? ['겹쳐 붙이기 조각은 큰 조각 위에 작은 조각을 차례로 겹쳐 도톰하게 붙여요.', '더하기 조각 쪽 빈 조각에 직접 그림을 그려 오려 붙여요.']
     : G === 5 ? ['세우기 조각은 아래 날개 두 칸을 접어 풀칠하고 작품 위에 세워 붙여요.', '튀어나오는 칸이 있으면 두 굵은 선을 자르고 접는 선을 반대로 접어 넣어 튀어나오게 해요.', '더하기 조각 쪽 용수철 띠와 세움 받침으로 입체를 더해요.']

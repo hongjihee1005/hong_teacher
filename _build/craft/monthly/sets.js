@@ -477,4 +477,5 @@ const PADV = {
   's1:1': g => (g.G >= 6 ? g.door(30, 150, 24, 12, '비밀') : ''),
 };
 Object.defineProperty(S, '_padv', { value: PADV, enumerable: false });
+Object.defineProperty(S, '_h', { value: { envelope, letter, flap, heartSeal, butterfly, bubble, tag, sun, tulip, cloud, rainbow, hole }, enumerable: false });
 module.exports = S;

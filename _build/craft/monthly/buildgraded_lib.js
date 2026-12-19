@@ -1,6 +1,7 @@
 // 학년 단계 도안 공통 (buildgraded.js·gen_site.js가 씀)
 const { f, mk, page, rect, circ, rpoly, starPts, INK, SUB } = require('./lib');
 const M = require('./months'), S = require('./sets');
+require('./gx3');
 const ACT = ['', '색칠하고 네모 선을 따라 오려요', '큰 조각을 네모 선 따라 오려 붙여요', '모양 선을 따라 오려 붙여요', '내가 그린 조각을 더해 꾸며요', '용수철과 받침으로 입체를 더해요', '열리는 창문과 여러 재료를 더해요'];
 const lab = (g, x, y, s, size = 3.6) => g.T(x, y, s, size, { font: 'NanumGothic', weight: 700, fill: SUB });
 
@@ -56,10 +57,10 @@ function pagesOf(key, d) {
   return [{ name: '', fn: g => d.body(g) + (d.adv ? d.adv(g) : '') }];
 }
 
-function pagesFor(key, d, G) { return pagesOf(key, d).concat(G >= 4 ? [{ name: '더하기 조각', fn: g => extra(g, d) }] : []); }
+function pagesFor(key, d, G) { if (d.gx && d.gx[G]) return d.gx[G].pages.map(([n, fn]) => ({ name: n, fn })); return pagesOf(key, d).concat(G >= 4 ? [{ name: '더하기 조각', fn: g => extra(g, d) }] : []); }
 function renderPage(g, d, G, p, i, N) {
   const bw = g.bw;
-  const m = Object.assign({}, d, { sub: `${d.sub.split(' · ')[0]} · ${G}학년: ${ACT[G]}` });
+  const m = Object.assign({}, d, { sub: `${d.sub.split(' · ')[0]} · ${G}학년: ${(d.gx && d.gx[G] && d.gx[G].act) || ACT[G]}` });
   const pillT = `${G}학년` + (N > 1 ? ` · ${i + 1}/${N}쪽${p.name ? ' ' + p.name : ''}` : '');
   const pw = Math.min(90, 14 + pillT.length * 3.1);
   const pill = g.P(rect(12, 43.5, pw, 9, 4.5), bw ? 'white' : d.badge, .6) + g.T(12 + pw / 2, 49.6, pillT, 3.8, { font: 'NanumGothic', weight: 800, fill: bw ? INK : '#fff' });
