@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12월 트리 팝업 카드 귀여운 판 견본 (그림체 A)</title>
+<style>
+body{margin:0;background:#F6F5F1;color:#141A26;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:26px;margin:0 0 6px}.sub{color:#4B5465;margin:0 0 14px}
+.bar{display:flex;gap:8px;margin:0 0 14px}.bar button{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid #E3E0D8;background:#fff;cursor:pointer}
+.bar button[aria-pressed="true"]{background:#141A26;color:#fff;border-color:#141A26}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.pg{background:#fff;border:1px solid #E3E0D8;border-radius:6px;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}.pg svg{display:block;width:100%;height:auto}
+@page{size:A4;margin:0}@media print{body{background:#fff}main{padding:0;max-width:none}h1,.sub,.bar{display:none}.pages{display:block}.pg{border:0;box-shadow:none;break-after:page}.pg svg{width:210mm;height:297mm}}
+.k-cut{fill:none;stroke:#111;stroke-width:.75;stroke-linejoin:round;stroke-linecap:round}
+.k-art{stroke:#1F2630;stroke-width:.45;stroke-linejoin:round;stroke-linecap:round}
+.k-round{stroke-linejoin:round}
+.k-bold{stroke-width:.6}
+.k-thin{fill:none;stroke:#555;stroke-width:.3}
+.k-vf{fill:none;stroke:#2F6FD6;stroke-width:.5;stroke-dasharray:3 2}
+.k-mf{fill:none;stroke:#D9483B;stroke-width:.5;stroke-dasharray:4.5 1.5 1 1.5}
+.k-glue{stroke:none}
+.k-punch{fill:#fff;stroke:#111;stroke-width:.45;stroke-dasharray:1.2 .8}
+.k-slit{fill:#fff;stroke:#111;stroke-width:.5}
+.k-sc circle,.k-sc path{fill:none;stroke:#111;stroke-width:.45}
+.k-num circle{fill:#fff;stroke:#111;stroke-width:.4}
+.k-t{fill:#222}.k-soft,.k-hd,.k-lt{fill:#555}.k-gl{fill:#6B7480}
+.k-ot{font-weight:900;stroke:#222;stroke-width:.45;paint-order:stroke;letter-spacing:.5px}
+.k-stitch{fill:none;stroke:#8E98A4;stroke-width:.35;stroke-dasharray:1.6 1.1;stroke-linecap:round}
+.k-bt{font-weight:900;stroke:#222;stroke-width:.5;paint-order:stroke;letter-spacing:.6px}
+.k-hl{stroke:#6F7A86}
+.k-wl{stroke:#888;stroke-width:.35}
+/* 인쇄 */
+#crPrint{display:none}
+</style></head><body><main>
+<h1>12월 트리 팝업 카드 · 귀여운 판 견본</h1>
+<p class="sub">선생님이 고르신 그림체 A(귀여운 캐릭터)로 다시 그린 트리 팝업 카드예요. 굵고 둥근 선, 웃는 얼굴, 파스텔 색이고 손그림 흔들림은 없어요. 1학년 카드 한 장, 3학년 카드 안쪽과 조각 두 장. 견본이라 아직 사이트 메뉴에는 없어요.</p>
+<div class="bar"><button data-m="bw" aria-pressed="true">흑백(색칠용)</button><button data-m="color" aria-pressed="false">컬러</button><button id="pr">인쇄</button></div>
+<div class="pages" id="pages"></div>
+</main>
+<script src="../../../common/lib/paper-core.min.js"></script>
+<script src="../../../common/lib/rough.js"></script>
+<script src="../../../common/lib/perfect-freehand.min.js"></script>
+<script src="../../../common/lib/simplex-noise.min.js"></script>
+<script src="../../../common/lib/clipper2.min.js"></script>
+<script src="../../../common/lib/chroma.min.js"></script>
+<script src="../../../common/lib/opentype.min.js"></script>
+<script src="hjxmas_font.js"></script>
+<script src="../lib.js"></script>
+<script src="m12_sample.js"></script>
+<script src="m12_cute.js"></script>
+<script>
+(function(){var box=document.getElementById('pages');
+function draw(m){CR.mode=m;box.innerHTML=['page1','page2','page3'].map(function(k){return '<div class="pg">'+CR.sampleCute[k]()+'</div>';}).join('');
+document.querySelectorAll('[data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m);});}
+document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){draw(b.dataset.m);};});
+document.getElementById('pr').onclick=function(){window.print();};draw('bw');})();
+</script></body></html>
