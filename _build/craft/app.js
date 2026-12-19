@@ -11,9 +11,10 @@ var cache = {};
 function lv(d, g) { var k = d.id + g + C.mode; if (!cache[k]) { cache[k] = d.L[g](); cache[k].steps = ['도안 맨 위·맨 아래 띠(제목·이름·선 설명)를 굵은 선을 따라 잘라 내요.'].concat(cache[k].steps); } return cache[k]; }
 function chips(a) { return '<ul class="cr-chips">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
 
-function grades(box, cur, on) {
+var has = function (d, g) { return !d.grades || d.grades.indexOf(g) >= 0; };
+function grades(box, cur, on, only) {
   box.innerHTML = '';
-  for (var g = 1; g <= 6; g++) (function (g) {
+  for (var g = 1; g <= 6; g++) if (!only || only.indexOf(g) >= 0) (function (g) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'cr-g'; b.textContent = g + '학년';
     b.setAttribute('aria-pressed', g === cur ? 'true' : 'false'); b.onclick = function () { on(g); }; box.appendChild(b);
   })(g);
@@ -24,6 +25,7 @@ function list() {
   $('crLvl').textContent = st.g + '학년: ' + LV[st.g];
   var box = $('crList'); box.innerHTML = '';
   C.designs.forEach(function (d) {
+    if (!has(d, st.g)) return;
     var o = lv(d, st.g), b = document.createElement('button'); b.type = 'button'; b.className = 'cr-card';
     b.innerHTML = o.done + '<b>' + esc(d.name) + '</b><small>' + esc(d.kind) + ' · ' + esc(d.sum) + ' · ' + esc(o.time) + '</small>' + chips(o.does);
     b.onclick = function () { location.hash = d.id + '-' + st.g; };
@@ -41,7 +43,7 @@ function view(d, g) {
     '<div class="cr-box"><h3>만드는 차례</h3><ol>' + o.steps.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></div>' +
     '<div class="cr-box cr-tip"><b>도움말</b> ' + esc(o.tip) + '</div>' +
     '<div class="cr-box"><h3>다른 학년은 어떻게 다를까요?</h3><div class="cr-cmp" id="crCmp"></div></div>';
-  grades($('crCmp'), g, function (n) { location.hash = d.id + '-' + n; });
+  grades($('crCmp'), g, function (n) { location.hash = d.id + '-' + n; }, d.grades);
   $('crSheets').innerHTML = o.pages.map(function (p) { return '<div class="cr-pgw">' + p + '</div>'; }).join('');
   [].forEach.call($('crMode').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.m === st.mode ? 'true' : 'false'); });
   window.scrollTo(0, 0);
@@ -49,7 +51,7 @@ function view(d, g) {
 }
 function route() {
   var m = /^#(\w+)-([1-6])$/.exec(location.hash), d = m && C.designs.filter(function (x) { return x.id === m[1]; })[0];
-  if (d) view(d, +m[2]); else { $('crView').hidden = true; $('crPick').hidden = false; list(); }
+  if (d && has(d, +m[2])) view(d, +m[2]); else { $('crView').hidden = true; $('crPick').hidden = false; list(); }
 }
 function doPrint(kind) {
   var d = view.cur[0], g = view.cur[1]; C.mode = st.mode; var o = lv(d, g), h = '';
