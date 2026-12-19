@@ -332,6 +332,172 @@ N.page3 = function () {
   s += C.T(105, y + h + 6, '⑦ 겉표지 — 카드를 닫았을 때 앞쪽(아래 반 바깥)에 붙여요', 3.1, 'middle', 700, 'k-soft');
   return C.sheet({ title: '트리 팝업 카드 · 조각', grade: 3, legend: ['cut', 'mf', 'glue'], body: s });
 };
+
+/* ── 2·4·5·6학년 (2026-12-19 선생님 '다 그린 뒤 올리기') ── 지금 사이트 12월 도안의 학년 단계에 맞춤:
+   2학년 색칠 + 큰 조각 오려 붙이기 / 4학년 상자 3개 + 층을 겹쳐 붙이는 트리 / 5학년 + 가위집 층·끼워 세우는 입체 별·열리는 선물 뚜껑·여러 재료
+   / 6학년 + 4층 트리·칼집 창문(선생님)·창문 뒤 밤하늘·털실·단추 */
+var M = function () { return G(0, 0, 1); };
+function coverP(x, y, w, h, num) {
+  var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + F('sky') + '"/>', k = h / 88;
+  s += '<path d="M' + x + ' ' + f(y + h * .72) + 'Q' + f(x + w * .25) + ' ' + f(y + h * .62) + ' ' + f(x + w * .5) + ' ' + f(y + h * .7) + 'T' + (x + w) + ' ' + f(y + h * .66) + 'V' + (y + h) + 'H' + x + 'Z" fill="' + F('snow') + '" stroke="' + INK + '" stroke-width="' + LW + '"/>';
+  s += add(moon(x + 18 * k, y + 26 * k, 16 * k)) + sparkle(x + 42, y + 12 * k, 2.4) + sparkle(x + 168, y + 44 * k, 2.4) + flake(x + 92, y + 50 * k, 4) + flake(x + 112, y + 46 * k, 3.6);
+  s += title({ x: x + 58, y: y + 3, w: 112, h: (N.style === 'snow' ? 33 : 38) * k }, true);
+  s += add(tree(x + 40, y + h - 4, 52 * k)) + add(snowman(x + 140, y + h - 4, 44 * k)) + add(gift(x + 76, y + h - 4, 20 * k, { c1: 'purple', c2: 'gold', c3: 'pink' }));
+  s += C.cut(P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]])) + C.num(x - 4, y - 1, num);
+  return s + C.T(105, y + h + 6, '⑨ 겉표지 — 카드를 닫았을 때 앞쪽(아래 반 바깥)에 붙여요'.replace('⑨', '①②③④⑤⑥⑦⑧⑨'[num - 1]), 3.1, 'middle', 700, 'k-soft');
+}
+/* 트리 한 층(둥근 세모). o: trunk(줄기 길이), face(크기), dots(장식 자리 [[x,y]…]), snips(가위집 수), balls */
+function tierP(cx, by, w, h, col, o) {
+  o = o || {}; var g = M(), s2 = '';
+  if (o.trunk) g.P(rr(cx - w * .09, by - 2, w * .18, o.trunk, 1.8), 'brown', 1, true);
+  g.P(rp([[cx, by - h], [cx + w / 2, by], [cx - w / 2, by]], [h * .1, h * .14, h * .14]), col, 1, true);
+  if (o.face) g.face(cx, by - h * .34, o.face);
+  (o.dots || []).forEach(function (p) { g.raw('<circle cx="' + f(cx + p[0]) + '" cy="' + f(by + p[1]) + '" r="2.6" fill="none" stroke="#9AA3AD" stroke-width=".32" stroke-dasharray="1 .7"/>'); });
+  (o.balls || []).forEach(function (p) { g.P(circ(cx + p[0], by + p[1], 2.4), p[2], .75); });
+  var r = g.done();
+  if (o.snips) for (var i = 1; i < o.snips; i++) { var x = cx - w / 2 + w * i / o.snips, yb = by; s2 += C.cutL([x, yb + 2.2], [x, yb - 4.2]); }
+  r.snip = s2; return r;
+}
+function starSlit(cx, by, H, dir) {
+  var S = star(cx, by, H), u = H / 128, cy = by - 66 * u;
+  S.slit = dir === 'top' ? C.cutL([cx, by - 128 * u - 2.4], [cx, cy]) : C.cutL([cx, by - 35 * u + 2.4], [cx, cy]);
+  return S;
+}
+function giftBody(cx, by, W, c1, c2, face) {
+  var u = W / 112, g = G(cx, by, u);
+  g.P(rr(-56, -82, 112, 80, 10), c1, 1, true).P(rr(-12, -82, 24, 80, 2), c2);
+  if (face !== false) g.face(-30, -46, .85);
+  return g.done();
+}
+function giftLid(cx, by, W, c1, c2, c3) {
+  var u = W / 128, g = G(cx, by, u);
+  g.P('M0 -28C-10 -52 -44 -48 -34 -32C-28 -24 -10 -26 0 -28Z', c3, 1, true).P('M0 -28C10 -52 44 -48 34 -32C28 -24 10 -26 0 -28Z', c3, 1, true);
+  g.P(rr(-64, -26, 128, 26, 9), c1, 1, true).P(rr(-12, -26, 24, 26, 2), c2).P(circ(0, -28, 8), c2);
+  return g.done();
+}
+/* 칼집 창문(카드 뒤 벽): 문 두 짝, 위·아래·가운데는 칼집(선생님), 양옆은 앞으로 접기 */
+function windowArt(x, y, w, h) {
+  var g = M();
+  g.P(rr(x - 3, y - 3, w + 6, h + 6, 3), 'brown');
+  g.P(rr(x, y, w / 2, h, 1), 'gold').P(rr(x + w / 2, y, w / 2, h, 1), 'gold');
+  g.P(circ(x + w / 2 - 2.4, y + h / 2, 1), 'brown', .6).P(circ(x + w / 2 + 2.4, y + h / 2, 1), 'brown', .6);
+  g.L('M' + f(x + 3) + ' ' + f(y + h * .3) + 'h' + f(w / 2 - 6) + 'M' + f(x + w / 2 + 3) + ' ' + f(y + h * .3) + 'h' + f(w / 2 - 6), .5);
+  var s = g.done().svg;
+  s += C.cutL([x, y], [x + w, y]) + C.cutL([x, y + h], [x + w, y + h]) + C.cutL([x + w / 2, y], [x + w / 2, y + h]) + C.vf([x, y], [x, y + h]) + C.vf([x + w, y], [x + w, y + h]);
+  return s + C.T(x + w / 2, y + h + 7, '창문 칼집(선생님)', 2.6, 'middle', 700, 'k-gl');
+}
+function skyP(x, y, w, h, num, lab) {
+  var g = M(); g.P(rr(x, y, w, h, 2), '#8FA3D8', 1, true);
+  var r = g.done(), s = r.svg;
+  s += add(moon(x + w * .72, y + h * .58, h * .44)) + sparkle(x + w * .2, y + h * .3, 2.2) + sparkle(x + w * .4, y + h * .7, 1.8) + flake(x + w * .22, y + h * .72, 2.4);
+  if (!bw()) s = s.replace('fill="#8FA3D8"', 'fill="#8FA3D8"');
+  return s + K.cutOf(r.shapes, 1.6) + C.num(x - 3.5, y - 2, num) + C.T(x + w / 2, y + h + 6, lab, 2.9, 'middle', 700, 'k-soft');
+}
+/* 카드 안쪽 공통: 깃발 줄 + 글자 + 상자 + 붙이는 자리 + 편지 칸 */
+function inside(o) {
+  K.setup();
+  var s = bunting(4, 206, 14, 8, 12, COLS) + title({ x: 16, y: 39, w: 178, h: 42 });
+  s += o.deco || '';
+  (o.spots || []).forEach(function (t) { s += t; });
+  s += letterBox(o.lx || 18, o.ly || 218, o.lw || 174, o.lh || 62);
+  o.boxes.forEach(function (b) { s += box(b.cx, b.hw, b.d); });
+  s += midFold(o.boxes.map(function (b) { return [b.cx - b.hw, b.cx + b.hw]; }));
+  return C.sheet({ title: '트리 팝업 카드' + (o.part ? ' · ' + o.part : ''), grade: o.grade, legend: o.legend || ['cut', 'vf', 'mf', 'glue'], body: s });
+}
+var triSpot = function (cx, w, top, bot, t1, t2) { return spot('M' + (cx - w / 2) + ' ' + bot + 'L' + (cx + w / 2) + ' ' + bot + 'L' + cx + ' ' + top + 'Z', cx, bot - 12, t1) + (t2 ? C.T(cx, bot - 6, t2, 2.5, 'middle', 400, 'k-gl') : ''); };
+var rectSpot = function (cx, w, top, h, t) { return spot(P([[cx - w / 2, top], [cx + w / 2, top], [cx + w / 2, top + h], [cx - w / 2, top + h]]), cx, top + h / 2 + 1, t); };
+var CUT = function (r, m, tab) { return r.svg + K.cutOf(r.shapes, m || 2, tab); };
+
+/* 2학년: 1학년 카드 짜임 + 트리·별을 오려 붙임 */
+N.g2a = function () {
+  K.setup();
+  var hw = 36, d = 58, deco = add(snowman(36, 146, 60)) + sparkle(60, 84, 3) + flake(14, 80, 4.5) + sparkle(14, 112, 2.2) + add(moon(188, 92, 14)) + sparkle(166, 82, 2.6) + sparkle(198, 110, 2) +
+    add(house(170, 146, 42)) + flake(84, 112, 4) + flake(126, 124, 3.6) + sparkle(114, 100, 2.2) + sparkle(92, 136, 2) +
+    add(gift(30, 204, 30, { c1: 'red', c2: 'gold', c3: 'mint' })) + add(gift(54, 204, 18, { c1: 'mint', c2: 'pink', c3: 'gold', face: false })) + sparkle(16, 166, 2.4) +
+    add(cane(156, 204, 36)) + add(star(184, 196, 22)) + sparkle(170, 166, 2.2);
+  return inside({ grade: 2, part: '카드', boxes: [{ cx: 105, hw: hw, d: d }], deco: deco,
+    spots: [triSpot(105, 56, Y0 + 2, Y0 + 54, '① 트리', '트리 꼭대기는 상자 위로 솟아요')] });
+};
+N.g2b = function () {
+  K.setup();
+  var s = '', T = tree(66, 112, 78, { star: false });
+  s += CUT(T, 2.4) + C.num(20, 22, '1') + C.T(66, 121, '① 트리(색칠하고 오려요)', 3.4, 'middle', 700, 'k-soft');
+  var S2 = star(160, 70, 26);
+  s += CUT(S2, 2.4) + C.num(140, 36, '2') + C.T(160, 79, '② 별(트리 꼭대기에)', 3.4, 'middle', 700, 'k-soft');
+  s += C.T(160, 96, '선 밖으로 조금 남기고', 3.2, 'middle', 400, 'k-soft') + C.T(160, 101, '오려도 괜찮아요', 3.2, 'middle', 400, 'k-soft');
+  s += coverP(15, 150, 180, 112, 3);
+  return C.sheet({ title: '트리 팝업 카드 · 조각', grade: 2, legend: ['cut'], body: s });
+};
+
+/* 4·5·6학년 카드 안쪽: 상자 3개 */
+function trio(grade, dC, wins) {
+  K.setup();
+  var B = [{ cx: 105, hw: 34, d: dC }, { cx: 40, hw: 17, d: 30 }, { cx: 170, hw: 17, d: 26 }];
+  var deco = wins ? windowArt(22, 84, 36, 22) + windowArt(152, 87, 36, 22) + sparkle(64, 92, 2.4) + flake(146, 88, 3.4) + sparkle(12, 100, 2) + flake(198, 104, 3)
+    : add(moon(40, 112, 18)) + sparkle(62, 88, 2.6) + flake(12, 98, 4) + add(house(170, 120, 30)) + sparkle(146, 92, 2.4) + flake(198, 92, 3.4) + sparkle(60, 128, 2) + flake(148, 132, 3);
+  deco += flake(64, 186, 3.4) + sparkle(146, 184, 2.4) + sparkle(12, 168, 2) + sparkle(198, 164, 2) + flake(64, 162, 2.6);
+  var spots = [triSpot(105, 60, Y0 + 2, Y0 + dC - 4, '① 트리 층', '1층부터 겹쳐 붙여요'), rectSpot(40, 28, Y0 + 4, 22, '④ 선물'), rectSpot(170, 28, Y0 + 3, 19, '⑤ 선물')];
+  return inside({ grade: grade, part: '카드', boxes: B, deco: deco, spots: spots, ly: 220, lh: 60 });
+}
+N.g4a = function () { return trio(4, 64, false); };
+N.g5a = function () { return trio(5, 66, false); };
+N.g6a = function () { return trio(6, 66, true); };
+
+/* 조각: 층 트리 */
+function tiers(n, snips) {
+  var W = n === 4 ? [56, 48, 40, 32] : [62, 52, 42], H = n === 4 ? [24, 22, 20, 18] : [28, 26, 24], X = n === 4 ? [34, 94, 143, 184] : [40, 105, 164], cols = ['tree', 'tree2', 'tree', 'tree2'], s = '';
+  var by = 60, lab = ['1층', '2층', '3층', '4층'];
+  for (var i = 0; i < n; i++) {
+    var dots = i === 0 ? [[-W[i] * .26, -7], [W[i] * .26, -8]] : i === 1 ? [[-W[i] * .2, -6], [W[i] * .22, -7]] : i === n - 1 ? [] : [[0, -6]];
+    var t = tierP(X[i], by, W[i], H[i], cols[i], { trunk: i === 0 ? 9 : 0, face: i === (n === 4 ? 1 : 1) ? .45 : 0, dots: dots, snips: snips ? (i === n - 1 ? 4 : 6) : 0 });
+    s += CUT(t, 2) + t.snip + C.T(X[i], by + (i === 0 ? 14 : 7), '①-' + (i + 1) + ' ' + lab[i], 3, 'middle', 700, 'k-soft');
+  }
+  return s + C.num(8, 24, '1');
+}
+function balls(x0, y, n, H, step) { var s = '', cs = ['red', 'gold', 'blue', 'purple', 'pink', 'orange', 'mint', 'red', 'gold', 'blue']; for (var k = 0; k < n; k++) { var B = ball(x0 + (k % 5) * step, y + Math.floor(k / 5) * (H + 6), H, cs[k], k % 2 === 0); s += CUT(B, 1.5); } return s; }
+
+N.g4b = function () {
+  K.setup();
+  var s = tiers(3, false) + C.T(105, 84, '① 트리 층: 줄기 붙은 1층부터 2층, 3층 순서로 겹쳐 붙여요(위층은 아래쪽만 살짝 들어 올려요)', 3, 'middle', 700, 'k-soft');
+  var S2 = star(24, 128, 24); s += CUT(S2, 2) + C.num(10, 98, '2') + C.T(24, 136, '② 별', 3, 'middle', 700, 'k-soft');
+  s += balls(52, 104, 10, 10, 13) + C.num(44, 96, '3') + C.T(78, 136, '③ 장식 10개', 3, 'middle', 700, 'k-soft');
+  var G4 = gift(140, 128, 26, { c1: 'blue', c2: 'gold', c3: 'pink' }), G5 = gift(180, 128, 24, { c1: 'purple', c2: 'gold', c3: 'mint' });
+  s += CUT(G4, 2) + CUT(G5, 2) + C.num(124, 98, '4') + C.num(166, 98, '5') + C.T(160, 136, '④⑤ 선물', 3, 'middle', 700, 'k-soft');
+  s += coverP(15, 150, 180, 110, 6);
+  return C.sheet({ title: '트리 팝업 카드 · 조각', grade: 4, legend: ['cut'], body: s });
+};
+function starPair(x1, x2, by, H) {
+  var A = starSlit(x1, by, H, 'top'), B = starSlit(x2, by, H, 'bottom');
+  return CUT(A, 2) + A.slit + CUT(B, 2) + B.slit;
+}
+function giftPair(cx, by, W, c1, c2, c3, num) {
+  var Bd = giftBody(cx - W * .45, by, W * .82, c1, c2), Ld = giftLid(cx + W * .55, by - 4, W * .9, c1, c2, c3);
+  return CUT(Bd, 1.8) + CUT(Ld, 1.8) + C.num(cx - W, by - W * .72, num) + C.T(cx - W * .45, by + 6, '몸통', 2.8, 'middle', 400, 'k-soft') + C.T(cx + W * .55, by + 2, '뚜껑', 2.8, 'middle', 400, 'k-soft');
+}
+N.g5b = function () {
+  K.setup();
+  var s = tiers(3, true) + C.T(105, 84, '① 트리 층: 아래쪽 짧은 선은 가위집(선 끝에서 멈춰요). 1층부터 겹쳐 붙이고 잎을 앞으로 살짝 구부려요', 2.9, 'middle', 700, 'k-soft');
+  s += starPair(20, 50, 128, 24) + C.num(8, 98, '2') + C.T(35, 136, '② 입체 별 두 장(틈끼리 끼워요)', 2.9, 'middle', 700, 'k-soft');
+  s += giftPair(96, 126, 26, 'red', 'gold', 'pink', '4') + giftPair(160, 126, 26, 'blue', 'gold', 'mint', '5');
+  s += C.T(128, 136, '④⑤ 열리는 선물: 몸통은 상자 앞면에, 뚜껑은 몸통 위에 겹쳐 윗부분만 풀칠', 2.8, 'middle', 700, 'k-soft');
+  s += balls(30, 154, 10, 9, 12) + C.num(20, 146, '3') + C.T(54, 176, '③ 장식 10개', 2.9, 'middle', 700, 'k-soft');
+  s += C.T(150, 152, '함께 쓰면 좋은 재료', 3.2, 'middle', 700, 'k-soft') + C.T(150, 158, '솜(바닥 눈) · 반짝이 풀(별)', 3, 'middle', 400, 'k-soft') + C.T(150, 163, '얇은 리본(선물) · 스팽글(장식)', 3, 'middle', 400, 'k-soft');
+  s += coverP(15, 186, 180, 80, 6);
+  return C.sheet({ title: '트리 팝업 카드 · 조각', grade: 5, legend: ['cut'], body: s });
+};
+N.g6b = function () {
+  K.setup();
+  var s = tiers(4, true) + C.T(105, 84, '① 트리 4층: 가위집을 내고 1층부터 4층까지 겹쳐 붙여요', 3, 'middle', 700, 'k-soft');
+  s += starPair(20, 50, 124, 22) + C.num(8, 96, '2') + C.T(35, 132, '② 입체 별(틈끼리 끼워요)', 2.9, 'middle', 700, 'k-soft');
+  s += giftPair(96, 122, 24, 'red', 'gold', 'pink', '4') + giftPair(160, 122, 24, 'purple', 'gold', 'mint', '5');
+  s += C.T(128, 132, '④⑤ 열리는 선물(뚜껑은 윗부분만 풀칠)', 2.8, 'middle', 700, 'k-soft');
+  s += balls(28, 150, 10, 9, 12) + C.num(18, 142, '3') + C.T(52, 173, '③ 장식 10개(단추·스팽글로 바꿔도 돼요)', 2.8, 'middle', 700, 'k-soft');
+  s += skyP(118, 140, 40, 28, '6', '⑥ 왼쪽 창문 뒤') + skyP(162, 140, 40, 28, '7', '⑦ 오른쪽 창문 뒤');
+  s += C.T(160, 182, '⑥⑦은 카드 바깥 뒤쪽, 창문 자리에 붙여요', 2.8, 'middle', 400, 'k-soft');
+  s += coverP(15, 190, 180, 76, 8);
+  return C.sheet({ title: '트리 팝업 카드 · 조각', grade: 6, legend: ['cut'], body: s });
+};
+N.g1 = function () { return N.page1(); }; N.g3a = function () { return N.page2(); }; N.g3b = function () { return N.page3(); };
 })();
 
 /* 완성 모습(작품 카드 그림, 200×150) — 펼친 카드 느낌 */

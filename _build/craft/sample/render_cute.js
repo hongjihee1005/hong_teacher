@@ -28,12 +28,13 @@ const r1 = n => String(Math.round(n * 10) / 10);
 const slim = s => s.replace(/ d="([^"]*)"/g, (m, d) => {
   if (/^[MLZ0-9.\s\-]+$/.test(d)) return ' d="' + d.split('M').filter(x => x.trim()).map(sp => { const z = /Z\s*$/.test(sp), nums = sp.replace(/[LZ]/g, ' ').trim().split(/\s+/).map(Number), pts = [];
     for (let i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
-    return 'M' + dp(pts, .05).map(p => r1(p[0]) + ' ' + r1(p[1])).join('L') + (z ? 'Z' : ''); }).join('') + '"';
+    return 'M' + dp(pts, .12).map(p => r1(p[0]) + ' ' + r1(p[1])).join('L') + (z ? 'Z' : ''); }).join('') + '"';
   return ' d="' + d.replace(/-?\d+\.\d+/g, r1) + '"'; });
 const N = ctx.CR.sampleCute, out = {};
 for (const st of ['arch', 'snow']) {
   N.style = st; out[st] = { done: slim(N.done()) };
-  for (const mode of ['bw', 'color']) { ctx.CR.mode = mode; out[st][mode] = ['page1', 'page2', 'page3'].map(p => slim(N[p]())); }
+  for (const mode of ['bw', 'color']) { ctx.CR.mode = mode; const o = out[st][mode] = {};
+    for (const [g, ks] of Object.entries({ 1: ['g1'], 2: ['g2a', 'g2b'], 3: ['g3a', 'g3b'], 4: ['g4a', 'g4b'], 5: ['g5a', 'g5b'], 6: ['g6a', 'g6b'] })) o[g] = ks.map(k => slim(N[k]())); }
 }
 const js = '/* 자동으로 만든 파일 — 직접 고치지 마세요. 원본 sample/m12_cute.js, 만들기 sample/render_cute.js */\nwindow.CR_CUTE=' + JSON.stringify(out) + ';\n';
 fs.writeFileSync(R + 'm12_cute_svg.js', js); console.log('m12_cute_svg.js', js.length);
