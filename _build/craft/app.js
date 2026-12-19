@@ -5,8 +5,8 @@ var C = window.CR, $ = function (id) { return document.getElementById(id); }, es
 var KEY = 'hj-craft-v1', st = { g: 3, mode: 'bw' };
 try { var sv = JSON.parse(localStorage.getItem(KEY) || '{}'); if (sv.g >= 1 && sv.g <= 6) st.g = sv.g; if (sv.mode === 'color') st.mode = 'color'; } catch (e) {}
 var save = function () { try { localStorage.setItem(KEY, JSON.stringify({ g: st.g, mode: st.mode })); } catch (e) {} };
-var LV = { 1: '간단한 도안 · 색칠 중심', 2: '간단한 도안 · 색칠 + 큰 조각 오려 붙이기', 3: '조금 복잡한 도안 · 색칠 + 오리기 + 붙이기', 4: '조금 복잡한 도안 · 조각이 많아지고 겹쳐 붙이기',
-  5: '복잡한 도안 · 여러 가지 오리기 + 여러 재료', 6: '더 복잡한 도안 · 칼집·가위집 + 여러 재료' };
+var LV = { 1: '크고 단순한 그림에 색칠하고, 네모 선을 따라 오려요', 2: '바탕 그림에 큰 조각을 따로 오려 붙여요', 3: '모양 선을 따라 오려 붙이고 접어서 만들어요', 4: '덮개를 들추고 여러 겹으로 겹쳐 붙여요',
+  5: '상자처럼 접어 세우거나 튀어나오게 만들어요', 6: '팝업, 움직이는 띠, 칼집 창문과 여러 재료로 만들어요' };
 var cache = {};
 function lv(d, g) { var k = d.id + g + C.mode; if (!cache[k]) { cache[k] = d.L[g](); cache[k].steps = (d.noBand ? [] : ['도안 맨 위·맨 아래 띠(제목·이름·선 설명)를 굵은 선을 따라 잘라 내요.']).concat(cache[k].steps); } return cache[k]; }
 function chips(a) { return '<ul class="cr-chips">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
@@ -22,7 +22,7 @@ function grades(box, cur, on, only) {
 function list() {
   C.mode = 'bw';
   grades($('crGrades'), st.g, function (g) { st.g = g; save(); list(); });
-  $('crLvl').textContent = st.g + '학년: ' + LV[st.g];
+  $('crLvl').innerHTML = '<b>' + st.g + '학년</b><span>' + esc(LV[st.g]) + '</span>';
   var box = $('crList'); box.innerHTML = '';
   C.designs.forEach(function (d) {
     if (!has(d, st.g)) return;
