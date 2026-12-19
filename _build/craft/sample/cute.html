@@ -5,7 +5,7 @@
 body{margin:0;background:#F6F5F1;color:#141A26;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 main{max-width:1100px;margin:0 auto;padding:20px}
 h1{font-size:26px;margin:0 0 6px}.sub{color:#4B5465;margin:0 0 14px}
-.bar{display:flex;gap:8px;margin:0 0 14px}.bar button{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid #E3E0D8;background:#fff;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.bar button{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid #E3E0D8;background:#fff;cursor:pointer}
 .bar button[aria-pressed="true"]{background:#141A26;color:#fff;border-color:#141A26}
 .pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
 .pg{background:#fff;border:1px solid #E3E0D8;border-radius:6px;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}.pg svg{display:block;width:100%;height:auto}
@@ -33,7 +33,7 @@ h1{font-size:26px;margin:0 0 6px}.sub{color:#4B5465;margin:0 0 14px}
 </style></head><body><main>
 <h1>12월 트리 팝업 카드 · 귀여운 판 견본</h1>
 <p class="sub">선생님이 고르신 그림체 A(귀여운 캐릭터)로 다시 그린 트리 팝업 카드예요. 굵고 둥근 선, 웃는 얼굴, 파스텔 색이고 손그림 흔들림은 없어요. 1학년 카드 한 장, 3학년 카드 안쪽과 조각 두 장. 견본이라 아직 사이트 메뉴에는 없어요.</p>
-<div class="bar"><button data-m="bw" aria-pressed="true">흑백(색칠용)</button><button data-m="color" aria-pressed="false">컬러</button><button id="pr">인쇄</button></div>
+<div class="bar"><button data-m="bw" aria-pressed="true">흑백(색칠용)</button><button data-m="color" aria-pressed="false">컬러</button><button data-t="arch" aria-pressed="true">글자 1 · 동글 아치 스티커</button><button data-t="snow" aria-pressed="false">글자 2 · 눈 덮인 통통 글자</button><button id="pr">인쇄</button></div>
 <div class="pages" id="pages"></div>
 </main>
 <script src="../../../common/lib/paper-core.min.js"></script>
@@ -44,13 +44,16 @@ h1{font-size:26px;margin:0 0 6px}.sub{color:#4B5465;margin:0 0 14px}
 <script src="../../../common/lib/chroma.min.js"></script>
 <script src="../../../common/lib/opentype.min.js"></script>
 <script src="hjxmas_font.js"></script>
+<script src="hjxmas_dongle.js"></script>
+<script src="hjxmas_bhs.js"></script>
 <script src="../lib.js"></script>
 <script src="m12_sample.js"></script>
 <script src="m12_cute.js"></script>
 <script>
 (function(){var box=document.getElementById('pages');
-function draw(m){CR.mode=m;box.innerHTML=['page1','page2','page3'].map(function(k){return '<div class="pg">'+CR.sampleCute[k]()+'</div>';}).join('');
+var M='bw';function draw(m){M=m=m||M;CR.mode=m;box.innerHTML=['page1','page2','page3'].map(function(k){return '<div class="pg">'+CR.sampleCute[k]()+'</div>';}).join('');
 document.querySelectorAll('[data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m);});}
 document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){draw(b.dataset.m);};});
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){CR.sampleCute.style=b.dataset.t;document.querySelectorAll('[data-t]').forEach(function(c){c.setAttribute('aria-pressed',c===b);});draw();};});
 document.getElementById('pr').onclick=function(){window.print();};draw('bw');})();
 </script></body></html>
