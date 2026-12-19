@@ -13,8 +13,8 @@ OG = ROOT / '_build' / 'origami'
 rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 
 PAGES = {
-  'm12': dict(title='12월 겨울과 크리스마스', ico='🎄', files=['m12_tree.js'],
-              intro='학년을 고르면 그 학년에 맞는 도안이 나와요. 1·2학년은 색칠 중심, 3·4학년은 오리고 붙이기, 5·6학년은 여러 가지 오리기와 재료로 더 정교하게 만들어요.'),
+  'm12': dict(title='12월 겨울과 크리스마스', ico='🎄', files=['m12_tree.js', 'm12_cute_svg.js', 'm12_cute.js'],
+              intro='학년을 고르면 그 학년에 맞는 도안이 나와요. 1·2학년은 색칠 중심, 3·4학년은 오리고 붙이기, 5·6학년은 여러 가지 오리기와 재료로 더 정교하게 만들어요. 1학년과 3학년에는 귀여운 판 트리 카드 두 가지(글자 모양이 달라요)도 있어요.'),
 }
 
 def build(key):

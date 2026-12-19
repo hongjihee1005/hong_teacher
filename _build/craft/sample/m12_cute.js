@@ -251,6 +251,14 @@ function title(box, en) {
   return '<g transform="translate(' + f(box.x + box.w / 2 - k2 * (b.x1 + bw2 / 2)) + ' ' + f(box.y + box.h / 2 - k2 * (b.y1 + bh / 2)) + ') scale(' + f(k2) + ')">' + s + '</g>';
 }
 
+N._art = function () {
+  K.setup();
+  var s = title({ x: 22, y: 12, w: 156, h: 44 });
+  s += '<path d="M14 98H186" stroke="#3B302C" stroke-width=".6" stroke-dasharray="3 2" opacity=".5"/>';
+  s += add(snowman(42, 134, 52)) + add(tree(100, 136, 70)) + add(gift(150, 134, 26, { c1: 'red', c2: 'gold', c3: 'mint' })) + add(gift(172, 134, 16, { c1: 'blue', c2: 'snow', c3: 'pink', face: false }));
+  s += sparkle(70, 72, 2.4) + sparkle(132, 68, 2.4) + flake(24, 70, 3.6) + flake(178, 70, 3.4);
+  return s;
+};
 /* ── 1학년: 카드 한 장 ── */
 N.page1 = function () {
   K.setup();
@@ -323,5 +331,17 @@ N.page3 = function () {
   s += C.cut(P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]])) + C.num(x - 4, y - 1, '7');
   s += C.T(105, y + h + 6, '⑦ 겉표지 — 카드를 닫았을 때 앞쪽(아래 반 바깥)에 붙여요', 3.1, 'middle', 700, 'k-soft');
   return C.sheet({ title: '트리 팝업 카드 · 조각', grade: 3, legend: ['cut', 'mf', 'glue'], body: s });
+};
+})();
+
+/* 완성 모습(작품 카드 그림, 200×150) — 펼친 카드 느낌 */
+(function () {
+var C = window.CR, N = C.sampleCute;
+N.done = function () {
+  return C.withColor(function () {
+    var s = '<rect width="200" height="150" fill="#EAF2FB"/><rect x="14" y="8" width="172" height="134" rx="6" fill="#FFFDF7" stroke="#3B302C" stroke-width=".8"/>';
+    s += N._art();
+    return C.prev(s);
+  });
 };
 })();
