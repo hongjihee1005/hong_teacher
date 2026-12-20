@@ -118,7 +118,12 @@ EPISODES4 = [
     ('4-2-4-M', 's4mm07', '단원', '기후변화와 우리 생활 마인드맵'),
 ]
 
-GRADES = {3: (UNITS3, EPISODES3), 4: (UNITS4, EPISODES4)}
+# 5학년은 아직 「과학 원리 돋보기」가 없고 「과학 낱말 사전」만 있음(2026-12-20 선생님 요청 '유튜브 영상 연결' — 2학기 4편이 채널에 있음)
+UNITS5 = [('1-1', '지층과 화석'), ('1-2', '빛의 성질'), ('1-3', '용해와 용액'), ('1-4', '우리 몸의 구조와 기능'),
+          ('2-1', '혼합물의 분리'), ('2-2', '날씨와 우리 생활'), ('2-3', '열과 우리 생활'), ('2-4', '자원과 에너지')]
+EPISODES5 = []
+
+GRADES = {3: (UNITS3, EPISODES3), 4: (UNITS4, EPISODES4), 5: (UNITS5, EPISODES5)}
 
 LINKS = {}   # 손으로 적는 주소(폴더: 주소) — 있으면 채널 자료보다 먼저
 
@@ -217,9 +222,11 @@ def build(g, units, episodes, links, pl, words):
     b = ['<nav class="crumb"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a> '
          f'<a class="back" href="../../index.html">{g}학년</a> <a class="back" href="../index.html">과학</a></nav>',
          f'<h1>🎬 {g}학년 과학 영상</h1>',
-         f'<p class="sub">과학 원리를 움직이는 그림으로 설명하는 「과학 원리 돋보기」, 단원을 한눈에 정리하는 「과학 마인드맵」, '
-         f'단원의 중요한 낱말을 짚어 주는 「과학 낱말 사전」이에요. '
-         f'단원을 고르면 차시 차례로 나와요. 지금 {up}편을 볼 수 있고, 나머지는 유튜브에 올라오는 대로 열려요.</p>',
+         (f'<p class="sub">과학 원리를 움직이는 그림으로 설명하는 「과학 원리 돋보기」, 단원을 한눈에 정리하는 「과학 마인드맵」, '
+          f'단원의 중요한 낱말을 짚어 주는 「과학 낱말 사전」이에요. '
+          f'단원을 고르면 차시 차례로 나와요. 지금 {up}편을 볼 수 있고, 나머지는 유튜브에 올라오는 대로 열려요.</p>' if episodes else
+          f'<p class="sub">단원의 중요한 낱말을 그림으로 짚어 주는 「과학 낱말 사전」이에요. '
+          f'지금 {up}편을 볼 수 있고, 나머지 단원은 유튜브에 올라오는 대로 열려요.</p>'),
          '<div class="vx-cont" id="vxCont" aria-label="이어서 보기"></div>',
          '<div class="vx-top"><div class="vx-seg" role="tablist" aria-label="학기">'
          '<button type="button" role="tab" data-sem="1">1학기</button><button type="button" role="tab" data-sem="2">2학기</button></div>'
@@ -241,6 +248,7 @@ def build(g, units, episodes, links, pl, words):
             .replace('{TITLE}', f'{g}학년 과학 영상 · {g}학년 과학 · 초등교사 홍지희')
             .replace('</head>', B.CSS + B.CSS_FLAT + CSS_MORE + '</head>', 1))
     js = B.JS.replace('__KEY__', f'hj-scivideo{g}').replace("'.vx-list .vx-ep'", "'.vx-list a.vx-ep'")
+    js = js.replace('ubtn[0].dataset.u', "(ubtn.filter(function(b){return !b.classList.contains('vx-none')})[0]||ubtn[0]).dataset.u")   # 처음엔 볼 수 있는 단원부터
     foot = ((HERE / 'foot.html').read_text(encoding='utf-8')
             .replace('{FOOT}', f'{g}학년 과학 개념을 설명하는 영상 모음입니다. 영상은 유튜브 @hongjihee1005 채널에 있습니다.')
             .replace('</main>', '</main>' + js, 1))

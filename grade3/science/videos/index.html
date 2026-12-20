@@ -1796,7 +1796,7 @@ html:not(#pz1) main .hj-bento .bn-all{border-radius:8px}
  function cont(){var box=document.getElementById('vxCont');if(!box||!S.last)return;var i=eps.findIndex(function(a){return a.dataset.c===S.last});if(i<0)return;
   box.innerHTML='<b>이어서 보기</b>';[[eps[i],'지난번'],[eps[i+1],'다음 영상']].forEach(function(p){if(!p[0])return;var c=p[0].cloneNode(true);c.classList.toggle('seen',!!S.seen[c.dataset.c]);
    var t=document.createElement('span');t.className='vx-tag';t.textContent=p[1];c.appendChild(t);c.addEventListener('click',function(){S.seen[c.dataset.c]=1;S.last=c.dataset.c;save();mark();setTimeout(cont,0)});box.appendChild(c)});box.classList.add('on')}
- var u0=S.u&&ubtn.some(function(b){return b.dataset.u===S.u})?S.u:(S.last&&(eps.filter(function(a){return a.dataset.c===S.last})[0]||{}).closest?eps.filter(function(a){return a.dataset.c===S.last})[0].closest('.vx-unit').dataset.u:ubtn[0].dataset.u);
+ var u0=S.u&&ubtn.some(function(b){return b.dataset.u===S.u})?S.u:(S.last&&(eps.filter(function(a){return a.dataset.c===S.last})[0]||{}).closest?eps.filter(function(a){return a.dataset.c===S.last})[0].closest('.vx-unit').dataset.u:(ubtn.filter(function(b){return !b.classList.contains('vx-none')})[0]||ubtn[0]).dataset.u);
  mark();pick(u0,false);cont();
 })();</script><!--hj-theme-js--><script>(function(){/* 메뉴 페이지 이모지 → 같은 굵기의 선 아이콘(직접 그린 24×24, 선 1.8) */
 var P={
