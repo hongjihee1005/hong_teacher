@@ -79,8 +79,9 @@
     return '<div class="wd-hd"><div class="wd-hz">' + it.c.map(function (c) { return '<span><b>' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small></span>' }).join('') +
       '</div><p class="w">' + esc(it.t) + '</p></div>';
   }
-  /* 외톨이 낱말 막기: 마지막 낱말이 짧으면 앞 낱말과 붙는 빈칸으로 이어 함께 줄을 바꿈 */
+  /* 외톨이 낱말 막기: 한 글자 낱말은 뒤 낱말과, 마지막 낱말이 짧으면 앞 낱말과 붙는 빈칸으로 이어 함께 줄을 바꿈 */
   function tail(h) {
+    h = h.replace(/(^|[\s(>])([가-힣]) (?=[가-힣])/g, '$1$2&nbsp;');   // '한 가지', '두 마리'처럼 한 글자 낱말은 뒤 낱말과 함께
     var k = h.lastIndexOf(' '); if (k < 0) return h;
     var last = h.slice(k + 1).replace(/<[^>]+>/g, '').replace(/[.,!?…"'”’)\]]/g, '');
     return last.length <= 4 ? h.slice(0, k) + '&nbsp;' + h.slice(k + 1) : h;
