@@ -204,7 +204,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
    뜻·예시·관련은 아이콘 뒤 글자 시작점에 맞춰 둘째 줄부터 들여쓰기(아이콘 칸 + 글 칸), 외톨이 낱말은 app.js tail()로 막음(pretty는 오른쪽을 비우고 일찍 꺾어서 쓰지 않음) */
 .wd-learn .tx{container-type:inline-size}
 .wd-hd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;margin:0 0 6px}
-.wd-hz{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(2.9em,auto);column-gap:8px;font-size:13px}
+.wd-hz{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(2.9em,auto);column-gap:12px;font-size:13px}
 .wd-hz>span{display:flex;flex-direction:column;align-items:center}
 .wd-hz b{font-family:'Noto Serif KR','Noto Serif JP','Noto Serif TC',serif;font-size:clamp(32px,3.6vw,44px);font-weight:500;line-height:1.15}
 .wd-hz small{font-size:13px;line-height:1.3;color:var(--soft);white-space:nowrap;margin-top:1px}
@@ -219,6 +219,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .wd-chars a,.wd-chars>span{flex:none;white-space:nowrap}
 .wd-chars .hm{border:0;padding:0;background:none;border-radius:0;font-size:14px}
 @container (max-width:470px){.wd-chars .hm,.wd-chars .pre{display:none}.wd-chars a,.wd-chars>span{padding:2px 7px}}
+@media (max-width:560px){.wd-hz{column-gap:10px}.wd-hz small{font-size:12px}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
