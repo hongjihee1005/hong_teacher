@@ -33,7 +33,7 @@ function list() {
       var thumb = o.done;
       if (same) { C.mode = 'color'; thumb = '<div class="cr-thumb">' + lv(d, g).pages[0] + '</div>'; C.mode = 'bw'; }
       b.setAttribute('aria-label', d.name + ' ' + g + '학년 추천 도안 보기');
-      b.innerHTML = '<span class="cr-rec">' + g + '학년 추천</span>' + thumb + '<span class="cr-gt">' + esc(LV[g]) + '</span><span class="cr-gm">' + esc(o.time) + ' · 도안 ' + o.pages.length + '쪽</span>';
+      b.innerHTML = '<span class="cr-rec">' + g + '학년 추천</span>' + thumb + '<span class="cr-gt">' + esc(o.act || LV[g]) + '</span><span class="cr-gm">' + esc(o.time) + ' · 도안 ' + o.pages.length + '쪽</span>';
       b.onclick = function () { try { sessionStorage.setItem('hj-craft-last', d.id); } catch (e) {} location.hash = d.id + '-' + g; };
       row.appendChild(b);
     })(g);

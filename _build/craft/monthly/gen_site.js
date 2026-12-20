@@ -33,7 +33,7 @@ const PAGES = { m3: ['m3', 's3'], m4: ['m4', 's4'], m5: ['m5', 's5'], m6: ['m6',
 const MON = { m3: 3, m4: 4, m5: 5, m6: 6, m7: 7, m9: 9, m10: 10, m11: 11, m12: 12, m1: 1 };
 
 function grade(key, d, I, G, nPages) {
-  if (d.gx && d.gx[G] && d.gx[G].info) { const x = d.gx[G].info; return { time: x.time, does: x.does.slice(), mats: x.mats.slice(), steps: x.steps.slice(), tip: x.tip, np: nPages }; }
+  if (d.gx && d.gx[G] && d.gx[G].info) { const x = d.gx[G].info; return { time: x.time, does: x.does.slice(), mats: x.mats.slice(), steps: x.steps.slice(), tip: x.tip, act: d.gx[G].act, np: nPages }; }
   const pre = G <= 2 ? ['그림에 색칠해요.', '조각은 그림 둘레 네모 선을 따라 오려요.'] : ['그림에 색칠해요.', '굵은 선을 따라 조각을 오려요.'];
   const post = G === 4 ? ['겹쳐 붙이기 조각은 큰 조각 위에 작은 조각을 차례로 겹쳐 도톰하게 붙여요.', '더하기 조각 쪽 빈 조각에 직접 그림을 그려 오려 붙여요.']
     : G === 5 ? ['세우기 조각은 아래 날개 두 칸을 접어 풀칠하고 작품 위에 세워 붙여요.', '튀어나오는 칸이 있으면 두 굵은 선을 자르고 접는 선을 반대로 접어 넣어 튀어나오게 해요.', '더하기 조각 쪽 용수철 띠와 세움 받침으로 입체를 더해요.']
@@ -41,7 +41,7 @@ function grade(key, d, I, G, nPages) {
   const does = G === 1 ? ['색칠', '네모 선 오리기'] : G === 2 ? ['색칠', '큰 조각 오려 붙이기'] : ['색칠', '모양 따라 오리기', I.kind];
   if (G >= 4) does.push('겹쳐 붙이기'); if (G >= 5) does.push('세우기·튀어나오게'); if (G >= 6) does.push('칼집 창문', '여러 재료');
   const mats = I.mats.slice(); if (G >= 6) mats.push('털실·단추·리본 같은 재료', '칼(선생님)');
-  return { time: G <= 3 ? '40분' : '80분(2차시)', does, mats, steps: pre.concat(I.steps, post), tip: I.tip + (G <= 2 ? ' 네모 선만 따라 오려도 돼요.' : ''), np: nPages };
+  return { time: G <= 3 ? '40분' : '80분(2차시)', does, mats, steps: pre.concat(I.steps, post), tip: I.tip + (G <= 2 ? ' 네모 선만 따라 오려도 돼요.' : ''), act: BG.ACT[G], np: nPages };
 }
 
 function svgFix(s, cls) {
@@ -71,7 +71,7 @@ for (const [pg, keys] of Object.entries(PAGES)) {
     }
     // 완성 예시 그림(작품 카드·왼쪽 예시)은 고른 학년의 첫 쪽 컬러 그림
     js += `(function () { var D = ${JSON.stringify(data)}, L = {};\n`;
-    js += `for (var g = 1; g <= 6; g++) (function (g) { L[g] = function () { var i = D.info[g]; return { time: i.time, does: i.does, mats: i.mats, steps: i.steps, tip: i.tip, pages: D[C.mode === 'color' ? 'color' : 'bw'][g], done: D.color[g][0].replace('class="cr-sheet"', 'class="cr-done"') }; }; })(g);\n`;
+    js += `for (var g = 1; g <= 6; g++) (function (g) { L[g] = function () { var i = D.info[g]; return { time: i.time, does: i.does, mats: i.mats, steps: i.steps, tip: i.tip, act: i.act, pages: D[C.mode === 'color' ? 'color' : 'bw'][g], done: D.color[g][0].replace('class="cr-sheet"', 'class="cr-done"') }; }; })(g);\n`;
     js += `C.add({ month: ${MON[pg]}, id: ${JSON.stringify(I.id)}, name: ${JSON.stringify(d.title)}, kind: ${JSON.stringify(I.kind)}, ico: ${JSON.stringify(I.ico)}, sum: ${JSON.stringify(I.sum)}, noBand: true, L: L });\n})();\n`;
   }
   js += '})();\n';
