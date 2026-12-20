@@ -6,6 +6,7 @@
     python3 _build/craft/learn/build_learn.py --src /mnt/project-files/학습도안
       · <src>/제작리스트.md 의 표(순서·과목·학년·단원·도안·종류·배우는 것)와
         <src>/NN_과목_제목/ 안의 'NN_쪽이름_컬러.png'·'NN_쪽이름_흑백.png'를 읽어요.
+      · --upto N 을 붙이면 N번까지만 넣어요(아직 올리기로 하지 않은 도안은 빼요).
       · 그림은 craft/learn/lNN/ 에 줄여 넣고(컬러 jpg, 흑백 png), 목록은 _build/craft/learn/data.json 에 적어요.
 --src 없이 돌리면 data.json만으로 craft/learn.html을 다시 만들어요.
 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py craft/learn.html
@@ -29,13 +30,14 @@ def grades_of(n, txt, kind):
     m = re.search(r'(\d)학년', txt)
     return [int(m[1])] if m else [1, 2, 3, 4, 5, 6]
 
-def grab(src):
+def grab(src, upto=999):
     from PIL import Image
     rows = [l for l in rd(src / '제작리스트.md').splitlines() if re.match(r'^\|\s*\d+\s*\|', l)]
     data = []
     for l in rows:
         c = [x.strip() for x in l.strip('|').split('|')]
         n, subj, unit, name, kind, learn = int(c[0]), c[2], c[3], c[4], c[5], c[6]
+        if n > upto: continue
         unit = re.sub(r'\(2015 개정 기준.*?\)', '', unit).strip()
         d = next((p for p in src.glob(f'{n:02d}_*') if p.is_dir()), None)
         if not d: continue
@@ -70,5 +72,6 @@ def page():
     if strip(old) != strip(s): out.write_text(s, encoding='utf-8'); print('craft/learn.html 다시 만듦')
 
 if __name__ == '__main__':
-    if '--src' in sys.argv: grab(pathlib.Path(sys.argv[sys.argv.index('--src') + 1]))
+    upto = int(sys.argv[sys.argv.index('--upto') + 1]) if '--upto' in sys.argv else 999
+    if '--src' in sys.argv: grab(pathlib.Path(sys.argv[sys.argv.index('--src') + 1]), upto)
     page()
