@@ -1,4 +1,4 @@
-/* 계절·행사 만들기 — 화면 (학년 고르기 → 작품 → 완성 모습·준비물·차례 + 도안 미리 보기·인쇄) */
+/* 계절·행사 만들기 — 화면 (작품마다 1~6학년 추천 도안 → 완성 모습·준비물·차례 + 도안 미리 보기·인쇄) */
 (function () {
 'use strict';
 var C = window.CR, $ = function (id) { return document.getElementById(id); }, esc = C.esc;
@@ -21,16 +21,26 @@ function grades(box, cur, on, only) {
 }
 function list() {
   C.mode = 'bw';
-  grades($('crGrades'), st.g, function (g) { st.g = g; save(); list(); });
-  $('crLvl').innerHTML = '<b>' + st.g + '학년</b><span>' + esc(LV[st.g]) + '</span>';
   var box = $('crList'); box.innerHTML = '';
   C.designs.forEach(function (d) {
-    if (!has(d, st.g)) return;
-    var o = lv(d, st.g), b = document.createElement('button'); b.type = 'button'; b.className = 'cr-card';
-    b.innerHTML = o.done + '<b>' + esc(d.name) + '</b><small>' + esc(d.kind) + ' · ' + esc(d.sum) + ' · ' + esc(o.time) + '</small>' + chips(o.does);
-    b.onclick = function () { location.hash = d.id + '-' + st.g; };
-    box.appendChild(b);
+    var sec = document.createElement('section'); sec.className = 'cr-dsg'; sec.id = 'd-' + d.id;
+    sec.innerHTML = '<div class="cr-dhead"><h2>' + esc(d.name) + '</h2><p>' + esc(d.kind) + ' · ' + esc(d.sum) + '</p></div>';
+    var row = document.createElement('div'); row.className = 'cr-row';
+    var gs = [1, 2, 3, 4, 5, 6].filter(function (g) { return has(d, g); });
+    var same = gs.length > 1 && lv(d, gs[0]).done === lv(d, gs[gs.length - 1]).done;
+    for (var g = 1; g <= 6; g++) if (has(d, g)) (function (g) {
+      var o = lv(d, g), b = document.createElement('button'); b.type = 'button'; b.className = 'cr-gcard';
+      var thumb = o.done;
+      if (same) { C.mode = 'color'; thumb = '<div class="cr-thumb">' + lv(d, g).pages[0] + '</div>'; C.mode = 'bw'; }
+      b.setAttribute('aria-label', d.name + ' ' + g + '학년 추천 도안 보기');
+      b.innerHTML = '<span class="cr-rec">' + g + '학년 추천</span>' + thumb + '<span class="cr-gt">' + esc(o.act || LV[g]) + '</span><span class="cr-gm">' + esc(o.time) + ' · 도안 ' + o.pages.length + '쪽</span>';
+      b.onclick = function () { try { sessionStorage.setItem('hj-craft-last', d.id); } catch (e) {} location.hash = d.id + '-' + g; };
+      row.appendChild(b);
+    })(g);
+    sec.appendChild(row); box.appendChild(sec);
   });
+  var last = null; try { last = sessionStorage.getItem('hj-craft-last'); sessionStorage.removeItem('hj-craft-last'); } catch (e) {}
+  if (last && $('d-' + last)) $('d-' + last).scrollIntoView({ block: 'start' });
 }
 function view(d, g) {
   st.g = g; save(); C.mode = st.mode;
@@ -64,7 +74,7 @@ function doPrint(kind) {
   window.addEventListener('afterprint', done, { once: true });
   setTimeout(function () { window.print(); setTimeout(done, 1500); }, 60);
 }
-$('crBack').onclick = function () { location.hash = ''; };
+$('crBack').onclick = function () { try { sessionStorage.setItem('hj-craft-last', view.cur[0].id); } catch (e) {} location.hash = ''; };
 $('crPrintSheet').onclick = function () { doPrint('sheet'); };
 $('crPrintHow').onclick = function () { doPrint('how'); };
 [].forEach.call($('crMode').querySelectorAll('button'), function (b) { b.onclick = function () { st.mode = b.dataset.m; save(); view(view.cur[0], view.cur[1]); }; });
