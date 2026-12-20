@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const { mk, page, rect } = require('./lib');
 const M = require('./months'), S = require('./sets');
 const out = process.argv[2];
-const ACT = ['', '색칠하고 네모 선을 따라 오려요', '큰 조각을 네모 선 따라 오려 붙여요', '모양 선을 따라 오려 붙여요', '내가 그린 조각을 더해 꾸며요', '용수철과 받침으로 입체를 더해요', '열리는 창문과 여러 재료를 더해요'];
+const ACT = ['', '색칠하고 굵은 선을 따라 오려요', '큰 조각을 굵은 선 따라 오려 붙여요', '모양 선을 따라 오려 붙여요', '내가 그린 조각을 더해 꾸며요', '용수철과 받침으로 입체를 더해요', '열리는 창문과 여러 재료를 더해요'];
 
 // 작품 설명(3학년 기준) — 학년별 설명은 아래 grade()가 만든다
 const INFO = {
@@ -34,14 +34,14 @@ const MON = { m3: 3, m4: 4, m5: 5, m6: 6, m7: 7, m9: 9, m10: 10, m11: 11, m12: 1
 
 function grade(key, d, I, G, nPages) {
   if (d.gx && d.gx[G] && d.gx[G].info) { const x = d.gx[G].info; return { time: x.time, does: x.does.slice(), mats: x.mats.slice(), steps: x.steps.slice(), tip: x.tip, act: d.gx[G].act, np: nPages }; }
-  const pre = G <= 2 ? ['그림에 색칠해요.', '조각은 그림 둘레 네모 선을 따라 오려요.'] : ['그림에 색칠해요.', '굵은 선을 따라 조각을 오려요.'];
+  const pre = G <= 2 ? ['그림에 색칠해요.', '조각은 그림 둘레 굵은 선을 따라 오려요.'] : ['그림에 색칠해요.', '굵은 선을 따라 조각을 오려요.'];
   const post = G === 4 ? ['겹쳐 붙이기 조각은 큰 조각 위에 작은 조각을 차례로 겹쳐 도톰하게 붙여요.', '더하기 조각 쪽 빈 조각에 직접 그림을 그려 오려 붙여요.']
     : G === 5 ? ['세우기 조각은 아래 날개 두 칸을 접어 풀칠하고 작품 위에 세워 붙여요.', '튀어나오는 칸이 있으면 두 굵은 선을 자르고 접는 선을 반대로 접어 넣어 튀어나오게 해요.', '더하기 조각 쪽 용수철 띠와 세움 받침으로 입체를 더해요.']
     : G === 6 ? ['창문 칸은 선생님이 칼로 세 변을 잘라 주면 열어서 안에 그림이나 글을 넣어요.', '밀고 당기는 띠는 칼집(선생님)에 끼워 움직이게 해요.', '점선 동그라미 자리에 털실·단추·리본 같은 재료를 붙여요.'] : [];
-  const does = G === 1 ? ['색칠', '네모 선 오리기'] : G === 2 ? ['색칠', '큰 조각 오려 붙이기'] : ['색칠', '모양 따라 오리기', I.kind];
+  const does = G === 1 ? ['색칠', '굵은 선 오리기'] : G === 2 ? ['색칠', '큰 조각 오려 붙이기'] : ['색칠', '모양 따라 오리기', I.kind];
   if (G >= 4) does.push('겹쳐 붙이기'); if (G >= 5) does.push('세우기·튀어나오게'); if (G >= 6) does.push('칼집 창문', '여러 재료');
   const mats = I.mats.slice(); if (G >= 6) mats.push('털실·단추·리본 같은 재료', '칼(선생님)');
-  return { time: G <= 3 ? '40분' : '80분(2차시)', does, mats, steps: pre.concat(I.steps, post), tip: I.tip + (G <= 2 ? ' 네모 선만 따라 오려도 돼요.' : ''), act: BG.ACT[G], np: nPages };
+  return { time: G <= 3 ? '40분' : '80분(2차시)', does, mats, steps: pre.concat(I.steps, post), tip: I.tip + (G <= 2 ? ' 그림 둘레의 둥근 굵은 선만 따라 오려도 돼요.' : ''), act: BG.ACT[G], np: nPages };
 }
 
 function svgFix(s, cls) {
