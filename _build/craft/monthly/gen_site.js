@@ -71,7 +71,7 @@ for (const [pg, keys] of Object.entries(PAGES)) {
     }
     // 완성 예시 그림(작품 카드·왼쪽 예시)은 고른 학년의 첫 쪽 컬러 그림
     js += `(function () { var D = ${JSON.stringify(data)}, L = {};\n`;
-    js += `for (var g = 1; g <= 6; g++) (function (g) { L[g] = function () { var i = D.info[g]; return { time: i.time, does: i.does, mats: i.mats, steps: i.steps, tip: i.tip, act: i.act, pages: D[C.mode === 'color' ? 'color' : 'bw'][g], done: D.color[g][0].replace('class="cr-sheet"', 'class="cr-done"') }; }; })(g);\n`;
+    js += `for (var g = 1; g <= 6; g++) (function (g) { L[g] = function () { var i = D.info[g]; return { time: i.time, does: i.does, mats: i.mats, steps: i.steps, tip: i.tip, act: i.act, pages: D[C.mode === 'color' ? 'color' : 'bw'][g], done: D.color[g][0].replace('class="cr-sheet"', 'class="cr-done"'), pg1: true }; }; })(g);\n`;
     js += `C.add({ month: ${MON[pg]}, id: ${JSON.stringify(I.id)}, name: ${JSON.stringify(d.title)}, kind: ${JSON.stringify(I.kind)}, ico: ${JSON.stringify(I.ico)}, sum: ${JSON.stringify(I.sum)}, noBand: true, L: L });\n})();\n`;
   }
   js += '})();\n';

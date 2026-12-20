@@ -41,7 +41,7 @@ CR.thin = function (d) { return '<path class="k-thin" d="' + d + '"/>'; };
 CR.vf = function (a, b) { return '<path class="k-vf" d="' + P([a, b], false) + '"/>'; };
 CR.mf = function (a, b) { return '<path class="k-mf" d="' + P([a, b], false) + '"/>'; };
 CR.glue = function (d, lx, ly, txt) {
-  return '<path class="k-glue" d="' + d + '"/>' + (lx != null ? CR.T(lx, ly, txt || '풀', 3.2, 'middle', 700, 'k-gl') : '');
+  return '<path class="k-glue" d="' + d + '"/>' + '';
 };
 CR.punch = function (cx, cy) { return '<circle class="k-punch" cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="3"/><path class="k-thin" d="' + P([[cx - 1.2, cy], [cx + 1.2, cy]], false) + P([[cx, cy - 1.2], [cx, cy + 1.2]], false) + '"/>'; };
 CR.T = function (x, y, s, size, anchor, weight, cls, fill) {

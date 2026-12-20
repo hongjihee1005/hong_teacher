@@ -3,7 +3,7 @@ const { f, rpoly, starPts, circ, ell, rect, INK, SUB } = require('./lib');
 const M = require('./months'), S = require('./sets');
 const { flower, leafD, lab } = M._h;
 const H = S._h;
-const tiny = (g, x, y, t, a = 'middle') => g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a });
+const tiny = (g, x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
 const box = (g, x, y, w, h) => g.P(rect(x, y, w, h, 4), null, 1.15);
 const dash = (g, d) => g.fold(d);
 const cut = (g, d) => g.L(d, 1.5);
@@ -555,7 +555,7 @@ SL[6] = {
     }],
     ['산타 띠와 편지', g => {
       let o = lab(g, 105, 60, '산타 띠는 띠 고리 두 개로 앞판 뒤에 붙여요. 편지는 접어 우편함에 넣어요', 3.2);
-      o += g.P(rect(50, 96, 18, 166, 3), 'gold') + santa(g, 59, 84, .8) + g.P(rect(44, 258, 30, 16, 4), 'red') + g.T(59, 268, '당겨요', 4, { fill: 'white', bwFill: '#fff', stroke: true, sw: .5 });
+      o += g.P(rect(50, 96, 18, 166, 3), 'gold') + santa(g, 59, 84, .8) + g.P(rect(44, 258, 30, 16, 4), 'red');
       o += [130, 160, 190, 220].map(y => g.star(59, y, 3, 'white', .45)).join('') + tiny(g, 59, 247, '산타 띠');
       o += tiny(g, 99, 72, '띠 고리 2개') + [78, 94].map(y => g.P(rect(84, y, 30, 8, 2), 'white') + g.glue(rect(84, y, 6, 8, 1.5)) + g.glue(rect(108, y, 6, 8, 1.5))).join('');
       o += tiny(g, 159, 70, '창문 뒤 쪽지 (모서리만 붙여요)');
@@ -709,7 +709,7 @@ B[6] = {
     }],
     ['뒤판과 덕담 띠', g => {
       let o = lab(g, 105, 60, '뒤판 뒷면 테두리에 풀칠해 앞판 뒤에 붙여요. 위 입구는 열어 두어요', 3.3);
-      o += g.P(rect(20, 66, 22, 12, 3), 'red') + g.T(31, 74, '당겨요', 3.8, { fill: 'white', bwFill: '#fff', stroke: true, sw: .5 });
+      o += g.P(rect(20, 66, 22, 12, 3), 'red');
       o += g.P(rect(16, 78, 30, 194, 3), 'lemon');
       const ds = ['건강하세요', '행복하세요', '꿈을 이뤄요', '사이좋게', ''];
       ds.forEach((t, i) => { const y = 96 + i * 30; o += g.P(rect(18, y - 9, 26, 18, 2), 'white', .5) + (t ? g.T(31, y + 1.4, t, 3.4) : tiny(g, 31, y + 1, '내가 써요')); if (i === 3) o += g.T(31, y + 6, '지내요', 3.4); });
@@ -833,7 +833,7 @@ E[5] = {
       o += g.L(sector(105, 68, 14, 100, 30, 150), .95) + dash(g, (() => { const [a, b] = [secPt(105, 68, 14, 37), secPt(105, 68, 100, 37)]; return `M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`; })());
       [[60, 120], [80, 140], [100, 128], [120, 140]].forEach(([a, r]) => { const [x, y] = secPt(105, 68, r - 64, a + 10); o += flower(g, x, y, 5, 'pink', .5); });
       o += [[52, 132], [82, 150], [112, 142]].map(([a, r]) => { const [x, y] = secPt(105, 68, 60, a + 20); return g.star(x, y, 3, 'white', .45); }).join('');
-      const [tx, ty] = secPt(105, 68, 60, 33.5); o += g.T(tx + 6, ty, '풀', 3.6, { font: 'NanumGothic', weight: 800, fill: SUB });
+      const [tx, ty] = secPt(105, 68, 60, 33.5);
       o += tiny(g, 105, 176, '치마 (빗금 칸을 반대쪽 끝 안쪽에 붙여 원뿔로 말아요)');
       o += lab(g, 105, 192, '머리 (하나를 골라 목 날개를 저고리 입구에 꽂아요)', 3.3);
       o += kidHead(g, 64, 230, false) + kidHead(g, 146, 230, true);
