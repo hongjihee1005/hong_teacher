@@ -104,6 +104,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media screen and (max-width:640px){html.hs-e main{padding-left:12px;padding-right:12px}}
 
 .cr-dhead p b{font-weight:800;color:var(--acc);margin-right:6px}
+
+/* 다른 달로 바로 가기 (2026-12-20) */
+.cr-mnav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+.cr-mnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:800;font-size:15px;line-height:1.1;text-decoration:none;white-space:nowrap}
+.cr-mnav a:hover{border-color:var(--acc)}
+.cr-mnav a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.cr-mnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media print{.cr-mnav{display:none}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2554,6 +2562,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <section id="crPick">
 <h1>⛵ 7월 여름 방학</h1>
 <p class="sub">작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.</p>
+<nav class="cr-mnav" aria-label="다른 달 도안"><a href="m3.html">3월</a><a href="m4.html">4월</a><a href="m5.html">5월</a><a href="m6.html">6월</a><a href="m7.html" aria-current="page">7월</a><a href="m9.html">9월</a><a href="m10.html">10월</a><a href="m11.html">11월</a><a href="m12.html">12월</a><a href="m1.html">1~2월</a><a href="jeolgi.html">24절기</a></nav>
 <div class="cr-list" id="crList"></div>
 </section>
 <section id="crView" hidden>

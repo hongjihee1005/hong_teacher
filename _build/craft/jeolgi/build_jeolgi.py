@@ -55,7 +55,8 @@ def grab(src):
 def page():
     data = json.loads(rd(DATA))
     for d in data: d['ord'] = f"{KOR[d['n']]} 번째 절기"
-    rep = {'{CSS}': rd(CR / 'page.css') + rd(HERE / 'jeolgi.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
+    sys.path.insert(0, str(CR)); import build as _b
+    rep = {'{MONNAV}': _b.monnav('jeolgi'), '{CSS}': rd(CR / 'page.css') + rd(HERE / 'jeolgi.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '절기마다 우리 풍속을 민화 그림체로 그린 1~6학년 색칠 도안입니다.'),
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../index.html'),
            '{DATA}': 'window.JG=' + json.dumps(data, ensure_ascii=False) + ';', '{APP}': rd(HERE / 'jeolgi_app.js')}

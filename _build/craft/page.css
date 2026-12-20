@@ -100,3 +100,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media screen and (max-width:640px){html.hs-e main{padding-left:12px;padding-right:12px}}
 
 .cr-dhead p b{font-weight:800;color:var(--acc);margin-right:6px}
+
+/* 다른 달로 바로 가기 (2026-12-20) */
+.cr-mnav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+.cr-mnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:800;font-size:15px;line-height:1.1;text-decoration:none;white-space:nowrap}
+.cr-mnav a:hover{border-color:var(--acc)}
+.cr-mnav a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.cr-mnav a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media print{.cr-mnav{display:none}}
