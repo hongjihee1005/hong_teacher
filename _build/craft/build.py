@@ -23,7 +23,7 @@ PAGES = {
   'm11': dict(title='11월 늦가을', ico='🍂', files=['mon_fonts.js', 'm11_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
   'm12': dict(title='12월 겨울과 크리스마스', ico='🎄', files=['m12_tree.js', 'm12_cute_svg.js', 'm12_cute.js', 'mon_fonts.js', 'm12_mon.js'],
               intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
-  'm1': dict(title='1·2월 설날과 진급', ico='🐰', files=['mon_fonts.js', 'm1_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm1': dict(title='1~2월 설날과 진급', ico='🐰', files=['mon_fonts.js', 'm1_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
 }
 
 def build(key):

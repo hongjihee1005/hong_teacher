@@ -3,7 +3,7 @@ const { f, rpoly, starPts, circ, ell, rect, INK, SUB } = require('./lib');
 const M = require('./months'), S = require('./sets');
 const { flower, leafD, carnation, lab } = M._h;
 const H = S._h;
-const tiny = (g, x, y, t, a = 'middle') => g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a });
+const tiny = (g, x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
 const box = (g, x, y, w, h) => g.P(rect(x, y, w, h, 4), null, 1.15);
 const dash = (g, d) => g.fold(d);
 const cut = (g, d) => g.L(d, 1.5);
@@ -633,7 +633,7 @@ C5[6] = {
       [196, 208].forEach(y => o += g.P(rect(124, y, 66, 8, 2), 'mint') + g.glue(rect(124, y, 8, 8, 1.5)) + g.glue(rect(182, y, 8, 8, 1.5)));
       // 당기는 띠
       o += lab(g, 105, 230, '당기는 띠 (말 창 뒤에 대고 띠 고리 사이로 끼워요)', 3.2);
-      o += g.P(rect(22, 238, 138, 24, 4), 'lemon') + g.P(rect(160, 241, 26, 18, 5), 'pink') + g.T(173, 251.5, '당겨요', 3.6, { font: 'NanumGothic', weight: 800 });
+      o += g.P(rect(22, 238, 138, 24, 4), 'lemon') + g.P(rect(160, 241, 26, 18, 5), 'pink');
       o += g.P(rect(32, 241, 54, 18, 3), 'white', .5) + g.T(59, 251.5, '고맙습니다', 4.2);
       o += g.P(rect(94, 241, 54, 18, 3), 'white', .5) + g.T(121, 251.5, '사랑해요', 4.4);
       o += tiny(g, 22, 270, '처음에는 사랑해요, 당기면 고맙습니다가 보여요', 'start');

@@ -31,11 +31,20 @@ function mk(bw, G = 3) {
   const LWg = G <= 2 ? 1.05 : LW;
   const fill = k => k == null ? 'none' : bw ? (k === 'ink' ? INK : '#fff') : (PAL[k] || k);
   const g = { bw, fill, G };
+  // 도안 그림 위 안내 글씨는 빼요(조각 이름만 남겨요)
+  g.note = t => {
+    const KW = /칼|선생님|풀|붙이|붙여|접|잘라|오려|구멍|가위집|할핀|끼워|끼우|밀어|당겨|열어|자리|곳|바닥|옆면|앞면|뒷면|옆벽|날개|덮개|들추|겹|세워|세움|세우|말아|길|입구|감는|나와|올라와|걸려|담아|써요|그려|꾸며|하게|해요|칸|대어|넣어|조금|밖으로|안쪽|큰 것부터|위에|아래|뒤에/;
+    t = String(t == null ? '' : t);
+    if (!KW.test(t)) return t;
+    const m = /^([^(:]+?)\s*[(:]/.exec(t);
+    if (m && !KW.test(m[1])) return m[1].trim();
+    return '';
+  };
   g.P = (d, c, w) => `<path d="${d}" fill="${fill(c)}"${w === 0 ? '' : ` stroke="${INK}" stroke-width="${w || LWg}"`} stroke-linejoin="round" stroke-linecap="round"/>`;
   g.L = (d, w, c) => `<path d="${d}" fill="none" stroke="${c && !bw ? fill(c) : INK}" stroke-width="${w || LWg}" stroke-linecap="round" stroke-linejoin="round"/>`;
   g.dot = (x, y, r, c) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c ? fill(c) : INK}"/>`;
   g.fold = (d) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width=".45" stroke-dasharray="2.2 1.6" stroke-linecap="round"/>`;
-  g.glue = (d, tx, ty, rot = 0) => `<path d="${d}" fill="url(#hatch)" stroke="${INK}" stroke-width=".6" stroke-linejoin="round"/>` + (tx != null ? g.T(tx, ty + 1.3, '풀', 3.6, { font: 'NanumGothic', weight: 800, fill: SUB, rot }) : '');
+  g.glue = (d, tx, ty, rot = 0) => `<path d="${d}" fill="url(#hatch)" stroke="${INK}" stroke-width=".6" stroke-linejoin="round"/>` + '';
   g.T = (x, y, s, size, o = {}) => {
     const font = o.font || 'Jua', anchor = o.anchor || 'middle';
     const fl = o.fill == null ? INK : o.fill === 'none' ? 'none' : PAL[o.fill] ? (bw ? (o.bwFill || '#fff') : PAL[o.fill]) : o.fill;
@@ -60,11 +69,11 @@ function mk(bw, G = 3) {
   const easyBox = b => `<path d="${rect(b[0], b[1], b[2], b[3], 4)}" fill="#fff" stroke="${INK}" stroke-width="1.15"/>`;
   g.pc = (k, b, c) => { if (G === 1 && k >= 3) return ''; if (G === 2 && k >= 6) return ''; return (G <= 2 ? easyBox(b) : '') + c; };
   g.stk = (k, b, c) => G >= 4 ? '' : g.pc(k, b, c);
-  const tiny = (x, y, t, a = 'middle') => g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a });
+  const tiny = (x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
   const sc = (x, y, s, c) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s}) translate(${f(-x)} ${f(-y)})">${c}</g>`;
   g.sc = sc;
   // 6학년: 칼집 창문(세 변 칼집, 한 변 접기)
-  g.door = (x, y, w, h, t = '열어요') => `<path d="M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h)}H${f(x)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` + g.fold(`M${f(x)} ${f(y)}V${f(y + h)}`) + g.T(x + w / 2, y + h / 2 + 1.4, t, 3.6, { font: 'NanumGothic', weight: 800 }) + tiny(x + w / 2, y - 1.6, '칼집(선생님)');
+  g.door = (x, y, w, h, t = '열어요') => `<path d="M${f(x)} ${f(y)}H${f(x + w)}V${f(y + h)}H${f(x)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` + g.fold(`M${f(x)} ${f(y)}V${f(y + h)}`) + (t && t !== '열어요' ? g.T(x + w / 2, y + h / 2 + 1.4, t, 3.6, { font: 'NanumGothic', weight: 800 }) : '');
   // 5학년: 접는 선 위 튀어나오는 칸 (dir 'h' 가로 접는 선, 'v' 세로 접는 선)
   g.pop = (cx, cy, w, d, dir = 'h') => {
     if (dir === 'h') return `<path d="M${f(cx - w / 2)} ${f(cy - d)}V${f(cy + d)}M${f(cx + w / 2)} ${f(cy - d)}V${f(cy + d)}" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` + g.fold(`M${f(cx - w / 2)} ${f(cy - d)}H${f(cx + w / 2)}M${f(cx - w / 2)} ${f(cy + d)}H${f(cx + w / 2)}`) + tiny(cx, cy + d + 4, '튀어나오는 칸');

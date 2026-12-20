@@ -3,7 +3,7 @@ const { f, rpoly, starPts, circ, ell, rect, INK, SUB } = require('./lib');
 const M = require('./months'), S = require('./sets');
 const { flower, leafD, lab } = M._h;
 const H = S._h;
-const tiny = (g, x, y, t, a = 'middle') => g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a });
+const tiny = (g, x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
 const box = (g, x, y, w, h) => g.P(rect(x, y, w, h, 4), null, 1.15);
 const dash = (g, d) => g.fold(d);
 const cut = (g, d) => g.L(d, 1.5);

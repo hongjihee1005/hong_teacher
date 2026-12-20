@@ -31,7 +31,6 @@ function envelope(g, x, y, w, h, o = {}) {
   r += flap(g, [[x + w, y + h], [x + w, y], [x + w + sw, y + 10], [x + w + sw, y + h - 10]], o.c2 || 'lpink');
   r += `<path d="M${x} ${y}H${x + w}V${y + h}H${x}Z" fill="${g.fill(o.face || 'cream')}"/>`;
   r += g.fold(`M${x} ${y}H${x + w}V${y + h}H${x}Z`);
-  r += g.T(x + w / 2, y + h + bh * .55, '풀', 4, { font: 'NanumGothic', weight: 800, fill: SUB });
   // 우표
   const sx = x + w - 30, sy = y + 8;
   r += g.P(rect(sx, sy, 22, 26, 2), 'white', .6) + g.P(rect(sx + 2.5, sy + 2.5, 17, 21, 1.5), o.stampC || 'sky', .5);
@@ -195,7 +194,7 @@ S.s6 = {
     ['걸이와 작은 조각', g => {
       let o = lab(g, 105, 62, '2. 걸이 막대 (두 장 오려 가운데를 끼우면 십자 걸이가 돼요)');
       const bar = (y, c) => { let d = `M20 ${y}`; for (let x = 20; x < 190; x += 17) d += `Q${x + 8.5} ${y - 7} ${x + 17} ${y}`; d += `V${y + 16}`; for (let x = 190; x > 20; x -= 17) d += `Q${x - 8.5} ${y + 23} ${x - 17} ${y + 16}`; return g.P(d + 'Z', c) + [40, 70, 105, 140, 170].map(x => hole(g, x, y + 8)).join(''); };
-      o += bar(76, 'blue') + g.L('M101 84H109', 1.2) + g.T(105, 81, '칼집', 2.8, { font: 'NanumGothic', weight: 700, fill: SUB });
+      o += bar(76, 'blue') + g.L('M101 84H109', 1.2);
       o += bar(110, 'navy') + g.L('M101 118H109', 1.2);
       o += lab(g, 105, 148, '3. 작은 조각');
       const items = [
@@ -430,7 +429,7 @@ S.s1 = {
         r += saekdong(g, x + 6, y + 8, w - 12, 14);
         r += g.P(circ(x + w / 2, y + 52, 16), 'gold') + g.T(x + w / 2, y + 59, ch, 18);
         r += g.T(x + w / 2, y + 84, '받는 사람', 3.6, { font: 'NanumGothic', weight: 700 }) + g.line(x + 10, y + 95, x + w - 10, .4, INK);
-        r += g.fold(`M${x} ${y}H${x + w}V${y + h}H${x}Z`) + g.T(x + w / 2, y + h + 18, '풀', 4, { font: 'NanumGothic', weight: 800, fill: SUB });
+        r += g.fold(`M${x} ${y}H${x + w}V${y + h}H${x}Z`);
         return r;
       };
       o += env2(22, 'pink', 'lpink', '복') + env2(118, 'sky', 'lav', '설');
