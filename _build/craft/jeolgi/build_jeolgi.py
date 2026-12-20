@@ -28,9 +28,11 @@ def grab(src):
     for i, nm in enumerate(NAMES, 1):
         gs = {}
         for g in range(1, 7):
-            bw = sorted(src.rglob(f'학년별/{nm}_{g}학년_흑백_색칠판.png'))
-            co = sorted(src.rglob(f'학년별/{nm}_{g}학년_컬러_참고판.jpg'))
-            if bw and co: gs[g] = (bw[-1], co[-1])
+            # '<절기>_민화_1-6학년/학년별/' 안 파일을 먼저, 없으면 가장 최근 파일(예시·시험 폴더는 옛 판)
+            pick = lambda fs: sorted(fs, key=lambda f: (f.parent.parent.name == f'{nm}_민화_1-6학년', f.stat().st_mtime))[-1] if fs else None
+            bw = pick(list(src.rglob(f'학년별/{nm}_{g}학년_흑백_색칠판.png')))
+            co = pick(list(src.rglob(f'학년별/{nm}_{g}학년_컬러_참고판.jpg')))
+            if bw and co: gs[g] = (bw, co)
         if len(gs) < 6: continue
         jid = f'j{i:02d}'; out = ROOT / 'craft' / 'jeolgi' / jid; out.mkdir(parents=True, exist_ok=True)
         for g, (bw, co) in gs.items():
