@@ -26,10 +26,16 @@ PAGES = {
   'm1': dict(title='1~2월 설날과 진급', ico='🐰', files=['mon_fonts.js', 'm1_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
 }
 
+MONTHS = [('m3', '3월'), ('m4', '4월'), ('m5', '5월'), ('m6', '6월'), ('m7', '7월'), ('m9', '9월'), ('m10', '10월'), ('m11', '11월'), ('m12', '12월'), ('m1', '1~2월'), ('jeolgi', '24절기')]
+def monnav(cur):
+    # 다른 달로 바로 가는 단추 줄 (2026-12-20 선생님 요청)
+    a = ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if k == cur else '') + f'>{t}</a>' for k, t in MONTHS)
+    return f'<nav class="cr-mnav" aria-label="다른 달 도안">{a}</nav>'
+
 def build(key):
     P = PAGES[key]
     designs = '\n'.join(rd(HERE / f) for f in P['files'])
-    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{DESC}': P['title'] + ' 만들기 도안 — 1~6학년 단계별',
+    rep = {'{MONNAV}': monnav(key), '{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{DESC}': P['title'] + ' 만들기 도안 — 1~6학년 단계별',
            '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '계절과 행사에 맞춰 오리고 접어 만드는 미술 활동 도안입니다.'),
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../index.html')}
