@@ -1,11 +1,13 @@
 // 9~11월 다섯 도안: 학년마다 본 그림부터 다른 도안 (3학년은 원래 도안 그대로)
 const { f, rpoly, starPts, circ, ell, rect, INK, SUB } = require('./lib');
 const M = require('./months'), S = require('./sets');
-const { flower, leafD, lab } = M._h;
+const { flower, leafD } = M._h;
+// 글씨 크기: 1~2학년 3.8 이상, 3~6학년 3.4 이상 (2026-12-20)
+const lab = (g, x, y, t, size = 3.6) => M._h.lab(g, x, y, t, Math.max(size, g.G <= 2 ? 3.8 : 3.4));
 const H = S._h;
-const tiny = (g, x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
+const tiny = (g, x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, g.G <= 2 ? 3.8 : 3.3, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
 // 꼭 필요한 안내(그림 밖 빈 곳에만): 거르지 않는 작은 회색 글씨
-const nt = (g, x, y, t, a = 'middle') => g.T(x, y, t, 3.0, { font: 'NanumGothic', weight: 700, fill: SUB, anchor: a });
+const nt = (g, x, y, t, a = 'middle') => g.T(x, y, t, g.G <= 2 ? 3.8 : 3.6, { font: 'NanumGothic', weight: 700, fill: SUB, anchor: a });
 const box = (g, x, y, w, h) => g.P(rect(x, y, w, h, 4), null, 1.15);
 const dash = (g, d) => g.fold(d);
 const cut = (g, d) => g.L(d, 1.5);
@@ -17,13 +19,17 @@ const slit = (g, x1, y, x2) => cut(g, `M${f(x1)} ${f(y)}H${f(x2)}`);
 const appleD = (x, y, s = 1) => `M${f(x)} ${f(y - 9 * s)}C${f(x - 6 * s)} ${f(y - 14 * s)} ${f(x - 16 * s)} ${f(y - 10 * s)} ${f(x - 15 * s)} ${f(y + 1 * s)}C${f(x - 14 * s)} ${f(y + 12 * s)} ${f(x - 5 * s)} ${f(y + 16 * s)} ${f(x)} ${f(y + 13 * s)}C${f(x + 5 * s)} ${f(y + 16 * s)} ${f(x + 14 * s)} ${f(y + 12 * s)} ${f(x + 15 * s)} ${f(y + 1 * s)}C${f(x + 16 * s)} ${f(y - 10 * s)} ${f(x + 6 * s)} ${f(y - 14 * s)} ${f(x)} ${f(y - 9 * s)}Z`;
 const stemLeaf = (g, x, y, s) => g.L(`M${f(x)} ${f(y - 9 * s)}Q${f(x + 1 * s)} ${f(y - 15 * s)} ${f(x + 3 * s)} ${f(y - 17 * s)}`, .8 * s, 'brown') + g.P(leafD(x + 1.5 * s, y - 13.5 * s, 9 * s, 3 * s, -30), 'leaf', .6);
 const apple = (g, x, y, s = 1, c = 'red') => g.P(appleD(x, y, s), c) + stemLeaf(g, x, y, s);
-const maple = (g, x, y, s, c) => { const pts = []; for (let k = 0; k < 5; k++) { const A = -Math.PI / 2 + k * 2 * Math.PI / 5, d = Math.PI / 180; [[-36, 5], [-17, 9.5], [0, 13.5], [17, 9.5]].forEach(([da, r]) => pts.push([x + r * s * Math.cos(A + da * d), y + r * s * Math.sin(A + da * d)])); } return g.P(rpoly(pts, .9 * s), c) + g.L(`M${f(x)} ${f(y + 5 * s)}L${f(x)} ${f(y + 14 * s)}`, .7, 'brown'); };
-const ginkgo = (g, x, y, s, c) => g.P(`M${f(x)} ${f(y + 9 * s)}L${f(x - 13 * s)} ${f(y - 5 * s)}Q${f(x - 7 * s)} ${f(y - 12 * s)} ${f(x - 1 * s)} ${f(y - 9 * s)}L${f(x)} ${f(y - 5 * s)}L${f(x + 1 * s)} ${f(y - 9 * s)}Q${f(x + 7 * s)} ${f(y - 12 * s)} ${f(x + 13 * s)} ${f(y - 5 * s)}Z`, c) + g.L(`M${f(x)} ${f(y + 9 * s)}L${f(x)} ${f(y + 15 * s)}`, .7, 'brown');
+const maple = (g, x, y, s, c) => { const pts = []; for (let k = 0; k < 5; k++) { const A = -Math.PI / 2 + k * 2 * Math.PI / 5, d = Math.PI / 180; [[-36, 5], [-17, 9.5], [0, 13.5], [17, 9.5]].forEach(([da, r]) => pts.push([x + r * s * Math.cos(A + da * d), y + r * s * Math.sin(A + da * d)])); } return g.P(rpoly(pts, .9 * s), c) + g.L(`M${f(x)} ${f(y + 5 * s)}L${f(x)} ${f(y + 14 * s)}`, g.G <= 2 ? 1.8 : .7, 'brown'); };
+const ginkgo = (g, x, y, s, c) => g.P(`M${f(x)} ${f(y + 9 * s)}L${f(x - 13 * s)} ${f(y - 5 * s)}Q${f(x - 7 * s)} ${f(y - 12 * s)} ${f(x - 1 * s)} ${f(y - 9 * s)}L${f(x)} ${f(y - 5 * s)}L${f(x + 1 * s)} ${f(y - 9 * s)}Q${f(x + 7 * s)} ${f(y - 12 * s)} ${f(x + 13 * s)} ${f(y - 5 * s)}Z`, c) + g.L(`M${f(x)} ${f(y + 9 * s)}L${f(x)} ${f(y + 15 * s)}`, g.G <= 2 ? 1.8 : .7, 'brown');
 const oval = (g, x, y, s, c) => g.P(leafD(x, y + 12 * s, 26 * s, 8 * s, -90), c) + g.L(`M${f(x)} ${f(y + 15 * s)}V${f(y - 10 * s)}`, .5);
 const acorn = (g, x, y, s = 1) => g.P(ell(x, y + 2 * s, 7 * s, 6.5 * s), 'tan') + g.P(rect(x - 8 * s, y - 8 * s, 16 * s, 7 * s, 3.5 * s), 'brown', .7) + g.face(x, y + 3 * s, .55 * s, { cheek: false });
 const grapes = (g, x, y, s = 1) => g.P(circ(x - 4 * s, y - 2 * s, 5 * s), 'purple', .7) + g.P(circ(x + 4 * s, y - 3 * s, 5 * s), 'purple', .7) + g.P(circ(x, y + 5 * s, 5 * s), 'purple', .7) + g.P(leafD(x, y - 8 * s, 8 * s, 3 * s, -40), 'leaf', .55);
 const weave = (g, x1, x2, ys) => ys.map(y => g.L(`M${f(x1)} ${f(y)}H${f(x2)}`, .45)).join('');
 const basketBody = (g, x1, x2, y1, y2, inset, c = 'tan') => g.P(rpoly([[x1, y1], [x2, y1], [x2 - inset, y2], [x1 + inset, y2]], [4, 4, 8, 8]), c);
+// 손잡이 안쪽을 채우는 흰 바탕(오리는 선이 바구니 둘레 한 줄이 되게)
+// 조각 옮기기(오리는 선 필터 안쪽에서 옮겨야 잘리지 않아요)
+const mv = (dx, dy, c) => `<g transform="translate(${dx} ${dy})">${c}</g>`;
+const handleBack = (g, cx, y, w, h) => g.P(`M${f(cx - w / 2)} ${f(y)}C${f(cx - w / 2)} ${f(y - h * 1.33)} ${f(cx + w / 2)} ${f(y - h * 1.33)} ${f(cx + w / 2)} ${f(y)}Z`, 'white', 0);
 const handle = (g, cx, y, w = 34, t = 7, h) => { const hh = h || w / 2, hi = hh - t * .9; return g.P(`M${f(cx - w / 2)} ${f(y)}C${f(cx - w / 2)} ${f(y - hh * 1.33)} ${f(cx + w / 2)} ${f(y - hh * 1.33)} ${f(cx + w / 2)} ${f(y)}L${f(cx + w / 2 - t)} ${f(y)}C${f(cx + w / 2 - t)} ${f(y - hi * 1.33)} ${f(cx - w / 2 + t)} ${f(y - hi * 1.33)} ${f(cx - w / 2 + t)} ${f(y)}Z`, 'brown'); };
 // 세움 받침: y = 그림과 띠가 만나는 접는 선, top = 띠가 그림 뒤로 들어가 시작하는 곳(그림보다 먼저 그려요. 그림이 덮지 않는 윗변만 보여요). 띠 사이는 모두 접는 점선
 const stand = (g, x, y, w = 24, top, c = 'white') => { const t = top == null ? y : top, x1 = x - w / 2, x2 = x + w / 2, b = y + 11.5;
@@ -43,51 +49,45 @@ const tabTop = (g, pts, r, tabH, c) => { const [x1, y1] = pts[0], x2 = pts[1][0]
 /* ───────── 9월 · 고마운 마음 사과 바구니 ───────── */
 const AP = {};
 AP[1] = {
-  act: '큰 사과 바구니에 색칠하고 네모 선을 따라 오려요',
+  act: '큰 사과 바구니에 색칠하고 굵은 선을 따라 오려요',
   pages: [['', g => {
-    let o = lab(g, 92, 62, '바구니 둘레 네모 선을 따라 오려요');
-    o += box(g, 18, 66, 144, 212);
-    o += handle(g, 90, 168, 120, 9, 62);
-    o += apple(g, 58, 146, 1.45, 'red') + apple(g, 122, 146, 1.45, 'gold') + apple(g, 90, 138, 1.6, 'red');
-    o += g.face(58, 148, .9) + g.face(122, 148, .9) + g.face(90, 140, 1);
-    o += g.P(rect(26, 162, 128, 14, 6), 'brown');
-    o += basketBody(g, 32, 148, 176, 266, 10);
-    o += weave(g, 38, 142, [186]) + weave(g, 44, 136, [256]);
-    o += g.P(rect(46, 194, 88, 54, 10), 'cream');
-    o += g.T(90, 213, '고마워요!', 9);
-    o += g.line(54, 236, 106, .6, INK) + g.T(110, 235, '에게', 5.4, { anchor: 'start' });
-    o += g.scis(18, 120, 90, 1.2);
-    o += lab(g, 182, 74.5, '꾸미기 조각');
-    o += g.pc(0, [166, 78, 32, 38], apple(g, 182, 98, .8, 'leaf') + g.face(182, 99, .55, { cheek: false }));
-    o += g.pc(1, [166, 126, 32, 38], maple(g, 182, 143, 1, 'orange'));
-    o += g.pc(2, [166, 174, 32, 38], grapes(g, 182, 194, 1.15));
+    // 바구니 하나가 큰 조각: 손잡이 안쪽은 흰 바탕으로 채워 둘레 한 줄만 오려요
+    let o = g.cutl(mv(0, -60, handleBack(g, 90, 168, 120, 62) + handle(g, 90, 168, 120, 9, 62)
+      + apple(g, 58, 146, 1.45, 'red') + apple(g, 122, 146, 1.45, 'gold') + apple(g, 90, 138, 1.6, 'red')
+      + g.face(58, 148, .9) + g.face(122, 148, .9) + g.face(90, 140, 1)
+      + g.P(rect(26, 162, 128, 14, 6), 'brown') + basketBody(g, 32, 148, 176, 266, 10)
+      + weave(g, 38, 142, [186]) + weave(g, 44, 136, [256])
+      + g.P(rect(46, 194, 88, 54, 10), 'cream') + g.T(90, 213, '고마워요!', 9)
+      + g.line(54, 236, 106, .6, INK) + g.T(110, 235, '에게', 5.4, { anchor: 'start' })));
+    o += lab(g, 90, 221, '꾸미기 조각');
+    o += g.pc(0, 0, mv(0, -60, apple(g, 46, 304, 1.05, 'leaf') + g.face(46, 305, .7, { cheek: false })));
+    o += g.pc(1, 0, mv(0, -60, maple(g, 90, 302, 1.3, 'orange')));
+    o += g.pc(2, 0, mv(0, -60, grapes(g, 134, 304, 1.5)));
     return o;
   }]],
-  info: { time: '40분', does: ['색칠', '네모 선 오리기', '이름 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['사과 바구니 그림에 색칠해요.', '바구니 둘레 네모 선을 따라 오려요.', '가운데 칸 줄에 고마운 사람 이름을 써요.', '꾸미기 조각 세 개를 네모 선대로 오려 바구니 둘레에 붙여요.'],
-    tip: '1학년은 모양을 따라 오리지 않고 네모 선만 오려도 돼요.' }
+  info: { time: '40분', does: ['색칠', '굵은 선 오리기', '이름 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
+    steps: ['사과 바구니 그림에 색칠해요.', '바구니 둘레 굵은 선을 따라 오려요.', '가운데 칸 줄에 고마운 사람 이름을 써요.', '꾸미기 조각 세 개를 굵은 선대로 오려 바구니 둘레에 붙여요.'],
+    tip: '1학년은 그림 둘레의 둥근 굵은 선만 따라 오리면 돼요.' }
 };
 AP[2] = {
   act: '사과 세 개를 따로 오려 바구니 점선 자리에 붙여요',
   pages: [['', g => {
-    let o = lab(g, 105, 62, '바구니를 네모 선대로 오리고, 사과 조각을 오려 점선 자리에 붙여요');
-    o += box(g, 14, 66, 182, 138);
-    o += place(g, appleD(56, 100, 1.45)) + place(g, appleD(105, 96, 1.45)) + place(g, appleD(154, 100, 1.45));
-    o += g.P(rect(26, 126, 158, 12, 6), 'brown');
-    o += g.P(ell(26, 132, 6, 9), 'brown') + g.P(ell(184, 132, 6, 9), 'brown');
-    o += basketBody(g, 30, 180, 138, 198, 8);
-    o += g.P(rect(44, 144, 122, 48, 8), 'cream');
-    o += write(g, 50, 155, '고마운 사람은', 160, 3.8, 9) + write(g, 50, 175, '고마운 일은', 160, 3.8, 9);
-    o += g.scis(14, 150, 90, 1.1);
-    o += lab(g, 105, 210, '오려 붙일 사과 조각');
+    // 바구니 바탕: 손잡이 안쪽 흰 바탕에 사과 자리 점선
+    const S2 = 1.2, spots = [[53, 155], [90, 142], [127, 155]];
+    let o = g.cutl(mv(0, -60, handleBack(g, 90, 170, 136, 66) + handle(g, 90, 170, 136, 9, 66)
+      + spots.map(([x, y]) => place(g, appleD(x, y, S2))).join('')
+      + g.P(rect(20, 164, 140, 14, 6), 'brown') + basketBody(g, 26, 154, 178, 262, 10)
+      + g.P(rect(38, 188, 104, 64, 9), 'cream')
+      + write(g, 46, 202, '고마운 사람은', 134, 4, 10) + write(g, 46, 228, '고마운 일은', 134, 4, 10)));
+    o += lab(g, 90, 218, '오려 붙일 사과 조각');
     [['red', '선생님께'], ['gold', '친구에게'], ['leaf', '가족에게']].forEach(([c, t], i) => {
-      const x = 43 + i * 62, y = 248;
-      o += g.pc(i, [x - 29, 214, 58, 66], apple(g, x, y, 1.45, c) + g.face(x, y - 6, .8) + g.P(rect(x - 13, y + 1, 26, 8, 3), 'white', .5) + g.T(x, y + 6.6, t, 3.4, { font: 'NanumGothic', weight: 800 }));
+      const x = 40 + i * 50, y = 304;
+      o += g.pc(i, 0, mv(0, -60, apple(g, x, y, S2, c) + g.face(x, y - 6, .75) + g.P(rect(x - 15, y + 1, 30, 9, 3), 'white', .5) + g.T(x, y + 7.4, t, 3.8, { font: 'NanumGothic', weight: 800 })));
     });
     return o;
   }]],
   info: { time: '40분', does: ['색칠', '큰 조각 오려 붙이기', '고마운 일 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['바구니와 사과 조각에 색칠해요.', '바구니를 네모 선을 따라 오려요.', '사과 조각 세 개를 네모 선대로 오려 바구니 위 점선 자리에 맞춰 붙여요.', '바구니 칸에 고마운 사람과 고마운 일을 써요.'],
+    steps: ['바구니와 사과 조각에 색칠해요.', '바구니를 둘레 굵은 선을 따라 오려요.', '사과 조각 세 개를 굵은 선대로 오려 손잡이 안 점선 자리에 맞춰 붙여요.', '바구니 칸에 고마운 사람과 고마운 일을 써요.'],
     tip: '사과를 점선 자리에 먼저 대어 보고 풀칠하면 잘 맞아요.' }
 };
 AP[4] = {
@@ -102,12 +102,11 @@ AP[4] = {
     o += tiny(g, 74, 122, '점선 사과 안에 쓰고, 그 위에 사과 덮개를 붙여요');
     o += g.face(74, 246, 1.5) + g.T(74, 262, '고마운 마음 바구니', 4.6);
     o += weave(g, 28, 120, [230]);
-    o += g.scis(50, 270, 0);
     // 사과 덮개
     o += tiny(g, 168, 68, '사과 덮개 (꼭지 풀칠 칸만 붙여요)');
     [['red', 94], ['gold', 148], ['leaf', 202]].forEach(([c, y]) => {
       const x = 168;
-      o += apple(g, x, y, 1.5, c) + g.glue(rect(x - 11, y - 12, 22, 6, 2)) + g.face(x, y - 1, .8) + g.P(rect(x - 14, y + 5, 28, 9, 3), 'white', .5) + g.line(x - 11, y + 12, x + 2, .4, INK) + g.T(x + 3, y + 11.4, '에게', 3, { anchor: 'start', font: 'NanumGothic', weight: 700 });
+      o += apple(g, x, y, 1.5, c) + g.glue(rect(x - 11, y - 12, 22, 6, 2)) + g.face(x, y - 1, .8) + g.P(rect(x - 14, y + 5, 28, 9, 3), 'white', .5) + g.line(x - 11, y + 12, x + 2, .4, INK) + g.T(x + 3, y + 11.6, '에게', 3.6, { anchor: 'start', font: 'NanumGothic', weight: 700 });
     });
     o += tiny(g, 168, 230, '겹쳐 붙이는 잎 (큰 것부터)');
     o += maple(g, 146, 250, 1.15, 'red') + maple(g, 176, 248, .8, 'orange') + g.P(circ(194, 248, 3.4), 'gold', .6);
@@ -142,7 +141,7 @@ AP[5] = {
     o += lab(g, 105, 219, '사과 카드 (뒤에 고마운 일을 쓰고, 아래 날개를 접어 바닥에 세워요)', 3.2);
     [['red', '선생님께'], ['gold', '친구에게'], ['leaf', '가족에게'], ['red', '나에게']].forEach(([c, t], i) => {
       const x = 36 + i * 46, y = 242;
-      o += stand(g, x, f(y + 19.1), 20, y + 12) + apple(g, x, y, 1.15, c) + g.P(rect(x - 11, y - 3, 22, 9, 3), 'white', .5) + g.T(x, y + 2.8, t, 2.9, { font: 'NanumGothic', weight: 800 }) + g.face(x, y - 7, .6, { cheek: false });
+      o += stand(g, x, f(y + 19.1), 20, y + 12) + apple(g, x, y, 1.15, c) + g.P(rect(x - 11, y - 3, 22, 9, 3), 'white', .5) + g.T(x, y + 3, t, 3.4, { font: 'NanumGothic', weight: 800 }) + g.face(x, y - 7, .6, { cheek: false });
     });
     return o;
   }]],
@@ -220,46 +219,44 @@ const scare = (g, x, y, s = 1, o = {}) => g.sc(x, y, s, SC.pole(g, x, y, o.pole 
 const grain = (g, x, y) => g.P(ell(x, y, 2.6, 5.4), 'tan', .5) + g.P(ell(x + 3, y - 6, 2.3, 4.6), 'tan', .5) + g.L(`M${x} ${y + 5}V${y + 14}`, .5);
 const SCR = {};
 SCR[1] = {
-  act: '큰 허수아비에 색칠하고 네모 선을 따라 오려요',
+  act: '큰 허수아비에 색칠하고 굵은 선을 따라 오려요',
   pages: [['', g => {
-    let o = lab(g, 89, 62, '허수아비 둘레 네모 선을 따라 오려요');
-    o += box(g, 14, 66, 150, 212);
-    o += g.P(rect(18, 244, 142, 30, 6), 'gold', .8);
-    for (let x = 28; x < 156; x += 16) o += grain(g, x, 238);
-    o += scare(g, 89, 118, 1.1, { pole: 120, patch: false, extra: g.P(rect(71, 156, 36, 22, 5), 'cream', .7) + g.T(89, 164, '이름', 3.6, { font: 'NanumGothic', weight: 800 }) + g.line(75, 174, 103, .5, INK) });
-    o += g.scis(14, 150, 90, 1.2);
-    o += lab(g, 182, 74.5, '꾸미기 조각');
-    o += g.pc(0, [167, 78, 30, 38], sparrow(g, 183, 97, .8));
-    o += g.pc(1, [167, 126, 30, 38], dragonfly(g, 182, 142, .8));
-    o += g.pc(2, [167, 174, 30, 38], H.sun(g, 182, 193, 7.5));
+    // 들판 띠와 허수아비가 한 조각: 둘레를 따라 오려요
+    const x = 105, y = 84, s = 1.15;
+    let base = g.P(rect(12, 210, 186, 34, 8), 'gold', .9);
+    for (let k = 24; k < 192; k += 15) base += grain(g, k, 204);
+    base += scare(g, x, y, s, { pole: 120, patch: false, extra: g.P(rect(x - 18, y + 38, 36, 22, 5), 'cream', .7) + g.T(x, y + 46.5, '이름', 3.6, { font: 'NanumGothic', weight: 800 }) + g.line(x - 14, y + 56, x + 14, .5, INK) });
+    let o = g.cutl(base);
+    o += lab(g, 105, 256, '꾸미기 조각');
+    o += g.pc(0, 0, sparrow(g, 52, 276, 1.15));
+    o += g.pc(1, 0, dragonfly(g, 105, 274, 1.1));
+    o += g.pc(2, 0, H.sun(g, 158, 276, 9));
     return o;
   }]],
-  info: { time: '40분', does: ['색칠', '네모 선 오리기', '이름 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['큰 허수아비와 들판에 색칠해요.', '허수아비 둘레 네모 선을 따라 오려요.', '허수아비 가슴 이름표에 허수아비 이름을 지어 써요.', '꾸미기 조각 세 개를 네모 선대로 오려 하늘과 들판에 붙여요.'],
-    tip: '1학년은 모양을 따라 오리지 않고 네모 선만 오려도 돼요.' }
+  info: { time: '40분', does: ['색칠', '굵은 선 오리기', '이름 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
+    steps: ['큰 허수아비와 들판에 색칠해요.', '허수아비와 들판 둘레 굵은 선을 따라 오려요.', '허수아비 가슴 이름표에 허수아비 이름을 지어 써요.', '꾸미기 조각 세 개를 굵은 선대로 오려 허수아비 둘레에 붙여요.'],
+    tip: '1학년은 그림 둘레의 둥근 굵은 선만 따라 오리면 돼요.' }
 };
 SCR[2] = {
   act: '모자, 윗옷, 바지를 따로 오려 허수아비에 입혀요',
   pages: [['', g => {
-    let o = lab(g, 105, 62, '바탕을 네모 선대로 오리고, 세 조각을 오려 점선 자리에 붙여요');
-    o += box(g, 14, 66, 110, 212);
-    const x = 69, y = 108, s = .78;
-    o += g.P(rect(18, 206, 102, 16, 6), 'gold', .8);
-    for (let k = 24; k < 118; k += 12) if (k < 42 || k > 98) o += grain(g, k, 200);
-    o += g.sc(x, y, s, SC.pole(g, x, y, 128) + SC.arms(g, x, y) + `<path d="${SC.hatOut(x, y)}" fill="#fff"/>` + place(g, SC.hatOut(x, y)) + SC.head(g, x, y) + `<path d="${SC.shirtD(x, y)}" fill="#fff"/>` + place(g, SC.shirtD(x, y)) + `<path d="${SC.pantsD(x, y)}" fill="#fff"/>` + place(g, SC.pantsD(x, y)));
-    o += tiny(g, x, y - 22, '모자 자리') + tiny(g, x, y + 40, '윗옷 자리') + tiny(g, x, y + 80, '바지 자리');
-    o += write(g, 22, 232, '허수아비 이름은', 116, 3.8, 9) + write(g, 22, 254, '참새야,', 116, 3.8, 9);
-    o += g.scis(14, 150, 90, 1.1);
-    o += lab(g, 163, 68, '오려 붙일 조각');
-    o += g.pc(0, [128, 72, 70, 46], g.sc(163, 113, s, SC.hat(g, 163, 113)));
-    o += g.pc(1, [128, 124, 70, 60], g.sc(163, 109, s, SC.shirt(g, 163, 109)));
-    o += g.pc(2, [128, 190, 70, 36], g.sc(163, 130, s, SC.pants(g, 163, 130)));
-    o += g.pc(3, [128, 232, 33, 30], sparrow(g, 145.5, 247, .75));
-    o += g.pc(4, [165, 232, 33, 30], dragonfly(g, 181.5, 244, .7));
+    // 바탕(허수아비 뼈대+들판+글 칸)은 한 조각, 옷 조각은 오른쪽에 따로
+    const x = 60, y = 92, s = .85;
+    let base = g.sc(x, y, s, SC.pole(g, x, y, 130) + SC.arms(g, x, y) + `<path d="${SC.hatOut(x, y)}" fill="#fff"/>` + place(g, SC.hatOut(x, y)) + SC.head(g, x, y) + `<path d="${SC.shirtD(x, y)}" fill="#fff"/>` + place(g, SC.shirtD(x, y)) + `<path d="${SC.pantsD(x, y)}" fill="#fff"/>` + place(g, SC.pantsD(x, y)));
+    base = g.P(rect(6, 196, 108, 22, 6), 'gold', .9) + g.P(rect(6, 214, 108, 52, 6), 'cream', .9) + [14, 26, 94, 106].map(k => grain(g, k, 194)).join('') + base;
+    base += write(g, 13, 227, '허수아비 이름은', 107, 4, 10) + write(g, 13, 249, '참새야,', 107, 4, 10);
+    let o = g.cutl(base);
+    const px = 160;
+    o += lab(g, px, 56, '오려 붙일 조각');
+    o += g.pc(0, 0, g.sc(px, 100, s, SC.hat(g, px, 100)));
+    o += g.pc(1, 0, g.sc(px, 84, s, SC.shirt(g, px, 84)));
+    o += g.pc(2, 0, g.sc(px, 102, s, SC.pants(g, px, 102)));
+    o += g.pc(3, 0, sparrow(g, 140, 226, .95));
+    o += g.pc(4, 0, dragonfly(g, 180, 222, .9));
     return o;
   }]],
   info: { time: '40분', does: ['색칠', '큰 조각 오려 붙이기', '옷 입히기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['바탕과 조각에 색칠해요.', '바탕을 네모 선을 따라 오려요.', '모자, 윗옷, 바지 조각을 네모 선대로 오려 점선 자리에 맞춰 붙여요.', '아래 줄에 허수아비 이름과 참새에게 하고 싶은 말을 써요.', '참새와 잠자리 조각을 오려 하늘에 붙여요.'],
+    steps: ['바탕과 조각에 색칠해요.', '바탕을 둘레 굵은 선을 따라 오려요.', '모자, 윗옷, 바지 조각을 굵은 선대로 오려 점선 자리에 맞춰 붙여요.', '아래 칸에 허수아비 이름과 참새에게 하고 싶은 말을 써요.', '참새와 잠자리 조각을 오려 허수아비 둘레에 붙여요.'],
     tip: '바지를 먼저 붙이고 윗옷, 모자 순서로 붙이면 잘 맞아요.' }
 };
 SCR[4] = {
@@ -310,7 +307,7 @@ SCR[5] = {
       o += fillD(g, 'M18 70H148V152H18Z', 'sky') + fillD(g, 'M18 152H148V250H18Z', 'gold');
       o += g.L('M18 70H148V250H18Z', .95) + dash(g, 'M18 152H148');
       o += H.sun(g, 130, 90, 8) + H.cloud(g, 40, 88, 1.1);
-      o += place(g, rect(54, 100, 22, 14, 2)) + place(g, rect(92, 114, 22, 14, 2));
+      o += place(g, rect(28, 112, 22, 14, 2)) + place(g, rect(68, 100, 22, 14, 2)) + place(g, rect(104, 116, 22, 14, 2));
       o += place(g, rect(62, 188, 42, 12, 2));
       o += place(g, 'M24 236H142');
       for (let k = 26; k < 146; k += 16) o += grain(g, k, 166);
@@ -336,13 +333,15 @@ SCR[5] = {
       o += nt(g, 162, 146.5, '용수철 띠 (번갈아 앞뒤로 접어요)');
       o += spring(g, 130, 150, 64) + spring(g, 130, 164, 64) + spring(g, 130, 178, 64);
       o += lab(g, 105, 243.5, '앞 들판 띠 (아래 날개를 접어 무대 앞쪽에 세워요)', 3.2);
-      let d = 'M18 256'; for (let i = 0; i < 20; i++) { const k = 18 + i * 8.7; d += `L${f(k + 4.35)} 247L${f(k + 8.7)} 256`; }
-      o += fillD(g, d + 'V266H18Z', 'gold') + fillD(g, rect(18, 266, 174, 6), 'white') + fillD(g, rect(18, 272, 174, 6), 'hatch') + g.L(d + 'V278H18Z', .95) + dash(g, 'M18 266H192M18 272H192');
+      // 무대 판 너비(130mm)와 같은 길이
+      const FX = 40, FW = 130, nT = 15, tw = FW / nT;
+      let d = `M${FX} 256`; for (let i = 0; i < nT; i++) { const k = FX + i * tw; d += `L${f(k + tw / 2)} 247L${f(k + tw)} 256`; }
+      o += fillD(g, d + `V266H${FX}Z`, 'gold') + fillD(g, rect(FX, 266, FW, 6), 'white') + fillD(g, rect(FX, 272, FW, 6), 'hatch') + g.L(d + `V278H${FX}Z`, .95) + dash(g, `M${FX} 266H${FX + FW}M${FX} 272H${FX + FW}`);
       return o;
     }]
   ],
   info: { time: '80분(2차시)', does: ['색칠', '모양 따라 오리기', '접어 세우기', '세움 날개', '용수철'], mats: ['색연필이나 사인펜', '가위', '풀', '자'],
-    steps: ['무대 판, 세모 버팀, 조각에 색칠하고 바깥 굵은 선을 따라 오려요.', '무대 판 가운데 점선을 접어 벽을 세우고, 세모 버팀 두 개를 벽 뒤와 바닥에 풀칠해 붙여요.', '허수아비 아래 세움 날개를 접어 바닥 점선 자리에 붙여 세워요.', '앞 들판 띠 아래 날개를 접어 무대 앞쪽 점선에 붙여 세워요.', '용수철 띠를 번갈아 앞뒤로 접어 한쪽은 벽의 용수철 자리에, 다른 쪽은 참새와 잠자리 뒤에 붙여요.'],
+    steps: ['무대 판, 세모 버팀, 조각에 색칠하고 바깥 굵은 선을 따라 오려요.', '무대 판 가운데 점선을 접어 벽을 세우고, 세모 버팀 두 개를 벽 뒤와 바닥에 풀칠해 붙여요.', '허수아비 아래 세움 날개를 접어 바닥 점선 자리에 붙여 세워요.', '앞 들판 띠 아래 날개를 접어 무대 앞쪽 점선에 붙여 세워요.', '용수철 띠 세 개를 번갈아 앞뒤로 접어 한쪽은 벽의 점선 자리 세 곳에, 다른 쪽은 참새 두 마리와 잠자리 뒤에 붙여요.'],
     tip: '세모 버팀을 벽 양 끝에 붙이면 무대가 쓰러지지 않아요.' }
 };
 SCR[6] = {
@@ -358,6 +357,8 @@ SCR[6] = {
       o += pin(g, x - 28, y + 37) + pin(g, x + 28, y + 37) + tiny(g, x - 28, y + 46, '할핀') + tiny(g, x + 28, y + 46, '할핀');
       o += g.mat(x - 34, y - 2, '털실') + g.mat(x + 34, y - 2, '털실');
       for (let k = 140; k < 188; k += 12) o += grain(g, k, 236);
+      // 창고: 지붕과 벽, 앞의 문(세 변 칼집)
+      o += g.P('M22 226L48 208L74 226Z', 'red') + g.P(rect(24, 226, 48, 42, 1), 'red') + g.P(rect(26, 230, 44, 34, 1), 'cream', .5);
       o += g.door(26, 232, 40, 28, '');
       o += g.mat(158, 258, '단추');
       return o;
@@ -394,45 +395,42 @@ const moon = (g, x, y, r) => g.P(circ(x, y, r), 'yellow') + g.face(x, y, r / 12)
 const songp = (g, x, y, s, c) => g.P(`M${f(x - 10 * s)} ${f(y + 5 * s)}Q${f(x - 11 * s)} ${f(y - 7 * s)} ${f(x)} ${f(y - 7 * s)}Q${f(x + 11 * s)} ${f(y - 7 * s)} ${f(x + 10 * s)} ${f(y + 5 * s)}Z`, c) + g.face(x, y, .55 * s, { cheek: false });
 const FL = {};
 FL[1] = {
-  act: '큰 ㄱ 깃발에 색칠하고 네모 선을 따라 오려요',
+  act: '큰 ㄱ 깃발에 색칠하고 굵은 선을 따라 오려요',
   pages: [['', g => {
-    let o = lab(g, 89, 62, '깃발 둘레 네모 선을 따라 오려요');
-    o += box(g, 14, 66, 150, 212);
-    o += g.L('M18 78Q89 86 160 78', 1.1, 'brown');
-    o += g.P(flagD(89, 82, 112, 186), 'red');
-    o += bigCh(g, 89, 158, 'ㄱ', 84);
-    o += g.face(89, 172, 1.8);
-    o += g.P(rect(45, 190, 88, 34, 8), 'white', .7) + g.T(89, 202, 'ㄱ으로 시작하는 낱말', 4.2, { font: 'NanumGothic', weight: 800 }) + g.line(53, 216, 125, .6, INK);
-    o += g.star(48, 96, 4, 'gold', .6) + g.star(130, 96, 4, 'gold', .6);
-    o += g.scis(14, 150, 90, 1.2);
-    o += lab(g, 182, 74.5, '꾸미기 조각');
-    o += g.pc(0, [167, 78, 30, 38], moon(g, 182, 97, 11.5));
-    o += g.pc(1, [167, 126, 30, 38], songp(g, 182, 147, 1.15, 'lpink'));
-    o += g.pc(2, [167, 174, 30, 38], g.star(182, 194, 11.5, 'gold') + g.face(182, 195, .6));
+    // 깃발은 제 둘레 굵은 선이 오리는 선이에요(둘레선 하나)
+    const cx = 78, top = 66, w = 124, h = 210;
+    let o = g.P(flagD(cx, top, w, h), 'red', 1.7);
+    o += bigCh(g, cx, top + 86, 'ㄱ', 92);
+    o += g.face(cx, top + 103, 1.9);
+    o += g.P(rect(cx - 46, top + 122, 92, 38, 8), 'white', .8) + g.T(cx, top + 136, 'ㄱ으로 시작하는 낱말', 4.6, { font: 'NanumGothic', weight: 800 }) + g.line(cx - 38, top + 152, cx + 38, .6, INK);
+    o += g.star(cx - 46, top + 18, 5, 'gold', .6) + g.star(cx + 46, top + 18, 5, 'gold', .6);
+    o += lab(g, 172, 92, '꾸미기 조각');
+    o += g.pc(0, 0, moon(g, 172, 122, 15));
+    o += g.pc(1, 0, songp(g, 172, 178, 1.5, 'lpink'));
+    o += g.pc(2, 0, g.star(172, 230, 16, 'gold') + g.face(172, 232, .8));
     return o;
   }]],
-  info: { time: '40분', does: ['색칠', '네모 선 오리기', '낱말 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['큰 ㄱ 깃발에 색칠해요.', '깃발 둘레 네모 선을 따라 오려요.', '흰 칸에 ㄱ으로 시작하는 낱말을 하나 써요.', '꾸미기 조각 세 개를 네모 선대로 오려 깃발 둘레에 붙여요.', '반 친구들 깃발과 함께 끈에 걸어요.'],
-    tip: '1학년은 모양을 따라 오리지 않고 네모 선만 오려도 돼요.' }
+  info: { time: '40분', does: ['색칠', '굵은 선 오리기', '낱말 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
+    steps: ['큰 ㄱ 깃발에 색칠해요.', '깃발 둘레 굵은 선을 따라 오려요.', '흰 칸에 ㄱ으로 시작하는 낱말을 하나 써요.', '꾸미기 조각 세 개를 굵은 선대로 오려 깃발에 붙여요.', '반 친구들 깃발과 함께 끈에 걸어요.'],
+    tip: '1학년은 그림 둘레의 굵은 선만 따라 오리면 돼요.' }
 };
 FL[2] = {
-  act: '자음 깃발 세 개를 따로 오려 끈 점선 자리에 붙여요',
+  act: '자음 깃발 세 개를 따로 오려 끈 바탕 점선 자리에 붙여요',
   pages: [['', g => {
-    let o = lab(g, 105, 62, '끈 바탕을 네모 선대로 오리고, 깃발을 오려 점선 자리에 붙여요');
-    o += box(g, 14, 66, 182, 130);
-    o += g.L('M18 80Q105 92 192 80', 1.3, 'brown');
-    [47, 105, 163].forEach((x, i) => { o += place(g, flagD(x, 92, 46, 68)); o += g.line(x - 24, 182, x + 24, .45, INK); });
-    o += g.T(105, 172, '깃발 자음으로 시작하는 낱말을 써요', 3.8, { font: 'NanumGothic', weight: 700 });
-    o += g.scis(14, 130, 90, 1.1);
-    o += lab(g, 105, 204, '오려 붙일 깃발 조각');
+    // 끈 바탕: 끈에 흰 깃발 세 개가 매달린 한 조각(둘레를 따라 오려요)
+    const xs = [39, 105, 171], FW = 50, FH = 74;
+    let base = g.P(rect(4, 64, 202, 9, 4.5), 'brown');
+    xs.forEach(x => { base += g.P(flagD(x, 70, 66, 136), 'white', .8) + place(g, flagD(x, 78, FW, FH)) + g.line(x - 20, 172, x + 20, .6, INK); });
+    let o = g.cutl(base);
+    o += lab(g, 105, 222, '오려 붙일 깃발 조각');
     [['ㄱ', 'red'], ['ㄴ', 'gold'], ['ㄷ', 'tree']].forEach(([ch, c], i) => {
-      const x = 43 + i * 62;
-      o += g.pc(i, [x - 29, 208, 58, 72], g.P(flagD(x, 210, 46, 68), c) + bigCh(g, x, 240, ch, 30) + g.face(x, 251, 1.1));
+      const x = xs[i];
+      o += g.pc(i, 0, g.P(flagD(x, 230, FW, FH), c) + bigCh(g, x, 264, ch, 32) + g.face(x, 276, 1.1));
     });
     return o;
   }]],
   info: { time: '40분', does: ['색칠', '큰 조각 오려 붙이기', '낱말 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['끈 바탕과 깃발 조각에 색칠해요.', '끈 바탕을 네모 선을 따라 오려요.', '깃발 세 개를 네모 선대로 오려 ㄱ, ㄴ, ㄷ 순서로 점선 자리에 붙여요.', '깃발 아래 줄에 그 자음으로 시작하는 낱말을 하나씩 써요.'],
+    steps: ['끈 바탕과 깃발 조각에 색칠해요.', '끈 바탕을 둘레 굵은 선을 따라 오려요.', '깃발 세 개를 굵은 선대로 오려 ㄱ, ㄴ, ㄷ 순서로 흰 깃발의 점선 자리에 붙여요.', '흰 깃발 아래쪽 줄에 그 자음으로 시작하는 낱말을 하나씩 써요.'],
     tip: '깃발을 점선 자리에 먼저 대어 보고 풀칠하면 잘 맞아요.' }
 };
 FL[4] = {
@@ -451,13 +449,13 @@ FL[4] = {
     });
     o += nt(g, 58, 240, '보름달 세 겹');
     o += g.P(circ(30, 262, 14), 'yellow') + g.P(circ(62, 262, 10), 'cream') + moon(g, 88, 262, 6);
-    o += nt(g, 152, 240, '별 두 겹');
-    o += g.star(124, 262, 13, 'gold') + g.star(152, 263, 8, 'lemon') + g.star(178, 262, 13, 'pink');
+    o += nt(g, 156, 240, '별 두 겹 두 개');
+    o += g.star(122, 262, 12.5, 'gold') + g.star(146, 263, 7.5, 'lemon') + g.star(170, 262, 12.5, 'pink') + g.star(194, 263, 7.5, 'lpink');
     o += tiny(g, 105, 281, '보름달과 별은 가랜드 양 끝에 겹쳐 붙여요');
     return o;
   }]],
   info: { time: '80분(2차시)', does: ['색칠', '모양 따라 오리기', '들추는 덮개', '겹쳐 붙이기'], mats: ['색연필이나 사인펜', '가위', '풀', '끈'],
-    steps: ['깃발 바탕, 자음 덮개, 보름달, 별에 색칠하고 모양을 따라 오려요.', '깃발 바탕 흰 칸의 줄 위에 그 자음으로 시작하는 낱말을 쓰고, 줄 아래에 그 낱말 그림을 그려요.', '자음 덮개 위 풀칠 날개를 뒤로 접어 같은 색 바탕 흰 칸 바로 위에 붙여요. 덮개를 들추면 낱말이 보여요.', '보름달은 큰 것부터 세 겹, 별은 두 겹으로 겹쳐 붙여요.', '깃발 위 끈 날개를 접어 끈을 끼우고 붙여 걸고, 양 끝에 보름달과 별을 달아요.'],
+    steps: ['깃발 바탕, 자음 덮개, 보름달, 별에 색칠하고 모양을 따라 오려요.', '깃발 바탕 흰 칸의 줄 위에 그 자음으로 시작하는 낱말을 쓰고, 줄 아래에 그 낱말 그림을 그려요.', '자음 덮개 위 풀칠 날개를 뒤로 접어 같은 색 바탕 흰 칸 바로 위에 붙여요. 덮개를 들추면 낱말이 보여요.', '보름달은 큰 것부터 세 겹, 별은 큰 별 위에 작은 별을 올려 두 개를 만들어요.', '깃발 위 끈 날개를 접어 끈을 끼우고 붙여 걸고, 양 끝에 보름달과 별을 달아요.'],
     tip: '덮개 아래쪽에는 풀을 바르지 않아야 잘 들춰져요.' }
 };
 FL[5] = {
@@ -473,7 +471,7 @@ FL[5] = {
     o += fillD(g, `M${x0 + 4 * a} ${yr}L${x0 + 4 * a + T} ${yr + T}V${yr + a - T}L${x0 + 4 * a} ${yr + a}Z`, 'hatch');
     xs.forEach((x, i) => o += fillD(g, `M${x} ${yr}h${a}v${a}h${-a}Z`, cs[i]) + bigCh(g, x + a / 2, yr + 27, ch[i], 26) + g.face(x + a / 2, yr + 32, .6, { cheek: false }));
     o += fillD(g, `M${xs[1]} ${y0}h${a}v${a}h${-a}Z`, 'lemon') + fillD(g, `M${xs[1]} ${yr + a}h${a}v${a}h${-a}Z`, 'lav');
-    o += place(g, rect(xs[1] + 5, y0 + 10, a - 10, a - 20, 2));
+    o += place(g, rect(xs[1] + 2, y0 + 14, a - 4, 10, 1.5));
     o += tiny(g, xs[1] + a / 2, yr + a + 10, '바닥') + tiny(g, xs[1] + a / 2, yr + a + 18, '만든 사람') + g.line(xs[1] + 6, yr + a + 30, xs[1] + a - 6, .4, INK);
     // 바깥선
     const P = [[xs[1], y0], [xs[2], y0], [xs[2], yr], [xs[2] + T, yr - T], [xs[3] - T, yr - T], [xs[3], yr], [xs[3] + T, yr - T], [xs[3] + a - T, yr - T], [x0 + 4 * a, yr], [x0 + 4 * a + T, yr + T], [x0 + 4 * a + T, yr + a - T], [x0 + 4 * a, yr + a], [xs[3] + a - T, yr + a + T], [xs[3] + T, yr + a + T], [xs[3], yr + a], [xs[3] - T, yr + a + T], [xs[2] + T, yr + a + T], [xs[2], yr + a], [xs[2], yr + 2 * a], [xs[1], yr + 2 * a], [xs[1], yr + a], [xs[1] - T, yr + a + T], [xs[0] + T, yr + a + T], [xs[0], yr + a], [xs[0], yr], [xs[0] + T, yr - T], [xs[1] - T, yr - T], [xs[1], yr]];
@@ -482,7 +480,8 @@ FL[5] = {
     o += g.scis(xs[1], y0 + 14, 90);
     o += lab(g, 118, 205, '세우는 깃발 (아래 날개를 접어 상자 윗면에 붙여요)', 3.2);
     [['한', 'pink', 46], ['글', 'purple', 105], ['날', 'sky', 164]].forEach(([t, c, x]) => {
-      o += stand(g, x, 258, 16, 257.4) + fillD(g, `M${x - 8} 258L${x - 4} 251H${x + 4}L${x + 8} 258Z`, 'brown') + g.L(`M${x - 8} 258L${x - 4} 251H${x + 4}L${x + 8} 258`, .85) + dash(g, `M${x - 8} 258H${x + 8}`);
+      // 받침 너비 11mm: 세 깃발 받침이 상자 윗면(38mm)에 나란히 들어가요
+      o += stand(g, x, 258, 11, 257.4) + fillD(g, `M${x - 5.5} 258L${x - 3} 251H${x + 3}L${x + 5.5} 258Z`, 'brown') + g.L(`M${x - 5.5} 258L${x - 3} 251H${x + 3}L${x + 5.5} 258`, .85) + dash(g, `M${x - 5.5} 258H${x + 5.5}`);
       o += g.P(rect(x - 2, 212, 4, 41, 2), 'brown') + g.P(circ(x, 211, 2.6), 'gold', .6);
       o += g.P(`M${x + 2} 214H${x + 34}L${x + 28} 225L${x + 34} 236H${x + 2}Z`, c) + g.T(x + 15, 230, t, 11);
     });
@@ -490,7 +489,7 @@ FL[5] = {
     return o;
   }]],
   info: { time: '80분(2차시)', does: ['색칠', '모양 따라 오리기', '상자 접기', '세우기'], mats: ['색연필이나 사인펜', '가위', '풀', '자'],
-    steps: ['상자 전개도와 깃발에 색칠하고 바깥 굵은 선을 따라 오려요.', '바닥 칸에 만든 사람 이름을 써요.', '점선을 모두 안으로 접어 ㄱ, ㄴ, ㄷ, ㄹ 네 옆면을 세우고, 풀칠 날개를 안쪽에 붙여 상자를 만들어요.', '한, 글, 날 깃발의 아래 날개를 접어 상자 윗면 점선 자리에 나란히 붙여 세워요.'],
+    steps: ['상자 전개도와 깃발에 색칠하고 바깥 굵은 선을 따라 오려요.', '바닥 칸에 만든 사람 이름을 써요.', '점선을 모두 안으로 접어 ㄱ, ㄴ, ㄷ, ㄹ 네 옆면을 세우고, 풀칠 날개를 안쪽에 붙여 상자를 만들어요.', '한, 글, 날 깃발의 아래 날개를 접어 상자 윗면 점선 자리에 한 줄로 나란히 붙여 세워요.'],
     tip: '마지막 윗면을 닫을 때는 연필 끝으로 날개를 안쪽에서 눌러 붙이면 쉬워요.' }
 };
 FL[6] = {
@@ -521,11 +520,11 @@ FL[6] = {
       o += wheel(56, 112, ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ'], 0, 'pink') + nt(g, 56, 162, '자음 돌림판 (왼쪽 할핀에 달아요)');
       o += wheel(154, 112, ['ㅏ', 'ㅑ', 'ㅓ', 'ㅕ', 'ㅣ', 'ㅐ', 'ㅔ', 'ㅖ'], 180, 'sky') + nt(g, 154, 162, '모음 돌림판 (오른쪽 할핀에 달아요)');
       o += tiny(g, 105, 170, '깃발 밖으로 나온 가장자리를 손가락으로 돌려요');
-      o += nt(g, 52, 180, '낱말 문 뒤 칸 (모서리만 붙여요)');
-      o += cornerCard(g, 22, 184, 60, 40) + tiny(g, 52, 196, '낱말 뜻을 그림으로') + tiny(g, 52, 201, '그려요');
-      o += tiny(g, 50, 239.5, '보름달 (큰 것부터 두 겹)');
-      o += g.P(circ(36, 256, 13), 'yellow') + moon(g, 68, 256, 9);
-      o += songp(g, 120, 214, 1.1, 'lpink') + songp(g, 146, 214, 1.1, 'leaf') + songp(g, 172, 214, 1.1, 'white');
+      o += nt(g, 58, 184, '낱말 문 뒤 칸 (모서리만 붙여요)');
+      o += cornerCard(g, 18, 190, 80, 56) + nt(g, 58, 203, '낱말 뜻 그림');
+      o += nt(g, 156, 184, '보름달 (큰 것부터 두 겹)');
+      o += g.P(circ(134, 212, 16), 'yellow') + moon(g, 176, 212, 11);
+      o += songp(g, 122, 258, 1.5, 'lpink') + songp(g, 156, 258, 1.5, 'leaf') + songp(g, 190, 258, 1.5, 'white');
       return o;
     }]
   ],
@@ -544,49 +543,49 @@ const phase = (g, x, y, r, k, rot = 0) => {
   return `<g transform="rotate(${rot} ${f(x)} ${f(y)})">` + (g.bw ? `<path d="${circ(x, y, r)}" fill="url(#hatch)" stroke="${INK}" stroke-width=".6"/>` : g.P(circ(x, y, r), 'lav', .6)) + g.P(lit, 'yellow', .6) + '</g>';
 };
 const cloudFlapD = (x, y, w, h) => `M${x} ${y + h}V${y + 18}A12 12 0 0 1 ${f(x + w * .3)} ${y + 8}A15 15 0 0 1 ${f(x + w * .7)} ${y + 6}A12 12 0 0 1 ${x + w} ${y + 18}V${y + h}Z`;
+// 붙일 자리: 조각 모양 그대로 바깥 둘레만 옅은 점선(겹친 부분 안쪽 선은 흰색으로 덮어요)
+const ghost = (g, ds) => ds.map(d => `<path d="${d}" fill="none" stroke="#B9AFA8" stroke-width=".9" stroke-dasharray=".6 1.3" stroke-linecap="round"/>`).join('') + ds.map(d => `<path d="${d}" fill="#fff"/>`).join('');
+const rabbitDs = (x, y, s) => [ell(x - 5 * s, y - 16 * s, 3.4 * s, 9 * s), ell(x + 5 * s, y - 16 * s, 3.4 * s, 9 * s), ell(x, y + 8 * s, 11 * s, 10 * s), circ(x, y - 3 * s, 9 * s)];
+const mortarDs = (x, y, s) => [rect(x - 2 * s, y - 22 * s, 4 * s, 18 * s, 2 * s), rect(x - 7 * s, y - 25 * s, 14 * s, 5 * s, 2.5 * s), `M${f(x - 12 * s)} ${f(y - 4 * s)}H${f(x + 12 * s)}L${f(x + 9 * s)} ${f(y + 10 * s)}H${f(x - 9 * s)}Z`, rect(x - 6 * s, y + 10 * s, 12 * s, 4 * s, 1.5 * s)];
+const cloudD = (x, y, s) => `M${f(x - 10 * s)} ${f(y + 5 * s)}a${f(5 * s)} ${f(5 * s)} 0 0 1 ${f(3 * s)} ${f(-9 * s)}a${f(7 * s)} ${f(7 * s)} 0 0 1 ${f(13 * s)} ${f(-2 * s)}a${f(5.5 * s)} ${f(5.5 * s)} 0 0 1 ${f(8 * s)} ${f(9 * s)}a${f(2 * s)} ${f(2 * s)} 0 0 1 0 ${f(2 * s)}Z`;
 const MOON = {};
 MOON[1] = {
-  act: '큰 보름달 카드에 색칠하고 네모 선을 따라 오려요',
+  act: '큰 보름달 카드에 색칠하고 굵은 선을 따라 오려요',
   pages: [['', g => {
-    let o = lab(g, 89, 62, '카드 둘레 네모 선을 따라 오려요');
-    o += box(g, 14, 66, 150, 212);
-    o += bigMoon(g, 89, 146, 64) + rabbit(g, 74, 166, 2) + mortar(g, 112, 176, 1.3);
-    o += g.T(89, 106, '한가위', 9);
-    o += g.P(rect(30, 222, 118, 46, 10), 'cream') + g.T(89, 238, '나의 소원', 6.4) + g.line(40, 258, 138, .6, INK);
-    o += g.star(30, 82, 5, 'gold') + g.star(148, 86, 4, 'gold') + g.sparkle(28, 206, 4) + g.sparkle(150, 206, 4);
-    o += g.scis(14, 150, 90, 1.2);
-    o += lab(g, 182, 74.5, '꾸미기 조각');
-    o += g.pc(0, [167, 78, 30, 38], songp(g, 182, 99, 1.15, 'leaf'));
-    o += g.pc(1, [167, 126, 30, 38], g.star(182, 146, 11.5, 'gold') + g.face(182, 147, .6));
-    o += g.pc(2, [167, 174, 30, 38], H.cloud(g, 180, 195, .85) + g.face(182, 195, .5, { cheek: false }));
+    // 보름달과 소원 칸이 한 조각: 둘레를 따라 오려요
+    const cx = 105, cy = 128, R = 76;
+    let base = bigMoon(g, cx, cy, R) + g.T(cx, cy - 42, '한가위', 10) + rabbit(g, cx - 18, cy + 22, 2.3) + mortar(g, cx + 28, cy + 34, 1.5)
+      + g.P(rect(cx - 58, cy + 62, 116, 46, 10), 'cream') + g.T(cx, cy + 78, '나의 소원', 6.4) + g.line(cx - 48, cy + 98, cx + 48, .6, INK);
+    let o = g.cutl(base);
+    o += lab(g, 105, 256, '꾸미기 조각');
+    o += g.pc(0, 0, songp(g, 50, 280, 1.5, 'leaf'));
+    o += g.pc(1, 0, g.star(105, 280, 15, 'gold') + g.face(105, 282, .8));
+    o += g.pc(2, 0, H.cloud(g, 158, 284, 1.25) + g.face(160, 282, .6, { cheek: false }));
     return o;
   }]],
-  info: { time: '40분', does: ['색칠', '네모 선 오리기', '소원 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['보름달과 토끼 그림에 색칠해요.', '카드 둘레 네모 선을 따라 오려요.', '아래 칸에 나의 소원을 한 줄로 써요.', '꾸미기 조각 세 개를 네모 선대로 오려 밤하늘에 붙여요.'],
-    tip: '1학년은 모양을 따라 오리지 않고 네모 선만 오려도 돼요.' }
+  info: { time: '40분', does: ['색칠', '굵은 선 오리기', '소원 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
+    steps: ['보름달과 토끼 그림에 색칠해요.', '보름달과 소원 칸 둘레 굵은 선을 따라 오려요.', '아래 칸에 나의 소원을 한 줄로 써요.', '꾸미기 조각 세 개를 굵은 선대로 오려 보름달 둘레에 붙여요.'],
+    tip: '1학년은 그림 둘레의 둥근 굵은 선만 따라 오리면 돼요.' }
 };
 MOON[2] = {
   act: '토끼, 절구, 구름을 따로 오려 달 카드에 붙여요',
   pages: [['', g => {
-    let o = lab(g, 105, 62, '달 카드를 네모 선대로 오리고, 세 조각을 오려 점선 자리에 붙여요');
-    o += box(g, 14, 66, 182, 140);
-    o += g.P(rect(18, 70, 174, 132, 6), 'lav', .6);
-    o += bigMoon(g, 68, 136, 46);
-    o += `<path d="${rect(34, 104, 32, 58, 8)}" fill="#fff"/>` + place(g, rect(34, 104, 32, 58, 8));
-    o += `<path d="${rect(72, 122, 28, 40, 5)}" fill="#fff"/>` + place(g, rect(72, 122, 28, 40, 5));
-    o += `<path d="${rect(124, 76, 52, 26, 10)}" fill="#fff"/>` + place(g, rect(124, 76, 52, 26, 10));
-    o += g.P(rect(118, 110, 70, 84, 6), 'white', .6) + g.T(153, 122, '나의 소원', 5);
-    [140, 158, 176].forEach(y => o += g.line(124, y, 182, .4, INK));
-    o += g.star(110, 84, 3.4, 'gold', .55) + g.star(113, 101, 3, 'gold', .55) + g.sparkle(110, 192, 3);
-    o += g.scis(14, 150, 90, 1.1);
-    o += lab(g, 105, 212, '오려 붙일 조각');
-    o += g.pc(0, [14, 216, 58, 64], rabbit(g, 43, 252.5, 1.3));
-    o += g.pc(1, [76, 216, 58, 64], mortar(g, 105, 256, 1.15));
-    o += g.pc(2, [138, 216, 58, 64], H.cloud(g, 164, 248, 1.85) + g.face(167, 245, .9, { cheek: false }));
+    // 달 카드: 보름달에 조각 자리 점선(조각 모양 그대로), 아래 소원 칸이 붙은 한 조각
+    const cx = 105, cy = 110, R = 72;
+    const RS = 1.6, MS = 1.3, CS = 1.6;
+    let base = bigMoon(g, cx, cy, R);
+    base += ghost(g, rabbitDs(cx - 22, cy + 16, RS)) + ghost(g, mortarDs(cx + 30, cy + 26, MS)) + ghost(g, [cloudD(cx - 2, cy - 38, CS)]);
+    base += g.P(rect(cx - 62, cy + 58, 124, 48, 10), 'white') + g.T(cx, cy + 70, '나의 소원', 5.4);
+    [cy + 81, cy + 97].forEach(y => base += g.line(cx - 52, y, cx + 52, .5, INK));
+    let o = g.cutl(base);
+    o += lab(g, 105, 226.5, '오려 붙일 조각');
+    o += g.pc(0, 0, rabbit(g, 40, 276, RS));
+    o += g.pc(1, 0, mortar(g, 104, 274, MS));
+    o += g.pc(2, 0, H.cloud(g, 160, 270, CS) + g.face(163, 267, .8, { cheek: false }));
     return o;
   }]],
   info: { time: '40분', does: ['색칠', '큰 조각 오려 붙이기', '소원 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['달 카드와 조각에 색칠해요.', '달 카드를 네모 선을 따라 오려요.', '토끼, 절구, 구름 조각을 네모 선대로 오려 점선 자리에 맞춰 붙여요.', '흰 칸에 나의 소원을 두세 줄로 써요.'],
+    steps: ['달 카드와 조각에 색칠해요.', '달 카드를 둘레 굵은 선을 따라 오려요.', '토끼, 절구, 구름 조각을 굵은 선대로 오려 모양이 같은 점선 자리에 맞춰 붙여요.', '흰 칸에 나의 소원을 두 줄로 써요.'],
     tip: '토끼를 먼저 붙이고 절구를 옆에 붙이면 떡방아 찧는 모습이 돼요.' }
 };
 MOON[4] = {
@@ -595,12 +594,12 @@ MOON[4] = {
     ['밤하늘 판', g => {
       let o = lab(g, 105, 60, '밤하늘 판을 오리고, 다음 쪽 조각을 점선 자리에 겹쳐 붙여요', 3.4);
       o += g.P(rect(14, 66, 182, 212, 8), 'lav');
-      o += `<path d="${circ(66, 128, 44)}" fill="#fff"/>` + place(g, circ(66, 128, 44));
-      o += `<path d="${cloudFlapD(116, 84, 74, 52)}" fill="#fff"/>` + place(g, cloudFlapD(116, 84, 74, 52));
-      o += g.T(153, 110, '나의 소원', 4.4) + g.line(124, 122, 182, .4, INK) + g.line(124, 132, 182, .4, INK);
+      o += `<path d="${circ(66, 140, 44)}" fill="#fff"/>` + place(g, circ(66, 140, 44));
+      o += `<path d="${cloudFlapD(116, 96, 74, 52)}" fill="#fff"/>` + place(g, cloudFlapD(116, 96, 74, 52));
+      o += g.T(153, 122, '나의 소원', 4.4) + g.line(124, 134, 182, .4, INK) + g.line(124, 144, 182, .4, INK);
       o += tiny(g, 153, 146, '구름 덮개를 이 점선 위에 덮어요');
-      o += `<path d="${rect(30, 206, 150, 24, 3)}" fill="#fff"/>` + place(g, rect(30, 206, 150, 24, 3));
-      o += g.star(26, 80, 4, 'gold', .55) + g.star(110, 176, 3.4, 'gold', .55) + g.sparkle(180, 178, 3.4) + g.sparkle(30, 180, 3);
+      o += `<path d="${rect(30, 238, 150, 24, 3)}" fill="#fff"/>` + place(g, rect(30, 238, 150, 24, 3));
+      o += g.star(28, 80, 4.5, 'gold', .55) + g.star(66, 82, 3.4, 'gold', .55) + g.star(118, 206, 4, 'gold', .55) + g.sparkle(176, 210, 4) + g.sparkle(34, 212, 3.4) + g.sparkle(150, 182, 3);
       o += g.scis(196, 130, 90);
       return o;
     }],
@@ -653,15 +652,15 @@ MOON[5] = {
       o += stand(g, 46, 187.4, 32, 182) + plate(46, 176);
       o += stand(g, 105, 188.3, 30, 185) + H.cloud(g, 102, 180, 1.5) + g.face(104, 178, .7, { cheek: false });
       o += stand(g, 161, 188.3, 30, 185) + H.cloud(g, 158, 180, 1.5) + g.face(160, 178, .7, { cheek: false });
-      o += lab(g, 53, 224.5, '용수철 띠 (번갈아 앞뒤로 접어 별 뒤에 붙이면 톡 튀어나와요)', 3.1);
-      o += spring(g, 18, 228, 70) + spring(g, 18, 242, 70);
+      o += lab(g, 53, 222, '용수철 띠 세 개 (번갈아 앞뒤로 접어요)');
+      o += spring(g, 18, 227, 70) + spring(g, 18, 241, 70) + spring(g, 18, 255, 70);
       o += g.star(112, 248, 11, 'gold') + g.face(112, 249, .6) + g.star(146, 248, 11, 'gold') + g.star(178, 248, 9, 'lemon');
-      o += tiny(g, 52, 262, '별 뒤에 붙여요') + tiny(g, 144, 263, '반짝이는 별');
+      o += tiny(g, 145, 266, '용수철로 튀어나오는 별 세 개');
       return o;
     }]
   ],
   info: { time: '80분(2차시)', does: ['색칠', '모양 따라 오리기', '팝업 카드', '세우기', '용수철'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['카드 판과 조각에 색칠하고 오려요.', '카드 판을 가운데 점선에서 반으로 접고, 접힌 채로 굵은 선 여섯 줄을 잘라요.', '펼쳐서 세 칸을 안쪽으로 밀어 넣어 튀어나오는 칸을 만들어요.', '가운데 큰 칸에는 보름달, 양옆 칸에는 토끼를 붙여요.', '송편 접시와 구름은 세움 날개를 접어 바닥에 세우고, 별은 용수철 띠로 붙여요.', '위아래 줄에 한가위 소원을 써요.'],
+    steps: ['카드 판과 조각에 색칠하고 오려요.', '카드 판을 가운데 점선에서 반으로 접고, 접힌 채로 굵은 선 여섯 줄을 잘라요.', '펼쳐서 세 칸을 안쪽으로 밀어 넣어 튀어나오는 칸을 만들어요.', '가운데 큰 칸에는 보름달, 양옆 칸에는 토끼를 붙여요.', '송편 접시와 구름은 세움 날개를 접어 바닥에 세우고, 별 세 개는 용수철 띠 한쪽 끝에 붙이고 다른 끝을 카드 위쪽 흰 칸에 붙여요.', '위아래 줄에 한가위 소원을 써요.'],
     tip: '튀어나오는 칸 가운데 선은 반대로 한 번 접었다 펴 두면 잘 튀어나와요.' }
 };
 MOON[6] = {
@@ -723,44 +722,41 @@ const hedge = (g, tx, ty, s, o = {}) => {
 };
 const HG = {};
 HG[1] = {
-  act: '큰 고슴도치에 색칠하고 네모 선을 따라 오려요',
+  act: '큰 고슴도치에 색칠하고 굵은 선을 따라 오려요',
   pages: [['', g => {
-    let o = lab(g, 105, 62, '고슴도치 둘레 네모 선을 따라 오려요');
-    o += box(g, 14, 66, 182, 158);
-    const s = 1.05, tx = 20 - 22 * s, ty = 72 - 96 * s;
-    o += hedge(g, tx, ty, s, { n: 18, onBack: maple(g, 56, 140, 1.3, 'red') + ginkgo(g, 88, 128, 1.25, 'gold') + g.P(ovalD(70, 168, 1.1), 'orange') });
-    o += g.P(rect(28, 190, 154, 28, 8), 'cream') + g.T(36, 207, '고슴도치 이름은', 5, { anchor: 'start' }) + g.line(84, 210, 172, .6, INK);
-    o += g.scis(14, 140, 90, 1.2);
-    o += lab(g, 105, 232, '꾸미기 조각');
-    o += g.pc(0, [28, 236, 44, 44], acorn(g, 50, 259, 1.5));
-    o += g.pc(1, [83, 236, 44, 44], mushroom(g, 105, 260, 1.4));
-    o += g.pc(2, [138, 236, 44, 44], apple(g, 160, 259, 1.05, 'red') + g.face(160, 260, .6, { cheek: false }));
+    // 고슴도치와 이름 칸이 한 조각: 둘레를 따라 오려요
+    const s = 1.18, tx = 10 - 22 * s, ty = 64 - 96 * s;
+    let base = g.P(rect(22, 170, 166, 46, 9), 'cream') + g.T(32, 205, '고슴도치 이름은', 5.2, { anchor: 'start' }) + g.line(82, 207, 178, .6, INK);
+    base += hedge(g, tx, ty, s, { n: 18, onBack: maple(g, 56, 140, 1.3, 'red') + ginkgo(g, 88, 128, 1.25, 'gold') + g.P(ovalD(70, 168, 1.1), 'orange') });
+    let o = g.cutl(base);
+    o += lab(g, 105, 234, '꾸미기 조각');
+    o += g.pc(0, 0, acorn(g, 48, 266, 2));
+    o += g.pc(1, 0, mushroom(g, 105, 268, 1.8));
+    o += g.pc(2, 0, apple(g, 162, 268, 1.35, 'red') + g.face(162, 269, .75, { cheek: false }));
     return o;
   }]],
-  info: { time: '40분', does: ['색칠', '네모 선 오리기', '이름 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['고슴도치와 등의 낙엽에 색칠해요.', '고슴도치 둘레 네모 선을 따라 오려요.', '아래 칸에 고슴도치 이름을 지어 써요.', '꾸미기 조각 세 개를 네모 선대로 오려 고슴도치 옆에 붙여요.'],
-    tip: '1학년은 모양을 따라 오리지 않고 네모 선만 오려도 돼요.' }
+  info: { time: '40분', does: ['색칠', '굵은 선 오리기', '이름 쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
+    steps: ['고슴도치와 등의 낙엽에 색칠해요.', '고슴도치와 이름 칸 둘레 굵은 선을 따라 오려요.', '아래 칸에 고슴도치 이름을 지어 써요.', '꾸미기 조각 세 개를 굵은 선대로 오려 고슴도치 옆에 붙여요.'],
+    tip: '1학년은 그림 둘레의 둥근 굵은 선만 따라 오리면 돼요.' }
 };
 HG[2] = {
   act: '큰 낙엽 세 장을 따로 오려 고슴도치 등에 붙여요',
   pages: [['', g => {
-    let o = lab(g, 105, 62, '고슴도치를 네모 선대로 오리고, 낙엽을 오려 등의 점선 자리에 붙여요', 3.4);
-    o += box(g, 14, 66, 182, 144);
-    const s = 1.02, tx = 20 - 22 * s, ty = 70 - 96 * s;
+    // 고슴도치와 글 칸이 한 조각, 등에 낙엽 자리 점선
+    const s = 1.18, tx = 10 - 22 * s, ty = 62 - 96 * s;
     const spots = `<path d="${mapleD(61, 143, 1.15)}" fill="#fff"/>` + place(g, mapleD(61, 143, 1.15)) + `<path d="${ginkgoD(90, 136, 1.25)}" fill="#fff"/>` + place(g, ginkgoD(90, 136, 1.25)) + `<path d="${ovalD(76, 168, 1.1)}" fill="#fff"/>` + place(g, ovalD(76, 168, 1.1));
-    o += hedge(g, tx, ty, s, { n: 22, onBack: spots });
-    o += write(g, 24, 184, '고슴도치 이름은', 186, 3.8, 8);
-    o += write(g, 24, 197, '가을에 하고 싶은 일은', 186, 3.8, 8);
-    o += g.scis(14, 140, 90, 1.1);
-    o += lab(g, 105, 218, '오려 붙일 낙엽 조각');
+    let base = g.P(rect(16, 166, 178, 70, 9), 'cream') + write(g, 24, 199, '고슴도치 이름은', 186, 4, 10) + write(g, 24, 221, '가을에 하고 싶은 일은', 186, 4, 10);
+    base += hedge(g, tx, ty, s, { n: 22, onBack: spots });
+    let o = g.cutl(base);
+    o += lab(g, 105, 249, '오려 붙일 낙엽 조각');
     const ps = s;
-    o += g.pc(0, [14, 222, 58, 58], `<g transform="translate(${f(43 - 56 * ps)} ${f(251 - 140 * ps)}) scale(${ps})">` + maple(g, 56, 140, 1.15, 'red') + g.face(56, 138, .8, { cheek: false }) + '</g>');
-    o += g.pc(1, [76, 222, 58, 58], `<g transform="translate(${f(105 - 90 * ps)} ${f(253 - 130 * ps)}) scale(${ps})">` + ginkgo(g, 90, 130, 1.25, 'gold') + g.face(90, 124, .8, { cheek: false }) + '</g>');
-    o += g.pc(2, [138, 222, 58, 58], `<g transform="translate(${f(167 - 74 * ps)} ${f(251 - 170 * ps)}) scale(${ps})">` + oval(g, 74, 170, 1.1, 'orange') + '</g>');
+    o += g.pc(0, 0, `<g transform="translate(${f(40 - 56 * ps)} ${f(276 - 140 * ps)}) scale(${ps})">` + maple(g, 56, 140, 1.15, 'red') + g.face(56, 138, .8, { cheek: false }) + '</g>');
+    o += g.pc(1, 0, `<g transform="translate(${f(105 - 90 * ps)} ${f(278 - 130 * ps)}) scale(${ps})">` + ginkgo(g, 90, 130, 1.25, 'gold') + g.face(90, 124, .8, { cheek: false }) + '</g>');
+    o += g.pc(2, 0, `<g transform="translate(${f(168 - 74 * ps)} ${f(272 - 170 * ps)}) scale(${ps})">` + oval(g, 74, 170, 1.1, 'orange') + '</g>');
     return o;
   }]],
   info: { time: '40분', does: ['색칠', '큰 조각 오려 붙이기', '쓰기'], mats: ['색연필이나 사인펜', '가위', '풀'],
-    steps: ['고슴도치와 낙엽 조각에 색칠해요.', '고슴도치를 네모 선을 따라 오려요.', '낙엽 세 장을 네모 선대로 오려 모양이 같은 점선 자리에 붙여요.', '아래 줄에 고슴도치 이름과 가을에 하고 싶은 일을 써요.'],
+    steps: ['고슴도치와 낙엽 조각에 색칠해요.', '고슴도치와 글 칸 둘레 굵은 선을 따라 오려요.', '낙엽 세 장을 굵은 선대로 오려 모양이 같은 점선 자리에 붙여요.', '아래 칸에 고슴도치 이름과 가을에 하고 싶은 일을 써요.'],
     tip: '낙엽을 점선 자리에 먼저 대어 보고 풀칠하면 잘 맞아요.' }
 };
 HG[4] = {

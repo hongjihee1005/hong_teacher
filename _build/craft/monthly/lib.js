@@ -66,10 +66,12 @@ function mk(bw, G = 3) {
   g.star = (x, y, R, c, w) => g.P(rpoly(starPts(x, y, R, R * .5), R * .16), c, w);
   g.sparkle = (x, y, r, c) => g.P(`M${f(x)} ${f(y - r)}Q${f(x + r * .18)} ${f(y - r * .18)} ${f(x + r)} ${f(y)}Q${f(x + r * .18)} ${f(y + r * .18)} ${f(x)} ${f(y + r)}Q${f(x - r * .18)} ${f(y + r * .18)} ${f(x - r)} ${f(y)}Q${f(x - r * .18)} ${f(y - r * .18)} ${f(x)} ${f(y - r)}Z`, c || 'gold', .5);
   // 학년 단계 도구
-  const easyBox = b => `<path d="${rect(b[0], b[1], b[2], b[3], 4)}" fill="#fff" stroke="${INK}" stroke-width="1.15"/>`;
-  g.pc = (k, b, c) => { if (G === 1 && k >= 3) return ''; if (G === 2 && k >= 6) return ''; return (G <= 2 ? easyBox(b) : '') + c; };
+  // 1~2학년 오리는 선: 네모 대신 그림 모양을 둥글게 따라가는 굵은 선(버리는 종이를 줄여요) 2026-12-20
+  const cutl = c => `<g filter="url(#cutl)">${c}</g>`;
+  g.cutl = cutl;
+  g.pc = (k, b, c) => { if (G === 1 && k >= 3) return ''; if (G === 2 && k >= 6) return ''; return G <= 2 ? cutl(c) : c; };
   g.stk = (k, b, c) => G >= 4 ? '' : g.pc(k, b, c);
-  const tiny = (x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, 2.8, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
+  const tiny = (x, y, t, a = 'middle') => { t = g.note(t); return t ? g.T(x, y, t, 3.3, { font: 'NanumGothic', weight: 800, fill: SUB, anchor: a }) : ''; };
   const sc = (x, y, s, c) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s}) translate(${f(-x)} ${f(-y)})">${c}</g>`;
   g.sc = sc;
   // 6학년: 칼집 창문(세 변 칼집, 한 변 접기)
@@ -125,27 +127,28 @@ function mk(bw, G = 3) {
     }
     return o;
   };
-  g.easy = (b, c) => (G <= 2 ? easyBox(b) : '') + c;
+  g.easy = (b, c) => G <= 2 ? cutl(c) : c;
   g.N = n => Math.max(1, Math.round(n * [0.5, 0.75, 1, 1, 1.25, 1.35][G - 1]));
   g.ys = (top, bot, n) => { const m = g.N(n), st = (bot - top) / m; return Array.from({ length: m }, (_, i) => top + st * (i + 1)); };
   return g;
 }
 
-// 쪽 틀: 머리 띠, 이름 칸, 아래 안내
-function page(g, m, body) {
-  const head = g.P(rect(10, 9, 190, 31, 8), g.bw ? 'white' : m.band, .8)
-    + g.P(circ(27.5, 24.5, 11.5), m.badge, .8)
-    + g.T(27.5, m.mon.length > 2 ? 26.6 : 28, m.mon, m.mon.length > 2 ? 6.4 : 8.6, { fill: g.bw ? INK : '#fff', stroke: g.bw ? null : INK, sw: .9 })
-    + g.T(45, 24.5, m.title, 9.6, { anchor: 'start' })
-    + g.T(45.3, 34, m.sub, 4.1, { anchor: 'start', font: 'NanumGothic', weight: 700, fill: SUB })
-    + (m.deco ? m.deco(g) : '');
-  const name = g.T(117, 49.5, '학년', 4, { anchor: 'start', font: 'NanumGothic', weight: 700 }) + g.line(106, 50.5, 116, .4, INK)
-    + g.T(136, 49.5, '반', 4, { anchor: 'start', font: 'NanumGothic', weight: 700 }) + g.line(125, 50.5, 135, .4, INK)
-    + g.T(150, 49.5, '이름', 4, { anchor: 'start', font: 'NanumGothic', weight: 700 }) + g.line(160, 50.5, 198, .4, INK);
+// 쪽 틀: 얇은 머리 띠(제목·학년), 아래 안내. 학년·반·이름 칸은 오려서 버리는 곳이라 뺐어요 2026-12-20
+const DEFS = `<defs><pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="2.2" fill="#fff"/><path d="M0 0V2.2" stroke="#A9A19B" stroke-width=".45"/></pattern>`
+  + `<filter id="cutl" filterUnits="userSpaceOnUse" x="-10" y="-10" width="230" height="320" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feComponentTransfer in="b" result="a"><feFuncA type="linear" slope="25" intercept="-2.625"/></feComponentTransfer><feGaussianBlur in="a" stdDeviation="0.5" result="b2"/><feComponentTransfer in="b2" result="o"><feFuncA type="linear" slope="60" intercept="-1"/></feComponentTransfer><feFlood flood-color="${INK}"/><feComposite in2="o" operator="in" result="oi"/><feFlood flood-color="#fff"/><feComposite in2="a" operator="in" result="iw"/><feMerge><feMergeNode in="oi"/><feMergeNode in="iw"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+const BODY_BOX = [8, 22, 194, 262]; // 도안이 들어가는 칸 (x, y, 너비, 높이)
+function page(g, m, body, opt = {}) {
+  const mon = m.mon, tw = String(m.title).length;
+  const head = g.P(rect(8, 5.5, 194, 13, 6.5), g.bw ? 'white' : m.band, .6)
+    + g.P(circ(16, 12, 5), m.badge, .6)
+    + g.T(16, mon.length > 2 ? 13.3 : 13.6, mon, mon.length > 2 ? 3.4 : 4.4, { fill: g.bw ? INK : '#fff', stroke: g.bw ? null : INK, sw: .5 })
+    + g.T(24, 14, m.title, 6, { anchor: 'start' })
+    + (opt.pill ? g.T(198, 13.6, opt.pill, 3.6, { anchor: 'end', font: 'NanumGothic', weight: 800, fill: SUB }) : '');
+  const tr = opt.fit ? `<g transform="${opt.fit}">${body}</g>` : body;
   const foot = g.scis(14, 289.4, 0, .8) + g.T(19, 290.6, '굵은 선을 따라 오려요', 3.3, { anchor: 'start', font: 'NanumGothic', weight: 700, fill: SUB })
     + g.fold('M60 289.4H68') + g.T(70, 290.6, '점선은 접어요', 3.3, { anchor: 'start', font: 'NanumGothic', weight: 700, fill: SUB })
     + `<rect x="94" y="287.6" width="6" height="3.6" fill="url(#hatch)" stroke="${INK}" stroke-width=".4"/>` + g.T(102, 290.6, '풀칠해요', 3.3, { anchor: 'start', font: 'NanumGothic', weight: 700, fill: SUB })
     + g.T(198, 290.6, '초등교사 홍지희 · 계절·행사 만들기 예시', 3.1, { anchor: 'end', font: 'NanumGothic', weight: 700, fill: '#A79C95' });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm"><defs><pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="2.2" fill="#fff"/><path d="M0 0V2.2" stroke="#A9A19B" stroke-width=".45"/></pattern></defs><rect width="210" height="297" fill="#fff"/>${head}${name}${body}${foot}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">${DEFS}<rect width="210" height="297" fill="#fff"/>${head}${tr}${foot}</svg>`;
 }
-module.exports = { f, rpoly, starPts, circ, ell, rect, PAL, INK, SUB, LW, mk, page };
+module.exports = { f, rpoly, starPts, circ, ell, rect, PAL, INK, SUB, LW, mk, page, DEFS, BODY_BOX };
