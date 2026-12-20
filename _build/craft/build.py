@@ -13,17 +13,17 @@ OG = ROOT / '_build' / 'origami'
 rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 
 PAGES = {
-  'm3': dict(title='3월 새 학년과 봄', ico='🏫', files=['mon_fonts.js', 'm3_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
-  'm4': dict(title='4월 봄꽃과 식목일', ico='🌸', files=['mon_fonts.js', 'm4_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
-  'm5': dict(title='5월 가정의 달', ico='🌟', files=['mon_fonts.js', 'm5_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
-  'm6': dict(title='6월 여름 시작', ico='☀️', files=['mon_fonts.js', 'm6_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
-  'm7': dict(title='7월 여름 방학', ico='⛵', files=['mon_fonts.js', 'm7_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
-  'm9': dict(title='9월 가을', ico='🍎', files=['mon_fonts.js', 'm9_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
-  'm10': dict(title='10월 추석과 한글날', ico='🌙', files=['mon_fonts.js', 'm10_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
-  'm11': dict(title='11월 늦가을', ico='🍂', files=['mon_fonts.js', 'm11_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
+  'm3': dict(title='3월 새 학년과 봄', ico='🏫', files=['mon_fonts.js', 'm3_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm4': dict(title='4월 봄꽃과 식목일', ico='🌸', files=['mon_fonts.js', 'm4_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm5': dict(title='5월 가정의 달', ico='🌟', files=['mon_fonts.js', 'm5_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm6': dict(title='6월 여름 시작', ico='☀️', files=['mon_fonts.js', 'm6_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm7': dict(title='7월 여름 방학', ico='⛵', files=['mon_fonts.js', 'm7_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm9': dict(title='9월 가을', ico='🍎', files=['mon_fonts.js', 'm9_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm10': dict(title='10월 추석과 한글날', ico='🌙', files=['mon_fonts.js', 'm10_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm11': dict(title='11월 늦가을', ico='🍂', files=['mon_fonts.js', 'm11_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
   'm12': dict(title='12월 겨울과 크리스마스', ico='🎄', files=['m12_tree.js', 'm12_cute_svg.js', 'm12_cute.js', 'mon_fonts.js', 'm12_mon.js'],
-              intro='학년을 고르면 그 학년에 맞는 도안이 나와요. 트리 팝업 카드, 오너먼트, 산타 편지 세트가 있어요.'),
-  'm1': dict(title='1·2월 설날과 진급', ico='🐰', files=['mon_fonts.js', 'm1_mon.js'], intro='학년을 고르면 그 학년에 맞는 도안이 나와요.'),
+              intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
+  'm1': dict(title='1·2월 설날과 진급', ico='🐰', files=['mon_fonts.js', 'm1_mon.js'], intro='작품마다 1~6학년 도안이 모두 있어요. 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.'),
 }
 
 def build(key):
