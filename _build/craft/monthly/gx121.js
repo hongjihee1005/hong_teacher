@@ -672,7 +672,7 @@ B[5] = {
       o += tiny(g, 105, 142, '가위집: 접은 채 두 선을 잘라요') + tiny(g, 105, 182, '복주머니 붙이는 곳') + tiny(g, 105, 200, '튀어나오는 칸') + tiny(g, 192, 166, '골짜기 접기', 'end');
       o += g.T(48, 84, '새해 다짐', 5) + lines(g, 26, 70, [96, 108, 120, 132]);
       o += g.T(162, 84, '덕담 한마디', 5) + lines(g, 140, 184, [96, 108, 120, 132]);
-      o += `<circle cx="105" cy="100" r="13" fill="#fff" stroke="${INK}" stroke-width=".45" stroke-dasharray="2.2 1.6"/>` + tiny(g, 105, 99, '용수철 복') + tiny(g, 105, 104, '붙이는 곳');
+      o += `<circle cx="105" cy="100" r="13" fill="#fff" stroke="${INK}" stroke-width=".45" stroke-dasharray="2.2 1.6"/>` + '';
       o += spot(g, rect(24, 206, 44, 24, 3), '세움 조각 자리', 46, 219) + spot(g, rect(142, 206, 44, 24, 3), '세움 조각 자리', 164, 219);
       o += g.T(105, 242, '에게 새해 인사', 4.6, { anchor: 'start' }) + g.line(70, 243, 103, .4, INK) + lines(g, 26, 184, [254, 264]);
       return o;
@@ -785,7 +785,7 @@ E[4] = {
       o += fillOnly(g, rect(18, 70, 58, 140), 'pink') + fillOnly(g, rect(76, 70, 58, 140), 'cream') + fillOnly(g, rect(134, 70, 58, 140), 'lemon');
       o += g.P(rect(18, 70, 174, 140, 5), null, 1.05) + dash(g, 'M76 70V210M134 70V210') + tiny(g, 76, 67.4, '뒤로 접어요') + tiny(g, 134, 67.4, '앞으로 접어요');
       o += saekdong(g, 23, 76, 48, 9) + g.T(47, 100, '세뱃돈', 6) + g.T(47, 110, '지갑', 6);
-      o += `<circle cx="47" cy="142" r="18" fill="#fff" stroke="${INK}" stroke-width=".45" stroke-dasharray="2.2 1.6"/>` + tiny(g, 47, 141, '겹친 복') + tiny(g, 47, 146, '붙이는 곳');
+      o += `<circle cx="47" cy="142" r="18" fill="#fff" stroke="${INK}" stroke-width=".45" stroke-dasharray="2.2 1.6"/>` + '';
       o += g.T(24, 196, '이름', 3.8, { anchor: 'start', font: 'NanumGothic', weight: 700 }) + g.line(36, 197, 71, .4, INK);
       o += g.T(105, 84, '세뱃돈을 넣어요', 4.2) + coin(g, 94, 110, 8) + coin(g, 116, 116, 7);
       o += spot(g, rect(82, 140, 46, 56, 2), '주머니 붙이는 곳', 105, 168);

@@ -293,7 +293,7 @@ melon[2] = {
     o += box(g, 14, 66, 182, 128);
     o += g.P(rect(18, 70, 174, 120, 8), 'lemon');
     o += clip('m2', rect(18, 70, 174, 120, 8), g.P(rect(18, 70, 174, 9, 0), 'rind', .6) + g.P(rect(18, 79, 174, 3, 0), 'white', .5));
-    { const sx = 57, sy = 124, q = 2.3; o += dash(g, `M${f(sx - 16 * q)} ${f(sy - 8 * q)}Q${sx} ${f(sy - 15 * q)} ${f(sx + 16 * q)} ${f(sy - 8 * q)}L${sx} ${f(sy + 16 * q)}Z`) + tiny(g, sx, 116, '수박 조각') + tiny(g, sx, 121, '붙이는 곳'); }
+    { const sx = 57, sy = 124, q = 2.3; o += dash(g, `M${f(sx - 16 * q)} ${f(sy - 8 * q)}Q${sx} ${f(sy - 15 * q)} ${f(sx + 16 * q)} ${f(sy - 8 * q)}L${sx} ${f(sy + 16 * q)}Z`) + ''; }
     o += g.T(142, 98, '나의 여름 방학 계획', 5.6);
     [114, 130, 146].forEach((y, i) => o += g.T(96, y - 1, `${i + 1}.`, 4.2, { anchor: 'start', font: 'NanumGothic', weight: 800 }) + g.line(103, y, 188, .4));
     o += dash(g, circ(170, 170, 15)) + tiny(g, 170, 171, '해 붙이는 곳');
