@@ -1,0 +1,22 @@
+/* 교과 학습 도안 쪽 (2026-12-21) */
+.lg-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}
+.lg-lab{font-weight:800;font-size:15px;color:var(--soft);min-width:2.6em}
+.lg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lg-chips button{min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px}
+.lg-chips button:hover{border-color:var(--acc)}
+.lg-chips button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.lg-chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lg-count{color:var(--soft);font-size:15px;margin:4px 0 12px}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.lg-card{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:8px 8px 12px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer}
+.lg-card:hover,.lg-card:focus-visible{border-color:var(--acc);outline:0;box-shadow:0 8px 18px -12px color-mix(in srgb,var(--acc) 80%,transparent)}
+.lg-card img{width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
+.lg-card b{font-size:16.5px;line-height:1.35}
+.lg-card small{font-size:13.5px;color:var(--soft);line-height:1.35}
+.lg-tag{align-self:flex-start;padding:2px 9px;border-radius:6px;color:#fff;font-weight:800;font-size:13.5px;line-height:1.5}
+.lg-img{display:block;width:100%;height:auto;background:#fff}
+.lg-pgh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;background:var(--paper)}
+.lg-pgh button{min-height:34px;padding:4px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);font-weight:700;font-size:14px}
+.lg-pgh button:hover{border-color:var(--acc)}
+.lg-empty{color:var(--soft);font-size:16px;padding:18px 4px}
+@media print{#crPrint .cr-pg img{width:210mm;height:297mm;display:block;object-fit:contain}}
