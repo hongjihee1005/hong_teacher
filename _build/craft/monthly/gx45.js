@@ -67,7 +67,7 @@ P4[2] = {
     o += box(g, 14, 66, 120, 210);
     o += dash(g, rect(17, 72, 32, 32, 8)) + tiny(g, 33, 89, '해 붙이는 곳');
     o += dash(g, rect(99, 72, 32, 32, 8)) + tiny(g, 115, 89, '나비 붙이는 곳');
-    o += dash(g, rect(54, 84, 40, 72, 10)) + tiny(g, 74, 118, '새싹') + tiny(g, 74, 123, '붙이는 곳');
+    o += dash(g, rect(54, 84, 40, 72, 10)) + '';
     o += pot(g, 74, 158, 108, 112);
     o += g.face(74, 186, 2);
     o += write(g, 38, 204, '내 이름은', 110, 3.8, 8) + write(g, 40, 224, '심고 싶은 나무', 108, 3.6, 8) + write(g, 42, 244, '새싹에게 한마디', 106, 3.6, 8);
@@ -89,7 +89,7 @@ P4[4] = {
       let o = lab(g, 105, 60, '흙 덮개는 맨 위만 붙여 들추고, 주머니는 세 변만 붙여 카드를 꽂아요', 3.3);
       o += g.P(rpoly([[28, 66], [182, 66], [182, 276], [28, 276]], 10), 'sky');
       o += sunS(g, 46, 84, 8) + `<g opacity="${g.bw ? 1 : .9}">` + H.cloud(g, 160, 82, 1.1) + '</g>';
-      o += dash(g, rect(83, 70, 44, 58, 10)) + tiny(g, 105, 97, '겹친 새싹') + tiny(g, 105, 102, '붙이는 곳');
+      o += dash(g, rect(83, 70, 44, 58, 10)) + '';
       // 화분 몸통(땅속 단면)
       o += g.P(rect(36, 130, 138, 16, 5), 'clay');
       o += g.P(rpoly([[42, 144], [168, 144], [156, 272], [54, 272]], [3, 3, 10, 10]), 'peach');
@@ -280,7 +280,7 @@ B4[2] = {
   pages: [['', g => {
     let o = lab(g, 105, 62, '머리띠를 오리고, 큰 조각 세 개를 오려 점선 자리에 붙여요');
     o += box(g, 16, 68, 178, 38) + g.P(rect(20, 72, 170, 30, 6), 'leaf');
-    [[50, '꽃'], [105, '나비'], [160, '튤립']].forEach(([x, t]) => o += dash(g, rect(x - 15, 75, 30, 24, 6)) + tiny(g, x, 86, t) + tiny(g, x, 91, '붙이는 곳'));
+    [[50, '꽃'], [105, '나비'], [160, '튤립']].forEach(([x, t]) => o += dash(g, rect(x - 15, 75, 30, 24, 6)) + '');
     o += g.P(leafD(24, 87, 8, 3, 0), 'tree', .5) + g.P(leafD(186, 87, 8, 3, 180), 'tree', .5) + g.P(leafD(78, 87, 9, 3, 0), 'tree', .5) + g.P(leafD(132, 87, 9, 3, 180), 'tree', .5);
     o += box(g, 16, 112, 178, 38) + g.P(rect(20, 116, 170, 30, 6), 'mint');
     o += write(g, 26, 126, '내 이름은', 96, 3.8, 9) + write(g, 104, 126, '좋아하는 봄꽃', 168, 3.8, 9);
@@ -307,7 +307,7 @@ B4[4] = {
       let o = lab(g, 105, 62, '왕관 모양 선을 따라 오리고, 점선 자리에 조각을 붙여요');
       const Y = 78;
       o += crown(g, Y, 'leaf');
-      [35, 105, 175].forEach(x => o += `<circle cx="${x}" cy="${Y + 16}" r="11" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + tiny(g, x, Y + 15, '겹친 꽃') + tiny(g, x, Y + 20, '붙이는 곳'));
+      [35, 105, 175].forEach(x => o += `<circle cx="${x}" cy="${Y + 16}" r="11" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + '');
       [70, 140].forEach(x => o += dash(g, rect(x - 11, Y + 13, 22, 5)) + tiny(g, x, Y + 26, '봄 낱말') + g.line(x - 10, Y + 35, x + 10, .4, INK) + tiny(g, x, Y + 42, '잎 덮개 자리'));
       o += g.L(`M24 ${Y + 46}H186`, .4, 'tree2');
       o += g.T(105, Y + 52, '봄이 왔어요', 4.6);
@@ -354,7 +354,7 @@ B4[5] = {
       o += g.P(rect(18, Y, 174, 30, 4), 'mint');
       [34, 62, 90, 118, 146, 174].forEach((x, i) => o += g.P(`M${x - 7} ${Y + .6}C${x - 9} ${Y - 14} ${x - 5} ${Y - 26} ${x} ${Y - 31}C${x + 5} ${Y - 26} ${x + 9} ${Y - 14} ${x + 7} ${Y + .6}Z`, i % 2 ? 'tree' : 'leaf') + `<path d="M${x - 6.6} ${Y + .3}H${x + 6.6}" stroke="${g.fill(i % 2 ? 'tree' : 'leaf')}" stroke-width="1.4"/>` + dash(g, `M${x - 7.4} ${Y}H${x + 7.4}`) + g.L(`M${x} ${Y - 4}V${Y - 24}`, .4));
       o += tiny(g, 105, Y - 32, '잎 여섯 장 (앞으로 접어 세워요)');
-      [[48, '입체 꽃'], [105, '입체 꽃'], [162, '입체 꽃']].forEach(([x, t]) => o += `<circle cx="${x}" cy="${Y + 15}" r="10" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + tiny(g, x, Y + 14, t) + tiny(g, x, Y + 19, '붙이는 곳'));
+      [[48, '입체 꽃'], [105, '입체 꽃'], [162, '입체 꽃']].forEach(([x, t]) => o += `<circle cx="${x}" cy="${Y + 15}" r="10" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + '');
       [[76, '용수철'], [134, '용수철']].forEach(([x, t]) => o += dash(g, rect(x - 7, Y + 10, 14, 10)) + tiny(g, x, Y + 26.5, t));
       o += g.P(rect(18, 144, 174, 24, 6), 'lemon') + g.glue(rect(176, 146, 14, 20, 2), 183, 155) + tiny(g, 105, 158, '뒤 띠 (머리 둘레에 맞춰 이어 붙여요)');
       o += g.scis(18, 118, 90);
@@ -489,7 +489,7 @@ C5[2] = {
     o += box(g, 14, 66, 120, 210);
     o += stemL(g, 48, 140, 172, 1.6) + stemL(g, 100, 140, 172, 1.6);
     o += g.P(leafD(48, 160, 16, 5, 200), 'leaf', .7) + g.P(leafD(100, 160, 16, 5, -20), 'leaf', .7);
-    [[48, 112], [100, 112]].forEach(([x, y]) => o += `<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + tiny(g, x, y - 1, '카네이션') + tiny(g, x, y + 4, '붙이는 곳'));
+    [[48, 112], [100, 112]].forEach(([x, y]) => o += `<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + '');
     o += g.P(rpoly([[20, 168], [128, 168], [118, 270], [30, 270]], [6, 6, 12, 12]), 'tan');
     [184, 200, 216, 232, 248].forEach(y => o += g.L(`M26 ${y}H122`, .4, 'brown'));
     o += dash(g, rect(56, 172, 36, 20, 5)) + tiny(g, 74, 183, '리본 붙이는 곳');
@@ -698,8 +698,8 @@ K5[2] = {
       let o = lab(g, 105, 62, '표지를 오리고, 큰 조각 세 개를 오려 점선 자리에 붙여요');
       o += box(g, 16, 66, 178, 104);
       o += g.P(rect(20, 70, 170, 96, 7), 'red') + g.P(rect(26, 76, 158, 84, 5), 'cream', .55);
-      o += `<circle cx="52" cy="104" r="20" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + tiny(g, 52, 103, '카네이션') + tiny(g, 52, 108, '붙이는 곳');
-      o += `<circle cx="160" cy="104" r="16" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + tiny(g, 160, 103, '하트') + tiny(g, 160, 108, '붙이는 곳');
+      o += `<circle cx="52" cy="104" r="20" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + '';
+      o += `<circle cx="160" cy="104" r="16" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + '';
       o += g.T(106, 98, '사랑의', 7) + g.T(106, 110, '효도 쿠폰', 7);
       o += dash(g, rect(76, 116, 60, 14, 5)) + tiny(g, 106, 124.5, '리본 붙이는 곳');
       o += write(g, 34, 138, '사랑하는', 104, 3.8, 9) + g.T(108, 138, '께', 3.8, { anchor: 'start', font: 'NanumGothic', weight: 700 });
@@ -744,7 +744,7 @@ K5[4] = {
       // 겉표지
       o += tiny(g, 150, 182, '겉표지 (지갑 바깥 왼쪽에 붙여요)');
       o += g.P(rect(112, 186, 76, 90, 6), 'red') + g.P(rect(117, 191, 66, 80, 4), 'cream', .55);
-      o += `<circle cx="150" cy="218" r="17" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + tiny(g, 150, 217, '겹친 카네이션') + tiny(g, 150, 222, '붙이는 곳');
+      o += `<circle cx="150" cy="218" r="17" fill="none" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.4 1.1"/>` + '';
       o += g.T(150, 248, '사랑의 효도 쿠폰', 4.4) + g.line(128, 262, 160, .35, INK) + g.T(163, 262, '드림', 3.4, { anchor: 'start', font: 'NanumGothic', weight: 700 });
       return o;
     }],
