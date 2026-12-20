@@ -78,7 +78,7 @@ S.s3 = {
       let o = lab(g, 105, 62, '1. 날개를 차례로 접고, 아래 날개에 풀칠해 봉투를 만들어요');
       o += envelope(g, 40, 120, 130, 84, { c: 'pink', c2: 'lpink', top: 52, bot: 44, stampC: 'mint', stamp: (x, y) => flower(g, x, y - 1, 6, 'pink', .55) });
       if (g.G > 1) o += heartSeal(g, 105, 82, 'red');
-      if (g.G < 4) o += lab(g, 105, 257, '2. 봉투를 붙이는 스티커');
+      if (g.G < 4) o += lab(g, 105, 258, '2. 봉투를 붙이는 스티커');
       if (g.G < 4) o += heartSeal(g, 60, 271, 'red') + g.P(circ(90, 271, 9), 'white', .7) + flower(g, 90, 271, 6.5, 'lpink', .55) + g.P(circ(120, 271, 9), 'white', .7) + g.star(120, 271.5, 6, 'gold', .55) + g.P(circ(150, 271, 9), 'white', .7) + g.face(150, 271, .9);
       return o;
     }],
@@ -115,7 +115,7 @@ S.s4 = {
       o += band(126, 'mint', '머리띠 뒤');
       o += g.glue(rect(177, 147, 13, 19, 2), 183.5, 156.5);
       o += g.scis(14, 98, 90);
-      o += lab(g, 105, 188, g.G < 4 ? '2. 잎 조각' : '2. 잎과 꽃 조각');
+      o += lab(g, 102.9, 203.7, g.G < 4 ? '2. 잎 조각' : '2. 잎과 꽃 조각');
       if (g.G < 4) for (let i = 0; i < 6; i++) { const x = 28 + i * 30; o += g.P(leafD(x, 252, 44, 11, -90), i % 2 ? 'leaf' : 'tree', .8) + g.L(`M${x} 249V214`, .45); if (i % 2 === 0) o += g.face(x, 226, .7, { cheek: false }); }
       if (g.G < 4) o += g.P(leafD(40, 278, 20, 6, -20), 'leaf', .7) + g.P(leafD(90, 278, 20, 6, -20), 'tree', .7) + g.P(leafD(140, 278, 20, 6, -20), 'leaf', .7);
       return o;
@@ -151,21 +151,21 @@ S.s5 = {
         const x = 18 + (i % 2) * 90, y = 72 + Math.floor(i / 2) * 70;
         o += g.P(rect(x, y, 84, 60, 6), c);
         o += g.fold(`M${x + 22} ${y + 4}V${y + 56}`);
-        o += g.T(x + 11, y + 34, '쿠폰', 4.6, { rot: -90 });
+        o += g.T(x + 12.75, y + 30, '쿠폰', 4.6, { rot: -90 });
         o += g.P(circ(x + 53, y + 22, 11), 'white', .6) + ic(x + 53, y + 22);
         o += g.T(x + 53, y + 43, t, 4.8);
-        o += g.T(x + 56, y + 54, '사용한 날 ___ 월 ___ 일', 2.8, { font: 'NanumGothic', weight: 700, fill: SUB });
+        o += g.T(x + 53, y + 54, '사용한 날 ___ 월 ___ 일', 2.8, { font: 'NanumGothic', weight: 700, fill: SUB });
       });
       o += g.scis(196, 140, 90);
       return o;
     }],
     ['표지와 쿠폰 봉투', g => {
-      let o = lab(g, 66, 62, '1. 표지 (쿠폰 맨 앞에 붙여요)');
+      let o = lab(g, 66, 65.8, '1. 표지 (쿠폰 맨 앞에 붙여요)');
       o += g.P(rect(20, 70, 92, 66, 7), 'red') + g.P(rect(26, 76, 80, 54, 5), 'cream', .55);
-      o += carnation(g, 46, 100, .65, 'red', 'pink') + g.T(82, 98, '사랑의', 6.2) + g.T(82, 110, '효도 쿠폰', 6.2) + g.T(82, 123, '___ 드림', 3.8, { font: 'NanumGothic', weight: 700 });
-      o += lab(g, 160, 62, '2. 뒤표지');
-      o += g.P(rect(118, 70, 84 - 2, 66, 7), 'pink') + g.T(159, 100, '언제나', 5.6) + g.T(159, 112, '고맙습니다', 5.6) + g.heart(159, 124, .9, 'red', .55);
-      o += lab(g, 105, 154, '3. 쿠폰 봉투');
+      o += carnation(g, 46, 100, .65, 'red', 'pink') + g.T(82, 95, '사랑의', 6.2) + g.T(82, 107, '효도 쿠폰', 6.2) + g.T(82, 120, '___ 드림', 3.8, { font: 'NanumGothic', weight: 700 });
+      o += lab(g, 159, 65.8, '2. 뒤표지');
+      o += g.P(rect(118, 70, 84 - 2, 66, 7), 'pink') + g.T(159, 92, '언제나', 5.6) + g.T(159, 104, '고맙습니다', 5.6) + g.heart(159, 116, .9, 'red', .55);
+      o += lab(g, 105, 155.8, '3. 쿠폰 봉투');
       o += envelope(g, 52, 186, 106, 64, { c: 'pink', c2: 'lpink', top: 26, bot: 26, side: 16, stampC: 'lpink', stamp: (x, y) => carnation(g, x, y - 1, .3, 'red', 'pink') });
       o += g.heart(30, 270, 1.4, 'red') + g.heart(182, 270, 1.4, 'pink') + g.sparkle(30, 200, 4) + g.sparkle(182, 200, 4);
       return o;
@@ -191,11 +191,11 @@ S.s6 = {
       return o;
     }],
     ['걸이와 작은 조각', g => {
-      let o = lab(g, 105, 62, '2. 걸이 막대 (두 장 오려 가운데를 끼우면 십자 걸이가 돼요)');
+      let o = lab(g, 105, 68.3, '2. 걸이 막대 (두 장 오려 가운데를 끼우면 십자 걸이가 돼요)');
       const bar = (y, c) => { let d = `M20 ${y}`; for (let x = 20; x < 190; x += 17) d += `Q${x + 8.5} ${y - 7} ${x + 17} ${y}`; d += `V${y + 16}`; for (let x = 190; x > 20; x -= 17) d += `Q${x - 8.5} ${y + 23} ${x - 17} ${y + 16}`; return g.P(d + 'Z', c) + [40, 70, 140, 170].map(x => hole(g, x, y + 8)).join(''); };
       o += bar(76, 'blue') + g.L('M101 84H109', 1.2);
       o += bar(110, 'navy') + g.L('M101 118H109', 1.2);
-      o += lab(g, 105, 148, '3. 작은 조각');
+      o += lab(g, 109.1, 163.7, '3. 작은 조각');
       const items = [
         (x, y) => g.P(`M${x} ${y - 12}Q${x + 10} ${y} ${x} ${y + 10}Q${x - 10} ${y} ${x} ${y - 12}Z`, 'sky') + g.face(x, y + 2, .6, { cheek: false }), (x, y) => g.P(`M${x} ${y - 9}Q${x + 7} ${y} ${x} ${y + 7}Q${x - 7} ${y} ${x} ${y - 9}Z`, 'sky'), (x, y) => fish(g, x, y, .9, 'pink'), (x, y) => fish(g, x, y, .9, 'leaf'),
         (x, y) => g.P(`M${x - 4} ${y + 16}Q${x - 10} ${y} ${x - 3} ${y - 16}Q${x + 2} ${y} ${x + 4} ${y + 16}Z`, 'tree') + g.P(`M${x + 2} ${y + 16}Q${x + 10} ${y + 2} ${x + 6} ${y - 8}Q${x + 12} ${y + 4} ${x + 8} ${y + 16}Z`, 'leaf', .6), (x, y) => g.P(circ(x, y, 10), 'white') + g.P(circ(x - 3, y - 3, 2.5), 'white', .4), (x, y) => g.P(rpoly(starPts(x, y, 12, 5.5), 2), 'gold') + g.face(x, y + 1, .6, { cheek: false }), (x, y) => g.P(ell(x, y, 13, 8), 'clay') + g.L(`M${x - 7} ${y - 4}L${x - 11} ${y - 12}M${x + 7} ${y - 4}L${x + 11} ${y - 12}`, .7) + g.dot(x - 11, y - 13, 1.2) + g.dot(x + 11, y - 13, 1.2) + g.face(x, y, .6, { cheek: false }),
@@ -224,7 +224,7 @@ S.s7 = {
       // 뒤표지
       o += g.P(rect(26, 82, 70, 104, 6), 'lemon', .5) + g.T(61, 100, '방학 동안', 5) + g.T(61, 111, '가장 기억에 남는 일', 4) + g.ys(114, 172, 4).map(y => g.line(34, y, 88, .35)).join('');
       o += g.fold('M105 70V198');
-      o += lab(g, 105, 214, '2. 꾸미기 스티커');
+      o += lab(g, 105, 225.7, '2. 꾸미기 스티커');
       const items = [(x, y) => g.P(circ(x, y, 12), 'pink') + g.P(circ(x, y, 5.5), 'white'), (x, y) => g.P(`M${x - 7} ${y - 4}L${x} ${y + 16}L${x + 7} ${y - 4}Z`, 'tan') + g.P(circ(x, y - 8, 8), 'lav') + g.face(x, y - 7, .7), (x, y) => g.P(`M${x - 16} ${y + 4}A16 16 0 0 0 ${x + 16} ${y + 4}Z`, 'rind') + g.P(`M${x - 13} ${y + 4}A13 13 0 0 0 ${x + 13} ${y + 4}Z`, 'melon', .6) + g.face(x, y + 8, .6), (x, y) => g.P(rpoly(starPts(x, y, 12, 5.5), 2), 'orange') + g.face(x, y + 1, .6, { cheek: false }), (x, y) => g.P(`M${x} ${y + 12}L${x - 13} ${y - 4}Q${x - 10} ${y - 14} ${x} ${y - 14}Q${x + 10} ${y - 14} ${x + 13} ${y - 4}Z`, 'peach') + g.L(`M${x} ${y + 12}L${x - 6} ${y - 12}M${x} ${y + 12}V${y - 14}M${x} ${y + 12}L${x + 6} ${y - 12}`, .5), (x, y) => g.P(rect(x - 12, y - 10, 24, 20, 4), 'gold') + g.P(rect(x - 12, y - 10, 24, 6, 3), 'orange', .6) + g.face(x, y + 3, .6)];
       o += grid(g, items, 30, 246, 30, 40, 6);
       return o;
@@ -254,7 +254,7 @@ S.s9 = {
   deco: g => dragonfly(g, 185, 26, .6),
   pages: [
     ['허수아비', g => {
-      let o = lab(g, 105, 62, '1. 허수아비 (뒤에 받침을 붙여 세워요)');
+      let o = lab(g, 75, 63.7, '1. 허수아비 (뒤에 받침을 붙여 세워요)');
       const cx = 75;
       o += g.easy([cx - 68, 64, 136, 210], '');
       o += g.P(rect(cx - 4, 120, 8, 150, 3), 'brown');
@@ -266,7 +266,7 @@ S.s9 = {
       o += g.P(circ(cx, 108, 22), 'cream') + g.face(cx, 110, 1.6);
       o += g.P(ell(cx, 92, 40, 7), 'gold') + g.P(`M${cx - 20} 92Q${cx - 20} 68 ${cx} 68Q${cx + 20} 68 ${cx + 20} 92Z`, 'gold') + g.P(rect(cx - 20, 84, 40, 6, 2), 'red', .6);
       o += g.L(`M${cx - 12} 128L${cx} 136L${cx + 12} 128`, .6) ;
-      o += lab(g, 170, 62, '2. 받침');
+      o += lab(g, 170, 87.7, '2. 받침');
       // 풀칠 날개와 받침은 한 조각: 바깥선만 굵게, 붙은 선은 접는 선
       o += `<path d="${rpoly([[148, 92], [192, 92], [192, 110], [148, 110]], [3, 3, 0, 0])}" fill="url(#hatch)"/>`;
       o += g.P(rpoly([[148, 110], [192, 110], [192, 190], [170, 236], [148, 190]], [0, 0, 3, 6, 3]), 'tan', 0);
@@ -276,7 +276,7 @@ S.s9 = {
       return o;
     }],
     ['들판과 친구들', g => {
-      let o = lab(g, 105, 62, '3. 들판 (허수아비 앞에 세워요)');
+      let o = lab(g, 103.9, 80.2, '3. 들판 (허수아비 앞에 세워요)');
       // 들판·이삭·풀칠 날개는 한 조각: 바깥선만 굵게(이삭은 뾰족한 끝에 이어 붙여요), 날개와 붙은 선은 접는 선
       let d = 'M14 120'; for (let x = 14; x < 190; x += 9) d += `L${x + 4.5} 100L${x + 9} 120`;
       const heads = []; for (let x = 18.5; x < 190; x += 18) heads.push([ell(x, 96, 3, 6), ell(x + 3, 90, 2.6, 5)]);
@@ -285,7 +285,7 @@ S.s9 = {
       o += g.P(d + 'V160H14Z', 'gold', 0) + heads.map(([a, b]) => g.P(a, 'tan', 0) + g.P(b, 'tan', 0) + g.L(b.replace(/Z$/, ''), .4)).join('');
       o += g.P(rect(14, 148, 180, 26, 0), 'tree', 0) + g.L('M14 148H194', .6);
       o += `<path d="${rpoly([[14, 174], [194, 174], [194, 186], [14, 186]], [0, 0, 3, 3])}" fill="url(#hatch)"/>` + g.fold('M14 174H194');
-      o += lab(g, 105, 202, '4. 가을 친구들');
+      o += lab(g, 101, 206, '4. 가을 친구들');
       const items = [(x, y) => sparrow(g, x, y, 1.3), (x, y) => sparrow(g, x, y, 1.1), (x, y) => dragonfly(g, x, y - 4, 1.1), (x, y) => dragonfly(g, x, y - 4, .95), (x, y) => sun(g, x, y, 10), (x, y) => cloud(g, x, y + 4, 1.3) + g.face(x + 2, y + 1, .6, { cheek: false }), (x, y) => apple(g, x, y, .8, 'red'), (x, y) => g.P(ell(x, y + 2, 9, 8), 'tan') + g.P(rect(x - 9, y - 9, 18, 8, 4), 'brown', .7) + g.face(x, y + 4, .55, { cheek: false })];
       o += grid(g, items, 34, 224, 47, 38, 4);
       return o;
@@ -318,7 +318,7 @@ S.s10 = {
       let o = lab(g, 105, 62, '2. 상 위에 음식 조각을 올려 붙여요');
       o += g.P(rect(20, 80, 170, 66, 8), 'brown') + g.P(rect(26, 86, 158, 54, 6), 'tan', .6) + g.P(rect(34, 146, 10, 22, 3), 'brown') + g.P(rect(166, 146, 10, 22, 3), 'brown');
       o += g.P(ell(64, 120, 26, 8), 'white', .7) + g.P(ell(146, 120, 26, 8), 'white', .7) + g.T(105, 103, '우리 집 차례상', 5);
-      o += lab(g, 105, 186, '3. 음식 조각');
+      o += lab(g, 105.1, 193.7, '3. 음식 조각');
       const items = [(x, y) => songpyeon(g, x, y, 1.3, 'white'), (x, y) => songpyeon(g, x, y, 1.3, 'lpink'), (x, y) => songpyeon(g, x, y, 1.3, 'leaf'), (x, y) => songpyeon(g, x, y, 1.3, 'yellow'),
         (x, y) => apple(g, x, y, .9, 'red'), (x, y) => g.P(`M${x} ${y - 14}C${x - 8} ${y - 14} ${x - 6} ${y - 2} ${x - 12} ${y + 4}C${x - 16} ${y + 14} ${x + 16} ${y + 14} ${x + 12} ${y + 4}C${x + 6} ${y - 2} ${x + 8} ${y - 14} ${x} ${y - 14}Z`, 'yellow') + g.L(`M${x} ${y - 14}V${y - 19}`, .8, 'brown') + g.face(x, y + 4, .7), (x, y) => g.P(ell(x, y + 2, 13, 11), 'orange') + g.P(rpoly(starPts(x, y - 9, 7, 3, 4, 0), 1), 'tree2', .6) + g.face(x, y + 3, .7), (x, y) => g.P(`M${x} ${y - 12}Q${x + 13} ${y - 4} ${x + 10} ${y + 6}Q${x} ${y + 14} ${x - 10} ${y + 6}Q${x - 13} ${y - 4} ${x} ${y - 12}Z`, 'brown') + g.P(ell(x, y + 8, 8, 3), 'tan', .5) + g.face(x, y, .6, { cheek: false }),
         (x, y) => g.P(rect(x - 13, y - 8, 26, 16, 4), 'gold') + g.L(`M${x - 9} ${y - 3}H${x + 9}M${x - 9} ${y + 3}H${x + 9}`, .4) + g.face(x, y, .55, { cheek: false }), (x, y) => g.P(rect(x - 12, y - 6, 24, 14, 3), 'cream') + g.P(rect(x - 12, y - 10, 24, 6, 3), 'pink', .6)];
@@ -334,33 +334,33 @@ S.s11 = {
   deco: g => g.P(ell(185, 27, 7, 9), 'leaf', .6) + g.P(ell(185, 31, 5, 5), 'cream', .6),
   pages: [
     ['배추 밑판', g => {
-      let o = lab(g, 105, 62, '1. 배추 밑판 (잎 조각을 순서대로 겹쳐 붙여요)');
+      let o = lab(g, 105, 65, '1. 배추 밑판 (잎 조각을 순서대로 겹쳐 붙여요)');
       const cx = 105;
       o += g.P(`M${cx - 56} 130C${cx - 70} 80 ${cx - 20} 66 ${cx} 70C${cx + 20} 66 ${cx + 70} 80 ${cx + 56} 130L${cx + 40} 262Q${cx} 274 ${cx - 40} 262Z`, 'leaf');
       o += g.P(`M${cx - 40} 160Q${cx} 150 ${cx + 40} 160L${cx + 32} 262Q${cx} 272 ${cx - 32} 262Z`, 'cream', .7);
       o += g.face(cx, 210, 2);
-      ['소금에 절여요', '양념을 버무려요', '켜켜이 넣어요'].forEach((t, i) => o += g.T(cx - 34, 98 + i * 38, `${i + 1}. ${t}`, 4, { anchor: 'start', font: 'NanumGothic', weight: 800 }));
+      ['소금에 절여요', '양념을 버무려요', '켜켜이 넣어요'].forEach((t, i) => o += g.T(cx, 98 + i * 38, `${i + 1}. ${t}`, 4, { font: 'NanumGothic', weight: 800 }));
       o += g.glue(rect(cx - 30, 104, 60, 6, 2), null) + g.glue(rect(cx - 30, 142, 60, 6, 2), null) + g.glue(rect(cx - 30, 180, 60, 6, 2), null);
       o += g.scis(162.5, 150, 97);
       return o;
     }],
     ['잎과 양념 조각', g => {
-      let o = lab(g, 105, 62, '2. 배춧잎 3장 (풀칠 자리에 윗부분만 붙여요)');
+      let o = lab(g, 105, 72, '2. 배춧잎 3장 (풀칠 자리에 윗부분만 붙여요)');
       const lf = (x, y, w, h, c, t) => g.P(`M${x - w / 2} ${y + 8}C${x - w / 2 - 6} ${y - h * .4} ${x - w * .2} ${y - h * .55} ${x} ${y - h * .5}C${x + w * .2} ${y - h * .55} ${x + w / 2 + 6} ${y - h * .4} ${x + w / 2} ${y + 8}L${x + w * .38} ${y + h * .5}Q${x} ${y + h * .58} ${x - w * .38} ${y + h * .5}Z`, c) + g.L(`M${x} ${y - 1}V${y + h * .5}`, .5);
       o += lf(40, 112, 54, 70, 'tree', '들춰 봐요') + lf(105, 112, 54, 70, 'leaf', '들춰 봐요') + lf(170, 112, 54, 70, 'mint', '들춰 봐요');
       o += g.face(40, 104, .9) + g.face(105, 104, .9) + g.face(170, 104, .9);
-      o += lab(g, 105, 168, '3. 김장 재료 조각');
+      o += lab(g, 108.4, 168.7, '3. 김장 재료 조각');
       const items = [
-        (x, y) => g.P(`M${x - 6} ${y - 14}L${x + 6} ${y - 14}L${x + 4} ${y + 14}Q${x} ${y + 18} ${x - 4} ${y + 14}Z`, 'white') + g.P(rect(x - 7, y - 20, 14, 7, 3), 'leaf', .6) + g.face(x, y - 4, .6, { cheek: false }) + g.T(x + 14, y + 20, '무', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
-        (x, y) => g.P(rect(x - 3, y - 18, 6, 30, 3), 'leaf') + g.P(rect(x - 3, y + 6, 6, 12, 3), 'white', .7) + g.P(rect(x + 4, y - 14, 5, 26, 2.5), 'tree', .7) + g.T(x + 14, y + 20, '파', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
-        (x, y) => g.P(`M${x} ${y - 12}Q${x + 13} ${y} ${x + 9} ${y + 9}Q${x} ${y + 13} ${x - 9} ${y + 9}Q${x - 13} ${y} ${x} ${y - 12}Z`, 'cream') + g.L(`M${x} ${y - 12}Q${x - 4} ${y} ${x} ${y + 12}M${x} ${y - 12}Q${x + 4} ${y} ${x} ${y + 12}`, .45) + g.face(x, y + 2, .55, { cheek: false }) + g.T(x + 16, y + 20, '마늘', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
-        (x, y) => g.P(`M${x - 12} ${y}H${x + 12}L${x + 9} ${y + 12}H${x - 9}Z`, 'white') + g.P(ell(x, y, 12, 4), 'red', .6) + g.T(x + 16, y + 20, '고춧가루', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
-        (x, y) => g.P(`M${x - 4} ${y - 16}Q${x + 8} ${y - 6} ${x + 3} ${y + 14}L${x - 1} ${y + 15}Q${x + 2} ${y - 4} ${x - 6} ${y - 14}Z`, 'red') + g.L(`M${x - 5} ${y - 15}L${x - 8} ${y - 19}`, .8, 'tree2') + g.T(x + 14, y + 20, '고추', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
-        (x, y) => g.P(ell(x, y, 13, 10), 'white') + g.P(ell(x, y - 2, 10, 5), 'gray', .5) + g.T(x + 16, y + 20, '소금', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
-        (x, y) => g.P(rect(x - 18, y - 10, 36, 24, 4), 'sky') + g.P(rect(x - 20, y - 16, 40, 8, 3), 'blue', .7) + g.T(x, y + 6, '김치통', 4.2),
-        (x, y) => g.P(ell(x, y, 16, 12), 'red') + g.P(ell(x, y - 4, 11, 6), 'peach', .5) + g.face(x, y + 3, .7) + g.T(x + 18, y + 20, '배추김치', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
+        (x, y) => g.P(`M${x - 6} ${y - 14}L${x + 6} ${y - 14}L${x + 4} ${y + 14}Q${x} ${y + 18} ${x - 4} ${y + 14}Z`, 'white') + g.P(rect(x - 7, y - 20, 14, 7, 3), 'leaf', .6) + g.face(x, y - 4, .6, { cheek: false }) + g.T(x, y + 22.5, '무', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
+        (x, y) => g.P(rect(x - 3, y - 18, 6, 30, 3), 'leaf') + g.P(rect(x - 3, y + 6, 6, 12, 3), 'white', .7) + g.P(rect(x + 4, y - 14, 5, 26, 2.5), 'tree', .7) + g.T(x + 3, y + 24.5, '파', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
+        (x, y) => g.P(`M${x} ${y - 12}Q${x + 13} ${y} ${x + 9} ${y + 9}Q${x} ${y + 13} ${x - 9} ${y + 9}Q${x - 13} ${y} ${x} ${y - 12}Z`, 'cream') + g.L(`M${x} ${y - 12}Q${x - 4} ${y} ${x} ${y + 12}M${x} ${y - 12}Q${x + 4} ${y} ${x} ${y + 12}`, .45) + g.face(x, y + 2, .55, { cheek: false }) + g.T(x, y + 18.5, '마늘', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
+        (x, y) => g.P(`M${x - 12} ${y}H${x + 12}L${x + 9} ${y + 12}H${x - 9}Z`, 'white') + g.P(ell(x, y, 12, 4), 'red', .6) + g.T(x, y + 18.5, '고춧가루', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
+        (x, y) => g.P(`M${x - 4} ${y - 16}Q${x + 8} ${y - 6} ${x + 3} ${y + 14}L${x - 1} ${y + 15}Q${x + 2} ${y - 4} ${x - 6} ${y - 14}Z`, 'red') + g.L(`M${x - 5} ${y - 15}L${x - 8} ${y - 19}`, .8, 'tree2') + g.T(x, y + 21.5, '고추', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
+        (x, y) => g.P(ell(x, y, 13, 10), 'white') + g.P(ell(x, y - 2, 10, 5), 'gray', .5) + g.T(x, y + 16.5, '소금', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
+        (x, y) => g.P(rect(x - 18, y - 10, 36, 24, 4), 'sky') + g.P(rect(x - 20, y - 16, 40, 8, 3), 'blue', .7) + g.T(x, y + 4.8, '김치통', 4.2),
+        (x, y) => g.P(ell(x, y, 16, 12), 'red') + g.P(ell(x, y - 4, 11, 6), 'peach', .5) + g.face(x, y + 3, .7) + g.T(x, y + 18.5, '배추김치', 3.6, { font: 'NanumGothic', weight: 700, fill: SUB }),
       ];
-      o += grid(g, items, 34, 198, 47, 46, 4);
+      o += grid(g, items, 34, 193, 47, 48, 4);
       return o;
     }],
   ]
@@ -382,7 +382,7 @@ S.s12a = {
       o += orn(46, 200, 'gold', gift(g, 46, 206, 1, 'red', 'white'));
       o += orn(105, 200, 'lav', g.P(`M93 210C93 192 98 186 105 186C112 186 117 192 117 210Z`, 'gold', .7) + g.P(rect(90, 208, 30, 6, 3), 'gold', .7) + g.P(circ(105, 216, 3), 'orange', .6) + g.face(105, 200, .7) + g.L('M101 186Q105 182 109 186', .6));
       o += orn(164, 200, 'pink', g.L('M160 218V190Q160 181 168 181Q176 181 176 190', 6) + g.L('M160 218V190Q160 181 168 181Q176 181 176 190', 4.3, 'white') + g.L('M157.8 212L162.2 208M157.8 203L162.2 199M157.8 194L162.2 190M164 182.5L166 186.5M172 182.5L172 186.5', 1.3, 'red'));
-      if (g.G < 4) o += lab(g, 105, 250, '리본 띠 (반으로 접어 구멍에 꿰어요)');
+      if (g.G < 4) o += lab(g, 105, 253.7, '리본 띠 (반으로 접어 구멍에 꿰어요)');
       if (g.G < 4) for (let i = 0; i < 6; i++) o += g.P(rect(18 + i * 30, 258, 24, 22, 3), i % 2 ? 'red' : 'tree2') + g.fold(`M${30 + i * 30} 258V280`);
       return o;
     }],
@@ -397,7 +397,7 @@ S.s12b = {
       o += envelope(g, 40, 120, 130, 84, { c: 'red', c2: 'tree', face: 'white', top: 52, bot: 44, stampC: 'sky', stamp: (x, y) => snowflake(g, x, y, 7), deco: (x, y, w, h) => holly(g, x + 16, y + 14, .9) });
       if (g.G > 1) o += g.P(circ(105, 82, 9), 'white', .7) + g.star(105, 82.5, 6, 'gold', .55);
       o += snowflake(g, 24, 240, 5) + snowflake(g, 186, 240, 5) + snowflake(g, 24, 90, 4) + snowflake(g, 186, 90, 4);
-      if (g.G < 4) o += lab(g, 105, 257, '2. 봉투를 붙이는 스티커');
+      if (g.G < 4) o += lab(g, 105, 258, '2. 봉투를 붙이는 스티커');
       if (g.G < 4) o += g.P(circ(60, 271, 9), 'white', .7) + holly(g, 60, 272, .55) + g.P(circ(90, 271, 9), 'white', .7) + g.star(90, 271.5, 6, 'gold', .55) + g.P(circ(120, 271, 9), 'white', .7) + snowflake(g, 120, 271, 6) + g.P(circ(150, 271, 9), 'white', .7) + g.heart(150, 271.5, .95, 'red', .55);
       return o;
     }],
@@ -439,18 +439,18 @@ S.s1 = {
       };
       o += env2(22, 'pink', 'lpink', '복') + env2(118, 'sky', 'lav', '설');
       o += g.face(57, 172, 1) + g.face(153, 172, 1);
-      o += lab(g, 105, 258, '봉투를 닫는 매듭 스티커');
+      o += lab(g, 105, 259.8, '봉투를 닫는 매듭 스티커');
       for (let i = 0; i < 4; i++) { const x = 60 + i * 30; o += g.P(circ(x, 272, 8), ['red', 'gold', 'tree', 'blue'][i], .7) + g.P(rpoly([[x, 266], [x + 5, 272], [x, 278], [x - 5, 272]], 1), 'white', .5); }
       return o;
     }],
     ['덕담 카드와 설날 조각', g => {
-      let o = lab(g, 105, 62, '1. 덕담 카드 2장 (봉투에 함께 넣어요)');
+      let o = lab(g, 105, 65.8, '1. 덕담 카드 2장 (봉투에 함께 넣어요)');
       for (let i = 0; i < 2; i++) {
         const x = 16 + i * 92;
         o += g.P(rect(x, 70, 86, 96, 6), i ? 'lav' : 'lemon') + saekdong(g, x + 6, 76, 74, 8);
         o += g.T(x + 43, 98, i ? '새해 다짐' : '새해 덕담', 6) + g.ys(102, 146, 3).map(y => g.line(x + 8, y, x + 78, .4)).join('') + g.T(x + 74, 158, '___ 드림', 3.6, { anchor: 'end', font: 'NanumGothic', weight: 700 });
       }
-      o += lab(g, 105, 186, '2. 설날 조각');
+      o += lab(g, 107.1, 187.7, '2. 설날 조각');
       const items = [
         (x, y) => kite(g, x, y - 2, 1.1, 'blue'), (x, y) => kite(g, x, y - 2, 1.1, 'pink'),
         (x, y) => g.P(`M${x - 14} ${y - 4}H${x + 14}Q${x + 12} ${y + 14} ${x} ${y + 14}Q${x - 12} ${y + 14} ${x - 14} ${y - 4}Z`, 'white') + g.P(ell(x, y - 4, 14, 3.6), 'cream', .6) + g.P(ell(x - 5, y - 4, 3, 1.6), 'white', .4) + g.P(ell(x + 4, y - 4.5, 3, 1.6), 'white', .4) + g.face(x, y + 5, .7),
