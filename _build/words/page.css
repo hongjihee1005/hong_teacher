@@ -194,3 +194,22 @@ button,select{font:inherit;color:inherit;cursor:pointer}
  .wd-lv button small{display:none}
  .wd-lv button i{font-size:8px!important}
 }
+/* 익히기 카드 배치(2026-12-20 선생님): 사자성어는 큰 한자(글자마다 아래 훈음) 옆에 한글 → 뜻 → 예시 → 한자 연결 한 줄.
+   뜻·예시·관련은 아이콘 뒤 글자 시작점에 맞춰 둘째 줄부터 들여쓰기(아이콘 칸 + 글 칸), 외톨이 낱말은 app.js tail()과 text-wrap:pretty로 막음 */
+.wd-learn .tx{container-type:inline-size}
+.wd-hd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;margin:0 0 6px}
+.wd-hz{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(2.9em,auto);column-gap:8px;font-size:13px}
+.wd-hz>span{display:flex;flex-direction:column;align-items:center}
+.wd-hz b{font-family:'Noto Serif KR','Noto Serif JP','Noto Serif TC',serif;font-size:clamp(32px,3.6vw,44px);font-weight:500;line-height:1.15}
+.wd-hz small{font-size:13px;line-height:1.3;color:var(--soft);white-space:nowrap;margin-top:1px}
+.wd-learn .wd-hd .w{margin:0 0 16px}
+.wd-learn :is(.mean,.eg,.rel){display:grid;grid-template-columns:1.25em minmax(0,1fr);column-gap:.35em;align-items:start;line-height:1.5;text-wrap:pretty;word-break:keep-all}
+.wd-learn :is(.mean,.eg,.rel)>:first-child:not(.bd){justify-self:center;margin-top:.19em}
+.wd-learn :is(.mean,.eg,.rel)>.bd{grid-column:2}
+.wd-learn .mean{margin-top:2px}
+.wd-learn .eg{margin-top:6px}
+.wd-chars{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}
+.wd-chars::-webkit-scrollbar{display:none}
+.wd-chars a,.wd-chars>span{flex:none;white-space:nowrap}
+.wd-chars .hm{border:0;padding:0;background:none;border-radius:0;font-size:14px}
+@container (max-width:470px){.wd-chars .hm,.wd-chars .pre{display:none}.wd-chars a,.wd-chars>span{padding:2px 7px}}

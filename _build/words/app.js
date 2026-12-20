@@ -66,19 +66,31 @@
     var m = /^\S+(\s+\S+)?/.exec(e.slice(i)); var s = m ? m[0].replace(/[.,?!]+$/, '') : a;
     return e.slice(0, i) + '<mark>' + s + '</mark>' + e.slice(i + s.length);
   }
-  function chars(it) {
+  function chars(it) {   // 맨 아래 한자 연결 메뉴: 한 줄(좁으면 훈음·'한자' 글씨를 줄임, page.css)
     if (!it.c) return '';
     return '<div class="wd-chars">' + it.c.map(function (c) {
-      var inner = '<b>' + esc(c[0]) + '</b>' + esc(c[1]) + (c[2] ? '<i>한자 ' + esc(c[2]) + '</i>' : '');
+      var inner = '<b>' + esc(c[0]) + '</b><span class="hm">' + esc(c[1]) + '</span>' + (c[2] ? '<i><span class="pre">한자 </span>' + esc(c[2]) + '</i>' : '');
       return c[3] ? '<a href="../hanja/' + c[3] + '" title="' + esc(c[2]) + ' 한자 익히기">' + inner + '</a>' : '<span>' + inner + '</span>';
     }).join('') + '</div>';
+  }
+  /* 머리: 사자성어는 큰 한자(글자마다 아래에 훈음) 옆에 한글(2026-12-20 선생님) */
+  function head(it) {
+    if (!it.c) return (it.h ? '<p class="hz">' + esc(it.h) + '</p>' : '') + '<p class="w">' + esc(it.t) + '</p>';
+    return '<div class="wd-hd"><div class="wd-hz">' + it.c.map(function (c) { return '<span><b>' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small></span>' }).join('') +
+      '</div><p class="w">' + esc(it.t) + '</p></div>';
+  }
+  /* 외톨이 낱말 막기: 마지막 낱말이 짧으면 앞 낱말과 붙는 빈칸으로 이어 함께 줄을 바꿈 */
+  function tail(h) {
+    var k = h.lastIndexOf(' '); if (k < 0) return h;
+    var last = h.slice(k + 1).replace(/<[^>]+>/g, '').replace(/[.,!?…"'”’)\]]/g, '');
+    return last.length <= 4 ? h.slice(0, k) + '&nbsp;' + h.slice(k + 1) : h;
   }
   function learn() {
     var h = '';
     LV[lv].items.forEach(function (it, i) {
-      h += '<li><span class="no">' + (LV[lv].from + i + 1) + '</span><div class="tx">' + (it.h ? '<p class="hz">' + esc(it.h) + '</p>' : '') +
-        '<p class="w">' + esc(it.t) + '</p><p class="mean">💡 ' + esc(it.m) + '</p><p class="eg">✏️ ' + mark(it) + '</p>' +
-        (it.r ? '<p class="rel">🔗 ' + esc(it.r) + '</p>' : '') + chars(it) + '</div></li>';
+      h += '<li><span class="no">' + (LV[lv].from + i + 1) + '</span><div class="tx">' + head(it) +
+        '<p class="mean">💡 <span class="bd">' + tail(esc(it.m)) + '</span></p><p class="eg">✏️ <span class="bd">' + tail(mark(it)) + '</span></p>' +
+        (it.r ? '<p class="rel">🔗 <span class="bd">' + tail(esc(it.r)) + '</span></p>' : '') + chars(it) + '</div></li>';
     });
     $('lnList').innerHTML = h;
   }
