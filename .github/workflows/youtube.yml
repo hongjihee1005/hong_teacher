@@ -1,5 +1,5 @@
 # 유튜브 영상 가져오기 — 하루에 한 번, 유튜브 채널 @hongjihee1005의 새 영상·재생목록을 사이트에 반영합니다.
-#   youtube/index.html(📺 유튜브 영상)과 3~6학년 수학 영상 메뉴(gradeN/math/videos)의 영상 주소.
+#   youtube/index.html(📺 유튜브 영상)과 1~6학년 수학·3~5학년 과학·3학년 사회 영상 메뉴, 큐브 학습관 사용법 영상 단추의 영상 주소.
 # 손으로 돌리려면 Actions 탭 → 유튜브 영상 가져오기 → Run workflow. 바뀐 것이 없으면 아무것도 올리지 않습니다.
 name: 유튜브 영상 가져오기
 on:
@@ -25,12 +25,13 @@ jobs:
         run: |
           python3 _build/video3/build.py
           python3 _build/video3/build_sci.py
+          python3 _build/video3/build_soc.py
           python3 _build/youtube/build.py
       - name: 바뀐 것 올리기
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A _build/youtube youtube grade1/math/videos grade2/math/videos grade3/math/videos grade4/math/videos grade5/math/videos grade6/math/videos grade3/science/videos grade3/science/index.html
+          git add -A _build/youtube youtube grade1/math/videos grade2/math/videos grade3/math/videos grade4/math/videos grade5/math/videos grade6/math/videos grade3/science/videos grade3/science/index.html grade4/science/videos grade4/science/index.html grade5/science/videos grade5/science/index.html grade3/social/videos grade3/social/index.html special/cube/index.html
           if git diff --cached --quiet; then echo "새 영상 없음 — 그대로입니다."; exit 0; fi
           git commit -q -m "유튜브 영상 가져오기: 새 영상·재생목록 반영"
           for i in 1 2 3 4 5; do

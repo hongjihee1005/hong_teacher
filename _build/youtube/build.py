@@ -16,7 +16,7 @@ ROOT = HERE.parents[1]
 OUT = ROOT / "youtube/index.html"
 SHELL = ROOT / "_build/video3"
 CH = "https://www.youtube.com/@hongjihee1005"
-STUDENT = ("수학", "과학", "분수", "학습자료", "엔트리", "이야기 만드는 선생님")
+STUDENT = ("수학", "과학", "분수", "학습자료", "엔트리", "이야기 만드는 선생님", "개념", "큐브")   # 2026-12-20 '초등 3학년 개념'(사회)·'큐브' 더함
 ADULT = ("교사연수", "[교사", "학부모", "노동요", "[IB]")   # 이런 말이 든 제목은 어느 묶음에서든 뺌(선생님·학부모용)
 ID = re.compile(r"^[\w-]{11}$")
 PL = re.compile(r"^PL[\w-]{8,40}$")
@@ -189,3 +189,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["check"]:
         sys.exit(0 if check(json.loads((HERE / "channel.json").read_text(encoding="utf-8"))) else 1)
     build()
+    subprocess.run([sys.executable, str(HERE / "rooms.py")], check=True)   # 교육 프로그램 쪽 영상 단추(2026-12-20)
