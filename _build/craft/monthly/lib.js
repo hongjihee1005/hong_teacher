@@ -80,7 +80,8 @@ function mk(bw, G = 3) {
     return `<path d="M${f(cx - d)} ${f(cy - w / 2)}H${f(cx + d)}M${f(cx - d)} ${f(cy + w / 2)}H${f(cx + d)}" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` + g.fold(`M${f(cx - d)} ${f(cy - w / 2)}V${f(cy + w / 2)}M${f(cx + d)} ${f(cy - w / 2)}V${f(cy + w / 2)}`) + tiny(cx, cy + w / 2 + 4, '튀어나오는 칸');
   };
   // 6학년: 다른 재료 붙이는 자리
-  g.mat = (x, y, t) => `<circle cx="${f(x)}" cy="${f(y)}" r="5.2" fill="#fff" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.2 1"/>` + g.T(x, y + 1, t, 2.6, { font: 'NanumGothic', weight: 800, fill: SUB });
+  // 재료 표시(리본·단추 등 점선 동그라미와 글씨)는 도안에 넣지 않아요(만드는 방법에 적어요) 2026-12-20
+  g.mat = () => '';
   // 4~6학년 본 쪽 조각 모듈 (box 안에 그림, motif(x,y)는 약 30mm 크기 조각)
   g.adv = (a = {}) => {
     let o = '';
