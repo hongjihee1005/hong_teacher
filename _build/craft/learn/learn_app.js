@@ -6,8 +6,8 @@ var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, fu
 var KEY = 'hj-learn-v1', st = { mode: 'bw', subj: '전체', grade: 0 }, cur = null;
 try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o.mode === 'color') st.mode = 'color'; if (o.subj) st.subj = o.subj; if (o.grade) st.grade = +o.grade; } catch (e) {}
 var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
-var COL = { 국어: '#B91C1C', 수학: '#1D4ED8', 사회: '#C2410C', 과학: '#15803D', 음악: '#7C3AED', 미술: '#BE185D', 도덕: '#0E7490', 통합: '#A16207' };
-var SUBJS = ['전체', '국어', '수학', '사회', '과학', '음악', '미술', '도덕', '통합'];
+var COL = { 국어: '#B91C1C', 수학: '#1D4ED8', 사회: '#C2410C', 과학: '#15803D', 음악: '#7C3AED', 미술: '#BE185D', 도덕: '#0E7490', 통합: '#A16207', 실과: '#4D7C0F', 영어: '#0369A1' };
+var SUBJS = ['전체', '국어', '수학', '사회', '과학', '음악', '미술', '도덕', '통합', '실과', '영어'];
 var img = function (d, i, k) { return 'learn/' + d.id + '/p' + i + '_' + k + (k === 'bw' ? '.png' : '.jpg'); };
 var gtxt = function (g) { return g.length === 1 ? g[0] + '학년' : g[0] + '~' + g[g.length - 1] + '학년'; };
 function chips() {
