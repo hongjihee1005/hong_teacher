@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """계절·행사 만들기 › 교과 학습 도안 쪽 (2026-12-21)
 
-수업 시간에 만들면서 배우는 1~6학년 교과 학습 도안 78가지(색칠·만들기).
+수업 시간에 만들면서 배우는 1~6학년 교과 학습 도안(색칠·만들기).
 새 도안이 나오면:
     python3 _build/craft/learn/build_learn.py --src /mnt/project-files/학습도안
       · <src>/제작리스트.md 의 표(순서·과목·학년·단원·도안·종류·배우는 것)와
@@ -39,7 +39,8 @@ def grab(src, upto=999):
         n, subj, unit, name, kind, learn = int(c[0]), c[2], c[3], c[4], c[5], c[6]
         if n > upto: continue
         unit = re.sub(r'\(2015 개정 기준.*?\)', '', unit).strip()
-        d = next((p for p in src.glob(f'{n:02d}_*') if p.is_dir()), None)
+        ds = [p for p in src.glob(f'{n:02d}_*') if p.is_dir() and any(p.glob('[0-9][0-9]_*_컬러.png'))]  # 이름이 바뀐 옛 빈 폴더는 빼요
+        d = max(ds, key=lambda p: p.stat().st_mtime) if ds else None
         if not d: continue
         pages = []
         for co in sorted(d.glob('[0-9][0-9]_*_컬러.png')):
