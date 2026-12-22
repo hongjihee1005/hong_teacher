@@ -213,16 +213,26 @@ def hero(s):
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
 # 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
-TONLY = re.compile(r'(class|work|work/class-assign|work/budget|work/disease-code|work/curriculum|work/changche|craft|youtube|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
+TONLY = re.compile(r'(class|work|work/class-assign|work/budget|work/disease-code|craft|youtube|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
+# 만든 사람 기기에서만(2026-12-22 선생님 요청 — 비밀번호 없이): 이 주소로 가는 링크는 hj-oonly, 그 쪽 주소 끝에 #owner-on을 붙여 한 번 연 기기(localStorage hj-owner)에서만 보임.
+# 선생님 모드를 켜도 안 보이고, '선생님 도구 N개' 안내에도 세지 않음. 쪽 자체도 다른 기기에서는 업무 쪽으로 넘어감(_build/curriculum·changche_work의 build.py).
+OONLY = re.compile(r'work/(curriculum|changche)/index\.html')
 TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
-         "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
+         "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t');if(localStorage.getItem('hj-owner')==='1')h.classList.add('hj-o')}catch(e){}})()</script>"
+         "<style>html:not(.hj-o) .hj-oonly{display:none!important}</style>")
 
 def tmark(s, rel):
     d = posixpath.dirname(rel) or '.'
     def f(m):
         tag, href = m.group(0), m.group(2)
-        if re.match(r'[a-z]+:|#', href) or 'hj-tonly' in tag: return tag
-        if not TONLY.fullmatch(posixpath.normpath(posixpath.join(d, href.split('#')[0]))): return tag
+        if re.match(r'[a-z]+:|#', href) or 'hj-oonly' in tag: return tag
+        t = posixpath.normpath(posixpath.join(d, href.split('#')[0]))
+        if OONLY.fullmatch(t):
+            tag = re.sub(r'\bhj-tonly ?', '', tag).replace(' class=""', '')
+            if ' class="' in tag: return tag.replace(' class="', ' class="hj-oonly ', 1)
+            return tag[:2] + ' class="hj-oonly"' + tag[2:]
+        if 'hj-tonly' in tag: return tag
+        if not TONLY.fullmatch(t): return tag
         if ' class="' in tag: return tag.replace(' class="', ' class="hj-tonly ', 1)
         return tag[:2] + ' class="hj-tonly"' + tag[2:]
     return re.sub(r'<a\b([^>]*?)\bhref="([^"]+)"[^>]*>', f, s)
