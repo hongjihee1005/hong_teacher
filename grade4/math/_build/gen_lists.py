@@ -131,6 +131,17 @@ LES_CSS = ('\nhtml details.les{margin:12px 0 0;background:var(--paper);border:3p
            '\nhtml .les-l b{flex:none;min-width:2.4em;color:var(--soft);font-variant-numeric:tabular-nums}\n')
 
 
+# 차근차근 분수(2026-12-22, grade3/math/fraction/): 분수 단원에는 바로 가기 카드, 1학기(분수 단원 없음)에는 3학년 분수 복습 묶음
+FRAC = ('<a class="card" href="../../../grade3/math/fraction/index.html#{h}"><span class="tag" style="background:#C2417A">🍕 함께 보기</span>'
+        '<span class="nm">🍕 차근차근 분수</span><span class="de">{de}</span></a>\n')
+FRAC_DE = '선생님·친구 목소리로 따라 하는 분수 설명 {k}차시 · 이 단원 공부와 이어져요'
+def frac_card(nm, sem):
+    return FRAC.format(h='4-2', de=FRAC_DE.format(k=24)) if nm.startswith('분수') and sem == 2 else ''
+FRAC_REVIEW = ('<h2>🍕 3학년 분수 다시 보기</h2>\n<p class="gsub">4학년 2학기 1단원 분수의 덧셈과 뺄셈을 배우기 전에, 3학년 때 배운 분수를 차근차근 다시 봐요.</p>\n<div class="grid">\n'
+    + FRAC.format(h='3-1', de='3학년 1학기 분수 12차시 · 똑같이 나누기, 단위분수, 크기 비교')
+    + FRAC.format(h='3-2', de='3학년 2학기 분수 22차시 · 진분수·가분수·대분수, 크기 비교')
+    + FRAC.format(h='4-2', de='4학년 2학기 분수의 덧셈과 뺄셈 24차시 미리 보기') + '</div>\n')
+
 def page(tpl, title, crumb_last_html, body):
     s = open(tpl, encoding='utf-8').read()
     s = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', s, count=1)
@@ -164,7 +175,8 @@ def build(sem):
         body.append(f'<h2>{emo} {n}단원 · {nm}</h2>\n<div class="grid">\n'
                     f'<a class="card" href="{fn}"><span class="tag" style="background:#D9731A">💻 웹앱</span><span class="nm">{emo} {nm}</span>'
                     f'<span class="de">{TB_DE[n]} {count(tb["lessons"])}차시</span></a>\n'
-                    + SHEET.format(n=n, nb=nb) + '</div>\n' + lessons_html(fn, tb['lessons']))
+                    + SHEET.format(n=n, nb=nb) + frac_card(nm, sem) + '</div>\n' + lessons_html(fn, tb['lessons']))
+    if sem == 1: body.append(FRAC_REVIEW)
     body.append('<h2>📑 함께 쓰는 문서</h2>\n<p class="gsub">반 전체 기록을 구글 시트에 모으거나, 수업 구성을 한눈에 볼 때 씁니다.</p>\n<div class="grid">\n'
                 f'<a class="card" href="../{STD}/{GUIDE}"><span class="tag" style="background:#6A4FC9">교사용</span><span class="nm">📖 전체 안내서</span><span class="de">두 버전의 구성·차시 목록·인쇄 안내(글 파일)</span></a>\n'
                 f'<a class="card" href="../{STD}/Code.gs"><span class="tag" style="background:#6A4FC9">설치</span><span class="nm">⚙️ Code.gs</span><span class="de">반 전체 기록을 구글 시트에 모으는 앱스 스크립트(두 버전 공용, README 참고)</span></a>\n'
@@ -188,8 +200,9 @@ def build(sem):
             name = nm; de = ST_DE[n]
         body.append(f'<h2>{em} {n}단원 · {nm}</h2>\n<div class="grid">\n'
                     f'<a class="card" href="{fn}"><span class="tag" style="background:#D9731A">💻 웹앱</span><span class="nm">{em} {name}</span>'
-                    f'<span class="de">{de}</span></a>\n' + SHEET.format(n=n, nb=nb) + '</div>\n'
+                    f'<span class="de">{de}</span></a>\n' + SHEET.format(n=n, nb=nb) + frac_card(nm, sem) + '</div>\n'
                     + (lessons_html(fn, st['lessons']) if st else ''))
+    if sem == 1: body.append(FRAC_REVIEW)
     body.append('<h2>📎 함께 쓰는 자료</h2>\n<div class="grid">\n'
                 f'<a class="card" href="{GUIDE}"><span class="tag" style="background:#6A4FC9">📋 교사용</span><span class="nm">📖 전체 안내서</span><span class="de">구성·차시 목록·설치·인쇄 안내(글 파일)</span></a>\n'
                 '<a class="card" href="Code.gs"><span class="tag" style="background:#6A4FC9">📋 교사용</span><span class="nm">⚙️ Code.gs</span><span class="de">학생 기록을 구글 시트에 모으는 앱스 스크립트</span></a>\n'

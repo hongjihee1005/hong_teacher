@@ -59,6 +59,7 @@ def rooms():
         for h, n in _cards(f'project/{folder}/index.html'):
             r = posixpath.normpath(posixpath.join(folder, h)); full = posixpath.normpath(posixpath.join('project', r))
             if full.endswith('/index.html') and full[:-len('/index.html')] in EXTRA: sub.append(('', n)); continue   # 함께 넣는 폴더(예: 쉬는 시간 판 놀이)를 가리키는 카드
+            if not full.startswith('project/'): sub.append(('', n)); continue   # 기타 밖 자료(예: 차근차근 분수 grade3/math/fraction/, 2026-12-22)는 원래 자료실 주소로 둠
             sub.append((r[:-len('/index.html')] if r.endswith('/index.html') and not r.startswith('..') else None, n))
         if sub and all(f is not None for f, _ in sub) and any(sub_f for sub_f, _ in sub) and depth < 3:
             COLLECT.append(folder)

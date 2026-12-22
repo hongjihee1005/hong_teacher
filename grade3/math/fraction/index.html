@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차근차근 분수 · 초등교사 홍지희</title>
+<meta name="claude:search" content="교실 TV에 띄워 쓰는 초등 3학년 분수 수업 화면입니다. 시작하기를 누르면 선생님과 학생 캐릭터가 녹음된 목소리와 자막으로 설명하고, 알아보기·함께 해요·혼자 해요 세 단계로 원과 막대 그림을 보며 몇 분의 몇인지 말해 봅니다. 이전·재생·다음 단추로 장면을 넘기고, 혼자 해요 12문항은 생각할 시간 막대가 줄어든 뒤 답이 나옵니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dfeefc;--ink:#1d2433;--accent:#f2694a;--empty:#eef1f6;--bar:#3e2f25;--gold:#ffc23d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Gowun Dodum",sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:#fff;container-type:inline-size;overflow:hidden;box-shadow:0 10px 40px #0002}
+.top{position:absolute;inset:1.4cqi 1.8cqi auto 1.8cqi;display:flex;gap:.9cqi;align-items:center;z-index:3}
+.grp{display:flex;align-items:center;gap:.5cqi;background:#fff;border-radius:1.3cqi;padding:.4cqi;box-shadow:0 .4cqi 1.4cqi #4a342622,0 0 0 .15cqi #f1e6d6}
+.ctl{width:3.4cqi;height:3.4cqi;border:0;border-radius:50%;background:#e3f2ea;color:#2f6b4f;display:grid;place-items:center;transition:transform .15s,background .15s}
+.ctl:hover:not(:disabled){transform:translateY(-.15cqi);background:#d2ebde}
+.ctl:active:not(:disabled){transform:scale(.94)}
+.ctl.play{width:4.2cqi;height:4.2cqi;background:#f58a9b;color:#fff;box-shadow:0 .25cqi 0 #d9667a}
+.ctl.play:hover:not(:disabled){background:#f47b8e}
+.ctl.solo{background:#fff;color:#7a5a46;box-shadow:0 .4cqi 1.4cqi #4a342622,0 0 0 .15cqi #f1e6d6}
+.ctl.solo:hover{background:#fff7ef}
+.ctl:disabled{opacity:.35;cursor:default}
+.ctl svg{width:1.6cqi;height:1.6cqi}
+.ctl.play svg{width:1.9cqi;height:1.9cqi}
+.ctl:focus-visible,.go:focus-visible,.ls button:focus-visible,.sem button:focus-visible{outline:.4cqi solid #2563eb;outline-offset:.3cqi}
+.steps{display:flex;align-items:center;gap:.4cqi;margin-left:1cqi;background:#fbf6ee;border-radius:1.6cqi;padding:.35cqi;font:1.25cqi "Jua";color:#b3a493}
+.steps span{display:flex;align-items:center;gap:.5cqi;padding:.45cqi 1cqi .45cqi .5cqi;border-radius:.9cqi}
+.steps span::before{content:attr(data-n);display:grid;place-items:center;width:1.8cqi;height:1.8cqi;border-radius:50%;background:#efe5d6;color:#b3a493;font-size:1cqi}
+.steps span.on{background:#fff;color:#4a3426;box-shadow:0 .2cqi .8cqi #4a342618}.steps span.on::before{background:#f58a9b;color:#fff}
+.steps span.done{color:#7a9a86}.steps span.done::before{content:"✓";background:#cfe9da;color:#2f6b4f}
+.steps i{display:none}
+.count{margin-left:auto;font:1.5cqi "Jua";color:#2b3548}
+.count b{font-weight:400;color:#e5677c}
+.prog{position:absolute;left:0;right:0;bottom:12cqi;height:.4cqi;background:#00000010;z-index:2}
+.prog div{height:100%;background:#f58a9b;width:0;transition:width .3s}
+.set{position:absolute;top:8cqi;right:2.2cqi;z-index:8;background:#fff;border-radius:1.4cqi;box-shadow:0 8px 30px #0003;padding:2cqi;display:none;flex-direction:column;gap:1.2cqi;width:34cqi;font-size:1.7cqi}
+.set.on{display:flex}.set select,.set button{font:16px "Gowun Dodum";padding:8px;border-radius:8px;border:1px solid #c9d2e0;background:#fff}
+.set p{margin:0;color:#5b6475;font-size:1.4cqi}
+.timer{position:absolute;top:0;left:0;height:.7cqi;background:#2563eb;width:0;z-index:4}
+.board{position:absolute;inset:8cqi 4cqi 16cqi;display:flex;align-items:center;justify-content:center;gap:6cqi}
+.board svg.shape{height:100%;max-width:55%}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font:9cqi/1 "Jua";color:var(--ink);opacity:0;transform:translateY(1cqi);transition:.4s}
+.frac.on{opacity:1;transform:none}
+.frac i{display:block;width:120%;height:.7cqi;background:var(--ink);margin:1.4cqi 0;border-radius:1cqi}
+.frac small{font:2.4cqi "Gowun Dodum";margin-top:2cqi;color:#5b6475}
+.side{display:flex;flex-direction:column;gap:2cqi;font-size:2.6cqi}
+.side b{font-family:"Jua";font-weight:400}
+.tag{padding:1cqi 2cqi;border-radius:1.2cqi;background:#fff3ef;border:.25cqi solid var(--accent)}
+.tag.blue{background:#eef4ff;border-color:#3b82f6}
+.bad{font:3cqi "Jua";color:#c0392b}
+.sub{position:absolute;left:0;right:0;bottom:0;height:12cqi;background:var(--bar);color:#fff;display:flex;align-items:center;padding-left:17cqi;padding-right:3cqi;font-size:2.9cqi;z-index:2}
+.sub b{font-weight:400;font-family:"Jua";color:var(--gold);margin-right:1cqi;white-space:nowrap}
+.who{position:absolute;left:2.5cqi;bottom:0;width:13cqi;height:15cqi;z-index:3}
+.who img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;position:absolute;bottom:1.5cqi;filter:drop-shadow(0 .4cqi .8cqi #0004)}
+.title{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:4.5cqi/1.3 "Jua";color:#2a4a72;background:linear-gradient(#fff,#f3f8ff)}
+.title small{display:block;font:2.4cqi "Gowun Dodum";color:#5b6475;margin-top:1.5cqi}
+.modal{position:absolute;inset:0;background:#1d243399;backdrop-filter:blur(6px);display:grid;place-items:center;z-index:9}
+.card{background:#fff;border-radius:2cqi;padding:3.5cqi 4cqi;width:42cqi;display:flex;flex-direction:column;gap:1.2cqi}
+.brand{display:flex;align-items:center;gap:1.2cqi;font:2cqi "Jua";color:#2a4a72}
+.brand .logo{width:5cqi;height:5cqi}
+.card h1{margin:0;font:3cqi/1.25 "Jua";font-weight:400}
+.card p{margin:0;font-size:1.8cqi;color:#5b6475}
+.go{margin-top:1.5cqi;padding:1.6cqi;border:0;border-radius:1.2cqi;background:#2563eb;color:#fff;font:2.4cqi "Jua"}
+.warn{text-align:center;color:#b42318!important}
+.rot{display:none;position:fixed;inset:auto 0 0;padding:10px;text-align:center;font-size:14px;background:#1f2a3c;color:#fff}
+@media (orientation:portrait) and (max-width:700px){.rot{display:block}}
+</style>
+
+<main class="stage" id="stage" data-ctl="F" data-card="3">
+  <div class="timer" id="timer"></div>
+  <div class="top">
+    <button class="ctl solo" id="home" aria-label="차시 목록으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><em>목록</em></button>
+    <div class="grp">
+      <button class="ctl" id="prev" aria-label="이전 장면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 5l-7 7 7 7"/></svg><em>이전</em></button>
+      <button class="ctl play" id="play" aria-label="재생 또는 멈춤"></button>
+      <button class="ctl" id="next" aria-label="다음 장면"><em>다음</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="steps" id="steps"><span data-n="1">알아보기</span><i></i><span data-n="2">함께 해요</span><i></i><span data-n="3">혼자 해요</span></div>
+    <span class="count" id="count"></span>
+    <button class="ctl solo" id="gear" aria-label="말 빠르기 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><em>빠르기</em></button>
+  </div>
+  <div class="prog"><div id="prog"></div></div>
+  <div class="board" id="board"></div>
+  <div class="who" id="who"></div>
+  <div class="sub" id="sub"></div>
+
+  <div class="set" id="set">
+    <b style="font-family:Jua;font-weight:400">말 빠르기</b>
+    <select id="rsel" aria-label="말 빠르기"><option value="0.9">천천히</option><option value="1">보통</option><option value="1.1">빠르게</option></select>
+  </div>
+  <section class="menu" id="menu">
+    <header class="mh">
+      <img src="img/teacher.png" alt="초등교사 홍지희 로고">
+      <div><p>초등교사 홍지희와 함께하는</p><h1>차근차근 분수</h1></div>
+      <div class="sem" id="sem" role="tablist" aria-label="학기"></div>
+    </header>
+    <ol class="ls" id="ls"></ol>
+    <footer class="mf"><p class="hint">스피커 소리를 켜고, 배움을 누르면 바로 시작해요.</p>
+      <nav class="mfn"><a id="hj-home" href="../../../index.html">홈</a><a class="tolist" href="../index.html">3학년 수학방</a><a href="../../../grade4/math/index.html">4학년 수학방</a></nav>
+      <p class="hj-contact">만든 사람: 초등교사 홍지희 · <a href="mailto:hongjihee1005@gmail.com">hongjihee1005@gmail.com</a> · <a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener">유튜브 @hongjihee1005</a></p></footer>
+  </section>
+</main>
+<style>
+.menu[hidden]{display:none}
+.menu .mf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6cqi 2cqi}
+.menu .mf .hint{margin:0}
+.mfn{display:flex;gap:1.4cqi}
+.mfn a,.menu .hj-contact a{color:#6b5848;text-decoration:none;border-bottom:1px solid #d9c8b3}
+.mfn a{font-size:1.5cqi;padding:.3cqi 0}
+.menu .hj-contact{margin:0;width:100%;text-align:right;font-size:1.25cqi;color:#8a7766}
+
+.eqw{gap:2.4cqi}
+.eqpic{width:60%;display:flex;justify-content:center;max-height:22cqi}
+.eqpic svg.shape{height:auto!important;width:100%;max-height:22cqi}
+.eqpic .multi{height:auto;max-width:none;width:100%}
+.eqpic .multi.bars{width:52%;gap:1cqi}
+.row.eq{gap:2.2cqi;align-items:center}
+.row.eq .frac{font-size:5.4cqi}
+.op{font:6cqi "Jua";color:#7a5a46}
+.eqa{display:flex;align-items:center;gap:2.2cqi;opacity:0;transition:.4s}
+.eqa.on{opacity:1}
+.eqa .frac{color:#e5677c}
+
+.frac .fc{display:inline-flex;flex-direction:column;align-items:center}
+.frac .fr1{display:inline-flex;align-items:center;gap:1.4cqi}
+.frac .wh{font-weight:400}
+.frac.ans{font-size:7cqi;color:#e5677c}
+.note.big{font-size:3.4cqi;background:#ffe9ee;color:#c4475f}
+.multi{display:flex;align-items:center;justify-content:center;gap:2cqi;height:55%;max-width:62%}
+.multi svg.shape{height:100%!important;width:auto;max-width:none;flex:0 1 auto;min-width:0}
+.multi.bars{flex-direction:column;height:auto;width:46%;gap:1.4cqi}
+.multi.bars svg.shape{width:100%;height:auto!important}
+.board .sign{font-size:7cqi}
+
+.cmp{display:flex;flex-direction:column;align-items:center;gap:3cqi;width:100%}
+.cmp .row{display:flex;align-items:center;justify-content:center;gap:5cqi;width:100%}
+.it{display:flex;flex-direction:column;align-items:center;gap:2cqi;width:30cqi}
+.three .it{width:24cqi}
+.it svg.shape{width:100%;height:auto!important;max-width:none;max-height:20cqi}
+.it .frac{font-size:6.5cqi}.it .frac i{margin:.9cqi 0}
+.bare .it{width:14cqi}.bare .frac{font-size:10cqi}
+.sign{font:9cqi "Jua";color:#b8ad9f;width:9cqi;text-align:center;transition:.3s}
+.sign.on{color:#e5677c;transform:scale(1.1)}
+.note,.ord{opacity:0;transition:.4s;font:2.6cqi "Jua";color:#4a3426;background:#fff4d6;border-radius:1.2cqi;padding:1cqi 2.4cqi}
+.note.on,.ord.on{opacity:1}
+.ord{font-size:3cqi;background:#ffe9ee}
+
+.ctl em{display:none;font-style:normal}
+/* 조작 단추 D: 아이콘만 */
+.stage[data-ctl=D] .grp{background:none;box-shadow:none;padding:0;gap:.4cqi}
+.stage[data-ctl=D] .ctl,.stage[data-ctl=D] .ctl.solo{background:none;box-shadow:none;color:#7a5a46;border-radius:.8cqi}
+.stage[data-ctl=D] .ctl:hover:not(:disabled){background:#f5eee3;transform:none}
+.stage[data-ctl=D] .ctl.play{background:#fff;color:#f06d84;box-shadow:inset 0 0 0 .22cqi #f58a9b;border-radius:50%}
+.stage[data-ctl=D] #home{margin-right:.6cqi;position:relative}
+.stage[data-ctl=D] #home::after{content:"";position:absolute;right:-.9cqi;top:25%;height:50%;width:.12cqi;background:#e7dccb}
+/* 조작 단추 F: 글자 함께 */
+.stage[data-ctl=F] .grp{background:none;box-shadow:none;padding:0;gap:.5cqi}
+.stage[data-ctl=F] .ctl,.stage[data-ctl=F] .ctl.solo{width:auto;height:2.7cqi;padding:0 .85cqi;gap:.4cqi;display:flex;border-radius:.65cqi;background:#f5eee3;color:#5a4334;box-shadow:none;font:1.05cqi "Jua"}
+.stage[data-ctl=F] .ctl em{display:inline}
+.stage[data-ctl=F] .ctl:hover:not(:disabled){background:#efe4d4;transform:none}
+.stage[data-ctl=F] .ctl.play{background:#f58a9b;color:#fff;box-shadow:none;min-width:6cqi;justify-content:center}
+.stage[data-ctl=F] .ctl svg{width:1.05cqi;height:1.05cqi}
+.stage[data-ctl=F] .ctl.play:hover{background:#f27a8f}
+.stage[data-ctl=F] .grp{gap:.4cqi}
+.stage[data-ctl=F] .top{gap:.6cqi}
+.stage[data-ctl=F] .steps{font-size:1.05cqi;padding:.25cqi;border-radius:.75cqi}
+.stage[data-ctl=F] .steps span{padding:.35cqi .8cqi .35cqi .4cqi;border-radius:.6cqi;gap:.4cqi}
+.stage[data-ctl=F] .steps span::before{width:1.5cqi;height:1.5cqi;font-size:.85cqi}
+.stage[data-ctl=F] .count{font-size:1.25cqi}
+/* 차시 카드 3: 번호 동그라미 목록 */
+.stage[data-card="3"] .ls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7cqi 1.4cqi}
+.stage[data-card="3"] .ls button{min-height:0;flex-direction:row;align-items:center;gap:1cqi;padding:.7cqi 1.2cqi .7cqi .8cqi;border-radius:1cqi;box-shadow:0 0 0 .15cqi #efe2cf;font-size:1.3cqi}
+.stage[data-card="3"] .ls button:not(:disabled):hover{box-shadow:0 0 0 .2cqi var(--c1);transform:none}
+.stage[data-card="3"] .ls button::after{display:none}
+.stage[data-card="3"] .ls b{flex:none;width:2.6cqi;height:2.6cqi;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-size:1.3cqi}
+.stage[data-card="3"] .ls b::before{content:none}
+.stage[data-card="3"] .ls button:disabled b{background:#efe5d6;color:#bfb09c}
+.stage[data-card="3"] .ls span:not(.go2){flex:1}
+.stage[data-card="3"] .ls small,.stage[data-card="3"] .ls .go2{margin:0}
+.menu{position:absolute;inset:0;z-index:9;background:#fbf6ee;display:grid;grid-template-rows:auto 1fr auto;padding:2.4cqi 4cqi 1.6cqi;gap:1.6cqi}
+.mh{display:flex;align-items:center;gap:2cqi}
+.mh img{width:6.5cqi;height:6.5cqi;border-radius:50%;box-shadow:0 .5cqi 1.5cqi #0002}
+.mh p{margin:0;font-size:1.3cqi;color:#7a6a5c}
+.mh h1{margin:0;font:3.2cqi/1.1 "Jua";font-weight:400;color:#4a3426}
+.sem{margin-left:auto;display:flex;background:#efe5d6;border-radius:.9cqi;padding:.35cqi}
+.sem button{border:0;background:none;padding:.6cqi 1.6cqi;border-radius:.7cqi;font:1.4cqi "Jua";color:#7a6a5c}
+.sem button[aria-selected=true]{background:#fff;color:#4a3426;box-shadow:0 .2cqi .6cqi #0001}
+.sem button:not([aria-selected=true]):hover{color:#4a3426}
+.ls{list-style:none;margin:0;padding:.6cqi;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1cqi;align-content:start;overflow:auto}
+.ls button{position:relative;width:100%;height:100%;min-height:7cqi;display:flex;flex-direction:column;align-items:flex-start;gap:.4cqi;text-align:left;border:0;background:#fff;border-radius:1.1cqi;padding:.9cqi 1.1cqi 1cqi;font:1.25cqi/1.35 "Gowun Dodum";color:#3b2d22;box-shadow:0 .3cqi 0 var(--c2),0 .5cqi 1.2cqi #4a342614;transition:transform .15s}
+.ls button::after{content:"";position:absolute;top:1cqi;right:1cqi;width:1.1cqi;height:1.1cqi;border-radius:50%;background:var(--c1);opacity:.55}
+.ls button:hover:not(:disabled){transform:translateY(-.3cqi)}
+.ls b{font:1.6cqi "Jua";font-weight:400;color:var(--c3)}
+.ls b::before{content:"배움 "}
+.ls button:disabled{cursor:default;color:#b0a291;background:#fdfaf5;box-shadow:0 0 0 .15cqi #efe5d6}
+.ls button:disabled::after{display:none}
+.ls button:disabled b{color:#cbbda9}
+.ls small{display:inline-block;margin-top:auto;font-size:1cqi;color:#b5a593;background:#f5eee3;border-radius:.6cqi;padding:.2cqi .8cqi}
+.ls .go2{margin-top:auto;font:1.05cqi "Jua";color:#fff;background:var(--c3);border-radius:.6cqi;padding:.3cqi 1cqi}
+.hint{margin:0;text-align:center;font-size:1.25cqi;color:#b42318}
+</style>
+<p class="rot">교실 TV나 태블릿은 가로 화면으로 보면 가장 좋아요.</p>
+
+<script>
+{
+let SETS={};
+let SCENES=[];
+const PIC={'선생님':'img/teacher.png','여학생':'img/girl.png','남학생':'img/boy.png'};
+const SHOW={'선생님':'선생님','여학생':'학생','남학생':'학생'};
+const LESSONS={"3-1": ["분수 알아보기와 나타내기 (1)", "분수 알아보기와 나타내기 (2)", "분수 알아보기와 나타내기 (3)", "단위분수 알아보기 (1)", "단위분수 알아보기 (2)", "단위분수 알아보기 (3)", "단위분수 알아보기 (4)", "분수의 크기 비교하기 (1)", "분수의 크기 비교하기 (2)", "분수의 크기 비교하기 (3)", "분수의 크기 비교하기 (4)", "분수의 크기 비교하기 (5)"], "3-2": ["전체 중 몇 개인지 분수로 나타내기 (1)", "전체 중 몇 개인지 분수로 나타내기 (2)", "몇 개 중에 몇 개인지 분수로 알아보기 (1)", "몇 개 중에 몇 개인지 분수로 알아보기 (2)", "몇 개 중에 몇 개인지 분수로 알아보기 (3)", "몇 개 중에 몇 개인지 분수로 알아보기 (4)", "길이를 분수로 나타내기 (1)", "길이를 분수로 나타내기 (2)", "진분수 알아보기", "가분수 알아보기 (1)", "가분수 알아보기 (2)", "가분수 알아보기 (3)", "1이 되는 분수 알아보기", "가분수를 대분수로 바꾸기 (1)", "가분수를 대분수로 바꾸기 (2)", "대분수를 가분수로 바꾸기 (1)", "대분수를 가분수로 바꾸기 (2)", "분수의 크기 비교 (1)", "분수의 크기 비교 (2)", "분수의 크기 비교 (3)", "분수의 크기 비교 (4)", "분수의 크기 비교 (5)"], "4-2": ["진분수의 덧셈 (1)", "진분수의 덧셈 (2)", "진분수의 뺄셈 (1)", "진분수의 뺄셈 (2)", "진분수의 뺄셈 (3)", "합이 1보다 큰 진분수의 덧셈 (1)", "합이 1보다 큰 진분수의 덧셈 (2)", "대분수의 덧셈 (1)", "가분수를 대분수로 바꾸기 (1)", "가분수를 대분수로 바꾸기 (2)", "가분수를 대분수로 바꾸기 (3)", "가분수를 대분수로 바꾸기 (4)", "가분수를 대분수로 바꾸기 (5)", "대분수의 덧셈 (2)", "대분수의 덧셈 (3)", "대분수를 가분수로 바꾸기 (1)", "대분수를 가분수로 바꾸기 (2)", "대분수의 뺄셈 (1)", "대분수의 뺄셈 (2)", "자연수와 분수의 뺄셈", "대분수의 뺄셈 (3)", "대분수의 뺄셈 (4)", "대분수의 뺄셈 (5)", "대분수의 뺄셈 (6)"]};
+const READY={'3-1':[1,2,3,4,5,6,7,8,9,10,11,12],'3-2':Array.from({length:22},(_,i)=>i+1),'4-2':Array.from({length:24},(_,i)=>i+1)};
+const $=id=>document.getElementById(id);
+
+/* 그림 */
+const FILL='#f2694a',EMPTY='#eef1f6',LINE='#ffffff',EDGE='#c9d2e0';
+function sector(cx,cy,r,a0,a1,fill){
+ const p=a=>[cx+r*Math.cos((a-90)*Math.PI/180),cy+r*Math.sin((a-90)*Math.PI/180)];
+ const [x0,y0]=p(a0),[x1,y1]=p(a1),large=a1-a0>180?1:0;
+ return `<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1} Z" fill="${fill}" stroke="${LINE}" stroke-width="3"/>`;
+}
+const REST='#7ccfa5';
+function fl(sh,i){const on=sh.on.includes(i);
+ if(sh.rm&&sh.rm.includes(i))return FILL+'" class="rm2';
+ if(sh.on2&&sh.on2.includes(i))return EMPTY+'" class="p2';
+ if(sh.paint&&on)return EMPTY+'" class="pf" style="--d:'+(sh.on.indexOf(i)*0.35)+'s';
+ if(sh.rest&&!on)return EMPTY+'" class="rs';
+ return on?FILL:EMPTY}
+function drawShape(sh){
+ if(sh.type==='groups'){
+  const per=sh.per,cols=per<=3?per:Math.ceil(per/2),rows=Math.ceil(per/cols),D=26,P=10;
+  const bw=cols*D+P*2,bh=rows*D+P*2,perRow=sh.g>6?Math.ceil(sh.g/2):sh.g,gap=14;
+  const W=perRow*(bw+gap)-gap+8,H=Math.ceil(sh.g/perRow)*(bh+gap)-gap+8;let o='';
+  for(let g=0;g<sh.g;g++){const x=4+(g%perRow)*(bw+gap),y=4+Math.floor(g/perRow)*(bh+gap),on=sh.on.includes(g);
+   o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${on&&!sh.paint?'#fff0ec':'#fff'}" stroke="${on&&!sh.paint?'#f2a08e':'#d6dce6'}" stroke-width="2.5" stroke-dasharray="${on?'':'6 5'}"/>`;
+   for(let d=0;d<per;d++){const cx=x+P+D/2+(d%cols)*D,cy=y+P+D/2+Math.floor(d/cols)*D;
+    o+=on&&sh.paint?`<circle cx="${cx}" cy="${cy}" r="9.5" fill="#b8c4d6" class="pf" style="--d:${sh.on.indexOf(g)*.35}s"/>`:`<circle cx="${cx}" cy="${cy}" r="9.5" fill="${on?FILL:'#b8c4d6'}"/>`}}
+  return `<svg class="shape" viewBox="0 0 ${W} ${H}" style="height:${H>W*.45?75:Math.max(28,H/W*100)}%;max-width:62%">${o}</svg>`;
+ }
+ if(sh.type==='tape'){const w=560/sh.g;let o='';
+  for(let i=0;i<sh.g;i++)o+=`<rect x="${20+i*w}" y="20" width="${w}" height="70" fill="${fl(sh,i)}" stroke="${EDGE}" stroke-width="3"/>`;
+  o+=`<text x="20" y="125" text-anchor="middle" font-size="22" fill="#5b6475">0</text><text x="580" y="125" text-anchor="middle" font-size="22" fill="#5b6475">${sh.len}cm</text>`;
+  return `<svg class="shape" viewBox="0 0 600 140" style="height:34%;max-width:60%">${o}</svg>`;
+ }
+ if(sh.type==='multi'){let o='',i0=0;
+  for(let u=0;u<sh.units;u++){const on=[],on2=[],rm=[];for(let j=0;j<sh.n;j++){const g=i0+j;if(g<sh.k)on.push(j);else if(g<sh.k+(sh.k2||0))on2.push(j);if(sh.rm&&g<sh.k&&g>=sh.k-sh.rm)rm.push(j)}
+   const sub={type:sh.base==='bar'?'bar':'circle',n:sh.n,on,on2,rm,paint:sh.paint};
+   o+=drawShape(sub);i0+=sh.n}
+  return `<div class="multi${sh.base==='bar'?' bars':''}" style="--u:${sh.units}">${o}</div>`;
+ }
+ if(sh.type==='circle'){const st=360/sh.n;
+  return `<svg class="shape" viewBox="0 0 300 300"><circle cx="150" cy="150" r="132" fill="none" stroke="${EDGE}" stroke-width="2"/>${[...Array(sh.n)].map((_,i)=>sector(150,150,130,i*st,(i+1)*st,fl(sh,i))).join('')}</svg>`}
+ if(sh.type==='uneven')return `<svg class="shape" viewBox="0 0 300 300">${[[0,200],[200,290],[290,360]].map(([a,b],i)=>sector(150,150,130,a,b,i===0?FILL:EMPTY)).join('')}</svg>`;
+ if(sh.type==='bar'){const w=440/sh.n;
+  return `<svg class="shape" viewBox="0 0 460 120" style="height:30%">${[...Array(sh.n)].map((_,i)=>`<rect x="${10+i*w}" y="10" width="${w}" height="100" fill="${fl(sh,i)}" stroke="${EDGE}" stroke-width="3"/>`).join('')}</svg>`}
+ const cw=Math.min(380/sh.c,260/sh.r),W=sh.c*cw+20,H=sh.r*cw+20;let s='';
+ for(let r=0;r<sh.r;r++)for(let c=0;c<sh.c;c++){const i=r*sh.c+c;s+=`<rect x="${10+c*cw}" y="${10+r*cw}" width="${cw}" height="${cw}" rx="4" fill="${fl(sh,i)}" stroke="${EDGE}" stroke-width="3"/>`}
+ return `<svg class="shape" viewBox="0 0 ${W} ${H}" style="height:${sh.r===1?45:80}%">${s}</svg>`;
+}
+
+/* 상태 */
+let si=0,li=0,playing=false,token=0,timers=[],rate=1;
+try{rate=+localStorage.getItem('fr_rate2')||1}catch(e){}
+const audio=new Audio();audio.preload='auto';
+const icPlay='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><em>재생</em>';
+const icPause='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><em>멈춤</em>';
+
+function clearAll(){token++;timers.forEach(clearTimeout);timers=[];audio.onerror=null;try{audio.pause()}catch(e){}
+ const t=$('timer');t.style.transition='none';t.style.width='0'}
+function later(fn,ms){const k=token;timers.push(setTimeout(()=>{if(k===token)fn()},ms))}
+
+const WA=w=>[1,3,6,7,8,10].includes(+w%10===0?10:+w%10)?'과':'와';
+function fracBox(f,id,on,read){
+ if(typeof f==='string'||(f[0]===0&&f[2]))return `<div class="frac${on?' on':''}"${id?` id="${id}"`:''}><span class="fr1"><b class="wh">${typeof f==='string'?f:f[2]}</b></span></div>`;
+ const core=`<span class="fc"><span>${f[0]}</span><i></i><span>${f[1]}</span></span>`;
+ const rd=read?`<small>${f[2]?f[2]+WA(f[2])+' ':''}${f[1]}분의 ${f[0]}</small>`:'';
+ return `<div class="frac${on?' on':''}${f[2]?' mx':''}"${id?` id="${id}"`:''}><span class="fr1">${f[2]?`<b class="wh">${f[2]}</b>`:''}${core}</span>${rd}</div>`;
+}
+function renderScene(){
+ const sc=SCENES[si];
+ [...$('steps').querySelectorAll('span')].forEach((e,i)=>{e.className=i+1===sc.stage?'on':i+1<sc.stage?'done':''});
+ $('count').innerHTML=sc.num?`<b>${sc.num}</b> / 12`:'';
+ $('prog').style.width=(si/(SCENES.length-1)*100)+'%';
+ $('prev').disabled=si===0;
+ const b=$('board');
+ if(sc.title){b.innerHTML=`<div class="title"><div>${sc.title}</div></div>`;return}
+ const note=sc.note||sc.ans2;
+ const noteH=note?`<div class="note${sc.ans2?' big':''}" id="note">${note}</div>`:'';
+ const ans3H=sc.ans3?`<div class="sign" id="sign" data-s="=">?</div>${fracBox(sc.ans3,'frac3')}`:'';
+ if(sc.eq){
+  const it=x=>typeof x==='string'&&/^[+\-=]$/.test(x)?`<span class="op">${x==='-'?'−':x}</span>`:fracBox(x,null,true);
+  b.innerHTML=`<div class="cmp eqw">${sc.shape?`<div class="eqpic">${drawShape(sc.shape)}</div>`:''}<div class="row eq">${sc.eq.lhs.map(it).join('')}<span class="op">=</span><span class="eqa" id="eqa">${sc.eq.rhs.map(it).join('')}</span></div>${noteH}</div>`;
+  return;
+ }
+ if(sc.pair||sc.list){
+  const L=sc.pair||sc.list;
+  const items=L.map(x=>`<div class="it">${x.shape?drawShape(x.shape):''}${fracBox(x.frac,null,true)}</div>`);
+  let mid=sc.list?items.join(''):L.length===1?items[0]+ans3H:`${items[0]}<div class="sign" id="sign" data-s="${sc.sign}">?</div>${items[1]}`;
+  b.innerHTML=`<div class="cmp${sc.list?' three':''}${!L[0].shape?' bare':''}"><div class="row">${mid}</div>${sc.ordtxt?`<div class="ord" id="ord">${sc.ordtxt}</div>`:''}${noteH}</div>`;
+  return;
+ }
+ let h=drawShape(sc.shape);
+ if(sc.bad===true)h+=`<div class="side"><span class="bad">똑같이 나누지 않았어요</span><span>크기가 다르면 분수로 나타낼 수 없어요.</span></div>`;
+ if(sc.frac){const [k,n]=sc.frac;
+  h+=fracBox(sc.frac,'frac',false,true);
+  if(sc.parts)h+=`<div class="side" id="parts" style="opacity:0;transition:.4s"><span class="tag"><b>분자</b> ${k} : 색칠한 부분의 수</span><span class="tag blue"><b>분모</b> ${n} : 전체를 똑같이 나눈 수</span></div>`;
+ }
+ if(sc.ans)h+=`<div class="frac ans" id="frac2"><span>${sc.ans}</span></div>`;
+ h+=ans3H;
+ if(typeof sc.bad==='string')h+=`<div class="side" id="note2" style="opacity:0;transition:.4s"><span class="bad">${sc.bad}</span></div>`;
+ if(note)h+=`<div class="side">${noteH}</div>`;
+ b.innerHTML=h;
+ if(sc.fracOn)requestAnimationFrame(()=>{const f=$('frac');if(f)f.classList.add('on')});
+}
+function reveal(){document.querySelectorAll('.pf').forEach(e=>{e.style.transition='fill .35s '+e.style.getPropertyValue('--d');e.setAttribute('fill',FILL)});document.querySelectorAll('.p2').forEach(e=>{e.style.transition='fill .4s';e.setAttribute('fill','#7ccfa5')});document.querySelectorAll('.rm2').forEach(e=>{e.style.transition='fill .4s';e.setAttribute('fill','#fbe1da')});const ea=$('eqa');if(ea)ea.classList.add('on');document.querySelectorAll('.rs').forEach(e=>{e.style.transition='fill .4s';e.setAttribute('fill',REST)});['frac','frac2','frac3'].forEach(i=>{const e=$(i);if(e)e.classList.add('on')});const p=$('parts');if(p)p.style.opacity=1;['note','ord'].forEach(i=>{const e=$(i);if(e)e.classList.add('on')});const n2=$('note2');if(n2)n2.style.opacity=1;const sg=$('sign');if(sg){sg.textContent=sg.dataset.s;sg.classList.add('on')}}
+function setSpeaker(who,text){
+ if(!who){$('sub').innerHTML='';$('who').innerHTML='';return}
+ $('who').innerHTML=`<img src="${PIC[who]}" alt="${SHOW[who]}">`;
+ const s=document.createElement('span');s.textContent=text;
+ $('sub').innerHTML=`<b>${SHOW[who]}:</b>`;$('sub').append(s);
+}
+function runLine(){
+ const ln=SCENES[si].lines[li];
+ if(!ln){nextScene();return}
+ if(ln.act==='timer'){
+  const t=$('timer');t.style.transition='none';t.style.width='100%';void t.offsetWidth;
+  t.style.transition=`width ${ln.arg}s linear`;t.style.width='0';
+  later(()=>{li++;runLine()},ln.arg*1000);return;
+ }
+ setSpeaker(ln.who,ln.text);
+ if(ln.act==='reveal')reveal();
+ if(!playing)return;
+ const k=token;let fired=false;
+ const done=()=>{if(fired||k!==token)return;fired=true;later(()=>{li++;runLine()},450)};
+ const fb=()=>later(done,Math.max(1800,ln.text.length*160));
+ const go=()=>{try{audio.currentTime=ln.t}catch(e){}audio.playbackRate=rate;
+  audio.play().then(()=>{const t0=performance.now();const chk=()=>{if(k!==token||fired)return;if(audio.currentTime>=ln.t+ln.d-0.02||audio.ended||performance.now()-t0>(ln.d/rate)*1000+600){audio.pause();done()}else later(chk,40)};chk()}).catch(fb)};
+ audio.onerror=fb;
+ if(audio.readyState>=1)go();else{audio.addEventListener('loadedmetadata',go,{once:true});audio.load()}
+}
+function goScene(i){
+ clearAll();si=Math.max(0,Math.min(SCENES.length-1,i));li=0;renderScene();
+ const f=SCENES[si].lines[0];
+ if(playing)runLine();else if(f)setSpeaker(f.who,f.text);
+}
+function nextScene(){if(si>=SCENES.length-1){playing=false;updPlay();return}goScene(si+1)}
+function updPlay(){$('play').innerHTML=playing?icPause:icPlay}
+
+let sem='3-1';try{sem=localStorage.getItem('fr_sem')||'3-1'}catch(e){}
+const hashSem=()=>{const h=decodeURIComponent(location.hash.slice(1));return LESSONS[h]?h:null};if(hashSem())sem=hashSem();
+addEventListener('hashchange',()=>{const h=hashSem();if(h){sem=h;playing=false;updPlay();clearAll();$('menu').hidden=false;drawMenu()}});
+function drawMenu(){
+ $('ls').scrollTop=0;
+ $('sem').innerHTML=Object.keys(LESSONS).map(k=>`<button role="tab" aria-selected="${k===sem}" data-s="${k}">${k}학기</button>`).join('');
+ $('ls').innerHTML=LESSONS[sem].map((t,i)=>{const ok=(READY[sem]||[]).includes(i+1);
+  const pal=/단위|진분수 알|1이 되는/.test(t)?['#9fd8bb','#cfe9da','#2f7d5a']:/비교/.test(t)?['#ffd27a','#f6e2b3','#b07a12']:/가분수|대분수/.test(t)?['#b9c8f5','#d9e1fa','#4a62b8']:/덧셈|뺄셈/.test(t)?['#c9b5ef','#e4dafa','#6c4bb4']:['#f7a8b5','#fbd5dc','#d3546b'];
+  return `<li><button ${ok?'':'disabled'} data-n="${i+1}" style="--c1:${pal[0]};--c2:${pal[1]};--c3:${pal[2]}"><b>${i+1}</b><span>${t}</span>${ok?'<span class="go2">시작하기 ▶</span>':'<small>준비 중</small>'}</button></li>`}).join('');
+}
+$('sem').onclick=e=>{const b=e.target.closest('button');if(!b)return;sem=b.dataset.s;try{localStorage.setItem('fr_sem',sem)}catch(_){};drawMenu()};
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||!SETS[sem+'-'+b.dataset.n])return;SCENES=SETS[sem+'-'+b.dataset.n];audio.src='sprites/'+sem+'-'+b.dataset.n+'.mp3';audio.load();$('menu').hidden=true;playing=true;updPlay();goScene(0)};
+$('home').onclick=()=>{playing=false;updPlay();clearAll();$('menu').hidden=false};
+drawMenu();
+$('play').onclick=()=>{playing=!playing;updPlay();clearAll();if(playing)runLine()};
+$('gear').onclick=()=>$('set').classList.toggle('on');
+$('rsel').value=String(rate);
+$('rsel').onchange=e=>{rate=+e.target.value;audio.playbackRate=rate;try{localStorage.setItem('fr_rate2',rate)}catch(_){}};
+$('next').onclick=()=>goScene(si+1);
+$('prev').onclick=()=>goScene(si-1);
+addEventListener('keydown',e=>{
+ if(!$('menu').hidden)return;
+ if(e.key==='ArrowRight')goScene(si+1);
+ else if(e.key==='ArrowLeft')goScene(si-1);
+ else if(e.key===' '){e.preventDefault();$('play').click()}
+});
+updPlay();
+$('ls').style.opacity=.4;
+fetch('scenes.json').then(r=>r.json()).then(d=>{SETS=d;SCENES=SETS['3-1-1'];$('ls').style.opacity=1;renderScene()}).catch(()=>{$('ls').insertAdjacentHTML('beforebegin','<p class="hint">자료를 불러오지 못했어요. 새로 고침해 주세요.</p>')});
+}
+</script>
+</body>
+</html>
