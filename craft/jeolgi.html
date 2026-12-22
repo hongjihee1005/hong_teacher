@@ -119,6 +119,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .jg-lines{margin:0;padding-left:1.2em}
 @media print{#crPrint .cr-pg img{width:210mm;height:297mm;display:block;object-fit:contain}}
 .cr-gcard .cr-gt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 계절별 메뉴 (2026-12-22 선생님: 봄·여름·가을·겨울로 나눠 6개씩) */
+.jg-snav{display:flex;gap:0;margin:0 0 16px;border-bottom:1.5px solid var(--line)}
+.jg-snav a{position:relative;padding:10px 18px 9px;color:var(--soft);font-weight:800;font-size:17px;text-decoration:none}
+.jg-snav a::after{content:"";position:absolute;left:12px;right:12px;bottom:-1.5px;height:3px;border-radius:2px;background:var(--acc);opacity:.85}
+.jg-snav a:hover,.jg-snav a:focus-visible{color:var(--ink);outline:0}
+.jg-seasons{display:flex;flex-direction:column;gap:22px}
+.jg-season{background:var(--paper);border:1.5px solid var(--line);border-top:4px solid var(--acc);border-radius:16px;padding:14px 16px 16px;scroll-margin-top:80px}
+.jg-shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 2px 12px}
+.jg-shead h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:var(--acc)}
+.jg-shead p{margin:0;color:var(--soft);font-size:15px}
+.jg-count{margin-left:auto;font-size:14px;color:var(--soft);font-weight:700}
+.jg-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.jg-tile{display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px 8px 10px;border:1.5px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--acc) 4%,var(--paper));color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.jg-tile:hover,a.jg-tile:focus-visible{border-color:var(--acc);box-shadow:0 8px 18px -12px color-mix(in srgb,var(--acc) 80%,transparent);transform:translateY(-1px);outline:0}
+.jg-tile img,.jg-tile .jg-ph{width:100%;aspect-ratio:210/297;object-fit:cover;display:block;border-radius:8px;border:1px solid var(--line);background:#fff;margin:0 0 4px}
+.jg-tn{display:flex;align-items:baseline;gap:6px}
+.jg-tn b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2}
+.jg-tn i{font-style:normal;color:var(--soft);font-size:14px}
+.jg-td{font-size:13.5px;color:var(--soft);line-height:1.35}
+.jg-tg{font-size:13px;font-weight:800;color:var(--acc)}
+.jg-tile.wait{background:transparent;border-style:dashed}
+.jg-tile.wait .jg-ph{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acc) 7%,var(--paper));border-style:dashed;color:color-mix(in srgb,var(--acc) 45%,var(--paper));font-family:var(--display);font-size:clamp(26px,2.6vw,34px)}
+.jg-tile.wait .jg-tn b{color:var(--soft)}
+.jg-tile.wait .jg-tg{color:var(--soft);font-weight:700}
+.jg-meta{margin:-6px 0 4px;color:var(--soft);font-size:16px}
+.jg-meta b{color:var(--ink);margin-right:6px}
+.jg-help{margin:0 0 14px;font-size:16px}
+#jgOne .cr-gcard{text-decoration:none;color:var(--ink)}
+.jg-pn{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0}
+.jg-pn a{text-decoration:none;color:var(--ink)}
+@media (max-width:1000px){.jg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.jg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jg-season{padding:12px 10px 14px}.jg-snav a{padding:9px 12px 8px;font-size:16px}.jg-count{margin-left:0;width:100%}}
+@media print{.jg-snav,.jg-pn{display:none}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2564,17 +2597,25 @@ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#pz1) body>nav :is(.hj-n
 /* 과학 한 화면 앱 위 막대: 홈·자료 목록·단계 목록·전체 보기 회색 알약 → 글자 단추(크기 그대로) */
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a){background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:10px!important}
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAO0AA8AAAAABhgAAANbAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICoU0hGMBNgIkAxILDAAEIAU4ByAXJBgMG7gECAae59/z+7WTU52kl0wHEJuBMhQfiE85Q9fUf6vc2ob3TAOK/EjawIYVQoXSQcNqpenUpdmxY2wBscEGH1+/gACaPAqQZi3adSOMAvB9AEDpLFlPAAJVAztACvIc831GGCl2YsAQU4yDxEEMiDBTW3bs2JJGTtT3Q+P+t8H6yK+AANCfAw4RBCGMAGkIkIcxc+SoaQJgYAIGhqwH4zYACjCBYkxqB1uYvIlmFaWkYB4mGE70/0Tfh1z6+a/yC4LDbIhGyEqNxYiFWrEIYCC/vgyCifx2PLIbBPF9NAcLgGiQNETfgdSkSeH8ESx1QKFdsYRWKSqsbaUmz507e45EGSLJzGLWnNlZnxMHrDop4r5vWd4jiL13If7A2u24HuLdE/euXnWb+J2hAXdfbt/3Ozv03HfuVMmD7xUk73k3ZnlXLsS6907QvfeOPaj4O1p3n9NTr3qvZ/xNy+o7t7flvS2me1drFLe9/bhOn8yxNVvk/UzPbcfkEHn1G3mz5/ZJ6Ru/Y0V33bIs70Z21LsnktIztU9Sn3ffJdl9r0fv3pZ3JL3P3rf07FUnxT1leSeIH59VNDk2J9ZldyX408BGzHntDnTr9LTTk5877+/c8sAf3SupM+qjh0Z02t+pDr/UIUi/sr2qxyonNkuKNRs4qFmxIm8UkTpdu9YxSZZcrKyNJTVLdP/IX5Hn4fzj5G0n3Fanrxkx73Bai6GdG3aodfOzDoeaNE7o7R6bbHfrlu00dH81s0NDJaSF1Ckj1qTrDhMmdGjZ7KvRcS5Sy9tuHduX98sP7FuxyyAgDWQ13zonnR/7Nu5rjb26/JVxOuOvLr3Gyfr+WHjTydr4uEnSr8vefLPYxk8DxRv3gxUPzxYOdl5xejXVGaczddVeLNt3QrRjl8dTm5mfRrsmPpyp5ic/sdts+7SY/mtylccTZ716sJi5OD/jlYyMVz306Z0/6fhV8OHNh3UbHXw45yEACGDKyuwaE94ZmFjvt7AVBuDTd6uPzGsk8v/pSGHwFSCM0Y79QVOXkhCJtAvjAGX+wCgiMmLkMAiBAPuwOghYZlCAiagIBgnA/quATQJdGM5IpjOOwUyhJ8MZzUhGMQ0TANQnLAZNkvTp4JSoSDEkV3Qpo1fojRXRAAAA) format('woff2');unicode-range:U+1f4cb,U+1f5a8}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAARsAA8AAAAABqwAAAQTAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoZYhkEBNgIkAxALCgAEIAU4ByAXJBgKG4YFUZQsyhSIj9WqTzwekD3gpn8vQAmpuIeKGqEmMncJ2zeR+J//y+n9o7VEFh7b4VqNvYkKMJKoDdoLZApmGImmbgzNPFLp8vZdC6AHgABwsIEdKCklqwgspADwPwAAkHKmtAwyQKaUrQfIrp6RvEYjY6SjL2NIQgyQaUAYECyOpubmpiLOQfd/eft/OsCJ0C9FEHBB3g7AAQoQCKzBN4nLNmCGmpr7mUUGkrDK0DKAufRKBQCGlAuGbpb4JLwEHCuFxzUtSEFgHHT/0/8fUFff/4V+BgGYDoggeBKa0RAQ8Z++DAzo5xgfixXp/wwA8C0LwAQgP4CeAkYDR0yUQVacPcfqsJwWx2qQfKhgRxa8QjxBCLte0PSn2gs1GpVKAyT6tTZuYNo1jtfnFoiYdtREYeHR5rwq4HXs+eXe3bhphIJYdGUyWBAICzDN9DwIjL35ZimUcq+ccq/VvkwfU6dUDn5el212o7kG00YF3X973fp+TBNRAIoeJtQishjhIqpXrlJtNC7YY+Yxv9tUFIUFwjWjEoUjNL011mOamGMaDS3+Z8bJ1M6+JqqS06jCL+O1a8iF15mrxVUP4trTWLlX/MO9pgm8VxMdyoXaBW4fGg12/zflxBflrqyfe3D0jc6vaz4quGrvmeNTWFGfG01OzucCF4vD296IWRK3nO/Jfp28o8Ekr2NgfawweLK6YV9HoNrZL46PSszkw5LjKiuc5QnO6Zllkbl2m3gLeaLzzPZ5LUmlfpe2GCmWm8Rmjy7NqytbW1qxSVb3TlZv/KyoJREr7NKil4bPWXTzcttskkmIf1Kizqld7pnjFFf5bh83S7HkvTVzPQ75uNQYL4odKf9686VK//UNLU2fLA+qe7d/fslFXvAXVPwin6SFL/tXfGM7P143uSRF18p3ns0Sa2W3MntH/axC2fIvLp0UG9utpulZllfPWzz/Svl3y6tyZ3+6vMr61D/j1Q22R0cX7a2/Eyy2RlPmJLMb5w36jSn5/neOKG9EswbLDMqqalIVDsv1Smtrjj0viEmJSS3Ij02NS/nfW+JbUDwr0eSAc3L+gpATF9VMbX9jMVPTu0cWkfpvfURo/O65zfy2AbcPm/20iRc+iq8NqUtwDWmNMfUNLFdlxNv66JW1Dk5PCwuqEsKV9XUdt8eiyqJCJvlQVWJZrZl902CdunmgNnqa9R/J7aUZdEev2M3XXXIjE2siN0fxgXsIgITm5z5e/FWVftSvrDYLAHhXE9yk7p/x3yHFHq1HAFgwjsb/JMZ5EBDMWMcCMqnkCzTDJCoJgJT8YLKBgGsM7CABSRVgoAcM6wToyC0FaEATBtCOGvRCjQa0oAnN6Idkza3vYCaQJYPXVUVSkipcQA4Za0yx/NktQVIAAA==) format('woff2');unicode-range:U+1f33e}</style><!--/hj-emfont--></head><body>
+</style><!--/hj-ctheme--></head><body>
 <main>
 <section id="crPick">
 <h1>🌾 24절기 색칠 도안</h1>
-<p class="sub">절기마다 우리 풍속을 민화 그림체로 그렸어요. 1~6학년 도안이 모두 있으니 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.</p>
+<p class="sub">절기마다 우리 풍속을 민화 그림체로 그렸어요. 계절에서 절기를 누르면 1~6학년 추천 도안이 한꺼번에 나와요.</p>
 <nav class="cr-mnav" aria-label="다른 달 도안"><a href="m3.html">3월</a><a href="m4.html">4월</a><a href="m5.html">5월</a><a href="m6.html">6월</a><a href="m7.html">7월</a><a href="m9.html">9월</a><a href="m10.html">10월</a><a href="m11.html">11월</a><a href="m12.html">12월</a><a href="m1.html">1~2월</a><a href="jeolgi.html" aria-current="page">24절기</a></nav>
-<div class="cr-list" id="crList"></div>
-<p class="jg-more">다른 절기 도안도 차례로 더해질 예정이에요.</p>
+<nav class="jg-snav" id="jgSnav" aria-label="계절로 가기"></nav>
+<div class="jg-seasons" id="crList"></div>
+<p class="jg-more">'준비 중'인 절기 도안도 차례로 더해질 예정이에요.</p>
+</section>
+<section id="jgOne" hidden>
+<div class="cr-bar"><button type="button" class="cr-btn" id="jgBack">← 절기 고르기</button><h2 id="jgName"></h2></div>
+<p class="jg-meta" id="jgMeta"></p>
+<p class="jg-help">반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요. 누르면 크게 보고 인쇄할 수 있어요.</p>
+<div class="cr-row" id="jgRow"></div>
+<nav class="jg-pn" id="jgPn" aria-label="다른 절기"></nav>
 </section>
 <section id="crView" hidden>
-<div class="cr-bar"><button type="button" class="cr-btn" id="crBack">← 절기 고르기</button><h2 id="crName"></h2></div>
+<div class="cr-bar"><button type="button" class="cr-btn" id="crBack">← 학년 추천으로</button><h2 id="crName"></h2></div>
 <div class="cr-view">
 <div class="cr-info" id="crInfo"></div>
 <div>
@@ -2588,8 +2629,12 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>절기마다 우리 풍속을 민화 그림체로 그린 1~6학년 색칠 도안입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
 <div id="crPrint"></div>
-<script>window.JG=[{"id": "j01", "n": 1, "name": "입춘", "season": "봄", "hanja": "立春", "date": "2월 4일 무렵", "lines": {"1": ["입춘은 봄이 시작되는 날이에요.", "대문에 좋은 글을 붙여요."], "2": ["입춘은 24절기 가운데 첫 번째 절기예요.", "대문에 ‘입춘대길’처럼 좋은 뜻의 글을 써 붙였어요.", "이렇게 붙이는 글을 입춘첩이라고 해요."], "3": ["입춘은 첫 번째 절기로 2월 4일 무렵이에요. 봄으로 접어드는 때예요.", "‘입춘대길(立春大吉)’은 입춘을 맞아 크게 좋은 일이 있기를 바라는 글이에요.", "그림 속 매화·참새·기와지붕을 민화처럼 색칠해 보세요."], "4": ["입춘첩은 대문기둥, 대들보, 천장 같은 곳에 붙였어요.", "‘건양다경(建陽多慶)’은 밝은 기운이 들어 좋은 일이 많기를 바라는 글이에요.", "어린아이의 천진한 글씨가 나쁜 기운을 물리친다고 여겨 아이들이 쓰기도 했어요."], "5": ["입춘은 봄으로 접어드는 절기이자 새해를 상징하는 절기로, 2월 4일 무렵이에요.", "집집마다 대문기둥이나 대들보에 좋은 글귀를 써 붙였는데, 이를 입춘첩이라 하고 “입춘 붙인다”고도 했어요.", "오른쪽 빈 입춘첩에 ‘건양다경(建陽多慶)’을 써 보고, 그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["입춘은 태양이 황경 315°에 이르는 날로, 24절기 가운데 첫 번째 절기예요.", "조선 시대 책 『경도잡지』에 ‘입춘대길 건양다경’이 나와요. 대궐 기둥에 붙인 글은 ‘춘첩자’라 했어요.", "보리 뿌리를 뽑아 보고 그해 농사가 잘될지 점치기도 했어요.", "생각해 보기: 새봄을 맞아 우리 집 대문에 붙인다면 어떤 좋은 글을 쓰고 싶나요?"]}, "ord": "첫 번째 절기"}, {"id": "j22", "n": 22, "name": "동지", "season": "겨울", "hanja": "冬至", "date": "12월 22일 무렵", "lines": {"1": ["동지는 밤이 가장 긴 날이에요.", "붉은 팥죽을 먹어요."], "2": ["동지는 일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.", "찹쌀로 빚은 새알심을 넣은 붉은 팥죽을 먹으며", "나쁜 기운을 쫓고 건강하기를 빌었어요."], "3": ["동지는 밤이 가장 길고 낮이 가장 짧은 날이에요.", "찹쌀 새알심을 넣은 붉은 팥죽을 쑤어 먹었어요.", "그림 속 해·구름·소나무·까치를 민화처럼 색칠해 보세요."], "4": ["동지는 밤이 가장 긴 날로, 이날이 지나면 해가 다시 길어져요.", "그래서 ‘작은 설’이라 부르며 설 다음으로 크게 여겼어요.", "붉은 팥이 나쁜 기운을 쫓는다고 믿어, 찹쌀 새알심을 넣은 팥죽을 쑤었어요."], "5": ["동짓날에는 팥을 고아 찹쌀 새알심을 넣은 팥죽을 쑤었어요.", "팥죽은 먼저 사당에 올리고, 방·장독대·헛간 같은 집 안 곳곳에 한 그릇씩 놓았어요.", "붉은 팥죽을 대문이나 벽에 뿌려 나쁜 기운을 쫓기도 했어요.", "그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["『동국세시기』는 동짓날을 ‘아세(亞歲)’라 적었고, 사람들은 ‘작은 설’이라 불렀어요.", "동지책력: 관상감이 새해 달력을 만들어 바치면 나라에서 관리들에게 나누어 주었어요.", "동지헌말: 며느리가 시부모님께 오래 사시라는 뜻을 담아 버선을 지어 드렸어요.", "생각해 보기: 왜 하필 동지 무렵에 새해 달력을 선물했을까요?"]}, "ord": "스물두 번째 절기"}, {"id": "j23", "n": 23, "name": "소한", "season": "겨울", "hanja": "小寒", "date": "1월 5일 무렵", "lines": {"1": ["소한은 아주 추운 날이에요.", "얼음판에서 썰매를 타요."], "2": ["소한은 일 년 중 가장 추운 무렵이에요.", "아이들은 꽁꽁 언 얼음판에서 썰매를 타며 놀았어요.", "친구가 뒤에서 밀어 주기도 했어요."], "3": ["소한은 스물세 번째 절기로 1월 5일 무렵이에요.", "한자로는 ‘작은 추위’라는 뜻이지만, 우리나라에서는 소한 무렵이 가장 추워요.", "그림 속 감나무·까치·초가집을 민화처럼 색칠해 보세요."], "4": ["“대한이 소한 집에 놀러 갔다가 얼어 죽었다”는 속담이 있어요.", "이름으로는 대한이 더 추울 것 같지만, 실제로는 소한 무렵이 더 춥다는 뜻이에요.", "“소한 추위는 꾸어다가라도 한다”는 속담도 있어요."], "5": ["소한은 동지와 대한 사이, 1월 5일 무렵에 오는 스물세 번째 절기예요.", "아이들은 얼음판에서 썰매를 탔어요. 송곳으로 얼음을 찍어 나아가고, 친구가 뒤에서 밀어 주기도 했어요.", "“소한 추위는 꾸어다가라도 한다”는 속담처럼 소한 무렵은 몹시 추웠어요.", "그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["소한은 태양이 황경 285°에 이르는 날로, 양력 1월 5일 무렵이에요.", "“대한이 소한 집에 놀러 갔다가 얼어 죽었다”는 속담은 실제로 소한 무렵이 가장 춥다는 데서 나왔어요.", "옛 중국에서는 소한부터 보름을 셋으로 나누어, 기러기가 북으로 가고 까치가 집을 짓고 꿩이 운다고 했어요.", "생각해 보기: 그림 속 까치는 이 무렵 무엇을 시작한다고 했을까요?"]}, "ord": "스물세 번째 절기"}, {"id": "j24", "n": 24, "name": "대한", "season": "겨울", "hanja": "大寒", "date": "1월 20일 무렵", "lines": {"1": ["대한은 겨울의 마지막 절기예요.", "얼음판에서 팽이를 쳐요."], "2": ["대한은 24절기 가운데 마지막 절기예요.", "아이들은 꽁꽁 언 얼음판에서 팽이치기를 하며 놀았어요.", "그림 속 할아버지는 새끼를 꼬고, 할머니는 짚신을 삼아요."], "3": ["대한은 스물네 번째, 마지막 절기로 1월 20일 무렵이에요.", "한자로는 ‘큰 추위’라는 뜻이지만, 우리나라에서는 소한 무렵이 더 추워요.", "그림 속 감나무·까치·초가집을 민화처럼 색칠해 보세요."], "4": ["“소한의 얼음 대한에 녹는다”는 속담이 있어요.", "이름은 ‘큰 추위’지만, 실제로는 소한 무렵이 더 춥다는 뜻이에요.", "“춥지 않은 소한 없고 포근하지 않은 대한 없다”는 속담도 있어요."], "5": ["대한은 음력 섣달을 마무리하는 절기로, 1월 20일 무렵에 와요.", "아이들은 얼음판에서 팽이를 치며 놀았어요. 그림 속 어른들은 마루에서 새끼를 꼬고 짚신을 삼고 있어요.", "제주도에서는 대한 뒤 5일부터 입춘 전 3일까지를 ‘신구간’이라 하여 이사나 집수리를 했어요.", "그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["대한은 태양이 황경 300°에 이르는 날로, 24절기 가운데 마지막 절기예요.", "‘큰 추위’라는 이름은 중국의 날씨에서 나왔어요. 우리나라에서는 1월 15일 무렵이 가장 추워요.", "제주도에서는 대한 뒤 5일부터 입춘 전 3일까지인 ‘신구간’에 이사나 집수리를 했어요.", "생각해 보기: 옛날 사람들은 왜 추운 겨울에 마루에서 짚신을 삼고 새끼를 꼬았을까요?"]}, "ord": "스물네 번째 절기"}];
-/* 24절기 색칠 도안 — 화면 (절기마다 1~6학년 추천 도안 → 흑백 색칠판·컬러 참고판 보기·인쇄) */
+<script>window.JG=[{"id": "j01", "n": 1, "name": "입춘", "season": "봄", "hanja": "立春", "date": "2월 4일 무렵", "lines": {"1": ["입춘은 봄이 시작되는 날이에요.", "대문에 좋은 글을 붙여요."], "2": ["입춘은 24절기 가운데 첫 번째 절기예요.", "대문에 ‘입춘대길’처럼 좋은 뜻의 글을 써 붙였어요.", "이렇게 붙이는 글을 입춘첩이라고 해요."], "3": ["입춘은 첫 번째 절기로 2월 4일 무렵이에요. 봄으로 접어드는 때예요.", "‘입춘대길(立春大吉)’은 입춘을 맞아 크게 좋은 일이 있기를 바라는 글이에요.", "그림 속 매화·참새·기와지붕을 민화처럼 색칠해 보세요."], "4": ["입춘첩은 대문기둥, 대들보, 천장 같은 곳에 붙였어요.", "‘건양다경(建陽多慶)’은 밝은 기운이 들어 좋은 일이 많기를 바라는 글이에요.", "어린아이의 천진한 글씨가 나쁜 기운을 물리친다고 여겨 아이들이 쓰기도 했어요."], "5": ["입춘은 봄으로 접어드는 절기이자 새해를 상징하는 절기로, 2월 4일 무렵이에요.", "집집마다 대문기둥이나 대들보에 좋은 글귀를 써 붙였는데, 이를 입춘첩이라 하고 “입춘 붙인다”고도 했어요.", "오른쪽 빈 입춘첩에 ‘건양다경(建陽多慶)’을 써 보고, 그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["입춘은 태양이 황경 315°에 이르는 날로, 24절기 가운데 첫 번째 절기예요.", "조선 시대 책 『경도잡지』에 ‘입춘대길 건양다경’이 나와요. 대궐 기둥에 붙인 글은 ‘춘첩자’라 했어요.", "보리 뿌리를 뽑아 보고 그해 농사가 잘될지 점치기도 했어요.", "생각해 보기: 새봄을 맞아 우리 집 대문에 붙인다면 어떤 좋은 글을 쓰고 싶나요?"]}, "ord": "첫 번째 절기"}, {"id": "j22", "n": 22, "name": "동지", "season": "겨울", "hanja": "冬至", "date": "12월 22일 무렵", "lines": {"1": ["동지는 밤이 가장 긴 날이에요.", "붉은 팥죽을 먹어요."], "2": ["동지는 일 년 중 밤이 가장 길고 낮이 가장 짧은 날이에요.", "찹쌀로 빚은 새알심을 넣은 붉은 팥죽을 먹으며", "나쁜 기운을 쫓고 건강하기를 빌었어요."], "3": ["동지는 밤이 가장 길고 낮이 가장 짧은 날이에요.", "찹쌀 새알심을 넣은 붉은 팥죽을 쑤어 먹었어요.", "그림 속 해·구름·소나무·까치를 민화처럼 색칠해 보세요."], "4": ["동지는 밤이 가장 긴 날로, 이날이 지나면 해가 다시 길어져요.", "그래서 ‘작은 설’이라 부르며 설 다음으로 크게 여겼어요.", "붉은 팥이 나쁜 기운을 쫓는다고 믿어, 찹쌀 새알심을 넣은 팥죽을 쑤었어요."], "5": ["동짓날에는 팥을 고아 찹쌀 새알심을 넣은 팥죽을 쑤었어요.", "팥죽은 먼저 사당에 올리고, 방·장독대·헛간 같은 집 안 곳곳에 한 그릇씩 놓았어요.", "붉은 팥죽을 대문이나 벽에 뿌려 나쁜 기운을 쫓기도 했어요.", "그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["『동국세시기』는 동짓날을 ‘아세(亞歲)’라 적었고, 사람들은 ‘작은 설’이라 불렀어요.", "동지책력: 관상감이 새해 달력을 만들어 바치면 나라에서 관리들에게 나누어 주었어요.", "동지헌말: 며느리가 시부모님께 오래 사시라는 뜻을 담아 버선을 지어 드렸어요.", "생각해 보기: 왜 하필 동지 무렵에 새해 달력을 선물했을까요?"]}, "ord": "스물두 번째 절기"}, {"id": "j23", "n": 23, "name": "소한", "season": "겨울", "hanja": "小寒", "date": "1월 5일 무렵", "lines": {"1": ["소한은 아주 추운 날이에요.", "얼음판에서 썰매를 타요."], "2": ["소한은 일 년 중 가장 추운 무렵이에요.", "아이들은 꽁꽁 언 얼음판에서 썰매를 타며 놀았어요.", "친구가 뒤에서 밀어 주기도 했어요."], "3": ["소한은 스물세 번째 절기로 1월 5일 무렵이에요.", "한자로는 ‘작은 추위’라는 뜻이지만, 우리나라에서는 소한 무렵이 가장 추워요.", "그림 속 감나무·까치·초가집을 민화처럼 색칠해 보세요."], "4": ["“대한이 소한 집에 놀러 갔다가 얼어 죽었다”는 속담이 있어요.", "이름으로는 대한이 더 추울 것 같지만, 실제로는 소한 무렵이 더 춥다는 뜻이에요.", "“소한 추위는 꾸어다가라도 한다”는 속담도 있어요."], "5": ["소한은 동지와 대한 사이, 1월 5일 무렵에 오는 스물세 번째 절기예요.", "아이들은 얼음판에서 썰매를 탔어요. 송곳으로 얼음을 찍어 나아가고, 친구가 뒤에서 밀어 주기도 했어요.", "“소한 추위는 꾸어다가라도 한다”는 속담처럼 소한 무렵은 몹시 추웠어요.", "그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["소한은 태양이 황경 285°에 이르는 날로, 양력 1월 5일 무렵이에요.", "“대한이 소한 집에 놀러 갔다가 얼어 죽었다”는 속담은 실제로 소한 무렵이 가장 춥다는 데서 나왔어요.", "옛 중국에서는 소한부터 보름을 셋으로 나누어, 기러기가 북으로 가고 까치가 집을 짓고 꿩이 운다고 했어요.", "생각해 보기: 그림 속 까치는 이 무렵 무엇을 시작한다고 했을까요?"]}, "ord": "스물세 번째 절기"}, {"id": "j24", "n": 24, "name": "대한", "season": "겨울", "hanja": "大寒", "date": "1월 20일 무렵", "lines": {"1": ["대한은 겨울의 마지막 절기예요.", "얼음판에서 팽이를 쳐요."], "2": ["대한은 24절기 가운데 마지막 절기예요.", "아이들은 꽁꽁 언 얼음판에서 팽이치기를 하며 놀았어요.", "그림 속 할아버지는 새끼를 꼬고, 할머니는 짚신을 삼아요."], "3": ["대한은 스물네 번째, 마지막 절기로 1월 20일 무렵이에요.", "한자로는 ‘큰 추위’라는 뜻이지만, 우리나라에서는 소한 무렵이 더 추워요.", "그림 속 감나무·까치·초가집을 민화처럼 색칠해 보세요."], "4": ["“소한의 얼음 대한에 녹는다”는 속담이 있어요.", "이름은 ‘큰 추위’지만, 실제로는 소한 무렵이 더 춥다는 뜻이에요.", "“춥지 않은 소한 없고 포근하지 않은 대한 없다”는 속담도 있어요."], "5": ["대한은 음력 섣달을 마무리하는 절기로, 1월 20일 무렵에 와요.", "아이들은 얼음판에서 팽이를 치며 놀았어요. 그림 속 어른들은 마루에서 새끼를 꼬고 짚신을 삼고 있어요.", "제주도에서는 대한 뒤 5일부터 입춘 전 3일까지를 ‘신구간’이라 하여 이사나 집수리를 했어요.", "그림 속 빈칸에 알맞은 말을 써 보세요."], "6": ["대한은 태양이 황경 300°에 이르는 날로, 24절기 가운데 마지막 절기예요.", "‘큰 추위’라는 이름은 중국의 날씨에서 나왔어요. 우리나라에서는 1월 15일 무렵이 가장 추워요.", "제주도에서는 대한 뒤 5일부터 입춘 전 3일까지인 ‘신구간’에 이사나 집수리를 했어요.", "생각해 보기: 옛날 사람들은 왜 추운 겨울에 마루에서 짚신을 삼고 새끼를 꼬았을까요?"]}, "ord": "스물네 번째 절기"}];window.JS=[{"key": "spring", "name": "봄", "range": "입춘부터 곡우까지, 2월 초~4월 무렵", "acc": "#3F8F4E", "terms": [{"id": "j01", "name": "입춘", "ord": "첫 번째 절기"}, {"id": "j02", "name": "우수", "ord": "두 번째 절기"}, {"id": "j03", "name": "경칩", "ord": "세 번째 절기"}, {"id": "j04", "name": "춘분", "ord": "네 번째 절기"}, {"id": "j05", "name": "청명", "ord": "다섯 번째 절기"}, {"id": "j06", "name": "곡우", "ord": "여섯 번째 절기"}]}, {"key": "summer", "name": "여름", "range": "입하부터 대서까지, 5월 초~7월 무렵", "acc": "#1F7A9E", "terms": [{"id": "j07", "name": "입하", "ord": "일곱 번째 절기"}, {"id": "j08", "name": "소만", "ord": "여덟 번째 절기"}, {"id": "j09", "name": "망종", "ord": "아홉 번째 절기"}, {"id": "j10", "name": "하지", "ord": "열 번째 절기"}, {"id": "j11", "name": "소서", "ord": "열한 번째 절기"}, {"id": "j12", "name": "대서", "ord": "열두 번째 절기"}]}, {"key": "autumn", "name": "가을", "range": "입추부터 상강까지, 8월 초~10월 무렵", "acc": "#B4572A", "terms": [{"id": "j13", "name": "입추", "ord": "열세 번째 절기"}, {"id": "j14", "name": "처서", "ord": "열네 번째 절기"}, {"id": "j15", "name": "백로", "ord": "열다섯 번째 절기"}, {"id": "j16", "name": "추분", "ord": "열여섯 번째 절기"}, {"id": "j17", "name": "한로", "ord": "열일곱 번째 절기"}, {"id": "j18", "name": "상강", "ord": "열여덟 번째 절기"}]}, {"key": "winter", "name": "겨울", "range": "입동부터 대한까지, 11월 초~1월 무렵", "acc": "#4B5BA6", "terms": [{"id": "j19", "name": "입동", "ord": "열아홉 번째 절기"}, {"id": "j20", "name": "소설", "ord": "스무 번째 절기"}, {"id": "j21", "name": "대설", "ord": "스물한 번째 절기"}, {"id": "j22", "name": "동지", "ord": "스물두 번째 절기"}, {"id": "j23", "name": "소한", "ord": "스물세 번째 절기"}, {"id": "j24", "name": "대한", "ord": "스물네 번째 절기"}]}];
+/* 24절기 색칠 도안 — 화면
+   ① 계절 고르기: 봄·여름·가을·겨울마다 절기 6개 (도안이 없는 절기는 '준비 중')
+   ② 절기 하나: 1~6학년 추천 도안 6장 (#j01)
+   ③ 학년 하나: 흑백 색칠판·컬러 참고판 보기·인쇄 (#j01-3)
+   (2026-12-22 선생님: '절기 메뉴를 봄, 여름, 가을, 겨울로 나눠서 6개씩 보이게 하고, 입춘에 들어가면 1~6학년 추천 나오도록') */
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
@@ -2600,28 +2645,70 @@ var save = function () { try { localStorage.setItem(KEY, JSON.stringify({ mode: 
 var img = function (d, g, k) { return 'jeolgi/' + d.id + '/g' + g + '_' + k + (k === 'bw' ? '.png' : '.jpg'); };
 var title = function (d) { return d.name + (d.hanja ? ' ' + d.hanja : ''); };
 var lines = function (d, g) { return (d.lines && d.lines[g]) || []; };
+var byId = function (id) { return window.JG.filter(function (x) { return x.id === id; })[0]; };
+var SEASONS = window.JS;
+var show = function (which) { $('crPick').hidden = which !== 'pick'; $('jgOne').hidden = which !== 'one'; $('crView').hidden = which !== 'view'; };
+function remember(id) { try { sessionStorage.setItem('hj-jeolgi-last', id); } catch (e) {} }
+
+/* ① 계절 고르기 */
 function list() {
-  var box = $('crList'); box.innerHTML = '';
-  window.JG.forEach(function (d) {
-    var sec = document.createElement('section'); sec.className = 'cr-dsg'; sec.id = 'd-' + d.id;
-    sec.innerHTML = '<div class="cr-dhead"><h2>' + esc(title(d)) + '</h2><p><b>' + esc(d.season) + '</b>' + esc((d.date ? d.date + ', ' : '') + d.ord) + '</p></div>';
-    var row = document.createElement('div'); row.className = 'cr-row';
-    for (var g = 1; g <= 6; g++) (function (g) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'cr-gcard';
-      b.setAttribute('aria-label', d.name + ' ' + g + '학년 추천 도안 보기');
-      b.innerHTML = '<span class="cr-rec">' + g + '학년 추천</span><img class="jg-th" loading="lazy" alt="" src="' + img(d, g, 'thumb') + '">' +
-        '<span class="cr-gt">' + esc(lines(d, g)[0] || '') + '</span><span class="cr-gm">글 ' + lines(d, g).length + '줄, 도안 1쪽</span>';
-      b.onclick = function () { try { sessionStorage.setItem('hj-jeolgi-last', d.id); } catch (e) {} location.hash = d.id + '-' + g; };
-      row.appendChild(b);
-    })(g);
-    sec.appendChild(row); box.appendChild(sec);
+  var box = $('crList'), nav = $('jgSnav'); box.innerHTML = ''; nav.innerHTML = '';
+  SEASONS.forEach(function (s) {
+    var a = document.createElement('a'); a.href = '#s-' + s.key; a.textContent = s.name; a.style.setProperty('--acc', s.acc);
+    a.onclick = function (e) { e.preventDefault(); $('s-' + s.key).scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+    nav.appendChild(a);
+    var sec = document.createElement('section'); sec.className = 'jg-season'; sec.id = 's-' + s.key; sec.style.setProperty('--acc', s.acc);
+    var ready = s.terms.filter(function (t) { return byId(t.id); }).length;
+    sec.innerHTML = '<div class="jg-shead"><h2>' + esc(s.name) + '</h2><p>' + esc(s.range) + '</p><span class="jg-count">' + ready + ' / 6 준비됨</span></div>';
+    var grid = document.createElement('div'); grid.className = 'jg-grid';
+    s.terms.forEach(function (t) {
+      var d = byId(t.id), el;
+      if (d) {
+        el = document.createElement('a'); el.className = 'jg-tile'; el.href = '#' + d.id;
+        el.setAttribute('aria-label', d.name + ' 1~6학년 추천 도안 보기');
+        el.innerHTML = '<img loading="lazy" alt="" src="' + img(d, 3, 'thumb') + '">' +
+          '<span class="jg-tn"><b>' + esc(d.name) + '</b>' + (d.hanja ? '<i>' + esc(d.hanja) + '</i>' : '') + '</span>' +
+          '<span class="jg-td">' + esc(d.date || t.ord) + '</span><span class="jg-tg">1~6학년 도안</span>';
+        el.onclick = function () { remember(d.id); };
+      } else {
+        el = document.createElement('div'); el.className = 'jg-tile wait';
+        el.innerHTML = '<span class="jg-ph" aria-hidden="true">' + esc(t.name) + '</span>' +
+          '<span class="jg-tn"><b>' + esc(t.name) + '</b></span><span class="jg-td">' + esc(t.ord) + '</span><span class="jg-tg">준비 중</span>';
+      }
+      grid.appendChild(el);
+    });
+    sec.appendChild(grid); box.appendChild(sec);
   });
   var last = null; try { last = sessionStorage.getItem('hj-jeolgi-last'); sessionStorage.removeItem('hj-jeolgi-last'); } catch (e) {}
-  if (last && $('d-' + last)) $('d-' + last).scrollIntoView({ block: 'start' });
+  var d = last && byId(last);
+  if (d) { var sk = SEASONS.filter(function (s) { return s.terms.some(function (t) { return t.id === d.id; }); })[0]; if (sk) $('s-' + sk.key).scrollIntoView({ block: 'start' }); }
 }
+
+/* ② 절기 하나: 1~6학년 추천 */
+function one(d) {
+  show('one');
+  $('jgName').textContent = title(d) + ' · 1~6학년 추천';
+  $('jgMeta').innerHTML = '<b>' + esc(d.season) + '</b>' + esc((d.date ? d.date + ', ' : '') + d.ord);
+  var row = $('jgRow'); row.innerHTML = '';
+  for (var g = 1; g <= 6; g++) (function (g) {
+    var b = document.createElement('a'); b.className = 'cr-gcard'; b.href = '#' + d.id + '-' + g;
+    b.setAttribute('aria-label', d.name + ' ' + g + '학년 추천 도안 보기');
+    b.innerHTML = '<span class="cr-rec">' + g + '학년 추천</span><img class="jg-th" loading="lazy" alt="" src="' + img(d, g, 'thumb') + '">' +
+      '<span class="cr-gt">' + esc(lines(d, g)[0] || '') + '</span><span class="cr-gm">글 ' + lines(d, g).length + '줄, 도안 1쪽</span>';
+    row.appendChild(b);
+  })(g);
+  /* 이전·다음 절기 (도안이 있는 것만) */
+  var i = window.JG.indexOf(d), pv = window.JG[i - 1], nx = window.JG[i + 1], pn = $('jgPn');
+  pn.innerHTML = (pv ? '<a class="cr-btn" href="#' + pv.id + '">← ' + esc(pv.name) + '</a>' : '<span></span>') +
+    (nx ? '<a class="cr-btn" href="#' + nx.id + '">' + esc(nx.name) + ' →</a>' : '');
+  remember(d.id);
+  window.scrollTo(0, 0);
+}
+
+/* ③ 학년 하나 */
 function view(d, g) {
   cur = [d, g];
-  $('crPick').hidden = true; $('crView').hidden = false;
+  show('view');
   $('crName').textContent = d.name + ' ' + g + '학년';
   var ls = lines(d, g);
   $('crInfo').innerHTML =
@@ -2643,10 +2730,13 @@ function draw() {
   [].forEach.call($('crMode').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.m === st.mode ? 'true' : 'false'); });
 }
 function route() {
-  var m = /^#(j\d\d)-([1-6])$/.exec(location.hash), d = m && window.JG.filter(function (x) { return x.id === m[1]; })[0];
-  if (d) view(d, +m[2]); else { $('crView').hidden = true; $('crPick').hidden = false; list(); }
+  var m = /^#(j\d\d)(?:-([1-6]))?$/.exec(location.hash), d = m && byId(m[1]);
+  if (d && m[2]) view(d, +m[2]);
+  else if (d) one(d);
+  else { show('pick'); list(); }
 }
-$('crBack').onclick = function () { try { sessionStorage.setItem('hj-jeolgi-last', cur[0].id); } catch (e) {} location.hash = ''; };
+$('jgBack').onclick = function () { location.hash = ''; };
+$('crBack').onclick = function () { location.hash = cur[0].id; };
 $('crPrintSheet').onclick = function () {
   var d = cur[0], g = cur[1], im = new Image();
   im.onload = im.onerror = function () {
