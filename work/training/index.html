@@ -2793,7 +2793,7 @@ function renderGoal(){
  if(!g.rules||!g.rules.length){out.innerHTML='<div class="lt-card"><p>이 목표에는 아직 기준이 없어요. \'목표 만들기·고치기\'에서 기준을 더해 주세요.</p></div>';return}
  const E=evalGoal(g,D.list);
  let h='<div class="tr-sum">';
- if(E.reqs.length)h+=`<div class="tr-box ${E.reqOk?'ok':'no'}"><div class="k">지원 자격(연수)</div><div class="v">${E.reqOk?'충족':'아직'}</div><div class="d">${E.reqOk?'연수로 지원 자격이 돼요':'연수만으로는 아직이에요'}</div></div>`;
+ if(E.reqs.length)h+=`<div class="tr-box ${E.reqOk?'ok':'no'}"><div class="k">꼭 채울 조건</div><div class="v">${E.reqOk?'모두 충족':'아직'}</div><div class="d">${E.reqOk?'적은 조건을 연수로 모두 채웠어요':'채우지 못한 조건이 '+E.reqs.filter(x=>!x.met).length+'개 있어요'}</div></div>`;
  if(E.hasPts){h+=`<div class="tr-box"><div class="k">${esc(g.scoreName||'점수')} 어림</div><div class="v">${fmtH(E.score)}<small> / ${fmtH(E.max)}점</small></div><div class="d">${Object.entries(E.grp).map(([k,v])=>esc(k)+' '+fmtH(v.got)+'/'+fmtH(v.max)).join(' · ')}</div></div>`}
  const tot=D.list.reduce((a,r)=>a+num(r.hours),0);
  h+=`<div class="tr-box"><div class="k">적어 둔 연수</div><div class="v">${D.list.length}<small>개</small></div><div class="d">모두 ${fmtH(tot)}시간</div></div></div>`;
@@ -2952,7 +2952,7 @@ function renderRuleSel(keep){const gs=goals();const cur=keep&&gs.some(g=>g.id===
 $('#rSel').addEventListener('change',e=>{RE=clone(goalById(e.target.value));renderEditor()});
 const newRule=()=>({kind:'req',name:'',cats:[],hours:0,mode:'single',pts:0,grp:''});
 function newGoal(){RE={id:'g'+uid(),name:'',areas:[],caps:{},docs:[],rules:[newRule()],isNew:1};
- $('#rSel').disabled=false;$('#rSel').insertAdjacentHTML('beforeend','<option selected>새 목표(저장 전)</option>');renderEditor();setTimeout(()=>{const n=$('#eName');if(n)n.focus()},50)}
+ if(!goals().length)$('#rSel').innerHTML='';$('#rSel').disabled=false;$('#rSel').insertAdjacentHTML('beforeend','<option selected>새 목표(저장 전)</option>');renderEditor();setTimeout(()=>{const n=$('#eName');if(n)n.focus()},50)}
 function ruleHtml(ru,i){const area=RE.areas&&RE.areas.length;const adv=ru.from||ru.to||(ru.ways&&ru.ways.length)||(ru.after!=null&&ru.after!=='')||ru.area||ru.grp;
  return`<div class="tr-rule" data-ri="${i}"><div class="tr-rhd"><span>기준 ${i+1}</span><span class="tr-ib"><button type="button" data-rup="${i}"${i?'':' disabled'}>위로</button><button type="button" class="del" data-rdel="${i}">빼기</button></span></div><div class="tr-grid">
 <label class="tr-f w3"><span>기준 이름</span><input class="lt-in" data-k="name" value="${esc(ru.name)}" placeholder="예: 영재교육 연수 60시간 이상"></label>
@@ -2998,7 +2998,7 @@ function renderEditor(){const el=$('#rEd');
  $('#eAdd').onclick=()=>{collect();RE.rules.push(newRule());renderEditor()};
  $('#eDoc').onclick=()=>{collect();RE.docs.push({id:'d'+uid()});renderEditor()};
  $('#eSave').onclick=()=>{collect();if(!RE.name){$('#eMsg').textContent='목표 이름을 적어 주세요.';$('#eName').focus();return}
-  const o=clone(RE);delete o.id;delete o.isNew;D.goals[RE.id]=o;D.pick=RE.id;save();delete RE.isNew;renderRuleSel(RE.id);render();$('#eMsg').textContent='저장했어요. \'목표별 확인\'에서 결과를 볼 수 있어요.'};
+  RE.rules.forEach((r,i)=>{if(!r.name)r.name='기준 '+(i+1)});const o=clone(RE);delete o.id;delete o.isNew;D.goals[RE.id]=o;D.pick=RE.id;save();delete RE.isNew;renderRuleSel(RE.id);render();$('#eMsg').textContent='저장했어요. \'목표별 확인\'에서 결과를 볼 수 있어요.'};
  if($('#eCancel'))$('#eCancel').onclick=async()=>{for(const d of RE.docs)if(d.file)await fdel(d.file.key).catch(()=>{});RE=null;renderRuleSel()};
  if($('#eDel'))$('#eDel').onclick=async()=>{if(!confirm(`'${RE.name}' 목표와 붙인 공문 파일을 지울까요?`))return;for(const d of RE.docs||[])if(d.file)await fdel(d.file.key).catch(()=>{});delete D.goals[RE.id];save();RE=null;renderRuleSel();render()};
  el.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{collect();RE.rules.splice(+b.dataset.rdel,1);fixAfter();renderEditor()});
@@ -3032,7 +3032,7 @@ function collect(){if(!RE||!$('#eName'))return;RE.name=$('#eName').value.trim();
  RE.areas=$('#eAreas').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);RE.max=$('#eMax').value?+$('#eMax').value:'';
  RE.caps={};$('#eCaps').value.split(/[,，]/).forEach(p=>{const m=p.split('=');if(m.length===2&&m[0].trim())RE.caps[m[0].trim()]=+m[1]});
  RE.docs=$$('#rEd .tr-doc').map(el=>{const d=RE.docs[+el.dataset.di]||{id:'d'+uid()};for(const k of['title','org','no','date','memo'])d[k]=el.querySelector(`[data-dk="${k}"]`).value.trim();return d});
- RE.rules=$$('#eRules .tr-rule').map((el,i)=>{const g=k=>el.querySelector(`[data-k="${k}"]`);const r={kind:g('kind').value,name:g('name').value.trim()||('기준 '+(i+1)),hours:num(g('hours').value),mode:g('mode').value,pts:g('kind').value==='pts'?num(g('pts').value):0,grp:g('grp').value.trim(),note:g('note').value.trim(),
+ RE.rules=$$('#eRules .tr-rule').map((el,i)=>{const g=k=>el.querySelector(`[data-k="${k}"]`);const r={kind:g('kind').value,name:g('name').value.trim(),hours:num(g('hours').value),mode:g('mode').value,pts:g('kind').value==='pts'?num(g('pts').value):0,grp:g('grp').value.trim(),note:g('note').value.trim(),
   cats:[...el.querySelectorAll('[data-cat]:checked')].map(x=>x.dataset.cat),ways:[...el.querySelectorAll('[data-way]:checked')].map(x=>x.dataset.way)};
   if(g('from').value)r.from=g('from').value;if(g('to').value)r.to=g('to').value;if(g('after').value!=='')r.after=+g('after').value;if(g('area')&&g('area').value)r.area=g('area').value;if(!r.ways.length)delete r.ways;return r})}
 $('#rNew').addEventListener('click',newGoal);
