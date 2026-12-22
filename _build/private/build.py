@@ -16,6 +16,9 @@ KEY = 'hj-private'
 ROOMS = [
     ('🧭', '교육과정 길잡이', '교육과정 담당 업무 · 설치·배포 안내', '../curriculum/index.html', False),
     ('📗', '창체 자료 만들기', '창체 자료 만들기·검토·올리기', '../changche/index.html', False),
+    # 비공개 아티팩트(만든 사람만 열림) — 점수·기록은 저장소에 넣지 않고 링크만 (2026-12-22 선생님 요청)
+    ('📊', '내 승진점수 계산', '내 기록으로 보는 승진점수 · 나만 열 수 있는 링크', 'https://claude.ai/artifact/6fdBGvMmETG9j3NM5K7c9F', True),
+    ('🧮', '초등 승진점수 계산기', '경력·가산점을 직접 넣어 계산', 'https://claude.ai/artifact/6yq8TmTGXYn3oRTYxzBnE3', True),
 ]
 
 # 다른 쪽(교육과정 길잡이 등) 머리에 넣는 문 — 열림 표시가 없으면 개인 업무방으로 보냄
