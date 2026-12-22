@@ -99,9 +99,10 @@ function tab(id){for(const b of $$('.tr-tabs button')){const on=b.id==='tb-'+id;
 $$('.tr-tabs button').forEach(b=>b.addEventListener('click',()=>{tab(b.id.slice(3));render()}));
 
 /* 목표별 확인 */
+const kd=d=>d?d.split('-').map(Number).join('. ')+'.':'';
 function ruleDesc(ru){const p=[];p.push(ru.cats.map(catName).join('·'));
  if(+ru.hours)p.push((ru.mode==='sum'?'합산 ':'한 과정 ')+fmtH(+ru.hours)+'시간 이상');else p.push('이수하면 인정');
- if(ru.from||ru.to)p.push((ru.from?ru.from.replace(/-/g,'. ')+'.':'')+'~'+(ru.to?ru.to.replace(/-/g,'. ')+'.':'')+' 이수분');
+ if(ru.from||ru.to)p.push(kd(ru.from)+'~'+kd(ru.to)+' 이수분');
  if(ru.ways&&ru.ways.length)p.push(ru.ways.join('·')+' 연수만');return p.join(' · ')}
 function todoText(x){const ru=x.ru;
  if(x.blocked)return'앞 단계('+esc(goalById(D.pick).rules[ru.after].name)+')를 먼저 채워야 인정돼요.';
