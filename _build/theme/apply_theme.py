@@ -181,7 +181,7 @@ HERO_ON = re.compile(r'(<main[^>]*>)(\s*)((?:<nav class="crumb".*?</nav>\s*)?<h1
 GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
 TOOLS = [('오늘의 교실 산책', 'today/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'), ('유튜브 영상', 'youtube/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'), ('서명 받기', 'sign/index.html'), ('이름표·라벨 인쇄', 'label/index.html'), ('상장·수료증 만들기', 'cert/index.html'), ('화면 캡처', 'lesson-tools/capture.html'), ('부분 확대', 'lesson-tools/zoom.html'), ('화면 띄워 두기', 'lesson-tools/pin.html'), ('포스트잇 보드', 'lesson-tools/postit.html')]
 # 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
-WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('법정감염병 코드 판별기', 'work/disease-code/index.html'), ('교육과정 길잡이', 'work/curriculum/index.html'), ('창체 자료 만들기', 'work/changche/index.html')]  # 예산 근거 찾기 2026-12-11, 교육과정 길잡이(비밀번호 잠금) 2026-12-12
+WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('법정감염병 코드 판별기', 'work/disease-code/index.html'), ('개인 업무방', 'work/private/index.html')]  # 개인 업무방(비밀번호) 2026-12-22 — 교육과정 길잡이·창체 자료 만들기는 그 안  # 예산 근거 찾기 2026-12-11, 교육과정 길잡이(비밀번호 잠금) 2026-12-12
 GNAV = [('a', '우리 반 교실', 'class/index.html'), ('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
         ('dd', '교실 도구', TOOLS), ('a', '쉬는 시간', 'break/index.html'), ('dd', '업무', WORK)]
 # 위치 표시줄에 보이는 묶음 이름도 새 이름으로(폴더·파일 이름은 그대로). 특색교육은 교육 프로그램에 합침.
@@ -213,24 +213,17 @@ def hero(s):
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
 # 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
-TONLY = re.compile(r'(class|work|work/class-assign|work/budget|work/disease-code|craft|youtube|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
-# 만든 사람 기기에서만(2026-12-22 선생님 요청 — 비밀번호 없이): 이 주소로 가는 링크는 hj-oonly, 그 쪽 주소 끝에 #owner-on을 붙여 한 번 연 기기(localStorage hj-owner)에서만 보임.
-# 선생님 모드를 켜도 안 보이고, '선생님 도구 N개' 안내에도 세지 않음. 쪽 자체도 다른 기기에서는 업무 쪽으로 넘어감(_build/curriculum·changche_work의 build.py).
-OONLY = re.compile(r'work/(curriculum|changche)/index\.html')
+TONLY = re.compile(r'(class|work|work/class-assign|work/budget|work/disease-code|work/private|craft|youtube|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
 TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
-         "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t');if(localStorage.getItem('hj-owner')==='1')h.classList.add('hj-o')}catch(e){}})()</script>"
-         "<style>html:not(.hj-o) .hj-oonly{display:none!important}</style>")
+         "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
 
 def tmark(s, rel):
     d = posixpath.dirname(rel) or '.'
     def f(m):
         tag, href = m.group(0), m.group(2)
-        if re.match(r'[a-z]+:|#', href) or 'hj-oonly' in tag: return tag
+        if re.match(r'[a-z]+:|#', href): return tag
+        tag = re.sub(r'\bhj-oonly ?', '', tag).replace(' class=""', '')   # 2026-12-22 잠깐 쓴 '만든 사람 기기에서만' 표시 걷기
         t = posixpath.normpath(posixpath.join(d, href.split('#')[0]))
-        if OONLY.fullmatch(t):
-            tag = re.sub(r'\bhj-tonly ?', '', tag).replace(' class=""', '')
-            if ' class="' in tag: return tag.replace(' class="', ' class="hj-oonly ', 1)
-            return tag[:2] + ' class="hj-oonly"' + tag[2:]
         if 'hj-tonly' in tag: return tag
         if not TONLY.fullmatch(t): return tag
         if ' class="' in tag: return tag.replace(' class="', ' class="hj-tonly ', 1)
