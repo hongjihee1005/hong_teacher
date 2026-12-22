@@ -2701,7 +2701,7 @@ const GOALS=[{
  id:'gifted2027',name:'2027 부산 초등영재교육원 지도(담임)강사',
  src:'부산광역시교육청어린이창의교육관 운영부 「2027학년도 부산광역시교육청초등영재교육원 지도(담임)강사 모집 계획」(2026. 11.) 3. 지원 자격, 9. 선정 기준 1. 연수 실적',
  areas:['수학','과학'],max:20,caps:{'가산':3},scoreName:'연수 실적',
- note:'연수 실적 20점만 어림해요(기본 최대 17점 + 가산 최대 3점). 연구 실적·강사 경력 등 다른 항목은 셈하지 않아요.',
+ note:'연수 실적 20점만 어림해요(기본 최대 17점 + 가산 최대 3점). 연구 실적·강사 경력 등 다른 항목은 셈하지 않아요. 2027학년도 모집은 2026. 12. 8.에 접수를 마감했어요. 다음 공고가 나오면 \'목표 기준 고치기\'에서 기간과 점수를 맞춰 주세요.',
  rules:[
   {kind:'req',name:'지원 자격(가): 영재교육 담당교원 연수과정 60시간 이상',cats:['g1','g2','g3'],hours:60,mode:'single',
    note:'수학·과학 영재교육원 강사 경력, 관련 강사 경력·연구 실적, 관련 석사 학위 이상(나~마)으로도 지원할 수 있어요. 이 도구는 연수만 봐요.'},
@@ -2774,7 +2774,8 @@ function ruleDesc(ru){const p=[];p.push(ru.cats.map(catName).join('·'));
  if(+ru.hours)p.push((ru.mode==='sum'?'합산 ':'한 과정 ')+fmtH(+ru.hours)+'시간 이상');else p.push('이수하면 인정');
  if(ru.from||ru.to)p.push(kd(ru.from)+'~'+kd(ru.to)+' 이수분');
  if(ru.ways&&ru.ways.length)p.push(ru.ways.join('·')+' 연수만');return p.join(' · ')}
-function todoText(x){const ru=x.ru;
+function todoText(x){const t=todoText0(x),ru=x.ru;return ru.to&&ru.to<new Date().toISOString().slice(0,10)?t+' <span class="tr-warn">이 공고의 인정 기간('+esc(kd(ru.to))+'까지)은 지났어요. 새 공고의 기간으로 고쳐 보세요.</span>':t}
+function todoText0(x){const ru=x.ru;
  if(x.blocked)return'앞 단계('+esc(goalById(D.pick).rules[ru.after].name)+')를 먼저 채워야 인정돼요.';
  if(!x.all||!x.all.length){let t=ru.cats.map(catName).join('·')+' 연수가 아직 없어요.';if(+ru.hours)t+=' '+(ru.mode==='sum'?'모두 합쳐 ':'한 과정으로 ')+fmtH(+ru.hours)+'시간 이상 필요해요.';return esc(t)}
  if(ru.mode==='sum')return esc('지금 합계 '+fmtH(x.have)+'시간이라 '+fmtH(x.short)+'시간 더 필요해요.');
@@ -2838,7 +2839,7 @@ function renderList(){
  const ys=Object.keys(by).map(Number).sort((a,b)=>b-a);
  if(!D.list.length){$('#yrSum').innerHTML='';$('#lst').innerHTML='<p class="lt-msg">아직 넣은 연수가 없어요. 위에서 하나씩 넣거나 엑셀로 한꺼번에 넣으세요.</p>';return}
  $('#yrSum').innerHTML='<table class="tr-yr"><thead><tr><th scope="col">연도</th><th scope="col">연수</th><th scope="col">시간</th><th scope="col">학점</th></tr></thead><tbody>'+ys.map(y=>{const L=by[y];return`<tr><th scope="row">${y||'연도 모름'}</th><td>${L.length}개</td><td>${fmtH(L.reduce((a,r)=>a+num(r.hours),0))}시간</td><td>${fmtH(L.reduce((a,r)=>a+num(r.credits),0))}</td></tr>`}).join('')+'</tbody></table>';
- $('#lst').innerHTML=ys.map(y=>`<h3 class="tr-yh">${y||'연도 모름'}</h3><ul class="tr-li">`+by[y].sort((a,b)=>recDate(b).localeCompare(recDate(a))).map(r=>`<li><div><div class="t">${esc(r.title)}</div><div class="m">${[r.org,fmtH(num(r.hours))+'시간',r.credits!==''&&r.credits!=null?fmtH(num(r.credits))+'학점':'',r.way,(r.start||r.end)?((r.start||'')+(r.end?'~'+r.end:'')):''].filter(Boolean).map(esc).join(' · ')}</div><div>${(r.cats&&r.cats.length)?r.cats.map(c=>`<span class="tr-tag">${esc(catName(c))}</span>`).join(''):'<span class="tr-tag none">분류 없음</span>'}</div>${r.memo?`<div class="m">${esc(r.memo)}</div>`:''}</div><div class="tr-ib"><button type="button" data-ed="${esc(r.id)}">고치기</button><button type="button" class="del" data-del="${esc(r.id)}">지우기</button></div></li>`).join('')+'</ul>').join('');
+ $('#lst').innerHTML=ys.map(y=>`<h3 class="tr-yh">${y||'연도 모름'}</h3><ul class="tr-li">`+by[y].sort((a,b)=>recDate(b).localeCompare(recDate(a))).map(r=>`<li><div><div class="t">${esc(r.title)}</div><div class="m">${[r.org,fmtH(num(r.hours))+'시간',r.credits!==''&&r.credits!=null?fmtH(num(r.credits))+'학점':'',r.way,(r.start||r.end)?(kd(r.start)+(r.end&&r.end!==r.start?'~'+kd(r.end):'')):''].filter(Boolean).map(esc).join(' · ')}</div><div>${(r.cats&&r.cats.length)?r.cats.map(c=>`<span class="tr-tag">${esc(catName(c))}</span>`).join(''):'<span class="tr-tag none">분류 없음</span>'}</div>${r.memo?`<div class="m">${esc(r.memo)}</div>`:''}</div><div class="tr-ib"><button type="button" data-ed="${esc(r.id)}">고치기</button><button type="button" class="del" data-del="${esc(r.id)}">지우기</button></div></li>`).join('')+'</ul>').join('');
 }
 $('#lst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ed)editRec(b.dataset.ed);
@@ -2883,7 +2884,7 @@ function doImport(){const M=IMP.map;if(M.title==null){$('#iMsg').textContent='�
   if(!recYear(rec)){const yy=(title+' '+g('start')).match(/(19|20)\d{2}/);if(yy)rec.year=+yy[0]}
   if(D.list.some(x=>x.title===rec.title&&(x.end||x.start||x.year)===(rec.end||rec.start||rec.year))){dup++;continue}
   D.list.push(rec);add++}
- save();$('#iMsg').textContent=`${add}개를 넣었어요.`+(dup?` 이미 있던 ${dup}개는 건너뛰었어요.`:'')+' 분류는 연수 이름으로 골라 두었으니 아래 목록에서 확인해 주세요.';
+ save();IMP=null;$('#iMap').innerHTML=`<p class="lt-msg ok">${add}개를 넣었어요.`+(dup?` 이미 있던 ${dup}개는 건너뛰었어요.`:'')+' 분류는 연수 이름으로 골라 두었으니 아래 목록에서 확인해 주세요.</p>';
  $('#iPaste').value='';render()}
 $('#iRead').addEventListener('click',()=>{const t=$('#iPaste').value;if(!t.trim()){$('#iMap').innerHTML='<p class="lt-msg bad">붙여 넣은 내용이 없어요.</p>';return}showImport(parseText(t))});
 $('#iFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#iName').textContent=f.name;
