@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연수 이력 계산기 · 업무 · 초등교사 홍지희</title>
+<meta name="description" content="해마다 받은 연수를 모아 두고, 영재 강사 지원 같은 목표에 맞춰 더 받아야 할 연수를 알려 줘요.">
+<style>{CSS}</style>{HEADSNIP}
+</head><body>
+<main>
+<h1>📚 연수 이력 계산기</h1>
+<p class="sub">해마다 받은 연수를 모아 두면, 목표(예: 영재교육원 강사 지원)에 맞춰 무엇을 더 받아야 하는지 알려 줘요.</p>
+<div class="tr-tabs" role="tablist" aria-label="화면 고르기">
+<button type="button" role="tab" id="tb-goal" aria-controls="pn-goal" aria-selected="true">목표별 확인</button>
+<button type="button" role="tab" id="tb-list" aria-controls="pn-list" aria-selected="false">내 연수 이력 <span class="tr-cnt" id="cnt"></span></button>
+<button type="button" role="tab" id="tb-rule" aria-controls="pn-rule" aria-selected="false">목표 기준 고치기</button>
+</div>
+
+<section id="pn-goal" role="tabpanel" aria-labelledby="tb-goal">
+<div class="lt-card tr-pick"><label class="lt-lab" for="gSel">목표</label>
+<div class="lt-row"><select class="lt-in" id="gSel"></select><span id="gArea"></span></div>
+<p class="lt-msg" id="gSrc"></p></div>
+<div id="gOut" aria-live="polite"></div>
+</section>
+
+<section id="pn-list" role="tabpanel" aria-labelledby="tb-list" hidden>
+<div class="lt-card"><h2 id="fTitle">연수 하나 넣기</h2>
+<form id="fm" autocomplete="off">
+<div class="tr-grid">
+<label class="tr-f w2"><span>연수 이름</span><input class="lt-in" name="title" required placeholder="예: 영재교육 담당교원 기초과정 직무연수"></label>
+<label class="tr-f"><span>연수 기관</span><input class="lt-in" name="org" placeholder="예: 부산광역시교육청영재교육진흥원"></label>
+<label class="tr-f s"><span>이수 시간</span><input class="lt-in" name="hours" type="number" min="0" step="0.5" inputmode="decimal" required></label>
+<label class="tr-f s"><span>학점</span><input class="lt-in" name="credits" type="number" min="0" step="0.5" inputmode="decimal"></label>
+<label class="tr-f s"><span>방식</span><select class="lt-in" name="way"><option value="">모름</option><option>집합</option><option>원격</option><option>혼합</option></select></label>
+<label class="tr-f s"><span>시작한 날</span><input class="lt-in" name="start" type="date"></label>
+<label class="tr-f s"><span>마친 날(이수일)</span><input class="lt-in" name="end" type="date"></label>
+<label class="tr-f s"><span>연도(날짜를 모를 때)</span><input class="lt-in" name="year" type="number" min="1990" max="2100" inputmode="numeric"></label>
+<label class="tr-f w2"><span>메모</span><input class="lt-in" name="memo" placeholder="예: 이수증 드라이브에 있음"></label>
+</div>
+<fieldset class="tr-cats"><legend>분류 <small>목표 기준이 이 분류로 연수를 셉니다. 연수 이름을 적으면 저절로 골라 두니 확인해 주세요.</small></legend><div id="fCats"></div></fieldset>
+<div class="lt-row tr-act"><button class="lt-btn go" type="submit" id="fSave">이력에 넣기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만두기</button><span class="lt-msg" id="fMsg"></span></div>
+</form></div>
+
+<div class="lt-card"><h2>엑셀·나이스에서 한꺼번에 넣기</h2>
+<p class="lt-msg">나이스 연수 이력을 엑셀로 받은 파일(.xlsx·.xls·.csv)을 고르거나, 엑셀에서 머리줄까지 복사해 아래 칸에 붙여 넣으세요. 칸 이름을 보고 어느 칸이 무엇인지 맞춰 둡니다.</p>
+<div class="lt-row tr-imp"><label class="lt-btn tr-file">파일 고르기<input type="file" id="iFile" accept=".xlsx,.xls,.csv,.tsv,.txt"></label><span class="lt-msg" id="iName"></span></div>
+<textarea class="lt-in" id="iPaste" placeholder="여기에 붙여 넣기 (머리줄 포함)"></textarea>
+<div class="lt-row tr-act"><button class="lt-btn" type="button" id="iRead">붙여 넣은 표 읽기</button></div>
+<div id="iMap"></div></div>
+
+<div class="lt-card"><h2>해마다 받은 연수</h2><div id="yrSum"></div><div id="lst"></div></div>
+
+<div class="lt-card"><h2>보관하기</h2>
+<p class="lt-msg">적은 연수 이력은 이 기기의 이 브라우저에만 저장되고, 어디로도 보내지 않아요. 다른 컴퓨터에서 쓰거나 기기를 바꿀 때는 파일로 내보냈다가 불러오세요.</p>
+<div class="lt-row tr-act"><button class="lt-btn" type="button" id="xJson">파일로 내보내기</button><label class="lt-btn tr-file">파일 불러오기<input type="file" id="xLoad" accept=".json,application/json"></label><button class="lt-btn" type="button" id="xCsv">엑셀용(CSV)으로 내보내기</button></div>
+<p class="lt-msg" id="xMsg"></p></div>
+</section>
+
+<section id="pn-rule" role="tabpanel" aria-labelledby="tb-rule" hidden>
+<div class="lt-card"><h2>목표 기준</h2>
+<p class="lt-msg">공고는 해마다 바뀌어요. 새 공고가 나오면 시간·기간·점수를 고치거나, 다른 목표를 직접 만들어 쓰세요. 고친 기준도 이 기기에만 저장돼요.</p>
+<div class="lt-row tr-act"><select class="lt-in" id="rSel"></select><button class="lt-btn" type="button" id="rNew">새 목표 만들기</button><button class="lt-btn" type="button" id="rCopy">이 목표 복사하기</button></div></div>
+<div id="rEd"></div>
+<div class="lt-card"><h2>분류 더하기</h2>
+<p class="lt-msg">기본 분류에 없는 연수(예: 학교폭력 예방, 수학 교과 연수)를 목표에 쓰려면 분류를 더하세요.</p>
+<div class="lt-row"><input class="lt-in" id="cNew" placeholder="새 분류 이름"><button class="lt-btn" type="button" id="cAdd">분류 더하기</button></div>
+<div id="cList"></div></div>
+</section>
+
+<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+<li>영재교육원 강사 기준은 부산광역시교육청어린이창의교육관 「2027학년도 부산광역시교육청초등영재교육원 지도(담임)강사 모집 계획」(2026. 11.)의 '3. 지원 자격'과 '9. 선정 기준 1. 연수 실적'에서 가져왔어요.</li>
+<li>점수는 연수 실적(20점) 칸만 어림한 것이에요. 연구 실적·강사 경력·지도 능력 등은 셈하지 않고, 실제 점수는 선정심사위원회가 정해요.</li>
+<li>기초·심화·전문 과정은 공고대로 부산광역시교육청영재교육진흥원 주관 연수만 인정돼요. 인정되는 원격연수와 한국교육개발원(KEDI) 연수는 '영재 기초과정'으로 분류해 주세요.</li>
+<li>2026년 부산과학체험관 과학교실 강사 모집 안내의 선정 기준에는 연수 항목이 없어서 목표로 넣지 않았어요. 새 공고에 연수 기준이 생기면 '목표 기준 고치기'에서 직접 만들어 주세요.</li>
+<li>나이스에서 받은 엑셀의 칸 이름은 학교·연도마다 다를 수 있어요. 읽은 뒤 칸 맞춤을 꼭 확인하세요.</li></ul></section>
+<div class="creditbar"><a class="tolist" href="../index.html">📋 업무로</a>{FOOT}</div>
+</main>
+<script>{APP}</script>
+</body></html>
