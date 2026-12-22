@@ -43,15 +43,20 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 .go{{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:18px;background:var(--acc);color:#fff;text-decoration:none;margin-top:14px}}
 .go b{{font-size:1.15em}}.go small{{opacity:.9;font-size:.8em}}
 .go.sub{{background:var(--bg);color:var(--ink);border:3px solid var(--line)}}
-.pv-f{{display:flex;flex-direction:column;gap:12px;margin-top:16px}}
-.pv-f input[type=password]{{font:inherit;padding:14px 16px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.2em}}
-.pv-f label{{display:flex;gap:8px;align-items:center;font-size:.9em}}
-.pv-f button,.pv-out{{font:inherit;padding:14px 18px;border-radius:14px;border:0;background:var(--acc);color:#fff;cursor:pointer}}
-.pv-out{{background:transparent;color:var(--ink);border:2px solid var(--line);margin-top:22px;font-size:.85em;padding:10px 14px}}
-
-.pv-hint{{font:inherit;font-size:.85em;align-self:flex-start;background:none;border:0;padding:4px 2px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}}
-.pv-hintt{{margin:0;font-size:.95em}}
-.pv-err{{color:#C0392B;min-height:1.3em;margin:0}}
+.pv-f{{display:flex;flex-direction:column;gap:14px;margin-top:18px;max-width:420px}}
+.pv-f input[type=password]{{flex:none;width:100%;box-sizing:border-box;height:52px;font:inherit;font-size:1.05em;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.25em}}
+.pv-f input[type=password]:focus{{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}}
+.pv-f input[type=password]::placeholder{{letter-spacing:normal;opacity:.6}}
+.pv-row{{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}
+.pv-f label{{display:inline-flex;gap:8px;align-items:center;font-size:.9em;cursor:pointer}}
+.pv-f label input[type=checkbox]{{flex:none;width:18px;height:18px;margin:0;padding:0;accent-color:var(--acc)}}
+.pv-f button.pv-go{{flex:none;height:50px;font:inherit;font-weight:700;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}}
+.pv-f button.pv-hint{{flex:none;font:inherit;font-size:.85em!important;font-weight:500;background:none;border:0;border-radius:0;padding:2px 0;color:var(--ink);opacity:.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}}
+.pv-f button.pv-hint:hover{{opacity:1}}
+.pv-hintt{{margin:0;padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.92em}}
+.pv-out{{font:inherit;font-size:.85em!important;background:none;color:var(--ink);border:0;padding:4px 0;margin-top:22px;opacity:.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}}
+main .back{{border-radius:10px!important}}
+.pv-err{{color:#C0392B;min-height:1.3em;margin:0;font-size:.9em}}
 [hidden]{{display:none!important}}
 </style>{UNIFY}</head><body><main>
 <a class="back" href="../index.html">← 업무</a>
@@ -61,9 +66,9 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <p class="soft">선생님 혼자 쓰는 업무 메뉴를 모아 둔 곳이에요. 비밀번호를 넣어 주세요.</p>
 <form class="pv-f" id="pvF" autocomplete="off">
 <input type="password" id="pvP" inputmode="numeric" aria-label="비밀번호" placeholder="비밀번호" autofocus>
-<label><input type="checkbox" id="pvR"> 이 기기에서 기억하기</label>
-<button type="submit">열기</button>
-<button type="button" class="pv-hint" id="pvH" aria-expanded="false">비밀번호 힌트</button>
+<div class="pv-row"><label><input type="checkbox" id="pvR"> 이 기기에서 기억하기</label>
+<button type="button" class="pv-hint" id="pvH" aria-expanded="false">비밀번호 힌트</button></div>
+<button type="submit" class="pv-go">열기</button>
 <p class="pv-hintt" id="pvHT" hidden>힌트: 생일</p>
 <p class="pv-err" id="pvE" role="alert"></p>
 </form>
