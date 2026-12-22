@@ -55,11 +55,18 @@ def grab(src):
 def page():
     data = json.loads(rd(DATA))
     for d in data: d['ord'] = f"{KOR[d['n']]} 번째 절기"
+    # 계절 메뉴: 봄·여름·가을·겨울마다 절기 6개, 도안이 없는 절기는 화면에서 '준비 중' (2026-12-22)
+    seasons = [{'key': k, 'name': nm, 'range': rg, 'acc': ac,
+                'terms': [{'id': f'j{i:02d}', 'name': NAMES[i - 1], 'ord': f"{KOR[i]} 번째 절기"} for i in range(si * 6 + 1, si * 6 + 7)]}
+               for si, (k, nm, rg, ac) in enumerate([('spring', '봄', '입춘부터 곡우까지, 2월 초~4월 무렵', '#3F8F4E'),
+                                                      ('summer', '여름', '입하부터 대서까지, 5월 초~7월 무렵', '#1F7A9E'),
+                                                      ('autumn', '가을', '입추부터 상강까지, 8월 초~10월 무렵', '#B4572A'),
+                                                      ('winter', '겨울', '입동부터 대한까지, 11월 초~1월 무렵', '#4B5BA6')])]
     sys.path.insert(0, str(CR)); import build as _b
     rep = {'{MONNAV}': _b.monnav('jeolgi'), '{CSS}': rd(CR / 'page.css') + rd(HERE / 'jeolgi.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '절기마다 우리 풍속을 민화 그림체로 그린 1~6학년 색칠 도안입니다.'),
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../index.html'),
-           '{DATA}': 'window.JG=' + json.dumps(data, ensure_ascii=False) + ';', '{APP}': rd(HERE / 'jeolgi_app.js')}
+           '{DATA}': 'window.JG=' + json.dumps(data, ensure_ascii=False) + ';window.JS=' + json.dumps(seasons, ensure_ascii=False) + ';', '{APP}': rd(HERE / 'jeolgi_app.js')}
     s = rd(HERE / 'jeolgi_page.html')
     for k, v in rep.items(): s = s.replace(k, v)
     out = ROOT / 'craft' / 'jeolgi.html'

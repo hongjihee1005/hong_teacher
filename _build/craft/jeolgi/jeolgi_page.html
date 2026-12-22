@@ -7,13 +7,21 @@
 <main>
 <section id="crPick">
 <h1>🌾 24절기 색칠 도안</h1>
-<p class="sub">절기마다 우리 풍속을 민화 그림체로 그렸어요. 1~6학년 도안이 모두 있으니 반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요.</p>
+<p class="sub">절기마다 우리 풍속을 민화 그림체로 그렸어요. 계절에서 절기를 누르면 1~6학년 추천 도안이 한꺼번에 나와요.</p>
 {MONNAV}
-<div class="cr-list" id="crList"></div>
-<p class="jg-more">다른 절기 도안도 차례로 더해질 예정이에요.</p>
+<nav class="jg-snav" id="jgSnav" aria-label="계절로 가기"></nav>
+<div class="jg-seasons" id="crList"></div>
+<p class="jg-more">'준비 중'인 절기 도안도 차례로 더해질 예정이에요.</p>
+</section>
+<section id="jgOne" hidden>
+<div class="cr-bar"><button type="button" class="cr-btn" id="jgBack">← 절기 고르기</button><h2 id="jgName"></h2></div>
+<p class="jg-meta" id="jgMeta"></p>
+<p class="jg-help">반 아이들 수준에 맞는 학년 추천 도안을 골라 보세요. 누르면 크게 보고 인쇄할 수 있어요.</p>
+<div class="cr-row" id="jgRow"></div>
+<nav class="jg-pn" id="jgPn" aria-label="다른 절기"></nav>
 </section>
 <section id="crView" hidden>
-<div class="cr-bar"><button type="button" class="cr-btn" id="crBack">← 절기 고르기</button><h2 id="crName"></h2></div>
+<div class="cr-bar"><button type="button" class="cr-btn" id="crBack">← 학년 추천으로</button><h2 id="crName"></h2></div>
 <div class="cr-view">
 <div class="cr-info" id="crInfo"></div>
 <div>

@@ -5,3 +5,36 @@
 .jg-lines{margin:0;padding-left:1.2em}
 @media print{#crPrint .cr-pg img{width:210mm;height:297mm;display:block;object-fit:contain}}
 .cr-gcard .cr-gt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 계절별 메뉴 (2026-12-22 선생님: 봄·여름·가을·겨울로 나눠 6개씩) */
+.jg-snav{display:flex;gap:0;margin:0 0 16px;border-bottom:1.5px solid var(--line)}
+.jg-snav a{position:relative;padding:10px 18px 9px;color:var(--soft);font-weight:800;font-size:17px;text-decoration:none}
+.jg-snav a::after{content:"";position:absolute;left:12px;right:12px;bottom:-1.5px;height:3px;border-radius:2px;background:var(--acc);opacity:.85}
+.jg-snav a:hover,.jg-snav a:focus-visible{color:var(--ink);outline:0}
+.jg-seasons{display:flex;flex-direction:column;gap:22px}
+.jg-season{background:var(--paper);border:1.5px solid var(--line);border-top:4px solid var(--acc);border-radius:16px;padding:14px 16px 16px;scroll-margin-top:80px}
+.jg-shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 2px 12px}
+.jg-shead h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:var(--acc)}
+.jg-shead p{margin:0;color:var(--soft);font-size:15px}
+.jg-count{margin-left:auto;font-size:14px;color:var(--soft);font-weight:700}
+.jg-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.jg-tile{display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px 8px 10px;border:1.5px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--acc) 4%,var(--paper));color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.jg-tile:hover,a.jg-tile:focus-visible{border-color:var(--acc);box-shadow:0 8px 18px -12px color-mix(in srgb,var(--acc) 80%,transparent);transform:translateY(-1px);outline:0}
+.jg-tile img,.jg-tile .jg-ph{width:100%;aspect-ratio:210/297;object-fit:cover;display:block;border-radius:8px;border:1px solid var(--line);background:#fff;margin:0 0 4px}
+.jg-tn{display:flex;align-items:baseline;gap:6px}
+.jg-tn b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2}
+.jg-tn i{font-style:normal;color:var(--soft);font-size:14px}
+.jg-td{font-size:13.5px;color:var(--soft);line-height:1.35}
+.jg-tg{font-size:13px;font-weight:800;color:var(--acc)}
+.jg-tile.wait{background:transparent;border-style:dashed}
+.jg-tile.wait .jg-ph{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acc) 7%,var(--paper));border-style:dashed;color:color-mix(in srgb,var(--acc) 45%,var(--paper));font-family:var(--display);font-size:clamp(26px,2.6vw,34px)}
+.jg-tile.wait .jg-tn b{color:var(--soft)}
+.jg-tile.wait .jg-tg{color:var(--soft);font-weight:700}
+.jg-meta{margin:-6px 0 4px;color:var(--soft);font-size:16px}
+.jg-meta b{color:var(--ink);margin-right:6px}
+.jg-help{margin:0 0 14px;font-size:16px}
+#jgOne .cr-gcard{text-decoration:none;color:var(--ink)}
+.jg-pn{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0}
+.jg-pn a{text-decoration:none;color:var(--ink)}
+@media (max-width:1000px){.jg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.jg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jg-season{padding:12px 10px 14px}.jg-snav a{padding:9px 12px 8px;font-size:16px}.jg-count{margin-left:0;width:100%}}
+@media print{.jg-snav,.jg-pn{display:none}}
