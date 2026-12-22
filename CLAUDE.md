@@ -1225,6 +1225,8 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 - 자리는 다른 업무 도구와 같음(`WORK`·`TONLY`·`section.bn-e`·`_build/class/build.py`의 `.wk-tools`), 공통 덮개는 입힘. 병명 검색에서 '인플루엔자'는 '인플루엔자균'(세균)을 뺌.
 - **HTML을 직접 고치지 마세요.** 원본 `_build/disease/`(`page.html`·`disease.css`·`disease.js`·`build.py`, 자료 `codes.tsv.gz`). 새 상병마스터 엑셀(같은 시트 꼴)을 받으면 `python3 _build/disease/make_data.py 파일.xlsx` → `build.py`의 `check()` 개수와 `page.html`의 기준 날짜 고침 → `python3 _build/disease/build.py && python3 _build/theme/apply_content_theme.py work/disease-code/index.html`(자동 보완 `run_all.py`에도 들어 있음). 자료나 판정을 바꾸면 화면 결과를 엑셀 '전체코드' 판별 결과와 모두 대조할 것(2026-12-22 44,846개 일치).
 
+- **질병관리청 표 함께 보기(2026-12-22 선생님 요청):** 감염병포털 법정감염병 표(https://dportal.kdca.go.kr/pot/ii/sttyInftnsds/sttyInftnsds.do, 1급 18·2급 22·3급 32·4급 61종)를 `_build/disease/kdca.tsv`에 옮겨 결과 카드마다 '질병관리청 표에는' 칸(감염병 이름·신고 범위)과 표 링크를 보여 줌. 심평원 등급 590개 가운데 538개는 표에 같은 등급으로 있고 **등급이 다른 코드는 없음**(다르면 `build.py`가 멈춤), 45개는 표에서 다른 코드와 함께일 때만('&') 해당해 '제N급인지 확인이 필요해요', 7개(A00·A00.1·A00.9·A97·B01·B34.20·B96.88)는 표에 그 코드 그대로는 없음(메르스는 표에 U18.0 — `ALT`). 표에만 있는 16개(A02·A32·A37·A37.1·B50·U84.3 등)는 표의 등급으로 보여 줌. 이 작업 환경의 curl로는 포털이 열리지 않아 WebFetch로 읽어 옮김 — 표가 바뀌면 `kdca.tsv`와 종수 점검·쪽의 날짜를 함께 고칠 것. 자리표시는 `@KDCA@`·`@KURL@`(중괄호는 JS 템플릿과 겹침). 선생님 드라이브의 구글 시트 '법정감염병 코드 판별기'는 처음 엑셀 그대로이고 사이트와 이어져 있지 않음.
+
 ### 업무 › 교육과정 길잡이 (`work/curriculum/`, 2026-12-12)
 
 - 선생님 요청 '교육과정 길잡이를 업무 메뉴에, 나만 볼 수 있게 비밀번호'. 예산요구서와 같은 자리(`WORK`·`.wk-tools`·메인 `bn-e`·`TONLY`, 덮개는 입히지 않음)에 '🧭 교육과정 길잡이'.
