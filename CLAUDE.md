@@ -354,7 +354,7 @@ grade1/ … grade6/
 ### 쉬는 시간 › 종이접기 › 종이접기 교실 · 수업용 (`break/origami/class.html`, 2026-12-22)
 
 - 선생님 요청 '초등교사 홍지희와 연결하자'로 claude.ai에서 만든 '종이접기 교실'(13가지 · 1~6학년 3단계 · 따라 접기 · A4 안내서 · 색종이 도안)을 종이접기 방 메뉴 '수업 시간에 함께 접기' 카드로 연결. 학년별 75작품(`g1~g6`)과 따로인 수업용 자료.
-- **이 HTML 한 장이 원본**(빌드 없음, 그림은 접는 선 기준으로 계산하는 JS). 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`에서 뺌). PDF 두 개 `break/origami/media/class-guide.pdf`(26쪽)·`class-patterns.pdf`(7쪽)는 이 쪽을 헤드리스 크롬으로 `#print-guide`·`#print-pat` 열어 A4로 찍은 것 — 쪽을 고치면 PDF도 다시 찍을 것.
+- **이 HTML 한 장이 원본**(빌드 없음, 그림은 접는 선 기준으로 계산하는 JS). 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`에서 뺌). PDF 두 개 `break/origami/media/class-guide.pdf`(39쪽)·`class-patterns.pdf`(7쪽)는 이 쪽을 헤드리스 크롬으로 `#print-guide`·`#print-pat` 열어 A4로 찍은 것 — 쪽을 고치면 PDF도 다시 찍을 것.
 
 ### 쉬는 시간 › 스도쿠 (`break/sudoku/`, 2026-10-04)
 
