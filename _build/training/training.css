@@ -93,3 +93,26 @@ select.lt-in{flex:0 1 auto;min-width:min(100%,280px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .lt-btn.go{color:#0E131B!important}}
 :root[data-theme="dark"] main .lt-btn.go{color:#0E131B!important}
 @media print{.tr-tabs,#pn-list,#pn-rule,.tr-pick select,.creditbar{display:none!important}#pn-goal{display:block!important}}
+/* 근거 공문 */
+.tr-src{margin-top:10px}
+.tr-dh{display:block;font-size:15px;font-weight:700;color:var(--soft);margin-bottom:2px}
+.tr-docs{list-style:none;margin:0;padding:0}
+.tr-docs>li{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.tr-docs>li:first-child{border-top:0}
+.tr-docs b{font-size:16.5px}.tr-docs small{display:block;font-size:14.5px;color:var(--soft)}
+.tr-dl{list-style:none;margin:8px 0 0;padding:0}
+.tr-doc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.tr-fn{font-size:16px;font-weight:700}.tr-fn small{font-weight:400;color:var(--soft)}
+.lt-btn.del{color:var(--bad)}
+.tr-txt{margin-top:10px}
+.tr-pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:inherit;font-size:15.5px;line-height:1.65;max-height:420px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 0}
+.tr-pre mark{background:color-mix(in srgb,#F2C94C 55%,transparent);color:inherit;border-radius:2px}
+.tr-find{flex:0 1 280px}
+/* 조건 더 걸기 */
+.tr-adv{grid-column:1/-1;border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.tr-adv>summary{cursor:pointer;font-weight:700;font-size:15.5px;min-height:40px;display:flex;align-items:center;gap:8px;color:var(--acc)}
+.tr-adv>summary small{font-weight:400;color:var(--soft)}
+.tr-adv>.tr-grid{margin-top:6px}
+.tr-f small{font-weight:400;font-size:13.5px}
+.tr-save{border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:760px){.tr-doc .tr-f.w3{grid-column:1/-1}}
