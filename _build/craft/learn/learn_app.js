@@ -68,7 +68,7 @@ function print(nums) {
   srcs.forEach(function (s) { var im = new Image(); im.onload = im.onerror = function () { if (--left === 0) go(); }; im.src = s; });
 }
 function route() {
-  var m = /^#(l\d\d)$/.exec(location.hash), d = m && window.LG.filter(function (x) { return x.id === m[1]; })[0];
+  var m = /^#(l\d{2,})$/.exec(location.hash), d = m && window.LG.filter(function (x) { return x.id === m[1]; })[0];
   if (d) view(d); else { document.documentElement.style.removeProperty('--acc'); $('crView').hidden = true; $('crPick').hidden = false; list(); }
 }
 $('crBack').onclick = function () { try { sessionStorage.setItem('hj-learn-last', cur.id); } catch (e) {} location.hash = ''; };
