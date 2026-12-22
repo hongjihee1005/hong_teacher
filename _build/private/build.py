@@ -48,6 +48,9 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 .pv-f label{{display:flex;gap:8px;align-items:center;font-size:.9em}}
 .pv-f button,.pv-out{{font:inherit;padding:14px 18px;border-radius:14px;border:0;background:var(--acc);color:#fff;cursor:pointer}}
 .pv-out{{background:transparent;color:var(--ink);border:2px solid var(--line);margin-top:22px;font-size:.85em;padding:10px 14px}}
+
+.pv-hint{{font:inherit;font-size:.85em;align-self:flex-start;background:none;border:0;padding:4px 2px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}}
+.pv-hintt{{margin:0;font-size:.95em}}
 .pv-err{{color:#C0392B;min-height:1.3em;margin:0}}
 [hidden]{{display:none!important}}
 </style>{UNIFY}</head><body><main>
@@ -60,6 +63,8 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <input type="password" id="pvP" inputmode="numeric" aria-label="비밀번호" placeholder="비밀번호" autofocus>
 <label><input type="checkbox" id="pvR"> 이 기기에서 기억하기</label>
 <button type="submit">열기</button>
+<button type="button" class="pv-hint" id="pvH" aria-expanded="false">비밀번호 힌트</button>
+<p class="pv-hintt" id="pvHT" hidden>힌트: 생일</p>
 <p class="pv-err" id="pvE" role="alert"></p>
 </form>
 </section>
@@ -79,6 +84,7 @@ async function sha(s){{var b=await crypto.subtle.digest('SHA-256',new TextEncode
 $('pvF').addEventListener('submit',async function(e){{e.preventDefault();var h=await sha('hj-private:'+$('pvP').value.trim());
  if(h!==H){{$('pvE').textContent='비밀번호가 맞지 않아요.';$('pvP').select();return}}
  try{{sessionStorage.setItem(K,H);if($('pvR').checked)localStorage.setItem(K,H)}}catch(e){{}}$('pvP').value='';$('pvE').textContent='';show(true)}});
+$('pvH').addEventListener('click',function(){{var t=$('pvHT'),o=t.hidden;t.hidden=!o;this.setAttribute('aria-expanded',o?'true':'false')}});
 $('pvO').addEventListener('click',function(){{try{{sessionStorage.removeItem(K);localStorage.removeItem(K)}}catch(e){{}}show(false)}});
 try{{localStorage.removeItem('hj-owner')}}catch(e){{}}
 show(ok());
