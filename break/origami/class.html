@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종이접기 교실</title>
+<meta name="claude:search" content="초등학생용 종이접기 수업 자료. 강아지 얼굴, 종이비행기, 표창, 다면체 모듈(정육면체), 3D 블록접기를 단계별 그림으로 한 장씩 넘겨 보며 따라 접고, A4 안내서와 접는 선이 인쇄된 색종이 도안을 볼 수 있습니다. 1~6학년 수준별 3단계로 나뉜 origami 학습지이자 접기 설명서입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171f);--ink:light-dark(#1b1f2a,#eef0f5);--soft:light-dark(#f2f4f8,#1f2430);--line:light-dark(#d9dde6,#343a48);--blue:#2457d6;--l1:#ff9f1c;--l2:#2ec4b6;--l3:#e71d36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Black Han Sans",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sitebar{background:#14284a;font-size:15px}
+.sitebar .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;min-height:44px}
+.sitebar a{color:#cfd8ea;text-decoration:none;padding:8px 0}
+.sitebar a:hover,.sitebar a:focus-visible{color:#fff;text-decoration:underline}
+.sitebar .sp{flex:1}
+</style>
+<div class="sitebar"><div class="wrap"><a href="../../index.html">초등교사 홍지희 수업 자료실</a><a href="index.html">← 종이접기 방으로</a><span class="sp"></span><a href="media/class-guide.pdf" download>안내서 PDF 받기</a><a href="media/class-patterns.pdf" download>색종이 도안 PDF 받기</a></div></div>
+
+<style>
+header{background:#1d3557;color:#fff;padding:22px 0 0}
+header h1{font-size:clamp(32px,6vw,50px)}
+header p{margin:6px 0 16px;color:#cfd8ea;max-width:60ch}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav button{flex:none;border:0;background:transparent;color:#cfd8ea;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;font-size:17px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <h1>종이접기 교실</h1>
+    <p>그림을 한 장씩 넘기며 따라 접고, 안내서와 색종이 도안을 인쇄해 쓰는 1~6학년 수준별 자료</p>
+    <nav role="tablist">
+      <button role="tab" id="t-learn" aria-selected="true" data-v="learn">따라 접기</button>
+      <button role="tab" id="t-guide" aria-selected="false" data-v="guide">A4 안내서</button>
+      <button role="tab" id="t-pat" aria-selected="false" data-v="pat">색종이 도안</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+section.view{padding:22px 0 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 16px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.card{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:10px;text-align:left;display:grid;gap:4px}
+.card[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+.card svg{width:100%;background:#fff;border-radius:10px}
+.card b{font-size:16px}.card small{opacity:.8}
+.lv{display:inline-block;font-size:13px;color:#fff;border-radius:6px;padding:1px 8px;width:max-content}
+.lv1{background:#e08600}.lv2{background:#16958a}.lv3{background:#c8102e}
+.viewer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.viewer{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#fff;border-radius:20px;border:2px solid var(--line);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.stage svg{width:100%;height:100%}
+.stepno{position:absolute;top:12px;left:12px;background:#1d3557;color:#fff;font-family:"Black Han Sans";font-size:22px;border-radius:12px;padding:2px 14px}
+.side h2{font-size:clamp(28px,4vw,40px);margin:6px 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;opacity:.85;margin-bottom:12px}
+.say{font-size:clamp(19px,2.4vw,23px);line-height:1.5;min-height:5.2em;background:var(--soft);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.warn{margin:-6px 0 14px;padding:10px 14px;border-radius:12px;background:light-dark(#fff4d6,#3a3020);font-size:16px}.warn::before{content:"주의할 점  ";font-weight:700;color:#b35c00}
+.res{display:flex;gap:12px;align-items:center;margin:0 0 14px;background:var(--soft);border-radius:14px;padding:8px 12px;font-size:15px}.res svg{width:110px;flex:none;background:#fff;border-radius:10px;border:1px solid var(--line)}.res .an,.cell .rs .an{display:none}
+.ctrl{display:flex;gap:10px;align-items:center}
+.ctrl button{min-height:52px;border-radius:14px;border:0;padding:0 22px;font-size:18px}
+.prev{background:var(--soft)}.next{background:var(--blue);color:#fff;flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:13px;padding:0}
+.dots button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;align-items:center;margin-top:10px}
+.legend svg{width:46px;height:12px;vertical-align:middle}
+.box{border-left:5px solid var(--l2);background:var(--soft);border-radius:0 12px 12px 0;padding:10px 14px;margin-top:14px;font-size:16px}
+.box.math{border-color:var(--blue)}
+.box h3{font-size:18px;margin-bottom:4px}
+.box ul{margin:4px 0 0;padding-left:20px}
+.box h4{margin:10px 0 2px;font-size:15px}.tch summary{cursor:pointer;min-height:32px}.tch summary h3{display:inline}
+.tchp table th{width:8em}.tchp .box{border-left-width:6px;margin-top:10px;font-size:14.5px}.tchp table{width:100%;border-collapse:collapse;font-size:14px}.tchp td,.tchp th{border:1px solid #ccd;padding:6px 8px;text-align:left;vertical-align:top}.tchp th{background:#eef1f7;width:6.5em}
+</style>
+<section class="view wrap" id="v-learn">
+  <div class="chips" id="lvchips"></div>
+  <div class="cards" id="cards"></div>
+  <div class="viewer">
+    <div class="stage" id="stage"></div>
+    <div class="side">
+      <div id="mhead"></div>
+      <p class="say" id="say" aria-live="polite"></p><p class="warn" id="warn"></p><div class="res" id="res"></div>
+      <div class="ctrl"><button class="prev" id="prev">◀ 이전</button><button class="next" id="next">다음 ▶</button></div>
+      <div class="dots" id="dots"></div>
+      <div class="legend" id="legend"></div>
+      <div id="extra"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.page{background:#fff;color:#1b1f2a;border:1px solid var(--line);border-radius:6px;padding:28px 30px;margin:0 auto 22px;max-width:820px}
+.page .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid #1d3557;padding-bottom:8px;margin-bottom:12px}
+.page h2{font-size:30px}
+.page .info{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cell{border:1px solid #d9dde6;border-radius:10px;padding:6px;break-inside:avoid}
+.cell .n{font-family:"Black Han Sans";color:#1d3557;font-size:18px}
+.cell svg{width:100%;display:block}
+.cell p{margin:2px 0 0;font-size:13.5px;line-height:1.45}.cell .cw{color:#9a4d00;font-size:12.5px}.cell .rs{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:#555}.cell .rs svg{width:30%;border:1px solid #e3e6ee;border-radius:6px}
+.page .box{background:#f2f4f8}
+.pnote{font-size:14px;opacity:.85;max-width:820px;margin:0 auto 16px}
+</style>
+<section class="view wrap" id="v-guide" hidden>
+  <p class="pnote">모델마다 학생용 접기 안내 1쪽과 교사용 수업 안내 1쪽이 있습니다. 인쇄할 때는 <a href="media/class-guide.pdf" download>안내서 PDF</a>를 받아 쓰시면 A4 크기에 맞게 나옵니다.</p>
+  <div id="guide"></div>
+</section>
+
+<style>
+.pctl{display:grid;gap:12px;background:var(--soft);border-radius:16px;padding:14px 16px;margin-bottom:18px;max-width:820px}
+.pctl .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pctl .row>span{width:5.5em;font-size:15px}
+.sw{width:40px;height:40px;border-radius:10px;border:3px solid transparent}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.sheet{background:#fff;color:#1b1f2a;border:1px solid var(--line);border-radius:6px;padding:20px;margin:0 auto 22px;max-width:820px}
+.sheet h3{font-size:22px}
+.sheet .hint{font-size:14px;margin:4px 0 12px}
+.sheet .sq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sheet svg{max-width:100%;height:auto}
+</style>
+<section class="view wrap" id="v-pat" hidden>
+  <div class="pctl">
+    <div class="row"><span>종이 색</span><div class="row" id="swatches"></div></div>
+    <div class="row"><span>무늬</span><div class="row" id="pats"></div></div>
+    <div class="row"><span>접는 선</span><div class="row" id="lns"></div></div>
+  </div>
+  <p class="pnote">실제 크기(15cm·13cm·9cm 정사각형, A4 32등분 블록)로 인쇄되도록 만든 도안입니다. 인쇄할 때는 <a href="media/class-patterns.pdf" download>색종이 도안 PDF</a>를 받아 ‘실제 크기(100%)’로 인쇄하세요. 접는 선은 인쇄된 면을 위로 놓고 접을 때 보이는 선입니다.</p>
+  <div id="sheets"></div>
+</section>
+
+<style>
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  header,.pnote,.pctl,#v-learn{display:none!important}
+  section.view{padding:0;max-width:none}
+  .page,.sheet{border:0;border-radius:0;padding:0;margin:0;max-width:none;break-after:page;height:272mm;overflow:hidden}
+  .sheet svg{max-width:none}
+  .grid{gap:3mm;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tchp{font-size:9.5pt;line-height:1.4}.tchp h2{font-size:20pt}.tchp .box{margin-top:2.5mm;padding:1.5mm 3mm;font-size:9.5pt}.tchp .box h3{font-size:11pt;margin:0}.tchp td,.tchp th{padding:1.2mm 2mm;font-size:9pt}.tchp ul{margin:1mm 0 0}
+  .cell p{font-size:9pt;line-height:1.35}.cell .cw{font-size:8pt}.cell svg{max-height:40mm;margin:0 auto}
+}
+body.pr-guide #v-guide,body.pr-pat #v-pat{display:block!important}
+body.pr-guide #v-pat,body.pr-pat #v-guide{display:none!important}
+</style>
+
+<footer style="text-align:center;padding:24px 16px 40px;font-size:15px;opacity:.85">쉬는 시간·수업 시간에 함께 접는 종이접기 자료입니다.<br>만든 사람: 초등교사 홍지희 · hongjihee1005@gmail.com · <a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener">유튜브 @hongjihee1005</a></footer>
+<script>
+{
+/* ---------- 그림 도구 ---------- */
+const S='#2b2b2b';
+const poly=(p,f,o='')=>`<polygon points="${p}" fill="${f}" stroke="${S}" stroke-width="1.6" stroke-linejoin="round" ${o}/>`;
+const V=(a,b,c,d)=>`<line class="an" x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#1a5fd6" stroke-width="2" stroke-dasharray="7 5"/>`;
+const M=(a,b,c,d)=>`<line class="an" x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#d6262c" stroke-width="2" stroke-dasharray="9 3 2 3"/>`;
+const L=(a,b,c,d,w=1)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${S}" stroke-width="${w}"/>`;
+const T=(x,y,s,z=11,f='#333',a='middle')=>`<text class="an" x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="${a}" font-family="Gowun Dodum,sans-serif" font-weight="700">${s}</text>`;
+const A=(x1,y1,x2,y2,b=30)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;const cx=mx-dy/l*b,cy=my+dx/l*b;return `<path class="an" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#c2185b" stroke-width="2.2" marker-end="url(#ah)"/>`};
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const FLIP=(x=170,y=30)=>`<g class="an" transform="translate(${x},${y})"><path d="M-12 0a12 12 0 1 1 4 9" fill="none" stroke="#c2185b" stroke-width="2.2" marker-end="url(#ah)"/></g>${T(x,y+28,'뒤집기',10,'#c2185b')}`;
+const DEF='<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2185b"/></marker></defs>';
+const svg=(i,vb='0 0 200 200')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img">${DEF}${i}</svg>`;
+const W='#ffffff';
+
+/* ---------- 모델 ---------- */
+const dogC='#f4a259',dogD='#d9822b';
+const plC='#5b9be0',plD='#3a78c2';
+const sA='#e94f37',sAd='#b8361f',sB='#2e86ab',sBd='#1f6280';
+const cR='#e63946',cG='#2a9d8f',cY='#f4a261';
+const bC='#ff7aa2',bD='#e0507f';
+
+/* 펭귄 3D 블록 무늬 (18칸 × 11줄, 아래부터) */
+const PEN=(()=>{const R=[];for(let r=0;r<11;r++){const a=Array(18).fill('K');
+  if(r===0)[7,8,10,11].forEach(c=>a[c]='O');
+  if(r>=2&&r<=8)for(let c=6;c<=12;c++)a[c]='W';
+  if(r===7)a[9]='O';
+  if(r===8){a[7]='K';a[11]='K'}
+  R.push(a)}return R})();
+const PCOL={K:'#2b2d42',W:'#ffffff',O:'#ff9f1c'};
+const penCount=(()=>{const n={K:0,W:0,O:0};PEN.flat().forEach(k=>n[k]++);return n})();
+
+const ring=(c1='#2b2d42',c2='#555a70')=>{let s='';for(let i=0;i<18;i++){const a=i/18*Math.PI*2,b=(i+.5)/18*Math.PI*2;
+  const p=(r,t)=>`${(100+r*Math.cos(t)).toFixed(1)},${(100+r*Math.sin(t)).toFixed(1)}`;
+  s+=poly(`${p(78,a)} ${p(78,a+.33)} ${p(58,a+.165)}`,c1);
+  s+=poly(`${p(62,b)} ${p(62,b+.33)} ${p(42,b+.165)}`,c2)}
+  return s+T(100,104,'18개 × 2줄',13)};
+
+const chart=()=>{let s='';const cw=10,ch=14,x0=10,y0=12;
+  for(let r=0;r<11;r++){const y=y0+(10-r)*ch,off=r%2?cw/2:0;
+    for(let c=0;c<18;c++){const x=x0+c*cw+off;s+=`<rect x="${x}" y="${y}" width="${cw-1}" height="${ch-1}" rx="2" fill="${PCOL[PEN[r][c]]}" stroke="#999" stroke-width=".6"/>`}
+    s+=T(x0-4,y+10,r+1,7,'#666','end')}
+  return s+T(100,184,'↑ 앞(가운데 7칸이 배)',10)};
+
+const U=(x,y,col,r=0,s=1,o='')=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${s})">${poly('20,-40 20,0 -20,40 -20,0',col,o)}${poly('-20,0 0,-20 20,0 0,20',col,'fill-opacity=".5"')}</g>`;
+const cube=(top=1,left=1,right=1,hole=0)=>{let s='';
+  if(top)s+=poly('100,30 160,60 40,60',cR)+poly('40,60 160,60 100,90',cG);
+  if(left)s+=poly('40,60 100,90 100,165',cY)+poly('40,60 100,165 40,135',cR);
+  if(right&&!hole)s+=poly('100,90 160,60 100,165',cG)+poly('160,60 160,135 100,165',cY);
+  if(hole)s+=poly('100,90 160,60 160,135 100,165','#3b3b3b','stroke-dasharray="4 3"');
+  return s};
+/* ---------- 접기 계산 도구: 접는 선을 기준으로 종이 조각을 정확히 뒤집어 그려요 ---------- */
+const side=(p,a,b)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+const refl=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy),fx=a[0]+t*dx,fy=a[1]+t*dy;return[2*fx-p[0],2*fy-p[1]]};
+const half=(P,a,b,s)=>{const o=[],e=1e-6;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],sp=side(p,a,b)*s,sq=side(q,a,b)*s;if(sp>=-e)o.push(p);if((sp>e&&sq<-e)||(sp<-e&&sq>e)){const t=sp/(sp-sq);o.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}}return o};
+const fold=(P,a,b,tip)=>{const s=Math.sign(side(tip,a,b));return{stay:half(P,a,b,-s),moved:half(P,a,b,s).map(p=>refl(p,a,b))}};
+const cut=(P,a,b,keep)=>half(P,a,b,Math.sign(side(keep,a,b)));
+const ptS=P=>P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const PG=(P,f,o='')=>P.length>2?poly(ptS(P),f,o):'';
+const seg=(P,a,b)=>{const q=half(P,a,b,1).filter(p=>Math.abs(side(p,a,b))<1e-4);if(q.length<2)return null;const d=[b[0]-a[0],b[1]-a[1]],k=u=>u[0]*d[0]+u[1]*d[1];q.sort((u,v)=>k(u)-k(v));return[q[0],q[q.length-1]]};
+const VC=(P,a,b)=>{const s=seg(P,a,b);return s?V(s[0][0],s[0][1],s[1][0],s[1][1]):''};
+const MC=(P,a,b)=>{const s=seg(P,a,b);return s?M(s[0][0],s[0][1],s[1][0],s[1][1]):''};
+const TG=(x,y)=>`<circle class="an" cx="${x}" cy="${y}" r="5" fill="none" stroke="#c2185b" stroke-width="2"/>`;
+const bis=(p,q)=>{const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],d=[q[0]-p[0],q[1]-p[1]];return[m,[m[0]-d[1],m[1]+d[0]]]};
+const SQ=[[20,20],[180,20],[180,180],[20,180]],DIA=[[100,20],[180,100],[100,180],[20,100]],TRI=[[20,100],[180,100],[100,180]];
+
+/* 고양이 */
+const catC='#8d99ae',catD='#6c7891',catE='#ffd6e0';
+const ca1=fold(TRI,[100,100],[60,140],[20,100]),ca2=fold(ca1.stay,[100,100],[140,140],[180,100]);
+const catBase=ca2.stay,flL=ca1.moved,flR=ca2.moved;
+const [eLa,eLb]=bis([100,180],[50,84]),[eRa,eRb]=bis([100,180],[150,84]);
+const eL=fold(flL,eLa,eLb,[100,180]),eR=fold(flR,eRa,eRb,[100,180]);
+const chinA=[0,160],chinB=[200,160];
+const kB=fold(catBase,chinA,chinB,[100,180]),kL=fold(eL.stay,chinA,chinB,[100,180]),kR=fold(eR.stay,chinA,chinB,[100,180]);
+const catHead=PG(kB.stay,catC)+PG(kL.stay,catD)+PG(kR.stay,catD)+PG(eL.moved,catE)+PG(eR.moved,catE)+PG(kB.moved,catD);
+/* 배 */
+const btC='#e76f51',btS='#f4a261';
+const bt1=fold(TRI,[0,122],[200,122],[100,180]);
+const hull2=cut(cut(bt1.stay,[48,0],[48,200],[100,100]),[152,0],[152,200],[100,100]);
+const waves='<path d="M10 150q15-10 30 0t30 0 30 0 30 0 30 0 30 0" fill="none" stroke="#4dabf7" stroke-width="3"/><path d="M25 168q15-10 30 0t30 0 30 0 30 0 30 0" fill="none" stroke="#a5d8ff" stroke-width="3"/>';
+/* 자동차 */
+const carC='#ffd23f',carD='#e0a800';
+const cr1=fold(SQ,[0,60],[200,60],[100,20]),cr2=fold(cr1.stay,[0,140],[200,140],[100,180]);
+const BAND=cr2.stay;
+const carBody=cut(cut(cut(cut(BAND,[20,88],[48,60],[100,100]),[152,60],[180,88],[100,100]),[20,126],[34,140],[100,100]),[166,140],[180,126],[100,100]);
+const wheels=C(58,140,15,'#333')+C(58,140,6,'#bbb')+C(142,140,15,'#333')+C(142,140,6,'#bbb');
+const carWin=poly('54,70 96,70 96,96 46,96','#bde0fe')+poly('104,70 146,70 154,96 104,96','#bde0fe');
+/* 도형 */
+const shC='#7bdff2',shD='#3fb5cf';
+const EQ=[100,180-80*Math.sqrt(3)];
+const [eqA,eqB]=[[20,180],[(180+EQ[0])/2,(180+EQ[1])/2]];
+/* 마스 상자 */
+const msC='#90be6d',msD='#5e9a3f',msW='#e9f5db';
+const BL=[[43.4,43.4],[156.6,43.4],[156.6,156.6],[43.4,156.6]];
+const HEX=[[60,60],[140,60],[180,100],[140,140],[60,140],[20,100]];
+const LONG=[[40,80],[160,80],[180,100],[160,120],[40,120],[20,100]];
+const box=(full=1)=>poly('100,60 170,95 100,130 30,95',msD)+poly('30,95 100,60 100,100 30,135',msC)+poly('100,60 170,95 170,135 100,100',msC)+poly('100,140 170,175 100,210 30,175','none','opacity="0"')+(full?poly('30,95 100,130 100,170 30,135',msC)+poly('100,130 170,95 170,135 100,170',msC):poly('30,95 100,130 100,170 30,135',msC)+poly('100,130 170,95 170,135 100,170',msW,'stroke-dasharray="4 3"'));
+/* 별 팔면체 */
+const star8=()=>{const c=['#e63946','#2a9d8f','#f4a261','#457b9d'];let s='';for(let i=0;i<8;i++){const a=i/8*Math.PI*2-Math.PI/2,b=a+Math.PI/8,d=a-Math.PI/8;const P=(r,t)=>[100+r*Math.cos(t),100+r*Math.sin(t)];s+=PG([P(80,a),P(38,b),[100,100]],c[i%4])+PG([P(80,a),P(38,d),[100,100]],c[(i+1)%4],'fill-opacity=".8"')}return s};
+
+const NEW={
+cat:{id:'cat',name:'고양이 얼굴',cat:'동물',lv:1,grade:'1~2학년',time:'15분',paper:'15cm 색종이 1장, 사인펜',goal:'모서리를 꼭짓점에 맞춰 접고, 접은 부분을 다시 접어 귀를 만들어요.',
+ tip:'강아지 얼굴을 먼저 접어 본 뒤에 하면 쉬워요. 귀 끝이 머리 위로 똑같은 높이로 솟게 맞추는 것이 핵심이에요.',
+ flow:[['도입 5분','강아지 얼굴과 고양이 얼굴 비교하기 — 귀 모양이 어떻게 다를까?'],['전개 25분','함께 접기 → 귀 높이 맞추기 → 수염·표정 그리기'],['정리 10분','고양이 표정(웃는, 화난, 졸린) 소개하기']],
+ talk:['강아지 귀와 고양이 귀는 접는 방향이 어떻게 다를까요?','양쪽 귀 높이를 똑같이 하려면 무엇을 기준으로 할까요?'],
+ check:['모서리를 꼭짓점에 맞춰 접을 수 있다','양쪽 귀를 같은 높이로 접을 수 있다','표정을 그려 작품을 완성할 수 있다'],
+ extend:['몸통을 하나 더 접어 붙여 고양이 전신 만들기','고양이 가족 이야기 꾸미기'],
+ steps:[
+ [PG(DIA,W)+V(20,100,180,100)+A(100,34,100,166,-46)+T(100,196,'색깔 면이 바닥으로',11),'색깔 면을 바닥에 놓고 마름모 모양으로 돌려요. 위 꼭짓점을 아래 꼭짓점에 맞춰 반으로 접어요.','두 꼭짓점이 정확히 겹친 뒤 선을 눌러요.'],
+ [PG(TRI,catC)+VC(TRI,[100,100],[60,140])+VC(TRI,[100,100],[140,140])+A(26,104,96,174,-34)+A(174,104,104,174,34)+TG(100,180),'왼쪽 끝과 오른쪽 끝을 아래 꼭짓점(동그라미)에 맞춰 접어요.','윗변의 가운데에서부터 접히도록 양쪽을 똑같이 맞춰요.'],
+ [PG(catBase,catC)+PG(flL,catD)+PG(flR,catD)+VC(flL,eLa,eLb)+VC(flR,eRa,eRb)+A(96,176,54,90,-40)+A(104,176,146,90,40)+TG(50,84)+TG(150,84),'방금 접은 두 날개의 아래 끝을 바깥 위쪽으로 비스듬히 접어 올려 귀를 만들어요.','귀 끝이 머리 위로 똑같은 높이(동그라미)까지 올라오게 해요.'],
+ [PG(catBase,catC)+PG(eL.stay,catD)+PG(eR.stay,catD)+PG(eL.moved,catE)+PG(eR.moved,catE)+VC(catBase,chinA,chinB)+A(100,176,100,146,24),'귀가 생겼어요. 아래쪽 뾰족한 끝을 조금 위로 접어 턱을 만들어요.','손가락 한 마디만큼만 접어요.'],
+ [catHead+C(84,128,5,'#222')+C(116,128,5,'#222')+poly('96,140 104,140 100,146','#e5677e')+'<path d="M100 146q-6 6-12 2M100 146q6 6 12 2M70 140h-22M70 146l-20 6M130 140h22M130 146l20 6" fill="none" stroke="#222" stroke-width="1.6"/>','눈, 코, 수염을 그리면 고양이 얼굴 완성!','귀 안쪽에 분홍색을 칠하면 더 귀여워요.']
+ ]},
+boat:{id:'boat',name:'돛단배',cat:'탈것',lv:1,grade:'1~2학년',time:'10분',paper:'15cm 색종이 1장',goal:'접는 선을 기준으로 위로 접기, 뒤로 접기(산접기)를 익혀요.',
+ tip:'3번에서 돛을 올리는 높이에 따라 배 모양이 달라져요. 바다 그림 위에 붙여 ‘우리 반 바다’를 꾸며 보세요.',
+ flow:[['도입 5분','배 사진 보기 — 돛은 무슨 일을 할까?'],['전개 20분','함께 접기 → 돛 높이를 바꿔 보기 → 깃발·창문 그리기'],['정리 15분','큰 종이 바다에 붙여 함대 꾸미기']],
+ talk:['돛을 더 높이 올리려면 어디를 접어야 할까요?','배의 양 끝을 뒤로 접으면 모양이 어떻게 달라질까요?'],
+ check:['꼭짓점을 맞춰 반으로 접을 수 있다','안내 선을 따라 위로 접을 수 있다','뒤로 접기(산접기)를 할 수 있다'],
+ extend:['돛 높이가 다른 배 비교하기','색종이 크기를 바꿔 큰 배·작은 배 만들기'],
+ steps:[
+ [PG(DIA,W)+V(20,100,180,100)+A(100,34,100,166,-46)+T(100,196,'색깔 면이 바닥으로',11),'색깔 면을 바닥에 놓고 마름모 모양으로 놓아요. 위 꼭짓점을 아래 꼭짓점에 맞춰 반으로 접어요.','꼭짓점을 정확히 맞춰요.'],
+ [PG(TRI,btC)+VC(TRI,[0,122],[200,122])+A(100,176,100,66,-40)+TG(100,64),'아래 뾰족한 끝을 위로 올려 접어요. 끝이 윗변보다 높이(동그라미) 올라오게 해요.','이 부분이 돛이 돼요. 높이 올릴수록 돛이 커지고 배는 얇아져요.'],
+ [PG(bt1.stay,btC)+PG(bt1.moved,btS)+M(48,100,48,112)+M(152,100,152,112)+A(32,96,60,96,-14)+A(168,96,140,96,14)+T(100,150,'양 끝을 뒤로',11,'#d6262c'),'배 몸통의 양쪽 뾰족한 끝을 뒤로(산접기) 접어요.','앞에서 보면 끝이 사라지고 몸통이 짧아져요.'],
+ [PG(hull2,btC)+PG(bt1.moved,btS)+L(100,64,100,40,2)+poly('100,40 118,46 100,52','#e63946')+waves,'깃발을 그리고 바다 그림 위에 붙이면 돛단배 완성!','몸통에 동그란 창문을 그려도 좋아요.']
+ ]},
+car:{id:'car',name:'자동차',cat:'탈것',lv:1,grade:'1~2학년',time:'15분',paper:'15cm 색종이 1장, 사인펜',goal:'가장자리를 가운데 선에 맞춰 접고, 모서리를 작게 접어 모양을 다듬어요.',
+ tip:'모서리를 접는 크기를 바꾸면 버스, 승용차, 트럭처럼 다른 차가 돼요. 바퀴는 동그라미 스티커를 붙여도 좋아요.',
+ flow:[['도입 5분','우리 동네 탈것 이야기하기'],['전개 25분','함께 접기 → 모서리 크기 바꿔 다른 차 만들기 → 창문·바퀴 그리기'],['정리 10분','도로 그림 위에 차 세우기, 차 이름 붙이기']],
+ talk:['위쪽 모서리를 크게 접으면 어떤 차가 될까요?','가운데 선에 맞추려면 어디를 보며 접어야 할까요?'],
+ check:['가장자리를 가운데 선에 맞춰 접을 수 있다','모서리를 뒤로 작게 접을 수 있다','창문과 바퀴를 그려 완성할 수 있다'],
+ extend:['구급차·소방차·경찰차로 꾸미기','도로 지도 위에 차를 놓고 길 찾기 놀이'],
+ steps:[
+ [PG(SQ,W)+V(20,100,180,100)+A(100,30,100,170,-40)+T(100,196,'색깔 면이 바닥으로',11),'색깔 면을 바닥에 놓고 가로로 반 접었다가 펴서 가운데 선을 만들어요.','모서리끼리 정확히 맞춰요.'],
+ [PG(SQ,W)+L(20,100,180,100,.8)+V(20,60,180,60)+V(20,140,180,140)+A(40,24,40,96,-20)+A(160,176,160,104,-20)+TG(40,100)+TG(160,100),'위쪽 가장자리와 아래쪽 가장자리를 가운데 선(동그라미)에 맞춰 접어요.','두 가장자리가 가운데에서 딱 만나야 차 몸통이 반듯해요.'],
+ [PG(cr1.moved,carC)+PG(cr2.moved,carC)+L(20,100,180,100,.8)+M(20,88,48,60)+M(152,60,180,88)+M(20,126,34,140)+M(166,140,180,126)+T(100,124,'네 모서리를 뒤로',11,'#d6262c'),'네 모서리를 뒤로(산접기) 작게 접어요. 위쪽은 크게, 아래쪽은 작게 접어요.','위쪽 모서리가 앞유리, 아래쪽 모서리가 범퍼가 돼요.'],
+ [PG(carBody,carC)+L(20,100,180,100,.8)+carWin+wheels+C(172,112,4,'#fff3b0'),'창문과 바퀴를 그리면 자동차 완성!','바퀴는 아래 모서리에 반쯤 걸치게 그려요.']
+ ]},
+shapes:{id:'shapes',name:'접어서 도형 만들기',cat:'수학',lv:2,grade:'3~4학년',time:'40분',paper:'15cm 색종이 4장, 자, 각도기(4학년)',goal:'종이를 접어 직사각형, 삼각형, 사다리꼴, 평행사변형, 정삼각형을 만들고 그 성질을 확인해요.',
+ tip:'단계마다 접은 모양을 학습지에 대고 따라 그리게 하면 도형의 성질을 기록하기 좋아요. 3학년은 1~4단계, 4학년은 5~8단계를 중심으로 해요.',
+ math:['직사각형: 네 각이 모두 직각','정사각형: 네 변의 길이가 같고 네 각이 직각','사다리꼴: 평행한 변이 한 쌍이라도 있는 사각형','평행사변형: 마주 보는 두 쌍의 변이 평행','정삼각형: 세 변의 길이가 같고 세 각이 모두 60°'],
+ flow:[['도입 5분','색종이 한 장으로 몇 가지 도형을 만들 수 있을지 예상하기'],['전개 30분','단계별로 접기 → 만든 도형을 학습지에 따라 그리기 → 자·각도기로 성질 확인'],['정리 5분','도형 이름과 성질 짝짓기 퀴즈']],
+ talk:['반으로 접었을 때 생긴 도형의 각은 어떤 각일까요?','사다리꼴과 평행사변형은 무엇이 다를까요?','정삼각형의 세 변이 같은지 어떻게 확인할 수 있을까요?'],
+ check:['접은 도형의 이름을 말할 수 있다','자·각도기로 도형의 성질을 확인할 수 있다','도형 사이의 같은 점과 다른 점을 설명할 수 있다'],
+ extend:['도형 카드 만들어 분류 놀이','정삼각형 4개로 정사면체 만들기(5학년 연결)'],
+ steps:[
+ [PG(SQ,shC)+T(100,108,'정사각형',16),'색종이는 정사각형이에요. 네 변의 길이를 자로 재어 보고, 네 각이 직각인지 직각 삼각자로 확인해요.','모든 단계를 같은 크기의 색종이로 해요.'],
+ [PG(SQ,W)+V(20,100,180,100)+A(100,30,100,170,-40)+TG(100,180),'위 가장자리를 아래 가장자리에 맞춰 반으로 접어요.','모서리 두 개를 함께 맞춰야 직각이 정확해요.'],
+ [PG([[20,100],[180,100],[180,180],[20,180]],shC)+T(100,146,'직사각형',16)+'<path d="M20 168h12v12" fill="none" stroke="#333" stroke-width="1.4"/>','직사각형이 되었어요. 네 각이 모두 직각이에요. 긴 변과 짧은 변의 길이를 재어 비교해요.','처음 정사각형보다 넓이가 절반이에요.'],
+ [PG(SQ,W)+V(20,20,180,180)+A(176,24,24,176,40)+TG(20,180),'새 색종이를 꺼내 대각선으로 접어요. 오른쪽 위 꼭짓점을 왼쪽 아래 꼭짓점에 맞춰요.','꼭짓점끼리 정확히 맞춰요.'],
+ [PG([[20,20],[180,180],[20,180]],shC)+T(66,140,'직각삼각형',14)+'<path d="M20 168h12v12" fill="none" stroke="#333" stroke-width="1.4"/>','직각삼각형이 되었어요. 두 변의 길이가 같아서 ‘직각이등변삼각형’이라고도 해요.','직각이 어디에 있는지 찾아 표시해요.'],
+ [PG([[20,100],[180,100],[180,180],[20,180]],shC)+V(20,180,100,100)+A(26,104,96,174,-30)+TG(100,180),'2번의 직사각형을 다시 만들고, 왼쪽 위 모서리를 아래 가장자리(동그라미)에 닿게 비스듬히 접어요.','접는 선이 왼쪽 아래 꼭짓점에서 시작해요.'],
+ [PG([[100,100],[180,100],[180,180],[20,180]],shC)+L(20,180,100,100,.8)+T(124,150,'사다리꼴',14)+M(100,180,180,100)+T(160,196,'이 선으로 뒤로 접으면?',10,'#d6262c'),'윗변과 아랫변이 평행한 사다리꼴이 되었어요. 이번에는 오른쪽 아래 모서리를 빨간 선을 따라 뒤로 접어요.','위아래 두 변이 평행한지 자로 확인해요.'],
+ [PG([[100,100],[180,100],[100,180],[20,180]],shC)+T(100,152,'평행사변형',14),'마주 보는 두 쌍의 변이 평행한 평행사변형이 되었어요.','마주 보는 변의 길이와 각의 크기가 같은지 재어 봐요.'],
+ [PG(SQ,W)+L(100,20,100,180,.8)+VC(SQ,eqA,eqB)+A(176,176,104,EQ[1]+6,40)+TG(EQ[0],EQ[1]),'새 색종이를 세로로 반 접었다 펴요. 왼쪽 아래 꼭짓점에서 시작하는 선을 따라, 오른쪽 아래 꼭짓점이 가운데 선(동그라미)에 닿게 접고 그 자리를 표시한 뒤 펴요.','왼쪽 아래 꼭짓점이 움직이지 않게 손가락으로 누르고 접어요.'],
+ [PG(SQ,'none','stroke-dasharray="3 3" stroke="#aaa"')+PG([[20,180],[180,180],EQ],shC)+M(20,180,EQ[0],EQ[1])+M(180,180,EQ[0],EQ[1])+T(100,150,'정삼각형',14),'표시한 점과 아래 양 꼭짓점을 잇는 선을 따라 남는 부분을 뒤로 접으면 정삼각형!','각도기로 세 각이 모두 60°인지 재어 봐요.']
+ ]},
+pot:{id:'pot',name:'3D 블록 화분',cat:'3D 블록',lv:2,grade:'3~4학년',time:'2차시',paper:'블록 90개(분홍 54, 흰색 36)',goal:'블록을 고리로 잇고 줄을 쌓아 첫 3D 작품을 완성해요.',
+ tip:'‘3D 블록 1개 접기’를 먼저 익힌 뒤 해요. 1·2줄 고리 만들기는 짝과 함께 하면 쉬워요. 모둠별로 하나씩 만들면 블록 부담이 줄어요.',
+ math:['한 줄 18개 × 5줄 = 90개','분홍 3줄 × 18 = 54개, 흰색 2줄 × 18 = 36개','블록이 줄마다 반 칸씩 엇갈려 쌓여요(벽돌 쌓기와 같은 원리).'],
+ flow:[['1차시','블록 수 계산하기(18 × 5), 모둠별로 나눠 블록 접기'],['2차시','고리 만들기 → 3~5줄 쌓기 → 윗줄 펼치기 → 종이꽃 꽂기']],
+ talk:['한 줄에 18개씩 5줄이면 블록이 모두 몇 개 필요할까요?','줄마다 블록이 엇갈리는 까닭은 무엇일까요?'],
+ check:['필요한 블록 수를 곱셈으로 계산할 수 있다','블록을 고리로 이을 수 있다','모둠원과 협력해 작품을 완성할 수 있다'],
+ extend:['줄무늬 색을 바꿔 나만의 화분 디자인','펭귄 ‘펭이’(3단계)에 도전'],
+ steps:[
+ [`<rect x="40" y="50" width="${54*1.9}" height="30" rx="4" fill="#ff7aa2" stroke="#555"/><rect x="40" y="110" width="${36*1.9}" height="30" rx="4" fill="#fff" stroke="#555"/>`+T(34,70,'분홍',12,'#333','end')+T(34,130,'흰색',12,'#333','end')+T(48+54*1.9,70,'54개',12,'#333','start')+T(48+36*1.9,130,'36개',12,'#333','start')+T(100,180,'합계 90개',13),'블록 90개를 준비해요. 분홍 54개, 흰색 36개예요.','블록은 모두 같은 크기 종이로 접어요.'],
+ [ring('#ff7aa2','#ffffff'),'1줄 분홍 18개, 2줄 흰색 18개를 엇갈려 끼워 동그란 고리를 만들어요.','2줄 블록의 주머니 2개로 1줄 블록 두 개의 끝을 하나씩 덮어요.'],
+ [[0,1,2,3,4].map(r=>[...Array(18)].map((_,c)=>`<rect x="${10+c*10+(r%2?5:0)}" y="${150-r*24}" width="9" height="20" rx="2" fill="${r%2?'#fff':'#ff7aa2'}" stroke="#999" stroke-width=".6"/>`).join('')+T(6,166-r*24,r+1,9,'#666','end')).join('')+T(100,190,'줄마다 반 칸씩 엇갈려요',11),'줄무늬표를 보며 3줄(분홍), 4줄(흰색), 5줄(분홍)을 한 줄에 18개씩 엇갈려 쌓아요.','표의 1·3·5줄은 분홍, 2·4줄은 흰색이에요.'],
+ [poly('50,170 150,170 168,80 32,80','#ff7aa2')+[0,1,2,3,4,5,6,7].map(i=>poly(`${32+i*17},80 ${49+i*17},80 ${40.5+i*17},60`,i%2?'#fff':'#ff7aa2')).join('')+poly('46,120 154,120 150,140 50,140','#fff')+A(30,70,14,52,-10)+A(170,70,186,52,10),'맨 윗줄 블록을 바깥쪽으로 살짝 젖혀 화분 입구를 꽃잎처럼 펼쳐요.','한꺼번에 젖히지 말고 돌아가며 조금씩 젖혀요.'],
+ [poly('50,170 150,170 168,100 32,100','#ff7aa2')+[0,1,2,3,4,5,6,7].map(i=>poly(`${32+i*17},100 ${49+i*17},100 ${40.5+i*17},84`,i%2?'#fff':'#ff7aa2')).join('')+poly('46,130 154,130 150,148 50,148','#fff')+L(100,84,100,40,3)+L(80,84,70,50,3)+L(120,84,132,50,3)+C(100,34,12,'#ffd43b')+C(68,44,10,'#ff6b6b')+C(134,44,10,'#9775fa'),'종이꽃이나 연필을 꽂으면 화분 완성!','교실 책상 위 연필꽂이로 써도 좋아요.']
+ ]},
+masu:{id:'masu',name:'뚜껑 있는 상자(마스 상자)',cat:'수학',lv:3,grade:'5~6학년',time:'40분',paper:'15cm 색종이 1장(뚜껑용 15.5cm 1장)',goal:'평면 종이를 접어 직육면체 상자를 만들고, 상자의 크기와 부피를 계산해요.',
+ tip:'4~5단계 접는 선을 꾹꾹 눌러 둘수록 6단계에서 상자가 저절로 일어나요. 뚜껑은 5mm 큰 종이로 같은 방법으로 접어요.',
+ math:['15cm 색종이 → 상자 밑면 한 변 약 5.3cm, 높이 약 2.65cm','부피 ≈ 5.3 × 5.3 × 2.65 ≈ 74.4 cm³','종이 한 변의 길이를 2배로 하면 상자의 모든 길이가 2배, 부피는 8배가 돼요.'],
+ flow:[['도입 5분','작은 선물 상자 보여 주기, “종이 한 장으로 풀 없이 만들 수 있을까?”'],['전개 30분','함께 접기 → 상자 완성 → 자로 재고 부피 계산 → 뚜껑 만들기'],['정리 5분','종이 크기와 상자 크기의 관계 이야기하기']],
+ talk:['종이 크기를 2배로 하면 상자의 부피는 몇 배가 될까요?','뚜껑은 왜 상자보다 조금 큰 종이로 접어야 할까요?'],
+ check:['순서대로 접어 상자를 완성할 수 있다','상자의 가로·세로·높이를 재어 부피를 구할 수 있다','종이 크기와 부피의 관계를 설명할 수 있다'],
+ extend:['크기가 다른 상자 3개 만들어 부피 비교','상자 안에 정육면체 블록 몇 개가 들어갈지 예상하기'],
+ steps:[
+ [PG(SQ,W)+V(20,20,180,180)+V(180,20,20,180)+T(100,196,'색깔 면이 바닥으로',11),'색깔 면을 바닥에 놓고 두 대각선을 각각 접었다 펴요.','두 선이 만나는 점이 종이의 한가운데예요.'],
+ [PG(SQ,W)+L(20,20,180,180,.6)+L(180,20,20,180,.6)+V(100,20,180,100)+V(180,100,100,180)+V(100,180,20,100)+V(20,100,100,20)+A(26,26,90,90,-12)+A(174,26,110,90,12)+A(174,174,110,110,-12)+A(26,174,90,110,12)+TG(100,100),'네 모서리를 모두 가운데 점(동그라미)에 맞춰 접어요.','네 모서리가 가운데에서 딱 만나야 상자가 비뚤어지지 않아요.'],
+ [PG(BL,msC)+L(43.4,43.4,156.6,156.6,.7)+L(156.6,43.4,43.4,156.6,.7)+V(43.4,71.7,156.6,71.7)+V(43.4,128.3,156.6,128.3)+V(71.7,43.4,71.7,156.6)+V(128.3,43.4,128.3,156.6)+T(100,186,'반듯하게 돌려 놓은 모습',11),'반듯하게 돌려 놓아요. 위·아래·왼쪽·오른쪽 가장자리를 차례로 가운데 선에 맞춰 접었다 펴요.','접는 선 4개가 바둑판처럼 생겨요. 꾹꾹 눌러요.'],
+ [PG(HEX,msC)+L(60,60,100,100,.6)+L(140,60,100,100,.6)+L(140,140,100,100,.6)+L(60,140,100,100,.6)+V(40,80,160,80)+V(40,120,160,120)+L(80,60,80,140,.6)+L(120,60,120,140,.6)+A(100,64,100,78,-10)+A(100,136,100,122,10)+T(100,180,'양쪽 세모를 펼친 모습',11),'왼쪽과 오른쪽 세모를 펼쳐요. 위아래 가장자리를 가운데 쪽 접는 선에 맞춰 다시 접어요.','펼치는 것은 양쪽 세모 두 개만이에요.'],
+ [PG(LONG,msC)+L(80,80,80,120,.8)+L(120,80,120,120,.8)+L(40,80,80,80,.6)+L(160,80,120,80,.6)+T(100,150,'긴 막대 모양',11),'가운데가 긴 막대 모양이 되었어요. 위아래 두 벽을 손가락으로 세워요.','벽을 세우면 양 끝이 뾰족한 배 모양이 돼요.'],
+ [box(0)+A(130,198,140,150,-20)+T(60,198,'끝을 세워 안으로',11),'양 끝의 접는 선을 따라 끝을 세워 벽을 만들고, 남은 뾰족한 부분을 상자 안쪽 바닥으로 넘겨 접어요.','반대쪽 끝도 똑같이 해요.'],
+ [box(1)+T(100,196,'상자 완성',12),'상자 완성! 자로 가로·세로·높이를 재어 부피를 구해 보세요. 뚜껑은 5mm 큰 종이로 똑같이 접어요.','바닥 안쪽 네 모서리를 눌러 모양을 다듬어요.']
+ ]},
+octa:{id:'octa',name:'다면체 모듈 — 별 팔면체',cat:'수학',lv:3,grade:'5~6학년',time:'2차시',paper:'15cm 색종이 12장(4가지 색 × 3장)',goal:'정육면체 유닛 12개로 별 팔면체를 만들며 정팔면체의 구성 요소를 탐구해요.',
+ tip:'‘다면체 모듈 — 정육면체’의 유닛과 똑같이 접어요. 짝과 6개씩 나눠 접고 함께 조립하면 좋아요.',
+ math:['유닛 12개 → 각 유닛의 가운데 접는 선이 정팔면체의 모서리 12개가 돼요.','정팔면체: 면 8개, 모서리 12개, 꼭짓점 6개','8 + 6 − 12 = 2 (오일러의 공식)','면 8개 위에 삼각뿔이 하나씩 솟아 별 모양이 돼요.'],
+ flow:[['1차시','유닛 12개 접기(짝과 6개씩), 정팔면체 모형 관찰'],['2차시','삼각뿔 꼭짓점 만들기 → 8개 완성 → 면·모서리·꼭짓점 세기']],
+ talk:['정육면체 유닛 6개와 12개는 어떤 다른 모양을 만들까요?','유닛 하나는 정팔면체의 무엇을 만들까요?'],
+ check:['유닛 12개를 정확하게 접을 수 있다','세 유닛으로 삼각뿔 꼭짓점을 만들 수 있다','정팔면체의 면·모서리·꼭짓점 수를 셀 수 있다'],
+ extend:['유닛 30개로 공 모양(별 이십면체) 모둠 협력 만들기','정사면체·정육면체·정팔면체 비교표 만들기'],
+ steps:[
+ [U(55,100,'#e63946')+U(100,100,'#2a9d8f')+U(145,100,'#f4a261')+T(100,180,'유닛 12개 (4색 × 3)',12),'‘다면체 모듈 — 정육면체’ 1~7단계와 똑같이 유닛 12개를 접어요.','12개 모두 같은 모서리를 접었는지 확인해요.'],
+ [PG([[100,40],[150,140],[50,140]],'#e63946')+PG([[100,40],[100,110],[50,140]],'#2a9d8f')+PG([[100,40],[150,140],[100,110]],'#f4a261')+C(100,40,6,'#c2185b')+T(100,180,'유닛 3개 = 삼각뿔 1개',12),'유닛 3개를 서로 끼워 뾰족한 삼각뿔을 만들어요.','세 유닛의 날개가 꼭대기에서 모여야 해요.'],
+ [PG([[100,40],[150,140],[50,140]],'#e63946')+PG([[100,40],[100,110],[50,140]],'#2a9d8f')+PG([[100,40],[150,140],[100,110]],'#f4a261')+PG([[150,140],[180,70],[100,40]],'#457b9d','fill-opacity=".85"')+A(170,170,160,110,-20)+T(100,190,'옆에 새 삼각뿔 잇기',12),'남은 날개와 주머니에 유닛을 더 끼워, 삼각뿔 옆에 삼각뿔을 이어 가요. 유닛을 끼울 때마다 새 삼각뿔이 하나씩 생겨요.','같은 색이 이웃하지 않게 색을 돌려 가며 끼우면 예뻐요.'],
+ [star8()+T(100,196,'삼각뿔 8개',12),'삼각뿔 8개가 모두 생기면 별 팔면체 완성! 뾰족한 끝 8개가 정팔면체의 면 8개 자리예요.','마지막 유닛은 짝이 모양을 잡아 줘요.']
+ ]}
+};
+
+const MODELS=[
+{id:'dog',name:'강아지 얼굴',cat:'동물',lv:1,grade:'1~2학년',time:'10분',paper:'15cm 색종이 1장, 사인펜',goal:'반으로 접기, 모서리 맞춰 접기를 익혀요.',
+ tip:'접은 선을 손톱으로 꾹 눌러 주면 모양이 또렷해져요. 귀를 접는 각도를 바꾸면 귀가 선 강아지, 처진 강아지가 돼요.',
+ flow:[['도입 5분','강아지 사진을 보고 귀 모양(선 귀, 처진 귀) 이야기하기. 완성 작품 보여 주기'],['전개 25분','교사 시범 → 한 단계씩 함께 접기 → 귀 각도를 바꿔 나만의 강아지 만들기 → 얼굴 그리기'],['정리 10분','칠판에 붙여 강아지 가족 꾸미기, 이름 지어 소개하기']],
+ talk:['꼭짓점과 꼭짓점을 맞추려면 어떻게 잡아야 할까요?','귀를 더 많이 접으면 강아지 얼굴이 어떻게 달라질까요?','접은 선을 꾹 누르면 무엇이 좋을까요?'],
+ check:['꼭짓점끼리 맞춰 반으로 접을 수 있다','양쪽 귀를 비슷한 크기로 접을 수 있다','완성한 작품을 친구에게 소개할 수 있다'],
+ extend:['같은 방법으로 귀만 위로 접어 고양이 얼굴 만들기','강아지 몸통을 하나 더 접어 붙이기','‘우리 반 강아지 가족’ 게시판 꾸미기'],
+ steps:[
+ [poly('100,20 180,100 100,180 20,100',W)+V(20,100,180,100)+A(100,34,100,166,-46)+T(100,196,'색깔 면이 바닥으로',11),'색깔 면을 바닥에 놓고 마름모 모양으로 돌려요. 위 꼭짓점을 아래 꼭짓점에 맞춰 반으로 접어요.','두 꼭짓점이 정확히 겹친 것을 확인한 뒤에 선을 눌러요.'],
+ [poly('20,100 180,100 100,180',dogC)+V(100,100,100,180)+A(30,140,170,140,-30)+T(100,196,'접었다 펴기',11),'세모를 왼쪽에서 오른쪽으로 반 접었다가 다시 펴서 가운데 선을 만들어요.','이 선이 있어야 양쪽 귀를 똑같이 접을 수 있어요.'],
+ [poly('20,100 180,100 100,180',dogC)+L(100,100,100,180,.8)+V(60,100,40,120)+V(140,100,160,120)+A(24,96,58,136,-26)+A(176,96,142,136,26),'양쪽 끝을 아래로 비스듬히 접어 귀를 만들어요.','귀 끝이 가운데 선에서 같은 거리에 오게 맞춰요.'],
+ [poly('60,100 140,100 160,120 100,180 40,120',dogC)+poly('60,100 40,120 60,140',dogD)+poly('140,100 160,120 140,140',dogD)+V(80,160,120,160)+A(100,176,100,146,24),'아래쪽 뾰족한 끝을 조금 위로 접어 입을 만들어요.','많이 접으면 얼굴이 납작해지니 손가락 한 마디만큼만 접어요.'],
+ [poly('60,100 140,100 160,120 120,160 80,160 40,120',dogC)+poly('60,100 40,120 60,140',dogD)+poly('140,100 160,120 140,140',dogD)+poly('80,160 120,160 100,140',dogD)+C(82,122,5,'#222')+C(118,122,5,'#222')+C(100,141,6,'#222')+'<path d="M92 150q8 7 16 0" fill="none" stroke="#222" stroke-width="2"/>','눈과 코를 그리면 강아지 얼굴 완성! 볼에 색칠도 해 보세요.','사인펜이 번지지 않게 살살 그려요.']
+ ]},
+NEW.cat,
+{id:'plane',name:'종이비행기',cat:'탈것',lv:1,grade:'1~3학년',time:'15분',paper:'15cm 색종이 1장',goal:'가운데 선에 맞춰 접기, 뒤로 접기(산접기)를 익혀요.',
+ tip:'날리기 전에 양쪽 날개 높이가 같은지 확인해요. 교실에서는 날리는 방향과 줄을 정해 안전하게 놀아요.',
+ flow:[['도입 5분','비행기가 나는 모습 영상이나 사진 보기, 날개가 하는 일 이야기하기'],['전개 25분','함께 접기 → 날개 모양 다듬기 → 정해진 선에서 날려 보기'],['정리 10분','멀리 날아간 비행기의 공통점 찾기, 다음에 바꾸고 싶은 점 말하기']],
+ talk:['양쪽 날개가 다르면 비행기가 어떻게 날까요?','날개 끝을 올리면 무엇이 달라질까요?','멀리 날아간 비행기는 어떤 모양이었나요?'],
+ check:['가운데 선에 맞춰 모서리를 접을 수 있다','양쪽 날개를 대칭으로 접을 수 있다','안전 규칙을 지키며 날릴 수 있다'],
+ extend:['날개 끝을 접어 올린 비행기와 비교 실험','과녁(훌라후프) 통과하기 놀이','날린 거리를 재어 막대그래프로 나타내기(3학년)'],
+ steps:[
+ [poly('20,20 180,20 180,180 20,180',W)+V(100,20,100,180)+A(32,100,168,100,-40)+T(100,196,'색깔 면이 바닥으로',11),'색깔 면을 바닥에 놓고 세로로 반 접었다가 다시 펴서 가운데 선을 만들어요.','모서리끼리 정확히 맞춘 뒤 눌러야 비행기가 똑바로 날아요.'],
+ [poly('20,20 180,20 180,180 20,180',W)+L(100,20,100,180,.8)+V(100,20,20,100)+V(100,20,180,100)+A(26,26,70,62,-14)+A(174,26,130,62,14),'위쪽 두 모서리를 가운데 선에 맞춰 접어요.','모서리 끝이 가운데 선을 넘지 않게 해요.'],
+ [poly('100,20 180,100 180,180 20,180 20,100',W)+poly('100,20 20,100 100,100',plC)+poly('100,20 180,100 100,100',plC)+V(100,20,34,180)+V(100,20,166,180)+A(24,108,84,130,-16)+A(176,108,116,130,16),'비스듬한 가장자리를 한 번 더 가운데 선에 맞춰 접어요.','뾰족한 앞부분이 흐트러지지 않게 손가락으로 누르며 접어요.'],
+ [poly('100,20 166,180 34,180',plC)+L(100,20,70,180,.8)+L(100,20,130,180,.8)+M(100,20,100,180)+T(150,110,'뒤로 반 접기',11,'#d6262c'),'가운데 선을 따라 바깥쪽(뒤)으로 반을 접어요.','접은 부분이 바깥에 오도록 뒤로 접어요.'],
+ [poly('20,128 180,60 180,138',plC)+V(26,126,180,110)+A(110,92,110,150,-24)+T(120,170,'양쪽 날개를 아래로',11),'옆에서 본 모습이에요. 위쪽 날개를 아래로 접고, 뒤집어서 반대쪽 날개도 똑같이 접어요.','아래 몸통은 손가락 한 마디만큼 남겨요. 양쪽 날개 선이 겹치게 맞춰요.'],
+ [poly('100,24 176,162 100,146 24,162',plC)+poly('100,24 106,150 100,170 94,150',plD)+T(100,192,'날개를 수평으로 펴요',11),'날개를 평평하게 펴면 완성!','앞에서 봤을 때 날개가 ‘T’자 모양이 되게 펴요.'],
+ [poly('60,110 120,80 112,104 150,96 116,116 60,110',plC)+A(40,140,170,60,30)+'<path d="M20 160h40" stroke="#888" stroke-width="2" stroke-dasharray="4 4"/>'+T(40,180,'출발선',11),'몸통 아래를 엄지와 검지로 잡고, 조금 위쪽을 향해 부드럽게 앞으로 밀듯이 날려요.','세게 던지면 오히려 바로 떨어져요. 사람 쪽으로 날리지 않아요.']
+ ]},
+NEW.boat,NEW.car,
+{id:'star',name:'표창(슈팅스타)',cat:'놀이',lv:2,grade:'3~4학년',time:'25분',paper:'15cm 색종이 2장(서로 다른 색)',goal:'4등분 접기와 끼워 맞추기를 익히고, 대칭(거울에 비친 모양)을 경험해요.',
+ tip:'두 번째 조각을 꺾는 방향이 거꾸로여야 끼워져요. 사람을 향해 던지지 않고 과녁판이나 바닥 원을 맞히는 놀이로 해요.',
+ flow:[['도입 5분','완성 표창의 두 조각을 분리해 보여 주고 “두 조각은 같을까, 다를까?” 묻기'],['전개 30분','조각 A 함께 접기 → 조각 B를 거울 모양으로 접기 → 끼워 완성 → 과녁 맞히기 놀이'],['정리 5분','대칭 모양 찾기, 잘 끼우는 요령 나누기']],
+ talk:['두 조각을 똑같이 접으면 왜 끼워지지 않을까요?','거울에 비친 모양이란 무엇일까요?','4등분은 어떻게 하면 정확하게 접을 수 있을까요?'],
+ check:['종이를 4등분해 긴 막대를 만들 수 있다','거울에 비친 모양의 조각을 만들 수 있다','두 조각을 끼워 표창을 완성할 수 있다'],
+ extend:['과녁판 점수 놀이(곱셈·덧셈 점수 계산)','종이 크기를 바꿔 크기가 다른 표창 만들기','색종이 4장으로 ‘변신 표창(트랜스폼)’ 도전'],
+ steps:[
+ [poly('20,20 180,20 180,180 20,180',sA)+L(20,100,180,100,.8)+V(20,60,180,60)+V(20,140,180,140)+A(40,24,40,96,-20)+A(160,176,160,104,-20)+T(100,196,'가로로 반 접었다 편 뒤',11),'가로로 반 접었다 펴요. 위아래 가장자리를 가운데 선에 맞춰 접어요.','가장자리가 가운데 선에 딱 닿게 맞춰야 막대 굵기가 고르게 돼요.'],
+ [poly('20,60 180,60 180,140 20,140',sA)+L(20,100,180,100,1)+V(20,100,180,100)+A(100,64,100,136,-40),'한 번 더 반으로 접어 긴 막대를 만들어요.','접힌 쪽과 열린 쪽을 헷갈리지 않게 열린 쪽을 아래로 놓아요.'],
+ [poly('20,85 180,85 180,115 20,115',sA)+V(100,85,100,115)+A(30,80,170,80,-30)+T(100,140,'반 접었다 펴서 가운데 표시',11),'막대를 반으로 접었다 펴서 가운데 표시를 해요.','가운데 표시는 살짝만 눌러도 돼요.'],
+ [poly('20,85 180,85 180,115 20,115',sA)+V(50,85,20,115)+V(180,85,150,115)+A(24,88,44,112,10)+A(176,112,156,88,10),'왼쪽은 위 모서리를, 오른쪽은 아래 모서리를 삼각형으로 접어 평행사변형을 만들어요.','양 끝 삼각형의 방향이 서로 반대예요.'],
+ [poly('50,85 180,85 150,115 20,115',sA)+V(70,85,100,115)+V(100,85,130,115)+A(40,100,90,40,-30)+A(160,100,110,160,-30)+T(100,186,'왼쪽은 위로, 오른쪽은 아래로',11),'가운데 근처의 비스듬한 선을 따라 왼쪽은 위로, 오른쪽은 아래로 꺾어 접어요.','꺾을 때 가운데 부분이 평행사변형으로 남아야 해요.'],
+ [poly('70,85 100,85 130,115 100,115',sA)+poly('70,65 70,85 100,115 100,35',sAd)+poly('100,85 100,165 130,135 130,115',sAd)+T(160,60,'조각 A',13),'S자 모양 조각 A가 완성됐어요.','삼각형 끝이 접힌 쪽이 뒤로 가게 놓아요.'],
+ [poly('130,85 100,85 70,115 100,115',sB)+poly('130,65 130,85 100,115 100,35',sBd)+poly('100,85 100,165 70,135 70,115',sBd)+T(40,60,'조각 B',13),'다른 색종이로 1~5번을 똑같이 하되, 4번과 5번의 방향을 모두 거꾸로 해서 거울에 비친 모양(조각 B)을 만들어요.','두 조각을 나란히 놓았을 때 거울에 비친 것처럼 보이면 성공!'],
+ [poly('85,40 115,20 115,160 85,180',sB)+poly('40,85 180,85 160,115 20,115',sA)+T(100,198,'B 위에 A를 십자로',11),'조각 B를 세로로 놓고, 그 위에 조각 A를 가로로 겹쳐 십자 모양을 만들어요.','B의 뾰족한 끝이 아래쪽을 향하는 면이 위로 오게 놓아요.'],
+ [poly('85,40 115,20 115,160 85,180',sB)+poly('40,85 180,85 160,115 20,115',sA)+A(108,26,108,80,26)+A(92,174,92,120,26),'B의 위쪽과 아래쪽 뾰족한 끝을 A 위로 접어 내려, A의 틈(주머니)에 끼워 넣어요.','끝을 끝까지 밀어 넣어야 빠지지 않아요.'],
+ [poly('40,85 180,85 160,115 20,115',sA)+poly('85,85 115,85 115,115 85,115',sBd)+A(30,108,80,104,20)+A(170,92,120,96,20)+FLIP(170,30),'뒤집어요. 이번에는 A의 양쪽 끝을 접어 B의 틈에 끼워요.','마지막 끝이 가장 빡빡해요. 손톱으로 틈을 살짝 벌리고 넣어요.'],
+ [poly('80,80 120,80 120,20',sA)+poly('120,80 120,120 180,120',sB)+poly('120,120 80,120 80,180',sA)+poly('80,120 80,80 20,80',sB)+poly('80,80 120,80 120,120 80,120',sAd),'뾰족한 끝 4개가 모두 끼워지면 표창 완성!','사람을 향해 던지지 않아요. 과녁판을 맞혀요.']
+ ]},
+NEW.shapes,
+{id:'block',name:'3D 블록 1개 접기',cat:'3D 블록',lv:2,grade:'3~6학년',time:'블록당 1분',paper:'A4를 32등분한 종이(색종이 도안 탭)',goal:'같은 모양을 반복해서 만들며 정확하게 접는 습관을 길러요.',
+ tip:'처음에는 10개 정도 함께 접어 보고, 익숙해지면 모둠별로 나눠 접어 모아요. 블록 2개를 연결해 보는 것까지 해야 원리를 이해해요.',
+ flow:[['도입 5분','완성된 3D 작품을 보여 주고 “블록 몇 개로 만들었을까?” 어림하기'],['전개 30분','블록 1개 함께 접기 → 혼자 5개 접기 → 짝과 블록 연결해 보기'],['정리 5분','블록 수를 모아 모둠 합계 내기, 다음 차시 작품 계획']],
+ talk:['같은 블록을 빠르고 정확하게 접는 요령은 무엇일까요?','블록 2개는 어떻게 연결될까요?','우리 모둠은 블록을 몇 개 모았나요?'],
+ check:['순서대로 블록 1개를 접을 수 있다','블록의 끝과 주머니를 찾을 수 있다','블록 2~3개를 엇갈려 연결할 수 있다'],
+ extend:['블록 수 모으기로 곱셈(한 줄 18개 × 줄 수) 계산','작은 화분(18개 × 5줄) 만들기','펭귄 ‘펭이’ 만들기(3단계)'],
+ steps:[
+ [poly('40,15 160,15 160,185 40,185',W)+[1,2,3].map(i=>L(40+i*30,15,40+i*30,185,.7)).join('')+[1,2,3,4,5,6,7].map(i=>L(40,15+i*21.25,160,15+i*21.25,.7)).join('')+poly('40,15 70,15 70,36.25 40,36.25',bC)+T(100,198,'A4 = 블록 32개',11),'A4 종이를 가로 4칸, 세로 8칸으로 잘라 32장을 만들어요. 1장이 블록 1개예요.','종이 크기가 다르면 블록 크기도 달라져 연결이 안 돼요. 한 작품은 같은 크기로!'],
+ [poly('30,50 170,50 170,149 30,149',bC)+V(30,100,170,100)+A(100,56,100,144,-40),'긴 변끼리 맞춰 반으로 접어요.','모서리를 정확히 맞춰요.'],
+ [poly('30,75 170,75 170,125 30,125',bC)+V(100,75,100,125)+A(40,70,160,70,-24)+T(100,150,'접힌 쪽이 위로',11),'짧게 반으로 접었다가 펴서 가운데 선을 만들어요. 접혀서 막힌 쪽이 위로 오게 놓아요.','막힌 쪽이 위에 있어야 주머니가 생겨요.'],
+ [poly('30,75 170,75 170,125 30,125',bC)+L(100,75,100,125,.8)+V(100,75,50,125)+V(100,75,150,125)+A(34,80,78,116,-14)+A(166,80,122,116,14),'위쪽 두 모서리를 가운데 선에 맞춰 내려 접어요.','두 모서리 사이에 틈이 아주 조금 있어도 괜찮아요.'],
+ [poly('100,75 150,125 50,125',bC)+poly('100,145 100,75 50,125 50,145',bD)+poly('100,145 100,75 150,125 150,145',bD)+FLIP(170,40),'아래로 날개가 삐져나와요. 종이를 뒤집어요.','뒤집을 때 접은 부분이 펴지지 않게 잡아요.'],
+ [poly('100,75 150,125 50,125',bC)+poly('50,125 150,125 150,145 50,145',bD)+V(50,125,62,145)+V(150,125,138,145)+A(44,142,60,128,-8)+A(156,142,140,128,8),'아래로 나온 띠의 양쪽 귀퉁이를 세모의 가장자리에 맞춰 작게 접어요.','귀퉁이를 접어야 블록이 깔끔하고 끼우기 쉬워요.'],
+ [poly('100,75 150,125 50,125',bC)+poly('50,125 150,125 138,145 62,145',bD)+V(50,125,150,125)+A(100,152,100,118,20),'띠 전체를 위로 올려 접어 세모 위에 덮어요.','띠가 세모 밖으로 나오지 않게 꾹 눌러요.'],
+ [poly('100,75 150,125 50,125',bC)+poly('60,125 140,125 100,95',bD)+M(100,75,100,125)+A(60,110,140,110,-34),'가운데 선을 따라 뒤로 반을 접어요.','반으로 접은 뒤 힘을 빼면 살짝 벌어지는 게 정상이에요.'],
+ [poly('40,150 160,150 100,60',bC)+L(100,60,100,150,.8)+T(40,168,'끝',12)+T(160,168,'끝',12)+T(78,140,'주머니',11)+T(122,140,'주머니',11),'블록 1개 완성! 긴 변 쪽에 뾰족한 끝 2개와 주머니 2개가 있어요.','끝과 주머니를 직접 손가락으로 찾아봐요.'],
+ [poly('20,130 90,130 55,180',bC)+poly('110,130 180,130 145,180',bC)+poly('58,128 142,128 100,60',bD)+A(100,40,100,64,0)+T(100,30,'걸쳐서 끼우기',11),'아래 블록 두 개의 끝을 위 블록의 주머니에 하나씩 끼워요. 벽돌 쌓듯 엇갈려 이어 가요.','끝을 주머니 깊숙이 밀어 넣어야 튼튼해요.']
+ ]},
+NEW.pot,
+{id:'cube',name:'다면체 모듈 — 정육면체',cat:'수학',lv:3,grade:'5~6학년',time:'40분',paper:'9~15cm 색종이 6장(3가지 색 × 2장)',goal:'정육면체의 면·모서리·꼭짓점을 직접 만들며 입체도형의 구성 요소를 이해해요.',
+ tip:'유닛 6개를 먼저 다 접은 뒤 조립해요. 마지막 두세 개를 끼울 때가 가장 어려우니 짝과 함께 잡아 주면 좋아요.',
+ math:['정육면체: 면 6개, 모서리 12개, 꼭짓점 8개','면 + 꼭짓점 − 모서리 = 6 + 8 − 12 = 2 (오일러의 공식)','유닛 1개 = 모서리 2개를 만들어요. 그래서 모서리 12개에는 유닛 6개가 필요해요.','같은 유닛 12개 → 뿔이 솟은 팔면체 모양, 30개 → 공 모양으로 확장할 수 있어요.'],
+ flow:[['도입 5분','상자·주사위를 보며 면·모서리·꼭짓점 세어 보기, 완성 모듈 보여 주기'],['전개 30분','유닛 1개 함께 접기 → 6개 완성 → 2개 연결 → 꼭짓점 하나 만들기 → 정육면체 조립'],['정리 5분','완성 작품으로 면·모서리·꼭짓점 세기, 오일러 공식 확인하기']],
+ talk:['유닛 하나가 정육면체의 무엇을 만들까요?','정육면체를 만드는 데 왜 유닛이 6개 필요할까요?','같은 색이 마주 보게 하려면 어떻게 조립해야 할까요?'],
+ check:['유닛을 순서대로 접을 수 있다','유닛을 끼워 정육면체를 완성할 수 있다','면·모서리·꼭짓점의 수를 세고 그 관계를 설명할 수 있다'],
+ extend:['유닛 12개로 별 팔면체 만들기','모둠별 30개로 공 모양 만들기','정육면체 전개도와 비교하기'],
+ steps:[
+ [poly('20,20 180,20 180,180 20,180',W)+V(100,20,100,180)+A(32,100,168,100,-40)+T(100,196,'색깔 면이 바닥으로',11),'색깔 면을 바닥에 놓고 세로로 반 접었다 펴요.','6장 모두 같은 크기의 정사각형이어야 해요.'],
+ [poly('20,20 180,20 180,180 20,180',W)+L(100,20,100,180,.8)+V(60,20,60,180)+V(140,20,140,180)+A(24,60,96,60,-24)+A(176,140,104,140,-24),'양쪽 가장자리를 가운데 선에 맞춰 접었다 펴요. 세로 접는 선이 3개 생겨요.','종이를 4칸으로 나누는 선이에요.'],
+ [poly('20,20 180,20 180,180 20,180',W)+[60,100,140].map(x=>L(x,20,x,180,.8)).join('')+V(20,140,60,180)+V(140,20,180,60)+A(24,176,52,148,-10)+A(176,24,148,52,-10),'왼쪽 아래 모서리와 오른쪽 위 모서리를 가장 가까운 접는 선에 맞춰 작은 삼각형으로 접어요.','6개 유닛 모두 같은 모서리(왼쪽 아래, 오른쪽 위)를 접어야 서로 맞아요!'],
+ [poly('60,20 140,20 140,180 60,180',W)+poly('60,20 100,20 100,140 60,180',cR)+poly('100,60 140,20 140,180 100,180',cR)+V(60,100,140,180)+V(60,20,140,100)+A(64,176,134,108,30)+A(136,24,66,92,30),'다시 양쪽을 가운데로 접어요. 그다음 왼쪽 아래 모서리를 오른쪽 가장자리로, 오른쪽 위 모서리를 왼쪽 가장자리로 올려 접어요.','삼각형이 접힌 쪽 모서리를 올려 접어요.'],
+ [poly('60,20 140,100 140,180 60,100',cR)+L(60,100,140,100,.8)+L(60,100,140,180,.8)+L(60,20,140,100,.8)+A(136,104,120,140,-14)+A(64,96,80,60,-14)+T(100,198,'세모 끝을 옆 날개 밑으로',11),'평행사변형이 되었어요. 방금 접은 세모 끝을 옆 날개 밑(틈)으로 밀어 넣어요.','끝까지 밀어 넣어야 유닛이 풀리지 않아요.'],
+ [poly('140,20 140,100 60,180 60,100',cR)+V(100,60,140,100)+V(60,100,100,140)+A(136,28,68,98,30)+A(64,172,132,104,30)+FLIP(30,30),'뒤집어요. 뾰족한 두 끝을 맞은편 모서리에 맞춰 접어 가운데 정사각형을 만들고, 꾹 누른 뒤 다시 펴요.','이 선이 정육면체의 모서리가 돼요. 꼭 꾹 눌러요.'],
+ [poly('140,20 140,100 60,180 60,100',cR)+poly('60,100 100,60 140,100 100,140',cR,'fill-opacity=".55"')+T(152,40,'날개',12,'#333','start')+T(48,170,'날개',12,'#333','end')+T(100,104,'주머니',11),'유닛 1개 완성! 같은 방법으로 3가지 색 2개씩, 모두 6개를 만들어요.','날개 2개, 주머니 2개를 확인해요.'],
+ [U(70,100,cR)+U(135,100,cG,90)+A(92,70,118,92,-14)+T(100,190,'빨강 날개 → 초록 주머니',11),'빨강 유닛의 날개 하나를 초록 유닛의 주머니에 끼워 두 유닛을 연결해요.','두 유닛이 서로 직각(ㄱ자)이 되게 놓아요.'],
+ [poly('100,30 160,60 100,90 40,60',cR,'fill-opacity=".9"')+poly('40,60 100,90 100,165 40,135',cG,'fill-opacity=".9"')+poly('100,90 160,60 160,135 100,165',cY,'fill-opacity=".9"')+C(100,90,6,'#c2185b')+T(100,192,'세 유닛이 만나 꼭짓점 1개',11),'세 번째 유닛(노랑)을 끼워 세 유닛이 한 점에서 만나게 해요. 작은 피라미드 모양의 꼭짓점이 생겨요.','오목하게 들어간 곳 없이 뾰족하게 솟아야 해요.'],
+ [cube(1,1,1,1)+T(100,192,'마지막 면이 남았어요',11),'나머지 유닛을 하나씩 끼워 상자 모양을 만들어요. 같은 색 유닛은 서로 마주 보는 면에 와요.','마지막 유닛은 짝이 상자를 잡아 주면 쉽게 끼울 수 있어요.'],
+ [cube()+T(100,192,'마주 보는 면은 같은 색',11),'마지막 날개 두 개를 주머니에 넣으면 정육면체 완성! 면·모서리·꼭짓점을 세어 보세요.','모든 모서리를 손으로 한 번씩 눌러 모양을 다듬어요.']
+ ]},
+NEW.octa,NEW.masu,
+{id:'penguin',name:'3D 블록 펭귄 ‘펭이’',cat:'3D 블록',lv:3,grade:'5~6학년',time:'2~3차시',paper:`블록 ${PEN.flat().length+8}개(검정 ${penCount.K+6}, 흰색 ${penCount.W}, 주황 ${penCount.O+2})`,goal:'무늬표(도안)를 읽고 규칙에 따라 줄을 쌓아 입체 작품을 완성해요.',
+ tip:'1·2줄 고리 만들기가 가장 어려워요. 교사가 미리 고리를 만들어 두거나 모둠별로 함께 만들면 좋아요. 블록은 모둠원이 나눠 접어요.',
+ flow:[['1차시','무늬표 읽기, 필요한 블록 수 계산(18 × 11 + 날개·부리), 모둠별 블록 나눠 접기'],['2차시','1·2줄 고리 만들기 → 무늬표 보며 3~11줄 쌓기'],['3차시','머리 정리, 날개·발 붙이기, 작품 소개와 전시']],
+ talk:['무늬표의 한 칸은 무엇을 나타낼까요?','한 줄에 18개씩 11줄이면 블록은 모두 몇 개일까요?','줄마다 블록이 엇갈려 쌓이는 까닭은 무엇일까요?'],
+ check:['무늬표를 읽고 필요한 블록 수를 계산할 수 있다','고리를 만들고 줄을 엇갈려 쌓을 수 있다','모둠원과 역할을 나눠 작품을 완성할 수 있다'],
+ extend:['나만의 동물 무늬표 그리기(모눈 18칸)','블록 색을 바꿔 다른 펭귄 만들기','작품 설명 카드 쓰기'],
+ steps:[
+ [[['K','검정',penCount.K+6],['W','흰색',penCount.W],['O','주황',penCount.O+2]].map(([k,n,c],i)=>`<rect x="40" y="${40+i*45}" width="${c*0.75}" height="28" rx="4" fill="${PCOL[k]}" stroke="#555"/>`+T(34,58+i*45,n,12,'#333','end')+T(46+c*0.75,58+i*45,c+'개',12,'#333','start')).join('')+T(100,190,'합계 '+(PEN.flat().length+8)+'개',13),'색깔별로 블록을 접어 모아요. 검정이 가장 많이 필요해요.','블록은 모두 같은 크기 종이로 접어야 해요.'],
+ [[0,1,2,3,4].map(i=>poly(`${10+i*38},80 ${44+i*38},80 ${27+i*38},120`,'#2b2d42')).join('')+[0,1,2,3].map(i=>poly(`${29+i*38},84 ${63+i*38},84 ${46+i*38},44`,'#555a70')).join('')+T(100,150,'1줄(끝이 위로) + 2줄(주머니로 덮기)',11),'1줄 블록은 끝이 위로 가게 놓고, 2줄 블록의 주머니로 1줄 블록 두 개의 끝을 하나씩 덮어 이어요.','처음 3~4개를 이을 때는 책상에 눕혀 놓고 해요.'],
+ [ring(),'1줄 18개, 2줄 18개를 모두 이으면 양 끝을 맞대어 동그란 고리를 만들어요.','고리가 끊어지지 않게 천천히 둥글게 말아요.'],
+ [chart(),'무늬표를 보며 3줄부터 11줄까지 한 줄에 18개씩 엇갈려 쌓아요. 가운데 7칸이 흰 배, 8줄 가운데 주황이 부리, 9줄 검정 2칸이 눈이에요.','한 줄을 다 쌓을 때마다 앞 가운데가 어디인지 확인해요.'],
+ [poly('60,170 140,170 150,120 140,60 100,35 60,60 50,120','#2b2d42')+poly('76,165 124,165 132,110 124,72 76,72 68,110',W)+C(88,82,5,'#2b2d42')+C(112,82,5,'#2b2d42')+poly('94,92 106,92 100,104','#ff9f1c')+A(60,40,90,48,-10)+A(140,40,110,48,10),'맨 윗줄 블록을 안쪽으로 살짝 눌러 머리를 둥글게 해요.','한꺼번에 누르지 말고 조금씩 돌아가며 눌러요.'],
+ [poly('60,170 140,170 150,120 140,60 100,35 60,60 50,120','#2b2d42')+poly('76,165 124,165 132,110 124,72 76,72 68,110',W)+C(88,82,5,'#2b2d42')+C(112,82,5,'#2b2d42')+poly('94,92 106,92 100,104','#ff9f1c')+poly('50,100 30,140 52,140','#2b2d42')+poly('150,100 170,140 148,140','#2b2d42')+poly('78,170 94,170 86,182','#ff9f1c')+poly('106,170 122,170 114,182','#ff9f1c'),'검정 블록 3개씩을 이어 날개를 양옆에 꽂고, 주황 블록으로 발을 달면 펭이 완성!','날개는 6~7줄 높이 옆구리에 꽂아요.']
+ ]}
+];
+
+/* ---------- 상태 ---------- */
+let LV=0,cur=MODELS[0],si=0;
+const $=i=>document.getElementById(i);
+const LVN=['전체','1단계 · 1~2학년','2단계 · 3~4학년','3단계 · 5~6학년'];
+const lvTag=m=>`<span class="lv lv${m.lv}">${m.lv}단계</span>`;
+const legendHTML=`<span><svg viewBox="0 0 46 12">${V(2,6,44,6)}</svg> 골짜기 접기(앞으로)</span><span><svg viewBox="0 0 46 12">${M(2,6,44,6)}</svg> 산 접기(뒤로)</span><span><svg viewBox="0 0 46 12">${DEF}<path d="M2 9Q23 -4 42 7" fill="none" stroke="#c2185b" stroke-width="2.2" marker-end="url(#ah)"/></svg> 접는 방향</span>`;
+
+function renderChips(){$('lvchips').innerHTML=LVN.map((n,i)=>`<button class="chip" aria-pressed="${i===LV}" data-l="${i}">${n}</button>`).join('')}
+function renderCards(){$('cards').innerHTML=MODELS.filter(m=>!LV||m.lv===LV).map(m=>`<button class="card" data-m="${m.id}" aria-current="${m===cur}">${svg(m.steps[m.steps.length-1][0])}${lvTag(m)}<b>${m.name}</b><small>${m.cat} · ${m.grade}</small></button>`).join('')}
+function renderStep(){const m=cur,s=m.steps[si];
+  $('stage').innerHTML=`<span class="stepno">${si+1} / ${m.steps.length}</span>`+svg(s[0]);
+  $('say').textContent=s[1];$('warn').textContent=s[2]||'';$('warn').hidden=!s[2];const last=si===m.steps.length-1;$('res').innerHTML=svg(m.steps[last?si:si+1][0])+`<span><b>${last?'완성 모습':'이 단계를 마치면'}</b><br>${last?'모양이 같은지 비교해 보세요.':'이런 모양이 되면 성공! 같은지 비교해 보세요.'}</span>`;
+  $('prev').disabled=si===0;$('next').textContent=si===m.steps.length-1?'처음부터 ↺':'다음 ▶';
+  $('dots').innerHTML=m.steps.map((_,i)=>`<button data-s="${i}" aria-current="${i===si}" aria-label="${i+1}단계">${i+1}</button>`).join('')}
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const teach=m=>`<details class="box tch"><summary><h3>교사용 수업 안내</h3></summary><h4>수업 흐름</h4>${ul(m.flow.map(([a,b])=>`<b>${a}</b> ${b}`))}<h4>발문</h4>${ul(m.talk)}<h4>평가 체크리스트</h4>${ul(m.check.map(x=>'□ '+x))}<h4>확장 활동</h4>${ul(m.extend)}</details>`;
+function renderModel(){const m=cur;
+  $('mhead').innerHTML=`${lvTag(m)}<h2>${m.name}</h2><div class="meta"><span>대상 ${m.grade}</span><span>준비물 ${m.paper}</span><span>시간 ${m.time}</span></div>`;
+  $('legend').innerHTML=legendHTML;
+  $('extra').innerHTML=`<div class="box"><h3>배움 목표</h3>${m.goal}</div>`+(m.math?`<div class="box math"><h3>수학 원리 돋보기</h3><ul>${m.math.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+`<div class="box"><h3>수업 팁</h3>${m.tip}</div>`+teach(m);
+  renderStep()}
+
+$('lvchips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LV=+b.dataset.l;const f=MODELS.filter(m=>!LV||m.lv===LV);if(!f.includes(cur)){cur=f[0];si=0;renderModel()}renderChips();renderCards()});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;cur=MODELS.find(m=>m.id===b.dataset.m);si=0;renderCards();renderModel();$('stage').scrollIntoView({behavior:'smooth',block:'start'})});
+$('prev').addEventListener('click',()=>{if(si>0){si--;renderStep()}});
+$('next').addEventListener('click',()=>{si=si<cur.steps.length-1?si+1:0;renderStep()});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){si=+b.dataset.s;renderStep()}});
+addEventListener('keydown',e=>{if($('v-learn').hidden)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?$('next'):$('prev')).click();tx=null});
+
+/* ---------- 탭 ---------- */
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['learn','guide','pat'].forEach(v=>$('v-'+v).hidden=v!==b.dataset.v)});
+
+/* ---------- 안내서 ---------- */
+$('guide').innerHTML=MODELS.map(m=>`<article class="page">
+ <div class="top"><h2>${m.name}</h2>${lvTag(m)}</div>
+ <div class="info"><span><b>대상</b> ${m.grade}</span><span><b>준비물</b> ${m.paper}</span><span><b>시간</b> ${m.time}</span><span>이름: ________________</span></div>
+ <div class="grid">${m.steps.map((s,i)=>`<div class="cell"><span class="n">${i+1}</span>${svg(s[0])}${i<m.steps.length-1?`<div class="rs"><span>→ 이렇게 되면 성공</span>${svg(m.steps[i+1][0])}</div>`:''}<p>${s[1]}</p>${s[2]?`<p class="cw">주의: ${s[2]}</p>`:''}</div>`).join('')}</div>
+ <div class="legend">${legendHTML}</div>
+</article>
+<article class="page tchp">
+ <div class="top"><h2>${m.name} — 교사용 수업 안내</h2>${lvTag(m)}</div>
+ <table><tr><th>배움 목표</th><td>${m.goal}</td></tr><tr><th>대상·시간</th><td>${m.grade} · ${m.time}</td></tr><tr><th>준비물</th><td>${m.paper}</td></tr></table>
+ <div class="box"><h3>수업 흐름</h3><table>${m.flow.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table></div>
+ <div class="box"><h3>발문</h3>${ul(m.talk)}</div>
+ ${m.math?`<div class="box math"><h3>수학 원리 돋보기</h3>${ul(m.math)}</div>`:''}
+ <div class="box"><h3>평가 체크리스트</h3><table><tr><th>평가 내용</th><td style="width:5em">잘함</td><td style="width:5em">보통</td><td style="width:5em">노력</td></tr>${m.check.map(x=>`<tr><td>${x}</td><td></td><td></td><td></td></tr>`).join('')}</table></div>
+ <div class="box"><h3>단계별 주의할 점</h3>${ul(m.steps.map((x,i)=>x[2]?`${i+1}단계: ${x[2]}`:'').filter(Boolean))}</div>
+ <div class="box"><h3>수업 팁</h3>${m.tip}</div>
+ <div class="box"><h3>확장 활동</h3>${ul(m.extend)}</div>
+</article>`).join('');
+
+/* ---------- 색종이 도안 ---------- */
+const COLS=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#9775fa','#f783ac','#ffffff'];
+const PATS=['민무늬','물방울','줄무늬','별'];
+let pc=COLS[4],pp=1,pl=1,pid=0;
+function fillDef(col){const id='p'+(pid++);const dk='rgba(0,0,0,.13)',lt='rgba(255,255,255,.55)';const o=col==='#ffffff'?'rgba(0,0,0,.08)':lt;
+  let s='';if(pp===1)s=`<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${col}"/><circle cx="3" cy="3" r="2" fill="${o}"/><circle cx="9" cy="9" r="2" fill="${o}"/></pattern>`;
+  else if(pp===2)s=`<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="${col}"/><rect width="4" height="10" fill="${o}"/></pattern>`;
+  else if(pp===3)s=`<pattern id="${id}" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="${col}"/><path d="M9 3l1.6 3.4 3.7.4-2.8 2.5.8 3.7L9 11.1 5.7 13l.8-3.7-2.8-2.5 3.7-.4z" fill="${o}"/></pattern>`;
+  else return {d:'',f:col};
+  return {d:`<defs>${s}</defs>`,f:`url(#${id})`}}
+/* 정사각형 한 장: 크기(mm), 접는 선(0~1 좌표) */
+function sq(mm,label,lines,extra=''){const F=fillDef(pc);const k=mm;
+  const ln=pl?lines.map(([a,b,c,d,t])=>`<line x1="${a*k}" y1="${b*k}" x2="${c*k}" y2="${d*k}" stroke="${t==='m'?'#d6262c':'#1a5fd6'}" stroke-width=".45" stroke-dasharray="${t==='m'?'3 1 .7 1':'2.4 1.6'}"/>`).join(''):'';
+  return `<svg width="${mm}mm" height="${mm}mm" viewBox="0 0 ${mm} ${mm}" xmlns="http://www.w3.org/2000/svg">${F.d}<rect x=".2" y=".2" width="${mm-.4}" height="${mm-.4}" fill="${F.f}" stroke="#888" stroke-width=".4" stroke-dasharray="1.5 1"/>${ln}${extra}${label?`<text x="${mm/2}" y="${mm-3}" font-size="3.4" text-anchor="middle" fill="rgba(0,0,0,.45)">${label}</text>`:''}</svg>`}
+function sheets(){pid=0;
+  const g=(x)=>x/160; /* 그림 좌표(20~180) → 0~1 */
+  const dog=sq(150,'강아지 얼굴 · 이 면을 위로 · 마름모로 돌려 놓기',[[0,0,1,1]]);
+  const pl1=[[.5,0,.5,1],[.5,0,0,.5],[.5,0,1,.5],[.5,0,g(14),1],[.5,0,g(146),1]];
+  const plane=sq(150,'종이비행기 · 이 면을 위로',pl1);
+  const stL=[[0,.25,1,.25],[0,.5,1,.5],[0,.75,1,.75],[.5,0,.5,1]];
+  const st=(n)=>sq(130,`표창 조각 ${n}`,stL);
+  const sonL=[[.25,0,.25,1],[.5,0,.5,1],[.75,0,.75,1],[0,.75,.25,1],[.75,0,1,.25]];
+  const son=[1,2,3,4,5,6].map(i=>sq(90,'정육면체 유닛 '+i,sonL)).join('');
+  const F=fillDef(pc);let bl='';const bw=186/4,bh=252/8;
+  for(let r=0;r<8;r++)for(let c=0;c<4;c++)bl+=`<rect x="${c*bw+.2}" y="${r*bh+.2}" width="${bw-.4}" height="${bh-.4}" fill="${F.f}" stroke="#777" stroke-width=".35" stroke-dasharray="1.5 1"/>`;
+  const block=`<svg width="186mm" height="252mm" viewBox="0 0 186 252" xmlns="http://www.w3.org/2000/svg">${F.d}${bl}</svg>`;
+  $('sheets').innerHTML=[
+   ['강아지 얼굴 (1단계) — 15cm','점선을 따라 자르고, 인쇄된 면이 위로 오게 마름모로 놓아요. 파란 점선을 따라 접기 시작!',dog],
+   ['종이비행기 (1단계) — 15cm','인쇄된 면을 위로 놓고 파란 점선 순서대로 접어요. 가운데 세로선 → 위 모서리 선 → 긴 비스듬한 선.',plane],
+   ['자동차 (1단계) — 15cm','인쇄된 면을 위로 놓고 가운데 가로선을 접었다 편 뒤, 위아래 파란 선을 따라 가장자리를 가운데로 접어요.',sq(150,'자동차 · 이 면을 위로',[[0,.5,1,.5],[0,.25,1,.25],[0,.75,1,.75]])],
+   ['뚜껑 있는 상자 (3단계) — 15cm','대각선 2개를 접었다 편 뒤, 네 모서리를 가운데 점에 맞춰 파란 선을 따라 접어요.',sq(150,'상자 · 이 면을 위로',[[0,0,1,1],[1,0,0,1],[.5,0,1,.5],[1,.5,.5,1],[.5,1,0,.5],[0,.5,.5,0]])],
+   ['표창 (2단계) — 13cm × 2장','한 장은 이 색으로, 다른 한 장은 다른 색으로 인쇄하면 더 예뻐요. 가로선 3개를 따라 4등분 막대를 만들어요.',st('A')+st('B')],
+   ['정육면체 유닛 (3단계) — 9cm × 6장','3가지 색으로 2장씩 인쇄해요. 세로선 3개와 귀퉁이 작은 선 2개가 접는 선이에요.',son],
+   ['3D 블록 종이 — A4 32등분',`점선을 따라 잘라 블록 32개를 만들어요. 펭귄 ‘펭이’에는 검정 ${penCount.K+6}개, 흰색 ${penCount.W}개, 주황 ${penCount.O+2}개가 필요해요(각 색으로 인쇄).`,block]
+  ].map(([h,t,b])=>`<div class="sheet"><h3>${h}</h3><p class="hint">${t}</p><div class="sq">${b}</div></div>`).join('')}
+function renderPctl(){
+  $('swatches').innerHTML=COLS.map(c=>`<button class="sw" style="background:${c};${c==='#ffffff'?'box-shadow:inset 0 0 0 1px #aaa':''}" aria-pressed="${c===pc}" data-c="${c}" aria-label="색 ${c}"></button>`).join('');
+  $('pats').innerHTML=PATS.map((p,i)=>`<button class="chip" aria-pressed="${i===pp}" data-p="${i}">${p}</button>`).join('');
+  $('lns').innerHTML=['숨기기','보이기'].map((p,i)=>`<button class="chip" aria-pressed="${i===pl}" data-ln="${i}">${p}</button>`).join('')}
+document.querySelector('.pctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c)pc=b.dataset.c;if(b.dataset.p)pp=+b.dataset.p;if(b.dataset.ln)pl=+b.dataset.ln;renderPctl();sheets()});
+
+/* ---------- 시작 ---------- */
+renderChips();renderCards();renderModel();renderPctl();sheets();
+const h=location.hash;
+if(h==='#print-guide')document.body.classList.add('pr-guide');
+if(h==='#print-pat')document.body.classList.add('pr-pat');
+}
+</script>
+</body>
+</html>

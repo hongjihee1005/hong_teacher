@@ -351,6 +351,11 @@ grade1/ … grade6/
 - **접기 기호 설명 영상(2026-12-17):** `break/origami/media/symbols.mp4`(22초, 소리 있음, 오른쪽 위에 선생님 로고(동그란 얼굴 그림, 지름 62px = 선생님이 정하신 60% 크기, 원본 선생님 프로젝트 폴더 `로고/초등교사홍지희_로고.png`), 표지 `symbols.jpg`)를 `page.html`의 '접기 기호 알아보기'(`.og-vid`)에 넣음. HyperFrames+three.js 16초 + Motion Canvas 정리 카드 6초, 소리는 합성 종이 소리+사이트 피아노(CC BY 3.0, `media/README.txt`). 원본은 선생님 프로젝트 폴더 `종이접기/설명영상_세도구_원본/`.
 - **오른쪽 메뉴 정리(2026-12-17 선생님: '종이접기 메뉴들 정리해줘'):** 알약(999px) 단추를 쓰지 않음(PR 61·64와 같은 꼴). `.og-btn`은 모서리 10px 네모 단추, 주된 단추는 `.og-btn.og-go`. 움직임 줄(`.og-anim`)은 한 칸 안에 체크 칸 + 조용한 글자 단추(`.og-q` '방금 접은 모습 다시 보기'). 완성 칸(`.og-done`)은 위쪽 색 띠 패널: 제목(`.og-dh`) · '처음부터 다시'·'작품 목록으로' 두 단추(`.og-dact`) · '다른 작품 접기'(`.og-lab`) 아래 작은 그림+이름 네모 단추 격자(`.og-other`/`.og-ob`, `app.js`가 마지막 단계 그림으로 만듦). 테마가 이모지를 span 아이콘으로 바꾸므로 `.og-dh span`처럼 넓게 잡지 말고 `.og-dh>span`으로.
 
+### 쉬는 시간 › 종이접기 › 종이접기 교실 · 수업용 (`break/origami/class.html`, 2026-12-22)
+
+- 선생님 요청 '초등교사 홍지희와 연결하자'로 claude.ai에서 만든 '종이접기 교실'(13가지 · 1~6학년 3단계 · 따라 접기 · A4 안내서 · 색종이 도안)을 종이접기 방 메뉴 '수업 시간에 함께 접기' 카드로 연결. 학년별 75작품(`g1~g6`)과 따로인 수업용 자료.
+- **이 HTML 한 장이 원본**(빌드 없음, 그림은 접는 선 기준으로 계산하는 JS). 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`에서 뺌). PDF 두 개 `break/origami/media/class-guide.pdf`(26쪽)·`class-patterns.pdf`(7쪽)는 이 쪽을 헤드리스 크롬으로 `#print-guide`·`#print-pat` 열어 A4로 찍은 것 — 쪽을 고치면 PDF도 다시 찍을 것.
+
 ### 쉬는 시간 › 스도쿠 (`break/sudoku/`, 2026-10-04)
 
 - `break/index.html`의 두 번째 방 '🧩 스도쿠' → `break/sudoku/index.html`(1~6학년 방) → `break/sudoku/g1.html ~ g6.html`(학년마다 30문제).
