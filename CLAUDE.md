@@ -810,6 +810,7 @@ grade1/ … grade6/
 - 화면은 아티팩트와 같은 파일을 씀: `_build/changche/app.html`은 아티팩트 index.html을 그대로 복사한 것이고, `window.HJ_SITE`가 있으면 사이트 판(만들기 탭 없음, Claude 목소리 대신 브라우저 음성, 내려받기는 영어 파일 이름 `changche-<자료 id>-lesson<N>-worksheet|answer|slides|video` — 한글 이름은 브라우저에 따라 'download'로 바뀜, 한글 .hwpx는 압축 없이 바로)으로 움직임. `#<자료 id>`로 그 자료를 바로 엶.
 - 자료 `_build/changche/data/sets.json`(`{"v":1,"at":…,"sets":[…]}`)은 아티팩트 자료 찾기 탭 아래 '사이트용 파일 저장'(담당 선생님만)으로 받은 `changche_sets.json`을 그대로 덮어씀(Claude가 아티팩트 자료를 읽어 넣어도 됨). **선생님이 '사이트에 올려 줘'라고 할 때만 바꿀 것.** 7대 표준안 원문(근거 자료)은 넣지 않음 — 자료에는 새로 쓴 문장과 출처 주소만.
 - **`project/changche/index.html`을 직접 고치지 마세요.** `python3 _build/changche/build.py`(`check`는 점검만: id·학년·차시·학습지/PPT/영상·근거 키·https 출처). 자동 보완 `run_all.py`에도 들어 있음. 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`). 아티팩트 화면을 고치면 그 index.html을 `app.html`로 다시 복사하고 빌드.
+- **업무 › 창체 자료 만들기 `work/changche/index.html`(2026-12-22 선생님 요청 — 비밀번호 없이):** 예전 비밀번호 잠금 판 대신 '창체 자료실' 아티팩트(만든 사람만 볼 수 있고 '만들기' 탭도 만든 사람에게만 보임)로 바로 가는 단추와 공개 자료실 단추. 원본 `_build/changche_work/build.py`(모양은 `_build/lock/lock_changche.py`의 CSS를 빌려 씀 — 그 잠금 스크립트는 더 쓰지 않음). **이 HTML을 직접 고치지 마세요.**
 
 ### 교육 프로그램 › 루빅스 큐브 학습관 (`special/cube/`, 2026-12-07)
 
