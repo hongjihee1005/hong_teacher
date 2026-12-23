@@ -25,3 +25,7 @@ export function dino(t = 'long', c = 0x4fae8a, k = 1, c2 = 0xffe2a0) {
     if (t === 'steg') { el(.2, .68, .62, 0, 1.35, .9, .9); eyes(.8, .7, .13, .035); for (let i = 0; i < 6; i++) { const q = mesh(new THREE.ConeGeometry(.15 - Math.abs(i - 2.5) * .015, .34 - Math.abs(i - 2.5) * .05, 4), m2, -.5 + i * .19, 1.08 - Math.abs(i - 2.5) * .06, 0); q.scale.z = .35; g.add(q) } }
     if (t === 'tri') { const f = mesh(cyl(.42, .42, .08, 28), m2, .55, .92, 0); f.rotation.set(0, 0, PI / 2 + .25); g.add(f); el(.26, .8, .74, 0, 1.25, .95, .9); eyes(.94, .86, .17, .04); [-1, 1].forEach(s => g.add(beam([.78, .95, s * .15], [1.08, 1.22, s * .19], .04, mat(0xfffaf0, .4)))); g.add(beam([1.04, .78, 0], [1.18, .98, 0], .04, mat(0xfffaf0, .4))) } }
   g.scale.setScalar(k); return g }
+/* 공룡 알 */
+export function egg(R = .3, c = 0x8fcf7a, sp = 0xffffff) { const g = new THREE.Group(), b = mesh(new THREE.SphereGeometry(R, 28, 20), mat(c, .5)); b.scale.y = 1.3; g.add(b); for (let i = 0; i < 9; i++) { const y = -.75 + i * .19, a = i * 2.4, q = Math.sqrt(1 - y * y), s = ball(R * (.12 + i % 3 * .04), mat(sp, .6), Math.sin(a) * q * R * .97, y * R * 1.27, Math.cos(a) * q * R * .97); s.scale.set(1, 1.1, 1); g.add(s) } return g }
+/* 동글동글한 작은 발자국 */
+export function paw(k = 1, c = 0x3b7fc8) { const g = new THREE.Group(), m = mat(c, .9), e = (x, y, a, b) => { const q = ball(1, m, x * k, y * k, 0); q.scale.set(a * k, b * k, .06); g.add(q) }; e(0, -.05, .2, .18); [-.21, -.075, .075, .21].forEach((x, i) => e(x, .19 + (i % 3 ? .05 : -.03), .06, .065)); return g }

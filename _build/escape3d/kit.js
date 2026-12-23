@@ -80,6 +80,7 @@ export function exitDoor(r, o) {
 export function roomDoor(r, id, x, o) {
   const T = o.T || mat(0xe0a83a, .35, .45), D = slide(2, 3.1, o.c, o.t, T, o.band || 0xfff0dc), sky = o.sky || 0xffe9c8; let f = () => {};
   if (o.lock === 'card') { const q = reader(o.key || 0x3b6fd6); q.g.position.set((o.side || -1) * 1.42, 1.5, .4); D.g.add(q.g); f = q.set }
+  else if (o.lock === 'pad') { o.pad.position.set(0, 1.35, .42); D.g.add(o.pad); f = k => o.pad.visible = k < .5 }
   else if (o.lock === 'num') { const q = G(sc(keypad(), .9)); q.position.set(0, 1.35, .42); D.g.add(q); f = k => q.visible = k < .5 }
   else if (o.lock === 'key') { const l = G(mesh(rbox(.34, .5, .12, .04), mat(0xc4cede, .4), 0, 1.5, .44), ball(.05, mat(0x2b2f40, .5), 0, 1.5, .5)), k = sc(keyM(o.key), .7); k.rotation.y = -PI / 2; k.position.set(0, 1.5, .62); D.g.add(l, k); f = q => { l.visible = q < .5; k.visible = q > .02 && q < .5 } }
   at(D.g, x, .03, -4.95); return obj(r, id, D.g, [x, 2, -4.5], 4.6, [[x - 1.5, -.8], [x + 1.5, -.8]], k => { D.open(k, sky); f(k) }) }
