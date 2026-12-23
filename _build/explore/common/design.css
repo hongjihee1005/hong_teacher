@@ -2,6 +2,24 @@
 /* ═════════ 탐구 실험관 공용 디자인 '실험 무대' (2026-12-23) ═════════
    app.css 뒤에 붙임. 실험 장면이 화면 전체, 위에 제목·조심할 점, 아래 받침에 지금 할 일 → 기록 → 이어서.
    단계는 위 남색 막대 안(눌러서 펼침). 상자·알약을 없애고 글자를 크게. 인쇄 모양은 건드리지 않음 */
+
+/* ── 입체 화면(kit3d.js) ── */
+.lb-v3{position:absolute;inset:0}
+.lb-v3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.lb-v3 canvas:active{cursor:grabbing}
+.lb-3on>svg{opacity:0}
+.lb-v3off{pointer-events:none}
+.lb-v3off canvas,.lb-v3off .lb-v3cap,.lb-scene .lb-v3off .lb-v3near,.lb-scene .lb-v3off .lb-v3all{display:none}
+.lb-v3bar{position:absolute;right:.6rem;top:.6rem;display:flex;gap:.35rem;pointer-events:auto}
+.lb-scene .lb-v3b{display:inline-flex;align-items:center;gap:.35rem;min-height:2.5rem;padding:.3rem .7rem;border:0;border-radius:.6rem;background:rgba(255,255,255,.88);color:#1F2836;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.lb-scene .lb-v3b:hover{background:#fff}
+.lb-scene .lb-v3b[hidden],.lb-v3cap[hidden]{display:none}
+.lb-v3b .lb-ic{width:1.1rem;height:1.1rem}
+.lb-v3cap{position:absolute;left:.6rem;top:.6rem;padding:.45rem .8rem;border-radius:.6rem;background:rgba(20,30,44,.82);color:#fff;font-weight:800;font-size:1rem}
+.lb-scene .lb-toast{z-index:3}
+@media (max-width:480px){.lb-v3cap{top:3.6rem}.lb-v3bar .lb-v3b span{font-size:.78rem}.lb-scene .lb-v3b{padding:.3rem .5rem}}
+@media print{.lb-v3{display:none}}
+
 @media screen{
  .lb-app :is(.lb-hb,.lb-say,.lb-cap,.lb-slowb,.lb-replay,.lb-toast,.lb-mlist,.lb-day){border-radius:.55rem}
  .lb-bar::after{display:none}
@@ -123,11 +141,11 @@
  .lb-stage:has(#lbScene) .lb-notes{grid-area:2/1/3/3;display:flex;flex-wrap:wrap;gap:.15rem 2.2rem;padding:0 1.6rem;min-height:0;pointer-events:none}
  .lb-notes .lb-note{flex:0 1 auto;font-size:1rem;align-items:baseline}
  .lb-notes .lb-note b{display:inline;font-size:1rem;margin-right:.5em}.lb-notes .lb-note .lb-ic{align-self:center}
- .lb-dim .lb-stage :is(.lb-head,.lb-notes){color:#fff}
- .lb-dim .lb-stage .lb-note{color:#fff!important}.lb-dim .lb-stage .lb-note :is(b,.lb-ic){color:#A9F0D0!important}.lb-dim .lb-stage .lb-care :is(b,.lb-ic){color:#FFD98A!important}
- .lb-dim .lb-stage .lb-say{color:#fff}.lb-dim .lb-stage .lb-say:hover{background:rgba(255,255,255,.14)}
- .lb-lit .lb-stage :is(.lb-head,.lb-notes,.lb-say){color:#141A26}
- .lb-lit .lb-stage .lb-note{color:#141A26!important}.lb-lit .lb-stage .lb-note :is(b,.lb-ic){color:#0F5A41!important}.lb-lit .lb-stage .lb-care :is(b,.lb-ic){color:#7A3F00!important}
+ .lb-dim .lb-stage:has(.lb-3on) :is(.lb-head,.lb-notes){color:#fff}
+ .lb-dim .lb-stage:has(.lb-3on) .lb-note{color:#fff!important}.lb-dim .lb-stage:has(.lb-3on) .lb-note :is(b,.lb-ic){color:#A9F0D0!important}.lb-dim .lb-stage:has(.lb-3on) .lb-care :is(b,.lb-ic){color:#FFD98A!important}
+ .lb-dim .lb-stage:has(.lb-3on) .lb-say{color:#fff}.lb-dim .lb-stage:has(.lb-3on) .lb-say:hover{background:rgba(255,255,255,.14)}
+ .lb-lit .lb-stage:has(.lb-3on) :is(.lb-head,.lb-notes,.lb-say){color:#141A26}
+ .lb-lit .lb-stage:has(.lb-3on) .lb-note{color:#141A26!important}.lb-lit .lb-stage:has(.lb-3on) .lb-note :is(b,.lb-ic){color:#0F5A41!important}.lb-lit .lb-stage:has(.lb-3on) .lb-care :is(b,.lb-ic){color:#7A3F00!important}
 
  .lb-stage:has(#lbScene) :is(.lb-card,.lb-foot){background:var(--lb-paper);border:0;box-shadow:none;margin-bottom:var(--dk)}
  /* 예상: 보기를 옆으로 늘어놓아 받침을 낮게 */
@@ -140,6 +158,26 @@
  .lb-stage:has(#lbScene) .lb-fit>div:has(>.lb-input){display:flex;align-items:center;gap:.7rem;flex:1 1 22rem}.lb-stage:has(#lbScene) .lb-fit>div>.lb-label{white-space:nowrap;margin:0}.lb-fit>div>.lb-input{flex:1;min-width:0}
  .lb-stage:has(#lbScene) .lb-fit>.lb-msg{margin:0}
  .lb-stage:has(#lbScene) .lb-fit:has(.lb-opts~.lb-opts)>.lb-opts{flex:1 1 calc(100% - 15rem)}
+ /* 할 단추·여러 기록 줄은 옆으로 나란히 */
+ .lb-stage:has(#lbScene) .lb-acts{flex-flow:row wrap;gap:.5rem}.lb-stage:has(#lbScene) .lb-acts .lb-act{flex:0 1 auto;min-width:10rem;min-height:2.9rem}
+ .lb-stage:has(#lbScene) .lb-acts .lb-act.lb-act3{min-width:0}
+ .lb-stage:has(#lbScene) .lb-cellrow>div{display:flex!important;flex-wrap:wrap;gap:.35rem}.lb-stage:has(#lbScene) .lb-cellrow .lb-cellb{min-width:4.6rem;flex:0 1 auto;padding-inline:.8rem;white-space:nowrap}
+ .lb-gp.lb-cur>.lb-gb{display:flex;flex-flow:row wrap;align-items:flex-end;gap:.55rem 1.6rem}
+ .lb-gp.lb-cur>.lb-gb>*{margin:0}.lb-gp.lb-cur>.lb-gb>.lb-mrow:not(.lb-mdone){flex:0 1 auto;flex-wrap:wrap}
+ .lb-gp.lb-cur>.lb-gb>.lb-mrow:only-child:has(.lb-cells){flex:1 1 100%;flex-wrap:nowrap}
+ .lb-gb:has(.lb-mrow~.lb-mrow) .lb-mrow .lb-mrh{display:flex!important;flex:0 0 100%;margin:0}
+ .lb-gb:has(.lb-mrow~.lb-mrow) .lb-mrow .lb-cells{flex:0 1 auto!important}.lb-gb:has(.lb-mrow~.lb-mrow) .lb-cells .lb-kseg{flex-direction:row!important}.lb-gb:has(.lb-mrow~.lb-mrow) .lb-cells .lb-kseg button{width:auto;padding-inline:.7rem;white-space:nowrap!important}
+ .lb-mrow:has(>.lb-cells:nth-of-type(2):last-of-type)>.lb-cells .lb-kseg,.lb-mrow:has(>.lb-cells:only-of-type)>.lb-cells .lb-kseg{flex-direction:row!important;flex-wrap:wrap}.lb-mrow:has(>.lb-cells:only-of-type)>.lb-cells .lb-kseg button,.lb-mrow:has(>.lb-cells:nth-of-type(2):last-of-type)>.lb-cells .lb-kseg button{width:auto;flex:0 1 auto;padding-inline:.8rem}
+ .lb-mrow:has(>.lb-cells:only-of-type)>.lb-cells .lb-cl,.lb-mrow:has(>.lb-cells:nth-of-type(2):last-of-type)>.lb-cells .lb-cl{text-align:left}
+ .lb-mrow:has(>.lb-cells:only-of-type)>.lb-cells{flex:0 1 auto!important}
+ .lb-stage:has(#lbScene) .lb-trial{font-size:.95rem}.lb-stage:has(#lbScene) .lb-mini{min-height:2.6rem}
+ /* 계획: 조건을 두 줄로 */
+ .lb-stage:has(#lbScene) .lb-fit>[aria-label="조건 고르기"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.8rem;flex:1 1 34rem}
+ .lb-stage:has(#lbScene) .lb-fit:has(>[aria-label="조건 고르기"])>:is(.lb-q,.lb-hint){display:none}
+ .lb-stage:has(#lbScene) .lb-seg:not(.lb-kseg) button{border-width:1px}
+ /* 제목 뒤 옅은 그늘: 장면이 높이 올라와도 글이 읽히게 */
+ .lb-v3::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--ct,5rem) + 1.6rem);z-index:1;pointer-events:none;background:linear-gradient(rgba(36,56,76,.93) 62%,rgba(36,56,76,0))}
+ .lb-lit .lb-v3::before{background:linear-gradient(rgba(243,246,248,.94) 62%,rgba(243,246,248,0))}.lb-v3off::before{display:none}.lb-v3bar,.lb-v3cap{z-index:2}
  /* 색연필로 칠하는 기록(산과 염기 실험 5): 색연필 한 줄 + 동그라미 한 줄 */
  .lb-gp.lb-cur .lb-mrow:has(>.lb-pal){flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
  .lb-mrow:has(>.lb-pal)>.lb-hint2{flex:0 0 100%;margin:0}
@@ -163,7 +201,7 @@
  .lb-app .lb-act{width:auto;min-width:13rem;padding-inline:1.3rem;min-height:3.1rem}
  .lb-app .lb-act.lb-act3{min-width:0;border:0;background:none;min-height:3.1rem;padding-inline:.6rem}
  /* 기록: 위 물체와 같은 차례로 옆으로 나란히 */
- .lb-stage:has(#lbScene) .lb-fit:has(.lb-cells,.lb-pal) .lb-guide{flex:1 0 100%}
+ .lb-stage:has(#lbScene) .lb-fit:has(.lb-cells,.lb-pal,.lb-trials,.lb-cellrow,.lb-acts>:nth-child(2)) .lb-guide{flex:1 0 100%}
  .lb-gp.lb-cur .lb-mrow{display:flex!important;gap:.5rem;align-items:flex-end;flex-flow:row nowrap}
  .lb-gp.lb-cur,.lb-gp.lb-cur .lb-gb{min-width:0}
  .lb-gp.lb-cur .lb-mrow>.lb-cells{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;align-items:stretch!important;gap:.35rem!important;padding:0!important;border:0!important}
@@ -197,3 +235,4 @@
  .lb-app .lb-rail.lb-open .lb-rwrap{color:var(--lb-ink);left:0;right:auto}
 }
 @media screen and (min-width:821px) and (max-width:1240px){.lb-stage:has(#lbScene) .lb-say span{display:none}.lb-stage:has(#lbScene) .lb-foot .lb-pri{min-width:0}.lb-stage:has(#lbScene) .lb-head{padding-right:26.5rem}}
+#lbH1:focus,#lbH1:focus-visible{outline:none!important}

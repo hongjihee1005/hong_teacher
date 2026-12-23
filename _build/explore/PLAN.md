@@ -28,3 +28,34 @@
 - [x] ② 홍지희 버전 손 실험과 대조: 4-2 2단원 새 실험관 `g4eco`(개구리 카드 빼 보기·무씨), 6-2 연소 실험관 실험 4·5에 초시계(꺼질 때까지·불붙기까지 초). 그 밖의 홍지희 버전 실험은 이미 실험관에 있거나 조사·만들기(뺌).
 - [x] ③ `hong_links.py` — 홍지희 버전 실험 단계 137곳에 실험관 단추, 주소 `#e3`로 바로 열기(content.js)
 - [ ] ① 4-2 1단원·6-2 3단원: 드라이브에는 83MB·62MB 원본뿐 — 선생님이 10MB 이하로 나눠 올려 주시면
+
+## 2026-12-23 선생님 '다른 실험관도 새 디자인으로 하나씩 모두 3D로. 3학년부터 순서대로 모두'
+쓰는 법·규칙·점검은 `common/KIT3D.md`. 산과 염기(g6acid)는 main에 있음. 작업 브랜치 `claude/zealous-archimedes-ko21mc`. [x] = 만들고 눈으로 검토까지 끝남.
+- [x] force
+- [ ] animal
+- [ ] plant
+- [ ] life
+- [ ] matter
+- [ ] earth
+- [ ] sound
+- [ ] germlab
+- [ ] g4magnet
+- [ ] g4water
+- [ ] g4land
+- [ ] g4micro
+- [ ] g4eco
+- [ ] g4gas
+- [ ] g4climate
+- [ ] g5strata
+- [ ] g5light
+- [ ] g5solution
+- [ ] g5body
+- [ ] g5mixture
+- [ ] g5weather
+- [ ] g5heat
+- [ ] g5energy
+- [ ] g6motion
+- [ ] g6plant
+- [ ] g6earth
+- [ ] g6season
+- [ ] g6burn
