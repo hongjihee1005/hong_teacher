@@ -100,6 +100,9 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 /* 휴대폰의 빈 작은 칸은 쓰는 칸이 아니라 누르는 단추처럼 보이게 */
 #sgForm .sg-pad:not(.has){border:0;background:var(--acc)}#sgForm .sg-pad:not(.has) canvas{height:96px}#sgForm .sg-pad:not(.has) .ln{display:none}#sgForm .sg-pad:not(.has) .ph{color:#fff;font-size:21px;font-weight:700}}
 #sgFull .ph .f{display:none}#sgFull .ph .w{display:inline}
+/* 카카오톡 안내 · 시험 기록 */
+.sg-kt{font-size:19px;font-weight:700;margin:0 0 4px}
+#sgProbe{position:fixed;left:0;right:0;top:0;z-index:100000;pointer-events:none;background:rgba(20,26,38,.82);color:#fff;font-size:12px;line-height:1.4;padding:3px 6px;text-align:center}
 /* 휴대폰: 화면 전체가 서명 칸 */
 html.sg-lock,html.sg-lock body{overflow:hidden!important;overscroll-behavior:none}
 #sgFull{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -2957,6 +2960,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <li>같은 번호로 두 번 내면 '서명 보기'·인쇄에는 마지막 것이 보이고, 시트에는 모두 남아요.</li></ul></details>
 </div>
 <div id="sgWrap" hidden>
+<section class="lt-card" id="sgKko" hidden><p class="sg-kt">카카오톡 안에서는 서명할 때 화면이 움직일 수 있어요</p><button class="lt-btn go sg-send" type="button" id="sgKkoB"></button><p class="lt-msg" id="sgKkoH"></p><button class="lt-btn" type="button" id="sgKkoC">주소 복사하기</button></section>
 <p class="lt-msg" id="sgLoad">서명 받기를 불러오는 중이에요…</p>
 <section class="lt-card sg-doc" id="sgErr" hidden><p class="sg-err" id="sgErrM"></p></section>
 <div id="sgForm" hidden>
@@ -3725,10 +3729,34 @@ function Pad(box){
    y.scale(k,k);y.translate(-a,-b);style(y,Math.max(3,w/130,h/75));S.forEach(s=>line(y,s));return o.toDataURL('image/png')}}
 }
 
+/* ───────── 카카오톡 안에서 열렸을 때(2026-12-23) ─────────
+   앱이 창 자체를 끌어내리는 동작은 웹페이지가 막을 수 없어 크롬·사파리로 여는 단추를 맨 위에 둠.
+   kakaotalk://web/openExternal 은 카카오 공식 문서에 없는, 널리 쓰이는 주소라 안 될 때의 방법(메뉴·주소 복사)도 함께 */
+function kakao(){
+ const ua=navigator.userAgent;if(!/KAKAOTALK/i.test(ua))return;
+ const and=/Android/i.test(ua),B=$('#sgKko'),u=location.href.split('#')[0];B.hidden=false;
+ $('#sgKkoB').textContent=(and?'크롬':'사파리')+'에서 열어 서명하기';
+ $('#sgKkoH').textContent=and?'열리지 않으면 화면 구석의 ⋮(더 보기)에서 \'다른 브라우저로 열기\'를 누르세요.':'열리지 않으면 화면 아래 공유 단추에서 \'Safari로 열기\'를 누르세요.';
+ $('#sgKkoB').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);
+  if(and)setTimeout(()=>{if(!document.hidden)location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'},1200)};
+ $('#sgKkoC').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('#sgKkoC').textContent='주소를 복사했어요'}catch(_){prompt('아래 주소를 복사해 주세요',u)}};
+}
+/* 주소 끝에 &test=1 을 붙이면 무엇이 움직이는지 화면에 적음(선생님이 화면을 찍어 보내면 원인을 앎) */
+function probe(){
+ if(!/[?&]test=1/.test(location.search))return;
+ const b=document.createElement('div');b.id='sgProbe';document.body.appendChild(b);const n={밀림:0,크기:0,확대:0,끊김:0,획:0},vv=window.visualViewport;let y=scrollY,h=innerHeight,top0=window.screenY;
+ const kk=/KAKAOTALK/i.test(navigator.userAgent)?'카카오톡':/Android/i.test(navigator.userAgent)?'안드로이드':/iPhone|iPad/i.test(navigator.userAgent)?'아이폰':'그 밖';
+ const w=()=>{b.textContent=kk+' '+(/Android/i.test(navigator.userAgent)?'A':'i')+' · 획 '+n.획+' · 밀림 '+n.밀림+' · 크기 '+n.크기+' · 확대 '+n.확대+' · 끊김 '+n.끊김+' · y'+Math.round(scrollY)+' h'+innerHeight+(vv?' z'+vv.scale.toFixed(2)+' o'+Math.round(vv.offsetTop):'')+' s'+(window.screenY-top0)};
+ addEventListener('scroll',()=>{if(Math.abs(scrollY-y)>1&&document.documentElement.classList.contains('sg-lock'))n.밀림++;y=scrollY;w()});
+ addEventListener('resize',()=>{if(innerHeight!==h)n.크기++;h=innerHeight;w()});
+ if(vv){let z=vv.scale;vv.addEventListener('resize',()=>{if(Math.abs(vv.scale-z)>.01)n.확대++;z=vv.scale;w()});vv.addEventListener('scroll',w)}
+ addEventListener('pointercancel',()=>{n.끊김++;w()},true);addEventListener('pointerup',()=>{n.획++;w()},true);w();
+}
+
 /* ───────── 서명하는 화면 ───────── */
 function signer(k,dom,fid){
  document.documentElement.classList.add('sg-signer');
- $('#tcWrap').hidden=true;$('#sgWrap').hidden=false;
+ $('#tcWrap').hidden=true;$('#sgWrap').hidden=false;kakao();probe();
  const url=exec(k,dom),mark='hj-sign-done:'+k+':'+fid;
  const err=m=>{$('#sgForm').hidden=true;$('#sgDone').hidden=true;$('#sgErr').hidden=false;$('#sgErrM').textContent=m};
  let F=null,pad=null,busy=false;

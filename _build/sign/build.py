@@ -126,6 +126,7 @@ BODY = '''<div id="tcWrap">
 <li>같은 번호로 두 번 내면 '서명 보기'·인쇄에는 마지막 것이 보이고, 시트에는 모두 남아요.</li></ul></details>
 </div>
 <div id="sgWrap" hidden>
+<section class="lt-card" id="sgKko" hidden><p class="sg-kt">카카오톡 안에서는 서명할 때 화면이 움직일 수 있어요</p><button class="lt-btn go sg-send" type="button" id="sgKkoB"></button><p class="lt-msg" id="sgKkoH"></p><button class="lt-btn" type="button" id="sgKkoC">주소 복사하기</button></section>
 <p class="lt-msg" id="sgLoad">서명 받기를 불러오는 중이에요…</p>
 <section class="lt-card sg-doc" id="sgErr" hidden><p class="sg-err" id="sgErrM"></p></section>
 <div id="sgForm" hidden>
