@@ -16,6 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 # (쪽, h1 안의 글(이 글 바로 뒤 </h1> 앞에 단추), 제목에 들어 있어야 하는 낱말, 단추 이름(재생 창 머리 '… 사용법 영상'), 차례를 정할 번호 꼴)
 RULES = [
     ('special/cube/index.html', '루빅스 큐브 학습관', '큐브', '루빅스 큐브', r'(\d+)\s*마당'),
+    ('lesson-tools/index.html', '화면 도구', '화면도구', '화면 도구', r'(\d+)\s*[-:]'),
 ]
 
 
