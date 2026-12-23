@@ -54,3 +54,4 @@ drone(드론) butane(부탄가스 통) breaker(누전 차단기) intercom(인터
 harness(안전대) hole(바닥에 뚫린 구멍) hole:cover(구멍 덮개).
 descender(완강기: 지지대에 건 통과 줄·벨트) heater(난로) lighter(라이터) comet(혜성) shutter(방화 셔터) exitlight(통로 유도등).
 bus:express(고속버스).
+bone bone:break(부러진 뼈) kettle(주전자) cooker(전기밥솥) manikin(심폐소생술 연습 인형) tobacco(담배 식물) medbin(폐의약품 수거함) pillbag(약봉투) carkey(차 열쇠) phonebasket(휴대폰 바구니).

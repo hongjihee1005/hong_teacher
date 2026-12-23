@@ -220,7 +220,7 @@
     "field; girl2:fall@180; ball@330",
     "field; girl2:hurt/hurt@240; ball@360; pain@300,130",
     "hospital; swell@150,220*1.3; pain@230,140; girl2:hurt/cry@340",
-    "plain:mint; mat@75; label:쉬기@75,90; icepack@185; label:차갑게@185,90; bandage@295; label:감싸기@295,90; arrow:up@410,170; label:높게@410,90",
+    "plain:mint; chair@75; label:쉬기@75,90; icepack@185; label:차갑게@185,90; bandage@295; label:감싸기@295,90; arrow:up@410,170; label:높게@410,90",
     "classroom; girl2:sit/smile@170; boy2:kneel/smile+=bandage@280; say:이렇게 감을게@345,60"
    ],
    "ws": "field; girl2:hurt/hurt@250; boy2:stand/worry@140; pain@310,130; chair@400",
@@ -388,11 +388,11 @@
    ],
    "vid": [
     "hallway; teacher:point/smile@130; aed:box@270; girl2:wave/happy@400",
-    "subway; girl2:point/wow@150; aed:box@290; sign:AED@400",
+    "subway; girl2:point/wow@150; aed:box@290; aedsign@400",
     "body; pads2@130; arrow:right@220,150*0.8; heartorgan@350,190*1.3",
     "plain:blue; aed@240,225*1.7; speaker@100; spark@390",
     "hallway; boy2:ear/wow@130; aed:box@270*1.2; noise@350,110; bell@420",
-    "plain:mint; sign:AED@130; aed:box@270*1.2; shield@400",
+    "plain:mint; aedsign@130; aed:box@270*1.2; shield@400",
     "street; cpr@170; aed@350*1.2; label:함께 써요@350,125",
     "street; girl2:call/talk+=phone_119@150; call:119@300,100; adult:lie@370",
     "gym; girl2:wave/worry@120; say:도와주세요!@190,50; teacher:run/worry@300; aed:box@420",
@@ -403,17 +403,17 @@
    ],
    "ppt": [
     "hallway; aed:box@240*1.3; girl2:stand/smile@110; boy2:stand/smile@370",
-    "subway; girl2:point/wow@150; aed:box@290; sign:AED@400",
+    "subway; girl2:point/wow@150; aed:box@290; aedsign@400",
     "hallway; boy2:ear/wow@130; aed:box@270*1.2; noise@350,110; bell@420",
     "hallway; boy2:point/smile@130; girl2:walk/smile@50; aed:box@280; star@280,60",
     "home; girl2:point/happy@120; grandma:stand/smile@230; dad:stand/smile@320; map@420"
    ],
    "ws": "park; girl2:stand/worry@120; adult:lie@290; mom:walk/calm@420",
    "play": {
-    "hero": "hallway; boy2:point/smile@120; aed:box@260*1.3; sign:AED@390",
+    "hero": "hallway; boy2:point/smile@120; aed:box@260*1.3; aedsign@390",
     "find": {
      "q": "자동심장충격기를 찾아가는 데 도움이 되는 것을 눌러 봐요.",
-     "art": "subway; sign:AED@60; bag@160; aed:box@255; cop:stand/smile@350; trash@440",
+     "art": "subway; aedsign@60; bag@160; aed:box@255; cop:stand/smile@350; trash@440",
      "spots": [
       [
        1,
@@ -1436,7 +1436,7 @@
    "vid": [
     "classroom; teacher:wave/smile@140; boy2:stand/smile+sling@290; girl2:stand/smile@390",
     "hospital; girl2:sit/smile+cast@200; boy2:stand/worry@320; q@320,45",
-    "body; crack@140,170; label:부러졌어요@140,80; crack@340,170*0.6; label:금이 갔어요@340,80",
+    "body; bone:break@140,165*1.3; label:부러졌어요@140,80; bone@340,165*1.3; crack@340,160*0.32; label:금이 갔어요@340,80",
     "hospital; boy2:belly/cry@160; swell@320,225*1.4; pain@410,120",
     "field; boy2:trip@190; rock@290; bang@350,200*0.7",
     "playground; climb@110; boy2:fall@260; bang@350,200*0.7; warn@400,60",
@@ -1607,6 +1607,16 @@
      "p": "vid.7.s",
      "v": "프라이팬 손잡이는 어른이 안쪽으로 돌려 두어요.",
      "why": "어린이가 뜨거운 프라이팬을 만지지 않게 함"
+    },
+    {
+     "p": "ws.2.ans.0",
+     "v": "뜨거운 밥: 김이 날 때 손을 대지 않아요.",
+     "why": "그림에 김 나는 밥과 냄비가 있음(밥솥·주전자 아님)"
+    },
+    {
+     "p": "ws.2.ans.1",
+     "v": "뜨거운 냄비: 뜨거울 때 손을 대지 않아요.",
+     "why": "위와 같음"
     }
    ],
    "vid": [
@@ -1620,8 +1630,8 @@
     "kitchen; stove:on@260; pan@260,130; arrow:left@360,110; ok@400,60",
     "kitchen; tap:hot@210; lock@320; ok@320,60; girl2:stand/smile@410",
     "kitchen; table@280; rice:hot@280,184; girl2:sit/smile@150; clock@400",
-    "home; burner:big@330; girl2:walk/calm@130; arrow:left@220,150",
-    "home; mom:point/smile@150; burner:big@290; shield@400; girl2:stand/smile@60",
+    "home; heater@330; girl2:walk/calm@130; arrow:left@220,150",
+    "home; mom:point/smile@150; heater@290; shield@400; girl2:stand/smile@60",
     "home; boy2:hold/smile+=check@130; mom:stand/smile@250; dad:stand/smile@340; check@430",
     "plain:yellow; boy2:think@230; iron@90; ramen@380; q@230,50",
     "plain:mint; boy2:cheer@110; girl2:cheer@200; rules:멀리 서요/식혀 먹어요/잠가 두어요@355,125"
@@ -1629,7 +1639,7 @@
    "ppt": [
     "kitchen; pot:hot@120; pan@260; rice:hot@400; warn@260,60",
     "home; table@280; ramen@280,184; boy2:push/oops@150; spark@360,190; no@150,40",
-    "plain:warm; rice:hot@70; tap:hot@180; pan@300,200; burner:big@420*0.8",
+    "plain:warm; rice:hot@70; tap:hot@180; pan@300,200; heater@420*0.8",
     "kitchen; dad:stand/smile+apron@330; pan@410; boy2:stop/calm@130; label:멀리 서요@130,60",
     "home; boy2:hold/smile+=check@130; mom:stand/smile@250; dad:stand/smile@340; check@430"
    ],
@@ -1682,7 +1692,7 @@
      },
      {
       "q": "추워서 난로 옆에 왔어요.",
-      "art": "home; burner:big@320; girl2:cold@190",
+      "art": "home; heater@320; girl2:cold@190",
       "ch": [
        [
         "딱 붙어서 잠을 자요.",
@@ -1693,7 +1703,7 @@
         "떨어져서 잠깐 쬐고 옷을 입어요.",
         1,
         "따뜻하게 입으면 더 안전해요.",
-        "home; burner:big@390; girl2:sit/smile+coat@140; ok@140,60"
+        "home; heater@390; girl2:sit/smile+coat@140; ok@140,60"
        ]
       ]
      }

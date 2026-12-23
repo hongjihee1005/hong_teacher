@@ -216,7 +216,7 @@
     "plain:blue; aed@150,225*1.4; arrow:right@260,150; pads2@370*1.4",
     "plain:mint; pads2@110*1.2; arrow:right@200,160; aed@320,225*1.5; label:이어 줘요@200,100",
     "plain:yellow; girl:think@240; map@110; school@380*0.8; q@240,45",
-    "hallway; girl:reach/wow@150; aed:box@260; noise@350,110; sign:AED@420",
+    "hallway; girl:reach/wow@150; aed:box@260; noise@350,110; aedsign@420",
     "classroom; phonebig:가까운/AED 찾기@140; girl:point/smile@270; map@390",
     "gym; cpr:aed@270; girl:stop/calm@110; say:모두 떨어지세요!@190,45",
     "gym; cpr@230; aed@400; arrow:left@320,130",
@@ -229,7 +229,7 @@
     "body; heartorgan@170*1.3; beatline@340,150; no@170,50",
     "plain:mint; pads2@110*1.2; arrow:right@200,160; aed@320,225*1.5; label:이어 줘요@200,100",
     "gym; cpr:aed@270; girl:stop/calm@110; say:모두 떨어지세요!@190,45",
-    "hallway; girl:reach/wow@150; aed:box@260; noise@350,110; sign:AED@420"
+    "hallway; girl:reach/wow@150; aed:box@260; noise@350,110; aedsign@420"
    ],
    "ws": null,
    "play": {
@@ -425,7 +425,7 @@
     "split; adult:lie/sick@120; q@120,120; adult:sit/calm@360; heart@360,60",
     "classroom; board:응급처치/교육@120; teacher:stand/smile@230; boy2:up/happy@330; girl:up/happy@420"
    ],
-   "ws": "split; heimlich@120; heart@200,60; boy2:throat/sick@320; adult:stand/worry@420",
+   "ws": "split; boy2:throat/sick@80; adult:stand/worry@180; heimlich@350; heart@440,60",
    "play": {
     "hero": "street; cop:kneel/calm@200; adult:lie@330; girl:call/talk+=phone_119@90",
     "find": {
@@ -814,7 +814,7 @@
       [
        5,
        "바닥에 둔 망치",
-       "밟거나 떨어뜨리면 멍들고 찔려요. 제자리에 둬요."
+       "떨어뜨리면 발을 찧어 멍들어요. 쓰고 나면 제자리에 둬요."
       ]
      ]
     },
@@ -1078,7 +1078,7 @@
       [
        "물집 없이 조금 부었어요",
        0,
-       "burnhand"
+       "swell"
       ],
       [
        "몹시 아프고 진물이 나요",
@@ -1311,7 +1311,7 @@
      [
       "아기에게도 어른처럼 배를 밀어 올려요.",
       "✕",
-      "한 살이 안 된 아기는 등과 가슴을 번갈아 눌러요."
+      "한 살이 안 된 아기는 등 두드리기와 가슴 누르기를 번갈아 해요."
      ],
      [
       "등 두드리기로 안 나오면 하임리히법을 이어 해요.",
@@ -1374,7 +1374,7 @@
     "park; boy2:belly/sick@170; adult:lie/sick@320; q@170,45",
     "body; lung@240*1.1; flower@90; smoke@390,130; wind@110,90",
     "field; girl:belly/sick@230; label:쌕쌕@230,55; cough@300,130; flower@400",
-    "classroom; chair@180; girl:sit/sick@180; teacher:kneel/calm@290; boy2:stand/worry@400; label:편하게 앉혀요@180,60",
+    "classroom; chair@180; girl:sit/sick@180; teacher:kneel/calm+=inhaler@290; boy2:stand/worry@400; label:편하게 앉혀요@180,60",
     "plain:yellow; boy2:think@240; brain@390; q@240,45",
     "body; brain@240*1.5; spark@330,90; spark@150,110",
     "classroom; boy2:lie/dizzy@240; label:흔들려요@240,150; arrow:left@140,190; arrow:right@350,190",
@@ -1450,8 +1450,8 @@
        [
         "편하게 앉히고 바로 선생님께 알려요.",
         1,
-        "앉아서 몸을 조금 숙이면 숨쉬기가 나아져요.",
-        "classroom; chair@180; girl:sit/sick@180; teacher:kneel/calm@290; boy2:stand/worry@400; label:편하게 앉혀요@180,60"
+        "앉으면 숨쉬기가 나아져요. 친구의 흡입약이 있으면 쓰도록 도와요.",
+        "gym; chair@180; girl:sit/sick@180; teacher:kneel/calm+=inhaler@290; boy2:stand/worry@400; label:편하게 앉혀요@180,60"
        ]
       ]
      }

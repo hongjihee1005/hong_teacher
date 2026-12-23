@@ -13,7 +13,7 @@
     "lab; hotplate@310,195*1.4; boy2:reach/oops@190; warn@310,110; no@190,45",
     "lab; burner@310,195*1.3; pot:hot@310,160*0.8; girl:stop/smile+goggles@160; ok@160,40",
     "lab; boy2:bow/oops@150; fire@245,175*0.4; girl:stand/oops@360; bang@315,130*0.8; no@150,45",
-    "lab; boy2:hold/mean@150; fire@225,150*0.4; can@320,195; label:에탄올@320,130; explosion@390,180; no@150,45",
+    "lab; boy2:hold/mean@150; fire@225,150*0.4; chem:fire@320,195; label:에탄올@320,130; explosion@390,180; no@150,45",
     "lab; girl:hold/smile+gloves+goggles+labcoat@170; gloves@300,180*1.3; beaker:green@400,190; ok@170,40",
     "lab; girl:hold+=magnifier@150; plug@270,190*1.4; wire@390,200; q@270,80",
     "lab; lampd@320,235*1.2; boy2:reach/hurt+burn@220; spark@280,150; no@220,45",
@@ -365,12 +365,18 @@
    }
   },
   {
-   "fix": [],
+   "fix": [
+    {
+     "p": "vid.3.s",
+     "v": "우리나라에는 꼭 받아야 하는 인증 제도가 여러 가지 있어요.",
+     "why": "꼭 받아야 하는 인증(법정 의무 인증) 수는 해마다 달라져 70개쯤이라고 단정하지 않음"
+    }
+   ],
    "vid": [
     "classroom; girl3:wave/happy@150; boy:wave/happy@250; kc@380,160*1.3",
     "home; robot@270; pencil@360,200; girl3:think+=magnifier@150; q@150,45",
     "plain:mint; kc@250,140*1.8; shield@390,150; girl3:point/smile@120",
-    "plain:blue; kc@110,150; paper:인증@220,160; paper:인증@320,160; paper:인증@420,160; num:70@270,60*1.2",
+    "plain:blue; kc@110,150; paper:인증@220,160; paper:인증@320,160; paper:인증@420,160",
     "office; paper:인증 가@110,130; paper:인증 나@210,130; paper:인증 다@310,130; worker:head@410; ex@410,45",
     "office; clock:9@100; coin@200,190*1.3; adult:head@300; ship@410,150*0.4",
     "plain:mint; paper:13가지@110,160*1.2; arrow:right@230,150*1.3; kc@360,150*1.8; star@440,80",
@@ -802,7 +808,7 @@
       "친구가 산에서 뱀에게 물렸어요.",
       "여기는 ○○산 등산로이고, 표지판 번호는 3번이에요.",
       "10살이고 발목을 물렸어요. 정신은 있어요.",
-      "움직이지 않게 앉혀 두었어요."
+      "눕혀 두고 움직이지 않게 했어요."
      ]
     },
     "ox": [
@@ -846,36 +852,36 @@
   {
    "fix": [],
    "vid": [
-    "street; girl:wave/happy@140; boy3:wave/happy@240; kickboard@390,235",
-    "street; kickboard:rider@330,238; girl:stand/oops@150; bang@230,120*0.7",
+    "street; girl:wave/happy@140,262; boy3:wave/happy@240,262; kickboard@390,262",
+    "street; kickboard:rider@330,238; girl:stand/oops@150,262; bang@230,120*0.7",
     "plain:blue; kickboard@110,220; motorcycle@230,220*0.8; bike@380,220*0.9",
-    "street; kickboard:rider@180,238; wind@90,150; label:시속 25km@180,60; warn@330,60; girl:stand/oops@400",
-    "street; kickboard@230,238; kickboard@310,238; boy3:stop/worry@120; no@270,70",
-    "street; kickboard:two@250,238; girl:run/worry@400; no@250,45",
-    "street; girl:think@170; shield@330,140*1.2; q@170,45",
-    "street; bikeway@330,150; label:보도@130,170; girl:point/smile@130; car:blue@360*0.7; ok@130,45",
+    "street; kickboard:rider@180,238; wind@90,150; label:시속 25km@180,60; warn@330,60; girl:stand/oops@400,262",
+    "street; kickboard@230,262; kickboard@310,262; boy3:stop/worry@120,262; no@270,70",
+    "street; kickboard:two@250,260; girl:run/worry@400,262; no@250,45",
+    "street; girl:think@170,262; shield@330,140*1.2; q@170,45",
+    "street; bikeway@330,150; label:보도@130,170; girl:point/smile@130,262; car:blue@360*0.7; ok@130,45",
     "hallway; boy3:walk/smile@310; girl:walk/smile@390; arrow:right@200,190; ok@350,45",
-    "split; girl:walk/happy+headphone@120; no@120,45; girl:walk/smile@350; ok@350,45",
+    "split; girl:walk/happy+headphone@120; earphone@190,120; no@120,45; girl:walk/smile@350; ok@350,45",
     "crossing; light:green@430; boy3:walk/smile@240; arrow:left@130,110; arrow:right@350,110",
     "alley; girl:stop/smile@170; kickboard:rider@370,238*0.9; stopline@245,85*0.8",
-    "crossing; light:red@420; boy3:stop/smile@110; girl:stand/smile@60*0.95; no@240,120",
-    "street; kickboard@280,238; girl:walk/smile@120; arrow:left@200,130; ok@120,45",
+    "crossing; light:red@420; boy3:stop/smile@110,262; girl:stand/smile@45,262*0.95; no@240,120",
+    "street; kickboard@280,262; girl:walk/smile@120,262; arrow:left@200,130; ok@120,45",
     "classroom; boy3:think@150; rules:이어폰 빼기/골목에서 멈추기/좌우 살피기@330",
-    "street; girl:cheer@160; boy3:cheer@280; shield@400,140; ok@220,45"
+    "street; girl:cheer@160,262; boy3:cheer@280,262; shield@400,140; ok@220,45"
    ],
    "ppt": [
-    "street; girl:walk/smile@130; boy3:walk/smile@220; kickboard:rider@380,238*0.9",
-    "street; kickboard@120,238; kickboard:two@330,238; girl:stand/oops@210; q@210,45",
+    "street; girl:walk/smile@130,262; boy3:walk/smile@220,262; kickboard:rider@380,238*0.9",
+    "street; kickboard@120,262; kickboard:two@330,238; girl:stand/oops@210,262; q@210,45",
     "plain:blue; kickboard@110,220; label:전동킥보드@110,100; bike@340,220; label:전기자전거@340,100; warn@230,70",
     "alley; girl:stop/smile@130; boy3:stand/smile@230; kickboard:rider@390,238*0.9; ok@180,45",
     "crossing; light:green@430; girl:walk/smile@200; boy3:walk/smile@290; ok@245,45"
    ],
-   "ws": "street; kickboard@90,238; kickboard@150,238; kickboard:two@340,238; grandma:stop/worry@235*0.9",
+   "ws": "street; kickboard@90,262; kickboard@150,262; kickboard:two@340,238; grandma:stop/worry@235,262*0.9",
    "play": {
-    "hero": "street; girl:stop/smile@140; boy3:stand/smile@240; kickboard:rider@390,238",
+    "hero": "street; girl:stop/smile@140,262; boy3:stand/smile@240,262; kickboard:rider@390,238",
     "find": {
      "q": "걷는 사람을 위험하게 하는 것 세 가지를 찾아 눌러 봐요.",
-     "art": "street; tree@45; kickboard@130,238; girl:walk/happy+headphone@235; kickboard:two@365,238*0.95; light:green@455",
+     "art": "street; tree@45; kickboard@130,262; girl:walk/happy+headphone@235,262; kickboard:two@365,238*0.95; light:green@455",
      "spots": [
       [
        2,
@@ -897,25 +903,25 @@
     "story": [
      {
       "q": "좋아하는 노래를 들으며 학교에 가고 싶어요.",
-      "art": "street; girl:think+headphone@160; music@240,80; kickboard:rider@390,238*0.9",
+      "art": "street; girl:think+headphone@160,262; earphone@228,118; music@295,65; kickboard:rider@390,238*0.9",
       "ch": [
        [
         "소리를 작게 하고 이어폰을 껴요",
         0,
         "작은 소리에도 정신이 팔려 탈것을 놓쳐요.",
-        "street; girl:walk/happy+headphone@180; kickboard:rider@320,238; ex@240,50"
+        "street; girl:walk/happy+headphone@180,262; kickboard:rider@320,238; earphone@247,118; ex@180,45"
        ],
        [
         "이어폰을 빼고 도착한 뒤에 들어요",
         1,
         "다가오는 소리를 듣고 피할 수 있어요.",
-        "street; girl:walk/smile@170; school@400*0.7; ok@170,45"
+        "street; girl:walk/smile@170,262; school@400*0.7; ok@170,45"
        ],
        [
         "한쪽만 끼고 뛰어가요",
         0,
         "뛰면 갑자기 나온 탈것을 피하기 어려워요.",
-        "alley; girl:run/oops+headphone@170; kickboard:rider@370,238*0.9; ex@260,50"
+        "alley; girl:run/oops+headphone@170; kickboard:rider@370,238*0.9; earphone@240,118; ex@170,45"
        ]
       ]
      },
@@ -990,7 +996,7 @@
       [
        "이어폰을 끼고 걸어요",
        1,
-       "girl:walk+headphone"
+       "earphone"
       ],
       [
        "신호를 지켜요",
@@ -1022,29 +1028,29 @@
     "park; girl3:wave/happy@110; boy2:wave/happy@200; bus@370*0.6",
     "busin; girl3:sit/happy+belt@170; boy2:sit/happy+belt@280; thinkb:휴게소다!@330,60",
     "street; bus@120*0.55; car:red@310*0.8; warn@240,50; snack@440",
-    "street; car:red@330; girl3:stand/oops@130; bang@220,150*0.8; warn@130,45",
+    "street; car:red@330; girl3:stand/oops@130,262; bang@220,150*0.8; warn@130,45",
     "street; bus:school@110*0.55; boy2:run/happy@230; girl3:run/happy@310; ex@270,45",
     "street; car:blue@350*0.9; boy2:run/oops@170; bang@245,140; no@170,45",
-    "street; map@240,130*1.6; boy2:hold+=magnifier@90; girl3:think@400; q@400,45",
-    "street; bus:school@100*0.55; girl3:stop/smile@230; arrow:left@310,90; arrow:right@390,90; ok@230,45",
-    "street; car:white@380*0.7; girl3:walk/smile@150; boy2:walk/smile@240; ok@195,45",
+    "street; map@240,130*1.6; boy2:hold+=magnifier@90,262; girl3:think@400,262; q@400,45",
+    "street; bus:school@100*0.55; girl3:stop/smile@230,262; arrow:left@310,90; arrow:right@390,90; ok@230,45",
+    "street; car:white@380*0.7; girl3:walk/smile@150,262; boy2:walk/smile@240,262; ok@195,45",
     "classroom; teacher:point/smile@120; board:휴게소/안전 수칙@280; boy2:stand/smile@400",
     "classroom; boy2:think@150; rules:멈춰서 살피기/뛰지 않기/친구와 함께 걷기@330",
     "park; girl3:cheer@150; boy2:cheer@260; bus@410*0.45; ok@205,45"
    ],
    "ppt": [
-    "street; bus:school@110*0.55; girl3:walk/smile@240; boy2:walk/smile@330; snack@430",
+    "street; bus:school@110*0.55; girl3:walk/smile@240,262; boy2:walk/smile@330,262; snack@430",
     "busin; girl3:sit/happy+belt@170; boy2:sit+belt@280; q@225,45",
-    "street; map@200,140*1.5; girl3:hold+=pencil@80; car:red@370*0.8; warn@370,100",
-    "street; car:red@110*0.7; girl3:stop/smile@260; boy2:stand/smile@350; ok@305,45",
+    "street; map@200,140*1.5; girl3:hold+=pencil@80,262; car:red@370*0.8; warn@370,100",
+    "street; car:red@110*0.7; girl3:stop/smile@260,262; boy2:stand/smile@350,262; ok@305,45",
     "classroom; girl3:hold/smile+=check@150; boy2:hold/smile+=check@330; star@240,90"
    ],
    "ws": "street; bus:school@80*0.5; boy2:run/happy@200; car:red@370*0.9",
    "play": {
-    "hero": "street; bus:school@100*0.55; girl3:stop/smile@240; boy2:stand/smile@330; car:blue@440*0.5",
+    "hero": "street; bus:school@100*0.55; girl3:stop/smile@240,262; boy2:stand/smile@330,262; car:blue@440*0.5",
     "find": {
      "q": "휴게소에서 위험한 모습 두 가지를 찾아 눌러 봐요.",
-     "art": "street; boy2:run/happy@65; car:red@195*0.8; girl3:stand/smile@320; boy3:stand/happy+headphone+=phone_video@425",
+     "art": "street; boy2:run/happy@65; car:red@195*0.8; girl3:stand/smile@320,262; boy3:stand/happy+headphone+=phone_video@425,262",
      "spots": [
       [
        1,
@@ -1073,7 +1079,7 @@
         "선생님께 말하고 살피며 걸어가요",
         1,
         "급해도 차를 살피면 안전하게 갈 수 있어요.",
-        "street; girl3:walk/smile@170; teacher:walk/smile@270; ok@220,40"
+        "street; girl3:walk/smile@170,262; teacher:walk/smile@270,262; ok@220,40"
        ],
        [
         "버스가 멈추기 전에 일어서서 문 앞에 서요",
@@ -1103,7 +1109,7 @@
         "사람이 걷는 길로 함께 걸어가요",
         1,
         "운전하는 사람도 나를 잘 볼 수 있어요.",
-        "street; boy2:walk/smile+=snack@200; girl3:walk/smile@290; ok@245,45"
+        "street; boy2:walk/smile+=snack@200,262; girl3:walk/smile@290,262; ok@245,45"
        ]
       ]
      }
@@ -1162,7 +1168,7 @@
     "home; girl2:hold/smile+=phone@150; call:119@270,90; paper:전화번호@390,160*1.2; ok@150,45",
     "home; dad:push/smile@150; tv@290,150*1.2; tools@400; ok@150,35",
     "home; girl2:point/smile@160; outlet@290,150*1.4; shield@390,150; ok@160,45",
-    "home; wire@320,225*1.2; box@420*0.7; dad:bow/smile@170; girl2:reach/smile@90; ok@130,40",
+    "home; plug@320,225*1.2; box@420*0.7; dad:bow/smile@170; girl2:reach/smile@90; ok@130,40",
     "kitchen; dad:reach/smile@170; medicine:약@280,80*1.2; chem@350,80*1.1; girl2:stand/smile@430; ok@170,35",
     "bedroom; bed@150; window:open@340,130*1.3; girl2:stop/worry@420; no@250,60",
     "home; detector@170,60*1.3; ext@320*1.2; dad:hold/smile+=check@200; girl2:point/smile@110<; ok@380,60",
@@ -1510,12 +1516,12 @@
     "office; chart@240,150*1.4; boy3:sit/worry+bandage@400; teacher:point@110",
     "home; boy3:push/happy@150; outlet:spark@290,150*1.3; no@150,45; ball@410",
     "bathroom; girl3:no+sweat@160; hairdryer@290,170*1.2; water@400,190; no@290,100",
-    "hallway; box@330,130*1.2; label:전기 스위치@330,65; boy3:reach/oops@200; no@200,45",
+    "hallway; breaker@330,140*1.2; label:전기 스위치@330,50; boy3:reach/oops@200; no@200,45",
     "home; fan@300*1.2; spark@330,110; girl3:stop/worry@170; no@300,60",
     "night; house@350*1.3; wire@230,232; dad:stop/worry@130; no@230,170",
-    "street; wire@330,215*1.5; girl3:walk/worry@130<; arrow:left@210,110; no@330,120",
-    "storm; tree@350*1.3; wire@270,232*1.2; spark@330,130; boy3:run/worry@120<; no@230,80",
-    "street; ladder@330*1.4; lightning@330,60*0.7; boy3:no@150; ban@330,150",
+    "street; wire@330,215*1.5; girl3:walk/worry@130,262<; arrow:left@210,110; no@330,120",
+    "storm; pole@350*1.1; wire@270,232*1.2; spark@320,120; boy3:run/worry@120<; no@230,80",
+    "street; pole@360*1.2; ladder@320*1.2; lightning@400,60*0.7; boy3:no@150,262; no@320,60",
     "storm; lightning@350,70*1.3; tree@350*1.1; girl3:run/worry@170<; arrow:left@90,110; no@350,130",
     "storm; house@340*1.5; boy3:stand/smile@320*0.8; girl3:stand/smile@390*0.8; lightning@110,80; ok@350,60",
     "mountain; rock@350*1.5; lightning@350,80; girl3:run/worry@170<; arrow:down@90,120",
@@ -1528,7 +1534,7 @@
     "classroom; paper:전기@320,150*1.5; girl3:point/smile@160; plug@430,200",
     "home; boy3:stand/oops@190; spark@250,140; outlet@330,140*1.2; q@190,45",
     "office; chart@150,150*1.3; house@290*0.9; boy3:hurt+bandage@410",
-    "home; outlet:spark@90,140; fan@200; label:고장@200,90; box@300,150; label:스위치@300,90; house@410*0.9",
+    "home; outlet:spark@90,140; fan@200; label:고장@200,90; breaker@305,150; label:스위치@305,65; house@410*0.9",
     "classroom; girl3:hold/smile+=pencil@120; paper:포스터@240,150*1.5; boy3:point/smile@360<"
    ],
    "ws": "home; boy3:push/happy+=scissors@130; outlet:spark@240,150*1.2; fan@350*1.1; spark@375,110; girl3:stop/worry@430",
@@ -1658,7 +1664,7 @@
       [
        "전봇대에 올라가요",
        1,
-       "ladder"
+       "pole"
       ],
       [
        "고장 난 선풍기를 써요",
