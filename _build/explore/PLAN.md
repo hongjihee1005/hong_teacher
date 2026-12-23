@@ -56,6 +56,6 @@
 - [x] g5energy
 - [x] g6motion
 - [x] g6plant
-- [ ] g6earth
-- [ ] g6season
+- [x] g6earth
+- [x] g6season
 - [x] g6burn

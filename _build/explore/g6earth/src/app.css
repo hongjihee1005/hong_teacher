@@ -835,3 +835,19 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
 
 /* 좁은 화면: 두 그림을 위아래로 쌓은 장면은 길게 */
 @media (max-width:820px){.lb-scene.lb-tall{height:min(150vw,560px)}}
+
+/* 결론: 입체 그림 옆(좁은 화면은 그림 아래)에 내 예상과 내 기록 */
+.lb-legrec .lb-recpanel{position:static;border-radius:.8rem}
+@media (min-width:821px){
+ .lb-stage:has(#lbScene) .lb-legrec{grid-area:3/1/4/3;z-index:3;justify-self:end;width:min(56%,60rem);min-height:0;margin:.5rem 1.1rem .8rem 0;display:block;position:relative}
+ .lb-legrec .lb-recpanel{position:absolute;inset:0;overflow:auto}
+ .lb-stage:has(.lb-legrec) .lb-scene:not(.lb-3on)>svg{width:42%!important;margin-right:auto}}
+@media (max-width:820px){.lb-legrec{display:block!important}.lb-legrec .lb-recpanel{width:100%}}
+@media (max-width:820px){#lbCard .lb-kseg button{white-space:normal!important;padding-inline:.3rem!important;line-height:1.25!important;height:auto!important;word-break:keep-all}
+ #lbCard .lb-cells>*,#lbCard .lb-cells>*>*{min-width:0;white-space:normal!important}}
+/* 입체 화면: 알림이 아래 받침에 가리지 않게 제목 아래에 */
+@media (min-width:821px){.lb-app .lb-scene.lb-3on .lb-toast2,.lb-app .lb-scene.lb-3on .lb-toast3{top:9.4rem;bottom:auto}}
+/* 고르는 칸: 긴 이름('자전거 탄 사람')이 옆 칸과 겹치지 않게 */
+@media (min-width:821px){.lb-stage:has(#lbScene) .lb-gp.lb-cur .lb-mrow>.lb-cells{min-width:max-content!important;flex:1 1 6rem!important}}
+/* 보기가 넷인 줄은 두 칸씩(받침이 높아져 교실 그림이 작아지지 않게) */
+@media (min-width:821px){.lb-stage:has(#lbScene) .lb-gp.lb-cur .lb-kwrap:has(button:nth-child(4)){display:grid!important;grid-template-columns:repeat(2,minmax(9.5rem,max-content));gap:.35rem}}
