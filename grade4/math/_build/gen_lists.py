@@ -135,7 +135,13 @@ LES_CSS = ('\nhtml details.les{margin:12px 0 0;background:var(--paper);border:3p
 FRAC = ('<a class="card" href="../../../grade3/math/fraction/index.html#{h}"><span class="tag" style="background:#C2417A">🍕 함께 보기</span>'
         '<span class="nm">🍕 차근차근 분수</span><span class="de">{de}</span></a>\n')
 FRAC_DE = '선생님·친구 목소리로 따라 하는 분수 설명 {k}차시 · 이 단원 공부와 이어져요'
+# 차근차근 곱셈·나눗셈(2026-12-23, grade3/math/multiply·divide/): 4-1 3단원 곱셈과 나눗셈에 바로 가기 카드
+MULDIV = ('<a class="card" href="../../../grade3/math/multiply/index.html#4-1"><span class="tag" style="background:#C2417A">✖️ 함께 보기</span>'
+          '<span class="nm">✖️ 차근차근 곱셈</span><span class="de">선생님·친구 목소리로 따라 하는 곱셈 설명 3차시 · 이 단원 공부와 이어져요</span></a>\n'
+          '<a class="card" href="../../../grade3/math/divide/index.html#4-1"><span class="tag" style="background:#C2417A">➗ 함께 보기</span>'
+          '<span class="nm">➗ 차근차근 나눗셈</span><span class="de">선생님·친구 목소리로 따라 하는 나눗셈 설명 4차시 · 이 단원 공부와 이어져요</span></a>\n')
 def frac_card(nm, sem):
+    if nm.startswith('곱셈과 나눗셈') and sem == 1: return MULDIV
     return FRAC.format(h='4-2', de=FRAC_DE.format(k=24)) if nm.startswith('분수') and sem == 2 else ''
 FRAC_REVIEW = ('<h2>🍕 3학년 분수 다시 보기</h2>\n<p class="gsub">4학년 2학기 1단원 분수의 덧셈과 뺄셈을 배우기 전에, 3학년 때 배운 분수를 차근차근 다시 봐요.</p>\n<div class="grid">\n'
     + FRAC.format(h='3-1', de='3학년 1학기 분수 12차시 · 똑같이 나누기, 단위분수, 크기 비교')

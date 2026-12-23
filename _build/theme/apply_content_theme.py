@@ -67,7 +67,7 @@ def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git')) or '/_' in rel: return False
     if rel.startswith('class/') and rel != 'class/index.html': return False
-    if rel.startswith(('work/class-assign/', 'work/budget/', 'work/curriculum/', 'work/changche/', 'work/private/', 'project/changche/', 'grade3/math/fraction/', 'break/origami/class.html')): return False   # 반편성 도우미·예산요구서 근거 찾기(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음, 창체 자료실(2026-12-12)도 같음
+    if rel.startswith(('work/class-assign/', 'work/budget/', 'work/curriculum/', 'work/changche/', 'work/private/', 'project/changche/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'break/origami/class.html')): return False   # 반편성 도우미·예산요구서 근거 찾기(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음, 창체 자료실(2026-12-12)도 같음
     if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s: return False   # 옛 주소 안내, 메뉴 페이지
     return '</head>' in s
 

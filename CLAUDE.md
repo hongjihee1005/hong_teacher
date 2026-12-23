@@ -270,6 +270,12 @@ grade1/ … grade6/
 - 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`), 맨 아래 홈·3·4학년 수학방 줄은 메뉴 화면 안에 직접 넣음(만든 사람·이메일·유튜브 줄은 2026-12-22 선생님 요청으로 뺌).
 - 들어가는 곳: 3·4학년 수학방 카드 · 3학년 1·2학기 분수 단원(두 버전 목록에 '함께 보기' 카드, 손으로 고치는 목록) · 4학년 2학기 1단원과 4학년 1학기 '3학년 분수 다시 보기' 묶음(`grade4/math/_build/gen_lists.py`의 `FRAC`·`FRAC_REVIEW`) · 기초 학습 › 수학(`common/index.html`, 첫 화면 기초 학습 판) · 수학게임 › 수업 도구(`project/math/index.html`). 수학 게임 따로 사이트(`export.py`)는 기타 밖을 가리키는 카드를 원래 자료실 주소로 둠.
 
+### 차근차근 곱셈·나눗셈 (`grade3/math/multiply/`·`divide/`, 2026-12-23)
+
+- 선생님 요청 '분수 특별 자료처럼 곱셈과 나눗셈'(따로 두 개, 캐릭터·목소리는 분수와 같게). 곱셈 30차시(2-1 6 · 2-2 곱셈구구 9 · 3-1 5 · 3-2 7 · 4-1 3) · 나눗셈 18차시(3-1 5 · 3-2 9 · 4-1 4). 차시마다 알아보기 → 함께 해요 → 혼자 해요(10문제), 그림(묶음·줄·배열·수직선·수 모형·막대·곱셈표)과 세로셈(올림 숫자, 두 자리 곱하는 수의 부분 곱, 우리나라 식 나눗셈 세로셈)이 말에 맞춰 차례로 나타남(`data-k` → `.on`).
+- 파일 짜임은 차근차근 분수와 같음(`index.html`·`scenes.json`·`sprites/<학기>-<차시>.mp3`·`img/`, 주소 끝 `#2-1`~`#4-1`). 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`). 대본·그림·음성 원본은 이 저장소에 없음(작업 환경 `/home/claude/muldiv/`: `content_mul.py`·`content_div.py`·`app.js`·`extra.css`·`build_page.py`·`synth.py`·`assemble.py`·`integrate.py`) — 고칠 때는 화면 글만 이 HTML에서.
+- 들어가는 곳: 2·3·4학년 수학방 카드 · 3학년 1·2학기 곱셈·나눗셈 단원(두 버전 목록, 손으로 고치는 목록, 카드 표시 `data-md="1"`) · 4학년 1학기 3단원(`grade4/math/_build/gen_lists.py`의 `MULDIV`) · 기초 학습 › 수학(`common/index.html`) · 수학게임 › 수업 도구(`project/math/index.html`), 분수 카드 바로 뒤.
+
 ### 3학년 과학 영상 (`grade3/science/videos/index.html`, 2026-11-29)
 
 - 3학년 과학방 '🎬 과학 영상' 카드 → 「과학 원리 돋보기」 38편·「과학 마인드맵」 8편을 학기·단원별로(수학 영상 메뉴와 같은 모양: 학기·단원 고르기, 이어서 보기, 본 영상 표시 localStorage `hj-scivideo3`).
