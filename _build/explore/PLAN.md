@@ -40,8 +40,8 @@
 - [x] sound
 - [x] germlab
 - [x] g4magnet
-- [ ] g4water
-- [ ] g4land
+- [x] g4water
+- [x] g4land
 - [x] g4micro
 - [x] g4eco
 - [x] g4gas
