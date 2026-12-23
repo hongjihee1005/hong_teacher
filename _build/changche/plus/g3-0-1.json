@@ -1,0 +1,1129 @@
+{
+ "id": "g3-0-1",
+ "lessons": [
+  {
+   "fix": [
+    {
+     "p": "vid.6.s",
+     "v": "교통안전 구호를 함께 외쳐 볼까요? 일단 멈춤, 이쪽저쪽, 삼 초 동안, 사고 예방!",
+     "why": "'1단, 2쪽, 4고'를 AI 목소리가 '두 쪽'처럼 잘못 읽을 수 있어 소리 나는 대로 씀(PPT의 숫자 구호는 그대로)"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "비가 많이 와서 지하도에 물이 차 있으면 들어가지 말고 다른 길로 돌아가요.",
+     "why": "언제 생기는 일인지 알 수 있게"
+    },
+    {
+     "p": "ws.0.items.3.0",
+     "v": "주차된 차 사이에서 갑자기 뛰어나가도 괜찮아요.",
+     "why": "맞고 틀림을 묻는 문장으로"
+    },
+    {
+     "p": "ppt.4.n",
+     "v": "숫자로 외우는 구호예요. '일단 멈춤, 이쪽저쪽, 3초 동안, 사고 예방'이라고 함께 외치고 나의 약속을 써요.(10분)",
+     "why": "1단·2쪽·4고가 말놀이임을 선생님이 바로 알 수 있게"
+    }
+   ],
+   "vid": [
+    "street; boy:walk+bag@150,258; girl2:walk+bag@245,258; car:blue@380",
+    "alley; car:red@340; boy:duck/oops@150; ex@225,80",
+    "crossing; girl2:run/worry@70,225; no@130,90; boy:walk@240,220; ok@320,70",
+    "street; boy:walk+=phone@110,258; no@110,75; girl2:walk/happy@350,258; ok@350,75",
+    "crossing; boy:stop@240,256; arrow:left@165,130; arrow:right@320,130; car:blue@80",
+    "crossing; light:blink@345,180; girl2:stand@240,256; timer@415,200; car:red@80",
+    "classroom; teacher:pointup@90; boy:cheer@190; girl2:cheer@280; rules:일단 멈춤/이쪽저쪽/삼 초/사고 예방@400",
+    "stairs; girl2:walk@190; boy:walk@110; arrow:right@300,60; ok@240,60",
+    "flood; boy:stop/worry@180; barrier@330; no@330,120",
+    "classroom; table@250; map@250,190; girl2:point@140; boy:stand@360; star@270,150",
+    "crossing; schoolzone@75; school@400,178*0.7; girl2:walk+bag@240,220",
+    "crossing; schoolzone@70; speed30@400,250; car:white@170*0.8; ok@330,60",
+    "street; truck@330; boy:stand@110,256*0.85; thinkb:차가 안 보여@180,95",
+    "crossing; boy:run/oops@240,225; car:red@90; ex@170,100",
+    "crossing; school@80,178*0.7; girl2:think@240,256; thinkb:어디가 위험할까?@330,95",
+    "crossing; boy:pointup@195,250; girl2:pointup@290,250; car:blue@75; car:green@410<"
+   ],
+   "ppt": [
+    "crossing; boy:walk+bag@240,225; car:red@80; light:green@345,180",
+    "alley; car:yellow@340; girl2:stand/oops@150; ex@220,80",
+    "crossing; boy:stop@240,256; car:blue@80; rules:무단횡단 안 해요/폰 넣기/좌우 살피기@375,110",
+    "classroom; table@240; map@240,190; boy:point@120; girl2:stand/talk@350",
+    "classroom; board:1단 멈춤/2쪽 저쪽@160; board:3초 동안/4고 예방@330"
+   ],
+   "ws": "crossing; boy:walk+=phone@235,235; car:red@80; light:green@345,180",
+   "play": {
+    "hero": "crossing; boy:stop+bag@200,254; girl2:stand+bag@290,254; car:blue@75; light:red@345,180",
+    "find": {
+     "q": "길에서 위험하게 행동하는 친구 셋을 찾아 눌러 봐요.",
+     "art": "crossing; car:red@60*0.8; girl:walk+=phone@215,218; boy2:run/happy@390,225; girl2:stop@310,258; boy3:throw+=ball@110,258",
+     "spots": [
+      [
+       2,
+       "휴대폰을 보며 건너는 친구",
+       "앞을 못 보면 차가 오는 것을 알기 어려워요."
+      ],
+      [
+       3,
+       "횡단보도 밖을 뛰는 친구",
+       "무단횡단은 운전자가 예상하지 못해 아주 위험해요."
+      ],
+      [
+       5,
+       "길가에서 공놀이하는 친구",
+       "공이 차도로 굴러가면 따라가기 쉬워요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "길 건너편에서 친구가 부르는데 횡단보도는 저쪽에 있어요.",
+      "art": "street; boy:think@120,258; girl2:wave@330,178*0.75; car:blue@400",
+      "ch": [
+       [
+        "차가 없으니 바로 건너요",
+        0,
+        "차는 갑자기 나타날 수 있어요. 무단횡단은 하지 않아요.",
+        "street; boy:run/oops@200,235; car:red@80; ex@150,100"
+       ],
+       [
+        "횡단보도까지 걸어가요",
+        1,
+        "조금 돌아가도 횡단보도로 건너는 것이 안전해요.",
+        "crossing; boy:pointup@240,225; car:blue@80; ok@320,70"
+       ],
+       [
+        "친구에게 뛰어오라고 해요",
+        0,
+        "친구도 똑같이 위험해져요.",
+        "street; girl2:run/oops@300,220; car:red@110; no@210,80"
+       ]
+      ]
+     },
+     {
+      "q": "비가 많이 온 날, 늘 다니는 지하도에 물이 차 있어요.",
+      "art": "flood; girl2:think@170; umbrella@320,190",
+      "ch": [
+       [
+        "얕아 보이니 걸어가요",
+        0,
+        "물 깊이는 겉으로 알 수 없어요. 금세 깊어질 수도 있어요.",
+        "flood; girl2:walk/worry@240; ex@320,90"
+       ],
+       [
+        "다른 길로 돌아가요",
+        1,
+        "물이 찬 곳에는 들어가지 않는 것이 가장 안전해요.",
+        "rain; girl2:walk+rain+hood@200; arrow:right@320,130; ok@400,80"
+       ]
+      ]
+     },
+     {
+      "q": "초록불이 깜빡이고, 나는 이제 막 도착했어요.",
+      "art": "crossing; light:blink@345,180; boy:think+bag@240,256",
+      "ch": [
+       [
+        "가방을 안고 뛰어요",
+        0,
+        "건너는 도중에 빨간불이 될 수 있어요.",
+        "crossing; light:red@345,180; boy:run/oops+bag@240,215; car:red@85; ex@165,100"
+       ],
+       [
+        "다음 신호를 기다려요",
+        1,
+        "기다렸다가 차가 멈춘 것을 보고 건너요.",
+        "crossing; light:red@345,180; boy:stand/happy+bag@240,256; ok@165,100"
+       ]
+      ]
+     }
+    ],
+    "sim": {
+     "k": "cross",
+     "q": "멈추고, 이쪽저쪽 살피고, 건너 봐요."
+    },
+    "ox": [
+     [
+      "어린이 보호구역은 스쿨존이라고도 해요.",
+      "○",
+      "학교나 유치원 둘레에서 어린이를 지키려고 정한 곳이에요."
+     ],
+     [
+      "어린이 보호구역에서는 살피지 않고 건너도 돼요.",
+      "✕",
+      "보호구역에서도 멈추고 살펴야 안전해요."
+     ],
+     [
+      "육교에서는 오른쪽으로 다녀요.",
+      "○",
+      "마주 오는 사람과 부딪히지 않아요."
+     ],
+     [
+      "신호가 곧 바뀔 것 같으면 뛰어서 건너요.",
+      "✕",
+      "다음 신호를 기다리는 것이 안전해요."
+     ]
+    ],
+    "pledge": [
+     "횡단보도로만 건널게요",
+     "걸을 때 휴대폰을 넣을게요",
+     "멈추고 이쪽저쪽 볼게요"
+    ],
+    "order": {
+     "q": "횡단보도를 건너는 순서대로 놓아 봐요.",
+     "steps": [
+      "횡단보도 앞에서 일단 멈춰요",
+      "왼쪽과 오른쪽을 살펴요",
+      "3초 동안 차가 오는지 한 번 더 봐요",
+      "횡단보도 오른쪽으로 건너요"
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.11.s",
+     "v": "A는 타이어 공기압이에요. 안장에 앉았을 때 타이어가 땅에 닿는 길이가 10센티미터쯤이면 알맞아요.",
+     "why": "cm를 말로 풀고 '면이 10cm'를 '길이'로 바르게"
+    },
+    {
+     "p": "ppt.3.b.0",
+     "v": "A 공기압: 땅에 닿는 길이가 약 10cm",
+     "why": "'면'의 크기는 cm로 재지 않으므로 길이로"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "앞 브레이크만 세게 잡으면 뒷바퀴가 들려 앞으로 고꾸라질 수 있어요.",
+     "why": "어떤 때 위험한지 분명하게"
+    },
+    {
+     "p": "vid.9.s",
+     "v": "뒤 브레이크만 잡으면 미끄러져 넘어질 수 있어요. 멈출 때는 앞뒤 브레이크를 함께 잡아요.",
+     "why": "'뒤 브레이크만 잡아도'가 '언제나 넘어진다'로 들려 다듬음"
+    }
+   ],
+   "vid": [
+    "park; bike@330; girl:wave+helmet@200; check@90,190",
+    "playground; girl:think@150; bike@290; q@400,80",
+    "park; bike:kid@230; label:자전거는 차@230,60; light:green@390",
+    "plain:mint; girl:stand/happy+helmet+pads+gloves@240*1.1; helmet@100,190; pads@390,190",
+    "plain:blue; girl:head/smile+helmet@240*1.3; arrow:left@130,110; arrow:right@350,110; no@350,150",
+    "plain:blue; girl:stand+helmet@170*1.4; label:끈은 Y자@340,110; label:손가락 한 개@340,150; ok@420,70",
+    "park; bike@240; girl:stand+helmet@240; label:발바닥 반쯤@350,215; ok@330,70",
+    "park; bike:kid@240*1.25; arrow:right@370,120; label:살짝 앞으로@390,160",
+    "park; bike@330; girl:trip/oops+helmet@200; label:앞 브레이크만@110,60; ex@280,80",
+    "split; girl:fall+helmet@120; label:뒤만 잡기@120,60; bike:kid@360; label:앞뒤 함께@360,45",
+    "classroom; board:A B C@330; girl:think+helmet@150; thinkb:무엇일까?@225,85",
+    "park; bike@240*1.3; magnifier@345,195; label:A 공기압@110,80; arrow:down@175,140",
+    "park; bike@240*1.3; girl:kneel+helmet@110; label:B 브레이크@340,80; ok@420,130",
+    "park; bike@240*1.3; magnifier@225,190; label:C 체인@110,80; ok@400,90",
+    "park; bike@280*1.2; girl:kneel+helmet@120; check@420,190; label:핸들과 안장@280,70",
+    "night; bike:night@200*1.1; bikelight@400,170; ok@330,80",
+    "classroom; girl:think@140; rules:안전모 쓰기/에이 비 시 점검/두 손 브레이크@340",
+    "park; girl:cheer+helmet+pads@170; boy:cheer+helmet+pads@270; bike@400"
+   ],
+   "ppt": [
+    "park; bike:kid@240; check@400,190",
+    "classroom; board:자전거 퀴즈@300; girl:up@110; boy:up@190",
+    "plain:mint; girl:stand/happy+helmet+pads+gloves@170*1.2; helmet@320,130; pads@410,150; gloves@350,225",
+    "park; bike@240*1.2; num:A@130,110; num:B@300,90; num:C@235,250",
+    "park; bike@250; girl:stand+helmet@250; label:몸에 맞게@250,45; ok@350,80"
+   ],
+   "ws": "park; girl:stand/happy+helmet+pads@150; bike@310; label:높이 딱 맞음@320,85; label:끈은 Y자@150,45",
+   "play": {
+    "hero": "park; bike@330; girl:stand/happy+helmet+pads@200; helmet@90,200",
+    "find": {
+     "q": "출발하기 전에 꼭 살펴볼 준비물 셋을 찾아 눌러 봐요.",
+     "art": "park; tablet@55,180*0.6; helmet@150,200; pads@260,200; bikelight@365,195; candy@440,90; bush@420",
+     "spots": [
+      [
+       2,
+       "안전모",
+       "머리에 맞게 쓰고 끈을 조여요."
+      ],
+      [
+       3,
+       "보호대",
+       "무릎과 팔꿈치를 지켜 줘요."
+      ],
+      [
+       4,
+       "전조등",
+       "앞을 비추고, 내가 있다는 것도 알려 줘요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "안전모를 썼는데 앞뒤로 덜컥덜컥 움직여요.",
+      "art": "park; girl:think+helmet@170; bike@320",
+      "ch": [
+       [
+        "머리 둘레를 맞추고 끈을 조여요",
+        1,
+        "움직이지 않아야 넘어질 때 머리를 지켜 줘요.",
+        "park; girl:stand/happy+helmet@170; bike@320; ok@240,70"
+       ],
+       [
+        "그냥 손으로 눌러 가며 타요",
+        0,
+        "한 손으로 타게 되어 더 위험해요.",
+        "park; girl:fall+helmet@170; bike@320; ex@240,70"
+       ]
+      ]
+     },
+     {
+      "q": "내리막에서 멈춰야 해요. 브레이크를 어떻게 잡을까요?",
+      "art": "mountain; bike:kid@240; q@350,80",
+      "ch": [
+       [
+        "앞 브레이크만 꽉 잡아요",
+        0,
+        "뒷바퀴가 들려 앞으로 고꾸라질 수 있어요.",
+        "mountain; bike@300; girl:trip+helmet@190; ex@250,70"
+       ],
+       [
+        "발로 땅을 끌어요",
+        0,
+        "발을 다치기 쉽고 잘 멈추지도 않아요.",
+        "mountain; bike@320; girl:hurt+helmet@180; no@250,80"
+       ],
+       [
+        "앞뒤를 함께 잡아요",
+        1,
+        "힘이 나뉘어 안정되게 멈춰요.",
+        "mountain; bike:kid@240; ok@340,70"
+       ]
+      ]
+     },
+     {
+      "q": "체인이 빠져 있는 것을 보았어요.",
+      "art": "park; bike@260*1.1; girl:think+helmet@120",
+      "ch": [
+       [
+        "조금만 타고 고쳐요",
+        0,
+        "달리다가 페달이 헛돌아 넘어질 수 있어요.",
+        "park; bike@320; girl:fall+helmet@180; ex@250,70"
+       ],
+       [
+        "타지 않고 어른께 말해요",
+        1,
+        "고친 뒤에 타야 안전해요. 체인에는 손이 끼일 수 있어요.",
+        "park; bike@320; dad:kneel@210; girl:stand/talk@110; ok@280,60"
+       ]
+      ]
+     }
+    ],
+    "sim": null,
+    "ox": [
+     [
+      "안전모 끈은 Y자 모양이 되게 해요.",
+      "○",
+      "귀를 감싸는 Y자라야 벗겨지지 않아요."
+     ],
+     [
+      "안전모 끈은 헐렁할수록 편하고 안전해요.",
+      "✕",
+      "손가락 한 개가 들어갈 만큼 조여요."
+     ],
+     [
+      "멈출 때는 앞뒤 브레이크를 함께 잡아요.",
+      "○",
+      "한쪽만 잡으면 넘어질 수 있어요."
+     ],
+     [
+      "낮에만 타면 반사체는 필요 없어요.",
+      "✕",
+      "어두운 곳이나 흐린 날에도 나를 알려 줘요."
+     ]
+    ],
+    "pledge": [
+     "안전모를 꼭 쓸게요",
+     "타기 전에 ABC를 살필게요",
+     "고장 나면 타지 않을게요"
+    ],
+    "sort": {
+     "q": "무엇을 살펴보는 점검일까요?",
+     "bins": [
+      "A 공기압",
+      "B 브레이크",
+      "C 체인"
+     ],
+     "cards": [
+      [
+       "타이어가 말랑한지 보기",
+       0,
+       "bike"
+      ],
+      [
+       "바퀴가 잘 멈추는지 보기",
+       1,
+       "stopline"
+      ],
+      [
+       "페달을 거꾸로 돌려 보기",
+       2,
+       "bike"
+      ],
+      [
+       "앞뒤 손잡이를 하나씩 잡아 보기",
+       1,
+       "gloves"
+      ],
+      [
+       "땅에 닿는 길이 보기",
+       0,
+       "magnifier"
+      ],
+      [
+       "제자리에 잘 걸려 있는지 보기",
+       2,
+       "check"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.2.s",
+     "v": "신호를 무시하고 차 사이를 요리조리 빠져나가는 오토바이를 볼 때가 있어요. 아주 위험해요.",
+     "why": "배달하는 분 모두가 그런 것처럼 들리지 않게(같은 차시의 '배려'와 맞춤)"
+    },
+    {
+     "p": "vid.3.s",
+     "v": "오토바이 사고를 보았다면 안전한 인도에 서서 다친 사람이 있는지 살펴요.",
+     "why": "아이가 차도로 다가가지 않게"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "가까이 있는 어른에게 바로 알려요. 나는 차도로 들어가지 않아요.",
+     "why": "'피하도록 도와요'는 3학년에게 위험한 일이고 '구하려고 하지 않아요'와 어긋남"
+    },
+    {
+     "p": "vid.5.s",
+     "v": "다친 사람이 있으면 119에 신고하고, 전화로 알려 주는 대로 따라요.",
+     "why": "'안내'를 쉽게"
+    },
+    {
+     "p": "ws.1.items.1.0",
+     "v": "안전한 곳에서 다친 사람이 있는지 살펴요.",
+     "why": "차도로 들어가지 않게"
+    },
+    {
+     "p": "ppt.2.b.0",
+     "v": "안전한 곳에서 다친 사람이 있는지 살펴요",
+     "why": "차도로 들어가지 않게"
+    },
+    {
+     "p": "ppt.2.b.2",
+     "v": "또 다른 사고를 조심해요",
+     "why": "'2차 사고'를 3학년 말로"
+    },
+    {
+     "p": "ws.0.items.3.0",
+     "v": "다친 사람은 누구든 바로 옮겨야 해요.",
+     "why": "'그 자리에서 아무나'가 어색함"
+    }
+   ],
+   "vid": [
+    "street; motorcycle:rider@330; boy:wave@120,256; girl2:wave@210,256",
+    "street; light:red@390,236; motorcycle:nohelmet@230; boy:think@90,258; ex@310,80",
+    "street; car:blue@80; motorcycle:nohelmet@220,232*0.85; truck@390*0.6; warn@220,60",
+    "street; motorcycle@290; cone@195,245; boy:point/worry@90,258; adult:sit/hurt@420,236",
+    "street; motorcycle@400; girl2:stand/talk@130,258; woman:stop@220,258; cone@310,245",
+    "street; motorcycle@400; boy:call/worry@150,258; call:119@270,70; cone@320,245",
+    "street; motorcycle@330*0.9; cone@240,245; car:yellow@90; warn@160,90; girl2:stop@440,258",
+    "street; medic:kneel@260; adult:lie/calm@380,240; ambulance@110*0.75",
+    "home; motorcycle:box@350*0.9; driver:give+helmet+=box@240; boy:hold/happy@130; clock@60,110*0.7",
+    "street; light:green@390,236; motorcycle:rider@230; heart@330,80",
+    "classroom; table@330; card:안전이 먼저@330,190; girl2:think@150; thinkb:무슨 말을 쓸까?@235,80",
+    "home; boy:hold+=card@170; mom:stand@270; dad:stand@360; heart@170,75"
+   ],
+   "ppt": [
+    "street; motorcycle:rider@240; light:green@390,236",
+    "street; light:red@400,236; motorcycle:nohelmet@250; girl2:think@100,258; q@170,80",
+    "street; motorcycle@390; cone@290,245; boy:call/worry@180,258; call:119@90,70",
+    "home; motorcycle:box@350*0.9; driver:give+helmet+=box@240; girl2:bow/smile@130; heart@190,70",
+    "classroom; table@240; card:천천히@200,190; card:고마워요@290,190; boy:hold+=pencil@110; girl2:stand@390"
+   ],
+   "ws": "street; motorcycle:rider@220; light:red@350,236; clock@60,110*0.8; heart@430,80",
+   "play": {
+    "hero": "street; motorcycle:rider@330; girl2:hold+=card@180,256; heart@180,90",
+    "find": {
+     "q": "안전하게 타는 오토바이와 도움이 되는 모습, 두 가지를 찾아 봐요.",
+     "art": "street; light:red@440,236*0.9; motorcycle:rider@340*0.85; motorcycle:nohelmet@100,205*0.8; boy:call@190,262; ball@260,264",
+     "spots": [
+      [
+       2,
+       "안전모를 쓰고 신호를 지키는 오토바이",
+       "빨간불에 멈추고 안전모를 썼어요."
+      ],
+      [
+       4,
+       "어른과 119에 알리는 친구",
+       "다친 사람을 가장 빨리 돕는 방법이에요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "길에서 오토바이가 넘어지는 사고를 보았어요.",
+      "art": "street; motorcycle@290; adult:sit/hurt@420,236; boy:think/worry@120,258",
+      "ch": [
+       [
+        "뛰어가서 일으켜 줘요",
+        0,
+        "다른 차에 부딪힐 수 있고, 함부로 옮기면 더 다칠 수 있어요.",
+        "street; motorcycle@380; boy:run/oops@260,235; car:red@90; ex@180,90"
+       ],
+       [
+        "안전한 곳에서 119에 알려요",
+        1,
+        "어디에서 무슨 일이 났는지 말하고 안내를 따라요.",
+        "street; motorcycle@390; boy:call@150,258; call:119@260,70; ok@340,70"
+       ],
+       [
+        "사진을 찍어 친구에게 보내요",
+        0,
+        "다친 사람의 마음을 아프게 하고 도움도 늦어져요.",
+        "street; motorcycle@380; boy:hold+=phone@150,258; no@220,80"
+       ]
+      ]
+     },
+     {
+      "q": "배달 음식이 생각보다 늦어요.",
+      "art": "home; girl2:think@170; clock@350,120*0.8; thinkb:배고파@240,95",
+      "ch": [
+       [
+        "빨리 오라고 계속 전화해요",
+        0,
+        "서두르다가 사고가 날 수 있어요.",
+        "home; girl2:call/angry@170; no@250,80; motorcycle:rider@370*0.7"
+       ],
+       [
+        "안전하게 오시라고 기다려요",
+        1,
+        "기다려 주면 신호를 지키며 올 수 있어요.",
+        "home; girl2:stand/happy@170; motorcycle:rider@350*0.8; ok@250,80"
+       ]
+      ]
+     }
+    ],
+    "sim": {
+     "k": "call",
+     "no": "119",
+     "q": "길에서 오토바이 사고를 보았어요. 119에 알려 봐요.",
+     "say": [
+      "오토바이가 넘어지는 사고가 났어요.",
+      "가람초등학교 정문 앞 큰길이에요.",
+      "한 사람이 다쳐서 앉아 있어요.",
+      "안내해 주시는 대로 할게요."
+     ]
+    },
+    "ox": [
+     [
+      "오토바이를 탈 때는 안전모를 써야 해요.",
+      "○",
+      "넘어질 때 머리를 지켜 줘요."
+     ],
+     [
+      "다친 사람은 얼른 끌어서 옮겨요.",
+      "✕",
+      "함부로 옮기면 더 다칠 수 있어요."
+     ],
+     [
+      "119에 전화하면 먼저 어디인지 말해요.",
+      "○",
+      "장소를 알아야 빨리 올 수 있어요."
+     ],
+     [
+      "배달이 늦으면 화를 내도 괜찮아요.",
+      "✕",
+      "기다려 주는 마음이 안전을 지켜요."
+     ]
+    ],
+    "pledge": [
+     "사고를 보면 119에 알릴게요",
+     "차도로 들어가지 않을게요",
+     "배달이 늦어도 기다릴게요"
+    ],
+    "order": {
+     "q": "오토바이 사고를 보았을 때 할 일의 순서예요.",
+     "steps": [
+      "안전한 곳에 멈춰 서요",
+      "다친 사람이 있는지 살펴요",
+      "119에 신고해요",
+      "전화로 알려 주는 대로 따라요"
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.2.s",
+     "v": "2019년부터 3년 동안 고속도로 교통사고로 목숨을 잃은 사람의 약 30%는 안전띠를 매지 않았어요.",
+     "why": "'최근 3년'은 옛 통계(한국도로공사 2019~2021년, 526명 중 151명)라 해를 밝힘. 그 뒤 3년 평균은 약 19%로 달라짐(2026년 보도)"
+    },
+    {
+     "p": "vid.3.s",
+     "v": "그때 고속도로에서 안전띠를 매는 사람은 해마다 조금씩 줄었어요.",
+     "why": "같은 옛 통계를 지금 일처럼 말하고 있어 고침"
+    },
+    {
+     "p": "ws.1.text",
+     "v": "2019년부터 3년 동안 고속도로 교통사고로 목숨을 잃은 사람 가운데 약 [30]%는 [안전띠]를 매지 않았어요.",
+     "why": "통계의 해를 밝힘"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "안전띠를 매지 않았을 때 크게 다칠 가능성은 운전석이나 앞자리보다 뒷자리가 더 높아요.",
+     "why": "'뒷자리가 가장 위험하다'로 오해하지 않게 조건을 밝힘"
+    },
+    {
+     "p": "ppt.2.b.2",
+     "v": "안전띠를 매지 않으면 뒷자리가 크게 다칠 위험이 가장 높아요",
+     "why": "조건을 밝힘"
+    },
+    {
+     "p": "vid.10.s",
+     "v": "6세가 안 된 어린 동생은 카시트 같은 유아용 보호 장구에 앉혀 안전띠를 매야 해요.",
+     "why": "낱말 뜻을 알 수 있게"
+    },
+    {
+     "p": "ws.0.items.3.0",
+     "v": "6세가 안 된 어린 동생은 카시트 같은 유아용 보호 장구에 앉혀요.",
+     "why": "영상 글과 같은 말로"
+    }
+   ],
+   "vid": [
+    "carin; boy:sit/happy+belt@145; girl2:sit/happy+belt@335",
+    "home; girl2:think@170; thinkb:뒷자리에서는?@255,85; buckle@380,170",
+    "screen; car:blue@140,170*0.8; chart@330,150; label:열 명 중 세 명쯤@240,50",
+    "screen; chart:down@240,160*1.2; buckle@380,60*0.9",
+    "busin; seat:kid@130*1.2; seat:nobelt@330*1.2; label:뒷자리@330,75; ex@410,90",
+    "street; car:white@200*1.1; bang@320,150*1.2; warn@400,90; buckle@400,200",
+    "carin; boy:sit/oops@145; girl2:sit/oops@335; bang@240,150; box@240,215*0.8",
+    "plain:pink; shield@120,140*1.2; seat:kid@120,238; seat:nobelt@350,238; label:최대 9배 위험@350,80; warn@430,110",
+    "carin; girl2:sit/worry@335; label:뒷자리@335,75; warn@240,80",
+    "plain:blue; boy:head/worry@240; warn@330,90; helmet@110,190; no@110,120",
+    "carin; carseat@335*1.1; mom:give@200; ok@410,80",
+    "shop; sign:휴게소@80; poster:찰칵!@240,165; girl2:point@150; boy:stand@350",
+    "classroom; table@330; poster:찰칵!@330,175; boy:think@140; thinkb:어떤 말이 좋을까?@230,75",
+    "carin; boy:up/happy+belt@145; girl2:up/happy+belt@335; heart@240,90"
+   ],
+   "ppt": [
+    "carin; boy:sit/happy+belt@145; girl2:sit/happy+belt@335; buckle@240,190",
+    "carin; girl2:sit@335; label:뒷자리@335,75; q@145,90",
+    "split; girl2:sit/worry@120; bang@190,140*0.7; no@50,50; boy:sit/happy+belt@360; ok@440,50",
+    "classroom; poster:꼭 매요@240,165*1.2; boy:hold+=pencil@110; girl2:reach@340",
+    "carin; dad:sit+belt@145; girl2:sit/happy+belt@335; ok@240,80"
+   ],
+   "ws": "carin; boy:sit/happy+belt@145; girl2:sit/happy+belt@335; label:뒷자리@240,60",
+   "play": {
+    "hero": "carin; boy:cheer+belt@145; girl2:sit/happy+belt@335; shield@240,100*1.2",
+    "find": {
+     "q": "고속버스에서 안전띠를 바르게 맨 사람 셋을 찾아 봐요.",
+     "art": "busin; seat:nobelt@50; seat:kid@145; seat:nobelt@240; seat:kid@335; seat:baby@430",
+     "spots": [
+      [
+       2,
+       "창가에 앉은 친구",
+       "어깨와 허리를 지나게 잘 맸어요."
+      ],
+      [
+       4,
+       "뒷자리 친구",
+       "뒷자리에서도 빠짐없이 맸어요."
+      ],
+      [
+       5,
+       "어린 동생",
+       "몸에 맞게 앉아 안전띠를 맸어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "뒷자리에 앉은 동생이 답답하다고 안전띠를 풀려고 해요.",
+      "art": "carin; boy:sit/angry@145; girl2:sit/worry+belt@335",
+      "ch": [
+       [
+        "도착할 때까지만 풀게 해요",
+        0,
+        "사고는 언제 날지 몰라요. 잠깐도 위험해요.",
+        "carin; boy:sit/oops@145; girl2:sit/oops+belt@335; ex@240,80"
+       ],
+       [
+        "꼬였는지 보고 다시 매 줘요",
+        1,
+        "편하게 고쳐 매면 답답함이 줄어요. 어른께도 말해요.",
+        "carin; boy:sit/happy+belt@145; girl2:sit/happy+belt@335; ok@240,80"
+       ]
+      ]
+     },
+     {
+      "q": "할머니께서 뒷자리는 안 매도 된다고 하세요.",
+      "art": "carin; grandma:sit@145; girl2:sit/calm+belt@335; thinkb:어떡하지?@410,85",
+      "ch": [
+       [
+        "뒷자리도 위험하다고 말씀드려요",
+        1,
+        "모든 자리에서 매야 나도, 옆 사람도 안전해요.",
+        "carin; grandma:sit/happy+belt@145; girl2:sit/talk+belt@335; ok@240,70"
+       ],
+       [
+        "어른 말씀이니 나도 풀어요",
+        0,
+        "안전띠를 풀면 크게 다칠 수 있어요.",
+        "carin; grandma:sit@145; girl2:sit/worry@335; no@240,70"
+       ],
+       [
+        "나만 매고 모르는 척해요",
+        0,
+        "안 맨 사람이 튕겨 나와 옆 사람과 부딪힐 수도 있어요.",
+        "carin; grandma:sit@145; girl2:sit/worry+belt@335; ex@240,70"
+       ]
+      ]
+     }
+    ],
+    "sim": null,
+    "ox": [
+     [
+      "뒷자리에서도 안전띠를 매야 해요.",
+      "○",
+      "모든 자리에서 매야 안전해요."
+     ],
+     [
+      "가까운 곳에 갈 때는 안 매도 돼요.",
+      "✕",
+      "가까운 곳에서도 사고가 날 수 있어요."
+     ],
+     [
+      "안전띠를 안 매면 옆 사람도 다칠 수 있어요.",
+      "○",
+      "튕겨 나온 몸이 부딪힐 수 있어요."
+     ],
+     [
+      "어린 동생은 어른이 안고 타면 안전해요.",
+      "✕",
+      "부딪힐 때 어른 힘으로 잡을 수 없어요. 카시트에 앉혀요."
+     ]
+    ],
+    "pledge": [
+     "어느 자리든 안전띠를 맬게요",
+     "불편해도 풀지 않을게요",
+     "가족에게도 매자고 말할게요"
+    ],
+    "sort": {
+     "q": "안전띠를 맸을 때와 안 맸을 때, 사고가 나면 어떻게 될까요?",
+     "bins": [
+      "맸을 때",
+      "안 맸을 때"
+     ],
+     "cards": [
+      [
+       "몸을 자리에 잡아 줘요",
+       0,
+       "seat:kid"
+      ],
+      [
+       "차 밖으로 튕겨 나갈 수 있어요",
+       1,
+       "car"
+      ],
+      [
+       "옆 사람과 세게 부딪혀요",
+       1,
+       "bang"
+      ],
+      [
+       "크게 다칠 위험이 줄어요",
+       0,
+       "shield"
+      ],
+      [
+       "머리를 다치기 더 쉬워요",
+       1,
+       "boy:head"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ppt.3.b.2",
+     "v": "휴대폰만 챙기고 짐은 두고 나가요",
+     "why": "'휴대폰 말고 짐은'이 반대로 읽힐 수 있음"
+    },
+    {
+     "p": "vid.12.s",
+     "v": "탈출할 때는 휴대폰만 챙기고 무거운 짐은 모두 두고 나가요.",
+     "why": "까닭이 짐작되게"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "땅과 배를 잇는 다리나 계단을 지날 때는 발밑을 조심해요.",
+     "why": "'길'보다 알기 쉽게"
+    }
+   ],
+   "vid": [
+    "sea; ship@270; girl2:wave@100",
+    "river; boy:think@110; tree@400; thinkb:어떻게 건넜을까?@200,85",
+    "sea; ship@280*1.2; family@90; arrow:right@400,90",
+    "shipdeck; girl2:hold+=card_승선권@190; mom:stand@280; adult:stand@100; ok@380,70",
+    "shipdeck; stair@350; boy:walk@230; warn@350,110; arrow:down@240,60",
+    "shipdeck; boy:run/happy@150; no@150,65; girl2:up@350; fence@350; no@420,65",
+    "shipdeck; boxes@110; ok@110,110; fire@340; ban@340,150",
+    "shipdeck; girl2:point@170; lifevest@300,180*1.3; exit@390,60",
+    "shipdeck; boy:bow/smile@180; grandpa:walk/happy@290; heart@235,70",
+    "shipdeck; alarm@240,80; boy:think/worry@150; girl2:duck@330",
+    "shipdeck; girl2:stand/calm+lifevest@170*1.1; boy:stand/calm+lifevest@280*1.1; alarm@400,70",
+    "hallway; teacherm:point+lifevest@120; girl2:walk+lifevest@230; boy:walk+lifevest@310; exit@240,50",
+    "shipdeck; bag@110; bag@170*0.8; no@140,110; boy:walk+lifevest+=phone@330; ok@330,60",
+    "sea; tube@320,215*2.4; girl2:sit+lifevest@290,225; boy:sit+lifevest@355,225; teacherm:point+lifevest@110",
+    "classroom; table@330; card:구명조끼@300,190; card:비상구@370,190; girl2:think@140; thinkb:무엇을 넣지?@225,85",
+    "shipdeck; girl2:cheer+lifevest@160; boy:cheer+lifevest@260; lifering@390,130"
+   ],
+   "ppt": [
+    "sea; ship@280; girl2:wave@90",
+    "river; boy:think@130; grandpa:point@240; ship@380,150*0.5",
+    "shipdeck; girl2:point@130; lifevest@250,180; exit@350,60; boy:walk@400",
+    "shipdeck; alarm@90,80; girl2:stand/calm+lifevest@200; teacherm:point+lifevest@300; arrow:right@410,110",
+    "classroom; boy:stand/talk@130; board:여객선 안전@280; girl2:cheer@400"
+   ],
+   "ws": null,
+   "play": {
+    "hero": "shipdeck; ship@390*0.7; girl2:wave+lifevest@150; boy:cheer+lifevest@250",
+    "find": {
+     "q": "배에서 꼭 알아 두어야 할 것 세 가지를 찾아 봐요.",
+     "art": "shipdeck; exit@60,80; lifevest@180,190; snack@270,200; lifering@350,130; boy:stand@430",
+     "spots": [
+      [
+       1,
+       "비상구 표시",
+       "위급할 때 나갈 길을 알려 줘요."
+      ],
+      [
+       2,
+       "구명조끼",
+       "물에 떠 있게 도와줘요. 있는 곳을 먼저 확인해요."
+      ],
+      [
+       4,
+       "구명튜브",
+       "물에 빠진 사람에게 던져 주는 도구예요. 장난으로 만지지 않아요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "배가 떠나자 바다가 더 잘 보이는 난간에 가고 싶어요.",
+      "art": "shipdeck; boy:think@170; fence@340",
+      "ch": [
+       [
+        "난간에 올라가서 봐요",
+        0,
+        "배가 흔들리면 바다에 빠질 수 있어요.",
+        "shipdeck; fence@240; boy:up/oops@240,215; ex@330,70"
+       ],
+       [
+        "난간에서 떨어져서 봐요",
+        1,
+        "기대지 않아도 바다를 잘 볼 수 있어요.",
+        "shipdeck; boy:stand/happy@240,250; ok@320,80"
+       ]
+      ]
+     },
+     {
+      "q": "비상 경보가 울렸어요.",
+      "art": "shipdeck; alarm@240,80; girl2:think/worry@160; bag@330",
+      "ch": [
+       [
+        "가방부터 챙겨요",
+        0,
+        "짐을 챙기다가 나갈 때를 놓칠 수 있어요.",
+        "shipdeck; alarm@350,80; girl2:hold/oops+=bag@200; ex@270,80"
+       ],
+       [
+        "친구를 찾으러 뛰어다녀요",
+        0,
+        "길이 엇갈리고 넘어질 수 있어요. 승무원에게 말해요.",
+        "shipdeck; girl2:run/oops@200; no@280,80"
+       ],
+       [
+        "바로 구명조끼를 입어요",
+        1,
+        "구명조끼를 입고 승무원의 지시를 따라요.",
+        "shipdeck; girl2:stand/calm+lifevest@200; teacherm:point+lifevest@320; ok@260,60"
+       ]
+      ]
+     }
+    ],
+    "sim": {
+     "k": "bag",
+     "q": "경보가 울렸어요! 탈출할 때 몸에 지닐 것을 골라 봐요.",
+     "in": [
+      [
+       "lifevest",
+       "구명조끼"
+      ],
+      [
+       "phone",
+       "휴대폰"
+      ]
+     ],
+     "out": [
+      [
+       "bag",
+       "큰 가방",
+       "무거운 짐은 빨리 움직이지 못하게 해요."
+      ],
+      [
+       "gamepad",
+       "게임기",
+       "물건보다 내 몸이 먼저예요."
+      ],
+      [
+       "snack",
+       "과자",
+       "챙기는 동안 나갈 때를 놓쳐요."
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "배에 타면 구명조끼 있는 곳을 먼저 봐요.",
+      "○",
+      "위급할 때 바로 입을 수 있어요."
+     ],
+     [
+      "배 안에서는 뛰어다녀도 괜찮아요.",
+      "✕",
+      "배는 흔들려서 넘어지기 쉬워요."
+     ],
+     [
+      "비상 때는 승무원의 지시를 따라요.",
+      "○",
+      "승무원은 안전하게 나가는 길을 알아요."
+     ],
+     [
+      "구명조끼는 물에 빠진 다음에 입어요.",
+      "✕",
+      "경보를 들으면 바로 입어야 해요."
+     ]
+    ],
+    "pledge": [
+     "구명조끼 있는 곳을 볼게요",
+     "난간에 기대지 않을게요",
+     "승무원의 지시를 따를게요"
+    ],
+    "order": {
+     "q": "배에서 경보가 울렸을 때 할 일의 순서예요.",
+     "steps": [
+      "구명조끼를 입어요",
+      "승무원의 지시를 들어요",
+      "비상탈출로로 이동해요",
+      "구명뗏목에 타요"
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.1.text",
+     "v": "운전석에 앉으면 자동차 바로 앞, 뒤, 옆 가까운 곳이 가려져 보이지 않아요. 이곳을 [사각지대]라고 해요.",
+     "why": "앞뒤가 맞지 않는 긴 문장을 나눔"
+    },
+    {
+     "p": "vid.3.s",
+     "v": "무단횡단을 하거나, 길가에 세워 둔 차 사이에서 갑자기 튀어나오다가 사고가 나기도 해요.",
+     "why": "'~다가, ~다가'가 겹쳐 어색함"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "스마트폰을 보며 걷거나, 자전거나 킥보드를 타다가 나는 사고도 있어요.",
+     "why": "'많다'의 근거가 없고 겹친 말 정리"
+    },
+    {
+     "p": "ws.0.items.3.0",
+     "v": "주차된 차 사이에서 갑자기 뛰어나가도 운전자가 나를 볼 수 있어요.",
+     "why": "차시 내용(보이지 않음)을 확인하는 문장으로"
+    }
+   ],
+   "vid": [
+    "street; truck@330*0.85; boy:walk@90,256; girl2:walk@175,256",
+    "street; truck@340*0.9; arrow:left@200,60; boy:think@80,256; thinkb:나를 봤을까?@165,95",
+    "street; boy:push/happy@150,250; boy2:trip/oops@240,250; car:red@390; no@195,75",
+    "alley; car:white@130; car:blue@400; girl2:run/oops@265; ex@265,75",
+    "street; boy:walk+=phone@130,256; bike:kid@330,235; warn@225,90",
+    "street; truck@330*0.9; arrow:left@190,60; warn@130,90; boy:duck/oops@70,256",
+    "street; blindspot@240*1.5; label:안 보이는 곳@90,90; label:안 보이는 곳@400,90",
+    "street; car:blue@90*0.8; truck@330; label:큰 차일수록 넓어요@240,45",
+    "street; truck@200*0.9; girl2:think@400,256; q@440,80",
+    "street; car:red@170; arrow:right@310,120; stopline@420,110; label:조금 더 가서 멈춰요@330,60",
+    "rain; car:blue@150; arrow:right@290,170; label:비 오는 날은 더 길어요@330,120; stopline@430,200",
+    "plain:yellow; num:1@80,60; label:시속 7킬로미터@180,60; boy:fall@250; car:white@400*0.6",
+    "plain:yellow; num:2@80,60; label:시속 15킬로미터@180,60; chair@220*1.2; boy:trip@300; car:blue@410*0.6",
+    "plain:pink; num:3@80,60; label:시속 60킬로미터@180,60; building@300; arrow:down@400,130; warn@440,60; car:red@110*0.7",
+    "classroom; girl2:think@140; rules:차와 떨어지기/뒤로 오는 차 조심/뛰어나가지 않기@335",
+    "street; truck@350*0.85; girl2:stop@90,256; boy:stop@175,256; ok@240,75"
+   ],
+   "ppt": [
+    "street; truck@320*0.9; boy:stand@90,256",
+    "alley; car:red@340; girl2:duck/oops@140; ex@220,80",
+    "split; boy2:push@80; boy:trip/oops@170; no@30,40; car:white@330*0.7; girl2:run/oops@430; no@455,40",
+    "classroom; paper@340,180*1.4; pencil@390,170; boy:hold+=pencil@130; blindspot@240,190*0.6",
+    "plain:pink; car:red@110; arrow:right@230,150; bang@300,150; chart@400,170; label:빠를수록 큰 충격@240,60"
+   ],
+   "ws": "street; truck@340*0.9; boy2:throw/happy@70,250; ball@120,250; girl2:run/happy@165,250; arrow:left@200,60",
+   "play": {
+    "hero": "street; truck@320*0.9; boy:stop@80,256; girl2:stand@170,256; warn@125,85",
+    "find": {
+     "q": "운전자가 보기 어려운 곳에 있는 친구 둘을 찾아 봐요.",
+     "art": "street; truck@230*0.9; boy2:kneel@400,248; girl3:kneel@70,248; girl2:wave@455,180*0.55; tree@30,180*0.6",
+     "spots": [
+      [
+       2,
+       "트럭 바로 앞에 앉은 친구",
+       "높은 운전석에서는 바로 앞이 안 보여요."
+      ],
+      [
+       3,
+       "트럭 바로 뒤의 친구",
+       "뒤로 움직이면 피할 시간이 없어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "주차된 차들 사이에 떨어진 공이 보여요.",
+      "art": "alley; car:white@120; car:blue@390; ball@255; girl2:think@200,250*0.9",
+      "ch": [
+       [
+        "얼른 뛰어 들어가 주워요",
+        0,
+        "차가 움직여도 운전자가 나를 보지 못해요.",
+        "alley; car:white@120; car:blue@390; girl2:run/oops@255; ex@255,70"
+       ],
+       [
+        "멈추고 어른께 부탁해요",
+        1,
+        "어른이 차가 멈춰 있는지 살피고 꺼내 줘요.",
+        "alley; car:blue@390; dad:stand@230; girl2:stand/talk@130; ok@180,60"
+       ]
+      ]
+     },
+     {
+      "q": "앞에 큰 트럭이 서 있고 운전자가 타고 있어요.",
+      "art": "street; truck@240*0.9; driver:wave@420,256; boy:think@70,256",
+      "ch": [
+       [
+        "트럭에 바짝 붙어 지나가요",
+        0,
+        "가까울수록 운전자 눈에 안 보여요.",
+        "street; truck@280*0.9; boy:walk/oops@120,240; ex@80,80"
+       ],
+       [
+        "멀리 떨어져서 지나가요",
+        1,
+        "떨어져 있으면 서로를 볼 수 있어요.",
+        "street; truck@330*0.8; boy:walk/happy@90,260; ok@160,85"
+       ],
+       [
+        "트럭 밑을 들여다봐요",
+        0,
+        "갑자기 출발하면 아주 위험해요.",
+        "street; truck@300*0.9; boy:kneel/oops@110,245; no@100,80"
+       ]
+      ]
+     },
+     {
+      "q": "비 오는 날, 차가 천천히 다가와요.",
+      "art": "rain; car:blue@110; girl2:think+rain+hood@350",
+      "ch": [
+       [
+        "금방 멈출 테니 건너요",
+        0,
+        "젖은 길에서는 멈추는 거리가 더 길어져요.",
+        "rain; car:blue@110; girl2:run/oops+rain+hood@280; ex@210,120"
+       ],
+       [
+        "완전히 멈춘 뒤에 건너요",
+        1,
+        "멈춘 것을 눈으로 확인해야 안전해요.",
+        "rain; car:blue@110; girl2:stand/happy+rain+hood@350; ok@270,120"
+       ]
+      ]
+     }
+    ],
+    "sim": null,
+    "ox": [
+     [
+      "큰 차일수록 안 보이는 곳이 넓어요.",
+      "○",
+      "큰 차 옆에서는 더 멀리 떨어져요."
+     ],
+     [
+      "브레이크를 밟으면 차는 바로 서요.",
+      "✕",
+      "얼마쯤 더 움직인 뒤에 멈춰요."
+     ],
+     [
+      "빠른 차에 부딪힐수록 충격이 커요.",
+      "○",
+      "그래서 학교 앞에서는 천천히 달려요."
+     ],
+     [
+      "차 바로 뒤에 있으면 운전자가 잘 봐요.",
+      "✕",
+      "차 바로 뒤는 운전자 눈에 안 보여요."
+     ]
+    ],
+    "pledge": [
+     "큰 차와 멀리 떨어질게요",
+     "차 사이에서 뛰지 않을게요",
+     "차가 멈춘 뒤 건널게요"
+    ],
+    "sort": {
+     "q": "차가 멈추는 거리가 길어질까요, 짧아질까요?",
+     "bins": [
+      "길어져요",
+      "짧아져요"
+     ],
+     "cards": [
+      [
+       "차가 빨리 달릴 때",
+       0,
+       "speed30"
+      ],
+      [
+       "비나 눈이 올 때",
+       0,
+       "raincloud"
+      ],
+      [
+       "운전자가 늦게 알아챌 때",
+       0,
+       "driver:think"
+      ],
+      [
+       "차가 천천히 달릴 때",
+       1,
+       "car"
+      ],
+      [
+       "길이 바싹 말라 있을 때",
+       1,
+       "sun"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

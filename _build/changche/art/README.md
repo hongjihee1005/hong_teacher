@@ -1,0 +1,50 @@
+# 창체 그림 틀 — 장면 글 문법과 목록
+`배경; 항목; 항목; …`   항목 = `이름:변형@x,y*크기` (변형·y·크기 생략 가능). 화면 480×270, 바닥 y≈238, 아이 키 약 135·어른 약 165(기본 크기). 뒤에 쓴 것이 앞에 보임.
+사람 = `이름:자세/표정+꾸밈+꾸밈+=소품_변형@x`   예) `girl:hold/smile+helmet+=book@200`, `boy:call/worry+=phone_119@150`
+- x: 14~466. 사람 둘은 90px, 사람과 큰 소품은 100px 넘게 띄움. **y는 되도록 쓰지 않음**(기본 y가 알맞은 높이). 표시(ok·say·text…)만 y로 자리를 정함(위쪽 y 30~70, 사람 머리는 y≈110).
+- 말풍선 `say:글@x,y` 꼬리는 왼쪽 아래 → 말하는 사람 오른쪽 위에 둠(글 12자 안팎). 글에는 ; @ : 를 쓰지 않음. `/`는 줄 나눔(sign·board·rules·chat·phonebig).
+
+## 배경
+plain[:warm|mint|blue|pink|purple|yellow|gray] split(왼쪽 분홍=나쁜 예, 오른쪽 초록=좋은 예, 가운데 x240) bathroom classroom hallway stairs playground field(운동장) gym lab(과학실) home(거실) kitchen(조리대 윗면 y146) bedroom street(도로 y177~241) crossing(횡단보도 x188~294) alley(골목) busstop busin(버스 안) carin(차 안) subway(승강장) sea pool river mountain forest snow rain storm heat(폭염) dust(황사·미세먼지) flood night firebld(불난 건물) smokeroom(비상구 문 x395) quake rubble(무너진 건물) factory site(공사장) office hospital shop park camp(밤 텐트) shipdeck(배) planein(비행기 안) hall(무대) crowd(사람 많은 곳) screen(큰 화면) table(책상 위) space body
+
+## 사람
+boy girl boy2 girl2 boy3 girl3 baby teacher teacherm mom dad grandma grandpa adult woman stranger doctor nurse cop(경찰) firefighter(소방관) medic(구급대원) worker(안전모 일꾼) driver cook scientist lifeguard
+자세: stand wave point(오른쪽 가리킴) pointup up cheer no(팔짱 X, 거절) stop(손바닥) run walk sit fall(미끄러짐) trip(앞으로 넘어짐) duck(머리 감싸고 웅크림) low(코 막고 낮은 자세) kneel cover(입·코 가림) think call(귀에 전화) hold(두 손으로 들기) give cold(떨기) hurt(다친 무릎) belly(배 아픔) head(머리 아픔) throat(목 잡음) ear hug push throw bow stretch reach lie(누움)
+표정: smile happy oops worry sad cry angry hurt calm sleep dizzy talk wow mean sick
+꾸밈: helmet(자전거 안전모) pads vest(형광 조끼) lifevest hardhat goggles glasses mask gloves labcoat apron rain hood winterhat coat scarf sunhat swim barefoot boots bag belt(안전띠) earmuff headphone sweat bandage(머리) sling(팔걸이) cast(다리 깁스) knee(무릎 상처) burn(손 데임) handcut
+`+=소품[_변형]` 으로 손에 듦(작은 소품만).
+
+## 표시
+ok no ban(큰 금지) warn num:1 q ex text:글 title:큰 글 label:이름표 say:글 thinkb:글 arrow:right|left|up|down zzz star heart[:break] spark bang sweat pain music noise timer[:30초] clock[:9:30→`clock:9`처럼 콜론 없이] calendar[:3월] rules:첫째/둘째/셋째(체크 목록 판, 가운데 y110) call:119|112|117|1366|1388(전화번호 판) promise(새끼손가락 약속)
+
+## 표지·종이
+sign:글/글 wetsign wsign[:fire|electric|slip|fall|poison|hot|head](노란 경고) bansign[:fire|smoke|touch|enter|water|phone|drink|run] mustsign[:helmet|mask|glove|boots|goggles|ear](파란 지시) exit kc poster[:글] paper[:제목] check(점검표) book[:글] letter board:글/글(칠판) banner:글 card[:글] speaker megaphone
+
+## 집·생활
+door[:open] sink tap[:hot] soap bubbles wash(손 씻는 손) towel puddle toilet stair escalator elevator outlet[:spark] multitap[:fire] plug wire(벗겨진 전선) hairdryer iron microwave[:fire] stove[:on|pot|fire] pot[:hot] pan knife scissors cutter pencil table desk chair bed[:kid|sick] sofa tv[:news] window[:open|tape] fridge fan aircon lampd bag hat umbrella raincoat wintercoat tshirt shoes gloves
+apple veggie snack candy icecream bread egg rice[:hot] meal meat peanut milk water can[:energy|beer] coffee choco ramen spoiled(상한 음식) labelfood(식품 표시)
+
+## 놀이·운동·야외
+slide swing[:kid] seesaw climb(정글짐) trampoline ride(놀이기구) ball[:basket] jumprope mat vault(뜀틀) sled skate[:ice] inline kickboard[:rider|two|kid] helmet pads vestr lifevest tube lifering wavebig jelly swimmer[:help|vest] tent campfire burner[:big] trail cliff map
+dog[:leash|muzzle|angry] cat snake bee tick tree bush rock rockfall sun cloud[:dark] raincloud snowflake snowman ice lightning wind typhoon dustc dustmeter:좋음|보통|나쁨|매우 나쁨
+
+## 교통
+light[:red|green|blink] car[:red|blue|yellow|white|green|taxi|police] bus[:school] truck motorcycle[:rider|nohelmet|box] bike[:kid|helmet|night|two|hands|phone|fixie] bikelight train subwaydoor[:open] gap ship plane seat[:kid|nobelt|baby|empty] carseat buckle cone schoolzone speed30 stopline bikeway blindspot(트럭 사각지대) mirror ambulance firetruck
+
+## 사람 사이·디지털
+phone[:call|119|112|117|game|video|warn] phonebig:글/글(대화 화면) chat:글/글 computer[:bad|chat|game] tablet[:video] gamepad sticker coin money creditcard lock[:open] shield house[:safe(지킴이집)] police(경찰서) school hospitalb fence barrier hands(악수) scale gavel cctv trash wall family medal chart[:down]
+
+## 약·몸
+medicine[:글] pills syrup pharmacy cig cigpack vape smoke[:white] lung[:bad] brain[:bad] heartorgan liver[:bad] stomach[:bad] beer soju band fever[:cold] virus mask vaccine cough
+
+## 재난
+fire ext[:spray](소화기) hydrant(소화전) alarm bell detector sprinkler blanketf(소화 담요) wettowel quakel crack fallitem under[:boy](책상 밑에 들어간 아이) radio flashlight kit(비상 가방) gasvalve[:closed] gasleak explosion meteor satellite building[:crack] shelter sandbag floodcar
+
+## 일터
+hardhat boots goggles earmuffs ladder[:bad] ladderman crane boxes[:mess] box machine[:stop] broom tools[:mess] hammer dustwork
+
+## 응급
+aed[:box] pads2(패드) cpr[:aed|alone](가슴압박 하는 모습) heimlich(배 밀어 올리기) backblow(등 두드리기) bandage gauze press(상처 눌러 지혈) splint(부목) sling3(삼각건) icepack coolhand(찬물에 식히기) burnhand firstaid(구급상자) ointment tweezers blanket stretcher swell(부은 발목) legup(다리 올리고 냉찜질) metronome beatline
+
+## 과학실·기타
+beaker[:red|green] flask lamp[:off](알코올램프) hotplate chem[:fire|poison] magnifier flower gift doll robot smallparts magnet battery fireworks

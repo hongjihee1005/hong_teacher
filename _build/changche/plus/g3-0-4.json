@@ -1,0 +1,1978 @@
+{
+ "id": "g3-0-4",
+ "lessons": [
+  {
+   "fix": [
+    {
+     "p": "ws.0.items.0.0",
+     "v": "방화셔터가 내려와도 옆에 비상구가 있으니 침착하게 대피해요.",
+     "why": "비상구가 어디 있는지 드러나게"
+    },
+    {
+     "p": "ppt.2.b.2",
+     "v": "붙잡거나 내려오는 셔터 밑으로 지나가지 않아요",
+     "why": "무엇의 밑인지 밝힘"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "방화셔터가 내려와도 옆이나 가까운 곳에 비상구가 있어요. 당황하지 말고 비상구로 대피해요.",
+     "why": "비상구 위치를 또렷하게"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "불을 끄는 데 쓸 물을 모아 두거나 대 주는 소화용수설비도 있어요.",
+     "why": "어려운 문장을 쉽게"
+    },
+    {
+     "p": "vid.11.s",
+     "v": "유도등은 전기가 끊겨도 한동안 빛이 나도록 만들어져 있어요.",
+     "why": "비상전원으로 일정 시간만 켜짐(정전 때 계속 켜지는 것은 아님)"
+    },
+    {
+     "p": "vid.12.s",
+     "v": "화살표가 있는 통로유도등은 대피할 방향을 알려 줘요.",
+     "why": "낱말을 쉽게, 띄어쓰기"
+    }
+   ],
+   "vid": [
+    "hallway; exit@240,45*1.2; girl3:wave/happy@140; ext@340; bell@430,110",
+    "classroom; boy3:think@140; thinkb:무엇을 봤지?@225,55; ext@340; detector@400,30",
+    "hallway; barrier@240,130*1.4; label:방화셔터@240,75; arrow:down@240,180; smoke@110,120; boy3:stand/oops@400",
+    "hallway; barrier@240,170*1.4; no@240,90; girl3:reach/oops@150; warn@340,90",
+    "smokeroom; barrier@180,200*1.2; girl3:walk/calm@290; boy3:walk/calm@210; arrow:right@330,60",
+    "hallway; ext@100; hydrant@240,226; sprinkler@380,60*1.3; label:불을 끄는 설비@240,60",
+    "hallway; alarm@150,130*1.2; bell@330,120*1.3; noise@240,130; boy3:ear/oops@240; label:불을 알리는 설비@240,40",
+    "hallway; exit@120,70*1.2; lampd@240,130; rules:유도등/비상조명등/완강기@380,140; girl3:point/smile@200",
+    "street; firetruck@330; hydrant@110,220*0.9; label:물을 대는 설비@110,120; firefighter:wave/smile@210",
+    "smokeroom; exit@395,52*1.3; boy3:point/calm@250; girl3:stand/calm@160; label:나가는 문@395,82",
+    "night; exit@240,110*2; girl3:stand/wow@120; boy3:stand/wow@360",
+    "hallway; exit@240,60*1.4; lightning@90,120*0.7; no@90,60; label:전기가 끊겨도@240,90; boy3:walk/calm@240",
+    "hallway; exit@120,80*1.2; arrow:right@240,110; girl3:walk/calm@220; boy3:walk/calm@310",
+    "hallway; magnifier@80,170; girl3:hold/smile+=pencil@190; ext@290; check@400,200*1.2",
+    "classroom; boy3:think@110; thinkb:꼭 기억할 것은?@200,55; rules:비상구/소화기/화재경보기@355,130",
+    "hallway; exit@240,45; girl3:cheer@130; ext@240; boy3:cheer@350"
+   ],
+   "ppt": [
+    "hallway; exit@240,45*1.2; teacher:point/smile@130; ext@340",
+    "classroom; girl3:pointup/happy@130; boy3:think@240; ext@350; bell@430,110",
+    "hallway; barrier@240,170*1.4; label:방화셔터@240,105; smoke@90,120; boy3:stand/calm@390; arrow:down@240,60",
+    "plain:mint; ext@90,200; label:불을 꺼요@90,225; alarm@240,180*1.2; label:불을 알려요@240,225; exit@390,170*1.3; label:피하게 도와요@390,225",
+    "hallway; teacher:point/smile@80; girl3:hold/smile+=pencil@190; ext@290; check@400,200*1.2"
+   ],
+   "ws": "smokeroom; barrier@110,200*1.2; smoke@110,90; girl3:low@240; boy3:low@310",
+   "play": {
+    "sim": {
+     "k": "evac",
+     "q": "초록색 유도등을 따라 낮은 자세로 비상구를 찾아가 봐요."
+    },
+    "hero": "hallway; exit@240,45*1.3; ext@130*1.2; alarm@370,130*1.1; girl3:point/happy@230",
+    "find": {
+     "q": "불이 났을 때 대피를 돕거나 불을 알려 주는 것을 세 개 찾아 눌러 봐요.",
+     "art": "hallway; exit@240,50*1.3; ext@90; alarm@390,140; bag@330,236; umbrella@170,215*0.6; boy3:stand/smile@250",
+     "spots": [
+      [
+       1,
+       "피난구 유도등",
+       "나가는 문이 어디인지 초록 불빛으로 알려 줘요."
+      ],
+      [
+       2,
+       "소화기",
+       "막 시작된 작은 불을 끌 때 써요."
+      ],
+      [
+       3,
+       "화재경보기",
+       "큰 소리로 불이 난 것을 알려요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "복도에서 방화셔터가 내려오고 있어요. 어떻게 할까요?",
+      "art": "hallway; barrier@240,150*1.4; arrow:down@240,60; girl3:think/worry@130",
+      "ch": [
+       [
+        "닫히기 전에 얼른 밑으로 지나가요.",
+        0,
+        "셔터에 끼이면 크게 다쳐요.",
+        "hallway; barrier@240,170*1.4; girl3:trip@240; no@380,60"
+       ],
+       [
+        "손으로 받쳐 멈추게 해요.",
+        0,
+        "셔터는 아주 무거워 사람 힘으로 막을 수 없어요."
+       ],
+       [
+        "가까운 비상구를 찾아 나가요.",
+        1,
+        "셔터 옆이나 가까운 곳에 비상구가 있어요.",
+        "smokeroom; girl3:walk/calm@290; boy3:walk/calm@200; ok@240,60"
+       ]
+      ]
+     },
+     {
+      "q": "연기로 복도가 어두워요. 무엇을 보고 나갈까요?",
+      "art": "hallway; smoke@110,110; smoke@370,110; boy3:low@230",
+      "ch": [
+       [
+        "초록색 유도등",
+        1,
+        "어두워도 잘 보이고 나갈 곳을 알려 줘요.",
+        "hallway; exit@240,55*1.5; boy3:low@200; girl3:low@290; ok@420,60"
+       ],
+       [
+        "창문 밖 불빛",
+        0,
+        "창문은 나가는 길이 아니에요."
+       ],
+       [
+        "친구의 휴대폰 불빛",
+        0,
+        "친구가 길을 모르면 함께 헤맬 수 있어요."
+       ]
+      ]
+     }
+    ],
+    "sort": {
+     "q": "소방시설을 하는 일에 따라 나누어 봐요.",
+     "bins": [
+      "불을 꺼요",
+      "불을 알려요",
+      "대피를 도와요"
+     ],
+     "cards": [
+      [
+       "소화기",
+       0,
+       "ext"
+      ],
+      [
+       "화재경보기",
+       1,
+       "alarm"
+      ],
+      [
+       "유도등",
+       2,
+       "exit"
+      ],
+      [
+       "스프링클러",
+       0,
+       "sprinkler"
+      ],
+      [
+       "비상벨",
+       1,
+       "bell"
+      ],
+      [
+       "옥내소화전",
+       0,
+       "hydrant"
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "방화셔터는 불과 연기가 번지는 것을 막아 줘요.",
+      "○",
+      "열이나 연기를 느끼면 저절로 내려와요."
+     ],
+     [
+      "유도등은 전기가 끊기면 바로 꺼져요.",
+      "✕",
+      "정전이 되어도 한동안 빛이 나요."
+     ],
+     [
+      "화재경보기 소리가 나면 장난이라고 생각하고 기다려요.",
+      "✕",
+      "진짜 불이라고 생각하고 바로 대피해요."
+     ],
+     [
+      "비상구 앞에는 물건을 두지 않아요.",
+      "○",
+      "급할 때 막히면 빨리 나갈 수 없어요."
+     ]
+    ],
+    "pledge": [
+     "우리 층 비상구를 알아 둘게요",
+     "방화셔터 밑으로 지나가지 않을게요",
+     "경보가 울리면 바로 대피할게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.1.items.3.0",
+     "v": "흔들림이 멈추면 문을 열어 나갈 곳을 만들어요.",
+     "why": "흔들리는 동안 움직이지 않게 때를 밝힘"
+    },
+    {
+     "p": "ppt.2.b.1",
+     "v": "② 흔들림이 멈추면 문 열어 나갈 곳 만들기",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ppt.4.b.1",
+     "v": "흔들림이 멈추면 창문과 떨어져 질서 있게 이동해요",
+     "why": "위와 같음"
+    },
+    {
+     "p": "vid.2.s",
+     "v": "2016년 경주와 2017년 포항에서도 큰 지진이 있었어요. 우리나라도 지진에 안전한 곳이 아니에요.",
+     "why": "때를 밝혀 실감 나게(기상청: 경주 2016.9.12, 포항 2017.11.15)"
+    },
+    {
+     "p": "vid.5.s",
+     "v": "흔들림이 멈추면 가스와 전깃불을 끄고, 문을 열어 나갈 곳을 만들어요.",
+     "why": "행정안전부 요령: 흔들림이 멈춘 뒤에 함"
+    }
+   ],
+   "vid": [
+    "classroom; girl3:wave/happy@140; under@340; say:차례를 알아봐요@235,75",
+    "classroom; map@350,170*1.4; boy3:think@150; thinkb:안전할까?@235,55",
+    "street; building:crack@330; quakel@240,250; girl3:stand/oops@150; calendar:2016@60,150",
+    "quake; boy3:run/oops@180; fallitem@280,90; window@400,140; no@110,60",
+    "quake; under:boy@240*1.1; quakel@240; num:1@110,60; fallitem@400,110",
+    "home; gasvalve:closed@110,120; door:open@390; dad:reach/calm@250; girl3:stand/calm@320; num:2@180,50",
+    "stairs; shoes@80,232; boy3:walk/calm@190; girl3:walk/calm@280; num:3@60,60; elevator@420*0.6; ban@420,170*0.5",
+    "street; building@390; arrow:left@280,130; girl3:up/calm+=bag@110; boy3:up/calm+=bag@200; num:4@60,60",
+    "park; shelter@390; boy3:stand/calm@150; girl3:hold/calm+=phone@240; num:5@60,60",
+    "classroom; girl3:think/worry@150; thinkb:교실이라면?@235,55; desk@330; quakel@330",
+    "quake; under:girl@160; under:boy@340; quakel@240; label:책상다리 꼭!@240,110",
+    "hallway; teacher:point/calm@90; girl3:up/calm+=bag@200; boy3:up/calm+=bag@290",
+    "hallway; window@90,170*1.2; crack@90,190*0.5; arrow:right@190,120; girl3:walk/calm@290; warn@90,60",
+    "sea; wavebig@120,200; arrow:up@430,120; girl3:run/worry@300; mom:run/worry@380",
+    "classroom; under@110; teacher:stand/talk@230; girl3:duck@330; check@430,210",
+    "classroom; boy3:think@110; thinkb:가장 먼저?@195,55; rules:책상 아래로/머리 보호/질서 있게@355,130",
+    "classroom; under:girl@130; boy3:cheer@300; girl3:cheer@400"
+   ],
+   "ppt": [
+    "quake; under@240; quakel@240; fallitem@400,110",
+    "classroom; board:O X 퀴즈@350*0.9; girl3:think@130; boy3:up/happy@230",
+    "home; under@120; door:open@270; shoes@400,232*1.2; num:1@120,130; num:2@270,60; num:3@400,150",
+    "field; girl3:up/calm+=bag@130; boy3:up/calm+=bag@220; radio@340,225; teacher:stand/calm@430",
+    "hallway; teacher:point/calm@90; girl3:walk/calm@210; boy3:walk/calm@300; window@420,160"
+   ],
+   "ws": "quake; under:girl@130; quakel@130; arrow:right@240,130; boy3:up/calm+=bag@330; teacher:walk/calm@410",
+   "play": {
+    "sim": {
+     "k": "hold",
+     "q": "흔들림이 멈출 때까지 책상다리를 꼭 잡아요.",
+     "art": "quake; under:girl@240*1.1; quakel@240; fallitem@400,110",
+     "btn": "책상다리 꼭 잡기",
+     "sec": 10,
+     "done": "실제로는 흔들림이 완전히 멈출 때까지 잡고, 그다음에 움직여요."
+    },
+    "hero": "quake; under:boy@240*1.2; quakel@240; bag@420; shield@70,190",
+    "find": {
+     "q": "흔들릴 때 가까이 가면 안 되는 것을 세 군데 찾아 눌러 봐요.",
+     "art": "classroom; window@65,150; desk@175; tv@240,95*0.8; fridge@420*0.9; chair@300",
+     "spots": [
+      [
+       1,
+       "유리창",
+       "유리가 깨져 튈 수 있어요."
+      ],
+      [
+       3,
+       "높이 달린 텔레비전",
+       "떨어지면 머리를 다칠 수 있어요."
+      ],
+      [
+       4,
+       "높고 무거운 물건",
+       "넘어지면 깔릴 수 있어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "집에 있는데 바닥이 크게 흔들려요. 맨 먼저 무엇을 할까요?",
+      "art": "home; table@330; boy3:stand/oops@160; quakel@240",
+      "ch": [
+       [
+        "가스 밸브를 잠그러 가요.",
+        0,
+        "흔들릴 때 움직이면 넘어지거나 물건에 맞아요.",
+        "home; boy3:trip@200; fallitem@320,120; no@420,60"
+       ],
+       [
+        "탁자 아래로 들어가 다리를 잡아요.",
+        1,
+        "흔들림이 멈출 때까지 몸과 머리를 지켜요.",
+        "quake; under:boy@240; ok@400,60"
+       ],
+       [
+        "현관으로 달려가요.",
+        0,
+        "떨어지는 물건에 다치기 쉬워요."
+       ]
+      ]
+     },
+     {
+      "q": "바닷가에서 놀다가 땅이 흔들렸어요.",
+      "art": "sea; quakel@240; girl3:stand/oops@200",
+      "ch": [
+       [
+        "파도를 구경하며 기다려요.",
+        0,
+        "지진해일은 아주 빠르게 밀려와요.",
+        "sea; wavebig@330; girl3:stand/oops@120; no@230,60"
+       ],
+       [
+        "바닷물에 들어가 있어요.",
+        0,
+        "파도에 휩쓸릴 수 있어요."
+       ],
+       [
+        "바로 높은 곳으로 올라가요.",
+        1,
+        "안내가 있을 때까지 낮은 곳에 내려오지 않아요.",
+        "mountain; girl3:walk/calm@200; mom:walk/calm@280; ok@400,60"
+       ]
+      ]
+     }
+    ],
+    "order": {
+     "q": "지진이 났을 때 할 일을 차례대로 놓아 봐요.",
+     "steps": [
+      "책상 아래에서 머리와 몸을 보호해요",
+      "흔들림이 멈추면 문을 열어요",
+      "신발을 신고 계단으로 나가요",
+      "건물에서 떨어져 걸어요",
+      "넓은 운동장이나 공원에 모여요"
+     ]
+    },
+    "ox": [
+     [
+      "우리나라에서도 큰 지진이 난 적이 있어요.",
+      "○",
+      "경주와 포항에서 큰 지진이 있었어요."
+     ],
+     [
+      "흔들리는 동안 계단으로 뛰어 내려가요.",
+      "✕",
+      "흔들림이 멈춘 뒤에 움직여요."
+     ],
+     [
+      "대피할 때는 담장 옆에 붙어 걸어요.",
+      "✕",
+      "담장이 무너질 수 있어 떨어져 걸어요."
+     ],
+     [
+      "깨진 유리가 있을 수 있으니 신발을 신어요.",
+      "○",
+      "발을 다치지 않게 해 줘요."
+     ]
+    ],
+    "pledge": [
+     "흔들리면 책상 아래로 들어갈게요",
+     "멈추면 계단으로 대피할게요",
+     "창문에서 떨어져 걸을게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.1.text",
+     "v": "불이 나는 원인은 [부주의]가 가장 많고, 그다음은 [전기] 때문이에요.",
+     "why": "아래 통계(전기적 요인이 2위)에 맞춤"
+    },
+    {
+     "p": "ppt.3.b.0",
+     "v": "부주의가 절반쯤으로 가장 많아요",
+     "why": "'약 80%'는 전국 화재 통계와 다름 — 2019년 부주의 50.2%(20,143건, 한국소방안전원 웹진 2020-03, 소방청 자료)"
+    },
+    {
+     "p": "vid.3.s",
+     "v": "2019년 전국 통계를 보면 불 열 건 가운데 다섯 건쯤이 부주의 때문이었어요.",
+     "why": "79.5%는 사실과 다름 — 전국 화재 40,103건 가운데 부주의 20,143건(50.2%)"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "그다음은 전기 때문에 난 불로, 열 건 가운데 두 건쯤이었어요.",
+     "why": "14.5%는 사실과 다름 — 전기적 요인 9,465건(약 23%)"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "다른 목격자는 낯선 사람이 기름통을 들고 학교에 들어가는 것을 보았대요.",
+     "why": "'수상한 사람'이라는 단정을 덜고 본 것만 말함(견주어 추리하는 활동)"
+    },
+    {
+     "p": "ws.3.ans.0",
+     "v": "쓰레기 모으는 곳에서 라이터로 장난해서 불이 났을 수 있어요.",
+     "why": "'쓰레기 수거장'을 쉬운 말로"
+    },
+    {
+     "p": "vid.7.s",
+     "v": "목격자 한 명은 쓰레기 모으는 곳에서 라이터로 장난치는 학생을 보았다고 해요.",
+     "why": "위와 같음"
+    }
+   ],
+   "vid": [
+    "classroom; boy3:wave/happy@140; magnifier@300,180*1.4; fire@390*0.6; say:까닭을 찾아라!@235,75",
+    "street; house@340; smoke@340,110; girl3:think/worry@150; thinkb:왜 났을까?@235,55",
+    "plain:yellow; stove:fire@80,170; label:부주의@80,215; multitap:fire@200,200*0.7; label:전기·기계@200,225; stranger:hold@320*0.8; label:방화@320,75; lightning@420,190; label:자연 현상@420,225",
+    "classroom; chart@330,200*1.8; girl3:point/smile@170; label:부주의 절반쯤@330,60",
+    "home; multitap:fire@330,226; outlet@230,170; boy3:stand/oops@120; label:전기@330,120",
+    "kitchen; stove@330; mom:stand/smile+apron@220; girl3:point/smile@120; ok@430,50",
+    "classroom; teacher:hold/talk+=paper@110; boy3:think@230; magnifier@350,180*1.4",
+    "field; trash@330; trash@390; smoke@350,150*0.5; boy2:hold@260; bansign:fire@430,90*0.8; girl3:stand/oops@100",
+    "field; stranger:walk@330; gasleak@400*0.7; woman:stand/oops@130; thinkb:기름통?@215,60",
+    "office; computer@330,180; smoke@330,95*0.5; adult:cover/worry@150; q@240,70",
+    "classroom; girl3:stand/talk@120; boy3:think@220; boy2:point/talk@320; paper@420,200; magnifier@60,170",
+    "kitchen; stove:fire@300; pot@300,120; door:open@440; girl3:stand/oops@140",
+    "home; fire@400,150*0.6; fire@330*0.5; boy3:stand/oops@170; no@230,60",
+    "classroom; boy3:think@110; thinkb:내가 지킬 약속@200,55; rules:불장난 안 하기/자리 지키기/코드 빼기@355,130",
+    "park; bansign:fire@240,90; girl3:no@130; boy3:no@350"
+   ],
+   "ppt": [
+    "classroom; fire@340*0.7; magnifier@260,170*1.4; teacher:point/smile@110",
+    "street; house@330; fire@330*0.5; firetruck@110*0.7; girl3:stand/worry@220",
+    "plain:warm; stove:fire@90,190; label:부주의@90,220; multitap:fire@220,200*0.7; label:전기@220,225; lightning@380,190; label:자연 현상@380,225",
+    "classroom; chart@330,200*1.7; boy3:point/talk@200; girl3:stand/wow@100",
+    "kitchen; gasvalve:closed@320,95; stove@320; girl3:point/smile@210; ok@430,50"
+   ],
+   "ws": "field; trash@90; fire@90,215*0.4; boy2:hold/oops@170; computer@340,190; smoke@340,105*0.5; q@260,70",
+   "play": {
+    "sim": null,
+    "hero": "classroom; magnifier@230,170*1.8; fire@340*0.8; girl3:hold/smile@130; paper@430,200",
+    "find": {
+     "q": "불이 날 수 있는 까닭을 세 군데 찾아 눌러 봐요.",
+     "art": "kitchen; stove:fire@85; microwave@195,146; multitap@330,150*0.9; trash@280; cig@280,185*0.7; towel@430,150",
+     "spots": [
+      [
+       1,
+       "불을 켠 채 둔 가스레인지",
+       "자리를 비우면 불이 번질 수 있어요."
+      ],
+      [
+       3,
+       "가득 꽂은 멀티탭",
+       "전선이 뜨거워져 불이 날 수 있어요."
+      ],
+      [
+       5,
+       "쓰레기통 위 담배꽁초",
+       "불씨가 남으면 종이에 불이 붙어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "친구가 쓰레기 모으는 곳에서 라이터를 주웠대요.",
+      "art": "field; trash@340; boy2:hold/happy@230; girl3:stand/worry@120; q@400,80",
+      "ch": [
+       [
+        "\"나도 한번 켜 볼래.\"",
+        0,
+        "종이에 불이 붙으면 금방 커져요.",
+        "field; trash@340; fire@340,190; girl3:run/oops@150; no@430,60"
+       ],
+       [
+        "\"위험해. 선생님께 드리자.\"",
+        1,
+        "큰불을 미리 막을 수 있어요.",
+        "field; teacher:hold/smile@320; boy2:give/smile@220; girl3:stand/happy@120; ok@420,60"
+       ],
+       [
+        "\"쓰레기통에 도로 넣자.\"",
+        0,
+        "라이터가 눌리거나 뜨거워지면 불이 날 수 있어요."
+       ]
+      ]
+     },
+     {
+      "q": "삼촌이 물을 올려 두고 가게에 가려고 해요.",
+      "art": "kitchen; stove:pot@320; dad:walk@420; girl3:think@170",
+      "ch": [
+       [
+        "금방 올 테니 괜찮아요.",
+        0,
+        "물이 졸아들면 냄비가 타고 불이 날 수 있어요.",
+        "kitchen; stove:fire@320; smoke@320,60; no@170,60"
+       ],
+       [
+        "\"불부터 꺼 주세요!\" 하고 말해요.",
+        1,
+        "불을 끄고 밸브를 잠근 뒤 나가야 해요.",
+        "kitchen; stove@320; gasvalve:closed@320,95; dad:reach/smile@220; girl3:stand/talk@110; ok@430,50"
+       ]
+      ]
+     }
+    ],
+    "sort": {
+     "q": "불이 난 까닭을 나누어 봐요.",
+     "bins": [
+      "부주의",
+      "전기",
+      "자연 현상"
+     ],
+     "cards": [
+      [
+       "요리하다 자리를 비웠어요",
+       0,
+       "stove:fire"
+      ],
+      [
+       "멀티탭에 너무 많이 꽂았어요",
+       1,
+       "multitap"
+      ],
+      [
+       "마른 숲에 번개가 쳤어요",
+       2,
+       "lightning"
+      ],
+      [
+       "라이터로 장난쳤어요",
+       0,
+       "fire"
+      ],
+      [
+       "껍질이 벗겨진 전선을 썼어요",
+       1,
+       "wire"
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "불은 사람의 부주의로 나는 일이 가장 많아요.",
+      "○",
+      "그래서 조심하면 많은 불을 막을 수 있어요."
+     ],
+     [
+      "껍질이 벗겨진 전선은 테이프 없이 그냥 써요.",
+      "✕",
+      "불꽃이 튈 수 있어요. 어른께 알려 바꿔요."
+     ],
+     [
+      "번개 때문에 불이 나기도 해요.",
+      "○",
+      "자연 현상도 불의 원인 가운데 하나예요."
+     ],
+     [
+      "작은 불씨는 저절로 꺼지니 두어도 돼요.",
+      "✕",
+      "작은 불씨가 큰불이 될 수 있어요."
+     ]
+    ],
+    "pledge": [
+     "불장난하지 않을게요",
+     "불을 켜고 자리를 비우지 않게 알릴게요",
+     "위험한 전선을 보면 말할게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ppt.1.b.0",
+     "v": "기후 변화와 감염병은 어떤 관계일까요?",
+     "why": "물음으로 바꿔 생각을 엶"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "공중화장실에서 살펴보면, 비누로 30초 넘게 손을 씻는 사람은 많지 않았어요.",
+     "why": "화면에 결과가 없는데 '함께 알아봐요'로 끝남 — 질병관리청 손 씻기 실태조사(비누로 30초 이상 씻은 사람이 적음)를 풀어 씀"
+    },
+    {
+     "p": "vid.5.s",
+     "v": "손바닥, 손등, 손가락 사이, 두 손 모아, 엄지손가락, 손톱 밑까지 비누로 30초 넘게 씻어요.",
+     "why": "'실험 영상을 보며'는 영상 안에서 맞지 않음 — 질병관리청 올바른 손 씻기 6단계"
+    },
+    {
+     "p": "vid.7.s",
+     "v": "마스크는 코와 입을 모두 덮고, 얼굴에 틈이 없게 써요.",
+     "why": "'올바른 방법'이 무엇인지 말함"
+    },
+    {
+     "p": "ws.1.text",
+     "v": "기침할 때는 [옷소매]로 입과 코를 가리고, 마스크는 코와 [입]을 모두 덮게 써요.",
+     "why": "'올바르게'는 답으로 알기 어려워 내용으로 바꿈"
+    }
+   ],
+   "vid": [
+    "bathroom; sink@330; girl3:wave/happy@160; bubbles@430,150; virus@80,90*0.6",
+    "bathroom; sink@300; boy3:think@170; thinkb:나는 꼼꼼히?@255,55",
+    "plain:gray; sun@90,60; raincloud@230; virus@360,110*1.3; arrow:right@290,190; boy3:stand/worry@440",
+    "classroom; board:생활 수칙@340*0.9; girl3:stand/smile@130; boy3:stand/smile@220",
+    "bathroom; sink@240; adult:walk@370; woman:hold/smile@140; no@400,50; ok@80,50",
+    "bathroom; wash@330,170*1.5; boy3:hold/smile@130; timer:30초@430,190*0.8",
+    "split; boy3:cover@110; label:손바닥@110,60; no@40,40; girl3:cover/calm@360; label:옷소매@360,60; ok@440,40",
+    "split; girl3:stand+mask@360; ok@440,50; boy3:stand@110; mask@110,175*0.7; no@40,50; virus@190,110*0.6",
+    "bathroom; shield@240,190*1.2; girl3:hold/happy@130; boy3:hold/happy@350; virus@430,70*0.6",
+    "classroom; boy3:think@110; thinkb:오늘부터 지킬 것@200,55; rules:30초 손 씻기/소매로 가리기/마스크 바르게@355,130",
+    "bathroom; girl3:cheer@130; soap@240,200; boy3:cheer@350; heart@240,80"
+   ],
+   "ppt": [
+    "bathroom; sink@330; teacher:stand/smile@110; girl3:hold/smile@220",
+    "plain:gray; sun@80,60; virus@240,110*1.3; boy3:think@380; thinkb:새로운 감염병?@330,40",
+    "bathroom; sink@260; wash@400,170*1.2; boy3:hold/smile@150; timer:30초@60,170",
+    "classroom; girl3:cover/calm@140; mask@300,190; boy3:stand/smile+mask@400",
+    "classroom; rules:손 씻기/소매로 가리기/마스크 쓰기@350,130; girl3:up/happy@110; boy3:up/happy@210"
+   ],
+   "ws": "bathroom; toilet@80; sink@210; boy3:walk/smile@340; door:open@440; virus@390,100*0.5",
+   "play": {
+    "sim": {
+     "k": "wash",
+     "q": "여섯 단계를 차례대로, 30초 동안 꼼꼼히 씻어 봐요."
+    },
+    "hero": "bathroom; wash@330,170*1.6; girl3:cheer@140; virus@440,70*0.6",
+    "find": {
+     "q": "감염병을 막는 데 도움이 되는 것을 세 개 찾아 눌러 봐요.",
+     "art": "bathroom; soap@75,200; phone@170,215; sink@265; candy@360,210; mask@430,190",
+     "spots": [
+      [
+       1,
+       "비누",
+       "비누 거품이 세균과 바이러스를 떼어 내요."
+      ],
+      [
+       3,
+       "흐르는 물",
+       "흐르는 물로 거품을 깨끗이 헹궈요."
+      ],
+      [
+       5,
+       "마스크",
+       "침방울이 튀는 것을 막아 줘요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "화장실에서 친구가 손에 물만 살짝 묻히고 나가려 해요.",
+      "art": "bathroom; sink@240; boy2:walk/smile@350; girl3:think@130",
+      "ch": [
+       [
+        "모르는 척해요.",
+        0,
+        "친구 손의 세균이 여러 물건에 묻을 수 있어요.",
+        "hallway; boy2:reach@200; door@300; virus@280,150*0.6; no@400,60"
+       ],
+       [
+        "\"비누로 30초 씻자.\" 하고 말해요.",
+        1,
+        "함께 씻으면 나와 친구를 모두 지켜요.",
+        "bathroom; sink@240; girl3:hold/happy@150; boy2:hold/happy@330; ok@420,60"
+       ],
+       [
+        "\"더러워!\" 하고 놀려요.",
+        0,
+        "놀리면 친구가 속상해요. 바른 방법을 알려 줘요."
+       ]
+      ]
+     },
+     {
+      "q": "급식 줄에서 갑자기 재채기가 나와요.",
+      "art": "classroom; boy3:stand/oops@200; meal@330,190; girl3:stand@420",
+      "ch": [
+       [
+        "두 손으로 막아요.",
+        0,
+        "손에 묻은 침방울이 식판과 손잡이에 옮아요."
+       ],
+       [
+        "고개를 돌려 옷소매로 가려요.",
+        1,
+        "침방울이 멀리 튀지 않아요.",
+        "classroom; boy3:cover/calm@200; meal@340,190; ok@280,60"
+       ],
+       [
+        "그냥 해요.",
+        0,
+        "침방울이 음식과 친구에게 튀어요.",
+        "classroom; boy3:stand/oops@180; cough@245,130; meal@340,190; no@430,60"
+       ]
+      ]
+     }
+    ],
+    "order": {
+     "q": "손 씻는 차례대로 놓아 봐요.",
+     "steps": [
+      "흐르는 물에 손을 적셔요",
+      "비누 거품을 내요",
+      "손바닥부터 손톱 밑까지 문질러요",
+      "흐르는 물로 헹궈요",
+      "물기를 닦아 말려요"
+     ]
+    },
+    "ox": [
+     [
+      "손은 비누로 30초 넘게 씻어요.",
+      "○",
+      "여섯 단계로 구석구석 문질러요."
+     ],
+     [
+      "마스크를 턱에 걸쳐도 코와 입을 가린 것이에요.",
+      "✕",
+      "코와 입을 모두 덮어야 해요."
+     ],
+     [
+      "기침이 나면 손바닥으로 막는 것이 가장 좋아요.",
+      "✕",
+      "손에 침이 묻어요. 옷소매로 가려요."
+     ],
+     [
+      "아플 때는 어른께 말하고 쉬어요.",
+      "○",
+      "푹 쉬면 나도 낫고 친구에게도 옮기지 않아요."
+     ]
+    ],
+    "pledge": [
+     "비누로 30초 씻을게요",
+     "옷소매로 기침을 가릴게요",
+     "마스크로 코까지 덮을게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.2.items.1",
+     "v": "보건용 마스크를 쓰고 바깥 활동을 줄였어요.",
+     "why": "해조류의 황사 예방 효과는 근거가 약함 — 환경부·질병관리청 요령(마스크·외출 줄이기)으로 바꿈"
+    },
+    {
+     "p": "ws.2.items.2",
+     "v": "집에 돌아와 손과 얼굴을 깨끗이 씻었어요.",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ppt.4.b.1",
+     "v": "마스크를 쓰고, 다녀오면 깨끗이 씻어요",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ppt.4.b.0",
+     "v": "바깥 활동을 줄이고 물을 충분히 마셔요",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ws.3.ans.1",
+     "v": "미세먼지는 공장 연기나 자동차 배기가스처럼 사람의 활동에서 많이 생겨요.",
+     "why": "'공장이나 자동차처럼 사람의 활동'은 말이 맞지 않음"
+    },
+    {
+     "p": "vid.7.s",
+     "v": "미세먼지는 공장 연기나 자동차 배기가스처럼 사람들의 활동에서 많이 생겨요.",
+     "why": "위와 같음, 자연에서도 생기므로 '많이'"
+    },
+    {
+     "p": "vid.11.s",
+     "v": "꼭 나가야 할 때는 보건용 마스크를 쓰고, 다녀오면 손과 얼굴을 깨끗이 씻어요.",
+     "why": "'해조류가 나쁜 물질을 내보낸다'는 근거가 약함 — 공인 행동 요령으로 바꿈"
+    },
+    {
+     "p": "vid.13.s",
+     "v": "황사가 심한 날에는 바깥 활동을 줄이고, 마스크를 쓰고, 물을 충분히 마시기로 약속해요!",
+     "why": "물 마시기만으로는 핵심이 빠짐"
+    },
+    {
+     "p": "ws.4.ans.0",
+     "v": "예) 황사가 심한 날에는 마스크를 쓰고 물을 자주 마실게요.",
+     "why": "핵심 행동을 함께"
+    }
+   ],
+   "vid": [
+    "dust; girl3:wave/happy+mask@150; dustc@340,90; wind@410,150*0.7; say:황사가 왔어요@240,70",
+    "dust; boy3:head/hurt@170; label:눈@170,75; girl3:throat/sick@300; label:목@300,75; calendar:봄@420,170*0.8",
+    "plain:yellow; map@130,200*1.6; dustc@130,80*1.3; rock@270,238; rock@350,238*0.8; label:사막과 황토 지대@310,190",
+    "plain:yellow; rock@60; dustc@110,120; arrow:up@60,150*0.7; wind@240,70*1.3; dustc@370,100; arrow:down@370,160*0.7; house@430*0.5",
+    "body; boy3:cover/sick@240; dustc@110,110; magnifier@380,160*1.3; warn@380,60",
+    "classroom; board:황사 = 미세먼지?@330*0.9; girl3:think@130; q@210,70",
+    "plain:yellow; rock@90*1.5; wind@200,100*1.3; dustc@350,110*1.5; label:자연에서 생긴 흙먼지@240,215",
+    "street; car:red@120; smoke@30,215*0.5; building@350*0.9; smoke@350,85*0.8; label:사람 활동에서 생긴 먼지@200,60",
+    "body; lung:bad@240,200*1.3; dustc@100,110*0.8; arrow:right@165,140; girl3:cover/sick@400",
+    "split; dustc@120,90*1.2; label:황사@120,150; building@330*0.8; smoke@330,110*0.7; label:미세먼지@330,55; boy3:no@200; girl3:no@420",
+    "home; boy3:hold/happy+=water@180; water@310,225*1.5; dustc@346,90*0.6; ok@430,150",
+    "split; girl3:walk+mask@110; dustc@180,70*0.7; sink@330; girl3:hold/smile@420; ok@280,40",
+    "classroom; boy3:think@110; thinkb:꼭 지킬 것은?@195,55; rules:마스크 쓰기/물 마시기/깨끗이 씻기@355,130",
+    "classroom; girl3:cheer+mask@130; boy3:cheer+=water@250; shield@370,190; dustc@430,80*0.6"
+   ],
+   "ppt": [
+    "dust; girl3:stand/smile+mask@200; dustc@330,90; wind@100,100",
+    "dust; boy3:head/hurt@150; girl3:think@260; thinkb:봄이었어@345,60; calendar:봄@420,200*0.8",
+    "plain:yellow; map@110,200*1.5; wind@240,90*1.2; dustc@240,130; house@390*0.9",
+    "split; dustc@120,100*1.4; label:황사@120,180; car@350,232*0.8; smoke@270,200*0.5; label:미세먼지@350,120",
+    "home; mask@90,200; water@190,225; soap@290,205; boy3:up/happy@400"
+   ],
+   "ws": "split; dustc@120,90*1.4; rock@120*1.3; label:황사@120,30; building@400*0.8; car:red@300,238*0.6; smoke@400,95*0.7; label:미세먼지@330,30",
+   "play": {
+    "sim": null,
+    "hero": "dust; map@110,200*1.3; wind@240,80; girl3:stand/smile+mask@330; dustc@410,90",
+    "find": {
+     "q": "사람의 활동 때문에 미세먼지가 생기는 곳을 두 군데 찾아 눌러 봐요.",
+     "art": "street; truck@120*0.7; tree@260,190; building@400*0.9; smoke@400,75*0.7; sun@240,50*0.7",
+     "spots": [
+      [
+       1,
+       "자동차 배기가스",
+       "연료를 태우면 미세먼지가 나와요."
+      ],
+      [
+       4,
+       "공장 연기",
+       "공장에서 연료를 태울 때도 생겨요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "황사가 심한 날, 축구 약속이 있어요.",
+      "art": "dust; boy3:think@170; ball@280; dustmeter:매우 나쁨@390,170",
+      "ch": [
+       [
+        "땀 흘리면 먼지가 빠지니 뛰어요.",
+        0,
+        "숨이 가빠져 먼지를 더 많이 마셔요.",
+        "dust; boy3:run/sick@190; cough@260,130; no@420,60"
+       ],
+       [
+        "약속을 미루고 실내에서 놀아요.",
+        1,
+        "먼지를 덜 마시는 가장 쉬운 방법이에요.",
+        "home; boy3:sit/happy@170; boy2:sit/happy@280; robot@370; ok@430,60"
+       ],
+       [
+        "천 마스크를 턱에 쓰고 뛰어요.",
+        0,
+        "코와 입이 드러나 먼지를 막지 못해요."
+       ]
+      ]
+     },
+     {
+      "q": "황사가 걷힌 다음 날, 집에서 무엇을 할까요?",
+      "art": "home; sun@346,80*0.6; girl3:think@170; dustc@300,235*0.5",
+      "ch": [
+       [
+        "일주일 동안 창문을 꼭 닫아 둬요.",
+        0,
+        "실내 공기도 나빠져서 환기가 필요해요."
+       ],
+       [
+        "창문을 열어 환기하고 물걸레로 닦아요.",
+        1,
+        "집 안에 쌓인 먼지를 내보내요.",
+        "home; window:open@346,130*1.2; girl3:stand/happy+=towel@190; ok@90,140"
+       ]
+      ]
+     }
+    ],
+    "sort": {
+     "q": "황사일까요, 미세먼지일까요? 어디서 많이 생기는지 생각해 나누어요.",
+     "bins": [
+      "자연에서 온 황사",
+      "사람 활동의 미세먼지"
+     ],
+     "cards": [
+      [
+       "사막의 모래바람",
+       0,
+       "dustc"
+      ],
+      [
+       "자동차 배기가스",
+       1,
+       "car"
+      ],
+      [
+       "봄에 불어온 흙먼지",
+       0,
+       "wind"
+      ],
+      [
+       "공장 굴뚝 연기",
+       1,
+       "smoke"
+      ],
+      [
+       "쓰레기를 태운 연기",
+       1,
+       "fire"
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "황사는 주로 봄에 많이 와요.",
+      "○",
+      "봄에 메마른 땅에서 바람을 타고 와요."
+     ],
+     [
+      "황사는 흙이라서 몸에 해롭지 않아요.",
+      "✕",
+      "해로운 미세먼지가 섞여 있을 수 있어요."
+     ],
+     [
+      "황사가 심하면 바깥 활동을 줄여요.",
+      "○",
+      "먼지를 덜 마시는 것이 가장 중요해요."
+     ],
+     [
+      "눈이 따가우면 손으로 비벼요.",
+      "✕",
+      "깨끗한 물로 씻어요."
+     ]
+    ],
+    "pledge": [
+     "황사 예보를 확인할게요",
+     "마스크를 바르게 쓸게요",
+     "돌아오면 깨끗이 씻을게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.0.items.0.0",
+     "v": "가스가 새면 창문을 열어 환기하고 불과 전기 스위치를 켜지 않아요.",
+     "why": "스위치 불꽃도 위험(한국가스안전공사 요령)"
+    },
+    {
+     "p": "ws.0.items.3.0",
+     "v": "가스가 몰려올 때는 가스가 흘러가는 쪽으로 함께 뛰어가요.",
+     "why": "'바람이 부는 방향'이 어느 쪽인지 헷갈림"
+    },
+    {
+     "p": "ppt.3.b.0",
+     "v": "가스가 새면 환기하고 불과 스위치를 켜지 않아요",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ws.4.ans.0",
+     "v": "예) 가스가 새면 창문을 열고 불과 스위치를 켜지 않을게요.",
+     "why": "위와 같음"
+    },
+    {
+     "p": "vid.7.s",
+     "v": "가스가 새면 창문을 열어 바람이 통하게 해요. 라이터나 전등 스위치는 절대 켜지 않고 어른께 알려요.",
+     "why": "스위치 불꽃과 어른께 알리기를 더함"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "가스 때문에 눈이 따가우면 깨끗한 곳으로 피한 뒤 깨끗한 물로 씻어요.",
+     "why": "먼저 가스에서 벗어나야 함"
+    },
+    {
+     "p": "vid.11.s",
+     "v": "가스가 바람을 타고 몰려오면 같은 쪽으로 뛰지 말고, 옆으로 비켜나 멀리 피해요.",
+     "why": "'따라가지 않아요'만으로는 어디로 갈지 모름 — 행정안전부 유해물질 요령(바람과 직각 방향)"
+    }
+   ],
+   "vid": [
+    "kitchen; gasvalve:closed@320,95; stove@320; girl3:wave/happy@150; warn@430,60",
+    "camp; burner@320; dad:sit/smile@230; boy3:think@110; thinkb:어떤 가스지?@200,50",
+    "plain:warm; stove@90,190; label:도시가스@90,220; gasleak@240,210*0.9; label:LPG 가스@240,228; burner@390,205; label:부탄가스@390,228",
+    "kitchen; gasleak@330; explosion@410,170*0.5; boy3:stand/oops@150; warn@330,60",
+    "bedroom; phone@300,220; battery@240,220; fire@300,165*0.3; girl3:stand/oops@140",
+    "carin; can@350,150; sun@240,60*0.8; fever@150,190; warn@350,70; box@120,130*0.8",
+    "kitchen; gasleak@380; girl3:cover/worry@170; thinkb:이 냄새는?@250,50",
+    "kitchen; window:open@273,115*1.1; boy3:reach/calm@180; ban@400,130*0.7; outlet@400,175; label:불·스위치 금지@400,215",
+    "bathroom; sink@320; girl3:hold/hurt@210; label:깨끗한 물로@320,70",
+    "street; explosion@420*0.7; arrow:left@300,130; boy3:run/worry@210<; girl3:run/worry@120<",
+    "hallway; smoke@410,110; boy3:cover/worry+=towel@180; girl3:cover/worry+=towel@270; exit@110,50",
+    "field; smoke:white@330,130; wind@420,80; arrow:right@210,60; arrow:up@120,120; girl3:run/calm@120; boy3:run/calm@200",
+    "classroom; boy3:stand/talk@120; girl3:hold/smile+=pencil@220; rules:환기하기/불 켜지 않기/멀리 피하기@365,130",
+    "kitchen; girl3:think@110; thinkb:기억할 약속@195,50; q@300,80; gasvalve:closed@400,110*0.8",
+    "kitchen; window:open@273,115*1.1; girl3:cheer@120; boy3:cheer@390; ok@430,50"
+   ],
+   "ppt": [
+    "kitchen; stove@320; gasvalve@320,95; teacher:point/smile@180",
+    "camp; burner@330; mom:sit/smile@420; girl3:point/talk@240; boy3:stand/smile@150",
+    "plain:gray; gasleak@90; battery@230,215; fire@230,160*0.3; car@390*0.8; sun@390,70*0.6",
+    "street; explosion@420*0.7; girl3:cover/worry+=towel@130; boy3:run/worry@230<; arrow:left@60,120",
+    "classroom; board:O X 퀴즈@350*0.9; girl3:up/happy@120; boy3:up/happy@220"
+   ],
+   "ws": "street; building@400; explosion@400,200*0.7; smoke@330,110*0.8; boy3:cover/worry+=towel@170; girl3:run/worry@80<",
+   "play": {
+    "sim": {
+     "k": "call",
+     "no": "119",
+     "q": "안전한 곳으로 피한 뒤 119에 신고해 봐요.",
+     "say": [
+      "가스가 새고 있어요.",
+      "여기는 ○○동 ○○아파트예요.",
+      "집 안에는 아무도 없어요.",
+      "네, 안전한 곳에서 기다릴게요."
+     ]
+    },
+    "hero": "kitchen; gasvalve:closed@330,95; stove@330; boy3:stop@180; shield@60,200; gasleak@440",
+    "find": {
+     "q": "폭발 사고로 이어질 수 있는 위험을 세 군데 찾아 눌러 봐요.",
+     "art": "camp; burner:big@235; campfire@335*0.8; can@425,236; burner@120,228*0.7",
+     "spots": [
+      [
+       1,
+       "불판이 너무 큰 휴대용 버너",
+       "부탄가스 통이 뜨거워져 터질 수 있어요."
+      ],
+      [
+       3,
+       "모닥불 가까이 둔 가스통",
+       "열을 받으면 터질 수 있어요."
+      ],
+      [
+       4,
+       "텐트 안에 켜 둔 버너",
+       "불이 나거나 가스에 중독될 수 있어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "여름날, 삼촌이 차 안에 부탄가스 통을 두려고 해요.",
+      "art": "street; car@320; sun@400,45*0.7; dad:hold+=can@200; boy3:think@100",
+      "ch": [
+       [
+        "\"금방 오니까 괜찮아요.\"",
+        0,
+        "여름 차 안은 짧은 시간에도 아주 뜨거워져요.",
+        "street; car@320; explosion@320,190*0.7; no@120,60; sun@430,45*0.6"
+       ],
+       [
+        "\"뜨거워지면 터질 수 있어요. 꺼내 주세요.\"",
+        1,
+        "열을 받으면 가스 통이 터질 수 있어요.",
+        "street; car@340; dad:hold/smile+=can@210; boy3:stand/talk@110; ok@60,60"
+       ],
+       [
+        "\"창문을 조금 열어 두면 돼요.\"",
+        0,
+        "창문을 열어도 햇볕에 뜨거워져요."
+       ]
+      ]
+     },
+     {
+      "q": "폭발 소리가 나고 하얀 가스가 바람을 타고 밀려와요.",
+      "art": "field; smoke:white@370,120; wind@440,80*0.7; girl3:stand/oops@170",
+      "ch": [
+       [
+        "가스와 같은 쪽으로 뛰어요.",
+        0,
+        "가스가 바람을 타고 계속 따라와요.",
+        "field; smoke:white@210,130; girl3:run/sick@120<; no@400,60"
+       ],
+       [
+        "코와 입을 막고 옆으로 비켜나 멀리 가요.",
+        1,
+        "가스가 흘러가는 길에서 벗어나요.",
+        "park; girl3:cover/calm+=towel@200; smoke:white@420,80*0.5; ok@300,60"
+       ],
+       [
+        "무슨 일인지 가까이 가서 봐요.",
+        0,
+        "또 폭발할 수 있어요."
+       ]
+      ]
+     }
+    ],
+    "sort": {
+     "q": "가스 냄새가 날 때, 해도 될까요?",
+     "bins": [
+      "해요",
+      "하지 않아요"
+     ],
+     "cards": [
+      [
+       "창문 열기",
+       0,
+       "window:open"
+      ],
+      [
+       "전등 켜기",
+       1,
+       "lampd"
+      ],
+      [
+       "어른께 알리기",
+       0,
+       "mom"
+      ],
+      [
+       "라이터 켜기",
+       1,
+       "fire"
+      ],
+      [
+       "밖으로 나가기",
+       0,
+       "door:open"
+      ],
+      [
+       "선풍기 켜기",
+       1,
+       "fan"
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "가스 냄새가 나면 환풍기를 켜서 냄새를 빼요.",
+      "✕",
+      "켤 때 튄 불꽃으로 폭발할 수 있어요."
+     ],
+     [
+      "부탄가스 통은 뜨거운 곳에 두지 않아요.",
+      "○",
+      "열을 받으면 터질 수 있어요."
+     ],
+     [
+      "폭발 사고가 나면 멀리 떨어진 안전한 곳으로 가요.",
+      "○",
+      "또 폭발할 수 있어요."
+     ],
+     [
+      "충전 중인 휴대폰을 이불 속에 넣어 둬요.",
+      "✕",
+      "열이 갇혀 배터리가 뜨거워져요."
+     ]
+    ],
+    "pledge": [
+     "가스 냄새가 나면 어른께 알릴게요",
+     "불과 스위치를 켜지 않을게요",
+     "사고가 나면 멀리 피할게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.0.items.3.0",
+     "v": "어린이는 불을 끄기보다 빨리 밖으로 나가는 것이 더 중요해요.",
+     "why": "어른이 있든 없든 어린이는 대피가 먼저(다른 차시와 맞춤)"
+    },
+    {
+     "p": "ws.3.ans.0",
+     "v": "큰 소리로 알리고 빨리 밖으로 나가요.",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ws.3.ans.1",
+     "v": "연기를 마시지 않게 몸을 낮춰 대피해요.",
+     "why": "'불길이 천장에 닿으면 탈출'은 그때까지 기다리라는 말로 읽혀 어린이에게 위험"
+    },
+    {
+     "p": "ppt.4.b.1",
+     "v": "불이 나면 먼저 대피해요",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ws.0.items.0.0",
+     "v": "불이 막 났을 때 소화기 1대는 소방차 1대만큼 큰 힘을 낼 수 있어요.",
+     "why": "문장 다듬음, 영상과 맞춤"
+    },
+    {
+     "p": "vid.5.s",
+     "v": "부엌에서 식용유가 타는 주방화재는 K급이에요.",
+     "why": "K급은 식용유 화재(물을 뿌리면 안 됨)를 뜻함"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "불의 종류에 맞는 소화기를 써야 해요. 기름이나 전기에 난 불에 물을 뿌리면 더 위험해요.",
+     "why": "안전에 중요한 까닭을 더함"
+    },
+    {
+     "p": "vid.6.s",
+     "v": "소화기에는 분말 소화기, 이산화탄소 소화기, 할로겐 화합물 소화기, 부엌에 두는 K급 소화기 등이 있어요.",
+     "why": "K급의 쓰임을 밝힘"
+    }
+   ],
+   "vid": [
+    "classroom; ext@200; ext@290; ext@380; girl3:wave/happy@90; label:A B C K@290,130",
+    "classroom; boy3:think@140; ext@280*1.2; q@380,130; thinkb:얼마나 셀까?@225,50",
+    "street; ext@130*1.3; text:=@235,170; firetruck@360*0.8; label:막 난 불@130,60",
+    "plain:warm; fire@330; boxes@240; paper@410,220; title:A급 일반화재@240,50; girl3:point/calm@120",
+    "split; pan@110,215; fire@110,190*0.6; label:B급 유류화재@120,60; outlet:spark@360,210*1.2; label:C급 전기화재@360,60",
+    "kitchen; stove:pot@300; fire@300,100*0.6; label:K급 주방화재@300,195; boy3:stand/oops@130",
+    "classroom; ext@90; label:분말@90,110; ext@200; label:이산화탄소@200,110; ext@310; label:할로겐@310,110; ext@420; label:K급@420,110",
+    "classroom; ext@320*1.5; magnifier@230,170*1.4; boy3:hold/smile@120; label:A B C@320,80",
+    "kitchen; stove:fire@320; tap@120,150*0.7; ban@120,110*0.6; girl3:no@210; label:물 뿌리기 금지@120,170",
+    "home; ext@320; magnifier@250,190; girl3:point/happy@170; dad:stand/smile@420",
+    "home; boy3:think@110; thinkb:내가 지킬 약속@200,55; rules:자리 알기/글자 확인/먼저 대피@355,130",
+    "home; family@170; ext@300; heart@230,70; check@400,205*1.2"
+   ],
+   "ppt": [
+    "classroom; ext@330*1.4; teacher:point/smile@180",
+    "kitchen; fire@350,146*0.4; ext@240; boy3:stand/wow@130",
+    "plain:warm; boxes@75; label:A급 일반@75,110; pan@195,210; label:B급 유류@195,110; outlet:spark@310,210; label:C급 전기@310,110; pot:hot@420,215; label:K급 주방@420,110",
+    "classroom; ext@230*1.2; ext@350*1.2; girl3:point/smile@120; magnifier@440,180",
+    "home; ext@330; mom:point/smile@230; boy3:hold/smile+=pencil@130"
+   ],
+   "ws": "home; fire@350; smoke@350,110; girl3:stand/oops@200; door:open@60; ext@120*0.8",
+   "play": {
+    "sim": null,
+    "hero": "home; ext@240*1.5; label:A B C K@240,60; girl3:cheer@120; boy3:cheer@370",
+    "find": {
+     "q": "전기 때문에 불(C급)이 날 수 있는 곳을 두 군데 찾아 눌러 봐요.",
+     "art": "home; multitap@90,226; sofa@245; candy@245,190; wire@400,235*1.2; tv@210,140*0.7",
+     "spots": [
+      [
+       1,
+       "가득 꽂은 멀티탭",
+       "전기를 한꺼번에 많이 쓰면 뜨거워져요."
+      ],
+      [
+       4,
+       "껍질이 벗겨진 전선",
+       "불꽃이 튀어 불이 붙을 수 있어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "튀김을 하던 냄비에 불이 붙었어요. 옆에 어른이 있어요.",
+      "art": "kitchen; pot@320; fire@320,105*0.6; mom:stand/oops@210; girl3:stand/oops@110",
+      "ch": [
+       [
+        "얼른 물을 부으라고 해요.",
+        0,
+        "뜨거운 기름에 물을 부으면 불이 크게 튀어요.",
+        "kitchen; explosion@320,170; mom:duck@190; no@430,50"
+       ],
+       [
+        "큰 소리로 알리고 나는 밖으로 나가요.",
+        1,
+        "어린이는 대피가 먼저예요.",
+        "hallway; girl3:run/talk@200; say:불이야!@285,70; exit@240,40*0.8; ok@420,60"
+       ],
+       [
+        "가까이 가서 소화기를 써 봐요.",
+        0,
+        "뜨거운 기름과 불꽃에 다칠 수 있어요."
+       ]
+      ]
+     },
+     {
+      "q": "우리 집 소화기 앞에 짐이 가득해요.",
+      "art": "home; ext@330; boxes@390; boy3:think@170",
+      "ch": [
+       [
+        "소화기를 창고 깊숙이 넣어요.",
+        0,
+        "급할 때 찾을 수 없어요."
+       ],
+       [
+        "짐을 치우고 눈에 잘 띄게 두자고 해요.",
+        1,
+        "누구나 바로 꺼낼 수 있어야 해요.",
+        "home; ext@330; boy3:point/happy@210; dad:hold/smile+=box@110; ok@420,60"
+       ],
+       [
+        "그대로 둬요.",
+        0,
+        "불이 났을 때 꺼내다 시간이 늦어져요."
+       ]
+      ]
+     }
+    ],
+    "sort": {
+     "q": "무엇이 탄 불인지 보고 알맞은 급을 골라 봐요.",
+     "bins": [
+      "A급 일반",
+      "B급 유류",
+      "C급 전기"
+     ],
+     "cards": [
+      [
+       "종이 상자가 탄 불",
+       0,
+       "boxes"
+      ],
+      [
+       "휘발유가 탄 불",
+       1,
+       "motorcycle"
+      ],
+      [
+       "콘센트에서 난 불",
+       2,
+       "outlet:spark"
+      ],
+      [
+       "나무 의자가 탄 불",
+       0,
+       "chair"
+      ],
+      [
+       "멀티탭에서 난 불",
+       2,
+       "multitap:fire"
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "소화기의 글자는 끌 수 있는 불의 종류를 알려 줘요.",
+      "○",
+      "A, B, C, K 가운데 맞는 글자를 봐요."
+     ],
+     [
+      "기름에 난 불은 물로 끄면 돼요.",
+      "✕",
+      "물을 뿌리면 불이 더 크게 번져요."
+     ],
+     [
+      "어린이는 불이 나면 대피가 먼저예요.",
+      "○",
+      "안전한 곳에서 119에 알려요."
+     ],
+     [
+      "소화기는 안 보이는 곳에 숨겨 둬요.",
+      "✕",
+      "잘 보이고 꺼내기 쉬운 곳에 둬요."
+     ]
+    ],
+    "pledge": [
+     "우리 집 소화기를 찾아볼게요",
+     "소화기 글자를 확인할게요",
+     "불이 나면 먼저 대피할게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.1.items.0.0",
+     "v": "태풍이 지나간 뒤, 바닥에 떨어진 전선 가까이에 가지 않아요.",
+     "why": "때가 없어 순서를 정하기 어려움"
+    },
+    {
+     "p": "ws.1.items.1.0",
+     "v": "태풍이 오기 전에 TV나 라디오로 태풍이 오는 길을 확인해요.",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ws.1.items.2.0",
+     "v": "태풍이 왔을 때 문과 창문을 닫고 집 안에 있어요.",
+     "why": "위와 같음"
+    },
+    {
+     "p": "vid.9.s",
+     "v": "태풍이 오기 전에 자전거나 놀이 기구처럼 날아갈 수 있는 물건은 어른과 함께 단단히 묶어 두어요.",
+     "why": "비바람 속에 나가 묶지 않게 때를 밝힘"
+    },
+    {
+     "p": "vid.10.s",
+     "v": "문과 창문을 꼭 닫고 흔들리지 않게 고정해요. 태풍이 올 때는 창문에서 떨어져 있어요.",
+     "why": "행정안전부 요령을 더함"
+    },
+    {
+     "p": "vid.13.s",
+     "v": "태풍이 지나간 뒤에 물이 더러워졌을 수 있으니 물은 꼭 끓여 마셔요.",
+     "why": "'아무 물이나' 다듬음"
+    }
+   ],
+   "vid": [
+    "storm; typhoon@350; girl3:wave/worry+rain+hood@150; house@350*0.8",
+    "storm; boy3:walk/worry+rain+hood@180; umbrella@270,130; wind@370,90; tree@430",
+    "home; tv:news@330; map@430,225*0.7; girl3:sit/calm@130; boy3:sit/calm@220",
+    "home; boy3:sit/calm@170; girl3:sit/calm@260; sofa@390; label:집 안에 있어요@240,130",
+    "site; barrier@200*1.3; bansign:enter@200,120; wind@400,90; girl3:stop+rain+hood@90",
+    "storm; light:blink@330; lightning@410; bansign:touch@230,130; boy3:stop+rain+hood@120",
+    "street; wire@320,240*1.5; warn@320,160; arrow:left@230,120; girl3:walk/worry@130<",
+    "flood; ban@240,110; floodcar@370*0.8; boy3:no+rain@100,205",
+    "storm; lightning@360*1.2; house@240*0.9; girl3:run/worry+rain+hood@120; arrow:right@170,90*0.6",
+    "park; bike@320; dad:kneel/smile@220; boy3:stand/smile@120; label:단단히 묶기@320,140; cloud:dark@400",
+    "bedroom; window:tape@330,150*1.3; mom:reach/smile@210; girl3:stand/smile@110; ok@430,170",
+    "home; flashlight@80,225; water@190,225; bread@260,225; firstaid@350,225; boy3:hold/smile@430",
+    "home; map@270,210*1.4; mom:point/talk@130; girl3:stand/calm@380; shelter@440*0.6",
+    "kitchen; pot:hot@300; stove:on@300; dad:stand/smile@180; water@400,146; label:끓여 마셔요@300,190",
+    "classroom; poster:태풍 안전@330,190*1.4; girl3:reach/happy@230; boy3:hold/smile+=pencil@130",
+    "home; boy3:think@110; thinkb:꼭 지킬 약속은?@195,55; rules:집 안에 있기/소식 듣기/창문 닫기@355,130",
+    "home; family@170; tv:news@350; heart@250,70"
+   ],
+   "ppt": [
+    "storm; typhoon@240*1.2; label:태풍@240,140; house@110*0.8; tree@400",
+    "storm; girl3:walk/worry+rain+hood@160; umbrella@260,120; box@400,120; wind@350,80",
+    "home; tv:news@330; boy3:sit/calm@200; typhoon@430,200*0.6",
+    "home; kit@300; flashlight@100,225; water@200,225; rules:묶기/챙기기/대피하기@400,130",
+    "classroom; poster:태풍 안전@240,190*1.4; girl3:stand/happy@120; boy3:stand/happy@360"
+   ],
+   "ws": "storm; crane@390; light@270; wind@200,80; boy3:walk/worry+rain+hood@130",
+   "play": {
+    "sim": {
+     "k": "bag",
+     "q": "태풍에 대비해 챙길 것을 골라 봐요.",
+     "in": [
+      [
+       "flashlight",
+       "손전등"
+      ],
+      [
+       "water",
+       "마실 물"
+      ],
+      [
+       "bread",
+       "비상식량"
+      ],
+      [
+       "firstaid",
+       "응급 약품"
+      ],
+      [
+       "radio",
+       "라디오"
+      ]
+     ],
+     "out": [
+      [
+       "umbrella",
+       "우산",
+       "센 바람에 뒤집혀 도움이 되지 않아요."
+      ],
+      [
+       "campfire",
+       "초와 성냥",
+       "불이 날 수 있어 손전등을 써요."
+      ]
+     ]
+    },
+    "hero": "storm; typhoon@370,80*1.1; house@330; girl3:hold/worry+rain+hood@160",
+    "find": {
+     "q": "태풍이 불 때 가까이 가면 안 되는 것을 세 군데 찾아 눌러 봐요.",
+     "art": "storm; crane@85*0.9; light@200; house@300*0.7; wire@410,238*1.2",
+     "spots": [
+      [
+       1,
+       "공사장",
+       "자재가 날아오거나 무너질 수 있어요."
+      ],
+      [
+       2,
+       "신호등 기둥",
+       "감전되거나 쓰러질 수 있어요."
+      ],
+      [
+       4,
+       "떨어진 전선",
+       "전기가 흐를 수 있어 아주 위험해요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "학원 가는 길에 바람이 거세졌어요. 몸이 휘청거려요.",
+      "art": "storm; girl3:trip+rain+hood@200; light@330; wind@110,80",
+      "ch": [
+       [
+        "가로등을 꼭 붙잡아요.",
+        0,
+        "전기가 새면 감전될 수 있어요.",
+        "storm; light@240; lightning@240,120; girl3:reach/oops+rain+hood@180; no@380,60"
+       ],
+       [
+        "가까운 건물 안으로 들어가요.",
+        1,
+        "튼튼한 건물이 바람을 막아 줘요.",
+        "hallway; girl3:stand/calm+rain@200; mom:hug/smile@320; ok@420,60"
+       ],
+       [
+        "큰 나무 아래에 서요.",
+        0,
+        "가지가 부러지거나 번개가 칠 수 있어요."
+       ]
+      ]
+     },
+     {
+      "q": "태풍이 지나가고 해가 떴어요. 길에 전선이 떨어져 있어요.",
+      "art": "street; sun@400,45*0.7; wire@330,240*1.5; boy3:think@150",
+      "ch": [
+       [
+        "막대기로 치워요.",
+        0,
+        "젖은 막대기에도 전기가 흐를 수 있어요."
+       ],
+       [
+        "멀리 돌아가고 어른께 알려요.",
+        1,
+        "119나 한국전력(123)에 알려 고쳐요.",
+        "street; wire@400,240*1.2; boy3:call/calm+=phone@150; barrier@290; ok@60,60"
+       ],
+       [
+        "뛰어넘어요.",
+        0,
+        "가까이 가기만 해도 위험해요."
+       ]
+      ]
+     }
+    ],
+    "sort": {
+     "q": "언제 할 일인지 나누어 봐요.",
+     "bins": [
+      "오기 전",
+      "왔을 때",
+      "지나간 뒤"
+     ],
+     "cards": [
+      [
+       "손전등과 물 챙기기",
+       0,
+       "flashlight"
+      ],
+      [
+       "창문에서 떨어져 있기",
+       1,
+       "window"
+      ],
+      [
+       "물 끓여 마시기",
+       2,
+       "pot:hot"
+      ],
+      [
+       "자전거 묶어 두기",
+       0,
+       "bike"
+      ],
+      [
+       "집 밖에 나가지 않기",
+       1,
+       "house"
+      ],
+      [
+       "떨어진 전선 신고하기",
+       2,
+       "wire"
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "물에 잠긴 길은 얕아 보이면 건너도 돼요.",
+      "✕",
+      "맨홀 구멍이나 깊은 곳이 보이지 않아요."
+     ],
+     [
+      "태풍이 올 때는 창문에서 떨어져 있어요.",
+      "○",
+      "유리가 깨질 수 있어요."
+     ],
+     [
+      "태풍이 지나가면 위험은 모두 사라져요.",
+      "✕",
+      "떨어진 전선, 약해진 길을 조심해요."
+     ],
+     [
+      "천둥과 번개가 치면 건물 안으로 들어가요.",
+      "○",
+      "건물 안이 가장 안전해요."
+     ]
+    ],
+    "pledge": [
+     "태풍 소식을 확인할게요",
+     "태풍이 오면 나가지 않을게요",
+     "떨어진 전선을 보면 알릴게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.0.items.1.0",
+     "v": "폭염 특보에는 폭염주의보, 폭염경보, 폭염중대경보가 있어요.",
+     "why": "기상청이 2026년 6월부터 '폭염중대경보'(하루 최고 체감온도 38도 이상)를 새로 둠"
+    },
+    {
+     "p": "ppt.2.b.1",
+     "v": "폭염경보, 폭염중대경보",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ppt.2.n",
+     "v": "폭염주의보(체감온도 33도), 폭염경보(35도), 폭염중대경보(38도, 2026년 신설)의 뜻과 행동 요령을 조사해요.(10분)",
+     "why": "위와 같음"
+    },
+    {
+     "p": "ws.0.items.2.0",
+     "v": "폭염을 줄이려면 지구 온난화를 막아야 해요.",
+     "why": "말을 분명하게"
+    },
+    {
+     "p": "ppt.1.b.0",
+     "v": "폭염이 계속되는 까닭은 무엇일까요?",
+     "why": "한 문장이 두 칸으로 끊어져 있음"
+    },
+    {
+     "p": "ppt.1.b.1",
+     "v": "영상을 보며 알아봐요",
+     "why": "위와 같음"
+    },
+    {
+     "p": "vid.2.s",
+     "v": "폭염은 지구 온난화, 도시가 더 뜨거워지는 열섬 현상, 뜨거운 공기가 갇히는 열돔 현상 때문에 심해져요.",
+     "why": "어려운 낱말의 뜻을 풀어 줌"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "아주 더울 때는 폭염주의보, 폭염경보, 폭염중대경보 같은 폭염 특보가 내려져요.",
+     "why": "2026년 새 특보 단계를 더함(기상청)"
+    },
+    {
+     "p": "vid.5.s",
+     "v": "특보가 내려지면 한낮 바깥 활동을 멈추고, 시원한 곳에서 물을 자주 마셔요.",
+     "why": "영상에 행동 요령 내용이 없어 핵심을 넣음"
+    },
+    {
+     "p": "vid.6.s",
+     "v": "폭염을 줄이려면 안 쓰는 전기를 끄고, 가까운 길은 걷는 것처럼 지구 온난화를 막는 일을 해야 해요.",
+     "why": "'막는 일'이 무엇인지 예를 듦"
+    }
+   ],
+   "vid": [
+    "heat; girl3:wave/happy+sunhat@150; sun@400,60; say:왜 이렇게 덥지?@240,75",
+    "heat; boy3:think+sweat@170; thinkb:여름이 더 뜨거워!@270,55; fan@400",
+    "split; building@60*0.8; building@150*0.9; sun@110,40*0.6; label:열섬@110,220; cloud@360,70*1.6; sun@360,150*0.8; label:열돔@360,220",
+    "space; sun@380,70; fever@240,190*1.5; arrow:up@300,150; label:지구 온난화@240,40; smoke@110,190*0.7",
+    "home; phonebig:폭염 특보/33도 넘음@320; girl3:stand/worry@170; sun@440,60*0.5",
+    "home; fan@370; aircon@200,60; boy3:sit/calm+=water@170; clock:2@430,170; ok@290,60",
+    "street; boy3:walk/happy@120; girl3:walk/happy@210; bike@330; tree@430,190; ok@270,60",
+    "classroom; poster:지구를 지켜요@240,190*1.4; girl3:hold/smile+=pencil@120; boy3:point/happy@360<",
+    "classroom; boy3:think@110; thinkb:내가 할 일은?@195,55; rules:전기 끄기/걸어 다니기/나무 심기@355,130",
+    "home; family@350; girl3:hold/happy+=paper@170; heart@260,80"
+   ],
+   "ppt": [
+    "heat; sun@400,60*1.4; boy3:stand/sick+sweat+sunhat@180; water@290,225",
+    "heat; girl3:think+sweat@170; q@250,70; fever@340,210*1.4",
+    "home; tv:news@330; boy3:sit/calm@180; fever@430,210; label:33도·35도·38도@330,180",
+    "split; building@70*0.8; building@170*0.9; label:열섬@120,220; smoke@330,120; sun@400,60*0.8; label:지구 온난화@360,220",
+    "classroom; poster:지구를 지켜요@240,190*1.4; girl3:stand/talk@120; boy3:up/happy@360"
+   ],
+   "ws": "park; tree@110*1.2; bike@380; girl3:hold/smile+=paper@200; heart@260,90; sun@430,50*0.8",
+   "play": {
+    "sim": {
+     "k": "bag",
+     "q": "더운 날 밖에 나갈 때 챙길 것을 골라 봐요.",
+     "in": [
+      [
+       "water",
+       "마실 물"
+      ],
+      [
+       "hat",
+       "챙이 넓은 모자"
+      ],
+      [
+       "towel",
+       "젖은 수건"
+      ],
+      [
+       "umbrella",
+       "양산"
+      ]
+     ],
+     "out": [
+      [
+       "wintercoat",
+       "두꺼운 외투",
+       "몸이 더 뜨거워져요."
+      ],
+      [
+       "can:energy",
+       "에너지 음료",
+       "카페인이 들어 있어 어린이에게 좋지 않아요."
+      ]
+     ]
+    },
+    "hero": "heat; sun@390,60*1.4; boy3:hold/smile+sunhat+=water@150; girl3:up/happy+sunhat@240; tree@400*1.1",
+    "find": {
+     "q": "지구 온난화를 줄이는 데 도움이 되는 것을 세 개 찾아 눌러 봐요.",
+     "art": "park; tree@75*1.2; car:red@200*0.7; bike@330*0.8; smoke@200,150*0.6; bag@430,236",
+     "spots": [
+      [
+       1,
+       "나무",
+       "온실가스인 이산화탄소를 빨아들여요."
+      ],
+      [
+       3,
+       "자전거",
+       "연료를 태우지 않고 달려요."
+      ],
+      [
+       5,
+       "장바구니",
+       "한 번 쓰고 버리는 봉투를 줄여요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "폭염경보가 내렸어요. 오후 2시에 놀이터에 가자고 해요.",
+      "art": "playground; sun@240,50; slide@380; boy2:stand/happy@230; girl3:think@130",
+      "ch": [
+       [
+        "모자만 쓰면 괜찮으니 가요.",
+        0,
+        "가장 더운 때라 모자만으로는 부족해요.",
+        "heat; girl3:head/dizzy+sweat+sunhat@200; no@430,150"
+       ],
+       [
+        "해가 진 뒤나 실내에서 놀자고 해요.",
+        1,
+        "가장 더운 시간을 피하면 덜 위험해요.",
+        "home; girl3:sit/happy@170; boy2:sit/happy@280; fan@390; ok@430,60"
+       ]
+      ]
+     },
+     {
+      "q": "교실에 아무도 없는데 에어컨과 불이 켜져 있어요.",
+      "art": "classroom; aircon@380,70; lampd@430,150; boy3:think@170",
+      "ch": [
+       [
+        "선생님께 말씀드리고 꺼요.",
+        1,
+        "전기를 아끼면 온실가스가 줄어요.",
+        "classroom; boy3:reach/happy@200; teacher:stand/smile@320; ok@420,60"
+       ],
+       [
+        "시원하게 계속 켜 둬요.",
+        0,
+        "아무도 없는데 전기를 쓰면 온실가스가 늘어요."
+       ],
+       [
+        "창문까지 활짝 열어요.",
+        0,
+        "시원한 공기가 빠져나가 전기를 더 써요."
+       ]
+      ]
+     }
+    ],
+    "sort": {
+     "q": "지구 온난화를 줄일까요, 더할까요?",
+     "bins": [
+      "줄여요",
+      "더해요"
+     ],
+     "cards": [
+      [
+       "가까운 길 걸어가기",
+       0,
+       "shoes"
+      ],
+      [
+       "안 쓰는 전기 끄기",
+       0,
+       "plug"
+      ],
+      [
+       "가까운 곳도 자동차 타기",
+       1,
+       "car"
+      ],
+      [
+       "나무 심기",
+       0,
+       "tree"
+      ],
+      [
+       "쓰레기 많이 버리기",
+       1,
+       "trash"
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "도시는 건물과 차가 많아 더 더워지기도 해요.",
+      "○",
+      "이것을 열섬 현상이라고 해요."
+     ],
+     [
+      "지구 온난화는 폭염과 관계가 없어요.",
+      "✕",
+      "폭염이 심해지는 중요한 원인이에요."
+     ],
+     [
+      "폭염중대경보는 가장 심한 더위를 알려요.",
+      "○",
+      "체감온도가 38도 이상일 때 내려져요."
+     ],
+     [
+      "폭염 때는 목마를 때까지 기다렸다가 물을 마셔요.",
+      "✕",
+      "목이 마르기 전에 자주 마셔요."
+     ]
+    ],
+    "pledge": [
+     "안 쓰는 전기를 끌게요",
+     "가까운 길은 걸어갈게요",
+     "폭염 특보를 확인할게요"
+    ]
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "ws.0.items.2.0",
+     "v": "경량칸막이는 얇은 판이라 어린이도 힘껏 차서 부술 수 있어요.",
+     "why": "'누구나 쉽게'를 까닭과 함께"
+    },
+    {
+     "p": "ppt.3.b.0",
+     "v": "경량칸막이: 얇은 벽을 부수고 옆집으로 대피",
+     "why": "어디로 가는지 빠져 있음"
+    },
+    {
+     "p": "vid.2.s",
+     "v": "불이 나면 계단으로 안전하게 나가는 것이 먼저예요. 나갈 수 없을 때는 피난설비를 이용해요.",
+     "why": "문장 이음 다듬음"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "완강기는 몸에 벨트를 매면 몸무게로 천천히 내려오는 피난 기구예요. 꼭 어른과 함께 써요.",
+     "why": "어린이 혼자 쓰지 않게"
+    },
+    {
+     "p": "vid.6.s",
+     "v": "경량칸막이는 베란다에 있는 얇은 판이에요. 힘껏 차서 부수고 옆집으로 대피할 수 있어요.",
+     "why": "어디에 있고 어디로 가는지 밝힘(소방청 안내)"
+    },
+    {
+     "p": "vid.7.s",
+     "v": "아래로 갈 수 없을 때는 옥상으로 대피해요. 옥상 문이 열리는지 미리 알아 둬요.",
+     "why": "'옥상 출입문을 열고' — 문이 잠긴 곳도 있어 미리 확인(소방청 안내)"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "30층이 넘는 높은 건물에는 중간층에 피난안전구역을 두기도 해요.",
+     "why": "'일부 층에' 다듬음"
+    }
+   ],
+   "vid": [
+    "street; building@240*1.3; girl3:wave/happy@110; boy3:stand/smile@370; exit@240,60",
+    "hallway; smoke@240,110; fire@400*0.7; boy3:think/worry@140; thinkb:계단이 막혔어@230,50",
+    "stairs; exit@420,50; girl3:walk/calm@180; mom:walk/calm@270; num:1@60,60",
+    "home; door@330*1.2; shield@420,200*0.8; boy3:stand/calm@230; label:방화문@330,55; smoke@70,110*0.6",
+    "street; building@330*1.3; dad:up/calm+belt@200,170; arrow:down@110,170; label:완강기@110,110",
+    "home; ladder@330*0.8; arrow:down@400,190; label:아래층으로@400,130; boy3:point/calm@230",
+    "home; wall@350,200*1.3; bang@350,150; dad:push/calm@240; girl3:stand/calm@130; label:옆집으로@430,90",
+    "night; building@240*1.2; arrow:up@330,150; family@430*0.6; exit@240,85",
+    "street; building@240*1.5; shelter@400; label:중간층 대피 공간@110,80; arrow:right@150,130",
+    "home; boxes:mess@350; door@420,214*0.9; no@350,120; girl3:no@180",
+    "home; dad:hold/smile+=check@110; boy3:point/happy@210; magnifier@300,170; door@400",
+    "home; girl3:think@110; thinkb:내가 할 약속@195,55; rules:위치 알기/물건 치우기/계획 세우기@355,130",
+    "home; family@180; exit@340,70; check@340,215*1.2; heart@260,70"
+   ],
+   "ppt": [
+    "street; building@330*1.3; teacher:point/smile@180",
+    "hallway; smoke@350,110; fire@400*0.6; girl3:stand/worry@170; q@250,70",
+    "plain:mint; door@90; label:대피공간@90,50; dad:up/calm+belt@240,225; label:완강기@240,50; ladder@390*0.9; label:하향식 피난구@390,50",
+    "home; wall@330,210*1.2; bang@330,160*0.8; boy3:push/calm@220; arrow:right@430,110*0.8",
+    "home; mom:point/smile@130; girl3:hold/smile+=pencil@230; check@350,205*1.3"
+   ],
+   "ws": "hallway; smoke@240,100; fire@120*0.7; fire@200*0.5; girl3:stand/oops@300; door@410",
+   "play": {
+    "sim": null,
+    "hero": "street; building@330*1.4; exit@330,75; family@140; shield@440,200*0.7",
+    "find": {
+     "q": "대피를 막는 위험한 것을 두 군데 찾아 눌러 봐요.",
+     "art": "home; door@80; boxes@195; exit@240,60; bike@330*0.7; dad:stand/smile@440",
+     "spots": [
+      [
+       2,
+       "문 앞에 쌓은 상자",
+       "급할 때 문을 열 수 없어요."
+      ],
+      [
+       4,
+       "길을 막은 자전거",
+       "대피하다 걸려 넘어질 수 있어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "우리 집에 불이 났는데 계단으로 나갈 수 있어요.",
+      "art": "home; fire@390*0.7; door:open@80; boy3:think/worry@200",
+      "ch": [
+       [
+        "문을 닫고 계단으로 나가요.",
+        1,
+        "문을 닫으면 불과 연기가 천천히 번져요.",
+        "stairs; boy3:walk/calm@190; mom:walk/calm@280; ok@60,60"
+       ],
+       [
+        "엘리베이터를 불러요.",
+        0,
+        "정전되면 갇히고 연기가 들어와요.",
+        "hallway; elevator@240; smoke@240,90; no@380,60"
+       ],
+       [
+        "짐을 챙긴 다음 나가요.",
+        0,
+        "그사이에 길이 막힐 수 있어요."
+       ]
+      ]
+     },
+     {
+      "q": "복도가 연기로 가득해 나갈 수 없어요.",
+      "art": "home; smoke@80,100; door@80; girl3:think/worry@200; dad:stand/worry@300",
+      "ch": [
+       [
+        "연기 속을 뚫고 뛰어요.",
+        0,
+        "연기를 마시면 금방 정신을 잃을 수 있어요."
+       ],
+       [
+        "이불 속에 숨어요.",
+        0,
+        "구조대가 찾기 어렵고 연기도 들어와요."
+       ],
+       [
+        "문을 닫고 대피공간으로 가서 119에 알려요.",
+        1,
+        "방화문이 불과 연기를 막아 줘요.",
+        "home; door@350*1.1; dad:call/calm+=phone_119@240; girl3:stand/calm@150; ok@430,60"
+       ]
+      ]
+     }
+    ],
+    "order": {
+     "q": "불이 났을 때 생각할 차례대로 놓아 봐요.",
+     "steps": [
+      "\"불이야!\" 외쳐 가족에게 알려요",
+      "계단으로 나갈 수 있는지 살펴요",
+      "나갈 수 없으면 피난설비로 가요",
+      "안전한 곳에서 119에 알려요"
+     ]
+    },
+    "ox": [
+     [
+      "피난설비가 있어도 계단으로 나가는 것이 먼저예요.",
+      "○",
+      "계단이 막혔을 때 피난설비를 써요."
+     ],
+     [
+      "대피공간은 창고로 쓰면 편해요.",
+      "✕",
+      "물건이 있으면 급할 때 피할 수 없어요."
+     ],
+     [
+      "완강기는 궁금하면 혼자 타 봐도 돼요.",
+      "✕",
+      "떨어질 수 있어요. 급할 때 어른과 함께 써요."
+     ],
+     [
+      "우리 집 피난설비가 무엇인지 미리 알아 둬요.",
+      "○",
+      "집마다 다를 수 있어 가족과 확인해요."
+     ]
+    ],
+    "pledge": [
+     "우리 집 피난설비를 찾아볼게요",
+     "근처에 물건을 두지 않을게요",
+     "가족과 대피 계획을 세울게요"
+    ]
+   }
+  }
+ ]
+}
