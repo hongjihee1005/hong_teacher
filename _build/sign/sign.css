@@ -345,3 +345,28 @@ html:root[data-theme="dark"] .sg-v2{background:#3A3010;color:#F5E6B0;border-colo
 .sg-amh{display:block;font-size:16px;font-weight:700;color:var(--ink);margin:0 0 8px}
 .sg-amore .lt-btn{min-height:46px;font-size:16px;padding:0 14px;background:transparent}
 .sg-amore .lt-btn.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+
+/* 만들기 차례: 한 단계씩, 앞으로 가는 단추는 늘 맨 아래 오른쪽(2026-12-23) */
+.sg-st3{list-style:none;display:flex;margin:0 0 18px;padding:0;border-bottom:1.5px solid var(--line);counter-reset:s}
+.sg-st3[hidden]{display:none}
+.sg-st3 li{counter-increment:s;flex:1;display:flex;align-items:center;gap:9px;padding:10px 8px 12px;margin-bottom:-1.5px;border-bottom:3px solid transparent;color:var(--soft);font-size:18px}
+.sg-st3 li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:15px;font-weight:700}
+.sg-st3 b{font-weight:600}
+.sg-st3 li.now{border-color:var(--acc);color:var(--ink)}.sg-st3 li.now b{font-weight:800}
+.sg-st3 li.now::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.sg-st3 li.done::before{content:"✓";border-color:var(--acc);color:var(--acc)}
+.sg-st3.two li[data-s="2"]{display:none;counter-increment:none}
+#tcMake[data-step="3"] #tpPicked #tpRe,#tcMake[data-step="2"] #tpPicked{display:none}
+#tcMake[data-step="3"]:has(#tpOkL:not([hidden])) #tpPicked{display:none}
+#tcMake .sg-tph{border-top:0;padding-top:0;margin-top:0;font-size:22px}
+.sg-next{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;margin:18px 0 0;padding:12px 0;background:var(--paper);border-top:1.5px solid var(--line)}
+.sg-next .go{margin-left:auto}.sg-next #tpNo{margin-left:auto;font-size:16px;font-weight:700;color:var(--bad)}.sg-next #tpNo[hidden]{display:none}.sg-next #tpNo:not([hidden])+.go{margin-left:0}
+#tcWrap .sg-next .lt-btn{min-height:56px;font-size:18px}#tcWrap .sg-next .go{font-size:20px;padding:0 28px}
+.sg-okbar{display:block;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,#1F8060 9%,var(--paper));font-size:17px}.sg-okbar[hidden]{display:none}
+.sg-tpmore{margin:0 0 10px}.sg-tpmore summary{cursor:pointer;color:var(--soft);font-size:16px}.sg-tpmore ul{margin-top:8px}
+.sg-dfsetup .sg-dfbody{display:flex;flex-direction:column}.sg-dfsetup .sg-dfbody>*{order:3}
+.sg-dfsetup .sg-dfst,.sg-dfsetup .sg-dfbody>.lt-lab,.sg-dfsetup .sg-dfbody>.sg-dft{order:1}.sg-dfsetup .sg-dffix{order:2;margin:4px 0 0}
+.sg-dfsetup .sg-dfstat,.sg-dfsetup .sg-dfbody:has(.sg-dftw)>.sg-dfst:not(:has(.bad)){display:none}
+.sg-dfsetup .sg-dfm label{padding:7px 14px}
+.sg-dftab td em.sg-dfs{color:var(--acc);font-weight:700;font-size:13px}
+@media (max-width:600px){.sg-st3 li{flex-direction:column;gap:5px;text-align:center;font-size:15px;padding:6px 3px 10px}.sg-next{flex-wrap:wrap;gap:8px}.sg-next .lt-btn{flex:1 1 100%}.sg-next .go{order:-1;margin:0}#tcWrap .sg-next .lt-btn:not(.go){min-height:44px;border-color:transparent}.sg-next #tpNo{order:-2;flex:1 1 100%;margin:0;text-align:center}}

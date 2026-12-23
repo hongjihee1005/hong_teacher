@@ -57,6 +57,9 @@ function guessCh(head){head=nz(head);return /동의/.test(head)?['동의','동�
 function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',file:null,gs:null,info:null,ok:false,tpl:null,doc:null};
  const msg=(t,c)=>{const m=$('#tpMsg');m.innerHTML=t||'';m.className='lt-msg'+(c?' '+c:'')};
  const fields=on=>{$('#tcFields').hidden=!on};
+ /* 만들기 차례(2026-12-23 선생님: 자리 고친 뒤 '맞아요' 단추가 가운데 있어 헷갈림) — 한 번에 한 단계만 보이고, 앞으로 가는 단추는 늘 맨 아래 오른쪽 */
+ const step=(n,nofile)=>{$('#tcMake').dataset.step=n;const S3=$('#tpSteps');S3.hidden=!n;S3.classList.toggle('two',!!nofile);S3.querySelectorAll('li').forEach(l=>{const s=+l.dataset.s;l.className=s<n?'done':s===n?'now':'';s===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')})};
+ const top=()=>$('#tcMake').scrollIntoView({behavior:'smooth',block:'start'});let lastSet='';
  const needV2=()=>{if((getV()||1)<2){msg('구글 시트를 쓰려면 Apps Script 코드를 새것으로 바꿔야 해요. 화면 맨 위 노란 안내대로 해 주세요.','bad');$('#tcV2').hidden=false;$('#tcV2').scrollIntoView({behavior:'smooth'});return true}return false};
  /* 양식 고르기 */
  $('#tpFile').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;
@@ -75,21 +78,23 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
    st.tabs=r.tabs;msg('');start()}catch(err){msg(esc(err.message)+' (내 드라이브에 있는 시트인지, 주소가 맞는지 확인해 주세요)','bad')}};
  const picked=t=>{$('#tpStep').classList.toggle('picked',!!t);$('#tpPicked').hidden=!t;$('#tpPickedT').innerHTML=t||''};
  $('#tpNone').onclick=()=>{Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:true,info:null});$('#tpRes').hidden=true;msg('');picked('<b>✍️ 서명만 모으기</b> · 서명은 나중에 인쇄하거나 엑셀·한글·PDF 파일에 넣을 수 있어요.');
-  $('#tpOkL').hidden=true;fields(true);$('#tpH3').textContent='서명 받기 내용';$('#fT').focus()};
- const back=()=>{reset();$('#tpStep').scrollIntoView({behavior:'smooth'})};
- $('#tpBack').onclick=back;$('#tpRe').onclick=back;
+  $('#tpOkL').hidden=true;fields(true);$('#tpH3').textContent='서명 받기 내용';step(3,true);$('#tpBack').textContent='◀ 방식 다시 고르기';$('#fT').focus()};
+ const back=()=>{reset();top()};
+ $('#tpBack2').onclick=back;$('#tpRe').onclick=back;$('#tpYes').onclick=()=>confirmIt();
+ /* 내용 쓰기에서 뒤로: 양식이 있으면 자리 확인으로(쓴 내용은 그대로) */
+ $('#tpBack').onclick=()=>{if(!st.kind)return back();fields(false);$('#tpRes').hidden=false;st.ok=false;step(2);top()};
  /* 분석: docfill을 '설정 모드'로 붙여 자리 찾기·바로잡기를 함께 씀 */
- function start(){$('#tpRes').hidden=false;fields(false);st.ok=false;const box=$('#tpPrev');picked((st.kind==='gsheet'?'<b>📊 구글 시트에 서명 받기</b> · ':'<b>📄 파일에 서명 받기</b> · ')+esc(st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name));
+ function start(){$('#tpRes').hidden=false;fields(false);st.ok=false;lastSet='';step(2);$('#tpBack2').textContent=st.kind==='gsheet'?'◀ 시트 다시 고르기':'◀ 파일 다시 고르기';const box=$('#tpPrev');picked((st.kind==='gsheet'?'<b>📊 구글 시트에 서명 받기</b> · ':'<b>📄 파일에 서명 받기</b> · ')+esc(st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name));
   if(st.kind==='gsheet'&&st.tabs&&st.tabs.length>1){$('#tpTabs').hidden=false;$('#tpTabs').innerHTML='<span>시트 탭:</span>'+st.tabs.map(t=>`<button type="button" class="lt-btn${String(t.gid)===st.gs.gid?' on':''}" data-gid="${t.gid}">${esc(t.name)}</button>`).join('');
    $('#tpTabs').querySelectorAll('[data-gid]').forEach(b=>b.onclick=()=>{$('#tpUrl').value=st.gs.url.replace(/#.*$/,'')+'#gid='+b.dataset.gid;$('#tpGs').click()})}else $('#tpTabs').hidden=true;
   window.SGD.mount(box,{f:{id:'tp',t:'',who:''},by:{},extra:[],esc,setup:true,file:st.file,gsheet:st.gs,mode:st.mode,onSet:i=>{st.info=i;st.mode=i.mode;summary()}});
-  $('#tpFix').open=false;summary()}
+  summary();top()}
  function summary(){const i=st.info,el=$('#tpSum');if(!i){el.innerHTML='<p class="lt-msg">양식을 살펴보는 중…</p>';return}
   const {choicesIn,role}=T();const doc=st.doc||(st.gs?{tables:[]}:null);
   const KIND={hwpx:'한글(HWPX)',pdf:'PDF',xlsx:'엑셀',gsheet:'구글 시트'}[st.kind];const R=[];let n=0,k=0,names=[],who='',ch=[],chFrom='',warn='',multi=false,grid=null,staff=false,col=false;
   if(i.mode==='roster'&&i.list){const L=i.list,COL=(i.set.groups||[]).some(T().isCol);const per=Math.max(1,...L.map(s=>s.signs.length));k=per;
    n=L.length;const nums=L.map(s=>s.nv).filter(v=>v!=null);names=L.filter(s=>s.name&&nz(s.name.text)).map(s=>({no:s.nv,name:s.name.text.trim()}));
-   if(!n)warn='서명 넣을 줄을 찾지 못했어요. 아래 \'미리 보기 · 자리 바로잡기\'를 열어 표의 칸 이름(번호·이름·서명)을 눌러 정해 주세요.';
+   if(!n)warn='서명 넣을 줄을 찾지 못했어요. 아래 단추를 고른 뒤 표의 칸 이름(번호·이름·서명)을 눌러 정해 주세요.';
    const g=(i.set.groups||[]);const head=q=>{for(const G of g)if(G[q]!=null){const c=i.T.cells.find(x=>x.r>=i.set.head&&x.r<=i.set.hr&&x.c<=G[q]&&G[q]<x.c+x.cs);if(c)return c.text}return''};
    if(g.some(G=>G.who!=null))who=head('who');
    if(g.some(G=>G.ch!=null)){const tx=i.list.map(s=>s.ch?s.ch.text:'').join(' ');ch=choicesIn(tx);chFrom=ch.length?'표의 □ 표시':'';if(!ch.length){ch=guessCh(head('ch'));chFrom=ch.length?`'${head('ch')}' 칸 이름(짐작)`:''}}
@@ -101,11 +106,11 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
    const rows=L.map(s=>[s.nv!=null?String(s.nv):'',s.name?s.name.text.trim():'']).filter(r=>r[0]||r[1]);
    if(rows.length&&rows.some(r=>r[1])){const nh=head('name');grid={h:PG?ch.slice():['서명'],rows,pk:!!PG,nh:nh&&nh.length<=12?nh:'이름'}}
    staff=!g.some(G=>G.no!=null||G.who!=null)&&(names.length>0||COL);col=COL;
-   if(names.length)R.push(['👥','표에 적힌 이름',`<b>${names.length}명</b> <label class="sg-tpck"><input type="checkbox" id="tpUseNames" checked> 학생 명단으로 쓰기</label>`])}
+   if(names.length)R.push(['👥','표에 적힌 이름',`<b>${names.length}명</b> <label class="sg-tpck"><input type="checkbox" id="tpUseNames"${($('#tpUseNames')||{checked:true}).checked?' checked':''}> 학생 명단으로 쓰기</label>`])}
   else if(i.mode==='roster'&&i.spots){const nos=[...new Set(i.spots.map(s=>s.no))];n=nos.length;k=n?Math.round(i.spots.length/n):0;
-   if(!n)warn='서명 줄을 찾지 못했어요. 아래 \'미리 보기 · 자리 바로잡기\'에서 \'서명 줄 직접 정하기\'로 정해 주세요.';
+   if(!n)warn='서명 줄을 찾지 못했어요. 아래 \'서명 줄 직접 정하기\'로 정해 주세요.';
    R.push(['✍️','서명 넣을 자리',`<b>${n}명</b>${n?` (번호 ${Math.min(...nos)}~${Math.max(...nos)})`:''}`]);R.push(['🔁','한 사람의 서명 칸',k>1?`<b>${k}칸</b> — 같은 서명을 ${k}번 (모두 <b>${i.spots.length}개</b>)`:'<b>1칸</b>'])}
-  else{k=i.k||0;if(!k)warn=st.kind==='pdf'?'서명 자리를 찾지 못했어요. 아래 \'미리 보기 · 자리 바로잡기\'를 열어 서명 넣을 곳을 눌러 주세요.':'서명 자리를 찾지 못했어요. 양식에 {서명} 또는 (서명)을 써 넣고 다시 골라 주세요.';
+  else{k=i.k||0;if(!k)warn=st.kind==='pdf'?'서명 자리를 찾지 못했어요. 아래 미리 보기에서 서명 넣을 곳을 눌러 주세요.':'서명 자리를 찾지 못했어요. 양식에 {서명} 또는 (서명)을 써 넣고 다시 골라 주세요.';
    R.push(['📄','양식 짜임','<b>한 사람에 한 장</b>(회신서·동의서) — 서명한 사람마다 한 부씩 만들어요']);R.push(['✍️','한 장의 서명 자리',k?`<b>${k}곳</b>${k>1?' — 같은 서명을 모두에':''}`:'<b>0곳</b>']);
    if(i.ph&&i.ph.filter(x=>x!=='서명').length)R.push(['🔤','바꿔 넣을 글',i.ph.filter(x=>x!=='서명').map(x=>'{'+esc(x)+'}').join(' ')])}
   const tx=textOf(doc);if(!ch.length&&tx&&!multi){ch=choicesIn(tx);if(ch.length)chFrom='양식의 □ 표시'}
@@ -115,20 +120,19 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
   else R.push(['🧑','서명하는 분',who?`'${esc(who)}' 칸이 있어 <b>보호자 이름</b>도 받아요`:'이름 칸 없음 — 기본값(보호자 이름)으로 받아요']);
   const title=titleOf(st.doc,st.kind==='gsheet'?st.gs.title:st.name,i.set&&i.set.head);
   st.guess={col,title,n,k,ch,multi,grid,aud:staff?'staff':'',who:who?'보호자 이름':null,names};
+  const MAIN=r=>/자리|짜임|적힌 이름/.test(r[1]),LI=r=>`<li><span class="i">${r[0]}</span><span class="k">${r[1]}</span><span class="v">${r[2]}</span></li>`,od=el.querySelector('.sg-tpmore'),more=od&&od.open;
   el.innerHTML=`<p class="sg-tpf">📄 <b>${esc(st.name)}</b> <span>${KIND} · ${i.mode==='roster'?(col?'명단형 · 자리 고르기(자리 이름 아래 서명)':multi?'명단형 · 칸 고르기(이름 줄 × 고를 칸)':'명단형(한 장에 여러 명)'):'개별형(한 사람에 한 장)'}</span></p>
-   <ul class="sg-tpl">${R.map(r=>`<li><span class="i">${r[0]}</span><span class="k">${r[1]}</span><span class="v">${r[2]}</span></li>`).join('')}</ul>
+   <ul class="sg-tpl">${R.filter(MAIN).map(LI).join('')}</ul><details class="sg-tpmore"${more?' open':''}><summary>파일에서 찾은 다른 내용</summary><ul class="sg-tpl">${R.filter(r=>!MAIN(r)).map(LI).join('')}</ul></details>
    ${warn?`<p class="lt-msg bad">${warn}</p>`:''}
-   <p class="sg-tpq2">위에서 찾은 <b>자리와 개수</b>가 양식과 맞나요? 틀리면 아래 '미리 보기 · 자리 바로잡기'를 열어 고치면 여기 숫자도 바뀌어요.</p>
-   <div class="lt-row"><button type="button" class="lt-btn go" id="tpYes"${warn&&(!n&&st.mode==='roster'||!n&&!k)?' disabled':''}>✔ 맞아요, 이 양식으로 만들기</button><button type="button" class="lt-btn" id="tpOpenFix">자리 바로잡기</button></div>`;
-  if(warn)$('#tpFix').open=true;
-  $('#tpOpenFix').onclick=()=>{$('#tpFix').open=true;$('#tpFix').scrollIntoView({behavior:'smooth'})};
-  $('#tpYes').onclick=confirmIt}
+`;
+  const no=!!(warn&&(!n&&st.mode==='roster'||!n&&!k));$('#tpYes').disabled=no;$('#tpNo').hidden=!no}
  function confirmIt(){const G=st.guess||{};st.ok=true;st.tpl={kind:st.kind,mode:st.mode,name:st.kind==='gsheet'?st.gs.title+' · '+st.gs.tab:st.name,n:G.n||0,k:G.k||0,set:st.info&&st.info.set||null};
   if(st.gs){st.tpl.url=st.gs.url;st.tpl.gid=st.gs.gid}
-  api.prefill({title:G.title,n:st.mode==='roster'?G.n:0,ch:G.ch,multi:!!G.multi,aud:G.aud||'',grid:G.grid||null,who:G.who,names:$('#tpUseNames')&&$('#tpUseNames').checked?G.names:null});
+  const now=JSON.stringify([st.tpl,$('#tpUseNames')&&$('#tpUseNames').checked]);if(now!==lastSet)api.prefill({title:G.title,n:st.mode==='roster'?G.n:0,ch:G.ch,multi:!!G.multi,aud:G.aud||'',grid:G.grid||null,who:G.who,names:$('#tpUseNames')&&$('#tpUseNames').checked?G.names:null});
+  lastSet=now;step(3);$('#tpBack').textContent='◀ 서명 자리 다시 보기';
   fields(true);$('#tpOkL').hidden=false;$('#tpOk').checked=true;$('#tpH3').textContent='서명 받기 내용 (파일에서 찾아 채웠어요 · 고칠 것만 고쳐요)';$('#tpRes').hidden=true;
-  $('#tpOkT').textContent=`양식 '${st.tpl.name}'의 서명 자리(${st.mode==='roster'?(G.col?G.n+'칸':G.multi?G.n+'줄 × 고를 칸 '+G.ch.length+'개':G.n+'줄 × '+(G.k||1)+'칸'):(G.k||0)+'곳, 한 사람에 한 장'})를 확인했어요.`;
-  $('#tcFields').scrollIntoView({behavior:'smooth'})}
+  $('#tpOkT').innerHTML=`✔ <b>${esc(st.tpl.name)}</b> 서명 자리 (${st.mode==='roster'?(G.col?G.n+'칸':G.multi?G.n+'줄 × 고를 칸 '+G.ch.length+'개':G.n+'줄 × '+(G.k||1)+'칸'):(G.k||0)+'곳, 한 사람에 한 장'})를 확인했어요`;
+  top()}
  /* 학생 명단 가져오기 */
  const putRoster=(L,from)=>{if(!L.length)return api.fmsg('명단을 찾지 못했어요. 첫 줄에 \'번호\'·\'이름\' 칸이 있는지 확인해 주세요.','bad');$('#fRoster').value=lines(L);$('#fRoster').dispatchEvent(new Event('input'));
   const nums=L.map(x=>x.no).filter(Boolean);if(nums.length&&!+$('#fN').value)$('#fN').value=Math.max(...nums);api.fmsg(`${from}에서 ${L.length}명을 가져왔어요. 아래 칸에서 확인하고 고칠 수 있어요.`,'ok')};
@@ -143,9 +147,9 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
  $('#rGs').onclick=async()=>{const url=prompt('학생 명단이 있는 구글 시트 주소를 붙여 넣어 주세요(선생님 드라이브의 시트).');if(!url)return;if(needV2())return;
   try{const r=await A({a:'peek',url:url.trim(),gid:(/[#&?]gid=(\d+)/.exec(url)||[])[1]||''});if(!r.ok)throw new Error(r.msg);
    const {Hwpx}=T();putRoster(rosterFromTables(window.SGD._t.gsT({vals:r.vals,merges:r.merges,tab:r.tab}).tables),r.title)}catch(err){api.fmsg('시트를 읽지 못했어요: '+err.message,'bad')}};
- function reset(){Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:false,info:null,tpl:null});$('#tpRes').hidden=true;$('#tpStep').hidden=false;fields(false);$('#tpOkL').hidden=true;$('#tpBack').hidden=false;msg('');picked('');$('#tpH3').textContent='서명 받기 내용';const fi=$('#tpFile');if(fi)fi.value=''}
+ function reset(){Object.assign(st,{kind:'',mode:'',name:'',file:null,gs:null,doc:null,ok:false,info:null,tpl:null});$('#tpRes').hidden=true;$('#tpStep').hidden=false;fields(false);$('#tpOkL').hidden=true;$('#tpBack').hidden=false;msg('');picked('');lastSet='';step(1);$('#tpBack').textContent='◀ 방식 다시 고르기';$('#tpH3').textContent='서명 받기 내용';const fi=$('#tpFile');if(fi)fi.value=''}
  return{st,reset,
-  edit(){$('#tpStep').hidden=true;$('#tpBack').hidden=true;fields(true);$('#tpOkL').hidden=true;$('#tpH3').textContent='서명 받기 고치기'},
+  edit(){step(0);$('#tpStep').hidden=true;$('#tpBack').hidden=true;fields(true);$('#tpOkL').hidden=true;$('#tpH3').textContent='서명 받기 고치기'},
   async saved(id){if(st.file)await tput(id,{name:st.file.name,buf:st.file.buf,at:Date.now()}).catch(()=>{})}}}
 window.SGC={init,rosterText,rosterSave,rosterMap,tget,tput,tdel,classList,rosterFromTables,rosterFromText,choicesIn:()=>T().choicesIn,titleOf};
 })();

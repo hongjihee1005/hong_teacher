@@ -248,7 +248,7 @@ function teacher(){
   const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=CHS.includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
   const who=f?f.who:'보호자 이름';whoSel.value=['','보호자 이름'].includes(who)?who:'x';$('#fWho').value=whoSel.value==='x'?who:'';
   $('#fKeep').value=f?f.keep:'이 서명은 확인하는 데에만 쓰고, 학년이 끝나면 지웁니다.';if(f&&f.n)$('#fN').value=f.n;
-  $('#fSave').textContent=f?'고친 것 저장':'만들기';$('#fMulti').checked=!!(f&&f.multi);$('#oName').checked=!(f&&f.nn);setAud(f?f.aud||'':'');GRID=f&&f.gl?{rows:{length:f.gl},h:[]}:null;GRIDNEW=false;$('#fGrid').checked=!!GRID;$('#fCancel').hidden=!f;sync()}
+  $('#fSave').textContent=f?'고친 것 저장':'서명 받기 만들기';$('#fMulti').checked=!!(f&&f.multi);$('#oName').checked=!(f&&f.nn);setAud(f?f.aud||'':'');GRID=f&&f.gl?{rows:{length:f.gl},h:[]}:null;GRIDNEW=false;$('#fGrid').checked=!!GRID;$('#fCancel').hidden=!f;sync()}
  $('#fCancel').onclick=()=>closeMake();
  /* 예시로 채우기 (2026-12-09 선생님 요청: 더 쉽게) */
  const EX={'':[
@@ -267,7 +267,7 @@ function teacher(){
   $('#fT').value=x.t;$('#fBody').value=x.b;chSel.value=x.ch;if(x.ch==='x'){$('#fCh').value='10월 1일, 10월 8일, 10월 15일'}$('#fMulti').checked=!!x.multi;optsFromHidden();sync();$('#fBody').focus();
   fmsg('예시를 넣었어요. ○ 표시를 우리 학교·반에 맞게 고쳐 주세요.','ok')};
  function openMake(f,dup){$('#tcMake').hidden=false;$('#tcNew').hidden=true;fill(f||null);
-  if(dup){editId='';$('#fT').value=f.t+' (복사)';$('#fSave').textContent='만들기';$('#fCancel').hidden=true;DUP=f;$('#tcMakeH').textContent='복사해서 새로 만들기';$('#tpH3').textContent='새 서명 받기 내용 (복사한 것)';
+  if(dup){editId='';$('#fT').value=f.t+' (복사)';$('#fSave').textContent='서명 받기 만들기';$('#fCancel').hidden=true;DUP=f;$('#tcMakeH').textContent='복사해서 새로 만들기';$('#tpH3').textContent='새 서명 받기 내용 (복사한 것)';
    if(f.gl){const q=parse(S.url);get(exec(q.k,q.d)+'?a=form&f='+f.id).then(r=>{if(r.ok&&r.form.grid){GRID=r.form.grid;GRIDNEW=true;$('#fGrid').checked=true;sync()}}).catch(()=>{})}}
   else{DUP=null;$('#tcMakeH').textContent=f?'고치기: '+f.t:'새 서명 받기 만들기'}
   exRender();setTimeout(()=>$('#tcMake').scrollIntoView({behavior:'smooth',block:'start'}),30)}

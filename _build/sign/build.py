@@ -65,6 +65,7 @@ BODY = '''<div id="tcWrap">
 </div>
 <div id="tcMain" hidden>
 <section class="lt-card" id="tcMake" hidden><div class="sg-lh"><h2 id="tcMakeH">새 서명 받기 만들기</h2><button class="lt-btn" type="button" id="tcMakeX">✕ 닫기</button></div>
+<ol class="sg-st3" id="tpSteps"><li data-s="1"><b>방식 고르기</b></li><li data-s="2"><b>서명 자리 확인</b></li><li data-s="3"><b>내용 쓰고 만들기</b></li></ol>
 <div id="tpStep">
 <p class="sg-tpq"><b>어떤 방식으로 서명을 받을까요?</b></p>
 <div class="sg-tpw sg-way">
@@ -73,13 +74,15 @@ BODY = '''<div id="tcWrap">
 <button class="sg-tpc" type="button" id="tpNone"><b>✍️ 서명만 모으기</b><small>파일 없이 서명만 받아요<br>나중에 인쇄하거나 엑셀로 받아요</small><span class="sg-wgo">이걸로 하기</span></button></div>
 <div class="sg-picked" id="tpPicked" hidden><span id="tpPickedT"></span><button class="lt-btn" type="button" id="tpRe">다른 방식 고르기</button></div>
 <p class="lt-msg" id="tpMsg" aria-live="polite"></p>
-<div id="tpRes" hidden><h3 class="sg-tph">찾은 서명 자리 — 맞는지 봐 주세요</h3>
+<div id="tpRes" hidden><h3 class="sg-tph">서명이 들어갈 자리가 맞나요?</h3>
 <div class="sg-tptabs" id="tpTabs" hidden></div>
 <div id="tpSum"></div>
-<details class="sg-tpfix" id="tpFix"><summary>미리 보기 · 자리 바로잡기</summary><div id="tpPrev"></div></details></div>
+<div id="tpPrev"></div>
+<div class="sg-next"><button class="lt-btn" type="button" id="tpBack2">◀ 파일 다시 고르기</button><span id="tpNo" class="bad" hidden>먼저 서명 자리를 정해 주세요</span><button class="lt-btn go" type="button" id="tpYes">자리가 맞아요 · 내용 쓰기 ▶</button></div></div>
 </div>
 <div id="tcFields" hidden>
 <h3 class="sg-tph" id="tpH3">서명 받기 내용</h3>
+<label class="sg-okbar" id="tpOkL" hidden><input type="checkbox" id="tpOk" hidden><span id="tpOkT"></span></label>
 <label class="lt-lab" for="fT">제목</label><input class="lt-in" id="fT" maxlength="60" placeholder="예: 현장 체험 학습 참가 동의서" style="width:100%">
 <label class="lt-lab" for="fBody">안내 글 (서명하는 분이 읽을 내용)</label>
 <textarea class="lt-in" id="fBody" style="min-height:84px" maxlength="3000" placeholder="예: 11월 20일(목) 3학년 현장 체험 학습(○○ 과학관)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요."></textarea>
@@ -112,9 +115,8 @@ BODY = '''<div id="tcWrap">
 <div class="lt-row sg-tptabs" id="rPick" hidden></div>
 <textarea class="lt-in" id="fRoster" placeholder="한 줄에 한 명: 1 김하늘" style="min-height:90px;margin-top:6px"></textarea>
 <p class="lt-msg" style="margin-top:4px">명단은 이 기기에만 저장돼요. '서명 보기'·인쇄에서 아직 안 낸 학생 이름을 보여 주고, 엑셀로 저장할 때 써요. 서명하는 화면에는 나오지 않아요.</p></details>
-<label class="sg-agree sg-tpok" id="tpOkL" hidden><input type="checkbox" id="tpOk"><span id="tpOkT"></span></label>
-<div class="lt-row" style="margin-top:12px"><button class="lt-btn go" type="button" id="fSave">만들기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만</button><button class="lt-btn" type="button" id="tpBack">◀ 방식 다시 고르기</button></div>
-<p class="lt-msg" id="fMsg"></p></div></section>
+<p class="lt-msg" id="fMsg"></p>
+<div class="sg-next"><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만</button><button class="lt-btn" type="button" id="tpBack">◀ 방식 다시 고르기</button><button class="lt-btn go" type="button" id="fSave">서명 받기 만들기</button></div></div></section>
 <section class="lt-card" id="tcList"><div class="sg-lh"><h2>내 서명 받기</h2><button class="lt-btn" type="button" id="tcRe" title="받은 서명 수를 새로 불러와요">🔄 새로 고침</button><button class="lt-btn go" type="button" id="tcNew">＋ 새 서명 받기 만들기</button></div><div class="sg-forms" id="tcForms"></div></section>
 </div>
 <details class="lt-card sg-know" id="tcKnow"><summary><h2 style="display:inline">알아 두기</h2></summary><ul class="lt-note">
