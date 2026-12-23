@@ -128,7 +128,7 @@ function sceneSVG(){const v=V(),r=R(),s=curStep(),id=s.id,no=v.no;
 
 /* ───────── 결과 한 장: 관찰 그림 ───────── */
 const LABNAME='magnet';
-function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
+function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([S3.sheet(no,cap)||svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
  if(no===1){S(bgTop()+OBJK.map((k,i)=>objAt(k,90+i*100,80,.75,{peel:k==='tie'})).join(''),'30 40 900 80','물체 아홉 가지');if(ok('tIn'))S(bgTop()+'<g transform="translate(480 286) scale(3.2)">'+objArt('tie',{peel:1})+'</g>'+magV(480,276,190),'300 60 360 280','빵 끈 속에 자석을 댈 때')}
  if(no===2){if(ok('slow'))S(boardArt(3),'150 180 660 200','천천히 밀었을 때');if(ok('plas'))S(liftArt('pl',['p1','p2','p3'],'p'),'300 120 360 340','플라스틱판을 대고 들 때')}
  if(no===3){const keep=[R().st.br,R().st.cy];if(ok('bar'))S(bg({})+magBar(480,190,240,44,{gray:1})+stuckPieces(480,190,240,44,3),'300 130 360 120','막대자석');if(ok('cyl'))S(bg({})+cylMag(480,190,200,56)+stuckPieces(480,190,212,56,5),'300 130 360 120','둥근기둥 모양 자석')}
@@ -174,7 +174,7 @@ function doX(id){const r=R(),s=curStep(),st=r.st;if(UI.fx)return;
  if(['fL','fR','pL','pR','mNN','mSS','mNS','aN','aS','cN','cS'].indexOf(id)>=0){UI.mq.cur=id;fx(id,['pL','pR'].indexOf(id)>=0?1100:2100,done);return}}
 
 /* ───────── 오늘의 실험: 이렇게 해요 그림(결과는 보여 주지 않음) ───────── */
-function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bgTop(),vb='0 0 960 540';
+function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bgTop(),vb='0 0 960 540';
  if(no===1){if(k==='near'){g+=objAt('cpaper',360,270,2)+magBar(640,270,240,56,{gray:1})+arrow(560,200,480,200);vb='240 140 560 240'}
   if(k==='again'){g+=objAt('wood',360,270,2)+magBar(640,270,240,56,{gray:1})+arrow(480,200,560,200)+arrow(560,350,480,350);vb='240 140 560 260'}
   if(k==='tie'){g+='<g transform="translate(480 280) scale(3.2)">'+objArt('tie')+'</g>'+magnifier(620,190,1.2,0);vb='300 130 420 260'}
@@ -198,7 +198,7 @@ function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bgTop(),vb='0 
  const s=svg(g,'',vb).replace(' role="img" aria-label=""',' aria-hidden="true"');NAR=n0;LEG=l0;return s}
 
 /* ───────── 첫 화면 ───────── */
-function homeArt(no){NAR=true;LEG=[];let g='',vb='120 70 720 420';
+function homeArt(no){const p3=S3.home(no,'실험 '+no+' 처음 모습');if(p3)return p3;NAR=true;LEG=[];let g='',vb='120 70 720 420';
  if(no===1){g=bgTop()+objAt('clip',300,200,1.5)+objAt('can',480,190,1.4)+objAt('wood',650,200,1.4)+objAt('pruler',380,330,1.4)+objAt('balloon',600,330,1.3)+magBar(480,450,260,56,{gray:1});vb='180 100 600 420'}
  if(no===2){g=bgTop()+helpBoard()+magBar(680,281,220,50,{gray:1})+objAt('clip',330,281,1.6);vb='140 150 690 260'}
  if(no===3){g=bg({})+bowlBack(26)+bowlFront()+magBar(480,210,240,44,{gray:1});vb='260 130 440 310'}

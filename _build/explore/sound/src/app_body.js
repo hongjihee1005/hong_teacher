@@ -22,7 +22,8 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 /* ───────── 화면 상태(저장 안 함) ───────── */
 const UI={fx:null,nonce:0,timers:[],draft:{},inp:{},sort:{},wrong:{},fb:{},focus:0,menu:false,rail:false,speaking:false,toast:'',hold:false,holdT:0,slow:false,spk:false,spkT:0,play:null,prep:false,key:null,deskMode:'dd',mq:{},noted:false};
 function clearTimers(){UI.timers.forEach(t=>clearTimeout(t));UI.timers=[]}
-function later(fn,ms){const t=setTimeout(fn,RM?Math.min(ms,120):ms);UI.timers.push(t);return t}
+/* 움직임 줄이기에서도 소리와 그림의 시간은 그대로(소리만 나고 그림이 먼저 끝나지 않게). 그림만 움직이는 단계는 doAnim이 줄임 */
+function later(fn,ms){const t=setTimeout(fn,ms);UI.timers.push(t);return t}
 function resetUI(){clearTimers();UI.attn=false;UI.fx=null;UI.draft={};UI.inp={};UI.sort={};UI.wrong={};UI.fb={};UI.focus=0;UI.rail=false;UI.toast='';UI.hold=false;UI.slow=false;UI.play=null;UI.prep=false;UI.ring=false;UI.key=null;UI.mq={};spkStop();stopSay();AU.stopAll()}
 const V=()=>EXPS[DB.cur],R=()=>DB.runs[DB.cur];
 const narrow=()=>innerWidth<=820;
@@ -240,7 +241,7 @@ function hintOf(s){const r=R(),A=acted(s),L=looked(s),id=s.id,D=isDone(r.step);
   return '① '+jo(lbl(need),'을','를')+' 눌러요.'}
  return ''}
 function gPart(n,t,st,body){return '<li class="lb-gp lb-'+st+'"'+(st==='wait'?' inert aria-disabled="true"':'')+'><div class="lb-gh"><i>'+(st==='ok'?ic('check'):n)+'</i><b>'+t+'</b></div>'+(body?'<div class="lb-gb">'+body+'</div>':'')+'</li>'}
-function actBtns(s){return '<div class="lb-acts">'+actsOf(s).map(a=>'<button type="button" class="lb-act'+(a.hold?' lb-hold':'')+(a.sub?' lb-act2':'')+(UI.attn&&!a.dis?' lb-attn':'')+'"'+(a.hold?' data-hold="'+a.id+'"':' data-act="x" data-x="'+a.id+'"')+' data-f="x'+a.id+'"'+(a.pressed!=null?' aria-pressed="'+!!a.pressed+'"':'')+(a.dis?' disabled':'')+'>'+ic(a.icon||'hand')+'<span>'+esc(a.label)+'</span></button>').join('')+'</div>'}
+function actBtns(s){return '<div class="lb-acts">'+actsOf(s).map(a=>'<button type="button" class="lb-act'+(a.hold?' lb-hold':'')+(a.sub?' lb-act2':'')+(UI.attn&&!a.dis?' lb-attn':'')+'"'+(a.hold?' data-hold="'+a.id+'"':' data-act="x" data-x="'+a.id+'"')+' data-f="x'+a.id+'"'+(a.pressed!=null?' aria-pressed="'+!!a.pressed+'"':'')+(a.dis?' disabled':'')+'>'+ic(a.icon||'hand')+'<span>'+esc(a.label)+'</span></button>').join('')+(s.vib?'<button type="button" class="lb-act lb-act3 lb-slowa" data-act="slow" data-f="slow" aria-pressed="'+!!UI.slow+'">'+ic('eye')+'<span>천천히 보기</span></button>':'')+'</div>'}
 const MOREQ={2:['공이 더 높이 튄 것은?',['세게 칠 때','약하게 칠 때'],0,'세게 치면 북이 크게 떨려 공이 높이 튀어요.'],3:['더 높은 소리는?',['가 소리','나 소리'],0,'가는 높고 작은 소리, 나는 낮고 큰 소리예요. 높낮이와 세기는 달라요.'],5:['소리가 잘 들린 것은?',['실이 팽팽할 때','실이 느슨할 때'],0,'실이 팽팽할 때 소리가 잘 전달돼요.']};
 function taskCard(s){const r=R(),A=acted(s),L=looked(s),D=isDone(r.step)&&(s.k!=='more'||r.more.a!=null);
  let h='<p class="lb-stat'+(D?' lb-statok':'')+'" role="status">'+ic(D?'check':'info')+'<span>'+esc(hintOf(s))+'</span></p><ol class="lb-guide">';
@@ -305,7 +306,7 @@ function sheetHTML(){const v=V(),r=R();const done=v.steps.map(id=>stepDef(v,id))
  h+='<footer class="lb-sh-f"><span>아주 단순하게 만든 모형의 결과예요. 실제 교실에서는 숫자와 소리가 조금씩 달라요.</span><span>만든 사람: 초등교사 홍지희</span></footer></div></article>';
  return h}
 const LABNAME='sound';
-function snapsOf(v,r){const L=[],no=v.no,rec=k=>r.rec[k]||{},S=(g,vb,cap,al)=>L.push([svg(g,al||cap,vb),cap]),VB='0 0 960 540';
+function snapsOf(v,r){const L=[],no=v.no,rec=k=>r.rec[k]||{},S=(g,vb,cap,al)=>L.push([S3.sheet(no,cap)||svg(g,al||cap,vb),cap]),VB='0 0 960 540';
  const sn=k=>ROWS[k].n.split(' · ').pop();
  if(no===1){const c=k=>{const x=rec(k),R0=ROWS[k];return R0.n+' · '+(x.ok?R0.o[x.on]:'—')};
   S(bg({win:true})+person(440,{on:true}),'170 60 540 410',c('neck'));
@@ -383,18 +384,19 @@ function fitAll(){fitBox($('#lbCard .lb-card-b'),$('#lbCard .lb-fit'),.6);fitBox
 function renderScene(){const v=V(),r=R(),s=curStep(),el=$('#lbScene');if(!el)return;NAR=narrow();LEG=[];
  let over='';const pick=s.opts&&!r.done[s.id]&&!fxOn(s.id);
  if(s.vib){if(sounding(s))over+='<div class="lb-cap lb-capon">'+ic('speak')+'소리가 나요</div>';else if(stopped(s))over+='<div class="lb-cap">'+ic('minus')+'소리가 멈췄어요</div>';
-  over+='<button type="button" class="lb-slowb" data-act="slow" data-f="slow" aria-pressed="'+!!UI.slow+'">'+ic('eye')+'천천히 보기</button>'}
+  }
  el.classList.toggle('lb-slowmo',!!(s.vib&&UI.slow));
  if((s.k==='meas'||s.k==='more')&&!AU.ok())over+='<div class="lb-mutebar">'+ic('info')+(AU.fail?'이 기기에서는 소리를 낼 수 없어요 · 그림으로 봐요':'소리 꺼짐 · 그림으로 봐요')+'</div>';
  if(UI.spk)over+='<div class="lb-spkon">'+ic('speak')+'스피커 소리 나는 중</div>';
  if(UI.toast)over+='<div class="lb-toast '+(UI.toastK==='info'?'lb-toast3':'lb-toast2')+'" role="status">'+esc(UI.toast)+'</div>';
- const sv=sceneSVG();NAR=false;set(el,over+sv);
+ const sv=sceneSVG();NAR=false;set(el,over+sv);S3.sync();
  const lg=$('#lbLeg');if(lg)set(lg,LEG.length?LEG.map(x=>'<span class="lb-lg">'+esc(x[1])+'</span>').join(''):'')}
 function notesHTML(s){if(!s.why&&!s.care)return '';const hideWhy=s.k==='more'&&R().more.a==null;let h=hideWhy?'<div class="lb-note lb-know">'+ic('info')+'<div><b>알아 두어요</b>두 가지를 모두 해 보고 골라요.</div></div>':'<div class="lb-note lb-why">'+ic('why')+'<div><b>왜 그렇게 할까요?</b>'+esc(s.why)+'</div></div>';
  if(s.care)h+=s.care[0]==='care'?'<div class="lb-note lb-care">'+ic('care')+'<div><b>조심해요</b>'+esc(s.care[1])+'</div></div>':'<div class="lb-note lb-know">'+ic('info')+'<div><b>알아 두어요</b>'+esc(s.care[1])+'</div></div>';
  return h}
 function stepName(s){return !R().planOk&&s.n0?s.n0:s.n}
 function railHTML(){const v=V(),r=R(),N=v.steps.length;let h='<div class="lb-mtop"><b>'+(r.step+1)+'/'+N+' · '+esc(stepName(stepOf(r.step)))+'</b><span class="lb-mbar" aria-hidden="true">'+v.steps.map((x,i)=>'<i class="'+(i<=r.step?'lb-d':'')+'"></i>').join('')+'</span><button type="button" class="lb-mlist" data-act="rail" data-f="mlist" aria-expanded="'+UI.rail+'">'+ic('list')+'단계 목록</button></div>';
+ {const m=GROUPS.map((t,q)=>{const L=v.steps.map((id,i)=>i).filter(i=>stepOf(i).g===q);return L.length?'<span class="lb-mg'+(stepOf(r.step).g===q?' lb-now':'')+'">'+t+'<span aria-hidden="true">'+L.map(i=>'<i class="'+(i===r.step?'lb-n':i<r.step||isDone(i)&&canGo(i)?'lb-d':'')+'"></i>').join('')+'</span></span>':''}).join('');h=h.replace('<div class="lb-mtop">','<div class="lb-mtop"><span class="lb-mex">실험 '+v.no+'</span>'+m)}
  h+='<div class="lb-rwrap"><p class="lb-rk">실험 '+v.no+'</p><h2>'+esc(v.name)+'</h2><div class="lb-rlist">';
  let g=-1;v.steps.forEach((id,i)=>{const s=stepOf(i);if(s.g!==g){g=s.g;h+='<div class="lb-grp">'+GROUPS[g]+'</div>'}
   const done=isDone(i)&&i!==r.step&&(s.k!=='more'||r.max>i),now=i===r.step,ok=canGo(i);
@@ -432,7 +434,7 @@ function footHTML(v,r,s){const N=v.steps.length;
 
 /* ───────── 실험 고르기 ───────── */
 /* ───────── 오늘의 실험: 탐구 문제 · 이렇게 해요 · 이것을 살펴봐요 (결과는 보여 주지 않음) ───────── */
-function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';
+function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';
  if(k==='neck'){g=bg({win:true})+person(440,{});vb='300 96 330 370'}
  else if(k==='band'){g+=boxBand(480,{});vb='270 250 420 210'}
  else if(k==='fork'){g+=fork(440,290,{})+mallet(300,190,{});vb='230 120 360 330'}
@@ -467,7 +469,7 @@ function lensOf(s,g){const sp=s.spot;if(!sp||!(acted(s)||UI.hold||UI.fx||UI.play
   '<clipPath id="'+id+'"><circle cx="'+lx+'" cy="'+ly+'" r="'+R2+'"/></clipPath><circle cx="'+lx+'" cy="'+ly+'" r="'+(R2+7)+'" fill="var(--w-label)"/>'+
   '<g clip-path="url(#'+id+')"><rect x="'+(lx-R2)+'" y="'+(ly-R2)+'" width="'+2*R2+'" height="'+2*R2+'" fill="var(--w-wall)"/><g transform="translate('+lx+' '+ly+') scale('+z+') translate('+(-x)+' '+(-y)+')">'+g.replace(/ id="[^"]*"/g,'')+'</g></g>'+
   '<circle cx="'+lx+'" cy="'+ly+'" r="'+R2+'" fill="none" stroke="var(--lb-lens)" stroke-width="7"/></g>'}
-function homeArt(no){NAR=true;LEG=[];let g=bg({}),vb='120 70 720 420';
+function homeArt(no){const p3=S3.home(no,'실험 '+no+' 처음 모습');if(p3)return p3;NAR=true;LEG=[];let g=bg({}),vb='120 70 720 420';
  if(no===1)g+=boxBand(330,{})+fork(690,290,{});
  if(no===2)g+=glock(360,{})+meter(730,300,{});
  if(no===3)g+=kalimba(480,{});
@@ -481,8 +483,8 @@ function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fi
  '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 실제로는 숫자가 조금씩 달라요. 소리는 이 자료가 직접 만든 소리예요.</span></p></div>'}
 
 /* ───────── 동작 ───────── */
-function fx(id,ms,after){UI.fx={id,n:++UI.nonce};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
-function doAnim(id,ms){fx(id,ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
+function fx(id,ms,after){UI.fx={id,n:++UI.nonce,ms};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
+function doAnim(id,ms){fx(id,RM&&id!=='kone'?Math.min(ms,120):ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
 function act(a,el){const v=V(),r=R();
  if(a==='prev'){if(r.step>0)go(r.step-1);return}
  if(a==='next'){if(canNext())go(r.step+1);return}
@@ -502,7 +504,7 @@ function act(a,el){const v=V(),r=R();
  if(a==='rail'){UI.rail=!UI.rail;render();return}
  if(a==='slow'){UI.slow=!UI.slow;render();return}}
 function planGood(v,r){return v.plan.rows.filter(x=>x[0]!=='#').every(x=>r.plan[x[0]]===(x[3]?'d':'s'))}
-function kscan(){if(UI.fx)return;const order=[6,5,4,3,2,1,0];UI.fx={id:'kscan',n:++UI.nonce};
+function kscan(){if(UI.fx)return;const order=[6,5,4,3,2,1,0];UI.fx={id:'kscan',n:++UI.nonce,ms:order.length*480+400};
  order.forEach((k,i)=>later(()=>{UI.key=k;AU.tone({f:KF[k],type:'sine',peak:.18,dec:.7});renderScene()},i*480));
  later(()=>{UI.key=null;UI.fx=null;R().done.kscan=true;save();render()},order.length*480+400);render()}
 /* 실험 단계의 행동 */

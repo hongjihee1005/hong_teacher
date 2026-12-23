@@ -37,9 +37,9 @@
 - [ ] life
 - [ ] matter
 - [ ] earth
-- [ ] sound
+- [x] sound
 - [x] germlab
-- [ ] g4magnet
+- [x] g4magnet
 - [ ] g4water
 - [ ] g4land
 - [ ] g4micro

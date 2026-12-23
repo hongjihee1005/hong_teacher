@@ -829,3 +829,5 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
 @keyframes lb-turn{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r1))}}
 .lb-a.lb-a-wob2{transform-box:view-box;transform-origin:0 0;animation-name:lb-wob2;animation-duration:2s;animation-timing-function:ease-in-out}
 @keyframes lb-wob2{0%{transform:rotate(-30deg)}25%{transform:rotate(-140deg)}50%{transform:rotate(-65deg)}72%{transform:rotate(-104deg)}88%{transform:rotate(-86deg)}100%{transform:rotate(-90deg)}}
+/* 휴대폰: 기록 단추 글이 길면 두 줄로(새 디자인의 한 줄 규칙이 좁은 화면까지 걸려 글이 넘치던 것) */
+@media (max-width:820px){html body .lb-app .lb-cells .lb-kseg:not(.lb-kwrap) button{white-space:normal;height:auto;min-height:2.75rem;line-height:1.2;padding:.3rem .25rem;font-size:.94rem}html body .lb-app .lb-cells .lb-cl{white-space:normal;text-align:left}}

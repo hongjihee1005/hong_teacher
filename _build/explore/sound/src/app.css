@@ -717,3 +717,11 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
  .lb-sh-f{break-inside:avoid}
 }
 .lb-shimg .lb-sheet{background:#fff!important}
+
+/* 새 디자인: 소리 상태 글은 입체 화면 왼쪽 위 한 줄(lb-v3cap)로, 천천히 보기는 할 일 단추 옆 */
+.lb-3on>:is(.lb-cap,.lb-mutebar,.lb-spkon){display:none}
+.lb-slowa[aria-pressed="true"]{background:var(--lb-sci)!important;color:var(--lb-onsci)!important}
+@media screen and (min-width:821px){.lb-gp.lb-cur .lb-mrow>.lb-cells.lb-cnt{flex-flow:row nowrap!important;align-items:center!important;flex:0 1 auto!important}.lb-cells.lb-cnt .lb-kseg{flex:0 0 auto!important;flex-direction:row!important}.lb-cells.lb-cnt .lb-kseg button{width:auto!important;padding-inline:.8rem!important;white-space:nowrap!important}.lb-gb:has(.lb-cnt)>.lb-mrow{flex-wrap:nowrap!important}.lb-gb:has(.lb-cnt)>.lb-mrow>.lb-mrh{flex:0 0 auto!important;align-self:center}}
+@media (max-width:820px){.lb-stage .lb-v3cap{top:3.7rem!important}}
+/* 휴대폰: 기록 단추 글이 길면 두 줄로(새 디자인의 한 줄 규칙이 좁은 화면까지 걸려 글이 넘치던 것) */
+@media (max-width:820px){html body .lb-app .lb-cells .lb-kseg:not(.lb-kwrap) button{white-space:normal;height:auto;min-height:2.75rem;line-height:1.2;padding:.3rem .25rem;font-size:.94rem}html body .lb-app .lb-cells .lb-cl{white-space:normal;text-align:left}}
