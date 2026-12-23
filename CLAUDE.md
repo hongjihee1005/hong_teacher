@@ -706,6 +706,14 @@ grade1/ … grade6/
 - **`project/mathplay/`의 index 말고는 직접 고치지 마세요.** 원본 `_build/mathplay/`: 놀이 목록·설명 `build.py`의 `GAMES`, 공통 `cp.js`(섞기·주사위·쪽·인쇄), 놀이 `games/<id>.js`(`window.GAME`), 모양 `play.css`, 그림은 그림 수학 사전의 `figs.js`·`dict.css`(.fd-)를 같이 씀.
   고친 뒤 `python3 _build/mathplay/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 클래스 앞글자 `cp-`·놀이마다 `bg-` `rc-` `pr-` `dm-` `fw-` `bn-` `ar-`.
 
+### 수학 방탈출 3D판 (`project/escape/*-3d.html`, 2026-12-23 선생님 요청 '방탈출 다 이런식으로, 완성될 때마다 반영')
+
+- 지금 3D인 방: 3학년 `library`·`park-mid`·`pirate-mid`·`dino-mid`·`station`, 6학년 `castle`. 나머지 방은 아직 2D이고 하나씩 바꾸는 중. 목록(`project/escape/index.html`)의 카드는 3D판으로 이어지고, **2D판(`<방>.html`)은 지우지 마세요** — 느린 기기에서 3D가 안 열리면 2D판으로 안내하고, '선생님 안내'에도 링크가 있음.
+- **`-3d.html`은 직접 고치지 마세요.** 원본 `_build/escape3d/`: `core3d.js`(three.js 0.188 장면·카메라·크게 보기), `build.py`(2D 엔진 `_build/escape/escape.js`를 문자열로 바꿔 씀 — 2D 엔진을 고치면 3D 빌드도 확인), `rooms/<방>.py`(자료, 2D 방의 수를 바탕으로 셋째 방·등 뒤 단서·마지막 암호를 더함)·`<방>.js`(장면)·`<방>_art.js`(무늬·가방 아이콘), `assets/*.glb`(KayKit 모델, CC0), `voice/`(AI 목소리 녹음, 말이 바뀌면 다시 녹음), `check3d.py`(답 다시 계산 + flow 따라가기).
+- 빌드: `npm i three@0.188 esbuild` 뒤 `NODE_PATH=<node_modules> python3 _build/escape3d/build.py <방> <esbuild 경로>`. '빠짐 0'이면 목소리가 모두 있음. `run_all.py`는 3D판을 빌드하지 않음(node가 필요해서).
+- 자체 화면이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`에서 뺌). 아래에는 '만든 사람: 초등교사 홍지희'만(선생님 요청), 목록으로 가는 단추는 머리에.
+- 정해진 것(선생님 요청): 처음 음량 40·음량 막대, 배경음악 작게, 말소리 또렷하게, 자연스러운 줄바꿈, 방을 한 바퀴 돌아보기, 뒤쪽 배경에 단서 하나, 크게 보기는 평면 그림이 아니라 3D 물건.
+
 ### 기타 › 수학게임 › 수학 방탈출 (`project/escape/`, 2026-10-07 · 방탈출 2 2026-11-26)
 
 - 메뉴 `project/escape/index.html`(손으로 고치는 메뉴, 학년 묶음 세 줄, 카드 이름 끝 '· 쉬움/보통/도전') → 방 30쪽(2026-11-28부터 학년별 — 아래 '학년별로 바꿈'): 옛 묶음 1~2학년 `candy` 과자 가게·`toy` 장난감 공장·`zoo` 동물원 / 3~4학년 `library` 학교 도서관·`space` 우주선(달 가까이에서 지구까지 380000 km, 캡슐 하루 2만 km — 2026-11-27 실제 거리에 맞춤)·`submarine` 잠수함 / 5~6학년 `lab` 과학실·`museum` 수학 박물관·`castle` 수학의 성 + 주제 방 12(아래).

@@ -1,0 +1,106 @@
+"""수학 방탈출 3D판 만들기: 2D 원본(_build/escape)의 문제·엔진을 그대로 읽어 화면 부분만 3D로 바꿔 끼움.
+방마다 rooms/<방>.py(자료·CFG) · rooms/<방>.js(3D 장면) · rooms/<방>_art.js(크게 보기 그림).
+쓰는 법: python3 _build/escape3d/build.py 방[,방…|all] [esbuild 실행 파일] → project/escape/<CFG out>.html"""
+import sys, json, re, base64, subprocess, os, importlib.util
+from pathlib import Path
+H = Path(__file__).resolve().parent; E = H.parent / 'escape'; ROOT = H.parent.parent; sys.dont_write_bytecode = True; sys.path.insert(0, str(E))
+from rooms import ROOMS, ORDER
+rd = lambda f: Path(f).read_text(encoding='utf-8')
+sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines
+IDS = [f.stem for f in sorted((H / 'rooms').glob('*.py'))] if sys.argv[1] == 'all' else sys.argv[1].split(',')
+if len(IDS) > 1: sys.exit(max(subprocess.run([sys.executable, __file__, i, *sys.argv[2:]]).returncode for i in IDS))
+ID = IDS[0]; sp = importlib.util.spec_from_file_location('room3d', H / 'rooms' / (ID + '.py')); room3d = importlib.util.module_from_spec(sp); sp.loader.exec_module(room3d)
+r, K = room3d.R, room3d.CFG; print(ID, '자물쇠·장치', check3d.check(r)[0])
+def strip(o):
+    o = dict(o)
+    if 'lock' in o: o['lock'] = {k: v for k, v in o['lock'].items() if k != 'chk'}
+    return o
+keys = 'title intro outro items flow story mission dialog outro_dialog combine'.split()
+data = dict(id=K['id'], idx=ORDER.index(K['base']), g=K['g'], **{k: r[k] for k in keys}, scenes=[dict(s, objs=[strip(o) for o in s['objs']]) for s in r['scenes']])
+s = rd(E / 'escape.js')
+def sub(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:90]); s = s.replace(a, b)
+def cut(a, z, b):
+    """a로 시작해 z 바로 앞까지를 b로"""
+    global s
+    assert s.count(a) == 1, a[:80]; i = s.index(a); j = s.index(z, i); s = s[:i] + b + s[j:]
+# 놀이 화면: SVG 방 → 3D 칸 + 누를 수 있는 표시
+cut("<svg class=\"es-scene\" viewBox=\"0 0 1000 560\"", "<p class=\"es-say\"", """<div class="es-scene es-3d" role="group" aria-label="' + esc(S.nm) + '">' + S.objs.filter(function (o) { return !o.in && vis(o) }).map(function (o) {
+      var c = st.shown[o.id] || first ? '' : ' es-appear'; st.shown[o.id] = 1; return '<div class="es-obj v3-pin' + c + (ok(o) && (o.lock || o.need) ? ' es-done' : '') + '" data-o="' + o.id + '" tabindex="0" role="button" aria-label="' + esc(o.nm) + '"><i></i><span>' + esc(o.nm) + '</span></div>' }).join('') + '</div>""")
+sub("host.innerHTML = h; api.bar(top); timer();", "host.innerHTML = h; api.bar(top); timer(); V3.attach(host.querySelector('.es-3d'), 'play'); V3.sync(st.scene, function (id) { var o = OBJ[id]; return !!(o.lock || o.need) && ok(o) }, function (id) { return vis(OBJ[id]) }); if (!st.open) V3.home();")
+# 물건 누르기: 다가간 뒤 크게 보기
+sub("sfx('tap'); openObj(o.id); return }\n    if (!b)", "sfx('tap'); if (V3.wait) return; V3.wait = 1; V3.focus(o.id, function () { V3.wait = 0; if (st.t0 && !st.done && OBJ[o.id].scene === st.scene) openObj(o.id) }); return }\n    if (!b)")
+sub("m.innerHTML = '' } st.open = null; draw() }", "m.innerHTML = '' } st.open = null; V3.home(); draw() }")
+# 열림·이동
+sub("fx('unlock', jo(o.nm, '이', '가') + ' 열렸어요!', function () { st.fresh = k;", "V3.opened(k, jo(o.nm, '이', '가') + ' 열렸어요!', true, function () { st.fresh = k;")
+sub("fx('unlock', jo(it.nm, '을', '를') + ' 썼어요!', function () {", "V3.opened(k, jo(it.nm, '을', '를') + ' 썼어요!', ok(o), function () {")
+sub("return fx('door', '밖으로!', win)", "return V3.travel('exit', '밖으로!', true, win)")
+sub("return fx('door', SCN[to].nm, function () { st.scene = to; st.open = null; draw() })", "return V3.travel(st.open, SCN[to].nm, false, function () { st.scene = to; st.open = null; draw() })")
+sub("if (b.dataset.sc) { st.scene = b.dataset.sc; st.open = null; st.sel = null; return draw() }", "if (b.dataset.sc) { var ts = b.dataset.sc; if (ts === st.scene || V3.wait) return; V3.wait = 1; sfx('door'); return V3.travel(null, SCN[ts].nm, false, function () { V3.wait = 0; st.scene = ts; st.open = null; st.sel = null; draw() }) }")
+# 이야기·시작·탈출 화면
+cut("host.innerHTML = '<div class=\"es-story\">", "      + '<div class=\"es-sub\"", "host.innerHTML = '<div class=\"es-story\"><div class=\"es-stg\"><div class=\"es-3d\"></div><svg class=\"es-stsv\"></svg>'\n")
+sub("api.bar('');\n    IN = {", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'story');\n    IN = {")
+sub("{ IN.slammed = 1; sv.classList.add('es-slammed'); sfx('slam') }", "{ IN.slammed = 1; sfx('slam'); V3.talk('nar', ''); V3.slam() } else V3.talk(ln.w, ln.t);")
+sub("quiet = function () {", "quiet = function () { V3.quiet();")
+sub("""'<section class="es-mission" aria-label="미션"><span class="es-mc es-mc-l">' + CAST.full('tori', 'wow') + '</span>""", """'<section class="es-mission" aria-label="미션"><div class="es-3d"></div>""")
+sub("""'</div><span class="es-mc es-mc-r">' + CAST.full('momo', 'base') + '</span></section>'""", "'</div></section>'")
+sub("이야기 보고 시작하기</button></div>';\n    api.bar('');", "이야기 보고 시작하기</button></div>';\n    api.bar(''); V3.attach(host.querySelector('.es-3d'), 'start');")
+sub("""<div class="es-whead"><span class="es-wc es-wc-tori">' + CAST.full('tori', 'joy') + '</span>""", """<div class="v3-winh"><div class="es-3d"></div>""")
+sub("""</p></div><span class="es-wc es-wc-momo">' + CAST.full('momo', 'joy') + '</span></div>'""", "</p></div></div>'")
+sub("api.bar(''); sfx('win'); confetti();", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'win'); sfx('win');")
+# 친구가 말할 때 3D 고개 움직임
+sub("function paintBud() {", "function paintBud() { V3.say(BUD && BUD.talk ? BUD.w : null);")
+# confirm() 대신 화면 안 물음
+sub("if (confirm('처음부터 다시 할까요? 지금 결과 화면은 사라져요.')) reset(); return", "return ask('처음부터 다시 할까요? 지금 결과 화면은 사라져요.', function () { reset() })")
+sub("if (!st.ans[o2.id] && !confirm('정답을 볼까요? 정답을 보면 힌트 3번으로 세어요.')) return;\n", "if (!st.ans[o2.id] && !b.dataset.sure) return ask('정답을 볼까요? 정답을 보면 힌트 3번으로 세어요.', function () { b.dataset.sure = 1; b.click() });\n")
+sub("  /* 누르기 */\n", """  function ask(t, yes) { var d = document.createElement('div'); d.className = 'v3-ask'; d.setAttribute('role', 'dialog'); d.innerHTML = '<div><p>' + t + '</p><div class="tl-row"><button type="button" class="tl-btn tl-go">네</button><button type="button" class="tl-btn">아니요</button></div></div>'; root.appendChild(d); var B = d.querySelectorAll('button'); B[0].focus(); d.onclick = function (e) { e.stopPropagation(); if (e.target === B[0]) { d.remove(); yes() } else if (e.target === B[1] || e.target === d) d.remove() } }
+  /* 누르기 */
+""")
+assert 'confirm(' not in s and 'CAST.full' not in s, [m.group(0) for m in re.finditer(r'.{40}(confirm\(|CAST\.full).{30}', s)]
+s = re.sub(r"document\.getElementById\('esPrint'\)\.onclick", "(document.getElementById('esPrint') || {}).onclick", s)
+# 소리: 공통 출구로 모아 키우고, 목소리가 없으면 또르르 말소리
+sub("g.connect(a.destination)", "g.connect(SND3.bus(a))", 2)
+sub("if (AC.state === 'suspended') AC.resume(); return AC", "if (AC.state !== 'running') AC.resume(); SND3.bus(AC); return AC")
+sub("snd = !snd; try", "snd = !snd; if (snd) ac(); SND3.set(snd); try")
+sub("function hush() {", "function hush() { SND3.hush();")
+sub("    if (spoke) IN.to2 = setTimeout(go, (len * .25 + 6) * 1000);", "    if (spoke) IN.to2 = setTimeout(go, (len * .25 + 6) * 1000); else if (snd) SND3.say(ln.w, Math.round(len * 34 / 88));")
+sub("    if (!spoke) setTimeout(end,", "    if (!spoke && snd) SND3.say(who, Math.min(9, Math.round(len / 3)));\n    if (!spoke) setTimeout(end,")
+sub("reset(true);\n};", "SND3.set(snd); reset(true);\n};")
+sub("lim = (R.g || 3) <= 2 ? 30 : 20,", "lim = 40,"); sub("[0, 15, 20, 25, 30, 40].map", "[0, 20, 30, 40, 50, 60].map")
+s, nu = re.subn(r"u\.lang = 'ko-KR';", "u.lang = 'ko-KR'; u.volume = SND3.tts(); u.addEventListener('start', function () { SND3.duck(1) }); ['end', 'error'].forEach(function (k) { u.addEventListener(k, function () { SND3.duck(0) }) });", s); assert nu == 2, nu
+# 친구·해설 목소리: 녹음이 있으면 녹음, 없으면 기기 음성, 그것도 없으면 또르르
+sub("    if (!snd || !SS || !KOV || (UREAD && SS.speaking) || (game && !fv)) return false;", "    if (!snd || (UREAD && SS && SS.speaking) || (game && !fv)) return false;\n    if (SND3.play(who, plainTxt(html), cb)) return true;\n    if (!SS || !KOV) return false;")
+sub("fv = false; try { fv = localStorage.getItem(FVK) === '1' }", "fv = true; try { fv = localStorage.getItem(FVK) !== '0' }")
+sub("(KOV ? fvBtn() : '')", "fvBtn()")
+VOICE = {}
+for f in sorted((H / 'voice').glob('*.mp3')): VOICE[json.loads(f.with_suffix('.json').read_text(encoding='utf-8'))[0]] = f
+WANT = lines.lines(r); miss = [t for k, t in WANT.items() if k not in VOICE]; print('목소리', len(WANT) - len(miss), '빠짐', len(miss), miss[:3]); VOICE = {k: base64.b64encode(f.read_bytes()).decode() for k, f in VOICE.items() if k in WANT}
+# 모양 글자 뒤의 조사·괄호가 떨어지지 않게, '힌트 1'은 따로 한 줄
+sub("i + 4))) ? v : shp(v) });", r"""i + 4))) ? v : shp(v) }).replace(/([("“]*)(<svg class="es-shp"[\s\S]*?<\/svg>)([^\s<]*)/g, '<span class="es-nw">$1$2$3</span>');""")
+sub("'<p>힌트 ' + (i + 1) + '. ' + frac(t)", "'<p><b class=\"v3-hn\">힌트 ' + (i + 1) + '</b>' + frac(t)")
+# 줄바꿈: 말덩이 묶기는 wrapko.py가 하므로 '마지막 낱말 붙이기'는 끔
+wrapko.room(data)
+sub("  function nob(root) {\n", "  function nob(root) { return;\n")
+sub("function glue(t) { t = String(t);", "function glue(t) { return String(t);")
+# 크게 보기: 평면 그림 대신 방 안의 3D 물건을 가까이서 비춤(core3d.js의 big). 다른 그림(지도·판)은 책상 위 종이로
+sub("function fig(f) { if (!f) return ''; var w = f.w || 300, h = f.h || 200; return '<svg", """function at3(o) { return esc(JSON.stringify(o)).replace(/'/g, '&#39;') }
+  function sheet3(o) { return { f: { art: o.art, w: o.w || 300, h: o.h || 200, p: o.p || {}, open: o.open } } }
+  function kid3(k) { var o = OBJ[k.in]; return { id: k.id, x: k.x, y: k.y, w: k.w, h: k.h, pw: o.w, ph: o.h } }
+  function cam3(o) { return !o.in ? { id: o.id } : o.art === 'scrap' ? sheet3({ art: o.art, w: o.w, h: o.h, p: o.p }) : { id: o.in, kid: kid3(o) } }
+  function pic3(c) { return '<img class="es-fig v3-ph" alt="단서 그림" data-c="' + at3(c) + '">' }
+  function fig(f) { return f ? pic3(sheet3(f)) : ''; var w = f.w || 300, h = f.h || 200; return '<svg""")
+cut("""<svg viewBox="-20 -30 ' + (BW + 40)""", """</div>' + (kids.length ? '<p class="es-peek">""", """<div class="v3-big" role="group" aria-label="' + esc(o.nm) + ' 크게 보기" data-c="' + at3(cam3(o)) + '"><canvas width="8" height="6"></canvas>' + kids.map(function (k) { return '<div class="es-obj es-spot v3-kid' + (st.seen[k.id] ? '' : ' es-new') + '" data-o="' + k.id + '" data-k="' + at3(kid3(k)) + '" tabindex="0" role="button" aria-label="' + esc(k.nm) + '"><i></i></div>' }).join('') + '</div>""")
+sub("bigArt = bf ? A[bf.art](BW, BH, bf.p || {}, bf.open) : A[o.art](o.w, o.h, o.p || {}, op);", "bigArt;")
+sub("note(o.nm, '<p>' + frac(o.look) + '</p>' + fig(o.lookFig)) }", "note(o.nm, '<p>' + frac(o.look) + '</p>' + (o.lookFig && o.lookFig.art !== o.art ? fig(o.lookFig) : pic3(cam3(o)))) }")
+# 3D 코드 묶기
+es = sys.argv[2] if len(sys.argv) > 2 else 'esbuild'
+view = subprocess.run([es, str(H / 'rooms' / (ID + '.js')), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
+if view.returncode: sys.exit(view.stderr)
+rep = {'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': rd(H.parent / 'mathtools/page.css').replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(E / 'escape.css')), 'CSS3': rd(H / 'view3d.css') + K.get('css', ''), 'N': str(sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))),
+       'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'ART': rd(E / 'art.js') + ''.join(rd(E / f) for f in K.get('arts', [])) + rd(H / 'rooms' / (ID + '_art.js')), 'CAST': rd(H / 'sound3d.js') + rd(H / 'cast3d.js'), 'TOOL': s, 'VIEW': view.stdout.replace('</script', '<\\/script'),
+       'ASSETS': json.dumps({n: base64.b64encode((H / 'assets' / (f + '.glb')).read_bytes()).decode() for n, f in [('env', K['env'])] + [(c, c) for c in K['chars']]})}
+out = ROOT / 'project/escape' / (K['out'] + '.html')
+pg = rd(H / 'page.html')
+for a, b in dict(TITLE=K['title'], DESC=K['desc'], G=str(K['g']), LOAD=K['load'], BASE=K['base'], BOARD=K['board']).items(): pg = pg.replace('{' + a + '}', b)
+out.write_text(re.sub(r'\{([A-Z0-9]+)\}', lambda m: rep.get(m.group(1), m.group(0)), wrapko.page(pg)), encoding='utf-8'); print(out, out.stat().st_size // 1024, 'KB')
