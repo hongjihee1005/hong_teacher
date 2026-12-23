@@ -226,6 +226,64 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 .ls-vid video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:16/9;margin:6px auto 0;border-radius:10px;background:#F7F5F0}
 .ls-vidcap{margin:8px 0 2px;text-align:center;color:var(--soft);font-size:14px}
 @media print{.ls-vid{display:none}}
+
+/* ===== 작게·두 칸(2026-12-23 선생님: 메뉴가 필요 이상으로 큼 → 왼쪽 좁은 칸(추천 방법·사용법 영상), 오른쪽 다른 방법/포스트잇) ===== */
+html:not(#q1):not(#q2):not(#q3) body main{max-width:1080px!important}
+html:not(#q1):not(#q2):not(#q3) body main>h1{font-size:28px!important;line-height:1.25!important;margin:0 0 4px!important;display:flex!important;align-items:center;gap:12px}
+html:not(#q1):not(#q2):not(#q3) body main>h1>.hj-ei{flex:none;width:38px!important;height:38px!important;border-radius:10px!important}
+html:not(#q1):not(#q2):not(#q3) body main>p.sub{font-size:15px!important;margin:0 0 14px!important;color:var(--soft)!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-other{margin:0 0 18px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-other a,html:not(#q1):not(#q2):not(#q3) body main .ls-other b{font-size:14px!important;padding:6px 12px!important}
+html:not(#q1):not(#q2):not(#q3) body main .lt-card{padding:18px 20px!important;border-radius:14px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead{margin:0 0 12px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead h2{font-size:17px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead .lt-btn{min-height:34px!important;font-size:14px!important;padding:0 14px!important;border-radius:8px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead .ls-state{font-size:13px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead .ls-state::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#B8BEC8;margin-right:6px;vertical-align:1px}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead .ls-state.on::before{background:var(--ok,#18A558)}
+html:not(#q1):not(#q2):not(#q3) body main .ls-fl,html:not(#q1):not(#q2):not(#q3) body main .ls-keys{font-size:15px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-flow small,html:not(#q1):not(#q2):not(#q3) body main .ls-tile small{font-size:13px!important;font-weight:500!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-keys kbd{font-size:13px!important;padding:1px 6px!important;border-bottom-width:2px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-tip{font-size:13.5px!important;line-height:1.6!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-alth{font-size:14px!important;margin:22px 0 8px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-tile{font-size:15px!important;padding:12px 14px!important;flex-direction:row!important;align-items:center!important;gap:12px!important;border-radius:12px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+html:not(#q1):not(#q2):not(#q3) body main .ls-tt b{font-size:15px;font-weight:700}
+html:not(#q1):not(#q2):not(#q3) body main .ls-ti{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 9%,var(--paper));color:var(--acc)}
+html:not(#q1):not(#q2):not(#q3) body main .ls-more,html:not(#q1):not(#q2):not(#q3) body main .ls-vid{padding:10px 16px!important;border-radius:12px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-more summary,html:not(#q1):not(#q2):not(#q3) body main .ls-vid summary{font-size:14px!important}
+html:not(#q1):not(#q2):not(#q3) body main .lt-note{font-size:14px!important}
+html:not(#q1):not(#q2):not(#q3) body .hjfoot,html:not(#q1):not(#q2):not(#q3) body footer{font-size:13px!important}
+html:not(#q1):not(#q2):not(#q3) body main>h1>.hj-ei{margin:0!important;display:grid!important;place-items:center}
+html:not(#q1):not(#q2):not(#q3) body main>h1>.hj-ei svg{width:21px!important;height:21px!important}
+html:not(#q1):not(#q2):not(#q3) body main .pb-tips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--soft)}
+html:not(#q1):not(#q2):not(#q3) body main .pb-tips b{color:var(--ink);font-weight:700;margin-right:4px}
+html:not(#q1):not(#q2):not(#q3) body main .pb-hd h2{font-size:17px!important}
+html:not(#q1):not(#q2):not(#q3) body main .pb-hd .lt-btn{min-height:36px!important;font-size:14px!important;padding:0 14px!important;border-radius:8px!important}
+html:not(#q1):not(#q2):not(#q3) body main .pb-tbtn{font-size:14px!important;min-height:36px!important}
+html:not(#q1):not(#q2):not(#q3) body main{max-width:1240px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-cols{display:block}
+html:not(#q1):not(#q2):not(#q3) body main .ls-l>*+*,html:not(#q1):not(#q2):not(#q3) body main .ls-r>*+*{margin-top:12px}
+html:not(#q1):not(#q2):not(#q3) body main .ls-vid{margin:12px 0 0!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-flow{grid-template-columns:1fr!important;gap:6px!important;margin:0 0 12px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-flow li{padding:10px 12px 10px 44px!important;border-radius:10px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-flow li+li::before{display:none!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-n{left:12px!important;top:10px!important;width:22px!important;height:22px!important;font-size:12px!important;border-width:1.5px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hero>.ls-tip{font-size:13px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-r>.ls-alth{margin:0 0 8px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-r .ls-alt{gap:8px!important;margin-bottom:0!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-r .ls-pane,html:not(#q1):not(#q2):not(#q3) body main .ls-r .lt-msg{margin-top:10px!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-r .lt-msg:empty{display:none}
+html:not(#q1):not(#q2):not(#q3) body main .ls-more{margin-top:16px!important}
+@media (max-width:999px){html:not(#q1):not(#q2):not(#q3) body main .ls-r{margin-top:22px}}
+@media (min-width:1000px){
+html:not(#q1):not(#q2):not(#q3) body main .ls-cols{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead{flex-wrap:wrap!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead h2{flex:1 1 100%}
+html:not(#q1):not(#q2):not(#q3) body main .ls-hhead .ls-onrow{margin-left:0!important}
+html:not(#q1):not(#q2):not(#q3) body main .ls-r .ls-alt{grid-template-columns:1fr!important}
+html:not(#q1):not(#q2):not(#q3) body main .pb-hold{height:clamp(420px,calc(100vh - 330px),720px)!important}
+}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2676,6 +2734,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <h1>📸 화면 캡처</h1>
 <p class="sub">Win+Shift+S로 어느 화면이든 끌어서 찍고 이 창으로 돌아오면, 찍은 그림에 바로 글자를 적거나 펜·화살표로 표시할 수 있어요.</p>
 <nav class="ls-other" aria-label="다른 교실 도구"><b aria-current="page">📸 화면 캡처</b><a href="zoom.html">🔍 부분 확대</a><a href="pin.html">📌 화면 띄워 두기</a><a href="postit.html">📝 포스트잇 보드</a></nav>
+<div class="ls-cols"><div class="ls-l">
 <section class="lt-card ls-hero">
 <div class="ls-hhead"><h2><span class="ls-rec">추천</span>Win+Shift+S로 찍어 글자 적기</h2><div class="ls-onrow"><span class="ls-state" id="lsClipSt">꺼져 있어요</span><button class="lt-btn go" type="button" id="lsClipOn">✅ 켜기</button></div></div>
 <ol class="ls-flow">
@@ -2683,13 +2742,14 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <li><b class="ls-n">2</b><span class="ls-fl">끌어서 고르기</span><small>찍을 부분을 네모로</small></li>
 <li><b class="ls-n">3</b><span class="ls-fl">이 창으로 돌아오기</span><small>글자·그리기 화면이 저절로 열려요</small></li>
 </ol>
-<p class="ls-tip">처음 한 번만 오른쪽 위 '켜기'를 누르고 브라우저가 물으면 '허용'을 누르세요. 이 쪽은 열어 두세요(다른 탭 뒤에 있어도 돼요). 크롬북은 <b>Ctrl+Shift+창 보기 키</b>.</p>
+<p class="ls-tip">처음 한 번만 위 '켜기'를 누르고 브라우저가 물으면 '허용'을 누르세요. 이 쪽은 열어 두세요(다른 탭 뒤에 있어도 돼요). 크롬북은 <b>Ctrl+Shift+창 보기 키</b>.</p>
 </section>
+<details class="ls-more ls-vid"><summary>🎬 사용법 영상 보기 (51초)</summary><video controls preload="none" playsinline width="1280" height="720" poster="media/capture.jpg"><source src="media/capture.mp4" type="video/mp4"></video><p class="ls-vidcap">실제 이 쪽을 눌러 가며 찍은 영상이에요. 수업 화면은 예시예요.</p></details>
+</div><div class="ls-r">
 <section class="lt-card ls-ready" id="lsReady" hidden aria-live="polite">
 <h2>📌 방금 찍은 그림</h2>
 <div class="ls-rbox"><canvas id="lsRc"></canvas><div class="ls-rbtns"><button class="lt-btn go ls-big" type="button" id="lsRPin">📌 맨 위에 띄우기</button><button class="lt-btn" type="button" id="lsREd">✏️ 먼저 글자 적기</button><button class="lt-btn" type="button" id="lsRX">✕ 지우기</button><p class="ls-tip">누르면 다른 프로그램을 열어도 늘 맨 위에 떠 있는 작은 창이 돼요.</p></div></div>
 </section>
-<details class="ls-more ls-vid"><summary>🎬 사용법 영상 보기 (51초)</summary><video controls preload="none" playsinline width="1280" height="720" poster="media/capture.jpg"><source src="media/capture.mp4" type="video/mp4"></video><p class="ls-vidcap">실제 이 쪽을 눌러 가며 찍은 영상이에요. 수업 화면은 예시예요.</p></details>
 <h2 class="ls-alth">다른 방법</h2>
 <div class="ls-alt" role="tablist">
 <button class="ls-tile" type="button" data-pane="share" aria-expanded="false"><span class="ls-ti" aria-hidden="true">🖥️</span><span class="ls-tt"><b>브라우저로 골라 찍기</b><small>프로그램 창을 골라 바로 끌기</small></span></button>
@@ -2708,6 +2768,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="ls-drop" id="lsDrop" tabindex="0">여기를 누르고 <b>Ctrl+V</b>로 붙여 넣거나, 그림 파일을 끌어 놓으세요.<br><button class="lt-btn" type="button" id="lsFileB">🖼️ 그림 파일 고르기</button><input type="file" id="lsFile" accept="image/*" hidden></div>
 </section>
 <p class="lt-msg" id="lsMsg" role="status"></p>
+</div></div>
 <details class="ls-more"><summary>알아 두기</summary><ul class="lt-note">
 <li>끌어서 고른 부분은 놓는 순간 캡처되어 저절로 복사돼요. 한글·PPT·패들렛 등에 바로 Ctrl+V로 붙여 넣을 수 있어요.</li><li>캡처하면 글자·그리기 화면이 열려요. 글자(누른 곳에 적기)·펜·형광펜·네모·화살표, 색 6가지, 크기 3가지, 되돌리기가 있어요. 적은 뒤 '그림 복사'·'그림 저장'을 누르면 적은 것까지 함께 담겨요.</li>
 <li>찍은 화면은 이 기기 안에서만 다뤄요. 어디로도 보내지 않고, 저장하지 않으면 쪽을 닫을 때 사라져요.</li>
