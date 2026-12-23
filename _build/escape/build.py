@@ -223,7 +223,8 @@ def build_board():
     out.write_text(s, encoding='utf-8'); return True
 
 # 3D판(<방>-3d.html)이 있으면 카드를 3D판으로 잇는다(2026-12-23). 3D판에서 이야기가 달라진 방만 소개 글을 따로 적음
-INTRO3 = {'station': '별빛호를 기다리다 깜빡 잠든 사이 기차역 문이 모두 잠겼어요! 승강장·대합실·기관실을 돌아보며 단서를 모아 별빛호에 올라타요.'}
+INTRO3 = {'station': '별빛호를 기다리다 깜빡 잠든 사이 기차역 문이 모두 잠겼어요! 승강장·대합실·기관실을 돌아보며 단서를 모아 별빛호에 올라타요.',
+          'submarine': '깊은 바닷속을 탐사하던 잠수함에 경보가 울리고 문이 모두 잠겼어요! 조타실·기관실·장비실을 돌아보며 단서를 모아 탈출 해치를 열어요.'}
 def build_menu():
     """메뉴 project/escape/index.html의 방 카드 묶음(<!--esc-rooms-->…)을 학년별(1~6학년)로 다시 씀 — 학년은 rec의 '추천 N학년'. 고친 뒤 apply_theme.py"""
     p = OUT / 'index.html'; s = p.read_text(encoding='utf-8')

@@ -1,0 +1,53 @@
+/* 여러 방이 함께 쓰는 물건 부품(문·상자·단추·칠판·꾸밈). core3d.js 위에서 씀 */
+import * as THREE from 'three';
+import { paper, txt, tag, beam, lidbox, keypad, cabinet, shell, glow, mat, mesh, artTex, canTex, plane, framed, sign, obj, add, HEX, STEEL, BZ, objs, rbox, cyl } from './core3d.js';
+export const PI = Math.PI, ball = (r, m, x = 0, y = 0, z = 0) => mesh(new THREE.SphereGeometry(r, 20, 14), m, x, y, z), lit = (c, i = .3) => new THREE.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: i }), lamp = c => new THREE.MeshBasicMaterial({ color: c });
+export const G = (...m) => { const g = new THREE.Group(); m.length && g.add(...m); return g }, at = (o, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; return o }, rot = (o, x, y = 0, z = 0) => { o.rotation.set(x, y, z); return o };
+export const rn = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v) };
+export const dark = (c, k = .7) => new THREE.Color(c).multiplyScalar(k).getHex();
+export const cone = (g, c, s, x, y, z) => { const q = glow(c, s, 0); q.position.set(x, y, z); g.add(q); return q };
+/* 납작한 모양: 점 목록이나 Shape → 두께 있는 판 */
+export const slab = (s, d, m, x = 0, y = 0, z = 0) => { if (Array.isArray(s)) { const q = new THREE.Shape(); s.forEach((p, i) => q[i ? 'lineTo' : 'moveTo'](...p)); s = q } return mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 20 }), m, x, y, z) };
+export function star(R = .2, c = 0x5b8def, d = .3, k = .45) { const p = []; for (let i = 0; i < 10; i++) { const a = i * PI / 5, r = i % 2 ? R * k : R; p.push([Math.sin(a) * r, Math.cos(a) * r]) } return slab(p, R * d, mat(c, .45, 0, .1)) }
+/* 양옆으로 열리는 문 */
+export function slide(w, h, col, t, T = mat(0x9aa6bd, .4, .25), band = 0xf2c230) {
+  const g = new THREE.Group(), ib = new THREE.MeshBasicMaterial({ color: 0x10152a }), ip = new THREE.Mesh(new THREE.PlaneGeometry(w, h), ib); ip.position.set(0, h / 2, .19); g.add(ip, mesh(rbox(.34, h + .3, .6, .1), T, -w / 2 - .12, h / 2, .2), mesh(rbox(.34, h + .3, .6, .1), T, w / 2 + .12, h / 2, .2), mesh(rbox(w + .58, .36, .66, .1), T, 0, h + .16, .2));
+  const D = [-1, 1].map(s => { const d = G(mesh(rbox(w / 2 - .02, h - .04, .16, .04), mat(col, .45, .1), 0, h / 2, .28), mesh(rbox(w / 2 - .34, h * .3, .06, .04), mat(0x18203c, .4), 0, h * .68, .37), mesh(rbox(w / 2 - .3, .1, .06, .02), mat(band, .5), 0, h * .34, .37), mesh(rbox(w / 2 - .3, .1, .06, .02), mat(band, .5), 0, h * .26, .37)); d.position.x = s * w / 4; g.add(d); return [d, s] });
+  let sg = null; if (t) { sg = sign(t, 1.5); sg.position.set(0, h + .66, .3); g.add(sg) } return { g, ib, sg, open: (k, c = 0xcfe4ff) => { D.forEach(([d, s]) => { d.position.x = s * (w / 4 + k * w * .44); d.scale.x = 1 - k * .75 }); ib.color.set(0x10152a).lerp(new THREE.Color(c), k) } } }
+/* 카드 대는 곳: set(k)로 빨강→초록 */
+export function reader(c = 0x3b6fd6) { const l = lit(0xe5534b, .9), g = G(mesh(rbox(.4, .56, .16, .05), mat(0x232a40, .5)), mesh(rbox(.26, .06, .18, .01), mat(0x0a0e1c, 1), 0, -.08, .02), ball(.055, l, 0, .16, .09)), d = mesh(rbox(.26, .34, .03, .01), mat(c, .5), 0, -.05, .12); g.add(d); return { g, set: k => { l.color.set(k > .5 ? 0x3da35d : 0xe5534b); l.emissive.copy(l.color); d.visible = k > .02 } } }
+/* 단추 판: 모양·화살표·색 */
+export const pads = (list, s = .24, bg = 0x232a40) => { const n = list.length, g = G(mesh(rbox(n * s * 1.28 + .1, s + .12, .08, .04), mat(bg, .5))); list.forEach((q, i) => { const t = tag(q, s, s, 44); t.position.set((i - (n - 1) / 2) * s * 1.28, 0, .06); g.add(t) }); return g };
+export const hues = (R = .09, w = 1.16) => { const m = ['빨강', '노랑', '초록', '파랑'].map(c => lit(HEX[c])), g = G(mesh(rbox(w, .32, .08, .04), mat(0x232a40, .5)), ...m.map((q, i) => ball(R, q, (i - 1.5) * w * .225, 0, .06))); return { g, set: k => m.forEach(q => q.emissiveIntensity = .3 + k * .7) } };
+/* 뚜껑 상자: 자물쇠 단추·띠·안쪽 무늬·빛. put = 떠오를 물건 */
+export function chest(w, h, d, c, c2, pad, o = {}) {
+  const b = lidbox(w, h, d, mat(c, .5), mat(c2, .5)); pad.position.set(0, h / 2, d / 2 + .03); b.g.add(pad); const T = o.trim || mat(0x9aa6bd, .4, .25); [-w * .42, w * .42].forEach(x => b.g.add(mesh(rbox(.13, h + .04, d + .05, .03), T, x, h / 2, 0))); if (o.seal) { o.seal.rotation.x = PI / 2; o.seal.position.set(-w * .28, -.07, d * .52); b.lid.add(o.seal) }
+  const g = cone(b.g, o.glow || 0xffe1a0, 3, 0, h + .4, .2), P = o.put || []; P.forEach(q => b.g.add(q)); b.set = k => { b.lid.rotation.x = -k * 1.8; P.forEach((q, i) => { q.visible = k > .12; q.position.set((i - (P.length - 1) / 2) * .7 + (o.dx == null ? .15 : o.dx), h * .8 + k * .6, .1) }); g.material.opacity = k * .5 }; return b }
+/* 벽에 거는 그림판 */
+export const wallArt = (r, P, id, w, h, x, y, k = 4) => { const g = framed(w, h, artTex(P[id].art, P[id].w, P[id].h, P[id].p, k)); g.position.set(x, y, -4.86); return obj(r, id, g, [x, y, -4.7], Math.max(3.9, w * 1.25), [[x - 1.7, -1.5], [x + 1.7, -1.5]]) };
+/* 뒤쪽 큰 판(가운데 0,0) */
+export const bigboard = (w, h, title, c = 0x1b2548, T = mat(0x9aa6bd, .4, .25)) => { const g = G(mesh(rbox(w + .4, h + .4, .2, .1), T), mesh(rbox(w, h, .22, .06), mat(c, .7), 0, 0, .02)); if (title) { const s = sign(title, Math.max(2, title.length * .4)); s.position.set(0, h / 2 + .38, .14); g.add(s) } return g };
+export const rear = (r, id, g, y = 3.55, d = 7.4, pinY = 1.55, z = BZ - .18) => { g.position.set(0, y, z); g.rotation.y = PI; const o = obj(r, id, g, [0, y + .05, z - .2], d, [[-4.2, 9.8], [4.2, 9.8]]); o.f = PI; o.pin = new THREE.Vector3(0, pinY, z - .4); return o };
+/* 두꺼비집: 불 켜기 */
+export function fusebox(r, LT, on = {}) {
+  const fb = new THREE.Group(), hd = new THREE.Group(), lm = lit(0x7cf29b, 0), D = mat(0x2b3040, .7); lm.color.set(0x7a3030); fb.add(mesh(rbox(1.35, 1.75, .22, .06), mat(0x9aa4b4, .5, .2)), mesh(rbox(1.15, 1.55, .26, .04), mat(0x5e687c, .6))); let mf; [-.34, 0, .34].forEach((x, i) => { fb.add(mesh(rbox(.26, .62, .08, .03), D, x, .38, .13)); const f = mesh(cyl(.08, .08, .44, 14), mat(0xffd27a, .4, 0, .3), x, .38, .2); fb.add(f); if (i === 1) mf = f }); fb.add(mesh(rbox(.72, .56, .1, .03), D, 0, -.38, .13)); hd.position.set(0, -.38, .18); hd.add(mesh(rbox(.16, .46, .16, .04), mat(0xe5534b, .4), 0, .2, .06)); fb.add(hd, ball(.06, lm, .26, -.2, .2)); const L = lights(r, LT, on);
+  return { g: fb, set: k => { mf.visible = k > .02; hd.rotation.x = PI - k * PI; lm.emissiveIntensity = k * 1.4; L(k) } } }
+/* 깜깜한 방 불 켜기: 방 처음에 r.light·r.pool을 정한 뒤 씀 */
+export const lights = (r, LT, o = {}) => { const a = LT.hi, b = LT.ki, c = r.pool.i; return k => { LT.hi = a + k * (o.hi || .8); LT.ki = b + k * (o.ki || 1.1); r.pool.i = c + k * (o.pi || 14) } };
+/* 바닥 타일 */
+export const tiles = (r, W, cs, line, n = 5.6, rough = .6) => { const x = canTex(512, 512, c => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = cs[(i * 2 + j) % cs.length]; c.fillRect(i * 128, j * 128, 128, 128); if (line) { c.strokeStyle = line; c.lineWidth = 5; c.strokeRect(i * 128, j * 128, 128, 128) } } }); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(W / n, 20 / n); const f = new THREE.Mesh(new THREE.PlaneGeometry(W, 20), new THREE.MeshStandardMaterial({ map: x, roughness: rough })); f.rotation.x = -PI / 2; f.position.set(0, .06, 5); f.receiveShadow = true; f.raycast = () => {}; r.g.add(f) };
+/* 쇠판 벽 무늬 */
+export const PANEL = (c, w, h) => { c.lineWidth = 5; for (let x = 0, i = 0; x < w; x += 160, i++) for (let y = 0; y < h; y += 150) { c.fillStyle = (i + y / 150) % 2 ? 'rgba(255,255,255,.045)' : 'rgba(0,0,0,.05)'; c.fillRect(x, y, 160, 150); c.strokeStyle = 'rgba(8,12,34,.34)'; c.strokeRect(x, y, 160, 150); c.fillStyle = 'rgba(255,255,255,.22)'; [[14, 14], [146, 14], [14, 136], [146, 136]].forEach(q => { c.beginPath(); c.arc(x + q[0], y + q[1], 4, 0, 7); c.fill() }) } };
+/* 꾸밈 상자·드럼통·화분 */
+export const crate = (s, c, x, y, z, a = 0) => { const m = mat(c, .6), e = mat(dark(c, .68), .6), g = G(mesh(rbox(s, s, s, .05), m), mesh(rbox(s * .4, s * .22, s + .06, .02), mat(0xe6ecf6, .4))); [-1, 1].forEach(q => g.add(mesh(rbox(s * .14, s + .04, s + .04, .02), e, q * s * .36, 0, 0))); return at(g, x, y, z, a) };
+export const drum = (r, x, z, c = 0x3b8f9e, k = 1) => add(r, x, 0, z, 0, mesh(cyl(.6 * k, .6 * k, 1.6 * k, 30), mat(c, .45, .1), 0, .8 * k + .05, 0), ...[.12, .8, 1.52].map(y => mesh(cyl(.65 * k, .65 * k, .12 * k, 30), mat(0x9aa6bd, .4, .25), 0, y * k + .05, 0)));
+export const plant = (r, x, z, k = 1, c = 0xd9785a) => { const m = [mesh(cyl(.42 * k, .32 * k, .62 * k, 20), mat(c, .8), 0, .34 * k, 0)]; for (let i = 0; i < 9; i++) { const l = mesh(new THREE.SphereGeometry(.3 * k, 10, 8), mat([0x3f9a58, 0x57b36a, 0x2f8450][i % 3], .8), Math.sin(i * 2.4) * .24 * k, (.95 + i % 4 * .2) * k, Math.cos(i * 2.4) * .24 * k); l.scale.set(.6, 1.35, .5); l.rotation.set(Math.cos(i * 2.4) * .5, i, -Math.sin(i * 2.4) * .5); m.push(l) } return add(r, x, 0, z, 0, ...m) };
+export const bar = (r, W, H, c) => { const m = lamp(c), D = BZ + 5; [[0, -4.86, W, .06], [0, BZ - .14, W, .06], [-W / 2 + .14, 5, .06, D], [W / 2 - .14, 5, .06, D]].forEach(([x, z, w, d]) => r.g.add(mesh(new THREE.BoxGeometry(w, .1, d), m, x, H - .42, z, false))) };
+export const tubeLamp = (r, x, z, H, c = 0xe4f0ff) => { r.g.add(mesh(rbox(2.6, .1, .7, .04), mat(0x9aa6bd, .4, .25), x, H - .06, z, false), mesh(rbox(2.3, .08, .46, .04), lamp(c), x, H - .13, z, false)) };
+export const TOR = (i = 11, c = 0xfff0d8, y = 4.8) => ({ torches: [[-6, y, -1.2], [6, y, -1], [0, y, 0], [0, y, 3.6], [-4.6, y, 10.6], [4.6, y, 10.6], [0, y, 10.8], [0, y, 7]], pool: { c, i } });
+/* 열쇠 조각·톱니 */
+export const khead = c => { const m = mat(c, .35, .2); return G(mesh(new THREE.TorusGeometry(.15, .055, 10, 24), m), mesh(rbox(.24, .1, .1, .03), m, .26, 0, 0)) };
+export const kblade = c => { const m = mat(c, .35, .2); return G(mesh(rbox(.5, .1, .1, .02), m), mesh(rbox(.08, .18, .1, .02), m, .12, -.12, 0), mesh(rbox(.08, .15, .1, .02), m, .23, -.1, 0)) };
+export const keyM = c => { const k = khead(c), b = kblade(c); b.position.x = .5; k.add(b); return k };
+export const gear = (R, c = 0x9aa4b4, n = 9) => { const m = mat(c, .4, .35), g = G(rot(mesh(cyl(R, R, R * .32, 26), m), PI / 2), rot(mesh(cyl(R * .36, R * .36, R * .36, 18), mat(0x2b3040, .7)), PI / 2)); for (let i = 0; i < n; i++) { const a = i / n * PI * 2, q = mesh(rbox(R * .34, R * .34, R * .32, .02), m, Math.cos(a) * R * 1.08, Math.sin(a) * R * 1.08, 0); q.rotation.z = a; g.add(q) } return g };
+export const cardM = c => G(mesh(rbox(.36, .46, .04, .02), mat(c, .5)), mesh(rbox(.2, .05, .05, .01), mat(0xffffff, .5), 0, .1, 0), mesh(rbox(.2, .05, .05, .01), mat(0xffffff, .5), 0, -.02, 0));
