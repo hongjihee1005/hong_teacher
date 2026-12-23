@@ -1,0 +1,45 @@
+"""업무 › 개인 자료방(work/library/index.html) — 선생님이 만든 아티팩트를 모아 두는 방. (2026-12-23 선생님 요청)
+비밀번호·열림 표시는 개인 업무방과 같은 것(_build/private/build.py의 H·KEY)을 써서, 한쪽을 열면 다른 쪽도 열림.
+모양은 개인 업무방 쪽을 그대로 빌려 제목·설명·카드만 바꿈. 넣을 것은 아래 ITEMS에 한 줄 더하고 다시 빌드.
+비공개 아티팩트 링크(만든 사람만 열림)만 넣음 — 소스를 보면 링크가 보이는 '잠긴 문'이라 알려지면 곤란한 것은 넣지 말 것.
+사용: python3 _build/library/build.py"""
+import html, importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'work' / 'library' / 'index.html'
+sp = importlib.util.spec_from_file_location('pv', ROOT / '_build/private/build.py')
+pv = importlib.util.module_from_spec(sp); sp.loader.exec_module(pv)
+q = lambda s: html.escape(s, quote=True)
+
+# (묶음, 아이콘, 이름, 설명, 주소)
+ITEMS = [
+    ('수학 설명 자료', '🍕', '차근차근 분수', '3-1·3-2·4-2 분수 58차시 · 목소리로 따라 하는 설명', 'https://claude.ai/artifact/XLFz5RNQVgQWGksX96zZCv'),
+    ('수학 설명 자료', '✖️', '차근차근 곱셈', '2-1·2-2·3-1·3-2·4-1 곱셈 30차시', 'https://claude.ai/artifact/KoMjMrFQLMDTaa6mMZi4Jo'),
+    ('수학 설명 자료', '➗', '차근차근 나눗셈', '3-1·3-2·4-1 나눗셈 18차시', 'https://claude.ai/artifact/7X2b8DSQ1eJuvMwwAztJXW'),
+]
+
+groups = []
+for g, *_ in ITEMS:
+    if g not in groups: groups.append(g)
+cards = ''.join(
+    f'<h2 class="lb-h">{q(g)}</h2>' + ''.join(
+        f'<a class="go sub" href="{q(u)}" target="_blank" rel="noopener"><b>{ic} {q(nm)}</b><small>{q(ds)}</small></a>'
+        for gg, ic, nm, ds, u in ITEMS if gg == g) for g in groups)
+
+s = pv.PAGE
+s = s.replace('<title>개인 업무방 · 업무</title>', '<title>개인 자료방 · 업무</title>')
+s = s.replace('<h1>🔐 개인 업무방</h1>', '<h1>🗂️ 개인 자료방</h1>')
+s = s.replace('선생님 혼자 쓰는 업무 메뉴를 모아 둔 곳이에요.', '선생님이 만든 자료(아티팩트)를 모아 둔 곳이에요.')
+s = s.replace("누르면 열려요. 넣고 싶은 업무가 생기면 Claude에게 '개인 업무방에 ○○ 넣어 줘'라고 하세요.",
+              "누르면 새 창에서 열려요(선생님 계정에서만 열림). 새 자료가 생기면 Claude에게 '개인 자료방에 ○○ 넣어 줘'라고 하세요.")
+s = s.replace('</style>', '.lb-h{font-size:1em;margin:26px 0 0;opacity:.75}\n</style>', 1)
+i, j = s.index('<section id="pvRoom" hidden>'), s.index('<button class="pv-out"')
+head = s[i:j]; k = head.index('</p>') + 4
+s = s[:i] + head[:k] + '\n' + cards + '\n' + s[j:]
+for a in ('개인 자료방 · 업무', '🗂️ 개인 자료방', '아티팩트', 'KoMjMrFQ'): assert a in s, a
+
+if __name__ == '__main__':
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(s, encoding='utf-8')
+    print('만듦:', OUT.relative_to(ROOT))
