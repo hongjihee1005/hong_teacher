@@ -56,3 +56,4 @@ descender(완강기: 지지대에 건 통과 줄·벨트) heater(난로) lighter
 bus:express(고속버스).
 bone bone:break(부러진 뼈) kettle(주전자) cooker(전기밥솥) manikin(심폐소생술 연습 인형) tobacco(담배 식물) medbin(폐의약품 수거함) pillbag(약봉투) carkey(차 열쇠) phonebasket(휴대폰 바구니).
 light:off(꺼진 신호등). kickboard:rider는 안전모를 씀.
+numbhand(저린 손) milk:글(우유갑 글자).
