@@ -19,6 +19,7 @@ const dec=o=>{if(!o)return o;const w=String(o.who||''),m=/^\u200b*/.exec(w)[0].l
 /* ───────── 서명 패드 ───────── */
 /* 손가락·펜은 칸을 누르면 화면 전체가 서명 칸(#sgFull)이 됨 — 작은 칸 밖을 건드려 페이지가 밀리던 것(2026-12-23). 마우스는 칸에 바로 씀.
    S는 쓴 그대로의 좌표, V는 화면에 보일 때의 배율·자리(크게 쓴 서명을 작은 칸에 맞춰 보여 줌) */
+const PEN=5; /* 서명 굵기(화면 px) — 2026-12-23 선생님 요청으로 3 → 5, 저장 그림도 같은 비율로 */
 function Pad(box){
  const cv=box.querySelector('canvas'),x=cv.getContext('2d'),F=$('#sgFull'),slot=$('#sgFullPad'),home=box.parentNode,mark=document.createComment('pad');
  let S=[],cur=null,pid=null,dpr=1,full=false,fw=0,sy=0,vp0='',t0=0,dn=null,h0=0,w0=0,warm=0,lastH=0,V={k:1,x:0,y:0},kind='mouse';
@@ -44,7 +45,7 @@ function Pad(box){
  function line(ctx,s){if(!s.length)return;ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);
   if(s.length===1){ctx.lineTo(s[0][0]+.1,s[0][1]+.1)}else{for(let i=1;i<s.length-1;i++)ctx.quadraticCurveTo(s[i][0],s[i][1],(s[i][0]+s[i+1][0])/2,(s[i][1]+s[i+1][1])/2);const l=s[s.length-1];ctx.lineTo(l[0],l[1])}ctx.stroke()}
  function style(ctx,w){ctx.strokeStyle='#111';ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round'}
- function draw(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(V.k*dpr,0,0,V.k*dpr,V.x*dpr,V.y*dpr);style(x,3/V.k);S.forEach(s=>line(x,s));box.classList.toggle('has',S.length>0)}
+ function draw(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(V.k*dpr,0,0,V.k*dpr,V.x*dpr,V.y*dpr);style(x,PEN/V.k);S.forEach(s=>line(x,s));box.classList.toggle('has',S.length>0)}
  const pt=e=>{const r=cv.getBoundingClientRect();const X=Math.min(r.width-2,Math.max(2,e.clientX-r.left)),Y=Math.min(r.height-2,Math.max(2,e.clientY-r.top));return[(X-V.x)/V.k,(Y-V.y)/V.k]};
  cv.addEventListener('pointerdown',e=>{kind=e.pointerType||'mouse';if(!full&&kind!=='mouse'){dn=e.pointerId;return}e.preventDefault();if(cur)return;if(warm){pid=e.pointerId;wy=e.clientY;return}
   try{cv.setPointerCapture(e.pointerId)}catch(_){}pid=e.pointerId;cur=[pt(e)];S.push(cur);draw()});
@@ -73,7 +74,7 @@ function Pad(box){
   png(){let[a,b,c,d]=box4();
    const pad=8;a-=pad;b-=pad;c+=pad;d+=pad;const w=c-a,h=d-b,k=Math.min(2,600/w,300/h);
    const o=document.createElement('canvas');o.width=Math.max(1,Math.round(w*k));o.height=Math.max(1,Math.round(h*k));const y=o.getContext('2d');
-   y.scale(k,k);y.translate(-a,-b);style(y,Math.max(3,w/130,h/75));S.forEach(s=>line(y,s));return o.toDataURL('image/png')}}
+   y.scale(k,k);y.translate(-a,-b);style(y,Math.max(PEN,w/75,h/43));S.forEach(s=>line(y,s));return o.toDataURL('image/png')}}
 }
 
 /* ───────── 카카오톡 안에서 열렸을 때(2026-12-23) ─────────
