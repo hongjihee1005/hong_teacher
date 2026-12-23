@@ -29,11 +29,24 @@
 .sg-chs label{flex:1 1 140px;display:flex;gap:8px;align-items:center;justify-content:center;min-height:54px;padding:0 14px;border:2px solid var(--line);border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;background:var(--paper)}
 .sg-chs input{width:20px;height:20px}
 .sg-chs label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--paper))}
-.sg-pad{position:relative;border:2px dashed var(--line);border-radius:18px;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
-.sg-pad canvas{display:block;width:100%;height:230px;border-radius:16px;cursor:crosshair;touch-action:none}
+.sg-pad{position:relative;border:2px dashed var(--line);border-radius:18px;background:#fff;user-select:none;-webkit-user-select:none}
+.sg-pad canvas{display:block;width:100%;height:230px;border-radius:16px;cursor:crosshair;touch-action:manipulation}
 .sg-pad .ph{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#9AA1AD;font-size:20px;pointer-events:none}
 .sg-pad .ln{position:absolute;left:8%;right:8%;bottom:52px;border-bottom:1.5px solid #D7D2C8;pointer-events:none}
 .sg-pad.has .ph{display:none}
+.sg-pad .ph .f,.sg-pad .ph .w,#sgFull .ph .m{display:none}
+@media (hover:none) and (pointer:coarse){.sg-pad .ph .m{display:none}.sg-pad .ph .f{display:inline}}
+#sgFull .ph .f{display:none}#sgFull .ph .w{display:inline}
+/* 휴대폰: 화면 전체가 서명 칸 */
+html.sg-lock,html.sg-lock body{overflow:hidden!important;overscroll-behavior:none}
+#sgFull{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sgFull[hidden]{display:none}
+#sgFullPad{flex:1;min-height:0}
+#sgFull .sg-pad{height:100%;box-sizing:border-box}
+#sgFull .sg-pad canvas{height:100%;touch-action:none}
+#sgFull .sg-pad .ln{bottom:28%}
+.sg-fb{display:flex;gap:8px}
+.sg-fb .lt-btn{flex:1;min-height:52px;padding:0 6px;font-size:16px;white-space:nowrap}
 .sg-agree{display:flex;gap:10px;align-items:flex-start;font-size:17px;margin:14px 0 4px;cursor:pointer}
 .sg-agree input{width:22px;height:22px;margin-top:3px;flex:none}
 .sg-send{width:100%;min-height:58px!important;font-size:20px!important;margin-top:10px}

@@ -17,25 +17,43 @@ const enc=o=>{const x=Object.assign({},o);x.who=NM.repeat(x.nn||0)+(x.who||'');d
 const dec=o=>{if(!o)return o;const w=String(o.who||''),m=/^\u200b*/.exec(w)[0].length;o.nn=Math.min(2,m);o.who=w.slice(m);return o};
 
 /* ───────── 서명 패드 ───────── */
+/* 손가락·펜은 칸을 누르면 화면 전체가 서명 칸(#sgFull)이 됨 — 작은 칸 밖을 건드려 페이지가 밀리던 것(2026-12-23). 마우스는 칸에 바로 씀.
+   S는 쓴 그대로의 좌표, V는 화면에 보일 때의 배율·자리(크게 쓴 서명을 작은 칸에 맞춰 보여 줌) */
 function Pad(box){
- const cv=box.querySelector('canvas'),x=cv.getContext('2d');let S=[],cur=null,dpr=1;
- function size(){dpr=Math.max(1,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);draw()}
- function line(ctx,s,k){if(!s.length)return;ctx.beginPath();ctx.moveTo(s[0][0]*k,s[0][1]*k);
-  if(s.length===1){ctx.lineTo(s[0][0]*k+.1,s[0][1]*k+.1)}else{for(let i=1;i<s.length-1;i++){const m=[(s[i][0]+s[i+1][0])/2,(s[i][1]+s[i+1][1])/2];ctx.quadraticCurveTo(s[i][0]*k,s[i][1]*k,m[0]*k,m[1]*k)}const l=s[s.length-1];ctx.lineTo(l[0]*k,l[1]*k)}ctx.stroke()}
+ const cv=box.querySelector('canvas'),x=cv.getContext('2d'),F=$('#sgFull'),slot=$('#sgFullPad'),home=box.parentNode,mark=document.createComment('pad');
+ let S=[],cur=null,pid=null,dpr=1,full=false,V={k:1,x:0,y:0},kind='mouse';
+ home.insertBefore(mark,box);document.body.appendChild(F);
+ const box4=()=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;S.forEach(s=>s.forEach(p=>{a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}));return[a,b,c,d]};
+ function view(w,h){V={k:1,x:0,y:0};if(!S.length)return;const[a,b,c,d]=box4();if(a>=0&&b>=0&&c<=w&&d<=h)return;
+  const m=14,k=Math.min(1,(w-2*m)/Math.max(1,c-a),(h-2*m)/Math.max(1,d-b));V={k,x:(w-(c-a)*k)/2-a*k,y:(h-(d-b)*k)/2-b*k}}
+ function size(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.max(1,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);view(r.width,r.height);draw()}
+ function line(ctx,s){if(!s.length)return;ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);
+  if(s.length===1){ctx.lineTo(s[0][0]+.1,s[0][1]+.1)}else{for(let i=1;i<s.length-1;i++)ctx.quadraticCurveTo(s[i][0],s[i][1],(s[i][0]+s[i+1][0])/2,(s[i][1]+s[i+1][1])/2);const l=s[s.length-1];ctx.lineTo(l[0],l[1])}ctx.stroke()}
  function style(ctx,w){ctx.strokeStyle='#111';ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round'}
- function draw(){x.clearRect(0,0,cv.width,cv.height);style(x,3*dpr);S.forEach(s=>line(x,s,dpr));box.classList.toggle('has',S.length>0);box.dispatchEvent(new Event('change'))}
- const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur=[pt(e)];S.push(cur);draw()});
- cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(v=>cur.push(pt(v)));draw()});
- const up=()=>{cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ function draw(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(V.k*dpr,0,0,V.k*dpr,V.x*dpr,V.y*dpr);style(x,3/V.k);S.forEach(s=>line(x,s));box.classList.toggle('has',S.length>0)}
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-V.x)/V.k,(e.clientY-r.top-V.y)/V.k]};
+ cv.addEventListener('pointerdown',e=>{kind=e.pointerType||'mouse';if(!full&&kind!=='mouse')return;e.preventDefault();if(cur)return;
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}pid=e.pointerId;cur=[pt(e)];S.push(cur);draw()});
+ cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==pid)return;e.preventDefault();const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(v=>cur.push(pt(v)));draw()});
+ const up=e=>{if(e.pointerId===pid){cur=null;pid=null}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('click',()=>{if(!full&&kind!=='mouse')open()});
+ function open(){full=true;if(document.activeElement)document.activeElement.blur();slot.appendChild(box);F.hidden=false;document.documentElement.classList.add('sg-lock');
+  try{history.pushState({sgFull:1},'')}catch(_){}size()}
+ function shut(){if(!full)return;full=false;cur=null;pid=null;mark.parentNode.insertBefore(box,mark.nextSibling);F.hidden=true;document.documentElement.classList.remove('sg-lock');size();box.scrollIntoView({block:'center'})}
+ /* 휴대폰의 '뒤로'(화면 끝 밀기)는 페이지를 떠나지 않고 큰 서명 칸만 닫음 */
+ addEventListener('popstate',shut);
+ $('#sgFOk').onclick=()=>{shut();if(history.state&&history.state.sgFull)history.back()};
+ $('#sgFClr').onclick=()=>{S=[];size()};$('#sgFUndo').onclick=()=>{S.pop();size()};
+ F.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ cv.addEventListener('touchstart',e=>{if(full)e.preventDefault()},{passive:false});
  new ResizeObserver(size).observe(cv);size();
  return{
-  clear(){S=[];draw()},undo(){S.pop();draw()},
+  clear(){S=[];size()},undo(){S.pop();size()},
   ink(){let n=0;S.forEach(s=>{for(let i=1;i<s.length;i++)n+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1])});return n},
-  png(){let a=1e9,b=1e9,c=-1e9,d=-1e9;S.forEach(s=>s.forEach(p=>{a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}));
+  png(){let[a,b,c,d]=box4();
    const pad=8;a-=pad;b-=pad;c+=pad;d+=pad;const w=c-a,h=d-b,k=Math.min(2,600/w,300/h);
    const o=document.createElement('canvas');o.width=Math.max(1,Math.round(w*k));o.height=Math.max(1,Math.round(h*k));const y=o.getContext('2d');
-   y.translate(-a*k,-b*k);style(y,3*k);S.forEach(s=>line(y,s,k));return o.toDataURL('image/png')}}
+   y.scale(k,k);y.translate(-a,-b);style(y,Math.max(3,w/130,h/75));S.forEach(s=>line(y,s));return o.toDataURL('image/png')}}
 }
 
 /* ───────── 서명하는 화면 ───────── */
