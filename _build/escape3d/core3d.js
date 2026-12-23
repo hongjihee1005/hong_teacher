@@ -8,7 +8,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 /* 방마다 다른 것(rooms/<방>.js가 use()로 넣음): build() 방 만들기 · lit 처음부터 켜 둘 물건 · openShot 열릴 때 멀리서 볼 곳 · story(글) 이야기 때 볼 곳 */
 let CFG = {}; export const use = c => { CFG = c };
 const V3 = window.V3 = {}, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HEX = { 빨강: 0xe5534b, 노랑: 0xf2c230, 초록: 0x3da35d, 파랑: 0x3b6fd6 };
+const HEX = { 빨강: 0xe5534b, 노랑: 0xf2c230, 초록: 0x3da35d, 파랑: 0x3b6fd6, 보라: 0x8a5bc9, 분홍: 0xf48ab8 };
 const lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let renderer, canvas, scene, camera, M = {}, chars = {}, box = null, mode = '', now = 0, last = 0, cur = 'a', getState = null;
 const BZ = 15, CZ = 5; /* 뒤벽 자리, 방 한가운데 */
