@@ -46,8 +46,8 @@
 - [x] g4eco
 - [x] g4gas
 - [x] g4climate
-- [ ] g5strata
-- [ ] g5light
+- [x] g5strata
+- [x] g5light
 - [ ] g5solution
 - [ ] g5body
 - [ ] g5mixture
