@@ -91,7 +91,7 @@ BODY = '''<div id="tcWrap">
 <label><input type="radio" name="sgAud" value=""><span><b>👧 학생·학부모</b><small>가정통신문 회신·동의서</small></span></label>
 <label><input type="radio" name="sgAud" value="staff"><span><b>🧑‍🏫 교사·어른</b><small>연수·회의 참석, 업무 확인</small></span></label></div>
 <p class="sg-oq">서명할 때 적는 칸</p>
-<div class="sg-ochk"><label><input type="checkbox" id="oNo"> <b>번호</b></label><label class="dis"><input type="checkbox" checked disabled> <b>이름</b> <small>늘 받아요</small></label><label><input type="checkbox" id="oWho"> <b>보호자 이름</b></label></div>
+<div class="sg-ochk"><label><input type="checkbox" id="oNo"> <b>번호</b></label><label><input type="checkbox" id="oName" checked> <b>이름</b></label><label><input type="checkbox" id="oWho"> <b>보호자 이름</b></label></div>
 <p class="sg-oq">고르는 것</p>
 <div class="sg-och" role="radiogroup" aria-label="고르는 것">
 <label><input type="radio" name="oCh" value=""> 없음 (서명만)</label><label><input type="radio" name="oCh" value="동의, 동의하지 않음"> 동의 / 동의하지 않음</label><label><input type="radio" name="oCh" value="참석, 불참"> 참석 / 불참</label><label><input type="radio" name="oCh" value="신청, 신청 안 함"> 신청 / 신청 안 함</label><label><input type="radio" name="oCh" value="x"> 직접 쓰기</label></div>
@@ -130,13 +130,13 @@ BODY = '''<div id="tcWrap">
 <section class="lt-card sg-doc" id="sgErr" hidden><p class="sg-err" id="sgErrM"></p></section>
 <div id="sgForm" hidden>
 <section class="lt-card sg-doc"><div class="sg-body" id="sgBody"></div><p class="sg-keep" id="sgKeep"></p></section>
-<section class="lt-card"><h2>1. 누구인지 적어 주세요</h2>
+<section class="lt-card" id="sgS1"><h2 id="sgS1H">1. 누구인지 적어 주세요</h2>
 <div id="sgGrid" hidden><p class="sg-chh" id="sgGridH"></p><div class="sg-gw"><table class="sg-gt" id="sgGridT"></table></div></div>
 <div class="sg-grid"><div id="sgNoBox"><label class="lt-lab" for="sgNo">학생 번호</label><input class="lt-in" id="sgNo" inputmode="numeric" maxlength="3" placeholder="예: 7" autocomplete="off"></div>
-<div><label class="lt-lab" for="sgName" id="sgNameL">학생 이름</label><input class="lt-in" id="sgName" maxlength="20" autocomplete="off"></div>
+<div id="sgNameBox"><label class="lt-lab" for="sgName" id="sgNameL">학생 이름</label><input class="lt-in" id="sgName" maxlength="20" autocomplete="off"></div>
 <div id="sgWhoBox"><label class="lt-lab" for="sgWho" id="sgWhoL"></label><input class="lt-in" id="sgWho" maxlength="20" autocomplete="off"></div></div>
 <div id="sgCh" style="margin-top:14px"><h2 id="sgChH">하나를 골라 주세요</h2><p class="sg-chh"></p><div class="sg-chs" role="group"></div></div></section>
-<section class="lt-card"><h2>2. 아래 칸에 서명해 주세요</h2>
+<section class="lt-card"><h2 id="sgS2H">2. 아래 칸에 서명해 주세요</h2>
 <div class="sg-pad" id="sgPad"><div class="ln"></div><div class="ph">여기에 손가락이나 마우스로 서명해요</div><canvas aria-label="서명 칸"></canvas></div>
 <div class="lt-row" style="margin-top:8px;justify-content:flex-end"><button class="lt-btn" type="button" id="sgUndo">↶ 한 획 지우기</button><button class="lt-btn" type="button" id="sgClear">모두 지우기</button></div>
 <label class="sg-agree"><input type="checkbox" id="sgOk"><span>위 안내를 읽었고, 이 서명을 냅니다.</span></label>

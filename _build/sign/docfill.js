@@ -64,7 +64,7 @@ function tAt(T,r,c){return T.cells.find(x=>x.r===r&&x.c<=c&&c<x.c+x.cs)||null}
 function tDetect(tables){for(let i=0;i<tables.length;i++){const T=tables[i];for(let r=0;r<T.rows;r++){const row=T.cells.filter(x=>x.r===r).sort((a,b)=>a.c-b.c);
    const rl=row.map(x=>role(x.text));if(rl.includes('sign')&&(rl.includes('no')||rl.includes('name'))){const groups=[];let g={};
     row.forEach((x,k)=>{const q=rl[k];if(!q)return;if(q==='sign'&&g.sign!=null){(g.sx=g.sx||[]).push(x.c);return}if(g[q]!=null){groups.push(g);g={}}g[q]=x.c});groups.push(g);
-    return{ti:i,hr:r+Math.max(...row.map(x=>x.rs))-1,head:r,groups:groups.filter(g=>g.sign!=null)}}}}return tPick(tables)}
+    return{ti:i,hr:r+Math.max(...row.map(x=>x.rs))-1,head:r,groups:groups.filter(g=>g.sign!=null)}}}}return tCols(tables)||tPick(tables)}
 /* 칸 고르기 양식: '서명' 칸 없이 이름 줄 × 고를 칸(날짜 등) — 서명하는 분이 고른 칸에 서명 */
 const isMark=t=>/^[(（]?(인|서명|날인|사인|싸인|도장)[)）]?$/.test(nz(t));
 const nameLike=t=>/^[가-힣]{2,5}$/.test(nz(t))||/^[A-Za-z][A-Za-z .'-]{1,24}$/.test((t||'').trim());
@@ -81,9 +81,17 @@ function tPick(tables){for(let i=0;i<tables.length;i++){const T=tables[i];for(le
     if(noC==null&&(ro==='no'||full.length>=2&&full.every(x=>numOf(x.text)!=null))){noC=c;continue}
     if(ro)continue;const lab=pkLab(T,{head:r,hr},c);if(!lab||lab.length>16||/비고|합계|^계$|메모|특이|참고/.test(nz(lab)))continue;if(full.length>Math.max(1,v.length*.3))continue;pk.push(c)}
    if(pk.length>=2&&(nameC!=null||noC!=null)){const g={pk};if(nameC!=null)g.name=nameC;if(noC!=null)g.no=noC;return{ti:i,hr,head:r,groups:[g],pick:true}}}}return null}
+/* 자리 이름 아래 빈칸 양식(회의록 '참석자 | 위원장 | 교원위원…' 아래 서명 칸): 칸 하나 = 한 사람 (2026-12-23) */
+const isCol=g=>!!(g&&g.pk&&g.pk.length&&g.sign==null&&g.name==null&&g.no==null);
+/* 머리 칸 하나가 걸친 세로줄들 — 바로 아래에서 칸이 새로 시작하는 줄만(합쳐진 칸이 두 번 세어지지 않게) */
+function pkCols(T,cell){const out=[];for(let v=cell.c;v<cell.c+cell.cs;v++){const u=tAt(T,cell.r+cell.rs,v);if(v===cell.c||(u&&u.c===v&&u.r===cell.r+cell.rs))out.push(v)}return out}
+function tCols(tables){for(let i=0;i<tables.length;i++){const T=tables[i];for(let r=0;r+1<T.rows;r++){
+   const hd=T.cells.find(x=>x.r===r&&x.rs>=2&&/참석|서명|날인/.test(nz(x.text))&&nz(x.text).length<=8);if(!hd||T.cells.some(x=>x.r===r&&x.c<hd.c))continue;
+   const labs=T.cells.filter(x=>x.r===r&&x.c>hd.c&&x.rs===1&&nz(x.text)&&!isMark(x.text)&&nz(x.text).length<=20).filter(x=>{const u=tAt(T,r+1,x.c);return u&&u.r===r+1&&u.c===x.c&&u.cs===x.cs&&(!nz(u.text)||isMark(u.text))}).sort((a,b)=>a.c-b.c);
+   if(labs.length>=2)return{ti:i,hr:r,head:r,groups:[{pk:labs.map(x=>x.c)}],pick:true}}}return null}
 /* 서명 넣을 자리 */
 function tSlots(T,set,ppl){if(!T)return{list:[],seq:false};const list=[];ppl=ppl||[];
-  for(let r=set.hr+1;r<T.rows;r++)set.groups.forEach((g,gi)=>{const cell=q=>g[q]!=null?tAt(T,r,g[q]):null;const nc=cell('no'),na=cell('name');
+  for(let r=set.hr+1;r<T.rows;r++)set.groups.forEach((g,gi)=>{if(isCol(g)){if(r===set.hr+1)g.pk.forEach(c=>{const x=tAt(T,r,c);if(x&&x.r===r&&x.c===c)list.push({r,gi,sign:x,signs:[x],lab:pkLab(T,set,c),no:null,name:null,who:null,ch:null,nv:null,nm:''})});return}const cell=q=>g[q]!=null?tAt(T,r,g[q]):null;const nc=cell('no'),na=cell('name');
    if(g.sign==null){if(!(g.pk&&g.pk.length))return;
     const pk=g.pk.map(c=>({c,cell:tAt(T,r,c),lab:pkLab(T,set,c)})).filter(o=>o.cell&&o.cell.r===r&&o.cell.c===o.c);if(!pk.length)return;
     if(!(nc&&nc.r===r&&(nz(nc.text)||!na))&&!(na&&na.r===r))return;
@@ -91,10 +99,12 @@ function tSlots(T,set,ppl){if(!T)return{list:[],seq:false};const list=[];ppl=ppl
    const sc=tAt(T,r,g.sign);if(!sc||sc.r!==r)return;
    const signs=[sc].concat((g.sx||[]).map(c=>tAt(T,r,c)).filter(x=>x&&x.r===r&&x!==sc));
    list.push({r,gi,sign:sc,signs,no:nc,name:na,who:cell('who'),ch:cell('ch'),nv:nc?numOf(nc.text):null,nm:na?nz(na.text):''})});
-  const seq=list.length>0&&list.every(s=>s.nv==null&&!s.nm)&&list.every(s=>!nz(s.sign.text)||role(s.sign.text)==='sign'||/^\(?(인|서명)\)?$/.test(nz(s.sign.text)));
+  const seq=list.length>0&&!list.some(s=>s.lab!=null)&&list.every(s=>s.nv==null&&!s.nm)&&list.every(s=>!nz(s.sign.text)||role(s.sign.text)==='sign'||/^\(?(인|서명)\)?$/.test(nz(s.sign.text)));
   const used=new Set();
   if(seq){list.sort((a,b)=>a.gi-b.gi||a.r-b.r);let k=0;const P=ppl.filter(p=>p.no!=='');list.forEach(s=>{s.p=P[k++]||null;s.fill=true})}
   else list.forEach(s=>{let p=null;if(s.nv!=null)p=ppl.find(x=>+x.no===s.nv&&!used.has(x));if(!p&&s.nm)p=ppl.find(x=>nz(x.name)===s.nm&&!used.has(x));if(p)used.add(p);s.p=p});
+  /* 자리 이름 양식: 그 자리를 고른 서명(같은 이름의 자리가 여럿이면 차례로, 자리보다 많이 냈으면 나중 것) */
+  {const m={};list.forEach(s=>{if(s.lab!=null)(m[nz(s.lab)]=m[nz(s.lab)]||[]).push(s)});for(const L in m){const w=ppl.filter(p=>((p.ch||'').split(/\s*,\s*/).map(nz)).includes(L)).sort((a,b)=>(a.at||0)-(b.at||0)).slice(-m[L].length);m[L].forEach((s,i)=>{s.p=w[i]||null})}}
   /* 칸 고르기: 고른 칸 이름과 머리 칸 이름이 같은 칸에만 서명 */
   /* 같은 사람이 날을 달리해 여러 번 낸 서명(1차·2차 등)은 칸마다 그 칸을 고른 서명을 넣음(cp) */
   const chs=p=>((p&&p.ch)||'').split(/\s*,\s*/).map(nz).filter(Boolean);
@@ -300,7 +310,7 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
    <li><b>명단형</b>: 표 맨 윗줄에 '번호'(또는 '이름')와 '서명' 칸 이름이 있으면 저절로 찾아요. '보호자 이름', '동의 여부' 같은 칸도 찾아 채워요. 한 줄에 학생이 둘 이상인 표도 돼요.</li>
    <li>번호·이름 칸이 비어 있는 빈 명단이면 번호 차례대로 번호·이름·서명을 채워요(한글은 왼쪽 묶음을 위에서 아래로 다 채우고 다음 묶음으로).</li>
    <li><b>개별형</b>: 양식에 <code>{이름}</code> <code>{번호}</code> <code>{보호자}</code> <code>{고른것}</code> <code>{날짜}</code> <code>{서명}</code>을 써 두면 그 자리에 들어가요. <code>{서명}</code>이 없으면 '(서명)' 또는 '(인)' 자리에 서명을 넣어요. 표에서 '서명'·'이름' 칸 오른쪽이 비어 있으면 거기에 넣어요.</li>
-   <li><b>칸 고르기</b>: '서명' 칸 없이 이름 줄 × 날짜 같은 칸만 있는 표(한글·엑셀·구글 시트)는 서명하는 분이 고른 칸에만 서명을 넣어요. PDF는 아직 안 돼요.</li>
+   <li><b>칸 고르기</b>: '서명' 칸 없이 이름 줄 × 날짜 같은 칸만 있는 표(한글·엑셀·구글 시트)는 서명하는 분이 고른 칸에만 서명을 넣어요. PDF는 아직 안 돼요. '참석자' 줄처럼 위원장·교원위원 같은 자리 이름 아래가 빈칸인 표는, 고른 자리 아래 칸에 서명을 넣어요.</li>
    <li><b>엑셀</b>은 명단형만 돼요. 첫 줄 근처에 '번호'·'이름'·'서명' 칸 이름이 있으면 서명 칸에 그림을 넣어요(줄 높이가 너무 낮으면 조금 높여요). 옛 <b>.xls</b>는 엑셀에서 .xlsx로 저장해 주세요.</li>
    <li>한글 <b>.hwp</b> 파일은 읽을 수 없어요. 한글에서 [다른 이름으로 저장 → 파일 형식 HWPX]로 저장해 주세요.</li>
    <li>스캔한 PDF는 글자를 읽을 수 없어서, 미리 보기에서 서명 자리를 직접 눌러 정해요.</li></ul></details>
@@ -344,17 +354,17 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
  function hwRoster(){if(!H.tables.length){body().innerHTML='<p class="lt-msg bad">이 문서에는 표가 없어요. 학생마다 한 장인 양식이면 위에서 \'개별형\'을 골라 주세요.</p>';return}
   if(!set){set=H.detect()||{ti:0,hr:0,head:0,groups:[{}]};set.auto=!!H.detect()}
   const T=H.tables[set.ti],{list,seq}=H.slots(set,ppl);if(ctx.onSet)ctx.onSet({kind,mode:'roster',set:JSON.parse(JSON.stringify(set)),list,seq,T});
-  const nSign=list.reduce((a,s)=>a+(s.p?s.signs.length:0),0),rep=list.some(s=>s.signs.length>1);const placed=new Set(list.filter(s=>s.p).flatMap(s=>[s.p].concat(s.cp?[...s.cp.values()]:[]))),left=ppl.filter(p=>!placed.has(p)),empty=list.filter(s=>!s.p&&(s.nv!=null||s.nm));
+  const nSign=list.reduce((a,s)=>a+(s.p?s.signs.length:0),0),rep=list.some(s=>s.signs.length>1);const placed=new Set(list.filter(s=>s.p).flatMap(s=>[s.p].concat(s.cp?[...s.cp.values()]:[]))),left=ppl.filter(p=>!placed.has(p)),empty=list.filter(s=>!s.p&&(s.nv!=null||s.nm||s.lab)),COL=set.groups.some(isCol),pkL=[...new Set((set.groups[0].pk||[]).map(c=>pkLab(T,set,c)))].join(', ');
   const inC=(v,c)=>v>=c.c&&v<c.c+c.cs;const roleAt=c=>{if(c.r<set.head||c.r>set.hr)return null;for(let k=0;k<set.groups.length;k++)for(const q in set.groups[k]){const v=set.groups[k][q];if(Array.isArray(v)?v.some(x=>inC(x,c)):inC(v,c))return{q,k}}return null};
   const slotOf=c=>list.find(s=>s.signs.includes(c));
   let rows='';for(let r=0;r<T.rows;r++){rows+='<tr>';T.cells.filter(c=>c.r===r).sort((a,b)=>a.c-b.c).forEach(c=>{const ro=roleAt(c),sl=slotOf(c);
     rows+=`<td rowspan="${c.rs}" colspan="${c.cs}" data-r="${c.r}" data-c="${c.c}" class="${ro?'h':''}${sl?' s':''}" ${ro?`style="--rc:${RC[ro.q]}"`:''}>${ro?`<i>${ROLE[ro.q]}${set.groups.length>1?' '+(ro.k+1):''}</i>`:''}${sl&&sl.p?thumb((sl.cp&&sl.cp.get(c))||sl.p)+(seq?`<em>${esc(sl.p.no+'번 '+sl.p.name)}</em>`:''):`<span>${esc(c.text.slice(0,24))}</span>`}</td>`});rows+='</tr>'}
   const tsel=H.tables.length>1?`<label class="lt-lab">표 고르기</label><select class="lt-in sg-dft">${H.tables.map((t,i)=>`<option value="${i}"${i===set.ti?' selected':''}>${t.name?esc(t.name):'표 '+(i+1)} (${t.rows}줄 × ${t.cols}칸) ${esc(t.cells.slice(0,3).map(c=>c.text).join(' · ').slice(0,30))}</option>`).join('')}</select>`:'';
-  body().innerHTML=`${tsel}<p class="sg-dfst">${set.groups.some(g=>g.pk&&g.pk.length&&g.sign==null)?`이름 줄마다 <b>${esc(set.groups[0].pk?set.groups[0].pk.map(c=>pkLab(T,set,c)).join(', '):'')}</b> 칸을 찾았어요. 서명하는 분이 <b>고른 칸에만</b> 서명이 들어가요.`:set.groups.some(g=>g.sign!=null)?(set.auto?'칸 이름으로 서명 자리를 찾았어요.':'직접 정한 칸으로 넣어요.'):'<span class="bad">서명 칸을 찾지 못했어요. 아래 \'직접 바로잡기\'에서 칸 이름을 눌러 정해 주세요.</span>'}</p>
+  body().innerHTML=`${tsel}<p class="sg-dfst">${COL?`<b>${esc(pkL)}</b> 칸을 찾았어요. 서명하는 분이 <b>자기 자리를 고르면 그 아래 빈칸에</b> 서명이 들어가요.`:set.groups.some(g=>g.pk&&g.pk.length&&g.sign==null)?`이름 줄마다 <b>${esc(pkL)}</b> 칸을 찾았어요. 서명하는 분이 <b>고른 칸에만</b> 서명이 들어가요.`:set.groups.some(g=>g.sign!=null)?(set.auto?'칸 이름으로 서명 자리를 찾았어요.':'직접 정한 칸으로 넣어요.'):'<span class="bad">서명 칸을 찾지 못했어요. 아래 \'직접 바로잡기\'에서 칸 이름을 눌러 정해 주세요.</span>'}</p>
 
    <p class="sg-dfpv">미리 보기 <small>저장하면 이 모양으로 들어가요</small></p>
    <div class="sg-dftw"><table class="sg-dftab">${rows}</table></div>
-   ${list.length?`<div class="sg-dfstat"><span class="ok"><b>${nSign}</b>개 서명을 넣어요${list.some(s=>s.pk)?'':rep?' (한 줄의 여러 칸에 같은 서명)':''}</span><span><b>${list.length}</b>줄 찾음</span>${empty.length?`<details><summary><b>${empty.length}</b>줄은 비워 둬요</summary><p>아직 서명이 없어요: ${empty.map(s=>esc(s.nv!=null?s.nv+'번'+(s.nm?' '+s.nm:''):s.nm||(s.name?s.name.text:''))).join(', ')}</p></details>`:''}${seq?'<span>빈 명단이라 번호 차례로 채워요</span>':''}</div>`:'<p class="sg-dfsum">서명 넣을 자리가 아직 없어요.</p>'}
+   ${list.length?`<div class="sg-dfstat"><span class="ok"><b>${nSign}</b>개 서명을 넣어요${list.some(s=>s.pk)?'':rep?' (한 줄의 여러 칸에 같은 서명)':''}</span><span><b>${list.length}</b>${COL?'칸':'줄'} 찾음</span>${empty.length?`<details><summary><b>${empty.length}</b>${COL?'칸':'줄'}은 비워 둬요</summary><p>아직 서명이 없어요: ${empty.map(s=>esc(s.nv!=null?s.nv+'번'+(s.nm?' '+s.nm:''):s.nm||s.lab||(s.name?s.name.text:''))).join(', ')}</p></details>`:''}${seq?'<span>빈 명단이라 번호 차례로 채워요</span>':''}</div>`:'<p class="sg-dfsum">서명 넣을 자리가 아직 없어요.</p>'}
    ${left.length&&list.length?`<p class="sg-dfsum bad">표에 자리가 없어 빠지는 서명: ${left.map(p=>esc((p.no!==''?p.no+'번 ':'')+p.name)).join(', ')}</p>`:''}
    <div class="lt-row"${SET?' hidden':''}><button type="button" class="lt-btn go sg-dfgo sg-dfbig"${list.some(s=>s.p)||kind==='gsheet'?'':' disabled'}>${kind==='gsheet'?'📊 이 구글 시트에 서명 넣기':`💾 서명 넣은 ${kind==='xlsx'?'엑셀':'한글'} 파일 저장`}</button></div>
    <details class="sg-dffix"${fixOpen||SET||!list.length?' open':''}><summary>자리가 틀렸나요? 직접 바로잡기</summary><div class="sg-dfroles"><span>단추를 고른 뒤 표의 <b>칸 이름</b>(맨 윗줄)을 누르세요. 같은 사람의 서명을 다른 칸에도 넣으려면 '서명 반복 칸', 날짜처럼 서명하는 분이 골라서 서명하는 칸이면 '고를 칸'.</span>${Object.keys(ROLE).map(q=>`<button type="button" class="lt-btn${act===q?' on':''}" data-q="${q}" style="--rc:${RC[q]}">${ROLE[q]}${/칸$/.test(ROLE[q])?'':' 칸'}</button>`).join('')}<button type="button" class="lt-btn${act==='x'?' on':''}" data-q="x">칸 빼기</button>
@@ -373,11 +383,11 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
    if(act==='x'){set.groups.forEach(g=>drop(g))}
    else{if(r<set.head||r>set.hr){set.head=r;set.hr=r+cell.rs-1;set.groups=[{}];gi=0}const g=set.groups[gi]||(set.groups[gi]={});set.groups.forEach(drop);
     if(act==='sx'){g.sx=g.sx||[];if(!g.sx.includes(c)&&g.sign!==c)g.sx.push(c)}
-    else if(act==='pk'){g.pk=g.pk||[];for(let v=c;v<c+cell.cs;v++)if(!g.pk.includes(v))g.pk.push(v);g.pk.sort((a,b)=>a-b)}else g[act]=c;
+    else if(act==='pk'){g.pk=g.pk||[];pkCols(T,cell).forEach(v=>{if(!g.pk.includes(v))g.pk.push(v)});g.pk.sort((a,b)=>a-b)}else g[act]=c;
     if(act==='sign'||act==='sx'||act==='pk'||act==='no'||act==='name'){/* 머리 줄이 여러 줄로 합쳐진 칸이면 그 아래부터 */set.hr=Math.max(set.hr,r+cell.rs-1)}}
    set.auto=false;hwRoster()};
   $('.sg-dfgo').onclick=async e=>{const b=e.target;b.disabled=true;const o=b.textContent;b.textContent='만드는 중…';
-   if(kind==='gsheet'){try{const r=await ctx.toSheet(set,seq);msg('');$('.sg-dfst').innerHTML=`구글 시트에 서명 <b>${r.n}개</b>를 넣었어요. <a href="${esc(r.url)}" target="_blank" rel="noopener">시트 열어 보기</a>`}catch(err){msg(err.message,1)}finally{b.disabled=false;b.textContent=o}return}
+   if(kind==='gsheet'){try{const r=COL?await ctx.place(list.filter(s=>s.p).map(s=>({r:s.sign.r,c:s.sign.c,png:s.p.img}))):await ctx.toSheet(set,seq);msg('');$('.sg-dfst').innerHTML=`구글 시트에 서명 <b>${r.n}개</b>를 넣었어요. <a href="${esc(r.url)}" target="_blank" rel="noopener">시트 열어 보기</a>`}catch(err){msg(err.message,1)}finally{b.disabled=false;b.textContent=o}return}
    try{const h=await H.fresh();const n=h.fillRoster(set,ppl);save(await h.build(),outName('서명',kind));msg(`서명 ${n}개를 넣어 저장했어요. ${kind==='xlsx'?'엑셀':'한글'}에서 열어 자리와 크기를 꼭 확인해 주세요.`)}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}}}
  /* ── 한글 개별형 ── */
  function hwEach(){const txt=H.secs.map(s=>H.plain(s)).join(' ');const has=k=>new RegExp('\\{\\s*'+k.split('').join('\\s*')+'\\s*\\}').test(txt);
@@ -496,5 +506,5 @@ function mount(box,ctx){const {f,esc}=ctx;const ppl=people(ctx.by||{},ctx.extra)
     for(const p of ppl){b.textContent=`만드는 중… ${++k}/${ppl.length}`;const d=await one(p);z.file(`${p.no!==''?pad2(p.no)+'번_':''}${fnSafe(p.name)||'이름없음'}.pdf`,await d.save())}
     save(await z.generateAsync({type:'blob'}),outName('학생별','zip'));msg(`${ppl.length}명의 파일을 만들었어요.`)}catch(err){msg('만들지 못했어요: '+err.message,1)}finally{b.disabled=false;b.textContent=o}}}
 }
-window.SGD={mount,_t:{gsT:gsTable,Hwpx,Pdf,Xlsx,role,people,tDetect,tSlots,tAt,pkLab,choicesIn,numOf,nz,loadLib,LIB,xlNew,save,fnSafe}};
+window.SGD={mount,_t:{gsT:gsTable,Hwpx,Pdf,Xlsx,role,people,tDetect,tSlots,tAt,pkLab,isCol,choicesIn,numOf,nz,loadLib,LIB,xlNew,save,fnSafe}};
 })();
