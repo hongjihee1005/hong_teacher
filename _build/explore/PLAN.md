@@ -42,8 +42,8 @@
 - [x] g4magnet
 - [ ] g4water
 - [ ] g4land
-- [ ] g4micro
-- [ ] g4eco
+- [x] g4micro
+- [x] g4eco
 - [x] g4gas
 - [x] g4climate
 - [ ] g5strata
