@@ -443,7 +443,7 @@ function vbOf(no,id){const D='60 30 840 470',M={
  6:{pred:'200 20 560 440',apart:'40 30 900 440',lens:'40 30 900 440',gear:'160 40 640 420'}};return (M[no]&&M[no][id])||D}
 
 /* ───────── 오늘의 실험 그림(이렇게 해요 1~4) — 결과는 보이지 않게 ───────── */
-function introArt(no,k){let g=bg({}),vb='0 0 960 540';
+function introArt(no,k){const p3=S3.intro(no,k);if(p3)return p3;let g=bg({}),vb='0 0 960 540';
  if(no===1){if(k==='nail'){g+=sleaf(380,BY+6,1.3,0,{back:1})+brushArt(470,280,-25)+nailArt(600,BY,1.1);vb='240 150 460 330'}
   if(k==='tape'){g+=sleaf(330,BY+6,1.3,0,{back:1,nail:1,dry:1,tape:1})+slideArt(560,BY-40,{s:1.2});vb='200 150 500 330'}
   if(k==='scope'){g+=scopeArt(420,BY,{obj:4,on:1,slide:'sach',up:.8});vb='250 30 380 450'}
@@ -470,7 +470,7 @@ function introArt(no,k){let g=bg({}),vb='0 0 960 540';
   if(k==='lens'){g+=glassArt(480,230,90,-30);vb='330 100 300 330'}}
  return svg(g,'',vb).replace(' role="img" aria-label=""',' aria-hidden="true"')}
 /* 실험 고르기 카드 그림 */
-function homeArtOf(no){let g=bg({}),vb='120 70 720 420';
+function homeArtOf(no){const p3=S3.home(no,'실험 '+no+' 처음 모습');if(p3)return p3;let g=bg({}),vb='120 70 720 420';
  if(no===1){g+=scopeArt(330,BY,{obj:4})+slideArt(620,BY-40,{spec:'sach',s:1.3})+sleaf(780,BY+6,1,10,{});vb='160 40 720 420'}
  if(no===2){g+=greenOnion(260,OB,{leaf:170,n:18,rl:80})+cylArt(470,BY,{lv:CYL.L0})+cylArt(650,BY,{lv:CYL.L0});vb='150 70 640 400'}
  if(no===3){g+=lily(360,BY-2,300,0)+flaskArt(620,BY,WC);vb='200 30 560 430'}
@@ -479,7 +479,7 @@ function homeArtOf(no){let g=bg({}),vb='120 70 720 420';
  if(no===6){g+=primrose(480,250,1.05,{});vb='250 40 460 420'}
  return svg(g,'실험 '+no+' 처음 모습',vb)}
 /* 결과 한 장의 관찰 그림 */
-function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
+function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([S3.sheet(no,cap)||svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
  if(no===1){if(ok('sach'))S(eyeView(200,200,170,'sach',{mag:400}),'14 14 372 372','사철나무잎 (400배)');if(ok('onion'))S(eyeView(200,200,170,'onion',{mag:400}),'14 14 372 372','양파 (400배)')}
  if(no===2){if(ok('lv'))S(bg({})+cylArt(CYL.A,BY,{lv:CYL.L0+CYL.dA,inner:onionInCyl(CYL.A,false),mark:CYL.L0})+cylArt(CYL.B,BY,{lv:CYL.L0+CYL.dB,inner:onionInCyl(CYL.B,true),mark:CYL.L0})+mini(CYL.A,BY+34,'뿌리를 자른 파',17)+mini(CYL.B,BY+34,'뿌리를 자르지 않은 파',17),'230 60 500 430','3일 뒤 (빨간 선: 처음 물 높이)')}
  if(no===3){if(ok('sec0'))S(crossView(100,100,0)+longView(260,100,0),'20 10 310 180','처음 줄기의 단면');if(ok('sec1'))S(crossView(100,100,1)+longView(260,100,1),'20 10 310 180','하루 뒤 줄기의 단면')}

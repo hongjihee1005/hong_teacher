@@ -54,8 +54,8 @@
 - [x] g5weather
 - [x] g5heat
 - [x] g5energy
-- [ ] g6motion
-- [ ] g6plant
+- [x] g6motion
+- [x] g6plant
 - [ ] g6earth
 - [ ] g6season
 - [ ] g6burn
