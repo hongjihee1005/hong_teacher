@@ -48,9 +48,9 @@
 - [x] g4climate
 - [x] g5strata
 - [x] g5light
-- [ ] g5solution
+- [x] g5solution
 - [ ] g5body
-- [ ] g5mixture
+- [x] g5mixture
 - [ ] g5weather
 - [ ] g5heat
 - [ ] g5energy
