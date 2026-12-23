@@ -471,7 +471,7 @@
     "story": [
      {
       "q": "술을 마신 어른이 차 열쇠를 들고 있어요. 어떻게 할까요?",
-      "art": "night; adult:point/dizzy@140; car:blue@330; girl3:think/worry@50",
+      "art": "night; adult:hold/dizzy+=carkey@160; car:blue@330; girl3:think/worry@50",
       "ch": [
        [
         "뒷자리에 얼른 타요.",
@@ -607,7 +607,7 @@
     }
    ],
    "vid": [
-    "hospital; boy:wave/smile@130; say:안녕하세요!@160,72; medicine@290,215*1.2; trash@400",
+    "hospital; boy:wave/smile@130; say:안녕하세요!@160,72; medicine@290,215*1.2; medbin@400,238",
     "bedroom; bed:sick@160,232; mom:hold/worry+=medicine@320; q@410,90",
     "plain:mint; medicine@120,215*1.4; ok@120,65; candy@330,205*1.2; medicine@390,215; no@350,90",
     "bathroom; sink@250; boy:reach/smile@170; bubbles@320,130; medicine@400,215",
@@ -621,28 +621,28 @@
     "kitchen; fridge@360; raincloud@360,60*0.8; medicine@130,146; ok@180,70; boy:point/smile@240<",
     "hospital; doctor:give/smile+=syrup@120; boy:reach/smile@210; fridge@350; snowflake@420,120; label:냉장 보관 약@350,50",
     "home; trash@300; pills@300,170; no@380,110; boy:no/worry@150",
-    "shop; pharmacy@350; mom:walk/smile@100; boy:give/smile+=medicine@200; box@270; label:수거함@270,175",
+    "shop; pharmacy@400; mom:walk/smile@90; boy:give/smile+=medicine@175; medbin@285,238",
     "plain:yellow; boy:think/smile@110; thinkb:하나 골라 봐요@190,65; rules:손 씻고 먹기/어른과 함께/수거함에 넣기@350,150",
-    "home; boy:cheer/happy@130; mom:stand/smile@240; medicine@330,205; box@410; ok@370,90"
+    "home; boy:cheer/happy@130; mom:stand/smile@240; medicine@330,205; medbin@410,238; ok@370,90"
    ],
    "ppt": [
-    "hospital; boy:hold/smile+=medicine@150; q@240,75; fridge@330; trash@420",
+    "hospital; boy:hold/smile+=medicine@150; q@240,75; fridge@330; medbin@420,238",
     "hospital; boy:think/calm@140; thinkb:맞을까, 틀릴까?@220,68; ok@330,120; no@400,120; medicine@365,215",
     "home; dad:point/smile@110; boy:stand/smile@200; paper:방법@310,215*1.4; magnifier@400,190",
     "home; boy:belly/sick@140; dad:call/worry@240; call:119@370,110; medicine@370,215",
-    "shop; pharmacy@350; mom:walk/smile@100; boy:give/smile+=medicine@200; box@270; label:수거함@270,175"
+    "shop; pharmacy@400; mom:walk/smile@90; boy:give/smile+=medicine@175; medbin@285,238"
    ],
    "ws": null,
    "play": {
     "hero": "home; dad:hold/smile+=water@140; boy:hold/smile+=medicine@240; clock:8@380,170; ok@240,65",
     "find": {
-     "q": "약을 알맞게 둔 곳을 찾아 눌러 봐요.",
-     "art": "home; medicine@70,205; sofa@190; pills@290,215; baby:sit/smile@375; medicine@440,75",
+     "q": "약을 알맞게 두거나 버리는 곳을 찾아 눌러 봐요.",
+     "art": "home; medbin@75,235; sofa@185; pills@280,215; baby:sit/smile@355; medicine@436,112",
      "spots": [
       [
        1,
-       "서늘한 그늘",
-       "햇빛이 들지 않아 약이 상하지 않아요."
+       "폐의약품 수거함",
+       "못 쓰는 약은 여기에 모아요."
       ],
       [
        5,
@@ -681,8 +681,8 @@
        [
         "모아서 약국 수거함에 가져가요.",
         1,
-        "땅과 물이 깨끗해져요.",
-        "shop; boy:give/smile+=medicine@170; box@250; pharmacy@350; ok@200,65"
+        "약이 땅이나 강으로 흘러가지 않아요.",
+        "shop; boy:give/smile+=medicine@170; medbin@275,238; pharmacy@390; ok@200,65"
        ],
        [
         "변기에 넣고 물을 내려요.",
@@ -942,7 +942,7 @@
    "vid": [
     "field; girl:wave/smile+=poster@130; say:안녕하세요!@180,72; bansign:smoke@330,160; megaphone@410,200",
     "street; girl:hold/smile+=megaphone@130,258; boy:hold/smile+=poster@220,258; q@300,70; adult:stand/calm@350,258; mom:stand/smile@430,258",
-    "plain:mint; bush@120,220; label:담배@120,130; arrow:right@230,170; cigpack@340,215; label:말린 잎@340,115",
+    "plain:mint; tobacco@120,220*1.3; label:담배@120,120; arrow:right@230,170; cigpack@340,215; label:말린 잎@340,115",
     "plain:gray; cig@120,205*1.3; smoke@250,190; wsign:poison@370,180*1.2",
     "body; heartorgan@150,190*1.3; arrow:down@240,150; label:니코틴@330,110; cigpack@330,205",
     "body; lung@130,195; arrow:right@230,150; lung:bad@340,195; label:타르@230,95",
@@ -1093,7 +1093,7 @@
    ],
    "vid": [
     "hospital; girl2:wave/smile@130; say:안녕하세요!@160,72; medicine@280,215*1.2; clock:8@390,190",
-    "hospital; girl2:hold/calm+=paper@140; thinkb:뭐라고 적혔지?@215,70; paper:약봉투@330,215*1.6; q@420,80",
+    "hospital; girl2:hold/calm+=paper@140; thinkb:뭐라고 적혔지?@215,70; pillbag@330,215*1.6; q@420,80",
     "home; clock:8@100,180; label:정해진 시간@100,205; pills@230,190; label:정해진 양@230,212; girl2:hold/happy+=water@370; ok@370,65",
     "hospital; girl2:cheer/happy@150; shield@270,190; medicine@350,205; ok@350,90",
     "home; clock:7@80,150; medicine:밥 전@80,220; meal@240,150*0.9; medicine:밥 뒤@240,220; bed@400,150*0.6; medicine:잠 전@400,220",
@@ -1105,13 +1105,13 @@
     "home; girl2:hold/happy+=water@170; medicine@270,205; ok@170,65; water@350,205*1.4; heart@410,90",
     "home; girl2:hold/smile+=medicine@180; grandma:stand/smile@80; ok@180,65; clock:8@370,170",
     "home; girl2:hold/happy+=medicine@140; say:다 나았어요@170,72; dad:stop/calm@280<; medicine@400,205; label:끝까지@400,95",
-    "shop; calendar:지남@110,200; medicine@190,215; no@190,100; arrow:right@260,170; box@330,232*1.3; label:수거함@330,150; pharmacy@430",
+    "shop; calendar:지남@110,200; medicine@190,215; no@190,100; arrow:right@262,180*0.7; medbin@320,238; pharmacy@415",
     "plain:mint; girl2:think/smile@110; thinkb:하나 골라 봐요@190,65; rules:시간 확인하기/물 준비하기/어른과 먹기@350,150",
     "home; girl2:cheer/happy@130; grandma:stand/happy@240; water@330,205; medicine@380,205; clock:8@430,130*0.8"
    ],
    "ppt": [
     "home; girl2:hold/smile+=medicine@150; clock:12@280,180; meal@390,205",
-    "hospital; girl2:hold/calm+=paper@140; thinkb:뭐라고 적혔지?@215,70; paper:약봉투@330,215*1.6; q@420,80",
+    "hospital; girl2:hold/calm+=paper@140; thinkb:뭐라고 적혔지?@215,70; pillbag@330,215*1.6; q@420,80",
     "home; clock:7@80,150; medicine:밥 전@80,220; meal@240,150*0.9; medicine:밥 뒤@240,220; bed@400,150*0.6; medicine:잠 전@400,220",
     "table; pills:bad@100,205; label:색이 변한 약@100,130; syrup@240,205; label:이상한 냄새@240,110; medicine@380,205; label:부서진 약@380,105; no@240,60*1.3",
     "home; girl2:cheer/happy@130; grandma:stand/happy@240; water@330,205; medicine@380,205; clock:8@430,130*0.8"
@@ -1528,7 +1528,7 @@
         "다른 어른께 얼른 알려요.",
         1,
         "어른이 대신 운전할 사람을 부를 수 있어요.",
-        "home; girl2:point/worry@140; mom:call/calm@240; car:taxi@390; ok@240,45"
+        "night; girl2:point/worry@140; mom:call/calm@240; car:taxi@390; ok@240,45"
        ],
        [
         "옆에 타서 길을 알려 줘요.",

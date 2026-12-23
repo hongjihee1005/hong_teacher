@@ -17,8 +17,8 @@
     "home; table@300; fire@300,190*0.4; dad:sit/sleep@120; zzz@170,80; warn@390,60",
     "classroom; girl:hold/smile@160; shield@270,190; boy:up/happy@380",
     "park; fire@320*0.6; boy:no@170; bansign:fire@400,90",
-    "home; table@320; label:성냥·라이터@320,165; girl:stop@170; bansign:touch@400,90; dad:stand/smile@70",
-    "home; hotplate@350,232*1.4; label:전기난로@350,178; boy:walk/smile@110; arrow:left@230,150; wsign:hot@420,90",
+    "home; table@320; lighter@320,184*0.8; label:성냥·라이터@320,110; girl:stop@170; bansign:touch@400,90; dad:stand/smile@70",
+    "home; heater@350*1.2; label:전기난로@350,135; boy:walk/smile@110; arrow:left@230,150; wsign:hot@420,90",
     "home; multitap:fire@320,226; girl:point/oops@170; no@420,60",
     "bedroom; outlet@280,175; plug@350,225; boy:give/smile@180; ok@420,60",
     "home; girl:think@110; thinkb:나의 약속은?@200,60; rules:불장난 안 하기/성냥 안 만지기/코드 빼기@350,130",
@@ -27,8 +27,8 @@
    "ppt": [
     "classroom; teacher:stand/smile@110; girl:hold/smile@240; bansign:fire@370,110",
     "home; fire@330*0.6; boy:stand/worry@160; thinkb:왜 위험할까?@245,55",
-    "home; hotplate@330,232*1.4; label:전기난로@330,176; tshirt@400,215*0.8; girl:point/worry@180; warn@330,120",
-    "home; table@320; label:성냥·라이터@320,165; boy:no@170; bansign:fire@420,80",
+    "home; heater@330*1.2; label:전기난로@330,135; tshirt@400,215*0.8; girl:point/worry@180; warn@430,80",
+    "home; table@320; lighter@320,184*0.8; label:성냥·라이터@320,110; boy:no@170; bansign:fire@420,80",
     "bedroom; outlet@280,175; plug@370,225; girl:hold/smile@170; ok@240,50",
     "home; mom:stand/smile@90; boy:hold/happy+=paper@200; poster:불조심@330,190; girl:point/smile@410"
    ],
@@ -38,7 +38,7 @@
     "hero": "home; dad:hold/smile+=plug@110; girl:cheer@240; outlet@340,185; shield@430,220*0.7",
     "find": {
      "q": "불이 날 수 있는 곳을 세 군데 찾아 눌러 봐요.",
-     "art": "home; multitap@90,226; fire@220,225*0.35; hotplate@350,226*1.4; tshirt@350,178*0.8; tv@240,150*0.7; doll@430",
+     "art": "home; multitap@90,226; fire@220,225*0.35; heater@350*1.2; tshirt@350,175*0.8; tv@240,150*0.7; doll@430",
      "spots": [
       [
        1,
@@ -60,7 +60,7 @@
     "story": [
      {
       "q": "방에서 라이터를 찾았어요. 어떻게 할까요?",
-      "art": "bedroom; table@320; label:라이터@320,165; boy:think@160; q@240,70",
+      "art": "bedroom; table@320; lighter@320,184*0.8; boy:think@160; q@240,70",
       "ch": [
        [
         "한 번만 켜 봐요.",
@@ -122,14 +122,14 @@
        "ball"
       ],
       [
-       "콘센트 먼지 닦기",
+       "어른이 콘센트 먼지 닦기",
        0,
        "towel"
       ],
       [
        "라이터로 장난치기",
        1,
-       "fire"
+       "lighter"
       ],
       [
        "가스 밸브 잠그기",
@@ -207,7 +207,7 @@
    ],
    "vid": [
     "classroom; boy:wave/happy+bag@150; under@350; say:머리를 지켜요@235,75",
-    "home; girl:think@150; thinkb:흔들흔들?@225,60; lampd@350,150; quakel@350",
+    "home; girl:think@150; thinkb:흔들흔들?@225,60; table@350; lampd@350,184; quakel@350",
     "quake; boy:stand/oops@150; quakel@240; fallitem@340",
     "home; phonebig:지진 발생/몸을 피해요@320; girl:stand/oops@170; noise@395,120",
     "quake; girl:think/worry@150; q@240,70; desk@350; quakel@240",
@@ -242,7 +242,7 @@
     "hero": "quake; under@240; quakel@240; bag@400; fallitem@90,120",
     "find": {
      "q": "지진이 나면 위험한 것을 세 군데 찾아 눌러 봐요.",
-     "art": "classroom; window@60,150; tv@180,90*0.8; desk@280; lampd@380,90; girl:sit@280",
+     "art": "classroom; window@60,150; tv@180,90*0.8; desk@290; table@410; lampd@410,184; girl:sit@290",
      "spots": [
       [
        1,
@@ -255,9 +255,9 @@
        "흔들리면 떨어질 수 있어요."
       ],
       [
-       4,
-       "매달린 전등",
-       "흔들리다가 떨어질 수 있어요."
+       5,
+       "탁자 위 스탠드",
+       "흔들리면 떨어져 깨질 수 있어요."
       ]
      ]
     },
@@ -358,13 +358,18 @@
      "p": "vid.7.s",
      "v": "불이 난 곳과 바람이 부는 쪽을 정하고, 선생님과 교육용 소화기로 놀이를 해 봐요.",
      "why": "교사와 함께임을 밝힘(PPT 노트와 맞춤)"
+    },
+    {
+     "p": "vid.2.s",
+     "v": "불이 막 났을 때는 소화기 하나가 소방차 한 대만큼 큰 도움이 돼요.",
+     "why": "PPT·학습지(소방차 한 대만큼)와 다름"
     }
    ],
    "vid": [
     "classroom; girl:wave/happy@150; ext@330*1.2; say:나는 소화기!@400,90",
     "hallway; boy:think@170; thinkb:어디서 봤지?@250,60; ext@350*0.8",
     "kitchen; pot:hot@330; fire@330,130*0.3; ext@180; text:소화기 = 소방차@240,24; dad:stand/worry@90",
-    "split; house@110; school@360*0.9; ext@190*0.8; ext@440*0.8",
+    "plain:blue; house@110; school@360*0.9; ext@190*0.8; ext@440*0.8",
     "home; fire@360*0.7; girl:think/worry@140; thinkb:내가 끌까?@220,60",
     "smokeroom; smoke@70,130; boy:low@200; girl:low@300; arrow:right@200,60",
     "classroom; teacher:hold/talk@130; ext@220; boy:stand/smile@310; girl:stand/smile@390",
@@ -819,7 +824,7 @@
         "벽을 톡톡톡 두드려요.",
         1,
         "힘을 아끼면서 소리로 알릴 수 있어요.",
-        "rubble; girl:kneel/calm@180; noise@245,170; firefighter:ear/smile@380"
+        "rubble; girl:kneel/calm@180; noise@245,170; firefighter:listen/smile@380"
        ],
        [
         "여기저기 파 보며 돌아다녀요.",
@@ -859,7 +864,7 @@
       [
        "라이터 켜기",
        1,
-       "fire"
+       "lighter"
       ]
      ]
     },
@@ -1107,28 +1112,28 @@
     "snow; boy:think+coat+winterhat@130; snowman@280; ice@390; thinkb:좋은 점은?@215,60",
     "snow; snowflake@80; snowflake@180,40; snowflake@400; house@260; car:blue@410*0.6; text:대설@240,24",
     "snow; girl:cold+coat+scarf@170; fever:cold@300; wind@390,90; text:한파@240,24",
-    "street; ice@240; boy:fall+coat+winterhat@230; pain@330,190; wsign:slip@410,110",
+    "snow; ice@240; boy:fall+coat+winterhat@230; pain@330,190; wsign:slip@410,110",
     "street; ice@240; car:red@120; car:blue@370; bang@245,150*0.6; snowflake@60",
     "snow; boy:cold/sick+winterhat+coat@200; fever:cold@330; gloves@420,210*0.8",
-    "home; wintercoat@350,215; hat@430,220*0.8; girl:think@160; thinkb:나가기 전에?@245,50",
+    "home; wintercoat@350,215; shoes@430,228*0.7; girl:think@160; thinkb:나가기 전에?@245,50",
     "home; tv:news@330; boy:sit/smile@170; snowflake@420,60*0.7",
-    "bedroom; girl:cheer+coat+winterhat+scarf+gloves@200; gloves@340,200; hat@420,200",
+    "bedroom; girl:cheer+coat+winterhat+scarf+gloves@200; gloves@310,200; shoes@410,215*0.8",
     "home; shoes@320,232*1.3; boy:hold/smile+coat@160; ok@420,70",
-    "street; ice@270; girl:walk/calm+coat+winterhat+gloves@230; ok@330,70; label:작은 걸음@230,60",
+    "snow; ice@270; girl:walk/calm+coat+winterhat+gloves@230; ok@330,70; label:작은 걸음@230,60",
     "split; boy:walk+coat+=phone@110; girl:walk+coat+gloves@350; no@50,50; ok@430,50; boxes@195*0.6",
     "home; mom:give/smile+=milk@130; boy:hold/happy+coat+scarf@240; sofa@380",
-    "bedroom; girl:think@100; thinkb:무엇을 챙길까?@190,55; gloves@270,200; hat@350,200; wintercoat@430,200",
+    "bedroom; girl:think@100; thinkb:무엇을 챙길까?@190,55; gloves@250,200; shoes@345,215*0.7; wintercoat@430,200",
     "snow; boy:cheer+coat+winterhat+gloves@130; girl:cheer+coat+scarf+gloves@350; heart@240,90"
    ],
    "ppt": [
     "snow; snowman@350; girl:stand/smile+coat+winterhat@200; sled@90",
-    "split; snowman@120; boy:up/happy+coat+winterhat@190; girl:fall+coat@350; ice@350",
-    "split; snowflake@70; house@130*0.8; fever:cold@330; boy:cold+coat@410",
-    "street; ice@230; car:blue@380; boy:fall+coat@180; pain@110,170",
+    "split; girl:fall+coat@110; ice@110; boy:up/happy+coat+winterhat@310; snowman@410",
+    "plain:blue; snowflake@70; house@130*0.8; fever:cold@330; boy:cold+coat@410",
+    "street; car:blue@380*0.9; ice@330,238*0.6; fever:cold@60,210; girl:fall+coat@180",
     "classroom; mat@240,240*1.8; girl:walk@180; boy:walk@300; teacher:stand/smile@420",
     "home; tv:news@350; girl:hold/smile+coat+scarf@180; wintercoat@90,200"
    ],
-   "ws": "street; ice@250; boy:fall+coat+winterhat+=phone@240; snowflake@80; snowflake@400",
+   "ws": "snow; ice@250; boy:fall+coat+winterhat+=phone@240; snowflake@80; snowflake@400",
    "play": {
     "sim": {
      "k": "bag",
@@ -1139,8 +1144,8 @@
        "장갑"
       ],
       [
-       "hat",
-       "모자"
+       "girl2:stand/happy+winterhat+scarf",
+       "털모자와 목도리"
       ],
       [
        "wintercoat",
@@ -1167,7 +1172,7 @@
     "hero": "snow; girl:walk/smile+coat+winterhat+scarf+gloves@200; ice@330; snowman@420",
     "find": {
      "q": "따뜻하게 지켜 줄 것을 세 개 찾아 눌러 봐요.",
-     "art": "snow; gloves@70,210; icecream@160,220; wintercoat@260,210; ball@345; hat@430,215",
+     "art": "snow; gloves@70,210; icecream@160,220; wintercoat@260,210; ball@345; girl2:stand/smile+winterhat+coat@430",
      "spots": [
       [
        1,
@@ -1181,15 +1186,15 @@
       ],
       [
        5,
-       "모자",
-       "머리와 귀를 따뜻하게 해요."
+       "털모자를 쓴 친구",
+       "모자가 머리와 귀를 따뜻하게 해요."
       ]
      ]
     },
     "story": [
      {
       "q": "길이 꽁꽁 얼었어요. 어떻게 걸을까요?",
-      "art": "street; ice@280; boy:think+coat+winterhat@160",
+      "art": "snow; ice@280; boy:think+coat+winterhat@160",
       "ch": [
        [
         "손을 주머니에 넣고 걸어요.",
@@ -1200,13 +1205,13 @@
         "손을 빼고 작은 걸음으로 걸어요.",
         1,
         "균형을 잡기 쉬워요.",
-        "street; ice@280; boy:walk/calm+coat+winterhat+gloves@240; ok@350,70"
+        "snow; ice@280; boy:walk/calm+coat+winterhat+gloves@240; ok@350,70"
        ],
        [
         "쭉 미끄러지며 놀아요.",
         0,
         "넘어지거나 찻길로 미끄러질 수 있어요.",
-        "street; ice@240; boy:fall+coat@230; no@350,70"
+        "snow; ice@240; boy:fall+coat@230; no@350,70"
        ]
       ]
      },
@@ -1368,7 +1373,7 @@
     "classroom; girl:cheer@120; boy:cheer@230; shield@360,190; dustc@430,70*0.6"
    ],
    "ppt": [
-    "split; sun@50; tree@180; dustc@330,90; tree@400; girl:stand@100",
+    "split; dustc@100,90; tree@180; girl:stand@370; sun@440,50; tree@290",
     "dust; boy:stand/worry+mask@150; girl:think+mask@260; thinkb:뿌연 하늘@345,60",
     "plain:yellow; map@120,200*1.4; dustc@230,90; wind@330,110; arrow:right@320,170",
     "street; smoke@60,210*0.6; car:blue@170; building@370; smoke@370,80",
@@ -1536,8 +1541,8 @@
    "vid": [
     "home; mom:wave/happy@90; girl:cheer@200; check@340,190*1.3; house@420*0.6",
     "home; boy:think@130; tv@260,150*0.7; fan@350; thinkb:무엇이 있지?@210,50; iron@430,220*0.8",
-    "home; hotplate@330,232*1.5; fire@330,205*0.35; girl:stand/oops@170; warn@330,100",
-    "home; hotplate@370,232*1.5; label:난방 기구@370,172; boy:walk/smile@120; arrow:left@240,150",
+    "home; heater@330*1.2; fire@330,170*0.4; girl:stand/oops@170; warn@330,100",
+    "home; heater@370*1.2; label:난방 기구@370,135; boy:walk/smile@120; arrow:left@240,150",
     "bedroom; outlet@330,150*1.2; dad:give/smile+=towel@230; girl:stand/smile@120",
     "home; multitap@330,226; girl:stop@170; no@330,70",
     "kitchen; boy:think@130; stove:on@280; microwave@400; q@210,70",
@@ -1549,8 +1554,8 @@
     "home; family@180; promise@330,200*1.2; banner:불조심 점검@240,34"
    ],
    "ppt": [
-    "home; hotplate@330,232*1.5; dad:stand/smile@110; boy:stand/smile@200; label:난방 기구@330,175",
-    "home; fan@400; hotplate@310,232*1.4; girl:think@160; thinkb:우리 집은?@240,55",
+    "home; heater@330*1.2; dad:stand/smile@110; boy:stand/smile@200; label:난방 기구@330,135",
+    "home; fan@400; heater@310*1.2; girl:think@160; thinkb:우리 집은?@240,55",
     "home; multitap@330,226; boy:point/worry@180; outlet@420,120*0.8; warn@330,110",
     "kitchen; stove:pot@280; mom:stand/smile+apron@150; microwave@400; gasvalve:closed@280,80*0.8",
     "home; girl:hold/smile+=pencil@150; check@290,200*1.3; mom:stand/smile@400",
@@ -1562,7 +1567,7 @@
     "hero": "home; check@240,200*1.5; mom:stand/smile@110; boy:cheer@360; shield@440,200*0.6",
     "find": {
      "q": "불이 날 수 있는 곳을 세 군데 찾아 눌러 봐요.",
-     "art": "kitchen; stove:fire@90; microwave@220; multitap@340,150*0.9; cat@220; towel@420,190; hotplate@420,225",
+     "art": "kitchen; stove:fire@90; microwave@220; multitap@340,150*0.9; cat@220; towel@430,195; heater@430*0.9",
      "spots": [
       [
        1,
@@ -1700,7 +1705,7 @@
    "vid": [
     "classroom; boy:wave/happy@150; kit@330*1.2; say:미리 준비!@235,75",
     "home; tv:news@340; girl:think/worry@170; thinkb:무서웠어요@250,50",
-    "quake; quakel@240; girl:stand/oops@200; lampd@370,110",
+    "quake; quakel@240; girl:stand/oops@200; table@370; lampd@370,184",
     "space; crack@240,215*1.6; arrow:right@130,200; arrow:left@350,200; bang@240,140",
     "home; map@330,210*1.5; boy:point/calm@190; quakel@330,240*0.5",
     "rubble; building:crack@360*0.9; crack@170,236; warn@100,70",
@@ -1715,7 +1720,7 @@
     "home; family@170; kit@310; girl:cheer@410"
    ],
    "ppt": [
-    "home; lampd@330,130; quakel@240; boy:stand/oops@200",
+    "home; table@350; lampd@350,184; quakel@240; boy:stand/oops@200",
     "classroom; girl:stand/talk@160; boy:stand/wow@300; say:흔들렸어요@235,70; quakel@240",
     "space; crack@240,215*1.6; arrow:right@130,200; arrow:left@350,200",
     "quake; fallitem@330,110; fridge@420; girl:duck@200; quakel@240",
@@ -1765,7 +1770,7 @@
     "hero": "home; kit@330*1.3; girl:cheer@150; dad:stand/smile@430",
     "find": {
      "q": "지진이 나면 위험한 것을 세 군데 찾아 눌러 봐요.",
-     "art": "home; window@70,150; fridge@190; flower@190,88; table@310; lampd@430,110",
+     "art": "home; window@70,150; fridge@190; flower@190,88; doll@300; table@410; lampd@410,184",
      "spots": [
       [
        1,
@@ -1778,9 +1783,9 @@
        "크게 흔들리면 넘어질 수 있어요."
       ],
       [
-       5,
-       "높이 매달린 전등",
-       "흔들리다가 떨어질 수 있어요."
+       6,
+       "탁자 위 스탠드",
+       "흔들리면 떨어져 깨질 수 있어요."
       ]
      ]
     },

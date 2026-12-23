@@ -222,9 +222,9 @@
     "home; map@280,210*1.4; mom:point/smile@140; girl2:stand/calm@400; shelter@50*0.6",
     "mountain; rockfall@330; raincloud@120; ban@240,150*0.8; boy:no+rain+hood@110",
     "stairs; puddle@80*1.4; girl2:run/worry@190; dad:run/worry@280; arrow:up@400,90",
-    "river; no@240,100; raincloud@390; boy:reach/oops+rain@110; mom:stop+rain@30",
+    "river; no@240,100; raincloud@390; boy:reach/oops+rain@150; mom:stop+rain@60",
     "flood; label:15cm@110,120; shoes@240,232*1.5; arrow:right@350,200; girl2:trip/oops+rain@180,190*0.01",
-    "rain; light@330; lightning@410,120; bansign:touch@240,130; boy:stop+rain+hood@130",
+    "rain; pole@320; light@260*0.8; lightning@410,120; bansign:touch@195,100*0.7; boy:stop+rain+hood@90",
     "gym; shelter@60; adult:hold/smile+=check@170; girl2:stand/talk+bag@280; dad:stand/smile+bag@370; say:저 왔어요!@350,60",
     "street; crack@300,220*1.6; car@90,232*0.8; barrier@300; warn@300,110; boy:stop@200",
     "bathroom; tap@330,200; soap@430,205; girl2:hold/calm@230; spoiled@90,215; ban@90,190*0.6",
@@ -476,7 +476,7 @@
     "hallway; crack@240,230*1.4; magnifier@330,180*1.3; girl2:stand/worry@130; ex@240,60",
     "hallway; crack@230,232*1.6; door:open@350; boy:push/oops@270; label:문이 뒤틀려요@350,60",
     "hallway; wall@110,150; rockfall@330; girl2:stand/oops@210; label:돌이 떨어져요@350,90",
-    "hallway; noise@130,130*1.3; crack@130,200; boy:ear/oops@260; label:쩍 쩍@130,90",
+    "hallway; noise@130,130*1.3; crack@130,200; boy:listen/worry@260; label:쩍 쩍@130,90",
     "street; building:crack@400; girl2:run/talk@150<; boy:run/worry@240<; say:나가세요!@235,50; call:119@60,60",
     "rubble; boy:sit/worry@220; q@300,80; dustc@400,100",
     "rubble; exit@400,60; arrow:right@320,130; girl2:walk/worry@200; flashlight@280,190*0.7",
@@ -494,7 +494,7 @@
    "ppt": [
     "street; building@340*1.2; teacherm:point/smile@170",
     "street; building:crack@340; dustc@260,150; girl2:think/worry@150; q@240,60",
-    "hallway; crack@230,232*1.6; door:open@360; boy:ear/oops@150; noise@80,140",
+    "hallway; crack@230,232*1.6; door:open@360; boy:listen/worry@150; noise@80,140",
     "hallway; elevator@380; ban@380,150*0.8; girl2:up/calm+=bag@140; boy:up/calm+=book@240",
     "classroom; board:O X 퀴즈@350*0.9; girl2:up/happy@120; boy:think@230"
    ],
@@ -605,7 +605,7 @@
       [
        "라이터를 켜서 밝히기",
        1,
-       "fire"
+       "lighter"
       ],
       [
        "천으로 입과 코 가리기",
@@ -692,7 +692,7 @@
     "home; mom:hug/calm@260; boy:cold@160; gloves@380,235; shoes@420,240*0.7; fever@60,200",
     "bathroom; tap:hot@320,190; beaker@320,235*1.4; boy:hold/calm@200; label:38도에서 42도@320,70; mom:stand/smile@90",
     "split; boy:hold/hurt@110; snowflake@180,130; no@40,50; boy:hold/calm+gloves@360; ok@440,50",
-    "split; hotplate@170,232*1.2; boy:hold/hurt@80; no@40,40; mom:hold/calm+=blanket@300; boy:stand/calm@390; ok@440,40",
+    "split; heater@170*1.2; boy:hold/hurt@80; no@40,40; mom:hold/calm+=blanket@300; boy:stand/calm@390; ok@440,40",
     "snow; girl2:cold/sick+coat@200; fever:cold@310,210*1.4; q@400,80",
     "hospital; bed:sick@310; fever:cold@170,210*1.4; doctor:stand/worry@90; label:35도 아래@170,75",
     "pool; boy:cold/worry+swim@200,225; sun@400,50*0.8; label:여름 물속에서도@240,60; fever:cold@320,210",
@@ -709,7 +709,7 @@
     "snow; boy:fall+coat@180; ice@190; girl2:cold+coat@350; q@260,60",
     "bathroom; tap:hot@330,190; boy:hold/calm@230; mom:stand/smile@120; label:문지르지 않아요@330,70; no@440,110",
     "home; dad:give/calm+=blanket@170; girl2:cold@280; fever:cold@400,210*1.3",
-    "bedroom; wintercoat@280,205; gloves@350,205; hat@430,205; boy:hold/happy+scarf@160"
+    "bedroom; wintercoat@330,205; gloves@410,205; boy:stand/happy+scarf+winterhat@170"
    ],
    "ws": "snow; boy:hold/hurt+coat+gloves@200; girl2:stand/worry+coat+winterhat@310; fever:cold@110,210; house@420*0.6",
    "play": {
@@ -717,7 +717,7 @@
     "hero": "snow; girl2:walk/smile+coat+winterhat+scarf+gloves@190; fever:cold@330,210*1.4; snowflake@420",
     "find": {
      "q": "추운 날 몸을 따뜻하게 지키는 것을 세 개 찾아 눌러 봐요.",
-     "art": "snow; gloves@65,210; icecream@155,220; wintercoat@245,205; fan@335*0.8; hat@430,215",
+     "art": "snow; gloves@65,210; icecream@155,220; wintercoat@245,205; fan@335*0.8; girl2:stand/smile+winterhat+coat@430",
      "spots": [
       [
        1,
@@ -731,8 +731,8 @@
       ],
       [
        5,
-       "모자",
-       "머리와 귀로 열이 빠져나가는 것을 막아요."
+       "털모자를 쓴 친구",
+       "모자는 머리와 귀로 열이 빠져나가는 것을 막아요."
       ]
      ]
     },
@@ -818,7 +818,7 @@
       [
        "난로에 바로 대기",
        1,
-       "hotplate"
+       "heater"
       ]
      ]
     },
@@ -1075,8 +1075,8 @@
     "night; boy:think@170; thinkb:무엇이 떨어질까?@270,60; meteor@390,80*0.8",
     "space; meteor@130,110*1.2; label:자연물체@130,190; satellite@350,110*1.2; label:인공물체@350,160",
     "space; satellite@270,100; rock@170,130*0.5; bang@230,120*0.8; rock@350,160*0.4; rock@120,70*0.3",
-    "split; wall@110,236*1.2; girl2:duck@110; label:실내@110,40; boy:run/worry@310; school@420*0.7; label:실외@350,40",
-    "home; computer@330,200*1.2; girl2:hold/smile@180; label:국민재난안전포털@330,80; rock@430,238*0.6",
+    "plain:blue; wall@110,236*1.2; girl2:duck@110; label:실내@110,40; boy:run/worry@310; school@420*0.7; label:실외@350,40",
+    "home; computer@330,200*1.2; girl2:hold/smile@180; label:국민재난안전포털@330,80",
     "space; satellite@100,80*0.7; rock@200,60*0.4; rock@300,110*0.5; satellite@390,70*0.8; robot@420,150*0.5; q@240,130",
     "classroom; board:우주쓰레기@330*0.9; boy:stand/talk@110; girl2:think@210; satellite@330,60*0.8",
     "space; satellite@150,110; robot@330,170*1.2; rock@240,80*0.5; arrow:right@240,130; label:우주 탐험의 길@330,60",
@@ -1089,7 +1089,7 @@
    "ppt": [
     "night; satellite@330,90*1.3; star@120,60; girl2:pointup/happy@200",
     "night; meteor@340,90; satellite@110,80; boy:think/wow@210",
-    "split; girl2:duck@110; wall@110,238*0.9; label:실내@110,40; boy:run/worry@310; building@420*0.8; label:실외@330,40",
+    "plain:blue; girl2:duck@110; wall@110,238*0.9; label:실내@110,40; boy:run/worry@310; building@420*0.8; label:실외@330,40",
     "space; satellite@240,120*1.6; rock@80,100*0.6; rock@400,100*0.5; label:우주청소부@240,60",
     "space; satellite@100,90; satellite@240,70*0.8; satellite@380,100; meteor@300,160*0.8; warn@240,150"
    ],
@@ -1237,8 +1237,8 @@
     },
     {
      "p": "vid.6.s",
-     "v": "둘째, 안전벨트를 머리부터 써서 꼬이지 않게 겨드랑이 밑에 걸고 고정 고리를 조여요.",
-     "why": "무엇을 조이는지 또렷하게"
+     "v": "둘째, 지지대를 창밖으로 밀어요. 셋째, 아래에 사람이 없는지 보고 줄이 감긴 릴을 창밖으로 던져요.",
+     "why": "완강기 순서 통일(정책브리핑 2024.10.17 걸기·던지기·조이기·내리기, 대구소방안전본부)"
     },
     {
      "p": "vid.8.s",
@@ -1247,7 +1247,7 @@
     },
     {
      "p": "vid.9.s",
-     "v": "완강기는 25킬로그램이 넘어야 내려가요. 몸무게가 가벼운 어린이는 어른이 벨트를 채워 주고 위에서 줄을 당겨 내려보내요.",
+     "v": "몸무게가 가벼운 어린이는 완강기가 잘 내려가지 않을 수 있어요. 그래서 혼자 쓰지 않고, 어른이 벨트를 채워 주고 도와줘야 해요.",
      "why": "단위를 말로, 누가 하는지 밝힘"
     },
     {
@@ -1257,18 +1257,38 @@
     },
     {
      "p": "ppt.2.b.0",
-     "v": "고리에 걸고 나사 조이기, 벨트 매기",
-     "why": "기호(→)를 뺌"
+     "v": "고리에 걸고 나사 조이기",
+     "why": "완강기 순서 통일(정책브리핑 2024.10.17 걸기·던지기·조이기·내리기, 대구소방안전본부)"
     },
     {
      "p": "ppt.2.b.1",
-     "v": "지지대 내놓기, 릴 던지기",
-     "why": "기호(→)를 뺌"
+     "v": "지지대 밀고 릴 던지기, 벨트 매기",
+     "why": "완강기 순서 통일(정책브리핑 2024.10.17 걸기·던지기·조이기·내리기, 대구소방안전본부)"
     },
     {
      "p": "ppt.2.b.2",
      "v": "창틀에 앉기, 벽을 밀며 내려오기",
      "why": "기호(→)를 뺌"
+    },
+    {
+     "p": "vid.7.s",
+     "v": "넷째, 안전벨트를 머리부터 써서 꼬이지 않게 겨드랑이 밑에 걸고 고정 고리를 조여요.",
+     "why": "완강기 순서 통일(정책브리핑 2024.10.17 걸기·던지기·조이기·내리기, 대구소방안전본부)"
+    },
+    {
+     "p": "ws.0.items.0.1",
+     "v": 2,
+     "why": "완강기 순서 통일(정책브리핑 2024.10.17 걸기·던지기·조이기·내리기, 대구소방안전본부)"
+    },
+    {
+     "p": "ws.0.items.3.1",
+     "v": 4,
+     "why": "완강기 순서 통일(정책브리핑 2024.10.17 걸기·던지기·조이기·내리기, 대구소방안전본부)"
+    },
+    {
+     "p": "ws.0.items.5.1",
+     "v": 3,
+     "why": "완강기 순서 통일(정책브리핑 2024.10.17 걸기·던지기·조이기·내리기, 대구소방안전본부)"
     }
    ],
    "vid": [
@@ -1276,11 +1296,11 @@
     "hallway; smoke@240,100; fire@400*0.7; girl2:think/worry@140; thinkb:현관이 막혔어@230,50",
     "stairs; exit@420,50; boy:walk/calm@180; mom:walk/calm@270; num:1@60,60",
     "home; window:open@346,130*1.2; dad:point/calm@230; girl2:stand/calm@120; label:피난설비@346,150",
-    "street; building@360*1.3; dad:hold/calm+belt@220,185; arrow:down@120,150; label:완강기@120,90",
-    "home; window:open@346,130*1.2; box@230,220; dad:kneel/calm@160; num:1@60,50; label:고리 걸고 나사 조이기@230,160",
-    "home; window:open@346,130*1.2; dad:stand/calm+belt@200; girl2:stand/calm@90; num:2@60,40; label:겨드랑이 밑에 벨트@200,40",
-    "street; building@330*1.3; arrow:right@230,80; label:지지대 내놓기@110,80; arrow:down@230,160; label:릴 던지기@120,160; num:3@30,80; num:4@30,160",
-    "street; building@360*1.3; dad:reach/calm+belt@250,190; arrow:down@130,160; label:벽을 가볍게 밀며@130,90; num:6@40,60",
+    "street; building@390*1.2; descender@260; dad:hold/calm+belt@170,185; arrow:down@70,150; label:완강기@260,60",
+    "home; window:open@346,130*1.2; dad:reach/calm@130; descender@230,225*0.9; num:1@60,50; label:고리 걸고 나사 조이기@200,50",
+    "street; building@330*1.3; arrow:right@230,80; label:지지대 밀기@110,80; arrow:down@230,160; label:릴 던지기@120,160; num:2@30,80; num:3@30,160",
+    "home; window:open@346,130*1.2; dad:stand/calm+belt@200; girl2:stand/calm@90; num:4@60,40; label:겨드랑이 밑에 벨트@200,40",
+    "street; building@360*1.3; dad:reach/calm+belt@250,190; arrow:down@130,160; label:벽을 가볍게 밀며@130,90; num:5@30,60; num:6@75,60",
     "home; window:open@346,130*1.2; dad:kneel/calm@230; girl2:stand/calm+belt@300; label:어른이 도와줘요@130,60",
     "home; boy:think@150; thinkb:무엇일까?@235,55; ladder@340*0.8; q@430,70",
     "home; ladder@320*0.9; arrow:down@400,190; label:아래층으로@400,130; girl2:point/calm@210",
@@ -1294,7 +1314,7 @@
    "ppt": [
     "street; building@330*1.3; teacherm:point/smile@180; smoke@330,60*0.6",
     "stairs; exit@420,50; girl2:walk/calm@190; boy:walk/calm@280; num:1@60,60",
-    "street; building@370*1.3; dad:hold/calm+belt@240,185; label:완강기@110,60; arrow:down@110,150",
+    "street; building@390*1.2; descender@260; dad:hold/calm+belt@170,185; label:완강기@260,60; arrow:down@70,150",
     "home; ladder@330; label:하향식 피난구@330,60; dad:kneel/calm@230; arrow:down@420,180",
     "classroom; card:1@250,190; card:2@320,190; card:3@390,190; girl2:hold/smile@150; boy:point/smile@60"
    ],
@@ -1321,7 +1341,7 @@
     "story": [
      {
       "q": "완강기 상자를 봤어요. 친구가 한번 꺼내 보재요.",
-      "art": "hallway; box@330; label:완강기@330,150; boy3:point/happy@230; girl2:think@130",
+      "art": "hallway; descender@330; label:완강기@330,60; boy3:point/happy@230; girl2:think@130",
       "ch": [
        [
         "살짝 매달려 봐요.",
@@ -1333,7 +1353,7 @@
         "\"급할 때 쓰는 거야.\" 하고 그대로 둬요.",
         1,
         "망가지면 정말 필요할 때 쓸 수 없어요.",
-        "hallway; box@330; label:완강기@330,150; girl2:no@200; boy3:stand/smile@110; ok@420,60"
+        "hallway; descender@330; label:완강기@330,60; girl2:no@200; boy3:stand/smile@110; ok@420,60"
        ],
        [
         "줄만 풀어 놀아요.",
@@ -1854,7 +1874,7 @@
     "hallway; hydrant@330,226*1.3; teacherm:reach/calm@220; num:1@60,60; label:버튼 누르기@330,75",
     "hallway; hydrant@100,226; dad:run/calm@240; arrow:right@330,110; fire@430*0.6; num:2@40,50",
     "hallway; hydrant@110,226*1.1; mom:reach/calm@200; dad:push/calm@330; num:3@40,40; label:밸브 열기@210,40",
-    "playground; hydrant@60,226*0.8; dad:push/calm@170; ext:spray@240; fire@390*0.6; num:4@40,40",
+    "playground; hydrant@60,226*0.8; dad:push/calm@170; arrow:right@290,170; label:물 뿌리기@300,120; fire@390*0.6; num:4@40,40",
     "hallway; hydrant@240,226; dad:hold/smile@140; mom:hold/smile@340; hands@240,95; ok@430,60",
     "playground; firefighter:point/smile@120; hydrant@240,226*0.9; girl2:hold/happy@330; boy:stand/happy@410",
     "home; boy:stand/talk@210; mom:sit/smile@330; dad:sit/smile@420; board:1 2 3 4@100*0.8; say:첫째는요...@280,65",

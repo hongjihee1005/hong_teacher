@@ -37,9 +37,9 @@
    "vid": [
     "hallway; exit@240,45*1.2; girl3:wave/happy@140; ext@340; bell@430,110",
     "classroom; boy3:think@140; thinkb:무엇을 봤지?@225,55; ext@340; detector@400,30",
-    "hallway; barrier@240,130*1.4; label:방화셔터@240,75; arrow:down@240,180; smoke@110,120; boy3:stand/oops@400",
-    "hallway; barrier@240,170*1.4; no@240,90; girl3:reach/oops@150; warn@340,90",
-    "smokeroom; barrier@180,200*1.2; girl3:walk/calm@290; boy3:walk/calm@210; arrow:right@330,60",
+    "hallway; shutter@240,190; label:방화셔터@240,50; arrow:down@320,140; smoke@110,120; boy3:stand/oops@400",
+    "hallway; shutter@250,200; no@400,60; girl3:reach/oops@150",
+    "smokeroom; shutter@100; girl3:walk/calm@290; boy3:walk/calm@210; arrow:right@330,60",
     "hallway; ext@100; hydrant@240,226; sprinkler@380,60*1.3; label:불을 끄는 설비@240,60",
     "hallway; alarm@150,130*1.2; bell@330,120*1.3; noise@240,130; boy3:ear/oops@240; label:불을 알리는 설비@240,40",
     "hallway; exit@120,70*1.2; lampd@240,130; rules:유도등/비상조명등/완강기@380,140; girl3:point/smile@200",
@@ -47,7 +47,7 @@
     "smokeroom; exit@395,52*1.3; boy3:point/calm@250; girl3:stand/calm@160; label:나가는 문@395,82",
     "night; exit@240,110*2; girl3:stand/wow@120; boy3:stand/wow@360",
     "hallway; exit@240,60*1.4; lightning@90,120*0.7; no@90,60; label:전기가 끊겨도@240,90; boy3:walk/calm@240",
-    "hallway; exit@120,80*1.2; arrow:right@240,110; girl3:walk/calm@220; boy3:walk/calm@310",
+    "hallway; exit@120,80*1.2; exitlight@300,225*1.2; girl3:walk/calm@120; boy3:walk/calm@210",
     "hallway; magnifier@80,170; girl3:hold/smile+=pencil@190; ext@290; check@400,200*1.2",
     "classroom; boy3:think@110; thinkb:꼭 기억할 것은?@200,55; rules:비상구/소화기/화재경보기@355,130",
     "hallway; exit@240,45; girl3:cheer@130; ext@240; boy3:cheer@350"
@@ -55,11 +55,11 @@
    "ppt": [
     "hallway; exit@240,45*1.2; teacher:point/smile@130; ext@340",
     "classroom; girl3:pointup/happy@130; boy3:think@240; ext@350; bell@430,110",
-    "hallway; barrier@240,170*1.4; label:방화셔터@240,105; smoke@90,120; boy3:stand/calm@390; arrow:down@240,60",
+    "hallway; shutter@240; label:방화셔터@240,100; smoke@90,120; boy3:stand/calm@390; arrow:down@320,140",
     "plain:mint; ext@90,200; label:불을 꺼요@90,225; alarm@240,180*1.2; label:불을 알려요@240,225; exit@390,170*1.3; label:피하게 도와요@390,225",
     "hallway; teacher:point/smile@80; girl3:hold/smile+=pencil@190; ext@290; check@400,200*1.2"
    ],
-   "ws": "smokeroom; barrier@110,200*1.2; smoke@110,90; girl3:low@240; boy3:low@310",
+   "ws": "smokeroom; shutter@110; smoke@110,90; girl3:low@240; boy3:low@310",
    "play": {
     "sim": {
      "k": "evac",
@@ -90,13 +90,13 @@
     "story": [
      {
       "q": "복도에서 방화셔터가 내려오고 있어요. 어떻게 할까요?",
-      "art": "hallway; barrier@240,150*1.4; arrow:down@240,60; girl3:think/worry@130",
+      "art": "hallway; shutter@260,195; arrow:down@350,130; girl3:think/worry@130",
       "ch": [
        [
         "닫히기 전에 얼른 밑으로 지나가요.",
         0,
         "셔터에 끼이면 크게 다쳐요.",
-        "hallway; barrier@240,170*1.4; girl3:trip@240; no@380,60"
+        "hallway; shutter@240,195; girl3:trip@240; no@380,60"
        ],
        [
         "손으로 받쳐 멈추게 해요.",
@@ -385,8 +385,8 @@
     },
     {
      "p": "ppt.3.b.0",
-     "v": "부주의가 절반쯤으로 가장 많아요",
-     "why": "'약 80%'는 전국 화재 통계와 다름 — 2019년 부주의 50.2%(20,143건, 한국소방안전원 웹진 2020-03, 소방청 자료)"
+     "v": "2019년에는 부주의가 절반쯤으로 가장 많았어요",
+     "why": "어느 해 통계인지 밝힘(한국소방안전원 웹진 2020-03, 부주의 50.2%·전기 23%)"
     },
     {
      "p": "vid.3.s",
@@ -422,7 +422,7 @@
     "home; multitap:fire@330,226; outlet@230,170; boy3:stand/oops@120; label:전기@330,120",
     "kitchen; stove@330; mom:stand/smile+apron@220; girl3:point/smile@120; ok@430,50",
     "classroom; teacher:hold/talk+=paper@110; boy3:think@230; magnifier@350,180*1.4",
-    "field; trash@330; trash@390; smoke@350,150*0.5; boy2:hold@260; bansign:fire@430,90*0.8; girl3:stand/oops@100",
+    "field; trash@330; trash@390; smoke@350,150*0.5; boy2:hold+=lighter@260; bansign:fire@430,90*0.8; girl3:stand/oops@100",
     "field; stranger:walk@330; gasleak@400*0.7; woman:stand/oops@130; thinkb:기름통?@215,60",
     "office; computer@330,180; smoke@330,95*0.5; adult:cover/worry@150; q@240,70",
     "classroom; girl3:stand/talk@120; boy3:think@220; boy2:point/talk@320; paper@420,200; magnifier@60,170",
@@ -466,7 +466,7 @@
     "story": [
      {
       "q": "친구가 쓰레기 모으는 곳에서 라이터를 주웠대요.",
-      "art": "field; trash@340; boy2:hold/happy@230; girl3:stand/worry@120; q@400,80",
+      "art": "field; trash@340; boy2:hold/happy+=lighter@230; girl3:stand/worry@120; q@400,80",
       "ch": [
        [
         "\"나도 한번 켜 볼래.\"",
@@ -478,7 +478,7 @@
         "\"위험해. 선생님께 드리자.\"",
         1,
         "큰불을 미리 막을 수 있어요.",
-        "field; teacher:hold/smile@320; boy2:give/smile@220; girl3:stand/happy@120; ok@420,60"
+        "field; teacher:hold/smile@320; boy2:give/smile+=lighter@220; girl3:stand/happy@120; ok@420,60"
        ],
        [
         "\"쓰레기통에 도로 넣자.\"",
@@ -532,7 +532,7 @@
       [
        "라이터로 장난쳤어요",
        0,
-       "fire"
+       "lighter"
       ],
       [
        "껍질이 벗겨진 전선을 썼어요",
@@ -672,7 +672,7 @@
      },
      {
       "q": "급식 줄에서 갑자기 재채기가 나와요.",
-      "art": "classroom; boy3:stand/oops@200; meal@330,190; girl3:stand@420",
+      "art": "classroom; boy3:stand/oops@200; table@330*0.8; meal@330,194; girl3:stand@420",
       "ch": [
        [
         "두 손으로 막아요.",
@@ -683,13 +683,13 @@
         "고개를 돌려 옷소매로 가려요.",
         1,
         "침방울이 멀리 튀지 않아요.",
-        "classroom; boy3:cover/calm@200; meal@340,190; ok@280,60"
+        "classroom; boy3:cover/calm@200; table@340*0.8; meal@340,194; ok@280,60"
        ],
        [
         "그냥 해요.",
         0,
         "침방울이 음식과 친구에게 튀어요.",
-        "classroom; boy3:stand/oops@180; cough@245,130; meal@340,190; no@430,60"
+        "classroom; boy3:stand/oops@180; cough@245,130; table@340*0.8; meal@340,194; no@430,60"
        ]
       ]
      }
@@ -970,10 +970,10 @@
    "vid": [
     "kitchen; gasvalve:closed@320,95; stove@320; girl3:wave/happy@150; warn@430,60",
     "camp; burner@320; dad:sit/smile@230; boy3:think@110; thinkb:어떤 가스지?@200,50",
-    "plain:warm; stove@90,190; label:도시가스@90,220; gasleak@240,210*0.9; label:LPG 가스@240,228; burner@390,205; label:부탄가스@390,228",
+    "plain:warm; stove@90,190; label:도시가스@90,220; gasleak@240,210*0.9; label:LPG 가스@240,228; butane@390,205; label:부탄가스@390,228",
     "kitchen; gasleak@330; explosion@410,170*0.5; boy3:stand/oops@150; warn@330,60",
     "bedroom; phone@300,220; battery@240,220; fire@300,165*0.3; girl3:stand/oops@140",
-    "carin; gasleak@350,160*0.7; sun@240,60*0.8; fever@150,190; warn@350,70; box@120,130*0.8",
+    "carin; butane@350,195; sun@240,60*0.8; fever@150,190; warn@350,90; box@120,130*0.8",
     "kitchen; gasleak@380; girl3:cover/worry@170; thinkb:이 냄새는?@250,50",
     "kitchen; window:open@273,115*1.1; boy3:reach/calm@180; ban@400,130*0.7; outlet@400,175; label:불·스위치 금지@400,215",
     "bathroom; sink@320; girl3:hold/hurt@210; label:깨끗한 물로@320,70",
@@ -987,7 +987,7 @@
    "ppt": [
     "kitchen; stove@320; gasvalve@320,95; teacher:point/smile@180",
     "camp; burner@330; mom:sit/smile@420; girl3:point/talk@240; boy3:stand/smile@150",
-    "plain:gray; gasleak@90; battery@230,215; fire@230,160*0.3; car@390*0.8; sun@390,70*0.6",
+    "plain:gray; butane@90*1.2; battery@230,215; fire@230,160*0.3; car@390*0.8; sun@390,70*0.6",
     "street; explosion@420*0.7; girl3:cover/worry+=towel@130; boy3:run/worry@230<; arrow:left@60,120",
     "classroom; board:O X 퀴즈@350*0.9; girl3:up/happy@120; boy3:up/happy@220"
    ],
@@ -1007,7 +1007,7 @@
     "hero": "kitchen; gasvalve:closed@330,95; stove@330; boy3:stop@180; shield@60,200; gasleak@440",
     "find": {
      "q": "폭발 사고로 이어질 수 있는 위험을 세 군데 찾아 눌러 봐요.",
-     "art": "camp; burner:big@235; campfire@335*0.8; gasleak@425,236*0.7; burner@120,228*0.7",
+     "art": "camp; burner:big@235; campfire@335*0.8; butane@400; burner@120,228*0.7",
      "spots": [
       [
        1,
@@ -1029,7 +1029,7 @@
     "story": [
      {
       "q": "여름날, 삼촌이 차 안에 부탄가스 통을 두려고 해요.",
-      "art": "street; car@320; sun@400,45*0.7; dad:hold+=gasleak@200; boy3:think@100",
+      "art": "street; car@320; sun@400,45*0.7; dad:hold+=butane@200; boy3:think@100",
       "ch": [
        [
         "\"금방 오니까 괜찮아요.\"",
@@ -1041,7 +1041,7 @@
         "\"뜨거워지면 터질 수 있어요. 꺼내 주세요.\"",
         1,
         "열을 받으면 가스 통이 터질 수 있어요.",
-        "street; car@340; dad:hold/smile+=gasleak@210; boy3:stand/talk@110; ok@60,60"
+        "street; car@340; dad:hold/smile+=butane@210; boy3:stand/talk@110; ok@60,60"
        ],
        [
         "\"창문을 조금 열어 두면 돼요.\"",
@@ -1099,7 +1099,7 @@
       [
        "라이터 켜기",
        1,
-       "fire"
+       "lighter"
       ],
       [
        "밖으로 나가기",
@@ -1376,7 +1376,7 @@
     "home; tv:news@330; map@430,225*0.7; girl3:sit/calm@130; boy3:sit/calm@220",
     "home; boy3:sit/calm@170; girl3:sit/calm@260; sofa@390; label:집 안에 있어요@240,130",
     "site; barrier@200*1.3; bansign:enter@200,120; wind@400,90; girl3:stop+rain+hood@90",
-    "storm; light:blink@330; lightning@410; bansign:touch@230,130; boy3:stop+rain+hood@120",
+    "storm; pole@320; light:blink@250*0.8; lightning@410; bansign:touch@190,100*0.7; boy3:stop+rain+hood@90",
     "street; wire@320,240*1.5; warn@320,160; arrow:left@230,120; girl3:walk/worry@130<",
     "flood; ban@240,110; floodcar@370*0.8; boy3:no+rain@100,205",
     "storm; lightning@360*1.2; house@240*0.9; girl3:run/worry+rain+hood@120; arrow:right@170,90*0.6",
@@ -1396,7 +1396,7 @@
     "home; kit@300; flashlight@100,225; water@200,225; rules:묶기/챙기기/대피하기@400,130",
     "classroom; poster:태풍 안전@240,190*1.4; girl3:stand/happy@120; boy3:stand/happy@360"
    ],
-   "ws": "storm; crane@390; light@270; wind@200,80; boy3:walk/worry+rain+hood@130",
+   "ws": "storm; crane@390; pole@290; light@220*0.8; wind@200,80; boy3:walk/worry+rain+hood@100",
    "play": {
     "sim": {
      "k": "bag",
@@ -1628,7 +1628,7 @@
     }
    ],
    "vid": [
-    "heat; girl3:wave/happy+sunhat@150; sun@400,60; say:왜 이렇게 덥지?@240,75",
+    "heat; girl3:wave/happy+sunhat@150; say:왜 이렇게 덥지?@240,75",
     "heat; boy3:think+sweat@170; thinkb:여름이 더 뜨거워!@270,55; fan@400",
     "plain:warm; building@60*0.8; building@150*0.9; sun@110,40*0.6; label:열섬@110,220; cloud@360,70*1.6; sun@360,150*0.8; label:열돔@360,220",
     "space; sun@380,70; fever@240,190*1.5; arrow:up@300,150; label:지구 온난화@240,40; smoke@110,190*0.7",
@@ -1640,7 +1640,7 @@
     "home; family@350; girl3:hold/happy+=paper@170; heart@260,80"
    ],
    "ppt": [
-    "heat; sun@400,60*1.4; boy3:stand/sick+sweat+sunhat@180; water@290,225",
+    "heat; boy3:stand/sick+sweat+sunhat@180; water@290,225",
     "heat; girl3:think+sweat@170; q@250,70; fever@340,210*1.4",
     "home; tv:news@330; boy3:sit/calm@180; fever@430,210; label:33도·35도·38도@330,180",
     "plain:warm; building@70*0.8; building@170*0.9; label:열섬@120,220; smoke@330,120; sun@400,60*0.8; label:지구 온난화@360,220",
@@ -1682,7 +1682,7 @@
       ]
      ]
     },
-    "hero": "heat; sun@390,60*1.4; boy3:hold/smile+sunhat+=water@150; girl3:up/happy+sunhat@240; tree@400*1.1",
+    "hero": "heat; boy3:hold/smile+sunhat+=water@150; girl3:up/happy+sunhat@240; tree@400*1.1",
     "find": {
      "q": "지구 온난화를 줄이는 데 도움이 되는 것을 세 개 찾아 눌러 봐요.",
      "art": "park; tree@75*1.2; car:red@200*0.7; bike@330*0.8; smoke@200,150*0.6; bag@430,236",
@@ -1852,7 +1852,7 @@
     "hallway; smoke@240,110; fire@400*0.7; boy3:think/worry@140; thinkb:계단이 막혔어@230,50",
     "stairs; exit@420,50; girl3:walk/calm@180; mom:walk/calm@270; num:1@60,60",
     "home; door@330*1.2; shield@420,200*0.8; boy3:stand/calm@230; label:방화문@330,55; smoke@70,110*0.6",
-    "street; building@330*1.3; dad:hold/calm+belt@200,170; arrow:down@110,170; label:완강기@110,110",
+    "street; building@390*1.2; descender@260; dad:hold/calm+belt@170,185; arrow:down@70,150; label:완강기@260,60",
     "home; ladder@330*0.8; arrow:down@400,190; label:아래층으로@400,130; boy3:point/calm@230",
     "home; wall@350,200*1.3; bang@350,150; dad:push/calm@240; girl3:stand/calm@130; label:옆집으로@430,90",
     "night; building@240*1.2; arrow:up@330,150; family@430*0.6; exit@240,85",
@@ -1865,7 +1865,7 @@
    "ppt": [
     "street; building@330*1.3; teacher:point/smile@180",
     "hallway; smoke@350,110; fire@400*0.6; girl3:stand/worry@170; q@250,70",
-    "plain:mint; door@90; label:대피공간@90,50; dad:hold/calm+belt@240,225; label:완강기@240,50; ladder@390*0.9; label:하향식 피난구@390,50",
+    "plain:mint; door@90; label:대피공간@90,50; descender@240; label:완강기@240,50; ladder@390*0.9; label:하향식 피난구@390,50",
     "home; wall@330,210*1.2; bang@330,160*0.8; boy3:push/calm@220; arrow:right@430,110*0.8",
     "home; mom:point/smile@130; girl3:hold/smile+=pencil@230; check@350,205*1.3"
    ],
