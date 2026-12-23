@@ -126,7 +126,6 @@ BODY = '''<div id="tcWrap">
 <li>같은 번호로 두 번 내면 '서명 보기'·인쇄에는 마지막 것이 보이고, 시트에는 모두 남아요.</li></ul></details>
 </div>
 <div id="sgWrap" hidden>
-<section class="lt-card" id="sgKko" hidden><p class="sg-kt">카카오톡 안에서는 서명할 때 화면이 움직일 수 있어요</p><button class="lt-btn go sg-send" type="button" id="sgKkoB"></button><p class="lt-msg" id="sgKkoH"></p><button class="lt-btn" type="button" id="sgKkoC">주소 복사하기</button></section>
 <p class="lt-msg" id="sgLoad">서명 받기를 불러오는 중이에요…</p>
 <section class="lt-card sg-doc" id="sgErr" hidden><p class="sg-err" id="sgErrM"></p></section>
 <div id="sgForm" hidden>
@@ -143,8 +142,9 @@ BODY = '''<div id="tcWrap">
 <label class="sg-agree"><input type="checkbox" id="sgOk"><span>위 안내를 읽었고, 이 서명을 냅니다.</span></label>
 <button class="lt-btn go sg-send" type="button" id="sgSend">서명 내기</button>
 <p class="lt-msg" id="sgMsg"></p></section>
+<section class="lt-card" id="sgKko" hidden><p class="sg-kt">카카오톡에서 서명이 잘 안 되나요?</p><button class="lt-btn" type="button" id="sgKkoB"></button><p class="lt-msg" id="sgKkoH"></p><button class="lt-btn" type="button" id="sgKkoC">주소 복사하기</button></section>
 </div>
-<div id="sgFull" role="dialog" aria-label="크게 서명하기" hidden><div id="sgFullPad"></div><div class="sg-fb"><button class="lt-btn" type="button" id="sgFUndo">한 획 지우기</button><button class="lt-btn" type="button" id="sgFClr">모두 지우기</button><button class="lt-btn go" type="button" id="sgFOk">다 썼어요</button></div></div>
+<div id="sgFull" role="dialog" aria-label="크게 서명하기" hidden><div id="sgFullPad"></div><div id="sgWarm" hidden><div class="ar" aria-hidden="true"></div><b>먼저 화면을 아래로<br>쭉 쓸어내려 주세요</b><span>그다음 서명해요</span></div><p id="sgFMsg" role="status" hidden></p><div class="sg-fb"><button class="lt-btn" type="button" id="sgFUndo">한 획 지우기</button><button class="lt-btn" type="button" id="sgFClr">모두 지우기</button><button class="lt-btn go" type="button" id="sgFOk">다 썼어요</button></div></div>
 <section class="lt-card sg-done" id="sgDone" hidden><div class="big" id="sgDoneT"></div><p id="sgDoneM"></p><img id="sgDoneI" alt="낸 서명"><p class="lt-msg">이 화면은 닫아도 돼요.</p>
 <button class="lt-btn" type="button" id="sgAgain">다시 서명하기 <small>(고쳐 내기·다른 사람)</small></button></section>
 </div>'''

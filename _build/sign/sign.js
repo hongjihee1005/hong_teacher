@@ -21,8 +21,20 @@ const dec=o=>{if(!o)return o;const w=String(o.who||''),m=/^\u200b*/.exec(w)[0].l
    S는 쓴 그대로의 좌표, V는 화면에 보일 때의 배율·자리(크게 쓴 서명을 작은 칸에 맞춰 보여 줌) */
 function Pad(box){
  const cv=box.querySelector('canvas'),x=cv.getContext('2d'),F=$('#sgFull'),slot=$('#sgFullPad'),home=box.parentNode,mark=document.createComment('pad');
- let S=[],cur=null,pid=null,dpr=1,full=false,fw=0,sy=0,vp0='',t0=0,dn=null,V={k:1,x:0,y:0},kind='mouse';
+ let S=[],cur=null,pid=null,dpr=1,full=false,fw=0,sy=0,vp0='',t0=0,dn=null,h0=0,w0=0,warm=0,lastH=0,V={k:1,x:0,y:0},kind='mouse';
  home.insertBefore(mark,box);document.body.appendChild(F);
+ /* 안드로이드 카카오톡(2026-12-23 선생님 녹화): 페이지를 내리면 위 주소줄·아래 단추 줄이 숨고, 큰 칸에서 첫 획을 아래로 그으면 다시 나오며 칸을 밀어냄.
+    처음 화면 높이(두 줄이 보일 때)를 재어 두고, 숨어 있으면 서명 전에 한 번 쓸어내리게 해 두 줄이 먼저 나오게 함(warm = 남은 쓸기 횟수) */
+ const KA=/KAKAOTALK/i.test(navigator.userAgent)&&/Android/i.test(navigator.userAgent);
+ addEventListener('touchstart',()=>{if(!h0){h0=innerHeight;w0=innerWidth}},{capture:true,passive:true});
+ const hid=()=>KA&&h0&&innerWidth===w0&&innerHeight>h0+20;
+ const setWarm=n=>{warm=n;$('#sgWarm').hidden=!n};
+ const say=t=>{const m=$('#sgFMsg');m.textContent=t;m.hidden=!t;clearTimeout(say.t);if(t)say.t=setTimeout(()=>{m.hidden=true},3500)};
+ addEventListener('resize',()=>{const d=Math.abs(innerHeight-lastH);lastH=innerHeight;if(!full||innerWidth!==fw0)return;
+  if(warm){if(!hid())setWarm(0);return}
+  /* 획을 긋는 동안(또는 바로 뒤) 앱의 줄이 드나들어 칸이 밀리면 그 획은 지우고 알림 */
+  if(d>20&&S.length&&(cur||Date.now()-lastUp<500)){if(cur){cur=null;pid=null}S.pop();draw();say('화면이 움직여 방금 쓴 획을 지웠어요. 이어서 다시 써 주세요.')}});
+ let fw0=0,lastUp=0,wy=0;
  const box4=()=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;S.forEach(s=>s.forEach(p=>{a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}));return[a,b,c,d]};
  function view(w,h){V={k:1,x:0,y:0};if(!S.length)return;const[a,b,c,d]=box4();if(a>=0&&b>=0&&c<=w&&d<=h)return;
   const m=14,k=Math.min(1,(w-2*m)/Math.max(1,c-a),(h-2*m)/Math.max(1,d-b));V={k,x:(w-(c-a)*k)/2-a*k,y:(h-(d-b)*k)/2-b*k}}
@@ -34,19 +46,20 @@ function Pad(box){
  function style(ctx,w){ctx.strokeStyle='#111';ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round'}
  function draw(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(V.k*dpr,0,0,V.k*dpr,V.x*dpr,V.y*dpr);style(x,3/V.k);S.forEach(s=>line(x,s));box.classList.toggle('has',S.length>0)}
  const pt=e=>{const r=cv.getBoundingClientRect();const X=Math.min(r.width-2,Math.max(2,e.clientX-r.left)),Y=Math.min(r.height-2,Math.max(2,e.clientY-r.top));return[(X-V.x)/V.k,(Y-V.y)/V.k]};
- cv.addEventListener('pointerdown',e=>{kind=e.pointerType||'mouse';if(!full&&kind!=='mouse'){dn=e.pointerId;return}e.preventDefault();if(cur)return;
+ cv.addEventListener('pointerdown',e=>{kind=e.pointerType||'mouse';if(!full&&kind!=='mouse'){dn=e.pointerId;return}e.preventDefault();if(cur)return;if(warm){pid=e.pointerId;wy=e.clientY;return}
   try{cv.setPointerCapture(e.pointerId)}catch(_){}pid=e.pointerId;cur=[pt(e)];S.push(cur);draw()});
  cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==pid)return;e.preventDefault();const l=e.getCoalescedEvents?e.getCoalescedEvents():[];(l.length?l:[e]).forEach(v=>cur.push(pt(v)));draw()});
- const up=e=>{if(!full&&dn===e.pointerId){dn=null;if(e.type==='pointerup')open();return}if(e.pointerId===pid){cur=null;pid=null}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ const up=e=>{if(!full&&dn===e.pointerId){dn=null;if(e.type==='pointerup')open();return}if(e.pointerId===pid){if(warm&&full&&!cur&&Math.abs(e.clientY-wy)>25)setTimeout(()=>{if(warm)setWarm(hid()?warm-1:0)},450);if(cur)lastUp=Date.now();cur=null;pid=null}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  /* 작은 칸: 누르든 바로 쓰기 시작하든 페이지는 밀리지 않고, 손을 떼면 큰 칸이 열림 */
  ['touchstart','touchmove','touchend'].forEach(t=>cv.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
  const VP=document.querySelector('meta[name=viewport]');
  function open(){full=true;t0=Date.now();fw=0;if(document.activeElement)document.activeElement.blur();sy=scrollY;slot.appendChild(box);F.hidden=false;document.documentElement.classList.add('sg-lock');
   /* 앱 안 브라우저(카카오톡 등)는 페이지가 맨 위일 때 아래로 긋는 획을 '당겨서 새로 고침·창 내리기'로 볼 수 있어 맨 위가 아닌 자리에 둠 */
   if(sy<2)scrollTo(0,2);
+  fw0=innerWidth;lastH=innerHeight;say('');setWarm(0);if(hid()){scrollTo(0,Math.max(2,sy-200));setWarm(2)}
   if(VP){vp0=VP.content;VP.content=vp0+', maximum-scale=1, user-scalable=no'}
   try{history.pushState({sgFull:1},'')}catch(_){}size()}
- function shut(){if(!full)return;full=false;cur=null;pid=null;mark.parentNode.insertBefore(box,mark.nextSibling);F.hidden=true;document.documentElement.classList.remove('sg-lock');if(VP)VP.content=vp0;scrollTo(0,sy);size()}
+ function shut(){if(!full)return;full=false;cur=null;pid=null;setWarm(0);mark.parentNode.insertBefore(box,mark.nextSibling);F.hidden=true;document.documentElement.classList.remove('sg-lock');if(VP)VP.content=vp0;scrollTo(0,sy);size()}
  /* 휴대폰의 '뒤로'(화면 끝 밀기)는 페이지를 떠나지 않고 큰 서명 칸만 닫음 */
  addEventListener('popstate',shut);
  $('#sgFOk').onclick=()=>{if(Date.now()-t0<350)return;shut();if(history.state&&history.state.sgFull)history.back()};
