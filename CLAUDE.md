@@ -1246,6 +1246,8 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 - 탭 셋: 목표별 확인(근거 공문·꼭 채울 조건 충족/아직·점수 어림·'더 받으면 좋은 연수'·기준마다 쓴 연수) · 내 연수 이력(하나씩 넣기, 엑셀·CSV 또는 붙여 넣기 — 머리줄 낱말로 칸 맞춤, 한 칸 기간 'A~B'는 둘로, 연수 이름으로 분류 제안, 해마다 합계) · 목표 만들기·고치기(기준: 이름·꼭 채울 조건/점수 항목·필요 시간·한 과정/합쳐서·셀 분류, '조건 더 걸기'에 기간·방식·앞 기준·점수 묶음·영역; '점수 계산 설정'에 영역·점수 이름·최대 점수·묶음 상한; 목표 복사, 분류 더하기). 기록은 localStorage `hj-training-v1`(서버로 보내지 않음), JSON 내보내기(v2: 공문 파일 base64 포함)·불러오기, CSV 내보내기.
 - **HTML을 직접 고치지 마세요.** 원본 `_build/training/`(`page.html`·`training.css`·`training.js`·`build.py`). `python3 _build/training/build.py && python3 _build/theme/apply_content_theme.py work/training/index.html`(자동 보완 `run_all.py`에도 들어 있음). 나이스 연수 이력 엑셀의 실제 칸 이름은 확인하지 못함(`FIELDS` 낱말로 맞춤) — 선생님 파일로 확인되면 맞출 것.
 
+- **사용법 영상(2026-12-23):** 판별기 맨 위 `.dz-yt`(`_build/disease/page.html`에 유튜브 주소·길이) + 첫 화면 '업무' 사용법 영상(`apply_theme.py` `VIDS`의 '감염병코드판별기'). 영상은 Playwright 화면 녹화 + 자막 + AI 음성(Supertonic 3, OpenRAIL-M — 영상 끝에 AI 음성이라고 밝힘) + 사이트 피아노 소리로 만들었고 저장소에는 넣지 않음. 새로 올리면 주소와 길이를 바꿀 것.
+
 ### 업무 › 교육과정 길잡이 (`work/curriculum/`, 2026-12-12)
 
 - 선생님 요청 '교육과정 길잡이를 업무 메뉴에'(처음엔 비밀번호 잠금, 2026-12-22에 없앰). 예산요구서와 같은 자리(`WORK`·`.wk-tools`·메인 `bn-e`·`TONLY`, 덮개는 입히지 않음)에 '🧭 교육과정 길잡이'.
