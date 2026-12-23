@@ -33,12 +33,12 @@ for i, t in enumerate(fr):
 lst.append(f"file 'f/{len(fr) - 1:05d}.jpg'")
 (D / 'list.txt').write_text('\n'.join(lst) + '\n')
 
-vol = {'click': 0.9, 'shutter': 1.6, 'pop': 1.0, 'chime': 1.3}
+vol = {'click': 0.6, 'shutter': 1.0, 'pop': 0.7, 'chime': 0.8, 'vo': 1.0}
 ins, fl = [], []
 for i, s in enumerate(M['sounds']):
     ms = int(max(0, s['t'] - t0 - CUT) * 1000)
-    ins += ['-i', str(SND / (s['k'] + '.wav'))]
-    fl.append(f"[{i + 2}:a]volume={vol[s['k']]},adelay={ms}|{ms}[s{i}]")
+    ins += ['-i', s.get('f') or str(SND / (s['k'] + '.wav'))]
+    fl.append(f"[{i + 2}:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol[s['k']]},adelay={ms}|{ms}[s{i}]")
 n = len(M['sounds'])
 logo = REPO / 'work/class-assign/logo.png'
 fc = (f"[0:v]trim=start={CUT},setpts=PTS-STARTPTS,fps=30,format=yuv420p[bg];"

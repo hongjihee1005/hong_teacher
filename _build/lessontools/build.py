@@ -35,12 +35,12 @@ PAGES = {
 }
 
 # 사용법 영상(2026-12-23 선생님 요청) — lesson-tools/media/<이름>.mp4·.jpg, 녹화 대본 _build/lessontools/video/
-VIDS = {'capture': 51, 'zoom': 38, 'pin': 38, 'postit': 55}
+VIDS = {'capture': 74, 'zoom': 55, 'pin': 57, 'postit': 72}
 def vid(key):
     if key not in VIDS: return ''
     return (f'<details class="ls-more ls-vid"><summary>🎬 사용법 영상 보기 ({VIDS[key]}초)</summary>'
             f'<video controls preload="none" playsinline width="1280" height="720" poster="media/{key}.jpg"><source src="media/{key}.mp4" type="video/mp4"></video>'
-            '<p class="ls-vidcap">실제 이 쪽을 눌러 가며 찍은 영상이에요. 수업 화면은 예시예요.</p></details>')
+            '<p class="ls-vidcap">실제 이 쪽을 눌러 가며 찍은 영상이에요. 수업 화면은 예시이고, 목소리는 AI 음성이에요.</p></details>')
 
 def other(key):   # 쪽 위 밑줄 탭 — 세 쪽 + 포스트잇 보드(POSTIT, 아래)
     out = []
