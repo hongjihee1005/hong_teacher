@@ -431,6 +431,12 @@ html:root[data-theme="dark"] .sg-v2{background:#3A3010;color:#F5E6B0;border-colo
 .sg-dfsetup .sg-dfm label{padding:7px 14px}
 .sg-dftab td em.sg-dfs{color:var(--acc);font-weight:700;font-size:13px}
 @media (max-width:600px){.sg-st3 li{flex-direction:column;gap:5px;text-align:center;font-size:15px;padding:6px 3px 10px}.sg-next{flex-wrap:wrap;gap:8px}.sg-next .lt-btn{flex:1 1 100%}.sg-next .go{order:-1;margin:0}#tcWrap .sg-next .lt-btn:not(.go){min-height:44px;border-color:transparent}.sg-next #tpNo{order:-2;flex:1 1 100%;margin:0;text-align:center}}
+
+/* 사용법 영상 링크(2026-12-23) */
+.sg-yt{margin:0 0 12px;font-size:16px;color:var(--soft,#4B5465)}
+.sg-yt a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:#24477C;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-color-scheme:dark){.sg-yt a{color:#A9C4F0}}
+:root[data-theme="dark"] .sg-yt a{color:#A9C4F0}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2881,6 +2887,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <h1>✍️ 서명 받기</h1>
 <p class="sub">가정통신문 회신·동의서 서명을 링크 하나로 받아 선생님 구글 드라이브에 모아요.</p>
 <div id="tcWrap">
+<p class="sg-yt"><a href="https://youtu.be/ablQ_q9Md7A" target="_blank" rel="noopener">▶ 사용법 영상 보기</a> <span>3분 53초 · 유튜브</span></p>
 <section class="sg-bar" id="tcBar" hidden><span class="ok">✅ 내 구글 드라이브에 연결됨</span><span class="sp"></span><a class="lt-btn" id="tcFolder" target="_blank" rel="noopener">📁 서명 폴더</a><a class="lt-btn" id="tcSheet" target="_blank" rel="noopener">📊 기록 시트</a><button class="lt-btn" type="button" id="tcSet" aria-expanded="false">⚙️ 연결 설정</button></section>
 <div class="sg-v2" id="tcV2" hidden><b>Apps Script 코드를 새것으로 바꿔 주세요.</b> 지금 코드로는 <b>서명 하나씩 지우기</b>가 되지 않고, 아주 옛 코드면 교사용(이름만)·여러 개 고르기·표에서 칸 누르기·구글 시트 연결도 저장되지 않아요.<br>① 아래 <b>새 코드 복사</b>(비밀번호가 들어 있어요) → ② Apps Script 코드 칸에 <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> → 💾 저장 → ③ <b>배포 → 배포 관리 → 연필 ✏️ → 버전: 새 버전 → 배포</b> → ④ 이 화면 새로 고침. 웹 앱 주소는 그대로예요.
 <div class="lt-row" style="margin-top:8px"><button class="lt-btn go" type="button" id="tcV2Copy">📋 새 코드 복사</button><a class="lt-btn" href="https://script.google.com/home" target="_blank" rel="noopener">Apps Script 열기</a></div></div>
