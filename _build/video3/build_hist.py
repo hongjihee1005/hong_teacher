@@ -65,7 +65,7 @@ def episodes():
 
 
 EPISODES = episodes()
-TITLE_RE = re.compile(r'^\[초등한국사(개념|사건|인물)돋보기\](\d+)[.)]')
+TITLE_RE = re.compile(r'^\[초등한국사(개념|사건|인물)돋보기\](\d+)[.)]?(.*)$')
 
 
 def channel():
@@ -77,13 +77,42 @@ def norm(t):
     return re.sub(r'\s+', '', t)
 
 
+def bare(t):
+    """제목 비교용: 빈칸·부호·'(확장)' 같은 괄호를 뺀 글자만"""
+    t = re.sub(r'\([^)]*\)', '', t)
+    return re.sub(r'[^0-9A-Za-z가-힣]', '', t)
+
+
+def match(title):
+    """영상 제목 → (시리즈 이름, 편 번호, 자세히 판인지). 번호는 그 편 제목이 영상 제목에 들어 있을 때만 믿음.
+    (2026-12-24) 유튜브 제목 '1.6 병자호란'(16편을 잘못 적음)이 1편에 붙었던 일 — 번호 뒤 숫자를 이어 붙인 번호도 견줌."""
+    m = TITLE_RE.match(norm(title))
+    if not m: return None
+    nm, num, rest = m.group(1), m.group(2), m.group(3)
+    sid = {x[1]: x[0] for x in SERIES}[nm]
+    tt = {n: bare(t) for s, _, n, _, t in EPISODES if s == sid}
+    cands = [int(num)]
+    d = re.match(r'(\d+)(.*)$', rest)
+    if d: cands.insert(0, int(num + d.group(1)))
+    for n in cands:
+        r = rest[len(d.group(1)):] if (d and n == int(num + d.group(1))) else rest
+        if n in tt and tt[n] and tt[n] in bare(r):
+            return nm, n, '확장' in title
+    return None
+
+
 def auto_links(d):
-    """채널 자료에서 (시리즈 이름, 번호) → 영상 주소. 재생목록 주소는 시리즈별로."""
+    """채널 자료에서 (시리즈 이름, 번호) → 영상 주소. 재생목록 주소는 시리즈별로.
+    같은 편이 둘이면 '(확장)'이 붙은 자세히 판을 고름."""
     vids = [v for p in d.get('playlists', []) for v in p.get('videos', [])] + list(d.get('recent', [])) + list(d.get('latest', []))
-    found = {}
+    found, big = {}, set()
     for v in vids:
-        m = TITLE_RE.match(norm(v.get('title', '')))
-        if m: found.setdefault((m.group(1), int(m.group(2))), v['id'])
+        r = match(v.get('title', ''))
+        if not r: continue
+        key = r[:2]
+        if key not in found or (r[2] and key not in big):
+            found[key] = v['id']
+            if r[2]: big.add(key)
     name = {s: nm for s, nm, _, _ in SERIES}
     links = {}
     for s, _, n, key, _ in EPISODES:
@@ -111,6 +140,13 @@ def check(links, found):
     for (nm, n) in sorted(found):
         if n > count[name[nm]]:
             print(f'[알림] 목록에 없는 한국사 {nm} 돋보기 {n}편 — build_hist.py 목록에 더하세요')
+    # 한국사 돋보기 제목인데 편 목록과 맞지 않는 영상 알리기(제목 오타 등)
+    d = channel()
+    seen = set()
+    for v in [v for p in d.get('playlists', []) for v in p.get('videos', [])] + list(d.get('recent', [])) + list(d.get('latest', [])):
+        if TITLE_RE.match(norm(v.get('title', ''))) and not match(v['title']) and v['id'] not in seen:
+            seen.add(v['id'])
+            print(f"[알림] 편 목록과 맞지 않는 한국사 영상 — 제목을 확인하세요: {v['title']}")
     for x in err: print('[문제]', x)
     return not err
 
