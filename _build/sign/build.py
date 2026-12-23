@@ -137,7 +137,7 @@ BODY = '''<div id="tcWrap">
 <div id="sgWhoBox"><label class="lt-lab" for="sgWho" id="sgWhoL"></label><input class="lt-in" id="sgWho" maxlength="20" autocomplete="off"></div></div>
 <div id="sgCh" style="margin-top:14px"><h2 id="sgChH">하나를 골라 주세요</h2><p class="sg-chh"></p><div class="sg-chs" role="group"></div></div></section>
 <section class="lt-card"><h2 id="sgS2H">2. 아래 칸에 서명해 주세요</h2>
-<div class="sg-pad" id="sgPad"><div class="ln"></div><div class="ph"><span class="m">여기에 마우스로 서명해요</span><span class="f">눌러서 크게 서명하기</span><span class="w">여기에 서명해요</span></div><canvas aria-label="서명 칸"></canvas></div>
+<div class="sg-pad" id="sgPad"><div class="ln"></div><div class="ph"><span class="m">여기에 마우스로 서명해요</span><span class="f">여기를 눌러 서명하기</span><span class="w">여기에 서명해요</span></div><canvas aria-label="서명 칸"></canvas></div>
 <div class="lt-row" style="margin-top:8px;justify-content:flex-end"><button class="lt-btn" type="button" id="sgUndo">↶ 한 획 지우기</button><button class="lt-btn" type="button" id="sgClear">모두 지우기</button></div>
 <label class="sg-agree"><input type="checkbox" id="sgOk"><span>위 안내를 읽었고, 이 서명을 냅니다.</span></label>
 <button class="lt-btn go sg-send" type="button" id="sgSend">서명 내기</button>
