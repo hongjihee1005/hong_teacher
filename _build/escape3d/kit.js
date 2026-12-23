@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { paper, txt, tag, beam, lidbox, keypad, cabinet, shell, glow, mat, mesh, artTex, canTex, plane, framed, sign, obj, add, HEX, STEEL, BZ, objs, rbox, cyl } from './core3d.js';
 export const PI = Math.PI, ball = (r, m, x = 0, y = 0, z = 0) => mesh(new THREE.SphereGeometry(r, 20, 14), m, x, y, z), lit = (c, i = .3) => new THREE.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: i }), lamp = c => new THREE.MeshBasicMaterial({ color: c });
-export const G = (...m) => { const g = new THREE.Group(); m.length && g.add(...m); return g }, at = (o, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; return o }, rot = (o, x, y = 0, z = 0) => { o.rotation.set(x, y, z); return o };
+export const G = (...m) => { const g = new THREE.Group(); m.length && g.add(...m); return g }, at = (o, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; return o }, rot = (o, x = 0, y = 0, z = 0) => { o.rotation.set(x, y, z); return o };
 export const rn = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v) };
 export const dark = (c, k = .7) => new THREE.Color(c).multiplyScalar(k).getHex();
 export const cone = (g, c, s, x, y, z) => { const q = glow(c, s, 0); q.position.set(x, y, z); g.add(q); return q };
