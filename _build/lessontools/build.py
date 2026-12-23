@@ -34,6 +34,14 @@ PAGES = {
       foot='고른 화면을 그림으로 만들어 늘 맨 위에 띄워 두는 교실 도구입니다.'),
 }
 
+# 사용법 영상(2026-12-23 선생님 요청) — lesson-tools/media/<이름>.mp4·.jpg, 녹화 대본 _build/lessontools/video/
+VIDS = {'capture': 51, 'zoom': 38, 'pin': 38, 'postit': 55}
+def vid(key):
+    if key not in VIDS: return ''
+    return (f'<details class="ls-more ls-vid"><summary>🎬 사용법 영상 보기 ({VIDS[key]}초)</summary>'
+            f'<video controls preload="none" playsinline width="1280" height="720" poster="media/{key}.jpg"><source src="media/{key}.mp4" type="video/mp4"></video>'
+            '<p class="ls-vidcap">실제 이 쪽을 눌러 가며 찍은 영상이에요. 수업 화면은 예시예요.</p></details>')
+
 def other(key):   # 쪽 위 밑줄 탭 — 세 쪽 + 포스트잇 보드(POSTIT, 아래)
     out = []
     for k, P in list(PAGES.items()) + [('postit', POSTIT)]:
@@ -43,7 +51,7 @@ def other(key):   # 쪽 위 밑줄 탭 — 세 쪽 + 포스트잇 보드(POSTIT,
 
 def build(key):
     P = PAGES[key]
-    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{MODE}': key, '{OTHER}': other(key), '{NOTE}': P['note'], '{HH}': P['hh'], '{S3}': P['s3'], '{S3S}': P['s3s'],
+    rep = {'{VID}': vid(key), '{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{MODE}': key, '{OTHER}': other(key), '{NOTE}': P['note'], '{HH}': P['hh'], '{S3}': P['s3'], '{S3S}': P['s3s'],
            '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css'),
            '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
@@ -65,7 +73,7 @@ POSTIT = dict(title='포스트잇 보드', ico='📝',
 
 def build_postit():
     P = POSTIT
-    rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{OTHER}': other('postit'),
+    rep = {'{VID}': vid('postit'), '{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{OTHER}': other('postit'),
            '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css') + '\n' + rd(HERE / 'postit.css'),
            '{BOARDCSS}': rd(HERE / 'board.css'),
            '{HEADSNIP}': rd(OG / 'head_snip.html'),
