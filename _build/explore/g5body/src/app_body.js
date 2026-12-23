@@ -245,7 +245,7 @@ function frameHTML(v,bl,mode){const r=R();let t=esc(v.frame);
   if(mode==='edit'){const st=w?' lb-fill':'';const f=UI.focus===i?' lb-focus':'';const wr=cWrong(v,r,i)?' lb-wrong':'';
    return '<button type="button" class="lb-blank'+st+f+wr+'" data-f="b'+i+'" data-blank="'+i+'" aria-label="빈칸 '+(i+1)+(w?': '+w:': 비어 있음')+(wr?', 다시 생각해 봐요':'')+'">'+(w?esc(w):'&#8203;')+'</button>'}
   return w?'<mark>'+esc(w)+'</mark>':'<span class="lb-sh-gap">______</span>'})}
-/* 결론 쓰기: 왼쪽 그림 자리에 내 예상과 내 기록을 크게(카드에 몰아 넣으면 글자가 작아졌음) */
+/* 결론 쓰기: 그림 옆(좁은 화면은 그림 아래)에 내 예상과 내 기록을 크게(카드에 몰아 넣으면 글자가 작아졌음) */
 function recLines(k){const r=R(),R0=ROWS[k],x=r.rec[k]||{};if(!x.ok)return '—';
  if(R0.t==='sel')return fOf(k).map((f,i)=>'<span>'+(f.l?'<b>'+esc(f.l)+'</b> ':'')+esc(f.o[x.f[i]])+'</span>').join('');
  if(R0.t==='num')return '<span>'+esc(x.v+' '+R0.u)+'</span>';
@@ -254,7 +254,7 @@ function recPanel(){const v=V(),r=R();let h='<div class="lb-recpanel" tabindex="
  h+='<section><h2>'+ic('clip')+'내 기록</h2><table class="lb-rtbl"><tbody>'+v.rows.map(k=>'<tr><th scope="row">'+esc(ROWS[k].n)+'</th><td>'+recLines(k)+'</td></tr>').join('')+'</tbody></table></section>';
  if(r.pred.length)h+='<section class="lb-rpred"><h2>'+ic('why')+'내 예상</h2><ul>'+v.pred.map((q,j)=>'<li>'+esc(q.q)+' <b>'+(r.pred[j]!=null?esc(q.o[r.pred[j]]):'(고르지 않았어요)')+'</b></li>').join('')+'</ul></section>';
  return h+'</div>'}
-function conclCard(){const v=V(),r=R();let h='<p class="lb-hint2">'+(narrow()?'위의':'왼쪽의')+' 내 기록을 보고 빈칸을 채워요.</p>';
+function conclCard(){const v=V(),r=R();let h='<p class="lb-hint2">내 기록을 보고 빈칸을 채워요.</p>';
  h+='<p class="lb-frame">'+frameHTML(v,r.bl,'edit')+'</p><div class="lb-chips" role="group" aria-label="낱말 카드">'+v.chips.map((c,i)=>'<button type="button" class="lb-chip" data-f="c'+i+'" data-chip="'+i+'">'+esc(c)+'</button>').join('')+'</div>';
  const all=r.bl.length&&r.bl.every(x=>x);
  if(!r.cmp)h+='<button type="button" class="lb-act" data-act="cmp" data-f="doit"'+(all&&cChanged(r)?'':' disabled')+'>'+ic('flask')+'<span>기록과 견주기</span></button>';
@@ -282,7 +282,7 @@ function sheetHTML(){const v=V(),r=R();const done=v.steps.map(id=>stepDef(v,id))
  h+='<footer class="lb-sh-f"><span>아주 단순하게 만든 모형의 결과예요. 실제 교실에서는 결과가 조금 다를 수 있어요.</span><span>만든 사람: 초등교사 홍지희</span></footer></div></article>';
  return h}
 const LABNAME='g5body';
-function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
+function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([S3.sheet(no,cap)||svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
  if(no===1){if(ok('pull'))S(armScene(MODEL.armPull,{ghost:MODEL.armRest}),'140 10 640 500','손잡이를 잡아당겼을 때');if(ok('push'))S(armScene(MODEL.armRest,{ghost:MODEL.armPull}),'140 10 640 500','손잡이를 밀었을 때')}
  if(no===2){if(ok('end')){let g='<rect x="0" y="0" width="960" height="240" fill="#FFFFFF"/>';TIMES.e2s.forEach((x,i)=>{const cx=90+i*156;g+='<circle cx="'+cx+'" cy="100" r="74" fill="#2F3E46"/>'+foodPic(x[0],cx,100,66)+'<text x="'+cx+'" y="214" text-anchor="middle" font-size="26" font-weight="800" fill="#141A26">'+x[1]+'</text>'+(i<5?'<path d="M'+(cx+70)+' 100 h12" stroke="#4B5465" stroke-width="4"/>':'')});S(g,'0 0 960 240','구멍으로 본 음식물(입 → 항문)')}}
  if(no===3){if(ok('way'))S(pumpScene({dye:1,hose:1,sq:0,up:0,dn:0,arrow:'dn',lbl:false})+arrow(260,330,260,250,'var(--lb-sci)',6),'150 60 740 430','붉은 색소 물이 이동한 쪽')}
@@ -344,17 +344,25 @@ function render(){const H=document.documentElement;H.classList.toggle('lb-big',!
  fitAll();clearTimeout(render.ft);render.ft=setTimeout(fitAll,350)}
 function fitBox(box,inner,min){if(!box||!inner)return;inner.style.zoom='';if(narrow()||!box.clientHeight)return;if(box.scrollHeight<=box.clientHeight+1)return;let z=Math.max(min,box.clientHeight/box.scrollHeight);inner.style.zoom=z.toFixed(3);let n=0;while(box.scrollHeight>box.clientHeight+1&&z>min&&n++<12){z=Math.max(min,z-.02);inner.style.zoom=z.toFixed(3)}}
 function fitAll(){fitBox($('#lbCard .lb-card-b'),$('#lbCard .lb-fit'),.76);fitBox($('#lbRail'),$('#lbRail .lb-rwrap'),.7);fitBox($('#lbSheet'),$('#lbSheet .lb-sh-in'),.56)}
+/* 결론 단계의 평면 그림(입체 그림을 쓸 수 없을 때) */
+function conclArt(no){const T=(g,vb)=>svg(g,'내가 본 결과',vb),val=k=>rowDone(k)?+R().rec[k].v:null;
+ if(no===1)return T(armScene(MODEL.armPull,{ghost:MODEL.armRest,lbl:false}),'140 10 640 500');
+ if(no===2){const seen={};TIMES.e2s.forEach(x=>{seen[x[0]]=1});return T(bg({})+doanArt({holes:1,stick:TIMES.e2s.length*STK,seen}),'130 -30 400 560')}
+ if(no===3)return T(pumpScene({dye:1,hose:1,sq:0,arrow:'dn',lbl:false}),'150 60 740 430');
+ if(no===4)return T(bg({})+lungModel({p:1,ghost:1}),'150 50 660 520');
+ return T(graphArt(['p0','p1','p2'].map(val),['t0','t1','t2'].map(val)),'0 0 800 520')}
 function renderScene(){const r=R(),s=curStep(),el=$('#lbScene');if(!el)return;NAR=narrow();LEG=[];
  let over='';
  if(UI.toast)over+='<div class="lb-toast '+(UI.toastK==='info'?'lb-toast3':'lb-toast2')+'" role="status">'+esc(UI.toast)+'</div>';
- const sv=s.k==='concl'?recPanel():sceneSVG();NAR=false;set(el,over+sv);
- const lg=$('#lbLeg');if(lg)set(lg,LEG.length?LEG.map(x=>'<span class="lb-lg">'+esc(x[1])+'</span>').join(''):'')}
+ const sv=s.k==='concl'?conclArt(V().no):sceneSVG();NAR=false;set(el,over+sv);S3.sync();
+ const lg=$('#lbLeg');if(lg)lg.classList.toggle('lb-legrec',s.k==='concl');if(lg)set(lg,s.k==='concl'?recPanel():LEG.length?LEG.map(x=>'<span class="lb-lg">'+esc(x[1])+'</span>').join(''):'')}
 function notesHTML(s){if(!s.why&&!s.care)return '';if(s.know&&!(s.k==='more'&&R().more.a==null))return notesHTML0(s)+'<div class="lb-note lb-know">'+ic('info')+'<div><b>알아 두어요</b>'+esc(s.know)+'</div></div>';return notesHTML0(s)}
 function notesHTML0(s){const hideWhy=s.k==='more'&&R().more.a==null;let h=hideWhy?'<div class="lb-note lb-know">'+ic('info')+'<div><b>알아 두어요</b>'+esc(s.pre||'두 가지를 모두 해 보고 골라요.')+'</div></div>':'<div class="lb-note lb-why">'+ic('why')+'<div><b>왜 그렇게 할까요?</b>'+esc(s.why)+'</div></div>';
  if(s.care)h+=s.care[0]==='care'?'<div class="lb-note lb-care">'+ic('care')+'<div><b>조심해요</b>'+esc(s.care[1])+'</div></div>':'<div class="lb-note lb-know">'+ic('info')+'<div><b>알아 두어요</b>'+esc(s.care[1])+'</div></div>';
  return h}
 function stepName(s){return !R().planOk&&s.n0&&V().plan?s.n0:s.n}
 function railHTML(){const v=V(),r=R(),N=v.steps.length;let h='<div class="lb-mtop"><b>'+(r.step+1)+'/'+N+' · '+esc(stepName(stepOf(r.step)))+'</b><span class="lb-mbar" aria-hidden="true">'+v.steps.map((x,i)=>'<i class="'+(i<=r.step?'lb-d':'')+'"></i>').join('')+'</span><button type="button" class="lb-mlist" data-act="rail" data-f="mlist" aria-expanded="'+UI.rail+'">'+ic('list')+'단계 목록</button></div>';
+ {const m=GROUPS.map((t,q)=>{const L=v.steps.map((id,i)=>i).filter(i=>stepOf(i).g===q);return L.length?'<span class="lb-mg'+(stepOf(r.step).g===q?' lb-now':'')+'">'+t+'<span aria-hidden="true">'+L.map(i=>'<i class="'+(i===r.step?'lb-n':i<r.step||isDone(i)&&canGo(i)?'lb-d':'')+'"></i>').join('')+'</span></span>':''}).join('');h=h.replace('<div class="lb-mtop">','<div class="lb-mtop"><span class="lb-mex">실험 '+v.no+'</span>'+m)}
  h+='<div class="lb-rwrap"><p class="lb-rk">실험 '+v.no+'</p><h2>'+esc(v.name)+'</h2><div class="lb-rlist">';
  let g=-1;v.steps.forEach((id,i)=>{const s=stepOf(i);if(s.g!==g){g=s.g;h+='<div class="lb-grp">'+GROUPS[g]+'</div>'}
   const done=isDone(i)&&i!==r.step&&(s.k!=='more'||r.max>i),now=i===r.step,ok=canGo(i);
@@ -387,7 +395,7 @@ function footHTML(v,r,s){const N=v.steps.length;
  return h+'<button type="button" class="lb-btn lb-pri'+(priOn&&priAct==='next'?' lb-go':'')+'" data-act="'+priAct+'" data-f="pri"'+(priOn?'':' disabled')+'>'+esc(pri)+ic('right')+'</button>'}
 
 /* ───────── 오늘의 실험: 탐구 문제 · 이렇게 해요 · 이것을 살펴봐요 (결과는 보여 주지 않음) ───────── */
-function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';const RS=MODEL.armRest;
+function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';const RS=MODEL.armRest;
  if(no===1){vb='140 10 640 500';
   if(k==='mk1')g=armScene(RS,{part:1,lbl:false});
   if(k==='mk4')g=armScene(RS,{lbl:false});
@@ -427,7 +435,7 @@ function lensOf(s,g){let sp=s.spot;if(typeof sp==='function')sp=sp();if(!sp||!(a
   '<clipPath id="'+id+'"><circle cx="'+lx+'" cy="'+ly+'" r="'+R2+'"/></clipPath><circle cx="'+lx+'" cy="'+ly+'" r="'+(R2+7)+'" fill="var(--w-label)"/>'+
   '<g clip-path="url(#'+id+')" class="lb-lensin"><rect x="'+(lx-R2)+'" y="'+(ly-R2)+'" width="'+2*R2+'" height="'+2*R2+'" fill="var(--w-wall)"/><g transform="translate('+lx+' '+ly+') scale('+z+') translate('+(-x)+' '+(-y)+')">'+g.replace(/ id="[^"]*"/g,'').replace(/<g class="lb-lens"[\s\S]*$/,'')+'</g></g>'+
   '<circle cx="'+lx+'" cy="'+ly+'" r="'+R2+'" fill="none" stroke="var(--lb-lens)" stroke-width="7"/></g>'}
-function homeArt(no){NAR=true;LEG=[];let g='',vb='120 70 720 420';
+function homeArt(no){const p3=S3.home(no,'실험 '+no+' 처음 모습');if(p3)return p3;NAR=true;LEG=[];let g='',vb='120 70 720 420';
  if(no===1){g=armScene(MODEL.armRest,{lbl:false});vb='140 10 640 500'}
  if(no===2){g=bg({})+doanArt({holes:1,stick:0});vb='60 -60 840 560'}
  if(no===3){g=pumpScene({dye:1,hose:1,sq:0,lbl:false});vb='150 60 740 430'}
@@ -441,7 +449,7 @@ function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fi
  '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 체온과 맥박 수는 「실험관찰」의 예시 값이고, 실제 값은 사람마다 달라요. 모형의 모양과 크기, 손잡이를 움직이는 정도, 소화 과정 막대의 그림, 펌프를 쥐는 횟수와 빠르기는 이 실험관에서 정한 것이에요. 1분 재기와 5분 쉬기는 화면에서 짧게 보여 줘요.</span></p></div>'}
 /* ───────── 동작 ───────── */
 function fx(id,ms,after){UI.fx={id,n:++UI.nonce,t0:performance.now(),ms:RM?Math.min(ms,120):ms};render();
- const n=UI.fx.n,tick=()=>{if(!UI.fx||UI.fx.n!==n)return;renderScene();requestAnimationFrame(tick)};if(!RM)requestAnimationFrame(tick);
+ const n=UI.fx.n,tick=()=>{if(!UI.fx||UI.fx.n!==n)return;if(!$('.lb-3on'))renderScene();requestAnimationFrame(tick)};if(!RM)requestAnimationFrame(tick);
  later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
 function doAnim(id,ms){fx(id,ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
 function act(a,el){const v=V(),r=R();
