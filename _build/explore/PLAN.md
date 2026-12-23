@@ -33,10 +33,10 @@
 쓰는 법·규칙·점검은 `common/KIT3D.md`. 산과 염기(g6acid)는 main에 있음. 작업 브랜치 `claude/zealous-archimedes-ko21mc`. [x] = 만들고 눈으로 검토까지 끝남.
 - [x] force
 - [x] animal
-- [ ] plant
+- [x] plant
 - [ ] life
 - [ ] matter
-- [ ] earth
+- [x] earth
 - [x] sound
 - [x] germlab
 - [x] g4magnet

@@ -778,3 +778,8 @@ html .lb-doit.lb-hold:active{background:var(--lb-sci);color:var(--lb-onsci)}
 /* 해 보기를 마친 뒤에는 행동 단추를 낮게(기록 칸 글자가 줄어들지 않게) */
 .lb-app .lb-gp.lb-ok .lb-act{min-height:2.3rem;padding:.2rem .7rem;font-size:.9rem}
 .lb-app .lb-gp.lb-ok .lb-acts{gap:.35rem}
+
+@media (min-width:821px){.lb-stage:has(#lbScene) .lb-mrow .lb-msg{min-width:18rem}}
+/* 휴대폰: 고르는 단추 글이 칸을 넘지 않게 줄을 바꿈 */
+@media (max-width:820px){#lbCard .lb-kseg button{white-space:normal!important;padding-inline:.3rem!important;line-height:1.25!important;height:auto!important;word-break:keep-all}
+ #lbCard .lb-cells>*,#lbCard .lb-cells>*>*{min-width:0;white-space:normal!important}}
