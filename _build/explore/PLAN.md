@@ -52,8 +52,8 @@
 - [x] g5body
 - [x] g5mixture
 - [x] g5weather
-- [ ] g5heat
-- [ ] g5energy
+- [x] g5heat
+- [x] g5energy
 - [ ] g6motion
 - [ ] g6plant
 - [ ] g6earth
