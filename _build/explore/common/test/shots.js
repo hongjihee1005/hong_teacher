@@ -20,7 +20,7 @@ const steps=await E(()=>V().steps.map((s,i)=>[i,stepOf(i).id,stepOf(i).k]));
 for(const [i,id,k] of steps){if(only&&only.split(',').indexOf(id)<0)continue;
  await E(i=>{const x=document.querySelector('[data-go="'+i+'"]');if(x)x.click();else go(i)},i);await p.waitForTimeout(250);
  if(k==='intro'||k==='sheet'){
-  if(k==='sheet'){await E(()=>{const r=R();V().rows.forEach(q=>{const x=ROWS[q];try{r.rec[q]=x.t==='sel'?{ok:1,f:(x.f||[]).map(f=>f.ok||0)}:x.t==='order'?{ok:1,o:x.ans||x.items}:Object.assign({ok:1,v:x.v!=null?x.v:x.show},r.rec[q]||{},{ok:1})}catch(e){}});try{save();render()}catch(e){console.log('error sheet '+e.message)}})}
+  if(k==='sheet'){await E(()=>{const r=R();V().rows.forEach(q=>{const x=ROWS[q];try{r.rec[q]=x.t==='sel'?{ok:1,f:(x.f||[]).map(f=>f.ok||0)}:x.t==='order'?{ok:1,o:x.ans||x.items}:Object.assign({ok:1,v:x.v!=null?(typeof x.v==='function'?x.v(r):x.v):x.show},r.rec[q]||{},{ok:1})}catch(e){}});try{save();render()}catch(e){console.log('error sheet '+e.message)}})}
   await p.waitForFunction(()=>{const L=[...document.querySelectorAll('.lb-ipic,.lb-sh-pic')];return L.every(x=>x.querySelector('image'))},null,{timeout:25000}).catch(()=>console.log(exp,id,'작은 그림이 다 안 바뀜'));await p.waitForTimeout(300);await shot(String(i).padStart(2,'0')+id);
   if(k==='sheet'){await p.emulateMedia({media:'print'});const f=out+'/'+exp+'.pdf';await p.pdf({path:f,preferCSSPageSize:true,printBackground:true});const n=(fs.readFileSync(f,'latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;if(n!==1)console.log(exp,'인쇄 쪽 수',n);await p.emulateMedia({media:'screen'})}continue}
  await p.waitForTimeout(900);await chk(id);await shot(String(i).padStart(2,'0')+id+'_0');

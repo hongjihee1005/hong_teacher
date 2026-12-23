@@ -32,13 +32,13 @@
 ## 2026-12-23 선생님 '다른 실험관도 새 디자인으로 하나씩 모두 3D로. 3학년부터 순서대로 모두'
 쓰는 법·규칙·점검은 `common/KIT3D.md`. 산과 염기(g6acid)는 main에 있음. 작업 브랜치 `claude/zealous-archimedes-ko21mc`. [x] = 만들고 눈으로 검토까지 끝남.
 - [x] force
-- [ ] animal
+- [x] animal
 - [ ] plant
 - [ ] life
 - [ ] matter
 - [ ] earth
 - [ ] sound
-- [ ] germlab
+- [x] germlab
 - [ ] g4magnet
 - [ ] g4water
 - [ ] g4land
