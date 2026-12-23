@@ -170,7 +170,7 @@
     "plain:purple; soju@330,215*1.5; q@330,60; girl:think/calm@150; thinkb:무엇이 들었지?@220,68",
     "body; adult:stand/calm@120; soju@220,215; arrow:right@280,170*0.8; brain@360,120*0.8; liver@360,205*0.8; label:알코올@220,110",
     "hospital; adult:sit/worry@130; heartorgan@250,190*1.2; arrow:up@330,150; label:혈압@250,85; nurse:hold/calm+=check@420",
-    "hospital; doctor:point/calm@120; label:입@220,120; adult:throat/sick@240; label:목@300,120; liver:bad@390,190; label:간@390,110",
+    "hospital; doctor:point/calm@120; adult:throat/sick@240; label:목@300,120; liver:bad@390,190; label:간@390,110",
     "body; liver@130,190; arrow:right@230,170; liver:bad@330,190; soju@430,220; ex@230,90",
     "body; brain@130,190; arrow:right@230,170; brain:bad@330,190*0.75; label:기억@330,105; beer@430,220",
     "bathroom; adult:belly/sick@150; toilet@330; apple@230,205*0.8; veggie@410,130*0.8; no@410,75",
@@ -192,7 +192,7 @@
     "home; girl:stop/calm@150; say:음료수를 마실게요@185,65; milk@290,205; grandpa:stand/oops@400",
     "home; girl:give/smile+=card@140; mom:reach/smile@260<; dad:stand/smile@360; paper:카드@440,205*0.9; heart@200,60"
    ],
-   "ws": "home; grandpa:give/smile+=beer@330<; girl:think/worry@150; rice@430,205; apple@240,205",
+   "ws": "home; grandpa:give/smile+=beer@330<; girl:think/worry@150; rice@430,205; apple@80,205",
    "play": {
     "hero": "home; girl:stop/smile@150; milk@250,205; ban@370,180; soju@370,205",
     "find": {
@@ -372,7 +372,7 @@
    "vid": [
     "classroom; girl3:wave/smile@120; say:안녕하세요!@150,72; medicine@270,215*1.2; q@270,85; pills@380,205",
     "table; syrup@100,205; label:설사 멎는 약@100,90; coffee@240,205; label:카페인@240,90;  pills@370,205; label:본드 속 물질@370,90",
-    "classroom; girl3:cheer/happy@130; medicine@260,215; coffee@340,205; pills@420,205; ok@300,90",
+    "classroom; girl3:cheer/happy@130; medicine@260,215; coffee@340,205; card:본드@420,205; ok@300,90",
     "body; girl3:stand/smile@120; brain@240,120*0.8; heart@240,200; arrow:right@320,160; girl3:cheer/wow@410",
     "hospital; doctor:give/smile+=medicine@150; girl3:give/smile@270<; ok@210,60; bed@400*0.8",
     "home; pills@110,205*1.2; pills@180,205*1.2; pills@145,170*1.2; warn@145,100; girl3:stop/worry@330; label:오남용@145,60",
@@ -389,7 +389,7 @@
     "hospital; girl3:hold/smile+=medicine@130; doctor:cheer/happy@250; ok@330,80; shield@400,190"
    ],
    "ppt": [
-    "table; medicine@100,210*1.2; coffee@220,205; pills@330,205; q@410,120",
+    "table; medicine@100,210*1.2; coffee@220,205; card:본드@330,205; q@410,120",
     "table; syrup@100,205; label:설사 멎는 약@100,90; coffee@240,205; label:카페인@240,90;  pills@370,205; label:본드 속 물질@370,90",
     "body; girl3:stand/smile@120; brain@240,120*0.8; heart@240,200; arrow:right@320,160; girl3:cheer/wow@410",
     "bedroom; boy2:hold/dizzy+=can_energy@140; can:energy@230,215; can:energy@280,215; clock:1@90,80; book@380,215; no@255,120",
@@ -742,7 +742,7 @@
     "hospital; adult:cover/sick@120; lung:bad@230,190;  label:폐암@230,95; adult:throat/sick@330; label:후두암@330,45; doctor:stand/worry@430",
     "hospital; heartorgan@120,190*1.2; label:심장병@120,90; brain:bad@260,190; label:뇌졸중@260,90; ambulance@400",
     "bathroom; mirror@300,150; adult:stand/oops@180; label:누런 이@300,75; cigpack@410,200",
-    "home; mom:sit/smile@170; heart@170,60; label:배 속 아기@240,110; dad:stop/calm@280; bansign:smoke@400,170",
+    "home; mom:sit/smile@130; heart@215,170*0.8; label:배 속 아기@215,120; dad:stop/calm@310; bansign:smoke@400,170",
     "busstop; adult:stand/calm+=cig@350,258<; smoke@280,140*0.8; boy3:cover/worry@170,258; girl:cover/worry@90,258; label:간접흡연@130,60",
     "table; vape@130,205*1.4; label:전자담배@130,100; arrow:right@220,160*0.8; brain:bad@310,175*0.9; wsign:poison@420,190",
     "table; cigpack@130,215*1.6; warn@230,180; lung:bad@330,190; label:경고 그림@330,90; magnifier@430,190",
@@ -886,6 +886,996 @@
        "담배가 탈 때 생겨요",
        1,
        "fire"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.8.s",
+     "v": "인터넷에 지나치게 매달리면 집중하는 힘과 기억력이 떨어질 수 있어요.",
+     "why": "'뇌가 고르게 자라지 못한다'는 단정하기 어려운 설명"
+    },
+    {
+     "p": "ws.2.items.0",
+     "v": "집중하는 힘과 기억력이 떨어질 수 있어요.",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "vid.5.s",
+     "v": "뉴스에 따르면 인터넷 과의존 위험에 놓인 초등학생이 적지 않대요. 나도 살펴볼 필요가 있어요.",
+     "why": "'늘어나고 있대요'는 해마다 달라짐(2025년 청소년 미디어 이용습관 진단조사에서는 위험군이 전해보다 줄었음)"
+    },
+    {
+     "p": "ppt.2.b.2",
+     "v": "과의존 위험에 놓인 초등학생이 적지 않아요.",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "vid.11.s",
+     "v": "사람을 직접 만나지 않고 상상으로만 대하면, 친구와 어울리는 힘을 기르기 어려워요.",
+     "why": "문장이 길고 어려움"
+    },
+    {
+     "p": "ws.1.text",
+     "v": "인터넷을 너무 오래 하면 목이 앞으로 나오는 거북목증후군이나, 눈이 메마르는 [안구건조증]처럼 몸이 아플 수 있어요.",
+     "why": "무슨 병인지 알 수 있는 뜻풀이가 없음"
+    }
+   ],
+   "vid": [
+    "classroom; girl2:wave/smile@120; say:안녕하세요!@150,72; computer@290,215*1.1; q@400,90",
+    "home; computer@320,215; girl2:think/happy@140; thinkb:길도 찾고, 책도 찾고@225,68; map@420,205",
+    "classroom; girl2:hold/talk+=phone@120; boy:think/smile@230; girl:hold/worry+=tablet@330; q@280,65",
+    "classroom; girl2:hold/dizzy+=phone_video@120; bag@200,215; teacher:stand/worry@320; book@420,215; no@120,60",
+    "home; girl2:hold/angry@150; computer@300,215; no@300,95; bang@205,75*0.7",
+    "home; tv:news@320; girl2:sit/oops@140; boy:sit/calm@230; q@430,80",
+    "plain:blue; girl2:hold/smile+=pencil@130; check@290,220*1.5; thinkb:나는 몇 개?@200,65",
+    "plain:pink; girl2:think/worry@160; q@240,75; brain@320,120; heart@420,120; hands@370,200",
+    "classroom; girl2:head/dizzy@150; brain@290,170; book@390,215; thinkb:방금 읽었는데@225,55",
+    "bedroom; girl2:sit/sad@150; cloud:dark@150,60; heart:break@270,160; computer:bad@380,220",
+    "home; girl2:hold/oops+=phone@110; chat:됐어/화났어?@250,90; boy:hold/angry+=phone@390; q@250,190",
+    "bedroom; girl2:sit/calm+=tablet@140; q@230,75; hands@350,190; no@350,110; clock:9@60,80*0.7",
+    "hospital; girl2:bow/hurt@120; label:거북목@120,75; boy2:cover/hurt@270; label:안구건조증@270,75; doctor:stand/worry@400",
+    "classroom; board:10가지 실천@130; girl2:point/smile@240<; check@350,220*1.4; star@430,80",
+    "plain:mint; girl2:think/smile@110; thinkb:하나 골라 봐요@190,65; rules:시간 정해 쓰기/만나서 말하기/눈과 목 쉬기@345,150",
+    "park; girl2:wave/happy@140; boy:wave/happy@280; timer@390,210; heart@215,70; ok@390,120"
+   ],
+   "ppt": [
+    "home; computer@310,215; girl2:hold/smile@150; heart@230,80; q@420,90",
+    "home; computer@320,215; girl2:think/happy@140; thinkb:길도 찾고, 책도 찾고@225,68; map@420,205",
+    "classroom; girl2:hold/dizzy+=phone_video@120; bag@200,215; teacher:stand/worry@320; book@420,215; no@120,60",
+    "hospital; girl2:bow/hurt@120; label:거북목@120,75; boy2:cover/hurt@270; label:안구건조증@270,75; doctor:stand/worry@400",
+    "park; girl2:wave/happy@140; boy:wave/happy@280; timer@390,210; heart@215,70; ok@390,120"
+   ],
+   "ws": "bedroom; girl2:bow/hurt+=phone@120; cloud:dark@290,70*0.8; boy2:sit/sad@290; computer:bad@410,225",
+   "play": {
+    "hero": "home; girl2:stretch/happy@150; computer@290,215; timer@400,205; ok@210,60",
+    "find": {
+     "q": "인터넷 때문에 생긴 문제를 찾아 눌러 봐요.",
+     "art": "classroom; girl2:bow/hurt+=phone@80; boy:hold/smile+=book@200; boy2:cover/hurt@310; girl:sit/sleep@420",
+     "spots": [
+      [
+       1,
+       "목을 숙이고 아파하는 모습",
+       "거북목증후군이 생길 수 있어요."
+      ],
+      [
+       3,
+       "눈을 가리는 모습",
+       "눈이 메말라 뻑뻑하고 아파요."
+      ],
+      [
+       4,
+       "수업 시간에 조는 모습",
+       "밤늦게까지 하느라 잠이 모자라요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "모둠 채팅방에서 친구가 \"ㅇㅇ\"이라고만 답했어요. 기분이 상했어요. 어떻게 할까요?",
+      "art": "bedroom; girl2:hold/sad+=phone@140; phonebig:내일 만나자/ㅇㅇ@300; q@210,70",
+      "ch": [
+       [
+        "채팅방을 나가 버려요.",
+        0,
+        "친구는 왜 화가 났는지 모를 수 있어요."
+       ],
+       [
+        "만나서 \"어떤 뜻이었어?\" 하고 물어봐요.",
+        1,
+        "짧은 글은 오해하기 쉬우니 직접 묻는 것이 좋아요.",
+        "park; girl2:stand/talk@150; boy:stand/smile@290; say:어떤 뜻이었어?@185,68; ok@400,80"
+       ],
+       [
+        "나도 앞으로 짧게만 답해요.",
+        0,
+        "오해가 풀리지 않고 쌓여요."
+       ]
+      ]
+     },
+     {
+      "q": "와이파이가 끊겨 인터넷이 안 돼요. 마음이 답답해요. 어떻게 할까요?",
+      "art": "home; girl2:think/worry@140; computer:bad@290,215; q@215,70; ball@420",
+      "ch": [
+       [
+        "될 때까지 계속 새로 고쳐요.",
+        0,
+        "기다리는 동안 더 초조해져요."
+       ],
+       [
+        "가족에게 짜증을 내요.",
+        0,
+        "가족의 마음도 상해요."
+       ],
+       [
+        "나가서 놀거나 책을 읽어요.",
+        1,
+        "인터넷 없이도 즐거운 일이 많다는 것을 느껴요.",
+        "park; girl2:run/happy@140; jumprope@250,215; book@350,215; ok@200,60"
+       ]
+      ]
+     }
+    ],
+    "sim": null,
+    "ox": [
+     [
+      "못 하게 되면 불안하고 짜증 나는 것도 과의존 신호예요.",
+      "○",
+      "마음이 보내는 신호예요."
+     ],
+     [
+      "인터넷을 많이 쓰면 친구를 사귀는 힘이 저절로 자라요.",
+      "✕",
+      "직접 만나 어울려야 길러져요."
+     ],
+     [
+      "숙제할 때 쓴 인터넷도 모두 과의존이에요.",
+      "✕",
+      "필요한 일에 알맞게 쓰면 괜찮아요."
+     ],
+     [
+      "자가진단은 나를 돌아보는 데 도움이 돼요.",
+      "○",
+      "솔직하게 답할수록 도움이 돼요."
+     ]
+    ],
+    "pledge": [
+     "쓰는 시간을 정할게요.",
+     "중요한 말은 만나서 할게요.",
+     "눈과 목을 자주 쉬게 할게요."
+    ],
+    "sort": {
+     "q": "어떤 문제일까요?",
+     "bins": [
+      "몸의 문제",
+      "마음의 문제"
+     ],
+     "cards": [
+      [
+       "목이 뻐근해요",
+       0,
+       "girl2:bow/hurt"
+      ],
+      [
+       "우울해져요",
+       1,
+       "cloud:dark"
+      ],
+      [
+       "눈이 메말라요",
+       0,
+       "girl2:cover/hurt"
+      ],
+      [
+       "자꾸 화가 나요",
+       1,
+       "girl2:no/angry"
+      ],
+      [
+       "잠이 모자라 졸려요",
+       0,
+       "zzz"
+      ],
+      [
+       "인터넷이 없으면 불안해요",
+       1,
+       "girl2:head/worry"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.3.s",
+     "v": "음식의 포장에는 '소비기한'이 적혀 있지만, 약에는 '사용기한'이 적혀 있어요.",
+     "why": "식품은 2023년부터 유통기한 대신 소비기한을 표시함"
+    },
+    {
+     "p": "ws.0.items.0.0",
+     "v": "약에는 '사용기한'이 적혀 있어요.",
+     "why": "위와 같은 까닭(식품은 이제 '소비기한')"
+    },
+    {
+     "p": "ppt.2.n",
+     "v": "식품에 적힌 '소비기한'과 약에 적힌 '사용기한'을 견주어 보고, 약을 바르게 쓰는 방법을 함께 생각해요.(13분)",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "vid.9.s",
+     "v": "넷째, 먹을 수 없게 된 약은 따로 모아 약국이나 보건소의 폐의약품 수거함에 넣어요.",
+     "why": "약은 분리배출하는 재활용품이 아니라 폐의약품 수거함에 넣음"
+    },
+    {
+     "p": "ws.2.items.3",
+     "v": "먹을 수 없는 약은 폐의약품 수거함에 넣으려고 따로 모았어요.",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "ppt.3.b.0",
+     "v": "먹을 수 없는 약은 폐의약품 수거함에",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "ppt.3.t",
+     "v": "못 먹게 된 약은 이렇게",
+     "why": "'다 쓴 약'은 남은 약이 없다는 뜻이라 내용과 맞지 않음"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "셋째, 약은 설명서에 적힌 대로 보관해요. 햇빛이 들지 않는 서늘하고 마른 곳이 좋아요.",
+     "why": "'알맞은 곳에 바르게'만으로는 어디인지 알 수 없음"
+    },
+    {
+     "p": "vid.12.s",
+     "v": "사용기한이 지났거나 이름을 알 수 없는 약은 어른과 함께 골라내어 수거함에 넣어요.",
+     "why": "위와 같은 까닭, 어른과 함께"
+    },
+    {
+     "p": "vid.1.s",
+     "v": "아플 때 집에 있던 약을 먹어 본 적이 있나요? 먹기 전에 무엇을 살펴보았나요?",
+     "why": "병원에 가지 않는 것을 권하는 말로 들릴 수 있음"
+    },
+    {
+     "p": "ppt.1.b.0",
+     "v": "아플 때 집에서 먹은 약",
+     "why": "위와 같은 까닭"
+    }
+   ],
+   "vid": [
+    "home; boy:wave/smile@120; say:안녕하세요!@150,72; firstaid@280,215*1.4; magnifier@390,200",
+    "home; boy:belly/hurt@140; mom:hold/smile+=medicine@250; q@330,70; firstaid@400,205",
+    "home; medicine@120,205*1.2; sun@120,80*0.6; arrow:right@210,170*0.8; calendar:지남@300,205; wsign:poison@410,180",
+    "table; bread@110,205*1.2; label:소비기한@110,100; medicine@330,210*1.4; label:사용기한@330,90; q@220,110",
+    "plain:yellow; boy:think/smile@170; q@250,75; medicine@340,215*1.3; paper:설명서@430,215",
+    "home; boy:hold/smile+=medicine@140; magnifier@250,190*1.2; calendar:12월@370,205*1.2; num:1@60,60",
+    "shop; pharmacy@380; medicine@280,215; boy:hold/smile+=paper@180; dad:point/smile@80; num:2@430,60",
+    "home; pills@110,205; water@180,205; clock:8@110,110*0.8; boy:hold/happy+=water@270; calendar:3일@390,205; ok@330,70",
+    "home; medicine@120,205; label:서늘하고 마른 곳@120,95; ok@120,60; sun@290,65*0.8; medicine@290,205; no@350,130; boy:point/smile@420<",
+    "shop; pharmacy@400; box@280,238; label:수거함@280,160; boy:give/smile+=pills@175; num:4@60,60; mom:stand/smile@80",
+    "kitchen; boy:hold/happy+=water@150; medicine@250,146; ok@150,55; milk@350,146; no@350,60; num:5@440,60",
+    "home; dad:stand/smile@110; boy:hold/smile+=check@210; firstaid@330,215*1.6; magnifier@430,190",
+    "table; calendar:지남@80,205; medicine@170,205; pills@250,205; q@250,130; arrow:right@320,170*0.7; box@410,238; label:수거함@410,155",
+    "plain:mint; boy:think/smile@110; thinkb:하나 골라 봐요@190,65; rules:사용기한 보기/설명서 읽기/수거함에 넣기@345,150",
+    "home; boy:cheer/happy@120; medicine@230,205; paper:설명서@310,205; magnifier@400,190; ok@230,95"
+   ],
+   "ppt": [
+    "home; firstaid@280,215*1.5; boy:hold/smile+=medicine@140; q@400,90",
+    "home; boy:belly/hurt@140; mom:hold/smile+=medicine@250; q@330,70; firstaid@400,205",
+    "shop; pharmacy@380; medicine@280,215; boy:hold/smile+=paper@180; dad:point/smile@80; num:2@430,60",
+    "table; calendar:지남@80,205; medicine@170,205; pills@250,205; q@250,130; arrow:right@320,170*0.7; box@410,238; label:수거함@410,155",
+    "home; dad:stand/smile@110; boy:hold/smile+=check@210; firstaid@330,215*1.6; magnifier@430,190"
+   ],
+   "ws": "table; medicine:감기약@100,210*1.5; calendar:12월@210,205; paper:설명서@320,215*1.5; water@420,205",
+   "play": {
+    "hero": "home; firstaid@260,215*1.6; boy:hold/smile+=check@130; mom:stand/smile@410; magnifier@330,120",
+    "find": {
+     "q": "약 상자에서 골라내야 할 약을 찾아 눌러 봐요.",
+     "art": "table; medicine:지난 약@80,205*1.1; bandage@190,205; pills@300,205; band@405,205",
+     "spots": [
+      [
+       1,
+       "기한이 지난 약",
+       "사용기한이 지나면 효과가 떨어지고 해로울 수 있어요."
+      ],
+      [
+       3,
+       "포장 없이 흩어진 알약",
+       "무슨 약인지, 언제까지인지 알 수 없어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "처방받은 약을 이틀 먹고 다 나은 것 같아요. 약은 사흘 치가 남았어요. 어떻게 할까요?",
+      "art": "home; boy:think/smile@140; medicine@260,205; calendar:3일@360,205; q@215,70",
+      "ch": [
+       [
+        "안 먹고 다음에 아플 때 먹어요.",
+        0,
+        "그때는 다른 병일 수 있고, 약도 오래돼요."
+       ],
+       [
+        "반씩만 먹어요.",
+        0,
+        "양을 마음대로 줄이면 병이 다시 나빠질 수 있어요."
+       ],
+       [
+        "어른과 함께 병원이나 약국에 물어봐요.",
+        1,
+        "끝까지 먹어야 하는 약이 많아요.",
+        "hospital; boy:stand/smile@120; mom:stand/smile@220; doctor:point/smile@370<; ok@300,60"
+       ]
+      ]
+     },
+     {
+      "q": "약 상자에서 오래된 물약이 나왔어요. 어떻게 할까요?",
+      "art": "home; syrup@270,205*1.3; calendar:지남@380,205; boy:think/worry@150; q@210,70",
+      "ch": [
+       [
+        "뚜껑을 꼭 닫아 수거함에 넣어요.",
+        1,
+        "새지 않게 닫아 병째 가져가면 돼요.",
+        "shop; pharmacy@400; box@280,238; label:수거함@280,160; boy:give/smile+=pills@175; num:4@60,60; mom:stand/smile@80"
+       ],
+       [
+        "변기에 부어 버려요.",
+        0,
+        "강과 바다가 오염될 수 있어요."
+       ],
+       [
+        "냄새가 괜찮으면 먹어요.",
+        0,
+        "냄새로는 상했는지 알 수 없어요."
+       ]
+      ]
+     }
+    ],
+    "sim": {
+     "k": "bag",
+     "q": "약 상자에 그대로 두어도 되는 것을 골라요.",
+     "in": [
+      [
+       "medicine",
+       "기한이 남은 약"
+      ],
+      [
+       "bandage",
+       "깨끗한 붕대"
+      ],
+      [
+       "ointment",
+       "새 연고"
+      ],
+      [
+       "paper:설명서",
+       "설명서"
+      ]
+     ],
+     "out": [
+      [
+       "calendar:지남",
+       "기한이 지난 약",
+       "수거함에 넣어야 해요."
+      ],
+      [
+       "pills",
+       "이름 모를 알약",
+       "무슨 약인지 모르면 쓰지 않아요."
+      ],
+      [
+       "candy",
+       "사탕",
+       "동생이 약을 사탕으로 착각할 수 있어요."
+      ]
+     ]
+    },
+    "ox": [
+     [
+      "약과 함께 받은 설명서는 버리지 않고 함께 두어요.",
+      "○",
+      "먹는 법과 보관법이 적혀 있어요."
+     ],
+     [
+      "약은 주스나 콜라와 먹어도 똑같아요.",
+      "✕",
+      "약의 효과가 달라질 수 있으니 물과 먹어요."
+     ],
+     [
+      "남은 알약은 일반 쓰레기통에 버려요.",
+      "✕",
+      "폐의약품 수거함에 넣어요."
+     ],
+     [
+      "약은 어린 동생 손이 닿지 않는 곳에 두어요.",
+      "○",
+      "사탕인 줄 알고 먹을 수 있어요."
+     ]
+    ],
+    "pledge": [
+     "사용기한을 먼저 볼게요.",
+     "설명서대로 먹을게요.",
+     "못 먹는 약은 수거함에 넣을게요."
+    ],
+    "order": {
+     "q": "우리 집 약 상자를 점검하는 차례대로 놓아 봐요.",
+     "steps": [
+      "어른과 함께 약 상자를 열어요",
+      "사용기한과 이름을 확인해요",
+      "못 먹는 약을 따로 모아요",
+      "약국이나 보건소 수거함에 넣어요"
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.7.s",
+     "v": "담배를 피우면 안 되는 곳을 금연구역이라고 해요. 학교, 음식점, PC방이 그래요. 공원이나 버스 정류장도 금연구역으로 정한 곳이 많아요.",
+     "why": "공원·버스 정류장은 시·군·구가 조례로 정한 곳만 금연구역(국민건강증진법)"
+    },
+    {
+     "p": "ppt.3.b.0",
+     "v": "학교, 음식점, PC방, 많은 공원과 버스 정류장",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "vid.5.s",
+     "v": "담배꽁초를 아무 데나 버리면 길과 하수구, 강과 바다까지 더러워져요.",
+     "why": "환경 피해를 구체적으로"
+    }
+   ],
+   "vid": [
+    "classroom; girl:wave/smile@120; say:안녕하세요!@150,72; poster:금연@270,220*1.4; pencil@350,215; bansign:smoke@420,170",
+    "park; adult:sit/calm+=cig@340; smoke@270,150*0.8; girl:cover/worry@160; thinkb:콜록...@225,70",
+    "home; dad:stand/oops@150; tshirt@270,190; smoke@330,130*0.8; girl:cover/worry@410; label:냄새@270,100",
+    "forest; cig@120,236*1.2; fire@230*0.9; smoke@310,100*0.8; girl:call/worry@400",
+    "hospital; adult:cover/sick@110; lung:bad@220,190; money@340,190; money@360,160; arrow:down@430,170; no@350,100",
+    "river; cig@110,235; cig@180,240; cig@330,238; trash@420; girl:point/sad@250; no@120,150",
+    "plain:purple; girl:think/smile@160; q@240,75; bansign:smoke@330,180*1.2; school@430*0.6",
+    "plain:mint; school@90*0.8; label:학교@90,85; meal@210,190; label:음식점@210,125; computer@320,215; label:PC방@320,100; tree@430*0.8; label:공원@430,85; bansign:smoke@240,60*0.7",
+    "field; school@330; girl:point/smile@110; ball@190; bansign:smoke@230,170; label:운동장도!@230,95",
+    "playground; slide@330; sign:금연/어린이 놀이터@120; baby:stand/happy@230; bansign:smoke@430,170*0.8",
+    "busstop; adult:stand/calm+=cig@120,258; smoke@200,150*0.9; girl:cover/sad@300,258; baby:cover/cry@390,258",
+    "street; adult:walk/calm+=cig@120,258; smoke@200,150; arrow:right@280,150*0.8; girl:cover/worry@380,258; label:간접흡연@380,75",
+    "field; adult:stand/oops+=cig@120; cop:stop/calm@240<; money@350,200; label:과태료@350,130; bansign:smoke@430,170",
+    "classroom; paper@230,220*1.5; bansign:smoke@230,190*0.6; girl:hold/smile+=pencil@110; boy:hold/smile+=scissors@340; thinkb:놀이터에 붙이자@195,62",
+    "plain:yellow; girl:think/smile@110; thinkb:하나 골라 봐요@190,65; rules:연기 피하기/표지 찾아보기/가족에게 알리기@345,150",
+    "park; girl:cheer/happy@120; boy:cheer/happy@220; bansign:smoke@330,170; sun@430,50*0.8; heart@170,50"
+   ],
+   "ppt": [
+    "playground; girl:hold/happy+=poster@150; bansign:smoke@280,170; q@380,90",
+    "park; adult:sit/calm+=cig@340; smoke@270,150*0.8; girl:cover/worry@160; thinkb:콜록...@225,70",
+    "forest; cig@120,236*1.2; fire@230*0.9; smoke@310,100*0.8; girl:call/worry@400",
+    "plain:mint; school@90*0.8; label:학교@90,85; meal@210,190; label:음식점@210,125; computer@320,215; label:PC방@320,100; tree@430*0.8; label:공원@430,85; bansign:smoke@240,60*0.7",
+    "classroom; paper@230,220*1.5; bansign:smoke@230,190*0.6; girl:hold/smile+=pencil@110; boy:hold/smile+=scissors@340; thinkb:놀이터에 붙이자@195,62"
+   ],
+   "ws": "playground; slide@380; bansign:smoke@230,170*1.4; girl:hold/smile+=pencil@110; q@300,80",
+   "play": {
+    "hero": "park; bansign:smoke@330,170*1.3; girl:stop/smile@150; sun@430,50*0.7",
+    "find": {
+     "q": "금연구역 표지가 꼭 필요한 곳을 찾아 눌러 봐요.",
+     "art": "field; school@90*0.9; tree@200*0.8; slide@310; bush@430",
+     "spots": [
+      [
+       1,
+       "학교",
+       "학교는 모든 곳이 금연구역이에요."
+      ],
+      [
+       3,
+       "어린이 놀이 시설",
+       "어린이가 노는 곳이라 연기가 없어야 해요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "우리 아파트 놀이터에서 꽁초가 자꾸 보여요. 어떻게 할까요?",
+      "art": "playground; cig@230,238; cig@290,240; slide@390; girl:think/worry@130; q@200,70",
+      "ch": [
+       [
+        "꽁초를 맨손으로 주워요.",
+        0,
+        "손이 더러워지고 불씨가 남아 있을 수 있어요."
+       ],
+       [
+        "어른과 함께 관리 사무소에 표지를 부탁해요.",
+        1,
+        "표지가 있으면 모두가 지키기 쉬워요.",
+        "playground; bansign:smoke@330,170; girl:point/happy@130; mom:stand/smile@230; ok@400,70"
+       ],
+       [
+        "다른 놀이터로 옮기고 잊어버려요.",
+        0,
+        "다른 어린이들이 계속 피해를 입어요."
+       ]
+      ]
+     },
+     {
+      "q": "공원에서 친구와 노는데 담배 연기가 날아와요. 금연 표지는 없어요. 어떻게 할까요?",
+      "art": "park; adult:stand/calm+=cig@390; smoke@320,140*0.8; girl:cover/worry@110; boy:cover/worry@210",
+      "ch": [
+       [
+        "표지가 없으니 그냥 참아요.",
+        0,
+        "표지가 없어도 연기는 몸에 해로워요."
+       ],
+       [
+        "큰 소리로 나쁜 말을 해요.",
+        0,
+        "다툼이 생기면 위험해질 수 있어요."
+       ],
+       [
+        "연기가 없는 쪽으로 자리를 옮겨요.",
+        1,
+        "내 건강을 먼저 지켜요.",
+        "park; girl:run/happy@120; boy:run/happy@230; ball@320; sun@430,50*0.7; ok@170,55"
+       ]
+      ]
+     }
+    ],
+    "sim": null,
+    "ox": [
+     [
+      "어린이집과 도서관도 금연구역이에요.",
+      "○",
+      "여러 사람이 함께 쓰는 곳이에요."
+     ],
+     [
+      "간접흡연은 내가 담배를 피우는 거예요.",
+      "✕",
+      "남의 담배 연기를 마시게 되는 거예요."
+     ],
+     [
+      "밖에서 피우면 꽁초를 버려도 괜찮아요.",
+      "✕",
+      "불이 나거나 환경이 더러워져요."
+     ],
+     [
+      "금연구역에서 담배를 피우면 과태료를 내요.",
+      "○",
+      "모두의 건강을 지키려는 규칙이에요."
+     ]
+    ],
+    "pledge": [
+     "담배 연기를 피할게요.",
+     "금연구역 표지를 찾아볼게요.",
+     "가족에게 알려 줄게요."
+    ],
+    "sort": {
+     "q": "흡연 때문에 생기는 피해일까요?",
+     "bins": [
+      "나에게",
+      "모두에게"
+     ],
+     "cards": [
+      [
+       "폐가 나빠져요",
+       0,
+       "lung:bad"
+      ],
+      [
+       "강과 바다가 더러워져요",
+       1,
+       "wavebig"
+      ],
+      [
+       "돈을 많이 써요",
+       0,
+       "money"
+      ],
+      [
+       "산불이 날 수 있어요",
+       1,
+       "fire"
+      ],
+      [
+       "입에서 냄새가 나요",
+       0,
+       "adult:cover/sick"
+      ],
+      [
+       "옆 사람이 연기를 마셔요",
+       1,
+       "smoke"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.5.s",
+     "v": "나는 하루에 카페인을 얼마까지 먹어도 될까요?",
+     "why": "먹어야 하는 양이 아니라 넘지 말아야 할 양"
+    },
+    {
+     "p": "vid.6.s",
+     "v": "어린이가 하루에 넘지 말아야 할 카페인 양은 몸무게에 2.5를 곱해서 구해요. 단위는 밀리그램이에요.",
+     "why": "'권장량'은 먹으라고 권하는 양으로 들림. 식품의약품안전처 기준은 '최대 일일 섭취 권고량'"
+    },
+    {
+     "p": "vid.7.s",
+     "v": "내 몸무게를 넣어 하루에 넘지 말아야 할 양을 직접 계산해 봐요. 몸무게는 비밀로 해도 돼요.",
+     "why": "위와 같은 까닭, 몸무게를 견주어 상처받지 않게"
+    },
+    {
+     "p": "ppt.2.t",
+     "v": "하루에 넘지 말아야 할 카페인",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "ppt.2.n",
+     "v": "자기 몸무게로 하루 최대 섭취 권고량을 계산해요. 몸무게는 친구에게 보이지 않게 하고, 30kg 같은 예를 함께 풀어요.(10분)",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "ws.1.text",
+     "v": "어린이가 하루에 넘지 말아야 할 카페인 양은 내 몸무게(kg)에 [2.5]를 곱한 만큼(mg)이에요.",
+     "why": "위와 같은 까닭"
+    },
+    {
+     "p": "vid.3.s",
+     "v": "카페인을 많이 먹으면 가슴이 두근거리고 잠이 안 올 수 있어요. 그래서 카페인이 든 식품을 알아 두어야 해요.",
+     "why": "'좋지 않은 영향'이 무엇인지 밝힘"
+    },
+    {
+     "p": "vid.8.s",
+     "v": "카페인을 줄이려면 먼저 음료의 '고카페인 함유' 표시와 카페인 양을 확인해요.",
+     "why": "고카페인 음료에는 이 표시와 총카페인 양을 적게 되어 있음"
+    }
+   ],
+   "vid": [
+    "classroom; boy2:wave/smile@120; say:안녕하세요!@150,72; can:energy@280,215*1.3; ban@280,190; water@400,215*1.2",
+    "home; choco@240,205; can@310,205; can@350,205; boy2:hold/oops@140; thinkb:두근두근@210,68; heart@420,80",
+    "home; coffee@220,205; can@290,205; arrow:right@350,160*0.6; heartorgan@420,190; boy2:hold/dizzy@120; label:카페인@255,90",
+    "table; coffee@80,205; can:energy@165,205; choco@250,205; can@330,205; magnifier@420,190; label:카페인이 들어 있어요@200,90",
+    "home; tv:news@320; can:energy@170,215*1.4; warn@170,80; boy2:stand/oops@420*0.98",
+    "plain:purple; boy2:think/smile@150; q@230,75; can:energy@320,215*1.2; scale@420,215",
+    "classroom; board:몸무게 × 2.5@280; boy2:hold/smile+=pencil@120; label:밀리그램@280,75; teacher:stand/smile@420",
+    "table; paper@150,220*1.5; pencil@240,205; label:30 × 2.5는 75@150,60; can:energy@340,210*1.2; q@420,120",
+    "shop; boy2:hold/smile+=can_energy@150; magnifier@250,190*1.3; label:고카페인 함유@350,90; can:energy@350,215*1.4",
+    "playground; boy2:hold/happy+=water@150; sweat@195,115; ok@150,55; can:energy@300,220; no@300,130; ball@400",
+    "bedroom; bed:kid@180; zzz@160,110; can:energy@340,205; no@340,115; clock:9@420,170*0.8",
+    "classroom; boy2:hold/smile+=pencil@100; girl:hold/smile+=poster@200; board:졸릴 땐/꿀잠!@320; boy3:cheer/happy@430",
+    "plain:mint; boy2:think/smile@110; thinkb:하나 골라 봐요@190,65; rules:표시 확인하기/물 마시기/졸리면 잠자기@345,150",
+    "home; boy2:hold/happy+=water@140; can:energy@270,215; ban@270,190; bed@400*0.8; ok@140,55"
+   ],
+   "ppt": [
+    "table; choco@110,205; can@200,205; can:energy@290,205; q@200,90; boy2:think/smile@400",
+    "home; choco@240,205; can@310,205; can@350,205; boy2:hold/oops@140; thinkb:두근두근@210,68; heart@420,80",
+    "table; paper@150,220*1.5; pencil@240,205; label:30 × 2.5는 75@150,60; can:energy@340,210*1.2; q@420,120",
+    "playground; boy2:hold/happy+=water@150; sweat@195,115; ok@150,55; can:energy@300,220; no@300,130; ball@400",
+    "classroom; boy2:hold/smile+=pencil@100; girl:hold/smile+=poster@200; board:졸릴 땐/꿀잠!@320; boy3:cheer/happy@430"
+   ],
+   "ws": "classroom; can:energy@260,215*1.5; ban@260,185*1.2; boy2:hold/smile+=pencil@120; water@390,215*1.3",
+   "play": {
+    "hero": "park; boy2:hold/happy+=water@150; can:energy@290,220*1.3; ban@290,190; sun@430,50*0.7",
+    "find": {
+     "q": "카페인이 들어 있는 것을 찾아 눌러 봐요.",
+     "art": "table; water@70,205; coffee@165,205; milk@260,205; can:energy@355,205; apple@440,205",
+     "spots": [
+      [
+       2,
+       "커피",
+       "커피콩에는 카페인이 많이 들어 있어요."
+      ],
+      [
+       4,
+       "에너지 음료",
+       "고카페인 음료가 많아 표시를 꼭 봐야 해요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "학원 앞 가게에서 친구가 \"이거 마시면 안 졸려.\" 하며 에너지 음료를 골라요. 어떻게 할까요?",
+      "art": "shop; boy3:give/smile+=can_energy@330<; boy2:think/worry@160; q@240,70",
+      "ch": [
+       [
+        "둘이 나누어 마셔요.",
+        0,
+        "나누어도 카페인은 몸에 들어와요."
+       ],
+       [
+        "\"오늘은 물 마시고 일찍 자자.\" 해요.",
+        1,
+        "피곤함을 없애는 가장 좋은 방법은 잠이에요.",
+        "shop; boy2:hold/happy+=water@150; boy3:hold/smile+=water@270; ok@210,55"
+       ],
+       [
+        "제일 작은 것을 골라요.",
+        0,
+        "작은 병에도 카페인이 많이 들어 있을 수 있어요."
+       ]
+      ]
+     },
+     {
+      "q": "초콜릿을 많이 먹은 날 밤, 가슴이 두근거려요. 어떻게 할까요?",
+      "art": "bedroom; boy2:sit/worry@170; heart@230,90; choco@320,205; clock:10@90,80; q@420,150",
+      "ch": [
+       [
+        "콜라를 마시며 기다려요.",
+        0,
+        "콜라에도 카페인이 들어 있어 더 심해질 수 있어요."
+       ],
+       [
+        "아무에게도 말하지 않고 참아요.",
+        0,
+        "몸이 이상할 때는 혼자 참지 않아요."
+       ],
+       [
+        "어른께 말하고 물을 마시며 쉬어요.",
+        1,
+        "몸을 살피고, 심하면 병원에 갈 수 있어요.",
+        "bedroom; boy2:sit/calm+=water@170; mom:stand/calm@300; ok@230,70"
+       ]
+      ]
+     }
+    ],
+    "sim": null,
+    "ox": [
+     [
+      "몸무게가 가벼우면 넘지 말아야 할 카페인 양도 적어요.",
+      "○",
+      "몸무게에 2.5를 곱하기 때문이에요."
+     ],
+     [
+      "정해진 양까지는 날마다 카페인을 꼭 먹어야 해요.",
+      "✕",
+      "먹어야 하는 양이 아니라 넘지 말아야 할 양이에요."
+     ],
+     [
+      "카페인은 커피에만 들어 있어요.",
+      "✕",
+      "콜라, 초콜릿, 녹차에도 들어 있어요."
+     ],
+     [
+      "고카페인 음료에는 표시가 있어요.",
+      "○",
+      "'고카페인 함유'라는 글자를 찾아봐요."
+     ]
+    ],
+    "pledge": [
+     "카페인 표시를 볼게요.",
+     "목마를 때 물을 마실게요.",
+     "졸리면 잠을 잘게요."
+    ],
+    "sort": {
+     "q": "카페인을 줄이는 행동일까요?",
+     "bins": [
+      "줄여요",
+      "늘려요"
+     ],
+     "cards": [
+      [
+       "목마를 때 물을 마셔요",
+       0,
+       "water"
+      ],
+      [
+       "시험 전날 에너지 음료를 마셔요",
+       1,
+       "can:energy"
+      ],
+      [
+       "졸리면 잠을 자요",
+       0,
+       "bed:kid"
+      ],
+      [
+       "커피 우유를 날마다 마셔요",
+       1,
+       "coffee"
+      ],
+      [
+       "표시를 보고 골라요",
+       0,
+       "magnifier"
+      ],
+      [
+       "콜라를 물처럼 마셔요",
+       1,
+       "can"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "fix": [
+    {
+     "p": "vid.2.s",
+     "v": "밤에 스마트폰을 보면, 뇌는 아직 낮인 줄 알고 깨어 있으려고 해요.",
+     "why": "'뇌에 해를 비추는 것과 같다'가 무슨 뜻인지 풀어 씀"
+    },
+    {
+     "p": "vid.4.s",
+     "v": "오래 쓰면 머리가 앞으로 나오고 목뒤가 아플 수 있어요. 이것을 거북목증후군이라고 해요.",
+     "why": "거북목은 목뼈가 휘는 것이 아니라 둥근 목뼈가 펴지며 머리가 앞으로 나오는 상태"
+    },
+    {
+     "p": "vid.11.s",
+     "v": "어른과 함께 가족의 스마트폰 수만큼 구멍을 뚫고, 지킬 약속을 써서 잘 보이는 곳에 둬요.",
+     "why": "칼이나 송곳을 쓰는 일은 어른과 함께"
+    },
+    {
+     "p": "ws.1.items.2.0",
+     "v": "누리소통망에서 모르는 사람의 친구 요청 때문에 스트레스를 받을 수도 있어요.",
+     "why": "'SNS'를 우리말로"
+    },
+    {
+     "p": "ws.0.text",
+     "v": "스마트폰의 파란빛인 [블루라이트]는 잠이 오게 돕는 [멜라토닌]이 나오는 것을 막아요.",
+     "why": "불빛 전체가 아니라 파란빛"
+    },
+    {
+     "p": "vid.3.s",
+     "v": "스마트폰의 파란빛인 블루라이트는 잠이 오게 돕는 멜라토닌이 나오지 못하게 막아 잠을 설치게 해요.",
+     "why": "위와 같은 까닭"
+    }
+   ],
+   "vid": [
+    "classroom; girl3:wave/smile+=phone@120; say:안녕하세요!@170,70; brain@280,190*0.8; magnifier@390,190",
+    "home; girl3:hold/hurt@140; pain@190,115; phone@280,205; thinkb:손목이 아파@215,68; tablet@390,205",
+    "bedroom; girl3:sit/calm+=phone_video@150; sun@225,90*0.6; brain@330,185; clock:11@430,170*0.7",
+    "bedroom; phone:video@110,215*1.3; arrow:right@190,170*0.8; label:블루라이트@110,80; bed@340; girl3:sit/dizzy@250; no@420,120",
+    "home; girl3:bow/hurt+=phone@130; pain@170,110; girl3:stand/smile@300; ok@300,60; no@130,65",
+    "home; burnhand@110,205*1.2; label:찌릿찌릿@110,80; girl3:hold/hurt@250; phone:game@380,205",
+    "classroom; girl3:hold/dizzy+=phone_video@140; bang@225,85; bang@290,60*0.7; book@350,215; label:따분해@350,110",
+    "park; girl3:hold/oops@130; boy2:hold/oops@330; q@230,80; phone@230,215; tree@430",
+    "bedroom; girl3:hold/worry@130; phonebig:친구 할래?/누구지/또 왔어요@270; bell@360,110; cloud:dark@420,50*0.7",
+    "plain:yellow; girl3:think/smile@160; q@240,75; phone@330,205*1.2; heart@420,150",
+    "home; mom:hold/smile+=scissors@110; table@270; box@270,186*1.2; girl3:hold/smile+=pencil@390",
+    "home; dad:point/smile@110; box@240,215*1.6; phone@220,155*0.6; phone@260,155*0.6; girl3:stand/smile@330; rules:저녁엔/여기 쏙!@415,90",
+    "home; mom:cheer/happy@110; girl3:cheer/happy@210; dad:cheer/happy@310; box@410,225*1.2; heart@410,110",
+    "classroom; card:수칙@230,220*1.5; girl3:hold/happy+=pencil@120; pencil@300,215; boy2:hold/smile+=card@390; star@430,70",
+    "plain:mint; girl3:think/smile@110; thinkb:하나 골라 봐요@190,65; rules:자기 전에 끄기/쉬면서 목 펴기/만나면 함께 놀기@345,150",
+    "bedroom; bed:kid@170; zzz@150,110; box@360,220*1.4; phone@360,165*0.7; ok@290,80"
+   ],
+   "ppt": [
+    "home; girl3:hold/smile+=phone@150; clock:8@270,170; q@380,90",
+    "home; girl3:hold/hurt@140; pain@190,115; phone@280,205; thinkb:손목이 아파@215,68; tablet@390,205",
+    "home; girl3:bow/hurt+=phone@130; pain@170,110; girl3:stand/smile@300; ok@300,60; no@130,65",
+    "bedroom; girl3:hold/worry@130; phonebig:친구 할래?/누구지/또 왔어요@270; bell@360,110; cloud:dark@420,50*0.7",
+    "classroom; card:수칙@230,220*1.5; girl3:hold/happy+=pencil@120; pencil@300,215; boy2:hold/smile+=card@390; star@430,70"
+   ],
+   "ws": "bedroom; girl3:sit/dizzy+=phone_video@140; clock:12@90,80; bed@340; pain@190,120; ex@240,80",
+   "play": {
+    "hero": "park; girl3:run/happy@130; boy2:run/happy@250; ball@350; phone@430,215; sun@430,50*0.7",
+    "find": {
+     "q": "몸이나 마음이 보내는 신호를 찾아 눌러 봐요.",
+     "art": "home; girl3:bow/hurt+=phone@80; boy2:stretch/smile@190; mom:hold/smile+=book@305; boy:head/worry@420",
+     "spots": [
+      [
+       1,
+       "고개를 숙이고 목이 아픈 모습",
+       "머리가 앞으로 나와 거북목이 될 수 있어요."
+      ],
+      [
+       4,
+       "머리를 감싸고 걱정하는 모습",
+       "원치 않는 소식에 마음이 지쳤어요."
+      ]
+     ]
+    },
+    "story": [
+     {
+      "q": "손목이 저린데 게임 영상을 조금 더 보고 싶어요. 어떻게 할까요?",
+      "art": "home; girl3:hold/hurt+=phone_video@150; pain@200,120; q@230,65; clock:7@370,170",
+      "ch": [
+       [
+        "다른 손으로 바꿔 들고 봐요.",
+        0,
+        "다른 손과 눈도 피곤해져요."
+       ],
+       [
+        "스마트폰을 내려놓고 손목을 천천히 풀어요.",
+        1,
+        "쉬어 주면 아픈 것이 나아져요.",
+        "home; girl3:stretch/smile@150; phone@280,205; box@370,225; ok@210,55"
+       ],
+       [
+        "아픈 것을 참고 끝까지 봐요.",
+        0,
+        "참으면 더 심해질 수 있어요."
+       ]
+      ]
+     },
+     {
+      "q": "모르는 사람이 친구 요청을 보냈어요. 어떻게 할까요?",
+      "art": "bedroom; girl3:hold/worry+=phone@140; phonebig:친구 할래?@300; q@210,70",
+      "ch": [
+       [
+        "심심하니 받아 줘요.",
+        0,
+        "누구인지 알 수 없어 위험할 수 있어요."
+       ],
+       [
+        "왜 보냈는지 길게 물어봐요.",
+        0,
+        "답을 하면 자꾸 말을 걸어올 수 있어요."
+       ],
+       [
+        "받지 않고, 걱정되면 어른께 말해요.",
+        1,
+        "모르는 사람의 요청은 거절해도 괜찮아요.",
+        "home; girl3:give/calm+=phone@150; mom:give/smile@260<; shield@380,190; ok@210,60"
+       ]
+      ]
+     }
+    ],
+    "sim": null,
+    "ox": [
+     [
+      "잠들기 전 스마트폰은 잠을 방해해요.",
+      "○",
+      "파란빛이 멜라토닌을 막아요."
+     ],
+     [
+      "팝콘브레인은 팝콘을 많이 먹어서 생겨요.",
+      "✕",
+      "강한 자극에만 반응하게 되는 것을 말해요."
+     ],
+     [
+      "눕거나 엎드려 보면 목이 편해져요.",
+      "✕",
+      "오래 보면 어떤 자세도 몸에 부담이 돼요."
+     ],
+     [
+      "가족이 함께 약속하면 지키기 쉬워요.",
+      "○",
+      "서로 응원하며 실천해요."
+     ]
+    ],
+    "pledge": [
+     "자기 전에 내려놓을게요.",
+     "자주 쉬며 목을 펼게요.",
+     "친구를 만나면 함께 놀게요."
+    ],
+    "sort": {
+     "q": "어떤 신호일까요?",
+     "bins": [
+      "몸의 신호",
+      "마음의 신호"
+     ],
+     "cards": [
+      [
+       "손목이 저려요",
+       0,
+       "burnhand"
+      ],
+      [
+       "만나서 놀기가 어색해요",
+       1,
+       "q"
+      ],
+      [
+       "목뒤가 아파요",
+       0,
+       "girl3:bow/hurt"
+      ],
+      [
+       "친구 요청이 부담스러워요",
+       1,
+       "bell"
+      ],
+      [
+       "잠이 잘 안 와요",
+       0,
+       "bed"
+      ],
+      [
+       "센 자극이 없으면 따분해요",
+       1,
+       "bang"
       ]
      ]
     }

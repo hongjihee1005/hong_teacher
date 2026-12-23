@@ -27,7 +27,7 @@
     "site; worker:hold/happy+vest+=hardhat@140; arrow:right@240,130; worker:stand/happy+vest+boots@350; ok@420,60",
     "home; dad:walk/happy+bag@320; girl2:run/happy@200; mom:cheer@90",
     "home; girl2:think@120; q@190,60; family@330*1.3",
-    "table; girl2:hold+=pencil@110; paper:안전 약속@260,200*1.6; hardhat@390,190",
+    "table; girl2:hold+=pencil@110; paper:약속@260,200*1.6; hardhat@390,190",
     "table; girl2:hold/happy+=pencil@110; letter@260,185*1.3; heart@370,130; thinkb:고마워요@210,45",
     "home; girl2:think@90; q@150,50*0.8; card:수칙@230,160; card:보호구@310,160; card:쉬기@390,160",
     "home; girl2:wave/happy@140; say:안전하게 일하세요@250,45; dad:walk/happy+bag@330; door:open@430"
@@ -146,7 +146,45 @@
       ]
      ]
     },
-    "sim": null,
+    "sim": {
+     "k": "bag",
+     "q": "일하러 가는 가족의 보호구를 챙겨 봐요. 높은 곳에서 일하신대요.",
+     "in": [
+      [
+       "hardhat",
+       "안전모"
+      ],
+      [
+       "boots",
+       "안전화"
+      ],
+      [
+       "gloves",
+       "안전 장갑"
+      ],
+      [
+       "goggles",
+       "보안경"
+      ]
+     ],
+     "out": [
+      [
+       "shoes",
+       "운동화",
+       "떨어지는 물건에서 발을 지켜 주지 못해요."
+      ],
+      [
+       "hat",
+       "햇빛 모자",
+       "천으로 만든 모자는 머리를 지켜 주지 못해요."
+      ],
+      [
+       "phone:game",
+       "게임 켠 휴대전화",
+       "일하면서 화면을 보면 위험을 못 봐요."
+      ]
+     ]
+    },
     "ox": [
      [
       "안전에 대한 마음은 행동으로 실천해야 해요.",
@@ -524,7 +562,7 @@
     "plain:yellow; doctor:hold+=book@150; adult:bow/hurt+=hammer@300; say:무슨 일을 하나요?@255,45",
     "factory; worker:push@120; worker:push@230; machine@350; smoke@430,100*0.6",
     "factory; worker:cover/sick@150; dustwork@270,110; noise@350,150",
-    "plain:blue; swell@80,200; computer@190,200*0.8; earmuffs@310,190; legup@410*0.6",
+    "plain:blue; woman:hurt/hurt@80,232*0.6; computer@190,200*0.8; earmuffs@310,190; legup@410*0.6",
     "factory; worker:ear/hurt@200; noise@270,110; fever@360,190; machine@430*0.8",
     "factory; worker:cover+goggles@180; chem:poison@290,220; gasleak@370; dustc@120,90",
     "hospital; nurse:stand+mask+gloves@170; virus@290,100; virus@370,140*0.7; magnifier@430,190*0.8",
@@ -538,7 +576,7 @@
    "ppt": [
     "hospital; doctor:wave/happy@140; boy3:wave/happy@250; worker:stand/happy@360",
     "plain:yellow; adult:push+sweat@140; hammer@230,210; doctor:hold+=book@350; label:아주 옛날@240,40",
-    "plain:blue; swell@70,190; computer@180,190*0.8; earmuffs@300,190; legup@405,205*0.6; label:손목@70,220; label:눈과 목@180,220; label:귀@300,220; label:다리@405,220",
+    "plain:blue; woman:hurt/hurt@70,232*0.6; computer@180,190*0.8; earmuffs@300,190; legup@405,205*0.6; label:손목@70,110; label:눈과 목@180,220; label:귀@300,220; label:다리@405,220",
     "factory; noise@110,110; chem:poison@200,220; virus@280,110; worker:bow/hurt+=box@370",
     "home; boy3:give/happy+=letter@180; mom:hug/happy@310; heart@245,50"
    ],
@@ -656,7 +694,14 @@
       ]
      ]
     },
-    "sim": null,
+    "sim": {
+     "k": "hold",
+     "q": "화면을 오래 봤다면 몸을 풀어요. 단추를 누르는 동안 두 팔을 위로 쭉 펴요.",
+     "art": "classroom; boy3:stretch/happy@170; girl2:stretch/happy@310",
+     "btn": "쭉 펴기",
+     "sec": 10,
+     "done": "실제로도 10초쯤 천천히 펴요. 아프면 바로 멈춰요. 화면을 볼 때는 틈틈이 먼 곳도 바라봐요."
+    },
     "ox": [
      [
       "시끄러운 곳에서 오래 일하면 귀가 나빠질 수 있어요.",

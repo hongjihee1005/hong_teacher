@@ -839,9 +839,12 @@ grade1/ … grade6/
 ### 교육 프로그램 › 창체 자료실 (`project/changche/index.html`, 2026-12-12)
 
 - 선생님 결정: 창체(범교과) 자료는 선생님이 claude.ai 아티팩트 '창체 자료실'에서 만들어 그 안의 자료실에 올리고, 다른 선생님들은 이 사이트에서 **로그인 없이** 보고 내려받음. 교육 프로그램 메뉴(`project/index.html`, 독서골든벨 다음)와 첫 화면 교육 프로그램 판에 '📗 창체 자료실' 카드(모두에게 보임).
-- 화면은 아티팩트와 같은 파일을 씀: `_build/changche/app.html`은 아티팩트 index.html을 그대로 복사한 것이고, `window.HJ_SITE`가 있으면 사이트 판(만들기 탭 없음, Claude 목소리 대신 브라우저 음성, 내려받기는 영어 파일 이름 `changche-<자료 id>-lesson<N>-worksheet|answer|slides|video` — 한글 이름은 브라우저에 따라 'download'로 바뀜, 한글 .hwpx는 압축 없이 바로)으로 움직임. `#<자료 id>`로 그 자료를 바로 엶.
-- 자료 `_build/changche/data/sets.json`(`{"v":1,"at":…,"sets":[…]}`)은 아티팩트 자료 찾기 탭 아래 '사이트용 파일 저장'(담당 선생님만)으로 받은 `changche_sets.json`을 그대로 덮어씀(Claude가 아티팩트 자료를 읽어 넣어도 됨). **선생님이 '사이트에 올려 줘'라고 할 때만 바꿀 것.** 7대 표준안 원문(근거 자료)은 넣지 않음 — 자료에는 새로 쓴 문장과 출처 주소만.
-- **`project/changche/index.html`을 직접 고치지 마세요.** `python3 _build/changche/build.py`(`check`는 점검만: id·학년·차시·학습지/PPT/영상·근거 키·https 출처). 자동 보완 `run_all.py`에도 들어 있음. 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`). 아티팩트 화면을 고치면 그 index.html을 `app.html`로 다시 복사하고 빌드.
+- **HTML5 인터랙티브로 다시 만듦(2026-12-24 선생님 요청 '지금까지 만든 것 오류 전부 수정 · 영상 다시 만들기 · 학생용 인터랙티브'):** 42묶음(1~6학년 × 안전 7영역) 348차시. 자료실 `index.html`(학습지·PPT·영상·내려받기 — 차시마다 '학생용 열기') + 학생용 `play/<id>.html` 42쪽(`#차시-단계`; 영상 → 그림에서 찾기 → 이럴 땐? → 나누기·차례 → 모의 체험 → OX → 약속 카드 인쇄, 기록 `hj-ccplay-v1`) + 영상 녹음 `voice/<id>-<차시>.mp3`(Supertonic 3 F1, AI 음성이라고 밝힘).
+- **영상은 mp4가 아니라 화면에서 움직이는 SVG 장면 + 녹음**(저장소가 커서). 영상 파일은 자료실 내려받기에서 브라우저가 만듦(재생 시간만큼 걸림, mp4가 안 되는 브라우저는 webm).
+- **원본(`_build/changche/`, HTML 직접 고치지 말 것):** `data/sets.json`(아티팩트에서 옮긴 묶음 — 고치지 않은 원본) + `plus/<id>.json`(차시마다 고친 글 `fix`(p 경로·v 새 값·why 까닭), 장면 그림 `vid`·`ppt`·`ws`, 놀이 `play`) → `merge.py`가 합침(성취기준 글의 교정 자국 `STD`도 여기서 정리). 그림은 글 한 줄(`bathroom; girl:wave/happy@200; sink@340`)로 쓰고 문법·이름은 `art/README.md`, 그림 틀 `art/core.js`·`bg.js`·`props.js`, 재생기 `art/player.js`. 자료실 화면 `app.html`(아티팩트와 같은 파일, 그림 틀 자리 `<script id="ccart">`는 빌드가 채움), 학생용 틀 `play/`.
+  글이나 그림을 고치면 `plus/<id>.json`만 고치고 `node plus_check.js <id>`(`--sheet 폴더`로 장면 모아 보기) → 영상 말이 바뀌었으면 `python3 voice.py <id>`(바뀐 문장만 새로 녹음, 시각은 `data/voice.json`) → `python3 build.py`(`check`는 점검만). 끝까지 눌러 보는 점검은 `node walk.js <id>`(8765 서버). 자동 보완 `run_all.py`에도 들어 있음(녹음은 하지 않음 — 말만 바꾸고 녹음을 안 하면 그 차시는 기기 음성·자막으로 나옴).
+- PPT 내려받기에 쓰던 cdnjs 주소가 없어져(404) PPT가 만들어지지 않던 것을 `common/lib/pptxgen.bundle.js`(MIT)·`jszip.min.js`로 바꿈. 한글·워드 학습지에도 그림 문제의 그림이 들어감.
+- 7대 표준안 원문은 넣지 않음 — 새로 쓴 문장과 출처 주소만. 이번 고침은 공인 기관 자료·웹 검색으로 확인했고 표준안 원문과 한 줄씩 대조하지는 못함. 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`). 새 자료를 사이트에 올리는 것은 선생님이 '사이트에 올려 줘'라고 할 때만.
 - **업무 › 창체 자료 만들기 `work/changche/index.html`(2026-12-22 선생님 요청 — 비밀번호 없이):** 예전 비밀번호 잠금 판 대신 '창체 자료실' 아티팩트(만든 사람만 볼 수 있고 '만들기' 탭도 만든 사람에게만 보임)로 바로 가는 단추와 공개 자료실 단추. 원본 `_build/changche_work/build.py`(모양은 `_build/lock/lock_changche.py`의 CSS를 빌려 씀 — 그 잠금 스크립트는 더 쓰지 않음). **이 HTML을 직접 고치지 마세요.**
 
 ### 교육 프로그램 › 루빅스 큐브 학습관 (`special/cube/`, 2026-12-07)

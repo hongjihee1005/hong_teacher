@@ -205,7 +205,7 @@
     "hospital; doctor:wave/happy@140; girl3:wave/happy@250; boy2:wave/happy@350",
     "home; girl3:stand/worry@140; dad:sit/hurt@300; pain@335,150",
     "factory; noise@80,120; fever@150,200; dustc@240,100; virus@315,110*0.8; worker:bow/hurt+=box@375",
-    "plain:blue; swell@110,190; earmuffs@240,185; legup@380,205*0.7; label:손목@110,215; label:귀@240,215; label:다리@380,215",
+    "plain:blue; woman:hurt/hurt@110,232*0.6; earmuffs@240,185; legup@380,205*0.7; label:손목@110,110; label:귀@240,215; label:다리@380,215",
     "table; girl3:hold/happy+=pencil@110; letter@260,185*1.4; heart@380,140"
    ],
    "ws": "home; mom:walk+bag+hardhat@330; girl3:give/talk@160; say:?@245,50; door:open@430",
@@ -321,7 +321,14 @@
       ]
      ]
     },
-    "sim": null,
+    "sim": {
+     "k": "hold",
+     "q": "앉아서 오래 일하는 가족과 함께 해 봐요. 단추를 누르는 동안 몸을 쭉 펴요.",
+     "art": "office; adult:stretch/happy@170; girl3:stretch/happy@290",
+     "btn": "쭉 펴기",
+     "sec": 10,
+     "done": "실제로도 10초쯤 천천히 펴고 숨을 편하게 쉬어요. 아프면 멈춰요."
+    },
     "ox": [
      [
       "직업병은 일을 그만둔 뒤에 나타나기도 해요.",
@@ -384,7 +391,7 @@
     "hospital; doctor:hold/happy+=check@130; worker:stand/happy+vest+boots@260; calendar@390,180",
     "split; adult:think@120; hardhat@190,225; no@200,50; worker:stand/happy+vest@350; ok@430,50",
     "home; dad:walk/happy+bag@330; girl3:run/happy@220; mom:hug/happy@100",
-    "table; boy2:hold/happy+=pencil@110; paper:안전 약속@260,200*1.6; family@400*0.7",
+    "table; boy2:hold/happy+=pencil@110; paper:약속@260,200*1.6; family@400*0.7",
     "table; boy2:think@90; q@150,60*0.8; card:택배 기사@230,190; card:소방관@310,190; card:요리사@390,190",
     "home; boy2:think@120; thinkb:비 오는 날도 오셨지@240,45; worker:hold/happy+rain+hood+=box@350",
     "alley; boy2:give/happy+=letter@160; driver:hug/happy@290; heart@225,60; truck@420*0.5",
@@ -530,7 +537,7 @@
     "hospital; stretcher@180; medic:stand@300; ambulance@410*0.5",
     "site; box@280,90*1.4; arrow:down@280,160; barrier@280; worker:stop/worry@120",
     "factory; worker:hold/happy+vest+=check@180; shield@300,170; machine:stop@400*0.9",
-    "classroom; poster:4가지 약속@270,205*1.7; girl3:point@120; boy2:pointup@410",
+    "classroom; poster:약속@270,205*1.7; girl3:point@120; boy2:pointup@410",
     "table; girl3:hold/happy+=pencil@110; poster:멈춤!@250,220*1.5; pencil@350,215; hardhat@420,190",
     "hallway; poster:안전모@150,170; poster:점검@250,170; poster:멈춤!@350,170; girl3:point/happy@70; boy2:cheer@430",
     "home; girl3:hold/happy+=poster@150; mom:sit/happy@270; dad:sit/happy@380",
@@ -540,7 +547,7 @@
    "ppt": [
     "site; worker:stand/happy+vest@240; girl3:wave/happy@110; wsign:fall@370,120",
     "home; tv:news@330; girl3:sit/worry@120; boy2:sit/worry@230; q@180,60",
-    "classroom; poster:4가지 약속@240,205*1.7; girl3:pointup@100; boy2:cheer@400",
+    "classroom; poster:약속@240,205*1.7; girl3:pointup@100; boy2:cheer@400",
     "table; girl3:hold/happy+=pencil@100; poster:안전@230,220*1.5; boy2:hold/happy+=scissors@370",
     "home; girl3:hold/happy+=poster@150; grandma:stand/happy@270; dad:stand/happy@370"
    ],
@@ -627,7 +634,49 @@
       "집에 가져가 가족과 이야기해요."
      ]
     },
-    "sim": null,
+    "sim": {
+     "k": "bag",
+     "q": "공사장에서 일하기 전이에요. 몸을 지킬 보호구를 모두 챙겨 봐요.",
+     "in": [
+      [
+       "hardhat",
+       "안전모"
+      ],
+      [
+       "boots",
+       "안전화"
+      ],
+      [
+       "gloves",
+       "안전 장갑"
+      ],
+      [
+       "goggles",
+       "보안경"
+      ],
+      [
+       "mask",
+       "먼지 막는 마스크"
+      ]
+     ],
+     "out": [
+      [
+       "hat",
+       "햇빛 모자",
+       "천으로 만든 모자는 떨어지는 물건을 막지 못해요."
+      ],
+      [
+       "shoes",
+       "운동화",
+       "무거운 물건이 떨어지면 발을 다쳐요."
+      ],
+      [
+       "phone:game",
+       "게임 켠 휴대전화",
+       "화면을 보다가 위험을 못 볼 수 있어요."
+      ]
+     ]
+    },
     "ox": [
      [
       "기계를 고칠 때는 먼저 전원을 꺼요.",
@@ -695,7 +744,7 @@
     "hero": "bedroom; boy2:hold/happy+=box@160; bed@330; broom@440",
     "find": {
      "q": "방에서 넘어질 위험이 있는 곳 세 군데를 찾아 눌러 봐요.",
-     "art": "bedroom; ball@65; smallparts@170; bed@290; multitap@430,238*0.8",
+     "art": "bedroom; ball@65; smallparts@170; bed@290; multitap@410,238*0.8",
      "spots": [
       [
        1,
@@ -848,10 +897,10 @@
     "factory; lung:bad@100,190*0.8; earmuffs@230,190; chem:poison@350,215; label:진폐증@100,215; label:난청@230,215; label:납중독@350,240",
     "factory; chem:poison@130,220*1.3; adult:head/dizzy@250; adult:cover/sick@350; warn@200,60",
     "hospital; doctor:give/happy@140; worker:stand/happy@250; scale@370,215; shield@430,130*0.7",
-    "office; woman:sit/hurt@190; computer@300,200; swell@400,190; label:손목@400,215",
+    "office; woman:sit/hurt@190; computer@300,200; adult:hurt/hurt@400; label:손목@400,60",
     "factory; worker:ear/hurt@130; noise@200,110; adult:bow/hurt@310; pain@330,170",
     "plain:warm; cook:stand/happy@80; worker:stand/happy@180; nurse:stand/happy@280; driver:stand/happy@380",
-    "classroom; boy2:sit/happy@100; girl3:sit/happy@200; paper:우리 가족@300,200*1.2; boy:sit/happy@400",
+    "classroom; boy2:sit/happy@100; girl3:sit/happy@200; paper:가족@300,200*1.2; boy:sit/happy@400",
     "table; girl3:hold/happy+=pencil@100; board:직업/막는 방법@270,250; hardhat@420,190",
     "home; boy2:think@90; q@150,50*0.8; card:스트레칭@230,160; card:검진@310,160; card:보호구@390,160",
     "home; boy2:give/happy+=paper@170; grandpa:sit/happy@300; heart@240,60"
@@ -860,7 +909,7 @@
     "plain:yellow; doctor:stand/happy@130; boy2:wave/happy@240; worker:stand/happy@350",
     "plain:warm; doctor:hold+=book@130; adult:sit/sick@280; q@390,90; label:약 300년 전@240,40",
     "factory; label:공장 시대@90,45; worker:push@90; arrow:right@165,130*0.6; label:1960년대@240,45; adult:cover/sick@240; arrow:right@315,130*0.6; label:오늘@390,45; worker:stand/happy+mask+earmuff@390",
-    "plain:blue; swell@75,190; computer@185,190*0.8; earmuffs@300,190; legup@405,205*0.6; label:손목@75,220; label:눈과 목@185,220; label:귀@300,220; label:다리@405,220",
+    "plain:blue; woman:hurt/hurt@75,232*0.6; computer@185,190*0.8; earmuffs@300,190; legup@405,205*0.6; label:손목@75,110; label:눈과 목@185,220; label:귀@300,220; label:다리@405,220",
     "home; boy2:hold/happy+=paper@130; rules:가족의 일/걱정되는 병/막는 방법@320,110"
    ],
    "ws": null,

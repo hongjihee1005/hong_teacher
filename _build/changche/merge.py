@@ -49,7 +49,8 @@ def load(only=None, voice=True):
         s['links'] = links(s.get('links') or [])
         s['adj'] = ADJ
         f = H / 'plus' / f'{sid}.json'
-        P = json.loads(f.read_text('utf-8')) if f.exists() else None
+        try: P = json.loads(f.read_text('utf-8')) if f.exists() else None
+        except ValueError: P = None  # 쓰는 중인 파일(점검은 plus_check.js가 함)
         if P and len(P['lessons']) != len(s['lessons']): P = None  # 아직 다 쓰지 않은 묶음
         for i, L in enumerate(s['lessons']):
             Q = P['lessons'][i] if P else None
