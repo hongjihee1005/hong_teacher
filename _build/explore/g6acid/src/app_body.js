@@ -349,12 +349,12 @@ function sheetHTML(){const v=V(),r=R();const done=v.steps.map(id=>stepDef(v,id))
  h+='<footer class="lb-sh-f"><span>아주 단순하게 만든 모형의 결과예요. 실제 교실에서는 결과가 조금 다를 수 있어요.</span><span>만든 사람: 초등교사 홍지희</span></footer></div></article>';
  return h}
 const LABNAME='acid';
-function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap)=>L.push([svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
- if(no===1){if(ok('col'))S(bg({})+e1Pic('white'),'110 230 740 280','흰 종이를 댄 모습');if(ok('tr'))S(bg({})+e1Pic('text'),'110 230 740 280','글씨 쓴 종이를 댄 모습');if(ok('fm'))S(bg({})+e1Pic('after5'),'110 170 740 340','흔들고 5초 뒤')}
- if(no===2){if(ok('lR'))S(bg({})+e2Plate({blue:1,red:1}),'120 290 720 220','리트머스 시험지를 넣은 뒤');if(ok('ph'))S(bg({})+e2Plate({phen:1}),'120 320 720 190','페놀프탈레인 용액을 떨어뜨린 뒤')}
- if(no===3){if(ok('cA')||ok('cB'))S(bg({})+cabPlate(ok('cA'),ok('cB')),'120 320 720 190','붉은 양배추 용액을 떨어뜨린 뒤')}
- if(no===4){if(ok('nA')&&ok('nB'))S(bg({})+e4Plate({fill:1,putA:1,putB:1,still:1}),'80 260 760 250','넣은 직후');if(ok('wA'))S(bg({})+e4Plate({fill:1,putA:1,putB:1,day:7,still:1}),'80 260 760 250','일주일 뒤')}
- if(no===5){if(ok('pA'))S(bg({})+plate1(MIX.A.map(c=>({col:c,op:.92})),{labels:DLAB}),'120 320 720 190','첫째 줄 (그림의 예시 색깔)');if(ok('pB'))S(bg({})+plate1(MIX.B.map(c=>({col:c,op:.92})),{labels:DLAB}),'120 320 720 190','넷째 줄 (그림의 예시 색깔)')}
+function snapsOf(v,r){const L=[],no=v.no,S=(g,vb,cap,k)=>L.push([S3.sheet(no+k,cap)||svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
+ if(no===1){if(ok('col'))S(bg({})+e1Pic('white'),'110 230 740 280','흰 종이를 댄 모습','a');if(ok('tr'))S(bg({})+e1Pic('text'),'110 230 740 280','글씨 쓴 종이를 댄 모습','b');if(ok('fm'))S(bg({})+e1Pic('after5'),'110 170 740 340','흔들고 5초 뒤','c')}
+ if(no===2){if(ok('lR'))S(bg({})+e2Plate({blue:1,red:1}),'120 290 720 220','리트머스 시험지를 넣은 뒤','a');if(ok('ph'))S(bg({})+e2Plate({phen:1}),'120 320 720 190','페놀프탈레인 용액을 떨어뜨린 뒤','b')}
+ if(no===3){if(ok('cA')||ok('cB'))S(bg({})+cabPlate(ok('cA'),ok('cB')),'120 320 720 190','붉은 양배추 용액을 떨어뜨린 뒤',(ok('cA')?'a':'')+(ok('cB')?'b':''))}
+ if(no===4){if(ok('nA')&&ok('nB'))S(bg({})+e4Plate({fill:1,putA:1,putB:1,still:1}),'80 260 760 250','넣은 직후','a');if(ok('wA'))S(bg({})+e4Plate({fill:1,putA:1,putB:1,day:7,still:1}),'80 260 760 250','일주일 뒤','b')}
+ if(no===5){if(ok('pA'))S(bg({})+plate1(MIX.A.map(c=>({col:c,op:.92})),{labels:DLAB}),'120 320 720 190','첫째 줄 (그림의 예시 색깔)','a');if(ok('pB'))S(bg({})+plate1(MIX.B.map(c=>({col:c,op:.92})),{labels:DLAB}),'120 320 720 190','넷째 줄 (그림의 예시 색깔)','b')}
  return L}
 /* ───────── 결과 한 장: 관찰 그림 · 이미지로 복사/저장 ───────── */
 function picsHTML(list){if(!list||!list.length)return '';
@@ -445,7 +445,7 @@ function footHTML(v,r,s){const N=v.steps.length;
 
 /* ───────── 오늘의 실험: 탐구 문제 · 이렇게 해요 · 이것을 살펴봐요 (결과는 보여 주지 않음) ───────── */
 function eyeArt(x,y){return '<g transform="translate('+x+' '+y+')"><path d="M-26 0 Q0 -20 26 0 Q0 20 -26 0Z" fill="#FFFFFF" stroke="#2A3342" stroke-width="3"/><circle r="8" fill="#2A3342"/></g>'}
-function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';
+function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';
  const crop3=(W,extra)=>{g+=plate1(W)+(extra||'');vb='150 230 340 230'};
  if(no===1){if(k==='white'){g+=paperBack(150,BY-196,290,186,0)+dropBottle(220,BY,{col:SOL[0].c,op:SOL[0].op})+dropBottle(360,BY,{col:SOL[3].c,op:SOL[3].op});vb='130 220 330 240'}
   if(k==='text'){g+=textPaper(150,BY-196,290,186)+dropBottle(220,BY,{col:SOL[3].c,op:SOL[3].op,letter:1})+dropBottle(360,BY,{col:SOL[4].c,op:SOL[4].op,letter:1});vb='130 220 330 240'}
@@ -483,7 +483,7 @@ function lensOf(s,g){let sp=s.spot;if(typeof sp==='function')sp=sp();if(!sp||!(a
   '<clipPath id="'+id+'"><circle cx="'+lx+'" cy="'+ly+'" r="'+R2+'"/></clipPath><circle cx="'+lx+'" cy="'+ly+'" r="'+(R2+7)+'" fill="var(--w-label)"/>'+
   '<g clip-path="url(#'+id+')" class="lb-lensin"><rect x="'+(lx-R2)+'" y="'+(ly-R2)+'" width="'+2*R2+'" height="'+2*R2+'" fill="var(--w-wall)"/><g transform="translate('+lx+' '+ly+') scale('+z+') translate('+(-x)+' '+(-y)+')">'+g.replace(/ id="[^"]*"/g,'').replace(/<g class="lb-lens"[\s\S]*$/,'')+'</g></g>'+
   '<circle cx="'+lx+'" cy="'+ly+'" r="'+R2+'" fill="none" stroke="var(--lb-lens)" stroke-width="7"/></g>'}
-function homeArt(no){NAR=true;LEG=[];let g=bg({}),vb='120 70 720 420';
+function homeArt(no){const p3=S3.home(no,'실험 '+no+' 처음 모습');if(p3)return p3;NAR=true;LEG=[];let g=bg({}),vb='120 70 720 420';
  if(no===1){g+=bottles6()+labs6();vb='120 250 720 260'}
  if(no===2){g+=plate1(SOL.map(s=>({col:s.c,op:Math.max(.5,s.op)})))+stripFlat(330,WY-170,LIT.b,140)+stripFlat(490,WY-170,LIT.r,140);vb='130 250 700 220'}
  if(no===3){g+=cabHead(330,BY-44,1.1)+beakerArt(540,BY,{big:1,ml:110,tint:PURP,op:.85})+dropBottle(700,BY,{col:PURP,op:.9});vb='240 190 540 280'}
@@ -496,7 +496,7 @@ function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fi
  '<div class="lb-ex lb-ex5">'+['e1','e2','e3','e4','e5'].map(card).join('')+'</div>'+
  '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 여섯 용액의 겉보기 성질과 지시약의 색깔 변화, 물질을 넣은 결과, 방울 수는 교과서 버전 앱의 예시예요. 섞을 때 홈마다 그린 색깔, 일주일 동안 물질과 용액의 모습, 대리암 조각과 두부의 며칠 뒤 모습은 이 실험관에서 정한 모습이에요. 실제 실험에서는 내가 관찰한 결과를 그대로 써요.</span></p></div>'}
 /* ───────── 동작 ───────── */
-function fx(id,ms,after){UI.fx={id,n:++UI.nonce};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
+function fx(id,ms,after){UI.fx={id,n:++UI.nonce,ms};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
 function doAnim(id,ms){fx(id,ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
 function act(a,el){const v=V(),r=R();
  if(a==='prev'){if(r.step>0)go(r.step-1);return}
