@@ -220,7 +220,7 @@
     "busin; boy3:reach@170; woman:reach@280; label:갑자기 멈춰도 꽉@390,100",
     "busin; seat:kid@160*1.25; seat:kid@330*1.25; buckle@245,70",
     "busstop; bus@340*0.85; mom:walk@95,256; girl:walk@185,256; num:1@95,45; num:2@185,85",
-    "busstop; bus@345*0.8; boy3:stand@185,256; motorcycle:rider@65,262*0.7; bike:helmet@130,262*0.55; warn@190,70",
+    "busstop; bus@370*0.7; boy3:stand@215,256; motorcycle:rider@50,262*0.7; bike:helmet@140,262*0.6; warn@215,75",
     "busin; girl:stop/talk@200; adult:stand@330; call:112@400,60; say:도와주세요!@270,90",
     "subway; train@330*0.75; boy3:point@90; girl:walk@180",
     "subway; subwaydoor@340; boy3:stand@130; label:다음 열차 타요@150,70; no@420,70",
@@ -242,7 +242,7 @@
     "subway; escalator@100*0.9; subwaydoor@370; gap@240*1.2; ok@240,80",
     "hallway; poster:손잡이 꼭@240,165*1.2; girl:point@120; boy3:cheer@370"
    ],
-   "ws": "subway; subwaydoor@120; gap@300,238*1.5; girl2:walk+=phone@230; boy3:stand@400",
+   "ws": "subway; subwaydoor@135; boy3:push/happy@65; gap@330,238*1.5; girl2:walk+=phone@245",
    "play": {
     "hero": "subway; train@330*0.75; girl:stand+bag@80; boy3:wave+bag@165",
     "find": {
@@ -323,7 +323,7 @@
         "비상 통화 장치로 직원에게 알려요",
         1,
         "칸 번호와 상황을 말하면 직원이 빨리 와요. 어른에게도 알려요.",
-        "busin; girl:reach/talk@170; label:비상 통화@240,120; woman:kneel@320; ok@170,60"
+        "busin; girl:reach/talk@140; label:비상 통화@230,60; woman:kneel@270; adult:lie/calm@360; ok@150,60"
        ],
        [
         "창문을 깨서 알려요",
@@ -458,7 +458,7 @@
     "street; car:yellow@90; warn@190,80; cone@240,245; cone@290,245; motorcycle@400*0.9",
     "street; medic:kneel@245; adult:lie/calm@370,242; ambulance@110*0.75; heart@330,90",
     "street; motorcycle:box@110; driver:hold+helmet+=box@240,250; building@400",
-    "home; clock@70,110*0.7; girl:stand/happy@180; boy3:stand/happy@270; motorcycle:rider@400*0.6; heart@225,75",
+    "alley; clock@60,110*0.7; girl:stand/happy@110; boy3:stand/happy@200; motorcycle:rider@380*0.85; heart@155,70",
     "classroom; table@240; card:신호 지켜요@200,190; card:고마워요@290,190; girl:hold+=pencil@100; boy3:stand@390",
     "home; driver:give+helmet+=box@330; girl:wave/talk@170; say:천천히 오세요@245,75",
     "classroom; boy3:think@140; rules:119에 알리기/차도에 안 가기/기다려 주기@340",
@@ -471,7 +471,7 @@
     "home; driver:give+helmet+=box@320; boy3:bow/smile@180; heart@250,75",
     "home; boy3:hold+=card@130; mom:stand@230; dad:stand@320; girl:cheer@410"
    ],
-   "ws": "classroom; phonebig:늦어도 돼요/신호 지켜요@240; motorcycle:rider@400*0.75; girl:hold+=pencil@90",
+   "ws": "plain:blue; phonebig:늦어도 돼요/신호 지켜요@240; motorcycle:rider@400*0.75; girl:hold+=pencil@90",
    "play": {
     "hero": "street; motorcycle:rider@340; girl:hold+=card@120,258; boy3:wave@205,258",
     "find": {
@@ -523,13 +523,13 @@
         "별점을 가장 낮게 주겠다고 해요",
         0,
         "서두르게 만들어 사고가 날 수 있어요.",
-        "home; girl:hold/angry+=phone@180; motorcycle:nohelmet@370*0.7; no@260,80"
+        "home; girl:hold/angry+=phone@180; clock@350,120*0.7; no@260,80"
        ],
        [
         "천천히 오셔도 된다고 전해요",
         1,
         "여유가 있어야 신호를 지키며 올 수 있어요.",
-        "home; girl:call/happy@160; motorcycle:rider@360*0.7; heart@260,80"
+        "alley; girl:call/happy@120; motorcycle:rider@350*0.85; heart@220,80"
        ]
       ]
      }
@@ -653,7 +653,7 @@
    ],
    "vid": [
     "crossing; schoolzone@75; school@410,178*0.8; girl:wave+bag@200,254; boy3:wave+bag@285,254",
-    "crossing; schoolzone@80; girl:think@240,256; speed30@410; q@310,85",
+    "crossing; schoolzone@80; yellowcarpet@240,262; girl:think@240,256; speed30@410; q@310,85",
     "crossing; school@90,178*0.9; school@390,178*0.6; label:초등학교@90,60; label:유치원@390,85; girl:walk@240,220",
     "crossing; schoolzone@120*1.3; boy3:walk+bag@240,220; girl:walk+bag@310,235; shield@410,110",
     "crossing; speed30@390*1.1; car:blue@100; label:천천히@100,130",
@@ -661,7 +661,7 @@
     "crossing; school@400,178*0.7; boy3:think@240,256; thinkb:왜 사고가 날까?@325,95; car:yellow@80",
     "street; car:white@300; boy3:stand@130,258*0.9; thinkb:잘 안 보여@205,110; noise@400,120",
     "crossing; girl:run/oops@235,225; car:red@90; ex@165,95; label:앞만 봐요@330,100",
-    "crossing; speed30@410; car:green@90; stopline@180,90; girl:run/oops@280,225",
+    "crossing; speed30@410; car:green@90; stopline@180,110; girl:run/oops@280,225",
     "street; car:white@330; boy2:push/happy@190,250; no@190,70; girl:stop/worry@80,256",
     "classroom; table@240; map@240,190; boy3:stand/talk@110; girl:point@180; boy2:stand@320; girl2:stand@400",
     "hallway; poster:우리 약속@240,160*1.2; girl:reach@350; boy3:point@120",
@@ -744,7 +744,7 @@
      },
      {
       "q": "학교 앞에 세워 둔 차 때문에 길이 잘 안 보여요.",
-      "art": "crossing; car:yellow@120; girl:think@210,256",
+      "art": "crossing; car:yellow@80; girl:think@250,256",
       "ch": [
        [
         "차가 없는 횡단보도로 가서 건너요",
@@ -1085,7 +1085,7 @@
     }
    ],
    "vid": [
-    "home; girl:wave@170; boy3:wave@270; car:blue@400*0.5",
+    "street; girl:wave@110,258; boy3:wave@200,258; car:blue@370",
     "home; adult:stand/dizzy@330; girl:think@130; q@220,80",
     "plain:gray; adult:stand/dizzy@240; label:말이 느려져요@110,100; label:비틀거려요@370,100",
     "plain:blue; brain@110*1.4; arrow:right@200,190; adult:stand/dizzy@280; arrow:right@355,150; car:red@430*0.4",
@@ -1132,7 +1132,7 @@
     "story": [
      {
       "q": "모임에서 어른이 \"딱 한 잔 마셨으니 괜찮아\"라며 차에 타요.",
-      "art": "home; adult:stand/happy@320; girl:think/worry@150; car:red@430*0.4",
+      "art": "street; car:red@395; adult:stand/happy@255,258; girl:think/worry@120,258",
       "ch": [
        [
         "한 잔이니까 함께 타요",
@@ -1144,7 +1144,7 @@
         "\"운전하면 안 돼요\" 하고 함께 타지 않아요",
         1,
         "다른 어른께 바로 알리고, 택시나 대리운전을 부르게 해요.",
-        "home; adult:stand/oops@330; girl:stop/talk@150; mom:run@430; say:안 돼요!@230,80"
+        "street; adult:stand/oops@330,258; girl:stop/talk@150,258; mom:stand@430,258; say:안 돼요!@230,80"
        ],
        [
         "천천히 운전하라고 말해요",
@@ -1168,7 +1168,7 @@
         "못 본 척 지나가요",
         0,
         "가족과 다른 사람이 다칠 수 있어요. 다른 어른에게라도 알려요.",
-        "home; boy3:cover@180; car:red@380*0.5; no@280,80"
+        "home; boy3:cover@180; adult:walk/dizzy@350; no@280,80"
        ]
       ]
      }

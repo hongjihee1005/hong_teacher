@@ -59,7 +59,8 @@ const POSE={
  belly:[[-5,-44],[5,-44],[-8,0],[8,0],6],
  head:[[-20,-86],[20,-86],[-8,0],[8,0]],
  throat:[[-5,-66],[5,-66],[-8,0],[8,0]],
- ear:[[-21,-88],[21,-88],[-8,0],[8,0]],
+ ear:[[-21,-88],[21,-88],[-8,0],[8,0]],/* 귀 막기 */
+ listen:[[-19,-34],[23,-90],[-8,0],[8,0],0,-1,5],/* 한 손을 귀에 대고 듣기 */
  hug:[[-35,-62],[35,-62],[-8,0],[8,0]],
  push:[[34,-66],[36,-56],[-16,0],[8,0],10],
  throw:[[-24,-50],[32,-104],[-14,0],[12,0],-6],
@@ -109,7 +110,7 @@ function person(who,arg,opt){const W=WHO[who];const [pf,...acc]=String(arg||'sta
   +(has('belt')?l(`M-12 ${sh-2}L13 ${hip-2}`,'#24303F',4.5)+l(`M-14 ${hip}H14`,'#24303F',4):'')+(has('apron')?r(-9,sh+6,18,hip-sh+4,4,'#fff','opacity=".9"'):'')
   +(has('bag')?l(`M-10 ${sh-4}v18M10 ${sh-4}v18`,'#3D7EA6',4):'')+(has('swim')?p(`M-13 ${sh-4}Q0 ${sh+6} 13 ${sh-4}L14 ${hip+3}Q0 ${hip+7} -14 ${hip+3}z`,'#3D9BC9'):'');
  const arms=[0,1].map(i=>{const s=i?1:-1,[x,y]=hands[i],cx=(s*13+x)/2+s*(Math.abs(x)<18?9:3);return l(`M${s*12} ${sh}Q${f1(cx)} ${f1((sh+y)/2+(y<sh?0:4))} ${x} ${y}`,has('swim')?sk:tp==='#fff'||tp==='#FFFFFF'?'#E3E8EE':shade(tp,-14),8)+c(x,y,has('gloves')?6.4:pose==='stop'&&i?6.6:4.9,has('gloves')?(tp==='#fff'||tp==='#FFFFFF'?'#2F6FB0':'#1F4E8C'):sk)+(has('pads')?c(cx,(sh+y)/2+3,4.6,'#4B5563'):'')});
- const H=hair(hs,hc);const fk=fc||({fall:'oops',trip:'oops',duck:'worry',low:'worry',hurt:'hurt',belly:'hurt',head:'hurt',cold:'worry',cheer:'happy',throat:'hurt',no:'angry',cover:'worry',think:'calm',lie:'sleep'}[pose]||'smile');
+ const H=hair(hs,hc);const fk=fc||({fall:'oops',trip:'oops',duck:'worry',low:'worry',hurt:'hurt',belly:'hurt',head:'hurt',cold:'worry',cheer:'happy',throat:'hurt',no:'angry',cover:'worry',think:'calm',listen:'smile',lie:'sleep'}[pose]||'smile');
  const headG=`<g transform="translate(${hx} ${hd})${baby?' scale(1.18)':''}">`+H.back+c(-21,1,4,sk)+c(21,1,4,sk)+c(0,0,21,sk)+face(fk)+H.front
   +(has('helmet')?p('M-24 -4C-26 -34 26 -34 24 -4Q0 -12 -24 -4z','#3D7EA6')+l('M-8 -25L-10 -10M8 -25L10 -10','#fff',2.4)+l('M-20 -4Q-16 18 0 21Q16 18 20 -4','#33394A',1.8):'')
   +(has('hardhat')?p('M-23 -6C-24 -34 24 -34 23 -6z','#F7C531')+p('M-27 -6q27 -8 54 0q-27 6 -54 0z','#DDA515'):'')
