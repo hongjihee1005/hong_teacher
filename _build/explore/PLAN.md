@@ -58,4 +58,4 @@
 - [x] g6plant
 - [ ] g6earth
 - [ ] g6season
-- [ ] g6burn
+- [x] g6burn
