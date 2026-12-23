@@ -16,7 +16,7 @@ ROOT = HERE.parents[1]
 OUT = ROOT / "youtube/index.html"
 SHELL = ROOT / "_build/video3"
 CH = "https://www.youtube.com/@hongjihee1005"
-STUDENT = ("수학", "과학", "분수", "학습자료", "엔트리", "이야기 만드는 선생님", "개념", "큐브")   # 2026-12-20 '초등 3학년 개념'(사회)·'큐브' 더함
+STUDENT = ("수학", "과학", "분수", "학습자료", "엔트리", "이야기 만드는 선생님", "개념", "큐브", "한국사", "역사")   # 2026-12-20 '초등 3학년 개념'(사회)·'큐브' 더함, 2026-12-23 한국사 사건·인물 돋보기 재생목록도 학생용
 ADULT = ("교사연수", "[교사", "학부모", "노동요", "[IB]")   # 이런 말이 든 제목은 어느 묶음에서든 뺌(선생님·학부모용)
 ID = re.compile(r"^[\w-]{11}$")
 PL = re.compile(r"^PL[\w-]{8,40}$")
@@ -58,6 +58,8 @@ CSS = r"""<style id="yt-css">
 .yt-find{flex:1 1 220px;max-width:360px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:17px}
 .yt-ch{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:#fff;background:#E5484D;text-decoration:none;padding:10px 16px;border-radius:12px}
 .yt-ch:hover{filter:brightness(.95)}
+.yt-go{margin:0 0 14px}.yt-go a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:17px}
+.yt-go a b{font-weight:800}.yt-go a small{color:var(--soft);font-size:15px}.yt-go a i{font-style:normal;font-weight:800;color:var(--soft)}.yt-go a:hover{border-color:var(--line2,#CFCBC1);box-shadow:0 10px 24px -16px rgba(15,28,51,.35)}
 .yt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .yt-chips button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:inherit;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer}
 .yt-chips button small{font-size:13.5px;color:var(--soft);font-weight:700;margin-left:4px}
@@ -152,6 +154,7 @@ def build():
     b = ['<nav class="crumb"><a class="back" href="../index.html">🏠 초등교사 홍지희</a></nav>',
          '<h1>📺 유튜브 영상</h1>',
          f'<p class="sub">초등교사 홍지희 유튜브 채널(@hongjihee1005)에 올린 영상을 모았어요. 영상을 누르면 이 화면에서 바로 볼 수 있어요.</p>',
+         '<p class="yt-go"><a href="../common/history/index.html"><span aria-hidden="true">📜</span><b>초등역사 영상 모아 보기</b><small>한국사 개념·사건·인물 돋보기를 시리즈와 시대별로</small><i aria-hidden="true">→</i></a></p>',   # 2026-12-23 선생님 요청
          f'<p class="yt-note">재생목록 {n_pl}개 · {d["fetched"]} 기준 — 채널에서 하루에 한 번 저절로 새로 가져와요.</p>',
          '<div class="yt-bar"><div class="yt-seg" role="tablist" aria-label="묶음">'
          '<button type="button" role="tab" data-g="new">새로 올린 영상</button>'
