@@ -47,7 +47,7 @@ function sceneSVG(){const v=V(),r=R(),s=curStep(),id=s.id;
 
 /* ───────── 결과 한 장: 관찰 그림 ───────── */
 const LABNAME='climate';
-function snapsOf(v,r){const L=[],S=(g,vb,cap)=>L.push([svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
+function snapsOf(v,r){const L=[],S=(g,vb,cap)=>L.push([S3.sheet(1,cap)||svg(g,cap,vb),cap]);const ok=k=>rowDone(k);
  if(ok('cup1')||ok('cup3')){S(rig({gravel:1,island:1,house:1,level:0,marks:1,dry:ok('land')}),VB,'처음');if(ok('cup3'))S(rig({gravel:1,island:1,house:1,level:3,marks:4,dry:ok('land')}),VB,'물을 세 컵 부은 뒤')}
  return L}
 
@@ -76,7 +76,7 @@ function doX(id){const r=R(),s=curStep(),st=r.st;if(UI.fx)return;
  if(['v0','v3','rw','rg','ri','rh','rt'].indexOf(id)>=0){UI.mq.cur=id;fx(id,700,done);return}}
 
 /* ───────── 오늘의 실험: 이렇게 해요 그림(결과는 보여 주지 않음) ───────── */
-function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g='',vb='60 90 900 360';
+function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g='',vb='60 90 900 360';
  if(k==='gravel')g=rig({gravel:1});
  if(k==='island')g=rig({gravel:1,island:1,level:0,marks:1});
  if(k==='house')g=rig({gravel:1,island:1,level:0,marks:1,house:1});
@@ -84,7 +84,7 @@ function introPic(no,k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g='',vb='60 90 9
  const s=svg(g,'',vb).replace(' role="img" aria-label=""',' aria-hidden="true"');NAR=n0;LEG=l0;return s}
 
 /* ───────── 첫 화면 ───────── */
-function homeArt(no){NAR=true;LEG=[];const g=rig({gravel:1,island:1,level:0,marks:1,house:1})+cupArt(392,118,0);
+function homeArt(no){const p3=S3.home(no,'모형실험 장치의 처음 모습');if(p3)return p3;NAR=true;LEG=[];const g=rig({gravel:1,island:1,level:0,marks:1,house:1})+cupArt(392,118,0);
  const s=svg(g,'모형실험 장치의 처음 모습','40 70 900 400');NAR=false;LEG=[];return s}
 function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fin?'끝냄 · 결과 보기':(r.step+1)+'단계부터 이어서'):'실험 시작하기';
  return '<section class="lb-exc" aria-labelledby="lbE'+v.no+'"><div class="lb-exc-art">'+homeArt(v.no)+'</div><div class="lb-exc-b"><h2 id="lbE'+v.no+'"><em>모형실험</em>'+esc(v.name)+'</h2><p class="lb-exp">'+esc(v.sub)+'</p><p class="lb-exq">'+esc(v.q)+'</p><button type="button" class="lb-pickb" data-pick="'+k+'" data-f="k'+k+'"><i>'+ic('cup')+'</i><span><b>'+st+'</b><span>교과서 실험 · 13단계</span></span>'+(r&&r.fin?'<small>'+ic('check')+'</small>':'')+'</button></div></section>'};

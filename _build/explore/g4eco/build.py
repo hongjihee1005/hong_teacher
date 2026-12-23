@@ -7,8 +7,9 @@ r=lambda n:open(os.path.join(S,n),encoding='utf-8').read()
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'..','..','..','grade4','science','explore','eco.html')
 ic=lambda body:'<svg class="lb-ic" viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>'
 page=r('page.html')
-js=r('data.js')+'\n'+r('draw.js')+'\n'+r('app_head.js')+r('app_body.js')
-rep={'{{CSS}}':r('app.css'),'{{CONTACTCSS}}':r('contact-css.html'),'{{CONTACT}}':r('contact.html'),'{{JS}}':js,
+C=lambda n:open(os.path.join(D,'..','common',n),encoding='utf-8').read()
+js=r('data.js')+'\n'+r('draw.js')+'\n'+r('app_head.js')+r('scene3d.js')+'\n'+C('kit3d.js')+'\n'+r('app_body.js')
+rep={'{{CSS}}':r('app.css')+C('design.css'),'{{CONTACTCSS}}':r('contact-css.html'),'{{CONTACT}}':r('contact.html'),'{{JS}}':js,
  '{{IC_HOME}}':ic('<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>'),
  '{{IC_LIST}}':ic('<rect x="5.2" y="5" width="13.6" height="15.2" rx="2"/><path d="M9 3.8h6v2.6H9ZM8.8 11.2h6.4M8.8 14.8h4.4"/>'),
  '{{IC_GRID}}':ic('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),

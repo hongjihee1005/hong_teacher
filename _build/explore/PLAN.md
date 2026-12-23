@@ -40,22 +40,22 @@
 - [x] sound
 - [x] germlab
 - [x] g4magnet
-- [ ] g4water
-- [ ] g4land
-- [ ] g4micro
-- [ ] g4eco
-- [ ] g4gas
-- [ ] g4climate
-- [ ] g5strata
-- [ ] g5light
-- [ ] g5solution
-- [ ] g5body
-- [ ] g5mixture
-- [ ] g5weather
-- [ ] g5heat
-- [ ] g5energy
-- [ ] g6motion
-- [ ] g6plant
-- [ ] g6earth
-- [ ] g6season
-- [ ] g6burn
+- [x] g4water
+- [x] g4land
+- [x] g4micro
+- [x] g4eco
+- [x] g4gas
+- [x] g4climate
+- [x] g5strata
+- [x] g5light
+- [x] g5solution
+- [x] g5body
+- [x] g5mixture
+- [x] g5weather
+- [x] g5heat
+- [x] g5energy
+- [x] g6motion
+- [x] g6plant
+- [x] g6earth
+- [x] g6season
+- [x] g6burn

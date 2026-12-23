@@ -17,6 +17,7 @@ ITEMS = [
     ('수학 설명 자료', '🍕', '차근차근 분수', '3-1·3-2·4-2 분수 58차시 · 목소리로 따라 하는 설명', 'https://claude.ai/artifact/XLFz5RNQVgQWGksX96zZCv'),
     ('수학 설명 자료', '✖️', '차근차근 곱셈', '2-1·2-2·3-1·3-2·4-1 곱셈 30차시', 'https://claude.ai/artifact/KoMjMrFQLMDTaa6mMZi4Jo'),
     ('수학 설명 자료', '➗', '차근차근 나눗셈', '3-1·3-2·4-1 나눗셈 18차시', 'https://claude.ai/artifact/7X2b8DSQ1eJuvMwwAztJXW'),
+    ('사회 활동 자료', '🗺️', '초등 사회 활동 마흔 가지', '3~6학년 사회 활동 40개 차례 · 놀이·실험·토의', 'https://claude.ai/artifact/Fxoj5gwymDu6LyTatZPojC'),
 ]
 
 groups = []

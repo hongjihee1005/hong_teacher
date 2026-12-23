@@ -192,6 +192,7 @@ def section(rel):
     if re.match(r'grade\d/', rel): return '학년별 수업'
     if rel.startswith('class/'): return '우리 반 교실'
     if rel.startswith(('today/', 'project/stamp/', 'youtube/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/')): return '교실 도구'
+    if rel.startswith('common/typing/'): return '교육 프로그램'   # 2026-12-24 기초 학습에서 옮김(폴더는 그대로)
     if rel.startswith('common/'): return '기초 학습'
     if rel.startswith(('project/', 'special/')): return '교육 프로그램'
     if rel.startswith('break/'): return '쉬는 시간'

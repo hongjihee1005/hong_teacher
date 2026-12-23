@@ -38,7 +38,7 @@ const SPDAY=[
  [1,3,1,3,3,1,3,5,3,3,1,3,3,0,3,5,3,0,3,5],
  [0,3,0,0,5,0,0,0,7,0,0,5,0,0,0,0,0,0,3,0]];
 /* 뿌리만 나온 날(싹 트기 이틀 전부터 — 떡잎이 보여야 싹 튼 것) */
-function seedStage(dish,i,d){const sd=SPDAY[dish][i];if(sd&&d>=sd)return Math.min(5,3+Math.floor((d-sd)/2));if(sd&&d>=sd-2)return 2;if(d>=1&&(sd||i%3===0))return 1;return 0}
+function seedStage(dish,i,d){if(d<1)return 0;const sd=SPDAY[dish][i];if(sd&&d>=sd)return Math.min(5,3+Math.floor((d-sd)/2));if(sd&&d>=sd-2)return 2;if(d>=1&&(sd||i%3===0))return 1;return 0}
 function sproutCount(dish,d){let n=0;for(let i=0;i<20;i++)if(seedStage(dish,i,d)>=3)n++;return n}
 /* 4줄 5칸, 일정한 간격 */
 const SP=[];for(let r=0;r<4;r++)for(let c=0;c<5;c++)SP.push([(c-2)*52,(r-1.5)*54]);

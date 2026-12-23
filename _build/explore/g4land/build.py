@@ -7,8 +7,9 @@ r=lambda n:open(os.path.join(S,n),encoding='utf-8').read()
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'..','..','..','grade4','science','explore','land.html')
 ic=lambda body:'<svg class="lb-ic" viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>'
 page=r('page.html')
-js=r('data.js')+'\n'+r('draw.js')+'\n'+r('app_head.js')+r('app_body.js')
-rep={'{{CSS}}':r('app.css'),'{{CONTACTCSS}}':r('contact-css.html'),'{{CONTACT}}':r('contact.html'),'{{JS}}':js,
+C=lambda n:open(os.path.join(D,'..','common',n),encoding='utf-8').read()
+js=r('data.js')+'\n'+r('draw.js')+'\n'+r('app_head.js')+r('scene3d.js')+'\n'+C('kit3d.js')+'\n'+r('app_body.js')
+rep={'{{CSS}}':r('app.css')+C('design.css'),'{{CONTACTCSS}}':r('contact-css.html'),'{{CONTACT}}':r('contact.html'),'{{JS}}':js,
  '{{IC_HOME}}':ic('<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>'),
  '{{IC_LIST}}':ic('<rect x="5.2" y="5" width="13.6" height="15.2" rx="2"/><path d="M9 3.8h6v2.6H9ZM8.8 11.2h6.4M8.8 14.8h4.4"/>'),
  '{{IC_GRID}}':ic('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
@@ -21,12 +22,13 @@ assert not bad,('emoji',set(bad))
 for w in ['다음','다시 하기']:
     for m in re.finditer(r'<button[^>]*>([^<]*(?:<[^/][^>]*>[^<]*)*)</button>',page):
         assert w not in m.group(1),(w,m.group(0)[:80])
+chk=page.replace(C('kit3d.js'),'')   # 공용 틀의 주석·물체 이름은 화면에 나오지 않음
 # 쓰지 않을 말(4학년 1학기 3단원 범위 밖 — 지도서: 풍화·지진 발생 원인은 다루지 않음, 화강암·현무암 말고 다른 암석은 다루지 않음,
 # 광물 이름·결정·마그마 성분·판 구조·규모 수치는 쓰지 않음, '변인' 같은 말은 쓰지 않음. 침식·운반·퇴적·마그마·화성암은 교과서 결론 문장에 있어 씀)
 for w in ['석영','장석','운모','휘석','감람석','각섬석','광물','결정','규산','이산화','탄산','판 구조','판구조','지각','맨틀','규모','진도','진앙','진원',
           '풍화','변인','조건 통제','화산탄','화산 쇄설','쇄설','현무암질','유문암','안산암','섬록암','반려암','퇴적암','변성암','용결','분출구',
           '이(가)','을(를)','은(는)','이라고(라고)']:
-    assert w not in page,('forbidden',w)
+    assert w not in chk,('forbidden',w)
 # 침식·운반·퇴적 작용은 교과서 결론(실험 1의 book) 안에서만
 _bk=re.search(r"book:'(흐르는 물은[^']*)'",page).group(1)
 for w in ['침식','운반','퇴적']:
