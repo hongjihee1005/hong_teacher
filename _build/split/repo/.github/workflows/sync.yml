@@ -1,0 +1,55 @@
+# 원본(hongjihee1005/hong_teacher)의 도안·수학 방탈출·창체 자료실을 가져와 이 사이트로 게시합니다.
+# 한 시간마다 저절로 돌고, Actions 탭 → '원본에서 가져오기' → Run workflow로 바로 돌릴 수도 있습니다.
+# 이 저장소에는 자료를 두지 않습니다. 고칠 것은 hong_teacher에서 고치세요(만드는 방법: hong_teacher의 _build/split/export.py).
+name: 원본에서 가져오기
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 원본이 바뀌었는지 보기
+        id: look
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/hongjihee1005/hong_teacher "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src"
+          KEY=$(git rev-parse HEAD:craft HEAD:project/escape HEAD:project/changche HEAD:_build/split | tr '\n' ' ')
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = schedule ] && grep -qxF "$KEY" "$GITHUB_WORKSPACE/last-sync.txt" 2>/dev/null; then echo "바뀐 것 없음"; exit 0; fi
+          git sparse-checkout set craft project/escape project/changche _build/split
+          git checkout -q
+          python3 _build/split/export.py new . "$RUNNER_TEMP/site"
+          echo "go=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.look.outputs.go == '1'
+        with:
+          path: ${{ runner.temp }}/site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        if: steps.look.outputs.go == '1'
+      - name: 기록 남기기
+        env:
+          KEY: ${{ steps.look.outputs.key }}
+          GO: ${{ steps.look.outputs.go }}
+        run: |
+          # 바뀐 것이 오래 없으면 GitHub가 예약 실행을 멈추므로(60일), 50일마다 한 줄 올립니다.
+          last=$(git log -1 --format=%ct); now=$(date +%s)
+          if [ "$GO" != 1 ] && [ $(( (now - last) / 86400 )) -lt 50 ]; then exit 0; fi
+          { date -u +"%Y-%m-%d 확인"; echo "$KEY"; } > last-sync.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add last-sync.txt
+          git diff --cached --quiet || { git commit -q -m "원본에서 가져오기"; git push origin HEAD:main; }
