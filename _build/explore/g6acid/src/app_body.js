@@ -422,6 +422,7 @@ function notesHTML(s){if(!s.why&&!s.care&&!s.know)return '';const hideWhy=false;
  return h}
 function stepName(s){return !R().planOk&&s.n0&&V().plan?s.n0:s.n}
 function railHTML(){const v=V(),r=R(),N=v.steps.length;let h='<div class="lb-mtop"><b>'+(r.step+1)+'/'+N+' · '+esc(stepName(stepOf(r.step)))+'</b><span class="lb-mbar" aria-hidden="true">'+v.steps.map((x,i)=>'<i class="'+(i<=r.step?'lb-d':'')+'"></i>').join('')+'</span><button type="button" class="lb-mlist" data-act="rail" data-f="mlist" aria-expanded="'+UI.rail+'">'+ic('list')+'단계 목록</button></div>';
+ {let g=-1,m='<span class="lb-mex">실험 '+v.no+'</span>';v.steps.forEach((id,i)=>{const q=stepOf(i).g;if(q!==g){if(g>=0)m+='</span></span>';g=q;m+='<span class="lb-mg'+(stepOf(r.step).g===q?' lb-now':'')+'">'+GROUPS[q]+'<span aria-hidden="true">'}m+='<i class="'+(i===r.step?'lb-n':i<r.step||isDone(i)&&canGo(i)?'lb-d':'')+'"></i>'});h=h.replace('<div class="lb-mtop">','<div class="lb-mtop">'+m+'</span></span>')}
  h+='<div class="lb-rwrap"><p class="lb-rk">실험 '+v.no+'</p><h2>'+esc(v.name)+'</h2><div class="lb-rlist">';
  let g=-1;v.steps.forEach((id,i)=>{const s=stepOf(i);if(s.g!==g){g=s.g;h+='<div class="lb-grp">'+GROUPS[g]+'</div>'}
   const done=isDone(i)&&i!==r.step&&(s.k!=='more'||r.max>i),now=i===r.step,ok=canGo(i);
