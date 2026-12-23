@@ -1,0 +1,50 @@
+
+/* ── 생물의 한살이만: 실험 고르기 단추 여러 개 · 날짜 줄 · 관찰 기록 받침 ── */
+@media screen{
+ .lb-pickb{position:relative;border-top:1px solid var(--lb-line)!important}
+ .lb-pickb::after{display:none}
+ .lb-pickb>span{display:flex!important;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+ .lb-pickb>span>span{display:inline!important;font-size:.88rem}
+ .lb-exc:hover{box-shadow:0 1px 3px rgba(20,26,38,.1)}
+ .lb-day{border-radius:.5rem}.lb-3on .lb-day .lb-ic{display:none}.lb-scene{overflow:clip}
+ .lb-count,.lb-step{border-radius:.6rem}
+ .lb-toast{border-radius:.6rem}
+}
+@media screen and (min-width:821px){
+ .lb-pickb{padding:.6rem 0!important;min-height:3rem;grid-template-columns:1fr auto}
+ .lb-homewrap .lb-ex .lb-exc-art{height:clamp(9rem,27vh,17rem)!important}
+ .lb-3on .lb-days{left:auto;right:33.2rem;top:1.05rem;flex-wrap:nowrap;gap:.25rem}
+ .lb-3on .lb-day{padding:0 .42rem;font-size:.8rem;height:2rem}
+ .lb-3on .lb-toast2{top:calc(var(--ct,6rem) + 2.6rem)}
+ .lb-3on>.lb-toast:not(.lb-toast2){bottom:auto;top:8rem}
+ /* 관찰: 첫 줄 지금 할 일·살펴볼 것, 둘째 줄 세기(고르기) → 기록하기 → 기록표 */
+ .lb-stage:has(#lbScene) .lb-fit:has(.lb-count,.lb-km) .lb-guide{display:contents!important}
+ .lb-fit:has(.lb-count,.lb-km) .lb-gp:has(.lb-count,.lb-km){flex:1 0 100%!important;order:3}
+ .lb-guide>.lb-gp.lb-wait:has([data-act="adv"]){display:none!important}
+ .lb-km .lb-kseg button{min-height:1.95rem;height:1.95rem;font-size:.92rem}.lb-km td,.lb-km th{padding-block:.1rem}.lb-km{max-width:52rem}
+ .lb-fit:has(.lb-count,.lb-km) .lb-gp .lb-gb>p{margin:0}
+ .lb-gp:has(.lb-count,.lb-km)>.lb-gb{flex-wrap:nowrap!important;align-items:center!important;gap:.8rem!important}
+ .lb-gp:has(.lb-count)>.lb-gb>.lb-hint{flex:0 0 7.2rem;font-size:.9rem;line-height:1.35}
+ .lb-gp:has(.lb-count,.lb-km)>.lb-gb>.lb-msg{order:9;flex:0 0 100%;padding:.35rem .7rem}
+ .lb-gp:has(.lb-count,.lb-km)>.lb-gb:has(>.lb-msg){flex-wrap:wrap!important;row-gap:.45rem!important}
+ .lb-gp:has(.lb-km)>.lb-gb>.lb-km{flex:0 1 52rem;width:auto}
+ .lb-gp:has(.lb-count)>.lb-gb:has(>.lb-msg)>.lb-tbl{flex-basis:10rem}
+ .lb-gb>.lb-count{flex:0 0 auto;padding:.35rem .55rem}
+ .lb-count>span{white-space:nowrap}.lb-step button{width:2.3rem}
+ .lb-gb>.lb-rec-btn{width:auto;padding-inline:1.1rem;flex:0 0 auto;margin:0!important}
+ .lb-gb>.lb-tbl:not(.lb-ktbl){flex:1 1 12rem;min-width:0;font-size:.84rem}.lb-gb>.lb-tbl:not(.lb-ktbl) :is(th,td){padding:.12rem .1rem}
+ .lb-gb>.lb-tbl:not(.lb-ktbl) :is(th,td):first-child{width:2.6rem}
+ .lb-gp:has(.lb-km)>.lb-gb>.lb-hint{display:none}
+}
+@media screen and (min-width:821px) and (max-width:1240px){
+ .lb-3on .lb-days{right:1.2rem;top:3.7rem}
+ .lb-stage:has(.lb-days) .lb-notes{padding-right:24rem!important}
+}
+@media screen and (min-width:821px) and (max-width:1240px){
+ .lb-gp:has(.lb-count)>.lb-gb{flex-wrap:wrap!important;row-gap:.35rem!important}
+ .lb-gb>.lb-tbl:not(.lb-ktbl){flex:1 0 100%}
+}
+@media screen and (max-width:820px){
+ .lb-3on .lb-days{top:3.5rem}
+ .lb-3on .lb-toast2{top:5.8rem}
+}

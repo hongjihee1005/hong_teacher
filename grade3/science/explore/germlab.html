@@ -4668,7 +4668,7 @@ function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fi
  '<div class="lb-ex">'+['e1','e2'].map(card).join('')+'</div>'+
  '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 형광 로션은 병원체가 아니라, 눈에 보이지 않는 병원체를 대신 나타낸 것이에요. 이 실험관에서 정한 것: 우리 반 20명, 다른 친구들이 악수하는 짝, 악수하면 상대 장갑 로션의 반만큼이 묻고 아주 조금 묻으면 빛이 보이지 않는다는 규칙, 배지의 빨간 점 수. 실제 교실에서는 결과가 다를 수 있어요.</span></p></div>'}
 /* ───────── 동작 ───────── */
-function fx(id,ms,after){UI.fx={id,n:++UI.nonce};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
+function fx(id,ms,after){UI.fx={id,n:++UI.nonce,ms};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
 function doAnim(id,ms){fx(id,ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
 function act(a,el){const v=V(),r=R();
  if(a==='prev'){if(r.step>0)go(r.step-1);return}

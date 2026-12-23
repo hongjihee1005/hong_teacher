@@ -5,12 +5,18 @@ function blank(){return {v:2,sv:2,runs:{},cur:null,ui:{open:false,big:false},nam
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===2&&s.runs){const o=Object.assign(blank(),s);
  const shift=!s.sv;o.sv=2;Object.keys(o.runs).forEach(k=>{const r=o.runs[k];if(shift&&r&&typeof r.step==='number'){r.step++;r.max=(r.max||0)+1}if(!VARS[k]||!r||r.planChk!==undefined||(k.startsWith('kale')&&Object.values(r.rec||{}).some(x=>x&&x[0]&&x[0].n!=null)))o.runs[k]=newRun();else o.runs[k]=Object.assign(newRun(),r)});return o}}catch(e){}return blank()}
 let DB=load();
+/* 공용 입체 틀(kit3d.js)이 찾는 이름: 실험 번호 no·준비물 tools·지금 단계 curStep·움직임 UI.fx{id,n,ms} */
+const EXPS=VARS;
+Object.keys(VARS).forEach((k,i)=>{const v=VARS[k];v.no=i+1;
+ v.tools=v.exp==='kale'?[['kale','케일 화분 2개'],['tag','이름표'],['can','물뿌리개']].concat(v.cond==='light'?[['shade','햇빛 차단 장치']]:[])
+  :[['small','작은 컵 2개'],['wick','부직포 심지 2개'],['felt','원 모양 부직포 2개'],['big','큰 컵 2개'],['water','물'],['seeds','무씨']].concat(v.cond==='water'?[]:[v.cond==='temp'?['box2','어둠상자 2개']:['box','어둠상자 1개']])});
+const curStep=()=>stepOf(R().step);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 function newRun(){return {step:0,max:0,done:{},plan:{},planLast:null,planOk:false,p:null,pred:null,why:'',dk:0,care:{},rec:{},tries:{},last:{},bl:[],clast:null,ctry:0,cmp:false,fin:false}}
 
 /* ───────── 화면 상태(저장 안 함) ───────── */
-const UI={anim:null,nonce:0,timer:0,marks:[[],[]],cnt:[0,0],km:[{},{}],fb:null,hint:null,kwrong:null,focus:0,tween:null,grow:false,care:false,menu:false,rail:false,speaking:false,toast:'',lens:0};
-function resetUI(){clearTimeout(UI.timer);UI.pop=null;UI.anim=null;UI.marks=[[],[]];UI.cnt=[0,0];UI.km=[{},{}];UI.fb=null;UI.hint=null;UI.kwrong=null;UI.focus=0;UI.tween=null;UI.grow=false;UI.care=false;UI.rail=false;UI.toast='';UI.lens=0;stopSay()}
+const UI={anim:null,nonce:0,timer:0,marks:[[],[]],cnt:[0,0],km:[{},{}],fb:null,hint:null,kwrong:null,focus:0,tween:null,grow:false,care:false,fx:null,menu:false,rail:false,speaking:false,toast:'',lens:0};
+function resetUI(){clearTimeout(UI.timer);UI.fx=null;UI.pop=null;UI.anim=null;UI.marks=[[],[]];UI.cnt=[0,0];UI.km=[{},{}];UI.fb=null;UI.hint=null;UI.kwrong=null;UI.focus=0;UI.tween=null;UI.grow=false;UI.care=false;UI.rail=false;UI.toast='';UI.lens=0;stopSay()}
 const V=()=>VARS[DB.cur],R=()=>DB.runs[DB.cur];
 const days=v=>v.exp==='kale'?KDAYS:SDAYS;
 const narrow=()=>innerWidth<=820;
@@ -118,7 +124,7 @@ function kaleScene(v,r,s,A){const id=s.id,L=v.cond==='light',known=r.p!=null&&ha
  if(s.k==='pred')g+=qmark(xs[0],120,A_COL)+qmark(xs[1],120,B_COL);
  return svg(g,s.k==='obs'?Math.round(d)+'일째 두 케일의 모습':s.t,vb('220 70 620 470','230 90 600 400'))}
 
-/* ───────── 오른쪽 카드 ───────── */
+/* ───────── 받침 카드 ───────── */
 function cardHead(t,s){return '<div class="lb-card-h"><span class="lb-clip">'+ic('clip')+'</span><div><b>'+t+'</b><span>'+s+'</span></div></div>'}
 function wrapB(h){return '<div class="lb-card-b"><div class="lb-fit">'+h+'</div></div>'}
 function planChanged(r){if(!r.planLast)return true;return V().plan.some(p=>r.plan[p[0]]!==r.planLast[p[0]])}
@@ -236,13 +242,13 @@ function sheetHTML(){const v=V(),r=R();const same=v.plan.filter(p=>!p[3]).map(p=
  h+='<footer class="lb-sh-f"><span>아주 단순하게 만든 모형의 결과예요. 실제로는 '+(v.exp==='kale'?'자라는 모습':'싹 트는 수와 날')+'이 조금씩 달라요.</span><span>만든 사람: 초등교사 홍지희</span></footer></div></article>';
  return h}
 const LABNAME='life';
-function snapsOf(v,r){const L=[],S=(g,vb,cap)=>L.push([svg(g,cap,vb),cap]);
+function snapsOf(v,r){const L=[],S=(g,vb,cap,q)=>L.push([S3.sheet(q,cap)||svg(g,cap,vb),cap]);
  if(v.exp==='seed'){[0,2,3,5].forEach(i=>{const d=SDAYS[i],e=r.rec[i];let g=bg({});
   [0,1].forEach(cup=>{const cx=cup?690:270;g+=lens(cx,212,cOf(v,cup),d,cup,{})});
-  S(g,'120 70 720 290',(d===0?'시작':d+'일째')+' · 가 '+(e?e[0]+'개':'—')+' · 나 '+(e?e[1]+'개':'—'))})}
+  S(g,'120 70 720 290',(d===0?'시작':d+'일째')+' · 가 '+(e?e[0]+'개':'—')+' · 나 '+(e?e[1]+'개':'—'),{k:'lens',v:v.cond,p:pIdx(),d,sheet:1})})}
  else{KDAYS.forEach((d,i)=>{let g=bg({win:true,sx1:260,sx2:820});
   [370,660].forEach((cx,cup)=>{const c=cOf(v,cup);g+=pot(cx,{dry:!c.water&&d>=3})+kale(cx,338,kaleAt(c,d))+tag(cx,L2(cup),0)});
-  S(g,'230 90 600 400',(d===0?'시작':d+'일째')+(r.rec[i]?'':' · 기록 없음'))})}
+  S(g,'230 90 600 400',(d===0?'시작':d+'일째')+(r.rec[i]?'':' · 기록 없음'),{k:'kale',v:v.cond,p:pIdx(),d,tag:1,sheet:1})})}
  return L}
 /* ───────── 결과 한 장: 관찰 그림 · 이미지로 복사/저장 ───────── */
 function picsHTML(list){if(!list||!list.length)return '';
@@ -310,13 +316,14 @@ function renderScene(){const v=V(),r=R(),s=stepOf(r.step),el=$('#lbScene');if(!e
   if(UI.tween)over+='<div class="lb-toast" role="status">'+Math.floor(UI.tween.d)+'일째 · 날마다 돌보는 중</div>'}
  if(UI.toast)over+='<div class="lb-toast lb-toast2" role="status">'+esc(UI.toast)+'</div>';
  const sv=sceneSVG();NAR=false;
- set(el,over+sv);
+ set(el,over+sv);S3.sync();
  const lg=$('#lbLeg');if(lg)set(lg,LEG.length?LEG.map(x=>'<span class="lb-lg">'+(x[0]?'<i class="lb-pin '+(x[0]==='나'?'lb-b':'lb-a')+'">'+x[0]+'</i>':'')+esc(x[1])+'</span>').join(''):'')}
 function notesHTML(s){if(!s.why&&!s.care)return '';let h='<div class="lb-note lb-why">'+ic('why')+'<div><b>왜 그렇게 할까요?</b>'+esc(s.why)+'</div></div>';
  if(s.care)h+=s.care[0]==='care'?'<div class="lb-note lb-care">'+ic('care')+'<div><b>조심해요</b>'+esc(s.care[1])+'</div></div>':'<div class="lb-note lb-know">'+ic('info')+'<div><b>알아 두어요</b>'+esc(s.care[1])+'</div></div>';
  return h}
 function stepName(s){return !R().planOk&&s.n0?s.n0:s.n}
 function railHTML(){const v=V(),r=R(),N=v.steps.length;let h='<div class="lb-mtop"><b>'+(r.step+1)+'/'+N+' · '+esc(stepName(stepOf(r.step)))+'</b><span class="lb-mbar" aria-hidden="true">'+v.steps.map((x,i)=>'<i class="'+(i<=r.step?'lb-d':'')+'"></i>').join('')+'</span><button type="button" class="lb-mlist" data-act="rail" data-f="mlist" aria-expanded="'+UI.rail+'">'+ic('list')+'단계 목록</button></div>';
+ {const m=GROUPS.map((t,q)=>{const L=v.steps.map((id,i)=>i).filter(i=>stepOf(i).g===q);return L.length?'<span class="lb-mg'+(stepOf(r.step).g===q?' lb-now':'')+'">'+t+'<span aria-hidden="true">'+L.map(i=>'<i class="'+(i===r.step?'lb-n':i<r.step||isDone(i)&&canGo(i)?'lb-d':'')+'"></i>').join('')+'</span></span>':''}).join('');h=h.replace('<div class="lb-mtop">','<div class="lb-mtop"><span class="lb-mex">실험 '+(v.exp==='seed'?1:2)+' · '+esc(v.name)+'</span>'+m)}
  h+='<div class="lb-rwrap"><p class="lb-rk">실험 '+(v.exp==='seed'?1:2)+' · '+esc(v.name)+'</p><h2>'+esc(v.title)+'</h2><div class="lb-rlist">';
  let g=-1;v.steps.forEach((id,i)=>{const s=stepOf(i);if(s.g!==g){g=s.g;h+='<div class="lb-grp">'+GROUPS[g]+'</div>'}
   const done=isDone(i)&&i!==r.step,now=i===r.step,ok=canGo(i);
@@ -331,7 +338,7 @@ function footHTML(v,r,s){const N=v.steps.length;
 
 /* ───────── 실험 고르기 ───────── */
 /* ───────── 오늘의 실험: 탐구 문제 · 이렇게 해요 · 이것을 살펴봐요 (결과는 보여 주지 않음) ───────── */
-function introPic(k){const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';const K0=kaleAt({water:1,light:1},0);
+function introPic(k){const p3=S3.intro(V().no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bg({}),vb='0 0 960 540';const K0=kaleAt({water:1,light:1},0);
  if(k==='wick'){g+=rig(480,{wick:1,lie:1,felt:1});vb='370 60 220 390'}
  else if(k==='nest'){g+=rig(480,{wick:1,lie:1,felt:1,nest:1});vb='370 230 220 220'}
  else if(k==='seed'){g+=rig(480,{wick:1,lie:1,felt:1,nest:1,seeds:10})+packet(540,250,0);vb='370 200 240 250'}
@@ -345,7 +352,7 @@ function introBody(){const v=V();
  return '<div class="lb-intro"><div class="lb-iq"><span class="lb-itag">'+ic('flask')+'탐구 문제</span><p>'+esc(v.q)+'</p></div>'+
  '<section class="lb-isec" aria-labelledby="lbIh1"><h2 id="lbIh1">'+ic('hand')+'이렇게 해요</h2><ol class="lb-isteps">'+v.how.map((x,i)=>'<li><div class="lb-ipic">'+introPic(x[0])+'</div><p><b>'+(i+1)+'</b><span>'+esc(x[1])+'</span></p></li>').join('')+'</ol></section>'+
  '<section class="lb-isec lb-ilook" aria-labelledby="lbIh2"><h2 id="lbIh2">'+ic('eye')+'이것을 살펴봐요</h2><ul>'+v.look.map(t=>'<li>'+ic('check')+'<span>'+esc(t)+'</span></li>').join('')+'</ul></section></div>'}
-function homeArt(exp){NAR=true;LEG=[];let s;
+function homeArt(exp){const p3=S3.home(exp==='seed'?1:4,exp==='seed'?'똑같이 꾸민 싹 틔우기 장치 두 개':'비슷한 크기의 케일 화분 두 개');if(p3)return p3;NAR=true;LEG=[];let s;
  if(exp==='seed'){let g=bg({win:true,sx1:300,sx2:840});
   g+=rig(420,{wick:1,lie:1,felt:1,nest:1,seeds:10})+rig(720,{wick:1,lie:1,felt:1,nest:1,seeds:10});
   s=svg(g,'똑같이 꾸민 싹 틔우기 장치 두 개','150 80 720 420')}
@@ -361,7 +368,8 @@ function homeHTML(){return '<div class="lb-home"><div class="lb-home-h"><div cla
  '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 실제로는 조금씩 달라요. 가상 실험은 실제 실험을 대신하지 않아요.</span></p></div>'}
 
 /* ───────── 동작 ───────── */
-function doAnim(id,ms){UI.anim=id;UI.nonce++;UI.toast='';render();clearTimeout(UI.timer);UI.timer=setTimeout(()=>{UI.anim=null;const r=R();if(r)r.done[id]=true;save();render();const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled&&(document.activeElement===document.body||!document.activeElement||!document.activeElement.isConnected))p.focus({preventScroll:true})},RM?150:ms)}
+function doAnim(id,ms){UI.anim=id;UI.fx={id,n:++UI.nonce,ms};UI.toast='';render();clearTimeout(UI.timer);UI.timer=setTimeout(()=>{UI.anim=null;UI.fx=null;const r=R();if(r)r.done[id]=true;save();render();const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled&&(document.activeElement===document.body||!document.activeElement||!document.activeElement.isConnected))p.focus({preventScroll:true})},RM?150:ms)}
+const careMs=v=>v.exp==='kale'?(v.cond==='light'?2900:2000):1300;
 function act(a,el){const v=V(),r=R();
  if(a==='prev'){if(r.step>0)go(r.step-1);return}
  if(a==='next'){if(canNext())go(r.step+1);return}
@@ -372,7 +380,7 @@ function act(a,el){const v=V(),r=R();
   if(o.p!=null)r.p=o.p;doAnim(s.id,s.dur||1500);return}
  if(a==='replay'){const s=stepOf(r.step);doAnim(s.id,s.dur||1500);return}
  if(a==='check'){if(!v.plan.every(p=>r.plan[p[0]])||!planChanged(r))return;r.planLast=Object.assign({},r.plan);r.planOk=v.plan.every(p=>r.plan[p[0]]===(p[3]?'d':'s'));save();render();return}
- if(a==='care'){if(r.care[r.dk]||UI.care||UI.tween)return;UI.care=true;render();clearTimeout(UI.timer);UI.timer=setTimeout(()=>{UI.care=false;r.care[r.dk]=true;save();render();const p=$('#lbCard [data-act="rec"]:not(:disabled)')||$('#lbCard [data-act="adv"]:not(:disabled)')||$('#lbCard [data-act="base"]');if(p)p.focus({preventScroll:true})},RM?150:(v.exp==='kale'?(v.cond==='light'?2900:2000):1300));return}
+ if(a==='care'){if(r.care[r.dk]||UI.care||UI.tween)return;UI.care=true;UI.fx={id:'care',n:++UI.nonce,ms:careMs(v)};render();clearTimeout(UI.timer);UI.timer=setTimeout(()=>{UI.care=false;UI.fx=null;r.care[r.dk]=true;save();render();const p=$('#lbCard [data-act="rec"]:not(:disabled)')||$('#lbCard [data-act="adv"]:not(:disabled)')||$('#lbCard [data-act="base"]');if(p)p.focus({preventScroll:true})},RM?150:careMs(v));return}
  if(a==='adv'){advance();return}
  if(a==='rec'){record();return}
  if(a==='base'){if(!r.care[r.dk])return;r.rec[r.dk]='base';UI.fb=[1,'처음 모습을 봐 두었어요.'];save();render();const p=$('#lbCard [data-act="adv"]:not(:disabled)');if(p)p.focus({preventScroll:true});return}
@@ -384,9 +392,9 @@ function act(a,el){const v=V(),r=R();
  if(a==='rail'){UI.rail=!UI.rail;render();return}}
 function advance(){const v=V(),r=R(),D=days(v),k=r.dk;if(k>=D.length-1||!r.rec[k]||!r.care[k]||UI.tween)return;
  UI.marks=[[],[]];UI.cnt=[0,0];UI.km=[{},{}];UI.fb=null;UI.hint=null;UI.kwrong=null;
- if(v.exp==='seed'){r.dk=k+1;UI.grow=true;save();render();clearTimeout(UI.timer);UI.timer=setTimeout(()=>{UI.grow=false;renderScene()},1300);return}
- const from=D[k],to=D[k+1],t0=performance.now(),dur=RM?10:1800;UI.tween={d:from};render();
- const step=now=>{const f=Math.min(1,(now-t0)/dur);UI.tween.d=from+(to-from)*f;renderScene();if(f<1)requestAnimationFrame(step);else{UI.tween=null;r.dk=k+1;save();render()}};requestAnimationFrame(step)}
+ if(v.exp==='seed'){r.dk=k+1;UI.grow=true;UI.fx={id:'grow',n:++UI.nonce,ms:1300};save();render();clearTimeout(UI.timer);UI.timer=setTimeout(()=>{UI.grow=false;UI.fx=null;renderScene()},1300);return}
+ const from=D[k],to=D[k+1],t0=performance.now(),dur=RM?10:1800;UI.tween={d:from};UI.fx={id:'days',n:++UI.nonce,ms:dur,from,to};render();
+ const step=now=>{const f=Math.min(1,(now-t0)/dur);UI.tween.d=from+(to-from)*f;renderScene();if(f<1)requestAnimationFrame(step);else{UI.tween=null;UI.fx=null;r.dk=k+1;save();render()}};requestAnimationFrame(step)}
 /* 기록: 앱이 값을 대신 적지 않음. 같은 값으로 다시 누르면 세지 않고, 서로 다른 두 번째 틀림부터 실마리 */
 function record(){const v=V(),r=R(),k=r.dk,d=days(v)[k],K=v.exp==='kale';if(r.rec[k]||!r.care[k])return;UI.pop=null;
  if(!K){const truth=[0,1].map(cup=>sproutCount(cOf(v,cup),d));const cur=UI.cnt.slice(),key=cur.join(',');

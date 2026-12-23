@@ -28,6 +28,7 @@ def adopt(n):
     rep('S3.intro(',r"function introPic\(no,k\)\{",r"function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;")
     rep('S3.home(',r"function homeArt\(no\)\{",r"function homeArt(no){const p3=S3.home(no,'실험 '+no+' 처음 모습');if(p3)return p3;")
     rep('S3.sheet(',r"L\.push\(\[svg\(g,(cap|al\|\|cap),vb\),cap\]\)",r"L.push([S3.sheet(no,cap)||svg(g,\1,vb),cap])")
+    F['app_body.js']=F['app_body.js'].replace('UI.fx={id,n:++UI.nonce};render','UI.fx={id,n:++UI.nonce,ms};render')
     for f in F:
         F[f]=re.sub(r"\(narrow\(\)\?'위의':'왼쪽의'\)","'위의'",F[f])
         open(os.path.join(L,'src',f),'w',encoding='utf-8').write(F[f])

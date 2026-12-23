@@ -422,7 +422,7 @@ function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fi
  '<div class="lb-ex lb-ex3">'+['e1','e2','e3'].map(card).join('')+'</div>'+
  '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 같은 조건이면 언제나 같은 결과가 나와요. 결과는 교과서·지도서 예시와 같고, 실제로는 조금 다를 수 있어요. 허물 그림의 모양, 수조 속 눈금과 뚜껑이 간 칸 수, \'손에 드는 힘\'·\'차가운 느낌\' 막대는 이 실험관에서 정한 모습이에요. 손에 느끼는 힘과 차가움은 화면에서 느낄 수 없어서 막대로 나타냈어요.</span></p></div>'}
 /* ───────── 동작 ───────── */
-function fx(id,ms,after){UI.fx={id,n:++UI.nonce};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
+function fx(id,ms,after){UI.fx={id,n:++UI.nonce,ms};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
 function doAnim(id,ms){const r0=R();if(r0&&idxOf('pred')>=0&&r0.step>idxOf('pred'))r0.obs=1;fx(id,ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
 function act(a,el){const v=V(),r=R();
  if(a==='prev'){if(r.step>0)go(r.step-1);return}

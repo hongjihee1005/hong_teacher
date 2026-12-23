@@ -34,8 +34,8 @@
 - [x] force
 - [x] animal
 - [x] plant
-- [ ] life
-- [ ] matter
+- [x] life
+- [x] matter
 - [x] earth
 - [x] sound
 - [x] germlab
