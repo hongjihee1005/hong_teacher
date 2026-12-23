@@ -4064,7 +4064,7 @@ function teacher(){
    if(a==='view'||a==='reload'){const v=card.querySelector('.sg-view'),vb=card.querySelector('[data-a=view]');if(a==='view'&&!v.hidden){v.hidden=true;vb.textContent='✍️ 서명 보기';vb.setAttribute('aria-expanded','false');return}
     b.textContent='불러오는 중…';const rs=await rows(f);const {by,extra}=latest(rs,f);f.cnt=Object.keys(by).length+extra.length;card.querySelector('.sg-prog').outerHTML=prog(f);v.innerHTML=view(f,rs);v.hidden=false;vb.textContent='✍️ 서명 닫기';vb.setAttribute('aria-expanded','true');if(a==='reload')b.textContent=o;return}
    if(a==='doc'){const v=card.querySelector('.sg-dfbox');if(!v.hidden&&o.includes('닫기')){v.hidden=true;b.textContent=b.dataset.o||o;b.setAttribute('aria-expanded','false');return}b.dataset.o=o;
-    b.textContent='불러오는 중…';const rs=rowsCache[f.id]||await rows(f);const {by,extra,more}=latest(rs,f);const ctx={f,by,extra:extra.concat(more),esc,roster:window.SGC.rosterMap(window.SGC.rosterText(f.id))};const tp=f.tpl;let note='';
+    b.textContent='불러오는 중…';const rs=await rows(f);const {by,extra,more}=latest(rs,f);const ctx={f,by,extra:extra.concat(more),esc,roster:window.SGC.rosterMap(window.SGC.rosterText(f.id))};const tp=f.tpl;let note='';
     if(tp&&tp.kind==='gsheet'){const r=await A({a:'peek',url:tp.url,gid:tp.gid});if(r.ok){Object.assign(ctx,{gsheet:{url:tp.url,gid:String(r.gid),title:r.title,tab:r.tab,vals:r.vals,merges:r.merges},kind:'gsheet',set:tp.set,
        place:async items=>{const q=await A({a:'place',f:f.id,url:tp.url,gid:String(r.gid),items});if(!q.ok)throw new Error(q.msg);return q},
        toSheet:async(set,seq)=>{const T0=window.SGD._t.gsT({vals:r.vals,merges:r.merges}).tables[0];const g=set.groups.map(G=>{const o=Object.assign({},G);if(G.pk)o.pkl=G.pk.map(c=>({c,label:window.SGD._t.pkLab(T0,set,c)}));return o});const q=await A({a:'tosheet',f:f.id,url:tp.url,gid:String(r.gid),hr:set.hr,map:g,seq:!!seq});if(!q.ok)throw new Error(q.msg);return q}})}
@@ -4076,7 +4076,7 @@ function teacher(){
     if(!confirm(`${r0?(r0.no!==''?r0.no+'번 ':'')+r0.name+' ('+fmt(r0.at)+')':'이'} 서명을 지울까요?\n기록 시트에서 그 줄이 지워지고, 서명 그림 파일은 드라이브 휴지통으로 가요.`))return;
     b.textContent='지우는 중…';const r=await A({a:'delrow',f:f.id,fid:b.dataset.fid});if(!r.ok)throw new Error(r.msg);
     const v=card.querySelector('.sg-view'),rs=await rows(f),L=latest(rs,f);f.cnt=Object.keys(L.by).length+L.extra.length;card.querySelector('.sg-prog').outerHTML=prog(f);v.innerHTML=view(f,rs);v.insertAdjacentHTML('afterbegin','<p class="lt-msg ok" role="status">지웠어요.</p>');return}
-   if(a==='print'){b.textContent='불러오는 중…';printF(f,rowsCache[f.id]||await rows(f));b.textContent=o;return}
+   if(a==='print'){b.textContent='불러오는 중…';printF(f,await rows(f));b.textContent=o;return}
    if(a==='open'){const r=await A({a:'save',form:Object.assign({},f,{open:!f.open})});if(!r.ok)throw new Error(r.msg);await load();return}
    if(a==='del'){if(!confirm(`'${f.t}' 서명 받기를 지울까요?\n모인 서명 그림 폴더는 드라이브 휴지통으로, 기록 시트의 탭은 지워져요.`)||!confirm('정말 지울까요? 되돌릴 수 없어요.'))return;
     const r=await A({a:'del',f:f.id});if(!r.ok)throw new Error(r.msg);window.SGC.rosterSave(f.id,'');window.SGC.tdel(f.id);await load();return}
