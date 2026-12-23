@@ -92,6 +92,8 @@ sub("function fig(f) { if (!f) return ''; var w = f.w || 300, h = f.h || 200; re
   function fig(f) { return f ? pic3(sheet3(f)) : ''; var w = f.w || 300, h = f.h || 200; return '<svg""")
 cut("""<svg viewBox="-20 -30 ' + (BW + 40)""", """</div>' + (kids.length ? '<p class="es-peek">""", """<div class="v3-big" role="group" aria-label="' + esc(o.nm) + ' 크게 보기" data-c="' + at3(cam3(o)) + '"><canvas width="8" height="6"></canvas>' + kids.map(function (k) { return '<div class="es-obj es-spot v3-kid' + (st.seen[k.id] ? '' : ' es-new') + '" data-o="' + k.id + '" data-k="' + at3(kid3(k)) + '" tabindex="0" role="button" aria-label="' + esc(k.nm) + '"><i></i></div>' }).join('') + '</div>""")
 sub("bigArt = bf ? A[bf.art](BW, BH, bf.p || {}, bf.open) : A[o.art](o.w, o.h, o.p || {}, op);", "bigArt;")
+# ?·° 뒤의 조사만 다음 줄로 넘어가지 않게 붙임
+sub("    return esc(s).replace(/([^\\s<>*]*?)(", "    return esc(s).replace(/몇 (?=(?:[ckm]?m²|[ckm]?m|k?g|m?L)(?![A-Za-z]))/g, '몇\\u00a0').replace(/([?°]\\*{0,2})( ?)(?=(?:으?로|에서|에|를|을|는|은|가|이|와|과|예요|이에요)(?![가-힣]))/g, function (m, a, b) { return a + (b ? '\\u00a0' : '\\u2060') }).replace(/([^\\s<>*]*?)(")
 sub("note(o.nm, '<p>' + frac(o.look) + '</p>' + fig(o.lookFig)) }", "note(o.nm, '<p>' + frac(o.look) + '</p>' + (o.lookFig && o.lookFig.art !== o.art ? fig(o.lookFig) : pic3(cam3(o)))) }")
 # 3D 코드 묶기
 es = sys.argv[2] if len(sys.argv) > 2 else 'esbuild'
