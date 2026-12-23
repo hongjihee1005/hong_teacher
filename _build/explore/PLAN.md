@@ -44,8 +44,8 @@
 - [ ] g4land
 - [ ] g4micro
 - [ ] g4eco
-- [ ] g4gas
-- [ ] g4climate
+- [x] g4gas
+- [x] g4climate
 - [ ] g5strata
 - [ ] g5light
 - [ ] g5solution
