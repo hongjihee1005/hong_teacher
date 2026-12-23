@@ -708,7 +708,7 @@ grade1/ … grade6/
 
 ### 수학 방탈출 3D판 (`project/escape/*-3d.html`, 2026-12-23 선생님 요청 '방탈출 다 이런식으로, 완성될 때마다 반영')
 
-- 지금 3D인 방: 3학년 `library`·`park-mid`·`pirate-mid`·`dino-mid`·`station`, 6학년 `castle`. 나머지 방은 아직 2D이고 하나씩 바꾸는 중. 목록(`project/escape/index.html`)의 카드는 3D판으로 이어지고, **2D판(`<방>.html`)은 지우지 마세요** — 느린 기기에서 3D가 안 열리면 2D판으로 안내하고, '선생님 안내'에도 링크가 있음.
+- 지금 3D인 방: 3학년 `library`·`park-mid`·`pirate-mid`·`dino-mid`·`station`, 6학년 `castle`. 나머지 방은 아직 2D이고 하나씩 바꾸는 중. 목록 카드는 `<방>-3d.html`이 있으면 `_build/escape/build.py`의 `build_menu()`가 저절로 3D판으로 이음(이야기가 달라진 방의 소개는 `INTRO3`), **2D판(`<방>.html`)은 지우지 마세요** — 느린 기기에서 3D가 안 열리면 2D판으로 안내하고, '선생님 안내'에도 링크가 있음.
 - **`-3d.html`은 직접 고치지 마세요.** 원본 `_build/escape3d/`: `core3d.js`(three.js 0.188 장면·카메라·크게 보기), `build.py`(2D 엔진 `_build/escape/escape.js`를 문자열로 바꿔 씀 — 2D 엔진을 고치면 3D 빌드도 확인), `rooms/<방>.py`(자료, 2D 방의 수를 바탕으로 셋째 방·등 뒤 단서·마지막 암호를 더함)·`<방>.js`(장면)·`<방>_art.js`(무늬·가방 아이콘), `assets/*.glb`(KayKit 모델, CC0), `voice/`(AI 목소리 녹음, 말이 바뀌면 다시 녹음), `check3d.py`(답 다시 계산 + flow 따라가기).
 - 빌드: `npm i three@0.188 esbuild` 뒤 `NODE_PATH=<node_modules> python3 _build/escape3d/build.py <방> <esbuild 경로>`. '빠짐 0'이면 목소리가 모두 있음. `run_all.py`는 3D판을 빌드하지 않음(node가 필요해서).
 - 자체 화면이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`에서 뺌). 아래에는 '만든 사람: 초등교사 홍지희'만(선생님 요청), 목록으로 가는 단추는 머리에.

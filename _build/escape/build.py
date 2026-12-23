@@ -222,6 +222,8 @@ def build_board():
     if strip(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
+# 3D판(<방>-3d.html)이 있으면 카드를 3D판으로 잇는다(2026-12-23). 3D판에서 이야기가 달라진 방만 소개 글을 따로 적음
+INTRO3 = {'station': '별빛호를 기다리다 깜빡 잠든 사이 기차역 문이 모두 잠겼어요! 승강장·대합실·기관실을 돌아보며 단서를 모아 별빛호에 올라타요.'}
 def build_menu():
     """메뉴 project/escape/index.html의 방 카드 묶음(<!--esc-rooms-->…)을 학년별(1~6학년)로 다시 씀 — 학년은 rec의 '추천 N학년'. 고친 뒤 apply_theme.py"""
     p = OUT / 'index.html'; s = p.read_text(encoding='utf-8')
@@ -236,14 +238,14 @@ def build_menu():
     for g in sorted(by):
         h += f'\n<h2 class="sec-h">{g}학년</h2>\n<div class="grid g3 three">\n'
         for r in sorted(by[g], key=lambda r: ORDER.index(r['id'])):
-            intro = re.sub(r'\*\*(.+?)\*\*', r'\1', r['intro'])
+            d3 = (OUT / f"{r['id']}-3d.html").exists(); intro = re.sub(r'\*\*(.+?)\*\*', r'\1', d3 and INTRO3.get(r['id']) or r['intro'])
             mt = []   # 카드에 보이는 수학 주제 한 줄: 앞에서부터 16자 안쪽(한 줄에 들어가게)
             for x in (x.strip() for x in re.split(r'·(?![^()]*\))', re.sub(r'^추천 \d학년\s*·\s*', '', r['rec']))):
                 if mt and len('·'.join(mt + [x])) > 16: break
                 mt.append(x)
                 if len(mt) == 3: break
             mins = {1: 30, 2: 25}.get(g, 20)   # 예상 시간: 이 자료의 어림값(1학년 25~35분 · 2학년 25분 · 3학년부터 20분 안팎)
-            h += f'<a class="card room" style="--acc:{r["acc"]}" href="{r["id"]}.html"><span class="ico">{r["ico"]}</span><span class="nm">{esc(r["title"])}</span><span class="hj-mt">{esc("·".join(mt))}<span class="es-mtm"> · 약 {mins}분</span></span><small>{esc(intro)} · {esc(r["rec"])}</small></a>\n'
+            h += f'<a class="card room" style="--acc:{r["acc"]}" href="{r["id"]}{"-3d" * d3}.html"><span class="ico">{r["ico"]}</span><span class="nm">{esc(r["title"])}</span><span class="hj-mt">{esc("·".join(mt))}<span class="es-mtm"> · {"3D · 제한 40" if d3 else f"약 {mins}"}분</span></span><small>{esc(intro)} · {esc(r["rec"])}</small></a>\n'
         h += '</div>\n'
     i, j = s.index(a) + len(a), s.index(b)
     if s[i:j] == h: return False
