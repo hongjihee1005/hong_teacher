@@ -23,8 +23,8 @@ if data.bad: sys.exit('자료 문제 ' + str(data.bad))
 VD = H / 'voice'; hv = lambda t: VD / (hashlib.md5(t.encode()).hexdigest()[:10] + '.mp3')
 es = next((a for a in sys.argv[1:]), 'esbuild'); v = subprocess.run([es, str(H / 'main.js'), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
 if v.returncode: sys.exit(v.stderr)
-rep = dict(CSS=rd(H.parent / 'shop3d/shop.css') + rd(H.parent / 'mine3d/mine.css') + rd(H / 'seodang.css'), SOUND=s, LINES=json.dumps(L, ensure_ascii=False), VOICE=json.dumps({k: base64.b64encode(HAVE[k].read_bytes()).decode() for k in WANT if k in HAVE}, ensure_ascii=False), DATA=json.dumps(dict(L=data.D, P=data.P), ensure_ascii=False, separators=(',', ':')), VIEW=v.stdout.replace('</script', '<\\/script'))
-out = ROOT / 'project/seodang/index.html'; out.parent.mkdir(exist_ok=True); out.write_text(re.sub(r'\{(CSS|SOUND|LINES|VOICE|VIEW|DATA)\}', lambda m: rep[m.group(1)], rd(H / 'page.html')), encoding='utf-8'); print(out, out.stat().st_size // 1024, 'KB')
+rep = dict(BRK=rd(H.parent / 'escape3d/brk.js').replace("var SEL = '", "var SEL = '.sh-panel h2,.sh-panel p:not(.br-s):not(:has(.mn-fr,.mn-mx,.sd-w)),.sh-gi,.sh-bub p,.sh-how li," + '', 1), CSS=rd(H.parent / 'shop3d/shop.css') + rd(H.parent / 'mine3d/mine.css') + rd(H / 'seodang.css') + rd(H.parent / 'shop3d/home.css') + rd(H.parent / 'shop3d/play.css'), SOUND=s, LINES=json.dumps(L, ensure_ascii=False), VOICE=json.dumps({k: base64.b64encode(HAVE[k].read_bytes()).decode() for k in WANT if k in HAVE}, ensure_ascii=False), DATA=json.dumps(dict(L=data.D, P=data.P), ensure_ascii=False, separators=(',', ':')), VIEW=v.stdout.replace('</script', '<\\/script'))
+out = ROOT / 'project/seodang/index.html'; out.parent.mkdir(exist_ok=True); out.write_text(re.sub(r'\{(CSS|SOUND|LINES|VOICE|VIEW|DATA|BRK)\}', lambda m: rep[m.group(1)], rd(H / 'page.html')), encoding='utf-8'); print(out, out.stat().st_size // 1024, 'KB')
 miss = []
 for d in data.D:
     T = sorted({c['h'] + ' ' + c['s'] for c in d['ch']}); miss += [t for t in T if not hv(t).exists()]
