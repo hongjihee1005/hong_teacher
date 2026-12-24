@@ -59,3 +59,4 @@
 - [x] g6earth
 - [x] g6season
 - [x] g6burn
+- [x] germ(체험관 — 따로 만든 틀 `_build/explore/germ/`, 종이 인형 + 입체 무대)

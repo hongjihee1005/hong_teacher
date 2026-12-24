@@ -60,6 +60,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('과학 탐구 실험관 · 지구와 바다', ('_build/explore/earth/', '_build/explore/common/'), ['grade3/science/explore/earth.html'], [('.', ['_build/explore/earth/build.py'])]),
     ('과학 탐구 실험관 · 동물의 생활', ('_build/explore/animal/', '_build/explore/common/'), ['grade3/science/explore/animal.html'], [('.', ['_build/explore/animal/build.py'])]),
     ('과학 탐구 실험관 · 식물의 생활', ('_build/explore/plant/', '_build/explore/common/'), ['grade3/science/explore/plant.html'], [('.', ['_build/explore/plant/build.py'])]),
+    ('과학 탐구 체험관 · 보이지 않는 병원체의 여행', ('_build/explore/germ/',), ['grade3/science/explore/germ.html'], [('.', ['_build/explore/germ/build.py'])]),
     ('과학 탐구 실험관 · 감염병과 건강한 생활', ('_build/explore/germlab/', '_build/explore/common/'), ['grade3/science/explore/germlab.html'], [('.', ['_build/explore/germlab/build.py'])]),
     ('과학 4학년 탐구 실험관 · 자석의 이용', ('_build/explore/g4magnet/', '_build/explore/common/'), ['grade4/science/explore/magnet.html'], [('.', ['_build/explore/g4magnet/build.py'])]),
     ('과학 4학년 탐구 실험관 · 물의 상태 변화', ('_build/explore/g4water/', '_build/explore/common/'), ['grade4/science/explore/water.html'], [('.', ['_build/explore/g4water/build.py'])]),

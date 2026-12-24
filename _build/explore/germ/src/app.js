@@ -785,7 +785,7 @@ function huntPlaces(){$('#gxPlaces').innerHTML=PLACES.map((p,i)=>'<button class=
  $$('#gxPlaces .gx-chip').forEach(b=>b.addEventListener('click',()=>{HU.pl=+b.dataset.i;huntLoad()}));huntMark()}
 function huntMark(){$$('#gxPlaces .gx-chip').forEach((b,i)=>{const P=PLACES[i],f=ST.h[P.id]||[];b.classList.toggle('gx-ok',P.spots.every((s,j)=>!s.risk||f.includes(j)));b.setAttribute('aria-pressed',i===HU.pl?'true':'false')})}
 function huntLoad(){const P=PLACES[HU.pl];HB.bg.innerHTML=P.bg();HB.act.innerHTML='';HB.front.innerHTML='';
- for(const [o,fn] of P.kids()){const k=mkKid(HB.act,o);fn(k)}HB.front.innerHTML=P.front();HB.bg.insertAdjacentHTML('beforeend',atmosSVG(P.atmos,'under')+aoSVG(P.atmos.h));$('#gxHLight').innerHTML=atmosSVG(P.atmos,'over');huntDraw();huntMark();huntKeys();
+ HU.kids=[];for(const [o,fn] of P.kids()){const k=mkKid(HB.act,o);fn(k);HU.kids.push(k)}HB.front.innerHTML=P.front();HB.bg.insertAdjacentHTML('beforeend',atmosSVG(P.atmos,'under')+aoSVG(P.atmos.h));$('#gxHLight').innerHTML=atmosSVG(P.atmos,'over');huntDraw();huntMark();huntKeys();
  $('#gxHFb').className='gx-fb';$('#gxHFb').innerHTML='<p><b>'+P.name+'</b>에서 <b>감염병에 걸릴 수 있는 생활 습관</b> '+P.spots.filter(s=>s.risk).length+'가지를 찾아 눌러요. 좋은 습관도 숨어 있어요!</p>'}
 $('#gxHunt').addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gxHKeys'))return;const sv=$('#gxHunt'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=sv.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
  const P=PLACES[HU.pl];let best=-1,bd=1e9;P.spots.forEach((sp,j)=>{const d=Math.hypot(q.x-sp.x,q.y-sp.y)/sp.r;if(d<1&&d<bd){bd=d;best=j}});huntPick(best)});

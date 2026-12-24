@@ -7,7 +7,7 @@ D=os.path.dirname(os.path.abspath(__file__));r=lambda n:open(os.path.join(D,'src
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'..','..','..','grade3','science','explore','germ.html')
 js=r('app.js');mark='buildScenes();loadScene(0);'
 assert js.count(mark)==1
-js=js.replace(mark,r('stage3d.js').replace('/*ROOMS*/',r('rooms3d.js'))+'\n'+mark)
+js=js.replace(mark,r('stage3d.js').replace('/*ROOMS*/',r('rooms3d.js')+'\n'+r('rooms_more.js'))+'\n'+mark)
 page=r('page.html').replace('{{CSS}}',r('app.css')+'\n'+r('stage.css')).replace('{{JS}}',js)
 assert '{{' not in page
 open(out,'w',encoding='utf-8').write(page);print('wrote',len(page.encode()))
