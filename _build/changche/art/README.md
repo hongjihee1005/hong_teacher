@@ -9,7 +9,7 @@ plain[:warm|mint|blue|pink|purple|yellow|gray] split(왼쪽 분홍=나쁜 예, �
 
 ## 사람
 boy girl boy2 girl2 boy3 girl3 baby teacher teacherm mom dad grandma grandpa adult woman stranger doctor nurse cop(경찰) firefighter(소방관) medic(구급대원) worker(안전모 일꾼) driver cook scientist lifeguard
-자세: stand wave point(오른쪽 가리킴) pointup up cheer no(팔짱 X, 거절) stop(손바닥) run walk sit fall(미끄러짐) trip(앞으로 넘어짐) duck(머리 감싸고 웅크림) low(코 막고 낮은 자세) kneel cover(입·코 가림) think ear(두 손으로 귀 막기 — 시끄러울 때) listen(한 손을 귀에 대고 귀 기울여 듣기) call(귀에 전화) hold(두 손으로 들기) give cold(떨기) hurt(다친 무릎) belly(배 아픔) head(머리 아픔) throat(목 잡음) ear hug push throw bow stretch reach lie(누움)
+자세: stand wave point(오른쪽 가리킴) pointup up cheer no(팔짱 X, 거절) stop(손바닥) run walk sit fall(미끄러짐) trip(앞으로 넘어짐) duck(머리 감싸고 웅크림) low(코 막고 낮은 자세) kneel cover(입·코 가림) think ear(두 손으로 귀 막기 — 시끄러울 때) listen(한 손을 귀에 대고 귀 기울여 듣기) call(귀에 전화) hold(두 손으로 들기) give cold(떨기) selfhug(두 팔을 엇갈려 어깨를 감싸기, 떨지 않음) hurt(다친 무릎) belly(배 아픔) head(머리 아픔) throat(목 잡음) ear hug push throw bow stretch reach lie(누움)
 표정: smile happy oops worry sad cry angry hurt calm sleep dizzy talk wow mean sick
 꾸밈: helmet(자전거 안전모) pads vest(형광 조끼) lifevest hardhat goggles glasses mask gloves labcoat apron rain hood winterhat coat scarf sunhat swim barefoot boots bag belt(안전띠) earmuff headphone sweat bandage(머리) sling(팔걸이) cast(다리 깁스) knee(무릎 상처) burn(손 데임) handcut
 `+=소품[_변형]` 으로 손에 듦(작은 소품만).
