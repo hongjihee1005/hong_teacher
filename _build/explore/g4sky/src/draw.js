@@ -10,7 +10,7 @@ function defs(){return ''}
 function svg(inner,label,vb){return '<svg viewBox="'+(vb||'0 0 960 540')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+label+'">'+defs()+inner+'</svg>'}
 function tag(x,y,t,sz){sz=sz||20;if(NAR){LEG.push([null,t]);return ''}const w=t.length*sz*.95+24;return '<g><rect x="'+(x-w/2)+'" y="'+(y-sz*.95)+'" width="'+w+'" height="'+(sz*1.5)+'" rx="'+(sz*.5)+'" fill="var(--w-label)" stroke="var(--w-felt-s)" stroke-width="1.5"/><text x="'+x+'" y="'+(y+sz*.3)+'" text-anchor="middle" font-size="'+sz+'" font-weight="800" fill="var(--w-labeltx)">'+t+'</text></g>'}
 /* 그림 속 짧은 이름(좁은 화면에서도 그림 안에 둠 — 시간·선 이름처럼 꼭 필요한 것만) */
-function mini(x,y,t,sz){sz=sz||20;const w=t.length*sz*.95+16;return '<g><rect x="'+(x-w/2)+'" y="'+(y-sz*.95)+'" width="'+w+'" height="'+(sz*1.4)+'" rx="'+(sz*.45)+'" fill="var(--w-label)" stroke="var(--w-felt-s)" stroke-width="1.5"/><text x="'+x+'" y="'+(y+sz*.28)+'" text-anchor="middle" font-size="'+sz+'" font-weight="800" fill="var(--w-labeltx)">'+t+'</text></g>'}
+function mini(x,y,t,sz){sz=sz||20;const w=t.length*sz*.95+16;return '<g><rect x="'+(x-w/2)+'" y="'+(y-sz*.95)+'" width="'+w+'" height="'+(sz*1.4)+'" rx="'+(sz*.45)+'" fill="var(--w-label)" stroke="var(--w-felt-s)" stroke-width="1.5"/><text x="'+x+'" y="'+(y+sz*.1)+'" text-anchor="middle" font-size="'+sz+'" font-weight="800" fill="var(--w-labeltx)">'+t+'</text></g>'}
 function qmark(x,y,col){return '<g'+an('lb-a-pop',.2)+'><circle cx="'+x+'" cy="'+y+'" r="28" fill="var(--w-label)" stroke="'+(col||'var(--lb-sci)')+'" stroke-width="3" stroke-dasharray="6 5"/><text x="'+x+'" y="'+(y+12)+'" text-anchor="middle" font-size="34" font-weight="800" fill="'+(col||'var(--lb-sci-ink)')+'">?</text></g>'}
 function hand(x,y,rot,s,glove){const sk=glove?'#FFFFFF':'#F2C6A0',ss=glove?'#9AA6B2':'#B9875F';return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+') scale('+(s||1)+')"><path d="M-30 -14 Q-8 -24 18 -18 L40 -16 Q48 -15 47 -9 Q46 -4 38 -4 L22 -4 Q30 2 26 9 Q22 15 10 13 L-30 14Z" fill="'+sk+'" stroke="'+ss+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M-30 -14 L-62 -14 L-62 14 L-30 14Z" fill="#5C8FCB" stroke="#3D6A9C" stroke-width="2"/></g>'}
 function arrow(x1,y1,x2,y2,col,w){col=col||'var(--lb-sci)';w=w||7;const a=Math.atan2(y2-y1,x2-x1),L=18;
@@ -40,7 +40,7 @@ function night(top,bot){const i='lbNg'+(++CID);let g='<defs><linearGradient id="
 /* 달. e 밝은 부분(180 = 둥근 달) · rot 돌린 각 */
 function moonArt(cx,cy,R,e,rot){const i='lbMn'+(++CID),lit=litPath(e==null?180:e,R);rot=rot||0;let m='<circle r="'+R+'" fill="#D9D8D2"/>';
  const put=(l,b,rx,ry,c,op)=>{const L=((l+rot+540)%360)-180;if(Math.abs(L)>84)return;const x=Math.cos(b*RAD)*Math.sin(L*RAD)*R,y=-Math.sin(b*RAD)*R;m+='<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+f1(Math.max(.6,rx*RAD*R*Math.cos(L*RAD)))+'" ry="'+f1(Math.max(.6,ry*RAD*R*Math.max(.4,Math.cos(b*RAD))))+'" fill="'+c+'" opacity="'+op+'"/>'};
- SEAS.forEach(s=>put(s[0],s[1],s[2]*1.04,s[3]*1.04,'#8E8F90',.55));SEAS.forEach(s=>put(s[0],s[1],s[2]*.86,s[3]*.86,'#7E8083',.75));
+ SEAS.forEach(s=>put(s[0],s[1],s[2]*1.04,s[3]*1.04,'#B4B4B2',1));SEAS.forEach(s=>put(s[0],s[1],s[2]*.88,s[3]*.88,'#939597',1));
  if(R>30)PITS.forEach(p=>{if(p[3])put(p[0],p[1],p[2]*3.4,p[2]*3.4,'#F1F0EA',.45*p[3]);put(p[0],p[1],p[2],p[2],'#F2F1EC',.9);put(p[0]+p[2]*.18,p[1]-p[2]*.14,p[2]*.72,p[2]*.72,'#A9A9A6',.9)});
  if(R>30)for(let k=0;k<70;k++){const l=100+rnd(k,1)*160,b=-65+rnd(k,2)*130,r=1.4+rnd(k,3)*3;put(l,b,r,r,'#EFEEE9',.8);put(l+r*.2,b-r*.15,r*.7,r*.7,'#A6A6A2',.85)}
  return '<g transform="translate('+f1(cx)+' '+f1(cy)+')"><clipPath id="'+i+'"><path d="'+lit+'"/></clipPath><circle r="'+R+'" fill="#23293A"/><g clip-path="url(#'+i+')">'+m+'</g></g>'}
@@ -73,7 +73,7 @@ function skyArt(o){const z=o.z||1,c=o.c||[0,-4],S=5.8*z,W=o.W||344,H=238,F=o.tf|
   g+=o.hit&&ST[k][3]?hitG(k,starSay(k),false,'<circle class="lb-hitc" cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="'+(z>1?24:17)+'" fill="transparent"/>',b):b}
  let d='';for(let h=70;h<=290;h+=2){const r=landAt(h)-1.2*rnd(h,5),q=h*RAD;d+=(d?' L':'M')+f1(X(-r*Math.sin(q)))+' '+f1(Y(r*Math.cos(q)))}
  g+='<path d="'+d+' L2400 2000 L-1500 2000Z" fill="#050A12"/>';
- if(o.tags)[['np','북극성',0,26],['d3','북두칠성',-46,30],['c4','카시오페이아자리',10,34]].concat(o.umi?[['u7','작은곰자리',-40,-26]]:[]).forEach(q=>{const p=at(q[0]);g+=mini(p[0]+q[2]*F,p[1]+q[3]*F,q[1],17*F)});
+ if(o.tags)[['np','북극성',0,26],['d3','북두칠성',-46,30],['c4','카시오페이아자리',10,46]].concat(o.umi?[['u7','작은곰자리',-40,-26]]:[]).forEach(q=>{const p=at(q[0]);g+=mini(p[0]+q[2]*F,p[1]+q[3]*F,q[1],17*F)});
  g+='</g>';if(o.txt)g+='<rect x="'+(480-150*F)+'" y="'+(262-H+8)+'" width="'+300*F+'" height="'+34*F+'" rx="8" fill="rgba(10,18,34,.85)"/><text x="480" y="'+(262-H+8+24*F)+'" text-anchor="middle" font-size="'+20*F+'" font-weight="800" fill="#8CF0A8">'+o.txt+'</text>';return g}
 function starSay(k){const i=DIP.indexOf(k),j=CAS.indexOf(k);return i>=0?'북두칠성 자리의 별 '+(i+1):j>=0?'카시오페이아자리의 별 '+(j+1):'밝은 별 '+(Object.keys(ST).indexOf(k)-11)}
 /* 별자리 투영판(흰 종이). dl·cl 이은 별자리 · bd 0~6칸 · x2 바깥쪽 두 선 · cd 0~6칸 · mk 표시 */
@@ -86,7 +86,7 @@ function plateArt(o){const S=9.4,X=x=>492+x*S,Y=y=>262-y*S,at=k=>{const p=starAt
  if(o.bd)g+=seg(PL.dip,o.bd,'#1E6FB8');if(o.cd)g+=seg(PL.cas,o.cd,'#C9691E');
  for(const k in ST){const p=at(k);if(p[0]<70||p[0]>880||p[1]<30||p[1]>498)continue;if(o.blank||o.stick&&(!/^[cdn]/.test(k)||k[0]==='d'&&!o.dl||k[0]==='c'&&!o.cl||k==='np'&&!o.mk))continue;const b=(o.stick?'<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="'+(k==='np'?11:9)+'" fill="#FFC93C" stroke="#B47A00" stroke-width="2"/>':'<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="'+f1(ST[k][2]*1.5)+'" fill="#10161F"/>')+(o.mk&&k==='np'?'<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="16" fill="none" stroke="#D8322A" stroke-width="4"/>':'')+(o.ring===k?'<circle class="lb-a-pulse" cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="18" fill="none" stroke="#0E8A5C" stroke-width="4"/>':'');
   g+=o.hit&&ST[k][3]?hitG(k,starSay(k),false,'<circle class="lb-hitc" cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="22" fill="transparent"/>',b):b}
- const TF=o.tf||1;if(o.tags){const T=(k,t,dx,dy)=>{const p=at(k);g+=mini(p[0]+dx,p[1]+dy,t,18*TF)};T('d3','북두칠성',-20,40);T('c4','카시오페이아자리',6,56);if(o.mk||o.stick)T('np','북극성',0,40)}
+ const TF=o.tf||1;if(o.tags){const T=(k,t,dx,dy)=>{const p=at(k);g+=mini(p[0]+dx,p[1]+dy,t,18*TF)};T('d3','북두칠성',-20,40);T('c4','카시오페이아자리',6,68);if(o.mk||o.stick)T('np','북극성',0,40)}
  if(o.stick)g+='<text x="474" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="#1F2836">관찰한 때: '+SKYT.n+'</text>';return g}
 /* 관찰할 곳(위에서 비스듬히 본 동네) */
 function tree(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><rect x="-5" y="-6" width="10" height="26" fill="#6B4A2C"/><circle cy="-26" r="26" fill="#3E7A45"/><circle cx="-14" cy="-12" r="17" fill="#37703E"/><circle cx="14" cy="-12" r="17" fill="#45864C"/></g>'}

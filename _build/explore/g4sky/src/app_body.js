@@ -52,8 +52,8 @@ const fid=()=>UI.fx?UI.fx.id:null;
 const TAP={
  tone:{key:'tone',hit:RINGS.map((q,i)=>'r'+i).filter((k,i)=>RINGS[i][2]),of:4,txt:n=>'② 둘레보다 짙은 회색인 동그라미를 눌러요. ('+n+'/4)'},
  hole:{key:'hole',hit:HOLES.map((q,i)=>'h'+i),of:HOLE_N,txt:n=>'② 움푹 파인 곳을 '+HOLE_N+'곳 찾아 눌러요. ('+n+'/'+HOLE_N+')'},
- dip:{key:'dip',seq:DIP,of:7,txt:n=>n?'② 가까이 있는 밝은 별을 이어서 눌러요. ('+n+'/7)':'② 초록색 동그라미가 있는 별부터 눌러요.'},
- cas:{key:'cas',seq:CAS,of:5,txt:n=>n?'② 가까이 있는 밝은 별을 이어서 눌러요. ('+n+'/5)':'② 초록색 동그라미가 있는 별부터 눌러요.'},
+ dip:{key:'dip',seq:DIP,of:7,txt:n=>n?'② 가까이 있는 밝은 별을 이어서 눌러요.':'② 초록색 동그라미가 있는 별부터 눌러요.'},
+ cas:{key:'cas',seq:CAS,of:5,txt:n=>n?'② 가까이 있는 밝은 별을 이어서 눌러요.':'② 초록색 동그라미가 있는 별부터 눌러요.'},
  pole:{key:'pole',seq:['np'],of:1,row:'k6',txt:()=>'② 자리가 거의 그대로인 별을 하늘에서 눌러요.'},
  mark:{key:'mark',seq:['np'],of:1,row:'h3',txt:()=>'② 두 선의 끝에서 가장 가까운 별을 눌러요.'}};
 function tapL(k){const r=R(),x=r.st['tp_'+k];return Array.isArray(x)?x:(r.st['tp_'+k]=[])}
@@ -342,7 +342,7 @@ function homeHTML(){const card=k=>{const v=EXPS[k],r=DB.runs[k];const st=r?(r.fi
  return '<section class="lb-exc" aria-labelledby="lbE'+v.no+'"><div class="lb-exc-art">'+homeArt(v.no)+'</div><div class="lb-exc-b"><h2 id="lbE'+v.no+'"><em>실험 '+v.no+'</em>'+esc(v.name)+'</h2><p class="lb-exp">'+esc(v.sub)+'</p><button type="button" class="lb-pickb" data-pick="'+k+'" data-f="k'+k+'"><i>'+ic(['','moon','cal','star','grid'][v.no])+'</i><span><b>'+st+'</b><span>'+(v.no===4?'같은 주제 다른 탐구':'교과서 탐구 활동')+'</span></span>'+(r&&r.fin?'<small>'+ic('check')+'</small>':'')+'</button></div></section>'};
  return '<div class="lb-home"><div class="lb-home-h"><div class="lb-kick"><em>4학년 2학기 과학</em>1. 밤하늘 관찰</div><h1>무엇을 관찰할까요?</h1><p>한 단계씩 직접 해 보고, 내 눈으로 본 것을 기록해요.</p></div>'+
  '<div class="lb-ex">'+['e1','e2','e3','e4'].map(card).join('')+'</div>'+
- '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 북쪽 하늘의 밝은 별은 9월 15일 밤 9시에 보이는 자리대로 놓았어요. 달 표면의 작은 구덩이와 흐린 별은 이 실험관에서 정한 자리예요. 맑은 날 밤에 보호자와 함께 진짜 하늘도 관찰해 봐요.</span></p></div>'}
+ '<p class="lb-model">'+ic('info')+'<span>아주 단순하게 만든 모형이에요. 북쪽 하늘의 밝은 별은 9월 15일 밤 9시에 보이는 자리대로 놓았어요. 이 실험관에서 정한 것도 있어요. 달의 모양은 날마다 똑같은 만큼씩 바뀌어 30일 만에 처음 모양이 돼요. 음력 19일·23일·27일에 달을 보는 시각, 달의 작은 구덩이와 뒤쪽 모습, 흐린 별의 자리도 정한 것이에요. 실험 4의 자와 예상하기는 더한 것이에요. 맑은 날 밤에 보호자와 함께 진짜 하늘도 관찰해 봐요.</span></p></div>'}
 /* ───────── 동작 ───────── */
 function fx(id,ms,after){UI.toast='';UI.fx={id,n:++UI.nonce,ms};render();later(()=>{UI.fx=null;if(after)after();save();render()},ms)}
 function doAnim(id,ms){const r0=R();if(r0&&idxOf('pred')>=0&&r0.step>idxOf('pred'))r0.obs=1;fx(id,ms,()=>{const r=R();if(r)r.done[id]=true;const p=$('#lbFoot [data-act="next"]');if(p&&!p.disabled)p.focus({preventScroll:true})})}
