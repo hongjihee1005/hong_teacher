@@ -40,6 +40,7 @@
 .ccv .cs .pic .cca{width:100%;height:100%}
 .ccv.playing .cs .pic .cca{animation:cczm 14s linear both}@keyframes cczm{to{transform:scale(1.045)}}
 .ccv .lg{position:absolute;right:1.6%;top:2.4%;width:7%;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+.ccv [hidden]{display:none!important}/* 재생하면 큰 재생 단추가 사라지게 */
 .ccv .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5%;background:linear-gradient(180deg,rgba(16,26,43,.18),rgba(16,26,43,.72));border:0;color:#fff;width:100%;cursor:pointer;font:inherit;padding:4%}
 .ccv .tt b{font-size:clamp(20px,4.4cqw,52px);font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.5);text-wrap:balance;line-height:1.25}
 .ccv .tt span{width:13%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.3)}
@@ -822,7 +823,7 @@ function mount(el,o){const sc=o.scenes||[];if(!sc.length)return null;const has=!
   if(v&&!o.mute){const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang='ko-KR';u.rate=.95*rate;let d=0;const nx=()=>{if(!d){d=1;clearTimeout(tm);tm=setTimeout(go,350)}};u.onend=nx;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))nx()};speechSynthesis.speak(u);tm=setTimeout(nx,s.length*330/rate+4000)}
   else tm=setTimeout(go,Math.max(2600,s.length*155)/rate)};
  const start=async()=>{if(cur&&cur!==api)cur.stop();cur=api;q('.tt').hidden=true;if(ended){ended=false;shown=-1;show(0,true);if(au)au.currentTime=0}play=true;ui();if(shown<0||!R.classList.contains('enter')){const k=i;shown=-1;show(k,true)}
-  if(has&&!bad){if(!au){au=new Audio(o.src);au.preload='auto';au.addEventListener('ended',fin);au.addEventListener('error',()=>{if(!bad){bad=true;note('목소리 파일을 불러오지 못해 이 기기의 목소리나 자막으로 보여 줘요.');if(play)step()}});if(i)au.currentTime=sc[i].t}au.playbackRate=rate;try{await au.play();raf=requestAnimationFrame(loop)}catch(e){if(play&&!bad){if(e.name==='NotAllowedError')stop();else{bad=true;step()}}}}
+  if(has&&!bad){if(!au){au=new Audio(o.src);au.preload='auto';au.addEventListener('ended',fin);au.addEventListener('error',()=>{if(!bad){bad=true;note('목소리 파일을 불러오지 못해 이 기기의 목소리나 자막으로 보여 줘요.');if(play)step()}});if(i){const at=sc[i].t+.01;au.currentTime=at;au.addEventListener('loadedmetadata',()=>{if(Math.abs(au.currentTime-at)>.5)au.currentTime=at},{once:true})}}au.playbackRate=rate;try{await au.play();raf=requestAnimationFrame(loop)}catch(e){if(play&&!bad){if(e.name==='NotAllowedError')stop();else{bad=true;step()}}}}
   else step()};
  const go=k=>{k=Math.max(0,Math.min(sc.length-1,k));ended=false;q('.tt').hidden=true;clearTimeout(tm);show(k,true);if(au&&!bad)au.currentTime=sc[k].t+.01;else if(has&&!bad){au=null}if(play&&(!has||bad)){try{speechSynthesis.cancel()}catch(e){}step()}};
  const tog=()=>play?stop():start();
