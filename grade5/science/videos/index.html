@@ -2084,7 +2084,9 @@ var top=document.querySelector('.hj-top');if(!top)return;
   d.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close()}});inp.focus();
   f.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;
    if(!(window.crypto&&crypto.subtle)){er.textContent='이 화면에서는 켤 수 없어요(인터넷 주소로 열어 주세요).';return}
-   sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})})})();
+   sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})});
+ /* 주소 끝 #pwfind(개인 업무방 링크)면 창을 저절로 엶 — 비밀번호 찾기 단추는 이때만 보임 */
+ if(!isT&&FIND&&/(^|[#&])pwfind\b/.test(location.hash))setTimeout(function(){b.click()},300)})();
 var dds=[].slice.call(top.querySelectorAll('.hj-ddb')),mb=top.querySelector('.hj-mbtn');
 /* 펼친 메뉴가 화면 밖으로 나가면 안으로 당김(2026-12-17 선생님: '업무 하위 메뉴가 창 밖으로 나온다') */
 function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');var m=document.getElementById(b.getAttribute('aria-controls'));m.hidden=!o;m.style.translate='';
