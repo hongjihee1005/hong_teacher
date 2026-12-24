@@ -9,7 +9,7 @@ plain[:warm|mint|blue|pink|purple|yellow|gray] split(왼쪽 분홍=나쁜 예, �
 
 ## 사람
 boy girl boy2 girl2 boy3 girl3 baby teacher teacherm mom dad grandma grandpa adult woman stranger doctor nurse cop(경찰) firefighter(소방관) medic(구급대원) worker(안전모 일꾼) driver cook scientist lifeguard
-자세: stand wave point(오른쪽 가리킴) pointup up cheer no(팔짱 X, 거절) stop(손바닥) run walk sit fall(미끄러짐) trip(앞으로 넘어짐) duck(머리 감싸고 웅크림) low(코 막고 낮은 자세) kneel cover(입·코 가림) think ear(두 손으로 귀 막기 — 시끄러울 때) listen(한 손을 귀에 대고 귀 기울여 듣기) call(귀에 전화) hold(두 손으로 들기) give cold(떨기) hurt(다친 무릎) belly(배 아픔) head(머리 아픔) throat(목 잡음) ear hug push throw bow stretch reach lie(누움)
+자세: stand wave point(오른쪽 가리킴) pointup up cheer no(팔짱 X, 거절) stop(손바닥) run walk sit fall(미끄러짐) trip(앞으로 넘어짐) duck(머리 감싸고 웅크림) low(코 막고 낮은 자세) kneel cover(맨손으로 입·코 가림) elbow(옷소매 안쪽으로 입 가림 — 바른 기침 예절) think ear(두 손으로 귀 막기 — 시끄러울 때) listen(한 손을 귀에 대고 귀 기울여 듣기) call(귀에 전화) hold(두 손으로 들기) give cold(떨기) selfhug(두 팔을 엇갈려 어깨를 감싸기, 떨지 않음) hurt(다친 무릎) belly(배 아픔) head(머리 아픔) throat(목 잡음) ear hug push throw bow stretch reach lie(누움)
 표정: smile happy oops worry sad cry angry hurt calm sleep dizzy talk wow mean sick
 꾸밈: helmet(자전거 안전모) pads vest(형광 조끼) lifevest hardhat goggles glasses mask gloves labcoat apron rain hood winterhat coat scarf sunhat swim barefoot boots bag belt(안전띠) earmuff headphone sweat bandage(머리) sling(팔걸이) cast(다리 깁스) knee(무릎 상처) burn(손 데임) handcut
 `+=소품[_변형]` 으로 손에 듦(작은 소품만).
@@ -57,3 +57,15 @@ bus:express(고속버스).
 bone bone:break(부러진 뼈) kettle(주전자) cooker(전기밥솥) manikin(심폐소생술 연습 인형) tobacco(담배 식물) medbin(폐의약품 수거함) pillbag(약봉투) carkey(차 열쇠) phonebasket(휴대폰 바구니).
 light:off(꺼진 신호등). kickboard:rider는 안전모를 씀.
 numbhand(저린 손) milk:글(우유갑 글자).
+
+## 새 묶음에 더한 그림 (2026-12-24, props2.js)
+배경: ocean(모래밭 없는 바다 — 독도·배에 씀).
+사람 꾸밈: +wheelchair(휠체어를 탐 — 자세는 wave·hold·point·stand·cheer 등) +cane(흰 지팡이) +hearing(보청기) +hanbok(한복).
+나라·통일·독도: taegukgi[:flat] mugunghwa korea[:one(하늘색 한반도)|line(휴전선)|dokdo(독도 이름표)](키가 커서 *0.8 안팎) dokdo(왼쪽 서도·오른쪽 동도, 폭 190, y196 기본) gull(괭이갈매기) sealion(바다사자·강치) lighthouse oldmap[:이름] oldbook[:책 이름 4자] oldboat ktrain[:행선지] dmzfence(철책) crane2(두루미) deer(사슴·고라니 자리) kite yut
+문화·음식: globe noodle ricecake kimchi passport
+장애 이해·권리: wheelchair whitecane guidedog hearingaid braille(점자판 — 무슨 글자인지 말하지 않음) tactile[:line](점자블록 점형·선형) ramp pkwheel(장애인전용주차 표지) signhand(수어하는 손) caption[:자막](자막 있는 화면) balance[:tilt](저울) ballot rightcard:글
+건강·생명·마음: mosquito seed[:sprout|tree] nest hatchegg mindjar(마음 병) mindbox[:글](마음함·우체통) mindtree[:글/글/글](다섯 개까지, 두 글자) candle moodface:happy|sad|angry|worry|calm looking(거울) microscope petridish
+작은 소품(moodface·seed·petridish·rightcard 등)은 *1.3~1.6으로 키워도 됨.
+spill(바닥의 구토물·쏟은 것).
+ger(몽골 집) jegi(제기) dumpling(만두·보즈) taco thumb(엄지 척). 사람 꾸밈 +sk1(밝은) +sk2(황갈색) +sk3(갈색) +sk4(진한 갈색) = 살빛 — 누구에게나 쓸 수 있고, 한 아이는 장면마다 같은 살빛으로.
+woodlion(나무 사자 — 이사부 이야기).

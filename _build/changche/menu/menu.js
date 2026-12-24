@@ -1,9 +1,11 @@
 /* 창체 자료실 메뉴: 우리 학년 차시를 한 쪽에 모은 목차 + 전 학년 찾기 */
 (()=>{
-const ORDER=['생활안전','교통안전','폭력예방 및 신변보호','약물 및 사이버 중독예방','재난안전','직업안전','응급처치'];
-const WORDS=['자전거','119','스마트폰','지진','심폐소생술','학교폭력','감염병'];
+const ORDER=['생활안전','교통안전','폭력예방 및 신변보호','약물 및 사이버 중독예방','재난안전','직업안전','응급처치','감염병 교육','생명존중 및 자살예방','인성교육','학교폭력 예방교육','장애인식 개선교육','장애인권교육','학생 인권 교육','다문화 이해교육','통일교육','독도 교육'];
+/* 분야: 이름 → 자료의 area. 앞의 '모두'는 그 학년 전체 */
+const FIELDS=[['안전',['안전']],['건강',['건강']],['인성',['인성']],['인권',['인권']],['다문화·통일·독도',['다문화','통일','독도']]];
+const WORDS=['학교폭력','감염병','장애','통일','독도','심폐소생술','지진'];
 /* 선생님이 쓰는 말 → 자료에 적힌 말. 셋째 칸은 화면에 알려 줄 말 */
-const ALIAS=[[['핸드폰','휴대폰','휴대전화'],['스마트폰']],[['왕따'],['따돌림']],[['코로나','독감','전염병'],['감염병']],[['cpr'],['심폐소생술']],[['제세동기','aed'],['심장충격기']],[['안전벨트'],['안전띠']],[['화재'],['불이\\s*나','불이\\s*났','불이\\s*나지'],'불'],[['킥보드'],['이동장치']],[['유괴','납치'],['유괴','낯선']],[['담배','흡연'],['담배','흡연','금연']],[['컴퓨터'],['인터넷']]];
+const ALIAS=[[['핸드폰','휴대폰','휴대전화'],['스마트폰']],[['왕따'],['따돌림']],[['딥페이크'],['합성']],[['다문화'],['여러\\s*나라','문화']],[['북한'],['북한','남북']],[['예절'],['예절','인사']],[['우울','자해','자살','슬픔'],['생명존중']],[['휠체어','점자','수어'],['장애','불편한 곳']],[['인공지능','ai'],['인공지능','가짜로 만든','합성']],[['강치','동해'],['독도']],[['외국인','이주'],['다문화']],[['손씻기','마스크','백신','예방접종'],['감염병']],[['코로나','독감','전염병'],['감염병']],[['cpr'],['심폐소생술']],[['제세동기','aed'],['심장충격기']],[['안전벨트'],['안전띠']],[['화재'],['불이\\s*나','불이\\s*났','불이\\s*나지'],'불'],[['킥보드'],['이동장치']],[['유괴','납치'],['유괴','낯선']],[['담배','흡연'],['담배','흡연','금연']],[['컴퓨터'],['인터넷']]];
 const KEY='hj-cc-menu',MAX=30,G=[1,2,3,4,5,6];
 /* 이 파일이 HJ_SITE보다 먼저 읽히므로 쓸 때 확인 */
 const play=()=>window.HJ_SITE?'':'https://hongjihee1005.github.io/hong_teacher/project/changche/';
@@ -20,14 +22,17 @@ const IC={find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'
 const sid=s=>String(s.id||'').replace(/-hjb1$/,'');
 const wide=()=>!mq||mq.matches;
 const ar=s=>s.area||'안전';
-const areas=()=>[...new Set(ctx.sets.map(ar))];
-const curArea=()=>{const a=areas();return a.includes(st.area)?st.area:a[0]};
+const areas=()=>FIELDS.filter(f=>ctx.sets.some(s=>f[1].includes(ar(s)))).map(f=>f[0]);
+const curArea=()=>areas().includes(st.area)?st.area:'';
+const inA=(s,a)=>!a||FIELDS.find(f=>f[0]===a)[1].includes(ar(s));
 const rank=n=>{const i=ORDER.indexOf(n);return i<0?99:i};
-const subs=a=>[...new Set(ctx.sets.filter(s=>ar(s)===a).map(s=>s.sub))].sort((x,y)=>rank(x)-rank(y));
+/* 학생도 보는 화면이라 이름을 부드럽게 */
+const nm=x=>x==='생명존중 및 자살예방'?'생명존중교육':x;
+const subs=a=>[...new Set(ctx.sets.filter(s=>inA(s,a)).map(s=>s.sub))].sort((x,y)=>rank(x)-rank(y));
 /* 같은 칸에 묶음이 여럿이어도 빠지지 않게 배열로 */
-const at=(sub,g)=>ctx.sets.filter(s=>ar(s)===curArea()&&s.sub===sub&&(!g||+s.grade===g)).sort((a,b)=>a.grade-b.grade);
+const at=(sub,g)=>ctx.sets.filter(s=>inA(s,wide()?curArea():'')&&s.sub===sub&&(!g||+s.grade===g)).sort((a,b)=>a.grade-b.grade);
 const total=l=>l.reduce((n,s)=>n+s.lessons.length,0);
-const sel=()=>{const r=subs(curArea()),o=st.sel;if(!o)return {g:mine,sub:''};
+const sel=()=>{const r=subs(wide()?curArea():''),o=st.sel;if(!o)return {g:mine,sub:''};
  if(!wide())return {g:mine,sub:r.includes(o.sub)?o.sub:''};
  return {g:o.g,sub:r.includes(o.sub)?o.sub:r[0]}};
 
@@ -53,7 +58,7 @@ function mark(t,res){const {esc}=ctx,sp=[];res.forEach(x=>{const m=x.exec(t);if(
 
 /* ---- 차시 한 줄 ---- */
 function row(s,l,i,res,showSub){const {esc}=ctx,m=t=>res?mark(t,res):esc(t);
- return `<li><button type="button" class="cm-one${showSub?' cm-f':''}" data-open="${esc(s.id)}" data-les="${i}">${showSub?'':`<i>${i+1}</i>`}<span><b>${m(l.t)}${showSub?` <em>${m(s.sub)} ${i+1}차시</em>`:''}</b><small>${m(l.g||'')}</small></span></button>${l.play?`<a class="cm-stu" href="${play()}play/${sid(s)}.html#${i+1}" target="_blank" rel="noopener" aria-label="${esc(l.t)} 학생용 화면 새 창으로 열기">학생용</a>`:''}</li>`}
+ return `<li><button type="button" class="cm-one${showSub?' cm-f':''}" data-open="${esc(s.id)}" data-les="${i}">${showSub?'':`<i>${i+1}</i>`}<span><b>${m(l.t)}${showSub?` <em>${m(nm(s.sub))} ${i+1}차시</em>`:''}</b><small>${m(l.g||'')}</small></span></button>${l.play?`<a class="cm-stu" href="${play()}play/${sid(s)}.html#${i+1}" target="_blank" rel="noopener" aria-label="${esc(l.t)} 학생용 화면 새 창으로 열기">학생용</a>`:''}</li>`}
 const ul=(l)=>`<ul>${l.join('')}</ul>`;
 const setRows=l=>ul(l.flatMap(s=>s.lessons.map((x,i)=>row(s,x,i))));
 const headBtn=(k,t)=>`<button type="button" class="cm-txt" data-${k}>${t}</button>`;
@@ -63,28 +68,27 @@ function found(r){const {esc}=ctx,{f}=st;
  if(!r.hits.length)return `<div class="cm-h"><h2 role="status">‘${esc(st.q.trim())}’ 수업은 아직 없어요</h2></div><p class="cm-note">더 짧은 낱말로 찾아보세요. ${headBtn('cclear','찾기 지우기')}</p>`;
  const list=r.hits.filter(h=>(!f.g||+h.s.grade===f.g)&&(!f.sub||h.s.sub===f.sub)),show=st.all?list:list.slice(0,MAX),on=f.g||f.sub;
  const used=r.used.filter(u=>u[1]).map(([w,x])=>`‘${esc(x)}’도 함께 찾았어요.`).join(' ');
- return `<div class="cm-h"><h2 role="status">${name}<span>${on?`${f.g?f.g+'학년 ':''}${esc(f.sub)} `:''}${list.length}차시</span></h2>${on?headBtn('call',`모두 ${r.hits.length}차시 보기`):''}</div>${used?`<p class="cm-note">${used}</p>`:''}
+ return `<div class="cm-h"><h2 role="status">${name}<span>${on?`${f.g?f.g+'학년 ':''}${esc(nm(f.sub))} `:''}${list.length}차시</span></h2>${on?headBtn('call',`모두 ${r.hits.length}차시 보기`):''}</div>${used?`<p class="cm-note">${used}</p>`:''}
 ${G.map(g=>g).sort((a,b)=>(a!==mine)-(b!==mine)||a-b).map(g=>{const l=show.filter(h=>+h.s.grade===g);return l.length?`<h3>${g}학년${g===mine?' <span>우리 학년</span>':''}</h3>${ul(l.map(h=>row(h.s,h.l,h.i,r.res,1)))}`:''}).join('')}
 ${list.length>show.length?`<button type="button" class="cm-more" data-cmore>나머지 ${list.length-show.length}차시도 보기</button>`:''}`}
-const tabs=()=>{const A=areas(),a=curArea();return A.length>1?`<div class="cm-tabs" role="group" aria-label="분야">${A.map(x=>`<button type="button" data-carea="${ctx.esc(x)}" aria-pressed="${x===a}">${ctx.esc(x)}</button>`).join('')}</div>`:''};
-const FIELD={'안전':'안전교육'};
+const tabs=()=>{const A=areas(),a=curArea();const n=x=>total(ctx.sets.filter(s=>+s.grade===mine&&inA(s,x)));return A.length>1?`<div class="cm-tabs" role="group" aria-label="분야">${['',...A].map(x=>`<button type="button" data-carea="${ctx.esc(x)}" aria-pressed="${x===a}">${ctx.esc(x||'모두')}<small>${n(x)}</small></button>`).join('')}</div>`:''};
 function gtabs(r){const f=st.f,c=g=>r.hits.filter(h=>+h.s.grade===g).length;
  return `<div class="cm-gtabs" role="group" aria-label="${r?'학년으로 좁히기':'학년'}">${G.map(g=>`<button type="button" data-cg="${g}" aria-pressed="${r?f.g===g:g===mine}" ${r&&!c(g)?'disabled':''}>${g}학년${r?`<small>${c(g)}</small>`:''}</button>`).join('')}</div>`}
 const art=s=>{const p=s.lessons[0].play;return `<span class="cm-art" aria-hidden="true">${p?ctx.artOf(p.hero):''}</span>`};
 function trow(s,l,i){const {esc}=ctx,on=st.last===s.id+'|'+i;
  return `<li${on?' class="cm-last"':''}><button type="button" class="cm-t" data-open="${esc(s.id)}" data-les="${i}"><i>${i+1}</i><span>${esc(l.t)}</span></button>${l.play?`<a class="cm-s" href="${play()}play/${sid(s)}.html#${i+1}" target="_blank" rel="noopener" aria-label="${esc(l.t)} 학생용 화면 새 창으로 열기">학생용</a>`:''}</li>`}
-const toc=()=>`<div class="cm-toc">${subs(curArea()).map(sub=>{const l=at(sub,mine);return l.length?`<section class="cm-area"><h2>${art(l[0])}<span>${ctx.esc(sub)}</span><small>${total(l)}차시</small></h2>${l.map(s=>`<ol style="--r:${Math.ceil(s.lessons.length/2)}">${s.lessons.map((x,i)=>trow(s,x,i)).join('')}</ol>`).join('')}</section>`:''}).join('')||'<p class="cm-note">이 학년 자료는 아직 없어요.</p>'}</div>`;
+const toc=()=>`<div class="cm-toc">${subs(curArea()).map(sub=>{const l=at(sub,mine);return l.length?`<section class="cm-area"><h2>${art(l[0])}<span>${ctx.esc(nm(sub))}</span><small>${total(l)}차시</small></h2>${l.map(s=>`<ol style="--r:${Math.ceil(s.lessons.length/2)}">${s.lessons.map((x,i)=>trow(s,x,i)).join('')}</ol>`).join('')}</section>`:''}).join('')||'<p class="cm-note">이 학년 자료는 아직 없어요.</p>'}</div>`;
 function phone(r){const {esc}=ctx,o=sel();
  if(r)return `${r.g||!r.hits.length?'':gtabs(r)}<div class="cm-list">${found(r)}</div>`;
- return `${tabs()}${gtabs()}<div class="cm-acc">${subs(curArea()).map(sub=>{const l=at(sub,mine),op=o.sub===sub&&l.length;return `<div class="cm-sec${op?' cm-o':''}"><button type="button" class="cm-row" data-cc="${mine}|${esc(sub)}" aria-expanded="${!!op}" ${l.length?'':'disabled'}>${l.length?art(l[0]):''}<b>${esc(sub)}</b><span>${l.length?total(l)+'차시':'준비 중'}</span>${I(IC.down,20)}</button>${op?setRows(l):''}</div>`}).join('')}</div>`}
+ return `${gtabs()}<div class="cm-acc">${subs('').map(sub=>{const l=at(sub,mine),op=o.sub===sub&&l.length;return `<div class="cm-sec${op?' cm-o':''}"><button type="button" class="cm-row" data-cc="${mine}|${esc(sub)}" aria-expanded="${!!op}" ${l.length?'':'disabled'}>${l.length?art(l[0]):''}<b>${esc(nm(sub))}</b><span>${l.length?total(l)+'차시':'준비 중'}</span>${I(IC.down,20)}</button>${op?setRows(l):''}</div>`}).join('')}</div>`}
 function below(){const r=search(st.q);if(!wide())return phone(r);
- return r?`${r.g||!r.hits.length?'':gtabs(r)}<div class="cm-two"><div class="cm-list">${found(r)}</div><figure class="cm-pv" aria-hidden="true"></figure></div>`:tabs()+gtabs()+toc()}
+ return r?`${r.g||!r.hits.length?'':gtabs(r)}<div class="cm-two"><div class="cm-list">${found(r)}</div><figure class="cm-pv" aria-hidden="true"></figure></div>`:gtabs()+tabs()+toc()}
 
 /* 가리킨 차시의 그림 한 장만 그림 */
 let pvKey='';
 function preview(b){const p=document.querySelector('.cm-pv');if(!p)return;b=b||document.querySelector('.cm-list .cm-one');if(!b){p.innerHTML='';pvKey='';return}
  const k=b.dataset.open+'|'+b.dataset.les;if(k===pvKey&&p.firstChild)return;const s=ctx.sets.find(x=>x.id===b.dataset.open),l=s&&s.lessons[+b.dataset.les];if(!l||!l.play||!l.play.hero){p.innerHTML='';return}
- pvKey=k;p.innerHTML=ctx.artOf(l.play.hero)+`<figcaption>${s.grade}학년 ${ctx.esc(s.sub)} ${+b.dataset.les+1}차시</figcaption>`}
+ pvKey=k;p.innerHTML=ctx.artOf(l.play.hero)+`<figcaption>${s.grade}학년 ${ctx.esc(nm(s.sub))} ${+b.dataset.les+1}차시</figcaption>`}
 const $=q=>document.querySelector(q);
 function draw(keep){const b=$('#cmBelow');if(!b)return;const k=keep&&`[data-${keep[0]}="${CSS.escape(keep[1])}"]`,e0=k&&b.querySelector(k),y0=e0&&e0.getBoundingClientRect().top;
  b.innerHTML=below();pvKey='';preview();save();const e1=k&&b.querySelector(k);if(!e1)return;e1.focus({preventScroll:true});
@@ -111,7 +115,7 @@ function mount(root,c){ctx=c;wire();pvKey='';preview();const w=root.querySelecto
   if(d.cclear!==undefined)set('',1);else if(d.cw)set(d.cw);
   else if(d.call!==undefined){st.f={g:0,sub:''};draw()}
   else if(d.cmore!==undefined){const n=w.querySelectorAll('.cm-one').length;st.all=true;draw();const f=w.querySelectorAll('.cm-one')[n];if(f)f.focus({preventScroll:true})}
-  else if(d.carea){st.area=d.carea;st.sel=null;draw(['carea',d.carea])}
+  else if(d.carea!==undefined){st.area=d.carea;st.sel=null;draw(['carea',d.carea])}
   else if(d.cg){const g=+d.cg;if(r)tog(g,'');else{setG(g);st.sel=null}draw(['cg',d.cg])}
   else if(d.cr){if(r)tog(0,d.cr);else st.sel={g:0,sub:d.cr};draw(['cr',d.cr])}
   else if(d.cc){const i=d.cc.indexOf('|'),g=+d.cc.slice(0,i),sub=d.cc.slice(i+1);if(r)tog(g,sub);else st.sel=!wide()&&sel().sub===sub?{g,sub:''}:{g,sub};draw(['cc',d.cc])}});
