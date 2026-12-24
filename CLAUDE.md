@@ -218,10 +218,11 @@ grade1/ … grade6/
 
 ### 과학 만들기 공방 (`gradeN/science/make/`, 2026-12-24)
 
-- 선생님 요청 '실험관 말고 만들기는 따로'. 교실에서 **진짜 재료로 만들 때 옆에 띄워 놓고 보는** 안내 앱. 과학방 카드 '만들기 공방' → 메뉴 `make/index.html`(손으로 고치는 메뉴, `apply_theme.py`) → 아홉 가지: 3학년 `mobile`(모빌)·`phone`(실 전화기) · 4학년 `magnet`·`water`·`planet`·`gas` · 5학년 `light`·`heat` · 6학년 `earth`. 흐름은 고르기 → 계획하기 → 만들기(한 단계씩 입체) → 시험하고 고치기 → 작품 카드(A4 1쪽), 인쇄물 '만드는 방법'. 기록 `hj-g<학년><이름>make-v1`.
-- **HTML 직접 고치지 말 것.** 원본 `_build/make/g<학년><이름>/`(글 `src/data.js`·입체 `scene.js`·평면 `flat.js`), 공용 틀 `_build/make/common/`(쓰는 법·완료 기준 `README.md`, 점검 `test/walk.js`). 공용 틀을 고치면 아홉 곳을 모두 다시 빌드. `python3 -B _build/make/g4water/build.py && python3 _build/theme/apply_content_theme.py grade4/science/make/water.html`(자동 보완 `run_all.py`에도 들어 있음). 새 만들기는 메뉴 카드·과학방 카드 글·`run_all.py`도 고칠 것.
-- 차시에서 바로 가기: 홍지희 버전은 `_build/explore/hong_links.py`의 `MAKE`(단계 아래 '🛠️ 만들기 공방에서 만드는 차례 보기', 엔진 `engine_science.js`의 `/*hj-mklink*/`), 교과서 버전은 원본의 단계 이름표 옆 `a.mk-go`(3-1 `u1-7.html`은 원본이 없어 HTML에 직접).
-- 시험 결과는 화면이 정하지 않고 학생이 진짜 작품을 보고 적음. 지도서에 없는 것은 '(이 자료)'와 선생님 안내에 밝힘. 3학년 두 가지는 지도서 원본이 아니라 저장소 교사 안내와 대조함. 실제 재료로 만들어 보지는 못함. 사람·손·얼굴 모형은 넣지 말 것.
+- 선생님 요청 '실험관 말고 만들기는 따로'. 교실에서 **진짜 재료로 만들 때 옆에 띄워 놓고 보는** 안내 앱. 과학방 카드 '만들기 공방' → 메뉴 `make/index.html`(손으로 고치는 메뉴, `apply_theme.py`) → 열세 가지: 3학년 `mobile`(모빌)·`animal`·`plant`·`matter`(발명 설계)·`phone`(실 전화기) · 4학년 `magnet`·`water`·`planet`·`gas` · 5학년 `light`·`heat` · 6학년 `earth`·`sun`(태양 고도 측정기). 흐름은 고르기 → 계획하기 → 만들기(한 단계씩 입체) → 시험하고 고치기 → 작품 카드(A4 1쪽), 인쇄물 '만드는 방법'. 기록 `hj-g<학년><이름>make-v1`.
+- **HTML 직접 고치지 말 것.** 원본 `_build/make/g<학년><이름>/`(글 `src/data.js`·입체 `scene.js`·평면 `flat.js`), 공용 틀 `_build/make/common/`(쓰는 법·완료 기준 `README.md`, 점검 `test/walk.js`). 공용 틀을 고치면 열세 곳을 모두 다시 빌드. `python3 -B _build/make/g4water/build.py && python3 _build/theme/apply_content_theme.py grade4/science/make/water.html`(자동 보완 `run_all.py`에도 들어 있음). 새 만들기는 메뉴 카드·과학방 카드 글·`run_all.py`도 고칠 것.
+- 차시에서 바로 가기: 홍지희 버전은 `_build/explore/hong_links.py`의 `MAKE`(단계 아래 '🛠️ 만들기 공방에서 만드는 차례 보기', 엔진 `engine_science.js`의 `/*hj-mklink*/`), 교과서 버전은 원본의 단계 이름표 옆 `a.mk-go`(3학년 `sem1/u1-7`·`u2-6`·`u3-7`·`sem2/u1-6`은 원본이 없어 HTML에 직접).
+- 3학년 발명 설계 셋은 원래 수업이 설계도까지라 **종이 모형으로 나타내는 활동(이 자료)**이고, 실제 크기 모형 본을 인쇄함. 함께 쓰는 코드 `_build/make/common3/`(고치면 셋 다 다시 빌드, 본 점검 `node _build/make/common3/check.js g3animal A B C`). 본은 계산으로만 확인하고 접어 보지는 못함.
+- 시험 결과는 화면이 정하지 않고 학생이 진짜 작품을 보고 적음. 지도서에 없는 것은 '(이 자료)'와 선생님 안내에 밝힘. 3학년 다섯 가지는 지도서 원본이 아니라 저장소 교사 안내와 대조함. 실제 재료로 만들어 보지는 못함. 사람·손·얼굴 모형은 넣지 말 것.
 
 ### 3-1 사회 홍지희 버전 프로젝트 판 (2026-10-02)
 
