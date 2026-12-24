@@ -1,5 +1,5 @@
 /* 소품 — 원점은 아래 가운데. y는 기본 높이, b는 [너비,높이](손에 들 때 크기 맞춤) */
-(function(){'use strict';const {PROP,h}=CCART,{r,c,e,p,l,t,tw,g,shade,INK,person,head,stick,f1}=h;
+(function(){'use strict';const {PROP,h}=CCART,{r,c,e,p,l,t,tw,g,shade,INK,person,dress,head,stick,f1}=h;
 const D=(n,f,b,y,a,s)=>{PROP[n]={f,b:b||[40,40],y,a,s}};
 const sh=(w=22)=>e(0,1,w,4,'#000','opacity=".12"');
 const S1='stroke="#33394A" stroke-width="2"';
@@ -287,7 +287,7 @@ D('family',()=>g(-40,0,.72,person('dad','stand/smile'))+g(38,0,.72,person('mom',
 D('aed',v=>v==='box'?r(-34,-96,68,96,6,wh,'stroke="#E2574C" stroke-width="4"')+r(-34,-96,68,22,5,rd)+t(0,-80,'AED',16,wh)+g(0,-20,.8,PROP.heart.f(''))+g(0,-26,1,p('M3 -20L-7 -4h6l-3 12 11 -17h-6z',yl)):r(-34,-52,68,52,9,'#F0913C')+r(-15,-60,30,9,4,'#D0741F')+r(-26,-42,28,20,3,INK)+l('M-23 -32h6l3 -7 5 13 3 -6h5','#43D37C',2)+c(18,-32,7,gn)+t(18,-29,'1',8,wh)+`<g class="an-blink">${c(18,-13,8,rd)}</g>`+p('M20 -19l-5 7h3l-2 6 6 -8h-3z',wh)+t(-12,-8,'AED',12,wh),[70,60],234);
 D('pads2',()=>r(-32,-30,26,34,8,wh,'stroke="#7CA9C4" stroke-width="2.6"')+r(8,-30,26,34,8,wh,'stroke="#7CA9C4" stroke-width="2.6"')+c(-19,-13,7,'#BFE3F2')+c(21,-13,7,'#BFE3F2')+l('M-19 -30q8 -20 20 -8t20 8',gy,2.6),[70,48],190);
 D('cpr',v=>e(0,3,92,6,'#000','opacity=".12"')+`<g transform="translate(-6 -2)">${stick(`${r(-52,-20,66,18,9,'#8EB4C9')}${l('M10 -12H66','#4B5568',12)}${l('M-46 -10L-6 -3','#7AA3B9',7)}${g(-70,-14,.66,`<g transform="rotate(-90)">${head('dad','sleep')}</g>`)}`)}</g>`+(v==='aed'?r(-34,-25,14,9,3,wh,'stroke="#7CA9C4" stroke-width="1.6"')+r(-8,-16,14,9,3,wh,'stroke="#7CA9C4" stroke-width="1.6"')+l('M-27 -25q10 -18 60 -12','#7A8794',2)+g(70,0,.55,PROP.aed.f('')):v==='alone'?'':`<g class="an-press">${stick(`${l('M12 -8L20 -34','#33394A',12)}${l('M20 -34L-4 -66','#E8672F',22)}${l('M-4 -68L-22 -26','#D25A24',8)}${l('M4 -64L-20 -24','#E8672F',8)}${c(-21,-23,6,'#F7D2AE')}${g(-8,-88,.82,head('adult','calm'))}`)}</g>`),[180,110],236);
-D('heimlich',()=>sh(30)+g(-12,0,1,person('teacher','stand/worry'))+g(6,0,.98,person('boy','throat/oops'))+l('M-26 -64Q-24 -38 4 -40','#2F6F73',9)+l('M34 -60Q36 -40 8 -40','#2F6F73',9)+c(6,-40,7,'#F7D2AE'),[80,140],236);
+D('heimlich',()=>sh(30)+g(-12,0,1,person('teacher','stand/worry'))+g(6,0,.98,person('boy','throat/oops'))+l('M-26 -64Q-24 -38 4 -40',shade(dress('teacher')[2],-10),9)+l('M34 -60Q36 -40 8 -40',shade(dress('teacher')[2],-10),9)+c(6,-40,7,'#F7D2AE'),[80,140],236);
 D('backblow',()=>sh(34)+g(-26,0,1,person('teacher','point/worry'))+g(24,0,1,person('boy','bow/oops'))+l('M8 -70l8 -7M8 -58h10',rd,3),[110,140],236);
 D('bandage',()=>c(0,-20,20,wh,'stroke="#C5CDD6" stroke-width="2"')+c(0,-20,9,'#E8DCCB')+p('M0 -40h40v14H14z',wh,'stroke="#C5CDD6" stroke-width="2"'),[60,42],200);
 D('gauze',()=>r(-22,-30,44,30,3,wh,'stroke="#C5CDD6" stroke-width="2"')+l('M-22 -20h44M-22 -10h44M-8 -30V0M8 -30V0','#DDE3E9',1.6),[44,30],200);
