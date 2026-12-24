@@ -26,6 +26,8 @@ const areas=()=>FIELDS.filter(f=>ctx.sets.some(s=>f[1].includes(ar(s)))).map(f=>
 const curArea=()=>areas().includes(st.area)?st.area:'';
 const inA=(s,a)=>!a||FIELDS.find(f=>f[0]===a)[1].includes(ar(s));
 const rank=n=>{const i=ORDER.indexOf(n);return i<0?99:i};
+/* 학생도 보는 화면이라 이름을 부드럽게 */
+const nm=x=>x==='생명존중 및 자살예방'?'생명존중교육':x;
 const subs=a=>[...new Set(ctx.sets.filter(s=>inA(s,a)).map(s=>s.sub))].sort((x,y)=>rank(x)-rank(y));
 /* 같은 칸에 묶음이 여럿이어도 빠지지 않게 배열로 */
 const at=(sub,g)=>ctx.sets.filter(s=>inA(s,wide()?curArea():'')&&s.sub===sub&&(!g||+s.grade===g)).sort((a,b)=>a.grade-b.grade);
@@ -56,7 +58,7 @@ function mark(t,res){const {esc}=ctx,sp=[];res.forEach(x=>{const m=x.exec(t);if(
 
 /* ---- 차시 한 줄 ---- */
 function row(s,l,i,res,showSub){const {esc}=ctx,m=t=>res?mark(t,res):esc(t);
- return `<li><button type="button" class="cm-one${showSub?' cm-f':''}" data-open="${esc(s.id)}" data-les="${i}">${showSub?'':`<i>${i+1}</i>`}<span><b>${m(l.t)}${showSub?` <em>${m(s.sub)} ${i+1}차시</em>`:''}</b><small>${m(l.g||'')}</small></span></button>${l.play?`<a class="cm-stu" href="${play()}play/${sid(s)}.html#${i+1}" target="_blank" rel="noopener" aria-label="${esc(l.t)} 학생용 화면 새 창으로 열기">학생용</a>`:''}</li>`}
+ return `<li><button type="button" class="cm-one${showSub?' cm-f':''}" data-open="${esc(s.id)}" data-les="${i}">${showSub?'':`<i>${i+1}</i>`}<span><b>${m(l.t)}${showSub?` <em>${m(nm(s.sub))} ${i+1}차시</em>`:''}</b><small>${m(l.g||'')}</small></span></button>${l.play?`<a class="cm-stu" href="${play()}play/${sid(s)}.html#${i+1}" target="_blank" rel="noopener" aria-label="${esc(l.t)} 학생용 화면 새 창으로 열기">학생용</a>`:''}</li>`}
 const ul=(l)=>`<ul>${l.join('')}</ul>`;
 const setRows=l=>ul(l.flatMap(s=>s.lessons.map((x,i)=>row(s,x,i))));
 const headBtn=(k,t)=>`<button type="button" class="cm-txt" data-${k}>${t}</button>`;
@@ -66,7 +68,7 @@ function found(r){const {esc}=ctx,{f}=st;
  if(!r.hits.length)return `<div class="cm-h"><h2 role="status">‘${esc(st.q.trim())}’ 수업은 아직 없어요</h2></div><p class="cm-note">더 짧은 낱말로 찾아보세요. ${headBtn('cclear','찾기 지우기')}</p>`;
  const list=r.hits.filter(h=>(!f.g||+h.s.grade===f.g)&&(!f.sub||h.s.sub===f.sub)),show=st.all?list:list.slice(0,MAX),on=f.g||f.sub;
  const used=r.used.filter(u=>u[1]).map(([w,x])=>`‘${esc(x)}’도 함께 찾았어요.`).join(' ');
- return `<div class="cm-h"><h2 role="status">${name}<span>${on?`${f.g?f.g+'학년 ':''}${esc(f.sub)} `:''}${list.length}차시</span></h2>${on?headBtn('call',`모두 ${r.hits.length}차시 보기`):''}</div>${used?`<p class="cm-note">${used}</p>`:''}
+ return `<div class="cm-h"><h2 role="status">${name}<span>${on?`${f.g?f.g+'학년 ':''}${esc(nm(f.sub))} `:''}${list.length}차시</span></h2>${on?headBtn('call',`모두 ${r.hits.length}차시 보기`):''}</div>${used?`<p class="cm-note">${used}</p>`:''}
 ${G.map(g=>g).sort((a,b)=>(a!==mine)-(b!==mine)||a-b).map(g=>{const l=show.filter(h=>+h.s.grade===g);return l.length?`<h3>${g}학년${g===mine?' <span>우리 학년</span>':''}</h3>${ul(l.map(h=>row(h.s,h.l,h.i,r.res,1)))}`:''}).join('')}
 ${list.length>show.length?`<button type="button" class="cm-more" data-cmore>나머지 ${list.length-show.length}차시도 보기</button>`:''}`}
 const tabs=()=>{const A=areas(),a=curArea();const n=x=>total(ctx.sets.filter(s=>+s.grade===mine&&inA(s,x)));return A.length>1?`<div class="cm-tabs" role="group" aria-label="분야">${['',...A].map(x=>`<button type="button" data-carea="${ctx.esc(x)}" aria-pressed="${x===a}">${ctx.esc(x||'모두')}<small>${n(x)}</small></button>`).join('')}</div>`:''};
@@ -75,10 +77,10 @@ function gtabs(r){const f=st.f,c=g=>r.hits.filter(h=>+h.s.grade===g).length;
 const art=s=>{const p=s.lessons[0].play;return `<span class="cm-art" aria-hidden="true">${p?ctx.artOf(p.hero):''}</span>`};
 function trow(s,l,i){const {esc}=ctx,on=st.last===s.id+'|'+i;
  return `<li${on?' class="cm-last"':''}><button type="button" class="cm-t" data-open="${esc(s.id)}" data-les="${i}"><i>${i+1}</i><span>${esc(l.t)}</span></button>${l.play?`<a class="cm-s" href="${play()}play/${sid(s)}.html#${i+1}" target="_blank" rel="noopener" aria-label="${esc(l.t)} 학생용 화면 새 창으로 열기">학생용</a>`:''}</li>`}
-const toc=()=>`<div class="cm-toc">${subs(curArea()).map(sub=>{const l=at(sub,mine);return l.length?`<section class="cm-area"><h2>${art(l[0])}<span>${ctx.esc(sub)}</span><small>${total(l)}차시</small></h2>${l.map(s=>`<ol style="--r:${Math.ceil(s.lessons.length/2)}">${s.lessons.map((x,i)=>trow(s,x,i)).join('')}</ol>`).join('')}</section>`:''}).join('')||'<p class="cm-note">이 학년 자료는 아직 없어요.</p>'}</div>`;
+const toc=()=>`<div class="cm-toc">${subs(curArea()).map(sub=>{const l=at(sub,mine);return l.length?`<section class="cm-area"><h2>${art(l[0])}<span>${ctx.esc(nm(sub))}</span><small>${total(l)}차시</small></h2>${l.map(s=>`<ol style="--r:${Math.ceil(s.lessons.length/2)}">${s.lessons.map((x,i)=>trow(s,x,i)).join('')}</ol>`).join('')}</section>`:''}).join('')||'<p class="cm-note">이 학년 자료는 아직 없어요.</p>'}</div>`;
 function phone(r){const {esc}=ctx,o=sel();
  if(r)return `${r.g||!r.hits.length?'':gtabs(r)}<div class="cm-list">${found(r)}</div>`;
- return `${gtabs()}<div class="cm-acc">${subs('').map(sub=>{const l=at(sub,mine),op=o.sub===sub&&l.length;return `<div class="cm-sec${op?' cm-o':''}"><button type="button" class="cm-row" data-cc="${mine}|${esc(sub)}" aria-expanded="${!!op}" ${l.length?'':'disabled'}>${l.length?art(l[0]):''}<b>${esc(sub)}</b><span>${l.length?total(l)+'차시':'준비 중'}</span>${I(IC.down,20)}</button>${op?setRows(l):''}</div>`}).join('')}</div>`}
+ return `${gtabs()}<div class="cm-acc">${subs('').map(sub=>{const l=at(sub,mine),op=o.sub===sub&&l.length;return `<div class="cm-sec${op?' cm-o':''}"><button type="button" class="cm-row" data-cc="${mine}|${esc(sub)}" aria-expanded="${!!op}" ${l.length?'':'disabled'}>${l.length?art(l[0]):''}<b>${esc(nm(sub))}</b><span>${l.length?total(l)+'차시':'준비 중'}</span>${I(IC.down,20)}</button>${op?setRows(l):''}</div>`}).join('')}</div>`}
 function below(){const r=search(st.q);if(!wide())return phone(r);
  return r?`${r.g||!r.hits.length?'':gtabs(r)}<div class="cm-two"><div class="cm-list">${found(r)}</div><figure class="cm-pv" aria-hidden="true"></figure></div>`:gtabs()+tabs()+toc()}
 
@@ -86,7 +88,7 @@ function below(){const r=search(st.q);if(!wide())return phone(r);
 let pvKey='';
 function preview(b){const p=document.querySelector('.cm-pv');if(!p)return;b=b||document.querySelector('.cm-list .cm-one');if(!b){p.innerHTML='';pvKey='';return}
  const k=b.dataset.open+'|'+b.dataset.les;if(k===pvKey&&p.firstChild)return;const s=ctx.sets.find(x=>x.id===b.dataset.open),l=s&&s.lessons[+b.dataset.les];if(!l||!l.play||!l.play.hero){p.innerHTML='';return}
- pvKey=k;p.innerHTML=ctx.artOf(l.play.hero)+`<figcaption>${s.grade}학년 ${ctx.esc(s.sub)} ${+b.dataset.les+1}차시</figcaption>`}
+ pvKey=k;p.innerHTML=ctx.artOf(l.play.hero)+`<figcaption>${s.grade}학년 ${ctx.esc(nm(s.sub))} ${+b.dataset.les+1}차시</figcaption>`}
 const $=q=>document.querySelector(q);
 function draw(keep){const b=$('#cmBelow');if(!b)return;const k=keep&&`[data-${keep[0]}="${CSS.escape(keep[1])}"]`,e0=k&&b.querySelector(k),y0=e0&&e0.getBoundingClientRect().top;
  b.innerHTML=below();pvKey='';preview();save();const e1=k&&b.querySelector(k);if(!e1)return;e1.focus({preventScroll:true});
