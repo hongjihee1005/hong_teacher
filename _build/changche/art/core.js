@@ -49,6 +49,7 @@ const POSE={
  duck:[[-17,-92],[17,-92],[-14,0],[14,0],0,0,0,24],
  low:[[2,-76],[24,-26],[-17,0],[15,0],26,5,2,14],
  kneel:[[-14,-38],[26,-38],[-14,0],[12,0],8,2,0,20],
+ elbow:[[-21,-32],[-13,-77],[-8,0],[8,0]],/* 옷소매(팔꿈치 안쪽)로 입 가리기 */
  cover:[[-3,-76],[3,-76],[-8,0],[8,0]],
  think:[[-13,-42],[9,-73],[-8,0],[8,0],0,-1,0],
  call:[[-21,-32],[21,-84],[-8,0],[8,0]],
@@ -110,8 +111,8 @@ function person(who,arg,opt){const W=WHO[who];const [pf,...acc]=String(arg||'sta
   +(has('lifevest')?p(`M-15 ${sh-6}L-3 ${sh-6}V${hip}H-16zM15 ${sh-6}L3 ${sh-6}V${hip}H16z`,'#F2602B')+l(`M-15 ${sh+9}h30M-15 ${sh+19}h30`,'#24303F',2.4):'')
   +(has('belt')?l(`M-12 ${sh-2}L13 ${hip-2}`,'#24303F',4.5)+l(`M-14 ${hip}H14`,'#24303F',4):'')+(has('apron')?r(-9,sh+6,18,hip-sh+4,4,'#fff','opacity=".9"'):'')
   +(has('bag')?l(`M-10 ${sh-4}v18M10 ${sh-4}v18`,'#3D7EA6',4):'')+(has('hanbok')?p(`M-14 ${sh+12}Q0 ${sh+7} 14 ${sh+12}L${wc?18:23} ${wc?hip+8:-7}Q0 ${wc?hip+13:-2} -${wc?18:23} ${wc?hip+8:-7}z`,['girl','girl2','girl3','mom','grandma','woman','teacher'].includes(who)?'#D9486E':'#3F6FB0')+l(`M0 ${sh-6}l-5 12M0 ${sh-6}l5 12`,'#fff',3)+l(`M2 ${sh+5}q8 4 6 20`,'#C23A56',3):'')+(has('swim')?p(`M-13 ${sh-4}Q0 ${sh+6} 13 ${sh-4}L14 ${hip+3}Q0 ${hip+7} -14 ${hip+3}z`,'#3D9BC9'):'');
- const arms=[0,1].map(i=>{const s=i?1:-1,[x,y]=hands[i],cx=(s*13+x)/2+s*(Math.abs(x)<18?9:3);return l(`M${s*12} ${sh}Q${f1(cx)} ${f1((sh+y)/2+(y<sh?0:4))} ${x} ${y}`,has('swim')?sk:tp==='#fff'||tp==='#FFFFFF'?'#E3E8EE':shade(tp,-14),8)+c(x,y,has('gloves')?6.4:pose==='stop'&&i?6.6:4.9,has('gloves')?(tp==='#fff'||tp==='#FFFFFF'?'#2F6FB0':'#1F4E8C'):sk)+(has('pads')?c(cx,(sh+y)/2+3,4.6,'#4B5563'):'')});
- const H=hair(hs,hc);const fk=fc||({fall:'oops',trip:'oops',duck:'worry',low:'worry',hurt:'hurt',belly:'hurt',head:'hurt',cold:'worry',cheer:'happy',throat:'hurt',no:'angry',cover:'worry',think:'calm',selfhug:'calm',listen:'smile',lie:'sleep'}[pose]||'smile');
+ const arms=[0,1].map(i=>{const s=i?1:-1,[x,y]=hands[i];if(i&&pose==='elbow'){const k=shade(tp==='#fff'||tp==='#FFFFFF'?'#E3E8EE':tp,-14);return c(x,y,4.9,sk)+l(`M12 ${sh}L25 ${sh-6}L-7 ${y}`,k,11)}const cx=(s*13+x)/2+s*(Math.abs(x)<18?9:3);return l(`M${s*12} ${sh}Q${f1(cx)} ${f1((sh+y)/2+(y<sh?0:4))} ${x} ${y}`,has('swim')?sk:tp==='#fff'||tp==='#FFFFFF'?'#E3E8EE':shade(tp,-14),8)+c(x,y,has('gloves')?6.4:pose==='stop'&&i?6.6:4.9,has('gloves')?(tp==='#fff'||tp==='#FFFFFF'?'#2F6FB0':'#1F4E8C'):sk)+(has('pads')?c(cx,(sh+y)/2+3,4.6,'#4B5563'):'')});
+ const H=hair(hs,hc);const fk=fc||({fall:'oops',trip:'oops',duck:'worry',low:'worry',hurt:'hurt',belly:'hurt',head:'hurt',cold:'worry',cheer:'happy',throat:'hurt',no:'angry',cover:'worry',elbow:'calm',think:'calm',selfhug:'calm',listen:'smile',lie:'sleep'}[pose]||'smile');
  const headG=`<g transform="translate(${hx} ${hd})${baby?' scale(1.18)':''}">`+H.back+c(-21,1,4,sk)+c(21,1,4,sk)+c(0,0,21,sk)+face(fk)+H.front
   +(has('helmet')?p('M-24 -4C-26 -34 26 -34 24 -4Q0 -12 -24 -4z','#3D7EA6')+l('M-8 -25L-10 -10M8 -25L10 -10','#fff',2.4)+l('M-20 -4Q-16 18 0 21Q16 18 20 -4','#33394A',1.8):'')
   +(has('hardhat')?p('M-23 -6C-24 -34 24 -34 23 -6z','#F7C531')+p('M-27 -6q27 -8 54 0q-27 6 -54 0z','#DDA515'):'')
@@ -132,7 +133,7 @@ function person(who,arg,opt){const W=WHO[who];const [pf,...acc]=String(arg||'sta
  const itN=acc.find(a=>a.startsWith('=')),it=itN?itN.slice(1):null;let held='';
  if(it){const [n,v]=it.split('_');const d=PROP[n];if(!d)throw new Error('손에 들 것 없음: '+n);const two=['hold','belly','cold'].includes(pose),X=two?0:hands[1][0]+(pose==='call'?1:3),Y=two?hands[1][1]:hands[1][1],b=d.b||[40,40],k=Math.min(d.h||1,30/Math.max(b[0],b[1]*.86));held=g(X,Y+b[1]*k/2,f1(k*10)/10||.3,d.f(v||''))}
  const wcB=wc?l(`M-20 ${sh+2}V${hip+8}H12L22 -5H32`,'#5C6B7E',4.5)+r(-24,sh,7,30,3,'#3D7EA6'):'',wcF=wc?c(-7,-19,19,'none','stroke="#33394A" stroke-width="4"')+c(-7,-19,3,INK)+l('M-7 -36v34M-24 -19h34','#8E9BA8',1.4)+c(24,-5,5.5,'none','stroke="#33394A" stroke-width="3"'):'',cn=has('cane')?l(`M${hands[1][0]} ${hands[1][1]-8}L${hands[1][0]+20} -1`,'#8E9BA8',5.6)+l(`M${hands[1][0]} ${hands[1][1]-8}L${hands[1][0]+20} -1`,'#fff',4)+l(`M${hands[1][0]+15} -9L${hands[1][0]+20} -1`,'#E2574C',4.4):'';
- const back=['up','cheer','head','ear','duck','call','pointup','stretch','cover','throat','think','low'].includes(pose);
+ const back=['up','cheer','head','ear','duck','call','pointup','stretch','cover','elbow','throat','think','low'].includes(pose);
  const core=wcB+legs+cast+blood+(back?body+over+sling+headG+arms.join(''):arms[0]+(['hold','belly','cold','selfhug','no','bow'].includes(pose)?'':arms[1])+body+over+sling+headG+(['hold','belly','cold','selfhug','no','bow'].includes(pose)?arms[0]+arms[1]:''))+(back?'':'')+red+hb+held+wcF+cn;
  let tr='';if(pose==='lie')tr=`transform="translate(-52 -12) rotate(90) translate(0 0)"`;else if(lean)tr=`transform="rotate(${lean} 0 ${pose==='fall'?-30:-4})"`;
  const an={wave:'an-wave',run:'an-run',walk:'an-walk',cheer:'an-hop',cold:'an-shake',up:'an-hop'}[pose]||(pose==='lie'?'':'an-breath');
