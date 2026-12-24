@@ -12,6 +12,7 @@ PAGES = {
                                key='hj-eduprog-tab', ph='체스, 독서, 안전', path=r'\/project\/(index\.html)?$'),
     'common/index.html': dict(fav=['study/index.html', '../project/daily/index.html', 'arith/index.html', 'dictation/index.html', 'hanja/index.html', 'steps/index.html'],
                               key='hj-basic-tab', ph='한자, 받아쓰기, 음악', path=r'\/common\/(index\.html)?$'),
+    'break/index.html': dict(fav=[], key='hj-break-tab', ph='미로, 오목, 스도쿠', path=r'\/break\/(index\.html)?$'),
 }
 def main():
     for f, c in PAGES.items():
