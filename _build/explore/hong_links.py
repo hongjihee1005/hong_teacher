@@ -135,6 +135,20 @@ L = {
 }
 
 
+# 만들기 공방(gradeN/science/make/) 바로 가기: 차시 키 → {단계 이름: (파일, 이름)}
+MAKE = {
+ 'sci31-u1-l910': {'해 보기': ('mobile', '나를 소개하는 모빌')},
+ 'sci32-u3-l67': {'물·책상 실험': ('phone', '실 전화기')},
+ 'sci41-u1-l89': {'설계도 그리기': ('magnet', '자석을 이용한 장치')},
+ 'sci41-u2-l89': {'장치 만들기': ('water', '물을 얻는 장치')},
+ 'sci42-u1-l56': {'모형 만들기': ('planet', '태양계 행성 모형')},
+ 'sci42-u3-l910': {'장치 만들기·시험': ('gas', '기체로 움직이는 장치')},
+ 'sci51-u2-l89': {'장치 만들기·시험': ('light', '거울과 렌즈 장치')},
+ 'sci52-u3-l1011': {'만들고 확인하기': ('heat', '온도를 오래 유지하는 장치')},
+ 'sci61-u4-l89': {'체험 장치 만들기': ('earth', '지구의 운동 체험관')},
+}
+
+
 def names(g, f):
     """그 실험관 원본 data.js에서 {실험 id: 이름}"""
     d = SRC[g].get(f)
@@ -163,15 +177,19 @@ def apply(lessons):
     """빌드 도우미: LESSONS 목록의 lab 단계에 ex를 넣음"""
     for Ls in lessons:
         m = get(Ls['lessonKey'])
+        mk = MAKE.get(Ls['lessonKey'], {})
         for s in Ls['steps']:
             if s.get('k') == 'lab' and s['t'] in m:
                 s['ex'] = m[s['t']]
+            if s['t'] in mk:
+                s['mk'] = {'href': '../make/%s.html' % mk[s['t']][0], 'n': mk[s['t']][1]}
 
 
 if __name__ == '__main__' and sys.argv[1:2] == ['check']:
     import glob, importlib.util
     bad = 0
     seen = set()
+    mseen = set()
     for f in glob.glob(os.path.join(ROOT, 'grade[3-6]/science/_build*/lessons*_u*.py')):
         if '_build_tb' in f:
             continue
@@ -181,6 +199,10 @@ if __name__ == '__main__' and sys.argv[1:2] == ['check']:
         sp.loader.exec_module(M)
         for Ls in M.LESSONS:
             k = Ls['lessonKey']
+            for t, (f, n) in MAKE.get(k, {}).items():
+                mseen.add(k)
+                if t not in {s['t'] for s in Ls['steps'] if s.get('k') in ('lab', 'task')} or not os.path.exists(os.path.join(ROOT, 'grade%s/science/make/%s.html' % (k[3], f))):
+                    print('[문제] 만들기 공방', k, t, f); bad += 1
             if k not in L:
                 continue
             seen.add(k)

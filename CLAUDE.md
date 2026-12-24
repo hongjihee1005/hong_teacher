@@ -216,6 +216,13 @@ grade1/ … grade6/
 - 주소 끝 `#e3`(생물의 한살이는 `#seed-water`·`#kale-water`)이면 덮개 `content.js`가 실험관 첫 화면의 `[data-pick]` 단추를 눌러 그 실험을 엶(다른 실험 중이면 '실험 고르기'를 먼저 누름, hashchange도).
 - 홍지희 버전 실험 단계 이름을 바꾸거나 실험관 실험 차례를 바꾸면 표를 고치고 `python3 _build/explore/hong_links.py check`(단계·실험관·실험 id가 모두 있는지).
 
+### 과학 만들기 공방 (`gradeN/science/make/`, 2026-12-24)
+
+- 선생님 요청 '실험관 말고 만들기는 따로'. 교실에서 **진짜 재료로 만들 때 옆에 띄워 놓고 보는** 안내 앱. 과학방 카드 '만들기 공방' → 메뉴 `make/index.html`(손으로 고치는 메뉴, `apply_theme.py`) → 아홉 가지: 3학년 `mobile`(모빌)·`phone`(실 전화기) · 4학년 `magnet`·`water`·`planet`·`gas` · 5학년 `light`·`heat` · 6학년 `earth`. 흐름은 고르기 → 계획하기 → 만들기(한 단계씩 입체) → 시험하고 고치기 → 작품 카드(A4 1쪽), 인쇄물 '만드는 방법'. 기록 `hj-g<학년><이름>make-v1`.
+- **HTML 직접 고치지 말 것.** 원본 `_build/make/g<학년><이름>/`(글 `src/data.js`·입체 `scene.js`·평면 `flat.js`), 공용 틀 `_build/make/common/`(쓰는 법·완료 기준 `README.md`, 점검 `test/walk.js`). 공용 틀을 고치면 아홉 곳을 모두 다시 빌드. `python3 -B _build/make/g4water/build.py && python3 _build/theme/apply_content_theme.py grade4/science/make/water.html`(자동 보완 `run_all.py`에도 들어 있음). 새 만들기는 메뉴 카드·과학방 카드 글·`run_all.py`도 고칠 것.
+- 차시에서 바로 가기: 홍지희 버전은 `_build/explore/hong_links.py`의 `MAKE`(단계 아래 '🛠️ 만들기 공방에서 만드는 차례 보기', 엔진 `engine_science.js`의 `/*hj-mklink*/`), 교과서 버전은 원본의 단계 이름표 옆 `a.mk-go`(3-1 `u1-7.html`은 원본이 없어 HTML에 직접).
+- 시험 결과는 화면이 정하지 않고 학생이 진짜 작품을 보고 적음. 지도서에 없는 것은 '(이 자료)'와 선생님 안내에 밝힘. 3학년 두 가지는 지도서 원본이 아니라 저장소 교사 안내와 대조함. 실제 재료로 만들어 보지는 못함. 사람·손·얼굴 모형은 넣지 말 것.
+
 ### 3-1 사회 홍지희 버전 프로젝트 판 (2026-10-02)
 
 - `grade3/social/sem1-hong/u1-l11 ~ u1-l2021`(주제 2) 8쪽에 '우리 동네를 더 살기 좋은 곳으로' 프로젝트 판이 들어 있습니다. 첫 화면 카드와 진행 화면 '프로젝트 판' 단추로 열고, 차시마다 한 칸(①~⑧)을 채웁니다. 저장은 그 기기 localStorage(`hj-soc31-proj-v1`).
