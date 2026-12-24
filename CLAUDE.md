@@ -49,7 +49,7 @@ GitHub Pages로 게시되는 정적 사이트입니다. 학생이 주소를 열�
 - `_build/split/export.py`가 게시할 때 링크를 바꿈: 새 사이트 쪽의 `../…`는 원래 사이트 주소로, 원래 사이트의 링크는 새 주소로, 옛 주소에는 `?…#…`까지 넘기는 안내 쪽, 없는 주소는 `404.html`이 다른 사이트로. **옮긴 폴더의 HTML을 `hong_teacher2` 주소로 직접 고치지 말 것.** `main` 모드는 파일을 지우므로 작업 폴더에서 돌리지 말 것.
 - 원래 사이트 게시 `.github/workflows/pages.yml`(Settings → Pages → Source가 'GitHub Actions'일 때만 움직임, 'Deploy from a branch'로 되돌리면 예전처럼 전부 게시), 둘째 사이트 `hong_teacher2`의 `sync.yml`(원본 `_build/split/repo/`, 한 시간마다 — 바로 하려면 그 저장소 Actions → Run workflow). 새 파일은 둘째 사이트에 최대 한 시간 늦게 나옴.
 - **2026-12-24 두 저장소 모두 Pages 설정을 'GitHub Actions'로 바꿔 시작함.** GitHub는 같은 커밋을 두 번 게시하지 않음(작업은 '성공'인데 화면은 그대로) — 다시 게시하려면 새 커밋이 있어야 함.
-- **2단계(2026-12-24 선생님 요청, 진행 중): `grade4/`·`grade5/`·`grade6/`(0.47GB)는 셋째 사이트 `hong_teacher3`(원본 `_build/split/repo3/`).** `export.py`의 `SITES`에 폴더, `LIVE`에 이미 열린 사이트 이름 — 새 사이트가 열린 것을 확인한 뒤 `LIVE` 기본값에 `hong_teacher3`를 넣어야 원래 사이트에서 빠짐(그때 `_build`도 게시에서 뺌 → 약 0.9GB). 사이트를 더하면 `SITES`·그 저장소 `sync.yml`의 폴더 목록을 함께 고칠 것.
+- **2단계(2026-12-24 선생님 요청, 시작함): `grade4/`·`grade5/`·`grade6/`(0.47GB)는 셋째 사이트 `https://hongjihee1005.github.io/hong_teacher3/`(원본 `_build/split/repo3/`).** `export.py`의 `SITES`에 폴더, `LIVE`에 이미 열린 사이트 이름(넣어야 원래 사이트에서 빠짐 — 새 사이트를 더할 때는 열린 것을 확인한 뒤에 넣을 것). `_build`는 이제 게시하지 않음(`SKIP` — 저장소에는 그대로) → 원래 사이트 약 0.9GB. 사이트를 더하면 `SITES`·그 저장소 `sync.yml`의 폴더 목록을 함께 고칠 것.
 
 ## 폴더 구조
 

@@ -16,7 +16,7 @@ SITES = {
     'hong_teacher3': ('grade4', 'grade5', 'grade6'),
 }
 # 새 사이트가 실제로 열린 것을 확인한 뒤에 여기에 이름을 넣는다(넣어야 원래 사이트에서 빠지고 링크가 그쪽으로 감)
-LIVE = tuple(x for x in os.environ.get('SPLIT_LIVE', 'hong_teacher2').split(',') if x)
+LIVE = tuple(x for x in os.environ.get('SPLIT_LIVE', 'hong_teacher2,hong_teacher3').split(',') if x)
 # 게시하지 않는 폴더(제작용 원본)
 SKIP = ('_build',) if 'hong_teacher3' in LIVE else ()
 ROOT_JS = "root=location.origin+(i>=0?location.pathname.slice(0,i+13):'')+'/'"
