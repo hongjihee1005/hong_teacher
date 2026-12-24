@@ -171,6 +171,11 @@ label.f{margin:20px 0 8px}.cert{padding:36px 30px 30px}.cert h3{line-height:1.3}
 /* 강조: 핵심 낱말 형광펜 · 할 일 파랑 · 위험하거나 하지 말 일 빨강 (PPT와 같은 뜻) */
 .fb .em,.sl .em{display:inline;font-size:inherit;font-weight:700;-webkit-text-stroke:.015em currentColor}.em.go,.fb .em.go{color:#0F559F}.em.no,.fb .em.no{color:#B3261A}.fb .em.hl,.sl .em.hl{color:#141922;background:linear-gradient(transparent 52%,#FFE27A 52% 94%,transparent 94%)}
 @media(prefers-color-scheme:dark){.fb .em.go,.sl .em.go{color:#93D3FF}.fb .em.no,.sl .em.no{color:#FFA598}.fb .em.hl,.sl .em.hl{color:#FFDF6B;background:none}}
+/* 고르는 칸은 칸마다 옅은 바탕 + 색 동그라미 번호(PPT의 CT·CH와 같은 색). 초록·빨강은 맞음·틀림에만 */
+.ch button i{border-radius:50%}
+@media(prefers-color-scheme:light){.ch button:not(.good):not(.bad){border-color:transparent;background:var(--ct);box-shadow:0 2px 6px rgba(20,24,34,.08)}.ch button:not(.good):not(.bad) i{background:var(--cn);color:#fff}
+.ch button:nth-child(4n+1){--ct:#DEEBF4;--cn:#2C6A93}.ch button:nth-child(4n+2){--ct:#FAECCB;--cn:#94660C}.ch button:nth-child(4n+3){--ct:#F1E1EC;--cn:#8F4268}.ch button:nth-child(4n+4){--ct:#E5E5F6;--cn:#4A4F9C}
+.ch button:hover:not(:disabled):not(.good):not(.bad){border-color:var(--cn);background:var(--ct)}}
 
 :root{--ac:#7C6614;--tf:'Gowun Dodum';--tw:700;--tk:1.04}</style>
 </head>
