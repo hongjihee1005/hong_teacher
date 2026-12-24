@@ -6,7 +6,7 @@
 <title>태양계 행성 모형 만들기 · 만들기 공방 · 4학년 과학 · 초등교사 홍지희</title>
 <meta name="description" content="4학년 2학기 과학 1단원: 점토, 탁구공, 풍선으로 태양계 행성 모형을 만들 때 옆에 띄워 놓고 보는 만들기 안내">
 <style>
-/* 만들기 공방 · 태양계 행성 모형. 탐구 실험관 '실험 무대'와 같은 짜임(장면이 화면 가득 + 위 제목 + 아래 흰 받침), 작업대는 밝은 나무 */
+/* 만들기 공방 공용 화면. 탐구 실험관 '실험 무대'와 같은 짜임(장면이 화면 가득 + 위 제목 + 아래 흰 받침), 작업대는 밝은 나무 */
 :root{--gb:#F1E9DB;--gp:#FFFFFF;--gi:#1B2230;--gs:#505866;--gl:#E4DFD4;--gl2:#C6BFB0;--gn:#0F1C33;--gn2:#1B2A45;--gon:#E9EEF6;--ga:#1F8060;--gai:#1A6E52;--gas:#E6F2EC;--goa:#FFFFFF;--gw:#8A4B00;--gwall:#F1E9DB;--gdesk:#E8CDA1;--gt:#1B2230;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gb:#2A2622;--gp:#1A2029;--gi:#EBEEF3;--gs:#B3BBC8;--gl:#313B49;--gl2:#4C586A;--gn:#0A1322;--ga:#5CC499;--gai:#7BD6AE;--gas:#17322B;--goa:#06231A;--gw:#FFD08A;--gwall:#38322C;--gdesk:#71593F;--gt:#FFFFFF;color-scheme:dark}}
 :root[data-theme="dark"]{--gb:#2A2622;--gp:#1A2029;--gi:#EBEEF3;--gs:#B3BBC8;--gl:#313B49;--gl2:#4C586A;--gn:#0A1322;--ga:#5CC499;--gai:#7BD6AE;--gas:#17322B;--goa:#06231A;--gw:#FFD08A;--gwall:#38322C;--gdesk:#71593F;--gt:#FFFFFF;color-scheme:dark}
@@ -138,9 +138,6 @@ html.gg-full #hj-home{display:none}
  .pr-how ol{flex:1;min-height:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:3mm 6mm}
  .pr-how li{display:flex;flex-direction:column;min-height:0;border-bottom:.2mm solid #C9C3B6;padding-bottom:1.5mm}.pr-how h2{margin:0;font-size:12.5pt;display:flex;align-items:center;gap:2mm}.pr-how h2 i{font-style:normal;display:grid;place-items:center;width:6.5mm;height:6.5mm;border-radius:1.5mm;background:#1F8060;color:#fff!important;font-size:11pt}
  .pr-pic{flex:1;min-height:0;display:flex;justify-content:center}.pr-pic svg{height:100%;width:100%}.pr-how li p{margin:.4mm 0 0;font-size:10.5pt;font-weight:600;line-height:1.35}.pr-how li .pr-c{font-size:9.3pt;font-weight:500;color:#5A3A08!important}.pr-memo .pr-ln{margin-top:1mm}
- .pr-ring{width:186mm;height:186mm;flex:none;display:block}#ggPr svg .k{fill:none;stroke:#1B2230;stroke-width:.55}#ggPr svg .q{fill:none;stroke:#1B2230;stroke-width:.3;stroke-dasharray:2 1.4}#ggPr svg .g{fill:none;stroke:#B9A27C;stroke-width:.25}
- .pr-ring text,.pr-rule text{font-size:2.9px;text-anchor:middle;fill:#444;font-weight:600}#ggPr svg .b{font-weight:800;fill:#1B2230}
- .pr-rg header{margin-bottom:2mm!important}.pr-rf{display:grid;grid-template-columns:62mm 1fr;gap:6mm;margin-top:3mm;font-size:10pt}.pr-rule{width:54mm;height:10mm;display:block}.pr-rf p{margin:1mm 0 0}.pr-rf ol{margin:0;padding-left:5mm}.pr-rf li{margin-bottom:.8mm}
  .pr-who{display:flex;align-items:flex-end;gap:3mm;font-size:12pt}.pr-who u{display:block;min-width:52mm;text-decoration:none;border-bottom:.3mm solid #555;min-height:7mm;text-align:center;font-weight:700}
  .pr-ph{flex:0 0 116mm;border:.4mm solid #8B8B8B;border-radius:2mm;display:grid;place-items:center;overflow:hidden;color:#777!important}.pr-ph img{width:100%;height:116mm;object-fit:contain}.pr-ph span{align-self:end;padding-bottom:3mm;font-size:10pt}
  .pr-f{display:flex;flex-direction:column;margin-top:4mm;flex:1}.pr-f:nth-of-type(2){flex:0 0 17mm}.pr-f>b{font-size:12pt}.pr-f p{margin:1mm 0 0;font-size:12.5pt;line-height:1.6}
@@ -150,6 +147,14 @@ html.gg-full #hj-home{display:none}
 .gg-3on .gg-flat,.gg-3on .gg-flat *{pointer-events:none!important}
 .gg-dlg label,dialog label{gap:.6rem}dialog label input{margin:0 .45rem}
 .gg-scene:not(.gg-3on)::before{display:none!important}
+@media print{.pr-draw{flex:2;border:.25mm solid #C9C3B6;border-radius:1.5mm;margin:1mm 0}}
+.gg-pe{font-size:1.15rem;font-weight:700;color:#6B5F4A}
+/* 토성 고리 도안 인쇄 */
+@media print{
+ .pr-ring{width:186mm;height:186mm;flex:none;display:block}#ggPr svg .k{fill:none;stroke:#1B2230;stroke-width:.55}#ggPr svg .q{fill:none;stroke:#1B2230;stroke-width:.3;stroke-dasharray:2 1.4}#ggPr svg .g{fill:none;stroke:#B9A27C;stroke-width:.25}
+ .pr-ring text,.pr-rule text{font-size:2.9px;text-anchor:middle;fill:#444;font-weight:600}#ggPr svg .b{font-weight:800;fill:#1B2230}
+ .pr-rg header{margin-bottom:2mm!important}.pr-rf{display:grid;grid-template-columns:62mm 1fr;gap:6mm;margin-top:3mm;font-size:10pt}.pr-rule{width:54mm;height:10mm;display:block}.pr-rf p{margin:1mm 0 0}.pr-rf ol{margin:0;padding-left:5mm}.pr-rf li{margin-bottom:.8mm}
+}
 
 </style>
 <style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style>
@@ -2610,9 +2615,9 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
   <button class="gg-hb" type="button" data-menu="ggTeach" aria-label="선생님" title="선생님" aria-expanded="false"><svg class="gg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>선생님</span></button>
   <div class="gg-pop" id="ggPrint" hidden>
    <h2>인쇄물 (A4 1쪽)</h2>
-   <button type="button" class="gg-pi" id="ggPmHow">만드는 방법 한 장<small>고른 행성의 차례와 그림</small></button>
-   <button type="button" class="gg-pi" id="ggPmRing">토성 고리 도안<small>풍선 지름에 맞춘 실제 크기</small></button>
-   <button type="button" class="gg-pi" id="ggPmCard">작품 카드<small>사진이나 그림을 붙이는 전시 카드</small></button>
+   <button type="button" class="gg-pi" data-pr="how">만드는 방법 한 장<small>고른 행성의 차례와 그림</small></button>
+   <button type="button" class="gg-pi" data-pr="ring">토성 고리 도안<small>풍선 지름에 맞춘 실제 크기</small></button>
+   <button type="button" class="gg-pi" data-pr="card">작품 카드<small>사진이나 그림을 붙이는 전시 카드</small></button>
   </div>
   <div class="gg-pop" id="ggTeach" hidden>
    <h2>선생님 안내</h2>
@@ -2633,8 +2638,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
   <section class="gg-cardw" id="ggCard" hidden></section>
  </main>
  <div class="gg-flash" id="ggFlash" role="status" hidden></div>
- <div class="gg-dlg" id="ggRing" role="dialog" aria-modal="true" aria-labelledby="ggRt" hidden><div><h2 id="ggRt">토성 고리 도안</h2><label class="gg-cm"><span>풍선 지름</span><input type="number" id="ggRd" min="8" max="14" step="0.5" inputmode="decimal"><b>cm</b></label><p id="ggRm">구멍 크기가 다른 고리 세 가지가 한 장에 나와요.</p><div class="r"><button type="button" class="gg-b gg-txt" id="ggRno">닫기</button><button type="button" class="gg-b gg-pri" id="ggRgo">인쇄</button></div></div></div>
-</div>
+ <div class="gg-dlg" id="ggRing" role="dialog" aria-modal="true" aria-labelledby="ggRt" hidden><div><h2 id="ggRt">토성 고리 도안</h2><label class="gg-cm"><span>풍선 지름</span><input type="number" id="ggRd" min="8" max="14" step="0.5" inputmode="decimal"><b>cm</b></label><p id="ggRm">구멍 크기가 다른 고리 세 가지가 한 장에 나와요.</p><div class="r"><button type="button" class="gg-b gg-txt" id="ggRno">닫기</button><button type="button" class="gg-b gg-pri" id="ggRgo">인쇄</button></div></div></div></div>
 <footer class="gg-foot">
  <a class="tolist" href="../index.html">자료 목록으로</a>
  <p><span class="gg-ib">모형은 크기의 차례와 겉모습만 나타낸 것이에요.</span> <span class="gg-ib">실제 행성의 크기와는 달라요.</span></p>
@@ -2646,6 +2650,13 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <script>
 (function(){'use strict';
 if(location.protocol==='file:'||/github\.io$|^localhost$|^127\./.test(location.hostname))document.documentElement.classList.add('gg-local');
+/* 만들기 공방 공용: 짧은 도우미 */
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[].slice.call((r||document).querySelectorAll(s));
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const jo=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
+const rnd=(i,k)=>{const x=Math.sin(i*127.1+(k||0)*311.7)*43758.5453;return x-Math.floor(x)};
+
 /* 만들기 공방 · 태양계 행성 모형 — 내용(글·차례·준비물). 근거: 4-2 과학 지도서 131·133·138~143쪽, 표시 src:1 = 이 자료에서 더한 요령 */
 const ORDER=['ju','sa','ur','ne','ea','ve','ma','me'];           /* 크기가 큰 차례 */
 const PL={
@@ -2683,7 +2694,9 @@ const COL={
  ur:{pen:['#5FC3BE','#EAF7F5'],body:'#74CDC8'},
  ne:{pen:['#2A5BD0','#16296F'],body:'#2A5BD0'}
 };
-/* 만드는 차례. k 장면 · d 이렇게 해요 · c 조심해요 · tip 도움말(src:1이면 '이 자료') · L 이 단계에서 칠하는 겹 · v 지금까지 칠한 겹 */
+/* 만드는 차례(칸 뜻은 common/README.md). L 이 단계에서 칠하는 겹 · v 지금까지 칠한 겹 · tool 칠하는 도구 */
+const cmOf=id=>{const v=+(PO(id).cm);return v>=6&&v<=30?v:PL[id].cm};
+const cmBox=()=>'<label class="gg-cm"><span>책상 사이</span><button type="button" data-a="cm" data-v="-1" aria-label="1 cm 줄이기">－</button><input type="number" inputmode="numeric" min="6" max="30" data-f="cm" value="'+cmOf(DB.cur)+'" aria-label="책상 사이의 거리(cm)"><button type="button" data-a="cm" data-v="1" aria-label="1 cm 늘리기">＋</button><b>cm</b></label>';
 const PEN_C='펜이 피부에 닿지 않게 비닐장갑을 껴요.';
 function steps(id){const P=PL[id],A=[];
  if(P.m==='clay'){
@@ -2701,22 +2714,69 @@ function steps(id){const P=PL[id],A=[];
   A.push({id:'sea',k:'paint',t:'바다 칠하기',d:'남은 곳을 파란색으로 칠해 바다를 나타내요.',c:PEN_C,tip:'초록색이 마른 뒤에 칠하면 번지지 않아요.',src:1,L:3,v:3,ms:6000,tool:'pen'});
  }else{
   const g=P.n==='토성'?'고리를 끼울 풍선이에요. ':'';
-  A.push({id:'gap',k:'gap',t:'책상 사이 재기',d:'책상 두 개를 떨어뜨려 놓고, 그 사이를 줄자로 재요.',c:'책상을 옮길 때 부딪히지 않게 해요.',csrc:1,tip:P.n+'은 '+P.cm+' cm쯤이면 알맞아요.',src:1,v:0,ms:3400,cm:1});
-  A.push({id:'air',k:'air',t:'공기 넣기',d:'책상 사이에서 공기를 넣다가 책상에 닿으면 멈춰요.',c:'공기를 무리하게 넣지 않아요. 풍선이 터질 수 있어요.',tip:'책상 사이의 거리가 풍선의 지름이 돼요.',v:0,ms:5200});
+  A.push({id:'gap',k:'gap',s:{cm:cmOf(id),air:0},t:'책상 사이 재기',d:'책상 두 개를 떨어뜨려 놓고, 그 사이를 줄자로 재요.',c:'책상을 옮길 때 부딪히지 않게 해요.',csrc:1,tip:P.n+'은 '+P.cm+' cm쯤이면 알맞아요.',src:1,v:0,ms:3400,b:cmBox,hx:' · '+cmOf(id)+' cm'});
+  A.push({id:'air',k:'gap',s:{cm:cmOf(id),air:1},t:'공기 넣기',d:'책상 사이에서 공기를 넣다가 책상에 닿으면 멈춰요.',c:'공기를 무리하게 넣지 않아요. 풍선이 터질 수 있어요.',tip:'책상 사이의 거리가 풍선의 지름이 돼요.',v:0,ms:5200});
   A.push({id:'tie',k:'tie',t:'받침에 올리기',d:'입구를 묶고, 종이 띠로 만든 받침에 올려요.',c:'가위를 조심하고, 풍선이 터지지 않게 해요.',tip:'묶은 곳이 아래로 가게 놓으면 가려져요.',src:1,v:0,ms:3200});
   const X={ju:[['흰 줄무늬 그리기','흰색 페인트 마커로 띄엄띄엄 줄무늬를 그려요.','풍선을 천천히 돌리면서 그려요.','mk'],['갈색 줄무늬 그리기','흰 줄무늬 사이를 밝은 갈색으로 칠해요.','줄의 굵기를 조금씩 다르게 해요.','mk']],
    sa:[['색칠하기','연한 갈색 페인트 마커로 전체를 칠해요.','풍선을 천천히 돌리면서 칠해요.','mk']],
    ur:[['색칠하기','청록색 페인트 마커로 전체를 칠해요.','풍선을 천천히 돌리면서 칠해요.','mk'],['희미한 줄무늬 그리기','흰색 페인트 마커로 줄무늬를 가늘고 연하게 그려요.','청록색이 마른 뒤에 그려요.','mk']],
    ne:[['색칠하기','파란색 유성펜으로 전체를 칠해요.','풍선을 천천히 돌리면서 칠해요.','pen'],['동그란 무늬 그리기','남색 유성펜으로 동그란 무늬를 그려요.','파란색이 마른 뒤에 그려요.','pen']]}[id];
   X.forEach((x,i)=>A.push({id:'p'+i,k:'paint',t:x[0],d:x[1],c:PEN_C,tip:x[2],src:1,L:i+1,v:i+1,ms:6000,tool:x[3]}));
-  if(id==='sa'){A.push({id:'ring',k:'ring',t:'고리 오리기',d:'흰 종이에 고리를 그리고 가위로 오려요.',c:'가위를 사용할 때 다치지 않게 조심해요.',tip:'고리 도안을 인쇄해 쓰면 크기가 꼭 맞아요.',src:1,v:1,ms:6000,ringp:1});
+  if(id==='sa'){A.push({id:'ring',k:'ring',t:'고리 오리기',d:'흰 종이에 고리를 그리고 가위로 오려요.',c:'가위를 사용할 때 다치지 않게 조심해요.',tip:'고리 도안을 인쇄해 쓰면 크기가 꼭 맞아요.',src:1,v:1,ms:6000,b:()=>btn('pring',I.print+'<span>고리 도안 인쇄</span>','gg-txt gg-lnk')});
    A.push({id:'fit',k:'fit',t:'고리 끼우기',d:'풍선 가운데까지 고리를 내려 끼워요.',c:'풍선이 터지지 않게 살살 끼워요.',tip:'연한 갈색으로 띠를 그려 넣으면 더 비슷해요.',src:1,v:1,ms:3600})}
  }
  A.push({id:'put',k:'put',t:id==='ea'?'이웃한 모형과 견주기':'지구 모형과 견주기',d:id==='ea'?'지구 모형 옆에 해왕성과 금성을 놓고 크기 차례를 견줘요.':'받침에 올리고, 지구 모형보다 '+(P.sz==='small'?'작은지':'큰지')+' 견줘요.',c:'다 마를 때까지 만지지 않아요.',csrc:1,tip:'먼저 끝냈으면 다른 친구를 도와요.',v:3,ms:3000});
  return A}
 
+const ITEMS={};ORDER.forEach(id=>ITEMS[id]={n:PL[id].n,mk:PL[id].n});
+const WORK={
+ key:'hj-g4planetmake-v1',items:ITEMS,ask:'먼저 만들 행성을 골라요.',thing:'모형',made:'4학년 2학기 과학 · 태양계 행성 모형 만들기 · 초등교사 홍지희',
+ turn:['paint','roll','tie','fit','stand','put'],steps,kit:id=>KIT[id],
+ pickScene:sel=>({k:'line',id:sel,mats:1}),
+ pick(sel){const q=PL[sel];return{t:'어떤 행성을 만들까요?',go:q?q.n+' 만들기':'행성 만들기',b:q?say(q.n,q.f+' '+q.f2)+'<p class="gg-mat">'+MAT[q.m]+(q.m==='clay'?'로':'으로')+' 만들어요.</p>':say('만들 행성을 눌러 골라요','모둠 친구 여덟 명이 하나씩 맡아요. 그림은 크기의 차례만 나타냈어요.')}},
+ plan(id,p){const Q=PL[id];return[
+  ()=>{if(id==='ea'){const ok=p.size==='5';return{t:'지구는 큰 것부터 몇째일까요?',b:one('size',[['3','셋째'],['5','다섯째'],['7','일곱째']])+msg(p.size&&(ok?'맞아요. 지구 모형이 다른 모형의 크기를 정하는 기준이에요.':'목성부터 차례대로 다시 세어 봐요.'),ok),ok,s:{k:'line',id:ok?'ea':''}}}
+   const ok=p.size===Q.sz;return{t:Q.n+' 모형은 지구 모형보다 어떻게 만들까요?',ok,s:{k:'size',pid:id,pick:p.size||'',ok},hit:v=>A.one(v,'size'),
+    b:one('size',[['small','더 작게'],['big','더 크게']])+msg(p.size&&(ok?'맞아요. '+jo(Q.n,'은','는')+' 지구보다 '+(Q.sz==='small'?'작아요.':'커요.')+' 크기의 차례만 맞으면 돼요.':'크기 차례를 떠올려 봐요. 목성, 토성, 천왕성, 해왕성, 지구, 금성, 화성, 수성 차례예요.'),ok)}},
+  ()=>{const ok=p.mat===Q.m;return{t:'무엇으로 '+Q.n+' 모형을 만들까요?',ok,s:{k:'mat',pick:p.mat||'',ok},hit:v=>A.one(v,'mat'),
+    b:one('mat',[['clay','수지 점토'],['ball','탁구공'],['loon','투명한 둥근 풍선']])+msg(p.mat&&(ok?{clay:'좋아요. 점토는 탁구공보다 작게 빚을 수 있어요.',ball:'좋아요. 탁구공을 지구 모형의 크기로 정해요.',loon:'좋아요. 풍선은 탁구공보다 크게 만들 수 있어요.'}[p.mat]:{clay:Q.sz==='big'?'크게 빚으면 점토가 많이 들어요. 다른 재료를 골라요.':'다른 모형의 기준이 될 둥근 공을 골라요.',ball:'탁구공은 지구 모형으로 써요. 다른 재료를 골라요.',loon:Q.sz==='small'?'풍선으로는 지구 모형보다 작게 만들기 어려워요.':'풍선은 큰 행성을 만들 때 써요.'}[p.mat]),ok)}},
+  ()=>({t:Q.n+'의 특징을 무엇으로 나타낼까요?',n:note('','특징',Q.f+(Q.faint?' 희미한 고리도 있지만 사진에서는 잘 보이지 않아요.':'')),ok:(p.surf||[]).length&&has('how'),s:{k:'surf',pick:p.surf||[]},hit:v=>A.many(v,'surf'),
+    b:many('surf',SURF)+line('how','나타낼 방법','무엇으로 어떻게 나타낼지 써요')}),
+  ()=>kitPage(id)]},
+ fix(id){return[()=>({t:'완성한 모형을 살펴보고 고쳐요',s:{k:'line',id,mats:0},b:checks([['ord','여덟 모형이 크기 차례대로 놓였나요?'],['fea',PL[id].ck],['own','어떤 특징을 나타냈는지 말할 수 있나요?']])+line('fix','고칠 점','고친 곳이나 고칠 곳을 써요')})]},
+ card(id){const Q=PL[id];return{small:'태양계 행성 모형',h:Q.n,p:MAT[Q.m],alt:Q.n+' 모형',f:[['maker','만든 사람','이름이나 번호',1,1],['mats','쓴 재료',KIT[id].filter(q=>['paper','sciglue','glove','tape','pump'].indexOf(q[0])<0).map(q=>q[1]).join(', '),1,1],['feat','내가 나타낸 특징','예: 무엇을 어떻게 나타냈어요',2,4],['praise','친구가 찾은 잘된 점','다른 친구가 써 줘요',2,4]]}},
+ shot:id=>({k:'one',id}),
+ how(id,p){const Q=PL[id];return{h:Q.n+' 모형',p:'<b>특징</b> '+Q.f+(Q.faint?' 희미한 고리도 있어요.':'')+'<br><b>재료</b> '+KIT[id].map(q=>q[1]).join(', '),memo:['내가 나타낼 방법',p.how],src:'지름, 받침 만들기, 칠하는 요령은 이 자료에서 정한 것이에요. 다른 방법으로 만들어도 좋아요.'}},
+ act:{cm(v){P().cm=Math.max(6,Math.min(30,cmOf(DB.cur)+ +v));upd()},pring(){RINGP.ask()}},
+ input(k,e){if(k!=='cm')return;const v=+e.value;if(v>=6&&v<=30){P().cm=v;save();V=view();scene()}return 1},
+ change(k,e){if(k==='cm')e.value=cmOf(DB.cur)},
+ init(){RINGP=RING()},print:{ring(){RINGP.ask()}},
+ /* 빌드가 읽는 것 */
+ page:{title:'태양계 행성 모형 만들기',where:'4학년 과학',desc:'4학년 2학기 과학 1단원: 점토, 탁구공, 풍선으로 태양계 행성 모형을 만들 때 옆에 띄워 놓고 보는 만들기 안내',
+  prints:[['how','만드는 방법 한 장','고른 행성의 차례와 그림'],['ring','토성 고리 도안','풍선 지름에 맞춘 실제 크기'],['card','작품 카드','사진이나 그림을 붙이는 전시 카드']],
+  foot:['모형은 크기의 차례와 겉모습만 나타낸 것이에요.','실제 행성의 크기와는 달라요.'],
+  teach:['4학년 2학기 1단원 5~6차시(80분): 도입 5분, 계획 15분, 만들기 40분, 발표 20분. [4과13-02]','모둠을 여덟 명으로 하면 한 사람이 행성 하나씩 맡아요. 인원이 적으면 두 모둠이 나누어 만들어요(이 자료).','정확한 크기의 비가 아니라 크기의 차례만 나타내요.','비닐장갑을 끼고, 펜이 피부에 닿지 않게 해요. 풍선에 공기를 무리하게 넣지 않아요. 가위를 조심하고, 점토와 탁구공을 던지지 않아요.','목성, 천왕성, 해왕성에도 희미한 고리가 있어요. 토성에만 고리가 있다고 생각하기 쉬워요.'],
+  ours:['모형의 지름(목성 18, 토성 14, 천왕성 12, 해왕성 10, 금성 3.5, 화성 3, 수성 2.5 cm)과 화면 속 크기','종이 띠 받침, 고리 도안과 끼우는 방법, 칠하는 요령','화성·토성·천왕성의 재료 색, 금성과 화성의 얼룩을 점토로 붙이는 방법'],
+  dlg:' <div class="gg-dlg" id="ggRing" role="dialog" aria-modal="true" aria-labelledby="ggRt" hidden><div><h2 id="ggRt">토성 고리 도안</h2><label class="gg-cm"><span>풍선 지름</span><input type="number" id="ggRd" min="8" max="14" step="0.5" inputmode="decimal"><b>cm</b></label><p id="ggRm">구멍 크기가 다른 고리 세 가지가 한 장에 나와요.</p><div class="r"><button type="button" class="gg-b gg-txt" id="ggRno">닫기</button><button type="button" class="gg-b gg-pri" id="ggRgo">인쇄</button></div></div></div>'}
+};
+let RINGP;
+
 const IC=b=>'<svg class="gg-ic" viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>';
 const I={ok:IC('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),care:IC('<path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.2"/>'),next:IC('<path d="m9 5 7 7-7 7"/>'),prev:IC('<path d="m15 5-7 7 7 7"/>'),re:IC('<path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/>'),big:IC('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),small:IC('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'),print:IC('<path d="M7 8V4h10v4M7 17H4V9h16v8h-3M7 14h10v6H7z"/>'),flat:IC('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="m5 16 4-4 3 3 3-3 4 4"/>'),lock:IC('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),home:IC('<path d="M3.5 10.5 12 3.8l8.5 6.7M5.5 9.2V20h13V9.2M10 20v-5.5h4V20"/>'),list:IC('<rect x="5.2" y="5" width="13.6" height="15.2" rx="2"/><path d="M9 3.8h6v2.6H9ZM8.8 11.2h6.4M8.8 14.8h4.4"/>'),x:IC('<path d="m6 6 12 12M18 6 6 18"/>'),cam:IC('<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/>'),turn:IC('<path d="M4 12c0-2 3.6-3.5 8-3.5s8 1.500 8 3.500-3.600 3.500-8 3.500M12 12.500l-3 3 3 3"/>')};
+
+/* 토성 고리 도안(실제 크기) */
+const RING=(function(){
+ function ring(d){d=Math.max(8,Math.min(14,Math.round(d*2)/2));const L=[d+1,d,d-1],R=92;let s='';
+  s+='<circle r="'+R+'" class="k"/>';[88,84.5,81,77].forEach((r,i)=>s+='<circle r="'+r+'" class="g"/>');
+  L.forEach(x=>{const r=(x*10-5)/2;s+='<circle r="'+r+'" class="'+(x===d?'k':'q')+'"/><text y="'+(-r+3.5)+'" class="'+(x===d?'b':'')+'">지름 '+x+' cm 풍선</text>'});
+  s+='<path d="M-4 0H4M0 -4V4" class="g"/><text y="10" class="n">가운데</text>';
+  PR.out('<header><div><small>실제 크기 도안</small><h1>토성 고리</h1></div><p>바깥 선을 오린 뒤, <b>내 풍선 지름에 맞는 안쪽 선 하나</b>를 골라 오려요. 굵은 선이 지름 '+d+'\u00a0cm\u00a0풍선용이에요.</p></header><svg class="pr-ring" viewBox="-93 -93 186 186" role="img" aria-label="토성 고리 도안">'+s+'</svg><div class="pr-rf"><div><svg class="pr-rule" viewBox="0 0 54 10"><path d="M2 8H52M2 8V3M52 8V3'+[1,2,3,4].map(i=>'M'+(2+i*10)+' 8V5').join('')+'" class="k"/><text x="27" y="4" class="b">5 cm</text></svg><p>자로 재어 5 cm가 맞는지 봐요. 인쇄 창의 배율을 <b>100 %(실제 크기)</b>로 해요.</p></div><ol><li>옅은 선을 따라 연한 갈색으로 띠를 칠해요.</li><li>구멍은 풍선보다 5 mm 작아요. 살살 내려 가운데에 걸어요.</li><li>헐거우면 안쪽을 조금 접어 풀로 붙여요. 가위를 조심해요.</li></ol></div><p class="pr-src">고리 크기와 끼우는 방법은 이 자료에서 정한 것이에요. 조금 두꺼운 종이에 인쇄하면 잘 휘지 않아요.</p>'+'<p class="pr-made">'+WORK.made+'</p>','pr-rg')}
+ function ringAsk(){const d=$('#ggRing');d.hidden=false;const i=$('#ggRd');i.value=Math.min(14,cmOf('sa'));i.focus();i.select()}
+ const val=()=>{const v=+$('#ggRd').value;return v>=8&&v<=14?v:0};
+ $('#ggRd').addEventListener('input',()=>{const v=val();$('#ggRgo').disabled=!v;$('#ggRm').textContent=v?'구멍 크기가 다른 고리 세 가지('+[v-1,v,v+1].join(', ')+' cm용)가 한 장에 나와요.':'8 cm에서 14 cm까지 적을 수 있어요. 더 큰 고리는 A4 한 장에 들어가지 않아요.'});
+ $('#ggRgo').addEventListener('click',()=>{const v=val();$('#ggRing').hidden=true;ring(v)});$('#ggRno').addEventListener('click',()=>$('#ggRing').hidden=true);
+ $('#ggRing').addEventListener('keydown',e=>{if(e.key==='Escape')$('#ggRing').hidden=true;if(e.key==='Enter'&&e.target.id==='ggRd'&&val())$('#ggRgo').click()});
+ return{ask:ringAsk}});
 
 /* 행성 모형의 겉: 손으로 칠한 자국·점토 얼룩을 캔버스에 그림(입체와 평면 그림이 같이 씀) */
 const LAND=[[-10,44,-9,37,-2,36,4,43,12,44,16,38,19,41,23,37,28,41,27,37,36,36,34,30,43,13,52,16,59,22,56,26,50,30,57,26,66,25,72,20,77,8,80,15,88,22,94,16,98,8,103,2,104,10,109,12,106,20,113,22,121,28,122,37,118,39,125,40,126,34,129,36,130,42,140,50,141,59,155,60,157,51,163,60,179,65,179,70,140,73,110,76,80,72,68,69,45,68,28,71,15,69,5,61,8,58,12,56,9,54,3,51,-4,48,-1,46],
@@ -2725,7 +2785,6 @@ const LAND=[[-10,44,-9,37,-2,36,4,43,12,44,16,38,19,41,23,37,28,41,27,37,36,36,3
  [-55,60,-42,60,-22,70,-20,80,-40,83,-65,80,-55,70],[-78,8,-60,9,-50,0,-35,-6,-39,-17,-48,-27,-57,-37,-65,-42,-68,-54,-74,-50,-72,-30,-70,-18,-81,-5],
  [114,-22,122,-17,130,-12,136,-12,140,-17,142,-11,146,-19,153,-27,150,-37,141,-38,131,-32,116,-35],
  [95,5,102,-2,106,-6,114,-8,118,2,116,6,109,1,101,3],[131,-1,141,-3,150,-10,139,-8],[130,32,136,34,141,37,142,44,138,37,133,35],[44,-16,50,-16,47,-25,44,-23],[-6,50,1,52,-2,58,-6,58],[167,-46,174,-41,178,-37,173,-39]];
-const rnd=(i,k)=>{const x=Math.sin(i*127.1+(k||0)*311.7)*43758.5453;return x-Math.floor(x)};
 const SKIN=(function(){
  const W=1024,H=512,C={};
  const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w||W;c.height=h||H;return c};
@@ -2765,15 +2824,25 @@ const SKIN=(function(){
  function layer(id,i){const k=id+i;if(C[k])return C[k];const c=cv(),x=c.getContext('2d');D[id][i](x);return C[k]=c}
  function marbleC(id){const k=id+'m';if(C[k])return C[k];const c=cv(),x=c.getContext('2d'),q=COL[id];marble(x,q.b.concat(q.a),110,7,.95,20);return C[k]=c}
  function specks(id){const k=id+'s';if(C[k])return C[k];const c=cv(),x=c.getContext('2d'),q=COL[id];marble(x,id==='me'?['#6F6E6D','#A6A4A0','#5C5B5B']:q.b.concat(q.a),id==='ve'?46:40,3,id==='ve'?.5:id==='ma'?.2:.34,id==='ve'?14:12);return C[k]=c}
- /* 점토 겉의 손자국 높낮이 */
- function bump(){if(C.bp)return C.bp;const c=cv(512,256),x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,512,256);for(let i=0;i<240;i++){const g=x.createRadialGradient(0,0,0,0,0,1),r=10+rnd(i,1)*34,d=rnd(i,2)>.5;g.addColorStop(0,d?'rgba(255,255,255,.16)':'rgba(0,0,0,.17)');g.addColorStop(1,'rgba(128,128,128,0)');x.save();x.translate(rnd(i,3)*512,rnd(i,4)*256);x.scale(r*1.5,r);x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore()}
-  for(let i=0;i<26;i++){const X=rnd(i,6)*512,Y=30+rnd(i,7)*196,a=rnd(i,8)*3;for(let k=0;k<7;k++){x.strokeStyle='rgba(0,0,0,.13)';x.lineWidth=1.3;x.beginPath();x.ellipse(X,Y,4+k*3.1,3+k*2.2,a,.3,3.6);x.stroke()}}return C.bp=c}
- return{layer,marbleC,specks,bump,W,H,n:id=>D[id].length}})();
+ return{layer,marbleC,specks,W,H,n:id=>D[id].length}})();
 
-/* 평면 그림(직접 그린 SVG): WebGL이 없을 때 · '평면 그림' · '만드는 방법 한 장' 인쇄에 함께 씀 */
-const FL=(function(){let uid=0;
+/* 평면 그림 도우미(직접 그린 SVG, 판 800×400) — flat.js가 씀 */
+const FK=(function(){
  const f=(n,d)=>(+n).toFixed(d==null?1:d);
  const wob=(cx,cy,r,s,k,ry)=>{let d='';for(let i=0;i<=24;i++){const a=i/24*6.2832,q=1+(k||.1)*(Math.sin(a*2+s)*.6+Math.sin(a*3+s*2)*.4);d+=(i?'L':'M')+f(cx+Math.cos(a)*r*q)+' '+f(cy+Math.sin(a)*(ry||r)*q)}return d+'z'};
+ const at=(x,y,b,s)=>'<g transform="translate('+f(x)+' '+f(y)+')'+(s?' scale('+s+')':'')+'">'+b+'</g>';
+ let BIG=0;const lb=(x,y,t,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" class="fl-t" font-size="'+(BIG&&!s?32:s||22)+'" font-weight="800">'+t+'</text>';
+ const arrow=d=>'<path d="'+d+'" fill="none" stroke="#1F8060" stroke-width="7" stroke-linecap="round" marker-end="url(#flA)"/>';
+ const lump=(x,y,r,c,s)=>'<ellipse cx="'+x+'" cy="'+f(y+r*.78)+'" rx="'+f(r*1.15)+'" ry="'+f(r*.2)+'" fill="#3A2410" opacity=".16"/><path d="'+wob(x,y,r,s,.13,r*.84)+'" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5" stroke-width="2"/><path d="'+wob(x-r*.25,y-r*.3,r*.3,s,.2,r*.16)+'" fill="#fff" opacity=".28"/>';
+ const pen=(x,y,c,mk,a)=>'<g transform="translate('+f(x)+' '+f(y)+') rotate('+(a==null?40:a)+')"><path d="M-2 0L-7 -22H7L2 0z" fill="#D7DADD" stroke="#5B4632" stroke-opacity=".5"/><path d="M-2.500 0L-3.500 -8H3.500L2.500 0z" fill="'+c+'"/><path d="M-7 -22L-13 -44H13L7 -22z" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5"/><rect x="-14" y="-168" width="28" height="124" rx="4" fill="'+(mk?'#FAFAF8':'#3A3E45')+'" stroke="#5B4632" stroke-opacity=".5"/><rect x="-14.500" y="-120" width="29" height="26" fill="'+c+'"/><rect x="-12" y="-186" width="24" height="19" rx="4" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5"/></g>';
+ const sci=(x,y,a,s)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+(s||1)+')" stroke="#5B4632" stroke-opacity=".6" stroke-width="1.500"><path d="M-3 8L10 -88 17 -80 9 10z" fill="#C9CFD4"/><path d="M3 8L-10 -88 -17 -80 -9 10z" fill="#DDE1E4"/><circle r="3.500" fill="#7D868E"/><g fill="none" stroke="#E2674A" stroke-width="8" stroke-opacity="1"><ellipse cx="-16" cy="38" rx="12" ry="18" transform="rotate(14 -16 38)"/><ellipse cx="16" cy="38" rx="12" ry="18" transform="rotate(-14 16 38)"/><path d="M-6 6L-12 20M6 6L12 20"/></g></g>';
+ const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5" stroke-width="2"/>';
+ const COLS=()=>'<defs><marker id="flA" markerWidth="4" markerHeight="4" refX="1.600" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#1F8060"/></marker></defs>';
+ const svg=(b,o)=>'<svg viewBox="0 0 800 '+(o.h||400)+'" role="img" aria-label="'+(o.t||'')+'">'+COLS()+b+'</svg>';
+ return{f,wob,at,lb,arrow,lump,pen,sci,box,svg,big(v){BIG=!!v}}})();
+
+/* 평면 그림(직접 그린 SVG): WebGL이 없을 때 · '평면 그림' · '만드는 방법 한 장' 인쇄에 함께 씀 */
+const FL=(function(){const{f,wob,at,lb,arrow,lump,pen,sci,box}=FK;let uid=0;
  const band=(r,y,h,c,s,o)=>{let a='',b='';for(let i=0;i<=16;i++){const x=-r+2*r*i/16;a+=(i?'L':'M')+f(x)+' '+f(y-h/2+Math.sin(i*.9+s)*h*.1+x*x/r*.05);b='L'+f(x)+' '+f(y+h/2+Math.sin(i*.8+s*2)*h*.12+x*x/r*.05)+b}return '<path d="'+a+b+'z" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>'};
  /* 지구: 우리나라 쪽에서 본 육지(정사영) */
  const land=(r,m)=>{let o='';LAND.forEach(p=>{let d='',v=0;for(let i=0;i<p.length;i+=2){const lo=(p[i]-122)*Math.PI/180,la=p[i+1]*Math.PI/180,z=Math.cos(la)*Math.cos(lo);let x=Math.cos(la)*Math.sin(lo),y=-Math.sin(la);if(z<0){const q=Math.hypot(x,y)||1;x/=q;y/=q}else v=1;d+=(i?'L':'M')+f(x*r)+' '+f(y*r)}if(v)o+='<path d="'+d+'z" fill="'+(m===1?'none':'#39A25B')+'" stroke="#1F8447" stroke-width="'+f(r*.03,2)+'" stroke-linejoin="round"/>'});if(m>1)o+='<path d="'+wob(-r*.42,-r*.5,r*.17,1)+wob(r*.08,-r*.52,r*.12,2)+wob(r*.2,r*.42,r*.12,3)+'" fill="#9A6A3C" opacity=".85"/>';return o};
@@ -2791,24 +2860,16 @@ const FL=(function(){let uid=0;
  const half=(r,ri,ro,up,t)=>{const q=t||.3,s=up?0:1;return '<path d="M'+f(-ro*r)+' 0A'+f(ro*r)+' '+f(ro*r*q)+' 0 0 '+(up?1:0)+' '+f(ro*r)+' 0L'+f(ri*r)+' 0A'+f(ri*r)+' '+f(ri*r*q)+' 0 0 '+(up?0:1)+' '+f(-ri*r)+' 0z" fill="#EBD3A6"/><path d="M'+f(-1.42*r)+' 0A'+f(1.42*r)+' '+f(1.42*r*q)+' 0 0 '+(up?1:0)+' '+f(1.42*r)+' 0" fill="none" stroke="#B98D55" stroke-width="'+f(r*.05)+'"/>'};
  const sat=(r,n,dy,noT)=>'<g transform="rotate('+(noT?0:-10)+')"><g transform="translate(0 '+(dy||0)+')">'+half(r,1.06,1.66,1)+'</g>'+pl('sa',r,n)+'<g transform="translate(0 '+(dy||0)+')">'+half(r,1.06,1.66,0)+'</g></g>';
  const any=(id,r,n)=>id==='sa'&&n==null?sat(r):pl(id,r,n);
- const at=(x,y,b,s)=>'<g transform="translate('+f(x)+' '+f(y)+')'+(s?' scale('+s+')':'')+'">'+b+'</g>';
  const stand=(x,y,w,h)=>'<ellipse cx="'+x+'" cy="'+(y+h)+'" rx="'+f(w*.95)+'" ry="'+f(w*.17)+'" fill="#3A2410" opacity=".18"/><path d="M'+f(x-w/2)+' '+y+'v'+h+'a'+f(w/2)+' '+f(w*.1)+' 0 0 0 '+w+' 0v'+-h+'" fill="#F6EFE2" stroke="#A8946F" stroke-width="1.4"/>';
  const on=(id,x,base,r,n)=>stand(x,base-r*.34,r*1.1,r*.34)+at(x,base-r*1.14,any(id,r,n));
- let BIG=0;const lb=(x,y,t,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" class="fl-t" font-size="'+(BIG&&!s?32:s||22)+'" font-weight="800">'+t+'</text>';
- const arrow=d=>'<path d="'+d+'" fill="none" stroke="#1F8060" stroke-width="7" stroke-linecap="round" marker-end="url(#flA)"/>';
- const lump=(x,y,r,c,s)=>'<ellipse cx="'+x+'" cy="'+f(y+r*.78)+'" rx="'+f(r*1.15)+'" ry="'+f(r*.2)+'" fill="#3A2410" opacity=".16"/><path d="'+wob(x,y,r,s,.13,r*.84)+'" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5" stroke-width="2"/><path d="'+wob(x-r*.25,y-r*.3,r*.3,s,.2,r*.16)+'" fill="#fff" opacity=".28"/>';
- const pen=(x,y,c,mk,a)=>'<g transform="translate('+f(x)+' '+f(y)+') rotate('+(a==null?40:a)+')"><path d="M-2 0L-7 -22H7L2 0z" fill="#D7DADD" stroke="#5B4632" stroke-opacity=".5"/><path d="M-2.500 0L-3.500 -8H3.500L2.500 0z" fill="'+c+'"/><path d="M-7 -22L-13 -44H13L7 -22z" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5"/><rect x="-14" y="-168" width="28" height="124" rx="4" fill="'+(mk?'#FAFAF8':'#3A3E45')+'" stroke="#5B4632" stroke-opacity=".5"/><rect x="-14.500" y="-120" width="29" height="26" fill="'+c+'"/><rect x="-12" y="-186" width="24" height="19" rx="4" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5"/></g>';
- const sci=(x,y,a,s)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+(s||1)+')" stroke="#5B4632" stroke-opacity=".6" stroke-width="1.500"><path d="M-3 8L10 -88 17 -80 9 10z" fill="#C9CFD4"/><path d="M3 8L-10 -88 -17 -80 -9 10z" fill="#DDE1E4"/><circle r="3.500" fill="#7D868E"/><g fill="none" stroke="#E2674A" stroke-width="8" stroke-opacity="1"><ellipse cx="-16" cy="38" rx="12" ry="18" transform="rotate(14 -16 38)"/><ellipse cx="16" cy="38" rx="12" ry="18" transform="rotate(-14 16 38)"/><path d="M-6 6L-12 20M6 6L12 20"/></g></g>';
- const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+c+'" stroke="#5B4632" stroke-opacity=".5" stroke-width="2"/>';
  const loonE=(x,y,r)=>'<path d="M'+f(x-r*.12)+' '+f(y+r*1.35)+'L'+x+' '+f(y+r*.95)+'L'+f(x+r*.12)+' '+f(y+r*1.35)+'z" fill="#DCE5EA" stroke="#7F909B"/><path d="M'+x+' '+f(y+r*1.05)+'C'+f(x-r*.6)+' '+f(y+r*.95)+' '+f(x-r)+' '+f(y+r*.5)+' '+f(x-r)+' '+y+'A'+r+' '+r+' 0 0 1 '+f(x+r)+' '+y+'C'+f(x+r)+' '+f(y+r*.5)+' '+f(x+r*.6)+' '+f(y+r*.95)+' '+x+' '+f(y+r*1.05)+'z" fill="#E6EEF2" fill-opacity=".85" stroke="#7F909B" stroke-width="2"/><ellipse cx="'+f(x-r*.4)+'" cy="'+f(y-r*.45)+'" rx="'+f(r*.2)+'" ry="'+f(r*.13)+'" fill="#fff" transform="rotate(-35 '+f(x-r*.4)+' '+f(y-r*.45)+')"/>';
  /* 준비물 그림(가로세로 100 안) */
  const it=(k,id)=>({glove:()=>box(-42,-24,84,48,'#7FB4C9')+'<rect x="-34" y="-12" width="68" height="24" rx="3" fill="#fff"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#2B3442">비닐장갑</text>',clay:()=>({me:['#F2EFE8','#2F3033'],ve:['#F2EFE8','#F3C22E','#EE8E2C'],ma:['#C93F33','#E8863F','#7E4028']}[id]||['#F2EFE8','#F3C22E','#C93F33']).map((c,i,a)=>box((i-a.length/2)*32+1,-26,30,52,c)).join(''),
    pen:()=>(COL[id]&&id==='ea'?['#2F9A55','#8F6238','#2C6FD0']:id==='ne'?['#2A5BD0','#16296F']:['#1E1E22']).map((c,i,a)=>at((i-(a.length-1)/2)*30,40,pen(0,0,c,0,0),.5)).join(''),mk:()=>({ju:['#FFFFFF','#D9A06A'],sa:['#DDB67C'],ur:['#5FC3BE','#FFFFFF']}[id]||['#D9A06A']).map((c,i,a)=>at((i-(a.length-1)/2)*30,40,pen(0,0,c,1,0),.5)).join(''),
    paper:()=>'<g stroke="#9A8C74" stroke-width="1.500"><rect x="-30" y="-38" width="58" height="76" fill="#F4EFE4" transform="rotate(7)"/><rect x="-30" y="-38" width="58" height="76" fill="#FFFEFA" transform="rotate(-3)"/></g>',sciglue:()=>at(-20,6,sci(0,0,-12,.62))+'<g transform="translate(24 0) rotate(8)">'+box(-10,-20,20,54,'#F6D44F')+box(-11,-38,22,20,'#3E8E62')+'</g>',ball:()=>at(0,0,pl('ea',34,0)),loon:()=>at(0,0,loonE(0,-8,32)),pump:()=>'<g transform="translate(0 -8) rotate(35) scale(.84)">'+box(-11,-22,22,60,'#D64B3C')+'<path d="M-4 -44H4L8 -22H-8z" fill="#26282C"/><path d="M0 38V54M-15 54H15" stroke="#26282C" stroke-width="7" stroke-linecap="round"/></g>',
    tape:()=>'<circle cx="-14" cy="0" r="24" fill="#F0B93A" stroke="#5B4632" stroke-opacity=".5" stroke-width="2"/><circle cx="-14" cy="0" r="11" fill="#2C3640"/><rect x="-4" y="13" width="50" height="11" fill="#F7D34B" stroke="#5B4632" stroke-opacity=".6"/><path d="M6 13v6M16 13v6M26 13v6M36 13v6" stroke="#2A2A2A" stroke-width="1.500"/>'})[k]();
- const COLS=()=>'<defs><marker id="flA" markerWidth="4" markerHeight="4" refX="1.600" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#1F8060"/></marker></defs>';
  /* 장면(800×400). bare = 바탕 없이(인쇄) */
- function scene(s,o){o=o||{};BIG=!!o.bare;let b='',H=400;const B=330,id=s.id,ln=(x,w)=>'<path d="M'+x+' '+B+'h'+w+'" stroke="#A8845A" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
+ function scene(s,o){o=o||{};FK.big(o.bare);let b='';const B=330,id=s.id,ln=(x,w)=>'<path d="M'+x+' '+B+'h'+w+'" stroke="#A8845A" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
   const K={line(){const X={ju:96,sa:262,ur:414,ne:514,ea:592,ve:652,ma:707,me:756},r={ju:78,sa:56,ur:46,ne:40,ea:27,ve:24,ma:21,me:18};ORDER.forEach(k=>{b+=(s.mats?'<g data-a="pl" data-v="'+k+'" role="button" tabindex="0" aria-label="'+PL[k].n+' 고르기" style="cursor:pointer"><rect x="'+(X[k]-Math.max(24,r[k]))+'" y="90" width="'+2*Math.max(24,r[k])+'" height="270" fill="transparent"/>':'<g>')+on(k,X[k],B-30,r[k])+(id===k?'<path d="M'+(X[k]-r[k]*.8)+' '+(B+27)+'h'+r[k]*1.6+'" stroke="#1F8060" stroke-width="5" stroke-linecap="round"/>':'')+lb(X[k],B+16,PL[k].n,21)+'</g>'})},
    size(){b+=on('ea',380,B,58);const q=s.ok&&id!=='ea';b+=q&&s.pick==='small'?on(s.pid,170,B,36):on('ea',170,B,36,0);b+=q&&s.pick==='big'?on(s.pid,s.pid==='sa'?628:610,B,s.pid==='sa'?76:104):on('ju',610,B,104,0);b+=lb(170,B+40,'더 작게')+lb(380,B+40,'지구 모형')+lb(610,B+40,'더 크게')},
    mat(){b+=lump(130,B-58,66,'#F2EFE8',1)+lump(212,B-24,30,'#F3C22E',2)+lump(66,B-14,26,'#C93F33',3)+at(400,B-60,pl('ea',62,0))+loonE(640,B-112,86)+lb(140,B+42,'수지 점토')+lb(400,B+42,'탁구공')+lb(640,B+42,'투명한 둥근 풍선')},
@@ -2826,71 +2887,15 @@ const FL=(function(){let uid=0;
    ring(){b+='<rect x="70" y="40" width="320" height="320" fill="#FFFEFA" stroke="#A8946F" stroke-width="2"/><circle cx="230" cy="200" r="142" fill="none" stroke="#1F8060" stroke-width="4" stroke-dasharray="12 8"/><circle cx="230" cy="200" r="88" fill="none" stroke="#1F8060" stroke-width="4" stroke-dasharray="12 8"/>'+sci(372,226,-18,.95)+arrow('M436 200H492')+'<path d="M640 66a134 134 0 1 0 .1 0zM640 117a83 83 0 1 1 -.1 0z" fill="#FFFEFA" stroke="#8A7650" stroke-width="2.500" fill-rule="evenodd"/>'},
    fit(){b+=stand(400,B-40,150,58)+at(400,B-150,sat(112,1,s.pr?-104:0,1))+(s.pr||s.done===0?'':'')+arrow('M172 60V150')+arrow('M628 60V150')},
    put(){const L=id==='ea'?['ne','ea','ve']:PL[id].sz==='big'?[id,'ea']:['ea',id],r=(q=>{const k=L.indexOf('ju')>=0?1:L.indexOf('sa')>=0?1.25:L.indexOf('ur')>=0?1.35:L.indexOf('ne')>=0?1.5:2.3;for(const i in q)q[i]*=k;return q})({ju:120,sa:88,ur:84,ne:74,ea:48,ve:42,ma:37,me:31});let w=0;const W=L.map(k=>r[k]*(k==='sa'?1.66:1)*2+46);w=W.reduce((a,q)=>a+q,0);let x=400-w/2;L.forEach((k,i)=>{b+=on(k,x+W[i]/2,B,r[k])+lb(x+W[i]/2,B+42,PL[k].n+' 모형');x+=W[i]})}};
-  K[s.k]();const bg=o.bare?'':ln(20,760);return '<svg viewBox="0 0 800 '+H+'" role="img" aria-label="'+(o.t||'')+'">'+COLS()+bg+b+'</svg>'}
- return{scene,pl,any,it,at}})();
+  K[s.k]();return FK.svg((o.bare?'':ln(20,760))+b,o)}
+ return{scene,any,
+  one:id=>'<svg viewBox="-150 -110 300 220" aria-hidden="true">'+any(id,id==='sa'?66:92)+'</svg>'}})();
 
-/* 만들기 공방 입체 작업대(three.js r159). 못 받거나 WebGL이 없거나 '평면 그림'을 고르면 flat.js의 평면 그림 */
-const G3=(function(){
- const LIBS=['../../../common/lib/three.min.js','https://hongjihee1005.github.io/hong_teacher/common/lib/three.min.js'];
- let T=null,state='idle',W=null,cb={};
- function need(){if(state!=='idle')return;state='load';if(window.WebGLRenderingContext)lib(0);else{state='no';cb.state()}}
- function lib(i){if(window.THREE){T=window.THREE;boot();return}if(i>=LIBS.length){state='no';cb.state();return}const s=document.createElement('script');s.src=LIBS[i];s.onload=()=>{T=window.THREE;if(T)boot();else lib(i+1)};s.onerror=()=>{s.remove();lib(i+1)};document.head.appendChild(s)}
- function boot(){try{W=make();state='ok'}catch(e){if(window.console)console.warn(e);state='no'}cb.state()}
+/* 태양계 행성 모형 입체 장면 */
+const SCENE=K=>{const{T,G,std,phy,M,box,cyl,lat,sph,tor,cl,ease,sm,lerp,rshape,ext,rbox,contact,paperM,steel,dark,blackP,cane,sheet,cmat,arM,curveArrow,canvas,tex,FF,lab,noise,bumpT,pen,penSide,scissors,clayLump,block,smallBox,tapeT,tapeCase,glue,pencil,kitScene,bandM}=K;
  const RS={ju:1.5,sa:1.24,ur:1.04,ne:.9,ea:.58,ve:.51,ma:.45,me:.38};
-
- function make(){
-  const cv=cb.canvas,tl=cb.tags;
-  const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
-  let PR=Math.min(window.devicePixelRatio||1,1.75);
-  const sc=new T.Scene(),cam=new T.PerspectiveCamera(26,1.6,.5,120),FF='Pretendard,"Malgun Gothic",sans-serif';
-  const canvas=(w,h,d)=>{const c=document.createElement('canvas');c.width=w;c.height=h;d(c.getContext('2d'),w,h);return c};
-  const tex=(c,o)=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return Object.assign(t,o||{})};
-  /* 빛: 왼쪽 큰 창 하나, 위쪽 등 */
-  (function(){const room=new T.Scene(),put=(w,h,d,x,y,z,c,k)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);room.add(m)};
-   put(20,12,20,0,3,0,'#E4DBCB',.8);put(20,.2,20,0,-2.6,0,'#D2A874',.62);for(let i=0;i<2;i++)for(let j=0;j<2;j++)put(.1,2.6,2.2,-9.6,2.8+i*3-1,2.4+j*2.6,'#F7FBFF',9);put(5,.1,1.2,1,8.6,1,'#FFF6E6',6);put(.1,4,.6,9.6,3,2,'#FFF1DC',2.4);
-   const P=new T.PMREMGenerator(R);sc.environment=P.fromScene(room,.02).texture;P.dispose()})();
-  const sun=new T.DirectionalLight('#FFF1DC',1.9);sun.position.set(-6,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;Object.assign(sun.shadow.camera,{left:-11,right:11,top:9,bottom:-8,near:1,far:32});sc.add(sun);
-  /* 벽: 무늬 없는 밝은 벽(눈길이 모형으로 가게) */
-  const wallT=dk=>tex(canvas(1024,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);(dk?['#2A2622','#38322C','#453D34']:['#F7F2E8','#F1E9DB','#E6DAC5']).forEach((c,i)=>g.addColorStop(i/2,c));x.fillStyle=g;x.fillRect(0,0,w,h);}));
-  const wall=new T.Mesh(new T.PlaneGeometry(84,28),new T.MeshBasicMaterial({toneMapped:false}));wall.position.set(0,8,-13);sc.add(wall);
-  /* 작업대: 밝은 나무 널 */
-  const deskT=dk=>{const t=tex(canvas(1024,1024,(x,w,h)=>{const n=5;for(let i=0;i<n;i++){const y=i*h/n,c=dk?['#7A6044','#71593F','#80664A','#755C41','#7C6246'][i]:['#E9CFA4','#E4C899','#EDD5AD','#E6CB9E','#EBD1A7'][i];x.fillStyle=c;x.fillRect(0,y,w,h/n);x.save();x.beginPath();x.rect(0,y,w,h/n);x.clip();for(let k=0;k<34;k++){const yy=y+rnd(i*50+k,1)*h/n;x.strokeStyle='rgba(134,88,40,'+(.05+rnd(i*50+k,2)*.13)+')';x.lineWidth=.8+rnd(i*50+k,3)*2.2;x.beginPath();x.moveTo(0,yy);for(let q=1;q<=8;q++)x.lineTo(w*q/8,yy+Math.sin(q/8*Math.PI*2+k)*5);x.stroke()}x.restore();x.fillStyle='rgba(96,62,28,.34)';x.fillRect(0,y,w,2);const jx=rnd(i,9)*w;x.fillRect(jx,y,2,h/n)}}),{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping});t.repeat.set(6,3.6);return t};
-  const desk=new T.Mesh(new T.BoxGeometry(90,.5,54),new T.MeshStandardMaterial({roughness:.58,envMapIntensity:.75}));desk.position.set(0,-.25,14.6);desk.receiveShadow=true;sc.add(desk);
-  const TN={};let tn='';function tone(k){if(k===tn)return;tn=k;if(!TN[k])TN[k]={w:wallT(k==='dk'),d:deskT(k==='dk')};wall.material.map=TN[k].w;desk.material.map=TN[k].d;wall.material.needsUpdate=desk.material.needsUpdate=true;sc.background=new T.Color(k==='dk'?'#38322C':'#EFE7D9');sun.intensity=k==='dk'?1.75:1.9;kick()}
-
-  /* ── 도우미 ── */
-  const G=()=>new T.Group(),std=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{})),phy=(c,o)=>new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.35},o||{}));
-  const M=(p,ge,ma,x,y,z,ns)=>{const m=new T.Mesh(ge,ma);m.position.set(x||0,y||0,z||0);m.castShadow=!ns;m.receiveShadow=!ns;p.add(m);return m};
-  const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(a,b,h,n,o)=>new T.CylinderGeometry(a,b,h,n||40,1,!!o),lat=(a,n)=>new T.LatheGeometry(a.map(p=>new T.Vector2(p[0],p[1])),n||48),sph=(r,n)=>new T.SphereGeometry(r,n||30,Math.round((n||30)*.7)),tor=(r,t)=>new T.TorusGeometry(r,t,12,60);
-  const cl=x=>Math.max(0,Math.min(1,x)),ease=p=>1-Math.pow(1-cl(p),3),sm=(p,a,b)=>{const q=cl((p-a)/(b-a));return q*q*(3-2*q)},lerp=(a,b,t)=>a+(b-a)*t;
-  const rshape=(w,d,r)=>{const s=new T.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s};
-  const ext=(s,h,bv)=>{const g=new T.ExtrudeGeometry(s,{depth:h-2*bv,bevelEnabled:bv>0,bevelSize:bv,bevelThickness:bv,bevelSegments:3,curveSegments:40});g.rotateX(-Math.PI/2);g.translate(0,bv,0);return g};
-  const rbox=(w,h,d,r)=>ext(rshape(w-.06,d-.06,r||.12),h,.03);
-  const spotT=tex(canvas(128,128,x=>{const g=x.createRadialGradient(64,64,14,64,64,64);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(.55,'rgba(0,0,0,.24)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}));
-  const contact=(p,x,z,w,d,o,y)=>{const m=M(p,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:spotT,transparent:true,depthWrite:false,toneMapped:false,color:'#3A2410',opacity:o||.5}),x,y||.012,z,1);m.rotation.x=-Math.PI/2;m.renderOrder=-1;return m};
-  const paperM=std('#FFFFFF',{roughness:.95,emissive:'#FFFDF8',emissiveIntensity:.22,side:T.DoubleSide}),steel=std('#C9CFD4',{metalness:1,roughness:.28}),dark=phy('#2C3640',{roughness:.4,clearcoat:.5}),blackP=phy('#26282C',{roughness:.45,clearcoat:.4});
-  const cane=(p,a,b,r,ma,r2)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),m=M(p,cyl(r2==null?r:r2,r,d.length(),18),ma);m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return m};
-  const sheet=(p,w,d,x,z,ry)=>{const m=M(p,box(w,.02,d),paperM,x,.012,z);m.rotation.y=ry||0;return m};
-  /* 재단 매트: 흰 재료가 잘 보이게 */
-  const matT=tex(canvas(1024,512,(x,w,h)=>{x.fillStyle='#7FA08F';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=1.5;for(let i=1;i<24;i++){x.beginPath();x.moveTo(i*w/24,0);x.lineTo(i*w/24,h);x.stroke()}for(let i=1;i<12;i++){x.beginPath();x.moveTo(0,i*h/12);x.lineTo(w,i*h/12);x.stroke()}x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;x.strokeRect(14,14,w-28,h-28)}));
-  const matM=std('#FFFFFF',{map:matT,roughness:.86,envMapIntensity:.6});
-  const cmat=(p,w,d,x,z,ry)=>{const e=std('#6B8C7C',{roughness:.9}),m=new T.Mesh(box(w,.04,d),[e,e,matM,e,e,e]);m.position.set(x,.0,z);m.rotation.y=ry||0;m.receiveShadow=true;p.add(m);return m};
-  /* 굽은 화살표(움직이는 방향) */
-  const arM=std('#1F8060',{emissive:'#1F8060',emissiveIntensity:.35,roughness:.55});
-  function curveArrow(pts,r){const g=G(),c=new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q))),L=c.getLength(),hl=Math.min(.42,L*.4),e=1-hl/L,pp=[];for(let i=0;i<=24;i++)pp.push(c.getPoint(e*i/24));M(g,new T.TubeGeometry(new T.CatmullRomCurve3(pp),30,r||.05,10),arM,0,0,0,1);const a=c.getPoint(e),b=c.getPoint(1),h=M(g,new T.ConeGeometry((r||.05)*2.9,hl,22),arM,0,0,0,1);h.position.copy(a).lerp(b,.5);h.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());return g}
-
-  /* ── 이름표(화면 글자). sel을 주면 누를 수 있는 단추 ── */
-  const labs=[];const pv=new T.Vector3();
-  function lab(p,t,x,y,z,o){const e={p:new T.Object3D(),t,o:o||{}};e.p.position.set(x,y,z);p.add(e.p);labs.push(e);return e}
-  function labels(){labs.forEach(e=>{let v=e.on!==false;for(let q=e.p;q&&v;q=q.parent)if(!q.visible)v=false;if(!v){if(e.d)e.d.hidden=true;return}
-    const btn=!!e.o.sel;if(!e.d){e.d=document.createElement(btn?'button':'span');if(btn){e.d.type='button';e.d.addEventListener('click',()=>cb.pick(e.o.sel))}tl.appendChild(e.d)}
-    if(e.last!==e.t){e.last=e.t;const a=e.t.split('|');e.d.innerHTML='';const b=document.createElement('b');b.textContent=a[0];e.d.appendChild(b);if(a[1]){const s=document.createElement('small');s.textContent=a[1];e.d.appendChild(s)}}
-    e.d.hidden=false;const c='gg-lb'+(btn?' gg-lbb':'')+(e.sel?' gg-lbs':'')+(e.ok?' gg-lbk':'');if(e.d.className!==c)e.d.className=c;if(btn)e.d.disabled=!!e.dis;if(btn)e.d.setAttribute('aria-pressed',e.sel?'true':'false');
-    e.p.getWorldPosition(pv);pv.project(cam);e.d.style.transform='translate('+((pv.x+1)/2*cw).toFixed(1)+'px,'+((1-pv.y)/2*ch).toFixed(1)+'px) translate(-50%,0)'})}
-
   /* ── 겉 재질: 바탕색 위에 칠한 겹 셋을 얹고, 펜이 지나간 만큼만 드러냄 ── */
-  const bumpT=(()=>{const t=new T.CanvasTexture(SKIN.bump());t.wrapS=T.RepeatWrapping;return t})(),blank=tex(canvas(2,2,()=>{}));
-  const LT={};const lt=(k,c)=>LT[k]||(LT[k]=tex(c(),{wrapS:T.RepeatWrapping,premultiplyAlpha:false}));
+  const blank=tex(canvas(2,2,()=>{})),LT={};const lt=(k,c)=>LT[k]||(LT[k]=tex(c(),{wrapS:T.RepeatWrapping,premultiplyAlpha:false}));
   /* REV: [줄 수, 밀기(반 줄)] — 펜이 위에서 아래로 줄마다 한 바퀴 */
   const REV={me:[[1,0]],ve:[[1,0]],ma:[[1,0]],ea:[[1,0],[2,0],[4,0]],ju:[[6,0],[6,.5]],sa:[[5,0]],ur:[[5,0],[4,0]],ne:[[5,0],[1,0]]};
   function skin(id,kind){const loon=kind==='loon',clay=kind==='clay',c=COL[id],u={L0:{value:blank},L1:{value:blank},L2:{value:blank},LM:{value:blank},pr:{value:new T.Vector3(0,0,0)},mo:{value:0},rv:{value:[new T.Vector2(1,0),new T.Vector2(1,0),new T.Vector2(1,0)]},ba:{value:loon?.4:1}};
@@ -2901,7 +2906,6 @@ const G3=(function(){
      s.fragmentShader.replace('#include <map_fragment>','vec3 gc=diffuseColor.rgb;float ga=ba;vec4 gm=texture2D(LM,gUv);gc=mix(gc,gm.rgb,gm.a*mo);gl(L0,pr.x,rv[0],gc,ga);gl(L1,pr.y,rv[1],gc,ga);gl(L2,pr.z,rv[2],gc,ga);diffuseColor.rgb=gc;diffuseColor.a*=ga;')
       .replace('#include <opaque_fragment>',loon?'float gf=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.2);outgoingLight=mix(outgoingLight,vec3(.42,.52,.58),gf*.55*(1.-ga));diffuseColor.a=min(1.,diffuseColor.a+gf*.6);\n#include <opaque_fragment>':'#include <opaque_fragment>')};
    m.customProgramCacheKey=()=>'gg'+kind;m.u=u;return m}
-  const noise=(x,y,z,s)=>Math.sin(x*2.1+s)*Math.cos(y*1.7+s*2)*.5+Math.sin(y*3.3+z*2.2+s)*.3+Math.sin(z*4.1-x*3.2+s*3)*.2;
   /* 고무풍선: 입구 쪽이 살짝 갸름함 */
   const loonGeo=(()=>{const g=new T.SphereGeometry(1,72,52),p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);if(y<0){const k=-y;p.setY(i,y-.1*k*k*k);const q=1-.05*Math.pow(k,2)*(1-k);p.setX(i,p.getX(i)*q);p.setZ(i,p.getZ(i)*q)}}g.computeVertexNormals();return g})();
   const clayGeo=(()=>{const g=new T.SphereGeometry(1,64,46),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.014*noise(x*1.6,y*1.6,z*1.6,2);p.setXYZ(i,x*k,y*k,z*k)}g.computeVertexNormals();return g})();
@@ -2918,26 +2922,11 @@ const G3=(function(){
    let rg=null;if(id==='sa'){rg=M(g,ringGeo(RI,RO),ringM,0,0,0);rg.visible=false}
    const N=SKIN.n(id),o2={g,b,m,id,kind,ring:rg,mesh:o,set(v,mo){m.u.pr.value.set(v[0]||0,v[1]||0,v[2]||0);m.u.mo.value=mo==null?(kind==='clay'?1:0):mo},full(){o2.set([N>0?1:0,N>1?1:0,N>2?1:0]);if(rg)rg.visible=true;g.rotation.z=id==='sa'?-.2:0;g.rotation.x=id==='sa'?.2:0},upTo(n){o2.set([n>0?1:0,n>1?1:0,n>2?1:0])}};return o2}
   /* 종이 띠 받침. top(r) = 반지름 r인 공의 가운데 높이 */
-  const bandM=std('#F3EBDC',{roughness:.93,side:T.DoubleSide,emissive:'#F3EBDC',emissiveIntensity:.12});
   function stand(r,h){const g=G();M(g,cyl(r,r,h,48,1),bandM,0,h/2,0);M(g,box(.02,h*.98,.16*r+.05),std('#E2D6C0',{roughness:.95}),r,h/2,0);contact(g,.06*r,.04,r*3.3,r*3,.5);return g}
   const stOf=(id,r)=>{const k=PL[id].m==='loon',sr=r*(k?.52:.6),sh=r*(k?.42:.34)+.05;return{sr,sh,y:sh+Math.sqrt(r*r-sr*sr)}};
   function onStand(id,r){const g=G(),q=planet(id),s=stOf(id,r);q.g.scale.setScalar(r);q.g.position.y=s.y;g.add(stand(s.sr,s.sh),q.g);contact(g,.12*r,.06*r,r*3.1,r*2.5,.42);return{g,q,s}}
-
-  /* ── 도구 ── */
-  /* 펜: 끝이 원점, 몸통이 +y */
-  function pen(c,mk){const g=G(),w=mk?.155:.115,L=mk?2.5:2.35,bd=phy(mk?'#FAFAF8':'#34373D',{roughness:.35,clearcoat:.5}),cm=phy(c,{roughness:.4,clearcoat:.5});M(g,cyl(.03,.02,.1,14),std(c),0,.05,0);M(g,cyl(w*.55,.032,.17,20),std('#D7DADD',{roughness:.5}),0,.17,0);M(g,cyl(w*.8,w*.62,.22,22),cm,0,.36,0);M(g,cyl(w,w*.92,L-.75,26),bd,0,.47+(L-.75)/2,0);M(g,cyl(w*1.02,w*1.02,.42,26),cm,0,.62+(L-.75)*.62,0,0);M(g,cyl(w*.86,w,.22,24),cm,0,.47+(L-.75)+.11,0);return g}
-  function penSide(c,mk){const g=G(),q=pen(c,mk);q.rotation.z=-Math.PI/2;q.position.set(-1.25,mk?.155:.115,0);g.add(q);contact(g,0,.06,3,.5,.4);return g}
-  function scissors(){const g=G(),bl=(s)=>{const h=G(),sh=new T.Shape();sh.moveTo(-.05,-.1);sh.lineTo(.0,1.55);sh.lineTo(.09*1,1.42);sh.lineTo(.14,-.1);sh.closePath();const m=M(h,ext(sh,.035,.006),steel);m.rotation.y=0;const r=M(h,tor(.3,.075),phy('#E2674A',{roughness:.4,clearcoat:.4}),.18,0,0);r.rotation.x=Math.PI/2;r.position.set(.17,.02,.82);r.scale.set(.86,1.25,1);cane(h,[.04,.02,.05],[.1,.02,.5],.06,phy('#E2674A',{roughness:.4,clearcoat:.4}));h.scale.x=s;return h};
-   const a=bl(1),b=bl(-1);b.position.y=.045;g.add(a,b);M(g,cyl(.055,.055,.12,20),steel,0,.05,-.12);g.open=v=>{a.rotation.y=v;b.rotation.y=-v};g.open(.22);return g}      /* 날 끝이 -z */
-  function clayLump(c,s,seed){const ge=new T.SphereGeometry(1,40,28),p=ge.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.16*noise(x*1.3,y*1.3,z*1.3,seed||1);p.setXYZ(i,x*k,Math.max(-.72,y*k*.86),z*k)}ge.computeVertexNormals();const g=G(),m=M(g,ge,phy(c,{roughness:.82,bumpMap:bumpT,bumpScale:1.6,sheen:.35,sheenRoughness:.7}));m.scale.setScalar(s||1);m.position.y=.7*(s||1);contact(g,.05,.04,2.9*(s||1),2.6*(s||1),.5);g.m=m;return g}
-  function block(c,w,h,d){const g=G();M(g,rbox(w,h,d,.16),phy(c,{roughness:.8,bumpMap:bumpT,bumpScale:1.2}));contact(g,.04,.05,w*1.5,d*1.6,.5);return g}
-  function smallBox(t,c,w,h,d){const g=G(),f=tex(canvas(512,Math.round(512*h/w),(x,a,b)=>{x.fillStyle=c;x.fillRect(0,0,a,b);x.fillStyle='#FFFFFF';x.fillRect(a*.09,b*.24,a*.82,b*.52);x.fillStyle='#2B3442';x.font='800 '+Math.round(b*.25)+'px '+FF;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a/2,b*.51)}));const m=std('#FFFFFF',{map:f,roughness:.7}),e=std(c,{roughness:.75});const o=new T.Mesh(box(w,h,d),[e,e,e,e,m,e]);o.position.y=h/2;o.castShadow=o.receiveShadow=true;g.add(o);M(g,new T.CircleGeometry(w*.22,32),std('#F4F1EA',{roughness:.9}),0,h+.004,0,1).rotation.x=-Math.PI/2;const s=M(g,sph(w*.17,18),phy('#EEF4F7',{transparent:true,opacity:.75,roughness:.35}),.02,h+.02,0);s.scale.set(1.1,.8,.6);contact(g,.05,.05,w*1.5,d*2,.5);return g}
   function flatLoon(){const g=G(),m=phy('#E6EDF1',{roughness:.3,transparent:true,opacity:.86,clearcoat:.6}),s=new T.Shape();s.moveTo(-.09,-.95);s.bezierCurveTo(-.12,-.55,-.62,-.3,-.62,.3);s.bezierCurveTo(-.62,.85,-.3,1.05,0,1.05);s.bezierCurveTo(.3,1.05,.62,.85,.62,.3);s.bezierCurveTo(.62,-.3,.12,-.55,.09,-.95);s.closePath();const e=ext(s,.13,.05);M(g,e,m);const t=M(g,tor(.1,.035),m,0,.06,.98);t.scale.y=.6;contact(g,.03,.04,1.8,2.7,.35);return g}
   function pump(){const g=G(),rd=phy('#D64B3C',{roughness:.35,clearcoat:.6});M(g,cyl(.26,.26,1.9,32),rd,0,0,0);M(g,cyl(.28,.28,.14,32),blackP,0,.98,0);M(g,cyl(.06,.13,.42,20),blackP,0,1.24,0);M(g,cyl(.28,.28,.14,32),blackP,0,-.98,0);const h=G();M(h,cyl(.055,.055,1.9,14),steel,0,.1,0);const q=M(h,cyl(.115,.115,.95,20),blackP,0,-.85,0);q.rotation.z=Math.PI/2;g.add(h);g.hand=h;return g}      /* 위가 나오는 곳 */
-  const tapeT=(n)=>tex(canvas(1024,72,(x,w,h)=>{x.fillStyle='#F7D34B';x.fillRect(0,0,w,h);x.fillStyle='#2A2A2A';x.font='700 26px '+FF;x.textAlign='center';for(let i=0;i<=n;i++){const X=8+i/n*(w-16);x.fillRect(X-1.2,0,2.4,i%5?20:34);if(i%5===0&&i)x.fillText(i,Math.min(w-18,X),60)}}));
-  function tapeCase(){const g=G();const c=M(g,cyl(.42,.42,.3,40),phy('#F0B93A',{roughness:.4,clearcoat:.5}),0,.42,0);c.rotation.x=Math.PI/2;const d=M(g,cyl(.24,.24,.32,32),dark,0,.42,0);d.rotation.x=Math.PI/2;contact(g,.04,.03,1.1,.7,.5);return g}
-  function glue(){const g=G(),y=M(g,cyl(.17,.17,1.15,28),phy('#F6D44F',{roughness:.4,clearcoat:.4}),0,.17,0);y.rotation.z=Math.PI/2;const c=M(g,cyl(.18,.18,.36,28),phy('#3E8E62',{roughness:.4,clearcoat:.4}),.7,.18,0);c.rotation.z=Math.PI/2;contact(g,.1,.05,2,.6,.45);return g}
-  function pencil(){const g=G();M(g,cyl(.07,.07,1.7,6),phy('#E9B53B',{roughness:.5}),0,1.12,0);M(g,cyl(.07,.012,.27,16),std('#E8CFA6'),0,.135,0);M(g,cyl(.02,.004,.07,10),std('#2B2B2B'),0,.035,0);M(g,cyl(.072,.072,.16,16),std('#D77A78'),0,2.03,0);return g}
   /* 준비물 물체(가로·깊이 2 안쪽) */
   function item(k,id){const g=G(),c=COL[id]||COL.ne;const put=(o,x,y,z,ry,s)=>{o.position.set(x,y,z);o.rotation.y=ry||0;if(s)o.scale.setScalar(s);g.add(o);return o};
    if(k==='glove')put(smallBox('비닐장갑','#7FB4C9',1.7,.85,1),0,0,0,-.14);
@@ -2950,7 +2939,6 @@ const G3=(function(){
    else if(k==='pump'){const p=pump();p.rotation.z=Math.PI/2+.0;p.position.set(0,.29,0);const h=G();h.add(p);h.scale.setScalar(.72);h.rotation.y=.2;g.add(h);contact(g,0,.06,2.6,.8,.45)}
    else if(k==='tape'){put(tapeCase(),-.55,0,0,.15);const t=M(g,box(1.25,.012,.24),std('#FFFFFF',{map:tapeT(10),roughness:.5}),.45,.015,.12);t.rotation.y=.12}
    return g}
-
   /* ── 장면 ── */
   const MK={
    /* 여덟 모형이 크기 차례로 놓인 작업대 */
@@ -2979,12 +2967,7 @@ const G3=(function(){
    /* 표면을 나타낼 재료 */
    surf(){const g=G();cmat(g,12.8,4.9,0,.25,.006);const O=SURF.map((q,i)=>{const o=G(),n=item(q[0],'');n.scale.setScalar(1.28);o.add(n);o.position.x=(i-1.5)*3.1;g.add(o);return{o,n,l:lab(o,q[1],0,0,1.5,{sel:q[0]})}});
     return{g,fit:s=>s.nar?{x:0,y:.2,z:.4,w:6.3,h:2.2,pit:.75}:{x:0,y:.45,z:.45,w:6.5,h:1.9,pit:.6},hit:O.map((q,i)=>({o:q.o,sel:SURF[i][0]})),pose(s){O.forEach(q=>{const on=s.pick.indexOf(q.l.o.sel)>=0;q.l.sel=on;q.n.position.y=on?.16:0})}}},
-   /* 준비물 늘어놓기 */
-   kit(){const g=G(),S={};const sh=cmat(g,1,1,0,.2);
-    return{g,fit:s=>{const n=KIT[s.id].length,c=s.nar?3:n>5?4:n,r=Math.ceil(n/c);return s.nar?{x:0,y:.1,z:.45,w:3.95,h:r*1.32,pit:.82}:{x:0,y:.3,z:.45,w:c*1.5+.3,h:r>1?2.75:1.75,pit:.68}},
-     pose(s){const key=s.id+(s.nar?'n':'');for(const k in S)S[k].g.visible=k===key;if(!S[key]){const K=KIT[s.id],n=K.length,c=s.nar?3:n>5?4:n,rows=Math.ceil(n/c),q=G(),I=K.map((a,i)=>{const r=Math.floor(i/c),m=r===rows-1?n-r*c:c,o=G(),t=item(a[0],s.id);o.add(t);o.position.set((i%c-(m-1)/2)*(s.nar?2.6:3),0,(r-(rows-1)/2)*(s.nar?3:3.05));q.add(o);return{t,o,l:lab(o,s.nar?a[1].replace(/ (점토|유성펜|페인트 마커)$/,'|$1'):a[1],0,0,1.12,{sel:'kit'+i})}});g.add(q);S[key]={g:q,I,w:c*(s.nar?2.6:3)+.6,d:rows*3.05+.5}}
-      const q=S[key];sh.scale.set(q.w,1,q.d);sh.position.z=.3;q.I.forEach((o,i)=>{const on=!!s.on[i];o.l.sel=on;o.t.position.y=on?.1:0})},
-     hitOf:s=>S[s.id+(s.nar?'n':'')].I.map((o,i)=>({o:o.o,sel:'kit'+i}))}},
+   kit:()=>kitScene(id=>KIT[id],item),
    /* 점토: 떼기 */
    cut(){const g=G();sheet(g,9.4,4.6,.2,.2,-.012);const S={};const e=G();M(e,ballGeo,phy('#FDFCF9',{roughness:.42,clearcoat:.25}),0,.95,0).scale.setScalar(.95);contact(e,.1,.06,2.9,2.4,.5);e.position.set(3.2,0,0);g.add(e);lab(e,'탁구공',0,0,1.3);const ar=curveArrow([[-1.35,1.95,.2],[-.6,2.35,.25],[.15,1.95,.3]],.055);g.add(ar);
     return{g,fit:s=>({x:.1,y:1.05,z:.3,w:s.nar?4.6:4.9,h:1.95,pit:.34}),pose(s,p){for(const k in S)S[k].g.visible=k===s.id;if(!S[s.id]){const q=G(),c=COL[s.id].a,b=block(c,2.5,1.15,1.7);b.position.set(-2.55,0,0);b.rotation.y=.12;const l=clayLump(c,s.id==='me'?.6:s.id==='ma'?.68:.8,4);q.add(b,l);lab(b,{me:'흰색 점토',ve:'흰색 점토',ma:'빨간색 점토'}[s.id],0,0,1.35);g.add(q);S[s.id]={g:q,l}}
@@ -3037,6 +3020,91 @@ const G3=(function(){
     return{g,fit:s=>{const o=S[s.id];const w=o?o.w:4;const t=o?o.tp:3;return{x:0,y:t/2-.42,z:.2,w:s.nar?w+.35:w+.8,h:t/2+.6,pit:.2}},prep(s){if(S[s.id])return;const q=G(),mine=s.id,L=mine==='ea'?['ne','ea','ve']:PL[mine].sz==='big'?[mine,'ea']:['ea',mine],K=1.22,O={};let x=0,A=[];L.forEach((id,i)=>{const r=RS[id]*K,w=id==='sa'?r*1.62:r;x+=i?w+.55:w;const o=onStand(id,r);o.q.full();o.g.position.x=x;x+=w;q.add(o.g);lab(o.g,PL[id].n+' 모형',0,0,r*.8+.36).sel=id===mine;O[id]=o});g.add(q);q.position.x=-x/2;S[s.id]={g:q,O,w:x/2,cx:0,tp:Math.max(...L.map(k=>O[k].s.y+RS[k]*K)),m:O[mine]}},
      spin:s=>S[s.id]&&S[s.id].m.q.b,pose(s,p){for(const k in S)S[k].g.visible=k===s.id;const o=S[s.id].m,d=sm(p,.1,.8);o.q.g.position.y=o.s.y+(1-d)*.7}}}
   };
+ return MK};
+
+/* 만들기 공방 입체 작업대(three.js r159). 못 받거나 WebGL이 없거나 '평면 그림'을 고르면 flat.js의 평면 그림. 장면은 만들기마다 scene.js의 SCENE(K) */
+const G3=(function(){
+ const LIBS=['../../../common/lib/three.min.js','https://hongjihee1005.github.io/hong_teacher/common/lib/three.min.js'];
+ let T=null,state='idle',W=null,cb={};
+ function need(){if(state!=='idle')return;state='load';if(window.WebGLRenderingContext)lib(0);else{state='no';cb.state()}}
+ function lib(i){if(window.THREE){T=window.THREE;boot();return}if(i>=LIBS.length){state='no';cb.state();return}const s=document.createElement('script');s.src=LIBS[i];s.onload=()=>{T=window.THREE;if(T)boot();else lib(i+1)};s.onerror=()=>{s.remove();lib(i+1)};document.head.appendChild(s)}
+ function boot(){try{W=make();state='ok'}catch(e){if(window.console)console.warn(e);state='no'}cb.state()}
+
+ function make(){
+  const cv=cb.canvas,tl=cb.tags;
+  const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  let PR=Math.min(window.devicePixelRatio||1,1.75);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(26,1.6,.5,120),FF='Pretendard,"Malgun Gothic",sans-serif';
+  const canvas=(w,h,d)=>{const c=document.createElement('canvas');c.width=w;c.height=h;d(c.getContext('2d'),w,h);return c};
+  const tex=(c,o)=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return Object.assign(t,o||{})};
+  /* 빛: 왼쪽 큰 창 하나, 위쪽 등 */
+  (function(){const room=new T.Scene(),put=(w,h,d,x,y,z,c,k)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);room.add(m)};
+   put(20,12,20,0,3,0,'#E4DBCB',.8);put(20,.2,20,0,-2.6,0,'#D2A874',.62);for(let i=0;i<2;i++)for(let j=0;j<2;j++)put(.1,2.6,2.2,-9.6,2.8+i*3-1,2.4+j*2.6,'#F7FBFF',9);put(5,.1,1.2,1,8.6,1,'#FFF6E6',6);put(.1,4,.6,9.6,3,2,'#FFF1DC',2.4);
+   const P=new T.PMREMGenerator(R);sc.environment=P.fromScene(room,.02).texture;P.dispose()})();
+  const sun=new T.DirectionalLight('#FFF1DC',1.9);sun.position.set(-6,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;Object.assign(sun.shadow.camera,{left:-11,right:11,top:9,bottom:-8,near:1,far:32});sc.add(sun);
+  /* 벽: 무늬 없는 밝은 벽(눈길이 모형으로 가게) */
+  const wallT=dk=>tex(canvas(1024,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);(dk?['#2A2622','#38322C','#453D34']:['#F7F2E8','#F1E9DB','#E6DAC5']).forEach((c,i)=>g.addColorStop(i/2,c));x.fillStyle=g;x.fillRect(0,0,w,h);}));
+  const wall=new T.Mesh(new T.PlaneGeometry(84,28),new T.MeshBasicMaterial({toneMapped:false}));wall.position.set(0,8,-13);sc.add(wall);
+  /* 작업대: 밝은 나무 널 */
+  const deskT=dk=>{const t=tex(canvas(1024,1024,(x,w,h)=>{const n=5;for(let i=0;i<n;i++){const y=i*h/n,c=dk?['#7A6044','#71593F','#80664A','#755C41','#7C6246'][i]:['#E9CFA4','#E4C899','#EDD5AD','#E6CB9E','#EBD1A7'][i];x.fillStyle=c;x.fillRect(0,y,w,h/n);x.save();x.beginPath();x.rect(0,y,w,h/n);x.clip();for(let k=0;k<34;k++){const yy=y+rnd(i*50+k,1)*h/n;x.strokeStyle='rgba(134,88,40,'+(.05+rnd(i*50+k,2)*.13)+')';x.lineWidth=.8+rnd(i*50+k,3)*2.2;x.beginPath();x.moveTo(0,yy);for(let q=1;q<=8;q++)x.lineTo(w*q/8,yy+Math.sin(q/8*Math.PI*2+k)*5);x.stroke()}x.restore();x.fillStyle='rgba(96,62,28,.34)';x.fillRect(0,y,w,2);const jx=rnd(i,9)*w;x.fillRect(jx,y,2,h/n)}}),{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping});t.repeat.set(6,3.6);return t};
+  const desk=new T.Mesh(new T.BoxGeometry(90,.5,54),new T.MeshStandardMaterial({roughness:.58,envMapIntensity:.75}));desk.position.set(0,-.25,14.6);desk.receiveShadow=true;sc.add(desk);
+  const TN={};let tn='';function tone(k){if(k===tn)return;tn=k;if(!TN[k])TN[k]={w:wallT(k==='dk'),d:deskT(k==='dk')};wall.material.map=TN[k].w;desk.material.map=TN[k].d;wall.material.needsUpdate=desk.material.needsUpdate=true;sc.background=new T.Color(k==='dk'?'#38322C':'#EFE7D9');sun.intensity=k==='dk'?1.75:1.9;kick()}
+
+  /* ── 도우미 ── */
+  const G=()=>new T.Group(),std=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{})),phy=(c,o)=>new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.35},o||{}));
+  const M=(p,ge,ma,x,y,z,ns)=>{const m=new T.Mesh(ge,ma);m.position.set(x||0,y||0,z||0);m.castShadow=!ns;m.receiveShadow=!ns;p.add(m);return m};
+  const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(a,b,h,n,o)=>new T.CylinderGeometry(a,b,h,n||40,1,!!o),lat=(a,n)=>new T.LatheGeometry(a.map(p=>new T.Vector2(p[0],p[1])),n||48),sph=(r,n)=>new T.SphereGeometry(r,n||30,Math.round((n||30)*.7)),tor=(r,t)=>new T.TorusGeometry(r,t,12,60);
+  const cl=x=>Math.max(0,Math.min(1,x)),ease=p=>1-Math.pow(1-cl(p),3),sm=(p,a,b)=>{const q=cl((p-a)/(b-a));return q*q*(3-2*q)},lerp=(a,b,t)=>a+(b-a)*t;
+  const rshape=(w,d,r)=>{const s=new T.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s};
+  const ext=(s,h,bv)=>{const g=new T.ExtrudeGeometry(s,{depth:h-2*bv,bevelEnabled:bv>0,bevelSize:bv,bevelThickness:bv,bevelSegments:3,curveSegments:40});g.rotateX(-Math.PI/2);g.translate(0,bv,0);return g};
+  const rbox=(w,h,d,r)=>ext(rshape(w-.06,d-.06,r||.12),h,.03);
+  const spotT=tex(canvas(128,128,x=>{const g=x.createRadialGradient(64,64,14,64,64,64);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(.55,'rgba(0,0,0,.24)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}));
+  const contact=(p,x,z,w,d,o,y)=>{const m=M(p,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:spotT,transparent:true,depthWrite:false,toneMapped:false,color:'#3A2410',opacity:o||.5}),x,y||.012,z,1);m.rotation.x=-Math.PI/2;m.renderOrder=-1;return m};
+  const paperM=std('#FFFFFF',{roughness:.95,emissive:'#FFFDF8',emissiveIntensity:.22,side:T.DoubleSide}),steel=std('#C9CFD4',{metalness:1,roughness:.28}),dark=phy('#2C3640',{roughness:.4,clearcoat:.5}),blackP=phy('#26282C',{roughness:.45,clearcoat:.4});
+  const cane=(p,a,b,r,ma,r2)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),m=M(p,cyl(r2==null?r:r2,r,d.length(),18),ma);m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return m};
+  const sheet=(p,w,d,x,z,ry)=>{const m=M(p,box(w,.02,d),paperM,x,.012,z);m.rotation.y=ry||0;return m};
+  /* 재단 매트: 흰 재료가 잘 보이게 */
+  const matT=tex(canvas(1024,512,(x,w,h)=>{x.fillStyle='#7FA08F';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=1.5;for(let i=1;i<24;i++){x.beginPath();x.moveTo(i*w/24,0);x.lineTo(i*w/24,h);x.stroke()}for(let i=1;i<12;i++){x.beginPath();x.moveTo(0,i*h/12);x.lineTo(w,i*h/12);x.stroke()}x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;x.strokeRect(14,14,w-28,h-28)}));
+  const matM=std('#FFFFFF',{map:matT,roughness:.86,envMapIntensity:.6});
+  const cmat=(p,w,d,x,z,ry)=>{const e=std('#6B8C7C',{roughness:.9}),m=new T.Mesh(box(w,.04,d),[e,e,matM,e,e,e]);m.position.set(x,.0,z);m.rotation.y=ry||0;m.receiveShadow=true;p.add(m);return m};
+  /* 굽은 화살표(움직이는 방향) */
+  const arM=std('#1F8060',{emissive:'#1F8060',emissiveIntensity:.35,roughness:.55});
+  function curveArrow(pts,r){const g=G(),c=new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q))),L=c.getLength(),hl=Math.min(.42,L*.4),e=1-hl/L,pp=[];for(let i=0;i<=24;i++)pp.push(c.getPoint(e*i/24));M(g,new T.TubeGeometry(new T.CatmullRomCurve3(pp),30,r||.05,10),arM,0,0,0,1);const a=c.getPoint(e),b=c.getPoint(1),h=M(g,new T.ConeGeometry((r||.05)*2.9,hl,22),arM,0,0,0,1);h.position.copy(a).lerp(b,.5);h.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());return g}
+
+  /* ── 이름표(화면 글자). sel을 주면 누를 수 있는 단추 ── */
+  const labs=[];const pv=new T.Vector3();
+  function lab(p,t,x,y,z,o){const e={p:new T.Object3D(),t,o:o||{}};e.p.position.set(x,y,z);p.add(e.p);labs.push(e);return e}
+  function labels(){labs.forEach(e=>{let v=e.on!==false;for(let q=e.p;q&&v;q=q.parent)if(!q.visible)v=false;if(!v){if(e.d)e.d.hidden=true;return}
+    const btn=!!e.o.sel;if(!e.d){e.d=document.createElement(btn?'button':'span');if(btn){e.d.type='button';e.d.addEventListener('click',()=>cb.pick(e.o.sel))}tl.appendChild(e.d)}
+    if(e.last!==e.t){e.last=e.t;const a=e.t.split('|');e.d.innerHTML='';const b=document.createElement('b');b.textContent=a[0];e.d.appendChild(b);if(a[1]){const s=document.createElement('small');s.textContent=a[1];e.d.appendChild(s)}}
+    e.d.hidden=false;const c='gg-lb'+(btn?' gg-lbb':'')+(e.sel?' gg-lbs':'')+(e.ok?' gg-lbk':'');if(e.d.className!==c)e.d.className=c;if(btn)e.d.disabled=!!e.dis;if(btn)e.d.setAttribute('aria-pressed',e.sel?'true':'false');
+    e.p.getWorldPosition(pv);pv.project(cam);e.d.style.transform='translate('+((pv.x+1)/2*cw).toFixed(1)+'px,'+((1-pv.y)/2*ch).toFixed(1)+'px) translate(-50%,0)'})}
+
+  /* ── 자주 쓰는 도구 ── */
+  const bumpT=(()=>{const t=new T.CanvasTexture(canvas(512,256,x=>{x.fillStyle='#808080';x.fillRect(0,0,512,256);for(let i=0;i<240;i++){const g=x.createRadialGradient(0,0,0,0,0,1),r=10+rnd(i,1)*34,d=rnd(i,2)>.5;g.addColorStop(0,d?'rgba(255,255,255,.16)':'rgba(0,0,0,.17)');g.addColorStop(1,'rgba(128,128,128,0)');x.save();x.translate(rnd(i,3)*512,rnd(i,4)*256);x.scale(r*1.5,r);x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore()}
+  for(let i=0;i<26;i++){const X=rnd(i,6)*512,Y=30+rnd(i,7)*196,a=rnd(i,8)*3;for(let k=0;k<7;k++){x.strokeStyle='rgba(0,0,0,.13)';x.lineWidth=1.3;x.beginPath();x.ellipse(X,Y,4+k*3.1,3+k*2.2,a,.3,3.6);x.stroke()}}}));t.wrapS=T.RepeatWrapping;return t})();   /* 손자국 */
+  const noise=(x,y,z,s)=>Math.sin(x*2.1+s)*Math.cos(y*1.7+s*2)*.5+Math.sin(y*3.3+z*2.2+s)*.3+Math.sin(z*4.1-x*3.2+s*3)*.2;
+  const bandM=std('#F3EBDC',{roughness:.93,side:T.DoubleSide,emissive:'#F3EBDC',emissiveIntensity:.12});
+  /* 펜: 끝이 원점, 몸통이 +y */
+  function pen(c,mk){const g=G(),w=mk?.155:.115,L=mk?2.5:2.35,bd=phy(mk?'#FAFAF8':'#34373D',{roughness:.35,clearcoat:.5}),cm=phy(c,{roughness:.4,clearcoat:.5});M(g,cyl(.03,.02,.1,14),std(c),0,.05,0);M(g,cyl(w*.55,.032,.17,20),std('#D7DADD',{roughness:.5}),0,.17,0);M(g,cyl(w*.8,w*.62,.22,22),cm,0,.36,0);M(g,cyl(w,w*.92,L-.75,26),bd,0,.47+(L-.75)/2,0);M(g,cyl(w*1.02,w*1.02,.42,26),cm,0,.62+(L-.75)*.62,0,0);M(g,cyl(w*.86,w,.22,24),cm,0,.47+(L-.75)+.11,0);return g}
+  function penSide(c,mk){const g=G(),q=pen(c,mk);q.rotation.z=-Math.PI/2;q.position.set(-1.25,mk?.155:.115,0);g.add(q);contact(g,0,.06,3,.5,.4);return g}
+  function scissors(){const g=G(),bl=(s)=>{const h=G(),sh=new T.Shape();sh.moveTo(-.05,-.1);sh.lineTo(.0,1.55);sh.lineTo(.09*1,1.42);sh.lineTo(.14,-.1);sh.closePath();const m=M(h,ext(sh,.035,.006),steel);m.rotation.y=0;const r=M(h,tor(.3,.075),phy('#E2674A',{roughness:.4,clearcoat:.4}),.18,0,0);r.rotation.x=Math.PI/2;r.position.set(.17,.02,.82);r.scale.set(.86,1.25,1);cane(h,[.04,.02,.05],[.1,.02,.5],.06,phy('#E2674A',{roughness:.4,clearcoat:.4}));h.scale.x=s;return h};
+   const a=bl(1),b=bl(-1);b.position.y=.045;g.add(a,b);M(g,cyl(.055,.055,.12,20),steel,0,.05,-.12);g.open=v=>{a.rotation.y=v;b.rotation.y=-v};g.open(.22);return g}      /* 날 끝이 -z */
+  function clayLump(c,s,seed){const ge=new T.SphereGeometry(1,40,28),p=ge.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.16*noise(x*1.3,y*1.3,z*1.3,seed||1);p.setXYZ(i,x*k,Math.max(-.72,y*k*.86),z*k)}ge.computeVertexNormals();const g=G(),m=M(g,ge,phy(c,{roughness:.82,bumpMap:bumpT,bumpScale:1.6,sheen:.35,sheenRoughness:.7}));m.scale.setScalar(s||1);m.position.y=.7*(s||1);contact(g,.05,.04,2.9*(s||1),2.6*(s||1),.5);g.m=m;return g}
+  function block(c,w,h,d){const g=G();M(g,rbox(w,h,d,.16),phy(c,{roughness:.8,bumpMap:bumpT,bumpScale:1.2}));contact(g,.04,.05,w*1.5,d*1.6,.5);return g}
+  function smallBox(t,c,w,h,d){const g=G(),f=tex(canvas(512,Math.round(512*h/w),(x,a,b)=>{x.fillStyle=c;x.fillRect(0,0,a,b);x.fillStyle='#FFFFFF';x.fillRect(a*.09,b*.24,a*.82,b*.52);x.fillStyle='#2B3442';x.font='800 '+Math.round(b*.25)+'px '+FF;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a/2,b*.51)}));const m=std('#FFFFFF',{map:f,roughness:.7}),e=std(c,{roughness:.75});const o=new T.Mesh(box(w,h,d),[e,e,e,e,m,e]);o.position.y=h/2;o.castShadow=o.receiveShadow=true;g.add(o);M(g,new T.CircleGeometry(w*.22,32),std('#F4F1EA',{roughness:.9}),0,h+.004,0,1).rotation.x=-Math.PI/2;const s=M(g,sph(w*.17,18),phy('#EEF4F7',{transparent:true,opacity:.75,roughness:.35}),.02,h+.02,0);s.scale.set(1.1,.8,.6);contact(g,.05,.05,w*1.5,d*2,.5);return g}
+  const tapeT=(n)=>tex(canvas(1024,72,(x,w,h)=>{x.fillStyle='#F7D34B';x.fillRect(0,0,w,h);x.fillStyle='#2A2A2A';x.font='700 26px '+FF;x.textAlign='center';for(let i=0;i<=n;i++){const X=8+i/n*(w-16);x.fillRect(X-1.2,0,2.4,i%5?20:34);if(i%5===0&&i)x.fillText(i,Math.min(w-18,X),60)}}));
+  function tapeCase(){const g=G();const c=M(g,cyl(.42,.42,.3,40),phy('#F0B93A',{roughness:.4,clearcoat:.5}),0,.42,0);c.rotation.x=Math.PI/2;const d=M(g,cyl(.24,.24,.32,32),dark,0,.42,0);d.rotation.x=Math.PI/2;contact(g,.04,.03,1.1,.7,.5);return g}
+  function glue(){const g=G(),y=M(g,cyl(.17,.17,1.15,28),phy('#F6D44F',{roughness:.4,clearcoat:.4}),0,.17,0);y.rotation.z=Math.PI/2;const c=M(g,cyl(.18,.18,.36,28),phy('#3E8E62',{roughness:.4,clearcoat:.4}),.7,.18,0);c.rotation.z=Math.PI/2;contact(g,.1,.05,2,.6,.45);return g}
+  function pencil(){const g=G();M(g,cyl(.07,.07,1.7,6),phy('#E9B53B',{roughness:.5}),0,1.12,0);M(g,cyl(.07,.012,.27,16),std('#E8CFA6'),0,.135,0);M(g,cyl(.02,.004,.07,10),std('#2B2B2B'),0,.035,0);M(g,cyl(.072,.072,.16,16),std('#D77A78'),0,2.03,0);return g}
+  /* 준비물 늘어놓기 장면: list(id) = [[물체 키, 이름, 좁은 화면 이름?]…], item(키, id) = 물체(가로·깊이 2 안쪽) */
+  function kitScene(list,item){const g=G(),S={};const sh=cmat(g,1,1,0,.2);
+    return{g,fit:s=>{const n=list(s.id).length,c=s.nar?3:n>5?4:n,r=Math.ceil(n/c);return s.nar?{x:0,y:.1,z:.45,w:3.95,h:r*1.32,pit:.82}:{x:0,y:.3,z:.45,w:c*1.5+.3,h:r>1?2.75:1.75,pit:.68}},
+     pose(s){const key=s.id+(s.nar?'n':'');for(const k in S)S[k].g.visible=k===key;if(!S[key]){const K=list(s.id),n=K.length,c=s.nar?3:n>5?4:n,rows=Math.ceil(n/c),q=G(),I=K.map((a,i)=>{const r=Math.floor(i/c),m=r===rows-1?n-r*c:c,o=G(),t=item(a[0],s.id);o.add(t);o.position.set((i%c-(m-1)/2)*(s.nar?2.6:3),0,(r-(rows-1)/2)*(s.nar?3:3.05));q.add(o);return{t,o,l:lab(o,s.nar?(a[2]||a[1]).replace(/ (점토|유성펜|페인트 마커)$/,'|$1'):a[1],0,0,1.12,{sel:'kit'+i})}});g.add(q);S[key]={g:q,I,w:c*(s.nar?2.6:3)+.6,d:rows*3.05+.5}}
+      const q=S[key];sh.scale.set(q.w,1,q.d);sh.position.z=.3;q.I.forEach((o,i)=>{const on=!!s.on[i];o.l.sel=on;o.t.position.y=on?.1:0})},
+     hitOf:s=>S[s.id+(s.nar?'n':'')].I.map((o,i)=>({o:o.o,sel:'kit'+i}))}}
+  const K={T,G,std,phy,M,box,cyl,lat,sph,tor,cl,ease,sm,lerp,rshape,ext,rbox,contact,paperM,steel,dark,blackP,cane,sheet,cmat,arM,curveArrow,canvas,tex,FF,lab,noise,bumpT,pen,penSide,scissors,clayLump,block,smallBox,tapeT,tapeCase,glue,pencil,kitScene,bandM};
+  const MK=SCENE(K);
 
   /* ── 진행 ── */
   const S={};let now=null,ST={k:''};
@@ -3059,143 +3127,120 @@ const G3=(function(){
   function size(f){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const q=cb.free(w,h);if(!f&&w===cw&&h===ch&&q.join()===F.join())return;const big=!cw||Math.abs(q[3]-F[3])>60||w!==cw;cw=w;ch=h;F=q;R.setPixelRatio(PR);R.setSize(w,h,false);cam.aspect=q[2]/q[3];cam.setViewOffset(q[2],q[3],-q[0],-q[1],w,h);cam.updateProjectionMatrix();if(now){ST.nar=nar();if(big)place(1)}kick()}
   if(window.ResizeObserver){const o=new ResizeObserver(()=>size());o.observe(cv.parentNode);o.observe(cb.dock)}addEventListener('resize',()=>size());document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis)kick()});
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();state='no';cb.state()});
-  return{tone,size,show(s,key){const t=performance.now(),nw=key!==ST.key;s.key=key;s.t1=nw||s.id!==ST.id||s.pick!==ST.pick||s.ok!==ST.ok?t:ST.t1;s.t0=nw?t:ST.t0;if(RM)s.ms=0;ST=s;show(s);size();ST.nar=nar();if(nw){C.sp=0;C.yaw=C.yaw1=0;C.pit=C.pit1=now.fit(ST).pit;pose(t);place(1)}kick()},replay(){ST.t0=performance.now();C.sp=0;kick()},
+  return{tone,size,show(s,key){const t=performance.now(),nw=key!==ST.key||s.k!==ST.k;s.key=key;s.t1=nw||s.id!==ST.id||s.pick!==ST.pick||s.ok!==ST.ok?t:ST.t1;s.t0=nw?t:ST.t0;if(RM)s.ms=0;ST=s;show(s);size();ST.nar=nar();if(nw){C.sp=0;C.yaw=C.yaw1=0;C.pit=C.pit1=now.fit(ST).pit;pose(t);place(1)}kick()},replay(){ST.t0=performance.now();C.sp=0;kick()},
    /* 그림 한 장 찍기 */
-   shot(id,w,h){const k=[ST,cam.aspect,Object.assign({},C)];show({k:'one',id});ST={k:'one',id,ms:0,t0:0,t1:0};now.pose(ST,1,0);cam.clearViewOffset();cam.aspect=w/h;cam.updateProjectionMatrix();R.setPixelRatio(1);R.setSize(w,h,false);C.yaw=C.yaw1=0;C.pit=C.pit1=.2;place(1);R.render(sc,cam);const u=cv.toDataURL('image/jpeg',.9);ST=k[0];Object.assign(C,k[2]);cw=0;if(ST.k)show(ST);return u},
+   shot(q,w,h){const k=[ST,cam.aspect,Object.assign({},C)];q=Object.assign({},q,{ms:0,t0:0,t1:0});show(q);ST=q;now.pose(ST,1,0);cam.clearViewOffset();cam.aspect=w/h;cam.updateProjectionMatrix();R.setPixelRatio(1);R.setSize(w,h,false);C.yaw=C.yaw1=0;C.pit=C.pit1=now.fit(ST).pit;place(1);R.render(sc,cam);const u=cv.toDataURL('image/jpeg',.9);ST=k[0];Object.assign(C,k[2]);cw=0;if(ST.k)show(ST);return u},
    /* 시험용 */seek(p){ST.hold=p;C.sp=0;pose(performance.now());place(1);R.render(sc,cam);labels()},R,get ST(){return ST},sc}
  }
  return{init(o){cb=o},need,get state(){return state},get w(){return W}}})();
+/* 인쇄물: 만드는 방법 한 장 · 작품 카드 — 모두 A4 1쪽. 만들기마다 더할 것은 WORK.print에서 PR.out(글, 'pr-이름') */
+const PR=(function(){
+ const box=()=>$('#ggPr'),made='<p class="pr-made">'+WORK.made+'</p>';
+ const lines=n=>'<div class="pr-ln">'+'<i></i>'.repeat(n)+'</div>';
+ let quiet=0;function out(h,c){const b=box();b.className='pr '+c;b.innerHTML=h;if(quiet)return;document.documentElement.classList.add('gg-printing');const im=$$('img',b),go=()=>setTimeout(()=>print(),60);Promise.all(im.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts&&document.fonts.ready).then(go,go)}
+ function how(id){const Q=WORK.how(id,PO(id)),S=WORK.steps(id),n=S.length,odd=n%2,m=Q.memo,mt=(m[1]||'').trim();
+  out('<header><div><small>만드는 방법</small><h1>'+esc(Q.h)+'</h1></div><p>'+Q.p+'</p></header><ol>'+S.map((t,i)=>'<li><h2><i>'+(i+1)+'</i>'+t.t+(t.hx||'')+'</h2>'+(!t.np?'<div class="pr-pic">'+FL.scene(Object.assign({k:t.k,id,i,pr:1,done:1},t.s),{bare:1,t:t.t})+'</div>':'')+(t.pd!=null?(t.pd?'<p>'+t.pd+'</p>':lines(2))+'<div class="pr-draw"></div>':'<p>'+t.d+'</p>')+(t.c?'<p class="pr-c"><b>조심해요</b> '+t.c+(t.csrc?' (이 자료)':'')+'</p>':'')+'</li>').join('')+'<li class="pr-memo"><h2>'+m[0]+'</h2>'+(mt?'<p>'+esc(mt)+'</p>':'')+lines(mt?3:4)+'</li>'+(odd?'':'<li class="pr-memo"><h2>고칠 점</h2>'+lines(4)+'</li>')+'</ol><p class="pr-src">'+Q.src+'</p>'+made,'pr-how pr-n'+Math.ceil((n+(odd?1:2))/2))}
+ function card(){const id=DB.cur,Q=WORK.card(id,P()),p=P(),ph=p.photo||memPhoto[id];const f=q=>{const n=q[4];return '<div class="pr-f"><b>'+q[1]+'</b>'+((p[q[0]]||'').trim()?'<p>'+esc(p[q[0]])+'</p>'+(n>2?lines(n-2):''):lines(n))+'</div>'},w=Q.f[0];
+  out('<header><div><small>'+Q.small+' 작품 카드</small><h1>'+esc(Q.h)+'</h1></div><div class="pr-who"><b>'+w[1]+'</b><u>'+esc(p[w[0]]||'')+'</u></div></header><div class="pr-ph">'+(ph?'<img src="'+ph+'" alt="">':'<span>작품 사진을 붙이거나 그림으로 그려요.</span>')+'</div>'+Q.f.slice(1).map(f).join('')+made,'pr-card')}
+ addEventListener('beforeprint',()=>{if(!box().innerHTML&&DB.cur){quiet=1;try{DB.st==='card'?card():how(DB.cur)}finally{quiet=0}}});
+ addEventListener('afterprint',()=>{document.documentElement.classList.remove('gg-printing');box().innerHTML=''});
+ return{how,card,out,lines}})();
 
-/* 화면: 고르기 → 계획 → 만들기 → 고치기 → 작품 카드 */
-const KEY='hj-g4planetmake-v1',$=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[].slice.call((r||document).querySelectorAll(s));
-const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const jo=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
-let DB={};try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-DB=Object.assign({cur:'',st:'pick',pv:0,mk:0,flat:0,P:{}},DB);
+/* 화면: 고르기 → 계획 → 만들기 → 고치기 → 작품 카드. 내용은 만들기마다 data.js의 WORK */
+let DB={};try{DB=JSON.parse(localStorage.getItem(WORK.key))||{}}catch(e){}
+DB=Object.assign({cur:'',st:'pick',pv:0,mk:0,fx:0,flat:0,P:{}},DB);
 let memPhoto={};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){const c=JSON.parse(JSON.stringify(DB));for(const k in c.P)if(c.P[k].photo){memPhoto[k]=c.P[k].photo;delete c.P[k].photo}try{localStorage.setItem(KEY,JSON.stringify(c))}catch(_){}flash('사진이 커서 이 화면을 닫으면 사진만 지워져요.')}}
-const P=()=>DB.P[DB.cur]||(DB.P[DB.cur]={surf:[],kit:{},ck:{}});
-const cmOf=id=>{const v=+((DB.P[id]||{}).cm);return v>=6&&v<=30?v:PL[id].cm};
-const ST=[['pick','고르기'],['plan','계획하기'],['make','만들기'],['fix','고치기'],['card','작품 카드']];
-let sel=DB.cur||'',msg='';
+function save(){try{localStorage.setItem(WORK.key,JSON.stringify(DB))}catch(e){const c=JSON.parse(JSON.stringify(DB));for(const k in c.P)if(c.P[k].photo){memPhoto[k]=c.P[k].photo;delete c.P[k].photo}try{localStorage.setItem(WORK.key,JSON.stringify(c))}catch(_){}flash('사진이 커서 이 화면을 닫으면 사진만 지워져요.')}}
+const PO=id=>DB.P[id]||{},P=()=>DB.P[DB.cur]||(DB.P[DB.cur]={kit:{},ck:{}});
+const ST=[['pick','고르기'],['plan','계획하기'],['make','만들기'],['fix',WORK.fixName||'고치기'],['card','작품 카드']];
+let sel=DB.cur||'',T0='';
 function flash(t){const f=$('#ggFlash');f.textContent=t;f.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>f.hidden=true,3200)}
 const canGo=s=>s==='pick'||!!DB.cur;
-function go(s){if(!canGo(s)){flash('먼저 만들 행성을 골라요.');return}DB.st=s;msg='';save();render();const h=$('#ggH');if(h)h.focus({preventScroll:true});if(innerWidth<821)scrollTo(0,0)}
+function go(s){if(!canGo(s)){flash(WORK.ask);return}DB.st=s;save();render();const h=$('#ggH');if(h)h.focus({preventScroll:true});if(innerWidth<821)scrollTo(0,0)}
 
-/* ── 지금 장면 ── */
-function spec(){const s=DB.st,id=DB.cur;
- if(s==='pick')return[{k:'line',id:sel,mats:1},'line'];
- if(s==='plan'){const p=P(),v=DB.pv;
-  if(v===0)return[id==='ea'?{k:'line',id:p.size==='5'?'ea':''}:{k:'size',pid:id,pick:p.size||'',ok:p.size===PL[id].sz},'size'+id];
-  if(v===1)return[{k:'mat',pick:p.mat||'',ok:p.mat===PL[id].m},'mat'];
-  if(v===2)return[{k:'surf',pick:p.surf},'surf'];
-  return[{k:'kit',id,on:KIT[id].map((q,i)=>!!p.kit[i])},'kit'+id]}
- if(s==='make'){const S=steps(id),t=S[Math.min(DB.mk,S.length-1)];const o={k:t.k==='air'?'gap':t.k,id,i:Math.min(DB.mk,S.length-1),ms:t.ms};if(t.k==='gap'||t.k==='air'){o.cm=cmOf(id);o.air=t.k==='air'?1:0}return[o,'mk'+id+t.id]}
- if(s==='fix')return[{k:'line',id,mats:0},'fix'];
- return null}
+/* ── 지금 쪽 ── {t 제목, k 작은 머리, n 제목 아래 한 줄, b 받침, f 이동, ok 이어서 켜짐, s 장면, hit 장면에서 누름} */
+let V=null;const clampI=(v,n)=>Math.max(0,Math.min(n-1,v||0));
+function view(){const s=DB.st,id=DB.cur;let h;
+ if(s==='pick'){h=WORK.pick(sel);h.s=WORK.pickScene(sel);h.f=pri('start',h.go,!sel);h.hit=v=>{sel=v;render()}}
+ else if(s==='plan'){const L=WORK.plan(id,P()),v=DB.pv=clampI(DB.pv,L.length);h=L[v]();h.k='계획하기 '+(v+1)+' / '+L.length;const last=v===L.length-1;h.f=back()+(h.all&&!h.ok?btn('all','모두 챙겼어요','gg-txt'):'')+pri('nx',last?'만들기 시작':'이어서',last?!!h.must&&!h.ok:!h.ok)}
+ else if(s==='make'){const S=WORK.steps(id),i=DB.mk=clampI(DB.mk,S.length),t=S[i];h={k:WORK.items[id].mk+' 만들기 '+(i+1)+' / '+S.length,t:t.d,big:1,n:t.c?note('care','조심해요',t.c+(t.csrc?SRC:'')):'',s:Object.assign({k:t.k,id,i,ms:t.ms},t.s),ok:t.ok!==false};
+  h.b='<div class="gg-prog" aria-hidden="true">'+S.map((q,j)=>'<i class="'+(j<i?'d':j===i?'n':'')+'"></i>').join('')+'</div><div class="gg-say"><b class="gg-big">'+(i+1)+'. '+t.t+'</b><p>'+t.tip+(t.src?SRC:'')+'</p></div>'+(t.b?t.b():'');
+  h.f=back()+(t.f?t.f():'')+pri('nx',i===S.length-1?WORK.last||'살펴보기':'이어서',!h.ok)}
+ else if(s==='fix'){const L=WORK.fix(id,P()),v=DB.fx=clampI(DB.fx,L.length);h=L[v]();if(L.length>1)h.k=ST[3][1]+' '+(v+1)+' / '+L.length;h.f=back()+pri('nx',v===L.length-1?'작품 카드 쓰기':'이어서',h.ok===false)}
+ return h}
+function spec(){return V&&DB.st!=='card'?[V.s,DB.st+(DB.st==='pick'?'':DB.cur+'/'+(DB.st==='plan'?DB.pv:DB.st==='make'?DB.mk:DB.fx))]:null}
 const use3=()=>!DB.flat&&G3.state==='ok';
 function scene(){const q=spec(),el=$('#ggScene');document.documentElement.classList.toggle('gg-noscene',!q);if(!q)return;
- const on=use3();el.classList.toggle('gg-3on',on);$('#ggFlat').innerHTML=on?'':FL.scene(Object.assign({done:1},q[0]),{t:title()});
+ const on=use3();el.classList.toggle('gg-3on',on);$('#ggFlat').innerHTML=on?'':FL.scene(Object.assign({done:1},q[0]),{t:T0});
  const fl=$('#ggFlat');fl.style.top=fl.style.bottom='';if(!on&&matchMedia('(min-width:821px)').matches){const t=el.getBoundingClientRect(),z=t.height/el.clientHeight||1;fl.style.top=($('#ggHead').getBoundingClientRect().bottom-t.top)/z+14+'px';fl.style.bottom=(t.bottom-$('#ggDock').getBoundingClientRect().top)/z+14+'px'}
  if(on){G3.w.tone(isDark()?'dk':'lt');G3.w.show(Object.assign({},q[0]),q[1])}else G3.need();
  const fb=$('#ggFlatB');fb.hidden=G3.state!=='ok';$('span',fb).textContent=DB.flat?'입체로 보기':'평면 그림';
- const mk=DB.st==='make';$('#ggRe').hidden=!(mk&&on&&!RM);$('#ggTurn').hidden=!(on&&mk&&['paint','roll','tie','fit','stand','put'].indexOf(q[0].k)>=0)}
+ $('#ggRe').hidden=!(q[0].ms&&on&&!RM);$('#ggTurn').hidden=!(on&&DB.st==='make'&&(WORK.turn||[]).indexOf(q[0].k)>=0)}
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 
-/* ── 글 ── */
-let T0='';const title=()=>T0;
+/* ── 받침 부품 ── */
 const btn=(a,t,c,x)=>'<button type="button" class="gg-b '+(c||'')+'" data-a="'+a+'"'+(x||'')+'>'+t+'</button>';
 const pri=(a,t,dis)=>btn(a,'<span>'+t+'</span>'+I.next,'gg-pri',dis?' disabled':'');
 const back=()=>btn('back',I.prev+'<span>이전</span>','gg-txt');
-const seg=(a,opts,v)=>'<div class="gg-seg" role="group">'+opts.map(o=>'<button type="button" data-a="'+a+'" data-v="'+o[0]+'" aria-pressed="'+(v===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
-function view(){const s=DB.st,id=DB.cur,Q=PL[id],p=id?P():null;let h={t:'',n:'',b:'',f:''};
- if(s==='pick'){h.t='어떤 행성을 만들까요?';h.n='';const q=PL[sel];h.b=q?'<div class="gg-say"><b class="gg-big">'+q.n+'</b><p>'+q.f+' '+q.f2+'</p></div><p class="gg-mat">'+MAT[q.m]+(q.m==='ball'?'으로 만들어요.':q.m==='loon'?'으로 만들어요.':'로 만들어요.')+'</p>':'<div class="gg-say"><b class="gg-big">만들 행성을 눌러 골라요</b><p>모둠 친구 여덟 명이 하나씩 맡아요. 그림은 크기의 차례만 나타냈어요.</p></div>';h.f=pri('start',q?q.n+' 만들기':'행성 만들기',!q)}
- else if(s==='plan'){const v=DB.pv;h.k='계획하기 '+(v+1)+' / 4';
-  if(v===0){if(id==='ea'){h.t='지구는 큰 것부터 몇째일까요?';h.b=seg('size',[['3','셋째'],['5','다섯째'],['7','일곱째']],p.size)+m(p.size&&(p.size==='5'?'맞아요. 지구 모형이 다른 모형의 크기를 정하는 기준이에요.':'목성부터 차례대로 다시 세어 봐요.'),p.size==='5');h.f=back()+pri('nx','이어서',p.size!=='5')}
-   else{h.t=Q.n+' 모형은 지구 모형보다 어떻게 만들까요?';const ok=p.size===Q.sz;h.b=seg('size',[['small','더 작게'],['big','더 크게']],p.size)+m(p.size&&(ok?'맞아요. '+jo(Q.n,'은','는')+' 지구보다 '+(Q.sz==='small'?'작아요.':'커요.')+' 크기의 차례만 맞으면 돼요.':'크기 차례를 떠올려 봐요. 목성, 토성, 천왕성, 해왕성, 지구, 금성, 화성, 수성 차례예요.'),ok);h.f=back()+pri('nx','이어서',!ok)}}
-  if(v===1){const ok=p.mat===Q.m;h.t='무엇으로 '+Q.n+' 모형을 만들까요?';h.b=seg('mat',[['clay','수지 점토'],['ball','탁구공'],['loon','투명한 둥근 풍선']],p.mat)+m(p.mat&&(ok?{clay:'좋아요. 점토는 탁구공보다 작게 빚을 수 있어요.',ball:'좋아요. 탁구공을 지구 모형의 크기로 정해요.',loon:'좋아요. 풍선은 탁구공보다 크게 만들 수 있어요.'}[p.mat]:{clay:Q.sz==='big'?'크게 빚으면 점토가 많이 들어요. 다른 재료를 골라요.':'다른 모형의 기준이 될 둥근 공을 골라요.',ball:'탁구공은 지구 모형으로 써요. 다른 재료를 골라요.',loon:Q.sz==='small'?'풍선으로는 지구 모형보다 작게 만들기 어려워요.':'풍선은 큰 행성을 만들 때 써요.'}[p.mat]),ok);h.f=back()+pri('nx','이어서',!ok)}
-  if(v===2){h.t=Q.n+'의 특징을 무엇으로 나타낼까요?';h.n=note('','특징',Q.f+(Q.faint?' 희미한 고리도 있지만 사진에서는 잘 보이지 않아요.':''));h.b='<div class="gg-seg" role="group">'+SURF.map(o=>'<button type="button" data-a="surf" data-v="'+o[0]+'" aria-pressed="'+(p.surf.indexOf(o[0])>=0)+'">'+o[1]+'</button>').join('')+'</div><label class="gg-in"><span>나타낼 방법</span><input type="text" data-f="how" maxlength="60" value="'+esc(p.how)+'" placeholder="무엇으로 어떻게 나타낼지 써요"></label>';h.f=back()+pri('nx','이어서',!(p.surf.length&&(p.how||'').trim()))}
-  if(v===3){const K=KIT[id],n=K.filter((q,i)=>p.kit[i]).length;h.t='준비물을 챙겨요';h.b='<div class="gg-kit">'+K.map((q,i)=>'<button type="button" role="checkbox" aria-checked="'+!!p.kit[i]+'" data-a="kit" data-v="'+i+'"><i>'+I.ok+'</i>'+q[1]+'</button>').join('')+'</div>';h.f=back()+(n===K.length?pri('nx','만들기 시작'):btn('all','모두 챙겼어요','gg-txt')+pri('nx','만들기 시작'))}}
- else if(s==='make'){const S=steps(id),i=Math.min(DB.mk,S.length-1),t=S[i];h.k=Q.n+' 만들기 '+(i+1)+' / '+S.length;h.t=t.d;h.big=1;h.n=note('care','조심해요',t.c+(t.csrc?SRC:''));
-  h.b='<div class="gg-prog" aria-hidden="true">'+S.map((q,j)=>'<i class="'+(j<i?'d':j===i?'n':'')+'"></i>').join('')+'</div><div class="gg-say"><b class="gg-big">'+(i+1)+'. '+t.t+'</b><p>'+t.tip+(t.src?SRC:'')+'</p></div>'+(t.cm?'<label class="gg-cm"><span>책상 사이</span><button type="button" data-a="cm" data-v="-1" aria-label="1 cm 줄이기">－</button><input type="number" inputmode="numeric" min="6" max="30" data-f="cm" value="'+cmOf(id)+'" aria-label="책상 사이의 거리(cm)"><button type="button" data-a="cm" data-v="1" aria-label="1 cm 늘리기">＋</button><b>cm</b></label>':'')+(t.ringp?btn('pring',I.print+'<span>고리 도안 인쇄</span>','gg-txt gg-lnk'):'');
-  h.f=back()+pri('nx',i===S.length-1?'살펴보기':'이어서')}
- else if(s==='fix'){const C=[['ord','여덟 모형이 크기 차례대로 놓였나요?'],['fea',Q.ck],['own','어떤 특징을 나타냈는지 말할 수 있나요?']];h.t='완성한 모형을 살펴보고 고쳐요';h.b='<div class="gg-cks">'+C.map(q=>'<div class="gg-ck"><span>'+q[1]+'</span>'+'<div class="gg-seg gg-sm" role="group" aria-label="'+q[1]+'"><button type="button" data-a="ck" data-k="'+q[0]+'" data-v="y" aria-pressed="'+(p.ck[q[0]]==='y')+'">네</button><button type="button" data-a="ck" data-k="'+q[0]+'" data-v="n" aria-pressed="'+(p.ck[q[0]]==='n')+'">고칠래요</button></div></div>').join('')+'</div><label class="gg-in"><span>고칠 점</span><input type="text" data-f="fix" maxlength="60" value="'+esc(p.fix)+'" placeholder="고친 곳이나 고칠 곳을 써요"></label>';h.f=back()+pri('nx','작품 카드 쓰기')}
- return h}
 const SRC=' <small class="gg-src">(이 자료)</small>';
-const m=(t,ok)=>t?'<p class="gg-msg'+(ok?' ok':'')+'" role="status">'+(ok?I.ok:'')+'<span>'+t+'</span></p>':'';
+const say=(b,p)=>'<div class="gg-say"><b class="gg-big">'+b+'</b><p>'+p+'</p></div>';
+const msg=(t,ok)=>t?'<p class="gg-msg'+(ok?' ok':'')+'" role="status">'+(ok?I.ok:'')+'<span>'+t+'</span></p>':'';
+const tell=t=>t?'<p class="gg-msg ok" role="status"><span>'+t+'</span></p>':'';   /* 맞고 틀림이 없는 한 줄 */
 const note=(c,k,t)=>'<p class="gg-note '+c+'">'+(c?I.care:'')+'<b>'+k+'</b><span>'+t+'</span></p>';
+const seg=(a,k,opts,on,lab)=>'<div class="gg-seg" role="group"'+(lab?' aria-label="'+lab+'"':'')+'>'+opts.map(o=>'<button type="button" data-a="'+a+'" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+!!on(o[0])+'">'+o[1]+'</button>').join('')+'</div>';
+/* 하나 고르기 · 여러 개 고르기 · 글 한 줄 · 준비물 · 살펴보기(네/고칠래요) */
+const one=(k,opts)=>seg('one',k,opts,v=>P()[k]===v),many=(k,opts)=>seg('many',k,opts,v=>(P()[k]||[]).indexOf(v)>=0);
+const line=(k,l,ph,max)=>'<label class="gg-in"><span>'+l+'</span><input type="text" data-f="'+k+'" maxlength="'+(max||60)+'" value="'+esc(P()[k])+'" placeholder="'+ph+'"></label>';
+const has=k=>!!(P()[k]||'').trim();
+const kitPage=(id,o)=>{const K=WORK.kit(id),p=P(),n=K.filter((q,i)=>p.kit[i]).length;return Object.assign({t:'준비물을 챙겨요',b:'<div class="gg-kit">'+K.map((q,i)=>'<button type="button" role="checkbox" aria-checked="'+!!p.kit[i]+'" data-a="kit" data-v="'+i+'"><i>'+I.ok+'</i>'+q[1]+'</button>').join('')+'</div>',ok:n===K.length,all:1,s:{k:'kit',id,on:K.map((q,i)=>!!p.kit[i])},hit:v=>A.kit(v.slice(3))},o||{})};
+const checks=L=>'<div class="gg-cks">'+L.map(q=>'<div class="gg-ck"><span>'+q[1]+'</span>'+'<div class="gg-seg gg-sm" role="group" aria-label="'+q[1]+'">'+[['y','네'],['n','고칠래요']].map(o=>'<button type="button" data-a="ck" data-k="'+q[0]+'" data-v="'+o[0]+'" aria-pressed="'+(P().ck[q[0]]===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>').join('')+'</div>';
+/* 이름표 + 고르기 여러 줄 */
+const rows=L=>'<div class="gg-cks">'+L.map(q=>'<div class="gg-ck"><span>'+q[0]+'</span>'+q[1].replace('class="gg-seg"','class="gg-seg gg-sm"')+'</div>').join('')+'</div>';
 
 function tabs(){const i=ST.findIndex(q=>q[0]===DB.st);$('#ggTabs').innerHTML=ST.map((q,j)=>'<button type="button" data-a="tab" data-v="'+q[0]+'"'+(j===i?' aria-current="step"':'')+(canGo(q[0])?'':' disabled')+'><i>'+(j+1)+'</i>'+q[1]+'</button>').join('')}
 function render(){tabs();const card=DB.st==='card';$('#ggWork').hidden=card;$('#ggCard').hidden=!card;document.documentElement.classList.toggle('gg-card',card);
  if(card){scene();cardView();return}
- const h=view();T0=h.t;const H=$('#ggH');H.textContent=h.t;H.parentNode.classList.toggle('gg-mk',!!h.big);$('#ggK').textContent=h.k||'';$('#ggK').hidden=!h.k;$('#ggN').innerHTML=h.n;
+ const h=V=view();T0=h.t;const H=$('#ggH');H.textContent=h.t;H.parentNode.classList.toggle('gg-mk',!!h.big);$('#ggK').textContent=h.k||'';$('#ggK').hidden=!h.k;$('#ggN').innerHTML=h.n||'';
  const keep=document.activeElement&&document.activeElement.dataset&&document.activeElement.closest&&document.activeElement.closest('#ggDock')?[document.activeElement.dataset.a,document.activeElement.dataset.v,document.activeElement.dataset.k]:null;
- $('#ggB').innerHTML=h.b;$('#ggF').innerHTML=h.f;$('#ggDock').dataset.s=DB.st+(DB.st==='plan'?DB.pv:'');if(keep&&keep[0]){const e=$$('#ggDock [data-a="'+keep[0]+'"]').filter(x=>x.dataset.v===keep[1]&&x.dataset.k===keep[2])[0];if(e)e.focus({preventScroll:true})}
+ $('#ggB').innerHTML=h.b;$('#ggF').innerHTML=h.f;$('#ggDock').dataset.s=DB.st+(DB.st==='plan'?DB.pv:'');$('#ggDock').dataset.i=DB.st==='fix'?DB.fx:'';if(keep&&keep[0]){const e=$$('#ggDock [data-a="'+keep[0]+'"]').filter(x=>x.dataset.v===keep[1]&&x.dataset.k===keep[2])[0];if(e)e.focus({preventScroll:true})}
  scene()}
 
 /* ── 작품 카드 ── */
-function cardView(){const id=DB.cur,Q=PL[id],p=P(),ph=p.photo||memPhoto[id];
- const F=(k,l,ph2,n)=>'<label class="gg-cf'+(n>1?' gg-ar':'')+'"><span>'+l+'</span>'+(n>1?'<textarea data-f="'+k+'" rows="'+n+'" maxlength="140" placeholder="'+ph2+'">'+esc(p[k])+'</textarea>':'<input type="text" data-f="'+k+'" maxlength="30" value="'+esc(p[k])+'" placeholder="'+ph2+'">')+'</label>';
+function cardView(){const id=DB.cur,Q=WORK.card(id,P()),p=P(),ph=p.photo||memPhoto[id],sh=WORK.shot(id,p);
+ const F=q=>'<label class="gg-cf'+(q[3]>1?' gg-ar':'')+'"><span>'+q[1]+'</span>'+(q[3]>1?'<textarea data-f="'+q[0]+'" rows="'+q[3]+'" maxlength="140" placeholder="'+q[2]+'">'+esc(p[q[0]])+'</textarea>':'<input type="text" data-f="'+q[0]+'" maxlength="30" value="'+esc(p[q[0]])+'" placeholder="'+q[2]+'">')+'</label>';
  $('#ggCard').innerHTML='<div class="gg-ch"><h1 id="ggH2" tabindex="-1">작품 카드를 써요</h1><div class="gg-cb">'+btn('back',I.prev+'<span>이전</span>','gg-txt')+btn('phow',I.print+'<span>만드는 방법 한 장</span>','gg-txt')+btn('pcard',I.print+'<span>작품 카드 인쇄</span>','gg-pri')+'</div></div>'+
- '<article class="gg-paper"><header><small>태양계 행성 모형</small><h2>'+Q.n+'</h2><p>'+MAT[Q.m]+'</p></header><div class="gg-ph'+(ph?' has':'')+'">'+(ph?'<img alt="내가 만든 '+Q.n+' 모형 사진" src="'+ph+'">':(use3()?(G3.w.tone(isDark()?'dk':'lt'),'<img alt="" src="'+G3.w.shot(id,1000,720)+'">'):'<svg viewBox="-150 -110 300 220" aria-hidden="true">'+FL.any(id,id==='sa'?66:92)+'</svg>'))+'</div><div class="gg-phb"><label class="gg-b gg-txt gg-file">'+I.cam+'<span>'+(ph?'사진 바꾸기':'작품 사진 넣기')+'</span><input type="file" accept="image/*" id="ggFile"></label>'+(ph?btn('noph',I.x+'<span>사진 빼기</span>','gg-txt'):'')+'<p><span class="gg-ib">얼굴이 나오지 않게 모형만 찍어요.</span> <span class="gg-ib">사진은 이 기기에만 있어요.</span></p></div><div class="gg-cfs">'+
-  F('maker','만든 사람','이름이나 번호')+F('mats','쓴 재료',KIT[id].filter(q=>['paper','sciglue','glove','tape','pump'].indexOf(q[0])<0).map(q=>q[1]).join(', '))+F('feat','내가 나타낸 특징','예: 무엇을 어떻게 나타냈어요',2)+F('praise','친구가 찾은 잘된 점','다른 친구가 써 줘요',2)+'</div></article>';
- }
+ '<article class="gg-paper"><header><small>'+Q.small+'</small><h2>'+esc(Q.h)+'</h2><p>'+esc(Q.p)+'</p></header><div class="gg-ph'+(ph?' has':'')+'">'+(ph?'<img alt="내가 만든 '+esc(Q.alt)+' 사진" src="'+ph+'">':!sh?'<span class="gg-pe">작품 사진을 넣어요</span>':use3()?(G3.w.tone(isDark()?'dk':'lt'),'<img alt="" src="'+G3.w.shot(sh,1000,720)+'">'):FL.one(id))+'</div><div class="gg-phb"><label class="gg-b gg-txt gg-file">'+I.cam+'<span>'+(ph?'사진 바꾸기':'작품 사진 넣기')+'</span><input type="file" accept="image/*" id="ggFile"></label>'+(ph?btn('noph',I.x+'<span>사진 빼기</span>','gg-txt'):'')+'<p><span class="gg-ib">얼굴이 나오지 않게 '+WORK.thing+'만 찍어요.</span> <span class="gg-ib">사진은 이 기기에만 있어요.</span></p></div><div class="gg-cfs">'+Q.f.map(F).join('')+'</div></article>'}
 function photo(f){if(!f)return;if(!/^image\//.test(f.type)){flash('그림 파일을 골라요.');return}const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);P().photo=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);save();cardView()};im.onerror=()=>{URL.revokeObjectURL(u);flash('이 사진은 열 수 없어요. 다른 사진을 골라요.')};im.src=u}
 
 /* ── 누르기 ── */
-function nx(){const s=DB.st,id=DB.cur;if(s==='plan'){if(DB.pv<3){DB.pv++;save();render()}else{DB.mk=0;go('make')}}else if(s==='make'){if(DB.mk<steps(id).length-1){DB.mk++;save();render()}else go('fix')}else if(s==='fix')go('card')}
-function bk(){const s=DB.st;if(s==='plan'){if(DB.pv>0){DB.pv--;save();render()}else go('pick')}else if(s==='make'){if(DB.mk>0){DB.mk--;save();render()}else{DB.pv=3;go('plan')}}else if(s==='fix'){DB.mk=steps(DB.cur).length-1;go('make')}else if(s==='card')go('fix')}
-const A={pl(v){pick(v)},tab(v){if(v==='make'&&DB.st!=='make'&&DB.mk>=99)DB.mk=0;go(v)},start(){if(!sel)return;if(DB.cur!==sel){DB.cur=sel;DB.pv=0;DB.mk=0}P();go('plan')},nx,back:bk,
- size(v){P().size=v;save();render()},mat(v){P().mat=v;save();render()},surf(v){const a=P().surf,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);save();render()},
- kit(v){const k=P().kit;k[v]=k[v]?0:1;save();render()},all(){KIT[DB.cur].forEach((q,i)=>P().kit[i]=1);save();render()},
- ck(v,b){P().ck[b.dataset.k]=v;save();render()},cm(v){P().cm=Math.max(6,Math.min(30,cmOf(DB.cur)+ +v));save();render()},
- noph(){delete P().photo;delete memPhoto[DB.cur];save();cardView()},pcard(){PR.card()},phow(){PR.how(DB.cur)},pring(){PR.ringAsk()}};
-function pick(v){const s=DB.st;if(s==='pick'){sel=sel===v&&false?'':v;render()}else if(s==='plan'){if(v.indexOf('kit')===0)A.kit(v.slice(3));else if(DB.pv===0&&DB.cur!=='ea')A.size(v);else if(DB.pv===1)A.mat(v);else if(DB.pv===2)A.surf(v)}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(A[b.dataset.a])A[b.dataset.a](b.dataset.v,b);return}const mn=e.target.closest('[data-menu]');$$('.gg-pop').forEach(p=>{const o=mn&&mn.dataset.menu===p.id&&p.hidden;if(e.target.closest('.gg-pop')===p)return;p.hidden=!o;const q=$('[data-menu="'+p.id+'"]');if(q)q.setAttribute('aria-expanded',o?'true':'false')})});
-document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k||!DB.cur)return;if(k==='cm'){const v=+e.target.value;if(v>=6&&v<=30){P().cm=v;save();scene()}return}P()[k]=e.target.value;save();if(k==='how'){const p=P(),b=$('#ggF .gg-pri');if(b)b.disabled=!(p.surf.length&&p.how.trim())}});
-document.addEventListener('change',e=>{if(e.target.id==='ggFile')photo(e.target.files[0]);if(e.target.dataset&&e.target.dataset.f==='cm')e.target.value=cmOf(DB.cur)});
-document.addEventListener('keydown',e=>{const gb=e.target.closest&&e.target.closest('g[data-a]');if(gb&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[gb.dataset.a](gb.dataset.v);const q=$('g[data-v="'+gb.dataset.v+'"]');if(q)q.focus();return}if(e.key==='Escape')$$('.gg-pop').forEach(p=>p.hidden=true);if(e.target.closest('input,textarea,[role=dialog]'))return;if(e.key==='ArrowRight'){const b=$('#ggF .gg-pri');if(DB.st==='make'&&b)nx()}if(e.key==='ArrowLeft'&&DB.st==='make')bk()});
+function nx(){const s=DB.st,id=DB.cur;if(s==='plan'){if(DB.pv<WORK.plan(id,P()).length-1){DB.pv++;save();render()}else{DB.mk=0;go('make')}}else if(s==='make'){if(DB.mk<WORK.steps(id).length-1){DB.mk++;save();render()}else{DB.fx=0;go('fix')}}else if(s==='fix'){if(DB.fx<WORK.fix(id,P()).length-1){DB.fx++;save();render()}else go('card')}}
+function bk(){const s=DB.st,id=DB.cur;if(s==='plan'){if(DB.pv>0){DB.pv--;save();render()}else go('pick')}else if(s==='make'){if(DB.mk>0){DB.mk--;save();render()}else{DB.pv=99;go('plan')}}else if(s==='fix'){if(DB.fx>0){DB.fx--;save();render()}else{DB.mk=99;go('make')}}else if(s==='card'){DB.fx=99;go('fix')}}
+const upd=()=>{save();render()};
+const A=Object.assign({pl(v){pick(v)},tab(v){go(v)},start(){if(!sel)return;if(DB.cur!==sel){DB.cur=sel;DB.pv=DB.mk=DB.fx=0}P();go('plan')},nx,back:bk,
+ one(v,b){P()[typeof b==='string'?b:b.dataset.k]=v;upd()},many(v,b){const k=typeof b==='string'?b:b.dataset.k,a=P()[k]||(P()[k]=[]),i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);upd()},
+ kit(v){const k=P().kit;k[v]=k[v]?0:1;upd()},all(){WORK.kit(DB.cur).forEach((q,i)=>P().kit[i]=1);upd()},ck(v,b){P().ck[b.dataset.k]=v;upd()},
+ noph(){delete P().photo;delete memPhoto[DB.cur];save();cardView()},pcard(){PR.card()},phow(){PR.how(DB.cur)}},WORK.act||{});
+function pick(v){if(V&&V.hit)V.hit(v)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(A[b.dataset.a])A[b.dataset.a](b.dataset.v,b);return}const pr=e.target.closest('[data-pr]');if(pr){$('#ggPrint').hidden=true;const k=pr.dataset.pr;if(WORK.print&&WORK.print[k]){WORK.print[k]();return}const id=DB.cur||(k==='how'?sel:'');if(!id){flash(WORK.ask);return}PR[k](id);return}
+ const mn=e.target.closest('[data-menu]');$$('.gg-pop').forEach(p=>{const o=mn&&mn.dataset.menu===p.id&&p.hidden;if(e.target.closest('.gg-pop')===p)return;p.hidden=!o;const q=$('[data-menu="'+p.id+'"]');if(q)q.setAttribute('aria-expanded',o?'true':'false')})});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k||!DB.cur)return;if(WORK.input&&WORK.input(k,e.target))return;P()[k]=e.target.value;save();if(DB.st!=='card'){const h=view(),b=$('#ggF .gg-pri'),m=document.createElement('div');m.innerHTML=h.f;V=h;if(b)b.disabled=!!$('.gg-pri:disabled',m)}});
+document.addEventListener('change',e=>{if(e.target.id==='ggFile')photo(e.target.files[0]);if(WORK.change&&e.target.dataset&&e.target.dataset.f)WORK.change(e.target.dataset.f,e.target)});
+document.addEventListener('keydown',e=>{const gb=e.target.closest&&e.target.closest('g[data-a]');if(gb&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[gb.dataset.a](gb.dataset.v);const q=$('g[data-v="'+gb.dataset.v+'"]');if(q)q.focus();return}if(e.key==='Escape')$$('.gg-pop').forEach(p=>p.hidden=true);if(e.target.closest('input,textarea,[role=dialog]'))return;if(e.key==='ArrowRight'){const b=$('#ggF .gg-pri');if(DB.st==='make'&&b&&!b.disabled)nx()}if(e.key==='ArrowLeft'&&DB.st==='make')bk()});
 $('#ggRe').addEventListener('click',()=>{G3.w.replay()});
 $('#ggFlatB').addEventListener('click',()=>{DB.flat=DB.flat?0:1;save();render()});
 const fsE=()=>document.fullscreenElement||document.webkitFullscreenElement;
 $('#ggBig').addEventListener('click',()=>{const el=document.documentElement;if(fsE())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else if(el.requestFullscreen||el.webkitRequestFullscreen){const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>big(!el.classList.contains('gg-full')))}else big(!el.classList.contains('gg-full'))});
 function big(v){$('#ggBig').setAttribute('aria-label',v?'작게 보기':'크게 보기');document.documentElement.classList.toggle('gg-full',v);$('#ggBig').innerHTML=(v?I.small+'<span>작게 보기</span>':I.big+'<span>크게 보기</span>')}
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>big(!!fsE())));
-$('#ggClear').addEventListener('click',()=>{if(confirm('이 기기에 적은 기록과 사진을 모두 지울까요?')){DB={cur:'',st:'pick',pv:0,mk:0,flat:DB.flat,P:{}};memPhoto={};sel='';save();render();$('#ggTeach').hidden=true}});
-$('#ggPmHow').addEventListener('click',()=>{$('#ggPrint').hidden=true;const id=DB.cur||sel;if(!id){flash('먼저 만들 행성을 골라요.');return}PR.how(id)});
-$('#ggPmCard').addEventListener('click',()=>{$('#ggPrint').hidden=true;if(!DB.cur){flash('먼저 만들 행성을 골라요.');return}PR.card()});
-$('#ggPmRing').addEventListener('click',()=>{$('#ggPrint').hidden=true;PR.ringAsk()});
+$('#ggClear').addEventListener('click',()=>{if(confirm('이 기기에 적은 기록과 사진을 모두 지울까요?')){DB={cur:'',st:'pick',pv:0,mk:0,fx:0,flat:DB.flat,P:{}};memPhoto={};sel='';save();render();$('#ggTeach').hidden=true}});
 addEventListener('resize',()=>{if(!use3())scene()});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>scene());
 new MutationObserver(()=>scene()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-/* 인쇄물: 만드는 방법 한 장 · 토성 고리 도안 · 작품 카드 — 모두 A4 1쪽 */
-const PR=(function(){
- const box=()=>$('#ggPr'),made='<p class="pr-made">4학년 2학기 과학 · 태양계 행성 모형 만들기 · 초등교사 홍지희</p>';
- const lines=n=>'<div class="pr-ln">'+'<i></i>'.repeat(n)+'</div>';
- let quiet=0;function out(h,c){const b=box();b.className='pr '+c;b.innerHTML=h;if(quiet)return;document.documentElement.classList.add('gg-printing');const im=$$('img',b),go=()=>setTimeout(()=>print(),60);Promise.all(im.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts&&document.fonts.ready).then(go,go)}
- function how(id){const Q=PL[id],S=steps(id),cm=cmOf(id);const n=S.length;
-  out('<header><div><small>만드는 방법</small><h1>'+Q.n+' 모형</h1></div><p><b>특징</b> '+Q.f+(Q.faint?' 희미한 고리도 있어요.':'')+'<br><b>재료</b> '+KIT[id].map(q=>q[1]).join(', ')+'</p></header><ol>'+S.map((t,i)=>{const s={k:t.k==='air'?'gap':t.k,id,i,cm,air:t.k==='air'?1:0,pr:1,done:1};return '<li><h2><i>'+(i+1)+'</i>'+t.t+(t.cm?' · '+cm+' cm':'')+'</h2><div class="pr-pic">'+FL.scene(s,{bare:1,t:t.t})+'</div><p>'+t.d+'</p><p class="pr-c"><b>조심해요</b> '+t.c+(t.csrc?' (이 자료)':'')+'</p></li>'}).join('')+'<li class="pr-memo"><h2>내가 나타낼 방법</h2>'+(P2(id).how?'<p>'+esc(P2(id).how)+'</p>':'')+lines(P2(id).how?3:4)+'</li>'+(n%2?'':'<li class="pr-memo"><h2>고칠 점</h2>'+lines(4)+'</li>')+'</ol><p class="pr-src">지름, 받침 만들기, 칠하는 요령은 이 자료에서 정한 것이에요. 다른 방법으로 만들어도 좋아요.</p>'+made,'pr-how pr-n'+Math.ceil((n+(n%2?1:2))/2))}
- const P2=id=>DB.P[id]||{};
- function ring(d){d=Math.max(8,Math.min(14,Math.round(d*2)/2));const L=[d+1,d,d-1],R=92;let s='';
-  s+='<circle r="'+R+'" class="k"/>';[88,84.5,81,77].forEach((r,i)=>s+='<circle r="'+r+'" class="g"/>');
-  L.forEach(x=>{const r=(x*10-5)/2;s+='<circle r="'+r+'" class="'+(x===d?'k':'q')+'"/><text y="'+(-r+3.5)+'" class="'+(x===d?'b':'')+'">지름 '+x+' cm 풍선</text>'});
-  s+='<path d="M-4 0H4M0 -4V4" class="g"/><text y="10" class="n">가운데</text>';
-  out('<header><div><small>실제 크기 도안</small><h1>토성 고리</h1></div><p>바깥 선을 오린 뒤, <b>내 풍선 지름에 맞는 안쪽 선 하나</b>를 골라 오려요. 굵은 선이 지름 '+d+'\u00a0cm\u00a0풍선용이에요.</p></header><svg class="pr-ring" viewBox="-93 -93 186 186" role="img" aria-label="토성 고리 도안">'+s+'</svg><div class="pr-rf"><div><svg class="pr-rule" viewBox="0 0 54 10"><path d="M2 8H52M2 8V3M52 8V3'+[1,2,3,4].map(i=>'M'+(2+i*10)+' 8V5').join('')+'" class="k"/><text x="27" y="4" class="b">5 cm</text></svg><p>자로 재어 5 cm가 맞는지 봐요. 인쇄 창의 배율을 <b>100 %(실제 크기)</b>로 해요.</p></div><ol><li>옅은 선을 따라 연한 갈색으로 띠를 칠해요.</li><li>구멍은 풍선보다 5 mm 작아요. 살살 내려 가운데에 걸어요.</li><li>헐거우면 안쪽을 조금 접어 풀로 붙여요. 가위를 조심해요.</li></ol></div><p class="pr-src">고리 크기와 끼우는 방법은 이 자료에서 정한 것이에요. 조금 두꺼운 종이에 인쇄하면 잘 휘지 않아요.</p>'+made,'pr-rg')}
- function card(){const id=DB.cur,Q=PL[id],p=P(),ph=p.photo||memPhoto[id];const f=(l,k,n)=>'<div class="pr-f"><b>'+l+'</b>'+((p[k]||'').trim()?'<p>'+esc(p[k])+'</p>'+(n>2?lines(n-2):''):lines(n))+'</div>';
-  out('<header><div><small>태양계 행성 모형 작품 카드</small><h1>'+Q.n+'</h1></div><div class="pr-who"><b>만든 사람</b><u>'+esc(p.maker||'')+'</u></div></header><div class="pr-ph">'+(ph?'<img src="'+ph+'" alt="">':'<span>작품 사진을 붙이거나 그림으로 그려요.</span>')+'</div>'+f('쓴 재료','mats',1)+f('내가 나타낸 특징','feat',4)+f('친구가 찾은 잘된 점','praise',4)+made,'pr-card')}
- function ringAsk(){const d=$('#ggRing');d.hidden=false;const i=$('#ggRd');i.value=Math.min(14,cmOf('sa'));i.focus();i.select()}
- const val=()=>{const v=+$('#ggRd').value;return v>=8&&v<=14?v:0};
- $('#ggRd').addEventListener('input',()=>{const v=val();$('#ggRgo').disabled=!v;$('#ggRm').textContent=v?'구멍 크기가 다른 고리 세 가지('+[v-1,v,v+1].join(', ')+' cm용)가 한 장에 나와요.':'8 cm에서 14 cm까지 적을 수 있어요. 더 큰 고리는 A4 한 장에 들어가지 않아요.'});
- $('#ggRgo').addEventListener('click',()=>{const v=val();$('#ggRing').hidden=true;ring(v)});$('#ggRno').addEventListener('click',()=>$('#ggRing').hidden=true);
- $('#ggRing').addEventListener('keydown',e=>{if(e.key==='Escape')$('#ggRing').hidden=true;if(e.key==='Enter'&&e.target.id==='ggRd'&&val())$('#ggRgo').click()});
- addEventListener('beforeprint',()=>{if(!box().innerHTML&&DB.cur){quiet=1;try{DB.st==='card'?card():how(DB.cur)}finally{quiet=0}}});
- addEventListener('afterprint',()=>{document.documentElement.classList.remove('gg-printing');box().innerHTML=''});
- return{how,ring,card,ringAsk}})();
-
+if(WORK.init)WORK.init();
 G3.init({canvas:$('#ggCv'),tags:$('#ggTags'),dock:$('#ggDock'),flat:()=>!use3(),pick,state:()=>render(),
  free(w,h){if(!matchMedia('(min-width:821px)').matches)return[0,0,w,h];const t=$('#ggScene').getBoundingClientRect(),z=t.height/h||1,a=($('#ggHead').getBoundingClientRect().bottom-t.top)/z+6,b=($('#ggDock').getBoundingClientRect().top-t.top)/z-14;return[0,Math.round(a),w,Math.round(Math.max(140,b-a))]}});
-if(DB.cur&&!PL[DB.cur]){DB.cur='';DB.st='pick'}if(!canGo(DB.st))DB.st='pick';
+if(DB.cur&&!WORK.items[DB.cur]){DB.cur=sel='';DB.st='pick'}if(!canGo(DB.st))DB.st='pick';
+if(/[?&]test\b/.test(location.search))window.__gg={get w(){return G3.w},pick,get db(){return DB}};
 big(false);render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(use3())G3.w.size(1)});
 

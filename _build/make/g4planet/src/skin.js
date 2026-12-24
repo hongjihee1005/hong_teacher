@@ -5,7 +5,6 @@ const LAND=[[-10,44,-9,37,-2,36,4,43,12,44,16,38,19,41,23,37,28,41,27,37,36,36,3
  [-55,60,-42,60,-22,70,-20,80,-40,83,-65,80,-55,70],[-78,8,-60,9,-50,0,-35,-6,-39,-17,-48,-27,-57,-37,-65,-42,-68,-54,-74,-50,-72,-30,-70,-18,-81,-5],
  [114,-22,122,-17,130,-12,136,-12,140,-17,142,-11,146,-19,153,-27,150,-37,141,-38,131,-32,116,-35],
  [95,5,102,-2,106,-6,114,-8,118,2,116,6,109,1,101,3],[131,-1,141,-3,150,-10,139,-8],[130,32,136,34,141,37,142,44,138,37,133,35],[44,-16,50,-16,47,-25,44,-23],[-6,50,1,52,-2,58,-6,58],[167,-46,174,-41,178,-37,173,-39]];
-const rnd=(i,k)=>{const x=Math.sin(i*127.1+(k||0)*311.7)*43758.5453;return x-Math.floor(x)};
 const SKIN=(function(){
  const W=1024,H=512,C={};
  const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w||W;c.height=h||H;return c};
@@ -45,7 +44,4 @@ const SKIN=(function(){
  function layer(id,i){const k=id+i;if(C[k])return C[k];const c=cv(),x=c.getContext('2d');D[id][i](x);return C[k]=c}
  function marbleC(id){const k=id+'m';if(C[k])return C[k];const c=cv(),x=c.getContext('2d'),q=COL[id];marble(x,q.b.concat(q.a),110,7,.95,20);return C[k]=c}
  function specks(id){const k=id+'s';if(C[k])return C[k];const c=cv(),x=c.getContext('2d'),q=COL[id];marble(x,id==='me'?['#6F6E6D','#A6A4A0','#5C5B5B']:q.b.concat(q.a),id==='ve'?46:40,3,id==='ve'?.5:id==='ma'?.2:.34,id==='ve'?14:12);return C[k]=c}
- /* 점토 겉의 손자국 높낮이 */
- function bump(){if(C.bp)return C.bp;const c=cv(512,256),x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,512,256);for(let i=0;i<240;i++){const g=x.createRadialGradient(0,0,0,0,0,1),r=10+rnd(i,1)*34,d=rnd(i,2)>.5;g.addColorStop(0,d?'rgba(255,255,255,.16)':'rgba(0,0,0,.17)');g.addColorStop(1,'rgba(128,128,128,0)');x.save();x.translate(rnd(i,3)*512,rnd(i,4)*256);x.scale(r*1.5,r);x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore()}
-  for(let i=0;i<26;i++){const X=rnd(i,6)*512,Y=30+rnd(i,7)*196,a=rnd(i,8)*3;for(let k=0;k<7;k++){x.strokeStyle='rgba(0,0,0,.13)';x.lineWidth=1.3;x.beginPath();x.ellipse(X,Y,4+k*3.1,3+k*2.2,a,.3,3.6);x.stroke()}}return C.bp=c}
- return{layer,marbleC,specks,bump,W,H,n:id=>D[id].length}})();
+ return{layer,marbleC,specks,W,H,n:id=>D[id].length}})();

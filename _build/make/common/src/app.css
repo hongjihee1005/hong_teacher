@@ -1,4 +1,4 @@
-/* 만들기 공방 · 태양계 행성 모형. 탐구 실험관 '실험 무대'와 같은 짜임(장면이 화면 가득 + 위 제목 + 아래 흰 받침), 작업대는 밝은 나무 */
+/* 만들기 공방 공용 화면. 탐구 실험관 '실험 무대'와 같은 짜임(장면이 화면 가득 + 위 제목 + 아래 흰 받침), 작업대는 밝은 나무 */
 :root{--gb:#F1E9DB;--gp:#FFFFFF;--gi:#1B2230;--gs:#505866;--gl:#E4DFD4;--gl2:#C6BFB0;--gn:#0F1C33;--gn2:#1B2A45;--gon:#E9EEF6;--ga:#1F8060;--gai:#1A6E52;--gas:#E6F2EC;--goa:#FFFFFF;--gw:#8A4B00;--gwall:#F1E9DB;--gdesk:#E8CDA1;--gt:#1B2230;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gb:#2A2622;--gp:#1A2029;--gi:#EBEEF3;--gs:#B3BBC8;--gl:#313B49;--gl2:#4C586A;--gn:#0A1322;--ga:#5CC499;--gai:#7BD6AE;--gas:#17322B;--goa:#06231A;--gw:#FFD08A;--gwall:#38322C;--gdesk:#71593F;--gt:#FFFFFF;color-scheme:dark}}
 :root[data-theme="dark"]{--gb:#2A2622;--gp:#1A2029;--gi:#EBEEF3;--gs:#B3BBC8;--gl:#313B49;--gl2:#4C586A;--gn:#0A1322;--ga:#5CC499;--gai:#7BD6AE;--gas:#17322B;--goa:#06231A;--gw:#FFD08A;--gwall:#38322C;--gdesk:#71593F;--gt:#FFFFFF;color-scheme:dark}
@@ -130,9 +130,6 @@ html.gg-full #hj-home{display:none}
  .pr-how ol{flex:1;min-height:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:3mm 6mm}
  .pr-how li{display:flex;flex-direction:column;min-height:0;border-bottom:.2mm solid #C9C3B6;padding-bottom:1.5mm}.pr-how h2{margin:0;font-size:12.5pt;display:flex;align-items:center;gap:2mm}.pr-how h2 i{font-style:normal;display:grid;place-items:center;width:6.5mm;height:6.5mm;border-radius:1.5mm;background:#1F8060;color:#fff!important;font-size:11pt}
  .pr-pic{flex:1;min-height:0;display:flex;justify-content:center}.pr-pic svg{height:100%;width:100%}.pr-how li p{margin:.4mm 0 0;font-size:10.5pt;font-weight:600;line-height:1.35}.pr-how li .pr-c{font-size:9.3pt;font-weight:500;color:#5A3A08!important}.pr-memo .pr-ln{margin-top:1mm}
- .pr-ring{width:186mm;height:186mm;flex:none;display:block}#ggPr svg .k{fill:none;stroke:#1B2230;stroke-width:.55}#ggPr svg .q{fill:none;stroke:#1B2230;stroke-width:.3;stroke-dasharray:2 1.4}#ggPr svg .g{fill:none;stroke:#B9A27C;stroke-width:.25}
- .pr-ring text,.pr-rule text{font-size:2.9px;text-anchor:middle;fill:#444;font-weight:600}#ggPr svg .b{font-weight:800;fill:#1B2230}
- .pr-rg header{margin-bottom:2mm!important}.pr-rf{display:grid;grid-template-columns:62mm 1fr;gap:6mm;margin-top:3mm;font-size:10pt}.pr-rule{width:54mm;height:10mm;display:block}.pr-rf p{margin:1mm 0 0}.pr-rf ol{margin:0;padding-left:5mm}.pr-rf li{margin-bottom:.8mm}
  .pr-who{display:flex;align-items:flex-end;gap:3mm;font-size:12pt}.pr-who u{display:block;min-width:52mm;text-decoration:none;border-bottom:.3mm solid #555;min-height:7mm;text-align:center;font-weight:700}
  .pr-ph{flex:0 0 116mm;border:.4mm solid #8B8B8B;border-radius:2mm;display:grid;place-items:center;overflow:hidden;color:#777!important}.pr-ph img{width:100%;height:116mm;object-fit:contain}.pr-ph span{align-self:end;padding-bottom:3mm;font-size:10pt}
  .pr-f{display:flex;flex-direction:column;margin-top:4mm;flex:1}.pr-f:nth-of-type(2){flex:0 0 17mm}.pr-f>b{font-size:12pt}.pr-f p{margin:1mm 0 0;font-size:12.5pt;line-height:1.6}
@@ -142,3 +139,5 @@ html.gg-full #hj-home{display:none}
 .gg-3on .gg-flat,.gg-3on .gg-flat *{pointer-events:none!important}
 .gg-dlg label,dialog label{gap:.6rem}dialog label input{margin:0 .45rem}
 .gg-scene:not(.gg-3on)::before{display:none!important}
+@media print{.pr-draw{flex:2;border:.25mm solid #C9C3B6;border-radius:1.5mm;margin:1mm 0}}
+.gg-pe{font-size:1.15rem;font-weight:700;color:#6B5F4A}

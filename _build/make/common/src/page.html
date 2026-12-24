@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>태양계 행성 모형 만들기 · 만들기 공방 · 4학년 과학 · 초등교사 홍지희</title>
-<meta name="description" content="4학년 2학기 과학 1단원: 점토, 탁구공, 풍선으로 태양계 행성 모형을 만들 때 옆에 띄워 놓고 보는 만들기 안내">
+<title>{{TITLE}} · 만들기 공방 · {{WHERE}} · 초등교사 홍지희</title>
+<meta name="description" content="{{DESC}}">
 <style>
 {{CSS}}
 </style>
@@ -22,15 +22,11 @@
   <button class="gg-hb" type="button" data-menu="ggTeach" aria-label="선생님" title="선생님" aria-expanded="false">{{lock}}<span>선생님</span></button>
   <div class="gg-pop" id="ggPrint" hidden>
    <h2>인쇄물 (A4 1쪽)</h2>
-   <button type="button" class="gg-pi" id="ggPmHow">만드는 방법 한 장<small>고른 행성의 차례와 그림</small></button>
-   <button type="button" class="gg-pi" id="ggPmRing">토성 고리 도안<small>풍선 지름에 맞춘 실제 크기</small></button>
-   <button type="button" class="gg-pi" id="ggPmCard">작품 카드<small>사진이나 그림을 붙이는 전시 카드</small></button>
+{{PRINTS}}
   </div>
   <div class="gg-pop" id="ggTeach" hidden>
    <h2>선생님 안내</h2>
-   <ul><li>4학년 2학기 1단원 5~6차시(80분): 도입 5분, 계획 15분, 만들기 40분, 발표 20분. [4과13-02]</li><li>모둠을 여덟 명으로 하면 한 사람이 행성 하나씩 맡아요. 인원이 적으면 두 모둠이 나누어 만들어요(이 자료).</li><li>정확한 크기의 비가 아니라 크기의 차례만 나타내요.</li><li>비닐장갑을 끼고, 펜이 피부에 닿지 않게 해요. 풍선에 공기를 무리하게 넣지 않아요. 가위를 조심하고, 점토와 탁구공을 던지지 않아요.</li><li>목성, 천왕성, 해왕성에도 희미한 고리가 있어요. 토성에만 고리가 있다고 생각하기 쉬워요.</li></ul>
-   <h2>이 자료에서 정한 것</h2>
-   <ul><li>모형의 지름(목성 18, 토성 14, 천왕성 12, 해왕성 10, 금성 3.5, 화성 3, 수성 2.5 cm)과 화면 속 크기</li><li>종이 띠 받침, 고리 도안과 끼우는 방법, 칠하는 요령</li><li>화성·토성·천왕성의 재료 색, 금성과 화성의 얼룩을 점토로 붙이는 방법</li></ul>
+{{TEACH}}
    <button type="button" class="gg-pi" id="ggClear">이 기기의 기록 모두 지우기<small>적은 글과 사진이 지워져요</small></button>
   </div>
  </header>
@@ -45,11 +41,10 @@
   <section class="gg-cardw" id="ggCard" hidden></section>
  </main>
  <div class="gg-flash" id="ggFlash" role="status" hidden></div>
- <div class="gg-dlg" id="ggRing" role="dialog" aria-modal="true" aria-labelledby="ggRt" hidden><div><h2 id="ggRt">토성 고리 도안</h2><label class="gg-cm"><span>풍선 지름</span><input type="number" id="ggRd" min="8" max="14" step="0.5" inputmode="decimal"><b>cm</b></label><p id="ggRm">구멍 크기가 다른 고리 세 가지가 한 장에 나와요.</p><div class="r"><button type="button" class="gg-b gg-txt" id="ggRno">닫기</button><button type="button" class="gg-b gg-pri" id="ggRgo">인쇄</button></div></div></div>
-</div>
+{{DLG}}</div>
 <footer class="gg-foot">
  <a class="tolist" href="../index.html">자료 목록으로</a>
- <p><span class="gg-ib">모형은 크기의 차례와 겉모습만 나타낸 것이에요.</span> <span class="gg-ib">실제 행성의 크기와는 달라요.</span></p>
+ <p>{{FOOT}}</p>
  <p>만든 사람: 초등교사 홍지희</p>
  {{CONTACT}}
  <a id="hj-home" href="../../../index.html" aria-label="첫 화면으로 가기">홈</a>
