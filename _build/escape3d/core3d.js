@@ -8,7 +8,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 /* 방마다 다른 것(rooms/<방>.js가 use()로 넣음): build() 방 만들기 · lit 처음부터 켜 둘 물건 · openShot 열릴 때 멀리서 볼 곳 · story(글) 이야기 때 볼 곳 */
 let CFG = {}; export const use = c => { CFG = c };
 const V3 = window.V3 = {}, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HEX = { 빨강: 0xe5534b, 노랑: 0xf2c230, 초록: 0x3da35d, 파랑: 0x3b6fd6 };
+const HEX = { 빨강: 0xe5534b, 노랑: 0xf2c230, 초록: 0x3da35d, 파랑: 0x3b6fd6, 보라: 0x8a5bc9, 분홍: 0xf48ab8 };
 const lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let renderer, canvas, scene, camera, M = {}, chars = {}, box = null, mode = '', now = 0, last = 0, cur = 'a', getState = null;
 const BZ = 15, CZ = 5; /* 뒤벽 자리, 방 한가운데 */
@@ -112,7 +112,7 @@ function outside(r, o) {
 /* ── 여러 방이 함께 쓰는 작은 부품 ── */
 const paper = (w, h, fn, k = 220) => plane(w, h, canTex(Math.round(w * k), Math.round(h * k), fn), 0, 0, 0);
 function txt(c, t, x, y, s, f = '#3a2618') { c.fillStyle = f; c.font = `700 ${s}px Jua, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y) }
-const tag = (t, w, h, s = 48, bg = '#fffdf3', fg = '#3a2618') => paper(w, h, (c, a, b) => { c.fillStyle = bg; c.fillRect(0, 0, a, b); [].concat(t).forEach((q, i, L) => txt(c, q, a / 2, b * (i + .5) / L.length + 2, s, fg)) });
+const tag = (t, w, h, s = 48, bg = '#fffdf3', fg = '#3a2618') => paper(w, h, (c, a, b) => { c.fillStyle = bg; c.fillRect(0, 0, a, b); c.font = `700 ${s}px Jua, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`; s *= Math.min(1, a * .95 / Math.max(1, ...[].concat(t).map(q => c.measureText(q).width))); [].concat(t).forEach((q, i, L) => txt(c, q, a / 2, b * (i + .5) / L.length + 2, s, fg)) });
 const beam = (a, b, R, m) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), q = mesh(cyl(R, R, d.length(), 10), m); q.position.copy(A).addScaledVector(d, .5); q.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return q };
 const lidbox = (w, h, d, c, c2, th = .2) => { const g = new THREE.Group(), lid = new THREE.Group(); g.add(mesh(rbox(w, h, d, .06), c, 0, h / 2, 0), mesh(rbox(w - .16, .04, d - .16, .01), mat(0x1a0f14, 1), 0, h + .001, 0)); lid.position.set(0, h, -d / 2); lid.add(mesh(rbox(w + .08, th, d + .08, .06), c2, 0, th / 2, d / 2)); g.add(lid); return { g, lid } };
 const keypad = () => { const g = new THREE.Group(); g.add(mesh(rbox(.62, .28, .1, .03), mat(0x3b4054, .6))); [-.17, 0, .17].forEach(x => g.add(mesh(rbox(.13, .18, .06, .01), mat(0xfbf3e0, .8), x, 0, .04))); return g };
@@ -280,7 +280,7 @@ function measure(o) { const inv = new THREE.Matrix4(), b = new THREE.Box3(), q =
 function spot(o, k) { const c = (CFG.kids || {})[k.id], b = o.box; return c ? v3(...c) : v3(b.min.x + (b.max.x - b.min.x) * Math.min(.95, Math.max(.05, (k.x + k.w / 2) / k.pw)), b.max.y - (b.max.y - b.min.y) * Math.min(.93, Math.max(.07, (k.y + k.h / 2) / k.ph)), b.max.z) }
 function aimAt(sp, asp, yaw, pit) {
   if (sp.f) { const a = sp.f.w / sp.f.h, d = Math.max(1, a / asp) * 3.9 / 1.0; eye.fov = 32; const e = .98 + pit * .5; eye.position.set(Math.sin(yaw) * Math.cos(e) * d, Math.sin(e) * d, Math.cos(yaw) * Math.cos(e) * d); eye.up.set(0, 1, 0); eye.lookAt(0, 0, 0); return }
-  const o = objs[sp.id], c = (CFG.close || {})[sp.id] || {}, b = o.box, S = o.g.scale, T = Math.tan(16 * Math.PI / 180), f = o.f || 0; let ry = o.g.rotation.y - f; ry = Math.atan2(Math.sin(ry), Math.cos(ry)); let t, d;
+  const o = objs[sp.id], c = (CFG.close || {})[sp.id] || o.close || {}, b = o.box, S = o.g.scale, T = Math.tan(16 * Math.PI / 180), f = o.f || 0; let ry = o.g.rotation.y - f; ry = Math.atan2(Math.sin(ry), Math.cos(ry)); let t, d;
   if (sp.kid) { t = o.g.localToWorld(spot(o, sp.kid)); d = sp.kid.d || 2.6 } else { t = o.g.localToWorld(b.getCenter(v3(0, 0, 0))); const w = (b.max.x - b.min.x) * S.x, h = (b.max.y - b.min.y) * S.y, z = (b.max.z - b.min.z) * S.z, fit = Math.max(h / 2 / T, w / 2 / (T * asp)) * 1.12 + z / 2; d = fit; if (fit > o.d * 2.1) { d = o.d * 2.1; t = o.at.clone() } if (c.at) t = v3(...c.at); if (c.d) d = c.d * Math.max(1, 1.33 / asp) }
   const a = f + Math.max(-.6, Math.min(.6, ry)) + (c.yaw || 0) + yaw, e = Math.max(-.12, Math.min(1.2, (c.up != null ? c.up : Math.min(.55, Math.atan((o.up || .8) * .75 / o.d))) + pit)); eye.fov = c.fov || 32; eye.position.set(t.x + Math.sin(a) * Math.cos(e) * d, Math.max(.25, t.y + Math.sin(e) * d), t.z + Math.cos(a) * Math.cos(e) * d); const W = rooms[o.r === rooms[cur] ? cur : Object.keys(rooms).find(k => rooms[k] === o.r)].W / 2 - .4; eye.position.x = Math.max(-W, Math.min(W, eye.position.x)); eye.position.z = Math.max(-4.7, Math.min(BZ - .3, eye.position.z)); eye.lookAt(t);
 }

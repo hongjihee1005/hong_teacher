@@ -4,16 +4,22 @@
 원본
   app.html        claude.ai 아티팩트 '창체 자료실'과 같은 파일(그대로 복사해 둠).
                   window.HJ_SITE 가 있으면 사이트 판으로 움직임(만들기 없음, 저장소 자료를 씀).
-  data/sets.json  아티팩트 자료실에 올린 자료를 내보낸 것({"v":1,"at":…,"sets":[…]}).
-                  아티팩트의 '사이트용 파일 저장' 단추로 받은 파일을 그대로 덮어씀.
+  data/sets.json  아티팩트 자료실에 올린 자료를 내보낸 것({"v":1,"at":…,"sets":[…]}) — 고치지 않은 원본.
+  plus/<id>.json  차시마다 고친 글(fix)·장면 그림(vid·ppt·ws)·학생용 놀이(play). 점검 node plus_check.js
+  art/            그림 틀(글 한 줄 → SVG 장면)·영상 재생기. 문법은 art/README.md
+  play/           학생용 인터랙티브 틀 → build_play.py → project/changche/play/<id>.html
+  voice.py        영상 녹음(Supertonic 3) → project/changche/voice/, 시각은 data/voice.json (말이 바뀐 차시만 다시 만듦)
 
   python3 _build/changche/build.py          # 만들기
   python3 _build/changche/build.py check    # 점검만
 """
-import json, re, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import build_play, merge
+
 ROOT = HERE.parent.parent
 OG = ROOT / '_build' / 'origami'
 OUT = ROOT / 'project' / 'changche' / 'index.html'
@@ -47,22 +53,34 @@ def check(sets):
 
 
 def main():
-    data = json.loads(rd(HERE / 'data' / 'sets.json'))
-    sets = data.get('sets') or []
+    sets, at = merge.load()
     errs = check(sets)
+    try: r = subprocess.run(['node', str(HERE / 'plus_check.js')], capture_output=True, text=True)
+    except FileNotFoundError: r = None  # node가 없으면 이 점검만 건너뜀
+    if r and r.returncode and not os.environ.get('CC_DEV'): errs.append(r.stdout[-3000:] + r.stderr[-2000:])
+    for s in sets:
+        for i, l in enumerate(s['lessons'], 1):
+            if l.get('voice') and not (OUT.parent / 'voice' / f'{merge.SID(s)}-{i}.mp3').exists(): errs.append(f"{s['id']} {i}차시: 녹음 파일 없음")
     if errs:
         print('\n'.join('[문제] ' + e for e in errs)); sys.exit(1)
     if sys.argv[1:] == ['check']:
         print(f'자료 {len(sets)}개, 문제 없음'); return
+    build_play.main()
+    for x in sets:  # 자료실 쪽에는 놀이 내용이 필요 없음(그림과 체험이 있는지만)
+        for l in x['lessons']:
+            if l.get('play'): l['play'] = {'hero': l['play']['hero'], 'sim': 1 if l['play'].get('sim') else 0}
     s = rd(HERE / 'app.html')
     s = re.sub(r'<title>.*?</title>', '<title>창체 자료실 · 초등교사 홍지희</title>', s, count=1)
-    js = json.dumps({'sets': sets, 'at': data.get('at', '')}, ensure_ascii=False).replace('</', '<\\/')
-    head = rd(OG / 'head_snip.html') + '<style>.top .back{color:#F6F1E8;text-decoration:none;border:1px solid #5A6064;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}.hjfoot{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}.hjfoot p{margin:4px 0}.tabsTop{display:none}</style>'
+    js = json.dumps({'sets': sets, 'at': at or ''}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    head = rd(OG / 'head_snip.html') + '<style>.top .back{color:#F6F1E8;text-decoration:none;padding:6px 4px;font-size:15px;white-space:nowrap}.hjfoot{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}.hjfoot p{margin:4px 0}.tabsTop{display:none}</style>'
     assert s.count('</head>') == 1
     s = s.replace('</head>', head + '</head>')
     a = '<header class="top"><div class="logo">홍</div>'
     assert s.count(a) == 1
     s = s.replace(a, a.replace('<div class="logo">', '<a class="back" href="../index.html">← 교육 프로그램</a><div class="logo">'))
+    t = '<script id="ccart"></script>'
+    assert s.count(t) == 1
+    s = s.replace(t, '<style>' + rd(HERE / 'art' / 'player.css') + '</style><script id="ccart">' + build_play.art().replace('</script', '<\\/script') + '</script>')
     b = '<script>\n{'
     assert s.count(b) == 1
     s = s.replace(b, f'<script>window.HJ_SITE={js};</script>\n' + b)

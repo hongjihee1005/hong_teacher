@@ -1,0 +1,53 @@
+/* 그림 움직임 + 영상 재생기 (자료실·학생용 함께 씀) */
+.cca{display:block;width:100%;height:auto}
+.ccv .cca .it>.pop,.cca.live .it>.pop{transform-box:fill-box;transform-origin:50% 90%}
+.ccv.enter .cca .it>.pop{animation:ccpop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k,0)*.16s + .12s)}
+@keyframes ccpop{from{opacity:0;transform:translateY(14px) scale(.7)}to{opacity:1;transform:none}}
+.live .an-breath{animation:ccbr 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ccbr{50%{transform:scale(1.012,.985)}}
+.live .eyes{animation:ccbl 4.2s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ccbl{0%,94%,100%{transform:none}97%{transform:scaleY(.12)}}
+.live .an-wave{animation:ccwv 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes ccwv{50%{transform:rotate(3deg)}}
+.live .an-run{animation:ccrun .42s ease-in-out infinite}@keyframes ccrun{50%{transform:translateY(-5px) rotate(2deg)}}
+.live .an-walk{animation:ccwalk .8s ease-in-out infinite}@keyframes ccwalk{25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+.live .an-hop{animation:cchop .8s ease-in-out infinite}@keyframes cchop{50%{transform:translateY(-9px)}}
+.live .an-shake,.live .an-shakes{animation:ccsh .28s linear infinite}@keyframes ccsh{25%{transform:translateX(-1.6px)}75%{transform:translateX(1.6px)}}
+.live .an-pop,.live .an-beat{animation:ccbt 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 60%}@keyframes ccbt{50%{transform:scale(1.07)}}
+.live .an-float{animation:ccfl 2.4s ease-in-out infinite}@keyframes ccfl{50%{transform:translateY(-6px)}}
+.live .an-nudge{animation:ccnd 1s ease-in-out infinite}@keyframes ccnd{50%{transform:translateX(6px)}}
+.live .an-bounce{animation:cchop .9s ease-in-out infinite}
+.live .an-blink{animation:ccbk .9s steps(2,jump-none) infinite}@keyframes ccbk{to{opacity:.25}}
+.live .an-fire{animation:ccfr .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes ccfr{to{transform:scale(1.06,.94) skewX(3deg)}}
+.live .an-smoke{animation:ccsm 2.6s ease-in-out infinite}@keyframes ccsm{0%{opacity:.55;transform:translateY(4px)}50%{opacity:1}100%{opacity:.5;transform:translateY(-8px)}}
+.live .an-drop{animation:ccdr .7s linear infinite}@keyframes ccdr{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.live .an-rain{animation:ccrn .5s linear infinite}@keyframes ccrn{from{transform:translate(4px,-14px)}to{transform:none}}
+.live .an-spin{animation:ccsp 5s linear infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes ccsp{to{transform:rotate(360deg)}}
+.live .an-sway{animation:ccsw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes ccsw{50%{transform:rotate(2.2deg)}}
+.live .an-press{animation:ccpr .55s ease-in-out infinite}@keyframes ccpr{50%{transform:translateY(5px)}}
+.live .an-tick{animation:cctk .55s ease-in-out infinite alternate;transform-origin:0 -8px}@keyframes cctk{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.live *,.ccv.enter .cca .it>.pop{animation:none!important}}
+.ccv{position:relative;background:#101A2B;color:#fff;border-radius:14px;overflow:hidden;font-family:Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;display:flex;flex-direction:column}
+.ccv .cs{position:relative;aspect-ratio:16/9;overflow:hidden;background:#E3F0FB;flex:none}
+.ccv .cs .pic{position:absolute;inset:0;animation:ccin .45s ease both}
+@keyframes ccin{from{opacity:0}to{opacity:1}}
+.ccv .cs .pic .cca{width:100%;height:100%}
+.ccv.playing .cs .pic .cca{animation:cczm 14s linear both}@keyframes cczm{to{transform:scale(1.045)}}
+.ccv .lg{position:absolute;right:1.6%;top:2.4%;width:7%;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+.ccv .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5%;background:linear-gradient(180deg,rgba(16,26,43,.18),rgba(16,26,43,.72));border:0;color:#fff;width:100%;cursor:pointer;font:inherit;padding:4%}
+.ccv .tt b{font-size:clamp(20px,4.4cqw,52px);font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.5);text-wrap:balance;line-height:1.25}
+.ccv .tt span{width:13%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+.ccv .tt span svg{width:46%;margin-left:8%;fill:#1F3A5F}
+.ccv{container-type:inline-size}
+.ccv .cp{min-height:clamp(64px,12.5cqw,130px);display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(8px,1.6cqw,18px) 4%;font-size:clamp(16px,2.75cqw,34px);font-weight:600;line-height:1.42;text-wrap:balance}
+.ccv .ct{display:flex;align-items:center;gap:6px;padding:0 10px 10px}
+.ccv .ct button{background:none;border:0;color:#DCE5F0;font:600 14px/1 inherit;font-family:inherit;min-width:40px;height:40px;border-radius:9px;cursor:pointer;display:grid;place-items:center;padding:0 8px;white-space:nowrap}
+.ccv .ct button:hover{background:rgba(255,255,255,.12)}.ccv .ct button:focus-visible{outline:3px solid #FFD35C}
+.ccv .ct .pp{background:#fff;color:#1F3A5F;min-width:52px}.ccv .ct .pp:hover{background:#E9F0F8}
+.ccv .ct svg{width:20px;height:20px;fill:currentColor}
+.ccv .bar{flex:1;display:flex;gap:3px;height:40px;align-items:center;min-width:60px}
+.ccv .bar button{flex:1;min-width:0;height:40px;padding:0;border-radius:3px}
+.ccv .bar button::before{content:"";display:block;width:100%;height:6px;border-radius:3px;background:#3B4B66}
+.ccv .bar button.on::before{background:#FFC94D}.ccv .bar button:hover::before{background:#8FA5C4}
+.ccv:fullscreen{border-radius:0;justify-content:center}.ccv:fullscreen .cs{width:min(100vw,calc((100vh - 190px)*16/9));align-self:center}
+.ccv .nt{font-size:13px;color:#B8C6DA;padding:0 14px 10px;margin:0}
+@container (max-width:460px){.ccv .hidem{display:none}.ccv .ct{gap:2px;padding:0 6px 8px}}
