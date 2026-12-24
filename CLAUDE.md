@@ -49,6 +49,7 @@ GitHub Pages로 게시되는 정적 사이트입니다. 학생이 주소를 열�
 - `_build/split/export.py`가 게시할 때 링크를 바꿈: 새 사이트 쪽의 `../…`는 원래 사이트 주소로, 원래 사이트의 링크는 새 주소로, 옛 주소에는 `?…#…`까지 넘기는 안내 쪽, 없는 주소는 `404.html`이 다른 사이트로. **옮긴 폴더의 HTML을 `hong_teacher2` 주소로 직접 고치지 말 것.** `main` 모드는 파일을 지우므로 작업 폴더에서 돌리지 말 것.
 - 원래 사이트 게시 `.github/workflows/pages.yml`(Settings → Pages → Source가 'GitHub Actions'일 때만 움직임, 'Deploy from a branch'로 되돌리면 예전처럼 전부 게시), 둘째 사이트 `hong_teacher2`의 `sync.yml`(원본 `_build/split/repo/`, 한 시간마다 — 바로 하려면 그 저장소 Actions → Run workflow). 새 파일은 둘째 사이트에 최대 한 시간 늦게 나옴.
 - **2026-12-24 두 저장소 모두 Pages 설정을 'GitHub Actions'로 바꿔 시작함.** GitHub는 같은 커밋을 두 번 게시하지 않음(작업은 '성공'인데 화면은 그대로) — 다시 게시하려면 새 커밋이 있어야 함.
+- **건너뛰기는 커밋 번호로 판단(2026-12-24 고침):** `pages.yml`이 게시물 맨 위에 `published-commit.txt`(게시한 커밋 번호, 저장소에는 없음 — `export.py`가 끝난 뒤에 만듦)를 넣고, 다음 게시 때 실제 주소에서 읽어 main 최신 커밋과 같을 때만 건너뜀(다르거나 읽지 못하면 게시, 손으로 돌리면 늘 게시). 대기 줄(`pages-split`)에는 하나만 남아 겹쳐 올리면 앞 게시가 '취소됨'으로 보이지만, 마지막에 남은 게시가 main 최신을 올리므로 괜찮음. 예전처럼 커밋 작성자로 판단하면 새 커밋이 게시되지 않은 채 '성공'으로 끝나니 되돌리지 말 것.
 - **2단계(2026-12-24 선생님 요청, 시작함): `grade4/`·`grade5/`·`grade6/`(0.47GB)는 셋째 사이트 `https://hongjihee1005.github.io/hong_teacher3/`(원본 `_build/split/repo3/`).** `export.py`의 `SITES`에 폴더, `LIVE`에 이미 열린 사이트 이름(넣어야 원래 사이트에서 빠짐 — 새 사이트를 더할 때는 열린 것을 확인한 뒤에 넣을 것). `_build`는 이제 게시하지 않음(`SKIP` — 저장소에는 그대로) → 원래 사이트 약 0.9GB. 사이트를 더하면 `SITES`·그 저장소 `sync.yml`의 폴더 목록을 함께 고칠 것.
 - **올린 뒤 둘째·셋째 사이트도 바로 게시할 것(2026-12-24 선생님 요청 — 토큰 없이 하는 방법).** 예약 실행은 몇 시간씩 늦거나 안 돌 수 있어 믿지 말 것. main에 올린 뒤 바뀐 폴더에 맞춰 실행:
   - `craft/`·`project/escape/`·`project/changche/` → `gh api -X POST repos/hongjihee1005/hong_teacher2/actions/workflows/sync.yml/dispatches -f ref=main`
@@ -1298,7 +1299,8 @@ git push origin HEAD:main
 같은 저장소에 동시에 올리는 일이 잦습니다. 실제로 작업 중 세 번 밀렸습니다.
 rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드렸는지** 확인하세요.
 
-게시 반영에 1~2분 걸립니다.
+게시 반영에 보통 3~5분 걸립니다(겹쳐 올리면 앞 게시가 끝난 뒤라 더 걸리고, 캐시 때문에 최대 10분 더 옛 화면이 보일 수 있음).
+어느 커밋까지 게시되었는지는 `curl -s https://hongjihee1005.github.io/hong_teacher/published-commit.txt`를 `git rev-parse origin/main`과 견주면 됩니다.
 
 ## 노션
 
