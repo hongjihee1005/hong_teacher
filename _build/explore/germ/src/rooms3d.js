@@ -28,7 +28,7 @@
     /* 창으로 드는 빛 */
     const bm=add(sc,new T.PlaneGeometry(2.6,2.6),new T.MeshBasicMaterial({map:paint(64,64,(x)=>{const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(255,244,205,.55)');g.addColorStop(1,'rgba(255,244,205,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}),transparent:true,depthWrite:false}),2.5,.012,-.6,1);bm.rotation.x=-Math.PI/2;bm.rotation.z=.25;
     const A=puppet(S.A),B=puppet(S.B);[A,B].forEach(p=>sc.add(p.g,p.A));
-    const say=sign(S.say,bubbleSVG('에취!',70),104,64,-6,-6,.5),sh=sign(S.shield,SHIELD,60,60,-30,-30,.35),sp=sign(S.spark,SPARK,48,48,-24,-24,.45);sc.add(say.g,sh.g,sp.g);
+    const say=sign(S.say,bubbleSVG('에취!',70),104,64,-6,-6,.5),sh=sign(S.shield,SHIELD,60,60,-30,-30,.35),sp=sign(S.spark,SPARK,48,48,-24,-24,.45,1);sc.add(say.g,sh.g,sp.g);
     const ring=add(sc,new T.TorusGeometry(.46,.018,10,60),new T.MeshBasicMaterial({color:'#9A2BD0',transparent:true}),0,0,.3,1);
     return {cam:{x:.2,y:2.35,d:9.6,ty:1.72,w:9.1,h:3.95},lz:.15,update(t){A.update(0);B.update(0);germs(S.P,p=>p.type==='air'?.1:.16,t);[say,sh,sp].forEach(x=>x.update(t));
       const o=+S.ring.getAttribute('opacity');ring.visible=o>.03;ring.material.opacity=o;ring.position.set(wx(+S.ring.getAttribute('cx')),wy(+S.ring.getAttribute('cy'))+.07,.3);ring.scale.setScalar(1+.05*Math.sin(t*4))}}}
