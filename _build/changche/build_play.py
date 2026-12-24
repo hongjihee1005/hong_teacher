@@ -17,6 +17,7 @@ def main(ids=None):
         sid = merge.SID(s); sub = {'생명존중 및 자살예방': '생명존중교육'}.get(s['sub'], s['sub'])  # 학생 화면에는 부드러운 이름
         d = {'id': sid, 'grade': s['grade'], 'sub': sub, 'logo': logo, 'lessons': [{'t': L['t'], 'g': L['g'], 'voice': L.get('voice', 0), 'vid': [{k: v[k] for k in ('s', 'art', 't', 'd') if k in v} for v in L['vid']], 'play': L['play']} for L in s['lessons']]}
         h = T
+        if s['area'] != '안전': h = h.replace('7대 안전교육 표준안 등 공인 기관', '공인 기관')
         for k, v in (('TITLE', f"{s['grade']}학년 {sub} · 학생용 인터랙티브 · 초등교사 홍지희"), ('DESC', f"초등 {s['grade']}학년 {sub} {len(s['lessons'])}차시 — 영상, 그림에서 찾기, 상황 고르기, 모의 체험, 퀴즈, 약속 카드"), ('AC', AC[s['sub']]), ('SID', s['id']), ('CSS', css), ('JS', js), ('ART', A), ('DATA', json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))):
             assert h.count('{' + k + '}') == 1, k
             h = h.replace('{' + k + '}', v)
