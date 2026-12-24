@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 마을 가게 놀이 3D</title>
+<meta name="claude:search" content="초등 1~4학년 수학 게임 '우리 마을 가게 놀이' 3D. 과일 가게, 빵집, 문구점, 장난감 가게의 주인이 되어 손님이 말한 물건을 담고 값을 셈하고 거스름돈을 내주며, 저울로 무게도 알아봐요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>{CSS}</style></head><body>
+<main>
+<header class="sh-head"><h1>우리 마을 가게 놀이 <span>3D</span></h1><p>1~4학년 · 혼자 또는 짝과</p><a class="sh-home" href="../math/index.html">수학게임 목록</a></header>
+<section class="sh-stage" id="shStage" aria-label="가게 놀이">
+<div class="sh-tool"><button type="button" class="sh-btn" id="shVil">마을로 가기</button><i></i><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div>
+<div class="sh-wrap"><div class="sh-view" id="shView"><canvas id="shCv" aria-label="3D 가게 화면"></canvas><div class="sh-pins" id="shPins"></div><div class="sh-bub" id="shBub" role="status" hidden></div><div class="sh-load" id="shLoad"><b>마을로 가는 중이에요</b></div></div>
+<div class="sh-panel" id="shPanel"></div></div>
+</section>
+<details class="sh-how"><summary>선생님 안내</summary><ul>
+<li>학년을 고르고 가게를 열면 손님 다섯 명이 와요. 물건을 담고, 값을 셈하고, 거스름돈을 내주면 한 손님이 끝나요. 가게와 학년마다 문제가 새로 만들어져요.</li>
+<li><b>1학년</b> 물건 세어 담기, 모으기와 가르기, 10이 되는 더하기, 10이 넘는 덧셈, 과일 가게에서는 무게 비교</li>
+<li><b>2학년</b> 100원 단위 물건값과 거스름돈, 같은 물건 여러 개의 값, 돈 세기(네 자리 수)</li>
+<li><b>3학년</b> 세 자리 수의 덧셈과 뺄셈, 세 자리 수와 한 자리 수의 곱셈, 거스름돈. 과일 가게와 빵집에서는 저울 읽기(kg과 g), 문구점과 장난감 가게에서는 똑같이 나누기</li>
+<li><b>4학년</b> 세 자리 수와 두 자리 수의 곱셈(단체 주문), 만 원 단위의 거스름돈, 두 자리 수로 나누기, 소수 두 자리 수의 덧셈</li>
+<li>틀리거나 풀이를 보면 그 손님의 별이 줄지만 1개는 꼭 받아요. 힌트 두 개까지는 별이 줄지 않아요.</li>
+<li>장사가 끝나면 <b>장부</b>에 셈한 식이 모두 나와요. '다시 보기'가 붙은 셈을 함께 풀어 보세요.</li>
+<li>모은 별로 마을에 꽃밭, 분수, 대관람차 등이 생겨요. 별은 이 기기에만 저장되고 이름은 묻지 않아요.</li>
+<li>물건값은 셈하기 좋게 정한 놀이 값이라 실제 값과 달라요. 돈도 실제와 다르게 그린 놀이 돈이에요.</li>
+<li>해설과 손님의 말은 AI로 만든 목소리예요. <b>말소리</b> 단추로 끌 수 있어요. 처음 음량은 40이에요.</li></ul></details>
+<p class="sh-foot">만든 사람: 초등교사 홍지희</p>
+</main>
+<script>{SOUND}
+window.SHL={LINES};window.V3V={VOICE};</script>
+<script>(function(){var vi=document.getElementById('shVol'),vn=document.getElementById('shVolN'),mb=document.getElementById('shBgm'),st=document.getElementById('shStage'),fb=document.getElementById('shFull');vi.value=Math.round(SND3.vol()*100);vn.textContent=vi.value;vi.oninput=function(){SND3.vol(vi.value/100);vn.textContent=vi.value};vi.onchange=function(){SND3.ding()};mb.setAttribute('aria-pressed',SND3.bgm());mb.onclick=function(){SND3.bgm(!SND3.bgm());mb.setAttribute('aria-pressed',SND3.bgm())};
+function big(){return document.fullscreenElement===st||st.classList.contains('max')}function lab(){fb.textContent=big()?'작게 보기':'크게 보기'}
+fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab)})();</script>
+<script>{VIEW}</script></body></html>
