@@ -211,7 +211,7 @@ GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
 TOOLS = [('수업 화면', None), ('화면 캡처', 'lesson-tools/capture.html'), ('부분 확대', 'lesson-tools/zoom.html'), ('화면 띄워 두기', 'lesson-tools/pin.html'), ('포스트잇 보드', 'lesson-tools/postit.html'),
          ('문서·링크', None), ('PDF 자르기·합치기', 'pdf/index.html'), ('서명 받기', 'sign/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'),
          ('만들기·인쇄', None), ('이름표·라벨 인쇄', 'label/index.html'), ('상장·수료증 만들기', 'cert/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'),
-         ('그 밖에', None), ('오늘의 교실 산책', 'today/index.html'), ('유튜브 영상', 'youtube/index.html')]
+         ('그 밖에', None), ('오늘의 교실 산책', 'today/index.html'), ('유튜브 영상', 'youtube/index.html'), ('교실 도구 전체 보기', 'tools/index.html')]
 # 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
 WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('법정감염병 코드 판별기', 'work/disease-code/index.html'), ('연수 이력 계산기', 'work/training/index.html'), ('개인 업무방', 'work/private/index.html'), ('개인 자료방', 'work/library/index.html')]  # 개인 업무방(비밀번호) 2026-12-22 — 교육과정 길잡이·창체 자료 만들기는 그 안  # 예산 근거 찾기 2026-12-11, 교육과정 길잡이(비밀번호 잠금) 2026-12-12
 GNAV = [('a', '우리 반 교실', 'class/index.html'), ('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
@@ -223,7 +223,7 @@ def section(rel):
     """rel이 주 메뉴의 어느 묶음에 드는지"""
     if re.match(r'grade\d/', rel): return '학년별 수업'
     if rel.startswith('class/'): return '우리 반 교실'
-    if rel.startswith(('today/', 'project/stamp/', 'youtube/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/', 'pdf/', 'sign/')): return '교실 도구'
+    if rel.startswith(('tools/', 'today/', 'project/stamp/', 'youtube/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/', 'pdf/', 'sign/')): return '교실 도구'
     if rel.startswith('common/typing/'): return '교육 프로그램'   # 2026-12-24 기초 학습에서 옮김(폴더는 그대로)
     if rel.startswith('common/'): return '기초 학습'
     if rel.startswith(('project/', 'special/')): return '교육 프로그램'

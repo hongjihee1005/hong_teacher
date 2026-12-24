@@ -37,6 +37,7 @@ var all=[].slice.call(main.querySelectorAll('a.card.room'));
 function tile(a){var ic=a.querySelector('.ico'),nm=a.querySelector('.nm'),mt=a.querySelector('.hj-mt');var t=document.createElement('a');t.className='mgf';t.href=a.getAttribute('href');t.innerHTML='<span class="ic" aria-hidden="true">'+(ic?ic.innerHTML:'')+'</span><span><b>'+(nm?nm.textContent:'')+'</b><small>'+(mt?mt.textContent:'')+'</small></span>';return t}
 var G=hs.map(function(h){var g=h.closest('.hj-grp'),els;if(g)els=[g];else{els=[h];var n=h.nextElementSibling;while(n&&!(n.matches('h2,.hj-grps,footer'))){els.push(n);if(n.classList.contains('grid'))break;n=n.nextElementSibling}}
 var box=g||els[els.length-1];var hd=h.querySelector('.hj-hd');return{els:els,name:((h.childNodes[0]||{}).textContent||h.textContent).replace(/^[^가-힣A-Za-z0-9]+/,'').trim(),cnt:box.querySelectorAll('a.card.room').length,desc:hd?hd.textContent.trim():''}});
+G=G.filter(function(g){return g.cnt>0});if(!G.length)return;
 var seen={},uniq=all.filter(function(a){var k=a.getAttribute('href');if(seen[k])return 0;return seen[k]=1});
 var first=G[0].els[0];if(first.parentNode.classList.contains('hj-grps'))first=first.parentNode;var at=function(e){first.parentNode.insertBefore(e,first)};
 var fav=document.createElement('section');fav.className='mgfav';fav.innerHTML='<h3>자주 쓰는 방</h3><div class="mgfg"></div>';
