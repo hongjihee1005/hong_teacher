@@ -551,6 +551,7 @@ function libView(){
  const list=S.sets.filter(s=>(!S.f.g||s.grade===S.f.g)&&(SITE?(!S.f.sub||s.sub===S.f.sub):(S.f.a<0||s.area===AREAS[S.f.a].n))).sort((a,b)=>a.grade-b.grade||String(a.sub).localeCompare(String(b.sub)));
  if(S.cur){const c=S.sets.find(s=>s.id===S.cur);if(c)return `<div class="panel"><div class="row"><button class="btn ghost" data-back="1">← 자료 목록</button></div>
 <h2 style="margin-top:12px">${esc(c.sub)} · 초${c.grade} · ${c.lessons.length}차시</h2><p class="hint">${esc(c.area)} 영역 · ${MAKER}</p>${viewer(c)}</div>`;S.cur=null}
+ if(SITE&&window.CCMENU)return CCMENU.html({S,sets:S.sets,esc,artOf});
  return `<div class="panel"><h2>창체 자료 찾기</h2><p class="hint">학년과 영역을 고르면 올라와 있는 자료가 보입니다. 모든 자료는 공인 기관 자료를 근거로 만들었고, 문장마다 근거가 붙어 있습니다.</p>
 <div class="sec"><h3>학년</h3><div class="pick"><button data-fg="0" class="${!S.f.g?'on':''}">전체</button>${[1,2,3,4,5,6].map(g=>`<button data-fg="${g}" class="${g===S.f.g?'on':''}">초${g}</button>`).join('')}</div></div>
 ${SITE?`<div class="sec"><h3>영역</h3><div class="pick"><button data-fs="" class="${!S.f.sub?'on':''}">전체</button>${[...new Set(S.sets.map(s=>s.sub))].map(n=>`<button data-fs="${esc(n)}" class="${n===S.f.sub?'on':''}">${esc(n)}</button>`).join('')}</div></div>`:`<div class="sec"><h3>영역</h3><div class="pick"><button data-fa="-1" class="${S.f.a<0?'on':''}">전체</button>${AREAS.map((a,i)=>`<button data-fa="${i}" class="${i===S.f.a?'on':''}">${esc(a.n)}</button>`).join('')}</div></div>`}
@@ -785,13 +786,13 @@ function stopV(){try{window.CCV&&CCV.stop()}catch(e){}}
 
 /* ---------- 그리기·이벤트 ---------- */
 function render(){stopV();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$('#mkTab').hidden=!S.db;
- $('#view').innerHTML=batchPanel()+(S.tab==='make'?mkView():libView());mountV()}
+ $('#view').innerHTML=batchPanel()+(S.tab==='make'?mkView():libView());mountV();if(SITE&&window.CCMENU){const m=!S.cur&&S.ready;document.body.classList.toggle('cc-menu',m);if(m&&CCMENU.mount)CCMENU.mount($('#view'),{S,sets:S.sets,esc,artOf,render})}}
 const repv=()=>{stopV();const s=curSet();if(s)$('#pv').innerHTML=pv(s);mountV()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;const m=M();
  if(d.tab){S.tab=d.tab;S.les=0;S.slide=0;S.kind='ws';S.keyOn=false;render()}
  else if(d.fg!==undefined){S.f.g=+d.fg;render()}else if(d.fa!==undefined){S.f.a=+d.fa;render()}else if(d.fs!==undefined){S.f.sub=d.fs;render()}
  else if(d.copy){navigator.clipboard.writeText(d.copy).then(()=>{b.textContent='복사했어요';setTimeout(()=>b.textContent='주소 복사',1600)}).catch(()=>prompt('주소를 복사하세요.',d.copy))}
- else if(d.open){if(SITE)history.replaceState(null,'','#'+d.open);S.cur=d.open;S.les=0;S.slide=0;S.kind='ws';S.keyOn=false;render();scrollTo({top:0})}
+ else if(d.open){if(SITE)history.replaceState(null,'','#'+d.open);S.cur=d.open;S.les=+(d.les||0);S.slide=0;S.kind='ws';S.keyOn=false;render();scrollTo({top:0})}
  else if(d.back){if(SITE)history.replaceState(null,'',location.pathname);S.cur=null;render()}
  else if(b.id==='expSite')exportSite();else if(b.id==='impBatch')importBatch();
  else if(d.l!==undefined){S.les=+d.l;S.slide=0;render()}
