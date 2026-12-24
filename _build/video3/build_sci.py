@@ -10,7 +10,7 @@
 단원마다 「과학 낱말 사전」 한 편(폴더 wNuSU)도 단원 끝에 붙입니다: 채널의 모든 재생목록·최근 영상에서
   제목에 '낱말'·'사전'·'N학년'·단원 이름이 함께 든 영상을 찾고, 없으면 아래 WORD_LINKS(손으로 적은 영상 ID)를 씁니다.
 유튜브에 아직 올리지 않은 편은 '곧 올라와요'(누를 수 없음)로 보이고, 올라오면 매일 아침 유튜브 가져오기 뒤에 저절로 열립니다.
-메뉴 HTML을 직접 고치지 마세요. 영상 목록은 아래 EPISODES3·EPISODES4(만드는 곳: 영상 작업 브랜치의 _build/scivideo/episodes.py).
+메뉴 HTML을 직접 고치지 마세요. 영상 목록은 아래 EPISODES3·EPISODES4(만드는 곳: 비공개 저장소 hong_video_science의 _build/scivideo/episodes.py).
 """
 import html, json, pathlib, re, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent

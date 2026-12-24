@@ -1,6 +1,6 @@
 """1학년 수학 영상 — '수학 원리 돋보기 · 개념 차근차근'(초1~초6 개념 127편) 가운데 1학년에 맞는 쉬운 영상.
 
-2026-11-29 선생님 요청: 쉬운 수학 영상을 1·2학년 방에도 연결. 학년·학기는 작업 브랜치의 _build/video/EPISODES_CONCEPT.md '학년' 칸을 따름
+2026-11-29 선생님 요청: 쉬운 수학 영상을 1·2학년 방에도 연결. 학년·학기는 비공개 저장소 hong_video_math의 _build/video/EPISODES_CONCEPT.md '학년' 칸을 따름
 ('1~2'는 두 학년 모두, '확장'은 어울리는 학기에).
 유튜브 주소는 _build/youtube/channel.json의 '차근차근' 재생목록에서 '개념차근차근 NNN화'를 화 번호로 맞춰 저절로 넣고,
 아직 올리지 않은 영상은 '곧 올라와요'로 보입니다(ONLY_UPLOADED). 고친 뒤: python3 _build/video3/build.py
