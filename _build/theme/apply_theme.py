@@ -7,7 +7,7 @@
 여러 번 실행해도 안전합니다(표시 사이를 새 내용으로 바꿉니다).
 theme.css / theme.js 를 고친 뒤 다시 실행하면 전체에 반영됩니다.
 """
-import pathlib, posixpath, re, sys, os
+import json, pathlib, posixpath, re, sys, os
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
@@ -122,7 +122,7 @@ GEXT = [('게임', lambda l: '게임' in l or '3D' in l or '놀이' in l, lambda
         ('영상', lambda l: '영상' in l, lambda l: re.sub(r'\s*·\s*영상$', '', l)),
         ('차근차근', lambda l: l.startswith('차근차근'), lambda l: l.replace('차근차근', '', 1).strip())]
 
-def gexts(items, root=''):
+def gexts(items, root='', flat=False):
     if not items: return ''
     def a(e, inner, cls):
         tg = ' target="_blank" rel="noopener"' if e['url'].startswith('http') else ''
@@ -141,7 +141,10 @@ def gexts(items, root=''):
             rest.append(hub); items = items + [hub]
         elif g:
             links = ''.join(a(e, short(e['label']), 'hd-gl') for e in g)
-            rows.append(f'<div class="hd-grp"><span class="hd-gn">{name}</span><span class="hd-gls">{links}</span></div>')
+            rows.append(f'<span class="hd2-g"><i>{name}</i>{links}</span>' if flat else f'<div class="hd-grp"><span class="hd-gn">{name}</span><span class="hd-gls">{links}</span></div>')
+    if flat:
+        one = ''.join(a(e, e['label'], 'hd-ext') for e in items if any(e is r for r in rest))
+        return f'<div class="hd2-x">{one}{"".join(rows)}</div>'
     one = ''.join(a(e, f'<span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span>'
                     + (f'<small class="hd-sub">{e["label2"]}</small>' if e.get('label2') else ''), 'hd-ext') for e in items if any(e is r for r in rest))
     return f'<div class="hd-exts">{one}{"".join(rows)}</div>'
@@ -174,20 +177,60 @@ def gdir(g, pre):
                 elif it['wait']: cells.append(f'<span class="hd-sem hd-wait">{n}학기<small>준비 중</small></span>')
                 else: cells.append(f'<a class="hd-sem" href="{it["url"]}">{n}학기</a>')
             return f'<div class="hd-row"><span class="hd-lab">{name}</span><div class="hd-sems">{"".join(cells)}</div></div>'
-        rows = sems(tb, '교과서') + sems(hong, '홍지희 선생님 버전')
-        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '')
+        def cell(d, v):
+            if not d: return f'<div class="hd2-c hd2-no" data-v="{v}"><span class="hd2-dash">—</span></div>'
+            return f'<div class="hd2-c" data-v="{v}"><span class="hd-lab">{v}</span><div class="hd-sems">' + ''.join(
+                f'<span class="hd-sem hd-none">{n}학기</span>' if not d.get(n) else f'<span class="hd-sem hd-wait">{n}학기</span>' if d[n]['wait']
+                else f'<a class="hd-sem" href="{d[n]["url"]}">{n}학기</a>' for n in '12') + '</div></div>'
+        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '', flat=True) or '<div class="hd2-x"></div>'
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
-        cols.append(f'<section class="hd-col" data-k="{key}"{acc}><a class="hd-head" href="{pre}{h}">'
-                    f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span>{ARROW}</a>{rows}{ex}</section>')
+        cols.append(f'<section class="hd-col hd2-r" data-k="{key}"{acc}><a class="hd-head hd2-h" href="{pre}{h}">'
+                    f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span></a>'
+                    f'{cell(tb, "교과서")}{cell(hong, "홍지희 선생님 버전")}{ex}</section>')
     foot = ''.join(f'<a class="hd-ext hd-wide" href="{pre}{posixpath.normpath(m["href"])}"><span class="r-ico" aria-hidden="true">{m["ico"]}</span><span class="hd-wnm">{g}학년 {m["label"]}</span>{ARROW}</a>' for m in more)
-    return (f'<div class="hj-gdir" data-g="{g}" style="--n:{max(1, len(cols))}"><div class="hd-cols">{"".join(cols)}</div>'
+    head = '<div class="hd2-th"><span></span><span>교과서</span><span>홍지희 선생님 버전</span><span>더 보기</span></div>'
+    return (f'<div class="hj-gdir hd2" data-g="{g}"><div class="hd2-t">{head}{"".join(cols)}</div>'
             + (f'<div class="hd-foot">{foot}</div>' if foot else '') + '</div>')
+
+def gfind(g, gd):
+    """학년 쪽 맨 위 '이 학년 자료 찾기' 칸과 찾을 목록(2026-12-24 선생님 요청).
+    길잡이의 모든 링크 + 학기 목록 쪽의 수업 카드(.html만)를 '이름|주소|어디' 목록으로 넣고 theme.js가 찾음."""
+    import html as H
+    rows, seen = [], set()
+    def add(nm, href, where):
+        nm = re.sub(r'<[^>]+>', '', nm); nm = H.unescape(re.sub(r'\s+', ' ', nm)).strip()
+        nm = re.sub(r'^[^\w가-힣]+', '', nm).strip()
+        if not nm or href in seen: return
+        seen.add(href); rows.append([nm, href, where])
+    for k, body in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
+        sub = SUBJ_NM.get(k, '')
+        for lab, cells in re.findall(r'<span class="hd-lab">(.*?)</span><div class="hd-sems">(.*?)</div>', body, re.S):
+            ver = '홍지희 버전' if '홍지희' in lab else '교과서'
+            for href, sem in re.findall(r'<a class="hd-sem" href="([^"]+)">(\d)학기</a>', cells):
+                where = f'{sub} {ver} {sem}학기'
+                if re.match(r'https?://', href): continue
+                f = ROOT / f'grade{g}' / href
+                if not f.exists(): continue
+                t = f.read_text(encoding='utf-8'); i = t.find('<!--/hj-hero-->'); t = t[i if i > 0 else 0:]
+                t = re.sub(r'<div class="r-sub".*?</div>', '', t, flags=re.S)
+                for h2, nm in re.findall(r'<a class="card[^"]*"[^>]*href="([^"#]+\.html)"[^>]*>.*?class="nm">(.*?)</span>', t, re.S):
+                    add(nm, posixpath.normpath(posixpath.join(posixpath.dirname(href), h2)), where)
+        for href, nm in re.findall(r'<a class="hd-(?:ext|gl)"[^>]*href="([^"]+)"[^>]*title="([^"]+)"', body):
+            add(nm, href, sub)
+    for href, nm in re.findall(r'<a class="hd-ext hd-wide" href="([^"]+)">.*?<span class="hd-wnm">(.*?)</span>', gd, re.S):
+        add(nm, href, '')
+    js = json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
+    return (f'<div class="hj-gfind"><label class="hj-gfs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+            f'<input type="search" placeholder="{g}학년 자료 찾기 (예: {GEX.get(g, "분수, 실험")})" aria-label="{g}학년 자료 찾기"></label>'
+            f'<div class="hj-gfr" hidden></div><script type="application/json" class="hj-gidx">{js}</script></div>')
+GEX = {1: '받아쓰기, 수학 게임', 2: '받아쓰기, 곱셈', 3: '분수, 자석, 지도', 4: '각도, 물, 지역', 5: '비율, 빛, 역사', 6: '비례식, 산과 염기, 역사'}
 
 def put_gdir(s, rel):
     s = GDIR_RE.sub('', s)
     m = re.fullmatch(r'grade(\d)/index\.html', rel)
     if m:
-        blk = '<!--hj-gdir-->' + gdir(int(m.group(1)), '') + '<!--/hj-gdir-->'
+        g = int(m.group(1)); gd = gdir(g, '')
+        blk = '<!--hj-gdir-->' + gfind(g, gd) + gd + '<!--/hj-gdir-->'
         # 원래 카드 묶음은 처음엔 'grid', 한 번 적용한 뒤엔 'grid hj-gold' — 둘 다 찾아야 다시 돌려도 길잡이가 남음(2026-10-29 학년 쪽이 비던 일)
         return re.sub(r'<div class="grid(?: hj-gold)?">', lambda m: blk + '<div class="grid hj-gold">', s, count=1)
     if rel == 'index.html':

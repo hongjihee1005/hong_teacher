@@ -313,3 +313,13 @@ function go(){if(document.getElementById('hj-call'))return;
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}
  addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);lift()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+/* 학년 쪽 '이 학년 자료 찾기'(2026-12-24 선생님 요청) — 목록은 apply_theme.py gfind()가 .hj-gidx에 넣음 */
+(function(){function go(){var w=document.querySelector('.hj-gfind');if(!w)return;var d;try{d=JSON.parse(w.querySelector('.hj-gidx').textContent)}catch(e){return}
+ var inp=w.querySelector('input'),r=w.querySelector('.hj-gfr'),dir=w.parentNode.querySelector('.hj-gdir');
+ function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function run(){var q=inp.value.trim().replace(/\s+/g,' ');if(!q){r.hidden=true;r.innerHTML='';if(dir)dir.hidden=false;return}
+  var ws=q.toLowerCase().split(' '),hit=d.filter(function(x){var t=(x[0]+' '+x[2]).toLowerCase();return ws.every(function(k){return t.indexOf(k)>=0})});
+  r.innerHTML=hit.length?hit.slice(0,60).map(function(x){return '<a href="'+esc(x[1])+'"><b>'+esc(x[0])+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</a>'}).join('')+(hit.length>60?'<p class="hj-gfn">'+hit.length+'개 가운데 60개만 보여요. 낱말을 더 적어 보세요.</p>':''):'<p class="hj-gfn">맞는 자료가 없어요. 다른 말로 찾아 보세요.</p>';
+  r.hidden=false;if(dir)dir.hidden=true}
+ inp.addEventListener('input',run);inp.addEventListener('keydown',function(e){if(e.key==='Escape'){inp.value='';run()}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
