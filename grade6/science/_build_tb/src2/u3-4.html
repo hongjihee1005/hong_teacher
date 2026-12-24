@@ -1,0 +1,331 @@
+<!--
+title: 전자석을 사용하는 예를 알아볼까?
+unit: 3
+lesson: 6
+total: 12
+goal: 전자석을 사용하는 예를 조사할 수 있어요.<br>전자석을 일상생활에 다양하게 이용하는 것을 알 수 있어요.
+pages: 「과학」 68~69쪽 · 「실험관찰」 44~45쪽 · 지도서 298~305쪽
+blanks: [{"btn":"blReveal","ans":{"bl1":"전","bl2":"자","bl3":"석"}}]
+-->
+<style>
+.e4-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:center}
+.e4-two svg{width:100%;max-height:36vh}
+.e4-two .pick{grid-template-columns:minmax(0,1fr)!important}
+.e4-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 14px}
+.e4-match button{width:100%;text-align:left;font-size:.92rem;min-height:3.2rem;border-width:2px}
+.e4-col{display:grid;gap:8px;align-content:start}
+.e4-ex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.e4-card{border:3px solid var(--line);border-radius:14px;padding:6px;text-align:center;background:var(--paper);display:flex;flex-direction:column;gap:4px}
+.e4-card svg{width:100%;border-radius:8px}
+.e4-card b{font-family:Jua,sans-serif;font-weight:400;font-size:.92rem;white-space:nowrap;letter-spacing:-.02em}
+.e4-card button{font-size:.82rem;min-height:2.1rem;padding:.1em .4em;border-width:2px}
+.e4-card p{font-size:.82rem;line-height:1.45;margin:0;text-align:left}
+.e4-card.on{border-color:#1F8060}
+.e4-card.on .e4-spin{animation:spin .7s linear infinite;transform-box:fill-box;transform-origin:center}
+.e4-card.on .e4-shake{animation:e4sh .12s linear infinite alternate;transform-box:fill-box;transform-origin:center}
+.e4-card .e4-onlyon{display:none}.e4-card.on .e4-onlyon{display:inline}.e4-card.on .e4-onlyoff{display:none}
+@keyframes e4sh{from{transform:scale(.94)}to{transform:scale(1.05)}}
+.e4-form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start}
+.e4-form>b{font-family:Jua,sans-serif;font-weight:400;padding-top:.3em;white-space:nowrap}
+.e4-ch{display:flex;flex-wrap:wrap;gap:6px}
+.e4-ch button{font-size:.86rem;min-height:2.2rem;padding:.15em .7em;border-width:2px;text-align:left}
+.e4-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.e4-post{border:2px solid #9cc7b4;background:#f3faf6;color:#1d2b33;border-radius:10px;padding:8px 10px;font-size:.88rem}
+.e4-post{cursor:pointer}.e4-post.pk{border-color:#1F8060;box-shadow:0 0 0 3px #bfe3d2}.e4-post svg{width:100%;max-height:11vh;border-radius:6px;margin-bottom:4px}
+.e4-post b{font-family:Jua,sans-serif;font-weight:400}
+.e4-post small{display:block;color:#51636b}
+.e4-post .e4-c{border-top:1px dashed #9cc7b4;margin-top:6px;padding-top:4px}
+.e4-box{border:2px solid var(--line);border-radius:10px;padding:6px 12px;margin:4px 0 8px;font-size:.95rem;text-align:left!important}
+#e4Crane .mv{transition:transform .45s ease}
+.e4-ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin-top:6px}
+.e4-ctl button{font-size:.88rem;min-height:2.3rem;padding:.1em .7em;border-width:2px}
+.e4-ctl span{display:inline-flex;gap:6px;align-items:center;font-size:.88rem;flex-wrap:wrap}
+@media (max-width:640px){.e4-two,.e4-board,.e4-form{grid-template-columns:1fr}.e4-ex{grid-template-columns:1fr;gap:7px}.e4-card{display:grid;grid-template-columns:6.4rem minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left}.e4-card svg{grid-row:1/3}.e4-card p{grid-column:2/4}.e4-post{display:grid;grid-template-columns:6.4rem minmax(0,1fr);column-gap:10px;align-content:start}.e4-post svg{grid-row:1/4;margin:0}.e4-post br{display:none}.e4-post .e4-c{grid-column:2}}
+</style>
+
+<section id="s1" data-nav="도입">
+  <span class="stage">도입 · 「과학」 68쪽</span>
+  <h2>전기가 흐를 때만 떠 있는 장난감은 무엇으로 만들까요?</h2>
+  <div class="e4-two" data-glue="1">
+    <div>
+      <svg id="e4Dog" class="scene" viewBox="0 0 360 230" role="img" aria-label="받침대 위에 놓인 강아지 로봇 장난감과 전기 플러그"></svg>
+      <div class="row" style="justify-content:center;margin-top:6px"><button class="main" id="e4DogBtn">플러그 꽂기</button></div>
+    </div>
+    <div>
+      <p id="e4DogMsg">플러그를 꽂고 뽑으며 장난감이 어떻게 되는지 살펴봐요.</p>
+      <div class="pick one" id="e4P1">
+        <button data-a="0" data-m="영구 자석은 전기가 흐르지 않아도 늘 자석이에요. 그러면 플러그를 뽑아도 계속 떠 있을 거예요.">영구 자석만으로 만들어요</button>
+        <button data-a="1" data-m="그럴 것 같아요! 전자석은 전류가 흐를 때만 자석의 성질이 나타나요. 전자석과 자석을 함께 이용해 만들 수도 있어요.">전자석을 이용해 만들어요</button>
+        <button data-a="0" data-m="고무줄은 전기가 흐르는 것과 관계가 없어요. 전기가 흐를 때만 달라지는 것을 생각해 봐요.">고무줄을 이용해 만들어요</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2" data-nav="편리한 점">
+  <span class="stage">생각 열기 · 「과학」 68쪽</span>
+  <h2>전자석을 사용하면 어떤 점이 편리할까요?</h2>
+  <p>지난 시간에 알아본 <b>전자석의 성질</b>을 누르고, 그 성질 덕분에 <b>할 수 있는 일</b>을 눌러 이어요.</p>
+  <div class="e4-match" id="e4M" data-glue="1"><div class="e4-col"></div><div class="e4-col"></div></div>
+  <div class="fb" id="e4MFb"></div>
+</section>
+
+<section id="s3" data-nav="찾아봐요">
+  <span class="stage">조사해요 · 「과학」 68쪽</span>
+  <h2>교실과 창밖에서 전자석을 사용하는 예를 찾아요</h2>
+  <p>전자석을 사용하는 것을 모두 눌러요. 교실 안 <b id="e4N1">0</b>/4 · 창밖 <b id="e4N2">0</b>/3</p>
+  <svg id="e4Room" class="scene" viewBox="0 0 760 320" style="max-height:44vh" data-glue="1" role="img" aria-label="칠판, 선풍기, 스피커, 컴퓨터, 스마트 기기, 화분이 있는 교실과 창밖으로 보이는 기중기, 드론, 자동차"></svg>
+  <div class="fb" id="e4RoomFb"></div>
+</section>
+
+<section id="s4" data-nav="쓰임새">
+  <span class="stage">조사해요 · 「과학」 68~69쪽</span>
+  <h2>전기가 흐르면 어떻게 될까요? 쓰임새를 조사해요</h2>
+  <p>하나씩 전기를 흐르게 하고 달라지는 것을 봐요. (<b id="e4XN">0</b>/5)</p>
+  <div class="e4-ex" id="e4X" data-glue="1"></div>
+  <div class="fb" id="e4XFb"></div>
+  <p class="tip">⚠️ 진짜 전기 기구를 살펴볼 때는 젖은 손으로 만지지 않아요.</p>
+</section>
+
+<section id="s5" data-nav="조사 카드">
+  <span class="stage">조사해요 · 「실험관찰」 44쪽</span>
+  <h2>조사한 내용을 공유 플랫폼에 올려요</h2>
+  <div class="e4-form" data-glue="1">
+    <b>사용하는 예</b><div class="e4-ch" id="e4Fa"></div>
+    <b>쓰임새</b><div class="e4-ch" id="e4Fb"></div>
+    <b>출처</b><div class="e4-ch" id="e4Fc"></div>
+  </div>
+  <div class="row" style="margin-top:8px" data-glue="1"><button class="main" id="e4Post">공유 플랫폼에 올리기</button></div>
+  <div class="fb" id="e4PostFb"></div>
+  <p class="tip">⚠️ 다른 사람의 창작물은 허락 없이 쓰지 않고 출처를 밝혀요. 다른 사람의 얼굴이 나온 사진은 올리지 않아요. 수업과 관련 없는 누리집은 열지 않아요.</p>
+</section>
+
+<section id="s6" data-nav="공유해요">
+  <span class="stage">조사해요 · 「실험관찰」 45쪽</span>
+  <h2>친구들이 공유한 내용을 읽고 댓글을 달아요</h2>
+  <div class="e4-board" id="e4Board" data-glue="1"></div>
+  <p id="e4Mine" class="tip" data-glue="1" style="margin:6px 0 0"></p>
+  <p class="jua" style="font-size:1rem;margin:6px 0 2px" data-glue="1">댓글을 달 카드를 누르고, 새롭게 알게 된 점이나 느낀 점을 써요.</p>
+  <textarea id="e4Cmt" rows="1" data-glue="1" placeholder="예: 로봇 청소기에도 전자석이 들어 있다는 것을 알게 되었어."></textarea>
+  <div class="row" style="margin-top:6px" data-glue="1"><button class="main" id="e4CmtBtn">댓글 달기</button></div>
+  <div class="fb" id="e4CmtFb"></div>
+</section>
+
+<section id="s7" data-nav="기중기">
+  <span class="stage">해 봐요 · 「과학」 69쪽</span>
+  <h2>전자석 기중기로 철로 만든 물체만 상자에 옮겨요</h2>
+  <svg id="e4Crane" class="scene" viewBox="0 0 760 290" style="max-height:40vh" role="img" aria-label="레일을 따라 움직이는 기중기와 바닥에 놓인 다섯 물체, 오른쪽 끝의 상자"></svg>
+  <div class="e4-ctl" data-glue="1">
+    <span><button id="e4L">◀ 왼쪽</button><button id="e4R">오른쪽 ▶</button><button id="e4D">▼ 내리기</button><button id="e4On" class="main">전류 흐르게 하기</button></span>
+    <span id="e4S">전자석의 세기 <button data-s="1" class="sel">약하게</button><button data-s="2">보통</button><button data-s="3">세게</button></span>
+    <span id="e4K">기중기 <button data-k="e" class="sel">전자석</button><button data-k="p">영구 자석</button></span>
+  </div>
+  <div class="fb info" id="e4CrFb">물체 위로 옮긴 뒤 내리고, 전류를 흐르게 해 봐요.</div>
+  <p class="tip">💡 물체의 무게와 세기 세 단계는 이 자료에서 정한 모형이에요. 진짜 기중기가 일하는 곳에는 가까이 가지 않아요.</p>
+</section>
+
+<section id="s8" data-nav="한눈에 쏙">
+  <span class="stage">정리 · 「과학」 69쪽</span>
+  <h2>한눈에 쏙 생각이 쑥</h2>
+  <p class="jua" style="font-size:1.15rem">1. 선풍기에는 <span class="blank"><span id="bl1">ㅈ</span><span id="bl2">ㅈ</span><span id="bl3">ㅅ</span></span>이 들어 있습니다.</p>
+  <div class="row"><button class="main" id="blReveal">정답 확인</button></div>
+  <div class="fb" id="blFb"></div>
+  <p class="jua" style="font-size:1.05rem;margin:10px 0 2px">2. 💭 만약 영구 자석으로 기중기를 만든다면 어떤 점이 불편할까요?</p>
+  <textarea id="e4Q2" rows="2" data-glue="1" placeholder="물체를 들어 올릴 때나 내려놓을 때를 떠올려 써요."></textarea>
+  <div class="row" style="margin-top:6px" data-glue="1"><button class="main" id="e4Q2Btn">내 생각 살펴보기</button></div>
+  <div class="fb" id="e4Q2Fb"></div>
+</section>
+
+<section id="s9" data-nav="형성 평가">
+  <span class="stage">형성 평가</span>
+  <h2>확인해 봐요</h2>
+  <p class="jua" style="font-size:1rem;margin:0">1. 전자석을 사용하는 예와 쓰임새로 옳은 것을 모두 고른 것은?</p>
+  <p class="e4-box" data-glue="1">㉠ 선풍기 바람의 세기를 조절할 수 없어요.<br>㉡ 스피커의 소리 크기를 조절할 수 있어요.<br>㉢ 전자석으로 철로 만든 물체를 끌어당길 수 있어요.</p>
+  <div class="pick" id="e4F1" data-glue="1">
+    <button data-a="0" data-m="전자석은 세기를 조절할 수 있어요. 그래서 선풍기 바람의 세기도 조절할 수 있어요.">① ㉠, ㉡</button>
+    <button data-a="0" data-m="전자석은 세기를 조절할 수 있어요. ㉠을 다시 읽어 봐요.">② ㉠, ㉢</button>
+    <button data-a="1" data-m="정답! 전자석의 세기를 조절해 스피커의 소리 크기를 바꾸고, 철로 만든 물체도 끌어당길 수 있어요.">③ ㉡, ㉢</button>
+    <button data-a="0" data-m="㉠은 옳지 않아요. 선풍기 바람의 세기는 조절할 수 있어요.">④ ㉠, ㉡, ㉢</button>
+  </div>
+  <div class="fb"></div>
+  <h3 style="margin:10px 0 2px">2. ✏️ 서술형: 전자석이 없다면 어떤 점이 불편할지 두 가지 이상 써요.</h3>
+  <textarea id="e4F2" rows="2" data-glue="1" placeholder="예: …이 없어서 …할 거예요."></textarea>
+  <div class="row" style="margin-top:8px" data-glue="1"><button class="main" id="e4F2Btn">내 답 살펴보기</button></div>
+  <div class="fb" id="e4F2Fb"></div>
+</section>
+
+<section id="s10" data-nav="스스로 평가">
+  <span class="stage">평가하기 · 「실험관찰」 45쪽</span>
+  <h2>오늘 공부를 되돌아봐요</h2>
+  <table>
+    <tr><td>전자석이 사용되는 예를 설명할 수 있나요?</td><td class="face" data-r="0"></td></tr>
+    <tr><td>전자석이 사용되는 예를 조사하고 공유했나요?</td><td class="face" data-r="1"></td></tr>
+    <tr><td>일상생활에서 전자석을 유용하게 사용한다는 것을 느꼈나요?</td><td class="face" data-r="2"></td></tr>
+  </table>
+  <div class="fb" id="selfFb"></div>
+</section>
+
+<script>
+function needAll(n,sec){const s=new Set();return k=>{s.add(k);if(s.size>=n)doneNav(sec);};}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 도입: 떠 있는 강아지 로봇 */
+(function(){let on=false;
+  $('#e4Dog').innerHTML='<rect width="360" height="230" fill="#e9f3f6"/><rect y="196" width="360" height="34" fill="#cfdde2"/>'
+   +'<rect x="296" y="84" width="40" height="48" rx="6" fill="#fff" stroke="#8a99a3" stroke-width="3"/><circle cx="316" cy="108" r="13" fill="#dfe6ea" stroke="#8a99a3" stroke-width="2"/><circle cx="311" cy="108" r="2.5" fill="#333"/><circle cx="321" cy="108" r="2.5" fill="#333"/>'
+   +'<ellipse cx="150" cy="182" rx="96" ry="16" fill="#d7719a"/><rect x="54" y="168" width="192" height="15" fill="#d7719a"/><ellipse cx="150" cy="168" rx="96" ry="16" fill="#f0a9c4"/><ellipse id="e4Glow" cx="150" cy="168" rx="70" ry="10" fill="#8fe0f2" opacity="0"/>'
+   +'<path id="e4Cord" fill="none" stroke="#444" stroke-width="5"/><g id="e4Plug"><rect x="-13" y="-11" width="24" height="22" rx="6" fill="#444"/></g>'
+   +'<g id="e4Body" style="transition:transform .5s ease"><ellipse cx="150" cy="116" rx="46" ry="26" fill="#fff" stroke="#6d8794" stroke-width="3"/><g stroke="#6d8794" stroke-width="3" fill="#fff"><rect x="112" y="132" width="16" height="26" rx="7"/><rect x="134" y="136" width="16" height="22" rx="7"/><rect x="172" y="132" width="16" height="26" rx="7"/></g><path d="M194 108 q22 -6 20 -26" stroke="#6d8794" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="100" cy="88" r="32" fill="#fff" stroke="#6d8794" stroke-width="3"/><path d="M72 76 h52 q8 14 -4 24 h-42 q-12 -10 -6 -24z" fill="#27567c"/><circle cx="88" cy="88" r="4" fill="#8fe0f2"/><circle cx="108" cy="88" r="4" fill="#8fe0f2"/><path d="M74 70 q-22 -2 -18 34 q4 10 12 2 q8 -14 6 -36z M126 70 q22 -2 18 34 q-4 10 -12 2 q-8 -14 -6 -36z" fill="#c9d9e0" stroke="#6d8794" stroke-width="3" stroke-linejoin="round"/><ellipse cx="98" cy="106" rx="6" ry="4" fill="#27567c"/><rect x="136" y="108" width="28" height="12" rx="4" fill="#f0c94a"/></g>';
+  function d(){$('#e4Plug').setAttribute('transform',on?'translate(316 108)':'translate(284 178)');
+    $('#e4Cord').setAttribute('d',on?'M246 178 q60 14 66 -34 q2 -16 4 -30':'M246 178 q20 12 30 0');
+    $('#e4Glow').setAttribute('opacity',on?.9:0);$('#e4Body').style.transform=on?'translateY(-24px)':'none';
+    $('#e4DogBtn').textContent=on?'플러그 뽑기':'플러그 꽂기';}
+  $('#e4DogBtn').onclick=()=>{on=!on;d();$('#e4DogMsg').textContent=on?'전기가 흐르니 장난감이 떠올랐어요!':'전기가 흐르지 않으니 장난감이 내려앉았어요.';};d();})();
+pickOne('#e4P1','','','s1');
+
+/* 성질 ↔ 편리한 점 */
+(function(){const A=['전류가 흐를 때만 자석의 성질이 나타나요','세기를 바꿀 수 있어요','극을 바꿀 수 있어요'],
+  B=[['밀어 내던 자석을 끌어당기게 할 수 있어요',2],['철로 만든 물체를 붙였다가 원할 때 뗄 수 있어요',0],['선풍기 바람이나 스피커 소리의 크기를 조절할 수 있어요',1]];
+  const [l,r]=$$('#e4M .e4-col');let sel=null,n=0;
+  l.innerHTML=A.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');r.innerHTML=B.map(b=>`<button data-i="${b[1]}">${b[0]}</button>`).join('');
+  $$('button',l).forEach(b=>b.onclick=()=>{if(b.classList.contains('right'))return;sel=b;$$('button',l).forEach(x=>x.classList.toggle('sel',x===b));});
+  $$('button',r).forEach(b=>b.onclick=()=>{if(b.classList.contains('right'))return;if(!sel){fb('#e4MFb','왼쪽에서 전자석의 성질을 먼저 눌러요.','info');return;}
+    if(sel.dataset.i===b.dataset.i){n++;[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('right');x.textContent='①②③'[n-1]+' '+x.textContent;});sel=null;
+      if(n===3){fb('#e4MFb','모두 이었어요! 전자석은 필요할 때만 자석이 되게 하고, 세기나 극도 바꿀 수 있어 편리해요.',true);doneNav('s2');}else fb('#e4MFb','잘 이었어요!',true);}
+    else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);fb('#e4MFb','그 성질과 바로 이어지는 일이 아니에요. 다시 골라 봐요.',false);}});})();
+
+/* 그림 조각 (160×110) */
+const ART={
+ fan:'<rect width="160" height="110" fill="#e6f3f7"/><rect x="75" y="78" width="10" height="20" fill="#4f98a8"/><rect x="54" y="96" width="52" height="9" rx="4" fill="#4f98a8"/><circle cx="80" cy="46" r="38" fill="#fff" stroke="#4f98a8" stroke-width="4"/><g class="e4-spin"><circle cx="80" cy="46" r="33" fill="none"/><g fill="#8ccbd8"><ellipse cx="80" cy="29" rx="9" ry="16"/><ellipse cx="80" cy="63" rx="9" ry="16"/><ellipse cx="63" cy="46" rx="16" ry="9"/><ellipse cx="97" cy="46" rx="16" ry="9"/></g></g><circle cx="80" cy="46" r="7" fill="#33707e"/><g class="e4-onlyon" stroke="#4f98a8" stroke-width="3" fill="none" stroke-linecap="round"><path d="M126 30 q9 -6 18 0 M126 48 q11 -6 22 0 M126 66 q9 -6 18 0"/></g>',
+ spk:'<rect width="160" height="110" fill="#f1ecf7"/><rect x="42" y="12" width="68" height="88" rx="10" fill="#3b4450"/><circle cx="76" cy="30" r="9" fill="#6b7684"/><circle cx="76" cy="68" r="25" fill="#1f262e"/><g class="e4-shake"><circle cx="76" cy="68" r="20" fill="#8d99a8"/><circle cx="76" cy="68" r="8" fill="#dfe5ec"/></g><g class="e4-onlyon" stroke="#7a5bb0" stroke-width="4" fill="none" stroke-linecap="round"><path d="M118 56 q7 12 0 24 M128 48 q12 20 0 40 M138 40 q16 28 0 56"/></g>',
+ crane:'<rect width="160" height="110" fill="#eef0f2"/><rect y="96" width="160" height="14" fill="#b9b1a3"/><path d="M80 0 v26 M66 32 l14 -8 l14 8" stroke="#555" stroke-width="4" fill="none"/><rect x="50" y="32" width="60" height="16" rx="4" fill="#6a7580"/><g class="e4-onlyoff"><path d="M50 82 l24 -6 l8 14 l-26 8z M86 80 l28 4 l-6 14 l-20 -2z" fill="#8c98a3" stroke="#5a6570" stroke-width="2"/></g><g class="e4-onlyon"><path d="M54 48 l24 0 l4 16 l-26 6z M84 48 l24 2 l-2 18 l-20 -2z" fill="#8c98a3" stroke="#5a6570" stroke-width="2"/></g>',
+ car:'<rect width="160" height="110" fill="#e6f1ea"/><rect y="88" width="160" height="22" fill="#8a9096"/><path d="M14 68 q2 -14 20 -16 l18 -18 h42 l20 18 q28 2 30 16 v14 h-130z" fill="#4a6d8c"/><path d="M56 38 h16 v14 h-30z M78 38 h14 l15 14 h-29z" fill="#cfe7f5"/><path d="M130 58 l-6 9 h5 l-3 8 l9 -11 h-5 l3 -6z" fill="#ffd23f"/><g><circle cx="44" cy="84" r="14" fill="#2b2f33"/><g class="e4-spin"><circle cx="44" cy="84" r="9" fill="#c9d0d6"/><path d="M44 75 v18 M35 84 h18" stroke="#5a6570" stroke-width="3"/></g></g><g><circle cx="116" cy="84" r="14" fill="#2b2f33"/><g class="e4-spin"><circle cx="116" cy="84" r="9" fill="#c9d0d6"/><path d="M116 75 v18 M107 84 h18" stroke="#5a6570" stroke-width="3"/></g></g><path class="e4-onlyon" d="M2 60 h10 M0 72 h8" stroke="#4a6d8c" stroke-width="3"/>',
+ drone:'<rect width="160" height="110" fill="#dcecf8"/><path d="M80 52 L34 38 M80 52 L126 38" stroke="#7a8590" stroke-width="7"/><rect x="58" y="42" width="44" height="24" rx="10" fill="#f7f8f9" stroke="#7a8590" stroke-width="3"/><path d="M62 66 l-8 22 h16 M98 66 l8 22 h-16" stroke="#7a8590" stroke-width="4" fill="none"/><circle cx="80" cy="74" r="8" fill="#3b4450"/><rect x="31" y="26" width="6" height="14" fill="#5a6570"/><rect x="123" y="26" width="6" height="14" fill="#5a6570"/><g class="e4-onlyoff" fill="#5a6570"><rect x="10" y="22" width="48" height="5" rx="2"/><rect x="102" y="22" width="48" height="5" rx="2"/></g><g class="e4-onlyon" fill="#7fa9c9" opacity=".7"><ellipse cx="34" cy="24" rx="27" ry="7"/><ellipse cx="126" cy="24" rx="27" ry="7"/></g>'};
+const EX=[{k:'fan',n:'선풍기',u:'날개를 회전하게 하고 바람의 세기를 조절해요.'},
+ {k:'spk',n:'스피커',u:'소리가 나게 하고 소리의 크기를 조절해요.'},
+ {k:'crane',n:'전자석 기중기',u:'철로 만든 무거운 물체를 붙여서 원하는 곳으로 옮겨요.'},
+ {k:'car',n:'전기 자동차',u:'자동차의 바퀴를 움직이게 해요.'},
+ {k:'drone',n:'드론',u:'날개를 빠르게 회전하게 해 드론을 띄워요.'}];
+
+/* 교실과 창밖에서 찾기 */
+(function(){const H=[
+  {k:'fan',g:1,x:338,y:62,r:40,n:'선풍기',m:'선풍기에는 전자석을 이용한 전동기가 들어 있어요.'},
+  {k:'pc',g:1,x:330,y:222,r:42,n:'컴퓨터',m:'컴퓨터에도 전자석을 사용해요.'},
+  {k:'pad',g:1,x:152,y:250,r:30,n:'스마트 기기',m:'스마트 기기에도 전자석을 사용해요.'},
+  {k:'spk',g:1,x:160,y:36,r:34,n:'스피커',m:'스피커에는 영구 자석과 전자석이 함께 들어 있어요.'},
+  {k:'crane',g:2,x:462,y:130,r:46,n:'전자석 기중기',m:'철로 만든 무거운 물체를 전자석으로 들어 옮기는 기중기예요.'},
+  {k:'car',g:2,x:660,y:196,r:46,n:'전기 자동차',m:'전기를 충전하는 자동차예요. 전자석을 이용해 바퀴가 회전해요.'},
+  {k:'drone',g:2,x:622,y:88,r:40,n:'드론',m:'드론의 날개는 전자석을 이용해 빠르게 회전해요.'},
+  {k:'mag',g:0,x:86,y:122,r:32,m:'칠판에 종이를 붙인 자석은 전기가 흐르지 않아도 늘 붙어 있어요. 전자석이 아니라 영구 자석이에요.'},
+  {k:'pot',g:0,x:48,y:262,r:30,m:'화분에는 전기가 흐르는 부분이 없어요.'},
+  {k:'book',g:0,x:234,y:256,r:32,m:'책에는 전기가 흐르는 부분이 없어요.'}];
+  const got=new Set();
+  let h='<rect width="760" height="320" fill="#f7efdd"/><rect y="284" width="760" height="36" fill="#d2b48c"/>';
+  h+='<rect x="24" y="76" width="262" height="132" rx="4" fill="#2f6b57" stroke="#a77b4f" stroke-width="7"/><text x="196" y="150" text-anchor="middle" font-family="Jua" font-size="24" fill="#e9f4ee">6학년 과학</text><rect x="60" y="96" width="52" height="64" fill="#fffdf3"/><path d="M68 124 h36 M68 134 h36 M68 144 h24" stroke="#b9b9a8" stroke-width="3"/><circle cx="86" cy="102" r="8" fill="#e2573f"/>';
+  h+='<rect x="138" y="10" width="44" height="54" rx="6" fill="#3b4450"/><circle cx="160" cy="22" r="6" fill="#6b7684"/><circle cx="160" cy="44" r="14" fill="#8d99a8"/><circle cx="160" cy="44" r="5" fill="#dfe5ec"/>';
+  h+='<rect x="332" y="92" width="12" height="20" fill="#4f98a8"/><rect x="322" y="110" width="32" height="8" rx="3" fill="#4f98a8"/><circle cx="338" cy="62" r="32" fill="#fff" stroke="#4f98a8" stroke-width="4"/><g fill="#8ccbd8"><ellipse cx="338" cy="47" rx="7" ry="13"/><ellipse cx="338" cy="77" rx="7" ry="13"/><ellipse cx="323" cy="62" rx="13" ry="7"/><ellipse cx="353" cy="62" rx="13" ry="7"/></g><circle cx="338" cy="62" r="6" fill="#33707e"/>';
+  h+='<rect x="396" y="40" width="346" height="204" fill="#cfe7f5"/><rect x="396" y="206" width="346" height="38" fill="#a9b0b5"/><path d="M396 206 q60 -26 140 -8 t206 2 v8 h-346z" fill="#a9cf95"/>';
+  h+='<g stroke="#c98a2b" stroke-width="5" fill="none"><path d="M418 208 v-140 h64"/><path d="M418 92 l22 -24"/></g><path d="M474 70 v32" stroke="#555" stroke-width="3"/><rect x="452" y="102" width="44" height="11" rx="3" fill="#5a6570"/><path d="M456 113 h20 l2 14 l-20 4z M478 113 h14 l-2 14 h-12z" fill="#8c98a3" stroke="#5a6570" stroke-width="2"/>';
+  h+='<g transform="translate(574 52) scale(.6)"><path d="M80 52 L34 38 M80 52 L126 38" stroke="#7a8590" stroke-width="7"/><rect x="58" y="42" width="44" height="24" rx="10" fill="#f7f8f9" stroke="#7a8590" stroke-width="3"/><path d="M62 66 l-8 22 h16 M98 66 l8 22 h-16" stroke="#7a8590" stroke-width="4" fill="none"/><circle cx="80" cy="74" r="8" fill="#3b4450"/><g fill="#5a6570"><rect x="31" y="26" width="6" height="14"/><rect x="123" y="26" width="6" height="14"/><rect x="10" y="22" width="48" height="5" rx="2"/><rect x="102" y="22" width="48" height="5" rx="2"/></g></g>';
+  h+='<rect x="566" y="166" width="20" height="62" rx="4" fill="#f4f6f7" stroke="#8a99a3" stroke-width="3"/><path d="M577 176 l-5 9 h5 l-3 8 l8 -11 h-5 l3 -6z" fill="#1F8060"/><path d="M586 200 q14 20 26 0" stroke="#333" stroke-width="3" fill="none"/><g transform="translate(600 154) scale(.76)"><path d="M14 68 q2 -14 20 -16 l18 -18 h42 l20 18 q28 2 30 16 v14 h-130z" fill="#4a6d8c"/><path d="M56 38 h16 v14 h-30z M78 38 h14 l15 14 h-29z" fill="#cfe7f5"/><circle cx="44" cy="84" r="13" fill="#2b2f33"/><circle cx="116" cy="84" r="13" fill="#2b2f33"/><circle cx="44" cy="84" r="6" fill="#c9d0d6"/><circle cx="116" cy="84" r="6" fill="#c9d0d6"/></g>';
+  h+='<g fill="none" stroke="#fff" stroke-width="8"><rect x="396" y="40" width="346" height="204"/><path d="M530 40 v204"/></g>';
+  h+='<rect x="120" y="270" width="290" height="12" fill="#c79a63"/><rect x="136" y="282" width="10" height="38" fill="#a77b4f"/><rect x="384" y="282" width="10" height="38" fill="#a77b4f"/><path d="M204 262 h62 v8 h-62z" fill="#c2574a"/><path d="M210 253 h54 v9 h-54z" fill="#4a7fb0"/><path d="M204 244 h58 v9 h-58z" fill="#e0b04a"/>';
+  h+='<g transform="translate(-304 20)"><path d="M338 248 h28 l-4 30 h-20z" fill="#c46a4a"/><path d="M352 248 v-18 M352 238 q-18 0 -20 -16 q16 0 20 16 M352 234 q14 -2 16 -16 q-14 2 -16 16" stroke="#3f7a4a" stroke-width="3" fill="#6cc070"/></g>';
+  h+='<rect x="284" y="184" width="92" height="62" rx="5" fill="#2f3a44"/><rect x="290" y="190" width="80" height="50" fill="#9fd0e6"/><path d="M322 246 h16 v14 h-16z M308 260 h44 v10 h-44z" fill="#56636e"/><g transform="rotate(-8 152 250)"><rect x="128" y="232" width="48" height="36" rx="4" fill="#2f3a44"/><rect x="132" y="236" width="40" height="28" fill="#b9e0c9"/></g><g id="e4Mk"></g>';
+  $('#e4Room').innerHTML=h+H.map((s,i)=>`<circle class="hit" cx="${s.x}" cy="${s.y}" r="${s.r}" fill="transparent" data-i="${i}"/>`).join('');
+  $$('#e4Room .hit').forEach(c=>c.onclick=()=>{const s=H[+c.dataset.i];if(!s.g){fb('#e4RoomFb',s.m,false);return;}if(got.has(s.k))return;got.add(s.k);
+    $('#e4N1').textContent=H.filter(x=>x.g===1&&got.has(x.k)).length;$('#e4N2').textContent=H.filter(x=>x.g===2&&got.has(x.k)).length;
+    const w=s.n.length*15+16,ty=s.y+s.r-4;
+    $('#e4Mk').insertAdjacentHTML('beforeend',`<circle cx="${s.x}" cy="${s.y}" r="${s.r-3}" fill="none" stroke="#e2573f" stroke-width="5"/><rect x="${s.x-w/2}" y="${ty-12}" width="${w}" height="24" rx="6" fill="#fff" stroke="#e2573f" stroke-width="2"/><text x="${s.x}" y="${ty+6}" text-anchor="middle" font-family="Jua" font-size="15" fill="#9c3524">${s.n}</text>`);
+    if(got.size===7){fb('#e4RoomFb','일곱 가지를 모두 찾았어요! 우리 생활 곳곳에서 전자석을 사용하고 있어요.',true);doneNav('s3');}else fb('#e4RoomFb',s.m,true);});})();
+
+/* 쓰임새 */
+(function(){const seen=new Set();
+  $('#e4X').innerHTML=EX.map((e,i)=>`<div class="e4-card" data-i="${i}"><svg viewBox="0 0 160 110" role="img" aria-label="${e.n}">${ART[e.k]}</svg><b>${e.n}</b><button>전기 켜기</button><p hidden></p></div>`).join('');
+  $$('#e4X .e4-card').forEach(c=>{const b=$('button',c),p=$('p',c),e=EX[+c.dataset.i];b.onclick=()=>{const on=c.classList.toggle('on');b.textContent=on?'전기 끄기':'전기 켜기';p.hidden=false;p.textContent=e.u;seen.add(e.k);$('#e4XN').textContent=seen.size;
+    if(seen.size===5){fb('#e4XFb','다섯 가지 쓰임새를 모두 조사했어요. 전기를 끄면 어떻게 되는지도 눌러 봐요.',true);doneNav('s4');}};});})();
+
+/* 조사 카드 */
+const SRC=[['「과학」 교과서',1],['과학관 누리집',1],['누가 썼는지 모르는 글',0]];
+let POST=null;
+(function(){const F={a:null,b:null,c:null};let opts=[];
+  function chips(id,list,cb){$(id).innerHTML=list.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');$$(id+' button').forEach(b=>b.onclick=()=>{$$(id+' button').forEach(x=>x.classList.toggle('sel',x===b));cb(+b.dataset.i);});}
+  chips('#e4Fa',EX.map(e=>e.n),i=>{F.a=i;F.b=null;const o=[i,(i+1)%5,(i+3)%5],r=i%3;opts=o.slice(r).concat(o.slice(0,r));chips('#e4Fb',opts.map(k=>EX[k].u.replace(/ ?자동차의 ?|드론을 /,'')),j=>{F.b=opts[j];});});
+  $('#e4Fb').innerHTML='<span style="color:var(--muted);font-size:.9rem;padding-top:.3em">먼저 사용하는 예를 골라요.</span>';
+  chips('#e4Fc',SRC.map(s=>s[0]),i=>{F.c=i;});
+  $('#e4Post').onclick=()=>{if(F.a==null||F.b==null||F.c==null){fb('#e4PostFb','사용하는 예, 쓰임새, 출처를 모두 골라요.','info');return;}
+    if(F.a!==F.b){fb('#e4PostFb','고른 쓰임새가 이 예와 맞지 않아요. 앞에서 조사한 내용을 다시 떠올려 봐요.',false);return;}
+    if(!SRC[F.c][1]){fb('#e4PostFb','누가 썼는지 모르는 글은 믿을 만한지 확인하기 어려워요. 믿을 수 있는 자료를 출처로 골라요.',false);return;}
+    POST={e:F.a,s:SRC[F.c][0]};board();fb('#e4PostFb','조사 카드를 올렸어요! 이어서 친구들의 카드도 읽어 봐요.',true);doneNav('s5');};})();
+const FR=[{t:'2모둠',n:'로봇 청소기',u:'전자석을 이용해 청소기를 움직일 수 있어요.',v:'<rect width="160" height="80" fill="#eef3ea"/><ellipse cx="80" cy="50" rx="44" ry="18" fill="#3b4450"/><ellipse cx="80" cy="42" rx="44" ry="18" fill="#6b7684"/><circle cx="80" cy="40" r="7" fill="#8fe0f2"/><path d="M30 58 l-12 8 M130 58 l12 8" stroke="#8a99a3" stroke-width="4"/>'},
+ {t:'3모둠',n:'세탁기',u:'전자석을 이용해 세탁기의 통을 돌릴 수 있어요.',v:'<rect width="160" height="80" fill="#e6f1f8"/><rect x="50" y="6" width="60" height="70" rx="5" fill="#fff" stroke="#8a99a3" stroke-width="3"/><circle cx="80" cy="46" r="20" fill="#bfe0f0" stroke="#5a6570" stroke-width="4"/><path d="M66 48 q7 -8 14 0 t14 0" stroke="#4a7fb0" stroke-width="3" fill="none"/><circle cx="60" cy="16" r="3" fill="#e2573f"/>'},
+ {t:'4모둠',n:'자기 공명 영상 장치',u:'매우 강한 전자석을 이용해 몸속을 촬영할 수 있어요.',v:'<rect width="160" height="80" fill="#f0eef6"/><rect x="36" y="6" width="66" height="66" rx="16" fill="#fff" stroke="#8a99a3" stroke-width="3"/><circle cx="69" cy="38" r="20" fill="#5a6570"/><rect x="56" y="44" width="92" height="9" rx="4" fill="#9fc4d8"/><rect x="124" y="53" width="10" height="20" fill="#8a99a3"/>'}];
+let PK=0;
+function board(){$('#e4Board').innerHTML=FR.map((p,i)=>`<div class="e4-post${i===PK?' pk':''}" data-i="${i}" role="button" tabindex="0"><svg viewBox="0 0 160 80" aria-hidden="true">${p.v}</svg><b>${p.t} · ${p.n}</b><br><span>${p.u}</span>${p.c?`<div class="e4-c">💬 ${esc(p.c)}</div>`:''}</div>`).join('');
+  $('#e4Mine').textContent=POST?`우리 모둠이 올린 카드: ${EX[POST.e].n} — ${EX[POST.e].u} (출처: ${POST.s})`:'';
+  $$('#e4Board .e4-post').forEach(d=>{d.onclick=()=>{PK=+d.dataset.i;board();};d.onkeydown=e=>{if(e.key==='Enter'){PK=+d.dataset.i;board();}};});}
+board();
+$('#e4CmtBtn').onclick=()=>{const t=$('#e4Cmt').value.trim();if(t.length<8){fb('#e4CmtFb','새롭게 알게 된 점이나 느낀 점을 한 문장으로 써요.','info');return;}
+  if(/바보|못했|못한|별로|싫어|최악|멍청/.test(t)){fb('#e4CmtFb','댓글은 바르고 고운 말로 써요.',false);return;}
+  FR[PK].c=t;board();fb('#e4CmtFb',`${FR[PK].t}의 카드에 댓글을 달았어요!`,true);doneNav('s6');};
+
+/* 전자석 기중기 */
+(function(){const X=i=>70+i*103, UP=66, DN=192, TOP=22;
+  const IT=[{n:'철판',need:1,fe:1,h:0,s:'<rect x="-34" y="10" width="68" height="34" rx="2" fill="#93a0ab" stroke="#5a6570" stroke-width="2"/><path d="M-34 0 h68 v12 h-68z" fill="#aab6c0" stroke="#5a6570" stroke-width="2"/>'},
+   {n:'나무 상자',fe:0,h:1,s:'<rect x="-30" y="0" width="60" height="44" fill="#d3a467" stroke="#8d6434" stroke-width="3"/><path d="M-30 15 h60 M-30 30 h60" stroke="#8d6434" stroke-width="2"/>'},
+   {n:'무거운 철 덩어리',need:3,fe:1,h:2,s:'<path d="M-38 6 l10 -6 h58 l10 8 l-4 36 h-72z" fill="#6b7782" stroke="#3f4850" stroke-width="3"/><path d="M-28 14 l22 6 l26 -8" stroke="#8c98a3" stroke-width="3" fill="none"/>'},
+   {n:'플라스틱 통',fe:0,h:3,s:'<path d="M-22 6 h44 l-5 38 h-34z" fill="#7fc4e8" stroke="#3d86ab" stroke-width="3"/><rect x="-26" y="0" width="52" height="8" rx="3" fill="#3d86ab"/>'},
+   {n:'철 막대 묶음',need:2,fe:1,h:4,s:'<g fill="#93a0ab" stroke="#5a6570" stroke-width="2"><rect x="-40" y="0" width="80" height="13" rx="6"/><rect x="-40" y="15" width="80" height="13" rx="6"/><rect x="-40" y="30" width="80" height="13" rx="6"/></g><rect x="-6" y="-1" width="12" height="46" fill="#c98a2b"/>'}];
+  const svg=$('#e4Crane');
+  svg.innerHTML='<rect width="760" height="290" fill="#e7eef2"/><rect y="258" width="760" height="32" fill="#bdb5a5"/>'
+   +'<g id="e4Mg" class="mv"><rect x="-3" y="-190" width="6" height="192" fill="#555"/><rect id="e4Cap" x="-36" y="0" width="72" height="22" rx="5" fill="#6a7580" stroke="#3f4850" stroke-width="2"/><text id="e4Lb" x="0" y="16" text-anchor="middle" font-family="Jua" font-size="13" fill="#fff">전자석</text></g>'
+   +IT.map((t,i)=>`<g id="e4I${i}" class="mv">${t.s}<text x="0" y="66" text-anchor="middle" font-family="Jua" font-size="15" fill="#2b2f33">${t.n}</text></g>`).join('')
+   +'<path d="M636 206 v54 h104 v-54" fill="rgba(47,125,74,.18)" stroke="#2f7d4a" stroke-width="5"/><text x="688" y="284" text-anchor="middle" font-family="Jua" font-size="15" fill="#1c5a33">철 모으는 상자</text>'
+   +'<rect width="760" height="16" fill="#e7eef2"/><rect x="16" y="16" width="728" height="12" fill="#c98a2b"/><g id="e4Tr" class="mv"><rect x="-26" y="12" width="52" height="22" rx="5" fill="#8d5f1a"/></g>';
+  let st,used=false;
+  function reset(k){st={k,pos:5,down:false,on:k==='p',str:1,held:null,at:IT.map(t=>t.h),box:[]};}
+  const say=(m,o)=>fb('#e4CrFb',m,o);
+  function draw(){const y=st.down?DN:UP;$('#e4Mg').style.transform=`translate(${X(st.pos)}px,${y}px)`;$('#e4Tr').style.transform=`translate(${X(st.pos)}px,0)`;
+    $('#e4Cap').setAttribute('fill',st.k==='p'?'#b8452f':st.on?['','#d59a3a','#e07f22','#e2573f'][st.str]:'#6a7580');$('#e4Lb').textContent=st.k==='p'?'영구 자석':'전자석';
+    IT.forEach((t,i)=>{const g=$('#e4I'+i),b=st.box.indexOf(i);let tr;if(st.held===i)tr=`translate(${X(st.pos)}px,${y+TOP}px)`;else if(b>=0)tr=`translate(${656+b*32}px,${237}px) scale(.38)`;else tr=`translate(${X(st.at[i])}px,${DN+TOP}px)`;
+      g.style.transform=tr;$('text',g).style.display=st.held===i||b>=0?'none':'';});
+    $('#e4D').textContent=st.down?'▲ 올리기':'▼ 내리기';$('#e4On').textContent=st.k==='p'?'자석에서 떼기':st.on?'전류 끊기':'전류 흐르게 하기';$('#e4On').classList.toggle('main',!st.on||st.k==='p');
+    $('#e4L').disabled=st.pos===0;$('#e4R').disabled=st.pos===6;
+    $$('#e4S button').forEach(b=>{b.classList.toggle('sel',st.k==='e'&&+b.dataset.s===st.str);b.disabled=st.k==='p';});$$('#e4K button').forEach(b=>b.classList.toggle('sel',b.dataset.k===st.k));}
+  const here=()=>IT.findIndex((t,i)=>st.held!==i&&st.box.indexOf(i)<0&&st.at[i]===st.pos);
+  function stick(){if(!st.down||st.held!=null)return;const i=here();if(i<0){if(st.on&&st.k==='e')say('전류가 흘러요. 아래에 붙을 물체가 없어요.','info');return;}const t=IT[i];
+    if(!st.on){say('자석에 닿았지만 전류가 흐르지 않아 아직 붙지 않아요.','info');return;}
+    if(!t.fe){say(`${t.n}에는 철이 없어 자석에 붙지 않아요.`,false);return;}
+    if(t.need>st.str){say(st.k==='p'?`${t.n}: 너무 무거워 들 수 없어요. 영구 자석은 세기를 바꿀 수 없어요.`:`${t.n}: 너무 무거워 들 수 없어요. 전자석의 세기를 바꿔 봐요.`,false);return;}
+    st.held=i;say(`${t.n}: 자석에 붙었어요! 올려서 상자 위로 옮겨요.`,true);}
+  function drop(){if(st.held==null)return;const i=st.held;st.held=null;
+    if(!st.down){st.at[i]=IT[i].h;say('공중에서 떨어지면 위험해요. 물체를 처음 자리에 다시 놓았으니 상자 안까지 내린 뒤 전류를 끊어요.',false);return;}
+    if(st.pos===6){st.box.push(i);if(st.box.length===3){say('철로 만든 물체 세 개를 모두 옮겼어요! 이제 ‘영구 자석’으로 바꾸어 철판을 옮겨 보고 견주어요.',true);doneNav('s7');}else say(`전류를 끊으니 ${IT[i].n}만 상자에 놓였어요. (${st.box.length}/3)`,true);return;}
+    st.at[i]=st.pos;say('전류를 끊으니 물체가 떨어져 그 자리에 놓였어요. 상자까지 옮겨 봐요.','info');}
+  function mv(d){if(st.down){say('물체에 부딪치지 않게 먼저 올린 뒤 옮겨요.','info');return;}st.pos=Math.max(0,Math.min(6,st.pos+d));draw();}
+  $('#e4L').onclick=()=>mv(-1);$('#e4R').onclick=()=>mv(1);
+  $('#e4D').onclick=()=>{if(!st.down&&st.held!=null&&here()>=0){say('그 자리에는 다른 물체가 있어요. 빈자리나 상자 위로 옮겨요.','info');return;}
+    st.down=!st.down;if(st.down){if(st.held!=null&&st.pos===6)say(st.k==='p'?'상자 안이에요. ‘자석에서 떼기’를 눌러 봐요.':'상자 안이에요. 이제 어떻게 하면 물체를 내려놓을 수 있을까요?','info');else stick();}draw();};
+  $('#e4On').onclick=()=>{if(st.k==='p'){say(st.held!=null?'영구 자석은 늘 자석이라 떨어지지 않아요. 원하는 곳에 내려놓기 어려워요.':'영구 자석은 전류로 끄고 켤 수 없어요. 철판에 붙여 옮겨 봐요.',st.held!=null?false:'info');return;}
+    st.on=!st.on;if(st.on){if(st.down)stick();else say('전류가 흘러 전자석이 되었어요. 물체 위에서 내려 봐요.','info');}else if(st.held!=null)drop();else say('전류를 끊었어요. 이제 자석의 성질이 나타나지 않아요.','info');draw();};
+  $$('#e4S button').forEach(b=>b.onclick=()=>{st.str=+b.dataset.s;if(st.held!=null&&IT[st.held].need>st.str){drop();if(!st.down||st.pos!==6)say('세기가 약해져 물체가 떨어졌어요. 옮기는 동안에는 세기를 줄이지 않아요.',false);}else if(st.on&&st.down)stick();else say('전자석의 세기를 바꾸었어요.','info');draw();});
+  $$('#e4K button').forEach(b=>b.onclick=()=>{if(b.dataset.k===st.k)return;reset(b.dataset.k);say(st.k==='p'?'영구 자석 기중기예요. 철판을 붙여 상자에 내려놓을 수 있을까요?':'전자석 기중기예요. 처음부터 다시 옮겨요.','info');draw();});
+  reset('e');draw();window.E4={st:()=>st};})();
+
+/* 한눈에 쏙 */
+{const d=needAll(2,'s8');$('#blReveal').onclick=()=>{fb('#blFb','선풍기에는 전자석이 들어 있어요. 전자석을 이용한 전동기가 회전하며 바람을 일으켜요.',true);d(1);};
+$('#e4Q2Btn').onclick=()=>{const t=$('#e4Q2').value.trim();if(!t){fb('#e4Q2Fb','먼저 내 생각을 써요.','info');return;}
+  const a=/(무거|무겁|무게|들어|들\s*수|올리)[^.]*(못|없|어렵|어려|힘들|안\s)|세기[^.]*(못|없|조절|바꾸)/.test(t),b=/(내려\s*놓|떼|뗄|떨어)[^.]*(못|없|어렵|어려|힘들|불편|않|안)|계속\s*붙|늘\s*붙|항상\s*붙/.test(t);
+  if(a||b){fb('#e4Q2Fb',`좋은 생각이에요! ${a&&b?'두 가지 불편한 점을 모두 떠올렸어요.':a?'물체를 옮긴 뒤 원하는 곳에 내려놓기도 어려울 거예요.':'철로 만든 무거운 물체를 들어 올리기도 어려울 거예요.'}`,true);d(2);}
+  else fb('#e4Q2Fb','영구 자석은 세기를 바꾸거나 끄고 켤 수 없어요. 들어 올릴 때와 내려놓을 때 어떤 점이 불편할지 써 봐요.','info');};}
+
+/* 형성 평가 */
+{const d=needAll(2,'s9');pickOne('#e4F1','','',null,()=>d(1));
+$('#e4F2Btn').onclick=()=>{const t=$('#e4F2').value.trim();if(!t){fb('#e4F2Fb','먼저 답을 써 보세요.','info');return;}
+  const h=[[/선풍기|바람|더위|더운|시원/,'선풍기'],[/스피커|소리|음악|방송/,'스피커'],[/기중기|무거운|고철/,'전자석 기중기'],[/자동차/,'전기 자동차'],[/드론/,'드론'],[/청소/,'로봇 청소기'],[/세탁|빨래/,'세탁기'],[/공명|몸속|병원/,'자기 공명 영상 장치'],[/머리\s*말리/,'머리 말리개'],[/컴퓨터/,'컴퓨터'],[/스마트|휴대|전화/,'스마트 기기']].filter(x=>x[0].test(t)).map(x=>x[1]);
+  if(h.length>=2){fb('#e4F2Fb','잘 썼어요! 떠올린 것: '+h.join(', ')+'. 예시 답: 더운 여름에 선풍기가 없어서 불편할 거예요. 스피커로 음악을 들을 수 없어서 불편할 거예요.',true);d(2);}
+  else fb('#e4F2Fb',h.length?`찾은 것: ${h[0]}. 불편한 점을 한 가지 더 써요.`:'전자석을 사용하는 물건이 없다면 어떤 일을 할 수 없을지 떠올려 써요.','info');};}
+
+faces('s10','잘했어요! 다음 시간에는 전기를 효율적이고 안전하게 사용하는 방법을 알아봐요.','어려웠던 부분은 ‘쓰임새’와 ‘기중기’를 다시 해 봐요.');
+</script>

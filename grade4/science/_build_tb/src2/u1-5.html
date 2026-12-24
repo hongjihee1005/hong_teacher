@@ -1,0 +1,405 @@
+<!--
+title: 북극성 주변의 별자리를 찾아라!
+unit: 1
+lesson: 7~8
+total: 12
+goal: 별의 정의를 알고, 북극성 주변의 별자리를 관찰해 설명할 수 있어요.
+pages: 「과학」 28~31쪽 · 「실험관찰」 12~13쪽 · 지도서 144~157쪽
+blanks: [{"btn":"blReveal","ans":{"bl1":"북","bl2":"극","bl3":"성"}}]
+-->
+<style>
+/* 1단원(2학기) 교과서 버전 5~10차시 공통 */
+[hidden]{display:none!important}
+.k-q{font-family:"Jua",sans-serif;font-size:1.08rem;margin:12px 0 6px}
+.big{font-size:1.1rem}
+.b-sky{border:3px solid var(--navy);border-radius:clamp(12px,1.4vw,22px);background:#0d1430;overflow:hidden}
+.b-sky svg{display:block;width:100%;height:auto}
+.b-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+.b-ctl button{min-height:2.3rem;font-size:.92rem;padding:.2em .8em;border-width:2px}
+.b-cnt{font-family:"Jua",sans-serif;color:var(--muted);font-size:.95rem}
+.b-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(10px,1.2vw,20px);align-items:center}
+.b-match{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:8px 14px;align-items:stretch}
+.b-match .col{display:flex;flex-direction:column;gap:8px}
+.b-match button{text-align:left;min-height:2.6rem;flex:1}
+.b-match button.t3pr{background:#bdf0cf;border-color:var(--good);color:#0d5a31}
+.hs{cursor:pointer}.hs:focus{outline:none}.hs:focus-visible>*{stroke:#ffc93c;stroke-width:5}
+.b-note{border:2px solid var(--line);border-radius:14px;padding:8px 14px;margin-top:14px;font-size:.92rem}
+.b-note summary{cursor:pointer;font-family:"Jua",sans-serif}
+.b-note ul{margin:6px 0 2px;padding-left:1.2em}
+#quiz>div{margin-bottom:6px}
+input.k-in{font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-width:0;width:100%}
+@media (max-width:700px){.b-two,.b-match{grid-template-columns:minmax(0,1fr)}}
+.b-sky svg{overflow:visible}
+.n5-pic{width:min(100%,62vh);margin:0 auto}
+body.ov #sky7{max-height:300px}
+.n5-sort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.n5-sort .it{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.n5-sort .it b{font-family:"Jua",sans-serif;font-weight:400;text-align:center}
+.n5-sort .bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.n5-sort .bs button{min-height:2.1rem;font-size:.88rem;padding:.1em .3em;border-width:2px;white-space:nowrap}
+.n5-sort .it.ok{border-color:var(--good);background:#e9f9ef;color:#0d5a31}
+.n5-find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.n5-find button{display:flex;align-items:center;gap:8px;text-align:left;font-size:.92rem;padding:.3em .6em}
+.n5-find svg{width:3.4rem;flex:none;background:#0d1430;border-radius:8px}
+.n5-find button.ok{background:#bdf0cf;border-color:var(--good);color:#0d5a31}
+.n5-tab{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.n5-tab button{min-height:2.3rem;font-size:.95rem;padding:.2em .9em;border-width:2px}
+.n5-tab button.ok::after{content:" ✔"}
+.n5-when{font-family:"Jua",sans-serif;font-size:1.05rem;margin:0 0 6px}
+.n5-say{background:#0f3b5c;color:#fff;border-radius:12px;padding:8px 14px;margin:8px 0 0;font-size:1rem}
+.n5-pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.n5-pair .cp{font-family:"Jua",sans-serif;margin:0 0 5px}
+.n5-paper{border:3px solid var(--navy);border-radius:clamp(12px,1.4vw,22px);background:#fffdf6;overflow:hidden}
+.n5-paper svg{display:block;width:100%;height:auto}
+.n5-obs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:0;padding-left:1.2em}
+@media (max-width:700px){.b-sky svg{overflow:visible}
+.n5-pic{width:min(100%,62vh);margin:0 auto}
+.n5-sort{grid-template-columns:repeat(2,minmax(0,1fr))}.n5-find,.n5-pair,.n5-obs{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section id="s1" data-nav="도입">
+  <span class="stage">도입 · 「과학」 28쪽</span>
+  <h2>옛날 사람들은 별을 보고 북쪽을 알아냈어요</h2>
+  <div class="b-sky"><svg id="boat" viewBox="0 0 900 240" role="img" aria-label="별이 가득한 밤바다에 떠 있는 돛단배"></svg></div>
+  <p class="k-q" data-glue="1">나침반이 없던 옛날에 어떤 별을 보고 북쪽을 알았을까요?</p>
+  <div class="pick" id="p1" data-glue="1"><button>늘 북쪽 하늘에 떠 있는 별</button><button>밤하늘에서 가장 밝은 별</button><button>밤마다 다른 곳에 나타나는 별</button><button>가장 빨리 움직이는 별</button></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s2" data-nav="별과 별자리">
+  <span class="stage">「과학」 28쪽 · 별과 별자리의 뜻</span>
+  <h2>별은 무엇이고, 별자리는 무엇일까요?</h2>
+  <p>별은 행성과 달리 태양처럼 <b>스스로 빛을 내는 천체</b>예요. 별인지 아닌지 나누어요.</p>
+  <div class="n5-sort" id="st2" data-glue="1"></div>
+  <div class="fb" id="st2Fb" data-glue="1"></div>
+  <p class="k-q">별자리는 무엇일까요?</p>
+  <div class="pick" id="p2" data-glue="1"><button data-a="1">무리 지어 있는 것처럼 보이는 별을 서로 연결해 이름을 붙인 것</button><button data-a="0" data-m="별 하나에 붙인 이름은 별자리가 아니에요. 별을 서로 연결한다는 점을 생각해요.">가장 밝은 별 하나에 이름을 붙인 것</button></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s3" data-nav="별자리 찾기">
+  <span class="stage">조사해요 1 · 「과학」 28쪽 · 「실험관찰」 12쪽</span>
+  <h2>북쪽 하늘에는 어떤 별자리가 있을까요?</h2>
+  <p>찾고 싶은 모양을 고르고, 밤하늘에서 그 모양으로 모여 있는 별을 눌러요.</p>
+  <div class="b-sky" data-glue="1"><svg id="sky3" viewBox="0 0 800 400" role="group" aria-label="북쪽 밤하늘"></svg></div>
+  <div class="n5-find" id="fd3" data-glue="1"></div>
+  <div class="fb" id="fd3Fb" data-glue="1"></div>
+</section>
+
+<section id="s4" data-nav="별 잇기">
+  <span class="stage">조사해요 1 · 「과학」 29쪽</span>
+  <h2>별을 이어 별자리를 나타내요</h2>
+  <p>이웃한 두 별을 차례로 누르면 선이 이어져요.</p>
+  <div class="n5-tab" id="tb4" data-glue="1"></div>
+  <div class="b-sky" data-glue="1"><svg id="sky4" viewBox="0 0 800 330" role="group" aria-label="별을 이어 별자리 만들기"></svg></div>
+  <div class="b-ctl" data-glue="1"><button id="h4">점선 도움 보기</button><button id="r4">다시 잇기</button><span class="b-cnt" id="c4"></span></div>
+  <div class="fb" id="fb4" data-glue="1"></div>
+</section>
+
+<section id="s5" data-nav="시각 바꾸기">
+  <span class="stage">조사해요 2·3 · 「과학」 28쪽 · 「실험관찰」 12쪽</span>
+  <h2>시각을 바꾸며 북쪽 하늘을 관찰해요</h2>
+  <p class="n5-when" id="wh5"></p>
+  <div class="b-sky" data-glue="1"><svg id="sky5" viewBox="0 0 800 400" role="group" aria-label="시각에 따라 바뀌는 북쪽 밤하늘"></svg></div>
+  <div class="b-ctl" data-glue="1"><button class="main" data-t="h">1시간 뒤</button><button data-t="d">1일 뒤</button><button data-t="m">1개월 뒤</button><button data-t="y">1년 뒤</button><button id="tr5">별이 있던 자리 남기기</button><button id="ln5" class="sel">별자리 선</button><button id="z5">처음으로</button></div>
+  <div class="fb" id="fb5" data-glue="1"></div>
+</section>
+
+<section id="s6" data-nav="알게 된 점">
+  <span class="stage">정리해요 · 「과학」 28쪽 · 「실험관찰」 13쪽</span>
+  <h2>북극성 주변 별자리의 특징을 이야기해요</h2>
+  <p>시각을 바꾸며 본 북쪽 하늘을 떠올려, 알맞은 것을 모두 골라요.</p>
+  <div class="pick one" id="p6" data-glue="1"><button data-a="1" data-m="북극성은 시각이 달라져도 거의 같은 자리에 있었어요.">북극성은 시간이 지나도 거의 움직이지 않아요</button><button data-a="1" data-m="큰곰자리, 작은곰자리, 카시오페이아자리는 늘 북극성 둘레에 있었어요.">북극성 주변의 별자리는 북극성 근처에서 항상 볼 수 있어요</button><button data-a="0" data-m="별자리가 놓인 방향은 달라져도, 북극성 근처를 떠나지는 않았어요.">1개월이 지나면 북극성 주변의 별자리가 모두 사라져요</button><button data-a="0" data-m="북극성은 가장 밝은 별은 아니에요. 늘 북쪽에서 보인다는 점이 중요해요.">북극성은 밤하늘에서 가장 밝은 별이에요</button></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s7" data-nav="북극성 찾기">
+  <span class="stage">더 알아보기 · 지도서 149쪽</span>
+  <h2>두 별자리를 이용해 북극성을 찾아요</h2>
+  <p>북극성은 아주 밝지 않아서, 찾기 쉬운 별자리를 먼저 찾으면 좋아요.</p>
+  <div class="n5-tab" id="tb7" data-glue="1"><button class="sel">북두칠성을 이용해요</button><button>카시오페이아자리를 이용해요</button></div>
+  <div class="b-sky" data-glue="1"><svg id="sky7" viewBox="0 0 900 370" role="group" aria-label="북두칠성, 북극성, 카시오페이아자리가 보이는 북쪽 하늘"></svg></div>
+  <p class="n5-say" id="sy7" data-glue="1"></p>
+  <div class="b-ctl" data-glue="1"><button class="main" id="nx7">선을 한 칸 더 긋기</button><button id="pv7">한 칸 지우기</button><button id="rs7">처음부터</button></div>
+  <div class="fb" id="fb7" data-glue="1"></div>
+</section>
+
+<section id="s8" data-nav="관찰 계획">
+  <span class="stage">관찰해요 1 · 「과학」 28쪽 · 「실험관찰」 13쪽</span>
+  <h2>실제 밤하늘은 언제, 어디에서 관찰하면 좋을까요?</h2>
+  <p>별을 관찰하기에 알맞은 것을 모두 골라요.</p>
+  <div class="pick" id="p8" data-glue="1"><button data-a="1">구름이 없는 맑은 날 밤</button><button data-a="0" data-m="주변이 밝으면 별이 잘 보이지 않아요.">불빛이 밝은 가게 앞</button><button data-a="1">주변이 탁 트이고 불빛이 없는 곳</button><button data-a="1">너무 늦지 않은 시간에 보호자와 함께</button><button data-a="0" data-m="밤에는 어두워서 위험해요. 꼭 보호자와 함께 관찰해요.">친구와 둘이서만 아주 늦은 밤에</button><button data-a="1">나침반이나 스마트 기기로 북쪽을 확인하며</button></div>
+  <div class="fb" data-glue="1"></div>
+  <p class="tip">🔦 주변이 어두우니 손전등을 준비해요. 보름달이 뜨지 않는 날이 별을 보기에 더 좋아요.</p>
+</section>
+
+<section id="s9" data-nav="관찰 기록">
+  <span class="stage">관찰해요 2 · 「실험관찰」 13쪽</span>
+  <h2>관찰한 별자리의 위치에 붙임딱지를 붙여요</h2>
+  <div class="n5-pair" data-glue="1">
+    <div><p class="cp" id="wh9"></p><div class="b-sky"><svg id="sky9" viewBox="0 0 800 400" role="img" aria-label="관찰한 북쪽 밤하늘"></svg></div>
+      <div class="n5-tab" id="tb9" style="margin:8px 0 0"></div></div>
+    <div><p class="cp">내 관찰 기록</p><div class="n5-paper"><svg id="pp9" viewBox="0 0 400 330" role="group" aria-label="가운데에 북극성이 있는 관찰 기록 종이"></svg></div></div>
+  </div>
+  <div class="fb" id="fb9" data-glue="1"></div>
+  <div class="b-ctl" data-glue="1"><button id="nx9">다른 날 밤하늘로 해 보기</button></div>
+</section>
+
+<section id="s10" data-nav="별자리 알기">
+  <span class="stage">「과학」 29쪽 · 북극성 주변의 별자리</span>
+  <h2>북극성 주변의 별자리를 알아봐요</h2>
+  <div class="b-two">
+    <div class="b-sky n5-pic"><svg id="sky10" viewBox="205 22 520 418" role="img" aria-label="큰곰자리, 작은곰자리, 카시오페이아자리와 북극성"></svg></div>
+    <div><p>큰곰자리의 꼬리 쪽에 있는 7개의 별을 우리나라에서는 <b>북두칠성</b>이라고 해요.</p><p>작은곰자리에는 <b>북극성</b>이 있어요.</p><p>카시오페이아자리는 보는 때에 따라 <b>엠(M)</b> 자나 <b>더블유(W)</b> 자 모양처럼 보여요.</p><div class="b-ctl"><button id="art10" class="sel">별자리 그림 보기</button></div></div>
+  </div>
+  <p class="k-q">별자리와 특징을 이어요.</p>
+  <div class="b-match" id="mt10" data-glue="1"></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s11" data-nav="한눈에 쏙">
+  <span class="stage">한눈에 쏙 생각이 쑥 · 「과학」 29쪽</span>
+  <h2>한눈에 쏙 생각이 쑥</h2>
+  <p class="big">북쪽 하늘에서 거의 움직이지 않는 별은 <span class="blank"><span id="bl1">?</span><span id="bl2">?</span><span id="bl3">?</span></span>입니다.</p>
+  <div class="row"><button class="main" id="blReveal">정답 확인</button></div><div class="fb" id="blFb"></div>
+  <p class="big k-q">북극성 주변의 별자리에 새로운 이름을 붙이고, 까닭을 써 봐요.</p>
+  <div class="b-two" data-glue="1" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)"><input class="k-in" id="nn" placeholder="새 이름 예) 국자자리" aria-label="새로운 별자리 이름"><input class="k-in" id="nw" placeholder="까닭 예) 국자 모양을 하고 있기 때문이다." aria-label="이름을 붙인 까닭"></div>
+  <div class="row" style="margin-top:8px" data-glue="1"><button class="main" id="nB">내 별자리 소개하기</button></div><div class="fb" id="nFb" data-glue="1"></div>
+</section>
+
+<section id="s12" data-nav="천문대">
+  <span class="stage">이런 곳이 있어요 · 「과학」 30~31쪽</span>
+  <h2>밤하늘의 아름다움을 느낄 수 있는 천문대</h2>
+  <p>천문대에서는 천체 망원경으로 낮에는 태양을, 밤에는 달과 별 같은 여러 천체를 볼 수 있어요.</p>
+  <ul class="n5-obs"><li>국립과천과학관 천문대</li><li>국립중앙과학관 천체 관측소</li><li>국립광주과학관 별빛 천문대</li><li>국립부산과학관 천체 관측소</li></ul>
+  <p class="k-q">천문대에 가기 전에 할 일로 알맞은 것을 모두 골라요.</p>
+  <div class="pick" id="p12" data-glue="1"><button data-a="1">프로그램 날짜와 시간을 미리 확인해요</button><button data-a="1">맑은 날인지 날씨를 알아봐요</button><button data-a="0" data-m="흐린 날에는 구름에 가려 천체를 관찰하기 힘들어요.">비가 오는 날을 골라요</button><button data-a="1">어떤 체험 활동이 있는지 조사해요</button></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s13" data-nav="형성 평가">
+  <span class="stage">형성 평가 · 지도서 147쪽</span>
+  <h2>확인해 봐요</h2>
+  <div id="quiz"></div>
+  <p class="jua big" style="margin-top:14px">✏️ 서술형: 별의 특징을 한 가지 써 봐요.</p>
+  <textarea id="wr" rows="2" aria-label="서술형 답" placeholder="별은 ~."></textarea>
+  <div class="row" style="margin-top:8px"><button class="main" id="wrB">내 답 살펴보기</button></div><div class="fb" id="wrFb"></div>
+</section>
+
+<section id="s14" data-nav="스스로 평가">
+  <span class="stage">스스로 평가하기 · 「실험관찰」 13쪽</span>
+  <h2>오늘 공부를 되돌아봐요</h2>
+  <table>
+    <tr><td>북극성과 그 주변 별자리를 설명할 수 있어요.</td><td class="face" data-r="0"></td></tr>
+    <tr><td>북극성과 그 주변 별자리를 조사하고 관찰했어요.</td><td class="face" data-r="1"></td></tr>
+    <tr><td>북극성과 그 주변 별자리에 흥미를 갖고 관찰했어요.</td><td class="face" data-r="2"></td></tr>
+  </table>
+  <div class="fb" id="selfFb"></div>
+  <details class="b-note"><summary>선생님께 · 수업 안내</summary><ul>
+    <li>화면의 밤하늘은 실제 별의 자리를 써서 우리나라(북위 37.5°)의 북쪽 하늘로 계산한 것이에요(이 자료). 스마트 기기의 천체 관측 프로그램을 대신하거나 미리 연습할 때 써요.</li>
+    <li>북두칠성이 땅과 가까운 때에는 별 몇 개가 땅에 가려 보일 수 있어요. 이때는 카시오페이아자리로 북극성을 찾아요.</li>
+    <li>별은 ‘스스로 빛을 내는 천체’까지만 다루고, 별이 도는 것처럼 보이는 까닭과 계절별 별자리는 다루지 않아요. 별자리 이름을 외우게 하지 않아요.</li>
+    <li>실제 관찰은 밤 9시 무렵, 보호자와 함께하도록 미리 과제로 안내해 주세요.</li>
+  </ul></details>
+</section>
+
+<script>
+/* ===== 1단원(2학기) 5~10차시 공통 도우미 ===== */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bat=w=>{const k=w.charCodeAt(w.length-1)-44032;return k>=0&&k<11172&&k%28>0;};
+/* 여러 개 고르기: data-a="1"이 정답, 결과는 상자 바로 다음 .fb */
+function pickAll(box,okMsg,noMsg,sec,cb){const bs=$$(box+' button'),need=bs.filter(b=>b.dataset.a==='1').length,got=new Set(),out=$(box).nextElementSibling;
+  bs.forEach(b=>b.onclick=()=>{if(b.dataset.a==='1'){b.classList.add('right');got.add(b);
+      if(got.size===need){fb(out,okMsg,true);if(sec)doneNav(sec);if(cb)cb();}else fb(out,(b.dataset.m?b.dataset.m+' ':'')+'좋아요! ('+got.size+'/'+need+')','info');}
+    else{b.classList.add('wrong');fb(out,b.dataset.m||noMsg,false);}});}
+/* 형성 평가 고르기 문제: items [{q,o:[…],a,e,h}] */
+function quiz(box,items,cb){const ok=new Set();items.forEach((it,k)=>{const d=document.createElement('div');
+  d.innerHTML='<p class="jua big" style="margin:10px 0 6px">'+it.q+'</p><div class="pick'+(it.one?' one':'')+'"></div><div class="fb"></div>';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$$('button',$('.pick',d)).forEach(x=>x.classList.remove('right','wrong'));
+    if(i===it.a){b.classList.add('right');fb($('.fb',d),'정답! '+it.e,true);ok.add(k);if(ok.size===items.length&&cb)cb();}
+    else{b.classList.add('wrong');fb($('.fb',d),'다시 생각해 봐요. '+(it.h||''),false);}};$('.pick',d).appendChild(b);});
+  $(box).appendChild(d);});}
+/* 짝 잇기: matcher('#box', [[왼쪽, 오른쪽, 풀이]…], 다 맞힘 글, 섹션) */
+function matcher(box,pairs,okMsg,sec,cb){const B=$(box),out=B.nextElementSibling;B.innerHTML='<div class="col L"></div><div class="col R"></div>';
+  let cur=null,n=0;const L=$('.L',B),R=$('.R',B);
+  pairs.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('t3pr'))return;$$('.L button',B).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cur=i;fb(out,'‘'+p[0]+'’'+(bat(p[0])?'과':'와')+' 이어지는 것을 골라요.','info');};L.appendChild(b);});
+  shuffle(pairs.map((p,i)=>[p,i])).forEach(([p,i])=>{const b=document.createElement('button');b.textContent=p[1];b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('t3pr'))return;
+    if(cur===null){fb(out,'먼저 이름을 하나 골라요.','info');return;}
+    if(cur===i){b.classList.add('t3pr');const lb=$('.L button[data-i="'+i+'"]',B);lb.classList.remove('sel');lb.classList.add('t3pr');cur=null;n++;
+      /* 맞힌 짝은 같은 줄에 오게 자리를 바꿈 */const o=R.children[i];if(o!==b){const m=document.createElement('i');b.before(m);o.before(b);m.replaceWith(o);}
+      if(n===pairs.length){fb(out,okMsg,true);if(sec)doneNav(sec);if(cb)cb();}else fb(out,'맞아요! '+(p[2]||'')+' ('+n+'/'+pairs.length+')','info');}
+    else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);fb(out,'다시 생각해 봐요. '+(p[3]||''),false);}};R.appendChild(b);});}
+/* 그림 속 누르기 */
+function tap(el,f,lab){el.classList.add('hs');el.setAttribute('tabindex','0');el.setAttribute('role','button');if(lab)el.setAttribute('aria-label',lab);el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e);}});}
+/* 늘 같은 어림수(그림 무늬 자리) */
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+const rnd=s=>rng(s);
+/* ===== 북쪽 하늘 (별 자리: 적경(시)·적위(도)·밝기, J2000) ===== */
+const ST={du:[11.0621,61.751,1.8],me:[11.0307,56.382,2.4],ph:[11.8972,53.695,2.4],mg:[12.2571,57.033,3.3],al:[12.9005,55.96,1.8],mi:[13.3988,54.925,2.2],ak:[13.7923,49.313,1.9],
+ po:[2.5303,89.264,2],yi:[17.5369,86.586,4.3],ue:[16.7662,82.037,4.2],uz:[15.7343,77.794,4.3],un:[16.2918,75.755,4.6],ko:[14.8451,74.156,2.1],fe:[15.3455,71.834,3],
+ ca:[.153,59.15,2.3],sc:[.6751,56.537,2.2],na:[.9451,60.717,2.4],ru:[1.4303,60.235,2.7],se:[1.9066,63.67,3.4]};
+/* 둘레의 다른 별(작게) */
+const OT=[[8.5044,60.718,3.4],[9.8498,59.039,3.8],[9.5255,63.062,3.7],[9.5476,51.677,3.2],[8.9868,48.042,3.1],[9.0605,47.157,3.6],[11.161,44.498,3],[11.7675,47.779,3.7],[17.943,51.489,2.2],[17.507,52.301,2.8],[14.073,64.376,3.6],[16.4,61.514,2.7],[17.146,65.715,3.2],[19.209,67.662,3.1],[15.415,58.966,3.3],[18.351,72.733,3.6],[19.803,70.268,3.8],[11.523,69.331,3.8],[12.558,69.788,3.9],[21.31,62.586,2.5],[21.478,70.561,3.2],[23.656,77.632,3.2],[22.181,58.201,3.4],[22.828,66.2,3.5],[5.278,45.998,.4],[20.69,45.28,1.3],[3.405,49.861,1.8],[5.992,44.947,1.9],[3.08,53.506,2.9],[3.715,47.788,3],[2.845,55.896,3.8],[1.633,48.628,3.6],[4.901,66.343,4.3],[5.057,60.442,4],[6.314,69.32,4.8],[6.9,76.98,4.6],[8.8,67.63,4.8],[13.3,72.4,5]];
+const EG={dip:[['ak','mi'],['mi','al'],['al','mg'],['mg','ph'],['ph','me'],['me','du'],['du','mg']],umi:[['po','yi'],['yi','ue'],['ue','uz'],['uz','un'],['un','fe'],['fe','ko'],['ko','uz']],cas:[['ca','sc'],['sc','na'],['na','ru'],['ru','se']]};
+const NM={dip:'북두칠성',umi:'작은곰자리',cas:'카시오페이아자리'};
+const KEYS=k=>[...new Set(EG[k].flat())];
+/* 북쪽을 보고 섰을 때의 자리: v={L:항성시, x, y:하늘 북극 자리, s:1도의 길이} */
+function pj(a,d,v){const h=(v.L-a)*Math.PI/12,r=(90-d)*v.s;return[v.x-r*Math.sin(h),v.y-r*Math.cos(h)];}
+const at=(k,v)=>pj(ST[k][0],ST[k][1],v);
+const f1=n=>n.toFixed(1);
+const dot=(p,m,z)=>{const r=Math.max(1,(4.9-m*.85))*(z||1);return '<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="'+f1(r)+'" fill="#fff" opacity="'+(m>3.9?.65:1)+'"/>';};
+const lines=(k,v,st)=>EG[k].map(([a,b])=>{const p=at(a,v),q=at(b,v);return '<line x1="'+f1(p[0])+'" y1="'+f1(p[1])+'" x2="'+f1(q[0])+'" y2="'+f1(q[1])+'" '+st+'/>';}).join('');
+const cen=(k,v)=>{const K=KEYS(k).filter(s=>s!=='po').map(s=>at(s,v));return[K.reduce((a,p)=>a+p[0],0)/K.length,K.reduce((a,p)=>a+p[1],0)/K.length];};
+const LINE='stroke="#8fd0ff" stroke-width="2.2" opacity=".85"';
+function skyBg(id){return '<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1130"/><stop offset="1" stop-color="#22336b"/></linearGradient></defs><rect x="-900" y="-400" width="2800" height="1300" fill="url(#'+id+'g)"/>';}
+const stars=(v,W,H)=>OT.map(o=>{const p=pj(o[0],o[1],v);return p[0]<-400||p[1]<-60||p[0]>W+400||p[1]>H+60?'':dot(p,Math.max(o[2],1.6)+.5);}).join('')+Object.keys(ST).map(k=>dot(at(k,v),ST[k][2])).join('');
+/* 땅: 북위 37.5°에서 고도 0°인 곳을 이은 선 */
+function ground(v,W,H){const la=37.5*Math.PI/180,pt=[];for(let A=-85;A<=85;A+=5){const a=A*Math.PI/180,d=Math.asin(Math.cos(la)*Math.cos(a)),h=Math.atan2(-Math.sin(a),-Math.sin(la)*Math.cos(a)),r=(90-d*180/Math.PI)*v.s;pt.push([v.x-r*Math.sin(h),v.y-r*Math.cos(h)]);}
+ pt.sort((a,b)=>a[0]-b[0]);const R=rng(4);let t='';for(let x=-150;x<W+150;x+=26+R()*46){const i=pt.findIndex(p=>p[0]>x),y=i>0?pt[i-1][1]+(pt[i][1]-pt[i-1][1])*(x-pt[i-1][0])/(pt[i][0]-pt[i-1][0]):H;const h=7+R()*11;t+='<path d="M'+f1(x-h*.55)+' '+f1(y+3)+' L'+f1(x)+' '+f1(y-h)+' L'+f1(x+h*.55)+' '+f1(y+3)+'z"/>';}
+ return '<g fill="#070b1a"><path d="M'+pt.map(p=>f1(p[0])+' '+f1(p[1])).join(' L')+' L'+(W+900)+' '+f1(pt[pt.length-1][1]-60)+' V'+(H+300)+' H-900 V'+f1(pt[0][1]-60)+'z"/>'+t+'</g><text x="'+v.x+'" y="'+(H-8)+'" text-anchor="middle" font-family="Jua" font-size="20" fill="#c9d6f5">북쪽</text>';}
+const txt=(x,y,t,s,e)=>'<text x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="middle" font-family="Jua" font-size="'+(s||19)+'" fill="#ffe08a" '+(e||'')+' pointer-events="none" style="paint-order:stroke;stroke:#0a1130;stroke-width:4px">'+t+'</text>';
+/* 이름표 자리: 별자리 한가운데에서 북극성 반대쪽 */
+function label(k,v,W,H){const c=cen(k,v),d=Math.hypot(c[0]-v.x,c[1]-v.y)||1,o={dip:44,umi:42,cas:52}[k];let x=c[0]+(c[0]-v.x)/d*(o+48),y=c[1]+(c[1]-v.y)/d*o;if(y<22||y>H-52){x=c[0]+(c[0]<v.x?-1:1)*(k==='cas'?125:118);y=Math.max(40,Math.min(H-62,c[1]));}return txt(Math.max(76,Math.min(W-76,x)),Math.max(22,Math.min(H-40,y)),NM[k]);}
+
+/* 항성시(서울, 동경 127°): y년 m월 d일 h시(한국 시각, 24 넘으면 다음 날) */
+function lst(y,m,d,h){const jd=Date.UTC(y,m-1,d,h-9)/86400000+2440587.5;return(((18.697374558+24.06570982441908*(jd-2451545)+127/15)%24)+24)%24;}
+const Y0=new Date().getFullYear();
+
+/* ---------- 도입 ---------- */
+{const v={L:lst(Y0,9,15,21),x:450,y:96,s:3.6};
+ {const R=rng(21);let q='';for(let i=0;i<130;i++)q+='<circle cx="'+f1(R()*1500-300)+'" cy="'+f1(R()*190)+'" r="'+f1(.6+R()*1.1)+'" fill="#fff" opacity="'+(.3+R()*.4).toFixed(2)+'"/>';$('#boat').innerHTML=skyBg('bt')+q+OT.map(o=>dot(pj(o[0],o[1],v),o[2]+.6)).join('')+Object.keys(ST).map(k=>dot(at(k,v),ST[k][2]+.6)).join('')+'<rect x="-900" y="196" width="2800" height="400" fill="#0d2350"/><path d="M0 196 q75 -8 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V270 H0z" fill="#0d2350"/><path d="M0 218 q60 -7 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" fill="none" stroke="#2b4d8f" stroke-width="3"/><path d="M40 244 q50 -6 100 0 t100 0 M560 246 q50 -6 100 0 t100 0" fill="none" stroke="#2b4d8f" stroke-width="3"/>'
+ +'<g transform="translate(610 196)"><path d="M-74 0 h148 l-22 34 h-104z" fill="#5b3a22" stroke="#2a190d" stroke-width="3"/><path d="M0 0 V-112" stroke="#2a190d" stroke-width="6"/><path d="M6 -108 q60 34 54 96 h-54z" fill="#d9c9a5"/><path d="M-6 -98 q-44 34 -42 86 h42z" fill="#c2b189"/><rect x="-62" y="-14" width="14" height="14" rx="3" fill="#ffc93c"/></g>';}
+ $$('#p1 button').forEach(b=>b.onclick=()=>{$$('#p1 button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fb($('#p1').nextElementSibling,'좋아요. 시각을 바꾸며 북쪽 하늘을 관찰한 뒤에 내 생각이 맞는지 확인해 봐요.','info');doneNav('s1');});}
+
+/* ---------- 별인지 나누기 ---------- */
+{const I=[['태양',1,'태양은 스스로 빛을 내는 별이에요.'],['지구',0,'지구는 스스로 빛을 내지 않는 행성이에요.'],['북두칠성의 별',1,'밤하늘의 별자리를 이루는 것은 모두 별이에요.'],['금성',0,'금성은 밝게 보이지만 스스로 빛을 내지 않는 행성이에요.'],['달',0,'달은 스스로 빛을 내지 않아요.'],['목성',0,'목성은 행성이에요.']],done=new Set();let a=false,c=false;const fin=()=>{if(a&&c)doneNav('s2');};
+ I.forEach((it,i)=>{const d=document.createElement('div');d.className='it';d.innerHTML='<b>'+it[0]+'</b><div class="bs"><button data-v="1">별이다</button><button data-v="0">아니다</button></div>';
+  $$('button',d).forEach(b=>b.onclick=()=>{if(done.has(i))return;$$('button',d).forEach(x=>x.classList.remove('wrong'));if(+b.dataset.v===it[1]){b.classList.add('right');d.classList.add('ok');done.add(i);if(done.size===6){fb('#st2Fb','잘했어요! 별은 스스로 빛을 내고, 행성은 스스로 빛을 내지 않아요. 태양계에 있는 별은 태양뿐이에요.',true);a=true;fin();}else fb('#st2Fb',it[2]+' ('+done.size+'/6)','info');}
+   else{b.classList.add('wrong');fb('#st2Fb','스스로 빛을 내는지 생각해 봐요.',false);}});$('#st2').appendChild(d);});
+ pickOne('#p2','맞아요! 옛날 사람들은 별을 연결해 동물이나 물건, 이야기 속 인물의 이름을 붙였어요.','다시 생각해 봐요.',null,()=>{c=true;fin();});}
+
+/* ---------- 찾기 ---------- */
+{const v={L:lst(Y0,9,15,21),x:400,y:190,s:4.5},W=800,H=400,got=new Set();let cur=null;
+ const D={dip:['국자 모양','별 7개'],umi:['작은 국자 모양','별 7개'],cas:['더블유(W) 자 모양','별 5개']};
+ const mini=k=>{const V={L:{dip:.4,umi:9.5,cas:13}[k],x:0,y:0,s:1},P=KEYS(k).map(s=>at(s,V)),x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1])),q=Math.min(74/(x1-x0),40/(y1-y0));const V2={L:V.L,s:q,x:45-(x0+x1)/2*q,y:28-(y0+y1)/2*q};
+   return '<svg viewBox="0 0 90 56" aria-hidden="true">'+EG[k].map(([a,b])=>{const p=at(a,V2),r=at(b,V2);return '<line x1="'+f1(p[0])+'" y1="'+f1(p[1])+'" x2="'+f1(r[0])+'" y2="'+f1(r[1])+'" stroke="#8fd0ff" stroke-width="2"/>';}).join('')+KEYS(k).map(s=>{const p=at(s,V2);return '<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="3" fill="#fff"/>';}).join('')+'</svg>';};
+ function draw(){$('#sky3').innerHTML=skyBg('s3')+[...got].map(k=>lines(k,v,LINE)).join('')+stars(v,W,H)+ground(v,W,H)+[...got].map(k=>label(k,v,W,H)).join('')+['dip','umi','cas'].map(k=>{const c=cen(k,v);return '<ellipse data-k="'+k+'" cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" rx="'+{dip:80,umi:46,cas:44}[k]+'" ry="'+{dip:68,umi:40,cas:52}[k]+'" fill="transparent"/>';}).join('');
+  $$('#sky3 ellipse').forEach((e,i)=>tap(e,ev=>{ev.stopPropagation&&ev.stopPropagation();hit(e.dataset.k);},'별 무리 '+(i+1)));}
+ function hit(k){if(got.size===3)return;if(!cur){fb('#fd3Fb','먼저 아래에서 찾고 싶은 모양을 골라요.','info');return;}
+  if(k!==cur){fb('#fd3Fb','고른 모양과 달라요. 별의 개수와 놓인 모양을 다시 견주어 봐요. 밤하늘에서는 모양이 돌아가 보일 수 있어요.',false);return;}
+  got.add(k);$('#fd3 button[data-k="'+k+'"]').classList.add('ok');$('#fd3 button[data-k="'+k+'"]').classList.remove('sel');cur=null;draw();
+  const m={dip:'북두칠성을 찾았어요! 큰곰자리의 꼬리 쪽에 있는 별 7개예요.',umi:'작은곰자리를 찾았어요!',cas:'카시오페이아자리를 찾았어요!'}[k];
+  if(got.size===3){fb('#fd3Fb',m+' 북쪽 하늘에는 큰곰자리, 작은곰자리, 카시오페이아자리 등이 있어요.',true);doneNav('s3');}else fb('#fd3Fb',m+' ('+got.size+'/3)','info');}
+ $('#sky3').addEventListener('click',e=>{if(e.target.closest('ellipse'))return;if(got.size<3)fb('#fd3Fb',cur?'그곳에는 고른 모양이 없어요. 밝은 별들이 놓인 모양을 살펴봐요.':'먼저 아래에서 찾고 싶은 모양을 골라요.','info');});
+ ['dip','cas','umi'].forEach(k=>{const b=document.createElement('button');b.dataset.k=k;b.innerHTML=mini(k)+'<span>'+D[k][0]+'<br>'+D[k][1]+'</span>';b.onclick=()=>{if(got.has(k))return;cur=k;$$('#fd3 button').forEach(x=>x.classList.toggle('sel',x===b));fb('#fd3Fb','밤하늘에서 '+D[k][0]+'으로 놓인 '+D[k][1]+'를 찾아 눌러요.','info');};$('#fd3').appendChild(b);});
+ draw();}
+
+/* ---------- 별 잇기 ---------- */
+{const S={dip:{L:.4,got:new Set()},cas:{L:13,got:new Set()},umi:{L:9.5,got:new Set()}};let k='dip',from=null,help=false;const key=(a,b)=>[a,b].sort().join('-');
+ function view(){const V={L:S[k].L,x:0,y:0,s:1},P=KEYS(k).map(s=>at(s,V)),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),q=Math.min(600/(x1-x0),215/(y1-y0));return{L:V.L,s:q,x:400-(x0+x1)/2*q,y:165-(y0+y1)/2*q};}
+ function draw(){const v=view(),s=S[k],all=s.got.size===EG[k].length;
+  $('#sky4').innerHTML=skyBg('s4')+(help&&!all?lines(k,v,'stroke="#fff" stroke-width="2" stroke-dasharray="3 9" opacity=".55"'):'')+EG[k].filter(e=>s.got.has(key(...e))).map(e=>{const p=at(e[0],v),q=at(e[1],v);return '<line x1="'+f1(p[0])+'" y1="'+f1(p[1])+'" x2="'+f1(q[0])+'" y2="'+f1(q[1])+'" stroke="#8fd0ff" stroke-width="4"/>';}).join('')
+   +OT.map(o=>{const p=pj(o[0],o[1],v);return p[0]<0||p[1]<0||p[0]>800||p[1]>330?'':dot(p,4.6,1.2);}).join('')
+   +KEYS(k).map((n,i)=>{const p=at(n,v);return '<g data-s="'+n+'"><circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="27" fill="transparent"/>'+(from===n?'<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="17" fill="none" stroke="#ffc93c" stroke-width="3.5"/>':'')+dot(p,Math.min(ST[n][2],3.6),1.9)+'</g>';}).join('')
+   +(all?txt(400,318,k==='dip'?'북두칠성':NM[k],24):'');
+  $$('#sky4 g[data-s]').forEach((g,i)=>tap(g,()=>hit(g.dataset.s),(i+1)+'번째 별'));
+  $('#c4').textContent='이은 선 '+s.got.size+'/'+EG[k].length;$$('#tb4 button').forEach(b=>{b.classList.toggle('sel',b.dataset.k===k);b.classList.toggle('ok',S[b.dataset.k].got.size===EG[b.dataset.k].length);});$('#h4').classList.toggle('sel',help);}
+ function hit(n){const s=S[k];if(s.got.size===EG[k].length)return;if(!from||from===n){from=from===n?null:n;draw();return;}
+  const e=EG[k].find(x=>key(...x)===key(from,n));if(!e){fb('#fb4','그 두 별은 바로 이어지지 않아요. 가까이 있는 이웃 별을 눌러 봐요.',false);from=n;draw();return;}
+  s.got.add(key(from,n));from=n;const all=s.got.size===EG[k].length;if(all)from=null;draw();
+  if(all){const m={dip:'국자 모양의 북두칠성이 되었어요! 별은 모두 7개예요.',cas:'더블유(W) 자 모양의 카시오페이아자리가 되었어요! 별은 모두 5개예요.',umi:'작은곰자리가 되었어요! 별은 모두 7개예요.'}[k];const n3=Object.keys(S).every(x=>S[x].got.size===EG[x].length);fb('#fb4',m+(n3?' 세 별자리를 모두 이었어요.':' 다른 별자리도 이어 봐요.'),true);if(n3)doneNav('s4');}else fb('#fb4','','info');}
+ [['dip','북두칠성'],['cas','카시오페이아자리'],['umi','작은곰자리']].forEach(([x,t])=>{const b=document.createElement('button');b.dataset.k=x;b.textContent=t;b.onclick=()=>{k=x;from=null;draw();fb('#fb4','','info');};$('#tb4').appendChild(b);});
+ $('#h4').onclick=()=>{help=!help;draw();};$('#r4').onclick=()=>{S[k].got.clear();from=null;draw();fb('#fb4','','info');};draw();}
+
+/* ---------- 시각 바꾸기 ---------- */
+let found=false;
+{const W=800,H=400,V={x:400,y:190,s:4.5};let t={y:Y0,m:9,d:15,h:21},L=lst(t.y,t.m,t.d,t.h),n=0,trail=false,ln=true,old=[],raf=0,msg='';const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function draw(l){const v={...V,L:l};$('#sky5').innerHTML=skyBg('s5')+(trail?old.map(o=>Object.keys(ST).map(k=>{const p=at(k,{...V,L:o});return '<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="2.6" fill="#ffc93c" opacity=".6"/>';}).join('')).join(''):'')+(ln?['dip','umi','cas'].map(k=>lines(k,v,LINE)).join(''):'')+stars(v,W,H)
+   +Object.keys(ST).map(k=>{const p=at(k,v);return '<circle data-s="'+k+'" cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="'+(k==='po'?20:14)+'" fill="transparent"/>';}).join('')
+   +ground(v,W,H)+(ln?['dip','umi','cas'].map(k=>label(k,v,W,H)).join(''):'')+(found?(p=>'<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="12" fill="none" stroke="#ffc93c" stroke-width="3" pointer-events="none"/>'+txt(p[0]+(cen('umi',v)[0]>v.x?-46:46),p[1]+6,'북극성',20))(at('po',v)):'');
+  $$('#sky5 [data-s]').forEach((c,i)=>tap(c,()=>hit(c.dataset.s),'별 '+(i+1)));}
+ function when(){const h=t.h%24,dd=new Date(Date.UTC(t.y,t.m-1,t.d+(t.h>=24?1:0)));$('#wh5').textContent=dd.getUTCFullYear()+'년 '+(dd.getUTCMonth()+1)+'월 '+dd.getUTCDate()+'일 '+(h===0?'밤 12시':h>=21?'밤 '+(h-12)+'시':'새벽 '+h+'시')+'의 북쪽 하늘';}
+ function hit(k){if(found)return;if(n<3){fb('#fb5','먼저 단추를 세 번 눌러 시각을 바꾸며 별을 견주어 봐요.','info');return;}
+  if(k==='po'){found=true;draw(L);fb('#fb5','맞아요! 시간이 지나도 거의 움직이지 않는 이 별이 북극성이에요. 늘 북쪽 하늘에 있어서 옛날 사람들이 북쪽을 알아낼 수 있었어요.',true);doneNav('s5');}
+  else fb('#fb5','그 별은 시각이 달라지면 자리가 바뀌어요. ‘별이 있던 자리 남기기’를 켜고 다시 살펴봐요.',false);}
+ function go(){const a=L,b=lst(t.y,t.m,t.d,t.h);let df=((b-a)%24+24)%24;if(df>12)df-=24;L=b;when();cancelAnimationFrame(raf);if(still||Math.abs(df)<.02){draw(L);return;}const t0=performance.now(),D=700;const st=x=>{const p=Math.max(0,Math.min(1,(x-t0)/D));draw(a+df*p);if(p<1)raf=requestAnimationFrame(st);else draw(L);};raf=requestAnimationFrame(st);}
+ $$('#s5 [data-t]').forEach(b=>b.onclick=()=>{old.push(L);if(old.length>8)old.shift();const k=b.dataset.t;let ex='';
+  if(k==='h'){if(t.h>=28){const z=new Date(Date.UTC(t.y,t.m-1,t.d+1));t={y:z.getUTCFullYear(),m:z.getUTCMonth()+1,d:z.getUTCDate(),h:21};ex='날이 밝아 별이 보이지 않게 되어 다음 날 밤 9시로 넘어왔어요. ';}else t.h++;}
+  if(k==='d'){const z=new Date(Date.UTC(t.y,t.m-1,t.d+1));t.y=z.getUTCFullYear();t.m=z.getUTCMonth()+1;t.d=z.getUTCDate();}
+  if(k==='m'){t.m++;if(t.m>12){t.m=1;t.y++;}t.d=Math.min(t.d,28);}
+  if(k==='y')t.y++;
+  n++;go();if(!found)fb('#fb5',ex+(n<3?'별자리가 놓인 방향이 어떻게 달라졌나요? 시각을 더 바꾸어 봐요. ('+n+'/3)':'시간이 지나도 거의 움직이지 않는 별은 어느 것인가요? 밤하늘에서 눌러 봐요.'),'info');});
+ $('#tr5').onclick=e=>{trail=!trail;e.currentTarget.classList.toggle('sel',trail);draw(L);};$('#ln5').onclick=e=>{ln=!ln;e.currentTarget.classList.toggle('sel',ln);draw(L);};
+ $('#z5').onclick=()=>{t={y:Y0,m:9,d:15,h:21};old=[];go();};
+ when();draw(L);fb('#fb5','시간이 지나면 별자리는 어떻게 될까요? 단추를 눌러 시각을 바꾸어 봐요.','info');}
+
+pickAll('#p6','맞아요! 북극성은 북쪽 하늘에서 거의 움직이지 않고, 그 주변의 별자리는 북극성을 중심으로 자리가 바뀌어 보여도 늘 북쪽 하늘에 떠 있어요.','다시 생각해 봐요.','s6');
+
+/* ---------- 북극성 찾기 ---------- */
+{const v={L:17.5,x:445,y:205,s:7.8},P=k=>at(k,v),ok=[false,false];let mode=0,step=0,k=0,sel=[];
+ const X=(()=>{const[a,b,c,d]=[P('ca'),P('sc'),P('se'),P('ru')];const D=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]),A=a[0]*b[1]-a[1]*b[0],B=c[0]*d[1]-c[1]*d[0];return[(A*(c[0]-d[0])-(a[0]-b[0])*B)/D,(A*(c[1]-d[1])-(a[1]-b[1])*B)/D];})();
+ const base=()=>mode?[X,P('na')]:[P('me'),P('du')];
+ const SAY=[['국자 모양의 끝부분에 있는 두 별을 찾아 눌러요. (손잡이에서 먼 쪽이에요.)','두 별을 연결한 거리만큼 선을 한 칸씩 그어, 5배가 되는 곳까지 가요.'],['더블유(W) 자의 바깥쪽 두 선을 늘였더니 한 점에서 만났어요. 이제 W 자의 가운데에 있는 별을 눌러요.','만나는 점과 가운데 별을 연결한 거리만큼 선을 한 칸씩 그어, 5배가 되는 곳까지 가요.']];
+ function draw(){const[a,b]=base(),dx=b[0]-a[0],dy=b[1]-a[1];let o='';
+  if(mode){const l=(p,q)=>'<line x1="'+f1(p[0])+'" y1="'+f1(p[1])+'" x2="'+f1(q[0])+'" y2="'+f1(q[1])+'" stroke="#ff9fd2" stroke-width="2.5" stroke-dasharray="6 5"/>';o+=l(P('sc'),X)+l(P('ru'),X)+'<circle cx="'+f1(X[0])+'" cy="'+f1(X[1])+'" r="5.5" fill="#ff9fd2"/>';}
+  if(step){o+='<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="#ffc93c" stroke-width="5"/>';
+   for(let i=0;i<k;i++){const x=b[0]+dx*i,y=b[1]+dy*i,ln=Math.hypot(dx,dy),nx=-dy/ln,ny=dx/ln,u=(mode?1:-1)*16;const mx=x+dx/2,my=y+dy/2;o+='<line x1="'+f1(x)+'" y1="'+f1(y)+'" x2="'+f1(x+dx)+'" y2="'+f1(y+dy)+'" stroke="#ffc93c" stroke-width="3"/><circle cx="'+f1(x+dx)+'" cy="'+f1(y+dy)+'" r="3.4" fill="#ffc93c"/><text x="'+f1(mx+nx*u*1.2)+'" y="'+f1(my+ny*u*1.2+6)+'" text-anchor="middle" font-family="Jua" font-size="17" fill="#ffe08a">'+(i+1)+'</text>';}}
+  $('#sky7').innerHTML=skyBg('s7')+lines('dip',v,LINE)+lines('cas',v,LINE)+stars(v,900,370)+o+sel.map(s=>{const p=P(s);return '<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="13" fill="none" stroke="#ffc93c" stroke-width="3"/>';}).join('')
+   +(ok[mode]?(p=>'<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="14" fill="none" stroke="#fff" stroke-width="3"/>'+txt(p[0]+10,p[1]+40,'북극성',22))(P('po')):'')
+   +(p=>txt(p[0]-110,p[1]+10,'북두칠성',20))(cen('dip',v))+(p=>txt(p[0]+62,p[1]-58,'카시오페이아자리',20))(cen('cas',v))
+   +[...KEYS('dip'),...KEYS('cas'),...KEYS('umi')].map(s=>{const p=P(s);return '<circle data-s="'+s+'" cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="'+(s==='po'?24:['yi','ue','uz','un'].includes(s)?12:17)+'" fill="transparent"/>';}).join('');
+  $$('#sky7 [data-s]').forEach((c,i)=>tap(c,()=>hit(c.dataset.s),'별 '+(i+1)));
+  $('#sy7').textContent=ok[mode]?(mode?'만나는 점과 가운데 별을 연결한 거리의 5배쯤 떨어진 곳에 북극성이 있어요.':'국자 끝부분의 두 별을 연결한 거리의 5배쯤 떨어진 곳에 북극성이 있어요.'):k>=5?'5배가 되는 곳까지 그었어요. 선 끝 가까이에 있는 북극성을 눌러요.':SAY[mode][step]+(step?' (지금 '+k+'배)':'');
+  $('#nx7').disabled=!step||k>=6||ok[mode];$('#pv7').disabled=!k||ok[mode];$$('#tb7 button').forEach((b,i)=>{b.classList.toggle('sel',i===mode);b.classList.toggle('ok',ok[i]);});}
+ function hit(s){if(ok[mode])return;
+  if(!step){const need=mode?['na']:['me','du'];if(!need.includes(s)){fb('#fb7',mode?'W 자의 별 5개 가운데 한가운데에 있는 별을 눌러요.':'국자의 손잡이에서 가장 먼 쪽에 있는 두 별이에요.',false);return;}if(!sel.includes(s))sel.push(s);if(sel.length===need.length){step=1;fb('#fb7','찾았어요! 이제 선을 한 칸씩 그어 봐요.','info');}else fb('#fb7','하나를 찾았어요. 국자 끝부분의 다른 별도 눌러요.','info');draw();return;}
+  if(s==='po'){if(k!==5){fb('#fb7',k<5?'아직 선이 짧아요. 5배가 되는 곳까지 그어 봐요.':'선이 조금 길어요. 5배가 되게 한 칸 지워요.',false);return;}ok[mode]=true;draw();const all=ok[0]&&ok[1];fb('#fb7',all?'두 가지 방법으로 모두 북극성을 찾았어요!':'북극성을 찾았어요! 다른 별자리로도 찾아봐요.',true);if(all)doneNav('s7');}
+  else if(k>=5)fb('#fb7','그 별보다 선 끝에 더 가까운 별이 있어요.',false);else fb('#fb7','아래 단추로 선을 한 칸씩 그어요.','info');}
+ $('#nx7').onclick=()=>{k++;draw();};$('#pv7').onclick=()=>{k--;draw();};const rs=()=>{ok[mode]=false;step=0;k=0;sel=[];draw();fb('#fb7','','info');};$('#rs7').onclick=rs;
+ $$('#tb7 button').forEach((b,i)=>b.onclick=()=>{mode=i;const d=ok[i];step=d?1:0;k=d?5:0;sel=d?(i?['na']:['me','du']):[];draw();fb('#fb7','','info');});draw();}
+
+pickAll('#p8','좋아요! 맑은 날, 주변이 탁 트이고 어두운 곳에서 보호자와 함께 북쪽 하늘을 관찰해요.','다시 생각해 봐요.','s8');
+
+/* ---------- 붙임딱지 ---------- */
+{const T=[[9,15,21],[12,20,21],[4,10,21]];let i=0,cur=null,put={},clear=false;const N3={dip:'북두칠성',umi:'작은곰자리',cas:'카시오페이아자리'},A8=['위','오른쪽 위','오른쪽','오른쪽 아래','아래','왼쪽 아래','왼쪽','왼쪽 위'];
+ const L=()=>lst(Y0,...T[i]),pv=()=>({L:L(),x:200,y:158,s:3.05});
+ const ang=k=>{const v=pv(),c=cen(k,v);return(Math.atan2(c[0]-v.x,-(c[1]-v.y))*180/Math.PI+360)%360;};
+ function draw(){const v={L:L(),x:400,y:190,s:4.5};$('#wh9').textContent=T[i][0]+'월 '+T[i][1]+'일 밤 9시의 북쪽 하늘';
+  $('#sky9').innerHTML=skyBg('s9')+['dip','umi','cas'].map(k=>lines(k,v,LINE)).join('')+stars(v,800,400)+ground(v,800,400)+(p=>txt(p[0]+(cen('umi',v)[0]>v.x?-46:46),p[1]+(cen('umi',v)[1]>v.y?-8:18),'북극성',22))(at('po',v));
+  const q=pv();$('#pp9').innerHTML='<rect width="400" height="330" fill="#fffdf6"/>'+[0,1,2,3,4,5,6,7].map(n=>{const a=n*Math.PI/4,x=200+116*Math.sin(a),y=158-116*Math.cos(a);return '<g data-a="'+n+'"><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="33" fill="'+(cur?'#fff3c9':'#f6f2e6')+'" stroke="#c9bd9b" stroke-width="2" stroke-dasharray="5 5"/></g>';}).join('')
+   +Object.keys(put).map(k=>'<g>'+lines(k,q,'stroke="#2f5fae" stroke-width="2.6"')+KEYS(k).map(s=>{const p=at(s,q);return '<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="4" fill="#17305f"/>';}).join('')+'</g>').join('')
+   +'<circle cx="'+f1(at('po',q)[0])+'" cy="'+f1(at('po',q)[1])+'" r="6.5" fill="#e0912a"/><text x="200" y="'+(ang('umi')>90&&ang('umi')<270?142:186)+'" text-anchor="middle" font-family="Jua" font-size="17" fill="#8a5410">북극성</text><text x="200" y="322" text-anchor="middle" font-family="Jua" font-size="16" fill="#6b6350">북쪽 땅</text>';
+  $$('#pp9 [data-a]').forEach(g=>tap(g,()=>hit(+g.dataset.a),'북극성의 '+A8[+g.dataset.a]));
+  $$('#tb9 button').forEach(b=>{b.classList.toggle('sel',b.dataset.k===cur);b.classList.toggle('ok',!!put[b.dataset.k]);});}
+ function hit(n){if(!cur){fb('#fb9',Object.keys(put).length===3?'붙임딱지를 모두 붙였어요.':'먼저 붙임딱지를 하나 골라요.','info');return;}
+  let d=Math.abs(ang(cur)-n*45);d=Math.min(d,360-d);if(d>45){fb('#fb9',N3[cur]+(bat(N3[cur])?'이':'가')+' 북극성의 어느 쪽에 있는지 밤하늘을 다시 살펴봐요.',false);return;}
+  put[cur]=1;const c=Object.keys(put).length;fb('#fb9',c===3?'세 별자리를 모두 붙였어요! 별자리는 북극성을 둘러싸고 있어요. 다른 날에는 놓인 방향이 달라져요.':'잘 붙였어요! ('+c+'/3)',c===3?true:'info');cur=null;if(c===3)doneNav('s9');draw();}
+ ['dip','cas','umi'].forEach(k=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=N3[k];b.onclick=()=>{if(put[k])return;cur=k;draw();fb('#fb9',N3[k]+' 붙임딱지를 골랐어요. 기록 종이에서 알맞은 자리를 눌러요.','info');};$('#tb9').appendChild(b);});
+ $('#nx9').onclick=()=>{i=(i+1)%T.length;put={};cur=null;draw();fb('#fb9','','info');};draw();}
+
+/* ---------- 별자리 알기 ---------- */
+{const v={L:20.6,x:500,y:175,s:5.6};let art=true;const BE=[['ph',[11.7675,47.779]],[[11.7675,47.779],[11.161,44.498]],[[11.7675,47.779],[11.308,33.094]],[[11.308,33.094],[11.3031,31.529]],[[11.161,44.498],[10.3722,41.499]],[[10.3722,41.499],[10.2849,42.914]],['du',[9.5255,63.062]],[[9.5255,63.062],[8.5044,60.718]],[[8.5044,60.718],[9.8498,59.039]],[[9.8498,59.039],'me'],[[9.8498,59.039],[9.5476,51.677]],[[9.5476,51.677],[9.0605,47.157]],[[9.0605,47.157],[8.9868,48.042]]];
+ const pp=q=>typeof q==='string'?at(q,v):pj(q[0],q[1],v);
+ function draw(){const ex=[[9.8498,59.039],[9.5255,63.062],[8.5044,60.718],[9.5476,51.677],[9.0605,47.157],[8.9868,48.042],[11.7675,47.779],[11.161,44.498],[11.308,33.094],[11.3031,31.529],[10.3722,41.499],[10.2849,42.914]];
+  $('#sky10').innerHTML=skyBg('s10')+(art?'<g fill="#3a4a86" fill-opacity=".45" stroke="#9fb0e6" stroke-width="1.6" stroke-linejoin="round"><path d="M268 212 C286 212 308 220 324 240 C334 256 344 266 358 268 C386 270 402 284 422 290 C444 296 456 298 466 305 C474 296 486 300 486 311 C504 316 520 334 524 345 C520 356 502 358 488 354 C478 360 474 366 470 374 L488 400 C496 414 486 422 460 420 L450 394 C440 380 432 368 424 358 C402 354 386 354 372 356 L370 374 L398 402 C406 418 394 428 368 426 L334 386 C328 374 324 366 320 358 L306 404 C310 420 298 434 276 432 C270 424 280 412 284 404 L302 342 C304 314 318 292 330 276 C322 262 310 254 298 247 C284 238 266 228 268 212Z"/><path d="M514 178 C500 187 478 178 460 163 C450 168 440 170 430 170 C424 182 410 188 396 181 C382 185 372 176 377 163 C379 152 386 146 396 144 C396 132 402 122 411 121 C419 125 417 134 415 140 L421 134 C424 121 433 115 441 119 C444 130 439 137 441 143 C452 140 463 141 470 146 C484 155 502 164 514 178Z"/><path d="M641 68 C652 64 662 70 670 84 C666 98 660 104 666 117 C674 132 666 148 664 157 L634 157 C638 140 644 124 640 108 C631 96 632 78 641 68Z"/><circle cx="651" cy="56" r="9"/><path d="M641 48 l1 -11 6 6 4 -9 4 9 6 -5 -1 11z"/><path d="M627 62 L622 112 L626 162 M614 162 H680 M674 118 V162" fill="none" stroke-width="3"/></g>':'')
+   +BE.map(([a,b])=>{const p=pp(a),q=pp(b);return '<line x1="'+f1(p[0])+'" y1="'+f1(p[1])+'" x2="'+f1(q[0])+'" y2="'+f1(q[1])+'" stroke="#8fd0ff" stroke-width="1.3" opacity=".7"/>';}).join('')+lines('dip',v,'stroke="#ffd76a" stroke-width="2.4"')+lines('umi',v,LINE)+lines('cas',v,LINE)
+   +ex.map(e=>dot(pj(e[0],e[1],v),3,.95)).join('')+Object.keys(ST).map(k=>dot(at(k,v),Math.min(3,ST[k][2]),.95)).join('')+(p=>'<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="9" fill="none" stroke="#ffc93c" stroke-width="2.4"/>'+txt(p[0]+34,p[1]+24,'북극성',17))(at('po',v))
+   +txt(252,250,'북두칠성',17)+txt(560,392,'큰곰자리',17)+txt(405,104,'작은곰자리',17)+txt(650,188,'카시오페이아자리',17);}
+ draw();$('#art10').onclick=e=>{art=!art;e.currentTarget.classList.toggle('sel',art);draw();};
+ matcher('#mt10',[['큰곰자리','꼬리 쪽 별 7개가 국자 모양인 북두칠성이에요','','국자 모양 별 7개가 어디에 있는지 찾아봐요.'],['작은곰자리','꼬리 끝에 북극성이 있어요','','북극성이 어느 별자리에 있는지 찾아봐요.'],['카시오페이아자리','엠(M) 자나 더블유(W) 자 모양처럼 보여요','','별 5개가 놓인 모양을 살펴봐요.']],'잘 이었어요! 모두 북극성 근처에서 볼 수 있는 별자리예요.','s10');}
+
+/* ---------- 정리·평가 ---------- */
+let a11=false,b11=false;
+$('#blReveal').onclick=()=>{fb('#blFb','맞아요! 북극성은 북쪽 하늘에서 거의 움직이지 않아요.',true);a11=true;if(b11)doneNav('s11');};
+$('#nB').onclick=()=>{const n=$('#nn').value.trim(),w=$('#nw').value.trim();if(!n||w.length<4){fb('#nFb',!n?'새로운 이름을 써 봐요.':'이름을 붙인 까닭도 써 봐요.',false);return;}
+ fb('#nFb','‘'+n+'’'+(bat(n)?'이라는':'라는')+' 이름이 재미있어요! 친구들에게 까닭을 이야기하고, 친구가 붙인 이름도 들어 봐요.',true);b11=true;if(a11)doneNav('s11');};
+pickAll('#p12','좋아요! 미리 계획을 세우면 밤하늘의 아름다움을 더 잘 느낄 수 있어요.','다시 생각해 봐요.','s12');
+let q13=false,w13=false;
+quiz('#quiz',[{q:'1. 북쪽 밤하늘에서 거의 움직이지 않는 별은 어느 별자리에 속해 있을까요?',o:['북두칠성','큰곰자리','작은곰자리','카시오페이아자리'],a:2,e:'거의 움직이지 않는 별은 북극성이고, 북극성은 작은곰자리에 있어요.',h:'북극성이 있는 별자리를 떠올려 봐요.'},
+ {q:'2. 북극성 주변 별자리의 모양으로 알맞은 것은?',o:['북두칠성은 국자 모양처럼 보인다','작은곰자리는 별 5개로 되어 있다','북두칠성은 별 5개로 되어 있다'],a:0,one:1,e:'북두칠성은 별 7개가 국자 모양처럼 보여요.',h:'별의 개수와 이은 모양을 떠올려 봐요.'}],()=>{q13=true;if(w13)doneNav('s13');});
+$('#wrB').onclick=()=>{const t=$('#wr').value.trim();if(!t){fb('#wrFb','먼저 답을 써 보세요.',false);return;}
+ if(/빛/.test(t)&&/스스로|직접|혼자/.test(t)&&!/(내지|나지)\s*(않|못)|못\s*[내낸]|안\s*[내낸]/.test(t)){fb('#wrFb','잘 썼어요! 별은 태양처럼 스스로 빛을 내는 천체예요.',true);w13=true;if(q13)doneNav('s13');}
+ else fb('#wrFb','별은 행성과 무엇이 다른가요? 태양을 떠올리며 ‘빛’이라는 낱말을 넣어 다시 써 봐요.','info');};
+faces('s14','멋져요! 맑은 날 밤, 보호자와 함께 진짜 북극성을 찾아봐요.','어려웠던 부분은 ‘시각 바꾸기’와 ‘북극성 찾기’를 다시 해 보며 확인해요.');
+</script>

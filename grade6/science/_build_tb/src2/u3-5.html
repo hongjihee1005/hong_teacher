@@ -1,0 +1,302 @@
+<!--
+title: 전기, 어떻게 사용해야 할까?
+unit: 3
+lesson: 7~8
+total: 12
+goal: 전기를 효율적이고 안전하게 사용하는 방법을 조사하고 다양한 방법으로 표현할 수 있어요.
+pages: 「과학」 70~73쪽 · 「실험관찰」 46~47쪽 · 지도서 306~313쪽
+blanks: [{"btn":"blReveal","ans":{"bl1":"안","bl2":"전"}}]
+-->
+<style>
+.e5-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:center}
+.e5-two>div>svg{width:100%;max-height:38vh}
+.e5-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.e5-c{border:3px solid var(--line);border-radius:12px;padding:4px;min-height:0;display:block;text-align:center}
+.e5-c svg{width:100%;max-height:15vh;border-radius:8px}
+.e5-c span{font-size:.84rem;color:var(--muted)}
+.e5-c.seen{border-color:#1F8060}
+.sg-pool{display:flex;flex-wrap:wrap;gap:6px;min-height:2.6rem;padding:6px;border:2px dashed var(--line);border-radius:12px}
+.sg-bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.sg-bin{border:3px solid var(--line);border-radius:14px;padding:6px 8px;min-height:5rem;cursor:pointer;background:var(--paper)}
+.sg-bin>b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:1rem}
+.sg-in{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sg-card{font-size:.84rem;min-height:2.1rem;padding:.1em .7em;border-width:2px;text-align:left}
+.e5-ask{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px}
+.e5-ask p{margin:0 0 6px}
+.e5-ask .pick button{font-size:.9rem;min-height:2.3rem;padding:.2em .6em}
+.e5-form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:start}
+.e5-form>b{font-family:Jua,sans-serif;font-weight:400;padding-top:.25em;white-space:nowrap}
+.e5-ch{display:flex;flex-wrap:wrap;gap:6px}
+.e5-ch button{font-size:.84rem;min-height:2.1rem;padding:.1em .6em;border-width:2px}
+.e5-w{border:2px solid #d9c78a;background:#fffbea;color:#2b2b20;border-radius:12px;padding:8px 10px;font-size:.88rem;line-height:1.5}
+.e5-w b{font-family:Jua,sans-serif;font-weight:400}
+.e5-w svg{width:100%;max-height:15vh;border-radius:8px;margin:4px 0}
+#e5Prev svg{max-height:9vh}
+.e5-w .bu{border-radius:12px;padding:4px 10px;margin:4px 0;width:fit-content;max-width:94%}
+.e5-w .bu.a{background:#dcecf8}.e5-w .bu.b{background:#dff3e4;margin-left:auto}
+.e5-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.e5-ox td:last-child{white-space:nowrap;text-align:center;width:9rem}
+.e5-ox button{min-width:3rem;min-height:2.2rem;padding:.1em .6em}
+@media (max-width:640px){.e5-two,.sg-bins,.e5-form,.e5-gal{grid-template-columns:1fr}.e5-g{grid-template-columns:repeat(2,minmax(0,1fr))}#e5Gal svg{display:block;margin:0 auto;height:84px}.e5-ox td:last-child{width:8rem}}
+</style>
+
+<section id="s1" data-nav="도입">
+  <span class="stage">도입 · 「과학」 70쪽</span>
+  <h2>냉장고 문을 자주 여닫으면 어떤 문제가 생길까요?</h2>
+  <div class="e5-two" data-glue="1">
+    <div>
+      <svg id="e5Fr" class="scene" viewBox="0 0 320 220" role="img" aria-label="문을 여닫을 수 있는 냉장고"></svg>
+      <div class="row" style="justify-content:center;margin-top:6px"><button class="main" id="e5FrBtn">문 열기</button></div>
+    </div>
+    <div>
+      <p id="e5FrMsg">냉장고 문을 여러 번 여닫아 보고 생각해 봐요.</p>
+      <div class="pick one" id="e5P1">
+        <button data-a="0" data-m="문을 열면 차가운 공기가 빠져나가 냉장고 안이 덜 시원해져요.">음식이 더 시원해져요</button>
+        <button data-a="1" data-m="맞아요! 차가운 공기가 빠져나가 다시 차갑게 하느라 전기를 더 써요. 전기 요금도 많이 나올 거예요.">전기 에너지가 낭비돼요</button>
+        <button data-a="0" data-m="문을 여닫을 때마다 빠져나간 차가운 공기를 생각해 봐요.">아무 문제도 생기지 않아요</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2" data-nav="조사해요">
+  <span class="stage">조사해요 · 「과학」 70~73쪽</span>
+  <h2>전기를 효율적이고 안전하게 사용하는 방법을 조사해요</h2>
+  <p>그림을 하나씩 눌러 조사한 내용을 읽어요. (<b id="e5CN">0</b>/8)</p>
+  <div class="e5-g" id="e5G" data-glue="1"></div>
+  <div class="fb info" id="e5GFb">효율적으로 사용한다는 것은 낭비되거나 손실되는 전기를 가장 적게 한다는 뜻이에요.</div>
+  <p class="tip">⚠️ 스마트 기기로 조사할 때는 필요한 정보만 검색해요. 수업과 관련 없는 누리집은 열지 않고 개인 정보도 적지 않아요.</p>
+</section>
+
+<section id="s3" data-nav="나누어요">
+  <span class="stage">조사해요 · 「실험관찰」 46쪽</span>
+  <h2>조사한 방법을 두 가지로 나누어요</h2>
+  <p>카드를 누르고 알맞은 칸을 눌러요.</p>
+  <div id="e5Sort" data-glue="1"></div>
+</section>
+
+<section id="s4" data-nav="까닭">
+  <span class="stage">조사해요 · 「실험관찰」 46쪽</span>
+  <h2>전기를 왜 효율적이고 안전하게 사용해야 할까요?</h2>
+  <p class="jua" style="font-size:1rem;margin:2px 0">1. 전기를 효율적으로 사용해야 하는 까닭은?</p>
+  <div class="pick" id="e5Q1" data-glue="1">
+    <button data-a="1" data-m="맞아요! 전기를 절약하면 자원 낭비를 줄이고 환경을 보호할 수 있어요.">자원 낭비를 줄이고 환경을 보호하려고</button>
+    <button data-a="0" data-m="효율적으로 사용하는 것은 낭비되는 전기를 줄이는 거예요.">전기를 더 많이 사용하려고</button>
+  </div>
+  <div class="fb"></div>
+  <p class="jua" style="font-size:1rem;margin:6px 0 2px">2. 전기를 안전하게 사용해야 하는 까닭은?</p>
+  <div class="pick" id="e5Q2" data-glue="1">
+    <button data-a="0" data-m="안전하게 사용하는 까닭은 사고와 관계가 있어요.">전기 기구를 더 많이 사려고</button>
+    <button data-a="1" data-m="맞아요! 감전은 전기가 통하고 있는 물체에 몸이 닿아 충격을 받는 것이에요. 안전하게 사용하면 감전 사고나 화재를 예방할 수 있어요.">감전 사고나 화재를 예방하려고</button>
+  </div>
+  <div class="fb"></div>
+  <p class="jua" style="font-size:1rem;margin:6px 0 2px">3. 플러그를 꽂아 두어도 전기 기구를 사용하지 않으면 전기가 쓰이지 않을까요?</p>
+  <div class="pick" id="e5Q3" data-glue="1">
+    <button data-a="0" data-m="꽂아 두기만 해도 전기가 쓰이는 제품이 많아요. 그래서 사용하지 않을 때는 플러그를 뽑아요.">전기가 전혀 쓰이지 않아요</button>
+    <button data-a="1" data-m="맞아요! 꽂아 두기만 해도 쓰이는 전기가 있는 제품이 많아요. 이것을 대기 전력이라고 해요.">전기가 쓰이는 제품이 많아요</button>
+  </div>
+  <div class="fb"></div>
+</section>
+
+<section id="s5" data-nav="고칠 곳 찾기">
+  <span class="stage">해 봐요 · 「과학」 72~73쪽</span>
+  <h2>집 안에서 고칠 곳을 찾아 바르게 바꾸어요</h2>
+  <p>전기를 낭비하거나 위험하게 사용하는 곳을 눌러요. (<b id="e5HN">0</b>/7)</p>
+  <svg id="e5House" class="scene" viewBox="0 0 760 330" style="max-height:44vh" data-glue="1" role="img" aria-label="빈방, 거실, 부엌, 화장실이 보이는 집 안 그림"></svg>
+  <div class="e5-ask" id="e5Ask" data-glue="1"><p id="e5AskQ">그림에서 고칠 곳을 찾아 눌러요.</p><div class="pick" id="e5AskP"></div></div>
+  <div class="fb" id="e5HFb"></div>
+</section>
+
+<section id="s6" data-nav="표현해요">
+  <span class="stage">활동해요 · 「과학」 71쪽 · 「실험관찰」 47쪽</span>
+  <h2>알리고 싶은 방법을 골라 표현해요</h2>
+  <div class="e5-form" data-glue="1">
+    <b>① 방법</b><div class="e5-ch" id="e5K"><button data-k="play">역할놀이</button><button data-k="pic">그림 그리기</button><button data-k="txt">과학 글쓰기</button></div>
+    <b>② 내용</b><div class="e5-ch" id="e5T"></div>
+  </div>
+  <div class="e5-two" data-glue="1" style="margin-top:8px;align-items:start">
+    <div>
+      <textarea id="e5Txt" rows="3" maxlength="90" aria-label="내가 쓰는 말" placeholder="①과 ②를 고른 뒤 알리고 싶은 말을 써요."></textarea>
+      <div class="row" style="margin-top:6px"><button class="main" id="e5Done">완성하기</button></div>
+    </div>
+    <div class="e5-w" id="e5Prev">여기에 작품이 나타나요.</div>
+  </div>
+  <div class="fb" id="e5DoneFb"></div>
+  <p class="tip">⚠️ 역할놀이를 할 때는 진짜 전기 기구 대신 모형이나 간단한 소품을 사용해요.</p>
+</section>
+
+<section id="s7" data-nav="나누기">
+  <span class="stage">활동해요 · 「실험관찰」 47쪽</span>
+  <h2>친구들이 표현한 내용을 보고 이야기해요</h2>
+  <div class="e5-gal" id="e5Gal" data-glue="1"></div>
+  <p class="jua" style="font-size:1rem;margin:8px 0 2px" data-glue="1">새롭게 알게 된 점이나 느낀 점을 써요.</p>
+  <textarea id="e5Cmt" rows="1" data-glue="1" placeholder="예: 실천할 수 있는 쉬운 방법이 많다는 것을 알게 되었어."></textarea>
+  <div class="row" style="margin-top:6px" data-glue="1"><button class="main" id="e5CmtBtn">다 썼어요</button></div>
+  <div class="fb" id="e5CmtFb"></div>
+</section>
+
+<section id="s8" data-nav="한눈에 쏙">
+  <span class="stage">정리 · 「과학」 71쪽</span>
+  <h2>한눈에 쏙 생각이 쑥</h2>
+  <p class="jua" style="font-size:1.1rem">1. 전기를 <span class="blank"><span id="bl1">ㅇ</span><span id="bl2">ㅈ</span></span>하게 사용하면 감전 사고나 화재를 예방할 수 있습니다.</p>
+  <div class="row"><button class="main" id="blReveal">정답 확인</button></div>
+  <div class="fb" id="blFb"></div>
+  <p class="jua" style="font-size:1rem;margin:8px 0 2px">2. 💭 콘센트마다 전기를 차단하는 버튼이 있으면 어떤 점이 좋을까요? 버튼을 눌러 봐요.</p>
+  <div class="e5-two" data-glue="1">
+    <div><svg id="e5Tap" viewBox="0 0 340 170" role="img" aria-label="콘센트마다 버튼이 있는 멀티탭" style="max-height:26vh"></svg></div>
+    <div>
+      <div class="pick one" id="e5Q8">
+        <button data-a="0" data-m="버튼이 있어도 여러 개의 플러그를 한꺼번에 꽂으면 위험해요.">플러그를 더 많이 꽂을 수 있어요</button>
+        <button data-a="1" data-m="맞아요! 버튼이 없거나 하나만 있는 제품보다 전기를 더 효율적으로 사용할 수 있어요.">쓰지 않는 쪽의 전기만 차단할 수 있어요</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </div>
+</section>
+
+<section id="s9" data-nav="형성 평가">
+  <span class="stage">형성 평가</span>
+  <h2>확인해 봐요</h2>
+  <p class="jua" style="font-size:1rem;margin:0 0 4px">1. 전기를 안전하게 사용하는 방법이면 ○, 아니면 ×를 눌러요.</p>
+  <table class="e5-ox" id="e5Ox" data-glue="1"></table>
+  <div class="fb" id="e5OxFb"></div>
+  <p class="jua" style="font-size:1rem;margin:10px 0 2px">2. ✏️ 서술형: 전기를 효율적으로 사용하는 방법을 두 가지 이상 써요.</p>
+  <textarea id="e5F2" rows="2" data-glue="1" placeholder="예: …을 …해요. …"></textarea>
+  <div class="row" style="margin-top:8px" data-glue="1"><button class="main" id="e5F2Btn">내 답 살펴보기</button></div>
+  <div class="fb" id="e5F2Fb"></div>
+</section>
+
+<section id="s10" data-nav="스스로 평가">
+  <span class="stage">평가하기 · 「실험관찰」 47쪽</span>
+  <h2>오늘 공부를 되돌아봐요</h2>
+  <table>
+    <tr><td>전기를 효율적이고 안전하게 사용하는 방법을 옳게 설명했나요?</td><td class="face" data-r="0"></td></tr>
+    <tr><td>전기를 효율적이고 안전하게 사용하는 방법을 스스로 조사했나요?</td><td class="face" data-r="1"></td></tr>
+    <tr><td>모둠원과 협력하면서 활동에 참여했나요?</td><td class="face" data-r="2"></td></tr>
+  </table>
+  <div class="fb" id="selfFb"></div>
+</section>
+
+<script>
+function needAll(n,sec){const s=new Set();return k=>{s.add(k);if(s.size>=n)doneNav(sec);};}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sortGame(id,items,bins,done,msg){const R=$('#'+id);let sel=null;
+  R.innerHTML=`<div class="sg-pool"></div><div class="sg-bins">${bins.map((b,i)=>`<div class="sg-bin" data-i="${i}"><b>${b}</b><div class="sg-in"></div></div>`).join('')}</div><div class="row" style="margin-top:6px"><button class="main sg-chk">확인하기</button></div><div class="fb"></div>`;
+  const pool=R.querySelector('.sg-pool');
+  items.forEach((it,k)=>{const c=document.createElement('button');c.className='sg-card';c.textContent=it.n;c.dataset.k=k;
+    c.onclick=()=>{if(c.classList.contains('right'))return;sel=sel===c?null:c;R.querySelectorAll('.sg-card').forEach(x=>x.classList.toggle('sel',x===sel));};pool.appendChild(c);});
+  pool.onclick=e=>{if(sel&&!e.target.closest('.sg-card')){pool.appendChild(sel);sel.classList.remove('sel');sel=null;}};
+  R.querySelectorAll('.sg-bin').forEach(b=>b.onclick=e=>{if(!sel||e.target.closest('.sg-card'))return;b.querySelector('.sg-in').appendChild(sel);sel.classList.remove('sel','wrong');sel=null;});
+  R.querySelector('.sg-chk').onclick=()=>{const out=R.querySelector('.fb');if(pool.querySelector('.sg-card')){fb(out,'아직 넣지 않은 카드가 있어요. 카드를 누르고 칸을 눌러요.','info');return;}let bad=0;
+    R.querySelectorAll('.sg-bin').forEach(b=>b.querySelectorAll('.sg-card').forEach(c=>{const ok=items[c.dataset.k].b==b.dataset.i;c.classList.toggle('right',ok);
+      if(!ok){bad++;c.classList.add('wrong');setTimeout(()=>{c.classList.remove('wrong');pool.appendChild(c);},700);}}));
+    if(bad)fb(out,`${bad}개가 알맞은 칸에 있지 않아요. 다시 넣어 봐요.`,false);else{fb(out,msg,true);done();}};}
+
+/* 도입: 냉장고 */
+(function(){let on=false,n=0;const s=$('#e5Fr');
+  function d(){s.innerHTML='<rect width="320" height="220" fill="#f3efe6"/><rect y="196" width="320" height="24" fill="#d9c9ae"/><rect x="104" y="18" width="104" height="180" rx="8" fill="#e8eef1" stroke="#6d8794" stroke-width="4"/>'
+   +(on?'<rect x="112" y="26" width="88" height="164" fill="#fffbe0"/><path d="M112 70 h88 M112 112 h88 M112 152 h88" stroke="#9fb4be" stroke-width="3"/><rect x="122" y="46" width="12" height="22" rx="3" fill="#7fc4e8"/><rect x="140" y="50" width="12" height="18" rx="3" fill="#e2573f"/><circle cx="178" cy="60" r="8" fill="#f0a35a"/><rect x="122" y="92" width="34" height="18" rx="4" fill="#6cc070"/><circle cx="178" cy="102" r="9" fill="#e2573f"/><rect x="124" y="126" width="52" height="24" rx="4" fill="#d3a467"/><path d="M104 18 L50 34 v168 l54 -6z" fill="#d5e0e5" stroke="#6d8794" stroke-width="4" stroke-linejoin="round"/><g stroke="#5aa9d6" stroke-width="4" fill="none" stroke-linecap="round"><path d="M214 74 q12 -8 24 0 t24 0 M214 112 q12 -8 24 0 t24 0 M214 150 q12 -8 24 0 t24 0"/></g><text x="246" y="186" text-anchor="middle" font-family="Jua" font-size="15" fill="#2a6f98">차가운 공기</text>'
+        :'<path d="M106 88 h100" stroke="#6d8794" stroke-width="4"/><rect x="190" y="44" width="7" height="30" rx="3" fill="#6d8794"/><rect x="190" y="102" width="7" height="40" rx="3" fill="#6d8794"/>');
+    $('#e5FrBtn').textContent=on?'문 닫기':'문 열기';}
+  $('#e5FrBtn').onclick=()=>{on=!on;if(on)n++;d();$('#e5FrMsg').textContent=on?`문을 ${n}번 열었어요. 차가운 공기가 밖으로 빠져나가요.`:'문을 닫았어요. 냉장고는 안을 다시 차갑게 해야 해요.';};d();})();
+pickOne('#e5P1','','','s1');
+
+/* 여덟 가지 방법 */
+const OUT=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#fff" stroke="#8a99a3" stroke-width="3"/><circle r="13" fill="#dfe6ea" stroke="#8a99a3" stroke-width="2"/><circle cx="-5" r="2.5" fill="#333"/><circle cx="5" r="2.5" fill="#333"/></g>`;
+const NO='<g fill="none" stroke="#d63a34" stroke-width="7"><circle cx="80" cy="50" r="40"/><path d="M52 22 L108 78"/></g>';
+const M=[
+ {n:'에너지 소비 효율 등급이 높은 제품 사용하기',b:0,m:'에너지 소비 효율 등급이 높은 전기 기구를 사용해요. 1등급에 가까울수록 등급이 높아요.',ex:'1등급에 가까운 제품을 고르면 전기를 효율적으로 쓸 수 있어!',s:'<rect width="160" height="100" fill="#e4eef2"/><rect x="42" y="8" width="76" height="86" rx="6" fill="#fff" stroke="#8a99a3" stroke-width="3"/><g fill="none" stroke-width="11"><path d="M54 62 A26 26 0 0 1 60 45" stroke="#2f9a57"/><path d="M61 43 A26 26 0 0 1 76 36" stroke="#9cc83c"/><path d="M79 36 A26 26 0 0 1 90 39" stroke="#f0d03a"/><path d="M92 40 A26 26 0 0 1 101 48" stroke="#ee9a35"/><path d="M103 51 A26 26 0 0 1 106 62" stroke="#d9483a"/></g><circle cx="80" cy="64" r="12" fill="#2f9a57"/><text x="80" y="70" text-anchor="middle" font-family="Jua" font-size="17" fill="#fff">1</text><path d="M58 84 h44" stroke="#c3cdd3" stroke-width="4"/>'},
+ {n:'플러그의 머리 부분을 잡고 뽑기',b:1,m:'플러그를 뽑을 때는 전선을 잡아당기지 않고 플러그의 머리 부분을 잡고 뽑아요.',ex:'전선을 당기지 말고 플러그의 머리 부분을 잡고 뽑자!',s:'<rect width="160" height="100" fill="#f3efe6"/>'+OUT(34,46,1.1)+'<path d="M112 46 h12 q22 2 26 50" stroke="#444" stroke-width="7" fill="none"/><rect x="72" y="28" width="40" height="36" rx="9" fill="#444"/><path d="M72 39 h-14 M72 53 h-14" stroke="#aab6c0" stroke-width="5"/><rect x="66" y="21" width="52" height="50" rx="10" fill="none" stroke="#2f9a57" stroke-width="4" stroke-dasharray="7 5"/><path d="M84 86 h28 m-9 -7 l9 7 l-9 7" stroke="#2f9a57" stroke-width="5" fill="none"/>'},
+ {n:'형광등 대신 LED등 이용하기',b:0,m:'형광등 대신 에너지 효율이 높은 LED등을 이용해요.',ex:'우리 교실 전등을 에너지 효율이 높은 LED등으로 바꾸면 좋겠어!',s:'<rect width="160" height="100" fill="#fbf6e2"/><path d="M80 0 v18" stroke="#555" stroke-width="4"/><rect x="66" y="16" width="28" height="14" rx="3" fill="#8a99a3"/><path d="M58 32 h44 q12 26 -22 34 q-34 -8 -22 -34z" fill="#ffe680" stroke="#d6a92a" stroke-width="3"/><text x="80" y="53" text-anchor="middle" font-family="Jua" font-size="16" fill="#6b5310">LED</text><path d="M44 72 l-12 10 M80 76 v16 M116 72 l12 10" stroke="#e8bf3a" stroke-width="5" stroke-linecap="round"/>'},
+ {n:'젖은 손으로 전기 기구를 사용하지 않기',b:1,m:'젖은 손으로 전기 기구를 만지지 않아요. 손의 물기를 잘 닦고 사용해요.',ex:'잠깐! 물이 묻은 손으로 플러그를 만지면 위험해. 물기를 먼저 닦자!',s:'<rect width="160" height="100" fill="#e6f1f8"/><path d="M92 52 h14 q28 2 34 40" stroke="#444" stroke-width="7" fill="none"/><rect x="58" y="36" width="36" height="32" rx="8" fill="#444"/><path d="M58 46 h-13 M58 58 h-13" stroke="#8c98a3" stroke-width="5"/><g fill="#5b9fd6"><path d="M66 6 q-8 12 0 17 q8 -5 0 -17z M88 10 q-8 12 0 17 q8 -5 0 -17z M74 72 q-7 11 0 16 q7 -5 0 -16z M96 70 q-7 11 0 16 q7 -5 0 -16z"/></g>'+NO},
+ {n:'하나의 콘센트에 여러 플러그를 한꺼번에 꽂지 않기',b:1,m:'하나의 콘센트에 여러 개의 플러그를 한꺼번에 꽂아 사용하지 않아요.',ex:'콘센트 하나에 플러그를 한꺼번에 너무 많이 꽂지 말자!',s:'<rect width="160" height="100" fill="#f1ecf0"/>'+OUT(34,50,1.1)+'<rect x="52" y="24" width="38" height="54" rx="6" fill="#fff" stroke="#8a99a3" stroke-width="3"/><g fill="#444"><rect x="90" y="26" width="18" height="14" rx="4"/><rect x="90" y="44" width="18" height="14" rx="4"/><rect x="90" y="62" width="18" height="14" rx="4"/><rect x="62" y="8" width="14" height="18" rx="4"/></g><g stroke="#444" stroke-width="5" fill="none"><path d="M108 33 q30 0 44 -22 M108 51 h46 M108 69 q30 0 44 24 M69 8 v-10"/></g>'+NO},
+ {n:'에너지를 절약하는 기능이 있는 제품 이용하기',b:0,m:'에너지를 절약하는 기능이 있는 제품을 이용해요. 센서 등은 사람이 다가올 때만 켜져 전기를 절약할 수 있어요.',ex:'사람이 있을 때만 켜지는 센서 등을 이용하면 전기를 절약할 수 있어!',s:'<rect width="160" height="100" fill="#3c4a5c"/><path d="M34 28 L20 96 h96 L62 28z" fill="#ffe680" opacity=".55"/><rect x="26" y="8" width="42" height="22" rx="5" fill="#e8eef1"/><circle cx="58" cy="25" r="5" fill="#e2573f"/><path d="M64 30 L112 74" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/><g fill="#f4e6cf"><ellipse cx="116" cy="84" rx="6" ry="10"/><ellipse cx="134" cy="74" rx="6" ry="10"/></g>'},
+ {n:'콘센트를 사용하지 않을 때 안전 덮개 꽂아 두기',b:1,m:'콘센트 주위에 먼지가 있으면 화재의 위험이 커져요. 사용하지 않을 때는 안전 덮개를 꽂아 둬요.',ex:'안 쓰는 콘센트에는 먼지가 쌓이지 않게 안전 덮개를 꽂아 두자!',s:'<rect width="160" height="100" fill="#eef1ee"/><rect x="18" y="16" width="112" height="56" rx="8" fill="#fff" stroke="#8a99a3" stroke-width="3"/><circle cx="46" cy="44" r="19" fill="#dfe6ea" stroke="#8a99a3" stroke-width="2"/><circle cx="39" cy="44" r="3" fill="#333"/><circle cx="53" cy="44" r="3" fill="#333"/><circle cx="100" cy="44" r="20" fill="#bfe3cd" stroke="#2f9a57" stroke-width="3"/><path d="M90 44 h20" stroke="#2f9a57" stroke-width="4"/><circle cx="136" cy="80" r="14" fill="#bfe3cd" stroke="#2f9a57" stroke-width="3"/><path d="M129 80 h14" stroke="#2f9a57" stroke-width="3"/>'},
+ {n:'쓰지 않을 때 전원을 끄거나 플러그 뽑기',b:0,m:'전기 기구를 사용하지 않을 때는 전원을 끄거나 플러그를 뽑아요.',ex:'사용하지 않는 전기 기구의 플러그를 뽑자!',s:'<rect width="160" height="100" fill="#f6efe2"/><rect x="16" y="18" width="50" height="62" rx="6" fill="#fff" stroke="#8a99a3" stroke-width="3"/><rect x="26" y="28" width="30" height="42" rx="3" fill="#e4eaed" stroke="#aab6c0" stroke-width="2"/><path d="M27 49 h28 v20 h-28z" fill="#c9d2d7"/><text x="41" y="44" text-anchor="middle" font-family="Jua" font-size="11" fill="#555">끔</text>'+OUT(98,36,.95)+'<path d="M132 74 q18 2 20 24" stroke="#444" stroke-width="6" fill="none"/><rect x="108" y="64" width="25" height="21" rx="6" fill="#444"/><path d="M108 70 h-9 M108 79 h-9" stroke="#8c98a3" stroke-width="4"/>'}];
+(function(){const seen=new Set();
+  $('#e5G').innerHTML=M.map((x,i)=>`<button class="e5-c" data-i="${i}" aria-label="조사한 그림 ${i+1}"><svg viewBox="0 0 160 100" aria-hidden="true">${x.s}</svg></button>`).join('');
+  $$('#e5G button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('#e5G button').forEach(x=>x.classList.toggle('sel',x===b));b.classList.add('seen');seen.add(i);$('#e5CN').textContent=seen.size;fb('#e5GFb',M[i].m,seen.size===8?true:'info');if(seen.size===8)doneNav('s2');});})();
+sortGame('e5Sort',M,['전기를 효율적으로 사용하는 방법','전기를 안전하게 사용하는 방법'],()=>doneNav('s3'),'모두 맞았어요! 전기를 절약하는 것뿐만 아니라 에너지 효율이 높은 제품을 쓰는 것도 효율적으로 사용하는 방법이에요.');
+{const d=needAll(3,'s4');pickOne('#e5Q1','','',null,()=>d(1));pickOne('#e5Q2','','',null,()=>d(2));pickOne('#e5Q3','','',null,()=>d(3));}
+
+/* 집 안에서 고칠 곳 찾기 */
+(function(){const plug=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-9" y="-8" width="18" height="16" rx="5" fill="#444"/></g>`;
+ const H=[
+  {x:110,y:58,r:40,q:'아무도 없는 방에 전등이 켜져 있어요.',o:[['전등을 꺼요',1,'빈방의 전등을 껐어요. 전기를 절약할 수 있어요.'],['더 밝은 전등으로 바꾸어요',0,'빈방이니 밝게 할 필요가 없어요.']],
+   s:ok=>`<path d="M110 22 v14" stroke="#555" stroke-width="4"/>${ok?'':'<path d="M84 60 L50 164 h120 L136 60z" fill="#ffe680" opacity=".6"/>'}<path d="M90 36 h40 l10 24 h-60z" fill="${ok?'#b9b3a4':'#ffd23f'}" stroke="#a77b2f" stroke-width="3"/>`},
+  {x:300,y:120,r:36,q:'충전할 기기가 없는데 충전기 플러그가 꽂혀 있어요.',o:[['그대로 꽂아 두어요',0,'꽂아 두기만 해도 전기가 쓰이는 제품이 많아요.'],['플러그의 머리 부분을 잡고 뽑아요',1,'쓰지 않는 플러그를 뽑아 낭비되는 전기를 줄였어요.']],
+   s:ok=>OUT(300,112,.95)+(ok?plug(262,154)+'<path d="M253 154 q-20 2 -26 6" stroke="#444" stroke-width="4" fill="none"/>':plug(300,112)+'<path d="M300 120 q0 36 -30 36 t-40 4" stroke="#444" stroke-width="4" fill="none"/>')},
+  {x:472,y:56,r:44,q:'여름인데 에어컨을 너무 차갑게 틀어 겉옷까지 꺼내 놓았어요.',o:[['적정 온도에 맞추어요',1,'여름철 실내 적정 온도는 26 ℃⁠예요. 냉난방기는 적정 온도를 유지하며 사용해요.'],['겉옷을 한 벌 더 입어요',0,'추울 만큼 차갑게 틀면 전기가 낭비돼요.']],
+   s:ok=>`<rect x="428" y="32" width="90" height="30" rx="6" fill="#fff" stroke="#8a99a3" stroke-width="3"/><path d="M436 54 h50" stroke="#c3cdd3" stroke-width="4"/><text x="500" y="54" text-anchor="middle" font-family="Jua" font-size="14" fill="${ok?'#1c6b3f':'#1c5fa8'}">${ok?26:18}℃</text><g stroke="#7fb9dd" stroke-width="3" fill="none"><path d="M446 68 q-4 8 0 14 M472 68 q-4 8 0 14"/>${ok?'':'<path d="M459 68 q-6 16 0 30 M486 68 q-6 16 0 30 M498 68 q-4 10 0 18"/>'}</g>${ok?'':'<path d="M548 112 l12 -6 h22 l12 6 l6 30 h-14 l-2 -14 v18 h-26 v-18 l-2 14 h-14z" fill="#5a7fae" stroke="#38567c" stroke-width="2"/>'}`},
+  {x:694,y:112,r:44,q:'콘센트 하나에 플러그가 한꺼번에 많이 꽂혀 있어요.',o:[['콘센트를 옷으로 덮어 두어요',0,'덮어 두면 더 위험해요. 꽂힌 플러그의 수를 줄여야 해요.'],['필요한 플러그만 꽂아요',1,'한꺼번에 꽂힌 플러그를 줄여 화재의 위험을 줄였어요.']],
+   s:ok=>OUT(712,104,.95)+(ok?plug(712,104)+'<path d="M712 112 q0 40 -30 50" stroke="#444" stroke-width="4" fill="none"/>':'<rect x="664" y="78" width="36" height="52" rx="5" fill="#fff" stroke="#8a99a3" stroke-width="3"/>'+[86,102,118].map(y=>plug(658,y)).join('')+plug(682,72)+'<g stroke="#444" stroke-width="4" fill="none"><path d="M650 86 q-22 4 -24 76 M650 102 q-14 6 -14 60 M650 118 q-6 10 -4 44 M682 64 q30 -18 60 20 q6 40 -4 78"/></g>')},
+  {x:66,y:252,r:54,q:'냉장고 문이 열려 있어요.',o:[['먹을 것을 고를 때까지 열어 두어요',0,'문이 열려 있는 동안 차가운 공기가 빠져나가요.'],['문을 바로 닫고 자주 여닫지 않아요',1,'문을 닫아 차가운 공기가 빠져나가지 않게 했어요.']],
+   s:ok=>`<rect x="44" y="196" width="64" height="124" rx="5" fill="#e8eef1" stroke="#6d8794" stroke-width="3"/>${ok?'<path d="M45 236 h62" stroke="#6d8794" stroke-width="3"/><path d="M98 210 v16 M98 246 v26" stroke="#6d8794" stroke-width="5"/>':'<rect x="50" y="202" width="52" height="112" fill="#fffbe0"/><path d="M50 238 h52 M50 274 h52" stroke="#9fb4be" stroke-width="3"/><rect x="58" y="220" width="8" height="16" fill="#7fc4e8"/><circle cx="84" cy="230" r="6" fill="#e2573f"/><rect x="60" y="258" width="26" height="14" fill="#6cc070"/><path d="M44 196 L14 206 v116 l30 -2z" fill="#d5e0e5" stroke="#6d8794" stroke-width="3"/><path d="M114 226 q8 -6 16 0 t16 0 M114 252 q8 -6 16 0 t16 0" stroke="#5aa9d6" stroke-width="3" fill="none"/>'}`},
+  {x:268,y:272,r:36,q:'오랫동안 쓰지 않은 콘센트에 먼지가 쌓였어요.',o:[['먼지를 치우고 안전 덮개를 꽂아요',1,'콘센트에 안전 덮개를 꽂았어요. 화재의 위험을 줄일 수 있어요. 먼지는 어른과 함께 치워요.'],['젖은 손으로 먼지를 닦아요',0,'물이 묻은 손으로 콘센트를 만지면 감전될 수 있어요.']],
+   s:ok=>OUT(268,270)+(ok?'<circle cx="268" cy="270" r="14" fill="#bfe3cd" stroke="#2f9a57" stroke-width="3"/><path d="M261 270 h14" stroke="#2f9a57" stroke-width="3"/>':'<g fill="#a8a194"><circle cx="254" cy="284" r="5"/><circle cx="262" cy="287" r="6"/><circle cx="272" cy="286" r="5"/><circle cx="281" cy="284" r="5"/><circle cx="257" cy="256" r="3"/><circle cx="280" cy="258" r="3"/></g>')},
+  {x:576,y:246,r:48,q:'물기가 많은 세면대 옆에서 머리 말리개를 쓰려고 해요.',o:[['물이 튀어도 괜찮으니 그대로 써요',0,'물기가 있는 곳에서 전기 기구를 쓰면 위험해요.'],['손을 닦고 물기가 없는 곳에서 써요',1,'손의 물기를 닦고 물기가 없는 곳에서 사용하기로 했어요.']],
+   s:ok=>`<g transform="translate(${ok?700:578} ${ok?236:240})"><path d="M-26 -16 h36 q16 2 16 14 q0 12 -16 14 h-36z" fill="#d7719a"/><path d="M-8 12 l4 30 h14 l2 -30z" fill="#b8557e"/><path d="M4 42 q4 18 -12 26" stroke="#444" stroke-width="4" fill="none"/></g>${ok?'<rect x="664" y="296" width="80" height="24" rx="3" fill="#c79a63"/>':'<ellipse cx="580" cy="280" rx="44" ry="6" fill="#7fb9dd" opacity=".8"/><g fill="#5b9fd6"><path d="M538 226 q-6 9 0 13 q6 -4 0 -13z M616 222 q-6 9 0 13 q6 -4 0 -13z M548 252 q-5 8 0 12 q5 -4 0 -12z M560 206 q-5 8 0 12 q5 -4 0 -12z"/></g>'}`}];
+ const done=new Set();let cur=null;
+ const base='<rect width="760" height="330" fill="#8d7b6a"/><rect x="6" y="18" width="368" height="148" fill="#f3e9d6"/><rect x="386" y="18" width="368" height="148" fill="#e9f0ea"/><rect x="6" y="178" width="368" height="146" fill="#fdf3dc"/><rect x="386" y="178" width="368" height="146" fill="#e2eff6"/>'
+  +'<g font-family="Jua" font-size="15" fill="#5a4c3e"><text x="16" y="38">빈방</text><text x="702" y="38">거실</text><text x="330" y="198">부엌</text><text x="702" y="198">화장실</text></g>'
+  +'<rect x="150" y="126" width="98" height="36" rx="4" fill="#9fb9d6"/><rect x="150" y="116" width="12" height="46" fill="#a77b4f"/><rect x="164" y="118" width="28" height="14" rx="5" fill="#fff"/>'
+  +'<path d="M524 126 h92 v36 h-92z M514 116 h14 v46 h-14z M612 116 h14 v46 h-14z" fill="#b39bd0"/><rect x="528" y="108" width="84" height="24" rx="6" fill="#a68cc7"/>'
+  +'<rect x="152" y="244" width="70" height="76" fill="#cda878"/><rect x="146" y="236" width="82" height="10" fill="#a77b4f"/><path d="M320 250 v70 M362 250 v70" stroke="#a77b4f" stroke-width="7"/><rect x="306" y="242" width="66" height="10" rx="3" fill="#c79a63"/>'
+  +'<rect x="430" y="280" width="196" height="12" fill="#fff" stroke="#8a99a3" stroke-width="2"/><rect x="444" y="292" width="168" height="30" fill="#cfdfe8"/><path d="M448 280 q4 -26 40 -26 t40 26z" fill="#fff" stroke="#8a99a3" stroke-width="2"/><path d="M488 254 v-14 h14" stroke="#8a99a3" stroke-width="6" fill="none"/><rect x="452" y="188" width="72" height="42" rx="4" fill="#cfe7f5" stroke="#8a99a3" stroke-width="3"/>';
+ const s=$('#e5House');s.innerHTML=base+H.map((h,i)=>`<g id="e5h${i}"></g>`).join('')+'<g id="e5Mk"></g><rect id="e5Bg" width="760" height="330" fill="transparent"/>'+H.map((h,i)=>`<circle class="hit" cx="${h.x}" cy="${h.y}" r="${h.r}" fill="transparent" data-i="${i}"/>`).join('');
+ const dr=i=>{$('#e5h'+i).innerHTML=H[i].s(done.has(i));};H.forEach((h,i)=>dr(i));
+ function mk(){$('#e5Mk').innerHTML=[...done].map(i=>`<g transform="translate(${H[i].x+H[i].r} ${H[i].y-H[i].r*.76})"><circle r="11" fill="#2f9a57"/><path d="M-5 0 l4 4 l7 -8" stroke="#fff" stroke-width="3.5" fill="none"/></g>`).join('')+(cur!=null&&!done.has(cur)?`<circle cx="${H[cur].x}" cy="${H[cur].y}" r="${H[cur].r}" fill="none" stroke="#e2573f" stroke-width="5"/>`:'');}
+ $('#e5Bg').onclick=()=>fb('#e5HFb','여기에는 고칠 것이 없어요. 전기를 사용하는 곳을 잘 살펴봐요.','info');
+ $$('#e5House .hit').forEach(c=>c.onclick=()=>{const i=+c.dataset.i,h=H[i];if(done.has(i)){fb('#e5HFb','이미 바르게 바꾼 곳이에요.','info');return;}cur=i;mk();fb('#e5HFb','','info');
+   $('#e5AskQ').textContent=h.q+' 어떻게 할까요?';$('#e5AskP').innerHTML=h.o.map(o=>`<button data-ok="${o[1]}">${o[0]}</button>`).join('');
+   $$('#e5AskP button').forEach((b,k)=>b.onclick=()=>{if(!h.o[k][1]){b.classList.add('wrong');fb('#e5HFb',h.o[k][2],false);return;}
+     done.add(i);dr(i);cur=null;mk();$('#e5HN').textContent=done.size;$('#e5AskP').innerHTML='';fb('#e5HFb',h.o[k][2],true);
+     if(done.size===7){$('#e5AskQ').textContent='일곱 곳을 모두 바르게 바꾸었어요! 우리 집에도 고칠 곳이 있는지 살펴봐요.';doneNav('s5');}else $('#e5AskQ').textContent='고칠 곳을 더 찾아 눌러요.';});});})();
+
+/* 표현하기 */
+const KN={play:'역할놀이',pic:'그림 그리기',txt:'과학 글쓰기'};
+const W={k:null,t:null,done:null};
+function work(o,who){const m=M[o.t],t=esc(o.x);
+  if(o.k==='play')return `<b>${who} · 역할놀이</b><div class="bu a"><b>친구 1</b> ${m.b?'전기를 안전하게 사용하려면 어떻게 해야 하지?':'전기를 절약하려면 어떻게 해야 하지?'}</div><div class="bu b"><b>친구 2</b> ${t}</div>`;
+  if(o.k==='pic')return `<b>${who} · 그림 그리기</b><svg viewBox="0 0 160 100" aria-hidden="true">${o.s||m.s}</svg><div style="text-align:center">${t}</div>`;
+  return `<b>${who} · 과학 글쓰기</b><div style="margin-top:4px"><b>제목: 전기를 ${m.b?'안전하게':'효율적으로'} 사용해요!</b><br>${t}</div>`;}
+$('#e5T').innerHTML=M.map((x,i)=>`<button data-i="${i}">${x.b?'안전':'효율'} · ${['등급 높은 제품','플러그 머리 잡기','LED등','젖은 손','여러 플러그','센서 등','안전 덮개','전원 끄기'][i]}</button>`).join('');
+let AUTO='';
+function pv(){if(!W.k||W.t==null)return;$('#e5Prev').innerHTML=work({k:W.k,t:W.t,x:$('#e5Txt').value.trim()||'…'},'우리 모둠');}
+function pickW(){const o=$('#e5DoneFb');o.textContent='';if(W.t==null)return;if(!$('#e5Txt').value.trim()||$('#e5Txt').value===AUTO){AUTO=M[W.t].ex;$('#e5Txt').value=AUTO;}pv();}
+$$('#e5K button').forEach(b=>b.onclick=()=>{W.k=b.dataset.k;$$('#e5K button').forEach(x=>x.classList.toggle('sel',x===b));pickW();});
+$$('#e5T button').forEach(b=>b.onclick=()=>{W.t=+b.dataset.i;$$('#e5T button').forEach(x=>x.classList.toggle('sel',x===b));pickW();});
+$('#e5Txt').oninput=pv;
+$('#e5Done').onclick=()=>{if(!W.k||W.t==null){fb('#e5DoneFb','① 표현할 방법과 ② 표현할 내용을 골라요.','info');return;}const t=$('#e5Txt').value.trim();if(t.length<8){fb('#e5DoneFb','알리고 싶은 말을 한 문장으로 써요.','info');return;}
+  W.done={k:W.k,t:W.t,x:t};gal();fb('#e5DoneFb',(t===AUTO?'예시 말로 완성했어요. 우리 모둠의 말로 바꾸어 써도 좋아요. ':'작품을 완성했어요! ')+'이어서 친구들의 작품도 봐요.',true);doneNav('s6');};
+const FAN='<rect width="160" height="100" fill="#e6f1f8"/><rect x="24" y="12" width="76" height="26" rx="5" fill="#fff" stroke="#8a99a3" stroke-width="3"/><text x="62" y="31" text-anchor="middle" font-family="Jua" font-size="16" fill="#1c6b3f">26 ℃</text><path d="M40 46 q-6 10 0 20 M62 46 q-6 10 0 20 M84 46 q-6 10 0 20" stroke="#7fb9dd" stroke-width="4" fill="none"/><circle cx="126" cy="50" r="20" fill="#fff" stroke="#4f98a8" stroke-width="3"/><g fill="#8ccbd8"><ellipse cx="126" cy="41" rx="5" ry="8"/><ellipse cx="126" cy="59" rx="5" ry="8"/><ellipse cx="117" cy="50" rx="8" ry="5"/><ellipse cx="135" cy="50" rx="8" ry="5"/></g><path d="M126 70 v16 M112 88 h28" stroke="#4f98a8" stroke-width="5"/>';
+function gal(){const L=[work({k:'txt',t:3,x:'물기가 있는 곳에서는 전기 기구를 사용하지 않아요. 플러그는 머리 부분을 잡고 뽑아요. 이 방법을 꼭 실천합시다.'},'2모둠'),work({k:'pic',t:0,x:'여름철 실내 적정 온도는 26 ℃⁠예요. 에어컨과 선풍기를 함께 사용해요.',s:FAN},'3모둠')];
+  $('#e5Gal').innerHTML=(W.done?`<div class="e5-w">${work(W.done,'우리 모둠')}</div>`:'<div class="e5-w">앞에서 작품을 완성하면 여기에 나타나요.</div>')+L.map(x=>`<div class="e5-w">${x}</div>`).join('');}
+gal();
+$('#e5CmtBtn').onclick=()=>{const t=$('#e5Cmt').value.trim();if(t.length<8){fb('#e5CmtFb','새롭게 알게 된 점이나 느낀 점을 한 문장으로 써요.','info');return;}
+  if(/바보|못했|못한|별로|싫어|최악|멍청/.test(t)){fb('#e5CmtFb','바르고 고운 말로 써요.',false);return;}fb('#e5CmtFb','잘 썼어요! 친구에게도 이야기해 줘요.',true);doneNav('s7');};
+
+/* 한눈에 쏙 */
+{const d=needAll(2,'s8');$('#blReveal').onclick=()=>{fb('#blFb','전기 기구의 올바른 사용 방법을 알고 전기 안전 수칙을 지켜요.',true);d(1);};pickOne('#e5Q8','','',null,()=>d(2));
+const on=[true,true];const T=$('#e5Tap');
+function tap(){const one=(x,i,n)=>`<circle cx="${x}" cy="124" r="25" fill="#e4eaed" stroke="#aab6c0" stroke-width="3"/><rect x="${x-13}" y="112" width="26" height="24" rx="6" fill="#444"/><path d="M${x} 112 q${i?14:-14} -20 0 -40" stroke="#444" stroke-width="5" fill="none"/><g class="hit" data-i="${i}"><rect x="${x+(i?32:-66)}" y="106" width="34" height="36" rx="6" fill="${on[i]?'#e2573f':'#8b8f94'}" stroke="#555" stroke-width="2"/><text x="${x+(i?49:-49)}" y="130" text-anchor="middle" font-family="Jua" font-size="15" fill="#fff">${on[i]?'켬':'끔'}</text></g><text x="${x}" y="20" text-anchor="middle" font-family="Jua" font-size="15" fill="#33424c">${n}</text>`;
+  T.innerHTML='<rect width="340" height="170" rx="10" fill="#f3efe6"/><rect x="26" y="92" width="288" height="66" rx="14" fill="#fff" stroke="#8a99a3" stroke-width="3"/>'
+   +one(106,0,on[0]?'선풍기(쓰는 중)':'선풍기(꺼짐)')+one(236,1,'충전기(안 씀)')
+   +`<circle cx="106" cy="50" r="21" fill="#fff" stroke="#4f98a8" stroke-width="3"/><g fill="#8ccbd8" transform="rotate(${on[0]?20:0} 106 50)"><ellipse cx="106" cy="40" rx="5" ry="8"/><ellipse cx="106" cy="60" rx="5" ry="8"/><ellipse cx="96" cy="50" rx="8" ry="5"/><ellipse cx="116" cy="50" rx="8" ry="5"/></g><rect x="220" y="36" width="32" height="38" rx="6" fill="#5a6570"/><circle cx="236" cy="46" r="4" fill="${on[1]?'#ffd23f':'#333'}"/>`;
+  $$('.hit',T).forEach(g=>g.onclick=()=>{const i=+g.dataset.i;on[i]=!on[i];tap();});}
+tap();}
+
+/* 형성 평가 */
+{const d=needAll(2,'s9');const Q=[['전선을 잡고 플러그를 뽑는다.',0,'전선이 아니라 플러그의 머리 부분을 잡고 뽑아요.'],['젖은 손으로 전기 제품을 만지지 않는다.',1,'젖은 손으로 만지면 감전될 수 있어요.'],['콘센트 주위에 타기 쉬운 물질이 있으면 치운다.',1,'타기 쉬운 물질을 치우면 화재를 예방할 수 있어요.'],['하나의 콘센트에 여러 개의 플러그를 한꺼번에 꽂아 사용한다.',0,'한꺼번에 많이 꽂으면 화재의 위험이 커져요.']];const ok=new Set();
+$('#e5Ox').innerHTML=Q.map((q,i)=>`<tr><td>(${i+1}) ${q[0]}</td><td><button data-q="${i}" data-v="1" aria-label="맞음">○</button> <button data-q="${i}" data-v="0" aria-label="아님">×</button></td></tr>`).join('');
+$$('#e5Ox button').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,r=+b.dataset.v===Q[i][1];$$(`#e5Ox button[data-q="${i}"]`).forEach(x=>x.classList.remove('right','wrong'));b.classList.add(r?'right':'wrong');if(r)ok.add(i);else ok.delete(i);
+  if(ok.size===4){fb('#e5OxFb','네 문제를 모두 맞혔어요! '+Q[i][2],true);d(1);}else fb('#e5OxFb',`(${i+1}) `+(r?'맞아요! ':'다시 생각해 봐요. ')+Q[i][2],r);});
+const K=[[/등급/,'에너지 소비 효율 등급이 높은 제품 사용하기'],[/플러그[^.]*(뽑|빼)|끄|끈|꺼|끕|차단/,'쓰지 않을 때 끄거나 뽑기'],[/LED|엘이디/i,'LED등 이용하기'],[/센서|절약하는\s*기능/,'에너지를 절약하는 기능이 있는 제품 이용하기'],[/적정\s*온도|26/,'적정 온도 유지하기'],[/냉장고/,'냉장고 문을 자주 여닫지 않기'],[/에어컨[^.]*선풍기|선풍기[^.]*(함께|같이)/,'에어컨과 선풍기 함께 사용하기'],[/버튼|멀티탭/,'버튼으로 전기 차단하기']];
+$('#e5F2Btn').onclick=()=>{const t=$('#e5F2').value.trim();if(!t){fb('#e5F2Fb','먼저 답을 써 보세요.','info');return;}const u=t.split(/[.,!\n]|그리고/).filter(q=>!/머리\s*부분|젖은|물기|덮개|한꺼번에|여러\s*개|전선|먼지/.test(q)).join('.'),h=K.filter(x=>x[0].test(u)).map(x=>x[1]);
+  if(h.length>=2){fb('#e5F2Fb','잘 썼어요! 찾은 방법: '+h.join(', ')+'. 예시 답: 사용하지 않는 전기 기구의 플러그를 뽑아요. 에너지 소비 효율 등급이 높은 전기 기구를 사용해요.',true);d(2);}
+  else if(h.length)fb('#e5F2Fb',`찾은 방법: ${h[0]}. 한 가지를 더 써요.`,'info');
+  else fb('#e5F2Fb',/젖은|물기|머리\s*부분|덮개|한꺼번에|여러\s*개|전선|먼지/.test(t)?'그것은 전기를 안전하게 사용하는 방법이에요. 낭비되는 전기를 줄이는 방법을 써요.':'낭비되는 전기를 줄이는 방법을 떠올려 써요.','info');};}
+
+faces('s10','잘했어요! 다음 시간에는 전기 사용 생활 규칙을 만들고 직접 실천해요.','어려웠던 부분은 ‘조사해요’와 ‘고칠 곳 찾기’를 다시 해 봐요.');
+</script>

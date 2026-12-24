@@ -22,6 +22,7 @@ GRADE = int(re.search(r'grade(\d)', B).group(1))
 UNITS = UNITS_BY[1]
 
 ICON = {
+    'moon': '<svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><path d="M52 12 A32 32 0 1 0 74 58 A26 26 0 0 1 52 12z" fill="#ffe08a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M66 20 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#fff"/></svg>',
     'magnet': '<svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><path d="M20 18 v28 a23 23 0 0 0 46 0 v-28 h-14 v28 a9 9 0 0 1 -18 0 v-28 z" fill="#e2573f" stroke="#fff" stroke-width="3"/><rect x="20" y="12" width="14" height="10" fill="#dfe7ee" stroke="#fff" stroke-width="3"/><rect x="52" y="12" width="14" height="10" fill="#dfe7ee" stroke="#fff" stroke-width="3"/></svg>',
     'drop': '<svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><path d="M43 10 C30 30 20 42 20 54 a23 23 0 0 0 46 0 C66 42 56 30 43 10z" fill="#6ec3f0" stroke="#fff" stroke-width="3"/><path d="M33 56 a10 10 0 0 0 10 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
     'volcano': '<svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><path d="M8 74 L32 34 h22 L78 74z" fill="#a0673a" stroke="#fff" stroke-width="3"/><path d="M32 34 q11 8 22 0" fill="#e2573f"/><circle cx="36" cy="20" r="7" fill="#c9d3da"/><circle cx="48" cy="14" r="9" fill="#c9d3da"/></svg>',

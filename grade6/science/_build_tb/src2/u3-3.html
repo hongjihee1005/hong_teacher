@@ -1,0 +1,358 @@
+<!--
+title: 전자석의 성질이 궁금해!
+unit: 3
+lesson: 4~5
+total: 12
+goal: 전자석을 만들 수 있어요.<br>전자석의 성질을 영구 자석의 성질과 비교하여 탐색할 수 있어요.
+pages: 「과학」 64~67쪽 · 「실험관찰」 40~43쪽 · 지도서 284~297쪽
+blanks: [{"btn":"blReveal","ans":{"bl1":"전","bl2":"기"}}]
+-->
+<style>
+/* 2학기 3단원 전기의 이용 · 2~5차시 공통 */
+[hidden]{display:none!important}
+.e3-lab{border:3px solid var(--navy);border-radius:clamp(12px,1.4vw,22px);background:#fffdf8;overflow:hidden}
+.e3-lab svg{display:block;width:min(100%,calc(var(--h,40vh)*var(--ar,2)));height:auto;max-height:none!important;margin:0 auto}
+.e3-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:4px 10px 10px}
+.e3-ctl button{font-size:.95rem;min-height:2.4rem;padding:.2em .9em}
+.e3-ctl button[disabled]{opacity:.45;cursor:default}
+.e3-ctl .jua{font-size:.95rem;color:#15313d}
+.e3-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,16px);align-items:stretch}
+.e3-two>*{min-width:0}
+.e3-tt{font-family:"Jua",sans-serif;text-align:center;font-size:1rem;margin:0;padding:6px 8px 0;color:#15313d}
+.e3-q{font-family:"Jua",sans-serif;font-size:1.05rem;margin:10px 0 6px}
+.e3-rows{display:grid;gap:6px;margin-top:8px}
+.e3-r{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:4px 2px;border-bottom:2px dashed var(--line)}
+.e3-r .q{flex:1 1 12em;font-family:"Jua",sans-serif;font-size:.98rem;line-height:1.35}
+.e3-r .bs{display:flex;flex-wrap:wrap;gap:6px}
+.e3-r button{font-size:.92rem;min-height:2.3rem;padding:.15em .8em;border-width:2px}
+.e3-r.ok button:not(.right){opacity:.4}
+.e3-mt{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:8px 14px}
+.e3-mt .col{display:flex;flex-direction:column;gap:8px}
+.e3-mt button{text-align:left;flex:1 1 auto}
+.e3-note{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+.e3-def{border:2px solid var(--line);border-radius:14px;padding:8px 14px;margin:8px 0 0;background:var(--paper)}
+.sg-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:3rem;padding:6px;border:2px dashed var(--line);border-radius:12px}
+.sg-bins{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;margin-top:8px}
+.sg-bin{border:3px solid var(--navy);border-radius:14px;padding:6px 8px;min-height:5rem;cursor:pointer;background:var(--paper)}
+.sg-bin>b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:.98rem}
+.sg-in{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sg-card{font-size:.9rem;min-height:2.3rem;padding:.15em .8em;border-width:2px}
+.e3-hot{cursor:pointer}
+.e3-hot:focus-visible{outline:none}
+.e3-hot:focus-visible .hl{stroke:#ffc93c;stroke-width:5}
+@keyframes e3flow{to{stroke-dashoffset:-36}}
+.e3-flow{animation:e3flow .8s linear infinite}
+@keyframes e3spin{to{transform:rotate(360deg)}}
+.e3-fan{transform-box:fill-box;transform-origin:center}
+.e3-fan.v1{animation:e3spin 1.5s linear infinite}
+.e3-fan.v2{animation:e3spin .5s linear infinite}
+@media (max-width:640px){.e3-two.st,.sg-bins,.e3-mt{grid-template-columns:1fr}}
+/* 그림 | 고르기 나란히 */
+.e3-side{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(10px,1.2vw,20px);align-items:center}
+.e3-side>*{min-width:0}
+.e3-side .fb{margin-top:8px}
+@media (max-width:760px){.e3-side{grid-template-columns:1fr}}
+.e3-side .e3-r .q{flex-basis:8.5em}
+.f3-num{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dashed var(--line)}
+.f3-num label{font-family:"Jua",sans-serif;font-size:1rem;flex:1 1 9em}
+.f3-num input{font:inherit;font-size:1.15rem;width:4.4rem;padding:.2em .4em;text-align:center;border:3px solid var(--sky);border-radius:10px;background:var(--paper);color:var(--ink)}
+.f3-num input.ok{border-color:var(--good);background:#dcf5e5;color:#0d5a31}
+.f3-num button{font-size:.92rem;min-height:2.3rem;padding:.15em .8em}
+.f3-ms{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.f3-ms li{border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.f3-ms li.ok{border-color:var(--good);background:#dcf5e5;color:#0d5a31}
+.f3-wd{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+.f3-wd input{flex:1 1 auto;max-width:28rem;min-width:0;accent-color:var(--navy);height:2rem}
+.f3-tb{width:100%;border-collapse:collapse;margin-top:6px}
+.f3-tb th,.f3-tb td{border:2px solid var(--line);padding:6px 8px;text-align:center;font-size:.95rem}
+</style>
+
+<section id="s1" data-nav="도입">
+  <span class="stage">도입 · 「과학」 64쪽</span>
+  <h2>자석의 성질을 가질 수 있는 것은 무엇일까요?</h2>
+  <div class="e3-lab"><svg id="f3T" style="--h:26vh;--ar:3.1" viewBox="0 0 640 206" role="img" aria-label="털실, 고무줄, 전선을 감은 것"></svg></div>
+  <div class="pick" id="p1" data-glue="1" style="grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-top:8px">
+    <button data-a="0" data-m="털실은 전기가 잘 흐르지 않아요. 전기가 흐를 수 있는 것을 찾아봐요.">털실</button>
+    <button data-a="0" data-m="고무줄은 전기가 잘 흐르지 않아요. 전기가 흐를 수 있는 것을 찾아봐요.">고무줄</button>
+    <button data-a="1" data-m="좋은 생각이에요! 전선에 전기가 흐르면 자석의 성질을 가질 수 있어요. 직접 만들어 확인해 봐요.">전선</button>
+  </div>
+  <div class="fb"></div>
+  <p class="e3-def" id="f3D" data-glue="1" hidden><b>영구 자석</b>: 막대자석과 같이 항상 자석의 성질이 나타나는 자석<br><b>전자석</b>: 전기가 흐를 때만 자석의 성질이 나타나는 자석</p>
+</section>
+
+<section id="s2" data-nav="전자석 만들기">
+  <span class="stage">실험해요 1 · 전자석 만들기 · 「실험관찰」 40쪽</span>
+  <h2>둥근 머리 볼트와 에나멜선으로 전자석을 만들어요</h2>
+  <div class="e3-lab"><svg id="f3K" style="--h:32vh;--ar:2.7" viewBox="0 0 640 236" role="img" aria-label="전자석을 만드는 모습"></svg>
+    <div class="e3-ctl" id="f3K1"><button class="main">① 볼트에 종이를 감고 셀로판테이프로 붙이기</button></div>
+    <div class="e3-ctl" id="f3K2" hidden><div class="f3-wd"><span class="jua">② 에나멜선 감기</span><input type="range" min="0" max="100" value="0" step="5" aria-label="에나멜선을 감은 횟수"><span class="jua"><span id="f3Kn">0</span>번</span></div></div>
+    <div class="e3-ctl" id="f3K3" hidden><span class="jua">③ 사포로 어디를 문지를까요?</span><button data-k="m">가운데 부분</button><button data-k="e">양쪽 끝부분</button><button data-k="a">감은 부분 모두</button></div></div>
+  <div class="fb" id="f3Kf"></div>
+  <div id="f3Kq" hidden data-glue="1">
+    <p class="e3-q">에나멜선의 양쪽 끝부분을 사포로 문지르는 까닭은 무엇일까요?</p>
+    <div class="pick" id="p2">
+      <button data-a="1" data-m="맞아요! 에나멜선은 구리 선에 전기가 잘 흐르지 않는 물질을 얇게 입힌 전선이에요. 전기 회로와 이을 끝부분만 벗겨요.">겉에 입힌, 전기가 잘 흐르지 않는 물질을 벗기려고</button>
+      <button data-a="0" data-m="에나멜선의 겉에는 무엇이 입혀져 있을까요? 집게가 구리 선에 닿아야 전기가 흘러요.">에나멜선을 더 반짝이게 하려고</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+  <p class="tip">⚠️ 볼트나 에나멜선의 날카로운 부분에 찔리지 않게 조심해요. 사포로 문지를 때 손을 다치지 않게 주의해요. 에나멜선은 양쪽 끝을 5 cm 정도 남기고 감아요.</p>
+</section>
+
+<section id="s3" data-nav="전기가 흐를 때">
+  <span class="stage">실험해요 1 · 전기 회로에 연결하기 · 「실험관찰」 40쪽</span>
+  <h2>스위치를 닫기 전과 닫은 뒤를 비교해요</h2>
+  <div class="e3-side" data-glue="1">
+    <div class="e3-lab"><svg id="f3A" style="--h:44vh;--ar:2.13" viewBox="0 0 700 328" role="img" aria-label="전자석의 끝부분을 둥근 철 고리에 가까이 한 전기 회로"></svg>
+      <div class="e3-ctl"><button class="main" id="f3Ab">스위치 닫기</button></div></div>
+    <div><div id="f3Ar"></div><div class="fb"></div></div>
+  </div>
+  <p class="tip">⚠️ 젖은 손으로 실험하지 않아요. 스위치를 오래 닫고 있으면 전자석이 뜨거워지므로 필요할 때만 닫아요.</p>
+</section>
+
+<section id="s4" data-nav="전지의 개수">
+  <span class="stage">실험해요 2 · 전자석의 세기 · 「실험관찰」 41쪽</span>
+  <h2>전지의 개수를 바꾸며 철 고리의 개수를 세어요</h2>
+  <div class="e3-side" data-glue="1">
+    <div class="e3-lab"><svg id="f3B" style="--h:44vh;--ar:2.13" viewBox="0 0 700 328" role="img" aria-label="전자석의 한쪽 끝부분과 둥근 철 고리"></svg>
+      <div class="e3-ctl"><button data-n="1" class="sel">전지 한 개</button><button data-n="2">전지 두 개</button><button class="main" id="f3Bb">스위치 닫기</button></div></div>
+    <div><p class="e3-q" style="margin-top:0">전자석의 한쪽 끝부분에 붙은 둥근 철 고리의 개수를 세어 써요.</p>
+      <div class="f3-num"><label for="f3N1">전지 한 개를 연결했을 때</label><input id="f3N1" type="text" inputmode="numeric" maxlength="2" autocomplete="off"><span>개</span><button>확인</button></div>
+      <div class="f3-num"><label for="f3N2">전지 두 개를 직렬연결했을 때</label><input id="f3N2" type="text" inputmode="numeric" maxlength="2" autocomplete="off"><span>개</span><button>확인</button></div>
+      <div class="fb" id="f3Bf"></div>
+      <div id="f3Bq" hidden><div id="f3Br"></div><div class="fb"></div></div></div>
+  </div>
+  <p class="tip">⚠️ 전지의 개수나 방향을 바꿀 때는 스위치를 먼저 열어요. 전자석으로 위험한 장난을 치지 않아요.</p>
+</section>
+
+<section id="s5" data-nav="전지의 방향">
+  <span class="stage">실험해요 2 · 전자석의 극 · 「실험관찰」 42쪽</span>
+  <h2>전지의 방향을 바꾸며 나침반 바늘을 관찰해요</h2>
+  <div class="e3-side" data-glue="1">
+    <div class="e3-lab"><svg id="f3C" style="--h:44vh;--ar:2.33" viewBox="0 0 700 300" role="img" aria-label="전자석의 양쪽 끝에 나침반을 놓은 전기 회로"></svg>
+      <div class="e3-ctl"><button id="f3Cd">전지의 방향 바꾸기</button><button class="main" id="f3Cb">스위치 닫기</button></div></div>
+    <div><p class="e3-q" style="margin-top:0">나침반 바늘로 전자석의 극을 찾아요.</p><div id="f3Cr"></div><div class="fb" id="f3Cf"></div></div>
+  </div>
+  <p class="tip" data-glue="1">💡 나침반 바늘도 자석이에요. 빨간색 바늘(N극)은 전자석의 S극 쪽으로 끌려가요. 바늘이 완전히 멈춘 뒤에 살펴봐요.</p>
+</section>
+
+<section id="s6" data-nav="비교해요">
+  <span class="stage">정리해요 · 「과학」 65~66쪽 · 「실험관찰」 42쪽</span>
+  <h2>전자석과 영구 자석의 성질을 비교해요</h2>
+  <p>카드를 누르고 알맞은 칸을 눌러 넣어요.</p>
+  <div id="f3S" data-glue="1"></div>
+</section>
+
+<section id="s7" data-nav="체험 더하기">
+  <span class="stage">체험 더하기 · 「과학」 67쪽</span>
+  <h2>전자석의 성질을 마음껏 알아봐요</h2>
+  <div class="e3-side" data-glue="1">
+    <div class="e3-lab"><svg id="f3F" style="--h:44vh;--ar:2.13" viewBox="0 0 700 328" role="img" aria-label="전지의 개수와 방향을 바꿀 수 있는 전자석 가상 실험"></svg>
+      <div class="e3-ctl"><button id="f3Fn">전지 두 개로</button><button id="f3Fd">전지의 방향 바꾸기</button><button class="main" id="f3Fb">스위치 닫기</button></div></div>
+    <div><p class="e3-q" style="margin-top:0">미션을 해결해 봐요. <span id="f3Fc">0/3</span></p>
+      <ul class="f3-ms" id="f3Fm"><li>① 전자석에 둥근 철 고리를 더 많이 붙여요.</li><li>② 전자석의 왼쪽 끝을 S극으로 만들어요.</li><li>③ 붙어 있던 철 고리를 떨어뜨려요.</li></ul>
+      <div class="fb" id="f3Ff"></div></div>
+  </div>
+  <p class="e3-note" data-glue="1">전지의 (+)극에 이은 쪽이 늘 N극인 것은 아니에요. 에나멜선을 감은 방향이 반대이면 극도 반대가 돼요.</p>
+</section>
+
+<section id="s8" data-nav="한눈에 쏙">
+  <span class="stage">정리 · 「과학」 66쪽</span>
+  <h2>한눈에 쏙 생각이 쑥</h2>
+  <p class="jua" style="font-size:1.1rem">1. 전자석은 <span class="blank"><span id="bl1">ㅈ</span><span id="bl2">ㄱ</span></span>이/가 흐를 때만 자석의 성질이 나타납니다.</p>
+  <div class="row"><button class="main" id="blReveal">정답 확인</button></div>
+  <div class="fb" id="blFb"></div>
+  <div id="f3Q8" hidden>
+    <p class="e3-q">2. 세기가 아주 센 전자석을 만들 수 있는 방법은 무엇일까요?</p>
+    <div class="pick" id="p8">
+      <button data-a="0" data-m="전지의 방향을 바꾸면 전자석의 무엇이 달라졌나요? 세기를 바꾼 실험을 떠올려 봐요.">전자석에 연결한 전지의 방향을 바꿔요</button>
+      <button data-a="1" data-m="맞아요! 전지를 직렬로 많이 연결하면 전자석의 세기가 세져요.">전자석에 전지를 직렬로 많이 연결해요</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<section id="s9" data-nav="형성 평가">
+  <span class="stage">형성 평가</span>
+  <h2>확인해 봐요</h2>
+  <p class="e3-q jua" style="margin-top:0">1. 전자석에 관한 설명으로 옳은 것에 ○, 옳지 않은 것에 <span style="white-space:nowrap">×를 골라요.</span></p>
+  <div id="f3O" data-glue="1"></div>
+  <div class="fb"></div>
+  <p class="e3-q jua">2. ✏️ 서술형: 바닥에 떨어진 납작못을 모으려고 해요. 에나멜선, 전지, 전지 끼우개, 집게 달린 전선, 철못, 사포, 종이로 할 수 있는 방법을 써요.</p>
+  <textarea id="f3E" rows="3" data-glue="1" placeholder="예: 철못에 종이를 감고 …"></textarea>
+  <div class="row" style="margin-top:8px" data-glue="1"><button class="main" id="f3Eb">내 답 살펴보기</button></div>
+  <div class="fb" id="f3Ef"></div>
+</section>
+
+<section id="s10" data-nav="스스로 평가">
+  <span class="stage">평가하기 · 「실험관찰」 43쪽</span>
+  <h2>오늘 공부를 되돌아봐요</h2>
+  <table>
+    <tr><td>전자석을 만드는 방법을 알고, 전자석의 성질을 설명할 수 있어요.</td><td class="face" data-r="0"></td></tr>
+    <tr><td>전자석의 성질을 영구 자석의 성질과 비교할 수 있어요.</td><td class="face" data-r="1"></td></tr>
+    <tr><td>전자석의 성질을 탐색하는 활동에 흥미를 가지고 참여했어요.</td><td class="face" data-r="2"></td></tr>
+  </table>
+  <div class="fb" id="selfFb"></div>
+</section>
+
+<script>
+/* ===== 공통 도우미 ===== */
+function needAll(n,sec){const s=new Set();return k=>{s.add(k);if(s.size>=n)doneNav(sec);};}
+/* 줄마다 고르기: rows('#id',[{q,o:[보기],a:정답 번호,m:틀렸을 때}],끝나면,끝 글) */
+function rows(id,list,done,msg){const R=$(id),out=R.nextElementSibling;R.classList.add('e3-rows');R.innerHTML='';let n=0;
+  list.forEach(it=>{const d=document.createElement('div');d.className='e3-r';d.innerHTML='<span class="q">'+it.q+'</span><span class="bs"></span>';
+    it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.dataset.i=i;b.onclick=()=>{if(d.classList.contains('ok'))return;$$('button',d).forEach(x=>x.classList.remove('wrong'));
+      if(i===it.a){b.classList.add('right');d.classList.add('ok');n++;if(n===list.length){fb(out,msg,true);if(done)done();}else fb(out,it.y||'맞아요!',true);}
+      else{b.classList.add('wrong');fb(out,(Array.isArray(it.m)?it.m[i]:it.m)||'다시 살펴봐요.',false);}};d.lastChild.appendChild(b);});R.appendChild(d);});}
+/* 짝 잇기 */
+function matchGame(id,pairs,ord,done,msg){const R=$(id),out=R.nextElementSibling;R.classList.add('e3-mt');R.innerHTML='<div class="col"></div><div class="col"></div>';const [L,Q]=R.children;let a=null,n=0;
+  pairs.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>{if(b.classList.contains('right'))return;a=i;$$('button',L).forEach(x=>x.classList.toggle('sel',x===b));};L.appendChild(b);});
+  ord.forEach(i=>{const b=document.createElement('button');b.textContent=pairs[i][1];b.dataset.k=i;b.onclick=()=>{if(b.classList.contains('right'))return;if(a===null){fb(out,'왼쪽 이름을 먼저 눌러요.','info');return;}
+    if(a===i){b.classList.add('right');L.children[i].classList.remove('sel');L.children[i].classList.add('right');b.textContent=pairs[i][0]+' — '+pairs[i][1];a=null;n++;if(n===pairs.length){fb(out,msg,true);if(done)done();}else fb(out,'짝을 찾았어요!',true);}
+    else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);fb(out,'짝이 아니에요. 그림을 다시 살펴봐요.',false);}};Q.appendChild(b);});}
+/* 카드 나누기 */
+function sortGame(id,items,bins,done,msg){const R=$(id);let sel=null;
+  R.innerHTML=`<div class="sg-pool"></div><div class="sg-bins" style="--n:${bins.length}">${bins.map((b,i)=>`<div class="sg-bin" data-i="${i}" role="button" tabindex="0"><b>${b}</b><div class="sg-in"></div></div>`).join('')}</div><div class="row" style="margin-top:6px"><button class="main sg-chk">확인하기</button></div><div class="fb"></div>`;
+  const pool=R.querySelector('.sg-pool');
+  items.forEach((it,k)=>{const c=document.createElement('button');c.className='sg-card';c.textContent=it.n;c.dataset.k=k;
+    c.onclick=()=>{if(c.classList.contains('right'))return;sel=sel===c?null:c;R.querySelectorAll('.sg-card').forEach(x=>x.classList.toggle('sel',x===sel));};pool.appendChild(c);});
+  pool.onclick=e=>{if(sel&&!e.target.closest('.sg-card')){pool.appendChild(sel);sel.classList.remove('sel');sel=null;}};
+  R.querySelectorAll('.sg-bin').forEach(b=>{const put=()=>{b.querySelector('.sg-in').appendChild(sel);sel.classList.remove('sel','wrong');sel=null;};
+    b.onclick=e=>{if(!sel||e.target.closest('.sg-card'))return;put();};b.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===b&&sel){e.preventDefault();put();}};});
+  R.querySelector('.sg-chk').onclick=()=>{const out=R.querySelector('.fb');if(pool.querySelector('.sg-card')){fb(out,'아직 넣지 않은 카드가 있어요. 카드를 누르고 칸을 눌러요.','info');return;}let bad=0;
+    R.querySelectorAll('.sg-bin').forEach(b=>b.querySelectorAll('.sg-card').forEach(c=>{const ok=items[c.dataset.k].b==b.dataset.i;c.classList.toggle('right',ok);
+      if(!ok){bad++;c.classList.add('wrong');setTimeout(()=>{c.classList.remove('wrong');pool.appendChild(c);},700);}}));
+    if(bad)fb(out,`${bad}개가 알맞은 칸에 있지 않아요. 다시 넣어 봐요.`,false);else{fb(out,msg,true);if(done)done();}};}
+/* 그림 속 누르는 곳 */
+function hots(svg,fn){$$('.e3-hot',svg).forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.onclick=()=>fn(g.dataset.k,g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(g.dataset.k,g);}};});}
+
+/* ===== 전기 부품 그림 ===== */
+const RED='#d8342b',BLK='#2b2f33',MET='#c3cad0',METS='#6f7a83';
+const tx=(x,y,t,s,c,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-family="Jua" font-size="${s||16}" fill="${c||'#15313d'}">${t}</text>`;
+function clipA(x,y,a,c){return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-4 -3 L13 -6 L13 6 L-4 3z" fill="${MET}" stroke="${METS}" stroke-width="1.2"/><path d="M10 -8 L30 -5.5 L40 -2.5 L40 2.5 L30 5.5 L10 8z" fill="${c}" stroke="#00000055"/></g>`;}
+/* 전선: 집게가 무는 점 p[x,y,각도] → q, k는 휘는 정도, on이면 전기가 흐르는 모습 */
+function wire(p,q,c,k,on,rev){const r=Math.PI/180,kk=k||[90,90],P=(t,d)=>[t[0]+d*Math.cos(t[2]*r),t[1]+d*Math.sin(t[2]*r)];
+  const a=P(p,39),b=P(q,39),c1=p[3]||P(p,39+kk[0]),c2=q[3]||P(q,39+kk[1]),f=v=>v.map(n=>n.toFixed(1)).join(' ');const d=`M${f(a)} C${f(c1)} ${f(c2)} ${f(b)}`;
+  const d2=rev?`M${f(b)} C${f(c2)} ${f(c1)} ${f(a)}`:d;
+  return `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`+(on?`<path class="e3-flow" d="${d2}" fill="none" stroke="#ffd23f" stroke-width="3.2" stroke-dasharray="8 10" stroke-linecap="round"/>`:'')+clipA(p[0],p[1],p[2],c)+clipA(q[0],q[1],q[2],c);}
+/* 전지 + 끼우개. fl[i]=0이면 (+)극이 왼쪽, 1이면 오른쪽. 무는 점은 양쪽 끝 금속 */
+function cell(x,y,fl){const p=`<rect x="6" y="-15" width="48" height="30" rx="3" fill="#d9dee2" stroke="#8a949c"/><rect x="-50" y="-15" width="56" height="30" rx="3" fill="#33383d"/><rect x="-57" y="-6" width="8" height="12" rx="2" fill="${MET}" stroke="${METS}"/>`;
+  return `<g transform="translate(${x} ${y})"><g${fl?' transform="rotate(180)"':''}>${p}</g>${tx(fl?30:-30,8,'+',24,'#fff')}${tx(fl?-32:32,8,'−',24,'#15313d')}</g>`;}
+function batt(x,y,fl){const n=fl.length,w=130*n;let h='';
+  h+=`<rect x="${x-w/2-9}" y="${y-8}" width="14" height="16" rx="2" fill="${MET}" stroke="${METS}"/><rect x="${x+w/2-5}" y="${y-8}" width="14" height="16" rx="2" fill="${MET}" stroke="${METS}"/>`;
+  fl.forEach((f,i)=>{const cx=x-w/2+65+130*i;h+=`<rect x="${cx-64}" y="${y-25}" width="128" height="50" rx="7" fill="#2f62c4" stroke="#1d4390" stroke-width="2"/><rect x="${cx-59}" y="${y-18}" width="118" height="36" rx="4" fill="#234d9f"/>`;
+    if(i)h+=`<rect x="${cx-73}" y="${y-7}" width="16" height="14" rx="2" fill="${MET}" stroke="${METS}"/>`;h+=cell(cx,y,f);});return h;}
+const bL=(x,y,n)=>[x-65*n-7,y],bR=(x,y,n)=>[x+65*n+7,y];
+/* 전구 + 전구 끼우개. 무는 점 (x±52, y-14) */
+function bulb(x,y,lv){let h='';
+  if(lv){const r=lv===2?66:36;h+=`<circle cx="${x}" cy="${y-52}" r="${r}" fill="#ffe14d" opacity="${lv===2?.38:.3}"/><circle cx="${x}" cy="${y-52}" r="${r*.72}" fill="#ffe14d" opacity="${lv===2?.6:.35}"/>`;
+    if(lv===2)for(let i=0;i<9;i++){const a=(180+i*22.5)*Math.PI/180;h+=`<path d="M${x+70*Math.cos(a)} ${y-52+70*Math.sin(a)} L${x+86*Math.cos(a)} ${y-52+86*Math.sin(a)}" stroke="#f0b400" stroke-width="4" stroke-linecap="round"/>`;}}
+  h+=`<rect x="${x-76}" y="${y}" width="152" height="24" rx="8" fill="#cfd8de" stroke="#8a98a2" stroke-width="2"/>`;
+  [-1,1].forEach(s=>{h+=`<path d="M${x+s*14} ${y-3} H${x+s*56} V${y-24} H${x+s*48} V${y-8}" fill="${MET}" stroke="${METS}" stroke-width="1.5"/>`;});
+  h+=`<rect x="${x-13}" y="${y-30}" width="26" height="30" rx="3" fill="#d8b45a" stroke="#8f6f22" stroke-width="1.5"/><path d="M${x-13} ${y-22} h26 M${x-13} ${y-14} h26 M${x-13} ${y-7} h26" stroke="#8f6f22"/>`;
+  h+=`<path d="M${x-10} ${y-30} C${x-12} ${y-40} ${x-24} ${y-42} ${x-24} ${y-56} a24 24 0 0 1 48 0 C${x+24} ${y-42} ${x+12} ${y-40} ${x+10} ${y-30}z" fill="${lv===2?'#fff6b0':lv?'#fff0a0':'#eef6fa'}" fill-opacity="${lv?.95:.8}" stroke="#8fa9b8" stroke-width="2"/>`;
+  h+=`<path d="M${x-5} ${y-30} L${x-9} ${y-54} l4 -7 l5 7 l5 -7 l4 7 L${x+5} ${y-30}" fill="none" stroke="${lv===2?'#ff8a00':lv?'#f0a020':'#7a858d'}" stroke-width="${lv===2?3:2}"/>`;return h;}
+/* 스위치: 왼쪽 무는 점 (x-62,y-8), 오른쪽 (x+62,y-8) */
+function sw(x,y,on){let h=`<rect x="${x-76}" y="${y}" width="152" height="24" rx="8" fill="#f3f5f6" stroke="#9aa6ae" stroke-width="2"/>`;
+  [-1,1].forEach(s=>{h+=`<path d="M${x+s*68} ${y-14} h${-s*8} v8 H${x+s*30} V${y-24} h${s*8} V${y} H${x+s*68}z" fill="${MET}" stroke="${METS}" stroke-width="1.5"/>`;});
+  h+=`<g transform="translate(${x+34} ${y-19}) rotate(${on?0:48})"><rect x="-84" y="-4" width="88" height="8" rx="2" fill="#dfe4e8" stroke="${METS}" stroke-width="1.5"/><rect x="-106" y="-7" width="26" height="14" rx="5" fill="#8d86c9" stroke="#5a539a"/><circle r="4" fill="${METS}"/></g>`;return h;}
+/* 회로 한 바퀴(전지 위, 부품 왼쪽 아래, 스위치 오른쪽 아래) 640×330 */
+const G={b:[320,74],u:[150,262],s:[490,262]};
+function ring(o){const n=o.fl.length,B=G.b,U=G.u,S=G.s,on=o.on&&!o.cut;const rv=o.fl[0]===1;let h='';
+  h+=batt(B[0],B[1],o.fl)+(o.part?o.part(U[0],U[1]):bulb(U[0],U[1],o.lv||0));h+=o.rod||sw(S[0],S[1],o.closed);
+  const lc=o.lc||RED;
+  if(!o.no1)h+=wire([...bL(B[0],B[1],n),180],[...(o.p1||[U[0]-54,U[1]-18]),180],lc,[n>1?60:90,o.k1||70],on,rv);
+  if(!o.no2)h+=wire([U[0]+54,U[1]-18,8],[...(o.sL||[S[0]-64,S[1]-10]),172],o.mc||BLK,[36,36],on,rv);
+  if(!o.no3)h+=wire([...(o.sR||[S[0]+64,S[1]-10]),0,o.same&&[700,60]],o.same?[...bL(B[0],B[1],n),248,[300,-50]]:[...bR(B[0],B[1],n),0],o.rc||BLK,[60,n>1?60:90],on,rv);
+  return h;}
+
+/* 전자석: 가운데 (x,y), 감은 길이 200, 왼쪽이 둥근 머리. t=감은 정도 0~1 */
+const COP='#c4622d',COPD='#8a3d15';
+function mag(x,y,o){const t=o.t==null?1:o.t;/* 왼쪽 끝은 막대 뒤로 내려와 아래에서 앞으로 감김(앞쪽 전선은 아래→위). 이렇게 감으면 왼쪽으로 전기가 들어올 때 왼쪽 끝이 N극 */let h=(t>0?`<path d="M${x-99} ${y+10} V${y-58}" fill="none" stroke="${COP}" stroke-width="3"/>`:'')+`<rect x="${x-118}" y="${y-7}" width="240" height="14" rx="3" fill="#aab4bb" stroke="${METS}" stroke-width="1.5"/><path d="M${x-118} ${y-15} h-8 a14 15 0 0 0 0 30 h8z" fill="#c3cad0" stroke="${METS}" stroke-width="1.5"/>`;
+  for(let i=0;i<4;i++)h+=`<path d="M${x+106+i*4} ${y-7} v14" stroke="${METS}"/>`;
+  if(o.paper!==false)h+=`<rect x="${x-104}" y="${y-10}" width="206" height="20" fill="#fdfdf6" stroke="#b9b9a8"/>${t<.05?`<rect x="${x-20}" y="${y-10}" width="26" height="20" fill="#cfe6f2" opacity=".8"/>`:''}`;
+  const n=Math.round(40*t);if(n){h+=`<rect x="${x-100}" y="${y-12}" width="${5*n}" height="24" rx="3" fill="${COPD}"/>`;for(let i=0;i<n;i++)h+=`<path d="M${x-99+i*5} ${y+12} l3 -24" stroke="${COP}" stroke-width="3.2" stroke-linecap="round"/>`;
+    
+    if(t>=1)h+=`<path d="M${x+99} ${y-10} C${x+102} ${y-26} ${x+100} ${y-40} ${x+100} ${y-58}" fill="none" stroke="${COP}" stroke-width="3"/>`;
+    if(o.bare)h+=[-100,100].map(d=>`<path d="M${x+d} ${y-38} v-21" stroke="#f3a86a" stroke-width="4.5"/>`).join('');}return h;}
+/* 나침반: 각도 0이면 빨간색 바늘(N극)이 위 */
+function comp(x,y,a){return `<circle cx="${x}" cy="${y}" r="33" fill="#d5dade" stroke="#8a98a2" stroke-width="2"/><circle cx="${x}" cy="${y}" r="27" fill="#fff" stroke="#8a98a2"/><g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -24 L8 0 H-8z" fill="#e0302a"/><path d="M0 24 L8 0 H-8z" fill="#fff" stroke="#4a565e" stroke-width="1.5"/><circle r="3" fill="#33383d"/><text x="0" y="-4" text-anchor="middle" font-family="Jua" font-size="12" fill="#fff">N</text></g>`;}
+const ringO=(x,y)=>`<circle cx="${x}" cy="${y}" r="9.5" fill="none" stroke="#5f6a72" stroke-width="3.6"/><circle cx="${x}" cy="${y}" r="9.5" fill="none" stroke="#dfe5e9" stroke-width="1.4"/>`;
+/* 전자석 회로. o:{fl,on,rg(철 고리 보이기),cp(나침반 보이기)} — 왼쪽 끝에 붙는 철 고리는 지도서 293쪽 예시 값(전지 한 개 4, 두 개 8) */
+const QTY=n=>n===2?8:4,MX=250;
+function emag(o){const n=o.fl.length,rv=o.fl[0]===1,S=[560,226],B=[250,46],a=o.on?QTY(n):0,MY=o.rg&&!o.cp&&!o.on?238:200;let h=`<rect width="700" height="330" fill="#fffdf8"/><rect y="${o.rg?306:284}" width="700" height="50" fill="#e9dcbd"/>`;
+  h+=batt(B[0],B[1],o.fl)+sw(S[0],S[1],o.on)+mag(MX,MY,{bare:1});
+  h+=wire([...bL(B[0],B[1],n),180,n>1?[30,60]:[90,46]],[MX-100,MY-57,205,n>1?[50,120]:[40,110]],rv?BLK:RED,[40,40],o.on,rv);
+  h+=wire([MX+100,MY-57,-25,[430,96]],[S[0]-64,S[1]-10,238,[455,130]],BLK,[40,40],o.on,rv);
+  h+=wire([S[0]+64,S[1]-10,-30,[690,110]],[...bR(B[0],B[1],n),0,[560,40]],rv?RED:BLK,[40,40],o.on,rv);
+  if(o.rg){const hx=MX-126;const pos=[[-22,0],[0,3],[22,0],[0,24],[-22,21],[22,21],[-11,45],[11,45]];for(let i=0;i<a;i++)h+=ringO(hx+pos[i][0],MY+25+pos[i][1]);
+    const rest=12-a;for(let i=0;i<rest;i++)h+=`<ellipse cx="${hx-66+(i%6)*26+(i>5?12:0)}" cy="${i>5?300:310}" rx="11" ry="5" fill="none" stroke="#6f7a83" stroke-width="3"/>`;}
+  if(o.cp){const g=o.on?(rv?90:-90):0;h+=comp(MX-(o.rg?198:164),MY,g)+comp(MX+162,MY,g);}return h;}
+
+/* 도입 */
+(function(){const c=[['털실','#4f9a4a','#2f6b2c'],['고무줄','#6b6f86','#454860'],['전선','#c4622d','#8a3d15']];
+  $('#f3T').innerHTML='<rect width="640" height="206" fill="#fffdf8"/>'+c.map((k,i)=>{const x=120+i*200;let h=`<rect x="${x-36}" y="14" width="72" height="150" rx="8" fill="#eef1f3" stroke="#9aa6ae" stroke-width="2"/><rect x="${x-44}" y="30" width="88" height="118" fill="${k[2]}"/>`;for(let j=0;j<12;j++)h+=`<path d="M${x-44} ${36+j*10} q44 ${j%2?5:3} 88 -3" stroke="${k[1]}" stroke-width="8" fill="none"/>`;h+=`<path d="M${x+44} 142 q30 6 26 26" fill="none" stroke="${k[1]}" stroke-width="6"/>`;return h+tx(x,194,k[0],22);}).join('');
+  pickOne('#p1','','','s1',()=>{$('#f3D').hidden=false;});})();
+
+/* 전자석 만들기 */
+(function(){const d=needAll(2,'s2');let st=0,t=0,bare=0;const S=$('#f3K');
+  function draw(){let h='<rect width="640" height="236" fill="#fffdf8"/><rect y="196" width="640" height="40" fill="#e9dcbd"/>';h+=`<g transform="translate(320 128) scale(1.6)">${mag(0,0,{paper:st>0,t:st>1?t:0,bare})}</g>`;
+    if(st===0)h+=`<rect x="250" y="160" width="140" height="30" rx="2" fill="#fdfdf6" stroke="#b9b9a8" stroke-width="2"/>${tx(320,181,'종이',16)}${tx(320,92,'둥근 머리 볼트',18)}`;
+    if(st===2&&t<1){const x=320+(-100+200*t)*1.6;h+=`<path d="M${x} 110 C${x+30} 60 ${x+20} 36 ${Math.min(590,x+70)} 26" fill="none" stroke="${COP}" stroke-width="5"/>`;h+=tx(Math.min(560,x+90),52,'에나멜선',18);}
+    if(bare)h+=tx(320,42,'전자석 완성!',22);S.innerHTML=h;}
+  $('#f3K1 button').onclick=()=>{st=2;$('#f3K1').hidden=true;$('#f3K2').hidden=false;draw();fb('#f3Kf','종이를 감고 고정했어요. 막대를 끌어 에나멜선을 한쪽 방향으로 촘촘히 감아요. 100번 정도 감아요.','info');};
+  $('#f3K2 input').oninput=e=>{const v=+e.target.value;if(v/100<t){e.target.value=t*100;return;}t=v/100;$('#f3Kn').textContent=v;draw();if(t>=1&&st===2){st=3;$('#f3K2').hidden=true;$('#f3K3').hidden=false;draw();fb('#f3Kf','100번 정도 감았어요. 이제 사포로 문지를 곳을 골라요.','info');}};
+  $$('#f3K3 button').forEach(b=>b.onclick=()=>{if(bare)return;$$('#f3K3 button').forEach(x=>x.classList.remove('wrong'));if(b.dataset.k==='e'){bare=1;b.classList.add('right');S.style.setProperty('--h','19vh');draw();fb('#f3Kf','에나멜선의 양쪽 끝부분을 사포로 문질러 전자석을 완성했어요!',true);$('#f3Kq').hidden=false;d(1);}
+    else{b.classList.add('wrong');fb('#f3Kf','전기 회로와 이을 곳만 벗기면 돼요. 집게를 어디에 물릴까요?',false);}});
+  pickOne('#p2','','',null,()=>d(2));draw();})();
+
+/* 스위치 닫기 전과 뒤 */
+(function(){let on=false,seen=false;const S=$('#f3A'),draw=()=>{S.innerHTML=emag({fl:[0],on,rg:1});$('#f3Ab').textContent=on?'스위치 열기':'스위치 닫기';};draw();
+  const out=$('#f3Ar').nextElementSibling;
+  $('#f3Ab').onclick=()=>{on=!on;draw();if(on)seen=true;fb(out,on?'스위치를 닫고 전자석을 살짝 들어 올렸어요. 전자석의 끝부분을 살펴봐요.':'스위치를 열고 전자석을 철 고리에 가까이 했어요. 끝부분을 살펴봐요.','info');};
+  rows('#f3Ar',[{q:'스위치를 닫기 전에는 둥근 철 고리가',o:['붙어요','붙지 않아요'],a:1,m:'스위치를 열고 전자석의 끝부분을 봐요.'},{q:'스위치를 닫은 뒤에는 둥근 철 고리가',o:['붙어요','붙지 않아요'],a:0,m:'스위치를 닫고 전자석의 끝부분을 봐요.'},{q:'전자석은 자석의 성질이',o:['항상 나타나요','전기가 흐를 때만 나타나요'],a:1,m:'스위치를 열었을 때 철 고리가 어떻게 되었나요?'}],()=>doneNav('s3'),'전자석은 전기가 흐를 때만 자석의 성질이 나타나요!');
+  $$('#f3Ar .e3-r').forEach((r,i)=>{if(i)$$('button',r).forEach(b=>{const f=b.onclick;b.onclick=()=>{if(!seen){fb(out,'스위치를 닫고 먼저 관찰해요.','info');return;}f();};});});})();
+
+/* 전지의 개수 */
+(function(){let n=1,on=false;const seen={},ok={};const S=$('#f3B'),ns=$$('#s4 [data-n]');
+  const draw=()=>{S.innerHTML=emag({fl:n===2?[0,0]:[0],on,rg:1});$('#f3Bb').textContent=on?'스위치 열기':'스위치 닫기';ns.forEach(b=>b.classList.toggle('sel',+b.dataset.n===n));};draw();
+  ns.forEach(b=>b.onclick=()=>{if(+b.dataset.n===n)return;if(on){fb('#f3Bf','스위치를 먼저 열고 전지의 개수를 바꿔요.','info');return;}n=+b.dataset.n;draw();fb('#f3Bf',n===2?'전지 두 개를 직렬연결했어요. 스위치를 닫고 세어 봐요.':'전지 한 개를 연결했어요. 스위치를 닫고 세어 봐요.','info');});
+  $('#f3Bb').onclick=()=>{on=!on;if(on)seen[n]=1;draw();fb('#f3Bf',on?'전자석을 살짝 들어 올렸어요. 붙은 철 고리를 세어 봐요.':'스위치를 여니 철 고리가 떨어졌어요.','info');};
+  $$('#s4 .f3-num').forEach((r,i)=>{const k=i+1,inp=$('input',r),go=()=>{if(ok[k])return;if(!seen[k]){fb('#f3Bf','전지 '+(k===1?'한 개':'두 개')+'를 연결하고 스위치를 닫아 먼저 관찰해요.','info');return;}const v=inp.value.replace(/\D/g,'');if(!v){fb('#f3Bf','센 개수를 써요.','info');return;}
+      if(+v===QTY(k)){ok[k]=1;inp.classList.add('ok');inp.readOnly=true;const all=ok[1]&&ok[2];fb('#f3Bf',all?'전지 한 개일 때 4개, 두 개일 때 8개가 붙었어요.':'맞게 세었어요! 전지의 개수를 바꿔 다시 세어 봐요.',true);if(all){$('#f3Bq').hidden=false;if(innerWidth<760)S.style.setProperty('--h','15vh');}}else fb('#f3Bf','전자석에 붙은 고리만 다시 세어 봐요. 바닥에 있는 고리는 세지 않아요.',false);};
+    $('button',r).onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};});
+  rows('#f3Br',[{q:'직렬연결한 전지의 개수가 많을수록 전자석의 세기가',o:['세져요','약해져요','같아요'],a:0,m:'철 고리가 더 많이 붙은 쪽이 어느 쪽이었나요?'}],()=>doneNav('s4'),'맞아요! 직렬연결한 전지의 개수가 많을수록 전자석의 세기가 세져요.');})();
+
+/* 전지의 방향 */
+(function(){let rv=0,on=false;const seen=[0,0];const S=$('#f3C'),draw=()=>{S.innerHTML=emag({fl:[rv],on,cp:1});$('#f3Cb').textContent=on?'스위치 열기':'스위치 닫기';};draw();
+  $('#f3Cd').onclick=()=>{if(on){fb('#f3Cf','스위치를 먼저 열고 전지의 방향을 바꿔요.','info');return;}rv=1-rv;draw();fb('#f3Cf',rv?'전지의 방향을 바꾸었어요. 스위치를 닫고 관찰해요.':'전지를 처음 방향으로 놓았어요.','info');};
+  $('#f3Cb').onclick=()=>{on=!on;if(on)seen[rv]=1;draw();fb('#f3Cf',on?'나침반 바늘이 움직였어요. 빨간색 바늘이 어느 쪽을 가리키나요?':'스위치를 여니 나침반 바늘이 다시 북쪽을 가리켜요.','info');};
+  const o=['N극','S극'],R=$('#f3Cr');const L=[['바꾸기 전, 왼쪽 끝은',0,0],['바꾸기 전, 오른쪽 끝은',1,0],['바꾼 뒤, 왼쪽 끝은',1,1],['바꾼 뒤, 오른쪽 끝은',0,1]];
+  rows('#f3Cr',L.map(l=>({q:l[0],o,a:l[1],m:'빨간색 바늘(N극)은 전자석의 S극 쪽을 가리켜요. 그 끝 옆의 나침반을 다시 봐요.'})).concat([{q:'전지의 방향을 바꾸면 극이',o:['그대로예요','반대로 바뀌어요'],a:1,m:'바꾸기 전과 바꾼 뒤에 왼쪽 끝의 극을 비교해 봐요.'}]),()=>doneNav('s5'),'맞아요! 전자석에 연결한 전지의 방향을 반대로 바꾸면 전자석의 극도 반대로 바뀌어요.');
+  $$('.e3-r',R).forEach((r,i)=>$$('button',r).forEach(b=>{const f=b.onclick,k=i<4?L[i][2]:1;b.onclick=()=>{if(!seen[k]){fb('#f3Cf',k?'전지의 방향을 바꾸고 스위치를 닫아 먼저 관찰해요.':'스위치를 닫고 먼저 관찰해요.','info');return;}f();};}));})();
+
+/* 비교 */
+sortGame('#f3S',[{n:'항상 자석의 성질이 나타나요',b:0},{n:'전기가 흐를 때만 자석의 성질이 나타나요',b:1},{n:'자석의 세기가 일정해요',b:0},{n:'전지의 개수로 세기를 바꿀 수 있어요',b:1},{n:'양쪽 극을 바꿀 수 없어요',b:0},{n:'전지의 방향으로 극을 바꿀 수 있어요',b:1}].sort((a,b)=>a.n.length%5-b.n.length%5),['영구 자석(막대자석)','전자석'],()=>doneNav('s6'),'잘 비교했어요! 전자석은 전기가 흐를 때만 자석이 되고, 세기와 극을 바꿀 수 있어요.');
+
+/* 체험 더하기 */
+(function(){let n=1,rv=0,on=false,was=0;const ok=[0,0,0],S=$('#f3F'),li=$$('#f3Fm li');
+  function draw(){S.innerHTML=emag({fl:n===2?[rv,rv]:[rv],on,rg:1,cp:1});$('#f3Fb').textContent=on?'스위치 열기':'스위치 닫기';$('#f3Fn').textContent=n===2?'전지 한 개로':'전지 두 개로';}
+  function hit(i,t){if(ok[i])return false;ok[i]=1;li[i].classList.add('ok');const c=ok[0]+ok[1]+ok[2];$('#f3Fc').textContent=c+'/3';fb('#f3Ff',c===3?t+' 미션을 모두 해결했어요!':t,true);if(c===3)doneNav('s7');return true;}
+  const need=()=>{if(on){fb('#f3Ff','스위치를 먼저 열어요.','info');return true;}return false;};
+  $('#f3Fn').onclick=()=>{if(need())return;n=3-n;draw();fb('#f3Ff','전지 '+(n===2?'두 개를 직렬연결했어요.':'한 개를 연결했어요.'),'info');};
+  $('#f3Fd').onclick=()=>{if(need())return;rv=1-rv;draw();fb('#f3Ff','전지의 방향을 바꾸었어요.','info');};
+  $('#f3Fb').onclick=()=>{on=!on;draw();let h=false;if(on){if(n===2)h=hit(0,'전지 두 개를 직렬연결하니 철 고리가 8개 붙었어요.');if(rv)h=hit(1,'왼쪽 끝이 S극이 되었어요. 왼쪽 나침반의 빨간색 바늘이 전자석 쪽을 가리켜요.')||h;}else h=hit(2,'스위치를 여니 전기가 흐르지 않아 철 고리가 떨어졌어요.');
+    if(!h)fb('#f3Ff',on?'전자석에 전기가 흘러요.':'스위치를 열었어요.','info');};draw();})();
+
+/* 한눈에 쏙 */
+(function(){const d=needAll(2,'s8');$('#blReveal').onclick=()=>{$('#f3Q8').hidden=false;fb('#blFb','전기가 흐르지 않으면 전자석은 자석의 성질을 잃어요.',true);d(1);};pickOne('#p8','','',null,()=>d(2));})();
+
+/* 형성 평가 */
+(function(){const d=needAll(2,'s9');rows('#f3O',[{q:'⑴ 세기를 바꿀 수 없다.',o:['○','×'],a:1,m:'전지의 개수를 바꾸었을 때 붙은 철 고리의 개수를 떠올려 봐요.'},{q:'⑵ 극의 방향을 바꿀 수 있다.',o:['○','×'],a:0,m:'전지의 방향을 바꾸었을 때 나침반 바늘을 떠올려 봐요.'},{q:'⑶ 전기가 흐를 때만 자석의 성질이 나타난다.',o:['○','×'],a:0,m:'스위치를 열었을 때 철 고리가 어떻게 되었나요?'}],()=>d(1),'세 문장을 모두 바르게 골랐어요!');
+  $('#f3Eb').onclick=()=>{const t=$('#f3E').value.trim();if(!t){fb('#f3Ef','먼저 답을 써 보세요.',false);return;}const a=/에나멜선/.test(t)&&/감/.test(t),b=/사포|벗기|벗겨|문지르|문질/.test(t),c=/전지|전기\s*회로|전선/.test(t)&&/연결|이어|잇/.test(t);const k=a+b+c;
+    if(k===3){fb('#f3Ef','잘 썼어요! 예시 답: 철못에 종이를 감고 그 위에 에나멜선을 감아요. 에나멜선의 끝부분을 사포로 문지르고 집게 달린 전선으로 전지에 연결한 뒤, 바닥을 훑으며 납작못을 모아요.',true);d(2);}
+    else if(k)fb('#f3Ef','좋아요. '+[a?'':'철못에 에나멜선을 감는 것','','' ].concat([b?'':'에나멜선의 끝부분을 사포로 문지르는 것',c?'':'전지에 연결하는 것']).filter(x=>x).join(', ')+'도 넣어 써 봐요.','info');
+    else fb('#f3Ef','전자석을 만드는 차례와 전지에 연결하는 방법을 떠올려 써요.',false);};})();
+
+faces('s10','잘했어요! 이어지는 시간에는 전자석을 사용하는 예를 알아봐요.','어려웠던 부분은 전지의 개수, 전지의 방향 화면을 다시 해 봐요.');
+</script>

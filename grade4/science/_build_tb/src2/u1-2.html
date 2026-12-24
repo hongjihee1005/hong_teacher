@@ -1,0 +1,343 @@
+<!--
+title: 달의 모양을 여러 날 동안 관찰해 볼까?
+unit: 1
+lesson: 3
+total: 12
+goal: 여러 날 동안 보이는 달의 모양을 관찰하고 설명할 수 있어요.
+pages: 「과학」 20~21쪽 · 「실험관찰」 7·71쪽 · 지도서 122~129쪽
+blanks: [{"btn":"blReveal","ans":{"bl1":"상","bl2":"현","bl3":"달","bl4":"보","bl5":"름","bl6":"달","bl7":"하","bl8":"현","bl9":"달"}}]
+-->
+<style>
+[hidden]{display:none!important}
+.k-q{font-family:"Jua",sans-serif;font-size:1.08rem;margin:10px 0 6px}
+.k-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:center}
+.k-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.k-chips button{font-size:.95rem;min-height:2.3rem;padding:.2em .7em}
+.k-chips button.used{opacity:.3;pointer-events:none}
+.k-bins{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px;margin-top:6px}
+.k-bin{border:3px dashed var(--line);border-radius:14px;padding:8px;min-height:4.4rem;cursor:pointer;background:var(--paper)}
+.k-bin.hot{border-color:var(--sun);background:#fff8dd;color:#15313d}
+.k-bin b{display:block;font-family:"Jua",sans-serif;font-weight:400}
+.k-bin span{display:inline-block;margin:3px;padding:2px 9px;border-radius:10px;background:#bdf0cf;color:#0d5a31;font-size:.88rem}
+.k-card{border:2px solid var(--line);border-radius:16px;padding:8px 12px;background:var(--paper)}
+.k-card h3{margin:0 0 4px;font-size:1.05rem}
+.k-sky{border-radius:16px;overflow:hidden;background:#0b1024;border:3px solid var(--navy)}
+.k-sky svg{display:block;width:100%;height:auto}
+.k-ox{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-bottom:2px dashed var(--line);padding:5px 0}
+.k-ox button{min-width:3rem;min-height:2.3rem;padding:.1em .6em}
+.k-prog{font-family:"Jua",sans-serif;color:var(--muted);font-size:.95rem}
+.hit{cursor:pointer}
+.hit:focus{outline:none}
+.hit:focus-visible{outline:3px solid #ffc93c}
+@media(max-width:700px){.k-two{grid-template-columns:minmax(0,1fr)}.k-bins{grid-template-columns:minmax(0,1fr)}}
+/* 이메일 줄은 위 탭 줄에도 있어 한 화면 모드에서는 아래 것을 숨김 */
+body.ov>.hj-contact{display:none}
+body.ov main{padding-bottom:0!important}
+.m2-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.m2-four button,.m2-five button{padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.m2-four svg,.m2-five svg{width:min(100%,130px);height:auto;max-height:130px!important;background:#0b1024;border-radius:10px}
+.m2-ob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.m2-ob .k-sky svg{height:235px!important;max-height:none!important}
+.m2-day{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:6px;text-align:center}
+.m2-day b{font-family:"Jua",sans-serif;font-weight:400;font-size:1.1rem}
+.m2-pad{border:2px solid var(--line);border-radius:16px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:center}
+.m2-pad svg{width:100%;height:auto;max-height:190px!important;background:#0b1024;border-radius:12px}
+.m2-pad .row{gap:6px}.m2-pad .row button{min-height:2.2rem;padding:.1em .6em;font-size:.95rem}
+.m2-pad input[type=range]{width:100%;height:2rem;accent-color:var(--sky)}
+.m2-rec{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:8px}
+.m2-rec button{padding:4px 2px;min-height:0;font-size:.8rem;line-height:1.25;border-width:2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.m2-rec svg{width:min(100%,58px);height:auto;background:#0b1024;border-radius:8px}
+.m2-rec button.on{border-color:#b58400;box-shadow:0 0 0 2px var(--sun)}
+.m2-rec button.ok{background:#bdf0cf;border-color:var(--good);color:#0d5a31}
+.m2-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;text-align:center;font-size:.85rem}
+.m2-strip svg{width:100%;height:auto;max-height:100px!important;background:#0b1024;border-radius:10px}
+.m2-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.m2-five .k-bin{text-align:center;font-size:.85rem;line-height:1.35;padding:6px}
+.m2-five .k-bin svg{margin:0 auto 4px}
+.m2-slot{border:3px dashed var(--line);border-radius:14px;padding:6px;text-align:center;font-family:"Jua",sans-serif;font-size:.95rem;min-height:5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.m2-slot.ok{border-style:solid;border-color:var(--good)}
+.m2-six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.m2-six svg{width:min(100%,90px);height:auto;background:#0b1024;border-radius:10px}
+body.ov #m2Pl>svg{max-height:300px!important}
+#m2Pl>svg{background:#0b1024;border-radius:16px}
+@media(max-width:700px){.m2-ob{grid-template-columns:minmax(0,1fr)}.m2-rec,.m2-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.m2-five,.m2-six{grid-template-columns:repeat(3,minmax(0,1fr))}.m2-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section id="s1" data-nav="도입">
+  <span class="stage">도입 · 「과학」 20쪽</span>
+  <h2>달을 그릴 때, 어떤 모양으로 그리나요?</h2>
+  <p>내가 그리는 달과 가장 닮은 그림을 골라요. 정해진 답은 없어요.</p>
+  <div class="m2-four" id="m2Pick" data-glue="1"></div>
+  <div class="fb" id="m2PickF"></div>
+  <p class="k-q" data-glue="1">밤하늘에 떠 있는 달은 모양이 항상 똑같을까요? 내 생각을 골라요.</p>
+  <div class="pick" id="m2Guess" data-glue="1"><button>항상 똑같을 것 같아요</button><button>날마다 조금씩 바뀔 것 같아요</button></div>
+  <div class="fb" id="m2GuessF"></div>
+</section>
+
+<section id="s2" data-nav="관찰 준비">
+  <span class="stage">탐구 준비 · 「과학」 20쪽</span>
+  <h2>여러 날 동안 달을 관찰할 때 주의할 점을 알아봐요</h2>
+  <p>달은 음력 3일~4일 무렵부터 3일~4일 간격으로 관찰해요. 음력은 달의 모양을 기준으로 만든 달력이에요.</p>
+  <p class="k-q" data-glue="1">알맞은 방법을 모두 골라요.</p>
+  <div class="pick" id="m2Care" data-glue="1">
+    <button data-a="1">맑은 날에 관찰해요</button><button data-a="1">주변이 탁 트인 곳에서 관찰해요</button>
+    <button data-a="1">보호자와 함께 관찰해요</button><button data-a="1">너무 늦지 않은 시간에 관찰해요</button>
+    <button data-m="차가 다니지 않는 안전한 곳에서 관찰해요.">차가 다니는 길에 서서 관찰해요</button><button data-m="달의 모양이 어떻게 바뀌는지 알려면 여러 날 동안 관찰해야 해요.">하루만 관찰하고 끝내요</button>
+  </div>
+  <div class="fb"></div>
+  <p class="tip" data-glue="1">🌙 음력 3일~15일에는 저녁에 달을 볼 수 있어요. 하현달과 그믐달은 늦은 밤이나 새벽에 보이니 천체 관측 프로그램으로 관찰해요.</p>
+</section>
+
+<section id="s3" data-nav="관찰해요">
+  <span class="stage">관찰해요 · 「실험관찰」 7쪽</span>
+  <h2>날짜를 넘기며 달을 관찰하고, 보고서에 달의 모양을 그려요</h2>
+  <div class="m2-ob">
+    <div><div class="k-sky" id="m2Sky"></div>
+      <div class="m2-day"><button id="m2Prev">하루 전</button><b id="m2Day" aria-live="polite"></b><button id="m2Next">하루 뒤</button></div></div>
+    <div class="m2-pad">
+      <div id="m2Mine"></div>
+      <div><p class="k-q" style="margin-top:0">내가 그리는 달</p>
+        <div class="row" id="m2Side"><button data-s="-1">왼쪽이 밝아요</button><button data-s="1" class="sel">오른쪽이 밝아요</button></div>
+        <label class="k-prog" for="m2W">밝은 부분의 크기</label><input type="range" id="m2W" min="2" max="100" value="62">
+        <button class="main" id="m2Rec">📝 보고서에 기록</button></div>
+    </div>
+  </div>
+  <div class="m2-rec" id="m2Cells"></div>
+  <div class="fb" id="m2RecF"></div>
+</section>
+
+<section id="s4" data-nav="비교해요">
+  <span class="stage">관찰해요·정리해요 · 「실험관찰」 7쪽</span>
+  <h2>내 관찰 보고서를 보고 달의 모양을 비교해요</h2>
+  <p>기록하지 못한 날은 천체 관측 프로그램에서 본 달로 채워 놓았어요.</p>
+  <div class="m2-strip" id="m2Strip" data-glue="1"></div>
+  <p class="k-q">1. 처음 관찰한 달과 약 30일 뒤(다음 달 음력 4일)의 달을 비교하면 어떤가요?</p>
+  <div class="pick" id="m2Q1" data-glue="1"><button data-a="1">모양이 비슷해요</button><button data-m="맨 처음 칸과 맨 끝 칸의 달을 다시 견주어 봐요.">밝은 쪽이 서로 반대예요</button></div>
+  <div class="fb"></div>
+  <p class="k-q">2. 여러 날 동안 관찰한 달의 모양은 어떻게 바뀌었나요?</p>
+  <div class="pick" id="m2Q2" data-glue="1" style="grid-template-columns:minmax(0,1fr)!important">
+    <button data-m="음력 15일이 지난 뒤의 달을 다시 봐요.">밝게 보이는 부분이 계속 커지기만 했어요</button>
+    <button data-a="1">밝게 보이는 부분이 점점 커져 둥근 모양이 되었다가 다시 점점 작아졌어요</button>
+    <button data-m="음력 4일과 음력 15일의 달을 견주어 봐요.">밝게 보이는 부분의 크기가 바뀌지 않았어요</button>
+  </div>
+  <div class="fb"></div>
+</section>
+
+<section id="s5" data-nav="달의 이름">
+  <span class="stage">여러 날 동안 달의 모양 변화 · 「과학」 21쪽</span>
+  <h2>달은 보이는 모양에 따라 이름이 달라요</h2>
+  <p>달의 이름을 고른 뒤 어울리는 달을 눌러요.</p>
+  <div class="k-chips" id="m2Nc" data-glue="1"></div>
+  <div class="m2-five" id="m2Nb" data-glue="1"></div>
+  <div class="fb" id="m2Nf"></div>
+</section>
+
+<section id="s6" data-nav="영상처럼 보기">
+  <span class="stage">여러 날 동안 달의 모양 변화 · 「과학」 21쪽</span>
+  <h2>두 달 동안 달의 모양 변화를 이어서 봐요</h2>
+  <div class="player" id="m2Pl">
+    <svg id="m2Mov" viewBox="0 0 640 300" role="img" aria-label="음력 날짜에 따라 바뀌는 달의 모양"></svg>
+    <div class="ctl"><button class="pBtn" aria-label="재생">▶</button><input type="range" class="pRng" min="0" step=".05" value="0" aria-label="시간 막대"><span class="pClk"></span></div>
+    <div class="row chapters"></div>
+    <p class="cap"></p>
+  </div>
+  <p class="k-q">달의 모양 변화는 얼마마다 반복될까요?</p>
+  <div class="pick" id="m2Per" data-glue="1"><button data-m="초승달에서 상현달까지 걸리는 시간보다 훨씬 길어요.">약 5일마다</button><button data-m="음력 15일 무렵에는 보름달이 보여요. 다시 초승달이 되려면 더 지나야 해요.">약 15일마다</button><button data-a="1">약 30일마다</button><button data-m="영상에서 두 번째 달에도 같은 모양이 차례로 나타났어요.">반복되지 않아요</button></div>
+  <div class="fb"></div>
+</section>
+
+<section id="s7" data-nav="차례 놓기">
+  <span class="stage">정리해요 · 「과학」 21쪽</span>
+  <h2>초승달부터 달의 모양이 바뀌는 차례대로 눌러요</h2>
+  <div class="m2-five" id="m2Oc"></div>
+  <div class="m2-six" id="m2Os"></div>
+  <div class="fb" id="m2Of"></div>
+</section>
+
+<section id="s8" data-nav="한눈에 쏙">
+  <span class="stage">정리 · 「과학」 21쪽</span>
+  <h2>한눈에 쏙 생각이 쑥</h2>
+  <p class="jua" style="font-size:1.12rem;line-height:2.3">1. 달의 모양은 초승달 → <span class="blank"><span id="bl1">ㅅ</span><span id="bl2">ㅎ</span><span id="bl3">ㄷ</span></span> → <span class="blank"><span id="bl4">ㅂ</span><span id="bl5">ㄹ</span><span id="bl6">ㄷ</span></span> → <span class="blank"><span id="bl7">ㅎ</span><span id="bl8">ㅎ</span><span id="bl9">ㄷ</span></span> → 그믐달 순서로 바뀝니다.</p>
+  <div class="row"><button class="main" id="blReveal">정답 확인</button></div>
+  <div class="fb" id="blFb"></div>
+  <h3>2. 💭 오늘 밤에 보름달을 보았다면, 약 30일 뒤에는 어떤 모양의 달을 볼 수 있을까요?</h3>
+  <div class="m2-four" id="m2Th"></div>
+  <div class="fb" id="m2ThF"></div>
+</section>
+
+<section id="s9" data-nav="형성 평가">
+  <span class="stage">형성 평가</span>
+  <h2>확인해 봐요</h2>
+  <p class="k-q">1. 그림과 같은 달의 이름은 무엇일까요?</p>
+  <div class="k-two" style="grid-template-columns:minmax(0,.45fr) minmax(0,1fr)" data-glue="1"><div class="k-sky" id="m2F1p"></div>
+    <div><div class="pick" id="m2F1"><button data-m="초승달은 오른쪽이 가느다란 눈썹 모양이에요.">초승달</button><button data-m="상현달은 오른쪽 반달 모양이에요.">상현달</button><button data-a="1">보름달</button><button data-m="하현달은 왼쪽 반달 모양이에요.">하현달</button><button data-m="그믐달은 왼쪽이 가느다란 눈썹 모양이에요.">그믐달</button></div><div class="fb"></div></div></div>
+  <p class="k-q">2. ✏️ 여러 날 동안 보이는 달의 모양 변화를 써 봐요.</p>
+  <textarea id="m2Ta" rows="3" data-glue="1" aria-label="달의 모양 변화 쓰기" placeholder="예: 초승달에서 밝은 부분이 점점 …"></textarea>
+  <div class="row" style="margin-top:8px" data-glue="1"><button class="main" id="m2Tb">확인하기</button></div>
+  <div class="fb" id="m2Tf"></div>
+</section>
+
+<section id="s10" data-nav="스스로 평가">
+  <span class="stage">스스로 평가하기 · 「실험관찰」 7쪽</span>
+  <h2>오늘 공부를 되돌아봐요</h2>
+  <table>
+    <tr><td>여러 날 동안 관찰한 달의 모양 변화를 설명할 수 있어요.</td><td class="face" data-r="0"></td></tr>
+    <tr><td>여러 날 동안 달의 모양을 관찰했어요.</td><td class="face" data-r="1"></td></tr>
+    <tr><td>여러 날 동안 달의 모양을 관찰할 때 흥미를 갖고 참여했어요.</td><td class="face" data-r="2"></td></tr>
+  </table>
+  <div class="fb" id="selfFb"></div>
+</section>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const jp=(w,ab)=>{w=String(w).replace(/\(.*\)$/,'');const c=w.charCodeAt(w.length-1)-44032;return (c>=0&&c<11172&&c%28)?ab[0]:ab[1];};
+/* 여러 개 고르기: data-a="1"이 정답, data-m은 틀릴 때 풀이 */
+function multi(box,sec,okMsg,noMsg,after){const need=$$(box+' button[data-a="1"]').length,got=new Set(),out=$(box).nextElementSibling;
+  $$(box+' button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='1'){b.classList.add('right');got.add(b);
+      if(got.size>=need){fb(out,okMsg,true);if(sec)doneNav(sec);if(after)after();}else fb(out,`좋아요! (${got.size}/${need})`,null);}
+    else{b.classList.add('wrong');fb(out,b.dataset.m||noMsg,false);}});}
+/* 나누기: [[이름, 상자키, 풀이]…] */
+function sorter(chips,bins,out,items,done,lbl){let cur=null,n=0;
+  $(chips).innerHTML=shuffle(items).map(d=>`<button data-b="${d[1]}" data-w="${d[2]||''}">${d[0]}</button>`).join('');
+  const hot=v=>$$(bins+' .k-bin').forEach(x=>x.classList.toggle('hot',v));
+  $$(chips+' button').forEach(b=>b.onclick=()=>{$$(chips+' button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cur=b;hot(true);});
+  $$(bins+' .k-bin').forEach(bin=>tap(bin,()=>{if(!cur){fb(out,'먼저 위에서 하나를 고른 뒤 칸을 눌러요.',null);return;}const nm=cur.textContent,w=cur.dataset.w;
+    if(cur.dataset.b===bin.dataset.b){bin.insertAdjacentHTML('beforeend','<span>'+nm+'</span>');cur.classList.add('used');cur.classList.remove('sel');n++;
+      if(n===items.length)done();else fb(out,'맞아요! '+w+` (${n}/${items.length})`,true);}
+    else{cur.classList.remove('sel');fb(out,(lbl?lbl(nm,bin):'그 칸이 아니에요. ')+(w||'다시 생각해 봐요.'),false);}cur=null;hot(false);}));}
+/* ○× 문제: [[글, true/false, 풀이]…] */
+function oxs(box,out,items,done){const ok=new Set();$(box).innerHTML=items.map((q,i)=>`<div class="k-ox" data-i="${i}"><span>${q[0]}</span><button data-v="1" aria-label="맞아요">○</button><button data-v="" aria-label="틀려요">×</button></div>`).join('');
+  $$(box+' .k-ox').forEach(d=>$$('button',d).forEach(b=>b.onclick=()=>{const q=items[+d.dataset.i];$$('button',d).forEach(x=>x.classList.remove('right','wrong'));
+    if(!!b.dataset.v===q[1]){b.classList.add('right');ok.add(d.dataset.i);fb(out,(ok.size===items.length?'모두 맞혔어요! ':'맞아요! ')+q[2],true);if(ok.size===items.length)done();}
+    else{b.classList.add('wrong');ok.delete(d.dataset.i);fb(out,'다시 생각해 봐요. '+(q[3]||'앞에서 관찰한 내용을 떠올려요.'),false);}}));}
+/* 누르기(키보드도) */
+function tap(el,f){el.classList.add('hit');el.setAttribute('tabindex','0');el.setAttribute('role','button');el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e);}});}
+/* 여러 그림이 함께 쓰는 그러데이션·달 그림: 늘 그려져 있는 크기 0짜리 SVG에 모음 */
+function addDefs(h){const d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+  d.innerHTML=`<svg width="0" height="0"><defs>${h}</defs></svg>`;document.body.appendChild(d);}
+const rng=s=>()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};
+/* 풀이 글이 나와 화면 아래로 넘칠 때만 한 화면 크기를 다시 맞춤 */
+addEventListener('load',()=>{const o=new MutationObserver(()=>setTimeout(()=>{const b=$('#ovBar');if(b&&document.body.classList.contains('ov')&&b.getBoundingClientRect().bottom>innerHeight-4)dispatchEvent(new Event('resize'));},30));$$('.fb').forEach(f=>o.observe(f,{childList:true,characterData:true,subtree:true}));});
+/* 달 그림(직접 그림): 반지름 100, 북쪽이 위. 어두운 곳 MARE[가로,세로,가로 반지름,세로 반지름,기울기], 구덩이 CRT[가로,세로,반지름] — 지구에서 보이는 자리에 맞춤 */
+const MARE=[[0,-83,36,5,0],[-27,-53,29,26,0],[28,-46,19,17,0],[48,-14,21,17,20],[36,-24,13,12,0],[82,-29,7,11,8],[76,10,10,19,-10],[54,28,9,10,0],[6,-23,8,6,0],
+  [-74,-22,15,36,8],[-58,-6,24,20,0],[-55,-45,17,22,20],[-37,-6,20,12,0],[-37,18,15,10,0],[-60,41,10,10,0],[-26,36,18,15,0],[-34,28,14,10,30]];
+const CRT=[[-14,68,4.8],[-33.5,-17,4.6],[-61,-14,2.6],[-67,-40,2.4],[-10,-78,3.8,1],[-13,85,7],[43,20,4.4],[87,15,4.6],[80,42,5.2],[-3,16,5.6],[-5,24,4],[-3,31.5,3.6],[7,19,4.4],
+  [-7,77,5.4],[9,66,4.4],[18,67,4.2],[42,-53,3.6],[20,-77,3.2],[-19,-25,2.4],[-6,-50,3],[-60,30,3.6],[-58,69,6],[-24,76,5],[9,8,4.6],[39,23.5,3.4],[35,-86,3.4],[52,-72,3.6],[60,62,4.4],[45,48,4],[30,45,3.6],[28,60,3.8],[-46,52,3.6],[-92,10,4.6,1]];
+(function(){const r=rng(4271);let g=0;while(CRT.length<210&&g++<6000){const a=r()*6.283,d=Math.sqrt(r())*96,x=Math.cos(a)*d,y=Math.sin(a)*d,m=inMare(x,y,1.05);
+  if(m&&r()>.12)continue;const s=1+Math.pow(r(),3)*2.6;if(CRT.some(c=>Math.hypot(c[0]-x,c[1]-y)<(c[2]+s)*1.02))continue;CRT.push([+x.toFixed(1),+y.toFixed(1),+(m?Math.min(s,1.5):s).toFixed(2)]);}})();
+function inMare(x,y,k){return MARE.some(m=>{const t=-m[4]*Math.PI/180,dx=x-m[0],dy=y-m[1],u=dx*Math.cos(t)-dy*Math.sin(t),v=dx*Math.sin(t)+dy*Math.cos(t);return (u/m[2]/k)**2+(v/m[3]/k)**2<1;});}
+function crater(c){const [x,y,r,dk]=c,d=Math.min(.98,Math.hypot(x,y)/100),sq=Math.max(.42,Math.sqrt(1-d*d)),an=Math.atan2(y,x)*180/Math.PI;
+  return `<g transform="translate(${x} ${y}) rotate(${an.toFixed(0)}) scale(${sq.toFixed(2)} 1) rotate(${(-an).toFixed(0)})"><circle r="${r}" fill="#f1eee4" opacity=".8"/><circle cx="${(-r*.05).toFixed(2)}" cy="${(-r*.05).toFixed(2)}" r="${(r*.84).toFixed(2)}" fill="#6d6a63"/><circle cx="${(r*.16).toFixed(2)}" cy="${(r*.16).toFixed(2)}" r="${(r*.64).toFixed(2)}" fill="${dk?'#7d7a73':'#b9b5aa'}"/>${r>3.8&&!dk?`<circle cx="${(r*.12).toFixed(2)}" cy="${(r*.12).toFixed(2)}" r="${(r*.14).toFixed(2)}" fill="#efece2"/>`:''}</g>`;}
+const ray=(x,y,n,l,s)=>{const r=rng(s);return Array.from({length:n},(_,i)=>{const a=i/n*6.283+r()*.5,L=l*(.5+r()*.7);return `<path d="M${x} ${y} L${(x+Math.cos(a)*L).toFixed(1)} ${(y+Math.sin(a)*L).toFixed(1)}"/>`;}).join('');};
+addDefs(`<radialGradient id="mnB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#dedbd1"/><stop offset=".8" stop-color="#cfcbc0"/><stop offset="1" stop-color="#a7a398"/></radialGradient><clipPath id="mnC"><circle r="100"/></clipPath><filter id="mnF" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.7"/></filter>`+
+ `<g id="mnG"><circle r="100" fill="url(#mnB)"/><g clip-path="url(#mnC)"><g stroke="#f4f1e8" stroke-width="1.3" stroke-linecap="round" opacity=".35">${ray(-14,68,13,62,7)}${ray(-33.5,-17,9,20,11)}</g><g opacity=".66" filter="url(#mnF)">${MARE.map(m=>`<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]}" ry="${m[3]}" fill="#6f6d6b" transform="rotate(${m[4]} ${m[0]} ${m[1]})"/>`).join('')}</g>${CRT.map(crater).join('')}</g></g><g id="mnL"><circle r="100" fill="url(#mnB)"/><g clip-path="url(#mnC)" opacity=".55">${MARE.map(m=>`<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]}" ry="${m[3]}" fill="#6f6d6b" transform="rotate(${m[4]} ${m[0]} ${m[1]})"/>`).join('')}</g></g>`);
+const moonAt=(x,y,r,l)=>`<use href="#mn${l?'L':'G'}" transform="translate(${x} ${y}) scale(${r/100})"/>`;
+/* 달의 모양: 음력 날짜 → 밝은 쪽(오른쪽 1, 왼쪽 -1)과 밝은 부분의 너비(0~1). 북반구에서 본 방향, 한 바퀴 29.53일 */
+function phase(day){const a=(((day-.6)/29.53)%1+1)%1,c=Math.cos(a*2*Math.PI);return {s:a<.5?1:-1,w:(1-c)/2};}
+/* 밝은 부분의 테두리: 반원 + 타원 */
+function lit(s,w){const k=(1-2*w)*100,rx=Math.max(.01,Math.abs(k)).toFixed(2);return s>0?`M0 -100A100 100 0 0 1 0 100A${rx} 100 0 0 ${k>0?0:1} 0 -100Z`:`M0 -100A100 100 0 0 0 0 100A${rx} 100 0 0 ${k>0?1:0} 0 -100Z`;}
+let pN=0;
+function moonP(x,y,r,s,w,o){o=o||{};const id='mp'+(++pN);return `<g transform="translate(${x} ${y}) scale(${r/100})"><circle r="100" fill="#121832"/>${w<.03?'':`<clipPath id="${id}"><path d="${lit(s,w)}"/></clipPath><g clip-path="url(#${id})"><use href="#mn${o.l?'L':'G'}"/></g>`}</g>`;}
+const moonD=(x,y,r,d,o)=>{const p=phase(d);return moonP(x,y,r,p.s,p.w,o);};
+const box=(h,lab)=>`<svg viewBox="-112 -112 224 224" role="img" aria-label="${lab}">${h}</svg>`;
+/* 영상처럼 보기: mkPlayer({root, end, ch:[[시작초,'단추','자막']…], clk(t), draw(t)}) */
+function mkPlayer(o){const P=$(o.root);let t=0,pl=false,raf=0;const btn=$('.pBtn',P),rg=$('.pRng',P),clk=$('.pClk',P),chs=$('.chapters',P),cap=$('.cap',P);rg.max=o.end;
+  o.ch.forEach(c=>{const b=document.createElement('button');b.textContent=c[1];b.onclick=()=>{stop();t=c[0]+.01;r();};chs.appendChild(b);});
+  function r(){const ci=o.ch.reduce((a,c,i)=>t>=c[0]?i:a,0);cap.textContent=o.ch[ci][2];$$('button',chs).forEach((b,i)=>b.classList.toggle('on',i===ci));rg.value=t;clk.textContent=o.clk(t);o.draw(t);}
+  function stop(){pl=false;cancelAnimationFrame(raf);btn.textContent='▶';btn.setAttribute('aria-label','재생');}
+  btn.onclick=()=>{if(pl){stop();return;}if(t>=o.end)t=0;pl=true;btn.textContent='⏸';btn.setAttribute('aria-label','멈춤');let last=performance.now();
+    const st=n=>{if(!pl)return;t=Math.min(o.end,t+Math.max(0,n-last)/1000);last=n;r();if(t>=o.end){stop();return;}raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);};
+  rg.oninput=()=>{stop();t=+rg.value;r();};r();}
+/* [이름, 그림에 쓰는 음력 날짜, 볼 수 있는 때, 모양] */
+const NM=[['초승달',4,'음력 3일~4일 무렵','오른쪽이 가느다란 눈썹 모양'],['상현달',8,'음력 7일~8일 무렵','오른쪽 반달 모양'],['보름달',15.3,'음력 15일 무렵','둥근 원 모양'],['하현달',22.8,'음력 22일~23일 무렵','왼쪽 반달 모양'],['그믐달',27.3,'음력 27일~28일 무렵','왼쪽이 가느다란 눈썹 모양']];
+const stars=(n,w,h,s)=>{const r=rng(s);return Array.from({length:n},()=>`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r="${(.5+r()).toFixed(1)}" fill="#fff" opacity="${(.3+r()*.5).toFixed(1)}"/>`).join('');};
+
+/* ---------- s1 ---------- */
+(function(){let a=0,b=0;const d=()=>{if(a&&b)doneNav('s1');};
+  $('#m2Pick').innerHTML=[[15.3,'동그란 모양'],[8,'반원 모양'],[4,'바나나 모양'],[0,'다른 모양']].map(t=>`<button>${box(t[0]?moonD(0,0,92,t[0]):'<text y="30" text-anchor="middle" font-size="90" fill="#fff" font-family="Jua">?</text>',t[1])}${t[1]}</button>`).join('');
+  $$('#m2Pick button').forEach(x=>x.onclick=()=>{$$('#m2Pick button').forEach(y=>y.classList.toggle('sel',y===x));a=1;fb('#m2PickF','친구들은 어떤 모양을 골랐는지 이야기해 봐요. 사람마다 떠올린 달의 모양이 다를 수 있어요.',null);d();});
+  $$('#m2Guess button').forEach(x=>x.onclick=()=>{$$('#m2Guess button').forEach(y=>y.classList.toggle('sel',y===x));b=1;fb('#m2GuessF','내 생각이 맞는지 여러 날 동안 달을 관찰하며 확인해 봐요.',null);d();});})();
+
+/* ---------- s2 ---------- */
+multi('#m2Care','s2','잘 골랐어요! 맑은 날, 주변이 탁 트인 안전한 곳에서, 너무 늦지 않은 시간에 보호자와 함께 관찰해요.','다시 생각해 봐요.');
+
+/* ---------- s3 날짜 넘기며 관찰·기록 (31일부터는 다음 달) ---------- */
+const OBS=[4,8,12,15,19,23,27,34],REC={};
+const dn=d=>d>30?`다음 달 음력 ${d-30}일`:`음력 ${d}일`;
+(function(){let day=4,side=1;const land='<path d="M0 262 q150 -34 330 -10 t310 -8 v60 h-640z" fill="#18203c"/><g fill="#101630"><rect x="40" y="232" width="32" height="64"/><rect x="78" y="216" width="28" height="80"/><rect x="118" y="244" width="40" height="50"/><rect x="520" y="228" width="30" height="70"/><rect x="556" y="210" width="34" height="86"/></g><g fill="#ffd98a" opacity=".8"><rect x="48" y="244" width="6" height="7"/><rect x="60" y="258" width="6" height="7"/><rect x="86" y="230" width="6" height="7"/><rect x="530" y="242" width="6" height="7"/><rect x="566" y="226" width="6" height="7"/><rect x="576" y="246" width="6" height="7"/></g><rect y="286" width="640" height="20" fill="#0b1024"/>';
+  const sky=stars(90,640,220,17);
+  function draw(){const p=phase(day),m=day>30?day-30:day,no=p.w<.03,ev=m>=3&&m<=15,app=!ev&&!no;
+    $('#m2Sky').innerHTML=`<svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${dn(day)}의 ${no?'밤하늘, 달이 보이지 않음':'달'}">${app?`<rect width="640" height="300" fill="#39415f"/><rect x="110" y="24" width="420" height="252" rx="20" fill="#11151f"/><rect x="124" y="36" width="392" height="228" rx="8" fill="#0b1024"/><g transform="translate(124 38) scale(.61 1)">${sky}</g>`:sky+land}${no?`<text x="320" y="140" text-anchor="middle" font-family="Jua" font-size="22" fill="#dfe6ff">달이 보이지 않아요</text>`:moonP(320,app?150:122,app?98:100,p.s,p.w)}</svg>`;
+    $('#m2Day').innerHTML=dn(day)+'<br><small class="k-prog">'+(no?'음력 1일 무렵이에요.':ev?'저녁 7시 무렵의 밤하늘':'📱 천체 관측 프로그램으로 보기')+'</small>';
+    $('#m2Prev').disabled=day<=1;$('#m2Next').disabled=day>=34;cells();mine();}
+  function mine(){const w=$('#m2W').value/100;$('#m2Mine').innerHTML=box(moonP(0,0,96,side,w,{l:1}),'내가 그린 달');}
+  function cells(){$('#m2Cells').innerHTML=OBS.map(d=>`<button data-d="${d}" class="${REC[d]?'ok ':''}${d===day?'on':''}">${box(REC[d]?moonP(0,0,96,REC[d].s,REC[d].w,{l:1}):'<circle r="92" fill="none" stroke="#8fa0d0" stroke-width="6" stroke-dasharray="16 12"/>',dn(d)+(REC[d]?' 기록함':' 빈칸'))}<span>${d>30?'다음 달 ':'음력 '}${d>30?d-30:d}일</span></button>`).join('');
+    $$('#m2Cells button').forEach(b=>b.onclick=()=>{day=+b.dataset.d;draw();});}
+  $('#m2Prev').onclick=()=>{day=Math.max(1,day-1);draw();};$('#m2Next').onclick=()=>{day=Math.min(34,day+1);draw();};
+  $$('#m2Side button').forEach(b=>b.onclick=()=>{side=+b.dataset.s;$$('#m2Side button').forEach(x=>x.classList.toggle('sel',x===b));mine();});
+  $('#m2W').oninput=mine;
+  $('#m2Rec').onclick=()=>{const F='#m2RecF';if(!OBS.includes(day)){fb(F,'아래 보고서에 있는 날의 달을 기록해요. 3일~4일 간격이면 모양의 차이를 알기 쉬워요.',null);return;}
+    const p=phase(day),w=$('#m2W').value/100;
+    if(p.w<.93&&w<.93&&side!==p.s){fb(F,'달의 어느 쪽이 밝은지 다시 살펴봐요.',false);return;}
+    if(Math.abs(w-p.w)>.1){fb(F,w<p.w?'밝은 부분이 관찰한 달보다 작아요. 조금 더 크게 그려 봐요.':'밝은 부분이 관찰한 달보다 커요. 조금 더 작게 그려 봐요.',false);return;}
+    REC[day]={s:side,w};const n=OBS.filter(d=>REC[d]).length;strip();
+    if(n===OBS.length){fb(F,'🎉 보고서를 모두 채웠어요! 달의 모양이 어떻게 바뀌었는지 차례로 살펴봐요.',true);doneNav('s3');draw();}
+    else{const nx=OBS.find(d=>d>day&&!REC[d])||OBS.find(d=>!REC[d]);fb(F,`${dn(day)}의 달을 기록했어요! (${n}/${OBS.length}) 이제 ${dn(nx)}의 달을 관찰해 봐요.`,true);cells();}};
+  draw();})();
+function strip(){$('#m2Strip').innerHTML=OBS.map(d=>{const p=REC[d]||phase(d);return `<div>${box(moonP(0,0,96,p.s,p.w,{l:1}),dn(d))}${d>30?'다음 달 '+(d-30):'음력 '+d}일</div>`;}).join('');}
+strip();
+
+/* ---------- s4 ---------- */
+let e4a=0,e4b=0;const d4=()=>{if(e4a&&e4b)doneNav('s4');};
+pickOne('#m2Q1','맞아요! 약 30일 뒤에 본 달의 모양은 처음 관찰한 달의 모양과 비슷해요.','다시 생각해 봐요.',null,()=>{e4a=1;d4();});
+pickOne('#m2Q2','맞아요! 밝게 보이는 부분이 점점 커지면서 둥근 모양이 되었다가, 다시 점점 작아져요.','다시 생각해 봐요.',null,()=>{e4b=1;d4();});
+
+/* ---------- s5 이름 ---------- */
+(function(){let cur=null,n=0;const F='#m2Nf';$('#m2Nc').innerHTML=shuffle(NM.map((t,i)=>i)).map(i=>`<button data-i="${i}">${NM[i][0]}</button>`).join('');
+  $('#m2Nb').innerHTML=NM.map((t,i)=>`<div class="k-bin" data-i="${i}" aria-label="${t[2]} ${t[3]}">${box(moonD(0,0,96,t[1]),t[3])}${t[2].replace('음력 ','음력<br>')}<div class="m2nm"></div></div>`).join('');
+  $$('#m2Nc button').forEach(b=>b.onclick=()=>{cur=b;$$('#m2Nc button').forEach(x=>x.classList.toggle('sel',x===b));});
+  $$('#m2Nb .k-bin').forEach(g=>tap(g,()=>{if(g.dataset.ok)return;if(!cur){fb(F,'먼저 위에서 달의 이름을 골라요.',null);return;}const t=NM[+cur.dataset.i];cur.classList.remove('sel');
+    if(g.dataset.i===cur.dataset.i){g.dataset.ok=1;$('.m2nm',g).innerHTML='<span>'+t[0]+'</span>';cur.classList.add('used');n++;
+      if(n===5){fb(F,'달의 이름을 모두 찾았어요! 초승달과 그믐달, 상현달과 하현달은 밝은 쪽이 서로 반대예요. 음력 1일 무렵에는 달이 보이지 않아요.',true);doneNav('s5');}
+      else fb(F,`맞아요! ${t[0]}은 ${t[3]}이에요. (${n}/5)`,true);}
+    else fb(F,`${t[0]}은 ${t[3]}이에요. 어느 쪽이 밝은지 살펴봐요.`,false);cur=null;}));})();
+
+/* ---------- s6 이어서 보기: 1초에 음력 2일씩, 두 달 ---------- */
+(function(){const S=$('#m2Mov'),G=[...Array(30)].map((_,i)=>[330+(i%6)*52,30+(i/6|0)*57]);
+  S.innerHTML=stars(50,640,300,29)+`<circle cx="150" cy="138" r="106" fill="#121832"/><clipPath id="m2mc"><path id="m2mp"/></clipPath><g transform="translate(150 138) scale(1.06)"><g clip-path="url(#m2mc)"><use href="#mnG"/></g></g><text id="m2mn" x="150" y="284" text-anchor="middle" font-family="Jua" font-size="26" fill="#ffd98a"></text>`+
+    G.map((g,i)=>`<g class="m2g">${moonD(g[0],g[1],18,i+1,{l:1})}<circle cx="${g[0]}" cy="${g[1]}" r="21" fill="none" stroke="#ffc93c" stroke-width="3" class="m2r"/><text x="${g[0]}" y="${g[1]+34}" text-anchor="middle" font-size="13" fill="#dfe6ff">${i+1}일</text></g>`).join('');
+  const gs=$$('#m2Mov .m2g'),rs=$$('#m2Mov .m2r');
+  const nameOf=m=>m>=3&&m<=4?'초승달':m>=7&&m<=8?'상현달':m>=14&&m<=16?'보름달':m>=22&&m<=23?'하현달':m>=27&&m<=28?'그믐달':(m<=2||m>=29)?'':'';
+  mkPlayer({root:'#m2Pl',end:30,ch:[[0,'음력 1일 무렵','음력 1일 무렵에는 달이 보이지 않아요.'],[1,'초승달','오른쪽이 가느다랗게 밝은 초승달이 보여요. 밝은 부분이 점점 커져요.'],[3,'상현달','오른쪽 반달 모양의 상현달이 되고, 밝은 부분이 왼쪽으로 점점 커져요.'],[6.7,'보름달','둥근 보름달이 되었어요. 그 뒤로는 오른쪽부터 밝은 부분이 점점 작아져요.'],[10.6,'하현달','왼쪽 반달 모양의 하현달이 되었어요. 밝은 부분이 계속 작아져요.'],[13,'그믐달','왼쪽이 가느다랗게 밝은 그믐달이 보인 뒤, 다시 달이 보이지 않게 돼요.'],[15,'다음 달','다음 달에도 초승달 → 상현달 → 보름달 → 하현달 → 그믐달이 차례로 보여요.']],
+    clk:t=>{const d=Math.min(60,1+Math.floor(t*2)),m=(d-1)%30+1;return (d>30?'다음 달 ':'')+'음력 '+m+'일';},
+    draw(t){const d=Math.min(60,1+t*2),k=Math.min(59,Math.floor(d-1)),m=k%30,p=phase(m+1+(d-1-k)*.99);$('#m2mp').setAttribute('d',p.w<.03?'M0 0':lit(p.s,p.w));$('#m2mn').textContent=nameOf(m+1);
+      gs.forEach((g,i)=>g.setAttribute('opacity',k>=30||i<=m?1:.15));rs.forEach((r,i)=>r.setAttribute('visibility',i===m?'visible':'hidden'));}});})();
+pickOne('#m2Per','맞아요! 달의 모양 변화는 약 30일을 주기로 반복돼요.','다시 생각해 봐요.','s6');
+
+/* ---------- s7 차례 ---------- */
+(function(){let n=0;const slot=(i,k)=>k?`<div class="m2-slot ok">${box(moonD(0,0,96,NM[i][1]),NM[i][0])}${NM[i][0]}</div>`:`<div class="m2-slot">${i+1}</div>`;
+  const rs=()=>$('#m2Os').innerHTML=NM.map((_,i)=>slot(i,i<n)).join('')+(n===5?`<div class="m2-slot ok">${box(moonD(0,0,96,4),'다시 초승달')}다시 초승달</div>`:'<div class="m2-slot">그다음은?</div>');
+  $('#m2Oc').innerHTML=[3,0,4,2,1].map(i=>`<button data-i="${i}" aria-label="${NM[i][3]} 달">${box(moonD(0,0,96,NM[i][1]),NM[i][3])}</button>`).join('');
+  $$('#m2Oc button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i<n)return;if(i===n){b.classList.add('right');n++;rs();
+      if(n===5){fb('#m2Of','🎉 초승달 → 상현달 → 보름달 → 하현달 → 그믐달 차례로 바뀌고, 다시 초승달이 돼요. 이런 변화가 약 30일마다 반복돼요.',true);doneNav('s7');}else fb('#m2Of',`맞아요! ${NM[i][0]}이에요. 그다음에 보이는 달을 눌러요.`,true);}
+    else fb('#m2Of',n===0?'초승달은 오른쪽이 가느다란 눈썹 모양이에요. 밝은 쪽을 살펴봐요.':n<3?'보름달이 될 때까지는 오른쪽부터 밝은 부분이 점점 커져요.':'보름달이 지나면 오른쪽부터 밝은 부분이 점점 작아져요.',false);});rs();})();
+
+/* ---------- s8 ---------- */
+let e8a=0,e8b=0;const d8=()=>{if(e8a&&e8b)doneNav('s8');};
+$('#blReveal').onclick=()=>{[...'상현달보름달하현달'].forEach((c,i)=>$('#bl'+(i+1)).textContent=c);fb('#blFb','달의 모양은 초승달 → 상현달 → 보름달 → 하현달 → 그믐달 순서로 바뀌어요.',true);e8a=1;d8();};
+$('#m2Th').innerHTML=[0,2,3,4].map(i=>`<button data-i="${i}">${box(moonD(0,0,96,NM[i][1]),NM[i][3])}${NM[i][0]}</button>`).join('');
+$$('#m2Th button').forEach(b=>b.onclick=()=>{const ok=b.dataset.i==='2';$$('#m2Th button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');
+  fb('#m2ThF',ok?'맞아요! 달의 모양 변화는 약 30일을 주기로 반복되므로, 약 30일 뒤에는 다시 보름달을 볼 수 있어요.':'달의 모양 변화가 약 30일마다 반복된다는 것을 떠올려 봐요.',ok);if(ok){e8b=1;d8();}});
+
+/* ---------- s9 ---------- */
+let e9a=0,e9b=0;const d9=()=>{if(e9a&&e9b)doneNav('s9');};
+$('#m2F1p').innerHTML=box(moonD(0,0,96,15.3),'둥근 달');
+pickOne('#m2F1','정답! 공 모양의 둥근 달을 보름달이라고 해요.','다시 생각해 봐요.',null,()=>{e9a=1;d9();});
+keyCheck('#m2Ta','#m2Tb','#m2Tf',[[/초승달/,'초승달'],[/상현달/,'상현달'],[/보름달|둥근|둥글/,'보름달'],[/하현달/,'하현달'],[/그믐달/,'그믐달'],[/커지|커져|커졌|커진/,'밝은 부분이 커짐'],[/작아/,'밝은 부분이 작아짐'],[/반복|30일|삼십|주기/,'변화가 반복됨']],4,null,'달의 이름을 차례대로 쓰고, 밝은 부분이 커지는지 작아지는지, 이런 변화가 반복되는지도 써 봐요.');
+{const f=$('#m2Tb').onclick;$('#m2Tb').onclick=()=>{f();if($('#m2Tf').classList.contains('ok')){e9b=1;d9();}};}
+
+/* ---------- s10 ---------- */
+faces('s10','여러 날 동안 달을 잘 관찰했어요! 다음 시간에는 태양계 구성원을 알아봐요. 오늘 밤에는 보호자와 함께 진짜 달을 찾아봐요.','어려웠던 부분은 ‘영상처럼 보기’에서 달의 모양 변화를 다시 살펴봐요.');
+</script>
