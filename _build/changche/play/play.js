@@ -25,7 +25,7 @@ const SP='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
 /* 줄은 되도록 문장 사이에서 바뀌게 */
 const sen=t=>esc(t).split(/(?<=[.?!]["”’']?) +/).map(x=>`<span class="se">${x}</span>`).join(' ');
 const head=(k,q)=>`<div class="hd"><div><small>${esc(k)}</small><h2>${sen(q)}</h2></div><button class="rd" type="button" data-rd="${esc(q)}" aria-label="읽어 주기" ${KV?'':'hidden'}>${SP}</button></div>`;
-const fb=(ok,t,b)=>`<div class="fb ${ok?'o':'x'}" role="status"><b>${b||(ok?'맞아요!':'다시 생각해 봐요')}</b>${esc(t)}</div>`;
+const fb=(ok,t,b)=>`<div class="fb ${ok?'o':'x'}" role="status"><b>${b||(ok?'맞아요!':'다시 생각해 봐요')}</b>${CCEM.html(t,L,1)}</div>`;
 const M=()=>$('main');
 /* ---------- 깜짝 문제(팝업) : 객관식 pick · OX ox · 주관식 write ---------- */
 const O='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#2A7FD0" stroke-width="15"/></svg>',X='<svg viewBox="0 0 100 100"><path d="M20 20l60 60M80 20L20 80" stroke="#E0533F" stroke-width="16" stroke-linecap="round"/></svg>';
@@ -44,7 +44,7 @@ function ask(q,o){let d=document.createElement('dialog');d.className='qz';d.setA
  d.innerHTML=`<div class="qh"><b>깜짝 문제${o.n>1?` ${o.i}/${o.n}`:''}</b><span>${KN[q.k]}</span><button type="button" class="sk">건너뛰기</button></div><div class="qm">${body}<div class="qr" role="status"></div></div><div class="qf" hidden>${sc?'<button class="btn g" type="button" data-b="1">장면 다시 보기</button>':''}<button class="btn" type="button" data-n="1">${o.go||'영상 이어 보기'}</button></div>`;
  document.body.append(d);const qr=$('.qr',d),shut=b=>{if(!d)return;const x=d;d=null;hush();try{x.close()}catch(e){}x.remove();o.close(b)};
  const fin=(ok,t)=>{end=true;ok?S.ok():S.no();const no=q.k==='ox'?`${ans==='○'?'맞는':'틀린'} 말이에요.`:'';const ex=sc?sc.s:q.w||(ok?'':'영상을 다시 보며 까닭을 찾아봐요.');
-  qr.innerHTML=`<div class="fb ${ok?'o':'x'}">${sc?`<div class="qp">${CCART.svg(sc.art,{})}</div>`:''}<div><b>${t} ${no}</b>${ex?sen(ex):''}</div></div>`;$('.sk',d).hidden=true;$('.qf',d).hidden=false;$$('.qm button',d).forEach(b=>b.disabled=true);const n=$('[data-n]',d);n.focus({preventScroll:true});setTimeout(()=>d&&qr.scrollIntoView({block:'nearest',behavior:'smooth'}),30)};
+  qr.innerHTML=`<div class="fb ${ok?'o':'x'}">${sc?`<div class="qp">${CCART.svg(sc.art,{})}</div>`:''}<div><b>${t} ${no}</b>${ex?CCEM.html(ex,L,1):''}</div></div>`;$('.sk',d).hidden=true;$('.qf',d).hidden=false;$$('.qm button',d).forEach(b=>b.disabled=true);const n=$('[data-n]',d);n.focus({preventScroll:true});setTimeout(()=>d&&qr.scrollIntoView({block:'nearest',behavior:'smooth'}),30)};
  const put=[];const draw=()=>{const k=$('.bk',d);k.textContent=put.map(i=>tiles[i]).join('');$$('[data-t]',d).forEach(b=>b.disabled=put.includes(+b.dataset.t))};
  const chk=()=>{const v=tiles?put.map(i=>tiles[i]).join(''):$('#qi',d).value;if(!nz(v)){tiles||$('#qi',d).focus();return}
   if(nz(v)===nz(q.a)){$('.bk',d).classList.add('good');if(!tiles)$('#qi',d).disabled=true;return fin(1,'맞아요!')}
@@ -64,13 +64,13 @@ const T={
  vid(){M().innerHTML='<div id="v" style="max-width:max(min(100%,540px),min(100%,calc((100vh - 336px)*1.44)));margin:0 auto;width:100%"></div>'+(L.qz&&L.qz.length?'<button type="button" id="qt" role="switch"><i></i><b></b></button>':'');
   const Q=L.qz||[],seen=new Set();let kill=null,p;
   const next=k=>{const q=Q.find((x,i)=>x.at===k&&!seen.has(i));if(!q||!QON)return false;seen.add(Q.indexOf(q));kill=ask(q,{i:Q.indexOf(q)+1,n:Q.length,close:b=>{if(b!=null){p.go(b);p.start()}else if(!next(k))p.resume()}});return true};
-  p=CCV.mount($('#v'),{title:L.t,logo:D.logo,scenes:L.vid,src:L.voice?`../voice/${D.id}-${li+1}.mp3`:'',hold:next,onend:()=>done()});leave=()=>{p.stop();kill&&kill()};
+  p=CCV.mount($('#v'),{L,title:L.t,logo:D.logo,scenes:L.vid,src:L.voice?`../voice/${D.id}-${li+1}.mp3`:'',hold:next,onend:()=>done()});leave=()=>{p.stop();kill&&kill()};
   if(Q.length){const t=$('#qt');t.onclick=()=>{QON=!QON;try{localStorage.setItem('hj-ccplay-qz',QON?'1':'0')}catch(e){}qt()};const qt=()=>{t.setAttribute('aria-checked',QON);$('b',t).textContent=QON?`중간 문제 ${Q.length}개 켜짐`:'중간 문제 꺼짐'};qt()}},
  find(){const F=L.play.find,sp=F.spots.map(a=>a[0]);let got=[],miss=0;
   M().innerHTML=head('그림에서 찾기',F.q)+`<div class="two"><div class="pic find">${svg(F.art,F.q)}</div><div class="pn"><div class="sl">${sp.map((_,i)=>`<div>${['첫','두','세','네'][i]} 번째를 찾아 눌러 봐요.</div>`).join('')}</div><div id="r"></div></div></div>`;
   const pic=$('.find');$$('.it',pic).forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','그림 '+g.dataset.i)});
   const hit=g=>{const n=+g.dataset.i,k=sp.indexOf(n);if(k<0||got.includes(n))return false;got.push(n);S.ok();const b=g.getBBox(),r=Math.max(26,Math.max(b.width,b.height)/2+7);const c=document.createElementNS('http://www.w3.org/2000/svg','rect');Object.entries({x:b.x-6,y:b.y-6,width:b.width+12,height:b.height+12,rx:Math.min(22,r/2),class:'rg'}).forEach(a=>c.setAttribute(...a));g.appendChild(c);
-   const s=$$('.sl div')[got.length-1],a=F.spots[k];s.className='f';s.innerHTML=`<b>${esc(a[1])}</b>${esc(a[2])}`;if(got.length===sp.length){$('#r').innerHTML=fb(1,'그림 속에서 모두 찾았어요.','잘 찾았어요!');done(miss)}return true};
+   const s=$$('.sl div')[got.length-1],a=F.spots[k];s.className='f';s.innerHTML=`<b>${esc(a[1])}</b>${CCEM.html(a[2],L,1)}`;if(got.length===sp.length){$('#r').innerHTML=fb(1,'그림 속에서 모두 찾았어요.','잘 찾았어요!');done(miss)}return true};
   pic.addEventListener('click',e=>{/* 겹친 항목까지 살펴봄 */const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('.it')).filter((x,i,a)=>x&&a.indexOf(x)===i);if(g.some(hit)||$$('.it',pic).some(x=>{/* 조각 사이 빈 곳을 눌러도 그 그림으로 봄 */const r=x.getBoundingClientRect(),m=8;return e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m&&hit(x)})||g.some(x=>got.includes(+x.dataset.i))||got.length===sp.length)return;miss++;S.no();const r=pic.getBoundingClientRect(),m=document.createElement('span');m.className='miss';m.textContent='여기는 아니에요';m.style.left=e.clientX-r.left+'px';m.style.top=e.clientY-r.top+'px';pic.append(m);setTimeout(()=>m.remove(),1000);
    if(miss===4&&!$('#hint')){$('#r').innerHTML='<button class="btn g" id="hint" type="button" style="margin-top:12px">힌트 보기</button>'}});
   pic.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('it')){e.preventDefault();if(!hit(e.target)){miss++;S.no()}}});
