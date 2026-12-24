@@ -86,6 +86,9 @@ def main():
     t = '<script id="ccart"></script>'
     assert s.count(t) == 1
     s = s.replace(t, '<style>' + rd(HERE / 'art' / 'player.css') + '</style><script id="ccart">' + build_play.art().replace('</script', '<\\/script') + '</script>')
+    t = '<script id="ccdeck"></script>'
+    assert s.count(t) == 1
+    s = s.replace(t, '<script id="ccdeck">' + rd(HERE / 'deck.js') + '</script>')
     b = '<script>\n{'
     assert s.count(b) == 1
     s = s.replace(b, '<script>' + rd(HERE / 'menu' / 'menu.js') + f'</script>\n<script>window.HJ_SITE={js};</script>\n' + b)
