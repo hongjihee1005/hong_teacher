@@ -143,10 +143,11 @@ const FK=Object.fromEntries(FONTS.map(f=>[f.k,f]));
 const famOf=f=>`'hjl-${f.g}','Nanum Myeongjo','AppleMyungjo','Batang','Pretendard Variable',Pretendard,serif`;
 
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const DEF={kind:'award',school:'',grade:'',ban:'',names:'',blankN:1,title:{award:'상장',done:'수료증',appoint:'임명장'},body:Object.assign({},BODY),sub:Object.assign({},SUB),extra:{award:'',done:'',appoint:''},whoOn:'1',whoLb:'이름',align:'c',
+const DEF={kind:'award',school:'',grade:'',ban:'',names:'',blankN:1,title:{award:'상장',done:'수료증',appoint:'임명장'},body:Object.assign({},BODY),sub:Object.assign({},SUB),extra:{award:'',done:'',appoint:''},whoOn:'1',whoLb:'',whoPos:'r',align:'c',
  award:'',reason:'',course:'',role:'',date:'',giver:'',org:'',noOn:'0',noPre:'',noStart:1,seal:'0',
  size:'p',frame:'classic',color:'#A8781E',emb:'medal',fill:'0',font:'myeongjo',ov:{},off:{},shift:0};
 let S;try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+if(!S.w2){if(S.whoLb==='이름')S.whoLb='';S.w2=1}
 ['title','body','sub','extra'].forEach(k=>{S[k]=Object.assign({},DEF[k],S[k]||{})});
 if(!S.date)S.date=today();
 if(!S.noPre)S.noPre=S.date.slice(0,4)+'-';
@@ -252,7 +253,7 @@ function certHtml(st,i,x,y,W,H){
  const aw=fillText(S.sub[S.kind],st);
  const cls=V.학년&&V.반?`${V.학년}학년 ${V.반}반`:'';
  const lb=String(S.whoLb||'').trim();
- const who=S.whoOn==='0'?'':`<div class="cf-who">${cls?`<span class="cl">${esc(cls)}</span>`:''}${lb?`<span class="lb">${esc(lb)}</span>`:''}${st.nm?`<b>${esc(st.nm)}</b>`:'<span class="bl"></span>'}</div>`;
+ const who=S.whoOn==='0'?'':`<div class="cf-who cf-who-${S.whoPos||'r'}">${cls?`<span class="cl">${esc(cls)}</span>`:''}${lb?`<span class="lb">${esc(lb)}</span>`:''}${st.nm?`<b>${esc(st.nm)}</b>`:'<span class="bl"></span>'}</div>`;
  const org=orgText(),gv=S.giver.trim();
  const seal=S.seal==='1'&&gv?`<span class="cf-seal">${sealSvg(gv,fam)}</span>`:'';
  const gvl=org||gv?`<div class="cf-gv">${org?`<span>${esc(org)}</span>`:''}${gv?`<b>${esc(gv)}</b>`:''}${seal}</div>`:'';
@@ -309,7 +310,7 @@ function render(){
  $$('#cfFonts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.font)));
  $('#cfNoIn').hidden=S.noOn!=='1';
  $('#cfTitle').value=S.title[S.kind]||'';$('#cfBody').value=S.body[S.kind]||'';$('#cfSub').value=S.sub[S.kind]||'';$('#cfExtra').value=S.extra[S.kind]||'';
- setPressed('segWho',S.whoOn);setPressed('segAlign',S.align);$('#cfWhoIn').hidden=S.whoOn==='0';$('#cfWhoLb').value=S.whoLb;
+ setPressed('segWho',S.whoOn);setPressed('segWhoPos',S.whoPos||'r');$('#cfWhoPosRow').hidden=S.whoOn==='0';setPressed('segAlign',S.align);$('#cfWhoIn').hidden=S.whoOn==='0';$('#cfWhoLb').value=S.whoLb;
  renderTpl();renderKeys();
  $('#cfBlankRow').hidden=!!roster().length;
  renderTable();draw();refreshFont()}
@@ -503,7 +504,7 @@ $('#cfBody').oninput=()=>{S.body[S.kind]=$('#cfBody').value;reDraw();clearTimeou
 $('#cfSub').oninput=()=>{S.sub[S.kind]=$('#cfSub').value;reDraw()};
 $('#cfExtra').oninput=()=>{S.extra[S.kind]=$('#cfExtra').value;reDraw()};
 $('#cfWhoLb').oninput=()=>{S.whoLb=$('#cfWhoLb').value;reDraw()};
-[['segWho','whoOn'],['segAlign','align']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;render()}});
+[['segWho','whoOn'],['segWhoPos','whoPos'],['segAlign','align']].forEach(([id,k])=>{$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;render()}});
 $('#cfTpl').onchange=()=>{const t=(BODIES[S.kind]||[])[+$('#cfTpl').value];if(!t)return;const cur=(S.body[S.kind]||'').trim();
  if(cur&&!(BODIES[S.kind]||[]).some(x=>x[2]===cur)&&!confirm('지금 본문을 예시 문구로 바꿀까요? 고쳐 쓴 글은 사라져요.')){renderTpl();return}
  S.body[S.kind]=t[2];if(t[3])S.title[S.kind]=t[3];else if(TPLTITLES.has(S.title[S.kind]))S.title[S.kind]=KINDS[S.kind].title;
