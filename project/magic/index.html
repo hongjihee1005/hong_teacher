@@ -1974,7 +1974,7 @@ var top=document.querySelector('.hj-top');if(!top)return;
   var d=document.createElement('div');d.className='hj-tdlg';d.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="hj-tdh"><h2 id="hj-tdh">교사 메뉴 켜기</h2>'+
    '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 우리 반 교실·업무 메뉴와 선생님 도구가 보여요. 같이 쓰는 컴퓨터에서는 쓴 뒤 꺼 주세요.</p>'+
    '<input type="password" autocomplete="current-password" aria-label="비밀번호"><p class="hj-terr" aria-live="polite"></p>'+
-   '<p class="hj-tmail">비밀번호를 모르시는 선생님은 <a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로 메일을 보내 문의해 주세요. 소속 학교와 이름을 적어 주시면 확인한 뒤 안내해 드려요.</p>'+
+   '<p class="hj-tmail"><a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로 메일을 보내 문의해 주세요.</p>'+
    (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p><button type="button" class="hj-tfind">비밀번호 찾기 (만든 사람 전용)</button></p>':'')+'<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div></form>';
   document.body.appendChild(d);var f=d.querySelector('form'),inp=d.querySelector('input'),er=d.querySelector('.hj-terr');
   function close(){d.parentNode&&d.parentNode.removeChild(d);b.focus()}
