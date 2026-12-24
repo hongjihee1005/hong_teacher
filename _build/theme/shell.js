@@ -178,7 +178,7 @@
  /* 오른쪽: 오늘의 수업 */
  var side=el('div','hs-side'),pan=el('div','hs-panel');
  var pe=el('div','hs-pe');pe.appendChild(ico('book'));pe.appendChild(D.createTextNode('오늘의 수업'));pan.appendChild(pe);
- var mins=0,nst=0;if(plan)[].forEach.call(plan.querySelectorAll('.st'),function(b){nst++;var m=/(\d+)\s*분/.exec(b.textContent);if(m)mins+=+m[1]});
+ var mins=0,nst=0;if(plan)[].forEach.call(plan.querySelectorAll('.st'),function(b){nst++;var ms=b.querySelector('small');var m=/(\d+)\s*분/.exec((ms||b).textContent);if(m)mins+=+m[1]});
  var facts=el('div','hs-facts');
  if(mins){var f1=el('div','hs-fact');f1.appendChild(el('b','',mins+'분'));f1.appendChild(el('span','','수업 시간'));facts.appendChild(f1)}
  if(nst){var f2=el('div','hs-fact');f2.appendChild(el('b','',nst+'단계'));f2.appendChild(el('span','','수업 단계'));facts.appendChild(f2)}

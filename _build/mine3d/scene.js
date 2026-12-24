@@ -34,10 +34,10 @@ const lamp = (st, dyn, g, x, y, z, c = 0xffd98a) => { st.add(mesh(cyl(.015, .015
 export function build(scene, dyn, RM) {
   const W = { layers: [], surf: new THREE.Group() }, st = new THREE.Group(), g = new THREE.Group(); scene.add(g);
   /* ── 땅 위 ── */
-  const grass = mat(0x86c564, 1), T0 = 60;
+  const grass = mat(0x86c564, 1), T0 = 120;
   g.add(mesh(rbox(T0, 1, 9, .1), grass, 0, -.5, -2.1), mesh(new THREE.PlaneGeometry(160, 60).rotateX(-PI / 2), mat(0x7dbb62, 1), 0, -.05, -36));
   [[-26, -24, 13], [-4, -30, 16], [22, -26, 14], [42, -30, 17], [-46, -30, 16]].forEach(([x, z, r], i) => { const m = mesh(new THREE.SphereGeometry(r, 26, 16), mat(i % 2 ? 0x7dbb62 : 0x94cc74, 1), x, -r * .5, z, false); m.scale.set(1.5, .75, .6); st.add(m) });
-  [[-23, -4.5, 1.8], [-20.5, -3, 1.4], [18, -4.6, 1.8], [21, -3, 1.5], [24.5, -5, 1.9], [9, -5.6, 1.6], [-27, -5, 1.9]].forEach(([x, z, k], i) => st.add(at(i % 3 === 1 ? pine(k) : tree(k, i % 2 ? 0x5ab05c : 0x4fa85a), x, 0, z)));
+  [[-23, -4.5, 1.8], [-20.5, -3, 1.4], [18, -4.6, 1.8], [21, -3, 1.5], [24.5, -5, 1.9], [9, -5.6, 1.6], [-27, -5, 1.9], [-32, -4, 1.7], [-36, -5.4, 1.9], [-41, -3.6, 1.6], [-46, -5, 1.9], [30, -4, 1.7], [35, -5.2, 1.9], [41, -4, 1.7], [47, -5, 1.9]].forEach(([x, z, k], i) => st.add(at(i % 3 === 1 ? pine(k) : tree(k, i % 2 ? 0x5ab05c : 0x4fa85a), x, 0, z)));
   for (let i = 0; i < 16; i++) st.add(at(flower(1.1, [0xe5534b, 0xffd23f, 0xf48ab8, 0xffffff][i % 4]), -25 + i * 3.3 + rn(i), 0, 1.4 + rn(i + 5) * .6)); st.add(at(fence(6, .8, 9), 20, 0, 1));
   /* 승강기 탑 */
   const wd = mat(0x9a6234, .8), wd2 = mat(0x7a4a28, .85); [-1, 1].forEach(s => [-1, 1].forEach(z => { const l = mesh(rbox(.28, 6.2, .28, .04), wd, SX + s * 1.75, 3, -.8 + z * 1.4); l.rotation.z = s * .07; st.add(l) })); [1.6, 3.4, 5.2].forEach(y => [-2.2, .6].forEach(z => st.add(mesh(rbox(3.7, .2, .2, .04), wd2, SX, y, z)))); st.add(mesh(rbox(4.3, .24, 3.9, .05), wd2, SX, 6.1, -.8)); { const r = new THREE.Shape(); r.moveTo(-2.7, 0); r.lineTo(2.7, 0); r.lineTo(0, 1.6); r.closePath(); st.add(mesh(new THREE.ExtrudeGeometry(r, { depth: 4.2, bevelEnabled: false }), mat(0xd0523c, .7), SX, 6.2, -2.9)) }
@@ -46,7 +46,7 @@ export function build(scene, dyn, RM) {
   const hs = G(mesh(rbox(6, 3.4, 3.4, .06), mat(0xf6e2bc, .9), 0, 1.7, 0), mesh(rbox(1.7, 2.4, .14, .05), mat(0x8a4f33, .7), 0, 1.2, 1.7), mesh(rbox(1.1, 1, .14, .04), mat(0xa8dcf4, .25), -2, 1.9, 1.7), mesh(rbox(1.1, 1, .14, .04), mat(0xa8dcf4, .25), 2, 1.9, 1.7), ball(.09, mat(0xf2c230, .3, .4), .55, 1.2, 1.82)); { const r = new THREE.Shape(); r.moveTo(-3.6, 0); r.lineTo(3.6, 0); r.lineTo(0, 2); r.closePath(); hs.add(mesh(new THREE.ExtrudeGeometry(r, { depth: 4, bevelEnabled: false }), mat(0x3b6fd6, .7), 0, 3.4, -2)) } hs.position.set(13, 0, -3.4); st.add(hs, at(sign('보물 창고', 2.6), 13, 3, -1.55));
   st.add(at(sign('보석 광산', 3.6), SX, 7.35, 1.45));
   /* ── 땅속 ── */
-  const X = 30; for (let l = 1; l <= 4; l++) { const [c, c2, c3] = PAL[l - 1], y = fy(l), top = y + TH, L = { y, g: new THREE.Group() }, m = flat(c), mf = flat(c2), s2 = new THREE.Group(); g.add(L.g); const w = X1 - X0, cx = (X0 + X1) / 2, D = ZF - ZB;
+  const X = 58; for (let l = 1; l <= 4; l++) { const [c, c2, c3] = PAL[l - 1], y = fy(l), top = y + TH, L = { y, g: new THREE.Group() }, m = flat(c), mf = flat(c2), s2 = new THREE.Group(); g.add(L.g); const w = X1 - X0, cx = (X0 + X1) / 2, D = ZF - ZB;
     L.g.add(at(bump(w + 1, TH + 1, .75, m, l), cx, y + TH / 2, ZB), at(rot(bump(w + 1, D, .22, flat(c3), l + 5), -PI / 2), cx, y, (ZB + ZF) / 2), at(rot(bump(w + 1, D, .8, mf, l + 9), PI / 2), cx, top, (ZB + ZF) / 2), at(rot(bump(D, TH, .5, mf, l + 13), 0, -PI / 2), X1, y + TH / 2, (ZB + ZF) / 2));
     /* 잘린 땅(앞면) */
     const cut = (a, b, ya, yb, sd) => { const q = bump(b - a, yb - ya, .32, mf, sd); q.position.set((a + b) / 2, (ya + yb) / 2, ZF); s2.add(q) }; cut(-X, SX - 2.1, y - (l === 4 ? 6 : 0) - .1, y + PH, l * 3); cut(X1 - .1, X, y - (l === 4 ? 6 : 0) - .1, y + PH, l * 3 + 1); cut(X0 - .4, X1, top - .1, y + PH + .02, l * 3 + 2); if (l === 4) cut(SX - 2.2, X1, y - 6, y + .02, 77);

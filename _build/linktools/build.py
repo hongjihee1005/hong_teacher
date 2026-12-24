@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""교실 도구 › QR 코드 만들기 · 인터넷 주소 줄이기 (2026-12-02 선생님 요청)
+"""교실 도구 › QR 코드 만들기 · 인터넷 주소 줄이기 (2026-12-02) · PDF 자르기·합치기 (2026-12-24 선생님 요청)
 
     python3 _build/linktools/build.py      # qr/index.html · shorturl/index.html
 
@@ -48,16 +48,20 @@ PAGES = {
   'shorturl': dict(title='인터넷 주소 줄이기', ico='🔗', body=SHORT_BODY, app='short.js',
              intro='긴 인터넷 주소를 짧은 주소로 바꿔요. 칠판에 쓰거나 학생이 따라 치기 쉬워요.',
              foot='긴 인터넷 주소를 짧게 줄이는 교실 도구입니다.'),
+  'pdf': dict(title='PDF 자르기·합치기', ico='📑', body=None, app='pdf.js', css='pdf.css',
+             intro='여러 PDF·그림을 하나로 합치거나, 필요한 쪽만 골라내고 여러 파일로 나눠요. 파일은 이 기기 안에서만 다뤄요.',
+             foot='PDF를 자르고 합치는 교실 도구입니다.'),
 }
+PAGES['pdf']['body'] = rd(HERE / 'pdf_body.html')
 
 def build(key):
     P = PAGES[key]
     rep = {'{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{DESC}': P['intro'], '{BODY}': P['body'],
-           '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{CSS}': rd(HERE / 'page.css') + (rd(HERE / P['css']) if P.get('css') else ''), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
     s = rd(HERE / 'page.html')
     for k, v in rep.items(): s = s.replace(k, v)
-    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', rd(HERE / 'common.js')).replace('{APP}', rd(HERE / P['app']))
+    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js') if key in ('qr', 'shorturl') else '').replace('{COMMON}', rd(HERE / 'common.js')).replace('{APP}', rd(HERE / P['app']))
     out = ROOT / key / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''
@@ -66,4 +70,4 @@ def build(key):
     out.write_text(s, encoding='utf-8'); return True
 
 if __name__ == '__main__':
-    print(f'QR·주소 줄이기 {sum(build(k) for k in PAGES)}쪽 다시 만듦')
+    print(f'QR·주소 줄이기·PDF {sum(build(k) for k in PAGES)}쪽 다시 만듦')

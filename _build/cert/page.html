@@ -9,10 +9,12 @@
 <p class="sub">{INTRO}</p>
 <div class="cf-wrap">
 <div class="cf-set">
-<section class="lt-card"><h2>1. 무엇을 만들까요?</h2>
+<nav class="cf-steps" id="cfSteps" aria-label="만드는 차례"><button type="button" data-s="1" aria-current="step"><i>1</i><b>종류·명단</b></button><button type="button" data-s="2"><i>2</i><b>글 쓰기</b></button><button type="button" data-s="3"><i>3</i><b>주는 사람</b></button><button type="button" data-s="4"><i>4</i><b>꾸미기</b></button></nav>
+<div class="cf-step" data-step="1">
+<section class="lt-card"><h2>무엇을 만들까요?</h2>
 <div class="cf-kinds" id="cfKinds" role="radiogroup" aria-label="만들 것"></div></section>
 
-<section class="lt-card"><h2>2. 우리 반 명단</h2>
+<section class="lt-card"><h2>우리 반 명단</h2>
 <div class="cf-row3">
 <label><span>학교</span><input class="lt-in" id="cfSchool" placeholder="예: 동그라미초등학교"></label>
 <label><span>학년</span><input class="lt-in" id="cfGrade" inputmode="numeric" placeholder="3"></label>
@@ -25,8 +27,10 @@
 <span class="lt-msg" id="cfRosterMsg"></span></div>
 <div class="cf-blank" id="cfBlankRow"><label>명단 없이 이름 칸을 비운 채로 <input class="lt-in" id="cfBlankN" type="number" min="1" max="100" step="1"> 장 만들기</label></div>
 </section>
+<div class="cf-snav"><span></span><button class="lt-btn go" type="button" data-go="2">이어서 ▶</button></div></div>
 
-<section class="lt-card"><h2>3. 무엇이라고 쓸까요?</h2>
+<div class="cf-step" data-step="2" hidden>
+<section class="lt-card"><h2>무엇이라고 쓸까요?</h2>
 <p class="lt-msg">종이에 들어가는 글을 위에서 아래 차례대로 모두 고칠 수 있어요. 칸을 비우면 그 줄은 빠져요.</p>
 <label class="lt-lab" for="cfTitle">① 제목</label>
 <input class="lt-in cf-w" id="cfTitle">
@@ -49,7 +53,8 @@
 
 <div class="cf-opt cf-mt"><span class="cf-ol">③ 이름 줄</span><div class="lt-row">
 <div class="cf-seg" id="segWho"><button type="button" data-v="1">보이기</button><button type="button" data-v="0">빼기</button></div>
-<label class="cf-noin" id="cfWhoIn">앞 글자 <input class="lt-in" id="cfWhoLb" placeholder="이름"></label></div></div>
+<label class="cf-noin" id="cfWhoIn">앞 글자 <input class="lt-in" id="cfWhoLb" placeholder="예: 성명 (비우면 없음)"></label></div></div>
+<div class="cf-opt" id="cfWhoPosRow"><span class="cf-ol">이름 자리</span><div class="cf-seg" id="segWhoPos"><button type="button" data-v="l">왼쪽</button><button type="button" data-v="c">가운데</button><button type="button" data-v="r">오른쪽</button></div></div>
 
 <label class="lt-lab" for="cfTpl">④ 본문 — 예시 문구 고르기 <small class="cf-hint" id="cfTplCnt"></small></label>
 <select class="lt-in cf-w" id="cfTpl"></select>
@@ -63,9 +68,13 @@
 
 <label class="lt-lab" for="cfExtra">⑤ 덧붙이는 글 <small class="cf-hint">본문 아래 작은 글씨 (예: 선생님의 한마디). 비우면 빠져요.</small></label>
 <textarea class="lt-in" id="cfExtra" rows="2" placeholder="예: 늘 응원할게요!"></textarea>
-<p class="cf-hint">⑥ 날짜 · ⑦ 주는 사람은 아래에서 고쳐요. 날짜를 지우면 날짜 줄이 빠져요.</p>
+</section>
+<div class="cf-snav"><button class="lt-btn" type="button" data-go="1">◀ 앞 단계</button><button class="lt-btn go" type="button" data-go="3">이어서 ▶</button></div></div>
 
-<div class="cf-row2 cf-mt">
+<div class="cf-step" data-step="3" hidden>
+<section class="lt-card"><h2>날짜와 주는 사람</h2>
+<p class="lt-msg">⑥ 날짜를 지우면 날짜 줄이 빠져요.</p>
+<div class="cf-row2">
 <label><span>날짜</span><input class="lt-in" id="cfDate" type="date"></label>
 <label><span>주는 사람 이름</span><input class="lt-in" id="cfGiver" placeholder="예: 홍길동"></label></div>
 <label class="lt-lab" for="cfOrg">주는 사람 소속 (비우면 학교·학년·반으로 저절로)</label>
@@ -76,8 +85,10 @@
 <div class="cf-opt"><span class="cf-ol">도장</span><div class="cf-seg" id="segSeal"><button type="button" data-v="0">넣지 않기</button><button type="button" data-v="1">이름 도장</button></div></div>
 <p class="lt-msg" id="cfSealMsg">이름 도장은 주는 사람 이름을 붉은 네모 안에 넣어 그려요. 학교장 이름으로 주는 공식 상장은 학교 직인을 받으세요.</p>
 </section>
+<div class="cf-snav"><button class="lt-btn" type="button" data-go="2">◀ 앞 단계</button><button class="lt-btn go" type="button" data-go="4">이어서 ▶</button></div></div>
 
-<section class="lt-card"><h2>4. 꾸미기</h2>
+<div class="cf-step" data-step="4" hidden>
+<section class="lt-card"><h2>꾸미기</h2>
 <div class="cf-opt"><span class="cf-ol">크기</span><div class="cf-seg" id="segSize"><button type="button" data-v="p">A4 세로</button><button type="button" data-v="l">A4 가로</button><button type="button" data-v="a5">A5 (A4 한 장에 두 장)</button></div></div>
 <div class="cf-opt cf-optf"><span class="cf-ol">테두리</span><div class="cf-seg cf-frames" id="segFrame"></div></div>
 <div class="cf-opt"><span class="cf-ol">색</span><div class="cf-seg cf-colors" id="segColor"></div></div>
@@ -86,6 +97,7 @@
 <div class="cf-opt cf-optf"><span class="cf-ol">글꼴</span><div class="cf-seg cf-fonts" id="cfFonts"></div></div>
 <p class="lt-msg bad" id="cfFontMsg"></p>
 </section>
+<div class="cf-snav"><button class="lt-btn" type="button" data-go="3">◀ 앞 단계</button><span class="cf-sdone">다 됐으면 오른쪽에서 인쇄하거나 저장하세요.</span></div></div>
 </div>
 
 <div class="cf-view">
@@ -97,13 +109,13 @@
 <p class="lt-msg" id="cfExpMsg" aria-live="polite"></p>
 <div class="cf-stage" id="cfStage"></div>
 <p class="lt-msg bad" id="cfWarn"></p></section>
-<section class="lt-card cf-notes"><h2>알아 두기</h2><ul class="lt-note">
+<details class="lt-card cf-notes"><summary>알아 두기 · 인쇄할 때</summary><ul class="lt-note">
 <li>인쇄 창에서 <b>배율&nbsp;100%</b>(실제 크기), <b>여백&nbsp;없음</b>으로 하세요. 테두리 안쪽에 여백이 들어 있어요.</li>
 <li>상장 종이(두꺼운 종이)에 찍을 때는 먼저 보통 종이에 한 장 찍어 보세요.</li>
 <li>글이 길면 글자가 저절로 작아져 한 장에 들어가요.</li>
 <li>PDF와 한글 파일은 쪽마다 그림 한 장이라 글자를 고칠 수 없어요. 한글 파일에는 가로 상장을 세워서 넣어요.</li>
 <li>명단은 이 기기에만 저장돼요. 함께 쓰는 컴퓨터라면 다 쓴 뒤 지워 주세요.</li></ul>
-<div class="lt-row cf-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="cfClear">명단과 설정 지우기</button></div></section>
+<div class="lt-row cf-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="cfClear">명단과 설정 지우기</button></div></details>
 </div>
 </div>
 <div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a>{FOOT}</div>
@@ -111,4 +123,11 @@
 <div id="cfPrintHost"></div>
 <script>{HWPX}</script>
 <script>{APP}</script>
+<script>(function(){var st=document.getElementById('cfSteps'),ps=document.querySelectorAll('.cf-step');
+function go(n,scroll){ps.forEach(function(p){p.hidden=p.dataset.step!=n});st.querySelectorAll('button').forEach(function(b){if(b.dataset.s==n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+try{sessionStorage.setItem('hj-cert-step',n)}catch(e){}
+if(scroll){var r=st.getBoundingClientRect();if(r.top<0)window.scrollBy(0,r.top-12)}}
+st.onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.s,1)};
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go,1)}});
+var s0='1';try{s0=sessionStorage.getItem('hj-cert-step')||'1'}catch(e){}go(s0,0)})();</script>
 </body></html>

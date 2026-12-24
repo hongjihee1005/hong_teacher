@@ -49,6 +49,7 @@ def ko(s, nl='\n', mx=MAX):
     """nl: 문장 사이에 넣을 줄바꿈(없으면 묶기만)"""
     if not isinstance(s, str) or ' ' not in s: return s
     tags = []; s = re.sub(r'<[^>]+>', lambda m: tags.append(m.group(0)) or f'\x01{len(tags) - 1}\x02', s)
+    s = re.sub(r'((?:^|[\s"])\*\*\?) ', '\\1' + NB, s)   # '**? 자리**'의 물음표는 문장 끝이 아님
     parts = [s]
     if nl:
         t = re.sub(r'(\S[.!?](?:\*\*)?["”]?(?:\x01\d+\x02)?) (?=\S)', lambda m: m.group(1) + '\n', s)

@@ -8,7 +8,7 @@
 <main>
 <header class="v3-head"><h1>{TITLE} <span>3D</span></h1><p>{G}학년 · 자물쇠와 장치 {N}개</p><a class="v3-home" href="index.html" hidden>방탈출 목록</a></header>
 <section class="tl-stage" id="tlStage" aria-label="방탈출">
-<div class="tl-bar"><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><label class="v3-vol"><span>음량</span><input type="range" id="v3Vol" min="0" max="100" step="5" value="40"><output id="v3VolN" for="v3Vol">40</output></label><button type="button" class="tl-btn" id="v3Bgm" data-a="bgm" aria-pressed="true">배경음악</button><button type="button" class="tl-btn" id="tlFull">크게 보기</button></div>
+<div class="tl-bar"><span class="pl-nm"><b>{TITLE}</b><small>{G}학년</small></span><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><div class="pl-set"><button type="button" class="tl-btn pl-sb" id="plSet" aria-expanded="false" aria-controls="plPop">설정</button><div class="pl-pop" id="plPop"><span id="plSnd"></span><label class="v3-vol"><span>음량</span><input type="range" id="v3Vol" min="0" max="100" step="5" value="40"><output id="v3VolN" for="v3Vol">40</output></label><button type="button" class="tl-btn" id="v3Bgm" data-a="bgm" aria-pressed="true">배경음악</button><button type="button" class="tl-btn" id="tlFull">크게 보기</button><button type="button" class="tl-btn pl-teach" id="plTch" title="선생님용: 자물쇠 창에 정답 보기 단추를 켜요" aria-pressed="false">정답 단추 보기</button><a class="pl-home" href="index.html" hidden>방탈출 목록</a></div></div></div>
 <div class="tl-host" id="tlHost"><div class="v3-load"><b>{LOAD}</b><i><i id="v3Bar"></i></i><p id="v3Msg">마법사와 기사가 준비하고 있어요.</p></div></div>
 </section>
 <details class="tl-how es-guide"><summary>선생님 안내</summary><ul>
@@ -31,7 +31,7 @@ window.V3A={ASSETS};window.V3V={VOICE};</script>
 <script>{VIEW}</script>
 <script>
 (function () {
-  if (/\/project\/escape\//.test(location.pathname)) document.querySelector('.v3-home').hidden = false;
+  if (/\/project\/escape\//.test(location.pathname)) [].forEach.call(document.querySelectorAll('.v3-home,.pl-home'), function (x) { x.hidden = false });
   var st = document.getElementById('tlStage'), fb = document.getElementById('tlFull'), host = document.getElementById('tlHost');
   function big() { return document.fullscreenElement === st || st.classList.contains('tl-max') }
   function lab() { fb.textContent = big() ? '작게 보기' : '크게 보기' }
@@ -40,16 +40,22 @@ window.V3A={ASSETS};window.V3V={VOICE};</script>
   var vi = document.getElementById('v3Vol'), vn = document.getElementById('v3VolN'); vi.value = Math.round(SND3.vol() * 100); vn.textContent = vi.value;
   vi.oninput = function () { SND3.vol(vi.value / 100); vn.textContent = vi.value }; vi.onchange = function () { SND3.ding() }; vi.parentNode.onclick = function (e) { e.stopPropagation() };
   var mb = document.getElementById('v3Bgm'); mb.setAttribute('aria-pressed', SND3.bgm()); mb.onclick = function () { SND3.bgm(!SND3.bgm()); mb.setAttribute('aria-pressed', SND3.bgm()) };
+  /* 놀이 화면: 소리·목록 단추는 '설정' 안에 모음 */
+  var ps = document.querySelector('.pl-set'), pb = document.getElementById('plSet');
+  function pop(o) { ps.classList.toggle('on', o); pb.setAttribute('aria-expanded', o) }
+  pb.onclick = function () { pop(!ps.classList.contains('on')) }; document.addEventListener('click', function (e) { if (!ps.contains(e.target) && document.contains(e.target)) pop(false) }); ps.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pop(false); pb.focus() } });
+  var tb = document.getElementById('plTch'); tb.onclick = function () { tb.setAttribute('aria-pressed', document.body.classList.toggle('lk-tch')) };
+  document.body.classList.add('pl-{PL}', 'md-{MD}');
   /* 시작 화면: 판(넓은 화면 높이 800, 휴대전화 너비 390)을 화면에 맞춰 키움 */
   function fit() {
-    var e = host.querySelector('.st'), B = document.body.classList; B.toggle('v3-st', !!e); if (!e) { host.style.height = ''; return }
+    var e = host.querySelector('.st'), B = document.body.classList; B.toggle('v3-st', !!e); B.toggle('v3-pl', !e); B.toggle('v3-pg', !!host.querySelector('.es-main')); if (e) pop(false); if (!e) { host.style.height = ''; return }
     var W = st.clientWidth, mo = W < 700, f = big(), S = e.style; e.classList.toggle('mo', mo);
     if (mo) { var k = W / 390; S.width = '390px'; S.height = 'auto'; S.minHeight = f ? innerHeight / k + 'px' : ''; S.transform = 'scale(' + k + ')'; host.style.height = e.offsetHeight * k + 'px'; if (f) st.style.overflowY = 'auto' }
     else { var H = f ? innerHeight : Math.max(440, Math.min(innerHeight - 34, W * .7)), z = Math.min(H / 800, W / 1180); S.minHeight = ''; S.width = W / z + 'px'; S.height = H / z + 'px'; S.transform = 'scale(' + z + ')'; host.style.height = H + 'px' }
   }
   addEventListener('resize', fit); document.addEventListener('fullscreenchange', function () { setTimeout(fit, 60) }); new MutationObserver(fit).observe(host, { childList: true }); if (document.fonts) document.fonts.ready.then(fit);
-  new MutationObserver(fit).observe(st, { attributes: true, attributeFilter: ['class'] });
-  var api = { bar: function (t) { document.getElementById('tlBarT').innerHTML = t || '' }, fit: fit }, bar = document.getElementById('v3Bar');
+  fit(); new MutationObserver(fit).observe(st, { attributes: true, attributeFilter: ['class'] });
+  var api = { bar: function (t) { var T = document.getElementById('tlBarT'), D = document.getElementById('plSnd'); T.innerHTML = t || ''; var q = T.querySelector('.es-snds'); if (q) { D.innerHTML = ''; D.appendChild(q) } document.body.classList.toggle('pl-many', T.querySelectorAll('.es-pbar i').length > 20); fit() }, fit: fit }, bar = document.getElementById('v3Bar');
   setTimeout(function () {
     /* 3D 간판은 그림으로 굳어지므로 간판 글꼴이 온 뒤에 만듦(늦으면 4초까지만 기다림) */
     var sf = {SIGNF}, fr = document.fonts && document.fonts.load ? Promise.race([document.fonts.load(sf[0], sf[1]).catch(function () {}), new Promise(function (k) { setTimeout(k, 4000) })]) : Promise.resolve();

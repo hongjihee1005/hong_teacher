@@ -268,6 +268,20 @@ body[data-paper="label"] [data-paper="plain"],body[data-paper="plain"] [data-pap
 .lb-mini{flex:none;display:grid;grid-template-columns:repeat(4,7px);grid-auto-rows:6px;gap:2px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:3px}
 .lb-mini b{border-radius:1px;background:#E7EAEE}
 .lb-mini .c1{background:#D9473A}.lb-mini .c2{background:#2A6DB5}.lb-mini .c3{background:#3E9A3A}
+/* 재구조화(2026-12-24 선생님 요청): 빠르게·종류·명단·꾸미기·종이 단계로 나눠 한 번에 하나만 */
+.lb-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px;border-bottom:1px solid var(--line)}
+.lb-steps button{font:inherit;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 4px 11px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--soft);cursor:pointer;min-width:0}
+.lb-steps i{font-style:normal;font-size:13px;font-weight:700;width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--line)}
+.lb-steps b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-steps button:hover{color:var(--ink)}
+.lb-steps button[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.lb-steps button[aria-current] i{background:var(--acc);border-color:var(--acc);color:#fff}
+.lb-step[hidden]{display:none}
+.lb-snav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}
+.lb-sdone{font-size:14.5px;color:var(--soft)}
+details.lb-notes>summary{cursor:pointer;font-weight:700;font-size:17px}
+details.lb-notes[open]>summary{margin-bottom:8px}
+@media (max-width:520px){.lb-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2719,6 +2733,8 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <p class="sub">명단을 한 번 넣으면 책상 이름표, 사물함 라벨, 공책 라벨, 이름 스티커를 한꺼번에 인쇄해요.</p>
 <div class="lb-wrap">
 <div class="lb-set">
+<nav class="lb-steps" id="lbSteps" aria-label="만드는 차례"><button type="button" data-s="0" aria-current="step"><i>⚡</i><b>빠르게</b></button><button type="button" data-s="1"><i>1</i><b>종류·명단</b></button><button type="button" data-s="2"><i>2</i><b>꾸미기</b></button><button type="button" data-s="3"><i>3</i><b>종이</b></button></nav>
+<div class="lb-step" data-step="0">
 <section class="lt-card lb-quick"><h2>⚡ 빠르게 만들기 <small>칸 크기와 명단만 넣으면 끝</small></h2>
 <div class="lb-row2b">
 <label><span>한 칸의 가로 (mm)</span><input class="lt-in" id="lbQw" type="number" min="10" max="210" step="0.1" inputmode="decimal" placeholder="예: 99.1"></label>
@@ -2727,11 +2743,12 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <label class="lt-lab" for="lbQnames">학생 명단 (한 줄에 한 명씩 '번호 이름', 엑셀에서 붙여 넣어도 돼요)</label>
 <textarea class="lt-in" id="lbQnames" rows="5" placeholder="1 김하늘&#10;2 이바다&#10;3 박구름"></textarea>
 <p class="lb-sum lb-qsum" id="lbQsum"></p></section>
-
-<section class="lt-card"><h2>1. 무엇을 만들까요?</h2>
+<div class="lb-snav"><span class="lb-sdone">라벨지 칸 크기를 알면 여기까지만 해도 돼요.</span><button class="lt-btn" type="button" data-go="1">자세히 고르기 ▶</button></div></div>
+<div class="lb-step" data-step="1" hidden>
+<section class="lt-card"><h2>무엇을 만들까요?</h2>
 <div class="lb-kinds" id="lbKinds" role="radiogroup" aria-label="만들 것"></div></section>
 
-<section class="lt-card"><h2>2. 우리 반 명단</h2>
+<section class="lt-card"><h2>우리 반 명단</h2>
 <div class="lb-row3">
 <label><span>학교 (없어도 돼요)</span><input class="lt-in" id="lbSchool" placeholder="예: 동그라미초"></label>
 <label><span>학년</span><input class="lt-in" id="lbGrade" inputmode="numeric" placeholder="3"></label>
@@ -2746,8 +2763,9 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <p class="lt-msg"><span class="lb-sen">체크를 끄면 그 학생은 인쇄하지 않아요.</span> <span class="lb-sen">그림을 누르면 다른 그림으로 바꿔요.</span></p>
 <div class="lt-row lb-mt"><button class="lt-btn sm" type="button" id="lbAllOn">모두 고르기</button><button class="lt-btn sm" type="button" id="lbAllOff">모두 끄기</button><button class="lt-btn sm" type="button" id="lbPicReset">그림 처음대로</button></div>
 <div class="lb-tbl" id="lbTbl"></div></details></section>
-
-<section class="lt-card"><h2>3. 꾸미기</h2>
+<div class="lb-snav"><button class="lt-btn" type="button" data-go="0">◀ 앞 단계</button><button class="lt-btn go" type="button" data-go="2">이어서 ▶</button></div></div>
+<div class="lb-step" data-step="2" hidden>
+<section class="lt-card"><h2>꾸미기</h2>
 <div class="lb-opt lb-optf"><span class="lb-ol">넣을 것</span><div><div class="lb-seg lb-wrapseg" id="segShow" role="group" aria-label="넣을 것 (여러 개 고를 수 있어요)">
 <button type="button" data-v="grade">학년</button><button type="button" data-v="ban">반</button><button type="button" data-v="no">번호</button><button type="button" data-v="code">학번 <small>예: 3201</small></button><button type="button" data-v="school">학교</button></div>
 <p class="lt-msg lb-showhint" id="lbShowHint">여러 개 고를 수 있어요. 학번은 3학년 2반 1번이면 3201처럼 써요.</p></div></div>
@@ -2766,8 +2784,10 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="lb-opt" data-not="desk"><span class="lb-ol">테두리</span><div class="lb-seg" id="segFrame"><button type="button" data-v="1">선 넣기</button><button type="button" data-v="0">선 빼기</button></div></div>
 <div class="lb-opt" data-not="desk"><span class="lb-ol">바탕</span><div class="lb-seg" id="segFill"><button type="button" data-v="0">흰색</button><button type="button" data-v="1">옅은 색</button></div></div>
 </section>
-
-<section class="lt-card" data-not="desk"><h2>4. 종이</h2>
+<div class="lb-snav"><button class="lt-btn" type="button" data-go="1">◀ 앞 단계</button><button class="lt-btn go" type="button" data-go="3">이어서 ▶</button></div></div>
+<div class="lb-step" data-step="3" hidden>
+<section class="lt-card" data-only="desk"><h2>종이</h2><p class="lt-msg">책상 이름표는 보통 A4 종이에 인쇄해 가운데 점선에서 반으로 접어요. 따로 고를 것이 없어요.</p></section>
+<section class="lt-card" data-not="desk"><h2>종이</h2>
 <div class="lb-opt"><span class="lb-ol">어디에</span><div class="lb-seg" id="segPaper"><button type="button" data-v="label">라벨지에</button><button type="button" data-v="plain">보통 A4 종이에 (자르는 선)</button></div></div>
 <div data-paper="label"><label class="lt-lab" for="lbFind">라벨지 찾기 (제품 번호, 칸 수, 칸 크기 중 아무거나)</label>
 <input class="lt-in lb-find" id="lbFind" type="search" autocomplete="off" placeholder="예: 3107, V3240, 16칸, 99.1x33.9">
@@ -2797,6 +2817,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="lb-lay"><span class="lb-ol2">종이에 놓는 방법</span><div class="lb-seg lb-layseg" id="segLay"><button type="button" data-v="flow"><i class="lb-mini" aria-hidden="true"><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c2"></b><b class="c2"></b><b class="c2"></b><b class="c3"></b><b class="c3"></b><b class="c3"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b></i><span><b>이어서 채우기</b><small>여러 학생을 빈칸 없이 이어서, 종이를 아껴요</small></span></button><button type="button" data-v="page"><i class="lb-mini" aria-hidden="true"><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b><b class="c0"></b></i><span><b>학생마다 다른 장</b><small>한 장에 한 학생만, 장째로 나눠 줘요</small></span></button><button type="button" data-v="full"><i class="lb-mini" aria-hidden="true"><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b><b class="c1"></b></i><span><b>한 장 가득</b><small>한 학생 이름으로 한 장을 모두 채워요</small></span></button></div></div>
 <p class="lt-msg"><span class="lb-sen">쓰다 남은 라벨지에 이어 인쇄할 때는</span> <span class="lb-sen">'첫 장은 몇 번째 칸부터'를 바꿔요.</span> <span class="lb-sen">칸은 왼쪽 위부터 오른쪽으로 셉니다.</span></p>
 </section>
+<div class="lb-snav"><button class="lt-btn" type="button" data-go="2">◀ 앞 단계</button><span class="lb-sdone">다 됐으면 오른쪽에서 인쇄하거나 저장하세요.</span></div></div>
 </div>
 
 <div class="lb-view">
@@ -2808,14 +2829,14 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <p class="lt-msg" id="lbExpMsg" aria-live="polite"></p>
 <div class="lb-stage" id="lbStage"></div>
 <p class="lt-msg bad" id="lbWarn"></p></section>
-<section class="lt-card lb-notes"><h2>알아 두기</h2><ul class="lt-note">
+<details class="lt-card lb-notes"><summary>알아 두기 · 인쇄할 때</summary><ul class="lt-note">
 <li>인쇄 창에서 <b>배율&nbsp;100%</b>(실제 크기), <b>여백&nbsp;없음</b>으로 하세요.</li>
 <li>라벨지는 먼저 <b>칸 맞추기 시험 인쇄</b>를 보통 종이에 찍어 겹쳐 보세요. 어긋나면 '직접 입력'에서 여백을 고쳐요.</li>
 <li>라벨지 목록의 칸 수와 크기는 판매처 규격표에서 옮겼고, 여백은 대부분 가운데로 맞춘 값이에요.</li>
 <li>PDF와 한글 파일은 쪽마다 그림 한 장이라 글자를 고칠 수 없어요.</li>
 <li>책상 이름표는 A4 종이에 인쇄해 가운데 점선에서 반으로 접어요.</li>
 <li>명단은 이 기기에만 저장돼요. 함께 쓰는 컴퓨터라면 다 쓴 뒤 지워 주세요.</li></ul>
-<div class="lt-row lb-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="lbClear">명단과 설정 지우기</button></div></section>
+<div class="lt-row lb-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="lbClear">명단과 설정 지우기</button></div></details>
 </div>
 </div>
 <div id="lbPick" class="lb-pick" hidden role="dialog" aria-label="그림 고르기"></div>
@@ -3064,7 +3085,7 @@ function render(){
  $$('#segLines button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.lines)));
  $$('#segShow button').forEach(b=>b.setAttribute('aria-pressed',String(!!S.show[b.dataset.v])));
  {const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),need=[];
-  if(W.code&&(!g||!b))need.push('학번을 넣으려면 2번에 학년과 반을 적어 주세요.');
+  if(W.code&&(!g||!b))need.push('학번을 넣으려면 종류·명단 단계에 학년과 반을 적어 주세요.');
   else{if(W.grade&&!g)need.push('학년 칸이 비어 있어요.');if(W.ban&&!b)need.push('반 칸이 비어 있어요.')}
   const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번: 3학년 2반 1번 → 3201';h.classList.toggle('bad',!!need.length)}
  const p=S.per[S.kind];
@@ -3103,7 +3124,7 @@ function warnText(){
 function draw(){
  PG=pages(false);if(cur>=PG.length)cur=Math.max(0,PG.length-1);
  const st=$('#lbStage');
- if(!PG.length){st.innerHTML=`<div class="lb-empty">${roster().length?'인쇄할 학생이 없어요':'2번에 명단을 넣으면 여기에 미리 보기가 나와요'}</div>`;st.style.height=''}
+ if(!PG.length){st.innerHTML=`<div class="lb-empty">${roster().length?'인쇄할 학생이 없어요':'빠르게나 종류·명단 단계에 명단을 넣으면 여기에 미리 보기가 나와요'}</div>`;st.style.height=''}
  else{st.innerHTML=`<div class="lb-scale">${pageHtml(PG[cur])}</div>`;fit(st);scale()}
  $('#lbPgNo').textContent=(PG.length?cur+1:0)+' / '+PG.length;
  $('#lbPrev').disabled=cur<=0;$('#lbNext').disabled=cur>=PG.length-1;
@@ -3313,6 +3334,13 @@ render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
 })();
 </script>
+<script>(function(){var st=document.getElementById('lbSteps'),ps=document.querySelectorAll('.lb-step');
+function go(n,sc){ps.forEach(function(p){p.hidden=p.dataset.step!=n});st.querySelectorAll('button').forEach(function(b){if(b.dataset.s==n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+try{sessionStorage.setItem('hj-label-step',n)}catch(e){}
+if(sc){var r=st.getBoundingClientRect();if(r.top<0)window.scrollBy(0,r.top-12)}}
+st.onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.s,1)};
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go,1)}});
+var s0='0';try{s0=sessionStorage.getItem('hj-label-step')||'0'}catch(e){}go(s0,0)})();</script>
 <!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
 var I={stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',play:'<path d="M7 4.8v14.4L19 12Z" fill="currentColor"/>',pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/>',house:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>',

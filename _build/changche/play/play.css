@@ -2,7 +2,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#EDF1F7;--sub:#A9B5C8;--line:#33405A;--bg:#101723;--card:#1A2435;--ok:#6FD3A0;--okb:#17382A;--no:#FF9B8F;--nob:#43211E;--navy:#0B1220}}
 :root[data-theme=dark]{--ink:#EDF1F7;--sub:#A9B5C8;--line:#33405A;--bg:#101723;--card:#1A2435;--ok:#6FD3A0;--okb:#17382A;--no:#FF9B8F;--nob:#43211E;--navy:#0B1220}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:break-word;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18.5px/1.55 'Gowun Dodum',Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:break-word;min-height:100vh;display:flex;flex-direction:column}
 button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #FFB92E;outline-offset:2px}
 [hidden]{display:none!important}
 .tp{background:var(--navy);color:#fff;display:flex;align-items:center;gap:4px;padding:0 12px;height:54px;flex:none;border-top:3px solid var(--ac)}
@@ -75,3 +75,40 @@ label.f{display:block;font-weight:700;margin:14px 0 6px}
 .fb{scroll-margin:120px 0 96px}
 .sp,.or .cd{min-width:0;max-width:100%}.sp span,.bx .in span{min-width:0;white-space:normal;overflow-wrap:anywhere}.two>*{min-width:0}
 @media(prefers-color-scheme:dark){.home .k,.les i{color:color-mix(in srgb,var(--ac) 55%,#fff)}}
+
+/* 여백과 글자체 — 학습지·PPT·영상과 같은 고운돋움 하나 */
+.se{display:inline-block}
+.home h1,.hd h2,.oxq>div,.cert h3{font-family:var(--tf),Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;font-weight:var(--tw);letter-spacing:0}
+.hd h2{font-size:calc(var(--tk)*clamp(22px,2.5vw,31px))}.home h1{font-size:calc(var(--tk)*clamp(30px,4vw,50px))}.oxq{font-size:calc(var(--tk)*clamp(23px,3vw,36px));font-weight:var(--tw)}.cert h3{font-size:calc(var(--tk)*28px)}
+main{padding:28px 20px 40px}.hd{margin-bottom:20px}.hd small{margin-bottom:6px;line-height:1.3}.hd .rd{margin-top:18px}
+.home{gap:36px}.home>div:first-child{top:28px}.home .k{line-height:1.3}.home h1{margin:10px 0 14px}.home .g{margin-bottom:24px}.les{margin-top:28px;padding-top:20px}.les b{margin-bottom:10px}
+.two{gap:24px}.two.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ch,.pl{gap:12px}.ch button,.pl button{padding:16px 18px}.pn{padding:22px}.fb{padding:16px 20px;margin-top:16px}.sl{gap:12px}.sl div{padding:14px 18px}
+.dots{margin:4px 0 20px}.oxq{min-height:clamp(170px,30vh,300px);padding:28px 24px}.oxb{margin-top:24px!important}
+.dk{gap:12px}.cd{padding:12px 12px 14px;gap:10px}.bn{gap:16px;margin-top:22px}.bx{padding:16px 14px}.bx>b{line-height:1.3;margin-bottom:12px}
+label.f{margin:20px 0 8px}.cert{padding:36px 30px 30px}.cert h3{line-height:1.3}.cert .w{margin:10px 0 16px}
+.ft>div{padding:11px 20px}.st button{padding:11px 2px 8px}.inf{padding:22px 16px 28px}
+@media(max-width:860px){main{padding:20px 16px 32px}.hd{margin-bottom:16px}.home{gap:20px}.home>.pic{top:auto}.two{gap:18px}.two.eq{grid-template-columns:minmax(0,1fr)}.pn{padding:16px}.oxq{min-height:150px;padding:22px 16px}.dots{margin-bottom:16px}.cert{padding:32px 22px 26px}.ft>div{padding:9px 16px}}
+@media(max-height:760px) and (min-width:861px){main{padding-top:20px}.oxq{min-height:130px;padding:20px}}
+@media print{main{padding:0!important}}
+/* 깜짝 문제 팝업 */
+.qz{border:0;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(10,18,32,.45);overflow:hidden;outline:none}.qz[open]{display:flex;flex-direction:column;animation:qz .22s ease-out}@keyframes qz{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.qz::backdrop{background:rgba(12,20,34,.62)}
+.qh{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 26px;background:var(--ac);color:#fff;flex:none}.qh b{font-size:19px;line-height:1.3}.qh span{font-size:16px;font-weight:600;padding-left:12px;border-left:1.5px solid rgba(255,255,255,.5);line-height:1.2}.qh .sk{margin-left:auto;background:none;border:0;color:#fff;font-size:16px;font-weight:600;padding:8px 12px;border-radius:9px;min-height:42px;cursor:pointer}.qh .sk:hover{background:rgba(255,255,255,.18)}.qh .sk[hidden]+*,.qh:has(.sk[hidden]){min-height:70px}
+.qm{padding:26px 26px 24px;overflow:auto}.qm h2{font-size:24px;margin-bottom:20px}.qm h2.qq{font-size:27px;text-align:center;margin:8px 0 26px}.qm .oxb{margin-top:0!important;max-width:440px}.qm .oxb button{height:120px}.qm .fb{margin-top:20px;display:flex;gap:16px;align-items:center}.qm .fb b{margin-bottom:4px}.qp{flex:none;width:168px;border-radius:12px;overflow:hidden}.qp svg,.qi svg{display:block;width:100%}.qi{width:190px;margin:0 auto 18px;border-radius:14px;overflow:hidden}
+.qb{font-size:22px;font-weight:600;line-height:2.1;background:var(--soft);border-radius:14px;padding:16px 20px;margin-bottom:18px}.bk{display:inline-block;min-width:112px;min-height:46px;line-height:42px;vertical-align:middle;border:2.5px solid var(--ac);border-radius:10px;background:var(--card);text-align:center;margin:0 5px;padding:0 10px;font-weight:800}.bk:has(input){padding:0}.bk input{width:160px;height:41px;border:0;background:none;font:inherit;color:inherit;text-align:center;outline:none;display:block}.bk:focus-within{box-shadow:0 0 0 3px #FFB92E}.bk.good{border-color:var(--ok);background:var(--okb)}
+.tl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.tl button{min-width:56px;height:56px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:25px;font-weight:700;cursor:pointer}.tl button:hover:not(:disabled){border-color:var(--ac)}.tl button:disabled{opacity:.3}.tl .er{font-size:17px;padding:0 16px;color:var(--sub);margin-left:auto}
+.qf{display:flex;gap:12px;justify-content:flex-end;padding:14px 26px 18px;border-top:1px solid var(--line);flex:none}
+#qt{align-self:center;margin-top:16px;background:none;border:0;display:inline-flex;gap:10px;align-items:center;font-size:16px;color:var(--sub);cursor:pointer;padding:8px 12px;min-height:44px;border-radius:9px}#qt:hover{background:var(--soft)}#qt b{font-weight:600}#qt i{width:42px;height:24px;border-radius:12px;background:#9AA6B8;position:relative;transition:background .15s}#qt i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}#qt[aria-checked=true] i{background:var(--ac)}#qt[aria-checked=true] i::after{left:21px}
+@media(max-width:600px){.qh{padding-left:18px}.qm{padding:20px 18px}.qm h2{font-size:21px;margin-bottom:16px}.qm h2.qq{font-size:23px}.qm .oxb button{height:96px}.qb{font-size:19px;padding:12px 14px}.qm .fb{align-items:flex-start;gap:12px}.qp{width:104px}.qf{padding:12px 18px 14px}.qf .btn{flex:1;padding:10px 8px;font-size:17px}.qm .ch button{padding:12px 14px;font-size:18px}.qi{width:150px}}
+@media print{.qz{display:none}}
+.qm .fb>div:last-child{min-width:0;overflow-wrap:anywhere}.bk{max-width:100%;overflow-wrap:anywhere}
+/* 읽는 글은 보통 굵기로 */
+.ch button,.pl button,.cd,.sl div,.bx .in span,.les button,.or .cd,.or .sp.f,.fb,.qb{font-weight:500}
+/* 강조: 핵심 낱말 형광펜 · 할 일 파랑 · 위험하거나 하지 말 일 빨강 (PPT와 같은 뜻) */
+.fb .em,.sl .em{display:inline;font-size:inherit;font-weight:700;-webkit-text-stroke:.015em currentColor}.em.go,.fb .em.go{color:#0F559F}.em.no,.fb .em.no{color:#B3261A}.fb .em.hl,.sl .em.hl{color:#141922;background:linear-gradient(transparent 52%,#FFE27A 52% 94%,transparent 94%)}
+@media(prefers-color-scheme:dark){.fb .em.go,.sl .em.go{color:#93D3FF}.fb .em.no,.sl .em.no{color:#FFA598}.fb .em.hl,.sl .em.hl{color:#FFDF6B;background:none}}
+/* 고르는 칸은 칸마다 옅은 바탕 + 색 동그라미 번호(PPT의 CT·CH와 같은 색). 초록·빨강은 맞음·틀림에만 */
+.ch button i{border-radius:50%}
+@media(prefers-color-scheme:light){.ch button:not(.good):not(.bad){border-color:transparent;background:var(--ct);box-shadow:0 2px 6px rgba(20,24,34,.08)}.ch button:not(.good):not(.bad) i{background:var(--cn);color:#fff}
+.ch button:nth-child(4n+1){--ct:#DEEBF4;--cn:#2C6A93}.ch button:nth-child(4n+2){--ct:#FAECCB;--cn:#94660C}.ch button:nth-child(4n+3){--ct:#F1E1EC;--cn:#8F4268}.ch button:nth-child(4n+4){--ct:#E5E5F6;--cn:#4A4F9C}
+.ch button:hover:not(:disabled):not(.good):not(.bad){border-color:var(--cn);background:var(--ct)}}

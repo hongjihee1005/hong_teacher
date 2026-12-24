@@ -1,0 +1,59 @@
+<!--mg-tabs--><style id="mg-tabs">
+/* 메뉴 쪽: 자주 쓰는 방 + 찾기 + 묶음 탭 — 원본 _build/menutabs/block.html, python3 _build/menutabs/apply.py. 스크립트가 안 돌면 예전처럼 묶음이 모두 보임 */
+.mgfav h3,.mgall h3{font-size:19px;font-weight:700;margin:6px 0 12px;color:var(--c-ink,#141A26)}
+.mgfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mgfav .mgfg{margin-bottom:34px}
+@media(max-width:760px){.mgfg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mgf{display:flex;align-items:center;gap:14px;background:var(--c-panel,#fff);border:1px solid var(--c-line,#E5E7EB);border-radius:14px;padding:18px;text-decoration:none;color:var(--c-ink,#141A26);min-width:0}
+.mgf:hover{border-color:#9A520C;background:var(--c-hover,#F5F7FA)}
+.mgf .ic{flex:none;width:48px;height:48px;border-radius:12px;background:color-mix(in srgb,#9A520C 10%,var(--c-panel,#fff));display:flex;align-items:center;justify-content:center;color:var(--c-ico,#334155)}
+.mgf .ic svg{width:26px;height:26px}
+.mgf b{display:block;font-size:18px;line-height:1.3}.mgf small{display:block;font-size:14px;color:var(--c-mute,#6B7280);margin-top:3px}
+@media(max-width:760px){.mgf{flex-direction:column;align-items:flex-start;padding:14px;gap:10px}.mgf .ic{width:40px;height:40px}}
+.mgs{display:flex;align-items:center;gap:10px;background:var(--c-panel,#fff);border:1px solid var(--c-line,#E5E7EB);border-radius:12px;padding:0 14px}
+.mgs:focus-within{border-color:#9A520C}
+.mgs input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:13px 0;background:transparent;color:var(--c-ink,#141A26);min-width:0}
+.mgs svg{flex:none;color:var(--c-mute,#6B7280)}
+.mgt{display:flex;gap:2px;border-bottom:1px solid var(--c-line,#E5E7EB);margin:20px 0 14px;overflow-x:auto;scrollbar-width:none}
+.mgt::-webkit-scrollbar{display:none}
+@media(max-width:760px){.mgt{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+.mgt button{font:inherit;font-size:17px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 16px;color:var(--c-mute,#6B7280);cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.mgt button:hover{color:var(--c-ink,#141A26)}
+.mgt button small{font-size:13px;font-weight:500;opacity:.8}
+.mgt button[aria-selected=true]{color:var(--c-ink,#141A26);border-bottom-color:#9A520C}
+.mgd{margin:0 0 14px;color:var(--c-mute,#6B7280);font-size:16px}
+.mgres{margin-top:16px}.mgnone{color:var(--c-mute,#6B7280);margin:16px 0}
+html.mgtab:not(#a):not(#b):not(#c) body main .mg-off,html.mgtab:not(#a):not(#b):not(#c) body main h2.sec-h{display:none!important}
+html.mgtab:not(#a):not(#b):not(#c) body main .hj-grps{display:block!important;margin-top:0!important}
+html.mgtab:not(#a):not(#b):not(#c) body main .hj-grp{margin:0!important}
+html.mgtab:not(#a):not(#b):not(#c) body main>.grid{margin-top:0!important}
+html.mgq:not(#a):not(#b):not(#c) body main :is(.hj-grps,.grid,.mgt,.mgd){display:none!important}
+</style>
+<script>addEventListener('DOMContentLoaded',function(){setTimeout(function(){
+if(!/@PATH@/.test(location.pathname))return;
+var main=document.querySelector('main');var hs=[].slice.call(main.querySelectorAll('h2.sec-h'));if(hs.length<2)return;
+var FAV=@FAV@;
+var all=[].slice.call(main.querySelectorAll('a.card.room'));
+function tile(a){var ic=a.querySelector('.ico'),nm=a.querySelector('.nm'),mt=a.querySelector('.hj-mt');var t=document.createElement('a');t.className='mgf';t.href=a.getAttribute('href');t.innerHTML='<span class="ic" aria-hidden="true">'+(ic?ic.innerHTML:'')+'</span><span><b>'+(nm?nm.textContent:'')+'</b><small>'+(mt?mt.textContent:'')+'</small></span>';return t}
+var G=hs.map(function(h){var g=h.closest('.hj-grp'),els;if(g)els=[g];else{els=[h];var n=h.nextElementSibling;while(n&&!(n.matches('h2,.hj-grps,footer'))){els.push(n);if(n.classList.contains('grid'))break;n=n.nextElementSibling}}
+var box=g||els[els.length-1];var hd=h.querySelector('.hj-hd');return{els:els,name:((h.childNodes[0]||{}).textContent||h.textContent).replace(/^[^가-힣A-Za-z0-9]+/,'').trim(),cnt:box.querySelectorAll('a.card.room').length,desc:hd?hd.textContent.trim():''}});
+var seen={},uniq=all.filter(function(a){var k=a.getAttribute('href');if(seen[k])return 0;return seen[k]=1});
+var first=G[0].els[0];if(first.parentNode.classList.contains('hj-grps'))first=first.parentNode;var at=function(e){first.parentNode.insertBefore(e,first)};
+var fav=document.createElement('section');fav.className='mgfav';fav.innerHTML='<h3>자주 쓰는 방</h3><div class="mgfg"></div>';
+FAV.forEach(function(h){var a=all.filter(function(x){return x.getAttribute('href')==h})[0];if(a)fav.lastChild.appendChild(tile(a))});
+var hdr=document.createElement('section');hdr.className='mgall';hdr.innerHTML='<h3>모든 방 '+uniq.length+'개</h3>';
+var sr=document.createElement('label');sr.className='mgs';sr.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="방 이름으로 찾기 (예: @PH@)" aria-label="방 이름으로 찾기">';
+var res=document.createElement('div');res.className='mgfg mgres';res.hidden=true;
+var none=document.createElement('p');none.className='mgnone';none.textContent='맞는 방이 없어요. 다른 말로 찾아 보세요.';none.hidden=true;
+var bar=document.createElement('div');bar.className='mgt';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','묶음');
+var d=document.createElement('p');d.className='mgd';
+if(fav.lastChild.children.length)at(fav);[hdr,sr,res,none,bar,d].forEach(at);
+document.documentElement.classList.add('mgtab');
+G.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=g.name+' <small>'+g.cnt+'</small>';b.onclick=function(){show(i,1)};bar.appendChild(b)});
+function show(k,save){G.forEach(function(g,i){g.els.forEach(function(e){e.classList.toggle('mg-off',i!==k)})});[].forEach.call(bar.children,function(b,i){b.setAttribute('aria-selected',i===k)});d.textContent=G[k].desc;d.hidden=!G[k].desc;if(save)try{localStorage.setItem('@KEY@',k)}catch(e){}}
+var k0=0;try{k0=+localStorage.getItem('@KEY@')||0}catch(e){}if(!(k0>=0&&k0<G.length))k0=0;show(k0);
+var inp=sr.querySelector('input');
+inp.oninput=function(){var q=inp.value.trim();document.documentElement.classList.toggle('mgq',!!q);res.innerHTML='';
+if(q)uniq.forEach(function(a){if(a.textContent.indexOf(q)>=0)res.appendChild(tile(a))});res.hidden=!res.children.length;none.hidden=!q||res.children.length>0};
+inp.onkeydown=function(e){if(e.key==='Escape'){inp.value='';inp.oninput()}};
+},0)});</script><!--/mg-tabs-->
