@@ -8,7 +8,7 @@ const e=(x,y,a,b,f,x2='')=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(a)}" r
 const p=(d,f,x2='')=>`<path d="${d}" fill="${f}" ${x2}/>`;
 const l=(d,s,w=3,x2='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x2}/>`;
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const t=(x,y,s,sz,f='#24303F',x2='')=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${sz}" fill="${f}" font-weight="700" text-anchor="middle" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" ${x2}>${esc(s)}</text>`;
+const t=(x,y,s,sz,f='#24303F',x2='')=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${sz}" fill="${f}" font-weight="700" text-anchor="middle" font-family="'Gowun Dodum',Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" ${x2}>${esc(s)}</text>`;
 const tw=(s,sz)=>[...String(s)].reduce((a,ch)=>a+(/[ㄱ-힣]/.test(ch)?1:/\s/.test(ch)?.3:.6),0)*sz;
 const g=(x,y,s,b,x2='')=>`<g transform="translate(${f1(x)} ${f1(y)})${s!==1?` scale(${s})`:''}" ${x2}>${b}</g>`;
 const INK='#24303F';

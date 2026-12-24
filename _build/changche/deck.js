@@ -29,8 +29,8 @@ const kindOf=s=>s.cv?'cover':s.k||(/생각/.test(s.s)?'open':/정리/.test(s.s)?
 /* ── 글씨 재기 ── */
 /* 글자체마다 글씨가 줄 가운데보다 위로 뜬 정도(em) — 화면에서 그만큼 내려 가운데로 */
 const FO={Jua:.105,'Do Hyeon':.07,Hahmlet:-.085,Orbit:-.11,'Black Han Sans':.1,'Nanum Gothic':.015,Sunflower:.025,'Nanum Myeongjo':.06,'Gowun Batang':-.045,'Gowun Dodum':-.06,'Gothic A1':.07};
-const FK={'Nanum Pen Script':1.25,Gaegu:1.1,'Gamja Flower':1.2,'Poor Story':1.15,'Yeon Sung':1.25,'Do Hyeon':1.13,Jua:1.08,'Black Han Sans':1.08,'Song Myung':1.05};/* 작아 보이는 글꼴 키우기(폭을 재서 정함) */
-const chW=c=>/[가-힣①-⑳○✕★“”‘’…『』]/.test(c)?.97:c===' '?.34:/[.,!?'":;|()\[\]il1]/.test(c)?.38:.64,wdW=t=>[...t].reduce((a,c)=>a+chW(c),0),LH=1.28,U=.72;
+const FK={'Gowun Dodum':1.06,'Nanum Pen Script':1.25,Gaegu:1.1,'Gamja Flower':1.2,'Poor Story':1.15,'Yeon Sung':1.25,'Do Hyeon':1.13,Jua:1.08,'Black Han Sans':1.08,'Song Myung':1.05};/* 작아 보이는 글꼴 키우기(폭을 재서 정함) */
+const chW=c=>/[가-힣①-⑳○✕★“”‘’…『』「」]/.test(c)?.97:c===' '?.34:/[.,!?'":;|()\[\]il1]/.test(c)?.38:.64,wdW=t=>[...t].reduce((a,c)=>a+chW(c),0),LH=1.28,U=.72;
 function lnN(t,z,w){const W=w*U*.92/z;/* 글꼴마다 폭이 달라 8% 여유 */let n=1,x=0;for(const wd of String(t).split(' ')){const k=wdW(wd);if(x&&x+.34+k>W){n++;x=k}else x+=(x?.34:0)+k;while(x>W&&W>1){n++;x-=W}}return n}
 const hOf=(t,z,w)=>lnN(t,z,w)*z*LH/U,long=t=>Math.max(0,...String(t||'').split(' ').map(wdW));
 const need=(t,sub,z,w)=>hOf(t,z,w)*1.04+(sub?hOf(sub,Math.max(11,z-3),w):0);
@@ -85,32 +85,32 @@ const PN={
  leaf:{ip:4,f:(x,y,w,h,q,m)=>{const k=Math.min(40,h/2.2),d=`M${x+k} ${y}H${x+w}V${y+h-k}q0 ${k} ${-k} ${k}H${x}V${y+k}q0 ${-k} ${k} ${-k}Z`;return sh(p(d,SH))+p(d,q,`stroke="${m}" stroke-width="3"`)}}};
 /* 주제: 글자체·색(D 짙은색 M 가운데색 B 옅은 바탕 S 중간 바탕 A 강조)·칸 모양·표지 */
 const TP={
- '생활안전':{f:'Jua',D:'#5A3A22',M:'#E2703A',B:'#FFF1DF',S:'#FFD9A8',A:'#FFC23D',pn:'roof',cv:'house'},
- '교통안전':{f:'Do Hyeon',D:'#1F3B2D',M:'#1E8A5A',B:'#E6F3EA',S:'#BFE3CC',A:'#FFD02E',pn:'sign',cv:'road'},
- '폭력예방 및 신변보호':{f:'Do Hyeon',D:'#2A2A5C',M:'#5A55C8',B:'#ECEBFB',S:'#CFCBF4',A:'#FFB84D',pn:'oct',cv:'shield'},
- '약물 및 사이버 중독예방':{f:'Do Hyeon',D:'#0F2438',M:'#0E93A8',B:'#E0F4F6',S:'#A9DEE6',A:'#C8F04E',pn:'win',cv:'screen'},
- '재난안전':{f:'Do Hyeon',D:'#3B1111',M:'#D5362C',B:'#FBE9E4',S:'#F6BDB1',A:'#FFD23F',pn:'news',cv:'news'},
- '직업안전':{f:'Do Hyeon',D:'#123A5E',M:'#2C74B3',B:'#E4EEF7',S:'#B4D0E8',A:'#FFC629',pn:'haz',cv:'site'},
- '응급처치':{f:'Do Hyeon',D:'#7A1622',M:'#E0394B',B:'#FFF0F1',S:'#FFC6CB',A:'#36B5A2',pn:'med',cv:'kit'},
- '감염병 교육':{f:'Jua',D:'#1C4A3C',M:'#37A47C',B:'#E5F7EE',S:'#AFE5CC',A:'#F48FB1',pn:'blob',cv:'lens'},
- '인성교육':{f:'Jua',D:'#5B3A55',M:'#C76A93',B:'#FFF3EC',S:'#FBD3D9',A:'#F6B93B',pn:'cut',cv:'book'},
- '학교폭력 예방교육':{f:'Jua',D:'#4A3423',M:'#D9503F',B:'#EBD3AE',S:'#DDB981',A:'#FFE27A',pn:'note',cv:'cork'},
- '장애인식 개선교육':{f:'Jua',D:'#22426B',M:'#3F87D9',B:'#E8F3FF',S:'#BBDCFF',A:'#FF9E57',pn:'puz',cv:'puzzle'},
- '장애인권교육':{f:'Gowun Batang',D:'#26231E',M:'#26231E',B:'#F4EFE3',S:'#E0D6BF',A:'#C8462F',pn:'paper',cv:'paper'},
- '학생 인권 교육':{f:'Jua',D:'#3A2468',M:'#8A4FD0',B:'#F4ECFF',S:'#DAC4F8',A:'#FFD447',pn:'talk',cv:'banner'},
- '다문화 이해교육':{f:'Jua',D:'#7A2E1D',M:'#D9573A',B:'#FDF4E4',S:'#F9DCB0',A:'#2A8FA8',pn:'stamp',cv:'post'},
- '통일교육':{f:'Gowun Batang',D:'#1D3557',M:'#3A7CA5',B:'#EAF1F6',S:'#BCD6E6',A:'#E76F51',pn:'tick',cv:'ticket'},
- '독도 교육':{f:'Gowun Batang',D:'#0B3C5D',M:'#2389C4',B:'#E3F4FB',S:'#A9DDF3',A:'#FFCB47',pn:'sea',cv:'port'},
- '생명존중 및 자살예방':{f:'Jua',D:'#33502B',M:'#6BA04B',B:'#F2F8E8',S:'#CFE6B4',A:'#F7A64A',pn:'leaf',cv:'garden'}};
+ '생활안전':{f:'Gowun Dodum',D:'#5A3A22',M:'#E2703A',B:'#FFF1DF',S:'#FFD9A8',A:'#FFC23D',pn:'roof',cv:'house'},
+ '교통안전':{f:'Gowun Dodum',D:'#1F3B2D',M:'#1E8A5A',B:'#E6F3EA',S:'#BFE3CC',A:'#FFD02E',pn:'sign',cv:'road'},
+ '폭력예방 및 신변보호':{f:'Gowun Dodum',D:'#2A2A5C',M:'#5A55C8',B:'#ECEBFB',S:'#CFCBF4',A:'#FFB84D',pn:'oct',cv:'shield'},
+ '약물 및 사이버 중독예방':{f:'Gowun Dodum',D:'#0F2438',M:'#0E93A8',B:'#E0F4F6',S:'#A9DEE6',A:'#C8F04E',pn:'win',cv:'screen'},
+ '재난안전':{f:'Gowun Dodum',D:'#3B1111',M:'#D5362C',B:'#FBE9E4',S:'#F6BDB1',A:'#FFD23F',pn:'news',cv:'news'},
+ '직업안전':{f:'Gowun Dodum',D:'#123A5E',M:'#2C74B3',B:'#E4EEF7',S:'#B4D0E8',A:'#FFC629',pn:'haz',cv:'site'},
+ '응급처치':{f:'Gowun Dodum',D:'#7A1622',M:'#E0394B',B:'#FFF0F1',S:'#FFC6CB',A:'#36B5A2',pn:'med',cv:'kit'},
+ '감염병 교육':{f:'Gowun Dodum',D:'#1C4A3C',M:'#37A47C',B:'#E5F7EE',S:'#AFE5CC',A:'#F48FB1',pn:'blob',cv:'lens'},
+ '인성교육':{f:'Gowun Dodum',D:'#5B3A55',M:'#C76A93',B:'#FFF3EC',S:'#FBD3D9',A:'#F6B93B',pn:'cut',cv:'book'},
+ '학교폭력 예방교육':{f:'Gowun Dodum',D:'#4A3423',M:'#D9503F',B:'#EBD3AE',S:'#DDB981',A:'#FFE27A',pn:'note',cv:'cork'},
+ '장애인식 개선교육':{f:'Gowun Dodum',D:'#22426B',M:'#3F87D9',B:'#E8F3FF',S:'#BBDCFF',A:'#FF9E57',pn:'puz',cv:'puzzle'},
+ '장애인권교육':{f:'Gowun Dodum',D:'#26231E',M:'#26231E',B:'#F4EFE3',S:'#E0D6BF',A:'#C8462F',pn:'paper',cv:'paper'},
+ '학생 인권 교육':{f:'Gowun Dodum',D:'#3A2468',M:'#8A4FD0',B:'#F4ECFF',S:'#DAC4F8',A:'#FFD447',pn:'talk',cv:'banner'},
+ '다문화 이해교육':{f:'Gowun Dodum',D:'#7A2E1D',M:'#D9573A',B:'#FDF4E4',S:'#F9DCB0',A:'#2A8FA8',pn:'stamp',cv:'post'},
+ '통일교육':{f:'Gowun Dodum',D:'#1D3557',M:'#3A7CA5',B:'#EAF1F6',S:'#BCD6E6',A:'#E76F51',pn:'tick',cv:'ticket'},
+ '독도 교육':{f:'Gowun Dodum',D:'#0B3C5D',M:'#2389C4',B:'#E3F4FB',S:'#A9DDF3',A:'#FFCB47',pn:'sea',cv:'port'},
+ '생명존중 및 자살예방':{f:'Gowun Dodum',D:'#33502B',M:'#6BA04B',B:'#F2F8E8',S:'#CFE6B4',A:'#F7A64A',pn:'leaf',cv:'garden'}};
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 const KEYS=Object.keys(TP);
-/* 글자체는 모두 넷: 제목 셋(친근한 주제 Jua · 안전 Do Hyeon · 역사와 권리 Gowun Batang), 본문은 모든 주제 BODY 하나 — 더 늘리지 말 것. */
-const BODY='Gothic A1',TB={};
+/* 글자체는 학습지와 같은 고운돋움 하나(2026-12-24 선생님이 비교하고 고름) — 제목·이름표·강조할 말과 어두운 바탕의 글은 굵게, 나머지는 보통. 더 늘리지 말 것. */
+const BODY='Gowun Dodum',TB={};
 const BF={};
 /* 활동 글자체 */
 const AF={};
-const FONTS=[...new Set([...Object.values(TP).map(x=>x.f),...Object.values(AF),...Object.values(TB),BODY,...Object.values(BF)])],W7={'Gothic A1':1,Gaegu:1,'Nanum Gothic':1,'Nanum Myeongjo':1,Hahmlet:1,'Gowun Batang':1,Sunflower:1};
-let fl=0;function fonts(){if(fl||typeof document==='undefined')return;fl=1;const l=document.createElement('link');l.rel='stylesheet';l.dataset.ccf='1';l.href='https://fonts.googleapis.com/css2?'+FONTS.map(f=>'family='+f.replace(/ /g,'+')+(W7[f]?':wght@'+WR(f)+';700':'')).join('&')+'&display=swap';document.head.appendChild(l)}
+const FONTS=[...new Set([...Object.values(TP).map(x=>x.f),...Object.values(AF),...Object.values(TB),BODY,...Object.values(BF)])],W7={'Gothic A1':1,Gaegu:1,'Nanum Gothic':1,'Nanum Myeongjo':1,Hahmlet:1,'Gowun Batang':1,Sunflower:1,'Gowun Dodum':1};
+let fl=0;function fonts(){if(fl||typeof document==='undefined')return;fl=1;const l=document.createElement('link');l.rel='stylesheet';l.dataset.ccf='1';l.href='https://fonts.googleapis.com/css2?'+FONTS.map(f=>'family='+f.replace(/ /g,'+')+(W7[f]&&f!=='Gowun Dodum'?':wght@'+WR(f)+';700':'')).join('&')+'&display=swap';document.head.appendChild(l)}
 const PLAIN={f:(x,y,w,h,q,m)=>r(x,y,w,h,q,14,`stroke="${m}" stroke-width="3"`)};
 const EDGE={sign:1,tick:1,sea:1,leaf:1,stamp:1};/* 무늬가 가장자리에만 있는 주제 */
 function pattern(k,T){const o='opacity=".5"',S=T.S;let s='';
@@ -136,7 +136,7 @@ function pattern(k,T){const o='opacity=".5"',S=T.S;let s='';
 function scene(s,L,m){const k=kindOf(s),K=KEYS.indexOf(m.sub),Th=TP[m.sub]||TP['생활안전'],lv=m.lv===undefined?1:m.lv,Pn=lv?PN[Th.pn]:PLAIN,les=m.les||0,v=s.v||0,H=562.5,INK='#1B2536',W='#FFFFFF';let bg=lv||k==='cover'?Th.B:'#FFFFFF',d='',top='';const it=[];
  const A=x=>d+=x,BGC=()=>bg;
  const pic=(art,x,y,w,o={})=>it.push({p:'p',art,x,y,w,h:o.h||w*9/16,rot:o.rot||0,sh:o.sh||'',rx:o.rx||0});
- const tx=(t,x,y,w,h,max,o={})=>{t=String(t||'');if(!t)return 0;const z=o.z||fit(t,o.sub,w,h,max),body=!o.f,mk=EM&&body&&!o.ne&&!/^[①-⑨○✕?\d★]$/.test(t)?marksOf(t,L):[],mN=Math.max(1,Math.floor((h-(o.sub?hOf(o.sub,Math.max(11,z-3),w):0))/(z*LH/U)+.05));const sz=Math.max(11,z-3),ls=runs(brk(t,z,w,Math.min(mN,lnN(t,z,w)+1),mk),mk),sl=o.sub?runs(brk(o.sub,sz,w,lnN(o.sub,sz,w)),[]):[];it.push({p:'t',t,sub:o.sub||'',ls,sl,x,y,w,h,z,c:o.c||INK,sc:o.sc||'#56606F',b:body?0:o.b===undefined?1:o.b,al:o.al||'left',va:o.va||'mid',f:o.f||o.bf||BB,hl:Th.D,ac:Th.M===Th.D?Th.A:mix(Th.M,Th.D,.38)});return z};
+ const tx=(t,x,y,w,h,max,o={})=>{t=String(t||'');if(!t)return 0;const z=o.z||fit(t,o.sub,w,h,max),body=!o.f,mk=EM&&body&&!o.ne&&!/^[①-⑨○✕?\d★]$/.test(t)?marksOf(t,L):[],mN=Math.max(1,Math.floor((h-(o.sub?hOf(o.sub,Math.max(11,z-3),w):0))/(z*LH/U)+.05));const sz=Math.max(11,z-3),ls=runs(brk(t,z,w,Math.min(mN,lnN(t,z,w)+1),mk),mk),sl=o.sub?runs(brk(o.sub,sz,w,lnN(o.sub,sz,w)),[]):[];it.push({p:'t',t,sub:o.sub||'',ls,sl,x,y,w,h,z,c:o.c||INK,sc:o.sc||'#3F4957',b:body?(lite(full(o.c||INK))?1:0):o.b===undefined?1:o.b,al:o.al||'left',va:o.va||'mid',f:o.f||o.bf||BB,hl:Th.D,ac:Th.M===Th.D?Th.A:mix(Th.M,Th.D,.38)});return z};
  const pan=(x,y,w,h,o={})=>{A(rot(o.rot||0,x+w/2,y+h/2,Pn.f(x,y,w,h,o.f||W,o.m||Th.M,o.i||0)));const a=(Pn.ip||0)+15,b=(Pn.it||0)+5,e=(Pn.ib||0)+5;return{x:x+a,y:y+b,w:w-2*a,h:h-b-e}};
  const inP=(w,h)=>({w:w-2*((Pn.ip||0)+15),h:h-(Pn.it||0)-(Pn.ib||0)-10});
  const tag=(t,x,y,o={})=>{const w=wdW(t)*15/U+34;if(k==='cover')y-=9;A(r(x,y,w,38,o.f||Th.D,8));tx(t,x,y,w,38,15,{c:o.c||W,al:'center',z:15,f:o.ff||FF})};
@@ -206,7 +206,7 @@ function html(s,L,m,ctx){fonts();pre(L,m);const{bg,d,it}=scene(s,L,m),q=v=>f1(v)
 function png(svg,w,h,rx=0){return new Promise(ok=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');if(rx){x.beginPath();x.roundRect?x.roundRect(0,0,w,h,rx):x.rect(0,0,w,h);x.clip()}x.drawImage(im,0,0,w,h);ok(cv.toDataURL('image/png'))};im.onerror=()=>ok(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(/xmlns=/.test(svg)?svg:svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
 async function ppt(sl,s,L,m,ctx,memo){const{bg,d,it}=scene(s,L,m),hx=v=>v.slice(1,7).toUpperCase();const b=await png(deco(d,bg),1600,900);if(b)sl.background={data:b};else sl.background={color:hx(bg)};
  for(const e of it){const B={x:e.x/100,y:e.y/100,w:e.w/100,h:e.h/100,...(e.rot?{rotate:(e.rot+360)%360}:{})};if(e.p==='p'){const key=e.art+'|'+(e.rx?Math.round(e.rx/e.w*1000):0);if(!memo.has(key))memo.set(key,png(ctx(e.art,s.t),1120,630,e.rx?e.rx/e.w*1120:0));const D=await memo.get(key);if(D)sl.addImage({data:D,...B})}
-  else{const F=!e.f||e.f===BODY?'맑은 고딕':e.f,z=e.z;const bw=e.f&&!W7[e.f]?false:!!e.b;const base=full(e.c),run=[];e.ls.forEach((l,a)=>l.forEach(([t,q],b)=>run.push({text:t,options:{bold:bw||!!q,fontFace:F,...(q?lite(base)?{color:'FFE27A'}:q==='hl'?{color:hx(e.hl),highlight:'FFEC8B'}:{color:hx(e.ac)}:{}),breakLine:b===l.length-1&&(a<e.ls.length-1||!!e.sub)}})));if(e.sub)e.sl.forEach((l,a)=>run.push({text:l.map(q=>q[0]).join(''),options:{color:hx(e.sc),fontSize:Math.max(11,e.z-3),bold:false,fontFace:F,breakLine:a<e.sl.length-1}}));
+  else{const F=e.f||BODY,z=e.z;const bw=e.f&&!W7[e.f]?false:!!e.b;const base=full(e.c),run=[];e.ls.forEach((l,a)=>l.forEach(([t,q],b)=>run.push({text:t,options:{bold:bw||!!q,fontFace:F,...(q?lite(base)?{color:'FFE27A'}:q==='hl'?{color:hx(e.hl),highlight:'FFEC8B'}:{color:hx(e.ac)}:{}),breakLine:b===l.length-1&&(a<e.ls.length-1||!!e.sub)}})));if(e.sub)e.sl.forEach((l,a)=>run.push({text:l.map(q=>q[0]).join(''),options:{color:hx(e.sc),fontSize:Math.max(11,e.z-3),bold:false,fontFace:F,breakLine:a<e.sl.length-1}}));
    sl.addText(run,{...B,fontFace:F,fontSize:z,color:hx(e.c.length===4?'#'+[...e.c.slice(1)].map(q=>q+q).join(''):e.c),bold:bw,align:e.al,valign:e.va==='mid'?'middle':'top',margin:0,fit:'shrink'})}}}
 /* 자료실 차시 화면: 고른 항목에만 쓰는 주제 색 하나 */
 function menu(sub){const T=TP[sub];if(!T)return null;fonts();return{style:`--tm:${T.M===T.D?T.A:T.M}`}}
