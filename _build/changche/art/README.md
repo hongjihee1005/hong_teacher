@@ -57,3 +57,12 @@ bus:express(고속버스).
 bone bone:break(부러진 뼈) kettle(주전자) cooker(전기밥솥) manikin(심폐소생술 연습 인형) tobacco(담배 식물) medbin(폐의약품 수거함) pillbag(약봉투) carkey(차 열쇠) phonebasket(휴대폰 바구니).
 light:off(꺼진 신호등). kickboard:rider는 안전모를 씀.
 numbhand(저린 손) milk:글(우유갑 글자).
+
+## 새 묶음에 더한 그림 (2026-12-24, props2.js)
+배경: ocean(모래밭 없는 바다 — 독도·배에 씀).
+사람 꾸밈: +wheelchair(휠체어를 탐 — 자세는 wave·hold·point·stand·cheer 등) +cane(흰 지팡이) +hearing(보청기) +hanbok(한복).
+나라·통일·독도: taegukgi[:flat] mugunghwa korea[:one(하늘색 한반도)|line(휴전선)|dokdo(독도 이름표)](키가 커서 *0.8 안팎) dokdo(왼쪽 서도·오른쪽 동도, 폭 190, y196 기본) gull(괭이갈매기) sealion(바다사자·강치) lighthouse oldmap[:이름] oldbook[:책 이름 4자] oldboat ktrain[:행선지] dmzfence(철책) crane2(두루미) deer(사슴·고라니 자리) kite yut
+문화·음식: globe noodle ricecake kimchi passport
+장애 이해·권리: wheelchair whitecane guidedog hearingaid braille(점자판 — 무슨 글자인지 말하지 않음) tactile[:line](점자블록 점형·선형) ramp pkwheel(장애인전용주차 표지) signhand(수어하는 손) caption[:자막](자막 있는 화면) balance[:tilt](저울) ballot rightcard:글
+건강·생명·마음: mosquito seed[:sprout|tree] nest hatchegg mindjar(마음 병) mindbox[:글](마음함·우체통) mindtree[:글/글/글](다섯 개까지, 두 글자) candle moodface:happy|sad|angry|worry|calm looking(거울) microscope petridish
+작은 소품(moodface·seed·petridish·rightcard 등)은 *1.3~1.6으로 키워도 됨.

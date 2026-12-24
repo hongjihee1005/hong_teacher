@@ -540,7 +540,7 @@ ${pl?`<div class="pband"><div class="pp">${artOf(L.play.hero)}</div><div class="
 ${linkBox(set)}${editable||''}</aside></div>`}
 const SUBJ={국:'국어',수:'수학',사:'사회',과:'과학',체:'체육',음:'음악',미:'미술',도:'도덕',실:'실과',영:'영어',바:'바른 생활',슬:'슬기로운 생활',즐:'즐거운 생활',안:'안전한 생활'};
 const subj=t=>{const m=/^\[\d+([가-힣]+?)\d/.exec(t||'');return m?(SUBJ[m[1]]||m[1]):''};
-function linkBox(set){const l=set.links||[];if(!l.length)return '';return `<details class="panel"><summary>교과 재구성 추천 (${l.length})</summary><ul class="sites">${l.map(x=>`<li><b>${esc(subj(x.std))} ${esc(x.std)}</b><small>${esc(x.from)}</small></li>`).join('')}</ul><p class="hint" style="margin:8px 0 0">근거: 7대 표준안의 '관련 교과 및 성취기준'. ${esc(set.adj||'')} 단원은 학교에서 쓰는 교과서(출판사)에 따라 다릅니다.</p></details>`}
+function linkBox(set){const l=set.links||[];if(!l.length)return '';return `<details class="panel"><summary>교과 재구성 추천 (${l.length})</summary><ul class="sites">${l.map(x=>`<li><b>${esc(subj(x.std))} ${esc(x.std)}</b><small>${esc(x.from)}</small></li>`).join('')}</ul><p class="hint" style="margin:8px 0 0">${(set.area||'안전')==='안전'?"근거: 7대 표준안의 '관련 교과 및 성취기준'. ":''}${esc(set.adj||'')} 단원은 학교에서 쓰는 교과서(출판사)에 따라 다릅니다.</p></details>`}
 function pv(set){const L=set.lessons[S.les]||set.lessons[0];
  if(S.kind==='ppt')return pptHTML(set,L,S.slide);
  if(S.kind==='vid')return vidHTML(set,L);

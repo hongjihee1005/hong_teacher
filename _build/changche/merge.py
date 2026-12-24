@@ -35,7 +35,27 @@ def setp(o, path, v):
     if isinstance(o, list): o[int(k)] = v
     else: o[k] = v
 
+def timing(L, t):
+    if t and len(t['d']) == len(L['vid']) and t['x'] == [v['s'] for v in L['vid']]:
+        a = 0
+        for v, d in zip(L['vid'], t['d']): v['t'] = round(a, 2); v['d'] = d; a += d
+        L['voice'] = 1
+
 ADJ = '학년 수준(어휘·문장 길이·활동)은 제작 시 조정했습니다. 성취기준 번호는 7대 표준안 자료집에 실린 그대로이며 대부분 2015 개정 교육과정의 번호입니다.'
+
+ADJ2 = '성취기준은 2022 개정 교육과정의 번호와 문장입니다. 학년 수준(어휘·문장 길이·활동)은 제작할 때 맞추었습니다.'
+AREA = ['안전', '건강', '인성', '인권', '정보·디지털', '다문화', '통일', '독도']
+def news():
+    """안전 밖의 새 묶음 new/<id>.json — 글·그림·놀이가 한 파일에 다 있음(plus 없음). 점검 node plus_check.js <id>"""
+    std = dict(re.match(r'\[(.+?)\] (.+)', x).groups() for x in (H / 'data' / 'std2022.txt').read_text('utf-8').splitlines() if x)
+    out = []
+    for f in sorted((H / 'new').glob('g?-?-?.json')):
+        try: s = json.loads(f.read_text('utf-8'))
+        except ValueError: continue  # 쓰는 중인 파일
+        s = {**s, 'id': s['id'] + '-hjb1', 'links': [{'std': f'[{k}] {std[k]}', 'from': '2022 개정 교육과정'} for k in s.pop('std') if k in std],
+             'adj': ADJ2, 'maker': '제작: 초등교사 홍지희', 'at': s.get('at', 1798070400000), 'batch': f"{s['sub']} {len(s['lessons'])}차시 묶음", 'vv': 5, 'done': True}
+        out.append(s)
+    return out
 
 def load(only=None, voice=True):
     data = json.loads((H / 'data' / 'sets.json').read_text('utf-8'))
@@ -63,12 +83,13 @@ def load(only=None, voice=True):
                 for w in L['ws']:
                     if w['k'] == 'scene' and Q.get('ws'): w['art'] = Q['ws']
                 L['play'] = Q['play']
-            t = V.get(sid, {}).get(str(i))
-            if t and len(t['d']) == len(L['vid']) and t['x'] == [v['s'] for v in L['vid']]:
-                a = 0
-                for v, d in zip(L['vid'], t['d']): v['t'] = round(a, 2); v['d'] = d; a += d
-                L['voice'] = 1
+            timing(L, V.get(sid, {}).get(str(i)))
         s['vv'] = 5
         s['done'] = bool(P)
+        out.append(s)
+    for s in news():
+        sid = SID(s)
+        if only and sid not in only: continue
+        for i, L in enumerate(s['lessons']): timing(L, V.get(sid, {}).get(str(i)))
         out.append(s)
     return out, data.get('at')

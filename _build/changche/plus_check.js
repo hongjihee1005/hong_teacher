@@ -1,11 +1,13 @@
 // node plus_check.js [g1-0-0 …]  — 그림 글·놀이 자료 점검.  --sheet 폴더 를 붙이면 그림 모아 보기 HTML도 만듦
-const fs=require('fs'),path=require('path');for(const f of ['core','bg','props'])require('./art/'+f+'.js');const C=globalThis.CCART;
+const fs=require('fs'),path=require('path');for(const f of ['core','bg','props','props2'])require('./art/'+f+'.js');const C=globalThis.CCART;
 const args=process.argv.slice(2);let sh=null;const k=args.indexOf('--sheet');if(k>=0){sh=args[k+1];args.splice(k,2)}
-const sets=JSON.parse(fs.readFileSync(__dirname+'/data/sets.json','utf8')).sets;let bad=0,n=0;
+const sets=JSON.parse(fs.readFileSync(__dirname+'/data/sets.json','utf8')).sets;let bad=0,n=0;const ND=__dirname+'/new/',NEW={};
+for(const f of fs.readdirSync(ND).filter(f=>/^g\d-\d-\d\.json$/.test(f))){const id=f.slice(0,-5);let x;try{x=JSON.parse(fs.readFileSync(ND+f,'utf8'))}catch(e){if(!args.length||args.includes(id)){console.log(id,'JSON 오류',e.message);bad++}continue}
+ NEW[id]={id,lessons:x.lessons.map(L=>({fix:[],vid:(L.vid||[]).map(v=>v.art),ppt:(L.ppt||[]).map(v=>v.art),ws:((L.ws||[]).find(w=>w.k==='scene')||{}).art,play:L.play}))};sets.push(x);if(!args.length||args.includes(id))bad+=require('./new_check.js')(x,id)}
 const {PROP,WHO}=C;
 for(const s of sets){const id=s.id.replace('-hjb1','');if(args.length&&!args.includes(id))continue;const fp=__dirname+'/plus/'+id+'.json';
- if(!fs.existsSync(fp)){if(args.length){console.log(id,'파일 없음');bad++}continue}
- let P;try{P=JSON.parse(fs.readFileSync(fp,'utf8'))}catch(e){console.log(id,'JSON 오류',e.message);bad++;continue}
+ if(!NEW[id]&&!fs.existsSync(fp)){if(args.length){console.log(id,'파일 없음');bad++}continue}
+ let P;try{P=NEW[id]||JSON.parse(fs.readFileSync(fp,'utf8'))}catch(e){console.log(id,'JSON 오류',e.message);bad++;continue}
  const er=(w,m)=>{bad++;console.log(`${id} ${w}: ${m}`)};const cells=[];
  const art=(w,x)=>{n++;if(typeof x!=='string'||!x){er(w,'그림 글 없음');return}const m=C.check(x);if(m)er(w,m+' ← '+x);else{cells.push([w,x]);const L=C.parse(x).slice(1).map(y=>C.item(y));if(!L.length)er(w,'항목이 없음');L.forEach(o=>{if(o.x<14||o.x>466)er(w,`화면 밖 x=${o.x}`)})}};
  const icon=(w,x)=>{const m=C.check('plain; '+x);if(m)er(w,m+' ← '+x)};
