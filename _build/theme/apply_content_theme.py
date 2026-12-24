@@ -74,6 +74,7 @@ def target(f, s):
     if rel.startswith('project/saja/'): return False   # 사자성어 두루마리 3D(2026-12-24): 자체 화면
     if rel.startswith('project/town/'): return False   # 영어 마을 심부름 3D(2026-12-24): 자체 화면
     if rel.startswith('project/trip/'): return False   # 말판 여행 3D(2026-12-25): 자체 화면
+    if rel.startswith('project/timetrip/'): return False   # 시간 여행 말판 3D(2026-12-25): 자체 화면
     if rel.startswith('project/market/'): return False   # 수학 장터 3D(2026-12-25): 자체 화면
     if rel.startswith('project/forest/'): return False   # 다 함께 숲 살리기 3D(2026-12-25): 자체 화면
     if rel.startswith('project/korea/'): return False   # 우리나라 한 바퀴 3D(2026-12-25): 자체 화면
