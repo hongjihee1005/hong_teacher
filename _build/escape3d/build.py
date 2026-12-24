@@ -6,7 +6,7 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; E = H.parent / 'escape'; ROOT = H.parent.parent; sys.dont_write_bytecode = True; sys.path.insert(0, str(E))
 from rooms import ROOMS, ORDER
 rd = lambda f: Path(f).read_text(encoding='utf-8')
-sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines
+sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines, start3d
 IDS = [f.stem for f in sorted((H / 'rooms').glob('*.py'))] if sys.argv[1] == 'all' else sys.argv[1].split(',')
 if len(IDS) > 1: sys.exit(max(subprocess.run([sys.executable, __file__, i, *sys.argv[2:]]).returncode for i in IDS))
 ID = IDS[0]; sp = importlib.util.spec_from_file_location('room3d', H / 'rooms' / (ID + '.py')); room3d = importlib.util.module_from_spec(sp); sp.loader.exec_module(room3d)
@@ -17,6 +17,7 @@ def strip(o):
     return o
 keys = 'title intro outro items flow story mission dialog outro_dialog combine'.split()
 data = dict(id=K['id'], idx=0 if K.get('solo') else ORDER.index(K['base']), g=K['g'], **{k: r[k] for k in keys}, scenes=[dict(s, objs=[strip(o) for o in s['objs']]) for s in r['scenes']])
+data['st'] = dict({'nm': '이름 또는 모둠', 'tm': '시간 제한', 'lk': '자물쇠', 'd': '', 'd2': ''}, **{k: (v.replace('{g}', str(K.get('gl', K['g']))) if isinstance(v, str) else v) for k, v in start3d.ST[ID].items() if k != 'f'})
 s = rd(E / 'escape.js')
 def sub(a, b, n=1):
     global s
@@ -43,9 +44,7 @@ cut("host.innerHTML = '<div class=\"es-story\">", "      + '<div class=\"es-sub\
 sub("api.bar('');\n    IN = {", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'story');\n    IN = {")
 sub("{ IN.slammed = 1; sv.classList.add('es-slammed'); sfx('slam') }", "{ IN.slammed = 1; sfx('slam'); V3.talk('nar', ''); V3.slam() } else V3.talk(ln.w, ln.t);")
 sub("quiet = function () {", "quiet = function () { V3.quiet();")
-sub("""'<section class="es-mission" aria-label="미션"><span class="es-mc es-mc-l">' + CAST.full('tori', 'wow') + '</span>""", """'<section class="es-mission" aria-label="미션"><div class="es-3d"></div>""")
-sub("""'</div><span class="es-mc es-mc-r">' + CAST.full('momo', 'base') + '</span></section>'""", "'</div></section>'")
-sub("이야기 보고 시작하기</button></div>';\n    api.bar('');", "이야기 보고 시작하기</button></div>';\n    api.bar(''); V3.attach(host.querySelector('.es-3d'), 'start');")
+cut("host.innerHTML = '<div class=\"es-start\">'", "  /* 이야기 장면:", rd(H / 'start/view.js'))
 sub("""<div class="es-whead"><span class="es-wc es-wc-tori">' + CAST.full('tori', 'joy') + '</span>""", """<div class="v3-winh"><div class="es-3d"></div>""")
 sub("""</p></div><span class="es-wc es-wc-momo">' + CAST.full('momo', 'joy') + '</span></div>'""", "</p></div></div>'")
 sub("api.bar(''); sfx('win'); confetti();", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'win'); sfx('win');")
@@ -83,7 +82,6 @@ sub("i + 4))) ? v : shp(v) });", r"""i + 4))) ? v : shp(v) }).replace(/([("“]*
 sub("'<p>힌트 ' + (i + 1) + '. ' + frac(t)", "'<p><b class=\"v3-hn\">힌트 ' + (i + 1) + '</b>' + frac(t)")
 # 줄바꿈: 말덩이 묶기는 wrapko.py가 하므로 '마지막 낱말 붙이기'는 끔
 wrapko.room(data)
-sub("<p class=\"es-mgoal\">' + frac(M.goal)", "<p class=\"es-mgoal\">' + frac(M.goal.replace(', ', ',\\n'))")   # 미션은 '~하고,' 뒤에서 줄바꿈
 sub("  function nob(root) {\n", "  function nob(root) { return;\n")
 sub("function glue(t) { t = String(t);", "function glue(t) { return String(t);")
 # 크게 보기: 평면 그림 대신 방 안의 3D 물건을 가까이서 비춤(core3d.js의 big). 다른 그림(지도·판)은 책상 위 종이로
@@ -102,15 +100,12 @@ sub("note(o.nm, '<p>' + frac(o.look) + '</p>' + fig(o.lookFig)) }", "note(o.nm, 
 es = sys.argv[2] if len(sys.argv) > 2 else 'esbuild'
 view = subprocess.run([es, str(H / 'rooms' / (ID + '.js')), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
 if view.returncode: sys.exit(view.stderr)
-# 시작 판의 재료(menu3d.css): 방의 배경에 맞춤. 둘째 값은 그 방만의 색
-MAT = {'airport': 'flap', 'aquarium': 'water', 'bakery': 'awning', 'camp': 'wood', 'candy': 'candy', 'castle': 'stone', 'circus': 'curtain', 'detective': 'paper', 'dino-high': 'stone --m1:#3F7168;--m2:#1C4642', 'dino-low': 'grass', 'dino-mid': 'stone --m1:#8C5629;--m2:#532C13', 'farm': 'wood --m1:#A8382A;--m2:#6A1A12', 'greenhouse': 'grass --m1:#2F7D50;--m2:#114428', 'history': 'paper', 'lab': 'glass', 'library': 'wood --m1:#6B4327;--m2:#38200F', 'museum': 'velvet', 'park-high': 'lights', 'park-low': 'lights --m1:#8A3F9E;--m2:#4C1D62', 'park-mid': 'lights --m1:#2A3A86;--m2:#151F52', 'pirate-high': 'wood --m1:#4F5F78;--m2:#24324A', 'pirate-low': 'wood --m1:#8F5A2C;--m2:#653C1A', 'pirate-mid': 'wood', 'school-high': 'board --m1:#2C2F5E', 'school-low': 'board', 'school-mid': 'board --m1:#1F2F52', 'space': 'space', 'station': 'flap --m1:#143A34;--m2:#2C6A5E', 'submarine': 'metal', 'toy': 'block', 'zoo': 'grass --m1:#4B7420;--m2:#2F5216'}
-mt, _, mv = MAT[ID].partition(' ')
-rep = {'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': rd(H.parent / 'mathtools/page.css').replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(E / 'escape.css')), 'CSS3': rd(H / 'view3d.css') + K.get('css', '') + rd(H / 'menu3d.css') + (f'.mt-{mt}.tl-stage{{{mv}}}' if mv else ''), 'N': str(sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))),
+rep = {'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': rd(H.parent / 'mathtools/page.css').replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(E / 'escape.css')), 'CSS3': rd(H / 'view3d.css') + K.get('css', '') + start3d.css(ID), 'N': str(sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))),
        'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'ART': rd(E / 'art.js') + ''.join(rd(E / f) for f in K.get('arts', [])) + rd(H / 'rooms' / (ID + '_art.js')), 'CAST': rd(H / 'sound3d.js') + rd(H / 'cast3d.js'), 'TOOL': s, 'VIEW': view.stdout.replace('</script', '<\\/script'),
        'ASSETS': json.dumps({n: base64.b64encode((H / 'assets' / (f + '.glb')).read_bytes()).decode() for n, f in [('env', K['env'])] + [(c, c) for c in K['chars']]})}
 out = ROOT / 'project/escape' / (K['out'] + '.html')
 pg = rd(H / 'page.html')
-assert pg.count('class="tl-stage"') == 1; pg = pg.replace('class="tl-stage"', f'class="tl-stage mt-{mt}"')
+pg = pg.replace('&display=swap', start3d.fonts(ID) + '&display=swap', 1)
 if K.get('solo'):
     for a, b in [("2D '{TITLE}'보다 어려운 판이에요. 자물쇠와", "자물쇠와"), ("처음 시간 제한은 40분", f"처음 시간 제한은 {K.get('lim', 40)}분"), (' 느린 기기에서 하거나 더 쉬운 판이 필요하면 <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판</a>을 쓰세요.', ''), (' <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판으로 하기</a>', ' 다른 기기에서 열어 주세요.')]:
         assert pg.count(a) == 1, a; pg = pg.replace(a, b)
