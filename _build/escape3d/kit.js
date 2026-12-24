@@ -1,6 +1,6 @@
 /* 여러 방이 함께 쓰는 물건 부품(문·상자·단추·칠판·꾸밈). core3d.js 위에서 씀 */
 import * as THREE from 'three';
-import { paper, txt, tag, beam, lidbox, keypad, cabinet, shell, glow, mat, mesh, artTex, canTex, plane, framed, sign, obj, add, HEX, STEEL, BZ, objs, rbox, cyl } from './core3d.js';
+import { LKQ, paper, txt, tag, beam, lidbox, keypad, cabinet, shell, glow, mat, mesh, artTex, canTex, plane, framed, sign, obj, add, HEX, STEEL, BZ, objs, rbox, cyl } from './core3d.js';
 export const PI = Math.PI, ball = (r, m, x = 0, y = 0, z = 0) => mesh(new THREE.SphereGeometry(r, 20, 14), m, x, y, z), lit = (c, i = .3) => new THREE.MeshStandardMaterial({ color: c, roughness: .25, emissive: c, emissiveIntensity: i }), lamp = c => new THREE.MeshBasicMaterial({ color: c });
 export const G = (...m) => { const g = new THREE.Group(); m.length && g.add(...m); return g }, at = (o, x, y, z, ry) => { o.position.set(x, y, z); if (ry) o.rotation.y = ry; return o }, rot = (o, x = 0, y = 0, z = 0) => { o.rotation.set(x, y, z); return o };
 export const rn = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v) };
@@ -17,7 +17,8 @@ export function slide(w, h, col, t, T = mat(0x9aa6bd, .4, .25), band = 0xf2c230)
 /* 카드 대는 곳: set(k)로 빨강→초록 */
 export function reader(c = 0x3b6fd6) { const l = lit(0xe5534b, .9), g = G(mesh(rbox(.4, .56, .16, .05), mat(0x232a40, .5)), mesh(rbox(.26, .06, .18, .01), mat(0x0a0e1c, 1), 0, -.08, .02), ball(.055, l, 0, .16, .09)), d = mesh(rbox(.26, .34, .03, .01), mat(c, .5), 0, -.05, .12); g.add(d); return { g, set: k => { l.color.set(k > .5 ? 0x3da35d : 0xe5534b); l.emissive.copy(l.color); d.visible = k > .02 } } }
 /* 단추 판: 모양·화살표·색 */
-export const pads = (list, s = .24, bg = 0x232a40) => { const n = list.length, g = G(mesh(rbox(n * s * 1.28 + .1, s + .12, .08, .04), mat(bg, .5))); list.forEach((q, i) => { const t = tag(q, s, s, 44); t.position.set((i - (n - 1) / 2) * s * 1.28, 0, .06); g.add(t) }); return g };
+const LKL = c => (c >> 16 & 255) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11 > 150, LKB = LKL(LKQ[3]) ? [LKQ[4], LKQ[3]] : [LKQ[3], LKQ[4]];
+export const pads = (list, s = .24, bg = LKB[0]) => { const n = list.length, g = G(mesh(rbox(n * s * 1.28 + .18, s + .2, .06, LKQ[2] > 5 ? .02 : .12), mat(LKB[1], .5), 0, 0, -.01), mesh(rbox(n * s * 1.28 + .1, s + .12, .08, LKQ[2] > 5 ? .02 : .09), mat(bg, .5))); list.forEach((q, i) => { const t = tag(q, s, s, 44); t.position.set((i - (n - 1) / 2) * s * 1.28, 0, .06); g.add(t) }); return g };
 export const hues = (R = .09, w = 1.16) => { const m = ['빨강', '노랑', '초록', '파랑'].map(c => lit(HEX[c])), g = G(mesh(rbox(w, .32, .08, .04), mat(0x232a40, .5)), ...m.map((q, i) => ball(R, q, (i - 1.5) * w * .225, 0, .06))); return { g, set: k => m.forEach(q => q.emissiveIntensity = .3 + k * .7) } };
 /* 뚜껑 상자: 자물쇠 단추·띠·안쪽 무늬·빛. put = 떠오를 물건 */
 export function chest(w, h, d, c, c2, pad, o = {}) {
