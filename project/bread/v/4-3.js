@@ -1,0 +1,1 @@
+Object.assign(window.V3V,{});

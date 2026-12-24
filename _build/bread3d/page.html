@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맞춤법 빵집 3D</title>
+<meta name="claude:search" content="초등 1~6학년 받아쓰기·맞춤법 게임 '맞춤법 빵집' 3D. 빠진 글자 쿠키 채우기, 바르게 구운 빵 고르기, 잘못 쓴 말 찾기, 식빵을 잘라 띄어쓰기, 문장 부호 얹기로 낱말·어절·문장 2,100개를 배우고 빵 35가지를 진열장에 모아요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nanum+Gothic:wght@800&display=swap">
+<style>{CSS}</style></head><body>
+<main>
+<header class="sh-head"><h1>맞춤법 빵집 <span>3D</span></h1><p>1~6학년 맞춤법·띄어쓰기 · 혼자</p><a class="sh-home" href="../../common/dictation/index.html">받아쓰기 자료</a></header>
+<section class="sh-stage" id="shStage" aria-label="맞춤법 빵집">
+<div class="sh-tool"><button type="button" class="sh-btn" id="shHome" hidden>돌아가기</button><i></i><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div>
+<div class="sh-wrap"><div class="sh-view" id="shView"><canvas id="shCv" aria-label="3D 빵집 화면"></canvas><div class="sh-pins" id="shPins"></div>
+<div class="mn-hud" id="sdHud" hidden><div id="sdLv"></div><div id="sdStep"></div></div>
+<div class="br-b" id="shBub" hidden></div>
+<div class="sh-load" id="shLoad"><b>빵집 문을 여는 중이에요</b></div></div>
+<div class="sh-panel" id="shPanel"></div></div>
+</section>
+<details class="sh-how"><summary>선생님 안내</summary><ul>
+<li><b>노는 순서</b> 학년을 고르고 가게 문을 열면 하루에 주문 열 개를 받아요. 장사를 마치면 새 빵이 진열장에 놓이고, 다섯 가지를 구울 때마다 가게에 꾸밈이 하나씩 생겨요.</li>
+<li><b>배우는 말</b> ‘받아쓰기·맞춤법’ 자료와 같은 말이에요. 학년마다 35일이고, 1~10일째는 낱말, 11~20일째는 어절, 21~30일째는 문장, 31~35일째는 문장 부호예요. 날짜는 받아쓰기 급수의 급과 같아서 배운 급을 골라 할 수 있어요.</li>
+<li><b>주문의 종류</b> 빠진 글자 채우기, 바르게 쓴 빵 고르기, 잘못 쓴 말 찾기, 식빵을 잘라 띄어쓰기, 떨어진 빵 붙여 쓰기, 문장 부호 얹기의 여섯 가지예요. 빵을 바로 누르거나 옆의 단추를 눌러도 돼요.</li>
+<li><b>틀렸을 때</b> 까닭을 읽고 다시 풀어요. 틀린 말은 그날 끝에 한 번 더 나오고(세 개까지), ‘다시 굽기’에 모여요.</li>
+<li><b>띄어쓰기</b> 규정에서 띄어 쓰는 것과 붙여 쓰는 것을 모두 허용하는 자리는 누르는 곳에서 뺐어요.</li>
+<li><b>저장</b> 구운 빵은 이 기기의 브라우저에만 저장돼요. 다른 기기로 옮겨지지 않고, 인터넷 기록을 지우면 사라져요.</li>
+<li>말소리는 AI로 만든 목소리예요.</li>
+<li><b>기준과 출처</b> <a href="https://korean.go.kr/kornorms/main/main.do" target="_blank" rel="noopener">국립국어원 한국어 어문 규범</a>(한글 맞춤법·표준어 규정·외래어 표기법), 글자 모양 <a href="https://github.com/google/fonts/tree/main/ofl/nanumgothic" target="_blank" rel="noopener">나눔고딕 글꼴</a>(SIL Open Font License 1.1)</li></ul></details>
+<p class="sh-foot">만든 사람: 초등교사 홍지희</p>
+</main>
+<script>{SOUND}
+window.SHL={LINES};window.V3V={VOICE};window.MKN={DATA};</script>
+<script>(function(){var vi=document.getElementById('shVol'),vn=document.getElementById('shVolN'),mb=document.getElementById('shBgm'),st=document.getElementById('shStage'),fb=document.getElementById('shFull');vi.value=Math.round(SND3.vol()*100);vn.textContent=vi.value;vi.oninput=function(){SND3.vol(vi.value/100);vn.textContent=vi.value};vi.onchange=function(){SND3.ding()};mb.setAttribute('aria-pressed',SND3.bgm());mb.onclick=function(){SND3.bgm(!SND3.bgm());mb.setAttribute('aria-pressed',SND3.bgm())};
+function big(){return document.fullscreenElement===st||st.classList.contains('max')}function lab(){fb.textContent=big()?'작게 보기':'크게 보기'}
+fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab)})();</script>
+<script>{VIEW}</script></body></html>
