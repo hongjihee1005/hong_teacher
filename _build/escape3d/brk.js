@@ -63,7 +63,7 @@
       o.e.style.setProperty('white-space', 'pre-line', 'important'); o.e.style.setProperty('text-wrap', 'wrap', 'important')
     })
   }
-  window.BRK = { run: run, sel: SEL, org: org };
+  window.BRK = { redo: function () { fonts++; run() }, run: run, sel: SEL, org: org };
   var q = 0; function later() { if (!q) q = requestAnimationFrame(function () { q = 0; run() }) }
   function go() { new MutationObserver(run).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] }); addEventListener('resize', later); document.addEventListener('fullscreenchange', later); if (document.fonts) { document.fonts.ready.then(function () { fonts++; later() }); document.fonts.addEventListener('loadingdone', function () { fonts++; later() }) } run() }
   document.body ? go() : addEventListener('DOMContentLoaded', go)
