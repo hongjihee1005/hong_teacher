@@ -10,6 +10,8 @@ PAGES = {
                                     key='hj-mathgame-tab', ph='분수, 시계, 방탈출', path=r'\/project\/math\/'),
     'project/index.html': dict(fav=['math/index.html', 'changche/index.html', 'goldenbell/index.html'],
                                key='hj-eduprog-tab', ph='체스, 독서, 안전', path=r'\/project\/(index\.html)?$'),
+    'common/index.html': dict(fav=['study/index.html', '../project/daily/index.html', 'arith/index.html', 'dictation/index.html', 'hanja/index.html', 'steps/index.html'],
+                              key='hj-basic-tab', ph='한자, 받아쓰기, 음악', path=r'\/common\/(index\.html)?$'),
 }
 def main():
     for f, c in PAGES.items():
