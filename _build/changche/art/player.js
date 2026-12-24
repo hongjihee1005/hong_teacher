@@ -11,13 +11,15 @@ function mount(el,o){const sc=o.scenes||[];if(!sc.length)return null;const has=!
  const ui=()=>{q('.pp').innerHTML=play?I.pause:I.play;q('.pp').setAttribute('aria-label',play?'멈춤':'재생');R.classList.toggle('playing',play)};
  const stop=()=>{play=false;clearTimeout(tm);cancelAnimationFrame(raf);if(au)au.pause();try{speechSynthesis.cancel()}catch(e){}ui()};
  const fin=()=>{stop();ended=true;q('.tt').hidden=false;q('.tt b').textContent='다시 보기';o.onend&&o.onend()};
- const loop=()=>{if(!play)return;const t=au.currentTime;let k=sc.findIndex(x=>t<x.t+x.d);if(k<0)k=sc.length-1;if(k!==i)show(k,true);raf=requestAnimationFrame(loop)};
- const step=()=>{/* 녹음이 없을 때: 브라우저 목소리 → 자막만 */if(!play)return;const s=sc[i].s,go=()=>{if(!play)return;if(i+1>=sc.length){fin();return}show(i+1,true);step()};clearTimeout(tm);
+ /* o.hold(장면) 이 참이면 그 장면이 끝난 자리에서 멈춤(학생용 깜짝 문제) → api.resume()으로 이어 봄 */
+ const hold=()=>{if(!o.hold||!o.hold(i))return false;stop();return true};
+ const loop=()=>{if(!play)return;const t=au.currentTime;let k=sc.findIndex(x=>t<x.t+x.d);if(k<0)k=sc.length-1;if(k===i+1&&hold())return;if(k!==i)show(k,true);raf=requestAnimationFrame(loop)};
+ const step=()=>{/* 녹음이 없을 때: 브라우저 목소리 → 자막만 */if(!play)return;const s=sc[i].s,go=()=>{if(!play||hold())return;if(i+1>=sc.length){fin();return}show(i+1,true);step()};clearTimeout(tm);
   let v=null;try{v=speechSynthesis.getVoices().find(x=>/^ko/i.test(x.lang))}catch(e){}
   if(v&&!o.mute){const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang='ko-KR';u.rate=.95*rate;let d=0;const nx=()=>{if(!d){d=1;clearTimeout(tm);tm=setTimeout(go,350)}};u.onend=nx;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))nx()};speechSynthesis.speak(u);tm=setTimeout(nx,s.length*330/rate+4000)}
   else tm=setTimeout(go,Math.max(2600,s.length*155)/rate)};
  const start=async()=>{if(cur&&cur!==api)cur.stop();cur=api;q('.tt').hidden=true;if(ended){ended=false;shown=-1;show(0,true);if(au)au.currentTime=0}play=true;ui();if(shown<0||!R.classList.contains('enter')){const k=i;shown=-1;show(k,true)}
-  if(has&&!bad){if(!au){au=new Audio(o.src);au.preload='auto';au.addEventListener('ended',fin);au.addEventListener('error',()=>{if(!bad){bad=true;note('목소리 파일을 불러오지 못해 이 기기의 목소리나 자막으로 보여 줘요.');if(play)step()}});if(i){const at=sc[i].t+.01;au.currentTime=at;au.addEventListener('loadedmetadata',()=>{if(Math.abs(au.currentTime-at)>.5)au.currentTime=at},{once:true})}}au.playbackRate=rate;try{await au.play();raf=requestAnimationFrame(loop)}catch(e){if(play&&!bad){if(e.name==='NotAllowedError')stop();else{bad=true;step()}}}}
+  if(has&&!bad){if(!au){au=new Audio(o.src);au.preload='auto';au.addEventListener('ended',()=>{if(!hold())fin()});au.addEventListener('error',()=>{if(!bad){bad=true;note('목소리 파일을 불러오지 못해 이 기기의 목소리나 자막으로 보여 줘요.');if(play)step()}});if(i){const at=sc[i].t+.01;au.currentTime=at;au.addEventListener('loadedmetadata',()=>{if(Math.abs(au.currentTime-at)>.5)au.currentTime=at},{once:true})}}au.playbackRate=rate;try{await au.play();raf=requestAnimationFrame(loop)}catch(e){if(play&&!bad){if(e.name==='NotAllowedError')stop();else{bad=true;step()}}}}
   else step()};
  const go=k=>{k=Math.max(0,Math.min(sc.length-1,k));ended=false;q('.tt').hidden=true;clearTimeout(tm);show(k,true);if(au&&!bad)au.currentTime=sc[k].t+.01;else if(has&&!bad){au=null}if(play&&(!has||bad)){try{speechSynthesis.cancel()}catch(e){}step()}};
  const tog=()=>play?stop():start();
@@ -25,7 +27,8 @@ function mount(el,o){const sc=o.scenes||[];if(!sc.length)return null;const has=!
   if(b.classList.contains('tt')||b.classList.contains('pp'))tog();else if(b.classList.contains('pv'))go(i-1);else if(b.classList.contains('nx'))go(i+1);else if(b.dataset.k)go(+b.dataset.k);
   else if(b.classList.contains('sp')){rate=rate===1?.85:rate===.85?1.2:1;b.textContent={1:'보통',0.85:'천천히',1.2:'빠르게'}[rate];if(au){au.playbackRate=rate;au.preservesPitch=true}}
   else if(b.classList.contains('fs')){document.fullscreenElement?document.exitFullscreen():R.requestFullscreen&&R.requestFullscreen().catch(()=>note('이 화면에서는 전체 화면을 쓸 수 없어요.'))}});
- const api={stop,go,el:R,start};q('.tt b').textContent=o.title;show(0,false);
+ const resume=()=>{if(i+1>=sc.length)return fin();if(au&&!bad)au.currentTime=sc[i+1].t+.01;show(i+1,true);start()};
+ const api={stop,go,el:R,start,resume};q('.tt b').textContent=o.title;show(0,false);
  if(!has)note(o.nosound||'');return api}
 G.CCV={mount,stop(){cur&&cur.stop()}};
 })(typeof window!=='undefined'?window:globalThis);
