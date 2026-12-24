@@ -1,0 +1,17 @@
+/* 부드럽게 이어진 덩어리 모형: 거리 함수를 겉면 그물로 바꿈(몸·기관처럼 매끈한 모양) */
+import * as THREE from 'three';
+const { sqrt, max, min, abs } = Math;
+export const ell = (x, y, z, a, b = a, c = a) => (p, q, r) => { const X = (p - x) / a, Y = (q - y) / b, Z = (r - z) / c, k = sqrt(X * X + Y * Y + Z * Z); return (k - 1) * min(a, b, c) };
+/* 두 끝의 굵기가 다른 막대 */
+export const cap = (A, B, r, s = r) => { const [a, b, c] = A, u = B[0] - a, v = B[1] - b, w = B[2] - c, L = u * u + v * v + w * w || 1; return (p, q, t) => { const h = max(0, min(1, ((p - a) * u + (q - b) * v + (t - c) * w) / L)), X = p - a - u * h, Y = q - b - v * h, Z = t - c - w * h; return sqrt(X * X + Y * Y + Z * Z) - (r + (s - r) * h) } };
+export const uni = (k, ...F) => (p, q, r) => { let d = F[0](p, q, r); for (let i = 1; i < F.length; i++) { const e = F[i](p, q, r), h = max(0, k - abs(d - e)) / k; d = min(d, e) - h * h * k / 4 } return d };
+export const cut = (k, a, b) => (p, q, r) => { const d = a(p, q, r), e = -b(p, q, r), h = max(0, k - abs(d - e)) / k; return max(d, e) + h * h * k / 4 };
+/* 점을 따라 이어 붙인 울룩불룩한 관 */
+export const beads = (P, n, r, k = .12) => { const c = new THREE.CatmullRomCurve3(P.map(p => new THREE.Vector3(...p))), L = c.getSpacedPoints(n).map(p => ell(p.x, p.y, p.z, r)); return uni(k, ...L) };
+export function skin(f, [x0, y0, z0], [x1, y1, z1], s) { const X = Math.ceil((x1 - x0) / s) + 1, Y = Math.ceil((y1 - y0) / s) + 1, Z = Math.ceil((z1 - z0) / s) + 1, V = new Float32Array(X * Y * Z), id = (i, j, k) => i + X * (j + Y * k), I = new Int32Array(X * Y * Z).fill(-1), P = [], N = [], T = [];
+  for (let k = 0; k < Z; k++) for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) V[id(i, j, k)] = f(x0 + i * s, y0 + j * s, z0 + k * s);
+  const E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  for (let k = 0; k < Z - 1; k++) for (let j = 0; j < Y - 1; j++) for (let i = 0; i < X - 1; i++) { let m = 0; const v = []; for (let c = 0; c < 8; c++) { const q = V[id(i + (c & 1), j + (c >> 1 & 1), k + (c >> 2))]; v.push(q); if (q < 0) m++ } if (!m || m === 8) continue; let a = 0, b = 0, d = 0, n = 0; for (const [u, w] of E) if (v[u] < 0 !== v[w] < 0) { const t = v[u] / (v[u] - v[w]), L = (S, h) => (u >> h & 1) + ((w >> h & 1) - (u >> h & 1)) * t; a += L(0, 0); b += L(0, 1); d += L(0, 2); n++ } const p = [x0 + (i + a / n) * s, y0 + (j + b / n) * s, z0 + (k + d / n) * s], e = s * .5, g = [f(p[0] + e, p[1], p[2]) - f(p[0] - e, p[1], p[2]), f(p[0], p[1] + e, p[2]) - f(p[0], p[1] - e, p[2]), f(p[0], p[1], p[2] + e) - f(p[0], p[1], p[2] - e)], l = Math.hypot(...g) || 1; I[id(i, j, k)] = P.length / 3; P.push(...p); N.push(g[0] / l, g[1] / l, g[2] / l) }
+  const Q = (a, b, c, d, r) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; r ? T.push(a, b, c, a, c, d) : T.push(a, c, b, a, d, c) };
+  for (let k = 1; k < Z - 1; k++) for (let j = 1; j < Y - 1; j++) for (let i = 1; i < X - 1; i++) { const n = V[id(i, j, k)] < 0; if (n !== V[id(i + 1, j, k)] < 0) Q(I[id(i, j - 1, k - 1)], I[id(i, j, k - 1)], I[id(i, j, k)], I[id(i, j - 1, k)], n); if (n !== V[id(i, j + 1, k)] < 0) Q(I[id(i - 1, j, k - 1)], I[id(i - 1, j, k)], I[id(i, j, k)], I[id(i, j, k - 1)], n); if (n !== V[id(i, j, k + 1)] < 0) Q(I[id(i - 1, j - 1, k)], I[id(i, j - 1, k)], I[id(i, j, k)], I[id(i - 1, j, k)], n) }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(T); return g }
