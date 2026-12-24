@@ -9,6 +9,7 @@
   art/            그림 틀(글 한 줄 → SVG 장면)·영상 재생기. 문법은 art/README.md
   menu/           첫 화면(학년별 목차 + 찾기) menu.js·menu.css — 사이트 판에서만 app.html의 목록 자리에 끼움
   play/           학생용 인터랙티브 틀 → build_play.py → project/changche/play/<id>.html
+  plan/           연간 계획표(달마다 저절로 나눔) → build_plan.py → project/changche/plan.html
   voice.py        영상 녹음(Supertonic 3) → project/changche/voice/, 시각은 data/voice.json (말이 바뀐 차시만 다시 만듦)
 
   python3 _build/changche/build.py          # 만들기
@@ -19,7 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import build_play, merge
+import build_plan, build_play, merge
 
 ROOT = HERE.parent.parent
 OG = ROOT / '_build' / 'origami'
@@ -67,6 +68,7 @@ def main():
     if sys.argv[1:] == ['check']:
         print(f'자료 {len(sets)}개, 문제 없음'); return
     build_play.main()
+    build_plan.main(sets)
     deck = OUT.parent / 'deck'; deck.mkdir(exist_ok=True)  # PPT를 자세히 만들 때 쓰는 찾기·상황·OX(자료실 쪽이 PPT를 열 때만 받음)
     for x in deck.glob('*.json'): x.unlink()
     for x in sets: (deck / f'{merge.SID(x)}.json').write_text(json.dumps([l.get('play') for l in x['lessons']], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

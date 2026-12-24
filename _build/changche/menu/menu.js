@@ -18,7 +18,7 @@ const readG=()=>{try{const g=+localStorage.getItem('hj-grade');mine=g>=1&&g<=6?g
 const setG=g=>{mine=g;try{localStorage.setItem('hj-grade',String(g))}catch(e){}};
 
 const I=(d,s)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC={find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',down:'<path d="m6 9 6 6 6-6"/>'};
+const IC={find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',plan:'<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7M8 14h3M8 17h6"/>',down:'<path d="m6 9 6 6 6-6"/>'};
 const sid=s=>String(s.id||'').replace(/-hjb1$/,'');
 const wide=()=>!mq||mq.matches;
 const ar=s=>s.area||'안전';
@@ -98,7 +98,7 @@ function draw(keep){const b=$('#cmBelow');if(!b)return;const k=keep&&`[data-${ke
  const t=($('.cm-list')||$('.cm-toc')).getBoundingClientRect().top;if(t<0)scrollBy(0,t-10)}
 
 function html(c){ctx=c;readG();if(!mq)mq=matchMedia('(min-width:760px)');
- return `<div class="cm"><section class="cm-top" role="search"><h1>창체 자료 찾기</h1><div class="cm-find">${I(IC.find,20)}<input id="cmQ" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="차시 제목과 목표에서 찾기" placeholder="${total(c.sets)}차시에서 찾기" value="${ctx.esc(st.q)}"><button type="button" id="cmX" data-cclear aria-label="찾기 지우기" ${st.q?'':'hidden'}>${I(IC.x,18)}</button></div><div class="cm-words" role="group" aria-label="많이 찾는 말">${WORDS.map(w=>`<button type="button" data-cw="${w}">${w}</button>`).join('')}</div></section><div id="cmBelow">${below()}</div></div>`}
+ return `<div class="cm"><section class="cm-top" role="search"><h1>창체 자료 찾기</h1><div class="cm-find">${I(IC.find,20)}<input id="cmQ" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="차시 제목과 목표에서 찾기" placeholder="${total(c.sets)}차시에서 찾기" value="${ctx.esc(st.q)}"><button type="button" id="cmX" data-cclear aria-label="찾기 지우기" ${st.q?'':'hidden'}>${I(IC.x,18)}</button></div><div class="cm-words" role="group" aria-label="많이 찾는 말">${WORDS.map(w=>`<button type="button" data-cw="${w}">${w}</button>`).join('')}</div>${window.HJ_SITE?`<a class="cm-plan" href="plan.html">${I(IC.plan,19)}연간 계획표</a>`:''}</section><div id="cmBelow">${below()}</div></div>`}
 
 function wire(){if(wired)return;wired=true;const on=()=>document.body.classList.contains('cc-menu');
  /* 자료를 열기 전에 보던 자리를 기억(앱의 처리보다 먼저) */
