@@ -122,7 +122,7 @@ GEXT = [('게임', lambda l: '게임' in l or '3D' in l or '놀이' in l, lambda
         ('영상', lambda l: '영상' in l, lambda l: re.sub(r'\s*·\s*영상$', '', l)),
         ('차근차근', lambda l: l.startswith('차근차근'), lambda l: l.replace('차근차근', '', 1).strip())]
 
-def gexts(items, root=''):
+def gexts(items, root='', flat=False):
     if not items: return ''
     def a(e, inner, cls):
         tg = ' target="_blank" rel="noopener"' if e['url'].startswith('http') else ''
@@ -141,7 +141,10 @@ def gexts(items, root=''):
             rest.append(hub); items = items + [hub]
         elif g:
             links = ''.join(a(e, short(e['label']), 'hd-gl') for e in g)
-            rows.append(f'<div class="hd-grp"><span class="hd-gn">{name}</span><span class="hd-gls">{links}</span></div>')
+            rows.append(f'<span class="hd2-g"><i>{name}</i>{links}</span>' if flat else f'<div class="hd-grp"><span class="hd-gn">{name}</span><span class="hd-gls">{links}</span></div>')
+    if flat:
+        one = ''.join(a(e, e['label'], 'hd-ext') for e in items if any(e is r for r in rest))
+        return f'<div class="hd2-x">{one}{"".join(rows)}</div>'
     one = ''.join(a(e, f'<span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span>'
                     + (f'<small class="hd-sub">{e["label2"]}</small>' if e.get('label2') else ''), 'hd-ext') for e in items if any(e is r for r in rest))
     return f'<div class="hd-exts">{one}{"".join(rows)}</div>'
@@ -174,13 +177,19 @@ def gdir(g, pre):
                 elif it['wait']: cells.append(f'<span class="hd-sem hd-wait">{n}학기<small>준비 중</small></span>')
                 else: cells.append(f'<a class="hd-sem" href="{it["url"]}">{n}학기</a>')
             return f'<div class="hd-row"><span class="hd-lab">{name}</span><div class="hd-sems">{"".join(cells)}</div></div>'
-        rows = sems(tb, '교과서') + sems(hong, '홍지희 선생님 버전')
-        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '')
+        def cell(d, v):
+            if not d: return f'<div class="hd2-c hd2-no" data-v="{v}"><span class="hd2-dash">—</span></div>'
+            return f'<div class="hd2-c" data-v="{v}"><span class="hd-lab">{v}</span><div class="hd-sems">' + ''.join(
+                f'<span class="hd-sem hd-none">{n}학기</span>' if not d.get(n) else f'<span class="hd-sem hd-wait">{n}학기</span>' if d[n]['wait']
+                else f'<a class="hd-sem" href="{d[n]["url"]}">{n}학기</a>' for n in '12') + '</div></div>'
+        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '', flat=True) or '<div class="hd2-x"></div>'
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
-        cols.append(f'<section class="hd-col" data-k="{key}"{acc}><a class="hd-head" href="{pre}{h}">'
-                    f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span>{ARROW}</a>{rows}{ex}</section>')
+        cols.append(f'<section class="hd-col hd2-r" data-k="{key}"{acc}><a class="hd-head hd2-h" href="{pre}{h}">'
+                    f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span></a>'
+                    f'{cell(tb, "교과서")}{cell(hong, "홍지희 선생님 버전")}{ex}</section>')
     foot = ''.join(f'<a class="hd-ext hd-wide" href="{pre}{posixpath.normpath(m["href"])}"><span class="r-ico" aria-hidden="true">{m["ico"]}</span><span class="hd-wnm">{g}학년 {m["label"]}</span>{ARROW}</a>' for m in more)
-    return (f'<div class="hj-gdir" data-g="{g}" style="--n:{max(1, len(cols))}"><div class="hd-cols">{"".join(cols)}</div>'
+    head = '<div class="hd2-th"><span></span><span>교과서</span><span>홍지희 선생님 버전</span><span>더 보기</span></div>'
+    return (f'<div class="hj-gdir hd2" data-g="{g}"><div class="hd2-t">{head}{"".join(cols)}</div>'
             + (f'<div class="hd-foot">{foot}</div>' if foot else '') + '</div>')
 
 def gfind(g, gd):
@@ -193,9 +202,7 @@ def gfind(g, gd):
         nm = re.sub(r'^[^\w가-힣]+', '', nm).strip()
         if not nm or href in seen: return
         seen.add(href); rows.append([nm, href, where])
-    for col in re.findall(r'<section class="hd-col" data-k="(\w+)".*?</section>', gd, re.S):
-        pass
-    for k, body in re.findall(r'<section class="hd-col" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
+    for k, body in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
         sub = SUBJ_NM.get(k, '')
         for lab, cells in re.findall(r'<span class="hd-lab">(.*?)</span><div class="hd-sems">(.*?)</div>', body, re.S):
             ver = '홍지희 버전' if '홍지희' in lab else '교과서'
