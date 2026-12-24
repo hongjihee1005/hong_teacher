@@ -472,9 +472,10 @@ html .hj-tdlg p{margin:0 0 12px;color:#4B5465;font-size:14.5px;line-height:1.55}
 html .hj-tdlg input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid #C9C5BB;border-radius:10px}
 html .hj-tdlg input:focus{outline:3px solid #9DBBFF;border-color:#2B4A7C}
 html .hj-tdlg .hj-terr{color:#B23A30;font-weight:700;min-height:1.4em;margin:6px 0 0}
-html .hj-tdlg p.hj-tmail{margin:4px 0 0;font-size:13px;color:#6B7385}html .hj-tdlg .hj-tmail a{color:#2B4A7C;text-decoration:underline;text-underline-offset:2px}
+html .hj-tdlg p.hj-tmail{margin:8px 0 0;font-size:16px;line-height:1.5;color:#2F3747}html .hj-tdlg .hj-tmail a{color:#2B4A7C;text-decoration:underline;text-underline-offset:2px}
 html .hj-tdlg .hj-trow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 html .hj-tdlg button{font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid #C9C5BB;background:#fff;color:#141A26;cursor:pointer}
+html .hj-tdlg p.hj-tfp{margin:12px 0 0;text-align:right}html .hj-tdlg button.hj-tfind{font-size:12.5px;font-weight:500;padding:2px 0;border:0;background:none;color:#8A92A3;text-decoration:underline;text-underline-offset:2px}html .hj-tdlg button.hj-tfind:hover{color:#2B4A7C}
 html .hj-tdlg button.pri{background:#0F1C33;border-color:#0F1C33;color:#fff}
 @media print{html .hj-fb .hj-tbtn{display:none}}
 /* ───────── 판 안의 항목 (2026-10-27 선생님 피드백: '나열된 느낌·네모 상자'를 덜어 냄) ─────────
@@ -2027,9 +2028,11 @@ var top=document.querySelector('.hj-top');if(!top)return;
   if(isT){if(confirm('이 기기에서 교사 메뉴를 끌까요?\n(다시 켜려면 비밀번호가 필요해요)')){try{localStorage.removeItem(TK)}catch(e){}location.reload()}return}
   var d=document.createElement('div');d.className='hj-tdlg';d.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="hj-tdh"><h2 id="hj-tdh">교사 메뉴 켜기</h2>'+
    '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 우리 반 교실·업무 메뉴와 선생님 도구가 보여요. 같이 쓰는 컴퓨터에서는 쓴 뒤 꺼 주세요.</p>'+
-   '<input type="password" autocomplete="current-password" aria-label="비밀번호"><p class="hj-terr" aria-live="polite"></p>'+
-   '<p class="hj-tmail"><a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로 메일을 보내 문의해 주세요.</p>'+
-   (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p><button type="button" class="hj-tfind">비밀번호 찾기 (만든 사람 전용)</button></p>':'')+'<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div></form>';
+   '<input type="password" autocomplete="current-password" aria-label="비밀번호">'+
+   '<p class="hj-tmail"><a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로<br>메일을 보내 문의해 주세요.</p>'+
+   '<p class="hj-terr" aria-live="polite"></p>'+
+   '<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div>'+
+   (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p class="hj-tfp"><button type="button" class="hj-tfind">비밀번호 찾기 (만든 사람 전용)</button></p>':'')+'</form>';
   document.body.appendChild(d);var f=d.querySelector('form'),inp=d.querySelector('input'),er=d.querySelector('.hj-terr');
   function close(){d.parentNode&&d.parentNode.removeChild(d);b.focus()}
   d.addEventListener('click',function(e){if(e.target===d)close()});d.querySelector('.hj-tx').onclick=close;
