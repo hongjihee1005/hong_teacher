@@ -67,3 +67,4 @@ numbhand(저린 손) milk:글(우유갑 글자).
 건강·생명·마음: mosquito seed[:sprout|tree] nest hatchegg mindjar(마음 병) mindbox[:글](마음함·우체통) mindtree[:글/글/글](다섯 개까지, 두 글자) candle moodface:happy|sad|angry|worry|calm looking(거울) microscope petridish
 작은 소품(moodface·seed·petridish·rightcard 등)은 *1.3~1.6으로 키워도 됨.
 spill(바닥의 구토물·쏟은 것).
+ger(몽골 집) jegi(제기) dumpling(만두·보즈) taco thumb(엄지 척). 사람 꾸밈 +sk1(밝은) +sk2(황갈색) +sk3(갈색) +sk4(진한 갈색) = 살빛 — 누구에게나 쓸 수 있고, 한 아이는 장면마다 같은 살빛으로.

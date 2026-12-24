@@ -99,7 +99,7 @@ function hair(h,col){const cap=p('M-21.5 1C-24 -28 24 -28 21.5 1C19 -9 12 -13 4 
  return {back:B[h]||'',front:h==='curl'?p('M-21 0C-24 -27 24 -27 21 0C17 -10 10 -12 0 -11S-17 -10 -21 0z',col):H[h]||F[h]||cap}}
 const HELD={};/* 손에 드는 것: 이름 → 배율(소품을 줄여 손 위치에) */
 function person(who,arg,opt){const W=WHO[who];const [pf,...acc]=String(arg||'stand').split('+');let [pose,fc]=pf.split('/');pose=pose||'stand';const P=POSE[pose];if(!P)throw new Error('자세 없음: '+pose);
- const sk=SK[(who.length+who.charCodeAt(0))%3],[hs,hc,top,bot,ad]=W,baby=who==='baby',S=(ad?1.24:baby?.72:1);
+ const sk={sk1:'#FBE3CC',sk2:'#DDA574',sk3:'#B57A4A',sk4:'#85532F'}[acc.find(a=>/^sk\d$/.test(a))]||SK[(who.length+who.charCodeAt(0))%3],[hs,hc,top,bot,ad]=W,baby=who==='baby',S=(ad?1.24:baby?.72:1);
  const has=a=>acc.includes(a),wc=has('wheelchair'),dn=wc?15:P[7]||0,lean=pose==='lie'?0:(P[4]||0);
  const sh=-61+dn,hip=-32+dn,hd=-88+dn+(P[6]||0),hx=(P[5]||0)+(lean>0&&lean<20?2:0);
  const coat=has('coat'),tp=coat?'#C7543F':has('rain')?'#F5C93B':has('labcoat')?'#fff':top,edge=(tp==='#FFFFFF'||tp==='#fff')?'stroke="#CBD2DA" stroke-width="1.5"':'';
