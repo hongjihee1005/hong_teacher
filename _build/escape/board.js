@@ -12,11 +12,12 @@ window.TOOL = function (host, api) {
   function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }
   function now() { return S.t0 ? (Date.now() - S.t0) / 1000 : 0 }
   function stars(h, w) { return h <= 2 && w <= 3 ? 3 : h <= 5 && w <= 8 ? 2 : 1 }
-  /* 결과 코드 풀기(escape.js의 rcode와 짝) */
+  /* 결과 코드 풀기(escape.js의 rcode와 짝): 숫자 10개 = 값이 1e9보다 작은 코드, 11개 = 1e9부터(방 번호 27 뒤쪽~277) */
   function decode(code) {
-    var d = String(code || '').replace(/\D/g, ''); if (d.length !== 10) return { err: '숫자 10개를 넣어요' };
-    var k = 0; for (var i = 0; i < 9; i++) k += (+d[i]) * (i % 2 ? 3 : 1); if ((10 - k % 10) % 10 !== +d[9]) return { err: '코드를 다시 확인해요(숫자가 틀린 것 같아요)' };
-    var n = Number(((BigInt(d.slice(0, 9)) - 123457n + 1000000000n) * 940017679n) % 1000000000n), w = n % 100, h = Math.floor(n / 100) % 100, s = Math.floor(n / 1e4) % 3600, ri = BYI[Math.floor(n / 3.6e7)];
+    var d = String(code || '').replace(/\D/g, ''); L = d.length - 1; if (L !== 9 && L !== 10) return { err: '숫자 10개나 11개를 모두 넣어요' };
+    var k = 0; for (var i = 0; i < L; i++) k += (+d[i]) * (i % 2 ? 3 : 1); var no = { err: '코드를 다시 확인해요(숫자가 틀린 것 같아요)' }; if ((10 - k % 10) % 10 !== +d[L]) return no;
+    var M = BigInt(Math.pow(10, L)), n = Number(((BigInt(d.slice(0, L)) - 123457n + M) * 4940017679n) % M); if (L === 10 && n < 1e9) return no; /* 4940017679 = 7919의 역수 */
+    var w = n % 100, h = Math.floor(n / 100) % 100, s = Math.floor(n / 1e4) % 3600, ri = BYI[Math.floor(n / 3.6e7)];
     if (ri == null) return { err: '이 점수판의 방이 아니에요' };
     return { ri: ri, s: s, h: h, w: w, st: stars(h, w) };
   }
@@ -47,7 +48,7 @@ window.TOOL = function (host, api) {
     host.innerHTML = h; api.bar(esc(R.title));
   }
   function oneRes() {
-    if (!S.one) return '학생 화면의 결과 코드(숫자 10개)를 넣으면 어느 방을, 몇 분에, 힌트·틀림 몇 번으로 탈출했는지 나와요.';
+    if (!S.one) return '학생 화면의 결과 코드(숫자 10개 또는 11개)를 넣으면 어느 방을, 몇 분에, 힌트·틀림 몇 번으로 탈출했는지 나와요.';
     var r = decode(S.one); if (r.err) return '<b class="eb-errt">' + esc(r.err) + '</b>';
     return '<b>' + esc(RM[r.ri].title) + '</b> · 걸린 시간 <b>' + mmss(r.s) + '</b> · 힌트 ' + r.h + '번 · 틀림 ' + r.w + '번 · <span class="eb-st">' + '★★★'.slice(0, r.st) + '<i>' + '★★★'.slice(r.st) + '</i></span>';
   }
