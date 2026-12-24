@@ -50,6 +50,11 @@ GitHub Pages로 게시되는 정적 사이트입니다. 학생이 주소를 열�
 - 원래 사이트 게시 `.github/workflows/pages.yml`(Settings → Pages → Source가 'GitHub Actions'일 때만 움직임, 'Deploy from a branch'로 되돌리면 예전처럼 전부 게시), 둘째 사이트 `hong_teacher2`의 `sync.yml`(원본 `_build/split/repo/`, 한 시간마다 — 바로 하려면 그 저장소 Actions → Run workflow). 새 파일은 둘째 사이트에 최대 한 시간 늦게 나옴.
 - **2026-12-24 두 저장소 모두 Pages 설정을 'GitHub Actions'로 바꿔 시작함.** GitHub는 같은 커밋을 두 번 게시하지 않음(작업은 '성공'인데 화면은 그대로) — 다시 게시하려면 새 커밋이 있어야 함.
 - **2단계(2026-12-24 선생님 요청, 시작함): `grade4/`·`grade5/`·`grade6/`(0.47GB)는 셋째 사이트 `https://hongjihee1005.github.io/hong_teacher3/`(원본 `_build/split/repo3/`).** `export.py`의 `SITES`에 폴더, `LIVE`에 이미 열린 사이트 이름(넣어야 원래 사이트에서 빠짐 — 새 사이트를 더할 때는 열린 것을 확인한 뒤에 넣을 것). `_build`는 이제 게시하지 않음(`SKIP` — 저장소에는 그대로) → 원래 사이트 약 0.9GB. 사이트를 더하면 `SITES`·그 저장소 `sync.yml`의 폴더 목록을 함께 고칠 것.
+- **올린 뒤 둘째·셋째 사이트도 바로 게시할 것(2026-12-24 선생님 요청 — 토큰 없이 하는 방법).** 예약 실행은 몇 시간씩 늦거나 안 돌 수 있어 믿지 말 것. main에 올린 뒤 바뀐 폴더에 맞춰 실행:
+  - `craft/`·`project/escape/`·`project/changche/` → `gh api -X POST repos/hongjihee1005/hong_teacher2/actions/workflows/sync.yml/dispatches -f ref=main`
+  - `grade4/`·`grade5/`·`grade6/` → 같은 명령에서 저장소만 `hong_teacher3`. `_build/split/`을 고쳤으면 둘 다.
+  - 저장소 접근이 막히면 `add_repo`(owner `hongjihee1005`, access `push`)로 그 저장소를 먼저 연결. 연결할 수 없으면 선생님께 그 저장소 Actions → '원본에서 가져오기' → Run workflow를 부탁할 것.
+  - 몇 분 뒤 **실제 주소에서 바뀐 내용이 보이는지 확인하고** 끝났다고 말할 것. 뒤이어 '자동 보완'이 그 폴더를 또 고쳤으면 한 번 더 실행.
 
 ## 폴더 구조
 
