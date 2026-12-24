@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko" class="g-town"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 마을 심부름 3D</title>
+<meta name="claude:search" content="초등 3~6학년 영어 게임 '영어 마을 심부름' 3D. 마을을 걸어 다니며 이웃의 영어 부탁을 듣고, 알맞은 가게에서 물건을 고르고, 가게 주인의 말에 영어로 대답해요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+<style>{CSS}</style></head><body>
+<main>
+<header class="sh-head"><h1>영어 마을 심부름 <span>3D</span></h1><p>3~6학년 영어 듣기와 대화 · 혼자</p><a class="sh-home" href="../../index.html">홈으로</a></header>
+<section class="sh-stage th-town hm" id="shStage" aria-label="영어 마을 심부름">
+<div class="sh-tool"><button type="button" class="sh-btn" id="shHome" hidden>돌아가기</button><i></i><div class="sh-set"><button type="button" class="sh-btn" id="shSet" aria-expanded="false" aria-controls="shPop">설정</button><div class="sh-pop" id="shPop" role="group" aria-label="설정" hidden><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div></div></div>
+<div class="sh-wrap"><div class="sh-view" id="shView"><canvas id="shCv" aria-label="3D 마을 화면"></canvas>
+<div class="mn-hud" id="sdHud" hidden><div id="sdLv"></div><div id="sdStep"></div></div>
+<div class="sh-load" id="shLoad"><b>마을로 가는 중이에요</b></div></div>
+<div class="sh-panel" id="shPanel"></div></div>
+</section>
+<details class="sh-how"><summary>선생님 안내</summary><ul>
+<li><b>노는 순서</b> 이웃의 영어 부탁 듣기 → 알맞은 가게로 걸어가기 → 물건 고르기 → 가게 주인의 말에 대답하기 → 이웃에게 가져다주기예요. 하루에 부탁 다섯 가지, 학년마다 이틀이에요.</li>
+<li><b>걷기</b> 가게나 길을 누르면 걸어가요. 컴퓨터에서는 화살표 자판으로도 걸을 수 있어요.</li>
+<li><b>도움</b> ‘다시 듣기’와 ‘뜻 보기’는 몇 번을 눌러도 별이 줄지 않아요. 잘못 고르면 ‘다시 하기’에 모이고, 다음에 한 번에 해내면 빠져요.</li>
+<li><b>학년 나누기</b> 3학년은 짧은 인사와 물건·색깔·수, 6학년은 까닭과 비교, 돌려 말하기로 갈수록 어려워져요. 부탁과 대답 40가지는 이 놀이에 맞게 직접 지은 것이고, 교과서 단원 차례와는 맞추지 않았어요.</li>
+<li><b>저장</b> 기록은 이 기기의 브라우저에만 저장돼요. 다른 기기로 옮겨지지 않고, 인터넷 기록을 지우면 사라져요.</li>
+<li>한국어와 영어 말소리는 모두 AI로 만든 목소리예요.</li></ul></details>
+<p class="sh-foot">만든 사람: 초등교사 홍지희</p>
+</main>
+<script>{SOUND}
+window.SHL={LINES};window.V3V={VOICE};window.TWN={DATA};</script>
+<script>(function(){var vi=document.getElementById('shVol'),vn=document.getElementById('shVolN'),mb=document.getElementById('shBgm'),st=document.getElementById('shStage'),fb=document.getElementById('shFull');vi.value=Math.round(SND3.vol()*100);vn.textContent=vi.value;vi.oninput=function(){SND3.vol(vi.value/100);vn.textContent=vi.value};vi.onchange=function(){SND3.ding()};mb.setAttribute('aria-pressed',SND3.bgm());mb.onclick=function(){SND3.bgm(!SND3.bgm());mb.setAttribute('aria-pressed',SND3.bgm())};
+function big(){return document.fullscreenElement===st||st.classList.contains('max')}function lab(){fb.textContent=big()?'작게 보기':'크게 보기'}
+fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab);
+var sb=document.getElementById('shSet'),sp=document.getElementById('shPop');function pop(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o)}sb.onclick=function(){pop(sp.hidden)};fb.addEventListener('click',function(){pop(false)});document.addEventListener('pointerdown',function(e){if(!sp.hidden&&!e.target.closest('.sh-set'))pop(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden){pop(false);sb.focus()}})})();</script>
+<script>{BRK}</script>
+<script>{VIEW}</script></body></html>
