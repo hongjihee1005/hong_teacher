@@ -205,6 +205,8 @@ details>summary{cursor:pointer;font-weight:700;font-size:15px;min-height:28px}de
 <script id="ccart"></script>
 <script>
 {
+/* 학생이 보는 화면·종이에는 부드러운 이름으로 */
+const subN=n=>n==='생명존중 및 자살예방'?'생명존중교육':n;
 const AREAS=[
  {n:'안전',subs:[
   {n:'생활안전',h:[[12,0],[12,0],[12,0],[12,0],[12,0],[12,0]]},
@@ -516,7 +518,7 @@ function wsHTML(set,L,key){let qn=0;const used=[];L.ws.forEach(q=>(q.src||[]).fo
  return `<div class="paper ${key?'key':''}"><div class="hd"><h2>${esc(L.t)} <span class="stamp">정답지</span></h2><div class="who">${set.grade}학년 <u></u>반 <u></u>번 이름 <u style="width:90px"></u></div></div>
 <div class="goal">배움 목표: ${esc(L.g)}</div>${body}<div class="srcs"><b>근거 자료</b>${used.map((k,i)=>`<div>${NUM[i]||''} ${srcA(set,k)}</div>`).join('')}</div><div class="maker"><img src="${logoSrc()}" alt="${MAKER}" title="${MAKER}"></div></div>`}
 function pptHTML(set,L,i){const sl=L.ppt;i=Math.max(0,Math.min(i,sl.length-1));const s=sl[i];const t=s.cv?L.t:s.t;
- return `<div class="deck"><div class="slide ${s.cv?'cover':''} fade"><div class="tx"><small>${esc(s.cv?set.sub+' '+(S.les+1)+'차시':s.s)}</small><h3>${esc(t)}</h3>${s.cv?`<p style="margin:0;font-size:clamp(12px,1.8vw,17px)">${esc(L.g)}</p>`:`<ul>${(s.b||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`}</div><div class="art">${artCtx(s.art,(s.t||"")+" "+(s.b||[]).join(" "),set.sub,L.t)}</div>${logoImg('slogo')}</div>
+ return `<div class="deck"><div class="slide ${s.cv?'cover':''} fade"><div class="tx"><small>${esc(s.cv?subN(set.sub)+' '+(S.les+1)+'차시':s.s)}</small><h3>${esc(t)}</h3>${s.cv?`<p style="margin:0;font-size:clamp(12px,1.8vw,17px)">${esc(L.g)}</p>`:`<ul>${(s.b||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`}</div><div class="art">${artCtx(s.art,(s.t||"")+" "+(s.b||[]).join(" "),set.sub,L.t)}</div>${logoImg('slogo')}</div>
 <div class="sctl"><button class="btn ghost" id="sp" ${i===0?'disabled':''}>이전</button><span>${i+1} / ${sl.length}</span><button class="btn ghost" id="sn" ${i===sl.length-1?'disabled':''}>다음</button></div>
 <div class="thumbs">${sl.map((x,j)=>`<button data-sl="${j}" class="${j===i?'on':''}">${j+1}. ${esc(x.cv?'표지':x.s)}</button>`).join('')}</div>
 <div class="snote"><b>발표자 노트</b> · ${esc(s.n)}<br><b>근거</b> · ${srcLine(set,s.src)}</div></div>`}
@@ -727,7 +729,7 @@ function svgPng(svg,w=1280,h=720){return new Promise(ok=>{const img=new Image();
 async function pptBlob(set,L){const P=await lib('PptxGenJS',SITE?'../../common/lib/pptxgen.bundle.js':'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');const p=new P();p.layout='LAYOUT_16x9';const F='맑은 고딕';const LG=await logoPng();
  for(const s of L.ppt){const sl=p.addSlide();const cv=!!s.cv;const img=await svgPng(artCtx(s.art,(s.t||"")+" "+(s.b||[]).join(" "),set.sub,L.t));
   if(cv){sl.background={color:'16243C'};if(img)sl.addImage({data:img,x:4.55,y:1.28,w:5.05,h:2.84});
-   sl.addText(`${set.grade}학년 ${set.sub} ${S.les+1}차시`,{x:.45,y:.95,w:4,h:.4,fontFace:F,fontSize:15,bold:true,color:'FFC94D',margin:0});
+   sl.addText(`${set.grade}학년 ${subN(set.sub)} ${S.les+1}차시`,{x:.45,y:.95,w:4,h:.4,fontFace:F,fontSize:15,bold:true,color:'FFC94D',margin:0});
    sl.addText(L.t,{x:.45,y:1.4,w:3.95,h:1.5,fontFace:F,fontSize:32,bold:true,color:'FFFFFF',valign:'top',margin:0,fit:'shrink'});
    sl.addText(L.g,{x:.45,y:3.0,w:3.95,h:1.2,fontFace:F,fontSize:15,color:'D5DEEA',valign:'top',margin:0,fit:'shrink'})}
   else{sl.background={color:'FFFFFF'};sl.addShape('rect',{x:0,y:0,w:.14,h:5.625,fill:{color:'B8573A'}});
@@ -770,7 +772,7 @@ async function saveHwpx(blob,name,say){const buf=new Uint8Array(await blob.array
  await S.dl.save({filename:name.replace(/\.hwpx$/,'')+'_한글파일.zip',data:zip});return name+' (압축 파일 안에 있음)'}
 async function download(kind){const set=curSet();const L=set.lessons[S.les];const say=t=>{const m=$('#dlmsg');if(m)m.textContent=t};
  if(!S.dl){say('이 화면에서는 내려받기를 쓸 수 없습니다.');return}
- const base=`${set.sub}_초${set.grade}_${S.les+1}차시`;
+ const base=`${subN(set.sub)}_초${set.grade}_${S.les+1}차시`;
  try{say('파일을 만드는 중…');let data,name;
   if(kind==='hws'||kind==='hkey'){const k=kind==='hkey';const imgs={};for(const [i,q] of L.ws.entries())if(q.k==='scene'){const u=await svgPng(artOf(q.art));if(u)imgs['scene'+i]=pngU8(u)}
     const blob=htmlToHwpx(hwpxHTML(set,L,k),{imgs,size:13,font:'맑은 고딕',footerImg:logoU8(),creator:'초등교사 홍지희'});const nm=await saveHwpx(blob,`${base}_${k?'정답지':'학습지'}.hwpx`,say);say(nm+' 을(를) 내려받았습니다. 압축 파일이면 풀어서 한글로 여세요.');return}
