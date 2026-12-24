@@ -67,6 +67,9 @@ def main():
     if sys.argv[1:] == ['check']:
         print(f'자료 {len(sets)}개, 문제 없음'); return
     build_play.main()
+    deck = OUT.parent / 'deck'; deck.mkdir(exist_ok=True)  # PPT를 자세히 만들 때 쓰는 찾기·상황·OX(자료실 쪽이 PPT를 열 때만 받음)
+    for x in deck.glob('*.json'): x.unlink()
+    for x in sets: (deck / f'{merge.SID(x)}.json').write_text(json.dumps([l.get('play') for l in x['lessons']], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     for x in sets:  # 자료실 쪽에는 놀이 내용이 필요 없음(그림과 체험이 있는지만)
         for l in x['lessons']:
             if l.get('play'): l['play'] = {'hero': l['play']['hero'], 'sim': 1 if l['play'].get('sim') else 0}
