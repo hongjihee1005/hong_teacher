@@ -16,7 +16,7 @@ def strip(o):
     if 'lock' in o: o['lock'] = {k: v for k, v in o['lock'].items() if k != 'chk'}
     return o
 keys = 'title intro outro items flow story mission dialog outro_dialog combine'.split()
-data = dict(id=K['id'], idx=ORDER.index(K['base']), g=K['g'], **{k: r[k] for k in keys}, scenes=[dict(s, objs=[strip(o) for o in s['objs']]) for s in r['scenes']])
+data = dict(id=K['id'], idx=0 if K.get('solo') else ORDER.index(K['base']), g=K['g'], **{k: r[k] for k in keys}, scenes=[dict(s, objs=[strip(o) for o in s['objs']]) for s in r['scenes']])
 s = rd(E / 'escape.js')
 def sub(a, b, n=1):
     global s
@@ -59,6 +59,8 @@ sub("  /* 누르기 */\n", """  function ask(t, yes) { var d = document.createEl
 """)
 assert 'confirm(' not in s and 'CAST.full' not in s, [m.group(0) for m in re.finditer(r'.{40}(confirm\(|CAST\.full).{30}', s)]
 s = re.sub(r"document\.getElementById\('esPrint'\)\.onclick", "(document.getElementById('esPrint') || {}).onclick", s)
+# 2D 원본이 없는 3D 전용 방(solo): 점수판에 없으므로 결과 코드를 보이지 않음
+if K.get('solo'): sub("(code ? '<div class=\"es-code\">", "(0 ? '<div class=\"es-code\">")
 # 소리: 공통 출구로 모아 키우고, 목소리가 없으면 또르르 말소리
 sub("g.connect(a.destination)", "g.connect(SND3.bus(a))", 2)
 sub("if (AC.state === 'suspended') AC.resume(); return AC", "if (AC.state !== 'running') AC.resume(); SND3.bus(AC); return AC")
@@ -67,7 +69,7 @@ sub("function hush() {", "function hush() { SND3.hush();")
 sub("    if (spoke) IN.to2 = setTimeout(go, (len * .25 + 6) * 1000);", "    if (spoke) IN.to2 = setTimeout(go, (len * .25 + 6) * 1000); else if (snd) SND3.say(ln.w, Math.round(len * 34 / 88));")
 sub("    if (!spoke) setTimeout(end,", "    if (!spoke && snd) SND3.say(who, Math.min(9, Math.round(len / 3)));\n    if (!spoke) setTimeout(end,")
 sub("reset(true);\n};", "SND3.set(snd); reset(true);\n};")
-sub("lim = (R.g || 3) <= 2 ? 30 : 20,", "lim = 40,"); sub("[0, 15, 20, 25, 30, 40].map", "[0, 20, 30, 40, 50, 60].map")
+sub("lim = (R.g || 3) <= 2 ? 30 : 20,", f"lim = {K.get('lim', 40)},"); sub("[0, 15, 20, 25, 30, 40].map", "[0, 20, 30, 40, 50, 60].map")
 s, nu = re.subn(r"u\.lang = 'ko-KR';", "u.lang = 'ko-KR'; u.volume = SND3.tts(); u.addEventListener('start', function () { SND3.duck(1) }); ['end', 'error'].forEach(function (k) { u.addEventListener(k, function () { SND3.duck(0) }) });", s); assert nu == 2, nu
 # 친구·해설 목소리: 녹음이 있으면 녹음, 없으면 기기 음성, 그것도 없으면 또르르
 sub("    if (!snd || !SS || !KOV || (UREAD && SS.speaking) || (game && !fv)) return false;", "    if (!snd || (UREAD && SS && SS.speaking) || (game && !fv)) return false;\n    if (SND3.play(who, plainTxt(html), cb)) return true;\n    if (!SS || !KOV) return false;")
@@ -104,5 +106,9 @@ rep = {'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': rd(H.parent / 'mat
        'ASSETS': json.dumps({n: base64.b64encode((H / 'assets' / (f + '.glb')).read_bytes()).decode() for n, f in [('env', K['env'])] + [(c, c) for c in K['chars']]})}
 out = ROOT / 'project/escape' / (K['out'] + '.html')
 pg = rd(H / 'page.html')
-for a, b in dict(TITLE=K['title'], DESC=K['desc'], G=str(K['g']), LOAD=K['load'], BASE=K['base'], BOARD=K['board']).items(): pg = pg.replace('{' + a + '}', b)
+if K.get('solo'):
+    for a, b in [("2D '{TITLE}'보다 어려운 판이에요. 자물쇠와", "자물쇠와"), ("처음 시간 제한은 40분", f"처음 시간 제한은 {K.get('lim', 40)}분"), (' 느린 기기에서 하거나 더 쉬운 판이 필요하면 <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판</a>을 쓰세요.', ''), (' <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판으로 하기</a>', ' 다른 기기에서 열어 주세요.')]:
+        assert pg.count(a) == 1, a; pg = pg.replace(a, b)
+    pg, n = re.subn(r'<li>결과 코드는 2D판과.*?</li>\n', ''.join(f'<li>{x}</li>\n' for x in K.get('notes', [])), pg); assert n == 1
+for a, b in dict(TITLE=K['title'], DESC=K['desc'], G=str(K.get('gl', K['g'])), LOAD=K['load'], BASE=K['base'], BOARD=K['board']).items(): pg = pg.replace('{' + a + '}', b)
 out.write_text(re.sub(r'\{([A-Z0-9]+)\}', lambda m: rep.get(m.group(1), m.group(0)), wrapko.page(pg)), encoding='utf-8'); print(out, out.stat().st_size // 1024, 'KB')
