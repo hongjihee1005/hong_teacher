@@ -828,7 +828,7 @@ const curSet=()=>S.tab==='make'?M().set:S.sets.find(s=>s.id===S.cur);
 function stopV(){try{window.CCV&&CCV.stop()}catch(e){}}
 
 /* ---------- 그리기·이벤트 ---------- */
-function render(){stopV();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$('#mkTab').hidden=!S.db;
+function render(){stopV();const lk=curSet();if(window.CCART)CCART.look=lk?CCART.lookOf(lk.id,Math.min(S.les,lk.lessons.length-1)):0;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$('#mkTab').hidden=!S.db;
  $('#view').innerHTML=batchPanel()+(S.tab==='make'?mkView():libView());mountV();if(SITE&&window.CCMENU){const m=!S.cur&&S.ready;document.body.classList.toggle('cc-menu',m);document.body.classList.toggle('cc-view',!!S.cur);if(m&&CCMENU.mount)CCMENU.mount($('#view'),{S,sets:S.sets,esc,artOf,render})}}
 let XT=0;
 /* 장만 바뀔 때는 화면을 새로 그리지 않고, 앞 장을 그대로 둔 채 새 장을 그 위에 겹쳐 바꿈 — 깜빡임 없음 */

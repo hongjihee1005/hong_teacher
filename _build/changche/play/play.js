@@ -158,7 +158,7 @@ function show(){if(leave){leave();leave=null}CCV.stop();hush();document.body.dat
  if(si<0){const all=i=>{const r=DB[D.id+'-'+(i+1)];if(!r)return '';const p=D.lessons[i].play,n=6+(p.sim?1:0),k=Object.keys(r.d).length;return k?k>=n?'다 했어요':`${k}/${n}`:''};
   m.innerHTML=`<div class="home"><div class="tt"><p class="k">${D.grade}학년 ${esc(D.sub)} · ${li+1}차시</p><h1>${esc(L.t)}</h1><p class="g">${sen(L.g)}</p><button class="btn" id="go" type="button" style="font-size:22px;padding:15px 40px">${Object.keys(R.d).length?'이어서 하기':'시작하기'}</button></div><div class="pic">${svg(L.play.hero,L.t)}</div><div class="les"><b>차시 고르기</b><div>${D.lessons.map((x,i)=>`<button type="button" data-l="${i}" class="${i===li?'on':''}"><i>${i+1}</i><span>${esc(x.t)}</span><em>${all(i)}</em></button>`).join('')}</div></div></div>`;$('#go').onclick=()=>{const k=steps.findIndex(s=>!R.d[s.k]);go(k<0?0:k)};$('.les').onclick=e=>{const b=e.target.closest('button');if(b)les(+b.dataset.l)}}
  else T[steps[si].k]();gv();scrollTo(0,0)}
-const go=i=>{si=i;show()},les=(i,s=-1)=>{li=i;L=D.lessons[i];R=rec(i);mk();si=Math.min(s,steps.length-1);show()};
+const go=i=>{si=i;show()},les=(i,s=-1)=>{li=i;CCART.look=CCART.lookOf(D.id,i);L=D.lessons[i];R=rec(i);mk();si=Math.min(s,steps.length-1);show()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('dialog'))return;if(b.dataset.rd)read(b.dataset.rd);else if(b.dataset.s)go(+b.dataset.s)});
 $('#pv').onclick=()=>go(si-1);$('#nx').onclick=()=>{/* 찾기를 마치고 넘어갈 때 그림 문제 하나 */if(si>=0&&steps[si].k==='find'&&R.d.find&&QON&&L.fq&&!L.fqs){L.fqs=1;const at=si;ask(L.fq,{i:1,n:1,go:'다음으로',close:()=>go(at+1)});return}
  if(si<steps.length-1)go(si+1);else if(li+1<D.lessons.length)les(li+1);else go(-1)};
