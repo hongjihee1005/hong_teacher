@@ -44,3 +44,9 @@
 .pd-num{flex:0 0 90px!important}
 @media (max-width:640px){.pd-item{grid-template-columns:22px 44px minmax(0,1fr)}.pd-acts{grid-column:2/-1}.pd-th{width:44px;height:56px}.pd-way{grid-template-columns:1fr}.pd-rg{margin-left:0;width:100%}}
 .pd-way>*{min-width:0}.pd-way .lt-in{flex:1 1 160px;min-width:0}
+/* 합치기 세 칸을 한 줄에 (2026-12-24 선생님 요청) */
+@media (min-width:900px){
+#pdMerge:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.9fr);gap:16px;align-items:stretch;margin-bottom:18px}
+#pdMerge>.lt-card{margin:0;min-width:0}
+#pdMerge .pd-drop{min-height:150px}
+}
