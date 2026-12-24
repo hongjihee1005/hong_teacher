@@ -74,7 +74,8 @@ ${list.length>show.length?`<button type="button" class="cm-more" data-cmore>나�
 const tabs=()=>{const A=areas(),a=curArea();const n=x=>total(ctx.sets.filter(s=>+s.grade===mine&&inA(s,x)));return A.length>1?`<div class="cm-tabs" role="group" aria-label="분야">${['',...A].map(x=>`<button type="button" data-carea="${ctx.esc(x)}" aria-pressed="${x===a}">${ctx.esc(x||'모두')}<small>${n(x)}</small></button>`).join('')}</div>`:''};
 function gtabs(r){const f=st.f,c=g=>r.hits.filter(h=>+h.s.grade===g).length;
  return `<div class="cm-gtabs" role="group" aria-label="${r?'학년으로 좁히기':'학년'}">${G.map(g=>`<button type="button" data-cg="${g}" aria-pressed="${r?f.g===g:g===mine}" ${r&&!c(g)?'disabled':''}>${g}학년${r?`<small>${c(g)}</small>`:''}</button>`).join('')}</div>`}
-const art=s=>{const p=s.lessons[0].play;return `<span class="cm-art" aria-hidden="true">${p?ctx.artOf(p.hero):''}</span>`};
+const lk=(s,i)=>{if(window.CCART)CCART.look=CCART.lookOf(s.id,i)};
+const art=s=>{const p=s.lessons[0].play;lk(s,0);return `<span class="cm-art" aria-hidden="true">${p?ctx.artOf(p.hero):''}</span>`};
 function trow(s,l,i){const {esc}=ctx,on=st.last===s.id+'|'+i;
  return `<li${on?' class="cm-last"':''}><button type="button" class="cm-t" data-open="${esc(s.id)}" data-les="${i}"><i>${i+1}</i><span>${esc(l.t)}</span></button>${l.play?`<a class="cm-s" href="${play()}play/${sid(s)}.html#${i+1}" target="_blank" rel="noopener" aria-label="${esc(l.t)} 학생용 화면 새 창으로 열기">학생용</a>`:''}</li>`}
 const toc=()=>`<div class="cm-toc">${subs(curArea()).map(sub=>{const l=at(sub,mine);return l.length?`<section class="cm-area"><h2>${art(l[0])}<span>${ctx.esc(nm(sub))}</span><small>${total(l)}차시</small></h2>${l.map(s=>`<ol style="--r:${Math.ceil(s.lessons.length/2)}">${s.lessons.map((x,i)=>trow(s,x,i)).join('')}</ol>`).join('')}</section>`:''}).join('')||'<p class="cm-note">이 학년 자료는 아직 없어요.</p>'}</div>`;
@@ -88,7 +89,7 @@ function below(){const r=search(st.q);if(!wide())return phone(r);
 let pvKey='';
 function preview(b){const p=document.querySelector('.cm-pv');if(!p)return;b=b||document.querySelector('.cm-list .cm-one');if(!b){p.innerHTML='';pvKey='';return}
  const k=b.dataset.open+'|'+b.dataset.les;if(k===pvKey&&p.firstChild)return;const s=ctx.sets.find(x=>x.id===b.dataset.open),l=s&&s.lessons[+b.dataset.les];if(!l||!l.play||!l.play.hero){p.innerHTML='';return}
- pvKey=k;p.innerHTML=ctx.artOf(l.play.hero)+`<figcaption>${s.grade}학년 ${ctx.esc(nm(s.sub))} ${+b.dataset.les+1}차시</figcaption>`}
+ pvKey=k;lk(s,+b.dataset.les);p.innerHTML=ctx.artOf(l.play.hero)+`<figcaption>${s.grade}학년 ${ctx.esc(nm(s.sub))} ${+b.dataset.les+1}차시</figcaption>`}
 const $=q=>document.querySelector(q);
 function draw(keep){const b=$('#cmBelow');if(!b)return;const k=keep&&`[data-${keep[0]}="${CSS.escape(keep[1])}"]`,e0=k&&b.querySelector(k),y0=e0&&e0.getBoundingClientRect().top;
  b.innerHTML=below();pvKey='';preview();save();const e1=k&&b.querySelector(k);if(!e1)return;e1.focus({preventScroll:true});
