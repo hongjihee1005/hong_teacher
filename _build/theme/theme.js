@@ -43,14 +43,17 @@ var top=document.querySelector('.hj-top');if(!top)return;
 (function(){var H=document.documentElement,TK='hj-teacher',TH='0852a11a21216be74d8ce359a17cc20179f4bd9d1d72e31926a63ab76174a7cd',FIND='https://script.google.com/macros/s/AKfycbwbCR4HlnjGRCgiw-4QokCxKdwHycQK62KY-ElSnr3uksLg3pe4v4OwedJXejVUtGmG/exec'/* 비밀번호 찾기: 선생님 구글 Apps Script 웹 앱 주소(비면 단추 없음) */,isT=H.classList.contains('hj-t');
  /* 선생님 도구 안내(2026-12-13 선생님: '교실 도구에 없는데?' → 숨긴 자리에 '선생님 모드에서 보여요' 한 줄) */
  var lost=[];if(!isT)[].forEach.call(document.querySelectorAll('.hj-tonly'),function(e){var p=e.parentNode;if(!p)return;
-  if(e.tagName==='A'&&p.matches&&p.matches('.hj-ddm,main .grid')){var k=lost.filter(function(x){return x.p===p})[0];if(k)k.n++;else lost.push({p:p,n:1})}
+  if(e.tagName==='A'&&p.matches&&p.matches('.hj-ddm,.hj-ddg,main .grid')){var P=p.matches('.hj-ddg')?p.parentNode:p.closest&&p.closest('.bn-g')?p.closest('.bn'):p;var k=lost.filter(function(x){return x.p===P})[0];if(k)k.n++;else lost.push({p:P,n:1})}
   p.removeChild(e)});
+ /* 교실 도구 펼침 묶음: 링크가 다 빠진 묶음은 제목째 뺌(2026-12-24) */
+ [].forEach.call(document.querySelectorAll('.hj-ddg'),function(g){if(!g.querySelector('a'))g.parentNode.removeChild(g)});
+ [].forEach.call(document.querySelectorAll('.hj-bento .bn-g'),function(g){var d=g.querySelector('.grid');if(d&&!d.children.length)g.parentNode.removeChild(g)});
  var b=document.querySelector('.hj-tbtn');
  lost.forEach(function(x){if(!document.contains(x.p)||!x.p.children.length)return;var m=x.p.classList.contains('hj-ddm');
   var h=document.createElement(b?'button':'p');if(b)h.type='button';h.className='hj-thint'+(m?' in':'');
   h.innerHTML='<span class="hj-thl" aria-hidden="true"></span><span class="hj-tht"><b>선생님 도구 '+x.n+'개</b> <span>선생님 모드에서 보여요</span></span>'+(b?'<span class="hj-tgo">켜기</span>':'');
   if(b)h.addEventListener('click',function(e){e.stopPropagation();b.scrollIntoView({block:'center'});b.click()});
-  if(m)x.p.appendChild(h);else x.p.parentNode.insertBefore(h,x.p.nextSibling)});
+  if(m||x.p.classList.contains('bn'))x.p.appendChild(h);else x.p.parentNode.insertBefore(h,x.p.nextSibling)});
  if(!b)return;b.textContent=isT?'교사 메뉴 끄기':'선생님';
  b.setAttribute('aria-label',isT?'이 기기에서 교사 메뉴 끄기':'교사 메뉴 켜기');
  function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('hj-teacher:'+t)).then(function(d){return [].map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}

@@ -1062,6 +1062,19 @@ grade1/ … grade6/
 - **두 HTML을 직접 고치지 마세요.** 원본 `_build/linktools/`(`page.html`·`page.css`·`common.js`·`qr.js`·`short.js`·`build.py`), `python3 _build/linktools/build.py && python3 _build/theme/apply_content_theme.py qr/index.html shorturl/index.html`(자동 보완 `run_all.py`에도 들어 있음).
 - 네이버 국어사전(`https://ko.dict.naver.com/`, 새 창)은 맞춤법 검사기 바로 옆에: 메인 기초 학습 판 국어·한자 줄 · `common/index.html` · 1~6학년 국어방 · 맞춤법 검사기 쪽 '낱말 찾기'. 학년 길잡이(`gdir`)는 바깥 주소를 그대로 두고 새 창으로 엶.
 
+### 교실 도구 › PDF 자르기·합치기 (`pdf/index.html`, 2026-12-24)
+
+- 선생님 요청 'PDF 자르고, 합치는 프로그램 만들어서 교실 도구 메뉴에'. 모두에게 보임(`TONLY`에 넣지 않음). 파일은 이 기기 브라우저 안에서만(pdf-lib 1.17.1·pdf.js 3.11.174·JSZip 3.10.1 cdnjs, 쓸 때만 받음).
+- 탭 둘(마지막 탭 localStorage `hj-pdftool-tab`): **합치기** — PDF·JPG·PNG 여러 개, ↑↓·끌어서 차례, 파일마다 '넣을 쪽'(비우면 모두, '1-3, 5'), 그림은 A4 한 쪽에 맞춤 / **자르기·쪽 골라내기** — 작은 그림(보일 때만 그림) 눌러 고르기(Shift 사이 한꺼번에·모두·홀수·짝수·쪽 번호 글), 고른 쪽만 새 PDF·고른 쪽 빼고·고른 쪽 90° 돌리기·돌린 채 전체 저장, 여러 파일로 나누기(쪽마다·N쪽씩·**용량으로 'N MB 이하씩'**(선생님 요청 — 앞쪽부터 실제로 저장해 재며 두 배씩 늘린 뒤 반씩 좁혀 가장 긴 묶음, 한 쪽만으로 넘으면 따로 한 파일 + 알림)·직접 '1-3, 4-6') → ZIP.
+- **저장 이름은 영어·숫자**(`merged-날짜-시각.pdf`, `원래이름-pages/removed/rotated.pdf`, `원래이름-split.zip`, ZIP 안 `01_원래이름_p1-2.pdf` — 원래 이름의 한글은 빠짐): 한글 이름은 브라우저에 따라 'download'로 바뀌어서(Playwright 크롬에서 확인, 도장 만들기와 같은 까닭). 화면에 밝힘.
+- **HTML을 직접 고치지 마세요.** QR·주소 줄이기와 같은 빌드 `_build/linktools/`(`pdf.js`·`pdf_body.html`·`pdf.css`, `build.py`의 `PAGES['pdf']`, QR 라이브러리는 qr·shorturl에만 넣음). `python3 _build/linktools/build.py && python3 _build/theme/apply_content_theme.py pdf/index.html`(자동 보완 `run_all.py`에도 들어 있음). 가짜 PDF(Playwright로 만든 3·5·8쪽)로 합치기·골라내기·돌리기·나누기·용량 나누기를 눌러 결과 PDF 쪽 수·글·돌림·크기를 pdfinfo로 확인함.
+
+### 교실 도구 메뉴 묶음 (2026-12-24 선생님: '교실 도구 메뉴도 정리')
+
+- 위 메뉴 펼침(`apply_theme.py`의 `TOOLS` — `(이름, None)`이 묶음 제목, `topbar()`가 `.hj-ddg`·`.hj-ddh`로 묶고 펼침에 `.hj-ddm-t`, 넓은 화면은 묶음 두 칸)과 첫 화면 교실 도구 판(`index.html` `bn-c`의 `bn-g` 줄, 손으로)을 같은 네 묶음으로: 수업 화면(화면 캡처·부분 확대·화면 띄워 두기·포스트잇 보드) · 문서·링크(PDF 자르기·합치기·서명 받기·QR·주소 줄이기) · 만들기·인쇄(이름표·라벨·상장·수료증·도장·계절·행사) · 그 밖에(첫 화면은 '우리 반': 우리 반 교실·오늘의 교실 산책·유튜브 영상). 교실 도구를 더하면 두 곳에 함께 넣을 것.
+- 선생님 모드가 아니면 `theme.js`가 선생님 링크를 지운 뒤 빈 묶음(`.hj-ddg`, 첫 화면 `.bn-g`)을 제목째 지우고, '선생님 도구 N개' 안내는 펼침·판마다 하나(묶음 안에서 센 수를 펼침·`.bn` 판에 모음).
+- 휴대폰 메뉴: 글자 링크 줄(우리 반 교실·기초 학습…)이 선에 붙던 것과 업무 묶음 이름표가 '교실 도구'로 나오던 것을 고침(`theme.css` 끝).
+
 ### 교실 도구 › 화면 캡처 · 부분 확대 · 화면 띄워 두기 (`lesson-tools/`, 2026-12-15)
 
 - 선생님 요청: 캡처·끌어서 고른 부분 확대·고른 부분을 그림으로 만들어 늘 맨 위에 띄워 두기. 처음(2026-12-15)엔 위 메뉴 '수업 도구'로 따로 두었다가 같은 날 선생님 요청으로 **교실 도구 아래로 옮김** — 교실 도구 펼침(`TOOLS` 끝 세 항목) · 메인 교실 도구 칸 카드 세 장(상장·수료증 다음), `section()`은 `lesson-tools/`를 교실 도구로 봄. 폴더 이름 `lesson-tools/`는 그대로, `lesson-tools/index.html`(손으로 고치는 작은 메뉴 '화면 도구', 도구 쪽 '자료 목록으로'가 가리킴). 모두에게 보임(`TONLY`에 넣지 않음).
