@@ -143,7 +143,7 @@ const LAB3=(function(){
      W[0].set([x0,TY,zb],[-.5,.1,1],L0,[-1,.12,0],[[Math.min(-1.9,x0*.8),.5+L0[1]*.32,.25]],0);W[2].set([2.5+PT+.08,TY+.05,zb+.1],[.4,.1,1],L1,[1,.05,0],[[2.4,.15+L1[1]*.3,.45]],0);ar.visible=!!q.arr}}}
   MK.em1=()=>emScn(1);MK.em2=()=>emScn(2);
   /* 결론: 전지 한 개와 두 개를 나란히 */
-  MK.two4=()=>{const g=G();[1,2].forEach((n,i)=>{const h=hang(n);h.set(UP,RN[n],{});h.g.position.x=i?1.55:-1.55;g.add(h.g);lab(g,n>1?'전지 두 개':'전지 한 개',i?1.55:-1.55,.02,Z+1.05,2.6)});return{g,fit:()=>({x:0,y:1.9,z:0,w:3.4,h:2.2,pit:.14})}};
+  MK.two4=()=>{const g=G();[1,2].forEach((n,i)=>{const h=hang(n);h.set(UP,RN[n],{});h.g.position.x=i?1.55:-1.55;g.add(h.g);lab(g,n>1?'전지 두 개':'전지 한 개',(i?1.55:-1.55)+(narrow()?0:.95),.02,Z+2.4,2.6)});return{g,fit:()=>({x:0,y:1.9,z:0,w:3.4,h:2.2,pit:.14})}};
 
   /* ── 나침반. ang(도): 빨간 바늘이 가리키는 쪽 — 0 오른쪽, 90 위(북), 180 왼쪽 ── */
   function compassObj(r){const g=G(),gold=std('#C9A24D',{metalness:.8,roughness:.3});M(g,lat([[0,0],[r*.98,0],[r,.05],[r,.26],[r*.95,.3],[r*.9,.28],[r*.9,.1],[0,.1]],64),gold,0,0,0);decal(g,r*1.8,r*1.8,(x,w)=>{const c=w/2;x.fillStyle='#FCFAF4';x.beginPath();x.arc(c,c,c*.99,0,6.3);x.fill();for(let i=0;i<72;i++){const a=i*5*Math.PI/180,q=i%18===0?.8:i%2?.92:.87;x.strokeStyle='#4B5663';x.lineWidth=i%18===0?w*.012:w*.005;x.beginPath();x.moveTo(c+Math.sin(a)*c*.97,c-Math.cos(a)*c*.97);x.lineTo(c+Math.sin(a)*c*q,c-Math.cos(a)*c*q);x.stroke()}['북','동','남','서'].forEach((t,i)=>{const a=i*Math.PI/2;txt(x,'#3E4650',w*.11,t,c+Math.sin(a)*c*.7,c-Math.cos(a)*c*.7)})},0,.105,0,{rx:-Math.PI/2});

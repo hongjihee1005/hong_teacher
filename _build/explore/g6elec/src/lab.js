@@ -117,7 +117,7 @@ function doX(id){const r=R(),s=curStep(),st=r.st;if(UI.fx)return;
 
 /* ───────── 오늘의 실험: 이렇게 해요 그림(결과는 보여 주지 않음) ───────── */
 function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bgTop(),vb='0 0 960 540';
- if(no===1){if(k==='card')g=cardsArt();else g=cirArt(CARD[2],{j:k!=='join',c:0,bar:k==='bar'?'':null}),vb='50 30 860 480';if(k==='close')g+=arrow(560,60,590,120)}
+ if(no===1){if(k==='card')g=cardsArt();else g=cirArt(CARD[2],{j:k!=='join',c:0,bar:k==='bar'?'':null}),vb='50 30 860 480';if(k==='close'){g+=arrow(560,60,590,120);vb='530 10 370 240'}}
  if(no===2){if(k==='ser'){g+='<g transform="translate(480 270) scale(1.5)">'+cellArt(-150,0)+cellArt(150,0)+'</g>'+arrow(300,170,400,170)+arrow(660,170,560,170);vb='60 90 840 340'}
   if(k==='two')g=duoArt('bulb',{j:1,c:0});if(k==='bulb')g=duoArt('bulb',{j:1,c:0});if(k==='part'){g+=motorArt(300,270,1,0)+buzzArt(660,270,1,0);vb='160 140 640 260'}}
  if(no===3){if(k==='wrap'){g=makeArt(1);vb='160 100 640 420'}if(k==='sand'){g=makeArt(2,'')+itemArtAt('sand',317,165,.7);vb='160 80 640 420'}if(k==='link'){g=linkArt(0);vb='140 20 700 480'}if(k==='near'){g=emScene(1,'up',{c:0})+arrow(600,180,600,260);vb='20 0 920 470'}}

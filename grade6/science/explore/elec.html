@@ -3161,7 +3161,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) #ovBar :is(#ovNext,#ovPrev,#hjEnd){padding:0 12px!important}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) #ovBar #ovNext{min-width:0!important;flex:1 1 auto}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .hj-sttabs>a .hj-stt{display:none!important}
- html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav{position:sticky!important;left:0!important;z-index:3!important;background:var(--hs-navy,#0F1C33)!important;box-shadow:10px 0 8px -4px var(--hs-navy,#0F1C33)!important;padding-right:6px!important}
+ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav{position:sticky!important;left:0!important;z-index:3!important;background:var(--m-panel,#fff)!important;box-shadow:10px 0 8px -4px var(--m-panel,#fff)!important;padding-right:6px!important}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav>a span{display:none!important}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav>a{padding:0 10px!important;gap:2px!important}
 }
@@ -4077,7 +4077,7 @@ const LAB3=(function(){
      W[0].set([x0,TY,zb],[-.5,.1,1],L0,[-1,.12,0],[[Math.min(-1.9,x0*.8),.5+L0[1]*.32,.25]],0);W[2].set([2.5+PT+.08,TY+.05,zb+.1],[.4,.1,1],L1,[1,.05,0],[[2.4,.15+L1[1]*.3,.45]],0);ar.visible=!!q.arr}}}
   MK.em1=()=>emScn(1);MK.em2=()=>emScn(2);
   /* 결론: 전지 한 개와 두 개를 나란히 */
-  MK.two4=()=>{const g=G();[1,2].forEach((n,i)=>{const h=hang(n);h.set(UP,RN[n],{});h.g.position.x=i?1.55:-1.55;g.add(h.g);lab(g,n>1?'전지 두 개':'전지 한 개',i?1.55:-1.55,.02,Z+1.05,2.6)});return{g,fit:()=>({x:0,y:1.9,z:0,w:3.4,h:2.2,pit:.14})}};
+  MK.two4=()=>{const g=G();[1,2].forEach((n,i)=>{const h=hang(n);h.set(UP,RN[n],{});h.g.position.x=i?1.55:-1.55;g.add(h.g);lab(g,n>1?'전지 두 개':'전지 한 개',(i?1.55:-1.55)+(narrow()?0:.95),.02,Z+2.4,2.6)});return{g,fit:()=>({x:0,y:1.9,z:0,w:3.4,h:2.2,pit:.14})}};
 
   /* ── 나침반. ang(도): 빨간 바늘이 가리키는 쪽 — 0 오른쪽, 90 위(북), 180 왼쪽 ── */
   function compassObj(r){const g=G(),gold=std('#C9A24D',{metalness:.8,roughness:.3});M(g,lat([[0,0],[r*.98,0],[r,.05],[r,.26],[r*.95,.3],[r*.9,.28],[r*.9,.1],[0,.1]],64),gold,0,0,0);decal(g,r*1.8,r*1.8,(x,w)=>{const c=w/2;x.fillStyle='#FCFAF4';x.beginPath();x.arc(c,c,c*.99,0,6.3);x.fill();for(let i=0;i<72;i++){const a=i*5*Math.PI/180,q=i%18===0?.8:i%2?.92:.87;x.strokeStyle='#4B5663';x.lineWidth=i%18===0?w*.012:w*.005;x.beginPath();x.moveTo(c+Math.sin(a)*c*.97,c-Math.cos(a)*c*.97);x.lineTo(c+Math.sin(a)*c*q,c-Math.cos(a)*c*q);x.stroke()}['북','동','남','서'].forEach((t,i)=>{const a=i*Math.PI/2;txt(x,'#3E4650',w*.11,t,c+Math.sin(a)*c*.7,c-Math.cos(a)*c*.7)})},0,.105,0,{rx:-Math.PI/2});
@@ -4487,7 +4487,7 @@ function doX(id){const r=R(),s=curStep(),st=r.st;if(UI.fx)return;
 
 /* ───────── 오늘의 실험: 이렇게 해요 그림(결과는 보여 주지 않음) ───────── */
 function introPic(no,k){const p3=S3.intro(no,k);if(p3)return p3;const n0=NAR,l0=LEG;NAR=true;LEG=[];let g=bgTop(),vb='0 0 960 540';
- if(no===1){if(k==='card')g=cardsArt();else g=cirArt(CARD[2],{j:k!=='join',c:0,bar:k==='bar'?'':null}),vb='50 30 860 480';if(k==='close')g+=arrow(560,60,590,120)}
+ if(no===1){if(k==='card')g=cardsArt();else g=cirArt(CARD[2],{j:k!=='join',c:0,bar:k==='bar'?'':null}),vb='50 30 860 480';if(k==='close'){g+=arrow(560,60,590,120);vb='530 10 370 240'}}
  if(no===2){if(k==='ser'){g+='<g transform="translate(480 270) scale(1.5)">'+cellArt(-150,0)+cellArt(150,0)+'</g>'+arrow(300,170,400,170)+arrow(660,170,560,170);vb='60 90 840 340'}
   if(k==='two')g=duoArt('bulb',{j:1,c:0});if(k==='bulb')g=duoArt('bulb',{j:1,c:0});if(k==='part'){g+=motorArt(300,270,1,0)+buzzArt(660,270,1,0);vb='160 140 640 260'}}
  if(no===3){if(k==='wrap'){g=makeArt(1);vb='160 100 640 420'}if(k==='sand'){g=makeArt(2,'')+itemArtAt('sand',317,165,.7);vb='160 80 640 420'}if(k==='link'){g=linkArt(0);vb='140 20 700 480'}if(k==='near'){g=emScene(1,'up',{c:0})+arrow(600,180,600,260);vb='20 0 920 470'}}
@@ -5802,7 +5802,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  /* 오른쪽: 오늘의 수업 */
  var side=el('div','hs-side'),pan=el('div','hs-panel');
  var pe=el('div','hs-pe');pe.appendChild(ico('book'));pe.appendChild(D.createTextNode('오늘의 수업'));pan.appendChild(pe);
- var mins=0,nst=0;if(plan)[].forEach.call(plan.querySelectorAll('.st'),function(b){nst++;var m=/(\d+)\s*분/.exec(b.textContent);if(m)mins+=+m[1]});
+ var mins=0,nst=0;if(plan)[].forEach.call(plan.querySelectorAll('.st'),function(b){nst++;var ms=b.querySelector('small');var m=/(\d+)\s*분/.exec((ms||b).textContent);if(m)mins+=+m[1]});
  var facts=el('div','hs-facts');
  if(mins){var f1=el('div','hs-fact');f1.appendChild(el('b','',mins+'분'));f1.appendChild(el('span','','수업 시간'));facts.appendChild(f1)}
  if(nst){var f2=el('div','hs-fact');f2.appendChild(el('b','',nst+'단계'));f2.appendChild(el('span','','수업 단계'));facts.appendChild(f2)}
