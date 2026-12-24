@@ -110,7 +110,7 @@ const BF={end:'Nanum Pen Script'};
 /* 활동 글자체 */
 const AF={end:'Nanum Pen Script'};
 const FONTS=[...new Set([...Object.values(TP).map(x=>x.f),...Object.values(AF),...Object.values(TB),'Gaegu',...Object.values(BF)])],W7={'Gothic A1':1,Gaegu:1,'Nanum Gothic':1,'Nanum Myeongjo':1,Hahmlet:1,'Gowun Batang':1,Sunflower:1};
-let fl=0;function fonts(){if(fl||typeof document==='undefined')return;fl=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+FONTS.map(f=>'family='+f.replace(/ /g,'+')+(W7[f]?':wght@700':'')).join('&')+'&display=swap';document.head.appendChild(l)}
+let fl=0;function fonts(){if(fl||typeof document==='undefined')return;fl=1;const l=document.createElement('link');l.rel='stylesheet';l.dataset.ccf='1';l.href='https://fonts.googleapis.com/css2?'+FONTS.map(f=>'family='+f.replace(/ /g,'+')+(W7[f]?':wght@700':'')).join('&')+'&display=swap';document.head.appendChild(l)}
 const PLAIN={f:(x,y,w,h,q,m)=>r(x,y,w,h,q,14,`stroke="${m}" stroke-width="3"`)};
 const EDGE={sign:1,tick:1,sea:1,leaf:1,stamp:1};/* 무늬가 가장자리에만 있는 주제 */
 function pattern(k,T){const o='opacity=".5"',S=T.S;let s='';
@@ -196,7 +196,9 @@ const deco=(d,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 56
 const lite=c=>parseInt(c.slice(1,3),16)+parseInt(c.slice(3,5),16)*1.4+parseInt(c.slice(5,7),16)*.6>560,full=c=>c.length===4?'#'+[...c.slice(1)].map(q=>q+q).join(''):c;
 /* 짙은 바탕(밝은 글씨)에서는 노란 글씨, 밝은 바탕에서는 형광펜이나 주제색 글씨 */
 const seg=([t,k],e)=>!k?esc(t):lite(full(e.c))?`<b class="ey">${esc(t)}</b>`:k==='hl'?`<b class="eh" style="color:${e.hl}">${esc(t)}</b>`:`<b style="color:${e.ac}">${esc(t)}</b>`;
-function html(s,L,m,ctx){fonts();const{bg,d,it}=scene(s,L,m),q=v=>f1(v)/10+'cqi',pos=e=>`left:${q(e.x)};top:${q(e.y)};width:${q(e.w)};height:${q(e.h)};${e.rot?`transform:rotate(${e.rot}deg);`:''}`;
+/* 글자체를 미리 받아 두어 장을 넘길 때 글씨가 바뀌어 보이지 않게 */
+const PRE=new WeakSet();function pre(L,m){if(PRE.has(L)||!L.play||!L.play.ox||!document.fonts)return;PRE.add(L);const by={};for(const s of deckOf(L))for(const e of scene(s,L,m).it)if(e.p==='t')(by[e.f]=by[e.f]||new Set([...(e.t+e.sub)]))&&[...(e.t+e.sub)].forEach(c=>by[e.f].add(c));const go=()=>Object.entries(by).forEach(([f,c])=>document.fonts.load(`${W7[f]?700:400} 20px "${f}"`,[...c].join('')).catch(()=>0));const l=document.querySelector('link[data-ccf]');if(l&&!l.sheet)l.addEventListener('load',go,{once:true});else go()}
+function html(s,L,m,ctx){fonts();pre(L,m);const{bg,d,it}=scene(s,L,m),q=v=>f1(v)/10+'cqi',pos=e=>`left:${q(e.x)};top:${q(e.y)};width:${q(e.w)};height:${q(e.h)};${e.rot?`transform:rotate(${e.rot}deg);`:''}`;
  return `<div class="scn"><div class="dc" aria-hidden="true">${deco(d,bg)}</div>${it.map(e=>e.p==='p'?`<div class="pc" style="${pos(e)}${e.rx?`border-radius:${q(e.rx)};`:''}">${ctx(e.art,s.t)}</div>`:`<div class="t${e.va==='mid'?' mid':''}${e.b&&!(e.f&&!W7[e.f])?' b':''}${e.al==='center'?' c':''}" style="${pos(e)}color:${e.c};font-size:${(zF(e)/7.2).toFixed(3)}cqi;line-height:${(LH/(FK[e.f]||1)).toFixed(3)};${e.f?`font-family:${fam(e.f).replace(/"/g,'&quot;')};`:''}"><span${FO[e.f]?` style="transform:translateY(${FO[e.f]}em)"`:''}>${e.ls.map(l=>`<u>${l.map(q=>seg(q,e)).join('')}</u>`).join('')}${e.sub?`<em style="color:${e.sc};font-size:${(Math.max(11,e.z-3)*(FK[e.f]||1)/7.2).toFixed(3)}cqi;line-height:${(LH/(FK[e.f]||1)).toFixed(3)}">${e.sl.map(l=>`<u>${l.map(q=>esc(q[0])).join('')}</u>`).join('')}</em>`:''}</span></div>`).join('')}</div>`}
 /* 그림을 PNG로(모서리 둥글게) */
 function png(svg,w,h,rx=0){return new Promise(ok=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');if(rx){x.beginPath();x.roundRect?x.roundRect(0,0,w,h,rx):x.rect(0,0,w,h);x.clip()}x.drawImage(im,0,0,w,h);ok(cv.toDataURL('image/png'))};im.onerror=()=>ok(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(/xmlns=/.test(svg)?svg:svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
@@ -206,5 +208,5 @@ async function ppt(sl,s,L,m,ctx,memo){const{bg,d,it}=scene(s,L,m),hx=v=>v.slice(
    sl.addText(run,{...B,fontFace:F,fontSize:z,color:hx(e.c.length===4?'#'+[...e.c.slice(1)].map(q=>q+q).join(''):e.c),bold:bw,align:e.al,valign:e.va==='mid'?'middle':'top',margin:0,fit:'shrink'})}}}
 /* 자료실 차시 화면: 고른 항목에만 쓰는 주제 색 하나 */
 function menu(sub){const T=TP[sub];if(!T)return null;fonts();return{style:`--tm:${T.M===T.D?T.A:T.M}`}}
-G.CCDECK={menu,fontsFor:sub=>[...new Set([(TP[sub]||{}).f,TB[sub],...Object.values(AF),...Object.values(BF)].filter(Boolean))],brk,marksOf,deckOf,kindOf,scene,html,ppt,FONTS,reset:L=>DECK.delete(L)};
+G.CCDECK={menu,titleFont:sub=>{const f=(TP[sub]||{}).f||'';return{f,w:W7[f]?700:400,k:FK[f]||1,o:FO[f]||0}},fontsFor:sub=>[...new Set([(TP[sub]||{}).f,TB[sub],...Object.values(AF),...Object.values(BF)].filter(Boolean))],brk,marksOf,deckOf,kindOf,scene,html,ppt,FONTS,reset:L=>DECK.delete(L)};
 })(typeof window!=='undefined'?window:globalThis);
