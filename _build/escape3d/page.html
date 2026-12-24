@@ -51,7 +51,9 @@ window.V3A={ASSETS};window.V3V={VOICE};</script>
   new MutationObserver(fit).observe(st, { attributes: true, attributeFilter: ['class'] });
   var api = { bar: function (t) { document.getElementById('tlBarT').innerHTML = t || '' }, fit: fit }, bar = document.getElementById('v3Bar');
   setTimeout(function () {
-    V3.init(window.V3A, function (k) { bar.style.width = k * 100 + '%' }).then(function () { window.V3A = null; window.TOOL(host, api) }).catch(function (e) {
+    /* 3D 간판은 그림으로 굳어지므로 간판 글꼴이 온 뒤에 만듦(늦으면 4초까지만 기다림) */
+    var sf = {SIGNF}, fr = document.fonts && document.fonts.load ? Promise.race([document.fonts.load(sf[0], sf[1]).catch(function () {}), new Promise(function (k) { setTimeout(k, 4000) })]) : Promise.resolve();
+    fr.then(function () { return V3.init(window.V3A, function (k) { bar.style.width = k * 100 + '%' }) }).then(function () { window.V3A = null; window.TOOL(host, api) }).catch(function (e) {
       console.error(e); document.getElementById('v3Msg').innerHTML = '이 기기에서는 3D 화면을 열 수 없어요. <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판으로 하기</a>' });
   }, 60);
 })();

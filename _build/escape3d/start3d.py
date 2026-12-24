@@ -1,9 +1,8 @@
 """방탈출 3D 시작 화면(방마다 다른 틀). ST[방] = k 윗글 · t 제목 · nm 이름 칸 · tm 시간 칸 · go 시작 단추 · f 글꼴(Google Fonts) · cam 카메라(자리 xyz, 보는 곳 xyz) · d 꾸밈(장면 뒤) · d2 꾸밈(장면 앞) · lk 자물쇠 칸 이름
 모양은 start/<방>.css. @숫자는 판 가운데에서 떨어진 거리(px)"""
-import re, math
+import re, math, fonts3d
 from pathlib import Path
 H = Path(__file__).resolve().parent / 'start'
-F = dict(plex='IBM+Plex+Sans+KR:wght@400;600', do='Do+Hyeon', han='Black+Han+Sans', bat='Gowun+Batang:wght@400;700', pen='Nanum+Pen+Script', song='Song+Myung', gae='Gaegu:wght@700')
 svg = lambda box, body, c='', x='': f'<svg class="dc {c}" viewBox="0 0 {box}" aria-hidden="true" {x}>{body}</svg>'
 dv = lambda c, t='': f'<div class="dc {c}" aria-hidden="true">{t}</div>'
 P = lambda r, a: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
@@ -33,6 +32,6 @@ ST['dino-mid'] = dict(k='{g}학년', t='화석 발굴장', nm='발굴 대원', t
 exec((H.parent / 'start3d_b.py').read_text(encoding='utf-8')) if (H.parent / 'start3d_b.py').exists() else None
 def css(i):
     """방 규칙이 게임 바탕 규칙(.tl-stage h2 따위)을 이기도록 .st 를 앞에 붙임"""
-    c = (H / (i + '.css')).read_text(encoding='utf-8'); c = re.sub(r'(^|[},\n])\.st-', r'\1.st .st-', c); c = (H / 'base.css').read_text(encoding='utf-8') + c
+    c = fonts3d.scale((H / (i + '.css')).read_text(encoding='utf-8'), i) + fonts3d.tail(i); c = re.sub(r'(^|[},\n])\.st-', r'\1.st .st-', c); c = (H / 'base.css').read_text(encoding='utf-8') + c
     return re.sub(r'@(-?\d+)', r'calc(50% + \1px)', re.sub(r'(^|[},\n])\.mo ', r'\1.st.mo ', c))
-def fonts(i): return ''.join('&family=' + F[k] for k in ST[i].get('f', '').split())
+def fonts(i): return fonts3d.link(i, [{'do': 'Do Hyeon', 'han': 'Black Han Sans', 'pen': 'Nanum Pen Script', 'gae': 'Gaegu'}[k] for k in ST[i].get('f', '').split() if k in ('do', 'han', 'pen', 'gae')])

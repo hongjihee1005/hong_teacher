@@ -6,7 +6,7 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; E = H.parent / 'escape'; ROOT = H.parent.parent; sys.dont_write_bytecode = True; sys.path.insert(0, str(E))
 from rooms import ROOMS, ORDER
 rd = lambda f: Path(f).read_text(encoding='utf-8')
-sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines, start3d
+sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines, start3d, fonts3d
 IDS = [f.stem for f in sorted((H / 'rooms').glob('*.py'))] if sys.argv[1] == 'all' else sys.argv[1].split(',')
 if len(IDS) > 1: sys.exit(max(subprocess.run([sys.executable, __file__, i, *sys.argv[2:]]).returncode for i in IDS))
 ID = IDS[0]; sp = importlib.util.spec_from_file_location('room3d', H / 'rooms' / (ID + '.py')); room3d = importlib.util.module_from_spec(sp); sp.loader.exec_module(room3d)
@@ -100,8 +100,9 @@ sub("note(o.nm, '<p>' + frac(o.look) + '</p>' + fig(o.lookFig)) }", "note(o.nm, 
 es = sys.argv[2] if len(sys.argv) > 2 else 'esbuild'
 view = subprocess.run([es, str(H / 'rooms' / (ID + '.js')), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
 if view.returncode: sys.exit(view.stderr)
-rep = {'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': rd(H.parent / 'mathtools/page.css').replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(E / 'escape.css')), 'CSS3': rd(H / 'view3d.css') + K.get('css', '') + start3d.css(ID), 'N': str(sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))),
-       'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'ART': rd(E / 'art.js') + ''.join(rd(E / f) for f in K.get('arts', [])) + rd(H / 'rooms' / (ID + '_art.js')), 'CAST': rd(H / 'sound3d.js') + rd(H / 'cast3d.js'), 'TOOL': s, 'VIEW': view.stdout.replace('</script', '<\\/script'),
+vjs, vfont = fonts3d.view(view.stdout, ID)
+rep = {'SIGNF': json.dumps([vfont, fonts3d.chars(view.stdout, *re.findall(r'"nm": ?"([^"]*)"', json.dumps(data, ensure_ascii=False)))], ensure_ascii=False), 'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': fonts3d.page(rd(H.parent / 'mathtools/page.css'), ID).replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(E / 'escape.css')), 'CSS3': rd(H / 'view3d.css') + K.get('css', '') + start3d.css(ID), 'N': str(sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))),
+       'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'ART': rd(E / 'art.js') + ''.join(rd(E / f) for f in K.get('arts', [])) + rd(H / 'rooms' / (ID + '_art.js')), 'CAST': rd(H / 'sound3d.js') + rd(H / 'cast3d.js'), 'TOOL': s, 'VIEW': vjs.replace('</script', '<\\/script'),
        'ASSETS': json.dumps({n: base64.b64encode((H / 'assets' / (f + '.glb')).read_bytes()).decode() for n, f in [('env', K['env'])] + [(c, c) for c in K['chars']]})}
 out = ROOT / 'project/escape' / (K['out'] + '.html')
 pg = rd(H / 'page.html')
