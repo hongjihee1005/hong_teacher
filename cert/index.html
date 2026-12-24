@@ -162,6 +162,20 @@ body[data-kind="appoint"] .cf-tr,body[data-kind="done"] .cf-tr{grid-template-col
  html.cf-printing .cf-pg.l{page:cfl}
  html.cf-printing .cf-pg:last-child{break-after:auto}
 }
+/* 재구조화(2026-12-24 선생님 요청): 네 단계로 나눠 한 번에 하나만 */
+.cf-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px;border-bottom:1px solid var(--line)}
+.cf-steps button{font:inherit;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 4px 11px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--soft);cursor:pointer;min-width:0}
+.cf-steps i{font-style:normal;font-size:13px;font-weight:700;width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--line)}
+.cf-steps b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-steps button:hover{color:var(--ink)}
+.cf-steps button[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.cf-steps button[aria-current] i{background:var(--acc);border-color:var(--acc);color:#fff}
+.cf-step[hidden]{display:none}
+.cf-snav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}
+.cf-sdone{font-size:14.5px;color:var(--soft);text-align:right}
+details.cf-notes>summary{cursor:pointer;font-weight:700;font-size:17px}
+details.cf-notes[open]>summary{margin-bottom:8px}
+@media (max-width:520px){.cf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2613,10 +2627,12 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <p class="sub">명단을 한 번 넣으면 상장, 수료증, 임명장을 학생마다 한 장씩 만들어 인쇄해요.</p>
 <div class="cf-wrap">
 <div class="cf-set">
-<section class="lt-card"><h2>1. 무엇을 만들까요?</h2>
+<nav class="cf-steps" id="cfSteps" aria-label="만드는 차례"><button type="button" data-s="1" aria-current="step"><i>1</i><b>종류·명단</b></button><button type="button" data-s="2"><i>2</i><b>글 쓰기</b></button><button type="button" data-s="3"><i>3</i><b>주는 사람</b></button><button type="button" data-s="4"><i>4</i><b>꾸미기</b></button></nav>
+<div class="cf-step" data-step="1">
+<section class="lt-card"><h2>무엇을 만들까요?</h2>
 <div class="cf-kinds" id="cfKinds" role="radiogroup" aria-label="만들 것"></div></section>
 
-<section class="lt-card"><h2>2. 우리 반 명단</h2>
+<section class="lt-card"><h2>우리 반 명단</h2>
 <div class="cf-row3">
 <label><span>학교</span><input class="lt-in" id="cfSchool" placeholder="예: 동그라미초등학교"></label>
 <label><span>학년</span><input class="lt-in" id="cfGrade" inputmode="numeric" placeholder="3"></label>
@@ -2629,8 +2645,10 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <span class="lt-msg" id="cfRosterMsg"></span></div>
 <div class="cf-blank" id="cfBlankRow"><label>명단 없이 이름 칸을 비운 채로 <input class="lt-in" id="cfBlankN" type="number" min="1" max="100" step="1"> 장 만들기</label></div>
 </section>
+<div class="cf-snav"><span></span><button class="lt-btn go" type="button" data-go="2">이어서 ▶</button></div></div>
 
-<section class="lt-card"><h2>3. 무엇이라고 쓸까요?</h2>
+<div class="cf-step" data-step="2" hidden>
+<section class="lt-card"><h2>무엇이라고 쓸까요?</h2>
 <p class="lt-msg">종이에 들어가는 글을 위에서 아래 차례대로 모두 고칠 수 있어요. 칸을 비우면 그 줄은 빠져요.</p>
 <label class="lt-lab" for="cfTitle">① 제목</label>
 <input class="lt-in cf-w" id="cfTitle">
@@ -2667,9 +2685,13 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 
 <label class="lt-lab" for="cfExtra">⑤ 덧붙이는 글 <small class="cf-hint">본문 아래 작은 글씨 (예: 선생님의 한마디). 비우면 빠져요.</small></label>
 <textarea class="lt-in" id="cfExtra" rows="2" placeholder="예: 늘 응원할게요!"></textarea>
-<p class="cf-hint">⑥ 날짜 · ⑦ 주는 사람은 아래에서 고쳐요. 날짜를 지우면 날짜 줄이 빠져요.</p>
+</section>
+<div class="cf-snav"><button class="lt-btn" type="button" data-go="1">◀ 앞 단계</button><button class="lt-btn go" type="button" data-go="3">이어서 ▶</button></div></div>
 
-<div class="cf-row2 cf-mt">
+<div class="cf-step" data-step="3" hidden>
+<section class="lt-card"><h2>날짜와 주는 사람</h2>
+<p class="lt-msg">⑥ 날짜를 지우면 날짜 줄이 빠져요.</p>
+<div class="cf-row2">
 <label><span>날짜</span><input class="lt-in" id="cfDate" type="date"></label>
 <label><span>주는 사람 이름</span><input class="lt-in" id="cfGiver" placeholder="예: 홍길동"></label></div>
 <label class="lt-lab" for="cfOrg">주는 사람 소속 (비우면 학교·학년·반으로 저절로)</label>
@@ -2680,8 +2702,10 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="cf-opt"><span class="cf-ol">도장</span><div class="cf-seg" id="segSeal"><button type="button" data-v="0">넣지 않기</button><button type="button" data-v="1">이름 도장</button></div></div>
 <p class="lt-msg" id="cfSealMsg">이름 도장은 주는 사람 이름을 붉은 네모 안에 넣어 그려요. 학교장 이름으로 주는 공식 상장은 학교 직인을 받으세요.</p>
 </section>
+<div class="cf-snav"><button class="lt-btn" type="button" data-go="2">◀ 앞 단계</button><button class="lt-btn go" type="button" data-go="4">이어서 ▶</button></div></div>
 
-<section class="lt-card"><h2>4. 꾸미기</h2>
+<div class="cf-step" data-step="4" hidden>
+<section class="lt-card"><h2>꾸미기</h2>
 <div class="cf-opt"><span class="cf-ol">크기</span><div class="cf-seg" id="segSize"><button type="button" data-v="p">A4 세로</button><button type="button" data-v="l">A4 가로</button><button type="button" data-v="a5">A5 (A4 한 장에 두 장)</button></div></div>
 <div class="cf-opt cf-optf"><span class="cf-ol">테두리</span><div class="cf-seg cf-frames" id="segFrame"></div></div>
 <div class="cf-opt"><span class="cf-ol">색</span><div class="cf-seg cf-colors" id="segColor"></div></div>
@@ -2690,6 +2714,7 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <div class="cf-opt cf-optf"><span class="cf-ol">글꼴</span><div class="cf-seg cf-fonts" id="cfFonts"></div></div>
 <p class="lt-msg bad" id="cfFontMsg"></p>
 </section>
+<div class="cf-snav"><button class="lt-btn" type="button" data-go="3">◀ 앞 단계</button><span class="cf-sdone">다 됐으면 오른쪽에서 인쇄하거나 저장하세요.</span></div></div>
 </div>
 
 <div class="cf-view">
@@ -2701,13 +2726,13 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 <p class="lt-msg" id="cfExpMsg" aria-live="polite"></p>
 <div class="cf-stage" id="cfStage"></div>
 <p class="lt-msg bad" id="cfWarn"></p></section>
-<section class="lt-card cf-notes"><h2>알아 두기</h2><ul class="lt-note">
+<details class="lt-card cf-notes"><summary>알아 두기 · 인쇄할 때</summary><ul class="lt-note">
 <li>인쇄 창에서 <b>배율&nbsp;100%</b>(실제 크기), <b>여백&nbsp;없음</b>으로 하세요. 테두리 안쪽에 여백이 들어 있어요.</li>
 <li>상장 종이(두꺼운 종이)에 찍을 때는 먼저 보통 종이에 한 장 찍어 보세요.</li>
 <li>글이 길면 글자가 저절로 작아져 한 장에 들어가요.</li>
 <li>PDF와 한글 파일은 쪽마다 그림 한 장이라 글자를 고칠 수 없어요. 한글 파일에는 가로 상장을 세워서 넣어요.</li>
 <li>명단은 이 기기에만 저장돼요. 함께 쓰는 컴퓨터라면 다 쓴 뒤 지워 주세요.</li></ul>
-<div class="lt-row cf-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="cfClear">명단과 설정 지우기</button></div></section>
+<div class="lt-row cf-mt" style="justify-content:flex-end"><button class="lt-btn sm" type="button" id="cfClear">명단과 설정 지우기</button></div></details>
 </div>
 </div>
 <div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>학급 명단으로 상장과 수료증을 한꺼번에 만드는 교실 도구입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer><a id="hj-home" href="../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script></div>
@@ -3250,6 +3275,13 @@ render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
 })();
 </script>
+<script>(function(){var st=document.getElementById('cfSteps'),ps=document.querySelectorAll('.cf-step');
+function go(n,scroll){ps.forEach(function(p){p.hidden=p.dataset.step!=n});st.querySelectorAll('button').forEach(function(b){if(b.dataset.s==n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+try{sessionStorage.setItem('hj-cert-step',n)}catch(e){}
+if(scroll){var r=st.getBoundingClientRect();if(r.top<0)window.scrollBy(0,r.top-12)}}
+st.onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.s,1)};
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go,1)}});
+var s0='1';try{s0=sessionStorage.getItem('hj-cert-step')||'1'}catch(e){}go(s0,0)})();</script>
 <!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
 var I={stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',play:'<path d="M7 4.8v14.4L19 12Z" fill="currentColor"/>',pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/>',house:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>',
