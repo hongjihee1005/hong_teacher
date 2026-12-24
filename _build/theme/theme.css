@@ -1654,3 +1654,20 @@ html:not(#pz1) main .hj-bento .bn-all{border-radius:8px}
 html:not(#hjz) body .hj-hero h1 .hj-vid:hover{background:rgba(255,255,255,.2);color:#fff}
 html:not(#hjz) body .hj-hero h1 .hj-vid svg rect{fill:#FF5A4E}
 html:not(#hjz) body .hj-hero h1 .hj-vid b{color:#fff;background:rgba(255,255,255,.18)}}
+
+/* 학년 길잡이 '그 밖의 방' 묶음 줄(2026-12-24 선생님: '수학 아래에 메뉴가 너무 많다') — 이름표 + 짧은 글자 링크 */
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-grp{display:flex;align-items:baseline;gap:8px;padding:8px 16px 4px;border-top:1px solid var(--c-line,var(--line))}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-ext+.hd-grp{margin-top:4px}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-grp+.hd-grp{border-top:0;padding-top:2px}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gn{flex:0 0 3.6em;font-size:13px;font-weight:700;color:var(--c-mute,var(--soft));letter-spacing:-.02em;word-break:keep-all;padding-top:5px}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gls{display:flex;flex-wrap:wrap;gap:2px 2px;min-width:0}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gl{display:inline-block;padding:4px 8px;border-radius:7px;font-size:15px;font-weight:600;line-height:1.35;color:var(--c-ink,var(--ink));text-decoration:none;white-space:nowrap}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gl:hover{background:var(--c-hover,color-mix(in srgb,var(--ink) 6%,transparent));color:var(--c-ink,var(--ink))}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gl:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+/* 첫 화면 기초 학습·교육 프로그램 판을 같은 너비로, 이름이 두 줄로 꺾이지 않게(2026-12-24 선생님: '메뉴들도 다시 정리') */
+@media (min-width:861px){html main .hj-bento>.bn-a,html main .hj-bento>.bn-b{grid-column:span 6}}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-g{grid-template-columns:76px minmax(0,1fr)}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento :is(.bn-a,.bn-b) a.card.room .nm{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) a.card.room{grid-template-columns:30px minmax(0,1fr)!important;padding-right:4px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento a.card.room::after{display:none!important}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-ext .hd-sub{margin-left:auto;padding-left:8px;font-size:13px;font-weight:500;color:var(--c-mute,var(--soft));white-space:nowrap}

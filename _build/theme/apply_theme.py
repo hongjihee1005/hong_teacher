@@ -116,6 +116,36 @@ SUBJ_NM = {'korean': '국어', 'math': '수학', 'social': '사회', 'science': 
 ARROW = ('<svg class="hd-arr" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
          'stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 
+# 과목 칸 아래 '그 밖의 방'이 많으면(2026-12-24 선생님: '수학 아래에 메뉴가 너무 많다') 같은 갈래끼리 한 줄로 묶음 —
+# 이름표(게임·영상·차근차근) + 짧은 이름 글자 링크. 갈래에 하나뿐이면 예전처럼 한 줄 항목으로 둠.
+GEXT = [('게임', lambda l: '게임' in l or '3D' in l or '놀이' in l, lambda l: re.sub(r'^우리 마을\s*|\s*3D$', '', l)),
+        ('영상', lambda l: '영상' in l, lambda l: re.sub(r'\s*·\s*영상$', '', l)),
+        ('차근차근', lambda l: l.startswith('차근차근'), lambda l: l.replace('차근차근', '', 1).strip())]
+
+def gexts(items, root=''):
+    if not items: return ''
+    def a(e, inner, cls):
+        tg = ' target="_blank" rel="noopener"' if e['url'].startswith('http') else ''
+        return f'<a class="{cls}" href="{e["url"]}"{tg} title="{e["label"]}">{inner}</a>'
+    groups, rest = {}, []
+    for e in items:
+        for name, hit, short in GEXT:
+            if hit(e['label']): groups.setdefault(name, []).append(e); break
+        else: rest.append(e)
+    rows = []
+    for name, hit, short in GEXT:
+        g = groups.get(name, [])
+        if len(g) == 1: rest.append(g[0])
+        elif g and name == '차근차근':
+            hub = dict(g[0], url=root + 'common/steps/index.html', label='차근차근 시리즈', ico='🪜')
+            rest.append(hub); items = items + [hub]
+        elif g:
+            links = ''.join(a(e, short(e['label']), 'hd-gl') for e in g)
+            rows.append(f'<div class="hd-grp"><span class="hd-gn">{name}</span><span class="hd-gls">{links}</span></div>')
+    one = ''.join(a(e, f'<span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span>'
+                    + (f'<small class="hd-sub">{e["label2"]}</small>' if e.get('label2') else ''), 'hd-ext') for e in items if any(e is r for r in rest))
+    return f'<div class="hd-exts">{one}{"".join(rows)}</div>'
+
 def gdir(g, pre):
     """g학년 길잡이 HTML. pre: 이 쪽에서 gradeN/ 폴더까지의 앞 경로('' 또는 'gradeN/')."""
     gi = ROOT / f'grade{g}' / 'index.html'
@@ -145,9 +175,7 @@ def gdir(g, pre):
                 else: cells.append(f'<a class="hd-sem" href="{it["url"]}">{n}학기</a>')
             return f'<div class="hd-row"><span class="hd-lab">{name}</span><div class="hd-sems">{"".join(cells)}</div></div>'
         rows = sems(tb, '교과서') + sems(hong, '홍지희 선생님 버전')
-        ex = ''.join(f'<a class="hd-ext" href="{e["url"]}"' + (' target="_blank" rel="noopener"' if e["url"].startswith('http') else '') + f'><span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span></a>'
-                     for e in ext if not e['wait'])
-        if ex: ex = f'<div class="hd-exts">{ex}</div>'
+        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '')
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
         cols.append(f'<section class="hd-col" data-k="{key}"{acc}><a class="hd-head" href="{pre}{h}">'
                     f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span>{ARROW}</a>{rows}{ex}</section>')

@@ -314,6 +314,12 @@ grade1/ … grade6/
 - 파일 짜임은 차근차근 분수와 같음(`index.html`·`scenes.json`·`sprites/<학기>-<차시>.mp3`·`img/`, 주소 끝 `#2-1`~`#4-1`). 자체 디자인이라 공통 덮개를 입히지 않음(`apply_content_theme.py`의 `target()`). 대본·그림·음성 원본은 이 저장소에 없음(작업 환경 `/home/claude/muldiv/`: `content_mul.py`·`content_div.py`·`app.js`·`extra.css`·`build_page.py`·`synth.py`·`assemble.py`·`integrate.py`) — 고칠 때는 화면 글만 이 HTML에서.
 - 들어가는 곳: 2·3·4학년 수학방 카드 · 3학년 1·2학기 곱셈·나눗셈 단원(두 버전 목록, 손으로 고치는 목록, 카드 표시 `data-md="1"`) · 4학년 1학기 3단원(`grade4/math/_build/gen_lists.py`의 `MULDIV`) · 기초 학습 › 수학(`common/index.html`) · 수학게임 › 수업 도구(`project/math/index.html`), 분수 카드 바로 뒤.
 
+### 차근차근 시리즈 (`common/steps/index.html`, 2026-12-24)
+
+- 선생님 요청 '차근차근 안에 곱셈, 나눗셈, 분수를 넣는건?'. 차근차근 분수·곱셈·나눗셈을 한 묶음으로 모은 손으로 고치는 메뉴(고친 뒤 `apply_theme.py`), 카드마다 학년·차시 `hj-mt`. 기초 학습 › 수학(`common/index.html`)과 첫 화면 기초 학습 판 수학 줄에는 이 카드 하나만(예전 세 카드 대신). 학년·수학방·단원 목록의 개별 카드는 그대로.
+- 학년 길잡이(첫 화면 학년별 수업·`gradeN/index.html`)의 과목 칸 '그 밖의 방'은 `apply_theme.py`의 `GEXT`·`gexts()`가 같은 갈래끼리 한 줄로 묶음(2026-12-24 선생님: '수학 아래에 메뉴가 너무 많다') — 게임(교과수학게임·가게 놀이·보석 광산·나만의 바다 등)·영상은 이름표 + 짧은 글자 링크(`.hd-grp`·`.hd-gl`), 차근차근 둘 이상은 '차근차근 시리즈' 한 줄. 갈래에 하나뿐이면 예전 한 줄 항목.
+- 같은 날 첫 화면 아래 판도 정리: 기초 학습·교육 프로그램 판을 같은 너비(6/12씩), 교육 프로그램은 놀이·기능 · 책·생각 · 함께 살기 세 줄(`index.html` 손으로), 판 안 이름은 한 줄(`nowrap`), 판 안 항목 오른쪽 꺾쇠는 뺌(`theme.css` 끝).
+
 ### 3학년 과학 영상 (`grade3/science/videos/index.html`, 2026-11-29)
 
 - 3학년 과학방 '🎬 과학 영상' 카드 → 「과학 원리 돋보기」 38편·「과학 마인드맵」 8편을 학기·단원별로(수학 영상 메뉴와 같은 모양: 학기·단원 고르기, 이어서 보기, 본 영상 표시 localStorage `hj-scivideo3`).
