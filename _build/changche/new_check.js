@@ -1,4 +1,5 @@
 // 새 묶음 new/<id>.json의 글 짜임 점검(그림·놀이는 plus_check.js가 봄)
+// 생명존중(g?-1-3)의 외국 '친구 돕기' 출처 두 곳은 학생 학습지(ws)의 근거에 넣지 않음(본문에 조심스러운 말이 있어 교사 화면에만)
 const fs=require('fs');const STD=new Set(fs.readFileSync(__dirname+'/data/std2022.txt','utf8').split('\n').map(l=>(/^\[(.+?)\]/.exec(l)||[])[1]));
 const OLD=new Map();JSON.parse(fs.readFileSync(__dirname+'/data/sets.json','utf8')).sets.forEach(s=>s.lessons.forEach(l=>OLD.set(l.t,s.grade+'학년 '+s.sub)));
 const N={'인성교육':11,'학교폭력 예방교육':5,'장애인식 개선교육':2,'장애인권교육':2,'학생 인권 교육':2,'감염병 교육':4,'생명존중 및 자살예방':6,'통일교육':5,'독도 교육':2,'다문화 이해교육':2};
