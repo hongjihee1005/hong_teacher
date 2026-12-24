@@ -871,7 +871,7 @@ render();
 /* ---------- 연결 ---------- */
 (async()=>{if(SITE){S.sets=(SITE.sets||[]).filter(x=>x&&Array.isArray(x.lessons));
   S.dl={save:async({filename,data})=>{/* 한글 파일 이름은 브라우저에 따라 'download'로 바뀌어 영어 이름으로 저장 */const cs=curSet();const W={'학습지':'worksheet','정답지':'answer','수업PPT':'slides','영상':'video'};const kw=Object.keys(W).find(k=>filename.includes(k));if(cs&&kw)filename=`changche-${cs.id}-lesson${S.les+1}-${W[kw]}.${filename.split('.').pop()}`;else filename=filename.replace(/[^\x20-\x7e]/g,'')||'changche';const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
-  const h=location.hash.slice(1);if(h&&S.sets.some(x=>x.id===h))S.cur=h;S.ready=true;render();return}
+  const [h,hn]=location.hash.slice(1).split('/'),hs=h&&S.sets.find(x=>x.id===h);if(hs){S.cur=h;S.les=Math.max(0,Math.min(hs.lessons.length-1,(+hn||1)-1))}S.ready=true;render();return}
  const C=window.claude;if(!C||!C.use){S.ready=true;render();return}
  if(!SITE){try{const el=document.getElementById('hjBatch');const j=el?JSON.parse(el.textContent):null;if(j&&Array.isArray(j.sets))S.batch=j}catch(e){}}
  const [db,user,sample,dl,tts]=await Promise.all(['db','user','sample','downloads','tts'].map(n=>C.use(n).catch(()=>null)));

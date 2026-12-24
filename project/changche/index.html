@@ -313,6 +313,8 @@ body.cc-menu .tolist{display:inline-flex;align-items:center;min-height:42px;bord
 .cc-menu .cm .cm-gtabs button{font-size:15.5px}.cc-menu .cm-stu{width:54px}}
 @media(min-width:1560px){.cc-menu .cm-toc{columns:3}}
 @media(max-width:759px){.cc-menu .cm-f .cm-one b,.cc-menu .cm .cm-f b{text-wrap:wrap}.cc-menu .cm .cm-f em{display:block;margin:0}}
+/* 연간 계획표로 가는 글자 단추 */
+.cc-menu .cm-plan{flex:none;display:flex;align-items:center;gap:7px;min-height:42px;padding:0 10px;margin-left:auto;border-radius:8px;color:var(--cm-navy);font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}.cc-menu .cm-plan:hover{background:var(--cm-tint)}
 </style></head>
 <body>
 <header class="top"><a class="back" href="../index.html">← 교육 프로그램</a><div class="logo">홍</div><b>창체 자료실</b><nav class="tabsTop"><button data-tab="lib" class="on">자료 찾기</button><button data-tab="make" id="mkTab" hidden>만들기</button></nav></header>
@@ -1348,7 +1350,7 @@ const readG=()=>{try{const g=+localStorage.getItem('hj-grade');mine=g>=1&&g<=6?g
 const setG=g=>{mine=g;try{localStorage.setItem('hj-grade',String(g))}catch(e){}};
 
 const I=(d,s)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC={find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',down:'<path d="m6 9 6 6 6-6"/>'};
+const IC={find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',plan:'<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7M8 14h3M8 17h6"/>',down:'<path d="m6 9 6 6 6-6"/>'};
 const sid=s=>String(s.id||'').replace(/-hjb1$/,'');
 const wide=()=>!mq||mq.matches;
 const ar=s=>s.area||'안전';
@@ -1428,7 +1430,7 @@ function draw(keep){const b=$('#cmBelow');if(!b)return;const k=keep&&`[data-${ke
  const t=($('.cm-list')||$('.cm-toc')).getBoundingClientRect().top;if(t<0)scrollBy(0,t-10)}
 
 function html(c){ctx=c;readG();if(!mq)mq=matchMedia('(min-width:760px)');
- return `<div class="cm"><section class="cm-top" role="search"><h1>창체 자료 찾기</h1><div class="cm-find">${I(IC.find,20)}<input id="cmQ" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="차시 제목과 목표에서 찾기" placeholder="${total(c.sets)}차시에서 찾기" value="${ctx.esc(st.q)}"><button type="button" id="cmX" data-cclear aria-label="찾기 지우기" ${st.q?'':'hidden'}>${I(IC.x,18)}</button></div><div class="cm-words" role="group" aria-label="많이 찾는 말">${WORDS.map(w=>`<button type="button" data-cw="${w}">${w}</button>`).join('')}</div></section><div id="cmBelow">${below()}</div></div>`}
+ return `<div class="cm"><section class="cm-top" role="search"><h1>창체 자료 찾기</h1><div class="cm-find">${I(IC.find,20)}<input id="cmQ" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="차시 제목과 목표에서 찾기" placeholder="${total(c.sets)}차시에서 찾기" value="${ctx.esc(st.q)}"><button type="button" id="cmX" data-cclear aria-label="찾기 지우기" ${st.q?'':'hidden'}>${I(IC.x,18)}</button></div><div class="cm-words" role="group" aria-label="많이 찾는 말">${WORDS.map(w=>`<button type="button" data-cw="${w}">${w}</button>`).join('')}</div>${window.HJ_SITE?`<a class="cm-plan" href="plan.html">${I(IC.plan,19)}연간 계획표</a>`:''}</section><div id="cmBelow">${below()}</div></div>`}
 
 function wire(){if(wired)return;wired=true;const on=()=>document.body.classList.contains('cc-menu');
  /* 자료를 열기 전에 보던 자리를 기억(앱의 처리보다 먼저) */
@@ -2100,7 +2102,7 @@ render();
 /* ---------- 연결 ---------- */
 (async()=>{if(SITE){S.sets=(SITE.sets||[]).filter(x=>x&&Array.isArray(x.lessons));
   S.dl={save:async({filename,data})=>{/* 한글 파일 이름은 브라우저에 따라 'download'로 바뀌어 영어 이름으로 저장 */const cs=curSet();const W={'학습지':'worksheet','정답지':'answer','수업PPT':'slides','영상':'video'};const kw=Object.keys(W).find(k=>filename.includes(k));if(cs&&kw)filename=`changche-${cs.id}-lesson${S.les+1}-${W[kw]}.${filename.split('.').pop()}`;else filename=filename.replace(/[^\x20-\x7e]/g,'')||'changche';const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
-  const h=location.hash.slice(1);if(h&&S.sets.some(x=>x.id===h))S.cur=h;S.ready=true;render();return}
+  const [h,hn]=location.hash.slice(1).split('/'),hs=h&&S.sets.find(x=>x.id===h);if(hs){S.cur=h;S.les=Math.max(0,Math.min(hs.lessons.length-1,(+hn||1)-1))}S.ready=true;render();return}
  const C=window.claude;if(!C||!C.use){S.ready=true;render();return}
  if(!SITE){try{const el=document.getElementById('hjBatch');const j=el?JSON.parse(el.textContent):null;if(j&&Array.isArray(j.sets))S.batch=j}catch(e){}}
  const [db,user,sample,dl,tts]=await Promise.all(['db','user','sample','downloads','tts'].map(n=>C.use(n).catch(()=>null)));
