@@ -22,6 +22,7 @@ ITEMS = [
     ('주말 과학 자료', '🧺', '월별 준비물 표', '유아·초등 주말 과학 44개 활동 · 반 인원을 넣으면 필요한 수 계산', 'https://claude.ai/artifact/E3eqCE5XaqbZrYQVSoQTkj'),
     ('주말 과학 자료', '💌', '가정 안내문', '168회차마다 배운 것 · 집에서 할 놀이 · 안전 약속, 반 쪽 인쇄', 'https://claude.ai/artifact/LJABgDske84ebh4kpSUPUM'),
     ('주말 과학 자료', '🏅', '도장판과 수료증', '반과 기간을 고르면 아이마다 한 장 · 도장 붙임딱지', 'https://claude.ai/artifact/XoXcLa1xifxCSLpTfFAcit'),
+    ('주말 과학 자료', '📋', '관찰 기록지', '회차마다 볼 모습 세 가지 · 우리 반 한 장, 아이마다 한 장', 'https://claude.ai/artifact/9m8AXjCCwKV2LFCeKb6vCt'),
 ]
 
 groups = []
