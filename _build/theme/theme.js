@@ -311,13 +311,13 @@ function go(){if(document.getElementById('hj-call'))return;
   if(navigator.clipboard)navigator.clipboard.writeText(lk.value).then(ok,function(){lk.select();document.execCommand('copy');ok()});else{lk.select();document.execCommand('copy');ok()}};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')P.classList.remove('on')});
  document.body.appendChild(host);
- /* 가리지 않게: 꼬리말(선생님 단추가 있는 곳)이 보이면 꼬리말 위로, 왼쪽 아래에 붙은 다른 단추(과학 수업 도구)가 있으면 그 위로 */
+ /* 언제나 화면 맨 아래(12px). 왼쪽 아래에 붙은 다른 단추(과학 수업 도구)가 있으면 그 위로 */
  function lift(){lift.q=0;var h=innerHeight,y=12;
-  document.querySelectorAll('footer.hjfoot,.hjfoot').forEach(function(f){var r=f.getBoundingClientRect();if(r.height&&r.top<h&&r.bottom>0)y=Math.max(y,h-r.top+12)});
+  if(window.__hjFt)window.__hjFt();   /* 꼬리말 위로 올라가지 않고 언제나 맨 아래 — 겹치면 꼬리말이 자리를 비움(foot.js, 2026-12-25) */
   document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
   /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 오른쪽 아래, 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
   y=Math.min(y,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
-  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
+  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;if(el.closest&&el.closest('.hjfoot'))return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
   var hit=hitAt(12,y),side='l';
   if(hit){if(!hitAt(W-12-hw,y))side='r';else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(12,y2))y=y2}}
   host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
