@@ -1,6 +1,6 @@
 /* 우리 마을 가게 놀이 3D — 장면·화면. 문제는 logic.js, 모형은 goods.js */
 import { FR } from './frame.js';
-import * as THREE from 'three';
+import * as THREE from 'three'; import { HJRenderer } from '../mark3d/mark.mjs';
 import { mat, mesh, rbox, cyl, canTex, txt, tag, sign, awning } from '../escape3d/core3d.js';
 import { G, at, rot, ball, sc, star } from '../escape3d/kit.js';
 import { pack } from '../escape3d/aqua_parts.js';
@@ -263,7 +263,7 @@ function frame(ms) { requestAnimationFrame(frame); if (document.hidden) return; 
 function pics() { const c = document.createElement('canvas'), W = 144; c.width = c.height = W; const x = c.getContext('2d'), s = new THREE.Scene(), k = new THREE.PerspectiveCamera(26, 1, .1, 20); k.position.set(.7, 1.15, 2.9); k.lookAt(0, .47, 0); s.add(new THREE.HemisphereLight(0xffffff, 0xd8c4a8, 2.2), at(new THREE.DirectionalLight(0xffffff, 2), 1.5, 3, 2.5)); R3.setPixelRatio(1); R3.setSize(W, W, false); Object.values(SHOPS).forEach(h => Object.keys(h.goods).forEach(i => { const o = good(i); s.add(o); R3.setClearColor(0, 0); R3.render(s, k); x.clearRect(0, 0, W, W); x.drawImage(R3.domElement, 0, 0); PIC[i] = c.toDataURL('image/png'); s.remove(o) })) }
 async function boot() {
   try { await Promise.race([Promise.all([document.fonts.load('700 40px Jua', '가게'), document.fonts.load('400 40px Jua', '원')]), new Promise(r => setTimeout(r, 2500))]) } catch (e) {}
-  R3 = new THREE.WebGLRenderer({ canvas: $('#shCv'), antialias: true, alpha: true, preserveDrawingBuffer: false }); R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.NoToneMapping; pics(); scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(40, 1.6, .1, 120);
+  R3 = new HJRenderer({ canvas: $('#shCv'), antialias: true, alpha: true, preserveDrawingBuffer: false }); R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.NoToneMapping; pics(); scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(40, 1.6, .1, 120);
   SKY = canTex(16, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#6fbdf0'); g.addColorStop(.6, '#bfe6fa'); g.addColorStop(1, '#fdf3d8'); c.fillStyle = g; c.fillRect(0, 0, w, h) }); scene.background = SKY; scene.add(new THREE.HemisphereLight(0xffffff, 0xd9c6a4, 1.75)); sun = new THREE.DirectionalLight(0xfff2dc, 1.9); sun.position.set(6, 13, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 10, bottom: -9, near: 1, far: 40 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; scene.add(sun);
 new MutationObserver(() => $('#shStage').classList.toggle('hm', !!panel.querySelector('.hm'))).observe(panel, { childList: true });   /* 첫 화면이면 장면을 넓게(look.css) */
   buildStreet(); size(); new ResizeObserver(size).observe(view); $('#shLoad').remove(); requestAnimationFrame(t => { last = t / 1000; now = last; menu(true); frame(t) }); window.SHOP = { S: () => S, inn: () => inn, pass, door, WAY, person, busy: () => busy, sv, V: () => view3, calls: () => R3.info.render };

@@ -19,10 +19,12 @@ const FL=['읽고 생각 쓰기','빈칸에 낱말 쓰기','따라 쓰기','그�
 const cnt=()=>{const k=KD[P.k],n=P.n[P.k];return k.c.includes(n)?n:k.df||k.c[0]};
 /* ---- 글 ---- */
 const nb=t=>String(t).replace(/\bI (?=[a-z])/g,'I\u00a0').replace(/ ([÷×]) /g,'\u00a0$1\u00a0').replace(/(^| )(꼭|안|못|잘|더|또|한|두|세|내) (?=[가-힣])/g,'$1$2\u00a0').replace(/ (?=(?:줘|줄|준|주세요|봐|볼|보는|돼|수 |적 없|때|것|안에|뒤에|번 )(?![가-힣]*[을를] ))/g,'\u00a0');
-const wrap=(t,w,z)=>{const o=[''];for(const x of nb(t).split(' ')){const k=o.length-1,n=o[k]?o[k]+' '+x:x;if(o[k]&&tw(n,z)>w)o.push(x);else o[k]=n}return o};
+/* 문장 첫 줄 들여쓰기(두 칸 = 한 글자 너비) : 맨 앞에 IN을 붙여 재고, 그릴 때는 떼고 한 글자만큼 오른쪽에서 시작 */
+const IN='\uE002',ind=r=>{r.l=[r.l[0].slice(1),...r.l.slice(1)];return r};
+const wrap=(t,w,z)=>{const o=[''];for(const x of (t[0]===IN?IN+nb(t.slice(1)):nb(t)).split(' ')){const k=o.length-1,n=o[k]?o[k]+' '+x:x;if(o[k]&&tw(n,z)>w)o.push(x);else o[k]=n}return o};
 const T=(x,y,t,z,f,a='middle',b=700,e='')=>`<text x="${F(x)}" y="${F(y)}" font-size="${F(z)}" font-weight="${b}" fill="${f}" text-anchor="${a}" ${e}>${esc(t).replace(/\uE001+/g,m=>`<tspan font-size="${F(z*BX)}" font-weight="400" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" fill="#5B6E88">${'□'.repeat(m.length)}</tspan>`)}</text>`;
 /* 빈칸 : 낱말을 글자마다 네모 한 칸(\uE001)으로. 한 글자 낱말은 처음 나온 곳만, 숫자는 다른 수의 일부가 아닐 때만 */
-const BX=1.45,tw=(t,z)=>{const q=String(t),n=(q.match(/\uE001/g)||[]).length;return H.tw(q.replace(/\uE001/g,''),z)+n*z*BX},CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const BX=1.45,tw=(t,z)=>{const s=String(t),d=s[0]===IN?z:0,q=d?s.slice(1):s,n=(q.match(/\uE001/g)||[]).length;return H.tw(q.replace(/\uE001/g,''),z)+n*z*BX+d},CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const box=w=>w.replace(/[^ ]/g,'\uE001'),rx=w=>new RegExp((/^[A-Za-z]/.test(w)?'(?<![A-Za-z])':/^[\d.]/.test(w)?'(?<![\\d.])':w.length<2?'(?<![가-힣])':'')+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/\d$/.test(w)?'(?![\\d.]\\d|\\d)':''),/^[A-Za-z]/.test(w)?'gi':'g');
 const blank=p=>{const o=p.t.replace(rx(p.w),box);return o===p.t?p.t.replace(p.w,box):o},qu=p=>fill()===1?p.u.replace(rx(p.w),/^[A-Za-z]/.test(p.w)?'_____':box):p.u;
 const hint=w=>/^[A-Za-z]/.test(w)?w.replace(/(\S)(\S*)/g,(m,a,b)=>a+'_'.repeat(Math.min(5,b.length))):[...w].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CH[Math.floor(k/588)]:c===' '?' ':'□'}).join('');
@@ -33,10 +35,10 @@ function fitT(t,w,h,max,lh){return even(t,w,fit0(t,w,h,max,lh))}
 function fit0(t,w,h,max,lh){let best=null;for(let z=max;z>2.4;z-=.2){const l=wrap(t,w,z);if(l.some(x=>tw(x,z)>w)||l.length*lh*z>h)continue;const r={z,l};if(!best)best=r;if(l.length<2||l[l.length-1].length>2)return r;if(best.z-z>1)break}return best||{z:2.4,l:wrap(t,w,2.4)}}
 const INK='#222B3D';
 /* 본문 문장은 양쪽 정렬(an='both') : 줄을 칸 너비에 꽉 채우고 마지막 줄만 왼쪽. 낱말 사이가 가장 덜 벌어지는 글자 크기를 고르고, 그래도 한 글자 폭 넘게 벌어지는 문장(좁은 칸)은 왼쪽 정렬로 둠 */
-const fitJ=(t,w,h,max,lh)=>{const a=fit0(t,w,h,max,lh);let b=a,m=1e9;for(let z=a.z;z>=Math.max(a.z*.78,Math.min(a.z,max*.65))&&z>2.4;z-=.1){const l=wrap(t,w,z);if(l.length*lh*z>h||l.some(x=>tw(x,z)>w))continue;const g=Math.max(0,...l.slice(0,-1).map(x=>(w-tw(x,z))/z/Math.max(1,x.split(/[ \u00a0]/).length-1))),c=g+(a.z-z)/a.z*2+(l.length>1&&tw(l[l.length-1],z)<w*.2?.6:0);if(c<m-.01){m=c;b={z,l,g}}}return b.g>1?{...a,no:1}:b};
+const fitJ=(t,w,h,max,lh)=>{t=IN+t;const a=fit0(t,w,h,max,lh);let b=a,m=1e9;for(let z=a.z;z>=Math.max(a.z*.78,Math.min(a.z,max*.65))&&z>2.4;z-=.1){const l=wrap(t,w,z);if(l.length*lh*z>h||l.some(x=>tw(x,z)>w))continue;const g=Math.max(0,...l.slice(0,-1).map(x=>(w-tw(x,z))/z/Math.max(1,x.split(/[ \u00a0]/).length-1))),c=g+(a.z-z)/a.z*2+(l.length>1&&tw(l[l.length-1],z)<w*.2?.6:0);if(c<m-.01){m=c;b={z,l,g}}}return ind(b.g>1?{...a,no:1}:b)};
 const JU=(q,z,w,last,no)=>{const n=q.split(/[ \u00a0]/).length-1;return last||no||!n?'':`textLength="${F(w)}" word-spacing="${F(Math.max(0,(w-tw(q,z))/n))}"`};
 const say=(t,x,y,w,h,max,f=K.d,lh=1.42,key='',an='')=>{const J=an==='both',r=(J?fitJ:fitT)(t,w,h,max,lh),y0=y+(h-r.l.length*lh*r.z)/2;if(J)an='start';let L=r.l.map(esc);if(key){const j=r.l.join(' ').replace(/\u00a0/g,' '),on=new Set();for(const m of j.matchAll(rx(key)))for(let k=0;k<key.length;k++)on.add(m.index+k);let at=0;L=r.l.map(q=>{let o='',st=0;[...q].forEach((c,k)=>{const h=on.has(at+k)?1:0;if(h!==st){o+=h?`<tspan fill="${K.m}" ${P.bw?'text-decoration="underline"':''}>`:'</tspan>';st=h}o+=esc(c)});at+=q.length+1;return o+(st?'</tspan>':'')})}
- return r.l.map((q,i)=>{const e=T(an?x:x+w/2,y0+(i+.5)*lh*r.z+r.z*.36,q,r.z,f,an||'middle',700,J?JU(q,r.z,w,i===r.l.length-1,r.no):'');return key?e.replace(/>[\s\S]*(?=<\/text>$)/,()=>'>'+L[i]):e}).join('')};
+ return r.l.map((q,i)=>{const e=T(an?x+(J&&!i?r.z:0):x+w/2,y0+(i+.5)*lh*r.z+r.z*.36,q,r.z,f,an||'middle',700,J?JU(q,r.z,i?w:w-r.z,i===r.l.length-1,r.no):'');return key?e.replace(/>[\s\S]*(?=<\/text>$)/,()=>'>'+L[i]):e}).join('')};
 const cap=(t,x,y,w,h,z,c='#4A5568')=>{const r=fitT(t,w,h,z,1.25),y0=y+(h-r.l.length*1.25*r.z)/2;return r.l.map((s,i)=>T(x,y0+(i+.5)*1.25*r.z+r.z*.36,s,r.z,c,'start')).join('')};
 const R=(x,y,w,h,r,f,a='')=>`<rect x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" rx="${r}" fill="${f}" ${a}/>`;
 const ln=(x,y,w,c='#9AA6B6')=>`<path d="M${F(x)} ${F(y)}h${F(w)}" stroke="${c}" stroke-width=".35"/>`;
@@ -44,7 +46,7 @@ const ln=(x,y,w,c='#9AA6B6')=>`<path d="M${F(x)} ${F(y)}h${F(w)}" stroke="${c}" 
 const four=(x,y,w,g)=>[3,2,1,0].map(i=>`<path d="M${F(x)} ${F(y-i*g)}h${F(w)}" stroke="${i===1?(P.bw?'#5B6E88':K.m):'#AEB8C6'}" stroke-width="${i===1?.4:.25}" ${i===2?'stroke-dasharray="1.200 1"':''}/>`).join(''),wl=(x,y,w,room,c)=>en()?four(x,y,w,Math.min(3.400,room*.25)):ln(x,y,w,c);
 const lines=(x,y,w,h,g)=>{if(en()){const n=Math.max(1,Math.floor(h/(g*1.08))),s=h/n;return Array.from({length:n},(_,i)=>wl(x,y+s*(i+1),w,s)).join('')}const n=Math.max(1,Math.floor(h/g)),s=h/n;return Array.from({length:n},(_,i)=>ln(x,y+s*(i+1),w)).join('')};
 /* 흐린 글씨 위에 따라 쓰기 : 글줄마다 밑줄 */
-const trace=(t,x,y,w,h,max)=>{const lh=1.78,r=fitJ(t,w,h,max,lh),n=Math.max(r.l.length,Math.min(r.l.length*2,Math.floor(h/(r.z*1.6)))),g=Math.min(h/n,r.z*2),y0=y+(h-g*n)/2;return Array.from({length:n},(_,i)=>(en()?four(x,y0+g*(i+1)-g*.3+r.z*.36,w,r.z*.36):ln(x,y0+g*(i+1)-g*.06,w,'#C3CCD8'))+(r.l[i]?T(x,y0+g*(i+1)-g*.3,r.l[i],r.z,'#A9B4C3','start',400,JU(r.l[i],r.z,w,i===r.l.length-1,r.no)):'')).join('')};
+const trace=(t,x,y,w,h,max)=>{const lh=1.78,r=fitJ(t,w,h,max,lh),n=Math.max(r.l.length,Math.min(r.l.length*2,Math.floor(h/(r.z*1.6)))),g=Math.min(h/n,r.z*2),y0=y+(h-g*n)/2;return Array.from({length:n},(_,i)=>(en()?four(x,y0+g*(i+1)-g*.3+r.z*.36,w,r.z*.36):ln(x,y0+g*(i+1)-g*.06,w,'#C3CCD8'))+(r.l[i]?T(i?x:x+r.z,y0+g*(i+1)-g*.3,r.l[i],r.z,'#A9B4C3','start',400,JU(r.l[i],r.z,i?w:w-r.z,i===r.l.length-1,r.no)):'')).join('')};
 /* 물음 칸 */
 const note=(x,y,w,h)=>R(x,y,w,h,Math.min(rad(),3),P.bw?'#fff':K.b,`stroke="${P.bw?'#3A4456':K.m}" stroke-width=".45"`);
 /* 항공 우편 무늬 */

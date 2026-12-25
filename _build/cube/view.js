@@ -20,7 +20,10 @@
     var st = o.state || C.SOLVED, rx = o.rx === undefined ? -26 : o.rx, ry = o.ry === undefined ? -36 : o.ry, ms = o.ms || 320, busy = false, q = Promise.resolve();
     host.classList.add('cv-host'); host.innerHTML = '';
     var wrap = document.createElement('div'); wrap.className = 'cv-wrap';
-    var scene = document.createElement('div'); scene.className = 'cv-scene'; wrap.appendChild(scene); host.appendChild(wrap);
+    host.appendChild(wrap);
+    /* 배경 한 장(바닥 그림자 + 로고). 이 배경이 없으면 큐브 크기가 0이 되어 나오지 않음 — _build/mark3d/flat.src.js */
+    var bg = HJFLAT.back(wrap, function (x, w, h) { var g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(20,25,35,.2)'); g.addColorStop(1, 'rgba(20,25,35,0)'); x.save(); x.translate(w / 2, h * .9); x.scale(w * .34, h * .075); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); }, 'br', function (w) { return Math.max(22, Math.min(36, w * .1)); });
+    var scene = document.createElement('div'); scene.className = 'cv-scene'; wrap.appendChild(scene);
     var S, tiles = [], core = [];
     function size() {
       var w = o.size || Math.min(host.clientWidth || 300, 340);
@@ -39,11 +42,12 @@
       return 'translate3d(' + (c[0] * S) + 'px,' + (-c[1] * S) + 'px,' + (c[2] * S) + 'px) ' + FROT[s.f];
     }
     function layout() {
-      var ts = o.mini ? 1.5 : 1;
-      tiles.forEach(function (t, i) { t.style.width = t.style.height = (S * ts) + 'px'; t.style.margin = (-S * ts / 2) + 'px 0 0 ' + (-S * ts / 2) + 'px'; t.style.transition = 'none'; t.style.transform = base(i); });
+      var ts = o.mini ? 1.5 : 1, k = bg.k();
+      tiles.forEach(function (t, i) { t.style.width = t.style.height = (S * ts * k) + 'px'; t.style.margin = (-S * ts / 2) + 'px 0 0 ' + (-S * ts / 2) + 'px'; t.style.transition = 'none'; t.style.transform = base(i); });
       scene.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
     }
     function paint() {
+      if (!bg.k()) layout();
       tiles.forEach(function (t, i) {
         t.style.setProperty('--c', C.COLORS[st[i]] || '#888');
         var dim = o.mask && !o.mask(i, st); t.classList.toggle('cv-dim', !!dim);

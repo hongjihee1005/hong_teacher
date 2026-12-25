@@ -47,7 +47,7 @@ def build(fid, title, desc, ico, page, rec):
     same = [p for p in PAGES if isM(p[0]) == isM(fid)]  # 마당 쪽은 마당끼리, 도구 쪽은 도구끼리 (학습관 메뉴는 '자료 목록'과 겹쳐 뺌)
     gnav = ''.join(f'<a href="{p[0]}.html"' + (' aria-current="page"' if p[0] == fid else '') + f'>{p[1].split(" · ")[0]}</a>' for p in same)
     files = ['cube.js', 'solver.js', 'view.js', 'lessons.js', 'util.js'] + (['app.js'] if 'mid' in page else ['tools.js'])
-    js = '\n'.join(rd(HERE / f) for f in files)
+    js = rd(ROOT / '_build/mark3d/flat.js') + '\n'.join(rd(HERE / f) for f in files)
     how = HOW_M if 'mid' in page else HOW_T[page['tool']]
     rep = {'TITLE': title, 'DESC': desc, 'ICO': ico, 'REC': rec, 'GNAV': gnav, 'PAGE': json.dumps(page),
            'HOW': '<ul>' + ''.join(f'<li>{x}</li>' for x in how) + '</ul>',

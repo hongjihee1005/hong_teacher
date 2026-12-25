@@ -105,7 +105,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('과학 6학년 만들기 공방 · 지구의 운동 체험관', ('_build/make/g6earth/', '_build/make/common/'), ['grade6/science/make/earth.html'], [('.', ['_build/make/g6earth/build.py'])]),
     ('과학 6학년 만들기 공방 · 태양 고도 측정기', ('_build/make/g6sun/', '_build/make/common/'), ['grade6/science/make/sun.html'], [('.', ['_build/make/g6sun/build.py'])]),
     ('국어 3-2', 'grade3/korean/_build/', ['grade3/korean/sem2/u*.html'], [('grade3/korean/_build', ['build.py', '../sem2'])]),
-    ('우리 반 교실', '_build/class/', ['class/index.html'], [('.', ['_build/class/build.py'])]),
+    ('우리 반 교실', ('_build/class/', '_build/mark3d/flat.js'), ['class/index.html'], [('.', ['_build/class/build.py'])]),
     ('오늘의 교실 산책', '_build/today/', ['today/index.html', 'index.html'], [('.', ['_build/today/build.py'])]),
     ('쉬는 시간 종이접기', '_build/origami/', ['break/origami/g*.html'], [('.', ['_build/origami/build.py'])]),
     ('쉬는 시간 스도쿠', '_build/sudoku/', ['break/sudoku/g*.html'], [('.', ['_build/sudoku/build.py'])]),
@@ -123,7 +123,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('프로젝트 세계시민교육', '_build/gced/', ['project/global/t*.html'], [('.', ['_build/gced/build.py'])]),
     ('프로젝트 독서교육', '_build/reading/', ['project/reading/[!i]*.html'], [('.', ['_build/reading/build.py'])]),
     ('기타 교과수학게임', ('_build/mathgame/', '_build/arith/skills.js'), ['project/mathgame/g*.html'], [('.', ['_build/mathgame/build.py'])]),
-    ('기타 사고력 수학', ('_build/thinking/', '_build/creative/page.html', '_build/creative/page.css', '_build/creative/shell.js'), ['project/thinking/pattern.html', 'project/thinking/blank.html', 'project/thinking/logic.html', 'project/thinking/count.html', 'project/thinking/shape.html', 'project/thinking/clock.html', 'project/thinking/strategy.html'], [('.', ['_build/thinking/build.py'])]),
+    ('기타 사고력 수학', ('_build/thinking/', '_build/creative/page.html', '_build/creative/page.css', '_build/creative/shell.js', '_build/creative/scenes.py'), ['project/thinking/pattern.html', 'project/thinking/blank.html', 'project/thinking/logic.html', 'project/thinking/count.html', 'project/thinking/shape.html', 'project/thinking/clock.html', 'project/thinking/strategy.html'], [('.', ['_build/thinking/build.py'])]),
     ('기타 수학자 이야기', ('_build/mathpeople/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['project/mathpeople/thales.html', 'project/mathpeople/archimedes.html', 'project/mathpeople/eratosthenes.html', 'project/mathpeople/fibonacci.html', 'project/mathpeople/pascal.html', 'project/mathpeople/choi.html', 'project/mathpeople/euler.html', 'project/mathpeople/germain.html', 'project/mathpeople/gauss.html', 'project/mathpeople/lovelace.html', 'project/mathpeople/ramanujan.html', 'project/mathpeople/mirzakhani.html', 'project/mathpeople/huh.html'], [('.', ['_build/mathpeople/build.py'])]),
     ('기타 수학 교구실', ('_build/mathtools/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['project/mathtools/base10.html', 'project/mathtools/fracbar.html', 'project/mathtools/geoboard.html', 'project/mathtools/pattern.html', 'project/mathtools/angle.html', 'project/mathtools/clock.html', 'project/mathtools/numline.html', 'project/mathtools/dice.html'], [('.', ['_build/mathtools/build.py'])]),
     ('기타 우리 반 그래프', ('_build/classgraph/', '_build/mathtools/page.css', '_build/mathtools/shell.js', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['project/classgraph/survey.html', 'project/classgraph/graph.html', 'project/classgraph/sheet.html'], [('.', ['_build/classgraph/build.py'])]),
@@ -143,7 +143,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('프로젝트 도서 활용 세계시민교육', '_build/gced-books/', ['project/gced-books/*.html', 'project/gced-books/*/*.html'], [('.', ['_build/gced-books/build.py'])]),
     ('특색교육 체스 학습관', ('_build/chess/', '_build/mathtools/page.css', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['special/chess/m*.html'], [('.', ['_build/chess/build.py'])]),
     ('교육 프로그램 바둑 학습관', ('_build/baduk/', '_build/chess/chess.css', '_build/mathtools/page.css', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['special/baduk/m*.html', 'special/baduk/plan.html', 'special/baduk/print.html', 'special/baduk/league.html'], [('.', ['_build/baduk/build.py'])]),
-    ('교육 프로그램 루빅스 큐브 학습관', ('_build/cube/', '_build/mathtools/page.css', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['special/cube/m*.html', 'special/cube/helper.html', 'special/cube/timer.html', 'special/cube/cards.html', 'special/cube/mosaic.html'], [('.', ['_build/cube/build.py'])]),
+    ('교육 프로그램 루빅스 큐브 학습관', ('_build/cube/', '_build/mark3d/flat.js', '_build/mathtools/page.css', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['special/cube/m*.html', 'special/cube/helper.html', 'special/cube/timer.html', 'special/cube/cards.html', 'special/cube/mosaic.html'], [('.', ['_build/cube/build.py'])]),
     ('수업 도구 화면 캡처·확대·띄워 두기', ('_build/lessontools/', '_build/linktools/page.css', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['lesson-tools/capture.html', 'lesson-tools/zoom.html', 'lesson-tools/pin.html', 'lesson-tools/postit.html'], [('.', ['_build/lessontools/build.py'])]),
     ('교실 도구 QR·주소 줄이기·PDF', ('_build/linktools/', '_build/class/qr.min.js', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['qr/index.html', 'shorturl/index.html', 'pdf/index.html'], [('.', ['_build/linktools/build.py'])]),
     ('교실 도구 서명 받기', ('_build/sign/', '_build/linktools/page.html', '_build/linktools/page.css', '_build/linktools/common.js', '_build/class/qr.min.js', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['sign/index.html'], [('.', ['_build/sign/build.py'])]),
@@ -260,6 +260,7 @@ def main():
         run('.', '_build/project/apply.py')    # 3-1 사회 프로젝트 판
         run('.', '_build/theme/apply_theme.py')          # 메뉴 먼저(오늘의 교실 산책처럼 새로 빌드한 메뉴에 표시가 붙어야 덮개가 건너뜀)
         run('.', '_build/theme/apply_content_theme.py')
+        run('.', '_build/logo/logo.py')          # 덮개를 입히지 않는 자체 디자인 쪽에 선생님 로고
 
     # A. 올라온 HTML 그대로 넣기·덮개 → 이것이 '지금 HTML'
     inject()

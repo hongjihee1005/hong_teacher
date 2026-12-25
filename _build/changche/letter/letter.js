@@ -47,7 +47,7 @@ document.addEventListener('input',x=>{if(x.target.id==='q'){q=x.target.value;$('
 document.addEventListener('keydown',x=>{if(x.key==='Enter'&&x.target.dataset&&x.target.dataset.f){x.preventDefault();x.target.blur()}});
 document.addEventListener('paste',x=>{const t=x.target.closest&&x.target.closest('[data-f]');if(!t)return;x.preventDefault();document.execCommand('insertText',false,(x.clipboardData.getData('text/plain')||'').replace(/\s+/g,' '))});
 async function load(){const h=/^#(g(\d)[^/]*)\/(\d+)/.exec(location.hash);if(h&&!D)P.g=+h[2];if(!D)$('#app').innerHTML='<p class="wait">알림장을 가져오고 있어요</p>';try{const r=await fetch(`letter/${P.g}.json`);if(!r.ok)throw 0;D=await r.json()}catch(x){$('#app').innerHTML='<div class="wait"><p>알림장을 받지 못했어요. 인터넷을 확인해 주세요.</p><p><button type="button" class="go" onclick="location.reload()">다시 열기</button></p></div>';return}
- const f=h&&D.find(u=>u.id===h[1]&&u.i===+h[3]-1);cur=f||D[0];si=0;addr();shell();if(h&&!f)toast('이 차시는 가정 알림장이 없어요');document.fonts.ready.then(size)}
+ const f=h&&D.find(u=>u.id===h[1]&&u.i===+h[3]-1);cur=f||h&&D.find(u=>u.id===h[1])||D[0];si=0;addr();shell();if(h&&!f)toast('이 차시는 가정 알림장이 없어요');document.fonts.ready.then(size)}
 addEventListener('hashchange',()=>{const h=/^#(g\d[^/]*)\/(\d+)/.exec(location.hash);if(!h||!D)return;const u=D.find(u=>u.id===h[1]&&u.i===+h[2]-1);if(u){if(u!==cur)open(u)}else{D=null;load()}});
 window.LTTEST={get D(){return D},open,set(u,i){cur=u;si=i;draw()}};
 load();

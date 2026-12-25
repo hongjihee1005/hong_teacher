@@ -10,7 +10,7 @@ AC = {'생활안전': '#1F8060', '교통안전': '#2B6FB8', '폭력예방 및 �
 def art(): return '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'emph.js', 'player.js'))
 TF = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">', "--tf:'Gowun Dodum';--tw:700;--tk:1.04")   # 글자체는 학습지와 같은 고운돋움 하나
 LOGO = 'data:image/webp;base64,' + base64.b64encode((H / 'play' / 'logo.webp').read_bytes()).decode()
-def logo_js(): return rd('art/logo.js').replace('{WEBP}', LOGO)
+def logo_js(): return rd('art/logo.js').replace('{WEBP}', LOGO) + rd('art/tools.js') + rd('art/nav.js')   # 도구 화면마다: 로고, 도구 목록, 도구 사이 이동
 def main(ids=None):
     OUT.mkdir(parents=True, exist_ok=True); n = 0
     T = rd('play/page.html'); css = rd('art/player.css') + rd('play/play.css'); js = rd('play/play.js'); A = art()
