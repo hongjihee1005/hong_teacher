@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """3D 놀이 여덟 가지(2026-12-25 선생님 요청) → project/<폴더>/index.html
-공용 틀 kit.js(3D 장면·카메라·누르기·소리·저장)·kit.css·page.html + 게임마다 games/<이름>/(meta.json · ui.html 화면 조각 · game.css · game.js, 있으면 data.js).
+공용 틀 kit.js(3D 장면·카메라·누르기·소리·저장)·kit.css·page.html + 게임마다 games/<이름>/(meta.json · ui.html 화면 조각 · game.css · game.js, 있으면 data.js · 더한 활동 more.js는 game.js의 /*@MORE*/ 자리에).
 글꼴은 fonts/(모두 SIL OFL — 이름은 fonts/README.txt)에서 쓰는 글자만 잘라 넣음(fonttools·brotli 필요).
     python3 -B _build/play3d/build.py [이름…]"""
 import base64, io, json, re, sys
@@ -12,7 +12,7 @@ def face(name, f, w, txt):
     no = sorted(set(txt) - {chr(c) for c in ft.getBestCmap()}); no and print('  글꼴에 없는 글자', Path(f).name, ''.join(no))
     s = subset.Subsetter(o); s.populate(text=txt); s.subset(ft); ft.flavor = 'woff2'; b = io.BytesIO(); ft.save(b); return f"@font-face{{font-family:{name};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format('woff2')}}"
 def one(d):
-    m = json.loads(rd(d / 'meta.json')); js = rd(H / 'kit.js') + rd(H / 'props.js') + (rd(H / 'zoo.js') if m.get('zoo') else '') + (rd(d / 'data.js') if (d / 'data.js').exists() else '') + (f"\nvar LEVELS={rd(d / 'levels.json')};\n" if (d / 'levels.json').exists() else '') + rd(d / 'game.js'); ui = rd(d / 'ui.html')
+    m = json.loads(rd(d / 'meta.json')); js = rd(H / 'kit.js') + rd(H / 'props.js') + (rd(H / 'zoo.js') if m.get('zoo') else '') + (rd(d / 'data.js') if (d / 'data.js').exists() else '') + (f"\nvar LEVELS={rd(d / 'levels.json')};\n" if (d / 'levels.json').exists() else '') + rd(d / 'game.js').replace('/*@MORE*/', rd(d / 'more.js') if (d / 'more.js').exists() else ''); ui = rd(d / 'ui.html')
     txt = ''.join(chr(c) for c in range(32, 127)) + '×÷−…·○□°²³' + ''.join(sorted(set(re.findall(r'[가-힣ㄱ-ㅎ①-⑩\u2010-\u2027\u3000-\u303f]', js + ui + json.dumps(m, ensure_ascii=False) + rd(H / 'page.html')))))
     F = H / 'fonts'; fonts = face('P3T', F / m['font'], '400 900', txt) + face('P3B', F / m['body'][0], '400 600', txt) + face('P3B', F / m['body'][1], '700 900', txt)
     rep = dict(TITLE=m['title'], DESC=m['desc'], FONTS=fonts, CSS=rd(H / 'kit.css') + rd(d / 'game.css'), LIST=m['list'], LISTN=m['listn'], UI=ui, HOW=''.join(f'<p><b>{a}</b> {b}</p>' for a, b in m['how']), JS=js)
