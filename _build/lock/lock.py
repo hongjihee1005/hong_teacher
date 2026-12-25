@@ -59,7 +59,7 @@ footer{color:var(--soft);font-size:.8em;text-align:center;margin-top:28px}
 <p id="msg" role="status"></p>
 <p class="soft" style="font-size:.8em">이 페이지의 내용은 비밀번호로 암호화되어 있어, 비밀번호를 모르면 파일을 내려받아도 읽을 수 없어요.</p>
 </div>
-<footer><p>만든 사람: 초등교사 홍지희</p><p style="opacity:.6">잠금 화면 v3</p></footer>
+<footer><p><img class="hj-lgt" src="__LOGO__" alt="">만든 사람: 초등교사 홍지희</p><p style="opacity:.6">잠금 화면 v3</p></footer>
 </main>
 <script>
 const SALT="__SALT__", IT=__IT__, BLOBS="__BLOB__", SK="hj-linkage-pw";
@@ -85,6 +85,8 @@ let saved=null; try{saved=sessionStorage.getItem(SK)}catch(e){}
 if(saved) go(saved,true); else document.getElementById('pw').focus();
 </script></body></html>
 '''
-page = page.replace('__SALT__', b(salt)).replace('__IT__', str(it)).replace('"__BLOB__"', '['+','.join('"'+x+'"' for x in blobs)+']')
+import pathlib
+logo = 'data:image/webp;base64,' + b((pathlib.Path(__file__).resolve().parents[1] / 'logo/logo96.webp').read_bytes())  # 잠금 화면에는 위 막대가 없어 '만든 사람' 줄에
+page = page.replace('__LOGO__', logo).replace('__SALT__', b(salt)).replace('__IT__', str(it)).replace('"__BLOB__"', '['+','.join('"'+x+'"' for x in blobs)+']')
 open(out, 'w', encoding='utf-8').write(page)
 print('ok', len(page))

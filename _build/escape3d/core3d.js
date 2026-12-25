@@ -1,6 +1,6 @@
 /* 수학 방탈출 3D 공통 엔진 — Three.js. 문제·자물쇠·수첩은 escape.js가 그대로 맡고, 여기는 방·물건·캐릭터·카메라만 그림.
    모델: KayKit Dungeon Remastered · Adventurers (Kay Lousberg, CC0) */
-import * as THREE from 'three';
+import * as THREE from 'three'; import { HJRenderer } from '../mark3d/mark.mjs';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -176,7 +176,7 @@ function portrait(c, clip, time, o, bg) {
 /* ── 준비 ── */
 V3.init = async function (A, prog) {
   canvas = document.createElement('canvas'); canvas.className = 'v3-cv'; canvas.setAttribute('aria-hidden', 'true');
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+  renderer = new HJRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(40, 1.6, .1, 140);
   prog(.15); const env = await load(A.env); env.scene.children.slice().forEach(c => { c.position.set(0, 0, 0); M[c.name.replace(/^M_/, '').replace(/_\d+$/, '')] = c }); 
   prog(.45); const [mg, kn, lo] = await Promise.all([load(A.Mage), load(A.Knight), A.Barbarian ? load(A.Barbarian) : null]); chars.tori = new Char(mg, .92); chars.momo = new Char(kn, .92); const lord = lo && new Char(lo, 1);

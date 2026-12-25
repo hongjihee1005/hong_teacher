@@ -89,7 +89,7 @@ const S3=(function(){
 
  function make(){
   shell();
-  const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+  const R=new T.HJRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
   R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
   R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
   let PR=Math.min(window.devicePixelRatio||1,1.75);

@@ -34,7 +34,7 @@ def main(sets=None):
     Y = load(sets); (OUT / 'poster').mkdir(exist_ok=True); js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     for g, y in Y.items(): (OUT / 'poster' / f'{g}.json').write_text(js(y), 'utf-8')
     h = rd('poster/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('poster/poster.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'emph.js')).replace('</script', '<\\/script')), ('JS', rd('poster/poster.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('poster/poster.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'emph.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('poster/poster.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'poster.html').write_text(h, 'utf-8'); print('교실 포스터 poster.html — 차시', sum(map(len, Y.values())), '· 차례', sum('or' in u for y in Y.values() for u in y))
 

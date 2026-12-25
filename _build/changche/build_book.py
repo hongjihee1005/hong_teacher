@@ -21,7 +21,7 @@ def load(sets=None):
 
 def main(sets=None):
     n, no = load(sets); h = rd('book/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('book/book.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('JS', rd('book/book.js').replace('new Set({NO})', 'new Set(' + json.dumps(sorted(no)) + ')'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('book/book.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('book/book.js').replace('new Set({NO})', 'new Set(' + json.dumps(sorted(no)) + ')'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'book.html').write_text(h, 'utf-8'); print('약속 책 book.html — 묶음', len(n), '· 약속', sum(map(len, n.values())), '· 뺀 차시', len(no))
     return no

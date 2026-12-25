@@ -1,6 +1,6 @@
 /* 말판 놀이 공통 틀(2026-12-25): 소리·움직임·카메라·창 글·주사위·말. 우리나라 한 바퀴부터 함께 씀. 놀이마다 main.js가 boot({...})를 부름 */
 import { FR } from '../shop3d/frame.js';
-import * as THREE from 'three';
+import * as THREE from 'three'; import { HJRenderer } from '../mark3d/mark.mjs';
 import { piece, die, upQ, starM, TEAM } from '../trip3d/board.js';
 import { seat as seatUI, norm, who, rows, whoPick, whoBind } from '../trip3d/seat.js';
 import { canTex } from '../escape3d/core3d.js';
@@ -49,7 +49,7 @@ const fr = []; let q3 = 0; function size() { const w = view.clientWidth, h = vie
 /* o: bg 배경색, sun [x,y,z], area 그림자 넓이, build() 장면 만들기, home() 첫 화면, step(t,dt), down(e), over(e)→bool, key(e), fonts [[글꼴, 글자]] */
 export async function boot(o) {
   try { await Promise.race([Promise.all((o.fonts || []).map(([f, t]) => document.fonts.load('700 60px ' + f, t))), new Promise(r => setTimeout(r, 3000))]) } catch (e) {}
-  R3 = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.NoToneMapping; const sc = S.scene = new THREE.Scene(); sc.background = new THREE.Color(o.bg); S.cam = new THREE.PerspectiveCamera(30, 1.6, .5, 160); const a = o.area || 18, hemi = new THREE.HemisphereLight(o.sky || 0xffffff, o.ground || 0xe0cdb4, o.hi || 1.75); sun = new THREE.DirectionalLight(o.sunc || 0xfff1dc, o.si || 1.75); sun.position.set(...(o.sun || [-10, 20, 12])); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -a, right: a, top: a, bottom: -a, far: 80 }); sun.shadow.bias = -.001; sun.shadow.normalBias = .04; sc.add(hemi, sun); Object.assign(S, { sun, hemi });
+  R3 = new HJRenderer({ canvas: cv, antialias: true }); R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.NoToneMapping; const sc = S.scene = new THREE.Scene(); sc.background = new THREE.Color(o.bg); S.cam = new THREE.PerspectiveCamera(30, 1.6, .5, 160); const a = o.area || 18, hemi = new THREE.HemisphereLight(o.sky || 0xffffff, o.ground || 0xe0cdb4, o.hi || 1.75); sun = new THREE.DirectionalLight(o.sunc || 0xfff1dc, o.si || 1.75); sun.position.set(...(o.sun || [-10, 20, 12])); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -a, right: a, top: a, bottom: -a, far: 80 }); sun.shadow.bias = -.001; sun.shadow.normalBias = .04; sc.add(hemi, sun); Object.assign(S, { sun, hemi });
   new MutationObserver(() => $('#shStage').classList.toggle('hm', !!panel.querySelector('.hm'))).observe(panel, { childList: true }); o.build(); size(); new ResizeObserver(size).observe(view); $('#shLoad').remove();
   cv.addEventListener('pointerdown', e => { ac(); o.down && o.down(e) }); cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') cv.style.cursor = o.over && o.over(e) ? 'pointer' : '' });
   document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !S.act || S.busy) return; const b = +e.key >= 1 && panel.querySelectorAll('[data-a=p]')[+e.key - 1]; if (b && !b.disabled) b.click(); else if (o.key) o.key(e) });

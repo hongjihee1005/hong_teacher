@@ -1281,27 +1281,29 @@ app('vote','tool','🗳️','투표 · 의견 모으기',b=>{
 app('dice','tool','🎲','주사위 · 룰렛 · 동전',b=>{
  let mode='d',n=1,ang=0,raf=0;const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
  const pips=v=>Array.from({length:9},(_,i)=>`<i class="${PIP[v].includes(i)?'d':''}"></i>`).join('');
- const ROT={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};let spin=0,tmo=0;
+ const ROT={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};let spin=0,tmo=0,bg=null;
+ /* 주사위·동전 판 배경 한 장(판 바탕 + 로고). 이 배경이 없으면 물건 크기(--hjk)가 0 — _build/mark3d/flat.src.js */
+ const kk=p=>p&&p.style.setProperty('--hjk',bg?bg.k():0),stage=el=>{const p=document.createElement('div');p.className='dstage';el.before(p);p.append(el);bg=HJFLAT.back(p,(x,w,h)=>{const g=x.createRadialGradient(w/2,h*.55,0,w/2,h*.55,Math.max(w,h)*.6);g.addColorStop(0,'rgba(120,140,170,.13)');g.addColorStop(1,'rgba(120,140,170,.05)');x.fillStyle=g;x.beginPath();if(x.roundRect)x.roundRect(0,0,w,h,20);else x.rect(0,0,w,h);x.fill()},'br',(w,h)=>Math.max(26,Math.min(48,Math.min(w,h)*.13)));kk(p)};
  const die=v=>{const [x,y]=ROT[v];return `<div class="d3" data-v="${v}"><div class="d3c" style="transform:rotateX(${x}deg) rotateY(${y}deg)">${[1,2,3,4,5,6].map(k=>`<i class="d3k f${k}"></i>`).join('')}${[1,2,3,4,5,6].map(k=>`<div class="d3f f${k}">${pips(k)}</div>`).join('')}</div></div>`};
  const draw=()=>{cancelAnimationFrame(raf);b.innerHTML=`<div class="tabs">${[['d','🎲 주사위'],['r','🎡 룰렛'],['c','🪙 동전']].map(([k,t])=>`<button class="btn ${mode===k?'on':''}" data-m="${k}" type="button">${t}</button>`).join('')}</div><div class="center" id="st"></div>`;
   $$('[data-m]',b).forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});const st=$('#st',b);
   if(mode==='d'){clearTimeout(tmo);st.innerHTML=`<div class="row c d3row" id="ds">${Array.from({length:n},()=>die(1+rnd(6))).join('')}</div><div class="big" id="sm"></div>
    <div class="row c"><button class="btn big pri" id="go" type="button">🎲 굴리기</button>${[1,2,3].map(k=>`<button class="btn ${n===k?'on':''}" data-n="${k}" type="button">${k}개</button>`).join('')}</div>`;
-   $$('[data-n]',st).forEach(x=>x.onclick=()=>{n=+x.dataset.n;draw()});
-   $('#go',st).onclick=()=>{const v=Array.from({length:n},()=>1+rnd(6));spin++;clearTimeout(tmo);$('#sm',st).textContent='';
+   stage($('#ds',st));$$('[data-n]',st).forEach(x=>x.onclick=()=>{n=+x.dataset.n;draw()});
+   $('#go',st).onclick=()=>{const v=Array.from({length:n},()=>1+rnd(6));spin++;clearTimeout(tmo);kk($('.dstage',st));$('#sm',st).textContent='';
     $$('.d3',st).forEach((d,i)=>{const [x,y]=ROT[v[i]],c=$('.d3c',d);d.dataset.v=v[i];d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');
      c.style.transform=`rotateX(${x+360*(spin*2+rnd(2))}deg) rotateY(${y+360*(spin*2+rnd(2))}deg) rotateZ(${360*(spin%2)}deg)`});
     beep([[300,.05],[0,.05],[400,.05],[0,.05],[600,.1]],.12);
     tmo=setTimeout(()=>{if(!st.isConnected)return;$('#sm',st).textContent=n>1?'합: '+v.reduce((a,c)=>a+c,0):v[0]+'!'},1150)}}
   else if(mode==='c'){clearTimeout(tmo);st.innerHTML=`<div class="c3" id="cn"><div class="c3c">${[-3,-2,-1,0,1,2,3].map(z=>`<i class="c3e" style="--z:${z}"></i>`).join('')}<div class="c3f">앞</div><div class="c3f bk">뒤</div></div></div><div class="big" id="cr"></div><button class="btn big pri" id="go" type="button">🪙 던지기</button>`;
-   $('#go',st).onclick=()=>{const c=$('#cn',st),v=rnd(2);spin++;clearTimeout(tmo);$('#cr',st).textContent='';c.classList.remove('toss');void c.offsetWidth;c.classList.add('toss');
+   stage($('#cn',st));$('#go',st).onclick=()=>{const c=$('#cn',st),v=rnd(2);kk($('.dstage',st));spin++;clearTimeout(tmo);$('#cr',st).textContent='';c.classList.remove('toss');void c.offsetWidth;c.classList.add('toss');
     $('.c3c',c).style.transform=`rotateX(${360*(spin*5)+(v?0:180)}deg)`;beep([[700,.04],[0,.06],[900,.04]],.1);
     tmo=setTimeout(()=>{if(!st.isConnected)return;$('#cr',st).textContent=v?'앞면이 나왔어요!':'뒷면이 나왔어요!';beep([[520,.08]],.1)},1300)}}
   else{const items=lines(DB.roulette);st.innerHTML=`<div class="rl"><canvas id="wh" width="900" height="900"></canvas><div class="rl-pin" id="pin"></div><button class="rl-hub" id="hub" type="button">GO</button></div>
    <div class="rl-res" id="rr"></div><div class="row c"><button class="btn big pri" id="go" type="button">🎡 돌리기</button><button class="btn" id="e" type="button">✏️ 칸 바꾸기</button></div>`;
    const cv=$('#wh',st),x=cv.getContext('2d'),k=Math.max(1,items.length),W=2*Math.PI/k,C=450,R=400,NB=24;let busy=0,lit=0;
    const fs=k<=6?44:k<=8?40:k<=10?34:k<=12?30:26;
-   const paint=(hi=-1)=>{x.clearRect(0,0,900,900);
+   const paint=(hi=-1)=>{x.clearRect(0,0,900,900);if(!HJFLAT.draw(x,812,812,84,()=>st.isConnected&&!busy&&paint(hi)))return;
     x.beginPath();x.arc(C,C,446,0,7);const rim=x.createLinearGradient(0,0,0,900);rim.addColorStop(0,'#4a5160');rim.addColorStop(1,'#22262e');x.fillStyle=rim;x.fill();
     for(let i=0;i<k;i++){const a0=ang+i*W-Math.PI/2,a1=a0+W,dim=hi>=0&&hi!==i;x.beginPath();x.moveTo(C,C);x.arc(C,C,R,a0,a1);x.closePath();
      const g=x.createRadialGradient(C,C,40,C,C,R);g.addColorStop(0,'#fff');g.addColorStop(.25,PAL7[i%7]);g.addColorStop(1,PAL7[i%7]);if(dim){x.fillStyle='#f1f3f5';x.fill()}x.fillStyle=g;x.globalAlpha=dim?.3:1;x.fill();

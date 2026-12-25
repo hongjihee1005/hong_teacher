@@ -6,6 +6,7 @@
   ③ 낱말 상자: 양쪽 맞춤 때문에 낱말 사이가 옆으로 늘어지던 것 → 왼쪽 맞춤, 낱말 안에서는 줄이 갈리지 않게(묶음 빈칸)
   ④ 쪽 나누기: 한 차시가 한 쪽에 들어가면 한 쪽, 아니면 두 쪽.
      쪽은 단계(① ② …) 사이에서만 나누고, 표는 쪽 중간에서 나뉘지 않게 함.
+  ⑤ 차시마다 머리 표의 '기본형·도전형' 칸에 선생님 로고(5.3 mm)를 넣음(2026-12-25)
      (이 환경에는 한글 프로그램이 없어 표·그림·글줄 높이를 계산해 나눕니다 — 어림값)
 
 쓰는 법
@@ -322,6 +323,44 @@ def paginate(sec, est, report=None):
     return sec
 
 
+# ---------------------------------------------------------------- 선생님 로고(2026-12-25)
+LOGO_ID = 'BIN9001'
+LOGO_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'logo', 'logo110.png')
+LOGO_HU = 1500                  # 5.3 mm — 차시마다 머리 표의 '기본형·도전형' 칸 안(칸 높이 12.7 mm)이라 쪽이 밀리지 않음
+
+
+def _logo_pic(pid):
+    w = LOGO_HU
+    return ('<hp:pic textWrap="SQUARE" textFlow="BOTH_SIDES" reverse="0" id="%d" zOrder="0" numberingType="PICTURE" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="%d">'
+            '<hp:offset x="0" y="0"/><hp:orgSz width="{w}" height="{w}"/><hp:curSz width="{w}" height="{w}"/><hp:flip horizontal="0" vertical="0"/>'
+            '<hp:rotationInfo angle="0" centerX="{c}" centerY="{c}" rotateimage="1"/><hp:renderingInfo>'
+            '<hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/></hp:renderingInfo>'
+            '<hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="{w}" y="0"/><hc:pt2 x="{w}" y="{w}"/><hc:pt3 x="0" y="{w}"/></hp:imgRect><hp:imgClip left="0" right="{w}" top="0" bottom="{w}"/>'
+            '<hp:inMargin left="0" right="0" top="0" bottom="0"/><hp:imgDim dimwidth="{w}" dimheight="{w}"/><hc:img binaryItemIDRef="%s" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/><hp:effects/>'
+            '<hp:sz width="{w}" widthRelTo="ABSOLUTE" height="{w}" heightRelTo="ABSOLUTE" protect="0"/>'
+            '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+            '<hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:shapeComment/></hp:pic>').replace('{w}', str(w)).replace('{c}', str(w // 2)) % (pid, pid, LOGO_ID)
+
+
+def add_logo(sec):
+    """차시마다 머리 표(2줄 4칸, '이름 (' 칸이 있는 표)의 첫 줄 넷째 칸 글자 앞에 로고 하나."""
+    out, pos, n = [], 0, 0
+    for m in re.finditer(r'<hp:tbl [^>]*rowCnt="2" colCnt="4".*?</hp:tbl>', sec, re.S):
+        t = m.group(0)
+        if '이름 (' not in t or LOGO_ID in t:
+            continue
+        k = t.find('<hp:cellAddr colAddr="3" rowAddr="0"/>')
+        a = t.rfind('<hp:run ', 0, k)
+        r = re.match(r'<hp:run charPrIDRef="\d+">(?=<hp:t>)', t[a:]) if k > 0 and a > 0 else None
+        if not r:
+            continue
+        b = a + r.end()
+        x = re.match(r'<hp:t>', t[b:])
+        out += [sec[pos:m.start()], t[:b], _logo_pic(_fresh_id(sec)), '<hp:t> ', t[b + x.end():]]
+        pos = m.end(); n += 1
+    return ''.join(out) + sec[pos:], n
+
+
 def fix_file(path, report=False):
     z = zipfile.ZipFile(path)
     names = z.namelist()
@@ -342,6 +381,21 @@ def fix_file(path, report=False):
     sec = paginate(sec, Est(header), rep)
     if report:
         return rep
+    sec, nl = add_logo(sec)
+    if nl or LOGO_ID in sec:
+        n = 'BinData/%s.png' % LOGO_ID
+        with open(LOGO_PNG, 'rb') as f:
+            data[n] = f.read()
+        if n not in names:
+            zi = zipfile.ZipInfo(n, infos['Contents/section0.xml'].date_time)
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            infos[n] = zi
+            names.insert(names.index('Contents/section0.xml') + 1, n)
+        if 'id="%s"' % LOGO_ID not in hpf:
+            hpf = hpf.replace('</opf:manifest>', '<opf:item id="%s" href="%s" media-type="image/png" isEmbeded="1"/></opf:manifest>' % (LOGO_ID, n), 1)
+        if '<hh:binDataList' in header and 'BinData="%s.png"' % LOGO_ID not in header:
+            i = max([int(x) for x in re.findall(r'<hh:binItem id="(\d+)"', header)] or [-1]) + 1
+            header = header.replace('</hh:binDataList>', '<hh:binItem id="%d" Type="Embedding" BinData="%s.png" Format="png"/></hh:binDataList>' % (i, LOGO_ID), 1)
     # 쓰지 않는 그림 빼기
     used = set(re.findall(r'binaryItemIDRef="(BIN\d+)"', sec))
     for b in sorted(ruler_ids - used):

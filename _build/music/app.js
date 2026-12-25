@@ -1711,8 +1711,9 @@
   var R = null;
   function rend() {
     if (R) return R;
-    try { R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' }) } catch (e) { return null }
+    try { R = new T.HJRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' }) } catch (e) { return null }
     if (!R.getContext()) { R = null; return null }
+    R.hjReady = function () { LIVE.forEach(function (st) { st.dirty = true; kick(st) }) };
     R.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R = null; LIVE.forEach(function (st) { st.dirty = true }) });
     return R;
   }
@@ -1783,7 +1784,7 @@
     if (!st.dirty) return;
     var r = rend(); if (!r || !st.w) return;
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(st.w, st.h, false);
-    st.g.rotation.set(st.rx, st.ry, 0); r.render(st.sc, st.cam); st.dirty = false;
+    st.g.rotation.set(st.rx, st.ry, 0); r.hjFix = { w: st.w, h: st.h, at: 'tl' }; r.render(st.sc, st.cam); st.dirty = false;
     st.c2.clearRect(0, 0, st.cv.width, st.cv.height); st.c2.drawImage(r.domElement, 0, 0, st.cv.width, st.cv.height);
     st.g.updateMatrixWorld();
     st.tags.forEach(function (t) {

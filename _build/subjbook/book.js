@@ -19,10 +19,12 @@ const FL=['읽고 생각 쓰기','빈칸에 낱말 쓰기','따라 쓰기','그�
 const cnt=()=>{const k=KD[P.k],n=P.n[P.k];return k.c.includes(n)?n:k.df||k.c[0]};
 /* ---- 글 ---- */
 const nb=t=>String(t).replace(/\bI (?=[a-z])/g,'I\u00a0').replace(/ ([÷×]) /g,'\u00a0$1\u00a0').replace(/(^| )(꼭|안|못|잘|더|또|한|두|세|내) (?=[가-힣])/g,'$1$2\u00a0').replace(/ (?=(?:줘|줄|준|주세요|봐|볼|보는|돼|수 |적 없|때|것|안에|뒤에|번 )(?![가-힣]*[을를] ))/g,'\u00a0');
-const wrap=(t,w,z)=>{const o=[''];for(const x of nb(t).split(' ')){const k=o.length-1,n=o[k]?o[k]+' '+x:x;if(o[k]&&tw(n,z)>w)o.push(x);else o[k]=n}return o};
+/* 문장 첫 줄 들여쓰기(두 칸 = 한 글자 너비) : 맨 앞에 IN을 붙여 재고, 그릴 때는 떼고 한 글자만큼 오른쪽에서 시작 */
+const IN='\uE002',ind=r=>{r.l=[r.l[0].slice(1),...r.l.slice(1)];return r};
+const wrap=(t,w,z)=>{const o=[''];for(const x of (t[0]===IN?IN+nb(t.slice(1)):nb(t)).split(' ')){const k=o.length-1,n=o[k]?o[k]+' '+x:x;if(o[k]&&tw(n,z)>w)o.push(x);else o[k]=n}return o};
 const T=(x,y,t,z,f,a='middle',b=700,e='')=>`<text x="${F(x)}" y="${F(y)}" font-size="${F(z)}" font-weight="${b}" fill="${f}" text-anchor="${a}" ${e}>${esc(t).replace(/\uE001+/g,m=>`<tspan font-size="${F(z*BX)}" font-weight="400" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" fill="#5B6E88">${'□'.repeat(m.length)}</tspan>`)}</text>`;
 /* 빈칸 : 낱말을 글자마다 네모 한 칸(\uE001)으로. 한 글자 낱말은 처음 나온 곳만, 숫자는 다른 수의 일부가 아닐 때만 */
-const BX=1.45,tw=(t,z)=>{const q=String(t),n=(q.match(/\uE001/g)||[]).length;return H.tw(q.replace(/\uE001/g,''),z)+n*z*BX},CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const BX=1.45,tw=(t,z)=>{const s=String(t),d=s[0]===IN?z:0,q=d?s.slice(1):s,n=(q.match(/\uE001/g)||[]).length;return H.tw(q.replace(/\uE001/g,''),z)+n*z*BX+d},CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const box=w=>w.replace(/[^ ]/g,'\uE001'),rx=w=>new RegExp((/^[A-Za-z]/.test(w)?'(?<![A-Za-z])':/^[\d.]/.test(w)?'(?<![\\d.])':w.length<2?'(?<![가-힣])':'')+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/\d$/.test(w)?'(?![\\d.]\\d|\\d)':''),/^[A-Za-z]/.test(w)?'gi':'g');
 const blank=p=>{const o=p.t.replace(rx(p.w),box);return o===p.t?p.t.replace(p.w,box):o},qu=p=>fill()===1?p.u.replace(rx(p.w),/^[A-Za-z]/.test(p.w)?'_____':box):p.u;
 const hint=w=>/^[A-Za-z]/.test(w)?w.replace(/(\S)(\S*)/g,(m,a,b)=>a+'_'.repeat(Math.min(5,b.length))):[...w].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CH[Math.floor(k/588)]:c===' '?' ':'□'}).join('');
@@ -32,8 +34,11 @@ const even=(t,w,r)=>{for(let q=w*.94;q>w*.45&&r.l.length>1;q-=w*.04){const l=wra
 function fitT(t,w,h,max,lh){return even(t,w,fit0(t,w,h,max,lh))}
 function fit0(t,w,h,max,lh){let best=null;for(let z=max;z>2.4;z-=.2){const l=wrap(t,w,z);if(l.some(x=>tw(x,z)>w)||l.length*lh*z>h)continue;const r={z,l};if(!best)best=r;if(l.length<2||l[l.length-1].length>2)return r;if(best.z-z>1)break}return best||{z:2.4,l:wrap(t,w,2.4)}}
 const INK='#222B3D';
-const say=(t,x,y,w,h,max,f=K.d,lh=1.42,key='',an='')=>{const r=fitT(t,w,h,max,lh),y0=y+(h-r.l.length*lh*r.z)/2;let L=r.l.map(esc);if(key){const j=r.l.join(' ').replace(/\u00a0/g,' '),on=new Set();for(const m of j.matchAll(rx(key)))for(let k=0;k<key.length;k++)on.add(m.index+k);let at=0;L=r.l.map(q=>{let o='',st=0;[...q].forEach((c,k)=>{const h=on.has(at+k)?1:0;if(h!==st){o+=h?`<tspan fill="${K.m}" ${P.bw?'text-decoration="underline"':''}>`:'</tspan>';st=h}o+=esc(c)});at+=q.length+1;return o+(st?'</tspan>':'')})}
- return r.l.map((q,i)=>{const e=T(an?x:x+w/2,y0+(i+.5)*lh*r.z+r.z*.36,q,r.z,f,an||'middle');return key?e.replace(/>[\s\S]*(?=<\/text>$)/,()=>'>'+L[i]):e}).join('')};
+/* 본문 문장은 양쪽 정렬(an='both') : 줄을 칸 너비에 꽉 채우고 마지막 줄만 왼쪽. 낱말 사이가 가장 덜 벌어지는 글자 크기를 고르고, 그래도 한 글자 폭 넘게 벌어지는 문장(좁은 칸)은 왼쪽 정렬로 둠 */
+const fitJ=(t,w,h,max,lh)=>{t=IN+t;const a=fit0(t,w,h,max,lh);let b=a,m=1e9;for(let z=a.z;z>=Math.max(a.z*.78,Math.min(a.z,max*.65))&&z>2.4;z-=.1){const l=wrap(t,w,z);if(l.length*lh*z>h||l.some(x=>tw(x,z)>w))continue;const g=Math.max(0,...l.slice(0,-1).map(x=>(w-tw(x,z))/z/Math.max(1,x.split(/[ \u00a0]/).length-1))),c=g+(a.z-z)/a.z*2+(l.length>1&&tw(l[l.length-1],z)<w*.2?.6:0);if(c<m-.01){m=c;b={z,l,g}}}return ind(b.g>1?{...a,no:1}:b)};
+const JU=(q,z,w,last,no)=>{const n=q.split(/[ \u00a0]/).length-1;return last||no||!n?'':`textLength="${F(w)}" word-spacing="${F(Math.max(0,(w-tw(q,z))/n))}"`};
+const say=(t,x,y,w,h,max,f=K.d,lh=1.42,key='',an='')=>{const J=an==='both',r=(J?fitJ:fitT)(t,w,h,max,lh),y0=y+(h-r.l.length*lh*r.z)/2;if(J)an='start';let L=r.l.map(esc);if(key){const j=r.l.join(' ').replace(/\u00a0/g,' '),on=new Set();for(const m of j.matchAll(rx(key)))for(let k=0;k<key.length;k++)on.add(m.index+k);let at=0;L=r.l.map(q=>{let o='',st=0;[...q].forEach((c,k)=>{const h=on.has(at+k)?1:0;if(h!==st){o+=h?`<tspan fill="${K.m}" ${P.bw?'text-decoration="underline"':''}>`:'</tspan>';st=h}o+=esc(c)});at+=q.length+1;return o+(st?'</tspan>':'')})}
+ return r.l.map((q,i)=>{const e=T(an?x+(J&&!i?r.z:0):x+w/2,y0+(i+.5)*lh*r.z+r.z*.36,q,r.z,f,an||'middle',700,J?JU(q,r.z,i?w:w-r.z,i===r.l.length-1,r.no):'');return key?e.replace(/>[\s\S]*(?=<\/text>$)/,()=>'>'+L[i]):e}).join('')};
 const cap=(t,x,y,w,h,z,c='#4A5568')=>{const r=fitT(t,w,h,z,1.25),y0=y+(h-r.l.length*1.25*r.z)/2;return r.l.map((s,i)=>T(x,y0+(i+.5)*1.25*r.z+r.z*.36,s,r.z,c,'start')).join('')};
 const R=(x,y,w,h,r,f,a='')=>`<rect x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" rx="${r}" fill="${f}" ${a}/>`;
 const ln=(x,y,w,c='#9AA6B6')=>`<path d="M${F(x)} ${F(y)}h${F(w)}" stroke="${c}" stroke-width=".35"/>`;
@@ -41,14 +46,14 @@ const ln=(x,y,w,c='#9AA6B6')=>`<path d="M${F(x)} ${F(y)}h${F(w)}" stroke="${c}" 
 const four=(x,y,w,g)=>[3,2,1,0].map(i=>`<path d="M${F(x)} ${F(y-i*g)}h${F(w)}" stroke="${i===1?(P.bw?'#5B6E88':K.m):'#AEB8C6'}" stroke-width="${i===1?.4:.25}" ${i===2?'stroke-dasharray="1.200 1"':''}/>`).join(''),wl=(x,y,w,room,c)=>en()?four(x,y,w,Math.min(3.400,room*.25)):ln(x,y,w,c);
 const lines=(x,y,w,h,g)=>{if(en()){const n=Math.max(1,Math.floor(h/(g*1.08))),s=h/n;return Array.from({length:n},(_,i)=>wl(x,y+s*(i+1),w,s)).join('')}const n=Math.max(1,Math.floor(h/g)),s=h/n;return Array.from({length:n},(_,i)=>ln(x,y+s*(i+1),w)).join('')};
 /* 흐린 글씨 위에 따라 쓰기 : 글줄마다 밑줄 */
-const trace=(t,x,y,w,h,max)=>{const lh=1.78,r=fitT(t,w,h,max,lh),n=Math.max(r.l.length,Math.min(r.l.length*2,Math.floor(h/(r.z*1.6)))),g=Math.min(h/n,r.z*2),y0=y+(h-g*n)/2;return Array.from({length:n},(_,i)=>(en()?four(x,y0+g*(i+1)-g*.3+r.z*.36,w,r.z*.36):ln(x,y0+g*(i+1)-g*.06,w,'#C3CCD8'))+(r.l[i]?T(x+w/2,y0+g*(i+1)-g*.3,r.l[i],r.z,'#A9B4C3','middle',400):'')).join('')};
+const trace=(t,x,y,w,h,max)=>{const lh=1.78,r=fitJ(t,w,h,max,lh),n=Math.max(r.l.length,Math.min(r.l.length*2,Math.floor(h/(r.z*1.6)))),g=Math.min(h/n,r.z*2),y0=y+(h-g*n)/2;return Array.from({length:n},(_,i)=>(en()?four(x,y0+g*(i+1)-g*.3+r.z*.36,w,r.z*.36):ln(x,y0+g*(i+1)-g*.06,w,'#C3CCD8'))+(r.l[i]?T(i?x:x+r.z,y0+g*(i+1)-g*.3,r.l[i],r.z,'#A9B4C3','start',400,JU(r.l[i],r.z,i?w:w-r.z,i===r.l.length-1,r.no)):'')).join('')};
 /* 물음 칸 */
 const note=(x,y,w,h)=>R(x,y,w,h,Math.min(rad(),3),P.bw?'#fff':K.b,`stroke="${P.bw?'#3A4456':K.m}" stroke-width=".45"`);
 /* 항공 우편 무늬 */
 const air=(x,y,w,t)=>{let a='',b='';const n=Math.round(w/(t*3.2)),q=w/n;for(let i=0;i<n;i++){const d=`M${F(x+i*q+t*.5)} ${F(y)}h${F(q*.55)}l${F(-t*.5)} ${F(t)}h${F(-q*.55)}z`;i%2?b+=d:a+=d}return`<path d="${a}" fill="${P.bw?'#3A4456':K.m}"/><path d="${b}" fill="${P.bw?'#C3CCD8':K.s}"/>`};
 const think=(u,x,y,w,h,z,n=1)=>{const p=z*.85,q=Math.min(z,z*(w-p*2-0)/tw(u,z)),a=y+z*1.75,g=(h-(a-y)-z*.75)/n;return note(x,y,w,h)+T(x+p,y+z*1.42,u,q,P.bw?INK:K.d,'start')+Array.from({length:n},(_,i)=>wl(x+p,a+g*(i+1),w-p*2,g*1.05,'#8290A3')).join('')};
 /* 문장(위)과 물음 칸(아래) */
-const word=(p,x,y,w,h,max,g)=>{const f=fill();if(!p||f>2)return lines(x+1,y,w-2,h-1,g);if(f===2)return trace(p.t,x+1,y,w-2,h,max);const t=f?blank(p):p.t,lh=f?1.6:1.42,k=f?'':p.w;if(P.k==='glue'||cls())return say(t,x,y,w,h,max,INK,lh,k);const q=P.k==='acc'?14.5:17;return say(t,x+1,y,w-2,h-q-1.2,max,INK,lh,k)+think(qu(p),x,y+h-q,w,q,P.k==='acc'?3.9:4.3)};
+const word=(p,x,y,w,h,max,g)=>{const f=fill();if(!p||f>2)return lines(x+1,y,w-2,h-1,g);if(f===2)return trace(p.t,x,y,w,h,max);const t=f?blank(p):p.t,lh=f?1.6:1.42,k=f?'':p.w;if(P.k==='glue'||cls())return say(t,x,y,w,h,max,INK,lh,k,'both');const q=P.k==='acc'?14.5:17;return say(t,x,y,w,h-q-1.2,max,INK,lh,k,'both')+think(qu(p),x,y+h-q,w,q,P.k==='acc'?3.9:4.3)};
 /* ---- 그림 : 색칠용은 색이 달라지는 곳만 선으로(교실 포스터와 같은 방법) ---- */
 let pid=0,jobs=[];const RAW=new Map(),LINE=new Map();
 /* 빈칸 활동에서는 그림 속 글자에 답이 있으면 네모로 가림 */
@@ -111,7 +116,7 @@ const grid4=(x,y,w,h,g,e='')=>{let d='';for(let i=x+g;i<x+w-.4;i+=g)d+=`M${F(i)}
 /* 짜임은 둘뿐 — 쓰는 쪽은 그림(크게) · 문장 · 제목 줄 · 칸이 언제나 같은 자리, 넓게 그리는 쪽(d·g)은 작은 그림 옆에 문장을 두고 칸을 크게. 세 가지·차례·생각은 가로줄에 씀(그리는 활동만 세로 칸) */
 const act=(p,x,y,w,h,u)=>{const[k,q,lab]=p.act,edge=P.bw?'#3A4456':K.m,dk=P.bw?INK:K.d,rr=Math.min(rad(),3)*u,g=1.8*u,sw=F(.42*u),big=k==='d'||k==='g',drw=/그려|그리/.test(q);
  const W=big?32*u:Math.min(w,(h-47.5*u)*16/9),ph=W*9/16,sy=y+ph+.8*u,Y=big?y+25*u:sy+16.600*u,B=Y+6.800*u,H=y+h-B;
- const hd=pic(p,big?x:x+(w-W)/2,big?y+2.800*u:y,W,Math.min(rad(),W/9))+(big?say(p.t,x+W+3*u,y,w-W-3*u,23.600*u,4.900*u,INK,1.34,p.w,'start'):say(p.t,x,sy,w,15.800*u,5.450*u,INK,1.38,p.w));
+ const hd=pic(p,big?x:x+(w-W)/2,big?y+2.800*u:y,W,Math.min(rad(),W/9))+(big?say(p.t,x+W+3*u,y,w-W-3*u,23.600*u,4.900*u,INK,1.34,p.w,'both'):say(p.t,x,sy,w,15.800*u,5.450*u,INK,1.38,p.w,'both'));
  const z0=Math.min(4.400*u,4.400*u*w/tw(q,4.400*u)),tt=T(x,Y+4.500*u,q,z0,dk,'start');
  const bx=(X,Y,W,H,f='#fff')=>R(X,Y,W,H,rr,f,`stroke="${edge}" stroke-width="${sw}"`),hl=(X,Y,W,c=edge)=>`<path d="M${F(X)} ${F(Y)}h${F(W)}" stroke="${c}" stroke-width="${F(.3*u)}"/>`,lns=(X,Y,W,H,n)=>Array.from({length:n},(_,i)=>wl(X,Y+H/n*(i+1)-1.800*u,W,Math.min(H/n,9*u))).join('');
  /* 이름표가 달린 세로 칸 */
@@ -150,11 +155,11 @@ const PG={
   p:(w,h,p,n)=>R(0,0,w,h,0,K.b)+PG.acc.road(w,h)+R(3,3,w-6,81.500,Math.min(rad(),4),'#fff',P.bw?K.st:'')+top(p,n,5.500,4.700,w-11,.92)+(fill()===5&&p?act(p,5.500,14.800,w-11,68,.9):art(p,8,15.300,w-16,rad())+word(p,5.500,47.300,w-11,35.500,6,8.600)),
   b:(w,h)=>R(0,0,w,h,0,K.b)+PG.acc.road(w,h)+T(w/2,9.500,KEEP,4.300,P.bw?INK:K.d)+three(5,12,w-10,11)+T(w/2,31.500,SAY,4.300,P.bw?INK:K.d)+area(5,34,w-10,20,2)+T(w/2,61,STAR,3.900,P.bw?INK:K.d)+stars(w/2,67.500,9,3.500)+T(6,79,WHO,3.900,P.bw?INK:K.d,'start')+ln(29,80,w-35,K.m)},
  glue:{c:(w,h)=>R(0,0,w,h,0,K.b)+deco(w,h)+front(14,16,w-28,54,20,15,78,w-30)+R(22,158,w-44,36,Math.min(rad()*2,8),'#fff',P.bw?K.st:'')+nm(31,171,w-62,8),
-  p:(w,h,p,n)=>fill()===5&&p?top(p,n,10,8,w-20,1.75)+act(p,10,28.500,w-20,172,2):top(p,n,10,8,w-20,1.75)+art(p,10,29.200,w-20,rad()*1.5)+word(p,14,105,w-28,43,13,14)+think(p?qu(p):'어디에서 찾았나요?',10,152,w-20,48,7,2),
+  p:(w,h,p,n)=>fill()===5&&p?top(p,n,10,8,w-20,1.75)+act(p,10,28.500,w-20,172,2):top(p,n,10,8,w-20,1.75)+art(p,10,29.200,w-20,rad()*1.5)+word(p,10,105,w-20,43,13,14)+think(p?qu(p):'어디에서 찾았나요?',10,152,w-20,48,7,2),
   b:(w,h)=>R(0,0,w,h,0,K.b)+deco(w,h)+T(w/2,20,KEEP,8,P.bw?INK:K.d)+three(14,26,w-28,21,1.6)+T(w/2,61,SAY,8,P.bw?INK:K.d)+area(14,66,w-28,38,2)+T(w/2,118,'더 알고 싶은 것',8,P.bw?INK:K.d)+area(14,123,w-28,22,1)+R(14,150,w-28,43,Math.min(rad()*2,8),'#fff',P.bw?K.st:'')+T(w/2,160,STAR,7,P.bw?INK:K.d)+stars(w/2,170.500,17,6)+T(20,185.500,WHO,6.500,P.bw?INK:K.d,'start')+ln(59,187,w-79,K.m)+T(w/2,199,wrt,3.200,'#5A6676','middle',400,`paint-order="stroke" stroke="${K.b}" stroke-width="1"`)}
 };
 /* 모양 책 : 책가방과 집, 위쪽 구멍 하나로 묶음 */
-const SH={bag:{n:'책가방',d:'M19 22H31C31 9 36 3 45 3S59 9 59 22H71Q87 22 87 38V112Q87 127 72 127H18Q3 127 3 112V38Q3 22 19 22Z',hy:13,py:38,px:13,wy:76,wh:46,wx:12,ww:66},house:{n:'집',d:'M45 2L89 39H82V127H8V39H1Z',hy:14,py:41,px:13,wy:79.5,wh:44,wx:13,ww:64}};
+const SH={bag:{n:'책가방',d:'M19 22H31C31 9 36 3 45 3S59 9 59 22H71Q87 22 87 38V112Q87 127 72 127H18Q3 127 3 112V38Q3 22 19 22Z',hy:13,py:38,px:13,wy:76,wh:46,wx:13,ww:64},house:{n:'집',d:'M45 2L89 39H82V127H8V39H1Z',hy:14,py:41,px:13,wy:79.5,wh:44,wx:13,ww:64}};
 const S0=()=>SH[P.shp];
 const hull=(w,h)=>{const s=S0();return`<path d="${s.d}" fill="${K.b}" stroke="#6B7686" stroke-width=".45" stroke-linejoin="round"/><circle cx="45" cy="${s.hy}" r="3" fill="#fff" stroke="#6B7686" stroke-width=".45"/>`};
 PG.ring={
@@ -167,7 +172,7 @@ PG.cls={
  c:(w,h)=>{const U=units(),n=U.length,ink=P.bw?INK:K.d,box=R(20,178,w-40,20,Math.min(rad()*2,8),'#fff',P.bw?K.st:'')+T(27,190,`${P.g}학년`,5.400,ink,'start')+ln(41.500,191.300,12,K.m)+T(55.500,190,'반 친구들이 함께 만들었어요',5.400,ink,'start');if(n<2)return R(0,0,w,h,0,K.b)+deco(w,h)+front(17,16,w-31,54,19,18,84,w-33)+box;
   const one=n<3,W=one?88:56,H0=W*9/16,g=6,rows=one?n:Math.ceil(n/2),gh=rows*H0+(rows-1)*g,t0=Math.max(14,(174-gh-50)/2),y0=t0+50;return R(0,0,w,h,0,K.b)+deco(w,h)+T(w/2,t0+8,tag(),8,P.bw?'#4A5568':K.m)+say(ttl(),17,t0+12,w-31,30,18,ink,1.22)+U.map((u,i)=>{const last=!one&&n%2&&i===n-1,x=one||last?(w-W)/2:w/2-W-g/2+(i%2)*(W+g),y=y0+(one?i:i>>1)*(H0+g);return R(x-1.200,y-1.200,W+2.400,H0+2.400,rad(),'#fff')+pic({a:u.cv,id:u.id,i:1},x,y,W,Math.max(0,rad()-1))}).join('')+box},
  i:(w,h)=>{const n=B.length,k=Math.ceil(n/2),g=Math.min(12,160/k),ink=P.bw?INK:K.d,z=Math.min(6,g*.6);return T(17,24,'차례',11,ink,'start')+T(w-9,24,'맡은 사람의 이름을 써요',5,'#4A5568','end',400)+rule(17,29,w-26,1.75)+B.map((p,i)=>{const x=17+(i<k?0:63),y=38+(i%k)*g+g*.4,t=p?p.w:'',q=Math.min(z,z*29/tw(t,z));return T(x+6,y,i+1,z*.86,P.bw?'#4A5568':K.m,'end')+T(x+8.500,y,t,q,ink,'start')+ln(x+39,y+1,20.500)}).join('')},
- p:(w,h,p,n)=>top(p,n,17,8,w-26,1.75)+(fill()===5&&p?act(p,17,28.500,w-26,162,1.9):art(p,17,29.200,w-26,rad()*1.5)+word(p,19,102,w-30,41,13,14)+think(p?qu(p):'어디에서 찾았나요?',17,147,w-26,43,7,2))+T(17,202,'만든 사람',5.600,P.bw?INK:K.d,'start')+ln(43,203,42,K.m)+T(w-9,202,p&&term1()?p.un:'',4.200,'#4A5568','end',400),
+ p:(w,h,p,n)=>top(p,n,17,8,w-26,1.75)+(fill()===5&&p?act(p,17,28.500,w-26,162,1.9):art(p,17,29.200,w-26,rad()*1.5)+word(p,17,102,w-26,41,13,14)+think(p?qu(p):'어디에서 찾았나요?',17,147,w-26,43,7,2))+T(17,202,'만든 사람',5.600,P.bw?INK:K.d,'start')+ln(43,203,42,K.m)+T(w-9,202,p&&term1()?p.un:'',4.200,'#4A5568','end',400),
  b:(w,h)=>{const c=P.bw?INK:K.d;let l='';for(let i=0;i<12;i++){const x=23+(i%2)*56,y=133+(i>>1)*10.500;l+=ln(x,y,50,'#8290A3')}return R(0,0,w,h,0,K.b)+deco(w,h)+T(w/2+4,22,'함께 읽고 새롭게 알게 된 것',8,c)+area(17,28,w-26,42,3)+T(w/2+4,84,'우리 반 책을 자랑해요',8,c)+area(17,90,w-26,22,1)+R(17,117,w-26,76,Math.min(rad(),6),'#fff',P.bw?K.st:'')+T(23,125.500,'돌려 읽은 사람',5.800,c,'start')+l+T(w/2+4,199,wrt,3.200,'#5A6676','middle',400,`paint-order="stroke" stroke="${K.b}" stroke-width="1"`)}
 };
 const pages=()=>[['c'],...(cls()?[['i']]:[]),...B.map((p,i)=>['p',p,i+1]),['b']];
