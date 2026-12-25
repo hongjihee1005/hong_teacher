@@ -1,7 +1,9 @@
 /* 3D 놀이 공용 틀(window.K): 장면·카메라·누르기·움직임·소리·저장·창. 게임은 games/<이름>/game.js */
 var K = (function () {
   'use strict';
-  var T = THREE, $ = function (i) { return document.getElementById(i) }, K = {}, R, scene, cam, sun, hemi, cv, geo = {}, mats = {}, W = 1, H = 1;
+  var T = THREE; /* 색이 탁해지지 않는 톤(크로노스 PBR 뉴트럴) */
+  T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', 'vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; float x = min(color.r, min(color.g, color.b)); float o = x < 0.08 ? x - 6.25 * x * x : 0.04; color -= o; float p = max(color.r, max(color.g, color.b)); if (p < 0.76) return color; float d = 0.24; float n = 1.0 - d * d / (p + d - 0.76); color *= n / p; float g = 1.0 - 1.0 / (0.15 * (p - n) + 1.0); return mix(color, vec3(n), g); }');
+  var $ = function (i) { return document.getElementById(i) }, K = {}, R, scene, cam, sun, hemi, cv, geo = {}, mats = {}, W = 1, H = 1;
   K.rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   K.$ = $; K.V = function (x, y, z) { return new T.Vector3(x, y, z) };
   K.clamp = function (v, a, b) { return v < a ? a : v > b ? b : v };
@@ -12,7 +14,7 @@ var K = (function () {
   /* ---- 저장 ---- */
   K.db = function (key, d) { var o = {}; try { o = JSON.parse(localStorage.getItem(key)) || {} } catch (e) { } for (var k in d) if (o[k] === undefined) o[k] = d[k]; Object.defineProperty(o, 'save', { value: function () { try { localStorage.setItem(key, JSON.stringify(o)) } catch (e) { } } }); return o };
   /* ---- 재질·모양 ---- */
-  K.mat = function (c, o) { var k = c + JSON.stringify(o || 0); return mats[k] || (mats[k] = new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .78, metalness: 0 }, o))) };
+  K.mat = function (c, o) { var k = c + JSON.stringify(o || 0); return mats[k] || (mats[k] = new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .72, metalness: 0, envMapIntensity: .55 }, o))) };
   K.mesh = function (g, m, x, y, z) { var a = new T.Mesh(g, typeof m === 'string' ? K.mat(m) : m); a.position.set(x || 0, y || 0, z || 0); a.castShadow = a.receiveShadow = true; return a };
   function G(k, f) { return geo[k] || (geo[k] = f()) }
   K.box = function (w, h, d, m, x, y, z) { return K.mesh(G('b' + [w, h, d], function () { return new T.BoxGeometry(w, h, d) }), m, x, y, z) };
@@ -31,6 +33,39 @@ var K = (function () {
   K.tube = function (pts, r, m, n) { return K.mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), n || pts.length * 8, r, 10), m) };
   K.grp = function () { var g = new T.Group(), a = [].concat.apply([], arguments); a.forEach(function (o) { if (o) g.add(o) }); return g };
   K.rot = function (o, x, y, z) { o.rotation.set(x || 0, y || 0, z || 0); return o };
+  /* ---- 무늬(캔버스로 그린 재질): K.tex('wood', 바탕, 결, 가로 되풀이, 세로 되풀이) ---- */
+  var txs = {};
+  K.tex = function (k, a, b, rx, ry) {
+    var id = [k, a, b, rx, ry].join(); if (txs[id]) return txs[id]; var n = 512, c = document.createElement('canvas'); c.width = c.height = n; var x = c.getContext('2d'), r = K.rnd(k.length * 97 + 5), i, j; x.fillStyle = a; x.fillRect(0, 0, n, n);
+    function dots(m, s0, s1, al, col) { for (var q = 0; q < m; q++) { x.globalAlpha = al * (.4 + r() * .6); x.fillStyle = col || (r() < .5 ? b : '#fff'); var s = s0 + r() * (s1 - s0); x.beginPath(); x.ellipse(r() * n, r() * n, s, s * (.5 + r() * .5), r() * 3, 0, 7); x.fill() } x.globalAlpha = 1 }
+    function grain(y0, h, m) { for (var q = 0; q < m; q++) { var y = y0 + r() * h, w = 3 + r() * 7, f = r() * 6; x.globalAlpha = .1 + r() * .22; x.strokeStyle = b; x.lineWidth = .8 + r() * 1.8; x.beginPath(); for (var u = 0; u <= n; u += 16) x.lineTo(u, Math.min(y0 + h, y + Math.sin(u / n * 6.283 * (1 + (q % 2)) + f) * w)); x.stroke() } x.globalAlpha = 1 }
+    if (k === 'wood') grain(0, n, 46);
+    if (k === 'plank') for (i = 0; i < 4; i++) { x.globalAlpha = .05 + r() * .12; x.fillStyle = r() < .5 ? b : '#fff'; x.fillRect(0, i * 128, n, 128); x.globalAlpha = 1; grain(i * 128 + 4, 120, 13); x.fillStyle = b; x.globalAlpha = .7; x.fillRect(0, i * 128, n, 3); x.fillRect([90, 350, 210, 440][i], i * 128, 3, 128); x.globalAlpha = 1 }
+    if (k === 'sand') { dots(2600, .7, 2, .3); dots(60, 18, 60, .05) }
+    if (k === 'grass') { dots(50, 26, 80, .1); for (i = 0; i < 900; i++) { var gx = r() * n, gy = r() * n; x.globalAlpha = .25 + r() * .3; x.strokeStyle = r() < .6 ? b : '#EAF7B8'; x.lineWidth = 2; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx + (r() - .5) * 8, gy - 6 - r() * 8); x.stroke() } }
+    if (k === 'water') for (i = 0; i < 70; i++) { gx = r() * n; gy = r() * n; var wl = 24 + r() * 60; x.globalAlpha = .12 + r() * .25; x.strokeStyle = r() < .6 ? '#fff' : b; x.lineWidth = 2 + r() * 2; x.lineCap = 'round'; for (j = -1; j < 2; j++) { x.beginPath(); x.moveTo(gx + j * n, gy); x.quadraticCurveTo(gx + wl / 2 + j * n, gy - 9, gx + wl + j * n, gy); x.stroke() } }
+    if (k === 'wall') { dots(700, 1, 3, .1); dots(30, 30, 90, .05) }
+    if (k === 'cork') dots(2300, 1, 5, .32);
+    if (k === 'tile') { for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) { x.globalAlpha = r() * .1; x.fillStyle = b; x.fillRect(i * 128, j * 128, 128, 128) } x.globalAlpha = 1; x.strokeStyle = b; x.lineWidth = 5; for (i = 0; i <= 4; i++) { x.strokeRect(i * 128, -9, 0, n + 18); x.strokeRect(-9, i * 128, n + 18, 0) } dots(300, .6, 1.6, .12) }
+    if (k === 'brick') { x.fillStyle = b; x.fillRect(0, 0, n, n); for (j = 0; j < 8; j++) for (i = -1; i < 4; i++) { x.fillStyle = a; x.globalAlpha = .82 + r() * .18; x.beginPath(); x.roundRect(i * 128 + (j % 2) * 64 + 4, j * 64 + 4, 120, 56, 6); x.fill() } x.globalAlpha = 1; dots(500, .6, 2.4, .14) }
+    if (k === 'rock') { for (i = 0; i < 26; i++) { x.globalAlpha = .06 + r() * .14; x.fillStyle = r() < .6 ? b : '#fff'; var yy = r() * n; x.fillRect(0, yy, n, 3 + r() * 24) } dots(900, .8, 4, .2) }
+    if (k === 'metal') { for (i = 0; i < 260; i++) { x.globalAlpha = r() * .07; x.fillStyle = r() < .5 ? b : '#fff'; x.fillRect(0, r() * n, n, 1 + r() * 2) } x.globalAlpha = 1; x.strokeStyle = b; x.lineWidth = 4; x.strokeRect(2, 2, n - 4, n - 4); x.fillStyle = b; [[26, 26], [486, 26], [26, 486], [486, 486]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 7, 0, 7); x.fill() }) }
+    x.globalAlpha = 1; var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx || 1, ry || rx || 1); return txs[id] = t
+  };
+  K.tmat = function (k, a, b, rx, ry, o) { var id = 'T' + [k, a, b, rx, ry] + JSON.stringify(o || 0); return mats[id] || (mats[id] = new T.MeshStandardMaterial(Object.assign({ map: K.tex(k, a, b, rx, ry), roughness: .85, envMapIntensity: .4 }, o))) };
+  /* 바닥에 닿은 자리의 부드러운 그늘 */
+  var bl; K.blob = function (w, d, x, y, z, a) { if (!bl) { var c = document.createElement('canvas'); c.width = c.height = 128; var q = c.getContext('2d'), g = q.createRadialGradient(64, 64, 4, 64, 64, 63); g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(.5, 'rgba(0,0,0,.42)'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, 128, 128); bl = new T.CanvasTexture(c) } var m = new T.Mesh(G('p11', function () { return new T.PlaneGeometry(1, 1) }), new T.MeshBasicMaterial({ map: bl, transparent: true, opacity: a || .35, depthWrite: false, color: '#1a1208' })); m.rotation.x = -Math.PI / 2; m.scale.set(w, d || w, 1); m.position.set(x || 0, y || .01, z || 0); return m };
+  /* 물건을 작은 그림으로(단추에 씀): K.pic(물건, {w,h,az,pol,z}) → data URL */
+  K.pic = function (o, q) {
+    q = q || {}; var w = q.w || 220, h = q.h || 160, s = new T.Scene(), l = new T.DirectionalLight('#FFF4E0', 2.3), c = new T.PerspectiveCamera(24, w / h, .05, 200); l.position.set(-3, 6, 7); s.add(l, new T.HemisphereLight('#fff', '#C9B9A6', 1.15), o); s.environment = scene.environment; o.updateMatrixWorld(true);
+    var b = new T.Box3().setFromObject(o), ct = b.getCenter(K0(0, 0, 0)), az = q.az === undefined ? .5 : q.az, pol = q.pol || 1.15, n = K0(Math.sin(pol) * Math.sin(az), Math.cos(pol), Math.sin(pol) * Math.cos(az)), rt = K0(Math.cos(az), 0, -Math.sin(az)), up = n.clone().cross(rt), tn = Math.tan(12 * Math.PI / 180), d = .1, x0 = 9e9, x1 = -9e9, y0 = 9e9, y1 = -9e9, i, p, z;
+    var ps = []; o.traverse(function (e) { if (!e.isMesh || !e.visible || !e.geometry.attributes.position) return; var a = e.geometry.attributes.position, st = Math.max(1, a.count / 160 | 0), m = new T.Matrix4(); for (var c = 0; c < (e.isInstancedMesh ? e.count : 1); c++) { if (e.isInstancedMesh) { e.getMatrixAt(c, m); m.premultiply(e.matrixWorld) } else m.copy(e.matrixWorld); for (var v = 0; v < a.count; v += st) { p = K0(a.getX(v), a.getY(v), a.getZ(v)).applyMatrix4(m).sub(ct); ps.push([p.dot(rt), p.dot(up), p.dot(n)]) } } });
+    ps.forEach(function (e) { x0 = Math.min(x0, e[0]); x1 = Math.max(x1, e[0]); y0 = Math.min(y0, e[1]); y1 = Math.max(y1, e[1]) }); var mx = (x0 + x1) / 2, my = (y0 + y1) / 2; ps.forEach(function (e) { d = Math.max(d, e[2] + Math.abs(e[0] - mx) / (tn * w / h) * 1.06, e[2] + Math.abs(e[1] - my) / tn * 1.06) }); ct.addScaledVector(rt, mx).addScaledVector(up, my); c.near = d * .02; c.far = d * 6; c.updateProjectionMatrix(); c.position.copy(ct).addScaledVector(n, d); c.lookAt(ct);
+    var t = new T.WebGLRenderTarget(w, h, { samples: 4, colorSpace: T.SRGBColorSpace }), px = new Uint8Array(w * h * 4), a = new T.Color(), al = R.getClearAlpha(), sh = R.shadowMap.autoUpdate; R.getClearColor(a); R.shadowMap.autoUpdate = false; R.setRenderTarget(t); R.setClearColor('#000', 0); R.clear(); R.render(s, c); R.readRenderTargetPixels(t, 0, 0, w, h, px); R.setRenderTarget(null); R.setClearColor(a, al); R.shadowMap.autoUpdate = sh; t.dispose(); s.remove(o);
+    var e = document.createElement('canvas'); e.width = w; e.height = h; var x = e.getContext('2d'), im = x.createImageData(w, h); for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) { var f = ((h - 1 - j) * w + i) * 4, g = (j * w + i) * 4, u = px[f + 3], k = u ? Math.pow(255 / u, 1 / 2.2) : 0; for (var n = 0; n < 3; n++) im.data[g + n] = Math.min(255, px[f + n] * k); im.data[g + 3] = u } x.putImageData(im, 0, 0); return e.toDataURL()
+  };
+  /* 둘레 빛(반사): 하늘색에서 저절로 */
+  var pm, envs = {}; function envOf(a, b, k) { var id = a + b + k; if (!envs[id]) { pm = pm || new T.PMREMGenerator(R); var s = new T.Scene(), m = function (c, i) { return new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: 2 }) }, top = new T.Mesh(new T.SphereGeometry(20, 24, 12, 0, 7, 0, Math.PI / 2), m(a, .9)), bot = new T.Mesh(new T.SphereGeometry(20, 24, 12, 0, 7, Math.PI / 2, Math.PI / 2), m(b, .6)); s.add(top, bot);[[0, 14, 6, 9, 5], [-14, 7, 5, 4, 8], [13, 6, -7, 3, 7]].forEach(function (q) { var p = new T.Mesh(new T.PlaneGeometry(q[3], q[4]), m(k, 5)); p.position.set(q[0], q[1], q[2]); p.lookAt(0, 0, 0); s.add(p) }); envs[id] = pm.fromScene(s, .03).texture } return envs[id] }
   /* 글자판: 늘 카메라를 봄(sp) 또는 판(plane) */
   K.text = function (t, o) {
     o = o || {}; var c = document.createElement('canvas'), x = c.getContext('2d'), z = 72, f = (o.w || 700) + ' ' + z + 'px ' + (o.font || 'P3T,P3B,sans-serif'); x.font = f; var p = o.bg ? 30 : 12, w = Math.ceil(x.measureText(t).width) + p * 2, h = z * 1.36 + (o.bg ? 10 : 0); if (o.sq) w = Math.max(w, h); c.width = w; c.height = h; x.font = f;
@@ -46,7 +81,7 @@ var K = (function () {
   /* ---- 하늘·빛 ---- */
   K.sky = function (o) {
     var c = document.createElement('canvas'); c.width = 4; c.height = 256; var x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256); o.sky.forEach(function (s, i) { g.addColorStop(i / (o.sky.length - 1), s) }); x.fillStyle = g; x.fillRect(0, 0, 4, 256); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; if (scene.background && scene.background.dispose) scene.background.dispose(); scene.background = t;
-    K.fog = o.fog; scene.fog = o.fog ? new T.Fog(o.fog[0], o.fog[1], o.fog[2]) : null; hemi.color.set(o.hemi[0]); hemi.groundColor.set(o.hemi[1]); hemi.intensity = o.hemi[2]; sun.color.set(o.sun[0]); sun.intensity = o.sun[1]; sun.userData.d = K.V.apply(0, o.sun[2] || [6, 12, 8]); R.toneMappingExposure = o.exp || 1.08; K.shade(o.area || 14)
+    K.fog = o.fog; scene.fog = o.fog ? new T.Fog(o.fog[0], o.fog[1], o.fog[2]) : null; hemi.color.set(o.hemi[0]); hemi.groundColor.set(o.hemi[1]); hemi.intensity = o.hemi[2] * .72; sun.color.set(o.sun[0]); sun.intensity = o.sun[1]; sun.userData.d = K.V.apply(0, o.sun[2] || [6, 12, 8]); R.toneMappingExposure = o.exp || 1.05; scene.environment = envOf(o.hemi[0], o.hemi[1], o.sun[0]); K.shade(o.area || 14)
   };
   K.shade = function (a, at) { var c = sun.shadow.camera; c.left = c.bottom = -a; c.right = c.top = a; c.near = .5; c.far = a * 8; c.updateProjectionMatrix(); var p = at || K.V(0, 0, 0); sun.target.position.copy(p); sun.position.copy(sun.userData.d).normalize().multiplyScalar(a * 3.4).add(p) };
   /* ---- 카메라: 화면을 가린 판(data-in="l|r|t|b")을 뺀 자리에 맞춤 ---- */
@@ -131,7 +166,7 @@ var K = (function () {
     $('bHow').onclick = function () { S.tap(); K.dlg({ t: '안내', cls: 'how', h: $('how').innerHTML }) };
     function boot() {
       try {
-        R = new T.HJRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; pr = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(pr); K.R = R;
+        R = new T.HJRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = T.CustomToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; pr = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(pr); K.R = R;
         scene = K.scene = new T.Scene(); cam = K.camera = new T.PerspectiveCamera(o.fov || 32, 1, .1, 400); hemi = new T.HemisphereLight('#fff', '#999', 1); sun = K.sun = new T.DirectionalLight('#fff', 2); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; scene.add(hemi, sun, sun.target);
         spm = new T.InstancedMesh(new T.BoxGeometry(1, 1, .35), new T.MeshBasicMaterial({ toneMapped: false }), 160); spm.frustumCulled = false; spd.scale.setScalar(0); spd.updateMatrix(); for (var i = 0; i < 160; i++) { spm.setMatrixAt(i, spd.matrix); spm.setColorAt(i, spc.set('#fff')) } scene.add(spm);
         K.layout(); input(); addEventListener('resize', K.layout); o.init(); K.layout()
