@@ -235,6 +235,14 @@ grade1/ … grade6/
 - 사회 홍지희 버전(`sem1-hong`, `sem2-hong`)은 빌드 원본이 없어서 `grade3/social/_ex/apply.py`가 HTML의 수업 데이터(`const C`)에 예시를 넣고 화면 기능(`engine_ex.js`·`ex.css`, 표시 `hj-ex`)을 붙입니다. 문장은 `grade3/social/_ex/ex_sem1_u1.py` …, 점검 `python3 apply.py check`. 여러 번 실행해도 안전합니다.
   **사회 앱 HTML을 다른 데서 만든 파일로 덮었으면 `apply.py`를 다시 돌리세요.**
 
+### 4학년 사회 (`grade4/social/`, 2026-12-25~)
+
+- 선생님이 드라이브에 올려 두신 4~6학년 사회 지도서(PDF)로 만들기 시작함. **2학기 1단원 민주주의와 자치 12개**(2 · 3 · 4 · 5~6 · 7 · 8 · 9 · 10 · 11~12 · 13 · 14 · 15~16차시, 1차시 단원 도입은 3학년처럼 만들지 않음). 3학년 2학기 사회와 같은 화면(도입 → 자료 탐구 → 활동 1 → 활동 2 → 정리).
+- **`grade4/social/sem2/*.html`은 직접 고치지 마세요.** 원본 `grade4/social/_build/`: 단원 글 `lessons2_u1.py`(새 단원은 `lessons<학기>_u<단원>.py`를 만들고 `build.py`의 `FILES`에 더함), 화면 틀 `tpl.html`(3학년 HTML에서 `mktpl.py`가 떼어 고침 — 틀을 바꿀 때는 `mktpl.py`를 고쳐 다시 만듦), 그림은 창체 자료실 스티커 그림 `_build/changche/art/`(장면 글 문법은 그 폴더 README, `art.js`가 그림), 목록 `index_build.py`(단원 이름 `UNITS`).
+  `python3 grade4/social/_build/build.py [키…]`(`check`는 점검만) → `python3 grade4/social/_build/index_build.py` → `apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음, node 필요).
+- 3학년 틀에 더한 것: 활동 2의 `wr(…)` 쓰는 칸(그 기기 localStorage `hj-soc4:…`, '활동지 인쇄' A4 1쪽), 문제마다 다른 보기(`options`), 답이 하나인 문제(`one=1`).
+- 지도서 PDF는 글자가 군데군데 빠져 읽히고 드라이브 도구가 앞 80쪽까지만 보여 줌: 2학기 1단원은 94쪽까지만 있어 13~16차시는 차시 짜임표만 보고 새로 짬(교사 안내에 밝힘). 1학기 1단원 PDF는 글자가 전혀 읽히지 않음(10MB 넘는 파일은 내려받기도 안 됨). 지도서 글은 저장소에 넣지 않음.
+
 ### 국어 (`grade3/korean/sem2/`) 글쓰기 칸 '💡 도움' (2026-10-04)
 
 - 39개 차시는 `grade3/korean/_build/`에서 만듭니다(`python3 build.py ../sem2` → 루트에서 `apply_content_theme.py`). 여러 줄을 쓰는 칸 135개에 `💡 도움`(쓰는 차례·문장 틀 2줄)이 있고, 단계 전체 교과서 예시 답안은 원래 있던 '💡 예시 보기'로 따로 봅니다.

@@ -23,6 +23,7 @@ def check(k, L):
         if i['k'] not in bins: bad.append('활동 1 답 ' + i['x'])
     if {i['k'] for i in L['act1']['items']} != bins: bad.append('한 번도 안 나오는 상자')
     for p in L['act2']['problems']:
+        if p.get('w'): continue
         o = [x['k'] for x in p.get('options') or L['act2']['options']]
         if len(set(o)) != len(o) or not set(p['a']) < set(o): bad.append('활동 2 ' + p['t'])
     for q in L['quiz']:
