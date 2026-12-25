@@ -7,7 +7,7 @@
 게임마다 쉬움·보통·도전 세 단계(학년으로 나누지 않고 추천 학년을 적음), 단계마다 문제 20개.
 문제는 gen_<게임>.py가 data/<게임>.json으로 만들고(같은 씨앗이면 언제나 같은 문제), 모든 문제가 '답이 하나뿐'인지 점검합니다.
 화면: 공통 틀 page.html + page.css + shell.js, 게임마다 games/<게임>.js·games/<게임>.css. 아래쪽 '만든 사람'·홈 단추 조각은 _build/origami/의 것을 같이 씁니다.
-목록 project/creative/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py).
+목록 project/creative/index.html의 갈래 표는 menu.py가 GAMES·CATS로 만듦(<!--cr-menu--> 사이). 그 아래 숨긴 카드(.hj-gold)는 손으로 고치고 apply_theme.py(다른 메뉴의 펼침 목록이 읽음).
 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음). 여러 번 실행해도 안전합니다.
 """
 import re, sys, json, pathlib, subprocess
@@ -241,6 +241,15 @@ GAMES = [
                dict(id='hard', nm='도전', rec='5~6학년', de='목표 여러 개, 빛을 나누는 반투명 거울.')]),
 ]
 
+# 메뉴 갈래(2026-12-25): menu.py와 위 막대의 '같은 갈래 게임' 줄이 같이 씀. 게임을 더하면 여기에도 넣을 것(빠지면 점검에서 멈춤)
+CATS = [
+  dict(id='num', nm='수와 계산', de='셈을 하며 알맞은 수를 찾아요.', games='magic make pyramid kakuro kenken match pizza frog'.split()),
+  dict(id='logic', nm='논리와 추리', de='실마리를 모아 하나뿐인 답을 찾아요.', games='path balance baseball nonogram'.split()),
+  dict(id='shape', nm='도형과 공간', de='모양을 옮기고 돌리고 접어요.', games='tangram pento blocks mirror laser net'.split()),
+  dict(id='plan', nm='전략과 차례', de='몇 수 앞을 내다보며 풀어요.', games='hanoi water river slide nim lights'.split()),
+]
+assert sorted(x for c in CATS for x in c['games']) == sorted(g['id'] for g in GAMES), '창의수학게임: CATS에 빠졌거나 두 번 든 게임이 있음'
+
 def sel():   # CR_ONLY=water,frog 처럼 몇 게임만 점검·빌드
     import os
     only = [x for x in os.environ.get('CR_ONLY', '').split(',') if x]
@@ -253,12 +262,18 @@ def check():
         print((r.stdout + r.stderr).strip()[-2000:]); ok = ok and r.returncode == 0
     return ok
 
+def ico(e):   # 제목 그림도 메뉴와 같은 선 아이콘(칠교놀이가 메뉴와 다른 ▲로 보이던 것)
+    import menu
+    return ('<span class="hj-em hj-ei" aria-hidden="true"><svg class="hj-eis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{menu.icons()(e)}</svg></span>')
+
 def build(g):
     rd = lambda p: p.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is g else '') + f'>{x["title"]}</a>' for x in GAMES)
+    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is g else '') + f'>{x["title"]}</a>'
+                   for c in CATS if g['id'] in c['games'] for i in c['games'] for x in GAMES if x['id'] == i)   # 같은 갈래만(24개를 다 늘어놓으면 막대가 넘침)
     data = json.dumps(dict(game=g['id'], levels=g['levels'], data=json.loads(rd(HERE / 'data' / f"{g['id']}.json"))), ensure_ascii=False, separators=(',', ':'))
     css = rd(HERE / 'page.css').replace('{ACC}', g['acc']).replace('{GAMECSS}', rd(HERE / 'games' / f"{g['id']}.css"))
-    rep = {'TITLE': g['title'], 'DESC': g['desc'], 'ICO': g['ico'], 'INTRO': g['intro'], 'HOW': g['how'], 'GNAV': gnav, 'DATA': data,
+    rep = {'TITLE': g['title'], 'DESC': g['desc'], 'ICO': ico(g['ico']), 'INTRO': g['intro'], 'HOW': g['how'], 'GNAV': gnav, 'DATA': data,
            'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '생각하는 힘을 기르는 창의수학게임 자료입니다.'),
            'GAME': rd(HERE / 'games' / f"{g['id']}.js"), 'SHELL': rd(HERE / 'shell.js'),
@@ -276,3 +291,4 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['check']: sys.exit(0)
     n = sum(build(g) for g in sel())
     print(f'창의수학게임 {n}개 페이지 다시 만듦 (모두 {len(GAMES)}개)')
+    import menu; menu.main()

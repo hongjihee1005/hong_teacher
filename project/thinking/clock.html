@@ -143,6 +143,70 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 9
  .cr-nums button{min-width:36px;height:34px;font-size:15px}
  .cr-gnav{gap:5px}.cr-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
+/* 새 화면 짜임(2026-12-25 선생님 요청 '창의수학 디자인+메뉴 정교화'): 24개 게임 모두 판이 첫 화면 아래(462~511px)에서 시작하던 것을
+   넓은 화면(1000px~)은 왼쪽 단계·문제 번호 | 오른쪽 게임판 두 칸, 좁으면 머리를 한 줄씩으로 줄임. 사고력 수학도 이 틀을 같이 씀.
+   덮개(content.css)의 !important를 이기려고 앞머리 :not(#cr1)… 를 붙임. 인쇄에는 영향 없음 */
+.cr-pg{display:none}
+@media screen{
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1320px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:10px;font-size:28px!important;line-height:1.25!important;margin:0!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:40px!important;height:40px!important;border-radius:10px!important;margin:0!important;font-size:22px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:22px!important;height:22px!important}
+ .cr-how{border-width:1px;border-radius:12px}
+ .cr-how li+li{margin-top:4px}
+ .cr-play{margin-top:0;border-width:1px;border-radius:16px}
+ .cr-host{min-height:0}
+ .cr-lv .cr-pg{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--lc) 16%,var(--line));overflow:hidden}
+ .cr-pg i{display:block;height:100%;background:var(--lc)}
+ .cr-nums button{border-width:1px;border-radius:9px;font-variant-numeric:tabular-nums}
+ .cr-nums button.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
+ .cr-nums button[aria-pressed="true"]{color:#fff}
+ .cr-nums button i{right:-4px;top:-5px;width:15px;height:15px;font-size:10px}
+ .cr-lv:focus-visible,.cr-nums button:focus-visible,.cr-btn:focus-visible,.cr-how summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+}
+@media screen and (min-width:1000px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(min-content,1fr);column-gap:24px;align-items:start;padding-top:20px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.sub,.cr-levels,.cr-nums,.cr-how){grid-column:1;min-width:0}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-row:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{grid-row:2;font-size:15px!important;line-height:1.55!important;margin:8px 0 14px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-row:3}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-nums{grid-row:4}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-row:5;margin:14px 0 0;font-size:15px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-play{grid-column:2;grid-row:1/6;margin:0;padding:12px 20px 14px}
+ .cr-levels{grid-template-columns:1fr;gap:6px}
+ .cr-lv{grid-template-columns:auto 1fr auto;padding:8px 12px 9px;border-width:1px;border-radius:12px;row-gap:5px}
+ .cr-lv b{font-size:18px}
+ .cr-lv .cr-rec{font-size:13px}
+ .cr-lv .cr-pg{grid-column:1/-1}
+ .cr-lv small{display:none}
+ .cr-lv[aria-selected="true"]{box-shadow:inset 4px 0 0 var(--lc)}
+ .cr-lv[aria-selected="true"] small{display:block;font-size:14px;line-height:1.45}
+ .cr-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+ .cr-nums button{min-width:0;height:36px;font-size:16px}
+ .cr-bar{margin-bottom:8px}
+ .cr-host{gap:10px}
+}
+@media screen and (max-width:999px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main{padding-top:14px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{font-size:15px!important;line-height:1.45!important;margin:4px 0 8px!important}
+ .cr-how{margin-bottom:8px}.cr-how summary{font-size:16px}
+ .cr-lv small{display:none}
+ .cr-lv .cr-pg{grid-column:1/-1;margin-top:3px}
+ .cr-nums{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 6px 6px 0;margin-top:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .cr-nums::-webkit-scrollbar{display:none}
+ .cr-nums button{flex:none;min-width:40px;height:40px}
+ .cr-nums::after{content:"";flex:none;width:36px}
+ .cr-play{margin-top:4px}
+}
+@media screen and (max-width:640px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:34px!important;height:34px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{-webkit-line-clamp:1}
+ .cr-lv{border-width:1px}.cr-lv .cr-pg{width:100%}
+ .cr-lv .cr-rec{background:none;padding:0;font-size:12.5px}.cr-lv .cr-cnt{display:none}
+ .cr-bar{gap:6px}.cr-info{display:none}html:not(#cr1):not(#cr2):not(#cr3) .cr-bar .cr-btn{padding:6px 9px;font-size:15px;border-radius:10px!important}.cr-bar .cr-btn :is(.hj-em,svg){display:none!important}.cr-title{font-size:20px}
+}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -2735,7 +2799,7 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
 /* 창의수학게임 공통 틀 (2026-10-07)
    window.CR = { game, levels:[{id,nm,rec,de,n}], data:{레벨 id:[문제…]} } , 게임은 window.CRG = { render(host, p, ctx), hint(), reveal(), info?() }
    ctx: done(글), msg(글, 종류), level, no(문제 번호)
-   기록: localStorage 'hj-creative-v1' { 게임: { '레벨-번호': {d:1, b:최고 기록 숫자(작을수록 좋음)} } }, 마지막 연 것 'hj-creative-v1-last'
+   기록: localStorage 'hj-creative-v1' { 게임: { '레벨-번호': {d:1, b:최고 기록 숫자(작을수록 좋음)} } }, 게임마다 마지막 연 것 'hj-creative-v1-last', 맨 마지막 게임 'hj-creative-v1-recent' {g, lv, no}(메뉴의 '이어서 풀기')
    주소 #easy-3 처럼 단계·번호로 바로 열기 */
 (function () {
   'use strict';
@@ -2751,13 +2815,15 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
   function drawLevels() {
     $('crLevels').innerHTML = D.levels.map(function (l) {
       var n = (D.data[l.id] || []).length, d = 0; for (var i = 1; i <= n; i++) if (mine[l.id + '-' + i]) d++;
-      return '<button type="button" role="tab" class="cr-lv ' + l.id + '" data-lv="' + l.id + '" aria-selected="' + (l.id === cur.lv) + '"><b>' + l.nm + '</b><span class="cr-rec">추천 ' + l.rec + '</span><small>' + l.de + '</small><span class="cr-cnt">' + d + ' / ' + n + ' 해결</span></button>';
+      return '<button type="button" role="tab" class="cr-lv ' + l.id + '" data-lv="' + l.id + '" aria-selected="' + (l.id === cur.lv) + '"><b>' + l.nm + '</b><span class="cr-rec">추천 ' + l.rec + '</span><small>' + l.de + '</small><span class="cr-cnt">' + d + ' / ' + n + ' 해결</span><span class="cr-pg" aria-hidden="true"><i style="width:' + (n ? Math.round(d / n * 100) : 0) + '%"></i></span></button>';
     }).join('');
   }
   function drawNums() {
     var n = list().length, h = '';
     for (var i = 1; i <= n; i++) { var r = mine[cur.lv + '-' + i]; h += '<button type="button" data-no="' + i + '" aria-pressed="' + (i === cur.no) + '"' + (r ? ' class="ok"' : '') + '>' + i + (r ? '<i>✓</i>' : '') + '</button>' }
     $('crNums').innerHTML = h; $('crNums').hidden = n <= 1;
+    var box = $('crNums'), on = box.querySelector('[aria-pressed="true"]');   // 좁은 화면: 한 줄로 밀어 보는 번호 줄에서 지금 번호가 보이게
+    if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
   }
   var solved = false, used = { hint: 0, ans: false };
   var ctx = {
@@ -2772,7 +2838,7 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
     }
   };
   function open(lv, no) {
-    var n = (D.data[lv] || []).length; cur = { lv: lv, no: Math.max(1, Math.min(no || 1, n)) }; last[D.game] = cur; save(KEY + '-last', last);
+    var n = (D.data[lv] || []).length; cur = { lv: lv, no: Math.max(1, Math.min(no || 1, n)) }; last[D.game] = cur; save(KEY + '-last', last); save(KEY + '-recent', { g: D.game, lv: cur.lv, no: cur.no });
     solved = false; used = { hint: 0, ans: false }; $('crDone').hidden = true; ctx.msg('');
     var L = lvOf(lv); ctx.level = L; ctx.no = cur.no;
     $('crTitle').textContent = L.nm + (list().length > 1 ? ' ' + cur.no + '번' : '');

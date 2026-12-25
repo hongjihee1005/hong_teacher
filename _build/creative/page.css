@@ -73,3 +73,67 @@ button{font:inherit;color:inherit;cursor:pointer}
  .cr-nums button{min-width:36px;height:34px;font-size:15px}
  .cr-gnav{gap:5px}.cr-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
+/* 새 화면 짜임(2026-12-25 선생님 요청 '창의수학 디자인+메뉴 정교화'): 24개 게임 모두 판이 첫 화면 아래(462~511px)에서 시작하던 것을
+   넓은 화면(1000px~)은 왼쪽 단계·문제 번호 | 오른쪽 게임판 두 칸, 좁으면 머리를 한 줄씩으로 줄임. 사고력 수학도 이 틀을 같이 씀.
+   덮개(content.css)의 !important를 이기려고 앞머리 :not(#cr1)… 를 붙임. 인쇄에는 영향 없음 */
+.cr-pg{display:none}
+@media screen{
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1320px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:10px;font-size:28px!important;line-height:1.25!important;margin:0!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:40px!important;height:40px!important;border-radius:10px!important;margin:0!important;font-size:22px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:22px!important;height:22px!important}
+ .cr-how{border-width:1px;border-radius:12px}
+ .cr-how li+li{margin-top:4px}
+ .cr-play{margin-top:0;border-width:1px;border-radius:16px}
+ .cr-host{min-height:0}
+ .cr-lv .cr-pg{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--lc) 16%,var(--line));overflow:hidden}
+ .cr-pg i{display:block;height:100%;background:var(--lc)}
+ .cr-nums button{border-width:1px;border-radius:9px;font-variant-numeric:tabular-nums}
+ .cr-nums button.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
+ .cr-nums button[aria-pressed="true"]{color:#fff}
+ .cr-nums button i{right:-4px;top:-5px;width:15px;height:15px;font-size:10px}
+ .cr-lv:focus-visible,.cr-nums button:focus-visible,.cr-btn:focus-visible,.cr-how summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+}
+@media screen and (min-width:1000px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(min-content,1fr);column-gap:24px;align-items:start;padding-top:20px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.sub,.cr-levels,.cr-nums,.cr-how){grid-column:1;min-width:0}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-row:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{grid-row:2;font-size:15px!important;line-height:1.55!important;margin:8px 0 14px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-row:3}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-nums{grid-row:4}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-row:5;margin:14px 0 0;font-size:15px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-play{grid-column:2;grid-row:1/6;margin:0;padding:12px 20px 14px}
+ .cr-levels{grid-template-columns:1fr;gap:6px}
+ .cr-lv{grid-template-columns:auto 1fr auto;padding:8px 12px 9px;border-width:1px;border-radius:12px;row-gap:5px}
+ .cr-lv b{font-size:18px}
+ .cr-lv .cr-rec{font-size:13px}
+ .cr-lv .cr-pg{grid-column:1/-1}
+ .cr-lv small{display:none}
+ .cr-lv[aria-selected="true"]{box-shadow:inset 4px 0 0 var(--lc)}
+ .cr-lv[aria-selected="true"] small{display:block;font-size:14px;line-height:1.45}
+ .cr-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+ .cr-nums button{min-width:0;height:36px;font-size:16px}
+ .cr-bar{margin-bottom:8px}
+ .cr-host{gap:10px}
+}
+@media screen and (max-width:999px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main{padding-top:14px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{font-size:15px!important;line-height:1.45!important;margin:4px 0 8px!important}
+ .cr-how{margin-bottom:8px}.cr-how summary{font-size:16px}
+ .cr-lv small{display:none}
+ .cr-lv .cr-pg{grid-column:1/-1;margin-top:3px}
+ .cr-nums{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 6px 6px 0;margin-top:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .cr-nums::-webkit-scrollbar{display:none}
+ .cr-nums button{flex:none;min-width:40px;height:40px}
+ .cr-nums::after{content:"";flex:none;width:36px}
+ .cr-play{margin-top:4px}
+}
+@media screen and (max-width:640px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:34px!important;height:34px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{-webkit-line-clamp:1}
+ .cr-lv{border-width:1px}.cr-lv .cr-pg{width:100%}
+ .cr-lv .cr-rec{background:none;padding:0;font-size:12.5px}.cr-lv .cr-cnt{display:none}
+ .cr-bar{gap:6px}.cr-info{display:none}html:not(#cr1):not(#cr2):not(#cr3) .cr-bar .cr-btn{padding:6px 9px;font-size:15px;border-radius:10px!important}.cr-bar .cr-btn :is(.hj-em,svg){display:none!important}.cr-title{font-size:20px}
+}

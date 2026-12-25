@@ -1,7 +1,7 @@
 /* 창의수학게임 공통 틀 (2026-10-07)
    window.CR = { game, levels:[{id,nm,rec,de,n}], data:{레벨 id:[문제…]} } , 게임은 window.CRG = { render(host, p, ctx), hint(), reveal(), info?() }
    ctx: done(글), msg(글, 종류), level, no(문제 번호)
-   기록: localStorage 'hj-creative-v1' { 게임: { '레벨-번호': {d:1, b:최고 기록 숫자(작을수록 좋음)} } }, 마지막 연 것 'hj-creative-v1-last'
+   기록: localStorage 'hj-creative-v1' { 게임: { '레벨-번호': {d:1, b:최고 기록 숫자(작을수록 좋음)} } }, 게임마다 마지막 연 것 'hj-creative-v1-last', 맨 마지막 게임 'hj-creative-v1-recent' {g, lv, no}(메뉴의 '이어서 풀기')
    주소 #easy-3 처럼 단계·번호로 바로 열기 */
 (function () {
   'use strict';
@@ -17,13 +17,15 @@
   function drawLevels() {
     $('crLevels').innerHTML = D.levels.map(function (l) {
       var n = (D.data[l.id] || []).length, d = 0; for (var i = 1; i <= n; i++) if (mine[l.id + '-' + i]) d++;
-      return '<button type="button" role="tab" class="cr-lv ' + l.id + '" data-lv="' + l.id + '" aria-selected="' + (l.id === cur.lv) + '"><b>' + l.nm + '</b><span class="cr-rec">추천 ' + l.rec + '</span><small>' + l.de + '</small><span class="cr-cnt">' + d + ' / ' + n + ' 해결</span></button>';
+      return '<button type="button" role="tab" class="cr-lv ' + l.id + '" data-lv="' + l.id + '" aria-selected="' + (l.id === cur.lv) + '"><b>' + l.nm + '</b><span class="cr-rec">추천 ' + l.rec + '</span><small>' + l.de + '</small><span class="cr-cnt">' + d + ' / ' + n + ' 해결</span><span class="cr-pg" aria-hidden="true"><i style="width:' + (n ? Math.round(d / n * 100) : 0) + '%"></i></span></button>';
     }).join('');
   }
   function drawNums() {
     var n = list().length, h = '';
     for (var i = 1; i <= n; i++) { var r = mine[cur.lv + '-' + i]; h += '<button type="button" data-no="' + i + '" aria-pressed="' + (i === cur.no) + '"' + (r ? ' class="ok"' : '') + '>' + i + (r ? '<i>✓</i>' : '') + '</button>' }
     $('crNums').innerHTML = h; $('crNums').hidden = n <= 1;
+    var box = $('crNums'), on = box.querySelector('[aria-pressed="true"]');   // 좁은 화면: 한 줄로 밀어 보는 번호 줄에서 지금 번호가 보이게
+    if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
   }
   var solved = false, used = { hint: 0, ans: false };
   var ctx = {
@@ -38,7 +40,7 @@
     }
   };
   function open(lv, no) {
-    var n = (D.data[lv] || []).length; cur = { lv: lv, no: Math.max(1, Math.min(no || 1, n)) }; last[D.game] = cur; save(KEY + '-last', last);
+    var n = (D.data[lv] || []).length; cur = { lv: lv, no: Math.max(1, Math.min(no || 1, n)) }; last[D.game] = cur; save(KEY + '-last', last); save(KEY + '-recent', { g: D.game, lv: cur.lv, no: cur.no });
     solved = false; used = { hint: 0, ans: false }; $('crDone').hidden = true; ctx.msg('');
     var L = lvOf(lv); ctx.level = L; ctx.no = cur.no;
     $('crTitle').textContent = L.nm + (list().length > 1 ? ' ' + cur.no + '번' : '');
