@@ -25,6 +25,10 @@ _used = sorted(set(re.findall(r"m\('(\w+)'", _map)))
 assert all(k in _PATHS for k in _used), [k for k in _used if k not in _PATHS]
 JS = JS.replace('/*HJ_ICONS*/{}', _json.dumps({k: _PATHS[k] for k in _used}, ensure_ascii=False))
 JS += '\n' + (pathlib.Path(__file__).with_name('shell.js')).read_text(encoding='utf-8')
+# 선생님 로고(2026-12-25): 화면 위 막대와 인쇄 종이 아래 여백에 작게
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('hj_logo', ROOT / '_build/logo/logo.py'); _logo = _iu.module_from_spec(_sp); _sp.loader.exec_module(_logo)
+JS += '\n' + _logo.js('c')
 JBLOCK = f'<!--hj-cicons--><script>{JS}</script><!--/hj-cicons-->'
 
 EMO = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF\uFE0F\u200D]+')
