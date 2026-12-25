@@ -14,6 +14,10 @@
   morning/        아침 5분 안전(날짜마다 이야기 하나) → build_morning.py → project/changche/morning.html · morning/<학년>.json
   poster/         교실 포스터(약속·상황·차례, A4~A2·색칠용) → build_poster.py → project/changche/poster.html · poster/<학년>.json
   letter/         가정 알림장(집에 보내는 A4 한 장) → build_letter.py → project/changche/letter.html · letter/<학년>.json
+  doll/           스티커 인형(오려 쓰는 A4) → build_doll.py → project/changche/doll.html · doll/<학년>.json
+  book/           약속 책 만들기(한 장 책·병풍책·도톰한 책·모양 책) → build_book.py → project/changche/book.html (약속은 poster/<학년>.json)
+  game/           말판놀이(놀이판·문제 카드·말·주사위 + 교실 화면) → build_game.py → project/changche/game.html · game/<학년>.json
+  role/           역할놀이 카드(A4 한 장 + 교실 화면) → build_role.py → project/changche/role.html · role/<학년>.json
   voice.py        영상 녹음(Supertonic 3) → project/changche/voice/, 시각은 data/voice.json (말이 바뀐 차시만 다시 만듦)
 
   python3 _build/changche/build.py          # 만들기
@@ -24,7 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import build_bell, build_letter, build_morning, build_plan, build_play, build_poster, merge
+import build_bell, build_book, build_doll, build_game, build_letter, build_morning, build_plan, build_play, build_poster, build_role, merge
 
 ROOT = HERE.parent.parent
 OG = ROOT / '_build' / 'origami'
@@ -77,6 +81,10 @@ def main():
     build_morning.main(sets)
     build_poster.main(sets)
     build_letter.main(sets)
+    build_doll.main(build_role.load(sets))   # 스티커 인형
+    bo = build_book.main(sets)   # 약속 책을 만들지 않는 차시
+    gm = build_game.main(sets)   # 말판놀이에 문제가 나오는 차시
+    rp = build_role.main(sets)   # 역할놀이 카드가 있는 차시
     deck = OUT.parent / 'deck'; deck.mkdir(exist_ok=True)  # PPT를 자세히 만들 때 쓰는 찾기·상황·OX(자료실 쪽이 PPT를 열 때만 받음)
     for x in deck.glob('*.json'): x.unlink()
     for x in sets: (deck / f'{merge.SID(x)}.json').write_text(json.dumps([l.get('play') for l in x['lessons']], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
@@ -86,7 +94,10 @@ def main():
     s = rd(HERE / 'app.html')
     s = re.sub(r'<title>.*?</title>', '<title>창체 자료실 · 초등교사 홍지희</title>', s, count=1)
     for x in sets:
-        for l in x['lessons']:
+        for n, l in enumerate(x['lessons']):
+            if (x['id'], n) in rp: l['role'] = 1   # 역할놀이 카드가 있는 차시
+            if (x['id'], n) in gm: l['game'] = 1
+            if f"{x['id']}/{n}" in bo: l['nobook'] = 1
             if build_letter.OFF.search(l['t'] + l['g']): l['noletter'] = 1   # 가정 알림장을 만들지 않는 차시
     js = json.dumps({'sets': sets, 'at': at or ''}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     head = rd(OG / 'head_snip.html') + '<style>.top .back{color:#F6F1E8;text-decoration:none;padding:6px 4px;font-size:15px;white-space:nowrap}.hjfoot{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}.hjfoot p{margin:4px 0}.tabsTop{display:none}</style>'

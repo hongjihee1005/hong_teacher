@@ -67,7 +67,7 @@ def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git')) or '/_' in rel: return False
     if rel.startswith('class/') and rel != 'class/index.html': return False
-    if rel.startswith(('work/class-assign/', 'work/budget/', 'work/curriculum/', 'work/changche/', 'work/private/', 'work/library/', 'project/changche/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'common/social/', 'break/origami/class.html')): return False   # 반편성 도우미·예산요구서 근거 찾기(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음, 창체 자료실(2026-12-12)도 같음
+    if rel.startswith(('work/class-assign/', 'work/budget/', 'work/curriculum/', 'work/changche/', 'work/private/', 'work/library/', 'project/changche/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'common/social/', 'common/subjbook/', 'break/origami/class.html')): return False   # 반편성 도우미·예산요구서 근거 찾기(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음, 창체 자료실(2026-12-12)도 같음
     if rel.startswith('project/escape/') and rel.endswith('-3d.html'): return False   # 3D 방탈출(2026-12-23): 자체 화면이라 덮개를 입히지 않음
     if rel.startswith('project/mine/'): return False   # 보석 광산 3D(2026-12-24): 자체 화면
     if rel.startswith('project/race/'): return False   # 연산 자동차 경주 3D(2026-12-25): 자체 화면
@@ -85,6 +85,7 @@ def target(f, s):
     if rel.startswith('project/ocean/'): return False   # 나만의 바다 3D(2026-12-24): 자체 화면
     if rel.startswith('project/shop/'): return False   # 우리 마을 가게 놀이 3D(2026-12-24): 자체 화면
     if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s: return False   # 옛 주소 안내, 메뉴 페이지
+    if 'name="hj-notheme"' in s: return False   # 덮개를 씌우지 않는 쪽(체스 전자칠판 수업 판: 화면 전체를 쓰는 1920×1080 무대)
     return '</head>' in s
 
 def apply(f):

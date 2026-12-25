@@ -5,7 +5,7 @@
 (function (G) {
   'use strict';
   var S = 100, M = 34, NS = 'http://www.w3.org/2000/svg', CH = G.CH, PC = G.PIECES;
-  var LIGHT = '#F0D9B5', DARK = '#B58863';
+  var LIGHT = '#EEEED2', DARK = '#6A994E';
   function toIdx(k) { return typeof k === 'number' ? k : CH.idx(k); }
   function make(host, opts) {
     opts = opts || {};
@@ -23,9 +23,9 @@
         h.push('<rect x="' + p[0] + '" y="' + p[1] + '" width="' + S + '" height="' + S + '" fill="' + (light ? LIGHT : DARK) + '"/>');
       }
       var mk = {}; Object.keys(st.marks).forEach(function (key) { var v = st.marks[key]; mk[toIdx(key)] = Array.isArray(v) ? v : [v]; });
-      var FILL = { hi: 'rgba(255,214,10,.55)', ok: 'rgba(46,170,90,.55)', bad: 'rgba(225,60,50,.55)', row: 'rgba(80,140,255,.38)', dim: 'rgba(0,0,0,.35)', hint: 'rgba(255,140,0,.6)', soft: 'rgba(255,255,255,.45)' };
+      var FILL = { hi: 'rgba(255,214,10,.55)', ok: 'rgba(150,240,110,.62)', bad: 'rgba(225,60,50,.55)', row: 'rgba(80,140,255,.38)', dim: 'rgba(0,0,0,.35)', hint: 'rgba(255,140,0,.6)', soft: 'rgba(255,255,255,.45)' };
       Object.keys(mk).forEach(function (i) { var p = xy(+i); mk[i].forEach(function (t) { if (typeof t === 'string' && FILL[t]) h.push('<rect class="' + (t === 'hint' ? 'cs-blink' : '') + '" x="' + p[0] + '" y="' + p[1] + '" width="' + S + '" height="' + S + '" fill="' + FILL[t] + '"/>'); }); });
-      h.push('<rect x="0" y="0" width="800" height="800" fill="none" stroke="#6B4A2E" stroke-width="4"/>');
+      h.push('<rect x="0" y="0" width="800" height="800" fill="none" stroke="#4F7A38" stroke-width="4"/>');
       if (st.coords) for (k = 0; k < 8; k++) {
         var fl = st.flip ? 7 - k : k;
         h.push('<text class="cs-co" x="' + (k * S + S / 2) + '" y="' + (800 + m - 8) + '" text-anchor="middle">' + 'abcdefgh'[fl] + '</text>');
@@ -35,12 +35,12 @@
       Object.keys(mk).forEach(function (i) {
         var p = xy(+i), cx = p[0] + S / 2, cy = p[1] + S / 2;
         mk[i].forEach(function (t) {
-          if (t === 'dot') h.push('<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="rgba(30,130,70,.75)"/>');
-          else if (t === 'ring') h.push('<circle cx="' + cx + '" cy="' + cy + '" r="44" fill="none" stroke="rgba(30,130,70,.85)" stroke-width="8"/>');
+          if (t === 'dot') h.push('<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#1E6B3A" stroke="#fff" stroke-width="4"/>');
+          else if (t === 'ring') h.push('<circle cx="' + cx + '" cy="' + cy + '" r="44" fill="none" stroke="#1E6B3A" stroke-width="9"/><circle cx="' + cx + '" cy="' + cy + '" r="50" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"/>');
           else if (t === 'sel') h.push('<rect x="' + (p[0] + 4) + '" y="' + (p[1] + 4) + '" width="' + (S - 8) + '" height="' + (S - 8) + '" fill="none" stroke="#1F6FE0" stroke-width="8" rx="6"/>');
           else if (t === 'star') h.push('<path transform="' + (st.pos[+i] !== '.' ? 'translate(' + (p[0] + S - 24) + ' ' + (p[1] + 24) + ') scale(.6)' : 'translate(' + cx + ' ' + cy + ')') + '" d="M0-34 10-11 34-10 15 5 21 30 0 16-21 30-15 5-34-10-10-11Z" fill="#FFC21A" stroke="#B07800" stroke-width="3" stroke-linejoin="round"/>');
           else if (t === 'x') h.push('<path d="M' + (cx - 26) + ' ' + (cy - 26) + 'l52 52M' + (cx + 26) + ' ' + (cy - 26) + 'l-52 52" stroke="#D0453B" stroke-width="10" stroke-linecap="round"/>');
-          else if (t && t.t === 'label') h.push('<text class="cs-lb" x="' + cx + '" y="' + (cy + (t.small ? 9 : 14)) + '" text-anchor="middle" font-size="' + (t.small ? 28 : 40) + '">' + t.s + '</text>');
+          else if (t && t.t === 'label') h.push('<text class="cs-lb" x="' + cx + '" y="' + (cy + (t.small ? 9 : 14)) + '" text-anchor="middle" style="font-size:' + (t.small ? 28 : 40) + 'px">' + t.s + '</text>');
         });
       });
       st.arrows.forEach(function (a) {
