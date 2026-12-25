@@ -233,7 +233,7 @@ var RW = (function () {
   function stepParts(dt) { for (var i = 0; i < PN; i++) { var d = pd[i]; if (d.l <= 0) continue; d.l -= dt; d.v.y -= d.g * dt; d.v.multiplyScalar(1 - dt * .9); d.p.addScaledVector(d.v, dt); d.r += dt * 7; var k = Math.max(0, d.l / d.m) * d.k; _q.setFromEuler(_e.set(d.r, d.r * .7, d.r * .4)); pm.setMatrixAt(i, mt4.compose(d.p, _q, _s.setScalar(d.l > 0 ? Math.min(1.4, k * 1.4 + .2) : 0))) } pm.instanceMatrix.needsUpdate = true }
 
   function init(canvas) {
-    cv = canvas; R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+    cv = canvas; R = new T.HJRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
     scene = new T.Scene(); scene.fog = new T.Fog('#CFE8F3', 170, 760); cam = new T.PerspectiveCamera(58, 1, .3, 1700);
     amb = new T.HemisphereLight('#DDF1FF', '#C9B78C', 1.2); scene.add(amb); sun = new T.DirectionalLight('#FFF0D2', 2.9); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); var k = sun.shadow.camera; k.left = k.bottom = -46; k.right = k.top = 46; k.near = 1; k.far = 220; sun.shadow.bias = -.0006; sun.shadow.normalBias = .05; scene.add(sun, sun.target);
     gmat = new T.MeshLambertMaterial({ color: '#E9E5DA' }); mats(); geos(); far(); parts();

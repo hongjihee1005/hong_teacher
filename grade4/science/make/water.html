@@ -3006,7 +3006,7 @@ const G3=(function(){
 
  function make(){
   const cv=cb.canvas,tl=cb.tags;
-  const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  const R=new T.HJRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
   let PR=Math.min(window.devicePixelRatio||1,1.75);
   const sc=new T.Scene(),cam=new T.PerspectiveCamera(26,1.6,.5,120),FF='Pretendard,"Malgun Gothic",sans-serif';
   const canvas=(w,h,d)=>{const c=document.createElement('canvas');c.width=w;c.height=h;d(c.getContext('2d'),w,h);return c};

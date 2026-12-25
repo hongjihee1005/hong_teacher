@@ -2686,7 +2686,7 @@ window.TOOL = function (host, api) {
     wrap.innerHTML = '<canvas class="bt-cv" role="img" aria-label="입체 수 모형"></canvas><div class="bt-tags" aria-hidden="true"></div><p class="bt-tip" aria-hidden="true">모형을 누르면 하나씩 빠져요 · 끌면 돌려 볼 수 있어요</p>';
     lib(function (T) {
       if (!T) return;
-      var R; try { R = new T.WebGLRenderer({ canvas: wrap.querySelector('canvas'), antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
+      var R; try { R = new T.HJRenderer({ canvas: wrap.querySelector('canvas'), antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
       host.insertBefore(wrap, host.firstChild); host.classList.add('bt-on3d');
       try { V3 = build(T, R) } catch (e) { host.classList.remove('bt-on3d'); wrap.remove(); return }
       wrap.querySelector('canvas').addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('bt-on3d'); wrap.remove(); V3 = null });
