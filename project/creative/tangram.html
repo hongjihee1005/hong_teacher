@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tg-sil polygon{fill:#6E635B;stroke:#6E635B}:root:not([data-theme="light"]) .tg-pc.on{stroke:#fff}}
 :root[data-theme="dark"] .tg-sil polygon{fill:#6E635B;stroke:#6E635B}:root[data-theme="dark"] .tg-pc.on{stroke:#fff}
 
-@media screen and (min-width:1000px){.tg-svg{max-height:max(300px,calc(100vh - 330px))}}
+@media screen and (min-width:1000px){.tg-svg{max-height:calc(var(--sh,560px) - 100px)}}
 
 /* 머리 줄이기(2026-10-29 디자인팀: 첫 할 일·판이 화면 아래로 밀림) — 단계 카드는 한 줄 머리 + 설명 한 줄 */
 @media screen and (min-width:641px){
@@ -101,71 +101,110 @@ button{font:inherit;color:inherit;cursor:pointer}
  .cr-nums button{min-width:36px;height:34px;font-size:15px}
  .cr-gnav{gap:5px}.cr-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
-/* 새 화면 짜임(2026-12-25 선생님 요청 '창의수학 디자인+메뉴 정교화'): 24개 게임 모두 판이 첫 화면 아래(462~511px)에서 시작하던 것을
-   넓은 화면(1000px~)은 왼쪽 단계·문제 번호 | 오른쪽 게임판 두 칸, 좁으면 머리를 한 줄씩으로 줄임. 사고력 수학도 이 틀을 같이 씀.
-   덮개(content.css)의 !important를 이기려고 앞머리 :not(#cr1)… 를 붙임. 인쇄에는 영향 없음 */
-.cr-pg{display:none}
+/* 무대 짜임(2026-12-25 선생님 '재디자인'): 24개가 모두 같은 흰 판·갈색 단추라 게임이 구분되지 않고, 왼쪽 칸은 글자가 작고, 판은 작아 빈 곳이 많던 것을
+   → 머리 한 줄(제목·단계 밑줄 탭·글자 단추) + 게임 색 무대(갈래마다 다른 바탕 그림, scenes.py) + 아래 문제 번호 한 줄. 사고력 수학도 이 틀을 같이 씀.
+   판 크기는 shell.js의 fit()이 무대 높이에 맞춰 키우거나 줄임(1000px~). 덮개의 !important를 이기려고 앞머리 :not(#cr1)…를 붙임. 인쇄에는 영향 없음 */
+.cr-pg,.cr-sum{display:none}
 @media screen{
- html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1320px}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:10px;font-size:28px!important;line-height:1.25!important;margin:0!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:40px!important;height:40px!important;border-radius:10px!important;margin:0!important;font-size:22px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:22px!important;height:22px!important}
- .cr-how{border-width:1px;border-radius:12px}
- .cr-how li+li{margin-top:4px}
- .cr-play{margin-top:0;border-width:1px;border-radius:16px}
- .cr-host{min-height:0}
- .cr-lv .cr-pg{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--lc) 16%,var(--line));overflow:hidden}
- .cr-pg i{display:block;height:100%;background:var(--lc)}
- .cr-nums button{border-width:1px;border-radius:9px;font-variant-numeric:tabular-nums}
- .cr-nums button.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
- .cr-nums button[aria-pressed="true"]{color:#fff}
- .cr-nums button i{right:-4px;top:-5px;width:15px;height:15px;font-size:10px}
- .cr-lv:focus-visible,.cr-nums button:focus-visible,.cr-btn:focus-visible,.cr-how summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ html:not(#cr1):not(#cr2):not(#cr3){--acc:#2864C0!important;--gc:#2F74E0;--st1:color-mix(in srgb,var(--gc) 12%,#fff);--st2:color-mix(in srgb,var(--gc) 26%,#fff);--sc:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 700%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cpath d=%22M0 700V500L200 700z%22 fill=%22%232F74E0%22 opacity=%220.18%22/%3E%3Cpath d=%22M0 500L100 400V600z%22 fill=%22%232F74E0%22 opacity=%220.1%22/%3E%3Cpath d=%22M100 600L200 500V700z%22 fill=%22%232F74E0%22 opacity=%220.13%22/%3E%3Cpath d=%22M215 700L285 630L355 700z%22 fill=%22%232F74E0%22 opacity=%220.09%22/%3E%3Cpath d=%22M1050 560l75 -37.5 75 37.5 -75 37.5z%22 fill=%22%232F74E0%22 opacity=%220.1%22/%3E%3Cpath d=%22M1050 560v75l75 37.5v-75z%22 fill=%22%232F74E0%22 opacity=%220.17%22/%3E%3Cpath d=%22M1200 560v75l-75 37.5v-75z%22 fill=%22%232F74E0%22 opacity=%220.24%22/%3E%3Cpath d=%22M975 672l75 -37.5 75 37.5 -75 37.5z%22 fill=%22%232F74E0%22 opacity=%220.1%22/%3E%3Cpath d=%22M975 672v75l75 37.5v-75z%22 fill=%22%232F74E0%22 opacity=%220.17%22/%3E%3Cpath d=%22M1125 672v75l-75 37.5v-75z%22 fill=%22%232F74E0%22 opacity=%220.24%22/%3E%3Cpath d=%22M1125 672l75 -37.5 75 37.5 -75 37.5z%22 fill=%22%232F74E0%22 opacity=%220.1%22/%3E%3Cpath d=%22M1125 672v75l75 37.5v-75z%22 fill=%22%232F74E0%22 opacity=%220.17%22/%3E%3Cpath d=%22M1275 672v75l-75 37.5v-75z%22 fill=%22%232F74E0%22 opacity=%220.24%22/%3E%3C/svg%3E")}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1440px;display:grid;column-gap:20px;align-items:center}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1;min-width:0}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:12px;font-size:28px!important;font-weight:800!important;line-height:1.2!important;margin:0!important;white-space:nowrap}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:46px!important;height:46px!important;border-radius:13px!important;margin:0!important;font-size:26px!important;flex:none;display:grid!important;place-items:center;background:var(--gc)!important;color:#fff!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:26px!important;height:26px!important;color:#fff!important;stroke:#fff}
+ /* 단계: 밑줄 탭, 밑줄이 푼 만큼 채워짐 */
+ .cr-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv{display:grid;grid-template-columns:auto;justify-items:center;gap:0;padding:6px 14px 8px;border:0!important;border-radius:10px 10px 0 0!important;background:none!important;box-shadow:none!important;text-align:center;position:relative}
+ .cr-lv b{font-size:19px;font-weight:700;line-height:1.3;color:var(--soft)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv .cr-rec{justify-self:center;background:none!important;padding:0;font-size:14px;font-weight:500;color:var(--soft)!important;line-height:1.3;white-space:nowrap}
+ .cr-lv small,.cr-lv .cr-cnt{display:none}
+ .cr-lv .cr-pg{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+ .cr-lv .cr-pg i{display:block;height:100%;background:var(--ok)}
+ .cr-lv:hover b{color:var(--ink)}
+ .cr-lv[aria-selected="true"] b{color:var(--ink);font-weight:800}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv[aria-selected="true"] .cr-rec{color:var(--ink)!important;font-weight:700}
+ .cr-lv[aria-selected="true"] .cr-pg{background:var(--acc)}
+ /* 글자 단추와 펼침 안내 */
+ .cr-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;margin:0}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0!important;border-radius:10px!important;background:none!important;color:var(--ink);font:600 17px/1.2 var(--body);white-space:nowrap;list-style:none;cursor:pointer}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary):hover,html:not(#cr1):not(#cr2):not(#cr3) .cr-how[open]>summary{background:color-mix(in srgb,var(--gc) 14%,transparent)!important}
+ .cr-how>summary::-webkit-details-marker{display:none}
+ .cr-how{position:relative;margin:0!important;padding:0!important;border:0!important;background:none!important}
+ .cr-howb{position:absolute;z-index:30;top:calc(100% + 6px);right:0;width:min(520px,calc(100vw - 32px));padding:18px 22px;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 18px 44px -14px rgba(20,26,38,.4);font-size:17px;line-height:1.6}
+ .cr-howb .cr-in{margin:0 0 10px;font-weight:700}
+ .cr-howb li+li{margin-top:5px}
+ /* 무대 */
+ .cr-play{position:relative;margin:0;padding:18px 24px 14px;border:0;border-radius:24px;display:flex;flex-direction:column;justify-content:center;
+  --line:color-mix(in srgb,var(--gc) 26%,#fff);--bg:color-mix(in srgb,var(--gc) 8%,#fff);--soft:color-mix(in srgb,var(--gc) 22%,#333B4A);--cell:#fff;
+  background:var(--sc) center bottom/cover no-repeat,linear-gradient(var(--st1),var(--st2))}
+ .cr-host{flex:none;min-height:0;gap:14px}
+ .cr-host>p:first-child{font-size:22px;font-weight:600;color:var(--ink);line-height:1.45;text-wrap:balance}
+ .cr-host>p:first-child b{font-weight:800;font-size:1.15em}
+ .cr-host>p:not(:first-child){font-size:16.5px;line-height:1.5}
+ .cr-msg{min-height:0;margin:8px 0 0;font-size:18px;font-weight:700}
+ .cr-msg:empty{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){align-self:center;width:fit-content;max-width:100%!important;padding:8px 18px;border-radius:12px;background:var(--paper);color:var(--ink)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg.bad{color:var(--bad)}html:not(#cr1):not(#cr2):not(#cr3) .cr-msg.ok{color:color-mix(in srgb,var(--ok) 75%,var(--ink))}
+ .cr-done{align-self:center;width:fit-content;max-width:100%;margin-top:12px;padding:10px 12px 10px 22px;border:0;border-radius:16px;background:var(--paper);box-shadow:0 14px 30px -16px rgba(20,26,38,.5);animation:cr-up .35s ease-out}
+ @keyframes cr-up{from{transform:translateY(18px);opacity:0}}
+ .cr-btn.go{min-height:48px;padding:0 20px;border:0;border-radius:12px;font-weight:700}
+ /* 문제 번호 */
+ .cr-numw{display:flex;align-items:center;gap:16px}
+ .cr-sum{display:block;flex:none;font-size:16px;color:var(--soft);white-space:nowrap}.cr-sum b{color:var(--ink);font-size:18px}
+ .cr-nums{flex:1;display:grid;grid-template-columns:repeat(var(--nn,20),minmax(0,1fr));gap:6px;margin:0}
+ .cr-nums[hidden]{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{min-width:0;height:44px;padding:0;border:0;border-radius:11px;background:var(--paper);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button:hover{background:var(--st2)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button.ok{background:color-mix(in srgb,var(--ok) 20%,var(--paper));color:color-mix(in srgb,var(--ok) 60%,var(--ink));font-weight:800}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button[aria-pressed="true"]{background:var(--acc);color:#fff;font-weight:800}
+ .cr-nums button i{right:-3px;top:-4px;width:16px;height:16px;font-size:10px}
+ :is(.cr-lv,.cr-nums button,.cr-btn,.cr-how summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ @media (prefers-color-scheme:dark){html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3){--acc:#88AFED!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html:not([data-theme="light"]):not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}}
+ html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3){--acc:#88AFED!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html[data-theme="dark"]:not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}
 }
 @media screen and (min-width:1000px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(min-content,1fr);column-gap:24px;align-items:start;padding-top:20px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.sub,.cr-levels,.cr-nums,.cr-how){grid-column:1;min-width:0}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-row:1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{grid-row:2;font-size:15px!important;line-height:1.55!important;margin:8px 0 14px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-row:3}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-nums{grid-row:4}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-row:5;margin:14px 0 0;font-size:15px}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-play{grid-column:2;grid-row:1/6;margin:0;padding:12px 20px 14px}
- .cr-levels{grid-template-columns:1fr;gap:6px}
- .cr-lv{grid-template-columns:auto 1fr auto;padding:8px 12px 9px;border-width:1px;border-radius:12px;row-gap:5px}
- .cr-lv b{font-size:18px}
- .cr-lv .cr-rec{font-size:13px}
- .cr-lv .cr-pg{grid-column:1/-1}
- .cr-lv small{display:none}
- .cr-lv[aria-selected="true"]{box-shadow:inset 4px 0 0 var(--lc)}
- .cr-lv[aria-selected="true"] small{display:block;font-size:14px;line-height:1.45}
- .cr-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
- .cr-nums button{min-width:0;height:36px;font-size:16px}
- .cr-bar{margin-bottom:8px}
- .cr-host{gap:10px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:12px;padding:14px 32px 0!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-column:2;justify-self:start;width:min(100%,400px);margin-left:12px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:3;margin-right:-18px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-bar{grid-column:4}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.cr-levels,.cr-how,.cr-bar){grid-row:1}
+ .cr-title,.cr-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cr-play{min-height:var(--sh,520px)}
+ .cr-host{max-width:100%}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(860px,94%)!important;margin:0;box-shadow:0 10px 26px -12px rgba(20,26,38,.5)}
+}
+@media screen and (min-width:1600px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1720px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:34px!important}
+ .cr-lv b{font-size:22px}html:not(#cr1):not(#cr2):not(#cr3) .cr-lv .cr-rec{font-size:16px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{width:480px}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){font-size:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{height:52px;font-size:21px}.cr-sum{font-size:18px}
 }
 @media screen and (max-width:999px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{padding-top:14px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{font-size:15px!important;line-height:1.45!important;margin:4px 0 8px!important}
- .cr-how{margin-bottom:8px}.cr-how summary{font-size:16px}
- .cr-lv small{display:none}
- .cr-lv .cr-pg{grid-column:1/-1;margin-top:3px}
- .cr-nums{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 6px 6px 0;margin-top:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
- .cr-nums::-webkit-scrollbar{display:none}
- .cr-nums button{flex:none;min-width:40px;height:40px}
- .cr-nums::after{content:"";flex:none;width:36px}
- .cr-play{margin-top:4px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding-top:12px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:2;grid-row:var(--hr,1)}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-numw{order:0}
+ .cr-title{margin-right:auto;font-size:21px;font-weight:800}.cr-info{display:none}
+ .cr-play{padding:16px 14px 14px;border-radius:20px}
+ .cr-sum{display:none}
+ .cr-nums{display:flex;flex-wrap:wrap;overflow:visible;padding:5px 0;-webkit-mask:none;mask:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{flex:none;width:44px}
 }
 @media screen and (max-width:640px){
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:34px!important;height:34px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{-webkit-line-clamp:1}
- .cr-lv{border-width:1px}.cr-lv .cr-pg{width:100%}
- .cr-lv .cr-rec{background:none;padding:0;font-size:12.5px}.cr-lv .cr-cnt{display:none}
- .cr-bar{gap:6px}.cr-info{display:none}html:not(#cr1):not(#cr2):not(#cr3) .cr-bar .cr-btn{padding:6px 9px;font-size:15px;border-radius:10px!important}.cr-bar .cr-btn :is(.hj-em,svg){display:none!important}.cr-title{font-size:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important;gap:9px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:38px!important;height:38px!important;border-radius:11px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv{padding:4px 4px 8px}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){padding:0 8px;font-size:16px}
+ .cr-bar .cr-btn :is(.hj-em,svg){display:none!important}
+ .cr-host>p:first-child{font-size:18px}
+ .cr-title{font-size:19px}
+ .cr-done{padding:12px 16px}
 }
-</style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
+
+@media screen and (min-width:1000px){.cr-host:has(.tg-board){display:grid;grid-template-columns:minmax(0,1fr) 270px;justify-content:center;column-gap:44px;row-gap:16px;grid-template-rows:auto 1fr repeat(2,auto) 1fr;justify-items:center}.cr-host:has(.tg-board)>*{grid-column:2}.cr-host:has(.tg-board)>p:first-child{grid-column:1/-1}.cr-host:has(.tg-board)>:nth-child(2){align-self:end}.cr-host:has(.tg-board)>:nth-child(2){grid-row:2}.cr-host:has(.tg-board)>:nth-child(3){grid-row:3}.cr-host:has(.tg-board)>:nth-child(4){grid-row:4}.cr-host:has(.tg-board)>.tg-board.tg-board{grid-column:1;grid-row:2/-1;align-self:center}html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){left:auto;right:24px;transform:none;max-width:400px!important}}</style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
  src:local('Pretendard Bold'),local('Pretendard-Bold'),url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2) format('woff2'),local('Malgun Gothic Bold'),local('MalgunGothicBold'),local('AppleSDGothicNeo-Bold'),local('Noto Sans CJK KR Bold'),local('NotoSansCJKkr-Bold'),local('Noto Sans KR Bold'),local('NotoSansKR-Bold'),local('NanumGothicBold')}
@@ -2641,17 +2680,16 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
 <main>
 <nav class="cr-gnav" aria-label="다른 창의수학게임"><a href="tangram.html" aria-current="page">칠교놀이</a><a href="pento.html">펜토미노 채우기</a><a href="blocks.html">쌓기나무</a><a href="mirror.html">거울 대칭 그림</a><a href="laser.html">빛 거울 길</a><a href="net.html">전개도 접기</a></nav>
 <h1><span class="hj-em hj-ei" aria-hidden="true"><svg class="hj-eis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h16L12 12Z"/><path d="M4 4v16l8-8Z"/><path d="M20 4v8l-4 4-4-4Z"/><path d="M4 20h16v-8"/></svg></span> 칠교놀이</h1>
-<p class="sub">큰 정사각형 하나를 잘라 만든 일곱 조각, 칠교! 조각을 옮기고 돌려서 회색 그림자 모양을 빈틈도 겹침도 없이 꼭 맞게 채워 보세요.</p>
-<details class="cr-how"><summary>이렇게 해요</summary><ul><li>조각을 <b>끌어서</b> 그림자 위로 옮겨요. 가까운 꼭짓점에 착 붙어요.</li><li>조각을 <b>살짝 누르면</b> 오른쪽으로 45° 돌아가요. 아래 단추로 왼쪽으로 돌리거나 <b>뒤집을</b> 수도 있어요(평행사변형은 뒤집어야 맞는 때가 있어요).</li><li>7조각을 모두 써서 그림자를 꼭 맞게 채우면 완성! 풀이와 다른 방법으로 채워도 맞아요.</li><li>💡 실마리: 큰 삼각형 두 개를 먼저 놓을 자리를 찾아보세요. 큰 조각이 갈 곳은 몇 군데 없거든요.</li><li>도전 단계: 칠교 7조각으로 만들 수 있는 <b>볼록한 모양</b>(움푹 들어간 곳이 없는 모양)은 모두 13가지뿐이에요. 1942년 두 수학자(왕·슝)가 증명했어요.</li></ul></details>
 <div class="cr-levels" id="crLevels" role="tablist" aria-label="단계"></div>
-<div class="cr-nums" id="crNums" aria-label="문제 번호"></div>
-<section class="cr-play" id="crPlay" aria-live="polite">
-<div class="cr-bar"><b class="cr-title" id="crTitle"></b><span class="cr-info" id="crInfo"></span><span class="cr-sp"></span>
+<details class="cr-how" id="crHow"><summary>이렇게 해요</summary><div class="cr-howb"><p class="cr-in">큰 정사각형 하나를 잘라 만든 일곱 조각, 칠교! 조각을 옮기고 돌려서 회색 그림자 모양을 빈틈도 겹침도 없이 꼭 맞게 채워 보세요.</p><ul><li>조각을 <b>끌어서</b> 그림자 위로 옮겨요. 가까운 꼭짓점에 착 붙어요.</li><li>조각을 <b>살짝 누르면</b> 오른쪽으로 45° 돌아가요. 아래 단추로 왼쪽으로 돌리거나 <b>뒤집을</b> 수도 있어요(평행사변형은 뒤집어야 맞는 때가 있어요).</li><li>7조각을 모두 써서 그림자를 꼭 맞게 채우면 완성! 풀이와 다른 방법으로 채워도 맞아요.</li><li>💡 실마리: 큰 삼각형 두 개를 먼저 놓을 자리를 찾아보세요. 큰 조각이 갈 곳은 몇 군데 없거든요.</li><li>도전 단계: 칠교 7조각으로 만들 수 있는 <b>볼록한 모양</b>(움푹 들어간 곳이 없는 모양)은 모두 13가지뿐이에요. 1942년 두 수학자(왕·슝)가 증명했어요.</li></ul></div></details>
+<div class="cr-bar"><b class="cr-title" id="crTitle"></b><span class="cr-info" id="crInfo"></span>
 <button type="button" class="cr-btn" id="crHint">💡 힌트</button><button type="button" class="cr-btn" id="crReset">🔄 처음부터</button><button type="button" class="cr-btn" id="crAns">🔑 정답 보기</button></div>
+<section class="cr-play" id="crPlay" aria-live="polite">
 <div class="cr-host" id="crHost"></div>
 <p class="cr-msg" id="crMsg"></p>
 <div class="cr-done" id="crDone" hidden><b>🎉 해냈어요!</b><span id="crDoneT"></span><button type="button" class="cr-btn go" id="crNext">이어서 풀기 →</button></div>
 </section>
+<div class="cr-numw"><span class="cr-sum" id="crSum"></span><div class="cr-nums" id="crNums" aria-label="문제 번호"></div></div>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>생각하는 힘을 기르는 창의수학게임 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
 <script>window.CR={"game":"tangram","levels":[{"id":"easy","nm":"쉬움","rec":"1~2학년","de":"그림자에 조각 선이 보여요. 1~8번은 조각 방향도 맞춰 놓았어요."},{"id":"normal","nm":"보통","rec":"3~4학년","de":"선 없이 그림자만 보고 동물·탈것 모양을 만들어요."},{"id":"hard","nm":"도전","rec":"5~6학년","de":"칠교로 만들 수 있는 볼록한 모양 13가지(삼각형·사각형·오각형·육각형)를 모두 만들어 봐요."}],"data":{"easy":[{"nm":"집","pcs":[[0,1.3333,1.3333,4,0],[1,2.6667,1.3333,6,0],[2,1.3333,3.0,6,0],[3,2.6667,2.3333,2,0],[4,1.6667,3.6667,4,0],[5,2.5,3.5,0,0],[6,2.0,2.5,0,0]],"ln":1,"pre":1},{"nm":"로켓","pcs":[[0,1.6667,1.6667,0,0],[1,2.3333,2.3333,4,0],[2,2.0,0.6667,4,0],[3,1.6667,3.6667,4,0],[4,3.3333,3.6667,6,0],[5,2.5,3.5,0,0],[6,1.0,3.5,0,1]],"ln":1,"pre":1},{"nm":"나무","pcs":[[0,1.3333,1.3333,4,0],[1,2.6667,1.3333,6,0],[2,1.6667,3.0,2,0],[3,3.3333,2.6667,6,0],[4,1.3333,3.6667,6,0],[5,2.5,2.5,0,0],[6,1.0,2.5,0,1]],"ln":1,"pre":1},{"nm":"버섯","pcs":[[0,1.6667,1.6667,0,0],[1,2.3333,2.3333,4,0],[2,3.3333,1.0,6,0],[3,1.6667,0.6667,4,0],[4,0.6667,1.3333,2,0],[5,2.5,0.5,0,0],[6,1.0,0.5,0,1]],"ln":1,"pre":1},{"nm":"물고기","pcs":[[0,1.3333,1.3333,4,0],[1,2.6667,1.3333,6,0],[2,4.6667,2.0,2,0],[3,1.6667,2.3333,2,0],[4,3.3333,2.3333,0,0],[5,2.5,2.5,0,0],[6,1.0,2.5,0,0]],"ln":1,"pre":1},{"nm":"배","pcs":[[0,0.6667,1.3333,6,0],[1,1.6667,3.3333,6,0],[2,3.0,3.3333,0,0],[3,0.6667,0.3333,2,0],[4,0.6667,3.3333,2,0],[5,0.5,2.5,0,0],[6,2.0,2.5,0,0]],"ln":1,"pre":1},{"nm":"크리스마스트리","pcs":[[0,1.3333,1.3333,4,0],[1,2.6667,1.3333,6,0],[2,2.0,2.6667,4,0],[3,1.6667,3.6667,4,0],[4,3.3333,3.6667,6,0],[5,2.5,3.5,0,0],[6,1.0,3.5,0,1]],"ln":1,"pre":1},{"nm":"나비","pcs":[[0,0.6667,1.3333,6,0],[1,0.6667,2.6667,0,0],[2,2.6667,2.0,2,0],[3,3.6667,1.6667,4,0],[4,3.6667,3.3333,2,0],[5,3.5,2.5,0,0],[6,3.5,1.0,2,0]],"ln":1,"pre":1},{"nm":"트로피","pcs":[[0,1.3333,0.6667,2,0],[1,2.6667,0.6667,0,0],[2,1.0,2.6667,4,0],[3,2.6667,1.6667,4,0],[4,3.3333,2.6667,6,0],[5,2.5,2.5,0,0],[6,1.5,2.0,2,1]],"ln":1,"pre":0},{"nm":"기차","pcs":[[0,0.6667,0.6667,0,0],[1,1.3333,1.3333,4,0],[2,1.0,2.3333,0,0],[3,3.3333,1.3333,0,0],[4,2.6667,2.3333,2,0],[5,2.5,1.5,0,0],[6,3.5,2.0,2,0]],"ln":1,"pre":0},{"nm":"의자","pcs":[[0,0.6667,2.3333,6,0],[1,3.3333,2.6667,2,0],[2,0.6667,1.0,2,0],[3,0.3333,0.3333,0,0],[4,3.3333,3.6667,6,0],[5,0.5,3.5,0,0],[6,2.0,2.5,0,0]],"ln":1,"pre":0},{"nm":"성","pcs":[[0,3.3333,1.3333,4,0],[1,1.6667,1.6667,0,0],[2,3.0,2.3333,0,0],[3,3.3333,0.3333,0,0],[4,0.6667,1.3333,2,0],[5,0.5,0.5,0,0],[6,0.5,2.0,2,1]],"ln":1,"pre":0}],"normal":[{"nm":"돛단배","pcs":[[0,1.3333,2.3333,4,0],[1,2.6667,2.3333,6,0],[2,1.3333,1.0,6,0],[3,1.6667,3.3333,2,0],[4,3.3333,3.3333,0,0],[5,2.5,3.5,0,0],[6,1.0,3.5,0,0]]},{"nm":"고양이","pcs":[[0,0.6667,1.3333,6,0],[1,1.3333,2.6667,2,0],[2,1.6667,1.0,2,0],[3,1.3333,3.6667,6,0],[4,2.3333,3.6667,6,0],[5,3.5,3.5,0,0],[6,2.5,3.0,2,1]]},{"nm":"사람","pcs":[[0,1.6667,2.6667,0,0],[1,2.3333,3.3333,4,0],[2,2.0,1.6667,4,0],[3,2.6667,1.3333,2,0],[4,3.3333,1.6667,6,0],[5,1.5,0.5,0,0],[6,1.0,1.5,0,1]]},{"nm":"비행기","pcs":[[0,2.6667,1.6667,0,0],[1,2.3333,3.3333,4,0],[2,4.0,1.6667,4,0],[3,1.6667,1.6667,4,0],[4,3.3333,3.6667,6,0],[5,2.5,0.5,0,0],[6,1.0,1.5,0,1]]},{"nm":"강아지","pcs":[[0,0.6667,1.3333,6,0],[1,4.3333,2.6667,2,0],[2,3.0,2.6667,4,0],[3,2.3333,2.3333,0,0],[4,1.6667,3.3333,2,0],[5,1.5,2.5,0,0],[6,2.0,1.5,0,0]]},{"nm":"자동차","pcs":[[0,1.3333,1.3333,4,0],[1,2.6667,1.3333,6,0],[2,4.3333,2.0,6,0],[3,3.6667,1.3333,2,0],[4,4.6667,2.6667,4,0],[5,1.5,2.5,0,0],[6,3.0,0.5,0,0]]},{"nm":"백조","pcs":[[0,1.3333,3.3333,4,0],[1,3.6667,3.3333,6,0],[2,1.0,0.6667,4,0],[3,1.3333,2.3333,0,0],[4,2.6667,3.6667,4,0],[5,1.5,1.5,0,0],[6,2.5,3.0,2,0]]},{"nm":"토끼","pcs":[[0,0.6667,1.3333,6,0],[1,1.3333,2.6667,2,0],[2,1.6667,1.0,2,0],[3,2.3333,2.6667,6,0],[4,1.3333,3.6667,6,0],[5,2.5,3.5,0,0],[6,3.0,2.5,0,0]]},{"nm":"펭귄","pcs":[[0,1.3333,2.3333,4,0],[1,2.6667,2.6667,0,0],[2,2.3333,1.0,6,0],[3,2.6667,1.6667,4,0],[4,2.6667,3.6667,4,0],[5,1.5,3.5,0,0],[6,1.5,1.0,2,0]]},{"nm":"부엉이","pcs":[[0,0.6667,1.3333,6,0],[1,3.3333,1.3333,4,0],[2,2.0,1.3333,0,0],[3,1.6667,2.3333,2,0],[4,3.3333,2.3333,0,0],[5,2.5,2.5,0,0],[6,1.0,2.5,0,0]]},{"nm":"새","pcs":[[0,2.3333,1.3333,4,0],[1,1.6667,2.6667,0,0],[2,0.6667,3.0,2,0],[3,3.3333,1.6667,6,0],[4,2.6667,2.6667,4,0],[5,3.5,2.5,0,0],[6,3.5,1.0,2,1]]},{"nm":"낙타","pcs":[[0,1.3333,1.3333,4,0],[1,4.6667,1.3333,6,0],[2,3.0,2.3333,0,0],[3,3.6667,0.6667,4,0],[4,2.3333,1.6667,6,0],[5,3.5,1.5,0,0],[6,2.5,1.0,2,1]]},{"nm":"춤추는 사람","pcs":[[0,1.3333,1.3333,4,0],[1,2.6667,1.3333,6,0],[2,2.6667,3.0,2,0],[3,2.3333,2.3333,0,0],[4,3.3333,3.6667,6,0],[5,1.5,2.5,0,0],[6,1.0,3.5,0,1]]}],"hard":[{"nm":"삼각형","pcs":[[0,1.3333,0.6667,2,0],[1,2.6667,0.6667,0,0],[2,2.6667,2.0,2,0],[3,3.6667,1.6667,4,0],[4,3.6667,3.3333,2,0],[5,3.5,2.5,0,0],[6,3.5,1.0,2,0]],"rot":0},{"nm":"정사각형","pcs":[[0,1.3333,1.3333,4,0],[1,2.6667,1.3333,6,0],[2,2.0,3.3333,0,0],[3,1.6667,2.3333,2,0],[4,3.3333,2.3333,0,0],[5,2.5,2.5,0,0],[6,1.0,2.5,0,0]],"rot":1},{"nm":"직사각형","pcs":[[0,0.6667,0.6667,0,0],[1,1.3333,1.3333,4,0],[2,0.3333,3.0,6,0],[3,1.6667,2.3333,2,0],[4,0.6667,3.6667,4,0],[5,1.5,3.5,0,0],[6,1.0,2.5,0,0]],"rot":0},{"nm":"평행사변형","pcs":[[0,0.6667,1.3333,6,0],[1,0.6667,2.6667,0,0],[2,0.6667,4.0,2,0],[3,1.6667,3.6667,4,0],[4,1.6667,5.3333,2,0],[5,1.5,4.5,0,0],[6,1.5,3.0,2,0]],"rot":0},{"nm":"사다리꼴 ①","pcs":[[0,0.6667,0.6667,0,0],[1,1.3333,1.3333,4,0],[2,1.0,2.3333,0,0],[3,1.6667,2.6667,4,0],[4,1.6667,4.3333,2,0],[5,1.5,3.5,0,0],[6,0.5,3.0,2,1]],"rot":0},{"nm":"사다리꼴 ②","pcs":[[0,0.6667,1.3333,6,0],[1,1.3333,2.6667,2,0],[2,1.3333,4.0,6,0],[3,0.3333,3.6667,6,0],[4,0.3333,5.3333,0,0],[5,0.5,4.5,0,0],[6,0.5,3.0,2,1]],"rot":0},{"nm":"사다리꼴 ③","pcs":[[0,0.6667,1.3333,6,0],[1,1.6667,3.6667,0,0],[2,0.6667,4.0,2,0],[3,1.3333,2.6667,6,0],[4,0.3333,3.3333,0,0],[5,0.5,2.5,0,0],[6,2.0,2.5,0,0]],"rot":1},{"nm":"오각형 ①","pcs":[[0,0.6667,1.6667,0,0],[1,1.3333,2.3333,4,0],[2,2.3333,2.0,6,0],[3,0.3333,0.6667,6,0],[4,1.3333,3.3333,0,0],[5,0.5,3.5,0,0],[6,1.0,0.5,0,0]],"rot":0},{"nm":"오각형 ②","pcs":[[0,0.6667,1.3333,6,0],[1,1.3333,2.6667,2,0],[2,2.0,4.3333,0,0],[3,2.3333,2.6667,6,0],[4,1.3333,3.6667,6,0],[5,2.5,3.5,0,0],[6,0.5,3.0,2,1]],"rot":1},{"nm":"육각형 ①","pcs":[[0,0.6667,2.6667,0,0],[1,1.3333,3.3333,4,0],[2,1.0,4.3333,0,0],[3,1.3333,0.6667,6,0],[4,0.6667,1.6667,4,0],[5,1.5,1.5,0,0],[6,0.5,1.0,2,0]],"rot":0},{"nm":"육각형 ②","pcs":[[0,0.6667,1.3333,6,0],[1,1.3333,2.6667,2,0],[2,2.3333,2.0,6,0],[3,1.6667,1.3333,2,0],[4,2.6667,2.6667,4,0],[5,2.5,3.5,0,0],[6,1.0,0.5,0,0]],"rot":0},{"nm":"육각형 ③","pcs":[[0,0.6667,0.6667,0,0],[1,1.3333,1.3333,4,0],[2,2.3333,2.0,6,0],[3,0.6667,2.3333,2,0],[4,2.6667,2.6667,4,0],[5,1.5,2.5,0,0],[6,2.5,1.0,2,1]],"rot":0},{"nm":"육각형 ④","pcs":[[0,0.6667,0.6667,0,0],[1,1.3333,1.3333,4,0],[2,1.0,2.3333,0,0],[3,2.3333,1.3333,0,0],[4,1.6667,2.6667,4,0],[5,2.5,0.5,0,0],[6,2.5,2.0,2,0]],"rot":0}]}};
@@ -2844,7 +2882,9 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
   function drawNums() {
     var n = list().length, h = '';
     for (var i = 1; i <= n; i++) { var r = mine[cur.lv + '-' + i]; h += '<button type="button" data-no="' + i + '" aria-pressed="' + (i === cur.no) + '"' + (r ? ' class="ok"' : '') + '>' + i + (r ? '<i>✓</i>' : '') + '</button>' }
-    $('crNums').innerHTML = h; $('crNums').hidden = n <= 1;
+    $('crNums').innerHTML = h; $('crNums').hidden = n <= 1; $('crNums').style.setProperty('--nn', n);
+    var dn = 0; for (i = 1; i <= n; i++) if (mine[cur.lv + '-' + i]) dn++;
+    $('crSum').innerHTML = lvOf(cur.lv).nm + ' <b>' + dn + '</b> / ' + n + ' 해결';
     var box = $('crNums'), on = box.querySelector('[aria-pressed="true"]');   // 좁은 화면: 한 줄로 밀어 보는 번호 줄에서 지금 번호가 보이게
     if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
   }
@@ -2857,7 +2897,7 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
       if (!used.ans) { var r = { d: 1 }; if (score != null) r.b = old && old.b != null ? Math.min(old.b, score) : score; mine[key] = r; save(KEY, rec) }
       $('crDoneT').innerHTML = (t || '') + (used.ans ? ' <small>(정답 보기를 써서 기록은 남지 않아요)</small>' : used.hint ? ' <small>(힌트 ' + used.hint + '번)</small>' : '');
       $('crDone').hidden = false; $('crNext').hidden = cur.no >= list().length && D.levels[D.levels.length - 1].id === cur.lv;
-      drawLevels(); drawNums(); chime();
+      drawLevels(); drawNums(); chime(); fit(); if ($('crDone').getBoundingClientRect().bottom > window.innerHeight) $('crDone').scrollIntoView({ block: 'center' });
     }
   };
   function open(lv, no) {
@@ -2867,9 +2907,30 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
     $('crTitle').textContent = L.nm + (list().length > 1 ? ' ' + cur.no + '번' : '');
     $('crInfo').textContent = '추천 ' + L.rec;
     drawLevels(); drawNums();
-    window.CRG.render($('crHost'), list()[cur.no - 1], ctx);
+    fit(); window.CRG.render($('crHost'), list()[cur.no - 1], ctx);
+    fit();
     if (history.replaceState) history.replaceState(null, '', '#' + lv + '-' + cur.no);
   }
+  /* 무대 높이를 화면에 맞추고(1000px~) 판을 그 안에 들어가게 키우거나 줄임. 끌어 놓는 자리를 그림 좌표로 계산하는 게임(NOZ)은 제 CSS로만 맞춤 */
+  var NOZ = /^(tangram|pento|laser|nonogram)$/;
+  function fit() {
+    var host = $('crHost'), play = $('crPlay'), wide = window.innerWidth >= 1000; host.style.zoom = ''; play.style.removeProperty('--sh');
+    if (!wide) return;
+    var H = Math.max(440, window.innerHeight - (play.getBoundingClientRect().top + window.scrollY) - $('crNums').parentNode.offsetHeight - 26);
+    play.style.setProperty('--sh', H + 'px');
+    if (NOZ.test(D.game) || /^think/.test(D.game)) return;
+    var used = 34; if ($('crDone').offsetHeight) used += $('crDone').offsetHeight + 12;
+    var room = H - used, z = Math.min(window.innerWidth >= 1600 ? 1.75 : 1.4, room / host.getBoundingClientRect().height);
+    for (var i = 0; i < 12; i++) {
+      z = Math.max(.78, z); host.style.zoom = z.toFixed(3);
+      if (z <= .78 || (host.getBoundingClientRect().height <= room + 1 && host.scrollWidth <= host.clientWidth + 1)) break;
+      z *= .96;
+    }
+  }
+  var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 120) }); window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  document.addEventListener('click', function (e) { var h = $('crHow'); if (h.open && !h.contains(e.target)) h.open = false });
+  document.addEventListener('keydown', function (e) { var h = $('crHow'); if (e.key === 'Escape' && h.open) { h.open = false; h.querySelector('summary').focus() } });
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
   $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });

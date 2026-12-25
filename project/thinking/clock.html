@@ -122,6 +122,7 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 9
 }
 
 
+@media screen and (min-width:1000px){#crHost .th-q{font-size:25px;line-height:1.6;font-weight:600}#crHost .th-keys li,#crHost .th-sol{font-size:19px}}
 /* 머리 줄이기(2026-10-29 디자인팀: 첫 할 일·판이 화면 아래로 밀림) — 단계 카드는 한 줄 머리 + 설명 한 줄 */
 @media screen and (min-width:641px){
  h1{font-size:clamp(30px,3vw,42px)}
@@ -143,69 +144,107 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 9
  .cr-nums button{min-width:36px;height:34px;font-size:15px}
  .cr-gnav{gap:5px}.cr-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
-/* 새 화면 짜임(2026-12-25 선생님 요청 '창의수학 디자인+메뉴 정교화'): 24개 게임 모두 판이 첫 화면 아래(462~511px)에서 시작하던 것을
-   넓은 화면(1000px~)은 왼쪽 단계·문제 번호 | 오른쪽 게임판 두 칸, 좁으면 머리를 한 줄씩으로 줄임. 사고력 수학도 이 틀을 같이 씀.
-   덮개(content.css)의 !important를 이기려고 앞머리 :not(#cr1)… 를 붙임. 인쇄에는 영향 없음 */
-.cr-pg{display:none}
+/* 무대 짜임(2026-12-25 선생님 '재디자인'): 24개가 모두 같은 흰 판·갈색 단추라 게임이 구분되지 않고, 왼쪽 칸은 글자가 작고, 판은 작아 빈 곳이 많던 것을
+   → 머리 한 줄(제목·단계 밑줄 탭·글자 단추) + 게임 색 무대(갈래마다 다른 바탕 그림, scenes.py) + 아래 문제 번호 한 줄. 사고력 수학도 이 틀을 같이 씀.
+   판 크기는 shell.js의 fit()이 무대 높이에 맞춰 키우거나 줄임(1000px~). 덮개의 !important를 이기려고 앞머리 :not(#cr1)…를 붙임. 인쇄에는 영향 없음 */
+.cr-pg,.cr-sum{display:none}
 @media screen{
- html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1320px}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:10px;font-size:28px!important;line-height:1.25!important;margin:0!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:40px!important;height:40px!important;border-radius:10px!important;margin:0!important;font-size:22px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:22px!important;height:22px!important}
- .cr-how{border-width:1px;border-radius:12px}
- .cr-how li+li{margin-top:4px}
- .cr-play{margin-top:0;border-width:1px;border-radius:16px}
- .cr-host{min-height:0}
- .cr-lv .cr-pg{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--lc) 16%,var(--line));overflow:hidden}
- .cr-pg i{display:block;height:100%;background:var(--lc)}
- .cr-nums button{border-width:1px;border-radius:9px;font-variant-numeric:tabular-nums}
- .cr-nums button.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
- .cr-nums button[aria-pressed="true"]{color:#fff}
- .cr-nums button i{right:-4px;top:-5px;width:15px;height:15px;font-size:10px}
- .cr-lv:focus-visible,.cr-nums button:focus-visible,.cr-btn:focus-visible,.cr-how summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ html:not(#cr1):not(#cr2):not(#cr3){--acc:#177163!important;--gc:#1C8C7A;--st1:color-mix(in srgb,var(--gc) 12%,#fff);--st2:color-mix(in srgb,var(--gc) 26%,#fff);--sc:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 700%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Crect x=%22-20%22 y=%22540%22 width=%2290%22 height=%22160%22 rx=%2210%22 fill=%22%231C8C7A%22 opacity=%220.16%22/%3E%3Crect x=%2276%22 y=%22592%22 width=%2290%22 height=%22108%22 rx=%2210%22 fill=%22%231C8C7A%22 opacity=%220.12%22/%3E%3Crect x=%22172%22 y=%22646%22 width=%2290%22 height=%2254%22 rx=%2210%22 fill=%22%231C8C7A%22 opacity=%220.09%22/%3E%3Crect x=%221130%22 y=%22500%22 width=%2290%22 height=%22200%22 rx=%2210%22 fill=%22%231C8C7A%22 opacity=%220.16%22/%3E%3Crect x=%221034%22 y=%22552%22 width=%2290%22 height=%22148%22 rx=%2210%22 fill=%22%231C8C7A%22 opacity=%220.13%22/%3E%3Crect x=%22938%22 y=%22602%22 width=%2290%22 height=%2298%22 rx=%2210%22 fill=%22%231C8C7A%22 opacity=%220.1%22/%3E%3Crect x=%22842%22 y=%22652%22 width=%2290%22 height=%2248%22 rx=%2210%22 fill=%22%231C8C7A%22 opacity=%220.07%22/%3E%3C/svg%3E")}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1440px;display:grid;column-gap:20px;align-items:center}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1;min-width:0}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:12px;font-size:28px!important;font-weight:800!important;line-height:1.2!important;margin:0!important;white-space:nowrap}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:46px!important;height:46px!important;border-radius:13px!important;margin:0!important;font-size:26px!important;flex:none;display:grid!important;place-items:center;background:var(--gc)!important;color:#fff!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:26px!important;height:26px!important;color:#fff!important;stroke:#fff}
+ /* 단계: 밑줄 탭, 밑줄이 푼 만큼 채워짐 */
+ .cr-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv{display:grid;grid-template-columns:auto;justify-items:center;gap:0;padding:6px 14px 8px;border:0!important;border-radius:10px 10px 0 0!important;background:none!important;box-shadow:none!important;text-align:center;position:relative}
+ .cr-lv b{font-size:19px;font-weight:700;line-height:1.3;color:var(--soft)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv .cr-rec{justify-self:center;background:none!important;padding:0;font-size:14px;font-weight:500;color:var(--soft)!important;line-height:1.3;white-space:nowrap}
+ .cr-lv small,.cr-lv .cr-cnt{display:none}
+ .cr-lv .cr-pg{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+ .cr-lv .cr-pg i{display:block;height:100%;background:var(--ok)}
+ .cr-lv:hover b{color:var(--ink)}
+ .cr-lv[aria-selected="true"] b{color:var(--ink);font-weight:800}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv[aria-selected="true"] .cr-rec{color:var(--ink)!important;font-weight:700}
+ .cr-lv[aria-selected="true"] .cr-pg{background:var(--acc)}
+ /* 글자 단추와 펼침 안내 */
+ .cr-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;margin:0}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0!important;border-radius:10px!important;background:none!important;color:var(--ink);font:600 17px/1.2 var(--body);white-space:nowrap;list-style:none;cursor:pointer}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary):hover,html:not(#cr1):not(#cr2):not(#cr3) .cr-how[open]>summary{background:color-mix(in srgb,var(--gc) 14%,transparent)!important}
+ .cr-how>summary::-webkit-details-marker{display:none}
+ .cr-how{position:relative;margin:0!important;padding:0!important;border:0!important;background:none!important}
+ .cr-howb{position:absolute;z-index:30;top:calc(100% + 6px);right:0;width:min(520px,calc(100vw - 32px));padding:18px 22px;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 18px 44px -14px rgba(20,26,38,.4);font-size:17px;line-height:1.6}
+ .cr-howb .cr-in{margin:0 0 10px;font-weight:700}
+ .cr-howb li+li{margin-top:5px}
+ /* 무대 */
+ .cr-play{position:relative;margin:0;padding:18px 24px 14px;border:0;border-radius:24px;display:flex;flex-direction:column;justify-content:center;
+  --line:color-mix(in srgb,var(--gc) 26%,#fff);--bg:color-mix(in srgb,var(--gc) 8%,#fff);--soft:color-mix(in srgb,var(--gc) 22%,#333B4A);--cell:#fff;
+  background:var(--sc) center bottom/cover no-repeat,linear-gradient(var(--st1),var(--st2))}
+ .cr-host{flex:none;min-height:0;gap:14px}
+ .cr-host>p:first-child{font-size:22px;font-weight:600;color:var(--ink);line-height:1.45;text-wrap:balance}
+ .cr-host>p:first-child b{font-weight:800;font-size:1.15em}
+ .cr-host>p:not(:first-child){font-size:16.5px;line-height:1.5}
+ .cr-msg{min-height:0;margin:8px 0 0;font-size:18px;font-weight:700}
+ .cr-msg:empty{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){align-self:center;width:fit-content;max-width:100%!important;padding:8px 18px;border-radius:12px;background:var(--paper);color:var(--ink)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg.bad{color:var(--bad)}html:not(#cr1):not(#cr2):not(#cr3) .cr-msg.ok{color:color-mix(in srgb,var(--ok) 75%,var(--ink))}
+ .cr-done{align-self:center;width:fit-content;max-width:100%;margin-top:12px;padding:10px 12px 10px 22px;border:0;border-radius:16px;background:var(--paper);box-shadow:0 14px 30px -16px rgba(20,26,38,.5);animation:cr-up .35s ease-out}
+ @keyframes cr-up{from{transform:translateY(18px);opacity:0}}
+ .cr-btn.go{min-height:48px;padding:0 20px;border:0;border-radius:12px;font-weight:700}
+ /* 문제 번호 */
+ .cr-numw{display:flex;align-items:center;gap:16px}
+ .cr-sum{display:block;flex:none;font-size:16px;color:var(--soft);white-space:nowrap}.cr-sum b{color:var(--ink);font-size:18px}
+ .cr-nums{flex:1;display:grid;grid-template-columns:repeat(var(--nn,20),minmax(0,1fr));gap:6px;margin:0}
+ .cr-nums[hidden]{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{min-width:0;height:44px;padding:0;border:0;border-radius:11px;background:var(--paper);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button:hover{background:var(--st2)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button.ok{background:color-mix(in srgb,var(--ok) 20%,var(--paper));color:color-mix(in srgb,var(--ok) 60%,var(--ink));font-weight:800}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button[aria-pressed="true"]{background:var(--acc);color:#fff;font-weight:800}
+ .cr-nums button i{right:-3px;top:-4px;width:16px;height:16px;font-size:10px}
+ :is(.cr-lv,.cr-nums button,.cr-btn,.cr-how summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ @media (prefers-color-scheme:dark){html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3){--acc:#75B9AE!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html:not([data-theme="light"]):not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}}
+ html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3){--acc:#75B9AE!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html[data-theme="dark"]:not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}
 }
 @media screen and (min-width:1000px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(min-content,1fr);column-gap:24px;align-items:start;padding-top:20px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.sub,.cr-levels,.cr-nums,.cr-how){grid-column:1;min-width:0}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-row:1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{grid-row:2;font-size:15px!important;line-height:1.55!important;margin:8px 0 14px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-row:3}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-nums{grid-row:4}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-row:5;margin:14px 0 0;font-size:15px}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-play{grid-column:2;grid-row:1/6;margin:0;padding:12px 20px 14px}
- .cr-levels{grid-template-columns:1fr;gap:6px}
- .cr-lv{grid-template-columns:auto 1fr auto;padding:8px 12px 9px;border-width:1px;border-radius:12px;row-gap:5px}
- .cr-lv b{font-size:18px}
- .cr-lv .cr-rec{font-size:13px}
- .cr-lv .cr-pg{grid-column:1/-1}
- .cr-lv small{display:none}
- .cr-lv[aria-selected="true"]{box-shadow:inset 4px 0 0 var(--lc)}
- .cr-lv[aria-selected="true"] small{display:block;font-size:14px;line-height:1.45}
- .cr-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
- .cr-nums button{min-width:0;height:36px;font-size:16px}
- .cr-bar{margin-bottom:8px}
- .cr-host{gap:10px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:12px;padding:14px 32px 0!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-column:2;justify-self:start;width:min(100%,400px);margin-left:12px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:3;margin-right:-18px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-bar{grid-column:4}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.cr-levels,.cr-how,.cr-bar){grid-row:1}
+ .cr-title,.cr-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cr-play{min-height:var(--sh,520px)}
+ .cr-host{max-width:100%}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(860px,94%)!important;margin:0;box-shadow:0 10px 26px -12px rgba(20,26,38,.5)}
+}
+@media screen and (min-width:1600px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1720px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:34px!important}
+ .cr-lv b{font-size:22px}html:not(#cr1):not(#cr2):not(#cr3) .cr-lv .cr-rec{font-size:16px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{width:480px}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){font-size:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{height:52px;font-size:21px}.cr-sum{font-size:18px}
 }
 @media screen and (max-width:999px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{padding-top:14px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{font-size:15px!important;line-height:1.45!important;margin:4px 0 8px!important}
- .cr-how{margin-bottom:8px}.cr-how summary{font-size:16px}
- .cr-lv small{display:none}
- .cr-lv .cr-pg{grid-column:1/-1;margin-top:3px}
- .cr-nums{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 6px 6px 0;margin-top:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
- .cr-nums::-webkit-scrollbar{display:none}
- .cr-nums button{flex:none;min-width:40px;height:40px}
- .cr-nums::after{content:"";flex:none;width:36px}
- .cr-play{margin-top:4px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding-top:12px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:2;grid-row:var(--hr,1)}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-numw{order:0}
+ .cr-title{margin-right:auto;font-size:21px;font-weight:800}.cr-info{display:none}
+ .cr-play{padding:16px 14px 14px;border-radius:20px}
+ .cr-sum{display:none}
+ .cr-nums{display:flex;flex-wrap:wrap;overflow:visible;padding:5px 0;-webkit-mask:none;mask:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{flex:none;width:44px}
 }
 @media screen and (max-width:640px){
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:34px!important;height:34px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{-webkit-line-clamp:1}
- .cr-lv{border-width:1px}.cr-lv .cr-pg{width:100%}
- .cr-lv .cr-rec{background:none;padding:0;font-size:12.5px}.cr-lv .cr-cnt{display:none}
- .cr-bar{gap:6px}.cr-info{display:none}html:not(#cr1):not(#cr2):not(#cr3) .cr-bar .cr-btn{padding:6px 9px;font-size:15px;border-radius:10px!important}.cr-bar .cr-btn :is(.hj-em,svg){display:none!important}.cr-title{font-size:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important;gap:9px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:38px!important;height:38px!important;border-radius:11px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv{padding:4px 4px 8px}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){padding:0 8px;font-size:16px}
+ .cr-bar .cr-btn :is(.hj-em,svg){display:none!important}
+ .cr-host>p:first-child{font-size:18px}
+ .cr-title{font-size:19px}
+ .cr-done{padding:12px 16px}
 }
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
@@ -2683,17 +2722,16 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
 <main>
 <nav class="cr-gnav" aria-label="다른 영역"><a href="pattern.html">수와 규칙</a><a href="blank.html">벌레 먹은 셈</a><a href="logic.html">논리 추리</a><a href="count.html">경우의 수</a><a href="shape.html">도형과 공간</a><a href="clock.html" aria-current="page">시계와 달력</a><a href="strategy.html">문제 해결 전략</a></nav>
 <h1>⏰ 시계와 달력</h1>
-<p class="sub">시계 바늘의 각도, 시간 계산, 요일 계산을 해요. 요일은 7일마다 되풀이된다는 것이 큰 실마리예요.</p>
-<details class="cr-how"><summary>이렇게 해요</summary><ul><li>문제를 읽고 답을 써서 <b>확인</b>을 눌러요(고르는 문제는 답을 누르면 돼요).</li><li>막히면 <b>💡 힌트</b>를 누를 때마다 <b>🔑 생각 열쇠</b>가 하나씩 열려요(모두 3개). 열쇠는 답이 아니라 생각할 길을 알려 줘요.</li><li>맞히면 <b>📝 풀이</b>가 나와요. 내 방법과 견주어 보고, 풀이에 붙은 <b>전략 이름</b>(거꾸로 풀기, 표 만들기 …)을 기억해 두세요.</li><li>🖨️ 이 단계 5문제를 학습지로 인쇄하거나, 정답과 풀이를 인쇄할 수 있어요.</li></ul></details>
 <div class="cr-levels" id="crLevels" role="tablist" aria-label="단계"></div>
-<div class="cr-nums" id="crNums" aria-label="문제 번호"></div>
-<section class="cr-play" id="crPlay" aria-live="polite">
-<div class="cr-bar"><b class="cr-title" id="crTitle"></b><span class="cr-info" id="crInfo"></span><span class="cr-sp"></span>
+<details class="cr-how" id="crHow"><summary>이렇게 해요</summary><div class="cr-howb"><p class="cr-in">시계 바늘의 각도, 시간 계산, 요일 계산을 해요. 요일은 7일마다 되풀이된다는 것이 큰 실마리예요.</p><ul><li>문제를 읽고 답을 써서 <b>확인</b>을 눌러요(고르는 문제는 답을 누르면 돼요).</li><li>막히면 <b>💡 힌트</b>를 누를 때마다 <b>🔑 생각 열쇠</b>가 하나씩 열려요(모두 3개). 열쇠는 답이 아니라 생각할 길을 알려 줘요.</li><li>맞히면 <b>📝 풀이</b>가 나와요. 내 방법과 견주어 보고, 풀이에 붙은 <b>전략 이름</b>(거꾸로 풀기, 표 만들기 …)을 기억해 두세요.</li><li>🖨️ 이 단계 5문제를 학습지로 인쇄하거나, 정답과 풀이를 인쇄할 수 있어요.</li></ul></div></details>
+<div class="cr-bar"><b class="cr-title" id="crTitle"></b><span class="cr-info" id="crInfo"></span>
 <button type="button" class="cr-btn" id="crHint">💡 힌트</button><button type="button" class="cr-btn" id="crReset">🔄 처음부터</button><button type="button" class="cr-btn" id="crAns">🔑 정답 보기</button></div>
+<section class="cr-play" id="crPlay" aria-live="polite">
 <div class="cr-host" id="crHost"></div>
 <p class="cr-msg" id="crMsg"></p>
 <div class="cr-done" id="crDone" hidden><b>🎉 해냈어요!</b><span id="crDoneT"></span><button type="button" class="cr-btn go" id="crNext">이어서 풀기 →</button></div>
 </section>
+<div class="cr-numw"><span class="cr-sum" id="crSum"></span><div class="cr-nums" id="crNums" aria-label="문제 번호"></div></div>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>한 문제를 오래 생각하며 사고력을 기르는 사고력 수학 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
 <script>window.CR={"game":"think-clock","levels":[{"id":"easy","nm":"쉬움","rec":"2~3학년","de":"차근차근 생각하면 풀 수 있는 문제 5개."},{"id":"normal","nm":"보통","rec":"3~4학년","de":"조건을 하나씩 따져야 하는 문제 5개."},{"id":"hard","nm":"도전","rec":"5~6학년","de":"오래 생각해야 하는 도전 문제 5개."}],"data":{"easy":[{"q":"오늘은 월요일이에요. 10일 뒤는 무슨 요일일까요?","a":{"t":"pick","o":["월","화","수","목","금","토","일"],"v":"목"},"k":["7일 뒤는 무슨 요일인가요?","7일 뒤는 다시 월요일","거기서 3일 더"],"s":["7일 뒤는 다시 월요일, 3일 더 가면 목요일."],"fig":null,"tag":null},{"q":"지금은 3시예요. 2시간 30분 뒤는 몇 시 몇 분일까요?","a":{"t":"nums","f":[{"l":"시","v":5},{"l":"분","v":30}]},"k":["먼저 2시간 뒤는?","5시","거기서 30분 더"],"s":["3시 → 2시간 뒤 5시 → 30분 뒤 5시 30분"],"fig":"<svg class=\"th-fig\" viewBox=\"0 0 160 160\" role=\"img\" aria-label=\"3시 0분을 가리키는 시계\" style=\"max-width:160px\"><circle cx=\"80\" cy=\"80\" r=\"70\" class=\"th-face\"/><line x1=\"80.0\" y1=\"18.0\" x2=\"80.0\" y2=\"12.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"35.0\" text-anchor=\"middle\" class=\"th-num\">12</text><line x1=\"111.0\" y1=\"26.3\" x2=\"114.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"105.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">1</text><line x1=\"133.7\" y1=\"49.0\" x2=\"138.9\" y2=\"46.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">2</text><line x1=\"142.0\" y1=\"80.0\" x2=\"148.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"130.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">3</text><line x1=\"133.7\" y1=\"111.0\" x2=\"138.9\" y2=\"114.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">4</text><line x1=\"111.0\" y1=\"133.7\" x2=\"114.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"105.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">5</text><line x1=\"80.0\" y1=\"142.0\" x2=\"80.0\" y2=\"148.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"135.0\" text-anchor=\"middle\" class=\"th-num\">6</text><line x1=\"49.0\" y1=\"133.7\" x2=\"46.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"55.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">7</text><line x1=\"26.3\" y1=\"111.0\" x2=\"21.1\" y2=\"114.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">8</text><line x1=\"18.0\" y1=\"80.0\" x2=\"12.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"30.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">9</text><line x1=\"26.3\" y1=\"49.0\" x2=\"21.1\" y2=\"46.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">10</text><line x1=\"49.0\" y1=\"26.3\" x2=\"46.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"55.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">11</text><line x1=\"80\" y1=\"80\" x2=\"115.0\" y2=\"80.0\" class=\"th-hh\"/><line x1=\"80\" y1=\"80\" x2=\"80.0\" y2=\"25.4\" class=\"th-mh\"/><circle cx=\"80\" cy=\"80\" r=\"4\" class=\"th-dot\"/></svg>","tag":null},{"q":"1년 12달 중에서 30일까지 있는 달은 몇 개일까요? (2월은 빼요)","a":{"t":"num","v":4,"u":"개"},"k":["31일까지 있는 달을 먼저 떠올려 보세요: 1, 3, 5, 7, 8, 10, 12월","2월은 28일이나 29일이에요.","남은 달은?"],"s":["31일인 달 7개(1·3·5·7·8·10·12월), 2월을 빼면 30일인 달은 4·6·9·11월 → 4개"],"fig":null,"tag":null},{"q":"오늘은 5월 30일이에요. 3일 뒤는 몇 월 며칠일까요?","a":{"t":"nums","f":[{"l":"월","v":6},{"l":"일","v":2}]},"k":["5월은 며칠까지 있나요?","5월 31일까지 있어요.","31일 다음 날은 6월 1일"],"s":["5월 31일(1일 뒤) → 6월 1일(2일 뒤) → 6월 2일(3일 뒤)"],"fig":null,"tag":null},{"q":"시계의 긴바늘이 한 바퀴 도는 데 걸리는 시간은 몇 분일까요?","a":{"t":"num","v":60,"u":"분"},"k":["긴바늘은 무엇을 가리키나요?","긴바늘이 한 바퀴 돌면 1시간이 지나요.","1시간 = ? 분"],"s":["긴바늘이 한 바퀴 = 1시간 = 60분"],"fig":null,"tag":null}],"normal":[{"q":"3시 정각에 시계의 긴바늘과 짧은바늘이 이루는 작은 쪽의 각도는 몇 도일까요?","a":{"t":"num","v":90,"u":"도"},"k":["시계 한 바퀴는 360도, 숫자는 12개예요.","숫자 한 칸 = 360 ÷ 12 = 30도","3시: 긴바늘은 12, 짧은바늘은 3 → 몇 칸?"],"s":["숫자 한 칸은 30도. 12에서 3까지 3칸 → 30 × 3 = 90도"],"fig":"<svg class=\"th-fig\" viewBox=\"0 0 160 160\" role=\"img\" aria-label=\"3시 0분을 가리키는 시계\" style=\"max-width:160px\"><circle cx=\"80\" cy=\"80\" r=\"70\" class=\"th-face\"/><line x1=\"80.0\" y1=\"18.0\" x2=\"80.0\" y2=\"12.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"35.0\" text-anchor=\"middle\" class=\"th-num\">12</text><line x1=\"111.0\" y1=\"26.3\" x2=\"114.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"105.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">1</text><line x1=\"133.7\" y1=\"49.0\" x2=\"138.9\" y2=\"46.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">2</text><line x1=\"142.0\" y1=\"80.0\" x2=\"148.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"130.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">3</text><line x1=\"133.7\" y1=\"111.0\" x2=\"138.9\" y2=\"114.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">4</text><line x1=\"111.0\" y1=\"133.7\" x2=\"114.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"105.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">5</text><line x1=\"80.0\" y1=\"142.0\" x2=\"80.0\" y2=\"148.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"135.0\" text-anchor=\"middle\" class=\"th-num\">6</text><line x1=\"49.0\" y1=\"133.7\" x2=\"46.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"55.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">7</text><line x1=\"26.3\" y1=\"111.0\" x2=\"21.1\" y2=\"114.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">8</text><line x1=\"18.0\" y1=\"80.0\" x2=\"12.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"30.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">9</text><line x1=\"26.3\" y1=\"49.0\" x2=\"21.1\" y2=\"46.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">10</text><line x1=\"49.0\" y1=\"26.3\" x2=\"46.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"55.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">11</text><line x1=\"80\" y1=\"80\" x2=\"115.0\" y2=\"80.0\" class=\"th-hh\"/><line x1=\"80\" y1=\"80\" x2=\"80.0\" y2=\"25.4\" class=\"th-mh\"/><circle cx=\"80\" cy=\"80\" r=\"4\" class=\"th-dot\"/></svg>","tag":null},{"q":"2시 정각에 시계의 두 바늘이 이루는 작은 쪽의 각도는 몇 도일까요?","a":{"t":"num","v":60,"u":"도"},"k":["숫자 한 칸은 몇 도인가요?","30도","12에서 2까지 몇 칸?"],"s":["12에서 2까지 2칸 → 30 × 2 = 60도"],"fig":"<svg class=\"th-fig\" viewBox=\"0 0 160 160\" role=\"img\" aria-label=\"2시 0분을 가리키는 시계\" style=\"max-width:160px\"><circle cx=\"80\" cy=\"80\" r=\"70\" class=\"th-face\"/><line x1=\"80.0\" y1=\"18.0\" x2=\"80.0\" y2=\"12.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"35.0\" text-anchor=\"middle\" class=\"th-num\">12</text><line x1=\"111.0\" y1=\"26.3\" x2=\"114.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"105.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">1</text><line x1=\"133.7\" y1=\"49.0\" x2=\"138.9\" y2=\"46.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">2</text><line x1=\"142.0\" y1=\"80.0\" x2=\"148.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"130.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">3</text><line x1=\"133.7\" y1=\"111.0\" x2=\"138.9\" y2=\"114.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">4</text><line x1=\"111.0\" y1=\"133.7\" x2=\"114.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"105.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">5</text><line x1=\"80.0\" y1=\"142.0\" x2=\"80.0\" y2=\"148.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"135.0\" text-anchor=\"middle\" class=\"th-num\">6</text><line x1=\"49.0\" y1=\"133.7\" x2=\"46.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"55.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">7</text><line x1=\"26.3\" y1=\"111.0\" x2=\"21.1\" y2=\"114.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">8</text><line x1=\"18.0\" y1=\"80.0\" x2=\"12.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"30.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">9</text><line x1=\"26.3\" y1=\"49.0\" x2=\"21.1\" y2=\"46.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">10</text><line x1=\"49.0\" y1=\"26.3\" x2=\"46.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"55.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">11</text><line x1=\"80\" y1=\"80\" x2=\"110.3\" y2=\"62.5\" class=\"th-hh\"/><line x1=\"80\" y1=\"80\" x2=\"80.0\" y2=\"25.4\" class=\"th-mh\"/><circle cx=\"80\" cy=\"80\" r=\"4\" class=\"th-dot\"/></svg>","tag":null},{"q":"어느 달 1일이 수요일이에요. 같은 달 31일은 무슨 요일일까요?","a":{"t":"pick","o":["월","화","수","목","금","토","일"],"v":"금"},"k":["1일, 8일, 15일, 22일, 29일은 모두 같은 요일이에요.","29일 = 수요일","29일에서 2일 뒤"],"s":["7일마다 같은 요일: 1·8·15·22·29일이 수요일. 31일은 29일의 2일 뒤 → 금요일"],"fig":null,"tag":null},{"q":"오전 9시 40분에 출발해서 1시간 35분 뒤에 도착했어요. 도착한 시각은 몇 시 몇 분일까요?","a":{"t":"nums","f":[{"l":"시","v":11},{"l":"분","v":15}]},"k":["먼저 1시간 뒤는?","10시 40분","35분 더: 40 + 35 = 75분 → 1시간 15분"],"s":["9시 40분 + 1시간 = 10시 40분, + 35분 = 10시 75분 = 11시 15분"],"fig":null,"tag":null},{"q":"하루 동안 시계의 짧은바늘은 몇 바퀴 돌까요?","a":{"t":"num","v":2,"u":"바퀴"},"k":["짧은바늘이 한 바퀴 도는 데 몇 시간 걸리나요?","12시간에 한 바퀴","하루는 24시간"],"s":["짧은바늘은 12시간에 한 바퀴 → 24시간에 2바퀴"],"fig":null,"tag":null}],"hard":[{"q":"4시 30분에 시계의 두 바늘이 이루는 작은 쪽의 각도는 몇 도일까요?","a":{"t":"num","v":45,"u":"도"},"k":["긴바늘은 6을 가리켜요.","짧은바늘은 4와 5의 한가운데에 있어요(30분이 지났으니까).","짧은바늘에서 6까지는 한 칸 반"],"s":["짧은바늘은 4와 5 사이 한가운데, 긴바늘은 6 → 한 칸 반 = 30 × 1.5 = 45도"],"fig":"<svg class=\"th-fig\" viewBox=\"0 0 160 160\" role=\"img\" aria-label=\"4시 30분을 가리키는 시계\" style=\"max-width:160px\"><circle cx=\"80\" cy=\"80\" r=\"70\" class=\"th-face\"/><line x1=\"80.0\" y1=\"18.0\" x2=\"80.0\" y2=\"12.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"35.0\" text-anchor=\"middle\" class=\"th-num\">12</text><line x1=\"111.0\" y1=\"26.3\" x2=\"114.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"105.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">1</text><line x1=\"133.7\" y1=\"49.0\" x2=\"138.9\" y2=\"46.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">2</text><line x1=\"142.0\" y1=\"80.0\" x2=\"148.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"130.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">3</text><line x1=\"133.7\" y1=\"111.0\" x2=\"138.9\" y2=\"114.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">4</text><line x1=\"111.0\" y1=\"133.7\" x2=\"114.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"105.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">5</text><line x1=\"80.0\" y1=\"142.0\" x2=\"80.0\" y2=\"148.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"135.0\" text-anchor=\"middle\" class=\"th-num\">6</text><line x1=\"49.0\" y1=\"133.7\" x2=\"46.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"55.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">7</text><line x1=\"26.3\" y1=\"111.0\" x2=\"21.1\" y2=\"114.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">8</text><line x1=\"18.0\" y1=\"80.0\" x2=\"12.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"30.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">9</text><line x1=\"26.3\" y1=\"49.0\" x2=\"21.1\" y2=\"46.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">10</text><line x1=\"49.0\" y1=\"26.3\" x2=\"46.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"55.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">11</text><line x1=\"80\" y1=\"80\" x2=\"104.7\" y2=\"104.7\" class=\"th-hh\"/><line x1=\"80\" y1=\"80\" x2=\"80.0\" y2=\"134.6\" class=\"th-mh\"/><circle cx=\"80\" cy=\"80\" r=\"4\" class=\"th-dot\"/></svg>","tag":null},{"q":"3시 20분에 시계의 두 바늘이 이루는 작은 쪽의 각도는 몇 도일까요?","a":{"t":"num","v":20,"u":"도"},"k":["긴바늘은 4를 가리켜요.","짧은바늘은 1시간(60분)에 30도 움직여요. 20분이면?","짧은바늘은 3에서 10도 더 간 곳"],"s":["긴바늘: 4(12에서 120도). 짧은바늘: 3에서 20분 동안 10도 더 → 100도. 120 − 100 = 20도"],"fig":"<svg class=\"th-fig\" viewBox=\"0 0 160 160\" role=\"img\" aria-label=\"3시 20분을 가리키는 시계\" style=\"max-width:160px\"><circle cx=\"80\" cy=\"80\" r=\"70\" class=\"th-face\"/><line x1=\"80.0\" y1=\"18.0\" x2=\"80.0\" y2=\"12.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"35.0\" text-anchor=\"middle\" class=\"th-num\">12</text><line x1=\"111.0\" y1=\"26.3\" x2=\"114.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"105.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">1</text><line x1=\"133.7\" y1=\"49.0\" x2=\"138.9\" y2=\"46.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">2</text><line x1=\"142.0\" y1=\"80.0\" x2=\"148.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"130.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">3</text><line x1=\"133.7\" y1=\"111.0\" x2=\"138.9\" y2=\"114.0\" class=\"th-tick\"/><text x=\"123.3\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">4</text><line x1=\"111.0\" y1=\"133.7\" x2=\"114.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"105.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">5</text><line x1=\"80.0\" y1=\"142.0\" x2=\"80.0\" y2=\"148.0\" class=\"th-tick\"/><text x=\"80.0\" y=\"135.0\" text-anchor=\"middle\" class=\"th-num\">6</text><line x1=\"49.0\" y1=\"133.7\" x2=\"46.0\" y2=\"138.9\" class=\"th-tick\"/><text x=\"55.0\" y=\"128.3\" text-anchor=\"middle\" class=\"th-num\">7</text><line x1=\"26.3\" y1=\"111.0\" x2=\"21.1\" y2=\"114.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"110.0\" text-anchor=\"middle\" class=\"th-num\">8</text><line x1=\"18.0\" y1=\"80.0\" x2=\"12.0\" y2=\"80.0\" class=\"th-tick\"/><text x=\"30.0\" y=\"85.0\" text-anchor=\"middle\" class=\"th-num\">9</text><line x1=\"26.3\" y1=\"49.0\" x2=\"21.1\" y2=\"46.0\" class=\"th-tick\"/><text x=\"36.7\" y=\"60.0\" text-anchor=\"middle\" class=\"th-num\">10</text><line x1=\"49.0\" y1=\"26.3\" x2=\"46.0\" y2=\"21.1\" class=\"th-tick\"/><text x=\"55.0\" y=\"41.7\" text-anchor=\"middle\" class=\"th-num\">11</text><line x1=\"80\" y1=\"80\" x2=\"114.5\" y2=\"86.1\" class=\"th-hh\"/><line x1=\"80\" y1=\"80\" x2=\"127.3\" y2=\"107.3\" class=\"th-mh\"/><circle cx=\"80\" cy=\"80\" r=\"4\" class=\"th-dot\"/></svg>","tag":null},{"q":"어느 해 1월 1일이 월요일이에요. 그해 2월 1일은 무슨 요일일까요?","a":{"t":"pick","o":["월","화","수","목","금","토","일"],"v":"목"},"k":["1월은 며칠까지 있나요?","2월 1일은 1월 1일의 31일 뒤","31 = 7 × 4 + 3"],"s":["2월 1일은 31일 뒤. 31 ÷ 7 = 4 … 3 → 월요일에서 3일 뒤 = 목요일"],"fig":null,"tag":null},{"q":"하루에 2분씩 늦게 가는 시계가 있어요. 월요일 낮 12시에 시각을 맞추었어요. 다음 주 월요일 낮 12시에 이 시계는 몇 분 늦을까요?","a":{"t":"num","v":14,"u":"분"},"k":["다음 주 월요일 낮 12시까지 며칠이 지나나요?","7일","하루에 2분씩"],"s":["7일 × 2분 = 14분 늦어요(이 시계는 11시 46분을 가리켜요)."],"fig":null,"tag":null},{"q":"하루(0시부터 다음 날 0시 전까지) 동안 시계의 긴바늘과 짧은바늘이 완전히 겹치는 것은 몇 번일까요?","a":{"t":"num","v":22,"u":"번"},"k":["12시 정각에 한 번 겹쳐요. 그다음은 1시 5분쯤, 2시 10분쯤 …","11시 대에는 겹치지 않고 바로 12시에 겹쳐요.","12시간 동안 11번 겹쳐요."],"s":["12시간 동안 0시, 1시 5분쯤, 2시 11분쯤 … 10시 54분쯤으로 11번 겹쳐요(11시 대에는 없어요). 하루는 24시간 → 22번"],"fig":null,"tag":null}]}};
@@ -2821,7 +2859,9 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
   function drawNums() {
     var n = list().length, h = '';
     for (var i = 1; i <= n; i++) { var r = mine[cur.lv + '-' + i]; h += '<button type="button" data-no="' + i + '" aria-pressed="' + (i === cur.no) + '"' + (r ? ' class="ok"' : '') + '>' + i + (r ? '<i>✓</i>' : '') + '</button>' }
-    $('crNums').innerHTML = h; $('crNums').hidden = n <= 1;
+    $('crNums').innerHTML = h; $('crNums').hidden = n <= 1; $('crNums').style.setProperty('--nn', n);
+    var dn = 0; for (i = 1; i <= n; i++) if (mine[cur.lv + '-' + i]) dn++;
+    $('crSum').innerHTML = lvOf(cur.lv).nm + ' <b>' + dn + '</b> / ' + n + ' 해결';
     var box = $('crNums'), on = box.querySelector('[aria-pressed="true"]');   // 좁은 화면: 한 줄로 밀어 보는 번호 줄에서 지금 번호가 보이게
     if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
   }
@@ -2834,7 +2874,7 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
       if (!used.ans) { var r = { d: 1 }; if (score != null) r.b = old && old.b != null ? Math.min(old.b, score) : score; mine[key] = r; save(KEY, rec) }
       $('crDoneT').innerHTML = (t || '') + (used.ans ? ' <small>(정답 보기를 써서 기록은 남지 않아요)</small>' : used.hint ? ' <small>(힌트 ' + used.hint + '번)</small>' : '');
       $('crDone').hidden = false; $('crNext').hidden = cur.no >= list().length && D.levels[D.levels.length - 1].id === cur.lv;
-      drawLevels(); drawNums(); chime();
+      drawLevels(); drawNums(); chime(); fit(); if ($('crDone').getBoundingClientRect().bottom > window.innerHeight) $('crDone').scrollIntoView({ block: 'center' });
     }
   };
   function open(lv, no) {
@@ -2844,9 +2884,30 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
     $('crTitle').textContent = L.nm + (list().length > 1 ? ' ' + cur.no + '번' : '');
     $('crInfo').textContent = '추천 ' + L.rec;
     drawLevels(); drawNums();
-    window.CRG.render($('crHost'), list()[cur.no - 1], ctx);
+    fit(); window.CRG.render($('crHost'), list()[cur.no - 1], ctx);
+    fit();
     if (history.replaceState) history.replaceState(null, '', '#' + lv + '-' + cur.no);
   }
+  /* 무대 높이를 화면에 맞추고(1000px~) 판을 그 안에 들어가게 키우거나 줄임. 끌어 놓는 자리를 그림 좌표로 계산하는 게임(NOZ)은 제 CSS로만 맞춤 */
+  var NOZ = /^(tangram|pento|laser|nonogram)$/;
+  function fit() {
+    var host = $('crHost'), play = $('crPlay'), wide = window.innerWidth >= 1000; host.style.zoom = ''; play.style.removeProperty('--sh');
+    if (!wide) return;
+    var H = Math.max(440, window.innerHeight - (play.getBoundingClientRect().top + window.scrollY) - $('crNums').parentNode.offsetHeight - 26);
+    play.style.setProperty('--sh', H + 'px');
+    if (NOZ.test(D.game) || /^think/.test(D.game)) return;
+    var used = 34; if ($('crDone').offsetHeight) used += $('crDone').offsetHeight + 12;
+    var room = H - used, z = Math.min(window.innerWidth >= 1600 ? 1.75 : 1.4, room / host.getBoundingClientRect().height);
+    for (var i = 0; i < 12; i++) {
+      z = Math.max(.78, z); host.style.zoom = z.toFixed(3);
+      if (z <= .78 || (host.getBoundingClientRect().height <= room + 1 && host.scrollWidth <= host.clientWidth + 1)) break;
+      z *= .96;
+    }
+  }
+  var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 120) }); window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  document.addEventListener('click', function (e) { var h = $('crHow'); if (h.open && !h.contains(e.target)) h.open = false });
+  document.addEventListener('keydown', function (e) { var h = $('crHow'); if (e.key === 'Escape' && h.open) { h.open = false; h.querySelector('summary').focus() } });
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
   $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });

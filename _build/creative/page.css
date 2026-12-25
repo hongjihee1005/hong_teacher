@@ -73,67 +73,105 @@ button{font:inherit;color:inherit;cursor:pointer}
  .cr-nums button{min-width:36px;height:34px;font-size:15px}
  .cr-gnav{gap:5px}.cr-gnav a{min-height:30px;padding:2px 10px;font-size:13.5px}
 }
-/* 새 화면 짜임(2026-12-25 선생님 요청 '창의수학 디자인+메뉴 정교화'): 24개 게임 모두 판이 첫 화면 아래(462~511px)에서 시작하던 것을
-   넓은 화면(1000px~)은 왼쪽 단계·문제 번호 | 오른쪽 게임판 두 칸, 좁으면 머리를 한 줄씩으로 줄임. 사고력 수학도 이 틀을 같이 씀.
-   덮개(content.css)의 !important를 이기려고 앞머리 :not(#cr1)… 를 붙임. 인쇄에는 영향 없음 */
-.cr-pg{display:none}
+/* 무대 짜임(2026-12-25 선생님 '재디자인'): 24개가 모두 같은 흰 판·갈색 단추라 게임이 구분되지 않고, 왼쪽 칸은 글자가 작고, 판은 작아 빈 곳이 많던 것을
+   → 머리 한 줄(제목·단계 밑줄 탭·글자 단추) + 게임 색 무대(갈래마다 다른 바탕 그림, scenes.py) + 아래 문제 번호 한 줄. 사고력 수학도 이 틀을 같이 씀.
+   판 크기는 shell.js의 fit()이 무대 높이에 맞춰 키우거나 줄임(1000px~). 덮개의 !important를 이기려고 앞머리 :not(#cr1)…를 붙임. 인쇄에는 영향 없음 */
+.cr-pg,.cr-sum{display:none}
 @media screen{
- html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1320px}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:10px;font-size:28px!important;line-height:1.25!important;margin:0!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:40px!important;height:40px!important;border-radius:10px!important;margin:0!important;font-size:22px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:22px!important;height:22px!important}
- .cr-how{border-width:1px;border-radius:12px}
- .cr-how li+li{margin-top:4px}
- .cr-play{margin-top:0;border-width:1px;border-radius:16px}
- .cr-host{min-height:0}
- .cr-lv .cr-pg{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--lc) 16%,var(--line));overflow:hidden}
- .cr-pg i{display:block;height:100%;background:var(--lc)}
- .cr-nums button{border-width:1px;border-radius:9px;font-variant-numeric:tabular-nums}
- .cr-nums button.ok{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
- .cr-nums button[aria-pressed="true"]{color:#fff}
- .cr-nums button i{right:-4px;top:-5px;width:15px;height:15px;font-size:10px}
- .cr-lv:focus-visible,.cr-nums button:focus-visible,.cr-btn:focus-visible,.cr-how summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ html:not(#cr1):not(#cr2):not(#cr3){--acc:{TONE}!important;--gc:{ACC};--st1:color-mix(in srgb,var(--gc) 12%,#fff);--st2:color-mix(in srgb,var(--gc) 26%,#fff);--sc:{SCENE}}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1440px;display:grid;column-gap:20px;align-items:center}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1;min-width:0}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{display:flex!important;align-items:center;gap:12px;font-size:28px!important;font-weight:800!important;line-height:1.2!important;margin:0!important;white-space:nowrap}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:46px!important;height:46px!important;border-radius:13px!important;margin:0!important;font-size:26px!important;flex:none;display:grid!important;place-items:center;background:var(--gc)!important;color:#fff!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child>svg{width:26px!important;height:26px!important;color:#fff!important;stroke:#fff}
+ /* 단계: 밑줄 탭, 밑줄이 푼 만큼 채워짐 */
+ .cr-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv{display:grid;grid-template-columns:auto;justify-items:center;gap:0;padding:6px 14px 8px;border:0!important;border-radius:10px 10px 0 0!important;background:none!important;box-shadow:none!important;text-align:center;position:relative}
+ .cr-lv b{font-size:19px;font-weight:700;line-height:1.3;color:var(--soft)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv .cr-rec{justify-self:center;background:none!important;padding:0;font-size:14px;font-weight:500;color:var(--soft)!important;line-height:1.3;white-space:nowrap}
+ .cr-lv small,.cr-lv .cr-cnt{display:none}
+ .cr-lv .cr-pg{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+ .cr-lv .cr-pg i{display:block;height:100%;background:var(--ok)}
+ .cr-lv:hover b{color:var(--ink)}
+ .cr-lv[aria-selected="true"] b{color:var(--ink);font-weight:800}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv[aria-selected="true"] .cr-rec{color:var(--ink)!important;font-weight:700}
+ .cr-lv[aria-selected="true"] .cr-pg{background:var(--acc)}
+ /* 글자 단추와 펼침 안내 */
+ .cr-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;margin:0}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0!important;border-radius:10px!important;background:none!important;color:var(--ink);font:600 17px/1.2 var(--body);white-space:nowrap;list-style:none;cursor:pointer}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary):hover,html:not(#cr1):not(#cr2):not(#cr3) .cr-how[open]>summary{background:color-mix(in srgb,var(--gc) 14%,transparent)!important}
+ .cr-how>summary::-webkit-details-marker{display:none}
+ .cr-how{position:relative;margin:0!important;padding:0!important;border:0!important;background:none!important}
+ .cr-howb{position:absolute;z-index:30;top:calc(100% + 6px);right:0;width:min(520px,calc(100vw - 32px));padding:18px 22px;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 18px 44px -14px rgba(20,26,38,.4);font-size:17px;line-height:1.6}
+ .cr-howb .cr-in{margin:0 0 10px;font-weight:700}
+ .cr-howb li+li{margin-top:5px}
+ /* 무대 */
+ .cr-play{position:relative;margin:0;padding:18px 24px 14px;border:0;border-radius:24px;display:flex;flex-direction:column;justify-content:center;
+  --line:color-mix(in srgb,var(--gc) 26%,#fff);--bg:color-mix(in srgb,var(--gc) 8%,#fff);--soft:color-mix(in srgb,var(--gc) 22%,#333B4A);--cell:#fff;
+  background:var(--sc) center bottom/cover no-repeat,linear-gradient(var(--st1),var(--st2))}
+ .cr-host{flex:none;min-height:0;gap:14px}
+ .cr-host>p:first-child{font-size:22px;font-weight:600;color:var(--ink);line-height:1.45;text-wrap:balance}
+ .cr-host>p:first-child b{font-weight:800;font-size:1.15em}
+ .cr-host>p:not(:first-child){font-size:16.5px;line-height:1.5}
+ .cr-msg{min-height:0;margin:8px 0 0;font-size:18px;font-weight:700}
+ .cr-msg:empty{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){align-self:center;width:fit-content;max-width:100%!important;padding:8px 18px;border-radius:12px;background:var(--paper);color:var(--ink)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg.bad{color:var(--bad)}html:not(#cr1):not(#cr2):not(#cr3) .cr-msg.ok{color:color-mix(in srgb,var(--ok) 75%,var(--ink))}
+ .cr-done{align-self:center;width:fit-content;max-width:100%;margin-top:12px;padding:10px 12px 10px 22px;border:0;border-radius:16px;background:var(--paper);box-shadow:0 14px 30px -16px rgba(20,26,38,.5);animation:cr-up .35s ease-out}
+ @keyframes cr-up{from{transform:translateY(18px);opacity:0}}
+ .cr-btn.go{min-height:48px;padding:0 20px;border:0;border-radius:12px;font-weight:700}
+ /* 문제 번호 */
+ .cr-numw{display:flex;align-items:center;gap:16px}
+ .cr-sum{display:block;flex:none;font-size:16px;color:var(--soft);white-space:nowrap}.cr-sum b{color:var(--ink);font-size:18px}
+ .cr-nums{flex:1;display:grid;grid-template-columns:repeat(var(--nn,20),minmax(0,1fr));gap:6px;margin:0}
+ .cr-nums[hidden]{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{min-width:0;height:44px;padding:0;border:0;border-radius:11px;background:var(--paper);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button:hover{background:var(--st2)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button.ok{background:color-mix(in srgb,var(--ok) 20%,var(--paper));color:color-mix(in srgb,var(--ok) 60%,var(--ink));font-weight:800}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button[aria-pressed="true"]{background:var(--acc);color:#fff;font-weight:800}
+ .cr-nums button i{right:-3px;top:-4px;width:16px;height:16px;font-size:10px}
+ :is(.cr-lv,.cr-nums button,.cr-btn,.cr-how summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ @media (prefers-color-scheme:dark){html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3){--acc:{BRIGHT}!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html:not([data-theme="light"]):not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}}
+ html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3){--acc:{BRIGHT}!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html[data-theme="dark"]:not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}
 }
 @media screen and (min-width:1000px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(min-content,1fr);column-gap:24px;align-items:start;padding-top:20px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>*{grid-column:1/-1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.sub,.cr-levels,.cr-nums,.cr-how){grid-column:1;min-width:0}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-row:1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{grid-row:2;font-size:15px!important;line-height:1.55!important;margin:8px 0 14px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-row:3}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-nums{grid-row:4}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-row:5;margin:14px 0 0;font-size:15px}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-play{grid-column:2;grid-row:1/6;margin:0;padding:12px 20px 14px}
- .cr-levels{grid-template-columns:1fr;gap:6px}
- .cr-lv{grid-template-columns:auto 1fr auto;padding:8px 12px 9px;border-width:1px;border-radius:12px;row-gap:5px}
- .cr-lv b{font-size:18px}
- .cr-lv .cr-rec{font-size:13px}
- .cr-lv .cr-pg{grid-column:1/-1}
- .cr-lv small{display:none}
- .cr-lv[aria-selected="true"]{box-shadow:inset 4px 0 0 var(--lc)}
- .cr-lv[aria-selected="true"] small{display:block;font-size:14px;line-height:1.45}
- .cr-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
- .cr-nums button{min-width:0;height:36px;font-size:16px}
- .cr-bar{margin-bottom:8px}
- .cr-host{gap:10px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:12px;padding:14px 32px 0!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-column:2;justify-self:start;width:min(100%,400px);margin-left:12px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:3;margin-right:-18px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-bar{grid-column:4}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.cr-levels,.cr-how,.cr-bar){grid-row:1}
+ .cr-title,.cr-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cr-play{min-height:var(--sh,520px)}
+ .cr-host{max-width:100%}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(860px,94%)!important;margin:0;box-shadow:0 10px 26px -12px rgba(20,26,38,.5)}
+}
+@media screen and (min-width:1600px){
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1720px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:34px!important}
+ .cr-lv b{font-size:22px}html:not(#cr1):not(#cr2):not(#cr3) .cr-lv .cr-rec{font-size:16px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{width:480px}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){font-size:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{height:52px;font-size:21px}.cr-sum{font-size:18px}
 }
 @media screen and (max-width:999px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{padding-top:14px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{font-size:15px!important;line-height:1.45!important;margin:4px 0 8px!important}
- .cr-how{margin-bottom:8px}.cr-how summary{font-size:16px}
- .cr-lv small{display:none}
- .cr-lv .cr-pg{grid-column:1/-1;margin-top:3px}
- .cr-nums{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 6px 6px 0;margin-top:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
- .cr-nums::-webkit-scrollbar{display:none}
- .cr-nums button{flex:none;min-width:40px;height:40px}
- .cr-nums::after{content:"";flex:none;width:36px}
- .cr-play{margin-top:4px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding-top:12px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:2;grid-row:var(--hr,1)}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-numw{order:0}
+ .cr-title{margin-right:auto;font-size:21px;font-weight:800}.cr-info{display:none}
+ .cr-play{padding:16px 14px 14px;border-radius:20px}
+ .cr-sum{display:none}
+ .cr-nums{display:flex;flex-wrap:wrap;overflow:visible;padding:5px 0;-webkit-mask:none;mask:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{flex:none;width:44px}
 }
 @media screen and (max-width:640px){
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:34px!important;height:34px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.sub{-webkit-line-clamp:1}
- .cr-lv{border-width:1px}.cr-lv .cr-pg{width:100%}
- .cr-lv .cr-rec{background:none;padding:0;font-size:12.5px}.cr-lv .cr-cnt{display:none}
- .cr-bar{gap:6px}.cr-info{display:none}html:not(#cr1):not(#cr2):not(#cr3) .cr-bar .cr-btn{padding:6px 9px;font-size:15px;border-radius:10px!important}.cr-bar .cr-btn :is(.hj-em,svg){display:none!important}.cr-title{font-size:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important;gap:9px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:38px!important;height:38px!important;border-radius:11px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-lv{padding:4px 4px 8px}
+ html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){padding:0 8px;font-size:16px}
+ .cr-bar .cr-btn :is(.hj-em,svg){display:none!important}
+ .cr-host>p:first-child{font-size:18px}
+ .cr-title{font-size:19px}
+ .cr-done{padding:12px 16px}
 }

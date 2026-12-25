@@ -267,12 +267,29 @@ def ico(e):   # 제목 그림도 메뉴와 같은 선 아이콘(칠교놀이가 
     return ('<span class="hj-em hj-ei" aria-hidden="true"><svg class="hj-eis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
             f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{menu.icons()(e)}</svg></span>')
 
+# 넓은 화면에서 판을 왼쪽에 크게, 숫자판·단추·안내를 판 오른쪽에 두는 게임: 판 선택자, 판 아래 마지막 자식 번호(#crHost의 자식 차례)
+SIDE = dict(kenken=('.kk-grid', 4), kakuro=('.kr-grid', 5), path=('.ph-wrap', 4), nonogram=('.ng-wrap', 4), balance=('.bl-scales', 5), mirror=('.mr-wrap', 4),
+            lights=('.lt-board', 4), water=('.wj-row', 6), tangram=('.tg-board', 4), pento=('.pt-board', 4), pyramid=('.py-pyr', 4), magic=('.mg3-wrap', 4))
+def side(i):
+    if i not in SIDE: return ''
+    b, k = SIDE[i]; H = '.cr-host:has(' + b + ')'
+    full = i in ('nonogram', 'tangram', 'pento')
+    return ('\n@media screen and (min-width:1000px){' + H + '{display:grid;grid-template-columns:' + ('minmax(0,1fr) 270px' if full else 'auto 340px') + ';justify-content:center;column-gap:44px;'
+            'row-gap:16px;grid-template-rows:auto 1fr repeat(' + str(k - 2) + ',auto) 1fr;justify-items:center}'
+            + H + '>*{grid-column:2}' + H + '>p:first-child{grid-column:1/-1}' + H + '>:nth-child(2){align-self:end}'
+            + ''.join(f'{H}>:nth-child({n}){{grid-row:{n}}}' for n in range(2, k + 1)) + H + '>' + b + '.' + b[1:] + '{grid-column:1;grid-row:2/-1;align-self:center}'
+            'html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){left:auto;right:24px;transform:none;max-width:400px!important}}')   # 도움말은 판을 가리지 않게 오른쪽 아래
+
+def skin(css, acc, cat):   # 게임 색과 무대 바탕 그림(사고력 수학도 씀)
+    import scenes
+    return css.replace('{SCENE}', scenes.scene(cat, acc)).replace('{TONE}', scenes.tone(acc)).replace('{BRIGHT}', scenes.bright(acc)).replace('{ACC}', acc)
+
 def build(g):
     rd = lambda p: p.read_text(encoding='utf-8')
     gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is g else '') + f'>{x["title"]}</a>'
                    for c in CATS if g['id'] in c['games'] for i in c['games'] for x in GAMES if x['id'] == i)   # 같은 갈래만(24개를 다 늘어놓으면 막대가 넘침)
     data = json.dumps(dict(game=g['id'], levels=g['levels'], data=json.loads(rd(HERE / 'data' / f"{g['id']}.json"))), ensure_ascii=False, separators=(',', ':'))
-    css = rd(HERE / 'page.css').replace('{ACC}', g['acc']).replace('{GAMECSS}', rd(HERE / 'games' / f"{g['id']}.css"))
+    css = skin(rd(HERE / 'page.css'), g['acc'], next(c['id'] for c in CATS if g['id'] in c['games'])).replace('{GAMECSS}', rd(HERE / 'games' / f"{g['id']}.css")) + side(g['id'])
     rep = {'TITLE': g['title'], 'DESC': g['desc'], 'ICO': ico(g['ico']), 'INTRO': g['intro'], 'HOW': g['how'], 'GNAV': gnav, 'DATA': data,
            'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '생각하는 힘을 기르는 창의수학게임 자료입니다.'),

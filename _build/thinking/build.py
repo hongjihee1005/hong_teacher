@@ -53,7 +53,10 @@ def build(A):
            '<li>막히면 <b>💡 힌트</b>를 누를 때마다 <b>🔑 생각 열쇠</b>가 하나씩 열려요(모두 3개). 열쇠는 답이 아니라 생각할 길을 알려 줘요.</li>'
            '<li>맞히면 <b>📝 풀이</b>가 나와요. 내 방법과 견주어 보고, 풀이에 붙은 <b>전략 이름</b>(거꾸로 풀기, 표 만들기 …)을 기억해 두세요.</li>'
            '<li>🖨️ 이 단계 5문제를 학습지로 인쇄하거나, 정답과 풀이를 인쇄할 수 있어요.</li></ul>')
-    css = rd(CR / 'page.css').replace('{ACC}', A['acc']).replace('{GAMECSS}', rd(HERE / 'think.css'))
+    if str(CR) not in sys.path: sys.path.append(str(CR))
+    import scenes   # 무대 바탕 그림·색은 창의수학게임과 같은 방식
+    cat = dict(logic='logic', blank='logic', shape='shape', clock='plan', strategy='plan').get(A['id'], 'num')
+    css = rd(CR / 'page.css').replace('{SCENE}', scenes.scene(cat, A['acc'])).replace('{TONE}', scenes.tone(A['acc'])).replace('{BRIGHT}', scenes.bright(A['acc'])).replace('{ACC}', A['acc']).replace('{GAMECSS}', rd(HERE / 'think.css'))
     rep = {'TITLE': A['title'], 'DESC': '사고력 수학 ' + A['title'] + ' — 쉬움·보통·도전 15문제, 생각 열쇠와 풀이', 'ICO': A['ico'], 'INTRO': A['intro'], 'HOW': how, 'GNAV': gnav,
            'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')), 'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '한 문제를 오래 생각하며 사고력을 기르는 사고력 수학 자료입니다.'),
