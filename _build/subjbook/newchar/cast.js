@@ -57,10 +57,10 @@ const stand=(girl,pose='')=>{const top=girl?'#fbe08f':'#bcd28a';
   L=R='';const f=tube('M242 248C252 276 254 290 236 293')+fist(232,290,-1.080),bk=`<g transform="translate(-3 2) rotate(-9 246 240)">${armD}</g>`;mid=bk+S+m(f)+m(S)}
  if(pose==='chair'){drop=30;shW=92;const W='#d9a86c',W2='#c08f55';
   const seat=p('M138 262C138 254 143 250 150 250H250C257 250 262 254 262 262V350H138Z',W)+p('M138 286H262M138 316H262','none','stroke-width="4"')+p('M134 346H148V400H134ZM252 346H266V400H252Z',W2)+p('M128 338H272V354H128Z',W);
-  const one=girl?p('M163 340V384H187V340Z',SK)+p('M162 366H188V385H162Z','#fffdf7'):p('M158 335C156 352 157 370 159 385H194C196 370 197 352 197 340Z','#7986a1');
+  const one=girl?p('M163 340V384H187V340Z',SK)+p('M162 366H188V385H162Z','#fffdf7'):'';
   legs=seat+mir(sh(1,0,1)+one)+(girl?p('M160 312C149 324 144 340 143 354C163 363 184 362 200 357C216 362 237 363 257 354C256 340 251 324 240 312Z','#e7a0ae')+p('M176 340L173 357M200 336V356M224 340L227 357','none','stroke-width="3.5"')
-   :mir(p('M160 312C149 324 148 348 157 357C168 364 188 363 195 356C201 348 201 330 198 312Z','#7986a1')));
-  L=R='';const a=tube('M243 250C254 272 252 284 238 296')+at(231,300,35,`<g transform="scale(-1.150 1.150)">${grip}</g>`);mid=a+m(a)+S+m(S)}
+   :mir(p('M166 306C154 314 147 326 148 339C149 352 155 366 157 385H193C194 366 197 350 200 334V306Z','#7986a1','stroke="none"')+p('M149.500 345C160 357 186 358 198 344C196 358 194 370 193 385H157C155.500 368 152 356 149.500 345Z','#68748e','stroke="none"')+p('M166 306C154 314 147 326 148 339C149 352 155 366 157 385H193C194 366 197 350 200 334V306')));
+  L=R='';const a=tube('M243 250C254 270 251 280 237 289')+at(230,292,35,`<g transform="scale(-1.150 1.150)">${grip}</g>`);mid=a+m(a)+S+m(S)}
  if(tilt||drop||shW!==74){const hair=girl?gBack:'',hd=girl?gHead:bh,U=x=>`<g transform="translate(0 ${drop})">${x}</g>`;
   return `<ellipse cx="200" cy="400" rx="${shW}" ry="10" fill="#e2e2e2"/><g transform="translate(0 ${-lift}) rotate(${tilt} 200 400)">`+(drop?G(legs)+U(hair)+U(G(p('M187 205V222H213V205Z',SK)+torso+mid+col)+hd):hair+G(p('M187 205V222H213V205Z',SK)+legs+skirt+torso+mid+col)+hd)+'</g>'}
  return `<ellipse cx="200" cy="400" rx="74" ry="10" fill="#e2e2e2"/>`+(girl?gBack:'')+G(p('M187 205V222H213V205Z',SK)+back+legs+skirt+L+R+torso+mid+col+front)+(girl?gHead:bh)};
