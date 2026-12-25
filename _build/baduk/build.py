@@ -251,6 +251,7 @@ PLAN_CSS = """.bk-plan{width:100%;border-collapse:collapse;margin:8px 0 18px;fon
 .bk-plan thead th{background:color-mix(in srgb,var(--acc) 14%,var(--paper))}
 .bk-plan tbody th{white-space:nowrap}
 .bk-plan small{color:var(--soft)}
+@media screen and (max-width:640px){.bk-plan,.bk-plan tbody,.bk-plan tr,.bk-plan :is(td,tbody th){display:block}.bk-plan thead{display:none}.bk-plan tr{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 12px}.bk-plan :is(td,tbody th){border:0;padding:4px 0}}
 .bk-pnote{color:var(--soft);font-size:clamp(15px,1.3vw,17px);line-height:1.7}
 .bk-plinks{display:flex;flex-wrap:wrap;gap:10px}
 .bk-plinks a{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:inherit}
