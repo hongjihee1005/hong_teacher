@@ -6,6 +6,7 @@
 
 - 덮개를 입힌 수업 자료: apply_content_theme.py가 js('c')를 덮개 스크립트 끝에 붙임
 - 메뉴 쪽: theme.css의 .hj-mark에 그림이 글자로 들어 있음(그림을 바꾸면 그 줄도 바꿀 것)
+- 모든 쪽: 로고를 지우거나 숨기면 되돌리는 keep.js를 <!--hj-keep--> 조각으로 넣음
 - 자체 디자인 쪽: 이 파일이 <!--hj-logo--> 조각을 </body> 앞에 넣음(자동 보완 run_all.py가 돌림)
 """
 import base64, pathlib, re, sys
@@ -16,6 +17,13 @@ def js(mode):
     return (HERE / 'logo.js').read_text(encoding='utf-8').replace('{WEBP}', URI).replace('{MODE}', mode)
 # 이미 로고가 있거나(창체 자료실·초등사회·차근차근 시리즈·반편성 도우미·체스 수업 판) 쪽
 SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'work/class-assign/', 'special/chess/class/')
+# 로고 지킴이(keep.js, 2026-12-25 선생님 '로고 되돌아오게'): 지우거나 숨기거나 바꾼 로고를 되돌림. 3D 그림 안의 로고(mark3d)만 있는 쪽은 필요 없음
+KEEP_Q = 'img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]'
+KEEP = '<!--hj-keep--><script>' + (HERE / 'keep.js').read_text(encoding='utf-8').strip().replace('{Q}', KEEP_Q) + '</script><!--/hj-keep-->'
+def keeps(f, s):
+    rel = f.relative_to(ROOT).as_posix()
+    if rel.startswith(('_', '.git')) or '/_' in rel or 'http-equiv="refresh"' in s or '</body>' not in s: return False
+    return 'hj-lgcss' in s or 'class="hj-mark"' in s or not ('WebGLRenderer' in s or 'HJRenderer' in s)
 def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git') + SKIP) or '/_' in rel: return False
@@ -27,8 +35,10 @@ def apply(f):
     s = re.sub(r'<!--hj-logo-->.*?<!--/hj-logo-->', '', s, flags=re.S)
     if target(f, s):
         j = s.rfind('</body>'); s = s[:j] + f'<!--hj-logo--><script>{js("s")}</script><!--/hj-logo-->' + s[j:]
+    s = re.sub(r'<!--hj-keep-->.*?<!--/hj-keep-->', '', s, flags=re.S)
+    if keeps(f, s): j = s.rfind('</body>'); s = s[:j] + KEEP + s[j:]
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 if __name__ == '__main__':
     files = [pathlib.Path(a).resolve() for a in sys.argv[1:]] or sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts)
-    print(f'{sum(apply(f) for f in files)}개 자체 디자인 쪽에 로고')
+    print(f'{sum(apply(f) for f in files)}개 쪽에 로고·로고 지킴이')
