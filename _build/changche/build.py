@@ -13,6 +13,7 @@
   bell/           골든벨(반 전체가 TV로) → build_bell.py → project/changche/bell.html · bell/<학년>.json
   morning/        아침 5분 안전(날짜마다 이야기 하나) → build_morning.py → project/changche/morning.html · morning/<학년>.json
   poster/         교실 포스터(약속·상황·차례, A4~A2·색칠용) → build_poster.py → project/changche/poster.html · poster/<학년>.json
+  check/          배움 확인지(문제지·답지 A4 한 장, 함께 풀어 보는 화면) → build_check.py → project/changche/check.html (문제는 bell/<학년>.json, 화면 틀은 letter/letter.css 앞부분)
   letter/         가정 알림장(집에 보내는 A4 한 장) → build_letter.py → project/changche/letter.html · letter/<학년>.json
   doll/           스티커 인형(오려 쓰는 A4) → build_doll.py → project/changche/doll.html · doll/<학년>.json
   book/           약속 책 만들기(한 장 책·병풍책·도톰한 책·모양 책) → build_book.py → project/changche/book.html (약속은 poster/<학년>.json)
@@ -29,7 +30,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import build_bell, build_book, build_doll, build_game, build_letter, build_log, build_morning, build_plan, build_play, build_poster, build_role, merge
+import build_bell, build_book, build_check, build_doll, build_game, build_letter, build_log, build_morning, build_plan, build_play, build_poster, build_role, merge
 
 ROOT = HERE.parent.parent
 OG = ROOT / '_build' / 'origami'
@@ -81,6 +82,7 @@ def main():
     build_bell.main(sets)
     build_morning.main(sets)
     build_poster.main(sets)
+    ck = build_check.main(sets)   # 배움 확인지가 있는 차시
     build_letter.main(sets)
     build_doll.main(build_role.load(sets))   # 스티커 인형
     bo = build_book.main(sets)   # 약속 책을 만들지 않는 차시
@@ -98,6 +100,7 @@ def main():
         for n, l in enumerate(x['lessons']):
             if (x['id'], n) in rp: l['role'] = 1   # 역할놀이 카드가 있는 차시
             if (x['id'], n) in gm: l['game'] = 1
+            if (x['id'], n) in ck: l['check'] = 1
             if f"{x['id']}/{n}" in bo: l['nobook'] = 1
             if build_letter.OFF.search(l['t'] + l['g']): l['noletter'] = 1   # 가정 알림장을 만들지 않는 차시
     js = json.dumps({'sets': sets, 'at': at or ''}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
