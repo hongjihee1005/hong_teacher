@@ -14,6 +14,7 @@
   morning/        아침 5분 안전(날짜마다 이야기 하나) → build_morning.py → project/changche/morning.html · morning/<학년>.json
   poster/         교실 포스터(약속·상황·차례, A4~A2·색칠용) → build_poster.py → project/changche/poster.html · poster/<학년>.json
   check/          배움 확인지(문제지·답지 A4 한 장, 함께 풀어 보는 화면) → build_check.py → project/changche/check.html (문제는 bell/<학년>.json, 화면 틀은 letter/letter.css 앞부분)
+  guide/          창체 자료실 사용법 한 장(언제 무엇을 쓸지, A4 인쇄) → build_guide.py → project/changche/guide.html
   letter/         가정 알림장(집에 보내는 A4 한 장) → build_letter.py → project/changche/letter.html · letter/<학년>.json
   doll/           스티커 인형(오려 쓰는 A4) → build_doll.py → project/changche/doll.html · doll/<학년>.json
   book/           약속 책 만들기(한 장 책·병풍책·도톰한 책·모양 책) → build_book.py → project/changche/book.html (약속은 poster/<학년>.json)
@@ -30,7 +31,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import build_bell, build_book, build_check, build_doll, build_game, build_letter, build_log, build_morning, build_plan, build_play, build_poster, build_role, merge
+import build_bell, build_book, build_check, build_doll, build_game, build_guide, build_letter, build_log, build_morning, build_plan, build_play, build_poster, build_role, merge
 
 ROOT = HERE.parent.parent
 OG = ROOT / '_build' / 'origami'
@@ -83,6 +84,7 @@ def main():
     build_morning.main(sets)
     build_poster.main(sets)
     ck = build_check.main(sets)   # 배움 확인지가 있는 차시
+    build_guide.main(sets)   # 사용법 한 장
     build_letter.main(sets)
     build_doll.main(build_role.load(sets))   # 스티커 인형
     bo = build_book.main(sets)   # 약속 책을 만들지 않는 차시
