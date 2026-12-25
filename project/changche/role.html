@@ -62,6 +62,63 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 const e=document.createElement('style');e.textContent='.ccl{width:34px;height:34px;object-fit:contain;vertical-align:middle;flex:none;pointer-events:none}.ccl.lt{margin-right:-8px}.ccl.n{width:1.5em;height:1.5em;margin:-.3em .4em -.3em 0}.ccl.p{width:6.6mm;height:6.6mm;margin:-2mm 1.4mm -2mm 0}.bw .ccl{filter:grayscale(1)}@media(max-width:860px){.ccl.lt{width:28px;height:28px;margin-right:-12px}}';document.head.append(e);
 /* 한글 파일은 PNG만 받음 */
 const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);const b=atob(c.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);C.png=u};i.src=S})();
+/* 창체 자료실 도구 목록 — 첫 화면(menu.js)과 도구 사이 이동(nav.js)이 함께 씀. 도구를 더하면 여기 한 줄, guide/guide.js의 G에도 한 줄.
+   [주소, 이름, 차시를 이어 받는지: 2 차시까지 · 1 묶음까지 · 0 아님] */
+window.CCTOOLS=[
+['수업 준비',[['guide.html','사용법',0],['plan.html','연간 계획표',0],['log.html','수업 기록장',0]]],
+['교실 화면',[['morning.html','아침 5분 안전',0],['bell.html','골든벨',0],['role.html','역할놀이',2],['game.html','말판놀이',1]]],
+['인쇄물',[['check.html','배움 확인지',2],['doll.html','스티커 인형',2],['book.html','약속 책',1]]],
+['교실과 집',[['poster.html','교실 포스터',2],['letter.html','가정 알림장',2]]]];
+/* 도구 화면이 함께 쓰는 것 두 가지 — 틀은 도구마다 그대로 두고 덧붙이기만 함(build_play.logo_js가 넣음)
+   ① '다른 자료' 펼침: 지금 보는 차시를 그대로 들고 다른 도구나 수업 화면으로 감
+   ② 휴대폰: 차시 목록을 한 줄로 접어 만든 것이 먼저 보이게 */
+(()=>{
+const ME=location.pathname.split('/').pop()||'index.html',RX=/^#(g\d[^/]*)(?:\/(\d+))?/,at=()=>RX.exec(location.hash);
+const $=(q,e=document)=>e.querySelector(q),L=CCTOOLS.flatMap(g=>g[1]);
+let open=false;
+const css=document.createElement('style');css.textContent=`
+.ccn{position:relative;flex:none;margin-left:auto}.ccn+a{margin-left:0!important}
+.ccn summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:8px;white-space:nowrap}.ccn summary::-webkit-details-marker{display:none}
+.ccn summary::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.ccn[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.ccn summary:hover{background:#8FB4D833}
+.ccp{position:absolute;right:0;top:calc(100% + 4px);z-index:60;width:380px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 90px);overflow:auto;background:#fff;color:#1B2436;border-radius:14px;box-shadow:0 14px 40px #14294A40;padding:14px 12px 12px;font-size:17px;text-align:start}
+.ccp b{display:block;font-size:15px;color:#24508F;padding:4px 10px;line-height:1.4}.ccp div+b{margin-top:8px;border-top:1px solid #E1E7EF;padding-top:12px}
+.ccp div{display:grid;grid-template-columns:1fr 1fr}.ccn .ccp div a{display:flex;align-items:center;min-height:44px;margin:0;padding:0 10px;border-radius:9px;text-decoration:none;color:inherit;font-weight:400}.ccn .ccp div a:hover{background:#EEF3FA}
+.top .ccn,nav>.ccn{margin-right:10px}.top .ccn summary{color:#F6F1E8;font-size:15px;font-weight:600}
+.ccs{display:none}
+@media print{.ccn,.ccs{display:none!important}}
+@media screen and (max-width:860px){
+.ccs{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:6px 14px 10px;min-height:56px;padding:8px 16px;background:#fff;border-radius:14px;box-shadow:0 6px 18px #1F3A5C22;text-align:start;line-height:1.35}
+.ccs span{flex:1;font-weight:700}.ccs small{display:block;font-weight:400;font-size:15px;color:#4A5568}.ccs i{font-style:normal;color:#24508F;white-space:nowrap}
+.ccs+.side{display:none}.ccs[aria-expanded=true]+.side{display:grid;max-height:66vh}
+.set .op{margin-left:0;width:100%}.set .op>:not(.go):not(select):first-child{margin-left:-8px}
+.main .set+.ed{margin-top:10px}.ccn summary{padding:0 8px}.bar .ccn+a{padding:0 4px}}
+@media screen and (max-width:480px){.bar .ccn+a{display:none}.ccp{position:fixed;left:12px;right:12px;top:60px;width:auto}}`;
+document.head.append(css);
+
+function panel(){const h=at(),go=([u,n,k])=>`<a href="${u}${h&&k?'#'+h[1]+(k>1?'/'+(h[2]||1):''):''}">${n}</a>`;
+ const mk=L.filter(t=>t[2]&&t[0]!==ME),ot=L.filter(t=>!t[2]&&t[0]!==ME);
+ return `<b>${h?(h[2]?'이 차시로 이어서':'이 주제로 이어서'):'만들기와 놀이'}</b><div>${h&&h[2]?`<a href="index.html#${h[1]}/${h[2]}">수업 화면</a>`:''}${mk.map(go).join('')}</div><b>그 밖의 자료</b><div>${ot.map(go).join('')}<a href="index.html">창체 자료실</a></div>`}
+function nav(){if(ME==='guide.html'||$('.ccn'))return;
+ const a=$('.bar>a[href="index.html"],header.top>a[href="index.html"],.set>nav>a[href="index.html"],.r>a[href="index.html"]');if(!a)return;
+ const d=document.createElement('details');d.className='ccn';d.innerHTML='<summary>다른 자료</summary><div class="ccp"></div>';
+ const p=a.parentNode;if(p.matches('.bar,.r'))a.before(d);else p.lastElementChild.before(d);
+ d.addEventListener('toggle',()=>{if(d.open)$('.ccp',d).innerHTML=panel()})}
+
+function side(){const s=$('.po>.side');if(!s||!$('.gr',s))return;let b=s.previousElementSibling;
+ if(!b||!b.matches('.ccs')){b=document.createElement('button');b.type='button';b.className='ccs';s.before(b);b.onclick=()=>{open=!open;side()}}
+ const c=$('.ls [aria-current]',s),g=$('.gr [aria-pressed=true]',s),t=c?(($('span',c)||c).firstChild||c).textContent:'여러 차시 묶기';
+ const h=`<span><small>${g?g.textContent:''}</small></span><i>${open?'접기':'바꾸기'}</i>`;
+ if(b.dataset.k!==t+h){b.dataset.k=t+h;b.innerHTML=h;$('span',b).append(t);b.setAttribute('aria-expanded',open)}}
+
+const run=()=>{nav();side()};
+document.addEventListener('DOMContentLoaded',run);
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current','aria-pressed']});
+document.addEventListener('click',e=>{const d=$('.ccn[open]');if(d&&!d.contains(e.target))d.open=false;
+ /* 차시를 고르면 접음. 묶음 안에서 차시를 더 고르는 도구(말판놀이·약속 책)는 열어 둠 */
+ if(open&&e.target.closest('.side .ls button[data-u]')&&!$('.side .sub'))setTimeout(()=>{if($('.side .sub'))return;open=false;side();const b=$('.ccs');if(b&&b.offsetParent)b.focus()},0)});
+document.addEventListener('keydown',e=>{const d=$('.ccn[open]');if(e.key==='Escape'&&d){d.open=false;$('summary',d).focus();e.stopPropagation()}},true);
+})();
 </script>
 <script>/* 창체 자료실 그림 틀 — 글 한 줄(장면 글)로 그림을 짜 맞춤. 480×270, 외부 파일 없음.
    CCART.svg('bathroom; boy:fall/oops@230; puddle@250; say:앗!@300,60')  — 문법은 README.md */
@@ -810,7 +867,7 @@ document.addEventListener('input',x=>{if(x.target.id==='q'){q=x.target.value;$('
 document.addEventListener('keydown',x=>{if(x.key==='Enter'&&x.target.dataset&&x.target.dataset.f){x.preventDefault();x.target.blur()}});
 document.addEventListener('paste',x=>{const t=x.target.closest&&x.target.closest('[data-f]');if(!t)return;x.preventDefault();document.execCommand('insertText',false,(x.clipboardData.getData('text/plain')||'').replace(/\s+/g,' '))});
 async function load(){const h=/^#(g(\d)[^/]*)\/(\d+)(?:\.(\d))?/.exec(location.hash);if(h&&!D)P.g=+h[2];if(!D)$('#app').innerHTML='<p class="wait">카드를 가져오고 있어요</p>';try{const r=await fetch(`role/${P.g}.json`);if(!r.ok)throw 0;D=await r.json()}catch(x){$('#app').innerHTML='<div class="wait"><p>카드를 받지 못했어요. 인터넷을 확인해 주세요.</p><p><button type="button" class="go" onclick="location.reload()">다시 열기</button></p></div>';return}
- const f=h&&D.find(u=>u.id===h[1]&&u.i===+h[3]-1&&(!h[4]||u.j===+h[4]));cur=f||D[0];addr();shell();if(h&&!f)toast('이 차시는 역할놀이 카드가 없어요');document.fonts.ready.then(size)}
+ const f=h&&D.find(u=>u.id===h[1]&&u.i===+h[3]-1&&(!h[4]||u.j===+h[4]));cur=f||h&&D.find(u=>u.id===h[1])||D[0];addr();shell();if(h&&!f)toast('이 차시는 역할놀이 카드가 없어요');document.fonts.ready.then(size)}
 addEventListener('hashchange',()=>{const h=/^#(g\d[^/]*)\/(\d+)(?:\.(\d))?/.exec(location.hash);if(!h||!D)return;const u=D.find(u=>u.id===h[1]&&u.i===+h[2]-1&&(!h[3]||u.j===+h[3]));if(u){if(u!==cur)open(u)}else{D=null;load()}});
 window.ROTEST={get D(){return D},open,set(u){cur=u;draw()}};
 load();
