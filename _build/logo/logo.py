@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""선생님 로고를 사이트 자료에 작게 넣습니다(2026-12-25 선생님 요청). 여러 번 실행해도 안전합니다.
+
+    python3 _build/logo/logo.py            # 자체 디자인 쪽(공통 덮개를 입히지 않는 곳) 모두
+    python3 _build/logo/logo.py a.html     # 지정한 파일만
+
+- 덮개를 입힌 수업 자료: apply_content_theme.py가 js('c')를 덮개 스크립트 끝에 붙임
+- 메뉴 쪽: theme.css의 .hj-mark에 그림이 글자로 들어 있음(그림을 바꾸면 그 줄도 바꿀 것)
+- 자체 디자인 쪽: 이 파일이 <!--hj-logo--> 조각을 </body> 앞에 넣음(자동 보완 run_all.py가 돌림)
+"""
+import base64, pathlib, re, sys
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+URI = 'data:image/webp;base64,' + base64.b64encode((HERE / 'logo96.webp').read_bytes()).decode()
+def js(mode):
+    return (HERE / 'logo.js').read_text(encoding='utf-8').replace('{WEBP}', URI).replace('{MODE}', mode)
+# 이미 로고가 있거나(창체 자료실·초등사회·차근차근 시리즈·반편성 도우미·체스 수업 판) 글만 있는 쪽
+SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'work/class-assign/', 'class/privacy.html', 'special/chess/class/')
+def target(f, s):
+    rel = f.relative_to(ROOT).as_posix()
+    if rel.startswith(('_', '.git') + SKIP) or '/_' in rel: return False
+    if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s or 'id="hj-ctheme"' in s: return False
+    return '</body>' in s
+def apply(f):
+    s = f.read_text(encoding='utf-8'); o = s
+    s = re.sub(r'<!--hj-logo-->.*?<!--/hj-logo-->', '', s, flags=re.S)
+    if target(f, s):
+        j = s.rfind('</body>'); s = s[:j] + f'<!--hj-logo--><script>{js("s")}</script><!--/hj-logo-->' + s[j:]
+    if s != o: f.write_text(s, encoding='utf-8'); return True
+    return False
+if __name__ == '__main__':
+    files = [pathlib.Path(a).resolve() for a in sys.argv[1:]] or sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts)
+    print(f'{sum(apply(f) for f in files)}개 자체 디자인 쪽에 로고')
