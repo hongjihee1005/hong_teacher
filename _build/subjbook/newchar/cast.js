@@ -29,7 +29,7 @@ const EX=(h,k)=>k?h.replace(face,FX[k]):h;
 const m=x=>`<g transform="translate(400 0) scale(-1 1)">${x}</g>`;
 const tube=(d,c=SK)=>p(d,'none','stroke-width="28" stroke-linecap="butt"')+p(d,'none',`stroke="${c}" stroke-width="18.500"`);
 const at=(x,y,r,s)=>`<g transform="translate(${x} ${y}) rotate(${r})">${s}</g>`;
-const armD=p('M256 254C263 270 268 284 269 298C270 310 264 316 257 315C249 314 245 307 245 298L234 254Z',SK)+p('M246 293C253 293 255 299 251 304','none','stroke-width="3.5"');
+const armD=p('M256 254C263 270 269 283 270 298C271 311 266 319 259 318C253 317 250 312 249.500 306C249 312 239.500 312 239.500 304C239.500 297 243 293 242.500 287L234 254Z',SK)+p('M249.500 306L251.500 296','none','stroke-width="3.5"');
 /* 편 손(손등, 엄지는 머리 쪽) · 가리키는 손 */
 const open=p('M-11.600 6C-11.600 4 -11.600 2 -12 -1C-21 -4 -25 -13 -21 -17C-17 -21 -13 -16 -10 -13V-23C-10 -31 -2 -31 -2 -26C-1 -33 7 -33 7 -27C8 -31 15 -30 15 -22C15 -10 11.600 -4 11.600 6',SK)+p('M-2 -26V-17M7 -27V-17','none','stroke-width="3.5"');
 const point=p('M-12 -11.600H-4C-3 -20 5 -27 11 -24C16 -21 12 -15 9 -11.600H27C34 -11.600 35 -4 31 -4C38 -4 38 4 32 4C35 5 32 11.600 25 11.600H-12',SK)+p('M31 -4H21M32 4H21','none','stroke-width="3.5"');
@@ -81,7 +81,7 @@ const adult=o=>{const {top,inn,pant,hair,kind}=o,f=kind==='w'||kind==='gm';
  const torso=p('M184 215L166 223C161 248 158 276 157 302C186 309 214 309 243 302C242 276 239 248 234 223L216 215Z',top);
  const open_=p('M184 214C186 236 189 270 190 306H210C211 270 214 236 216 214Z',inn)+(o.tie?p('M200 224L193 233L197 238L193 270L200 280L207 270L203 238L207 233Z',o.tie,'stroke-width="3.5"'):p('M200 244V244.100M200 264V264.100M200 284V284.100','none','stroke-width="5.500"'));
  const col=mir(p('M200 225L186 212L177 216C176 224 180 232 188 237Z',inn,'stroke-width="4"'));
- const hand=p('M249 300C246 313 250 324 260 324C270 324 275 313 272 299Z',SK)+p('M250 303C256 304 258 309 255 314','none','stroke-width="3.5"');
+ const hand=p('M271 296C277 316 273 333 263 333C256 333 252.500 327 252 319C250 325 240 324 240.500 315C241 309 248 306 249 296Z',SK)+p('M252 319L254 311','none','stroke-width="3"');
  const sv='M216 215C242 218 254 234 261 258C267 274 272 288 273 300L247 304C245 290 240 276 232 262L228 240';
  const arm=hand+p(sv+'Z',top,'stroke="none"')+p(sv,'none');
  return `<ellipse cx="200" cy="430" rx="78" ry="10" fill="#e2e2e2"/><g transform="translate(200 221) scale(.88) translate(-200 -221)">${G(HB[kind]||'')}</g>`+G(p('M187 205V222H213V205Z',SK)+legs+m(arm)+arm+torso+open_+m(arm.slice(hand.length))+arm.slice(hand.length)+col)+`<g transform="translate(200 221) scale(.88) translate(-200 -221)">${G(HF[kind])}</g>`};
