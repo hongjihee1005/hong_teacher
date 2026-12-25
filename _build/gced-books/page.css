@@ -163,3 +163,8 @@ button{cursor:pointer}
  #rdOut .wpb{break-before:page;height:0}
  #rdOut .wsrc{margin-top:5mm;font-size:8.5pt;color:#555;text-align:center}
 }
+/* 휴대폰: 학년 묶음 셋을 한 줄 세 칸으로 (2026-12-25) */
+@media screen and (max-width:560px){
+.gb-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gb-bands>a,.gb-bands>span{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:6px 4px;font-size:14px;line-height:1.3;word-break:keep-all}
+}
