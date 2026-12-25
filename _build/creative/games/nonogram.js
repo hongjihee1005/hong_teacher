@@ -36,6 +36,7 @@
   function apply(el) { var i = +el.dataset.i; if (drag.done[i]) return; drag.done[i] = 1; st[i] = drag.to; paint() }
   window.addEventListener('resize', function () { if (host && document.body.contains(host) && host.querySelector('.ng-board')) fit() });
   window.CRG = {
+    size: function () { if (host && document.body.contains(host) && host.querySelector('.ng-board')) fit() },   // 무대 높이가 바뀌면 shell.js가 부름
     render: function (h, p, c) {
       host = h; P = p; ctx = c; W = p.w; H = p.h; st = new Array(W * H).fill(0); solved = false; drag = null; draw();
       host.onclick = function (e) { var b = e.target.closest('.ng-mode'); if (b) setMode(+b.dataset.m) };

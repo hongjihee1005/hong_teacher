@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes cr-shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 @keyframes cr-pop{50%{transform:scale(1.08)}}
 @media (max-width:640px){.cr-levels{grid-template-columns:1fr}.cr-lv{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px}.cr-lv small{width:100%}}
-@media print{.cr-gnav,.cr-levels,.cr-nums,.cr-bar button,.cr-how,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}}
+@media print{.cr-levels,.cr-nums,.cr-tools,.cr-pop,.cr-title,.cr-info,.creditbar,.hj-nav,.hj-navbar,#hj-home{display:none!important}}
 /* 수직선 개구리 */
 .fg-goal{margin:0;text-align:center;color:var(--soft);word-break:keep-all;text-wrap:pretty}
 .fg-goal b{color:var(--ink)}
@@ -159,15 +159,46 @@ button{font:inherit;color:inherit;cursor:pointer}
  .cr-lv[aria-selected="true"] b{color:var(--ink);font-weight:800}
  html:not(#cr1):not(#cr2):not(#cr3) .cr-lv[aria-selected="true"] .cr-rec{color:var(--ink)!important;font-weight:700}
  .cr-lv[aria-selected="true"] .cr-pg{background:var(--acc)}
- /* 글자 단추와 펼침 안내 */
- .cr-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;margin:0}
- html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0!important;border-radius:10px!important;background:none!important;color:var(--ink);font:600 17px/1.2 var(--body);white-space:nowrap;list-style:none;cursor:pointer}
- html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary):hover,html:not(#cr1):not(#cr2):not(#cr3) .cr-how[open]>summary{background:color-mix(in srgb,var(--gc) 14%,transparent)!important}
- .cr-how>summary::-webkit-details-marker{display:none}
- .cr-how{position:relative;margin:0!important;padding:0!important;border:0!important;background:none!important}
- .cr-howb{position:absolute;z-index:30;top:calc(100% + 6px);right:0;width:min(520px,calc(100vw - 32px));padding:18px 22px;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 18px 44px -14px rgba(20,26,38,.4);font-size:17px;line-height:1.6}
- .cr-howb .cr-in{margin:0 0 10px;font-weight:700}
- .cr-howb li+li{margin-top:5px}
+ /* 펼침 둘(다른 게임·이렇게 해요) */
+ .cr-pop{position:relative;margin:0!important;padding:0!important;border:0!important;background:none!important}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-pop>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:0!important;border-radius:12px!important;background:var(--paper)!important;color:var(--ink);font:700 17px/1.2 var(--body);white-space:nowrap;list-style:none;cursor:pointer}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-pop>summary:hover,html:not(#cr1):not(#cr2):not(#cr3) .cr-pop[open]>summary{background:var(--st2)!important}
+ .cr-pop>summary::-webkit-details-marker{display:none}.cr-pop>summary::marker{content:""}
+ .cr-pop>summary svg{width:22px;height:22px;flex:none}
+ .cr-popb{position:absolute;z-index:30;top:calc(100% + 8px);right:0;padding:20px 24px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 22px 50px -14px rgba(20,26,38,.45);font-size:17px;line-height:1.6;max-height:calc(100vh - 170px);overflow:auto}
+ .cr-how .cr-popb{width:min(520px,calc(100vw - 32px))}
+ .cr-popb .cr-in{margin:0 0 10px;font-weight:700}
+ .cr-popb li+li{margin-top:5px}
+ .cr-more .cr-popb{display:grid;grid-template-columns:repeat(var(--mc,4),minmax(0,1fr));gap:18px 20px;width:min(calc(var(--mc,4) * 236px),calc(100vw - 32px));padding:18px}
+ .cr-more .cr-popb p{margin:0 0 4px;padding:0 8px;font-size:15px;font-weight:700;color:var(--soft)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-more .cr-popb a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;white-space:nowrap}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-more .cr-popb a:hover{background:color-mix(in srgb,var(--c) 14%,var(--paper))}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-more .cr-popb a[aria-current]{background:color-mix(in srgb,var(--c) 18%,var(--paper));font-weight:800}
+ .cr-more .cr-popb a i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--c);color:#fff;font-style:normal;font-size:18px}
+ .cr-more .cr-popb a svg{width:20px;height:20px;stroke:#fff}
+ .cr-title,.cr-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ /* 놀 때 쓰는 단추 넷: 어느 게임이든 같은 자리·같은 크기. 정답 보기만 멀리 떨어뜨림 */
+ .cr-tools{display:flex;gap:10px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:0 4px;border:0;border-radius:18px;background:var(--paper);color:var(--ink);font:700 17px/1.2 var(--body);white-space:nowrap;cursor:pointer;touch-action:manipulation}
+ .cr-tool svg{width:30px;height:30px;flex:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool:not(:disabled):hover{background:var(--st2)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool:not(:disabled):active{transform:translateY(2px)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool.cr-t1{background:var(--acc);color:#fff}html:not(#cr1):not(#cr2):not(#cr3) .cr-tool.cr-t1:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool.cr-t4{background:none;color:var(--soft);font-weight:600}
+ .cr-tool:disabled>*{opacity:.38}
+ .cr-tool[hidden]{display:none!important}
+ .cr-undo-src{display:none!important}
+ :is(.cr-tool,.cr-pop>summary,.cr-popb a):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ /* 게임 안 단추 크기 맞추기: 숫자판은 다섯 칸씩 같은 크기, 나머지는 48px 이상 */
+ .cr-host :is(.kk-pad,.kr-pad,.bl-pad,.ph-pad,.py-pad){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(100%,340px);max-width:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-host :is(.kk-num,.kr-num,.bl-num,.ph-num,.py-num,.nt-num){min-width:0;width:auto;height:56px;padding:0 4px;border-width:2px;border-radius:14px;font-size:26px;font-weight:700}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-host :is(.kk-del,.kr-del,.bl-del,.py-del,.ph-txt,.nt-txt){font-size:17px;font-weight:700;white-space:nowrap;letter-spacing:-.02em}
+ .cr-host :is(.bl-del,.py-del,.kk-del){grid-column:1/-1}.cr-host .ph-pad .ph-txt{grid-column:span 2}.cr-host .ph-pad .ph-txt~.ph-txt{grid-column:span 3}.cr-host .ph-pad .ph-txt:has(~.ph-txt){grid-column:span 3}.cr-host .ph-pad .ph-txt~.ph-txt.ph-txt{grid-column:span 2}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-host :is(.wj-act,.tg-btn,.pt-btn,.bk-mode,.rv-go,.lz-btn,.nt-btn,.nm-mode,.ng-mode,.th-pbtn,.mg3-tile){min-height:48px;border-radius:12px;font-size:17px;font-weight:700}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-host .mg3-tile{font-size:26px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-host .rv-go{min-height:56px;padding:0 26px;font-size:21px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-host .bk-mode{min-height:54px}
+ .cr-host summary{line-height:36px}
  /* 무대 */
  .cr-play{position:relative;margin:0;padding:18px 24px 14px;border:0;border-radius:24px;display:flex;flex-direction:column;justify-content:center;
   --line:color-mix(in srgb,var(--gc) 26%,#fff);--bg:color-mix(in srgb,var(--gc) 8%,#fff);--soft:color-mix(in srgb,var(--gc) 22%,#333B4A);--cell:#fff;
@@ -193,49 +224,60 @@ button{font:inherit;color:inherit;cursor:pointer}
  html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button.ok{background:color-mix(in srgb,var(--ok) 20%,var(--paper));color:color-mix(in srgb,var(--ok) 60%,var(--ink));font-weight:800}
  html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button[aria-pressed="true"]{background:var(--acc);color:#fff;font-weight:800}
  .cr-nums button i{right:-3px;top:-4px;width:16px;height:16px;font-size:10px}
- :is(.cr-lv,.cr-nums button,.cr-btn,.cr-how summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ :is(.cr-lv,.cr-nums button,.cr-btn):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  @media (prefers-color-scheme:dark){html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3){--acc:#87BB87!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html:not([data-theme="light"]):not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html:not([data-theme="light"]):not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}}
  html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3){--acc:#87BB87!important;--st1:color-mix(in srgb,var(--gc) 16%,#151A25);--st2:color-mix(in srgb,var(--gc) 32%,#151A25)} html[data-theme="dark"]:not(#cr4) .cr-play{--line:color-mix(in srgb,var(--gc) 45%,#39414F);--bg:color-mix(in srgb,var(--gc) 14%,#1B2130);--soft:#C6CCD8;--cell:#232A39} html[data-theme="dark"]:not(#cr1):not(#cr2):not(#cr3) :is(.cr-nums button[aria-pressed="true"],.cr-btn.go){color:#10151F!important}
 }
 @media screen and (min-width:1000px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:12px;padding:14px 32px 0!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:auto minmax(0,1fr) auto auto 92px;column-gap:12px;row-gap:12px;padding:14px 32px 0!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.cr-levels,.cr-pop){grid-row:1}
  html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-column:2;justify-self:start;width:min(100%,400px);margin-left:12px}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:3;margin-right:-18px!important}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-bar{grid-column:4}
- html:not(#cr1):not(#cr2):not(#cr3) body main>:is(h1,.cr-levels,.cr-how,.cr-bar){grid-row:1}
- .cr-title,.cr-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .cr-play{min-height:var(--sh,520px)}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-column:2;justify-self:start;width:min(100%,400px);margin-left:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-more{grid-column:3}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:4/6}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-play{grid-column:1/5;grid-row:2;min-height:var(--sh,520px)}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-tools{grid-column:5;grid-row:2;align-self:stretch;flex-direction:column}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool{height:92px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool.cr-t4{margin-top:auto}
  .cr-host{max-width:100%}
+ .cr-play:has(>.cr-msg:not(:empty)) .cr-host>p:last-child{visibility:hidden}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{height:48px}
  html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(860px,94%)!important;margin:0;box-shadow:0 10px 26px -12px rgba(20,26,38,.5)}
 }
 @media screen and (min-width:1600px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1720px}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{max-width:1720px;grid-template-columns:auto minmax(0,1fr) auto auto 116px;column-gap:16px}
  html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:34px!important}
  .cr-lv b{font-size:22px}html:not(#cr1):not(#cr2):not(#cr3) .cr-lv .cr-rec{font-size:16px}
  html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{width:480px}
- html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){font-size:20px}
- html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{height:52px;font-size:21px}.cr-sum{font-size:18px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-pop>summary{min-height:56px;font-size:20px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool{height:116px;font-size:21px}.cr-tool svg{width:38px;height:38px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{height:56px;font-size:22px}.cr-sum{font-size:18px}
 }
+/* 좁은 화면: 번호는 판 위 한 줄(옆으로 밀기), 도움 단추 넷은 화면 맨 아래에 붙음(엄지가 닿는 곳) */
 @media screen and (max-width:999px){
- html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding-top:12px!important}
+ html:not(#cr1):not(#cr2):not(#cr3) body main{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;row-gap:8px;padding-top:12px!important}
  html:not(#cr1):not(#cr2):not(#cr3) body main>h1{grid-column:1}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:2;grid-row:var(--hr,1)}
- html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-numw{order:0}
- .cr-title{margin-right:auto;font-size:21px;font-weight:800}.cr-info{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-more{grid-column:2;grid-row:1}html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-how{grid-column:3;grid-row:1}
+ html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-levels{grid-row:2}html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-numw{grid-row:3}html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-play{grid-row:4}html:not(#cr1):not(#cr2):not(#cr3) body main>.cr-tools{grid-row:5}
+ .cr-popb{position:fixed;top:auto;left:16px;right:16px}html:not(#cr1):not(#cr2):not(#cr3) .cr-popb{width:auto;top:120px;max-height:calc(100vh - 140px)}
+ .cr-more .cr-popb{--mc:2}
  .cr-play{padding:16px 14px 14px;border-radius:20px}
  .cr-sum{display:none}
- .cr-nums{display:flex;flex-wrap:wrap;overflow:visible;padding:5px 0;-webkit-mask:none;mask:none}
- html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{flex:none;width:44px}
+ .cr-nums{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:5px 0;-webkit-mask:none;mask:none}
+ .cr-nums::-webkit-scrollbar,.cr-nums::after{display:none}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-nums button{flex:none;width:48px;height:48px}
+ .cr-tools{position:sticky;bottom:8px;z-index:20;gap:6px;padding:6px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 12px 30px -10px rgba(20,26,38,.4)}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-tool{flex:1 1 0;height:58px;gap:2px;border-radius:14px;font-size:15px}.cr-tool svg{width:24px;height:24px}
+ .nm-st.nm-st{width:44px;height:44px}
 }
 @media screen and (max-width:640px){
  html:not(#cr1):not(#cr2):not(#cr3) body main>h1{font-size:23px!important;gap:9px}
  html:not(#cr1):not(#cr2):not(#cr3) body main>h1>.hj-em:first-child{width:38px!important;height:38px!important;border-radius:11px!important}
  html:not(#cr1):not(#cr2):not(#cr3) .cr-lv{padding:4px 4px 8px}
- html:not(#cr1):not(#cr2):not(#cr3) :is(.cr-bar .cr-btn,.cr-how>summary){padding:0 8px;font-size:16px}
- .cr-bar .cr-btn :is(.hj-em,svg){display:none!important}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-pop>summary{width:48px;padding:0}.cr-pop>summary>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cr-more .cr-popb{gap:12px 8px;padding:14px 10px}
+ html:not(#cr1):not(#cr2):not(#cr3) .cr-more .cr-popb a{gap:8px;padding:0 4px;font-size:15px;letter-spacing:-.05em}
  .cr-host>p:first-child{font-size:18px}
- .cr-title{font-size:19px}
  .cr-done{padding:12px 16px}
 }
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
@@ -2710,19 +2752,24 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools{dis
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>*{flex:0 0 auto}
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{flex:1 1 auto;min-width:0}
 }
-</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAJkAA8AAAAABMAAAAIMAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBKBEICoI4giYBNgIkAxQLDgAEIAU4ByAXJBgOG5sDII6UrsZSPDxvR/65b2ZhdKH9IZTu6EqorPb3Sdrd+P/fW7o3Wt0ah/tEYRbxdXM0zXSp9cJxF50CAQeaSLpNVPSSVaBN6OgGgVLtOsXCxSs3KpbDKCAvbYnHFFAwoeAJohMD2W8Op9ryqoIUWSRsehuSbsWAJWvWLDG3u2K06ORIOUUn4woCGj+EbiVCKBaoF2iXrj1y9GJAkiFJ8RjpA5AjQz9y7JQJ9MuUYqfcVJQqlqTuioH3Bz4ZqRolnvx35c9Vfy6My4LK5dSVsoKRYAHBwPtAxsAnQM5IFSWJq/luFAgxqhQUgnIUYTseB+QASELOqt9ZW3vogV/jxtt/K7vxwV9cf9vPpTdcON91vabobHf+yOFU6bve3rb51Z/d9ktZ1ZE3fovbfy2tzA4eyqoe/MVtzS9uWLBv3wKFvy7ct3fBqbUW7tuzUOFvC/buW7h8//rLH2qFhX6T9yyU9u7Fv5pj1t3UemnDvJ+evQtO7WUdnS9cZ8LV9+47t2N1/dI3n62p3T7hs3/++OreEzfX1m6rinKWvP/sdCCQxf3PvdWxc0/VzKvFZcXgn18mHYFg5COvlvQXfo1iCQSfqykdJpDIecU2lWf/OyoiWpELu9BEWU+QsaRTJvISSSXltwblKq13yBGXnLTPeVsccswRR12UAfnf7iS8qH6yk0jikqWtRd8fcuQA) format('woff2');unicode-range:U+25b6,U+25c0,U+1f504}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAWEAA8AAAAACFAAAAUsAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBGBEIColYiGoBNgIkAxQLDgAEIAU4ByAXJBgOG88GUZTr0TrAlwlUbyPa4yDY08xyMuQ2EUK/0oBttMgvFhNK3Aqe5/N6z828UZJPoLaW8K7dGSjW6nvu5zv9ZaF/ZQOqoqgQiqa7vy6V5gEu/hMQQH8oL5utoFRTJik4W0g8UMmJX7JfFhlx/XTvtKK5bWEbObDoXf/kGmvqGhhgSHtQYJsoYGs35uasAYrsS2HQFxBAJ5hQpLpm/eY4UAD/AQCl+8tirGDNsq4BCV07LNfpqXmablZNLKIt5mSYGlwHG2s1alSL8nCX//b+/0yYTPmiQgBFEFqH40QQHBLw3heMNqpX7+ECoGGBdk0Wg7bnnYKQSRONT+qzS1hiQRcp4g/ZUAhauMs/t/9gt9//Ap8RBNuEWx+ntQ5rJsL956aHhnxZmwALuU6jPijkq8d5sCLIf3QAbE9Q+4PsSGv9WQoFhw2cqFxdqVAV3N/UTQUTw8zgMHfzKprbKOlTIJQ+LTTogRBXkFGKT27tZaiakI5I4Su2p6S0Ui1vXL1e7/6VloxWDIRBdEcqM3mSahUwvVMSsvLAIDopd2ovMujBleL49v2eTOs6o+HgqPTHDBK/0/2NhoyhEaz2vn6l65Pyo7FHqVGYCwvavQbOGQRcab5RHNwKCkInD1CYvt+Q0GkPxplEYmKGhvJXw7jagieZ30u6tt/q3w2V3L6uY+B9fePNTHF8G3vrrOygeeQcLf1JHfcIA6Zo7HI0aDLuTx5SVlZSynChCh6MhkBpyfKO1XNwVWAKbbDzzqEhPaDJB43fbtGr805J/6SOx7G3Deu4o4VkIdCfp7kYiOVv1S4oiLfVWYw65fYWxWCcNa71q0DHPdiyrQ7d9+BqPrhKRZGhK6oL60C7xfXJr3Zu+dJRbddgg++fPjqOcnfVuRqKIM8I9qe9YDDqDetCc8l5YefXL7vepLxcgw2+f1hKHOX+794gWPQu+xgWHcmobNws1izhCSorkWGHLP/HFXM4iplhltaqaQuWoqa/6sgeoDIM4qNNCTH1WmVbuxpldUIMiUl5A6n093Ax/RW10XI+0rIv0TKEZ8mdxO+q597C382odr8UO+89nOTz53H76up9ffOpi0lGNf6SMR0zSOO5X4GrSr0/4eWcwrrt9ObUPevNxTKEkQ5k8hv/zjeUh/HWIANNVxtcaTjh1j/GNaOmjjASzzCv99To07PT6Z7ytDvyzz/KFn/xi8D4RnylDN6IOR3aiJ8J9UpI6qwavgmR9DV9NH30xfXelB/VkZRgyt+x2ntLTcXdfeuSjdF65q5ATDZH2vaw6nv/LhaqpRWKSVU9dfME2MrmYFBJ6Fm8gT9LQDNg+9jJAaxd9e/+3hcbX/gUufk4zfxo0UgTHHRZn+g97U2CzwRIvvg3mSpDQY+7smNUtKOayu1IMDXzIzVhDKc+068s5Cg45UfIbDlFl79Mbhjc7ARZ2cgeOe3JX/5Lb2onsMHPZ++v+PjPvdWcJNXjxzcW3b5h8o8nVUd72fr5CfH9TMuVAydPDYblZVS7ubl21LiyMHrduuvtYhdXGGTAe/6fwuXc7IufTJ1xIpq0IKKiiemPIlregsSj4zNIL9zd3dzM09NMl8w93IFgCrssMkdDq88zSrD4K+EwHEDt7pxetPr3P84U2xnAgbYT/5H9enwFk9/QRgk9ZXlBbxyVeW2wFshCBJ1NvDHGCA3/r0koC0U5mbhivyBg8ram9KAXI+hPF4bSCkgfTvRmeCUlbKo7TCMm7u9slyhRzmikXvR4rbX9wmCLAgA=) format('woff2');unicode-range:U+1f4a1,U+1f4cb,U+1f511}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAQwAA8AAAAABmwAAAPYAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhjiGAgE2AiQDDAsIAAQgBTgHIBckGAgbLQXIjsO44WtEWWJx50k8/P9Ru+/9Py3r7ivIulBkaVo0BAEGmLd73kmn4d/T0kEZ6TJ5g6STixO+AExcjv+3P9DbaiJnAf1YE/NJf1kgXWhzWgKJcRZ1E1lzzfL2A4EuM+bEnqM7CWJR4f8/oHbVaEINGpuNbkjMFVfKq4jk7eFqZJTIAtCS6HD28BLrBFm3uP7/b4/7xw7pccwXkcqw453+BZ1C6CAYWZiRd5FRaRhTZrHzjKbffIagAmIrq74XmhESRVfJYAEbFQnUUh/HJ1qzx442VEZypJYhxG+1iPIQenUXZDltLTlEjJlPrkQvVRuHJljYBgZYGDpqW60+7djcVQ+vuY0ppunlIllzS9B9N1xLc1v3ksmhVCoKKBQEUCPe12t8Xs6Ha0suwckoZ/NHkq2GDBV9mbNBVSWObyt4owDJRntWRME8JRglIjnoqCygeDmKREAdtGbM2JxdFUP6yFmEOyYMyVt5XwhCthqKEiBk24Bt83aQD8v0M3UEe7Qbadyj+pbI41o5oqJYinKGXr/cU69CRf0a88NjZBKZDCUDkJCvKV/kbjhvCM7BtTS33QsuhJ8GNBoMPZIF/4p1RM1STTF+92qh1VJnCaHRUlFBHo51ASFfGT4dHdtoNUNMsKdUoKhAs69KVZEsVtVPIWKqP1lxyS5IcD4td0zITzuWJ73m9FZ+Nkw9LH4ROD8V+iBvYHC+MfNx/Opu1Mvc2q6WZmxydGhMrN+VvvGT4PD45MK8OHDQ1XyOqMXvXGCv/LM34c/jv9pVjgaeac6O8je8OZnL275RmCjqOxoR9CQiImoiD4j/DvfmYDqPRC5nMNPdVrB8KHYDThZuiNUdhUy8iGzue3exapRHuHa/3coanPkSOWoU3QzC3CrnzXItpWDstoiXraNteqKTjWdkhCc2KSAA1BMJjd6NN/bW2BguW1nG65PszGKiLO3M7LQ11Ks0rEPjnAQXTg85gFyP21p2aVWbEhAkKfAOciodmXkGBbqre8k/ynKQlDbWwRJw+s3mxP92/hZzvmlB+d6a/krWmlGvJNU5tYYv8uh/kbD18kwSL5D29wsMMdfz1foGu4tyq344CBIyFGln4rqY1VB3F1BOxYoo41RGCm1kZbQ07IWiFEZq6kpxDoiqfpSAv2QZiIAgCJR4uPqR8CWQy/yPBe4A3xSDyPEJRrE1x0rX9gLSITWkX+91bXDwUFzXoZov5UcUiCsT1GOGNJe499KcImqn1Mf6YdCjz41wkdLFCZYChHp0OB0lDT3uwPqlFFqJgS8OxxC1c0VoAafSi/lmMAAAAA==) format('woff2');unicode-range:U+1f389}</style><!--/hj-emfont--></head><body>
+</style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAIAAA8AAAAAA7QAAAGqAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBMEQgKgRCBIAE2AiQDEgsMAAQgBTgHIBckGAwbtQIArgd4IrKgvxNELCUq2mYVSmy6WYTCUfTxK3bPxcP/7/dtn3PvG1HvvrpFSxMxa1qHKFYJjZBIhEgW64RC/d+HP9f7ax7JaJZ50RjVdgASRbAhE24SdPYE+A1CMgQMPGRXGbnLf/+SBnhg1VYMvetOv9N/ah5gRCG2pS3CwILArtjCuDVPLbAIKN2hemOmZZIOCPSYsyAOj5MqBBXaALVnOj4IzXbzkVhAp3zHIMW+wSajREKu2CVdPuDktODDWGrLzkctdD6KDAig8xFY0i2ELoExgTn5/O5oR4BUkDI+kF9AomBMERhTHaBHl5RL/eufe9vQ7/vZ++VECgFAiDYHGtCDig0cAqgASDlUhsrtVz9dX/xzff3lfPXx5fFmvOPQufpUqd22wX1zrrfseRHO9aYD7rt9re1EnXKaExt8l6bD11r4zUi/rQOBEi/HfjUHlf9Cbxf4+5WH/SRhWtWOr4AuCYLf554tB0XVupBTyz+MRGcl0Bjd08hRWlBE7ZYG0HcN+gy40De0N9O20dA3NjSyQwP1D+5Ci6GLfaKMnq287HxU8AA=) format('woff2');unicode-range:U+25b6,U+25c0}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASsAA8AAAAAB0AAAARVAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICodchn8BNgIkAxILDAAEIAU4ByAXJBgMG9QFEB6prX4w+ZT/QZv2/rKx3YjZhKiQODH3Ci1nUHeuZo6cuJIELACI/4nL6Rf9GhR2YZs1+jVbwxbIGoJlEu5B0bSlFpikTrewSY+NUc3RlSrFQ8Tn9QsgABwc4QxKS88thT5YAJgDAAAsZ0srMKATprMRkfNcI9CgnTE3NNFhSEDMBBcCZIDqY2lGQUEGklyN5vR6tYbAAOk3BwigoNcb7AoDEAj6DGC5yRHMREfnKAEAA0HpYmgFYi4BIAveszyNlisGCSMAR7Hw3aYLFgTG1UhrMgdw/Ye/0a8gKNgQaBJ0NhEJBKFaEzcwoN925oKg6g8h5F0EmgOHSeoAghlkCVANQB+8UdQ2HgaRHMs6s469hpwhWwJcDGcOqEmiJkmiIXm5isRCJadLvuVHT3pCnOBkEPCK4wFdMnX5Y5UmR6kspwr00wBaZerQ8ivqirIdx+Or9qt4uUZYc/Wke4VKKSo9pmwXoHlM/rpNJNnMy62et2jBet21ETZYPlI2P81v8r6g7gWFS8WJreMmLwdl6eHT+FGHBcuaCmTwxsOMJkhtv54r27qzdkWv2QCqMm75rJPCh1dJcsLZ5tgjTlau5GRPQq22HIPLWfuPQ2m9QkOSbZwsj5VtN2JDvDXaFgwfmpmZmiYjNJMZJk1seorD0zRBdoBIouF5+U14ylXAwuv8nfZxzfKrJLnCyS7B5WhKSbAQB2eLF9csFZ+YlHZ+fH7fb/VLloAFa6LSyYCLLlqcHWwuzq/T+bwjpFK8qma5WNE5UnNLsVpTNDtLLLOmMNIlVtR/dlVFyMTn4ZtrGusppfB1y9et85HSVF9zVqT1EekmidJrRAkePbtFFhF/Z9nkIaUQvp4RMZZei9ySkiVuXjGWYkvbQlCKbV5WxN8eu0Vv1otWt4uquJXP/d5d/6Wl8e8mfJrpXe+Vq24Kc0o5k9+NLTV7HzwX+nsaNfBSYVAP92FytIftD/cskrcLVyQHKLzypVGWfWZiv5B0I177tM1tQ7SsIsgnOzHadUPbUy1nHJLuZya26ouS5nuvDkj2W7HdPPn8/7YeSdEf/iMPEhpKDRtC+CJDaUii1XVnsbWN34HgT52sA32KfIoCrQI+TbrgZ2Od7vRcJ7HTdnvLi++Nqr183zd1DRE6DNklnfP4wXaBsNrXt1pou+A9kzSHHeXCEFfT9329sk7YlUD354Yk7Nfl7iwtvFN4+5eiHUUZO/8sC7QidBop2gt3FMbi14iF9ps5K8ItxCTN1C2toTHN0/2ZO8WWlMSSRl339NrdTNNMJH86ve54sDk5HTcgXEMABPTGdcdN3Q0mot/1eX0AwPuqiA7ew9hrD+kb6z4CoA/mjvinopyvzwqLXvpQbqzgK3RCuAIGSRBcOmQJvg8B2xg4QwBiDcDAGDAFAgzlRxajDR0YQy+aMIwKtKELHejEKAQAALDvYTFUhky/D4lYYg08QeXE+TKVes86HwM=) format('woff2');unicode-range:U+1f4a1,U+1f4cb}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAQwAA8AAAAABmwAAAPYAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhjiGAgE2AiQDDAsIAAQgBTgHIBckGAgbLQXIjsO44WtEWWJx50k8/P9Ru+/9Py3r7ivIulBkaVo0BAEGmLd73kmn4d/T0kEZ6TJ5g6STixO+AExcjv+3P9DbaiJnAf1YE/NJf1kgXWhzWgKJcRZ1E1lzzfL2A4EuM+bEnqM7CWJR4f8/oHbVaEINGpuNbkjMFVfKq4jk7eFqZJTIAtCS6HD28BLrBFm3uP7/b4/7xw7pccwXkcqw453+BZ1C6CAYWZiRd5FRaRhTZrHzjKbffIagAmIrq74XmhESRVfJYAEbFQnUUh/HJ1qzx442VEZypJYhxG+1iPIQenUXZDltLTlEjJlPrkQvVRuHJljYBgZYGDpqW60+7djcVQ+vuY0ppunlIllzS9B9N1xLc1v3ksmhVCoKKBQEUCPe12t8Xs6Ha0suwckoZ/NHkq2GDBV9mbNBVSWObyt4owDJRntWRME8JRglIjnoqCygeDmKREAdtGbM2JxdFUP6yFmEOyYMyVt5XwhCthqKEiBk24Bt83aQD8v0M3UEe7Qbadyj+pbI41o5oqJYinKGXr/cU69CRf0a88NjZBKZDCUDkJCvKV/kbjhvCM7BtTS33QsuhJ8GNBoMPZIF/4p1RM1STTF+92qh1VJnCaHRUlFBHo51ASFfGT4dHdtoNUNMsKdUoKhAs69KVZEsVtVPIWKqP1lxyS5IcD4td0zITzuWJ73m9FZ+Nkw9LH4ROD8V+iBvYHC+MfNx/Opu1Mvc2q6WZmxydGhMrN+VvvGT4PD45MK8OHDQ1XyOqMXvXGCv/LM34c/jv9pVjgaeac6O8je8OZnL275RmCjqOxoR9CQiImoiD4j/DvfmYDqPRC5nMNPdVrB8KHYDThZuiNUdhUy8iGzue3exapRHuHa/3coanPkSOWoU3QzC3CrnzXItpWDstoiXraNteqKTjWdkhCc2KSAA1BMJjd6NN/bW2BguW1nG65PszGKiLO3M7LQ11Ks0rEPjnAQXTg85gFyP21p2aVWbEhAkKfAOciodmXkGBbqre8k/ynKQlDbWwRJw+s3mxP92/hZzvmlB+d6a/krWmlGvJNU5tYYv8uh/kbD18kwSL5D29wsMMdfz1foGu4tyq344CBIyFGln4rqY1VB3F1BOxYoo41RGCm1kZbQ07IWiFEZq6kpxDoiqfpSAv2QZiIAgCJR4uPqR8CWQy/yPBe4A3xSDyPEJRrE1x0rX9gLSITWkX+91bXDwUFzXoZov5UcUiCsT1GOGNJe499KcImqn1Mf6YdCjz41wkdLFCZYChHp0OB0lDT3uwPqlFFqJgS8OxxC1c0VoAafSi/lmMAAAAA==) format('woff2');unicode-range:U+1f389}</style><!--/hj-emfont--></head><body>
 <main>
-<nav class="cr-gnav" aria-label="다른 창의수학게임"><a href="magic.html">마방진</a><a href="make.html">목표 수 만들기</a><a href="pyramid.html">수 피라미드</a><a href="kakuro.html">덧셈 십자말</a><a href="kenken.html">계산 스도쿠</a><a href="match.html">성냥개비 식 고치기</a><a href="pizza.html">분수 피자 가게</a><a href="frog.html" aria-current="page">수직선 개구리</a></nav>
 <h1><span class="hj-em hj-ei" aria-hidden="true"><svg class="hj-eis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 15.5c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5-3.6 4.5-8 4.5-8-.5-8-4.5Z"/><circle cx="8" cy="7.5" r="2.4"/><circle cx="16" cy="7.5" r="2.4"/><path d="M8 7.5h.01M16 7.5h.01M9 15.5c1.8 1.4 4.2 1.4 6 0"/></svg></span> 수직선 개구리</h1>
 <div class="cr-levels" id="crLevels" role="tablist" aria-label="단계"></div>
-<details class="cr-how" id="crHow"><summary>이렇게 해요</summary><div class="cr-howb"><p class="cr-in">연잎이 수직선처럼 놓인 연못이에요. 개구리가 정해진 만큼씩 폴짝폴짝! 개구리가 목표 연잎에 딱 닿도록 생각해 보세요.</p><ul><li>개구리는 언제나 정해진 만큼씩 뛰어요. 단추를 누르면 한 번 뛰어요.</li><li>쉬움: 뛰는 수 카드 중 하나를 골라 목표 연잎에 딱 닿게 해요.</li><li>보통: 앞으로·뒤로 뛰기를 섞어 가장 적은 횟수로 목표 연잎에 닿아요.</li><li>도전: 두 개구리가 0에서 함께 출발해요. 두 개구리가 처음으로 같이 앉는 연잎을 찾아 눌러요.</li><li>💡 실마리: 같은 수만큼 계속 뛰면 그 수의 배수(뛰어 센 수)에만 앉아요.</li></ul></div></details>
-<div class="cr-bar"><b class="cr-title" id="crTitle"></b><span class="cr-info" id="crInfo"></span>
-<button type="button" class="cr-btn" id="crHint">💡 힌트</button><button type="button" class="cr-btn" id="crReset">🔄 처음부터</button><button type="button" class="cr-btn" id="crAns">🔑 정답 보기</button></div>
+<details class="cr-pop cr-more" id="crMore"><summary title="다른 게임"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>다른 게임</span></summary><nav class="cr-popb" aria-label="다른 게임"><div><p>수와 계산</p><a href="magic.html" style="--c:#BC5419"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></i>마방진</a><a href="make.html" style="--c:#AF5D15"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></i>목표 수 만들기</a><a href="pyramid.html" style="--c:#C9463B"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6v4.5H9ZM5.5 9h6.5v5H5.5ZM12 9h6.5v5H12ZM3 14h6v5.5H3ZM9 14h6v5.5H9ZM15 14h6v5.5h-6Z"/></svg></i>수 피라미드</a><a href="kakuro.html" style="--c:#AF5E0F"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13M5.5 12h13"/></svg></i>덧셈 십자말</a><a href="kenken.html" style="--c:#1F8060"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5v6M4.5 7.5h6M13.5 7.5h6M5.4 14.4l4.2 4.2M9.6 14.4l-4.2 4.2M13.5 16.5h6"/><path d="M16.5 13.6h.01M16.5 19.4h.01" stroke-width="2.6"/></svg></i>계산 스도쿠</a><a href="match.html" style="--c:#C9463B"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c.6 3.2 4.8 5 4.8 9.8a4.8 4.8 0 0 1-9.6 0c0-2.3 1.2-3.6 2.3-4.8.3 1.6 1 2.5 2 2.8-.6-2.6-.2-5.3.5-7.8Z"/></svg></i>성냥개비 식 고치기</a><a href="pizza.html" style="--c:#AF5D15"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 12V3.6M12 12l7.3 4.2"/></svg></i>분수 피자 가게</a><a href="frog.html" style="--c:#358335" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5-3.6 4.5-8 4.5-8-.5-8-4.5Z"/><circle cx="8" cy="7.5" r="2.4"/><circle cx="16" cy="7.5" r="2.4"/><path d="M8 7.5h.01M16 7.5h.01M9 15.5c1.8 1.4 4.2 1.4 6 0"/></svg></i>수직선 개구리</a></div><div><p>논리와 추리</p><a href="path.html" style="--c:#2E71D9"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8Z"/></svg></i>수 잇기 길</a><a href="balance.html" style="--c:#1A806F"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7.3h14M12 4.6l-.01 0"/><path d="M5 7.3 2.8 13a3 3 0 0 0 4.4 0Zm14 0L16.8 13a3 3 0 0 0 4.4 0Z"/></svg></i>저울 퍼즐</a><a href="baseball.html" style="--c:#C9463B"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M11.2 10.8h1.6v2.4"/></svg></i>숫자 야구</a><a href="nonogram.html" style="--c:#C9463B"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16" stroke-width="1.2"/><path d="M5 5h4v4H5zM15 10h4v4h-4zM10 15h4v4h-4z" fill="currentColor" stroke="none"/></svg></i>네모 로직</a></div><div><p>도형과 공간</p><a href="tangram.html" style="--c:#2E71D9"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16L12 12Z"/><path d="M4 4v16l8-8Z"/><path d="M20 4v8l-4 4-4-4Z"/><path d="M4 20h16v-8"/></svg></i>칠교놀이</a><a href="pento.html" style="--c:#358335"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4h5v5h5v5h-5v6H9v-6H4Z"/><path d="M9 9h5v5H9Z" stroke-width="1.4"/></svg></i>펜토미노 채우기</a><a href="blocks.html" style="--c:#7B4FB0"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></i>쌓기나무</a><a href="mirror.html" style="--c:#7B4FB0"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="16" rx="6"/><path d="M12 18.5V21.5M8.5 21.5h7M9.5 7l3-3M9.5 11l5-5"/></svg></i>거울 대칭 그림</a><a href="laser.html" style="--c:#C9463B"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5h9l3-2.5v10l-3-2.5h-9Z"/><path d="M7 12h.01M18 9l3-1.5M18.5 12H21M18 15l3 1.5"/></svg></i>빛 거울 길</a><a href="net.html" style="--c:#2E71D9"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.4"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.7"/></svg></i>전개도 접기</a></div><div><p>전략과 차례</p><a href="hanoi.html" style="--c:#7B4FB0"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M3.5 20h17"/><rect x="8.5" y="8" width="7" height="3" rx="1"/><rect x="6.5" y="11.5" width="11" height="3.2" rx="1"/><rect x="4.5" y="15.2" width="15" height="3.4" rx="1"/></svg></i>하노이 탑</a><a href="water.html" style="--c:#2877B5"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h15l-1.8 12.2a1.6 1.6 0 0 1-1.6 1.3H7.9a1.6 1.6 0 0 1-1.6-1.3Z"/><path d="M5.2 11.5h13.6M7 7.5a5 4.5 0 0 1 10 0"/></svg></i>물통 옮기기</a><a href="river.html" style="--c:#2877B5"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5h17l-2.6 4.5H6.1Z"/><path d="M12 3.5v12M12 4.5l6.5 9H12M10 7 5.5 13.5H10"/></svg></i>강 건너기</a><a href="slide.html" style="--c:#1F8060"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v11.3M3.5 9.2h17M3.5 14.8h11.3"/></svg></i>숫자 밀기</a><a href="nim.html" style="--c:#2B6FB8"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.3" r="3"/><path d="M3.8 19.5v-1.2a5.2 5.2 0 0 1 10.4 0v1.2M15.6 5.6a3 3 0 0 1 0 5.6M17.6 13.6a5 5 0 0 1 2.6 4.6v1.3"/></svg></i>님 게임</a><a href="lights.html" style="--c:#7B4FB0"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.2h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3v1.6h6v-1.6c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3.5Z"/></svg></i>불 끄기</a></div></nav></details>
+<details class="cr-pop cr-how" id="crHow"><summary title="이렇게 해요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6v.1"/></svg><span>이렇게 해요</span></summary><div class="cr-popb"><p class="cr-in">연잎이 수직선처럼 놓인 연못이에요. 개구리가 정해진 만큼씩 폴짝폴짝! 개구리가 목표 연잎에 딱 닿도록 생각해 보세요.</p><ul><li>개구리는 언제나 정해진 만큼씩 뛰어요. 단추를 누르면 한 번 뛰어요.</li><li>쉬움: 뛰는 수 카드 중 하나를 골라 목표 연잎에 딱 닿게 해요.</li><li>보통: 앞으로·뒤로 뛰기를 섞어 가장 적은 횟수로 목표 연잎에 닿아요.</li><li>도전: 두 개구리가 0에서 함께 출발해요. 두 개구리가 처음으로 같이 앉는 연잎을 찾아 눌러요.</li><li>💡 실마리: 같은 수만큼 계속 뛰면 그 수의 배수(뛰어 센 수)에만 앉아요.</li></ul></div></details>
+<b class="cr-title" id="crTitle"></b><span class="cr-info" id="crInfo"></span>
 <section class="cr-play" id="crPlay" aria-live="polite">
 <div class="cr-host" id="crHost"></div>
 <p class="cr-msg" id="crMsg"></p>
 <div class="cr-done" id="crDone" hidden><b>🎉 해냈어요!</b><span id="crDoneT"></span><button type="button" class="cr-btn go" id="crNext">이어서 풀기 →</button></div>
 </section>
+<div class="cr-tools" role="group" aria-label="도움 단추">
+<button type="button" class="cr-tool cr-t1" id="crHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.3 1.2 2.1h5.2c.1-.8.5-1.5 1.2-2.1A6 6 0 0 0 12 3z"/></svg><span>힌트</span></button>
+<button type="button" class="cr-tool" id="crUndo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></svg><span>되돌리기</span></button>
+<button type="button" class="cr-tool" id="crReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/></svg><span>처음부터</span></button>
+<button type="button" class="cr-tool cr-t4" id="crAns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5L19.5 4M16 7.5l2.5 2.5"/></svg><span>정답 보기</span></button>
+</div>
 <div class="cr-numw"><span class="cr-sum" id="crSum"></span><div class="cr-nums" id="crNums" aria-label="문제 번호"></div></div>
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>생각하는 힘을 기르는 창의수학게임 자료입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer></div>
 </main>
@@ -3133,7 +3180,7 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
     $('crInfo').textContent = '추천 ' + L.rec;
     drawLevels(); drawNums();
     fit(); window.CRG.render($('crHost'), list()[cur.no - 1], ctx);
-    fit();
+    undoSync(); fit();
     if (history.replaceState) history.replaceState(null, '', '#' + lv + '-' + cur.no);
   }
   /* 무대 높이를 화면에 맞추고(1000px~) 판을 그 안에 들어가게 키우거나 줄임. 끌어 놓는 자리를 그림 좌표로 계산하는 게임(NOZ)은 제 CSS로만 맞춤 */
@@ -3143,6 +3190,7 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
     if (!wide) return;
     var H = Math.max(440, window.innerHeight - (play.getBoundingClientRect().top + window.scrollY) - $('crNums').parentNode.offsetHeight - 26);
     play.style.setProperty('--sh', H + 'px');
+    if (window.CRG.size) window.CRG.size();
     if (NOZ.test(D.game) || /^think/.test(D.game)) return;
     var used = 34; if ($('crDone').offsetHeight) used += $('crDone').offsetHeight + 12;
     var room = H - used, z = Math.min(window.innerWidth >= 1600 ? 1.75 : 1.4, room / host.getBoundingClientRect().height);
@@ -3154,8 +3202,18 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{f
   }
   var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 120) }); window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  document.addEventListener('click', function (e) { var h = $('crHow'); if (h.open && !h.contains(e.target)) h.open = false });
-  document.addEventListener('keydown', function (e) { var h = $('crHow'); if (e.key === 'Escape' && h.open) { h.open = false; h.querySelector('summary').focus() } });
+  /* 펼침 둘은 하나만 열리고, 바깥을 누르거나 Esc면 닫힘 */
+  var POP = [$('crMore'), $('crHow')];
+  document.addEventListener('click', function (e) { POP.forEach(function (h) { if (h.open && !h.contains(e.target)) h.open = false }) });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') POP.forEach(function (h) { if (h.open) { h.open = false; h.querySelector('summary').focus() } }) });
+  /* 되돌리기: 게임마다 따로 있던 단추를 숨기고 도움 단추 줄의 같은 자리에서 대신 누름 */
+  var U = $('crUndo'), src = null;
+  function undoSync() {
+    if (!src || !src.isConnected) { src = [].filter.call($('crHost').querySelectorAll('button'), function (b) { return /되돌리기/.test(b.textContent) })[0] || null; if (src) src.classList.add('cr-undo-src') }
+    if (U.hidden !== !src) U.hidden = !src; var d = !src || src.disabled; if (U.disabled !== d) U.disabled = d;
+  }
+  U.addEventListener('click', function (e) { if (e.detail) this.blur(); if (src) src.click(); undoSync() });
+  new MutationObserver(undoSync).observe($('crHost'), { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
   $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });

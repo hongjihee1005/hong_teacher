@@ -41,16 +41,29 @@
 #cm.cm-f .cm-l:not(.on){color:var(--cm-mute)}
 #cm [hidden]{display:none!important}
 #cm a:focus-visible,#cm button:focus-visible{outline:3px solid var(--focus,#D58A5E);outline-offset:-2px}
+/* 단추답게(2026-12-25 '메뉴 버튼 위치·크기 확인'): 단계 칸은 옅은 단계 색 단추, 아이콘은 게임 화면과 같은 색 */
+#cm .cm-i{width:42px;height:42px;border-radius:12px;background:var(--c,#475063);color:#fff}#cm .cm-i svg{width:24px;height:24px}
+#cm .cm-n{grid-template-columns:42px minmax(0,1fr);min-height:68px}
+#cm .cm-h,#cm .cm-r{grid-template-columns:minmax(0,1fr) 258px}
+#cm .cm-ls{gap:6px}
+#cm .cm-r .cm-l{position:relative;min-height:48px;padding-bottom:4px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--lc,var(--cm-ink)) 11%,var(--cm-pan));font-size:16px;font-weight:700}
+#cm .cm-r .cm-l:hover{background:color-mix(in srgb,var(--lc,var(--cm-ink)) 24%,var(--cm-pan))}
+#cm .cm-r .cm-l>i{position:absolute;left:0;right:0;bottom:0;width:auto;height:5px;border-radius:0;background:none}
+#cm.cm-f .cm-r .cm-l:not(.on){background:color-mix(in srgb,var(--cm-ink) 4%,var(--cm-pan))}
+#cm .cm-r .cm-l.on{background:var(--lc,var(--cm-ink));color:#fff}#cm .cm-r .cm-l.on>i>i{background:rgba(255,255,255,.75)}
+#cm .cm-s{min-height:64px}
+#cm .cm-s a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--cm-ink);color:var(--cm-pan);text-decoration:none;font-size:17px}
 @media (max-width:1079px){#cm .cm-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){
  #cm .cm-t{grid-template-columns:1.7fr repeat(6,1fr)}
  #cm .cm-t button{min-height:46px;font-size:15px;padding:0;letter-spacing:-.03em}
- #cm .cm-h,#cm .cm-r{grid-template-columns:minmax(0,1fr) 168px;column-gap:4px;padding-left:12px;padding-right:6px}
+ #cm .cm-h,#cm .cm-r{grid-template-columns:minmax(0,1fr) 180px;column-gap:6px;padding-left:12px;padding-right:6px}
  #cm .cm-n{grid-template-columns:minmax(0,1fr);min-height:56px}
- #cm .cm-i,#cm .cm-n small{display:none}
+ #cm .cm-n small,#cm .cm-i{display:none}
+ #cm .cm-ls{gap:4px}
  #cm .cm-n b{font-size:17px}
  #cm .cm-h p{display:none}#cm .cm-h h2{font-size:19px}
- #cm .cm-ls{gap:2px}#cm .cm-l{font-size:16px}#cm .cm-l em{display:none}#cm .cm-w{font-size:14px}
+ #cm .cm-ls{gap:4px}#cm .cm-l{font-size:16px}#cm .cm-l em{display:none}#cm .cm-w{font-size:14px}
  #cm .cm-w span{white-space:normal;text-align:center;line-height:1.35}
 }
-@media (max-width:360px){#cm .cm-t button{font-size:13px;letter-spacing:-.05em}#cm .cm-h,#cm .cm-r{grid-template-columns:minmax(0,1fr) 144px}#cm .cm-l{font-size:15px}#cm .cm-l>i{width:36px}#cm .cm-h .cm-ls span{font-size:14px}}
+@media (max-width:360px){#cm .cm-t button{font-size:13px;letter-spacing:-.05em}#cm .cm-h,#cm .cm-r{grid-template-columns:minmax(0,1fr) 156px}#cm .cm-l{font-size:15px}#cm .cm-l>i{width:36px}#cm .cm-h .cm-ls span{font-size:14px}}
