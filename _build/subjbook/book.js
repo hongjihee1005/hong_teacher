@@ -105,7 +105,7 @@ const back2=(w,h,u,more)=>{const c=P.bw?INK:K.d,m=6*u,W=w-12*u,t=(y,a)=>T(m,y*u,
 const grid4=(x,y,w,h,g,e='')=>{let d='';for(let i=x+g;i<x+w-.4;i+=g)d+=`M${F(i)} ${F(y)}v${F(h)}`;for(let i=y+g;i<y+h-.4;i+=g)d+=`M${F(x)} ${F(i)}h${F(w)}`;return`<path d="${d}" stroke="${P.bw?'#D5DBE4':K.s}" stroke-width=".22" ${e}/>`};
 /* 짜임은 하나 — 그림 · 문장(쪽 너비 그대로, 글자 크기 같게, 첫 줄 자리 같게) · 제목 줄 · 칸. 넓게 그리는 쪽(d·g)만 그림을 줄이고 칸을 크게. 세 가지·차례·생각은 가로줄에 씀(그리는 활동만 세로 칸) */
 const act=(p,x,y,w,h,u)=>{const[k,q,lab]=p.act,edge=P.bw?'#8290A3':K.s,mk=P.bw?INK:K.m,dk=P.bw?INK:K.d,rr=Math.min(rad(),3)*u,g=1.8*u,sw=F(.35*u),big=k==='d'||k==='g',drw=/그려|그리/.test(q);
- const one=en()&&tw(IN+p.t,4.300*u)<w,SH=(one?8.500:en()?12:16.800)*u,W=big?39*u:Math.min(one||!en()?w:w*.9,(h-48.5*u)*16/9),ph=W*9/16,sy=y+ph+2.600*u,Y=sy+SH,B=Y+7*u+(k==='c'||k==='s'&&drw?1.200*u:0),H=y+h-B;
+ const one=tw(IN+p.t,(en()?4.300:3.950)*u)<w,SH=(one?8.500:en()?12:16.800)*u,W=big?39*u:Math.min(one||!en()?w:w*.9,(h-48.5*u)*16/9),ph=W*9/16,sy=y+ph+2.600*u,Y=sy+SH,B=Y+7*u+(k==='c'||k==='s'&&drw?1.200*u:0),H=y+h-B;
  const hd=pic(p,x+(w-W)/2,y,W,Math.min(rad(),W/9))+say(p.t,x,sy,w,SH,4.550*u,INK,1.36,p.w,'both',.86);
  const z0=Math.min(4.400*u,4.400*u*w/tw(q,4.400*u)),tt=T(x,Y+4.500*u,q,z0,dk,'start');
  const bx=(X,Y,W,H,f='#fff')=>R(X,Y,W,H,rr,f,`stroke="${edge}" stroke-width="${sw}"`),hl=(X,Y,W,c=edge)=>`<path d="M${F(X)} ${F(Y)}h${F(W)}" stroke="${c}" stroke-width="${F(.3*u)}"/>`,lns=(X,Y,W,H,n)=>Array.from({length:n},(_,i)=>wl(X,Y+H/n*(i+1)-2.400*u,W,Math.min(H/n,12*u))).join('');
