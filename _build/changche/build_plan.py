@@ -5,7 +5,8 @@ import merge
 H = Path(__file__).resolve().parent; OUT = H.parent.parent / 'project' / 'changche' / 'plan.html'
 rd = lambda p: (H / p).read_text('utf-8')
 
-def main(sets=None):
+def data(sets=None):
+    """(화면에 넣을 자료 글, 한글 파일 만들기 글) — 수업 기록장 build_log.py도 씀"""
     sets = sets or merge.load()[0]; base = json.loads(rd('plan/base.json')); sea = {}; err = []
     for l in rd('plan/season.txt').splitlines():
         if not l or l[0] == '#': continue
@@ -27,8 +28,17 @@ def main(sets=None):
     k = "const scale=W/cw.reduce"; assert z.count(k) == 1  # 계획표는 칸 너비를 정해 줌
     z = z.replace(k, "if(c.cols&&c.cols.length===ncol){const q=c.cols.reduce((a,b)=>a+b,0);for(let i=0;i<ncol;i++)cw[i]=Math.floor(W*c.cols[i]/q)}" + k)
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    h = rd('plan/page.html')
-    for k, v in (('CSS', rd('plan/plan.css')), ('DATA', js({**base, 'sets': out})), ('ZIP', z), ('JS', rd('plan/plan.js'))):
-        assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
-    OUT.write_text(h, 'utf-8'); print(f'연간 계획표 plan.html — 영역 {len(base["area"])}개, 묶음 {len(out)}개')
+    return js({**base, 'sets': out}), z
+
+def page(d, parts, out):
+    h = rd(d + '/page.html')
+    for k, v in parts: assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
+    out.write_text(h, 'utf-8')
+def script(f):
+    s = rd(f); assert s.count('{CORE}') == 1, f; return s.replace('{CORE}', rd('plan/core.js'))
+
+def main(sets=None):
+    d, z = data(sets)
+    page('plan', (('CSS', rd('plan/plan.css')), ('DATA', d), ('ZIP', z), ('JS', script('plan/plan.js'))), OUT)
+    print('연간 계획표 plan.html —', d.count('"sub":'), '묶음'); return d, z
 if __name__ == '__main__': main()
