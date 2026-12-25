@@ -34,7 +34,7 @@ panel.onclick = e => { const b = e.target.closest('[data-a]'); if (b && b.datase
 export const pick = (name, a, L, on) => `<fieldset class="tr-g"><legend>${name}</legend>${L.map(([v, t]) => `<button type="button" data-a="${a}" data-i="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</fieldset>`;
 export const bindWho = (db, save) => whoBind(panel, db, save, FX.pop);
 /* 말 고르기: db.n이 1이면 혼자, packs는 TEAM 차례로 만든 말 묶음들, two는 혼자서 말 둘을 움직이는 놀이 */
-export const seat = (db, packs, done, two) => { const n = db.n; clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? who(db, i) : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop }, done) };
+export const seat = (db, packs, done, two, sub) => { const n = db.n; clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? who(db, i) : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop, sub }, done) };
 export const josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 44032) % 28 ? a : b);
 /* 주사위 던지기: d를 P1로 굴려 n이 위로 */
 export async function throwDie(d, n, P1, h = 2.6) { FX.dice(); const q0 = d.quaternion.clone(), q1 = upQ(n, .3 + Math.random() * .5), ax = V(Math.random() - .3, .4, Math.random() - .5).normalize(), sp = new THREE.Quaternion(), P0 = d.position.clone(); await mv(1.05, k => { d.position.lerpVectors(P0, P1, k); d.position.y = P1.y + Math.abs(Math.cos(k * PI * 2.5)) * (1 - k) * h; sp.setFromAxisAngle(ax, (1 - k) * 13); d.quaternion.copy(q0).slerp(q1, Math.min(1, k * 1.6)).premultiply(sp) }); d.quaternion.copy(q1); d.position.copy(P1) }
