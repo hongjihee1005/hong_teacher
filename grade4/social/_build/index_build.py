@@ -5,19 +5,19 @@ sys.dont_write_bytecode = True
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.normpath(D + '/../../..'); sys.path[:0] = [D, R + '/_build/theme']
 import build, apply_theme as T
 UNITS = {2: [('1', '민주주의와 자치'), ('2', '지역문제를 해결하고 지역을 알리는 노력'), ('3', '다양한 환경과 삶의 모습')]}
-def main(sem):
-    out = f'{R}/grade4/social/sem{sem}/index.html'; by = {}
-    for f in build.FILES:
+def main(sem, G=4, UNITS=UNITS, FILES=build.FILES):
+    out = f'{R}/grade{G}/social/sem{sem}/index.html'; by = {}
+    for f in FILES:
         if not f.startswith(f'lessons{sem}_'): continue
         for k, L in importlib.import_module(f).LESSONS.items():
             by.setdefault(k[1:].split('-')[0], []).append((k, L))
     s = T.unchrome(open(R + '/grade3/social/sem2/index.html', encoding='utf-8').read())
     s = re.sub(r'<!--hj-theme-js-->.*?<!--/hj-theme-js-->', '', s, flags=re.S)
-    s = re.sub(r'<title>[^<]*</title>', f'<title>4학년 {sem}학기 사회</title>', s)
+    s = re.sub(r'<title>[^<]*</title>', f'<title>{G}학년 {sem}학기 사회</title>', s)
     a, b = s.index('<main'), s.index('<footer'); m = s[a:s.index('>', a) + 1]
     body = f'''{m}
-<nav class="crumb" aria-label="현재 위치"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a><a class="back" href="../../index.html">🚀 4학년</a><a class="back" href="../index.html">🗺️ 사회방</a><span class="cur" aria-current="page">{sem}학기</span></nav>
-<h1>4학년 {sem}학기 사회</h1>
+<nav class="crumb" aria-label="현재 위치"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a><a class="back" href="../../index.html">🚀 {G}학년</a><a class="back" href="../index.html">🗺️ 사회방</a><span class="cur" aria-current="page">{sem}학기</span></nav>
+<h1>{G}학년 {sem}학기 사회</h1>
 <p class="sub">차시에 맞는 수업을 눌러 보세요.</p>
 '''
     for u, n in UNITS[sem]:

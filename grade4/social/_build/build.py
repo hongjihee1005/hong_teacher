@@ -33,7 +33,7 @@ def check(k, L):
     if set(L['notes']) != set('012345'): bad.append('교사 안내 여섯 쪽')
     if bad: raise SystemExit(f'[문제] {k}: ' + ' / '.join(bad))
 
-def main(a):
+def main(a, FILES=FILES, OUT=D):          # 5학년(grade5/social/_build)도 이 틀을 함께 씀
     tpl = open(D + '/tpl.html', encoding='utf-8').read(); only = [x for x in a if x != 'check']
     for f in FILES:
         sem = re.match(r'lessons(\d)_', f).group(1)
@@ -46,6 +46,6 @@ def main(a):
             C['photos'] = {n: {'name': pics[n][0], 'data': 'data:image/svg+xml;base64,' + base64.b64encode(svg[n].encode()).decode()} for n in pics}
             js = json.dumps(C, ensure_ascii=False).replace('</', '<\\/')
             s = tpl.replace('@TITLE@', L['title']).replace('@SUB@', L['sub']).replace('@GOAL@', L['goal']).replace('/*@C@*/', js).replace('@ENGINE@ ', '')
-            out = os.path.normpath(f'{D}/../sem{sem}/{k}.html'); os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(s); print(os.path.relpath(out, D), len(s))
+            out = os.path.normpath(f'{OUT}/../sem{sem}/{k}.html'); os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(out, 'w', encoding='utf-8').write(s); print(os.path.relpath(out, OUT), len(s))
 if __name__ == '__main__': main(sys.argv[1:])
