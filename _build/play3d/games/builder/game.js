@@ -11,14 +11,17 @@
   function sum(h) { return h.reduce(function (a, b) { return a + b }, 0) } function same(a, b) { return a.join() === b.join() }
   function least(h) { var f = front(h), s = side(h), c = [], best = 99, i; for (i = 0; i < 9; i++) if (h[i]) c.push(i); (function go(k, t, n) { if (n + c.length - k >= best) return; if (k === c.length) { if (same(front(t), f) && same(side(t), s)) best = n; return } var i = c[k], m = Math.min(f[i % 3], s[2 - (i / 3 | 0)]); for (var v = 1; v <= m; v++) { t[i] = v; go(k + 1, t, n + v) } t[i] = 0 })(0, [0, 0, 0, 0, 0, 0, 0, 0, 0], 0); return best }
   /* ---- 건물: 창문·문·지붕 ---- */
-  var cg, o3 = new THREE.Object3D();
+  var cg, rg, o3 = new THREE.Object3D();
   function inst(g, m, list) { var q = new THREE.InstancedMesh(g, m, Math.max(1, list.length)); q.count = list.length; list.forEach(function (p, i) { o3.position.set(p[0], p[1], p[2]); o3.rotation.set(0, p[3] || 0, 0); o3.scale.setScalar(1); o3.updateMatrix(); q.setMatrixAt(i, o3.matrix) }); q.castShadow = q.receiveShadow = true; return q }
-  function cubes(h, c) { var l = []; h.forEach(function (n, i) { for (var y = 0; y < n; y++) l.push([i % 3 - 1, y + .5, (i / 3 | 0) - 1]) }); cg = cg || K.rbox(.985, .985, .985, .1, M('#fff')).geometry; return inst(cg, M(c), l) }
+  /* 모서리만 살짝 깎은 가벼운 정육면체(마을에 백 개 넘게 놓임) */
+  function cube() { var a = .4925, r = .045, s = new THREE.Shape([[-a + r, -a], [a - r, -a], [a, -a + r], [a, a - r], [a - r, a], [-a + r, a], [-a, a - r], [-a, -a + r]].map(function (p) { return new THREE.Vector2(p[0] * .92, p[1] * .92) })), g = new THREE.ExtrudeGeometry(s, { depth: a * 2 - .08, bevelEnabled: true, bevelSize: .0394, bevelThickness: .04, bevelSegments: 1 }); g.translate(0, 0, -a + .04); return g }
+  function cubes(h, c) { var l = []; h.forEach(function (n, i) { for (var y = 0; y < n; y++) l.push([i % 3 - 1, y + .5, (i / 3 | 0) - 1]) }); cg = cg || cube(); return inst(cg, M(c), l) }
   function building(o, k) {
-    var h = o[4], g = K.grp(cubes(h, o[1])), w = [], dr = null, r = K.rnd(k * 9 + 2); function hh(x, z) { return x < 0 || x > 2 || z < 0 || z > 2 ? 0 : h[z * 3 + x] }
+    var h = o[4], g = K.grp(cubes(h, o[1])), w = [], sl = [[], []], bs = [], bf = [], dr = null, r = K.rnd(k * 9 + 2); function hh(x, z) { return x < 0 || x > 2 || z < 0 || z > 2 ? 0 : h[z * 3 + x] }
     h.forEach(function (n, i) { var x = i % 3, z = i / 3 | 0;[[0, 1, 0], [1, 0, Math.PI / 2], [0, -1, Math.PI], [-1, 0, -Math.PI / 2]].forEach(function (d) { for (var y = hh(x + d[0], z + d[1]); y < n; y++) { if (!dr && y === 0 && d[1] === 1) { dr = [x - 1, z - 1]; continue } w.push([x - 1 + d[0] * .5, y + .54, z - 1 + d[1] * .5, d[2]]) } });
       if (!n) return; var X = x - 1, Z = z - 1, top = k === 17 ? 2 : (n === Math.max.apply(0, h) && k % 3 !== 1) ? 0 : r() < .4 ? 2 : 1;
-      if (top === 0) { var c = K.cone(.78, .62, M(o[2]), X, n + .31, Z, 4); c.rotation.y = Math.PI / 4; g.add(c) } else { g.add(K.rbox(1.04, .1, 1.04, .03, M(top === 2 ? '#6DB56A' : o[2]), X, n + .04, Z)); if (top === 2) g.add(K.sph(.17, M('#3E8E4E'), X - .2, n + .2, Z + .15, 10), K.sph(.12, M('#F08E9B'), X + .24, n + .16, Z - .2, 8)) } });
+      if (top === 0) { var c = K.cone(.78, .62, M(o[2]), X, n + .31, Z, 4); c.rotation.y = Math.PI / 4; g.add(c) } else { sl[top - 1].push([X, n + .04, Z]); if (top === 2) { bs.push([X - .2, n + .2, Z + .15]); bf.push([X + .24, n + .16, Z - .2]) } } });
+    rg = rg || new THREE.BoxGeometry(1.03, .1, 1.03); if (sl[0].length) g.add(inst(rg, M(o[2]), sl[0])); if (sl[1].length) g.add(inst(rg, M('#6DB56A'), sl[1])); if (bs.length) g.add(inst(new THREE.SphereGeometry(.17, 9, 7), M('#3E8E4E'), bs), inst(new THREE.SphereGeometry(.12, 8, 6), M('#F08E9B'), bf));
     g.add(inst(new THREE.BoxGeometry(.4, .44, .05), new THREE.MeshStandardMaterial({ color: '#FFF3C4', emissive: '#FFD35C', emissiveIntensity: .35, roughness: .3 }), w)); if (dr) g.add(K.rbox(.42, .7, .08, .03, M(o[2]), dr[0], .35, dr[1] + .5), K.rbox(.62, .08, .3, .03, M('#fff'), dr[0], .8, dr[1] + .6)); return g
   }
   function plot(i) { var r = i / 6 | 0, c = i % 6; return V((c - 2.5) * 4.7, 0, (r - 1) * 5.2) }
@@ -26,7 +29,8 @@
   function mkTown() {
     K.clear(town); cars = []; town.add(K.cyl(26, 27, 1, M('#8CCB7A'), 0, -.56, 0, 60)); var i, r = K.rnd(4); for (i = -1; i < 3; i++) town.add(K.box(34, .06, 1.15, M('#6D7682'), 0, -.03, (i - .5) * 5.2)); town.add(K.box(1.0, .05, 17, M('#6D7682'), -15.2, -.03, 0), K.box(1.0, .05, 17, M('#6D7682'), 15.2, -.03, 0));
     for (i = 0; i < 18; i++) { var p = plot(i), q = K.grp(K.rbox(3.7, .14, 3.5, .05, M(db.b[i] ? '#E9E2D2' : '#A5D793'), 0, 0, 0)); if (db.b[i]) { var b = building(O[i], i); b.position.y = .07; q.add(b) } else { q.add(K.cyl(.05, .05, 1.1, M('#8A5A30'), 0, .6, 0, 8), K.rbox(1.5, .8, .08, .04, M('#fff'), 0, 1.35, 0)); var t = K.text(String(i % 6 + 1), { plane: 1, s: .75, c: '#17325C' }); t.position.set(0, 1.35, .06); q.add(t) } q.position.copy(p); q.userData.k = 1; q.userData.i = i; town.add(q); q.name = 'plot' }
-    for (i = 0; i < 44; i++) { var a = r() * 6.28, d = 18.2 + r() * 7; town.add(tree(Math.cos(a) * d, Math.sin(a) * d, .8 + r() * .7, i % 4 ? 0 : '#8FC95B')) }
+    var tr = [[], [], []]; for (i = 0; i < 44; i++) { var a = r() * 6.28, d = 18.2 + r() * 7; tr[0].push([Math.cos(a) * d, .35, Math.sin(a) * d]); tr[i % 4 ? 1 : 2].push([Math.cos(a) * d, 1.15, Math.sin(a) * d]) }
+    town.add(inst(new THREE.CylinderGeometry(.1, .14, .8, 7), M('#8A5A30'), tr[0]), inst(new THREE.IcosahedronGeometry(.68, 2), M('#5FAF62'), tr[1]), inst(new THREE.IcosahedronGeometry(.6, 2), M('#8FC95B'), tr[2]));
     ['#E5533D', '#FFD35C', '#3E8FD0'].forEach(function (c, i) { var g = K.grp(K.rbox(.95, .28, .5, .08, M(c), 0, .24, 0), K.rbox(.5, .24, .44, .07, M('#fff'), -.04, .47, 0));[[-.3, .25], [.3, .25], [-.3, -.25], [.3, -.25]].forEach(function (w) { g.add(K.rot(K.cyl(.11, .11, .07, M('#2A2F38'), w[0], .12, w[1], 12), Math.PI / 2)) }); g.userData = { z: (i - .5) * 5.2 + .25, v: 2 + i * .5, x: i * 9 - 9 }; cars.push(g); town.add(g) })
   }
   /* ---- 짓기 ---- */
