@@ -1,0 +1,20 @@
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}[hidden]{display:none!important}
+body{font:400 18px/1.5 P3B,Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;text-wrap:pretty;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#app{position:fixed;inset:0;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3,.tt{font-family:P3T,P3B,sans-serif;font-weight:700;line-height:1.2;text-wrap:balance}
+/* 아래 판이 불투명하면 크롬이 캔버스 그림을 판 높이만큼 밀어 그리는 일이 있어(2026-12-25 확인) 아주 조금 비치게 둠 */
+[data-in]{opacity:.999}
+.top{position:absolute;z-index:6;left:14px;right:14px;top:12px;display:flex;gap:6px;align-items:center;pointer-events:none}.top>*{pointer-events:auto}.top .sp{flex:1;pointer-events:none}
+.lk{min-height:40px;padding:0 13px;border-radius:9px;background:var(--chip);color:var(--chipink);font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}.lk:hover{filter:brightness(1.07)}
+.set{position:relative}#pop{position:absolute;right:0;top:46px;width:230px;padding:14px 16px;border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 8px 28px #0004}#pop label{display:flex;gap:10px;align-items:center;min-height:36px}#pop input[type=range]{flex:1;min-width:0;accent-color:var(--acc)}#pop input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.go{min-height:54px;padding:0 26px;border-radius:12px;background:var(--acc);color:var(--accink);font:700 23px/1.2 P3T,P3B,sans-serif}.go:hover:not(:disabled){filter:brightness(1.08)}.go:active:not(:disabled){transform:translateY(2px)}
+.lk2{min-height:46px;padding:0 14px;border-radius:10px;font-weight:700;color:var(--ink)}.lk2:hover{background:#0000000f}
+#toast{position:absolute;z-index:7;left:50%;bottom:var(--tb,22px);transform:translate(-50%,16px);max-width:min(600px,calc(100vw - 32px));width:max-content;padding:12px 20px;border-radius:12px;background:var(--toast,#1B2430);color:#fff;font-weight:700;font-size:18px;line-height:1.45;text-align:center;opacity:0;visibility:hidden;transition:.2s;pointer-events:none}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#toast.ok{background:var(--okbg,#1D6B43)}#toast.bad{background:var(--badbg,#8E2F22)}
+.ov{position:absolute;z-index:9;inset:0;display:grid;place-items:center;padding:16px;background:var(--dim,#0b131f8c);overflow:auto}.bx{width:min(520px,100%);padding:28px 30px 22px;border-radius:18px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 18px 60px #0005}.bx h2{font-size:33px;margin-bottom:10px}.bx p+p{margin-top:8px}.bx .bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}.bx.how{text-align:left;width:min(620px,100%)}.bx.how p{font-size:17px}
+.strs{display:inline-flex;gap:3px;vertical-align:-3px}.str{width:1.15em;height:1.15em;fill:var(--staroff,#00000024)}.str.y{fill:var(--star,#F2B01E)}.bx .big .str{width:52px;height:52px}.bx .big{display:block;margin:2px 0 10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:560px){.top{left:8px;right:8px;top:8px;gap:4px}.lk{padding:0 10px;font-size:15px}.bx{padding:22px 18px 16px}.bx h2{font-size:27px}#toast{font-size:16px;padding:10px 14px}#bFull{display:none}}
+@media(min-width:1700px) and (min-height:900px){body{font-size:20px}.lk{font-size:19px;min-height:48px;padding:0 18px}.go{font-size:28px;min-height:64px}#toast{font-size:23px}.bx{width:min(660px,100%)}.bx.how{width:min(760px,100%)}.bx.how p{font-size:20px}.bx h2{font-size:42px}#pop{top:54px;width:270px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
