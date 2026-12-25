@@ -119,7 +119,7 @@ L('11', '통일신라의 발전과 생활 모습', '통일신라의 발전과 �
     'uni': ('삼국 통일', 'mountain; fortress@160*0.85; soldier:cheer/happy@385'),
     'doc': ('신라 촌락 문서', 'plain:yellow; bookp@170*1.2; noble:hold/calm@360'),
     'ship': ('바다를 오간 배', 'sea; tradeship@240'),
-    'bell': ('성덕대왕신종', 'plain:mint; bell@180*1.2; monk:stand/calm@350'),
+    'bell': ('성덕대왕신종', 'plain:mint; greatbell@180*1.2; monk:stand/calm@350'),
     'trip': ('인도를 여행한 승려', 'mountain; monk:walk/smile@110; scrollk@330')},
   intro=dict(hd='경주에는 어떤 유적이 남아 있을까요?', q='이 가운데 본 적이 있는 것은 무엇인가요?', cards=[
     c3('🗼', O, '불국사 다보탑', 'dabo', '돌로 만들었지만 나무로 지은 것처럼 섬세해요.'),

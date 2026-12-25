@@ -1,6 +1,6 @@
 // 표준 입력의 {"키":"장면 글"}을 창체 자료실 그림 틀(_build/changche/art)로 그려 SVG로 돌려줍니다. 장면 문법은 그 폴더 README.md
 const R=__dirname+'/../../../_build/changche/art/';for(const f of ['core','bg','props','props2'])require(R+f+'.js');
-globalThis.FIG=new Function(require('fs').readFileSync(__dirname+'/../../../_build/mathdict/figs.js','utf8')+';return FIG')();for(const f of ['props3','props4','props5'])require(__dirname+'/../../../_build/subjbook/'+f+'.js');require(__dirname+'/../../../grade5/social/_build/props.js'); // 교과 책 소품(고인돌·성문·벼·갯벌 생물 등)
+globalThis.FIG=new Function(require('fs').readFileSync(__dirname+'/../../../_build/mathdict/figs.js','utf8')+';return FIG')();for(const f of ['props3','props4','props5'])require(__dirname+'/../../../_build/subjbook/'+f+'.js');require(__dirname+'/../../../grade5/social/_build/props.js');require(__dirname+'/../../../grade6/social/_build/props.js'); // 교과 책 소품(고인돌·성문·벼·갯벌 생물 등)
 {const {PROP,h}=CCART,{p,l,r,c,e}=h,I='stroke="#2B3442" stroke-width="2" stroke-linejoin="round"',D=(n,f,b,y,s)=>PROP[n]={f,b,y,s:s||1};
 D('tugrope',()=>l('M-240 -4Q0 8 240 -4','#8A6A3A',17)+l('M-240 -4Q0 8 240 -4','#D9B36C',13)+Array.from({length:30},(_,i)=>l(`M${-232+i*16} -9l7 13`,'#A98243',2)).join(''),[480,24],196);  // 굵은 줄
 D('gim',()=>[-18,0,18].map((x,i)=>r(x-34,-58+i*7,68,52,3,['#1F3B34','#27493F','#305A4C'][i],I)).join('')+l('M-10 -34h46M-10 -22h46M-10 -10h46','#47776A',2),[110,70],232);  // 김
