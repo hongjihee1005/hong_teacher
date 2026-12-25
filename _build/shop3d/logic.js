@@ -77,12 +77,12 @@ export function maker(rand = Math.random) {
   const ye = n => jong2(n) ? '이에요' : '예요', jong2 = n => /[013678]$/.test(String(n)), jo2 = n => n + (jong2(n) ? '을' : '를');
   const cnt = (g, z) => { const o = {}; g.forEach(c => o[c] = (o[c] || 0) + 1); return Object.keys(o).sort((a, b) => b - a).map(c => `${c}원 ${o[c]}개`).join(', ') + ` → ${z}원` };
   /* 기본: 조건이 붙은 주문 → 물건값·거스름돈 또는 문장제 → 직접 하는 활동. 한 판에 같은 갈래는 한 번만 */
-  const kit = { R, pick, some, SHOPS, won, N, kg, dec, jo, split }, W = words(kit), A = acts(kit).BASE; let dw = [], da = [];
+  const kit = { R, pick, some, SHOPS, won, N, kg, dec, jo, split }, W = words(kit), A2 = acts(kit), A = A2.BASE; let dw = [], da = [];
   function middle(g, s, n, P) {
     if (n === 0) { dw = some(W[g], W[g].length); da = some(A[g], A[g].length) }
     const GD = SHOPS[s].goods, ids = Object.keys(GD), same = ids.filter(i => GD[i][1] === '개'), nm = i => GD[i][0], q = (i, k) => `${nm(i)} ${k}${GD[i][1]}`, S = [], price = g > 1 && n % 2 === 0;
     const word = () => { const f = dw.pop(); S.push({ t: 'num', at: 'reg', deep: 1, lb: '문장제', k: W[g].indexOf(f), ...f(...some(same, 3).map(nm)) }) };
-    const act = () => { let f = da.pop(); const c = { ids: some(same, Math.min(4, same.length)), nm, heavy: () => { if (s !== 'fruit') return A[1][1](c); const h = pick([['melon', 'berry'], ['melon', 'tang'], ['pear', 'berry'], ['melon', 'apple']]), z = rand() < .5; return { t: 'heavy', a: h[z ? 1 : 0], b: h[z ? 0 : 1], ans: h[0], ask: '저울에 올렸어요. 더 무거운 과일은 어느 것일까요?', calc: `${jo(nm(h[0]), '이', '가')} ${nm(h[1])}보다 더 무거움`, hints: ['저울은 무거운 쪽이 아래로 내려가요.', `${jo(nm(h[0]), '이', '가')} 있는 쪽이 아래로 내려갔어요.`] } } }, o = f(c); S.push(o.t ? o : { t: 'num', at: 'reg', deep: 1, k: o.lb, ...o }) };
+    const act = () => { let f = da.pop(); const c = { ids: some(same, Math.min(4, same.length)), nm, heavy: () => { if (s !== 'fruit') return A2.sums(c); const h = pick([['melon', 'berry'], ['melon', 'tang'], ['pear', 'berry'], ['melon', 'apple']]), z = rand() < .5; return { t: 'heavy', a: h[z ? 1 : 0], b: h[z ? 0 : 1], ans: h[0], ask: '저울에 올렸어요. 더 무거운 과일은 어느 것일까요?', calc: `${jo(nm(h[0]), '이', '가')} ${nm(h[1])}보다 더 무거움`, hints: ['저울은 무거운 쪽이 아래로 내려가요.', `${jo(nm(h[0]), '이', '가')} 있는 쪽이 아래로 내려갔어요.`] } } }, o = f(c); S.push(o.t ? o : { t: 'num', at: 'reg', deep: 1, k: o.lb, ...o }) };
     let want, say, hints;
     if (price) {
       let a, b, x, y, z, k = 0; do { [a, b] = some(ids, 2); x = g === 4 ? R(11, 19) : R(2, 4); y = g === 4 ? R(2, 6) : R(1, 2); z = P[a] * x + P[b] * y } while ((g < 4 && (z > 2900 || z % 1000 === 0)) && k++ < 300);
