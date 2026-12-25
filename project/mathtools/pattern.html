@@ -2671,7 +2671,7 @@ window.TOOL = function (host, api) {
     var cv = document.createElement('canvas'); cv.className = 'pb-cv'; cv.setAttribute('aria-hidden', 'true');
     lib(function (TT) {
       if (!TT) return;
-      var R; try { R = new TT.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
+      var R; try { R = new TT.HJRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
       stack.insertBefore(cv, svg); host.classList.add('pb-on3d');
       try { V3 = make(TT, R) } catch (e) { host.classList.remove('pb-on3d'); cv.remove(); V3 = null; return }
       cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('pb-on3d'); cv.remove(); V3 = null });

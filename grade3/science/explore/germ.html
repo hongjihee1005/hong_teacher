@@ -4622,7 +4622,7 @@ const G3=(function(){
  const on=()=>st==='ok'&&!flat();
  function ui(){const h=HOST[tab()];if(cv.parentNode!==h)h.insertBefore(cv,h.firstChild);if(sw.parentNode!==h)h.appendChild(sw);H.classList.toggle('gx-3on',on());sw.hidden=st!=='ok';sw.textContent=flat()?'입체로 보기':'평면 그림'}
  function make(){
-  const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
+  const R=new T.HJRenderer({canvas:cv,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
   R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
   let PR=Math.min(window.devicePixelRatio||1,1.75);
   const cam=new T.PerspectiveCamera(27,1.6,.3,60),hc=new T.PerspectiveCamera(27,1.6,.3,60),lc=new T.PerspectiveCamera(9.5,1,.2,40);

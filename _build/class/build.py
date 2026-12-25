@@ -20,7 +20,7 @@ need=re.findall(r"\w+:'(\w+)'",appjs.split('const ICN={',1)[1].split('};',1)[0])
 miss=[k for k in need if k not in PP]
 if miss: sys.exit('icons.js에 없는 아이콘: '+' '.join(miss))
 HJP='window.HJ_P='+json.dumps({k:PP[k] for k in sorted(set(need))},ensure_ascii=False)+';\n'
-s=s.replace('/*QRLIB*/',(H/'qr.min.js').read_text(encoding='utf-8')).replace('/*APPJS*/',HJP+appjs)
+s=s.replace('/*QRLIB*/',(H/'qr.min.js').read_text(encoding='utf-8')).replace('/*APPJS*/',HJP+(R/'_build/mark3d/flat.js').read_text(encoding='utf-8')+appjs)
 (R/'class').mkdir(exist_ok=True); (R/'class'/'index.html').write_text(s,encoding='utf-8'); print('class/index.html',len(s.encode()),'bytes')
 # 업무 쪽(2026-12-02): 같은 화면·같은 기록을 body.pg-work로 — 오늘의 내 업무 · 학교 업무(app.js의 renderWorkDash)
 w=s.replace(T.topbar('class/index.html'),T.topbar('work/index.html'),1).replace('<body class="mix">','<body class="mix pg-work">',1)

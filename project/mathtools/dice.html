@@ -2660,7 +2660,7 @@ window.TOOL = function (host, api) {
     wrap.innerHTML = '<canvas class="dc-cv" aria-hidden="true"></canvas><p class="dc-cap" aria-hidden="true"></p>';
     lib(function (T) {
       if (!T) return;
-      var R; try { R = new T.WebGLRenderer({ canvas: wrap.querySelector('canvas'), antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
+      var R; try { R = new T.HJRenderer({ canvas: wrap.querySelector('canvas'), antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
       var sh = host.querySelector('.dc-show'); sh.parentNode.insertBefore(wrap, sh); host.classList.add('dc-on3d');
       try { V3 = build(T, R) } catch (e) { host.classList.remove('dc-on3d'); wrap.remove(); return }
       wrap.querySelector('canvas').addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('dc-on3d', 'dc-rolling'); wrap.remove(); V3 = null });

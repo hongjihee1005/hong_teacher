@@ -96,7 +96,7 @@ var OG3 = (function () {
     function run(T) {
       if (!R) {
         var cv = document.createElement('canvas'); cv.className = 'og-3d'; cv.setAttribute('aria-hidden', 'true');
-        var rd = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+        var rd = new T.HJRenderer({ canvas: cv, antialias: true, alpha: true });
         rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap;
         if ('outputColorSpace' in rd) rd.outputColorSpace = T.SRGBColorSpace;
         R = { renderer: rd, canvas: cv };

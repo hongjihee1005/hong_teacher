@@ -2656,10 +2656,10 @@ window.TOOL = function (host, api) {
         document.head.appendChild(s);
       })();
     }
-    var cv = document.createElement('canvas'); cv.className = 'gb-cv'; cv.setAttribute('aria-hidden', 'true');
+    var cv = document.createElement('canvas'); cv.className = 'gb-cv'; cv.dataset.hjm = 'tr:4.8%:3'; cv.setAttribute('aria-hidden', 'true');
     lib(function (T) {
       if (!T) return;
-      var R; try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
+      var R; try { R = new T.HJRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
       stack.insertBefore(cv, svg); host.classList.add('gb-on3d');
       try { V3 = make(T, R) } catch (e) { host.classList.remove('gb-on3d'); cv.remove(); V3 = null; return }
       cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('gb-on3d'); cv.remove(); V3 = null });
