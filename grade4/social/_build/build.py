@@ -38,7 +38,7 @@ def act(p, L):
 
 def check(k, L):
     bad = []
-    pk = set(L.get('pics', {})); used = set(); A1 = L['act1']; P = A1.get('problems', []) + L['act2']['problems']
+    pk = set(L.get('pics', {})) | set(L.get('photos', {})); used = set(); A1 = L['act1']; P = A1.get('problems', []) + L['act2']['problems']
     for c in L['intro']['cards'] + L['explore']['cards'] + A1.get('items', []):
         if c.get('p'): used.add(c['p'])
     for p in P: used |= {x for x in [p.get('ph'), p.get('sc')] + [r[2] for r in p.get('rows', []) if p.get('kind') == 'match' and len(r) > 2] + [t.get('p') for t in p.get('steps', [])] if x}
@@ -56,8 +56,8 @@ def check(k, L):
     if set(L['notes']) != set('012345'): bad.append('교사 안내 여섯 쪽')
     if bad: raise SystemExit(f'[문제] {k}: ' + ' / '.join(bad))
 
-def main(a, FILES=FILES, OUT=D):          # 5학년(grade5/social/_build)도 이 틀을 함께 씀
-    rd = lambda f: open(D + '/' + f, encoding='utf-8').read(); tpl = rd('tpl.html').replace('/*@CSS@*/', rd('act.css')).replace('/*@ACT@*/', rd('act.js')); only = [x for x in a if x != 'check']
+def main(a, FILES=FILES, OUT=D, more=None):          # 3·5·6학년도 이 틀을 함께 씀. more(학기, 키, L)는 차시에 더 넣을 것(3학년 자료실 단추). a에 파일 이름을 넣으면 그 파일만
+    rd = lambda f: open(D + '/' + f, encoding='utf-8').read(); tpl = rd('tpl.html').replace('/*@CSS@*/', rd('act.css')).replace('/*@ACT@*/', rd('act.js')); only = [x for x in a if x != 'check' and x not in FILES]; FILES = [f for f in FILES if f in a] or FILES; PJ = OUT + '/photos.json'; PJ = json.load(open(PJ, encoding='utf-8')) if os.path.exists(PJ) else {}
     for f in FILES:
         sem = re.match(r'lessons(\d)_', f).group(1)
         for k, L in importlib.import_module(f).LESSONS.items():
@@ -67,8 +67,10 @@ def main(a, FILES=FILES, OUT=D):          # 5학년(grade5/social/_build)도 이
             pics = L.get('pics', {}); svg = art(pics, L.get('look', 0)) if pics else {}
             C = {x: L[x] for x in ('explore', 'links', 'title', 'sub', 'goal', 'plan', 'intro', 'act1', 'act2', 'summary', 'quiz', 'final', 'notes')}
             C['photos'] = {n: {'name': pics[n][0], 'data': 'data:image/svg+xml;base64,' + base64.b64encode(svg[n].encode()).decode()} for n in pics}
+            for n, i in L.get('photos', {}).items():          # 실제 사진: photos.json의 이름, 파일은 photo/. 출처는 화면(표지·크게 보기)에 저절로 나옴
+                C['photos'][n] = {**PJ[i], 'data': 'data:image/jpeg;base64,' + base64.b64encode(open(f'{OUT}/photo/{i}.jpg', 'rb').read()).decode()}
             js = json.dumps(C, ensure_ascii=False).replace('</', '<\\/')
-            s = tpl.replace('@TITLE@', L['title']).replace('@SUB@', L['sub']).replace('@GOAL@', L['goal']).replace('/*@C@*/', js).replace('@ENGINE@ ', '')
+            s = tpl.replace('@TITLE@', L['title']).replace('@SUB@', L['sub']).replace('@GOAL@', L['goal']).replace('/*@C@*/', js).replace('@ENGINE@ ', '').replace('@TOPIC@', more(sem, k) if more else '')
             out = os.path.normpath(f'{OUT}/../sem{sem}/{k}.html'); os.makedirs(os.path.dirname(out), exist_ok=True)
             open(out, 'w', encoding='utf-8').write(s); print(os.path.relpath(out, OUT), len(s))
 if __name__ == '__main__': main(sys.argv[1:])

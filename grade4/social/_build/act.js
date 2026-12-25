@@ -1,6 +1,8 @@
 /* 사회 차시 화면(도입·자료 탐구·활동 1·활동 2·정리). build.py가 tpl.html의 @ACT@ 자리에 넣음. 클래스 앞글자 sx- */
 const X=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pic=(k,c='')=>k&&PH[k]?`<img class="${c}" src="${PH[k].data}" alt="${X(PH[k].name)}">`:'';
+const cr=k=>PH[k]&&PH[k].lic?`${PH[k].title} / ${PH[k].artist} / ${PH[k].lic} / 위키미디어 공용`:'';   // 사진 출처
+{const p=Object.values(PH).filter(x=>x.lic);if(p.length&&$('phc'))$('phc').textContent='사진 출처(위키미디어 공용): '+p.map(x=>`${x.name}(${x.title} / ${x.artist} / ${x.lic})`).join(' · ')}
 const face=(o,c='')=>o.p&&PH[o.p]?pic(o.p,c):o.big?`<div class="sx-big ${c}">${o.big}</div>`:`<div class="sx-emo ${c}">${o.e||''}</div>`;
 const put=(ask,h)=>{$('body').innerHTML=`<p class="hd">${ask}</p><div class="sx"><div class="sx-z">${h}</div></div>`;fit()};
 /* 큰 화면에서 내용이 짧으면 무대에 맞게 키움(풀이가 나올 자리는 남겨 둠) */
@@ -30,7 +32,7 @@ function explore(){const E=C.explore,cs=E.cards;let i=0,q=0;
   const b=$('body'),draw=()=>{const c=cs[i];b.querySelector('.sx-pv').innerHTML=c.p&&PH[c.p]?`<button class="sx-zm" aria-label="그림 크게 보기">${pic(c.p)}</button>`:face(c);
     b.querySelector('.sx-tx').innerHTML=`<b style="--c:${c.c}">${c.t}</b><p>${c.d}</p>${c.s?`<small>${c.s}</small>`:''}<button class="sx-how">이렇게 해 봐요 · ${E.method.n}</button>`;
     all('.sx-th button',x=>x.setAttribute('aria-selected',+x.dataset.i===i));
-    const z=b.querySelector('.sx-zm');if(z)z.onclick=()=>{$('bvI').src=PH[c.p].data;$('bvT').textContent=PH[c.p].name;$('bvS').textContent='';$('bv').classList.add('on')};
+    const z=b.querySelector('.sx-zm');if(z)z.onclick=()=>{$('bvI').src=PH[c.p].data;$('bvT').textContent=PH[c.p].name;$('bvS').textContent=cr(c.p);$('bvS').style.display='';$('bv').classList.add('on')};
     b.querySelector('.sx-how').onclick=how;};
   const ask=()=>{$('sxQt').textContent=E.qs[q];$('sxQn').textContent=E.qs.length>1?`물음 ${q+1} / ${E.qs.length}  다른 물음`:'';$('sxQn').hidden=E.qs.length<2;};
   const how=()=>{const m=E.method;$('lkB').innerHTML=`<div style="text-align:left"><b style="font-family:var(--display);font-size:1.2em">${m.n}</b><p style="color:var(--soft)">${m.type} · ${m.time} · 준비물: ${m.need}</p><p>${m.goal}</p>${m.steps.map(x=>`<div class="lkrow" style="cursor:default">${x}</div>`).join('')}<p style="margin-top:10px">${m.tip}</p></div>`;openO('lk');};
