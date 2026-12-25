@@ -39,7 +39,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
      [('grade3/science/_build_hong2', ['build.py']), ('grade3/science/_build_hong2', ['index_build.py'])]),
     ('과학 3-1 홍지희 버전', ('grade3/science/_build_hong/', '_build/explore/hong_links.py'), ['grade3/science/sem1-hong/u*.html'],
      [('grade3/science/_build_hong', ['build.py'])]),  # 3-1 목록(index.html)은 손본 HTML이라 index_build.py는 돌리지 않음
-    ('사회 4학년', ('grade4/social/_build/', '_build/changche/art/', '_build/subjbook/props5.js'), ['grade4/social/sem2/*.html'],
+    ('사회 4학년', ('grade4/social/_build/', '_build/changche/art/', '_build/subjbook/props'), ['grade4/social/sem2/*.html'],
      [('grade4/social/_build', ['build.py']), ('grade4/social/_build', ['index_build.py'])]),
     ('과학 4학년 홍지희 버전', ('grade4/science/_build/', '_build/explore/hong_links.py'), ['grade4/science/sem1-hong/*.html', 'grade4/science/sem2-hong/*.html'],
      [('grade4/science/_build', ['build.py']), ('grade4/science/_build', ['index_build.py']),

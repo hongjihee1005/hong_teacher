@@ -3,7 +3,7 @@
 import os, sys, json, base64, subprocess, importlib, re
 sys.dont_write_bytecode = True
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-FILES = ['lessons2_u1', 'lessons2_u2']          # 단원 원본. 'lessons<학기>_u<단원>'
+FILES = ['lessons2_u1', 'lessons2_u2', 'lessons2_u3']          # 단원 원본. 'lessons<학기>_u<단원>'
 CIR = '①②③④⑤'
 
 def art(pics, look):
@@ -16,6 +16,7 @@ def check(k, L):
     pk = set(L.get('pics', {})); used = set()
     for c in L['intro']['cards'] + L['explore']['cards'] + L['act1']['items']:
         if c.get('p'): used.add(c['p'])
+    used |= {p['ph'] for p in L['act2']['problems'] if p.get('ph')}
     if used - pk: bad.append(f'그림 없음 {used - pk}')
     if pk - used: bad.append(f'안 쓰는 그림 {pk - used}')
     bins = {b['k'] for b in L['act1']['bins']}

@@ -16,9 +16,10 @@ one("$('phc').innerHTML=Object.keys(PH).length?'사진 출처 · 위키미디어
 s, n = re.subn(r"\$\('bvS'\)\.textContent=`[^`]*`;", "$('bvS').textContent='';", s); assert n == 2, n
 one('shuffle(C.act2.options)', 'shuffle(p.options||C.act2.options)'); one('C.act2.options.find', '(p.options||C.act2.options).find')
 one('/* 활동 단위', '/* @ENGINE@ 활동 단위')
-s = s.replace('</head>', '<style>/* 4학년 사회: 직접 그린 그림(16:9)이 잘리지 않게 */.ec img,.card1 img.cphoto{aspect-ratio:16/9;object-fit:contain;background:#fff}.ec img{max-height:26vh}.rc .front img{object-fit:cover}.card1 img.cphoto{width:clamp(190px,27vw,370px)}.ways:has(>.way:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}@media(max-width:600px){.ways:has(>.way:nth-child(6):last-child),.opts2{grid-template-columns:1fr 1fr}.opts2{grid-template-columns:1fr}.card1:has(.cphoto){flex-direction:column}.card1 img.cphoto{width:min(100%,300px)}}</style></head>', 1)
+s = s.replace('</head>', '<style>/* 4학년 사회: 직접 그린 그림(16:9)이 잘리지 않게 */.ec img,.card1 img.cphoto{aspect-ratio:16/9;object-fit:contain;background:#fff}.ec img{max-height:23vh}.rc .front img{object-fit:cover}.pph{width:clamp(150px,20vw,270px);border-radius:12px;flex:none}.card1 img.cphoto{width:clamp(190px,27vw,370px)}.ways:has(>.way:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}@media(max-width:600px){.ways:has(>.way:nth-child(6):last-child),.opts2{grid-template-columns:1fr 1fr}.opts2{grid-template-columns:1fr}.card1:has(.cphoto),.prob:has(.pph){flex-direction:column}.card1 img.cphoto{width:min(100%,300px)}}</style></head>', 1)
 one('function act2(){\n  const p=C.act2.problems[S.a2];S.sel=new Set();', 'function act2(){\n  const p=C.act2.problems[S.a2];S.sel=new Set();if(p.w)return write2(p);')
 one('<small style="font-size:.55em;color:var(--soft)">(알맞은 것을 모두 고르세요)</small>', '${p.one?"":\'<small style="font-size:.55em;color:var(--soft)">(알맞은 것을 모두 고르세요)</small>\'}')
+one('<div class="e">${p.e}</div>', '${p.ph?`<img class="pph" src="${PH[p.ph].data}" alt="${PH[p.ph].name}">`:`<div class="e">${p.e}</div>`}')
 one('function wrap(){', """/* 직접 쓰는 칸: 쓴 글은 이 기기에만 남고, 활동지로 인쇄할 수 있음 */
 function write2(p){const K='hj-soc4:'+C.sub+':'+S.a2;let v={};try{v=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
   const E=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
