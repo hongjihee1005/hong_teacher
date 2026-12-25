@@ -43,11 +43,13 @@ export const WHO = [['토끼', 0xf27a9a, 0xf4f0ee], ['곰', 0x3b8fe0, 0x9a6238],
 export function person(i) {
   const [n, c, f] = WHO[i % WHO.length], girl = i % 2 === 0, m = mat(c, .8), d = mat(new THREE.Color(c).multiplyScalar(.72).getHex(), .8), k = mat(f, .85), w = mat(0xffffff, .7), g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   const limb = (r, h, M, e, E) => { const q = G(mesh(new THREE.CapsuleGeometry(r, h, 6, 14), M, 0, -h / 2, 0), e); q.userData.e = E; return q };
-  const legs = [-1, 1].map(s => at(limb(.13, .42, girl ? k : mat(0x3a4a6a, .8), el(.17, 0x5a3a2a, 0, -.56, .07, .95, .62, 1.45)), s * .2, .7, 0)), arms = [-1, 1].map(s => at(limb(.115, .46, m, el(.13, f, 0, -.56, 0)), s * .46, 1.42, 0));
-  const torso = girl ? lathe([[0, .6], [.56, .62], [.5, .8], [.4, 1.1], [.36, 1.4], [.24, 1.56], [0, 1.6]], m) : lathe([[0, .64], [.38, .66], [.43, .85], [.42, 1.2], [.36, 1.45], [.22, 1.58], [0, 1.6]], m);
+  /* 팔: 어깨 안쪽에서 시작해 손목으로 가늘어지는 소매 한 벌(2026-12-25 선생님 '어깨와 팔 연결부분 이상해' — 팔을 몸통 밖에 따로 붙이지 말 것) */
+  const sleeve = (M, e) => { const P = []; for (let k = 0; k <= 8; k++) { const a = k / 8 * PI / 2; P.push([Math.sin(a) * .115, -.52 - Math.cos(a) * .06]) } for (let k = 1; k <= 10; k++) { const a = PI / 2 * (1 - k / 10); P.push([Math.max(.001, Math.cos(PI / 2 - a) * .175), Math.cos(a) * .175]) } const q = G(lathe(P, M), e); q.userData.e = e; return q };
+  const legs = [-1, 1].map(s => at(limb(.13, .42, girl ? k : mat(0x3a4a6a, .8), el(.17, 0x5a3a2a, 0, -.56, .07, .95, .62, 1.45)), s * .2, .7, 0)), arms = [-1, 1].map(s => at(sleeve(m, el(.13, f, 0, -.58, 0)), s * .3, 1.36, 0));
+  const torso = girl ? lathe([[0, .6], [.56, .62], [.5, .8], [.4, 1.1], [.365, 1.36], [.33, 1.47], [.24, 1.56], [0, 1.6]], m) : lathe([[0, .64], [.38, .66], [.43, .85], [.42, 1.2], [.395, 1.36], [.345, 1.47], [.24, 1.56], [0, 1.6]], m);
   const trim = girl ? [rot(tor(.545, .035, 0xffffff, 0, .65, 0), PI / 2), ...[1.02, 1.2, 1.38].map(y => el(.035, 0xffffff, 0, y, .425 - (y - 1.02) * .12))] : [mesh(rbox(.36, .26, .05, .04), d, 0, .98, .41), ...[-1, 1].map(s => { const q = mesh(rbox(.09, .62, .04, .02), d, s * .19, 1.27, .36); q.rotation.x = -.16; return q }), mesh(cyl(.4, .4, .06, 26), d, 0, .72, 0)];
   const head = G(at(face(n, 1), 0, 0, .08), el(.44, n === '펭귄' ? 0x2c3448 : f, 0, 0, -.06, 1, .95, .9)); head.scale.setScalar(1.24); head.position.y = 2.06; const scarf = rot(tor(.23, .075, girl ? 0xffffff : 0xf2c230, 0, 1.55, 0, .8), PI / 2);
-  body.add(...legs, ...arms, pack(G(torso, ...trim, scarf)), head); arms.forEach((a, j) => a.rotation.z = (j ? 1 : -1) * .22);
+  body.add(...legs, ...arms, pack(G(torso, ...trim, scarf)), head); arms.forEach((a, j) => a.rotation.z = (j ? 1 : -1) * .42);
   const bag = G(mesh(rbox(.46, .5, .26, .03), mat(0xd9a566, .9), 0, -.36, 0), rot(tor(.12, .02, 0x8a5a2a, 0, -.1, 0), 0, 0, 0), at(star(.1, c, .02), 0, -.36, .13)); bag.position.set(0, -.6, .08); bag.visible = false; arms[1].add(bag);
   const sh = new THREE.Mesh(new THREE.CircleGeometry(.6, 28), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .16, depthWrite: false })); sh.rotation.x = -PI / 2; sh.position.y = .02; g.add(sh);
   g.userData = { body, legs, arms, head, bag, nm: n }; g.traverse(q => { if (q.isMesh && q !== sh) q.castShadow = true }); return g;

@@ -4,7 +4,8 @@ import { M, T, WD, DW, glow, G, at, R, S, two, N, el, bx, cy, cn, to, lt, flat, 
 import { tree, pine, flower, fence, rockM } from '../escape3d/outdoor_parts.js';
 import { canTex } from '../escape3d/core3d.js';
 import { star } from '../escape3d/kit.js';
-import { good, person } from '../shop3d/goods.js';
+import { good } from '../shop3d/goods.js';
+import { person } from '../shop3d/human.js';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos;
 export const CAT = { p: ['속담', 0xe0573c], i: ['관용어', 0xf0a32c], w: ['낱말 뜻', 0x3f9a63], s: ['맞춤법', 0x2f86c4], h: ['한자', 0x7a55b3], e: ['영어', 0xd6517f] };
 export const SPC = { gift: ['별', 0xffd447], wind: ['순풍', 0x66c8d8], again: ['한 번 더', 0xffffff], back: ['웅덩이', 0x6f8fae] };
@@ -37,7 +38,7 @@ export function world() {
   const bl = balloon(); bl.position.set(-4.2, 4, -7.2); g.add(bl);
   g.userData = { cs, step: t => { ml.rotation.z = -t * .7; bl.position.y = 3.7 + sin(t * .8) * .25; bl.position.x = -4.2 + sin(t * .23) * 1.2 } }; return g }
 /* 말 */
-export const TEAM = [[0, '토끼', 0xe0573c], [4, '판다', 0x3f9a63], [3, '여우', 0x2f86c4], [1, '곰', 0x7a55b3], [2, '고양이', 0xe3a81c], [5, '강아지', 0x149c9c], [6, '다람쥐', 0x8f5328], [7, '펭귄', 0x34405c], [8, '돼지', 0xe56aa2], [9, '사자', 0xf07f22], [12, '코끼리', 0x8b94a5], [13, '병아리', 0x93bb2c]]; /* 뒤에 더하면 여러 명·팀의 최대 수도 저절로 늘어남. 말소리 lines.json t번호도 함께 */
+export const TEAM = [[0, '리본 아이', 0xe0573c], [3, '소년', 0x3f9a63], [12, '소녀', 0x2f86c4], [8, '별 아이', 0x7a55b3], [10, '선생님', 0xe3a81c], [7, '요리사', 0x149c9c], [11, '집배원', 0x8f5328], [9, '운동선수', 0x34405c], [4, '할머니', 0xe56aa2], [5, '할아버지', 0xf07f22], [2, '이모', 0x8b94a5], [13, '삼촌', 0x93bb2c]]; /* [사람 번호(human.js FOLK), 이름, 발판 색] */ /* 뒤에 더하면 여러 명·팀의 최대 수도 저절로 늘어남. 말소리 lines.json t번호도 함께 */
 export function piece(i) { const [p, , c] = TEAM[i], g = G(), b = person(p), d = one(G(cy(.98, 1.08, .22, c, 0, .11, 0, 40), cy(.86, .9, .06, 0xffffff, 0, .24, 0, 40))); b.position.y = .26; g.add(d, b); g.userData.body = b; g.scale.setScalar(.62); return g }
 /* 주사위 */
 const FD = { 1: [0, 1, 0], 6: [0, -1, 0], 2: [0, 0, 1], 5: [0, 0, -1], 3: [1, 0, 0], 4: [-1, 0, 0] }, PP = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, 1], [-1, 1], [1, -1]], 5: [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]], 6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]] };

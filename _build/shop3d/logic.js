@@ -1,4 +1,7 @@
 /* 우리 마을 가게 놀이: 가게·물건과 손님(문제) 만들기. 화면과 떨어져 있어 test.mjs로 따로 검사함 */
+import { deep } from './deep.js';
+import { words } from './mid.js';
+import { acts } from './acts.js';
 export const SHOPS = {
   fruit: { nm: '과일 가게', c: 0xe5534b, goods: { apple: ['사과', '개'], tang: ['귤', '개'], banana: ['바나나', '송이'], pear: ['배', '개'], berry: ['딸기', '개'], melon: ['수박', '통'], grape: ['포도', '송이'], peach: ['복숭아', '개'] } },
   bread: { nm: '빵집', c: 0xf0a33a, goods: { toast: ['식빵', '개'], donut: ['도넛', '개'], cup: ['컵케이크', '개'], cookie: ['쿠키', '개'], baguette: ['바게트', '개'], cream: ['크림빵', '개'], cake: ['조각 케이크', '개'], lolly: ['막대 사탕', '개'] } },
@@ -24,6 +27,7 @@ export function maker(rand = Math.random) {
     const pool = g === 2 ? [100, 200, 200, 300, 300, 400, 400, 500] : null, used = {};
     ids.forEach(i => { let p; do p = g === 2 ? pool[R(0, 7)] : g === 3 ? R(12, 64) * 10 : R(25, 95) * 10; while (g > 2 && (used[p] || p % 100 === 0)); used[p] = 1; P[i] = p }); if (g === 2 && new Set(Object.values(P)).size < 4) return prices(g, s); return P;
   }
+  const up = (a, b) => { const o = []; let x = a; for (const st of [100, 1000, 10000]) { const y = Math.min(b, Math.ceil(x / st) * st); if (y > x) { o.push(`${N(y - x)}원을 더하면 ${N(y)}원`); x = y } } if (x < b) o.push(`${N(b - x)}원을 더하면 ${N(b)}원`); return `물건값 ${N(a)}원에 ` + o.join(', ') + '이 돼요. 더한 돈을 모두 내주면 돼요.' };
   function customer(g, s, n, P) {
     const G = SHOPS[s].goods, ids = Object.keys(G), nm = i => G[i][0], un = i => G[i][1], q = (i, k) => `${nm(i)} ${k}${un(i)}`, W = {}, S = [];
     const want = o => { Object.assign(W, o); S.push({ t: 'pick', want: { ...o } }) };
@@ -31,7 +35,6 @@ export function maker(rand = Math.random) {
     const change = (total) => { const u = g === 2 ? 1000 : g === 3 ? 1000 : 10000, paid = Math.floor(total / u) * u + u; S.push({ t: 'change', paid, total, ans: paid - total, given: split(paid), calc: `${N(paid)} − ${N(total)} = ${N(paid - total)}`,
       hints: [`받은 돈에서 물건값을 빼요. ${N(paid)} − ${N(total)}`, up(total, paid)] }) };
     /* 거스름돈: 물건값에서 받은 돈까지 이어 세기 */
-    const up = (a, b) => { const o = []; let x = a; for (const st of [100, 1000, 10000]) { const y = Math.min(b, Math.ceil(x / st) * st); if (y > x) { o.push(`${N(y - x)}원을 더하면 ${N(y)}원`); x = y } } if (x < b) o.push(`${N(b - x)}원을 더하면 ${N(b)}원`); return `물건값 ${N(a)}원에 ` + o.join(', ') + '이 돼요. 더한 돈을 모두 내주면 돼요.' };
     const weigh = () => { const b = R(2, 5) * 100, w = R(8, 23) * 100 + (g > 3 ? 50 : 0), i = pick(ids); let t = b + w; S.push({ t: 'num', at: 'scale', show: { kind: 'dial', g: t, id: i, basket: b }, ask: `바구니째 달았어요. 바구니 무게는 ${kg(b)}이에요. ${nm(i)}만의 무게는 얼마일까요?`, f: [{ unit: 'kg', ans: Math.floor(w / 1000) }, { unit: 'g', ans: w % 1000 }], calc: `${kg(t)} − ${kg(b)} = ${kg(w)}`,
       hints: ['저울의 큰 눈금 하나는 100 g이에요. 바늘이 가리키는 무게부터 읽어요.', `바늘은 ${kg(t)}을 가리켜요. 여기서 바구니 무게 ${kg(b)}을 빼요.` + (t % 1000 < b ? ' 1 kg은 1000 g이에요.' : '')] }) };
     let say = '', a, b, c, x, y, z;
@@ -73,5 +76,27 @@ export function maker(rand = Math.random) {
   const seq = (x, y) => `${x} 다음부터 세면 ${Array.from({ length: y }, (_, i) => x + 1 + i).join(', ')}${ye(x + y)}.`, back = (x, y) => `${x}에서 거꾸로 세면 ${Array.from({ length: y }, (_, i) => x - 1 - i).join(', ')}${ye(x - y)}.`;
   const ye = n => jong2(n) ? '이에요' : '예요', jong2 = n => /[013678]$/.test(String(n)), jo2 = n => n + (jong2(n) ? '을' : '를');
   const cnt = (g, z) => { const o = {}; g.forEach(c => o[c] = (o[c] || 0) + 1); return Object.keys(o).sort((a, b) => b - a).map(c => `${c}원 ${o[c]}개`).join(', ') + ` → ${z}원` };
-  return { prices, customer, R, pick };
+  /* 기본: 조건이 붙은 주문 → 물건값·거스름돈 또는 문장제 → 직접 하는 활동. 한 판에 같은 갈래는 한 번만 */
+  const kit = { R, pick, some, SHOPS, won, N, kg, dec, jo, split }, W = words(kit), A2 = acts(kit), A = A2.BASE; let dw = [], da = [];
+  function middle(g, s, n, P) {
+    if (n === 0) { dw = some(W[g], W[g].length); da = some(A[g], A[g].length) }
+    const GD = SHOPS[s].goods, ids = Object.keys(GD), same = ids.filter(i => GD[i][1] === '개'), nm = i => GD[i][0], q = (i, k) => `${nm(i)} ${k}${GD[i][1]}`, S = [], price = g > 1 && n % 2 === 0;
+    const word = () => { const f = dw.pop(); S.push({ t: 'num', at: 'reg', deep: 1, lb: '문장제', k: W[g].indexOf(f), ...f(...some(same, 3).map(nm)) }) };
+    const act = () => { let f = da.pop(); const c = { ids: some(same, Math.min(4, same.length)), nm, heavy: () => { if (s !== 'fruit') return A2.sums(c); const h = pick([['melon', 'berry'], ['melon', 'tang'], ['pear', 'berry'], ['melon', 'apple']]), z = rand() < .5; return { t: 'heavy', a: h[z ? 1 : 0], b: h[z ? 0 : 1], ans: h[0], ask: '저울에 올렸어요. 더 무거운 과일은 어느 것일까요?', calc: `${jo(nm(h[0]), '이', '가')} ${nm(h[1])}보다 더 무거움`, hints: ['저울은 무거운 쪽이 아래로 내려가요.', `${jo(nm(h[0]), '이', '가')} 있는 쪽이 아래로 내려갔어요.`] } } }, o = f(c); S.push(o.t ? o : { t: 'num', at: 'reg', deep: 1, k: o.lb, ...o }) };
+    let want, say, hints;
+    if (price) {
+      let a, b, x, y, z, k = 0; do { [a, b] = some(ids, 2); x = g === 4 ? R(11, 19) : R(2, 4); y = g === 4 ? R(2, 6) : R(1, 2); z = P[a] * x + P[b] * y } while ((g < 4 && (z > 2900 || z % 1000 === 0)) && k++ < 300);
+      if (z % 1000 === 0) { y++; z += P[b] } want = { [a]: x, [b]: y }; say = `${q(a, x)}, ${jo(q(b, y), '을', '를')} 주세요.`; S.push({ t: 'pick', want });
+      const L = [[a, x], [b, y]], M = L.map(([i, c]) => g > 2 && c > 1 ? `${P[i]} × ${c} = ${N(P[i] * c)}` : '').filter(Boolean), v = L.map(([i, c]) => g === 2 ? Array(c).fill(P[i]).join(' + ') : N(P[i] * c)).join(' + ');
+      S.push({ t: 'num', at: 'reg', ask: '담은 물건값은 모두 얼마일까요?', f: [{ unit: '원', ans: z }], calc: [...M, `${v} = ${N(z)}`].join(', '), hints: ['물건마다 값을 따로 셈한 다음 더해요.', `${jo(nm(a), '은', '는')} ${N(P[a] * x)}원, ${jo(nm(b), '은', '는')} ${N(P[b] * y)}원이에요.`] });
+      const u = g === 4 ? 10000 : 1000, paid = Math.floor(z / u) * u + u; if (paid - z < u) S.push({ t: 'change', paid, total: z, ans: paid - z, given: split(paid), calc: `${N(paid)} − ${N(z)} = ${N(paid - z)}`, hints: [`받은 돈에서 물건값을 빼요. ${N(paid)} − ${N(z)}`, up(z, paid)] });
+      if (n === 2) act(); else word();
+    } else {
+      const [a, b] = some(same, 2), x = g === 1 ? R(2, 5) : R(3, 7), m = R(0, g > 1 ? 2 : 1), d = R(1, x - 1), y = m === 0 ? x + d : m === 1 ? x - d : x * 2; want = { [a]: x, [b]: y };
+      say = `${jo(nm(a), '은', '는')} ${x}개, ${jo(nm(b), '은', '는')} ${nm(a)}${m === 2 ? '의 2배만큼' : m ? `보다 ${d}개 적게` : `보다 ${d}개 더 많이`} 주세요.`; const e = m === 2 ? `${x} × 2 = ${y}` : m ? `${x} − ${d} = ${y}` : `${x} + ${d} = ${y}`;
+      S.push({ t: 'pick', want, riddle: say, calc: e, hints: [`먼저 ${jo(nm(a), '을', '를')} ${x}개 담아요. ${jo(nm(b), '은', '는')} 그 수에 맞추어 셈해요.`, `${jo(nm(b), '은', '는')} ${e}만큼 담아요.`] }); word(); if (g > 1 || n % 2 || n === 2) act(); word();
+    }
+    return { say, want: { ...want }, steps: S, stars: 3 };
+  }
+  return { prices, customer, middle, hard: deep({ R, pick, some, SHOPS, won, N, kg, dec, jo, split }), R, pick };
 }
