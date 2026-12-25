@@ -121,7 +121,7 @@ def main():
     s = s.replace(t, '<script id="ccdeck">' + rd(HERE / 'deck.js') + '</script>')
     b = '<script>\n{'
     assert s.count(b) == 1
-    s = s.replace(b, '<script>' + rd(HERE / 'menu' / 'menu.js') + f'</script>\n<script>window.HJ_SITE={js};</script>\n' + b)
+    s = s.replace(b, '<script>' + rd(HERE / 'art' / 'tools.js') + rd(HERE / 'menu' / 'menu.js') + f'</script>\n<script>window.HJ_SITE={js};</script>\n' + b)
     foot = rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '창의적 체험활동(범교과) 수업 자료를 학년·영역별로 모은 자료실입니다. 로그인 없이 보고 내려받을 수 있습니다.')
     c = '</main>'
     assert s.count(c) == 1
