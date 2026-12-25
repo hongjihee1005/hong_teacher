@@ -84,7 +84,7 @@ const ed=()=>{$('.ed').innerHTML=edit()};
 function pick(i){sel=i;$$('.gd .c').forEach(c=>c.classList.toggle('on',+$('button',c).dataset.i===i));ed()}
 function role(u){cur=u;sel=-1;const l=CCART.lookOf(u.id,u.i);R=u.c.map(c=>{const a=c.a.split('+').filter(Boolean);return mk(c.w,{a:a.filter(x=>!/^sk/.test(x)).join('+'),sk:a.find(x=>/^sk/.test(x))||'',f:c.f,b:c.b,l,n:c.n})});history.replaceState(null,'',`#${u.id}/${u.i+1}.${u.j}`)}
 async function load(h){const g=P.g;L=null;try{const r=await fetch(`doll/${g}.json`);if(!r.ok)throw 0;const j=await r.json();if(g!==P.g)return;L=j}catch(e){L=[];toast('역할놀이 목록을 받지 못했어요. 인터넷을 확인해 주세요');return}
- const f=h&&L.find(u=>u.id===h[1]&&u.i===+h[3]-1&&(!h[4]||u.j===+h[4]));if(h&&!f)toast('이 차시는 역할놀이 인형이 없어요');role(f||L[0])}
+ const f=h&&L.find(u=>u.id===h[1]&&u.i===+h[3]-1&&(!h[4]||u.j===+h[4]));if(h&&!f)toast('이 차시는 역할놀이 인형이 없어요');role(f||h&&L.find(u=>u.id===h[1])||L[0])}
 document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset,back=s=>{const e=$(s);e&&e.focus({preventScroll:true})};
  if(d.k){P.k=d.k;save();$('.set').innerHTML=ops();ed();back(`[data-k=${d.k}]`);await draw()}
  else if(d.t){P[d.t]=P[d.t]?0:1;save();b.setAttribute('aria-pressed',!!P[d.t]);if(d.t==='two')ed();await draw()}

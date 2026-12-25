@@ -3,7 +3,7 @@
 import re, sys
 import build_play, merge
 from build_bell import OUT, rd
-MENU = lambda: set(re.findall(r'cm-plan" href="(\w+\.html)"', rd('menu/menu.js'))) - {'guide.html'}
+MENU = lambda: set(re.findall(r"\['(\w+\.html)'", rd('art/tools.js'))) - {'guide.html'}
 
 def check():
     a, b = MENU(), set(re.findall(r"\['(\w+\.html)'", rd('guide/guide.js')))
