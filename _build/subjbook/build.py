@@ -71,9 +71,22 @@ def load():
     if errs: raise SystemExit('\n'.join('[문제] 교과 책 ' + e for e in errs))
     return Y
 
+def cute(s):
+    """창체 그림 틀의 사람만 교과 책용(cute.js)으로 바꿔 끼움. 틀이 바뀌어 자리를 못 찾으면 멈춤"""
+    i = s.index('const stick=b=>'); j = s.index('\n', i); s = s[:i] + rd(HERE / 'cute.js').rstrip() + s[j:]
+    for a, b in (('function face(k){const m=', 'function face0(k){const m='), ('function hair(h,col,band=', 'function hair0(h,col,band='), ('function cloth(k,tp,a,bot,y,h){const d=', 'function cloth0(k,tp,a,bot,y,h){const d='),
+                 ("translate(${hx} ${hd})${baby?' scale(1.18)':''}", 'translate(${hx} ${hd-5}) scale(${baby?1.32:1.16})'),
+                 ("const back=['up','cheer','head','ear','duck','call','pointup','stretch','cover'", "const back=['head','ear','duck','call','cover'"),
+                 ("const cuff=(a,b,m,n,x,y,k)=>{if(!k)", "const cuff=(a,b,m,n,x,y,k)=>{if(1)"), ('(O.tag&&own?', '(0?'), ("+(O.shoe?r(x-7.5", "+(0?r(x-7.5"),
+                 ("+l(`M${x-3.800} ${y-11.400}h7.600`,O.band||'#D9574A',1.300)", ''), ("+l(`M${x-4.800} ${y-10}h9.600`,shade(bot,-26),2.200)", ''),
+                 ("+l('M-24.5 1.5q-1.500 2 .3 3.6M24.5 1.500q1.500 2 -.3 3.6','#E3A883',1.3)", ''), ("(O.fr?[-11", "(0?[-11"), ("(O.old?l(", "(0?l("),
+                 ('stroke="#5A3D38" stroke-width="2"', 'stroke="#5A3D38" stroke-width="1.3" transform="translate(0 2)"')):
+        assert s.count(a) == 1, a; s = s.replace(a, b)
+    return s
+
 def main():
     Y = load(); OUT.mkdir(parents=True, exist_ok=True); h = rd(HERE / 'page.html')
-    art = '\n'.join([rd(B / 'changche/art' / f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')] + ['globalThis.FIG=(()=>{' + rd(B / 'mathdict/figs.js') + '\nreturn FIG})();'] + [rd(HERE / f) for f in ('props3.js', 'props4.js', 'props5.js')])
+    art = '\n'.join([cute(rd(B / 'changche/art/core.js'))] + [rd(B / 'changche/art' / f) for f in ('bg.js', 'props.js', 'props2.js')] + ['globalThis.FIG=(()=>{' + rd(B / 'mathdict/figs.js') + '\nreturn FIG})();'] + [rd(HERE / f) for f in ('props3.js', 'props4.js', 'props5.js')])
     for k, v in (('FONT', FONT), ('CSS', rd(HERE / 'book.css')), ('ART', art.replace('</script', '<\\/script')), ('JS', rd(HERE / 'book.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'index.html').write_text(h, 'utf-8')
