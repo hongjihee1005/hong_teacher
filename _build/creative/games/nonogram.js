@@ -20,7 +20,7 @@
   }
   function fit() {   // 판이 남은 너비·화면 높이에 들어가도록 칸 크기를 맞춤(잘려서 못 누르는 칸이 없게)
     var bd = host.querySelector('.ng-board'), wrap = host.querySelector('.ng-wrap'); if (!bd) return;
-    var c = 46, maxH = Math.max(260, window.innerHeight * .68);
+    var c = 64, maxH = Math.max(260, window.innerWidth >= 1000 ? (parseFloat(document.getElementById('crPlay').style.getPropertyValue('--sh')) || window.innerHeight - 220) - 100 : window.innerHeight * .68);
     do { bd.style.setProperty('--c', c + 'px'); c-- } while (c >= 14 && (bd.offsetWidth > wrap.clientWidth || bd.offsetHeight > maxH));
   }
   function setMode(m) { mode = m; host.querySelectorAll('.ng-mode').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.m === m)) }) }
@@ -36,6 +36,7 @@
   function apply(el) { var i = +el.dataset.i; if (drag.done[i]) return; drag.done[i] = 1; st[i] = drag.to; paint() }
   window.addEventListener('resize', function () { if (host && document.body.contains(host) && host.querySelector('.ng-board')) fit() });
   window.CRG = {
+    size: function () { if (host && document.body.contains(host) && host.querySelector('.ng-board')) fit() },   // 무대 높이가 바뀌면 shell.js가 부름
     render: function (h, p, c) {
       host = h; P = p; ctx = c; W = p.w; H = p.h; st = new Array(W * H).fill(0); solved = false; drag = null; draw();
       host.onclick = function (e) { var b = e.target.closest('.ng-mode'); if (b) setMode(+b.dataset.m) };

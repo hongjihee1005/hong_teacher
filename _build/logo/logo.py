@@ -14,8 +14,8 @@ ROOT = HERE.parents[1]
 URI = 'data:image/webp;base64,' + base64.b64encode((HERE / 'logo96.webp').read_bytes()).decode()
 def js(mode):
     return (HERE / 'logo.js').read_text(encoding='utf-8').replace('{WEBP}', URI).replace('{MODE}', mode)
-# 이미 로고가 있거나(창체 자료실·초등사회·차근차근 시리즈·반편성 도우미·체스 수업 판) 글만 있는 쪽
-SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'work/class-assign/', 'class/privacy.html', 'special/chess/class/')
+# 이미 로고가 있거나(창체 자료실·초등사회·차근차근 시리즈·반편성 도우미·체스 수업 판) 쪽
+SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'work/class-assign/', 'special/chess/class/')
 def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git') + SKIP) or '/_' in rel: return False
