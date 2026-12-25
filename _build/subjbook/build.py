@@ -1,6 +1,6 @@
 """교과 책 만들기 common/subjbook/ — 배운 낱말로 아이마다 만드는 작은 책 네 가지(한 장 책·병풍책·도톰한 책·모양 책, A4). 1·2학년 통합·수학, 3~6학년 사회·과학·수학.
-글과 그림 data/*.txt, 과목 활동 act.txt, 그림 틀 ../changche/art + ../mathdict/figs.js + props3~5.js, 화면 page.html·book.css·book.js. HTML·JSON을 직접 고치지 말 것.
-python3 build.py [check] — 그림이 오류 없이 그려지는지는 node chk.js <출력.json>"""
+글과 그림 data/*.txt, 과목 활동 act.txt, 표지 그림 cover.txt, 그림 틀 ../changche/art + ../mathdict/figs.js + props3~5.js, 화면 page.html·book.css·book.js. HTML·JSON을 직접 고치지 말 것.
+python3 build.py [check] — 그림이 오류 없이 그려지는지는 node chk.js <출력.json>, 표지는 node chk2.js"""
 import json, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; B = HERE.parent; OUT = B.parent / 'common' / 'subjbook'
@@ -42,6 +42,11 @@ def load():
             if not m or len((m[2] or '').split('/')) != n.get(m[1], 1) or (m[2] and m[1] not in n) or (m[1] in 'gm' and u['s'] != 'math') or (m[1] == 'm' and not m[3]): errs.append(f"{u['id']} {w[0]} 활동 표시가 맞지 않음: {x}"); continue
             if len(w) < 5: w.append(0)
             w.append([m[1], m[3] or w[2]] + ([m[2].split('/')] if m[2] else []))
+    cv = dict(x.split(' = ', 1) for x in rd(HERE / 'cover.txt').split('\n') if x and x[0] != '#')
+    for u in (u for us in Y.values() for u in us):
+        u['cv'] = cv.pop(u['id'], '')
+        if not u['cv']: errs.append(f"{u['id']} 표지 그림이 없음")
+    errs += [f'cover.txt에 없는 단원 {k}' for k in cv]
     errs += [f'act.txt에 없는 단원 {k}' for k in acts]
     if errs: raise SystemExit('\n'.join('[문제] 교과 책 ' + e for e in errs))
     return Y
