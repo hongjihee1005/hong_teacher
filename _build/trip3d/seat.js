@@ -1,8 +1,8 @@
-/* 말 고르기(2026-12-25 선생님 요청: 언제나 토끼로 시작하던 것) — 말판 놀이 일곱 가지가 함께 씀.
+/* 말 고르기(2026-12-25 선생님 요청: 언제나 같은 말로 시작하던 것) — 말판 놀이 일곱 가지가 함께 씀.
    고른 차례대로 TEAM과 말 묶음(PC 등, TEAM 차례로 만든 것)의 자리를 함께 바꾸므로 놀이 코드는 t.i(차례 번호)를 그대로 쓰면 됨. TEAM[i][3] = 처음 번호(말소리 t0~t11).
    누구와(2026-12-25 선생님 요청): db.w 1 혼자 · 2 여러 명(db.np명, 직접 씀) · 3 팀(db.nt팀, 고름) → norm이 db.n(1이면 혼자, 아니면 말 수)을 맞춤 */
 import * as THREE from 'three';
-import { person } from '../shop3d/goods.js';
+import { person } from '../shop3d/human.js';
 import { TEAM } from './board.js';
 TEAM.forEach((t, i) => t[3] = i);
 export const MAX = TEAM.length;
@@ -21,7 +21,7 @@ export function whoBind(panel, db, save, pop) {
   panel.addEventListener('change', e => { if (e.target.matches('.tr-who input')) { const v = Math.floor(+e.target.value); if (e.target.value !== '' && v < 2) db.np = 2; norm(db); save(); e.target.value = db.np } });
   panel.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.tr-who input')) e.target.blur() }) }
 let PIC = null;
-/* 단추에 넣을 동물 그림: 한 번만 찍어 둠. 안 되면 색 동그라미만 */
+/* 단추에 넣을 사람 그림: 한 번만 찍어 둠. 안 되면 색 동그라미만 */
 function pics() { if (PIC) return PIC; PIC = {}; try { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), s = new THREE.Scene(), c = new THREE.PerspectiveCamera(24, 1, .1, 60); r.setSize(200, 200, false); r.toneMapping = THREE.NoToneMapping; const l = new THREE.DirectionalLight(0xfff1dc, 1.7); l.position.set(-3, 6, 8); s.add(new THREE.HemisphereLight(0xffffff, 0xe0cdb4, 1.9), l); TEAM.forEach(t => { const b = person(t[0]); s.add(b); b.updateMatrixWorld(true); const x = new THREE.Box3().setFromObject(b), h = x.max.y - x.min.y, m = x.max.y - h * .5; c.position.set(0, m + h * .12, h * 2.75); c.lookAt(0, m, 0); r.render(s, c); PIC[t[3]] = r.domElement.toDataURL('image/png'); s.remove(b) }); r.dispose(); r.forceContextLoss() } catch (e) { console.warn(e) } return PIC }
 /* n 고를 수, name(i) 차례 이름(혼자면 ''), packs 함께 자리를 바꿀 묶음들, ui {show, btn, act(함수), pop}, done 다 고른 뒤 */
 export function seat(n, name, packs, ui, done) {

@@ -4,7 +4,7 @@ import { canTex } from '../escape3d/core3d.js';
 import { rn } from '../escape3d/kit.js';
 import { sky, pine, tree, rockM, flower } from '../escape3d/outdoor_parts.js';
 import { chorong } from '../escape3d/history_parts.js';
-import { person } from '../shop3d/goods.js';
+import { person as folk, HAN, MASTER } from '../shop3d/human.js';
 import { M, T, GOLD, G, at, R, S, N, two, el, bx, cy, cn, to, tb, lt, flat, one, house, pav, tower, make, OBJ } from './things.js';
 const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
 /* 급: [하늘 위, 하늘 아래, 먼 산, 앞 산, 땅, 나무, 꽃나무, 이름] */
@@ -41,11 +41,12 @@ export function build(n) {
 }
 /* 마법 벼루: 먹물이 빛나는 큰 벼루와 붓 */
 export function inkstone() { const g = new THREE.Group(), ink = new THREE.MeshStandardMaterial({ color: 0x241f48, roughness: .08, emissive: 0x6a5af0, emissiveIntensity: .35 }), s = one(G(cy(1.75, 1.95, .28, 0xb8b2a4, 0, .14, 0, 40), cy(1.5, 1.6, .16, 0xd0cabc, 0, .34, 0, 40), bx(2.1, .3, 1.35, 0x34343e, 0, .56, 0, .12), bx(1.86, .1, 1.1, 0x1e1e28, 0, .69, 0, .05), ...two(q => el(.07, GOLD(), q * .98, .72, .6)), R(at(G(cy(.05, .05, 1.1, 0xb8823e, 0, .55, 0), lt([[.001, -.34], [.05, -.24], [.09, -.1], [.06, .02]], 0x2a2422), to(.06, .014, 0xc8402f, 0, 1.12, 0)), 1.28, .72, .25), 0, 0, -.35))), p = new THREE.Mesh(new THREE.CylinderGeometry(.44, .44, .03, 40), ink); p.position.set(0, .745, .02); p.scale.set(1.75, 1, .95); g.add(s, p); const ring = N(3, i => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, .012, 6, 60), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0, depthWrite: false })); m.rotation.x = PI / 2; m.position.y = .8; g.add(m); return m }); g.userData = { ink, ring }; return g }
-/* 훈장님: 갓과 수염, 도포를 갖춘 곰 */
-export function master() { const g = person(1), hat = one(G(cy(.62, .62, .025, 0x1c1c24, 0, .34, 0, 40), cy(.25, .29, .42, 0x24242e, 0, .55, 0, 32), ...two(s => tb([[s * .4, .3, .1], [s * .44, -.1, .26], [s * .2, -.5, .3]], .012, 0x1c1c24)))), beard = one(G(R(cn(.13, .42, 0xffffff, 0, -.5, .4), PI - .15), ...two(s => R(el(.07, 0xffffff, s * .14, -.23, .47, 1.7, .5, .5), 0, 0, -s * .35)))); let head = null; g.traverse(o => { if (!head && o.type === 'Group' && Math.abs(o.scale.x - 1.24) < .001) head = o }); if (head) head.add(hat, beard); else g.add(at(hat, 0, 2.1, 0)); return g }
+/* 훈장님: 갓과 수염, 도포를 갖춘 할아버지 */
+export const master = () => folk(MASTER);
 /* 글자 뒤에서 빛나는 마법진 */
 export function halo(r = 1.62) { const t = canTex(512, 512, (c, w) => { c.clearRect(0, 0, w, w); const h = w / 2; c.translate(h, h); c.fillStyle = 'rgba(30,24,66,.9)'; c.beginPath(); c.arc(0, 0, h * .97, 0, 7); c.fill(); c.strokeStyle = '#ffd76a'; [[.95, 7], [.84, 3]].forEach(([q, l]) => { c.lineWidth = l; c.beginPath(); c.arc(0, 0, h * q, 0, 7); c.stroke() }); c.fillStyle = '#ffd76a'; for (let i = 0; i < 24; i++) { c.save(); c.rotate(i * PI / 12); c.fillRect(-3, -h * .92, 6, h * (i % 3 ? .03 : .055)); c.restore() } }), m = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.renderOrder = -1; return m }
-export { person };
+/* 서당 아이: 한복 차림 */
+export const person = i => folk(HAN[i]);
 /* 글자 획: 붓길 → 3D 선 */
 const PC = {}, NS = 'http://www.w3.org/2000/svg';
 export function pts(d, n = 24) { const k = d + n; if (PC[k]) return PC[k]; const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); const L = p.getTotalLength(), o = []; for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(L * i / n); o.push([q.x, q.y]) } o.L = L; return PC[k] = o }

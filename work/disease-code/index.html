@@ -84,7 +84,7 @@ textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%}
 .dz-g{display:inline-block;color:var(--g);background:color-mix(in srgb,var(--g) 11%,transparent);border-radius:6px;padding:2px 8px;font-size:15px;font-weight:700;white-space:nowrap}
 .dz-t{border-collapse:collapse;width:100%;max-width:560px;font-size:17px}
 .dz-t th,.dz-t td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-weight:400}
-.dz-t thead th{font-size:14.5px;color:var(--soft);font-weight:700}
+.dz-t thead th{font-size:14px;color:var(--soft);font-weight:700}
 @media (max-width:480px){.dz-li{grid-template-columns:62px minmax(0,1fr) auto;gap:4px 8px}.dz-q .lt-in{flex-basis:100%;font-size:20px}.dz-q .lt-btn{width:100%}}
 .lt-note a{color:var(--acc)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .lt-btn.go{color:#0E131B!important}}
@@ -2570,6 +2570,21 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools{dis
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>*{flex:0 0 auto}
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{flex:1 1 auto;min-width:0}
 }
+
+/* 도구 화면 글자 크기 통일(2026-12-25 선생님 요청 '도구 화면 글자 크기도 통일하기') — apply_content_theme.py가 교실 도구·업무 도구 쪽에만 덮개 끝에 붙임.
+   단계(메뉴 화면과 같음): 쪽 제목 32 · 소개 15.5 · 묶음 제목 22 · 작은 묶음·고르기 탭 18 · 단추·입력 칸·고르는 것 이름 17 · 칸 이름표 16 · 설명 15 · 작은 글 14.
+   새 도구도 이 크기만 쓸 것. 종이 미리 보기(상장·이름표·서명 표)와 그림판 위 단추는 건드리지 않음 */
+@media screen{
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(main>h1,main>section>h1,header>div>h1){font-size:clamp(26px,2.6vw,32px)!important;line-height:1.3!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(main>p.sub,main>section>p.sub,header>div>h1+p){font-size:15.5px!important;line-height:1.6!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-card h2:not(.ls-alth),.lt-card>h2,.ls-hhead h2,.pb-hd h2,.cr-dhead h2,.sg-lh h2,.sg-tph,#body>h2,.panel h2){font-size:clamp(19px,1.75vw,22px)!important;line-height:1.35!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.ls-alth,.lb-view .lt-card h2,.cf-view .lt-card h2,#pvInfo,.side>h3,.pd-tab,.tr-tabs button,.ls-other a,.ls-other b){font-size:clamp(16px,1.35vw,18px)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-btn:not(.sm):not(.sg-big):not(.sg-bigbtn):not(.sg-dfbig):not(.sg-dfgo),.btn,.ls-tt b,.lb-kinds button b,.cf-kinds button b,.opt .t:not(.big),.lt-lab+.lt-in,.lt-in:not(.lb-pgrid *):not(td *):not(#tcWrap *):not(.pd-pick *):not(.pd-rg *),summary){font-size:17px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-lab,.lb-row2 label,.lb-row2b label,.lb-row3 label,.cf-row2 label,.cf-row3 label,.lb-steps b,.cf-steps b){font-size:16px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-note,.lt-note li,.lt-msg:not(#tcWrap *),.lt-btn.sm,.ls-tip,.cap,.pb-tips,.pb-tips li,.help,.opt .d,.cap){font-size:15px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lb-sum small{font-size:14px!important}
+.lb-snav .lt-btn,.cf-snav .lt-btn{white-space:nowrap}
+}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAHIAA8AAAAAA2AAAAF0AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBEEQgKSGgBNgIkAxALCgAEIAU4ByAXJBgKG3ECAB6FTdktVnjyUueIiFNb1v2Ih6ex2vszc2Zer2m0dBWTpvWIYpXQySQITZN4pUvd9fm/n/f9VowozEUE1vEJDaEItvzXrnl64AGHlFimAQUYWBBYyFELzwf6/HaD6w5tndNEJOmAQKNho2J3300hKFAFKI0D8VwNNVs1L4hRN/kzeqmzua0mRY5kOIPj6r1+cBgYEMdbKm11NyvN1N2Mfwig7iYY1yCEeoFugWHp3pXBhkCSkaR4TnoNEjK6ZYFuxTrq1UuMt8y8qrRVyXt///fIXwEgRJVGUEA9ErowBSgASO350sNPnO9/m86P3o5nr8bTrdUz2alrBdwnta6UaQj1XKmC+6xUtWo38e+NgJ1AjgfL1v1Rtm3/r2+qBz/f9WORlMrLhunat4B6CQS/08b5KOQN0/WUSv6DAcCkEyi6tgRlSkZlURokrfR/DZq1OtHVtzVRWyl0DfUNbNBA+YELZNF+LyVsNM6n07qPEsIA) format('woff2');unicode-range:U+25b6}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAOcAA8AAAAABbwAAANCAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICoRYhB8BNgIkAxILDAAEIAU4ByAXJBgMG3QECK6DdwIPKYi6kiMHxZDkTjUJp8JjxWfaj+ixAgfPo13/52ayyoNY0h+CaxkV3O0YtbbdV4tayof+HQjFpIq1qxAjyRtUOtPFKjy87d7ddgEboQiMFm1C1FDiN42oRjBglw3DMMow4iCDDfgK8zTQfsmGQP9/N/+BrArvrJfx5jGpNKICW4PCCb5SEpHBKUceUhRCbJHX5//7UzlzeGLFzVx6+d3JpgrMLdQizn3e84CXdNlm22mwx0IUMblRRN9CQABDrBxrlY1a4UYD2AIAbSK5jAKOXHU9JN72WE/Yc7AT4FBiiTJ2GqxCdLO17tq0LlWDn23wD06Wf9oQgDJ8QCITQXAjQCgCsaSxvX6jBEBhAQoly6BOAtCABaSqSo1gytTIGFWTeRQnGkElut5OkbvPfIjjfRGrmJrNRhYRvSkKhfz5o2Ehf1uTVz4FsaUGwAGAAQKBS5BIAACN6h5c+soEJzQO1cFR6PCJE8dPED96pCDMq2DC+Owu44LngHD6E7tZeAGx7yOYdtvbO9NcnxFx2qxOEvvEBY/NYM3rBFGJx++7jtlyQETE+vN6XF0j4uAgwvz2Qh5dggJpbATEblu3Nm1bj1twm9qy7wN0pOi97mphZXrGP39RNTM6OX2fJy4Ir5rw5tGtZR1WQ3RRFs6fW4G0b1mtml3mpa/M5nW3/3e6UnOM+u3s02xbsxI+PaD0re7KT8oOqBUk1erarVZq8l2gklrLkliSZartcFJgrYDp/8XcY2IbXwfHWH+FnW0z2EYhszbTW2te36BX8tzIuJvvN2mTmJd1aLLx2z0Q13b91zds2Plo/1oZ07ZDM97VDx7s9t5dQCrv69NnvBdAFm92Or0Yv3712AlZIzvmdC0r65pTp8/n61M7t0tpWefcun0+bl5tmsbtqikdvyZOe93PzP2EvW0Ob/Y7teKVYzirDjAzHw2PlCp+oQCAAJbMvzKakecGlP2KbgBe7fwUz/39U1VoN4EbBYDA//FNJsXym2XgorT1lROiWSlahUQcTOGZI+CYIp6MaA8Kf6j+q4Av/rTQW1+jDdLdCG311l9f/YxiAYB+yQ0oS+Cn06IW7UkFm8VkSu30uwtxAAAA) format('woff2');unicode-range:U+1f4cb,U+1f50e}</style><!--/hj-emfont--></head><body>
 <main>
 <h1>🔎 법정감염병 코드 판별기</h1>
@@ -3980,4 +3995,39 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* '만든 사람' 줄이 없는 쪽: 목록으로 가는 단추 안에 */
   setTimeout(function(){if(D.querySelector('img.hj-lgt'))return;var A=[].filter.call(D.querySelectorAll('a[href$="index.html"]'),function(a){return a.offsetWidth>30})[0];if(A){A.insertBefore(im('hj-lgt'),A.firstChild);mo.disconnect()}},2500)}
 })();
-</script><!--/hj-cicons--></body></html>
+</script><!--/hj-cicons--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
+(function(){
+ var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
+ function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
+ function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
+ function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
+ function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
+ function set(e,p,v){e.style.setProperty(p,v,'important')}
+ function keep(){
+  if(D.hidden||matchMedia('print').matches)return;
+  if(css&&!css.isConnected)D.head.appendChild(css);
+  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
+  L=L.filter(function(r){var e=r.e,p=r.p;
+   if(!p.isConnected)return false;
+   if(!e.isConnected||e.parentNode!==p){
+    if(e.isConnected||p.querySelector(Q))return false;
+    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
+    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
+    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
+   if(!vis(p)&&!own(e))return true;
+   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
+   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
+   if(vis(e))return true;
+   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
+   if(!own(e)&&r.k!==key(e))return true;
+   r.f=(r.f||0)+1;e.hidden=false;
+   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
+   set(e,'visibility','visible');set(e,'opacity','1');
+   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
+   return true});
+  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
+   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
+   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
+ var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
+ setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
+})();</script><!--/hj-keep--></body></html>

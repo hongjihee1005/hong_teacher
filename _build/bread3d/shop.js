@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mat, mesh, rbox, cyl, canTex, txt, tag } from '../escape3d/core3d.js';
 import { G, at, rot, sc, ball, lathe, star, rn } from '../escape3d/kit.js';
 import { face } from '../escape3d/animal_parts.js';
-import { person } from '../shop3d/goods.js';
+import { person, JOB } from '../shop3d/human.js';
 import { bread, BR, pack, PI } from './breads.js';
 /* 벽 위, 벽 아래, 줄무늬, 바닥 둘, 나무, 천막 색, 이름 */
 export const LOOK = [
@@ -54,4 +54,4 @@ export function deco(n, dyn) {
 export function tray(c) { const W = mat(c, .7), W2 = mat(dk(c, .72), .75), g = G(pack(G(mesh(rbox(7.9, 3.5, .16, .1), W, 0, 0, -.12), ...[-1, 1].map(s => mesh(rbox(.22, 3.66, .34, .09), W2, s * 3.92, 0, 0)), ...[-1, 1].map(s => mesh(rbox(8, .22, .34, .09), W2, 0, s * 1.74, 0)))), (() => { const t = canTex(1024, 448, (x, w, h) => { x.fillStyle = '#fff4dc'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(214,170,110,.38)'; x.lineWidth = 3; for (let i = -10; i < 34; i++) { x.beginPath(); x.moveTo(i * 44, 0); x.lineTo(i * 44 + h, h); x.stroke(); x.beginPath(); x.moveTo(i * 44, h); x.lineTo(i * 44 + h, 0); x.stroke() } }), p = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 3.26), new THREE.MeshStandardMaterial({ map: t, roughness: .85 })); p.position.z = -.03; p.receiveShadow = true; return p })()); return g }
 export function counter(c, aw) { return pack(G(mesh(rbox(11, .22, 2.6, .06), mat(0xfff6e6, .45), 0, .56, 0), mesh(rbox(10.8, 1.9, 2.3, .05), mat(c, .75), 0, -.5, 0), mesh(rbox(10.9, .16, 2.4, .04), mat(aw, .6), 0, .36, .02))) }
 /* 요리사 모자를 쓴 주인 */
-export function baker() { const p = person(6), h = G(mesh(cyl(.4, .38, .3, 24), mat(0xffffff, .8), 0, .12, 0), ...[0, 1, 2, 3, 4, 5].map(i => { const b = ball(.24, mat(0xffffff, .85), Math.sin(i * 1.047) * .24, .4, Math.cos(i * 1.047) * .24); return b }), ball(.3, mat(0xffffff, .85), 0, .5, 0)); h.position.set(0, .34, -.04); h.scale.setScalar(.86); p.userData.head.add(h); return p }
+export const baker = () => person(JOB.baker, .8);

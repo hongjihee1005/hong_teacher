@@ -26,5 +26,5 @@ export function jars() { const g = G(), L = []; [-1, 1].forEach((s, j) => { cons
 /* 글자 도장 */
 const box = mesh(rbox(1.3, 1.3, .2, .09), M(0xfbf6ea, .6)).geometry, FM = M(0xfbf6ea, .6), SM = {};
 export function stamp(h, k) { const key = h + k, m = SM[key] ||= new THREE.MeshStandardMaterial({ roughness: .8, map: canTex(256, 256, (c, W) => { c.fillStyle = '#fbf6ea'; c.fillRect(0, 0, W, W); c.strokeStyle = '#7A2E4D'; c.lineWidth = 5; c.strokeRect(12, 12, W - 24, W - 24); c.fillStyle = '#231f1c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = "700 150px 'Noto Serif KR','Noto Serif CJK KR',serif"; c.fillText(h, W / 2, W * .42); c.fillStyle = '#7A2E4D'; c.font = "700 46px 'Gothic A1','Malgun Gothic',sans-serif"; c.fillText(k, W / 2, W * .82) }) }), f = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 1.16), m), b = new THREE.Mesh(box, FM); f.position.z = .105; return G(b, f) }
-/* 문제를 낼 때 두루마리 뒤에 나와 앉는 곰 훈장님 */
+/* 문제를 낼 때 두루마리 뒤에 나와 앉는 훈장님 */
 export function bear() { const g = G(master()); g.children[0].scale.setScalar(1.75); g.children[0].userData.arms.forEach((a, i) => { a.rotation.x = -1.15; a.rotation.z = (i ? 1 : -1) * .18 }); g.position.set(0, -5, -.2); g.visible = false; return g }

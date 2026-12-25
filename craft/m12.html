@@ -28,16 +28,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cr-gcard .cr-done{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
 .cr-rec{align-self:flex-start;padding:2px 9px;border-radius:6px;background:var(--acc);color:#fff;font-weight:800;font-size:14px;line-height:1.5;white-space:nowrap}
 .cr-gt{font-size:14px;font-weight:700;line-height:1.4;color:var(--ink)}
-.cr-gm{font-size:13px;color:var(--soft);line-height:1.3}
+.cr-gm{font-size:14px;color:var(--soft);line-height:1.3}
 @media (max-width:1000px){.cr-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:520px){.cr-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-dsg{padding:12px 10px 14px;border-radius:16px}.cr-gt{font-size:13.5px}}
+@media (max-width:520px){.cr-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-dsg{padding:12px 10px 14px;border-radius:16px}.cr-gt{font-size:14px}}
 .cr-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px}
 .cr-card:hover,.cr-card:focus-visible{border-color:var(--acc);outline:0}
 .cr-card .cr-done{width:100%;height:auto;border-radius:12px;display:block}
 .cr-card b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.25}
 .cr-card small{color:var(--soft);font-size:15px}
 .cr-chips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0;padding:0;list-style:none}
-.cr-chips li{font-size:13.5px;line-height:1.3;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--ink)}
+.cr-chips li{font-size:14px;line-height:1.3;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--ink)}
 .cr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
 .cr-bar h2{flex:1 1 auto;margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.2}
 .cr-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:16px}
@@ -2584,6 +2584,21 @@ html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools{dis
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>*{flex:0 0 auto}
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{flex:1 1 auto;min-width:0}
 }
+
+/* 도구 화면 글자 크기 통일(2026-12-25 선생님 요청 '도구 화면 글자 크기도 통일하기') — apply_content_theme.py가 교실 도구·업무 도구 쪽에만 덮개 끝에 붙임.
+   단계(메뉴 화면과 같음): 쪽 제목 32 · 소개 15.5 · 묶음 제목 22 · 작은 묶음·고르기 탭 18 · 단추·입력 칸·고르는 것 이름 17 · 칸 이름표 16 · 설명 15 · 작은 글 14.
+   새 도구도 이 크기만 쓸 것. 종이 미리 보기(상장·이름표·서명 표)와 그림판 위 단추는 건드리지 않음 */
+@media screen{
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(main>h1,main>section>h1,header>div>h1){font-size:clamp(26px,2.6vw,32px)!important;line-height:1.3!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(main>p.sub,main>section>p.sub,header>div>h1+p){font-size:15.5px!important;line-height:1.6!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-card h2:not(.ls-alth),.lt-card>h2,.ls-hhead h2,.pb-hd h2,.cr-dhead h2,.sg-lh h2,.sg-tph,#body>h2,.panel h2){font-size:clamp(19px,1.75vw,22px)!important;line-height:1.35!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.ls-alth,.lb-view .lt-card h2,.cf-view .lt-card h2,#pvInfo,.side>h3,.pd-tab,.tr-tabs button,.ls-other a,.ls-other b){font-size:clamp(16px,1.35vw,18px)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-btn:not(.sm):not(.sg-big):not(.sg-bigbtn):not(.sg-dfbig):not(.sg-dfgo),.btn,.ls-tt b,.lb-kinds button b,.cf-kinds button b,.opt .t:not(.big),.lt-lab+.lt-in,.lt-in:not(.lb-pgrid *):not(td *):not(#tcWrap *):not(.pd-pick *):not(.pd-rg *),summary){font-size:17px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-lab,.lb-row2 label,.lb-row2b label,.lb-row3 label,.cf-row2 label,.cf-row3 label,.lb-steps b,.cf-steps b){font-size:16px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-note,.lt-note li,.lt-msg:not(#tcWrap *),.lt-btn.sm,.ls-tip,.cap,.pb-tips,.pb-tips li,.help,.opt .d,.cap){font-size:15px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lb-sum small{font-size:14px!important}
+.lb-snav .lt-btn,.cf-snav .lt-btn{white-space:nowrap}
+}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAVsAA8AAAAACEwAAAUUAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBIBEIColMiDsBNgIkAxQLDgAEIAU4ByAXJBgOG6gGUZTs0TrEx2rVJx4PyOC/TZu3LLZAVCFJTaOGVMBDxIgJMYMTqBh1EeRUP+9KTzT+h66pP8vmUSTybECR97lZtmUAl8gEu/11QTBgnboxr8UBLZ7N72YBfQEEAIMoxIBI5coi8EADwP8AAIBmwshKsAF2InsTQGLOHSwPmqgAoS+bIixCGdUGNQo28LBRodEokCcW/c81/ycEGpV4ZSAAD1yzoRh8EBDwBEBQaRSooeaWfpQEBZbso8hKgLoKAKABB5YAQZEiRAUsMDwaU3/hgQcKEIvGUP/5/g96v/R+TMhbEBhdCKYSMJts76ggzDEUFSzmf74qoEC8T1QBGuTdQWu4IgH5H0wU4DygRwKQzQD1mD4aNkkEPgQioTAgMFB9/jSNUNqmxAqnjGboAJr3DMzgRqvdI3C4XLA5mSXuEpsLxzzE7oYx54j9epZehe2a50YnyZ9e4nZZd48TxLjLuMQ9hHnCm2+pSm+7jSUjV7bS6ZY6Q+3IqUnHiqwOjycwVmS84tExZ175izsl6XR2t8yWT7QaW04SC9Lbq0t0RUfQWDS0LAcbKaoI1ji5x2odsRAR6og/hqHXMnKLWzr/ksMkChIgd7K6wwXYbglqDjJ1jhvk3Yrr2fYdkRUe+sSSHSeOjNntjvHf5pKQ4+dOSYwh841lm7aBtjkZxmgp+T7TXgkEFdYygeMNYSUvA7dUuPEgU3o4QrjETcjM/pINB4hm8OqXUSPW8oAK2zWBaMsVgcBxKVzkuEFIQElguV+5ywV/u7u4rEzg2Bdcvv01M7LkMLEfETgOwXZwON5fYulIF3+fYqjvmplanpPSnKuv7VIYh+bPqM5TlqeOTZUm5iorE8enS6fGtUUNxUQNRke16D+1sO6n8l7fRNMZhbyqvfjI2oZq4zztrBWmuvoDexqrNAP3rSNPhgdMZw42mfsvWswv7OOPjbtgPGGON4sLx0/0Du2dGBpYIAv6tjXsR+UYb3ChVR5cEp8pm60J48rEpt2N9QfqTLNWzNUWV61rKD7SXqWQm84k9vqWaZrN8ScuGMcdG283v7hk6es40GQ6MzA8/OSBdfC/ey81YbLZmfHBJfJAVlSSIeJ7WWBB6MS9Zy/6Ji7pabO1brmqHCoYbz44br5pcH6xorZLn5vSXJGTMrO+a4Y+KV06PlFZmZuYKh2bqixHuAGcX0x5SLuUu4q097X3ftXt1Cl2/W4cBjppFu1p0u7UZuCtyyzAC29KlkzzlfpJpKYaaULcyziSYTBkNEAqnOBolPhJfe2/Ry+KulKiyYnaCN5sJnhZ03t7g+T1ulx12uUv1HsK8n3K7Ad6hEVF4eJcu7d51LluM8VM29C0LJhRd3aqFdJvWm3ogQJP0qgm/T/JVDFFXwMBJtjwvfiw+OeK/IrWWqr/M+RoyJ/60kJCxc+xl8Vhq+8W+HkXvHqVsPpz9qj8SmDR7eOxteKn4tJChh4PZRJLS66iU6TR8zZKWZ+LDL63h+j3/e8JZ234fHCz13/63a7hZ7sTWHOjQ56GhDy7Qp/v+UzzDef25duZebtvW27DqARPs8jihvJspck3C/GOJ+ABAD53JTfj9gTh/3eUH8t5CoAHKtD+p/UwYwlUwh/Gg6nQrJ/QAhtRMY+KIHwQOQdnIRpBIIcoxIAFQvNBwQeAcQIIdZsejWjGAMyoRS9KEmhVfwv6iTYzSn+Guegjfks2jSY0PwGkkDBjqVLuy0onNAA=) format('woff2');unicode-range:U+2702,U+1f4cb,U+1f5a8}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAUMAA8AAAAACYAAAAS0AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKjEyLJAE2AiQDDAsIAAQgBTgHIBckGAgbzwfILgpjY1b4N0alwyLyIo1vqw6DU/6Xznx/JdPaxwCyfCEEXbBMKoQOECQ52HGdSWeYf90MamaIaALe8CFV83Cq/vYbddJik88DoLWco1T9n2Om22j9995sQNFghQ0+sFFFYqVlkgxw1ldiCQAHQPdUFXDI2ItY6t9fAAHgiEYsqLlVjeDMEAHA6wUAACIX6QAMgKHIcAig2PCO4MQM5mPzMzASiMVIaEO/GXi1rU+nwNV7/LxeE48NKND0UydlxUBDvPGwgEAwk4HggWiwlTMrWvB32QSMMDrA9lu6+IAFR3JnabZsZJEFcLWyxS9bxSWttL4IUFmbDf3piK1sQx/RgUD/tumWIgS6luCAWBwwSqKZPc5ciIkiKMnD3m6W+mw5x6s+GXWdU0CZ4or+ljY7zXxNej2sqtikvbGOXi17fb+IyPKRLuIkSJh5CC6fwQ+9o806rNvlN5KmYZP6misKd9VTd+pzVTOYfF+drDxUi6fnzjZsWq8oU17iN390ze+73XdZHX8jfxt/oRkhL3h2t+5zaWecdZOFfKbVyKvSCqz5sh7VvCPtYLcuV7NTn5mt6vhL3U2KoW4QZ8WdkUTJtlWFhQ9dEomSZyZfGx1XXyQ+M1VoGK2+ZuOda1PNpjhgBsAVGTYh5vW1ULC2Kcy3rGc0rqMhptXVMhaMrKygB9u9YlnpfAen/eiBIemxqpY/e8Xed2nslU8WGmL+AN7ovfIBrWGl515wQn0u07/HGtTi5CxOOZyIwlSyRWtJ2QIXliqi+b3nQEOEiOwXpEhsD1T4DcbaNk+XQVmxaOw5OC6DAEWea9SDT4NkrXZSYUewoi1QmRQYKKZILkM1M8poSj3G0oTnAioVha2JRXbO5vBl1rR8f+SP09J3rmG8XvauczAuKTZFR6YPNIozZWRwxyZNyvihjMnUtCM5GUtOsd5TECklZfIklpJsXeWL2Ce3bRORImbr/BsJXwfWGgmqwn5PuoJN7qRW5aMJJakmyEnfWl/dTf09XEBMFacS6Yt8mNzfUibRdZaEyWf3pFp4LaGalAAvYeq+1ryhRdbfhwudXZMbD2IARCDlajZSUe6Sby/V2CUrUEntzh1BPy7ws6jky6A7Ji4mxrPI16+4vtiHCRzQV8B4AlXZYKMf1ZfDLzEptlsD2yJhV3hofOeV0LAMYYkvTEiE8v+wyhU60VDp9SdDmAzhiG/KsL2Ej47qNit8VnZkVzGSM2l+LWIh6kqfF8juLNf2vfm7/DpC+tsBYt36rsPvxF9WcV2tl3dt8Y9BF250+j2/tENq17r4roq6tmde2d5vZt49WEwSrNQS1BnT5c+tE1bpOTDps297cECRHztY5ijyCQxWFOdTgfvWywPcYAivhEMDfBrkacRa1Rc/x/WcJjOjBbIgBF6rOD/CaL+SsdRT32KMl/7qFDJrgoMDABAAgXaX3Ez8MdGP+99sNQMAvmslM61X8EWeC+YnRg8AM9gF/X/JzdM30FR0yIy4URD+YBawqRcoMDuSLw5R3QyxEECipYn7AlaGAJt1axDTMRPLMQ+TsQQyWGZbtbOwDAIQKxW/YStC5K+jSvhAoiUZZKbFGuYwPccHAAA=) format('woff2');unicode-range:U+1f384}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAMoAA8AAAAABSAAAALOAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoNMgzoBNgIkAxALCgAEIAU4ByAXJBgKG/8DUZQNxgKKnwnZHOJ6LmliLaoojF/Na/dsBE/7pfP2b4DBpxIILZFiC+xiS0JV1lZIIPRJ7d1Au/drc81gb9AJ8q3eyBuAkxFGfyL+iwlw6qb21iKLLaBJY+oGHFusCynuwiictMWWYCDBv7t6kQttu+jTXORoAYFa/QbFytUbd6qWoQzItW0xq4KKmYpbxKDVFG8dTq31TRUpikgGXwAneLVOa7ZsWWPpMGe56mSpnqqTMY8AtTyG1QihWqBdoF86f+TomYCkQJJilvQQZBQYJ9SN4EPSk1BLu2walbKQhhtKTWWIfp2POSHQevgCfJHkHBZ4qYkgibmrgntGlBsAXK1GDe7hF3sgS81kY31912D5wfwsj36PkOQ5CJeeEYHEHSf2QIFlXWIjJMgYCCQ0WzuB+G0ESiLeSwSMUfaeOB6NHoNlJzB2BDzkFGo+ZdTIEIRj9yJYRtIXhN7iwP48BO0RIu8hFMcDcBIso2gU9QBjd8QZEJcIQhf0sQeIIxglaOh6NAJhpAFqAxSQSa4OKJvnP6v1lc8lqxXPPygdzpKvhTZlHNqyXQVmtpSFvNQ5vXUu1fgd+c8/ikePtNgHPuUGYnZGduqvyXrOLil6p+qikm4XZawkrKIioqSkEq7yDyVlIBVI5OTC5mWxtpyH0j+FcnKuBRek9tbNVexiY2fd3pUqLkycespDpD/7Rd2zNEBpE+nixuoDae8COzIOvLY8ofb2ETFYuJZMzuQ+X/FIC1Peyn4SE90fKsPk4gNzMgORnCzXM2nkvQ1dnPQNXJwNgQ305ordBb3FfxOBQBE3748lDEY2LfxfXVcNPr82PDK1jAeloeqsykeolkDwy2rtdAaOybJqQcjFP0dx2XcEsntqQKApGVSIXCNpRHxrUK/RdocccdZJ+5yyxyHHHHHUGQWQP7mMQjQ/TC5HrhkX3qidTnurnnU9MgAAAA==) format('woff2');unicode-range:U+1f385}</style><!--/hj-emfont--></head><body>
 <main>
 <section id="crPick">
@@ -4682,4 +4697,39 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* '만든 사람' 줄이 없는 쪽: 목록으로 가는 단추 안에 */
   setTimeout(function(){if(D.querySelector('img.hj-lgt'))return;var A=[].filter.call(D.querySelectorAll('a[href$="index.html"]'),function(a){return a.offsetWidth>30})[0];if(A){A.insertBefore(im('hj-lgt'),A.firstChild);mo.disconnect()}},2500)}
 })();
-</script><!--/hj-cicons--></body></html>
+</script><!--/hj-cicons--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
+(function(){
+ var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
+ function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
+ function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
+ function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
+ function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
+ function set(e,p,v){e.style.setProperty(p,v,'important')}
+ function keep(){
+  if(D.hidden||matchMedia('print').matches)return;
+  if(css&&!css.isConnected)D.head.appendChild(css);
+  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
+  L=L.filter(function(r){var e=r.e,p=r.p;
+   if(!p.isConnected)return false;
+   if(!e.isConnected||e.parentNode!==p){
+    if(e.isConnected||p.querySelector(Q))return false;
+    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
+    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
+    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
+   if(!vis(p)&&!own(e))return true;
+   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
+   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
+   if(vis(e))return true;
+   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
+   if(!own(e)&&r.k!==key(e))return true;
+   r.f=(r.f||0)+1;e.hidden=false;
+   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
+   set(e,'visibility','visible');set(e,'opacity','1');
+   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
+   return true});
+  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
+   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
+   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
+ var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
+ setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
+})();</script><!--/hj-keep--></body></html>
