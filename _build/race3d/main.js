@@ -1,13 +1,14 @@
 /* 연산 자동차 경주 — 경주 진행과 화면 */
 (function () {
   'use strict';
-  var $ = function (i) { return document.getElementById(i) }, app = $('app'), KEY = 'hj-race-v1', DB = { g: 3, u: {}, pace: 'm', riv: 'm', kind: 'sport', col: 0, star: 0, best: {} };
+  var $ = function (i) { return document.getElementById(i) }, app = $('app'), KEY = 'hj-race-v1', DB = { g: 3, u: {}, pace: 'm', riv: 'm', track: 'beach', kind: 'sport', col: 0, star: 0, best: {} };
   try { Object.assign(DB, JSON.parse(localStorage.getItem(KEY) || '{}')) } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)) } catch (e) {} }
   var h = /^#g([3-6])$/.exec(location.hash); if (h) DB.g = +h[1];
   var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   var COL = [['#D8342A', '빨강'], ['#1F6FC4', '파랑'], ['#F2B01E', '노랑'], ['#1E9A6B', '초록'], ['#7B4BC0', '보라', 5], ['#F07FA8', '분홍', 5]], KIND = [['sport', '경주차', 0], ['mini', '꼬마차', 3], ['truck', '짐차', 9]];
   var PACE = [['l', '넉넉히', 1.5], ['m', '보통', 1], ['s', '빠르게', .72]], RIV = [['e', '느긋하게', [.98, .92, .86]], ['m', '보통', [1.1, 1.03, .95]], ['h', '빠르게', [1.32, 1.2, 1.08]], ['g', '내 기록']];
+  var TRK = [['beach', '바닷가'], ['snow', '눈 덮인 산'], ['city', '밤 도시']];
   var STAR = function (on) { return '<svg viewBox="0 0 24 24" class="' + (on ? '' : 'off') + '" aria-hidden="true"><path fill="#F2A71B" d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.4 7.1L12 17.7l-6.4 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>' };
   function fit(e) { e.style.fontSize = ''; var k = 0, f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && k++ < 12) e.style.fontSize = (f *= .94) + 'px' }   // 긴 식은 칸에 맞게
   function unit() { var L = RQ.units[DB.g]; return L.filter(function (u) { return u.id === DB.u[DB.g] })[0] || L[0] }
@@ -18,7 +19,7 @@
     var u = unit(), b = DB.best[rkey()];
     btns($('gr'), [3, 4, 5, 6].map(function (g) { return [g, g + '학년'] }), DB.g, function (v) { DB.g = +v; save(); draw() });
     btns($('un'), RQ.units[DB.g].map(function (q) { return [q.id, '<small>' + (q.sem ? q.sem.replace(/(\d)학기 (\d)단원/g, '$1-$2').split(' ')[0] : '') + '</small>' + q.nm] }), u.id, function (v) { DB.u[DB.g] = v; save(); draw() });
-    btns($('pace'), PACE, DB.pace, function (v) { DB.pace = v; save(); draw() }); btns($('riv'), RIV, DB.riv, function (v) { DB.riv = v; save(); draw() });
+    btns($('trk'), TRK, DB.track, function (v) { DB.track = v; save(); draw(); RW.build(500, v) }); btns($('pace'), PACE, DB.pace, function (v) { DB.pace = v; save(); draw() }); btns($('riv'), RIV, DB.riv, function (v) { DB.riv = v; save(); draw() });
     $('rec').textContent = b ? '이 단원 최고 기록 ' + tm(b.t) : DB.riv === 'g' ? '아직 기록이 없어서 처음에는 혼자 달려요' : '문제 ' + plan(u).n + '개, 약 ' + Math.max(1, Math.round(plan(u).t * 1.05 / 60)) + '분';
     $('kinds').innerHTML = KIND.map(function (k) { return '<button type="button" data-k="' + k[0] + '" aria-pressed="' + (k[0] === DB.kind) + '"' + (DB.star < k[2] ? ' aria-disabled="true"' : '') + '>' + k[1] + '</button>' }).join('');
     $('cols').innerHTML = COL.map(function (c, i) { return DB.star < (c[2] || 0) ? '' : '<button type="button" data-c="' + i + '" style="--c:' + c[0] + '" aria-label="' + c[1] + '" aria-pressed="' + (i === DB.col) + '"></button>' }).join('');
@@ -35,12 +36,12 @@
     RS.on(); var u = unit(), pl = plan(u), qs = RQ.make(u.k, pl.n, Math.random), sum = qs.reduce(function (a, q) { return a + q.sec }, 0), s = 70, gs = [];
     if (S) S.cars.forEach(function (c) { if (c !== S.me) RW.remove(c.o) });
     qs.forEach(function (q) { s += CR * (pl.n * pl.q * (.5 / pl.n + .5 * q.sec / sum) + 2.6); gs.push(s) });
-    var len = s + 150; RW.build(len);
+    var len = s + 150; RW.build(len, DB.track);
     S = { qs: qs, gs: gs, len: len, i: -1, t: 0, st: 'count', c: 3.7, cd: 4, wrong: [], right: 0, key: rkey(), log: [], cars: [], gate: null, fb: 0, shake: 0 };
     S.me = { o: me, s: -9, v: 0, lane: 0, lat: 0, me: 1, c: COL[DB.col][0], turbo: 0, slow: 0, boost: false, yaw: 0 }; S.cars.push(S.me);
     if (DB.riv === 'g') { var b = DB.best[S.key]; if (b) { var o = RW.car(b.kind || 'sport', '#EAF4FF'); o.userData.mats.forEach(function (m) { m.transparent = true; m.opacity = .42; m.depthWrite = true }); o.traverse(function (x) { x.castShadow = false }); S.cars.push({ o: o, s: -9, v: 0, lane: 1, lat: RW.LANE * .5, ghost: b, c: '#EAF4FF', turbo: 0 }) } }
     else { var m = RIV.filter(function (q) { return q[0] === DB.riv })[0][2], cs = COL.slice(0, 4).filter(function (c, i) { return i !== DB.col }), ks = ['sport', 'mini', 'truck'], pos = [[0, 1], [-1, -3.5], [1, -3.5]]; m.forEach(function (k, i) { S.cars.push({ o: RW.car(ks[i], cs[i][0]), s: pos[i][1], v: 0, lane: pos[i][0], lat: pos[i][0] * RW.LANE, k: k, ph: i * 2.1, c: cs[i][0], turbo: 0, nx: 0, yaw: 0 }) }) }
-    app.className = 'race'; $('hud').hidden = false; $('res').hidden = true; $('pau').hidden = true; $('bPause').hidden = $('bQuit').hidden = false; $('qb').hidden = true; $('bst').disabled = true; $('bst').classList.remove('on'); paused = false; $('pop').hidden = true;
+    app.className = 'race ' + DB.track; $('hud').hidden = false; $('res').hidden = true; $('pau').hidden = true; $('bPause').hidden = $('bQuit').hidden = false; $('qb').hidden = true; $('bst').disabled = true; $('bst').classList.remove('on'); paused = false; $('pop').hidden = true;
     $('map').innerHTML = gs.map(function (g) { return '<u style="bottom:' + g / len * 100 + '%"></u>' }).join('') + S.cars.map(function (c, i) { return '<i data-i="' + i + '"' + (c.me ? ' class="me"' : '') + ' style="--c:' + c.c + '"></i>' }).join('');
     S.dots = [].slice.call($('map').querySelectorAll('i')); camK = 0; RS.play(); if (document.activeElement) document.activeElement.blur();
   }
@@ -115,7 +116,7 @@
     var Q = $('rbx').querySelector('.q'); if (Q) setTimeout(function () { fit(Q) }, 0);
   }
   $('rbx').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'again') return start(); if (b.dataset.a === 'home') return home(); var q = S.rv[0], k = +b.dataset.r; if (b.disabled) return; if (k === q.ok) { b.className += ' ok'; RS.ok(); [].forEach.call(b.parentNode.children, function (x) { x.disabled = true }); setTimeout(function () { S.rv.shift(); paint() }, 900) } else { b.className += ' no'; b.disabled = true; RS.no() } };
-  function home() { RS.stop(); if (S) { S.cars.forEach(function (c) { if (!c.me) RW.remove(c.o) }); S = null; RW.build(500) } app.className = 'home'; ['hud', 'res', 'pau', 'bPause', 'bQuit'].forEach(function (i) { $(i).hidden = true }); $('fx').classList.remove('on'); paused = false; draw() }
+  function home() { RS.stop(); if (S) { S.cars.forEach(function (c) { if (!c.me) RW.remove(c.o) }); S = null; RW.build(500, DB.track) } app.className = 'home'; ['hud', 'res', 'pau', 'bPause', 'bQuit'].forEach(function (i) { $(i).hidden = true }); $('fx').classList.remove('on'); paused = false; draw() }
   function pause(on) { if (!S || (S.st !== 'run' && S.st !== 'count')) return; paused = on; $('pau').hidden = !on; if (on) { RS.stop(); $('bRes').focus() } else { RS.play(); document.activeElement && document.activeElement.blur() } }
 
   $('bGo').onclick = start; $('bPause').onclick = function () { pause(true) }; $('bRes').onclick = function () { pause(false) }; $('bQuit').onclick = $('bQuit2').onclick = home;
@@ -142,7 +143,7 @@
   }
   draw();
   (document.fonts && document.fonts.load ? Promise.race([document.fonts.load('400 40px RaceNum', '출발결승0123456789'), new Promise(function (r) { setTimeout(r, 2500) })]) : Promise.resolve()).then(function () {
-    try { RW.init($('cv')); RW.build(500); mkMe(); requestAnimationFrame(function (t) { last = t; loop(t) }) } catch (e) { $('rec').textContent = '이 기기에서는 3D 화면을 열 수 없어요'; $('bGo').disabled = true; console.error(e) }
+    try { RW.init($('cv')); RW.build(500, DB.track); mkMe(); requestAnimationFrame(function (t) { last = t; loop(t) }) } catch (e) { $('rec').textContent = '이 기기에서는 3D 화면을 열 수 없어요'; $('bGo').disabled = true; console.error(e) }
   });
   window.RT = { S: function () { return S }, tick: tickOnce, lane: lane, boost: boost, DB: DB, start: start, draw: draw, fit: fit };
 })();
