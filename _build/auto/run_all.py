@@ -260,6 +260,7 @@ def main():
         run('.', '_build/project/apply.py')    # 3-1 사회 프로젝트 판
         run('.', '_build/theme/apply_theme.py')          # 메뉴 먼저(오늘의 교실 산책처럼 새로 빌드한 메뉴에 표시가 붙어야 덮개가 건너뜀)
         run('.', '_build/theme/apply_content_theme.py')
+        run('.', '_build/logo/logo.py')          # 덮개를 입히지 않는 자체 디자인 쪽에 선생님 로고
 
     # A. 올라온 HTML 그대로 넣기·덮개 → 이것이 '지금 HTML'
     inject()
