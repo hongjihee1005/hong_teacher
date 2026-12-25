@@ -1,4 +1,5 @@
 /* 우리 마을 가게 놀이: 가게·물건과 손님(문제) 만들기. 화면과 떨어져 있어 test.mjs로 따로 검사함 */
+import { deep } from './deep.js';
 export const SHOPS = {
   fruit: { nm: '과일 가게', c: 0xe5534b, goods: { apple: ['사과', '개'], tang: ['귤', '개'], banana: ['바나나', '송이'], pear: ['배', '개'], berry: ['딸기', '개'], melon: ['수박', '통'], grape: ['포도', '송이'], peach: ['복숭아', '개'] } },
   bread: { nm: '빵집', c: 0xf0a33a, goods: { toast: ['식빵', '개'], donut: ['도넛', '개'], cup: ['컵케이크', '개'], cookie: ['쿠키', '개'], baguette: ['바게트', '개'], cream: ['크림빵', '개'], cake: ['조각 케이크', '개'], lolly: ['막대 사탕', '개'] } },
@@ -73,5 +74,5 @@ export function maker(rand = Math.random) {
   const seq = (x, y) => `${x} 다음부터 세면 ${Array.from({ length: y }, (_, i) => x + 1 + i).join(', ')}${ye(x + y)}.`, back = (x, y) => `${x}에서 거꾸로 세면 ${Array.from({ length: y }, (_, i) => x - 1 - i).join(', ')}${ye(x - y)}.`;
   const ye = n => jong2(n) ? '이에요' : '예요', jong2 = n => /[013678]$/.test(String(n)), jo2 = n => n + (jong2(n) ? '을' : '를');
   const cnt = (g, z) => { const o = {}; g.forEach(c => o[c] = (o[c] || 0) + 1); return Object.keys(o).sort((a, b) => b - a).map(c => `${c}원 ${o[c]}개`).join(', ') + ` → ${z}원` };
-  return { prices, customer, R, pick };
+  return { prices, customer, hard: deep({ R, pick, some, SHOPS, won, N, kg, dec, jo, split }), R, pick };
 }
