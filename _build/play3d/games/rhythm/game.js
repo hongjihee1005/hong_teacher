@@ -85,5 +85,5 @@
   K.on.tap = function () { if (!BD) return; var h = K.hit(ani); if (h) toggle(ani.indexOf(h.top)) };
   K.on.key = function (e) { if (!S && !EC || e.repeat) return; var c = e.code; if (c === 'KeyF' || c === 'ArrowLeft') hit(1); else if (c === 'KeyJ' || c === 'ArrowRight') hit(2); else if (c === 'Space') { e.preventDefault(); hit(3) } };
   K.start({ fov: 38, quit: home, init: function () { wood = K.grp(); stage = K.grp(); notesG = K.grp(); K.scene.add(wood, stage, notesG); K.sky({ sky: ['#0E1E4A', '#1D3F78', '#3F6E9A', '#8FA8B0'], fog: ['#2F5C80', 9, 42], hemi: ['#BFD4FF', '#4A6A5A', 1.5], sun: ['#FFE2B4', 2.1, [-5, 9, 8]], area: 10 }); forest(); home() } });
-  window.GAME = { open: open, home: home, pick: pick, hit: hit, st: db, n: 8, get S() { return S }, get N() { return N }, get t() { return t }, play: function (off) { K.frame(function () { if (S && !S.end && !S.auto) N.forEach(function (n) { if (!n.r && n.t - t < (off || .02) && n.t - t > -.2) hit(n.w) }) }) } }
+  window.GAME = { echo: echo, ehit: ehit, make: make, band: band, get EC() { return EC }, open: open, home: home, pick: pick, hit: hit, st: db, n: 8, get S() { return S }, get N() { return N }, get t() { return t }, play: function (off) { K.frame(function () { if (S && !S.end && !S.auto) N.forEach(function (n) { if (!n.r && n.t - t < (off || .02) && n.t - t > -.2) hit(n.w) }) }) } }
 })();
