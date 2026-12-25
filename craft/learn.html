@@ -28,16 +28,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cr-gcard .cr-done{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
 .cr-rec{align-self:flex-start;padding:2px 9px;border-radius:6px;background:var(--acc);color:#fff;font-weight:800;font-size:14px;line-height:1.5;white-space:nowrap}
 .cr-gt{font-size:14px;font-weight:700;line-height:1.4;color:var(--ink)}
-.cr-gm{font-size:13px;color:var(--soft);line-height:1.3}
+.cr-gm{font-size:14px;color:var(--soft);line-height:1.3}
 @media (max-width:1000px){.cr-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:520px){.cr-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-dsg{padding:12px 10px 14px;border-radius:16px}.cr-gt{font-size:13.5px}}
+@media (max-width:520px){.cr-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-dsg{padding:12px 10px 14px;border-radius:16px}.cr-gt{font-size:14px}}
 .cr-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px}
 .cr-card:hover,.cr-card:focus-visible{border-color:var(--acc);outline:0}
 .cr-card .cr-done{width:100%;height:auto;border-radius:12px;display:block}
 .cr-card b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.25}
 .cr-card small{color:var(--soft);font-size:15px}
 .cr-chips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0;padding:0;list-style:none}
-.cr-chips li{font-size:13.5px;line-height:1.3;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--ink)}
+.cr-chips li{font-size:14px;line-height:1.3;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--acc) 12%,var(--paper));color:var(--ink)}
 .cr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
 .cr-bar h2{flex:1 1 auto;margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.2}
 .cr-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:16px}
@@ -125,9 +125,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lg-card{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:8px 8px 12px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer}
 .lg-card:hover,.lg-card:focus-visible{border-color:var(--acc);outline:0;box-shadow:0 8px 18px -12px color-mix(in srgb,var(--acc) 80%,transparent)}
 .lg-card img{width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;display:block;border-radius:8px;border:1px solid var(--line);background:#fff}
-.lg-card b{font-size:16.5px;line-height:1.35}
-.lg-card small{font-size:13.5px;color:var(--soft);line-height:1.35}
-.lg-tag{align-self:flex-start;padding:2px 9px;border-radius:6px;color:#fff;font-weight:800;font-size:13.5px;line-height:1.5}
+.lg-card b{font-size:17px;line-height:1.35}
+.lg-card small{font-size:14px;color:var(--soft);line-height:1.35}
+.lg-tag{align-self:flex-start;padding:2px 9px;border-radius:6px;color:#fff;font-weight:800;font-size:14px;line-height:1.5}
 .lg-img{display:block;width:100%;height:auto;background:#fff}
 .lg-pgh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;background:var(--paper)}
 .lg-pgh button{min-height:34px;padding:4px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);font-weight:700;font-size:14px}
@@ -2605,6 +2605,21 @@ html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hs
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools{display:flex!important;flex-wrap:wrap;gap:8px}
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>*{flex:0 0 auto}
 html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{flex:1 1 auto;min-width:0}
+}
+
+/* 도구 화면 글자 크기 통일(2026-12-25 선생님 요청 '도구 화면 글자 크기도 통일하기') — apply_content_theme.py가 교실 도구·업무 도구 쪽에만 덮개 끝에 붙임.
+   단계(메뉴 화면과 같음): 쪽 제목 32 · 소개 15.5 · 묶음 제목 22 · 작은 묶음·고르기 탭 18 · 단추·입력 칸·고르는 것 이름 17 · 칸 이름표 16 · 설명 15 · 작은 글 14.
+   새 도구도 이 크기만 쓸 것. 종이 미리 보기(상장·이름표·서명 표)와 그림판 위 단추는 건드리지 않음 */
+@media screen{
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(main>h1,main>section>h1,header>div>h1){font-size:clamp(26px,2.6vw,32px)!important;line-height:1.3!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(main>p.sub,main>section>p.sub,header>div>h1+p){font-size:15.5px!important;line-height:1.6!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-card h2:not(.ls-alth),.lt-card>h2,.ls-hhead h2,.pb-hd h2,.cr-dhead h2,.sg-lh h2,.sg-tph,#body>h2,.panel h2){font-size:clamp(19px,1.75vw,22px)!important;line-height:1.35!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.ls-alth,.lb-view .lt-card h2,.cf-view .lt-card h2,#pvInfo,.side>h3,.pd-tab,.tr-tabs button,.ls-other a,.ls-other b){font-size:clamp(16px,1.35vw,18px)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-btn:not(.sm):not(.sg-big):not(.sg-bigbtn):not(.sg-dfbig):not(.sg-dfgo),.btn,.ls-tt b,.lb-kinds button b,.cf-kinds button b,.opt .t:not(.big),.lt-lab+.lt-in,.lt-in:not(.lb-pgrid *):not(td *):not(#tcWrap *):not(.pd-pick *):not(.pd-rg *),summary){font-size:17px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-lab,.lb-row2 label,.lb-row2b label,.lb-row3 label,.cf-row2 label,.cf-row3 label,.lb-steps b,.cf-steps b){font-size:16px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-note,.lt-note li,.lt-msg:not(#tcWrap *),.lt-btn.sm,.ls-tip,.cap,.pb-tips,.pb-tips li,.help,.opt .d,.cap){font-size:15px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lb-sum small{font-size:14px!important}
+.lb-snav .lt-btn,.cf-snav .lt-btn{white-space:nowrap}
 }
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAHYAA8AAAAAA3gAAAGCAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBEEQgKYHcBNgIkAxALCgAEIAU4ByAXJBgKG4ACAK4GbGMq9A2w1HGxDHmUi5Af0HHUTeLh+bF35773JmbNrK5tQBRv5hnqiKqhaYiE6FbpjPr/wDwHxroEKEJ6fJGAZoNVcz4MHeY/bM3TA21LE40kxAJpEQV2OFiK3/F8oIPf4EBy3aFF1zQRk3RAoNGwUbG+VfcBQoEqQGkciJtqqFmpeUSMapC/qFJnc1tNihxJuIHG692+bbslAfS4SlvduUozdediEwHUnQMY1yCEeoFugWHpwsnmACHJSFLcJL0ACRndskC3YhH16iXGWybuVlSpH/zZ/D2D/wSAEFUaQQH1SBjEDKAAILU3Hr/8OX4XvzT9rnzybnxs/HJbOnkCas3HHu8uTTkA+7KexvxoA/yhhAewz2tJyitZTEU9TftAIMel87c9aPV/fVM9+PWpOhfBUnlOqn0JUC+B4JXeOOmAKFW9xkr+q6HORqAY3NKJWTIqi9IgaWV+a9Cs1S6l2mmQ2kRKrVrjAAPlpz9U0X6vJHI0TqYDdW8ZgQAAAA==) format('woff2');unicode-range:U+2194}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAUsAA8AAAAACDAAAATVAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBGBEICok4iAEBNgIkAxQLDgAEIAU4ByAXJBgOG2YGCI7UUC08W/aAZ/28NFXSLlktwFOXrA5i9iM9qGeo2w+hB8f/0DX1zz5WaYVr5IGNIts2qxAqlA7a7GxRrAPQKehmRSwwv/cCEAAOYYgAGUurm6EACwDvAQAAywXRAkgBaYZ0JUAR/QqJC/0ZH5WnlCEJMQkVgTIgKbCwrK6uDB016vfyoe9UQEDJzQcBdMiHqmqgBIGgYAJ+rWFgJgwYOJZAEwwkNMbQAuk8811+YJuEATNbtXaQZkrA0VnEbpKBBYHRqN95vgf66q/d9D8IBa4CqRp2KWqsURDpnacEGJD7tiQgAbk/kwRY0NMd+wEpCPQeHABA9hZBGEDTk0wCOJWFNJRQgGchRKoMcp3Om1V5pURzrA+r4FQsO6qtbZJAavQmb0yc+YRJvVuox8zeRWR38bzjMpV2OAHxIv/FHVxvx3myn+Nmn4F4tk0g02qytye37IW4IWhSpovsm0IEGnObd+RNcjohPmmeOJr6pDX3G3elc+VGGe9tapE6c06zMLt18CWyrw7sZWlrrWvBxCtnIDp5hytnDDoUjjzpN8Z1efUlbvYRw8iVayE+EcYIIye1C69pA/MeTJLO24fOcnF5H6l9fajN5eJ50/r9u2M2tUd4r3VqecfRg9oW3uFsscBWVi7kuBbBxM1uN4kPed7WZuEtj0liP8dxQHiqFTu46K4QlfMT/X7MtHw7rJ3c+0HYpDarj008y6tXn+Z5x8lgteM8kY/J1+pldTrhbW9vtVh4x1Z/67pH3KTZu8i+m3fshLhjot5bK9QtwU2Q/dujI/Sq6o3N9dfqr/7XsKGhbOPzlp2tgbaqN/ev31Cfj//3Wmpzz07K0qZ5Gr20xh49jQbdAx3lNzXl1zbydsO2Wetl9LQ/D58ZVoLwnxq2Aq2d5pduGl5k1jf5h/kYhzTE782LfPdnUaP2iL5TfYi4qculyuIvreUpKcuKffyrYhq6lhdVdOuiaVgU1dS5OGTGns8GvfD2X1q6aeijEu2XwySIBLX/QrVgQOCTUSfKBmV0MpqKhWNmo1guJpcs6C6U8Tpl+bZ/xbINv03+OHHLxqJqvIh7b4jtqMkMNypyig582jR+zfhVRZ3EHyeWysv7XDRVR5WVxei76L0s1pNV43oERnuUSBb/NSWlM5M4Jm5En+/ie5R6xBd2lolBuuED0jp++NtQS1bHaL2fXht4D6mGw5dCUcX5z+3/wRa/0j4NHWpzT31Vu7lzJw+LffsoVXNzsKaD3b3z1nZAtJgWXdB/rj9XO3x4bZnxu0EiGlvZcFBdTdL7pB62lMaeoLYes6YfNbs0v9o62UK7ufFlwJ6Al41mDsH2a+QpTdCiK5293NMfPjQs+lIa1akrMPPSvshemjsacxfuTi6QyzDzvG24uq7xeKFR8qW6yfPSBPZD76uqyuVfbha7vdOvjJh4d5NBMiU84E5AwN0S+fLKX9R9J7t06lJBx02XhEsAABAACc2K++X2Hz08C58qeAUA4Etn1oB+9qt3e5TJsjsAFGBuG/+WXi4WQvGqlwKFBCv5BQOhh1EmhE9KkFiGDeD7EOgmBhGQgFglGHgAsxwBKr2sEf0wAOMwFL0wGiZiG6RjAzEWtqNQy36BKYiQ13drRCyxSgOomLhYxix/4HFiAQ==) format('woff2');unicode-range:U+1f4cb,U+1f4da,U+1f5a8}</style><!--/hj-emfont--></head><body>
 <main>

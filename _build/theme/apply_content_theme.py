@@ -13,6 +13,9 @@ CSS = (pathlib.Path(__file__).with_name('content.css')).read_text(encoding='utf-
 # 수업 스튜디오 껍데기 v4(2026-10-27): 덮개 뒤에 붙여 덮개보다 우선
 CSS += '\n' + (pathlib.Path(__file__).with_name('shell.css')).read_text(encoding='utf-8')
 BLOCK = f'<!--hj-ctheme--><style id="hj-ctheme">{CSS}</style><!--/hj-ctheme-->'
+# 교실 도구·업무 도구 쪽의 글자 크기(2026-12-25): 이 쪽들에만 덮개 끝에 붙임
+TOOLCSS = (pathlib.Path(__file__).with_name('tools.css')).read_text(encoding='utf-8')
+TOOLS = ('lesson-tools/', 'pdf/', 'sign/', 'qr/', 'shorturl/', 'label/', 'cert/', 'craft/', 'project/stamp/', 'work/disease-code/', 'work/training/')
 JS = (pathlib.Path(__file__).with_name('content.js')).read_text(encoding='utf-8')
 # 이모지 자리 선 아이콘(content.js hj-eicons): 메뉴 icons.js의 길 가운데 지도에 쓰인 것만 넣음(2026-10-27)
 import emfont as _emfont  # 이모지 한 가지 색 글꼴을 쪽마다 잘라 넣음
@@ -104,6 +107,7 @@ def apply(f):
     lst = list_of(f)
     if lst: meta += '<meta name="hj-list" content="' + _html.escape(_json.dumps(lst, ensure_ascii=False), quote=True) + '">'
     blk = BLOCK.replace('<!--/hj-ctheme-->', meta + '<!--/hj-ctheme-->')
+    if f.resolve().relative_to(ROOT).as_posix().startswith(TOOLS): blk = blk.replace('</style>', '\n' + TOOLCSS + '</style>', 1)
     # 이모지 글꼴: 덮개를 걷은 본문에 쓰인 글자만(글꼴 도구가 없는 곳에서는 있던 블록을 그대로 둠)
     bare = re.sub(r'<!--hj-(emfont|cicons)-->.*?<!--/hj-\1-->', '', s, flags=re.S)
     eb = _emfont.block(bare)
