@@ -7,6 +7,8 @@ const roof=(w,y,k='#4A5568',H=26)=>p(`M${-w} ${y}Q${-w*.8} ${y-6} ${-w*.62} ${y-
 /* 글이 든 칠판과 종이 : 작은 책에서도 읽히게 글자를 칸에 맞춰 크게. 글이 든 칠판이 서 있는 교실(classroomb)에는 벽 칠판을 두지 않음 */
 const big=(s,w,m)=>Math.min(m,m*w/Math.max(1,...s.map(x=>h.tw(x,m)))),B0=PROP.board;
 PROP.board={...B0,f:v=>{const s=String(v||'').split('/'),z=big(s,130,s.length>1?25:32),L=z*1.16;return sh(40)+r(-4,-40,8,40,1,'#8E6B4B')+r(-78,-104,156,72,6,br)+r(-72,-98,144,60,3,'#33685A')+s.map((x,i)=>t(0,-68+(i-(s.length-1)/2)*L+z*.35,x,z,wh)).join('')}};
+/* 말풍선 : 작은 쪽에서도 읽히게 1.5배(꼬리 끝은 그 자리) */
+const Y0=PROP.say;PROP.say={...Y0,f:v=>`<g transform="translate(-8 26) scale(1.5) translate(8 -26)">${Y0.f(v)}</g>`};
 D('paper',v=>{const z=v?big([v],60,17):0;return r(-34,-84,68,84,3,wh,'stroke="#C5CDD6" stroke-width="2"')+(v?t(0,-62,v,z):'')+J(v?4:5,i=>r(-24,(v?-50:-68)+i*(v?11:13),i%2?36:48,3.5,1.7,'#C9D1D9'))},[68,84],236,1.45);
 CCART.BG.classroomb=()=>r(0,0,480,270,0,'#FFF6E6')+r(0,196,480,74,0,'#E3C49C')+r(0,191,480,6,0,wh,'opacity=".55"')+r(24,46,104,84,6,wh)+r(30,52,92,72,3,'#CDE9F6')+r(74,52,4,72,0,wh)+r(30,86,92,4,0,wh)+r(18,130,116,7,3,'#E6E1D6')+l('M0 14Q240 46 480 14','#C9A77C',2.5)+J(11,i=>{const x=22+i*43,y=14+16*(1-((x+12-240)/240)**2);return p(`M${x} ${y}h26l-13 22z`,['#F0795B','#F6C445','#6DB27B','#5FA8D3'][i%4])});
 /* 옛 건물·유산 */
