@@ -3,7 +3,7 @@
 import os, sys, json, base64, subprocess, importlib, re
 sys.dont_write_bytecode = True
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-FILES = ['lessons2_u1']          # 단원 원본. 'lessons<학기>_u<단원>'
+FILES = ['lessons2_u1', 'lessons2_u2']          # 단원 원본. 'lessons<학기>_u<단원>'
 CIR = '①②③④⑤'
 
 def art(pics, look):

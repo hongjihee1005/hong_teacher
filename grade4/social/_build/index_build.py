@@ -4,7 +4,7 @@ import os, sys, re, html, importlib
 sys.dont_write_bytecode = True
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.normpath(D + '/../../..'); sys.path[:0] = [D, R + '/_build/theme']
 import build, apply_theme as T
-UNITS = {2: [('1', '민주주의와 자치'), ('2', '지역사회의 문제와 지역을 알리려는 노력')]}
+UNITS = {2: [('1', '민주주의와 자치'), ('2', '지역문제를 해결하고 지역을 알리는 노력')]}
 def main(sem):
     out = f'{R}/grade4/social/sem{sem}/index.html'; by = {}
     for f in build.FILES:
