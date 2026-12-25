@@ -70,6 +70,7 @@ def target(f, s):
     if rel.startswith(('work/class-assign/', 'work/budget/', 'work/curriculum/', 'work/changche/', 'work/private/', 'work/library/', 'project/changche/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'common/social/', 'break/origami/class.html')): return False   # 반편성 도우미·예산요구서 근거 찾기(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음, 창체 자료실(2026-12-12)도 같음
     if rel.startswith('project/escape/') and rel.endswith('-3d.html'): return False   # 3D 방탈출(2026-12-23): 자체 화면이라 덮개를 입히지 않음
     if rel.startswith('project/mine/'): return False   # 보석 광산 3D(2026-12-24): 자체 화면
+    if rel.startswith('project/race/'): return False   # 연산 자동차 경주 3D(2026-12-25): 자체 화면
     if rel.startswith('project/bread/'): return False   # 맞춤법 빵집 3D(2026-12-24): 자체 화면
     if rel.startswith('project/saja/'): return False   # 사자성어 두루마리 3D(2026-12-24): 자체 화면
     if rel.startswith('project/town/'): return False   # 영어 마을 심부름 3D(2026-12-24): 자체 화면
