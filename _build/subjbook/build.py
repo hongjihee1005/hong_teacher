@@ -75,6 +75,8 @@ def cute(s):
     """창체 그림 틀의 사람만 교과 책용(cute.js)으로 바꿔 끼움. 틀이 바뀌어 자리를 못 찾으면 멈춤"""
     for a, b in (('function person(who,arg,opt){', 'function person0(who,arg,opt){'), ('inner=person(o.n,o.v);', 'inner=person(o.n,o.v,1);'), ('function head(who,fk,sk0){', 'function head0(who,fk,sk0){')):
         assert s.count(a) == 1, a; s = s.replace(a, b)
+    a = "   out+=`<g class=\"it\" data-i="; assert s.count(a) == 1, a
+    s = s.replace(a, "   {const d=PROP[o.n],q=d&&!WHO[o.n]?setY(b.n,o,d,one):null;if(q!==null){y=q;out+=e(o.x,232,(d.b[0]*one*o.s)*.46,4,'#000','opacity=\".10\"')}if(d&&onDesk(b.n,o)){out+=`<g transform=\"translate(${o.x} 236)\">${DESK()}</g>`;y=180}}\n" + a)
     i = s.index('const stick=b=>'); j = s.index('\n', i); s = s[:i] + rd(HERE / 'cute.js').rstrip() + s[j:]
     return s
 
