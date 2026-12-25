@@ -7,7 +7,7 @@ import { canTex, TEAM } from '../board3d/eng.js';
 const PI = Math.PI;
 export const ITEM = [['apple', '사과'], ['pear', '배'], ['grape', '포도'], ['peach', '복숭아'], ['tang', '귤'], ['banana', '바나나'], ['cake', '케이크'], ['teddy', '곰 인형'], ['ball', '공'], ['rocket', '로켓']];
 /* 가게 자리: 0~4 아래 단, 5~9 위 단 */
-export const SHOP = N(10, i => ({ x: (i % 5 - 2) * 3.9, y: i < 5 ? 0 : 1.7, z: i < 5 ? -1.4 : -6 })), door = i => new THREE.Vector3(SHOP[i].x, SHOP[i].y + .06, SHOP[i].z + 1.62), MAT = (i, n) => new THREE.Vector3((i - (n - 1) / 2) * (n > 3 ? 4.7 : 5.4), .06, 4.6);
+export const SHOP = N(10, i => ({ x: (i % 5 - 2) * 3.9, y: i < 5 ? 0 : 1.7, z: i < 5 ? -1.4 : -6 })), door = i => new THREE.Vector3(SHOP[i].x, SHOP[i].y + .06, SHOP[i].z + 1.62), MAT = (i, n) => new THREE.Vector3(n > 4 ? 0 : (i - (n - 1) / 2) * (n > 3 ? 4.7 : 5.4), .06, 4.6);
 const AW = [0xd8503a, 0xe8a02c, 0x3f8f6a, 0x3a78b4, 0xb8568a];
 function awning(c) { const g = G(), w = 3.1, n = 9; for (let i = 0; i < n; i++) { const m = bx(w / n + .004, .05, 1.75, i % 2 ? 0xfff8ea : c, (i - (n - 1) / 2) * w / n, 0, 0, .01); g.add(m, S(cy(w / n / 2, w / n / 2, .05, i % 2 ? 0xfff8ea : c, (i - (n - 1) / 2) * w / n, -.02, .875, 18), 1, 1, .9)) } return R(g, .3, 0, 0) }
 function stall(i) {
