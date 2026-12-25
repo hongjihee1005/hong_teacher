@@ -84,7 +84,8 @@ cards = '\n'.join(f'<section class="card td-card" id="{k}" data-k="{k}"><div cla
 page = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 교실 산책 · 초등교사 홍지희</title>
-<style>:root{{--bg:#FFFCF8;--paper:#fff;--ink:#2A221C;--soft:#5C5047;--line:#F0E5D9;--acc:#EE9566;box-sizing:border-box}}
+<style>/* 도구 화면 글자 단계(2026-12-25) */@media screen{{html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(.td-t,.td-q){{font-size:clamp(19px,1.75vw,22px)!important}}html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(.td-s,.tag){{font-size:16px!important}}html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(.td-link,.td-w,.td-hint,.td-when,.td-note,.td-card dd,.td-card dt){{font-size:15px!important}}}}
+:root{{--bg:#FFFCF8;--paper:#fff;--ink:#2A221C;--soft:#5C5047;--line:#F0E5D9;--acc:#EE9566;box-sizing:border-box}}
 *,*::before,*::after{{box-sizing:inherit}}body{{margin:0}}main{{max-width:1120px;margin:0 auto}}
 .grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}.card{{display:flex;flex-direction:column}}
 @media (max-width:760px){{.grid{{grid-template-columns:1fr}}}}</style>{FCSS}{CCSS}</head><body><main>

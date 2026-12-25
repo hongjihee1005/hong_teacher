@@ -14,6 +14,8 @@ K = 70
 def game(v): return np.c_[v[:, 0] / K, v[:, 2] / K - 8.96, (-v[:, 1] - 100) / K]
 # 이름: 면 수(천)
 N = dict(cere=26, cbl=3, stem=2, trach=6, thy=.8, eso=1.4, lur=2.6, lmr=2, llr=2.6, lul=2.8, lll=2.8, heart=7, cora=3, corv=2, aorta=2.4, pa=4, pv=3, svc=.5, art=6, vein=5, liver=4, gb=.8, sto=3.4, spl=1.4, panc=1.6, duo=1.6, jej=8, ile=8, col=12, tae=2.4, kid=3, adr=.8, ure=1, bla=1.2, marm=20, mleg=11, mtor=13, skull=13, teeth=3, spine=11, disk=2, ribs=9, cart=3.4, ster=5, hip=4, bone_l=11)
+CUT = .6  # 가볍게: 모든 모형의 면을 이만큼만 남김(2026-12-25 선생님 결정, 1이면 25만 6천 면)
+N = {k: n * CUT for k, n in N.items()}
 CROP = dict(pa=46, pv=46, trach=62)  # 폐 속으로 들어가는 가지는 겉에서 안 보여 잘라 냄(mm)
 def load(x):
     m = trimesh.load(f'stl/{x}.stl', process=False); v, i = np.unique(np.round(m.vertices, 3), axis=0, return_inverse=True); f = i.reshape(-1)[m.faces]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; return v, f
@@ -54,7 +56,7 @@ def body(_):
     X, Y, Z = [lo[i] + (np.arange(dim[i]) + .5) * P for i in range(3)]; x, y, z = np.meshgrid(X, Y, Z, indexing='ij')
     w0 = np.interp(z, [640, 700, 760, 820, 870], [14, 26, 42, 52, 40]); front = np.interp(z, [700, 760, 800, 850, 880], [-60, -96, -136, -164, -176]); g &= ~((np.abs(x) < w0) & (z > 640) & (z < 872) & (y < front)); g &= ~((np.abs(x) < 7) & (z < 748) & (z > 600)); g |= ((x / 96) ** 2 + ((y + 74) / 98) ** 2 + ((z - 836) / 80) ** 2 < 1)
     lab, n = nd.label(g); s = nd.sum(g, lab, range(1, n + 1)); g = lab == 1 + np.argmax(s); a = nd.gaussian_filter(g.astype('f4'), .95); b = nd.gaussian_filter(g.astype('f4'), 3.2); w = 1 / (1 + np.exp(-(z - 1395) / 14)); w = np.maximum(w, 1 / (1 + np.exp((z - 760) / 14)) * (np.abs(x) > 238)); a = a * w + b * (1 - w)
-    v, f, _, _ = marching_cubes(a, .42); v = v * P + lo + P / 2; f = f[:, ::-1]; v, f = fs.simplify(v.astype('f4'), f.astype('i4'), target_count=17000, agg=6); m = trimesh.Trimesh(v, f, process=False)
+    v, f, _, _ = marching_cubes(a, .42); v = v * P + lo + P / 2; f = f[:, ::-1]; v, f = fs.simplify(v.astype('f4'), f.astype('i4'), target_count=int(17000 * CUT), agg=6); m = trimesh.Trimesh(v, f, process=False)
     if m.volume < 0: f = f[:, ::-1]
     print('skin', len(f), flush=True); return 'skin', game(v), f, np.full(len(v), .5), np.zeros(len(v))
 def pack(R):
