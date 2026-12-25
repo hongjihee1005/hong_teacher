@@ -999,6 +999,9 @@ grade1/ … grade6/
   `node _build/chess/check.js`가 perft와 차시 짜임(설명·예시·따라 하기 있음), 따라 하기·연습 문제를 차시마다 400번 만들어 정답이 있는지(고르기 정답이 보기에 있음, 누르기 칸 이름, 놓기 칸이 비어 있고 말 상자와 맞음), 예시의 말 옮기기 칸에 말이 있는지 점검(`build.py`가 먼저 돌림).
   고친 뒤 `python3 _build/chess/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 마당을 더하면 `build.py`의 `MADANG`·메뉴 카드(wait를 링크로)·PLAN.md 현황을 고치고 `apply_theme.py`. 클래스 앞글자 `cs-`. 메뉴 아이콘 ♞(knight)는 `icons.js`에 추가.
 - **디자인 B-1(2026-12-25 선생님이 고름):** 판 초록 #6A994E·크림 #EEEED2, 따뜻한 미색 바탕, '이어서'(`.cs-main`)만 산호색 #F26B4F. 차시 화면 머리줄은 차시 목록 · 단계 진행 표시(동그라미 아이콘 `PHI`, 지난 단계 초록·지금 단계 진한 초록) · 읽어 주기/힌트, 차시 제목은 판 옆(`.cs-side`)으로. 초록 판 위에서 보이게 초록 점은 흰 테두리, 'ok'는 밝은 연두. 모양은 `chess.css` 맨 아래 'B-1' 묶음.
+- **전자칠판 수업 판(2026-12-25 선생님 요청):** `special/chess/class/m1~m6.html` — 선생님이 칠판에서 한 장면씩 넘기며 수업(여는 말 → 배워요 → 예시 → 같이 풀기 → 실수 → 생각 → 정리, 위 단계 표시로 건너뛰기), 문제 장면은 학생이 보기·판을 직접 눌러 풀고 맞히면 '이어서'로 정답과 까닭. 1920×1080 무대를 화면에 맞춰 키움, 키 →·Space·PageDown / ←·PageUp / F 전체 화면 / M 차시 목록 / S 읽어 주기(브라우저 한국어 목소리, 'Google 한국의' 먼저). `#l3-12`로 바로 열기. 한 수 두기·여러 수 풀이(3~6마당)는 내 말을 누르면 갈 칸(초록 점)이 보이고, 좋은 수면 움직인 뒤 흑이 대답(풀이 나무 `task.tree`: 좋은 수마다 흑 대답과 다음 좋은 수를 미리 계산해 넣음).
+  **직접 고치지 마세요.** 원본 `_build/chess/class/`(`build.js`·`page.html`·`player.css`·`player.js`·작은 로고 `logo_s.webp`): 차시 영상 도구 `video/make.js`의 장면 목록(SCONLY, 문제 장면에 정답 열쇠 `task`)을 받아 초 세기 장면은 빼고 같은 그림은 합침. `node _build/chess/class/build.js m1`(마당마다). 정리한 장면은 `class/scenes/mN.json`에 저장본으로 두어 영상 도구·지도서 글(`video/`·`book/`)이 없는 곳(사이트 main)에서도 같은 파일을 만듦(`CACHED=1`이면 저장본만 씀). 덮개는 씌우지 않음(`<meta name="hj-notheme">`를 `apply_content_theme.py`가 건너뜀).
+  체스 메뉴 `special/chess/index.html` 아래 '전자칠판 수업 판 · 선생님용' 묶음에 마당별 카드.
 - 확인 거리: 1마당 내용과 힌트 시간·읽는 빠르기(1초에 5글자, 어림값)는 선생님이 써 보고 고칠 점을 알려 주기로 함(PLAN.md ③).
 
 ### 교육 프로그램 › 바둑 학습관 (`special/baduk/`, 2026-12-07)

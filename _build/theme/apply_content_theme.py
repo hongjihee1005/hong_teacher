@@ -84,6 +84,7 @@ def target(f, s):
     if rel.startswith('project/ocean/'): return False   # 나만의 바다 3D(2026-12-24): 자체 화면
     if rel.startswith('project/shop/'): return False   # 우리 마을 가게 놀이 3D(2026-12-24): 자체 화면
     if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s: return False   # 옛 주소 안내, 메뉴 페이지
+    if 'name="hj-notheme"' in s: return False   # 덮개를 씌우지 않는 쪽(체스 전자칠판 수업 판: 화면 전체를 쓰는 1920×1080 무대)
     return '</head>' in s
 
 def apply(f):
