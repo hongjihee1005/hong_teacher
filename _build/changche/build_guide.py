@@ -13,7 +13,7 @@ def check():
 def main(sets=None):
     n = len(check()); h = rd('guide/page.html'); js = lambda s: s.replace('</script', '<\\/script')
     c = sum(len(s['lessons']) for s in (sets or merge.load()[0]) if s['done'])
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('guide/guide.css')), ('N', str(c)), ('ART', js('\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')))), ('QR', js(rd('../class/qr.min.js'))), ('JS', rd('guide/guide.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('guide/guide.css')), ('N', str(c)), ('ART', js('\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')))), ('QR', js(rd('../class/qr.min.js'))), ('WEBP', build_play.LOGO), ('LOGO', build_play.logo_js()), ('JS', rd('guide/guide.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'guide.html').write_text(h, 'utf-8'); print('사용법 guide.html — 도구', n, '· 차시', c)
 
