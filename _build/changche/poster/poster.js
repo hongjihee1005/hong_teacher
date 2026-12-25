@@ -46,7 +46,7 @@ async function line(s){const W=1440,H=810,im=new Image();im.src='data:image/svg+
 let W=210,H=297;
 function ground(y1,y2,sun){const w=W,h=H,f=(y,a)=>`M0 ${y}C${w*.2} ${y-a} ${w*.36} ${y-a} ${w*.52} ${y-a*.15}S${w*.84} ${y+a*.55} ${w} ${y-a*.6}V${h}H0z`;const cl=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0a6 6 0 0 1 3-11 9 9 0 0 1 17-1 6.500 6.500 0 0 1 4 12z" fill="#fff" ${P.bw?'stroke="#222" stroke-width=".5"':'opacity=".85"'}/>`;
  return R(0,0,w,h,0,K.s)+(sun||[]).map(a=>cl(...a)).join('')+`<path d="${f(y1,13)}" fill="${K.h1}" ${K.st}/><path d="${f(y2,-9)}" fill="${K.h2}" ${K.st}/>`}
-const foot=u=>`<text x="${W-9}" y="${H-5.6}" font-size="3.4" text-anchor="end" fill="${K.D}">만든 사람: 초등교사 홍지희</text>`+(P.cls?`<text x="9" y="${H-5}" font-size="5.4" font-weight="700" fill="${K.D}">${esc(P.cls)}</text>`:'');
+const foot=u=>CCLOGO.svg(W-15.6,H-10.2,6.6,P.bw)+`<text x="${W-17}" y="${H-5.6}" font-size="3.4" text-anchor="end" fill="${K.D}">만든 사람: 초등교사 홍지희</text>`+(P.cls?`<text x="9" y="${H-5}" font-size="5.4" font-weight="700" fill="${K.D}">${esc(P.cls)}</text>`:'');
 /* ---- 포스터 네 가지 ---- */
 const MK={
  pl(u,t){const n=t.l.length;if(P.land){const h=n===3?41:54,g=6,z=same(t.l.map(s=>[s,87,h-6]),12.5),y0=48+(138-(h*n+g*(n-1)))/2;return ground(118,176)+tx(t.t,40,9,217,34,21,{hol:1})+pic(u.h,14,62,150,{bd:3,r:4})+t.l.map((s,i)=>{const y=y0+i*(h+g);return card(176,y,108,h,6)+num(180,y+h/2,8.4,i+1)+tx(s,192,y+3,87,h-6,z,{al:'start',c:K.D})}).join('')}
@@ -77,7 +77,7 @@ $('#sky').innerHTML='<svg viewBox="0 0 1600 340" preserveAspectRatio="none"><pat
 const nrm=s=>s.replace(/[^0-9A-Za-z가-힣]/g,'').toLowerCase();
 function list(){const L=D.filter(u=>!q||nrm(u.t+u.sub+u.pl.join('')+(u.or?u.or[0]:'')).includes(nrm(q)));let s='',a='';for(const u of L){if(u.sub!==a)s+=`${a?'</ul>':''}<h2>${esc(a=u.sub)}</h2><ul>`;s+=`<li><button type="button" data-u="${D.indexOf(u)}" ${u===cur?'aria-current="true"':''}>${esc(u.t)}</button></li>`}return s?s+'</ul>':'<p>찾는 말이 든 차시가 없어요. 다른 말로 찾거나 학년을 바꿔 보세요.</p>'}
 const SZ=[['a4','A4 한 장'],['a3','A3 한 장'],['a3x2','A3 크기 (A4 2장 이어 붙이기)'],['a2x4','A2 크기 (A4 4장 이어 붙이기)']];
-function shell(){$('#app').innerHTML=`<div class="po"><header class="bar"><h1>교실 포스터</h1><p>차시를 고르고 인쇄해 교실에 붙이세요.</p><a href="index.html">창체 자료실</a></header>
+function shell(){$('#app').innerHTML=`<div class="po"><header class="bar">${CCLOGO.tag('lt')}<h1>교실 포스터</h1><p>차시를 고르고 인쇄해 교실에 붙이세요.</p><a href="index.html">창체 자료실</a></header>
 <section class="side" aria-label="차시 고르기"><div class="gr">${[1,2,3,4,5,6].map(n=>`<button type="button" data-g="${n}" aria-pressed="${n===P.g}">${n}학년</button>`).join('')}</div><div class="q"><input id="q" type="search" autocomplete="off" aria-label="차시 찾기" placeholder="${P.g}학년에서 찾기" value="${esc(q)}"></div><div class="ls">${list()}</div></section><section class="main"></section></div>`;main();const c=$('.ls [aria-current]');if(c)$('.ls').scrollTop=Math.max(0,c.offsetTop-$('.ls').offsetTop-90)}
 function main(){const t=txt(),F=(l,v,k,r)=>`<label>${l}${r?`<textarea rows="${r}" data-e="${k}">${esc(v)}</textarea>`:`<input data-e="${k}" value="${esc(v)}">`}</label>`;
  $('.main').innerHTML=`<div class="set"><div class="kd" role="group" aria-label="포스터 종류">${kinds(cur).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${KN[k]}</button>`).join('')}</div>${kind==='one'?`<div class="pk" role="group" aria-label="약속 고르기">${cur.pl.map((s,i)=>`<button type="button" data-o="${i}" aria-pressed="${i===one}" aria-label="${esc(s)}">${i+1}</button>`).join('')}</div>`:''}

@@ -48,7 +48,7 @@ def main(sets=None):
     for g, D in G.items(): (OUT / 'bell' / f'{g}.json').write_text(js(D), 'utf-8')
     I = {g: [{'id': s['id'], 'sub': s['sub'], 'area': s['area'], 'l': [l[0] if l[1] else '' for l in s['l']]} for s in D] for g, D in G.items()}
     h = rd('bell/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('bell/bell.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('INDEX', js(I)), ('JS', rd('bell/bell.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('bell/bell.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('INDEX', js(I)), ('LOGO', build_play.logo_js()), ('JS', rd('bell/bell.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'bell.html').write_text(h, 'utf-8'); print('골든벨 bell.html — 문제', sum(len(l[1]) for D in G.values() for s in D for l in s['l']), '개')
 

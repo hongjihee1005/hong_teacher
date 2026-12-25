@@ -31,7 +31,8 @@ def data(sets=None):
     return js({**base, 'sets': out}), z
 
 def page(d, parts, out):
-    h = rd(d + '/page.html')
+    import build_play
+    h = rd(d + '/page.html'); parts = (('LOGO', build_play.logo_js()), *parts)
     for k, v in parts: assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     out.write_text(h, 'utf-8')
 def script(f):

@@ -46,7 +46,7 @@ function board(pcs=''){const c=col(),m=P.map,X=cells(m),ty=TY(m),M=MAPS[m>>1],f=
   s+=end?T(x,y+2.3,t==='s'?'출발':'도착',7,'#fff'):t==='q'?T(x,y+4.1,i,11.5,c[0]):T(x,y-2.4,i,5.4,'#33425A')+T(x,y+3,{p:'약속',h:'함께',a:'한 번'}[t],4.7,'#1B2436')+T(x,y+7.5,{p:'+2칸',h:'+1칸',a:'더'}[t],t==='a'?4.7:4.2,'#1B2436','middle',t==='a'?700:400)});
  const e=X[Z],o=f?-1:1,ex=e[0]+(m>>1?o*28:0),ey=m>>1?e[1]+13:e[1]-11.5;
  s+=pcs?'':man('girl','cheer/happy',ex,ey,m>>1?.2:.17);
- s+=T(f?14:W-10,HT-4.5,'만든 사람: 초등교사 홍지희',3.6,'#5A6676',f?'start':'end',400);
+ s+=CCLOGO.svg(f?14:W-17,HT-9.4,7,P.bw)+T(f?22.4:W-18.4,HT-4.5,'만든 사람: 초등교사 홍지희',3.6,'#5A6676',f?'start':'end',400);
  return`<svg viewBox="0 0 ${W} ${HT}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(ttl())} 놀이판">${s}<g id="pcs">${pcs}</g></svg>`}
 /* ---- 문제 카드 ---- */
 const O=(s,a='')=>`<svg viewBox="0 0 100 100" ${a}><circle cx="50" cy="50" r="34" fill="none" stroke="#2F6FC8" stroke-width="15"/></svg>`,XX=(s,a='')=>`<svg viewBox="0 0 100 100" ${a}><path d="M21 21l58 58M79 21 21 79" stroke="#D8493A" stroke-width="16" stroke-linecap="round"/></svg>`;
@@ -58,7 +58,7 @@ function card(q,i){const[a,w]=ans(q),h=esc(nb(ques(q))),im=q.art&&(q.k==='s'||q.
  return`<button type="button" class="cd" data-c="${i}" title="누르면 다른 문제로 바뀌어요"><p class="k">${KN[q.k]}<span>${esc(q.t)}</span></p><div class="b">${b}</div><p class="a"><b>답 ${esc(a)}</b>&ensp;${esc(nb(w))}</p></button>`}
 const blank='<div class="cd bl"><p class="k">우리가 만든 문제</p><div class="b"><i></i><i></i><i></i></div><p class="a"><b>답</b></p></div>';
 const chunk=(a,n)=>a.length?[a.slice(0,n),...chunk(a.slice(n),n)]:[];
-const foot='<footer>만든 사람: 초등교사 홍지희</footer>';
+const foot=`<footer>${CCLOGO.tag('p')}만든 사람: 초등교사 홍지희</footer>`;
 const cards=()=>[...chunk(Q.map(card),8),...(P.bl?[Array(8).fill(blank)]:[])].map(x=>`<article class="pg${P.bw?' bw':''}" style="${vars()}"><div class="gd">${x.join('')}</div>${foot}</article>`).join('');
 const fitc=(e=document)=>$$('.cd:not(.bl)',e).forEach(c=>{c.classList.remove('t1','t2');const b=$('.b',c),o=()=>b.scrollHeight>b.clientHeight+1;if(o()){c.classList.add('t1');if(o()){c.classList.remove('t1');c.classList.add('t2')}}});
 /* ---- 말과 주사위 ---- */
@@ -76,7 +76,7 @@ const lst=()=>`<button type="button" data-u="" class="${cur?'':'on'}" ${cur?'':'
 const TAB=['놀이판','문제 카드','말과 주사위'];
 const ed=()=>P.tab===0?`<p>${P.sz===2?'A4 두 장을 이어 붙이면 A3 크기가 돼요.':'A4 한 장에 가득 나와요.'}</p><button type="button" data-map>길 바꾸기</button><button type="button" data-pl>약속 바꾸기</button><label>크기 <select data-sz><option value="1" ${P.sz===1?'selected':''}>A4 한 장</option><option value="2" ${P.sz===2?'selected':''}>A4 두 장 잇기</option></select></label>`
  :P.tab===1?`<p>카드를 누르면 다른 문제로 바뀌어요.</p><button type="button" data-mix>모두 다시 뽑기</button><button type="button" data-bl aria-pressed="${!!P.bl}">${P.bl?'빈 카드 빼기':'빈 카드 더하기'}</button><label>카드 <select data-n>${[8,16,24,32].map(n=>`<option ${n===P.n?'selected':''} value="${n}">${n}장</option>`).join('')}</select></label>`:`<p>모둠마다 한 장씩 인쇄해요. <a href="doll.html" target="_blank" rel="noopener">스티커 인형</a>을 말로 써도 돼요.</p>`;
-function shell(){$('#app').innerHTML=`<div class="po"><header class="bar"><h1>말판놀이</h1><p>인쇄해서 모둠끼리, 또는 교실 화면으로 함께 해요.</p><a href="index.html">창체 자료실</a></header>
+function shell(){$('#app').innerHTML=`<div class="po"><header class="bar">${CCLOGO.tag('lt')}<h1>말판놀이</h1><p>인쇄해서 모둠끼리, 또는 교실 화면으로 함께 해요.</p><a href="index.html">창체 자료실</a></header>
 <section class="side" aria-label="주제 고르기"><div class="gr">${[1,2,3,4,5,6].map(n=>`<button type="button" data-g="${n}" aria-pressed="${n===P.g}">${n}학년</button>`).join('')}</div><div class="ls">${lst()}</div></section>
 <section class="main"><div class="set"><div class="kd" role="group" aria-label="보기">${TAB.map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===P.tab}">${t}</button>`).join('')}</div><div class="op"><button type="button" data-bw aria-pressed="${!!P.bw}">흑백</button><button type="button" data-pr>모두 인쇄하기</button><button type="button" class="go" data-tv>${S?'하던 놀이 이어서':'화면으로 하기'}</button></div></div><div class="ed">${ed()}</div><div class="vw"><div class="fit"></div></div></section></div>`;draw();const c=$('.ls [aria-current]');if(c){const y=c.offsetTop-$('.ls').offsetTop;if(y>$('.ls').clientHeight-260)$('.ls').scrollTop=y-60}}
 function draw(){const e=$('.ed');e.innerHTML=ed();$('.fit').innerHTML=`<div class="st${P.tab?'':' bd'}">${P.tab===0?`<article class="pg bd${P.bw?' bw':''}">${board()}</article>`:P.tab===1?cards():kit()}</div>`;if(P.tab===1)fitc();size()}

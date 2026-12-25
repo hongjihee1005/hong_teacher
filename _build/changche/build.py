@@ -106,13 +106,13 @@ def main():
             if f"{x['id']}/{n}" in bo: l['nobook'] = 1
             if build_letter.OFF.search(l['t'] + l['g']): l['noletter'] = 1   # 가정 알림장을 만들지 않는 차시
     js = json.dumps({'sets': sets, 'at': at or ''}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    head = rd(OG / 'head_snip.html') + '<style>.top .back{color:#F6F1E8;text-decoration:none;padding:6px 4px;font-size:15px;white-space:nowrap}.hjfoot{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}.hjfoot p{margin:4px 0}.tabsTop{display:none}</style>'
+    head = rd(OG / 'head_snip.html') + '<style>.cclg{width:34px;height:34px;object-fit:contain;flex:none}.top .back{color:#F6F1E8;text-decoration:none;padding:6px 4px;font-size:15px;white-space:nowrap}.hjfoot{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}.hjfoot p{margin:4px 0}.tabsTop{display:none}</style>'
     assert s.count('</head>') == 1
     head += '<style id="cc-menu-css">' + rd(HERE / 'menu' / 'menu.css') + '</style>'
     s = s.replace('</head>', head + '</head>')
     a = '<header class="top"><div class="logo">홍</div>'
     assert s.count(a) == 1
-    s = s.replace(a, a.replace('<div class="logo">', '<a class="back" href="../index.html">← 교육 프로그램</a><div class="logo">'))
+    s = s.replace(a, a.replace('<div class="logo">홍</div>', f'<img class="cclg" src="{build_play.LOGO}" alt="">').replace('<img class="cclg"', '<a class="back" href="../index.html">← 교육 프로그램</a><img class="cclg"'))
     t = '<script id="ccart"></script>'
     assert s.count(t) == 1
     s = s.replace(t, '<style>' + rd(HERE / 'art' / 'player.css') + '</style><script id="ccart">' + build_play.art().replace('</script', '<\\/script') + '</script>')
