@@ -89,7 +89,8 @@ export function deep({ R, pick, some, SHOPS, won, N, kg, dec, jo, split }) {
   return function (g, s, n, P) {
     if (n === 0) { deck = some(BANK[g], BANK[g].length); rd = some(RK[g], 5) }
     const GD = SHOPS[s].goods, same = Object.keys(GD).filter(i => GD[i][1] === '개'), nm = i => GD[i][0], S = [];
-    const three = until(() => some(same, 3), ([a, b]) => g === 1 || P[a] !== P[b]), o = RD[rd[n]](g, three[0], three[1], P, nm, three[2]);
+    const far = new Set(same.map(i => P[i])).size > 1, kind = rd[n] === 'money' && !far ? 'sum' : rd[n]; /* 값이 모두 같으면 값 맞추기 수수께끼는 낼 수 없음 */
+    const three = until(() => some(same, 3), ([a, b]) => kind !== 'money' || P[a] !== P[b]), o = RD[kind](g, three[0], three[1], P, nm, three[2]);
     S.push({ t: 'pick', want: o.want, riddle: o.r, hints: o.h, calc: Object.entries(o.want).map(([i, k]) => `${nm(i)} ${k}개`).join(', '), money: o.money });
     const ask = () => { const m = some(same, 3).map(nm), f = deck.pop(); S.push({ t: 'num', at: 'reg', deep: 1, k: BANK[g].indexOf(f), ...f(...m) }) };
     if (g > 1 && n % 2) {

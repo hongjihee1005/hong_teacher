@@ -26,5 +26,7 @@ let nd = 0; for (const g of [1, 2, 3, 4]) for (const s in SHOPS) for (let k = 0;
     if (q.bundle) { const [p, k, b, n] = q.bundle; let m = 1e9; for (let x = 0; x * k < n + k; x++) m = Math.min(m, b * x + p * Math.max(0, n - x * k)); if (m !== A) no('가장 싼 값', [q, m]) }
     if (q.deep === 1) { const key = g + ':' + q.k; if (once.has(key)) no('같은 갈래', q); once.add(key); const sh = kinds[key] = kinds[key] || { n: 0, q }; sh.n++ } } if (show && k === 0 && s === 'fruit') console.log(g, '주문', c.say, '|', c.steps[0].hints.join(' / ')) } }
 if (show) Object.entries(kinds).forEach(([k, { q }]) => console.log(k[0], q.ask, '[' + q.f.map(f => f.ans + f.unit).join(' ') + ']', q.calc, '|', q.hints.join(' / ')));
+/* 물건값이 모두 같게 나와도 멈추지 않아야 함(2학년에서 드물게 실제로 있던 일) */
+for (const g of [2, 3, 4]) for (const s in SHOPS) for (let k = 0; k < 40; k++) { const M = maker(), P = M.prices(g, s); Object.keys(P).forEach(i => P[i] = 300); for (let i = 0; i < 5; i++) { const c = M.hard(g, s, i, P); if (c.steps[0].money) no('값이 같은데 값 맞추기', c) } }
 console.log('심화 손님', nd, '명, 문장제 갈래', [1, 2, 3, 4].map(g => Object.keys(kinds).filter(k => k[0] == g).length).join('·'));
 console.log('손님', n, '명, 문제', bad); process.exit(bad ? 1 : 0);
