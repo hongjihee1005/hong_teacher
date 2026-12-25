@@ -86,7 +86,7 @@
   function show(i) { L = LEVELS[i]; P = L.sol.map(function (p) { return Object.assign({}, p) }); sel = -1; fixed(); rebuild(); demo = { i: i, s: SIM.make(L, P), w: 0 }; acc = 0 }
   function drive(s, dt, quiet) { acc += dt; while (acc > SIM.DT && !s.done) { s.step(); acc -= SIM.DT } events(s, quiet); s.balls.forEach(function (b, i) { var m = balls[i]; if (!m) return; var x = wx(b.x), y = wy(b.y); m.rotation.z -= (x - m.position.x) / SIM.R; m.position.set(x, y, 0); m.visible = !b.gone }) }
   K.frame(function (dt) {
-    if (GU) gTick(dt); else if (demo) { if (!demo.s.done) drive(demo.s, dt, true); else if ((demo.w += dt) > 2.2) show([3, 4, 7, 5, 9][(([3, 4, 7, 5, 9].indexOf(demo.i)) + 1) % 5]) }
+    if (K.ex) ; else if (GU) gTick(dt); else if (demo) { if (!demo.s.done) drive(demo.s, dt, true); else if ((demo.w += dt) > 2.2) show([3, 4, 7, 5, 9][(([3, 4, 7, 5, 9].indexOf(demo.i)) + 1) % 5]) }
     else if (sim && !sim.over) { drive(sim, dt); if (sim.done) { sim.over = 1; over(sim.done) } }
     gems.forEach(function (g, i) { g.rotation.y = K.t * 1.6 + i }); meshes.forEach(function (m) { if (m.bl) { m.bl.rotation.x += dt * (sim || demo ? 16 : 1.5); m.wind.forEach(function (w) { var u = (K.t * (sim || demo ? 1.1 : .35) + w.userData.o) % 1; w.position.set(.4 + u * 3, w.userData.y, 0); w.material.opacity = Math.sin(u * Math.PI) * (sim || demo ? .6 : .25) }) } });
     if (sel >= 0 && !sim && !demo) { var m = meshes[sel], q = K.scr(V(m.position.x, m.position.y, .4)), b = $('tb'), up = q[1] > 190; b.style.left = K.clamp(q[0], 90, innerWidth - 90) + 'px'; b.style.top = (up ? q[1] - Math.max(58, innerHeight * .1) : q[1] + Math.max(66, innerHeight * .1)) + 'px' }
