@@ -15,7 +15,7 @@ ROOT = HERE.parents[1]
 MUS = ROOT / '_build' / 'music'
 OG = ROOT / '_build' / 'origami'
 sys.path.insert(0, str(HERE))
-from works import T as WORKS
+from works import T as WORKS, AREAS as _AREAS
 sys.path.insert(0, str(MUS))
 import copy, terms
 
@@ -67,6 +67,13 @@ def subs(s, pairs, what):
         s = s.replace(a, b)
     return s
 
+# 음악이론 주제 화면과 같은 '사고전략 모양'(2026-12-25 선생님: 하위 쪽까지 통일) — 갈래마다 음악이론 영역 색 하나
+_INK = ['#6A44B5', '#A9560F', '#2560A8', '#B23656', '#1B7456']
+_INKD = ['#B79BF0', '#F2A560', '#7DB1EE', '#F08AA3', '#5FCFA6']
+def ink(area):
+    k = _AREAS.index(area)
+    return f'html:not(#hjm){{--ac:{_INK[k]};--acd:{_INKD[k]}}}\n'
+
 def build(i):
     t = WORKS[i]; rd = lambda p: p.read_text(encoding='utf-8')
     prev = f'<a href="{fname(WORKS[i - 1])}">← {WORKS[i - 1]["title"]}</a>' if i else '<a href="index.html">← 음악 감상실 목록</a>'
@@ -95,7 +102,7 @@ def build(i):
     ], 'app.js')
     rep = {'{NO}': d['no'], '{TITLE}': t['title'], '{BY}': html.escape(t['by']), '{GOAL}': t['goal'], '{AREA}': t['area'], '{ICO}': t['ico'],
            '{GRTAG}': f'<span class="hj-grtag">추천 {t["gr"]}학년 <small>참고용</small></span>', '{PREV}': prev, '{NEXT}': nxt,
-           '{DESIGN}': rd(MUS / 'design.css'), '{CSS}': rd(MUS / 'page.css') + CSS, '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{DESIGN}': ink(t['area']) + rd(MUS / 'design_tk.css'), '{CSS}': rd(MUS / 'page.css') + CSS, '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '오페라·발레·뮤지컬·이야기 음악·국악 공연을 감상하는 자료입니다.'),
            '{GLYPHS}': rd(MUS / 'glyphs.json').strip(), '{ENGINE}': rd(MUS / 'engine.js'), '{APP}': app,
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}

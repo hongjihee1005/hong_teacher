@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko" class="g-{NAME}"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{TITLE} 3D</title>
+<meta name="claude:search" content="{SEARCH}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONT}&display=swap">
+<style>{CSS}</style></head><body>
+<main>
+<header class="sh-head"><h1>{TITLE} <span>3D</span></h1><p>{SUB}</p><a class="sh-home" href="../../index.html">홈으로</a></header>
+<section class="sh-stage bd th-{NAME} hm" id="shStage" aria-label="{TITLE}">
+<div class="sh-tool"><button type="button" class="sh-btn" id="shHome" hidden>돌아가기</button><i></i><div class="sh-set"><button type="button" class="sh-btn" id="shSet" aria-expanded="false" aria-controls="shPop">설정</button><div class="sh-pop" id="shPop" role="group" aria-label="설정" hidden><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div></div></div>
+<div class="sh-wrap"><div class="sh-view" id="shView"><canvas id="shCv" aria-label="3D 말판 화면"></canvas>
+<div class="mn-hud" id="sdHud" hidden><div id="sdLv"></div><div id="sdStep"></div></div>
+<div class="sh-load" id="shLoad"><b>{LOAD}</b></div></div>
+<div class="sh-panel" id="shPanel"></div></div>
+</section>
+<details class="sh-how"><summary>선생님 안내</summary><ul>{GUIDE}</ul></details>
+<p class="sh-foot">만든 사람: 초등교사 홍지희</p>
+</main>
+<script>{SOUND}
+window.SHL={LINES};window.V3V={VOICE};window.TRP={DATA};</script>
+<script>(function(){var vi=document.getElementById('shVol'),vn=document.getElementById('shVolN'),mb=document.getElementById('shBgm'),st=document.getElementById('shStage'),fb=document.getElementById('shFull');vi.value=Math.round(SND3.vol()*100);vn.textContent=vi.value;vi.oninput=function(){SND3.vol(vi.value/100);vn.textContent=vi.value};vi.onchange=function(){SND3.ding()};mb.setAttribute('aria-pressed',SND3.bgm());mb.onclick=function(){SND3.bgm(!SND3.bgm());mb.setAttribute('aria-pressed',SND3.bgm())};
+function big(){return document.fullscreenElement===st||st.classList.contains('max')}function lab(){fb.textContent=big()?'작게 보기':'크게 보기'}
+fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab);
+var sb=document.getElementById('shSet'),sp=document.getElementById('shPop');function pop(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o)}sb.onclick=function(){pop(sp.hidden)};fb.addEventListener('click',function(){pop(false)});document.addEventListener('pointerdown',function(e){if(!sp.hidden&&!e.target.closest('.sh-set'))pop(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden){pop(false);sb.focus()}})})();</script>
+<script>{BRK}</script>
+<script>{VIEW}</script></body></html>

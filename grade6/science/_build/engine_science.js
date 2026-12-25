@@ -21,3 +21,5 @@ R.pvr=(s,id)=>{const k=s.key||'P1';const pa=LS.get(LK+'pr'+k+'a',[]),pb=LS.get(L
  $('body').innerHTML=`<div class="prev wrap"><b>🔮 우리가 한 예상</b> ${pa.length?pa.map(x=>`<span class="pv">${esc(x)}</span>`).join(''):'<span class="ask" style="display:inline">(예상하기 단계에서 쓴 쪽지가 여기에 나와요)</span>'}${pb.length?`<br><b>💡 까닭</b> ${pb.map(x=>`<span class="pv">${esc(x)}</span>`).join('')}`:''}</div>
  <div class="cols wrap" style="--n:3">${col(id+'a','📋 실제 결과','#1F9E63',f[0]||'실험해 보니 ~했어요.')}${col(id+'b','⚖️ 예상과 같은 점·다른 점','#E8961E',f[1]||'예상과 ~이 같았어요/달랐어요.')}${col(id+'c','🤔 왜 그럴까?','#E0506B',f[2]||'그 까닭은 ~인 것 같아요.')}</div>${s.after?`<div class="after wrap">💬 ${esc(s.after)}</div>`:''}`;
  wireCols([id+'a',id+'b',id+'c'],[id+'c'])};
+/*hj-mklink 만들기 공방 바로 가기: s.mk가 있는 단계(lab·task) 아래에 단추 하나*/
+['lab','task'].forEach(k=>{const f=R[k];if(f)R[k]=(s,id)=>{f(s,id);if(s.mk)$('body').insertAdjacentHTML('beforeend',`<p class="labl2"><a class="ghost labgo" href="${s.mk.href}" target="_blank" rel="noopener">🛠️ 만들기 공방에서 만드는 차례 보기</a> <small>${esc(s.mk.n)}</small></p>`)}});

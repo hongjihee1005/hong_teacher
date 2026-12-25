@@ -1,0 +1,223 @@
+<!--
+title: 창의가 팡팡 · 효율적이고 안전한 전기 사용 실천하기
+unit: 3
+lesson: 9~10
+total: 12
+goal: 전기를 효율적이고 안전하게 사용하기 위한 실천 계획을 세우고 일상생활에서 실천할 수 있어요.
+pages: 「과학」 74~75쪽 · 「실험관찰」 48~49쪽, 79쪽 · 지도서 314~319쪽
+-->
+<style>
+.e6-say{display:grid;gap:8px}
+.e6-say>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.e6-say p{margin:0;padding:8px 14px;border-radius:14px;background:#fff3cf;color:#2b2b20}
+.e6-say>div:nth-child(2) p{background:#dcecf8}.e6-say>div:nth-child(3) p{background:#fbdfda}
+.e6-say span{display:flex;gap:6px}
+.e6-say button{font-size:.86rem;min-height:2.2rem;padding:.1em .7em;border-width:2px}
+.e6-chk td{padding:4px 10px}
+.e6-chk td:last-child{white-space:nowrap;text-align:center;width:16rem}
+.e6-chk button{font-size:.84rem;min-height:2rem;padding:.1em .7em;border-width:2px}
+.e6-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.e6-cols h3{margin:0 0 4px;font-size:1rem}
+.e6-list{display:grid;gap:5px}
+.e6-list button{text-align:left;font-size:.84rem;min-height:2.1rem;padding:.15em .7em;border-width:2px}
+.e6-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:8px;align-items:center}
+.e6-add input{font:inherit;font-size:.95rem;padding:.35em .7em;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0;width:100%}
+.e6-add button{font-size:.84rem;min-height:2.3rem;padding:.1em .7em;border-width:2px}
+.e6-who{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.e6-who input{font:inherit;padding:.15em .4em;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);width:3rem;text-align:center}
+.e6-who input#e6Nm{width:7rem}
+.e6-who span{margin-left:auto;display:flex;gap:6px}.e6-who button{font-size:.84rem;min-height:2.1rem;padding:.1em .8em}
+.e6-t th,.e6-t td{padding:3px 8px}
+.e6-t th:not(:first-child),.e6-t td:not(:first-child){text-align:center;width:3.6rem;padding:3px}
+.e6-t td{line-height:1.3}
+.e6-t td button{min-height:1.75rem;width:3rem;padding:0;border-width:2px;font-size:1.05rem}
+html body main #e6T td button{min-height:1.6rem!important;height:1.6rem;line-height:1}
+html body main #e6T td,html body main #e6T th{font-size:.88rem;padding:2px 8px}
+html body main .e6-list button{min-height:1.8rem!important;padding-top:.1em!important;padding-bottom:.1em!important}
+#s5 .tip:has(+#e6TFb.ok),#e6RFb:not(:empty)+.tip{display:none}
+.e6-res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;align-items:center;font-size:.9rem}
+.e6-bar{display:flex;gap:4px}
+.e6-bar i{flex:1;height:1.7rem;border-radius:6px;display:grid;place-items:center;font-style:normal;background:#e9edf0;color:#33424c}
+.e6-bar i.m3{background:#8fd3a9}.e6-bar i.m2{background:#cdebc6}.e6-bar i.m1{background:#fdeab0}
+.e6-talk{border:2px solid #9cc7b4;background:#f3faf6;color:#1d2b33;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+#e6Sheet{display:none}
+@media (max-width:640px){.e6-say>div,.e6-cols,.e6-res{grid-template-columns:1fr}.e6-add{grid-template-columns:1fr 1fr}.e6-add input{grid-column:1/-1}.e6-chk,.e6-chk tbody,.e6-chk tr,.e6-chk td{display:block;width:auto}.e6-chk tr{border:1px solid var(--line);margin-bottom:5px;border-radius:8px}.e6-chk td{border:0!important;padding:3px 10px}.e6-chk td:last-child{width:auto;text-align:left}.e6-t,.e6-t tbody{display:block}.e6-t tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-top:0}.e6-t tr:first-child{border-top:1px solid var(--line)}.e6-t th,.e6-t td{border:0!important}.e6-t th:first-child,.e6-t td:first-child{grid-column:1/-1;text-align:left}.e6-t th:not(:first-child),.e6-t td:not(:first-child){width:auto}}
+@page e6page{size:A4;margin:0}
+@media print{
+  body.e6-print>*:not(#e6Sheet){display:none!important}
+  html:not(#z1):not(#z2):not(#z3) body.e6-print{min-height:0!important;height:auto!important;background:#fff!important;margin:0!important;padding:0!important}
+  body.e6-print>#e6Sheet{display:flex!important;flex-direction:column;page:e6page;box-sizing:border-box;width:210mm;height:296mm;overflow:hidden;padding:16mm 16mm 14mm;background:#fff;color:#111;font-size:12.5pt;line-height:1.5}
+  #e6Sheet h1{font-size:22pt;text-align:center;margin:0 0 7mm;color:#111}
+  #e6Sheet .w{text-align:right;margin:0 0 6mm}
+  #e6Sheet .v{text-align:center;margin:0 0 6mm}
+  #e6Sheet u{display:inline-block;min-width:13mm;text-align:center;text-decoration:none;border-bottom:.4mm solid #333}
+  #e6Sheet u.n{min-width:32mm}
+  #e6Sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  #e6Sheet th,#e6Sheet td{border:.3mm solid #555;padding:1.5mm 3mm;font-size:12pt;color:#111;background:#fff}
+  #e6Sheet th{background:#eee;text-align:center;height:9mm}
+  #e6Sheet td{height:18mm}
+  #e6Sheet th:not(:first-child),#e6Sheet td:not(:first-child){width:14mm;text-align:center;font-size:15pt;padding:0}
+  #e6Sheet th:not(:first-child){font-size:12pt}
+  #e6Sheet .l{text-align:right;font-size:10.5pt;margin:2mm 0 6mm}
+  #e6Sheet .f{font-size:12.5pt;margin:0 0 1mm;font-weight:700}
+  #e6Sheet .fw{flex:1;display:flex;flex-direction:column;min-height:0}
+  #e6Sheet .g{flex:1 1 11mm;border-bottom:.3mm solid #888;display:flex;align-items:flex-end;padding-bottom:1.5mm}
+  #e6Sheet .m{text-align:center;font-size:9pt;color:#666;margin:5mm 0 0}
+}
+</style>
+
+<section id="s1" data-nav="도입">
+  <span class="stage">도입 · 「과학」 74쪽</span>
+  <h2>전기를 낭비하거나 위험하게 사용한 경험을 떠올려요</h2>
+  <p>친구들의 말은 어느 쪽 이야기일까요?</p>
+  <div class="e6-say" id="e6Say" data-glue="1"></div>
+  <div class="fb" id="e6SayFb"></div>
+</section>
+
+<section id="s2" data-nav="점검하기">
+  <span class="stage">계획하기 · 「실험관찰」 48쪽</span>
+  <h2>전기를 효율적이고 안전하게 사용하고 있는지 점검해요</h2>
+  <p>요즘 나의 모습을 솔직하게 골라요. 맞고 틀린 답은 없어요.</p>
+  <table class="e6-chk" id="e6Chk" data-glue="1"></table>
+  <div class="fb" id="e6ChkFb"></div>
+</section>
+
+<section id="s3" data-nav="좋은 규칙">
+  <span class="stage">계획하기 · 「과학」 74쪽</span>
+  <h2>직접 실천할 수 있는 규칙은 어떤 것일까요?</h2>
+  <p class="jua" style="font-size:1rem;margin:2px 0">1. 전기를 효율적으로 사용하는 규칙</p>
+  <div class="pick" id="e6P1" data-glue="1">
+    <button data-a="0" data-m="무엇을 해야 할지 떠올리기 어려워요. 언제, 무엇을 할지 드러나게 써요.">전기를 아껴요</button>
+    <button data-a="1" data-m="좋아요! 언제, 무엇을 할지 드러나서 바로 실천할 수 있어요.">교실을 나갈 때 전등을 꺼요</button>
+  </div>
+  <div class="fb"></div>
+  <p class="jua" style="font-size:1rem;margin:8px 0 2px">2. 전기를 안전하게 사용하는 규칙</p>
+  <div class="pick" id="e6P2" data-glue="1">
+    <button data-a="1" data-m="좋아요! 어떻게 할지 드러나서 바로 실천할 수 있어요.">플러그는 머리 부분을 잡고 뽑아요</button>
+    <button data-a="0" data-m="고장 난 전선은 위험하니 만지지 말고 어른에게 알려요. 우리가 안전하게 할 수 있는 일로 정해요.">고장 난 전선을 직접 고쳐요</button>
+  </div>
+  <div class="fb"></div>
+</section>
+
+<section id="s4" data-nav="규칙 만들기">
+  <span class="stage">계획하기 · 「실험관찰」 48쪽</span>
+  <h2>나의 전기 사용 생활 규칙을 만들어요</h2>
+  <p>3~6가지를 고르거나 직접 써요. ★은 점검에서 더 노력하기로 한 것이에요. (<b id="e6RN">0</b>/6)</p>
+  <div class="e6-cols" data-glue="1"><div><h3>효율적으로 사용하기</h3><div class="e6-list" id="e6L0"></div></div><div><h3>안전하게 사용하기</h3><div class="e6-list" id="e6L1"></div></div></div>
+  <div class="e6-add" data-glue="1"><input id="e6New" maxlength="34" aria-label="직접 쓰는 규칙" placeholder="직접 쓰기: 언제, 무엇을 할지 써요"><button data-b="0">＋ 효율</button><button data-b="1">＋ 안전</button></div>
+  <div class="fb" id="e6RFb"></div>
+  <p class="tip">💡 모둠 친구의 생각을 끝까지 듣고 정해요. 친구의 규칙과 똑같지 않아도 괜찮아요.</p>
+</section>
+
+<section id="s5" data-nav="실천 점검표">
+  <span class="stage">해 보기 · 「과학」 75쪽 · 「실험관찰」 79쪽</span>
+  <h2>일주일 동안 실천하며 점검표에 기록해요</h2>
+  <div class="e6-who" data-glue="1">6학년 <input id="e6Bn" maxlength="3" aria-label="반">반 <input id="e6No" maxlength="3" aria-label="번호">번 이름 <input id="e6Nm" maxlength="12" aria-label="이름"><span><button class="main" id="e6Print">점검표 인쇄하기</button> <button id="e6Clr">기록 지우기</button></span></div>
+  <p id="e6Vow" style="margin:0 0 6px" data-glue="1"></p>
+  <table class="e6-t" id="e6T" data-glue="1"></table>
+  <p class="tip" style="margin:4px 0" data-glue="1">칸을 누를 때마다 ◎ 매우 잘함, ○ 잘함, △ 보통, 빈칸으로 바뀌어요.<br>⚠️ 이 기기에만 저장돼요. 함께 쓰는 기기라면 이름을 적지 말고 인쇄해서 써요.</p>
+  <div class="fb" id="e6TFb"></div>
+</section>
+
+<section id="s6" data-nav="나누기 ①">
+  <span class="stage">나누기 · 「실험관찰」 49쪽</span>
+  <h2>실천한 결과를 살펴보고 느낀 점을 써요</h2>
+  <div class="e6-res" id="e6Res" data-glue="1"></div>
+  <p class="tip" id="e6ResN" data-glue="1"></p>
+  <textarea id="e6Feel" rows="2" data-glue="1" aria-label="느낀 점" placeholder="잘 실천한 규칙, 어려웠던 점, 앞으로 어떻게 할지 써요."></textarea>
+  <div class="row" style="margin-top:6px" data-glue="1"><button class="main" id="e6FeelBtn">다 썼어요</button></div>
+  <div class="fb" id="e6FeelFb"></div>
+</section>
+
+<section id="s7" data-nav="나누기 ②">
+  <span class="stage">나누기 · 「실험관찰」 49쪽</span>
+  <h2>친구의 발표를 듣고 잘한 점을 이야기해요</h2>
+  <div class="e6-talk" data-glue="1">“일주일 동안 실천해 보니 평소에 필요 없는 전등을 많이 켜 놓았다는 것을 깨달았어요. 그래서 자리를 비울 때 전등을 끄는 습관을 들이려고 노력했어요. 앞으로도 규칙을 꾸준히 지킬 거예요.”</div>
+  <p class="jua" style="font-size:1rem;margin:4px 0 2px" data-glue="1">친구가 잘한 점을 찾아 써요.</p>
+  <textarea id="e6Pr" rows="2" data-glue="1" placeholder="예: 앞으로도 꾸준히 실천하겠다고 다짐한 점이 좋았어."></textarea>
+  <div class="row" style="margin-top:6px" data-glue="1"><button class="main" id="e6PrBtn">칭찬하기</button></div>
+  <div class="fb" id="e6PrFb"></div>
+  <p class="tip">⚠️ 친구의 발표를 비난하지 않고 끝까지 들어요.</p>
+</section>
+
+<section id="s8" data-nav="함께 평가">
+  <span class="stage">평가하기 · 「실험관찰」 49쪽</span>
+  <h2>우리 모둠을 되돌아봐요</h2>
+  <table>
+    <tr><td>전기 사용 방법을 실천하기 위한 생활 규칙을 설명했나요?</td><td class="face" data-r="0"></td></tr>
+    <tr><td>생활 규칙을 실천한 뒤 결과를 표현하고 공유했나요?</td><td class="face" data-r="1"></td></tr>
+    <tr><td>일상생활에서 꾸준히 실천하기 위해 노력했나요?</td><td class="face" data-r="2"></td></tr>
+  </table>
+  <div class="fb" id="selfFb"></div>
+</section>
+
+<script>
+function needAll(n,sec){const s=new Set();return k=>{s.add(k);if(s.size>=n)doneNav(sec);};}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 이 기기에만 저장 */
+const KEY='hj-tb-g6u3-6';let D={rules:[],chk:{},mk:{},bn:'',no:'',nm:'',feel:''};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.rules))D=Object.assign(D,o);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
+
+/* 도입 */
+(function(){const Q=[['밝은 낮인데도 불을 켜 놓은 적이 있었어.',0,'밝은 낮에 불을 켜 놓으면 전기가 낭비돼요.'],['나는 에어컨을 틀어 놓고 추워서 겉옷을 입고 있을 때도 있었어.',0,'추울 만큼 차갑게 틀면 전기가 낭비돼요. 적정 온도를 유지해요.'],['플러그를 뽑을 때는 꼭 머리 부분을 잡고 뽑아야겠어.',1,'전선을 잡아당기지 않고 머리 부분을 잡으면 안전해요.']];const ok=new Set();
+  $('#e6Say').innerHTML=Q.map((q,i)=>`<div><p>${q[0]}</p><span><button data-q="${i}" data-v="0">효율</button><button data-q="${i}" data-v="1">안전</button></span></div>`).join('');
+  $$('#e6Say button').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,r=+b.dataset.v===Q[i][1];$$(`#e6Say button[data-q="${i}"]`).forEach(x=>x.classList.remove('right','wrong'));b.classList.add(r?'right':'wrong');if(r)ok.add(i);else ok.delete(i);
+    if(ok.size===3){fb('#e6SayFb',Q[i][2]+' 나도 비슷한 경험이 있는지 친구들과 이야기해 봐요.',true);doneNav('s1');}else fb('#e6SayFb',r?Q[i][2]:'전기를 낭비한 이야기인지, 위험하지 않게 쓰는 이야기인지 생각해 봐요.',r);});})();
+
+/* 규칙 보기 */
+const R=[[['빈 교실의 전등을 꺼요.',0],['빈 교실의 냉난방기를 꺼요.'],['냉난방기를 사용할 때 적정 온도를 유지해요.',1],['냉장고 문을 자주 여닫지 않아요.',2],['난방 기구를 켤 때 창문과 방문을 닫아요.'],['사용하지 않는 전기 기구의 플러그를 뽑아요.']],
+ [['플러그의 머리 부분을 잡고 뽑아요.',3],['젖은 손으로 전기 기구를 만지지 않아요.',4],['하나의 콘센트에 여러 개의 플러그를 한꺼번에 꽂지 않아요.',5],['쓰지 않는 콘센트에 안전 덮개를 꽂아요.'],['전기 기구를 쓰기 전에 손의 물기를 닦아요.',4]]];
+/* 점검 */
+(function(){const Q=['빈방의 전등을 꺼요.','냉난방기는 적정 온도로 사용해요.','냉장고 문을 자주 여닫지 않아요.','플러그의 머리 부분을 잡고 뽑아요.','손의 물기를 닦고 전기 기구를 만져요.','콘센트 하나에 여러 플러그를 한꺼번에 꽂지 않아요.'],V=['늘 해요','가끔 해요','잘 못해요'];
+  $('#e6Chk').innerHTML=Q.map((q,i)=>`<tr><td>${q}</td><td>${V.map((v,k)=>`<button data-i="${i}" data-k="${k}">${v}</button>`).join(' ')}</td></tr>`).join('');
+  function d(){$$('#e6Chk button').forEach(b=>b.classList.toggle('sel',D.chk[b.dataset.i]===+b.dataset.k));const n=Object.keys(D.chk).length;if(n<6)return;const t=Q.filter((q,i)=>D.chk[i]>0).length;
+    fb('#e6ChkFb',t?`더 노력하고 싶은 것이 ${t}가지 있어요. 이어서 만들 생활 규칙에 넣어 봐요.`:'여섯 가지를 늘 실천하고 있군요! 꾸준히 이어 갈 규칙을 만들어 봐요.',true);doneNav('s2');}
+  $$('#e6Chk button').forEach(b=>b.onclick=()=>{D.chk[b.dataset.i]=+b.dataset.k;save();d();rules();});setTimeout(d,0);})();
+{const d=needAll(2,'s3');pickOne('#e6P1','','',null,()=>d(1));pickOne('#e6P2','','',null,()=>d(2));}
+
+/* 규칙 만들기 */
+const has=t=>D.rules.some(r=>r.t===t);
+function rules(){[0,1].forEach(b=>{const own=D.rules.filter(r=>r.b===b&&!R[b].some(x=>x[0]===r.t));
+    $('#e6L'+b).innerHTML=R[b].map(x=>x[0]).concat(own.map(r=>r.t)).map((t,i)=>{const x=R[b][i];const st=x&&x[1]!=null&&D.chk[x[1]]>0;return `<button data-t="${esc(t)}" class="${has(t)?'sel':''}" aria-pressed="${has(t)}">${has(t)?'✓ ':''}${st?'★ ':''}${esc(t)}</button>`;}).join('');
+    $$('#e6L'+b+' button').forEach(x=>x.onclick=()=>tog(x.dataset.t,b));});
+  $('#e6RN').textContent=D.rules.length;table();}
+function tog(t,b){if(has(t))D.rules=D.rules.filter(r=>r.t!==t);else{if(D.rules.length>=6){fb('#e6RFb','규칙은 여섯 가지까지예요. 꼭 실천하고 싶은 것만 남겨요.','info');return;}D.rules.push({t,b});}
+  D.rules.sort((p,q)=>p.b-q.b);save();rules();say();}
+function say(){const n=D.rules.length,a=D.rules.some(r=>r.b===0),b=D.rules.some(r=>r.b===1);
+  if(n>=3&&a&&b){fb('#e6RFb','생활 규칙을 정했어요! 이어지는 실천 점검표에 저절로 들어가요.',true);doneNav('s4');}
+  else fb('#e6RFb',n<3?`규칙을 ${3-n}가지 더 골라요.`:a?'안전하게 사용하는 규칙도 하나 넣어요.':'효율적으로 사용하는 규칙도 하나 넣어요.','info');}
+$$('.e6-add button').forEach(b=>b.onclick=()=>{let t=$('#e6New').value.trim();if(t.length<6){fb('#e6RFb','언제, 무엇을 할지 드러나게 규칙을 써요.','info');return;}if(!/[.!]$/.test(t))t+='.';if(has(t)){fb('#e6RFb','이미 넣은 규칙이에요.','info');return;}
+  const n=D.rules.length;tog(t,+b.dataset.b);if(D.rules.length>n)$('#e6New').value='';});
+
+/* 점검표 */
+const DAY=['월','화','수','목','금'],SY=['','◎','○','△'],SN=['빈칸','매우 잘함','잘함','보통'];
+const mk=t=>D.mk[t]||[0,0,0,0,0];
+function vow(){$('#e6Vow').innerHTML=`나 <b>${esc(D.nm.trim())||'______'}</b> 은/는 다음의 전기 사용 생활 규칙을 지킬 것을 다짐합니다.`;}
+function table(){const T=$('#e6T');if(!D.rules.length){T.innerHTML='<tr><td>아직 정한 규칙이 없어요. 앞의 ‘규칙 만들기’에서 골라요.</td></tr>';res();return;}
+  T.innerHTML='<tr><th>전기 사용 생활 규칙</th>'+DAY.map(d=>`<th>${d}</th>`).join('')+'</tr>'+D.rules.map((r,i)=>`<tr><td>${esc(r.t)}</td>${DAY.map((d,k)=>{const m=mk(r.t)[k];return `<td><button data-r="${i}" data-d="${k}" aria-label="${d}요일 ${SN[m]}">${SY[m]}</button></td>`;}).join('')}</tr>`).join('');
+  $$('button',T).forEach(b=>b.onclick=()=>{const t=D.rules[+b.dataset.r].t,k=+b.dataset.d,a=mk(t).slice();a[k]=(a[k]+1)%4;D.mk[t]=a;save();b.textContent=SY[a[k]];b.setAttribute('aria-label',DAY[k]+'요일 '+SN[a[k]]);res();
+    const full=DAY.filter((d,j)=>D.rules.every(r=>mk(r.t)[j])).length;
+    if(full===5){fb('#e6TFb','일주일 동안 꾸준히 기록했어요! 이어서 결과를 살펴봐요.',true);doneNav('s5');}else if(full){fb('#e6TFb',`${full}일의 기록을 마쳤어요. 날마다 솔직하게 기록해요.`,true);doneNav('s5');}else fb('#e6TFb','','info');});res();}
+[['#e6Bn','bn'],['#e6No','no'],['#e6Nm','nm']].forEach(([q,k])=>{$(q).value=D[k];$(q).oninput=()=>{D[k]=$(q).value;save();vow();};});
+let clr=0;$('#e6Clr').onclick=()=>{if(!clr){clr=1;$('#e6Clr').textContent='한 번 더 누르면 지워요';setTimeout(()=>{clr=0;$('#e6Clr').textContent='기록 지우기';},3500);return;}clr=0;D.mk={};D.nm=D.bn=D.no='';D.feel='';['#e6Bn','#e6No','#e6Nm','#e6Feel'].forEach(q=>$(q).value='');save();vow();table();$('#e6Clr').textContent='기록 지우기';fb('#e6TFb','이름과 기록을 지웠어요. 정한 규칙은 남아 있어요.','info');};
+/* 인쇄 (A4 한 쪽) */
+const SH=document.createElement('div');SH.id='e6Sheet';document.body.appendChild(SH);
+function sheet(){const L=D.rules.slice();while(L.length<6)L.push(null);const f=D.feel.trim();
+  SH.innerHTML=`<h1>전기 사용 실천 점검표</h1><p class="w">6학년 <u>${esc(D.bn)}&nbsp;</u> 반 <u>${esc(D.no)}&nbsp;</u> 번 &nbsp; 이름: <u class="n">${esc(D.nm)}&nbsp;</u></p><p class="v">나 <u class="n">${esc(D.nm)}&nbsp;</u> 은/는 전기를 효율적이고 안전하게 사용하기 위해<br>다음의 생활 규칙을 지킬 것을 다짐합니다.</p>`
+  +`<table><tr><th>전기 사용 생활 규칙</th>${DAY.map(d=>`<th>${d}</th>`).join('')}</tr>${L.map(r=>`<tr><td>${r?esc(r.t):''}</td>${DAY.map((d,k)=>`<td>${r?SY[mk(r.t)[k]]:''}</td>`).join('')}</tr>`).join('')}</table><p class="l">매우 잘함: ◎ &nbsp; 잘함: ○ &nbsp; 보통: △</p>`
+  +`<p class="f">실천한 결과와 느낀 점</p><div class="fw"><div class="g">${esc(f)}</div>${'<div class="g"></div>'.repeat(f.length>90?2:4)}</div><p class="m">만든 사람: 초등교사 홍지희</p>`;}
+$('#e6Print').onclick=()=>{sheet();document.body.classList.add('e6-print');const end=()=>{document.body.classList.remove('e6-print');removeEventListener('afterprint',end);};addEventListener('afterprint',end);
+  fb('#e6TFb','빈칸이 있는 점검표는 잘 보이는 곳에 붙여 두고 날마다 기록해요.','info');setTimeout(()=>print(),120);};
+
+/* 결과 */
+function res(){const any=D.rules.some(r=>mk(r.t).some(x=>x));const L=any?D.rules.map(r=>[r.t,mk(r.t)]):[['빈 교실의 전등을 꺼요.',[1,2,3,1,2]],['냉난방기를 사용할 때 적정 온도를 유지해요.',[1,2,3,1,2]],['플러그의 머리 부분을 잡고 뽑아요.',[2,2,3,1,3]]];
+  $('#e6Res').innerHTML=L.map(([t,m])=>`<div>${esc(t)}</div><div class="e6-bar">${m.map(x=>`<i class="m${x?4-x:0}">${SY[x]}</i>`).join('')}</div>`).join('');
+  $('#e6ResN').textContent=any?`매우 잘함 ◎ ${L.reduce((a,[,m])=>a+m.filter(x=>x===1).length,0)}번 · 잘함 ○ ${L.reduce((a,[,m])=>a+m.filter(x=>x===2).length,0)}번 · 보통 △ ${L.reduce((a,[,m])=>a+m.filter(x=>x===3).length,0)}번 (왼쪽부터 월~금)`:'아직 기록이 없어 교과서의 예시를 보여 줘요. 점검표에 기록하면 내 결과로 바뀌어요.';}
+$('#e6Feel').value=D.feel;$('#e6Feel').oninput=()=>{D.feel=$('#e6Feel').value;save();};
+$('#e6FeelBtn').onclick=()=>{if($('#e6Feel').value.trim().length<12){fb('#e6FeelFb','잘 실천한 규칙이나 앞으로의 다짐을 조금 더 자세히 써요.','info');return;}fb('#e6FeelFb','잘 썼어요! 점검표를 인쇄하면 느낀 점도 함께 나와요. 일주일이 지난 뒤에도 꾸준히 실천해요.',true);doneNav('s6');};
+$('#e6PrBtn').onclick=()=>{const t=$('#e6Pr').value.trim();if(t.length<8){fb('#e6PrFb','친구가 잘한 점을 한 문장으로 써요.','info');return;}if(/바보|못했|못한|별로|싫어|최악|멍청/.test(t)){fb('#e6PrFb','비난하는 말 대신 잘한 점을 찾아 써요.',false);return;}fb('#e6PrFb','따뜻한 칭찬이에요! 서로 응원하면 더 꾸준히 실천할 수 있어요.',true);doneNav('s7');};
+vow();rules();if(D.rules.length)say();
+
+faces('s8','잘했어요! 정한 생활 규칙을 앞으로도 꾸준히 실천해요.','어려웠던 부분은 규칙 만들기부터 다시 해 봐요.');
+</script>

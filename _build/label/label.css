@@ -207,3 +207,17 @@ body[data-paper="label"] [data-paper="plain"],body[data-paper="plain"] [data-pap
 .lb-mini{flex:none;display:grid;grid-template-columns:repeat(4,7px);grid-auto-rows:6px;gap:2px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:3px}
 .lb-mini b{border-radius:1px;background:#E7EAEE}
 .lb-mini .c1{background:#D9473A}.lb-mini .c2{background:#2A6DB5}.lb-mini .c3{background:#3E9A3A}
+/* 재구조화(2026-12-24 선생님 요청): 빠르게·종류·명단·꾸미기·종이 단계로 나눠 한 번에 하나만 */
+.lb-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px;border-bottom:1px solid var(--line)}
+.lb-steps button{font:inherit;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 4px 11px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--soft);cursor:pointer;min-width:0}
+.lb-steps i{font-style:normal;font-size:13px;font-weight:700;width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--line)}
+.lb-steps b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-steps button:hover{color:var(--ink)}
+.lb-steps button[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.lb-steps button[aria-current] i{background:var(--acc);border-color:var(--acc);color:#fff}
+.lb-step[hidden]{display:none}
+.lb-snav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}
+.lb-sdone{font-size:14.5px;color:var(--soft)}
+details.lb-notes>summary{cursor:pointer;font-weight:700;font-size:17px}
+details.lb-notes[open]>summary{margin-bottom:8px}
+@media (max-width:520px){.lb-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}

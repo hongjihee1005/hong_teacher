@@ -1,0 +1,37 @@
+<div class="pd-tabs" role="tablist" aria-label="할 일 고르기"><button class="pd-tab" type="button" role="tab" data-p="pdMerge" aria-selected="true">📚 합치기</button><button class="pd-tab" type="button" role="tab" data-p="pdSplit" aria-selected="false">✂️ 자르기·쪽 골라내기</button></div>
+<section class="pd-pane" id="pdMerge">
+<section class="lt-card"><h2>1. 합칠 파일 넣기</h2>
+<label class="pd-drop" id="pmDrop"><input type="file" id="pmFile" accept="application/pdf,.pdf,image/png,image/jpeg" multiple hidden><b>여기를 눌러 파일 고르기</b><span>또는 PDF·JPG·PNG 파일을 끌어다 놓기 · 여러 개 한꺼번에</span></label>
+<p class="lt-msg" id="pmMsg"></p></section>
+<section class="lt-card"><div class="pd-hd"><h2>2. 차례 정하기</h2><span class="pd-cnt" id="pmCount"></span></div>
+<p class="pd-empty" id="pmEmpty">아직 넣은 파일이 없어요.</p><ol class="pd-list" id="pmList"></ol>
+<p class="pd-tip">↑ ↓ 단추나 끌어서 차례를 바꿔요. '넣을 쪽'을 비우면 그 파일의 모든 쪽이 들어가요. 그림은 A4 한 쪽에 맞춰 넣어요.</p></section>
+<section class="lt-card"><h2>3. 하나로 합치기</h2>
+<div class="lt-row"><button class="lt-btn go" type="button" id="pmGo" disabled>합쳐서 저장</button><button class="lt-btn pd-q" type="button" id="pmClear">모두 비우기</button></div>
+<p class="pd-tip">'merged-날짜-시각.pdf' 이름으로 저장돼요. 저장한 뒤 파일 이름을 바꿔 쓰세요.</p></section>
+</section>
+<section class="pd-pane" id="pdSplit" hidden>
+<section class="lt-card"><h2>PDF 열기</h2>
+<label class="pd-drop" id="psDrop"><input type="file" id="psFile" accept="application/pdf,.pdf" hidden><b>여기를 눌러 PDF 고르기</b><span>또는 PDF 파일 하나를 끌어다 놓기</span></label>
+<p class="lt-msg" id="psMsg"></p></section>
+<div id="psWork" hidden>
+<section class="lt-card"><div class="pd-hd"><h2 id="psName"></h2><button class="lt-btn pd-q" type="button" id="psClose">다른 파일</button></div>
+<div class="pd-bar"><span class="pd-bl">고르기</span><button class="pd-tb" type="button" id="psAll">모두</button><button class="pd-tb" type="button" id="psNone">풀기</button><button class="pd-tb" type="button" id="psOdd">홀수 쪽</button><button class="pd-tb" type="button" id="psEven">짝수 쪽</button>
+<span class="pd-rg"><input class="lt-in" id="psRange" placeholder="쪽 번호로 (예: 1-3, 7)" aria-label="쪽 번호로 고르기"><button class="pd-tb" type="button" id="psRangeGo">고르기</button></span></div>
+<p class="pd-sel" id="psSel"></p>
+<div class="pd-grid" id="psGrid"></div></section>
+<section class="lt-card"><h2>고른 쪽으로</h2><div class="lt-row">
+<button class="lt-btn go psneed" type="button" id="psKeep">고른 쪽만 새 PDF로</button><button class="lt-btn psneed" type="button" id="psDrop2">고른 쪽 빼고 저장</button><button class="lt-btn psneed" type="button" id="psRot">고른 쪽 90° 돌리기</button><button class="lt-btn" type="button" id="psRotSave">돌린 채 전체 저장</button></div></section>
+<section class="lt-card"><h2>여러 파일로 나누기</h2>
+<div class="pd-way"><span class="pd-wl">쪽마다</span><div class="lt-row"><button class="lt-btn" type="button" id="psEach">한 쪽씩 따로 (ZIP)</button></div></div>
+<div class="pd-way"><span class="pd-wl">같은 쪽 수로</span><div class="lt-row"><input class="lt-in pd-num" id="psK" type="number" min="1" value="2" aria-label="몇 쪽씩"><span>쪽씩</span><button class="lt-btn" type="button" id="psEvery">나눠 저장 (ZIP)</button></div></div>
+<div class="pd-way"><span class="pd-wl">용량으로</span><div class="lt-row"><input class="lt-in pd-num" id="psMB" type="number" min="0.1" step="0.5" value="10" aria-label="몇 MB 이하"><span>MB 이하씩</span><button class="lt-btn" type="button" id="psSize">나눠 저장 (ZIP)</button></div></div>
+<div class="pd-way"><span class="pd-wl">직접 정하기</span><div class="lt-row"><input class="lt-in" id="psGroups" placeholder="예: 1-3, 4-6, 7-10 → 파일 세 개"><button class="lt-btn" type="button" id="psSplit">나눠 저장 (ZIP)</button></div></div></section>
+</div></section>
+<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+<li>파일은 이 기기 브라우저 안에서만 다뤄요. 어디로도 보내지 않아요.</li>
+<li>비밀번호가 걸린 PDF는 열 수 없을 수 있어요. 스캔한 PDF도 쪽 단위로 그대로 자르고 합칠 수 있어요.</li>
+<li>'용량으로'는 정한 크기를 넘지 않게 앞쪽부터 쪽 단위로 끊어요. 쪽 수가 많으면 크기를 재느라 시간이 조금 걸려요.</li>
+<li>나누기는 PDF 여러 개를 ZIP 파일 하나로 묶어 저장해요. ZIP을 풀면 PDF가 나와요.</li>
+<li>저장하는 파일 이름은 영어·숫자로 만들어요(한글 이름은 브라우저에 따라 'download'로 바뀌어서). 저장한 뒤 이름을 바꿔 쓰세요.</li>
+<li>처음 쓸 때 PDF 도구(pdf-lib·pdf.js)를 인터넷에서 받아요. 학교 망에서 cdnjs가 막혀 있으면 쓸 수 없어요.</li></ul></section>

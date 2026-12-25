@@ -48,7 +48,7 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 .go{{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:18px;background:var(--acc);color:#fff;text-decoration:none;margin-top:14px}}
 .go b{{font-size:1.15em}}.go small{{opacity:.9;font-size:.8em}}
 .go.sub{{background:var(--bg);color:var(--ink);border:3px solid var(--line)}}
-.pv-f{{display:flex;flex-direction:column;gap:14px;margin-top:18px;max-width:420px}}
+.pv-f{{display:flex;flex-direction:column;gap:14px;margin-top:18px}}
 .pv-f input[type=password]{{flex:none;width:100%;box-sizing:border-box;height:52px;font:inherit;font-size:1.05em;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.25em}}
 .pv-f input[type=password]:focus{{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}}
 .pv-f input[type=password]::placeholder{{letter-spacing:normal;opacity:.6}}
@@ -62,6 +62,7 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 .pv-out{{font:inherit;font-size:.85em!important;background:none;color:var(--ink);border:0;padding:4px 0;margin-top:22px;opacity:.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}}
 main .back{{border-radius:10px!important}}
 .pv-err{{color:#C0392B;min-height:1.3em;margin:0;font-size:.9em}}
+.pv-err:empty{{display:none}}
 [hidden]{{display:none!important}}
 </style>{UNIFY}</head><body><main>
 <a class="back" href="../index.html">← 업무</a>

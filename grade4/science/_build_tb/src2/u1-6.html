@@ -1,0 +1,303 @@
+<!--
+title: 창의가 팡팡 · 내가 그린 행성 이름을 맞혀 봐
+unit: 1
+lesson: 9~10
+total: 12
+goal: 태양계 행성을 그리고, 행성 그림과 태양계 행성을 학습한 인공지능이 대답한 결과를 비교할 수 있어요.
+pages: 「과학」 32~33쪽 · 「실험관찰」 14~15쪽 · 지도서 158~163쪽
+-->
+<style>
+/* 1단원(2학기) 교과서 버전 5~10차시 공통 */
+[hidden]{display:none!important}
+.k-q{font-family:"Jua",sans-serif;font-size:1.08rem;margin:12px 0 6px}
+.big{font-size:1.1rem}
+.b-sky{border:3px solid var(--navy);border-radius:clamp(12px,1.4vw,22px);background:#0d1430;overflow:hidden}
+.b-sky svg{display:block;width:100%;height:auto}
+.b-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+.b-ctl button{min-height:2.3rem;font-size:.92rem;padding:.2em .8em;border-width:2px}
+.b-cnt{font-family:"Jua",sans-serif;color:var(--muted);font-size:.95rem}
+.b-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(10px,1.2vw,20px);align-items:center}
+.b-match{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:8px 14px;align-items:stretch}
+.b-match .col{display:flex;flex-direction:column;gap:8px}
+.b-match button{text-align:left;min-height:2.6rem;flex:1}
+.b-match button.t3pr{background:#bdf0cf;border-color:var(--good);color:#0d5a31}
+.hs{cursor:pointer}.hs:focus{outline:none}.hs:focus-visible>*{stroke:#ffc93c;stroke-width:5}
+.b-note{border:2px solid var(--line);border-radius:14px;padding:8px 14px;margin-top:14px;font-size:.92rem}
+.b-note summary{cursor:pointer;font-family:"Jua",sans-serif}
+.b-note ul{margin:6px 0 2px;padding-left:1.2em}
+#quiz>div{margin-bottom:6px}
+input.k-in{font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-width:0;width:100%}
+@media (max-width:700px){.b-two,.b-match{grid-template-columns:minmax(0,1fr)}}
+.a6-role{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.a6-role button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:.4em;min-height:4.4rem;white-space:normal}
+.a6-role small{font-size:.86rem;color:var(--muted);min-height:1.4em}
+.a6-chip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:8px}
+.a6-chip button{min-height:2.3rem;font-size:.92rem;padding:.1em 0;border-width:2px;white-space:nowrap}
+.a6-chip button.used{background:#bdf0cf;border-color:var(--good);color:#0d5a31}
+.a6-cls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.a6-cls button{padding:.3em;font-size:.9rem;border-width:2px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.a6-cls svg{width:100%;max-width:5rem;background:#0d1430;border-radius:8px}
+.a6-cls .no{display:block;width:100%;max-width:5rem;aspect-ratio:80/50;border:2px dashed var(--line);border-radius:8px}
+body.ov #ph4{max-height:230px}
+.a6-note{border:2px solid #f0c24b;background:#fff4d6;color:#6b4a00;border-radius:12px;padding:8px 14px;font-size:.95rem;margin:0 0 10px}
+.a6-draw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:center}
+.a6-draw .lb,.a6-draw p.lb{font-family:"Jua",sans-serif;font-size:.95rem;margin:8px 0 4px}
+.a6-pal{display:flex;flex-wrap:wrap;gap:6px}
+.a6-pal button{min-height:2.2rem;font-size:.88rem;padding:.1em .6em;border-width:2px}
+.a6-pal button.cl{width:2.2rem;min-width:2.2rem;padding:0;border-radius:50%;border-color:#8a8f98;box-shadow:inset 0 0 0 1.5px #8a8f98!important}
+.a6-pal button.cl.sel{outline:4px solid var(--sun);outline-offset:1px}
+html body .a6-draw canvas{display:block;width:100%;height:auto;max-height:none;border:3px solid var(--navy);border-radius:16px;background:#fff;touch-action:none;cursor:crosshair}
+.a6-pic{display:block;width:100%;border:3px solid var(--navy);border-radius:14px;background:#fff}
+.a6-bar{display:grid;grid-template-columns:4em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-family:"Jua",sans-serif;font-size:.92rem;margin:3px 0}
+.a6-bar i{display:block;height:.9em;border-radius:6px;background:var(--line);overflow:hidden}
+.a6-bar i b{display:block;height:100%;background:var(--sky)}
+.a6-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.a6-three div{border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.a6-three b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:1.15rem}
+.a6-three span{font-size:.88rem;color:var(--muted)}
+@media (max-width:700px){.a6-draw{grid-template-columns:minmax(0,1fr)}.a6-role{grid-template-columns:repeat(2,minmax(0,1fr))}.a6-chip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+
+<section id="s1" data-nav="도입">
+  <span class="stage">도입 · 「과학」 32쪽</span>
+  <h2>우리 생활에서 인공지능을 어떻게 이용할까요?</h2>
+  <p>인공지능을 이용하면 그림을 분석해 무엇을 그렸는지 알아낼 수 있어요. 인공지능을 이용하는 예를 모두 골라요.</p>
+  <div class="pick" id="p1" data-glue="1"><button data-a="1" data-m="주변을 살피며 스스로 달려요.">스스로 운전하는 자율 주행차</button><button data-a="1" data-m="사람의 말을 알아듣고 대답해요.">말을 알아듣는 스마트 스피커</button><button data-a="0" data-m="사람이 손으로 돌려서 쓰는 도구예요.">손으로 돌리는 연필깎이</button><button data-a="1" data-m="여러 나라의 말을 다른 말로 바꾸어 줘요.">다른 나라 말을 바꾸어 주는 번역기</button></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s2" data-nav="역할 나누기">
+  <span class="stage">계획하기 1 · 「과학」 32쪽 · 「실험관찰」 14쪽</span>
+  <h2>누가 어떤 행성 사진을 찾을지 역할을 나누어요</h2>
+  <p>모둠원을 고르고, 그 모둠원이 찾을 행성을 두 개씩 눌러요.</p>
+  <div class="a6-role" id="ro" data-glue="1"></div>
+  <div class="a6-chip" id="roP" data-glue="1"></div>
+  <div class="fb" id="roFb" data-glue="1"></div>
+</section>
+
+<section id="s3" data-nav="사진 찾기">
+  <span class="stage">계획하기 2 · 「과학」 32쪽</span>
+  <h2>행성 사진은 어떻게 찾아 모으면 좋을까요?</h2>
+  <p>알맞은 방법을 모두 골라요.</p>
+  <div class="pick" id="p3" data-glue="1"><button data-a="1" data-m="인터넷의 정보가 모두 맞는 것은 아니에요.">믿을 만한 정보인지 확인해요</button><button data-a="1" data-m="어디에서 찾았는지 적어 두어요.">사진의 출처를 밝혀요</button><button data-a="1" data-m="사진 자료가 많을수록 인공지능이 더 잘 구별해요.">행성마다 사진을 여러 장씩 찾아요</button><button data-a="0" data-m="한 장만으로는 인공지능이 행성의 특징을 잘 배우기 어려워요.">행성마다 사진을 한 장만 찾아요</button><button data-a="1" data-m="행성별로 나누어 두면 올리기 쉬워요.">행성별로 나누어 저장해요</button><button data-a="0" data-m="이름을 확인하지 않으면 인공지능이 잘못 배울 수 있어요.">이름을 확인하지 않고 저장해요</button></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s4" data-nav="사진 올리기">
+  <span class="stage">계획하기 3·4 · 「과학」 32쪽</span>
+  <h2>행성 이름에 맞게 자료를 올려 학습시켜요</h2>
+  <p class="a6-note">이 화면은 <b>인공지능을 흉내 낸 간단한 모형</b>이에요. 진짜 인공지능이 아니며, 행성의 특징을 적은 표만 견주어 답해요.</p>
+  <div class="b-two" data-glue="1"><div><div class="b-sky"><svg id="ph4" viewBox="0 0 400 270" role="img" aria-label="이름을 붙일 행성 그림"></svg></div><p class="b-cnt" id="ct4" style="margin:6px 0 0"></p></div><div class="a6-cls" id="cl4"></div></div>
+  <div class="fb" id="fb4" data-glue="1"></div>
+</section>
+
+<section id="s5" data-nav="행성 그리기">
+  <span class="stage">해 보기 1·2 · 「과학」 33쪽 · 「실험관찰」 14쪽</span>
+  <h2>그리고 싶은 행성을 정하고 그림으로 나타내요</h2>
+  <div class="a6-chip" id="me5" style="margin:0 0 10px"></div>
+  <div class="a6-draw" data-glue="1">
+    <canvas id="cv" width="640" height="440" aria-label="행성을 그리는 종이"></canvas>
+    <div>
+      <p class="lb" style="margin-top:0">색</p><div class="a6-pal" id="co5"></div>
+      <p class="lb">붓 굵기</p><div class="a6-pal" id="sz5"></div>
+      <p class="lb">도움</p><div class="a6-pal"><button id="ci5">둥근 바탕 칠하기</button><button id="un5">되돌리기</button><button id="cr5">모두 지우기</button></div>
+      <div class="b-ctl"><button class="main" id="ok5">그림 완성하고 저장하기</button></div>
+    </div>
+  </div>
+  <div class="fb" id="fb5" data-glue="1"></div>
+</section>
+
+<section id="s6" data-nav="그림 문제">
+  <span class="stage">해 보기 3 · 「과학」 33쪽 · 「실험관찰」 15쪽</span>
+  <h2>학습한 모형에 그림 문제를 내요</h2>
+  <p>이 모형은 그림을 직접 보지 못해요. <b>내 그림에 나타난 특징</b>을 골라 알려 주면, 학습한 표와 견주어 답해요.</p>
+  <div class="b-two" data-glue="1" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)"><img class="a6-pic" id="im6" alt="내가 그린 행성 그림"><div><div class="a6-pal" id="ft6"></div><div class="b-ctl"><button class="main" id="go6">어떤 행성일까? 물어보기</button></div><div id="br6" style="margin-top:8px"></div></div></div>
+  <div class="fb" id="fb6" data-glue="1"></div>
+</section>
+
+<section id="s7" data-nav="나누기">
+  <span class="stage">나누기 1·2 · 「과학」 33쪽 · 「실험관찰」 15쪽</span>
+  <h2>모둠원의 대답과 모형의 대답을 비교해요</h2>
+  <p>모둠원에게 그림을 보여 주고, 모둠원이 생각한 행성을 눌러요.</p>
+  <div class="b-two" data-glue="1" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)"><img class="a6-pic" id="im7" alt="모둠원에게 보여 주는 행성 그림"><div><div class="a6-chip" id="fr7" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 10px"></div><div class="a6-three"><div><span>내가 그린 행성</span><b id="r7a">?</b></div><div><span>모형의 대답</span><b id="r7b">?</b></div><div><span>모둠원의 대답</span><b id="r7c">?</b></div></div></div></div>
+  <div class="fb" id="fb7" data-glue="1"></div>
+  <p class="k-q">✏️ 내 그림에서 행성의 특징을 잘 표현한 점을 써 봐요.</p>
+  <textarea id="w7" rows="2" data-glue="1" aria-label="잘 표현한 점" placeholder="(행성 이름)의 (특징)을 잘 표현했다."></textarea>
+  <div class="row" style="margin-top:8px" data-glue="1"><button class="main" id="w7B">쓴 글 살펴보기</button></div><div class="fb" id="w7Fb" data-glue="1"></div>
+</section>
+
+<section id="s8" data-nav="친구 그림">
+  <span class="stage">나누기 3 · 「과학」 33쪽</span>
+  <h2>친구들의 그림에서 잘 표현한 점을 찾아요</h2>
+  <div class="b-sky" style="background:#fff;width:min(100%,120vh);margin:0 auto"><svg id="ex8" viewBox="0 0 900 210" role="img" aria-label="친구들이 그린 행성 그림 가, 나, 다"></svg></div>
+  <div class="b-match" id="mt8" style="margin-top:10px" data-glue="1"></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s9" data-nav="바르게 쓰기">
+  <span class="stage">도우미 · 「과학」 33쪽</span>
+  <h2>인공지능의 대답은 어떻게 받아들여야 할까요?</h2>
+  <p>인공지능이 내 토성 그림을 보고 ‘목성’이라고 대답했어요. 알맞은 태도를 모두 골라요.</p>
+  <div class="pick" id="p9" data-glue="1"><button data-a="1">대답이 맞는지 다시 확인해요</button><button data-a="0" data-m="인공지능도 틀릴 수 있어요. 내가 아는 행성의 특징과 견주어 봐요.">인공지능의 말이니 목성이라고 고쳐 써요</button><button data-a="1">인공지능의 대답에만 의존하지 않아요</button><button data-a="1">토성의 고리가 잘 드러나는지 그림을 살펴봐요</button></div>
+  <div class="fb" data-glue="1"></div>
+</section>
+
+<section id="s10" data-nav="형성 평가">
+  <span class="stage">형성 평가</span>
+  <h2>확인해 봐요</h2>
+  <div id="quiz"></div>
+  <p class="jua big" style="margin-top:14px">✏️ 서술형: 인공지능이 답한 정보를 이용할 때 주의할 점을 써 봐요.</p>
+  <textarea id="wr" rows="2" aria-label="서술형 답" placeholder="인공지능이 답한 정보는 ~."></textarea>
+  <div class="row" style="margin-top:8px"><button class="main" id="wrB">내 답 살펴보기</button></div><div class="fb" id="wrFb"></div>
+</section>
+
+<section id="s11" data-nav="함께 평가">
+  <span class="stage">함께 평가하기 · 「실험관찰」 15쪽</span>
+  <h2>오늘 공부를 되돌아봐요</h2>
+  <table>
+    <tr><td>행성별로 자료를 알맞게 분류했어요.</td><td class="face" data-r="0"></td></tr>
+    <tr><td>행성의 표면적인 특징을 생각하면서 그림을 그렸어요.</td><td class="face" data-r="1"></td></tr>
+    <tr><td>친구가 그린 행성 그림을 바른 자세로 감상했어요.</td><td class="face" data-r="2"></td></tr>
+  </table>
+  <div class="fb" id="selfFb"></div>
+  <details class="b-note"><summary>선생님께 · 수업 안내</summary><ul>
+    <li>이 화면의 모형은 인공지능이 아니라 학생이 고른 특징의 수를 표와 견주는 모형이에요(이 자료). 그림은 어디로도 보내지 않아요. 실제 활동은 ‘가르칠 수 있는 기계 학습 누리집’에서 해요.</li>
+    <li>누리집을 쓸 때: 무선 인터넷을 미리 점검하고, 실행이 어려우면 컴퓨터실을 이용해요. 행성마다 사진을 5장 이상 모으고, 학급 공유 폴더를 쓰면 더 많이 모을 수 있어요.</li>
+    <li>분류 항목에 행성 이름을 적고 사진을 올려 학습시킨 뒤, 미리 보기에 그림을 올리거나 카메라로 비추어요. 누리집에는 학생 얼굴이나 이름이 담긴 사진을 올리지 않게 해 주세요(이 자료).</li>
+    <li>서로 그린 행성의 특징이 달라도 비난하지 않고, 잘 표현한 점을 칭찬하게 해요.</li>
+  </ul></details>
+</section>
+
+<script>
+/* ===== 1단원(2학기) 5~10차시 공통 도우미 ===== */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bat=w=>{const k=w.charCodeAt(w.length-1)-44032;return k>=0&&k<11172&&k%28>0;};
+/* 여러 개 고르기: data-a="1"이 정답, 결과는 상자 바로 다음 .fb */
+function pickAll(box,okMsg,noMsg,sec,cb){const bs=$$(box+' button'),need=bs.filter(b=>b.dataset.a==='1').length,got=new Set(),out=$(box).nextElementSibling;
+  bs.forEach(b=>b.onclick=()=>{if(b.dataset.a==='1'){b.classList.add('right');got.add(b);
+      if(got.size===need){fb(out,okMsg,true);if(sec)doneNav(sec);if(cb)cb();}else fb(out,(b.dataset.m?b.dataset.m+' ':'')+'좋아요! ('+got.size+'/'+need+')','info');}
+    else{b.classList.add('wrong');fb(out,b.dataset.m||noMsg,false);}});}
+/* 형성 평가 고르기 문제: items [{q,o:[…],a,e,h}] */
+function quiz(box,items,cb){const ok=new Set();items.forEach((it,k)=>{const d=document.createElement('div');
+  d.innerHTML='<p class="jua big" style="margin:10px 0 6px">'+it.q+'</p><div class="pick'+(it.one?' one':'')+'"></div><div class="fb"></div>';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$$('button',$('.pick',d)).forEach(x=>x.classList.remove('right','wrong'));
+    if(i===it.a){b.classList.add('right');fb($('.fb',d),'정답! '+it.e,true);ok.add(k);if(ok.size===items.length&&cb)cb();}
+    else{b.classList.add('wrong');fb($('.fb',d),'다시 생각해 봐요. '+(it.h||''),false);}};$('.pick',d).appendChild(b);});
+  $(box).appendChild(d);});}
+/* 짝 잇기: matcher('#box', [[왼쪽, 오른쪽, 풀이]…], 다 맞힘 글, 섹션) */
+function matcher(box,pairs,okMsg,sec,cb){const B=$(box),out=B.nextElementSibling;B.innerHTML='<div class="col L"></div><div class="col R"></div>';
+  let cur=null,n=0;const L=$('.L',B),R=$('.R',B);
+  pairs.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('t3pr'))return;$$('.L button',B).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cur=i;fb(out,'‘'+p[0]+'’'+(bat(p[0])?'과':'와')+' 이어지는 것을 골라요.','info');};L.appendChild(b);});
+  shuffle(pairs.map((p,i)=>[p,i])).forEach(([p,i])=>{const b=document.createElement('button');b.textContent=p[1];b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('t3pr'))return;
+    if(cur===null){fb(out,'먼저 이름을 하나 골라요.','info');return;}
+    if(cur===i){b.classList.add('t3pr');const lb=$('.L button[data-i="'+i+'"]',B);lb.classList.remove('sel');lb.classList.add('t3pr');cur=null;n++;
+      /* 맞힌 짝은 같은 줄에 오게 자리를 바꿈 */const o=R.children[i];if(o!==b){const m=document.createElement('i');b.before(m);o.before(b);m.replaceWith(o);}
+      if(n===pairs.length){fb(out,okMsg,true);if(sec)doneNav(sec);if(cb)cb();}else fb(out,'맞아요! '+(p[2]||'')+' ('+n+'/'+pairs.length+')','info');}
+    else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);fb(out,'다시 생각해 봐요. '+(p[3]||''),false);}};R.appendChild(b);});}
+/* 그림 속 누르기 */
+function tap(el,f,lab){el.classList.add('hs');el.setAttribute('tabindex','0');el.setAttribute('role','button');if(lab)el.setAttribute('aria-label',lab);el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e);}});}
+/* 늘 같은 어림수(그림 무늬 자리) */
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+/* 행성 그림: planet(이름, 가운데 x, y, 반지름) → SVG 글. 색·무늬·고리는 「과학」 24~25쪽 */
+const PN=['수성','금성','지구','화성','목성','토성','천왕성','해왕성'];
+const PC={수성:['#c9cbce','#8b8e93'],금성:['#f7dc8a','#d29a3a'],지구:['#5fb2ee','#1d5fa8'],화성:['#ea8a5c','#b3441f'],목성:['#f8efe0','#cfa67c'],토성:['#f1dcae','#c39a5c'],천왕성:['#c3f0ee','#63bdc2'],해왕성:['#6b9cf5','#2347b5']};
+let pid=0;
+function ringPart(cx,cy,r,front,k,o){/* 앞쪽 반·뒤쪽 반 고리 */
+  const a=o.rx*r,b=o.ry*r,s=front?1:0;
+  return '<path d="M'+(cx-a)+' '+cy+' A'+a+' '+b+' 0 0 '+(front?0:1)+' '+(cx+a)+' '+cy+'" fill="none" stroke="'+o.c+'" stroke-width="'+(o.w*r)+'" opacity="'+o.op+'"/>';}
+function planet(n,cx,cy,r,op){op=op||{};const id='pl'+(++pid),c=PC[n],R=rng(PN.indexOf(n)*977+5);let m='';
+  const el=(x,y,a,b,f,o)=>'<ellipse cx="'+(cx+x*r)+'" cy="'+(cy+y*r)+'" rx="'+a*r+'" ry="'+b*r+'" fill="'+f+'"'+(o?' opacity="'+o+'"':'')+'/>';
+  if(n==='수성')[[-.45,-.3,.2],[.2,-.55,.14],[.45,.05,.23],[-.1,.15,.13],[-.5,.4,.15],[.12,.58,.2],[-.05,-.2,.09],[.68,-.4,.1],[-.75,.05,.08],[.55,.55,.1]].forEach(q=>{m+=el(q[0],q[1],q[2],q[2]*.92,'#6f7277',.75)+el(q[0]+.03,q[1]+.04,q[2]*.78,q[2]*.7,'#a9acb1');});
+  if(n==='금성')for(let i=0;i<15;i++)m+=el(R()*1.7-.85,R()*1.7-.85,.15+R()*.28,.07+R()*.11,R()<.5?'#c98a2e':'#fdeeb8',.5);
+  if(n==='지구')m+='<g fill="#4f9d4a" transform="translate('+cx+' '+cy+') scale('+r/50+')"><path d="M-38 -22 q10 -14 26 -12 q10 4 4 12 q-10 2 -8 10 q-6 10 -14 4 q-12 -2 -8 -14z"/><path d="M-10 8 q12 -6 18 4 q0 14 -10 24 q-8 -6 -8 -28z"/><path d="M12 -30 q16 -8 28 4 q10 14 2 24 q-12 6 -18 -4 q-12 -4 -12 -24z" fill="#a98a4e"/><path d="M26 18 q10 -4 14 4 q-2 10 -12 8z"/></g><g fill="#fff" opacity=".85">'+'<ellipse cx="'+cx+'" cy="'+(cy-.93*r)+'" rx="'+.4*r+'" ry="'+.12*r+'"/><ellipse cx="'+cx+'" cy="'+(cy+.95*r)+'" rx="'+.45*r+'" ry="'+.13*r+'"/></g><path d="M'+(cx-.7*r)+' '+(cy+.06*r)+' q'+.35*r+' '+-.14*r+' '+.7*r+' 0 M'+(cx-.1*r)+' '+(cy-.5*r)+' q'+.3*r+' '+-.1*r+' '+.55*r+' .04" stroke="#fff" stroke-width="'+.08*r+'" stroke-linecap="round" fill="none" opacity=".7"/>';
+  if(n==='화성'){[[-.3,-.1,.42,.14],[.35,.2,.36,.13],[-.2,.48,.3,.1],[.25,-.45,.25,.09]].forEach(q=>m+=el(q[0],q[1],q[2],q[3],'#8c3216',.5));m+=el(0,-.97,.3,.1,'#fff3ea',.9);}
+  if(n==='목성'){[[-.72,.13,'#c08a5e'],[-.38,.16,'#b06d42'],[-.06,.08,'#d9b48c'],[.2,.17,'#b87a4e'],[.52,.1,'#cf9f74'],[.78,.12,'#b98a62']].forEach(q=>m+='<rect x="'+(cx-r)+'" y="'+(cy+q[0]*r)+'" width="'+2*r+'" height="'+q[1]*r+'" fill="'+q[2]+'" opacity=".85"/>');m+=el(.38,.34,.22,.13,'#c4512f');}
+  if(n==='토성')[[-.6,.16,'#d8b77c'],[-.2,.12,'#c9a164'],[.15,.18,'#dcbf88'],[.55,.14,'#c39a5c']].forEach(q=>m+='<rect x="'+(cx-r)+'" y="'+(cy+q[0]*r)+'" width="'+2*r+'" height="'+q[1]*r+'" fill="'+q[2]+'" opacity=".8"/>');
+  if(n==='천왕성')[[-.35,.1],[.2,.12]].forEach(q=>m+='<rect x="'+(cx-r)+'" y="'+(cy+q[0]*r)+'" width="'+2*r+'" height="'+q[1]*r+'" fill="#fff" opacity=".22"/>');
+  if(n==='해왕성')m+=el(-.25,.12,.26,.15,'#16307f',.85)+el(-.2,.3,.2,.03,'#e4edff',.9)+el(.3,-.35,.25,.03,'#e4edff',.6);
+  const RG={목성:{rx:1.45,ry:.1,w:.02,c:'#d8c3a8',op:.5,t:-4},토성:{rx:1.85,ry:.5,w:.3,c:'#cdb184',op:1,t:-14},천왕성:{rx:1.5,ry:.16,w:.022,c:'#cfeef0',op:.6,t:-82},해왕성:{rx:1.5,ry:.2,w:.022,c:'#a9c0f5',op:.5,t:-20}}[n];
+  const rg=op.noRing?null:RG,ro=x=>rg?'<g transform="rotate('+rg.t+' '+cx+' '+cy+')">'+x+'</g>':'';
+  return '<defs><radialGradient id="'+id+'g" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient><radialGradient id="'+id+'s" cx=".36" cy=".32" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient><clipPath id="'+id+'c"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/></clipPath></defs>'
+    +ro(rg?ringPart(cx,cy,r,false,0,rg)+(n==='토성'?ringPart(cx,cy,r,false,0,{rx:1.72,ry:.465,w:.03,c:'#7d6540',op:.8}):''):'')
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#'+id+'g)"/><g clip-path="url(#'+id+'c)">'+m+'</g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#'+id+'s)"/>'
+    +ro(rg?ringPart(cx,cy,r,true,0,rg)+(n==='토성'?ringPart(cx,cy,r,true,0,{rx:1.72,ry:.465,w:.03,c:'#7d6540',op:.8}):''):'');}
+function starfield(w,h,n,s){const R=rng(s);let o='';for(let i=0;i<n;i++)o+='<circle cx="'+(R()*w).toFixed(1)+'" cy="'+(R()*h).toFixed(1)+'" r="'+(.6+R()*1.1).toFixed(1)+'" fill="#fff" opacity="'+(.25+R()*.45).toFixed(2)+'"/>';return o;}
+const jo=(w,a,b)=>w+(bat(w)?a:b);
+pickAll('#p1','맞아요! 자율 주행차, 스마트 스피커, 번역기처럼 우리는 생활에서 인공지능을 이용하고 있어요.','다시 생각해 봐요.','s1');
+
+/* ---------- 역할 나누기 ---------- */
+{const R=[[],[],[],[]];let c=0;
+ const draw=()=>{$$('#ro button').forEach((b,i)=>{b.classList.toggle('sel',i===c);$('small',b).textContent=R[i].join(', ')||'아직 없어요';});$$('#roP button').forEach(b=>b.classList.toggle('used',R.some(r=>r.includes(b.textContent))));};
+ [0,1,2,3].forEach(i=>{const b=document.createElement('button');b.innerHTML='모둠원 '+(i+1)+'<small></small>';b.onclick=()=>{c=i;draw();};$('#ro').appendChild(b);});
+ PN.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{const w=R.findIndex(r=>r.includes(n));if(w>=0){R[w]=R[w].filter(x=>x!==n);c=w;draw();fb('#roFb',jo(n,'을','를')+' 다시 고를 수 있게 뺐어요.','info');return;}
+   if(R[c].length>=2){fb('#roFb','한 사람이 두 행성씩 맡아요. 다른 모둠원을 골라요.',false);return;}
+   R[c].push(n);const t=R.flat().length;if(t===8){draw();fb('#roFb','역할을 고르게 나누었어요! 맡은 사진을 다 찾으면 도움이 필요한 친구를 도와요.',true);doneNav('s2');return;}
+   if(R[c].length===2)c=R.findIndex(r=>r.length<2);draw();fb('#roFb','좋아요! ('+t+'/8)','info');};$('#roP').appendChild(b);});draw();}
+
+pickAll('#p3','맞아요! 믿을 만한 사진을 행성마다 여러 장 찾고, 출처를 밝혀 행성별로 저장해요.','다시 생각해 봐요.','s3');
+
+/* ---------- 자료 올리기 ---------- */
+const TB={수성:['회색','충돌 구덩이'],금성:['노란색','얼룩'],지구:['파란색','초록색 육지'],화성:['붉은색'],목성:['흰색','연한 갈색','줄무늬','희미한 고리'],토성:['연한 갈색','뚜렷한 고리'],천왕성:['청록색','줄무늬','희미한 고리'],해왕성:['파란색','동그란 무늬','희미한 고리']};
+const HN={수성:'회색이고 충돌 구덩이가 많은 행성이에요.',금성:'노란색이고 얼룩진 것처럼 보이는 행성이에요.',지구:'바다와 육지가 보이는 행성이에요.',화성:'붉게 보이는 행성이에요.',목성:'줄무늬가 있는 가장 큰 행성이에요.',토성:'고리가 뚜렷하게 보이는 행성이에요.',천왕성:'청록색이고 희미한 줄무늬가 있는 행성이에요.',해왕성:'파란색에 동그란 무늬가 있는 행성이에요.'};
+const LEARN=new Set();
+{const Q=shuffle(PN);const cur=()=>Q[LEARN.size];
+ const draw=()=>{const n=cur();$('#ph4').innerHTML=starfield(400,270,45,11)+(n?planet(n,200,135,n==='토성'?66:92):'<text x="200" y="142" text-anchor="middle" font-family="Jua" font-size="26" fill="#fff">모형 학습을 마쳤어요</text>');
+  $('#ct4').textContent='올린 자료 '+LEARN.size+'/8';
+  $$('#cl4 button').forEach(b=>{const m=b.dataset.n;$('span',b).innerHTML=LEARN.has(m)?'<svg viewBox="0 0 80 50" aria-hidden="true">'+planet(m,40,25,m==='토성'?12:17)+'</svg>':'<i class="no"></i>';b.classList.toggle('right',LEARN.has(m));});};
+ PN.forEach(n=>{const b=document.createElement('button');b.dataset.n=n;b.innerHTML='<span style="display:grid;place-items:center;width:100%"></span>'+n;b.onclick=()=>{const c=cur();if(!c||LEARN.has(n))return;if(n!==c){fb('#fb4','이름이 달라요. '+HN[c]+' 잘못된 이름으로 올리면 모형이 잘못 배워요.',false);return;}
+   LEARN.add(n);draw();if(LEARN.size===8){fb('#fb4','여덟 행성의 특징을 모두 학습시켰어요! 이제 행성을 그려 문제를 내 봐요.',true);doneNav('s4');}else fb('#fb4','맞아요, '+n+(bat(n)?'이에요.':'예요.')+' 이 이름으로 올렸어요.','info');};$('#cl4').appendChild(b);});draw();}
+
+/* ---------- 그리기 ---------- */
+let mine=null,saved=null,friend=null,modelA=null;
+{const cv=$('#cv'),g=cv.getContext('2d'),C=[['회색','#9a9da2'],['노란색','#f2c83f'],['주황색','#ee8f3c'],['붉은색','#c94a2a'],['연한 갈색','#d8b27c'],['갈색','#9a6236'],['파란색','#2f63c9'],['청록색','#6fcbce'],['초록색','#4f9d4a'],['흰색','#ffffff'],['검은색','#23262b']];
+ let col=C[0][1],size=16,undo=[],down=null,n=0;const wipe=()=>{g.fillStyle='#fff';g.fillRect(0,0,640,440);};wipe();
+ const keep=()=>{undo.push(g.getImageData(0,0,640,440));if(undo.length>12)undo.shift();};
+ const pt=e=>{const b=cv.getBoundingClientRect(),k=640/b.width;return[(e.clientX-b.left)*k,(e.clientY-b.top)*k];};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();keep();try{cv.setPointerCapture(e.pointerId);}catch(_){}down=pt(e);n++;g.fillStyle=col;g.beginPath();g.arc(down[0],down[1],size/2,0,7);g.fill();});
+ cv.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);g.strokeStyle=col;g.lineWidth=size;g.lineCap='round';g.beginPath();g.moveTo(...down);g.lineTo(...p);g.stroke();down=p;});
+ ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>down=null));
+ C.forEach(([t,c],i)=>{const b=document.createElement('button');b.className='cl'+(i?'':' sel');b.style.setProperty('background',c,'important');b.title=t;b.setAttribute('aria-label',t);b.onclick=()=>{col=c;$$('#co5 button').forEach(x=>x.classList.toggle('sel',x===b));};$('#co5').appendChild(b);});
+ [['가늘게',7],['보통',16],['굵게',36]].forEach(([t,s])=>{const b=document.createElement('button');b.textContent=t;b.classList.toggle('sel',s===16);b.onclick=()=>{size=s;$$('#sz5 button').forEach(x=>x.classList.toggle('sel',x===b));};$('#sz5').appendChild(b);});
+ $('#ci5').onclick=()=>{keep();n++;g.fillStyle=col;g.beginPath();g.arc(320,220,130,0,7);g.fill();g.strokeStyle='#0003';g.lineWidth=3;g.stroke();};
+ $('#un5').onclick=()=>{if(undo.length){g.putImageData(undo.pop(),0,0);n=Math.max(0,n-1);}};$('#cr5').onclick=()=>{keep();wipe();n=0;};
+ PN.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>{mine=p;$$('#me5 button').forEach(x=>x.classList.toggle('sel',x===b));fb('#fb5',jo(p,'을','를')+' 그려요. '+HN[p],'info');};$('#me5').appendChild(b);});
+ $('#ok5').onclick=()=>{if(!mine){fb('#fb5','먼저 그리고 싶은 행성을 정해요.',false);return;}if(n<3){fb('#fb5','행성의 무늬와 고리도 생각하며 조금 더 그려 봐요.',false);return;}
+  saved=cv.toDataURL('image/png');$('#im6').src=$('#im7').src=saved;friend=modelA=null;$$('#ft6 button').forEach(x=>x.classList.remove('sel'));$('#br6').innerHTML='';fb('#fb6','','info');fb('#fb7','','info');cmp();fb('#fb5','그림을 저장했어요! 이제 모형과 모둠원에게 그림 문제를 내 봐요.',true);doneNav('s5');};
+ g.fillStyle='#6b7480';g.font='34px sans-serif';g.textAlign='center';g.fillText('먼저 행성을 그려요',320,230);$('#im6').src=$('#im7').src=cv.toDataURL('image/png');wipe();}
+
+/* ---------- 모형: 고른 특징과 표에 적힌 특징이 몇 개 같은지 세기 ---------- */
+const FT=['회색','노란색','붉은색','흰색','연한 갈색','파란색','청록색','충돌 구덩이','얼룩','줄무늬','동그란 무늬','초록색 육지','뚜렷한 고리','희미한 고리'];
+FT.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>b.classList.toggle('sel');$('#ft6').appendChild(b);});
+$('#go6').onclick=()=>{if(!saved){fb('#fb6','먼저 앞 단계에서 행성을 그리고 저장해요.',false);return;}if(!LEARN.size){fb('#fb6','모형이 아직 아무것도 배우지 않았어요. ‘사진 올리기’에서 먼저 학습시켜요.',false);return;}
+ const F=$$('#ft6 .sel').map(b=>b.textContent);if(!F.length){fb('#fb6','내 그림에 나타난 특징을 먼저 골라요.',false);return;}
+ const S=PN.filter(p=>LEARN.has(p)).map(p=>[p,TB[p].filter(x=>F.includes(x)).length]).sort((a,b)=>b[1]-a[1]),top=S[0][1],T=S.filter(s=>s[1]===top).map(s=>s[0]);
+ $('#br6').innerHTML=S.slice(0,4).map(([p,c])=>'<div class="a6-bar"><span>'+p+'</span><i><b style="width:'+c/F.length*100+'%"></b></i><span>'+c+'개</span></div>').join('')+'<p class="tip" style="margin:4px 0 0">고른 특징 '+F.length+'개 가운데 표와 같은 특징의 수예요.</p>';
+ if(!top){modelA='모름';fb('#fb6','학습한 표에 같은 특징이 없어 답하지 못했어요. 자료를 더 올리거나 특징을 다시 골라요.',false);}
+ else if(T.length>1){modelA='모름';fb('#fb6','같은 특징의 수가 똑같아 '+T.join(', ')+' 가운데 하나로 정하지 못했어요. 그림에 나타난 특징을 더 골라 봐요.','info');}
+ else{modelA=T[0];fb('#fb6','모형의 대답: '+T[0]+'! '+(T[0]===mine?'내가 그린 행성과 같아요.':'내가 그린 행성은 '+mine+(bat(mine)?'이에요':'예요')+'. 고른 특징이 '+mine+'의 특징과 맞는지 살펴봐요.'),T[0]===mine?true:'info');doneNav('s6');}cmp();};
+function cmp(){$('#r7a').textContent=friend&&mine||'?';$('#r7b').textContent=friend?(modelA||'묻지 않음'):'?';$('#r7c').textContent=friend||'?';$$('#fr7 button').forEach(b=>b.classList.toggle('sel',b.textContent===friend));}
+let a7=false,b7=false;
+PN.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>{if(!saved){fb('#fb7','먼저 ‘행성 그리기’에서 그림을 저장해요.',false);return;}friend=p;cmp();const f=p===mine,m=modelA===mine;
+ fb('#fb7',f&&m?'모형과 모둠원이 모두 맞혔어요! 행성의 특징이 잘 드러난 그림이에요.':f?'모둠원이 맞혔어요! 어떤 점을 보고 알았는지 물어봐요.':'모둠원은 다르게 생각했어요. 그렇게 생각한 까닭을 듣고, 어떤 특징을 더 나타내면 좋을지 이야기해 봐요.',f?true:'info');a7=true;if(b7)doneNav('s7');};$('#fr7').appendChild(b);});
+$('#w7B').onclick=()=>{const t=$('#w7').value.trim();if(!t){fb('#w7Fb','먼저 글을 써 보세요.',false);return;}const p=PN.some(n=>t.includes(n)),f=/구덩이|줄무늬|고리|색|얼룩|무늬|육지|바다|기체/.test(t);
+ if(p&&f){fb('#w7Fb','행성의 어떤 특징을 잘 표현했는지 분명하게 썼어요!',true);b7=true;if(a7)doneNav('s7');}else fb('#w7Fb',(p?'색깔, 무늬, 고리 가운데 무엇을 잘 표현했는지 써 봐요.':'행성 이름도 넣어 써 봐요.')+' 예) 목성 표면의 줄무늬를 잘 표현했다.','info');};
+
+/* ---------- 친구 그림 ---------- */
+$('#ex8').innerHTML='<rect x="-300" width="1500" height="210" fill="#fff"/><g stroke-linecap="round" stroke-linejoin="round" fill="none">'
+ +'<circle cx="150" cy="92" r="68" fill="#f3e6d2" stroke="#8a6440" stroke-width="4"/><g stroke="#b87646" stroke-width="10"><path d="M100 52 q50 8 100 -2"/><path d="M87 82 q62 10 126 -2"/><path d="M90 118 q58 10 122 -4"/></g><path d="M108 142 q40 8 84 -2" stroke="#d6a377" stroke-width="8"/><ellipse cx="178" cy="101" rx="13" ry="7" fill="#c4512f"/>'
+ +'<circle cx="450" cy="92" r="48" fill="#dcb67e" stroke="#8a6440" stroke-width="4"/><path d="M412 72 q38 8 76 0 M407 112 q42 8 86 -2" stroke="#c0935a" stroke-width="7"/><path d="M406 78 C350 86 332 108 356 118 C400 132 520 112 548 86 C560 70 530 62 494 72" stroke="#a97f4b" stroke-width="11"/><path d="M406 88 C366 94 352 106 370 110 C410 118 510 102 534 84" stroke="#ecd6a6" stroke-width="4"/>'
+ +'<circle cx="750" cy="92" r="58" fill="#a7aaae" stroke="#5e6267" stroke-width="4"/><g fill="#7a7d82" stroke="#55585c" stroke-width="3"><circle cx="726" cy="66" r="12"/><circle cx="772" cy="78" r="15"/><circle cx="736" cy="112" r="16"/><circle cx="778" cy="122" r="9"/><circle cx="708" cy="94" r="7"/></g></g>'
+ +'<g font-family="Jua" font-size="24" text-anchor="middle" fill="#15313d"><text x="150" y="196">가</text><text x="450" y="196">나</text><text x="750" y="196">다</text></g>';
+matcher('#mt8',[['그림 가','목성 표면의 줄무늬를 잘 표현했어요','','그림에 무엇이 그려져 있는지 살펴봐요.'],['그림 나','토성의 뚜렷한 고리를 잘 표현했어요','','그림에 무엇이 그려져 있는지 살펴봐요.'],['그림 다','수성의 충돌 구덩이를 잘 표현했어요','','그림에 무엇이 그려져 있는지 살펴봐요.']],'잘 찾았어요! 친구의 그림에서 잘 표현한 점을 찾아 칭찬해 줘요.','s8');
+pickAll('#p9','맞아요! 인공지능의 대답에만 의존하지 않고, 답한 정보가 맞는지 확인해요.','다시 생각해 봐요.','s9');
+
+/* ---------- 평가 ---------- */
+let qa=false,qb=false;
+quiz('#quiz',[{q:'1. 인공지능이 행성을 더 잘 구별하게 하려면 어떻게 해야 할까요?',o:['행성 이름에 맞는 사진을 여러 장 학습시킨다','한 행성의 사진만 학습시킨다','사진에 아무 이름이나 붙인다'],a:0,one:1,e:'이름에 맞는 사진 자료가 많을수록 더 잘 구별해요.',h:'인공지능은 우리가 올린 자료로 학습해요.'},
+ {q:'2. 토성을 그릴 때 꼭 나타내면 좋은 특징은?',o:['초록색 육지','충돌 구덩이','뚜렷한 고리','붉은색 표면'],a:2,e:'토성은 고리가 뚜렷하게 보여요.',h:'토성의 겉모습을 떠올려 봐요.'}],()=>{qa=true;if(qb)doneNav('s10');});
+$('#wrB').onclick=()=>{const t=$('#wr').value.trim();if(!t){fb('#wrFb','먼저 답을 써 보세요.',false);return;}
+ if(/확인|의존|틀릴|틀린|맞는지|다시 (살펴|찾)|그대로 믿/.test(t)){fb('#wrFb','잘 썼어요! 예) 인공지능의 답에만 의존하지 않고, 답한 정보가 맞는지 확인한다.',true);qb=true;if(qa)doneNav('s10');}
+ else fb('#wrFb','인공지능의 대답은 늘 맞을까요? 대답을 받은 뒤에 해야 할 일을 써 봐요.','info');};
+faces('s11','멋져요! 행성의 특징이 드러나게 그리고, 인공지능의 대답을 바르게 살펴보았어요.','어려웠던 부분은 다시 해 봐요. 행성의 색깔, 무늬, 고리를 하나씩 떠올리면 그리기 쉬워요.');
+</script>

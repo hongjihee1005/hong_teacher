@@ -32,6 +32,11 @@ if(hs.length&&!location.hash){var last=null;try{last=localStorage.getItem(LK)}ca
  var hd=last!==null&&document.querySelector('.u-toggle[data-ubh="ub'+last+'"]');
  if(hd){hd.click();var uc=hd.querySelector('.u-cnt');(uc||hd).insertAdjacentHTML(uc?'beforebegin':'beforeend','<span class="u-last">지난번</span>')}}
 })();
+(function(){/* 차시 목록(2026-12-25 선생님 요청 '메뉴 디자인 다시'): 이름표 '1단원 2차시'를 '2차시 | 수업 이름' 줄로, 단계 이름(S 개념 찾기)은 작은 글씨로 */
+[].forEach.call(document.querySelectorAll('main .grid'),function(g){var c=[].filter.call(g.children,function(x){return x.matches('a.card:not(.room)')});if(!c.length||c.length!==g.children.length)return;
+ var t=c.map(function(x){return x.querySelector('.tag')});if(!t.every(function(x){return x&&/차시/.test(x.textContent)}))return;
+ g.classList.add('hj-les');t.forEach(function(x){var p=x.textContent.trim().split(/\s*·\s*/),i=p.findIndex(function(y){return /차시/.test(y)}),n=p.splice(i,1)[0].replace(/^\d+\s*단원\s*/,'').replace(/~/g,'\u2060~\u2060');
+  x.textContent=n;x.removeAttribute('style');if(p.length){var k=document.createElement('span');k.className='le-k';k.textContent=p.join(' · ');x.after(k)}})})})();
 (function(){/* 단원 단추로 한 단원만 고르면 그 단원을 바로 펼침 */
 document.querySelectorAll('.ubtn').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.u==='0')return;
  var pane=b.closest('.pane')||document;setTimeout(function(){pane.querySelectorAll('.ugrp[data-u="'+b.dataset.u+'"] .u-toggle[aria-expanded="false"]').forEach(function(t){t.click()})},0)})});})();
@@ -43,14 +48,17 @@ var top=document.querySelector('.hj-top');if(!top)return;
 (function(){var H=document.documentElement,TK='hj-teacher',TH='0852a11a21216be74d8ce359a17cc20179f4bd9d1d72e31926a63ab76174a7cd',FIND='https://script.google.com/macros/s/AKfycbwbCR4HlnjGRCgiw-4QokCxKdwHycQK62KY-ElSnr3uksLg3pe4v4OwedJXejVUtGmG/exec'/* 비밀번호 찾기: 선생님 구글 Apps Script 웹 앱 주소(비면 단추 없음) */,isT=H.classList.contains('hj-t');
  /* 선생님 도구 안내(2026-12-13 선생님: '교실 도구에 없는데?' → 숨긴 자리에 '선생님 모드에서 보여요' 한 줄) */
  var lost=[];if(!isT)[].forEach.call(document.querySelectorAll('.hj-tonly'),function(e){var p=e.parentNode;if(!p)return;
-  if(e.tagName==='A'&&p.matches&&p.matches('.hj-ddm,main .grid')){var k=lost.filter(function(x){return x.p===p})[0];if(k)k.n++;else lost.push({p:p,n:1})}
+  if(e.tagName==='A'&&p.matches&&p.matches('.hj-ddm,.hj-ddg,main .grid')){var P=p.matches('.hj-ddg')?p.parentNode:p.closest&&p.closest('.bn-g')?p.closest('.bn'):p;var k=lost.filter(function(x){return x.p===P})[0];if(k)k.n++;else lost.push({p:P,n:1})}
   p.removeChild(e)});
+ /* 교실 도구 펼침 묶음: 링크가 다 빠진 묶음은 제목째 뺌(2026-12-24) */
+ [].forEach.call(document.querySelectorAll('.hj-ddg'),function(g){if(!g.querySelector('a'))g.parentNode.removeChild(g)});
+ [].forEach.call(document.querySelectorAll('.hj-bento .bn-g'),function(g){var d=g.querySelector('.grid');if(d&&!d.children.length)g.parentNode.removeChild(g)});
  var b=document.querySelector('.hj-tbtn');
  lost.forEach(function(x){if(!document.contains(x.p)||!x.p.children.length)return;var m=x.p.classList.contains('hj-ddm');
   var h=document.createElement(b?'button':'p');if(b)h.type='button';h.className='hj-thint'+(m?' in':'');
   h.innerHTML='<span class="hj-thl" aria-hidden="true"></span><span class="hj-tht"><b>선생님 도구 '+x.n+'개</b> <span>선생님 모드에서 보여요</span></span>'+(b?'<span class="hj-tgo">켜기</span>':'');
   if(b)h.addEventListener('click',function(e){e.stopPropagation();b.scrollIntoView({block:'center'});b.click()});
-  if(m)x.p.appendChild(h);else x.p.parentNode.insertBefore(h,x.p.nextSibling)});
+  if(m||x.p.classList.contains('bn'))x.p.appendChild(h);else x.p.parentNode.insertBefore(h,x.p.nextSibling)});
  if(!b)return;b.textContent=isT?'교사 메뉴 끄기':'선생님';
  b.setAttribute('aria-label',isT?'이 기기에서 교사 메뉴 끄기':'교사 메뉴 켜기');
  function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('hj-teacher:'+t)).then(function(d){return [].map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
@@ -58,9 +66,11 @@ var top=document.querySelector('.hj-top');if(!top)return;
   if(isT){if(confirm('이 기기에서 교사 메뉴를 끌까요?\n(다시 켜려면 비밀번호가 필요해요)')){try{localStorage.removeItem(TK)}catch(e){}location.reload()}return}
   var d=document.createElement('div');d.className='hj-tdlg';d.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="hj-tdh"><h2 id="hj-tdh">교사 메뉴 켜기</h2>'+
    '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 우리 반 교실·업무 메뉴와 선생님 도구가 보여요. 같이 쓰는 컴퓨터에서는 쓴 뒤 꺼 주세요.</p>'+
-   '<input type="password" autocomplete="current-password" aria-label="비밀번호"><p class="hj-terr" aria-live="polite"></p>'+
-   '<p class="hj-tmail">비밀번호를 모르시는 선생님은 <a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로 메일을 보내 문의해 주세요. 소속 학교와 이름을 적어 주시면 확인한 뒤 안내해 드려요.</p>'+
-   (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p><button type="button" class="hj-tfind">비밀번호 찾기 (만든 사람 전용)</button></p>':'')+'<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div></form>';
+   '<input type="password" autocomplete="current-password" aria-label="비밀번호">'+
+   '<p class="hj-tmail">※ 교사 메뉴 비밀번호가 궁금하신 분들은<br><a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로 문의해 주세요.</p>'+
+   '<p class="hj-terr" aria-live="polite"></p>'+
+   '<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div>'+
+   (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p class="hj-tfp"><button type="button" class="hj-tfind">비밀번호 찾기 (만든 사람 전용)</button></p>':'')+'</form>';
   document.body.appendChild(d);var f=d.querySelector('form'),inp=d.querySelector('input'),er=d.querySelector('.hj-terr');
   function close(){d.parentNode&&d.parentNode.removeChild(d);b.focus()}
   d.addEventListener('click',function(e){if(e.target===d)close()});d.querySelector('.hj-tx').onclick=close;
@@ -280,13 +290,14 @@ function go(){if(document.getElementById('hj-call'))return;
  '.l{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.l a{color:#24609F;font-weight:700;text-decoration:none}.l a:hover{text-decoration:underline}'+
  '.n{font-size:12.5px;color:#4B5465;margin-top:8px}@media print{:host{display:none}}'+
  '@media (prefers-color-scheme:dark){.b{background:#22314F;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.4)}}'+
+ '@media (max-width:600px){.b{width:40px;padding:0;justify-content:center}.b .t{display:none}}'+
  '@media (prefers-reduced-motion:reduce){:host{transition:none!important}}</style>'+
  '<div class="p" role="dialog" aria-label="이 페이지로 학생 부르기"><div class="h">이 페이지로 학생 부르기<button class="x" aria-label="닫기">×</button></div>'+
  '<label for="rc">방 코드 (교사 화면에서 연 방)</label><input id="rc" autocomplete="off" placeholder="예: hong32">'+
  '<label for="lk">학생용 주소</label><div class="r"><input id="lk" readonly><button class="c" id="cp">복사</button></div>'+
  '<div class="l"><a id="qr" target="_blank" rel="noopener">QR 크게 보기</a><a id="tc" href="'+MON+'/teacher" target="_blank" rel="noopener">교사 화면 열기</a></div>'+
  '<p class="n">이 단추는 선생님 모드인 기기에서만 보여요. 학생은 이 주소로 들어오면 메인 화면을 거치지 않고 이 페이지에서 바로 참여해요.</p></div>'+
- '<button class="b" title="이 페이지로 학생 부르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>학생 부르기</button>';
+ '<button class="b" title="이 페이지로 학생 부르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="t">학생 부르기</span></button>';
  var P=R.querySelector('.p'),rc=R.getElementById('rc'),lk=R.getElementById('lk'),qr=R.getElementById('qr');
  var i=location.pathname.indexOf('/hong_teacher/'),root=location.origin+(i>=0?location.pathname.slice(0,i+13):'')+'/';
  try{rc.value=localStorage.getItem('hj-watch-room')||''}catch(e){}
@@ -304,7 +315,23 @@ function go(){if(document.getElementById('hj-call'))return;
  function lift(){lift.q=0;var h=innerHeight,y=12;
   document.querySelectorAll('footer.hjfoot,.hjfoot').forEach(function(f){var r=f.getBoundingClientRect();if(r.height&&r.top<h&&r.bottom>0)y=Math.max(y,h-r.top+12)});
   document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
-  host.style.bottom=Math.round(y)+'px'}
+  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 오른쪽 아래, 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
+  y=Math.min(y,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
+  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
+  var hit=hitAt(12,y),side='l';
+  if(hit){if(!hitAt(W-12-hw,y))side='r';else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(12,y2))y=y2}}
+  host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
+  host.style.bottom=Math.round(Math.max(12,y))+'px'}
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}
- addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);lift()}
+ addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);setInterval(q,1000);lift()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+/* 학년 쪽 '이 학년 자료 찾기'(2026-12-24 선생님 요청) — 목록은 apply_theme.py gfind()가 .hj-gidx에 넣음 */
+(function(){function go(){var w=document.querySelector('.hj-gfind');if(!w)return;var d;try{d=JSON.parse(w.querySelector('.hj-gidx').textContent)}catch(e){return}
+ var inp=w.querySelector('input'),r=w.querySelector('.hj-gfr'),dir=w.parentNode.querySelector('.hj-gdir');
+ function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function run(){var q=inp.value.trim().replace(/\s+/g,' ');if(!q){r.hidden=true;r.innerHTML='';if(dir)dir.hidden=false;return}
+  var ws=q.toLowerCase().split(' '),hit=d.filter(function(x){var t=(x[0]+' '+x[2]).toLowerCase();return ws.every(function(k){return t.indexOf(k)>=0})});
+  r.innerHTML=hit.length?hit.slice(0,60).map(function(x){return '<a href="'+esc(x[1])+'"><b>'+esc(x[0])+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</a>'}).join('')+(hit.length>60?'<p class="hj-gfn">'+hit.length+'개 가운데 60개만 보여요. 낱말을 더 적어 보세요.</p>':''):'<p class="hj-gfn">맞는 자료가 없어요. 다른 말로 찾아 보세요.</p>';
+  r.hidden=false;if(dir)dir.hidden=true}
+ inp.addEventListener('input',run);inp.addEventListener('keydown',function(e){if(e.key==='Escape'){inp.value='';run()}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

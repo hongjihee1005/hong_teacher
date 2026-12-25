@@ -11,6 +11,8 @@
   var SPEED = { f: .5, n: 1, s: 2, off: 0 }, SPNAME = { f: '빠르게', n: '보통', s: '느긋하게', off: '끄기' };
   var RANKS = ['폰', '나이트', '비숍', '룩', '퀸', '킹'];
   var PHASE = { say: '📖 설명', ex: '👀 예시', do: '👆 따라 하기', pr: '✏️ 연습', sum: '⭐ 마무리' };
+  /* 단계 진행 표시 아이콘(선 그림) */
+  var PHI = { say: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg>', ex: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>', do: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6.5 7S5 18 4 15l-1.2-3a1.5 1.5 0 0 1 2.7-1.2L8 14"/></svg>', pr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="M13.5 6.5l4 4"/></svg>', sum: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></svg>' };
 
   /* ---------- 기록 ---------- */
   var DB = {};
@@ -430,17 +432,19 @@
     var back = btn('← 차시 목록', 'cs-back', function () { location.hash = ''; });
     top.appendChild(back);
     top.appendChild(h('div', 'cs-lt', '<small>' + MD.no + '마당 · ' + (l.unit + 1) + '단원 · ' + l.no + '차시</small><b>' + l.title + '</b>'));
+    var ph = h('div', 'cs-phases'); top.appendChild(ph);
     var tools = h('div', 'cs-row cs-tools'); toolBtns(tools, true, function () { if (cur && cur.hint) cur.hint(HT.lv + 1); else if (cur && cur.noHint) cur.noHint(); }); top.appendChild(tools);
     app.appendChild(top);
-    var ph = h('div', 'cs-phases'); app.appendChild(ph);
-    var run = h('div', 'cs-run'), bh = h('div', 'cs-bwrap'), panel = h('div', 'cs-panel');
-    run.appendChild(bh); run.appendChild(panel); app.appendChild(run);
+    var run = h('div', 'cs-run'), bh = h('div', 'cs-bwrap'), side = h('div', 'cs-side'), panel = h('div', 'cs-panel');
+    side.appendChild(top.querySelector('.cs-lt')); side.appendChild(panel);
+    run.appendChild(bh); run.appendChild(side); app.appendChild(run);
     view = CB.make(bh, { onSq: function (i, e) { if (view.onSq) view.onSq(i, e); } });
     var lastPh = '';
     function phases(t) {
       var order = ['say', 'ex', 'do', 'pr', 'sum'], have = {}; steps.forEach(function (s) { have[s.t] = 1; });
-      ph.innerHTML = ''; order.forEach(function (k) { if (!have[k]) return; var b = btn(PHASE[k], 'cs-ph' + (k === t ? ' cs-ph-now' : ''), function () { si = steps.findIndex(function (x) { return x.t === k; }); go(); }); b.title = PHASE[k] + '(으)로 가기'; ph.appendChild(b); });
-      ph.appendChild(h('span', 'cs-ph-n', (si + 1) + ' / ' + steps.length));
+      var past = true;
+      ph.innerHTML = ''; order.forEach(function (k) { if (!have[k]) return; if (k === t) past = false; var nm = PHASE[k].replace(/^\S+\s/, ''); var b = btn('<b>' + PHI[k] + '</b><span>' + nm + '</span>', 'cs-ph' + (k === t ? ' cs-ph-now' : past ? ' cs-ph-done' : ''), function () { si = steps.findIndex(function (x) { return x.t === k; }); go(); }); b.title = nm + '(으)로 가기'; if (k === t) b.setAttribute('aria-current', 'step'); ph.appendChild(b); });
+      var cn = panel.parentNode && panel.parentNode.querySelector('.cs-cntline'); if (!cn) { cn = h('div', 'cs-cntline'); panel.parentNode.insertBefore(cn, panel.nextSibling); } cn.textContent = (si + 1) + ' / ' + steps.length;
     }
     function nav(canBack) {
       var row = h('div', 'cs-row cs-navrow');
@@ -452,7 +456,7 @@
     function go() {
       goId++; hush(); stopTimer(); HT.task = null; if (cur && cur.stop) cur.stop(); cur = null; view.onSq = null;
       var s = steps[si]; panel.innerHTML = ''; if (s.t !== lastPh) { lastPh = s.t; } phases(s.t);
-      panel.appendChild(h('div', 'cs-phl', PHASE[s.t]));
+      panel.appendChild(h('div', 'cs-phl', PHASE[s.t].replace(/^\S+\s/, '')));
       bh.hidden = false; run.classList.remove('cs-nob');
       if (s.t === 'say' || s.t === 'ex') {
         if (s.big) { var bg = h('div', 'cs-big'); s.big.forEach(function (c) { bg.appendChild(h('span', '', '<svg viewBox="0 0 100 100" aria-hidden="true">' + PC.svg(c) + '</svg>')); }); panel.appendChild(bg); }

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ko" class="g-seodang"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한자 마법 서당 3D</title>
+<meta name="claude:search" content="한자 급수 8급·7급Ⅱ·7급·6급Ⅱ·6급·5급Ⅱ·5급 500자를 배우는 초등 한자 게임 '한자 마법 서당' 3D. 글자 조각(부수)을 합쳐 한자를 만들고, 붓으로 획순대로 쓰면 글자가 3D 물건으로 바뀌어 서당 마당에 모여요. 훈음·낱말 확인 문제.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>{CSS}</style></head><body>
+<main>
+<header class="sh-head"><h1>한자 마법 서당 <span>3D</span></h1><p>한자 급수 8급~5급 · 혼자</p><a class="sh-home" href="../../common/hanja/index.html">한자 급수 자료</a></header>
+<section class="sh-stage th-seodang hm" id="shStage" aria-label="한자 마법 서당">
+<div class="sh-tool"><button type="button" class="sh-btn" id="shHome" hidden>돌아가기</button><i></i><div class="sh-set"><button type="button" class="sh-btn" id="shSet" aria-expanded="false" aria-controls="shPop">설정</button><div class="sh-pop" id="shPop" role="group" aria-label="설정" hidden><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div></div></div>
+<div class="sh-wrap"><div class="sh-view" id="shView"><canvas id="shCv" aria-label="3D 서당 화면"></canvas><div class="sh-pins" id="shPins"></div>
+<div class="mn-hud" id="sdHud" hidden><div id="sdLv"></div><div id="sdStep"></div></div>
+<div class="sh-load" id="shLoad"><b>서당 문을 여는 중이에요</b></div></div>
+<div class="sh-panel" id="shPanel"></div></div>
+</section>
+<details class="sh-how"><summary>선생님 안내</summary><ul>
+<li><b>노는 순서</b> 급을 고르고 수업을 시작하면 글자를 다섯 개씩 배워요. 글자 만나기, 조각 합치기, 붓으로 쓰기, 글자 깨우기를 차례로 하고 끝에 확인 문제를 풀어요.</li>
+<li><b>글자 수</b> 8급 50자, 7급Ⅱ 50자, 7급 50자, 6급Ⅱ 75자, 6급 75자, 5급Ⅱ 100자, 5급 100자로 모두 500자예요. 급마다 새로 배우는 글자만 나와요.</li>
+<li><b>마당</b> 수업을 마칠 때마다 등불이 하나씩 켜지고, 물건이 되는 글자는 마당에 모여요. 물건을 누르면 훈음을 들을 수 있어요. 급이 오를수록 서당이 커져요.</li>
+<li><b>확인 문제</b> 처음 틀리면 도움을 받아 다시 풀고, 틀린 글자는 뒤에 한 번 더 나와요. 마법 시험에서는 틀렸던 글자가 먼저 나와요.</li>
+<li><b>쓰기</b> 시간이 모자라면 첫 화면에서 붓글씨를 넘기도록 바꿀 수 있어요. 획순 자료가 없는 21자(道, 運, 神 등)는 쓰기 없이 배워요.</li>
+<li>조각 풀이와 외우는 이야기는 글자의 생김새를 기억하기 쉽게 정리한 것으로, 글자가 처음 만들어진 까닭과 다를 수 있어요.</li>
+<li><b>저장</b> 배운 글자는 이 기기의 브라우저에만 저장돼요. 다른 기기로 옮겨지지 않고, 인터넷 기록을 지우면 사라져요.</li>
+<li>말소리는 AI로 만든 목소리예요.</li>
+<li><b>자료 출처</b> 배정한자·훈음 한국어문회(<a href="https://github.com/rycont/hanja-grade-dataset" target="_blank" rel="noopener">hanja-grade-dataset</a>), 획순 <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>(Ulrich Apel, CC BY-SA 3.0)·<a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noopener">Hanzi Writer data</a>(Arphic Public License), 한자어 <a href="https://github.com/libhangul/libhangul" target="_blank" rel="noopener">libhangul</a>(BSD)</li></ul></details>
+<p class="sh-foot">만든 사람: 초등교사 홍지희</p>
+</main>
+<script>{SOUND}
+window.SHL={LINES};window.V3V={VOICE};window.SDD={DATA};</script>
+<script>(function(){var vi=document.getElementById('shVol'),vn=document.getElementById('shVolN'),mb=document.getElementById('shBgm'),st=document.getElementById('shStage'),fb=document.getElementById('shFull');vi.value=Math.round(SND3.vol()*100);vn.textContent=vi.value;vi.oninput=function(){SND3.vol(vi.value/100);vn.textContent=vi.value};vi.onchange=function(){SND3.ding()};mb.setAttribute('aria-pressed',SND3.bgm());mb.onclick=function(){SND3.bgm(!SND3.bgm());mb.setAttribute('aria-pressed',SND3.bgm())};
+function big(){return document.fullscreenElement===st||st.classList.contains('max')}function lab(){fb.textContent=big()?'작게 보기':'크게 보기'}
+fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab);
+var sb=document.getElementById('shSet'),sp=document.getElementById('shPop');function pop(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o)}sb.onclick=function(){pop(sp.hidden)};fb.addEventListener('click',function(){pop(false)});document.addEventListener('pointerdown',function(e){if(!sp.hidden&&!e.target.closest('.sh-set'))pop(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden){pop(false);sb.focus()}})})();</script>
+<script>{BRK}</script>
+<script>{VIEW}</script></body></html>

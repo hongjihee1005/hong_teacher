@@ -1,0 +1,118 @@
+/* 체스 전자칠판 수업 판 — 디자인 B-1(판 초록·크림, 따뜻한 미색 바탕, '이어서'만 산호색). 1920×1080 무대를 화면 크기에 맞춰 줄이고 키움 */
+:root{--bg:#F7F4EE;--paper:#fff;--ink:#1F2A24;--soft:#7A827C;--line:#E3DED3;--deep:#1F3A2B;--g:#6A994E;--gs:#E4EFD9;--go:#F26B4F;--acc:#4E7D3A;--bad:#C9463B;--bads:#FBE4E0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121B16;--paper:#1B2820;--ink:#EEF1EA;--soft:#9DA89F;--line:#2C3B31;--deep:#DCEBD0;--gs:#26402F;--acc:#8FC06E;--bads:#4A2420}}
+:root[data-theme=dark]{--bg:#121B16;--paper:#1B2820;--ink:#EEF1EA;--soft:#9DA89F;--line:#2C3B31;--deep:#DCEBD0;--gs:#26402F;--acc:#8FC06E;--bads:#4A2420}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Pretendard,'Pretendard Variable',system-ui,sans-serif;word-break:keep-all;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:4px solid var(--go);outline-offset:3px}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.credit,.hj-contact{position:fixed;left:-9999px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
+/* 머리줄 */
+#top{position:absolute;left:64px;right:64px;top:36px;height:96px;display:flex;align-items:center;gap:26px}
+.ic{width:72px;height:72px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px rgba(31,58,43,.14);display:grid;place-items:center;font-size:34px;flex:none}
+#tt{min-width:0;flex:0 1 560px}
+#tt small{display:block;font-size:24px;font-weight:700;color:var(--acc)}
+#tt b{display:block;font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chaps{flex:1;display:flex;justify-content:center}
+#chaps button{position:relative;width:124px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:19px;font-weight:700;color:var(--soft)}
+#chaps button b{position:relative;z-index:1;width:50px;height:50px;border-radius:50%;background:var(--paper);border:3px solid var(--line);display:grid;place-items:center;font-size:24px}
+#chaps button::before{content:"";position:absolute;top:24px;right:50%;width:100%;height:4px;background:var(--line)}
+#chaps button:first-child::before{display:none}
+#chaps .done,#chaps .now{color:var(--deep)}
+#chaps .done::before,#chaps .now::before{background:var(--g)}
+#chaps .done b{background:var(--g);border-color:var(--g);color:#fff}
+#chaps .now b{background:#1F3A2B;border-color:#1F3A2B;color:#fff;box-shadow:0 0 0 8px rgba(106,153,78,.25)}
+#chaps button:disabled{opacity:.35;cursor:default}
+#tools{display:flex;gap:14px;flex:none}
+.chip{height:64px;padding:0 26px;border-radius:32px;background:var(--paper);box-shadow:0 2px 8px rgba(31,58,43,.14);font-size:25px;font-weight:700;display:flex;align-items:center;gap:10px}
+.chip.on{background:var(--gs)}
+#fsBtn{width:64px;height:64px;font-size:30px}
+/* 판·큰 말 */
+#boardBox,#bigBox{position:absolute;left:96px;top:168px;width:790px;height:790px}
+#boardBox .cs-board{border-radius:16px;overflow:hidden;box-shadow:0 0 0 10px var(--paper),0 26px 50px -18px rgba(31,58,43,.45)}
+#boardBox .cs-svg{display:block;width:100%;height:auto;background:var(--paper)}
+.cs-co{font:700 26px Pretendard,sans-serif;fill:var(--acc)}
+.cs-lb{font:800 40px Pretendard,sans-serif;fill:#1E1A17;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:7px}
+.cs-blink{animation:bl 1s ease-in-out infinite}@keyframes bl{50%{opacity:.15}}
+#boardBox.ask .cs-svg{cursor:pointer}
+#bigBox{display:none;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:12px;background:#EEEED2;border-radius:24px;box-shadow:0 26px 50px -18px rgba(31,58,43,.45)}
+#bigBox svg{width:330px;height:330px}
+#bigBox.n1 svg{width:520px;height:520px}#bigBox.n3 svg,#bigBox.n4 svg{width:300px;height:300px}#bigBox.n5 svg,#bigBox.n6 svg{width:230px;height:230px}
+/* 설명 */
+#panel{position:absolute;left:960px;right:96px;top:168px;height:790px;display:flex;flex-direction:column;gap:26px;overflow:hidden}
+#panel.wide{left:96px}
+.kick{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:800;color:var(--acc)}
+.kick::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--go)}
+.ln p{font-size:46px;line-height:1.5;font-weight:700;margin-bottom:20px;padding-left:28px;border-left:9px solid transparent}
+.ln p.past{color:var(--soft);font-weight:600}
+.ln p.now{border-left-color:var(--go)}
+.ln b{color:var(--acc)}
+.ln p.past b{color:inherit}
+.cap{font-size:36px;font-weight:700;background:var(--gs);border-radius:18px;padding:16px 26px;line-height:1.45}
+.q{font-size:48px;line-height:1.45;font-weight:800}
+.q b{color:var(--acc)}
+.opts{display:flex;flex-wrap:wrap;gap:16px}
+.opts button{min-width:150px;font-size:40px;font-weight:800;background:var(--paper);border-radius:22px;padding:16px 34px;box-shadow:0 2px 8px rgba(31,58,43,.16)}
+.opts button.ok{background:var(--g);color:#fff}
+.opts button.no{background:var(--bads);color:var(--bad);animation:sh .35s}
+.opts button.dim{opacity:.4}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.tray{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tray button{display:flex;flex-direction:column;align-items:center;font-size:22px;font-weight:700;background:var(--paper);border-radius:18px;padding:6px 10px 8px;box-shadow:0 2px 8px rgba(31,58,43,.16)}
+.tray button svg{width:96px;height:96px}
+.tray button.sel{background:var(--gs);box-shadow:0 0 0 5px var(--g)}
+.tray button.used{opacity:.35}
+.fb{font-size:38px;font-weight:800;min-height:1.4em}
+.fb.ok{color:var(--acc)}.fb.no{color:var(--bad)}
+.ansB{font-size:42px;font-weight:800;color:#fff;background:var(--g);border-radius:20px;padding:18px 30px;line-height:1.45}
+.ansB b{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.why{font-size:38px;line-height:1.5;font-weight:600}
+.why b{color:var(--acc)}
+.act{display:flex;gap:14px;margin-top:auto}
+.act button{height:72px;padding:0 30px;border-radius:36px;background:var(--paper);box-shadow:0 2px 8px rgba(31,58,43,.16);font-size:28px;font-weight:700}
+.mis{border-radius:20px;padding:20px 28px;font-size:40px;line-height:1.5;font-weight:600}
+.mis.bad{background:var(--bads);color:var(--bad)}
+.mis.good{background:var(--gs);color:var(--deep)}
+.tag{display:inline-block;font-size:28px;font-weight:800;border-radius:10px;padding:2px 14px;margin-right:12px;color:#fff;vertical-align:5px}
+.tag.bad{background:var(--bad)}.tag.good{background:var(--g)}
+.timer{font-size:30px;font-weight:800;color:var(--soft)}
+/* 제목·정리 카드 */
+#card{position:absolute;left:96px;right:96px;top:160px;height:800px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+body.card #card{display:flex}
+body.card #boardBox,body.card #bigBox,body.card #panel{display:none!important}
+#card .k{font-size:44px;font-weight:800;color:var(--acc)}
+#card .t{font-size:110px;font-weight:900;letter-spacing:-.03em;color:var(--deep);line-height:1.1}
+#card .g{font-size:44px;font-weight:600;background:var(--paper);border-radius:28px;padding:28px 50px;max-width:1500px;line-height:1.5;box-shadow:0 20px 50px -20px rgba(31,58,43,.3)}
+#card .g b{color:var(--acc)}
+#card .logoR{position:absolute;right:0;bottom:0;width:180px;height:180px}
+#card .row{display:flex;gap:60px;align-items:center}
+#card img.qr{width:260px;height:260px;image-rendering:pixelated;background:#fff;padding:14px;border-radius:18px}
+#card .info{min-width:700px;font-size:40px;line-height:1.7;text-align:left;font-weight:600}
+/* 아래 줄 */
+#bot{position:absolute;left:96px;right:96px;bottom:28px;height:84px;display:flex;align-items:center;gap:22px}
+#prog{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--g);border-radius:6px;transition:width .2s}
+#cnt{font-size:24px;font-weight:700;color:var(--soft);min-width:110px;text-align:right}
+.round{width:84px;height:84px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px rgba(31,58,43,.16);font-size:36px;display:grid;place-items:center}
+.go{height:84px;padding:0 44px 0 52px;border-radius:42px;background:var(--go);color:#fff;font-size:36px;font-weight:900;display:flex;align-items:center;gap:14px;box-shadow:0 14px 28px -8px rgba(242,107,79,.6)}
+.go:disabled,.round:disabled{opacity:.4;cursor:default;box-shadow:none}
+.go.pulse{animation:pu 1.2s ease-in-out infinite}@keyframes pu{50%{box-shadow:0 0 0 14px rgba(242,107,79,.25)}}
+@media (prefers-reduced-motion:reduce){.go.pulse,.opts button.no,.cs-blink{animation:none}}
+/* 차시 고르기 */
+#menu{position:fixed;inset:0;z-index:20;background:rgba(18,27,22,.55);display:grid;place-items:center;padding:3vh 3vw}
+#menu[hidden]{display:none}
+#mbox{background:var(--bg);border-radius:24px;max-width:1100px;width:100%;max-height:92vh;overflow:auto;padding:28px 32px}
+#mbox h2{font-size:28px;font-weight:800;color:var(--deep);margin:0 0 4px}
+#mbox p{font-size:16px;color:var(--soft);margin:0 0 14px}
+#mbox h3{font-size:18px;font-weight:800;color:var(--acc);margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#mbox .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+#mbox .ls a,#mbox .ls span{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 12px;border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;box-shadow:0 1px 3px rgba(31,58,43,.12)}
+#mbox .ls i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gs);font-weight:800;font-size:14px;flex:none}
+#mbox .ls a.now{box-shadow:0 0 0 3px var(--g)}
+#mbox .ls span{opacity:.45}
+#mbox .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#mbox .links a,#mbox .links button{padding:10px 18px;border-radius:22px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;box-shadow:0 1px 3px rgba(31,58,43,.14)}
+#mbox .how{font-size:15px;color:var(--soft);line-height:1.7;margin-top:16px}

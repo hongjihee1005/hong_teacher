@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연산 자동차 경주</title>
+<meta name="description" content="초등 3~6학년 연산 게임. 문제를 풀고 정답 문으로 차를 몰아 바닷가, 눈 덮인 산, 밤 도시를 달려요.">
+<style>{FONTS}
+{CSS}</style></head><body>
+<main id="app" class="home">
+<canvas id="cv" role="img" aria-label="경주로를 달리는 자동차"></canvas>
+<div id="fx" aria-hidden="true"></div>
+<nav class="top"><a href="../math/index.html" class="lk" id="lkHome">수학게임 목록</a><button type="button" class="lk" id="bQuit" hidden>그만하기</button><span class="sp"></span><button type="button" class="lk" id="bPause" hidden>멈춤</button><details id="how"><summary>안내</summary><div>
+<p><b>하는 방법</b> 문제를 풀고 정답이 적힌 문으로 차를 몰아요. 컴퓨터에서는 왼쪽·오른쪽 화살표로 움직이고 위쪽 화살표로 부스터를 켜요. 태블릿에서는 답을 누르면 차가 그 줄로 가요.</p>
+<p><b>생각할 시간</b> 계산이 어려운 단원일수록 문이 멀리 있어요. '넉넉히'를 고르면 시간이 더 길어져요. 시간은 이 자료에서 어림해 정했어요.</p>
+<p><b>틀렸을 때</b> 차가 잠깐 느려지고 바른 답이 나와요. 끝난 뒤에 틀린 문제를 다시 풀 수 있어요.</p>
+<p><b>별</b> 등수가 아니라 맞힌 개수로 받아요. 기록과 별은 이 기기에만 남아요.</p>
+<p>만든 사람: 초등교사 홍지희</p></div></details><div class="set"><button type="button" class="lk" id="bSet" aria-expanded="false" aria-controls="pop">소리</button><div id="pop" hidden><label>음량 <input type="range" id="vol" min="0" max="100" step="5"></label><label class="ck"><input type="checkbox" id="mus"> 배경음악</label></div></div><button type="button" class="lk" id="bFull">크게 보기</button></nav>
+
+<section id="home" aria-label="경주 고르기">
+<h1>연산 자동차 경주</h1>
+<div class="gr" id="gr" role="group" aria-label="학년"></div>
+<div class="un" id="un" role="group" aria-label="단원"></div>
+<dl><dt>경주로</dt><dd id="trk" role="group" aria-label="경주로"></dd><dt>생각할 시간</dt><dd id="pace" role="group" aria-label="생각할 시간"></dd><dt>함께 달릴 차</dt><dd id="riv" role="group" aria-label="함께 달릴 차"></dd></dl>
+<button type="button" class="go" id="bGo">출발하기</button>
+<p class="rec" id="rec"></p>
+</section>
+<section id="gar" aria-label="내 차"><div id="kinds" role="group" aria-label="차 모양"></div><div id="cols" role="group" aria-label="차 색"></div><p id="stars"></p></section>
+
+<section id="hud" hidden>
+<div class="qb" id="qb"><p class="ask" id="ask"></p><div class="q" id="q" aria-live="polite"></div><div class="an" id="an"></div></div>
+<div class="rank" id="rank"><b>1</b><span>등</span></div>
+<div class="map" id="map" aria-hidden="true"></div>
+<div class="spd" aria-hidden="true"><b id="spd">0</b><span>km/h</span></div>
+<button type="button" class="bst" id="bst"><b>부스터</b><span>다 풀었으면 눌러요</span></button>
+<div class="cnt" id="cnt" aria-live="assertive"></div>
+</section>
+<section id="pau" class="ov" hidden><div class="bx"><h2>잠깐 멈췄어요</h2><button type="button" class="go" id="bRes">이어 달리기</button><button type="button" class="lk2" id="bQuit2">그만하기</button></div></section>
+<section id="res" class="ov" hidden><div class="bx" id="rbx"></div></section>
+
+</main>
+<script src="../../common/lib/three.min.js" onerror="document.write('&lt;script src=https://hongjihee1005.github.io/hong_teacher/common/lib/three.min.js>&lt;\/script>')"></script>
+<script>{SKILLS}</script>
+<script>{CHOICES}</script>
+<script>var UNITS={UNITS};
+{JS}</script>
+</body></html>

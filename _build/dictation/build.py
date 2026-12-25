@@ -119,7 +119,8 @@ def menu(g, d):
     body = (f'<nav class="crumb" aria-label="현재 위치"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a> <a class="back" href="../../index.html">{g}학년</a> <a class="back" href="../index.html">국어방</a></nav>\n'
             f'<h1>✏️ {g}학년 받아쓰기·맞춤법</h1>\n'
             f'<p class="sub">{INTRO[g]}</p>\n'
-            f'<div class="grid g3 three"><a class="card room" href="{url}"><span class="ico">📚</span><span class="nm">35단계 모두 보기</span><small>단계표 · 전체 단계 시험지와 정답 인쇄</small></a></div>\n')
+            f'<div class="grid g3 three"><a class="card room" href="{url}"><span class="ico">📚</span><span class="nm">35단계 모두 보기</span><small>단계표 · 전체 단계 시험지와 정답 인쇄</small></a>'
+            f'<a class="card room" href="../../../project/bread/index.html#g{g}"><span class="ico">🍞</span><span class="nm">맞춤법 빵집 3D</span><small>35단계를 게임으로 · 글자 빵을 바르게 구워 진열장을 채워요</small></a></div>\n')
     lv = 0
     for k in KINDS:
         ico, nm, de = KIND_UI[k]; L = d[k]; n = len(L) // 10

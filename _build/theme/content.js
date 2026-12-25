@@ -673,13 +673,14 @@ function go(){if(document.getElementById('hj-call'))return;
  '.l{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.l a{color:#24609F;font-weight:700;text-decoration:none}.l a:hover{text-decoration:underline}'+
  '.n{font-size:12.5px;color:#4B5465;margin-top:8px}@media print{:host{display:none}}'+
  '@media (prefers-color-scheme:dark){.b{background:#22314F;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.4)}}'+
+ '@media (max-width:600px){.b{width:40px;padding:0;justify-content:center}.b .t{display:none}}'+
  '@media (prefers-reduced-motion:reduce){:host{transition:none!important}}</style>'+
  '<div class="p" role="dialog" aria-label="이 페이지로 학생 부르기"><div class="h">이 페이지로 학생 부르기<button class="x" aria-label="닫기">×</button></div>'+
  '<label for="rc">방 코드 (교사 화면에서 연 방)</label><input id="rc" autocomplete="off" placeholder="예: hong32">'+
  '<label for="lk">학생용 주소</label><div class="r"><input id="lk" readonly><button class="c" id="cp">복사</button></div>'+
  '<div class="l"><a id="qr" target="_blank" rel="noopener">QR 크게 보기</a><a id="tc" href="'+MON+'/teacher" target="_blank" rel="noopener">교사 화면 열기</a></div>'+
  '<p class="n">이 단추는 선생님 모드인 기기에서만 보여요. 학생은 이 주소로 들어오면 메인 화면을 거치지 않고 이 페이지에서 바로 참여해요.</p></div>'+
- '<button class="b" title="이 페이지로 학생 부르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>학생 부르기</button>';
+ '<button class="b" title="이 페이지로 학생 부르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="t">학생 부르기</span></button>';
  var P=R.querySelector('.p'),rc=R.getElementById('rc'),lk=R.getElementById('lk'),qr=R.getElementById('qr');
  var i=location.pathname.indexOf('/hong_teacher/'),root=location.origin+(i>=0?location.pathname.slice(0,i+13):'')+'/';
  try{rc.value=localStorage.getItem('hj-watch-room')||''}catch(e){}
@@ -697,7 +698,33 @@ function go(){if(document.getElementById('hj-call'))return;
  function lift(){lift.q=0;var h=innerHeight,y=12;
   document.querySelectorAll('footer.hjfoot,.hjfoot').forEach(function(f){var r=f.getBoundingClientRect();if(r.height&&r.top<h&&r.bottom>0)y=Math.max(y,h-r.top+12)});
   document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
-  host.style.bottom=Math.round(y)+'px'}
+  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 오른쪽 아래, 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
+  y=Math.min(y,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
+  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
+  var hit=hitAt(12,y),side='l';
+  if(hit){if(!hitAt(W-12-hw,y))side='r';else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(12,y2))y=y2}}
+  host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
+  host.style.bottom=Math.round(Math.max(12,y))+'px'}
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}
- addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);lift()}
+ addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);setInterval(q,1000);lift()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+/* 알약 단추 정리(2026-12-25 선생님: 하위 쪽까지 통일) — 자료 앱 안의 알약 모양(모서리가 높이의 절반) 단추·꼬리표·고르기 칸을
+   둥근 네모로. 크기·여백은 그대로, 모서리만 바꿈(과학 한 화면 쪽 나눔 그대로). 스위치·진행 막대·점·동그라미는 건드리지 않음 */
+(function(){if(window.HJ_NOPILL)return;
+ var SEL='button,a,select,input[type=search],input[type=text],input[type=number],label,span,b,em,i,small';
+ var NO=/(^|[\s_-])(sw|switch|toggle|knob|track|dot|dots|bar|prog|progress|meter|thumb|slider|ring|ball|bead|hj-ei|hj-i)([\s_-]|$)/i;
+ function fix(root){var list=(root||document).querySelectorAll(SEL),i,e,r,c,br,h;
+  for(i=0;i<list.length;i++){e=list[i];if(e.__hjpill)continue;
+   if(e.closest('svg,canvas,.hjfoot,.hj-top,#hj-watch,.hj-watch'))continue;
+   var cn=(typeof e.className==='string'?e.className:'')+' '+(e.id||'');if(NO.test(cn)||e.getAttribute('role')==='switch')continue;
+   r=e.getBoundingClientRect();h=r.height;if(!h)continue;e.__hjpill=1;if(h<14||h>96||r.width<h*1.6)continue;
+   c=getComputedStyle(e);br=parseFloat(c.borderTopLeftRadius)||0;if(br<h/2-1)continue;
+   var tag=e.tagName;if(!/^(BUTTON|A|SELECT|INPUT|LABEL)$/.test(tag)){
+     /* 글자 칸(꼬리표)은 바탕이나 테두리가 있을 때만 */
+     var bg=c.backgroundColor,bw=parseFloat(c.borderTopWidth)||0;if((!bg||bg==='transparent'||/rgba\(.*, 0\)$/.test(bg))&&!bw)continue;
+     if(!(e.textContent||'').trim()||e.children.length>4)continue}
+   e.style.setProperty('border-radius',(h<28?6:h<40?8:h<60?10:14)+'px','important')}}
+ var t=0;function q(){if(!t)t=setTimeout(function(){t=0;fix()},120)}
+ function go(){fix();if(window.MutationObserver)new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  addEventListener('resize',q);setTimeout(fix,800);setTimeout(fix,2500)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

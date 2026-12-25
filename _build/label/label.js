@@ -235,7 +235,7 @@ function render(){
  $$('#segLines button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.lines)));
  $$('#segShow button').forEach(b=>b.setAttribute('aria-pressed',String(!!S.show[b.dataset.v])));
  {const W=S.show,g=String(S.grade).trim(),b=String(S.ban).trim(),need=[];
-  if(W.code&&(!g||!b))need.push('학번을 넣으려면 2번에 학년과 반을 적어 주세요.');
+  if(W.code&&(!g||!b))need.push('학번을 넣으려면 종류·명단 단계에 학년과 반을 적어 주세요.');
   else{if(W.grade&&!g)need.push('학년 칸이 비어 있어요.');if(W.ban&&!b)need.push('반 칸이 비어 있어요.')}
   const h=$('#lbShowHint');h.textContent=need.length?need.join(' '):'여러 개 고를 수 있어요. 학번: 3학년 2반 1번 → 3201';h.classList.toggle('bad',!!need.length)}
  const p=S.per[S.kind];
@@ -274,7 +274,7 @@ function warnText(){
 function draw(){
  PG=pages(false);if(cur>=PG.length)cur=Math.max(0,PG.length-1);
  const st=$('#lbStage');
- if(!PG.length){st.innerHTML=`<div class="lb-empty">${roster().length?'인쇄할 학생이 없어요':'2번에 명단을 넣으면 여기에 미리 보기가 나와요'}</div>`;st.style.height=''}
+ if(!PG.length){st.innerHTML=`<div class="lb-empty">${roster().length?'인쇄할 학생이 없어요':'빠르게나 종류·명단 단계에 명단을 넣으면 여기에 미리 보기가 나와요'}</div>`;st.style.height=''}
  else{st.innerHTML=`<div class="lb-scale">${pageHtml(PG[cur])}</div>`;fit(st);scale()}
  $('#lbPgNo').textContent=(PG.length?cur+1:0)+' / '+PG.length;
  $('#lbPrev').disabled=cur<=0;$('#lbNext').disabled=cur>=PG.length-1;

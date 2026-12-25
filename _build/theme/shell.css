@@ -719,7 +719,7 @@ html.hj-basic .hz-words .han{font-size:1.15em!important}
 html.hj-basic .hz-info .hz-bar{display:flex!important;flex-wrap:nowrap!important;gap:6px}
 @media (min-width:1000px){html.hj-basic .hz-det{grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,200px)!important;gap:16px 20px!important}}
 html.hj-basic .hz-info .hz-btn{padding:5px 12px!important;font-size:14.5px!important;white-space:nowrap}
-@media (max-width:640px){html.hj-basic .ho-anim svg{width:140px!important;height:140px!important}html.hj-basic .hz-big{width:110px!important}}
+@media (max-width:640px){html.hj-basic .ho-anim>svg{width:140px!important;height:140px!important}html.hj-basic .hz-big{width:110px!important}}
 }
 @media screen and (max-width:640px){
 html.hj-basic body main{padding-top:12px!important}
@@ -903,7 +903,7 @@ html.hs-trailon main .og-card .og-meta{font-size:12px!important;gap:4px!importan
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) #ovBar :is(#ovNext,#ovPrev,#hjEnd){padding:0 12px!important}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) #ovBar #ovNext{min-width:0!important;flex:1 1 auto}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .hj-sttabs>a .hj-stt{display:none!important}
- html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav{position:sticky!important;left:0!important;z-index:3!important;background:var(--hs-navy,#0F1C33)!important;box-shadow:10px 0 8px -4px var(--hs-navy,#0F1C33)!important;padding-right:6px!important}
+ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav{position:sticky!important;left:0!important;z-index:3!important;background:var(--m-panel,#fff)!important;box-shadow:10px 0 8px -4px var(--m-panel,#fff)!important;padding-right:6px!important}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav>a span{display:none!important}
  html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) body>nav .wrap>.hj-nav>a{padding:0 10px!important;gap:2px!important}
 }
@@ -1342,3 +1342,24 @@ html.hs-sci:not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#pz1) body>nav :is(.hj-n
 /* 과학 한 화면 앱 위 막대: 홈·자료 목록·단계 목록·전체 보기 회색 알약 → 글자 단추(크기 그대로) */
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a){background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:10px!important}
 html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6):not(#pq7):not(#pq8):not(#pq9):not(#pq10):not(#pq11):not(#pq12):not(#pq13):not(#pq14):not(#pq15) body>nav :is(.hj-nav>a,.hj-nav>.hj-lbtn,.hj-nav>details>summary,.hj-sctools>button,.hj-sctools>a):hover{background:color-mix(in srgb,var(--m-ink,#141A26) 6%,transparent)!important}
+/* 표지 오른쪽 좁은 판(.hs-side) 안의 '우리 반 프로젝트' 카드는 위아래로 쌓음 — 가로로 두면 글이 한 자씩 세로로 늘어섬(2026-12-25) */
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj>button{align-self:stretch!important;justify-content:center;order:2}
+/* 휴대폰: 표지 '수업 흐름'은 한 줄에 하나(두 칸이면 단계 이름이 두세 글자씩 끊겼음, 2026-12-25) */
+@media screen and (max-width:560px){
+html:not(#m1a):not(#m1b):not(#m1c):not(#m1d):not(#m1e):not(#m1f):not(#m1g):not(#m1h):not(#m1i):not(#m1j):not(#m1k):not(#m1l):not(#m1m):not(#m1n):not(#m1o) .hs-cover .hs-cflow > .hs-plan{grid-template-columns:minmax(0,1fr) !important}
+html:not(#m1a):not(#m1b):not(#m1c):not(#m1d):not(#m1e):not(#m1f):not(#m1g):not(#m1h):not(#m1i):not(#m1j):not(#m1k):not(#m1l):not(#m1m):not(#m1n):not(#m1o) .hs-cover .hs-cflow > .hs-plan > .st:nth-last-child(2):nth-child(odd),html:not(#m1a):not(#m1b):not(#m1c):not(#m1d):not(#m1e):not(#m1f):not(#m1g):not(#m1h):not(#m1i):not(#m1j):not(#m1k):not(#m1l):not(#m1m):not(#m1n):not(#m1o) .hs-cover .hs-cflow > .hs-plan > .st:nth-last-child(2):nth-child(even){box-shadow:inset 0 -1px 0 var(--m-line) !important}
+}
+/* 휴대폰: 아래 고정 판의 '우리 반 프로젝트' 카드는 제목과 단추만(오늘 할 일은 프로젝트 판에 있음) — 판이 화면 절반을 덮던 것(2026-12-25) */
+@media screen and (max-width:560px){
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:10px 12px!important}
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj :is(p,.pj-prog){display:none!important}
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj b{font-size:14.5px!important;line-height:1.35!important}
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj>button{align-self:center!important;order:0;flex:0 0 auto;white-space:nowrap;padding:8px 12px!important;min-height:0!important;font-size:14px!important}
+}
+/* 휴대폰: 표지 아래 판의 자료실 링크가 80px 칸에 잘리던 것 → 링크는 남은 폭을 모두, 단추는 제 크기(2026-12-25) */
+@media screen and (max-width:900px){
+html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools{display:flex!important;flex-wrap:wrap;gap:8px}
+html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>*{flex:0 0 auto}
+html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{flex:1 1 auto;min-width:0}
+}

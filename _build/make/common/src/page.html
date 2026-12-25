@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · 만들기 공방 · {{WHERE}} · 초등교사 홍지희</title>
+<meta name="description" content="{{DESC}}">
+<style>
+{{CSS}}
+</style>
+{{CONTACTCSS}}
+</head>
+<body>
+<div class="gg">
+ <header class="gg-bar" id="bar">
+  <a class="gg-hb gg-own" href="../../../index.html" aria-label="홈">{{home}}<span>홈</span></a>
+  <a class="gg-hb gg-own" href="index.html" aria-label="자료 목록">{{list}}<span>자료 목록</span></a>
+  <b class="gg-ttl">만들기 공방</b>
+  <nav class="gg-tabs" id="ggTabs" aria-label="만들기 차례"></nav>
+  <button class="gg-hb" type="button" id="ggBig"></button>
+  <button class="gg-hb" type="button" data-menu="ggPrint" aria-label="인쇄물" title="인쇄물" aria-expanded="false">{{print}}<span>인쇄물</span></button>
+  <button class="gg-hb" type="button" data-menu="ggTeach" aria-label="선생님" title="선생님" aria-expanded="false">{{lock}}<span>선생님</span></button>
+  <div class="gg-pop" id="ggPrint" hidden>
+   <h2>인쇄물 (A4 1쪽)</h2>
+{{PRINTS}}
+  </div>
+  <div class="gg-pop" id="ggTeach" hidden>
+   <h2>선생님 안내</h2>
+{{TEACH}}
+   <button type="button" class="gg-pi" id="ggClear">이 기기의 기록 모두 지우기<small>적은 글과 사진이 지워져요</small></button>
+  </div>
+ </header>
+ <main>
+  <section class="gg-work" id="ggWork">
+   <div class="gg-scene" id="ggScene"><canvas id="ggCv" aria-hidden="true"></canvas><div class="gg-tags" id="ggTags"></div><div class="gg-flat" id="ggFlat"></div></div>
+   <div class="gg-head" id="ggHead"><p class="gg-k" id="ggK"></p><h1 id="ggH" tabindex="-1"></h1><div id="ggN"></div></div>
+   <div class="gg-tools"><button type="button" class="gg-tb" id="ggRe">{{re}}<span>한 번 더 보기</span></button><button type="button" class="gg-tb" id="ggFlatB">{{flat}}<span>평면 그림</span></button></div>
+   <p class="gg-turn" id="ggTurn">{{turn}}<span>끌어서 돌려 봐요</span></p>
+   <div class="gg-dock" id="ggDock"><div class="gg-b1" id="ggB"></div><div class="gg-f1" id="ggF"></div></div>
+  </section>
+  <section class="gg-cardw" id="ggCard" hidden></section>
+ </main>
+ <div class="gg-flash" id="ggFlash" role="status" hidden></div>
+{{DLG}}</div>
+<footer class="gg-foot">
+ <a class="tolist" href="index.html">자료 목록으로</a>
+ <p>{{FOOT}}</p>
+ <p>만든 사람: 초등교사 홍지희</p>
+ {{CONTACT}}
+ <a id="hj-home" href="../../../index.html" aria-label="첫 화면으로 가기">홈</a>
+</footer>
+<div id="ggPr"></div>
+<script>
+(function(){'use strict';
+if(location.protocol==='file:'||/github\.io$|^localhost$|^127\./.test(location.hostname))document.documentElement.classList.add('gg-local');
+{{JS}}
+})();
+</script>
+</body>
+</html>

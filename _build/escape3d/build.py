@@ -6,7 +6,7 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; E = H.parent / 'escape'; ROOT = H.parent.parent; sys.dont_write_bytecode = True; sys.path.insert(0, str(E))
 from rooms import ROOMS, ORDER
 rd = lambda f: Path(f).read_text(encoding='utf-8')
-sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines
+sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines, start3d, fonts3d, play3d, card3d, story3d
 IDS = [f.stem for f in sorted((H / 'rooms').glob('*.py'))] if sys.argv[1] == 'all' else sys.argv[1].split(',')
 if len(IDS) > 1: sys.exit(max(subprocess.run([sys.executable, __file__, i, *sys.argv[2:]]).returncode for i in IDS))
 ID = IDS[0]; sp = importlib.util.spec_from_file_location('room3d', H / 'rooms' / (ID + '.py')); room3d = importlib.util.module_from_spec(sp); sp.loader.exec_module(room3d)
@@ -17,6 +17,7 @@ def strip(o):
     return o
 keys = 'title intro outro items flow story mission dialog outro_dialog combine'.split()
 data = dict(id=K['id'], idx=0 if K.get('solo') else ORDER.index(K['base']), g=K['g'], **{k: r[k] for k in keys}, scenes=[dict(s, objs=[strip(o) for o in s['objs']]) for s in r['scenes']])
+data['st'] = dict({'nm': '이름 또는 모둠', 'tm': '시간 제한', 'lk': '자물쇠', 'd': '', 'd2': ''}, **{k: (v.replace('{g}', str(K.get('gl', K['g']))) if isinstance(v, str) else v) for k, v in start3d.ST[ID].items() if k != 'f'})
 s = rd(E / 'escape.js')
 def sub(a, b, n=1):
     global s
@@ -43,11 +44,12 @@ cut("host.innerHTML = '<div class=\"es-story\">", "      + '<div class=\"es-sub\
 sub("api.bar('');\n    IN = {", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'story');\n    IN = {")
 sub("{ IN.slammed = 1; sv.classList.add('es-slammed'); sfx('slam') }", "{ IN.slammed = 1; sfx('slam'); V3.talk('nar', ''); V3.slam() } else V3.talk(ln.w, ln.t);")
 sub("quiet = function () {", "quiet = function () { V3.quiet();")
-sub("""'<section class="es-mission" aria-label="미션"><span class="es-mc es-mc-l">' + CAST.full('tori', 'wow') + '</span>""", """'<section class="es-mission" aria-label="미션"><div class="es-3d"></div>""")
-sub("""'</div><span class="es-mc es-mc-r">' + CAST.full('momo', 'base') + '</span></section>'""", "'</div></section>'")
-sub("이야기 보고 시작하기</button></div>';\n    api.bar('');", "이야기 보고 시작하기</button></div>';\n    api.bar(''); V3.attach(host.querySelector('.es-3d'), 'start');")
+cut("host.innerHTML = '<div class=\"es-start\">'", "  /* 이야기 장면:", rd(H / 'start/view.js'))
 sub("""<div class="es-whead"><span class="es-wc es-wc-tori">' + CAST.full('tori', 'joy') + '</span>""", """<div class="v3-winh"><div class="es-3d"></div>""")
 sub("""</p></div><span class="es-wc es-wc-momo">' + CAST.full('momo', 'joy') + '</span></div>'""", "</p></div></div>'")
+# 탈출 글을 한 묶음으로(.es-wtx) — 방마다 다른 짜임에 쓰임
+sub("+ (OD.length ? '<div class=\"es-wlines\">'", "+ '<div class=\"es-wtx\">' + (OD.length ? '<div class=\"es-wlines\">'")
+sub("data-a=\"again\">처음부터 다시 하기</button></div>'", "data-a=\"again\">처음부터 다시 하기</button></div></div>'")
 sub("api.bar(''); sfx('win'); confetti();", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'win'); sfx('win');")
 # 친구가 말할 때 3D 고개 움직임
 sub("function paintBud() {", "function paintBud() { V3.say(BUD && BUD.talk ? BUD.w : null);")
@@ -75,12 +77,34 @@ s, nu = re.subn(r"u\.lang = 'ko-KR';", "u.lang = 'ko-KR'; u.volume = SND3.tts();
 sub("    if (!snd || !SS || !KOV || (UREAD && SS.speaking) || (game && !fv)) return false;", "    if (!snd || (UREAD && SS && SS.speaking) || (game && !fv)) return false;\n    if (SND3.play(who, plainTxt(html), cb)) return true;\n    if (!SS || !KOV) return false;")
 sub("fv = false; try { fv = localStorage.getItem(FVK) === '1' }", "fv = true; try { fv = localStorage.getItem(FVK) !== '0' }")
 sub("(KOV ? fvBtn() : '')", "fvBtn()")
+# 놀이 화면 메뉴: 소리 단추는 따로 묶어 '설정'으로, 연 자물쇠는 방마다 다른 그림 여러 개로, 시간은 이름과 숫자를 나눔
+sub("sndBtn() + fvBtn() + '</span></span>'", "'<span class=\"es-snds\">' + sndBtn(1) + fvBtn() + '</span></span></span>'")
+sub("<i class=\"es-pbar\"><i style=\"width:' + Math.round(dn[0] / Math.max(1, dn[1]) * 100) + '%\"></i></i>", "<i class=\"es-pbar\" aria-hidden=\"true\">' + new Array(dn[1] + 1).join('<i></i>').replace(/<i>/g, function (m, i) { return i / 7 < dn[0] ? '<i class=\"on\">' : m }) + '</i>")
+sub("el.textContent = limit ? '남은 시간 ' + mmss(limit * 60 - s) : '걸린 시간 ' + mmss(s)", "el.innerHTML = '<small>' + (limit ? '남은 시간' : '걸린 시간') + '</small><b>' + mmss(limit ? limit * 60 - s : s) + '</b>'")
 VOICE = {}
 for f in sorted((H / 'voice').glob('*.mp3')): VOICE[json.loads(f.with_suffix('.json').read_text(encoding='utf-8'))[0]] = f
 WANT = lines.lines(r); miss = [t for k, t in WANT.items() if k not in VOICE]; print('목소리', len(WANT) - len(miss), '빠짐', len(miss), miss[:3]); VOICE = {k: base64.b64encode(f.read_bytes()).decode() for k, f in VOICE.items() if k in WANT}
 # 모양 글자 뒤의 조사·괄호가 떨어지지 않게, '힌트 1'은 따로 한 줄
 sub("i + 4))) ? v : shp(v) });", r"""i + 4))) ? v : shp(v) }).replace(/([("“]*)(<svg class="es-shp"[\s\S]*?<\/svg>)([^\s<]*)/g, '<span class="es-nw">$1$2$3</span>');""")
 sub("'<p>힌트 ' + (i + 1) + '. ' + frac(t)", "'<p><b class=\"v3-hn\">힌트 ' + (i + 1) + '</b>' + frac(t)")
+# 자물쇠: 방마다 다른 모양·여는 방법(lock3.js, play/lock.css)
+cut("""h += '<div class="es-dials">' + e.map(""", "      /* 다이얼 쓰는 법", "h += LK3.num(e);\n")
+sub("▲▼를 눌러 숫자를 맞춰요</p>'", "' + LK3.help + '</p>'")
+sub("'.es-dial button, .es-it, .es-x'", "'.es-dials button, .es-it, .es-x'")
+sub("b.parentNode.querySelector('b').textContent = en[i]; sfx('tap'); return }", "LK3.draw(b, en); sfx('tap'); return }\n    if (b.dataset.cur != null) { LK3.pick(b); sfx('tap'); return }")
+sub("""(v == null && (free || i === e.length) ? ' es-cur' : '') + '">' + (v == null""", """(v == null && (free || i === e.length) ? ' es-cur' : '') + (LK3.slot ? ' lk-s' : '') + (v == null ? '' : ' lk-f') + '">' + LK3.slot + (v == null""")
+sub("""</div><div class="es-keys">'""", """</div><div class="es-keys' + (L.t === 'dir' ? ' lk-cross' : '') + '">'""")
+# 설정 단추는 켜짐·꺼짐을 네모 표시로만(글은 짧게)
+sub("'<span>' + (snd ? '켜짐' : '꺼짐') + '</span>'", "'<span>소리</span>'")
+sub("친구 목소리 ' + (fv ? '켜짐' : '꺼짐') + '</button>'", "친구 목소리</button>'")
+# 단추 줄이기: '한 칸 지우기'는 넣은 칸을 누르면 지워지게, 힌트는 '열어 보기' 옆에, 정답 보기는 설정에서 켤 때만(page.html plTch)
+sub("""'<span class="es-slot' + (v == null""", """'<' + (v == null ? 'span' : 'button type="button" data-rm="' + i + '" aria-label="' + (i + 1) + '번째 칸 지우기, 지금 ' + esc(SHN[v] || DIRN[v] || v) + '"') + ' class="es-slot' + (v == null""")
+sub("' lk-f') + '\">' + LK3.slot", "' lk-f') + (v != null && i === e.length - 1 ? ' lk-del' : '') + '\">' + LK3.slot")
+sub("sym(L.t, v, 22)) + '</span>'", "sym(L.t, v, 22)) + (v == null ? '</span>' : '</button>')")
+sub("""<button type="button" class="es-key es-del" data-a="del">한 칸 지우기</button>""", "")
+sub("""data-a="try">열어 보기</button></div>""", """data-a="try">열어 보기</button>' + ((st.lh[o.id] || 0) < L.hints.length ? '<button type="button" class="tl-btn lk-hint" data-a="lhint">힌트 ' + (L.hints.length - (st.lh[o.id] || 0)) + '</button>' : '') + '</div>""")
+sub("""(n < L.hints.length ? '<button type="button" class="tl-btn" data-a="lhint">힌트 보기 (' + (L.hints.length - n) + ')</button>' : '') + """, "")
+sub("    if (a === 'del') { en.pop()", "    if (b.dataset.rm != null) { en.splice(+b.dataset.rm, 1); sfx('tap'); refreshLock(o2); return }\n    if (a === 'del') { en.pop()")
 # 줄바꿈: 말덩이 묶기는 wrapko.py가 하므로 '마지막 낱말 붙이기'는 끔
 wrapko.room(data)
 sub("  function nob(root) {\n", "  function nob(root) { return;\n")
@@ -99,13 +123,15 @@ sub("    return esc(s).replace(/([^\\s<>*]*?)(", "    return esc(s).replace(/몇
 sub("note(o.nm, '<p>' + frac(o.look) + '</p>' + fig(o.lookFig)) }", "note(o.nm, '<p>' + frac(o.look) + '</p>' + (o.lookFig && o.lookFig.art !== o.art ? fig(o.lookFig) : pic3(cam3(o)))) }")
 # 3D 코드 묶기
 es = sys.argv[2] if len(sys.argv) > 2 else 'esbuild'
-view = subprocess.run([es, str(H / 'rooms' / (ID + '.js')), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
+view = subprocess.run([es, str(H / 'rooms' / (ID + '.js')), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--define:__LKID__=' + json.dumps(ID), '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
 if view.returncode: sys.exit(view.stderr)
-rep = {'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': rd(H.parent / 'mathtools/page.css').replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(E / 'escape.css')), 'CSS3': rd(H / 'view3d.css') + K.get('css', ''), 'N': str(sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))),
-       'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'ART': rd(E / 'art.js') + ''.join(rd(E / f) for f in K.get('arts', [])) + rd(H / 'rooms' / (ID + '_art.js')), 'CAST': rd(H / 'sound3d.js') + rd(H / 'cast3d.js'), 'TOOL': s, 'VIEW': view.stdout.replace('</script', '<\\/script'),
+vjs, vfont = fonts3d.view(view.stdout, ID)
+rep = {'SIGNF': json.dumps([vfont, fonts3d.chars(view.stdout, *re.findall(r'"nm": ?"([^"]*)"', json.dumps(data, ensure_ascii=False)))], ensure_ascii=False), 'VOICE': json.dumps(VOICE, ensure_ascii=False), 'CSS': fonts3d.page(rd(H.parent / 'mathtools/page.css'), ID).replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(E / 'escape.css')), 'CSS3': rd(H / 'view3d.css') + K.get('css', '') + start3d.css(ID) + play3d.css(ID) + card3d.css(ID)+ story3d.css(ID) + fonts3d.body(ID) + card3d.lock(ID), 'MD': card3d.CARD3[ID][0], 'PL': play3d.PL[ID]['l'], 'N': str(sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))),
+       'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'ART': rd(E / 'art.js') + ''.join(rd(E / f) for f in K.get('arts', [])) + rd(H / 'rooms' / (ID + '_art.js')), 'CAST': rd(H / 'sound3d.js') + rd(H / 'cast3d.js') + rd(H / 'brk.js') + rd(H / 'lock3.js').replace('{LK3ID}', ID), 'TOOL': s, 'VIEW': vjs.replace('</script', '<\\/script'),
        'ASSETS': json.dumps({n: base64.b64encode((H / 'assets' / (f + '.glb')).read_bytes()).decode() for n, f in [('env', K['env'])] + [(c, c) for c in K['chars']]})}
 out = ROOT / 'project/escape' / (K['out'] + '.html')
 pg = rd(H / 'page.html')
+pg = pg.replace('&display=swap', start3d.fonts(ID) + '&display=swap', 1)
 if K.get('solo'):
     for a, b in [("2D '{TITLE}'보다 어려운 판이에요. 자물쇠와", "자물쇠와"), ("처음 시간 제한은 40분", f"처음 시간 제한은 {K.get('lim', 40)}분"), (' 느린 기기에서 하거나 더 쉬운 판이 필요하면 <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판</a>을 쓰세요.', ''), (' <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판으로 하기</a>', ' 다른 기기에서 열어 주세요.')]:
         assert pg.count(a) == 1, a; pg = pg.replace(a, b)

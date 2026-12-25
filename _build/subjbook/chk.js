@@ -1,0 +1,4 @@
+// node chk.js 출력.json — data/*.txt의 그림을 모두 그려 오류를 봄(이 폴더에서 실행)
+const fs=require('fs');for(const f of ['core','bg','props','props2'])require('../changche/art/'+f+'.js');globalThis.FIG=new Function(fs.readFileSync('../mathdict/figs.js','utf8')+';return FIG')();for(const f of ['props3','props4','props5'])require('./'+f+'.js');
+const out=[];for(const f of fs.readdirSync('data').sort()){let u='',n=0;for(const L of fs.readFileSync('data/'+f,'utf8').split('\n')){if(L.startsWith('## ')){u=L.slice(3);const c=u.split('|')[3];if(c)try{out.push({f,u,w:'표지',s:CCART.svg(c,{strict:true})})}catch(e){console.log(f,u,'표지',e.message)}continue}if(!L||L[0]==='#')continue;const q=L.split('|');n++;let s;try{s=CCART.svg(q[3],{strict:true});if(/NaN|undefined/.test(s))console.log('NaN',f,q[0],q[3])}catch(e){console.log(f,u,q[0],e.message);continue}out.push({f,u,w:q[0],s})}}
+fs.writeFileSync(process.argv[2],JSON.stringify(out));console.log(out.length)

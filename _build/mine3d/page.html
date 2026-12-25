@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="ko" class="g-mine"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>보석 광산 3D</title>
 <meta name="claude:search" content="초등 3~6학년 수학 게임 '보석 광산' 3D. 깊이마다 난이도가 다른 문제를 풀어 석탄, 은, 금, 다이아몬드를 캐고 얼마를 모았는지 알아봐요. 혼자 하거나 선생님 방 번호로 반 전체가 동시에 할 수 있어요.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>{CSS}</style></head><body>
 <main>
 <header class="sh-head"><h1>보석 광산 <span>3D</span></h1><p>3~6학년 수학 · 혼자 또는 우리 반 모두 함께</p><a class="sh-home" href="../math/index.html">수학게임 목록</a></header>
-<section class="sh-stage" id="shStage" aria-label="보석 광산">
-<div class="sh-tool"><button type="button" class="sh-btn" id="shHome" hidden>처음으로</button><i></i><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div>
+<section class="sh-stage th-mine hm" id="shStage" aria-label="보석 광산">
+<div class="sh-tool"><button type="button" class="sh-btn" id="shHome" hidden>처음으로</button><i></i><div class="sh-set"><button type="button" class="sh-btn" id="shSet" aria-expanded="false" aria-controls="shPop">설정</button><div class="sh-pop" id="shPop" role="group" aria-label="설정" hidden><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div></div></div>
 <div class="sh-wrap"><div class="sh-view" id="shView"><canvas id="shCv" aria-label="3D 광산 화면"></canvas><div class="sh-pins" id="shPins"></div>
 <div class="mn-hud" id="mnHud" hidden><div id="mnWon"><small>모은 돈</small><b>0원</b></div><div id="mnTime"><small>남은 시간</small><b></b></div><div id="mnPick"></div><div id="mnNet" hidden>다시 잇는 중. 계속 캐도 돼요!</div></div><div class="mn-ban" id="mnBan" hidden></div>
 <div class="sh-load" id="shLoad"><b>광산으로 가는 중이에요</b></div></div>
@@ -30,5 +30,7 @@
 window.SHL={LINES};window.V3V={VOICE};</script>
 <script>(function(){var vi=document.getElementById('shVol'),vn=document.getElementById('shVolN'),mb=document.getElementById('shBgm'),st=document.getElementById('shStage'),fb=document.getElementById('shFull');vi.value=Math.round(SND3.vol()*100);vn.textContent=vi.value;vi.oninput=function(){SND3.vol(vi.value/100);vn.textContent=vi.value};vi.onchange=function(){SND3.ding()};mb.setAttribute('aria-pressed',SND3.bgm());mb.onclick=function(){SND3.bgm(!SND3.bgm());mb.setAttribute('aria-pressed',SND3.bgm())};
 function big(){return document.fullscreenElement===st||st.classList.contains('max')}function lab(){fb.textContent=big()?'작게 보기':'크게 보기'}
-fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab)})();</script>
+fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab);
+var sb=document.getElementById('shSet'),sp=document.getElementById('shPop');function pop(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o)}sb.onclick=function(){pop(sp.hidden)};fb.addEventListener('click',function(){pop(false)});document.addEventListener('pointerdown',function(e){if(!sp.hidden&&!e.target.closest('.sh-set'))pop(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden){pop(false);sb.focus()}})})();</script>
+<script>{BRK}</script>
 <script>{VIEW}</script></body></html>

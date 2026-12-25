@@ -1,0 +1,52 @@
+/* PDF 자르기·합치기 — 알약 단추 없이(밑줄 탭·글자 단추·채운 단추는 한 묶음에 하나) */
+.pd-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px}
+.pd-tab{font:inherit;font-size:17px;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);padding:10px 14px;cursor:pointer;margin-bottom:-1px}
+.pd-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.pd-drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px;border:2px dashed var(--line);border-radius:16px;cursor:pointer;text-align:center;background:color-mix(in srgb,var(--acc) 3%,var(--paper))}
+.pd-drop b{font-size:18px;color:var(--acc)}.pd-drop span{font-size:15px;color:var(--soft)}
+.pd-drop:hover,.pd-drop.pd-over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--paper))}
+.pd-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pd-hd h2{margin:0}
+.pd-cnt{font-weight:700;color:var(--soft)}
+.pd-empty{color:var(--soft);margin:10px 0 0}
+.pd-list{list-style:none;margin:12px 0 0;padding:0}
+.pd-item{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);background:var(--paper)}
+.pd-item:first-child{border-top:0}.pd-item.pd-drag{opacity:.4}.pd-item.pd-bad .pd-meta small{color:var(--bad)}
+.pd-no{font-weight:700;color:var(--soft);text-align:center}
+.pd-th{width:52px;height:66px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pd-th img{max-width:100%;max-height:100%;display:block}
+.pd-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pd-meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-meta small{color:var(--soft);font-size:14px}
+.pd-pick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-top:4px}
+.pd-pick .lt-in{font-size:15px;padding:6px 10px;border-radius:9px;flex:0 1 220px}
+.pd-acts{display:flex;gap:2px}
+.pd-ib{font:inherit;font-size:17px;width:38px;height:38px;border:0;border-radius:9px;background:none;color:var(--soft);cursor:pointer}
+.pd-ib:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}.pd-ib:disabled{opacity:.3;cursor:default}
+.pd-tip{font-size:14px;color:var(--soft);margin:10px 0 0}
+.pd-q{border-color:transparent;background:none;color:var(--soft)}.pd-q:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.pd-bar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:12px 0 6px}
+.pd-bl{font-size:14px;font-weight:700;color:var(--soft);margin-right:4px}
+.pd-tb{font:inherit;font-size:15px;font-weight:600;padding:7px 11px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.pd-tb:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pd-rg{display:inline-flex;gap:4px;align-items:center;margin-left:auto}.pd-rg .lt-in{font-size:15px;padding:7px 10px;border-radius:9px;flex:0 1 210px}
+.pd-sel{font-size:14px;color:var(--soft);margin:0 0 10px}
+.pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;max-height:70vh;overflow:auto;padding:4px}
+.pd-card{font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
+.pd-card:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.pd-card.pd-on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--paper))}
+.pd-pg{display:grid;place-items:center;width:100%;aspect-ratio:3/4;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.pd-cv{max-width:100%;max-height:100%;display:block;transition:transform .2s}
+.pd-cap{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.pd-ck{width:18px;height:18px;border:2px solid var(--line);border-radius:5px;display:inline-grid;place-items:center}
+.pd-on .pd-ck{background:var(--acc);border-color:var(--acc)}.pd-on .pd-ck::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pd-rot{font-weight:600;color:var(--acc)}
+.pd-way{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pd-way:first-of-type{border-top:0}.pd-wl{font-weight:700;color:var(--soft);font-size:15px}
+.pd-num{flex:0 0 90px!important}
+@media (max-width:640px){.pd-item{grid-template-columns:22px 44px minmax(0,1fr)}.pd-acts{grid-column:2/-1}.pd-th{width:44px;height:56px}.pd-way{grid-template-columns:1fr}.pd-rg{margin-left:0;width:100%}}
+.pd-way>*{min-width:0}.pd-way .lt-in{flex:1 1 160px;min-width:0}
+/* 합치기 세 칸을 한 줄에 (2026-12-24 선생님 요청) */
+@media (min-width:900px){
+#pdMerge:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.9fr);gap:16px;align-items:stretch;margin-bottom:18px}
+#pdMerge>.lt-card{margin:0;min-width:0}
+#pdMerge .pd-drop{min-height:150px}
+}

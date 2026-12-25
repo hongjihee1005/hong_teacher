@@ -101,3 +101,21 @@ body[data-kind="appoint"] .cf-tr,body[data-kind="done"] .cf-tr{grid-template-col
  html.cf-printing .cf-pg.l{page:cfl}
  html.cf-printing .cf-pg:last-child{break-after:auto}
 }
+/* 재구조화(2026-12-24 선생님 요청): 네 단계로 나눠 한 번에 하나만 */
+.cf-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px;border-bottom:1px solid var(--line)}
+.cf-steps button{font:inherit;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 4px 11px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--soft);cursor:pointer;min-width:0}
+.cf-steps i{font-style:normal;font-size:13px;font-weight:700;width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--line)}
+.cf-steps b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-steps button:hover{color:var(--ink)}
+.cf-steps button[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.cf-steps button[aria-current] i{background:var(--acc);border-color:var(--acc);color:#fff}
+.cf-step[hidden]{display:none}
+.cf-snav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}
+.cf-sdone{font-size:14.5px;color:var(--soft);text-align:right}
+details.cf-notes>summary{cursor:pointer;font-weight:700;font-size:17px}
+details.cf-notes[open]>summary{margin-bottom:8px}
+@media (max-width:520px){.cf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cf-who-r,.cf-who-l{align-self:stretch}
+.cf-who-r{justify-content:flex-end;padding-right:6%}
+.cf-who-l{justify-content:flex-start;padding-left:6%}
+#cfWhoPosRow[hidden]{display:none}

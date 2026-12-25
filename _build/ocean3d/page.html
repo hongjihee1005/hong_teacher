@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ko" class="g-ocean"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 바다 3D</title>
+<meta name="claude:search" content="초등 3~6학년 과학·수학 게임 '나만의 바다' 3D. 문제를 풀어 진주를 모으고, 연안·에메랄드빛 바다·심해·북극 바다 가운데 하나를 골라 고래, 문어, 거북, 해파리 같은 바다 생물로 꾸며요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<style>{CSS}</style></head><body>
+<main>
+<header class="sh-head"><h1>나만의 바다 <span>3D</span></h1><p>3~6학년 과학·수학 · 혼자</p><a class="sh-home" href="../math/index.html">수학게임 목록</a></header>
+<section class="sh-stage th-ocean hm" id="shStage" aria-label="나만의 바다">
+<div class="sh-tool"><button type="button" class="sh-btn" id="shHome" hidden>돌아가기</button><i></i><div class="sh-set"><button type="button" class="sh-btn" id="shSet" aria-expanded="false" aria-controls="shPop">설정</button><div class="sh-pop" id="shPop" role="group" aria-label="설정" hidden><label class="sh-vol"><span>음량</span><input type="range" id="shVol" min="0" max="100" step="5" value="40"><output id="shVolN" for="shVol">40</output></label><button type="button" class="sh-btn tg" id="shBgm" aria-pressed="true">배경음악</button><button type="button" class="sh-btn tg" id="shVo" aria-pressed="true">말소리</button><button type="button" class="sh-btn" id="shFull">크게 보기</button></div></div></div>
+<div class="sh-wrap"><div class="sh-view" id="shView"><canvas id="shCv" aria-label="3D 바닷속 화면"></canvas><div class="sh-pins" id="shPins"></div>
+<div class="mn-hud" id="ocHud" hidden><div id="ocPearl"></div><div id="ocStep"></div></div>
+<div class="sh-load" id="shLoad"><b>바다로 가는 중이에요</b></div></div>
+<div class="sh-panel" id="shPanel"></div></div>
+</section>
+<details class="sh-how"><summary>선생님 안내</summary><ul>
+<li><b>노는 순서</b> 바다를 고르고(연안, 에메랄드빛 바다, 심해, 북극 바다), 문제를 풀어 진주를 모으고, 진주로 생물을 데려와 꾸며요.</li>
+<li><b>문제</b> 3~6학년 가운데 고르고, 바다 과학·수학·섞어서 가운데 하나를 골라요. 쉬움은 진주 10, 보통은 20, 어려움은 40이에요.</li>
+<li><b>꾸미는 때</b> 5문제마다 꾸미거나, 20문제를 모아 마지막에 한꺼번에 꾸밀 수 있어요. 중간에 그만 풀고 꾸미러 가도 돼요.</li>
+<li>처음 틀리면 도움을 받아 한 번 더 풀 수 있고, 맞히면 진주를 절반 받아요. 틀려도 모은 진주는 줄지 않아요.</li>
+<li>놓은 생물은 끌어서 옮기고, 크기와 방향을 바꿀 수 있어요. 거두면 진주를 모두 돌려받아요.</li>
+<li>완성한 바다는 사진(PNG)으로 저장할 수 있어요. 생물을 누르면 이야기가 나와 바다 생물을 공부할 수 있어요.</li>
+<li><b>저장</b> 바다는 이 기기의 브라우저에만 저장돼요. 다른 기기로 옮겨지지 않고, 인터넷 기록을 지우면 사라져요. 여럿이 쓰는 기기에서는 이름에 번호를 넣어 두세요. 바다는 8개까지 만들 수 있어요.</li>
+<li>생물의 크기는 놀이를 위해 정한 크기라 실제 크기의 비율과 달라요. 해설과 친구들의 말은 AI로 만든 목소리예요.</li></ul></details>
+<p class="sh-foot">만든 사람: 초등교사 홍지희</p>
+</main>
+<script>{SOUND}
+window.SHL={LINES};window.V3V={VOICE};</script>
+<script>(function(){var vi=document.getElementById('shVol'),vn=document.getElementById('shVolN'),mb=document.getElementById('shBgm'),st=document.getElementById('shStage'),fb=document.getElementById('shFull');vi.value=Math.round(SND3.vol()*100);vn.textContent=vi.value;vi.oninput=function(){SND3.vol(vi.value/100);vn.textContent=vi.value};vi.onchange=function(){SND3.ding()};mb.setAttribute('aria-pressed',SND3.bgm());mb.onclick=function(){SND3.bgm(!SND3.bgm());mb.setAttribute('aria-pressed',SND3.bgm())};
+function big(){return document.fullscreenElement===st||st.classList.contains('max')}function lab(){fb.textContent=big()?'작게 보기':'크게 보기'}
+fb.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(st.classList.contains('max'))st.classList.remove('max');else if(st.requestFullscreen)st.requestFullscreen().catch(function(){st.classList.add('max');lab()});else st.classList.add('max');lab()};document.addEventListener('fullscreenchange',lab);
+var sb=document.getElementById('shSet'),sp=document.getElementById('shPop');function pop(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o)}sb.onclick=function(){pop(sp.hidden)};fb.addEventListener('click',function(){pop(false)});document.addEventListener('pointerdown',function(e){if(!sp.hidden&&!e.target.closest('.sh-set'))pop(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden){pop(false);sb.focus()}})})();</script>
+<script>{BRK}</script>
+<script>{VIEW}</script></body></html>

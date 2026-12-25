@@ -8,7 +8,7 @@
 <main>
 <header class="v3-head"><h1>{TITLE} <span>3D</span></h1><p>{G}학년 · 자물쇠와 장치 {N}개</p><a class="v3-home" href="index.html" hidden>방탈출 목록</a></header>
 <section class="tl-stage" id="tlStage" aria-label="방탈출">
-<div class="tl-bar"><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><label class="v3-vol"><span>음량</span><input type="range" id="v3Vol" min="0" max="100" step="5" value="40"><output id="v3VolN" for="v3Vol">40</output></label><button type="button" class="tl-btn" id="v3Bgm" data-a="bgm" aria-pressed="true">배경음악</button><button type="button" class="tl-btn" id="tlFull">크게 보기</button></div>
+<div class="tl-bar"><span class="pl-nm"><b>{TITLE}</b><small>{G}학년</small></span><span class="tl-bt" id="tlBarT"></span><span class="tl-sp"></span><div class="pl-set"><button type="button" class="tl-btn pl-sb" id="plSet" aria-expanded="false" aria-controls="plPop">설정</button><div class="pl-pop" id="plPop"><span id="plSnd"></span><label class="v3-vol"><span>음량</span><input type="range" id="v3Vol" min="0" max="100" step="5" value="40"><output id="v3VolN" for="v3Vol">40</output></label><button type="button" class="tl-btn" id="v3Bgm" data-a="bgm" aria-pressed="true">배경음악</button><button type="button" class="tl-btn" id="tlFull">크게 보기</button><button type="button" class="tl-btn pl-teach" id="plTch" title="선생님용: 자물쇠 창에 정답 보기 단추를 켜요" aria-pressed="false">정답 단추 보기</button><a class="pl-home" href="index.html" hidden>방탈출 목록</a></div></div></div>
 <div class="tl-host" id="tlHost"><div class="v3-load"><b>{LOAD}</b><i><i id="v3Bar"></i></i><p id="v3Msg">마법사와 기사가 준비하고 있어요.</p></div></div>
 </section>
 <details class="tl-how es-guide"><summary>선생님 안내</summary><ul>
@@ -18,7 +18,7 @@
 <li>가방의 물건 가운데에는 서로 합쳐야 쓸 수 있는 것이 있어요. 하나를 누르고 다른 하나를 누르면 합쳐져요.</li>
 <li>결과 코드는 2D판과 같은 점수판에 '{BOARD}'으로 나와요. 난이도가 다르니 두 판의 기록은 섞어 견주지 마세요.</li>
 <li>해설·마법사·기사의 말은 AI로 만든 목소리예요. 게임 중 말소리는 <b>친구 목소리</b> 단추로 끌 수 있어요.</li>
-<li>소리는 '이야기 보고 시작하기'를 누른 뒤부터 나요. 처음 음량은 40이에요. <b>음량</b> 막대로 키우거나 줄이세요. 배경음악만 따로 끌 수도 있어요.</li>
+<li>소리는 첫 화면의 시작 단추를 누른 뒤부터 나요. 처음 음량은 40이에요. <b>음량</b> 막대로 키우거나 줄이세요. 배경음악만 따로 끌 수도 있어요.</li>
 <li><b>정답 보기</b>는 자물쇠마다 처음 볼 때 힌트 3번으로 세어요.</li>
 <li>화면이 느리면 저절로 화질을 낮춰요. 느린 기기에서 하거나 더 쉬운 판이 필요하면 <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판</a>을 쓰세요.</li></ul></details>
 <p class="v3-foot">만든 사람: 초등교사 홍지희</p>
@@ -31,7 +31,7 @@ window.V3A={ASSETS};window.V3V={VOICE};</script>
 <script>{VIEW}</script>
 <script>
 (function () {
-  if (/\/project\/escape\//.test(location.pathname)) document.querySelector('.v3-home').hidden = false;
+  if (/\/project\/escape\//.test(location.pathname)) [].forEach.call(document.querySelectorAll('.v3-home,.pl-home'), function (x) { x.hidden = false });
   var st = document.getElementById('tlStage'), fb = document.getElementById('tlFull'), host = document.getElementById('tlHost');
   function big() { return document.fullscreenElement === st || st.classList.contains('tl-max') }
   function lab() { fb.textContent = big() ? '작게 보기' : '크게 보기' }
@@ -40,9 +40,26 @@ window.V3A={ASSETS};window.V3V={VOICE};</script>
   var vi = document.getElementById('v3Vol'), vn = document.getElementById('v3VolN'); vi.value = Math.round(SND3.vol() * 100); vn.textContent = vi.value;
   vi.oninput = function () { SND3.vol(vi.value / 100); vn.textContent = vi.value }; vi.onchange = function () { SND3.ding() }; vi.parentNode.onclick = function (e) { e.stopPropagation() };
   var mb = document.getElementById('v3Bgm'); mb.setAttribute('aria-pressed', SND3.bgm()); mb.onclick = function () { SND3.bgm(!SND3.bgm()); mb.setAttribute('aria-pressed', SND3.bgm()) };
-  var api = { bar: function (t) { document.getElementById('tlBarT').innerHTML = t || '' } }, bar = document.getElementById('v3Bar');
+  /* 놀이 화면: 소리·목록 단추는 '설정' 안에 모음 */
+  var ps = document.querySelector('.pl-set'), pb = document.getElementById('plSet');
+  function pop(o) { ps.classList.toggle('on', o); pb.setAttribute('aria-expanded', o) }
+  pb.onclick = function () { pop(!ps.classList.contains('on')) }; document.addEventListener('click', function (e) { if (!ps.contains(e.target) && document.contains(e.target)) pop(false) }); ps.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pop(false); pb.focus() } });
+  var tb = document.getElementById('plTch'); tb.onclick = function () { tb.setAttribute('aria-pressed', document.body.classList.toggle('lk-tch')) };
+  document.body.classList.add('pl-{PL}', 'md-{MD}');
+  /* 시작 화면: 판(넓은 화면 높이 800, 휴대전화 너비 390)을 화면에 맞춰 키움 */
+  function fit() {
+    var e = host.querySelector('.st'), B = document.body.classList; B.toggle('v3-st', !!e); B.toggle('v3-pl', !e); B.toggle('v3-pg', !!host.querySelector('.es-main')); if (e) pop(false); if (!e) { host.style.height = ''; return }
+    var W = st.clientWidth, mo = W < 700, f = big(), S = e.style; e.classList.toggle('mo', mo);
+    if (mo) { var k = W / 390; S.width = '390px'; S.height = 'auto'; S.minHeight = f ? innerHeight / k + 'px' : ''; S.transform = 'scale(' + k + ')'; host.style.height = e.offsetHeight * k + 'px'; if (f) st.style.overflowY = 'auto' }
+    else { var H = f ? innerHeight : Math.max(440, Math.min(innerHeight - 34, W * .7)), z = Math.min(H / 800, W / 1180); S.minHeight = ''; S.width = W / z + 'px'; S.height = H / z + 'px'; S.transform = 'scale(' + z + ')'; host.style.height = H + 'px' }
+  }
+  addEventListener('resize', fit); document.addEventListener('fullscreenchange', function () { setTimeout(fit, 60) }); new MutationObserver(fit).observe(host, { childList: true }); if (document.fonts) document.fonts.ready.then(fit);
+  fit(); new MutationObserver(fit).observe(st, { attributes: true, attributeFilter: ['class'] });
+  var api = { bar: function (t) { var T = document.getElementById('tlBarT'), D = document.getElementById('plSnd'); T.innerHTML = t || ''; var q = T.querySelector('.es-snds'); if (q) { D.innerHTML = ''; D.appendChild(q) } document.body.classList.toggle('pl-many', T.querySelectorAll('.es-pbar i').length > 20); fit() }, fit: fit }, bar = document.getElementById('v3Bar');
   setTimeout(function () {
-    V3.init(window.V3A, function (k) { bar.style.width = k * 100 + '%' }).then(function () { window.V3A = null; window.TOOL(host, api) }).catch(function (e) {
+    /* 3D 간판은 그림으로 굳어지므로 간판 글꼴이 온 뒤에 만듦(늦으면 4초까지만 기다림) */
+    var sf = {SIGNF}, fr = document.fonts && document.fonts.load ? Promise.race([document.fonts.load(sf[0], sf[1]).catch(function () {}), new Promise(function (k) { setTimeout(k, 4000) })]) : Promise.resolve();
+    fr.then(function () { return V3.init(window.V3A, function (k) { bar.style.width = k * 100 + '%' }) }).then(function () { window.V3A = null; window.TOOL(host, api) }).catch(function (e) {
       console.error(e); document.getElementById('v3Msg').innerHTML = '이 기기에서는 3D 화면을 열 수 없어요. <a href="https://hongjihee1005.github.io/hong_teacher/project/escape/{BASE}.html">2D판으로 하기</a>' });
   }, 60);
 })();

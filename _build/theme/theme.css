@@ -434,9 +434,10 @@ html .hj-tdlg p{margin:0 0 12px;color:#4B5465;font-size:14.5px;line-height:1.55}
 html .hj-tdlg input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid #C9C5BB;border-radius:10px}
 html .hj-tdlg input:focus{outline:3px solid #9DBBFF;border-color:#2B4A7C}
 html .hj-tdlg .hj-terr{color:#B23A30;font-weight:700;min-height:1.4em;margin:6px 0 0}
-html .hj-tdlg p.hj-tmail{margin:4px 0 0;font-size:13px;color:#6B7385}html .hj-tdlg .hj-tmail a{color:#2B4A7C;text-decoration:underline;text-underline-offset:2px}
+html .hj-tdlg p.hj-tmail{margin:8px 0 0;font-size:16px;line-height:1.5;color:#2F3747;padding-left:.95em;text-indent:-.95em}html .hj-tdlg .hj-tmail a{color:#2B4A7C;text-decoration:underline;text-underline-offset:2px}
 html .hj-tdlg .hj-trow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 html .hj-tdlg button{font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid #C9C5BB;background:#fff;color:#141A26;cursor:pointer}
+html .hj-tdlg p.hj-tfp{margin:12px 0 0;text-align:right}html .hj-tdlg button.hj-tfind{font-size:12.5px;font-weight:500;padding:2px 0;border:0;background:none;color:#8A92A3;text-decoration:underline;text-underline-offset:2px}html .hj-tdlg button.hj-tfind:hover{color:#2B4A7C}
 html .hj-tdlg button.pri{background:#0F1C33;border-color:#0F1C33;color:#fff}
 @media print{html .hj-fb .hj-tbtn{display:none}}
 /* ───────── 판 안의 항목 (2026-10-27 선생님 피드백: '나열된 느낌·네모 상자'를 덜어 냄) ─────────
@@ -1642,7 +1643,7 @@ html:not(#pz1):not(#pz2) body .hj-vid:hover,html:not(#pz1):not(#pz2) body .hj-vi
 html:not(#pz1) .legend span,html:not(#pz1) .card .legend span,html:not(#pz1) .cnt-b,html:not(#pz1) .u-cnt,html:not(#pz1) .td-top .tag,html:not(#pz1) main .u-toggle .u-last{border-radius:6px}
 html:not(#pz1) .ubtn{border-radius:10px;border-color:transparent;background:transparent}
 html:not(#pz1) .ubtn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-html:not(#pz1) .ubtn[aria-pressed="true"],html:not(#pz1) .ubtn.on,html:not(#pz1) .ubtn[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);border-color:transparent}
+html:not(#pz1) .ubtn[aria-pressed="true"],html:not(#pz1) .ubtn.on,html:not(#pz1) .ubtn[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);border-color:transparent;color:var(--ink)}
 html:not(#pz1) .td-more{border-color:transparent;background:transparent;border-radius:10px}
 html:not(#pz1) .td-more:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 html:not(#pz1) .hj-gdir .hd-foot .hd-ext{border-radius:12px}
@@ -1653,3 +1654,129 @@ html:not(#pz1) main .hj-bento .bn-all{border-radius:8px}
 html:not(#hjz) body .hj-hero h1 .hj-vid:hover{background:rgba(255,255,255,.2);color:#fff}
 html:not(#hjz) body .hj-hero h1 .hj-vid svg rect{fill:#FF5A4E}
 html:not(#hjz) body .hj-hero h1 .hj-vid b{color:#fff;background:rgba(255,255,255,.18)}}
+
+/* 학년 길잡이 '그 밖의 방' 묶음 줄(2026-12-24 선생님: '수학 아래에 메뉴가 너무 많다') — 이름표 + 짧은 글자 링크 */
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-grp{display:flex;align-items:baseline;gap:8px;padding:8px 16px 4px;border-top:1px solid var(--c-line,var(--line))}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-ext+.hd-grp{margin-top:4px}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-grp+.hd-grp{border-top:0;padding-top:2px}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gn{flex:0 0 3.6em;font-size:13px;font-weight:700;color:var(--c-mute,var(--soft));letter-spacing:-.02em;word-break:keep-all;padding-top:5px}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gls{display:flex;flex-wrap:wrap;gap:2px 2px;min-width:0}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gl{display:inline-block;padding:4px 8px;border-radius:7px;font-size:15px;font-weight:600;line-height:1.35;color:var(--c-ink,var(--ink));text-decoration:none;white-space:nowrap}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gl:hover{background:var(--c-hover,color-mix(in srgb,var(--ink) 6%,transparent));color:var(--c-ink,var(--ink))}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-gl:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+/* 첫 화면 기초 학습·교육 프로그램 판을 같은 너비로, 이름이 두 줄로 꺾이지 않게(2026-12-24 선생님: '메뉴들도 다시 정리') */
+@media (min-width:861px){html main .hj-bento>.bn-a,html main .hj-bento>.bn-b{grid-column:span 6}}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .bn-g{grid-template-columns:76px minmax(0,1fr)}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento :is(.bn-a,.bn-b) a.card.room .nm{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento .grid:not(.td-grid):not(.hj-gold) a.card.room{grid-template-columns:30px minmax(0,1fr)!important;padding-right:4px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body main .hj-bento a.card.room::after{display:none!important}
+html:not(#hjz):not(#hjy) body .hj-gdir .hd-ext .hd-sub{margin-left:auto;padding-left:8px;font-size:13px;font-weight:500;color:var(--c-mute,var(--soft));white-space:nowrap}
+/* 교실 도구 펼침 묶음(2026-12-24 선생님: '교실 도구 메뉴도 정리') — 넓은 화면은 묶음 두 칸, 휴대폰 메뉴는 묶음 제목 + 두 칸 */
+html .hj-ddm.hj-ddm-t{grid-template-columns:repeat(2,minmax(0,1fr));width:440px;gap:4px 14px;padding:12px}
+html .hj-ddm-t .hj-ddg{display:flex;flex-direction:column;gap:1px;min-width:0}
+html .hj-ddm-t .hj-ddh{font-size:12.5px;font-weight:700;color:var(--soft);letter-spacing:-.01em;padding:8px 10px 4px}
+html .hj-ddm.hj-ddm-t a{justify-content:flex-start;min-height:38px;padding:6px 10px;white-space:nowrap}
+@media (max-width:1000px){
+ html .hj-top.open .hj-ddm.hj-ddm-t.hj-ddm-t.hj-ddm-t{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:auto}
+ html .hj-top.open .hj-ddm-t .hj-ddg{display:contents}
+ html .hj-top.open .hj-ddm-t .hj-ddh{grid-column:1/-1;padding:6px 2px 0}
+ html .hj-top.open .hj-ddm.hj-ddm-t.hj-ddm-t.hj-ddm-t a{justify-content:center!important;white-space:normal}}
+/* 휴대폰 메뉴: 글자 링크 줄이 위아래 선에 붙던 것, 업무 묶음 이름표가 '교실 도구'로 나오던 것(2026-12-24) */
+@media (max-width:1000px){
+ html:not(#hjz):not(#hjy):not(#hjx) body .hj-top.open .hj-gnav>a{display:flex!important;align-items:center!important;min-height:50px!important;height:auto!important;line-height:1.3!important;padding:0 4px!important}
+ html:not(#hjz) .hj-top.open .hj-dd.hj-dd.hj-dd:has(.hj-ddm-t)::before{content:"교실 도구"}
+ html:not(#hjz) .hj-top.open .hj-dd.hj-dd.hj-dd:not(:has(.hj-ddm-g)):not(:has(.hj-ddm-t))::before{content:"업무"}}
+/* ===== 학년 길잡이 학기 링크 한 줄로 (2026-12-24 선생님: '1학기·2학기 메뉴를 줄여서 한 줄로', '네모 메뉴 버튼 말고') — 테두리 없는 글자 링크 ===== */
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:9px 18px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-row+.hd-row{border-top:1px solid var(--c-line2)!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-lab{flex:1 1 auto!important;min-width:0!important;margin:0!important;font-size:14px!important;line-height:1.3!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-sems{flex:none!important;flex-direction:row!important;align-items:center!important;gap:0!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-sem{justify-content:center!important;padding:4px 8px!important;border:0!important;border-radius:6px!important;font-size:16px!important;font-weight:700!important;background:none!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-sem+.hd-sem::before{content:"·"!important;position:relative;left:-10px;color:var(--c-mute);font-weight:400}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-sem:last-child{border-bottom:0!important}
+html:not(#hjz):not(#hjy):not(#hjx) body a.hd-sem::after{display:none!important}
+html:not(#hjz):not(#hjy):not(#hjx) body a.hd-sem:hover{background:var(--c-hover)!important;text-decoration:underline!important;text-underline-offset:3px}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-sem.hd-wait,html:not(#hjz):not(#hjy):not(#hjx) body .hd-sem.hd-none{color:var(--c-mute)!important;font-weight:500!important;font-size:15px!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-sem.hd-wait::after{content:none!important}
+html:not(#hjz):not(#hjy):not(#hjx) body .hd-sem.hd-wait small{display:none!important}
+/* 학년 쪽 '이 학년 자료 찾기' */
+html body main .hj-gfind{margin:0 0 18px}
+html body main .hj-gfs{display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;background:var(--c-panel,#fff);border:1px solid var(--c-line,#E3E0D8);border-radius:12px;color:var(--c-mute)}
+html body main .hj-gfs:focus-within{border-color:var(--c-ink)}
+html body main .hj-gfs svg{width:20px;height:20px;flex:none}
+html body main .hj-gfs input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--c-ink)}
+html body main .hj-gfr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+html body main .hj-gfr[hidden]{display:none}
+@media (max-width:900px){html body main .hj-gfr{grid-template-columns:1fr}}
+html body main .hj-gfr a{display:block;padding:12px 14px;background:var(--c-panel,#fff);border:1px solid var(--c-line,#E3E0D8);border-radius:12px;color:var(--c-ink);text-decoration:none}
+html body main .hj-gfr a:hover{background:var(--c-hover)}
+html body main .hj-gfr b{display:block;font-size:16px;font-weight:700}
+html body main .hj-gfr small{display:block;margin-top:2px;font-size:13.5px;color:var(--c-mute)}
+html body main .hj-gfn{grid-column:1/-1;margin:6px 2px;color:var(--c-mute)}
+html body main .hj-gdir[hidden]{display:none!important}
+/* ===== 학년 길잡이 '한 장 표'(2026-12-24 선생님이 시안 ①을 고름) — 과목이 줄, 교과서·홍지희 선생님 버전·더 보기가 칸 ===== */
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir.hd2{display:block!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-ghub>.hj-gdir.hd2{display:none!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-ghub>.hj-gdir.hd2.on{display:block!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-t{background:var(--c-panel,#fff);border:1px solid var(--c-line,#E3E0D8);border-radius:16px;overflow:hidden}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body :is(.hd2-th,.hd2-r){display:grid!important;grid-template-columns:120px 200px 200px minmax(0,1fr)!important;align-items:center!important;column-gap:16px!important;padding:0 20px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-th{padding-top:12px!important;padding-bottom:12px!important;background:color-mix(in srgb,var(--c-ink,#141A26) 3%,transparent);border-bottom:1px solid var(--c-line2,#EEECE6);font-size:13.5px;font-weight:700;color:var(--c-mute)}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-r{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;min-height:0!important;padding-top:12px!important;padding-bottom:12px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-r+.hd2-r{border-top:1px solid var(--c-line2,#EEECE6)!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-h{display:flex!important;align-items:center!important;gap:10px!important;padding:0!important;border:0!important;margin:0!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-h::after{display:none!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-h .r-ico{width:34px!important;height:34px!important;border-radius:10px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-h .r-ico svg{width:19px!important;height:19px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-h .hd-nm{font-size:19px!important;font-weight:800!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-h:hover .hd-nm{text-decoration:underline;text-underline-offset:4px}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-c .hd-lab{display:none!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-c .hd-sems{display:flex!important;flex-direction:row!important;align-items:center!important;gap:0!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-c .hd-sem:first-child{padding-left:0!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-dash{color:var(--c-mute);opacity:.6}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-x{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:4px 14px!important;line-height:1.6!important;font-size:15px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-x :is(.hd-ext,.hd-gl){display:inline!important;padding:0!important;margin:0!important;background:none!important;border:0!important;font-size:15px!important;font-weight:500!important;color:var(--c-ink2,var(--c-ink))!important;white-space:nowrap}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-x :is(.hd-ext,.hd-gl)::after,html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-x :is(.hd-ext,.hd-gl)::before{display:none!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-x :is(.hd-ext,.hd-gl):hover{text-decoration:underline!important;text-underline-offset:3px}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-g{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-g i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--c-mute)}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir.hd2 .hd-foot{margin-top:12px!important}
+@media (max-width:900px){
+ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-th{display:none!important}
+ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-r{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:14px 16px!important}
+ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-c{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px}
+ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-c .hd-lab{display:block!important;font-size:13.5px!important;color:var(--c-mute)!important;margin:0!important}
+ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-no{display:none!important}
+ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-x{padding-top:6px!important;border-top:1px dashed var(--c-line2)!important}
+ html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hd2-x:empty{display:none!important}}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sem{padding:4px 2px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sem+.hd-sem::before{position:static!important;left:auto!important;margin:0 4px 0 6px!important;text-decoration:none;display:inline-block}
+/* 가운데 점은 '2학기' 링크 안에 있어 마우스를 올리면 회색 칸 너비가 달라짐 → 점을 빼고 두 링크 사이를 띄움(2026-12-24 선생님) */
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sem+.hd-sem::before{content:none!important;display:none!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sems{gap:6px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd-sem{padding:4px 8px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body .hj-gdir .hd2-c .hd-sem:first-child{padding-left:8px!important;margin-left:-8px}
+/* '곧 열려요' 한 장(sem1.html 등)을 다른 메뉴처럼 작은 흰 판으로(2026-12-25 선생님: '하위 페이지까지 디자인 통일') — 큰 모래시계 그림이 화면을 덮던 것 */
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .empty{display:flex!important;align-items:center;gap:14px;max-width:none;margin:8px 0 0!important;padding:22px 24px!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:14px!important;font-size:var(--t-body,17px)!important;color:var(--soft)!important;text-align:left!important;min-height:0!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .empty .ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px!important;height:40px!important;border-radius:10px;background:color-mix(in srgb,var(--acc,#0F1C33) 10%,var(--paper));color:var(--acc,#0F1C33);font-size:20px!important;margin:0!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .empty .ico svg{width:22px!important;height:22px!important}
+
+/* 차시 목록(2026-12-25 선생님 요청 '메뉴 디자인 다시'): 이름표와 제목이 다닥다닥 붙던 칸 → '차시 | 수업 이름 ›' 줄, 넓으면 여러 칸. .hj-les는 theme.js가 붙임 */
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))!important;gap:0 28px!important;padding:8px 20px!important;overflow:hidden}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card{position:relative;display:grid!important;grid-template-columns:86px minmax(0,1fr) 14px!important;grid-auto-rows:min-content;align-content:center!important;align-items:center!important;gap:0 12px!important;min-height:58px!important;height:auto!important;padding:11px 8px!important;margin:0 0 -1px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card:hover{background-color:var(--tint)!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card>*{grid-column:2;margin:0!important;text-align:left}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card>.tag{grid-column:1;grid-row:1/span 3;align-self:center;justify-self:start;background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:15px!important;font-weight:700!important;line-height:1.4!important;white-space:nowrap;color:var(--subj-ink,var(--mark))!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card>.nm{font-size:17px!important;font-weight:700!important;line-height:1.4!important;color:var(--ink);text-wrap:pretty}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card>.le-k{font-size:13px;font-weight:600;line-height:1.4;color:var(--soft)}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card>.de{font-size:14px!important;font-weight:500;line-height:1.45!important;color:var(--soft)!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card::after{content:""!important;display:block!important;grid-column:3;grid-row:1/span 3;position:static!important;width:8px!important;height:8px!important;margin:0!important;background:none!important;border:solid var(--muted,#8A90A0)!important;border-width:2px 2px 0 0!important;transform:rotate(45deg)!important;opacity:.7!important;-webkit-mask:none!important;mask:none!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card:hover::after{border-color:var(--subj-ink,var(--mark))!important;opacity:1!important}
+@media (max-width:640px){html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les{padding:4px 12px!important}html:not(#hjz):not(#hjy):not(#hjx):not(#hjw) body main .grid.hj-les>a.card{grid-template-columns:78px minmax(0,1fr) 12px!important;gap:0 8px!important;padding:11px 2px!important}}
+
+/* 하위 메뉴 글자 크기 통일(2026-12-25 선생님 요청) — 묶음 제목 --t2, 접는 단원 --t3, 항목 이름·고르기 탭 --t-item, 표 안 링크 16, 설명 15. 새 메뉴도 이 크기만 쓸 것 */
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .grid:not(.hj-bento .grid):not(.hj-les) .card .nm.nm{font-size:var(--t-item)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .grid:not(.hj-bento .grid) .card.card>.hj-mt{font-size:15px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main h2.sec-h:not(.bn-h>*),html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .hd h2,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .tk5-hd h2,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main h3.vx-uh{font-size:var(--t2)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lt-tabs a,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main nav.tabs a.tab,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .mgt button,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .vx-seg button,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .tk5-a.tk5i{font-size:var(--t-item)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .hd2-x :is(.hd-ext,.hd-gl),html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .hd-sem.hd-sem{font-size:16px!important}
