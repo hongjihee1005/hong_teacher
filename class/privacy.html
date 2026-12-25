@@ -20,11 +20,16 @@ p,li{color:var(--ink)}
 a{color:var(--acc)}
 ul{padding-left:1.2em}
 .hj-contact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 0;font-size:15px}
-.hj-contact a{padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+.hj-contact a{padding:4px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
 footer{text-align:center;color:var(--soft);font-size:15px;margin-top:28px}
+.pv-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;height:56px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.pv-bar a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:8px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.pv-bar a:hover{background:var(--bg)}.pv-bar svg{width:17px;height:17px}.pv-bar b{margin-left:10px;font-size:17px}
+@media print{.pv-bar{display:none}}
 </style>
 </head>
 <body>
+<nav class="pv-bar" aria-label="이동"><a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>홈</a><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>우리 반 교실</a><b>개인정보처리방침</b></nav>
 <main>
 <div class="card">
 <h1>개인정보처리방침</h1>
