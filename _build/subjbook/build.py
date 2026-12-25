@@ -1,5 +1,5 @@
 """교과 책 만들기 common/subjbook/ — 배운 낱말로 아이마다 만드는 작은 책 네 가지(한 장 책·병풍책·도톰한 책·모양 책, A4). 1·2학년 통합·수학, 3~6학년 사회·과학·수학.
-글과 그림 data/*.txt, 과목 활동 act.txt, 표지 그림 cover.txt, 그림 틀 ../changche/art + ../mathdict/figs.js + props3~5.js, 화면 page.html·book.css·book.js. HTML·JSON을 직접 고치지 말 것.
+글과 그림 data/*.txt, 과목 활동 act.txt, 표지 그림 cover.txt, 선생님용 답 ans/<학년>.txt, 그림 틀 ../changche/art + ../mathdict/figs.js + props3~5.js, 화면 page.html·book.css·book.js. HTML·JSON을 직접 고치지 말 것.
 python3 build.py [check] — 그림이 오류 없이 그려지는지는 node chk.js <출력.json>, 표지는 node chk2.js"""
 import json, re, sys
 from pathlib import Path
@@ -46,6 +46,19 @@ def load():
     for u in (u for us in Y.values() for u in us):
         u['cv'] = cv.pop(u['id'], '')
         if not u['cv']: errs.append(f"{u['id']} 표지 그림이 없음")
+    an = {}; k = ''   # 선생님용 한 장 : ans/<학년>.txt — ## 단원 id 살펴볼 점, 낱말마다 '과목 활동의 답 ~ 물음의 답'
+    for f in sorted((HERE / 'ans').glob('*.txt')):
+        for x in rd(f).split('\n'):
+            if x.startswith('## '): k, t = x[3:].split(' ', 1); an[k] = [t, []]
+            elif x and x[0] != '#': an[k][1].append(x.split(' ~ '))
+    for u in (u for us in Y.values() for u in us):
+        t, a = an.pop(u['id'], ['', []]); u['tip'] = t
+        if len(a) != len(u['l']): errs.append(f"{u['id']} 답 {len(a)}개, 낱말 {len(u['l'])}개"); continue
+        for x, w in zip(a, u['l']):
+            c = w[5] if len(w) > 5 else ['q', w[2]]
+            if len(x) > 2 or (len(x) < 2 and c[1] != w[2]) or (len(c) > 2 and len(x[0].split(' / ')) != len(c[2])): errs.append(f"{u['id']} {w[0]} 답의 칸이 활동과 맞지 않음: {' ~ '.join(x)}")
+            w.append(x)
+    errs += [f'ans에 없는 단원 {k}' for k in an]
     errs += [f'cover.txt에 없는 단원 {k}' for k in cv]
     errs += [f'act.txt에 없는 단원 {k}' for k in acts]
     if errs: raise SystemExit('\n'.join('[문제] 교과 책 ' + e for e in errs))

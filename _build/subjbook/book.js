@@ -208,7 +208,7 @@ const MATS=()=>'준비물: '+{mini:'가위, 색연필, 연필',acc:'가위, 풀,
 /* ---- 낱말 고르기 ---- 한 단원의 낱말에서. l = [낱말, 문장, 물음, 그림, 1이면 여덟 가지일 때 넣는 것] */
 const key=i=>cur.id+'/'+i,les=()=>cur.l.map((_,i)=>i).filter(i=>!P.off[key(i)]);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const item=i=>{const q=cur.l[i];return{w:q[0],t:q[1],u:q[2],a:q[3],act:q[5],id:cur.id,i}};
+const item=i=>{const q=cur.l[i];return{w:q[0],t:q[1],u:q[2],a:q[3],act:q[5],an:q[6]||[''],id:cur.id,i}};
 /* 모자라면 '내가 더 찾은 것' 쪽 */
 function deal(rand){const n=cnt(),L=les(),V=rand?mix(L):[...L].sort((a,b)=>(cur.l[a][4]||0)-(cur.l[b][4]||0)||a-b);B=V.slice(0,n).sort((a,b)=>a-b).map(item);while(B.length<n)B.push(null)}
 /* ---- 화면 ---- */
@@ -221,14 +221,28 @@ const sel=(d,l,a,v)=>`<label>${l} <select data-${d}>${a.map(([x,t])=>`<option va
 const ed=()=>`<div class="fk" role="group" aria-label="활동">${[5,0,1,2,3,4].map(i=>`<button type="button" data-f="${i}" aria-pressed="${i===fill()}">${FN(i)}</button>`).join('')}</div>${KD[P.k].c.length>1?sel('n','낱말',KD[P.k].c.map(n=>[n,n+'가지']),cnt()):''}${P.k==='ring'?sel('sh','모양',Object.entries(SH).map(([k,s])=>[k,s.n]),P.shp):''}<label class="fl">책 이름 <input type="text" data-tt maxlength="24" value="${esc(ttl())}"></label><label class="fl"><input type="checkbox" data-hw ${P.how?'checked':''}>만드는 방법도 인쇄</label><button type="button" data-re>낱말 다시 고르기</button>`;
 function shell(){$('#app').innerHTML=`<div class="po"><header class="bar"><h1>교과 책 만들기</h1><p>배운 낱말로 아이마다 작은 책을 만들어요.</p><a href="../index.html">기초 학습</a></header>
 <section class="side" aria-label="단원 고르기"><div class="gr">${[1,2,3,4,5,6].map(n=>`<button type="button" data-g="${n}" aria-pressed="${n===P.g}">${n}학년</button>`).join('')}</div><div class="gr sj">${sjs()}</div><div class="ls">${lst()}</div></section>
-<section class="main"><div class="set"><div class="kd" role="group" aria-label="책 종류">${Object.entries(KD).map(([k,v])=>`<button type="button" data-k="${k}" title="${v.d}" aria-pressed="${k===P.k}">${KI[k]}<span><b>${v.n}</b><small>${v.d}</small></span></button>`).join('')}</div><div class="op"><button type="button" data-bw aria-pressed="${!!P.bw}">색칠용</button><button type="button" data-tv>만드는 방법</button><button type="button" class="go" data-pr>인쇄하기</button></div></div><div class="ed">${ed()}</div><div class="vw"></div></section></div>`;draw();const c=$('.ls [aria-current]');if(c){const y=c.offsetTop-$('.ls').offsetTop;if(y>$('.ls').clientHeight-260)$('.ls').scrollTop=y-60}}
+<section class="main"><div class="set"><div class="kd" role="group" aria-label="책 종류">${Object.entries(KD).map(([k,v])=>`<button type="button" data-k="${k}" title="${v.d}" aria-pressed="${k===P.k}">${KI[k]}<span><b>${v.n}</b><small>${v.d}</small></span></button>`).join('')}</div><div class="op"><button type="button" data-bw aria-pressed="${!!P.bw}">색칠용</button><button type="button" data-tv>만드는 방법</button><button type="button" data-te>선생님용</button><button type="button" class="go" data-pr>인쇄하기</button></div></div><div class="ed">${ed()}</div><div class="vw"></div></section></div>`;draw();const c=$('.ls [aria-current]');if(c){const y=c.offsetTop-$('.ls').offsetTop;if(y>$('.ls').clientHeight-260)$('.ls').scrollTop=y-60}}
 /* 색칠용은 선 그림을 먼저 만들고 다시 그림 */
 async function ready(f){setK();jobs=[];let r=f();if(jobs.length){const J=jobs;for(const[k,s]of J)if(!LINE.has(k))LINE.set(k,await line(s,cur.s==='math'&&k.includes('|plain:')));setK();jobs=[];r=f()}return r}
 async function draw(){const n=++seq,v=$('.vw');if(!v)return;tint();try{const[G,S]=await ready(()=>[pages().map(inner),sheets()]);if(n!==seq)return;const{w,h}=KD[P.k],y=v.scrollTop;
  v.innerHTML=`<h2>이런 책이 돼요 <span>쪽을 누르면 다른 낱말로 바꿀 수 있어요.</span></h2><div class="bk${P.k==='ring'?' sp':''}" style="--pw:${P.k==='glue'?230:170}px">${G.map((s,i)=>{const p=i>0&&i<G.length-1,b=svg(s,w,h,`role="img" aria-label="${p?`${i}쪽 ${esc(B[i-1]?B[i-1].t:'내가 더 찾은 것')}`:i?'뒤표지':'표지'}"`);return p?`<button type="button" data-p="${i-1}">${b}</button>`:`<div>${b}</div>`}).join('')}</div><h2>인쇄할 종이 <span>아이마다 A4 ${S.length}장, ${KD[P.k].d}.</span></h2><div class="ps" style="--sw:${P.k==='ring'?320:430}px">${S.map(o=>svg(o[1],...wh(o))).join('')}</div>`;v.scrollTop=y}catch(x){if(n===seq)v.innerHTML='<p>책을 그리지 못했어요. 다른 단원을 골라 주세요.</p>';console.error(x)}}
-/* 인쇄 : 종이 + 만드는 방법 한 장 */
+/* ---- 선생님용 한 장 ---- 고른 낱말·책·활동에 맞춘 수업 흐름, 쪽마다의 답(ans/*.txt), 살펴볼 점(tip). 활동 0·1·2는 물음의 답, 3·4는 보기 문장 */
+const tRow=(p,i)=>{const f=fill();if(!p)return[i,'내가 더 찾은 것','어디에서 찾았나요?','단원에서 배운 다른 낱말이나 둘레에서 찾은 것을 쓰고 그려요.'];const a=p.act,[x,y]=p.an,b=y||x;
+ if(f===5&&a)return[i,p.w,a[1],a[2]?x.split(' / ').map((s,k)=>`<b>${esc(a[2][k])}</b> ${esc(s)}`).join('<br>'):esc(x)];
+ if(f>2)return[i,f===3?p.w:'아이가 정한 낱말',f===3?'그림에 어울리는 글':'그림과 글',esc((f===4?p.w+': ':'')+p.t)];
+ return[i,p.w,p.u,esc(b)]};
+const tDo=()=>({5:{tong:'낱말마다 그리고, 쓰고, 차례대로 늘어놓아요.',soc:'낱말마다 옛날과 오늘날, 좋은 점과 고칠 점을 견주거나 내 둘레에서 찾아 써요.',sci:'낱말마다 처음 생각을 먼저 쓰고, 살펴보거나 견주어 알아본 것을 써요.',math:'낱말마다 모눈에 풀고 답을 써요. 문제를 만든 쪽은 짝과 바꾸어 풀어요.'}[cur.s],0:'글을 읽고, 물음에 내 생각을 써요. 답이 하나가 아닌 물음은 까닭도 말해요.',1:'앞뒤 글을 읽고 빈칸에 들어갈 낱말을 떠올려 써요. 첫소리 글자를 보고 찾아도 돼요.',2:'글을 소리 내어 읽고 흐린 글씨 위에 또박또박 따라 써요.',3:'그림에서 보이는 것을 짝에게 말한 뒤, 낱말을 넣어 글을 써요.',4:'넣고 싶은 낱말을 스스로 고르고 그림과 글로 나타내요.'}[fill()]);
+function tpage(){const n=B.length,two=n>7||P.k==='glue',m=two?[10,20,30,20]:[5,10,15,10],p=B.find(Boolean),W=B.filter(Boolean).map(q=>q.w),S=KD[P.k],k=SJ[cur.s],own=fill()===3||fill()===4,e=B.indexOf(null);
+ const fl=[['마음 열기',`표지 그림에서 보이는 것을 말해요.${cur.s==='math'?' 이 단원에서 배운 것 가운데 떠오르는 것을 나누어요.':p?` “${esc(p.u)}” 하고 물으며 시작해요.`:''}`],['낱말 살피기',`낱말 ${W.length}개를 함께 읽고, 아는 것과 처음 보는 것을 나누어요. 아래 '살펴볼 점'을 이때 짚어 주세요.`],['책 채우기',tDo()+' 먼저 마친 아이는 그림을 색칠해요.'],['만들고 나누기',{mini:'한 번 접어 오린 뒤 책 모양으로 세워요.',acc:'길게 오려 이어 붙이고 번갈아 접어요.',glue:'반으로 접은 종이를 차례대로 붙여요.',ring:'모양대로 오려 구멍을 뚫고 묶어요.'}[P.k]+' 짝과 바꾸어 읽고 뒤표지에 새롭게 알게 된 것을 써요.']];
+ return`<div class="tp n${n}"><header><h1>${esc(cur.u)} <small>선생님용</small></h1><p>${P.g}학년 ${cur.q?cur.q+'학기 ':''}${k[0]}, ${S.n} ${n}가지 낱말, ${FN(fill())}</p></header>
+<section><h2>수업 흐름 <small>${two?'두 시간(80분)':'한 시간(40분)'}에 맞춘 보기예요.</small></h2><ol>${fl.map((q,i)=>`<li><b>${q[0]}</b><i>${m[i]}분</i><span>${q[1]}</span></li>`).join('')}</ol></section>
+<section><h2>살펴볼 점</h2><p>${esc(cur.tip)}</p></section>
+<section><h2>${own?'보기 글':'예시 답'} <small>${own?'아이마다 다르게 써도 좋아요.':'생각을 묻는 물음은 답이 여러 가지예요.'}</small></h2><table><thead><tr><th>쪽</th><th>낱말</th><th>${own?'하는 일':'물음'}</th><th>${own?'보기':'답'}</th></tr></thead><tbody>${(e<0||B.slice(e).some(Boolean)?B:B.slice(0,e+1)).map((q,i,A)=>{const r=tRow(q,i===A.length-1&&A.length<n?`${i+1}~${n}`:i+1);return`<tr><td>${r[0]}</td><th>${esc(r[1])}</th><td>${esc(r[2])}</td><td>${r[3]}</td></tr>`}).join('')}</tbody></table></section>
+<footer><span>${MATS()}. 아이마다 A4 ${sheets().length}장.</span><span>만든 사람: 초등교사 홍지희</span></footer></div>`}
+function teach(){setK();const e=document.createElement('div');e.className='ov';e.innerHTML=`<section class="cb tc" role="dialog" aria-modal="true" aria-label="선생님용 한 장"><header><h2>선생님용 한 장</h2><button type="button" class="go" data-tpr>인쇄하기</button><button type="button" data-cx>닫기</button></header><div tabindex="0">${tpage()}</div></section>`;at=-2;document.body.append(e);$('.go',e).focus()}
+/* 인쇄 : 종이 + 만드는 방법 한 장. 선생님용 창이 열려 있으면 그 한 장만 */
 const paper=()=>[...sheets(),...(P.how?[howS()]:[])].map(o=>`<article class="pg ${o[0]}">${svg(o[1],...wh(o))}</article>`).join('');
-function sheet(){setK();$('#sheet').innerHTML=paper()}
+function sheet(){setK();$('#sheet').innerHTML=$('.ov .tp')?`<article class="pg">${tpage()}</article>`:paper()}
 addEventListener('beforeprint',()=>{if(D)sheet()});
 /* ---- 만드는 방법 화면 ---- */
 let si=0;function tv(){const E=$('#tv'),S=HOW[P.k]();E.hidden=false;E.innerHTML=`<nav><b>${KD[P.k].n} 만드는 방법</b><span>${MATS()}</span><button type="button" data-out>닫기</button></nav><div class="sc">${step(si)}<p>${esc(S[si][0])}<small>${esc(S[si][1])}</small></p></div><div class="fo"><button type="button" class="bk2" data-s="-1" ${si?'':'disabled'}>앞으로</button><ol>${S.map((_,i)=>`<li class="${i===si?'on':''}" ${i===si?'aria-current="step"':''}>${i+1}</li>`).join('')}</ol><button type="button" class="go" data-s="1">${si===S.length-1?'마치기':'이어서'}</button></div>`;$('#tv .go').focus({preventScroll:true})}
@@ -236,7 +250,7 @@ const out=()=>{$('#tv').hidden=true;$('#tv').innerHTML='';if(document.fullscreen
 const go=d=>{const n=HOW[P.k]().length;if(si+d>=n)return out();si=Math.max(0,si+d);tv()};
 /* ---- 약속 바꾸는 창 ---- */
 let at=-1;function choose(i){at=i;const e=document.createElement('div');e.className='ov';const use=new Set(B.filter((p,j)=>p&&j!==i).map(p=>p.i)),c0=B[i]?B[i].i:-1;e.innerHTML=`<section class="cb" role="dialog" aria-modal="true" aria-label="낱말 고르기"><header><h2>${i+1}번 쪽 낱말 고르기</h2><button type="button" data-cx>닫기</button></header><div><ul>${cur.l.map((q,k)=>use.has(k)?'':`<li><button type="button" data-ch="${k}" ${k===c0?'aria-current="true"':''}><b>${esc(q[0])}</b> ${esc(q[1])}</button></li>`).join('')}<li><button type="button" data-ch="x" ${B[i]?'':'aria-current="true"'}><b>내가 더 찾은 것</b> 아이가 그리고 쓰는 쪽</button></li></ul></div></section>`;document.body.append(e);($('[aria-current]',e)||$('button',e)).focus();const c=$('[aria-current]',e);if(c)c.scrollIntoView({block:'center'})}
-const shut=()=>{const e=$('.ov');if(e){e.remove();re(`[data-p="${at}"]`)}};
+const shut=()=>{const e=$('.ov');if(e){e.remove();re(at===-2?'[data-te]':`[data-p="${at}"]`)}};
 const re=q=>{const e=$(q);e&&e.focus({preventScroll:true})};
 addEventListener('keydown',x=>{if($('.ov')){if(x.key==='Escape')shut();return}if($('#tv').hidden)return;if(x.key==='Escape')out();else if(x.key==='ArrowRight')go(1);else if(x.key==='ArrowLeft')go(-1)});
 const addr=()=>history.replaceState(null,'','#'+cur.id);
@@ -249,6 +263,7 @@ document.addEventListener('click',x=>{if(x.target.classList&&x.target.classList.
  else if(d.f!==undefined){P.fill=+d.f;save();$$('[data-f]').forEach(e=>e.setAttribute('aria-pressed',e===b));draw()}
  else if(d.re!==undefined){deal(1);draw()}
  else if(d.pr!==undefined)ready(sheets).then(()=>document.fonts.ready).then(()=>print())
+ else if(d.te!==undefined)teach();else if(d.tpr!==undefined)document.fonts.ready.then(()=>print())
  else if(d.tv!==undefined){si=0;tv();document.documentElement.requestFullscreen&&innerWidth>860&&document.documentElement.requestFullscreen().catch(()=>{})}
  else if(d.s)go(+d.s);else if(d.out!==undefined)out();else if(d.p!==undefined)choose(+d.p);else if(d.cx!==undefined)shut();
  else if(d.ch){if(d.ch==='x')B[at]=null;else B[at]=item(+d.ch);const i=at;shut();draw().then(()=>re(`[data-p="${i}"]`))}});
@@ -260,6 +275,6 @@ const hs=()=>/^#([1-6])(?:-([a-z]+))?/.exec(location.hash);
 async function load(h){if(h)P.g=+h[1];if(!D)$('#app').innerHTML='<p class="wait">낱말을 가져오고 있어요</p>';let a;try{const r=await fetch(`${P.g}.json`);if(!r.ok)throw 0;a=await r.json()}catch(x){$('#app').innerHTML='<div class="wait"><p>자료를 받지 못했어요. 인터넷을 확인해 주세요.</p><p><button type="button" class="go" onclick="location.reload()">다시 열기</button></p></div>';return}
  D=a;const id=h?location.hash.slice(1):P.id,j=h&&h[2]||P.s;cur=D.find(u=>u.id===id)||D.find(u=>u.s===j)||D[0];P.s=cur.s;P.id=cur.id;save();if(!les().length)cur.l.forEach((_,i)=>delete P.off[key(i)]);addr();deal();shell()}
 addEventListener('hashchange',()=>{const h=hs();if(h&&(!cur||cur.id!==location.hash.slice(1))){P.ttl='';load(h)}});
-window.BKTEST={P,KD,SH,get D(){return D},get B(){return B},set B(v){B=v},blank,qu,hint,set(id,k,o={}){cur=D.find(s=>s.id===id);P.s=cur.s;P.k=k;P.ttl='';Object.assign(P,o);deal()},ready,pages,inner,svg,sheets,wh,paper,item,HOW,step,draw};
+window.BKTEST={P,KD,SH,get D(){return D},get B(){return B},set B(v){B=v},blank,qu,hint,set(id,k,o={}){cur=D.find(s=>s.id===id);P.s=cur.s;P.k=k;P.ttl='';Object.assign(P,o);deal()},ready,pages,inner,svg,sheets,wh,paper,item,HOW,step,draw,tpage,teach};
 load(hs());
 })();
