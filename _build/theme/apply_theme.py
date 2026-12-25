@@ -284,6 +284,8 @@ def unchrome(s):
     return HERO_OFF.sub(lambda m: m.group(1), s)
 
 def hero(s):
+    if '<!--hj-hero-->' in s and '<!--/hj-hero-->' not in s:   # 닫는 표시가 빠진 띠(목록을 다시 만든 쪽) — 걷고 다시 씌움
+        s = s.replace('<!--hj-hero--><div class="hj-hero"><div class="hj-hero-in">', '', 1)
     if '<!--hj-hero-->' in s: return s
     return HERO_ON.sub(lambda m: m.group(1) + m.group(2) + '<!--hj-hero--><div class="hj-hero"><div class="hj-hero-in">'
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
