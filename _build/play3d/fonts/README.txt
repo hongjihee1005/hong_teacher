@@ -1,0 +1,3 @@
+모두 SIL Open Font License 1.1. 한글 2,350자와 기본 글자만 남긴 것(npm 꾸러미에서 받음, 2026-12-25).
+sr 나눔스퀘어라운드 · sq 나눔스퀘어(네이버, @kfonts) · ls LINE Seed Sans KR(LY Corporation, @kfonts) · wa 원티드 산스(wanted-sans) · su SUIT(@sun-typeface/suit)
+ha 함렡 Hahmlet · ib IBM Plex Sans KR · ga 고딕 A1 · ju 주아(@fontsource)
