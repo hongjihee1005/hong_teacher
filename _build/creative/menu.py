@@ -30,6 +30,7 @@ def span(rec):
 
 def block():
     from build import GAMES, CATS
+    import scenes
     G = {g['id']: g for g in GAMES}; ic = icons()
     svg = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
     def row(i):
@@ -38,7 +39,7 @@ def block():
             a, b = span(l['rec'])
             c += (f'<a class="cm-l {l["id"]}" href="{i}.html#{l["id"]}-1" data-lv="{l["id"]}" data-n="{len(data[l["id"]])}" data-a="{a}" data-b="{b}" aria-label="{g["title"]} {l["nm"]}, 추천 {l["rec"]}">'
                   f'<span>{l["rec"].replace("학년", "<em>학년</em>")}</span><i><i></i></i></a>')
-        return f'<li class="cm-r" data-g="{i}"><a class="cm-n" href="{i}.html"><span class="cm-i">{svg(ic(g["ico"]))}</span><span><b>{g["title"]}</b><small>{SHORT[i]}</small></span></a><div class="cm-ls">{c}</div></li>\n'
+        return f'<li class="cm-r" data-g="{i}"><a class="cm-n" href="{i}.html"><span class="cm-i" style="--c:{scenes.tone(g["acc"], 4.6)}">{svg(ic(g["ico"]))}</span><span><b>{g["title"]}</b><small>{SHORT[i]}</small></span></a><div class="cm-ls">{c}</div></li>\n'
     sudoku = (f'<li class="cm-r" data-g="sudoku"><a class="cm-n" href="../../break/sudoku/index.html"><span class="cm-i">{svg(ic("🧩"))}</span><span><b>스도쿠</b><small>줄마다 같은 수는 한 번씩</small></span></a>'
               '<div class="cm-ls"><a class="cm-l cm-w" href="../../break/sudoku/index.html" data-a="1" data-b="6" aria-label="스도쿠, 1~6학년 학년마다 30문제"><span>1~6학년 · 학년마다 30문제</span></a></div></li>\n')
     def cat(c):
@@ -50,7 +51,7 @@ def block():
     names = json.dumps({g['id']: g['title'] for g in GAMES}, ensure_ascii=False, separators=(',', ':'))
     return ('<!--cr-menu--><style>\n' + rd('menu.css') + '\n</style>\n<div class="cm" id="cm">\n'
             f'<div class="cm-t" role="tablist" aria-label="학년 고르기">{tabs}</div>\n'
-            '<div class="cm-s"><p id="cmS" aria-live="polite">숫자는 추천 학년이에요. 칸을 누르면 그 단계로 바로 가요.</p><a id="cmGo" hidden></a></div>\n'
+            '<div class="cm-s"><p id="cmS" aria-live="polite">단계 단추를 누르면 바로 시작해요. 숫자는 추천 학년이에요.</p><a id="cmGo" hidden></a></div>\n'
             '<div class="cm-g"><div>\n' + cat(CATS[0]) + cat(CATS[1]) + '</div><div>\n' + cat(CATS[2]) + cat(CATS[3]) + '</div></div>\n</div>\n'
             '<script>\n' + rd('menu.js').replace('/*NAMES*/', names) + '\n</script><!--/cr-menu-->\n')
 

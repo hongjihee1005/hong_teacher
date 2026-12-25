@@ -46,22 +46,23 @@ def check():
 
 def build(A):
     rd = lambda p: p.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is A else '') + f'>{x["title"]}</a>' for x in AREAS)
+    if str(CR) not in sys.path: sys.path.append(str(CR))
+    import scenes, menu   # 무대 바탕 그림·색·선 아이콘은 창의수학게임과 같은 방식
+    svg = lambda e: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + menu.icons()(e) + '</svg>'
+    gnav = '<div style="grid-column:1/-1">' + ''.join(f'<a href="{x["id"]}.html" style="--c:{scenes.tone(x["acc"], 4.6)}"' + (' aria-current="page"' if x is A else '') + f'><i aria-hidden="true">{svg(x["ico"])}</i>{x["title"]}</a>' for x in AREAS) + '</div>'
     data = {'game': 'think-' + A['id'], 'levels': [{'id': i, 'nm': nm, 'rec': r, 'de': DE[i]} for i, nm, r in LV],
             'data': {i: [{k: q[k] for k in ('q', 'a', 'k', 's', 'fig', 'tag')} for q in A['qs'] if q['lv'] == i] for i, _, _ in LV}}
     how = ('<ul><li>문제를 읽고 답을 써서 <b>확인</b>을 눌러요(고르는 문제는 답을 누르면 돼요).</li>'
            '<li>막히면 <b>💡 힌트</b>를 누를 때마다 <b>🔑 생각 열쇠</b>가 하나씩 열려요(모두 3개). 열쇠는 답이 아니라 생각할 길을 알려 줘요.</li>'
            '<li>맞히면 <b>📝 풀이</b>가 나와요. 내 방법과 견주어 보고, 풀이에 붙은 <b>전략 이름</b>(거꾸로 풀기, 표 만들기 …)을 기억해 두세요.</li>'
            '<li>🖨️ 이 단계 5문제를 학습지로 인쇄하거나, 정답과 풀이를 인쇄할 수 있어요.</li></ul>')
-    if str(CR) not in sys.path: sys.path.append(str(CR))
-    import scenes   # 무대 바탕 그림·색은 창의수학게임과 같은 방식
     cat = dict(logic='logic', blank='logic', shape='shape', clock='plan', strategy='plan').get(A['id'], 'num')
-    css = rd(CR / 'page.css').replace('{SCENE}', scenes.scene(cat, A['acc'])).replace('{TONE}', scenes.tone(A['acc'])).replace('{BRIGHT}', scenes.bright(A['acc'])).replace('{ACC}', A['acc']).replace('{GAMECSS}', rd(HERE / 'think.css'))
-    rep = {'TITLE': A['title'], 'DESC': '사고력 수학 ' + A['title'] + ' — 쉬움·보통·도전 15문제, 생각 열쇠와 풀이', 'ICO': A['ico'], 'INTRO': A['intro'], 'HOW': how, 'GNAV': gnav,
+    css = rd(CR / 'page.css').replace('{SCENE}', scenes.scene(cat, A['acc'])).replace('{TONE}', scenes.tone(A['acc'])).replace('{BRIGHT}', scenes.bright(A['acc'])).replace('{ACC}', A['acc']).replace('{GAMECSS}', rd(HERE / 'think.css') + '\n@media screen{.cr-more .cr-popb{--mc:1!important}}')
+    rep = {'TITLE': A['title'], 'DESC': '사고력 수학 ' + A['title'] + ' — 쉬움·보통·도전 15문제, 생각 열쇠와 풀이', 'ICO': A['ico'], 'INTRO': A['intro'], 'HOW': how, 'GNAV': gnav, 'MORE': '다른 영역',
            'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')), 'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '한 문제를 오래 생각하며 사고력을 기르는 사고력 수학 자료입니다.'),
            'GAME': rd(HERE / 'think.js'), 'SHELL': rd(CR / 'shell.js'), 'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    page = rd(CR / 'page.html').replace(' · 창의수학게임 · 기타 · ', ' · 사고력 수학 · 기타 · ').replace('aria-label="다른 창의수학게임"', 'aria-label="다른 영역"')
+    page = rd(CR / 'page.html').replace(' · 창의수학게임 · 기타 · ', ' · 사고력 수학 · 기타 · ')
     s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), page)
     out = ROOT / 'project' / 'thinking' / f"{A['id']}.html"; out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''

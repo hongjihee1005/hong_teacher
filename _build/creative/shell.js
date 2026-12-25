@@ -49,7 +49,7 @@
     $('crInfo').textContent = '추천 ' + L.rec;
     drawLevels(); drawNums();
     fit(); window.CRG.render($('crHost'), list()[cur.no - 1], ctx);
-    fit();
+    undoSync(); fit();
     if (history.replaceState) history.replaceState(null, '', '#' + lv + '-' + cur.no);
   }
   /* 무대 높이를 화면에 맞추고(1000px~) 판을 그 안에 들어가게 키우거나 줄임. 끌어 놓는 자리를 그림 좌표로 계산하는 게임(NOZ)은 제 CSS로만 맞춤 */
@@ -59,6 +59,7 @@
     if (!wide) return;
     var H = Math.max(440, window.innerHeight - (play.getBoundingClientRect().top + window.scrollY) - $('crNums').parentNode.offsetHeight - 26);
     play.style.setProperty('--sh', H + 'px');
+    if (window.CRG.size) window.CRG.size();
     if (NOZ.test(D.game) || /^think/.test(D.game)) return;
     var used = 34; if ($('crDone').offsetHeight) used += $('crDone').offsetHeight + 12;
     var room = H - used, z = Math.min(window.innerWidth >= 1600 ? 1.75 : 1.4, room / host.getBoundingClientRect().height);
@@ -70,8 +71,18 @@
   }
   var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 120) }); window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  document.addEventListener('click', function (e) { var h = $('crHow'); if (h.open && !h.contains(e.target)) h.open = false });
-  document.addEventListener('keydown', function (e) { var h = $('crHow'); if (e.key === 'Escape' && h.open) { h.open = false; h.querySelector('summary').focus() } });
+  /* 펼침 둘은 하나만 열리고, 바깥을 누르거나 Esc면 닫힘 */
+  var POP = [$('crMore'), $('crHow')];
+  document.addEventListener('click', function (e) { POP.forEach(function (h) { if (h.open && !h.contains(e.target)) h.open = false }) });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') POP.forEach(function (h) { if (h.open) { h.open = false; h.querySelector('summary').focus() } }) });
+  /* 되돌리기: 게임마다 따로 있던 단추를 숨기고 도움 단추 줄의 같은 자리에서 대신 누름 */
+  var U = $('crUndo'), src = null;
+  function undoSync() {
+    if (!src || !src.isConnected) { src = [].filter.call($('crHost').querySelectorAll('button'), function (b) { return /되돌리기/.test(b.textContent) })[0] || null; if (src) src.classList.add('cr-undo-src') }
+    if (U.hidden !== !src) U.hidden = !src; var d = !src || src.disabled; if (U.disabled !== d) U.disabled = d;
+  }
+  U.addEventListener('click', function (e) { if (e.detail) this.blur(); if (src) src.click(); undoSync() });
+  new MutationObserver(undoSync).observe($('crHost'), { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
   $('crLevels').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (b) open(b.dataset.lv, 1) });
   $('crNums').addEventListener('click', function (e) { var b = e.target.closest('[data-no]'); if (b) open(cur.lv, +b.dataset.no) });
   $('crReset').addEventListener('click', function (e) { if (e.detail) this.blur(); open(cur.lv, cur.no) });

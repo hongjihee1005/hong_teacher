@@ -278,7 +278,12 @@ def side(i):
             'row-gap:16px;grid-template-rows:auto 1fr repeat(' + str(k - 2) + ',auto) 1fr;justify-items:center}'
             + H + '>*{grid-column:2}' + H + '>p:first-child{grid-column:1/-1}' + H + '>:nth-child(2){align-self:end}'
             + ''.join(f'{H}>:nth-child({n}){{grid-row:{n}}}' for n in range(2, k + 1)) + H + '>' + b + '.' + b[1:] + '{grid-column:1;grid-row:2/-1;align-self:center}'
-            'html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){left:auto;right:24px;transform:none;max-width:400px!important}}')   # 도움말은 판을 가리지 않게 오른쪽 아래
+            'html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){left:auto;right:24px;transform:none;max-width:400px!important}.cr-play:has(>.cr-msg:not(:empty)) .cr-host>p:last-child{visibility:visible}}')   # 도움말은 판을 가리지 않게 오른쪽 아래
+
+def more(x, on):
+    import menu, scenes
+    return (f'<a href="{x["id"]}.html" style="--c:{scenes.tone(x["acc"], 4.6)}"' + (' aria-current="page"' if on else '') + '><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            f'{menu.icons()(x["ico"])}</svg></i>{x["title"]}</a>')
 
 def skin(css, acc, cat):   # 게임 색과 무대 바탕 그림(사고력 수학도 씀)
     import scenes
@@ -286,11 +291,10 @@ def skin(css, acc, cat):   # 게임 색과 무대 바탕 그림(사고력 수학
 
 def build(g):
     rd = lambda p: p.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is g else '') + f'>{x["title"]}</a>'
-                   for c in CATS if g['id'] in c['games'] for i in c['games'] for x in GAMES if x['id'] == i)   # 같은 갈래만(24개를 다 늘어놓으면 막대가 넘침)
+    gnav = ''.join(f'<div><p>{c["nm"]}</p>' + ''.join(more(x, x is g) for i in c['games'] for x in GAMES if x['id'] == i) + '</div>' for c in CATS)   # '다른 게임' 펼침: 갈래 넷에 24개 모두
     data = json.dumps(dict(game=g['id'], levels=g['levels'], data=json.loads(rd(HERE / 'data' / f"{g['id']}.json"))), ensure_ascii=False, separators=(',', ':'))
     css = skin(rd(HERE / 'page.css'), g['acc'], next(c['id'] for c in CATS if g['id'] in c['games'])).replace('{GAMECSS}', rd(HERE / 'games' / f"{g['id']}.css")) + side(g['id'])
-    rep = {'TITLE': g['title'], 'DESC': g['desc'], 'ICO': ico(g['ico']), 'INTRO': g['intro'], 'HOW': g['how'], 'GNAV': gnav, 'DATA': data,
+    rep = {'TITLE': g['title'], 'DESC': g['desc'], 'ICO': ico(g['ico']), 'INTRO': g['intro'], 'HOW': g['how'], 'GNAV': gnav, 'MORE': '다른 게임', 'DATA': data,
            'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '생각하는 힘을 기르는 창의수학게임 자료입니다.'),
            'GAME': rd(HERE / 'games' / f"{g['id']}.js"), 'SHELL': rd(HERE / 'shell.js'),
