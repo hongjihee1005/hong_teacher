@@ -20,6 +20,7 @@ ITEMS = [
     ('사회 활동 자료', '🗺️', '초등 사회 활동 마흔 가지', '3~6학년 사회 활동 40개 차례 · 놀이·실험·토의', 'https://claude.ai/artifact/Fxoj5gwymDu6LyTatZPojC'),
     ('주말 과학 자료', '🔬', '주말 과학 교실 수업 자료', '유아 22개·초등 22개 활동 · 3D 체험, 수업 계획, 활동지', 'https://claude.ai/artifact/VWTqb54vRgcV2hzYc395yd'),
     ('주말 과학 자료', '🧺', '월별 준비물 표', '유아·초등 주말 과학 44개 활동 · 반 인원을 넣으면 필요한 수 계산', 'https://claude.ai/artifact/E3eqCE5XaqbZrYQVSoQTkj'),
+    ('주말 과학 자료', '💌', '가정 안내문', '168회차마다 배운 것 · 집에서 할 놀이 · 안전 약속, 반 쪽 인쇄', 'https://claude.ai/artifact/LJABgDske84ebh4kpSUPUM'),
 ]
 
 groups = []
