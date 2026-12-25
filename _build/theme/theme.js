@@ -32,6 +32,11 @@ if(hs.length&&!location.hash){var last=null;try{last=localStorage.getItem(LK)}ca
  var hd=last!==null&&document.querySelector('.u-toggle[data-ubh="ub'+last+'"]');
  if(hd){hd.click();var uc=hd.querySelector('.u-cnt');(uc||hd).insertAdjacentHTML(uc?'beforebegin':'beforeend','<span class="u-last">지난번</span>')}}
 })();
+(function(){/* 차시 목록(2026-12-25 선생님 요청 '메뉴 디자인 다시'): 이름표 '1단원 2차시'를 '2차시 | 수업 이름' 줄로, 단계 이름(S 개념 찾기)은 작은 글씨로 */
+[].forEach.call(document.querySelectorAll('main .grid'),function(g){var c=[].filter.call(g.children,function(x){return x.matches('a.card:not(.room)')});if(!c.length||c.length!==g.children.length)return;
+ var t=c.map(function(x){return x.querySelector('.tag')});if(!t.every(function(x){return x&&/차시/.test(x.textContent)}))return;
+ g.classList.add('hj-les');t.forEach(function(x){var p=x.textContent.trim().split(/\s*·\s*/),i=p.findIndex(function(y){return /차시/.test(y)}),n=p.splice(i,1)[0].replace(/^\d+\s*단원\s*/,'').replace(/~/g,'\u2060~\u2060');
+  x.textContent=n;x.removeAttribute('style');if(p.length){var k=document.createElement('span');k.className='le-k';k.textContent=p.join(' · ');x.after(k)}})})})();
 (function(){/* 단원 단추로 한 단원만 고르면 그 단원을 바로 펼침 */
 document.querySelectorAll('.ubtn').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.u==='0')return;
  var pane=b.closest('.pane')||document;setTimeout(function(){pane.querySelectorAll('.ugrp[data-u="'+b.dataset.u+'"] .u-toggle[aria-expanded="false"]').forEach(function(t){t.click()})},0)})});})();
