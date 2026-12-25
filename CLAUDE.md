@@ -1391,7 +1391,8 @@ grade1/ … grade6/
 
 - 로고는 화면 요소가 아니라 **3D 그림 안에 함께 그려짐**(`_build/mark3d/core.js`의 `HJRenderer`). 자리는 글·단추에 가리지 않는 모서리를 스스로 고르고, 판 놀이·지오보드처럼 놓는 자리가 있는 판은 `canvas.dataset.hjm`(예 `'tr:4%:2'` = 자리:크기:가장자리에서)으로 바깥 귀퉁이에 작게 정함. 목록의 작은 그림(찍어 둔 그림)에는 넣지 않음.
 - **새 3D 화면은 `new THREE.WebGLRenderer` 대신 꼭 `HJRenderer`를 쓸 것** — `common/lib/three.min.js`를 쓰는 화면은 `new T.HJRenderer(…)`, esbuild로 묶는 게임은 `import { HJRenderer } from '../mark3d/mark.mjs'`. `common/lib/three.min.js`는 three.js r159(`_build/mark3d/three.r159.min.js`) 뒤에 로고를 붙인 것이라 npm 원본으로 덮지 말 것(덮으면 3D가 열리지 않고 평면 그림으로 나옴). 로고 글자를 바꾸면 3D가 그려지지 않음.
-- `core.js`·`logo.webp`를 고치면 `python3 _build/mark3d/build.py <esbuild>` 뒤 묶는 게임(방탈출 3D 31개·`_build/*3d/`)을 모두 다시 빌드. 정적 사이트라 코드를 잘 아는 사람까지 완전히 막을 수는 없음. CSS로 만든 3D(루빅스 큐브 학습관·우리 반 교실 주사위)에는 아직 없음.
+- `core.js`·`logo.webp`를 고치면 `python3 _build/mark3d/build.py <esbuild>` 뒤 묶는 게임(방탈출 3D 31개·`_build/*3d/`)을 모두 다시 빌드. 정적 사이트라 코드를 잘 아는 사람까지 완전히 막을 수는 없음. 
+- **CSS로 만든 3D와 룰렛(2026-12-25 선생님: '배경처럼 넣으면 뺄 수 없지 않을까?'):** 루빅스 큐브 학습관(`_build/cube/view.js`)·우리 반 교실 주사위·동전·룰렛(`_build/class/app.js` `dice`)은 `_build/mark3d/flat.js`(원본 `flat.src.js`, `mark3d/build.py`가 만듦)의 `HJFLAT`을 씀 — 바닥 그림자·판 바탕과 로고를 배경 그림 한 장으로 그리고, 그 배경이 없거나 숨기거나 로고를 바꾸면 물건 크기가 0(룰렛은 그리지 않음). 새 CSS 3D도 `HJFLAT.back(…)`의 `k()`를 크기에 곱할 것.
 
 ## 인쇄물 여백과 쓰는 칸 (2026-10-07 선생님 요청)
 
