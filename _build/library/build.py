@@ -28,10 +28,21 @@ ITEMS = [
 groups = []
 for g, *_ in ITEMS:
     if g not in groups: groups.append(g)
-cards = ''.join(
-    f'<h2 class="lb-h">{q(g)}</h2>' + ''.join(
+def group(g):
+    its = [x for x in ITEMS if x[0] == g]
+    return (f'<section class="lb-g" style="--n:{len(its)}"><h2 class="lb-h">{q(g)}</h2><div class="lb-c">' + ''.join(
         f'<a class="go sub" href="{q(u)}" target="_blank" rel="noopener"><b>{ic} {q(nm)}</b><small>{q(ds)}</small></a>'
-        for gg, ic, nm, ds, u in ITEMS if gg == g) for g in groups)
+        for _, ic, nm, ds, u in its) + '</div></section>')
+cards = '<div class="lb-w">' + ''.join(map(group, groups)) + '</div>'
+
+# 열린 뒤에는 넓게 — 묶음은 자리가 되면 나란히, 카드는 가로로 여러 개(2026-12-25 선생님 요청: 한 화면에서 보기)
+LCSS = '''@media(min-width:700px){main:has(#pvRoom:not([hidden])){max-width:min(1600px,96vw);padding-top:20px;padding-bottom:12px}}
+.lb-w{display:flex;flex-wrap:wrap;gap:18px 14px;margin-top:16px}
+.lb-g{flex:var(--n) 1 calc(var(--n)*200px + (var(--n) - 1)*14px);min-width:min(100%,200px);max-width:100%}
+.lb-h{font-size:1em;margin:0 0 8px;opacity:.75}
+.lb-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.lb-c .go{margin:0;padding:14px 16px;border-radius:14px;border-width:2px;word-break:keep-all}
+'''
 
 s = pv.PAGE
 s = s.replace('<title>개인 업무방 · 업무</title>', '<title>개인 자료방 · 업무</title>')
@@ -39,7 +50,7 @@ s = s.replace('<h1>🔐 개인 업무방</h1>', '<h1>🗂️ 개인 자료방</h
 s = s.replace('선생님 혼자 쓰는 업무 메뉴를 모아 둔 곳이에요.', '선생님이 만든 자료(아티팩트)를 모아 둔 곳이에요.')
 s = s.replace("누르면 열려요. 넣고 싶은 업무가 생기면 Claude에게 '개인 업무방에 ○○ 넣어 줘'라고 하세요.",
               "누르면 새 창에서 열려요(선생님 계정에서만 열림). 새 자료가 생기면 Claude에게 '개인 자료방에 ○○ 넣어 줘'라고 하세요.")
-s = s.replace('</style>', '.lb-h{font-size:1em;margin:26px 0 0;opacity:.75}\n</style>', 1)
+s = s.replace('</style>', LCSS + '</style>', 1)
 i, j = s.index('<section id="pvRoom" hidden>'), s.index('<button class="pv-out"')
 head = s[i:j]; k = head.index('</p>') + 4
 s = s[:i] + head[:k] + '\n' + cards + '\n' + s[j:]
