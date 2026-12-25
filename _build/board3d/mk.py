@@ -11,7 +11,7 @@ def run(H, name, data, ME, BT='.31', CH=None, extra=None):
     s = rd(E / 'sound3d.js'); i = s.index('var CH = [['); j = s.index('PT = [0, 2, 1, 3, 2, 1];', i)
     CH = CH or [[48, 55, 60, 64], [43, 50, 55, 59], [45, 52, 57, 60], [41, 53, 57, 60]] * 2; assert len(ME) == 32
     s = s[:i] + f'var CH = {CH}, ME = {ME}, ' + s[j:]; assert s.count('var BT = .29;') == 1; s = s.replace('var BT = .29;', f'var BT = {BT};')
-    es = next((a for a in sys.argv[1:]), 'esbuild'); v = subprocess.run([es, str(H / 'main.js'), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
+    es = next((a for a in sys.argv[1:]), 'esbuild'); v = subprocess.run([es, str(H / 'main.js'), '--bundle', '--loader:.bin=binary', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
     if v.returncode: sys.exit(v.stderr)
     rep = dict(BRK=rd(E / 'brk.js').replace("var SEL = '", "var SEL = '.sh-panel h2,.sh-panel p:not(.big),.tr-w,.sh-how li,", 1), CSS=''.join(rd(B / f) for f in ('shop3d/shop.css', 'mine3d/mine.css', 'seodang3d/seodang.css', 'bread3d/bread.css', 'shop3d/look.css', 'board3d/board.css', 'trip3d/who.css')) + rd(H / 'game.css'), SOUND=s, LINES=J(L), VOICE=J({**{k: b64(HAVE[k]) for k in WANT if k in HAVE}, **(extra or {})}), DATA=J(data), VIEW=v.stdout.replace('</script', '<\\/script'))
     P = json.loads(rd(H / 'page.json')); rep.update({k.upper(): v for k, v in P.items()}, NAME=name)
