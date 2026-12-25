@@ -16,6 +16,7 @@
   letter/         가정 알림장(집에 보내는 A4 한 장) → build_letter.py → project/changche/letter.html · letter/<학년>.json
   doll/           스티커 인형(오려 쓰는 A4) → build_doll.py → project/changche/doll.html · doll/<학년>.json
   book/           약속 책 만들기(한 장 책·병풍책·도톰한 책·모양 책) → build_book.py → project/changche/book.html (약속은 poster/<학년>.json)
+  log/            창체 수업 기록장(연간 계획표의 수업을 했는지 적고 남은 시간 셈, 기록은 그 기기에만) → build_log.py → project/changche/log.html (plan/core.js·plan.css를 함께 씀)
   game/           말판놀이(놀이판·문제 카드·말·주사위 + 교실 화면) → build_game.py → project/changche/game.html · game/<학년>.json
   role/           역할놀이 카드(A4 한 장 + 교실 화면) → build_role.py → project/changche/role.html · role/<학년>.json
   voice.py        영상 녹음(Supertonic 3) → project/changche/voice/, 시각은 data/voice.json (말이 바뀐 차시만 다시 만듦)
@@ -28,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import build_bell, build_book, build_doll, build_game, build_letter, build_morning, build_plan, build_play, build_poster, build_role, merge
+import build_bell, build_book, build_doll, build_game, build_letter, build_log, build_morning, build_plan, build_play, build_poster, build_role, merge
 
 ROOT = HERE.parent.parent
 OG = ROOT / '_build' / 'origami'
@@ -76,7 +77,7 @@ def main():
     if sys.argv[1:] == ['check']:
         print(f'자료 {len(sets)}개, 문제 없음'); return
     build_play.main()
-    build_plan.main(sets)
+    build_log.main(dz=build_plan.main(sets))   # 연간 계획표와 수업 기록장
     build_bell.main(sets)
     build_morning.main(sets)
     build_poster.main(sets)
