@@ -1223,6 +1223,12 @@ html:not(#pz1) body a.hj-homemini{border-radius:10px!important}
 html:not(#pz1) body .wbar .wcount,html:not(#pz1) body .hj-grtag,html:not(#pz1) body #cMap .cur .hj-today,html[data-hjsubj]:not(#pz1) body #lesson .pic>b{border-radius:6px!important}
 html[data-hjsubj]:not(#hjz):not(#hjz):not(#pz1) body section:is(#stage,#lesson) .topbar .st.now{border-radius:8px!important}
 }
+/* 휴대폰: '활동 단위' 고르기(반·개별·짝·모둠·분단·번호순)가 화면보다 넓어 첫 칸 '반'이 잘리던 것 → 네 칸씩 두 줄(2026-12-25) */
+@media screen and (max-width:560px){
+html:not(#hjz):not(#hjy) body #segTeam>.seg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
+html:not(#hjz):not(#hjy) body #segTeam>.seg button{min-width:0!important}
+}
+@media screen and (max-width:560px){html:not(#hjz):not(#hjy) body #segTeam>.seg button{padding-left:4px!important;padding-right:4px!important;font-size:16px!important;white-space:nowrap}}
 
 /* ===== 수업 스튜디오 껍데기 v4 (2026-10-27 선생님: '디자인 구성 자체를 다시') =====
    디자인팀 두 시안 + 교육자팀 검토를 합친 최종 시안 C2의 짜임: 남색 앱 막대 · 단계 길 · 무대('지금 할 일' 머리띠) · 오른쪽 '이 단계 안내' 판(도구 · 이전/다음).
@@ -1945,7 +1951,7 @@ html.hj-basic .hz-words .han{font-size:1.15em!important}
 html.hj-basic .hz-info .hz-bar{display:flex!important;flex-wrap:nowrap!important;gap:6px}
 @media (min-width:1000px){html.hj-basic .hz-det{grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,200px)!important;gap:16px 20px!important}}
 html.hj-basic .hz-info .hz-btn{padding:5px 12px!important;font-size:14.5px!important;white-space:nowrap}
-@media (max-width:640px){html.hj-basic .ho-anim svg{width:140px!important;height:140px!important}html.hj-basic .hz-big{width:110px!important}}
+@media (max-width:640px){html.hj-basic .ho-anim>svg{width:140px!important;height:140px!important}html.hj-basic .hz-big{width:110px!important}}
 }
 @media screen and (max-width:640px){
 html.hj-basic body main{padding-top:12px!important}
@@ -2571,6 +2577,24 @@ html.hs-sci:not(#pq0):not(#pq1):not(#pq2):not(#pq3):not(#pq4):not(#pq5):not(#pq6
 /* 표지 오른쪽 좁은 판(.hs-side) 안의 '우리 반 프로젝트' 카드는 위아래로 쌓음 — 가로로 두면 글이 한 자씩 세로로 늘어섬(2026-12-25) */
 html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
 html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj>button{align-self:stretch!important;justify-content:center;order:2}
+/* 휴대폰: 표지 '수업 흐름'은 한 줄에 하나(두 칸이면 단계 이름이 두세 글자씩 끊겼음, 2026-12-25) */
+@media screen and (max-width:560px){
+html:not(#m1a):not(#m1b):not(#m1c):not(#m1d):not(#m1e):not(#m1f):not(#m1g):not(#m1h):not(#m1i):not(#m1j):not(#m1k):not(#m1l):not(#m1m):not(#m1n):not(#m1o) .hs-cover .hs-cflow > .hs-plan{grid-template-columns:minmax(0,1fr) !important}
+html:not(#m1a):not(#m1b):not(#m1c):not(#m1d):not(#m1e):not(#m1f):not(#m1g):not(#m1h):not(#m1i):not(#m1j):not(#m1k):not(#m1l):not(#m1m):not(#m1n):not(#m1o) .hs-cover .hs-cflow > .hs-plan > .st:nth-last-child(2):nth-child(odd),html:not(#m1a):not(#m1b):not(#m1c):not(#m1d):not(#m1e):not(#m1f):not(#m1g):not(#m1h):not(#m1i):not(#m1j):not(#m1k):not(#m1l):not(#m1m):not(#m1n):not(#m1o) .hs-cover .hs-cflow > .hs-plan > .st:nth-last-child(2):nth-child(even){box-shadow:inset 0 -1px 0 var(--m-line) !important}
+}
+/* 휴대폰: 아래 고정 판의 '우리 반 프로젝트' 카드는 제목과 단추만(오늘 할 일은 프로젝트 판에 있음) — 판이 화면 절반을 덮던 것(2026-12-25) */
+@media screen and (max-width:560px){
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:10px 12px!important}
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj :is(p,.pj-prog){display:none!important}
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj b{font-size:14.5px!important;line-height:1.35!important}
+html.hs:not(.hs-board):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-side .hs-panel>.hs-cpj>button{align-self:center!important;order:0;flex:0 0 auto;white-space:nowrap;padding:8px 12px!important;min-height:0!important;font-size:14px!important}
+}
+/* 휴대폰: 표지 아래 판의 자료실 링크가 80px 칸에 잘리던 것 → 링크는 남은 폭을 모두, 단추는 제 크기(2026-12-25) */
+@media screen and (max-width:900px){
+html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools{display:flex!important;flex-wrap:wrap;gap:8px}
+html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>*{flex:0 0 auto}
+html.hs:not(#hsz):not(#hsz):not(#hsz):not(#hsz) .hs-cover .hs-dock .hs-tools>a{flex:1 1 auto;min-width:0}
+}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAASsAA8AAAAAB0AAAARVAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBDBEICodchn8BNgIkAxILDAAEIAU4ByAXJBgMG9QFEB6prX4w+ZT/QZv2/rKx3YjZhKiQODH3Ci1nUHeuZo6cuJIELACI/4nL6Rf9GhR2YZs1+jVbwxbIGoJlEu5B0bSlFpikTrewSY+NUc3RlSrFQ8Tn9QsgABwc4QxKS88thT5YAJgDAAAsZ0srMKATprMRkfNcI9CgnTE3NNFhSEDMBBcCZIDqY2lGQUEGklyN5vR6tYbAAOk3BwigoNcb7AoDEAj6DGC5yRHMREfnKAEAA0HpYmgFYi4BIAveszyNlisGCSMAR7Hw3aYLFgTG1UhrMgdw/Ye/0a8gKNgQaBJ0NhEJBKFaEzcwoN925oKg6g8h5F0EmgOHSeoAghlkCVANQB+8UdQ2HgaRHMs6s469hpwhWwJcDGcOqEmiJkmiIXm5isRCJadLvuVHT3pCnOBkEPCK4wFdMnX5Y5UmR6kspwr00wBaZerQ8ivqirIdx+Or9qt4uUZYc/Wke4VKKSo9pmwXoHlM/rpNJNnMy62et2jBet21ETZYPlI2P81v8r6g7gWFS8WJreMmLwdl6eHT+FGHBcuaCmTwxsOMJkhtv54r27qzdkWv2QCqMm75rJPCh1dJcsLZ5tgjTlau5GRPQq22HIPLWfuPQ2m9QkOSbZwsj5VtN2JDvDXaFgwfmpmZmiYjNJMZJk1seorD0zRBdoBIouF5+U14ylXAwuv8nfZxzfKrJLnCyS7B5WhKSbAQB2eLF9csFZ+YlHZ+fH7fb/VLloAFa6LSyYCLLlqcHWwuzq/T+bwjpFK8qma5WNE5UnNLsVpTNDtLLLOmMNIlVtR/dlVFyMTn4ZtrGusppfB1y9et85HSVF9zVqT1EekmidJrRAkePbtFFhF/Z9nkIaUQvp4RMZZei9ySkiVuXjGWYkvbQlCKbV5WxN8eu0Vv1otWt4uquJXP/d5d/6Wl8e8mfJrpXe+Vq24Kc0o5k9+NLTV7HzwX+nsaNfBSYVAP92FytIftD/cskrcLVyQHKLzypVGWfWZiv5B0I177tM1tQ7SsIsgnOzHadUPbUy1nHJLuZya26ouS5nuvDkj2W7HdPPn8/7YeSdEf/iMPEhpKDRtC+CJDaUii1XVnsbWN34HgT52sA32KfIoCrQI+TbrgZ2Od7vRcJ7HTdnvLi++Nqr183zd1DRE6DNklnfP4wXaBsNrXt1pou+A9kzSHHeXCEFfT9329sk7YlUD354Yk7Nfl7iwtvFN4+5eiHUUZO/8sC7QidBop2gt3FMbi14iF9ps5K8ItxCTN1C2toTHN0/2ZO8WWlMSSRl339NrdTNNMJH86ve54sDk5HTcgXEMABPTGdcdN3Q0mot/1eX0AwPuqiA7ew9hrD+kb6z4CoA/mjvinopyvzwqLXvpQbqzgK3RCuAIGSRBcOmQJvg8B2xg4QwBiDcDAGDAFAgzlRxajDR0YQy+aMIwKtKELHejEKAQAALDvYTFUhky/D4lYYg08QeXE+TKVes86HwM=) format('woff2');unicode-range:U+1f4a1,U+1f4cb}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAMQAA8AAAAABVgAAAK5AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBsEQgKhCSDbAE2AiQDDAsIAAQgBTgHIBckGAgbFwRRlOzBNMHPhExljMdicwR3C2+izXUWbVX5i8/Gw9NY7f2ZOZVo2i+KaTQBkocK7Vq6RAk0vNOl7g7p5eXhQvbUfDlyFDwFFbd6dAJoyBYB4NSpHFsLMBi2AI2JwcdMWttDsTRIvdIaVFremhSw1d9+4fEI4QxZNpaIn71BoFGPPrG8un2sXoFqFQBQGks8qaFmsqaN6Ktb8leJqbOZqyZFjlQhcILXW7u2t7dmvsL1X6WmV1hAXhH/AAHw4xjQIIR6gW6BHunD/cPbgCQjSfFE+gwKMkZQtCyLwmWNTDFQLorgDG24GvoEgWYwAUiUlgVC/D1PEkIOAYPNEbXg2jMqOrwo0jhwlZOf83qhOIuzBMYCc08wiFyD40F5iziTjZrkoCgKRNyzESQRxjCoZvW5iIJLAWxcKGKuuQcMGHkrl8XjUhKUwCvNxnEDy+CSyJ/tlbfYeAbsnL03TiOdRPaskvVWoZoV09yembR5Sj57bglcNsnpng6DMagmQeg4R77Zx8Y/ul3BTlUmBDcpjhyP021NS/VXChHXduKUknbk1AZOgFJq6hTEjUdyFk5LgiT9/lBDeRsdFQ9VlQhZRXsdNU9V5S7TYy1rO68uM2UHy7xsloSMuJN7vYecz6VK5LToZpPlDWTXFLqUVVHeQUdBNkJFlZJIp+7YYDp8+7Osj0e9u7iTjAQrL9tS2cGsy8vazlc7nne/JXSzmpWhbyogdPwUIrn8JST0tTzm0CshAVP9+fLVG0HbkKpQa+vKkNDQu+QlNC878Nn9bCCQ41Mf663P26b/05j14DdqcO+PxFRlqP6l9ghQL8naX7cbJyg4zObqQVfP+Y9kSG1b6FnjkoGwL+mTRWmQtIL+a9Cs1aFb99555dJrZ249uvfgrQyUX+q4SbSfK44UpWFEWEGUUnDdlyABAA==) format('woff2');unicode-range:U+1f3b2}</style><!--/hj-emfont--></head><body>
 <main>
 <header class="tl-head"><span class="tl-ico" aria-hidden="true">🎲</span><div><h1>주사위·동전</h1><p class="tl-desc">주사위와 동전을 여러 번 던져 결과를 표와 막대그래프로 정리해요.</p><p class="tl-rec">어울리는 때: 2~6학년 · 자료와 가능성(표와 그래프, 일이 일어날 가능성)</p></div><details class="tl-pick"><summary>다른 교구</summary><nav class="tl-pickp" aria-label="다른 교구"><div class="tl-pickg"><b>수와 연산</b><a href="base10.html">수 모형</a><a href="fracbar.html">분수 막대</a><a href="numline.html">수직선</a></div><div class="tl-pickg"><b>도형과 측정</b><a href="geoboard.html">지오보드</a><a href="pattern.html">패턴 블록</a><a href="angle.html">각도기</a><a href="clock.html">시계</a></div><div class="tl-pickg"><b>자료와 가능성</b><a href="dice.html" aria-current="page">주사위·동전</a></div><a class="tl-pickall" href="index.html">교구 메뉴 모두 보기</a></nav></details><script>(function(d){document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})(document.currentScript.previousElementSibling)</script></header>
