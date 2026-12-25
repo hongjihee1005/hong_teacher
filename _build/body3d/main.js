@@ -1,5 +1,5 @@
 /* 몸속 탐험 3D — 입에서 근육까지 영양소가 가는 길. 차례마다 1·2·3칸 가운데 골라 그만큼 어려운 문제를 풂. 자료 body.js, 모형 organ.js, 틀 ../board3d/eng.js */
-import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, josa, joy, sign, hits, boot, fail } from '../board3d/eng.js';
+import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, seat, josa, joy, sign, hits, boot, fail } from '../board3d/eng.js';
 import { PT, OG, WY } from './body.js';
 import { human, organs, alive } from './organ.js';
 const [db, save] = store('hj-body3d', { g: 1, n: 1, bad: {}, ok: {} }), LV = { 1: ['기본', 3], 2: ['도전', 4] }; if (!LV[db.g]) db.g = 1; if (![1, 2, 3, 4].includes(db.n)) db.n = 1;
@@ -14,7 +14,7 @@ const hudT = () => { hud.hidden = !gm; if (gm) $('#sdLv').innerHTML = gm.T.map(t
 const mark = L => CE.forEach((c, i) => { const on = L.includes(i); c.userData.r.visible = on; c.scale.setScalar(on ? 1.25 : 1) });
 function home() { clear(); S.mode = 'home'; gm = q = null; $('#shHome').hidden = true; hudT(); GL(); road(false); tags(); whole();
   show(`<div class="hm"><div class="tr-h"><h2>몸속 탐험</h2><p>영양소가 되어 입에서 팔 근육까지 가요. 멀리 가려면 더 어려운 문제를 풀어요.</p></div><div class="tr-o">${pick('문제', 'g', [[1, '기본'], [2, '도전']], db.g)}${pick('누구와', 'n', [[1, '혼자'], [2, '2모둠'], [3, '3모둠'], [4, '4모둠']], db.n)}<div class="sh-row">${bads().length ? btn('bk', '다시 볼 몸') : ''}${btn('go', '탐험 떠나기', 'go')}</div></div>${noSave()}</div>`);
-  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') start(); else if (k === 'bk') book() } }
+  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') seat(db.n, [PC], start); else if (k === 'bk') book() } }
 function book() { clear(); S.mode = 'book'; $('#shHome').hidden = false; show(`<h2 class="tr-bk">다시 볼 몸</h2><p>답을 떠올린 다음 눌러서 확인해 보세요.</p><div class="bd-b">${bads().map((k, i) => `<button type="button" data-a="fl" data-i="${i}"><span>${k[0] === 'w' ? ex(k)[0] : k[0] === 'n' ? ex(k).s : ex(k).f}</span><b>?</b></button>`).join('')}</div>`); S.act = (k, i, b) => { if (k !== 'fl') return; FX.pop(); const x = bads()[i]; b.querySelector('b').textContent = x[0] === 'w' ? ex(x)[1] : x.slice(1); b.classList.add('on') } }
 function start() { clear(); const solo = db.n === 1, n = solo ? 3 : db.n; gm = { solo, g: db.g, k: 0, used: new Set(), log: [], T: [...Array(n)].map((_, i) => ({ i, at: 0, ok: 0, n: 0, ai: solo && i > 0 })) }; $('#shHome').hidden = false; GL(); place(); turn() }
 /* 다음 1·2·3칸 */

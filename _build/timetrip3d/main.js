@@ -1,5 +1,5 @@
 /* 시간 여행 말판 3D — 유물을 골라 우리 연표의 알맞은 자리에 세움. 카드 past.js, 장면 board.js, 틀 ../board3d/eng.js */
-import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, wait, clear, burst, look, btn, show, pick, josa, hopTo, faceUs, joy, sign, hits, boot, fail } from '../board3d/eng.js';
+import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, wait, clear, burst, look, btn, show, pick, seat, josa, hopTo, faceUs, joy, sign, hits, boot, fail } from '../board3d/eng.js';
 import { CARD, make } from './past.js';
 import { world, spot, stand, bubble, ZC, GAP } from './board.js';
 const LV = { 1: ['차근차근', '시대 실마리를 보고 골라요.'], 2: ['꼼꼼히', '실마리 없이, 가까운 연도도 나와요.'] }, [db, save] = store('hj-timetrip3d', { g: 1, n: 1, bad: {}, ok: {} }); if (!LV[db.g]) db.g = 1; if (![1, 2, 3, 4].includes(db.n)) db.n = 1;
@@ -18,7 +18,7 @@ const wide = n => Math.max(12.5, n * GAP + 2.4), road = (n, h = 7.4) => look(0, 
 const DEMO = [0, 6, 13, 24, 29];
 function home() { clear(); S.mode = 'home'; gm = q = null; $('#shHome').hidden = true; hudT(); hide(); lay('h', DEMO, 1); DEMO.forEach(i => lab(i).visible = false); look(0, 2.9, -2, 16, 3.2, 17, 11, 1); PC.forEach((p, i) => { p.visible = true; p.position.set(X(i, 4), 0, ZC(X(i, 4)) + .5); p.rotation.y = 0 });
   show(`<div class="hm"><div class="tr-h"><h2>시간 여행 말판</h2><p>유물과 사건을 살펴보고, 일어난 차례대로 우리 연표에 세워요.</p></div><div class="tr-o">${pick('단계', 'g', [[1, LV[1][0]], [2, LV[2][0]]], db.g)}<p class="tt-g">${LV[db.g][1]}</p>${pick('누구와', 'n', [[1, '혼자'], [2, '2모둠'], [3, '3모둠'], [4, '4모둠']], db.n)}<div class="sh-row">${bads().length ? btn('bk', '다시 볼 유물') : ''}${btn('go', '시간 여행 떠나기', 'go')}</div></div>${noSave()}</div>`);
-  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') start(); else if (k === 'bk') book() } }
+  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') seat(db.n, [PC], start); else if (k === 'bk') book() } }
 function book() { clear(); S.mode = 'book'; $('#shHome').hidden = false; show(`<h2 class="tr-bk">다시 볼 유물</h2><p>언제 일인지 떠올린 다음 눌러서 확인해 보세요.</p><div class="tt-b">${bads().map(i => `<button type="button" data-a="fl" data-i="${i}"><b>${CARD[i].n}</b><span>${CARD[i].w}</span></button>`).join('')}</div>`); S.act = (k, i, b) => { if (k !== 'fl') return; FX.pop(); b.classList.toggle('on'); b.querySelector('span').innerHTML = b.classList.contains('on') ? `<em>${CARD[i].l}</em> ${CARD[i].s}` : CARD[i].w } }
 /* ── 놀이 ── */
 function start() { clear(); hide(); const solo = db.n === 1, n = solo ? 3 : db.n, F = sh([3, 6, 9, 13, 17, 20, 22]); gm = { solo, g: db.g, k: 0, used: new Set(), log: [], T: [...Array(n)].map((_, i) => ({ i, L: [F[i]], ok: 0, n: 0, ai: solo && i > 0 })) }; gm.T.forEach(t => gm.used.add(t.L[0])); $('#shHome').hidden = false; turn() }

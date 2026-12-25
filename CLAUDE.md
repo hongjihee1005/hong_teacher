@@ -739,6 +739,7 @@ grade1/ … grade6/
 - **`project/korea/` 아래는 직접 고치지 마세요.** 원본 `_build/korea3d/`: `places.txt`(여행지 20곳·문제 140개, 줄 모양은 파일 첫 줄), `data.py`(검산·길), `map.json`(Natural Earth 공개 자료를 간추린 윤곽), `board.js`(지도·상징물), `main.js`, `game.css`, `page.json`(제목·글꼴·선생님 안내), `lines.json`.
 - **시·도 이름은 2026-07-01에 생긴 '전남광주통합특별시'로 적음**(광주광역시+전라남도). 행정 구역이 또 바뀌면 `places.txt`와 선생님 안내를 함께 고침.
 - **말판 놀이 공통 틀 `_build/board3d/`**: `eng.js`(소리·카메라·주사위·말·창), `board.css`, `page.html`, `mk.py`(빌드). 고치면 이 틀을 쓰는 놀이를 모두 다시 빌드하고 확인. 말판 여행(`trip3d`)은 이 틀을 쓰지 않지만 말·주사위 모양은 `trip3d/board.js`에서 가져옴.
+- **말 고르기(2026-12-25 선생님 요청 '언제나 토끼로 시작'):** 말판 놀이 일곱 가지(말판 여행 포함)는 '떠나기' 다음에 말을 고름 — 혼자면 내 말 하나(맨 먼저 움직임), 모둠이면 1모둠부터 차례로, 숲 살리기 혼자는 둘. 공통 `_build/trip3d/seat.js`가 고른 차례대로 `TEAM`과 말 묶음(`PC` 등)의 자리를 함께 바꾸므로 놀이 코드는 `t.i`를 그대로 씀. `TEAM` 차례로 만든 묶음을 새로 더하면 그 놀이의 `seat(db.n, [PC, …], start)`에도 넣을 것. `seat.js`를 고치면 일곱 곳을 모두 다시 빌드.
 - 고친 뒤: `NODE_PATH=<node_modules> python3 _build/korea3d/build.py <esbuild 경로>`('빠짐'이 없어야 함). 기록: 이 기기 브라우저의 `hj-korea3d`.
 
 ### 공통 › 다 함께 숲 살리기 3D (`project/forest/`, 2026-12-25)

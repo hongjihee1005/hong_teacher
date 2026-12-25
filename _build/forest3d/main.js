@@ -1,5 +1,5 @@
 /* 다 함께 숲 살리기 3D — 모두 한편인 말판 놀이. 자료 q.txt → window.TRP {Q}, 숲 board.js, 틀 ../board3d/eng.js */
-import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, josa, hopTo, joy, hits, boot, fail } from '../board3d/eng.js';
+import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, seat, josa, hopTo, joy, hits, boot, fail } from '../board3d/eng.js';
 import { world, ZN, ang, spot, cloud, drops, ring } from './board.js';
 const { Q } = window.TRP, GN = { 1: '1·2학년', 2: '3·4학년', 3: '5·6학년' }, DAYS = { 2: 8, 3: 6, 4: 5 }, [db, save] = store('hj-forest3d', { g: 1, n: 2, bad: {}, ok: {}, best: 0, full: 0, last: 0 }), hg = +(location.hash.match(/g([1-6])/) || [])[1]; if (hg) db.g = Math.ceil(hg / 2); if (!GN[db.g]) db.g = 1; if (![1, 2, 3, 4].includes(db.n)) db.n = 2;
 /* 궂은 날씨: [이름, 예보, 막았을 때, 못 막았을 때] */
@@ -16,7 +16,7 @@ function setAll(now) { gm.lv.forEach((l, i) => W0.userData.setLv(i, l, now)); W0
 /* ── 첫 화면 ── */
 function home() { clear(); off(); S.mode = 'home'; gm = q = null; $('#shHome').hidden = true; hudT(); CB.visible = CG.visible = false; const k = db.last || 9; [2, 3, 3, 1, 2, 2].forEach((l, i) => W0.userData.setLv(i, l, 1)); W0.userData.leaves(.72); all(); PC.forEach((p, i) => { const [x, z] = spot([1, 2, 0, 3][i], 4.1); p.visible = true; p.position.set(x, .13, z) });
   show(`<div class="hm"><div class="tr-h"><h2>다 함께 숲 살리기</h2><p>모두 한편이에요. 힘을 모아 여섯 숲을 되살려요.</p></div><div class="tr-o">${pick('학년', 'g', [[1, GN[1]], [2, GN[2]], [3, GN[3]]], db.g)}${pick('누구와', 'n', [[1, '혼자'], [2, '2모둠'], [3, '3모둠'], [4, '4모둠']], db.n)}</div><div class="sh-row">${btn('go', '숲으로 가기', 'go')}${bads().length ? btn('bk', '다시 볼 이야기') : ''}</div>${noSave()}</div>`);
-  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') start(); else if (k === 'bk') book() } }
+  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') seat(db.n, [PC], start, 1); else if (k === 'bk') book() } }
 function book() { clear(); S.mode = 'book'; $('#shHome').hidden = false; const L = bads(); show(`<h2 class="tr-bk">다시 볼 이야기</h2><div class="tr-l">${L.map(k => `<div><small>${ZN[Q[k][0]][0]}</small><b>${Q[k][3]}</b><p>${Q[k][2]}</p><p>${Q[k][5]}</p></div>`).join('')}</div>`) }
 /* ── 놀이 ── */
 function start() { clear(); off(); const n = db.n === 1 ? 2 : db.n, lv = [0, 0, 0, 0, 0, 0]; sh([0, 1, 2, 3, 4, 5]).slice(0, 2).forEach(i => lv[i] = 1); const c0 = ri(6); gm = { g: db.g, solo: db.n === 1, D: DAYS[n], day: 1, k: 0, lv, used: {}, log: [], w: null, ok: 0, n: 0, T: [...Array(n)].map((_, i) => ({ i, c: (c0 + i) % 6 })) }; $('#shHome').hidden = false; PC.forEach((p, i) => { p.visible = i < n; if (i < n) { p.position.copy(stand(gm.T[i])) } }); setAll(); dawn() }

@@ -1,5 +1,5 @@
 /* 수학 장터 3D — 주사위 눈으로 식을 만들고 답이 적힌 가게로. 식 calc.js, 장터 board.js, 틀 ../board3d/eng.js */
-import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, die, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, throwDie, hopTo, faceUs, joy, hits, boot, fail, upQ } from '../board3d/eng.js';
+import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, die, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, seat as sit, throwDie, hopTo, faceUs, joy, hits, boot, fail, upQ } from '../board3d/eng.js';
 import { world, ITEM, SHOP, door, MAT, mat, buy, coin } from './board.js';
 import { calc, cards, every, txt, OPS } from './calc.js';
 const GN = { 1: '1·2학년', 2: '3·4학년', 3: '5·6학년' }, GM = { 1: '더하기와 빼기', 2: '더하기, 빼기, 곱하기, 나누기', 3: '주사위 셋, 괄호가 있는 식' }, [db, save] = store('hj-market3d', { g: 2, n: 1, bad: {}, ok: {}, cnt: 0 }), hg = +(location.hash.match(/g([1-6])/) || [])[1]; if (hg) db.g = Math.ceil(hg / 2); if (!GN[db.g]) db.g = 2; if (![1, 2, 3, 4].includes(db.n)) db.n = 1;
@@ -14,7 +14,7 @@ const list = t => `<ul class="mk-l" aria-label="살 것">${t.want.map(i => `<li 
 /* ── 첫 화면 ── */
 function home() { clear(); off(); S.mode = 'home'; gm = q = null; $('#shHome').hidden = true; hudT(); got3.forEach(o => S.scene.remove(o)); got3 = []; D.forEach(d => d.visible = false); MT.forEach(m => m.visible = false); POOL[db.g].slice(0, 10).forEach((n, i) => W0.userData.num(i, n)); all(); PC.forEach((p, i) => { p.visible = true; p.position.set([-4.4, -1.3, 1.9, 5][i], .1, [2.6, 3.3, 2.5, 3.2][i]); p.rotation.y = 0 });
   show(`<div class="hm"><div class="tr-h"><h2>수학 장터</h2><p>주사위 눈으로 식을 만들고, 답이 적힌 가게에서 장을 봐요.</p></div><div class="tr-o">${pick('학년', 'g', [[1, '1·2'], [2, '3·4'], [3, '5·6']], db.g)}<p class="mk-g">${GM[db.g]}</p>${pick('누구와', 'n', [[1, '혼자'], [2, '2모둠'], [3, '3모둠'], [4, '4모둠']], db.n)}<div class="sh-row">${bads().length ? btn('bk', '다시 볼 셈') : ''}${btn('go', '장 보러 가기', 'go')}</div></div>${noSave()}</div>`);
-  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') start(); else if (k === 'bk') book() } }
+  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') sit(db.n, [PC, MT], start); else if (k === 'bk') book() } }
 function book() { clear(); S.mode = 'book'; $('#shHome').hidden = false; show(`<h2 class="tr-bk">다시 볼 셈</h2><p>답을 떠올린 다음 눌러서 확인해 보세요.</p><div class="mk-b">${bads().map((k, i) => `<button type="button" data-a="fl" data-i="${i}"><b>${k}</b><span>= ?</span></button>`).join('')}</div>`); S.act = (k, i, b) => { if (k !== 'fl') return; FX.pop(); const e = bads()[i], r = db.bad[e]; b.querySelector('span').textContent = `= ${r}`; b.classList.add('on') } }
 /* ── 놀이 ── */
 function start() { clear(); off(); const solo = db.n === 1, n = solo ? 3 : db.n, g = db.g; let P = POOL[g]; if (g === 2) P = [...sh(P.slice(0, 10)).slice(0, 7), ...sh(P.slice(10)).slice(0, 3)]; if (g === 3) P = sh(P).slice(0, 10); P = P.slice().sort((a, b) => a - b); got3.forEach(o => S.scene.remove(o)); got3 = []; const near = sh([0, 1, 2, 3, 4]), farr = sh([5, 6, 7, 8, 9]);

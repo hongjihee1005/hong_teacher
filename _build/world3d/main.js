@@ -1,5 +1,5 @@
 /* 세계 일주 3D — 출발 안내판에서 비행기를 고르고, 실마리에 맞는 나라를 지구본에서 찾아 도장을 모음. 나라 nation.js, 지구본 board.js, 틀 ../board3d/eng.js */
-import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, josa, joy, sign, hits, boot, fail } from '../board3d/eng.js';
+import { THREE, S, $, RM, PI, V, ri, sh, hx, panel, hud, piece, TEAM, store, noSave, FX, say, tween, mv, wait, clear, burst, look, btn, show, pick, seat, josa, joy, sign, hits, boot, fail } from '../board3d/eng.js';
 import { NA, CN, CK, make } from './nation.js';
 import { world, vec, stand, yaw, plane, pin, flag, RR } from './board.js';
 const D = window.TRP, IM = k => 'data:image/webp;base64,' + D.F[k], KN = { f: '국기', a: '볼거리', b: '나라 특징', c: '수도', h: '인사말' }, LV = { 1: ['3·4학년', ['f', 'a', 'b'], 3], 2: ['5·6학년', ['c', 'h', 'b', 'f'], 4] };
@@ -17,7 +17,7 @@ const drop = () => { if (big) { S.scene.remove(big); big.parent && big.parent.re
 /* ── 첫 화면 ── */
 function home() { clear(); drop(); S.mode = 'home'; gm = q = null; $('#shHome').hidden = true; hudT(); names([]); marks(true); PL.forEach((p, i) => { p.visible = true; pose(p, [37.5, 20, 5, 45][i], [127, 95, 135, 90][i], [.5, .9, .7, 1][i]) }); PC.forEach(p => p.visible = false); turnTo(24, 112, .12); whole();
   show(`<div class="hm"><div class="tr-h"><h2>세계 일주</h2><p>비행기를 타고 여섯 대륙을 돌며 여권에 도장을 모아요.</p></div><div class="tr-o">${pick('학년', 'g', [[1, '3·4학년'], [2, '5·6학년']], db.g)}${pick('누구와', 'n', [[1, '혼자'], [2, '2모둠'], [3, '3모둠'], [4, '4모둠']], db.n)}<div class="sh-row">${bads().length ? btn('bk', '다시 볼 나라') : ''}${btn('go', '여행 떠나기', 'go')}</div></div>${noSave()}</div>`);
-  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') start(); else if (k === 'bk') book() } }
+  S.act = (k, i) => { FX.pop(); if (k === 'g' || k === 'n') { db[k] = i; save(); home() } else if (k === 'go') seat(db.n, [PL], start); else if (k === 'bk') book() } }
 const clue = (x, k) => k === 'f' ? `<img src="${IM(x.k)}" alt="어느 나라의 국기" width="200" height="150">` : `<p class="tr-b">${{ a: x.a, b: x.b, c: `수도가 ${ye(x.cap)}.`, h: x.hi && `“${x.hi[0]}” 하고 인사해요.` }[k]}</p>`;
 function book() { clear(); S.mode = 'book'; $('#shHome').hidden = false; show(`<h2 class="tr-bk">다시 볼 나라</h2><p>어느 나라인지 떠올린 다음 눌러서 확인해 보세요.</p><div class="wl-b">${bads().map((k, i) => { const [n, c] = k.split('_'); return `<button type="button" data-a="fl" data-i="${i}"><small>${KN[c]}</small>${clue(NA[n], c)}<b>?</b></button>` }).join('')}</div>`); S.act = (k, i, b) => { if (k !== 'fl') return; FX.pop(); b.querySelector('b').textContent = NA[bads()[i].split('_')[0]].n; b.classList.add('on') } }
 /* ── 놀이 ── */
