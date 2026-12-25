@@ -44,7 +44,11 @@ def timing(L, t):
 ADJ = '학년 수준(어휘·문장 길이·활동)은 제작 시 조정했습니다. 성취기준 번호는 7대 표준안 자료집에 실린 그대로이며 대부분 2015 개정 교육과정의 번호입니다.'
 
 ADJ2 = '성취기준은 2022 개정 교육과정의 번호와 문장입니다. 학년 수준(어휘·문장 길이·활동)은 제작할 때 맞추었습니다.'
-CPR25 = {'t': '질병관리청·대한심폐소생협회 「2025년 한국 심폐소생술 가이드라인」', 'u': 'https://www.kacpr.org/download/2025%EB%85%84%20%ED%95%9C%EA%B5%AD%20%EC%8B%AC%ED%8F%90%EC%86%8C%EC%83%9D%EC%88%A0%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf'}
+# 표준안 말고 더 넣은 근거(장·장면의 src에 이름표를 쓰면 출처로 나옴)
+EXTRA = {
+ 'cpr25': {'t': '질병관리청·대한심폐소생협회 「2025년 한국 심폐소생술 가이드라인」', 'u': 'https://www.kacpr.org/download/2025%EB%85%84%20%ED%95%9C%EA%B5%AD%20%EC%8B%AC%ED%8F%90%EC%86%8C%EC%83%9D%EC%88%A0%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf'},
+ 'apt': {'t': '「아파트 화재 피난행동요령 방송 안내문(관리사무소용)」(군산시 누리집)', 'u': 'https://www.gunsan.go.kr/_cms/board/eFileDownload/111/1431705/731712b3f4812e1ce116990f9e247285'},
+}
 AREA = ['안전', '건강', '인성', '인권', '정보·디지털', '다문화', '통일', '독도']
 def news():
     """안전 밖의 새 묶음 new/<id>.json — 글·그림·놀이가 한 파일에 다 있음(plus 없음). 점검 node plus_check.js <id>"""
@@ -85,7 +89,8 @@ def load(only=None, voice=True):
                     if w['k'] == 'scene' and Q.get('ws'): w['art'] = Q['ws']
                 L['play'] = Q['play']
             timing(L, V.get(sid, {}).get(str(i)))
-        if any('cpr25' in (x.get('src') or []) for L in s['lessons'] for x in L['ppt'] + L['vid']): s['src']['cpr25'] = CPR25
+        for k, v in EXTRA.items():
+            if any(k in (x.get('src') or []) for L in s['lessons'] for x in L['ppt'] + L['vid']): s['src'][k] = v
         s['vv'] = 5
         s['done'] = bool(P)
         out.append(s)
