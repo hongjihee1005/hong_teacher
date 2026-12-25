@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""3D 놀이 여덟 가지(2026-12-25 선생님 요청) → project/<폴더>/index.html
+공용 틀 kit.js(3D 장면·카메라·누르기·소리·저장)·kit.css·page.html + 게임마다 games/<이름>/(meta.json · ui.html 화면 조각 · game.css · game.js, 있으면 data.js).
+글꼴은 fonts/(구글 글꼴, SIL OFL)과 race3d/fonts(Pretendard)에서 쓰는 글자만 잘라 넣음(fonttools·brotli 필요).
+    python3 -B _build/play3d/build.py [이름…]"""
+import base64, io, json, re, sys
+from pathlib import Path
+H = Path(__file__).resolve().parent; ROOT = H.parents[1]; rd = lambda f: Path(f).read_text(encoding='utf-8')
+from fontTools import subset; from fontTools.ttLib import TTFont
+def face(name, f, w, txt):
+    ft = TTFont(f); ft['head'].modified = ft['head'].created; o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern', 'tnum', 'ccmp']; o.recalc_timestamp = False
+    s = subset.Subsetter(o); s.populate(text=txt); s.subset(ft); ft.flavor = 'woff2'; b = io.BytesIO(); ft.save(b); return f"@font-face{{font-family:{name};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format('woff2')}}"
+def one(d):
+    m = json.loads(rd(d / 'meta.json')); js = rd(H / 'kit.js') + (rd(H / 'zoo.js') if m.get('zoo') else '') + (rd(d / 'data.js') if (d / 'data.js').exists() else '') + (f"\nvar LEVELS={rd(d / 'levels.json')};\n" if (d / 'levels.json').exists() else '') + rd(d / 'game.js'); ui = rd(d / 'ui.html')
+    txt = ''.join(chr(c) for c in range(32, 127)) + '×÷−…·○□°²³' + ''.join(sorted(set(re.findall(r'[가-힣ㄱ-ㅎ①-⑩\u2010-\u2027\u3000-\u303f]', js + ui + json.dumps(m, ensure_ascii=False) + rd(H / 'page.html')))))
+    P = H.parent / 'race3d/fonts'; fonts = face('P3T', H / 'fonts' / m['font'], '400 700', txt) + face('P3B', P / 'Pretendard-Medium.woff2', '400 500', txt) + face('P3B', P / 'Pretendard-SemiBold.woff2', '600 900', txt)
+    rep = dict(TITLE=m['title'], DESC=m['desc'], FONTS=fonts, CSS=rd(H / 'kit.css') + rd(d / 'game.css'), LIST=m['list'], LISTN=m['listn'], UI=ui, HOW=''.join(f'<p><b>{a}</b> {b}</p>' for a, b in m['how']), JS=js)
+    s = re.sub(r'\{(' + '|'.join(rep) + r')\}', lambda x: rep[x[1]], rd(H / 'page.html')); out = ROOT / 'project' / m['dir'] / 'index.html'; out.parent.mkdir(exist_ok=True)
+    if not out.exists() or rd(out) != s: out.write_text(s, encoding='utf-8')
+    print(out.relative_to(ROOT), len(s) // 1024, 'KB')
+if __name__ == '__main__':
+    for d in sorted((H / 'games').iterdir()):
+        if (d / 'game.js').exists() and (len(sys.argv) < 2 or d.name in sys.argv[1:]): one(d)

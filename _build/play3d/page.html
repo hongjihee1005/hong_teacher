@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{TITLE}</title>
+<meta name="description" content="{DESC}">
+<style>{FONTS}
+{CSS}</style></head><body>
+<main id="app" class="home" data-p="home">
+<canvas id="cv" role="img" aria-label="{TITLE} 3D 화면"></canvas>
+<nav class="top"><a href="{LIST}" class="lk" id="lkHome">{LISTN}</a><button type="button" class="lk" id="bQuit" hidden>그만하기</button><span class="sp"></span><button type="button" class="lk" id="bHow">안내</button><div class="set"><button type="button" class="lk" id="bSet" aria-expanded="false" aria-controls="pop">소리</button><div id="pop" hidden><label>음량 <input type="range" id="vol" min="0" max="100" step="5"></label><label><input type="checkbox" id="mus"> 배경음악</label></div></div><button type="button" class="lk" id="bFull">크게 보기</button></nav>
+{UI}
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="ov" class="ov" role="dialog" aria-modal="true" hidden><div class="bx" id="ovb"></div></section>
+<template id="how">{HOW}<p>만든 사람: 초등교사 홍지희</p></template>
+</main>
+<script src="../../common/lib/three.min.js" onerror="document.write('&lt;script src=https://hongjihee1005.github.io/hong_teacher/common/lib/three.min.js>&lt;\/script>')"></script>
+<script>{JS}</script>
+</body></html>
