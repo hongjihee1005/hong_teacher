@@ -147,8 +147,8 @@ let cur=0,done=new Set(),go,restart,finish;
 const Steps=(names,runs,reset=()=>{})=>{
  const tabs=()=>one('#tabs').replaceChildren(...names.map((n,i)=>{const b=el('button',done.has(i)&&i!==cur?'done':'',n,()=>go(i));if(i===cur)b.setAttribute('aria-current','step');return b}));
  go=i=>{cur=i;tabs();const T=one('#tabs'),c=one('[aria-current]',T);T.scrollLeft+=c.getBoundingClientRect().left-T.getBoundingClientRect().left-T.clientWidth/2+c.offsetWidth/2;document.body.className='k'+(i+1);say();acts();runs[i]()};
- restart=()=>{done.clear();score.fill(0);turn=0;miss=0;got.clear();board0();reset();go(0)};
- finish=(t='다음')=>{done.add(cur);acts(cur<names.length-1?btn(t,()=>go(cur+1),'go'):btn('처음부터 다시',restart,'go'))};
+ restart=()=>{window.resetNote&&resetNote();done.clear();score.fill(0);turn=0;miss=0;got.clear();board0();reset();go(0)};
+ finish=(t='다음')=>{done.add(cur);acts(...cur<names.length-1?[btn(t,()=>go(cur+1),'go')]:[btn('생각 정리하기',()=>openNote(),'go'),btn('처음부터 다시',restart)])};
  one('#again').onclick=restart;one('#pt').onclick=teams;one('#ptd').onclick=e=>{if(e.target===one('#ptd'))e.target.close()};restart()};
 /* 사람(가슴 위). 목과 몸이 이어져 있다. h: 머리 모양 0 짧은 1 단발 2 쪽머리 3 모자 4 묶은 머리 */
 const man=(x,y,s,{h=0,hair='#3b3330',top='#40618a',skin='#f6cfa9',sad=0}={})=>`<g transform="translate(${x} ${y}) scale(${s})">${h===1?`<path d="M-42-52C-46-106 46-106 42-52L38-14H-38z" fill="${hair}"/>`:''}${h===2?`<circle cy="-93" r="14" fill="${hair}"/>`:''}${h===4?`<path d="M26-84C64-88 60-40 46-26 50-52 40-62 26-66z" fill="${hair}"/>`:''}<path d="M-58 60C-58 14-34 0 0 0S58 14 58 60z" fill="${top}"/><path d="M-14-24H14V4Q0 18-14 4z" fill="${skin}"/><path d="M-14-13Q0-4 14-13V-8Q0 2-14-8z" fill="#0002"/><circle cx="-36" cy="-48" r="7" fill="${skin}"/><circle cx="36" cy="-48" r="7" fill="${skin}"/><ellipse cy="-50" rx="36" ry="37" fill="${skin}"/>${h===3?`<path d="M-37-58C-36-100 36-100 37-58z" fill="${hair}"/><path d="M-40-60H52Q50-50 36-52H-40z" fill="${hair}"/>`:`<path d="M-39-50C-43-104 43-104 39-50 32-66 18-72 4-72-16-72-32-66-38-50z" fill="${hair}"/>`}<circle cx="-13" cy="-46" r="3.300" fill="#2b2624"/><circle cx="13" cy="-46" r="3.300" fill="#2b2624"/><path d="${sad?'M-8-26Q0-34 8-26':'M-9-32Q0-22 9-32'}" fill="none" stroke="#2b2624" stroke-width="3" stroke-linecap="round"/></g>`;
@@ -347,5 +347,80 @@ const sci=()=>{const I={rain:r(-14,-34,28,58,'#6f7f86',3)+o(0,-34,14,5,'#3f4b50'
  board(s,mix(D).map(d=>[d[0],d[1],I[d[0]]]),(id,g)=>{const d=D.find(z=>z[0]===id);if(id!==g)return void say(`${jo(d[1],'은','는')} 다른 일을 하는 기구예요. ${d[3]}`,'no');m[g]=1;draw();say(d[3],'ok');if(++n===4)end('한글과 과학 기구에는 백성을 아끼는 마음이 담겨 있어요.',`세종 대왕께 짧은 글을 써 봐요. "글자를 만들어 주셔서 저는 ${bl}을 할 수 있어요."`,'백성의 바람이 모두 이루어졌어요!');return true});draw()};
 Steps(['소리 내는 모양','글자 조립하기','백성을 위한 과학'],[snd,make,sci]);
 }</script>
+<style>
+/* 생각 정리: 색과 제목 글자체는 활동 것을 그대로 쓴다. n-l 왼쪽, n-t 위, n-r 오른쪽에 질문 */
+#note{--a:var(--acc,var(--key,#b5432f));--oa:var(--onacc,#fff);--i:var(--ink,#23303f);--ln:color-mix(in srgb,var(--i) 22%,#fff);font:500 clamp(17px,min(1.42vw,2.52vh),30px)/1.55 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.012em;word-break:keep-all;color:var(--i);background:#fff;border:0;border-radius:1em;padding:0;margin:auto;width:min(95vw,66em);max-width:none;height:min(94dvh,40em);max-height:none;overflow:hidden}
+#note[open]{display:grid;grid-template:minmax(0,1fr)/17.5em minmax(0,1fr)}#note.n-r[open]{grid-template-columns:minmax(0,1fr) 17.5em}#note.n-r .nh{order:2}#note.n-t[open]{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+#note::backdrop{background:#0009}#note button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-align:inherit;text-wrap:balance}#note :focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#note .nh{background:color-mix(in srgb,var(--a) 15%,#fff);padding:1.8em 1.6em 1.3em;display:flex;flex-direction:column;gap:.5em;min-width:0}
+#note .nk{margin:0;font-weight:700;font-size:.95em}#note h2{margin:0;font:700 1.55em/1.4 var(--nf,inherit);letter-spacing:-.02em;text-wrap:balance}
+#note .np{list-style:none;margin:auto 0 .4em;padding:0;display:grid;gap:.15em;counter-reset:n}#note .np li{counter-increment:n;display:flex;align-items:center;gap:.6em;padding:.25em 0;white-space:nowrap}#note .np li::before{content:counter(n);flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:700;font-size:.9em}#note .np .done::before{content:"✓"}#note .np [aria-current]{font-weight:800}#note .np [aria-current]::before{background:var(--a);color:var(--oa)}
+#note .nx{border:0;background:none;padding:.5em 0;text-decoration:underline;text-underline-offset:.25em;align-self:flex-start;min-height:2.6em;font-size:.95em}
+#note.n-t .nh{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:1em 1.8em .8em;gap:.1em 1.5em;align-items:center}#note.n-t .nk{grid-column:1}#note.n-t .nx{grid-area:1/2}#note.n-t h2{grid-column:1/3}#note.n-t .np{grid-column:1/3;display:flex;gap:1.8em;margin:.3em 0 0}
+#note .nb{padding:1.5em 2em 1.2em;overflow:hidden auto;min-width:0;display:flex;flex-direction:column;gap:.85em}#note h3{text-wrap:balance;margin:0;font-size:1.32em;line-height:1.4;font-weight:800;letter-spacing:-.025em}
+#note .nf{margin:0;font-weight:600;line-height:1.5}#note .nf:empty{display:none}#note .nf.ok,#note .nf.no{padding:.7em 1em;border-radius:.6em;display:flex;gap:.7em;align-items:flex-start}#note .nf.ok{background:#e4f3ec;color:#135c42}#note .nf.no{background:#fdece6;color:#8f2a1c}#note .nf.ok::before{content:"✓";font-weight:800}#note .nf.no::before{content:"!";font-weight:800;padding:0 .2em}
+#note .ng{margin-top:auto;display:flex;flex-wrap:wrap;gap:.7em;justify-content:flex-end}#note .ng:empty{display:none}#note .nn{min-height:3em;padding:.5em 1.5em;border-radius:.7em;border:2px solid var(--ln);background:#fff;font-weight:700;text-align:center}#note .nn.go{background:var(--a);border-color:var(--a);color:var(--oa)}
+/* 틀린 곳 고치기: 줄글을 읽다가 누른다 */
+#note .fix{margin:0;font-size:1.38em;line-height:2.3}#note .fix button{border:0;background:none;padding:.15em .1em;border-bottom:2px dashed var(--ln);line-height:1.5}#note .fix button:hover{background:color-mix(in srgb,var(--a) 14%,#fff)}#note .fix .fine{border-bottom-color:transparent}#note .fix.end button{border-color:transparent;cursor:default;background:none}#note s{opacity:.7;text-decoration-color:#c8402f;text-decoration-thickness:2px}#note ins{text-decoration:none;font-weight:800;color:#135c42;background:#e4f3ec;border-radius:.3em;padding:.1em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* 빈칸, 차례 */
+#note .nw{white-space:nowrap}#note .blk{margin:0;font-size:1.38em;line-height:2.2}#note .sl{display:inline-block;min-width:4.4em;min-height:1.7em;line-height:1.7;margin:0 .15em;text-align:center;vertical-align:middle;border-radius:.35em;background:color-mix(in srgb,var(--i) 8%,#fff)}#note .sl.on{box-shadow:inset 0 0 0 2px var(--a)}#note .sl.fill{background:none;border-bottom:3px solid var(--a);border-radius:0;font-weight:800}
+#note .bank{display:flex;flex-wrap:wrap;gap:.6em}#note .bank button,#note .opt button,#note .evi button{border:2px solid var(--ln);background:#fff;border-radius:.6em;padding:.55em 1.1em;min-height:2.9em;font-weight:600}#note .bank button:hover,#note .opt button:hover,#note .evi button:hover{border-color:var(--i)}#note .bank button:disabled{opacity:.28;cursor:default}
+#note .ord{list-style:none;margin:0;padding:0;counter-reset:o;display:grid;gap:.45em}#note .ord li{counter-increment:o;min-height:2em;display:flex;align-items:center;gap:.8em;font-weight:700;color:var(--i);border-bottom:2px solid var(--ln)}#note .ord li::before{content:counter(o);font-weight:800;width:1.4em;text-align:center}#note .ord .on{border-color:var(--a)}
+/* 근거 찾기 */
+#note .why{display:grid;gap:1em}#note .clm{margin:0;font-size:1.25em;font-weight:800;line-height:1.45;padding:.8em 1em;border-radius:.6em;background:color-mix(in srgb,var(--a) 15%,#fff);text-align:center}#note .evi{display:grid;grid-template-columns:1fr 1fr;gap:.7em}#note .evi button{min-height:4.6em}#note .in{border-color:#1f7f5c!important;background:#e4f3ec!important;color:#135c42!important;font-weight:700!important}#note .evi button:disabled,#note .opt button:disabled{opacity:.45;cursor:default;text-decoration:line-through}
+/* 나누기 */
+#note .srt{display:grid}#note .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4em 1em;align-items:center;padding:.4em 0;border-bottom:1px solid var(--ln)}#note .rw p{margin:0;font-weight:700;text-wrap:balance}#note .sg{display:grid;grid-template-columns:1fr 1fr;gap:.4em;width:21em;max-width:100%}#note .sg button{border:2px solid var(--ln);background:#fff;border-radius:.5em;padding:.35em .6em;min-height:2.5em;text-align:center;line-height:1.25;font-weight:600}#note .sg button:disabled{opacity:.3;cursor:default}
+/* 새 상황 */
+#note .cse{margin:0;font-size:1.35em;line-height:1.6;font-weight:600;padding-left:.9em;border-left:.28em solid var(--a)}#note .opt{display:grid;gap:.6em}
+/* 쓰기 */
+#note textarea{font:inherit;font-size:1.2em;line-height:2;color:inherit;width:100%;border:2px solid var(--ln);border-radius:.6em;padding:.3em .8em;resize:none;min-height:6.6em;background:#fff;user-select:text;-webkit-user-select:text}#note .kws{display:flex;flex-wrap:wrap;gap:.5em .6em;align-items:center}#note .kws span{border-radius:.4em;background:color-mix(in srgb,var(--i) 8%,#fff);padding:.2em .7em;font-weight:600}#note .kws .in::before{content:"✓ "}
+#note .eg{margin:0;padding:.7em 1em;border-radius:.6em;background:color-mix(in srgb,var(--a) 12%,#fff)}#note blockquote{margin:0;font-size:1.5em;line-height:1.75;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}#note .self{list-style:none;margin:0;padding:0;display:grid;gap:.4em}#note .self button{border:0;background:none;padding:.3em 0;min-height:2.6em;font-weight:600;display:flex;align-items:center;gap:.7em}#note .self button::before{content:"";flex:none;width:1.6em;height:1.6em;border:2px solid var(--i);border-radius:.35em;display:grid;place-items:center;font-weight:800}#note .self [aria-pressed=true]::before{content:"✓";background:#1f7f5c;border-color:#1f7f5c;color:#fff}
+@media(max-width:900px){#note,#note.n-l,#note.n-r{width:96vw;height:94dvh}#note[open],#note.n-r[open]{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}#note.n-r .nh{order:0}#note .nh,#note.n-t .nh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1em .8em;padding:.7em 1.1em .6em;align-items:center}#note .nx{grid-area:1/2;padding:.2em 0}#note h2,#note.n-t h2{grid-column:1/3;font-size:1.25em}#note .np,#note.n-t .np{grid-column:1/3;display:flex;gap:1em;margin:.2em 0 0}#note .np li{gap:.35em;font-size:.95em}#note .nb{padding:1.1em 1.1em 1em}}
+@media(max-width:560px){#note .evi{grid-template-columns:1fr}#note .evi button{min-height:2.9em}#note .rw{grid-template-columns:1fr}#note .sg{width:100%}#note .fix,#note .blk,#note .cse{font-size:1.12em}#note .np li:not([aria-current]){font-size:0;gap:0}#note .np li:not([aria-current])::before{font-size:15px}#note blockquote{font-size:1.25em}#note .nn{flex:1}}
+#note p,#note li,#note blockquote{text-wrap:pretty}
+
+@media(min-width:901px) and (max-height:760px){#note .nb{padding-block:1.2em 1em;gap:.7em}#note .ord{gap:.25em}#note .rw{padding:.3em 0}}
+</style>
+<script>
+/* 생각 정리: 활동을 마친 뒤 확인 두 가지와 내 말로 쓰기. 내용은 정리.py */
+(()=>{
+const D={"q": "세종은 왜 새 글자를 만들었을까요?", "t": [["why", "맞는 까닭을 두 개 고르세요.", "훈민정음은 백성이 배우기 쉬운 글자였다.", [["소리 내는 곳의 모양을 본떴다", 1, ""], ["기본 글자에 획을 더해 다른 글자를 만들었다", 1, ""], ["글자 수가 한자보다 훨씬 많다", 0, "훈민정음은 스물여덟 글자예요. 한자는 그보다 훨씬 많아요."], ["중국 글자를 그대로 썼다", 0, "한자를 모르는 백성을 위해 새로 만든 글자예요."]], "적은 수의 글자에 규칙이 있어 쉽게 익힐 수 있었어요."], ["use", "어떤 도움이 되었을까요?", "글을 모르는 농부가 억울한 일을 겪었지만, 한자를 몰라 관청에 알리지 못했어요.", [["훈민정음으로 억울한 일을 적는다", "백성이 자기 뜻을 글로 펼치게 하려는 세종의 마음과 같아요.", 1], ["측우기로 비가 온 양을 재어 알린다", "농사에 도움이 되지만 억울한 일을 글로 알릴 수는 없어요.", 0], ["앙부일구로 때를 보고 일을 시작한다", "시각을 알려 주는 기구예요. 하고 싶은 말을 전하는 데 필요한 것을 찾아요.", 0]]]], "w": ["세종이 한 일에서 느낀 백성을 위한 마음을 써 보세요.", "세종은 ", ["백성", "만든 것:훈민정음|한글|측우기|앙부일구|자격루|혼천의", "백성을 위한 마음:마음|위해"], "세종은 글을 모르는 백성을 위해 훈민정음을 만들었습니다. 백성이 하고 싶은 말을 글로 쓰게 하려는 따뜻한 마음을 느꼈습니다."], "s": "t"};
+const E=(t,c='',h='',f)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;if(f){e.type='button';e.onclick=()=>f(e)}return e};
+const wrap=s=>s,jo=(w,a,b)=>{const c=(w.replace(/[^가-힣]/g,'').slice(-1)||'가').charCodeAt(0);return w+((c-44032)%28?a:b)};
+const sfl=A=>{const B=A.map((v,i)=>[Math.random(),v,i]).sort((a,b)=>a[0]-b[0]);return A.length>1&&B.every((b,i)=>b[2]===i)?sfl(A):B.map(b=>b[1])};
+const dlg=E('dialog','n-'+D.s);dlg.id='note';dlg.setAttribute('aria-label','생각 정리');
+const head=E('div','nh'),body=E('div','nb');dlg.append(head,body);document.body.append(dlg);
+const NM=['확인하기','생각 넓히기','내 말로 쓰기'];let at=0,text='',miss=0,seen=0;
+const pts=E('ol','np'),x=E('button','nx','활동으로 돌아가기',()=>dlg.close());
+head.append(E('p','nk','오늘의 질문'),E('h2','',wrap(D.q)),pts,x);
+const bar=()=>pts.replaceChildren(...NM.map((n,i)=>{const b=E('li',i<at?'done':'',n);if(i===at)b.setAttribute('aria-current','step');return b}));
+let fb,foot;
+const tell=(t,k='')=>{fb.className='nf '+k;fb.innerHTML=t?wrap(t):'';if(k==='no')miss=1;if(t)fb.scrollIntoView({block:'nearest'})};
+const good=w=>{tell(w,'ok');if(typeof gain==='function')gain(miss?10:20,'정리'+at);seen=Math.max(seen,at+1);foot.replaceChildren(E('button','nn go',at?'내 말로 쓰기':'다음',()=>show(at+1)));foot.scrollIntoView({block:'nearest'})};
+const page=(q,...n)=>{fb=E('p','nf');fb.setAttribute('aria-live','polite');foot=E('div','ng');body.replaceChildren(E('h3','',wrap(q)),...n,fb,foot);body.scrollTop=0};
+const K={
+fix(q,P,w){const s=E('p','fix');let ok=0;P.forEach(v=>{const bad=Array.isArray(v),b=E('button','',bad?v[0]:v,()=>{if(ok)return;if(!bad){b.classList.add('fine');return tell('이 부분은 맞아요. 다른 곳을 살펴봐요.','no')}ok=1;b.innerHTML=`<s>${v[0]}</s> <ins>${v[1]}</ins>`;s.classList.add('end');good(w)});b._ok=bad;s.append(b,' ')});page(q,s)},
+blank(q,t,X,w){const A=[...t.matchAll(/\{(.*?)\}/g)].map(m=>m[1]),s=E('p','blk',t.replace(/\{.*?\}(\S*)/g,'<span class="nw"><span class="sl"></span>$1</span>')),S=[...s.querySelectorAll('.sl')],B=E('div','bank');let i=0;S[0].classList.add('on');
+ sfl([...A,...X]).forEach(v=>{const b=E('button','',v,()=>{if(i>=A.length)return;if(v!==A[i])return tell(`${jo('“'+v+'”','을','를')} 넣어 읽어 보세요. 뜻이 맞나요?`,'no');b.disabled=true;S[i].textContent=v;S[i].className='sl fill';tell();++i<A.length?S[i].classList.add('on'):good(w)});b._ok=()=>v===A[i];B.append(b)});page(q,s,B)},
+order(q,A,w){const L=E('ol','ord'),B=E('div','bank col');let i=0;A.forEach(()=>L.append(E('li')));L.children[0].className='on';
+ sfl(A).forEach(v=>{const b=E('button','',v,()=>{if(v!==A[i])return tell(i?`“${A[i-1]}” 다음에 올 것을 생각해 봐요.`:'맨 처음에 올 것을 먼저 찾아봐요.','no');b.disabled=true;L.children[i].textContent=v;L.children[i].className='fill';tell();++i<A.length?L.children[i].className='on':good(w)});b._ok=()=>v===A[i];B.append(b)});page(q,L,B)},
+why(q,c,A,w){const W=E('div','why'),B=E('div','evi');let n=0;const all=A.filter(a=>a[1]).length;W.append(E('p','clm',wrap(c)),B);
+ sfl(A).forEach(a=>{const b=E('button','',a[0],()=>{if(n>=all||b.classList.contains('in'))return;if(!a[1]){b.disabled=true;return tell(a[2],'no')}b.classList.add('in');++n<all?tell(`알맞은 카드예요. ${all-n}개를 더 찾아보세요.`,'ok'):good(w)});b._ok=!!a[1];B.append(b)});page(q,W)},
+sort(q,H,A,w){const T=E('div','srt');let n=0;sfl(A).forEach(a=>{const r=E('div','rw'),g=E('div','sg');g.append(...H.map((h,j)=>{const b=E('button','',h,()=>{if(r.classList.contains('in'))return;if(j!==a[1])return tell(`${jo('“'+a[0].replace(/[“”.]/g,'')+'”','은','는')} 어느 쪽일까요? 뜻을 다시 살펴보세요.`,'no');r.classList.add('in');b.classList.add('in');g.querySelectorAll('button').forEach(z=>z.disabled=z!==b);++n<A.length?tell():good(w)});b._ok=j===a[1];return b}));r.append(E('p','',a[0]),g);T.append(r)});page(q,T)},
+use(q,c,A){const B=E('div','opt');let ok=0;sfl(A).forEach(a=>{const b=E('button','',wrap(a[0]),()=>{if(ok)return;if(!a[2]){b.disabled=true;return tell(a[1],'no')}ok=1;b.classList.add('in');good(a[1])});b._ok=!!a[2];B.append(b)});page(q,E('p','cse',wrap(c)),B)}};
+const write=()=>{const[q,st,ws,ex]=D.w,a=E('textarea'),C=E('div','kws'),eg=E('p','eg',wrap(ex));eg.hidden=true;a.value=text||st;a.rows=4;a.setAttribute('aria-label','내 생각 쓰기');a.spellcheck=false;
+ const chips=ws.map(w=>{const[n,v]=w.split(':'),k=E('span','',n);k._w=(v||n).split('|');return k}),ck=()=>{text=a.value;const t=text.replace(/\s/g,' ');chips.forEach(k=>k.classList.toggle('in',k._w.some(v=>t.includes(v))))};
+ a.oninput=ck;C.append(E('b','','이런 말을 넣어 보세요'),...chips);page(q,a,C,eg);ck();
+ const s=E('button','nn','예시 보기',()=>{eg.hidden=!eg.hidden;if(!eg.hidden)eg.scrollIntoView({block:'nearest'});s.textContent=eg.hidden?'예시 보기':'예시 가리기'});
+ foot.append(s,E('button','nn go','다 했어요',()=>{const t=a.value.trim(),wrote=t.length>st.trim().length+4;if(wrote&&chips.some(k=>!k.classList.contains('in'))&&!a._ask){a._ask=1;return tell('아직 넣지 않은 말이 있어요. 까닭이나 예를 더하면 생각이 또렷해져요. 이대로 마쳐도 좋아요.')}fin(wrote?t:'')}));
+ fb.textContent='공책에 쓰거나 짝에게 말해도 좋아요.'};
+const fin=t=>{at=3;bar();page(t?'내 생각을 친구에게 읽어 주세요.':'짝에게 내 생각을 말해 보세요.',E('blockquote',''));const b=body.querySelector('blockquote');b.textContent=t||D.w[0];
+ const T=E('ul','self');['배운 낱말을 넣었나요?','까닭이나 예를 들었나요?','친구의 생각에서 배운 점이 있나요?'].forEach(v=>{const l=E('li'),k=E('button','',v,()=>k.setAttribute('aria-pressed',k.getAttribute('aria-pressed')!=='true'));k.setAttribute('aria-pressed','false');l.append(k);T.append(l)});b.after(T);
+ foot.append(E('button','nn','고쳐 쓰기',()=>show(2)),E('button','nn go','마치기',()=>dlg.close()))};
+const show=i=>{at=i;miss=0;bar();if(i>1)return write();const[k,...a]=D.t[i];K[k](...a)};
+window.openNote=()=>{const h=document.querySelector('#q');dlg.style.setProperty('--nf',h?getComputedStyle(h).fontFamily:'inherit');if(!dlg.open)dlg.showModal();show(at>2?2:Math.min(at,seen))};
+window.resetNote=()=>{at=0;seen=0;text=''};
+})();
+</script>
 </body>
 </html>
