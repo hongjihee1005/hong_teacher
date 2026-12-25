@@ -67,13 +67,13 @@ const HAND={r:sk=>P('M-1 -2.700C2 -3.700 8 -3.600 8.200 -.2C8.300 3 3.500 3.700 
    팔: [윗팔, 아래팔, 손] = 각도 · {h:[x,y]} = 손을 머리 기준 자리로 · {b:[x,y]} = 어깨 가운데 기준 자리로(b 숫자는 아이 몸) */
 const mir=a=>[Array.isArray(a)?[-a[0],-a[1],a[2]]:{...a,...(a.h?{h:[-a.h[0],a.h[1]]}:{b:[-a.b[0],a.b[1]]}),el:a.el&&[-a.el[0],a.el[1]],d:a.d==null?a.d:-a.d},a],R0=[13,5,'r'],LD=[-13,-5,'r'],LS=[[-4,0],[4,0]];
 const T={stand:{a:mir(R0)},wave:{h:-4,a:[LD,[84,156,'o']],k:1.12},point:{t:.35,a:[LD,[84,92,'p']]},pointup:{h:3,a:[LD,[104,168,'p']],k:1.1},up:{a:mir([118,166,'o'])},cheer:{up:7,a:mir([122,160,'o']),g:[[-24,-10,-16],[24,10,16]]},stretch:{a:mir([148,176,'o']),g:[[-9,-4],[9,4]],k:1.180},hug:{a:mir([72,102,'o'])},
- no:{a:mir({b:[-5,4],d:-140,s:'g',el:[14,16]})},stop:{t:.6,a:[LD,[62,118,'o',165]]},
+ no:{a:mir({b:[-5,4],d:-140,s:'g',el:[14,16]})},stop:{t:.6,a:[LD,[62,118,'o',140]]},
  run:{t:1,l:13,up:3,a:[[-58,30,'g'],[42,132,'g']],g:[[64,2,-8],[-14,-82,62]]},walk:{t:1,l:2,a:[[-26,-6,'r'],[24,42,'r']],g:[[21,10,-6],[-13,-30,20]]},
  sit:{a:mir({b:[8.500,26],s:'r',d:-10,el:[15.500,15]}),sit:1},kneel:{t:1,l:26,h:-8,x:-11,a:[[14,48,'r'],[28,56,'r']],g:[[112,-22],[106,-16]]},
  think:{h:4,a:[{b:[9,17.500],s:'r',d:95,el:[-14.500,15.500]},{h:[6,18.500],s:'g',d:200,el:[15,15]}]},call:{h:4,a:[LD,{h:[19,5],s:'g',d:180}]},listen:{h:6,a:[LD,{h:[21,4],s:'o',d:186}]},
  ear:{a:mir({h:[18.500,3],s:'r',d:200,el:[24,3]})},head:{a:mir({h:[14,-10],s:'r',d:225,el:[24.500,-7]})},duck:{a:mir({h:[14,-10],s:'r',d:225,el:[24.500,-7]}),g:[[-54,17],[54,-17]]},throat:{a:mir({h:[4,20],s:'g',d:215,el:[16,13]})},cover:{a:mir({h:[4.500,12.500],s:'r',d:212,el:[16,11]})},
  hold:{a:mir({b:[5,18],s:'g',d:-80,el:[14.500,16]})},belly:{a:mir({b:[3.500,22],s:'r',d:-75,el:[15,16]})},bow:{down:2.500,hy:4,a:mir({b:[2.500,26],s:'r',d:-35,el:[14.500,16]})},cold:{a:[{b:[9,9],s:'r',d:125,el:[-14,16]},{b:[-9,12],s:'r',d:-125,el:[14,17]}]},selfhug:{a:[{b:[9,7],s:'r',d:130,el:[-14,16]},{b:[-9,10],s:'r',d:-130,el:[14,17]}]},
- give:{t:.35,a:[[28,78,'o'],[44,80,'o']]},push:{t:1,l:15,a:[[66,92,'o',175],[58,88,'o',175]],g:[[-26,-34,14],[34,-2]]},throw:{t:.8,l:-6,a:[[58,84,'r'],[104,168,'g']],g:[[-20,-14],[20,8]],k:1.150},reach:{t:.8,l:2,a:[LD,[126,150,'o']]},
+ give:{t:.35,a:[[28,78,'o'],[44,80,'o']]},push:{t:1,l:15,a:[[66,92,'o',112],[58,88,'o',108]],g:[[-26,-34,14],[34,-2]]},throw:{t:.8,l:-6,a:[[58,84,'r'],[104,168,'g']],g:[[-20,-14],[20,8]],k:1.150},reach:{t:.8,l:2,a:[LD,[126,150,'o']]},
  elbow:{t:.6,h:4,a:[LD,{h:[-9,12],s:'g',d:-95,e:1}]},fall:{w:-48,a:[[-105,-140,'o'],[86,112,'o']],g:[[14,-8],[58,30]],t:.6},trip:{w:26,t:1,a:[[98,104,'o'],[84,92,'o']],g:[[-30,-62,40],[18,-30,20]]},
  low:{t:1,l:34,h:-14,x:-12,a:[[10,34,'r'],{h:[14,12],s:'r',d:150}],g:[[66,-26],[22,-52,20]]},hurt:{t:1,l:20,h:6,x:-10,a:[[24,72,'r'],[34,78,'r']],g:[[112,-22],[106,-16]]},lie:{a:mir([8,3,'r'])}};
 const LADY=['girl','girl2','girl3','mom','grandma','woman','teacher','nurse','doctor'];
@@ -81,11 +81,12 @@ const LADY=['girl','girl2','girl3','mom','grandma','woman','teacher','nurse','do
 function bone(A,B,C,r=6){const l1=Math.hypot(B[0]-A[0],B[1]-A[1])||1,l2=Math.hypot(C[0]-B[0],C[1]-B[1])||1,q=Math.min(r,l1*.7,l2*.7),lp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],p1=lp(B,A,q/l1),p2=lp(B,C,q/l2),S=[];for(let i=0;i<6;i++)S.push(lp(A,p1,i/6));for(let i=0;i<=8;i++){const u=i/8;S.push(lp(lp(p1,B,u),lp(B,p2,u),u))}for(let i=1;i<=6;i++)S.push(lp(p2,C,i/6));const D=[0];for(let i=1;i<S.length;i++)D.push(D[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));return {S,D,n:D[D.length-1]}}
 function limb(b,q0,q1,wd,fill,m,o={}){const M=[],{S,D,n}=b;for(let i=0;i<S.length;i++){const q=D[i]/n;if(q>q0+.01&&q<q1-.01)M.push([S[i],q])}const at=q=>{let i=1;while(i<D.length-1&&D[i]<q*n)i++;const k=(q*n-D[i-1])/(D[i]-D[i-1]||1);return [S[i-1][0]+(S[i][0]-S[i-1][0])*k,S[i-1][1]+(S[i][1]-S[i-1][1])*k]};M.unshift([at(q0),q0]);M.push([at(q1),q1]);
  const U=[],V=[];M.forEach(([p,q],i)=>{const a=M[Math.max(0,i-1)][0],c=M[Math.min(M.length-1,i+1)][0],dx=c[0]-a[0],dy=c[1]-a[1],h=Math.hypot(dx,dy)||1,w=wd(q),nx=m*dy/h,ny=-m*dx/h;U.push([p[0]+nx*w,p[1]+ny*w]);V.push([p[0]-nx*w,p[1]-ny*w])});
- if(o.side)return FL(poly(U.concat(V.slice().reverse()))+'Z',fill)+L(poly(U)+poly(V),W0);
+ const end=o.end?L(poly([U[U.length-1],V[V.length-1]]),W0):'';
+ if(o.side)return FL(poly(U.concat(V.slice().reverse()))+'Z',fill)+L(poly(U)+poly(V),W0)+end;
  if(!o.open)return P(poly(U.concat(V.reverse()))+'Z',fill);
  /* 어깨: 면은 둥글게 덮고, 선은 바깥쪽만 어깨까지 · 안쪽은 겨드랑이부터 */
  const p=M[0][0],w=wd(q0),c0=`<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="${n1(w-.1)}" fill="${fill}"/>`,d=[M[1][0][0]-p[0],M[1][0][1]-p[1]],h=Math.hypot(...d)||1,nx=U[0][0]-p[0],ny=U[0][1]-p[1],arc=(o.rise?[]:[60,40,20]).map(a=>{const s=Math.sin(a/57.3),k=Math.cos(a/57.3);return [p[0]+nx*k-d[0]/h*w*s,p[1]+ny*k-d[1]/h*w*s]}),iv=V.filter((_,i)=>M[i][1]*n>=Math.min(o.open,q1*n*.7));
- return c0+FL(poly(U.concat(V.slice().reverse()))+'Z',fill)+L(poly(arc.concat(U,iv.reverse())),W0)}
+ return c0+FL(poly(U.concat(V.slice().reverse()))+'Z',fill)+L(poly(arc.concat(U))+poly(iv),W0)+end}
 /* flo = 장면에서 바로 부를 때만 1 → '앉기'가 바닥에 책상다리로, 소품(의자·그네) 안에서는 의자에 앉은 모습 */
 function person(who,arg,flo){const W=dress(who),O=W[5]||{},[pf,...acc]=String(arg||'stand').split('+');let [pose,fc]=pf.split('/');pose=pose||'stand';let Q=T[pose];if(!Q)throw new Error('자세 없음: '+pose);if(pose==='bow'&&fc==='oops')Q={t:1,l:34,h:14,a:[[24,62,'r'],[30,66,'r']],g:[[-4,-6],[10,2]],x:-8};
  const has=a=>acc.includes(a),[hs0,hc0,top0,bot0,ad]=W,baby=who==='baby',lady=LADY.includes(who),S=n1((baby?.68:1)*(O.h||1)*(ad?1:1.040)*100)/100,wc=has('wheelchair');
@@ -114,14 +115,14 @@ function person(who,arg,flo){const W=dress(who),O=W[5]||{},[pf,...acc]=String(ar
  const arm=(i,far)=>{const q=J[i],m=i?1:-1,b=bone(q.s,q.e,q.w,ad?7:5.500),wd=x=>aw*(1-.24*x),rise=q.e[1]<q.s[1]+6,op=far?0:rise?4:ad?11:8.500,o={open:op||.1,rise};
   /* 많이 접힌 팔: 윗팔을 그리고 아래팔을 그 위에 얹음 */
   const v1=[q.s[0]-q.e[0],q.s[1]-q.e[1]],v2=[q.w[0]-q.e[0],q.w[1]-q.e[1]],cs=(v1[0]*v2[0]+v1[1]*v2[1])/((Math.hypot(...v1)||1)*(Math.hypot(...v2)||1));
-  if(cs>.2&&!hb){const md=(a,c)=>[(a[0]+c[0])/2,(a[1]+c[1])/2],b1=bone(q.s,md(q.s,q.e),q.e,2),b2=bone(q.e,md(q.e,q.w),q.w,2),sf=bare?sk:sc,fw=aw*(bare?.82:.92),l2=Math.hypot(...v2)||1,d=`M${pt(q.e)}L${pt(bare?q.w:[q.w[0]-v2[0]/l2*fw*.9,q.w[1]-v2[1]/l2*fw*.9])}`,o1={open:rise?4:Math.min(ad?11:8.500,b1.n*.55),rise},cf=fit==='shirt'||fit==='cardigan'||fit==='hood'||fit==='coat'||fit==='vest'?mix(sc,.3):dk;
-   return (swim?limb(b1,0,1,x=>aw*.95,sk,m,o1):bare?limb(b1,.3,1,x=>aw*.85,sk,m)+limb(b1,0,.8,x=>aw+x*.9,sc,m,o1):limb(b1,0,1,x=>aw*(1-.06*x),sc,m,o1))+st(d,S0,fw*2+W0,'round')+hand(i)+st(d,sf,fw*2-W0,'round','class="f"')+L((n=>[1,-1].map(k=>`M${n1(q.e[0]+n[0]*k*fw)} ${n1(q.e[1]+n[1]*k*fw)}L${n1(q.w[0]+n[0]*k*fw)} ${n1(q.w[1]+n[1]*k*fw)}`).join(''))([-v2[1]/(Math.hypot(...v2)||1),v2[0]/(Math.hypot(...v2)||1)]),W0)+(bare||gv?'':limb(b2,.78,1.02,()=>fw,cf,m))}
+  if(cs>.2&&!hb){const md=(a,c)=>[(a[0]+c[0])/2,(a[1]+c[1])/2],b1=bone(q.s,md(q.s,q.e),q.e,2),b2=bone(q.e,md(q.e,q.w),q.w,2),sf=bare?sk:sc,fw=aw*(bare?.82:.92),l2=Math.hypot(...v2)||1,d=`M${pt(q.e)}L${pt(bare?q.w:[q.w[0]-v2[0]/l2*fw*.9,q.w[1]-v2[1]/l2*fw*.9])}`,o1={open:rise?4:Math.min(ad?11:8.500,b1.n*.55),rise};
+   return (swim?limb(b1,0,1,x=>aw*.95,sk,m,o1):bare?limb(b1,.3,1,x=>aw*.85,sk,m)+limb(b1,0,.8,x=>aw+x*.9,sc,m,o1):limb(b1,0,1,x=>aw*(1-.06*x),sc,m,o1))+st(d,S0,fw*2+W0,'round')+hand(i)+st(d,sf,fw*2-W0,'round','class="f"')+L((n=>[1,-1].map(k=>`M${n1(q.e[0]+n[0]*k*fw)} ${n1(q.e[1]+n[1]*k*fw)}L${n1(q.w[0]+n[0]*k*fw)} ${n1(q.w[1]+n[1]*k*fw)}`).join(''))([-v2[1]/(Math.hypot(...v2)||1),v2[0]/(Math.hypot(...v2)||1)]),W0)+(bare?'':limb(b2,.9,1.02,()=>fw,sc,m,{side:1,end:1}))}
   if(swim&&!lady||swim)return hand(i)+limb(b,0,1,wd,sk,m,o);if(hb)return hand(i)+limb(b,0,.97,x=>aw+(ad?2.600:2)*Math.sin(Math.min(1,x*1.150)*2.600),sc,m,o)+limb(b,.88,.97,x=>aw+(ad?1.500:1.100),'#FFFDF8',m);
-  if(bare)return hand(i)+limb(b,.2,1,x=>wd(x)*.9,sk,m)+limb(b,0,.44,x=>aw+x*1.600,sc,m,o);
-  return hand(i)+limb(b,0,1,x=>aw*(1-.14*x),sc,m,o)+(gv?'':limb(b,.9,1,x=>aw*.9,fit==='shirt'||fit==='cardigan'||fit==='hood'||fit==='coat'||fit==='vest'?mix(sc,.3):dk,m))};
+  if(bare)return hand(i)+limb(b,.2,1,x=>wd(x)*.9,sk,m,{side:1})+limb(b,0,.44,x=>aw+x*1.600,sc,m,{...o,end:1});
+  return hand(i)+limb(b,0,1,x=>aw*(1-.14*x),sc,m,{...o,end:1})};
  /* 두 손으로 든 물건 앞에 오는 아래팔 */
- const fore=i=>{const q=J[i],m=i?1:-1,b=bone(q.s,q.e,q.w,ad?7:5.500),u=Math.hypot(q.e[0]-q.s[0],q.e[1]-q.s[1]),f=Math.hypot(q.w[0]-q.e[0],q.w[1]-q.e[1]),q0=u/(u+f)-.02,cf=['shirt','cardigan','hood','coat','vest'].includes(fit)?mix(sc,.3):dk;
-  return hand(i)+(bare?limb(b,q0,1,x=>aw*(1-.24*x)*.9,sk,m,{side:1}):hb?limb(b,q0,.97,x=>aw+(ad?2.600:2)*Math.sin(Math.min(1,x*1.150)*2.600),sc,m,{side:1})+limb(b,.88,.97,x=>aw+(ad?1.500:1.100),'#FFFDF8',m):limb(b,q0,1,x=>aw*(1-.14*x),sc,m,{side:1})+(gv?'':limb(b,.9,1,x=>aw*.9,cf,m)))};
+ const fore=i=>{const q=J[i],m=i?1:-1,b=bone(q.s,q.e,q.w,ad?7:5.500),u=Math.hypot(q.e[0]-q.s[0],q.e[1]-q.s[1]),f=Math.hypot(q.w[0]-q.e[0],q.w[1]-q.e[1]),q0=u/(u+f)-.02;
+  return hand(i)+(bare?limb(b,q0,1,x=>aw*(1-.24*x)*.9,sk,m,{side:1}):hb?limb(b,q0,.97,x=>aw+(ad?2.600:2)*Math.sin(Math.min(1,x*1.150)*2.600),sc,m,{side:1})+limb(b,.88,.97,x=>aw+(ad?1.500:1.100),'#FFFDF8',m):limb(b,q0,1,x=>aw*(1-.14*x),sc,m,{side:1,end:1}))};
  /* 다리와 신발 */
  const shoeC=has('boots')?'#A87650':has('barefoot')||swim?sk:mix(O.shoe||'#8A7468',.24),turnF=t>.4,shoe=i=>{const [x,y]=AN(i),m=turnF?1:i?1:-1,rt=(G[i][2]||0),k=ad?1.150:1;return `<g transform="translate(${pt([x,y])}) rotate(${rt}) scale(${k*m*(turnF?1:.88)} ${k})">${hb?P('M-4 -2Q-5.200 3.600 -3.500 3.600H6Q9.500 3 10 -1.500Q6.500 .2 4 -2z',lady?'#F4B6C2':'#7C6A60'):P(`M-4.200 -2.500Q-5.400 3.900 -3.800 3.900H7Q9.400 3.900 9 1.700Q8 -.8 4.200 -1.500L3.800 -2.500z`,shoeC)+(shoeC===sk?'':L('M-4.300 2.200H8.900',.8))}</g>`};
  const legF=i=>{const b=bone(HP(i),KN(i),AN(i),ad?9:6),m=i?1:-1,s=shoe(i);if(hb&&lady)return s;if(hb)return s+limb(b,0,.94,x=>lw+(ad?2.500:2)*Math.sin(x*3)+(x>.85?-1:0),bot,m)+limb(b,.93,1,()=>lw*.72,'#FFFDF8',m);
