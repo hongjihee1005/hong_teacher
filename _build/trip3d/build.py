@@ -1,4 +1,4 @@
-"""말판 여행 3D(말 배우기 보드게임, 1~6학년, 혼자 또는 한 화면에서 2~4모둠, 2026-12-25 선생님 요청). 원본: data.py(다른 자료에서 문제를 만듦) · board.js(말판·말·주사위) · main.js(놀이) · page.html · trip.css(+ shop·mine·seodang·bread·look.css) · lines.json(한국어 말소리) · voice/(영어 낱말 녹음)
+"""말판 여행 3D(말 배우기 보드게임, 1~6학년, 혼자 또는 한 화면에서 여러 명이나 여러 팀(12까지), 2026-12-25 선생님 요청). 원본: data.py(다른 자료에서 문제를 만듦) · board.js(말판·말·주사위) · main.js(놀이) · page.html · trip.css(+ shop·mine·seodang·bread·look.css) · lines.json(한국어 말소리) · voice/(영어 낱말 녹음)
 쓰는 법: NODE_PATH=<node_modules> python3 _build/trip3d/build.py <esbuild> → project/trip/index.html + v/2.js · v/3.js(학년 묶음마다 영어 낱말 목소리)
 python3 _build/trip3d/build.py lines 파일 → 아직 녹음하지 않은 한국어 말만 파일로"""
 import sys, json, re, base64, subprocess, os
@@ -23,7 +23,7 @@ VD = H / 'voice'; hv = lambda t: VD / (hashlib.md5(f'4:{t}'.encode()).hexdigest(
 es = next((a for a in sys.argv[1:]), 'esbuild'); v = subprocess.run([es, str(H / 'main.js'), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
 if v.returncode: sys.exit(v.stderr)
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')); ky = lambda t: 'e4:' + re.sub(r'[^가-힣A-Za-z0-9]', '', t); b64 = lambda f: base64.b64encode(f.read_bytes()).decode()
-rep = dict(BRK=rd(E / 'brk.js').replace("var SEL = '", "var SEL = '.sh-panel h2,.sh-panel p:not(.big),.tr-w,.sh-how li," + '', 1), CSS=''.join(rd(H.parent / f) for f in ('shop3d/shop.css', 'mine3d/mine.css', 'seodang3d/seodang.css', 'bread3d/bread.css', 'shop3d/look.css', 'trip3d/trip.css')), SOUND=s, LINES=json.dumps(L, ensure_ascii=False), VOICE=json.dumps({k: b64(HAVE[k]) for k in WANT if k in HAVE}, ensure_ascii=False), DATA=J(data.D), VIEW=v.stdout.replace('</script', '<\\/script'))
+rep = dict(BRK=rd(E / 'brk.js').replace("var SEL = '", "var SEL = '.sh-panel h2,.sh-panel p:not(.big),.tr-w,.sh-how li," + '', 1), CSS=''.join(rd(H.parent / f) for f in ('shop3d/shop.css', 'mine3d/mine.css', 'seodang3d/seodang.css', 'bread3d/bread.css', 'shop3d/look.css', 'trip3d/trip.css', 'trip3d/who.css')), SOUND=s, LINES=json.dumps(L, ensure_ascii=False), VOICE=json.dumps({k: b64(HAVE[k]) for k in WANT if k in HAVE}, ensure_ascii=False), DATA=J(data.D), VIEW=v.stdout.replace('</script', '<\\/script'))
 out = ROOT / 'project/trip/index.html'; (out.parent / 'v').mkdir(parents=True, exist_ok=True); out.write_text(re.sub(r'\{(CSS|SOUND|LINES|VOICE|VIEW|DATA|BRK)\}', lambda m: rep[m.group(1)], rd(H / 'page.html')), encoding='utf-8'); print(out, out.stat().st_size // 1024, 'KB')
 miss = []
 for g in (2, 3):

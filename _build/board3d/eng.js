@@ -2,9 +2,9 @@
 import { FR } from '../shop3d/frame.js';
 import * as THREE from 'three'; import { HJRenderer } from '../mark3d/mark.mjs';
 import { piece, die, upQ, starM, TEAM } from '../trip3d/board.js';
-import { seat as seatUI } from '../trip3d/seat.js';
+import { seat as seatUI, norm, who, rows, whoPick, whoBind } from '../trip3d/seat.js';
 import { canTex } from '../escape3d/core3d.js';
-export { THREE, piece, die, upQ, starM, TEAM, canTex };
+export { THREE, piece, die, upQ, starM, TEAM, canTex, norm, who, rows, whoPick };
 export const $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, ri = n => Math.floor(Math.random() * n), sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1);[a[i], a[j]] = [a[j], a[i]] } return a };
 export const view = $('#shView'), cv = $('#shCv'), panel = $('#shPanel'), hud = $('#sdHud'), LINES = window.SHL, hx = c => '#' + c.toString(16).padStart(6, '0');
 /* S: 지금 상태. mode 화면, busy 움직이는 중, seq 화면이 바뀌면 늘어나는 번호(기다리던 일을 그만두게 함) */
@@ -18,7 +18,7 @@ let AC = null; export const ac = () => { if (!AC) { try { AC = new (window.Audio
 export function beep(L) { if (!AC || AC.state !== 'running') return; const out = SND3.bus(AC), t = AC.currentTime + .01; L.forEach(([f, d, l, v = .09, ty = 'sine', f2]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ty; o.frequency.setValueAtTime(f, t + d); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d + l); g.gain.setValueAtTime(.0001, t + d); g.gain.linearRampToValueAtTime(v, t + d + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d + l); o.connect(g); g.connect(out); o.start(t + d); o.stop(t + d + l + .03) }) }
 export const FX = { pop: () => beep([[420, 0, .1, .06, 'sine', 700]]), hop: i => beep([[380 + i * 45, 0, .12, .06, 'triangle', 560 + i * 45]]), dice: () => beep([0, .17, .31, .42, .5].map((d, i) => [210 - i * 14, d, .06, .07 - i * .008, 'triangle', 130])), no: () => beep([[300, 0, .16, .05, 'sine', 240], [240, .16, .2, .05, 'sine', 190]]), ok: () => beep([[784, 0, .14, .07, 'triangle'], [1047, .1, .3, .07, 'triangle']]), win: () => beep([523, 659, 784, 1047, 1319].map((f, i) => [f, i * .13, .3, .07, 'triangle'])), wind: () => beep([[300, 0, .5, .04, 'sine', 900]]), drop: () => beep([[520, 0, .3, .05, 'sine', 160]]), stamp: () => beep([[150, 0, .14, .12, 'triangle', 70], [784, .16, .14, .06, 'triangle'], [1175, .26, .3, .06, 'triangle']]) };
 let VON = true; try { VON = localStorage.getItem('hj-shop-voice') !== '0' } catch (e) {}
-export function say(k) { /* 't차례번호' → 그 자리에 앉은 동물의 말소리 */ const m = /^t([0-3])$/.exec(k); if (m) k = 't' + TEAM[m[1]][3]; const X = LINES[k]; if (!X || !VON) return; const l = X[ri(X.length)]; SND3.play(l[0], l[1]) }
+export function say(k) { /* 't차례번호' → 그 자리에 앉은 동물의 말소리 */ const m = /^t(\d+)$/.exec(k); if (m) k = 't' + TEAM[m[1]][3]; const X = LINES[k]; if (!X || !VON) return; const l = X[ri(X.length)]; SND3.play(l[0], l[1]) }
 export const voice = (who, t) => VON && SND3.play(who, t);
 /* 움직임 */
 export const tween = (d, fn, cb, dl = 0) => { const k = RM ? .02 : S.fast ? .55 : 1, o = { s: S.now + dl * k, d: Math.max(.01, d * k), fn, cb }; tw.push(o); return o }, wait = s => new Promise(r => setTimeout(r, s * 1000 * (RM ? .08 : 1))), mv = (d, fn, dl) => new Promise(r => tween(d, fn, r, dl)), clear = () => { S.seq++; S.busy = 0; S.act = null; tw = tw.filter(o => o.keep) };
@@ -32,8 +32,9 @@ export const btn = (a, t, c = '', x = '') => `<button type="button" class="sh-bt
 /* 문제가 막 떴을 때 0.6초 동안은 보기를 받지 않음: 앞 단추를 두 번 누른 것이 그 자리에 뜬 보기에 닿아 바로 오답이 되던 것(2026-12-25) */
 panel.onclick = e => { const b = e.target.closest('[data-a]'); if (b && b.dataset.a === 'p' && performance.now() - S.qAt < 600) return; if (b && S.act && !b.disabled) { ac(); S.act(b.dataset.a, +b.dataset.i, b) } };
 export const pick = (name, a, L, on) => `<fieldset class="tr-g"><legend>${name}</legend>${L.map(([v, t]) => `<button type="button" data-a="${a}" data-i="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</fieldset>`;
-/* 말 고르기: n은 db.n(1이면 혼자), packs는 TEAM 차례로 만든 말 묶음들, two는 혼자서 말 둘을 움직이는 놀이 */
-export const seat = (n, packs, done, two) => { clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? i + 1 + '모둠' : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop }, done) };
+export const bindWho = (db, save) => whoBind(panel, db, save, FX.pop);
+/* 말 고르기: db.n이 1이면 혼자, packs는 TEAM 차례로 만든 말 묶음들, two는 혼자서 말 둘을 움직이는 놀이 */
+export const seat = (db, packs, done, two) => { const n = db.n; clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? who(db, i) : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop }, done) };
 export const josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 44032) % 28 ? a : b);
 /* 주사위 던지기: d를 P1로 굴려 n이 위로 */
 export async function throwDie(d, n, P1, h = 2.6) { FX.dice(); const q0 = d.quaternion.clone(), q1 = upQ(n, .3 + Math.random() * .5), ax = V(Math.random() - .3, .4, Math.random() - .5).normalize(), sp = new THREE.Quaternion(), P0 = d.position.clone(); await mv(1.05, k => { d.position.lerpVectors(P0, P1, k); d.position.y = P1.y + Math.abs(Math.cos(k * PI * 2.5)) * (1 - k) * h; sp.setFromAxisAngle(ax, (1 - k) * 13); d.quaternion.copy(q0).slerp(q1, Math.min(1, k * 1.6)).premultiply(sp) }); d.quaternion.copy(q1); d.position.copy(P1) }

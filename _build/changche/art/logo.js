@@ -1,0 +1,5 @@
+/* 선생님 로고 — 도구 화면 제목 옆과 인쇄물 '만든 사람' 줄에 작게 */
+(()=>{const S='{WEBP}',C=window.CCLOGO={src:S,png:null,tag:(k='')=>`<img class="ccl ${k}" src="${S}" alt="">`,svg:(x,y,z,bw)=>`<image href="${S}" x="${x}" y="${y}" width="${z}" height="${z}"${bw?' style="filter:grayscale(1)"':''}/>`};
+const e=document.createElement('style');e.textContent='.ccl{width:34px;height:34px;object-fit:contain;vertical-align:middle;flex:none;pointer-events:none}.ccl.lt{margin-right:-8px}.ccl.n{width:1.5em;height:1.5em;margin:-.3em .4em -.3em 0}.ccl.p{width:6.6mm;height:6.6mm;margin:-2mm 1.4mm -2mm 0}.bw .ccl{filter:grayscale(1)}@media(max-width:860px){.ccl.lt{width:28px;height:28px;margin-right:-12px}}';document.head.append(e);
+/* 한글 파일은 PNG만 받음 */
+const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);const b=atob(c.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);C.png=u};i.src=S})();

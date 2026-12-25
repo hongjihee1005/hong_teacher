@@ -23,7 +23,7 @@ def main(sets=None):
     Y = load(sets); (OUT / 'game').mkdir(exist_ok=True)
     for g, y in Y.items(): (OUT / 'game' / f'{g}.json').write_text(json.dumps(y, ensure_ascii=False, separators=(',', ':')), 'utf-8')
     h = rd('game/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('game/game.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('JS', rd('game/game.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('game/game.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('game/game.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'game.html').write_text(h, 'utf-8'); print('말판놀이 game.html — 묶음', sum(map(len, Y.values())), '· 차시', sum(len(s['l']) for y in Y.values() for s in y))
     return {(s['id'], i) for y in Y.values() for s in y for i, _, _ in s['l']}

@@ -33,7 +33,7 @@ def main(sets=None):
     Y = load(sets); (OUT / 'role').mkdir(exist_ok=True)
     for g, y in Y.items(): (OUT / 'role' / f'{g}.json').write_text(json.dumps(y, ensure_ascii=False, separators=(',', ':')), 'utf-8')
     h = rd('role/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('role/role.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('JS', rd('role/role.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('role/role.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('role/role.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'role.html').write_text(h, 'utf-8'); print('역할놀이 카드 role.html —', sum(map(len, Y.values())))
     return {(u['id'], u['i']) for y in Y.values() for u in y}

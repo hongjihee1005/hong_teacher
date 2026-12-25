@@ -55,15 +55,15 @@ const cov=()=>{const u=B.u;return{a:u.h||u.pa[0],id:u.id,i:u.i}};
 const PG={
  mini:{c:(w,h)=>R(3.5,3.5,w-7,h-7,5,K.b,K.st)+say(ttl(),8,8,w-16,27,9.6)+pic(cov(),7,38,w-14,4)+nm(10,84,w-20,4.6),
   p:(w,h,p,n)=>badge(9,9.5,4,n)+(p?cap(p.u,16,5,w-21,9,4):T(16,11,'내가 정한 약속',4,'#4A5568','start'))+art(p,5,16.5,w-10,3.5)+word(p,6.5,56,w-13,42,7.6,10.5),
-  b:(w,h)=>R(3.5,3.5,w-7,h-7,5,K.b,K.st)+T(w/2,15,'가장 지키고 싶은 약속',4.7,K.d)+R(7,20,w-14,34,3,'#fff',P.bw?K.st:'')+lines(10,21,w-20,29,9.6)+T(w/2,64,'지킨 날마다 별을 색칠해요',4.1,K.d)+[0,1,2,3,4,5,6].map(i=>star(w/2+(i-3)*8.3,72.5,3.8)).join('')+T(8,89,'읽어 준 사람',4.1,K.d,'start')+ln(32,90,w-40,K.m)+T(w/2,97.4,'만든 사람: 초등교사 홍지희',2.5,'#5A6676','middle',400)},
+  b:(w,h)=>R(3.5,3.5,w-7,h-7,5,K.b,K.st)+T(w/2,15,'가장 지키고 싶은 약속',4.7,K.d)+R(7,20,w-14,34,3,'#fff',P.bw?K.st:'')+lines(10,21,w-20,29,9.6)+T(w/2,64,'지킨 날마다 별을 색칠해요',4.1,K.d)+[0,1,2,3,4,5,6].map(i=>star(w/2+(i-3)*8.3,72.5,3.8)).join('')+T(8,89,'읽어 준 사람',4.1,K.d,'start')+ln(32,90,w-40,K.m)+CCLOGO.svg(w/2-18.5,94.1,4.8,P.bw)+T(w/2+2.6,97.4,'만든 사람: 초등교사 홍지희',2.5,'#5A6676','middle',400)},
  /* 병풍책 : 길이 모든 쪽을 지나 이어짐 */
  acc:{road:(w,h,i)=>`<path d="M0 ${h-15}C${w*.25} ${h-21} ${w*.75} ${h-21} ${w} ${h-15}V${h}H0z" fill="${K.s}" ${K.st}/><path d="M0 ${h-7}H${w}" stroke="${P.bw?'#fff':'#5A6676'}" stroke-width="7"/>${P.bw?`<path d="M0 ${h-10.5}H${w}M0 ${h-3.5}H${w}" stroke="#3A4456" stroke-width=".45"/>`:''}<path d="M2 ${h-7}H${w}" stroke="${P.bw?'#3A4456':'#fff'}" stroke-width=".9" stroke-dasharray="5 4.857"/>`,
   c:(w,h)=>R(0,0,w,h,0,K.b)+PG.acc.road(w,h)+say(ttl(),5,4,w-10,22,9)+pic(cov(),5,28,w-10,4)+nm(7,69,w-14,3.9),
   p:(w,h,p,n)=>R(0,0,w,h,0,K.b)+PG.acc.road(w,h)+(p?cap(p.u,14,3.5,w-18,9,3.9):T(14,9.4,'내가 정한 약속',3.9,'#4A5568','start'))+badge(8,8,3.8,n)+art(p,4,14.5,w-8,3.5)+R(4,51,w-8,29,3,'#fff',P.bw?K.st:'')+word(p,6.5,51.5,w-13,27.5,7,9.1),
-  b:(w,h)=>R(0,0,w,h,0,K.b)+PG.acc.road(w,h)+T(w/2,11,'가장 지키고 싶은 약속',4.6,K.d)+R(4,15.5,w-8,31,3,'#fff',P.bw?K.st:'')+lines(7,17,w-14,26,8.6)+T(w/2,55,'지킨 날마다 별을 색칠해요',4,K.d)+[0,1,2,3,4,5,6].map(i=>star(w/2+(i-3)*8,62.5,3.6)).join('')+T(6,76,'읽어 준 사람',4,K.d,'start')+ln(29.5,77,w-36,K.m)},
+  b:(w,h)=>R(0,0,w,h,0,K.b)+PG.acc.road(w,h)+T(w/2,11,'가장 지키고 싶은 약속',4.6,K.d)+R(4,15.5,w-8,31,3,'#fff',P.bw?K.st:'')+lines(7,17,w-14,26,8.6)+T(w/2,55,'지킨 날마다 별을 색칠해요',4,K.d)+[0,1,2,3,4,5,6].map(i=>star(w/2+(i-3)*8,62.5,3.6)).join('')+T(6,76,'읽어 준 사람',4,K.d,'start')+ln(29.5,77,w-45,K.m)+CCLOGO.svg(w-12.5,70.8,6.4,P.bw)},
  glue:{c:(w,h)=>R(0,0,w,h,0,K.b)+hills(w,h,150)+say(ttl(),14,14,w-28,46,19)+pic(cov(),12,64,w-24,6)+R(20,150,w-40,40,5,'#fff',K.st)+nm(30,164,w-60,8),
   p:(w,h,p,n)=>badge(18,18,6.5,n)+(p?cap(p.u,29,11,w-41,14,6.6):T(29,20.4,'내가 정한 약속',6.6,'#4A5568','start'))+art(p,10,29,w-20,5)+word(p,14,105,w-28,46,13,15)+R(10,157,w-20,43,5,K.b,K.st)+T(17,167,p?'언제 지킬까요?':'왜 정했나요?',6,K.d,'start')+lines(17,169,w-34,26,13),
-  b:(w,h)=>R(0,0,w,h,0,K.b)+hills(w,h,166)+T(w/2,30,'가장 지키고 싶은 약속',9,K.d)+R(12,38,w-24,58,5,'#fff',K.st)+lines(20,40,w-40,50,16)+T(w/2,114,'지킨 날마다 별을 색칠해요',7.6,K.d)+[0,1,2,3,4,5,6].map(i=>star(w/2+(i-3)*16.5,128,7.2)).join('')+T(18,154,'읽어 준 사람',7,K.d,'start')+ln(61,155.5,w-79,K.m)+T(w/2,199,'만든 사람: 초등교사 홍지희',3.4,'#3E4A5C','middle',400)}
+  b:(w,h)=>R(0,0,w,h,0,K.b)+hills(w,h,166)+T(w/2,30,'가장 지키고 싶은 약속',9,K.d)+R(12,38,w-24,58,5,'#fff',K.st)+lines(20,40,w-40,50,16)+T(w/2,114,'지킨 날마다 별을 색칠해요',7.6,K.d)+[0,1,2,3,4,5,6].map(i=>star(w/2+(i-3)*16.5,128,7.2)).join('')+T(18,154,'읽어 준 사람',7,K.d,'start')+ln(61,155.5,w-79,K.m)+CCLOGO.svg(w/2-25,194.4,6.6,P.bw)+T(w/2+3.6,199,'만든 사람: 초등교사 홍지희',3.4,'#3E4A5C','middle',400)}
 };
 /* 모양 책 : 방패와 집, 위쪽 구멍 하나로 묶음 */
 const SH={shield:{n:'방패',d:'M4 11C20 13 34 9 45 2C56 9 70 13 86 11V72C86 101 66 119 45 128C24 119 4 101 4 72Z',hy:12,ty:19.5,py:30,px:13,wy:68,wh:32,wx:14},house:{n:'집',d:'M45 2L89 39H82V127H8V39H1Z',hy:14,ty:29,py:41,px:13,wy:79.5,wh:43,wx:14}};
@@ -72,7 +72,7 @@ const hull=(w,h)=>{const s=S0();return`<path d="${s.d}" fill="${K.b}" stroke="#6
 PG.ring={
  c:(w,h)=>{const s=S0(),k=P.shp==='house';return hull()+say(ttl(),k?21:12,k?20:17,k?48:66,k?19:17,8.4)+pic(cov(),s.px,k?42:36,64,4)+(k?nm(16,91,58,5.2):nm(21,83,48,4.7))},
  p:(w,h,p,n)=>{const s=S0(),k=P.shp==='house',a=p?p.u:'내가 정한 약속';return hull()+(k?badge(45,23.5,3.9,n)+say(a,20,28.5,50,10,3.9,'#4A5568'):badge(15.5,22,3.9,n)+cap(a,22,17,57,10,4))+art(p,s.px,s.py,64,3.5)+word(p,s.wx,s.wy,62,s.wh,8.6,10.5)+(k?'':T(45,115,'♥',7,P.bw?'#8290A3':K.m))},
- b:(w,h)=>{const k=P.shp==='house',y=k?0:-14;return hull()+T(45,(k?37:27),'가장 지키고 싶은 약속',k?4.4:4.7,K.d)+R(12,43+y,66,33,3,'#fff',P.bw?K.st:'')+lines(15,44+y,60,28,9.3)+T(45,86+y,'지킨 날마다 별을 색칠해요',4.2,K.d)+[0,1,2,3,4,5,6].map(i=>star(45+(i-3)*(k?8.6:8.2),94.5+y,3.8)).join('')+T(k?14:19,112+y,'읽어 준 사람',4.2,K.d,'start')+ln(k?38:43,113+y,k?38:28,K.m)}
+ b:(w,h)=>{const k=P.shp==='house',y=k?0:-14;return hull()+T(45,(k?37:27),'가장 지키고 싶은 약속',k?4.4:4.7,K.d)+R(12,43+y,66,33,3,'#fff',P.bw?K.st:'')+lines(15,44+y,60,28,9.3)+T(45,86+y,'지킨 날마다 별을 색칠해요',4.2,K.d)+[0,1,2,3,4,5,6].map(i=>star(45+(i-3)*(k?8.6:8.2),94.5+y,3.8)).join('')+T(k?14:19,112+y,'읽어 준 사람',4.2,K.d,'start')+ln(k?38:43,113+y,k?29:20,K.m)+CCLOGO.svg(k?69.5:65.5,107+y,6.4,P.bw)}
 };
 const pages=()=>[['c'],...B.map((p,i)=>['p',p,i+1]),['b']];
 const inner=(a)=>PG[P.k][a[0]](KD[P.k].w,KD[P.k].h,a[1],a[2]);
@@ -133,7 +133,7 @@ const HOW={
 };
 const step=i=>svg(HOW[P.k]()[i][2],160,100);
 const howS=()=>{const S=HOW[P.k](),o=K;setK(sub());let s=T(12,20,`${KD[P.k].n} 만드는 방법`,9.5,'#17305C','start')+T(12,29,MATS(),4.8,'#4A5568','start',400);S.forEach((a,i)=>{const x=10+(i%2)*97,y=36+(i>>1)*84.5;s+=R(x,y,93,81,4,'#F3F7FC')+`<svg x="${x+8}" y="${y+4}" width="77" height="48" viewBox="0 0 160 100">${a[2]}</svg><rect x="${x+4}" y="${y+4}" width="8.500" height="8.500" rx="2.600" fill="#17305C"/>`+T(x+8.25,y+10.4,i+1,6,'#fff')+say(a[0],x+5,y+53,83,15,5.4,'#1B2436',1.36)+say(a[1],x+5,y+68.5,83,10.5,4.1,'#4A5568',1.3)});
- s+=T(200,292,'만든 사람: 초등교사 홍지희',3,'#5A6676','end',400);return['p',s]};
+ s+=CCLOGO.svg(193.4,287.5,6.6)+T(192,292,'만든 사람: 초등교사 홍지희',3,'#5A6676','end',400);return['p',s]};
 const MATS=()=>'준비물: '+{mini:'가위, 색연필, 연필',acc:'가위, 풀, 색연필, 연필',glue:'풀, 색연필, 연필',ring:'가위, 펀치, 고리나 끈, 색연필, 연필'}[P.k];
 /* ---- 약속 고르기 ---- */
 const key=u=>u.id+'/'+u.i,les=()=>(cur?cur.l:D.flatMap(s=>s.l)).filter(u=>!cur||!P.off[key(u)]);
@@ -147,7 +147,7 @@ $('#sky').innerHTML='<svg viewBox="0 0 1600 340" preserveAspectRatio="none"><pat
 const lst=()=>`<button type="button" data-u="" class="${cur?'':'on'}" ${cur?'':'aria-current="true"'}>여러 주제 섞기</button>`+D.map(s=>{const on=s===cur;return`<button type="button" data-u="${s.id}" class="${on?'on':''}" ${on?'aria-current="true"':''}>${esc(s.sub)}</button>${on?`<div class="sub"><p>배운 차시만 고를 수 있어요.</p>${s.l.map(u=>`<label><input type="checkbox" data-l="${u.i}" ${P.off[key(u)]?'':'checked'}><span>${esc(u.t)}</span></label>`).join('')}</div>`:''}`}).join('');
 const sel=(d,l,a,v)=>`<label>${l} <select data-${d}>${a.map(([x,t])=>`<option value="${x}" ${x===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
 const ed=()=>`${sel('f','활동',FL.map((t,i)=>[i,t]),fill())}${KD[P.k].c.length>1?sel('n','약속',KD[P.k].c.map(n=>[n,n+'가지']),cnt()):''}${P.k==='ring'?sel('sh','모양',Object.entries(SH).map(([k,s])=>[k,s.n]),P.shp):''}<label class="fl">책 이름 <input type="text" data-tt maxlength="24" value="${esc(ttl())}"></label><button type="button" data-re>약속 다시 고르기</button>`;
-function shell(){$('#app').innerHTML=`<div class="po"><header class="bar"><h1>약속 책 만들기</h1><p>배운 약속으로 아이마다 작은 책을 만들어요.</p><a href="index.html">창체 자료실</a></header>
+function shell(){$('#app').innerHTML=`<div class="po"><header class="bar">${CCLOGO.tag('lt')}<h1>약속 책 만들기</h1><p>배운 약속으로 아이마다 작은 책을 만들어요.</p><a href="index.html">창체 자료실</a></header>
 <section class="side" aria-label="주제 고르기"><div class="gr">${[1,2,3,4,5,6].map(n=>`<button type="button" data-g="${n}" aria-pressed="${n===P.g}">${n}학년</button>`).join('')}</div><div class="ls">${lst()}</div></section>
 <section class="main"><div class="set"><div class="kd" role="group" aria-label="책 종류">${Object.entries(KD).map(([k,v])=>`<button type="button" data-k="${k}" title="${v.d}" aria-pressed="${k===P.k}">${v.n}</button>`).join('')}</div><div class="op"><button type="button" data-bw aria-pressed="${!!P.bw}">색칠용</button><button type="button" data-tv>만드는 방법</button><button type="button" class="go" data-pr>인쇄하기</button></div></div><div class="ed">${ed()}</div><div class="vw"></div></section></div>`;draw();const c=$('.ls [aria-current]');if(c){const y=c.offsetTop-$('.ls').offsetTop;if(y>$('.ls').clientHeight-260)$('.ls').scrollTop=y-60}}
 /* 색칠용은 선 그림을 먼저 만들고 다시 그림 */
@@ -159,7 +159,7 @@ const paper=()=>[...sheets(),howS()].map(o=>`<article class="pg ${o[0]}">${svg(o
 function sheet(){setK(sub());$('#sheet').innerHTML=paper()}
 addEventListener('beforeprint',()=>{if(D)sheet()});
 /* ---- 만드는 방법 화면 ---- */
-let si=0;function tv(){const E=$('#tv'),S=HOW[P.k]();E.hidden=false;E.innerHTML=`<nav><b>${KD[P.k].n} 만드는 방법</b><span>${MATS()}</span><button type="button" data-out>닫기</button></nav><div class="sc">${step(si)}<p>${esc(S[si][0])}<small>${esc(S[si][1])}</small></p></div><div class="fo"><button type="button" class="bk2" data-s="-1" ${si?'':'disabled'}>앞으로</button><ol>${S.map((_,i)=>`<li class="${i===si?'on':''}" ${i===si?'aria-current="step"':''}>${i+1}</li>`).join('')}</ol><button type="button" class="go" data-s="1">${si===S.length-1?'마치기':'이어서'}</button></div>`;$('#tv .go').focus({preventScroll:true})}
+let si=0;function tv(){const E=$('#tv'),S=HOW[P.k]();E.hidden=false;E.innerHTML=`<nav><b>${CCLOGO.tag('n')}${KD[P.k].n} 만드는 방법</b><span>${MATS()}</span><button type="button" data-out>닫기</button></nav><div class="sc">${step(si)}<p>${esc(S[si][0])}<small>${esc(S[si][1])}</small></p></div><div class="fo"><button type="button" class="bk2" data-s="-1" ${si?'':'disabled'}>앞으로</button><ol>${S.map((_,i)=>`<li class="${i===si?'on':''}" ${i===si?'aria-current="step"':''}>${i+1}</li>`).join('')}</ol><button type="button" class="go" data-s="1">${si===S.length-1?'마치기':'이어서'}</button></div>`;$('#tv .go').focus({preventScroll:true})}
 const out=()=>{$('#tv').hidden=true;$('#tv').innerHTML='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});re('[data-tv]')};
 const go=d=>{const n=HOW[P.k]().length;if(si+d>=n)return out();si=Math.max(0,si+d);tv()};
 /* ---- 약속 바꾸는 창 ---- */
