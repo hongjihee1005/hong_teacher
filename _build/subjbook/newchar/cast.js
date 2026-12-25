@@ -2,8 +2,8 @@ const {chromium}=require('playwright'),fs=require('fs');
 const LN='#5b4037',SK='#fde0c8';
 const G=s=>`<g stroke="${LN}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${s}</g>`,p=(d,f='none',o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
 const mir=s=>s+`<g transform="translate(400 0) scale(-1 1)">${s}</g>`;
-const bh=fs.readFileSync('cutehead.svg','utf8');
-const face=bh.slice(bh.indexOf('<g stroke="none">'),bh.lastIndexOf('</g>'));
+const BH=fs.readFileSync('cutehead.svg','utf8');
+const bh=BH,face=bh.slice(bh.indexOf('<g stroke="none">'),bh.lastIndexOf('</g>'));
 const FACE='M200 58C150 58 119 92 119 142C119 192 154 221 200 221C246 221 281 192 281 142C281 92 250 58 200 58Z';
 const HG='#6b4a3a';
 const gBack=G(p('M200 40C142 40 106 82 106 140C106 168 104 190 97 208C95 217 102 224 114 226C140 231 168 230 200 230C232 230 260 231 286 226C298 224 305 217 303 208C296 190 294 168 294 140C294 82 258 40 200 40Z',HG));
@@ -17,6 +17,14 @@ const skirtSit=mir(p('M194 338C182 334 166 336 158 345C153 351 153 358 158 361H1
 let gs=short.slice(0,a)+skirtSit+short.slice(b);
 gs=gs.replace('<!-- 팔과 손','<path d="M200 226V226.1M200 246V246.1" fill="none" stroke-width="8"/><!-- 팔과 손').replace(/#bcd28a/g,'#fbe08f').replace(/#e3edd2/g,'#fbe08f').replace(/#9db06f/g,'#fffdf7');
 const COL=mir(p('M200 224C190 222 184 216 182 211C172 214 168 222 172 230C182 238 196 234 200 224Z','#fffdf7','stroke-width="4"'));const girlSit=gBack+inner(gs)+G(COL)+gHead;
+/* 표정: 눈·눈썹·입만 바꿈 */
+const GH=gHead,D='#38261f',el=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="none"/>`,ck=el(145,180,13,8,'#f8bcae')+el(255,180,13,8,'#f8bcae');
+const eye=(dx,dy,k=1)=>[165,235].map(x=>el(x,157,10*k,13.5*k,D)+el(x+3.5+dx,151.5+dy,4*k,4*k,'#fff')).join('');
+const FX={
+ wow:ck+[165,235].map(x=>el(x,157,12,15.5,D)+el(x+4,150,5,5,'#fff')+el(x-4,164,2.5,2.5,'#fff')).join('')+mir(p('M153 133Q163 125 174 130','none','stroke-width="4.5"'))+p('M200 177C208 177 211 183 211 190C211 198 207 203 200 203C193 203 189 198 189 190C189 183 192 177 200 177Z','#c9524f','stroke-width="4"'),
+ sad:ck+eye(0,0,.92)+mir(p('M152 141Q163 138 174 130','none','stroke-width="4.5"'))+p('M189 193Q200 182 211 193','none','stroke-width="4.5"')+p('M247 170C253 178 256 183 256 187C256 192 252 195 247 195C242 195 238 192 238 187C238 183 241 178 247 170Z','#a9d8ef','stroke-width="3"'),
+ think:ck+[165,235].map(x=>el(x,157,10,13.5,D)+el(x+4.5,149.5,4.5,4.5,'#fff')).join('')+p('M154 137Q164 131 175 135M226 129Q238 122 248 129','none','stroke-width="4.5"')+p('M191 188Q200 184 210 187','none','stroke-width="4.5"')};
+const EX=(h,k)=>k?h.replace(face,FX[k]):h;
 /* 서기: 자세마다 팔을 통째로 그림. 팔은 보는 쪽 오른쪽 기준, m()으로 뒤집음 */
 const m=x=>`<g transform="translate(400 0) scale(-1 1)">${x}</g>`;
 const tube=(d,c=SK)=>p(d,'none','stroke-width="28" stroke-linecap="butt"')+p(d,'none',`stroke="${c}" stroke-width="18.500"`);
@@ -29,7 +37,7 @@ const grip=p('M-13 3C-15 -8 -6 -14 3 -12C13 -11 16 -3 14 5C12 13 -9 14 -13 3Z',S
 const slvD=t=>p('M216 215C242 218 254 234 259 262C249 267 239 268 229 266L228 235Z',t,'stroke="none"')+p('M216 215C242 218 254 234 259 262C249 267 239 268 229 266L228 243');
 const slvU=t=>p('M214 215C234 214 254 218 271 224L264 254C254 254 245 253 237 256L222 240Z',t,'stroke="none"')+p('M214 215C234 214 254 218 271 224L264 254C254 254 245 253 237 256');
 const book=p('M200 262C184 251 160 249 138 253V309C160 305 184 307 200 317C216 307 240 305 262 309V253C240 249 216 251 200 262Z','#6fa8cf')+p('M200 266C186 256 164 254 145 257V302C164 299 186 301 200 311C214 301 236 299 255 302V257C236 254 214 256 200 266ZM200 266V311','#fffdf7','stroke-width="4"')+p('M158 270C168 269 178 271 187 275M158 282C168 281 178 283 187 287M213 275C222 271 232 269 242 270M213 287C222 283 232 281 242 282','none','stroke="#c9c3bd" stroke-width="4"');
-const stand=(girl,pose='')=>{const top=girl?'#fbe08f':'#bcd28a';
+const stand=(girl,pose='',ex='')=>{const bh=EX(BH,ex),gHead=EX(GH,ex),top=girl?'#fbe08f':'#bcd28a';
  const shoe=p('M160 382C153 384 149 390 149 397C149 400 151 401 154 401H190C193 401 194 399 194 396V382Z','#e08a7d')+p('M152 394H192','none','stroke-width="3"');
  let legs=girl?mir(p('M168 325V384H190V325Z',SK)+p('M167 366H191V384H167Z','#fffdf7')+shoe):mir(shoe)+p('M161 288C158 320 158 352 160 384H194L200 326L206 384H240C242 352 242 320 239 288Z','#7986a1');
  const skirt=girl?p('M162 284C156 302 149 322 144 342C180 351 220 351 256 342C251 322 244 302 238 284Z','#e7a0ae')+p('M176 316L172 344M200 318V347M224 316L228 344','none','stroke-width="3.5"'):'';
@@ -39,6 +47,7 @@ const stand=(girl,pose='')=>{const top=girl?'#fbe08f':'#bcd28a';
  if(pose==='raise'){R='';mid=m(S)+tube('M256 239Q300 246 315 196')+at(314.500,197.500,16.700,open)+slvU(top)}
  if(pose==='point'){R='';mid=m(S)+tube('M256 239L304 236')+at(306,235.850,-3.600,point)+slvU(top)}
  if(pose==='read'){L=R='';const a=tube('M241 251C242 272 262 288 252 301');mid=a+m(a)+S+m(S);front=book+at(255,300,0,`<g transform="scale(-1.150 1.150)">${grip}</g>`)+at(145,300,0,`<g transform="scale(1.150)">${grip}</g>`)}
+ let over='';if(pose==='think'){R='';mid=m(S)+S+p('M260 262C267 280 261 297 245 294C233 291 227 268 227 238L246 234C246 247 247 257 250 266Z',SK,'stroke="none"')+p('M260 262C267 280 261 297 245 294C233 291 227 268 227 238M246 234C246 247 247 257 250 266','none');over=G(at(236,225,-8,`<g transform="scale(-1.200 1.200)">${grip}</g>`))}
  if(pose==='bag'){L=R='';back=p('M128 246C128 230 138 222 152 222H248C262 222 272 230 272 246V304C272 314 266 320 256 320H144C134 320 128 314 128 304Z','#7fa9d3')+p('M128 288H272','none','stroke-width="4"');
   const st=p('M211 216C217 230 219 248 218 272L231 274C233 248 231 230 224 216Z','#5f8fc4','stroke-width="4"'),a=tube('M241 251C243 276 254 288 230 274'),h=at(226,268,0,`<g transform="scale(-1.200 1.200)">${grip}</g>`);mid=a+m(a)+S+m(S)+st+m(st)+h+m(h)}
  /* 아래 자세는 앞에서 본 모습. 다리는 실제 사진(README)과 견주어 자세마다 통째로 그림 */
@@ -60,13 +69,38 @@ const stand=(girl,pose='')=>{const top=girl?'#fbe08f':'#bcd28a';
   const one=girl?p('M163 340V384H187V340Z',SK)+p('M162 366H188V385H162Z','#fffdf7'):'';
   legs=seat+mir(sh(1,0,1)+one)+(girl?p('M160 312C149 324 144 340 143 354C163 363 184 362 200 357C216 362 237 363 257 354C256 340 251 324 240 312Z','#e7a0ae')+p('M176 340L173 357M200 336V356M224 340L227 357','none','stroke-width="3.5"')
    :mir(p('M166 306C154 314 147 326 148 339C149 352 155 366 157 385H193C194 366 197 350 200 334V306Z','#7986a1','stroke="none"')+p('M149.500 345C160 357 186 358 198 344C196 358 194 370 193 385H157C155.500 368 152 356 149.500 345Z','#68748e','stroke="none"')+p('M166 306C154 314 147 326 148 339C149 352 155 366 157 385H193C194 366 197 350 200 334V306')));
-  L=R='';const a=tube('M243 250C254 270 251 280 237 289')+at(230,292,35,`<g transform="scale(-1.150 1.150)">${grip}</g>`);mid=a+m(a)+S+m(S)}
+  L=R='';const a=p('M258 254C264 270 262 284 257 297C255 312 251 325 241 326C231 327 226 319 227 309C220 312 212 307 215 300C218 295 225 296 229 288C232 280 232 270 230 258Z',SK)+p('M236 325L238 316M245 324L247 315','none','stroke-width="3.5"');mid=a+m(a)+S+m(S)}
  if(tilt||drop||shW!==74){const hair=girl?gBack:'',hd=girl?gHead:bh,U=x=>`<g transform="translate(0 ${drop})">${x}</g>`;
   return `<ellipse cx="200" cy="400" rx="${shW}" ry="10" fill="#e2e2e2"/><g transform="translate(0 ${-lift}) rotate(${tilt} 200 400)">`+(drop?G(legs)+U(hair)+U(G(p('M187 205V222H213V205Z',SK)+torso+mid+col)+hd):hair+G(p('M187 205V222H213V205Z',SK)+legs+skirt+torso+mid+col)+hd)+'</g>'}
- return `<ellipse cx="200" cy="400" rx="74" ry="10" fill="#e2e2e2"/>`+(girl?gBack:'')+G(p('M187 205V222H213V205Z',SK)+back+legs+skirt+L+R+torso+mid+col+front)+(girl?gHead:bh)};
+ return `<ellipse cx="200" cy="400" rx="74" ry="10" fill="#e2e2e2"/>`+(girl?gBack:'')+G(p('M187 205V222H213V205Z',SK)+back+legs+skirt+L+R+torso+mid+col+front)+(girl?gHead:bh)+over};
+/* 어른: 아이보다 머리가 작고 다리가 길다. 목은 드러내지 않음 */
+const adult=o=>{const {top,inn,pant,hair,kind}=o,f=kind==='w'||kind==='gm';
+ const shoe=p('M162 412C154 414 149 420 149 427C149 430 151 431 154 431H191C194 431 195 429 195 426V412Z',o.shoe);
+ const legs=o.long?mir(p('M170 380V414H190V380Z',SK)+shoe)+p('M160 292C154 326 146 360 142 388C180 398 220 398 258 388C254 360 246 326 240 292Z',pant)+p('M174 340L169 388M226 340L231 388','none','stroke-width="3.5"')
+  :mir(shoe)+p('M159 292C157 340 158 380 160 415H195L200 336L205 415H240C242 380 243 340 241 292Z',pant);
+ const torso=p('M184 215L166 223C161 248 158 276 157 302C186 309 214 309 243 302C242 276 239 248 234 223L216 215Z',top);
+ const open_=p('M184 214C186 236 189 270 190 306H210C211 270 214 236 216 214Z',inn)+(o.tie?p('M200 224L193 233L197 238L193 270L200 280L207 270L203 238L207 233Z',o.tie,'stroke-width="3.5"'):p('M200 244V244.100M200 264V264.100M200 284V284.100','none','stroke-width="5.500"'));
+ const col=mir(p('M200 225L186 212L177 216C176 224 180 232 188 237Z',inn,'stroke-width="4"'));
+ const hand=p('M249 300C246 313 250 324 260 324C270 324 275 313 272 299Z',SK)+p('M250 303C256 304 258 309 255 314','none','stroke-width="3.5"');
+ const sv='M216 215C242 218 254 234 261 258C267 274 272 288 273 300L247 304C245 290 240 276 232 262L228 240';
+ const arm=hand+p(sv+'Z',top,'stroke="none"')+p(sv,'none');
+ return `<ellipse cx="200" cy="430" rx="78" ry="10" fill="#e2e2e2"/><g transform="translate(200 221) scale(.88) translate(-200 -221)">${G(HB[kind]||'')}</g>`+G(p('M187 205V222H213V205Z',SK)+legs+m(arm)+arm+torso+open_+m(arm.slice(hand.length))+arm.slice(hand.length)+col)+`<g transform="translate(200 221) scale(.88) translate(-200 -221)">${G(HF[kind])}</g>`};
+const ears=p('M122 145C109 140 101 149 103 161C105 173 115 179 125 174Z',SK)+p('M278 145C291 140 299 149 297 161C295 173 285 179 275 174Z',SK);
+const eyA=[166,234].map(x=>el(x,157,8.5,11.5,D)+el(x+3,152.5,3.4,3.4,'#fff')).join(''),smE=mir(p('M154 160Q165 147 176 160','none','stroke-width="5.500"')),sm=p('M186 184Q200 197 214 184','none','stroke-width="5"');
+const gl=mir(`<circle cx="165" cy="157" r="20" fill="none" stroke-width="4"/>`)+p('M185 155Q200 149 215 155','none','stroke-width="4"'),wr=mir(p('M139 151L133 148M139 159L132 160','none','stroke-width="3"'));
+const GR='#d3d0cc',WB='#4f3b32',MB='#3f3c3b';
+const HB={w:p('M200 40C140 40 106 82 106 140C106 178 100 210 92 238C90 250 100 258 116 256C140 262 170 260 200 260C230 260 260 262 284 256C300 258 310 250 308 238C300 210 294 178 294 140C294 82 260 40 200 40Z',WB),
+ gm:p('M200 36C172 28 150 40 144 52C120 54 108 74 112 90C94 102 94 126 104 138C96 154 104 174 120 176H280C296 174 304 154 296 138C306 126 306 102 288 90C292 74 280 54 256 52C250 40 228 28 200 36Z',GR)};
+const HF={
+ w:p(FACE,SK)+p('M119 164C107 142 103 122 110 102C122 62 156 42 200 42C244 42 278 62 290 102C297 122 293 142 281 164C280 134 258 110 204 84C146 108 120 134 119 164Z',WB)+p('M146 80C154 69 165 62 178 59','none','stroke="#8a7266" stroke-width="7"')+ck+eyA+mir(p('M155 137Q165 131 175 135','none','stroke-width="4"'))+p('M187 180H213C213 191 208 197 200 197C192 197 187 191 187 180Z','#c9524f','stroke-width="4"'),
+ man:ears+p(FACE,SK)+p('M117 152C106 88 142 44 200 42C262 42 294 88 283 152C277 142 274 128 273 112C250 112 180 110 150 92C146 104 136 114 128 118C127 131 123 143 117 152Z',MB)+p('M150 76C160 66 172 60 188 58','none','stroke="#7d7a77" stroke-width="7"')+ck+eyA+mir(p('M153 131Q165 125 177 130','none','stroke-width="5.500"'))+gl+sm,
+ gm:p(FACE,SK)+p('M112 128C112 74 150 48 200 48C250 48 288 74 288 128L262 118L234 109L202 104L168 107L138 117Z',GR,'stroke="none"')+p('M118 150C112 128 116 108 130 100C134 84 152 78 166 86C176 74 194 74 204 84C216 74 234 76 242 88C258 84 272 92 274 106C284 114 288 130 282 150C276 136 270 126 262 120C250 124 240 120 234 112C224 118 210 116 202 108C190 116 176 116 168 110C160 120 146 124 138 120C130 128 122 138 118 150Z',GR,'stroke="none"')+p('M282 150C276 136 270 126 262 120C250 124 240 120 234 112C224 118 210 116 202 108C190 116 176 116 168 110C160 120 146 124 138 120C130 128 122 138 118 150')+p('M148 60Q160 50 174 56M208 54Q222 48 236 58M124 92Q128 80 140 76M262 76Q274 82 276 94','none','stroke-width="3.5"')+ck+smE+wr+gl.replace(/r="20"/g,'r="21"')+sm,
+ gp:ears+p('M200 52C150 52 119 90 119 142C119 192 154 221 200 221C246 221 281 192 281 142C281 90 250 52 200 52Z',SK)+mir(p('M118 156C102 148 100 126 110 112C114 96 126 84 140 80C142 94 138 106 132 114C130 130 126 146 118 156Z',GR))+p('M178 66Q200 58 222 66','none','stroke-width="3"')+ck+smE+wr+mir(p('M151 136Q164 126 178 134','none',`stroke="${LN}" stroke-width="11"`)+p('M151 136Q164 126 178 134','none',`stroke="${GR}" stroke-width="5"`))+sm};
 const SH={
  '새캐릭터_남녀':[['서 있는 남자아이',stand(0),0],['앉은 남자아이 (정하신 그림)',boySit,44],['서 있는 여자아이',stand(1),0],['앉은 여자아이',girlSit,44]],
  '새캐릭터_자세1':[0,1].flatMap(g=>[['손 들기','raise'],['가리키기','point'],['책 읽기','read'],['가방 메기','bag']].map(q=>[q[0],stand(g,q[1]),0])),
- '새캐릭터_자세2':[0,1].flatMap(g=>[['달리기','run'],['걷기','walk'],['만세','cheer'],['의자에 앉기','chair']].map(q=>[q[0],stand(g,q[1]),0]))};
+ '새캐릭터_자세2':[0,1].flatMap(g=>[['달리기','run'],['걷기','walk'],['만세','cheer'],['의자에 앉기','chair']].map(q=>[q[0],stand(g,q[1]),0])),
+ '새캐릭터_표정':[0,1].flatMap(g=>[['웃음','',''],['놀람','','wow'],['슬픔','','sad'],['생각하기','think','think']].map(q=>[q[0],stand(g,q[1],q[2]),0])),
+ '새캐릭터_어른':[['여자 선생님',{kind:'w',top:'#7fa6a0',inn:'#fffdf7',pant:'#6d6a7c',shoe:'#8a6350'}],['남자 선생님',{kind:'man',top:'#8fa9c9',inn:'#fffdf7',tie:'#d9836f',pant:'#6f6257',shoe:'#5f4a40'}],['할머니',{kind:'gm',top:'#d79aa6',inn:'#fdf1dc',pant:'#8d7f9e',shoe:'#8a6350',long:1}],['할아버지',{kind:'gp',top:'#a9a06f',inn:'#fffdf7',pant:'#75695f',shoe:'#5f4a40'}]].map(q=>[q[0],adult(q[1]),-20])};
 (async()=>{const br=await chromium.launch(),pg=await br.newPage({viewport:{width:1600,height:700}});for(const k in SH){const N=SH[k];await pg.setContent(`<body style="margin:0"><svg viewBox="0 10 1080 ${450*Math.ceil(N.length/4)}" width="1600" style="display:block;background:#fff">${N.map((s,i)=>`<g transform="translate(${i%4*265-60} ${(i>>2)*445})"><g transform="translate(0 ${s[2]})">${s[1]}</g><text x="200" y="444" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#444">${s[0]}</text></g>`).join('')}</svg>`);
 await pg.locator('svg').screenshot({path:(process.argv[2]||'.')+'/'+k+'.png'})}await br.close()})()
