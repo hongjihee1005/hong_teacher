@@ -11,22 +11,45 @@ def art(pics, look):
     if r.returncode: raise SystemExit('\n'.join(x for x in r.stderr.split('\n') if 'Error' in x))
     return json.loads(r.stdout)
 
+def act(p, L):
+    """활동 하나 점검"""
+    k, t, e = p.get('kind'), p['t'], []; txt = lambda x: re.sub(r'<[^>]+>', '', x)
+    if p.get('w'): return e
+    if not k:
+        o = [x['k'] for x in p.get('options') or L['act2']['options']]
+        if len(set(o)) != len(o) or not set(p['a']) < set(o): e.append('활동 2 ' + t)
+        if p.get('one') and len(p['a']) != 1: e.append('답이 하나가 아님 ' + t)
+        return e
+    if k not in ('order', 'line', 'match', 'fill', 'spot', 'chart', 'weigh', 'poll', 'tale', 'clue'): return ['모르는 활동 ' + k]
+    if k == 'order' and (len(set(p['items'])) != len(p['items']) or not 3 <= len(p['items']) <= 6): e.append('차례 3~6개 ' + t)
+    if k in ('match', 'line'):
+        a = [r[1] for r in p['rows']]
+        if len(set(a) | set(p.get('extra', []))) != len(a) + len(p.get('extra', [])) or not 3 <= len(a) <= 6: e.append('짝 3~6개, 겹치지 않게 ' + t)
+    if k == 'fill':
+        a = [w for l in p['lines'] for w in re.findall(r'\{([^}]+)\}', l)]
+        if not 2 <= len(a) <= 6 or set(a) & set(p.get('extra', [])): e.append('빈칸 2~6개 ' + t)
+    if k == 'spot' and (not 3 <= len(p['hot']) <= 5 or any(not (0 < h[0] < 480 and 0 < h[1] < 270 and 14 <= h[2] <= 60) for h in p['hot'])): e.append('찾을 곳 ' + t)
+    if k == 'chart' and (any(not 0 <= q[1] < len(p['rows']) for q in p['qs']) or not 2 <= len(p['rows']) <= 9): e.append('그래프 ' + t)
+    if k == 'weigh' and not (2 <= len(p['opts']) <= 4 and 2 <= len(p['crit']) <= 4): e.append('표 크기 ' + t)
+    if k == 'poll' and not 2 <= len(p['opts']) <= 4: e.append('생각 2~4개 ' + t)
+    if k == 'tale' and any(len(s['o']) < 2 for s in p['steps']): e.append('고를 것 ' + t)
+    if k == 'clue' and (len(set(p['o'])) != len(p['o']) or not 3 <= len(p['o']) <= 4 or not 3 <= len(p['clues']) <= 5 or any(p['o'][0] in txt(c) for c in p['clues'])): e.append('실마리 ' + t)
+    return e
+
 def check(k, L):
     bad = []
-    pk = set(L.get('pics', {})); used = set()
-    for c in L['intro']['cards'] + L['explore']['cards'] + L['act1']['items']:
+    pk = set(L.get('pics', {})); used = set(); A1 = L['act1']; P = A1.get('problems', []) + L['act2']['problems']
+    for c in L['intro']['cards'] + L['explore']['cards'] + A1.get('items', []):
         if c.get('p'): used.add(c['p'])
-    used |= {p['ph'] for p in L['act2']['problems'] if p.get('ph')}
+    for p in P: used |= {x for x in [p.get('ph'), p.get('sc')] + [r[2] for r in p.get('rows', []) if p.get('kind') == 'match' and len(r) > 2] + [t.get('p') for t in p.get('steps', [])] if x}
     if used - pk: bad.append(f'그림 없음 {used - pk}')
     if pk - used: bad.append(f'안 쓰는 그림 {pk - used}')
-    bins = {b['k'] for b in L['act1']['bins']}
-    for i in L['act1']['items']:
-        if i['k'] not in bins: bad.append('활동 1 답 ' + i['x'])
-    if {i['k'] for i in L['act1']['items']} != bins: bad.append('한 번도 안 나오는 상자')
-    for p in L['act2']['problems']:
-        if p.get('w'): continue
-        o = [x['k'] for x in p.get('options') or L['act2']['options']]
-        if len(set(o)) != len(o) or not set(p['a']) < set(o): bad.append('활동 2 ' + p['t'])
+    if 'items' in A1:
+        bins = {b['k'] for b in A1['bins']}
+        for i in A1['items']:
+            if i['k'] not in bins: bad.append('활동 1 답 ' + i['x'])
+        if {i['k'] for i in A1['items']} != bins: bad.append('한 번도 안 나오는 상자')
+    for p in P: bad += act(p, L)
     for q in L['quiz']:
         if len(set(q['o'])) != 4 or not 0 <= q['a'] < 4: bad.append('확인 문제 ' + q['q'])
     if len(L['plan']) != 5 or sum(int(re.search(r'(\d+)분$', x).group(1)) for x in L['plan']) != 40 * L.get('hours', 1): bad.append('시간 합')
@@ -34,7 +57,7 @@ def check(k, L):
     if bad: raise SystemExit(f'[문제] {k}: ' + ' / '.join(bad))
 
 def main(a, FILES=FILES, OUT=D):          # 5학년(grade5/social/_build)도 이 틀을 함께 씀
-    tpl = open(D + '/tpl.html', encoding='utf-8').read(); only = [x for x in a if x != 'check']
+    rd = lambda f: open(D + '/' + f, encoding='utf-8').read(); tpl = rd('tpl.html').replace('/*@CSS@*/', rd('act.css')).replace('/*@ACT@*/', rd('act.js')); only = [x for x in a if x != 'check']
     for f in FILES:
         sem = re.match(r'lessons(\d)_', f).group(1)
         for k, L in importlib.import_module(f).LESSONS.items():
