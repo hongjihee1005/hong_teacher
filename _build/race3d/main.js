@@ -1,25 +1,26 @@
 /* 연산 자동차 경주 — 경주 진행과 화면 */
 (function () {
   'use strict';
-  var $ = function (i) { return document.getElementById(i) }, app = $('app'), KEY = 'hj-race-v1', DB = { g: 3, u: {}, pace: 'm', riv: 'm', track: 'beach', kind: 'sport', col: 0, star: 0, best: {} };
+  var $ = function (i) { return document.getElementById(i) }, app = $('app'), KEY = 'hj-race-v1', DB = { g: 3, u: {}, pace: 'm', lv: 'x', riv: 'm', track: 'beach', kind: 'sport', col: 0, star: 0, best: {} };
   try { Object.assign(DB, JSON.parse(localStorage.getItem(KEY) || '{}')) } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)) } catch (e) {} }
   var h = /^#g([3-6])$/.exec(location.hash); if (h) DB.g = +h[1];
   var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   var COL = [['#D8342A', '빨강'], ['#1F6FC4', '파랑'], ['#F2B01E', '노랑'], ['#1E9A6B', '초록'], ['#7B4BC0', '보라', 5], ['#F07FA8', '분홍', 5]], KIND = [['sport', '경주차', 0], ['mini', '꼬마차', 3], ['truck', '짐차', 9]];
+  var LVL = [['b', '기본'], ['x', '섞어서'], ['h', '조금 어렵게']];
   var PACE = [['l', '넉넉히', 1.5], ['m', '보통', 1], ['s', '빠르게', .72]], RIV = [['e', '느긋하게', [.98, .92, .86]], ['m', '보통', [1.1, 1.03, .95]], ['h', '빠르게', [1.32, 1.2, 1.08]], ['g', '내 기록']];
   var TRK = [['beach', '바닷가'], ['snow', '눈 덮인 산'], ['city', '밤 도시']];
   var STAR = function (on) { return '<svg viewBox="0 0 24 24" class="' + (on ? '' : 'off') + '" aria-hidden="true"><path fill="#F2A71B" d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.4 7.1L12 17.7l-6.4 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>' };
   function fit(e) { e.style.fontSize = ''; var k = 0, f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && k++ < 12) e.style.fontSize = (f *= .94) + 'px' }   // 긴 식은 칸에 맞게
   function unit() { var L = RQ.units[DB.g]; return L.filter(function (u) { return u.id === DB.u[DB.g] })[0] || L[0] }
-  function rkey() { return DB.g + '-' + unit().id + '-' + DB.pace }
+  function rkey() { return DB.g + '-' + unit().id + '-' + DB.pace + (DB.lv === 'b' ? '' : '-' + DB.lv) }
   function tm(s) { var m = Math.floor(s / 60); return (m ? m + '분 ' : '') + (s - m * 60).toFixed(1) + '초' }
   function btns(el, L, cur, f) { el.innerHTML = L.map(function (q) { return '<button type="button" data-v="' + q[0] + '" aria-pressed="' + (String(q[0]) === String(cur)) + '">' + q[1] + '</button>' }).join(''); el.onclick = function (e) { var b = e.target.closest('[data-v]'); if (b) f(b.dataset.v) } }
   function draw() {
     var u = unit(), b = DB.best[rkey()];
     btns($('gr'), [3, 4, 5, 6].map(function (g) { return [g, g + '학년'] }), DB.g, function (v) { DB.g = +v; save(); draw() });
     btns($('un'), RQ.units[DB.g].map(function (q) { return [q.id, '<small>' + (q.sem ? q.sem.replace(/(\d)학기 (\d)단원/g, '$1-$2').split(' ')[0] : '') + '</small>' + q.nm] }), u.id, function (v) { DB.u[DB.g] = v; save(); draw() });
-    btns($('trk'), TRK, DB.track, function (v) { DB.track = v; save(); draw(); RW.build(500, v) }); btns($('pace'), PACE, DB.pace, function (v) { DB.pace = v; save(); draw() }); btns($('riv'), RIV, DB.riv, function (v) { DB.riv = v; save(); draw() });
+    btns($('trk'), TRK, DB.track, function (v) { DB.track = v; save(); draw(); RW.build(500, v) }); btns($('lvl'), LVL, DB.lv, function (v) { DB.lv = v; save(); draw() }); btns($('pace'), PACE, DB.pace, function (v) { DB.pace = v; save(); draw() }); btns($('riv'), RIV, DB.riv, function (v) { DB.riv = v; save(); draw() });
     $('rec').textContent = b ? '이 단원 최고 기록 ' + tm(b.t) : DB.riv === 'g' ? '아직 기록이 없어서 처음에는 혼자 달려요' : '문제 ' + plan(u).n + '개, 약 ' + Math.max(1, Math.round(plan(u).t * 1.05 / 60)) + '분';
     $('kinds').innerHTML = KIND.map(function (k) { return '<button type="button" data-k="' + k[0] + '" aria-pressed="' + (k[0] === DB.kind) + '"' + (DB.star < k[2] ? ' aria-disabled="true"' : '') + '>' + k[1] + '</button>' }).join('');
     $('cols').innerHTML = COL.map(function (c, i) { return DB.star < (c[2] || 0) ? '' : '<button type="button" data-c="' + i + '" style="--c:' + c[0] + '" aria-label="' + c[1] + '" aria-pressed="' + (i === DB.col) + '"></button>' }).join('');
@@ -30,10 +31,10 @@
 
   /* ── 경주 ── */
   var CR = 32, me, S = null, HB = null, paused = false;
-  function plan(u) { var p = PACE.filter(function (q) { return q[0] === DB.pace })[0][2], t = u.k.reduce(function (a, k) { return a + RQ.SEC[k] }, 0) / u.k.length * p; t = Math.max(5.5, t); var n = Math.max(5, Math.min(10, Math.round(105 / t))); return { n: n, q: t, t: n * (t + 2.6) + 6 } }
+  function plan(u) { var p = PACE.filter(function (q) { return q[0] === DB.pace })[0][2], t = u.k.reduce(function (a, k) { return a + RQ.SEC[k] }, 0) / u.k.length * p * (1 + (RQ.HT - 1) * RQ.LVN[DB.lv]); t = Math.max(5.5, t); var n = Math.max(5, Math.min(10, Math.round(105 / t))); return { n: n, q: t, t: n * (t + 2.6) + 6 } }
   function mkMe() { if (me) RW.remove(me); me = RW.car(DB.kind, COL[DB.col][0]) }
   function start() {
-    RS.on(); var u = unit(), pl = plan(u), qs = RQ.make(u.k, pl.n, Math.random), sum = qs.reduce(function (a, q) { return a + q.sec }, 0), s = 70, gs = [];
+    RS.on(); var u = unit(), pl = plan(u), qs = RQ.make(u.k, pl.n, Math.random, DB.lv), sum = qs.reduce(function (a, q) { return a + q.sec }, 0), s = 70, gs = [];
     if (S) S.cars.forEach(function (c) { if (c !== S.me) RW.remove(c.o) });
     qs.forEach(function (q) { s += CR * (pl.n * pl.q * (.5 / pl.n + .5 * q.sec / sum) + 2.6); gs.push(s) });
     var len = s + 150; RW.build(len, DB.track);
@@ -47,7 +48,7 @@
   }
   function nextQ() {
     S.i++; var q = S.qs[S.i]; $('qb').className = 'qb'; if (!q) { $('qb').hidden = true; $('bst').disabled = true; return }
-    $('qb').hidden = false; $('ask').textContent = RQ.ask(q); $('q').innerHTML = RQ.html(q); fit($('q'));
+    $('qb').hidden = false; $('ask').innerHTML = (q.hard ? '<b>조금 어려운 문제</b> ' : '') + RQ.ask(q); $('q').innerHTML = RQ.html(q); fit($('q'));
     var lg = [0, 1, 2].some(function (k) { return RQ.optParts(q, k)[0].length > 7 }); $('an').innerHTML = [0, 1, 2].map(function (k) { return '<button type="button" data-l="' + (k - 1) + '"' + (lg ? ' class="lg"' : '') + ' aria-label="' + ['왼쪽', '가운데', '오른쪽'][k] + ' 문">' + RQ.optHtml(q, k) + '</button>' }).join('');
     S.asked = true; $('bst').disabled = false; lane(S.me.lane); S.gate = RW.gate(S.gs[S.i], [0, 1, 2].map(function (k) { return RQ.optParts(q, k) })); S.gate.scale.y = .01;
   }
@@ -111,7 +112,7 @@
   function paint() {
     var n = S.qs.length, q = S.rv[0], nm = S.cars.length < 2 ? '도착!' : S.cars[1].ghost ? (S.rank === 1 ? '지난 기록을 이겼어요' : '지난 기록이 조금 빨랐어요') : S.rank + '등으로 도착!';
     $('rbx').innerHTML = '<h2>' + nm + '</h2><div class="st" role="img" aria-label="별 ' + S.star + '개">' + [1, 2, 3].map(function (k) { return STAR(k <= S.star) }).join('') + '</div><div class="tb"><div><b>' + tm(S.me.fin) + '</b>걸린 시간</div><div><b>' + S.right + ' / ' + n + '</b>맞힌 문제</div></div>' + (S.txt ? '<p class="nt">' + S.txt + '</p>' : '') +
-      (q ? '<div class="rv"><p>틀린 문제 다시 풀기' + (S.rv.length > 1 ? ' (' + S.rv.length + '개 남음)' : '') + '</p><div class="q">' + RQ.html(q) + '</div><div class="an">' + [0, 1, 2].map(function (k) { return '<button type="button" data-r="' + k + '"' + (RQ.optParts(q, k)[0].length > 7 ? ' class="lg"' : '') + '>' + RQ.optHtml(q, k) + '</button>' }).join('') + '</div></div>' : S.wrong.length ? '<div class="rv"><p>틀린 문제를 모두 다시 풀었어요</p></div>' : '') +
+      (q ? '<div class="rv"><p>틀린 문제 다시 풀기' + (S.rv.length > 1 ? ' (' + S.rv.length + '개 남음)' : '') + '</p>' + (RQ.ask(q) ? '<p class="ask">' + RQ.ask(q) + '</p>' : '') + '<div class="q">' + RQ.html(q) + '</div><div class="an">' + [0, 1, 2].map(function (k) { return '<button type="button" data-r="' + k + '"' + (RQ.optParts(q, k)[0].length > 7 ? ' class="lg"' : '') + '>' + RQ.optHtml(q, k) + '</button>' }).join('') + '</div></div>' : S.wrong.length ? '<div class="rv"><p>틀린 문제를 모두 다시 풀었어요</p></div>' : '') +
       '<button type="button" class="go" data-a="again">한 번 더 달리기</button><button type="button" class="lk2" data-a="home">단원 고르기</button>';
     var Q = $('rbx').querySelector('.q'); if (Q) setTimeout(function () { fit(Q) }, 0);
   }
