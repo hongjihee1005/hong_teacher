@@ -1,5 +1,5 @@
 """역할놀이 카드 project/changche/role.html + role/<학년>.json — 상황·역할 둘·지켜보는 사람·이야기 나누기 카드(A4 한 장)와 TV로 하는 화면.
-원본 role/(page.html·role.css·role.js·role.txt 역할과 말 — 손으로 씀), 상황 글·그림·답은 차시 자료에서. python3 build_role.py check 로 점검."""
+원본 role/(page.html·role.css·role.js·role.txt 역할과 말 — 손으로 씀), 상황 글·그림·답은 차시 자료에서. 역할마다 쓰는 종이 인형은 build_doll.py. python3 build_role.py check 로 점검."""
 import json, re, sys
 import build_play, merge
 from build_bell import OFF, OUT, rd
