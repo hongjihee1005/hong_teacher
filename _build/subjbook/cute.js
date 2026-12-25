@@ -112,7 +112,7 @@ function person(who,arg,flo){const W=dress(who),O=W[5]||{},[pf,...acc]=String(ar
  /* 손에 든 것 */
  const itN=acc.find(a=>a.startsWith('='));let it=null,L=Q.l||Q.b||'down',R=Q.r||Q.b||'down',grp='';
  if(pose==='sit'||pose==='kneel')L=R=floor?'lap':'knee';if(pose==='hold'&&!itN)L=R=has('bag')?'strap':'clasp';if(pose==='stand'&&has('bag')||pose==='walk'&&has('bag'))L=R='strap';
- if(itN){const [n,v]=itN.slice(1).split('_'),d=PROP[n];if(!d)throw new Error('손에 들 것 없음: '+n);const b=d.b||[40,40],ph=pose==='call',one=pose==='call'||pose==='give'||/^(pencil|syringe|brush|spoon|flower|magnifier|flashlight|umbrella|coin|vaccine)$/.test(n)&&!['belly','cold'].includes(pose),um=n==='umbrella',M=um?66:ph?21:pose==='give'?24:one?30:32,z=Math.min((d.h||1)*1.15,M/Math.max(b[0],b[1]*.86)/(baby?1.4:1),one?9:88*K/b[1])*(um&&baby?.6:1);
+ if(itN){const [n,v]=itN.slice(1).split('_'),d=PROP[n];if(!d)throw new Error('손에 들 것 없음: '+n);const b=d.b||[40,40],ph=pose==='call',one=pose==='call'||pose==='give'||/^(pencil|syringe|brush|spoon|flower|magnifier|flashlight|umbrella|coin|vaccine|manse)$/.test(n)&&!['belly','cold'].includes(pose),um=n==='umbrella',M=um?66:n==='manse'?46:ph?21:pose==='give'?24:one?30:32,z=Math.min((d.h||1)*1.15,M/Math.max(b[0],b[1]*.86)/(baby?1.4:1),one?9:88*K/b[1])*(um&&baby?.6:1);
   const w=b[0]*z/K/2,h=b[1]*z/K;if(one){L='down';R=pose==='call'?'call':pose==='give'?'give':'lift';const [x,y]=pose==='call'?[318,212]:pose==='give'?[326+Math.max(0,w-34),232]:[326,n==='flashlight'||n==='coin'?214:226],o={magnifier:[-8,-6],umbrella:[0,82-h/2]}[n]||[0,0];it=[...bm(x+o[0],y+o[1]),z,d.f(v||'')]}
   else{const x=Math.max(34,Math.min(60,w+2));L=R='hold';grp=200+x-1;it=[...bm(200,Math.max(318,270+h/2)),z,d.f(v||'')]}}
  if(has('cane'))R='cane';A.rope=()=>({t:A.tube('M256 239C274 246 264 214 250 206'),s:A.sU,o:''});A.cane=()=>({t:A.fwd('M250 255C258 276 270 284 284 288').t,s:A.sD,f:two('M286 280L300 '+(F-4),'#fff',12,6)+cs('M297 '+(F-30)+'L300 '+(F-4),'#e77a6e',6)+A.fist(286,286)});
@@ -190,5 +190,5 @@ const stick=b=>ring(b.replace(/<!--pp-->[\s\S]*?<!--\/pp-->/g,''),S0,2.4)+b;
 const CHAIR=['classroom','classroomb','hospital','office','kitchen','shop','bedroom'];
 const SITS={gift:0,apple:2,book:-4,can:0,candy:-2,snack:0,egg:1,bread:0,milk:0,rice:2,medicine:0,water:0,scissors:1,robot:0,cam:-6,plug:8,coin:0,hat:-1,icecream:4,veggie:0,scale:0,photo:3,flower:0,bag:0,umbrella:1,pencil:21,banana:8,tapem:2},ROOMS=['home','classroom','bedroom','hall','hallway','office','hospital','shop','town','crowd','rain'];
 const setY=(bg,o,d,one)=>o.y===null&&ROOMS.includes(bg)&&o.n in SITS?Math.max(d.y??236,232-SITS[o.n]*one*o.s):null;
-const onDesk=(bg,o,s)=>o.y===null&&['computer','tv'].includes(o.n)&&['home','classroom','bedroom','office'].includes(bg);
+const onDesk=(bg,o,s)=>o.y===null&&['computer','tv','lampd'].includes(o.n)&&['home','classroom','bedroom','office'].includes(bg);
 const DESK=()=>e(0,1,66,4,'#000','opacity=".10"')+r(-56,-46,7,46,1,'#7C8798')+r(49,-46,7,46,1,'#7C8798')+r(-52,-46,104,12,2,'#C99E66')+r(-66,-57,132,11,3,'#DDB57E');
