@@ -20,7 +20,7 @@ ITEMS = [
     ('수학 문화관', '🏛️', '온라인 수학 문화관 3D', '걸어 다니며 보는 수학 전시관 16곳 · 미션과 도장, 게임 12개', 'https://claude.ai/artifact/25FbQJsxryXbdz8gdWBR47'),
     ('수학 문화관', '🖼️', '온라인 수학 문화관 (평면)', '같은 전시관 16곳과 게임 12개 · 3D가 느린 기기에서', 'https://claude.ai/artifact/FNdUc6z8D6LyXh7Z2znRBY'),
     ('사회 활동 자료', '🗺️', '초등 사회 활동 마흔여덟 가지', '3~6학년 사회 활동 48개 · 학년과 수업 형태로 골라 보기', 'https://claude.ai/artifact/Fxoj5gwymDu6LyTatZPojC'),
-    ('교과 활동 자료', '🎮', '3D 게임 모음', '1~6학년 3D 게임 66가지 · 수학·과학·국어·한자·영어·사회·역사·안전·음악과 방탈출 31방', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
+    ('교과 활동 자료', '🎮', '3D 게임 모음', '1~6학년 3D 게임 70가지 · 수학·과학·국어·한자·영어·사회·역사·안전·음악과 방탈출 31방', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
     ('교과 활동 자료', '📖', '교과 책 만들기', '1~6학년 국어·사회·수학·과학·영어·통합 178단원 · 배운 낱말로 만드는 작은 책', 'https://claude.ai/artifact/SQe6v1nDN5z6ibTMiMUaT5'),
     ('독서골든벨 화면', '📺', '골든벨 진행판', '대회 화면 · 문제 고르기, 제한 시간, 정답 공개, 남은 학생 수', 'https://claude.ai/artifact/KFFsZEwa12mFHSdD5usMpZ'),
     ('독서골든벨 화면', '🎲', '골든벨 문제 뽑기', '한 문제씩 무작위로 크게 · 새 문제 만들기 (공개 링크)', 'https://claude.ai/artifact/Y9PdXbMiS1RtqjSPvgsVtU'),
