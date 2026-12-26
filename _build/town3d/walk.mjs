@@ -30,7 +30,7 @@ const st = () => p.evaluate(() => {
   return { m: TW.mode(), busy: TW.busy(), q: q && { s: q.s, b: q.b, r: q.r, o: q.o, a: q.a }, K: K && { st: K.st, t: K.t, ok: K.ok, C: K.C, W: K.W, G: K.G }, has: [...n.querySelectorAll('[data-a]')].map(x => x.dataset.a), over: n.scrollWidth > n.clientWidth + 1, sc: n.scrollHeight - n.clientHeight }
 });
 const say = async t => { await p.evaluate(t => { window.SAY = t }, t); await a('mic'); await p.waitForTimeout(110) };
-await shot('home'); await a('d', 0);
+await shot('home'); await a('d', +(process.env.DAY || 0));
 if (md === 'speak') { await p.waitForTimeout(150); await shot('mic'); await a(self ? 's' : 'c') }
 const T0 = Date.now();
 async function speak(s) {
@@ -38,7 +38,7 @@ async function speak(s) {
   if (self) { if (made === 1) await shot('self'); await a('mic'); await p.waitForTimeout(350); await a('mic'); await p.waitForSelector('[data-a=my]', { timeout: 5000 }); if (made < 3) await shot('self-rec'); await a('my'); await a('ex'); return a('go') }
   if (made === 1) { await shot('order'); await say(''); await shot('silent'); await say(orderOf(s.q.o.find(x => x !== s.q.b))); await shot('wrong-tray') }
   if (made === 2) { for (let i = 0; i < 3; i++) await say('banana ' + K.t.split(' ').pop()); await shot('three'); return a('sk') }
-  if (made === 4) { await say(K.t.split(' ').slice(1).join(' ')); await shot('part') }
+  if (made === 4) { await say(K.t.split(' ').slice(0, 1).join(' ')); await shot('part') }
   await say(K.t.toLowerCase()); if (made < 4) await shot('ok'); await a('go')
 }
 async function write(K) {
@@ -69,7 +69,7 @@ try {
     await p.waitForTimeout(80); if (s.busy) continue;
     if (s.m === 'ask' && s.has.includes('go')) await a('go');
     else if (s.m === 'walk') { await p.evaluate(x => TW.goShop(x), s.q.s); await p.waitForTimeout(200) }
-    else if (s.m === 'bring' && s.has.includes('nx')) await a('nx');
+    else if (s.m === 'bring' && s.has.includes('nx')) { if (!O.alt) { O.alt = 1; await a('alt'); await p.waitForTimeout(80); await shot('alt'); const z = await st(); if (z.sc > 2) O.add('이렇게도 세로 ' + z.sc); await a('v', 1); await a('bk') } await a('nx') }
     else if (md === 'listen') { if (s.m === 'pick') await a('p', s.q.o.indexOf(s.q.b)); if (s.m === 'talk' && s.has.includes('p')) await a('p', s.q.a.indexOf(s.q.r)) }
     else if (['pick', 'talk'].includes(s.m) && s.K && s.has.includes('ex')) { if (s.K.ok) await a('go'); else { made++; await (md === 'speak' ? speak(s) : write(s.K)) } }
   }
