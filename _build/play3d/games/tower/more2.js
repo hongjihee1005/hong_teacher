@@ -1,5 +1,4 @@
 /* ===== 활동 더하기 2(2026-12-25): 승강기 운전(10층씩·1층씩) · 짝꿍 창문(모아서 10) ===== */
-  K.more = [['승강기 운전', lift], ['짝꿍 창문', pair]];
   function best(a, b) { var d = Math.abs(b - a), t = d / 10 | 0, u = d % 10; return Math.min(t + u, t + 1 + 10 - u) }
   function lift() {
     crane.visible = true; var F = .5, G = K.enter({ hide: [tower, crane], orbit: false, cam: { at: [0, 4, 0], w: 9, h: 8.6, az: .25, pol: 1.42 }, tick: tick, key: function (e) { var d = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); go(d) } } }), X = K.xs = { r: 0, f: 1, n: 0, x: 0, go: go, best: best }, car = K.grp(K.rbox(1.5, F * 1.9, 1.5, .08, M('#FFC928')), K.box(1.1, F * 1.3, 1.52, K.mat('#BFE6F5', { roughness: .1 }), 0, .04, 0)), a = null, fl = K.grp(), y = 1;

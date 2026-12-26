@@ -1,0 +1,43 @@
+/* ===== 수준 정비(2026-12-26): 식의 답 고르기 대신 조건을 따져 짜 맞추기 ===== */
+  /* 남김없이 쌓기: 블록을 모두 써서 층마다 꼭 맞게. 앞에서부터 큰 것만 채우면 막히게 골랐음 */
+  var PK = [{ w: 10, b: [5, 3, 2, 6, 4] }, { w: 10, b: [7, 6, 5, 4, 3, 3, 2] }, { w: 10, b: [8, 6, 4, 4, 3, 3, 1, 1] }, { w: 12, b: [9, 7, 6, 5, 4, 3, 2] }, { w: 15, b: [9, 8, 7, 6, 5, 4, 3, 3] }, { w: 20, b: [13, 12, 9, 8, 7, 5, 4, 2] }],
+    TW = [{ b: [1, 2, 3] }, { b: [2, 3, 4] }, { b: [1, 3, 4, 6] }, { b: [2, 4, 8] }, { b: [3, 5, 6, 8] }, { b: [1, 2, 3, 4, 5, 7] }], WY = [[7, 2], [10, 2], [6, 3], [8, 3], [10, 3]];
+  function sum(a) { return a.reduce(function (p, q) { return p + q }, 0) }
+  function split2(b) { var s = sum(b), i, m; if (s % 2) return null; for (m = 1; m < 1 << b.length; m++) { var a = b.filter(function (_, i) { return m >> i & 1 }); if (sum(a) * 2 === s) return a } return null }
+  /* T를 k개로 나누는 모든 방법(차례는 보지 않음) */
+  function partsOf(T, k, mn) { mn = mn || 1; if (k === 1) return T >= mn ? [[T]] : []; var o = [], i; for (i = mn; i * k <= T; i++) partsOf(T - i, k - 1, i).forEach(function (r) { o.push([i].concat(r)) }); return o }
+  function stage(h) { var t = innerWidth < innerHeight; return { hide: [tower, crane], orbit: false, cam: { at: [0, h / 2 + .2, 0], w: t ? 9.6 : 12.4, h: h + 1.6, az: 0, pol: 1.46 } } }
+  /* 층에 블록 올리기 판: L 층 수, w 층의 폭(0이면 자유) */
+  function rows(G, X, L, w, b, s) {
+    var g = K.grp(), y = function (r) { return .62 + FH / 2 + r * (FH + .16) }, x0 = -(w || X.mx) * s / 2, i; G.add(g); X.pl = b.map(function () { return -1 }); X.row = 0; X.y = y;
+    for (i = 0; i < L; i++) { var f = K.rbox((w || X.mx) * s + .34, FH + .1, 2.1, .06, K.mat('#4A4470', { transparent: true, opacity: .82 }), 0, y(i), -.55); f.castShadow = false; f.userData.k = 'r'; f.r = i; g.add(f); X.f = X.f || []; X.f[i] = f }
+    X.m = b.map(function (n, i) { var o = block(n, s, C[i % 6], n); o.userData.k = 'b'; o.i = i; o.visible = false; G.add(o); return o });
+    X.draw = function () { for (var r = 0; r < L; r++) { var x = x0; X.pl.forEach(function (q, i) { if (q !== r) return; }); X.ord.filter(function (i) { return X.pl[i] === r }).forEach(function (i) { X.m[i].visible = true; X.m[i].position.set(x + b[i] * s / 2, y(r), .1); x += b[i] * s }); X.f[r].material = K.mat(r === X.row ? '#6C62A8' : '#4A4470', { transparent: true, opacity: .82 }) } X.pl.forEach(function (q, i) { if (q < 0) X.m[i].visible = false }) };
+    X.len = function (r) { return sum(b.filter(function (_, i) { return X.pl[i] === r })) }; X.ord = [];
+    X.put = function (i) { if (X.d) return; if (X.pl[i] >= 0) { X.pl[i] = -1; X.ord = X.ord.filter(function (q) { return q !== i }); K.snd.tap() } else { if (w && X.len(X.row) + b[i] > w) { K.snd.no(); K.tell(w - X.len(X.row) + '칸 남았어요. ' + b[i] + '칸 블록은 들어가지 않아요', 'bad', 2200); return } X.pl[i] = X.row; X.ord.push(i); K.snd.put(); if (w && X.len(X.row) === w) for (var r = 0; r < L; r++) if (X.len(r) < w) { X.row = r; break } } X.draw(); X.ui() };
+    X.pick = function (r) { if (X.d) return; X.row = r; K.snd.tap(); X.draw(); X.ui() }
+  }
+  function tapRow(X) { return function () { var h = K.hit(X.m.filter(function (m) { return m.visible }).concat(X.f)); if (!h) return; h.top.userData.k === 'b' ? X.put(h.top.i) : X.pick(h.top.r) } }
+  function bbtn(b, X) { return b.map(function (n, i) { return ['<b style="--c:' + C[i % 6] + '">' + n + '</b>', function () { X.put(i) }, 'nb' + (X.pl[i] >= 0 ? ' used' : '')] }) }
+  function pack() {
+    crane.visible = true; var X = K.xs = { r: 0, bad: 0 }, G = K.enter(Object.assign(stage(5), { tap: function () { tapRow(X)() } })); next();
+    function next() { K.clear(G); X.f = []; X.d = 0; var q = PK[X.r], L = sum(q.b) / q.w; X.q = q; X.L = L; K.cam(stage(L * 1.66).cam); rows(G, X, L, q.w, q.b, W10 / q.w); X.ui = ui; X.draw(); ui() }
+    function ui() { var q = X.q, left = X.pl.filter(function (p) { return p < 0 }).length, full = X.pl.every(function (p) { return p >= 0 }); if (full) { win1(); return } K.px('블록을 모두 써서 ' + ['', '', '두', '세', '네'][X.L] + ' 층을 꼭 맞게 쌓아요 <em>' + (X.r + 1) + '/6</em>', '한 층은 ' + q.w + '칸, 지금 층은 ' + (q.w - X.len(X.row)) + '칸 남았어요. 놓은 블록을 누르면 빠져요', bbtn(q.b, X).concat([['모두 빼기', function () { X.bad++; K.snd.tap(); X.pl = X.pl.map(function () { return -1 }); X.ord = []; X.row = 0; X.draw(); ui() }]])); if (left && q.b.every(function (n, i) { return X.pl[i] >= 0 || fl().every(function (f) { return f < n }) })) K.tell('더 넣을 자리가 없어요. 몇 개를 빼고 짝을 바꿔 봐요', '', 3200) }
+    function fl() { var a = []; for (var r = 0; r < X.L; r++) a.push(X.q.w - X.len(r)); return a }
+    function win1() { X.d = 1; K.snd.ok(); K.burst(V(0, X.L * 1.6, 1), C, 30, { v: 4 }); var t = []; for (var r = 0; r < X.L; r++) t.push(X.q.b.filter(function (_, i) { return X.pl[i] === r }).join(' + ')); K.px('남김없이 쌓았어요!', '층마다 ' + X.q.w + '칸이에요. ' + t.join(', '), [[X.r < 5 ? '이어서' : '결과 보기', function () { K.snd.tap(); if (++X.r < 6) next(); else K.fin(db, 'pk', X.bad < 3 ? 3 : X.bad < 7 ? 2 : 1, '블록을 잘 짜 맞추었어요', '<p>짝이 하나뿐인 큰 블록부터 자리를 정하면 쉬워요.</p>', pack) }, 'go']]) }
+  }
+  /* 모든 방법 찾기: 빠짐없이, 겹치지 않게 */
+  function ways() {
+    crane.visible = true; var X = K.xs = { r: 0, bad: 0, add: add, none: none }, G = K.enter(stage(8)); next();
+    function next() { K.clear(G); var q = WY[X.r]; X.T = q[0]; X.k = q[1]; X.all = partsOf(X.T, X.k); X.got = []; X.c = []; X.d = 0; K.cam(stage(Math.max(5, X.all.length * 1.6)).cam); ui() }
+    function ui(s) { K.px(X.T + '칸을 블록 ' + X.k + '개로 만드는 방법을 모두 찾아요 <em>' + (X.r + 1) + '/5</em>', s || (X.c.length ? '고른 블록: ' + X.c.join(', ') : '찾은 방법 ' + X.got.length + '가지. 차례만 바꾼 것은 같은 방법이에요'), Array.from({ length: X.T - X.k + 1 }, function (_, i) { return ['<b style="--c:' + C[i % 6] + '">' + (i + 1) + '</b>', function () { add(i + 1) }, 'nb'] }).concat([['지우기', function () { X.c = []; K.snd.tap(); ui() }], ['더 없어요', none, 'go']])) }
+    function add(n) { if (X.d) return; X.c.push(n); K.snd.tap(); if (X.c.length < X.k) { ui(); return } var c = X.c.slice().sort(function (a, b) { return a - b }), s = sum(c); X.c = []; if (s !== X.T) { K.snd.no(); ui(c.join(' + ') + ' = ' + s + '이에요. ' + X.T + '칸이 아니에요'); return } if (X.got.some(function (g) { return g.join() === c.join() })) { K.snd.no(); ui(c.join(' + ') + ', 이미 찾은 방법이에요'); return } X.got.push(c); K.snd.put(); var r = X.got.length - 1, x = -X.T * .375, g = K.grp(); c.forEach(function (n) { var b = block(n, .75, C[(n - 1) % 6], n); b.position.x = x + n * .375; x += n * .75; g.add(b) }); G.add(g); K.tw(.35, function (t) { g.position.y = .6 + FH / 2 + r * FH + (1 - t) * 4 }, 'i'); ui() }
+    function none() { if (X.d) return; if (X.got.length < X.all.length) { X.bad++; K.snd.no(); K.tell('아직 못 찾은 방법이 있어요. 가장 작은 블록을 1부터 차례로 바꿔 봐요', 'bad', 3600); return } X.d = 1; K.snd.ok(); K.burst(V(0, 4, 1), C, 30, { v: 4 }); K.px('모두 ' + X.all.length + '가지예요!', X.all.map(function (a) { return a.join('+') }).join(', '), [[X.r < 4 ? '이어서' : '결과 보기', function () { K.snd.tap(); if (++X.r < 5) next(); else K.fin(db, 'wy', X.bad < 2 ? 3 : X.bad < 5 ? 2 : 1, '빠짐없이 찾았어요', '<p>작은 수부터 차례로 바꾸어 보면 빠뜨리지 않아요.</p>', ways) }, 'go']]) }
+  }
+  /* 두 층을 같게: 될 때도 있고 안 될 때도 있음 */
+  function twin() {
+    crane.visible = true; var X = K.xs = { r: 0, s: 0, say: say }, G = K.enter(Object.assign(stage(4), { tap: function () { tapRow(X)() } })); next();
+    function next() { K.clear(G); X.f = []; X.d = 0; X.w = 0; var b = X.b = TW[X.r].b; X.ok = split2(b); X.mx = sum(b); rows(G, X, 2, 0, b, Math.min(.8, 9 / X.mx)); X.ui = ui; X.draw(); ui() }
+    function ui() { K.px('블록을 모두 써서 두 층의 길이를 똑같게 할 수 있을까요? <em>' + (X.r + 1) + '/6</em>', '아래층 ' + X.len(0) + '칸, 위층 ' + X.len(1) + '칸. 층을 누르고 블록을 골라요', bbtn(X.b, X).concat([[X.row ? '아래층에 놓기' : '위층에 놓기', function () { X.pick(1 - X.row) }], ['똑같아요', function () { say(1) }, 'go'], ['만들 수 없어요', function () { say(0) }, 'go']])) }
+    function say(y) { if (X.d) return; if (y) { if (X.pl.some(function (p) { return p < 0 })) { K.snd.no(); K.tell('아직 쓰지 않은 블록이 있어요', 'bad'); return } if (X.len(0) !== X.len(1)) { X.w = 1; K.snd.no(); K.tell('두 층의 길이가 달라요', 'bad'); return } } else if (X.ok) { X.w = 1; K.snd.no(); K.tell('만들 수 있어요. 모두 더한 길이의 반은 몇 칸일까요?', 'bad', 3400); return } X.d = 1; if (!X.w) X.s++; K.snd.ok(); var s = sum(X.b); K.px(y ? '맞아요! 두 층 모두 ' + s / 2 + '칸이에요' : '맞아요! 똑같게 할 수 없어요', y ? '모두 더하면 ' + s + '칸, 그 반은 ' + s / 2 + '칸이에요' : s % 2 ? '모두 더하면 ' + s + '칸이에요. 홀수라서 똑같이 둘로 나눌 수 없어요' : '반은 ' + s / 2 + '칸인데, 가장 큰 블록이 ' + Math.max.apply(0, X.b) + '칸이라 넘쳐요', [[X.r < 5 ? '이어서' : '결과 보기', function () { K.snd.tap(); if (++X.r < 6) next(); else K.fin(db, 'tw', X.s > 5 ? 3 : X.s > 3 ? 2 : 1, '똑같게 되는지 잘 따졌어요', '<p>모두 더한 길이를 먼저 알아보면, 해 보지 않고도 안 되는 때를 알 수 있어요.</p>', twin) }, 'go']]) }
+  }

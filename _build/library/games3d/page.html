@@ -37,7 +37,7 @@ footer{margin-top:44px;padding:22px 0 34px;border-top:1px solid var(--line);colo
 <header><div class="w"><div class="t"><h1>3D 게임 모음</h1><input id="q" type="search" placeholder="게임 이름이나 내용 찾기" aria-label="게임 찾기"></div><div class="tabs" id="gr" role="group" aria-label="학년"></div></div></header>
 <div class="sub"><div class="w"><div class="tabs" id="kd" role="group" aria-label="갈래"></div></div></div>
 <main class="w" id="m"></main>
-<footer><div class="w"><p><img class="lg" src="logo.webp" alt="초등교사 홍지희 로고">만든 사람: 초등교사 홍지희</p><p>놀이 기록은 이 기기의 브라우저에만 남아요. 인쇄, 파일 저장, 보석 광산의 '함께 캐기'는 게임 위쪽 '사이트에서 열기'에서 할 수 있어요.</p></div></footer>
+<footer><div class="w"><p><a href="#guide" style="color:inherit;font-weight:700">선생님용 3D 놀이 설명서</a></p><p><img class="lg" src="logo.webp" alt="초등교사 홍지희 로고">만든 사람: 초등교사 홍지희</p><p>놀이 기록은 이 기기의 브라우저에만 남아요. 인쇄, 파일 저장, 보석 광산의 '함께 캐기'는 게임 위쪽 '사이트에서 열기'에서 할 수 있어요.</p></div></footer>
 <div id="p" hidden><div id="b"><button id="x" type="button">← 목록</button><b id="n"></b><button id="fs" type="button">크게 보기</button><a id="s" target="_blank" rel="noopener">사이트에서 열기</a></div></div>
 <script src="cover.js"></script>
 <script>{
@@ -50,13 +50,13 @@ const draw=()=>{const q=$('q').value.trim().split(/\s+/).filter(Boolean);
  $('kd').innerHTML=['',...KD].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kd}">${k||'모두'}</button>`).join('');
  const L=G.filter(g=>(!gr||g.a<=gr&&gr<=g.z)&&(!kd||g.k===kd)&&q.every(w=>(g.n+g.d+g.k+gt(g)).includes(w)));
  $('m').innerHTML=KD.map(k=>{const l=L.filter(g=>g.k===k);return l.length?`<section><h2>${k}<small>${l.length}가지</small></h2><div class="g">${l.map(card).join('')}</div></section>`:''}).join('')||'<p id="no">맞는 게임이 없어요. 학년이나 갈래를 바꿔 보세요.</p>'};
-const show=()=>{const g=G.find(g=>'#'+g.i===location.hash),f=$('f');if(f)f.remove();$('p').hidden=!g;document.body.style.overflow=g?'hidden':'';
+const show=()=>{const gd=location.hash.match(/^#guide-?(\w*)$/),g=gd?{i:'guide',n:'3D 놀이 설명서',p:'project/guide3d/index.html'+(gd[1]?'#'+gd[1]:'')}:G.find(g=>'#'+g.i===location.hash),f=$('f');if(f)f.remove();$('p').hidden=!g;document.body.style.overflow=g?'hidden':'';
  if(!g){if(last){const c=document.querySelector(`[data-g="${last}"]`);if(c)c.focus();last=null}return}
  last=g.i;$('n').textContent=g.n;$('s').href=SITE+g.p;const e=document.createElement('iframe');e.id='f';e.title=g.n;e.allow='fullscreen; autoplay';e.src=g.p;$('p').append(e);e.onload=()=>e.focus()};
 const close=()=>{if(document.fullscreenElement)document.exitFullscreen();history.replaceState(null,'','#');show()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.g){location.hash=b.dataset.g}else if(b.dataset.n){gr=+b.dataset.n;mem('g3-gr',gr);draw()}else if(b.dataset.k!==undefined){kd=b.dataset.k;mem('g3-kd',kd);draw()}else if(b.id==='x')close();
  else if(b.id==='fs'){if(document.fullscreenElement)document.exitFullscreen();else $('p').requestFullscreen?.().catch(()=>{})}});
-addEventListener('message',e=>{if(e.data==='g3-close'&&$('f')&&e.source===$('f').contentWindow)close()});
+addEventListener('message',e=>{const mm=/^g3-(guide|open):(\w*)$/.exec(e.data);if(mm&&$('f')&&e.source===$('f').contentWindow){location.hash=mm[1]==='guide'?'guide'+(mm[2]?'-'+mm[2]:''):mm[2];return}if(e.data==='g3-close'&&$('f')&&e.source===$('f').contentWindow)close()});
 addEventListener('hashchange',show);$('q').addEventListener('input',draw);draw();show();
 }</script></body></html>

@@ -53,10 +53,10 @@
   var KM = { ArrowUp: 'u', ' ': 'u', ArrowLeft: 'l', ArrowRight: 'r' }; K.on.key = function (e) { if (S && KM[e.key]) { e.preventDefault(); key[KM[e.key]] = 1 } }; addEventListener('keyup', function (e) { if (KM[e.key]) key[KM[e.key]] = 0 }); addEventListener('blur', function () { key = {} });
   /*@MORE*/
   function home() {
-    clear(); K.page('home'); mood('달'); K.acts($('tb'), [['착륙하기', home], ['누가 먼저 닿을까', fall], ['무게 재기', weigh]], 0); $('rm').innerHTML = ''; SITE.forEach(function (a, i) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<img alt="" src="' + pic(a.w) + '"><b>' + a.w + ' ' + a.n + '</b><small>' + a.s + '</small>' + K.star(db.st[i] || 0); b.onclick = function () { K.snd.on(); K.snd.tap(); open(i) }; $('rm').appendChild(b) });
+    clear(); K.page('home'); mood('달'); K.acts($('tb'), [['착륙하기', home], ['여기는 어디일까', probe], ['누가 먼저 닿을까', fall], ['무게 재기', weigh]], 0); $('rm').innerHTML = ''; SITE.forEach(function (a, i) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<img alt="" src="' + pic(a.w) + '"><b>' + a.w + ' ' + a.n + '</b><small>' + a.s + '</small>' + K.star(db.st[i] || 0); b.onclick = function () { K.snd.on(); K.snd.tap(); open(i) }; $('rm').appendChild(b) });
     var t = tall(), D = SITE[1]; hs = land(D); wk.add(hs, space(D)); K.view.k = 7; K.cam({ at: t ? [6.5, 3.4, 0] : [2.6, 4.2, 0], w: t ? 7.5 : 17, h: t ? 8 : 8.2, az: .2, pol: 1.38 }); K.orbit.on = true; K.orbit.az = .3; K.orbit.pol = [1.2, 1.46]
   }
   K.start({ fov: 32, quit: home, init: function () { ship = mkShip(); K.scene.add(W, wk); W.add(ship); mood('달'); K.frame(function (dt) { fly(dt); if (hs) { ship.position.set(6.5, 3.6 + Math.sin(K.t * .9) * .5, 0); flames(1, 0, 0); ship.rotation.y = Math.sin(K.t * .4) * .3 } else ship.rotation.y = 0 });
     K.snd.music({ sp: .42, b: [40, 43, 45, 38], m: [64, 0, 0, 71, 0, 0, 69, 0, 67, 0, 0, 62, 0, 0, 0, 0], ty: 'sine' }); home() } });
-  window.GAME = { open: open, home: home, fall: fall, weigh: weigh, st: db, key: key, press: function (k, v) { key[k] = v }, gnd: gnd, get S() { return S } }
+  window.GAME = { probe: probe, open: open, home: home, fall: fall, weigh: weigh, st: db, key: key, press: function (k, v) { key[k] = v }, gnd: gnd, get S() { return S } }
 })();

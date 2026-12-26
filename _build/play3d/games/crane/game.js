@@ -95,9 +95,9 @@
   /*@MORE*/
   /* ---- 첫 화면 ---- */
   function home() {
-    reset(); K.page('home'); K.acts($('tb'), [['나누어 담기', home], ['자석 기중기', magnet], ['무게 맞추어 싣기', truck]], 0); $('rm').innerHTML = ''; JOB.forEach(function (j, i) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i>' + (i + 1) + '</i><span><b>' + j.n + '</b><small>' + j.s + '</small></span>' + K.star(db.st[i] || 0); b.onclick = function () { K.snd.on(); K.snd.tap(); open(i) }; $('rm').appendChild(b) });
+    reset(); K.page('home'); K.acts($('tb'), [['나누어 담기', home], ['분리 공장 설계', plant], ['자석 기중기', magnet], ['무게 맞추어 싣기', truck]], 0); $('rm').innerHTML = ''; JOB.forEach(function (j, i) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i>' + (i + 1) + '</i><span><b>' + j.n + '</b><small>' + j.s + '</small></span>' + K.star(db.st[i] || 0); b.onclick = function () { K.snd.on(); K.snd.tap(); open(i) }; $('rm').appendChild(b) });
     box.add(floorPlate(4.6)); ['종이', '캔', '유리병', '플라스틱'].forEach(function (n, i) { box.add(bin(n, (i - 1.5) * 2.5, -1.75, 2.1)) }); ['골판지 상자', '음료수 캔', '유리병', '샴푸 통', '신문지', '투명 페트병', '과자 봉지', '통조림 캔', '잼 병', '비닐봉투', '공책'].forEach(function (n, i) { var o = thing(n, 1); put(o, (i % 6 - 2.5) * 1.35 + (i / 6 | 0) * .6, 1 + (i / 6 | 0) * 1.5); o.rotation.y = i * 1.7; box.add(o) }); var h = thing('음료수 캔'); box.add(h); C.h = h; h.dy = -1; C.y = 3; C.o = .2; C.x = C.tx = 1; C.z = C.tz = .4; ring.visible = false; K.cam({ at: [0, 2.3, 0], w: 12.5, h: 7.2, az: -.3, pol: 1.12 }); K.orbit.on = true; K.orbit.az = .5; K.orbit.pol = [.7, 1.35]
   }
   K.start({ fov: 32, quit: home, init: function () { K.sky({ sky: ['#8FB7C9', '#CFDCD8', '#EDE3CF'], fog: ['#DDD8C8', 14, 70], hemi: ['#FFF6E4', '#8E8674', 1.15], sun: ['#FFE9C4', 2.6, [-6, 12, 7]], area: 13 }); build(); K.frame(function (dt) { placeClaw(dt); if ($('app').dataset.p === 'home') { C.tx = Math.sin(K.t * .35) * 3; C.tz = .4 } }); K.snd.music({ sp: .24, b: [43, 43, 48, 46], m: [55, 0, 58, 60, 0, 62, 60, 58, 55, 0, 0, 58, 60, 0, 0, 0], ty: 'square' }); home() } });
-  window.GAME = { open: open, home: home, magnet: magnet, truck: truck, act: act, st: db, C: C, near: near, get S() { return S } }
+  window.GAME = { plant: plant, open: open, home: home, magnet: magnet, truck: truck, act: act, st: db, C: C, near: near, get S() { return S } }
 })();

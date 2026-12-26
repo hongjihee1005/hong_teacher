@@ -10,7 +10,7 @@ _s = importlib.util.spec_from_file_location('games3d', G3 / 'build.py'); _m = im
 # 갈래: 목록의 이름 → (주소에 쓰는 글자, 화면 이름, 색)
 KIND = {'수학': ('math', '수학', '#B4610F'), '과학': ('science', '과학', '#1F8060'), '국어·한자·영어': ('lang', '국어, 한자, 영어', '#C9463B'),
         '사회·역사': ('social', '사회, 역사', '#2B6FB8'), '안전·음악·놀이': ('art', '예술, 안전, 놀이', '#7A46B8'), '방탈출': ('escape', '방탈출', '#8A5A14')}
-MAKE = {'builder', 'marble', 'bridge', 'paint', 'pottery', 'hill', 'ocean'}      # 내 마음대로 만드는 활동이 있는 놀이
+MAKE = {'bead', 'hedge', 'village', 'tale', 'builder', 'marble', 'bridge', 'paint', 'pottery', 'hill', 'ocean'}      # 내 마음대로 만드는 활동이 있는 놀이
 HASH = {'body', 'bread', 'forest', 'korea', 'market', 'race', 'timetrip', 'town', 'trip', 'world'}   # 주소 끝 #g3을 알아듣는 놀이
 HUB = 'project/play3d/index.html'
 
