@@ -9,14 +9,13 @@
 학년끼리 같은 글, 숫자가 든 글은 점검에서 걸러요.
 학년마다 35급(10개씩): 1~10급 낱말, 11~20급 어절, 21~30급 문장, 31~35급 문장 부호(파일의 차례 그대로).
 문장 부호 급은 화면에 부호를 뺀 글(strip)을 보여 주고 부호를 넣어 다시 쓰게 함 — 틀린 꼴은 부호만 달라야 함.
-화면은 page.html + page.css + app.js. 아래쪽 '만든 사람'·홈 단추 조각은 _build/origami/의 것을 같이 씁니다.
+화면은 page.html + page.css + app.js. 위 막대·글꼴·꼬리말은 쉬는 시간 공통 틀 _build/break/의 것을 같이 씁니다(공통 덮개는 입히지 않음, 로고는 logo.py).
 목록 common/dictation/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py).
-고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음).
+고친 뒤 루트에서 python3 _build/logo/logo.py common/dictation/g*.html grade*/korean/dictation/index.html (자동 보완 run_all.py에도 들어 있음).
 """
-import re, sys, json, pathlib
+import base64, hashlib, io, re, sys, json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
 KINDS = ['낱말', '어절', '문장', '문장 부호']
 COUNT = {'낱말': 100, '어절': 100, '문장': 100, '문장 부호': 50}
 PUN = re.compile(r'[.,?!"\'\u201C\u201D\u2018\u2019\u2026:·()~]')
@@ -88,24 +87,40 @@ def cross(D):
                 if re.search(r'\d', it[0]): bad.append(f'{g}학년 숫자가 든 글(소리로 구별 안 됨): {it[0]}')
     return bad
 
+# 학습 화면(2026-12-26 재디자인)은 공통 덮개를 입히지 않는 자체 화면 — 위 막대·글꼴·'학생 부르기'는 쉬는 시간 공통 틀(_build/break/kit.py)을 함께 씀
+sys.path.insert(0, str(ROOT / '_build' / 'break'))
+import kit
+kit.P.update(x='<path d="M5 5l14 14M19 5L5 19"/>', book='<path d="M12 6.5C10 5 7 4.500 4 5v13.500c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500z"/><path d="M12 6.500V20"/>',
+             snd='<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
+             slow='<path d="M4 15.500a6.500 6.500 0 0 1 13 0z"/><path d="M17 14.500c.3-2 1.200-3.200 2.500-3.200a1.800 1.800 0 0 1 0 3.700c-.6 1.500-1.400 2-2.500 .5M6.500 15.500V18M14 15.500V18M10.500 9.500v3"/>')
+def wfont(text, old):
+    """바른 글에 쓰는 고운바탕(굵은 것, SIL OFL)에서 쓰는 글자만"""
+    ch = ''.join(sorted({c for c in text if ord(c) > 31} | set(map(chr, range(32, 127))))); tag = hashlib.md5(ch.encode()).hexdigest()[:10]
+    m = re.search(r'/\*dtw:(\w+)\*/@font-face\{.*?\}', old, re.S)
+    if m and m[1] == tag: return m[0]
+    try: from fontTools import subset; import brotli  # noqa: E401,F401
+    except ImportError: return m[0] if m else ''
+    o = subset.Options(); o.flavor = 'woff2'; o.notdef_outline = True
+    f = subset.load_font(str(ROOT / '_build/play3d/fonts/gb-b.woff2'), o); f['head'].modified = 3800000000; f.recalcTimestamp = False
+    s = subset.Subsetter(o); s.populate(unicodes=[ord(c) for c in ch]); s.subset(f)
+    b = io.BytesIO(); subset.save_font(f, b, o)
+    return f'/*dtw:{tag}*/@font-face{{font-family:DTW;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format("woff2")}}'
+
 def build(g, d):
     rd = lambda p: p.read_text(encoding='utf-8')
     nav = ''.join(f'<a href="g{i}.html"' + (' aria-current="page"' if i == g else '') + f'>{i}학년</a>' for i in range(1, 7))
     data = json.dumps({'g': g, 'name': f'{g}학년', 'kinds': KINDS, 'items': [d[k] for k in KINDS]}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    rep = {'NAME': f'{g}학년', 'INTRO': INTRO[g] + ' 낱말 100 · 어절 100 · 문장 100 · 문장 부호 50개를 10개씩 35단계로 나누었어요.', 'GRNAV': nav,
-           'CSS': rd(HERE / 'page.css'), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '학년별 받아쓰기·맞춤법 자료입니다.'),
-           'DATA': data, 'APP': rd(HERE / 'app.js'), 'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
-    out = ROOT / 'common' / 'dictation' / f'g{g}.html'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', t, flags=re.S)
-    if strip(old) == s: return False
+    out = ROOT / 'common' / 'dictation' / f'g{g}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''
+    page, app = kit.icons(rd(HERE / 'page.html')), kit.icons(rd(HERE / 'app.js'))
+    words = ''.join(x for k in KINDS for it in d[k] for x in it if x)
+    css = kit.font(page + app + data + INTRO[g] + kit.FOOT, old) + '\n' + wfont(words, old) + '\n' + rd(ROOT / '_build/break/base.css') + '\n' + rd(HERE / 'page.css')
+    rep = {'NAME': f'{g}학년', 'INTRO': INTRO[g], 'GRNAV': nav, 'CSS': css, 'FOOT': kit.FOOT, 'DATA': data, 'APP': rd(ROOT / '_build/break/base.js') + '\n' + app, 'WATCH': kit.watch()}
+    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), page)
+    if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
 # 학년 국어방 › '받아쓰기·맞춤법' 하위 메뉴 (2026-10-11 선생님 요청) — gradeN/korean/dictation/index.html
-# 35급을 낱말·어절·문장·문장 부호로 나누어 카드로 보여 주고, 카드는 공통 급 페이지(common/dictation/gN.html#급)로 바로 갑니다.
+# 35급을 낱말·어절·문장·문장 부호로 나눈 표 한 장(한 줄에 10단계, 2026-12-26 선생님: 카드 35장은 너무 펼쳐진 느낌)이고, 번호는 공통 급 페이지(common/dictation/gN.html#급)로 바로 갑니다.
 # 메뉴도 이 스크립트가 만들고 바로 apply_theme을 입힘(손으로 고치지 마세요). 틀은 도서활용세계시민교육의 menu.html.
 KIND_UI = {'낱말': ('📖', '낱말', '낱말 하나를 바르게 써요'), '어절': ('🧩', '어절', '띄어 쓴 말 한 덩이(어절)를 바르게 써요'),
            '문장': ('📝', '문장', '띄어쓰기까지 생각하며 문장을 바르게 써요'), '문장 부호': ('✏️', '문장 부호', '부호가 빠진 글에 알맞은 문장 부호를 넣어 써요')}
@@ -115,24 +130,24 @@ def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&g
 def menu(g, d):
     sys.path.insert(0, str(ROOT / '_build' / 'theme'))
     import apply_theme
+    sys.path.insert(0, str(ROOT / '_build')); from lvtab import apply as lvtab   # 표 모양은 기초 학습 받아쓰기 메뉴와 같은 것
     url = f'../../../common/dictation/g{g}.html'
     body = (f'<nav class="crumb" aria-label="현재 위치"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a> <a class="back" href="../../index.html">{g}학년</a> <a class="back" href="../index.html">국어방</a></nav>\n'
             f'<h1>✏️ {g}학년 받아쓰기·맞춤법</h1>\n'
             f'<p class="sub">{INTRO[g]}</p>\n'
-            f'<div class="grid g3 three"><a class="card room" href="{url}"><span class="ico">📚</span><span class="nm">35단계 모두 보기</span><small>단계표 · 전체 단계 시험지와 정답 인쇄</small></a>'
-            f'<a class="card room" href="../../../project/bread/index.html#g{g}"><span class="ico">🍞</span><span class="nm">맞춤법 빵집 3D</span><small>35단계를 게임으로 · 글자 빵을 바르게 구워 진열장을 채워요</small></a></div>\n')
+            '<div class="lt-p on"><div class="lt-r h"><span></span><span>단계</span><span>하는 일</span></div>')
     lv = 0
     for k in KINDS:
-        ico, nm, de = KIND_UI[k]; L = d[k]; n = len(L) // 10
-        body += f'<h2>{ico} {nm} <small>— {lv + 1}~{lv + n}단계 · {de}</small></h2>\n<div class="grid g3 three">\n'
-        for j in range(n):
+        _, nm, de = KIND_UI[k]; L = d[k]; a = ''
+        for j in range(len(L) // 10):
             lv += 1
             ws = [strip(it[0]) if k == '문장 부호' else it[0] for it in L[j * 10:j * 10 + 3]]
-            if k in ('문장', '문장 부호'): ws = ws[:1]   # 문장은 첫 문장만(카드가 너무 길어지지 않게)
-            ex = ' · '.join(esc(w if len(w) <= 28 else w[:27] + '…') for w in ws)
-            tail = '' if ex.endswith('…') else ' …'
-            body += f'<a class="card room" href="{url}#{lv}"><span class="ico">{ico}</span><span class="nm">{lv}단계</span><small>{nm} {j + 1}묶음 · {ex}{tail}</small></a>\n'
-        body += '</div>\n'
+            if k in ('문장', '문장 부호'): ws = ws[:1]
+            ex = ' · '.join(esc(w) for w in ws)
+            a += f'<a href="{url}#{lv}" title="{ex}" aria-label="{nm} {lv}단계">{lv}</a>'
+        body += f'<div class="lt-r"><b>{nm}</b><div class="lt-s">{a}</div><p>{de}</p></div>'
+    body += (f'<div class="lt-r"><b>모두 보기</b><div class="lt-s"><a href="{url}">{lv}단계 모두 보기</a></div><p>단계표, 전체 단계 시험지와 정답 인쇄</p></div></div>\n{lvtab.CSS}\n'
+             f'<h2>🎮 게임으로 익히기</h2>\n<div class="grid g3 three"><a class="card room" href="../../../project/bread/index.html#g{g}"><span class="ico">🍞</span><span class="nm">맞춤법 빵집 3D</span><small>35단계를 게임으로 · 글자 빵을 바르게 구워 진열장을 채워요</small></a></div>\n')
     s = (ROOT / '_build' / 'gced-books' / 'menu.html').read_text(encoding='utf-8')
     s = s.replace('{TITLE}', f'{g}학년 받아쓰기·맞춤법 · 국어 · 초등교사 홍지희').replace('{FOOTNOTE}', '학년별 받아쓰기·맞춤법 자료입니다.').replace('{BODY}', body)
     out = ROOT / f'grade{g}' / 'korean' / 'dictation' / 'index.html'
@@ -149,5 +164,6 @@ if __name__ == '__main__':
     if allbad: print('\n'.join(allbad[:60])); sys.exit('받아쓰기 자료 점검 실패')
     print(f'받아쓰기 자료 점검 통과 — 6개 학년 × {sum(COUNT.values())}개')
     if sys.argv[1:] == ['check']: sys.exit(0)
-    print(f'받아쓰기 {sum(build(g, D[g]) for g in range(1, 7))}개 페이지 다시 만듦')
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(3) as ex: print(f'받아쓰기 {sum(ex.map(build, range(1, 7), [D[g] for g in range(1, 7)]))}개 페이지 다시 만듦')   # 글꼴 자르기가 학년마다 십몇 초
     print(f'학년 국어방 받아쓰기 메뉴 {sum(menu(g, D[g]) for g in range(1, 7))}개 다시 만듦')
