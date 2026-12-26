@@ -8,7 +8,7 @@ export { THREE, piece, die, upQ, starM, TEAM, canTex, norm, who, rows, whoPick }
 export const $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, ri = n => Math.floor(Math.random() * n), sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1);[a[i], a[j]] = [a[j], a[i]] } return a };
 export const view = $('#shView'), cv = $('#shCv'), panel = $('#shPanel'), hud = $('#sdHud'), LINES = window.SHL, hx = c => '#' + c.toString(16).padStart(6, '0');
 /* S: 지금 상태. mode 화면, busy 움직이는 중, seq 화면이 바뀌면 늘어나는 번호(기다리던 일을 그만두게 함) */
-export const S = { mode: '', busy: 0, seq: 0, act: null, now: 0, fast: 0, scene: null, cam: null, qAt: -1e4 };
+export const S = { mode: '', busy: 0, seq: 0, act: null, now: 0, scene: null, cam: null, qAt: -1e4 };
 let R3, sun, last = 0, tw = [];
 /* 저장: 이 기기의 브라우저에만 */
 export function store(key, def) { const db = Object.assign(def, (() => { try { return JSON.parse(localStorage.getItem(key)) || {} } catch (e) { return {} } })());['bad', 'ok'].forEach(k => { if (!db[k] || typeof db[k] !== 'object') db[k] = {} }); return [db, () => { try { localStorage.setItem(key, JSON.stringify(db)); S.saved = true } catch (e) { S.saved = false } }] }
@@ -21,20 +21,20 @@ let VON = true; try { VON = localStorage.getItem('hj-shop-voice') !== '0' } catc
 export function say(k) { /* 't차례번호' → 그 자리에 앉은 사람의 말소리 */ const m = /^t(\d+)$/.exec(k); if (m) k = 't' + TEAM[m[1]][3]; const X = LINES[k]; if (!X || !VON) return; const l = X[ri(X.length)]; SND3.play(l[0], l[1]) }
 export const voice = (who, t) => VON && SND3.play(who, t);
 /* 움직임 */
-export const tween = (d, fn, cb, dl = 0) => { const k = RM ? .02 : S.fast ? .55 : 1, o = { s: S.now + dl * k, d: Math.max(.01, d * k), fn, cb }; tw.push(o); return o }, wait = s => new Promise(r => setTimeout(r, s * 1000 * (RM ? .08 : 1))), mv = (d, fn, dl) => new Promise(r => tween(d, fn, r, dl)), clear = () => { S.seq++; S.busy = 0; S.act = null; tw = tw.filter(o => o.keep) };
+export const tween = (d, fn, cb, dl = 0) => { const k = RM ? .02 : 1, o = { s: S.now + dl * k, d: Math.max(.01, d * k), fn, cb }; tw.push(o); return o }, wait = s => new Promise(r => setTimeout(r, s * 1000 * (RM ? .08 : 1))), mv = (d, fn, dl) => new Promise(r => tween(d, fn, r, dl)), clear = () => { S.seq++; S.busy = 0; S.act = null; tw = tw.filter(o => o.keep) };
 const SG = new THREE.OctahedronGeometry(.09), SMt = [0xffd447, 0xe0573c, 0xffffff, 0x3f9a63].map(c => new THREE.MeshBasicMaterial({ color: c }));
 export function burst(p, n = 20, R = 1.6) { if (RM) return; for (let i = 0; i < n; i++) { const m = new THREE.Mesh(SG, SMt[i % 4]), a = i / n * PI * 2 + Math.random(), r = R * (.5 + Math.random() * .6); S.scene.add(m); tween(.9 + Math.random() * .5, k => { m.position.set(p.x + Math.cos(a) * r * k, p.y + Math.sin(a) * r * k + .4 * k - k * k, p.z + .4 * k); m.scale.setScalar(1 - k); m.rotation.y = k * 9 }, () => S.scene.remove(m)).keep = 1 } }
 /* 카메라: 바라볼 곳, 뒤로 d, 위로 up, 담을 너비 w·높이 h */
 const cpos = V(0, 20, 24), clook = V(0, 0, 0), tp = V(0, 20, 24), tl = V(0, 0, 0); let HF = { w: 28, h: 18 }, hf = { w: 28, h: 18 };
 export const look = (x, y, z, d, up, w, h, sx = .96) => { tl.set(x, y, z); tp.set(x * sx, y + up, z + d); HF = { w, h } }, snap = () => { cpos.copy(tp); clook.copy(tl); hf = { ...HF } };
 /* 창 글 */
-export const btn = (a, t, c = '', x = '') => `<button type="button" class="sh-btn ${c}" data-a="${a}" ${x}>${t}</button>`, show = (h, keep) => { const t = panel.scrollTop; const had = panel.querySelector('.tr-q'); panel.innerHTML = h; panel.scrollTop = keep ? t : 0; const w = panel.querySelector('.tr-q'); if (w && !had) S.qAt = performance.now(); /* 컴퓨터 차례의 문제를 내 문제로 여기지 않게 */ if (w && S.fast) { const p = document.createElement('p'), d = w.querySelector('header'); p.className = 'tr-ai'; p.textContent = '컴퓨터 차례예요. 컴퓨터가 문제를 풀어요.'; d ? d.after(p) : w.prepend(p) } };
+export const btn = (a, t, c = '', x = '') => `<button type="button" class="sh-btn ${c}" data-a="${a}" ${x}>${t}</button>`, show = (h, keep) => { const t = panel.scrollTop; const had = panel.querySelector('.tr-q'); panel.innerHTML = h; panel.scrollTop = keep ? t : 0; const w = panel.querySelector('.tr-q'); if (w && !had) S.qAt = performance.now(); };
 /* 문제가 막 떴을 때 0.6초 동안은 보기를 받지 않음: 앞 단추를 두 번 누른 것이 그 자리에 뜬 보기에 닿아 바로 오답이 되던 것(2026-12-25) */
 panel.onclick = e => { const b = e.target.closest('[data-a]'); if (b && b.dataset.a === 'p' && performance.now() - S.qAt < 600) return; if (b && S.act && !b.disabled) { ac(); S.act(b.dataset.a, +b.dataset.i, b) } };
 export const pick = (name, a, L, on) => `<fieldset class="tr-g"><legend>${name}</legend>${L.map(([v, t]) => `<button type="button" data-a="${a}" data-i="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</fieldset>`;
 export const bindWho = (db, save) => whoBind(panel, db, save, FX.pop);
 /* 말 고르기: db.n이 1이면 혼자, packs는 TEAM 차례로 만든 말 묶음들, two는 혼자서 말 둘을 움직이는 놀이 */
-export const seat = (db, packs, done, two, sub) => { const n = db.n; clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? who(db, i) : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop, sub }, done) };
+export const seat = (db, packs, done, two) => { const n = db.n; clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? who(db, i) : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop }, done) };
 export const josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 44032) % 28 ? a : b);
 /* 주사위 던지기: d를 P1로 굴려 n이 위로 */
 export async function throwDie(d, n, P1, h = 2.6) { FX.dice(); const q0 = d.quaternion.clone(), q1 = upQ(n, .3 + Math.random() * .5), ax = V(Math.random() - .3, .4, Math.random() - .5).normalize(), sp = new THREE.Quaternion(), P0 = d.position.clone(); await mv(1.05, k => { d.position.lerpVectors(P0, P1, k); d.position.y = P1.y + Math.abs(Math.cos(k * PI * 2.5)) * (1 - k) * h; sp.setFromAxisAngle(ax, (1 - k) * 13); d.quaternion.copy(q0).slerp(q1, Math.min(1, k * 1.6)).premultiply(sp) }); d.quaternion.copy(q1); d.position.copy(P1) }

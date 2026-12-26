@@ -8,5 +8,5 @@ export function calc(tk) {
 export const txt = tk => tk.join(' ').replace(/\( /g, '(').replace(/ \)/g, ')');
 /* 주사위 둘로 만드는 식 카드 */
 export function cards(d, g) { const [a, b] = d[0] >= d[1] ? d : [d[1], d[0]], L = [[a, '+', b], [a, '−', b]]; if (g > 1) { L.push([a, '×', b]); if (a % b === 0) L.push([a, '÷', b]) } return L.map(t => ({ t, ...calc(t) })) }
-/* 주사위 셋으로 만들 수 있는 모든 식(컴퓨터 친구와 검사용) */
+/* 주사위 셋으로 만들 수 있는 모든 식(검사용) */
 export function every(d) { const M = new Map(), P = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]; for (const p of P) { const [a, b, c] = p.map(i => d[i]); for (const o of OPS) for (const q of OPS) for (const t of [[a, o, b, q, c], ['(', a, o, b, ')', q, c], [a, o, '(', b, q, c, ')']]) { const r = calc(t); if (!r.err && !M.has(r.v)) M.set(r.v, t) } } return M }
