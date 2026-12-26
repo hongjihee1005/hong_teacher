@@ -1,6 +1,7 @@
 """영어 소리 마을 녹음. 준비: pip install onnx onnxruntime soundfile scipy, GitHub thewh1teagle/kokoro-onnx 배포본 model-files-v1.0의 kokoro-v1.0.fp16.onnx → k.onnx, voices-v1.0.bin → voices.bin,
 huggingface onnx-community/Kokoro-82M-v1.0-ONNX-timestamped의 tokenizer.json, ffmpeg(rubberband). 목소리 af_heart(Kokoro 82M, Apache 2.0).
-낱말만 넣으면 앞에 없는 소리가 붙으므로 앞 문장(CAR)을 읽힌 뒤 조용한 곳에서 자름. 낱소리는 낱말에서 모음 앞까지 잘라 0.18초쯤으로 늘임(더 늘이면 다른 소리로 들림). fap은 만들지 않음(좋지 않은 속어)."""
+낱말만 넣으면 앞에 없는 소리가 붙으므로 앞 문장(CAR)을 읽힌 뒤 조용한 곳에서 자름. 낱소리는 낱말에서 모음 앞까지 잘라 0.18초쯤으로 늘임(더 늘이면 다른 소리로 들림). fap은 만들지 않음(좋지 않은 속어).
+이미 있는 파일은 건드리지 않음 — 다시 만들려면 그 mp3를 지우고 돌릴 것. 글자를 더하면 I_ON·I_RI처럼 표를 더함."""
 import onnx,onnxruntime as ort,numpy as np,json,os,soundfile as sf
 from onnx import helper,TensorProto
 if not os.path.exists('kd.onnx'):
@@ -48,11 +49,29 @@ for o,k in ON.items():
 x=O['at'];O['_a']=fade(stretch(x[int(.03*SR):int(.17*SR)],2.4),.02,.06)
 for k,t in {'s1':'ɐ kˈæt.','s2':'ɐ kˈæt ɪn ɐ kˈæp.','s3':'ɐ kˈæn ˌɔn ɐ mˈæt.','s4':'ɐ fˈæn ɪn ɐ vˈæn.','s5':'ɐ bˈæt ænd ɐ hˈæt.','s6':'ðə kˈæt hæz ɐ nˈæp.'}.items():
     a,s=say(t,'af_heart',.85);e=np.where(np.abs(a)>.01)[0];O[k]=fade(a[max(0,e[0]-600):e[-1]+1500])
+# 짧은 i 골목: 첫소리 × 고를 수 있는 끝소리
+I_ON={'p':'p','w':'w','b':'b','d':'d','f':'f','l':'l','z':'z','r':'ɹ','s':'s'};I_RI={'ig':'ˈɪɡ','in':'ˈɪn','ip':'ˈɪp'}
+for r,p in I_RI.items(): O[r]=fade(word(p))
+# n 앞의 i는 e처럼 들리기 쉬워(pin → pen) 앞 문장을 바꿔 가장 또렷한 것을 고름
+_C=CAR
+for w,c,sp in (('pin','plˈiz lˈɪsən ænd ɹᵻpˈit ˈæftəɹ mˌi, wˈʌn mˈɔɹ tˈIm. ',.75),('bin','ðə nˈɛkst wˈɜɹd ɪz spˈɛld wɪð ˈI. ðə wˈɜɹd ɪz. ',.75),('fin','ðə nˈɛkst wˈɜɹd ɪz spˈɛld wɪð ˈI. ðə wˈɜɹd ɪz. ',.85)): CAR=c;O[w]=fade(word(w[0]+'ˈɪn',sp))
+CAR=_C
+for ons,rs in (('pwbd',('ig','in','ip')),('pfbw',('in','an','ip')),('lzrs',('ip','ap','in'))):
+    for o in ons:
+        for r in rs:
+            if o+r not in O: O[o+r]=fade(word(I_ON[o]+{**RI,**I_RI}[r]))
+for o,w,L in (('l','lip',.2),('r','rip',.18),('z','zip',.2),('s','sip',.2)):
+    x=O[w];v=vowel(x,o in'wlrz');O['_'+o]=fade(stretch(x[:v],max(1,L*SR/v)),.004,.02);print(o,round(v/SR*1000),'ms')
+for o,x in (('w',word('wˈɪɡ',.7)),('d',O['dig']),('g',word('ɡˈɪɡ'))): v=vowel(x,1);O['_'+o]=fade(x[:v+(700 if o=='w' else 1300)],.004,.03);print(o,round(v/SR*1000),'ms')
+x=O['ip'];O['_i']=fade(stretch(x[int(.03*SR):int(.12*SR)],2.6),.02,.06)
+for k,t in {'t1':'ɐ bˈɪɡ pˈɪɡ.','t2':'ɐ pˈɪɡ ɪn ɐ wˈɪɡ.','t3':'dˈɪɡ, pˈɪɡ, dˈɪɡ!','t4':'ɐ bˈɪɡ ɹˈɪp!','t5':'ɐ pˈɪn ɪn ðə wˈɪɡ.','t6':'ðə pˈɪɡ hæz ɐ sˈɪp.'}.items():
+    a,s=say(t,'af_heart',.85);e=np.where(np.abs(a)>.01)[0];O[k]=fade(a[max(0,e[0]-600):e[-1]+1500])
 for o,s,L in (('h','hat',.18),('m','mat',.2),('n','nap',.18),('v','vat',.18),('f','fan',.18)):
     x=O[s];v=vowel(x,o in'mnv');O['_'+o]=fade(stretch(x[:v],max(1,L*SR/v)),.004,.02)
 for k,p in {'w_a':'ɐ','w_in':'ɪn','w_on':'ˌɔn','w_and':'ænd','w_the':'ðʌ','w_has':'hæz'}.items(): O[k]=fade(word(p))
 D='voice';os.makedirs(D,exist_ok=True);tot=0
 for k,x in O.items():
-    pk=np.abs(x).max();g=(.55 if k in('_c','_t','_p','_h','_f') else .8)/pk;sf.write('_o.wav',np.r_[np.zeros(240),x*g,np.zeros(480)],SR)
+    if os.path.exists(f'{D}/{k}.mp3'): continue
+    pk=np.abs(x).max();g=(.55 if k in('_c','_t','_p','_h','_f','_s') else .8)/pk;sf.write('_o.wav',np.r_[np.zeros(240),x*g,np.zeros(480)],SR)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i','_o.wav','-ac','1','-b:a','48k','-write_xing','1',f'{D}/{k}.mp3'],check=True);tot+=os.path.getsize(f'{D}/{k}.mp3')
 print(len(O),tot//1024,'KB')
