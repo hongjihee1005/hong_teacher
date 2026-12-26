@@ -263,6 +263,11 @@ def put_gdir(s, rel):
         sp = U.spec_from_file_location('hj_subj', ROOT / '_build/home/subj.py'); sj = U.module_from_spec(sp); sp.loader.exec_module(sj); g, k = int(m[1]), m[2]
         blk = sj.lst(g, k, m[3]) if m[3] else sj.room(g, k, gdir(g, '../'))
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
+    m = re.fullmatch(r'grade([3-6])/science/(explore|make)/index\.html', rel)   # 실험관·공방 메뉴(_build/home/lab.py)
+    if m:
+        sp = U.spec_from_file_location('hj_lab', ROOT / '_build/home/lab.py'); lb = U.module_from_spec(sp); sp.loader.exec_module(lb)
+        blk = getattr(lb, m[2])(int(m[1]), s)
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if rel == 'index.html':
         blk = hm.block(gdir, s)
         return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', lambda m: blk + m[1], s, count=1)
