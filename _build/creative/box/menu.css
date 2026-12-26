@@ -1,0 +1,26 @@
+/* 창의수학게임 메뉴 — 밝은 나무 상자(2026-12-26 선생님이 시안 여섯 가운데 6을 고르고 '쨍한 느낌은 싫어, 파스텔로 · 구분은 되면서 퍼즐이 잘 보이게').
+   바닥은 옅게(퍼즐이 또렷하게), 테두리만 한 단계 진하게(갈래 구분). 진한 색 판으로 되돌리지 말 것 */
+html:not(#z1):not(#z2):not(#z3) body main:has(>#cb){max-width:none!important;width:auto!important;padding:0!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#cb)>*:not(#cb):not(footer):not(.hj-hero){display:none!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#cb)>.hj-hero{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)}
+&{--ik:#5C3B1B;box-sizing:border-box;min-height:calc(100dvh - 69px);display:grid;grid-template-columns:clamp(190px,17vw,300px) minmax(0,1fr);gap:clamp(14px,2vw,34px);padding:clamp(12px,2vh,30px) clamp(16px,2.6vw,48px) clamp(14px,2.4vh,34px);background:#F3E3C6 url({WOOD}) 50% 50%/cover;color:var(--ik)}
+& *{box-sizing:border-box}
+& .t{display:flex;flex-direction:column;min-width:0}
+& .t p{margin:clamp(4px,1.6vh,16px) 0 0;font:400 clamp(46px,4.7vw,84px)/1.06 cbF,sans-serif;letter-spacing:-.05em;text-shadow:0 1.5px 0 #FFF4DE}
+& .go{align-self:flex-start;margin-top:clamp(14px,3vh,30px);color:var(--ik);font-size:clamp(16px,1.25vw,20px);line-height:1.45;font-weight:700;text-decoration:none;border-bottom:2px solid #C79A62}& .go[hidden]{display:none}& .go:hover{border-color:var(--ik)}
+& .gr{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;padding-top:18px}
+& .gr button{min-height:clamp(44px,5.4vh,56px);padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ik);font-size:clamp(17px,1.35vw,22px)!important;font-weight:700;font-family:inherit;line-height:1;text-align:left;white-space:nowrap;cursor:pointer}
+& .gr button:first-child{grid-column:1/-1}& .gr button:hover{background:rgba(140,95,45,.13)}& .gr button[aria-pressed=true]{background:#8A6238;color:#FFF8EA}
+& .b{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:clamp(12px,1.5vw,24px);min-width:0}
+& .y{grid-column:span var(--n);display:flex;flex-direction:column;min-width:0;border-radius:20px;background:var(--rim);padding:0 clamp(8px,.8vw,13px) clamp(8px,.8vw,13px);box-shadow:0 2px 0 #FFF6E2,0 6px 12px rgba(100,65,25,.22),inset 0 2px 0 rgba(255,255,255,.4)}
+& .y h2{margin:0!important;padding:0 8px!important;font-size:clamp(17px,1.3vw,21px)!important;line-height:clamp(32px,4.4vh,46px)!important;font-weight:800!important;letter-spacing:-.03em!important;color:#43301F!important}& .y h2::before,& .y h2::after{content:none!important}
+& .g{flex:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-radius:12px;background:var(--fl);box-shadow:inset 0 5px 9px rgba(90,55,20,.2);padding:6px}
+& .g a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,.9vh,10px);min-width:0;padding:4px 3px;border-radius:12px;color:#3F2F22;font-weight:700;font-size:clamp(15.5px,1.22vw,20px);line-height:1.22;letter-spacing:-.04em;text-align:center;text-decoration:none;word-break:keep-all;transition:opacity .2s,background .15s}
+& .g svg{display:block;width:clamp(64px,min(7.6vw,11.6dvh),150px);height:auto;filter:drop-shadow(0 3px 2px rgba(70,45,20,.28));transition:transform .18s}
+& .g a:hover{background:rgba(255,255,255,.55)}& .g a:hover svg{transform:translateY(-5px) scale(1.06)}& .g a.no{opacity:.26}& .g a.no:hover{opacity:1}
+& :is(a,button):focus-visible{outline:3px solid #8A6238;outline-offset:-2px}
+@media (max-width:1079px){&{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}& .t{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:4px 20px}& .t p{font-size:clamp(36px,6.4vw,58px);white-space:nowrap;margin:0}& .t p br{display:none}& .go{margin:0 0 6px;justify-self:end}
+ & .gr{grid-column:1/-1;margin:0;padding:6px 0 0;grid-template-columns:1.4fr repeat(6,1fr)}& .gr button{text-align:center;padding:0 2px}& .gr button:first-child{grid-column:auto}}
+@media (max-width:699px){&{padding:12px 10px 20px;gap:10px}& .t{grid-template-columns:1fr}& .go{justify-self:start;font-size:15.5px}& .gr{grid-template-columns:repeat(4,1fr);gap:2px}& .gr button:first-child{grid-column:span 2}& .gr button{font-size:16.5px!important}
+ & .b{grid-template-columns:minmax(0,1fr);grid-template-rows:none}& .y{grid-column:auto;border-radius:16px}& .y .g{padding:4px 2px}& .g a{font-size:14.5px;letter-spacing:-.06em;justify-content:flex-start}& .y[data-c=logic] .g{grid-template-columns:repeat(4,minmax(0,1fr))}& .g svg{width:min(17.5vw,82px)}& .y:is([data-c=shape],[data-c=plan]) .g svg{width:min(21vw,96px)}}
+@media (prefers-reduced-motion:reduce){& *{transition:none!important}}
