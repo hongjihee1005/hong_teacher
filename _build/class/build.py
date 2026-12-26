@@ -7,8 +7,9 @@ s=(H/'shell.html').read_text(encoding='utf-8')
 # 메뉴 쪽과 같은 틀(2026-10-29): 위 머리 막대 · 남색 제목 띠 · 남색 꼬리말 — 모양은 theme.css의 '정돈된 사이트 틀'에서 그대로 가져옴
 css=(R/'_build/theme/theme.css').read_text(encoding='utf-8')
 def cut(a,b): i=css.index(a); return css[i:css.index(b,i)]
-site=cut('/* ───────── 정돈된 사이트 틀','/* 묶음 제목 */')+cut('/* 남색 꼬리말 */','/* ───────── 판 안의 항목')
+site=cut('/* ───────── 정돈된 사이트 틀','/* 묶음 제목 */')+cut('/* 남색 꼬리말 */','/* ───────── 판 안의 항목')+cut('/* 꼬리말 저작권 한 줄','@media print{html:not(#hjz) body .hjfoot>p.hj-cr')
 s=s.replace('/*SITECSS*/',site,1).replace('<!--HJTOP-->',T.topbar('class/index.html'),1).replace('<!--HJFB-->',T.footbrand(),1)
+i=s.index('<footer class="hjfoot">'); j=s.index('</footer>',i); s=s[:j]+T.copyline('class/index.html')+s[j:]  # 저작권 한 줄(업무 쪽도 같은 깊이)
 TOPJS=(R/'_build/theme/theme.js').read_text(encoding='utf-8'); TOPJS=TOPJS[TOPJS.index('(function(){/* 위 머리 막대'):]; TOPJS=TOPJS[:TOPJS.index('/* 첫 화면 학년 단추')]  # 머리 막대 + 그 안의 교사 메뉴(2026-12-02)
 s=s.replace('/*TOPJS*/',TOPJS,1)
 # 첫 화면 앱 아이콘: 메뉴와 같은 선 아이콘(icons.js의 P)에서 app.js의 ICN이 쓰는 것만 window.HJ_P로

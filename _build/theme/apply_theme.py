@@ -297,8 +297,17 @@ BURGER = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curre
           '<path d="M4 7h16M4 12h16M4 17h16"/></svg>')
 MARK = '<span class="hj-mark" aria-hidden="true">홍</span>'
 
+CR_RE = re.compile(r'<!--hj-cr-->.*?<!--/hj-cr-->', re.S)
+
+def copyline(rel):
+    """꼬리말 맨 아래 저작권 한 줄(2026-12-26 선생님 요청) — 자세한 글은 copyright.html"""
+    u = posixpath.relpath('copyright.html', posixpath.dirname(rel) or '.')
+    return ('<!--hj-cr--><p class="hj-cr"><span class="hj-c">초등교사 홍지희.</span> <span>수업에는 자유롭게 쓰실 수 있습니다.</span> '
+            '<span>허락 없이 고쳐서 나누거나, 다른 곳에 올리거나, 파는 것은 안 됩니다.</span> '
+            f'<a href="{u}">저작권 안내</a></p><!--/hj-cr-->')
+
 def unchrome(s):
-    s = TOP_RE.sub('', s); s = FB_RE.sub('', s)
+    s = TOP_RE.sub('', s); s = FB_RE.sub('', s); s = CR_RE.sub('', s)
     return HERO_OFF.sub(lambda m: m.group(1), s)
 
 def hero(s):
@@ -359,6 +368,8 @@ def footbrand():
 def chrome(s, rel):
     s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + topbar(rel), s, count=1)
     s = s.replace('<footer class="hjfoot">', '<footer class="hjfoot">' + footbrand(), 1)
+    i = s.find('<footer class="hjfoot">'); j = s.find('</footer>', i)
+    if i >= 0 and j > 0: s = s[:j] + copyline(rel) + s[j:]
     return hero(s)
 
 # 메인 첫 화면 묶음 제목 옆 '사용법 영상' 단추 (2026-12-14 선생님 요청)
