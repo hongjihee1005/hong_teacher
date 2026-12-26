@@ -84,9 +84,9 @@ window.FIN=function(){var k,s,D={};
   if(ARMS[c])s+=ARMS[c];if(FARS[c]){var q=FARS[c].split(' ');s=s.replace('<!--far-->',FAR[q[0]](+q[1]))}
   if(/^<path fill="#D3E2E1" d="M-100-90h500v236/.test(s)&&!/^(s4|t3|f5)$/.test(c))s+=blade(-2,184,1)+blade(302,186,-1);
   if(pre[c]&&pre[c][0].test(s))s=s.replace(pre[c][0],function(m){return pre[c][1]+m});
-  extra.forEach(function(e){s=s.split(e[0]).join(e[1])});
+  extra.forEach(function(e){s=s.split(e[0]).join('<g class="ch">'+e[1]+'</g>')});
   /* 겹쳐 바뀌지 않게 표를 남겼다가 한꺼번에 */
-  ks.forEach(function(k,i){if(k!=='mule'&&k!=='goat')s=s.split(RAW[k]).join('\u0001'+i+'\u0002')});s=s.replace(/\u0001(\d+)\u0002/g,function(m,i){return D[ks[+i]]});
+  ks.forEach(function(k,i){if(k!=='mule'&&k!=='goat')s=s.split(RAW[k]).join('\u0001'+i+'\u0002')});s=s.replace(/\u0001(\d+)\u0002/g,function(m,i){return'<g class="ch">'+D[ks[+i]]+'</g>'});
   SCENE[c]=s}
  /* 눈빛 */
  var shine=function(t){return t.replace(/<ellipse(?=[^>]*rx="(2\.300|2\.3|1\.700|1\.600)" ry="(2\.900|2\.9|2\.200|2\.100)")[^>]*>/g,function(m){var x=+m.match(/cx="([^"]+)"/)[1],y=+m.match(/cy="([^"]+)"/)[1],b=/rx="2/.test(m);return m+'<circle cx="'+(x-(b?.7:.5)).toFixed(2)+'" cy="'+(y-(b?1.1:.8)).toFixed(2)+'" r="'+(b?.9:.62)+'" fill="#FFFFFE"/>'})};
