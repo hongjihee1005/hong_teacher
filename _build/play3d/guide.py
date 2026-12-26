@@ -24,15 +24,22 @@ function h(){var e=location.hash.length>1&&document.getElementById(location.hash
 a.onchange=b.onchange=f;f();h();addEventListener('hashchange',h);addEventListener('load',function(){setTimeout(h,250)});
 document.addEventListener('click',function(e){var p=e.target.closest('[data-pr]');if(!p)return;var me=p.closest('details'),was=L.filter(function(x){return x.open});L.forEach(function(x){x.open=x===me});addEventListener('afterprint',function(){was.forEach(function(x){x.open=true})},{once:true});print()})})();
 '''
-def main(E, N):
+def old(E, edu):
+    '''play3d 밖에서 따로 만든 열다섯: 글은 edu2.txt, 배움 노트는 trip3d/lnote.js의 LTXT'''
+    E2 = edu('edu2.txt'); js = (H.parent / 'trip3d/lnote.js').read_text(encoding='utf-8'); js = js[js.index('LTXT = {'):js.index('export function')]; N2 = {}
+    for b in re.split(r'\n  (?=[a-z]+: \[)', js)[1:]:
+        t = [m[1] or m[2] for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"([^\"\n]*)\"", b)]; assert len(t) % 3 == 0, b[:40]; N2[b.split(':')[0]] = dict(a={f'물음 {i // 3 + 1}': t[i:i + 3] for i in range(0, len(t), 3)})
+    if set(E2) != set(N2): raise SystemExit(f'edu2.txt와 lnote.js가 다름: {set(E2) ^ set(N2)}')
+    return E2, N2
+def main(E, N, edu):
     names = {d.name for d in (H / 'games').iterdir() if (d / 'game.js').exists()}
     if names != set(E): raise SystemExit(f'edu.txt와 게임 폴더가 다름: {names ^ set(E)}')
-    M = {n: json.loads((H / 'games' / n / 'meta.json').read_text(encoding='utf-8')) for n in E}; subs = []; out = []
+    M = {n: json.loads((H / 'games' / n / 'meta.json').read_text(encoding='utf-8')) for n in E}; E2, N2 = old(E, edu); E = {**E, **E2}; N = {**N, **N2}; M.update({n: dict(title=e['name'], how=[]) for n, e in E2.items()}); subs = []; out = []
     key = lambda n: (int(re.match(r'\d', E[n]['gr'])[0]), M[n]['title'])
     for n in sorted(E, key=key):
         e = E[n]; S = [re.sub(r'\(.*?\)', '', s) for s in e['sub'].split('·')]; [subs.append(s) for s in S if s not in subs]; note = next((v for k, v in M[n]['how'] if k == '선생님께'), ''); play = ''.join(f'<li><b>{X(k)}</b> {X(v)}</li>' for k, v in M[n]['how'] if k != '선생님께')
         rows = ''.join(f'<tr><th scope="row">{X(a[0])}</th><td>{X(a[1])}</td><td>{X(a[2]) if len(a) > 2 else ""}</td></tr>' for a in e['act'])
-        out.append(f'''<details class="g-it" id="{n}" data-s="{' '.join(S)}" data-g="{e['gr'].replace('학년', '').replace('~', '-')}"><summary><b>{X(M[n]['title'])}</b><span>{X(e['what'])}</span><em>{X(e['sub'])} {e['gr']}</em></summary><div class="g-bd"><dl class="g-ab"><dt>교육 목적</dt><dd>{X(e['goal'])}</dd><dt>기대하는 점</dt><dd>{X(e['hope'])}</dd><dt>수업에서</dt><dd>{X(e['use'])}</dd><dt>성취기준</dt><dd><ul>{''.join(f"<li><span>[{c}]</span>{X(t)}</li>" for c, t in e['std'])}</ul></dd>{f"<dt>알아 두기</dt><dd>{X(note)}</dd>" if note else ''}</dl><table class="g-t"><thead><tr><th scope="col">활동</th><th scope="col">배우는 것</th><th scope="col">이렇게 물어보세요</th></tr></thead><tbody>{rows}</tbody></table><details class="g-pl"><summary>놀이 방법 자세히</summary><ul>{play}</ul></details><details class="g-pl g-nb"><summary>배움 노트 물음과 본보기 답</summary><p>활동을 마치면 아이가 새 상황의 물음에 제 생각을 먼저 쓰고, 본보기와 견주어 고쳐요. 첫 화면의 '배움 노트'에서 모아 보고 인쇄할 수 있어요. 처음 쓴 글과 고친 글을 견주면 무엇을 알게 되었는지 보여요. 말이 달라도 까닭이 통하면 알맞은 답이에요.</p><ul>{''.join(f'<li><b>{X(k)}</b> {X(v[1])}<br><span>본보기</span> {X(v[2])}</li>' for k, v in N[n]['a'].items())}</ul></details><div class="g-go"><a href="../{n}/index.html">놀이 열기</a><button type="button" data-pr>이 설명서 인쇄</button></div></div></details>''')
+        out.append(f'''<details class="g-it" id="{n}" data-s="{' '.join(S)}" data-g="{e['gr'].replace('학년', '').replace('~', '-')}"><summary><b>{X(M[n]['title'])}</b><span>{X(e['what'])}</span><em>{X(e['sub'])} {e['gr']}</em></summary><div class="g-bd"><dl class="g-ab"><dt>교육 목적</dt><dd>{X(e['goal'])}</dd><dt>기대하는 점</dt><dd>{X(e['hope'])}</dd><dt>수업에서</dt><dd>{X(e['use'])}</dd><dt>성취기준</dt><dd><ul>{''.join(f"<li><span>[{c}]</span>{X(t)}</li>" for c, t in e['std'])}</ul></dd>{f"<dt>알아 두기</dt><dd>{X(note)}</dd>" if note else ''}</dl><table class="g-t"><thead><tr><th scope="col">활동</th><th scope="col">배우는 것</th><th scope="col">이렇게 물어보세요</th></tr></thead><tbody>{rows}</tbody></table>{f'<details class="g-pl"><summary>놀이 방법 자세히</summary><ul>{play}</ul></details>' if play else ''}<details class="g-pl g-nb"><summary>배움 노트 물음과 본보기 답</summary><p>활동을 마치면 아이가 새 상황의 물음에 제 생각을 먼저 쓰고, 본보기와 견주어 고쳐요. {"첫 화면의 &#39;배움 노트&#39;에서 모아 보고 인쇄할 수 있어요." if play else "끝 화면에서 쓰고 인쇄할 수 있어요."} 처음 쓴 글과 고친 글을 견주면 무엇을 알게 되었는지 보여요. 말이 달라도 까닭이 통하면 알맞은 답이에요.</p><ul>{''.join(f'<li><b>{X(k)}</b> {X(v[1])}<br><span>본보기</span> {X(v[2])}</li>' for k, v in N[n]['a'].items())}</ul></details><div class="g-go"><a href="../{n}/index.html">놀이 열기</a><button type="button" data-pr>이 설명서 인쇄</button></div></div></details>''')
     opt = ''.join(f'<option>{s}</option>' for s in subs)
     s = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3D 놀이 설명서</title><meta name="description" content="3D 놀이마다 교과, 학년, 배우는 내용, 교육 목적과 수업에서 쓰는 방법을 정리한 설명서."><style>{CSS}</style></head><body><main>
