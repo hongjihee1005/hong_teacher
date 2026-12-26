@@ -52,7 +52,7 @@ window.STALL=function(k,on){var c=STC[k][0],d=STC[k][1],s='',v='',i,x,P='M34 80h
 /* 장터 풍경 */
 window.MARKET=function(){var s='',i,j,x;
  for(i=0;i<130;i++){var sx=(i*173.300)%1600,sy=(i*61.700)%230;if(sy<46||(sx>540&&sx<1060&&sy<136))continue;s+='<circle cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" r="'+(i%7?1.100:1.900)+'" fill="#FFF3CF" opacity="'+(i%3?.38:.75)+'"/>';}
- s+=ep('#FFF3CF',1290,92,78,78,.06)+ep('#FFF3CF',1290,92,56,56,.09)+ep('#F6E3A1',1290,92,36)+p('#E3CB82','M1270 84a7 6 0 1 0 14 0 7 6 0 1 0-14 0zM1292 104a9 7 0 1 0 18 0 9 7 0 1 0-18 0zM1298 76a4.500 4 0 1 0 9 0 4.500 4 0 1 0-9 0z',.85);
+ s+='<g class="moon">'+ep('#FFF3CF',1290,92,78,78,.06)+ep('#FFF3CF',1290,92,56,56,.09)+ep('#F6E3A1',1290,92,36)+p('#E3CB82','M1270 84a7 6 0 1 0 14 0 7 6 0 1 0-14 0zM1292 104a9 7 0 1 0 18 0 9 7 0 1 0-18 0zM1298 76a4.500 4 0 1 0 9 0 4.500 4 0 1 0-9 0z',.85)+'</g>';
  var cl=function(x,y,k,o){return'<g transform="translate('+x+' '+y+') scale('+k+')" fill="#C9C2EA" opacity="'+o+'"><path d="M-90 12q4-16 26-13 8-22 34-16 12-18 36-6 24-8 32 12 28-4 40 13 14 12-6 12H-78q-16 0-12-2z"/></g>'};
  s+=cl(330,110,1,.13)+cl(1330,128,.9,.17)+cl(520,56,.6,.1)+cl(1080,40,.55,.1);
  s+=p('#1A1A40','M0 420q160-120 340-44t330-30 340 26 330-40 260 60v130H0z',.75);
@@ -77,5 +77,7 @@ window.MARKET=function(){var s='',i,j,x;
  s+=b+p('#211A30','M0 520h1600v110H0z')+st+'<path fill="url(#gl)" d="M0 520h1600v110H0z"/>'+p('#8A6A62','M0 518h1600v4H0z')+p('#fff','M0 518h1600v1.200H0z',.2);
  return'<svg class="street mkbg" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+s+'</svg>'};
 Object.keys(IN).forEach(function(k){STALL(k,0);STALL(k,1)});MARKET();
+/* 집 그림(app.js의 house)도 같은 명암을 씀 */
+window.GV=V;window.GX=hx;LANES.forEach(function(l){l.houses.forEach(function(h){[h.c,h.d,hx(h.c,.16),hx(h.c,-.16),hx(h.d,.16),hx(h.d,-.2)].forEach(V)})});['#F4EEDF','#1B2142','#FFE3A3','#8C8576','#E9D9B8','#6E5A44'].forEach(V);
 var e=document.createElement('div');e.id='vm';e.setAttribute('aria-hidden','true');e.innerHTML='<svg width="0" height="0"><defs><radialGradient id="stg"><stop offset=".3" stop-color="#FFD27A" stop-opacity=".46"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFC977" stop-opacity=".2"/><stop offset=".5" stop-color="#1A1430" stop-opacity=".12"/><stop offset="1" stop-color="#12162E" stop-opacity=".85"/></linearGradient>'+Object.keys(U).map(function(c){return'<linearGradient id="m'+c.slice(1)+'" x1=".2" y1="0" x2=".55" y2="1"><stop stop-color="'+hx(c,.24)+'"/><stop offset=".45" stop-color="'+c+'"/><stop offset="1" stop-color="'+hx(c,-.2)+'"/></linearGradient>'}).join('')+'</defs></svg>';document.body.appendChild(e);
 })();
