@@ -28,6 +28,7 @@ _used = sorted(set(re.findall(r"m\('(\w+)'", _map)))
 assert all(k in _PATHS for k in _used), [k for k in _used if k not in _PATHS]
 JS = JS.replace('/*HJ_ICONS*/{}', _json.dumps({k: _PATHS[k] for k in _used}, ensure_ascii=False))
 JS += '\n' + (pathlib.Path(__file__).with_name('shell.js')).read_text(encoding='utf-8')
+JS += '\n' + (pathlib.Path(__file__).with_name('foot.js')).read_text(encoding='utf-8')   # 꼬리말·학생 부르기는 언제나 화면 맨 아래(2026-12-25)
 # 선생님 로고(2026-12-25): 화면 위 막대와 인쇄 종이 아래 여백에 작게
 import importlib.util as _iu
 _sp = _iu.spec_from_file_location('hj_logo', ROOT / '_build/logo/logo.py'); _logo = _iu.module_from_spec(_sp); _sp.loader.exec_module(_logo)
@@ -77,7 +78,7 @@ def target(f, s):
     if rel.startswith(('work/class-assign/', 'work/budget/', 'work/curriculum/', 'work/changche/', 'work/private/', 'work/library/', 'project/changche/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'common/social/', 'common/subjbook/', 'break/origami/class.html')): return False   # 반편성 도우미·예산요구서 근거 찾기(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음, 창체 자료실(2026-12-12)도 같음
     if rel.startswith('project/escape/') and rel.endswith('-3d.html'): return False   # 3D 방탈출(2026-12-23): 자체 화면이라 덮개를 입히지 않음
     if rel.startswith('project/mine/'): return False   # 보석 광산 3D(2026-12-24): 자체 화면
-    if rel.startswith(('project/marble/', 'project/cannon/', 'project/fossil/', 'project/builder/', 'project/rhythm/', 'project/station/', 'project/rescue/', 'project/tower/')): return False   # 3D 놀이 여덟 가지(2026-12-25, _build/play3d): 자체 화면
+    if rel.startswith(('project/marble/', 'project/cannon/', 'project/fossil/', 'project/builder/', 'project/rhythm/', 'project/station/', 'project/rescue/', 'project/tower/', 'project/temple/', 'project/robot/', 'project/balloon/', 'project/hide/', 'project/crane/', 'project/bee/', 'project/bridge/', 'project/paint/', 'project/shadow/', 'project/pottery/', 'project/lander/', 'project/switch/', 'project/gear/', 'project/cake/', 'project/hill/', 'project/stars/')): return False   # 3D 놀이 스물네 가지(2026-12-25, _build/play3d): 자체 화면
     if rel.startswith('project/race/'): return False   # 연산 자동차 경주 3D(2026-12-25): 자체 화면
     if rel.startswith('project/bread/'): return False   # 맞춤법 빵집 3D(2026-12-24): 자체 화면
     if rel.startswith('project/saja/'): return False   # 사자성어 두루마리 3D(2026-12-24): 자체 화면

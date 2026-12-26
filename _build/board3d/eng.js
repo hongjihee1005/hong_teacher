@@ -2,9 +2,9 @@
 import { FR } from '../shop3d/frame.js';
 import * as THREE from 'three'; import { HJRenderer } from '../mark3d/mark.mjs';
 import { piece, die, upQ, starM, TEAM } from '../trip3d/board.js';
-import { seat as seatUI, norm, who, rows, whoPick, whoBind } from '../trip3d/seat.js';
+import { seat as seatUI, norm, who, rows, whoPick, whoBind, count, alone } from '../trip3d/seat.js';
 import { canTex } from '../escape3d/core3d.js';
-export { THREE, piece, die, upQ, starM, TEAM, canTex, norm, who, rows, whoPick };
+export { THREE, piece, die, upQ, starM, TEAM, canTex, norm, who, rows, whoPick, count, alone };
 export const $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, ri = n => Math.floor(Math.random() * n), sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1);[a[i], a[j]] = [a[j], a[i]] } return a };
 export const view = $('#shView'), cv = $('#shCv'), panel = $('#shPanel'), hud = $('#sdHud'), LINES = window.SHL, hx = c => '#' + c.toString(16).padStart(6, '0');
 /* S: 지금 상태. mode 화면, busy 움직이는 중, seq 화면이 바뀌면 늘어나는 번호(기다리던 일을 그만두게 함) */
@@ -34,7 +34,7 @@ panel.onclick = e => { const b = e.target.closest('[data-a]'); if (b && b.datase
 export const pick = (name, a, L, on) => `<fieldset class="tr-g"><legend>${name}</legend>${L.map(([v, t]) => `<button type="button" data-a="${a}" data-i="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</fieldset>`;
 export const bindWho = (db, save) => whoBind(panel, db, save, FX.pop);
 /* 말 고르기: db.n이 1이면 혼자, packs는 TEAM 차례로 만든 말 묶음들, two는 혼자서 말 둘을 움직이는 놀이 */
-export const seat = (db, packs, done, two) => { const n = db.n; clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? who(db, i) : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop }, done) };
+export const seat = (db, packs, done, two, sub) => { const n = db.n; clear(); S.mode = 'seat'; $('#shHome').hidden = false; seatUI(n === 1 && two ? 2 : n, i => n > 1 ? who(db, i) : two ? ['첫째', '둘째'][i] : '', packs, { show, btn, act: f => S.act = f, pop: FX.pop, sub }, done) };
 export const josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 44032) % 28 ? a : b);
 /* 주사위 던지기: d를 P1로 굴려 n이 위로 */
 export async function throwDie(d, n, P1, h = 2.6) { FX.dice(); const q0 = d.quaternion.clone(), q1 = upQ(n, .3 + Math.random() * .5), ax = V(Math.random() - .3, .4, Math.random() - .5).normalize(), sp = new THREE.Quaternion(), P0 = d.position.clone(); await mv(1.05, k => { d.position.lerpVectors(P0, P1, k); d.position.y = P1.y + Math.abs(Math.cos(k * PI * 2.5)) * (1 - k) * h; sp.setFromAxisAngle(ax, (1 - k) * 13); d.quaternion.copy(q0).slerp(q1, Math.min(1, k * 1.6)).premultiply(sp) }); d.quaternion.copy(q1); d.position.copy(P1) }

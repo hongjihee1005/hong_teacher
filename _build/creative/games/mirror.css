@@ -28,3 +28,12 @@
 @media (prefers-reduced-motion:reduce){.mr-c.mr-hint{animation:none}}
 
 @media screen and (min-width:1000px){.mr-wrap.mr-wrap{width:min(560px,calc(440px * var(--w) / var(--h)));margin:0}}
+.mr-view{width:100%}.mr-zoom{display:flex;justify-content:center;gap:8px;margin-bottom:8px}.mr-zoom[hidden],.mr-zb[hidden]{display:none!important}
+.mr-zb.mr-zb.mr-zb{min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:700 17px/1.2 var(--body);cursor:pointer}
+@media screen and (min-width:1000px){.mr-view{width:auto}}
+/* 휴대폰: 판을 화면 양 끝까지 넓힘. 처음 그림 쪽을 밀면 쪽이 위아래로 움직임(판이 화면을 거의 채워도 갇히지 않게) */
+@media screen and (max-width:640px){
+ .mr-view{width:calc(100vw - 8px);overflow:hidden;flex:none}
+ .mr-wrap{width:min(100%,calc(var(--w) * 52px),calc(66vh * var(--w) / var(--h)));margin-top:0}
+ .mr-board{touch-action:auto}.mr-c.mr-g{touch-action:pan-y}
+}
