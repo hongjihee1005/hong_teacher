@@ -175,7 +175,7 @@
       if ((dn ? 'DFR' : 'UFR').indexOf(s.f) < 0) return; var p = s.p.slice();
       if (o.mini) { if (p.filter(function (v) { return v !== 0; }).length < 3) return; p = p.map(function (v) { return v / 2; }); }
       var ax = s.f === 'F' ? 2 : s.f === 'R' ? 0 : 1, u = (ax + 1) % 3, v = (ax + 2) % 3, q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (k) { var a = p.slice(); a[ax] = p[ax] + (p[ax] > 0 ? .5 : -.5); a[u] += k[0] * .385; a[v] += k[1] * .385; return a; });
-      var c = o.on && !o.on(s, i) ? '#454C58' : C.COLORS[st[i]] || '#454C58', d = 'M' + P(q) + 'Z';
+      var c = o.on && !o.on(s, i) ? '#8795A9' : C.COLORS[st[i]] || '#8795A9', d = 'M' + P(q) + 'Z';
       out.push('<path d="' + d + '" fill="' + c + '" stroke="' + c + '" stroke-width="5" stroke-linejoin="round"/>' + (s.f === 'R' || s.f === 'D' ? '<path d="' + d + '" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round" opacity="' + (s.f === 'D' ? 0 : .13) + '"/>' : ''));
     });
     return '<svg class="cv-iso" viewBox="-104 -110 208 236" aria-hidden="true">' + out.join('') + '</svg>';

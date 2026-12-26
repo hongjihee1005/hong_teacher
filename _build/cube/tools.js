@@ -49,7 +49,7 @@
         '<div class="cb-r"><h2 class="cb-h">내 큐브 색을 그대로 칠해요</h2><div class="cb-txt"><p>진짜 큐브를 <b>노란 면 위, 초록 면 앞</b>으로 들고 같은 색으로 칠해요. 가운데 칸은 정해져 있어요.</p><p class="cb-face">U 위 <i></i> F 앞 <i></i> R 오른쪽 <i></i> B 뒤 <i></i> L 왼쪽 <i></i> D 아래</p></div><p><button class="cb-btn go" data-a="go">도우미에게 묻기{i:next}</button></p><div class="cb-msg" aria-live="polite"></div><div class="cb-res"></div></div>';
       pal(panel.querySelector('.cb-palhost'), color, function (c) { color = c; });
       var net = panel.querySelector('.cb-netin');
-      function draw() { net.innerHTML = V.net(st.replace(/\./g, '?'), { cell: 34, letters: true, w: 420 }); net.querySelectorAll('rect[data-i]').forEach(function (r) { var i = +r.getAttribute('data-i'); if (st[i] === '.') r.setAttribute('fill', '#454C58'); r.setAttribute('role', 'button'); r.setAttribute('aria-label', C.ST[i].f + '면 ' + (i % 9 + 1) + '번 칸'); }); }
+      function draw() { net.innerHTML = V.net(st.replace(/\./g, '?'), { cell: 34, letters: true, w: 420 }); net.querySelectorAll('rect[data-i]').forEach(function (r) { var i = +r.getAttribute('data-i'); if (st[i] === '.') r.setAttribute('fill', '#D9E0E9'); r.setAttribute('role', 'button'); r.setAttribute('aria-label', C.ST[i].f + '면 ' + (i % 9 + 1) + '번 칸'); }); }
       draw();
       net.onclick = function (e) { var r = e.target.closest('rect[data-i]'); if (!r) return; var i = +r.getAttribute('data-i'); if (i % 9 === 4) return; st = st.slice(0, i) + color + st.slice(i + 1); draw(); };
       panel.querySelector('[data-a=solved]').onclick = function () { st = C.SOLVED; draw(); };
@@ -142,12 +142,12 @@
     var x = function (i) { return pad + (W - pad - 12) * (n === 1 ? 0 : i / (n - 1)); }, y = function (t) { return H - 28 - (H - 48) * t / mx; };
     var g = '<svg class="cb-graph" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="기록 그래프(아래로 갈수록 빠름)">';
     for (var k = 0; k <= 4; k++) { var v = mx * k / 4; g += '<line x1="' + pad + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="currentColor" stroke-opacity=".2"/><text x="' + (pad - 6) + '" y="' + (y(v) + 4) + '" font-size="12" text-anchor="end" fill="currentColor">' + Math.round(v / 1000) + '초</text>'; }
-    g += '<polyline fill="none" stroke="#FFD02E" stroke-width="3" points="' + list.map(function (t, i) { return x(i) + ',' + y(t); }).join(' ') + '"/>';
-    list.forEach(function (t, i) { g += '<circle cx="' + x(i) + '" cy="' + y(t) + '" r="4" fill="#FFD02E"/>'; });
+    g += '<polyline fill="none" stroke="#E09C00" stroke-width="3" points="' + list.map(function (t, i) { return x(i) + ',' + y(t); }).join(' ') + '"/>';
+    list.forEach(function (t, i) { g += '<circle cx="' + x(i) + '" cy="' + y(t) + '" r="4" fill="#E09C00"/>'; });
     var a5 = []; for (var i = 4; i < n; i++) a5.push([i, ao(list.slice(0, i + 1), 5)]);
-    if (a5.length > 1) g += '<polyline fill="none" stroke="#6FA8FF" stroke-width="2.5" stroke-dasharray="6 4" points="' + a5.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join(' ') + '"/>';
+    if (a5.length > 1) g += '<polyline fill="none" stroke="#2467D6" stroke-width="2.5" stroke-dasharray="6 4" points="' + a5.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join(' ') + '"/>';
     g += '<text x="' + pad + '" y="' + (H - 8) + '" font-size="12" fill="currentColor">처음</text><text x="' + (W - 8) + '" y="' + (H - 8) + '" font-size="12" text-anchor="end" fill="currentColor">최근</text></svg>';
-    return g + '<p class="cb-cg">노란 선: 한 번씩 잰 기록, 파란 점선: 다섯 번 평균. 선이 내려갈수록 빨라진 거예요.</p>';
+    return g + '<p class="cb-cg">주황 선: 한 번씩 잰 기록, 파란 점선: 다섯 번 평균. 선이 내려갈수록 빨라진 거예요.</p>';
   }
   function records(panel) {
     var kind = DB.tk || 'all';
