@@ -5,7 +5,7 @@ var SOFT={'합니다':'높임말','해요':'높임말','한다':'예사말','해
 function tone(s,L){s=s.replace(/["”’).!?\s]+$/,'');return /(니다|니까|시다|십시오)$/.test(s)?'합니다':/(요|죠)$/.test(s)?'해요':/다$/.test(s)?'한다':L&&/(어|아|야|지|자|래|워|줘|해|봐|게|니)$/.test(s)?'해':''}
 g.CHECK=function(P,D,kind,N){var out=[],all=[],add=function(k,t,w){out.push({k:k,t:t,w:w})};
  P.forEach(function(p){var raw=(D[p.k]||'').trim();if(!raw)return;
-  if(!/[.!?]["”’)]*$/.test(raw))add(p.k,'문장 끝에 부호가 없어요','마침표나 물음표, 느낌표를 찍어요.');
+  if(!p.np&&!/[.!?]["”’)]*$/.test(raw))add(p.k,'문장 끝에 부호가 없어요','마침표나 물음표, 느낌표를 찍어요.');
   if(/[가-힣][.!?][가-힣]/.test(raw))add(p.k,'문장과 문장이 붙어 있어요','마침표 뒤에서 한 칸 띄어 써요.');
   if(/ {2,}/.test(D[p.k].trim()))add(p.k,'빈칸이 두 칸이에요','띄어쓰기는 한 칸이면 돼요.');
   sents(raw).forEach(function(s){all.push([p.k,s]);
@@ -25,11 +25,13 @@ g.CHECK=function(P,D,kind,N){var out=[],all=[],add=function(k,t,w){out.push({k:k
   ['d1','r2','d2'].forEach(function(k){(((D[k]||'').match(/\d+(?=\s*명)/g))||[]).some(function(x){if(!ok[+x]){add(k,'‘'+x+'명’이 표와 맞는지 봐요','표의 수를 더하거나 빼도 나오지 않는 수예요. 다시 세어 봐요.');return true}})});
   if(!/\d/.test(D.d1||'')&&(D.d1||'').trim())add('d1','몇 명인지 수가 없어요','표를 보고 사람 수를 넣으면 더 정확해요.');
   var q=/(\d+)\s*명/.exec(D.r1||'');if(q&&+q[1]!==sum)add('r1','표의 합계는 '+sum+'명이에요','글에는 '+q[1]+'명이라고 썼어요. 대답하지 않은 친구가 있었는지, 잘못 세었는지 봐요.')}
- if(kind==='arg'){['d1','d2'].forEach(function(k){if((D[k]||'').trim()&&!/따르면|의하면|말씀|말했|밝혔|나와 있|실려|실린|조사|설문|기사|책|누리집|보도|발표|통계|자료|「/.test(D[k]))add(k,'어디에서 온 자료인지 드러나지 않아요','‘~에 따르면’처럼 출처를 글 속에 밝혀요.')});
+ if(kind==='arg'||kind==='deb'){(kind==='arg'?['d1','d2']:['d1']).forEach(function(k){if((D[k]||'').trim()&&!/따르면|의하면|말씀|말했|밝혔|나와 있|실려|실린|조사|설문|기사|책|누리집|보도|발표|통계|자료|「/.test(D[k]))add(k,'어디에서 온 자료인지 드러나지 않아요','‘~에 따르면’처럼 출처를 글 속에 밝혀요.')});
   if((D.cl||'').trim()&&!/야 |야만|시다|자[.!]|필요|좋겠|바람직|반대|찬성|안 됩니다|안 된다|안 돼|옳|주장/.test(D.cl))add('cl','주장인지 다시 읽어 봐요','‘~해야 합니다’처럼 맺으면 또렷해요.');
-  ['cl','r1','r2','end'].forEach(function(k){if(/것 같|아마|인 듯/.test(D[k]||''))add(k,'자신 없어 보이는 말이 있어요','‘~인 것 같다’, ‘아마’를 빼면 주장에 힘이 생겨요.')})}
+  ['cl','r1','r2','an','end'].forEach(function(k){if(/것 같|아마|인 듯/.test(D[k]||''))add(k,'자신 없어 보이는 말이 있어요','‘~인 것 같다’, ‘아마’를 빼면 주장에 힘이 생겨요.')})}
  if(kind==='cmp'&&N&&(D.op||'').trim())N.forEach(function(w){w=w.trim();if(w&&D.op.replace(/\s/g,'').indexOf(w.replace(/\s/g,''))<0)add('op','처음에 이름이 빠졌어요: '+w,'무엇과 무엇을 견주는 글인지 처음에 알려 줘요.')});
- if(kind==='exp')['d1','d2','end'].forEach(function(k){var v=(D[k]||'').replace(/\s/g,'');if(v&&v.length<=14&&/재미있|재밌|좋았|신기|즐거|멋있|멋졌/.test(v))add(k,'왜 그런 느낌이 들었나요?','무엇이 그런 마음을 들게 했는지 한마디 더 써 봐요.')});
+ if(kind==='exp'||kind==='me')['d1','d2','end'].forEach(function(k){var v=(D[k]||'').replace(/\s/g,'');if(v&&v.length<=14&&/재미있|재밌|좋았|신기|즐거|멋있|멋졌/.test(v))add(k,'왜 그런 느낌이 들었나요?','무엇이 그런 마음을 들게 했는지 한마디 더 써 봐요.')});
+ if(kind==='deb'&&(D.ob||'').trim()&&!/반대|걱정|생각|물론|의견|주장|말하|우려|다고|라고|지적/.test(D.ob))add('ob','누구의 생각인지 드러나지 않아요','‘~라고 생각하는 사람도 있습니다’처럼 상대의 생각임을 밝혀요.');
+ if(kind==='med')P.forEach(function(p,i){var v=(D[p.k]||'').replace(/\s/g,'').length;if(v>(i?32:16))add(p.k,i?'카드에 담기에 글이 많아요':'제목이 길어요',i?'그림으로 보여 줄 수 있는 말은 빼 봐요.':'열다섯 글자쯤으로 줄이면 눈에 더 잘 들어와요.')});
  return out};
 /* 원고지 칸 나누기: 문단 첫 칸 비우기, 줄 첫 칸에는 빈칸을 두지 않기, 부호가 줄 첫 칸에 오면 앞줄 끝 칸에 함께, 마침표·쉼표 뒤에는 칸을 비우지 않기, 숫자는 두 개씩 */
 g.CELLS=function(text,n){var rows=[],row=[''],T=text.replace(/\s+/g,' ').trim(),i=0;
