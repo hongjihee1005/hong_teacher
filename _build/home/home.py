@@ -28,13 +28,16 @@ def places(k):
     for q in P['rooms']:
         x, y, w, h = box(q['p'] + q['p2']); cp = ','.join(f'{(a - x) / w * 100:.1f}% {(b - y) / h * 100:.1f}%' for a, b in q['p'])
         R.append([f'{lit(x, y, w, h)};--cp:polygon({cp})', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg'])
-    a, b = P['yard']; R.append([f'{lit(a[0], a[1], min(b[0], 99.5) - a[0], b[1] - a[1])};--cp:none', ''])
+    a, b = P['yard']; q = P['yl']; w, h = min(b[0], 99.5) - a[0], q['l'][1] + 3.4 - a[1]
+    R.append([f'{lit(a[0], a[1], w, h)};--cp:none', f'left:{(q["l"][0] - a[0]) / w * 100:.1f}%;top:{(q["l"][1] - a[1]) / h * 100:.1f}%;--r:{q["rot"]}deg'])
     c, r = P['clock']; cr = r[0] - c[0]
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
 def block(gdir, page):
     N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('교실 도구', 'tools/index.html'), ('쉬는 시간', 'break/index.html')]
     PL = {k: places(k) for k, _ in SCH}; A = PL['a']
     rooms = ''.join(f'<a class="hm-rm{" hm-yd" if i == 9 else ""}" href="{u}"' + (f' data-g="{i + 1}"' if i < 6 else '') + f' style="{A["r"][i][0]}"><b style="{A["r"][i][1]}">{n}</b></a>' for i, (n, u) in enumerate(N))
+    import importlib.util as U; sp = U.spec_from_file_location('hj_sky', HERE / 'sky.py'); sky = U.module_from_spec(sp); sp.loader.exec_module(sky)
+    air = '<div class="hm-far" aria-hidden="true"></div><div class="hm-air" aria-hidden="true">' + '<i></i>' * 12 + '</div>'
     clock = (f'<svg class="hm-ck" viewBox="-50 -50 100 100" aria-hidden="true" style="{A["c"]}">'
              '<g stroke="#2A3550" stroke-linecap="round"><path id="hmH" d="M0 5V-20" stroke-width="6"/><path id="hmM" d="M0 6V-31" stroke-width="4"/></g><circle r="4" fill="#D9483B"/></svg>')
     ar = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
@@ -54,7 +57,7 @@ def block(gdir, page):
         al += f'<section class="hm-d{" hj-tonly" if "hj-tonly" in cls else ""}"><h2 class="sec-h">{nm}</h2><a class="hm-dl" href="{url}">{"오늘의 업무 열기" if nm == "업무" else nm + " 열기"}</a>{gr}</section>'
     css, js = ((HERE / f).read_text(encoding='utf-8') for f in ('home.css', 'home.js'))
     st = ''.join(f'.hm[data-g="{g}"]{{--tint:{a};--ink:{b}}}' for g, (a, b) in TINT.items())
-    return (f'<!--hj-gdir--><style id="hm-css">{ff}{css}{st}</style><div class="hm" data-g="3" data-s="a"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">'
+    return (f'<!--hj-gdir--><style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="3" data-s="a"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">{air}'
             f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 교실 도구, 마당은 쉬는 시간">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-a.webp)}}</style></noscript>'
             f'<div class="hm-pan"><h2 class="sec-h">학년별 수업</h2><div class="hm-tb" role="group" aria-label="학년 고르기">{tabs}<span>학년</span></div>{pans}</div></div>'
             f'<div class="hm-all">{al}</div><script>{js}</script><!--/hj-gdir-->')
