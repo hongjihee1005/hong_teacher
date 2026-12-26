@@ -25,7 +25,7 @@ def panel(g, gd):
             for u, _, t in links(c, 'hd-sem'): V.setdefault(t[0], []).append(f'<a href="{u}">' + (f'{t} 교과서' if v == '교과서' else '홍지희 선생님 버전') + '</a>')
         t = ''.join(f'<p data-m="{m}">{"".join(V[m])}</p>' for m in sorted(V)) or '<p>' + ''.join(f'<a href="{u}">{t}</a>' for u, x, t in links(b, 'hd-gl')[:2]) + '</p>'
         rows += cell(k, head, SUB[k], t, 0)
-    if g < 3: rows += cell('daily', f'common/study/g{g}.html', '날마다', f'<p><a href="common/study/g{g}.html">일일학습</a><a href="project/daily/g{g}.html">일일수학</a></p>', 0) + cell('play', f'project/play3d/index.html#g{g}', '놀이', f'<p><a href="project/play3d/index.html#g{g}">3D 체험관</a><a href="project/mathgame/g{g}.html">교과수학게임</a></p>', 'class/img/dice.webp')
+    if g < 3: rows += cell('daily', f'common/study/g{g}.html', '날마다', f'<p><a href="common/study/g{g}.html">일일학습</a><a href="project/daily/g{g}.html">일일수학</a></p>', 0) + cell('play', f'project/play3d/index.html#g{g}', '놀이', f'<p><a href="project/play3d/index.html#g{g}">3D 체험관</a><a href="break/origami/g{g}.html">종이접기</a></p>', 'class/img/dice.webp')
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업"{"" if g == 3 else " hidden"}><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수'), '교육 프로그램': ('수학게임', '3D 체험관', '사고전략', '창체 자료실'), '교실 도구': ('화면 캡처', 'PDF', '서명 받기', '포스트잇'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '판 놀이')}   # 첫 화면에 보이는 네 가지(나머지는 '모두 보기'에)

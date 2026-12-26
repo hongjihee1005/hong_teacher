@@ -213,6 +213,11 @@ def gfind(g, gd):
         nm = re.sub(r'^[^\w가-힣]+', '', nm).strip()
         if not nm or href in seen: return
         seen.add(href); rows.append([nm, href, where])
+    # 단원 이름(2026-12-26): 선생님은 보통 단원으로 찾으므로 맨 앞에. 누르면 그 단원이 펼쳐짐(#unit-N)
+    import importlib.util as U; sp = U.spec_from_file_location('hj_home', ROOT / '_build/home/home.py'); hm = U.module_from_spec(sp); sp.loader.exec_module(hm)
+    for k, v, c in [(k, v, c) for k, b in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S) for v, c in re.findall(r'<div class="hd2-c" data-v="([^"]+)">(.*?)</div></div>', b, re.S)]:
+        for u, _, t in hm.links(c, 'hd-sem'):
+            for n, x in hm.units(f'grade{g}/{u}'): add(x, f'{u}#unit-{n}', f'{SUBJ_NM.get(k, "")} {"교과서" if v == "교과서" else "홍지희 버전"} {t} {n}단원')
     for k, body in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
         sub = SUBJ_NM.get(k, '')
         for lab, cells in re.findall(r'<span class="hd-lab">(.*?)</span><div class="hd-sems">(.*?)</div>', body, re.S):
@@ -241,7 +246,7 @@ def play3d(g):
         if not ln.strip() or ln[0] == '#': continue
         c = [x.strip() for x in ln.split('|')]; a, z = map(int, c[3].split('-'))
         if a <= g <= z: yield c[0], c[1]
-GEX = {1: '받아쓰기, 덧셈', 2: '받아쓰기, 곱셈', 3: '분수, 자석, 지도', 4: '각도, 물, 지역', 5: '비율, 빛, 역사', 6: '비례식, 산과 염기, 역사'}
+GEX = {1: '받아쓰기, 게임', 2: '받아쓰기, 곱셈', 3: '분수, 동물, 소리', 4: '각도, 자석, 지역', 5: '분수, 날씨, 유물', 6: '비와 비율, 산과 염기'}   # 예시는 실제로 찾아지는 말만(고치면 한 번씩 넣어 볼 것)
 
 def put_gdir(s, rel):
     s = GDIR_RE.sub('', s)
