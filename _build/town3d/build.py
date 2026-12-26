@@ -1,4 +1,4 @@
-"""영어 마을 심부름 3D(3~6학년 영어 부탁 40가지, 혼자, 2026-12-24 선생님 요청). 원본: town.txt(자료) · town.js(마을·물건) · main.js(놀이) · page.html · town.css(+ shop·mine·seodang·bread·look.css) · lines.json(한국어 말소리) · voice/(영어 녹음, 이름은 '목소리 번호:글'의 md5 앞 10자)
+"""영어 마을 심부름 3D(3~6학년 영어 부탁 40가지, 혼자, 2026-12-24 선생님 요청). 원본: town.txt(자료) · town.js(마을·물건) · main.js(놀이) · page.html · town.css(+ shop·mine·seodang·bread·look.css) · lines.json(한국어 말소리) · voice/(영어 녹음, 이름은 '목소리 번호:글'의 md5 앞 10자, 만들기 voice/rec.py) · match.js(말하기·쓰기 채점, 점검 test.mjs) · speak.js(마이크)
 쓰는 법: NODE_PATH=<node_modules> python3 _build/town3d/build.py <esbuild> → project/town/index.html + v/3~6.js(학년마다 영어 목소리)
 python3 _build/town3d/build.py lines 파일 → 아직 녹음하지 않은 한국어 말만 파일로"""
 import sys, json, re, base64, subprocess, os
@@ -25,6 +25,8 @@ for l in rd(H / 'town.txt').splitlines():
     if l.startswith('= '): g = int(l[2:]); continue
     if not l.strip() or l[0] == '#': continue
     w, e, k, sh, b, x, c, ck, r, rk, y = l.split('|'); Q.append(dict(g=g, w=int(w), e=e, k=k, s=sh, b=b, x=x.split(','), c=c, ck=ck, r=r, rk=rk, y=y.split('/')))
+OR = json.loads(subprocess.run(['node', '--experimental-default-type=module', '--input-type=module', '-e', f"import {{ orderOf }} from '{(H / 'match.js').as_uri()}'; console.log(JSON.stringify({json.dumps([q['b'] for q in Q])}.map(orderOf)))"], capture_output=True, text=True, check=True).stdout)   # 말하기·쓰기에서 쓰는 주문하는 말
+for q, o in zip(Q, OR): q['o'] = o
 assert len(Q) == 40 and all(len(q['x']) == 2 and len(q['y']) == 2 and q['s'] in NM and q['w'] in WHO for q in Q)
 es = next((a for a in sys.argv[1:]), 'esbuild'); v = subprocess.run([es, str(H / 'main.js'), '--bundle', '--minify', '--format=iife', '--charset=utf8', '--legal-comments=inline'], capture_output=True, text=True, env=dict(os.environ))
 if v.returncode: sys.exit(v.stderr)
@@ -33,6 +35,7 @@ rep = dict(BRK=rd(E / 'brk.js').replace("var SEL = '", "var SEL = '.sh-panel h2,
 out = ROOT / 'project/town/index.html'; (out.parent / 'v').mkdir(parents=True, exist_ok=True); out.write_text(re.sub(r'\{(CSS|SOUND|LINES|VOICE|VIEW|DATA|BRK)\}', lambda m: rep[m.group(1)], rd(H / 'page.html')), encoding='utf-8'); print(out, out.stat().st_size // 1024, 'KB')
 CO = [x for k, n in NM.items() for x in ((CL[k], f'Welcome to the {n}!'), (CL[k], f'Sorry, this is the {n}.'))] + [x for v in SID.values() for x in ((v, 'Thank you so much!'), (v, 'Hello! Can you help me?'))] + [(5, 'Here you are.')]; miss = []
 for g in range(3, 7):
-    T = list(dict.fromkeys(CO + [x for q in Q if q['g'] == g for x in ((SID[q['w']], q['e']), (CL[q['s']], q['c']), (5, q['r']))])); miss += [t for t in T if not hv(*t).exists()]
+    T = list(dict.fromkeys(CO + [x for q in Q if q['g'] == g for x in ((SID[q['w']], q['e']), (CL[q['s']], q['c']), (5, q['r']), (5, q['o']))])); miss += [t for t in T if not hv(*t).exists()]
     (out.parent / f'v/{g}.js').write_text('Object.assign(window.V3V,' + J({ky(*t): b64(hv(*t)) for t in T if hv(*t).exists()}) + ');', encoding='utf-8')
 print('영어 녹음 빠짐', len(miss), miss[:5])
+if miss: Path(H / 'voice/miss.json').write_text(json.dumps(miss, ensure_ascii=False), encoding='utf-8')   # voice/rec.py가 읽어 녹음하고 지움
