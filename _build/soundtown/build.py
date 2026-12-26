@@ -5,7 +5,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[1]
 rd = lambda n: (H / n).read_text(encoding='utf-8'); b64 = lambda b: base64.b64encode(b).decode()
-page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('data2.js') + rd('data3.js') + rd('cast.js') + rd('art.js') + rd('art2.js') + rd('art5.js') + rd('art4.js') + rd('art6.js') + rd('art7.js') + rd('art3.js'), rd('app.js').replace('/*@MARKET@*/', rd('app2.js'))
+page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('data2.js') + rd('data3.js') + rd('cast.js') + rd('art.js') + rd('art2.js') + rd('art5.js') + rd('art4.js') + rd('art6.js') + rd('art7.js') + rd('art3.js') + rd('art8.js'), rd('app.js').replace('/*@MARKET@*/', rd('app2.js'))
 # 영어 자료에 넣지 않는 말(영어 마을 심부름과 같은 목록) — 낱말·끝소리를 바꾼 말·이야기를 모두 봄
 import subprocess, sys; sys.path.insert(0, str(H.parent / 'town3d')); import ban
 said = json.loads(subprocess.run(['node', '-e', 'globalThis.window=globalThis;' + rd('data.js') + rd('data2.js') + rd('data3.js') + rd('said.js')], capture_output=True, text=True, check=True).stdout)
