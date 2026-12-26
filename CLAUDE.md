@@ -1698,6 +1698,14 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 - 학년 쪽 '자료 찾기'에는 그 학년 3D 게임 이름이 저절로 들어감(`apply_theme.py`의 `play3d()`).
 - **과목방·길잡이 '더 보기'의 갈래와 차례는 `apply_theme.py`의 `gkind()` 하나로:** 수업(교과서 1·2학기 → 홍지희 버전 1·2학기 → 선생님용) · 연습 · 놀이·활동 · 영상. 과목방에 카드를 더하면 아무 묶음에나 넣고 `python3 _build/menutabs/rooms.py` → `apply_theme.py`(수업이 모두 준비 중인 방은 수업 묶음이 맨 뒤). 2026-10-24의 '기초연산·교과수학게임이 맨 앞' 차례는 이것으로 바뀜.
 
+### 업무 다시 짬 (2026-12-26 선생님: '수정하는 수준이 아니라 재디자인, 재구조화')
+
+- **업무 첫 화면 `work/index.html`이 곧 메뉴:** 왼쪽 오늘 할 일, 오른쪽 도구 그림판. 판마다 하는 일이 다름(감염병은 그 자리에서 찾기 `disease-code/index.html?q=…`, 연수는 목표 조건을 채운 만큼 고리 — `hj-training-sum`, 반편성은 반 판 그림, 개인 방은 업무·자료 두 문). '업무 전체 보기'(`work/menu/`)는 여기로 합침.
+- **도구 쪽은 위 막대 하나:** 업무로 · 이름 · 그 도구의 단계나 탭 · '다른 도구'(그림판 펼침). 도구마다 색이 다름. **왼쪽에 단추를 늘어놓는 목록, 쪽마다 다른 남색 머리로 되돌리지 말 것**(왼쪽 목록은 만들어 보였다가 선생님이 '메뉴 버튼이 마음에 안 든다'고 하심).
+- **개인 방 `work/private/index.html`:** 비밀번호가 같던 개인 업무방·개인 자료방을 탭 둘(업무 · 자료 `#lib`, 자료 찾기)로 합침. 업무는 `_build/private/build.py`의 `ROOMS`, 자료는 `_build/library/build.py`의 `TOP`·`GROUPS`에 한 줄 더하고 `python3 _build/private/build.py`. `work/library/`·`work/curriculum/`·`work/changche/`는 새 자리로 넘기는 안내 쪽(지우지 말 것) — `_build/curriculum`·`_build/changche_work` 빌드는 없앰.
+- 원본 `_build/work/`: `shell.py`(막대·그림판·옛 주소, `TOOLS`) · `art.py`(도구 그림과 색 `C`) · `shell.css` · `base.css`(감염병·연수·개인 방 바탕) · `today.css`(업무 첫 화면, `_build/class/build.py`가 넣음). 반편성·예산은 HTML이 원본이고 `python3 _build/work/shell.py`가 틀만 다시 넣음(쪽의 `<!--slot-->` 조각이 막대 가운데로 감). 모두 공통 덮개를 입히지 않음(`hj-notheme`). 도구를 더하면 `shell.py`·`art.py`·`apply_theme.py`의 `WORK`·`index.html` 업무 판에 넣을 것.
+- 아래 업무 도구별 설명 가운데 화면·덮개·자리(`.wk-tools`, 남색 머리, 카드 자리) 이야기는 예전 것이고, 하는 일·자료·기록 설명은 그대로 맞음. 반편성·예산의 claude.ai 아티팩트는 예전 화면 그대로임.
+
 ### 업무 › 반편성 도우미 (`work/class-assign/`, 2026-12-11)
 
 - 선생님 요청 '업무 메뉴에 올려줘'. 위 메뉴 '업무'를 펼침으로 바꿈(`apply_theme.py`의 `WORK`: 오늘의 업무 · 반편성 도우미, 펼침 단추 자체에 `hj-tonly` — 선생님 모드에서만 보임), 메인 첫 화면 업무 판(`index.html`의 `section.bn-e`)과 업무 쪽(`_build/class/build.py`가 넣는 `.wk-tools` 줄)에 카드. `TONLY`에 `work/class-assign` 추가.
