@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""프로젝트 › 독서교육 추천도서 페이지 만들기 (2026-10-05)
+"""교육 프로그램 › 독서교육 추천도서 만들기 (2026-10-05, 2026-12-26 책장 하나로 새로 짬)
 
-    python3 _build/reading/build.py         # project/reading/g1~g6.html, s-*.html, orgs.html
+    python3 _build/reading/build.py         # project/reading/ 13쪽을 모두 만들고 메뉴 디자인(apply_theme)까지 입힘
     python3 _build/reading/build.py check   # 자료 점검만
+
+짜임: 첫 화면(index.html)이 책 전부가 있는 책장. 학년·교과·갈래·추천한 곳·찾기로 그 자리에서 고름.
+      예전 주소 g1~g6.html · s-*.html은 같은 책장이 그 학년·교과로 고른 채 열리는 쪽. orgs.html은 고른 기준과 추천 기관.
+      책 칸은 이 파일이 HTML로 그려 두므로 스크립트가 안 돌아도 목록이 보임.
 
 자료: data/grades.json(학년별) · data/subjects.json(교과별) — 책마다 추천 기관 recs=[{org, detail, url}]
       orgs.py — 추천 기관 소개(이름은 recs의 org와 같아야 함)
 같은 책이 여러 곳(학년별·교과별)에 있으면 추천 기관을 합쳐서 셉니다(어느 페이지에서나 같은 수).
 차례: 추천 기관 수가 많은 책부터(같으면 교과서 수록 → 제목 가나다).
-화면: page.html + page.css + app.js. 목록 project/reading/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py).
-고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음).
+화면: page.html + page.css + app.js, 표지 자리 그림 covers.py(실제 표지 대신 새로 그린 그림 — 책을 더하면 여기에도 한 줄).
+HTML은 직접 고치지 말 것(자동 보완 run_all.py에도 들어 있음).
 """
-import re, sys, json, pathlib
+import html, re, sys, json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
 OUT = ROOT / 'project' / 'reading'
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(ROOT / '_build/theme')]
 from orgs import ORGS, ASOF
+import covers
 
 KINDS = {'그림책', '동화', '지식책', '시·동시', '옛이야기', '인물 이야기', '만화'}
 SUBJ = {'국어', '수학', '사회', '과학', '도덕', '음악', '미술'}
@@ -82,6 +86,9 @@ def check():
             key = (norm(t), b.get('grade') if name == '학년별' else tuple(b.get('subjects', [])))
             if key in seen: say(name, t, '같은 페이지에 두 번')
             seen[key] = 1
+    for t in sorted({b['title'] for b in GRADES + SUBJECTS}):
+        if t not in covers.BOOK: say('그림', t, 'covers.py의 BOOK에 없음')
+        elif covers.BOOK[t][0] not in covers.M or covers.BOOK[t][1] not in covers.P: say('그림', t, '모르는 그림·색', covers.BOOK[t])
     M = merged()
     for p in PAGES:
         n = len(pick(p, M))
@@ -127,77 +134,127 @@ def pick(p, M):
     return out
 
 
-HOW = ('<ul><li><b>출처가 분명한 책만</b> 골랐어요. 책마다 추천한 기관과 그 목록 이름을 적었고, 기관 이름을 누르면 확인한 출처(기관 누리집·교육청·도서관·서점 소개 등)가 열려요.</li>'
-       '<li><b>여러 기관이 함께 추천한 책을 먼저</b> 놓았어요. ⭐ 표시와 \'○곳 추천\'은 이 자료를 만들며 확인한 기관 수예요. 실제로는 더 많은 곳에서 추천했을 수 있어요.</li>'
-       '<li>상(🏅)은 추천 기관 수에 넣지 않았어요.</li>'
-       '<li>학년은 기관이 정한 학년 묶음(1·2학년, 3·4학년, 5·6학년)을 따르고, 묶음 안에서는 책의 길이와 어려움을 보고 나누었어요. 아이마다 읽는 힘이 다르니 앞뒤 학년 목록도 함께 보세요.</li>'
-       '<li>추천 목록은 해마다 새로 나와요. ' + ASOF + ' 기준으로 확인했어요. 아이에게 건네기 전에 선생님·보호자가 먼저 살펴봐 주세요.</li>'
+HOW = ('<ul><li><b>출처가 분명한 책만</b> 골랐어요. 책 제목을 누르면 추천한 곳과 그 목록 이름이 나오고, 이름을 누르면 확인한 출처가 열려요. 출처는 기관 누리집, 교육청과 도서관 자료, 출판사와 서점의 추천 표시예요.</li>'
+       '<li><b>여러 곳이 함께 추천한 책을 먼저</b> 놓았어요. 몇 곳인지는 이 자료를 만들며 확인한 수예요. 실제로는 더 많은 곳에서 추천했을 수 있어요. 상은 이 수에 넣지 않았어요.</li>'
+       '<li>학년은 기관이 정한 학년 묶음(1·2학년, 3·4학년, 5·6학년)을 따르고, 묶음 안에서는 책의 길이와 어려움을 보고 나누었어요. 아이마다 읽는 힘이 다르니 앞뒤 학년도 함께 보세요.</li>'
+       '<li>' + ASOF + ' 기준이에요. 추천 목록은 해마다 새로 나와요. 아이에게 건네기 전에 선생님이나 보호자가 먼저 살펴봐 주세요.</li>'
+       '<li>책 옆의 그림은 이 자료에서 새로 그린 것이라 실제 책 표지와 달라요.</li>'
        '<li>\'읽었어요\' 표시는 이 기기에만 저장돼요.</li></ul>')
+SUBS = [('국어', 's-korean.html', '국어'), ('수학', 's-math.html', '수학'), ('사회', 's-social.html', '사회'), ('과학', 's-science.html', '과학'), ('음악·미술', 's-art.html', '음악·미술')]
+SKEY = {'s-korean.html': 'korean', 's-math.html': 'math', 's-social.html': 'social', 's-science.html': 'science', 's-art.html': 'art'}
+SNAME = {SKEY[f]: n for n, f, _ in SUBS}
+e = html.escape
+ICON = {'find': '<path d="m20 20-4.2-4.2"/><circle cx="11" cy="11" r="6.5"/>', 'print': '<path d="M7 9V4h10v5M7 17H4.5V9.5h15V17H17"/><path d="M7 14h10v6H7z"/>', 'x': '<path d="m6 6 12 12M18 6 6 18"/>'}
+def ico(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
 
 
-def page_html(i, p, data):
-    rd = lambda f: (HERE / f).read_text(encoding='utf-8')
-    prev = f'<a href="{PAGES[i - 1][0]}">← {PAGES[i - 1][1]}</a>' if i else '<a href="index.html">← 독서교육 목록</a>'
-    nxt = f'<a href="{PAGES[i + 1][0]}">{PAGES[i + 1][1]} →</a>' if i + 1 < len(PAGES) else '<a href="orgs.html">추천 기관과 출처 →</a>'
-    return fill(p[1], p[2], p[4], data, prev, nxt)
+def shelf():
+    """책장의 책 전부(학년 차례, 학년 안에서는 추천한 곳이 많은 책부터) — 학년별·교과별 쪽에 실리던 책을 그대로 모음"""
+    M = merged(); subj = {}; link = {}
+    for p in PAGES[6:]:
+        for b in pick(p, M):
+            subj.setdefault(b['id'], []).append(SKEY[p[0]])
+            if b['link']: link.setdefault(b['id'], b['link'])
+    out = []
+    for g, p in enumerate(PAGES[:6], 1):
+        for b in pick(p, M):
+            aw = []   # 띄어쓰기만 다른 같은 상은 한 번만
+            for a in b['awards']:
+                if norm(a) not in [norm(x) for x in aw]: aw.append(a)
+            out.append({'id': b['id'], 't': b['title'], 'a': b['author'], 'p': b['publisher'], 'k': b['kind'], 'g': g, 's': subj.get(b['id'], []),
+                        'd': b['desc'], 'l': link.get(b['id'], ''), 'w': aw, 'r': [[r['org'], r['detail'], r['url']] for r in b['recs']]})
+    assert len(out) == len({b['id'] for b in out}) == len(M), '책장 권수가 자료와 다름'
+    return out
 
 
-def fill(title, area, sub, data, prev, nxt):
-    rd = lambda f: (HERE / f).read_text(encoding='utf-8')
+def card(b, on):
+    return (f'<li class="rb-c" data-i="{e(b["id"])}"{"" if on else " hidden"}><span class="rb-cv">{covers.cover(b["t"])}</span><div class="rb-b">'
+            f'<h3><button type="button" class="rb-t" aria-haspopup="dialog">{e(b["t"])}</button></h3><p class="rb-y">{e(b["a"])} · {e(b["p"])}</p>'
+            + (f'<div class="rb-d">{e(b["d"])}</div>' if b['d'] else '')
+            + f'<div class="rb-m"><span><b>{len(b["r"])}곳 추천</b> · <span class="rb-gr">{b["g"]}학년 · </span>{e(b["k"])}</span><label><input type="checkbox" aria-label="{e(b["t"])} 읽었어요">읽었어요</label></div></div></li>')
+
+
+def bar(L, g, s):
+    n = lambda f: sum(map(f, L))
+    cur = lambda on: ' aria-current="true"' if on else ''
+    hit = lambda b, G, S: (not G or b['g'] == G) and (not S or S in b['s'])
+    gr = ''.join(f'<a href="{f"g{i}.html" if i else "index.html"}" data-g="{i}"{cur(i == g)}>{f"{i}학년" if i else "모든 학년"}<i>{n(lambda b: hit(b, i, s))}</i></a>' for i in range(7))
+    sr = ''.join(f'<a href="{f}" data-s="{k}"{cur(k == s)}>{nm}<i>{n(lambda b: hit(b, g, k))}</i></a>' for k, nm, f in [('', '모든 교과', 'index.html')] + [(SKEY[f], nm, f) for nm, f, _ in SUBS])
+    ks = sorted({b['k'] for b in L}, key=lambda k: -n(lambda b: b['k'] == k)); os_ = sorted({r[0] for b in L for r in b['r']}, key=lambda o: (-n(lambda b: o in [r[0] for r in b['r']]), o))
+    opt = lambda a, v: ''.join(f'<option value="{e(x)}">{e(x)} ({n(lambda b: v(b, x))})</option>' for x in a)
+    return (f'<div class="rb-bar"><nav class="rb-r" aria-label="학년 고르기">{gr}</nav><nav class="rb-r" aria-label="교과 고르기">{sr}</nav>'
+            f'<div class="rb-f"><div class="rb-q">{ico("find")}<input type="search" id="rbQ" placeholder="책 제목, 지은이, 내용으로 찾기" aria-label="책 찾기" autocomplete="off"></div>'
+            f'<select id="rbK" aria-label="갈래 고르기"><option value="">모든 갈래</option>{opt(ks, lambda b, x: b["k"] == x)}</select>'
+            f'<select id="rbO" aria-label="추천한 곳 고르기"><option value="">추천한 곳 모두</option>{opt(os_, lambda b, x: x in [r[0] for r in b["r"]])}</select>'
+            '<label><input type="checkbox" id="rbU">안 읽은 책만</label></div></div>')
+
+
+def shelf_page(L, g=0, s=''):
+    hit = lambda b: (not g or b['g'] == g) and (not s or s in b['s'])
+    N = sum(map(hit, L)); secs = []
+    for i in range(1, 7):
+        G = [b for b in L if b['g'] == i]; m = sum(map(hit, G))
+        secs.append(f'<section class="rb-s"{"" if m else " hidden"}><h2 class="rb-h">{i}학년 <i>{m}권</i></h2><ul class="rb-g">{"".join(card(b, hit(b)) for b in G)}</ul></section>')
+    k = len({b['g'] for b in L if hit(b)})   # 묶음 제목을 둘지(app.js draw와 같은 셈)
+    body = (bar(L, g, s) + f'<div class="rb-ln"><p id="rbN" aria-live="polite"><b>{f"{g}학년" if g else SNAME.get(s, "모두")} {N}권</b></p><p id="rbD"></p><button type="button" id="rbX" hidden>모두 보기</button><span class="sp"></span>'
+            f'<button type="button" id="rbP">{ico("print")}독서 기록표 인쇄</button><a href="orgs.html">고른 기준과 추천 기관</a><a href="../gced-books/index.html">세계시민 주제별 책</a></div>'
+            + f'<div class="rb-w{" flat" if k < 2 or N / k < 4 else ""}{" one" if g else ""}" id="rbW">' + '\n'.join(secs) + '</div><p class="rb-e" id="rbE" hidden>고른 조건에 맞는 책이 없어요. 학년이나 교과를 넓히거나 찾는 말을 바꿔 보세요.</p>'
+            '<dialog class="rb-dg" id="rbDg" aria-labelledby="rbDt"><button type="button" class="x" id="rbDc" aria-label="닫기">' + ico('x') + '</button><div class="rb-di" id="rbDi"></div>'
+            '<div class="rb-df"><label><input type="checkbox" id="rbDr">읽었어요</label><button type="button" id="rbDp">이전 책</button><button type="button" id="rbDn">다음 책</button></div></dialog>'
+            '<div id="rbOut" aria-hidden="true"></div>' + ('' if g or s else menu_list(L)))
+    data = {'g': g, 's': s, 'file': {SKEY[f]: f for _, f, _ in SUBS}, 'subj': SNAME, 'asof': ASOF, 'books': L}
     js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    rep = {'{CSS}': rd('page.css'), '{HEADSNIP}': (OG / 'head_snip.html').read_text(encoding='utf-8'),
-           '{FOOT}': (OG / 'foot.html').read_text(encoding='utf-8').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '여러 기관이 함께 추천한 책을 학년별·교과별로 모은 독서교육 자료입니다.'),
-           '{APP}': rd('app.js'), '{HOMEFRAG}': (OG / 'home.html').read_text(encoding='utf-8').replace('{HOME}', '../../index.html'),
-           '{PREV}': prev, '{NEXT}': nxt, '{TITLE}': title, '{AREA}': area, '{SUB}': sub,
-           '{DESC}': f'{title}: 여러 도서관·교육청·독서 단체가 함께 추천한 책 목록과 추천 기관'}
+    return body, f'<script>window.RB={js};\n{rd("app.js")}</script>'
+
+
+def menu_list(L):
+    """화면에는 나오지 않는 목록: 교육 프로그램 메뉴의 펼침(apply_theme.py children)과 업무 자료실 묶음(_build/library/bundle)이 이 카드들을 읽어 감"""
+    out = []
+    def one(f, nm, ic, col, B):
+        two = sum(len(b['r']) >= 2 for b in B); t = sorted(B, key=lambda b: -len(b['r']))
+        out.append(f'<a class="card room nosub" style="--acc:{col}" href="{f}"><span class="ico">{ic}</span><span class="nm">{nm}</span><small>{len(B)}권 · 두 곳 이상 추천 {two}권 — {e(", ".join(b["t"] for b in t[:3]))} …</small></a>')
+    for g in range(1, 7): one(f'g{g}.html', f'{g}학년', '🐣🌱🌳'[(g - 1) // 2], ('#E0567A', '#3E9A3E', '#2F74E0')[(g - 1) // 2], [b for b in L if b['g'] == g])
+    for (nm, f, _), ic, col in zip(SUBS, ('✏️', '🔢', '🗺️', '🔬', '🎨'), ('#C9463B', '#B4610F', '#2B6FB8', '#1F8060', '#7B4FB0')): one(f, nm, ic, col, [b for b in L if SKEY[f] in b['s']])
+    out.append('<a class="card room nosub" style="--acc:#B7791F" href="../gced-books/index.html"><span class="ico">📖</span><span class="nm">도서활용세계시민교육</span><small>세계시민교육 20개 주제마다 함께 읽을 책</small></a>')
+    out.append('<a class="card room nosub" style="--acc:#7B4FB0" href="orgs.html"><span class="ico">🏛️</span><span class="nm">고른 기준과 추천 기관</span><small>기관 소개 — 어린이도서연구회, 행복한아침독서, 국립어린이청소년도서관, 교육청 등 기관 소개와 기관별 책</small></a>')
+    return '<template id="rb-menu">' + '\n'.join(out) + '</template>'
+
+
+def orgs_page(L):
+    from urllib.parse import quote
+    n = {o['name']: sum(o['name'] in [r[0] for r in b['r']] for b in L) for o in ORGS}
+    li = ''.join(f'<li><h3>{e(o["name"])}</h3>' + (f'<p>{e(o["full"])}</p>' if o['full'] != o['name'] else '') + f'<p>{e(o["about"])}</p><div class="a"><a href="index.html#o={quote(o["name"])}">추천한 책 {n[o["name"]]}권 보기</a>'
+                 + (f'<a href="{e(o["home"])}" target="_blank" rel="noopener">누리집</a>' if o['home'] else '') + '</div></li>'
+                 for o in sorted(ORGS, key=lambda o: -n[o['name']]) if n[o['name']])
+    return (f'<h2 class="rb-h">이렇게 골랐어요</h2><div class="rb-p">{HOW}</div><h2 class="rb-h">추천한 곳 <i>{sum(v > 0 for v in n.values())}곳</i></h2><ul class="rb-ol">{li}</ul>'
+            '<div class="rb-ln"><p>기관 누리집 주소와 목록 이름은 바뀔 수 있어요.</p><span class="sp"></span><a href="index.html">책장으로 돌아가기</a></div>'), ''
+
+
+def rd(f): return (HERE / f).read_text(encoding='utf-8')
+
+
+def write(name, title, h1, sub, desc, body, js, crumb=''):
+    """틀(page.html)에 넣고 바로 메뉴 디자인(apply_theme)을 입힘. 바뀐 것이 없으면 그대로 둠"""
+    import apply_theme
+    out = OUT / name; out.parent.mkdir(parents=True, exist_ok=True)
+    old = out.read_text(encoding='utf-8') if out.exists() else None
     s = rd('page.html')
-    for k in ('{CSS}', '{HEADSNIP}', '{FOOT}', '{APP}', '{HOMEFRAG}', '{PREV}', '{NEXT}', '{TITLE}', '{AREA}', '{SUB}', '{DESC}'):
-        s = s.replace(k, rep[k])
-    s = s.replace('<nav class="rd-pn">', allnav(title) + '<nav class="rd-pn">', 1)
-    return s.replace('{DATA}', js)
-
-
-def allnav(cur):
-    """다른 추천도서 목록(학년별·교과별) — 덮개가 넓은 화면 왼쪽 메뉴바에 보여 줌(2026-10-29), 본문에서는 숨김"""
-    import html as _h
-    out, area = ['<nav class="rd-all" hidden aria-label="다른 추천도서 목록">'], None
-    for f, t, a, *_ in PAGES:
-        if a != area:
-            if area is not None: out.append('</div>')
-            area = a; out.append(f'<div class="mu-ag"><b>{_h.escape(a)}</b>')
-        out.append(f'<a href="{f}"' + (' aria-current="page"' if t == cur else '') + f'>{_h.escape(t.replace(" 추천도서", ""))}</a>')
-    out.append('</div><div class="mu-ag"><b>더 보기</b><a href="orgs.html"' + (' aria-current="page"' if '기관' in cur else '') + '>추천 기관과 출처</a></div></nav>')
-    return ''.join(out)
-
-
-def write(name, s):
-    out = OUT / name
-    out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
-    if strip(old) == s: return False
-    out.write_text(s, encoding='utf-8'); return True
+    for k, v in (('@CSS@', rd('page.css')), ('@TITLE@', title), ('@DESC@', desc), ('@CRUMB@', crumb), ('@H1@', h1), ('@SUB@', sub), ('@BODY@', body), ('@JS@', js)): s = s.replace(k, v, 1)
+    out.write_text(s, encoding='utf-8'); apply_theme.apply(out)
+    return old != out.read_text(encoding='utf-8')
 
 
 def build():
-    M = merged(); n = 0; where = {}
+    L = shelf(); n = 0
+    H1 = '독서교육 추천도서'; SUB = '학년과 교과를 고르면 여러 기관이 추천한 책이 나와요. 학년마다 추천한 곳이 많은 책부터 놓았어요.'
+    D = '여러 도서관, 교육청, 독서 단체가 함께 추천한 책 목록과 추천 기관'
+    n += write('index.html', H1, H1, SUB, f'{H1}: {D}', *shelf_page(L))
     for i, p in enumerate(PAGES):
-        books = pick(p, M)
-        for b in books:
-            for r in b['recs']: where.setdefault(r['org'], {}).setdefault(b['title'], p[0])
-        data = {'page': 'list', 'title': p[1], 'books': books, 'how': HOW, 'asof': ASOF,
-                'showGrade': p[3][0] == 'subj', 'showSubj': bool(p[5]), 'subjChips': p[5]}
-        n += write(p[0], page_html(i, p, data))
-    ol = []
-    for o in ORGS:
-        bs = sorted(where.get(o['name'], {}).items())
-        if bs: ol.append({**o, 'books': [[t, f] for t, f in bs]})
-    ol.sort(key=lambda o: -len(o['books']))
-    how = ('<p>이 자료의 책을 추천한 기관과 그 기관이 내는 추천 목록을 소개해요. 기관마다 이 자료에 실린 책을 아래에 모았어요(누르면 그 책이 있는 목록으로 가요).</p>'
-           f'<p class="rd-note">{ASOF} 기준. 기관 누리집 주소와 목록 이름은 바뀔 수 있어요. 책마다 확인한 출처 주소는 각 목록에서 기관 이름을 누르면 볼 수 있어요.</p>')
-    n += write('orgs.html', fill('추천 기관과 출처', '추천 기관', '책을 추천한 도서관·교육청·독서 단체·공공기관을 한눈에 봐요.',
-                                 {'page': 'orgs', 'orgList': ol, 'how': how}, f'<a href="{PAGES[-1][0]}">← {PAGES[-1][1]}</a>', '<a href="index.html">독서교육 목록 →</a>'))
-    return n
+        g, s = (i + 1, '') if i < 6 else (0, SKEY[p[0]])
+        n += write(p[0], p[1], H1, SUB, f'{p[1]}: {D}', *shelf_page(L, g, s))
+    n += write('orgs.html', '고른 기준과 추천 기관', '고른 기준과 추천 기관', '책을 고른 방법과, 책을 추천한 도서관, 교육청, 독서 단체를 소개해요.', '독서교육 추천도서를 고른 기준과 추천한 기관 소개', *orgs_page(L),
+               '<a class="back" href="index.html">독서교육 추천도서</a>')
+    return n, len(L)
 
 
 if __name__ == '__main__':
@@ -205,4 +262,5 @@ if __name__ == '__main__':
     M = merged()
     if sys.argv[1:] == ['check']:
         print(f'독서교육 점검 통과 (학년별 {len(GRADES)}권, 교과별 {len(SUBJECTS)}권, 서로 다른 책 {len(M)}권, 두 곳 이상 추천 {sum(len(m["recs"]) >= 2 for m in M.values())}권)'); sys.exit()
-    print(f'독서교육 {build()}개 페이지 다시 만듦 (모두 {len(PAGES) + 1}쪽)')
+    n, k = build()
+    print(f'독서교육 {n}쪽 다시 만듦 (모두 {len(PAGES) + 2}쪽, 책 {k}권)')
