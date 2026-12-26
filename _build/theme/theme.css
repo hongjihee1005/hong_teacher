@@ -1782,3 +1782,23 @@ html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .grid:not(.hj-bento .grid
 html:not(#a):not(#b):not(#c):not(#d):not(#e) body main h2.sec-h:not(.bn-h>*),html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .hd h2,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .tk5-hd h2,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main h3.vx-uh{font-size:var(--t2)!important}
 html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lt-tabs a,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main nav.tabs a.tab,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .mgt button,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .vx-seg button,html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .tk5-a.tk5i{font-size:var(--t-item)!important}
 html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .hd2-x :is(.hd-ext,.hd-gl),html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .hd-sem.hd-sem{font-size:16px!important}
+/* 전체 메뉴 정리(2026-12-26): 길잡이 '더 보기'는 연습·활동·영상 한 줄씩, 아래 넓은 칸은 나란히 */
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw):not(#hjv) body .hd2-x{flex-direction:column!important;align-items:stretch!important;gap:3px!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw):not(#hjv) body .hd2-g{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;gap:0 8px!important;align-items:baseline!important}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw):not(#hjv) body .hd2-g>span{display:flex;flex-wrap:wrap;gap:2px 14px}
+html:not(#hjz):not(#hjy):not(#hjx):not(#hjw):not(#hjv) body .hj-gdir .hd-foot{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}
+
+/* 꼬리말 저작권 한 줄 (2026-12-26 선생님 요청) — 맨 아래 한 줄, 글은 문장 사이에서만 줄이 바뀜 */
+html:not(#hjz) body .hjfoot>p.hj-cr{order:9;flex:1 0 100%!important;grid-column:1/-1!important;margin:4px 0 0!important;padding-top:8px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px!important;line-height:1.6!important;color:inherit}
+html:not(#hjz) body .hjfoot>p.hj-cr span{display:inline-block}
+html .hj-c::before{content:"\a9  "}
+html:not(#hjz) body .hjfoot>p.hj-cr a{display:inline-block;color:#fff!important;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:4px 2px;margin-left:4px}
+@media (max-width:860px){html:not(#hjz) body .hjfoot>p.hj-cr a{margin-left:0;padding-left:0}}
+@media print{html:not(#hjz) body .hjfoot>p.hj-cr{color:#000;border-color:#bbb}html:not(#hjz) body .hjfoot>p.hj-cr a{display:none}}
+/* 넓은 화면은 되도록 한 줄: 선생님 · 저작권 · 이메일·유튜브 */
+@media (min-width:861px){html:not(#hjz) body main:has(>.hjfoot)>.hjfoot:not(.hj-x){padding-top:8px!important;padding-bottom:8px!important;column-gap:22px!important;row-gap:0!important}
+ html:not(#hjz) body main>.hjfoot>p.hj-cr{flex:0 1 auto!important;order:0;border:0;padding:0;margin:0!important}
+ html:not(#hjz) body main>.hjfoot>.hj-contact{order:1}}
+/* 쪽마다 다른 설명 글은 제목 옆 소개와 겹쳐 화면에서 숨김 — 남색 줄을 짧게(HTML에는 그대로) */
+@media screen{html:not(#hjz) body main>.hjfoot>p:not(.hj-cr):not(.hj-contact){display:none!important}}
+@media (max-width:860px){html:not(#hjz) body main:has(>.hjfoot)>.hjfoot{row-gap:2px!important}html:not(#hjz) body main>.hjfoot>.hj-contact,html:not(#hjz) body main>.hjfoot .hj-fb{margin-top:0!important;margin-bottom:0!important}}

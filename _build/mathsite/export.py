@@ -119,6 +119,12 @@ def crumb(s, o):
     inner = (sep.group(0) if sep else ' › ').join(keep)
     return s[:m.start(1)] + inner + s[m.end(1):]
 
+def brk(s):
+    # 쉬는 시간 새 화면(_build/break/kit.py): 이 사이트에 없는 쉬는 시간 메뉴·다른 놀이로 가는 링크(data-main)를 빼고, 스도쿠의 뒤로 가기는 학년 고르기로
+    s = re.sub(r'<a href="\.\./index\.html" aria-label="쉬는 시간으로" data-main="1">(<svg.*?</svg>)<span class="bk-hide">쉬는 시간</span></a>', r'<a href="index.html" aria-label="학년 고르기">\1<span class="bk-hide">학년 고르기</span></a>', s, flags=re.S)
+    s = re.sub(r'<details class="bk-pop bk-sw"><summary>([^<]*)<svg.*?</svg></summary><div>(?:<a [^>]*data-main="1">[^<]*</a>)+</div></details>', r'<span class="bk-now">\1</span>', s, flags=re.S)
+    return s
+
 def fix_text(s):
     s = s.replace(' · 수학게임 · 기타 · 초등교사 홍지희', ' · ' + NAME).replace(' · 기타 · 초등교사 홍지희', ' · ' + NAME).replace(' · 수학게임 · 초등교사 홍지희', ' · ' + NAME)
     s = re.sub(r'(판 놀이|오목|바둑|사목|오셀로|장기) · 쉬는 시간 · 초등교사 홍지희', lambda m: m.group(1) + ' · ' + NAME, s)   # 판 놀이(EXTRA)
@@ -197,7 +203,7 @@ def main(out):
             if 'http-equiv="refresh"' in t:   # 원래 자료실의 옛 주소 안내 페이지는 주소만 고쳐 그대로
                 dst.write_text(relink(t, o, n), encoding='utf-8'); continue
             had = '<!--hj-hero-->' in t; t = unchrome(t)
-            t = share(fix_text(relink(crumb(t, o), o, n)), SITE + n)
+            t = share(fix_text(relink(crumb(brk(t), o), o, n)), SITE + n)
             if had: t = hero(t)
             dst.write_text(t, encoding='utf-8')
     (out / 'index.html').write_text(share(home(), SITE), encoding='utf-8')

@@ -1,0 +1,23 @@
+# 반영된 갈래 정리(2026-12-26 선생님 요청) — 선생님이 Actions에서 눌렀을 때만 움직임. 목록은 _build/branches/merged.tsv
+name: 반영된 갈래 정리
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 무엇을 할까요?
+        type: choice
+        options: [지우기, 확인만]
+        default: 지우기
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: _build/branches
+      - run: bash _build/branches/clean.sh "$MODE"
+        env:
+          MODE: ${{ inputs.mode }}
