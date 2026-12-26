@@ -35,7 +35,7 @@ s=s.replace('</head>','<style id="rm-css">'+(H/'room.css').read_text(encoding='u
 c=s; i=c.index(T.topbar('class/index.html')); j=c.index('<div id="groups"></div>',i)
 c=c[:i]+(H/'room.html').read_text(encoding='utf-8').replace('{back}',I('back')).replace('{full}',I('full'))+c[j:]
 c=c.replace(T.footbrand(),'',1).replace('<body class="mix">','<body class="mix rm">',1)
-assert 'class="rm-bd"' in c and 'id="wmore"' in c
+assert 'id="rmL"' in c and 'id="wmore"' in c
 (R/'class').mkdir(exist_ok=True); (R/'class'/'index.html').write_text(c,encoding='utf-8'); print('class/index.html',len(s.encode()),'bytes')
 # 업무 쪽(2026-12-02): 같은 화면·같은 기록을 body.pg-work로 — 오늘의 내 업무 · 학교 업무(app.js의 renderWorkDash)
 w=s.replace(T.topbar('class/index.html'),T.topbar('work/index.html'),1).replace('<body class="mix">','<body class="mix pg-work">',1)

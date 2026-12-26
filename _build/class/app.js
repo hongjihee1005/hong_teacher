@@ -258,7 +258,7 @@ function mealHTML(o,full){if(!o)return `<div class="small">급식표가 아직 �
  return `<ul class="meal">${o.list.map(x=>`<li>${esc(x.n)}${x.a.length?`<sup>${x.a.join('.')}</sup>`:''}</li>`).join('')}</ul>${full&&o.cal?`<div class="small">열량 ${esc(o.cal)}</div>`:''}`}
 
 /* ===== 메뉴 목록 ===== */
-const G=[   /* 교탁 서랍(2026-12-26): 아홉 묶음 → 여섯 + 선생님 */
+const G=[   /* 도구 종류(2026-12-26): 아홉 묶음 → 여섯 + 선생님. '전체 도구'와 도구 창에서 씀 */
  {id:'day',nm:'하루',acc:'#B5472F'},{id:'class',nm:'수업',acc:'#1F6F5C'},{id:'team',nm:'뽑기, 모둠',acc:'#2F62B0'},{id:'rec',nm:'확인, 기록',acc:'#0F6E80'},
  {id:'life',nm:'우리 반',acc:'#3C7A2E'},{id:'play',nm:'쉬는 시간',acc:'#7B4BB3'},{id:'teach',nm:'선생님',acc:'#5E5348',t:1}];
 /* 모둠·청소·룰렛 칸 색(예전 묶음 7색) */
@@ -1812,9 +1812,8 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    const la=parseFloat($('#la',b).value),lo=parseFloat($('#lo',b).value);if(isFinite(la)&&isFinite(lo)){if(la!==DB.loc.lat||lo!==DB.loc.lon)WX.t=0;DB.loc={name:$('#ln',b).value.trim()||'우리 동네',lat:la,lon:lo}}
    Object.assign(DB.neis,{grade:$('#gr',b).value.trim(),cls:$('#cl',b).value.trim(),key:$('#ky',b).value.trim()});save();toast('저장했어요');refresh();loadWx()}};draw()},{t:1});
 
-/* ===== 첫 화면 배치(2026-12-26 재디자인 '칠판과 교탁') =====
-   칠판에는 오늘 내용, 교탁 위에는 고른 서랍의 도구(처음은 자주 쓰는 도구), 교탁 앞면이 서랍 = 묶음. 도구 그림은 class/img(art3d/).
-   ICN은 묶음 고르기 등에 쓰던 선 아이콘 이름(build.py가 확인). */
+/* ===== 첫 화면 배치(2026-12-26 재디자인 '교실의 하루') =====
+   위는 시계와 시간표 한 줄, 그 아래 때 고르기(MOM), 왼쪽은 그때 볼 것·오른쪽은 그때 쓰는 도구. 도구 그림은 class/img(art3d/). ICN은 선 아이콘 이름(build.py가 확인). */
 const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
 /* 묶음(2026-12-02 선생님 요청: '기록' 묶음 — 다했어요·제출했어요·독서 기록·알림장, 비슷한 것끼리) */
 const LAYOUT={day:['notice','timetable','meal','weather','todo','calendar','homework','birthday'],class:['board','timer','goal','signal','noise','curtain','drill','links','qr'],
@@ -1837,7 +1836,7 @@ function icoHTML(id){const P=window.HJ_P||{},k=ICN[id];return P[k]?`<svg class="
 /* 자주 쓰는 도구(2026-12-02 선생님 요청): 선생님이 넣고 뺌(DB.fav, 처음은 PIN), 아래 묶음에도 그대로 있음 */
 const favs=()=>(Array.isArray(DB.fav)?DB.fav:PIN).filter(id=>A[id]&&!A[id].t);
 function favEdit(){const cur=favs();
- modal(`<h3>⭐ 자주 쓰는 도구 고르기</h3><div class="note">교탁 위에 늘 둘 도구를 12개까지 골라요. 서랍에도 그대로 있어요.</div>
+ modal(`<h3>⭐ 자주 쓰는 도구 고르기</h3><div class="note">'수업' 화면에 늘 둘 도구를 12개까지 골라요. '전체 도구'에도 그대로 있어요.</div>
  ${G.filter(g=>!g.t).map(g=>`<div style="margin-top:.4rem"><b class="disp">${g.nm}</b><div class="row">${ORDER.filter(id=>A[id].g===g.id&&!A[id].t).map(id=>`<label class="chip"><input type="checkbox" data-fv="${id}" ${cur.includes(id)?'checked':''}> ${esc(A[id].nm)}</label>`).join('')}</div></div>`).join('')}
  <div class="row" style="justify-content:space-between;margin-top:.6rem"><button class="btn" id="fr" type="button">처음대로</button><span class="row"><button class="btn" id="fc" type="button">취소</button><button class="btn pri" id="fo" type="button">저장</button></span></div>`,(B,c)=>{
   const lim=()=>{const on=$$('[data-fv]:checked',B).length;$$('[data-fv]',B).forEach(x=>{if(!x.checked)x.disabled=on>=12})};$$('[data-fv]',B).forEach(x=>x.onchange=lim);lim();
@@ -1854,21 +1853,36 @@ function deco(){const W=$('#win'),b=$('#wb');if(!W||W.hidden||!curApp)return;let
  let y=0;[...b.children].forEach(x=>{const q=x.getBoundingClientRect();if(q.height)y=Math.max(y,x.classList.contains('row')&&x.lastElementChild?Math.min(q.bottom,x.lastElementChild.getBoundingClientRect().bottom):q.bottom)});
  const free=innerHeight-y-24,h=Math.min(free,innerHeight*.42);d.hidden=!!b.querySelector('.center:not([style*="flex:0"])')||h<innerHeight*.2;d.style.height=h+'px'}
 if(window.MutationObserver)new MutationObserver(()=>{clearTimeout(deco.t);deco.t=setTimeout(deco,60)}).observe($('#wb'),{childList:true,subtree:true,characterData:true});addEventListener('resize',()=>deco());
-let DRW='fav';try{DRW=sessionStorage.getItem('hj-class-d')||'fav'}catch(e){}
-const inDrw=k=>k==='fav'?favs():ORDER.filter(id=>A[id].g===k);
+/* 교실에서 쓰는 때(2026-12-26 선생님 '메뉴 배치를 다르게 해도 괜찮아'): 때마다 크게 볼 것(show 첫째)과 도구(ids)가 다르고, 시각에 맞춰 저절로 바뀜.
+   '수업'의 도구는 선생님이 고르는 자주 쓰는 도구(DB.fav). 도구는 여러 때에 겹쳐 넣어도 됨 — 종류별 묶음(G·LAYOUT)은 '전체 도구'와 도구 창의 '다른 도구'에. */
+const MOM=[{id:'am',nm:'아침',show:['notice','todo','meal'],ids:['notice','weather','submit','mood','todo','roles','birthday','calendar']},
+ {id:'class',nm:'수업',show:['now','notice','todo']},
+ {id:'rest',nm:'쉬는 시간',show:['next','todo','notice'],ids:['brain','quiz','puzzle','twenty','wordchain','dice','ladder','conflict']},
+ {id:'lunch',nm:'점심',show:['meal','todo','notice'],ids:['meal','wash','safety','reading','clean','weather']},
+ {id:'end',nm:'마칠 때',show:['hw','todo','notice'],ids:['homework','clean','praise','thermo','reading','ask','calendar','gsub']},
+ {id:'all',nm:'전체 도구',show:[]}];
+function nowMom(){const d=new Date(),wd=d.getDay();if(wd<1||wd>5)return 'am';const n=nowInfo();if(n.after)return 'end';if(n.p)return 'class';if(n.cur)return /점심/.test(n.cur.n)?'lunch':/아침|조회/.test(n.cur.n)?'am':/종례|마침|청소/.test(n.cur.n)?'end':'rest';
+ const m=d.getHours()*60+d.getMinutes(),B=bells();if(!B.length||m<B[0].s)return 'am';const i=B.findIndex(x=>x.s>m);return i>0&&B[i].s-B[i-1].e>=30?'lunch':'rest'}
+let MM='',MA='';
+/* 때가 바뀌면 저절로 넘어가고, 그 사이에는 선생님이 고른 것이 그대로 */
+function autoMom(){const a=nowMom();if(a===MA)return;MA=a;MM=a;renderGroups()}
+const momIds=k=>k==='class'?favs():(MOM.find(x=>x.id===k).ids||[]).filter(id=>A[id]);
 const toolBtn=(id,cls)=>{const a=A[id],off=DB.hidden[id];return `<button class="${cls} ${off?'off t-only':''} ${a.t?'t-only':''}" data-open="${id}" type="button" title="${esc(a.nm)}">${pic(id,'')}<b>${SHORT[id]||a.nm}</b></button>`};
-function renderGroups(){const el=$('#groups');if(PAGE==='work'||!el)return;
- const ds=[{id:'fav',nm:'자주 쓰는 도구'}].concat(G);if(!ds.some(g=>g.id===DRW&&(!g.t||isT())))DRW='fav';const ids=inDrw(DRW),n=ids.filter(id=>isT()||!DB.hidden[id]).length;
- el.innerHTML=`<div class="rm-top" id="rmTop" role="tabpanel" aria-label="${ds.find(g=>g.id===DRW).nm}" style="--n:${Math.max(n,6)};--m:${Math.max(6,Math.ceil(n/2))};--m2:${n>8?5:Math.max(4,Math.ceil(n/2))}" data-two="${n>10?1:''}">${ids.map(id=>toolBtn(id,'rm-t')).join('')||'<p class="rm-no">선생님 모드에서 도구를 골라 넣어 주세요.</p>'}${DRW==='fav'?'<button class="rm-ed t-only" id="favEd" type="button">도구 고르기</button>':''}</div>
- <div class="rm-dr" role="tablist" aria-label="도구 서랍">${ds.map(g=>`<button type="button" role="tab" class="${g.t?'t-only':''}" data-drw="${g.id}" aria-selected="${g.id===DRW}">${g.nm}</button>`).join('')}</div>`}
+function renderGroups(){const el=$('#groups');if(PAGE==='work'||!el)return;if(!MM)MM=MA=nowMom();document.body.dataset.m=MM;
+ const M=MOM.find(x=>x.id===MM),ids=MM==='all'?[]:momIds(MM),n=ids.filter(id=>isT()||!DB.hidden[id]).length,r=n>8?3:2;
+ $$('#rmL>.rm-c').forEach(x=>{const i=M.show.indexOf(x.dataset.b);x.hidden=i<0;x.style.order=i;x.classList.toggle('lead',i===0)});
+ el.innerHTML=`<div class="rm-dr" role="tablist" aria-label="지금은 언제인가요">${MOM.map(g=>`<button type="button" role="tab" data-drw="${g.id}" aria-selected="${g.id===MM}">${g.nm}${g.id===MA?'<small>지금</small>':''}</button>`).join('')}</div>
+ ${MM==='all'?`<div class="rm-all">${moreTools()}</div>`:`<div class="rm-top" id="rmTop" role="tabpanel" aria-label="${M.nm}" data-r="${r}" style="--n:${Math.max(3,Math.ceil(n/r))}">${ids.map(id=>toolBtn(id,'rm-t')).join('')||'<p class="rm-no">선생님 모드에서 도구를 골라 넣어 주세요.</p>'}${MM==='class'?'<button class="rm-ed t-only" id="favEd" type="button">도구 고르기</button>':''}</div>`}`}
 /* 창 위 막대의 '다른 도구' 그림판 */
 function moreTools(){return G.map(g=>`<section class="${g.t?'t-only':''}"><h3>${g.nm}</h3><div>${ORDER.filter(id=>A[id].g===g.id).map(id=>toolBtn(id,'rm-m')).join('')}</div></section>`).join('')}
 async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;clsChip();
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
  const BO=bellOk();$('#w-tt').innerHTML=((wd>=1&&wd<=5)?B.filter(x=>subj(x.p)).map(x=>`<li class="${BO&&ni.p===x.p?'cur':BO&&m>=x.e?'past':''}"><span class="p">${x.p}교시${BO?`<small class="tm">(${hm0(x.st)}~${hm0(x.et)})</small>`:''}</span><b class="sj">${esc(subj(x.p))}</b></li>`).join('')||'<li class="small">시간표가 없어요</li>':'<li class="small">주말이에요</li>');$('#w-tt').classList.toggle('tm-on',BO);{const q=$('#w-tta');if(q){q.innerHTML=BO?'':'<button class="btn sm" type="button" id="ttAsk">⏰ 우리 학교 시간 입력 (한 번만)</button>';const k=$('#ttAsk');if(k)k.onclick=()=>bellForm()}}
- const nx=ni.p?{p:ni.p+1}:ni.next,ns=nx?subj(nx.p):'',pp=prepFor(ns);$('#w-prep').textContent=ns&&pp?`🎒 다음 시간(${ns}) 준비물: ${pp}`:'';
- const gp=ni.p||(ni.next&&ni.next.p);const gt=DB.goals.d===ymd()&&gp?DB.goals.p[gp]:'';$('#w-goal').innerHTML=gt?`🎯 ${gp}교시 학습 문제<br><b>${esc(gt)}</b>`:'';$('#w-goal').hidden=!gt;
+ const nx=ni.p?{p:ni.p+1}:ni.next,ns=nx?subj(nx.p):'',pp=prepFor(ns);$('#w-prep').innerHTML=ns&&pp?`준비물<br><b>${esc(pp)}</b>`:'';$('#w-prep').hidden=!(ns&&pp);
+ $('#w-next').textContent=nx&&ns?`${nx.p}교시 ${ns}`:'오늘 수업이 끝났어요';autoMom();
+ const gp=ni.p||(ni.next&&ni.next.p);const gt=DB.goals.d===ymd()&&gp?DB.goals.p[gp]:'';$('#w-goal').innerHTML=gt?`학습 문제<br><b>${esc(gt)}</b>`:'';$('#w-goal').hidden=!gt;$('#w-nowh').textContent=ni.p?'지금':'다음 시간';$('#w-now').textContent=gp?`${gp}교시 ${subj(gp)}`:'수업이 없어요';
+ {const h=(DB.hw||[]).find(x=>x.d===ymd());$('#w-hw').innerHTML=h?`<ol>${lines(h.t).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'아직 쓰지 않았어요'}
  $('#w-todo').innerHTML=`<ul class="chk">${DB.todo.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${x.ok?'checked':''}><span class="${x.ok?'ok':''}">${esc(x.t)}</span></label></li>`).join('')||'<li class="small">없어요</li>'}</ul>`;
  $('#w-work').innerHTML=workHomeHTML();
  $$('#w-todo input').forEach(x=>x.onchange=()=>{DB.todo[x.dataset.i].ok=x.checked;save();renderHome()});
@@ -1891,7 +1905,7 @@ function closeApp(silent){$('#modal').hidden=true;if(curClean)try{curClean()}cat
  if('speechSynthesis' in window)speechSynthesis.cancel();if(!silent){renderHome()}}
 function route(){const id=location.hash.slice(1);if(id&&A[id])openApp(decodeURIComponent(id));else if(curApp)closeApp()}
 window.addEventListener('hashchange',route);
-document.addEventListener('click',e=>{{const d=e.target.closest('[data-drw]');if(d){DRW=d.dataset.drw;try{sessionStorage.setItem('hj-class-d',DRW)}catch(_){}renderGroups();const x=$(`[data-drw="${DRW}"]`);if(x)x.focus();return}const m=$('#wmore');if(m&&m.open&&!m.contains(e.target))m.open=false}if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}
+document.addEventListener('click',e=>{{const d=e.target.closest('[data-drw]');if(d){MM=d.dataset.drw;renderGroups();const x=$(`[data-drw="${MM}"]`);if(x)x.focus();return}const m=$('#wmore');if(m&&m.open&&!m.contains(e.target))m.open=false}if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}
  {const sh=e.target.closest('[data-shide]');if(sh){e.preventDefault();e.stopPropagation();whideS()[sh.dataset.shide]=1;save();calRedraw();toast('이 사이트에서만 숨겼어요 (시트는 그대로예요)',2600);return}}
  {const ch=e.target.closest('[data-chide]'),ce=e.target.closest('[data-cedit]');if(ch){e.preventDefault();e.stopPropagation();calDelAsk(ch.dataset.chide);return}if(ce){e.preventDefault();e.stopPropagation();calEditG(ce.dataset.cedit);return}}const o=e.target.closest('[data-open]');if(o){e.preventDefault();location.hash=o.dataset.open;return}
  const ed=e.target.closest('[data-edit]');if(ed){if(ed.dataset.edit==='notice')editText('오늘의 안내',DB.notice,v=>DB.notice=v);else editTodo()}});
