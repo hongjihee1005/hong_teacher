@@ -144,6 +144,11 @@ def grid(o):
     if 'class="card room' not in g: WARN.append(f'{o}: 카드를 찾지 못했습니다')
     return cls, g
 
+def mathmenu():
+    """수학게임 메뉴의 보드게임 판(_build/mathmenu/menu.py, 2026-12-26)을 이 사이트 첫 화면에도 — 주소만 바꿔 그대로"""
+    m = re.search(r'<!--mb-->.*?<!--/mb-->', (ROOT / 'project/math/index.html').read_text(encoding='utf-8'), re.S)
+    return relink(m.group(0), 'project/math/index.html', 'index.html') + '\n' if m else ''
+
 def home():
     """첫 화면 = 원래 자료실 '기타 › 수학게임' 메뉴와 같은 카드(선생님 요청 2026-10-07, 게임이 많아져서 방 메뉴로 정리).
     모음 메뉴면 그 메뉴의 카드(곧 열려요 카드·펼침 메뉴 포함)를, 모음이 아닌 수학 방이면 기타 메뉴의 그 방 카드를 놓습니다."""
@@ -163,10 +168,12 @@ def home():
            f'<div class="{cls}">\n' + '\n'.join(parts) + '\n</div>\n'
            '<p class="sub" style="margin-top:28px">더 많은 수업 자료는 초등교사 홍지희의 자료실에 있어요.</p>\n')
     s = s[:a] + top + s[b:]
+    s = re.sub(r'<!--mb-->.*?<!--/mb-->\n?', '', s, flags=re.S)
     s = re.sub(r'<meta name="description"[^>]*>\n?', '', s)
     s = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{NAME}</title>\n' + HEAD, s, count=1)
     s = re.sub(r'<footer class="hjfoot"><p>[^<]*</p>(<p>만든 사람)', r'<footer class="hjfoot">\1', s)
-    return hero(s)
+    s = hero(s); i = s.index('<!--/hj-hero-->') + len('<!--/hj-hero-->')
+    return s[:i] + '\n' + mathmenu() + s[i:]
 
 def cr(s, n):
     """메뉴 쪽 꼬리말 맨 아래에 저작권 한 줄(2026-12-26 선생님 요청) — 원래 자료실 메뉴와 같은 글, 링크는 이 사이트의 copyright.html"""
