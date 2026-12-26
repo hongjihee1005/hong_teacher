@@ -250,7 +250,7 @@ const ORD=['ko','math','tong','soc','sci','en'],subj=()=>ORD.filter(k=>D.some(u=
 /* 받침에 맞는 조사. 영어 단원은 우리말로 읽었을 때 받침이 남는 글자(l m n)만 '을' */
 const jo=(w,a,b)=>{const c=w[w.length-1],k=c.charCodeAt(0)-44032;return k>=0&&k<11172?k%28?a:b:/[lmn]/i.test(c)?a:b};
 const wd=(o,t)=>`<button type="button" class="wd" data-o="${o}" aria-expanded="false">${esc(t)}</button>`;
-const sent=()=>{const f=fill(),q=cur.q?`${cur.q}학기 낱말`:'한 해 낱말',t=term1()?q:un(cur);return`${wd('g',P.g+'학년')} ${wd('s',SJ[cur.s][0])} <span class="nb">${wd('u',t)}${jo(t,'을','를')}</span> <br><span class="nb">${cls()?wd('w',B.length+'명')+'이 나누어':wd('w','낱말 '+B.length+'가지')+'로'}</span> <span class="nb">${wd('k',KD[P.k].n)}을 만들고,</span> <span class="nb">${wd('f',FN(f))}${f===4?' 만들어요.':jo(FN(f),'을','를')+' 해요.'}</span>`};
+const sent=()=>{const f=fill(),q=cur.q?`${cur.q}학기 낱말`:'한 해 낱말',t=term1()?q:un(cur);return`${wd('g',P.g+'학년')} ${wd('s',SJ[cur.s][0])} <span class="nb">${wd('u',t)}${jo(t,'을','를')}</span> <br><span class="nb">${cls()?`<span class="nk">${wd('w',B.length+'명')}이</span> 나누어`:wd('w','낱말 '+B.length+'가지')+'로'}</span> <span class="nb">${wd('k',KD[P.k].n)}을 만들고,</span> <span class="nb">${wd('f',FN(f))}${f===4?' 만들어요.':jo(FN(f),'을','를')+' 해요.'}</span>`};
 /* 다른 책 모양으로 잠깐 바꾸어 그리기 */
 const as=(o,f)=>{const k=P.k;P.k=o.k;setK();try{return f()}finally{P.k=k;setK()}};
 const face=a=>svg(inner(a),KD[P.k].w,KD[P.k].h,'aria-hidden="true"');
