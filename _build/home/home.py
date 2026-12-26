@@ -20,15 +20,16 @@ def panel(g, gd):
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업"{"" if g == 3 else " hidden"}><p class="hm-no"><b>{g}</b>학년 교실</p>{rows}'
             f'<div class="hm-ft"><p class="hm-x">{more}</p><a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></div></section>')
 def block(gdir, page):
-    P = json.loads((HERE / 'art3d/pts.json').read_text(encoding='utf-8')); rooms = ''
+    P = json.loads(pathlib.Path(__import__('os').environ.get('HM_PTS') or HERE / 'art3d/pts.json').read_text(encoding='utf-8')); rooms = ''
     N = [(f'{g}학년', f'grade{g}/index.html', '') for g in range(1, 7)] + [('기초 학습', 'common/index.html', '날마다 익히기'), ('교육 프로그램', 'project/index.html', '체스, 큐브, 독서'), ('교실 도구', 'tools/index.html', '화면, 문서')]
-    def lit(x, y, w, h): return f'left:{x}%;top:{y}%;width:{w:.2f}%;height:{h:.2f}%;--bs:{10000 / w:.1f}% {10000 / h:.1f}%;--bp:{x / (100 - w) * 100:.2f}% {y / (100 - h) * 100:.2f}%'
+    def box(pts): xs, ys = zip(*pts); return min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
+    def lit(x, y, w, h): return f'left:{x:.2f}%;top:{y:.2f}%;width:{w:.2f}%;height:{h:.2f}%;--bs:{10000 / w:.1f}% {10000 / h:.1f}%;--bp:{x / (100 - w) * 100:.2f}% {y / (100 - h) * 100:.2f}%'
     for i, (n, u, d) in enumerate(N):
-        q = P['rooms'][i]; x = min(q['a'][0], q['d'][0]); y = q['t'][1]; w = max(q['b'][0], q['c'][0]) - x; h = q['c'][1] - y
-        g = f' data-g="{i + 1}"' if i < 6 else ''
-        rooms += f'<a class="hm-rm" href="{u}"{g} style="{lit(x, y, w, h)};--bm:{(q["a"][1] - y) / h * 100:.1f}%"><b>{n}</b></a>'
-    a, b = P['yard']; w = 99.6 - a[0]
-    rooms += f'<a class="hm-rm hm-yd" href="break/index.html" style="{lit(a[0], a[1], w, b[1] - a[1])}"><b>쉬는 시간</b></a>'
+        q = P['rooms'][i]; x, y, w, h = box(q['p'] + q['p2']); g = f' data-g="{i + 1}"' if i < 6 else ''
+        cp = ','.join(f'{(a - x) / w * 100:.1f}% {(b - y) / h * 100:.1f}%' for a, b in q['p'])
+        rooms += (f'<a class="hm-rm" href="{u}"{g} style="{lit(x, y, w, h)};--cp:polygon({cp})"><b style="left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;transform:translate(-50%,-52%) rotate({q["rot"]}deg)">{n}</b></a>')
+    a, b = P['yard']; w = min(b[0], 99.5) - a[0]
+    rooms += f'<a class="hm-rm hm-yd" href="break/index.html" style="{lit(a[0], a[1], w, b[1] - a[1])};--cp:none"><b>쉬는 시간</b></a>'
     c, r = P['clock']; cr = r[0] - c[0]
     clock = (f'<svg class="hm-ck" viewBox="-50 -50 100 100" aria-hidden="true" style="left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%">'
              '<g stroke="#2A3550" stroke-linecap="round"><path id="hmH" d="M0 5V-20" stroke-width="6"/><path id="hmM" d="M0 6V-31" stroke-width="4"/></g><circle r="4" fill="#D9483B"/></svg>')
