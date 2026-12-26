@@ -369,7 +369,9 @@ def chrome(s, rel):
     s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + topbar(rel), s, count=1)
     s = s.replace('<footer class="hjfoot">', '<footer class="hjfoot">' + footbrand(), 1)
     i = s.find('<footer class="hjfoot">'); j = s.find('</footer>', i)
-    if i >= 0 and j > 0: s = s[:j] + copyline(rel) + s[j:]
+    if i >= 0 and j > 0:
+        f = s[i:j].replace('2022 개정 교육과정, 지도서, 교과서를 바탕으로 만든 학습 자료입니다.', '').replace('<p></p>', '').replace('<p> ', '<p>')   # 이 문장은 꼬리말에서 뺌(2026-12-26 선생님: 남색 줄이 너무 길다)
+        s = s[:i] + f + copyline(rel) + s[j:]
     return hero(s)
 
 # 메인 첫 화면 묶음 제목 옆 '사용법 영상' 단추 (2026-12-14 선생님 요청)
