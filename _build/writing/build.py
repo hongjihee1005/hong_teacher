@@ -20,9 +20,9 @@ def cut(key, chars):
     b = io.BytesIO(); f.flavor = 'woff2'; f.save(b); return b.getvalue()
 face = lambda n, w, b: f"@font-face{{font-family:'{n}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b64(b)}) format('woff2')}}\n"
 used = set(page + data + js + lis) | {chr(c) for c in range(32, 127)}
-# 아이가 쓴 글이 나오는 글꼴은 한글을 다 넣고(본문 SUIT, 쓴 글 고운바탕), 화면 제목(SUIT 가장 굵은 것)만 줄임
+# 아이가 쓴 글이 나오는 글꼴은 한글을 다 넣고(본문 SUIT, 쓴 글 고운바탕), 화면 제목(고운바탕 굵은 것)만 줄임
 full = lambda n, w, k: face(n, w, (F / f'{k}.woff2').read_bytes())
-fonts = face('wtH', 400, cut('su-h', used)) + full('wtB', 400, 'su-m') + full('wtB', 700, 'su-b') + full('wtW', 400, 'gb-r')
+fonts = face('wtH', 700, cut('gb-b', used)) + full('wtB', 400, 'su-m') + full('wtB', 700, 'su-b') + full('wtW', 400, 'gb-r')
 rep = {'CSS': fonts + css, 'LOGO': 'data:image/webp;base64,' + b64((R / '_build/logo/logo96.webp').read_bytes()), 'STD': lis, 'DATA': data, 'JS': js}
 out = re.sub(r'\{\{([A-Z]+)\}\}', lambda m: rep[m[1]], page)
 p = R / 'project/writing/index.html'; p.parent.mkdir(exist_ok=True); p.write_text(out, encoding='utf-8'); print(p, len(out) // 1024, 'KB')
