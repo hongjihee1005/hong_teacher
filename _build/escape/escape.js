@@ -335,7 +335,7 @@ window.TOOL = function (host, api) {
   function done(o) {
     var h = '';
     if (o.after) { h += '<div class="es-after"><p>' + spk() + frac(o.after) + '</p>' + fig(o.afterFig) + '</div>'; note(o.nm, '<p>' + frac(o.after) + '</p>' + fig(o.afterFig)) }
-    if (o.lock && o.lock.sol) h += '<p class="es-sol"><b>이렇게 열었어요</b>' + frac(o.lock.sol) + '</p>';
+    if (o.lock && o.lock.sol) h += o.lock.st ? '<div class="es-sol" data-so="' + o.id + '">' + stepH(o, 0) + '</div>' : '<p class="es-sol"><b>이렇게 열었어요</b>' + frac(o.lock.sol) + '</p>';
     if (o.go === 'exit') h += '<button type="button" class="tl-btn tl-go es-goexit" data-a="exit">밖으로 나가기</button>';
     else if (o.go) h += '<button type="button" class="tl-btn tl-go" data-go="' + o.go + '">' + esc(jo(SCN[o.go].nm, '으로', '로')) + ' 가기</button>';
     return h;
@@ -375,6 +375,9 @@ window.TOOL = function (host, api) {
     if (nw) buddy('tori', '새로운 곳이 열렸어! <b>' + esc(nw.nm) + '</b>에 가 보자!', { mood: 'wow' }); else fl(k, { mood: 'joy' });
   }
   function hc() { var el = root.querySelector('.es-hc'); if (el) el.textContent = '힌트 ' + st.hints + ' · 틀림 ' + st.wrong }
+  /* 연 자물쇠의 풀이를 한 단계씩(steps.txt) */
+  function stepB(x) { return '<p>' + frac(x[0]) + '</p>' + (x[1] ? ESF(x[1]) : '') }
+  function stepH(o, i) { var S = o.lock.st; return '<p class="es-sth"><b>이렇게 열었어요</b><span>' + (i + 1) + ' / ' + S.length + '</span></p><div class="es-stb" aria-live="polite">' + stepB(S[i]) + '</div><p class="es-stn">' + (i ? '<button type="button" data-sp="' + (i - 1) + '">◀ 앞 단계</button>' : '<i></i>') + (i < S.length - 1 ? '<button type="button" class="on" data-sp="' + (i + 1) + '">이어 보기 ▶</button>' : '<i></i>') + '</p>' }
   /* 틀린 답을 보고 어디를 다시 볼지 알려 줌(답은 알려 주지 않음) */
   function why(L, e) {
     var g = e.join(','), c = L.t === 'num' ? L.code.split('') : L.code, w = c.join(','), so = function (a) { return a.slice().sort().join() };
@@ -462,9 +465,9 @@ window.TOOL = function (host, api) {
     try { code = rcode(s) } catch (e) {}
     var OD = R.outro_dialog || [];
     host.innerHTML = '<div class="es-win"><div class="es-whead"><span class="es-wc es-wc-tori">' + CAST.full('tori', 'joy') + '</span><div class="es-wmid"><p class="es-wroom">' + esc(R.title) + '</p><p class="es-bigt">탈출 성공!</p>' + (team ? '<p class="es-wteam">' + esc(team) + '</p>' : '') + '<p class="es-stars" aria-label="별 ' + stars + '개">' + '★★★'.slice(0, stars) + '<i>' + '★★★'.slice(stars) + '</i></p></div><span class="es-wc es-wc-momo">' + CAST.full('momo', 'joy') + '</span></div>'
-      + (OD.length ? '<div class="es-wlines">' + OD.map(function (x) { return '<p class="es-wline es-wl-' + x[0] + '">' + (CAST.NM[x[0]] ? '<b class="es-bnm">' + CAST.NM[x[0]] + '</b>' : '') + frac(x[1]) + '</p>' }).join('') + '</div>' : '') + '<p class="es-outro">' + frac(R.outro) + (R.more ? '<button type="button" class="es-nt" data-a="note">' + (st.nt ? '새 문제 다시 보기' : '배운 것으로 새 문제 풀기') + '</button>' : '') + '</p>'
+      + (OD.length ? '<div class="es-wlines">' + OD.map(function (x) { return '<p class="es-wline es-wl-' + x[0] + '">' + (CAST.NM[x[0]] ? '<b class="es-bnm">' + CAST.NM[x[0]] + '</b>' : '') + frac(x[1]) + '</p>' }).join('') + '</div>' : '') + '<p class="es-outro">' + frac(R.outro) + (R.more ? '<button type="button" class="es-nt" data-a="note">' + (st.nt ? '새 문제 더 풀기' : '배운 것으로 새 문제 풀기') + '</button>' : '') + '</p>'
       + '<div class="es-wres"><div class="es-stats"><span><small>걸린 시간</small><b>' + mmss(s) + '</b></span><span><small>힌트</small><b>' + st.hints + '번</b></span><span><small>틀린 횟수</small><b>' + st.wrong + '번</b></span></div>'
-      + (code ? '<div class="es-code"><small>결과 코드</small><b>' + code + '</b></div>' : '') + '</div>'
+      + (code ? '<div class="es-code">' + (R.more && !st.nt ? '<small>새 문제를 마치면 나와요</small><b>결과 코드</b>' : '<small>결과 코드</small><b>' + code + '</b>') + '</div>' : '') + '</div>'
       + (na ? '<p class="es-wans">정답 보기 ' + na + '번(힌트 ' + na * 3 + '번으로 셈)</p>' : '') + '<p class="es-when">' + (st.wt = st.wt || when()) + (st.nt ? ' · 새 문제 ' + st.nt[1] + '개 가운데 ' + st.nt[0] + '개 바로 맞힘' : '') + '</p><button type="button" class="es-again" data-a="again">처음부터 다시 하기</button></div>';
     api.bar(''); sfx('win'); if (!re) confetti(); [].forEach.call(document.querySelectorAll('.es-toast'), function (x) { x.remove() });
     BUD = null; clearTimeout(BUDT);
@@ -478,10 +481,17 @@ window.TOOL = function (host, api) {
   /* 탈출한 뒤 새 문제(more.txt): 방에서 어려워한 것부터 넷. 틀리면 생각 열쇠 → 또 틀리면 풀이를 보고 맨 뒤에 한 번 더. 끝나면 자물쇠마다 연 방법을 되돌아봄 */
   var NT = null;
   function hard(k) { return ((st.lw0 || {})[k] || 0) + (st.lh[k] || 0) * 2 + ((st.ans || {})[k] ? 6 : 0) }
-  function noteGo() { hush(); BN++; api.bar(''); NT = { q: R.more.map(function (x, i) { return { x: x, i: i } }).sort(function (a, b) { return hard(b.x.k) - hard(a.x.k) || a.i - b.i }), n: R.more.length, one: 0, seen: {} }; noteQ() }
+  function noteGo() { hush(); BN++; api.bar(''); NT = { q: pickQ(), one: 0, seen: {} }; NT.n = NT.q.length; noteQ() }
+  /* 넷 고르기: 이 방에서 아직 안 만난 문제(어려워한 자물쇠부터, 자물쇠가 겹치지 않게) → 모자라면 같은 학년 다른 방의 안 만난 문제 → 다 만났으면 처음부터 */
+  function pickQ() {
+    var K = 'hj-escape-more', S = {}, Q = R.more.map(function (x, i) { return { x: x, i: x.id } }), P = (R.pool || []).map(function (x) { return { x: x, i: x.id } }), A = [], U = {}; try { S = JSON.parse(localStorage.getItem(K) || '{}') } catch (e) {}
+    var fresh = function (L) { return L.filter(function (c) { return !S[c.i] }) }, mix = function (L) { return L.map(function (c) { return [Math.random(), c] }).sort(function (a, b) { return a[0] - b[0] }).map(function (c) { return c[1] }) }, add = function (L, dup) { L.forEach(function (c) { if (A.length < 4 && A.indexOf(c) < 0 && (dup || !U[c.x.k])) { A.push(c); if (c.x.k) U[c.x.k] = 1 } }) }, own = function (L) { return mix(L).sort(function (a, b) { return hard(b.x.k) - hard(a.x.k) }) };
+    if (fresh(Q.concat(P)).length < 4) { Q.concat(P).forEach(function (c) { delete S[c.i] }) }
+    add(own(fresh(Q))); add(own(fresh(Q)), 1); add(mix(fresh(P)), 1); A.forEach(function (c) { S[c.i] = 1 }); try { localStorage.setItem(K, JSON.stringify(S)) } catch (e) {} return A;
+  }
   function noteQ() {
     var c = NT.q[0]; NT.miss = 0; NT.fin = 0; if (!c) return noteEnd(); var x = c.x, o = x.o && x.o.map(function (v) { return [Math.random(), v] }).sort(function (a, b) { return a[0] - b[0] }).map(function (v) { return v[1] });
-    host.innerHTML = '<div class="es-rv"><div class="es-rvb"><p class="es-rvh"><b>새 문제</b><span>' + (NT.seen[c.i] ? '다시 풀기, ' : '') + NT.q.length + '개 남음</span></p>' + (hard(x.k) && OBJ[x.k] ? '<p class="es-rvk">' + esc(jo(OBJ[x.k].nm, '을', '를')) + ' 열 때 쓴 생각이에요</p>' : '') + '<p class="es-rvq">' + spk() + frac(x.q) + '</p>' + (o ? '<div class="es-rvo">' + o.map(function (v) { return '<button type="button" data-rv="' + esc(v) + '">' + frac(v) + '</button>' }).join('') + '</div>' : '<form class="es-rvf"><input id="esRv" inputmode="decimal" autocomplete="off" aria-label="답" maxlength="8"><span>' + esc(x.u || '') + '</span><button type="submit" class="tl-btn tl-go">확인하기</button></form>') + '<div class="es-rvm" aria-live="polite"></div><button type="button" class="es-rvx" data-a="notex">결과 화면으로</button></div></div>';
+    host.innerHTML = '<div class="es-rv"><div class="es-rvb"><p class="es-rvh"><b>새 문제</b><span>' + (NT.seen[c.i] ? '다시 풀기, ' : '') + NT.q.length + '개 남음</span></p>' + (hard(x.k) && OBJ[x.k] ? '<p class="es-rvk">' + esc(jo(OBJ[x.k].nm, '을', '를')) + ' 열 때와 이어지는 문제예요</p>' : '') + '<p class="es-rvq">' + spk() + frac(x.q) + '</p>' + (o ? '<div class="es-rvo">' + o.map(function (v) { return '<button type="button" data-rv="' + esc(v) + '">' + frac(v) + '</button>' }).join('') + '</div>' : '<form class="es-rvf"><input id="esRv" inputmode="decimal" autocomplete="off" aria-label="답" maxlength="8"><span>' + esc(x.u || '') + '</span><button type="submit" class="tl-btn tl-go">확인하기</button></form>') + '<div class="es-rvm" aria-live="polite"></div><button type="button" class="es-rvx" data-a="notex">결과 화면으로</button></div></div>';
     var f = host.querySelector('form'); if (f) { f.onsubmit = function (e) { e.preventDefault(); var v = f.firstChild.value.replace(/[,\s]/g, ''); if (!v || isNaN(v)) { noteMsg('', '답을 숫자로 써 봐요.'); return } noteA(+v === +x.a) }; f.firstChild.focus({ preventScroll: true }) }
   }
   function noteMsg(k, t) { var m = host.querySelector('.es-rvm'); m.className = 'es-rvm ' + k; m.innerHTML = t; try { m.scrollIntoView({ block: 'nearest' }) } catch (e) {} }
@@ -493,7 +503,7 @@ window.TOOL = function (host, api) {
   }
   function noteEnd() {
     st.nt = [NT.one, NT.n]; var L = R.flow.map(function (f) { return OBJ[f] }).filter(function (o) { return o && o.lock && o.lock.sol }); sfx('win');
-    host.innerHTML = '<div class="es-rv"><div class="es-rvb"><p class="es-rvh"><b>새 문제를 마쳤어요</b><span>' + NT.n + '개 가운데 ' + NT.one + '개를 바로 맞혔어요</span></p><h3>자물쇠마다 이렇게 열었어요</h3><ol class="es-rvl">' + L.map(function (o) { var h = hard(o.id); return '<li' + (h ? ' class="h"' : '') + '><b>' + esc(o.nm) + '</b>' + (h ? '<em>다시 보기</em>' : '') + '<p>' + frac(o.lock.sol) + '</p></li>' }).join('') + '</ol><p class="es-rvt">‘다시 보기’는 틀리거나 힌트를 본 자물쇠예요. 그 풀이를 소리 내어 설명해 보세요.</p><button type="button" class="tl-btn tl-go" data-a="notex">결과 화면으로</button></div></div>';
+    host.innerHTML = '<div class="es-rv"><div class="es-rvb"><p class="es-rvh"><b>새 문제를 마쳤어요</b><span>' + NT.n + '개 가운데 ' + NT.one + '개를 바로 맞혔어요</span></p><h3>자물쇠마다 이렇게 열었어요</h3><ol class="es-rvl">' + L.map(function (o) { var h = hard(o.id); return '<li' + (h ? ' class="h"' : '') + '><b>' + esc(o.nm) + '</b>' + (h ? '<em>다시 보기</em>' : '') + (o.lock.st ? '<details' + (h ? ' open' : '') + '><summary>한 단계씩 보기</summary><ol class="es-stl">' + o.lock.st.map(function (x) { return '<li>' + stepB(x) + '</li>' }).join('') + '</ol></details>' : '<p>' + frac(o.lock.sol) + '</p>') + '</li>' }).join('') + '</ol><p class="es-rvt">‘다시 보기’는 틀리거나 힌트를 본 자물쇠예요. 그 풀이를 소리 내어 설명해 보세요.</p><button type="button" class="tl-btn tl-go" data-a="notex">결과 화면으로</button></div></div>';
   }
   /* 누르기 */
   root.addEventListener('click', function (e) {
@@ -516,6 +526,7 @@ window.TOOL = function (host, api) {
     if (a === 'note') return noteGo();
     if (a === 'notex') return win(1);
     if (a === 'noten') { var nc = NT.q.shift(); if (NT.back) NT.q.push(nc); return noteQ() }
+    if (b.dataset.sp != null) { var sb = b.closest('.es-sol'); sb.innerHTML = stepH(OBJ[sb.dataset.so], +b.dataset.sp); var sn = sb.querySelector('.on') || sb.querySelector('[data-sp]'); if (sn) sn.focus({ preventScroll: true }); return }
     if (b.dataset.rv != null) return noteA(b.dataset.rv === NT.q[0].x.o[0], b);
     if (a === 'again') { if (confirm('처음부터 다시 할까요? 지금 결과 화면은 사라져요.')) reset(); return }
     if (a === 'where') return where();

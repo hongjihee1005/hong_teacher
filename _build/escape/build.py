@@ -20,7 +20,8 @@ from rooms import ROOMS, ORDER, ONLY
 LTYPES = {'num', 'dir', 'color', 'shape'}
 ARTS = None
 
-import more as more_; MORE = more_.load()
+import more as more_, steps; MORE = more_.load()
+N2 = []
 def artsrc():
     """art.js + 주제마다 더한 그림 art_<주제>.js(ART.A.이름 = function …)"""
     return ''.join(f.read_text(encoding='utf-8') + '\n' for f in [HERE / 'art.js'] + sorted(HERE.glob('art_*.js')))
@@ -196,9 +197,10 @@ def build(r):
         o = dict(o)
         if 'lock' in o: o['lock'] = {k: v for k, v in o['lock'].items() if k != 'chk'}
         return o
-    data = dict(id=r['id'], idx=ORDER.index(r['id']), g=g, title=r['title'], intro=r['intro'], story=r.get('story', []), mission=r.get('mission'), dialog=r.get('dialog') or [], outro_dialog=r.get('outro_dialog') or [], combine=r.get('combine', []), more=MORE.get(r['id']), outro=r['outro'], items=r['items'], flow=r['flow'], scenes=[dict(sc, objs=[strip(o) for o in sc['objs']]) for sc in r['scenes']])
+    N2.append(steps.attach2d(r['id'], [o for s in r['scenes'] for o in s['objs']]))
+    data = dict(id=r['id'], idx=ORDER.index(r['id']), g=g, title=r['title'], intro=r['intro'], story=r.get('story', []), mission=r.get('mission'), dialog=r.get('dialog') or [], outro_dialog=r.get('outro_dialog') or [], combine=r.get('combine', []), more=MORE.get(r['id']), pool=more_.pool(r['id'], more_.mates(r['id'])), outro=r['outro'], items=r['items'], flow=r['flow'], scenes=[dict(sc, objs=[strip(o) for o in sc['objs']]) for sc in r['scenes']])
     rep = {'TITLE': r['title'], 'DESC': re.sub(r'\*\*(.+?)\*\*', r'\1', r['intro']), 'ICO': icon(r['ico']), 'SUB': f'추천 {g}학년 · 자물쇠와 장치 {nlock}개', 'MATH': ''.join(f'<span>{esc(x)}</span>' for x in re.sub(r'^추천 \d학년\s*·\s*', '', r['rec']).split('·')), 'GNAV': gnav, 'SHEET': sheet(r),
-           'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'TOOL': artsrc() + rd(HERE / 'cast.js') + '\n' + rd(HERE / 'escape.js'), 'SHELL': rd(MT / 'shell.js'),
+           'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'TOOL': artsrc() + rd(HERE / 'cast.js') + '\n' + rd(HERE / 'fig.js') + rd(HERE / 'escape.js'), 'SHELL': rd(MT / 'shell.js'),
            'CSS': rd(MT / 'page.css').replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(HERE / 'escape.css')), 'HEADSNIP': rd(OG / 'head_snip.html'),
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '수학 문제로 자물쇠를 여는 방탈출 자료입니다.'),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
