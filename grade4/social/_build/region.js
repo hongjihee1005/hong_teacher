@@ -4,7 +4,7 @@ const RG=[["seoul", "서울", "서울특별시", 33.3, 19.6], ["incheon", "인�
 let rg='';try{rg=localStorage.getItem('hj-region')||''}catch(e){}
 const full=k=>(RG.find(r=>r[0]===k)||[])[2],L0=C.links||[],V=C.explore.cards.find(c=>c.p==='visit'),V0=V&&V.s;
 const setRg=k=>{const v=C.regions[k]||C.regions.busan;C.act1.ask=v.ask;C.act1.items=v.items;C.links=v.links.concat(L0);if(V)V.s=v.look+' · '+V0;
-  const ph=v.items.map(i=>PH[i.p]).filter(x=>x&&x.lic);$('phc').textContent=ph.length?'사진 출처(위키미디어 공용): '+ph.map(x=>`${x.name}(${x.title} / ${x.artist} / ${x.lic})`).join(' · '):'';
+  const ph=[...new Set(v.items.map(i=>i.p).concat(...(v.book?v.book.topics:[]).map(x=>[x.o[0],x.w[0]])))].map(p=>PH[p]).filter(x=>x&&x.lic);$('phc').textContent=ph.length?'사진 출처(위키미디어 공용): '+ph.map(x=>`${x.name}(${x.title} / ${x.artist} / ${x.lic})`).join(' · '):'';
   document.querySelectorAll('.rg-b b').forEach(b=>b.textContent=C.regions[k]?full(k):'지역 고르기')};
 const D=document.createElement('div');D.className='rg-o';D.tabIndex=-1;D.style.outline='none';D.setAttribute('role','dialog');D.setAttribute('aria-label','우리 지역 고르기');document.body.appendChild(D);
 const shut=()=>D.classList.remove('on'),open=()=>{D.innerHTML=`<div class="rg-w"><button class="rg-x" aria-label="닫기">✕</button><div class="rg-t"><h2>우리 지역은 어디인가요?</h2><p>지역을 고르면 그 지역의 자료로 수업해요.</p></div>
@@ -13,8 +13,23 @@ const shut=()=>D.classList.remove('on'),open=()=>{D.innerHTML=`<div class="rg-w"
   D.classList.add('on');D.querySelector('.rg-x').onclick=shut;D.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rg=b.dataset.r;try{localStorage.setItem('hj-region',rg)}catch(e){}setRg(rg);beep('tick');shut();
     if($('stage').classList.contains('on')){S.a1=0;C.act1.deck=shuffle(C.act1.items);render()}});(D.querySelector('[aria-pressed="true"]')||D).focus()};
 D.onclick=e=>{if(e.target===D)shut()};addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+/* 자료집: 지역마다 주제별 옛날·오늘날 그림(사진)과 달라진 까닭·물음, 연표. 자료는 regions.py의 B */
+const N=document.createElement('div');N.className='rg-o rg-n';N.tabIndex=-1;N.style.outline='none';N.setAttribute('role','dialog');N.setAttribute('aria-label','지역 자료집');document.body.appendChild(N);
+const shutN=()=>N.classList.remove('on'),side=(d,c,h)=>`<figure class="${c}">${PH[d[0]]?`<button data-z="${d[0]}" aria-label="그림 크게 보기">${pic(d[0])}</button>`:''}<figcaption><b>${h}</b>${d[1]}</figcaption></figure>`;
+const book=i=>{const k=C.regions[rg]?rg:'busan',B=C.regions[k].book;if(!B)return;const T=B.topics,yr=i>=T.length,x=T[i],nm=RG.find(r=>r[0]===k)[1];
+  N.innerHTML=`<div class="rg-w"><button class="rg-x" aria-label="닫기">✕</button><h2>${nm} 자료집</h2><div class="rg-tb" role="tablist">${T.map(t=>t.n).concat('언제 일어났을까요?').map((n,j)=>`<button role="tab" data-t="${j}" aria-selected="${j===i}">${n}</button>`).join('')}</div>`+
+   (yr?`<ol class="rg-yr">${B.years.map(y=>`<li><b>${y[0]}</b><span>${y[1]}</span></li>`).join('')}</ol>`:
+   `<div class="rg-pr">${side(x.o,'o','옛날')}${side(x.w,'w','오늘날')}</div><div class="rg-y"><p><b>${x.h?'어떻게 이어 왔을까요?':'왜 달라졌을까요?'}</b>${x.y}</p><p class="q"><b>생각해 봐요</b>${x.q}</p></div>`)+'</div>';
+  N.classList.add('on');N.querySelector('.rg-w').scrollTop=0;N.querySelector('.rg-x').onclick=shutN;
+  N.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{beep('tick');book(+b.dataset.t);N.querySelector('[aria-selected="true"]').focus()});
+  N.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const p=b.dataset.z;$('bvI').src=PH[p].data;$('bvT').textContent=PH[p].name;$('bvS').textContent=cr(p);$('bv').classList.add('on')})};
+N.onclick=e=>{if(e.target===N)shutN()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bv').classList.contains('on'))shutN()});
+/* 활동 1에서 답을 한 뒤 '더 알아보기' → 그 카드와 이어지는 주제 */
+for(const v of Object.values(C.regions))for(const t of v.items)if(t.m!=null)t.w+=` <button class="rg-more" data-m="${t.m}">더 알아보기</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rg-more');if(b){beep('tick');book(+b.dataset.m);N.focus()}});
+const bk=c=>{const b=document.createElement('button');b.className='rg-bk '+c;b.textContent='자료집 보기';if(c==='c')b.style.setProperty('display','block','important');b.onclick=()=>{if(!C.regions[rg])return open();book(0);N.focus()};return b};
 const mk=c=>{const b=document.createElement('button');b.className='rg-b '+c;b.innerHTML='<span>우리 지역</span><b></b><i>바꾸기</i>';b.onclick=open;if(c==='c')b.style.setProperty('display','flex','important');return b};
-addEventListener('load',()=>{const s=document.querySelector('.hs-cseg');if(s)s.before(mk('c'));else $('segTeam').closest('.row').before(mk('c'));
-  $('bar').closest('#stage').querySelector('#btnLinks').before(mk('s'));setRg(rg);
+addEventListener('load',()=>{const s=document.querySelector('.hs-cseg');const w=document.createElement('div');w.className='rg-r';w.style.setProperty('display','flex','important');w.append(mk('c'),bk('c'));if(s)s.before(w);else $('segTeam').closest('.row').before(w);
+  $('bar').closest('#stage').querySelector('#btnLinks').before(mk('s'),bk('s'));setRg(rg);
   const go=$('btnGo'),f=go.onclick;go.onclick=e=>{if(C.regions[rg])return f.call(go,e);open()}});
 }

@@ -40,7 +40,7 @@ def check(k, L):
     bad = []
     for r, v in L.get('regions', {}).items():          # 지역마다 그림과 답 상자
         if {i['k'] for i in v['items']} != {b['k'] for b in L['act1']['bins']}: bad.append('지역 카드 ' + r)
-    pk = set(L.get('pics', {})) | set(L.get('photos', {})); used = {i['p'] for v in L.get('regions', {}).values() for i in v['items']}; A1 = L['act1']; P = A1.get('problems', []) + L['act2']['problems']
+    pk = set(L.get('pics', {})) | set(L.get('photos', {})); used = {i['p'] for v in L.get('regions', {}).values() for i in v['items']} | {x[c][0] for v in L.get('regions', {}).values() for x in v.get('book', {}).get('topics', []) for c in 'ow'}; A1 = L['act1']; P = A1.get('problems', []) + L['act2']['problems']
     for c in L['intro']['cards'] + L['explore']['cards'] + A1.get('items', []):
         if c.get('p'): used.add(c['p'])
     for p in P: used |= {x for x in [p.get('ph'), p.get('sc')] + [r[2] for r in p.get('rows', []) if p.get('kind') == 'match' and len(r) > 2] + [t.get('p') for t in p.get('steps', [])] if x}
