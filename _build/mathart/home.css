@@ -1,0 +1,19 @@
+/* 수학 미술 메뉴 — 한 번 그으면 네 가지(2026-12-26). 메뉴가 곧 그림판, 재료 셋은 위에서 고름 */
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ma){max-width:none!important;width:auto!important;padding:0!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ma)>*:not(#ma):not(footer):not(.hj-hero){display:none!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ma)>.hj-hero{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ma)>footer{padding-left:16px!important;padding-right:16px!important}
+&{position:relative;box-sizing:border-box;height:max(520px,calc(100dvh - 69px));overflow:hidden;color:#33302B}
+& *{box-sizing:border-box}
+&>canvas{position:absolute;inset:0;width:100%;height:100%}
+& .q{position:absolute;width:50%;height:50%;display:flex;padding:clamp(14px,1.8vw,34px);color:var(--c);text-decoration:none}
+& .q b{font:900 clamp(29px,3.1vw,60px)/1.12 maF,sans-serif;letter-spacing:-.05em;color:var(--c)}& .q span{display:block;font-size:clamp(16px,1.3vw,24px)!important;font-weight:700;letter-spacing:-.01em;line-height:1.5;color:#5F5950}
+& .q>span{padding:4px 12px 8px;margin:-4px -12px;border-radius:14px;background:color-mix(in srgb,var(--f) 82%,transparent);align-self:flex-start;transition:background .15s}& .q:hover>span,& .q:focus-visible>span{background:#fff}
+& .q0{left:0;top:0}& .q1{right:0;top:0;justify-content:flex-end;text-align:right}& .q2{left:0;bottom:0}& .q3{right:0;bottom:0;justify-content:flex-end;text-align:right}& .q2>span,& .q3>span{align-self:flex-end}
+& .pad{position:absolute;left:50%;top:50%;width:min(37vw,54vh,600px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 5px #33302B,0 0 0 13px rgba(255,255,255,.75)}
+& .pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;touch-action:none;cursor:crosshair}
+& .say{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;pointer-events:none;font-size:clamp(14.5px,1.1vw,20px)!important;font-weight:700;color:#6D675E}
+& .mm{position:absolute;left:50%;top:clamp(10px,2vh,24px);transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:14px;background:#fff;box-shadow:0 4px 14px -4px rgba(60,50,40,.35)}
+& .mm button{display:flex;align-items:center;gap:7px;min-height:clamp(46px,3.5vw,64px);padding:0 clamp(9px,1vw,18px);border:0;border-radius:10px;background:none;color:#5F5950;font-family:inherit;font-size:clamp(16.5px,1.25vw,23px)!important;font-weight:700;white-space:nowrap;cursor:pointer}& .mm button:hover{background:#F4EFE6}& .mm button[aria-pressed=true]{background:#33302B;color:#fff}& .mm svg{width:clamp(28px,2.2vw,40px);height:auto}
+& .ac{position:absolute;left:50%;bottom:clamp(8px,2vh,22px);transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(255,255,255,.92)}& .ac button{min-height:44px;padding:0 13px;border:0;border-radius:9px;background:none;color:#33302B;font-family:inherit;font-size:clamp(16px,1.2vw,22px)!important;font-weight:700;white-space:nowrap;cursor:pointer}& .ac button:not(:disabled):hover{background:#F1ECE2}& .ac button:disabled{opacity:.35}& .ac button[hidden]{display:none}
+@media (max-width:760px){& .pad{width:min(56vw,44vh)}& .q b{font-size:25px}& .q span span{display:none}& .q0,& .q1{padding-top:78px}& .q2,& .q3{padding-bottom:64px}& .mm button{padding:0 9px;font-size:16px!important}& .mm svg{width:26px}}
