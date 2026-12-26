@@ -5,6 +5,10 @@ const wh='#fff',rd='#E2574C',bl='#3D7EA6',gn='#4FA37B',yl='#F6C445',gy='#7A8794'
 const st=(k=INK,w=2)=>`stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`,J=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),R=(a,b,k='')=>`<g transform="rotate(${a})" ${k}>${b}</g>`,sh=(w=26)=>e(0,1,w,4.5,'#000','opacity=".12"'),ar=(x,y,a,k=rd,n=26)=>`<g transform="translate(${x} ${y}) rotate(${a})">${l(`M${-n} 0H0`,k,4.5)}${p('M12 0l-13 -8v16z',k)}</g>`,P=(a,q,x=0,y=0)=>`${(x+q*Math.cos(a*Math.PI/180)).toFixed(1)} ${(y+q*Math.sin(a*Math.PI/180)).toFixed(1)}`;
 /* ---- 배경 ---- */
 const sky=(a,b,id)=>`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`+r(0,0,480,270,0,`url(#${id})`);
+/* 색칠용(CCART.flat)에서는 흰 구름이 옅은 하늘과 색이 비슷해 선이 안 잡히므로 테두리를 둘러 줌 */
+{const f=PROP.cloud.f;PROP.cloud={...PROP.cloud,f:v=>(CCART.flat?`<g stroke="#222" stroke-width="1.7" stroke-linejoin="round">${f(v)}</g>`:'')+f(v)}}
+/* 교실 벽과 바닥만 : 낮은 그림의 양옆을 이어 붙일 때(book.js wide) 칠판이 셋이 되지 않게 */
+BG.cwall=()=>{const s=BG.classroom(),i=s.indexOf('#D9C7A2');return s.slice(0,s.indexOf('>',i)+1)};
 BG.desert=v=>sky('#FBE3B4','#FDF3DC','bgds')+(v?'':c(66,52,24,'#F9B84A'))+p('M0 170Q110 120 240 168T480 140V270H0z','#F0CE8E')+p('M0 206Q160 170 300 206T480 196V270H0z',sd)+(v?'':l('M60 232q30 -8 60 0M320 238q36 -9 70 0','#D8B878',2.4));
 BG.polar=()=>sky('#CFE8F6','#F3FAFD','bgpl')+p('M20 170L90 96L130 128L180 84L250 170z','#E4F2FA',st('#BCD6E6',2))+p('M280 170L350 110L390 134L450 100V170z','#E4F2FA',st('#BCD6E6',2))+r(0,164,480,20,0,'#7FB9D8')+p('M0 188Q120 172 250 184T480 180V270H0z',wh)+l('M50 226h50M330 246h70','#CFE1EC',3);
 BG.pond=()=>sky('#CDEBF7','#EEF9F4','bgpn')+p('M0 130Q120 96 240 126T480 112V200H0z','#A9D79A')+e(240,214,270,66,'#7CC0DC')+l('M60 200q16 -6 32 0M330 180q18 -6 36 0M190 250q18 -6 36 0',wh,3,'opacity=".8"')+[20,34,452,466].map((x,i)=>l(`M${x} 214q${i%2?4:-4} -40 ${i%2?-2:6} -72`,dg,4)+e(x+(i%2?-2:6),136,4,12,br)).join('');
