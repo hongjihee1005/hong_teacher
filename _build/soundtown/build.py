@@ -8,7 +8,7 @@ rd = lambda n: (H / n).read_text(encoding='utf-8'); b64 = lambda b: base64.b64en
 page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('cast.js') + rd('art.js'), rd('app.js')
 # 영어 자료에 넣지 않는 말(영어 마을 심부름과 같은 목록) — 낱말·끝소리를 바꾼 말·이야기를 모두 봄
 import subprocess, sys; sys.path.insert(0, str(H.parent / 'town3d')); import ban
-said = json.loads(subprocess.run(['node', '-e', 'window={};' + rd('data.js') + ';console.log(JSON.stringify(window.LANES.flatMap(l=>l.houses.flatMap(h=>h.on.flatMap(o=>h.alt.map(a=>o+a))).concat(l.story.map(s=>s.t)))))'], capture_output=True, text=True, check=True).stdout)
+said = json.loads(subprocess.run(['node', '-e', 'window={};' + rd('data.js') + ';console.log(JSON.stringify(window.LANES.flatMap(l=>l.houses.flatMap(h=>h.on.flatMap(o=>h.mx?[h.mx[0]+o+h.mx[1]]:h.alt.map(a=>o+a))).concat(l.story.map(s=>s.t)))))'], capture_output=True, text=True, check=True).stdout)
 no = [t for t in said if ban.bad(t)]
 if no: sys.exit(f'넣지 않는 말: {no}')
 voice = {p.stem: b64(p.read_bytes()) for p in sorted((H / 'voice').glob('*.mp3'))}
