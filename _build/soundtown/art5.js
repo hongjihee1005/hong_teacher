@@ -4,7 +4,7 @@
 var RAW={};for(var k in ART)RAW[k]=ART[k];
 var ln=function(d,w,c,o){return'<path fill="none" stroke="'+c+'" stroke-width="'+(w||1.5)+'" stroke-linecap="round" stroke-linejoin="round"'+(o?' opacity="'+o+'"':'')+' d="'+d+'"/>'},f=function(c,d,o){return'<path fill="'+c+'"'+(o?' opacity="'+o+'"':'')+' d="'+d+'"/>'},el=function(c,x,y,a,b,o){return'<ellipse fill="'+c+'" cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+(b||a)+'"'+(o?' opacity="'+o+'"':'')+'/>'},dots=function(c,r,a,o){return a.map(function(p){return el(c,p[0],p[1],r,r,o)}).join('')},g=function(a,x,y,s){return'<g transform="translate('+x+' '+y+') scale('+(s||1)+')">'+a+'</g>'},W='#fff',K='#3A3038';
 /* 소품 */
-var window2=g(f('#8A654A','M0 0h56v52H0z')+f('#CFE6EC','M4 4h48v44H4z')+f('#A3BB8B','M4 38q12-10 24-3 12-7 24 1v12H4z')+ln('M28 4v44M4 26h48',2.600,'#8A654A')+f('#5C8A76','M-5-3h14q0 24-8 40h-6zM61-3H47q0 24 8 40h6z',.9)+ln('M-8-3h72',2.400,'#8A654A'),18,20),
+var window2=g(f('#8A654A','M0 0h56v52H0z')+f('#CFE6EC','M4 4h48v44H4z')+f('#A3BB8B','M4 38q12-10 24-3 12-7 24 1v12H4z')+ln('M28 4v44M4 26h48',2.600,'#8A654A')+f('#5C8A76','M-5-3h14q0 24-8 40h-6zM61-3H47q0 24 8 40h6z',.9)+ln('M-8-3h72',2.400,'#8A654A')+f('#FFF6D8','M4 52h50l58 96H26z',.34),18,20),
 tag=function(x,y){return g(f('#F1EFE8','M0 0h18v11H0z')+ln('M4 4h10M4 7.500h6',1.400,'#CB6450')+ln('M9 0v-6',1.200,'#8A654A'),x,y)},
 crate=function(x,y,c){return g(f('#BC8A5A','M0 0h48v24H0z')+ln('M0 8h48M0 16h48M6 0v24M42 0v24',1.500,'#8A654A')+[8,20,32,42].map(function(a,i){return el(c[i%c.length],a,-3,6.500,6.500)}).join('')+ln('M8-9l2-3M20-9l2-3M32-9l2-3',1.500,'#6E8F5B'),x,y)},
 bunt=function(y){return ln('M-100 '+y+'q62 26 125 2 62 26 125 0 62 26 125 0 62 26 125-2',1.800,'#8A654A')+[-70,-30,10,52,92,134,176,216,258,300,340].map(function(x,i){return f(['#CB6450','#E0AC4C','#5C8A76','#4B7390'][i%4],'M'+(x-7)+' '+(y+10)+'h15l-7 14z')}).join('')},
@@ -53,6 +53,8 @@ x2:bfly(34,70,'#E3A2AE')+bird(270,96,'#5C8A76'),x3:stone(256,154,.7),x6:dots('#E
 };
 /* 이야기에 그대로 넣기 어려운 바닥 무늬는 뺌 */
 var strip={crab:[/<path fill="#E9D3A2" d="M4 94[^>]*>/,/<path fill="#F1E3C8" d="M84 92[^>]*>/,/<path fill="none" stroke="#C9A98A"[^>]*>/],frog:[/<path fill="none" stroke="#3F6A45"[^>]*>/],bug:[/<path fill="none" stroke="#7E9C68"[^>]*>/],kite:[/(<ellipse fill="#fff"[^>]*>\s*){3}$/],pan:[/<path fill="none" stroke="#C5D3D8"[^>]*>/],mug:[/<path fill="none" stroke="#C5D3D8"[^>]*>/,/<ellipse fill="#C9BFA6"[^>]*>/],bun:[/<path fill="none" stroke="#C5D3D8"[^>]*>/],home:[/<g fill="#DDE2E6">.*?<\/g>$/]};
+/* 앞쪽에 크게 걸친 풀잎(깊이) */
+var blade=function(x,y,d){return'<g transform="translate('+x+' '+y+') scale('+d+' 1)">'+f('#6F9560','M-30 0q6-34-6-50 18 14 20 50zM-14 0q8-26 2-44 16 18 12 44zM0 0q8-20 6-34 12 14 6 34zM10 0q6-12 14-18 0 12-6 18z')+ln('M-20 0q4-26-8-42M-6 0q6-20 2-34',1.100,'#8FB17C')+'</g>'};
 window.FIN=function(){var k,s,D={};
  for(k in RAW){var d=ART[k];if(d===RAW[k]||RAW[k].length<120)continue;(strip[k]||[]).forEach(function(r){d=d.replace(r,'')});D[k]=d}
  /* 노새·염소는 낱말 그림이 줄어든 판이라 거꾸로 풀어 무늬만 얹음 */
@@ -60,6 +62,7 @@ window.FIN=function(){var k,s,D={};
  var ks=Object.keys(D).sort(function(a,b){return RAW[b].length-RAW[a].length}),extra=['mule','goat'].map(inner).filter(Boolean);
  for(var c in SCENE){s=SCENE[c];
   if(post[c])s+=post[c];
+  if(/^<path fill="#D3E2E1" d="M-100-90h500v236/.test(s)&&!/^(s4|t3|f5)$/.test(c))s+=blade(-2,184,1)+blade(302,186,-1);
   if(pre[c]&&pre[c][0].test(s))s=s.replace(pre[c][0],function(m){return pre[c][1]+m});
   extra.forEach(function(e){s=s.split(e[0]).join(e[1])});
   /* 겹쳐 바뀌지 않게 표를 남겼다가 한꺼번에 */

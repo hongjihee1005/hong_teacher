@@ -103,6 +103,6 @@ FIN();
 /* 명암 */
 var used={},wide={},hx=function(c,k){return'#'+[1,3,5].map(function(i){var v=parseInt(c.substr(i,2),16);v=k>0?v+(255-v)*k:v*(1+k);return('0'+Math.round(v).toString(16)).slice(-2)}).join('')},
 vol=function(s){return s.replace(/<(path|ellipse|circle|rect)([^>]*?)fill="(#[0-9A-Fa-f]{6})"([^>]*)>/g,function(m,t,a,c,b){if(/M-100/.test(a+b)&&!/opacity/.test(a+b)&&WIDE[c.toUpperCase()]){c=c.toUpperCase();wide[c]=1;return'<'+t+a+'fill="url(#w'+c.slice(1)+')"'+b+'>'}if(/M-100|fill-opacity/.test(a+b)||c==='#3A3038'||c==='#FFFFFE')return m;c=c.toUpperCase();used[c]=1;return'<'+t+a+'fill="url(#v'+c.slice(1)+')"'+b+'>'})};
-for(k in ART)ART[k]=vol(ART[k]);for(k in SCENE)SCENE[k]=vol(SCENE[k]);
+for(k in BK)BK[k]=vol(BK[k]);for(k in ART)ART[k]=vol(ART[k]);for(k in SCENE)SCENE[k]=vol(SCENE[k]);
 var e=document.createElement('div');e.id='vd';e.setAttribute('aria-hidden','true');e.innerHTML='<svg width="0" height="0"><defs>'+Object.keys(used).map(function(c){return'<linearGradient id="v'+c.slice(1)+'" x1=".25" y1="0" x2=".6" y2="1"><stop stop-color="'+hx(c,.2)+'"/><stop offset=".45" stop-color="'+c+'"/><stop offset="1" stop-color="'+hx(c,-.15)+'"/></linearGradient>'}).join('')+Object.keys(wide).map(function(c){var h=/D3E2E1|EADCC4|C9D8E4|2F3D5E|D9B98C|A9BAC4/.test(c);return'<linearGradient id="w'+c.slice(1)+'" x1="0" y1="'+(h?.36:0)+'" x2="0" y2="'+(h?.9:.45)+'"><stop stop-color="'+WIDE[c][0]+'"/><stop offset="1" stop-color="'+WIDE[c][1]+'"/></linearGradient>'}).join('')+'</defs></svg>';document.body.appendChild(e);
 })();

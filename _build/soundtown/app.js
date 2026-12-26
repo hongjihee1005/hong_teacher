@@ -20,7 +20,7 @@ function done(id){var r=rec(id),h=HOUSES.filter(function(h){return h.id===id})[0
 function all(){return HOUSES.every(function(h){return done(h.id)})}
 function shuf(a){a=a.slice();for(var i=a.length;i--;){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){e.classList.remove('on')},3000)}
-function pic(w,c){return'<svg class="'+(c||'pic')+'" viewBox="0 0 100 100" aria-hidden="true">'+ART[w]+'</svg>'}
+function pic(w,c){return'<svg class="'+(c||'pic')+'" viewBox="0 0 100 100" aria-hidden="true">'+(BK[w]||'')+ART[w]+'</svg>'}
 
 /* 소리: 차례 목록을 받아 이어서 냄. 문자열은 녹음, 숫자는 쉬는 시간(ms) */
 var AC=null,B={},live=[],run=0;
