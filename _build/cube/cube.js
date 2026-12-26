@@ -139,7 +139,7 @@
     FACES: FACES, ST: ST, PERM: PERM, SOLVED: solved(), at: at, parse: parse, apply: apply, apply1: apply1, compose: compose, applyP: applyP,
     invert: invert, inv: inv, str: str, simplify: simplify, PIECES: PIECES, E_D: E_D, E_M: E_M, E_U: E_U, C_D: C_D, C_U: C_U,
     pieceOk: pieceOk, count: count, CHK: CHK, isSolved: isSolved, cornerPlaced: cornerPlaced, uCornersPlaced: uCornersPlaced, cen: cen,
-    COLORS: { Y: '#F2CD4B', W: '#FAF8F2', G: '#3E9E6E', O: '#EF9548', R: '#CC4B4B', B: '#3F72B8' },
+    COLORS: { Y: '#FFD02E', W: '#FFFFFF', G: '#18A558', O: '#FF8A1C', R: '#DE3535', B: '#2467D6' },
     CNAME: { Y: '노랑', W: '흰색', G: '초록', O: '주황', R: '빨강', B: '파랑' },
     SOLVED_COLOR: SOLVED_COLOR
   };

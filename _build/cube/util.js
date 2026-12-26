@@ -24,11 +24,6 @@
     u.lang = 'ko-KR'; if (v) u.voice = v; u.rate = 1;
     speechSynthesis.speak(u);
   }
-  var TICO = {helper:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/>',cards:'<path d="M7 8V3h10v5M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/>',mosaic:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'};
-  function tools() {
-    return [['helper.html', '🧩', '큐브 도우미', '내 큐브 색을 넣으면 다음 할 일을 알려 줘요'], ['timer.html', '⏱️', '타이머 · 기록표 · 대회', '기록 재기, 다섯 번 평균, 그래프'], ['cards.html', '🖨️', '공식 카드 · 활동지', '공식 카드, 기록표, 막힘 진단표 인쇄'], ['mosaic.html', '🎨', '큐브 모자이크', '큐브 여러 개로 그림 설계']]
-      .map(function (t, i) { return '<a class="cb-tool" href="' + t[0] + '" style="--c:' + ['#3F72B8', '#3E9E6E', '#D27A30', '#CC4B4B'][i] + '"><span class="cb-tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + TICO[t[0].replace('.html', '')] + '</svg></span><span>' + t[2] + '<small class="cb-cg">' + t[3] + '</small></span></a>'; }).join('');
-  }
   /* ---------- 힌트 ---------- */
   var FACE18 = []; 'UDRLFB'.split('').forEach(function (f) { ['', "'", '2'].forEach(function (s) { FACE18.push(f + s); }); });
   function bfs(st, moves, goal, depth, sameOk) {
@@ -102,7 +97,7 @@
       var mv = C.simplify(C.invert(hist || []).concat(C.parse(prob.hintAlg)));
       return { html: '<b>이렇게 돌려 보세요</b><p>' + (mv.length ? alg(mv) : '이미 다 됐어요!') + '</p>', moves: mv };
     }
-    if (prob.stage === 'mini1' || prob.stage === 'mini') return miniHint(st) || { html: '<p>도우미가 길을 찾지 못했어요. 🔄 처음 상태로 해 보세요.</p>' };
+    if (prob.stage === 'mini1' || prob.stage === 'mini') return miniHint(st) || { html: '<p>도우미가 길을 찾지 못했어요. ‘처음 상태로’를 눌러 해 보세요.</p>' };
     if (prob.stage === 'xcross') { var x = xcrossHint(st); if (x) return x; }
     if (prob.stage === 'petals') { /* 흰 꽃: 노란 가운데 둘레 흰 꽃잎을 하나 더(이미 아래로 내린 것은 세지 않음) */
       var b0 = C.CHK.petals(st), pp = bfs(st, MV18, function (x) { return C.CHK.petals(x) > b0; }, 5);
@@ -110,7 +105,7 @@
     }
     var r = S.next(st);
     if (r.done) return null;
-    if (!r.path) return { html: '<p><b>' + esc(r.name) + '</b> 단계예요. 도우미가 짧은 길을 찾지 못했어요. 🔄 처음 상태로 돌아가 다시 해 보세요.</p>' };
+    if (!r.path) return { html: '<p><b>' + esc(r.name) + '</b> 단계예요. 도우미가 짧은 길을 찾지 못했어요. ‘처음 상태로’를 누르고 다시 해 보세요.</p>' };
     var p = r.path.map(function (m) { return m.id === 'u' || m.id === 'mv' ? { a: m.alg } : { a: m.alg, name: S.NAME[m.id], base: S.ALG[m.id], y: m.y, times: 1 }; });
     var g = []; p.forEach(function (m) { var l = g[g.length - 1]; if (l && m.name && l.name === m.name && l.y === m.y) { l.times++; l.a += ' ' + m.a; } else g.push(Object.assign({}, m)); });
     return { html: stepsHtml(r.name, g, st), moves: S.movesOf(r.path) };
@@ -122,21 +117,12 @@
     var go = function () { G.print(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(go, 80); }); else setTimeout(go, 80);
   }
-  /* ---------- 길잡이 큐비 · 꽃가루 · 돌리기 화살표 ---------- */
-  function bot(mood) { /* 큐브 모양 친구 '큐비' — hi 웃음 · think 생각 · wow 신남 */
-    var g = '', col = ['#3E9E6E', '#F2CD4B', '#EF9548', '#CC4B4B', '#3F72B8', '#F2CD4B', '#EF9548', '#3E9E6E', '#3F72B8'];
-    for (var i = 0; i < 9; i++) g += '<rect x="' + (6 + (i % 3) * 18) + '" y="' + (6 + Math.floor(i / 3) * 18) + '" width="16" height="16" rx="4" fill="' + col[i] + '"/>';
-    var eyes = mood === 'wow' ? '<path d="M17 27q4-6 8 0M39 27q4-6 8 0" stroke="#1b1b1b" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<circle cx="21" cy="26" r="6.5" fill="#fff"/><circle cx="43" cy="26" r="6.5" fill="#fff"/><circle cx="' + (mood === 'think' ? 23 : 21) + '" cy="' + (mood === 'think' ? 24 : 27) + '" r="3.3" fill="#1b1b1b"/><circle cx="' + (mood === 'think' ? 45 : 43) + '" cy="' + (mood === 'think' ? 24 : 27) + '" r="3.3" fill="#1b1b1b"/>';
-    var mouth = mood === 'think' ? '<path d="M24 45h14" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="12" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/><circle cx="56" cy="5" r="2" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/>'
-      : mood === 'wow' ? '<ellipse cx="32" cy="44" rx="8" ry="7" fill="#7a1a1a" stroke="#1b1b1b" stroke-width="2.5"/><path d="M4 4l4 4M60 4l-4 4M2 32h5M57 32h5" stroke="#D4A83C" stroke-width="3" stroke-linecap="round"/>'
-      : '<path d="M22 41q10 10 20 0" stroke="#1b1b1b" stroke-width="3.5" fill="#fff" stroke-linecap="round"/>';
-    return '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="12" fill="#1b1b1b"/>' + g + eyes + mouth + '</svg>';
-  }
+  /* ---------- 꽃가루 · 돌리기 화살표 ---------- */
   var reduce = G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function party(n) { /* 큐브 색 꽃가루 */
     if (reduce) return;
     var box = document.createElement('div'); box.className = 'cb-party'; box.setAttribute('aria-hidden', 'true');
-    var cs = ['#F2CD4B', '#3E9E6E', '#EF9548', '#CC4B4B', '#3F72B8', '#FAF8F2'];
+    var cs = ['#FFD02E', '#18A558', '#FF8A1C', '#DE3535', '#2467D6', '#FFFFFF'];
     for (var i = 0; i < (n || 46); i++) {
       var e = document.createElement('i'); e.style.left = (Math.random() * 100) + 'vw'; e.style.background = cs[i % 6];
       e.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); e.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
@@ -144,7 +130,9 @@
     }
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 2600);
   }
-  var FCOL = { U: '#F2CD4B', D: '#FAF8F2', F: '#3E9E6E', R: '#EF9548', L: '#CC4B4B', B: '#3F72B8' };
+  var STAR = '<svg class="cb-s" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+  function stars(n) { var o = ''; for (var i = 0; i < 3; i++) o += i < n ? STAR.replace('cb-s', 'cb-s cb-s1') : STAR; return o; }
+  var FCOL = { U: '#FFD02E', D: '#FFFFFF', F: '#18A558', R: '#FF8A1C', L: '#DE3535', B: '#2467D6' };
   var ARW = { R: '↑', "R'": '↓', L: '↓', "L'": '↑', U: '←', "U'": '→', D: '→', "D'": '←', F: '↻', "F'": '↺', B: '↺', "B'": '↻', y: '⇐', "y'": '⇒', y2: '⇔', M: '↓', "M'": '↑' };
   function arrow(m) { return ARW[m] || ((ARW[m[0]] || '') + (m.slice(-1) === '2' ? '×2' : '')); }
   /* 기호 하나를 면 색 타일로 */
@@ -153,7 +141,7 @@
   var NOB = 'main p, main li, main td, main th, main button, main label, main summary, main h2, main h3, main .cb-cg, main .cb-msg, main .cb-done, .tl-head p, .tl-how li';
   function nob(root) {
     [].forEach.call((root && root.querySelectorAll ? root : document).querySelectorAll(NOB), function (el) {
-      if (el.closest('svg,textarea,.cb-paper,.cb-print')) return;
+      if (el.closest('svg,textarea,.cb-paper,.cb-print,.cb-shelf')) return;
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ts = [], n;
       while ((n = w.nextNode())) { if (!n.parentNode.closest('svg,textarea,script,style')) ts.push(n); }
       for (var i = ts.length - 1, later = false; i >= 0; i--) {
@@ -174,5 +162,5 @@
   }
   function nobStart() { nob(document); var q = 0; new MutationObserver(function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; nob(document); }); }).observe(document.body, { childList: true, subtree: true }); }
   if (G.document) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', nobStart); else setTimeout(nobStart, 0); }
-  G.CBU = { nob: nob, bot: bot, party: party, arrow: arrow, key: key, FCOL: FCOL, db: db, save: save, esc: esc, prime: prime, alg: alg, keys: keys, say: say, tools: tools, hint: hint, print: print, bfs: bfs, miniDone: miniDone, miniD: miniD, miniUp: miniUp };
+  G.CBU = { stars: stars, nob: nob, party: party, arrow: arrow, key: key, FCOL: FCOL, db: db, save: save, esc: esc, prime: prime, alg: alg, keys: keys, say: say, hint: hint, print: print, bfs: bfs, miniDone: miniDone, miniD: miniD, miniUp: miniUp };
 })(window);

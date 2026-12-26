@@ -12,39 +12,32 @@
   var esc = U.esc, P = U.prime;
 
   /* ---------- 목록 ---------- */
-  function stars(n) { return n ? '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n) : ''; }
+  var BAR = document.getElementById('cbBar');
+  function ttl(l) { return l.title.replace(/ · /g, ', ').replace(' → ', ', '); }
   function list() {
     stop(); setHash('');
-    var done = MAD.lessons.filter(function (l) { return DB.l[l.id]; }).length, first = MAD.lessons.filter(function (l) { return !DB.l[l.id]; })[0];
-    document.body.classList.remove('cb-inles');
-    var h = '<div class="cb-hello"><span class="cb-bot">' + U.bot(first ? 'hi' : 'wow') + '</span><div class="cb-bub"><b>' + (first ? (done ? '좋아요! 이제 ' + first.no + '차시를 할 차례예요.' : '안녕! 나는 큐브 친구 큐비야. 1차시부터 같이 해 보자!') : MAD.no + '마당 차시를 모두 마쳤어요! 확인 시험에 도전해 봐요.') + '</b>' +
-      '<span class="cb-meter" aria-label="' + done + ' / ' + MAD.lessons.length + '차시 마침">' + MAD.lessons.map(function (l) { return '<i' + (DB.l[l.id] ? ' class="on"' : '') + '></i>'; }).join('') + '<small>' + done + ' / ' + MAD.lessons.length + '</small></span></div>' +
-      (first ? '<button class="cb-btn go cb-bigbtn" data-l="' + first.id + '">' + first.no + '차시 시작 ▶</button>' : '<button class="cb-btn go cb-bigbtn" data-go="exam">확인 시험 ▶</button>') + '</div>';
-    MAD.units.forEach(function (u) {
-      h += '<section class="cb-unit"><h2 class="cb-uh">' + esc(u[0]) + '</h2><div class="cb-list">';
-      MAD.lessons.slice(u[1], u[2]).forEach(function (l) {
-        h += '<button class="cb-card' + (DB.l[l.id] ? ' done' : '') + (first === l ? ' next' : '') + '" data-l="' + l.id + '" style="--c:' + ['#3F72B8', '#3E9E6E', '#EF9548', '#CC4B4B', '#D4A83C'][l.no % 5] + '">' + (first === l ? '<span class="cb-rib">여기부터!</span>' : '') + '<span class="cb-no">' + (DB.l[l.id] ? '✓' : l.no) + '</span><span><span class="cb-ct">' + esc(l.title) + '</span><span class="cb-cg">' + esc(l.goal) + '</span>' +
-          (DB.l[l.id] ? '<span class="cb-st" aria-label="별 ' + DB.l[l.id] + '개">' + stars(DB.l[l.id]) + '</span>' : '') + '</span></button>';
-      });
-      h += '</div></section>';
-    });
-    var best = DB.ex[MAD.id];
-    h += '<section class="cb-unit"><h2 class="cb-uh">확인과 수료</h2><div class="cb-list">' +
-      '<button class="cb-card' + (DB.pass[MAD.id] ? ' done' : '') + '" data-go="exam"><span class="cb-no">✓</span><span><span class="cb-ct">' + MAD.no + '마당 확인 시험</span><span class="cb-cg">10문제 · 힌트 없이 한 번에 · 8문제 이상이면 통과 → ‘' + MAD.rank + '’</span>' +
-      (best !== undefined ? '<span class="cb-cg">가장 좋은 점수 ' + best + ' / 10' + (DB.pass[MAD.id] ? ' · 통과!' : '') + '</span>' : '') + '</span></button>' +
-      '<button class="cb-card" data-go="cert"><span class="cb-no">📜</span><span><span class="cb-ct">수료증</span><span class="cb-cg">확인 시험을 통과한 마당이 적힌 수료증을 인쇄해요.</span></span></button></div></section>';
-    h += '<section class="cb-unit"><h2 class="cb-uh">함께 쓰는 도구</h2><div class="cb-tools">' + U.tools() + '</div></section>';
-    root.innerHTML = h;
+    var N = MAD.lessons.length, done = MAD.lessons.filter(function (l) { return DB.l[l.id]; }).length, first = MAD.lessons.filter(function (l) { return !DB.l[l.id]; })[0], pass = DB.pass[MAD.id], best = DB.ex[MAD.id];
+    document.body.classList.remove('cb-inles'); BAR.innerHTML = '';
+    var h = '<section class="cb-hero"><div><h1><small>' + MAD.no + '마당</small>' + esc(MAD.title.replace(/^\d마당 · /, '')) + '</h1><p>' + (done ? N + '차시 가운데 ' + done + '차시를 마쳤어요.' : MAD.lessons[0].no + '차시부터 ' + MAD.lessons[N - 1].no + '차시까지, 한 차시에 40분이에요.') + '</p></div>' +
+      '<button class="cb-btn go" data-' + (first ? 'l="' + first.id + '">' + first.no + '차시 ' + (done ? '이어서 하기' : '시작하기') : 'go="exam">확인 시험 보기') + '{i:next}</button></section>';
+    /* 차시 지도: 선반 위 큐브가 차시마다 조금씩 맞춰져 감 */
+    h += '<ol class="cb-shelf" style="--n:' + (N + 1) + '">';
+    MAD.units.forEach(function (u) { MAD.lessons.slice(u[1], u[2]).forEach(function (l, k) {
+      var d = DB.l[l.id];
+      h += '<li class="' + (d ? 'done' : '') + (first === l ? ' next' : '') + '"><span class="cb-un">' + (k ? '' : esc(u[0].replace(' · ', ', '))) + '</span><button data-l="' + l.id + '">' + V.lesson(l.id) + '<b>' + l.no + '</b><strong>' + esc(ttl(l)) + '</strong>' + (d ? '<span class="cb-stars" role="img" aria-label="별 ' + d + '개">' + U.stars(d) + '</span>' : '') + '</button></li>';
+    }); });
+    h += '<li class="cb-ex' + (pass ? ' done' : '') + '"><span class="cb-un">확인</span><button data-go="exam">' + V.iso(C.SOLVED, pass ? {} : { on: function () { return false; } }) + '<strong>확인 시험</strong><em>' + (best !== undefined ? '가장 좋은 점수 ' + best + ' / 10' : '10문제 가운데 8문제') + '</em></button>' + (pass ? '<button class="cb-cl" data-go="cert">{i:print}수료증</button>' : '') + '</li></ol>';
+    root.innerHTML = h; scrollTo(0, 0);
     root.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { lesson(b.dataset.l); }; });
     root.querySelectorAll('[data-go=exam]').forEach(function (b) { b.onclick = exam; });
-    root.querySelector('[data-go=cert]').onclick = cert;
+    var c = root.querySelector('[data-go=cert]'); if (c) c.onclick = cert;
   }
   function setHash(x) { try { history.replaceState(null, '', location.pathname + location.search + (x ? '#' + x : '')); } catch (e) { } }
   function stop() { if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; } U.keys(null); if (G.speechSynthesis) speechSynthesis.cancel(); }
-  function top() { var t = root.getBoundingClientRect().top + scrollY - 70; if (scrollY > t) scrollTo({ top: Math.max(0, t), behavior: 'smooth' }); }
+  function top() { scrollTo(0, 0); }
 
   /* ---------- 차시 ---------- */
-  var PH = { learn: '① 새로 배우기 · 10분', try: '② 따라 하기·연습 · 25분', check: '③ 확인 · 5분', end: '마무리' };
+  var PH = { learn: '새로 배우기', try: '따라 하기, 연습', check: '확인', end: '마무리' }, MIN = { learn: '10분', try: '25분', check: '5분', end: '' };
   function lesson(id) {
     stop();
     var L = K.L.filter(function (x) { return x.id === id; })[0]; if (!L) return list();
@@ -53,15 +46,12 @@
     ['learn', 'try', 'check'].forEach(function (ph) { (L[ph] || []).forEach(function (s) { scr.push({ ph: ph, s: s }); }); });
     scr.push({ ph: 'end', s: { t: 'end' } });
     var idx = 0, score = { n: 0, ok: 0 }, seen = {};
-    var box = el('<div class="cb-les"><div class="cb-lh"><h2 class="cb-lt"></h2><button class="cb-btn sm" data-a="tts" title="이 화면 글을 읽어 줘요">🔊 읽어 주기</button><button class="cb-btn sm" data-a="list">📋 차시 목록</button></div>' +
-      '<div class="cb-path"></div><div class="cb-body"></div>' +
-      '<div class="cb-nav"><button class="cb-btn" data-a="prev">◀ 이전 화면</button><span class="cb-sp"></span><button class="cb-btn sm" data-a="skip" hidden>건너뛰기</button><button class="cb-btn go" data-a="next">이어서 ▶</button></div>' +
-      (L.teach ? '<details class="cb-teach"><summary>선생님께</summary><p>' + L.teach + '</p></details>' : '') + '</div>');
+    var box = el('<div class="cb-les"><div class="cb-body"></div><div class="cb-nav"><button class="cb-btn" data-a="prev">{i:prev}이전</button><button class="cb-btn cb-q" data-a="skip" hidden>건너뛰기</button><button class="cb-btn go" data-a="next">이어서{i:next}</button></div></div>');
     root.innerHTML = ''; root.appendChild(box); document.body.classList.add('cb-inles');
-    box.querySelector('.cb-lt').textContent = L.no + '차시 · ' + L.title;
+    BAR.innerHTML = '<button data-a="list">{i:back}<span>차시 목록</span></button><div class="cb-path"></div><div class="cb-bt"><button data-a="tts">{i:snd}<span>읽어 주기</span></button>' + (L.teach ? '<details class="bk-pop rt"><summary>{i:help}<span>선생님께</span></summary><div class="cb-teach">' + L.teach + '</div></details>' : '') + '</div>';
     var body = box.querySelector('.cb-body'), bN = box.querySelector('[data-a=next]'), bP = box.querySelector('[data-a=prev]'), bS = box.querySelector('[data-a=skip]');
-    box.querySelector('[data-a=list]').onclick = list;
-    box.querySelector('[data-a=tts]').onclick = function () { U.say(body.innerText); };
+    BAR.querySelector('[data-a=list]').onclick = list;
+    BAR.querySelector('[data-a=tts]').onclick = function () { U.say(body.innerText); };
     bP.onclick = function () { if (idx > 0) { idx--; go(); } };
     bN.onclick = function () { if (idx < scr.length - 1) { idx++; go(); } else list(); };
     bS.onclick = function () { if (cur && cur.skip) cur.skip(); setDone(true); idx++; go(); };
@@ -70,14 +60,18 @@
     function go() {
       if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; } U.keys(null); if (G.speechSynthesis) speechSynthesis.cancel();
       var it = scr[idx], phs = ['learn', 'try', 'check', 'end'];
-      var path = box.querySelector('.cb-path');
-      path.innerHTML = '<b class="cb-phn" data-ph="' + it.ph + '">' + PH[it.ph] + '</b><span class="cb-dots">' + scr.map(function (x, i) { return '<button type="button" data-ph="' + x.ph + '" class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '"' + (seen[i] || i === idx ? '' : ' disabled') + ' aria-label="' + (i + 1) + '번째 화면 · ' + PH[x.ph] + '" data-j="' + i + '">' + (x.ph === 'end' ? '★' : '') + '</button>'; }).join('') + '</span>';
+      var path = BAR.querySelector('.cb-path');
+      path.innerHTML = phs.map(function (p) {
+        var bs = scr.map(function (x, i) { return x.ph !== p ? '' : '<button type="button" class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '"' + (seen[i] || i === idx ? '' : ' disabled') + ' aria-label="' + PH[p] + ' ' + (i + 1) + '번째 화면" data-j="' + i + '"></button>'; }).join('');
+        return bs ? '<div class="cb-pg' + (it.ph === p ? ' on' : '') + '"><span>' + PH[p] + (MIN[p] ? ' <small>' + MIN[p] + '</small>' : '') + '</span><i>' + bs + '</i></div>' : '';
+      }).join('');
+      box.classList.toggle('cb-one', it.s.t === 'end' || it.s.t === 'quiz' || it.s.t === 'hand' || it.s.t === 'more' || (it.s.t === 'say' && !it.s.cube));
       path.querySelectorAll('[data-j]').forEach(function (b) { b.onclick = function () { var j = +b.dataset.j; if (j !== idx && seen[j]) { idx = j; go(); } }; });
       bP.disabled = idx === 0;
-      bN.textContent = '이어서 ▶'; bN.hidden = idx === scr.length - 1; /* 마무리 화면은 안의 단추(이어서·다시)만 */
+      bN.hidden = idx === scr.length - 1; /* 마무리 화면은 안의 단추(이어서·다시)만 */
       body.innerHTML = '';
       var first = !seen[idx]; seen[idx] = 1;
-      var ctx = { body: body, done: function () { setDone(true); }, score: first ? function (ok) { score.n++; if (ok) score.ok++; } : function () { } };
+      var ctx = { ttl: L.no + '차시  ' + ttl(L), body: body, done: function () { setDone(true); }, score: first ? function (ok) { score.n++; if (ok) score.ok++; } : function () { } };
       if (it.s.t === 'end') { setDone(true); endScreen(L, score, body); }
       else { cur = R[it.s.t](it.s, ctx) || {}; cleanup = cur.cleanup || null; setDone(!!cur.ready); }
       top();
@@ -87,11 +81,10 @@
 
   /* 화면 틀: 왼쪽 글 · 오른쪽 큐브 */
   function frame(s, ctx, side) {
-    var d = el('<div class="cb-scr' + (side ? '' : ' one') + '"><div class="cb-main"><div class="cb-say"><span class="cb-bot">' + U.bot('hi') + '</span><h3 class="cb-h"></h3></div><div class="cb-txt"></div><div class="cb-extra"></div></div>' + (side ? '<div class="cb-side"><div class="cb-cube"></div><div class="cb-cap"></div><div class="cb-ctl"></div></div>' : '') + '</div>');
-    d.querySelector('.cb-h').textContent = s.h || ''; d.querySelector('.cb-txt').innerHTML = s.text || '';
+    var d = el('<div class="cb-scr' + (side ? '' : ' one') + '"><div class="cb-main"><p class="cb-tt"></p><h2 class="cb-h"></h2><div class="cb-txt"></div><div class="cb-extra"></div></div>' + (side ? '<div class="cb-side"><div class="cb-cube"></div><div class="cb-cap"></div><div class="cb-ctl"></div></div>' : '') + '</div>');
+    d.querySelector('.cb-tt').textContent = ctx.ttl || ''; d.querySelector('.cb-h').textContent = s.h || ''; d.querySelector('.cb-txt').innerHTML = s.text || '';
     ctx.body.appendChild(d);
-    var botEl = d.querySelector('.cb-bot'), mt = 0;
-    function mood(m, back) { botEl.innerHTML = U.bot(m); botEl.classList.remove('cb-hop'); void botEl.offsetWidth; botEl.classList.add('cb-hop'); clearTimeout(mt); if (back) mt = setTimeout(function () { botEl.innerHTML = U.bot('hi'); }, 2200); }
+    function mood() { }
     return { mood: mood, main: d.querySelector('.cb-main'), extra: d.querySelector('.cb-extra'), cube: d.querySelector('.cb-cube'), cap: d.querySelector('.cb-cap'), ctl: d.querySelector('.cb-ctl') };
   }
   function mk(host, o) { o = o || {}; return V.make(host, { state: o.set || C.SOLVED, mini: o.mini, labels: o.labels, mask: o.mask ? K.M[o.mask] : null, rx: o.rx, ry: o.ry }); }
@@ -116,9 +109,9 @@
     var f = frame(s, ctx, true), moves = C.parse(s.alg), k = 0, v = mk(f.cube, s);
     f.extra.insertAdjacentHTML('afterbegin', algSpans(moves));
     linkBtn(f, s.link);
-    f.ctl.innerHTML = '<div class="cb-row c"><button class="cb-btn go sm" data-a="play">▶ 처음부터 보기</button><button class="cb-btn sm" data-a="step">한 걸음 ▶</button><button class="cb-btn sm" data-a="reset">↺ 처음으로</button></div>';
+    f.ctl.innerHTML = '<div class="cb-row c"><button class="cb-btn go sm" data-a="play">{i:play}처음부터 보기</button><button class="cb-btn sm" data-a="step">한 걸음</button><button class="cb-btn sm" data-a="reset">{i:reset}처음으로</button></div>';
     function cap(i) { v.hl(i < moves.length ? moves[i] : null); f.cap.innerHTML = i < moves.length ? U.key(moves[i], ' sm') + ' ' + esc(K.mvText(moves[i])) : '끝! 끌어서 둘러보세요.'; if (i >= moves.length) f.mood('wow', true); }
-    function reset() { v.set(s.set || C.SOLVED); v.hl(null); k = 0; mark(f.extra, 0, moves.length); f.cap.textContent = '▶을 눌러 보세요.'; }
+    function reset() { v.set(s.set || C.SOLVED); v.hl(null); k = 0; mark(f.extra, 0, moves.length); f.cap.textContent = '처음부터 보기를 눌러 보세요.'; }
     reset();
     if (s.speed) v.speed(s.speed);
     f.ctl.querySelector('[data-a=play]').onclick = function () { reset(); v.play(moves, { each: function (i) { k = i; mark(f.extra, i, moves.length); cap(i); }, gap: 160 }).then(function () { if (k === moves.length - 1) { k = moves.length; mark(f.extra, k, moves.length); cap(k); } }); };
@@ -131,8 +124,8 @@
     var rows = [['U', "U'", 'U2', 'D', "D'", 'D2'], ['R', "R'", 'R2', 'L', "L'", 'L2'], ['F', "F'", 'F2', 'B', "B'", 'B2']];
     var h = '<div class="cb-pad" role="group" aria-label="돌리기 단추">';
     rows.forEach(function (r) { r.forEach(function (m) { h += '<button data-m="' + m + '" style="--f:' + U.FCOL[m[0]] + '" title="' + esc(K.mvText(m)) + '" aria-label="' + esc(P(m) + ' ' + K.mvText(m)) + '"><b>' + P(m) + '</b><small aria-hidden="true">' + U.arrow(m) + '</small></button>'; }); });
-    if (o.y) h += '<button class="wide" data-m="y\'" title="' + esc(K.MV["y'"]) + '">⇒ y′ 돌려 잡기</button><button class="wide" data-m="y2" title="' + esc(K.MV.y2) + '">⇔ y2 반 바퀴</button><button class="wide" data-m="y" title="' + esc(K.MV.y) + '">⇐ y 돌려 잡기</button>';
-    h += '<span class="lab">키보드: u d r l f b' + (o.y ? ' y' : '') + ' · Shift를 누르고 치면 ′</span></div>';
+    if (o.y) h += '<button class="wide" data-m="y\'" title="' + esc(K.MV["y'"]) + '">y′ 돌려 잡기</button><button class="wide" data-m="y2" title="' + esc(K.MV.y2) + '">y2 반 바퀴</button><button class="wide" data-m="y" title="' + esc(K.MV.y) + '">y 돌려 잡기</button>';
+    h += '</div>';
     host.insertAdjacentHTML('beforeend', h);
     var p = host.querySelector('.cb-pad');
     function lit(m) { var v = o.v && o.v(); if (v) v.hl(m || (o.now && o.now()) || null); }
@@ -169,7 +162,7 @@
         if (m !== want) { half = m; st = C.apply1(st, m); v.play([m]); msg.className = 'cb-msg'; msg.textContent = '한 번 더!'; return; }
         half = null; st = C.apply1(st, m); v.play([m]); k++; wrong = 0; pd.hint(null); mark(f.extra, k, moves.length); cap(); v.hl(k < moves.length ? moves[k] : null);
         msg.className = 'cb-msg'; msg.textContent = '';
-        if (k >= moves.length) { msg.className = 'cb-msg ok'; msg.textContent = '잘했어요! 끝까지 따라 했어요. 🎉'; f.mood('wow'); U.party(30); ctx.score(okAll); ctx.done(); }
+        if (k >= moves.length) { msg.className = 'cb-msg ok'; msg.textContent = '잘했어요! 끝까지 따라 했어요.'; f.mood('wow'); U.party(30); ctx.score(okAll); ctx.done(); }
       } else {
         wrong++; okAll = false; pd.shake(); f.mood('think', true); msg.className = 'cb-msg bad';
         msg.innerHTML = '지금은 <b>' + P(want) + '</b>예요 — ' + esc(K.mvText(want)) + (wrong >= 2 ? ' (빛나는 단추)' : '');
@@ -190,7 +183,7 @@
     var f = frame(s, ctx, true), n = s.n || 1, k = 0, prob, st, hist, hinted, plan = [], v;
     f.extra.insertAdjacentHTML('beforeend', '<div class="cb-row"><b class="cb-tn"></b><span class="cb-sp"></span><span class="cb-cnt"></span></div><div class="cb-note"></div><div class="cb-msg" aria-live="polite"></div><div class="cb-hint"></div>');
     var msg = f.extra.querySelector('.cb-msg'), hb = f.extra.querySelector('.cb-hint');
-    f.ctl.innerHTML = '<div class="cb-row c"><button class="cb-btn sm" data-a="hint">💡 힌트</button><button class="cb-btn sm" data-a="undo">↩ 되돌리기</button><button class="cb-btn sm" data-a="reset">🔄 처음 상태로</button>' + '</div>';
+    f.ctl.innerHTML = '<div class="cb-row c"><button class="cb-btn sm" data-a="hint">{i:hint}힌트</button><button class="cb-btn sm" data-a="undo">{i:undo}되돌리기</button><button class="cb-btn sm" data-a="reset">{i:reset}처음 상태로</button>' + '</div>';
     var pd;
     function setProb() {
       for (var tries = 0; tries < 30; tries++) { prob = s.gen(); if (!prob.goal) prob.goal = s.goal; if (prob.goal === 'free' || !goalFn(prob.goal)(prob.set)) break; } /* 섞었는데 이미 목표면 다시 */
@@ -206,8 +199,8 @@
     function finish() {
       solvedNow = true; pd.hint(null); v.hl(null);
       ctx.score(!hinted); f.mood('wow'); U.party(prob.goal === 'free' ? 30 : 44);
-      msg.className = 'cb-msg ok'; msg.innerHTML = (prob.goal === 'free' ? '멋진 무늬예요! 차례를 공책에 적고 이름을 붙여 보세요.' : '성공! 🎉' + (prob.count ? ' (' + hist.filter(function (m) { return m[0] !== 'y'; }).length + '번)' : '')) +
-        (k + 1 < n ? ' <button class="cb-btn go sm" data-a="more">문제 하나 더 ▶</button>' : '');
+      msg.className = 'cb-msg ok'; msg.innerHTML = (prob.goal === 'free' ? '멋진 무늬예요! 차례를 공책에 적고 이름을 붙여 보세요.' : '성공!' + (prob.count ? ' (' + hist.filter(function (m) { return m[0] !== 'y'; }).length + '번)' : '')) +
+        (k + 1 < n ? ' <button class="cb-btn go sm" data-a="more">문제 하나 더{i:next}</button>' : '');
       hb.innerHTML = '';
       if (k + 1 < n) msg.querySelector('[data-a=more]').onclick = function () { k++; solvedNow = false; f.mood('hi'); setProb(); };
       else ctx.done();
@@ -228,7 +221,7 @@
       if (solvedNow) return;
       var hi = U.hint(st, prob, hist); hinted = true; f.mood('think', true);
       if (!hi) { hb.innerHTML = '<div class="cb-tip">이미 목표에 가까워요. 큐브를 둘러보세요.</div>'; return; }
-      hb.innerHTML = '<div class="cb-box">' + hi.html + (hi.moves && hi.moves.length ? '<div class="cb-row" style="margin-top:6px"><button class="cb-btn sm" data-a="with">👆 같이 돌리기</button><button class="cb-btn sm" data-a="auto">▶ 대신 보여 주기</button><span class="cb-now"></span></div>' : '') + '</div>';
+      hb.innerHTML = '<div class="cb-box">' + hi.html + (hi.moves && hi.moves.length ? '<div class="cb-row" style="margin-top:6px"><button class="cb-btn sm" data-a="with">같이 돌리기</button><button class="cb-btn sm" data-a="auto">{i:play}대신 보여 주기</button><span class="cb-now"></span></div>' : '') + '</div>';
       if (!hi.moves || !hi.moves.length) return;
       hb.querySelector('[data-a=with]').onclick = function () { plan = hi.moves.slice(); pd.hint(plan[0]); v.hl(plan[0]); hb.querySelector('.cb-now').textContent = '빛나는 단추를 차례로 눌러요.'; };
       hb.querySelector('[data-a=auto]').onclick = function () {
@@ -241,11 +234,11 @@
   };
   R.quiz = function (s, ctx) { return quizRun(s.ids, ctx, false); };
   function quizRun(ids, ctx, exam, onEnd) {
-    var f = frame({ h: exam ? '한 번만 고를 수 있어요. 천천히 생각해요!' : '문제를 풀어 볼까요?', text: '' }, ctx, false), k = 0, ok = 0;
+    var f = frame({ h: exam ? '천천히 생각해요' : '문제를 풀어 볼까요?', text: '' }, ctx, false), k = 0, ok = 0;
     function one() {
       var q = K.Q[ids[k]](), opts = K.R.shuffle(q.opts), tried = false;
       f.extra.innerHTML = '<p class="cb-tn"><b>문제 ' + (k + 1) + ' / ' + ids.length + '</b></p><p class="cb-q">' + q.q + '</p><div class="cb-opts">' +
-        opts.map(function (o, i) { return '<button class="cb-opt" data-i="' + i + '" style="--c:' + ['#3F72B8', '#3E9E6E', '#EF9548', '#CC4B4B', '#9A6B00', '#5B4BB5'][i % 6] + '"><span class="cb-ol">' + '①②③④⑤⑥'[i] + '</span><span>' + o + '</span></button>'; }).join('') + '</div><div class="cb-msg" aria-live="polite"></div><div class="cb-why"></div>';
+        opts.map(function (o, i) { return '<button class="cb-opt" data-i="' + i + '" style="--c:' + ['#2467D6', '#18A558', '#FF8A1C', '#DE3535', '#9A6B00', '#5B4BB5'][i % 6] + '"><span class="cb-ol">' + (i + 1) + '</span><span>' + o + '</span></button>'; }).join('') + '</div><div class="cb-msg" aria-live="polite"></div><div class="cb-why"></div>';
       var msg = f.extra.querySelector('.cb-msg');
       f.extra.querySelectorAll('.cb-opt').forEach(function (b) {
         b.onclick = function () {
@@ -253,7 +246,7 @@
           if (right) {
             if (!tried) { ok++; if (!exam) ctx.score(true); }
             b.classList.add('ok'); f.extra.querySelectorAll('.cb-opt').forEach(function (x) { x.disabled = true; });
-            msg.className = 'cb-msg ok'; msg.textContent = tried ? '맞아요.' : '정답! 🎉'; f.mood('wow', true); if (!tried && !exam) U.party(18);
+            msg.className = 'cb-msg ok'; msg.textContent = tried ? '맞아요.' : '정답!'; f.mood('wow', true); if (!tried && !exam) U.party(18);
             after();
           } else {
             b.classList.add('bad'); b.disabled = true; f.mood('think', true);
@@ -267,7 +260,7 @@
         };
       });
       function after() {
-        f.extra.querySelector('.cb-why').innerHTML = '<div class="cb-tip">' + q.why + '</div>' + (k + 1 < ids.length ? '<p><button class="cb-btn go sm">문제 ' + (k + 2) + ' ▶</button></p>' : '');
+        f.extra.querySelector('.cb-why').innerHTML = '<div class="cb-tip">' + q.why + '</div>' + (k + 1 < ids.length ? '<p><button class="cb-btn go sm">문제 ' + (k + 2) + '{i:next}</button></p>' : '');
         if (k + 1 < ids.length) f.extra.querySelector('.cb-why button').onclick = function () { k++; one(); };
         else { if (onEnd) onEnd(ok); else ctx.done(); }
       }
@@ -285,29 +278,29 @@
     var r = score.n ? score.ok / score.n : 1, st = r >= .9 ? 3 : r >= .7 ? 2 : 1;
     if ((DB.l[L.id] || 0) < st) { DB.l[L.id] = st; save(); }
     var nx = K.L[L.no] && MAD.lessons.indexOf(K.L[L.no]) >= 0 ? K.L[L.no] : null;
-    var h = '<div class="cb-end"><span class="cb-bot cb-botbig cb-hop">' + U.bot('wow') + '</span><div class="cb-big">' + L.no + '차시 끝!</div><div class="cb-stars" aria-label="별 ' + st + '개">' + stars(st) + '</div>' +
-      '<p>' + (score.n ? '한 번에 맞힌 것 ' + score.ok + ' / ' + score.n : '') + '</p><p class="cb-cg">' + esc(L.goal) + '</p>' +
-      '<div class="cb-row c">' + (nx ? '<button class="cb-btn go" data-a="nx">이어서 ' + nx.no + '차시 ▶</button>' : '<button class="cb-btn go" data-a="exam">✓ ' + MAD.no + '마당 확인 시험 보기</button>') + '<button class="cb-btn" data-a="again">↺ 이 차시 다시</button></div></div>';
-    if ((L.more || []).length) h += '<h3 class="cb-h" style="margin-top:18px">🚀 도전 과제 · 빨리 끝낸 친구</h3>' + L.more.map(function (m) { return '<div class="cb-more"><b>' + esc(m.h) + '</b>' + m.text + (m.link ? '<p><a class="cb-btn sm" href="' + m.link[0] + '">' + m.link[1] + '</a></p>' : '') + '</div>'; }).join('');
-    body.innerHTML = h; U.party(90);
+    var h = '<div class="cb-scr one"><div class="cb-main cb-end"><p class="cb-tt">' + L.no + '차시  ' + esc(ttl(L)) + '</p><div class="cb-fin">' + V.lesson(L.id) + '<div><div class="cb-stars" role="img" aria-label="별 ' + st + '개">' + U.stars(st) + '</div><h2 class="cb-h">' + L.no + '차시를 마쳤어요</h2><p>' + (score.n ? '한 번에 맞힌 것 ' + score.ok + ' / ' + score.n : '') + '</p></div></div><p class="cb-goal">' + esc(L.goal) + '</p>' +
+      '<div class="cb-row"><button class="cb-btn go" data-a="' + (nx ? 'nx">' + nx.no + '차시 이어서 하기' : 'exam">' + MAD.no + '마당 확인 시험 보기') + '{i:next}</button><button class="cb-btn" data-a="again">{i:reset}이 차시 다시</button></div>';
+    if ((L.more || []).length) h += '<h3 class="cb-h3">도전 과제 <small>빨리 끝낸 친구는 해 보세요</small></h3>' + L.more.map(function (m) { return '<div class="cb-more"><b>' + esc(m.h) + '</b>' + m.text + (m.link ? '<p><a class="cb-btn sm" href="' + m.link[0] + '">' + m.link[1] + '</a></p>' : '') + '</div>'; }).join('');
+    h += '</div></div>';
+    body.innerHTML = h; U.party(60);
     var b = body.querySelector('[data-a=nx]'); if (b) b.onclick = function () { lesson(nx.id); };
     b = body.querySelector('[data-a=exam]'); if (b) b.onclick = exam;
     body.querySelector('[data-a=again]').onclick = function () { lesson(L.id); };
   }
 
+  function topbar(t, d) { BAR.innerHTML = '<button data-a="list">{i:back}<span>차시 목록</span></button><p class="cb-bn"><b>' + t + '</b>' + (d ? '<span>' + d + '</span>' : '') + '</p>'; BAR.querySelector('[data-a=list]').onclick = list; scrollTo(0, 0); }
   /* ---------- 확인 시험 ---------- */
   function exam() {
     stop(); setHash('exam');
     var pool = K.R.shuffle(MAD.exam).slice(0, 10);
-    root.innerHTML = '<div class="cb-les"><div class="cb-lh"><h2 class="cb-lt">' + MAD.no + '마당 확인 시험</h2><button class="cb-btn sm" data-a="list">📋 차시 목록</button></div><p class="cb-cg">10문제 · 힌트 없이 한 번만 고를 수 있어요 · 8문제 이상 맞히면 통과</p><div class="cb-body"></div></div>';
-    root.querySelector('[data-a=list]').onclick = list;
-    document.body.classList.add('cb-inles');
+    root.innerHTML = '<div class="cb-les cb-one"><div class="cb-body"></div></div>'; topbar('확인 시험', '힌트 없이 한 번만 고를 수 있어요. 8문제 이상 맞히면 통과예요.');
     var body = root.querySelector('.cb-body');
-    quizRun(pool, { body: body, done: function () { }, score: function () { } }, true, function (ok) {
+    quizRun(pool, { ttl: MAD.no + '마당 확인 시험', body: body, done: function () { }, score: function () { } }, true, function (ok) {
       var pass = ok >= 8; DB.ex[MAD.id] = Math.max(DB.ex[MAD.id] || 0, ok); if (pass) DB.pass[MAD.id] = true; save();
       if (pass) U.party(100);
-      body.insertAdjacentHTML('beforeend', '<div class="cb-end" style="margin-top:16px"><span class="cb-bot cb-botbig cb-hop">' + U.bot(pass ? 'wow' : 'think') + '</span><div class="cb-big">' + ok + ' / 10</div><p>' + (pass ? '통과! 이제 당신은 <b>‘' + MAD.rank + '’</b>이에요. 🎉' : '조금만 더! 틀린 차시를 다시 보고 도전해요(8문제 이상이면 통과).') + '</p>' +
-        '<div class="cb-row c">' + (pass ? '<button class="cb-btn go" data-a="cert">📜 수료증</button>' : '') + '<button class="cb-btn" data-a="again">↺ 다시 보기</button><button class="cb-btn" data-a="list2">📋 차시 목록</button></div></div>');
+      body.querySelector('.cb-main').insertAdjacentHTML('beforeend', '<div class="cb-end cb-exend"><h2 class="cb-h">' + ok + ' / 10</h2><p>' + (pass ? '통과했어요! 이제 <b>' + MAD.rank + '</b> 등급이에요.' : '조금만 더 하면 돼요. 틀린 차시를 다시 보고 도전해요. 8문제 이상이면 통과예요.') + '</p>' +
+        '<div class="cb-row">' + (pass ? '<button class="cb-btn go" data-a="cert">수료증 만들기</button>' : '') + '<button class="cb-btn" data-a="again">{i:reset}다시 보기</button><button class="cb-btn" data-a="list2">차시 목록</button></div></div>');
+      body.querySelector('.cb-exend').scrollIntoView({ block: 'nearest' });
       var c = body.querySelector('[data-a=cert]'); if (c) c.onclick = cert;
       body.querySelector('[data-a=again]').onclick = exam; body.querySelector('[data-a=list2]').onclick = list;
     });
@@ -317,10 +310,10 @@
     stop(); setHash('cert');
     var passed = K.MAD.filter(function (m) { return DB.pass[m.id]; });
     document.body.classList.add('cb-inles');
-    root.innerHTML = '<div class="cb-les"><div class="cb-lh"><h2 class="cb-lt">📜 수료증</h2><button class="cb-btn sm" data-a="list">📋 차시 목록</button></div>' +
-      (passed.length ? '<p>통과한 마당: <b>' + passed.map(function (m) { return m.no + '마당(' + m.rank + ')'; }).join(' · ') + '</b></p><div class="cb-row"><label>이름 <input class="cb-in" maxlength="12" value="' + esc(DB.nm || '') + '"></label><button class="cb-btn go" data-a="print">🖨️ 수료증 인쇄</button></div><p class="cb-cg">A4 가로 한 장으로 인쇄돼요. 이름은 이 기기에만 저장돼요.</p>'
-        : '<p>아직 통과한 마당이 없어요. 마당마다 확인 시험(10문제 중 8문제 이상)을 통과하면 수료증을 인쇄할 수 있어요.</p><p><button class="cb-btn go" data-a="exam">✓ ' + MAD.no + '마당 확인 시험 보기</button></p>') + '</div>';
-    root.querySelector('[data-a=list]').onclick = list;
+    topbar('수료증', '');
+    root.innerHTML = '<div class="cb-les cb-one"><div class="cb-body"><div class="cb-scr one"><div class="cb-main"><h2 class="cb-h">수료증 만들기</h2>' +
+      (passed.length ? '<p>통과한 마당: <b>' + passed.map(function (m) { return m.no + '마당(' + m.rank + ')'; }).join(', ') + '</b></p><div class="cb-row"><label>이름 <input class="cb-in" maxlength="12" value="' + esc(DB.nm || '') + '"></label><button class="cb-btn go" data-a="print">{i:print}수료증 인쇄</button></div><p class="cb-cg">A4 가로 한 장으로 인쇄돼요. 이름은 이 기기에만 저장돼요.</p>'
+        : '<p>아직 통과한 마당이 없어요. 마당마다 확인 시험(10문제 중 8문제 이상)을 통과하면 수료증을 인쇄할 수 있어요.</p><p><button class="cb-btn go" data-a="exam">' + MAD.no + '마당 확인 시험 보기</button></p>') + '</div></div></div></div>';
     var e = root.querySelector('[data-a=exam]'); if (e) e.onclick = exam;
     var inp = root.querySelector('.cb-in');
     if (inp) {

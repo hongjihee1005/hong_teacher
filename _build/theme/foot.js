@@ -42,9 +42,9 @@
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
 /*CRN*/
 /* 저작권 안내 링크(2026-12-26 선생님 '필요한 모든 곳에'): '만든 사람: 초등교사 홍지희' 줄이 화면에 보이면 그 줄 끝에 붙임.
-   꼬리말에 저작권 줄이 이미 있는 쪽·과학 '한 화면' 앱(쪽 나눔)·인쇄에는 넣지 않음 */
+   꼬리말에 저작권 줄이 이미 있는 쪽·과학 '한 화면' 앱(쪽 나눔)·인쇄, 그리고 학생이 쓰는 활동 화면에는 넣지 않음(2026-12-26 선생님 '남색 줄 있는 모든 곳에, 단 학생 활동은 제외') — 선생님이 쓰는 도구 폴더에만 */
 (function(){
- if(window.__hjCr)return;window.__hjCr=1;var D=document,L=location,t=0;
+ var Q=location.pathname;if(!/\/(craft|lesson-tools|qr|shorturl|label|cert|pdf|sign|stamp|thinking|today|youtube|guide3d)\//.test(Q)||/\/project\/thinking\//.test(Q)||window.__hjCr)return;window.__hjCr=1;var D=document,L=location,t=0;
  var U=L.hostname==='hongjihee1005.github.io'&&/^\/math-game\//.test(L.pathname)?L.origin+'/math-game/copyright.html':'https://hongjihee1005.github.io/hong_teacher/copyright.html';
  function run(){t=0;if(!D.body||D.documentElement.classList.contains('hs-sci')||D.getElementById('ovNavMade'))return;
   var w=D.createTreeWalker(D.body,4,{acceptNode:function(n){return /만든\s사람\s*:?\s*초등교사\s홍지희/.test(n.nodeValue)?1:3}}),n,A=[];while(n=w.nextNode())A.push(n);
