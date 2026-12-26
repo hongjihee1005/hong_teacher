@@ -96,3 +96,6 @@ for k,x in O.items():
     pk=np.abs(x).max();g=(.55 if k in('_c','_t','_p','_h','_f','_s') else .8)/pk;sf.write('_o.wav',np.r_[np.zeros(240),x*g,np.zeros(480)],SR)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i','_o.wav','-ac','1','-b:a','48k','-write_xing','1',f'{D}/{k}.mp3'],check=True);tot+=os.path.getsize(f'{D}/{k}.mp3')
 print(len(O),tot//1024,'KB')
+
+"""짧은 u와 바꾼 낱말(2026-12-26): 낱말은 앞 문장 세 가지(CAR) × 빠르기 .75·.85·1을 받아쓰기 프로그램으로 견주어 고름. 거의 모두 첫째 앞 문장에 .75나 .85(rig·ran·yap·cab은 둘째 앞 문장 .85, hig·mig·vab은 1).
+끝소리 ug·um·am·ab은 h+끝소리에서 h 뒤를, un은 fun에서 f 뒤를 자름. 낱소리 u는 ug 가운데를 늘임, y는 yum에서 자름. 이야기 x3·x5는 한 문장으로 읽히면 뭉개져 낱말 녹음을 이어 붙임(x5 앞 a = w_a), x4는 앞 문장을 붙여 읽힌 뒤 자름."""
