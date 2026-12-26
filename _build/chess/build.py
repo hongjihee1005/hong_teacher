@@ -5,7 +5,7 @@
     python3 _build/chess/build.py check    # 점검만(node check.js)
 
 규칙 rules.js(window.CH, perft 점검) · 말 그림 pieces.js · 판 그리기 board.js · 학습 틀 learn.js · 마당 내용 m1.js …
-화면 틀 page.html, 모양 room.css(2026-12-26 재디자인 — 옛 chess.css는 바둑 학습관만 씀). 메뉴 special/chess/index.html의 말 여섯 그림판은 menu.py.
+화면 틀 page.html, 모양 room.css(2026-12-26 재디자인 — 옛 chess.css는 이제 쓰지 않음). 메뉴 special/chess/index.html의 말 여섯 그림판은 menu.py.
 계획·현황은 PLAN.md. 고친 뒤 루트에서 python3 _build/logo/logo.py special/chess/m*.html.
 """
 import json, re, sys, pathlib, subprocess

@@ -1,4 +1,4 @@
-/* 바둑 학습관 공통 틀 — 체스 학습관(_build/chess/learn.js)과 같은 짜임: 걸음 목록(진도 지도) · 걸음 진행(설명·예시·따라 하기·연습·마무리) · 저절로 힌트 · 읽어 주기 · 확인 시험 · 다시 보기 · 수료증
+/* 바둑 학습관 공통 틀(2026-12-26 화면 새로: 돌 징검다리 정원·판과 바둑통, 기록과 주소는 예전 그대로) — 체스 학습관(_build/chess/learn.js)과 같은 짜임: 걸음 목록(진도 지도) · 걸음 진행(설명·예시·따라 하기·연습·마무리) · 저절로 힌트 · 읽어 주기 · 확인 시험 · 다시 보기 · 수료증
    마당 자료는 window.MADANG = {id:'m1', no:1, title, rank:'새싹', units:[{title, lessons:[…]}]}  (m1.js …)
    걸음 = {id, title, kind:'easy'|'one'|'deep', screens:[…], practice:{n, gen(R)}, sum}
    화면 = {t:'say', text, board} | {t:'ex', text, board, frames:[{pos, marks, lines, put:[점, 'b'|'w'], cap}]} | {t:'do', task}
@@ -15,8 +15,8 @@
   var TIMES = { easy: [10, 10, 10], one: [15, 15, 15], deep: [20, 20, 20] };
   var SPEED = { f: .5, n: 1, s: 2, off: 0 }, SPNAME = { f: '빠르게', n: '보통', s: '느긋하게', off: '끄기' };
   var RANKS = ['새싹', '잎새', '꽃', '열매', '나무', '숲'];
-  var RICO = ['🌱', '🌿', '🌼', '🍎', '🌳', '🌲'];
-  var PHASE = { say: '📖 설명', ex: '👀 예시', do: '👆 따라 하기', pr: '✏️ 연습', sum: '⭐ 마무리' };
+  var PHASE = { say: '설명', ex: '예시', do: '따라 하기', pr: '연습', sum: '마무리' };
+  var PT = window.BDPTS, IMG = 'img/', BAR = document.getElementById('csBar'), BODY = document.body;
 
   /* ---------- 기록 ---------- */
   var DB = {};
@@ -63,8 +63,6 @@
   var app = document.getElementById('csApp');
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
   function btn(txt, cls, fn) { var b = h('button', 'cs-btn ' + (cls || ''), txt); b.type = 'button'; if (fn) b.onclick = fn; return b; }
-  function stars(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆'; return s; }
-  function rankIdx() { var r = -1; for (var i = 1; i <= 6; i++) if (DB.pass['m' + i]) r = i - 1; return r; }
 
   /* ---------- 힌트 타이머 ---------- */
   var HT = { lv: 0, t: 0, task: null, on: false, wait: 0 }, TASKTOK = 0;
@@ -112,7 +110,7 @@
       if (lv === 3) { revealed = true; text = '정답을 보여 줄게요. ' + (T.type === 'pick' ? '반짝이는 답을 눌러 보세요.' : T.type === 'click' ? '반짝이는 점을 눌러 보세요.' : '반짝이는 점에 흑돌을 놓아 보세요.'); answerMarks(marks); }
       else if (H) { if (typeof H === 'string') text = H; else { text = H.text; marks = H.marks || {}; } }
       else text = lv === 1 ? '문제를 천천히 다시 읽어 보세요.' : '설명에서 본 것을 떠올려 보세요.';
-      hintMarks = marks; hb.hidden = false; hb.innerHTML = '<b>💡 힌트 ' + lv + '</b> ' + text;
+      hintMarks = marks; hb.hidden = false; hb.innerHTML = '<b>힌트 ' + lv + '</b> ' + text;
       if (T.type === 'pick') area.querySelectorAll('.cs-opt').forEach(function (b) { b.classList.toggle('cs-blink2', lv === 3 && ans.indexOf(b.dataset.v) >= 0); });
       draw(lastExtra);
       if (auto && canSpeak()) { HT.on = false; speak(text, function () { HT.on = true; armTimer(); }); } else armTimer();
@@ -128,7 +126,7 @@
     function finish() {
       finished = true; stopTimer(); hb.hidden = true; hintMarks = {};
       var first = tries === 0 && !revealed && !over;
-      fb.className = 'cs-fb cs-good'; fb.innerHTML = (first ? '<b>맞아요! 👏</b> ' : '<b>잘했어요.</b> ') + (T.ok || '');
+      fb.className = 'cs-fb cs-good'; fb.innerHTML = (first ? '<b>맞아요!</b> ' : '<b>잘했어요.</b> ') + (T.ok || '');
       draw(T.okMarks || {});
       if (opt.onEnd) opt.onEnd(first, nextRow);
       var msg = (first ? '맞아요! ' : '잘했어요. ') + plain(T.ok || '');
@@ -163,21 +161,21 @@
       });
     }
     /* 따먹기 바둑 */
-    function capText() { return '따낸 돌 — 나(흑) <b>' + gm.cap.b + '</b> · 인공지능(백) <b>' + gm.cap.w + '</b> · 먼저 ' + T.game.goal + '점을 따내면 이겨요'; }
+      function capText() { return '먼저 ' + T.game.goal + '점을 따내면 이겨요.'; }
     function gameOver(r) {
       gm.over = true;
       if (r === 'b') { T.ok = (T.winText || '이겼어요!'); return finish(); }
       tries++; if (opt.onWrong) opt.onWrong(); stopTimer();
       fb.className = 'cs-fb cs-badfb'; fb.innerHTML = (r === 'd' ? '<b>비겼어요.</b> 먼저 따내야 이겨요. ' : '<b>아쉬워요, 인공지능이 먼저 따냈어요.</b> ') + (T.loseTip || '');
-      var sk, b = btn('🔄 한 판 더', 'cs-main', function () { b.remove(); if (sk) sk.remove(); gm = newGame(); busy = false; fb.className = 'cs-fb'; fb.innerHTML = '내가 먼저 둬요(흑). 돌을 놓을 점을 눌러요.'; HT.lv = 0; HT.on = true; armTimer(); show({}); });
+      var sk, b = btn('한 판 더', 'cs-main', function () { b.remove(); if (sk) sk.remove(); gm = newGame(); busy = false; caps(0, 0, 1); fb.className = 'cs-fb'; fb.innerHTML = '내가 먼저 둬요(흑). 돌을 놓을 점을 눌러요.'; HT.lv = 0; HT.on = true; armTimer(); show({}); });
       nextRow.appendChild(b);
-      if (opt.onEnd) { sk = btn('건너뛰기 ▶', '', function () { sk.remove(); b.remove(); finished = true; stopTimer(); opt.onEnd(false, nextRow); }); nextRow.appendChild(sk); }
+      if (opt.onEnd) { sk = btn('건너뛰기', '', function () { sk.remove(); b.remove(); finished = true; stopTimer(); opt.onEnd(false, nextRow); }); nextRow.appendChild(sk); }
     }
     function gameMove(i, c, cb) {
       var r = GO.play(gm.p, n, i, c, gm.ko); busy = true;
       view.put(i, c, r.cap, 260, function () {
         if (finished) return;
-        gm.p = r.p; gm.ko = r.ko; gm.last = i; gm.moves++; gm.cap[c] += r.cap.length; busy = false; show({});
+        gm.p = r.p; gm.ko = r.ko; gm.last = i; gm.moves++; gm.cap[c] += r.cap.length; busy = false; caps(gm.cap.b, gm.cap.w, 1); show({});
         if (gm.cap[c] >= T.game.goal) return gameOver(c);
         if (gm.moves >= (T.game.max || 80)) return gameOver('d');
         cb();
@@ -191,7 +189,7 @@
         if (r.err) { fb.className = 'cs-fb cs-badfb'; fb.innerHTML = r.err === 'occ' ? '그 점에는 벌써 돌이 있어요. 빈 점에 놓아요.' : r.err === 'ko' ? '<b>패</b>예요. 상대가 방금 따낸 돌을 바로 되따낼 수 없어요. 다른 곳에 한 번 두고 와요.' : '그 점에 놓으면 내 돌이 숨 쉴 곳(활로)이 하나도 없어서 놓을 수 없어요.'; return; }
         hintMarks = {};
         gameMove(i, 'b', function () {
-          fb.className = 'cs-fb'; fb.innerHTML = '🤖 인공지능 차례예요 …'; busy = true;
+          fb.className = 'cs-fb'; fb.innerHTML = '인공지능 차례예요 …'; busy = true;
           setTimeout(function () {
             if (finished || gm.over) return;
             var a = GO.ai(gm.p, n, 'w', T.game.lv || 1, null, gm.ko);
@@ -240,7 +238,7 @@
       }
     };
     if (gm) { fb.innerHTML = '내가 먼저 둬요(흑). 돌을 놓을 점을 눌러요. ' + capText(); }
-    show({});
+    caps(0, 0, gm); show({});
     startTimer(timerTask, plain(T.q), opt.auto);
     return { hint: hint, stop: function () { finished = true; stopTimer(); if (tok === TASKTOK) TASKTOK++; } };
   }
@@ -248,65 +246,71 @@
   /* ---------- 공통 머리 ---------- */
   var cur = null, view = null;
   function clear(inLesson) {
-    hush(); stopTimer(); HT.task = null; if (cur && cur.stop) cur.stop(); cur = null; app.innerHTML = '';
-    document.body.classList.toggle('cs-inlesson', !!inLesson);
-    window.scrollTo(0, inLesson ? app.getBoundingClientRect().top + window.scrollY - 8 : 0);
+    hush(); stopTimer(); HT.task = null; if (cur && cur.stop) cur.stop(); cur = null; app.innerHTML = ''; BAR.innerHTML = '';
+    BODY.dataset.v = inLesson ? 'play' : 'pick'; window.scrollTo(0, 0);
   }
-  function toolBtns(row, withHint, hintFn) {
-    var tt = btn(DB.tts ? '🔊 읽어 주기 켜짐' : '🔇 읽어 주기 꺼짐', 'cs-tts', function () { DB.tts = DB.tts ? 0 : 1; save(); tt.innerHTML = DB.tts ? '🔊 읽어 주기 켜짐' : '🔇 읽어 주기 꺼짐'; if (!DB.tts) hush(); });
-    tt.setAttribute('aria-pressed', DB.tts ? 'true' : 'false');
-    if (!SS) { tt.disabled = true; tt.title = '이 브라우저는 읽어 주기를 지원하지 않아요.'; }
-    row.appendChild(tt);
-    if (withHint) row.appendChild(btn('💡 힌트', 'cs-hb', hintFn));
+  function plant(n, cls) { return '<img class="' + (cls || '') + '" src="' + IMG + 'p' + n + '.webp" alt="">'; }
+  function bar(small, title, withHint) {
+    var a = btn('{i:back}<span class="bk-hide">걸음 목록</span>', '', function () { location.hash = ''; }); a.setAttribute('aria-label', '걸음 목록으로'); BAR.appendChild(a);
+    BAR.appendChild(h('i')); BAR.appendChild(h('div', 'cs-lt', '<b>' + title + '</b><small>' + small + '</small>'));
+    var ph = h('ol', 'cs-ph'); BAR.appendChild(ph); BAR.appendChild(h('span', 'bk-sp'));
+    var tt = btn('', '', function () { DB.tts = DB.tts ? 0 : 1; save(); lab(); if (!DB.tts) hush(); });
+    function lab() { tt.innerHTML = (DB.tts ? '{i:snd}' : '{i:mute}') + '<span class="bk-hide">' + (DB.tts ? '읽어 주기 켜짐' : '읽어 주기 꺼짐') + '</span>'; tt.setAttribute('aria-pressed', DB.tts ? 'true' : 'false'); tt.setAttribute('aria-label', '읽어 주기'); }
+    lab(); tt.disabled = !SS; BAR.appendChild(tt);
+    if (withHint) { var hb = btn('{i:hint}<span>힌트</span>', 'cs-hb', function () { if (cur && cur.hint) cur.hint(HT.lv + 1); }); BAR.appendChild(hb); }
+    return ph;
   }
+  /* 판 자리: 가운데 큰 판, 옆에 바둑통 둘(따먹기 바둑에서는 따낸 돌 수) */
+  function table() {
+    var run = h('div', 'cs-run'), panel = h('div', 'cs-panel'), tb = h('div', 'cs-tb'), bh = h('div', 'cs-bwrap');
+    tb.innerHTML = '<div class="cs-bowl cs-bw"><img src="' + IMG + 'bw.webp" alt=""><span></span></div>'; tb.appendChild(bh); tb.appendChild(h('div', 'cs-bowl cs-bb', '<img src="' + IMG + 'bb.webp" alt=""><span></span>'));
+    run.appendChild(panel); run.appendChild(tb); app.appendChild(run);
+    view = GB.make(bh, { onPt: function (i, e) { if (view.onPt) view.onPt(i, e); } }); view.tb = tb;
+    return { run: run, panel: panel, tb: tb };
+  }
+  function caps(b, w, g) { if (!view || !view.tb) return; var t = view.tb.querySelectorAll('.cs-bowl span'); t[0].innerHTML = g ? '백이 따낸 돌 <b>' + w + '</b>' : ''; t[1].innerHTML = g ? '내가 따낸 돌 <b>' + b + '</b>' : ''; view.tb.classList.toggle('cs-gm', !!g); }
 
-  /* ---------- 진도 지도 ---------- */
+  /* ---------- 걸음 목록: 돌 징검다리 정원 ---------- */
   function hub() {
     clear();
-    var n = LES.filter(done).length, ri = rankIdx();
-    var top = h('section', 'cs-hubtop');
-    top.innerHTML = '<div class="cs-rank"><span class="cs-rk-ico">' + (ri >= 0 ? RICO[ri] : '🌰') + '</span><div><b>' + (ri >= 0 ? RANKS[ri] + ' 등급' : '아직 등급이 없어요') + '</b><small>마당 확인 시험을 통과하면 등급이 올라가요: ' + RANKS.join(' → ') + ' (이 학습관의 등급이에요. 바둑 급수와는 달라요.)</small></div></div>' +
-      '<div class="cs-prog"><div class="cs-prog-t">' + MD.no + '마당 · ' + MD.title + ' — ' + LES.length + '걸음 중 <b>' + n + '</b>걸음 마침</div><div class="cs-bar"><i style="width:' + Math.round(n / LES.length * 100) + '%"></i></div></div>';
-    var row = h('div', 'cs-row cs-hubbtn');
-    var nx = LES.findIndex(function (l) { return !done(l); });
-    row.appendChild(btn(nx < 0 ? '✅ 모든 걸음을 마쳤어요 · 확인 시험 보기' : (n ? '▶ 이어서 배우기: ' : '▶ 처음부터 배우기: ') + (nx < 0 ? '' : LES[nx].no + '. ' + LES[nx].title), 'cs-main', function () { location.hash = nx < 0 ? 'exam' : 'l' + LES[nx].no; }));
-    if (n) row.appendChild(btn('🔁 다시 보기 3문제', '', function () { location.hash = 'review'; }));
-    toolBtns(row);
-    row.appendChild(btn('⚙️ 선생님 설정', '', settings));
-    top.appendChild(row); app.appendChild(top);
-    MD.units.forEach(function (u, ui) {
-      var sec = h('section', 'cs-unit'); sec.appendChild(h('h2', 'cs-uh', '<span>' + (ui + 1) + '단원</span> ' + u.title));
-      var path = h('div', 'cs-path');
-      LES.filter(function (l) { return l.unit === ui; }).forEach(function (l) {
-        var i = l.no - 1, d = DB.l[l.id];
-        var a = h('a', 'cs-node' + (d ? ' cs-done' : '') + (i === nx ? ' cs-now' : ''));
-        a.innerHTML = '<span class="cs-no">' + l.no + '</span><span class="cs-nt">' + l.title + '</span><span class="cs-st" aria-label="별 ' + (d ? d.s : 0) + '개">' + (d ? stars(d.s) : '') + '</span>';
-        a.href = '#l' + l.no; a.title = d ? '마친 걸음이에요. 다시 볼 수 있어요.' : '아직 마치지 않은 걸음이에요.';
-        path.appendChild(a);
+    var n = LES.filter(done).length, pass = DB.pass[MD.id], nx = LES.findIndex(function (l) { return !done(l); }), k = 0;
+    function map(id) {
+      var p = PT[MD.id + id], el = h('div', 'gd-map gd-' + id);
+      el.style.cssText = '--a:' + p.a + ';--x:' + p.x + ';--w:' + p.w;
+      var o = '<img class="gd-bg" src="' + IMG + MD.id + id + '.webp" alt="">';
+      MD.units.forEach(function (u, i) { o += '<h2 class="gd-s" style="left:' + p.s[i][0] + '%;top:' + p.s[i][1] + '%">' + u.title + '</h2>'; });
+      LES.forEach(function (l, i) {
+        var d = DB.l[l.id], st = '';
+        for (k = 0; d && k < d.s; k++) st += plant(MD.no, 'gd-pl gd-pl' + k);
+        o += '<a class="gd-l' + (i % 2 ? ' gd-wt' : '') + (d ? ' gd-dn' : '') + (i === nx ? ' gd-nx' : '') + '" href="#l' + l.no + '" style="left:' + p.l[i][0] + '%;top:' + p.l[i][1] + '%"' + (i === nx ? ' aria-current="step"' : '') + '>' + st + '<b>' + l.no + '</b><span>' + l.title + '</span>' + (d ? '<i class="cs-sr">마침, 별 ' + d.s + '개</i>' : '') + '</a>';
       });
-      sec.appendChild(path); app.appendChild(sec);
-    });
-    var ex = h('section', 'cs-unit cs-examsec'), pass = DB.pass[MD.id];
-    ex.innerHTML = '<h2 class="cs-uh"><span>마무리</span> ' + MD.no + '마당 확인 시험</h2><p>언제든 볼 수 있지만, 걸음을 모두 배운 뒤에 보면 좋아요. ' + EXAM_N + '문제 중 ' + EXAM_PASS + '문제 이상 맞히면 통과, <b>' + MD.rank + ' 등급</b>을 받아요. 확인 시험에서는 힌트가 없어요.</p>';
-    var er = h('div', 'cs-row');
-    er.appendChild(btn(pass ? '📝 확인 시험 다시 보기' : '📝 확인 시험 보기', allDone() ? 'cs-main' : '', function () { location.hash = 'exam'; }));
-    if (DB.ex[MD.id] !== undefined) er.appendChild(h('span', 'cs-best', '최고 점수 ' + DB.ex[MD.id] + ' / ' + EXAM_N + (pass ? ' · 통과 🏅' : '')));
-    if (pass) er.appendChild(btn('🖨️ 수료증 만들기', '', function () { location.hash = 'cert'; }));
-    ex.appendChild(er); app.appendChild(ex);
+      o += '<a class="gd-e' + (p.d ? ' gd-el' : '') + '" href="#exam" style="left:' + p.e[0] + '%;top:' + p.e[1] + '%"><span>' + (pass ? '확인 시험 통과' : '확인 시험') + '</span><small>' + (DB.ex[MD.id] !== undefined ? '최고 ' + DB.ex[MD.id] + ' / ' + EXAM_N : EXAM_N + '문제') + '</small></a>';
+      el.innerHTML = o; return el;
+    }
+    var g = h('section', 'gd'), top = h('div', 'gd-h');
+    top.innerHTML = '<h1><small>' + MD.no + '마당</small>' + MD.title + '</h1>';
+    var row = h('div', 'gd-b');
+    row.appendChild(btn(nx < 0 ? '확인 시험 보기{i:next}' : LES[nx].no + '걸음 ' + (n ? '이어서 배우기' : '배우기') + '{i:next}', 'cs-main', function () { location.hash = nx < 0 ? 'exam' : 'l' + LES[nx].no; }));
+    if (n) row.appendChild(btn('배운 것 다시 보기', 'cs-tx', function () { location.hash = 'review'; }));
+    if (pass) row.appendChild(btn('수료증 만들기', 'cs-tx', function () { location.hash = 'cert'; }));
+    top.appendChild(row); top.appendChild(h('p', '', n ? LES.length + '걸음 가운데 ' + n + '걸음을 마쳤어요.' : '걸음을 마치면 돌 옆에 ' + jo(['새싹', '잎', '꽃', '열매나무', '나무', '숲'][MD.no - 1], '이') + ' 돋아요.'));
+    g.appendChild(top); g.appendChild(map('w')); g.appendChild(map('p')); app.appendChild(g);
   }
   function settings() {
-    var dl = h('div', 'cs-modal'), box = h('div', 'cs-mbox');
-    box.innerHTML = '<h2>⚙️ 선생님 설정</h2><p class="cs-small">이 기기에만 저장돼요.</p><h3>저절로 나오는 힌트</h3><p class="cs-small">아무 움직임이 없을 때 힌트가 나오는 시간이에요. 보통: 쉬운 문제 10초씩 · 한 수 생각 15초씩 · 깊은 생각 20초씩.</p>';
-    var r1 = h('div', 'cs-row');
-    Object.keys(SPNAME).forEach(function (k) { var b = btn(SPNAME[k] + (k === 'f' ? ' (절반)' : k === 's' ? ' (두 배)' : ''), DB.sp === k ? 'cs-main' : '', function () { DB.sp = k; save(); dl.remove(); settings(); }); b.setAttribute('aria-pressed', DB.sp === k); r1.appendChild(b); });
-    box.appendChild(r1);
-    box.appendChild(h('h3', '', '기록'));
-    var r2 = h('div', 'cs-row');
-    r2.appendChild(btn('🗑️ 이 기기의 바둑 기록 지우기', '', function () { if (confirm('이 기기에 저장된 바둑 학습관 기록(별·시험 점수·등급)을 모두 지울까요?')) { var t = DB.tts, s = DB.sp; DB = { l: {}, wr: {}, pass: {}, ex: {}, tts: t, sp: s }; save(); dl.remove(); route(); } }));
-    box.appendChild(r2);
-    var cl = btn('닫기', 'cs-main', function () { dl.remove(); }); var r3 = h('div', 'cs-row'); r3.appendChild(cl); box.appendChild(r3);
-    dl.appendChild(box); dl.onclick = function (e) { if (e.target === dl) dl.remove(); }; document.body.appendChild(dl); cl.focus();
+    var dl = document.createElement('dialog'), box = h('div', 'cs-mbox'); dl.className = 'bk-dlg cs-set';
+    function again() { dl.close(); settings(); }
+    function pick(L, on, cb) { var r = h('div', 'cs-pk'); L.forEach(function (x) { var b = btn(x[1], '', function () { cb(x[0]); save(); again(); }); b.setAttribute('aria-pressed', on === x[0] ? 'true' : 'false'); r.appendChild(b); }); return r; }
+    box.innerHTML = '<h2>선생님 설정</h2><h3>저절로 나오는 힌트</h3>';
+    box.appendChild(pick(Object.keys(SPNAME).map(function (k) { return [k, SPNAME[k]]; }), DB.sp, function (k) { DB.sp = k; }));
+    box.appendChild(h('p', 'cs-small', '보통은 쉬운 문제 10초, 한 수 생각 15초, 깊은 생각 20초 뒤에 나와요. 빠르게는 그 절반, 느긋하게는 두 배예요.'));
+    if (SS) { box.appendChild(h('h3', '', '읽어 주기')); box.appendChild(pick([[1, '켜기'], [0, '끄기']], DB.tts ? 1 : 0, function (k) { DB.tts = k; if (!k) hush(); })); }
+    box.appendChild(h('h3', '', '기록')); box.appendChild(h('p', 'cs-small', '걸음과 시험 기록은 이 기기에만 저장돼요.'));
+    var r3 = h('div', 'cs-row');
+    r3.appendChild(btn('바둑 기록 지우기', 'cs-tx', function () { BK.ask('이 기기에 저장된 바둑 학습관 기록(별, 시험 점수, 등급)을 모두 지울까요?', '지우기', function () { DB = { l: {}, wr: {}, pass: {}, ex: {}, tts: DB.tts, sp: DB.sp }; save(); dl.close(); route(); }); }));
+    r3.appendChild(btn('닫기', 'cs-main', function () { dl.close(); })); box.appendChild(r3);
+    dl.appendChild(box); dl.onclick = function (e) { if (e.target === dl) dl.close(); }; dl.addEventListener('close', function () { dl.remove(); }); document.body.appendChild(dl); dl.showModal();
   }
+  document.getElementById('csSet').onclick = settings;
 
   /* ---------- 걸음 진행 ---------- */
   function lessonView(l) {
@@ -314,38 +318,29 @@
     var steps = l.screens.slice(), nPr = l.practice ? l.practice.n : 0;
     steps = steps.concat(nPr ? [{ t: 'pr' }] : []).concat([{ t: 'sum' }]);
     var si = 0, score = { ok: 0, n: 0 }, practiced = false;
-    var top = h('div', 'cs-ltop');
-    top.appendChild(btn('← 걸음 목록', 'cs-back', function () { location.hash = ''; }));
-    top.appendChild(h('div', 'cs-lt', '<small>' + MD.no + '마당 · ' + (l.unit + 1) + '단원 · ' + l.no + '걸음</small><b>' + l.title + '</b>'));
-    var tools = h('div', 'cs-row cs-tools'); toolBtns(tools, true, function () { if (cur && cur.hint) cur.hint(HT.lv + 1); }); top.appendChild(tools);
-    app.appendChild(top);
-    var ph = h('div', 'cs-phases'); app.appendChild(ph);
-    var run = h('div', 'cs-run'), bh = h('div', 'cs-bwrap'), panel = h('div', 'cs-panel');
-    run.appendChild(bh); run.appendChild(panel); app.appendChild(run);
-    view = GB.make(bh, { onPt: function (i, e) { if (view.onPt) view.onPt(i, e); } });
+    var ph = bar(MD.no + '마당 ' + l.no + '걸음', l.title, true), T0 = table(), run = T0.run, panel = T0.panel;
+    /* 단계 = 놓아 가는 돌: 지난 화면은 흰 돌, 지금은 검은 돌, 남은 화면은 빈 점 */
     function phases(t) {
-      var order = ['say', 'ex', 'do', 'pr', 'sum'], have = {}; steps.forEach(function (s) { have[s.t] = 1; });
-      ph.innerHTML = ''; order.forEach(function (k) { if (!have[k]) return; var b = btn(PHASE[k], 'cs-ph' + (k === t ? ' cs-ph-now' : ''), function () { si = steps.findIndex(function (x) { return x.t === k; }); go(); }); b.title = PHASE[k] + '(으)로 가기'; ph.appendChild(b); });
-      ph.appendChild(h('span', 'cs-ph-n', (si + 1) + ' / ' + steps.length));
+      ph.innerHTML = ''; steps.forEach(function (s, i) { var li = h('li', i < si ? 'cs-o1' : i === si ? 'cs-o2' : ''), b = btn('<span>' + PHASE[s.t] + '</span>', '', function () { si = i; go(); }); b.setAttribute('aria-label', (i + 1) + '. ' + jo(PHASE[s.t], '으로') + ' 가기'); if (i === si) b.setAttribute('aria-current', 'step'); li.appendChild(b); ph.appendChild(li); });
     }
     function nav(canBack) {
       var row = h('div', 'cs-row cs-navrow');
-      if (canBack && si > 0) row.appendChild(btn('◀ 이전 화면', 'cs-prev', function () { si--; go(); }));
-      row.appendChild(btn(si === steps.length - 1 ? '✔ 걸음 마치기' : '이어서 ▶', 'cs-main cs-go', function () { if (si === steps.length - 1) { location.hash = ''; } else { si++; go(); } }));
+      if (canBack && si > 0) row.appendChild(btn('{i:prev}이전', 'cs-prev', function () { si--; go(); }));
+      row.appendChild(btn(si === steps.length - 1 ? '걸음 마치기' : '이어서{i:next}', 'cs-main cs-go', function () { if (si === steps.length - 1) { location.hash = ''; } else { si++; go(); } }));
       return row;
     }
     var goId = 0;
     function go() {
-      goId++; hush(); stopTimer(); HT.task = null; if (cur && cur.stop) cur.stop(); cur = null; view.onPt = null;
+      goId++; var op = T0.tb.querySelector('.cs-pot'); if (op) op.remove(); hush(); stopTimer(); HT.task = null; if (cur && cur.stop) cur.stop(); cur = null; view.onPt = null;
       var s = steps[si]; panel.innerHTML = ''; phases(s.t);
       panel.appendChild(h('div', 'cs-phl', PHASE[s.t]));
-      bh.hidden = false; run.classList.remove('cs-nob');
+      caps(); run.classList.remove('cs-nob');
       if (s.t === 'say' || s.t === 'ex') {
         panel.appendChild(h('div', 'cs-text', s.text));
-        if (s.board) view.set(s.board); else { bh.hidden = true; run.classList.add('cs-nob'); }
+        if (s.board) view.set(s.board); else run.classList.add('cs-nob');
         var capEl = h('div', 'cs-cap'); panel.appendChild(capEl);
         if (s.t === 'ex' && s.frames) {
-          var rr = h('div', 'cs-row'); rr.appendChild(btn('▶ 예시 다시 보기', 'cs-replay', function () { play(); })); panel.appendChild(rr);
+          var rr = h('div', 'cs-row'); rr.appendChild(btn('{i:reset}예시 다시 보기', 'cs-replay', function () { play(); })); panel.appendChild(rr);
           var myGo = goId;
           var play = function () {
             if (goId !== myGo) return;
@@ -391,7 +386,7 @@
             if (k >= n) practiced = true;
             if (!first) { DB.wr[l.id] = (DB.wr[l.id] || 0) + 1; save(); }
             var more = !isExtra && wrongs >= 2 && extra < 3 && T.type !== 'game';
-            var b = btn(k >= n && !more ? '⭐ 마무리 보기' : '이어서 ▶', 'cs-main cs-go', function () { if (more) { extra++; one(true); } else if (k >= n) { si++; go(); } else one(false); });
+            var b = btn(k >= n && !more ? '마무리 보기{i:next}' : '이어서{i:next}', 'cs-main cs-go', function () { if (more) { extra++; one(true); } else if (k >= n) { si++; go(); } else one(false); });
             nr.appendChild(b); b.focus();
           }
         });
@@ -402,19 +397,20 @@
     function summary() {
       var fin = !nPr || practiced, st = nPr ? (score.ok / score.n >= .9 ? 3 : score.ok / score.n >= .7 ? 2 : 1) : 3, old = DB.l[l.id];
       if (fin) { DB.l[l.id] = { s: Math.max(st, old ? old.s : 0) }; save(); }
-      bh.hidden = true; run.classList.add('cs-nob');
-      var box = h('div', 'cs-sum');
-      box.innerHTML = (fin ? '<div class="cs-bigstar">' + stars(st) + '</div>' + (nPr ? '<p>연습 ' + score.n + '문제 중 <b>' + score.ok + '</b>문제를 한 번에 맞혔어요.</p>' : '')
-        : '<p class="cs-notyet">✏️ 아직 연습을 끝까지 하지 않아서 <b>완료 표시가 되지 않았어요.</b>' + (old ? ' (전에 받은 별 ' + stars(old.s) + '은 그대로 있어요.)' : '') + '</p>') +
-        '<div class="cs-learned"><b>오늘 배운 것</b><p>' + l.sum + '</p></div>';
+      run.classList.add('cs-nob');
+      var box = h('div', 'cs-sum'), pic = '';
+      for (var a = 0; a < 3; a++) pic += plant(MD.no, 'cs-gp' + (fin && a < st ? ' cs-up' : '')).replace('<img', '<img style="--d:' + a * .22 + 's"');
+      T0.tb.insertBefore(h('div', 'cs-pot', pic), T0.tb.firstChild);
+      box.innerHTML = (fin ? '<h2>' + jo(l.title, '을') + ' 마쳤어요</h2>' + (nPr ? '<p>연습 ' + score.n + '문제 가운데 <b>' + score.ok + '</b>문제를 한 번에 맞혔어요.</p>' : '')
+        : '<h2>아직 연습이 남았어요</h2><p>연습을 끝까지 하면 돌 옆에 식물이 돋아요.' + (old ? ' 전에 받은 것은 그대로 있어요.' : '') + '</p>') + '<h3>오늘 배운 것</h3><p class="cs-lrn">' + l.sum + '</p>';
       panel.appendChild(box);
       speak('오늘 배운 것. ' + plain(l.sum));
       var row = h('div', 'cs-row cs-navrow');
-      if (nPr) row.appendChild(btn(fin ? '✏️ 연습 한 번 더' : '✏️ 연습하러 가기', fin ? '' : 'cs-main', function () { si = steps.length - 2; go(); }));
+      if (nPr) row.appendChild(btn(fin ? '연습 한 번 더' : '연습하러 가기{i:next}', fin ? 'cs-tx' : 'cs-main', function () { si = steps.length - 2; go(); }));
       var nx = LES[l.no];
-      row.appendChild(btn('📋 걸음 목록', '', function () { location.hash = ''; }));
-      if (nx) row.appendChild(btn('이어서 배우기 ▶ ' + nx.no + '. ' + nx.title, 'cs-main', function () { location.hash = 'l' + nx.no; }));
-      else row.appendChild(btn('📝 확인 시험 보러 가기', 'cs-main', function () { location.hash = 'exam'; }));
+      row.appendChild(btn('걸음 목록', 'cs-tx', function () { location.hash = ''; }));
+      if (nx) row.appendChild(btn(nx.no + '걸음 ' + nx.title + '{i:next}', fin ? 'cs-main' : 'cs-tx', function () { location.hash = 'l' + nx.no; }));
+      else row.appendChild(btn('확인 시험 보기{i:next}', fin ? 'cs-main' : 'cs-tx', function () { location.hash = 'exam'; }));
       panel.appendChild(row); var mb = row.querySelector('.cs-main'); if (mb) mb.focus();
     }
     go();
@@ -429,48 +425,45 @@
     if (kind === 'exam') { list = []; var sh = R.shuffle(pool); while (list.length < EXAM_N) list = list.concat(R.shuffle(sh)); list = list.slice(0, EXAM_N).sort(function (a, b) { return a.no - b.no; }); }
     else { list = pool.slice().sort(function (a, b) { return ((DB.wr[b.id] || 0) - (DB.wr[a.id] || 0)) || (Math.random() - .5); }).slice(0, 6); list = R.shuffle(list).slice(0, 3); }
     if (!list.length) { location.hash = ''; return; }
-    var top = h('div', 'cs-ltop'); top.appendChild(btn('← 걸음 목록', 'cs-back', function () { location.hash = ''; }));
-    top.appendChild(h('div', 'cs-lt', kind === 'exam' ? '<small>' + MD.no + '마당 · 힌트 없이 풀어요</small><b>📝 확인 시험</b>' : '<small>배운 걸음에서 골랐어요</small><b>🔁 다시 보기</b>'));
-    var tools = h('div', 'cs-row cs-tools'); toolBtns(tools, kind !== 'exam', function () { if (cur && cur.hint) cur.hint(HT.lv + 1); }); top.appendChild(tools);
-    app.appendChild(top);
-    var run = h('div', 'cs-run'), bh = h('div', 'cs-bwrap'), panel = h('div', 'cs-panel'); run.appendChild(bh); run.appendChild(panel); app.appendChild(run);
-    view = GB.make(bh, { onPt: function (i, e) { if (view.onPt) view.onPt(i, e); } });
+    var ph = kind === 'exam' ? bar(MD.no + '마당, 힌트 없이 풀어요', '확인 시험', false) : bar('배운 걸음에서 골랐어요', '다시 보기', true), T0 = table(), run = T0.run, panel = T0.panel, mark = [];
+    function dots() { ph.innerHTML = ''; ph.className = 'cs-ph cs-qz'; list.forEach(function (_, i) { ph.appendChild(h('li', i < k ? (mark[i] ? 'cs-o1' : 'cs-ox') : i === k ? 'cs-o2' : '', '<span class="cs-sr">' + (i + 1) + '번' + (i < k ? (mark[i] ? ' 맞음' : ' 다시 볼 것') : '') + '</span>')); }); }
     var k = 0, ok = 0, miss = [];
     function one() {
-      hush(); stopTimer(); if (cur && cur.stop) cur.stop(); panel.innerHTML = ''; bh.hidden = false; run.classList.remove('cs-nob');
+      hush(); stopTimer(); if (cur && cur.stop) cur.stop(); panel.innerHTML = ''; caps(); dots(); run.classList.remove('cs-nob');
       var l = list[k];
-      panel.appendChild(h('div', 'cs-phl', (kind === 'exam' ? '📝 ' : '🔁 ') + (k + 1) + ' / ' + list.length + ' <span class="cs-cnt">' + l.no + '걸음 ' + l.title + '</span>'));
+      panel.appendChild(h('div', 'cs-phl', (k + 1) + ' / ' + list.length + ' <span class="cs-cnt">' + l.no + '걸음 ' + l.title + '</span>'));
       var T = l.practice.gen(R), nr = h('div', 'cs-row cs-navrow');
       if (kind === 'exam') T.hint = [];
       cur = runTask(T, view, panel, {
         kind: l.kind || 'easy', auto: kind !== 'exam', once: kind === 'exam',
         onEnd: function (first) {
-          if (first) ok++; else { miss.push(l); if (kind !== 'exam') { DB.wr[l.id] = (DB.wr[l.id] || 0) + 1; save(); } }
-          k++; var b = btn(k >= list.length ? '결과 보기 ▶' : '이어서 ▶', 'cs-main cs-go', function () { if (k >= list.length) result(); else one(); }); nr.appendChild(b); b.focus();
+          mark[k] = first; if (first) ok++; else { miss.push(l); if (kind !== 'exam') { DB.wr[l.id] = (DB.wr[l.id] || 0) + 1; save(); } }
+          k++; var b = btn(k >= list.length ? '결과 보기{i:next}' : '이어서{i:next}', 'cs-main cs-go', function () { if (k >= list.length) result(); else one(); }); nr.appendChild(b); b.focus();
         }
       });
       if (kind === 'exam') cur.hint = null;
       panel.appendChild(nr);
     }
     function result() {
-      hush(); stopTimer(); panel.innerHTML = ''; bh.hidden = true; run.classList.add('cs-nob');
+      hush(); stopTimer(); panel.innerHTML = ''; dots(); run.classList.add('cs-nob');
       var box = h('div', 'cs-sum');
       if (kind === 'exam') {
         var pass = ok >= EXAM_PASS, before = DB.pass[MD.id];
         DB.ex[MD.id] = Math.max(DB.ex[MD.id] || 0, ok); if (pass) DB.pass[MD.id] = 1; save();
-        box.innerHTML = '<div class="cs-bigstar">' + (pass ? '🏅' : '💪') + '</div><p class="cs-res">' + list.length + '문제 중 <b>' + ok + '</b>문제를 한 번에 맞혔어요.</p>' +
-          (pass ? '<p><b>통과!</b> ' + (before ? '' : '이제 <b>' + MD.rank + ' 등급</b>이에요. ') + '수료증을 만들 수 있어요.</p>' : '<p>' + EXAM_PASS + '문제 이상이면 통과예요. 틀린 걸음을 다시 보고 도전해요.</p>') +
-          (miss.length ? '<div class="cs-learned"><b>다시 보면 좋은 걸음</b><p>' + miss.filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) { return '<a href="#l' + x.no + '">' + x.no + '. ' + x.title + '</a>'; }).join(' · ') + '</p></div>' : '');
+        box.innerHTML = '<h2>' + (pass ? '통과했어요' : '조금만 더 하면 돼요') + '</h2><p>' + list.length + '문제 가운데 <b>' + ok + '</b>문제를 한 번에 맞혔어요.</p>' +
+          (pass ? '<p>' + (before ? '' : '이제 <b>' + MD.rank + ' 등급</b>이에요. ') + '수료증을 만들 수 있어요.</p>' : '<p>' + EXAM_PASS + '문제 이상이면 통과예요. 틀린 걸음을 다시 보고 도전해요.</p>') +
+          (miss.length ? '<h3>다시 보면 좋은 걸음</h3><p class="cs-lrn">' + miss.filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) { return '<a href="#l' + x.no + '">' + x.no + '. ' + x.title + '</a>'; }).join('<br>') + '</p>' : '');
+        var pic = ''; for (var a = 0; a < 3; a++) pic += plant(MD.no, 'cs-gp' + (pass ? ' cs-up' : '')).replace('<img', '<img style="--d:' + a * .22 + 's"'); T0.tb.insertBefore(h('div', 'cs-pot', pic), T0.tb.firstChild);
         speak(list.length + '문제 중 ' + ok + '문제를 맞혔어요. ' + (pass ? '통과예요!' : '다시 도전해요.'));
       } else {
-        box.innerHTML = '<div class="cs-bigstar">🔁</div><p class="cs-res">' + list.length + '문제 중 <b>' + ok + '</b>문제를 한 번에 맞혔어요.</p><p>배운 것을 잊지 않게 가끔 다시 보기를 해요.</p>';
+        box.innerHTML = '<h2>다시 보기를 마쳤어요</h2><p>' + list.length + '문제 가운데 <b>' + ok + '</b>문제를 한 번에 맞혔어요.</p>';
         speak(list.length + '문제 중 ' + ok + '문제를 맞혔어요.');
       }
       panel.appendChild(box);
       var row = h('div', 'cs-row cs-navrow');
-      row.appendChild(btn(kind === 'exam' ? '📝 시험 한 번 더' : '🔁 다시 보기 한 번 더', '', function () { quiz(kind); }));
-      if (kind === 'exam' && DB.pass[MD.id]) row.appendChild(btn('🖨️ 수료증 만들기', '', function () { location.hash = 'cert'; }));
-      row.appendChild(btn('📋 걸음 목록', 'cs-main', function () { location.hash = ''; }));
+      row.appendChild(btn(kind === 'exam' ? '시험 한 번 더' : '한 번 더 하기', 'cs-tx', function () { quiz(kind); }));
+      if (kind === 'exam' && DB.pass[MD.id]) row.appendChild(btn('수료증 만들기', 'cs-tx', function () { location.hash = 'cert'; }));
+      row.appendChild(btn('걸음 목록', 'cs-main', function () { location.hash = ''; }));
       panel.appendChild(row);
     }
     one();
@@ -480,20 +473,20 @@
   function cert() {
     clear();
     if (!DB.pass[MD.id]) { location.hash = ''; return; }
-    var top = h('div', 'cs-ltop'); top.appendChild(btn('← 걸음 목록', 'cs-back', function () { location.hash = ''; })); top.appendChild(h('div', 'cs-lt', '<b>🖨️ 수료증 만들기</b>')); app.appendChild(top);
+    bar(MD.no + '마당 ' + MD.title, '수료증 만들기', false); BODY.dataset.v = 'cert';
     var f = h('div', 'cs-certform');
     f.innerHTML = '<label>이름 <input id="csName" maxlength="12" autocomplete="off"></label>';
     var row = h('div', 'cs-row'); f.appendChild(row); app.appendChild(f);
     var c = h('div', 'cs-cert'); app.appendChild(c);
     var d = new Date(), ds = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
-    var ico = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="38" cy="54" r="30" fill="#1C1C1C"/><circle cx="64" cy="44" r="30" fill="#F4F1EA" stroke="#9C978C" stroke-width="2"/></svg>';
+    var ico = '<img src="' + IMG + 'g' + MD.no + '.webp" alt="">';
     function draw() {
       var nm = (document.getElementById('csName').value || '').trim();
       c.innerHTML = '<div class="cs-cin"><div class="cs-cico">' + ico + '</div><h2>수 료 증</h2><p class="cs-cnm"><span>' + (nm ? nm.replace(/[<>&]/g, '') : '　') + '</span></p>' +
         '<p>위 어린이는 바둑 학습관 <b>' + MD.no + '마당 「' + MD.title + '」</b>의 ' + LES.length + '걸음을 모두 배우고<br>확인 시험을 통과하여 <b>' + MD.rank + ' 등급</b>이 되었기에 이 증서를 줍니다.</p><p class="cs-cdate">' + ds + '</p><p class="cs-cby">바둑 학습관 · 초등교사 홍지희</p></div>';
     }
     var inp = document.getElementById('csName'); inp.value = DB.nm || ''; inp.oninput = function () { DB.nm = inp.value; save(); draw(); };
-    row.appendChild(btn('🖨️ 인쇄하기', 'cs-main', function () { document.body.classList.add('cs-printcert'); window.print(); setTimeout(function () { document.body.classList.remove('cs-printcert'); }, 500); }));
+    row.appendChild(btn('인쇄하기', 'cs-main', function () { window.print(); }));
     draw();
   }
 

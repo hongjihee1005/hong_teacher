@@ -166,7 +166,7 @@
       var done = 0, all = 0;
       st.groups.forEach(function (g) { g.rounds.forEach(function (rd, ri) { rd.ps.forEach(function (m, mi) { all++; var r = st.res[g.no + '-' + ri + '-' + mi]; if (r && r.r) done++; }); }); });
       h += '<p class="lg-prog">결과를 적은 판 <b>' + done + '</b> / ' + all + '</p><div class="lg-groups">' + st.groups.map(groupHTML).join('') + '</div>';
-      if (st.groups.length > 1) h += '<div class="lg-final"><button type="button" data-act="final">🏆 조 1등끼리 결승 토너먼트 ' + (st.cup ? '다시 ' : '') + '만들기</button>' + (st.cup ? '' : '<small>모든 조의 판을 마친 뒤에 눌러요.</small>') + '</div>';
+      if (st.groups.length > 1) h += '<div class="lg-final"><button type="button" data-act="final">조 1등끼리 결승 토너먼트 ' + (st.cup ? '다시 ' : '') + '만들기</button>' + (st.cup ? '' : '<small>모든 조의 판을 마친 뒤에 눌러요.</small>') + '</div>';
     }
     if (st.cup) h += cupHTML(st.cup);
     board.querySelector('.lg-out').innerHTML = h;
@@ -194,20 +194,20 @@
   function cupHTML(cup) {
     var R = cupRounds(cup), n = R.length, champ = R[n - 1][0].w;
     function rname(r) { var left = n - r; return left === 1 ? '결승' : left === 2 ? '준결승' : Math.pow(2, left) + '강'; }
-    var h = '<section class="lg-cup"><h3>🏆 ' + esc(cup.title) + '</h3><p class="lg-note">이긴 사람 이름을 눌러요. 비기면 다시 둬요. 위에 적힌 사람이 흑(먼저)이에요.</p><div class="lg-bracket">';
+    var h = '<section class="lg-cup"><h3>' + esc(cup.title) + '</h3><p class="lg-note">이긴 사람 이름을 눌러요. 비기면 다시 둬요. 위에 적힌 사람이 흑(먼저)이에요.</p><div class="lg-bracket">';
     R.forEach(function (ms, r) {
       h += '<div class="lg-col"><h4>' + rname(r) + '</h4><div class="lg-cms">' + ms.map(function (m) {
         if (m.bye && m.w === -1) return '<div class="lg-cm lg-empty"></div>';
         function side(p, color) {
-          if (p === null) return '<span class="lg-cp lg-tbd">' + (color === 'b' ? '⚫' : '⚪') + ' 기다리는 중</span>';
+          if (p === null) return '<span class="lg-cp lg-tbd">' + '<i class="st-' + color + '"></i>기다리는 중</span>';
           if (p < 0) return '<span class="lg-cp lg-bye">부전승</span>';
           var on = m.w === p;
-          return '<button type="button" class="lg-cp' + (on ? ' lg-on' : '') + (m.w !== null && !on ? ' lg-lose' : '') + '" ' + (m.bye ? 'disabled' : 'data-cup="' + m.id + '" data-p="' + p + '"') + ' aria-pressed="' + on + '">' + (color === 'b' ? '⚫ ' : '⚪ ') + nm(p) + '</button>';
+          return '<button type="button" class="lg-cp' + (on ? ' lg-on' : '') + (m.w !== null && !on ? ' lg-lose' : '') + '" ' + (m.bye ? 'disabled' : 'data-cup="' + m.id + '" data-p="' + p + '"') + ' aria-pressed="' + on + '">' + '<i class="st-' + color + '"></i>' + nm(p) + '</button>';
         }
         return '<div class="lg-cm">' + side(m.a, 'b') + side(m.b, 'w') + '</div>';
       }).join('') + '</div></div>';
     });
-    h += '<div class="lg-col lg-champ"><h4>우승</h4><div class="lg-cms"><div class="lg-cm">' + (champ !== null && champ >= 0 ? '<span class="lg-win">🏆 ' + nm(champ) + '</span>' : '<span class="lg-cp lg-tbd">?</span>') + '</div></div></div></div></section>';
+    h += '<div class="lg-col lg-champ"><h4>우승</h4><div class="lg-cms"><div class="lg-cm">' + (champ !== null && champ >= 0 ? '<span class="lg-win"><img src="img/league.webp" alt="">' + nm(champ) + '</span>' : '<span class="lg-cp lg-tbd">?</span>') + '</div></div></div></div></section>';
     return h;
   }
 
@@ -233,7 +233,7 @@
       var cupEl = board.querySelector('.lg-cup'); if (cupEl) cupEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     if (act === 'edit') { $('#lgNames').value = st.names.join('\n'); $('#lgTitle').value = st.title; showSetup(); }
-    if (act === 'big') { document.body.classList.toggle('lg-big'); a.textContent = document.body.classList.contains('lg-big') ? '🔍 보통 크기로' : '🔍 크게 보기'; if (document.body.classList.contains('lg-big') && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); else if (document.fullscreenElement) document.exitFullscreen(); }
+    if (act === 'big') { document.body.classList.toggle('lg-big'); a.textContent = document.body.classList.contains('lg-big') ? '보통 크기로' : '크게 보기'; if (document.body.classList.contains('lg-big') && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); else if (document.fullscreenElement) document.exitFullscreen(); }
     if (act === 'print') window.print();
     if (act === 'save') {
       var blob = new Blob([JSON.stringify(st, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), l = document.createElement('a');
@@ -242,7 +242,7 @@
     if (act === 'load') $('#lgFile').click();
     if (act === 'reset' && confirm('대회 기록을 모두 지울까요? 지우면 되돌릴 수 없어요.')) { st = null; save(); $('#lgNames').value = ''; showSetup(); }
   });
-  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && document.body.classList.contains('lg-big')) { document.body.classList.remove('lg-big'); var a = document.querySelector('[data-act="big"]'); if (a) a.textContent = '🔍 크게 보기'; } });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && document.body.classList.contains('lg-big')) { document.body.classList.remove('lg-big'); var a = document.querySelector('[data-act="big"]'); if (a) a.textContent = '크게 보기'; } });
   document.addEventListener('change', function (e) {
     var c = e.target.closest('[data-cap]');
     if (c) { var o = st.res[c.dataset.cap] || (st.res[c.dataset.cap] = {}); var v = c.value === '' ? null : Math.max(0, Math.min(99, Math.round(+c.value) || 0)); o[c.dataset.c] = v; save(); keep(render); }
