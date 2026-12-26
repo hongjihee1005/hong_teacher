@@ -1,6 +1,6 @@
 // 생각 세계시민 모음 표지 : node think_covers.js <만든 폴더> <저장 폴더>. 장면은 창체 그림 틀의 장면 글(_build/changche/art/README.md), 책 목록은 책 제목을 적은 책등
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'); const [dir, out] = process.argv.slice(2), A = path.join(__dirname, '../../changche/art/');
-for (const f of ['core', 'bg', 'props', 'props2']) require(A + f + '.js');
+for (const f of ['core', 'bg', 'props', 'props2','look']) require(A + f + '.js');
 const Q = {
   guide: 'classroom; teacher:pointup/smile@130; thinkb:왜 그럴까?@320,80; girl:up/happy@330', 'stage-1': 'forest; girl:hold/wow+=magnifier@170; flower@290*1.5; q@350,70', 'stage-2': 'classroom; boy:point/talk@140; girl:listen/smile@340; say:나는@220,60',
   'stage-3': 'plain:blue; girl:think/calm@130; board:왜?/근거는?@320', 'stage-4': 'plain:mint; boy:hold/smile+=paper@130; board:핵심은/이것@320', 'stage-5': 'plain:purple; girl:stand/smile@140; looking@300*1.2; seed:tree@400*1.4',

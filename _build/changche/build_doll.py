@@ -60,7 +60,7 @@ def main(Y=None):
     Y = load(Y); (OUT / 'doll').mkdir(exist_ok=True)
     for g, y in Y.items(): (OUT / 'doll' / f'{g}.json').write_text(json.dumps(y, ensure_ascii=False, separators=(',', ':')), 'utf-8')
     h = rd('doll/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('doll/doll.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('doll/doll.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('doll/doll.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'look.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('doll/doll.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'doll.html').write_text(h, 'utf-8'); print('스티커 인형 doll.html —', sum(map(len, Y.values())))
 

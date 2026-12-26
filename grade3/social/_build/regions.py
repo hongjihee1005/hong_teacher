@@ -26,7 +26,7 @@ R['1u2-l2122'] = {
    links=[g('서울역사박물관', '옛 서울의 사진과 물건 찾아보기', 'https://museum.seoul.go.kr/')],
    pics={
     'tram': ('종로를 달리던 전차', 'street; tram@240'),
-    'ice': ('언 한강에서 얼음을 잘라 내는 사람', 'snow; rice@250; oldman:hold/smile@110'),
+    'ice': ('언 한강에서 얼음을 잘라 내는 사람', 'snow; ricecut@250; oldman:hold/smile@110'),
     'naru': ('나룻배로 강을 건너는 사람', 'river; gnaru@240,222; commoner:hold/smile@210,205*.7'),
     'mkt': ('물건을 사고파는 시장', 'plain:warm; mstall@120; mstall@360; grandma:wave/smile@240'),
     'gate': ('도시 한가운데 남아 있는 옛 문', 'street; hanokp:gate@240'),

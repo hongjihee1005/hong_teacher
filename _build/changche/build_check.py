@@ -22,7 +22,7 @@ def main(sets=None):
     hw = hw.replace(k, "if(c.cols&&c.cols.length===ncol){const q=c.cols.reduce((a,b)=>a+b,0);for(let i=0;i<ncol;i++)cw[i]=Math.floor(W*c.cols[i]/q)}" + k)
     css = rd('letter/letter.css'); assert css.count('/* ---- 종이') == 1
     js = lambda s: s.replace('</script', '<\\/script'); h = rd('check/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', css.split('/* ---- 종이')[0] + rd('check/check.css')), ('HWP', js(hw)), ('ART', js('\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')))), ('LOGO', build_play.logo_js()), ('JS', rd('check/check.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', css.split('/* ---- 종이')[0] + rd('check/check.css')), ('HWP', js(hw)), ('ART', js('\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'look.js')))), ('LOGO', build_play.logo_js()), ('JS', rd('check/check.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'check.html').write_text(h, 'utf-8'); print('배움 확인지 check.html — 차시', len(ok)); return ok
 

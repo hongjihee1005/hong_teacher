@@ -6,7 +6,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch (e) {} }, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let lv = db.lv || 0, pg = 0, slow = false, ko = !!db.ko, mode = '', tk = 0;
   const toast = t => { const o = $('#toast'); o.textContent = t; o.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => o.classList.remove('on'), 2200) };
-  document.body.insertAdjacentHTML('beforeend', ART.defs); ['sora', 'juno', 'hana', 'pico', 'dash', 'han', 'cho', 'yuna', 'bori', 'lina'].forEach(n => Match.NAME.add(n)); /* 이름은 기계가 잘 못 알아들어 세지 않음 */
+  document.body.insertAdjacentHTML('beforeend', ART.defs); ['sora', 'juno', 'hana', 'pico', 'dash', 'han', 'cho', 'yuna', 'bori', 'lina', 'benny', 'jiho', 'yoon', 'nari', 'teo'].forEach(n => Match.NAME.add(n)); /* 이름은 기계가 잘 못 알아들어 세지 않음 */
   /* 소리: 수준마다 한 파일, 문장마다 [시작, 길이] */
   const A = {}, load = (l, k = id + '-' + l) => A[k] || (A[k] = (window.BV && BV[k] ? fetch('data:audio/mpeg;base64,' + BV[k]) : fetch(`v/${k}.mp3`)).then(r => { if (!r.ok) throw 0; return r.blob() }).then(b => { const a = new Audio(URL.createObjectURL(b)); a.preload = 'auto'; return new Promise((ok, no) => { a.oncanplaythrough = () => ok(a); a.onerror = no; a.load(); setTimeout(() => ok(a), 4000) }) }).catch(() => { A[k] = null; return null }));
   let cur = null; const hush = () => { tk++; if (cur) cur.pause(); document.querySelectorAll('.sn.on').forEach(e => e.classList.remove('on')); const b = $('[data-a=play]'); if (b) b.textContent = '듣기' };
