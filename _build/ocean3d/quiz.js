@@ -147,6 +147,6 @@ export function ask(sub, g, l) {
   if (sub === 'mix') sub = Math.random() < .5 ? 'sci' : 'math';
   const k = sub + g + l; used[k] = used[k] || [];
   if (sub === 'sci') { const L = SCI[g][l]; let c = L.map((_, i) => i).filter(i => !used[k].includes(i)); if (!c.length) { const z = used[k].at(-1); used[k] = []; c = L.map((_, i) => i).filter(i => i !== z) } const i = shuf(c)[0]; used[k].push(i); const [tp, q, a, w, sol] = L[i], ch = shuf([a, ...w]); return { sub, tp, ask: q, ch, ok: ch.indexOf(a), sol } }
-  for (let n = 0; n < 400; n++) { const [G, d] = shuf(mBank(g, l))[0], i = shuf(BANK[G][d - 1].map((_, i) => i))[0], id = d * 100 + i; if (used[k].includes(id) && n < 200) continue; const q = make(G, d, i); if (MINE.test(q.ask + q.sol + q.hint)) continue; used[k].push(id); if (used[k].length > 5) used[k].shift(); return { sub, ...q } }
+  for (let n = 0; n < 400; n++) { const [G, d] = shuf(mBank(g, l))[0], B = BANK[G][d - 1], th = Math.random() < .4, i = shuf(B.map((_, i) => i).filter(i => (B[i][0] === '생각하기') === th))[0], id = d * 100 + i; if (used[k].includes(id) && n < 200) continue; const q = make(G, d, i); if (MINE.test(q.ask + q.sol + q.hint)) continue; used[k].push(id); if (used[k].length > 5) used[k].shift(); return { sub, ...q } }
 }
 export const right = rightM;

@@ -11,14 +11,29 @@ def face(name, f, w, txt):
     ft = TTFont(f); ft['head'].modified = ft['head'].created; o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern', 'tnum', 'ccmp']; o.recalc_timestamp = False
     no = sorted(set(txt) - {chr(c) for c in ft.getBestCmap()}); no and print('  글꼴에 없는 글자', Path(f).name, ''.join(no))
     s = subset.Subsetter(o); s.populate(text=txt); s.subset(ft); ft.flavor = 'woff2'; b = io.BytesIO(); ft.save(b); return f"@font-face{{font-family:{name};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format('woff2')}}"
+def edu():
+    E = {}; g = None; std = {}
+    for l in rd(H.parent / 'changche/data/std2022.txt').splitlines():
+        x = re.match(r'\[(\S+?)\] (.+)', l)
+        if x: std.setdefault(x[1], x[2])
+    for l in rd(H / 'edu.txt').splitlines():
+        if l.startswith('## '): a = [x.strip() for x in l[3:].split(' | ')]; g = E[a[0]] = dict(sub=a[1], gr=a[2], what=a[3], act=[])
+        elif l.startswith('@ '): g['act'].append([x.strip() for x in (l[2:] + ' ').split(' | ')])
+        elif g and ':' in l: k, v = l.split(':', 1); g[k] = [(c, std[c]) for c in v.split()] if k == 'std' else v.strip()
+    return E
+EDU = edu()
+KID = {x[0].strip(): [y.strip() for y in x[1:]] for x in (l.split('|') for l in rd(H / 'kid.txt').splitlines()) if len(x) > 1 and not x[0].startswith('#')}
 def one(d):
     m = json.loads(rd(d / 'meta.json')); js = rd(H / 'kit.js') + rd(H / 'props.js') + (rd(H / 'zoo.js') if m.get('zoo') else '') + (rd(d / 'data.js') if (d / 'data.js').exists() else '') + (f"\nvar LEVELS={rd(d / 'levels.json')};\n" if (d / 'levels.json').exists() else '') + rd(d / 'game.js').replace('/*@MORE*/', (rd(d / 'more.js') if (d / 'more.js').exists() else '') + (rd(d / 'more2.js') if (d / 'more2.js').exists() else '') + (rd(d / 'more3.js') if (d / 'more3.js').exists() else '')); ui = rd(d / 'ui.html')
-    txt = ''.join(chr(c) for c in range(32, 127)) + '×÷−…·○□°²³' + ''.join(sorted(set(re.findall(r'[가-힣ㄱ-ㅎ①-⑩\u2010-\u2027\u3000-\u303f]', js + ui + json.dumps(m, ensure_ascii=False) + rd(H / 'page.html')))))
+    kid = '<ol class="kd">' + ''.join(f'<li>{x}</li>' for x in KID[m['dir']]) + '</ol>'; learn = kid + f'<a class="kt" href="../guide3d/index.html#{m["dir"]}" target="_blank" rel="noopener">선생님용 설명서</a>'
+    txt = ''.join(chr(c) for c in range(32, 127)) + '×÷−…·○□°²³' + ''.join(sorted(set(re.findall(r'[가-힣ㄱ-ㅎ①-⑩\u2010-\u2027\u3000-\u303f]', js + ui + json.dumps(m, ensure_ascii=False) + learn + rd(H / 'page.html')))))
     F = H / 'fonts'; fonts = face('P3T', F / m['font'], '400 900', txt) + face('P3B', F / m['body'][0], '400 600', txt) + face('P3B', F / m['body'][1], '700 900', txt)
-    rep = dict(TITLE=m['title'], DESC=m['desc'], FONTS=fonts, CSS=rd(H / 'kit.css') + rd(d / 'game.css'), LIST=m['list'], LISTN=m['listn'], UI=ui, HOW=''.join(f'<p><b>{a}</b> {b}</p>' for a, b in m['how']), JS=js)
+    rep = dict(TITLE=m['title'], DESC=m['desc'], FONTS=fonts, CSS=rd(H / 'kit.css') + rd(d / 'game.css'), LIST=m['list'], LISTN=m['listn'], UI=ui, HOW=learn, JS=js)
     s = re.sub(r'\{(' + '|'.join(rep) + r')\}', lambda x: rep[x[1]], rd(H / 'page.html')); out = ROOT / 'project' / m['dir'] / 'index.html'; out.parent.mkdir(exist_ok=True)
     if not out.exists() or rd(out) != s: out.write_text(s, encoding='utf-8')
     print(out.relative_to(ROOT), len(s) // 1024, 'KB')
 if __name__ == '__main__':
-    for d in sorted((H / 'games').iterdir()):
-        if (d / 'game.js').exists() and (len(sys.argv) < 2 or d.name in sys.argv[1:]): one(d)
+    import guide; guide.main(EDU)
+    from multiprocessing import Pool; import os
+    L = [d for d in sorted((H / 'games').iterdir()) if (d / 'game.js').exists() and (len(sys.argv) < 2 or d.name in sys.argv[1:])]
+    with Pool(max(1, min(len(L), os.cpu_count() or 1))) as p: p.map(one, L, 1)
