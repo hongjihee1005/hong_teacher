@@ -9,8 +9,10 @@ W = {   # 하늘 위, 하늘 아래, 땅 앞
     'f': ('#DCE3EA', '#F8F2EE', '#E1DFD1'),
 }
 def css():
-    o = '.hm-far,.hm-air{display:none!important}'
+    o = '.hm .hm-pic,.hm .hm-pan{background:none}.hm-far,.hm-air{display:none!important}'
     for k, (t, m, g) in W.items():
-        o += f'.hm[data-s="{k}"] .hm-pic{{background:linear-gradient({t},{m} var(--hz),{g})}}.hm[data-s="{k}"] .hm-sc::before{{display:none}}\n'
+        # 넓은 화면은 하늘과 땅이 오른쪽 글 자리까지 이어짐(흰 바탕이면 세로로 잘려 보임), 휴대폰은 그림 아래로 이어지다 흰색으로
+        o += f'@media(min-width:1180px){{.hm[data-s="{k}"]{{background:linear-gradient({t},{m} 72%,{g})}}}}@media(max-width:1179px){{.hm[data-s="{k}"] .hm-pic{{background:linear-gradient({t},{m} 74%,{g})}}.hm[data-s="{k}"] .hm-pan{{background:linear-gradient({g},#fff 130px)}}}}'
+        o += f'.hm[data-s="{k}"] .hm-sc::before{{display:none}}\n'
         o += f'.hm-ls [data-s="{k}"] i{{background:linear-gradient({t},{m} 70%,{g})}}\n'
     return o
