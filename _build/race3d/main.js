@@ -48,7 +48,7 @@
   }
   function nextQ() {
     S.i++; var q = S.qs[S.i]; $('qb').className = 'qb'; if (!q) { $('qb').hidden = true; $('bst').disabled = true; return }
-    $('qb').hidden = false; $('ask').innerHTML = (q.hard ? '<b>조금 어려운 문제</b> ' : '') + RQ.ask(q); $('q').innerHTML = RQ.html(q); fit($('q'));
+    $('qb').hidden = false; $('ask').innerHTML = (q.think ? '<b>생각하는 문제</b> ' : q.hard ? '<b>조금 어려운 문제</b> ' : '') + RQ.ask(q); $('q').innerHTML = RQ.html(q); fit($('q'));
     var lg = [0, 1, 2].some(function (k) { return RQ.optParts(q, k)[0].length > 7 }); $('an').innerHTML = [0, 1, 2].map(function (k) { return '<button type="button" data-l="' + (k - 1) + '"' + (lg ? ' class="lg"' : '') + ' aria-label="' + ['왼쪽', '가운데', '오른쪽'][k] + ' 문">' + RQ.optHtml(q, k) + '</button>' }).join('');
     S.asked = true; $('bst').disabled = false; lane(S.me.lane); S.gate = RW.gate(S.gs[S.i], [0, 1, 2].map(function (k) { return RQ.optParts(q, k) })); S.gate.scale.y = .01;
   }
