@@ -23,7 +23,7 @@ const one = w => w === 'a' || w === 'an' ? 'one' : w;
 export function hear(target, said, order) {
   const W = words(target), P = [], I = []; W.forEach((w, i) => base(w).flatMap(open).forEach(p => { P.push(p); I.push(i) }));
   const f = w => { const s = snd(w); return order ? one(s) : s }, H = base(said).flatMap(open), [r] = hit(P.map(f), H.map(f), (a, b) => a === b);
-  const w = W.map((t, i) => { const k = I.map((x, j) => x === i ? j : -1).filter(j => j >= 0), b = base(t); return { t, ok: k.length > 0 && k.every(j => r[j]), name: b.some(x => NAME.has(x)), key: k.some(j => KEY.has(P[j])), func: k.every(j => FUNC.has(P[j]) && !(order && KEY.has(P[j]))) } });
+  const w = W.map((t, i) => { const k = I.map((x, j) => x === i ? j : -1).filter(j => j >= 0), b = base(t); return { t, ok: k.length > 0 && k.every(j => r[j]), name: b.some(x => NAME.has(x.replace(/'s$/, ''))), key: k.some(j => KEY.has(P[j])), func: k.every(j => FUNC.has(P[j]) && !(order && KEY.has(P[j]))) } });
   const C = w.filter(x => !x.name), n = C.filter(x => x.ok).length, pct = Math.round(n / C.length * 100);
   /* 통과: 뜻을 정하는 낱말(수·색·yes/no·이름씨)은 모두, 나머지까지 합쳐 70% 이상(주문은 짧아서 세 낱말 가운데 둘). 정답이 yes인데 no라고 한 것은 위에서 걸러짐 */
   const no = H.includes('not') || H.includes('no'), tn = P.includes('not') || P.includes('no');
