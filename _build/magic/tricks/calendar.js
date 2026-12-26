@@ -1,19 +1,15 @@
-/* 달력 마술: 3×3 묶음 아홉 수의 합을 바로 맞히기 = 가운데 수 × 9 */
-window.TRICK = function (host, api) {
-  var start = 3, days = 31, pick = null;   // 1일이 수요일
-  host.innerHTML = '<p class="mj-say">달력에서 <b>가로 3칸 × 세로 3칸</b> 묶음을 하나 골라요(묶음의 왼쪽 위 칸을 눌러요). 마술사가 아홉 수의 합을 바로 맞혀요!</p><div class="mj-cal"></div><div class="mj-env"><span>🎩 마술사의 답</span><b class="mj-pred">?</b></div><div class="tl-row"><button type="button" class="tl-btn mj-chk" disabled>직접 더해서 확인하기</button></div><p class="tl-msg" aria-live="polite"></p>';
-  var cal = host.querySelector('.mj-cal'), msg = host.querySelector('.tl-msg');
-  function cell(r, c) { var d = r * 7 + c - start + 1; return d >= 1 && d <= days ? d : 0 }
-  function draw() {
-    var h = '일월화수목금토'.split('').map(function (d) { return '<b class="mj-dw">' + d + '</b>' }).join('');
-    for (var r = 0; r < 5; r++) for (var c = 0; c < 7; c++) { var d = cell(r, c), inP = pick && r >= pick[0] && r < pick[0] + 3 && c >= pick[1] && c < pick[1] + 3; h += '<button type="button" class="mj-day' + (inP ? ' mj-in3' : '') + (pick && r === pick[0] + 1 && c === pick[1] + 1 ? ' mj-mid' : '') + '" data-r="' + r + '" data-c="' + c + '"' + (d ? '' : ' disabled') + '>' + (d || '') + '</button>' }
-    cal.innerHTML = h;
-  }
-  cal.onclick = function (e) {
-    var b = e.target.closest('.mj-day'); if (!b) return; var r = +b.dataset.r, c = +b.dataset.c;
-    if (c > 4 || r > 2 || !cell(r, c) || !cell(r + 2, c + 2) || !cell(r, c + 2) || !cell(r + 2, c)) { msg.textContent = '3×3 묶음이 달력 안에 다 들어가게 왼쪽 위 칸을 골라 주세요.'; return }
-    pick = [r, c]; draw(); host.querySelector('.mj-pred').textContent = cell(r + 1, c + 1) * 9; host.querySelector('.mj-chk').disabled = false; msg.textContent = '정말일까요? 직접 더해 보세요!'; api.done();
+/* 달력 마술: 3×3 묶음 아홉 수의 합 = 가운데 수 × 9. 1일이 수요일인 31일 달 */
+window.TRICK = function (a) {
+  var at = 3, days = 31, end = false; a.guide('달력에서 아무 날이나 눌러요. 가로 3칸, 세로 3칸이 묶여요.');
+  function day(r, c) { var d = r * 7 + c - at + 1; return d >= 1 && d <= days ? d : 0 }
+  function ok(r, c) { return r >= 0 && c >= 0 && r < 3 && c < 5 && day(r, c) && day(r, c + 2) && day(r + 2, c) && day(r + 2, c + 2) }
+  var h = '일월화수목금토'.split('').map(function (d) { return '<i>' + d + '</i>' }).join(''), g; for (var r = 0; r < 5; r++) for (var c = 0; c < 7; c++) h += '<button type="button" data-r="' + r + '" data-c="' + c + '"' + (day(r, c) ? '' : ' disabled') + '>' + (day(r, c) || '') + '</button>';
+  g = a.el('<div class="cl">' + h + '</div>'); a.box.appendChild(g);
+  g.onclick = function (e) {
+    var b = e.target.closest('button'); if (!b || end) return; end = true; var R = +b.dataset.r, C = +b.dataset.c, best = null, y, x;
+    for (y = 0; y < 3; y++) for (x = 0; x < 5; x++) if (ok(y, x) && R >= y && R < y + 3 && C >= x && C < x + 3) { var q = Math.abs(y - R) + Math.abs(x - C); if (!best || q < best[0]) best = [q, y, x] }
+    if (!best) { end = false; a.msg('그 날은 아홉 칸으로 묶을 수 없어요. 다른 날을 눌러 보세요.'); return } a.msg(''); y = best[1]; x = best[2]; var s = 0;
+    g.querySelectorAll('button').forEach(function (k) { var i = +k.dataset.r, j = +k.dataset.c, on = i >= y && i < y + 3 && j >= x && j < x + 3; k.classList.toggle('in', on); if (on) s += day(i, j) });
+    a.wrote('마술사는 벌써 답을 써서 봉했어요!'); a.ask('아홉 수를 모두 더하면', '', s, function () { a.ready(s, '', '마술사는 어떻게 바로 알았을까요?') });
   };
-  host.querySelector('.mj-chk').onclick = function () { var a = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) a.push(cell(pick[0] + i, pick[1] + j)); msg.innerHTML = a.join(' + ') + ' = <b>' + a.reduce(function (x, y) { return x + y }, 0) + '</b> ✔'; msg.style.color = 'var(--ok)' };
-  draw();
 };
