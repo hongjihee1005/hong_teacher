@@ -5,11 +5,11 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[1]
 rd = lambda n: (H / n).read_text(encoding='utf-8'); b64 = lambda b: base64.b64encode(b).decode()
-page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('cast.js') + rd('art.js'), rd('app.js')
+page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('data2.js') + rd('cast.js') + rd('art.js') + rd('art2.js') + rd('art4.js') + rd('art3.js'), rd('app.js')
 # 영어 자료에 넣지 않는 말(영어 마을 심부름과 같은 목록) — 낱말·끝소리를 바꾼 말·이야기를 모두 봄
 import subprocess, sys; sys.path.insert(0, str(H.parent / 'town3d')); import ban
-said = json.loads(subprocess.run(['node', '-e', 'window={};' + rd('data.js') + ';console.log(JSON.stringify(window.LANES.flatMap(l=>l.houses.flatMap(h=>h.on.flatMap(o=>h.mx?[h.mx[0]+o+h.mx[1]]:h.alt.map(a=>o+a))).concat(l.story.map(s=>s.t)))))'], capture_output=True, text=True, check=True).stdout)
-no = [t for t in said if ban.bad(t)]
+said = json.loads(subprocess.run(['node', '-e', 'globalThis.window=globalThis;' + rd('data.js') + rd('data2.js') + ';const AR=(p,n)=>n?p.flatMap((x,i)=>AR(p.filter((_,j)=>j!=i),n-1).map(y=>x+y)):[""];console.log(JSON.stringify(window.LANES.flatMap(l=>l.houses.flatMap(h=>h.pt?h.on.flatMap(w=>AR(h.pt[w].concat(h.dx.filter(g=>!h.pt[w].includes(g))),h.pt[w].length)):h.on.flatMap(o=>h.mx?[h.mx[0]+o+h.mx[1]]:h.alt.map(a=>o+a))).concat(l.story.map(s=>s.t)))))'], capture_output=True, text=True, check=True).stdout)
+no = sorted({t for t in said if ban.bad(t)})
 if no: sys.exit(f'넣지 않는 말: {no}')
 voice = {p.stem: b64(p.read_bytes()) for p in sorted((H / 'voice').glob('*.mp3'))}
 for f in ('pap',): voice.pop(f, None)
