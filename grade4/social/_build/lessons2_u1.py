@@ -542,3 +542,4 @@ L('15~16', '생각 그물과 교실 놀이', '단원에서 공부한 내용으�
 # 우리 지역 고르기: 조사할 때 쓸 지역 누리집을 이어 줌(고르지 않아도 수업할 수 있음)
 from regput import attach, sites
 attach(LESSONS['u1-l1112'], sites('주민 참여, 의회, 우리 지역 소식 찾아보기'), opt=True)
+attach(LESSONS['u1-l10'], sites('우리 지역에서 의견을 내는 방법 찾아보기'), opt=True)

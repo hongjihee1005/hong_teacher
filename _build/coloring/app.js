@@ -14,40 +14,36 @@
   L.sort(function (a, b) { return a.n - b.n || a.i - b.i });
   L.forEach(function (x, k) { x.no = k + 1; x.id = 'd' + x.i });
 
+  var LV = [['쉬움', '칸이 적고 큼직해요'], ['보통', '칸이 조금 많아졌어요'], ['도전', '칸이 가장 많고 정교해요']], lv = 0;
+  function used(x) { var f = st[G][x.id]; return f ? Object.keys(f).length : 0 }
   function list() {
-    var done = 0;
-    var LV = [['쉬움', '칸이 적고 큼직한 도안'], ['보통', '칸이 조금 많아진 도안'], ['도전', '칸이 가장 많고 정교한 도안']], h = '';
-    L.forEach(function (x, k) {
-      if (k % 30 === 0) { var b = k / 30; h += (k ? '</div>' : '') + '<h3 class="cl-lv">' + LV[b][0] + ' <small>' + (k + 1) + '~' + (k + 30) + '번 · ' + LV[b][1] + '</small></h3><div class="cl-list">' }
-      var f = st[G][x.id], c = f ? Object.keys(f).length : 0; if (c) done++;
-      h += '<button type="button" class="cl-d' + (c ? ' go' : '') + '" data-k="' + k + '"><span class="cl-th" data-t="' + k + '"></span><b>' + x.no + '. ' + CD.title(x.s) + '</b><small>' + (c ? '색칠 중 · ' : '') + '칸 ' + x.n + '개</small></button>';
-    });
-    $('clList').innerHTML = h + '</div>';
-    $('clProg').textContent = '색칠한 도안 ' + done + ' / ' + L.length;
-    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { thumb(e.target); io.unobserve(e.target) } })
-    }, { rootMargin: '300px' }) : null;
-    document.querySelectorAll('.cl-th').forEach(function (t) { if (io) io.observe(t); else thumb(t) });
+    BK.levels($('clLv'), LV.map(function (l, b) { return [l[0], b * 30 + 1, b * 30 + 30, L.slice(b * 30, b * 30 + 30).filter(used).length] }), lv, function (i) { lv = i; list() });
+    $('clList').innerHTML = L.slice(lv * 30, lv * 30 + 30).map(function (x) {
+      var c = used(x), k = x.no - 1;
+      return '<button type="button" class="cl-d' + (c ? ' go' : '') + '" data-k="' + k + '" aria-label="' + x.no + '번 ' + CD.title(x.s) + ', 칸 ' + x.n + '개' + (c ? ', 색칠 중' : '') + '"><span class="cl-th" data-t="' + k + '"></span><b><i>' + x.no + '</i><span>' + (c ? '색칠 중' : CD.title(x.s)) + '</span></b></button>';
+    }).join('');
+    BK.lazy(document.querySelectorAll('.cl-th'), thumb);
   }
   function thumb(t) { var x = L[+t.dataset.t]; t.innerHTML = CD.svg(x.s, st[G][x.id], SW * 1.4).html }
 
   var cur = -1, fills = {}, hist = [], col = PAL[0][1];
   var pal = $('clPal');
-  pal.innerHTML = PAL.map(function (p, i) { return '<button type="button" role="radio" aria-checked="' + (i ? 'false' : 'true') + '" aria-label="' + p[0] + '" data-c="' + p[1] + '" data-n="' + p[0] + '" style="background:' + p[1] + '"></button>' }).join('') +
-    '<button type="button" role="radio" aria-checked="false" class="er" data-c="#ffffff" data-n="지우개" aria-label="지우개(흰색)">지우개</button>';
-  function pick(b) { pal.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false') }); col = b.dataset.c; $('clSw').style.background = col; $('clName').textContent = b.dataset.n }
-  pick(pal.firstChild);
+  var PH = PAL.map(function (p, i) { return '<button type="button" role="radio" aria-checked="' + (i ? 'false' : 'true') + '" aria-label="' + p[0] + '" data-c="' + p[1] + '" data-n="' + p[0] + '" style="--c:' + p[1] + '"></button>' }).join('') +
+    '<button type="button" role="radio" aria-checked="false" class="er" data-c="#ffffff" data-n="지우개" aria-label="지우개"></button>', PB = PH.split(/(?=<button)/);
+  pal.innerHTML = '<div>' + PB.slice(0, 12).join('') + '</div><div>' + PB.slice(12).join('') + '</div>';
+  function pick(b) { pal.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false') }); col = b.dataset.c; $('clName').textContent = b.dataset.n }
+  pick(pal.querySelector('button'));
   pal.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b) });
 
-  function open(k) {
-    cur = k; var x = L[k]; fills = Object.assign({}, st[G][x.id] || {}); hist = [];
-    $('clTitle').textContent = G + '학년 · ' + x.no + '. ' + CD.title(x.s) + ' (' + ['쉬움', '보통', '도전'][Math.floor(k / 30)] + ')';
+  function open(k, push) {
+    cur = k; lv = Math.floor(k / 30); var x = L[k]; fills = Object.assign({}, st[G][x.id] || {}); hist = [];
+    $('bkNo').textContent = x.no + '번'; $('bkLv').textContent = CD.title(x.s) + ', ' + G + '학년 ' + LV[lv][0];
     $('clArt').innerHTML = CD.svg(x.s, fills, SW).html;
-    $('clPrev').disabled = k === 0; $('clNext').disabled = k === L.length - 1;
-    $('clPick').hidden = true; $('clPlay').hidden = false; say('');
-    history.replaceState(null, '', '#' + x.no); window.scrollTo(0, 0);
+    $('bkPrev').disabled = k === 0; $('bkNext').disabled = k === L.length - 1;
+    $('clPick').hidden = true; $('clPlay').hidden = false; BK.view('play'); say('색연필을 고르고 칸을 눌러요.');
+    if (location.hash !== '#' + x.no) history[push ? 'pushState' : 'replaceState'](null, '', '#' + x.no); window.scrollTo(0, 0);
   }
-  function close() { cur = -1; $('clPlay').hidden = true; $('clPick').hidden = false; list(); history.replaceState(null, '', location.pathname + location.search) }
+  function close() { cur = -1; $('clPlay').hidden = true; $('clPick').hidden = false; BK.view('pick'); list(); history.replaceState(null, '', location.pathname + location.search) }
   function persist() { var id = L[cur].id; if (Object.keys(fills).length) st[G][id] = fills; else delete st[G][id]; save() }
   $('clArt').addEventListener('click', function (e) {
     var p = e.target.closest('.cl-r'); if (!p) return;
@@ -56,6 +52,7 @@
     hist.push([k, fills[k]]);
     if (nw === '#ffffff') delete fills[k]; else fills[k] = nw;
     p.setAttribute('fill', fills[k] || '#fff'); persist();
+    var c = Object.keys(fills).length; say(c >= L[cur].n ? '모든 칸을 칠했어요. 그림을 저장해 볼까요?' : L[cur].n + '칸 가운데 ' + c + '칸 칠했어요.');
   });
   $('clUndo').onclick = function () {
     var h = hist.pop(); if (!h) { say('더 되돌릴 것이 없어요.'); return }
@@ -63,8 +60,7 @@
     var p = $('clArt').querySelector('[data-k="' + h[0] + '"]'); if (p) p.setAttribute('fill', fills[h[0]] || '#fff'); persist();
   };
   $('clClear').onclick = function () {
-    if (!confirm('칠한 색을 모두 지우고 처음부터 할까요?')) return;
-    fills = {}; hist = []; persist(); $('clArt').innerHTML = CD.svg(L[cur].s, fills, SW).html;
+    BK.ask('칠한 색을 모두 지우고 처음부터 할까요?', '모두 지우기', function () { fills = {}; hist = []; persist(); $('clArt').innerHTML = CD.svg(L[cur].s, fills, SW).html });
   };
   $('clSave').onclick = function () {
     var x = L[cur], s = CD.svg(x.s, fills, SW).html.replace('<svg class="cl-svg"', '<svg width="1200" height="1200"');
@@ -86,21 +82,17 @@
     $('clSheet').innerHTML = '<p>' + G + '학년 컬러링 ' + x.no + '. ' + CD.title(x.s) + ' &nbsp; 이름: ____________</p>' + CD.svg(x.s, null, Math.max(SW, 1.2)).html;
     setTimeout(function () { window.print() }, 50);
   };
-  $('clPrev').onclick = function () { if (cur > 0) open(cur - 1) };
-  $('clNext').onclick = function () { if (cur < L.length - 1) open(cur + 1) };
-  $('clBack').onclick = close;
-  $('clList').addEventListener('click', function (e) { var b = e.target.closest('.cl-d'); if (b) open(+b.dataset.k) });
+  $('bkPrev').onclick = function () { if (cur > 0) open(cur - 1) };
+  $('bkNext').onclick = function () { if (cur < L.length - 1) open(cur + 1) };
+  $('bkBack').onclick = close;
+  $('clList').addEventListener('click', function (e) { var b = e.target.closest('.cl-d'); if (b) open(+b.dataset.k, 1) });
   document.addEventListener('keydown', function (e) {
-    if (cur < 0) return;
+    if (cur < 0 || BK.asking()) return;
     if (e.key === 'Escape') close();
     else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); $('clUndo').click() }
   });
   function say(t) { $('clMsg').textContent = t }
   list();
-  function fromHash() { var h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= L.length && h - 1 !== cur) open(h - 1) }
-  window.addEventListener('hashchange', fromHash); fromHash();
-})();
-(function () {
-  var h = location.hostname, ok = location.protocol === 'file:' || /github\.io$/.test(h) || /^localhost$/.test(h) || h === '127.0.0.1';
-  if (ok) document.querySelectorAll('.tolist').forEach(function (e) { e.classList.add('on') });
+  function fromHash() { var h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= L.length) { if (h - 1 !== cur) open(h - 1) } else if (cur >= 0) close() }
+  window.addEventListener('popstate', fromHash); window.addEventListener('hashchange', fromHash); fromHash();
 })();
