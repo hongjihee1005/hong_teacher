@@ -41,7 +41,7 @@ def apply(f):
     if keeps(f, s): j = s.rfind('</body>'); s = s[:j] + KEEP + s[j:]
     s = re.sub(r'<!--hj-crn-->.*?<!--/hj-crn-->', '', s, flags=re.S)
     rel = f.relative_to(ROOT).as_posix()
-    if not rel.startswith('grade') and '/*CRN*/' not in s and (re.search(r'만든\s사람', s) or 'class="hj-top"' in s and '<footer' not in s or re.search(r'id="menu" class="menu"|class="menu" id="menu"', s)) and 'copyright.html' not in s and 'http-equiv="refresh"' not in s and '</body>' in s and not (rel.startswith(('_', '.git')) or '/_' in rel): j = s.rfind('</body>'); s = s[:j] + CRN + s[j:]
+    if not rel.startswith(('grade', 'project/changche/play/')) and '/*CRN*/' not in s and (re.search(r'만든\s사람', s) or 'class="hj-top"' in s and '<footer' not in s or re.search(r'id="menu" class="menu"|class="menu" id="menu"', s)) and 'copyright.html' not in s and 'http-equiv="refresh"' not in s and '</body>' in s and not (rel.startswith(('_', '.git')) or '/_' in rel): j = s.rfind('</body>'); s = s[:j] + CRN + s[j:]
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 if __name__ == '__main__':
