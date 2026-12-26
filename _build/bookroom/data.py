@@ -1,4 +1,4 @@
-"""책마다 글(<책>.txt)·문제(quiz_<책>.txt), 함께 쓰는 낱말 뜻(words.txt)을 읽고 점검해 책 자료로 바꿈. 책을 더하면 BOOKS에 한 줄(차례 = 책장 차례)"""
+"""책마다 글(<책>.txt)·문제(quiz_<책>.txt), 함께 쓰는 낱말 뜻(words.txt)을 읽고 점검해 책 자료로 바꿈. 책을 더하면 BOOKS에 한 줄(차례 = 책장 차례, 세 권씩 한 줄)"""
 import re, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H.parent / 'town3d')); from ban import stop
@@ -8,7 +8,10 @@ wl = lambda s: [w.strip("'").lower() for w in re.findall(r"[A-Za-z']+", s.replac
 BOOKS = {
     'umbrella': ('An Umbrella for Anyone', '누구나 쓰는 우산', '비 오는 정류장에서 시작된 이야기', {1: (1, .82), 2: (1, .85), 3: (1, .9), 4: (4, .94), 5: (4, .97), 6: (8, .98)}),
     'berry': ('The Strawberry Mystery', '사라진 딸기', '옥상 텃밭의 작은 추리 이야기', {1: (1, .82), 2: (1, .85), 3: (1, .9), 4: (3, .94), 5: (3, .97), 6: (5, .98)}),
-    'robot': ('The Slowest Robot in Town', '우리 동네에서 가장 느린 로봇', '늘 늦는 배달 로봇 피코 이야기', {1: (0, .82), 2: (0, .85), 3: (0, .9), 4: (8, .94), 5: (8, .97), 6: (2, .98)}),
+    'robot': ('The Slowest Robot in Town', '우리 동네에서 가장 느린 로봇', '늘 늦는 로봇 피코', {1: (0, .82), 2: (0, .85), 3: (0, .9), 4: (8, .94), 5: (8, .97), 6: (2, .98)}),
+    'sound': ('The Sound Collector', '소리를 모으는 아이', '할머니의 빗소리 찾기', {1: (2, .82), 2: (2, .85), 3: (2, .9), 4: (1, .94), 5: (1, .97), 6: (4, .98)}),
+    'moon': ('The Moon Is Not for Sale', '달은 팔지 않아요', '달을 파는 사람과 보리', {1: (6, .82), 2: (6, .85), 3: (6, .9), 4: (9, .94), 5: (9, .97), 6: (7, .98)}),
+    'word': ('Two Words a Day', '하루에 두 낱말', '말이 다른 짝꿍 이야기', {1: (3, .82), 2: (3, .85), 3: (3, .9), 4: (5, .94), 5: (5, .97), 6: (8, .98)}),
 }
 qt = lambda e: re.sub(r'(^|[\s(])"', r'\1“', e.strip()).replace('"', '”').replace("'", '’')
 def text(bk):
