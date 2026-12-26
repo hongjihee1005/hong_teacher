@@ -12,12 +12,12 @@ CSS = f'''
 {Q}h2.hj-gold{{display:none!important}}
 {Q}.am{{margin:0 0 20px;color:#17213A;font-size:17px}}
 {Q}.am table{{width:100%;border-collapse:collapse;table-layout:fixed;border:0;background:none}}{Q}.am :is(th,td){{padding:0;border:0;border-bottom:1px solid #CBD3DD;background:none;text-align:left;vertical-align:middle}}
-{Q}.am col:first-child{{width:8.6em}}{Q}.am col.g1{{width:15.5%}}{Q}.am col.g2{{width:17%}}{Q}.am col.g3{{width:22.5%}}{Q}.am col.g4{{width:12.5%}}{Q}.am col.g5{{width:17%}}
+{Q}.am col:first-child{{width:8.6em}}{Q}.am col.g1{{width:13.5%}}{Q}.am col.g2{{width:15.5%}}{Q}.am col.g3{{width:20%}}{Q}.am col.g4{{width:11.5%}}{Q}.am col.g5{{width:15.5%}}
 {Q}.am thead th{{padding:0 4px 8px;border-bottom:2px solid #17213A}}
 {Q}.am a{{color:inherit;text-decoration:none}}{Q}.am thead a{{font-size:18px;font-weight:750;letter-spacing:-.03em}}{Q}.am :is(thead,tbody th) a:hover{{text-decoration:underline;text-underline-offset:5px}}
 {Q}.am tbody th a{{display:block;padding:7px 0;font-size:18.5px;font-weight:800;letter-spacing:-.04em;color:var(--c)}}
 {Q}.am td>div{{display:flex;flex-wrap:wrap;padding:2px 0}}
-{Q}.am td a{{display:grid;place-items:center;min-width:26px;height:36px;border-radius:7px;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}}{Q}.am td a:is(:hover,:focus-visible){{background:var(--c);color:#fff}}{Q}.am td a.ok{{color:#13784A;font-weight:850;box-shadow:inset 0 -3px 0 #2FA36B}}{Q}.am td a.ok:hover{{color:#fff}}
+{Q}.am td a{{display:grid;place-items:center;min-width:24px;height:36px;border-radius:7px;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}}{Q}.am td a:is(:hover,:focus-visible){{background:var(--c);color:#fff}}{Q}.am td a.ok{{color:#13784A;font-weight:850;box-shadow:inset 0 -3px 0 #2FA36B}}{Q}.am td a.ok:hover{{color:#fff}}
 {Q}.am-b{{display:flex;align-items:center;gap:0 34px;min-height:64px;padding:12px 0 0;font-size:17px}}{Q}.am-b p{{flex:1;margin:0;min-width:0;color:#46536A}}{Q}.am-b p b{{color:#17213A;font-weight:800}}
 {Q}.am-b>a{{padding:13px 24px;border-radius:12px;background:#B4530B;color:#fff;font-size:18px;font-weight:800;white-space:nowrap}}{Q}.am-b>a:hover{{background:#944306}}
 @media (max-width:900px){{{Q}.am table,{Q}.am tbody,{Q}.am tr,{Q}.am td,{Q}.am tbody th{{display:block;width:auto}}{Q}.am thead tr{{display:flex;flex-wrap:wrap;gap:0 18px}}{Q}.am thead th{{border:0}}{Q}.am tbody tr{{border-bottom:1px solid #CBD3DD;padding:4px 0 8px}}{Q}.am :is(tbody th,td){{border:0}}{Q}.am tbody th a{{padding:6px 0 2px}}{Q}.am td:empty{{display:none}}{Q}.am td>div{{padding:0}}{Q}.am td>div::before{{content:attr(data-g);flex:none;width:3.4em;align-self:center;color:#46536A;font-size:15.5px}}{Q}.am-b{{flex-direction:column;align-items:stretch;gap:12px;text-align:center}}}}
