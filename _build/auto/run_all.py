@@ -41,7 +41,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
      [('grade3/science/_build_hong', ['build.py'])]),  # 3-1 목록(index.html)은 손본 HTML이라 index_build.py는 돌리지 않음
     ('사회 3학년', ('grade3/social/_build/', 'grade4/social/_build/', 'grade5/social/_build/props.js', 'grade6/social/_build/props.js', '_build/changche/art/', '_build/subjbook/props'), ['grade3/social/sem1/u[12]-l*.html', 'grade3/social/sem2/u[12]-l*.html'],
      [('grade3/social/_build', ['build.py'])]),
-    ('사회 4학년', ('grade4/social/_build/', 'grade5/social/_build/props.js', 'grade6/social/_build/props.js', 'grade3/social/_build/props', '_build/changche/art/', '_build/subjbook/props'), ['grade4/social/sem2/*.html'],
+    ('사회 4학년', ('grade4/social/_build/', 'grade5/social/_build/props.js', 'grade6/social/_build/props.js', 'grade3/social/_build/', '_build/changche/art/', '_build/subjbook/props'), ['grade4/social/sem2/*.html'],
      [('grade4/social/_build', ['build.py']), ('grade4/social/_build', ['index_build.py'])]),
     ('사회 5학년', ('grade5/social/_build/', 'grade4/social/_build/', 'grade6/social/_build/props.js', 'grade3/social/_build/props', '_build/changche/art/', '_build/subjbook/props'), ['grade5/social/sem2/*.html'],
      [('grade5/social/_build', ['build.py']), ('grade5/social/_build', ['index_build.py'])]),

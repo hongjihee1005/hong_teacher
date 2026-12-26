@@ -39,8 +39,9 @@ def act(p, L):
 def check(k, L):
     bad = []
     for r, v in L.get('regions', {}).items():          # 지역마다 그림과 답 상자
-        if {i['k'] for i in v['items']} != {b['k'] for b in L['act1']['bins']}: bad.append('지역 카드 ' + r)
-    pk = set(L.get('pics', {})) | set(L.get('photos', {})); used = {i['p'] for v in L.get('regions', {}).values() for i in v['items']} | {x[c][0] for v in L.get('regions', {}).values() for x in v.get('book', {}).get('topics', []) for c in 'ow'}; A1 = L['act1']; P = A1.get('problems', []) + L['act2']['problems']
+        if v.get('items') and {i['k'] for i in v['items']} != {b['k'] for b in L['act1']['bins']}: bad.append('지역 카드 ' + r)
+        for a, i, x in v.get('set', []): bad += [r + ' ' + e for e in act({**L[a]['problems'][i], **x}, L)]
+    pk = set(L.get('pics', {})) | set(L.get('photos', {})); used = {i['p'] for v in L.get('regions', {}).values() for i in v.get('items', []) if i.get('p')} | {y for v in L.get('regions', {}).values() for a, i, x in v.get('set', []) for y in [x.get('ph'), x.get('sc')] + [w[2] for w in x.get('rows', []) if len(w) > 2] if y} | {x[c][0] for v in L.get('regions', {}).values() for x in v.get('book', {}).get('topics', []) for c in 'ow'}; A1 = L['act1']; P = A1.get('problems', []) + L['act2']['problems']
     for c in L['intro']['cards'] + L['explore']['cards'] + A1.get('items', []):
         if c.get('p'): used.add(c['p'])
     for p in P: used |= {x for x in [p.get('ph'), p.get('sc')] + [r[2] for r in p.get('rows', []) if p.get('kind') == 'match' and len(r) > 2] + [t.get('p') for t in p.get('steps', [])] if x}
@@ -73,7 +74,9 @@ def pack(C, old):
         C['zip'][r] = was[r] if same else base64.b64encode(zlib.compress(raw, 9)).decode()
 
 def main(a, FILES=FILES, OUT=D, more=None):          # 3·5·6학년도 이 틀을 함께 씀. more(학기, 키, L)는 차시에 더 넣을 것(3학년 자료실 단추). a에 파일 이름을 넣으면 그 파일만
-    rd = lambda f: open(D + '/' + f, encoding='utf-8').read(); tpl = rd('tpl.html').replace('/*@CSS@*/', rd('act.css')).replace('/*@ACT@*/', rd('act.js') + '/*@REGION@*/'); only = [x for x in a if x != 'check' and x not in FILES]; FILES = [f for f in FILES if f in a] or FILES; PJ = OUT + '/photos.json'; PJ = json.load(open(PJ, encoding='utf-8')) if os.path.exists(PJ) else {}
+    rd = lambda f: open(D + '/' + f, encoding='utf-8').read(); tpl = rd('tpl.html').replace('/*@CSS@*/', rd('act.css')).replace('/*@ACT@*/', rd('act.js') + '/*@REGION@*/'); only = [x for x in a if x != 'check' and x not in FILES]; FILES = [f for f in FILES if f in a] or FILES; PD = {}          # 사진 이름 → (정보, 파일). 그 학년 것이 먼저, 없으면 3학년 것
+    for d in (D + '/../../../grade3/social/_build', OUT):
+        if os.path.exists(d + '/photos.json'): PD.update({n: (x, f'{d}/photo/{n}.jpg') for n, x in json.load(open(d + '/photos.json', encoding='utf-8')).items()})
     for f in FILES:
         sem = re.match(r'lessons(\d)_', f).group(1)
         for k, L in importlib.import_module(f).LESSONS.items():
@@ -84,9 +87,11 @@ def main(a, FILES=FILES, OUT=D, more=None):          # 3·5·6학년도 이 틀�
             C = {x: L[x] for x in ('explore', 'links', 'title', 'sub', 'goal', 'plan', 'intro', 'act1', 'act2', 'summary', 'quiz', 'final', 'notes')}
             C['photos'] = {n: {'name': pics[n][0], 'data': 'data:image/svg+xml;base64,' + base64.b64encode(svg[n].encode()).decode()} for n in pics}
             for n, i in L.get('photos', {}).items():          # 실제 사진: photos.json의 이름, 파일은 photo/. 출처는 화면(표지·크게 보기)에 저절로 나옴
-                C['photos'][n] = {**PJ[i], 'data': 'data:image/jpeg;base64,' + base64.b64encode(open(f'{OUT}/photo/{i}.jpg', 'rb').read()).decode()}
+                C['photos'][n] = {**PD[i][0], 'data': 'data:image/jpeg;base64,' + base64.b64encode(open(PD[i][1], 'rb').read()).decode()}
             out = os.path.normpath(f'{OUT}/../sem{sem}/{k}.html')
-            if L.get('regions'): C['regions'] = dict(L['regions']); pack(C, out)
+            if L.get('regions'):
+                C['regions'] = dict(L['regions']); C.update({x: L[x] for x in ('regOpt', 'bookUrl') if L.get(x)})
+                if any(n.startswith('busan_') for n in C['photos']): pack(C, out)          # 지역 그림이 있을 때만 눌러 담음
             js = json.dumps(C, ensure_ascii=False).replace('</', '<\\/')
             s = tpl.replace('/*@REGION@*/', rd('region.js') if L.get('regions') else '').replace('@TITLE@', L['title']).replace('@SUB@', L['sub']).replace('@GOAL@', L['goal']).replace('/*@C@*/', js).replace('@ENGINE@ ', '').replace('@TOPIC@', more(sem, k) if more else '')
             os.makedirs(os.path.dirname(out), exist_ok=True)
