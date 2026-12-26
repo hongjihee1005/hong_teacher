@@ -31,7 +31,7 @@ def main(out):
     for g in G:
         src = ROOT / g['p']; o = out / g['p']; o.parent.mkdir(parents=True, exist_ok=True); s = src.read_text('utf-8')
         m = re.search(r'<head[^>]*>', s); assert m, g['p']
-        o.write_text(s[:m.end()] + '<script>' + shim.replace('@PATH@', g['p']) + '</script>' + s[m.end():], 'utf-8')
+        o.write_text(s[:m.end()] + '<script>' + (shim if 'guide3d/index.html' in s else re.sub(r'(?m)^ var gm=.*\n', '', shim)).replace('@PATH@', g['p']) + '</script>' + s[m.end():], 'utf-8')
         if src.name == 'index.html':
             for f in src.parent.iterdir():
                 if f.is_dir(): shutil.copytree(f, o.parent / f.name, dirs_exist_ok=True)   # 목소리 v/ 따위
