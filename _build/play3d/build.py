@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""3D 놀이 스물여덟 가지(2026-12-25 선생님 요청) → project/<폴더>/index.html
-공용 틀 kit.js(3D 장면·카메라·누르기·소리·저장)·kit.css·page.html + 게임마다 games/<이름>/(meta.json · ui.html 화면 조각 · game.css · game.js, 있으면 data.js · 더한 활동 more.js는 game.js의 /*@MORE*/ 자리에).
+"""3D 놀이 서른 가지(2026-12-25 선생님 요청) → project/<폴더>/index.html
+공용 틀 kit.js(3D 장면·카메라·누르기·소리·저장)·kit.css·page.html + 게임마다 games/<이름>/(meta.json · ui.html 화면 조각 · game.css · game.js, 있으면 data.js · 학생 안내 kid.txt · 설명서 edu.txt(guide.py가 project/guide3d/) · 더한 활동 more.js는 game.js의 /*@MORE*/ 자리에).
 글꼴은 fonts/(모두 SIL OFL — 이름은 fonts/README.txt)에서 쓰는 글자만 잘라 넣음(fonttools·brotli 필요).
     python3 -B _build/play3d/build.py [이름…]"""
 import base64, io, json, re, sys
