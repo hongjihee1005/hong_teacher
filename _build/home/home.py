@@ -7,16 +7,31 @@ HERE = pathlib.Path(__file__).resolve().parent
 TINT = {1: ('#FDEAE3', '#B2472B'), 2: ('#FFF3D2', '#8F6100'), 3: ('#EAF5E1', '#3F7426'), 4: ('#E0F1FA', '#1F6590'), 5: ('#EFE8FB', '#6A48B4'), 6: ('#DFF2EE', '#17705F')}
 SUB = {'korean': '국어', 'math': '수학', 'social': '사회', 'science': '과학'}
 def links(h, cls): return re.findall(r'<a class="' + cls + r'"[^>]*?href="([^"]+)"([^>]*)>(.*?)</a>', h, re.S)
+def units(u):
+    """그 학기 목록 쪽에서 단원 이름을 차례대로 읽음(지어내지 않음)"""
+    f = HERE.parents[1] / u
+    if not f.exists(): return []
+    t = f.read_text(encoding='utf-8'); t = t[t.find('<!--/hj-hero-->'):t.rfind('<footer')]; t = re.sub(r'<(style|script|svg)\b.*?</\1>', '', t, flags=re.S); d = {}
+    for n, x in re.findall(r'>\s*[^\w<]*(\d)단원\s*[·.:]?\s*([^<]{1,40}?)\s*<', t):
+        if '차시' not in x and x.strip(): d.setdefault(n, x.strip())
+    return [d[k] for k in sorted(d)]
+SKIP = ('네이버', '맞춤법 검사기', '3D 체험관', '교과 책')   # 첫 화면에는 배움과 바로 이어지는 것 세 가지만. 나머지는 과목방과 학년 쪽에
 def panel(g, gd):
     rows = ''
     for k, b in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
-        head = re.search(r'<a class="hd-head hd2-h" href="([^"]+)"', b)[1]; sem = ''
+        head = re.search(r'<a class="hd-head hd2-h" href="([^"]+)"', b)[1]; sem = ''; un = {}
         for v, c in re.findall(r'<div class="hd2-c" data-v="([^"]+)">(.*?)</div></div>', b, re.S):
             a = links(c, 'hd-sem')
-            if a: sem += f'<span class="hm-sem"><i>{v}</i>' + ''.join(f'<a href="{u}">{t}</a>' for u, _, t in a) + '</span>'
-        ext = ''.join(f'<a href="{u}"{x.replace("title=", "data-t=")}>{t}</a>' for u, x, t in links(b, 'hd-gl'))
-        rows += f'<div class="hm-r" data-k="{k}"><a class="hm-s" href="{head}">{SUB[k]}</a><div>{sem and f"<p>{sem}</p>"}<p class="hm-x">{ext}</p></div></div>'
+            if a: sem += f'<span class="hm-sem"><i>' + v.replace(' 버전', '') + '</i>' + ''.join(f'<a href="{u}" data-m="{t[0]}">{t}</a>' for u, _, t in a) + '</span>'
+            if v == '교과서':
+                for u, _, t in a: un[t[0]] = (u, units(u))
+        ut = ''.join(f'<p class="hm-u" data-m="{m}"><a href="{u}"><b>{m}학기 단원</b> {", ".join(x.replace(", ", "·") for x in L)}</a></p>' for m, (u, L) in un.items() if L)
+        al = links(b, 'hd-gl'); ex = [(u, x, t) for u, x, t in al if not t.startswith(SKIP)] if ut else [q for q in al if not q[2].startswith('네이버')]
+        ext = ''.join(f'<a href="{u}">{t}</a>' for u, x, t in ex[:3 if ut else 5]) + f'<a class="hm-mo" href="{head}">모두 보기</a>'
+        rows += f'<div class="hm-r" data-k="{k}"><a class="hm-s" href="{head}"><img src="img/home/i{g}-{k}.webp" width="300" height="220" alt="" loading="{"eager" if g == 3 else "lazy"}">{SUB[k]}</a><div>{sem and f"<p>{sem}</p>"}{ut}<p class="hm-x">{ext}</p></div></div>'
     more = ''.join(f'<a href="{u}">{re.sub(r"^[1-6]학년 ", "", n)}</a>' for u, n in re.findall(r'<a class="hd-ext hd-wide" href="([^"]+)">.*?<span class="hd-wnm">(.*?)</span>', gd, re.S))
+    if g < 3:
+        rows += f'<div class="hm-r"><a class="hm-s" href="common/study/g{g}.html"><img src="img/home/i{g}-daily.webp" width="300" height="220" alt="" loading="lazy">날마다</a><div><p class="hm-x">{more}</p></div></div>'; more = ''
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업"{"" if g == 3 else " hidden"}><p class="hm-no"><b>{g}</b>학년 교실</p>{rows}'
             f'<div class="hm-ft"><p class="hm-x">{more}</p><a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></div></section>')
 SCH = [('a', '색 블록 학교'), ('b', '벽돌 학교'), ('c', '국제학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
@@ -54,7 +69,8 @@ def block(gdir, page):
         for lab, h in parts:
             a = ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"((?: target="_blank" rel="noopener")?)>.*?<span class="nm">(.*?)</span></a>', h, re.S))
             gr += f'<p>{lab and f"<i>{lab}</i>"}{a}</p>'
-        al += f'<section class="hm-d{" hj-tonly" if "hj-tonly" in cls else ""}"><h2 class="sec-h">{nm}</h2><a class="hm-dl" href="{url}">{"오늘의 업무 열기" if nm == "업무" else nm + " 열기"}</a>{gr}</section>'
+        pic = {'기초 학습': 'common/img/study', '교육 프로그램': 'common/img/play3d', '교실 도구': 'class/img/timer', '쉬는 시간': 'class/img/puzzle', '업무': 'class/img/work'}[nm]
+        al += f'<section class="hm-d{" hj-tonly" if "hj-tonly" in cls else ""}"><a class="hm-dp" href="{url}" tabindex="-1" aria-hidden="true"><img src="{pic}.webp" alt="" loading="lazy"></a><h2 class="sec-h">{nm}</h2><a class="hm-dl" href="{url}">모두 보기</a>{gr}</section>'
     css, js = ((HERE / f).read_text(encoding='utf-8') for f in ('home.css', 'home.js'))
     st = ''.join(f'.hm[data-g="{g}"]{{--tint:{a};--ink:{b}}}' for g, (a, b) in TINT.items())
     return (f'<!--hj-gdir--><style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="3" data-s="a"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">{air}'

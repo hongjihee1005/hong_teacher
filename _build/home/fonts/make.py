@@ -4,7 +4,7 @@ import pathlib
 from fontTools import subset
 H = pathlib.Path(__file__).resolve().parent; SRC = H.parents[1] / 'play3d/fonts'
 F = dict(a='bf', b='ha-8', c='ls-b', d='ob', e='dg', f='ys')   # 베이글팻원 · 함렡 · LINE Seed · 오빗 · 동글 · 연성
-T = '0123456789 학년교실기초학습교육프로그램교실도구쉬는시간국어수학사회과학색블록벽돌국제미래숲속나무한옥학교날마다'
+T = '0123456789 학년교실기초학습교육프로그램교실도구쉬는시간국어수학사회과학색블록벽돌국제미래숲속나무한옥학교날마다업무오늘의산책'
 for k, n in F.items():
     o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern', 'ccmp']; f = subset.load_font(str(SRC / f'{n}.woff2'), o); s = subset.Subsetter(o); s.populate(text=T); s.subset(f); f['head'].modified = 3800000000; f.recalcTimestamp = False
     subset.save_font(f, str(H / f'{k}.woff2'), o); (H.parents[2] / f'img/home/f-{k}.woff2').write_bytes((H / f'{k}.woff2').read_bytes()); print(k, n, (H / f'{k}.woff2').stat().st_size)
