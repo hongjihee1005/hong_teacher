@@ -361,7 +361,7 @@ def topbar(rel):
             '</div></header><!--/hj-top-->', rel)
 
 def footbrand():
-    return ('<!--hj-fb--><div class="hj-fb">' + MARK +
+    return ('<!--hj-fb--><div class="hj-fb" id="hj-end">' + MARK +
             '<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span>'
             '<i class="hj-tbr"></i><button class="hj-tbtn" type="button">선생님</button></div><!--/hj-fb-->')
 
@@ -421,7 +421,8 @@ def apply(f):
     rel = f.relative_to(ROOT).as_posix()
     css = (HERE / 'theme.css').read_text(encoding='utf-8')
     js = (HERE / 'icons.js').read_text(encoding='utf-8') + (HERE / 'theme.js').read_text(encoding='utf-8') + '\n' + (HERE / 'foot.js').read_text(encoding='utf-8')
-    head = f'<!--hj-theme-->{FONT}<style id="hj-theme">{css}</style><!--/hj-theme-->'
+    # 꼬리말까지 읽은 뒤에 첫 화면을 그림 — 쪽을 옮기거나 뒤로 갈 때 빈 화면이 한 번 비치지 않게(모르는 브라우저는 그냥 지나침)
+    head = f'<!--hj-theme--><link rel="expect" href="#hj-end" blocking="render">{FONT}<style id="hj-theme">{css}</style><!--/hj-theme-->'
     s = re.sub(r'<!--hj-theme-->.*?<!--/hj-theme-->', '', s, flags=re.S)
     s = s.replace('</head>', head + '</head>', 1)
     tail = f'<!--hj-theme-js--><script>{js}</script><!--/hj-theme-js-->'

@@ -14,15 +14,24 @@ var BK = (function () {
     D.body.appendChild(d); d.showModal();
   }
   function asking() { return !!D.querySelector('dialog[open]') }
-  function view(v) { D.body.dataset.v = v }
+  /* 고르기 ↔ 놀이: 돌아오면 보던 자리 그대로(목록을 다 그린 뒤, 화면이 칠해지기 전에) */
+  var sy = 0;
+  function view(v) {
+    var o = D.body.dataset.v; if (v === o) return; if (v === 'play') sy = window.scrollY; D.body.dataset.v = v;
+    if (v === 'pick' && sy) Promise.resolve().then(function () { window.scrollTo(0, sy) });
+  }
   /* 단계 탭: L = [[이름, 처음, 끝, 푼 수]…] */
   function levels(el, L, cur, cb) {
     el.innerHTML = L.map(function (x, i) { return '<button type="button" role="tab" aria-selected="' + (i === cur) + '" data-i="' + i + '" style="--p:' + (x[3] / (x[2] - x[1] + 1) * 100).toFixed(1) + '%">' + x[0] + '<small>' + x[3] + ' / ' + (x[2] - x[1] + 1) + '</small></button>' }).join('');
     el.onclick = function (e) { var b = e.target.closest('button'); if (b) cb(+b.dataset.i) };
     el.onkeydown = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var n = cur + d; if (n >= 0 && n < L.length) { cb(n); el.children[n].focus() } };
   }
-  var io = null;
-  function lazy(els, fn) {
+  /* 작은 그림: 한 번 그린 것은 간직했다가 그대로 다시 놓음(뒤로 갈 때 빈칸이 깜빡이지 않게). 바뀐 그림은 forget(번호) */
+  var io = null, box = {};
+  function forget(k) { delete box[k] }
+  function lazy(els, draw) {
+    var fn = function (t) { draw(t); box[t.dataset.t] = t };
+    els = [].filter.call(els, function (e) { var b = box[e.dataset.t]; if (b) e.replaceWith(b); return !b });
     if (io) io.disconnect();
     if (!('IntersectionObserver' in window)) { [].forEach.call(els, fn); return }
     io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target) } }) }, { rootMargin: '400px' });
@@ -35,5 +44,5 @@ var BK = (function () {
     if (!R.requestFullscreen) { f.hidden = true; return }
     f.onclick = function () { if (D.fullscreenElement) D.exitFullscreen(); else R.requestFullscreen().catch(function () { }) };
   });
-  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy };
+  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy, forget: forget };
 })();

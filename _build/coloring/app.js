@@ -43,7 +43,7 @@
     $('clPick').hidden = true; $('clPlay').hidden = false; BK.view('play'); say('색연필을 고르고 칸을 눌러요.');
     if (location.hash !== '#' + x.no) history[push ? 'pushState' : 'replaceState'](null, '', '#' + x.no); window.scrollTo(0, 0);
   }
-  function close() { cur = -1; $('clPlay').hidden = true; $('clPick').hidden = false; BK.view('pick'); list(); history.replaceState(null, '', location.pathname + location.search) }
+  function close() { BK.forget(cur); cur = -1; $('clPlay').hidden = true; $('clPick').hidden = false; BK.view('pick'); list(); history.replaceState(null, '', location.pathname + location.search) }
   function persist() { var id = L[cur].id; if (Object.keys(fills).length) st[G][id] = fills; else delete st[G][id]; save() }
   $('clArt').addEventListener('click', function (e) {
     var p = e.target.closest('.cl-r'); if (!p) return;
