@@ -258,6 +258,11 @@ def put_gdir(s, rel):
         blk = '<!--hj-gdir-->' + hm.grade(g, gd, gfind(g, gd)) + '<!--/hj-gdir-->'
         # 원래 카드 묶음은 처음엔 'grid', 한 번 적용한 뒤엔 'grid hj-gold' — 둘 다 찾아야 다시 돌려도 길잡이가 남음(2026-10-29 학년 쪽이 비던 일)
         return re.sub(r'<div class="grid(?: hj-gold)?">', lambda m: blk + '<div class="grid hj-gold">', s, count=1)
+    m = re.fullmatch(r'grade(\d)/(korean|math|social|science)/(?:(sem\d(?:-\w+)?)/)?index\.html', rel)   # 과목방·학기 목록(2026-12-27, _build/home/subj.py)
+    if m:
+        sp = U.spec_from_file_location('hj_subj', ROOT / '_build/home/subj.py'); sj = U.module_from_spec(sp); sp.loader.exec_module(sj); g, k = int(m[1]), m[2]
+        blk = sj.lst(g, k, m[3]) if m[3] else sj.room(g, k, gdir(g, '../'))
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if rel == 'index.html':
         blk = hm.block(gdir, s)
         return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', lambda m: blk + m[1], s, count=1)
