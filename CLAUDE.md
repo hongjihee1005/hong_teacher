@@ -973,6 +973,9 @@ grade1/ … grade6/
   play.js에 이번에 더한 것: 둘이 설정 선택지(`VIEW.opts` → `E.init(opt)`, 단계에는 `opt`), 단계 `drawOk`, `VIEW.note`는 '⚠️'로 시작할 때만 빨간 글.
   고친 뒤 `python3 _build/mathboard/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 클래스 앞글자 `pm-`·`ft-`·`dt-`. 메뉴 아이콘 ♟(pawn)·⬜(boxes).
 
+- **재디자인 '보드게임 판'(2026-12-26 선생님 요청, 위 묶음 탭·자주 쓰는 방 이야기를 대신함):** 방 서른둘이 판 둘레의 칸(칸마다 입체 물건), 가운데가 카드 자리 — 칸을 누르면 그 방 카드(안의 메뉴까지)가 펼쳐지고, 학년을 고르면 맞지 않는 칸이 흐려짐, 주사위는 방 하나를 뽑음. 연 카드는 주소 끝 `#escape`처럼 남아 뒤로 가기에 맞음. 묶음 탭·아이콘 목록으로 되돌리지 말 것.
+  **`<!--mb-->` 사이는 직접 고치지 말 것.** 원본 `_build/mathmenu/menu.py`(묶음과 한 줄 `GROUPS`, 칸에 적는 짧은 이름 `SHOW`), 그림 `art3d/objs.js` → `shoot.js` → `pack.py`(사람 모형은 넣지 않음). 원래 카드는 화면에서만 숨김(펼침 메뉴·따로 사이트가 읽음). 방을 더하면 원래 카드와 `GROUPS`·그림에 넣고, 판의 칸 수(`ring(11,7)`·`ring(7,11)` = 32)도 함께 바꿀 것 — 다르면 빌드가 멈춤. 따로 사이트 첫 화면에도 같은 판이 나옴(`export.py`의 `mathmenu()`).
+
 ### 기타 › 수학게임 › 사고력 수학 (`project/thinking/`, 2026-10-07)
 
 - 메뉴 `project/thinking/index.html`(손으로 고치는 메뉴, 위치 표시줄 홈 › 기타 › 수학게임) → 영역 7쪽: `pattern`(수와 규칙) · `blank`(벌레 먹은 셈) · `logic`(논리 추리) · `count`(경우의 수) · `shape`(도형과 공간) · `clock`(시계와 달력) · `strategy`(문제 해결 전략).
