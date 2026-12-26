@@ -26,7 +26,7 @@
     var scene = document.createElement('div'); scene.className = 'cv-scene'; wrap.appendChild(scene);
     var S, tiles = [], core = [];
     function size() {
-      var w = o.size || Math.min(host.clientWidth || 300, 340);
+      var w = o.size || Math.min(host.clientWidth || 300, 640);
       S = Math.round(w / 5.2); wrap.style.width = wrap.style.height = Math.round(S * 5.2) + 'px';
     }
     size();
@@ -166,5 +166,40 @@
     if (o.arrow) out.push(o.arrow(s));
     return '<svg class="cv-top" viewBox="0 0 ' + W + ' ' + W + '" width="' + (o.w || W) + '" role="img" aria-label="위에서 본 큐브">' + out.join('') + '</svg>';
   }
-  G.CVIEW = { make: make, net: net, top: top };
+  /* 비스듬히 본 큐브 그림(SVG) — 차시 지도·메뉴. o.down: 뒤집어서 흰 면이 위(아래에서 보면 오목해 보여서) · o.on(칸): 밝게 할 칸 · o.mini: 2×2 */
+  function iso(st, o) {
+    o = o || {}; var dn = o.down, out = [], n = o.mini ? 2 : 3, U = 34 * 3 / n;
+    var pt = function (x, y, z) { var w = 1 + (x + z + (dn ? -y : y)) * .05 * 3 / n; x *= w; y *= w; z *= w; if (dn) return [Math.round((z - x) * .866 * U * 10) / 10, Math.round(((x + z) * .5 + y) * U * 10) / 10]; return [Math.round((x - z) * .866 * U * 10) / 10, Math.round(((dn ? -1 : 1) * (x + z) * .5 - y) * U * 10) / 10]; }, P = function (a) { return a.map(function (q) { return pt(q[0], q[1], q[2]).join(' '); }).join('L'); }, h = n / 2;
+    out.push('<path d="M' + P(dn ? [[h, h, -h], [h, h, h], [-h, h, h], [-h, -h, h], [-h, -h, -h], [h, -h, -h]] : [[-h, h, -h], [h, h, -h], [h, -h, -h], [h, -h, h], [-h, -h, h], [-h, h, h]]) + 'Z" fill="#0B0D11" stroke="#0B0D11" stroke-width="7" stroke-linejoin="round"/>');
+    C.ST.forEach(function (s, i) {
+      if ((dn ? 'DFR' : 'UFR').indexOf(s.f) < 0) return; var p = s.p.slice();
+      if (o.mini) { if (p.filter(function (v) { return v !== 0; }).length < 3) return; p = p.map(function (v) { return v / 2; }); }
+      var ax = s.f === 'F' ? 2 : s.f === 'R' ? 0 : 1, u = (ax + 1) % 3, v = (ax + 2) % 3, q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (k) { var a = p.slice(); a[ax] = p[ax] + (p[ax] > 0 ? .5 : -.5); a[u] += k[0] * .385; a[v] += k[1] * .385; return a; });
+      var c = o.on && !o.on(s, i) ? '#8795A9' : C.COLORS[st[i]] || '#8795A9', d = 'M' + P(q) + 'Z';
+      out.push('<path d="' + d + '" fill="' + c + '" stroke="' + c + '" stroke-width="5" stroke-linejoin="round"/>' + (s.f === 'R' || s.f === 'D' ? '<path d="' + d + '" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round" opacity="' + (s.f === 'D' ? 0 : .13) + '"/>' : ''));
+    });
+    return '<svg class="cv-iso" viewBox="-104 -110 208 236" aria-hidden="true">' + out.join('') + '</svg>';
+  }
+  /* 차시마다 '여기까지 맞춘 큐브' 그림 */
+  function lesson(id) {
+    var n = +id.slice(1), S = C.SOLVED, X = (G.CB_COURSE || {}).extra || {}, zero = function (p) { return p.filter(function (v) { return v === 0; }).length; }, a = function (g) { return C.apply(S, g); };
+    var white = function (s) { return s.f === 'D' ? zero(s.p) >= 1 : s.p[1] === 0 && zero(s.p) === 2 || s.p[1] === -1 && zero(s.p) === 1; };
+    if (n === 1) return iso(S, { on: function (s) { return zero(s.p) === 2; } });
+    if (n === 2) return iso(a('F2 R2 B2 L2'), { on: function (s) { return s.f === 'U' && zero(s.p) >= 1; } });
+    if (n === 3 || n === 13) return iso(S, { down: 1, on: white });
+    if (n === 4) return iso(S, { down: 1, on: function (s) { return s.p[1] === -1 || zero(s.p) === 2; } });
+    if (n === 5) return iso(S, { on: function (s) { return s.p[1] === -1 || zero(s.p) === 2 || s.p[1] === 0 && s.p[0] === 1 && s.p[2] === 1; } });
+    if (n === 6) return iso(S, { on: function (s) { return s.p[1] < 1 || zero(s.p) === 2; } });
+    if (n === 7) return iso(S, { on: function (s) { return s.p[1] < 1 || s.f === 'U' && zero(s.p) >= 1; } });
+    if (n === 8 || n === 14) return iso(S, { on: function (s) { return s.p[1] < 1 || s.f === 'U'; } });
+    if (n === 9) return iso(S, { on: function (s) { return s.p[1] < 1 || s.f === 'U' || zero(s.p) === 0; } });
+    if (n === 11) return iso(a("R U F' L2 D B' U2 R' F L U' B"));
+    if (n === 12) return iso(S, { on: function (s) { return s.p[0] === 1; } });
+    if (n === 16) return iso(S, { mini: 1 });
+    if (n === 17) return iso(a("F R2 U' B L D2 R' U F2 L' B2 U"));
+    if (n === 18) return iso(a(X.CHECKER || 'M2 E2 S2'));
+    if (n === 19) { var H = ['WWWWWW', 'WRRWRR', 'RRRRRR', 'WRRRRW', 'WWRRWW', 'WWWWWW'], o = ''; for (var y = 0; y < 2; y++) for (var x = 0; x < 2; x++) { o += '<rect x="' + (-88 + x * 90) + '" y="' + (-88 + y * 90) + '" width="86" height="86" rx="9" fill="#0B0D11"/>'; for (var i = 0; i < 9; i++) o += '<rect x="' + (-84 + x * 90 + i % 3 * 27) + '" y="' + (-84 + y * 90 + Math.floor(i / 3) * 27) + '" width="24" height="24" rx="4" fill="' + C.COLORS[H[y * 3 + Math.floor(i / 3)][x * 3 + i % 3]] + '"/>'; } return '<svg class="cv-iso" viewBox="-94 -106 188 212" aria-hidden="true">' + o + '</svg>'; }
+    return iso(S);
+  }
+  G.CVIEW = { make: make, net: net, top: top, iso: iso, lesson: lesson };
 })(window);

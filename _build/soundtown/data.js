@@ -2,13 +2,34 @@
    골목을 더하려면 여기에 묶음, KO·TIP·PAIR에 새 낱말과 글자, art.js에 그림, rec.py에 녹음을 더함 */
 var A_HOUSES=[
  {id:'at',on:['c','h','b','m'],alt:['at','an','ap'],c:'#C4573D',d:'#8E3A2A'},
- {id:'an',on:['c','f','p','v'],alt:['at','an'],c:'#2F7F7C',d:'#1E5B5C'},
+ {id:'an',on:['c','f','p','v'],alt:['an','ab','am'],c:'#2F7F7C',d:'#1E5B5C'},
  {id:'ap',on:['c','m','n','t'],alt:['at','an','ap'],c:'#8C5F9E',d:'#653F78'}];
 var I_HOUSES=[
  {id:'ig',on:['p','w','b','d'],alt:['ig','in','ip'],c:'#B5661A',d:'#7D430E'},
  {id:'in',on:['p','f','b','w'],alt:['in','an','ip'],c:'#3E6DAE',d:'#284A7C'},
  {id:'ip',on:['l','z','r','s'],alt:['ip','ap','in'],c:'#AE4970',d:'#7A2D4D'}];
-window.KO={pig:'돼지',wig:'가발',big:'크다',dig:'파다',pin:'핀',fin:'지느러미',bin:'휴지통',win:'이기다',lip:'입술',zip:'지퍼',rip:'찢다',sip:'홀짝 마시다',
+var O_HOUSES=[
+ {id:'ot',on:['p','h','d','c'],alt:['ot','at','op'],c:'#5B7A2C',d:'#3C521B'},
+ {id:'og',on:['d','l','f','j'],alt:['og','ig','op'],c:'#8F5B38',d:'#5E3920'},
+ {id:'op',on:['m','t','h','p'],alt:['op','ip','og'],c:'#2C7A90',d:'#1A5060'}];
+var E_HOUSES=[
+ {id:'et',on:['n','j','p','v'],alt:['et','at','en'],c:'#C0743A',d:'#85491F'},
+ {id:'en',on:['p','h','t','m'],alt:['en','in','an'],c:'#4A6FA5',d:'#2F4A75'},
+ {id:'ed',on:['b','r','f','w'],alt:['ed','ad','en'],c:'#A84A46',d:'#74302E'}];
+var U_HOUSES=[
+ {id:'ug',on:['b','h','m','r'],alt:['ug','ig','at'],c:'#4F7D5C',d:'#315340'},
+ {id:'un',on:['s','r','f','b'],alt:['un','an','en'],c:'#B0702B',d:'#784817'},
+ {id:'um',on:['g','h','y','s'],alt:['um','am','ap'],c:'#9A5577',d:'#693650'}];
+/* 섞어 읽기: 앞뒤 자음(mx)은 그대로, 가운데 모음(on)만 바뀜 */
+var M_HOUSES=[
+ {id:'p_n',mx:['p','n'],on:['a','e','i'],alt:[],c:'#B5553A',d:'#7E3624'},
+ {id:'h_t',mx:['h','t'],on:['a','o','u'],alt:[],c:'#4A7F6A',d:'#2E5647'},
+ {id:'b_g',mx:['b','g'],on:['a','i','u'],alt:[],c:'#A8792C',d:'#70501A'},
+ {id:'p_t',mx:['p','t'],on:['e','i','o'],alt:[],c:'#7A5C93',d:'#523C66'}];
+window.KO={bag:'가방',hut:'오두막',pit:'구덩이',bug:'벌레',hug:'껴안다',mug:'머그잔',rug:'양탄자',sun:'해',run:'달리다',fun:'재미',bun:'둥근 빵',gum:'껌',hum:'흥얼거리다',yum:'냠냠, 맛있다',sum:'더한 값, 합',
+ net:'그물',jet:'제트기',pet:'반려동물',vet:'수의사',pen:'펜',hen:'암탉',ten:'열, 10',men:'남자들',bed:'침대',red:'빨간색',fed:'먹이를 주었다',wed:'결혼하다',
+ pot:'냄비',hot:'뜨겁다',dot:'점',cot:'간이침대',dog:'개',log:'통나무',fog:'안개',jog:'천천히 달리다',mop:'대걸레',top:'팽이',hop:'깡충 뛰다',pop:'펑 터지다',
+ pig:'돼지',wig:'가발',big:'크다',dig:'파다',pin:'핀',fin:'지느러미',bin:'휴지통',win:'이기다',lip:'입술',zip:'지퍼',rip:'찢다',sip:'홀짝 마시다',
  cat:'고양이',hat:'모자',bat:'방망이',mat:'깔개',can:'깡통',fan:'선풍기',pan:'프라이팬',van:'승합차',cap:'야구 모자',map:'지도',nap:'낮잠',tap:'수도꼭지'};
 /* 입 모양: 한글 '으'를 붙이지 않게 하는 것이 요점 */
 window.TIP={
@@ -23,6 +44,11 @@ window.TIP={
  t:['혀끝을 윗니 뒤 잇몸에 붙였다 떼며 숨만 내보내요.','‘트’처럼 ‘으’를 붙이지 않아요.'],
  a:['턱을 내리고 입을 옆으로 넓게 벌려 소리를 내요.','‘애’보다 입을 더 크게 벌려요.'],
  i:['입을 조금만 벌리고 힘을 뺀 채 짧게 소리를 내요.','‘이’처럼 입을 옆으로 당기지 않아요. ‘에’와 ‘이’ 사이처럼 들려요.'],
+ o:['턱을 내리고 입을 둥글고 크게 벌려 소리를 내요.','‘오’처럼 입술을 오므리지 않아요. 미국식은 ‘아’에 가깝게 들려요.'],
+ e:['입을 조금 벌리고 힘을 뺀 채 짧게 소리를 내요.','i보다는 입을 더 벌리고, a보다는 덜 벌려요.'],
+ u:['입을 조금 벌리고 힘을 뺀 채 짧게 소리를 내요.','‘어’와 ‘아’ 사이처럼 들려요. ‘우’나 ‘유’가 아니에요.'],
+ y:['혀 가운데를 입천장 가까이 올렸다가 바로 풀며 다음 소리로 넘어가요.','‘이’로 시작해 다음 소리로 얼른 넘어가요.'],
+ j:['입술을 조금 내밀고 혀끝을 잇몸 뒤에 붙였다 떼며 목소리를 짧게 내요.','‘즈’라고 길게 말하지 않아요.'],
  w:['입술을 동그랗게 모았다가 바로 풀며 소리를 내요.','‘우’로 시작해 다음 소리로 얼른 넘어가요.'],
  d:['혀끝을 윗니 뒤 잇몸에 붙였다 떼며 목소리를 짧게 내요.','t와 혀 자리가 같아요. d는 목이 떨려요.'],
  g:['혀 뒤쪽을 입천장에 붙였다 떼며 목소리를 짧게 내요.','c와 혀 자리가 같아요. g는 목이 떨려요.'],
@@ -31,12 +57,29 @@ window.TIP={
  z:['s와 같은 입 모양으로 목소리를 함께 내요.','벌이 나는 소리처럼 떨려요. ‘ㅈ’과 달라요.'],
  s:['윗니와 아랫니를 살짝 모으고 바람을 길게 내보내요.','‘스’라고 하지 않아요. 목은 떨리지 않아요.'],
  at:['a 소리에 t를 바로 이어요.','두 소리 사이를 비우지 않아요.'],an:['a 소리에 n을 바로 이어요.','끝에서 혀끝을 잇몸에 댄 채 멈춰요.'],ap:['a 소리에 p를 바로 이어요.','끝에서 두 입술을 다물어요.'],
+ et:['e 소리에 t를 바로 이어요.','두 소리 사이를 비우지 않아요.'],en:['e 소리에 n을 바로 이어요.','끝에서 혀끝을 잇몸에 댄 채 멈춰요.'],ed:['e 소리에 d를 바로 이어요.','끝에 ‘으’를 붙이지 않아요.'],
+ ug:['u 소리에 g를 바로 이어요.','끝에 ‘으’를 붙이지 않아요.'],un:['u 소리에 n을 바로 이어요.','끝에서 혀끝을 잇몸에 댄 채 멈춰요.'],um:['u 소리에 m을 바로 이어요.','끝에서 두 입술을 다물어요.'],
+ ot:['o 소리에 t를 바로 이어요.','두 소리 사이를 비우지 않아요.'],og:['o 소리에 g를 바로 이어요.','끝에 ‘으’를 붙이지 않아요.'],op:['o 소리에 p를 바로 이어요.','끝에서 두 입술을 다물어요.'],
  ig:['i 소리에 g를 바로 이어요.','끝에 ‘으’를 붙이지 않아요.'],in:['i 소리에 n을 바로 이어요.','끝에서 혀끝을 잇몸에 댄 채 멈춰요.'],ip:['i 소리에 p를 바로 이어요.','끝에서 두 입술을 다물어요.']};
 /* 헷갈리기 쉬운 짝: 소리 알기에서 번갈아 들려줌 */
-window.PAIR={i:'a',v:'f',l:'r',r:'l',z:'s',s:'z',d:'t'};
+window.PAIR={i:'a',o:'a',e:'a',u:'o',v:'f',l:'r',r:'l',z:'s',s:'z',d:'t'};
 window.LANES=[{id:'a',nm:'짧은 a 골목',houses:A_HOUSES,story:[
  {k:'s1',t:'A cat.',ko:'고양이 한 마리.'},{k:'s2',t:'A cat in a cap.',ko:'야구 모자 안의 고양이.'},{k:'s3',t:'A can on a mat.',ko:'깔개 위의 깡통.'},
  {k:'s4',t:'A fan in a van.',ko:'승합차 안의 선풍기.'},{k:'s5',t:'A bat and a hat.',ko:'방망이와 모자.'},{k:'s6',t:'The cat has a nap.',ko:'고양이가 낮잠을 자요.'}]},
  {id:'i',nm:'짧은 i 골목',houses:I_HOUSES,story:[
  {k:'t1',t:'A big pig.',ko:'큰 돼지 한 마리.'},{k:'t2',t:'A pig in a wig.',ko:'가발을 쓴 돼지.'},{k:'t3',t:'Dig, pig, dig!',ko:'파라, 돼지야, 파라!'},
- {k:'t4',t:'A big rip!',ko:'크게 찢어졌네!'},{k:'t5',t:'A pin in the wig.',ko:'가발에 꽂은 핀.'},{k:'t6',t:'The pig has a sip.',ko:'돼지가 한 모금 마셔요.'}]}];
+ {k:'t4',t:'A big rip!',ko:'크게 찢어졌네!'},{k:'t5',t:'A pin in the wig.',ko:'가발에 꽂은 핀.'},{k:'t6',t:'The pig has a sip.',ko:'돼지가 한 모금 마셔요.'}]},
+ {id:'o',nm:'짧은 o 골목',houses:O_HOUSES,story:[
+ {k:'u1',t:'A dog on a log.',ko:'통나무 위의 개.'},{k:'u2',t:'Hop, dog, hop!',ko:'뛰어라, 개야, 뛰어라!'},{k:'u3',t:'The dog has a pot.',ko:'개에게 냄비가 있어요.'},
+ {k:'u4',t:'A hot pot!',ko:'뜨거운 냄비!'},{k:'u5',t:'Pop, pop, pop!',ko:'펑, 펑, 펑!'},{k:'u6',t:'A dog on a cot.',ko:'간이침대 위의 개.'}]},
+ {id:'e',nm:'짧은 e 골목',houses:E_HOUSES,story:[
+ {k:'v1',t:'A red hen.',ko:'붉은 암탉 한 마리.'},{k:'v2',t:'A hen in a jet.',ko:'제트기를 탄 암탉.'},{k:'v3',t:'A hen in a net!',ko:'그물에 걸린 암탉!'},
+ {k:'v4',t:'A pet hen!',ko:'반려동물이 된 암탉!'},{k:'v5',t:'The vet fed the hen.',ko:'수의사가 암탉에게 먹이를 주었어요.'},{k:'v6',t:'A hen in a bed.',ko:'침대에 누운 암탉.'}]},
+ {id:'u',nm:'짧은 u 골목',houses:U_HOUSES,story:[
+ {k:'x1',t:'A bug on a rug.',ko:'양탄자 위의 벌레.'},{k:'x2',t:'Fun in the sun!',ko:'햇볕 아래에서 신나게!'},{k:'x3',t:'Run, bug, run!',ko:'달려라, 벌레야, 달려라!'},
+ {k:'x4',t:'A bug in a mug.',ko:'머그잔 안의 벌레.'},{k:'x5',t:'A bun! Yum, yum!',ko:'둥근 빵이다! 냠냠!'},{k:'x6',t:'A big hug!',ko:'꼭 껴안아요!'}]},
+ {id:'m',nm:'섞어 읽기 골목',houses:M_HOUSES,story:[
+ {k:'y1',t:'A pig in a hut.',ko:'오두막 안의 돼지.'},{k:'y2',t:'The hen has a big bag.',ko:'암탉에게 큰 가방이 있어요.'},{k:'y3',t:'A bug in the bag!',ko:'가방 안에 벌레가 있네!'},
+ {k:'y4',t:'The pig has a hot pot.',ko:'돼지에게 뜨거운 냄비가 있어요.'},{k:'y5',t:'The cat and the dog run in.',ko:'고양이와 개가 뛰어 들어와요.'},{k:'y6',t:'Fun in the hut!',ko:'오두막에서 신나게!'}]}];
+/* 그림만 보면 둘 다 답이 될 수 있어 한 문제에 같이 내지 않는 짝 */
+window.CLASH=['hat cap','red dot','bed cot','bed nap','hen fed','pet dog','pet cat','rug mat','run jog','mug hot','mug sip','sum ten','gum pop','yum lip','yum sip','sun hot','fun win','pit dig','pot hot'];

@@ -13,7 +13,6 @@ PAGES = {
     'common/index.html': dict(fav=['study/index.html', '../project/daily/index.html', 'arith/index.html', 'dictation/index.html', 'hanja/index.html', 'steps/index.html'],
                               key='hj-basic-tab', ph='한자, 받아쓰기, 음악', path=r'\/common\/(index\.html)?$'),
     'tools/index.html': dict(fav=['../lesson-tools/capture.html', '../pdf/index.html', '../sign/index.html', '../label/index.html', '../cert/index.html', '../class/index.html'], key='hj-tools-tab', ph='PDF, 서명, 상장', path=r'\/tools\/(index\.html)?$'),
-    'work/menu/index.html': dict(fav=[], key='hj-work-tab', ph='예산, 감염병, 반편성', path=r'\/work\/menu\/(index\.html)?$'),
 }
 def main():
     for f, c in PAGES.items():
