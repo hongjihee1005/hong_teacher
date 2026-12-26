@@ -1,32 +1,47 @@
-"""글 파일(umbrella.txt·words.txt·quiz.txt)을 읽고 점검해 책 자료로 바꿈"""
+"""책마다 글(<책>.txt)·문제(quiz_<책>.txt), 함께 쓰는 낱말 뜻(words.txt)을 읽고 점검해 책 자료로 바꿈. 책을 더하면 BOOKS에 한 줄(차례 = 책장 차례)"""
 import re, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H.parent / 'town3d')); from ban import stop
 rd = lambda n: (H / n).read_text(encoding='utf-8').splitlines()
 wl = lambda s: [w.strip("'").lower() for w in re.findall(r"[A-Za-z']+", s.replace('’', "'")) if w.strip("'")]
-def load():
-    B = {}; lv = pg = 0
-    for l in rd('umbrella.txt'):
+# id: (제목, 우리말 제목, 한 줄 소개, 수준마다 [목소리 번호, 빠르기])
+BOOKS = {
+    'umbrella': ('An Umbrella for Anyone', '누구나 쓰는 우산', '비 오는 정류장에서 시작된 이야기', {1: (1, .82), 2: (1, .85), 3: (1, .9), 4: (4, .94), 5: (4, .97), 6: (8, .98)}),
+    'berry': ('The Strawberry Mystery', '사라진 딸기', '옥상 텃밭의 작은 추리 이야기', {1: (1, .82), 2: (1, .85), 3: (1, .9), 4: (3, .94), 5: (3, .97), 6: (5, .98)}),
+    'robot': ('The Slowest Robot in Town', '우리 동네에서 가장 느린 로봇', '늘 늦는 배달 로봇 피코 이야기', {1: (0, .82), 2: (0, .85), 3: (0, .9), 4: (8, .94), 5: (8, .97), 6: (2, .98)}),
+}
+qt = lambda e: re.sub(r'(^|[\s(])"', r'\1“', e.strip()).replace('"', '”').replace("'", '’')
+def text(bk):
+    B = {}; lv = 0
+    for l in rd(bk + '.txt'):
         if l.startswith('= '): lv = int(l[2:]); B[lv] = []
         elif l.startswith('- '): B[lv].append([]); assert len(B[lv]) == int(l[2:])
-        elif l.strip() and l[0] != '#': e, k = l.split(' | '); e = re.sub(r'(^|[\s(])"', r'\1“', e.strip()).replace('"', '”').replace("'", '’'); B[lv][-1].append([e, k.strip()])
-    assert len(B) == 6 and all(len(x) == 8 and all(x) for x in B.values())
+        elif l.strip() and l[0] != '#': e, k = l.split(' | '); e = qt(e); B[lv][-1].append([e, k.strip()])
+    assert len(B) == 6 and all(len(x) == 8 and all(x) for x in B.values()), bk
+    return B
+def quiz(bk):
+    Q = {}; lv = 0
+    for l in rd(f'quiz_{bk}.txt'):
+        if l.startswith('= '): lv = int(l[2:]); Q[lv] = dict(q=[], w=None); continue
+        if not l.strip() or l[0] == '#': continue
+        c = [' / '.join(qt(y) for y in x.split(' / ')) for x in l.split(' | ')]
+        if c[0] == 'W': Q[lv]['w'] = dict(q=c[1], ex=c[2].split(' / '), k=c[3])
+        else: assert len(c) == 5 and len(c[2].split(' / ')) == 2, l; Q[lv]['q'].append(dict(q=c[0], a=c[1], x=c[2].split(' / '), k=c[3], p=int(c[4])))
+    assert all(len(v['q']) == 4 and v['w'] for v in Q.values()) and len(Q) == 6, bk
+    return Q
+def load():
+    """{책: (글, 문제)}, 낱말 뜻"""
     W = {}
     for l in rd('words.txt'):
         if not l.strip() or l[0] == '#': continue
         m = re.match(r"([a-z']+(?:, [a-z']+)*) (.+)$", l); f = m[1].split(', ')
         for w in f: assert w not in W, w; W[w] = [f[0], m[2]]
-    U = {w for x in B.values() for p in x for e, _ in p for w in wl(e)}; assert not U - set(W), sorted(U - set(W)); X = sorted(set(W) - U)
+    L = {b: (text(b), quiz(b)) for b in BOOKS}
+    U = {w for B, _ in L.values() for x in B.values() for p in x for e, _ in p for w in wl(e)}; no = sorted(U - set(W)); assert not no, ('뜻이 없는 낱말', no); X = sorted(set(W) - U)
     if X: print('책에 없는 낱말', X)
-    Q = {}; lv = 0
-    for l in rd('quiz.txt'):
-        if l.startswith('= '): lv = int(l[2:]); Q[lv] = dict(q=[], w=None); continue
-        if not l.strip() or l[0] == '#': continue
-        c = l.replace("'", '’').split(' | ')
-        if c[0] == 'W': Q[lv]['w'] = dict(q=c[1], ex=c[2].split(' / '), k=c[3])
-        else: assert len(c) == 5, l; Q[lv]['q'].append(dict(q=c[0], a=c[1], x=c[2].split(' / '), k=c[3], p=int(c[4])))
-    assert all(len(v['q']) == 4 and v['w'] for v in Q.values()) and len(Q) == 6
-    stop([' '.join(e for e, _ in p) for x in B.values() for p in x] + [t for v in Q.values() for q in v['q'] for t in [q['q'], q['a'], *q['x']]] + [t for v in Q.values() for t in [v['w']['q'], *v['w']['ex']]])   # 절대 넣지 않는 말
-    return B, W, Q
+    for B, Q in L.values(): stop([' '.join(e for e, _ in p) for x in B.values() for p in x] + [t for v in Q.values() for q in v['q'] for t in [q['q'], q['a'], *q['x']]] + [t for v in Q.values() for t in [v['w']['q'], *v['w']['ex']]])   # 절대 넣지 않는 말
+    return L, W
 if __name__ == '__main__':
-    B, W, Q = load(); print('문장', {k: sum(map(len, v)) for k, v in B.items()}, '낱말', {k: sum(len(wl(e)) for p in v for e, _ in p) for k, v in B.items()}, '뜻', len(W))
+    L, W = load()
+    for b, (B, _) in L.items(): print(b, '문장', {k: sum(map(len, v)) for k, v in B.items()}, '낱말', {k: sum(len(wl(e)) for p in v for e, _ in p) for k, v in B.items()}, '가장 긴 쪽', {k: max(sum(len(wl(e)) for e, _ in p) for p in v) for k, v in B.items()})
+    print('뜻', len(W))

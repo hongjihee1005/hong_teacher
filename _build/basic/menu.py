@@ -21,7 +21,7 @@ ROOMS = [
   ('steps', '차근차근', 'steps/index.html', '곱셈, 나눗셈, 분수 설명', {2: ('../grade3/math/multiply/index.html#2-1', '곱셈'), 3: ('steps/index.html', '곱셈, 나눗셈, 분수 설명'), 4: ('steps/index.html', '곱셈, 나눗셈, 분수 설명')})]),
  ('한자와 영어', 3, [('hanja', '한자 급수', 'hanja/index.html', '8급부터 1급까지', {g: (f'hanja/{HJ[g]}.html', f'{HN[g]}부터') for g in A}),
   ('phonics', '영어 소리 마을', '../project/soundtown/index.html', '소리로 읽기, 3~4학년', {g: ('../project/soundtown/index.html', '소리로 읽기') for g in (3, 4)}),
-  ('bookroom', '영어 책방', '../project/bookroom/index.html', '여섯 수준, 3학년부터', {g: ('../project/bookroom/index.html', '여섯 수준') for g in (3, 4, 5, 6)})]),
+  ('bookroom', '영어 책방', '../project/bookroom/index.html', '책 세 권, 3학년부터', {g: ('../project/bookroom/index.html', '책 세 권, 여섯 수준') for g in (3, 4, 5, 6)})]),
  ('국어', 4, [('dictation', '받아쓰기', 'dictation/index.html', '학년마다 35단계', {g: (f'dictation/g{g}.html', f'{g}학년 35단계') for g in A}),
   ('words', '속담, 사자성어', 'words/index.html', '관용어까지 450개', {g: ('words/index.html', '관용어까지 450개') for g in A}),
   ('speller', '맞춤법 검사기', 'speller/index.html', '바깥 누리집으로', {g: ('speller/index.html', '바깥 누리집으로') for g in A}),
