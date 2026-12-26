@@ -103,7 +103,7 @@ def play():
 def lang():
     L = []; add = lambda i, n, k, d, p, a=1, z=6, w='', **o: L.append(dict(i=i, n=n, k=k, s=k, a=a, z=z, w=w, d=d.replace(' · ', ', '), p=p, **o))
     for g in range(1, 7): add(f'detective-g{g}', f'글 탐정 사무소 {g}학년', '읽기와 쓰기', '글 속 단서 문장을 찾아 사건 풀기', f'project/detective/index.html#g{g}', g, g)
-    for g, d in ((3, '의견, 마음, 관찰한 일을 전하는 글'), (4, '제안하는 글, 조사한 것을 알리는 글, 문단으로 소개하는 글')): add(f'writing-g{g}', f'글쓰기 공방 {g}학년', '읽기와 쓰기', d, f'project/writing/index.html#g{g}', g, g)
+    for g, d in ((3, '의견, 마음, 관찰한 일을 전하는 글'), (4, '제안하는 글, 조사한 것을 알리는 글, 문단으로 소개하는 글'), (5, '주장하는 글, 견주어 설명하는 글, 다녀온 곳의 감상을 쓰는 글'), (6, '반대 의견에도 답하는 논설문, 카드뉴스, 나를 돌아보는 글')): add(f'writing-g{g}', f'글쓰기 공방 {g}학년', '읽기와 쓰기', d, f'project/writing/index.html#g{g}', g, g)
     for i, t in cards('common/dictation').items(): g = int(i[1]); add('dictation-' + i, '받아쓰기·맞춤법 ' + t[0], '받아쓰기·맞춤법', t[1].split(' · ')[0].replace('·', ', '), f'common/dictation/{i}.html', g, g, '35단계')
     for i, t in cards('common/words').items():
         a, z = span(re.search(r'추천 ([\d~]+)학년', (ROOT / f'common/words/{i}.html').read_text('utf-8'))[1]); add('words-' + i, t[0], '속담·관용어·사자성어', t[1].split(' 150개')[0], f'common/words/{i}.html', a, z, '150개')
