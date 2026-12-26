@@ -67,7 +67,7 @@
   }
   function win() {
     if (cur.mem) { memWin(); return } if (cur.i < 0) { winFree(); return } busy = true; K.hush(); K.snd.ok(); var i = cur.i, first = !db.b[i], o = cur.o.slice(); o[4] = H.slice(); db.b[i] = 1; db.save(); K.wait(.45).then(function () { if (!cur) return; K.clear(mine); K.clear(model); var b = building(o, i); mine.add(b); K.burst(V(0, 2, 0), [o[1], o[2], '#fff'], 40, { v: 5 }); K.snd.win(); K.cam({ at: [0, 1.6, 0], w: 6, h: 6, zoom: 1 }); K.pop(b, .5); return K.wait(2) }).then(function () {
-      if (!cur) return; var n = Object.keys(db.b).length, nx = i + 1; while (nx < 18 && db.b[nx]) nx++; K.dlg({ t: K.jo(o[0], '이', '가') + ' 완성되었어요', h: '<p>쌓기나무 ' + sum(H) + '개로 지었어요. ' + (n === 18 ? '마을 세 곳이 모두 채워졌어요!' : '내 마을에 건물이 ' + n + '채 있어요.') + '</p>', b: (nx < 18 ? [['이어서 ' + O[nx][0], function () { open(nx) }]] : []).concat([['마을 보기', function () { home(i) }]]), x: function () { home(i) } }) })
+      if (!cur) return; var n = Object.keys(db.b).length, nx = i + 1; while (nx < 18 && db.b[nx]) nx++; K.dlg({ t: K.jo(o[0], '이', '가') + ' 완성되었어요', ln: 1, h: '<p>쌓기나무 ' + sum(H) + '개로 지었어요. ' + (n === 18 ? '마을 세 곳이 모두 채워졌어요!' : '내 마을에 건물이 ' + n + '채 있어요.') + '</p>', b: (nx < 18 ? [['이어서 ' + O[nx][0], function () { open(nx) }]] : []).concat([['마을 보기', function () { home(i) }]]), x: function () { home(i) } }) })
   }
   /* ---- 화면 ---- */
   /*@MORE*/
