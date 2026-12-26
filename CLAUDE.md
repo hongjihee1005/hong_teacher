@@ -1614,6 +1614,8 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 게시 반영에 보통 3~5분 걸립니다(겹쳐 올리면 앞 게시가 끝난 뒤라 더 걸리고, 캐시 때문에 최대 10분 더 옛 화면이 보일 수 있음).
 어느 커밋까지 게시되었는지는 `curl -s https://hongjihee1005.github.io/hong_teacher/published-commit.txt`를 `git rev-parse origin/main`과 견주면 됩니다.
 
+**반영된 갈래 정리(2026-12-26 선생님 요청):** Claude 작업 환경에서는 갈래를 지울 수 없어(403) 선생님이 Actions → '반영된 갈래 정리' → Run workflow로 지움(`.github/workflows/clean-branches.yml`). `_build/branches/merged.tsv`에 적힌 이름과 커밋 번호가 그대로인 갈래만 지우고, 새 수정이 생긴 것은 건너뜀. 목록에 더하려면 main과 견주어 앞선 커밋이 없거나 PR이 합쳐진 뒤 커밋이 없는 갈래인지 확인할 것. 지난 수정 기록은 되돌리기용이라 지우지 말 것.
+
 ## 노션
 
 교사용 정리는 노션에 있습니다: `초등교사 홍지희의 학습 자료실 > 3학년 1학기(2학기) > 과목`
