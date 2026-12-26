@@ -17,7 +17,9 @@ ITEMS = [
     ('수학 설명 자료', '🍕', '차근차근 분수', '3-1·3-2·4-2 분수 58차시 · 목소리로 따라 하는 설명', 'https://claude.ai/artifact/XLFz5RNQVgQWGksX96zZCv'),
     ('수학 설명 자료', '✖️', '차근차근 곱셈', '2-1·2-2·3-1·3-2·4-1 곱셈 30차시', 'https://claude.ai/artifact/KoMjMrFQLMDTaa6mMZi4Jo'),
     ('수학 설명 자료', '➗', '차근차근 나눗셈', '3-1·3-2·4-1 나눗셈 18차시', 'https://claude.ai/artifact/7X2b8DSQ1eJuvMwwAztJXW'),
-    ('사회 활동 자료', '🗺️', '초등 사회 활동 마흔 가지', '3~6학년 사회 활동 40개 차례 · 놀이·실험·토의', 'https://claude.ai/artifact/Fxoj5gwymDu6LyTatZPojC'),
+    ('수학 문화관', '🏛️', '온라인 수학 문화관 3D', '걸어 다니며 보는 수학 전시관 16곳 · 미션과 도장, 게임 12개', 'https://claude.ai/artifact/25FbQJsxryXbdz8gdWBR47'),
+    ('수학 문화관', '🖼️', '온라인 수학 문화관 (평면)', '같은 전시관 16곳과 게임 12개 · 3D가 느린 기기에서', 'https://claude.ai/artifact/FNdUc6z8D6LyXh7Z2znRBY'),
+    ('사회 활동 자료', '🗺️', '초등 사회 활동 마흔여덟 가지', '3~6학년 사회 활동 48개 · 학년과 수업 형태로 골라 보기', 'https://claude.ai/artifact/Fxoj5gwymDu6LyTatZPojC'),
     ('교과 활동 자료', '🎮', '3D 게임 모음', '1~6학년 3D 게임 66가지 · 수학·과학·국어·한자·영어·사회·역사·안전·음악과 방탈출 31방', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
     ('교과 활동 자료', '📖', '교과 책 만들기', '1~6학년 국어·사회·수학·과학·영어·통합 178단원 · 배운 낱말로 만드는 작은 책', 'https://claude.ai/artifact/SQe6v1nDN5z6ibTMiMUaT5'),
     ('주말 과학 자료', '🔬', '주말 과학 교실 수업 자료', '유아 22개·초등 22개 활동 · 3D 체험, 수업 계획, 활동지', 'https://claude.ai/artifact/VWTqb54vRgcV2hzYc395yd'),
@@ -25,6 +27,8 @@ ITEMS = [
     ('주말 과학 자료', '💌', '가정 안내문', '168회차마다 배운 것 · 집에서 할 놀이 · 안전 약속, 반 쪽 인쇄', 'https://claude.ai/artifact/LJABgDske84ebh4kpSUPUM'),
     ('주말 과학 자료', '🏅', '도장판과 수료증', '반과 기간을 고르면 아이마다 한 장 · 도장 붙임딱지', 'https://claude.ai/artifact/XoXcLa1xifxCSLpTfFAcit'),
     ('주말 과학 자료', '📋', '관찰 기록지', '회차마다 볼 모습 세 가지 · 우리 반 한 장, 아이마다 한 장', 'https://claude.ai/artifact/9m8AXjCCwKV2LFCeKb6vCt'),
+    ('선생님 도구', '✅', '생기부 점검 도구', '2026학년도 · 기재 금지·중복·누락 살펴보기, 출결 확인, 점검표 인쇄', 'https://claude.ai/artifact/5V7VkMrv5u6JweLYK9oujS'),
+    ('선생님 도구', '✏️', '국어 글쓰기 채점 도우미', '3-2 국어 쓰기 활동 · 지도서 기준 피드백 초안, 번호로만 입력', 'https://claude.ai/artifact/AxtazPoAQ3TpTZv3iUubAS'),
 ]
 
 groups = []
