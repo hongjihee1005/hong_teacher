@@ -651,6 +651,9 @@ grade1/ … grade6/
 
 ### 공통 › 속담·관용어·사자성어 (`common/words/`, 2026-10-05)
 
+- **재디자인 '말 한마디'(2026-12-26 선생님 요청, 아래의 화면·카드·덮개 이야기를 대신함 — 450개 말·문제·기록·주소·인쇄는 그대로):** 공통 덮개를 입히지 않는 자체 화면(`hj-notheme`). 색 바탕에 말 하나를 크게(글자 크기는 말 길이에 맞춰 `--n`), 옆에 그 단계의 열 마디, '뒷말 가리기'(관용어·사자성어는 '뜻 가리기')로 떠올려 보기. 문제는 한 번에 하나씩, 틀린 말은 끝에 모임. 단계 숫자 아래 점 셋 = 다 맞힌 놀이. 카드 열 장을 늘어놓거나 이모지로 꾸미는 화면으로 되돌리지 말 것.
+  영역 색은 `build.py`의 `AREAS`, 모양 `say.css`(`page.css`는 학습지·인쇄), 큰 글씨는 고운바탕(`_build/play3d/fonts/gb-b.woff2`), 한자 글꼴은 한자 급수 방의 `fonts/`를 함께 씀(**새 사자성어를 넣으면 `_build/hanja/fonts/make.py`도**). 메뉴는 `python3 _build/words/menu.py` → `apply_theme.py common/words/index.html`(원래 카드는 `.hj-gold`로 숨김 — 지우지 말 것). 빌드 뒤 `python3 -B _build/logo/logo.py common/words/{proverb,idiom,saja}.html`. 한자를 누르면 그 글자로 바로 감(`lv7.html#春`).
+
 - '🎒 공통' → `common/index.html` → `common/words/index.html`(방 3개) → `common/words/proverb.html`(속담) · `idiom.html`(관용어) · `saja.html`(사자성어). 영역마다 150개를 쉬운 것부터 10개씩 15급으로(모두 450개).
 - 급 페이지: 📖 익히기(말·💡 뜻·✏️ 예문(말에 형광펜)·🔗 반대/비슷한 말, 사자성어는 한자와 글자마다 훈음·한자 급수 — 누르면 `../hanja/lvN.html` 한자 익히기로) · ✅ 뜻 고르기 · 🔎 말 고르기 · 🧩 짝 맞추기(앞부분 → 뒷부분, 사자성어는 두 글자씩) — 4지선다 10문제, 바로 채점, 세 가지를 다 맞히면 급에 ★ ·
   🖨️ 인쇄(이 급 학습지: ① 뜻 고르기 ② 앞뒤 선 잇기 / 정답 / 둘 다 / 전체 급 학습지·정답 / 150개 한눈에 보기). `saja.html#7`(7급 익히기), `#7-mean`·`#7-expr`·`#7-pair`·`#7-print`로 바로 열기. 기록은 그 기기 localStorage(`hj-words-v1`).
