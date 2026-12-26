@@ -175,6 +175,7 @@ html body .sx .sx-zm{display:block;width:100%;border:0;background:none;padding:0
 html body .sx .sx-how{border:0;background:none;padding:10px 0;margin-top:12px;color:var(--soft);font-size:16px;text-decoration:underline;text-underline-offset:4px;text-align:left}
 .sx-ft{display:flex;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:14px}.sx-th{display:flex;gap:10px;flex:none}
 html body .sx .sx-th button{width:104px;padding:0 0 0;border:0;background:none;position:relative;border-radius:10px;opacity:.62}html body .sx .sx-th button[aria-selected=true]{opacity:1;box-shadow:0 0 0 3px var(--paper),0 0 0 6px color-mix(in srgb,var(--c) 75%,var(--ink))}
+@media(min-width:901px){html body .sx .sx-th button:first-child:nth-last-child(n+4),html body .sx .sx-th button:first-child:nth-last-child(n+4)~button{width:84px}html body .sx .sx-th button:first-child:nth-last-child(n+5),html body .sx .sx-th button:first-child:nth-last-child(n+5)~button{width:68px}.sx-ask{min-width:0;flex:1}}
 .sx-th img,.sx-th .sx-emo,.sx-th .sx-big{border-radius:8px;font-size:15px;padding:2px}.sx-th .sx-emo{font-size:26px}.sx-th span{position:absolute;left:5px;top:5px;min-width:22px;height:22px;border-radius:6px;background:#1C355E;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}
 .sx-ask{flex:1;display:flex;gap:16px;align-items:center;justify-content:space-between}.sx-ask p{font-size:22px;font-weight:700;line-height:1.4}html body .sx .sx-ask button{border:0;background:var(--tint);border-radius:10px;font-size:16px;font-weight:700;color:var(--ac);padding:10px 14px;min-height:44px;flex:none;white-space:pre}
 /* 활동 머리 */
@@ -239,6 +240,8 @@ html body .sx .sx-ch button{border:2px solid transparent;border-radius:12px;back
 @media(prefers-reduced-motion:reduce){.sx *{animation:none!important;transition:none!important}}
 @media(max-width:900px){.sx-hd:has(table){display:block}.sx-hd table{width:100%;font-size:15px;margin-top:8px}.sx-hd table :is(td,th){padding:5px 6px}}
 :root[data-theme=dark] .sx{--ac:#7FB2EC}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sx{--ac:#7FB2EC}}
+/* 크게 보기: 사진 이름과 출처가 화면 안에 함께 보이게 */
+html body .bigview img{max-height:calc(100dvh - 150px)}html body .bigview .meta small{display:block;font-size:14px;line-height:1.4;opacity:.85}
 #wsp{display:none}@page socws{size:A4;margin:0}@media print{body.soc-print{overflow:visible!important;height:auto!important;background:#fff!important;padding:0!important}body.soc-print>*:not(#wsp){display:none!important}body.soc-print #wsp{display:flex!important;page:socws;box-sizing:border-box;width:210mm;height:296mm;padding:14mm 15mm;flex-direction:column;gap:3.5mm;color:#000;font-family:var(--body);overflow:hidden}#wsp .wh{display:flex;justify-content:space-between;font-size:11pt}#wsp i{display:inline-block;width:9mm}#wsp i.l{width:36mm;border-bottom:.3mm solid #444}#wsp h2{font-size:20pt;margin:0}#wsp p{font-size:12pt;margin:0}#wsp section{flex:1;min-height:0;display:flex;flex-direction:column;border:.4mm solid #444;border-radius:3mm;padding:3mm 4mm}#wsp section b{font-size:13pt}#wsp section small{font-size:10pt;color:#555}#wsp section div{flex:1;font-size:13pt;line-height:1.6;white-space:pre-wrap}#wsp footer{font-size:9pt;text-align:center;color:#555}}@media(max-width:600px){.ways:has(>.way:nth-child(6):last-child),.opts2{grid-template-columns:1fr 1fr}.opts2{grid-template-columns:1fr}.card1:has(.cphoto),.prob:has(.pph){flex-direction:column}.card1 img.cphoto{width:min(100%,300px)}}</style><!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
  src:local('Pretendard Bold'),local('Pretendard-Bold'),url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2) format('woff2'),local('Malgun Gothic Bold'),local('MalgunGothicBold'),local('AppleSDGothicNeo-Bold'),local('Noto Sans CJK KR Bold'),local('NotoSansCJKkr-Bold'),local('Noto Sans KR Bold'),local('NotoSansKR-Bold'),local('NanumGothicBold')}
@@ -2872,6 +2875,8 @@ function render(){bar();
 /* 사회 차시 화면(도입·자료 탐구·활동 1·활동 2·정리). build.py가 tpl.html의 @ACT@ 자리에 넣음. 클래스 앞글자 sx- */
 const X=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pic=(k,c='')=>k&&PH[k]?`<img class="${c}" src="${PH[k].data}" alt="${X(PH[k].name)}">`:'';
+const cr=k=>PH[k]&&PH[k].lic?`${PH[k].title} / ${PH[k].artist} / ${PH[k].lic} / 위키미디어 공용`:'';   // 사진 출처
+{const p=Object.values(PH).filter(x=>x.lic);if(p.length&&$('phc'))$('phc').textContent='사진 출처(위키미디어 공용): '+p.map(x=>`${x.name}(${x.title} / ${x.artist} / ${x.lic})`).join(' · ')}
 const face=(o,c='')=>o.p&&PH[o.p]?pic(o.p,c):o.big?`<div class="sx-big ${c}">${o.big}</div>`:`<div class="sx-emo ${c}">${o.e||''}</div>`;
 const put=(ask,h)=>{$('body').innerHTML=`<p class="hd">${ask}</p><div class="sx"><div class="sx-z">${h}</div></div>`;fit()};
 /* 큰 화면에서 내용이 짧으면 무대에 맞게 키움(풀이가 나올 자리는 남겨 둠) */
@@ -2901,7 +2906,7 @@ function explore(){const E=C.explore,cs=E.cards;let i=0,q=0;
   const b=$('body'),draw=()=>{const c=cs[i];b.querySelector('.sx-pv').innerHTML=c.p&&PH[c.p]?`<button class="sx-zm" aria-label="그림 크게 보기">${pic(c.p)}</button>`:face(c);
     b.querySelector('.sx-tx').innerHTML=`<b style="--c:${c.c}">${c.t}</b><p>${c.d}</p>${c.s?`<small>${c.s}</small>`:''}<button class="sx-how">이렇게 해 봐요 · ${E.method.n}</button>`;
     all('.sx-th button',x=>x.setAttribute('aria-selected',+x.dataset.i===i));
-    const z=b.querySelector('.sx-zm');if(z)z.onclick=()=>{$('bvI').src=PH[c.p].data;$('bvT').textContent=PH[c.p].name;$('bvS').textContent='';$('bv').classList.add('on')};
+    const z=b.querySelector('.sx-zm');if(z)z.onclick=()=>{$('bvI').src=PH[c.p].data;$('bvT').textContent=PH[c.p].name;$('bvS').textContent=cr(c.p);$('bvS').style.display='';$('bv').classList.add('on')};
     b.querySelector('.sx-how').onclick=how;};
   const ask=()=>{$('sxQt').textContent=E.qs[q];$('sxQn').textContent=E.qs.length>1?`물음 ${q+1} / ${E.qs.length}  다른 물음`:'';$('sxQn').hidden=E.qs.length<2;};
   const how=()=>{const m=E.method;$('lkB').innerHTML=`<div style="text-align:left"><b style="font-family:var(--display);font-size:1.2em">${m.n}</b><p style="color:var(--soft)">${m.type} · ${m.time} · 준비물: ${m.need}</p><p>${m.goal}</p>${m.steps.map(x=>`<div class="lkrow" style="cursor:default">${x}</div>`).join('')}<p style="margin-top:10px">${m.tip}</p></div>`;openO('lk');};
