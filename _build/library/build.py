@@ -18,6 +18,7 @@ TOP = [
     ('sci', '🧪', '과학 체험 모음', '45가지 · 탐구 실험관과 만들기 공방, 3~6학년', 'https://claude.ai/artifact/1Z3jNJwwUvGarqp77Bi4kB'),
     ('math', '🧩', '수학 탐구 모음', '63가지 · 퍼즐, 교구, 사고력, 마술, 1~6학년', 'https://claude.ai/artifact/7YeyVdixo99yRiFVbXZK9M'),
     ('music', '🎵', '음악 모음', '47가지 · 음악이론과 감상실, 3~6학년', 'https://claude.ai/artifact/2XGpgUcVgWvYBP7y1qh8JH'),
+    ('play', '♞', '두뇌 놀이 모음', '57가지 · 체스, 바둑, 큐브, 판 놀이, 퍼즐, 1~6학년', 'https://claude.ai/artifact/DZc5yzHfq1B6YF8oGeEkxf'),
     ('social', '🗺️', '사회 활동 모음', '48가지 · 학년과 수업 형태로 고르기, 3~6학년', 'https://claude.ai/artifact/Fxoj5gwymDu6LyTatZPojC'),
     ('changche', '📗', '창체 자료실', '안전, 인성, 인권, 다문화, 통일 · 학습지, PPT, 영상', 'https://claude.ai/artifact/3Y5qeKjsKip3TkCZqZzf4m'),
     ('book', '📖', '교과 책 만들기', '178단원 · 배운 낱말로 만드는 작은 책', 'https://claude.ai/artifact/SQe6v1nDN5z6ibTMiMUaT5'),
@@ -59,9 +60,9 @@ row = lambda x: f'<li><a href="{q(x[3])}" {LK}><i aria-hidden="true">{x[0]}</i><
 rest = ''.join(f'<section><h2>{q(g)}</h2><ul>{"".join(map(row, L))}</ul></section>' for g, L in GROUPS)
 cards = f'<div class="lb-top">{top}</div><div class="lb-g">{rest}</div>'
 
-# 열린 뒤에는 넓게, 한 화면에(2026-12-25·26 선생님 요청): 위는 그림 카드 여덟, 아래는 묶음 넷을 한 줄 목록으로
+# 열린 뒤에는 넓게, 한 화면에(2026-12-25·26 선생님 요청): 위는 그림 카드(세 칸씩), 아래는 묶음 넷을 한 줄 목록으로
 LCSS = '''@media(min-width:700px){main:has(#pvRoom:not([hidden])){max-width:min(1500px,96vw);padding-top:20px;padding-bottom:12px}}
-.lb-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.lb-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .lb-top a,.lb-g a{color:var(--ink);text-decoration:none;word-break:keep-all}
 .lb-t{display:flex;align-items:center;gap:14px;padding:8px;border-radius:14px;background:var(--bg)}
 .lb-t img{flex:none;width:104px;height:78px;border-radius:9px;object-fit:cover}
@@ -73,7 +74,7 @@ LCSS = '''@media(min-width:700px){main:has(#pvRoom:not([hidden])){max-width:min(
 .lb-g i{font-style:normal}.lb-g b{font-size:.95em}.lb-g small{font-size:.8em;line-height:1.4;opacity:.75;text-align:right}
 .lb-t:hover b,.lb-g a:hover b{text-decoration:underline;text-underline-offset:4px}.lb-g a:hover{background:var(--bg)}
 .lb-t:focus-visible,.lb-g a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media(max-width:1180px){.lb-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.lb-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.lb-g{columns:1}}
 @media(max-width:640px){.lb-top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.lb-g a{grid-template-columns:28px 1fr;padding:8px 4px}.lb-g small{grid-column:2;text-align:left}.lb-t img{width:92px;height:69px}}

@@ -1,7 +1,7 @@
-"""과학 체험 모음·수학 탐구 모음·음악 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
+"""과학 체험 모음·수학 탐구 모음·음악 모음·두뇌 놀이 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
 원본은 고치지 않고 사이트의 쪽을 그대로 복사하며 <head>에 shim만 넣음. 목록 글은 각 메뉴에서 저절로 읽음. 결과는 저장소에 두지 않음.
 화면 틀과 shim은 3D 게임 모음(../games3d/)을 같이 씀. 새 자료가 생기면 cover/<이름>.webp(480x300 표지, node shots.js)도 더할 것.
-사용: python3 -B _build/library/bundle/build.py sci|math|music <폴더>   → 바뀐 파일만 아티팩트에 올림"""
+사용: python3 -B _build/library/bundle/build.py sci|math|music|play <폴더>   → 바뀐 파일만 아티팩트에 올림"""
 import ast, base64, html, json, re, shutil, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; ROOT = H.parents[2]; G3 = H.parent / 'games3d'
@@ -17,14 +17,18 @@ SITE['music'] = dict(t='음악 모음', gr=[0, 3, 4, 5, 6], top='#E6D5FF,#34205C
     m='초등 3~6학년 음악 수업 화면 @N@가지를 모은 화면. 오선과 계이름부터 화음, 장단, 악기까지 소리를 들으며 배우는 음악이론과, 오페라, 발레, 뮤지컬, 이야기 관현악, 국악 공연을 만나는 감상실이 있다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 음악 감상, 악기 소리, 악보 읽기 모음.',
     f="기록은 이 기기의 브라우저에만 남아요. 활동지 인쇄는 위쪽 '사이트에서 열기'에서 할 수 있어요. 피아노 소리: Salamander Grand Piano, Alexander Holm, CC BY 3.0. 악기 소리: VSCO 2 Community Edition, CC0.")
 
-def cards(d):
+SITE['play'] = dict(t='두뇌 놀이 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#FFD2C2,#4F2113', hot='#B23A12,#FFA27F', ph='놀이 이름 찾기',
+    m='초등학생이 배우고 겨루는 두뇌 놀이 @N@가지를 모은 화면. 체스, 바둑, 큐브를 처음부터 차례로 배우고, 오목, 오셀로, 장기, 사목을 컴퓨터나 친구와 두고, 스도쿠, 미로찾기, 틀린 그림 찾기, 컬러링을 학년별로 한다. 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 보드게임과 퍼즐 모음.',
+    f="기록은 이 기기의 브라우저에만 남아요. 인쇄와 그림 저장은 위쪽 '사이트에서 열기'에서 할 수 있어요.")
+
+def cards(d, skip=()):
     s = (ROOT / d / 'index.html').read_text('utf-8'); R = {}
     for m in re.finditer(r'<a ([^>]*class="card[^>]*)>(.*?)</a>', s, re.S):
         h = re.search(r'href="([\w-]+)\.html"', m[1])
         if not h or h[1] == 'index': continue
         t = [x.strip() for x in html.unescape(re.sub('<[^>]+>', '\n', m[2])).split('\n') if x.strip()]
         R.setdefault(h[1], t[1:])
-    miss = {p.stem for p in (ROOT / d).glob('*.html')} - set(R) - {'index'}
+    miss = {p.stem for p in (ROOT / d).glob('*.html')} - set(R) - {'index', *skip}
     assert not miss, f'{d} 메뉴에 없는 쪽: {miss}'
     return R
 span = lambda s: (lambda n: (n[0], n[-1]))([int(x) for x in re.findall(r'\d', s)])
@@ -67,6 +71,23 @@ def music():
         L.append(dict(i=i, n=re.sub('[「」]', '', t[0]), k=k, s=k, a=a, z=z, w='', d=', '.join(p), p=f'common/listen/{i}.html'))
     return L
 
+def play():
+    L = []; add = lambda i, n, k, d, p, a=1, z=6, s=None, w='', **o: L.append(dict(i=i, n=n.replace('마당 · ', '마당: '), k=k, s=s or k, a=a, z=z, w=w, d=d.replace(' → ', ', '), p=p, **o))
+    # 인쇄만 하는 쪽(바둑 종이판·수업 계획, 큐브 카드)은 아티팩트에서 인쇄가 막혀 있어 뺌
+    ch = cards('special/chess')
+    for i, t in ch.items(): p = t[1].split(' · '); add('chess-' + i, '체스 ' + t[0], '체스', p[0], f'special/chess/{i}.html', w=p[1].split(' + ')[0])
+    for i, t in ch.items(): add('chessclass-' + i, t[0], '체스', '선생님이 칠판에서 한 장면씩 넘기고, 학생이 판을 눌러 풀기', f'special/chess/class/{i}.html', s='체스: 전자칠판 수업 판')
+    for i, t in cards('special/baduk', ('plan', 'print', 'league')).items():
+        if i[0] == 'm': p = t[1].split(' · '); add('baduk-' + i, '바둑 ' + t[0], '바둑', p[0], f'special/baduk/{i}.html')
+    add('baduk-league', '바둑 반 대회 점수판', '바둑', '리그전, 토너먼트, 조 1등 결승', 'special/baduk/league.html')
+    for i, t in cards('special/cube').items():
+        if i != 'cards': add('cube-' + i, ('큐브 ' if i[0] == 'm' and i[1:].isdigit() else '') + t[0], '큐브', t[1].split(' · ')[0], f'special/cube/{i}.html', u=1)   # u: 학년을 정해 두지 않은 자료
+    for i, t in cards('break/board').items(): add('board-' + i, t[0], '겨루기', t[1].split(' · ')[0], f'break/board/{i}.html', 3 if i == 'janggi' else 1, s='컴퓨터나 친구와 겨루기', w='10단계')
+    for i, t in cards('project/mathboard').items(): a, z = span(re.search(r'추천 ([\d~]+)학년', t[1])[1]); add('mboard-' + i, t[0], '겨루기', t[1].split(' · ')[0], f'project/mathboard/{i}.html', a, z, s='컴퓨터나 친구와 겨루기', w='10단계')
+    for d, n in (('sudoku', '스도쿠'), ('maze', '미로찾기'), ('spot', '틀린 그림 찾기'), ('coloring', '컬러링')):
+        for i, t in cards('break/' + d).items(): add(f'{d}-{i}', f'{n} {t[0]}', n, t[1].replace(' · ', ', '), f'break/{d}/{i}.html', int(i[1]), int(i[1]))
+    return L
+
 def main(kind, out):
     out = Path(out); c = SITE[kind]; L = globals()[kind](); assert not out.exists() or (out / 'cover.js').exists() or not any(out.iterdir()), '다른 폴더'
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); CV = {}
@@ -82,6 +103,7 @@ def main(kind, out):
         if f.exists(): CV[g['i']] = 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()
         else: print('[알림] 표지 없음:', g['i'])
     if kind == 'math': shutil.copytree(ROOT / 'project/mathtools/media', out / 'project/mathtools/media')
+    if kind == 'play': shutil.copytree(ROOT / 'break/board/media', out / 'break/board/media')
     if kind == 'music':
         for x in ('piano', 'orch'): shutil.copytree(ROOT / 'common/lib' / x, out / 'common/lib' / x, ignore=shutil.ignore_patterns('*.txt'))
     (out / 'common/lib').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib'); shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')
@@ -95,9 +117,10 @@ def main(kind, out):
     (out / 'cover.js').write_text('window.CV=' + json.dumps(CV, indent=0), 'utf-8')
     rp('.c:hover b{', '.c{align-self:start}.c span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.c:hover b{'); rp("'g3-", f"'{kind}-", 5); rp(f"'{kind}-close'", "'g3-close'")
     rp('[0,1,2,3,4,5,6].map', json.dumps(c['gr']) + '.map'); rp('KD.map(k=>{const l=L.filter(g=>g.k===k)', '[...new Set(G.map(g=>g.s))].map(k=>{const l=L.filter(g=>g.s===k)')
-    rp('${gt(g)}, ${g.w}', "${gt(g)}${g.w?', '+g.w:''}"); rp('맞는 게임이 없어요', '맞는 자료가 없어요')
+    rp('${gt(g)}, ${g.w}', "${[gt(g),g.w].filter(Boolean).join(', ')||g.k}"); rp('맞는 게임이 없어요', '맞는 자료가 없어요')
     rp("addEventListener('message',e=>{", "addEventListener('message',e=>{const w=e.data&&e.data.g3&&$('f')&&e.source===$('f').contentWindow&&G.find(g=>g.p===e.data.g3);if(w){location.hash=w.i;return}\n ")
     rp('@N@', str(len(L)), s.count('@N@')) if '@N@' in s else None; rp('@DATA@', json.dumps(L, ensure_ascii=False).replace('<', '\\u003c'))
+    if kind == 'play': rp("const gt=g=>", "const gt=g=>g.u?'':g.a===1&&g.z===6?'모든 학년':")
     (out / 'index.html').write_text(s, 'utf-8'); print(c['t'], len(L), out)
 
 if __name__ == '__main__': main(*sys.argv[1:])
