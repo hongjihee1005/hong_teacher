@@ -16,7 +16,7 @@ import pathlib, posixpath, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '_build/theme'))
-from apply_theme import unchrome, hero   # 메뉴의 위 머리 막대·제목 띠·꼬리말 상표(2026-10-27): 잘라 쓰기 전에 걷고, 제목 띠만 다시 씌움(원래 자료실로 가는 머리 막대는 넣지 않음)
+from apply_theme import unchrome, hero, copyline   # 메뉴의 위 머리 막대·제목 띠·꼬리말 상표(2026-10-27): 잘라 쓰기 전에 걷고, 제목 띠만 다시 씌움(원래 자료실로 가는 머리 막대는 넣지 않음)
 MAIN = 'https://hongjihee1005.github.io/hong_teacher/'
 NAME = '초등 수학 게임'
 SITE = 'https://hongjihee1005.github.io/math-game/'
@@ -80,6 +80,7 @@ ROOMS = rooms()
 
 def newpath(o):
     """원래 저장소 경로 → 새 사이트 경로(없으면 None). 방 메뉴 페이지와 기타 메뉴·자료실 첫 화면은 새 첫 화면으로."""
+    if o == 'copyright.html': return o   # 저작권 안내(2026-12-26)
     if o in ('index.html', 'project/index.html') or o in [f'project/{c}/index.html' for c in COLLECT]: return 'index.html'
     for d, _ in sorted(ROOMS, key=lambda r: -len(r[0])):   # 깊은 폴더 먼저(math/thinking이 math보다 앞)
         p = f'project/{d}/'
@@ -167,6 +168,19 @@ def home():
     s = re.sub(r'<footer class="hjfoot"><p>[^<]*</p>(<p>만든 사람)', r'<footer class="hjfoot">\1', s)
     return hero(s)
 
+def cr(s, n):
+    """메뉴 쪽 꼬리말 맨 아래에 저작권 한 줄(2026-12-26 선생님 요청) — 원래 자료실 메뉴와 같은 글, 링크는 이 사이트의 copyright.html"""
+    i = s.find('<footer class="hjfoot">'); j = s.find('</footer>', i)
+    return s[:j] + copyline(n) + s[j:] if i >= 0 and j > 0 else s
+
+def rights():
+    """저작권 안내 쪽: 원래 자료실 copyright.html에서 이 사이트에 없는 자료(피아노·한자·몸속 모형)만 뺌"""
+    s = relink(unchrome((ROOT / 'copyright.html').read_text(encoding='utf-8')), 'copyright.html', 'copyright.html')
+    s = re.sub(r'<li>(?:피아노 소리|한자 획순|몸속 모형):[^<]*</li>', '', s).replace('이 자료실', '이 사이트')
+    s = re.sub(r'<title>[^<]*</title>', f'<title>저작권 안내 · {NAME}</title>\n<meta name="description" content="{NAME} 자료를 어떻게 쓸 수 있는지 알려 드려요.">', s, count=1)
+    s = s.replace('<footer class="hjfoot">', f'<p style="margin:28px 0 0"><a href="index.html" style="display:inline-block;padding:10px 2px;color:inherit;font-weight:700;text-underline-offset:4px">{NAME} 첫 화면으로</a></p>\n<footer class="hjfoot">', 1)   # 이 사이트에는 위 메뉴 막대가 없음
+    return cr(hero(s), 'copyright.html')
+
 def esc(t):
     return t.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
@@ -204,9 +218,10 @@ def main(out):
                 dst.write_text(relink(t, o, n), encoding='utf-8'); continue
             had = '<!--hj-hero-->' in t; t = unchrome(t)
             t = share(fix_text(relink(crumb(brk(t), o), o, n)), SITE + n)
-            if had: t = hero(t)
+            if had: t = cr(hero(t), n)
             dst.write_text(t, encoding='utf-8')
-    (out / 'index.html').write_text(share(home(), SITE), encoding='utf-8')
+    (out / 'index.html').write_text(share(cr(home(), 'index.html'), SITE), encoding='utf-8')
+    (out / 'copyright.html').write_text(share(rights(), SITE + 'copyright.html'), encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     shutil.copy2(pathlib.Path(__file__).with_name('og.png'), out / 'og.png')  # 미리보기 그림(원본 og.html을 1200×630으로 찍은 것)
     # 검색 사이트에 낼 사이트맵(첫 화면으로 넘기기만 하는 안내 페이지는 뺌)

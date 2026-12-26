@@ -203,15 +203,24 @@ var BK = (function () {
     D.body.appendChild(d); d.showModal();
   }
   function asking() { return !!D.querySelector('dialog[open]') }
-  function view(v) { D.body.dataset.v = v }
+  /* 고르기 ↔ 놀이: 돌아오면 보던 자리 그대로(목록을 다 그린 뒤, 화면이 칠해지기 전에) */
+  var sy = 0;
+  function view(v) {
+    var o = D.body.dataset.v; if (v === o) return; if (v === 'play') sy = window.scrollY; D.body.dataset.v = v;
+    if (v === 'pick' && sy) Promise.resolve().then(function () { window.scrollTo(0, sy) });
+  }
   /* 단계 탭: L = [[이름, 처음, 끝, 푼 수]…] */
   function levels(el, L, cur, cb) {
     el.innerHTML = L.map(function (x, i) { return '<button type="button" role="tab" aria-selected="' + (i === cur) + '" data-i="' + i + '" style="--p:' + (x[3] / (x[2] - x[1] + 1) * 100).toFixed(1) + '%">' + x[0] + '<small>' + x[3] + ' / ' + (x[2] - x[1] + 1) + '</small></button>' }).join('');
     el.onclick = function (e) { var b = e.target.closest('button'); if (b) cb(+b.dataset.i) };
     el.onkeydown = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var n = cur + d; if (n >= 0 && n < L.length) { cb(n); el.children[n].focus() } };
   }
-  var io = null;
-  function lazy(els, fn) {
+  /* 작은 그림: 한 번 그린 것은 간직했다가 그대로 다시 놓음(뒤로 갈 때 빈칸이 깜빡이지 않게). 바뀐 그림은 forget(번호) */
+  var io = null, box = {};
+  function forget(k) { delete box[k] }
+  function lazy(els, draw) {
+    var fn = function (t) { draw(t); box[t.dataset.t] = t };
+    els = [].filter.call(els, function (e) { var b = box[e.dataset.t]; if (b) e.replaceWith(b); return !b });
     if (io) io.disconnect();
     if (!('IntersectionObserver' in window)) { [].forEach.call(els, fn); return }
     io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target) } }) }, { rootMargin: '400px' });
@@ -224,7 +233,7 @@ var BK = (function () {
     if (!R.requestFullscreen) { f.hidden = true; return }
     f.onclick = function () { if (D.fullscreenElement) D.exitFullscreen(); else R.requestFullscreen().catch(function () { }) };
   });
-  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy };
+  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy, forget: forget };
 })();
 
 window.SD={"g":4,"n":6,"bh":2,"bw":3,"p":["162045305026006230000001050403000002","150400030000015002020510060005540631","205001640000020130300504062305050060","001005000621004056026040605310010004","005102601450510000060315040030050001","600200040601023400560010206030035006","301004645210002450004000450030003005","016030000640153000064310600003500026","002061360052000214200000020540506100","300001000000001300632504506243000165","560310210005601050000063120000000021","601030020001203010045020400152000300","304006050430200140041000130020006003","003000005630532046010500000402021005","460000035410043100106300000600610040","506412000060000030210054020500405003","000106401000015034600201000012000405","045006200000104020500600030562600100","030420000053043615600000304500060000","000030040021530006610040400060100004","120406000000000010015062000640340100","264005501004000000600053000000450021","030002510006000000050421361000005060","400610000040000400030025042000100254","000020004300040056600000005601160500","600010210040020003006000064500050001","000300602000213046450000004000100400","003005012000140300300050000006030504","020000400206360040000000016402030500","004010060402000000430560006200020100"],"s":["162345345126516234423651251463634512","156423234156415362623514361245542631","235641641253524136316524462315153462","261435453621134256526143645312312564","435162621453513624264315142536356241","651243342651123465564312216534435126","321564645213132456564321456132213645","416532325641153264264315642153531426","452361361452635214214635123546546123","324651165432451326632514516243243165","564312213645631254452163125436346521","651234324561263415145623436152512346","314256652431263145541362135624426513","163254245631532146614523356412421365","461235235416543162126354354621612543","536412142365654231213654321546465123","352146461523215634634251546312123465","345216216453164325523641431562652134","135426426153243615651234314562562341","261435345621534216612543453162126354","123456564231632514415362251643346125","264135531264345612612453123546456321","436512512346124635653421361254245163","425613316542251436634125542361163254","536124214365341256652413425631163542","643215215346421653536124164532352461","541362632154213546456231324615165423","463215512643145362326451254136631524","621354453216362145145623516432234561","254613361452615324432561146235523146"]};
@@ -431,7 +440,7 @@ var s=document.createElement('script');s.src=MON+'/watch.js';s.async=true;(docum
 var tm=false;try{tm=localStorage.getItem('hj-teacher')==='1'}catch(e){}
 if(!tm||window.top!==window.self)return;
 function go(){if(document.getElementById('hj-call'))return;
- var host=document.createElement('div');host.id='hj-call';host.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483646;transition:bottom .18s ease-out';
+ var host=document.createElement('div');host.id='hj-call';host.style.cssText='position:fixed;right:12px;bottom:12px;z-index:2147483646;transition:bottom .18s ease-out';
  var R=host.attachShadow({mode:'open'});
  R.innerHTML='<style>*{box-sizing:border-box;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}'+
  '.b{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border:0;border-radius:10px;background:#0F1C33;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(15,28,51,.28);opacity:.88}'+
@@ -467,15 +476,16 @@ function go(){if(document.getElementById('hj-call'))return;
   if(navigator.clipboard)navigator.clipboard.writeText(lk.value).then(ok,function(){lk.select();document.execCommand('copy');ok()});else{lk.select();document.execCommand('copy');ok()}};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')P.classList.remove('on')});
  document.body.appendChild(host);
- /* 언제나 화면 맨 아래(12px). 왼쪽 아래에 붙은 다른 단추(과학 수업 도구)가 있으면 그 위로 */
- function lift(){lift.q=0;var h=innerHeight,y=12;
+ /* 언제나 화면 맨 아래, 오른쪽 먼저(2026-12-26 선생님 요청) — 거기에 누를 단추가 있으면 왼쪽 아래, 그다음 그 단추 바로 위 */
+ function lift(){lift.q=0;var h=innerHeight,y=12,yl=12;
   if(window.__hjFt)window.__hjFt();   /* 꼬리말 위로 올라가지 않고 언제나 맨 아래 — 겹치면 꼬리말이 자리를 비움(foot.js, 2026-12-25) */
-  document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
-  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 오른쪽 아래, 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
-  y=Math.min(y,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
+  document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)yl=Math.max(yl,h-r.top+10)});
+  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 왼쪽 아래(과학 수업 도구 위), 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
+  yl=Math.min(yl,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
   function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;if(el.closest&&el.closest('.hjfoot'))return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
-  var hit=hitAt(12,y),side='l';
-  if(hit){if(!hitAt(W-12-hw,y))side='r';else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(12,y2))y=y2}}
+  var rx=W-12-hw,hit=hitAt(rx,y),side='r';
+  if(hit){if(!hitAt(12,yl)){side='l';y=yl}else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(rx,y2))y=y2}}
+  if(host.dataset.side!==side){host.dataset.side=side;P.style.left=side==='l'?'0':'auto';P.style.right=side==='r'?'0':'auto';if(window.__hjFt)window.__hjFt()}
   host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
   host.style.bottom=Math.round(Math.max(12,y))+'px'}
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}

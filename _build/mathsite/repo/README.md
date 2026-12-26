@@ -11,3 +11,8 @@
 바로 맞추고 싶으면 Actions 탭 → '원본에서 가져오기' → Run workflow.
 
 만든 사람: 초등교사 홍지희 · hongjihee1005@gmail.com · 유튜브 @hongjihee1005
+
+## 저작권
+
+© 초등교사 홍지희. 수업에는 자유롭게 쓰실 수 있습니다. 허락 없이 고쳐서 나누거나, 다른 곳에 올리거나, 파는 것은 안 됩니다.
+자세한 글: <https://hongjihee1005.github.io/math-game/copyright.html>
