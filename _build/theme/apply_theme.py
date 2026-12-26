@@ -245,16 +245,16 @@ GEX = {1: '받아쓰기, 수학 게임', 2: '받아쓰기, 곱셈', 3: '분수, 
 
 def put_gdir(s, rel):
     s = GDIR_RE.sub('', s)
+    # 2026-12-26: 첫 화면은 '앞이 열린 학교', 학년 쪽은 '교실 책상' — 화면은 _build/home/home.py
+    import importlib.util as U; sp = U.spec_from_file_location('hj_home', ROOT / '_build/home/home.py'); hm = U.module_from_spec(sp); sp.loader.exec_module(hm)
     m = re.fullmatch(r'grade(\d)/index\.html', rel)
     if m:
         g = int(m.group(1)); gd = gdir(g, '')
-        blk = '<!--hj-gdir-->' + gfind(g, gd) + gd + '<!--/hj-gdir-->'
+        blk = '<!--hj-gdir-->' + hm.grade(g, gd, gfind(g, gd)) + '<!--/hj-gdir-->'
         # 원래 카드 묶음은 처음엔 'grid', 한 번 적용한 뒤엔 'grid hj-gold' — 둘 다 찾아야 다시 돌려도 길잡이가 남음(2026-10-29 학년 쪽이 비던 일)
         return re.sub(r'<div class="grid(?: hj-gold)?">', lambda m: blk + '<div class="grid hj-gold">', s, count=1)
     if rel == 'index.html':
-        tabs = ''.join(f'<a class="hd-tab" href="grade{g}/index.html" data-g="{g}" role="tab"><b>{g}</b>학년</a>' for g in range(1, 7))
-        pan = ''.join(gdir(g, f'grade{g}/') for g in range(1, 7))
-        blk = f'<!--hj-gdir--><div class="hj-ghub"><div class="hd-tabs" role="tablist" aria-label="학년 고르기">{tabs}</div>{pan}</div><!--/hj-gdir-->'
+        blk = hm.block(gdir, s)
         return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', blk + r'\1', s, count=1)
     return s
 
