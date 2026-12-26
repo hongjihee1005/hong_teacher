@@ -82,7 +82,7 @@ document.head.append(css);
 
 function panel(){const h=at(),go=([u,n,k])=>`<a href="${u}${h&&k?'#'+h[1]+(k>1?'/'+(h[2]||1):''):''}">${n}</a>`;
  const mk=L.filter(t=>t[2]&&t[0]!==ME),ot=L.filter(t=>!t[2]&&t[0]!==ME);
- return `<b>${h?(h[2]?'이 차시로 이어서':'이 주제로 이어서'):'만들기와 놀이'}</b><div>${h&&h[2]?`<a href="index.html#${h[1]}/${h[2]}">수업 화면</a>`:''}${mk.map(go).join('')}</div><b>그 밖의 자료</b><div>${ot.map(go).join('')}<a href="index.html">창체 자료실</a></div>`}
+ return `<b>${h?(h[2]?'이 차시로 이어서':'이 주제로 이어서'):'만들기와 놀이'}</b><div>${h&&h[2]?`<a href="index.html#${h[1]}/${h[2]}">수업 화면</a>`:''}${mk.map(go).join('')}</div><b>그 밖의 자료</b><div>${ot.map(go).join('')}<a href="index.html">창체 자료실</a><a href="https://hongjihee1005.github.io/hong_teacher/copyright.html" target="_blank" rel="noopener">저작권 안내</a></div>`}
 function nav(){if(ME==='guide.html'||$('.ccn'))return;
  const a=$('.bar>a[href="index.html"],header.top>a[href="index.html"],.set>nav>a[href="index.html"],.r>a[href="index.html"]');if(!a)return;
  const d=document.createElement('details');d.className='ccn';d.innerHTML='<summary>다른 자료</summary><div class="ccp"></div>';
