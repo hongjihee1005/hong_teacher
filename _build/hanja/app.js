@@ -275,6 +275,7 @@
   var h = location.hash.slice(1), m;
   if ((m = /^sheet(?:-(\d+))?$/.exec(h))) { tab('sheet', true); if (m[1]) showSheet(Math.max(0, Math.min(NP - 1, m[1] - 1))) }
   else if ((m = /^exam(?:-(\d+))?$/.exec(h))) { tab('exam', true); if (m[1]) openExam(Math.max(0, Math.min(E.length - 1, m[1] - 1))) }
+  else if (h) { try { m = decodeURIComponent(h) } catch (e) { m = '' } L.forEach(function (x, i) { if (x[0] === m) detail(i) }) }   /* #春 → 그 글자(사자성어 방에서 옴) */
   /* 이 급의 한자를 미리 불러와 글꼴이 바뀌어 보이지 않게 */
   if (document.fonts && document.fonts.load) document.fonts.load('500 40px "Noto Serif KR"', L.map(function (x) { return x[0] }).join('')).catch(function () { });
 })();

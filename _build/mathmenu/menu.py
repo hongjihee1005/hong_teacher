@@ -97,12 +97,13 @@ html:not(#z1):not(#z2):not(#z3) body main:has(>#mb)>.hj-hero{position:absolute!i
 & .gr button{min-height:clamp(46px,6.4vh,60px);border:0;border-radius:12px;background:none;color:#DDEFE7;font-family:inherit;font-weight:700;font-size:clamp(17px,1.4vw,21px);cursor:pointer;white-space:nowrap}
 & .gr button:hover{color:#fff;background:rgba(255,255,255,.08)}
 & .gr button[aria-pressed=true]{background:#FFD24A;color:#33260A}
-& .d{display:none;position:relative;min-height:0;background:var(--cr);color:var(--ik);grid-template-columns:clamp(200px,24%,320px) minmax(0,1fr);overflow:auto}
+&.open .mid{place-items:center;padding:18px}
+& .d{display:none;position:relative;min-height:0;max-width:min(860px,100%);max-height:100%;border-radius:18px;background:var(--cr);color:var(--ik);grid-template-columns:clamp(150px,13vw,220px) minmax(0,auto);align-items:center;padding:clamp(20px,3.4vh,34px) clamp(22px,2.4vw,40px);gap:clamp(18px,2.2vw,36px);overflow:auto}
 &.open .home{display:none}& .d.on{display:grid;animation:mbC .24s ease-out}
 @keyframes mbC{from{transform:translateY(16px) rotate(-.6deg);opacity:.2}}
-& .d .pic{display:grid;place-items:center;background:color-mix(in srgb,var(--c) 17%,var(--cr));padding:10px;min-height:100%}
+& .d .pic{display:grid;place-items:center}
 & .d .pic img{width:100%;height:auto;max-height:100%;object-fit:contain}
-& .d .tx{padding:clamp(18px,3.4vh,38px) clamp(20px,2.6vw,44px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.5vh,14px);min-width:0}
+& .d .tx{padding:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.5vh,14px);min-width:0}
 & .d h2{margin:0;padding:0 52px 0 0;font:400 clamp(34px,3.5vw,56px)/1.15 mbF,sans-serif!important;letter-spacing:-.04em!important;color:var(--c2);display:block}
 & .d h2::before,& .d h2::after{content:none}
 & .d p{margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.5;color:var(--ik)}& .d p.m{font-weight:700;color:var(--c2)}
@@ -116,13 +117,13 @@ html:not(#z1):not(#z2):not(#z3) body main:has(>#mb)>.hj-hero{position:absolute!i
 & .co div{display:grid;align-content:start}& .co u{text-decoration:none;font-weight:800;font-size:16px;color:var(--c2);line-height:1.7}
 & .co a{display:flex;align-items:center;min-height:32px;color:var(--ik);font-size:clamp(14.5px,1.02vw,16.5px);letter-spacing:-.03em;font-weight:600;text-decoration:none;white-space:nowrap}& #d-escape .tx{gap:7px;padding-top:14px;padding-bottom:14px}& .co a:hover{color:var(--c2);text-decoration:underline;text-underline-offset:4px}
 & .co div.me{background:color-mix(in srgb,var(--c) 15%,var(--cr));border-radius:8px;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 15%,var(--cr))}
-& #d-escape,& #d-quizshow{grid-template-columns:clamp(150px,16%,220px) minmax(0,1fr)}
-& .x{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:none;color:var(--ik);cursor:pointer;display:none;place-items:center}&.open .x{display:grid}& .x:hover{background:rgba(0,0,0,.08)}
+& #d-escape,& #d-creative{max-width:100%;grid-template-columns:minmax(0,1fr)}& #d-escape .pic,& #d-creative .pic{display:none}& #d-creative .li.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));width:min(880px,68vw)}
+& .x{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:none;color:var(--ik);cursor:pointer;display:none;place-items:center}&.open .x{display:grid;color:#fff}& .x:hover{background:rgba(255,255,255,.14)}
 & .pawn{position:absolute;left:0;top:0;width:58px;height:auto;pointer-events:none;z-index:5;transform:translate(-200px,0);opacity:0;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3))}
-@media (max-width:1179px) and (min-width:700px){& .q i .w{display:none}& .q i .t{display:inline}&{grid-template-columns:repeat(7,minmax(0,1fr));--h:clamp(84px,calc((100dvh - 150px)/11),118px)}& .q{grid-column:var(--e);grid-row:var(--f)}& .mid{grid-column:2/7;grid-row:2/11}& .q b{font-size:14.5px}
+@media (max-width:1179px) and (min-width:700px){& #d-creative .li.many{width:auto;min-width:46vw}& .q i .w{display:none}& .q i .t{display:inline}&{grid-template-columns:repeat(7,minmax(0,1fr));--h:clamp(84px,calc((100dvh - 150px)/11),118px)}& .q{grid-column:var(--e);grid-row:var(--f)}& .mid{grid-column:2/7;grid-row:2/11}& .q b{font-size:14.5px}
  & .home{grid-template-columns:minmax(0,1fr);justify-items:center;padding:0 24px}& .home p{font-size:clamp(76px,13vw,120px)}& .gr{grid-template-columns:repeat(3,1fr);width:100%}& .gr button:first-child{grid-column:1/-1}
  & .d,& #d-escape,& #d-quizshow{grid-template-columns:minmax(0,1fr);align-content:start}& .d .pic{min-height:0;height:230px}& .d .pic img{height:210px;width:auto}& .d .tx{padding:20px 24px}& .co{grid-template-columns:repeat(4,auto);gap:12px 14px}& #d-escape .pic,& #d-quizshow .pic{height:120px}& #d-escape .pic img,& #d-quizshow .pic img{height:108px}}
-@media (max-width:699px){&{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--h:112px;padding:9px;gap:5px;border-radius:16px}& .q i .w{display:none}& .q i .s{display:inline}& .q{grid-column:auto;grid-row:auto}& .q b{font-size:14.5px}& .q i{font-size:13px}
+@media (max-width:699px){&.open .x{color:var(--ik)}& #d-creative .li.many{width:auto}&{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--h:112px;padding:9px;gap:5px;border-radius:16px}& .q i .w{display:none}& .q i .s{display:inline}& .q{grid-column:auto;grid-row:auto}& .q b{font-size:14.5px}& .q i{font-size:13px}
  & .mid{grid-column:1/-1;grid-row:span 2;order:-1;position:static}& #d-escape,& #d-quizshow{grid-template-columns:minmax(0,1fr)}& .home{grid-template-columns:minmax(0,1fr) auto;padding:0 14px;gap:14px 4px}& .home p{font-size:clamp(42px,13vw,72px)}& .dice{padding:4px;font-size:15px!important;white-space:nowrap}& .dice span{font-size:inherit!important;font-weight:700}& .dice img{width:104px}
  & .gr{grid-template-columns:repeat(4,1fr)}& .gr button{font-size:16px;min-height:44px}
  &.open .home{display:grid}& .d.on{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:90;max-height:82dvh;border-radius:18px 18px 0 0;grid-template-columns:minmax(0,1fr);align-content:start;box-shadow:0 0 0 100vmax rgba(8,24,20,.6);padding-bottom:12px}
@@ -140,7 +141,7 @@ if(k){var d=document.getElementById('d-'+k);d.scrollTop=0;B.style.setProperty('-
 function go(k,push){show(k);var u=location.pathname+location.search+(k?'#'+k:'');if(push)history.pushState({mb:k},'',u);else history.replaceState({mb:k},'',u)}
 function from(){var k=decodeURIComponent(location.hash.slice(1));show(document.getElementById('d-'+k)?k:null)}
 B.addEventListener('click',function(e){var q=e.target.closest('.q'),b=e.target.closest('.gr button');
-if(q){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();if(busy)return;now===q.dataset.k?close():(go(q.dataset.k,!now),pw.style.opacity=0)}else if(b)grade(+b.dataset.g,1);else if(e.target.closest('.x'))close();else if(e.target.closest('.dice'))roll();else if(now&&innerWidth<700&&!e.target.closest('.d'))close()});
+if(q){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button||q.dataset.go&&!busy)return;e.preventDefault();if(busy)return;now===q.dataset.k?close():(go(q.dataset.k,!now),pw.style.opacity=0)}else if(b)grade(+b.dataset.g,1);else if(e.target.closest('.x'))close();else if(e.target.closest('.dice'))roll();else if(now&&innerWidth<700&&!e.target.closest('.d'))close()});
 function close(){var k=now;go(null);var q=Q.filter(function(q){return q.dataset.k===k})[0];if(q)q.focus({preventScroll:true})}
 addEventListener('keydown',function(e){if(e.key==='Escape'&&now)close()});addEventListener('popstate',from);addEventListener('hashchange',from);
 function put(i,ms){var q=Q[i],w=pw.offsetWidth,h=pw.offsetHeight,X=q.offsetLeft+q.offsetWidth/2-w/2,Y=q.offsetTop+q.offsetHeight*.62-h;pw.style.transition='opacity .2s';var a=pw.style.transform||'none';pw.style.opacity=1;pw.style.transform='translate('+X+'px,'+Y+'px)';
@@ -161,18 +162,19 @@ def main():
     if miss: sys.exit(f'수학게임 메뉴: 원래 카드와 GROUPS가 다름 {sorted(miss)}')
     if not len(K) == len(WIDE) == len(TALL): sys.exit(f'칸 수가 다름: 방 {len(K)}, 판 {len(WIDE)}·{len(TALL)}')
     G = [n for n, _, L in GROUPS for _ in L]; hw, ht = heads(WIDE, 11, 7, G), heads(TALL, 7, 11, G); cells = det = ''; i = 0; names = '수학게임'
+    SB = {k: subs(k, C[k][0]) for k in K}   # 안에 고를 것이 없는 방(3D 게임)은 칸을 누르면 바로 들어감(2026-12-26 선생님: 카드가 번잡함)
     for gn, col, L in GROUPS:
         for j, (k, line) in enumerate(L):
             href, nm, gr, how = C[k]; names += nm; a, z = span(gr); (x1, y1), (x2, y2) = WIDE[i], TALL[i]; i += 1; im = uri(k); lab = ''.join(f'<span class="{c}">{gn}</span>' for c, on in (('w', (x1, y1) in hw), ('t', (x2, y2) in ht), ('s', j == 0)) if on)
-            cells += (f'<a class="q" href="{href}" data-k="{k}" data-a="{a}" data-z="{z}" style="--c:{col};--a:{x1};--b:{y1};--e:{x2};--f:{y2}"><i>{lab}</i><img src="{im}" width="340" height="270" alt=""><b>{SHOW.get(nm, nm)}</b></a>\n')
-            S = subs(k, href)
+            cells += (f'<a class="q" href="{href}" data-k="{k}"{'' if SB[k] else ' data-go="1"'} data-a="{a}" data-z="{z}" style="--c:{col};--a:{x1};--b:{y1};--e:{x2};--f:{y2}"><i>{lab}</i><img src="{im}" width="340" height="270" alt=""><b>{SHOW.get(nm, nm)}</b></a>\n')
+            S = SB[k]
             def link(h, t):
                 m = re.fullmatch(r'(\d)학년', t); return f'<a href="{h}"' + (f' data-gr="{m[1]}"' if m else '') + f'>{t}</a>'
             if len(S) > 1: li = f'<div class="co" style="--n:{len(S)}">' + ''.join('<div' + (f' data-gr="{t[0]}"' if re.fullmatch(r'\d학년', t) else '') + f'><u>{t}</u>' + ''.join(link(*q) for q in L2) + '</div>' for t, L2 in S) + '</div>'
             elif S: li = f'<div class="li{" many" if len(S[0][1]) > 14 else ""}">' + ''.join(link(*q) for q in S[0][1]) + '</div>'
             else: li = ''
             gr2 = gr if '학년' in gr else '1~6학년'
-            det += f'<div class="d" id="d-{k}" style="--c:{col};--c2:{dark(col)}"><div class="pic"><img data-of="{k}" width="340" height="270" alt=""></div><div class="tx"><h2>{nm}</h2><p class="m">{gr2}, {how}</p><p>{line}</p><a class="go" href="{href}">{"시작하기" if not S else "방 열기"}</a>{li}</div></div>\n'
+            det += f'<div class="d" id="d-{k}" style="--c:{col};--c2:{dark(col)}"><div class="pic"><img data-of="{k}" width="340" height="270" alt=""></div><div class="tx"><h2>{nm}</h2><p class="m">{gr2}, {how}</p><a class="go" href="{href}">{"시작하기" if not S else "방 열기"}</a>{li}</div></div>\n'
     img = lambda n: 'data:image/webp;base64,' + base64.b64encode((HERE / f'art3d/img/{n}.webp').read_bytes()).decode()
     P = 'html:not(#z1):not(#z2):not(#z3) body main>#mb'; css = re.sub(r'&(?=[ .{:#])', P, CSS)
     gb = ''.join(f'<button type="button" data-g="{n}" aria-pressed="false">{n}학년</button>' if n else '<button type="button" data-g="0" aria-pressed="true">모든 학년</button>' for n in range(7))

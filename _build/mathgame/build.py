@@ -13,17 +13,11 @@
 import base64, re, sys, json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / '_build/break')); import kit
 
-GRADES = {
-  1: dict(ico='🐣', acc='#D94F72', intro='10까지의 덧셈과 뺄셈부터 두 자리 수 계산까지! 단원을 고르고, 좋아하는 게임으로 계산 연습을 해 봐요.'),
-  2: dict(ico='🌱', acc='#3A8F3A', intro='받아올림·받아내림이 있는 계산과 곱셈구구를 게임으로 연습해요. 곱셈구구는 단별로 골라서 할 수도 있어요.'),
-  3: dict(ico='🚀', acc='#2F6FD6', intro='세 자리 수의 덧셈과 뺄셈, 곱셈, 나눗셈, 분수와 소수를 교과서 단원별로 골라 게임으로 연습해요.'),
-  4: dict(ico='🌈', acc='#8150C8', intro='큰 수의 곱셈과 나눗셈, 분수와 소수의 덧셈·뺄셈을 게임으로 연습해요.'),
-  5: dict(ico='⭐', acc='#C9661A', intro='혼합 계산, 약수와 배수, 약분과 통분, 분수와 소수의 곱셈을 게임으로 연습해요.'),
-  6: dict(ico='🎓', acc='#1C8C7A', intro='분수의 나눗셈과 소수의 나눗셈을 게임으로 연습해요. 지난 학년 계산이 헷갈리면 다른 학년 방에도 들러 보세요.'),
-}
+GRADES = range(1, 7)
+ACC = {1: '#E85A84', 2: '#46A850', 3: '#3E7FE6', 4: '#8C5CDB', 5: '#F08A2A', 6: '#1B9E90'}
 
 def check():
     r = subprocess.run(['node', str(HERE / 'check.js')], capture_output=True, text=True)
@@ -37,12 +31,10 @@ def extra(kind):   # 따로 만든 게임 games/<id>.js·.meta.js·.css (2026-12
     if kind == 'gm': return sorted(f for f in d.glob('*.js') if not f.name.endswith('.meta.js'))
     return sorted(d.glob('*.css'))
 
-def thumbs():   # 게임 카드 그림: thumbs3d/<id>.webp를 data URI로 넣음 (수학 사이트로 html만 복사되므로 파일로 두지 않음, 2026-12-16)
-    out = []
-    for f in sorted((HERE / 'thumbs3d').glob('*.webp')):
-        b64 = base64.b64encode(f.read_bytes()).decode()
-        out.append(f"THUMB['{f.stem}'] = '<svg viewBox=\"0 0 160 100\" aria-hidden=\"true\"><image href=\"data:image/webp;base64,{b64}\" width=\"160\" height=\"100\"/></svg>';")
-    return '\n'.join(out)
+def pics():   # 그림판의 물건: art3d/img/<id>.webp를 data URI로(수학 사이트로 html만 복사되므로 파일로 두지 않음)
+    L = sorted((HERE / 'art3d/img').glob('*.webp'))
+    if len(L) != 20 or any(f.stat().st_size < 2000 or f.read_bytes()[:4] != b'RIFF' for f in L): sys.exit('그림판의 물건 그림이 모자라거나 비어 있음(art3d/img)')
+    return '\n'.join(f"PIC['{f.stem}'] = 'data:image/webp;base64,{base64.b64encode(f.read_bytes()).decode()}';" for f in L)
 
 def fx3d_css():   # 게임 화면 입체 그림: fx3d/fx3d.css의 중괄호 두 겹 이름을 fx3d/<이름>.webp data URI로 (2026-12-16)
     d = HERE / 'fx3d'
@@ -65,29 +57,43 @@ def fx3d_js():   # 게임 인물·물건 입체 그림: fx3d/fx3d.js의 중괄�
 
 def app(rd):
     s = rd(HERE / 'app.js')
-    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')) + '\n' + thumbs() + '\n' + fx3d_js(), 1)
+    s = s.replace('/*@EXTRA_META@*/', '\n'.join(rd(f) for f in extra('meta')) + '\n' + pics() + '\n' + fx3d_js(), 1)
     return s.replace('/*@EXTRA_GM@*/', '\n'.join(rd(f) for f in extra('gm')), 1)
 
+def bold(css):   # 예전 제목 글꼴(Jua) 자리는 굵게, 본문 글꼴 자리는 보통 굵기로(글꼴은 kit.py의 하나)
+    def one(m):
+        b = m[2]
+        if 'font-family:var(--display)' in b: b = re.sub(r'font-weight:400;?', '', b).replace('font-family:var(--display)', 'font-weight:700')
+        return m[1] + '{' + b.replace('font-family:var(--body)', 'font-weight:500').replace('font-weight:400', 'font-weight:600') + '}'
+    return re.sub(r'([^{}]+)\{([^{}]*)\}', one, css)
+
+HOW = ('<ul><li>정답 하나에 <b>10점</b>, 빨리 맞힐수록 최대 10점을 더 받아요.</li><li>이어서 맞히면 점수가 더 붙고, 틀리면 이어 맞힌 수가 0이 돼요.</li><li>다섯 문제를 맞힐 때마다 조금씩 빨라져요.</li>'
+       '<li><b>기초</b>는 쉬운 수와 넉넉한 시간, <b>심화</b>는 큰 수와 짧은 시간이에요. 최고 점수는 난이도마다 따로 남아요.</li><li>문제는 할 때마다 새로 나오고, 최고 점수는 이 기기에만 남아요.</li></ul>')
+
 def build(g, U):
-    G = GRADES[g]; rd = lambda p: p.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="g{k}.html"' + (' aria-current="page"' if k == g else '') + f'>{k}학년</a>' for k in GRADES)
+    rd = lambda p: p.read_text(encoding='utf-8'); acc = ACC[g]
+    out = ROOT / 'project' / 'mathgame' / f'g{g}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''
     data = json.dumps(dict(g=g, units=U[str(g)]), ensure_ascii=False, separators=(',', ':'))
-    rep = {'G': str(g), 'ICO': G['ico'], 'INTRO': G['intro'], 'GNAV': gnav, 'DATA': data,
-           'CSS': (rd(HERE / 'page.css') + ''.join(rd(f) for f in extra('css'))).replace('{ACC}', G['acc']) + fx3d_css(), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '학년별 단원의 계산을 게임으로 반복 연습하는 자료입니다.'),
-           'SKILLS': rd(ROOT / '_build' / 'arith' / 'skills.js'), 'CHOICES': rd(HERE / 'choices.js'), 'APP': app(rd),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))   # 한 번에 바꿈(넣은 내용 속 {…}는 건드리지 않음)
-    out = ROOT / 'project' / 'mathgame' / f'g{g}.html'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', t, flags=re.S)
-    if strip(old) == s: return False
+    used = set(re.findall(r'class=["\'][^"\']*["\']', rd(HERE / 'app.js').split('/* ── 게임 공통 ── */')[1] + ''.join(rd(f) for f in extra('gm')))); used = {c for u in used for c in re.findall(r'[\w-]+', u[7:-1])}
+    both = used & {c for c in re.findall(r'\.([a-zA-Z][\w-]*)', re.sub(r'url\([^)]*\)|/\*.*?\*/', '', rd(HERE / 'room.css'), flags=re.S))} - {'mg-stage', 'on'}
+    if both: sys.exit(f'고르는 화면(room.css)과 게임 속 이름이 겹침: {sorted(both)}')   # 겹치면 게임 속 배치가 깨짐(12-17~12-26 답 단추, 빙고 대결)
+    dk = '#%02X%02X%02X' % tuple(int(int(acc[i:i + 2], 16) * .62) for i in (1, 3, 5))
+    css = f':root{{--acc:{acc};--dk:{dk};}}\n' + rd(HERE / 'room.css') + bold(rd(HERE / 'game.css') + ''.join(rd(f) for f in extra('css'))).replace('{ACC}', acc) + fx3d_css()
+    body = rd(HERE / 'page.html')
+    gr = ''.join(f'<a href="g{k}.html"' + (' aria-current="page"' if k == g else '') + f'>{k}학년</a>' for k in GRADES)
+    top = kit.icons(f'<header class="bk-top"><a href="../math/index.html">{{i:back}}<span class="bk-hide">수학게임</span></a><i aria-hidden="true"></i><h1 class="ap-h">교과수학게임</h1><nav class="bk-gr" aria-label="학년">{gr}</nav><span class="bk-sp"></span>'
+                    f'<details class="bk-pop rt bk-how"><summary>{{i:help}}<span class="bk-hide">점수</span></summary><div>{HOW}</div></details><button type="button" id="bkFull">{{i:full}}<span class="bk-hide">전체 화면</span></button></header>')
+    js = '\n'.join((rd(ROOT / '_build/arith/skills.js'), rd(HERE / 'choices.js'), f'window.MG={data};', app(rd)))
+    text = re.sub(r'data:[^"\')]+', '', top + body + js + kit.FOOT)
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{g}학년 교과수학게임 · 기타 · 초등교사 홍지희</title>\n'
+         f'<meta name="description" content="{g}학년 교과수학게임 — 단원별 계산을 게임 스무 가지로 연습해요. 할 때마다 새 문제가 나와요.">\n<meta name="hj-notheme" content="1">\n<style>{kit.font(text, old)}\n{rd(ROOT / "_build/break/base.css")}\n{css}</style></head>'
+         f'<body data-v="pick" data-g="{g}">\n{top}\n<main>\n{body}</main>\n<div class="mg-stage" id="mgStage" hidden></div>\n{kit.FOOT}\n<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
+    if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
 if __name__ == '__main__':
     if not check(): sys.exit('수학게임 점검 실패')
     if sys.argv[1:] == ['check']: sys.exit(0)
     U = json.loads((HERE / 'units.json').read_text(encoding='utf-8'))
-    n = sum(build(g, U) for g in GRADES)
+    n = sum(build(g, U) for g in GRADES if len(sys.argv) < 2 or str(g) in sys.argv[1:])
     print(f'수학게임 {n}개 페이지 다시 만듦 (모두 {len(GRADES)}개)')
