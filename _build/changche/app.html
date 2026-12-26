@@ -589,7 +589,7 @@ const MORE=(set,L,i)=>{const a=`#${set.id}/${i+1}`,y=(c,u,n)=>c?[[u,n]]:[];retur
 ['만들고 확인하기',[...y(L.check,'check.html'+a,'배움 확인지'),...y(1,'poster.html'+a,'교실 포스터'),...y(!L.nobook,'book.html#'+set.id,'약속 책')]],
 ['집으로 보내고 적기',[...y(!L.noletter,'letter.html'+a,'가정 알림장'),...y(1,'log.html'+a,'수업 기록장에 적기')]]]};
 function lessonView(set){const n=set.lessons.length,i=Math.min(S.les,n-1),L=set.lessons[i],mn=window.CCDECK&&CCDECK.menu(set.sub),pl=L.play?`${PLAY}play/${sidOf(set)}.html#${i+1}`:'';
- return `<div class="vw k-${S.kind} ${window.CCMENU?CCMENU.field(set):''}" style="${mn?mn.style:''}">
+ return `<div class="vw k-${S.kind}" style="${mn?mn.style:''}">
 <header class="vh"><button class="vb" data-back="1" aria-label="자료 목록으로">← 목록</button>
 <details class="vdd vles"><summary><small>${set.grade}학년 ${esc(subN(set.sub))} · ${i+1}차시</small><b>${esc(L.t)}</b></summary><div class="vpan"><ol>${set.lessons.map((p,j)=>`<li><button data-l="${j}" class="${j===i?'on':''}"><i>${j+1}</i>${esc(p.t)}</button></li>`).join('')}</ol></div></details>
 <span class="vnp"><button class="vb" data-l="${i-1}" ${i?'':'disabled'}>이전 차시</button><button class="vb" data-l="${i+1}" ${i<n-1?'':'disabled'}>다음 차시</button></span></header>
