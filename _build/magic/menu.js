@@ -1,0 +1,4 @@
+(function(){var B=document.getElementById('ml'),A=[].slice.call(B.querySelectorAll('.g a')),K='hj-magic-v1',re=B.querySelector('.t button');
+function draw(){var r={},n=0;try{r=JSON.parse(localStorage.getItem(K))||{}}catch(e){}A.forEach(function(a){var o=!!(r[a.dataset.i]||{}).o;n+=o;a.classList.toggle('on',o);a.setAttribute('aria-label',a.querySelector('b').textContent+(o?', 봉인을 풀었음':''))});
+B.querySelector('.t span').textContent=n===8?'여덟 통의 봉인을 모두 풀었어요!':n?'봉인된 편지가 '+(8-n)+'통 남았어요':'마술을 해내면 봉인이 풀리고 비밀을 읽을 수 있어요';re.hidden=!n}
+re.addEventListener('click',function(){var r={};try{r=JSON.parse(localStorage.getItem(K))||{};Object.keys(r).forEach(function(k){delete r[k].o});localStorage.setItem(K,JSON.stringify(r))}catch(e){}draw()});draw();addEventListener('pageshow',function(e){if(e.persisted)draw()})})();

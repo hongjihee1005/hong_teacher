@@ -1,0 +1,20 @@
+/* 수학 마술 메뉴 — 봉인된 편지 여덟 통(2026-12-26 시안 5). 해낸 마술의 편지는 열려 있음 */
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ml){max-width:none!important;width:auto!important;padding:0!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ml)>*:not(#ml):not(footer):not(.hj-hero){display:none!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ml)>.hj-hero{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#ml)>footer{padding-left:16px!important;padding-right:16px!important}
+&{--ik:#4E4034;box-sizing:border-box;min-height:calc(100dvh - 69px);display:flex;flex-direction:column;padding:clamp(14px,2.6vh,34px) clamp(14px,3vw,64px) clamp(14px,2.4vh,30px);background:#E6DED2;color:var(--ik)}
+& *{box-sizing:border-box}
+& .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px clamp(16px,2vw,36px)}
+& .t p{margin:0;font:700 clamp(36px,3.4vw,64px)/1.2 mlF,serif;letter-spacing:-.03em;white-space:nowrap}
+& .t span{font-size:clamp(17px,1.35vw,24px)!important;font-weight:600;color:#6F6254}
+& .t button{margin-left:auto;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:#6F6254;font:700 clamp(16px,1.2vw,21px)/1 inherit;font-family:inherit;cursor:pointer}& .t button:hover{background:#D9CFBF;color:var(--ik)}& .t button[hidden]{display:none}
+& .g{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:clamp(4px,1vh,16px) clamp(10px,2vw,40px);padding-top:clamp(6px,1.4vh,20px)}
+& .g a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;border-radius:14px;color:var(--ik);text-decoration:none;text-align:center}
+& .g svg{flex:0 1 auto;width:min(100%,calc(29vh*1.17),400px);height:auto;min-height:0;overflow:visible;filter:drop-shadow(0 6px 6px rgba(90,70,48,.22));transform:rotate(var(--r));transition:transform .2s}
+& .g a:hover svg,& .g a:focus-visible svg{transform:rotate(0) translateY(-6px) scale(1.03)}
+& .g b{font:700 clamp(21px,1.7vw,32px)/1.35 mlF,serif;letter-spacing:-.02em;text-wrap:balance}
+& .op{display:none}& .on .op{display:inline}& .on .sl{display:none}
+& text{font-family:inherit}
+@media (max-width:860px){& .g{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:18px 14px}& .g svg{width:min(100%,330px)}& .g b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){& .g svg{transition:none}}
