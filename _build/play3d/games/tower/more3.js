@@ -2,6 +2,10 @@
   /* 남김없이 쌓기: 블록을 모두 써서 층마다 꼭 맞게. 앞에서부터 큰 것만 채우면 막히게 골랐음 */
   var PK = [{ w: 10, b: [5, 3, 2, 6, 4] }, { w: 10, b: [7, 6, 5, 4, 3, 3, 2] }, { w: 10, b: [8, 6, 4, 4, 3, 3, 1, 1] }, { w: 12, b: [9, 7, 6, 5, 4, 3, 2] }, { w: 15, b: [9, 8, 7, 6, 5, 4, 3, 3] }, { w: 20, b: [13, 12, 9, 8, 7, 5, 4, 2] }],
     TW = [{ b: [1, 2, 3] }, { b: [2, 3, 4] }, { b: [1, 3, 4, 6] }, { b: [2, 4, 8] }, { b: [3, 5, 6, 8] }, { b: [1, 2, 3, 4, 5, 7] }], WY = [[7, 2], [10, 2], [6, 3], [8, 3], [10, 3]];
+  /* 할 때마다 새 블록(2026-12-26): 층을 먼저 나누고 섞음 / 두 층을 같게는 되는 것과 안 되는 것을 섞음 */
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)) }
+  function mkPack() { return [[10, 2, 5], [10, 3, 7], [10, 3, 8], [12, 3, 7], [15, 3, 8], [20, 4, 9]].map(function (c, i) { for (var k = 0; k < 500; k++) { var b = [], r; for (r = 0; r < c[1]; r++) { var x = rnd(2, c[0] - 2), y = c[0] - x; if (y > 4 && Math.random() < .6) { var z = rnd(1, y - 1); b.push(x, z, y - z) } else b.push(x, y) } if (b.length === c[2] && Math.max.apply(0, b) < c[0] - 1 && new Set(b).size > b.length / 2) return { w: c[0], b: K.shuf(b).sort(function (p, q) { return q - p }) } } return PK[i] }) }
+  function mkTwin() { var ok = K.shuf([1, 1, 1, 0, 0, 0]); return [3, 3, 4, 4, 5, 6].map(function (n, i) { for (var k = 0; k < 800; k++) { var b = K.shuf([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, n).sort(function (p, q) { return p - q }), s = sum(b), y = split2(b); if (!!y === !!ok[i] && (y || s % 2 || b[n - 1] * 2 > s)) return { b: b } } return TW[i] }) }
   function sum(a) { return a.reduce(function (p, q) { return p + q }, 0) }
   function split2(b) { var s = sum(b), i, m; if (s % 2) return null; for (m = 1; m < 1 << b.length; m++) { var a = b.filter(function (_, i) { return m >> i & 1 }); if (sum(a) * 2 === s) return a } return null }
   /* T를 k개로 나누는 모든 방법(차례는 보지 않음) */
@@ -20,8 +24,8 @@
   function tapRow(X) { return function () { var h = K.hit(X.m.filter(function (m) { return m.visible }).concat(X.f)); if (!h) return; h.top.userData.k === 'b' ? X.put(h.top.i) : X.pick(h.top.r) } }
   function bbtn(b, X) { return b.map(function (n, i) { return ['<b style="--c:' + C[i % 6] + '">' + n + '</b>', function () { X.put(i) }, 'nb' + (X.pl[i] >= 0 ? ' used' : '')] }) }
   function pack() {
-    crane.visible = true; var X = K.xs = { r: 0, bad: 0 }, G = K.enter(Object.assign(stage(5), { tap: function () { tapRow(X)() } })); next();
-    function next() { K.clear(G); X.f = []; X.d = 0; var q = PK[X.r], L = sum(q.b) / q.w; X.q = q; X.L = L; K.cam(stage(L * 1.66).cam); rows(G, X, L, q.w, q.b, W10 / q.w); X.ui = ui; X.draw(); ui() }
+    crane.visible = true; var X = K.xs = { r: 0, bad: 0, Q: mkPack() }, G = K.enter(Object.assign(stage(5), { tap: function () { tapRow(X)() } })); next();
+    function next() { K.clear(G); X.f = []; X.d = 0; var q = X.Q[X.r], L = sum(q.b) / q.w; X.q = q; X.L = L; K.cam(stage(L * 1.66).cam); rows(G, X, L, q.w, q.b, W10 / q.w); X.ui = ui; X.draw(); ui() }
     function ui() { var q = X.q, left = X.pl.filter(function (p) { return p < 0 }).length, full = X.pl.every(function (p) { return p >= 0 }); if (full) { win1(); return } K.px('블록을 모두 써서 ' + ['', '', '두', '세', '네'][X.L] + ' 층을 꼭 맞게 쌓아요 <em>' + (X.r + 1) + '/6</em>', '한 층은 ' + q.w + '칸, 지금 층은 ' + (q.w - X.len(X.row)) + '칸 남았어요. 놓은 블록을 누르면 빠져요', bbtn(q.b, X).concat([['모두 빼기', function () { X.bad++; K.snd.tap(); X.pl = X.pl.map(function () { return -1 }); X.ord = []; X.row = 0; X.draw(); ui() }]])); if (left && q.b.every(function (n, i) { return X.pl[i] >= 0 || fl().every(function (f) { return f < n }) })) K.tell('더 넣을 자리가 없어요. 몇 개를 빼고 짝을 바꿔 봐요', '', 3200) }
     function fl() { var a = []; for (var r = 0; r < X.L; r++) a.push(X.q.w - X.len(r)); return a }
     function win1() { X.d = 1; K.snd.ok(); K.burst(V(0, X.L * 1.6, 1), C, 30, { v: 4 }); var t = []; for (var r = 0; r < X.L; r++) t.push(X.q.b.filter(function (_, i) { return X.pl[i] === r }).join(' + ')); K.px('남김없이 쌓았어요!', '층마다 ' + X.q.w + '칸이에요. ' + t.join(', '), [[X.r < 5 ? '이어서' : '결과 보기', function () { K.snd.tap(); if (++X.r < 6) next(); else K.fin(db, 'pk', X.bad < 3 ? 3 : X.bad < 7 ? 2 : 1, '블록을 잘 짜 맞추었어요', '<p>짝이 하나뿐인 큰 블록부터 자리를 정하면 쉬워요.</p>', pack) }, 'go']]) }
@@ -36,8 +40,8 @@
   }
   /* 두 층을 같게: 될 때도 있고 안 될 때도 있음 */
   function twin() {
-    crane.visible = true; var X = K.xs = { r: 0, s: 0, say: say }, G = K.enter(Object.assign(stage(4), { tap: function () { tapRow(X)() } })); next();
-    function next() { K.clear(G); X.f = []; X.d = 0; X.w = 0; var b = X.b = TW[X.r].b; X.ok = split2(b); X.mx = sum(b); rows(G, X, 2, 0, b, Math.min(.8, 9 / X.mx)); X.ui = ui; X.draw(); ui() }
+    crane.visible = true; var X = K.xs = { r: 0, s: 0, say: say, Q: mkTwin() }, G = K.enter(Object.assign(stage(4), { tap: function () { tapRow(X)() } })); next();
+    function next() { K.clear(G); X.f = []; X.d = 0; X.w = 0; var b = X.b = X.Q[X.r].b; X.ok = split2(b); X.mx = sum(b); rows(G, X, 2, 0, b, Math.min(.8, 9 / X.mx)); X.ui = ui; X.draw(); ui() }
     function ui() { K.px('블록을 모두 써서 두 층의 길이를 똑같게 할 수 있을까요? <em>' + (X.r + 1) + '/6</em>', '아래층 ' + X.len(0) + '칸, 위층 ' + X.len(1) + '칸. 층을 누르고 블록을 골라요', bbtn(X.b, X).concat([[X.row ? '아래층에 놓기' : '위층에 놓기', function () { X.pick(1 - X.row) }], ['똑같아요', function () { say(1) }, 'go'], ['만들 수 없어요', function () { say(0) }, 'go']])) }
     function say(y) { if (X.d) return; if (y) { if (X.pl.some(function (p) { return p < 0 })) { K.snd.no(); K.tell('아직 쓰지 않은 블록이 있어요', 'bad'); return } if (X.len(0) !== X.len(1)) { X.w = 1; K.snd.no(); K.tell('두 층의 길이가 달라요', 'bad'); return } } else if (X.ok) { X.w = 1; K.snd.no(); K.tell('만들 수 있어요. 모두 더한 길이의 반은 몇 칸일까요?', 'bad', 3400); return } X.d = 1; if (!X.w) X.s++; K.snd.ok(); var s = sum(X.b); K.px(y ? '맞아요! 두 층 모두 ' + s / 2 + '칸이에요' : '맞아요! 똑같게 할 수 없어요', y ? '모두 더하면 ' + s + '칸, 그 반은 ' + s / 2 + '칸이에요' : s % 2 ? '모두 더하면 ' + s + '칸이에요. 홀수라서 똑같이 둘로 나눌 수 없어요' : '반은 ' + s / 2 + '칸인데, 가장 큰 블록이 ' + Math.max.apply(0, X.b) + '칸이라 넘쳐요', [[X.r < 5 ? '이어서' : '결과 보기', function () { K.snd.tap(); if (++X.r < 6) next(); else K.fin(db, 'tw', X.s > 5 ? 3 : X.s > 3 ? 2 : 1, '똑같게 되는지 잘 따졌어요', '<p>모두 더한 길이를 먼저 알아보면, 해 보지 않고도 안 되는 때를 알 수 있어요.</p>', twin) }, 'go']]) }
   }
