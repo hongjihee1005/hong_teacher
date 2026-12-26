@@ -1,3 +1,4 @@
+/* (2026-12-26) 나무판과 돌은 입체로 만들어 찍은 그림(art3d/board.json → window.GBIMG) */
 /* 바둑판 그리기 — window.GB.make(host, {onPt})
    view.set({n, pos, marks, lines, coords}) : pos = 판 글('…/…') 또는 n×n 배열
    marks = {c3: 'hi' | ['dot','ring'] | {t:'label', s:'글'}}  (열쇠는 점 이름 또는 점 번호)
@@ -5,7 +6,7 @@
    lines = [['r', 3], ['c', 2], …] : 가로줄(아래에서 3째)·세로줄(왼쪽에서 2째)을 굵게 칠함 */
 (function (G) {
   'use strict';
-  var S = 100, NS = 'http://www.w3.org/2000/svg', GO = G.GO;
+  var S = 100, NS = 'http://www.w3.org/2000/svg', GO = G.GO, GI = G.GBIMG || {};
   function make(host, opts) {
     opts = opts || {};
     var wrap = document.createElement('div'); wrap.className = 'bd-board'; host.appendChild(wrap);
@@ -15,9 +16,7 @@
     function draw() {
       var n = st.n, W = (n - 1) * S + 2 * M, h = [], i;
       h.push('<svg class="bd-svg" viewBox="0 0 ' + W + ' ' + W + '" xmlns="' + NS + '" role="img" aria-label="' + n + '줄 바둑판">');
-      h.push('<defs><radialGradient id="bdB" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6A6A6A"/><stop offset=".45" stop-color="#202020"/><stop offset="1" stop-color="#050505"/></radialGradient>' +
-        '<radialGradient id="bdW" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#ECEAE4"/><stop offset="1" stop-color="#C9C5BB"/></radialGradient></defs>');
-      h.push('<rect x="0" y="0" width="' + W + '" height="' + W + '" fill="#E4BD78"/>');
+      h.push('<image href="' + GI.wood + '" x="0" y="0" width="' + W + '" height="' + W + '" preserveAspectRatio="none"/>');
       var mk = {}; Object.keys(st.marks).forEach(function (k) { var v = st.marks[k]; mk[key(k)] = Array.isArray(v) ? v : [v]; });
       Object.keys(mk).forEach(function (i) { if (mk[i].indexOf('zone') >= 0) { var p = xy(+i); h.push('<rect x="' + (p[0] - S / 2) + '" y="' + (p[1] - S / 2) + '" width="' + S + '" height="' + S + '" fill="rgba(80,140,255,.28)"/>'); } });
       for (i = 0; i < n; i++) {
@@ -42,7 +41,7 @@
       }); });
       for (i = 0; i < n * n; i++) if (st.pos[i] !== '.') {
         var q = xy(i), dim = (mk[i] || []).indexOf('dim') >= 0;
-        h.push('<g class="bd-st" data-pt="' + i + '"' + (dim ? ' opacity=".35"' : '') + '><circle cx="' + (q[0] + 3) + '" cy="' + (q[1] + 5) + '" r="46" fill="rgba(0,0,0,.25)"/><circle cx="' + q[0] + '" cy="' + q[1] + '" r="46" fill="url(#bd' + (st.pos[i] === 'b' ? 'B' : 'W') + ')"' + (st.pos[i] === 'w' ? ' stroke="#9C978C" stroke-width="2"' : '') + '/></g>');
+        h.push('<g class="bd-st" data-pt="' + i + '"' + (dim ? ' opacity=".35"' : '') + '><circle cx="' + (q[0] + 4) + '" cy="' + (q[1] + 7) + '" r="46" fill="rgba(50,28,6,.32)"/><image href="' + GI[st.pos[i]] + '" x="' + (q[0] - 48) + '" y="' + (q[1] - 48) + '" width="96" height="96"/></g>');
       }
       Object.keys(mk).forEach(function (i) {
         var p = xy(+i), cx = p[0], cy = p[1], c = st.pos[+i], fg = c === 'b' ? '#fff' : '#1E1A17';
