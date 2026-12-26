@@ -45,9 +45,10 @@
   var ROWS = [['Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', 'Backspace'],
     ['Tab', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft', 'BracketRight', 'Backslash'],
     ['CapsLock', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote', 'Enter'],
-    ['ShiftLeft', 'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'ShiftRight'], ['Space']];
-  var WIDE = { Backspace: 2, Tab: 1.5, Backslash: 1.5, CapsLock: 1.8, Enter: 2.2, ShiftLeft: 2.4, ShiftRight: 2.6, Space: 7 };
-  var LAB = { Backspace: '지우기', Tab: 'Tab', CapsLock: 'Caps', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', Space: '띄어쓰기' };
+    ['ShiftLeft', 'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'ShiftRight'], ['ControlLeft', 'MetaLeft', 'AltLeft', 'Space', 'AltRight', 'Lang2', 'ContextMenu', 'ControlRight']];   // 맨 아랫줄은 모양만(연습에는 띄어쓰기만 씀)
+  var WIDE = { Backspace: 2, Tab: 1.5, Backslash: 1.5, CapsLock: 1.75, Enter: 2.25, ShiftLeft: 2.25, ShiftRight: 2.75, Space: 6.25, ControlLeft: 1.25, MetaLeft: 1.25, AltLeft: 1.25, AltRight: 1.25, Lang2: 1.25, ContextMenu: 1.25, ControlRight: 1.25 };
+  var LAB = { Backspace: '지우기', Tab: 'Tab', CapsLock: 'Caps', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', Space: '', ControlLeft: 'Ctrl', MetaLeft: '⊞', AltLeft: 'Alt', AltRight: '한/영', Lang2: '한자', ContextMenu: '≡', ControlRight: 'Ctrl' };
+  var CAPC = { L5: '5', L4: '4', L3: '3', L2: 'l', R2: 'r', R3: '3', R4: '4', R5: '5', T: 't' };   // 키캡 그림(img/kb/<너비>_<색>.webp)
   function kbHTML(ko) {
     var m = mapFor(ko), en = mapFor(false), h = '';
     ROWS.forEach(function (r, ri) {
@@ -55,7 +56,8 @@
       r.forEach(function (c) {
         var p = m[c], lab = LAB[c] || '', sub = '';
         if (p) { lab = ko && KJ[c] ? p[0] : (/^Key/.test(c) ? p[1] : p[0]); sub = ko && KJ[c] ? (p[1] !== p[0] ? p[1] : '') + '<s>' + en[c][1] + '</s>' : (/^Key/.test(c) ? '' : p[1]) }
-        h += '<span class="ty-k f-' + (FING[c] || 'X') + (c === 'KeyF' || c === 'KeyJ' ? ' bump' : '') + '" data-c="' + c + '" style="--w:' + (WIDE[c] || 1) + '"><b>' + esc(lab) + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</span>';
+        var bp = c === 'KeyF' || c === 'KeyJ';
+        h += '<span class="ty-k' + (p ? '' : ' fn') + '" data-c="' + c + '" style="--w:' + (WIDE[c] || 1) + ';--i:url(img/kb/' + (WIDE[c] || 1) + '_' + (CAPC[FING[c]] || 'x') + (bp ? '_b' : '') + '.webp)"><b>' + esc(lab) + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</span>';
       });
       h += '</div>';
     });
