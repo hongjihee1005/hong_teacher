@@ -178,7 +178,12 @@ def wide(s):
 
 def cover(title):
     """책 한 권의 표지 그림(제목은 HTML 글자로 위에 적음). 장식이라 화면 읽기에서는 건너뜀"""
-    m, p = BOOK[title]; b, l, a = P[p]
+    return draw(*BOOK[title])
+
+
+def draw(m, p):
+    """그림 이름과 색 묶음으로 그림(세계시민 책 _build/gced-books/art.py도 함께 씀)"""
+    b, l, a = P[p]
     s = re.sub(r'(fill|stroke)="([LABK])"', lambda x: f'{x[1]}="{ {"L": l, "A": a, "B": b, "K": "#000"}[x[2]] }"' + (f' {x[1]}-opacity=".17"' if x[2] == 'K' else ''), wide(M[m]))
     return f'<svg viewBox="-7 12 92 88" aria-hidden="true" focusable="false">{s}</svg>'
 
