@@ -1,0 +1,17 @@
+/* 음악 그림 도우미: 진짜 악보 기호(Noto Music)를 두툼하게, 음표, 쪽 안의 입체 악기(model3d.js) */
+import { THREE, el, cy, bx, to, G, R, S, one, N, flat, at, GOLD, WD, DW } from '../../words/pic3d/kit.js';
+import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
+import { mat } from '../../escape3d/core3d.js';
+import GL from '../glyphs.json';
+import '../model3d.js';
+export const gl = (n, h = 2, c = 0x4a3a8a, d = .22) => { const p = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${GL[n].d}"/></svg>`), [x0, y0, x1, y1] = GL[n].b, k = h / (y1 - y0), g = new THREE.Group(); p.paths.forEach(q => SVGLoader.createShapes(q).forEach(s => { const e = new THREE.ExtrudeGeometry(s, { depth: d / k, bevelEnabled: true, bevelSize: .025 / k, bevelThickness: .03 / k, bevelSegments: 3, curveSegments: 10 }); const m = new THREE.Mesh(e, mat(c, .55)); m.castShadow = m.receiveShadow = true; g.add(m) })); g.scale.set(k, k, k); g.position.set(-(x0 + x1) / 2 * k, -y0 * k, -d / 2); const o = new THREE.Group(); o.add(g); return o };
+/* 음표: k 'w' 온 · 'h' 2분 · 'q' 4분 · 'e' 8분, dot = 점음표. 머리 가운데가 0,0 */
+export const nt = (k = 'q', c = 0x3b6fb8, s = 1, dot = 0) => { const L = [k === 'w' || k === 'h' ? R(S(to(.24, .095, c), 1.25, .85, 1.1), 0, 0, k === 'w' ? 0 : .35) : R(el(.32, c, 0, 0, 0, 1.25, .88, .75), 0, 0, .35)]; if (k !== 'w') L.push(cy(.05, .05, 1.75, c, .33, .95, 0)); if (k === 'e') L.push(flat([[.33, 1.82], [.45, 1.45, .95, 1.35, .78, .75], [.8, 1.1, .5, 1.15, .33, 1.3]], .12, c)); if (dot) L.push(el(.13, dot, .72, .02, 0)); return S(one(G(...L)), s) };
+export const bm = (c = 0xe5607a, s = 1) => S(one(G(...[0, 1].flatMap(i => [R(el(.32, c, i * 1.1, i * .12, 0, 1.25, .88, .75), 0, 0, .35), cy(.05, .05, 1.6, c, i * 1.1 + .33, .88 + i * .12, 0)]), R(bx(1.2, .24, .13, c, .88, 1.68, 0, .03), 0, 0, .11))), s);
+export const lines = (w = 6, g = .5, c = 0x3a3f52, z = 0) => one(G(...N(5, i => R(cy(.028, .028, w, c, 0, i * g, z), 0, 0, Math.PI / 2))));
+export const inst = (k, s = .5, ry = 0, rx = 0) => { const g = new THREE.Group(); MU3D.set(THREE); MU3D.M3D[k](g); g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true }); const b = new THREE.Box3().setFromObject(g), o = new THREE.Group(); g.position.y = -b.min.y; o.add(g); o.scale.setScalar(s); o.rotation.set(rx, ry, 0); const q = new THREE.Group(); q.add(o); return q };
+export const drum = (c = 0xe5534b, r = .7, h = .7) => one(G(cy(r, r, h, c, 0, h / 2, 0, 32), cy(r * .98, r * .98, .06, 0xfff6e2, 0, h + .02, 0, 32), ...[0, 1].map(i => at(to(r, .05, GOLD()).rotateX(Math.PI / 2), 0, i * h, 0))));
+export const metro = (k = 1, a = .35, c = 0xb0673a) => S(one(G(flat([[-.62, 0], [.62, 0], [.3, 1.9], [-.3, 1.9]], .8, c), flat([[-.42, .3], [.42, .3], [.22, 1.7], [-.22, 1.7]], .1, 0xfff4dc).translateZ(.8), R(G(cy(.03, .03, 1.6, 0x6a7280, 0, .8, 0), bx(.26, .22, .1, 0xe5a02a, 0, 1.05, 0, .03)), 0, 0, a).translateY(.35).translateZ(.98), bx(1.5, .16, 1, DW(), 0, .02, .1, .05))), k);
+export const mic = () => one(G(cy(.03, .03, 1.2, 0x6a7280, 0, .6, 0), cy(.3, .34, .08, 0x3a4252, 0, .04, 0), el(.13, 0x3a4252, 0, 1.28, 0)));
+export const stage = (w = 5.4, c = 0xd89a5a) => one(G(bx(w, .16, 2.6, c, 0, -.08, 0, .06), bx(w + .1, .3, .1, 0xb8743e, 0, -.2, 1.32, .04)));
+export const curtain = (w = 5.4, h = 3.7, c = 0xc23a4a) => one(G(...[-1, 1].flatMap(j => N(5, i => cy(.17, .2, h, c, j * (w / 2 - i * .27), h / 2, -.1 - (i % 2) * .12, 14))), ...N(7, i => el(w / 13, c, (i - 3) * w / 7, h - .02, 0, 1.05, .75, .6)), bx(w + .3, .22, .3, GOLD(), 0, h + .28, 0, .06)));

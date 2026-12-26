@@ -69,7 +69,7 @@
     '<path d="M44 14 36 2M76 14l8-12" stroke="#6BCB77" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="2" r="4" fill="#FFD93D"/><circle cx="84" cy="2" r="4" fill="#FFD93D"/>' +
     '<circle cx="24" cy="62" r="4" fill="#FFD93D"/><circle cx="44" cy="68" r="4" fill="#FFD93D"/><circle cx="76" cy="68" r="4" fill="#FFD93D"/><circle cx="96" cy="62" r="4" fill="#FFD93D"/></svg>';
   var CANNON = '<svg viewBox="0 0 100 70" aria-hidden="true"><rect x="42" y="0" width="16" height="40" rx="6" fill="#C9D3E8"/><rect x="40" y="0" width="20" height="10" rx="4" fill="#FF6B6B"/><path d="M8 70q4-36 42-36t42 36Z" fill="#4DA3FF"/><circle cx="50" cy="52" r="8" fill="#FFD93D"/></svg>';
-  var THUMB = {};   // 게임 카드 그림: thumbs3d/<id>.webp(three.js 입체 그림)를 build.py가 아래 EXTRA_META 자리에 넣음 (2026-12-16)
+  var PIC = {}, THUMB = {};   // 게임 카드 그림: thumbs3d/<id>.webp(three.js 입체 그림)를 build.py가 아래 EXTRA_META 자리에 넣음 (2026-12-16)
 
   /* ── 문제·보기 그리기 ── */
   function frH(t) {
@@ -207,94 +207,70 @@
   function kList() { return uSel.k.filter(function (k) { return kOn[k] }) }
   function recKey(game) { var ks = kList(); return D.g + '|' + uSel.id + (ks.length < uSel.k.length ? ':' + ks.join(',') : '') + '|' + game + (lvSel !== 'm' ? '@' + lvSel : '') }   // 기본은 예전 기록 그대로
 
-  var skOpen = false;   // 계산 고르기 칩은 눌러야 펼침(2026-10-29 디자인 다시)
-  function unitBtn(u, tag) {
-    var on = u === uSel;
-    return '<button type="button" class="mg-unit' + (u.id === 'all' ? ' all' : '') + '" data-u="' + u.id + '" aria-pressed="' + on + '" title="' + esc((u.sem ? u.sem + ' · ' : '') + u.nm + ' (계산 ' + u.k.length + '가지)') + '">' +
-      (tag ? '<span class="mg-sem">' + esc(tag) + '</span>' : '') + '<span class="mg-un">' + esc(u.sh || u.nm) + '</span></button>';
-  }
+  /* 고르는 화면(2026-12-26 '입체 그림판'): 게임을 누르면 바로 시작. 모양은 room.css */
   function semOf(u) {   // 한 학기 단원이면 '1학기'·'2학기', 두 학기에 걸치거나 도전·모두 섞기면 ''
     var m = (u.sem || '').match(/[12]학기/g);
     return m && m.length === 1 ? m[0] : '';
   }
-  var TABS = [['1학기', '1학기'], ['2학기', '2학기'], ['', '더 해 보기']], semTab = null;   // 학기 고르기 막대(2026-12-17)
-  function drawUnits() {   // 3~6학년: 학기 고르기 막대 + 그 학기 단원 한 줄 + 모두 섞기(2026-12-17, 줄 수 줄이기). 1·2학년은 한 줄. 넓은 화면 왼쪽 메뉴바는 학기별 묶음 그대로
-    var byRow = units.some(function (u) { return semOf(u) });
-    $('mgUnits').classList.toggle('rows', byRow);
-    if (!byRow) {
-      $('mgUnits').innerHTML = units.map(function (u) { return unitBtn(u, u.ss || (u.sem && u.sem.indexOf('학기') < 0 ? u.sem : '')) }).join('');
-    } else {
-      var tabs = TABS.filter(function (r) { return units.some(function (u) { return u.id !== 'all' && semOf(u) === r[0] }) });
-      var selT = uSel.id === 'all' ? null : semOf(uSel);
-      if (semTab === null || !tabs.some(function (r) { return r[0] === semTab })) semTab = selT !== null ? selT : tabs[0][0];
-      $('mgUnits').innerHTML = '<span class="mg-seg" role="group" aria-label="학기">' + tabs.map(function (r) {
-        return '<button type="button" class="mg-segb' + (r[0] === selT ? ' has' : '') + '" data-stab="' + r[0] + '" aria-pressed="' + (r[0] === semTab) + '">' + r[1] + '</button>';
-      }).join('') + '</span>' + tabs.map(function (r) {
-        var us = units.filter(function (u) { return u.id !== 'all' && semOf(u) === r[0] });
-        return '<div class="mg-urow' + (r[0] === semTab ? ' on' : '') + '"><span class="mg-ulab">' + r[1] + '</span><div class="mg-uits">' + us.map(function (u) {
-          var n = r[0] && (u.sem.match(/(\d+)단원/) || [])[1];
-          return unitBtn(u, n ? n + '단원' : (u.ss || u.sem));
-        }).join('') + '</div></div>';
-      }).join('') + '<span class="mg-uall">' + unitBtn(ALL, '') + '</span>';
-    }
-    var nOn = uSel.k.filter(function (k) { return kOn[k] }).length;
-    $('mgSkills').classList.toggle('open', skOpen);
-    $('mgSkills').innerHTML = '<p class="mg-sk-h"><b>' + esc((uSel.sem ? uSel.sem + ' ' : uSel.id === 'all' ? D.g + '학년 ' : '') + uSel.nm) + '</b><span class="mg-skn">계산 ' + (nOn < uSel.k.length ? nOn + ' / ' : '') + uSel.k.length + '가지</span><button type="button" class="mg-skt" aria-expanded="' + skOpen + '">' + (skOpen ? '접기' : '계산 고르기') + '</button></p><div class="mg-chips">' + uSel.k.map(function (k) {
-      var s = AR.BY[k], eg = AR.gen(k, 'mg-eg-' + k);
-      var egt = (eg.txt || eg.q).map(function (t) { return typeof t === 'string' ? t : t.k === 'n' ? t.v : t.k === 'd' ? AR.dstr(t.v, t.p) : t.k === 'f' ? (t.w ? t.w + ' ' : '') + t.n + '/' + t.d : '□' }).join(' ');
-      return '<button type="button" class="mg-chip" data-k="' + k + '" aria-pressed="' + !!kOn[k] + '" title="' + esc(s.de + ' · 예: ' + egt) + '"><span class="mg-ck" aria-hidden="true"></span><span>' + esc(s.nm) + '</span></button>';
-    }).join('') + '</div>';
+  function drawUnits() {
+    var sem = units.some(function (u) { return semOf(u) });
+    function btn(u) { var n = semOf(u) && (u.sem.match(/(\d+)단원/) || [])[1]; return '<button type="button" class="pk" data-u="' + u.id + '" aria-pressed="' + (u === uSel) + '" title="' + esc((u.sem ? u.sem + ' ' : '') + u.nm) + '">' + (n ? '<small>' + n + '</small>' : '') + esc(u.sh || u.nm) + '</button>' }
+    $('mgUnits').innerHTML = (sem ? ['1학기', '2학기', ''] : ['']).map(function (t) {
+      var us = units.filter(function (u) { return semOf(u) === t }); if (!us.length) return '';
+      return '<section' + (t ? '' : ' class="w"') + '>' + (sem && t ? '<h3>' + t + '</h3>' : '') + '<div>' + us.map(btn).join('') + '</div></section>';
+    }).join('');
+    var n = uSel.k.length, on = kList().length;
+    $('mgPack').innerHTML = '<b>' + esc(uSel.sh || uSel.nm) + '</b>' + (on < n ? '<small>계산 ' + on + '가지만</small>' : '');
+    $('mgSkills').innerHTML = '<h3>연습할 계산</h3>' + uSel.k.map(function (k) {
+      return '<button type="button" class="mg-chip" data-k="' + k + '" aria-pressed="' + !!kOn[k] + '" title="' + esc(AR.BY[k].de) + '"><i></i><span>' + esc(AR.BY[k].nm) + '</span></button>';
+    }).join('');
   }
   function drawLvs() {
-    $('mgLvs').innerHTML = '<span class="mg-lvh">난이도</span><span class="mg-seg">' + MGC.LVS.map(function (x) {
-      return '<button type="button" class="mg-segb mg-lv mg-lv-' + x.id + '" data-lv="' + x.id + '" aria-pressed="' + (x.id === lvSel) + '" title="' + x.de + '">' + x.nm + '</button>';
-    }).join('') + '</span><small class="mg-lvd">' + MGC.LVS.filter(function (x) { return x.id === lvSel })[0].de + '</small>';
+    $('mgLvs').innerHTML = MGC.LVS.map(function (x) { return '<button type="button" data-lv="' + x.id + '" aria-pressed="' + (x.id === lvSel) + '" title="' + x.de + '">' + x.nm + '</button>' }).join('');
   }
   /*@EXTRA_META@*/   // build.py가 games/*.meta.js(GAMES·GBY·THUMB에 더하기)를 여기 넣음 (2026-12-07)
   function pl(x) { return x.pl[0] === x.pl[1] ? x.pl[0] + '명' : x.pl[0] + '~' + x.pl[1] + '명' }
-  var PICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6Z" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor" opacity=".55"/><path d="M15.5 14.3c3 .2 5.5 2.4 5.5 5.7h-4.4" fill="currentColor" opacity=".55"/></svg>';
+  var BG = { balloon: '#C9E2FF', mole: '#CBE9A9', tower: '#FFE59A', rocket: '#28336E', invader: '#1E2857', memory: '#A9E3E0', vault: '#FFD9A3', sort: '#D9F0C6', ox: '#FFE27F', bingo: '#D6EEFF', door: '#A8DDB5', snake: '#FFD0BF', race: '#BFE3FF', buzz: '#5B3A99', land: '#FFE9B0', ladder: '#FFC9C0', tug: '#D4EFB4', bingoduel: '#E3D6FF', boss: '#2A2F63', relay: '#BDEBE3' };   // 칸 바탕색
   function gameCard(x) {
     var b = rec[recKey(x.id)], no = !ksFor(x.id).length;
-    return '<button type="button" class="mg-game' + (no ? ' no' : '') + '" data-game="' + x.id + '" aria-pressed="' + (x.id === gSel) + '" title="' + esc(x.de) + '"><span class="mg-thumb">' + THUMB[x.id] + '<span class="mg-pl">' + PICO + pl(x) + '</span></span>' +
-      '<span class="mg-gn">' + esc(x.nm) + '</span><span class="mg-gd">' + esc(x.de) + '</span>' +
-      (no ? '<span class="mg-best">' + esc(x.noTxt || '이 내용에서는 할 수 없어요') + '</span>' : x.two ? '<span class="mg-best">' + esc(x.how) + '</span>' : '<span class="mg-best">' + (b ? '최고 기록 ' + b + '점' : '아직 기록이 없어요') + '</span>') + '</button>';
+    return '<div class="gm' + (no ? ' no' : '') + (/rocket|invader|buzz|boss/.test(x.id) ? ' dk' : '') + '" style="--b:' + BG[x.id] + '"><button type="button" class="gm-b" data-game="' + x.id + '" title="' + esc(no ? (x.noTxt || '이 단원에서는 할 수 없어요.') : x.de) + '"' + (no ? ' aria-disabled="true"' : '') + '><img src="' + PIC[x.id] + '" width="420" height="330" alt=""><b>' + esc(GNM[x.id] || x.nm) + (x.two ? '<small>' + pl(x) + '</small>' : '') + '</b>' +
+      (no ? '<em>이 단원은 안 돼요</em>' : b ? '<em>최고 ' + b + '점</em>' : '') + '</button></div>';
   }
+  var GNM = { rocket: '우주 도전', memory: '짝 맞추기', sort: '줄 세우기', ox: '맞을까 틀릴까', ladder: '사다리', boss: '보스 물리치기', relay: '이어 풀기' };   // 칸에 적는 짧은 이름
   function drawGames() {
-    var solo = GAMES.filter(function (x) { return !x.two }), team = GAMES.filter(function (x) { return x.two });
-    $('mgGames').innerHTML =
-      '<h3 class="mg-gh"><span class="mg-ghi">' + PICO.replace('opacity=".55"', 'opacity="0"').replace('opacity=".55"', 'opacity="0"') + '</span>혼자서 <small>1명 · 내 최고 기록에 도전</small></h3><div class="mg-games">' + solo.map(gameCard).join('') + '</div>' +
-      '<h3 class="mg-gh"><span class="mg-ghi">' + PICO + '</span>함께 <small>2명부터 반 전체까지 · 한 화면에서</small></h3><div class="mg-games">' + team.map(gameCard).join('') + '</div>';
-    var G = GBY[gSel], np = '';
-    if (G.pl[0] < G.pl[1]) { np = '<span class="mg-npl">몇 명?</span>'; for (var k = G.pl[0]; k <= G.pl[1]; k++) np += '<button type="button" data-np="' + k + '" aria-pressed="' + (k === Math.min(G.pl[1], Math.max(G.pl[0], nPl))) + '">' + k + '명</button>' }
-    $('mgNp').innerHTML = np; $('mgNp').hidden = !np;
-    $('mgSel').innerHTML = '<b>' + esc(uSel.sh || uSel.nm) + '</b> · ' + lvNm() + ' · ' + esc(G.nm) + (np ? '' : ' <span class="mg-selpl">' + pl(G) + '</span>');
+    $('mgGames').innerHTML = GAMES.filter(function (x) { return !x.two }).concat(GAMES.filter(function (x) { return x.two })).map(gameCard).join('');
   }
+  function askN(box, G) {   // 함께 하는 게임: 누르면 그 칸에서 몇 명인지 묻고 시작
+    var h = ''; for (var k = G.pl[0]; k <= G.pl[1]; k++) h += '<button type="button" data-np="' + k + '" aria-label="' + k + '명">' + k + '</button>';
+    offN(); var d = document.createElement('div'); d.className = 'gm-n'; d.innerHTML = '<p>몇 명?</p><div>' + h + '</div>'; box.appendChild(d); d.querySelector('button').focus({ preventScroll: true });
+  }
+  function offN() { var o = document.querySelector('.gm-n'); if (o) o.remove() }
   function remember() { last[D.g] = { u: uSel.id, k: kList().length < uSel.k.length ? kList() : [], game: gSel, np: nPl, lv: lvSel }; save(KEY + '-last', last) }
   $('mgUnits').addEventListener('click', function (e) {
-    var t = e.target.closest('[data-stab]'); if (t) { semTab = t.dataset.stab; drawUnits(); return }
-    var b = e.target.closest('.mg-unit'); if (!b) return;
-    uSel = units.filter(function (u) { return u.id === b.dataset.u })[0]; resetK(); drawUnits(); drawGames(); remember();
+    var b = e.target.closest('.pk'); if (!b) return;
+    uSel = units.filter(function (u) { return u.id === b.dataset.u })[0]; resetK(); drawUnits(); drawGames(); remember(); var n = document.querySelector('.pk[aria-pressed=true]'); if (n) n.focus({ preventScroll: true });
   });
   $('mgSkills').addEventListener('click', function (e) {
-    if (e.target.closest('.mg-skt')) { skOpen = !skOpen; drawUnits(); return }
     var b = e.target.closest('.mg-chip'); if (!b) return; var k = b.dataset.k;
     if (kOn[k] && kList().length === 1) { b.classList.add('mg-nope'); setTimeout(function () { b.classList.remove('mg-nope') }, 500); return }
-    kOn[k] = kOn[k] ? 0 : 1; drawUnits(); drawGames(); remember();
+    kOn[k] = kOn[k] ? 0 : 1; drawUnits(); drawGames(); remember(); var n = $('mgSkills').querySelector('[data-k="' + k + '"]'); if (n) n.focus({ preventScroll: true });
   });
   $('mgGames').addEventListener('click', function (e) {
-    var b = e.target.closest('.mg-game'); if (!b) return; gSel = b.dataset.game; drawGames(); remember();
+    var p = e.target.closest('[data-np]'), b = e.target.closest('.gm-b');
+    if (p) { nPl = +p.dataset.np; remember(); offN(); start(gSel); return }
+    if (!b) { offN(); return }
+    if (b.getAttribute('aria-disabled')) { offN(); return }
+    gSel = b.dataset.game; remember(); var G = GBY[gSel]; $('mgUD').open = false;
+    if (G.pl[0] < G.pl[1]) askN(b.parentNode, G); else start(gSel);
   });
-  $('mgStart').addEventListener('click', function () {
-    if (!ksFor(gSel).length) { var m = $('mgSel'); m.innerHTML = '<b class="mg-warn">' + esc(GBY[gSel].nm) + '</b> 게임은 이 내용에서 할 수 없어요. ' + esc(GBY[gSel].noTxt || '') + ' 다른 게임이나 내용을 골라 주세요.'; return }
-    start(gSel);
-  });
+  document.addEventListener('click', function (e) { var u = $('mgUD'); if (u.open && document.contains(e.target) && !u.contains(e.target)) u.open = false; if (!e.target.closest('.gm')) offN() });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !S) { offN(); $('mgUD').open = false } });
   $('mgLvs').addEventListener('click', function (e) { var b = e.target.closest('[data-lv]'); if (!b) return; lvSel = b.dataset.lv; drawLvs(); drawGames(); remember() });
-  $('mgNp').addEventListener('click', function (e) { var b = e.target.closest('[data-np]'); if (!b) return; nPl = +b.dataset.np; drawGames(); remember() });
   function fromHash() {
     var m = /^#(u\d+|all)(?:-(\w+))?$/.exec(location.hash); if (!m) return;
     var u = units.filter(function (x) { return x.id === m[1] })[0]; if (u) { uSel = u; resetK() }
     if (m[2] && GBY[m[2]]) gSel = m[2];
-    semTab = null; drawUnits(); drawGames();
+    drawUnits(); drawGames();
   }
   drawUnits(); drawLvs(); drawGames(); fromHash(); window.addEventListener('hashchange', fromHash);
 

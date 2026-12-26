@@ -7,7 +7,7 @@ rd = lambda p: (H / p).read_text('utf-8')
 AC = {'생활안전': '#1F8060', '교통안전': '#2B6FB8', '폭력예방 및 신변보호': '#7A55B0', '약물 및 사이버 중독예방': '#B2591C', '재난안전': '#C2413B', '직업안전': '#7C6614', '응급처치': '#BF3F63',
       '생명존중 및 자살예방': '#2F7D7A', '감염병 교육': '#1F8060', '인성교육': '#B2591C', '학교폭력 예방교육': '#7A55B0', '장애인식 개선교육': '#2B6FB8', '장애인권교육': '#3F5FA8', '학생 인권 교육': '#9A4C8E',
       '다문화 이해교육': '#A8492F', '통일교육': '#3C6E47', '독도 교육': '#1E6C93'}
-def art(): return '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'emph.js', 'player.js'))
+def art(): return '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'look.js', 'emph.js', 'player.js'))
 TF = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">', "--tf:'Gowun Dodum';--tw:700;--tk:1.04")   # 글자체는 학습지와 같은 고운돋움 하나
 LOGO = 'data:image/webp;base64,' + base64.b64encode((H / 'play' / 'logo.webp').read_bytes()).decode()
 def logo_js(): return rd('art/logo.js').replace('{WEBP}', LOGO) + rd('art/tools.js') + rd('art/nav.js')   # 도구 화면마다: 로고, 도구 목록, 도구 사이 이동
