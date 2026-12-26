@@ -31,21 +31,22 @@
   }
   document.querySelectorAll('.hz-tabs button').forEach(function (b) { b.onclick = function () { tab(b.dataset.tab); if (b.dataset.tab === 'exam') closeExam(true) } });
 
-  /* ── 한자 익히기 ── */
-  /* 목록: 뜻(부수) 묶음 제목 + 하루 5자 표시, 묶음마다 '확인 5문제'(2026-10-29 교육자팀) */
-  function card(i, day) { var x = L[i]; return '<button type="button" class="hz-card" data-i="' + i + '">' + (day ? '<span class="hz-day">' + day + '일</span>' : '') + '<span class="h han">' + esc(x[0]) + '</span><span class="m">' + he(x[1][0][0][0], x[1][0][1][0]) + '</span></button>' }
-  function cards(list) {
-    var h = '';
-    if (list.length === L.length && D.groups) {
-      var p = 0;
-      D.groups.forEach(function (g, gi) {
-        h += '<div class="hz-gh"><b>' + esc(g[0]) + '</b><small>' + g[1] + '자</small><button type="button" class="hz-gq" data-g="' + gi + '">확인 ' + Math.min(5, g[1]) + '문제</button></div>';
-        for (var k = 0; k < g[1]; k++, p++) h += card(p, p % 5 === 0 ? p / 5 + 1 : 0);
-      });
-    } else h = list.map(function (i) { return card(i, 0) }).join('');
-    $('hzGrid').innerHTML = h;
-    $('hzCount').textContent = list.length === L.length ? '새로 나오는 한자 ' + L.length + '자 · 하루 5자씩 ' + Math.ceil(L.length / 5) + '일' : list.length + '자 찾음';
+  /* ── 한자 익히기 ── (2026-12-26 재디자인: 화선지 한 장에 글자 하나, 아래는 고른 묶음의 글자들) */
+  var GS = D.groups || [['모든 글자', L.length]], g0 = [], cg = 0, ci = 0, found = null;
+  (function () { var p = 0; GS.forEach(function (g) { g0.push(p); p += g[1] }) })();
+  function gname(g) { return g[0].replace(/^부수 /, '') }
+  function card(i, day) { var x = L[i]; return '<button type="button" class="hz-card" data-i="' + i + '"' + (i === ci ? ' aria-current="true"' : '') + '>' + (day ? '<i>' + day + '일</i>' : '') + '<span class="h han">' + esc(x[0]) + '</span><span class="m">' + he(x[1][0][0][0], x[1][0][1][0]) + '</span></button>' }
+  function groups() {
+    $('hzGroups').innerHTML = GS.map(function (g, k) { return '<button type="button" role="tab" data-g="' + k + '" aria-selected="' + (k === cg && !found) + '">' + (/^부수 /.test(g[0]) ? hn(gname(g)) : esc(g[0])) + '<small>' + g[1] + '</small></button>' }).join('');
+    var b = $('hzGroups').children[cg]; if (b) $('hzGroups').scrollLeft = b.offsetLeft - $('hzGroups').clientWidth / 2 + b.offsetWidth / 2;
   }
+  function cards() {
+    var a = []; if (found) a = found; else for (var k = 0; k < GS[cg][1]; k++) a.push(g0[cg] + k);
+    $('hzGrid').innerHTML = a.map(function (i) { return card(i, !found && i % 5 === 0 ? i / 5 + 1 : 0) }).join('') || '<p class="hz-note">찾는 글자가 이 급에 없어요.</p>';
+    $('hzCount').textContent = found ? a.length + '자 찾음' : '';
+    seen();
+  }
+  function seen() { var c = $('hzGrid').querySelector('[aria-current]'); if (c) { var G = $('hzGrid'); G.scrollLeft = c.offsetLeft - G.clientWidth / 2 + c.offsetWidth / 2; if (G.scrollHeight > G.clientHeight + 4) G.scrollTop = c.offsetTop - G.clientHeight / 2 + c.offsetHeight / 2 } }
   /* 묶음 확인: 글자를 보고 훈음 고르기(보기 4개, 같은 급 글자에서) */
   function gquiz(gi) {
     var s0 = 0; for (var k = 0; k < gi; k++) s0 += D.groups[k][1];
@@ -55,11 +56,11 @@
     function hunOf(i) { var x = L[i]; return x[1][0][0][0] + ' ' + x[1][0][1][0] }
     function close() { box.remove() }
     function q() {
-      if (qi >= idx.length) { box.innerHTML = '<div class="hz-qzc"><p class="hz-qzt">' + esc(D.groups[gi][0]) + ' 확인</p><p class="hz-qzr">' + idx.length + '문제 중 <b>' + ok + '</b>개 맞혔어요' + (ok === idx.length ? ' 🌟' : '') + '</p><div class="hz-bar"><button type="button" class="hz-btn" data-x="again">다시 하기</button><button type="button" class="hz-btn go" data-x="close">닫기</button></div></div>'; return }
+      if (qi >= idx.length) { box.innerHTML = '<div class="hz-qzc"><p class="hz-qzt">' + esc(gname(D.groups[gi])) + ' 확인</p><p class="hz-qzr">' + idx.length + '문제 중 <b>' + ok + '</b>문제 맞힘' + (ok === idx.length ? '. 모두 맞혔어요!' : '') + '</p><div class="hz-bar"><button type="button" class="hz-btn" data-x="again">다시 하기</button><button type="button" class="hz-btn go" data-x="close">닫기</button></div></div>'; return }
       var a = idx[qi], opts = [a], pool = L.map(function (x, i) { return i }).filter(function (i) { return i !== a && hunOf(i) !== hunOf(a) });
       pool.sort(function () { return Math.random() - .5 }); opts = opts.concat(pool.slice(0, 3)).sort(function () { return Math.random() - .5 });
-      box.innerHTML = '<div class="hz-qzc"><p class="hz-qzt">' + esc(D.groups[gi][0]) + ' 확인 <small>' + (qi + 1) + ' / ' + idx.length + '</small></p><div class="hz-qzh">' + hn(L[a][0]) + '</div><p class="hz-qzp">알맞은 훈(뜻)과 음(소리)을 골라요.</p><div class="hz-qzo">' +
-        opts.map(function (o) { return '<button type="button" data-o="' + o + '">' + heStr(hunOf(o)) + '</button>' }).join('') + '</div><button type="button" class="hz-qzx" data-x="close" aria-label="닫기">✕</button></div>';
+      box.innerHTML = '<div class="hz-qzc"><p class="hz-qzt">' + esc(gname(D.groups[gi])) + ' 확인 <small>' + (qi + 1) + ' / ' + idx.length + '</small></p><div class="hz-qzh">' + hn(L[a][0]) + '</div><p class="hz-qzp">알맞은 훈(뜻)과 음(소리)을 골라요.</p><div class="hz-qzo">' +
+        opts.map(function (o) { return '<button type="button" data-o="' + o + '">' + heStr(hunOf(o)) + '</button>' }).join('') + '</div><button type="button" class="hz-qzx" data-x="close" aria-label="닫기">{i:x}</button></div>';
     }
     box.onclick = function (e) {
       var x = e.target.closest('[data-x]'); if (x) { if (x.dataset.x === 'close') close(); else { qi = 0; ok = 0; q() } return }
@@ -71,21 +72,35 @@
     };
     q();
   }
-  $('hzGrid').addEventListener('click', function (e) { var g = e.target.closest('.hz-gq'); if (g) { e.stopPropagation(); gquiz(+g.dataset.g) } }, true);
-  function detail(i, quiet) {
-    var x = L[i];
-    $('hzDet').innerHTML = '<div class="hz-big">' + hn(x[0]) + '</div><div class="hz-info"><h3>' + heAll(x) + '</h3><dl><dt>부수</dt><dd>' + hn(x[2]) + '</dd><dt>총획</dt><dd>' + x[3] + '획</dd><dt>급수</dt><dd>' + esc(D.name) + '</dd></dl>' +
-      (x[4].length ? '<div>이 한자가 든 낱말</div><div class="hz-words">' + x[4].map(function (w) { return '<span>' + hn(w[0]) + ' ' + esc(w[1]) + '</span>' }).join('') + '</div>' : '') +
-      '<div class="hz-bar" style="margin-top:10px"><button type="button" class="hz-btn" data-go="' + ((i + L.length - 1) % L.length) + '">← 앞 글자</button><button type="button" class="hz-btn" data-go="' + ((i + 1) % L.length) + '">다음 글자 →</button></div></div>';
-    $('hzDet').insertAdjacentHTML('beforeend', '<div class="hz-order"><h4>획순 <small>' + x[3] + '획</small></h4>' + (x[5] ?
-      '<div class="ho-wrap"><div class="ho-anim">' + strokeSvg(x[5], x[5].length, 'hzan', true) + '<button type="button" class="hz-btn" id="hoPlay">▶ 획순 다시 보기</button></div><div class="ho-steps">' + steps(x[5], 'ho-s') + '</div></div>'
-      : '<p class="hz-note">이 글자는 한국 획수와 맞는 획순 자료가 없어 싣지 않았어요. 교재의 획순을 참고해 주세요.</p>') + '</div>');
-    if (x[5]) { $('hoPlay').onclick = function () { play($('hzDet').querySelector('svg.hzan')) }; play($('hzDet').querySelector('svg.hzan')) }
-    $('hzDet').hidden = false;
-    document.querySelectorAll('.hz-card.on').forEach(function (c) { c.classList.remove('on') });
-    var c = document.querySelector('.hz-card[data-i="' + i + '"]'); if (c) c.classList.add('on');
-    if (!quiet) $('hzDet').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  /* 화선지: 글자(붓글씨체) · 획순(한 획씩) · 따라 쓰기(손가락·펜·마우스로) */
+  var mode = 'see', ink = null;
+  function paperMode(m) {
+    var x = L[ci]; if (m === 'order' && !x[5]) m = 'see'; mode = m; clearTimeout(timer);
+    document.querySelectorAll('#hzMode button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === m); if (b.dataset.m === 'order') b.disabled = !x[5] });
+    $('hzPaper').className = 'hz-big m-' + m;
+    $('hzPaper').innerHTML = hn(x[0]) + (m === 'order' ? strokeSvg(x[5], x[5].length, 'hzan', true) : '') + (m === 'write' ? '<canvas></canvas>' : '');
+    $('hzAgain').hidden = m === 'see'; $('hzAgain').querySelector('span').textContent = m === 'write' ? '지우고 다시 쓰기' : '획순 다시 보기';
+    $('hzNo').textContent = x[5] ? '' : '이 글자는 한국 획수와 맞는 획순 자료가 없어요. 교재의 획순을 참고해 주세요.';
+    if (m === 'order') play($('hzPaper').querySelector('svg.hzan')); if (m === 'write') brush($('hzPaper').querySelector('canvas'));
   }
+  function brush(c) {
+    var k = Math.min(2, window.devicePixelRatio || 1), W = c.clientWidth, x = c.getContext('2d'), l = null, w = 0; c.width = W * k; c.height = c.clientHeight * k; x.scale(k, k); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = x.fillStyle = '#1C1916';
+    function at(e) { var b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, e.timeStamp] }
+    c.onpointerdown = function (e) { if (l) return; e.preventDefault(); try { c.setPointerCapture(e.pointerId) } catch (_) { } l = at(e); l.id = e.pointerId; w = W * .038; x.beginPath(); x.arc(l[0], l[1], w / 2, 0, 7); x.fill() };
+    c.onpointermove = function (e) {
+      if (!l || e.pointerId !== l.id) return; var L2 = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!L2.length) L2 = [e];
+      L2.forEach(function (q) { var p = at(q), d = Math.hypot(p[0] - l[0], p[1] - l[1]), v = d / Math.max(1, p[2] - l[2]) / W * 1000; if (d < 1) return; w += (Math.max(.018, .046 - v * .009) * W - w) * .28; x.lineWidth = w; x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(p[0], p[1]); x.stroke(); p.id = l.id; l = p });
+    };
+    c.onpointerup = c.onpointercancel = function () { l = null };
+  }
+  function detail(i) {
+    ci = i; var x = L[i]; if (!found) { var k = 0; while (k < GS.length - 1 && i >= g0[k + 1]) k++; if (k !== cg) { cg = k; groups(); cards() } }
+    $('hzInfo').innerHTML = '<h2>' + heAll(x) + '</h2><p class="hz-pt"><span>부수 ' + hn(x[2]) + '</span><span>' + x[3] + '획</span></p>' +
+      (x[4].length ? '<ul class="hz-words">' + x[4].map(function (w) { return '<li>' + hn(w[0]) + '<b>' + esc(w[1]) + '</b></li>' }).join('') + '</ul>' : '');
+    document.querySelectorAll('.hz-card').forEach(function (c) { if (+c.dataset.i === i) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current') });
+    $('hzQz').hidden = !!found; seen(); paperMode(mode);
+  }
+  function step(d) { var a = found && found.length ? found : null; if (a) { var k = a.indexOf(ci); detail(a[(k + d + a.length) % a.length]) } else detail((ci + d + L.length) % L.length) }
   var timer = null;
   function play(svg) {
     clearTimeout(timer); if (!svg) return;
@@ -101,14 +116,17 @@
       k++; timer = setTimeout(next, sec * 1000 + 260);
     })();
   }
-  cards(L.map(function (x, i) { return i }));
-  /* 처음 열면 첫 글자를 바로 보여 줌(빈 화면 대신) */
-  if (L.length) detail(0, true);
+  groups(); cards(); if (L.length) detail(0);
+  $('hzGroups').onclick = function (e) { var b = e.target.closest('[data-g]'); if (!b) return; found = null; $('hzFind').value = ''; cg = +b.dataset.g; ci = g0[cg]; groups(); cards(); detail(ci) };
   $('hzGrid').onclick = function (e) { var c = e.target.closest('.hz-card'); if (c) detail(+c.dataset.i) };
-  $('hzDet').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) detail(+b.dataset.go) };
+  $('hzMode').onclick = function (e) { var b = e.target.closest('[data-m]'); if (b) paperMode(b.dataset.m) };
+  $('hzAgain').onclick = function () { paperMode(mode) };
+  $('hzPrev').onclick = function () { step(-1) }; $('hzNext').onclick = function () { step(1) };
+  $('hzQz').onclick = function () { gquiz(cg) };
+  document.addEventListener('keydown', function (e) { if ($('tLearn').hidden || e.target.closest('input') || document.querySelector('.hz-qz') || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1) });
   $('hzFind').oninput = function () {
-    var q = this.value.replace(/\s+/g, '');
-    cards(L.map(function (x, i) { return i }).filter(function (i) { var x = L[i]; return !q || (x[0] + hun(x).replace(/\s+/g, '')).indexOf(q) >= 0 }));
+    var q = this.value.replace(/\s+/g, ''); found = q ? L.map(function (x, i) { return i }).filter(function (i) { var x = L[i]; return (x[0] + hun(x).replace(/\s+/g, '')).indexOf(q) >= 0 }) : null;
+    groups(); cards(); if (!found) detail(ci); else if (found.length) detail(found[0]);
   };
 
   /* ── 쓰기 연습지 ── */
@@ -147,8 +165,8 @@
   var E = D.exams, cur = -1, ans = {}, self = {}, graded = false, keyOn = false;
   function norm(s) { return String(s || '').replace(/[\s·,.]/g, '') }
   function list() {
-    $('exInfo').innerHTML = esc(D.name) + ' 모의 시험 20회 · 회마다 ' + D.total + '문항, ' + D.pass_ + '문항 이상 맞으면 합격 기준(' + Math.round(D.pass_ / D.total * 100) + '%)이에요. 화면에서 풀고 채점하거나, 시험지를 인쇄해서 풀어요.';
-    var h = ''; for (var e = 0; e < E.length; e++) { var r = st[D.id][e]; h += '<button type="button" class="hz-eq' + (r ? ' done' : '') + '" data-e="' + e + '"><b>' + (e + 1) + '회</b><span>' + (r ? '최고 ' + r + '점 / ' + D.total + (r >= D.pass_ ? ' · 합격 ✓' : '') : D.total + '문항') + '</span></button>' }
+    $('exInfo').innerHTML = esc(D.name) + ' 시험은 ' + D.total + '문항이고, ' + D.pass_ + '문항 이상 맞히면 합격 기준을 넘어요.';
+    var h = ''; for (var e = 0; e < E.length; e++) { var r = st[D.id][e]; h += '<button type="button" class="hz-eq' + (r ? r >= D.pass_ ? ' pass' : ' done' : '') + '" data-e="' + e + '"><b>' + (e + 1) + '회</b><span>' + (r ? '최고 ' + r + '점 / ' + D.total + (r >= D.pass_ ? ' · 합격' : '') : D.total + '문항') + '</span></button>' }
     $('exList').innerHTML = h;
   }
   function flat(e) { var a = []; E[e].forEach(function (s) { s.items.forEach(function (x) { a.push([s.t, x]) }) }); return a }
@@ -215,7 +233,7 @@
       var a = el.querySelector('.ex-ans'); if (a) a.remove();
       if (show || keyOn) {
         var d = document.createElement('div'); d.className = 'ex-ans';
-        d.innerHTML = '정답: ' + ansText(t, x) + (t === 'W' && show ? ' <span class="ex-self"><button type="button" data-self="1" aria-pressed="' + (self[n] === true) + '">⭕ 맞게 썼어요</button><button type="button" data-self="0" aria-pressed="' + (self[n] === false) + '">❌ 틀렸어요</button></span>' : '');
+        d.innerHTML = '정답: ' + ansText(t, x) + (t === 'W' && show ? ' <span class="ex-self"><button type="button" data-self="1" aria-pressed="' + (self[n] === true) + '">맞게 썼어요</button><button type="button" data-self="0" aria-pressed="' + (self[n] === false) + '">틀렸어요</button></span>' : '');
         el.appendChild(d);
       }
     });
@@ -224,8 +242,8 @@
   var TN = { R: '독음', H: '훈음', W: '한자 쓰기', A: '반대·상대', C: '한자어 완성', B: '부수', S: '동음이의어', Y: '약자' };
   function grade(quiet) {
     graded = true; var r = mark(true), pass = r.ok >= D.pass_;
-    $('exResult').innerHTML = '<b>' + r.ok + '점 / ' + D.total + '점</b><p>' + (pass ? '🎉 합격 기준(' + D.pass_ + '문항)을 넘었어요!' : '합격 기준은 ' + D.pass_ + '문항이에요. 틀린 문제를 다시 살펴봐요.') + '</p>' +
-      (r.need ? '<p>✏️ 한자 쓰기 ' + r.need + '문제는 정답을 보고 ⭕/❌를 눌러 주세요. 누르면 점수가 바로 바뀌어요.</p>' : '') +
+    $('exResult').innerHTML = '<b>' + r.ok + '점 / ' + D.total + '점</b><p>' + (pass ? '합격 기준(' + D.pass_ + '문항)을 넘었어요!' : '합격 기준은 ' + D.pass_ + '문항이에요. 틀린 문제를 다시 살펴봐요.') + '</p>' +
+      (r.need ? '<p>한자 쓰기 ' + r.need + '문제는 정답을 보고 맞았는지 눌러 주세요. 누르면 점수가 바로 바뀌어요.</p>' : '') +
       '<p class="hz-note">' + Object.keys(r.by).map(function (t) { return TN[t] + ' ' + r.by[t][0] + '/' + r.by[t][1] }).join(' · ') + '</p>';
     $('exResult').hidden = false;
     if (!st[D.id][cur] || r.ok > st[D.id][cur]) { st[D.id][cur] = r.ok; save() }
@@ -259,8 +277,4 @@
   else if ((m = /^exam(?:-(\d+))?$/.exec(h))) { tab('exam', true); if (m[1]) openExam(Math.max(0, Math.min(E.length - 1, m[1] - 1))) }
   /* 이 급의 한자를 미리 불러와 글꼴이 바뀌어 보이지 않게 */
   if (document.fonts && document.fonts.load) document.fonts.load('500 40px "Noto Serif KR"', L.map(function (x) { return x[0] }).join('')).catch(function () { });
-})();
-(function () {
-  var h = location.hostname, ok = location.protocol === 'file:' || /github\.io$/.test(h) || /^localhost$/.test(h) || h === '127.0.0.1';
-  if (ok) document.querySelectorAll('.tolist').forEach(function (e) { e.classList.add('on') });
 })();

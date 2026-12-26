@@ -552,6 +552,9 @@ grade1/ … grade6/
 
 ### 공통 › 한자 급수 (`common/hanja/`, 2026-10-04)
 
+- **재디자인 '화선지 한 장'(2026-12-26 선생님 요청, 아래의 화면·탭·카드·덮개 이야기를 대신함 — 배정한자·시험 문제·기록·주소·인쇄는 그대로):** 공통 덮개를 입히지 않는 자체 화면(`hj-notheme`). 익히기는 화선지에 글자 하나를 크게 두고 그 자리에서 글자 · 획순 · 따라 쓰기(손가락·펜·마우스로 붓처럼, 맞고 틀림은 판정하지 않음), 위는 글자 묶음, 아래는 그 묶음의 글자 줄(←/→ 키). 왼쪽 글자 목록 판·카드 나열로 되돌리지 말 것.
+  화면 모양 `_build/hanja/ink.css`(`page.css`는 연습지·시험지·인쇄), 한자 글꼴은 `fonts/serif-kr·jp.woff2`(Noto Serif, OFL — 급에 새 글자를 넣으면 `fonts/make.py`로 다시)에서 쪽마다 쓰는 글자만 넣어 학교 망이 막아도 같은 모양(4급Ⅱ부터는 시험에 나오는 다른 급의 한자만 구글 글꼴). 메뉴는 급마다 대표 글자 하나 `python3 _build/hanja/menu.py` → `apply_theme.py common/hanja/index.html`(원래 카드는 `.hj-gold`로 숨김 — 지우지 말 것, `_build/lvtab`은 이제 받아쓰기만). 빌드 뒤 `python3 -B _build/logo/logo.py common/hanja/lv*.html`. 획순 자료의 출처 줄은 이용 조건이라 지우지 말 것.
+
 - 첫 화면 '학년 공통' 묶음의 '🎒 공통' 카드 → `common/index.html`(방: '한자 급수' · '음악이론' · '기초연산' · '받아쓰기·맞춤법 급수' · '속담·관용어·사자성어') → `common/hanja/index.html`(13개 급 방) → `common/hanja/lv8.html, lv7-2.html, lv7.html, lv6-2.html, lv6.html, lv5-2.html, lv5.html, lv4-2.html, lv4.html, lv3-2.html, lv3.html, lv2.html, lv1.html`(Ⅱ급은 `-2`).
 - **한국어문회** 한자능력검정시험 기준. 배정한자는 `_build/hanja/data/hanja.csv`(한국어문회 홈페이지 엑셀을 rycont/hanja-grade-dataset이 CSV로 옮긴 것, 저작권 한국어문회) — 8급 50자 … 1급까지 누적 3,500자, 훈음·부수·총획.
 - 급 페이지: ① 한자 익히기(이 급의 새 한자 카드 → 큰 글자·훈음·부수·총획·그 한자가 든 낱말·**획순**(한 획씩 그려 보이는 애니메이션 + 단계 그림), 찾기) ② 쓰기 연습지(한 쪽 8자: 위에 획순 단계 칸, 보고 쓰기 1·덧쓰기 3·빈칸 5, 이 쪽/모든 쪽 인쇄, `#sheet-3`)
