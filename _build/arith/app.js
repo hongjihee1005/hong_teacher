@@ -132,6 +132,8 @@
     var a = s.ask; if (a === 'mixed') return '대분수로'; if (a === 'improper') return '가분수로'; if (a === 'simp') return '기약분수로'; if (a === 'pick') return s.hk;
     if (/de03|de16/.test(s.id)) return '소수로'; if (a === 'qr') return '몫 … 나머지'; if (a === 'cmp') return '>, =, <'; return '';
   }
+  /* 채점 표시: 빨간 색연필 동그라미와 빗금(2026-12-26 재디자인) */
+  var MKO = '<svg viewBox="0 0 60 60" role="img" aria-label="맞음"><path d="M33 7C17 5 6 17 7 32c1 13 12 22 26 21 13-1 22-12 20-25C51 14 40 6 26 9"/></svg>', MKX = '<svg viewBox="0 0 60 60" role="img" aria-label="틀림"><path d="M49 8C38 22 24 38 11 53"/></svg>';
   function hintH(p) { var h = hintOf(AR.BY[p.s]); return h ? '<span class="ar-hint">' + esc(h) + '</span>' : '' }
   function gtag(s) { return (s.ch ? '도전 · ' : '') + s.g + '학년' }
 
@@ -144,12 +146,12 @@
   });
 
   /* ── 숫자판(전자칠판·태블릿용) ── */
-  var kpOn = false; try { kpOn = localStorage.getItem(KEY + '-kp') === '1' } catch (e) {}
+  var PAD = !!(PG.area || PG.grade), kpOn = false; try { kpOn = localStorage.getItem(KEY + '-kp') === '1' } catch (e) {}
   var lastIn = null;
   document.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('ar-in')) lastIn = e.target });
   function kpApply() {
-    document.querySelectorAll('.ar-in').forEach(function (x) { if (kpOn) { x.dataset.im = x.dataset.im || x.getAttribute('inputmode'); x.setAttribute('inputmode', 'none') } else if (x.dataset.im) x.setAttribute('inputmode', x.dataset.im) });
-    var k = $('arKp'); if (k) k.hidden = !kpOn;
+    document.querySelectorAll('.ar-in').forEach(function (x) { if (kpOn || PAD) { x.dataset.im = x.dataset.im || x.getAttribute('inputmode'); x.setAttribute('inputmode', 'none') } else if (x.dataset.im) x.setAttribute('inputmode', x.dataset.im) });
+    var k = $('arKp'); if (k) k.hidden = !kpOn && !PAD;
     document.querySelectorAll('.ar-kpt').forEach(function (b) { b.setAttribute('aria-pressed', kpOn ? 'true' : 'false') });
     document.body.classList.toggle('kp-on', kpOn);
   }
@@ -160,13 +162,13 @@
   }
   function kpBuild() {
     var d = document.createElement('div'); d.id = 'arKp'; d.className = 'ar-kp'; d.hidden = true; d.setAttribute('aria-label', '숫자판');
-    var ks = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '.', '⌫'], h = '';
-    ks.forEach(function (k) { h += '<button type="button" data-k="' + k + '">' + k + '</button>' });
-    h += '<button type="button" data-k="tab" class="w">다음 칸 ⇥</button><button type="button" data-k="ok" class="w go">확인 ✔</button>';
-    d.innerHTML = h; document.body.appendChild(d);
+    var ks = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '.', '0', '⌫'], h = '';
+    ks.forEach(function (k) { h += '<button type="button" data-k="' + k + '"' + (k === '⌫' ? ' aria-label="지우기"' : '') + '>' + (k === '⌫' ? '{i:del}' : k) + '</button>' });
+    h += '<button type="button" data-k="tab" class="w">다음 칸</button><button type="button" data-k="ok" class="w go">확인</button>';
+    d.innerHTML = h; (($('arPad')) || document.body).appendChild(d);
     d.addEventListener('mousedown', function (e) { e.preventDefault() });
     d.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k, t = kpTarget();
+      var b = e.target.closest('button'); if (!b || b.disabled) return; var k = b.dataset.k, t = kpTarget();
       if (k === 'ok') { if (window.ARok) window.ARok(); return }
       if (!t) return;
       if (k === 'tab') { var all = [].slice.call(document.querySelectorAll('.ar-in')).filter(function (x) { return x.offsetParent && !x.disabled }), i = all.indexOf(t); (all[i + 1] || all[0]).focus(); return }
@@ -191,15 +193,15 @@
   function areaPage() {
     // 학년 페이지(g1.html …, PG.grade): 그 학년 단계만 영역별로 모아 보여 줌 — 학년 수학방의 '기초연산' 메뉴 (2026-10-11)
     var G = PG.grade, A = G ? null : AREA[PG.area], SS = AR.S.filter(function (s) { return G ? s.g === G : s.ar === A.id }), cur = null;
-    if (G) { var AO = AR.AREAS.map(function (a) { return a.id }); SS.sort(function (x, y) { return AO.indexOf(x.ar) - AO.indexOf(y.ar) || x.i - y.i }) }
+    if (G) { SS = SS.slice(); var AO = AR.AREAS.map(function (a) { return a.id }); SS.sort(function (x, y) { return AO.indexOf(x.ar) - AO.indexOf(y.ar) || x.i - y.i }) }
     function an(s) { return AREA[s.ar].name }
     // 단계 목록
-    function rec(id) { var r = st.s[id]; return r ? '최고 ' + r.b + '/' + r.n + ' · ' + tm(r.t) + (r.b === r.n ? ' ⭐' : '') : '' }
+    function rec(id) { var r = st.s[id]; return r ? '최고 ' + r.b + '/' + r.n + ' · ' + tm(r.t) + '' : '' }
     function list() {
       var h = '', g = -1;
       SS.forEach(function (s, i) {
         var gg = G ? AR.AREAS.indexOf(AREA[s.ar]) : s.g * 10 + (s.ch ? 1 : 0);
-        if (gg !== g) { if (g >= 0) h += '</div>'; g = gg; h += '<h2 class="ar-gh">' + (G ? AREA[s.ar].ico + ' ' + an(s) : s.g + '학년' + (s.ch ? ' · 도전' : '')) + '</h2><div class="ar-sl">' }
+        if (gg !== g) { if (g >= 0) h += '</div>'; g = gg; h += '<h2 class="ar-gh">' + (G ? an(s) : s.g + '학년' + (s.ch ? ' · 도전' : '')) + '</h2><div class="ar-sl">' }
         var ex = AR.gen(s.id, s.id + '#ex');
         h += '<button type="button" class="ar-sk" data-id="' + s.id + '"><span class="no">' + (i + 1) + '</span><span class="tx"><b>' + esc(s.nm) + '</b><small>' + (G && s.ch ? '도전 · ' : '') + esc(s.de) + '</small>' +
           '<span class="eg">' + qH(ex, 'print') + '</span><i class="rec">' + rec(s.id) + '</i></span></button>';
@@ -211,27 +213,30 @@
     function open(id, tab, ws) {
       cur = AR.BY[id]; document.body.classList.add('sk-open'); $('arPick').hidden = true; $('arSkill').hidden = false;
       var i = SS.indexOf(cur);
+      $('skStrip').innerHTML = SS.map(function (s, j) { var sep = G && j && SS[j - 1].ar !== s.ar, r = st.s[s.id]; return (sep || (G && !j) ? '<em>' + esc(an(s)) + '</em>' : '') + '<button type="button" data-id="' + s.id + '" title="' + esc(s.nm) + '"' + (s === cur ? ' aria-current="step"' : '') + (r ? ' class="done"' : '') + '>' + (j + 1) + '</button>' }).join('');
+      var cb = $('skStrip').querySelector('[aria-current]'); if (cb) $('skStrip').scrollLeft = cb.offsetLeft - $('skStrip').clientWidth / 2;
       $('skNo').textContent = G ? G + '학년 ' + (i + 1) + '단계 · ' + an(cur) + (cur.ch ? ' · 도전' : '') : A.name + ' ' + (i + 1) + '단계 · ' + gtag(cur);
       $('skTitle').textContent = cur.nm; $('skDe').textContent = cur.de;
       $('skPrev').disabled = i === 0; $('skNext').disabled = i === SS.length - 1;
       setTab(tab || 'p', ws);
     }
     function close() { stopTimer(); cur = null; document.body.classList.remove('sk-open'); $('arSkill').hidden = true; $('arPick').hidden = false; list(); history.replaceState(null, '', location.pathname); window.ARok = null }
+    $('skStrip').onclick = function (e) { var b = e.target.closest('[data-id]'); if (b) open(b.dataset.id, document.body.dataset.t || 'p') };
     $('skBack').onclick = close;
     $('skPrev').onclick = function () { var i = SS.indexOf(cur); if (i > 0) open(SS[i - 1].id, 'p') };
     $('skNext').onclick = function () { var i = SS.indexOf(cur); if (i < SS.length - 1) open(SS[i + 1].id, 'p') };
     function setTab(t, ws) {
       document.querySelectorAll('#skTabs [data-t]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false') });
-      $('tPrac').hidden = t !== 'p'; $('tWs').hidden = t !== 'w';
+      $('tPrac').hidden = t !== 'p'; $('tWs').hidden = t !== 'w'; document.body.dataset.t = t;
       if (t === 'p') { prSetup(); history.replaceState(null, '', '#' + cur.id) }
       else { stopTimer(); window.ARok = null; wsShow(ws || wsNo); }
     }
     $('skTabs').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) setTab(b.dataset.t) };
 
     /* 연습하기 */
-    var PN = 10, ps = [], k = 0, tries = 0, right = 0, wrongs = [], t0 = 0, tick = null, done = false, lock = false;
+    var PN = 10, ps = [], k = 0, tries = 0, right = 0, hist = [], nt = 0, wrongs = [], t0 = 0, tick = null, done = false, lock = false;
     try { PN = +localStorage.getItem(KEY + '-n') || 10 } catch (e) {}
-    function stopTimer() { if (tick) { clearInterval(tick); tick = null } }
+    function stopTimer() { clearTimeout(nt); if (tick) { clearInterval(tick); tick = null } }
     function prSetup() {
       stopTimer();
       $('prN').innerHTML = [10, 20, 30].map(function (n) { return '<button type="button" class="ar-b" data-n="' + n + '" aria-pressed="' + (n === PN ? 'true' : 'false') + '">' + n + '문제</button>' }).join('');
@@ -240,20 +245,28 @@
     }
     $('prN').onclick = function (e) { var b = e.target.closest('[data-n]'); if (!b) return; PN = +b.dataset.n; try { localStorage.setItem(KEY + '-n', PN) } catch (er) {} prSetup() };
     function start() {
-      ps = AR.set(cur.id, Math.floor(Math.random() * 4294967296), PN); k = 0; right = 0; wrongs = []; done = false; t0 = Date.now();
+      ps = AR.set(cur.id, Math.floor(Math.random() * 4294967296), PN); k = 0; right = 0; hist = []; wrongs = []; done = false; t0 = Date.now();
       $('prEnd').hidden = true; $('prPlay').hidden = false; stopTimer();
-      tick = setInterval(function () { $('prTime').textContent = '⏱️ ' + tm((Date.now() - t0) / 1000) }, 1000);
-      $('prTime').textContent = '⏱️ 0초'; show();
+      tick = setInterval(function () { $('prTime').textContent = tm((Date.now() - t0) / 1000) }, 1000);
+      $('prTime').textContent = '0초'; show();
+    }
+    function dots() {   // 한 문제에 점 하나 — 한 번에 맞히면 동그라미, 두 번 틀리면 빗금
+      $('prBar').innerHTML = ps.map(function (_, i) { return '<i' + (i === k && !done ? ' class="cur"' : '') + '>' + (hist[i] === 1 ? MKO : hist[i] === 0 ? MKX : hist[i] === 2 ? '<b></b>' : '') + '</i>' }).join('');
+      $('prOk').textContent = right + '문제 맞힘';
     }
     function show() {
       tries = 0; lock = false; var p = ps[k];
-      $('prCnt').textContent = (k + 1) + ' / ' + ps.length; $('prOk').textContent = '⭕ ' + right;
-      $('prBar').style.width = (k / ps.length * 100) + '%';
+      $('prCnt').textContent = (k + 1) + ' / ' + ps.length; dots();
+      dots();
       $('prQ').innerHTML = qH(p, 'live'); $('prMsg').textContent = ''; $('prMsg').className = 'ar-msg';
       $('prGo').hidden = false; $('prNext').hidden = true;
       kpApply(); bindSlot($('prQ'), p.a);
-      var f = $('prQ').querySelector('.ar-in'); if (f && !kpOn) f.focus({ preventScroll: true }); else lastIn = f;
+      var f = $('prQ').querySelector('.ar-in:not(.pkv)'); if (f) f.focus({ preventScroll: true }); lastIn = f; pad(p.a);
       window.ARok = check; window.ARcur = function () { return ps[k] };   // ARcur: 점검(Playwright)용
+    }
+    function pad(a) {   // 문제에 따라 숫자판의 글자와 쓸 수 있는 단추를 바꿈
+      var K = $('arKp'), n = $('prQ').querySelectorAll('.ar-in:not(.pkv)').length, d = K.querySelector('[data-k="."],[data-k=","]'); K.classList.toggle('off', !n);
+      d.dataset.k = d.textContent = a.t === 'list' ? ',' : '.'; d.disabled = !(a.t === 'd' || a.t === 'list'); K.querySelector('[data-k=tab]').disabled = n < 2;
     }
     function bindSlot(el, a) {
       el.querySelectorAll('.ar-cb').forEach(function (b) {
@@ -268,14 +281,14 @@
       var p = ps[k], r = AR.judge(p.a, readSlot($('prQ'), p.a)), m = $('prMsg');
       if (r.empty) { m.textContent = '답을 써 주세요.'; m.className = 'ar-msg'; return }
       if (r.ok) {
-        if (tries === 0) right++;
-        m.innerHTML = tries ? '⭕ 맞았어요!' : pick(['⭕ 맞았어요!', '⭕ 잘했어요!', '⭕ 정답!']); m.className = 'ar-msg ok'; $('prOk').textContent = '⭕ ' + right;
-        lock = true; setTimeout(next, 650); return;
+        if (tries === 0) right++; hist[k] = tries ? 2 : 1;
+        m.innerHTML = tries ? '맞았어요!' : pick(['맞았어요!', '잘했어요!', '정답이에요!']); m.className = 'ar-msg ok'; dots();
+        lock = true; nt = setTimeout(next, 650); return;
       }
-      if (r.near) { m.textContent = '💡 ' + r.near; m.className = 'ar-msg near'; return }
+      if (r.near) { m.textContent = r.near; m.className = 'ar-msg near'; return }
       tries++;
-      if (tries === 1) { m.textContent = '❌ 다시 한 번 생각해 볼까요?'; m.className = 'ar-msg no'; var q = $('prQ'); q.classList.remove('shake'); void q.offsetWidth; q.classList.add('shake'); return }
-      wrongs.push(p);
+      if (tries === 1) { m.textContent = '다시 한 번 생각해 볼까요?'; m.className = 'ar-msg no'; var q = $('prQ'); q.classList.remove('shake'); void q.offsetWidth; q.classList.add('shake'); return }
+      wrongs.push(p); hist[k] = 0; dots();
       m.innerHTML = '정답은 <b class="ar-key">' + ansH(p.a) + '</b> 이에요.'; m.className = 'ar-msg no';
       $('prGo').hidden = true; $('prNext').hidden = false; $('prNext').focus({ preventScroll: true });
     }
@@ -284,11 +297,11 @@
     $('prGo').onclick = check; $('prNext').onclick = next;
     function end() {
       done = true; stopTimer(); window.ARok = null; var t = (Date.now() - t0) / 1000;
-      $('prBar').style.width = '100%';
+      dots();
       var r = st.s[cur.id], better = !r || right / ps.length > r.b / r.n || (right / ps.length === r.b / r.n && t < r.t);
       if (better) { st.s[cur.id] = { b: right, n: ps.length, t: Math.round(t) }; save() }
-      var star = right === ps.length ? '🌟 모두 맞혔어요!' : right >= ps.length * .8 ? '⭐ 아주 잘했어요!' : right >= ps.length * .5 ? '👍 조금만 더 연습해요.' : '💪 앞 단계부터 다시 해 볼까요?';
-      var h = '<p class="big">' + star + '</p><p>' + ps.length + '문제 중 <b>' + right + '문제</b>를 한 번에 맞혔어요 · 걸린 시간 <b>' + tm(t) + '</b>' + (better ? ' · 🏅 새 기록' : '') + '</p>';
+      var star = right === ps.length ? '모두 맞혔어요!' : right >= ps.length * .8 ? '아주 잘했어요!' : right >= ps.length * .5 ? '조금만 더 연습해요' : '앞 단계부터 다시 해 볼까요?';
+      var h = '<p class="big">' + star + '</p><p>' + ps.length + '문제 중 <b>' + right + '문제</b>를 한 번에 맞혔어요 · 걸린 시간 <b>' + tm(t) + '</b>' + (better ? ' · 새 기록' : '') + '</p>';
       if (wrongs.length) { h += '<h3>다시 볼 문제</h3><ol class="ar-wr">'; wrongs.forEach(function (p) { h += '<li>' + qH(p, 'key') + '</li>' }); h += '</ol>' }
       $('prRes').innerHTML = h; $('prPlay').hidden = true; $('prEnd').hidden = false;
       var i = SS.indexOf(cur); $('prNextSk').hidden = i === SS.length - 1;
@@ -328,8 +341,8 @@
         var names = l.k.map(function (k) { return AR.BY[k].nm }), ars = [];
         l.k.forEach(function (k) { var a = AREA[AR.BY[k].ar].name; if (ars.indexOf(a) < 0) ars.push(a) });
         var pc = passCnt(l.id);
-        h += '<button type="button" class="ar-lv" data-l="' + l.id + '"><b>' + l.nm + '</b><span class="lv">' + esc(l.lv) + '</span><small>' + esc(ars.join(' · ')) + ' — ' + names.length + '가지 문제 유형</small>' +
-          (pc ? '<i class="rec">합격 ' + pc + '회 / ' + E.rounds + '회' + (pc === E.rounds ? ' 🏆' : '') + '</i>' : '') + '</button>';
+        h += '<button type="button" class="ar-lv" data-l="' + l.id + '" style="--i:' + (12 - l.id) + ';--p:' + pc / E.rounds * 100 + '%"><b>' + l.nm + '</b><span class="lv">' + esc(l.lv) + '</span><small>' + esc(ars.join(' · ')) + ' — ' + names.length + '가지 문제 유형</small>' +
+          (pc ? '<i class="rec">합격 ' + pc + '회 / ' + E.rounds + '회</i>' : '') + '</button>';
       });
       $('rkList').innerHTML = h;
       $('rkInfo').textContent = '한 회 ' + E.n + '문제 중 ' + E.pass + '문제 이상 맞히면 합격이에요. 급수와 합격 기준은 이 자료에서 연습용으로 정한 것이에요.';
@@ -359,8 +372,8 @@
         li.querySelectorAll('.ar-cb').forEach(function (b) { b.onclick = function () { if (graded) return; var c = li.querySelector('.ar-circ'); c.dataset.v = b.dataset.v; c.textContent = b.dataset.v; li.querySelectorAll('.ar-cb').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false') }) } });
         li.querySelectorAll('.ar-in').forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var all = [].slice.call($('exPaper').querySelectorAll('.ar-in')), j = all.indexOf(x); if (all[j + 1]) all[j + 1].focus() } } });
       });
-      t0 = Date.now(); $('exTime').textContent = '⏱️ 0초';
-      tick = setInterval(function () { $('exTime').textContent = '⏱️ ' + tm((Date.now() - t0) / 1000) }, 1000);
+      t0 = Date.now(); $('exTime').textContent = '0초';
+      tick = setInterval(function () { $('exTime').textContent = tm((Date.now() - t0) / 1000) }, 1000);
       $('exPrev').disabled = r === 1; $('exNext').disabled = r === E.rounds;
       kpApply(); window.ARok = grade;
       history.replaceState(null, '', '#lv' + L.id + '-' + r);
@@ -373,7 +386,7 @@
       $('exPaper').querySelectorAll('li').forEach(function (li) {
         var p = ps[+li.dataset.i], j = AR.judge(p.a, readSlot(li, p.a)), mk = li.querySelector('.ex-mk');
         if (j.ok) sc++;
-        li.classList.add(j.ok ? 'ok' : 'no'); mk.textContent = j.ok ? '⭕' : '❌';
+        li.classList.add(j.ok ? 'ok' : 'no'); mk.innerHTML = j.ok ? MKO : MKX;
         if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = '정답: <b class="ar-key">' + ansH(p.a) + '</b>'; li.appendChild(d) }
         li.querySelectorAll('.ar-in').forEach(function (x) { x.disabled = true });
       });
@@ -381,7 +394,7 @@
       if (best) { R[rd] = sc; save() }
       $('exRes').hidden = false;
       $('exRes').className = 'ar-res ' + (pass ? 'pass' : 'fail');
-      $('exRes').innerHTML = '<p class="big">' + (pass ? '🏆 합격!' : '💪 아쉬워요. 다시 도전해요!') + '</p><p>' + E.n + '문제 중 <b>' + sc + '문제</b> 맞힘 (합격 ' + E.pass + '문제) · 걸린 시간 <b>' + tm(t) + '</b>' + (best && R[rd] === sc && sc ? ' · 🏅 이 회 최고 점수' : '') + '</p>';
+      $('exRes').innerHTML = '<p class="big">' + (pass ? '합격이에요!' : '아쉬워요. 다시 도전해요!') + '</p><p>' + E.n + '문제 중 <b>' + sc + '문제</b> 맞힘 (합격 ' + E.pass + '문제) · 걸린 시간 <b>' + tm(t) + '</b>' + (best && R[rd] === sc && sc ? ' · 이 회 최고 점수' : '') + '</p>';
       $('exRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
       window.ARok = null;
     }
@@ -425,7 +438,7 @@
     function load(s) {
       ymd = s; ps = AR.daily(G, ymd); graded = false; stop();
       $('dyDate').value = ymd; $('dyRes').hidden = true; $('dyKey').setAttribute('aria-pressed', 'false');
-      $('dyTitle').textContent = G + '학년 일일수학 · ' + kr(ymd) + (ymd === today() ? ' · 오늘' : '');
+      $('dyTitle').textContent = kr(ymd);
       $('dyInfo').textContent = D[ymd] != null ? '이 날 최고 기록 ' + D[ymd] + '/' + N : ''; $('dyInfo').hidden = D[ymd] == null;
       $('dyToday').hidden = ymd === today(); $('dyGrade').hidden = false; $('dyReset').hidden = true;
       var h = '<ol class="ex-ps">';
@@ -435,8 +448,8 @@
         li.querySelectorAll('.ar-cb').forEach(function (b) { b.onclick = function () { if (graded) return; var c = li.querySelector('.ar-circ'); c.dataset.v = b.dataset.v; c.textContent = b.dataset.v; li.querySelectorAll('.ar-cb').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false') }) } });
         li.querySelectorAll('.ar-in').forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var all = [].slice.call($('dyPaper').querySelectorAll('.ar-in')), j = all.indexOf(x); if (all[j + 1]) all[j + 1].focus() } } });
       });
-      t0 = Date.now(); $('dyTime').textContent = '⏱️ 0초';
-      tick = setInterval(function () { $('dyTime').textContent = '⏱️ ' + tm((Date.now() - t0) / 1000) }, 1000);
+      t0 = Date.now(); $('dyTime').textContent = '0초';
+      tick = setInterval(function () { $('dyTime').textContent = tm((Date.now() - t0) / 1000) }, 1000);
       kpApply(); window.ARok = grade; cal();
       history.replaceState(null, '', '#' + ymd);
     }
@@ -448,24 +461,24 @@
       $('dyPaper').querySelectorAll('li').forEach(function (li) {
         var p = ps[+li.dataset.i], j = AR.judge(p.a, readSlot(li, p.a)), mk = li.querySelector('.ex-mk');
         if (j.ok) sc++;
-        li.classList.add(j.ok ? 'ok' : 'no'); mk.textContent = j.ok ? '⭕' : '❌';
-        if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = (j.near ? '💡 ' + esc(j.near) + ' ' : '') + '정답: <b class="ar-key">' + ansH(p.a) + '</b>'; li.appendChild(d) }
+        li.classList.add(j.ok ? 'ok' : 'no'); mk.innerHTML = j.ok ? MKO : MKX;
+        if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = (j.near ? esc(j.near) + ' ' : '') + '정답: <b class="ar-key">' + ansH(p.a) + '</b>'; li.appendChild(d) }
         li.querySelectorAll('.ar-in').forEach(function (x) { x.disabled = true });
       });
       var best = D[ymd] == null || sc > D[ymd]; if (best) { D[ymd] = sc; save() }
       var streak = 0, d = ymd; while (D[d] != null) { streak++; d = shift(d, -1) }
       $('dyRes').hidden = false; $('dyRes').className = 'ar-res ' + (sc === N ? 'pass' : sc >= N * .7 ? 'pass' : 'fail');
-      $('dyRes').innerHTML = '<p class="big">' + (sc === N ? '⭐ 모두 맞혔어요!' : sc >= N * .7 ? '👍 잘했어요!' : '💪 틀린 문제를 다시 살펴봐요!') + '</p><p>' + N + '문제 중 <b>' + sc + '문제</b> 맞힘 · 걸린 시간 <b>' + tm(t) + '</b>' + (streak > 1 ? ' · 🔥 ' + streak + '일 이어서 풀었어요' : '') + '</p>';
+      $('dyRes').innerHTML = '<p class="big">' + (sc === N ? '모두 맞혔어요!' : sc >= N * .7 ? '잘했어요!' : '틀린 문제를 다시 살펴봐요') + '</p><p>' + N + '문제 중 <b>' + sc + '문제</b> 맞힘 · 걸린 시간 <b>' + tm(t) + '</b>' + (streak > 1 ? ' · ' + streak + '일 이어서 풀었어요' : '') + '</p>';
       $('dyRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
       $('dyGrade').hidden = true; $('dyReset').hidden = false;
       window.ARok = null; cal();
     }
     function cal() {
       var d0 = parse(ymd), y = d0.getFullYear(), m = d0.getMonth(), first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), td = today(), h = '';
-      $('dyCalT').textContent = '📅 ' + y + '년 ' + (m + 1) + '월 도장';
+      $('dyCalT').textContent = y + '년 ' + (m + 1) + '월';
       for (var i = 0; i < 7; i++) h += '<span class="dy-wd">' + WD[i] + '</span>';
       for (i = 0; i < first.getDay(); i++) h += '<span></span>';
-      for (var dd = 1; dd <= days; dd++) { var s = y + '-' + p2(m + 1) + '-' + p2(dd), v = D[s]; h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (v === N ? ' dy-star' : v != null ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (v === N ? '⭐' : v != null ? '✔ ' + v : '') + '</small></button>' }
+      for (var dd = 1; dd <= days; dd++) { var s = y + '-' + p2(m + 1) + '-' + p2(dd), v = D[s]; h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (v === N ? ' dy-star' : v != null ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (v === N ? MKO : v != null ? v + '개' : '') + '</small></button>' }
       $('dyCal').innerHTML = h;
     }
     $('dyCal').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { load(b.dataset.d); scrollTo(0, 0) } };
@@ -498,8 +511,8 @@
   var nav = '';
   if (PG.daily || PG.grade || PG.study) { for (var gi = 1; gi <= 6; gi++) nav += '<a href="g' + gi + '.html"' + ((PG.daily || PG.grade || PG.study) === gi ? ' aria-current="page"' : '') + '>' + gi + '학년</a>' }
   else {
-  AR.AREAS.forEach(function (a) { nav += '<a href="' + a.file + '"' + (PG.area === a.id ? ' aria-current="page"' : '') + '>' + a.ico + ' ' + a.name + '</a>' });
-  var RK = 'rank.html'; nav += '<a href="' + RK + '" class="rk"' + (PG.rank ? ' aria-current="page"' : '') + '>🏆 급수 시험</a>';
+  AR.AREAS.forEach(function (a) { nav += '<a href="' + a.file + '"' + (PG.area === a.id ? ' aria-current="page"' : '') + '>' + (a.id === 'more' ? '단위·도형' : a.name) + '</a>' });
+  var RK = 'rank.html'; nav += '<a href="' + RK + '" class="rk"' + (PG.rank ? ' aria-current="page"' : '') + '>급수 시험</a>';
   }
   $('arNav').innerHTML = nav;
   kpBuild();
@@ -508,11 +521,7 @@
   document.addEventListener('click', function (e) {   // 보기 칸을 눌러도 그 번호가 골라짐
     var o = e.target.closest && e.target.closest('.ar-opt'); if (!o) return; var q = o.closest('.ar-q'); var b = q && q.querySelector('.ar-pb[data-v="' + o.dataset.v + '"]'); if (b) b.click();
   });
-  (function () {   // 일일수학·일일학습: 날짜 막대를 제목 옆으로(2026-11-29 선생님 요청)
-    var h = document.querySelector('main > h1'), b = document.querySelector('.dy-dbar'); if (!h || !b) return;
-    var r = document.createElement('div'); r.className = 'ar-hrow'; h.parentNode.insertBefore(r, h); r.appendChild(h); r.appendChild(b);
-  })();
-  window.ARX = { qH: qH, hintH: hintH, ansH: ansH, readSlot: readSlot, out: out, kpApply: kpApply, esc: esc, tm: tm };
+  window.ARX = { qH: qH, hintH: hintH, ansH: ansH, MKO: MKO, MKX: MKX, readSlot: readSlot, out: out, kpApply: kpApply, esc: esc, tm: tm };
   if (PG.study) { if (window.STUDY) window.STUDY(PG.study) } else if (PG.daily) dailyPage(); else if (PG.rank) rankPage(); else areaPage();
   kpApply();
   var h = location.hostname, okHost = location.protocol === 'file:' || /github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1';

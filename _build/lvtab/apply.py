@@ -1,4 +1,4 @@
-"""받아쓰기·한자 급수 메뉴: 첫 화면 '학년별 수업'처럼 한 줄 탭 + 고른 학년·급의 표 (2026-12-25 선생님 요청).
+"""받아쓰기 메뉴(한자 급수 메뉴는 2026-12-26부터 _build/hanja/menu.py): 첫 화면 '학년별 수업'처럼 한 줄 탭 + 고른 학년·급의 표 (2026-12-25 선생님 요청).
 원래 카드 묶음(.hj-gold, 화면에는 안 보임)의 링크·설명으로 만들므로 카드를 고치면 다시 돌릴 것: python3 _build/lvtab/apply.py → <!--lv--> 사이만 바꿈
 표 모양 CSS는 학년 국어방 받아쓰기 메뉴(_build/dictation/build.py의 menu())도 함께 씀"""
 import re, sys
@@ -22,11 +22,8 @@ row = lambda n, s, p: f'<div class="lt-r"><b>{n}</b><div class="lt-s">{s}</div><
 def dictation(f, nm, mt, sm):
     learn = sm.split(' · 낱말·어절·문장')[0]; K = [('낱말', 1, 10, '낱말 하나를 바르게 써요.'), ('어절', 11, 20, '띄어 쓴 말 한 덩이를 바르게 써요.'), ('문장', 21, 30, '띄어쓰기까지 생각하며 써요.'), ('문장 부호', 31, 35, '알맞은 문장 부호를 넣어 써요.')]
     return ('', '단계', '하는 일'), ''.join(row(n, nums(f, a, b, '', f'{nm} {n} 단계 '), p) for n, a, b, p in K) + row('모두 보기', f'<a href="{f}">{nm} 35단계 모두 보기</a>', learn)
-def hanja(f, nm, mt, sm):
-    S = sm.split(' · '); n = S[0]; tot = next((x for x in S if x.startswith('모두')), ''); ex = ' · '.join(x for x in S[1:] if x != tot)
-    return ('', '바로 가기', f'추천 {mt}' if mt != '도전' else '도전하는 급'), row('한자 익히기', f'<a href="{f}">{n} 익히기</a>', ' · '.join(x for x in (ex, f'이 급까지 {tot}' if tot else '', '뜻과 소리, 획순, 낱말') if x)) + row('쓰기 연습지', f'<a href="{f}#sheet-1">연습지 열기</a>', '한 쪽에 여덟 자씩 쓰고 인쇄해요.') + row('모의 시험', '<span class="lt-n">' + nums(f, 1, 20, 'exam-', f'{nm} 모의 시험 ') + '</span>', '화면에서 풀고 채점하거나, 시험지로 인쇄해요.')
 def main():
-    for f, fn, n, m, g, a in (('common/dictation/index.html', dictation, 6, 6, 1, '학년 고르기'), ('common/hanja/index.html', hanja, 13, 5, 0, '급 고르기')):
+    for f, fn, n, m, g, a in (('common/dictation/index.html', dictation, 6, 6, 1, '학년 고르기'),):
         p = R / f; s = o = p.read_text(encoding='utf-8'); s = re.sub(r'<!--lv-->.*?<!--/lv-->\n', '', s, flags=re.S)
         i = s.index('<div class="grid g3 hj-gold">'); C = [(h, nm, (re.search(r'hj-mt">([^<]*)', x) or [0, ''])[1], re.search(r'<small>(.*?)</small>', x)[1]) for h, x, nm in re.findall(r'<a class="card room"[^>]*href="([^"]+)">((?:(?!</a>).)*?class="nm">([^<]+)(?:(?!</a>).)*)</a>', s[i:s.index('</div>', i)])]
         assert len(C) == n, (f, len(C)); P = ''
