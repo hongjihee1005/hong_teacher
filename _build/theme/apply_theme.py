@@ -241,7 +241,7 @@ def play3d(g):
         if not ln.strip() or ln[0] == '#': continue
         c = [x.strip() for x in ln.split('|')]; a, z = map(int, c[3].split('-'))
         if a <= g <= z: yield c[0], c[1]
-GEX = {1: '받아쓰기, 수학 게임', 2: '받아쓰기, 곱셈', 3: '분수, 자석, 지도', 4: '각도, 물, 지역', 5: '비율, 빛, 역사', 6: '비례식, 산과 염기, 역사'}
+GEX = {1: '받아쓰기, 덧셈', 2: '받아쓰기, 곱셈', 3: '분수, 자석, 지도', 4: '각도, 물, 지역', 5: '비율, 빛, 역사', 6: '비례식, 산과 염기, 역사'}
 
 def put_gdir(s, rel):
     s = GDIR_RE.sub('', s)

@@ -17,7 +17,7 @@ def units(u):
     return [(k, d[k]) for k in sorted(d)]
 def panel(g, gd):
     """첫 화면은 고르는 곳: 과목마다 물건 그림과 바로 갈 곳 두 가지까지만(단원·연습·활동은 학년 쪽에). 다시 늘리지 말 것"""
-    cell = lambda k, u, n, t, a: f'<div class="hm-c"><a class="hm-ci" href="{u}"><img src="img/home/i{g}-{k}.webp" width="300" height="220" alt="" loading="{"eager" if g == 3 else "lazy"}"><b>{n}</b></a>{t}</div>'
+    cell = lambda k, u, n, t, a: f'<div class="hm-c"><a class="hm-ci" href="{u}"><img src="{a or f"img/home/i{g}-{k}.webp"}" width="300" height="220" alt="" loading="{"eager" if g == 3 else "lazy"}"><b>{n}</b></a>{t}</div>'
     rows = ''
     for k, b in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
         head = re.search(r'<a class="hd-head hd2-h" href="([^"]+)"', b)[1]; V = {}
@@ -25,7 +25,7 @@ def panel(g, gd):
             for u, _, t in links(c, 'hd-sem'): V.setdefault(t[0], []).append(f'<a href="{u}">' + (f'{t} 교과서' if v == '교과서' else '홍지희 선생님 버전') + '</a>')
         t = ''.join(f'<p data-m="{m}">{"".join(V[m])}</p>' for m in sorted(V)) or '<p>' + ''.join(f'<a href="{u}">{t}</a>' for u, x, t in links(b, 'hd-gl')[:2]) + '</p>'
         rows += cell(k, head, SUB[k], t, 0)
-    if g < 3: rows += cell('daily', f'common/study/g{g}.html', '날마다', f'<p><a href="common/study/g{g}.html">일일학습</a><a href="project/daily/g{g}.html">일일수학</a></p>', 0)
+    if g < 3: rows += cell('daily', f'common/study/g{g}.html', '날마다', f'<p><a href="common/study/g{g}.html">일일학습</a><a href="project/daily/g{g}.html">일일수학</a></p>', 0) + cell('play', f'project/play3d/index.html#g{g}', '놀이', f'<p><a href="project/play3d/index.html#g{g}">3D 체험관</a><a href="project/mathgame/g{g}.html">교과수학게임</a></p>', 'class/img/dice.webp')
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업"{"" if g == 3 else " hidden"}><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수'), '교육 프로그램': ('수학게임', '3D 체험관', '사고전략', '창체 자료실'), '교실 도구': ('화면 캡처', 'PDF', '서명 받기', '포스트잇'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '판 놀이')}   # 첫 화면에 보이는 네 가지(나머지는 '모두 보기'에)
@@ -74,7 +74,7 @@ def block(gdir, page):
 
 GRJS = "<script>(function(){try{var s=localStorage.getItem('hj-school');if(/^[a-f]$/.test(s))document.querySelector('.gr').dataset.s=s}catch(e){}})()</script>"   # 첫 화면에서 고른 학교의 글자체
 WHAT = {'math': '우리 학교 이야기로 배우기', 'social': '질문하고 자료로 답 찾기', 'science': '실험하고 근거로 결론 짓기'}   # 과목방 카드의 소개를 줄인 말
-SEMJS = '''<script>(function(){var g=document.querySelector('.gr'),m=new Date().getMonth()+1;function s(t){g.dataset.m=t;g.querySelectorAll('.gr-t2 button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t==t)})}s(m>2&&m<9?'1':'2');g.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(b)s(b.dataset.t)})})()</script>'''
+SEMJS = '''<script>(function(){var g=document.querySelector('.gr'),m=new Date().getMonth()+1;function s(t,k){g.dataset.m=t;if(k)try{sessionStorage.setItem('hj-sem',t)}catch(e){}g.querySelectorAll('.gr-t2 button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t==t)})}var v;try{v=sessionStorage.getItem('hj-sem')}catch(e){}s(v=='1'||v=='2'?v:m>2&&m<9?'1':'2');g.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(b)s(b.dataset.t,1)})})()</script>'''
 def grade(g, gd, find):
     """학년 쪽 '교실 책상'(2026-12-26): 과목마다 책상 하나(그림 img/home/g<학년>-<과목>.webp), 책상 아래에 수업과 연습·활동·영상."""
     a, b = TINT[g]; W = {1: '#F8CDBE', 2: '#FCE09A', 3: '#CFE6BF', 4: '#BFE1F2', 5: '#D9CCF4', 6: '#BCE3DA'}[g]; cols = ''
@@ -87,16 +87,16 @@ def grade(g, gd, find):
             for u, _, t in links(c, 'hd-sem'): V.setdefault(t[0], {})[v == '교과서'] = u
         for m in '12' if V else '':
             q = V.get(m); o = '21'[m == '2']
-            if not q: sem += f'<div class="gr-m" data-m="{m}"><p class="gr-w">{m}학기 자료는 준비하고 있어요.<button type="button" data-t="{o}">{o}학기 보기</button></p></div>'; continue
+            if not q: sem += f'<div class="gr-m" data-m="{m}"><p class="gr-w">{m}학기 자료는 아직 없어요.<button type="button" data-t="{o}">{o}학기 보기</button></p></div>'; continue
             U = units(f'grade{g}/{q[True]}') if True in q else []
-            sem += f'<div class="gr-m" data-m="{m}"><ol class="gr-u" aria-label="{m}학기 단원">' + ''.join(f'<li><a href="{q[True]}#unit-{n}"><b>{n}</b>{x}</a></li>' for n, x in U) + '</ol><p class="gr-v">' + (f'<a href="{q[True]}">교과서 차시대로</a>' if True in q else '') + (f'<a href="{q[False]}">홍지희 선생님 버전<small>{WHAT[k]}</small></a>' if False in q else '') + '</p></div>'
+            sem += f'<div class="gr-m" data-m="{m}"><ol class="gr-u" aria-label="{m}학기 단원">' + ''.join(f'<li><a href="{q[True]}#unit-{n}"><b>{n}</b>{x}</a></li>' for n, x in U) + '</ol><p class="gr-v">' + (f'<a href="{q[True]}">{m}학기 교과서</a>' if True in q else '') + (f'<a href="{q[False]}">홍지희 선생님 버전<small>{WHAT[k]}</small></a>' if False in q else '') + '</p></div>'
         ext = ''
         for lab, c in re.findall(r'<div class="hd2-g"><i>(.*?)</i><span>(.*?)</span></div>', h, re.S):
             ext += f'<p class="gr-x"><i>{lab}</i><span>' + ''.join(f'<a href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{t}</a>' for u, _, t in links(c, 'hd-gl')) + '</span></p>'
         cols += f'<section class="gr-c" data-k="{k}"><a class="gr-h" href="{head}">{img(k, SUB[k])}<h2>{SUB[k]}</h2></a><div class="gr-b">{sem}{ext}</div></section>'
     if g < 3:
         cols += f'<section class="gr-c"><a class="gr-h" href="{more[0][0]}">{img("daily", "")}<h2>날마다</h2></a><div class="gr-b"><p class="gr-x gr-big"><span>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in more) + '</span></p></div></section>'; tail = ''
-    else: tail = '<p class="gr-t"><i>함께 해요</i>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in more) + '</p>'
+    else: tail = '<p class="gr-t"><i>함께 해요</i>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in more if n != '3D 체험관') + '</p>'
     two = '<div class="gr-t2" role="group" aria-label="학기 고르기"><button type="button" data-t="1">1학기</button><button type="button" data-t="2">2학기</button></div>' if 'class="gr-m"' in cols else ''
     nav = ''.join(f'<a href="../grade{n}/index.html"' + (' aria-current="page"' if n == g else '') + f' aria-label="{n}학년">{n}</a>' for n in range(1, 7))
     css = (HERE / 'grade.css').read_text(encoding='utf-8')
