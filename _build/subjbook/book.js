@@ -62,8 +62,8 @@ const word=(p,x,y,w,h,max,g)=>{const f=fill();if(!p||f>2)return lines(x+1,y,w-2,
 let pid=0,jobs=[];const RAW=new Map(),LINE=new Map();
 /* 빈칸 활동에서는 그림 속 글자에 답이 있으면 네모로 가림 */
 const hide=(s,w)=>/[가-힣]|[A-Za-z]{3}/.test(w)?s.replace(/(<text[^>]*>)([^<]*)(?=<\/text>)/g,(m,a,t)=>a+(w.length>1?t.split(w).join('□'.repeat(w.replace(/ /g,'').length)):t.trim()===w?'□':t)):s;
-const raw=(k,a,w)=>{if(!RAW.has(k)){const s=CCART.svg(a.replace(/^classroom(?=;.*\bboard:)/,'classroomb'),{}).replace(/^<svg[^>]*>|<\/svg>$/g,'');RAW.set(k,w?hide(s,w):s)}return RAW.get(k)};
-function pic(p,x,y,w,r=3,clip=''){const h=w*9/16,id='bk'+(++pid),lk=CCART.lookOf(p.id,p.i),h1=fill()===1&&p.w?p.w:'',k=lk+'|'+h1+'|'+p.a;CCART.look=lk;let s=raw(k,p.a,h1);if(P.bw){const l=LINE.get(k);if(!l)jobs.push([k,s]);s=l?`<image href="${l.u}" width="480" height="270"/><g fill="#111">${l.t}</g>`:''}
+const raw=(k,a,w)=>{if(!RAW.has(k)){CCART.flat=P.bw?1:0;const s=CCART.svg(a.replace(/^classroom(?=;.*\bboard:)/,'classroomb'),{}).replace(/^<svg[^>]*>|<\/svg>$/g,'');RAW.set(k,w?hide(s,w):s)}return RAW.get(k)};
+function pic(p,x,y,w,r=3,clip=''){const h=w*9/16,id='bk'+(++pid),lk=CCART.lookOf(p.id,p.i),h1=fill()===1&&p.w?p.w:'',k=(P.bw?'f':'')+lk+'|'+h1+'|'+p.a;CCART.look=lk;let s=raw(k,p.a,h1);if(P.bw){const l=LINE.get(k);if(!l)jobs.push([k,s]);s=l?`<image href="${l.u}" width="480" height="270"/><g fill="#111">${l.t}</g>`:''}
  return`<clipPath id="${id}">${clip||R(x,y,w,h,r,'#000')}</clipPath><g clip-path="url(#${id})"><svg x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice">${s}</svg></g>${P.bw&&!clip?R(x,y,w,h,r,'none','stroke="#8290A3" stroke-width=".3"'):''}`}
 const frame=(x,y,w,h,r=3)=>R(x,y,w,h,r,'#fff',`stroke="${P.bw?'#8290A3':K.m}" stroke-width=".5" stroke-dasharray="2 1.500"`)+T(x+w/2,y+h/2+1.3,'그림을 그려요',Math.min(4.6,w*.055),'#8A96A8','middle',400);
 const art=(p,x,y,w,r)=>!p||fill()===4?frame(x,y,w,w*9/16,r):pic(p,x,y,w,r);

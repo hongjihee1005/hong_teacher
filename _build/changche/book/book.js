@@ -33,8 +33,8 @@ const ask=(t,x,y,w,h,max)=>{const q=Math.min(4.1,w*.066),a=h-q*1.5-9.4;return sa
 const word=(p,x,y,w,h,max,g)=>!p||fill()>1?lines(x,y,w,h,g):fill()===1?trace(p.t,x,y,w,h,max):P.k==='glue'||P.k==='ring'?say(p.t,x,y,w,h,max):ask(p.t,x,y,w,h,max);
 /* ---- 그림 : 색칠용은 색이 달라지는 곳만 선으로(교실 포스터와 같은 방법) ---- */
 let pid=0,jobs=[];const RAW=new Map(),LINE=new Map();
-const raw=(k,a)=>{if(!RAW.has(k))RAW.set(k,CCART.svg(a,{}).replace(/^<svg[^>]*>|<\/svg>$/g,''));return RAW.get(k)};
-function pic(p,x,y,w,r=3,clip=''){const h=w*9/16,id='bk'+(++pid),lk=CCART.lookOf(p.id,p.i),k=lk+'|'+p.a;CCART.look=lk;let s=raw(k,p.a);if(P.bw){const l=LINE.get(k);if(!l)jobs.push([k,s]);s=l?`<image href="${l.u}" width="480" height="270"/><g fill="#111">${l.t}</g>`:''}
+const raw=(k,a)=>{CCART.flat=P.bw?1:0;if(!RAW.has(k))RAW.set(k,CCART.svg(a,{}).replace(/^<svg[^>]*>|<\/svg>$/g,''));return RAW.get(k)};
+function pic(p,x,y,w,r=3,clip=''){const h=w*9/16,id='bk'+(++pid),lk=CCART.lookOf(p.id,p.i),k=(P.bw?'f':'')+lk+'|'+p.a;CCART.look=lk;let s=raw(k,p.a);if(P.bw){const l=LINE.get(k);if(!l)jobs.push([k,s]);s=l?`<image href="${l.u}" width="480" height="270"/><g fill="#111">${l.t}</g>`:''}
  return`<clipPath id="${id}">${clip||R(x,y,w,h,r,'#000')}</clipPath><g clip-path="url(#${id})"><svg x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice">${s}</svg></g>${P.bw&&!clip?R(x,y,w,h,r,'none','stroke="#3A4456" stroke-width=".45"'):''}`}
 const frame=(x,y,w,h,r=3)=>R(x,y,w,h,r,'#fff',`stroke="${P.bw?'#8290A3':K.m}" stroke-width=".5" stroke-dasharray="2 1.500"`)+T(x+w/2,y+h/2+1.3,'그림을 그려요',Math.min(4.6,w*.055),'#8A96A8','middle',400);
 const art=(p,x,y,w,r)=>!p||fill()===3?frame(x,y,w,w*9/16,r):pic(p,x,y,w,r);
