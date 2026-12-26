@@ -1122,11 +1122,11 @@ grade1/ … grade6/
 - **HTML 직접 고치지 말 것.** 원본 `_build/detective/`: 글과 문제 `cases.js`(3학년, 쓰는 법은 맨 위 주석)·`cases_g1·2·4·5·6.js`, 장면 그림 `scenes/`(3학년)·`scenes.py`(나머지), 틀 `app.js`·`app.css`·`page.html`. `python3 _build/detective/build.py`(fonttools·brotli 필요, 자동 보완에는 없음) → 점검 `node lint.js`(문장 번호·빠진 풀이·답 자리)와 `G=4 node walk.js [찍을 폴더]`(학년 하나씩, 끝까지 눌러 봄 — 학년을 둘로 나눠 함께 돌리면 1분 안쪽). 자체 화면이라 공통 덮개·`logo.py`의 로고를 입히지 않음.
 - 글과 시는 모두 새로 지은 것(교과서 글 아님). 나누기 문제의 답이 번갈아 나오지 않게 차례를 정함. 기록 `hj-detective-v2`(이 기기에만).
 
-### 글쓰기 공방 (`project/writing/index.html`, 2026-12-26, 견본)
+### 글쓰기 공방 (`project/writing/index.html`, 2026-12-26)
 
-- 선생님 요청 '글쓰기 공방 3학년 견본'. 의견을 전하는 글 한 문단 — 쓸거리(일곱 + 읽는 사람) → 생각 모으기(물음 넷, 까닭 둘 고르기) → 문장 쓰기(의견·까닭·자세히·마무리 여섯 조각) → 고쳐쓰기 → 완성(줄 종이·원고지 A4 인쇄). 들어가는 곳: 3학년 국어방.
-- 글을 대신 써 주지 않음(물음·문장 틀·쓸거리에 없는 '우산꽂이' 본보기만). 고쳐쓰기의 `check.js`는 확실한 것만 봄(부호·붙은 문장·긴 문장·'왜냐하면'의 짝·끝맺는 말·되풀이) — 맞춤법과 내용은 못 본다고 화면에 밝힘.
-- **HTML 직접 고치지 말 것.** 원본 `_build/writing/`(`data.js` 쓸거리와 도움말 · `art.js` 그림 · `check.js` 살펴보기와 원고지 칸 · `app.js`·`app.css`·`page.html`). `python3 _build/writing/build.py`(fonttools·brotli 필요) → 점검 `node _build/writing/walk.js [찍을 폴더]`. 공통 덮개를 입히지 않음. 기록 `hj-writing-v1`(이 기기에만).
+- 선생님 요청 '글쓰기 공방 3학년 견본' → '3학년 글 종류 더'. 3학년 글 세 종류 — 의견을 전하는 글(`#op`, 까닭 둘 고르기) · 마음을 전하는 글(`#heart`, 편지, 마음 낱말) · 관찰한 일을 알리는 글(`#report`, 관찰 틀, 그림 칸). 쓸거리 → 생각 모으기 → 문장 쓰기(여섯 조각) → 고쳐쓰기 → 완성(줄 종이·편지지·원고지 A4 인쇄). 들어가는 곳: 3학년 국어방.
+- 글을 대신 써 주지 않음(물음·문장 틀·쓸거리와 다른 본보기만). 고쳐쓰기의 `check.js`는 확실한 것만 봄(부호·붙은 문장·긴 문장·'왜냐하면'의 짝·끝맺는 말·되풀이, 편지는 높임말과 예사말 섞임, 관찰은 느낌 말·수) — 맞춤법과 내용은 못 본다고 화면에 밝힘.
+- **HTML 직접 고치지 말 것.** 원본 `_build/writing/`(`data.js`의 `KINDS`가 글 종류·쓸거리·도움말 · `art.js` 그림 · `check.js` 살펴보기와 원고지 칸 · `app.js`·`app.css`·`page.html`). 글 종류를 더하려면 `KINDS`에 한 묶음(조각 열쇠 여섯은 같게)과 쓸거리 그림. `python3 _build/writing/build.py`(fonttools·brotli 필요) → 점검 `node _build/writing/walk.js [찍을 폴더]`(10초쯤). 공통 덮개를 입히지 않음. 기록 `hj-writing-v1`(이 기기에만).
 
 ### 교육 프로그램 › 창체 자료실 (`project/changche/index.html`, 2026-12-12)
 

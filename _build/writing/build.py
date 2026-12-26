@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""글쓰기 공방(3학년 견본) → project/writing/index.html. fonttools·brotli 필요."""
+"""글쓰기 공방(3학년) → project/writing/index.html. fonttools·brotli 필요."""
 import base64, io, pathlib, re
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -8,7 +8,7 @@ rd = lambda n: (H / n).read_text(encoding='utf-8')
 b64 = lambda b: base64.b64encode(b).decode()
 page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('art.js') + rd('check.js'), rd('app.js')
 std = dict(re.findall(r'\[(4국\d\d-\d\d)\] (.+)', (R / '_build/changche/data/std2022.txt').read_text(encoding='utf-8')))
-lis = ''.join(f'<li>[{k}] {std[k].strip()}</li>' for k in ('4국03-01', '4국03-03', '4국03-05'))
+lis = ''.join(f'<li>[{k}] {std[k].strip()}</li>' for k in ('4국03-01', '4국03-02', '4국03-03', '4국03-04', '4국03-05'))
 F = R / '_build/play3d/fonts'
 def cut(key, chars):
     f = TTFont(F / f'{key}.woff2'); f.recalcTimestamp = False

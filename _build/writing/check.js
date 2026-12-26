@@ -1,8 +1,9 @@
 /* 글을 살펴보는 일(맞춤법은 보지 않음). 틀리게 알리지 않도록 확실한 것만 봄. parts: {op:'…',…} → [{k, t 제목, w 까닭}] */
 (function(g){
 function sents(t){return (t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]*["”’)]*/g)||[]).map(function(s){return s.trim()}).filter(function(s){return /[가-힣a-z0-9]/i.test(s)})}
-function tone(s){s=s.replace(/["”’).!?\s]+$/,'');return /(니다|니까|시다|십시오)$/.test(s)?'합니다':/(요|죠)$/.test(s)?'해요':/다$/.test(s)?'한다':''}
-g.CHECK=function(P,D){var out=[],all=[],add=function(k,t,w){out.push({k:k,t:t,w:w})};
+var SOFT={'합니다':'높임말','해요':'높임말','한다':'예사말','해':'예사말'};
+function tone(s,L){s=s.replace(/["”’).!?\s]+$/,'');return /(니다|니까|시다|십시오)$/.test(s)?'합니다':/(요|죠)$/.test(s)?'해요':/다$/.test(s)?'한다':L&&/(어|아|야|지|자|래|워|줘|해|봐|게|니)$/.test(s)?'해':''}
+g.CHECK=function(P,D,kind){var out=[],all=[],add=function(k,t,w){out.push({k:k,t:t,w:w})};
  P.forEach(function(p){var raw=(D[p.k]||'').trim();if(!raw)return;
   if(!/[.!?]["”’)]*$/.test(raw))add(p.k,'문장 끝에 부호가 없어요','마침표나 물음표, 느낌표를 찍어요.');
   if(/[가-힣][.!?][가-힣]/.test(raw))add(p.k,'문장과 문장이 붙어 있어요','마침표 뒤에서 한 칸 띄어 써요.');
@@ -10,12 +11,14 @@ g.CHECK=function(P,D){var out=[],all=[],add=function(k,t,w){out.push({k:k,t:t,w:
   sents(raw).forEach(function(s){all.push([p.k,s]);
    if(s.replace(/\s/g,'').length>45)add(p.k,'문장이 길어요','한숨에 읽기 어려우면 두 문장으로 나누어 봐요.');
    if(/^왜냐하면/.test(s)&&!/때문/.test(s))add(p.k,'‘왜냐하면’의 짝이 없어요','‘왜냐하면’은 ‘~기 때문입니다’와 짝을 이루어요.')})});
- var c={};all.forEach(function(a){var t=tone(a[1]);if(t)(c[t]=c[t]||[]).push(a[0])});
+ var c={};all.forEach(function(a){var t=tone(a[1],kind==='heart');if(kind==='heart')t=SOFT[t];if(t)(c[t]=c[t]||[]).push(a[0])});
  var ks=Object.keys(c).sort(function(a,b){return c[b].length-c[a].length});
- if(ks.length>1)ks.slice(1).forEach(function(t){c[t].forEach(function(k){add(k,'끝맺는 말이 달라요','다른 문장은 ‘'+ks[0]+'’처럼 끝나요. 하나로 맞추면 읽기 편해요.')})});
+ if(ks.length>1)ks.slice(1).forEach(function(t){c[t].forEach(function(k){kind==='heart'?add(k,'말씨가 달라요','다른 문장은 '+ks[0]+'이에요. 받는 사람에게 알맞은 말씨 하나로 맞춰요.'):add(k,'끝맺는 말이 달라요','다른 문장은 ‘'+ks[0]+'’처럼 끝나요. 하나로 맞추면 읽기 편해요.')})});
  var f={};all.forEach(function(a){var m=/^(그리고|그래서|그런데|하지만|또|왜냐하면|나는|저는)(?=[\s,])/.exec(a[1]);if(m)(f[m[1]]=f[m[1]]||[]).push(a[0])});
  Object.keys(f).forEach(function(w){if(f[w].length>2)add(f[w][2],'‘'+w+'’'+(/(고|서|데|만|또)$/.test(w)&&w!=='왜냐하면'?'로':'으로')+' 시작하는 문장이 많아요','빼도 뜻이 통하면 빼 봐요.')});
  var seen={};all.forEach(function(a){var s=a[1].replace(/[\s.!?]/g,'');if(seen[s])add(a[0],'똑같은 문장이 두 번 나와요','다른 말로 바꾸어 써 봐요.');seen[s]=1});
+ if(kind==='report'){['d1','r2'].forEach(function(k){var m=/(예쁘|예뻤|예쁜|귀엽|귀여|신기|멋있|멋지|멋졌|재미있)/.exec(D[k]||'');if(m)add(k,'본 것이 아니라 느낌이에요','색, 모양, 길이, 개수처럼 본 것으로 바꾸어 봐요.')});
+  var O=['r1','d1','r2'].map(function(k){return D[k]||''}).join(' ');if(O.trim()&&!/\d|(하나|둘|셋|넷)|(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|몇) ?(개|마리|번|장|시|분|초|칸|배|송이|줄|뼘)|(하루|이틀|사흘|나흘|닷새)/.test(O))add('d1','수가 하나도 없어요','길이, 개수, 시각 가운데 하나를 수로 나타내면 더 정확해요.')}
  return out};
 /* 원고지 칸 나누기: 문단 첫 칸 비우기, 줄 첫 칸에는 빈칸을 두지 않기, 부호가 줄 첫 칸에 오면 앞줄 끝 칸에 함께, 마침표·쉼표 뒤에는 칸을 비우지 않기, 숫자는 두 개씩 */
 g.CELLS=function(text,n){var rows=[],row=[''],T=text.replace(/\s+/g,' ').trim(),i=0;
