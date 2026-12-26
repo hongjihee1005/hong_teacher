@@ -171,7 +171,7 @@ def card(b, on):
     return (f'<li class="rb-c" data-i="{e(b["id"])}"{"" if on else " hidden"}><span class="rb-cv">{covers.cover(b["t"])}</span><div class="rb-b">'
             f'<h3><button type="button" class="rb-t" aria-haspopup="dialog">{e(b["t"])}</button></h3><p class="rb-y">{e(b["a"])} · {e(b["p"])}</p>'
             + (f'<p class="rb-d">{e(b["d"])}</p>' if b['d'] else '')
-            + f'<div class="rb-m"><span><b>{len(b["r"])}곳 추천</b> · {e(b["k"])}</span><label><input type="checkbox" aria-label="{e(b["t"])} 읽었어요">읽었어요</label></div></div></li>')
+            + f'<div class="rb-m"><span><b>{len(b["r"])}곳 추천</b> · <span class="rb-gr">{b["g"]}학년 · </span>{e(b["k"])}</span><label><input type="checkbox" aria-label="{e(b["t"])} 읽었어요">읽었어요</label></div></div></li>')
 
 
 def bar(L, g, s):
@@ -195,9 +195,10 @@ def shelf_page(L, g=0, s=''):
     for i in range(1, 7):
         G = [b for b in L if b['g'] == i]; m = sum(map(hit, G))
         secs.append(f'<section class="rb-s"{"" if m else " hidden"}><h2 class="rb-h">{i}학년 <i>{m}권</i></h2><ul class="rb-g">{"".join(card(b, hit(b)) for b in G)}</ul></section>')
-    body = (bar(L, g, s) + f'<div class="rb-ln"><p id="rbN" aria-live="polite"><b>{N}권</b></p><p id="rbD"></p><button type="button" id="rbX" hidden>모두 보기</button><span class="sp"></span>'
+    k = len({b['g'] for b in L if hit(b)})   # 묶음 제목을 둘지(app.js draw와 같은 셈)
+    body = (bar(L, g, s) + f'<div class="rb-ln"><p id="rbN" aria-live="polite"><b>{f"{g}학년" if g else SNAME.get(s, "모두")} {N}권</b></p><p id="rbD"></p><button type="button" id="rbX" hidden>모두 보기</button><span class="sp"></span>'
             f'<button type="button" id="rbP">{ico("print")}독서 기록표 인쇄</button><a href="orgs.html">고른 기준과 추천 기관</a><a href="../gced-books/index.html">세계시민 주제별 책</a></div>'
-            + '\n'.join(secs) + '<p class="rb-e" id="rbE" hidden>고른 조건에 맞는 책이 없어요. 학년이나 교과를 넓히거나 찾는 말을 바꿔 보세요.</p>'
+            + f'<div class="rb-w{" flat" if k < 2 or N / k < 4 else ""}{" one" if g else ""}" id="rbW">' + '\n'.join(secs) + '</div><p class="rb-e" id="rbE" hidden>고른 조건에 맞는 책이 없어요. 학년이나 교과를 넓히거나 찾는 말을 바꿔 보세요.</p>'
             '<dialog class="rb-dg" id="rbDg" aria-labelledby="rbDt"><button type="button" class="x" id="rbDc" aria-label="닫기">' + ico('x') + '</button><div class="rb-di" id="rbDi"></div>'
             '<div class="rb-df"><label><input type="checkbox" id="rbDr">읽었어요</label><button type="button" id="rbDp">이전 책</button><button type="button" id="rbDn">다음 책</button></div></dialog>'
             '<div id="rbOut" aria-hidden="true"></div>' + ('' if g or s else menu_list(L)))

@@ -21,14 +21,15 @@
  var cards=all('.rb-c').map(function(e){return{e:e,b:B[e.getAttribute('data-i')]}}),seen=[];
  function mark(e,b){var on=!!read.read[b.id];e.classList.toggle('on',on);e.querySelector('input').checked=on}
  function draw(){
-  seen=[];
-  all('.rb-s').forEach(function(s){var n=0;cards.forEach(function(c){if(c.e.parentNode.parentNode!==s)return;var y=ok(c.b);c.e.hidden=!y;mark(c.e,c.b);if(y){n++;seen.push(c.b)}});s.hidden=!n;s.querySelector('i').textContent=n+'권'});
+  seen=[];var secs=0;
+  all('.rb-s').forEach(function(s){var n=0;cards.forEach(function(c){if(c.e.parentNode.parentNode!==s)return;var y=ok(c.b);c.e.hidden=!y;mark(c.e,c.b);if(y){n++;seen.push(c.b)}});s.hidden=!n;if(n)secs++;s.querySelector('i').textContent=n+'권'});
+  $('rbW').className='rb-w'+(secs<2||seen.length/secs<4?' flat':'')+(st.g?' one':'');
   all('.rb-r a').forEach(function(a){var g=a.getAttribute('data-g'),s=a.getAttribute('data-s'),n,on;
    if(g!==null){n=D.books.filter(function(b){return ok(b,'g')&&(+g===0||b.g===+g)}).length;on=st.g===+g;a.href=page(+g,st.s)}
    else{n=D.books.filter(function(b){return ok(b,'s')&&(!s||b.s.indexOf(s)>=0)}).length;on=st.s===s;a.href=page(st.g,s)}
    a.querySelector('i').textContent=n;a.classList.toggle('z',!n&&!on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   $('rbK').value=st.k;$('rbO').value=st.o;$('rbU').checked=st.u;if($('rbQ').value.trim()!==st.q)$('rbQ').value=st.q;
-  $('rbN').innerHTML='<b>'+seen.length+'권</b> '+(seen.length===D.books.length?'모두 보고 있어요':esc(name()));
+  $('rbN').innerHTML='<b>'+esc(name()||'모두')+' '+seen.length+'권</b>';
   $('rbD').textContent='읽은 책 '+D.books.filter(function(b){return read.read[b.id]}).length+'권';
   $('rbX').hidden=!(st.g||st.s||st.k||st.o||st.q||st.u);$('rbE').hidden=!!seen.length;$('rbP').disabled=!seen.length;
   doc.title=(name(1)||'독서교육')+' 추천도서 · 교육 프로그램 · 초등교사 홍지희'}

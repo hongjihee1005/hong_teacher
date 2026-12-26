@@ -16,7 +16,7 @@ html body main .rb-r a.z{opacity:.45}
 .rb-q svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--soft);pointer-events:none}
 html body main .rb-f :is(input[type=search],select){box-sizing:border-box;width:100%;height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line2,var(--line));border-radius:10px;padding:0 14px;margin:0}
 html body main .rb-f input[type=search]{padding-left:42px}
-html body main .rb-f select{width:auto;flex:0 1 auto;max-width:100%;cursor:pointer}
+html body main .rb-f select:not(#rbz){width:auto;flex:0 1 auto;max-width:100%;cursor:pointer}
 .rb-f label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;color:var(--ink);cursor:pointer;white-space:nowrap}
 .rb-f input[type=checkbox],.rb-c input,.rb-dg input{width:20px;height:20px;margin:0;accent-color:var(--rb)}
 .rb-f :is(input,select):focus-visible,.rb-r a:focus-visible,.rb-ln :is(a,button):focus-visible,.rb-c input:focus-visible,.rb-dg :is(a,button,input):focus-visible,.rb-ol a:focus-visible{outline:3px solid var(--rb);outline-offset:2px}
@@ -28,7 +28,10 @@ html body main .rb-ln :is(a,button){font:inherit;font-size:15px;font-weight:700;
 html body main .rb-ln :is(a,button):hover{text-decoration-color:currentColor}
 .rb-ln .sp{flex:1}
 .rb-ln svg{width:18px;height:18px}
-/* 책 */
+/* 책 — 학년마다 묶음. 한 학년만 보거나 묶음마다 몇 권 안 되면(.flat) 제목 없이 한 목록으로 잇고, 칸에 학년을 적음 */
+.rb-w.flat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;margin:0 0 30px}
+.rb-w.flat :is(.rb-s:not([hidden]),.rb-g){display:contents}
+html body main .rb-w.flat .rb-h,.rb-w:not(.flat) .rb-gr,.rb-w.one .rb-gr{display:none}
 .rb-s{margin:0 0 30px}
 html body main .rb-h{display:block;margin:0 0 12px 4px;font-size:22px;font-weight:800;line-height:1.3;color:var(--ink);border:0;padding:0}
 .rb-h i{font-style:normal;font-size:15px;font-weight:600;color:var(--soft)}
@@ -90,7 +93,7 @@ html body main .rb-ol p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var
 #rbOut{display:none}
 @media (max-width:640px){
  .rb-bar{padding:8px 8px 10px}html body main .rb-r a{font-size:16px;padding:10px 9px 7px}.rb-r i{display:none}
- .rb-f{padding:10px 6px 0;gap:8px}.rb-q{flex-basis:100%}html body main .rb-f select{flex:1 1 40%;min-width:0;padding:0 10px;font-size:15px}
+ .rb-f{padding:10px 6px 0;gap:8px}.rb-q{flex-basis:100%}html body main .rb-f select:not(#rbz){flex:1 1 40%;min-width:0;padding:0 10px;font-size:15px}
  .rb-c{padding:12px 12px 8px;gap:12px}.rb-cv{width:72px}html body main .rb-t{font-size:17px}
  .rb-ln .sp{display:none}
  .rb-di{grid-template-columns:104px minmax(0,1fr);gap:8px 16px;padding:22px 18px 8px}.rb-dg h2{font-size:21px;margin-right:34px}.rb-dg .full{grid-column:1/-1}.rb-dg .ds{font-size:17px;margin:6px 0 12px}.rb-dg dl{grid-template-columns:minmax(0,1fr);gap:0}.rb-dg dd{margin-bottom:9px}.rb-df{padding:6px 12px 8px}
