@@ -1,8 +1,0 @@
-// 게임기 여섯 대 찍기 → cabinet/g1~g6.webp, rects.json(자리, 그림에 대한 %). THREE=_build/mark3d/three.r159.min.js node _build/mathgame/cabinet/shoot.js <임시 폴더> && python3 _build/mathgame/cabinet/pack.py <임시 폴더>
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
-const COL = { g1: '#E85A84', g2: '#46A850', g3: '#3E7FE6', g4: '#8C5CDB', g5: '#F08A2A', g6: '#1B9E90' };
-(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const base = fs.readFileSync(path.join(__dirname, '../../basic/art3d/scene.html'), 'utf8').replace('W=1200,Hh=1000', 'W=1100,Hh=1640'), a = base.indexOf('const G={');
-  const h = (base.slice(0, a) + 'const COL=' + JSON.stringify(COL) + ';' + fs.readFileSync(path.join(__dirname, 'cab.js'), 'utf8') + '</script>').replace(/@font-face\{[^}]*\}/, '').replace('<script src="three.js"></script>', () => '<script>' + fs.readFileSync(process.env.THREE, 'utf8') + '</script>'); fs.writeFileSync(out + '/s.html', h);
-  const L = Object.keys(COL).filter(k => !process.argv[3] || k === process.argv[3]); const run = async () => { for (let k; k = L.shift();) { const p = await b.newPage(); p.on('pageerror', e => console.log(k, e.message)); await p.goto('file://' + path.resolve(out) + '/s.html'); const o = await p.evaluate(k => shot(k), k); fs.writeFileSync(`${out}/${k}.png`, Buffer.from(o.u.split(',')[1], 'base64')); fs.writeFileSync(out + '/rects.json', JSON.stringify({ W: 1100, H: 1640, ...o.r })); await p.close(); } };
-  await Promise.all([run(), run(), run()]); await b.close(); })();
