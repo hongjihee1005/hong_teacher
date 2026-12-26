@@ -1188,7 +1188,7 @@ grade1/ … grade6/
 ### 영어 책방 (`project/bookroom/index.html`, 2026-12-26 견본)
 
 - 선생님 요청 '영어책 읽기 프로그램 · 수준을 매우 다양하게 · 어른도 쓸 수 있게 · 심부름과 완전히 다른 것'. 새로 지은 이야기 하나(An Umbrella for Anyone, 8쪽)를 여섯 수준(낱말 → 짧은 문장 → 지난 일 문장 → 문단 → 속뜻 있는 글 → 어른의 수필)으로 씀. 그림은 여섯 수준이 함께 쓰고, 읽다가 수준을 바꿔도 쪽은 그대로. 듣기(문장마다 표시) · 낱말 눌러 뜻 보기 · 따라 읽기(심부름의 `match.js`·`speak.js`를 함께 씀) · 생각 문제 넷 · 한 줄 쓰기 · A4 읽기 기록.
-- **HTML 직접 고치지 말 것.** 원본 `_build/bookroom/`: `umbrella.txt`(글과 우리말)·`words.txt`(책에 나오는 모든 낱말의 뜻 — 빠지면 빌드가 멈춤)·`quiz.txt`·`art.js`·`app.js`·`app.css`·`page.html`. 글을 고치면 `rec.py`로 그 문장을 다시 녹음하고 `rec.py join` → `python3 _build/bookroom/build.py`(fonttools·brotli 필요, 자동 보완에는 없음) → 점검 `node _build/bookroom/walk.mjs <수준>`. 공통 덮개를 입히지 않음. 수준은 이 자료에서 정한 것(공인 등급 아님), 영어 문장은 원어민 감수를 받지 않음. 기록 `hj-bookroom-v1`. 아직 메뉴에 카드를 넣지 않음.
+- **HTML 직접 고치지 말 것.** 원본 `_build/bookroom/`: `umbrella.txt`(글과 우리말)·`words.txt`(책에 나오는 모든 낱말의 뜻 — 빠지면 빌드가 멈춤)·`quiz.txt`·`art.js`·`app.js`·`app.css`·`page.html`. 글을 고치면 `rec.py`로 그 문장을 다시 녹음하고 `rec.py join` → `python3 _build/bookroom/build.py`(fonttools·brotli 필요, 자동 보완에는 없음) → 점검 `node _build/bookroom/walk.mjs <수준>`. 공통 덮개를 입히지 않음. 수준은 이 자료에서 정한 것(공인 등급 아님), 영어 문장은 원어민 감수를 받지 않음. 기록 `hj-bookroom-v1`. 들어가는 곳: 기초 학습 '국어·한자·영어'와 첫 화면(영어 소리 마을 다음), 3~6학년 메뉴.
 
 ### 교육 프로그램 › 창체 자료실 (`project/changche/index.html`, 2026-12-12)
 
