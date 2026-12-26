@@ -71,10 +71,29 @@ def load():
     if errs: raise SystemExit('\n'.join('[문제] 교과 책 ' + e for e in errs))
     return Y
 
+def fonts(Y):
+    """화면 글꼴 SUIT(play3d/fonts, SIL OFL) — 쓰는 글자만. 글꼴 도구가 없으면 있던 것을 그대로"""
+    import base64, hashlib, io
+    f0 = OUT / 'index.html'; old = rd(f0) if f0.exists() else ''
+    ch = ''.join(sorted(set(''.join(u['u'] + ''.join(w[0] for w in u['l']) for us in Y.values() for u in us) + rd(HERE / 'book.js') + '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')))
+    tag = hashlib.md5(ch.encode()).hexdigest()[:10]; m = re.search(r'/\*sbu:(\w+)\*/.*?/\*sbu\*/', old, re.S)
+    if m and m[1] == tag: return m[0]
+    try:
+        from fontTools import subset
+        import brotli  # noqa: F401
+    except ImportError: return m[0] if m else ''
+    css = ''
+    for f, w in (('su-m', 500), ('su-b', 700)):
+        o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern']; o.notdef_outline = True
+        ft = subset.load_font(str(B / f'play3d/fonts/{f}.woff2'), o); ft['head'].modified = 3800000000; ft.recalcTimestamp = False
+        s = subset.Subsetter(o); s.populate(text=ch); s.subset(ft); b = io.BytesIO(); subset.save_font(ft, b, o)
+        css += f'@font-face{{font-family:SBU;font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format("woff2")}}'
+    return f'/*sbu:{tag}*/{css}/*sbu*/'
+
 def main():
     Y = load(); OUT.mkdir(parents=True, exist_ok=True); h = rd(HERE / 'page.html')
     art = '\n'.join([rd(B / 'changche/art/core.js')] + [rd(B / 'changche/art' / f) for f in ('bg.js', 'props.js', 'props2.js')] + ['globalThis.FIG=(()=>{' + rd(B / 'mathdict/figs.js') + '\nreturn FIG})();'] + [rd(HERE / f) for f in ('props3.js', 'props4.js', 'props5.js')] + [rd(B / 'changche/art/look.js')])
-    for k, v in (('FONT', FONT), ('CSS', rd(HERE / 'book.css')), ('ART', art.replace('</script', '<\\/script')), ('JS', rd(HERE / 'book.js'))):
+    for k, v in (('FONT', FONT), ('CSS', fonts(Y) + rd(HERE / 'book.css')), ('ART', art.replace('</script', '<\\/script')), ('JS', rd(HERE / 'book.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'index.html').write_text(h, 'utf-8')
     for g, us in Y.items(): (OUT / f'{g}.json').write_text(json.dumps(us, ensure_ascii=False, separators=(',', ':')), 'utf-8')
