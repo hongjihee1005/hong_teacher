@@ -30,7 +30,7 @@ def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git') + SKIP) or '/_' in rel: return False
     if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s or 'id="hj-ctheme"' in s: return False
-    if 'WebGLRenderer' in s or 'HJRenderer' in s: return False   # 3D 쪽은 로고가 3D 그림 안에 이미 있음(_build/mark3d)
+    if ('WebGLRenderer' in s or 'HJRenderer' in s) and not rel.startswith(('common/music/', 'common/listen/')): return False   # 3D 쪽은 로고가 3D 그림 안에 이미 있음(_build/mark3d)
     return '</body>' in s
 def apply(f):
     s = f.read_text(encoding='utf-8'); o = s
