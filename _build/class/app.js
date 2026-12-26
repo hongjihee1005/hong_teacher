@@ -258,10 +258,9 @@ function mealHTML(o,full){if(!o)return `<div class="small">급식표가 아직 �
  return `<ul class="meal">${o.list.map(x=>`<li>${esc(x.n)}${x.a.length?`<sup>${x.a.join('.')}</sup>`:''}</li>`).join('')}</ul>${full&&o.cal?`<div class="small">열량 ${esc(o.cal)}</div>`:''}`}
 
 /* ===== 메뉴 목록 ===== */
-const G=[
- {id:'class',nm:'수업 진행',acc:'#E39A4E'},{id:'team',nm:'뽑기 · 모둠',acc:'#D9A93A'},{id:'rec',nm:'기록',acc:'#3E8E9E'},{id:'learn',nm:'학습 자료',acc:'#5E95CB'},
- {id:'day',nm:'하루 일과',acc:'#E07A6E'},{id:'life',nm:'우리 반 살림',acc:'#4FA987'},{id:'heart',nm:'마음 · 안전',acc:'#D97BA6'},
- {id:'play',nm:'쉬는 시간 놀이',acc:'#9A7BD0'},{id:'teach',nm:'선생님 전용',acc:'#8C7B6E',t:1}];
+const G=[   /* 도구 종류(2026-12-26): 아홉 묶음 → 여섯 + 선생님. '전체 도구'와 도구 창에서 씀 */
+ {id:'day',nm:'하루',acc:'#B5472F'},{id:'class',nm:'수업',acc:'#1F6F5C'},{id:'team',nm:'뽑기, 모둠',acc:'#2F62B0'},{id:'rec',nm:'확인, 기록',acc:'#0F6E80'},
+ {id:'life',nm:'우리 반',acc:'#3C7A2E'},{id:'play',nm:'쉬는 시간',acc:'#7B4BB3'},{id:'teach',nm:'선생님',acc:'#5E5348',t:1}];
 /* 모둠·청소·룰렛 칸 색(예전 묶음 7색) */
 const PAL7=['#E07A6E','#E39A4E','#5E95CB','#4FA987','#D97BA6','#9A7BD0','#D9A93A'];
 const A={};const ORDER=[];
@@ -269,14 +268,14 @@ function app(id,g,ico,nm,render,o={}){A[id]=Object.assign({id,g,ico,nm,render},o
 
 /* --- 하루 시작 --- */
 app('notice','day','📢','오늘의 안내판',b=>{
- b.innerHTML=`<div class="center"><div class="big" style="white-space:pre-wrap">${esc(DB.notice)||'오늘의 안내가 아직 없어요'}</div>
+ b.innerHTML=`<div class="center">${pic('notice')}<div class="big" style="white-space:pre-wrap">${esc(DB.notice)||'오늘의 안내가 아직 없어요'}</div>
  <button class="btn t-only" id="e" type="button">✏️ 안내 고치기</button></div>`;
  $('#e',b).onclick=()=>editText('오늘의 안내',DB.notice,v=>DB.notice=v)});
 app('weather','day','🌤️','날씨 · 미세먼지',b=>{
  const draw=()=>{if(!WX.t){b.innerHTML='<div class="center"><div class="big">불러오는 중…</div></div>';return}
   let h='<div class="cols">';
   if(WX.cur){const [e,n]=wxName(WX.cur.weather_code);const D=WX.daily;
-   h+=`<div class="card" style="text-align:center"><div class="huge">${e}</div><div class="big">${Math.round(WX.cur.temperature_2m)}° ${n}</div>
+   h+=`<div class="card" style="text-align:center"><div class="huge">${ep(e)}</div><div class="big">${Math.round(WX.cur.temperature_2m)}° ${n}</div>
    <div class="mid">최저 ${Math.round(D.temperature_2m_min[0])}° · 최고 ${Math.round(D.temperature_2m_max[0])}°</div><div>비 올 확률 ${D.precipitation_probability_max[0]}%</div>
    <div class="mid" style="margin-top:.5rem">${rainy()?'☂️ 우산을 챙겨요!':'우산은 필요 없을 것 같아요'}</div></div>`}else h+=`<div class="card">${esc(WX.err)}</div>`;
   if(WX.air){const a=pmLv(WX.air.pm10,'pm10'),c=pmLv(WX.air.pm2_5,'pm25'),w=worstPm();
@@ -311,7 +310,7 @@ app('timetable','day','🗓️','시간표',b=>{
  draw();const iv=setInterval(draw,30000);return ()=>clearInterval(iv)});
 app('meal','day','🍚','급식',b=>{
  let d=new Date();
- const draw=async()=>{const k=ymd(d);b.innerHTML=`<div class="row c"><button class="btn" id="p" type="button">◀</button><span class="mid">${d.getMonth()+1}월 ${d.getDate()}일 (${DAYS[d.getDay()]})</span><button class="btn" id="n" type="button">▶</button></div><div class="card" id="m" style="font-size:1.4rem;font-family:var(--display)">불러오는 중…</div>
+ const draw=async()=>{const k=ymd(d);b.innerHTML=`<div class="row c"><button class="btn" id="p" type="button">◀</button><span class="mid">${d.getMonth()+1}월 ${d.getDate()}일 (${DAYS[d.getDay()]})</span><button class="btn" id="n" type="button">▶</button></div><div class="card" id="m" style="font-size:1.75rem;font-weight:700;width:fit-content;min-width:min(100%,24rem)">불러오는 중…</div>
  <div class="note"><b>알레르기 번호</b> ${ALG.slice(1).map((x,i)=>`${i+1}.${x}`).join(' · ')}</div>
  <div class="row t-only"><button class="btn" id="e" type="button">✏️ 이날 급식 직접 적기</button></div>`;
   $('#p',b).onclick=()=>{d.setDate(d.getDate()-1);draw()};$('#n',b).onclick=()=>{d.setDate(d.getDate()+1);draw()};
@@ -319,7 +318,7 @@ app('meal','day','🍚','급식',b=>{
   const o=await mealOf(k);const m=$('#m',b);if(m)m.innerHTML=mealHTML(o,true)+(o&&o.src?`<div class="small">출처: ${esc(o.src)}</div>`:'')};
  draw()});
 app('todo','day','✅','할 일 · 준비물',b=>{
- const draw=()=>{b.innerHTML=`<ul class="chk" style="font-size:1.5rem;font-family:var(--display)">${DB.todo.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${x.ok?'checked':''}><span class="${x.ok?'ok':''}">${esc(x.t)}</span></label></li>`).join('')||'<li class="small">할 일이 없어요</li>'}</ul>
+ const draw=()=>{b.innerHTML=`<ul class="chk" style="font-size:2rem;font-weight:700;gap:.6rem">${DB.todo.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${x.ok?'checked':''}><span class="${x.ok?'ok':''}">${esc(x.t)}</span></label></li>`).join('')||'<li class="small">할 일이 없어요</li>'}</ul>
  <div class="row t-only"><button class="btn" id="e" type="button">✏️ 고치기</button><button class="btn" id="c" type="button">체크 모두 풀기</button></div>`;
   $$('input',b).forEach(x=>x.onchange=()=>{DB.todo[x.dataset.i].ok=x.checked;save();draw();renderHome()});
   $('#e',b).onclick=()=>editTodo();$('#c',b).onclick=()=>{DB.todo.forEach(x=>x.ok=false);save();draw();renderHome()}};draw();return draw});
@@ -854,7 +853,7 @@ app('pick','tool','🎯','뽑기',b=>{
   <div class="pk-seg" role="tablist">${MODES.map(([k,t])=>`<button class="btn ${md===k?'on':''}" data-pm="${k}" type="button">${t}</button>`).join('')}</div>
   <div class="pk-opt"><label class="row">한 번에 <select class="inp" id="pn" style="width:auto">${Array.from({length:maxN},(_,i)=>`<option value="${i+1}" ${Math.min(cnt,maxN)===i+1?'selected':''}>${i+1}${isN?'개 번호':isG?'모둠':'명'}</option>`).join('')}</select></label>
    <label class="row"><input type="checkbox" id="ex" ${ex?'checked':''}> 뽑힌 ${isN?'번호':isG?'모둠':'친구'} 빼기</label></div>
-  <div id="r" class="huge" style="display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:center;max-width:94%;min-height:1.2em">❓</div>
+  <div id="r" class="huge" style="display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:center;max-width:94%;min-height:1.2em">${pic('pick')}</div>
   <div id="rd" class="row c" style="gap:.5rem"></div>
   <button class="btn big pri" id="go" type="button" style="min-width:12rem">🎯 뽑기</button>
   <div class="small">${isN?`남은 번호 ${left}개 (1~${gSize()}번)${DB.grpLast&&DB.grpLast.length?' · 모둠 짜기 결과의 모둠 안 차례(번호가 작은 친구부터 1번)':' · 모둠 짜기를 하면 모둠마다 누구인지 보여요'}`:isG?`남은 모둠 ${left}개${DB.grpLast&&DB.grpLast.length?' · 모둠 짜기 결과 그대로':' · 모둠 짜기를 하면 모둠 친구 이름도 보여요'}`:`남은 ${md==='m'?'남학생':md==='f'?'여학생':'친구'} ${left}명`} · 오늘 결석 ${absentToday().length?absentToday().map(rno).join(', ')+'번':'없음'}${(md==='m'||md==='f')&&!boys().length?' · 먼저 남학생 번호를 정해 주세요':''}</div>
@@ -1138,14 +1137,14 @@ app('timer','tool','⏱️','타이머',b=>{
  draw();loop();return ()=>cancelAnimationFrame(raf)});
 app('signal','tool','🚦','활동 신호등',b=>{
  const L=[['🤫','조용히','혼자 생각하고 써요','#5E95CB'],['🗣️','소곤소곤','짝과 작게 이야기해요','#4FA987'],['👥','모둠 대화','모둠 친구들과 이야기해요','#E39A4E'],['🙌','발표해요','한 명씩 손 들고 크게 말해요','#D97BA6']];
- const draw=()=>{const i=DB.signal||0,l=L[i];b.innerHTML=`<div class="signal" style="background:color-mix(in srgb,${l[3]} 22%,var(--paper))"><div class="huge">${l[0]}</div><div class="big" style="font-size:clamp(2.4rem,10vmin,6rem)">${l[1]}</div><div class="mid">${l[2]}</div><div class="mid" style="color:var(--soft)">목소리 크기 ${i}단계</div></div>
+ const draw=()=>{const i=DB.signal||0,l=L[i];b.innerHTML=`<div class="signal" style="background:color-mix(in srgb,${l[3]} 22%,var(--paper))"><div class="huge">${ep(l[0])}</div><div class="big" style="font-size:clamp(2.4rem,10vmin,6rem)">${l[1]}</div><div class="mid">${l[2]}</div><div class="mid" style="color:var(--soft)">목소리 크기 ${i}단계</div></div>
   <div class="row c">${L.map((x,j)=>`<button class="btn big ${i===j?'on':''}" data-i="${j}" type="button" style="${i===j?`background:${x[3]};color:#fff;border-color:${x[3]}`:''}">${x[0]} ${j} ${x[1]}</button>`).join('')}</div>`;
   $$('[data-i]',b).forEach(x=>x.onclick=()=>{DB.signal=+x.dataset.i;save();draw()})};draw()});
 app('noise','tool','🔊','소음 측정기',b=>{
  /* (2026-10-30 선생님 요청) 시작·끝 시각과 시끄러웠던 시각을 기록 — 마지막 기록은 이 기기에 남김(DB.noiseLog) */
  let stream=null,raf=0,ctx=null,loud=0,cnt=0,log=null;
  const hm=t=>{const d=new Date(t),h=d.getHours();return(h<12?'오전 ':'오후 ')+((h+11)%12+1)+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')};
- b.innerHTML=`<div class="center"><div class="huge" id="f">🎤</div><div style="width:min(900px,92%);height:3rem;background:var(--bg2);border-radius:999px;overflow:hidden;position:relative">
+ b.innerHTML=`<div class="center"><div class="huge" id="f">${pic("noise")}</div><div style="width:min(900px,92%);height:3rem;background:var(--bg2);border-radius:999px;overflow:hidden;position:relative">
   <div id="lv" style="height:100%;width:0;background:#4FA987;transition:width .1s"></div><div id="th" style="position:absolute;top:0;bottom:0;width:4px;background:#D2574B"></div></div>
   <div class="mid" id="msg">'시작'을 누르면 마이크로 교실 소리 크기를 봐요</div>
   <label class="row">기준 크기 <input type="range" id="rg" min="10" max="95" value="${DB.noiseTh2||55}" style="width:14rem"></label>
@@ -1405,7 +1404,7 @@ app('reading','learn','📖','독서 기록',b=>{
 app('homework','learn','📝','알림장 · 숙제',b=>{
  const draw=()=>{const L=DB.hw.slice().sort((a,c)=>a.d<c.d?1:-1).slice(0,7);
   b.innerHTML=L.length?L.map((h,i)=>`<div class="card" ${i===0?'style="border-color:#5E95CB;border-width:3px"':''}><div class="mid">${h.d===ymd()?'📌 오늘 ':''}${h.d.slice(5).replace('-','월 ')}일 (${DAYS[new Date(h.d+'T00:00').getDay()]})</div>
-  <ol style="font-size:1.25rem;margin:.3rem 0">${lines(h.t).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join(''):'<div class="center"><div class="big">알림장이 아직 없어요</div></div>';
+  <ol style="font-size:1.25rem;margin:.3rem 0">${lines(h.t).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join(''):`<div class="center">${pic('homework')}<div class="big">알림장이 아직 없어요</div></div>`;
   b.innerHTML+=`<div class="row t-only"><button class="btn pri" id="e" type="button">✏️ 오늘 알림장 쓰기</button></div>`;
   $('#e',b).onclick=()=>{const h=DB.hw.find(x=>x.d===ymd());editText(`${ymd()} 알림장 (한 줄에 하나)`,h?h.t:'',v=>{DB.hw=DB.hw.filter(x=>x.d!==ymd());if(v.trim())DB.hw.push({d:ymd(),t:v});DB.hw=DB.hw.sort((a,c)=>a.d<c.d?1:-1).slice(0,40)})}};draw();return draw});
 
@@ -1453,7 +1452,7 @@ function bdayList(){return lines(DB.bdays).map(l=>{const m=/^(.*?)[\s,]+(\d{1,2}
 function bdayToday(){const d=new Date();return bdayList().filter(x=>x.m===d.getMonth()+1&&x.d===d.getDate())}
 app('birthday','life','🎂','생일 축하',b=>{
  const draw=()=>{const t=bdayToday(),mo=new Date().getMonth()+1,L=bdayList().filter(x=>x.m===mo).sort((a,c)=>a.d-c.d);
-  b.innerHTML=`<div class="center">${t.length?`<div class="huge pulse">🎂</div><div class="big">${t.map(x=>esc(x.who)).join(', ')}<br>생일 축하해요! 🎉</div><button class="btn big pri" id="cg" type="button">🎉 축하하기</button>`:`<div class="huge">🎈</div><div class="big">오늘은 생일인 친구가 없어요</div>`}
+  b.innerHTML=`<div class="center">${t.length?`<div class="huge pulse">${pic("birthday")}</div><div class="big">${t.map(x=>esc(x.who)).join(', ')}<br>생일 축하해요! 🎉</div><button class="btn big pri" id="cg" type="button">🎉 축하하기</button>`:`<div class="huge">${pic("birthday")}</div><div class="big">오늘은 생일인 친구가 없어요</div>`}
   <div class="card" style="min-width:min(600px,100%)"><div class="mid">${mo}월의 생일</div>${L.map(x=>`<div class="mid">🎁 ${mo}월 ${x.d}일 · ${esc(x.who)}</div>`).join('')||'<div class="small">없어요</div>'}</div>
   <button class="btn t-only" id="e" type="button">✏️ 생일 목록</button></div>`;
   const cg=$('#cg',b);if(cg)cg.onclick=()=>{confetti(120);beep([[523,.3],[523,.15],[587,.45],[523,.45],[698,.45],[659,.8]],.2)};
@@ -1464,7 +1463,7 @@ const MOODS=[['sun','☀️','맑음','기분이 좋아요'],['cloud','🌤️',
 app('mood','heart','🌈','마음 날씨',b=>{
  if(DB.mood.d!==ymd())DB.mood={d:ymd(),c:{}};let busy=false;
  const draw=()=>{const tot=Object.values(DB.mood.c).reduce((a,c)=>a+c,0),mx=Math.max(1,...Object.values(DB.mood.c));
-  b.innerHTML=`<div class="big">오늘 내 마음 날씨는 어때요?</div><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))">${MOODS.map(m=>`<button class="card" data-k="${m[0]}" type="button" style="text-align:center;cursor:pointer"><div style="font-size:3.6rem;line-height:1.1">${m[1]}</div><div class="mid">${m[2]}</div><div class="small">${m[3]}</div></button>`).join('')}</div>
+  b.innerHTML=`<div class="big">오늘 내 마음 날씨는 어때요?</div><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))">${MOODS.map(m=>`<button class="card" data-k="${m[0]}" type="button" style="text-align:center;cursor:pointer"><div class="rm-md">${ep(m[1],'rm-mp')}</div><div class="mid">${m[2]}</div><div class="small">${m[3]}</div></button>`).join('')}</div>
   <div class="center" style="flex:0"><div class="mid" id="ok">이름은 남지 않아요. 지금까지 ${tot}명이 골랐어요.</div></div>
   <div class="card bars t-only">${MOODS.map(m=>`<div class="b"><span>${m[1]} ${m[2]}</span><div class="track"><div class="fillb" style="width:${(DB.mood.c[m[0]]||0)/mx*100}%"></div></div><b>${DB.mood.c[m[0]]||0}</b></div>`).join('')}<button class="btn sm" id="rs" type="button">🔄 오늘 기록 지우기</button></div>
   <div class="note">마음이 힘들 때는 언제든지 선생님께 이야기해 주세요. 💛</div>`;
@@ -1488,7 +1487,7 @@ app('praise','heart','💌','칭찬 릴레이',b=>{
   $$('[data-x]',b).forEach(x=>x.onclick=()=>{DB.praise.splice(x.dataset.x,1);save();draw()});$('#cl',b).onclick=()=>{if(confirm('칭찬 쪽지를 모두 지울까요?')){DB.praise=[];save();draw()}}};draw();return draw});
 app('conflict','heart','🕊️','갈등 해결 단계',b=>{
  const S=[['✋','멈춰요','하던 말과 행동을 멈추고, 숨을 크게 세 번 쉬어요. 하나… 둘… 셋…'],['💬','내 마음을 말해요','"나는 네가 ~할 때, ~해서 ~한 마음이 들었어."'],['👂','친구 마음을 들어요','친구의 말을 끝까지 듣고, "너는 ~해서 ~했구나." 하고 말해 줘요.'],['🤝','함께 방법을 찾아요','둘 다 괜찮은 방법을 찾아요. 필요하면 "미안해"라고 말해요.'],['🙋','그래도 어려우면','선생님께 도움을 요청해요. 도움을 구하는 것도 멋진 방법이에요.']];
- let i=0;const draw=()=>{b.innerHTML=`<div class="center"><div class="mid" style="color:var(--soft)">${i+1} / ${S.length} 단계</div><div class="huge">${S[i][0]}</div><div class="big">${S[i][1]}</div><div class="mid" style="max-width:40rem">${S[i][2]}</div>
+ let i=0;const draw=()=>{b.innerHTML=`<div class="center"><div class="mid" style="color:var(--soft)">${i+1} / ${S.length} 단계</div><div class="huge">${ep(S[i][0])}</div><div class="big">${S[i][1]}</div><div class="mid" style="max-width:40rem">${S[i][2]}</div>
   <div class="row c"><button class="btn big" id="p" type="button" ${i?'':'disabled'}>◀ 앞</button><button class="btn big pri" id="n" type="button" ${i<S.length-1?'':'disabled'}>다음 ▶</button></div>
   <div class="row c">${S.map((s,j)=>`<span class="chip" style="${j===i?'background:var(--mid-acc)':''}">${s[0]} ${s[1]}</span>`).join('')}</div></div>`;
   $('#p',b).onclick=()=>{i--;draw()};$('#n',b).onclick=()=>{i++;draw()}};draw()});
@@ -1496,9 +1495,9 @@ app('conflict','heart','🕊️','갈등 해결 단계',b=>{
 /* --- 쉬는 시간 · 틈새 --- */
 const MOVES=[['🙆','팔 쭉 뻗기','두 팔을 머리 위로 쭉 뻗고 기지개를 켜요.'],['🔄','목 돌리기','천천히 목을 오른쪽으로 한 바퀴, 왼쪽으로 한 바퀴 돌려요.'],['🤷','어깨 으쓱','어깨를 귀까지 올렸다가 툭 내려요. 다섯 번!'],['👋','손목 털기','손목을 탈탈 털고, 손가락을 쫙 폈다 오므려요.'],['👀','눈 쉬기','창밖 먼 곳을 바라보고 눈을 천천히 깜빡여요.'],['🦶','발목 돌리기','앉은 채로 발목을 빙글빙글 돌려요.'],['🌀','허리 비틀기','의자에 앉아 몸을 천천히 오른쪽, 왼쪽으로 돌려요.'],['🌬️','풍선 숨쉬기','코로 4초 들이마시고, 입으로 4초 천천히 내쉬어요.'],['👏','박수 리듬','짝짝 짝짝짝! 선생님 박수를 따라 해요.'],['🙏','손바닥 밀기','두 손바닥을 가슴 앞에서 마주 대고 꾹 밀어요.']];
 app('brain','play','🤸','브레인 브레이크',b=>{
- let seq=[],i=-1,left=0,iv=0;const draw=()=>{if(i<0){b.innerHTML=`<div class="center"><div class="huge">🤸</div><div class="big">앉아서 하는 몸 깨우기</div><div class="mid">동작 6개 · 하나에 20초</div><button class="btn big pri" id="go" type="button">▶ 시작</button></div>`;
+ let seq=[],i=-1,left=0,iv=0;const draw=()=>{if(i<0){b.innerHTML=`<div class="center"><div class="huge">${pic("brain")}</div><div class="big">앉아서 하는 몸 깨우기</div><div class="mid">동작 6개 · 하나에 20초</div><button class="btn big pri" id="go" type="button">▶ 시작</button></div>`;
    $('#go',b).onclick=()=>{seq=shuffle(MOVES).slice(0,6);i=0;left=20;tick();iv=setInterval(tick,1000)};return}
-  if(i>=seq.length){b.innerHTML=`<div class="center"><div class="huge">🌟</div><div class="big">몸이 깨어났어요! 다시 공부해 볼까요?</div><button class="btn big" id="ag" type="button">다시 하기</button></div>`;$('#ag',b).onclick=()=>{i=-1;draw()};return}
+  if(i>=seq.length){b.innerHTML=`<div class="center"><div class="huge">${pic("star")}</div><div class="big">몸이 깨어났어요! 다시 공부해 볼까요?</div><button class="btn big" id="ag" type="button">다시 하기</button></div>`;$('#ag',b).onclick=()=>{i=-1;draw()};return}
   const m=seq[i];b.innerHTML=`<div class="center"><div class="mid" style="color:var(--soft)">${i+1} / ${seq.length}</div><div class="huge pulse">${m[0]}</div><div class="big">${m[1]}</div><div class="mid">${m[2]}</div><div class="huge" style="font-size:4rem">${left}</div><button class="btn" id="sk" type="button">다음 동작 ▶</button></div>`;
   $('#sk',b).onclick=()=>{i++;left=20;draw()}};
  const tick=()=>{if(i<0||i>=seq.length){clearInterval(iv);return}left--;if(left<=0){i++;left=20;beep([[880,.15]],.15);if(i>=seq.length){clearInterval(iv);beep()}}draw()};
@@ -1512,7 +1511,7 @@ app('quiz','play','❓','오늘의 퀴즈',b=>{
   const sh=$('#sh',b);if(sh)sh.onclick=()=>{show=true;draw()};$('#p',b).onclick=()=>{i--;show=false;draw()};$('#n',b).onclick=()=>{if(i<Q.length-1){i++;show=false}else load();draw()}}
   $('#e',b).onclick=()=>editText('퀴즈 (한 줄에 하나)',DB.quiz,v=>{DB.quiz=v;load()},'<b>질문 | 정답</b> 처럼 적어요')};draw();return draw});
 app('twenty','play','🕵️','스무고개',b=>{
- let st={w:'',log:[],end:false};const draw=()=>{if(!st.w){b.innerHTML=`<div class="center"><div class="huge">🕵️</div><div class="big">스무고개</div><div class="mid">출제자가 정답을 몰래 정해요. 다른 친구들은 예/아니요로 답할 수 있는 질문을 20번까지 해요.</div><button class="btn big pri" id="s" type="button">🤫 정답 정하기</button></div>`;
+ let st={w:'',log:[],end:false};const draw=()=>{if(!st.w){b.innerHTML=`<div class="center"><div class="huge">${pic("twenty")}</div><div class="big">스무고개</div><div class="mid">출제자가 정답을 몰래 정해요. 다른 친구들은 예/아니요로 답할 수 있는 질문을 20번까지 해요.</div><button class="btn big pri" id="s" type="button">🤫 정답 정하기</button></div>`;
    $('#s',b).onclick=()=>askText('정답 (화면에 보이지 않아요)',v=>{if(v.trim()){st={w:v.trim(),log:[],end:false};draw()}},{type:'password'});return}
   const n=st.log.length;b.innerHTML=`<div class="row" style="justify-content:space-between"><span class="big" style="font-size:2rem">${20-n}고개 남음</span><span class="row">${Array.from({length:20},(_,i)=>`<span style="width:1rem;height:1rem;border-radius:50%;background:${i<n?'#9A7BD0':'var(--bg2)'}"></span>`).join('')}</span></div>
   ${st.end?`<div class="center"><div class="big">정답은 「${esc(st.w)}」!</div><button class="btn big pri" id="nw" type="button">새 문제</button></div>`:`<div class="row"><input class="inp" id="q" style="flex:1" placeholder="질문을 적어요 (예: 살아 있나요?)"><button class="btn pri" data-a="예" type="button">⭕ 예</button><button class="btn" data-a="아니요" type="button">❌ 아니요</button></div>
@@ -1592,7 +1591,7 @@ app('safety','safe','🚒','안전 수칙 · 대피 경로',b=>{
    const dx=$('#dx',b);if(dx)dx.onclick=()=>{DB.evacImg='';save();draw()}}};draw();return draw});
 app('wash','safe','🧼','손 씻기 타이머',b=>{
  const S=[['👐','손바닥','손바닥과 손바닥을 마주 대고 문질러요'],['🤚','손등','손등과 손바닥을 마주 대고 문질러요'],['🙌','손가락 사이','손바닥을 마주 대고 손깍지를 끼고 문질러요'],['🤝','손가락','손가락을 마주 잡고 문질러요'],['👍','엄지손가락','엄지손가락을 다른 손바닥으로 감싸 돌리며 문질러요'],['💅','손톱 밑','손가락을 반대쪽 손바닥에 놓고 문질러 손톱 밑을 깨끗하게 해요']];
- let i=-1,left=0,iv=0;const draw=()=>{if(i<0){b.innerHTML=`<div class="center"><div class="huge">🧼</div><div class="big">흐르는 물에 비누로 30초 이상!</div><button class="btn big pri" id="go" type="button">▶ 손 씻기 시작</button><div class="note">질병관리청 「올바른 손 씻기 6단계」를 바탕으로 했어요.</div></div>`;
+ let i=-1,left=0,iv=0;const draw=()=>{if(i<0){b.innerHTML=`<div class="center"><div class="huge">${pic("wash")}</div><div class="big">흐르는 물에 비누로 30초 이상!</div><button class="btn big pri" id="go" type="button">▶ 손 씻기 시작</button><div class="note">질병관리청 「올바른 손 씻기 6단계」를 바탕으로 했어요.</div></div>`;
    $('#go',b).onclick=()=>{i=0;left=5;draw();iv=setInterval(()=>{left--;if(left<=0){i++;left=5;beep([[880,.1]],.12)}if(i>=S.length){clearInterval(iv);beep()}draw()},1000)};return}
   if(i>=S.length){b.innerHTML=`<div class="center"><div class="huge">✨</div><div class="big">깨끗해졌어요! 수건으로 잘 닦아요</div><button class="btn big" id="ag" type="button">다시</button></div>`;$('#ag',b).onclick=()=>{i=-1;draw()};return}
   b.innerHTML=`<div class="center"><div class="mid" style="color:var(--soft)">${i+1} / 6단계</div><div class="huge pulse">${S[i][0]}</div><div class="big">${S[i][1]}</div><div class="mid">${S[i][2]}</div><div class="huge" style="font-size:4rem">${left}</div>
@@ -1813,15 +1812,13 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    const la=parseFloat($('#la',b).value),lo=parseFloat($('#lo',b).value);if(isFinite(la)&&isFinite(lo)){if(la!==DB.loc.lat||lo!==DB.loc.lon)WX.t=0;DB.loc={name:$('#ln',b).value.trim()||'우리 동네',lat:la,lon:lo}}
    Object.assign(DB.neis,{grade:$('#gr',b).value.trim(),cls:$('#cl',b).value.trim(),key:$('#ky',b).value.trim()});save();toast('저장했어요');refresh();loadWx()}};draw()},{t:1});
 
-/* ===== 첫 화면 배치(2026-10-29 디자이너·교육자·개발자 의견을 합침) =====
-   맨 위 '자주 쓰는 도구'(수업 중 한 손으로 바로 누르는 8개, 자리 고정) → 하루 흐름대로 묶은 판 4개(판 안은 메뉴 쪽과 같은 가로 항목).
-   ICN은 메뉴와 같은 선 아이콘 이름(_build/theme/icons.js의 P, build.py가 window.HJ_P로 넣음) — 없으면 이모지. */
+/* ===== 첫 화면 배치(2026-12-26 재디자인 '교실의 하루') =====
+   위는 시계와 시간표 한 줄, 그 아래 때 고르기(MOM), 왼쪽은 그때 볼 것·오른쪽은 그때 쓰는 도구. 도구 그림은 class/img(art3d/). ICN은 선 아이콘 이름(build.py가 확인). */
 const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
 /* 묶음(2026-12-02 선생님 요청: '기록' 묶음 — 다했어요·제출했어요·독서 기록·알림장, 비슷한 것끼리) */
-const LAYOUT={class:['board','timer','goal','signal','noise','curtain'],team:['pick','groups','ladder','score','vote','dice'],rec:['done','submit','gdone','gsub','reading','homework'],learn:['links','drill','qr'],
- day:['notice','weather','timetable','meal','todo','calendar'],
- life:['roles','rules','seats','clean','thermo','birthday'],heart:['mood','praise','ask','conflict','wash','safety'],
- play:['brain','quiz','twenty','wordchain','puzzle'],teach:['work','prog','settings']};
+const LAYOUT={day:['notice','timetable','meal','weather','todo','calendar','homework','birthday'],class:['board','timer','goal','signal','noise','curtain','drill','links','qr'],
+ team:['pick','groups','ladder','score','vote','dice'],rec:['done','submit','gdone','gsub','reading','thermo'],
+ life:['roles','clean','seats','rules','mood','praise','ask','conflict','wash','safety'],play:['brain','quiz','twenty','wordchain','puzzle'],teach:['work','prog','settings']};
 const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl',todo:'check',calendar:'calendar',homework:'file',birthday:'cake',
  board:'pencil',pick:'sparkle',timer:'timer',done:'hand',submit:'ocircle',signal:'traffic',noise:'vol',groups:'group',curtain:'eyeoff',
  score:'trophy',gdone:'hand',gsub:'ocircle',ladder:'ladder',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
@@ -1839,25 +1836,53 @@ function icoHTML(id){const P=window.HJ_P||{},k=ICN[id];return P[k]?`<svg class="
 /* 자주 쓰는 도구(2026-12-02 선생님 요청): 선생님이 넣고 뺌(DB.fav, 처음은 PIN), 아래 묶음에도 그대로 있음 */
 const favs=()=>(Array.isArray(DB.fav)?DB.fav:PIN).filter(id=>A[id]&&!A[id].t);
 function favEdit(){const cur=favs();
- modal(`<h3>⭐ 자주 쓰는 도구 고르기</h3><div class="note">첫 화면 맨 위에 둘 도구를 12개까지 골라요. 아래 묶음에는 그대로 있어요.</div>
+ modal(`<h3>⭐ 자주 쓰는 도구 고르기</h3><div class="note">'수업' 화면에 늘 둘 도구를 12개까지 골라요. '전체 도구'에도 그대로 있어요.</div>
  ${G.filter(g=>!g.t).map(g=>`<div style="margin-top:.4rem"><b class="disp">${g.nm}</b><div class="row">${ORDER.filter(id=>A[id].g===g.id&&!A[id].t).map(id=>`<label class="chip"><input type="checkbox" data-fv="${id}" ${cur.includes(id)?'checked':''}> ${esc(A[id].nm)}</label>`).join('')}</div></div>`).join('')}
  <div class="row" style="justify-content:space-between;margin-top:.6rem"><button class="btn" id="fr" type="button">처음대로</button><span class="row"><button class="btn" id="fc" type="button">취소</button><button class="btn pri" id="fo" type="button">저장</button></span></div>`,(B,c)=>{
   const lim=()=>{const on=$$('[data-fv]:checked',B).length;$$('[data-fv]',B).forEach(x=>{if(!x.checked)x.disabled=on>=12})};$$('[data-fv]',B).forEach(x=>x.onchange=lim);lim();
   $('#fc',B).onclick=c;$('#fr',B).onclick=()=>{DB.fav=null;save();c();refresh()};
   $('#fo',B).onclick=()=>{const pick=$$('[data-fv]:checked',B).map(x=>x.dataset.fv);DB.fav=ORDER.filter(id=>pick.includes(id));save();c();refresh()}})}
-function renderGroups(){const el=$('#groups');
- const item=(id,g)=>{const a=A[id],off=DB.hidden[id];
-  return `<button class="ic mix ${off?'off t-only':''} ${a.t?'t-only':''}" style="--acc:${g.acc}" data-open="${id}" type="button" title="${esc(a.nm)}"><span class="e" aria-hidden="true">${icoHTML(id)}</span><span class="n">${SHORT[id]||a.nm}</span></button>`};
- const gc=G.find(g=>g.id==='class'),fv=favs();
- el.innerHTML=`<section class="cl-fav mix" style="--acc:${gc.acc}" aria-labelledby="cl-fav-h"><h2 class="cl-h" id="cl-fav-h">자주 쓰는 도구<button class="btn cl-fved t-only" id="favEd" type="button">✏️ 고르기</button></h2><div class="icons">${fv.map(id=>item(id,G.find(g=>g.id===A[id].g)||gc)).join('')||'<div class="small">선생님 모드에서 ‘고르기’로 넣어 주세요.</div>'}</div></section>
- <div class="cl-bento">${G.map(g=>{const ids=ORDER.filter(id=>A[id].g===g.id);if(!ids.length)return '';
-  return `<section class="grp mix ${g.t?'t-only':''}" style="--acc:${g.acc}"><h2 class="cl-h">${g.nm}${(()=>{const sv=ids.filter(id=>!A[id].t&&!DB.hidden[id]).length;return sv===ids.length?`<span class="cl-n">${ids.length}</span>`:`<span class="cl-n t-only">${ids.length}</span>${sv?`<span class="cl-n cl-ns">${sv}</span>`:''}`})()}</h2><div class="icons">${ids.map(id=>item(id,g)).join('')}</div></section>`}).join('')}</div>`}
+const pic=(id,c='rm-pic')=>`<img class="${c}" src="../class/img/${id}.webp" alt="" width="400" height="300" draggable="false">`;
+/* 큰 이모지 자리에 넣는 입체 그림(없으면 이모지 그대로) */
+const EP={'☀️':'w-sun','🌤️':'weather','⛅':'weather','☁️':'w-cloud','🌫️':'w-cloud','🌦️':'w-rain','🌧️':'w-rain','🌨️':'w-snow','❄️':'w-snow','⛈️':'w-storm','🌩️':'w-storm','🌈':'mood','🤫':'homework','🗣️':'pair','👥':'groups','🙌':'noise','✋':'signal','💬':'heart','👂':'conflict','🤝':'puzzle','🙋':'ask','🌟':'star','🎂':'birthday'};
+const ep=(e,c)=>EP[e]?pic(EP[e],c):e;
+/* 내용이 적은 도구는 오른쪽 아래 빈 곳에 그 도구 그림을 크게(글과 겹치면 숨김) */
+const DECO=['todo','meal','weather','praise','ask','vote','wordchain','links','reading','homework','roles','clean','calendar','timetable','safety','thermo','curtain'];
+function deco(){const W=$('#win'),b=$('#wb');if(!W||W.hidden||!curApp)return;let d=$('#rmDeco');if(!DECO.includes(curApp)||innerWidth<900){if(d)d.hidden=true;return}
+ if(!d){d=document.createElement('img');d.id='rmDeco';d.alt='';W.appendChild(d)}const u='../class/img/'+curApp+'.webp';if(!d.src.endsWith(u.slice(2)))d.src=u;
+ let y=0;[...b.children].forEach(x=>{const q=x.getBoundingClientRect();if(q.height)y=Math.max(y,x.classList.contains('row')&&x.lastElementChild?Math.min(q.bottom,x.lastElementChild.getBoundingClientRect().bottom):q.bottom)});
+ const free=innerHeight-y-24,h=Math.min(free,innerHeight*.42);d.hidden=!!b.querySelector('.center:not([style*="flex:0"])')||h<innerHeight*.2;d.style.height=h+'px'}
+if(window.MutationObserver)new MutationObserver(()=>{clearTimeout(deco.t);deco.t=setTimeout(deco,60)}).observe($('#wb'),{childList:true,subtree:true,characterData:true});addEventListener('resize',()=>deco());
+/* 교실에서 쓰는 때(2026-12-26 선생님 '메뉴 배치를 다르게 해도 괜찮아'): 때마다 크게 볼 것(show 첫째)과 도구(ids)가 다르고, 시각에 맞춰 저절로 바뀜.
+   '수업'의 도구는 선생님이 고르는 자주 쓰는 도구(DB.fav). 도구는 여러 때에 겹쳐 넣어도 됨 — 종류별 묶음(G·LAYOUT)은 '전체 도구'와 도구 창의 '다른 도구'에. */
+const MOM=[{id:'am',nm:'아침',show:['notice','todo','meal'],ids:['notice','weather','submit','mood','todo','roles','birthday','calendar']},
+ {id:'class',nm:'수업',show:['now','notice','todo']},
+ {id:'rest',nm:'쉬는 시간',show:['next','todo','notice'],ids:['brain','quiz','puzzle','twenty','wordchain','dice','ladder','conflict']},
+ {id:'lunch',nm:'점심',show:['meal','todo','notice'],ids:['meal','wash','safety','reading','clean','weather']},
+ {id:'end',nm:'마칠 때',show:['hw','todo','notice'],ids:['homework','clean','praise','thermo','reading','ask','calendar','gsub']},
+ {id:'all',nm:'전체 도구',show:[]}];
+function nowMom(){const d=new Date(),wd=d.getDay();if(wd<1||wd>5)return 'am';const n=nowInfo();if(n.after)return 'end';if(n.p)return 'class';if(n.cur)return /점심/.test(n.cur.n)?'lunch':/아침|조회/.test(n.cur.n)?'am':/종례|마침|청소/.test(n.cur.n)?'end':'rest';
+ const m=d.getHours()*60+d.getMinutes(),B=bells();if(!B.length||m<B[0].s)return 'am';const i=B.findIndex(x=>x.s>m);return i>0&&B[i].s-B[i-1].e>=30?'lunch':'rest'}
+let MM='',MA='';
+/* 때가 바뀌면 저절로 넘어가고, 그 사이에는 선생님이 고른 것이 그대로 */
+function autoMom(){const a=nowMom();if(a===MA)return;MA=a;MM=a;renderGroups()}
+const momIds=k=>k==='class'?favs():(MOM.find(x=>x.id===k).ids||[]).filter(id=>A[id]);
+const toolBtn=(id,cls)=>{const a=A[id],off=DB.hidden[id];return `<button class="${cls} ${off?'off t-only':''} ${a.t?'t-only':''}" data-open="${id}" type="button" title="${esc(a.nm)}">${pic(id,'')}<b>${SHORT[id]||a.nm}</b></button>`};
+function renderGroups(){const el=$('#groups');if(PAGE==='work'||!el)return;if(!MM)MM=MA=nowMom();document.body.dataset.m=MM;
+ const M=MOM.find(x=>x.id===MM),ids=MM==='all'?[]:momIds(MM),n=ids.filter(id=>isT()||!DB.hidden[id]).length,r=n>8?3:2;
+ $$('#rmL>.rm-c').forEach(x=>{const i=M.show.indexOf(x.dataset.b);x.hidden=i<0;x.style.order=i;x.classList.toggle('lead',i===0)});
+ el.innerHTML=`<div class="rm-dr" role="tablist" aria-label="지금은 언제인가요">${MOM.map(g=>`<button type="button" role="tab" data-drw="${g.id}" aria-selected="${g.id===MM}">${g.nm}${g.id===MA?'<small>지금</small>':''}</button>`).join('')}</div>
+ ${MM==='all'?`<div class="rm-all">${moreTools()}</div>`:`<div class="rm-top" id="rmTop" role="tabpanel" aria-label="${M.nm}" data-r="${r}" style="--n:${Math.max(3,Math.ceil(n/r))}">${ids.map(id=>toolBtn(id,'rm-t')).join('')||'<p class="rm-no">선생님 모드에서 도구를 골라 넣어 주세요.</p>'}${MM==='class'?'<button class="rm-ed t-only" id="favEd" type="button">도구 고르기</button>':''}</div>`}`}
+/* 창 위 막대의 '다른 도구' 그림판 */
+function moreTools(){return G.map(g=>`<section class="${g.t?'t-only':''}"><h3>${g.nm}</h3><div>${ORDER.filter(id=>A[id].g===g.id).map(id=>toolBtn(id,'rm-m')).join('')}</div></section>`).join('')}
 async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;clsChip();
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
  const BO=bellOk();$('#w-tt').innerHTML=((wd>=1&&wd<=5)?B.filter(x=>subj(x.p)).map(x=>`<li class="${BO&&ni.p===x.p?'cur':BO&&m>=x.e?'past':''}"><span class="p">${x.p}교시${BO?`<small class="tm">(${hm0(x.st)}~${hm0(x.et)})</small>`:''}</span><b class="sj">${esc(subj(x.p))}</b></li>`).join('')||'<li class="small">시간표가 없어요</li>':'<li class="small">주말이에요</li>');$('#w-tt').classList.toggle('tm-on',BO);{const q=$('#w-tta');if(q){q.innerHTML=BO?'':'<button class="btn sm" type="button" id="ttAsk">⏰ 우리 학교 시간 입력 (한 번만)</button>';const k=$('#ttAsk');if(k)k.onclick=()=>bellForm()}}
- const nx=ni.p?{p:ni.p+1}:ni.next,ns=nx?subj(nx.p):'',pp=prepFor(ns);$('#w-prep').textContent=ns&&pp?`🎒 다음 시간(${ns}) 준비물: ${pp}`:'';
- const gp=ni.p||(ni.next&&ni.next.p);const gt=DB.goals.d===ymd()&&gp?DB.goals.p[gp]:'';$('#w-goal').innerHTML=gt?`🎯 ${gp}교시 학습 문제<br><b>${esc(gt)}</b>`:'';$('#w-goal').hidden=!gt;
+ const nx=ni.p?{p:ni.p+1}:ni.next,ns=nx?subj(nx.p):'',pp=prepFor(ns);$('#w-prep').innerHTML=ns&&pp?`준비물<br><b>${esc(pp)}</b>`:'';$('#w-prep').hidden=!(ns&&pp);
+ $('#w-next').textContent=nx&&ns?`${nx.p}교시 ${ns}`:'오늘 수업이 끝났어요';autoMom();
+ const gp=ni.p||(ni.next&&ni.next.p);const gt=DB.goals.d===ymd()&&gp?DB.goals.p[gp]:'';$('#w-goal').innerHTML=gt?`학습 문제<br><b>${esc(gt)}</b>`:'';$('#w-goal').hidden=!gt;$('#w-nowh').textContent=ni.p?'지금':'다음 시간';$('#w-now').textContent=gp?`${gp}교시 ${subj(gp)}`:'수업이 없어요';
+ {const h=(DB.hw||[]).find(x=>x.d===ymd());$('#w-hw').innerHTML=h?`<ol>${lines(h.t).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'아직 쓰지 않았어요'}
  $('#w-todo').innerHTML=`<ul class="chk">${DB.todo.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${x.ok?'checked':''}><span class="${x.ok?'ok':''}">${esc(x.t)}</span></label></li>`).join('')||'<li class="small">없어요</li>'}</ul>`;
  $('#w-work').innerHTML=workHomeHTML();
  $$('#w-todo input').forEach(x=>x.onchange=()=>{DB.todo[x.dataset.i].ok=x.checked;save();renderHome()});
@@ -1873,14 +1898,14 @@ function refresh(){renderGroups();renderHome();if(curApp&&curRefresh)try{curRefr
 /* ===== 창 열기 · 닫기 ===== */
 let curApp=null,curClean=null,curRefresh=null;
 function openApp(id){const a=A[id];if(!a)return;if((a.t&&!(id==='work'&&DB.work.home==='all')||DB.hidden[id])&&!isT()){toast('선생님 모드에서 열 수 있어요');location.hash='';return}
- closeApp(true);curApp=id;const W=$('#win'),b=$('#wb');W.style.setProperty('--acc',G.find(g=>g.id===a.g).acc);$('#wt').innerHTML=`<span aria-hidden="true">${a.ico}</span> ${esc(a.nm)}${manyCls()?` <span class="wt-cls">· ${esc(curCls().name)}</span>`:''}`;
+ closeApp(true);curApp=id;const W=$('#win'),b=$('#wb');W.style.setProperty('--acc',G.find(g=>g.id===a.g).acc);{const m=$('#wmore');if(m){m.open=false;$('#wmoreP').innerHTML=moreTools()}}document.documentElement.classList.toggle('rm-big',a.g!=='teach');W.dataset.app=id;$('#wt').innerHTML=`${pic(id,'')}${esc(a.nm)}${manyCls()?` <span class="wt-cls">· ${esc(curCls().name)}</span>`:''}`;
  b.className='wbody';b.removeAttribute('style');b.onkeydown=null;b.innerHTML='';W.hidden=false;document.body.style.overflow='hidden';
  const r=a.render(b);curClean=typeof r==='function'&&['board','timer','noise','dice','brain','wash','timetable'].includes(id)?r:null;curRefresh=typeof r==='function'&&!curClean?r:null;$('#wx').focus()}
-function closeApp(silent){$('#modal').hidden=true;if(curClean)try{curClean()}catch(e){}curClean=null;curRefresh=null;curApp=null;$('#win').hidden=true;$('#wb').innerHTML='';document.body.style.overflow='';
+function closeApp(silent){$('#modal').hidden=true;if(curClean)try{curClean()}catch(e){}curClean=null;curRefresh=null;curApp=null;$('#win').hidden=true;$('#wb').innerHTML='';document.body.style.overflow='';document.documentElement.classList.remove('rm-big');
  if('speechSynthesis' in window)speechSynthesis.cancel();if(!silent){renderHome()}}
 function route(){const id=location.hash.slice(1);if(id&&A[id])openApp(decodeURIComponent(id));else if(curApp)closeApp()}
 window.addEventListener('hashchange',route);
-document.addEventListener('click',e=>{if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}
+document.addEventListener('click',e=>{{const d=e.target.closest('[data-drw]');if(d){MM=d.dataset.drw;renderGroups();const x=$(`[data-drw="${MM}"]`);if(x)x.focus();return}const m=$('#wmore');if(m&&m.open&&!m.contains(e.target))m.open=false}if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}
  {const sh=e.target.closest('[data-shide]');if(sh){e.preventDefault();e.stopPropagation();whideS()[sh.dataset.shide]=1;save();calRedraw();toast('이 사이트에서만 숨겼어요 (시트는 그대로예요)',2600);return}}
  {const ch=e.target.closest('[data-chide]'),ce=e.target.closest('[data-cedit]');if(ch){e.preventDefault();e.stopPropagation();calDelAsk(ch.dataset.chide);return}if(ce){e.preventDefault();e.stopPropagation();calEditG(ce.dataset.cedit);return}}const o=e.target.closest('[data-open]');if(o){e.preventDefault();location.hash=o.dataset.open;return}
  const ed=e.target.closest('[data-edit]');if(ed){if(ed.dataset.edit==='notice')editText('오늘의 안내',DB.notice,v=>DB.notice=v);else editTodo()}});

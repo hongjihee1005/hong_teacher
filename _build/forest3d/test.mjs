@@ -1,0 +1,4 @@
+/* 숲 돌보기 문제 점검: node _build/forest3d/test.mjs [번] — 만들어지는지, 풀이가 맞는지, 빈 상태는 틀리는지, 서로 다른 문제 수와 만드는 시간 */
+import { readFileSync } from 'fs'; const src = readFileSync(new URL('./logic.js', import.meta.url), 'utf8'), L = await import('data:text/javascript,' + encodeURIComponent(src)), T = +process.argv[2] || 60; let bad = 0;
+for (let z = 0; z < 6; z++) { const o = []; for (let n = 0; n < 9; n++) { const S = new Set(); let mx = 0, k = 0; for (let t = 0; t < T; t++) { const a = performance.now(), P = L.make(z, n); mx = Math.max(mx, performance.now() - a); if (!P.sol) { bad++; k++; continue } S.add(JSON.stringify([P.st0, P.F, P.I, P.B, P.G, P.S, P.s, P.w, P.d, P.g, P.wd, P.cnt])); if (!L.check(P, L.solved(P)).ok || L.check(P, L.fresh(P)).ok) { bad++; k++ } } o.push(`${S.size}${k ? '!' + k : ''}/${mx | 0}ms${z === 1 ? '/물' + L.make(z, n).T : ''}`) } console.log(z, o.join('  ')) }
+console.log(bad ? '잘못 ' + bad : '잘못 0');

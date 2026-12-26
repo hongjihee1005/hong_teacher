@@ -20,7 +20,13 @@ var U_HOUSES=[
  {id:'ug',on:['b','h','m','r'],alt:['ug','ig','at'],c:'#4F7D5C',d:'#315340'},
  {id:'un',on:['s','r','f','b'],alt:['un','an','en'],c:'#B0702B',d:'#784817'},
  {id:'um',on:['g','h','y','s'],alt:['um','am','ap'],c:'#9A5577',d:'#693650'}];
-window.KO={bug:'벌레',hug:'껴안다',mug:'머그잔',rug:'양탄자',sun:'해',run:'달리다',fun:'재미',bun:'둥근 빵',gum:'껌',hum:'흥얼거리다',yum:'냠냠, 맛있다',sum:'더한 값, 합',
+/* 섞어 읽기: 앞뒤 자음(mx)은 그대로, 가운데 모음(on)만 바뀜 */
+var M_HOUSES=[
+ {id:'p_n',mx:['p','n'],on:['a','e','i'],alt:[],c:'#B5553A',d:'#7E3624'},
+ {id:'h_t',mx:['h','t'],on:['a','o','u'],alt:[],c:'#4A7F6A',d:'#2E5647'},
+ {id:'b_g',mx:['b','g'],on:['a','i','u'],alt:[],c:'#A8792C',d:'#70501A'},
+ {id:'p_t',mx:['p','t'],on:['e','i','o'],alt:[],c:'#7A5C93',d:'#523C66'}];
+window.KO={bag:'가방',hut:'오두막',pit:'구덩이',bug:'벌레',hug:'껴안다',mug:'머그잔',rug:'양탄자',sun:'해',run:'달리다',fun:'재미',bun:'둥근 빵',gum:'껌',hum:'흥얼거리다',yum:'냠냠, 맛있다',sum:'더한 값, 합',
  net:'그물',jet:'제트기',pet:'반려동물',vet:'수의사',pen:'펜',hen:'암탉',ten:'열, 10',men:'남자들',bed:'침대',red:'빨간색',fed:'먹이를 주었다',wed:'결혼하다',
  pot:'냄비',hot:'뜨겁다',dot:'점',cot:'간이침대',dog:'개',log:'통나무',fog:'안개',jog:'천천히 달리다',mop:'대걸레',top:'팽이',hop:'깡충 뛰다',pop:'펑 터지다',
  pig:'돼지',wig:'가발',big:'크다',dig:'파다',pin:'핀',fin:'지느러미',bin:'휴지통',win:'이기다',lip:'입술',zip:'지퍼',rip:'찢다',sip:'홀짝 마시다',
@@ -71,6 +77,9 @@ window.LANES=[{id:'a',nm:'짧은 a 골목',houses:A_HOUSES,story:[
  {k:'v4',t:'A pet hen!',ko:'반려동물이 된 암탉!'},{k:'v5',t:'The vet fed the hen.',ko:'수의사가 암탉에게 먹이를 주었어요.'},{k:'v6',t:'A hen in a bed.',ko:'침대에 누운 암탉.'}]},
  {id:'u',nm:'짧은 u 골목',houses:U_HOUSES,story:[
  {k:'x1',t:'A bug on a rug.',ko:'양탄자 위의 벌레.'},{k:'x2',t:'Fun in the sun!',ko:'햇볕 아래에서 신나게!'},{k:'x3',t:'Run, bug, run!',ko:'달려라, 벌레야, 달려라!'},
- {k:'x4',t:'A bug in a mug.',ko:'머그잔 안의 벌레.'},{k:'x5',t:'A bun! Yum, yum!',ko:'둥근 빵이다! 냠냠!'},{k:'x6',t:'A big hug!',ko:'꼭 껴안아요!'}]}];
+ {k:'x4',t:'A bug in a mug.',ko:'머그잔 안의 벌레.'},{k:'x5',t:'A bun! Yum, yum!',ko:'둥근 빵이다! 냠냠!'},{k:'x6',t:'A big hug!',ko:'꼭 껴안아요!'}]},
+ {id:'m',nm:'섞어 읽기 골목',houses:M_HOUSES,story:[
+ {k:'y1',t:'A pig in a hut.',ko:'오두막 안의 돼지.'},{k:'y2',t:'The hen has a big bag.',ko:'암탉에게 큰 가방이 있어요.'},{k:'y3',t:'A bug in the bag!',ko:'가방 안에 벌레가 있네!'},
+ {k:'y4',t:'The pig has a hot pot.',ko:'돼지에게 뜨거운 냄비가 있어요.'},{k:'y5',t:'The cat and the dog run in.',ko:'고양이와 개가 뛰어 들어와요.'},{k:'y6',t:'Fun in the hut!',ko:'오두막에서 신나게!'}]}];
 /* 그림만 보면 둘 다 답이 될 수 있어 한 문제에 같이 내지 않는 짝 */
-window.CLASH=['hat cap','red dot','bed cot','bed nap','hen fed','pet dog','pet cat','rug mat','run jog','mug hot','mug sip','sum ten','gum pop','yum lip','yum sip','sun hot','fun win'];
+window.CLASH=['hat cap','red dot','bed cot','bed nap','hen fed','pet dog','pet cat','rug mat','run jog','mug hot','mug sip','sum ten','gum pop','yum lip','yum sip','sun hot','fun win','pit dig','pot hot'];
