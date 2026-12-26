@@ -1,8 +1,8 @@
-"""과학 체험 모음·수학 탐구 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
+"""과학 체험 모음·수학 탐구 모음·음악 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
 원본은 고치지 않고 사이트의 쪽을 그대로 복사하며 <head>에 shim만 넣음. 목록 글은 각 메뉴에서 저절로 읽음. 결과는 저장소에 두지 않음.
 화면 틀과 shim은 3D 게임 모음(../games3d/)을 같이 씀. 새 자료가 생기면 cover/<이름>.webp(480x300 표지, node shots.js)도 더할 것.
-사용: python3 -B _build/library/bundle/build.py sci|math <폴더>   → 바뀐 파일만 아티팩트에 올림"""
-import base64, html, json, re, shutil, sys
+사용: python3 -B _build/library/bundle/build.py sci|math|music <폴더>   → 바뀐 파일만 아티팩트에 올림"""
+import ast, base64, html, json, re, shutil, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; ROOT = H.parents[2]; G3 = H.parent / 'games3d'
 SITE = dict(
@@ -12,6 +12,10 @@ SITE = dict(
     math=dict(t='수학 탐구 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#FFDD80,#4A3606', hot='#A1430B,#FFC46B', ph='이름이나 내용 찾기',
               m='초등 1~6학년 수학 활동 @N@가지를 모은 화면. 마방진과 칠교 같은 퍼즐, 수 모형과 각도기 같은 교구, 사고력 문제, 수학 마술, 어림하기, 장보기, 대칭 그림, 거북이 코딩이 있다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 온라인 수학 교구와 퍼즐 모음.',
               f="기록은 이 기기의 브라우저에만 남아요. 인쇄와 파일 저장은 위쪽 '사이트에서 열기'에서 할 수 있어요."))
+
+SITE['music'] = dict(t='음악 모음', gr=[0, 3, 4, 5, 6], top='#E6D5FF,#34205C', hot='#6A2FB5,#C9A6FF', ph='주제나 작품 이름 찾기',
+    m='초등 3~6학년 음악 수업 화면 @N@가지를 모은 화면. 오선과 계이름부터 화음, 장단, 악기까지 소리를 들으며 배우는 음악이론과, 오페라, 발레, 뮤지컬, 이야기 관현악, 국악 공연을 만나는 감상실이 있다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 음악 감상, 악기 소리, 악보 읽기 모음.',
+    f="기록은 이 기기의 브라우저에만 남아요. 활동지 인쇄는 위쪽 '사이트에서 열기'에서 할 수 있어요. 피아노 소리: Salamander Grand Piano, Alexander Holm, CC BY 3.0. 악기 소리: VSCO 2 Community Edition, CC0.")
 
 def cards(d):
     s = (ROOT / d / 'index.html').read_text('utf-8'); R = {}
@@ -50,6 +54,19 @@ def math():
             L.append(dict(i=f'{d}-{i}', n=t[0], k=k, s=k, a=a, z=z, w=w, d=de, p=f'project/{d}/{i}.html'))
     return L
 
+def music():
+    def pick(f, *names):
+        T = ast.parse((ROOT / f).read_text('utf-8')); return [next(ast.literal_eval(n.value) if n.value.__class__ is not ast.List else [{k.arg: ast.literal_eval(k.value) for k in c.keywords} for c in n.value.elts] for n in T.body if isinstance(n, ast.Assign) and n.targets[0].id == x) for x in names]
+    GR, = pick('_build/music/build.py', 'GR'); GP, = pick('_build/music/menu.py', 'GROUPS'); L = []
+    for i, t in cards('common/music').items():
+        n = int(i[1:3]); a, z = span(GR[n]); g = next(x['name'] for x in GP if x['lo'] <= n <= x['hi'])
+        L.append(dict(i=i, n=t[0], k='음악이론', s='음악이론: ' + g, a=a, z=z, w='', d=t[1], p=f'common/music/{i}.html'))
+    h = (ROOT / 'common/listen/index.html').read_text('utf-8')
+    for i, t in cards('common/listen').items():
+        k = re.findall(r'<h2>\S+ ([가-힣 ]+?) <small>', h[:h.index(i + '.html')])[-1]; p = t[1].split(' · '); a, z = span(p.pop())
+        L.append(dict(i=i, n=re.sub('[「」]', '', t[0]), k=k, s=k, a=a, z=z, w='', d=', '.join(p), p=f'common/listen/{i}.html'))
+    return L
+
 def main(kind, out):
     out = Path(out); c = SITE[kind]; L = globals()[kind](); assert not out.exists() or (out / 'cover.js').exists() or not any(out.iterdir()), '다른 폴더'
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); CV = {}
@@ -65,7 +82,9 @@ def main(kind, out):
         if f.exists(): CV[g['i']] = 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()
         else: print('[알림] 표지 없음:', g['i'])
     if kind == 'math': shutil.copytree(ROOT / 'project/mathtools/media', out / 'project/mathtools/media')
-    (out / 'common/lib').mkdir(parents=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib'); shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')
+    if kind == 'music':
+        for x in ('piano', 'orch'): shutil.copytree(ROOT / 'common/lib' / x, out / 'common/lib' / x, ignore=shutil.ignore_patterns('*.txt'))
+    (out / 'common/lib').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib'); shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')
     s = (G3 / 'page.html').read_text('utf-8')
     def rp(a, b, n=1):
         nonlocal s; assert s.count(a) == n, (a, s.count(a)); s = s.replace(a, b)
