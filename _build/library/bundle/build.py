@@ -79,7 +79,7 @@ def music():
         L.append(dict(i=i, n=t[0], k='음악이론', s='음악이론: ' + g, a=a, z=z, w='', d=t[1], p=f'common/music/{i}.html'))
     h = (ROOT / 'common/listen/index.html').read_text('utf-8')
     for i, t in cards('common/listen').items():
-        k = re.findall(r'<h2[^>]*>\S+ ([가-힣 ]+?) <small>', h[:h.index(i + '.html')])[-1]; p = t[1].split(' · '); a, z = span(p.pop())
+        k = re.findall(r'<h2[^>]*>\S+ ([가-힣 ]+?) <small>', h[:h.rindex(i + '.html')])[-1]; p = t[1].split(' · '); a, z = span(p.pop())
         L.append(dict(i=i, n=re.sub('[「」]', '', t[0]), k=k, s=k, a=a, z=z, w='', d=', '.join(p), p=f'common/listen/{i}.html'))
     return L
 
