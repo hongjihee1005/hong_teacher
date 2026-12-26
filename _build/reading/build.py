@@ -170,7 +170,7 @@ def shelf():
 def card(b, on):
     return (f'<li class="rb-c" data-i="{e(b["id"])}"{"" if on else " hidden"}><span class="rb-cv">{covers.cover(b["t"])}</span><div class="rb-b">'
             f'<h3><button type="button" class="rb-t" aria-haspopup="dialog">{e(b["t"])}</button></h3><p class="rb-y">{e(b["a"])} · {e(b["p"])}</p>'
-            + (f'<p class="rb-d">{e(b["d"])}</p>' if b['d'] else '')
+            + (f'<div class="rb-d">{e(b["d"])}</div>' if b['d'] else '')
             + f'<div class="rb-m"><span><b>{len(b["r"])}곳 추천</b> · <span class="rb-gr">{b["g"]}학년 · </span>{e(b["k"])}</span><label><input type="checkbox" aria-label="{e(b["t"])} 읽었어요">읽었어요</label></div></div></li>')
 
 

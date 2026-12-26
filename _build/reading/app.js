@@ -13,6 +13,7 @@
  function load(){var h=here(),p=new URLSearchParams(location.hash.slice(1));
   st={g:p.has('g')?+p.get('g')||0:h.g,s:p.has('s')?(p.get('s') in D.file?p.get('s'):''):h.s,k:p.get('k')||'',o:p.get('o')||'',q:p.get('q')||'',u:p.get('u')==='1'}}
  function page(g,s){return g?'g'+g+'.html':s?D.file[s]:'index.html'}
+ function link(g,s){return page(g,s)+(g&&s?'#s='+s:'')}
  function keep(){var p=new URLSearchParams();if(st.g&&st.s)p.set('s',st.s);['k','o','q'].forEach(function(x){if(st[x])p.set(x,st[x])});if(st.u)p.set('u','1');
   var h=p.toString();
   try{history.replaceState(null,'',page(st.g,st.s)+(h?'#'+h:''))}
@@ -25,8 +26,8 @@
   all('.rb-s').forEach(function(s){var n=0;cards.forEach(function(c){if(c.e.parentNode.parentNode!==s)return;var y=ok(c.b);c.e.hidden=!y;mark(c.e,c.b);if(y){n++;seen.push(c.b)}});s.hidden=!n;if(n)secs++;s.querySelector('i').textContent=n+'권'});
   $('rbW').className='rb-w'+(secs<2||seen.length/secs<4?' flat':'')+(st.g?' one':'');
   all('.rb-r a').forEach(function(a){var g=a.getAttribute('data-g'),s=a.getAttribute('data-s'),n,on;
-   if(g!==null){n=D.books.filter(function(b){return ok(b,'g')&&(+g===0||b.g===+g)}).length;on=st.g===+g;a.href=page(+g,st.s)}
-   else{n=D.books.filter(function(b){return ok(b,'s')&&(!s||b.s.indexOf(s)>=0)}).length;on=st.s===s;a.href=page(st.g,s)}
+   if(g!==null){n=D.books.filter(function(b){return ok(b,'g')&&(+g===0||b.g===+g)}).length;on=st.g===+g;a.href=link(+g,st.s)}
+   else{n=D.books.filter(function(b){return ok(b,'s')&&(!s||b.s.indexOf(s)>=0)}).length;on=st.s===s;a.href=link(st.g,s)}
    a.querySelector('i').textContent=n;a.classList.toggle('z',!n&&!on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   $('rbK').value=st.k;$('rbO').value=st.o;$('rbU').checked=st.u;if($('rbQ').value.trim()!==st.q)$('rbQ').value=st.q;
   $('rbN').innerHTML='<b>'+esc(name()||'모두')+' '+seen.length+'권</b>';
