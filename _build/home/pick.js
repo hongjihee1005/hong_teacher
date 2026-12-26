@@ -3,4 +3,4 @@ function set(k,save){var p=HMS[k],u='img/home/school-'+k;if(!p)return;cur=k;h.da
 function open(o){ls.hidden=!o;nm.setAttribute('aria-expanded',o);if(o)B.forEach(function(b){var i=b.firstChild;if(!i.firstChild){var m=new Image();m.alt='';m.src='img/home/school-'+b.dataset.s+'-s.webp';i.appendChild(m)}})}
 h.querySelector('.hm-pk').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b==nm)return open(ls.hidden);if(b.dataset.s){set(b.dataset.s,1);open(0);nm.focus()}else set(K[(K.indexOf(cur)+ +b.dataset.d+K.length)%K.length],1)});
 document.addEventListener('click',function(e){if(!ls.hidden&&!e.target.closest('.hm-pk'))open(0)});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!ls.hidden){open(0);nm.focus()}});
-var s;try{s=localStorage.getItem('hj-school')}catch(e){}set(HMS[s]?s:'a');document.addEventListener('DOMContentLoaded',function(){var a=document.querySelector('.hm-all');if(a)a.dataset.s=cur})})();
+var s;try{s=localStorage.getItem('hj-school')}catch(e){}set(HMS[s]?s:'c');document.addEventListener('DOMContentLoaded',function(){var a=document.querySelector('.hm-all');if(a)a.dataset.s=cur})})();

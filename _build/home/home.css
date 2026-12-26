@@ -51,23 +51,9 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-main{border-left:
 .hm-sc.sw{animation:hmsw .35s}@keyframes hmsw{from{opacity:0}}@media(prefers-reduced-motion:reduce){.hm-sc.sw{animation:none}}
 .hm-sc{isolation:isolate}
 .hm-sc::before{content:"";position:absolute;z-index:-2;left:-60vw;right:-60vw;top:calc(var(--hz) - 1px);bottom:-60px}
-.hm-far{position:absolute;z-index:-1;left:calc(50% - max(50vw,50%));width:max(100vw,100%);height:26%;bottom:calc(100% - var(--hz) - .2%);background:center bottom/cover no-repeat;pointer-events:none}
-@media(min-width:1180px){.hm-far{left:calc(50% - max(27vw,50%));width:max(54vw,100%)}}
-.hm-air{position:absolute;z-index:-1;inset:0 -12% 20%;pointer-events:none}
-.hm-air i{position:absolute;display:none}
 /* 구름(색 블록·국제학교·벽돌) */
-.hm:is([data-s=a],[data-s=c],[data-s=b]) .hm-air i:nth-child(-n+4){display:block;width:15%;aspect-ratio:150/72;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 72'><g fill='%23fff'><circle cx='32' cy='46' r='24'/><circle cx='66' cy='32' r='31'/><circle cx='104' cy='42' r='26'/><circle cx='128' cy='52' r='18'/><rect x='30' y='40' width='100' height='30' rx='15'/></g></svg>") center/contain no-repeat;opacity:.9;animation:hmcl 70s linear infinite alternate}
-.hm-air i:nth-child(1){left:62%;top:6%}.hm-air i:nth-child(2){left:6%;top:19%;scale:.7;animation-duration:95s!important}.hm-air i:nth-child(3){left:84%;top:24%;scale:.8;animation-duration:80s!important}.hm-air i:nth-child(4){left:34%;top:3%;scale:.55;animation-duration:110s!important}
-@keyframes hmcl{to{translate:60% 0}}
 /* 단풍잎·꽃잎 */
-.hm:is([data-s=b],[data-s=f]) .hm-air i:nth-child(n+5){display:block;width:1.7%;aspect-ratio:1;border-radius:0 100% 30% 100%;background:#E2793C;animation:hmfl 15s linear infinite}
-.hm[data-s=b] .hm-air i:nth-child(n+5):nth-child(odd){background:#EDB23E}.hm[data-s=f] .hm-air i{background:#F7B4C6!important;border-radius:0 100%!important}
-@keyframes hmfl{0%{translate:0 -12vh;rotate:0deg;opacity:0}8%{opacity:.95}85%{opacity:.95}100%{translate:-16vw 72vh;rotate:540deg;opacity:0}}
 /* 별·반딧불 */
-.hm:is([data-s=d],[data-s=e]) .hm-air i{display:block;width:.9%;aspect-ratio:1;border-radius:50%;background:#fff;scale:1!important;animation:hmtw 3.6s ease-in-out infinite}.hm[data-s=e] .hm-air i{background:#FFF3A8;box-shadow:0 0 12px 4px rgba(255,240,150,.8)}
-@keyframes hmtw{50%{opacity:.25}}
-.hm-air i:nth-child(5){left:10%;top:8%;animation-delay:-1s}.hm-air i:nth-child(6){left:24%;top:30%;animation-delay:-4s}.hm-air i:nth-child(7){left:38%;top:12%;animation-delay:-8s}.hm-air i:nth-child(8){left:50%;top:5%;animation-delay:-11s}.hm-air i:nth-child(9){left:64%;top:20%;animation-delay:-6s}.hm-air i:nth-child(10){left:76%;top:10%;animation-delay:-13s}.hm-air i:nth-child(11){left:88%;top:32%;animation-delay:-3s}.hm-air i:nth-child(12){left:95%;top:14%;animation-delay:-9s}
-@media(prefers-reduced-motion:reduce){.hm-air i{animation:none!important}.hm:is([data-s=b],[data-s=f]) .hm-air i:nth-child(n+5){display:none}}
 html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-chip i{background-position:center bottom!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:transparent!important;width:clamp(58px,4.8vw,78px)!important;height:clamp(46px,3.8vw,60px)!important;flex:none!important;border:0;border-radius:0;font-size:0}html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-chip i>*{display:none}
 html:not(#z1):not(#z2):not(#z3):not(#z4) body .ts-chip:nth-child(1) i{background-image:url(class/img/calendar.webp)!important}html:not(#z1):not(#z2):not(#z3):not(#z4) body .ts-chip:nth-child(2) i{background-image:url(img/home/i0-art.webp)!important}html:not(#z1):not(#z2):not(#z3):not(#z4) body .ts-chip:nth-child(3) i{background-image:url(common/img/listen.webp)!important}html:not(#z1):not(#z2):not(#z3):not(#z4) body .ts-chip:nth-child(4) i{background-image:url(class/img/reading.webp)!important}
 html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-q{font-size:clamp(21px,1.75vw,32px)!important;line-height:1.35}
@@ -109,3 +95,18 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .hm-pan>h2.sec-h{text-indent:-99em
 html:not(#z1):not(#z2):not(#z3):not(#z4) body .hj-vid,html:not(#z1):not(#z2):not(#z3):not(#z4) body .hj-vid :not(b){color:#4E5768!important}
 @media(min-width:640px) and (max-width:1179px){.hm-cs{grid-template-columns:repeat(4,1fr)}.hm-ci img{width:min(100%,150px)}.hm-ci b{font-size:calc(26px * var(--ts))}.hm-d{flex:1 1 20%}.hm-pan{padding-left:28px;padding-right:28px}}
 html:not(#z1):not(#z2):not(#z3):not(#z4) body .hm-d>h2.sec-h{position:static}@media(max-width:1179px){html:not(#z1):not(#z2):not(#z3):not(#z4) body .hm-pan>h2.sec-h{bottom:auto;left:0;margin-top:14px}}
+/* ===== 덜어 낸 화면(2026-12-26 선생님 '너무 조잡한 느낌') — 그림은 학교 하나, 나머지는 글자. 과목 그림·묶음 그림·색 바탕을 다시 넣지 말 것 ===== */
+.hm .hm-pan{background:#fff}.hm-tb button,.hm-tb span{color:#6A7383}
+.hm-cs{display:block;flex:none;margin:auto 0;padding:0}
+.hm-c{display:grid;grid-template-columns:minmax(4.2em,1fr) auto;align-items:center;gap:0 24px;border-top:1px solid #E3E7EC;padding:clamp(14px,2.5vh,30px) 0}.hm-c:last-child{border-bottom:1px solid #E3E7EC}
+.hm-ci b{margin:0;font-size:calc(clamp(26px,2.1vw,38px) * var(--ts));color:#1B2434}
+.hm-c p{margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px clamp(18px,1.7vw,32px);font-size:clamp(16px,1.18vw,20px);font-weight:550;color:#3A4454}.hm-c p a{display:inline;white-space:nowrap}
+.hm .hm-in{background:#1B2434;border-radius:6px;font-weight:650}
+.hm-all{background:#F5F6F8;gap:clamp(28px,3.4vw,64px)}
+.hm-d{border-top:2px solid #1B2434;padding-top:16px}html:not(#z1):not(#z2):not(#z3):not(#z4) body .hm-d>h2.sec-h{margin:0;font-size:calc(clamp(23px,1.7vw,29px) * var(--ts))!important;color:#1B2434}
+.hm-d p{margin:10px 0 6px;line-height:2;color:#2B3444}.hm-d .hm-dl{color:#1B2434;font-weight:700}.hm-d a:hover,.hm-c p a:hover{color:#1B2434}
+html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-lt,html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-lt *{color:#4E5768}html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-lt svg{display:none}
+@media(max-width:1179px){.hm-c{padding:16px 0}.hm-c p{gap:0 18px}.hm-cs{margin:18px 0 24px}}
+@media(max-width:640px){.hm-d{flex:1 1 40%}.hm-c{grid-template-columns:4.4em 1fr}}
+.hm-cs{margin:clamp(20px,5vh,64px) 0 auto}.hm-c{padding:clamp(15px,2.9vh,36px) 0}
+.hm-no{gap:.1em}

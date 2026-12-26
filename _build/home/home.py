@@ -16,8 +16,8 @@ def units(u):
         if '차시' not in x and x.strip(): d.setdefault(n, x.strip())
     return [(k, d[k]) for k in sorted(d)]
 def panel(g, gd):
-    """첫 화면은 고르는 곳: 과목마다 물건 그림과 바로 갈 곳 두 가지까지만(단원·연습·활동은 학년 쪽에). 다시 늘리지 말 것"""
-    cell = lambda k, u, n, t, a: f'<div class="hm-c"><a class="hm-ci" href="{u}"><img src="{a or f"img/home/i{g}-{k}.webp"}" width="300" height="220" alt="" loading="{"eager" if g == 3 else "lazy"}"><b>{n}</b></a>{t}</div>'
+    """첫 화면은 고르는 곳, 그림은 학교 하나뿐(2026-12-26 선생님 '너무 조잡한 느낌'): 과목마다 이름과 바로 갈 곳 두 가지까지만(단원·연습·활동은 학년 쪽에). 다시 늘리지 말 것"""
+    cell = lambda k, u, n, t, a: f'<div class="hm-c"><a class="hm-ci" href="{u}"><b>{n}</b></a>{t}</div>'
     rows = ''
     for k, b in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
         head = re.search(r'<a class="hd-head hd2-h" href="([^"]+)"', b)[1]; V = {}
@@ -30,7 +30,7 @@ def panel(g, gd):
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # 두 쪽은 밝은 그림이 주인공이라 어두운 설정에서도 밝게
 PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수'), '교육 프로그램': ('수학게임', '3D 체험관', '사고전략', '창체 자료실'), '교실 도구': ('화면 캡처', 'PDF', '서명 받기', '포스트잇'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '판 놀이')}   # 첫 화면에 보이는 네 가지(나머지는 '모두 보기'에)
-SCH = [('a', '색 블록 학교'), ('b', '벽돌 학교'), ('c', '국제학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
+SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
 def places(k):
     """학교 그림에서 방 아홉·운동장·시계의 자리(퍼센트). 원본 art3d/pts/<k>.json은 그림을 찍을 때 함께 나옴"""
     P = json.loads((HERE / f'art3d/pts/{k}.json').read_text(encoding='utf-8')); R = []
@@ -45,14 +45,13 @@ def places(k):
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
 def block(gdir, page):
     N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('교실 도구', 'tools/index.html'), ('쉬는 시간', 'break/index.html')]
-    PL = {k: places(k) for k, _ in SCH}; A = PL['a']
+    PL = {k: places(k) for k, _ in SCH}; A = PL['c']
     rooms = ''.join(f'<a class="hm-rm{" hm-yd" if i == 9 else ""}" href="{u}"' + (f' data-g="{i + 1}"' if i < 6 else '') + f' style="{A["r"][i][0]}"><b style="{A["r"][i][1]}">{n}</b></a>' for i, (n, u) in enumerate(N))
     import importlib.util as U; sp = U.spec_from_file_location('hj_sky', HERE / 'sky.py'); sky = U.module_from_spec(sp); sp.loader.exec_module(sky)
-    air = '<div class="hm-far" aria-hidden="true"></div><div class="hm-air" aria-hidden="true">' + '<i></i>' * 12 + '</div>'
     clock = (f'<svg class="hm-ck" viewBox="-50 -50 100 100" aria-hidden="true" style="{A["c"]}">'
              '<g stroke="#2A3550" stroke-linecap="round"><path id="hmH" d="M0 5V-20" stroke-width="6"/><path id="hmM" d="M0 6V-31" stroke-width="4"/></g><circle r="4" fill="#D9483B"/></svg>')
     ar = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
-    pick = (f'<div class="hm-pk"><button type="button" data-d="-1" aria-label="앞 학교">{ar("M15 5l-7 7 7 7")}</button><button type="button" class="hm-nm" aria-expanded="false" aria-controls="hmPk" title="학교 고르기">색 블록 학교</button><button type="button" data-d="1" aria-label="뒤 학교">{ar("M9 5l7 7-7 7")}</button>'
+    pick = (f'<div class="hm-pk"><button type="button" data-d="-1" aria-label="앞 학교">{ar("M15 5l-7 7 7 7")}</button><button type="button" class="hm-nm" aria-expanded="false" aria-controls="hmPk" title="학교 고르기">국제학교</button><button type="button" data-d="1" aria-label="뒤 학교">{ar("M9 5l7 7-7 7")}</button>'
             '<div class="hm-ls" id="hmPk" role="group" aria-label="학교 고르기" hidden>' + ''.join(f'<button type="button" data-s="{k}"><i></i><span>{n}</span></button>' for k, n in SCH) + '</div></div>')
     import base64
     ff = ''.join(f'@font-face{{font-family:hms{k};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((HERE / f"fonts/{k}.woff2").read_bytes()).decode()}) format("woff2")}}' for k, _ in SCH)
@@ -64,12 +63,11 @@ def block(gdir, page):
         L = re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"(?: target="_blank" rel="noopener")?>.*?<span class="nm">(.*?)</span></a>', body, re.S)
         q = [next(x for x in L if x[1].startswith(w)) for w in PICK[nm]] if nm in PICK else L[:4]
         gr = '<p>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in q) + '</p>'
-        pic = {'기초 학습': 'common/img/study', '교육 프로그램': 'common/img/play3d', '교실 도구': 'class/img/timer', '쉬는 시간': 'class/img/puzzle', '업무': 'class/img/work'}[nm]
-        al += f'<section class="hm-d{" hj-tonly" if "hj-tonly" in cls else ""}"><a class="hm-dp" href="{url}" tabindex="-1" aria-hidden="true"><img src="{pic}.webp" alt="" loading="lazy"></a><h2 class="sec-h">{nm}</h2>{gr}<a class="hm-dl" href="{url}">모두 보기</a></section>'
+        al += f'<section class="hm-d{" hj-tonly" if "hj-tonly" in cls else ""}"><h2 class="sec-h">{nm}</h2>{gr}<a class="hm-dl" href="{url}">모두 보기</a></section>'
     css, js = ((HERE / f).read_text(encoding='utf-8') for f in ('home.css', 'home.js'))
     st = ''.join(f'.hm[data-g="{g}"]{{--tint:{a};--ink:{b}}}' for g, (a, b) in TINT.items())
-    return (f'<!--hj-gdir-->{LIGHT}<style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="3" data-s="a"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">{air}'
-            f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 교실 도구, 마당은 쉬는 시간">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-a.webp)}}</style></noscript>'
+    return (f'<!--hj-gdir-->{LIGHT}<style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="3" data-s="c"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">'
+            f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 교실 도구, 마당은 쉬는 시간">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-c.webp)}}</style></noscript>'
             f'<div class="hm-pan"><h2 class="sec-h">학년별 수업</h2><div class="hm-tb" role="group" aria-label="학년 고르기">{tabs}<span>학년</span></div>{pans}</div></div>'
             f'<div class="hm-all">{al}</div><script>{js}</script><!--/hj-gdir-->')
 
@@ -79,7 +77,7 @@ SEMJS = '''<script>(function(){var g=document.querySelector('.gr'),m=new Date().
 def grade(g, gd, find):
     """학년 쪽 '교실 책상'(2026-12-26): 과목마다 책상 하나(그림 img/home/g<학년>-<과목>.webp), 책상 아래에 수업과 연습·활동·영상."""
     a, b = TINT[g]; W = {1: '#F8CDBE', 2: '#FCE09A', 3: '#CFE6BF', 4: '#BFE1F2', 5: '#D9CCF4', 6: '#BCE3DA'}[g]; cols = ''
-    img = lambda k, n: f'<img src="../img/home/g{g}-{k}.webp" width="720" height="630" alt="" loading="eager">'
+    img = lambda k, n: f'<img src="../img/home/i{g}-{k}.webp" width="600" height="440" alt="" loading="eager">'
     subs = re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S)
     more = [(u, re.sub(r'^[1-6]학년 ', '', n)) for u, n in re.findall(r'<a class="hd-ext hd-wide" href="([^"]+)">.*?<span class="hd-wnm">(.*?)</span>', gd, re.S)]
     for k, h in subs:
@@ -101,5 +99,5 @@ def grade(g, gd, find):
     two = '<div class="gr-t2" role="group" aria-label="학기 고르기"><button type="button" data-t="1">1학기</button><button type="button" data-t="2">2학기</button></div>' if 'class="gr-m"' in cols else ''
     nav = ''.join(f'<a href="../grade{n}/index.html"' + (' aria-current="page"' if n == g else '') + f' aria-label="{n}학년">{n}</a>' for n in range(1, 7))
     css = (HERE / 'grade.css').read_text(encoding='utf-8')
-    return (f'{LIGHT}<style id="gr-css">{css}</style><div class="gr" data-s="a" style="--wall:{W};--tint:{a};--ink:{b};--n:{len(subs) + (g < 3)}"><div class="gr-top"><div class="gr-l"><p class="gr-no"><b>{g}</b>학년 교실</p>{two}</div>'
+    return (f'{LIGHT}<style id="gr-css">{css}</style><div class="gr" data-s="c" style="--wall:{W};--tint:{a};--ink:{b};--n:{len(subs) + (g < 3)}"><div class="gr-top"><div class="gr-l"><p class="gr-no"><b>{g}</b>학년 교실</p>{two}</div>'
             f'<div class="gr-r"><nav class="gr-n" aria-label="다른 학년">{nav}<span>학년</span></nav>{find}</div></div><div class="gr-row">{cols}</div>{tail}</div>{GRJS}{SEMJS}')
