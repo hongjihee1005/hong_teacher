@@ -4,61 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="hj-notheme" content="1">
-<title>글 탐정 사무소 · 사라진 제목 (견본)</title>
+<title>글 탐정 사무소 · 3학년 국어 읽기</title>
 <style>{{CSS}}</style>
 </head>
-<body data-step="start">
+<body>
 <header class="bar">
   <a class="bk" id="hj-home" href="../../index.html">홈</a>
   <b class="nm">글 탐정 사무소</b>
+  <button class="tx" id="bList">사건 목록</button>
   <ol class="steps" id="steps"></ol>
   <button class="tx" id="bGuide">선생님 안내</button>
   <img class="logo" src="{{LOGO}}" alt="초등교사 홍지희 로고">
 </header>
 
-<section class="start" id="start">
-  {{SCENE}}
-  <div class="st-t">
-    <p class="st-no">첫 번째 사건</p>
-    <h1>사라진 제목</h1>
-    <p class="st-l">학급 신문이 비에 젖어 <b>기사의 제목만</b> 번져 버렸어요. 기사는 그대로 남아 있어요.</p>
-    <p class="st-l">글 속에서 단서를 찾아 제목을 되살려 주세요.</p>
-    <fieldset class="guess">
-      <legend>젖은 신문에서 세 낱말만 먼저 보여요. 무엇에 대한 글일까요?</legend>
-      <p class="frag"><span>비 온 날</span><span>발밑</span><span>촉촉한 흙</span></p>
-      <label class="sr" for="g0">내 예상</label>
-      <input id="g0" maxlength="40" placeholder="내 예상을 써요" autocomplete="off">
-    </fieldset>
-    <button class="go" id="bStart">사건 맡기</button>
-  </div>
+<section class="home" id="home">
+  <div class="hd"><h1>글 탐정 사무소</h1><p>글 속 단서로 여섯 가지 사건을 풀어요. 어느 사건부터 맡아도 좋아요.</p></div>
+  <ul class="wall" id="wall"></ul>
 </section>
 
+<section class="start" id="start" hidden></section>
+
 <main class="desk" id="desk" hidden>
-  <article class="paper" id="paper">
-    <div class="mast"><span>학급 신문</span><i></i><span>비 갠 다음 날</span></div>
-    <div class="hl" id="hl"><div class="blot" id="blot" role="img" aria-label="비에 번져 읽을 수 없는 제목">{{BLOT}}</div><h2 id="hlT" hidden></h2></div>
-    <div class="cols" id="cols"></div>
-  </article>
-  <aside class="note" id="note" aria-live="off"></aside>
+  <article class="paper" id="paper"></article>
+  <aside class="note" id="note"></aside>
 </main>
 
 <footer class="ft"><a class="tolist" href="../index.html">자료 목록으로</a><span>만든 사람: 초등교사 홍지희</span><span class="hj-contact">이메일 hongjihee1005@gmail.com, 유튜브 @hongjihee1005</span></footer>
-
 <section class="rep" id="rep" aria-hidden="true"></section>
 
 <dialog id="guide" aria-labelledby="gT">
-  <h2 id="gT">선생님 안내</h2>
-  <p>3학년 국어 읽기 견본이에요. 한 시간(40분) 분량으로 어림해 짰고, 실제 교실에서 써 보지는 않았어요.</p>
-  <table>
-    <tr><th>1 중심 문장</th><td>문단마다 하나씩 찾아요. 중심 문장이 처음에 있는 문단과 끝에 있는 문단이 섞여 있어요.</td></tr>
-    <tr><th>2 사실과 의견</th><td>확인할 수 있는 말인지, 글쓴이의 생각인지 나눠요.</td></tr>
-    <tr><th>3 숨은 뜻</th><td>답을 고른 뒤, 그렇게 생각한 단서 문장을 글에서 눌러야 해결돼요.</td></tr>
-    <tr><th>4 제목</th><td>중심 문장 네 개를 모두 담는 제목을 골라요.</td></tr>
-    <tr><th>5 보고서</th><td>글을 간추리고 내 생각을 써서 A4 한 장으로 인쇄해요. 쓴 글은 채점하지 않아요.</td></tr>
-  </table>
-  <p><b>성취기준</b> [4국02-02] 문단과 글에서 중심 생각을 파악하고 내용을 간추린다. [4국02-04] 글에 나타난 사실과 의견을 구분하고 필자와 자신의 의견을 비교한다. 처음 예상하기는 [4국02-03]과 이어져요.</p>
-  <p>기사 글은 이 자료에서 새로 지었어요. 교과서 글이 아니에요. 중심 문장과 단서 문장은 두 번 틀리면 힌트가, 세 번 틀리면 답이 나와요. 사실과 의견은 한 번 고르면 바로 풀이가 나와요. 기록은 이 기기에만 남아요.</p>
-  <div class="row"><button class="tx" id="bReset">처음부터 다시</button><button class="go sm" id="bGC">닫기</button></div>
+  <h2 id="gT" tabindex="-1" style="outline:0">선생님 안내</h2>
+  <p>3학년 국어 읽기 자료예요. 사건 하나를 한 시간(40분)으로 어림해 짰고, 실제 교실에서 써 보지는 않았어요. 사건마다 글의 종류와 푸는 방법이 달라요.</p>
+  <table id="gTab"></table>
+  <p>중심 문장과 단서 문장은 두 번 틀리면 힌트가, 세 번 틀리면 답이 나와요. 둘로 나누기는 한 번 고르면 바로 풀이가 나와요. 보고서에 쓴 글은 채점하지 않아요.</p>
+  <p>글은 모두 이 자료에서 새로 지었어요. 교과서 글이 아니에요. 기록은 이 기기에만 남아요.</p>
+  <div class="row"><button class="tx" id="bReset">모든 기록 지우기</button><button class="go sm" id="bGC">닫기</button></div>
 </dialog>
 <script>{{CASE}}</script>
 <script>{{JS}}</script>
