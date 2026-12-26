@@ -13,18 +13,40 @@ var RQ = (function () {
     units[g] = UNITS[g].map(function (u) { return { id: u.id, nm: u.nm, sem: u.sem, k: u.k.filter(function (k) { return SEC[k] }) } }).filter(function (u) { return u.k.length });   // 여러 개를 고르는 단계는 달리면서 읽기 어려워 뺌
     units[g].push({ id: 'all', nm: '모두 섞기', sem: '', k: [].concat.apply([], units[g].filter(function (u) { return u.id !== 'u7' || g !== '3' }).map(function (u) { return u.k })) });
   });
-  function make(ks, n, R) {
-    var out = [], seen = {}, i = 0;
+  /* 조금 어려운 문제(2026-12-25 선생님 요청): 같은 단원에서 수가 큰 문제(MGC.genLv 심화) + 셈의 한 수를 □로 바꾼 거꾸로 풀기.
+     곱셈은 한 자리 수를, 나눗셈은 나누어지는 수를 가려 그 학년에서 풀 수 있게 함 */
+  var HT = 1.4, LVN = { b: 0, x: 1 / 3, h: 1 };   // 어려운 문제의 시간 배수, 수준마다 어려운 문제의 비율
+  function hideOne(p, R) {
+    var t = p.q; if (!t || t.length < 3 || t.length > 4 || (t.length === 4 && t[3] !== '=') || p.a.t === 'qr' || p.a.t === 'cmp') return null;
+    var A = t[0], B = t[2], op = t[1], c = [];
+    if (!A || !B || !A.k || !B.k || A.k === 'b' || B.k === 'b') return null;
+    if (op === '+' || op === '−') c = [0, 2]; else if (op === '×') c = [0, 2].filter(function (i) { return t[i].k === 'n' && t[i].v > 1 && t[i].v < 10 }); else if (op === '÷' && p.a.t === 'n') c = [0];
+    c = c.filter(function (i) { return t[i].k === p.a.t && !(t[i].w) }); if (!c.length || (op === '×' && p.a.t !== 'n')) return null;
+    var h = c[Math.floor(R() * c.length)], x = t[h], q = [A, op, B, '=', p.a.t === 'f' ? MGC.fShow(p.a) : p.a.t === 'd' ? { k: 'd', v: p.a.v, p: p.a.p } : { k: 'n', v: p.a.v }]; q[h] = { k: 'b' };
+    return { s: p.s, q: q, a: x.k === 'f' ? { t: 'f', n: x.n, d: x.d, form: p.a.form } : x.k === 'd' ? { t: 'd', v: x.v, p: x.p } : { t: 'n', v: x.v } };
+  }
+  function hard(ks, R) { var g = MGC.genLv(ks, 'h', R), b = R() < .5 && hideOne(g, R); return b || g }
+  /* 섞어서: 뒤쪽 3분의 1이 어려운 문제 */
+  function make(ks, n, R, lv) {
+    var out = [], seen = {}, i = 0, nh = Math.round(n * (LVN[lv] || 0));
     while (out.length < n && i++ < 400) {
-      var k = ks[Math.floor(R() * ks.length)], p = AR.gen(k, Math.floor(R() * 4294967296)), key = JSON.stringify(p.q || p.txt);
+      var hd = out.length >= n - nh, k = ks[Math.floor(R() * ks.length)], p = hd ? hard(ks, R) : AR.gen(k, Math.floor(R() * 4294967296)); if (hd) k = p.s;
+      var key = JSON.stringify(p.q || p.txt);
       if (seen[key] && i < 300) continue; seen[key] = 1;
       var c = MGC.choices(p, AR.rng(Math.floor(R() * 4294967296)), 3);
-      out.push({ k: k, p: p, opts: c.opts, ok: c.ok, sec: SEC[k] });
+      out.push({ k: k, p: p, opts: c.opts, ok: c.ok, sec: SEC[k] * (hd ? HT : 1), hard: hd });
     }
     return out;
   }
   var ASK = { blank: '□ 안에 알맞은 수를 고르세요', cmp: '○ 안에 알맞은 것을 고르세요', qr: '몫과 나머지를 고르세요', simp: '기약분수로 나타낸 것을 고르세요', mixed: '대분수로 나타낸 것을 고르세요', improper: '가분수로 나타낸 것을 고르세요' };
-  function ask(q) { return q.p.txt ? '' : ASK[AR.BY[q.k].ask] || '' }
+  /* 답은 있는데 아이가 구한 꼴이 보기에 없는 문제(6/8 ↔ 3/4, 3/3 ↔ 1)는 어떤 꼴로 고르는지 알려 줌 (2026-12-25) */
+  function ask(q) {
+    var a = q.p.a; if (blank(q)) return a.t === 'f' && a.form === 'simp' ? '□ 안에 알맞은 기약분수를 고르세요' : ASK.blank;
+    if (q.k === 'fr29' || q.k === 'fr19' && /묶으면/.test(q.p.txt.join(''))) return '낱개 말고 묶음의 수로 나타낸 분수를 고르세요';
+    if (!q.p.txt && a.t === 'f' && !ASK[AR.BY[q.k].ask] && a.n >= a.d) return '대분수나 자연수로 나타낸 답을 고르세요';
+    return q.p.txt ? '' : ASK[AR.BY[q.k].ask] || '';
+  }
+  function blank(q) { return !!q.p.q && q.p.q.some(function (t) { return t && t.k === 'b' }) }
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;') }
   function fr(t) { return '<span class="fr">' + (t.w ? '<b>' + t.w + '</b>' : '') + '<span><i>' + t.n + '</i><i>' + t.d + '</i></span></span>' }
   function tok(t) {
@@ -38,7 +60,7 @@ var RQ = (function () {
   function html(q, an) {   // an: 답을 넣어 보일 때
     var A = an ? '<span class="aw">' + optHtml(q, q.ok) + '</span>' : 0;
     if (q.p.txt) return '<span class="tx">' + q.p.txt.map(tok).join('') + '</span>';
-    if (A && q.p.a.t === 'cmp') return '<span class="eq">' + q.p.q.map(function (t) { return t === '○' ? A : tok(t) }).join('') + '</span>'; if (A && AR.BY[q.k].ask === 'blank') return '<span class="eq">' + q.p.q.map(function (t) { return t && t.k === 'b' ? A : tok(t) }).join('') + '</span>';
+    if (A && q.p.a.t === 'cmp') return '<span class="eq">' + q.p.q.map(function (t) { return t === '○' ? A : tok(t) }).join('') + '</span>'; if (A && blank(q)) return '<span class="eq">' + q.p.q.map(function (t) { return t && t.k === 'b' ? A : tok(t) }).join('') + '</span>';
     var a = q.p.q, h = a.map(tok).join('');
     if (a.indexOf('=') < 0 && a.indexOf('○') < 0) h += '<span class="op">=</span>' + (A || '<span class="bl">?</span>'); else if (a[a.length - 1] === '=') h += A || '<span class="bl">?</span>';
     return '<span class="eq">' + h + '</span>';
@@ -53,6 +75,6 @@ var RQ = (function () {
   }
   function optParts(q, i) { var a = q.opts[i], u = q.p.a.u; if (u && !a.u) { a = Object.assign({}, a, { u: ' ' + u }) } else if (u) a = Object.assign({}, a, { u: ' ' + u }); return parts(a) }
   function optHtml(q, i) { return optParts(q, i).map(function (x) { return typeof x === 'string' ? (/^[<=>]$/.test(x) ? '<span class="cm">' + esc(x) + '</span>' : esc(x)) : fr(x) }).join('') }
-  return { units: units, make: make, ask: ask, html: html, optParts: optParts, optHtml: optHtml, SEC: SEC };
+  return { units: units, make: make, ask: ask, html: html, optParts: optParts, optHtml: optHtml, SEC: SEC, HT: HT, LVN: LVN };
 })();
 if (typeof module !== 'undefined') module.exports = RQ;

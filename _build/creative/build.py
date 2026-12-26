@@ -268,7 +268,7 @@ def ico(e):   # 제목 그림도 메뉴와 같은 선 아이콘(칠교놀이가 
             f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{menu.icons()(e)}</svg></span>')
 
 # 넓은 화면에서 판을 왼쪽에 크게, 숫자판·단추·안내를 판 오른쪽에 두는 게임: 판 선택자, 판 아래 마지막 자식 번호(#crHost의 자식 차례)
-SIDE = dict(kenken=('.kk-grid', 4), kakuro=('.kr-grid', 5), path=('.ph-wrap', 4), nonogram=('.ng-wrap', 4), balance=('.bl-scales', 5), mirror=('.mr-wrap', 4),
+SIDE = dict(kenken=('.kk-grid', 4), kakuro=('.kr-grid', 5), path=('.ph-wrap', 4), nonogram=('.ng-wrap', 4), balance=('.bl-scales', 5), mirror=('.mr-view', 4),
             lights=('.lt-board', 4), water=('.wj-row', 6), tangram=('.tg-board', 4), pento=('.pt-board', 4), pyramid=('.py-pyr', 4), magic=('.mg3-wrap', 4))
 def side(i):
     if i not in SIDE: return ''

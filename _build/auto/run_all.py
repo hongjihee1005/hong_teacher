@@ -39,11 +39,13 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
      [('grade3/science/_build_hong2', ['build.py']), ('grade3/science/_build_hong2', ['index_build.py'])]),
     ('과학 3-1 홍지희 버전', ('grade3/science/_build_hong/', '_build/explore/hong_links.py'), ['grade3/science/sem1-hong/u*.html'],
      [('grade3/science/_build_hong', ['build.py'])]),  # 3-1 목록(index.html)은 손본 HTML이라 index_build.py는 돌리지 않음
-    ('사회 4학년', ('grade4/social/_build/', 'grade5/social/_build/props.js', 'grade6/social/_build/props.js', '_build/changche/art/', '_build/subjbook/props'), ['grade4/social/sem2/*.html'],
+    ('사회 3학년', ('grade3/social/_build/', 'grade4/social/_build/', 'grade5/social/_build/props.js', 'grade6/social/_build/props.js', '_build/changche/art/', '_build/subjbook/props'), ['grade3/social/sem1/u[12]-l*.html', 'grade3/social/sem2/u[12]-l*.html'],
+     [('grade3/social/_build', ['build.py'])]),
+    ('사회 4학년', ('grade4/social/_build/', 'grade5/social/_build/props.js', 'grade6/social/_build/props.js', 'grade3/social/_build/', '_build/changche/art/', '_build/subjbook/props'), ['grade4/social/sem2/*.html'],
      [('grade4/social/_build', ['build.py']), ('grade4/social/_build', ['index_build.py'])]),
-    ('사회 5학년', ('grade5/social/_build/', 'grade4/social/_build/', 'grade6/social/_build/props.js', '_build/changche/art/', '_build/subjbook/props'), ['grade5/social/sem2/*.html'],
+    ('사회 5학년', ('grade5/social/_build/', 'grade4/social/_build/', 'grade6/social/_build/props.js', 'grade3/social/_build/props', '_build/changche/art/', '_build/subjbook/props'), ['grade5/social/sem2/*.html'],
      [('grade5/social/_build', ['build.py']), ('grade5/social/_build', ['index_build.py'])]),
-    ('사회 6학년', ('grade6/social/_build/', 'grade4/social/_build/', 'grade5/social/_build/props.js', '_build/changche/art/', '_build/subjbook/props'), ['grade6/social/sem1/*.html', 'grade6/social/sem2/*.html'],
+    ('사회 6학년', ('grade6/social/_build/', 'grade4/social/_build/', 'grade5/social/_build/props.js', 'grade3/social/_build/props', '_build/changche/art/', '_build/subjbook/props'), ['grade6/social/sem1/*.html', 'grade6/social/sem2/*.html'],
      [('grade6/social/_build', ['build.py']), ('grade6/social/_build', ['index_build.py'])]),
     ('과학 4학년 홍지희 버전', ('grade4/science/_build/', '_build/explore/hong_links.py'), ['grade4/science/sem1-hong/*.html', 'grade4/science/sem2-hong/*.html'],
      [('grade4/science/_build', ['build.py']), ('grade4/science/_build', ['index_build.py']),
@@ -160,6 +162,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('3학년 사회 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['grade3/social/videos/index.html', 'grade3/social/index.html'], [('.', ['_build/video3/build_soc.py'])]),
     ('초등역사 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['common/history/index.html', 'grade5/social/index.html', 'grade6/social/index.html', 'common/index.html'], [('.', ['_build/video3/build_hist.py'])]),
     ('3학년 분수 개념 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['grade3/math/frac-videos/index.html', 'grade3/math/index.html'], [('.', ['_build/video3/build_frac.py'])]),
+    ('교육 프로그램 3D 체험관', ('_build/play3dhub/', '_build/library/games3d/games.txt', '_build/library/games3d/cover/', 'project/escape/index.html'), ['project/play3d/index.html'], [('.', ['_build/play3dhub/build.py'])]),
     ('유튜브 영상', ('_build/youtube/', '_build/video3/head.html', '_build/video3/foot.html'), ['youtube/index.html', 'special/cube/index.html'], [('.', ['_build/youtube/build.py'])]),
 ]
 

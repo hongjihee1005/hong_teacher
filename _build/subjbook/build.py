@@ -71,9 +71,18 @@ def load():
     if errs: raise SystemExit('\n'.join('[문제] 교과 책 ' + e for e in errs))
     return Y
 
+def cute(s):
+    """창체 그림 틀의 사람만 교과 책용(cute.js)으로 바꿔 끼움. 틀이 바뀌어 자리를 못 찾으면 멈춤"""
+    for a, b in (('function person(who,arg,opt){', 'function person0(who,arg,opt){'), ('inner=person(o.n,o.v);', 'inner=person(o.n,o.v,CHAIR.includes(b.n)?2:1);'), ('function head(who,fk,sk0){', 'function head0(who,fk,sk0){')):
+        assert s.count(a) == 1, a; s = s.replace(a, b)
+    a = "   out+=`<g class=\"it\" data-i="; assert s.count(a) == 1, a
+    s = s.replace(a, "   {const d=PROP[o.n],q=d&&!WHO[o.n]?setY(b.n,o,d,one):null;if(q!==null){y=q;out+=e(o.x,232,(d.b[0]*one*o.s)*.46,4,'#000','opacity=\".10\"')}if(d&&onDesk(b.n,o)){out+=`<g transform=\"translate(${o.x} 236)\">${DESK()}</g>`;y=180}}\n" + a)
+    i = s.index('const stick=b=>'); j = s.index('\n', i); s = s[:i] + rd(HERE / 'cute.js').rstrip() + s[j:]
+    return s
+
 def main():
     Y = load(); OUT.mkdir(parents=True, exist_ok=True); h = rd(HERE / 'page.html')
-    art = '\n'.join([rd(B / 'changche/art' / f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')] + ['globalThis.FIG=(()=>{' + rd(B / 'mathdict/figs.js') + '\nreturn FIG})();'] + [rd(HERE / f) for f in ('props3.js', 'props4.js', 'props5.js')])
+    art = '\n'.join([cute(rd(B / 'changche/art/core.js'))] + [rd(B / 'changche/art' / f) for f in ('bg.js', 'props.js', 'props2.js')] + ['globalThis.FIG=(()=>{' + rd(B / 'mathdict/figs.js') + '\nreturn FIG})();'] + [rd(HERE / f) for f in ('props3.js', 'props4.js', 'props5.js')])
     for k, v in (('FONT', FONT), ('CSS', rd(HERE / 'book.css')), ('ART', art.replace('</script', '<\\/script')), ('JS', rd(HERE / 'book.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'index.html').write_text(h, 'utf-8')

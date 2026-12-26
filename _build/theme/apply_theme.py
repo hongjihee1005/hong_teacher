@@ -122,6 +122,13 @@ GEXT = [('게임', lambda l: '게임' in l or '3D' in l or '놀이' in l, lambda
         ('영상', lambda l: '영상' in l, lambda l: re.sub(r'\s*·\s*영상$', '', l)),
         ('차근차근', lambda l: l.startswith('차근차근'), lambda l: l.replace('차근차근', '', 1).strip())]
 
+def gkind(label):
+    """과목방 카드의 갈래 — 길잡이 '더 보기'와 과목방(_build/menutabs/rooms.py)이 함께 씀"""
+    if re.search(r'^\d학기|선생님용', label): return '수업'
+    if '영상' in label: return '영상'
+    if re.search(r'받아쓰기|글쓰기|맞춤법|사전|기초연산|차근차근', label): return '연습'
+    return '활동'
+
 def gexts(items, root='', flat=False):
     if not items: return ''
     def a(e, inner, cls):
@@ -142,9 +149,13 @@ def gexts(items, root='', flat=False):
         elif g:
             links = ''.join(a(e, short(e['label']), 'hd-gl') for e in g)
             rows.append(f'<span class="hd2-g"><i>{name}</i>{links}</span>' if flat else f'<div class="hd-grp"><span class="hd-gn">{name}</span><span class="hd-gls">{links}</span></div>')
-    if flat:
-        one = ''.join(a(e, e['label'], 'hd-ext') for e in items if any(e is r for r in rest))
-        return f'<div class="hd2-x">{one}{"".join(rows)}</div>'
+    if flat:   # 길잡이 표의 '더 보기'(2026-12-26 전체 메뉴 정리): 모든 과목이 연습 → 활동 → 영상 차례, 묶음마다 한 줄
+        L = [e for e in items if e['label'] == '차근차근 시리즈' or not e['label'].startswith('차근차근') or any(e is r for r in rest)]
+        out = ''
+        for k in ('연습', '활동', '영상'):
+            l = [e for e in L if gkind(e['label']) == k]
+            if l: out += f'<div class="hd2-g"><i>{k}</i><span>' + ''.join(a(e, re.sub(r'\s*·\s*영상$', '', e['label']), 'hd-gl') for e in l) + '</span></div>'
+        return f'<div class="hd2-x">{out}</div>'
     one = ''.join(a(e, f'<span class="r-ico" aria-hidden="true">{e["ico"]}</span><span>{e["label"]}</span>'
                     + (f'<small class="hd-sub">{e["label2"]}</small>' if e.get('label2') else ''), 'hd-ext') for e in items if any(e is r for r in rest))
     return f'<div class="hd-exts">{one}{"".join(rows)}</div>'
@@ -219,10 +230,17 @@ def gfind(g, gd):
             add(nm, href, sub)
     for href, nm in re.findall(r'<a class="hd-ext hd-wide" href="([^"]+)">.*?<span class="hd-wnm">(.*?)</span>', gd, re.S):
         add(nm, href, '')
+    for i, nm in play3d(g): add(nm + ' 3D', f'../project/{i}/index.html', '3D 체험관')   # 메뉴에는 '3D 체험관' 한 줄뿐이라 이름은 여기서 찾음(2026-12-26)
     js = json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
     return (f'<div class="hj-gfind"><label class="hj-gfs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
             f'<input type="search" placeholder="{g}학년 자료 찾기 (예: {GEX.get(g, "분수, 실험")})" aria-label="{g}학년 자료 찾기"></label>'
             f'<div class="hj-gfr" hidden></div><script type="application/json" class="hj-gidx">{js}</script></div>')
+def play3d(g):
+    """g학년이 하는 3D 놀이(방탈출 빼고) — 3D 체험관과 같은 목록"""
+    for ln in (ROOT / '_build/library/games3d/games.txt').read_text(encoding='utf-8').splitlines():
+        if not ln.strip() or ln[0] == '#': continue
+        c = [x.strip() for x in ln.split('|')]; a, z = map(int, c[3].split('-'))
+        if a <= g <= z: yield c[0], c[1]
 GEX = {1: '받아쓰기, 수학 게임', 2: '받아쓰기, 곱셈', 3: '분수, 자석, 지도', 4: '각도, 물, 지역', 5: '비율, 빛, 역사', 6: '비례식, 산과 염기, 역사'}
 
 def put_gdir(s, rel):
@@ -389,7 +407,7 @@ def apply(f):
     s = unchrome(s)
     rel = f.relative_to(ROOT).as_posix()
     css = (HERE / 'theme.css').read_text(encoding='utf-8')
-    js = (HERE / 'icons.js').read_text(encoding='utf-8') + (HERE / 'theme.js').read_text(encoding='utf-8')
+    js = (HERE / 'icons.js').read_text(encoding='utf-8') + (HERE / 'theme.js').read_text(encoding='utf-8') + '\n' + (HERE / 'foot.js').read_text(encoding='utf-8')
     head = f'<!--hj-theme-->{FONT}<style id="hj-theme">{css}</style><!--/hj-theme-->'
     s = re.sub(r'<!--hj-theme-->.*?<!--/hj-theme-->', '', s, flags=re.S)
     s = s.replace('</head>', head + '</head>', 1)

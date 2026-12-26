@@ -3405,13 +3405,13 @@ function go(){if(document.getElementById('hj-call'))return;
   if(navigator.clipboard)navigator.clipboard.writeText(lk.value).then(ok,function(){lk.select();document.execCommand('copy');ok()});else{lk.select();document.execCommand('copy');ok()}};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')P.classList.remove('on')});
  document.body.appendChild(host);
- /* 가리지 않게: 꼬리말(선생님 단추가 있는 곳)이 보이면 꼬리말 위로, 왼쪽 아래에 붙은 다른 단추(과학 수업 도구)가 있으면 그 위로 */
+ /* 언제나 화면 맨 아래(12px). 왼쪽 아래에 붙은 다른 단추(과학 수업 도구)가 있으면 그 위로 */
  function lift(){lift.q=0;var h=innerHeight,y=12;
-  document.querySelectorAll('footer.hjfoot,.hjfoot').forEach(function(f){var r=f.getBoundingClientRect();if(r.height&&r.top<h&&r.bottom>0)y=Math.max(y,h-r.top+12)});
+  if(window.__hjFt)window.__hjFt();   /* 꼬리말 위로 올라가지 않고 언제나 맨 아래 — 겹치면 꼬리말이 자리를 비움(foot.js, 2026-12-25) */
   document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
   /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 오른쪽 아래, 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
   y=Math.min(y,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
-  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
+  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;if(el.closest&&el.closest('.hjfoot'))return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
   var hit=hitAt(12,y),side='l';
   if(hit){if(!hitAt(W-12-hw,y))side='r';else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(12,y2))y=y2}}
   host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
@@ -3952,6 +3952,44 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   new MutationObserver(function(){clear();run();}).observe(H,{attributes:true,attributeFilter:['data-theme']});
 })();
 
+/* 꼬리말은 언제나 화면 맨 아래(2026-12-25 선생님: '화면이 어떻든 설명하는 부분과 만든 사람, 학생 부르기는 언제나 하단에').
+   내용이 짧은 쪽에서는 남는 높이만큼 꼬리말 위를 띄우고, '학생 부르기' 단추가 꼬리말 글과 겹치면 꼬리말 아래에 단추 자리를 비움.
+   값은 화면에서만(@media screen) — 인쇄 그대로. 자료·메뉴·자체 디자인 쪽이 함께 씀 */
+(function(){
+ if(window.__hjFt)return;var D=document,H=D.documentElement,busy=0,st;
+ function vis(e){return e.offsetParent&&e.getBoundingClientRect().height>4}
+ function free(e){for(var p=e.parentElement;p&&p!==D.body&&p!==H;p=p.parentElement){var c=getComputedStyle(p);if(/fixed|absolute/.test(c.position)||/auto|scroll/.test(c.overflowY)||c.overflowY==='hidden'&&p.scrollHeight>p.clientHeight+1)return false}return getComputedStyle(e).position!=='fixed'}
+ function css(){if(st)return;st=D.createElement('style');st.textContent='@media screen{html:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) body .hj-ftm{margin-top:var(--hj-ftm)!important}html:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6) body .hj-ftp{padding-bottom:var(--hj-ftp)!important}body .hj-ftt{translate:0 var(--hj-ftt)}}';D.head.appendChild(st)}
+ /* 화면을 꽉 채운 시작 화면(가운데 맞춤) 안의 꼬리말: 짜임은 그대로 두고 보이는 자리만 아래로 */
+ function slide(F){if(getComputedStyle(F).position==='fixed')return;var S=null;for(var p=F.parentElement;p&&p!==D.body;p=p.parentElement){var c=getComputedStyle(p);if(/fixed|absolute/.test(c.position)||/auto|scroll|hidden/.test(c.overflowY)){S=p;break}}
+  if(!S)return;var t0=F._t||0,r=F.getBoundingClientRect(),s=S.getBoundingClientRect(),g=Math.floor(s.bottom-(r.bottom-t0)-24);
+  if(S.scrollHeight>S.clientHeight+1&&!t0||s.bottom<innerHeight-40||s.bottom>innerHeight+2||r.top<s.top)g=0;if(g<16)g=0;
+  if(Math.abs(g-t0)>1){css();F._t=g;F.classList.toggle('hj-ftt',g>0);F.style.setProperty('--hj-ftt',g+'px')}}
+ function run(){busy=0;if(window.matchMedia&&matchMedia('print').matches)return;
+  var F=[].slice.call(D.querySelectorAll('.hjfoot,body>footer,main>footer,.wrap>footer')).filter(vis).pop();
+  if(!F)return;if(!free(F))return slide(F);if(getComputedStyle(D.body).overflowY==='hidden')return;
+  css();
+  var m0=F._m||0,p0=F._p||0,h=innerHeight,cs=getComputedStyle(F),bm=(parseFloat(cs.marginTop)||0)-m0,bp=(parseFloat(cs.paddingBottom)||0)-p0,top=H.scrollTop||D.body.scrollTop||0;
+  function setP(v){F._p=v;F.classList.toggle('hj-ftp',v>0);if(v)F.style.setProperty('--hj-ftp',(bp+v)+'px')}
+  function setM(v){F._m=v;F.classList.toggle('hj-ftm',v>0);if(v)F.style.setProperty('--hj-ftm',(bm+v)+'px')}
+  /* ① 학생 부르기 단추 자리 */
+  var w=D.getElementById('hj-call'),p=0;
+  if(w&&w.offsetWidth){var x=12+w.offsetWidth+8,low=0,g=D.createRange();
+   F.querySelectorAll('p,a,button,span').forEach(function(e){if(!e.offsetParent)return;g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(r){if(r.width>1&&r.left<x)low=Math.max(low,r.bottom)})});
+   if(low){var d=F.getBoundingClientRect().bottom-p0-low;p=Math.max(0,Math.ceil(12+w.offsetHeight+8-d))}}
+  if(Math.abs(p-p0)>1)setP(p);
+  /* ② 남는 높이만큼 아래로 */
+  var end=F.getBoundingClientRect().bottom;for(var n=F.nextElementSibling;n;n=n.nextElementSibling)if(vis(n)&&!/fixed|absolute/.test(getComputedStyle(n).position))end=Math.max(end,n.getBoundingClientRect().bottom);
+  var gap=Math.floor(h-(end+top-m0)-16),m=gap>16?gap:0;
+  if(!m){if(m0)setM(0);return}
+  var b0=F.getBoundingClientRect().bottom;setM(m);
+  var o=H.scrollHeight-h;if(o>0)setM(Math.max(0,m-o));   /* 꼬리말 아래 여백 때문에 스크롤이 생기면 그만큼 줄임 */
+  if(!m0&&F._m&&F.getBoundingClientRect().bottom<=b0)setM(0)}   /* 띄워도 안 내려가는 짜임이면 그대로 */
+ function q(){if(!busy){busy=1;requestAnimationFrame(run)}}
+ window.__hjFt=q;
+ function go(){run();if(window.ResizeObserver)new ResizeObserver(q).observe(D.body);addEventListener('resize',q);addEventListener('load',q);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(q)}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
+
 /* 선생님 로고(2026-12-25): 화면은 위 막대의 '홈' 앞에 작게, 인쇄는 종이 아래 여백에 6.5mm.
    _build/logo/logo.py가 data:image/webp;base64,UklGRj4QAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSDkEAAABoG3btmm76nOOFdvJOSn5CNu27fzItW3bNmLbvrZ942SNMfrDwT57rfkBETEBqHYQAYDuQ5Ze88z6Q9/8/vffv397eP0z1y4b2gMARAJKLRFAz4nXfvrNOVZ89tt110/uBSBKaYJEoOeyV79jXVM1dyfd3VSNdb9/bUUvIEoohQAY8cgPJE3VnBW7qRrJnx4bCUCKJwGtFqy/SlpurKLnRuYbF7VCkGIFAebtIanOqruS3LsQkFAgAQZ/TKo6C+mq5KdDASmMoOPdl2jKAqvx0r2dIcWIAZNPkcqCK3lmKkIsgKDZzcbcWXjP6be1gFRN0P09mrKU6vyoBlKlDP0/Y+4sa84vByGrimDc78xZ4px/TkJWBcHsC1SWWnlpHqTJMsy6QGPJjRfnIWsiwfizVJbeeGEKpEkEff+kMoHKfwZAmiCi12dUJlH5VW/EioK0+JDKRCrXtZRQieAG5kxmztsgFURMuKpMqOZTEBsVQsfPaCkxftk1xMYI7qYyqcoHII2IGHRZPS2uV4dDGiHraEyscXMWGxDMpTG5yoWQekJsuYeaov2tY6gjmEtlgpWLIHWibErVNokAIoZfMSbZro6C1HmUmiblk4gI6PEzPU3O33ohZFhGY6KNqyESXvU8Vbm/GSJ6/EBPlfPnXsAkNybbOA24lpou5Y3AurRtCt2/paXL+X3NkLP0lF0YvpTOhBtXXUNNmfKmZ1L34npayoxbDtNT5jzxTep++j11f//DxJ/9O3m/01Pm/Pvb1P10OHUnNtBSZtzyLDVlypeuTd1Ny+gpM64cco6eLueFET2+paXsh1qsp6ZLuSXgurTdBEx2S5dxOtDzR3qqnL/UQMJrnqcq59sxZlhOS5VxDSSg5y/0NDl/r0FAxGPUNCmfRgQEI69YmuzqWAiAIFuoKVJuzyIACBakagmkToit9lLTo36wdQx1IJifJC6BoP4oG2mpUW7NIhoUDL2inhbXq6MgDUFwHzUtyocgaGQMnb+gpcT8624hNgYRk3NNido0CBovuIV5OnLeCUGFQVp+Qk2FcmMrCZUgovZLahqU3/RBROWCAf9QU6D8dxAETSmYfIFWPuPF6cjQtBnmXaSVzXh5ITI0tWDeJWq5lJcXQ9D0GSb9xbxMOf+dhgzVzDDoS+blyfnNEGSorqD2I5qWw4zr+kBQbUGLO5y5F89z8u5WEFQ/Bkz7jNSiGfn5TISIQgq63HeZpkVS45UHukECCirAiPWkqhfDVclNowBBcYMgLN5Hunr1XJ3cvzRCIgotAa2XbFHScq+G50batmVtEASFFyCMefIXkqZqXpmbqpL87elxERCUMUgAale/+RPrmqq5O0l3UzXW/enttb2BIAFllQigZtpNG787z4rPf7/55hm9AURBqYNEAKgZsfLGF7ec+PHvs2f//unElpduWjWiFgCiBFQbAFZQOCDeCwAAUC4AnQEqYABgAD5pJo9FpCIhGqwGAEAGhLMAX5e7aiZPls7msde2l6R9ud5m/OM9IH+j84DrdfQA8un2WP8HgAH0AfFTxD7RvNnx7+4vcjkxdK+aX1Zfa+cHfH8gtQL17vLoA/rJxF/X32AP1e4rXyb2Bv59/dv+1/gPZdz4Pn/+n/9vuD/zr+xf9Xsdfud7NH7SOJWHK3f7yOqM/erqTLie/t7PsTwHtY8Ubg/s+fBozvIlnRoi16gpTVp8iYzyPCJQoHt835l+PdJo2hzDSfgGkPEanwfT3YCCPnt7d1Pv400VsBiPP9w8YkYS7CyPUmBl/vC0s4MedDn/OUqrFGcsoYA2OdDcChV/MiXK2u40ulV4Xy7dd4v6GLCuyjobLorbvcErhFwQyGOF7pRBwfdkNje7A2kXGPjrxpK4MoyrtVKoGZ9Lr4ROg/M+y9rBKSh4Yxoo3g0Hj/+q8FhcxlHbOOPuFkMornz3Dw1o5FGVTy/m+HEk3MnfMAD+9HiQ/4cVt+Va0nROZUb+fa6iNP6WQA+eo2LCqx5FAsZAGtkRJjTjeLbnGcR7Rrfub5/DzqIyJTV/BuaOYjOcpFpmerHt8NRcFFp7VS75GaBkuXqO1GzfFfvHYiY7lTZcPF7C0dcawZ5oPkToSg5tjTWOrEGDySp7Yca7ESDSXnVxxIrfM6X3h4FK4UDFhiTODUUAGszWYGLmLVKx/CRA3spgswH9+mION883gZJZtQ7/szENQbRoWLzuao0aysXXdL27ZFCtkErU0inCMPPyQSHZvkX/+iW0h4tfXUaPelAi/IH+MN7bB1zBkmFscKEFkEdDW18nqB9LGeM+nS/TNuf2uCYFnrDd8FYZ1h+Xu2sovJIdbriVUy0HztuK304/9mwmjgYWD6bqk/OS1OGn2yCoDJ3Hmwll3K0AoIFwEa0IFBOSzBoETohSmr3RGw0HzvF0TuwCKK86PUUG/Y5Pj3+kODY2SbFJOfteJwvMhQ6rmGUDu3OyuwOXHkAgzEwST8eq7gwzR2UmeWGJ6fBS9LNz1aFTBIMOnWePxcpkxNLybflxboMwimUPxvL28zEsm8y8P6xVy1AF/ur4J8TzzMXziINz87tjEdBd3HPVzcEqWY5AFiD0Pz6UiVOTaiRn5YVit7DcHFgyGWPE9cqHV3OT/d78Oyc3sVAUlS7LA45kGVHxGGsfQmnUN+OWVJsDCMlEE/+1fabEsIvnR/cpJQpnb4wSaZU1VrV/6/4yfn1qH8Mr1mCe98ajyVnf3USco0kMaBrxU5SfgGLuwaDKGD3FApyMtHwJVI+9lv5GYJmqpPyrYYvffjcI+pt6M+eYY7R2mt08ba4Y6AVRAH6setk7OzYDKWBjW+6KPksms2VyGGQMs8VVbJD2g9jKBYckV+uwtMeuVhwXDFtdJOZg314/NBwjQWyeTz1d161ZdSdzfcaEBxrW8QkFdHqUH7OGT9SdUCwzQc/CPiGpfKS/vIPa0H3hUf8n23cMJTvauU4gfBB9QEymk4v4Pij0pqYweIb2cHaO24DqfIAZOY/4NU0AAU2tTdZPEinn6+DZMcA712RG43hklySUDTsXjvz2y4JsRC0QQRJOPtlpprzM31+QwPjwIsej3erAGNMW8jDZNSoe6hNycLE3PiMr/MBHDjRv3LNL63dHJdag3voAYgbOhemuRBCSuyAR7CDn/orPB9JkhJp7bwX+qebXlwvQP7uk6Y2TC/3Zff1QiI/Q63HICVzk+zdz2Jn3O19cc7CW6YBFdH+Q6w6rFLNrpvFm6G4UmEyT5+SvOGr4/perEgJWSu+Opul+e1c2NCa3AYXMN4nKccq1rurb03s9uSRtErNZnGT+l7T+agPaIwe/yaJq3A6vNXSGbqAO8x70weT3xNXxPwOeMKSq3YItsP5aEVdgLeL4pNcFp3znErNgUy9a2BnffFon2zIbYHxTJm+VGccwpYFyLcnDPS+//H+b8KAznYY11KoeyRL51VdZS6WtiJkb+9t4XYZ6b/MFVfIPXq2WGs8lz9g3RRAlyMeWBIo+fzuiGH7scXGkynhFEcb41P7jwqc6czN06cBNx7nIxF9f6IiGCX14CFQe7Qn1RmbLiUNFNrkv8seqU0LG/TqFKf97HSLbMRl+bLEuiJzM80FwH56kNQTsY0rjTSvlSgdyIjJ17snv6e9VroNOKZhSO6fGMe5KPB3YVi8WryihAibz7cXPh5PmoUEGRBf8PeF+dXqvYg0J4afpqjWctW/KMVKOZ8r4ea/8O//LFhsXx17tBNXHF7QGGJuogbwHMeDLTHSmat0HorkOGqrtskPc2G1y6VQYInMe2Ij+FF+ZTMaqKvoz8RAyhQ7cpLuX8NSTJMcZLnWtrwjDXzk38jH2GvIXMBN4KnpHJHtnYJiAZ/bGSAPZHVIVYqvCXiGv59RoKSU6/rgCzUWqbQAam5NOk037YqJBsj4x+ueIUNEE2tnvvi806i7I/V+93UaRtf5lAuhlN/cG2OfERgRJduZiF+NjA4Yt3Hxr6vpUeqxD8NGBIft7hmIVxVFBWor/8x3KTQsQI4kbhparmDS/Z/YCvIeJRVnhuuIoKHK8Hp2ZqzSFZM5jquBdWGmKS8hnQJE6eK9Je9h+RmlUn3nuul48Pxhl94ywsJ12mW6lmn9LpHJL42Qebg0q3yyEGpFwUeenwx2PImHWQRMVI36PPZZhWq3CVtZwnkauBy4K8wU//gQCvUFtwVe7ainpfG+P2NxIzT5Nmy43x4iwKuraJPJPFeWBI+DmzV27oV10z4snjQHk6bRA0rQR3DPBx9bY/Oqxe/SbLpldrmMcGOQdSGFc3/K2SM+K/O1L/BQweDjcERWpl/D/skF+G9OuXJ5Y9xaOJ3VMZeZhGJUKXhEpHw549e06GCKXJykywDKmc1HLYcL5evMyBlVyjt4cuI0NK8MGnJL85lvgTIdxS8jehqeUD3w2ct7PNP3XRNEE8VF5b8kyV+at4coKNPQ9+VBSe5L0eqJ1i0TDBuZWNo4wQkq5Fokvdse6O7VFX86lnvhPYlLRuC1EihoO8Q12R35hhzBmev3pHBR45C5DUDl0hC6w1NelzJO5c+jpXmUYoi7e6aHaaJ/QnRSNH6sAUpOYE7v+PGzZmB1aZSgHhD2HeYOGrP2OMpAVvgnwng9zZPIIT0k997sTGLQ+ElsaNokS+S/Vn/jn5maMECRzcGJ+qr1dFPwRyYgVXFiPiUCAMAkNgTi+r/Il8Ew7nmH+3867K8DxPszIa6GPvHOhHcvoJoM8Zo8/lztPDvucLHjySMSIbZ1HqLSRwLIRvFYgQoVde9zaUT6zEXJn7wK9HhA1HYMnvPuLyHxdu0zfCwYbNSdesvkstfj5tiluFT1BkE/xlXJVbmpXCPPzGKEJUOCSLeADknbhP2ep5b3z5VJ88J2P19gaHK90V0UANiET4FQfcLw7cqBDL713cN4zzkazw/um63JoHKSwynAmrWv09NJS6y/0dXP15Yukwbmfhn9FR1XFkT/NyAfGiqgDHeoKDYmCq+sxLpV2o5imdPMlD+DKxZAk/+q/B3wjJWJC/zi+7bV1/9oT2IhFHQsYZzqN3f4M2XrFbukXJn2yLt1Fv1VzxoV7dl/2EvQD5cGqmjmp8z0Oe2veyIq7E4IknXcv9KscxtfzW4f3IZEzbaVziu0jgkWe8em5LMgA/LrbE5488C0NV7EflM2nV/+poSbCY8dZO/LvNANSAWhErLMVYt/PLSx6qOqO3e+1v6sSH6NzO8vDsBJQyf0IujTEpfL2qpfuAfjlYXFMODZ1qxJYeY+W1jzce7YH2xVd7UQRPbCu6Q+79GNkQ0e14xXB0CdpDeT08GYwBtHRaMtYB+/BaW/VmVE5zzvXbCc7T6XRuPQyZXMXhue470k3vHph8A9W/67t9p7An0dcCmqZI4j4hNfwzI/2b7b2q88jrbU/KoW88HrfJnNMolV40m6JZZ4vaRECrFk8eyGVOg3oayuq5FuIoONJvpmI8lv+H8b7w6s1hw/kD4G5++uQzg1x+fiAAAA=·c를 채움. MODE: 'c' 덮개를 입힌 수업 자료, 's' 자체 디자인 쪽. 설명은 CLAUDE.md '선생님 로고' */
 (function(){
@@ -3993,4 +4031,39 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* '만든 사람' 줄이 없는 쪽: 목록으로 가는 단추 안에 */
   setTimeout(function(){if(D.querySelector('img.hj-lgt'))return;var A=[].filter.call(D.querySelectorAll('a[href$="index.html"]'),function(a){return a.offsetWidth>30})[0];if(A){A.insertBefore(im('hj-lgt'),A.firstChild);mo.disconnect()}},2500)}
 })();
-</script><!--/hj-cicons--></body></html>
+</script><!--/hj-cicons--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
+(function(){
+ var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
+ function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
+ function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
+ function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
+ function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
+ function set(e,p,v){e.style.setProperty(p,v,'important')}
+ function keep(){
+  if(D.hidden||matchMedia('print').matches)return;
+  if(css&&!css.isConnected)D.head.appendChild(css);
+  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
+  L=L.filter(function(r){var e=r.e,p=r.p;
+   if(!p.isConnected)return false;
+   if(!e.isConnected||e.parentNode!==p){
+    if(e.isConnected||p.querySelector(Q))return false;
+    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
+    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
+    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
+   if(!vis(p)&&!own(e))return true;
+   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
+   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
+   if(vis(e))return true;
+   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
+   if(!own(e)&&r.k!==key(e))return true;
+   r.f=(r.f||0)+1;e.hidden=false;
+   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
+   set(e,'visibility','visible');set(e,'opacity','1');
+   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
+   return true});
+  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
+   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
+   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
+ var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
+ setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
+})();</script><!--/hj-keep--></body></html>

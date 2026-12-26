@@ -44,14 +44,30 @@
     return s + '</svg>';
   }
   function draw() {
-    var h = '<p class="mr-goal">' + goal() + '</p><div class="mr-wrap" style="--w:' + W + ';--h:' + H + '"><div class="mr-board" role="grid" aria-label="모눈 판">';
+    var h = '<p class="mr-goal">' + goal() + '</p><div class="mr-view"><div class="mr-zoom" hidden><button type="button" class="mr-zb" data-z="big"></button><button type="button" class="mr-zb" data-z="side"></button></div><div class="mr-wrap" style="--w:' + W + ';--h:' + H + '"><div class="mr-board" role="grid" aria-label="모눈 판">';
     for (var i = 0; i < W * H; i++) h += '<button type="button" class="mr-c' + (giv(i) ? ' mr-g' : '') + '" data-i="' + i + '" tabindex="-1"></button>';
-    h += '</div>' + overlay() + '</div>'
+    h += '</div>' + overlay() + '</div></div>'
       + '<div class="mr-bar"><span class="mr-cnt">칠할 칸 <b id="mrLeft">0</b>개 남음</span><span class="mr-cnt">고친 칸 <b id="mrFix">0</b>개</span>'
       + '<span class="mr-keys"><span class="mr-key"><i class="mr-k mr-kg"></i>처음 그림</span><span class="mr-key"><i class="mr-k mr-ka"></i>칠하는 곳</span></span></div>'
       + '<p class="mr-tip">칸을 눌러 칠하고, 다시 누르면 지워요. 눌러서 끌면 여러 칸을 한꺼번에 칠해요. 키보드: 방향키로 옮기고 Space·Enter로 칠해요.</p>';
     host.innerHTML = h; show();
   }
+  /* 휴대폰: 판 전체를 보이면 한 칸이 43px보다 작을 때 '칸 크게'(46px, 넘치는 쪽은 단추로 왼쪽·오른쪽을 바꿔 봄) */
+  var big = false, side = 1; try { big = localStorage.getItem('hj-mirror-big') === '1' } catch (e) {}
+  function size() {
+    var v = host && host.querySelector('.mr-view'); if (!v) return;
+    var w = v.querySelector('.mr-wrap'), z = v.querySelector('.mr-zoom'), room = v.clientWidth, small = window.innerWidth <= 640 && room / W < 43, on = small && big, over = on ? Math.max(0, W * 46 - room) : 0;
+    z.hidden = !small; v.classList.toggle('mr-big', on);
+    w.style.width = on ? W * 46 + 'px' : ''; w.style.marginLeft = on ? (over ? -side * over : (room - W * 46) / 2) + 'px' : '';
+    z.children[0].textContent = on ? '전체 보기' : '칸 크게'; z.children[1].hidden = !over; z.children[1].textContent = side ? '◀ 왼쪽 보기' : '오른쪽 보기 ▶';
+  }
+  function zoom(e) {
+    var b = e.target.closest('.mr-zb'); if (!b) return;
+    if (b.dataset.z === 'big') { big = !big; side = 1; try { localStorage.setItem('hj-mirror-big', big ? '1' : '0') } catch (x) {} } else side = side ? 0 : 1;
+    size();
+  }
+  function see(i) { var c = i % W; if (host.querySelector('.mr-big')) { var n = Math.floor(host.querySelector('.mr-view').clientWidth / 46); if (c < W - n) side = 0; else if (c >= n) side = 1; size() } }   // 힌트 칸이 보이는 쪽으로
+  window.addEventListener('resize', size);
   function show() {
     var els = host.querySelectorAll('.mr-c'), left = 0;
     for (var i = 0; i < els.length; i++) {
@@ -128,7 +144,8 @@
       p.a.forEach(function (row) { for (var k = 0; k < row.length; k++) { ans.push(row[k] === '#'); paint.push(false) } });
       fixes = 0; solved = false; mark = {}; warned = false; drag = null;
       cur = 0; for (var i = 0; i < W * H; i++) if (!giv(i)) { cur = i; break }
-      draw();
+      side = 1; draw(); size();
+      host.querySelector('.mr-zoom').addEventListener('click', zoom);
       var b = host.querySelector('.mr-board');
       b.addEventListener('pointerdown', down); b.addEventListener('pointermove', move);
     },
@@ -136,9 +153,9 @@
       if (solved || auto) return false;
       mark = {};
       var bad = wrong();
-      if (bad.length) { bad.sort(function (a, b) { return dist(a) - dist(b) }); mark[bad[0]] = 'bad'; show(); ctx.msg('💡 빨간 테두리 칸은 칠하지 않아야 해요. 눌러서 지워 보세요.'); return true }
+      if (bad.length) { bad.sort(function (a, b) { return dist(a) - dist(b) }); mark[bad[0]] = 'bad'; see(bad[0]); show(); ctx.msg('💡 빨간 테두리 칸은 칠하지 않아야 해요. 눌러서 지워 보세요.'); return true }
       var m = missing(); if (!m.length) return false;
-      mark[m[0]] = 'hint'; mark[src(m[0])] = 'src'; show();
+      mark[m[0]] = 'hint'; mark[src(m[0])] = 'src'; see(m[0]); show();
       ctx.msg('💡 반짝이는 칸을 칠해야 해요. 점선 칸과 짝이에요 — ' + (T === 'r' || T === 'p' ? (HARD() ? '대칭의 중심' : '가운데 점') + '에서 떨어진 거리' : nameLine() + '에서 떨어진 칸 수') + '를 견주어 보세요.');
       return true;
     },
