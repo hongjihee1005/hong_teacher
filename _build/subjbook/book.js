@@ -61,7 +61,7 @@ const word=(p,x,y,w,h,max,g)=>{const f=fill();if(!p||f>2)return lines(x+1,y,w-2,
 /* ---- 그림 : 색칠용은 색이 달라지는 곳만 선으로(교실 포스터와 같은 방법) ---- */
 let pid=0,jobs=[];const RAW=new Map(),LINE=new Map();
 /* 빈칸 활동에서는 그림 속 글자에 답이 있으면 네모로 가림 */
-const hide=(s,w)=>/[가-힣]|[A-Za-z]{3}/.test(w)?s.replace(/(<text[^>]*>)([^<]*)(?=<\/text>)/g,(m,a,t)=>a+(w.length>1?t.split(w).join('□'.repeat(w.replace(/ /g,'').length)):t.trim()===w?'□':t)):s;
+const hide=(s,w)=>/^\d[\d.]+°?$/.test(w)?s.replace(/(<text[^>]*>)([^<]*)(?=<\/text>)/g,(m,a,t)=>a+t.replace(new RegExp('(?<![\\d.])'+w.replace('.','\\.')+'(?![\\d.])','g'),'□'.repeat(w.length))):/[가-힣]|[A-Za-z]{3}/.test(w)?s.replace(/(<text[^>]*>)([^<]*)(?=<\/text>)/g,(m,a,t)=>a+(w.length>1?t.split(w).join('□'.repeat(w.replace(/ /g,'').length)):t.trim()===w?'□':t)):s;
 const raw=(k,a,w)=>{if(!RAW.has(k)){CCART.flat=P.bw?1:0;const s=CCART.svg(a.replace(/^classroom(?=;.*\bboard:)/,'classroomb'),{}).replace(/^<svg[^>]*>|<\/svg>$/g,'');RAW.set(k,w?hide(s,w):s)}return RAW.get(k)};
 function pic(p,x,y,w,r=3,clip=''){const h=w*9/16,id='bk'+(++pid),lk=CCART.lookOf(p.id,p.i),h1=fill()===1&&p.w?p.w:'',k=(p.bg?'bg|':'')+(P.bw?'f':'')+lk+'|'+h1+'|'+p.a;CCART.look=lk;CCART.calm=p.bg?1:0;let s=raw(k,p.a,h1);CCART.calm=0;if(p.bg)s=s.replace(/<circle[^>]*fill="(#F3E3B4|#E9B95A|#EBC25C)"[^>]*>/g,'');if(P.bw){const l=LINE.get(k);if(!l)jobs.push([k,s]);s=l?`<image href="${l.u}" width="480" height="270"/><g fill="#111">${l.t}</g>`:''}
  return`<clipPath id="${id}">${clip||R(x,y,w,h,r,'#000')}</clipPath><g clip-path="url(#${id})"><svg x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice">${s}</svg></g>${P.bw&&!clip?R(x,y,w,h,r,'none','stroke="#8290A3" stroke-width=".3"'):''}`}
