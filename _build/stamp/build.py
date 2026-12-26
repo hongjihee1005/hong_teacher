@@ -28,11 +28,14 @@ FOOT = rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는
                                    '도장 그림을 만들 때 쓰는 프롬프트 + 이미지 파일 제작 도구입니다.')
 # 수업 자료 덮개는 보통 연락처 줄을 숨기지만, 이 도구는 보이게(선생님 요청 2026-10-09)
 SHOW_CONTACT = '<style id="stamp-contact">html body:not(.mix) .creditbar .hj-contact{display:flex!important}</style>'
+# 따로 쓰는 판의 저작권 한 줄(2026-12-26 선생님 요청). 자료실 판은 덮개(foot.js)가 '만든 사람' 줄 끝에 링크를 붙임
+CR = ('<p style="font-size:14px;margin:8px 0 0">&copy; 초등교사 홍지희. 수업에는 자유롭게 쓰실 수 있습니다. 허락 없이 고쳐서 나누거나, 다른 곳에 올리거나, 파는 것은 안 됩니다. '
+      '<a href="https://hongjihee1005.github.io/hong_teacher/copyright.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;white-space:nowrap">저작권 안내</a></p>')
 hong = (SRC.replace('<!--HJ-HEAD-->', rd(OG / 'head_snip.html') + CREDIT_CSS)
            .replace('<!--HJ-FOOT-->', '<div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a>' + FOOT + '</div>' + SHOW_CONTACT)
            .replace('<!--HJ-HOME-->', rd(OG / 'home.html').replace('{HOME}', '../../index.html') + TOLIST))
 alone = (SRC.replace('<!--HJ-HEAD-->', rd(OG / 'head_snip.html') + CREDIT_CSS)
-            .replace('<!--HJ-FOOT-->', '<div class="creditbar">' + FOOT + '</div>')
+            .replace('<!--HJ-FOOT-->', '<div class="creditbar">' + FOOT.replace('</footer>', CR + '</footer>') + '</div>')
             .replace('<!--HJ-HOME-->\n', ''))
 # --- 따로 쓰는 판: 검색(구글·네이버)·공유(카카오톡·밴드) 정보 (2026-10-09)
 SITE = 'https://hongjihee1005.github.io/stamp-maker/'

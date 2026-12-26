@@ -7,3 +7,7 @@
 **이 저장소의 파일은 직접 고치지 마세요.** 원본은 `hongjihee1005/hong_teacher`의 `_build/strategy/`(`kids.py`)이고, `.github/workflows/sync.yml`(원본에서 가져오기)이 한 시간마다 `_build/strategy/standalone/`을 가져와 맞춥니다.
 
 출처: Project Zero, Harvard Graduate School of Education — PZ Thinking Routine Toolbox (https://pz.harvard.edu/thinking-routines). 원문 자료는 CC BY-NC-ND 4.0이라 번역해 싣지 않고, 생각을 바탕으로 새로 쓴 글입니다.
+
+## 저작권
+
+© 초등교사 홍지희. 수업에는 자유롭게 쓰실 수 있습니다. 허락 없이 고쳐서 나누거나, 다른 곳에 올리거나, 파는 것은 안 됩니다. 자세한 글: https://hongjihee1005.github.io/thinking-tools/copyright.html
