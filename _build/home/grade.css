@@ -52,3 +52,7 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .gr .gr-h h2{font-size:calc(clamp(
 
 @media(max-width:900px){.gr-x{line-height:1.4}.gr-x a{padding:8px 0}.gr-x i{padding-top:9px;line-height:1.4}.gr-u a{padding:7px 0}.gr-t a{padding:6px 0}}
 @media(max-width:560px){.gr-x i{padding-top:0;margin-bottom:0}}
+/* 큰 화면: 위 막대와 왼쪽·오른쪽 줄을 맞추고, 학년 글자와 학기 밑줄이 잘리지 않게(벽 그림이 덮던 것) */
+@media(min-width:1180px){.gr{--px:calc(50vw - min(1600px,max(1180px,90vw)) / 2 + clamp(16px,3vw,40px))}}
+.gr-top{position:relative;z-index:1;padding-bottom:clamp(8px,1vw,20px)}.gr .gr-no{height:auto;line-height:1}.gr .gr-l{padding-bottom:6px}.gr-row::before{max-height:none}
+.gr-v a{position:relative;padding-right:38px}.gr-v a::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;border:solid currentColor;border-width:2.4px 2.4px 0 0;transform:translateY(-50%) rotate(45deg)}
