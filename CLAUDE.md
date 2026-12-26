@@ -1707,7 +1707,7 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 - **도구 쪽은 위 막대 하나:** 업무로 · 이름 · 그 도구의 단계나 탭 · '다른 도구'(그림판 펼침). 도구마다 색이 다름. **왼쪽에 단추를 늘어놓는 목록, 쪽마다 다른 남색 머리로 되돌리지 말 것**(왼쪽 목록은 만들어 보였다가 선생님이 '메뉴 버튼이 마음에 안 든다'고 하심).
 - **개인 방 `work/private/index.html`:** 비밀번호가 같던 개인 업무방·개인 자료방을 탭 둘(업무 · 자료 `#lib`, 자료 찾기)로 합침. 업무는 `_build/private/build.py`의 `ROOMS`, 자료는 `_build/library/build.py`의 `TOP`·`GROUPS`에 한 줄 더하고 `python3 _build/private/build.py`. `work/library/`·`work/curriculum/`·`work/changche/`는 새 자리로 넘기는 안내 쪽(지우지 말 것) — `_build/curriculum`·`_build/changche_work` 빌드는 없앰.
 - 원본 `_build/work/`: `shell.py`(막대·그림판·옛 주소, `TOOLS`) · `art.py`(도구 그림과 색 `C`) · `shell.css` · `base.css`(감염병·연수·개인 방 바탕) · `today.css`(업무 첫 화면, `_build/class/build.py`가 넣음). 반편성·예산은 HTML이 원본이고 `python3 _build/work/shell.py`가 틀만 다시 넣음(쪽의 `<!--slot-->` 조각이 막대 가운데로 감). 모두 공통 덮개를 입히지 않음(`hj-notheme`). 도구를 더하면 `shell.py`·`art.py`·`apply_theme.py`의 `WORK`·`index.html` 업무 판에 넣을 것.
-- 아래 업무 도구별 설명 가운데 화면·덮개·자리(`.wk-tools`, 남색 머리, 카드 자리) 이야기는 예전 것이고, 하는 일·자료·기록 설명은 그대로 맞음. 반편성·예산의 claude.ai 아티팩트는 예전 화면 그대로임.
+- 아래 업무 도구별 설명 가운데 화면·덮개·자리(`.wk-tools`, 남색 머리, 카드 자리) 이야기는 예전 것이고, 하는 일·자료·기록 설명은 그대로 맞음. 반편성·예산의 claude.ai 아티팩트도 같은 화면(2026-12-26) — 두 쪽을 고치면 `python3 -B _build/work/artifact.py <폴더>`로 만들어 index.html만 다시 올릴 것(저절로 바뀌지 않음).
 
 ### 업무 › 반편성 도우미 (`work/class-assign/`, 2026-12-11)
 
