@@ -65,6 +65,26 @@ def check(sets):
     return errs
 
 
+def fonts(sets):
+    """첫 화면과 차시 머리에 쓰는 SUIT(play3d/fonts, SIL OFL) — 쓰는 글자만. 글꼴 도구가 없으면 있던 것을 그대로"""
+    import base64, hashlib, io
+    old = rd(OUT) if OUT.exists() else ''
+    ch = ''.join(sorted(set(''.join(x['sub'] + ''.join(l['t'] + (l.get('g') or '') for l in x['lessons']) for x in sets) + rd(HERE / 'menu/menu.js') + rd(HERE / 'art/tools.js') + '영상학습지내려받기이어서하기수업안내학생용화면이전다음차시PPT0123456789')))
+    tag = hashlib.md5(ch.encode()).hexdigest()[:10]; m = re.search(r'/\*ccf:(\w+)\*/.*?/\*ccf\*/', old, re.S)
+    if m and m[1] == tag: return m[0]
+    try:
+        from fontTools import subset
+        import brotli  # noqa: F401
+    except ImportError: return m[0] if m else ''
+    css = ''
+    for f, w in (('su-m', 500), ('su-b', 700), ('su-h', 900)):
+        o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern']; o.notdef_outline = True
+        ft = subset.load_font(str(ROOT / f'_build/play3d/fonts/{f}.woff2'), o); ft['head'].modified = 3800000000; ft.recalcTimestamp = False
+        s = subset.Subsetter(o); s.populate(text=ch); s.subset(ft); b = io.BytesIO(); subset.save_font(ft, b, o)
+        css += f'@font-face{{font-family:CCS;font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format("woff2")}}'
+    return f'/*ccf:{tag}*/{css}/*ccf*/'
+
+
 def main():
     sets, at = merge.load()
     errs = check(sets)
@@ -108,7 +128,10 @@ def main():
     js = json.dumps({'sets': sets, 'at': at or ''}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     head = rd(OG / 'head_snip.html') + '<style>.cclg{width:34px;height:34px;object-fit:contain;flex:none}.top .back{color:#F6F1E8;text-decoration:none;padding:6px 4px;font-size:15px;white-space:nowrap}.hjfoot{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}.hjfoot p{margin:4px 0}.tabsTop{display:none}</style>'
     assert s.count('</head>') == 1
-    head += '<style id="cc-menu-css">' + rd(HERE / 'menu' / 'menu.css') + '</style>'
+    head += '<style id="cc-menu-css">' + fonts(sets) + rd(HERE / 'menu' / 'menu.css') + '</style>'
+    for k in ('TART', 'TD'):
+     tart = re.search(r'const ' + k + r'=\{(.*?)\};', rd(HERE / 'menu' / 'menu.js'), re.S)[1]
+     for u in re.findall(r"\['(\w+\.html)'", rd(HERE / 'art' / 'tools.js')): assert f"'{u}':" in tart, f'menu.js의 {k}에 {u}가 없음'
     s = s.replace('</head>', head + '</head>')
     a = '<header class="top"><div class="logo">홍</div>'
     assert s.count(a) == 1

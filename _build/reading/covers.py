@@ -7,6 +7,8 @@
   P     색 묶음: 이름 → (바탕, 밝은색, 강조색)
   BOOK  책 제목 → (그림, 색 묶음). 없는 책은 build.py check가 알려 줌
 """
+import re
+
 P = {
     '남색': ('#2B4470', '#F3E9D6', '#EBA93F'), '청록': ('#1F6E6A', '#E9F2E4', '#F2BC52'), '벽돌': ('#B14B3B', '#FBEADA', '#F4C464'),
     '겨자': ('#D39A2F', '#FFF7E4', '#7C3A2B'), '보라': ('#5A4B87', '#EFE8F6', '#F0A99C'), '하늘': ('#5A90B2', '#F3F8FA', '#F7CB5E'),
@@ -153,10 +155,32 @@ BOOK = {
 }
 
 
+# 표지에 적는 짧은 제목(온 제목은 책을 펼치면 나옴)
+SHORT = {
+    '떴다! 지식 탐험대 1 - 환경: 환경 용사, 지구를 살려라!': '떴다! 지식 탐험대 1 환경', '떴다! 지식 탐험대 2 - 식물: 식물에 숨어 있는 비밀을 찾아라!': '떴다! 지식 탐험대 2 식물',
+    '떴다! 지식 탐험대 3 - 화학: 유령을 만드는 화학 실험실': '떴다! 지식 탐험대 3 화학',
+}
+
+
+def wide(s):
+    """그림의 땅·선이 표지 양옆 끝까지 이어지게"""
+    s = re.sub(r'<rect x="6" y="6" width="66"[^>]*/>', '', s)   # 위쪽 하늘 띠는 제목 자리라 뺌
+    s = re.sub(r'<rect x="6" y="([\d.]+)" width="66"', r'<rect x="-40" y="\1" width="160"', s)
+    ext = ''
+    for m in re.finditer(r'd="M6 ([\d.]+)[^"]*?V100H6Z" fill="(\w)"', s):
+        yr = re.search(r'72 ([\d.]+)V100H6Z', m[0]) or re.search(r'[ q]15 0V100H6Z', m[0])
+        yr = yr[1] if yr and yr.groups() else m[1]
+        o = 0 if m[2] == 'K' else .6   # 불투명한 색은 조금 겹쳐 이음매가 안 보이게
+        ext += f'<path d="M-40 {m[1]}H{6 + o}V100H-40ZM{72 - o} {yr}H120V100H72Z" fill="{m[2]}"/>'
+    s = re.sub(r'd="M6 36H72M6 44H72M6 52H72M6 60H72M6 68H72"', 'd="M-40 36H120M-40 44H120M-40 52H120M-40 60H120M-40 68H120"', s)
+    return ext + s
+
+
 def cover(title):
-    """책 한 권의 표지 자리 그림(장식이라 화면 읽기에서는 건너뜀)"""
-    import re
+    """책 한 권의 표지 그림(제목은 HTML 글자로 위에 적음). 장식이라 화면 읽기에서는 건너뜀"""
     m, p = BOOK[title]; b, l, a = P[p]
-    s = re.sub(r'(fill|stroke)="([LABK])"', lambda x: f'{x[1]}="{ {"L": l, "A": a, "B": b, "K": "#000"}[x[2]] }"' + (f' {x[1]}-opacity=".17"' if x[2] == 'K' else ''), M[m])
-    return (f'<svg viewBox="0 0 72 100" aria-hidden="true" focusable="false"><rect width="72" height="100" fill="{b}"/>{s}'
-            '<rect width="6" height="100" fill="#000" fill-opacity=".16"/><rect x="6" width="1" height="100" fill="#fff" fill-opacity=".22"/></svg>')
+    s = re.sub(r'(fill|stroke)="([LABK])"', lambda x: f'{x[1]}="{ {"L": l, "A": a, "B": b, "K": "#000"}[x[2]] }"' + (f' {x[1]}-opacity=".17"' if x[2] == 'K' else ''), wide(M[m]))
+    return f'<svg viewBox="-7 12 92 88" aria-hidden="true" focusable="false">{s}</svg>'
+
+
+def colors(title): return P[BOOK[title][1]]

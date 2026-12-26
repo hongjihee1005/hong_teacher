@@ -3,6 +3,8 @@
 import pathlib,sys
 H=pathlib.Path(__file__).resolve().parent; R=H.parents[1]
 sys.path.insert(0,str(R/'_build/theme')); import apply_theme as T
+P_={'back':'M15 5l-7 7 7 7','down':'M6 9l6 6 6-6','full':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}
+I=lambda n:f'<svg class="rm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="{P_[n]}"/></svg>'
 s=(H/'shell.html').read_text(encoding='utf-8')
 # 메뉴 쪽과 같은 틀(2026-10-29): 위 머리 막대 · 남색 제목 띠 · 남색 꼬리말 — 모양은 theme.css의 '정돈된 사이트 틀'에서 그대로 가져옴
 css=(R/'_build/theme/theme.css').read_text(encoding='utf-8')
@@ -25,7 +27,16 @@ miss=[k for k in need if k not in PP]
 if miss: sys.exit('icons.js에 없는 아이콘: '+' '.join(miss))
 HJP='window.HJ_P='+json.dumps({k:PP[k] for k in sorted(set(need))},ensure_ascii=False)+';\n'
 s=s.replace('/*QRLIB*/',(H/'qr.min.js').read_text(encoding='utf-8')).replace('/*APPJS*/',HJP+(R/'_build/mark3d/flat.js').read_text(encoding='utf-8')+appjs)
-(R/'class').mkdir(exist_ok=True); (R/'class'/'index.html').write_text(s,encoding='utf-8'); print('class/index.html',len(s.encode()),'bytes')
+# 창(도구 화면) 위 막대: 교실로 돌아가기 · 도구 이름 · 다른 도구(그림판) — 두 쪽이 함께 씀
+i=s.index(' <div class="wbar">'); j=s.index(' <div class="wbody"',i)
+s=s[:i]+' <div class="wbar"><button class="btn" id="wx" type="button">'+I('back')+'<span>돌아가기</span></button><h2 id="wt"></h2><details class="rm-more" id="wmore"><summary>다른 도구'+I('down')+'</summary><div id="wmoreP"></div></details><span class="sp"></span><span class="wclock" id="wclk"></span><button class="btn" id="wfs" type="button" aria-label="전체 화면">'+I('full')+'</button></div>\n'+s[j:]
+s=s.replace('</head>','<style id="rm-css">'+(H/'room.css').read_text(encoding='utf-8')+'</style></head>',1)
+# 우리 반 교실 첫 화면(2026-12-26 재디자인): 칠판 + 교탁. 업무 쪽은 예전 뼈대(s)에서 만듦
+c=s; i=c.index(T.topbar('class/index.html')); j=c.index('<div id="groups"></div>',i)
+c=c[:i]+(H/'room.html').read_text(encoding='utf-8').replace('{back}',I('back')).replace('{full}',I('full'))+c[j:]
+c=c.replace(T.footbrand(),'',1).replace('<body class="mix">','<body class="mix rm">',1)
+assert 'id="rmL"' in c and 'id="wmore"' in c
+(R/'class').mkdir(exist_ok=True); (R/'class'/'index.html').write_text(c,encoding='utf-8'); print('class/index.html',len(s.encode()),'bytes')
 # 업무 쪽(2026-12-02): 같은 화면·같은 기록을 body.pg-work로 — 오늘의 내 업무 · 학교 업무(app.js의 renderWorkDash)
 w=s.replace(T.topbar('class/index.html'),T.topbar('work/index.html'),1).replace('<body class="mix">','<body class="mix pg-work">',1)
 w=w.replace('<title>우리 반 교실</title>','<title>업무 · 우리 반 교실</title>',1)
