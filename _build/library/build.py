@@ -16,7 +16,7 @@ q = lambda s: html.escape(s, quote=True)
 TOP = [
     ('games', '🎮', '3D 게임 모음', '70가지 · 방탈출 31방까지, 1~6학년', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
     ('sci', '🧪', '과학 체험 모음', '45가지 · 탐구 실험관과 만들기 공방, 3~6학년', 'https://claude.ai/artifact/1Z3jNJwwUvGarqp77Bi4kB'),
-    ('lang', '✏️', '국어 한자 모음', '33가지 · 읽기, 쓰기, 받아쓰기, 속담, 한자, 타자, 1~6학년', 'https://claude.ai/artifact/9pQmSq1YkddvH3DHguhN3K'),
+    ('lang', '✏️', '국어 한자 모음', '35가지 · 읽기, 쓰기, 받아쓰기, 속담, 한자, 타자, 1~6학년', 'https://claude.ai/artifact/9pQmSq1YkddvH3DHguhN3K'),
     ('math', '🧩', '수학 탐구 모음', '63가지 · 퍼즐, 교구, 사고력, 마술, 1~6학년', 'https://claude.ai/artifact/7YeyVdixo99yRiFVbXZK9M'),
     ('drill', '➕', '수학 연습 모음', '71가지 · 연산, 일일수학, 게임, 퀴즈쇼, 수학자, 1~6학년', 'https://claude.ai/artifact/2e7o7RruYCPtpYmLRvhMLz'),
     ('music', '🎵', '음악 모음', '47가지 · 음악이론과 감상실, 3~6학년', 'https://claude.ai/artifact/2XGpgUcVgWvYBP7y1qh8JH'),
