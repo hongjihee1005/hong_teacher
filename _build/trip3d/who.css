@@ -8,6 +8,8 @@
 .sh-panel.sh-panel .tr-ws .tr-wn{flex:1 0 100%;margin:0;font-size:15px;line-height:1.5;color:var(--em);font-weight:700}.tr-ws .tr-wn:empty{display:none}
 .th-korea .tr-who.tr-who,.th-market .tr-who.tr-who{display:block}:is(.th-korea,.th-market) .sh-panel .tr-who.tr-who legend{float:none;line-height:1.5;margin-bottom:7px}
 @media(max-width:420px){.sh-panel .tr-who.tr-who legend{line-height:1.5}}
+/* 혼자일 때만 컴퓨터 수 고르기 */
+.tr-who:not(:has(.tr-k.a.on))+.tr-ais{display:none}
 /* 말 열둘 고르기 */
 .tr-sl.tr-sl{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}.tr-sl.tr-sl button{min-height:94px;padding:4px 2px 6px;gap:0}.tr-sl.tr-sl img{width:58px;height:58px}.tr-sl.tr-sl i{width:34px;height:34px;margin:12px}.sh-panel .tr-sl.tr-sl b{font-size:17px;line-height:1.35}.tr-sl.tr-sl small{font-size:13.5px;line-height:1.3;white-space:nowrap}
 /* 다섯이 넘으면 위 점수 줄과 결과를 촘촘하게 */

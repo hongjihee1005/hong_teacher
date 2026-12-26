@@ -2,9 +2,9 @@
 import { FR } from '../shop3d/frame.js';
 import * as THREE from 'three'; import { HJRenderer } from '../mark3d/mark.mjs';
 import { piece, die, upQ, starM, TEAM } from '../trip3d/board.js';
-import { seat as seatUI, norm, who, rows, whoPick, whoBind } from '../trip3d/seat.js';
+import { seat as seatUI, norm, who, rows, whoPick, whoBind, count, alone } from '../trip3d/seat.js';
 import { canTex } from '../escape3d/core3d.js';
-export { THREE, piece, die, upQ, starM, TEAM, canTex, norm, who, rows, whoPick };
+export { THREE, piece, die, upQ, starM, TEAM, canTex, norm, who, rows, whoPick, count, alone };
 export const $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, ri = n => Math.floor(Math.random() * n), sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1);[a[i], a[j]] = [a[j], a[i]] } return a };
 export const view = $('#shView'), cv = $('#shCv'), panel = $('#shPanel'), hud = $('#sdHud'), LINES = window.SHL, hx = c => '#' + c.toString(16).padStart(6, '0');
 /* S: 지금 상태. mode 화면, busy 움직이는 중, seq 화면이 바뀌면 늘어나는 번호(기다리던 일을 그만두게 함) */
