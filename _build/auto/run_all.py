@@ -162,6 +162,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('3학년 사회 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['grade3/social/videos/index.html', 'grade3/social/index.html'], [('.', ['_build/video3/build_soc.py'])]),
     ('초등역사 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['common/history/index.html', 'grade5/social/index.html', 'grade6/social/index.html', 'common/index.html'], [('.', ['_build/video3/build_hist.py'])]),
     ('3학년 분수 개념 영상 메뉴', ('_build/video3/', '_build/youtube/channel.json'), ['grade3/math/frac-videos/index.html', 'grade3/math/index.html'], [('.', ['_build/video3/build_frac.py'])]),
+    ('교육 프로그램 3D 체험관', ('_build/play3dhub/', '_build/library/games3d/games.txt', '_build/library/games3d/cover/', 'project/escape/index.html'), ['project/play3d/index.html'], [('.', ['_build/play3dhub/build.py'])]),
     ('유튜브 영상', ('_build/youtube/', '_build/video3/head.html', '_build/video3/foot.html'), ['youtube/index.html', 'special/cube/index.html'], [('.', ['_build/youtube/build.py'])]),
 ]
 
