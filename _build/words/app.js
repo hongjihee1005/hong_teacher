@@ -39,7 +39,7 @@
   /* ── 화면 ── (2026-12-26 두 번째 재디자인 '그림으로 보는 말': 한 단계 = 그림 열 장. 그림을 누르면 크게, 말·뜻·예문은 옆에) */
   var ci = 0, view = 'all', hide = false, open = false, Q = null, qi = 0, got = [], TAB = [].slice.call(document.querySelectorAll('#wdTabs [data-t]'));
   function idx(it) { return IT.indexOf(it) }
-  function pic(it, big) { var i = idx(it); return '<span class="pc c' + i % 5 + '">' + (it.p ? '<img src="img/' + W.area[0] + ('00' + (i + 1)).slice(-3) + '.webp" alt="" width="640" height="480"' + (big ? '' : ' loading="lazy"') + '>' : '<b class="np">' + esc(it.h || it.a) + '</b>') + '</span>' }
+  function pic(it, big) { var i = idx(it); return '<span class="pc c' + i % 5 + '">' + (it.p ? '<img src="img/' + W.area[0] + ('00' + (i + 1)).slice(-3) + '.webp" alt="" width="640" height="480"' + ' decoding="async"' + '>' : '<b class="np">' + esc(it.h || it.a) + '</b>') + '</span>' }
   function stars(no) { var r = st[W.area][no] || {}, n = 0; for (var m in MODE) if (r[m] === 10) n++; return n }
   function lvBar() {
     $('lvNow').textContent = LV[lv].no + '단계'; $('lvPrev').disabled = !lv; $('lvNext').disabled = lv === LV.length - 1;

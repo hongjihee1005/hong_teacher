@@ -2,6 +2,7 @@
 import { THREE } from './base.js';
 import { SC as SJ } from '../../saja3d/scenes.js';
 import * as K from './all.js';
+import { wire } from './kit.js';
 import { make } from '../../seodang3d/things.js';
 import { person as beast } from '../../shop3d/goods.js';
 import { person as folk, HAN } from '../../shop3d/human.js';
@@ -10,7 +11,7 @@ const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawin
 window.names = Object.keys(S); window.saja = Object.keys(SJ);
 window.shot = (n, o = {}) => {
   const sc = new THREE.Scene(), g = new THREE.Group(); sc.add(g); const put = (m, x = 0, y = 0, z = 0, k, ry) => { const q = new THREE.Group(); q.add(m); if (k != null) q.scale.setScalar(k); if (ry != null) q.rotation.y = ry; q.position.set(x, y, z); g.add(q); return q };
-  if (S[n]) S[n](put); else { const on = [], A = { m: (m, x = 0, y = 0, z = 0, k, ry) => { m.position.set(x, y, z); if (k != null) m.scale.multiplyScalar(k); if (ry != null) m.rotation.y = ry; g.add(m); return m }, a: L => { L.forEach(m => g.add(m)); return L }, o: (c, x, y, z, h, w) => { const m = make(c, h, w); m.position.set(x, y, z); g.add(m); return m }, p: (i, x, z, ry = 0, k = 1) => { const m = i === '원숭이' ? beast(10) : folk(HAN[i]); m.position.set(x, 0, z); m.rotation.y = ry; m.scale.setScalar(k); g.add(m); return m }, on: f => on.push(f) }; SJ[n][1](A); on.forEach(f => f(o.t ?? 1.3)) }
+  if (S[n]) S[n](wire(put)); else { const on = [], A = { m: (m, x = 0, y = 0, z = 0, k, ry) => { m.position.set(x, y, z); if (k != null) m.scale.multiplyScalar(k); if (ry != null) m.rotation.y = ry; g.add(m); return m }, a: L => { L.forEach(m => g.add(m)); return L }, o: (c, x, y, z, h, w) => { const m = make(c, h, w); m.position.set(x, y, z); g.add(m); return m }, p: (i, x, z, ry = 0, k = 1) => { const m = i === '원숭이' ? beast(10) : folk(HAN[i]); m.position.set(x, 0, z); m.rotation.y = ry; m.scale.setScalar(k); g.add(m); return m }, on: f => on.push(f) }; SJ[n][1](A); on.forEach(f => f(o.t ?? 1.3)) }
   sc.add(new THREE.HemisphereLight(0xffffff, 0xcbbfae, 1.75)); const d = new THREE.DirectionalLight(0xfff3dd, 2.3); d.position.set(-4, 9, 7); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); d.shadow.radius = 5; d.shadow.bias = -.0006; d.shadow.normalBias = .03; sc.add(d); const f = new THREE.DirectionalLight(0xdde8ff, .7); f.position.set(6, 3, 5); sc.add(f);
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .17 })); pl.rotation.x = -Math.PI / 2; pl.position.y = -.005; pl.receiveShadow = true; sc.add(pl);
   const c = new THREE.PerspectiveCamera(22, W / HH, .1, 200), dir = new THREE.Vector3(.12, .3, 1).normalize(); g.updateMatrixWorld(true);
