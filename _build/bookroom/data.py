@@ -28,7 +28,6 @@ BOOKS = {
     'jar': ('The Moon Jar', '달항아리', '반쪽 두 개를 이은 항아리', {1: (5, .82), 2: (5, .85), 3: (5, .9), 4: (3, .94), 5: (3, .97), 6: (4, .98)}),
     'lot': ('The Empty Lot', '빈터', '마을이 함께 정한 땅', {1: (2, .82), 2: (2, .85), 3: (2, .9), 4: (8, .94), 5: (8, .97), 6: (6, .98)}),
 }
-import os, json; _T = json.loads((H / 'voice/time.json').read_text()); BOOKS = {k: v for k, v in BOOKS.items() if k in _T or k in os.environ.get('ALL', '').split(',')}   # 만드는 중
 # 책장의 분야(모든 책이 한 분야에 꼭 한 번)
 FIELD = {'마음과 이웃': ['umbrella', 'robot', 'word', 'lights', 'seen'], '과학과 수학': ['berry', 'bear', 'kite', 'tide', 'voyage', 'well'], '사회와 옛이야기': ['moon', 'king', 'stall', 'lot', 'tiger'], '음악·미술·체육': ['sound', 'note', 'blue', 'jar', 'relay']}
 FIELD = {k: [b for b in v if b in BOOKS] for k, v in FIELD.items()}; assert sorted(sum(FIELD.values(), [])) == sorted(BOOKS), '분야'
