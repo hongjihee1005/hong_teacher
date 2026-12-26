@@ -49,7 +49,7 @@
  var dg=$('rbDg'),cur=null,list=[];
  function show(b){cur=b;var i=list.indexOf(b),c=doc.querySelector('.rb-c[data-i="'+b.id+'"] .rb-cv');
   $('rbDi').innerHTML='<div class="rb-dv">'+(c?c.innerHTML:'')+'<small>실제 책 표지와 달라요</small></div><div><h2 id="rbDt">'+esc(b.t)+'</h2><p class="by">'+esc(b.a)+' 지음 · '+esc(b.p)+'</p><p class="by">'+b.g+'학년 · '+esc(b.k)+(b.s.length?' · '+b.s.map(function(s){return esc(D.subj[s])}).join(', '):'')+'</p></div>'+
-   '<div class="full" style="grid-column:1/-1">'+(b.d?'<p class="ds">'+esc(b.d)+'</p>':'<p class="ds by">소개 글을 아직 쓰지 못한 책이에요.</p>')+
+   '<div class="full">'+(b.d?'<p class="ds">'+esc(b.d)+'</p>':'<p class="ds by">소개 글을 아직 쓰지 못한 책이에요.</p>')+
    '<dl>'+(b.l?'<dt>이어지는 공부</dt><dd>'+esc(b.l)+'</dd>':'')+(b.w.length?'<dt>받은 상</dt><dd>'+b.w.map(esc).join(', ')+'</dd>':'')+
    '<dt>추천한 곳 '+b.r.length+'곳</dt><dd><ul>'+b.r.map(function(r){return'<li><a href="'+esc(r[2])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a><span>'+esc(r[1])+'</span></li>'}).join('')+'</ul></dd></dl></div>';
   $('rbDr').checked=!!read.read[b.id];$('rbDp').disabled=i<=0;$('rbDn').disabled=i<0||i>=list.length-1;dg.scrollTop=0}

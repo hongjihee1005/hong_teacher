@@ -78,7 +78,8 @@ html body main .rb-c .rb-d{font-size:15px;line-height:1.5;color:var(--ink);margi
 /* 책 자세히 */
 .rb-dg{box-sizing:border-box;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(10,16,30,.6);overflow:auto}
 .rb-dg::backdrop{background:rgba(14,20,32,.55)}
-.rb-di{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px 28px;padding:28px 30px 12px}
+.rb-di{display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 28px;padding:28px 30px 12px}
+.rb-dv{grid-row:1/span 2}
 .rb-dv small{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--soft);text-align:center;word-break:keep-all}
 .rb-dg h2{margin:0 40px 4px 0;font-size:26px;font-weight:800;line-height:1.3;letter-spacing:-.02em;word-break:keep-all;color:var(--ink)}
 .rb-dg p{margin:0;font-size:16px;line-height:1.6;word-break:keep-all}
@@ -117,7 +118,7 @@ html body main .rb-ol p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var
  .rb-f{padding:10px 6px 0;gap:8px}.rb-q{flex-basis:100%}html body main .rb-f select:not(#rbz){flex:1 1 40%;min-width:0;padding:0 10px;font-size:15px}
  .rb-c{padding:12px 12px 8px;gap:12px}.rb-cv{width:72px}html body main .rb-t{font-size:17px}
  .rb-ln .sp{display:none}
- .rb-di{grid-template-columns:104px minmax(0,1fr);gap:8px 16px;padding:22px 18px 8px}.rb-dg h2{font-size:21px;margin-right:34px}.rb-dg .full{grid-column:1/-1}.rb-dg .ds{font-size:17px;margin:6px 0 12px}.rb-dg dl{grid-template-columns:minmax(0,1fr);gap:0}.rb-dg dd{margin-bottom:9px}.rb-df{padding:6px 12px 8px}
+ .rb-di{grid-template-columns:104px minmax(0,1fr);gap:8px 16px;padding:22px 18px 8px}.rb-dv{grid-row:auto}.rb-dg h2{font-size:21px;margin-right:34px}.rb-dg .full{grid-column:1/-1}.rb-dg .ds{font-size:17px;margin:6px 0 12px}.rb-dg dl{grid-template-columns:minmax(0,1fr);gap:0}.rb-dg dd{margin-bottom:9px}.rb-df{padding:6px 12px 8px}
  .rb-p{padding:16px 18px}.rb-ol{padding:2px 18px}
 }
 @media (prefers-reduced-motion:reduce){.rb-c{transition:none}.rb-c:hover{transform:none}}
@@ -2017,7 +2018,7 @@ html:not(#hjz) body .hjfoot>p.hj-cr a{display:inline-block;color:#fff!important;
  var dg=$('rbDg'),cur=null,list=[];
  function show(b){cur=b;var i=list.indexOf(b),c=doc.querySelector('.rb-c[data-i="'+b.id+'"] .rb-cv');
   $('rbDi').innerHTML='<div class="rb-dv">'+(c?c.innerHTML:'')+'<small>실제 책 표지와 달라요</small></div><div><h2 id="rbDt">'+esc(b.t)+'</h2><p class="by">'+esc(b.a)+' 지음 · '+esc(b.p)+'</p><p class="by">'+b.g+'학년 · '+esc(b.k)+(b.s.length?' · '+b.s.map(function(s){return esc(D.subj[s])}).join(', '):'')+'</p></div>'+
-   '<div class="full" style="grid-column:1/-1">'+(b.d?'<p class="ds">'+esc(b.d)+'</p>':'<p class="ds by">소개 글을 아직 쓰지 못한 책이에요.</p>')+
+   '<div class="full">'+(b.d?'<p class="ds">'+esc(b.d)+'</p>':'<p class="ds by">소개 글을 아직 쓰지 못한 책이에요.</p>')+
    '<dl>'+(b.l?'<dt>이어지는 공부</dt><dd>'+esc(b.l)+'</dd>':'')+(b.w.length?'<dt>받은 상</dt><dd>'+b.w.map(esc).join(', ')+'</dd>':'')+
    '<dt>추천한 곳 '+b.r.length+'곳</dt><dd><ul>'+b.r.map(function(r){return'<li><a href="'+esc(r[2])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a><span>'+esc(r[1])+'</span></li>'}).join('')+'</ul></dd></dl></div>';
   $('rbDr').checked=!!read.read[b.id];$('rbDp').disabled=i<=0;$('rbDn').disabled=i<0||i>=list.length-1;dg.scrollTop=0}
