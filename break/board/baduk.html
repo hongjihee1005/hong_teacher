@@ -50,8 +50,10 @@ body[data-v=play] .bk-play-only{display:inline-flex!important}
 .bk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-size:17px;font-weight:700;white-space:nowrap;text-decoration:none}
 .bk-btn.go{background:var(--acc);color:var(--on)}
 .bk-btn.go:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
-.bk-tools{display:flex;flex-wrap:wrap;gap:4px 2px}
-.bk-tools button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;border-radius:10px;font-size:16px;font-weight:600;color:var(--soft)}
+/* 도구 줄: 아이콘 아래 이름, 칸 너비가 같은 한 줄(하나만 아랫줄로 떨어지지 않게) */
+.bk-tools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.bk-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:4px 0;border-radius:12px;font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:-.03em;white-space:nowrap;color:var(--soft)}
+.bk-tools button .i{width:23px;height:23px}
 .bk-tools button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .bk-tools button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--acc) 22%,transparent)}
 /* 단계 탭 */
@@ -86,10 +88,11 @@ body[data-v=play] .hjfoot{display:none}
  .bk-now{font-size:17px;gap:5px;padding:0 2px}.bk-now small{font-size:13.5px}.bk-time{font-size:16px;padding:0 4px}
  .bk-lv{gap:18px}.bk-lv button{font-size:19px}.bk-lv button small{margin-left:4px;font-size:14px}
 }
+@media (max-width:389px){body[data-v=play] .bk-now small{display:none}.bk-top a,.bk-top button,.bk-top summary{padding:0 7px}}
 @media (min-width:1700px){
  :root{--bt:68px}body{font-size:20px}
  .bk-top{height:68px}.bk-top a,.bk-top button,.bk-top summary{font-size:19px;height:52px}.bk-sw>summary,.bk-now{font-size:23px}.bk-now small,.bk-time{font-size:19px}.bk-pop>div{top:60px}
- .bk-tools button{font-size:19px;min-height:52px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
+ .bk-tools button{font-size:18px;min-height:82px}.bk-tools button .i{width:29px;height:29px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.bk-top,.hjfoot,#hj-call{display:none!important}body{background:#fff;color:#000;display:block}}
@@ -228,7 +231,7 @@ body[data-v=play] #tlHost .bd-tabs{display:none}
 #tlHost .bd-clock{text-align:left;min-height:1.25em;margin-top:8px;font-size:40px;font-weight:800;line-height:1.25;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #tlHost .bd-tbar{grid-column:2;width:100%;height:7px;margin:4px 0 0;border:0;border-radius:7px;background:rgba(255,255,255,.13);overflow:hidden}
 #tlHost .bd-tbar i{display:block;height:100%;border-radius:7px;background:var(--acc);transition:width .2s linear}#tlHost .bd-tbar i.bd-hurry{background:#FF6B57}
-#tlHost .bd-msg{grid-column:2;align-self:center;max-width:none;margin:14px 0;text-align:left;font-size:20px;font-weight:700;line-height:1.45;text-wrap:pretty}
+#tlHost .bd-msg{grid-column:2;align-self:start;max-width:none;margin:20px 0;text-align:left;font-size:20px;font-weight:700;line-height:1.45;text-wrap:pretty}
 #tlHost .bd-msg.bd-ok{font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--acc)}#tlHost .bd-msg.bd-bad{color:var(--bad)}
 #tlHost .bd-ctl{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 0 -12px}#tlHost .bd-ctl:has(.tl-go){margin-left:0}
 #tlHost .bd-ctl .tl-btn:not(.tl-go){color:var(--soft)}
@@ -250,6 +253,7 @@ body[data-v=play] #tlHost .bd-tabs{display:none}
  #tlHost .bd-play.g-connect4{--bwd:calc(100vw - 28px)}#tlHost .bd-play.g-janggi{--bwd:min(calc(100vw - 28px),calc((100dvh - 290px) * .9))}
  #tlHost .bd-play>*{grid-column:1;grid-row:auto}#tlHost .bd-play>:not(.bd-bwrap){justify-self:stretch}
  .bd-t{display:none}
+ body[data-v=play] .bk-sw{display:block!important}
  #tlHost .bd-top{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;font-size:16px;align-items:center}
  #tlHost .bd-pl{min-height:50px;padding:4px 10px;gap:7px;border-radius:12px;flex-wrap:wrap;line-height:1.2}#tlHost .bd-pl small{margin:0;font-size:14px}.bd-chip{width:22px!important;height:22px!important}
  #tlHost .bd-clock{margin:0;font-size:22px;min-width:2.2em;text-align:right}.bd-komi{display:none}
@@ -652,7 +656,7 @@ window.TOOL = function (host, api) {
   /* 판 화면(board.js·play.js)은 이 글 뒤의 공통 틀이 만들므로, 판 SVG가 생기면 시작 */
   function start() {
     svg = host.querySelector('.bd-svg'); if (!svg) return false;
-    wrap = svg.parentNode; cv = document.createElement('canvas'); cv.className = 'b3-cv'; cv.dataset.hjm = GAME === 'connect4' ? 'tr:5.5%:4' : 'tr:4%:2'; /* 로고는 판 바깥 귀퉁이에 작게(놓는 자리를 가리지 않게) */ cv.setAttribute('aria-hidden', 'true');
+    wrap = svg.parentNode; cv = document.createElement('canvas'); cv.className = 'b3-cv'; cv.dataset.hjm = GAME === 'connect4' ? 'tr:5.5%:4' : GAME === 'janggi' ? 'tr:3%:1' : 'tr:4%:2'; /* 로고는 판 바깥 귀퉁이에 작게(놓는 자리를 가리지 않게) */ cv.setAttribute('aria-hidden', 'true');
     go(); return true;
   }
   setTimeout(function () { if (start()) return; var mo = new MutationObserver(function () { if (start()) mo.disconnect() }); mo.observe(host, { childList: true, subtree: true }) }, 0);

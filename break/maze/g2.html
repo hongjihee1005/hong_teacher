@@ -50,8 +50,10 @@ body[data-v=play] .bk-play-only{display:inline-flex!important}
 .bk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-size:17px;font-weight:700;white-space:nowrap;text-decoration:none}
 .bk-btn.go{background:var(--acc);color:var(--on)}
 .bk-btn.go:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
-.bk-tools{display:flex;flex-wrap:wrap;gap:4px 2px}
-.bk-tools button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;border-radius:10px;font-size:16px;font-weight:600;color:var(--soft)}
+/* 도구 줄: 아이콘 아래 이름, 칸 너비가 같은 한 줄(하나만 아랫줄로 떨어지지 않게) */
+.bk-tools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.bk-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:4px 0;border-radius:12px;font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:-.03em;white-space:nowrap;color:var(--soft)}
+.bk-tools button .i{width:23px;height:23px}
 .bk-tools button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .bk-tools button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--acc) 22%,transparent)}
 /* 단계 탭 */
@@ -86,10 +88,11 @@ body[data-v=play] .hjfoot{display:none}
  .bk-now{font-size:17px;gap:5px;padding:0 2px}.bk-now small{font-size:13.5px}.bk-time{font-size:16px;padding:0 4px}
  .bk-lv{gap:18px}.bk-lv button{font-size:19px}.bk-lv button small{margin-left:4px;font-size:14px}
 }
+@media (max-width:389px){body[data-v=play] .bk-now small{display:none}.bk-top a,.bk-top button,.bk-top summary{padding:0 7px}}
 @media (min-width:1700px){
  :root{--bt:68px}body{font-size:20px}
  .bk-top{height:68px}.bk-top a,.bk-top button,.bk-top summary{font-size:19px;height:52px}.bk-sw>summary,.bk-now{font-size:23px}.bk-now small,.bk-time{font-size:19px}.bk-pop>div{top:60px}
- .bk-tools button{font-size:19px;min-height:52px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
+ .bk-tools button{font-size:18px;min-height:82px}.bk-tools button .i{width:29px;height:29px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.bk-top,.hjfoot,#hj-call{display:none!important}body{background:#fff;color:#000;display:block}}
@@ -102,7 +105,7 @@ body{background:var(--bg) var(--topo)}
 #mzPick{width:min(1560px,100%);margin:0 auto;padding:clamp(18px,3vh,36px) clamp(16px,2.4vw,40px)}
 .mz-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;margin-bottom:16px}
 .mz-hd h1{font-size:36px;font-weight:800;line-height:1.15;letter-spacing:-.03em}.mz-hd p{margin-top:8px;color:var(--soft);text-wrap:pretty}
-.mz-kind{display:flex;gap:4px;margin:0 0 14px -12px}
+.mz-kind{display:flex;gap:4px;margin:0 0 14px}
 .mz-kind button{min-height:42px;padding:0 12px;border-radius:10px;font-size:16px;font-weight:600;color:var(--soft)}
 .mz-kind button:hover{color:var(--ink)}
 .mz-kind button[aria-pressed=true]{background:rgba(255,255,255,.12);color:var(--ink);font-weight:800}
@@ -127,21 +130,20 @@ body{background:var(--bg) var(--topo)}
 .mz-ask{font-size:clamp(25px,2.35vw,42px);font-weight:800;line-height:1.36;letter-spacing:-.025em;text-wrap:balance}
 .mz-ask em{font-style:normal;color:var(--acc)}
 .mz-ask+p{color:var(--soft);font-size:17px}
-.mz-msg{flex:1;display:flex;align-items:center;min-height:3.2em;font-size:19px;font-weight:700;line-height:1.45;color:var(--ok)}
+.mz-msg{flex:1;min-height:3.2em;font-size:19px;font-weight:700;line-height:1.45;color:var(--ok)}
 .mz-msg.bad{color:var(--bad)}
 .mz-done{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .mz-done b{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--acc)}.mz-done span{color:var(--soft)}
 .mz-done .bk-btn{margin-top:14px;align-self:flex-start}
-.mz-side .bk-tools{margin:0 -10px}
 #mzSheet{display:none}
 @media (min-width:1700px){.mz-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.mz-q{grid-template-columns:112px minmax(0,1fr)}.mz-th{width:112px;height:112px}.mz-q span:last-child>span{font-size:17px}}
 @media (max-width:760px),(max-width:1040px) and (orientation:portrait){
- .mz-hd h1{font-size:28px}.mz-grid{grid-template-columns:1fr 1fr;gap:8px}.mz-q{grid-template-columns:1fr;gap:8px;padding:8px}.mz-th{width:100%;height:auto;aspect-ratio:1}
+ .mz-hd h1{font-size:28px}.mz-grid{grid-template-columns:repeat(4,1fr);gap:7px}.mz-q{grid-template-columns:minmax(0,1fr);gap:4px;padding:5px 5px 7px;border-radius:11px;text-align:center}.mz-th{width:100%;height:auto;aspect-ratio:1;border-radius:7px}.mz-q b{font-size:17px}.mz-q.done b .i{width:16px;height:16px;margin-left:2px}.mz-q span:last-child>span{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
  #mzPlay{place-content:start center;padding:12px 12px 20px}
  .mz-stage{--bw:min(calc(100vw - 24px),620px);grid-template-columns:var(--bw);gap:14px}
  .mz-side{display:contents}.mz-t{order:-1}.mz-ask{font-size:20px}.mz-ask+p{font-size:15px}.mz-msg{min-height:0;font-size:16.5px}.mz-msg:empty{display:none}
 }
-@media (min-width:761px) and (max-width:1040px) and (orientation:portrait){.mz-grid{grid-template-columns:repeat(3,1fr)}.mz-q{grid-template-columns:92px minmax(0,1fr)}.mz-th{width:92px;height:92px}.mz-stage{--bw:min(calc(100vw - 48px),calc(100dvh - 330px))}.mz-ask{font-size:28px}}
+@media (min-width:761px) and (max-width:1040px) and (orientation:portrait){.mz-grid{grid-template-columns:repeat(8,1fr)}.mz-stage{--bw:min(calc(100vw - 48px),calc(100dvh - 330px))}.mz-ask{font-size:28px}}
 @media (min-width:1700px){.mz-hd h1{font-size:46px}.mz-ask+p{font-size:22px}.mz-msg{font-size:25px}.mz-done b{font-size:48px}.mz-kind button{font-size:19px;min-height:50px}.mz-q b{font-size:29px}}
 @media print{
  @page{size:A4;margin:12mm}
@@ -160,7 +162,7 @@ body{background:var(--bg) var(--topo)}
 <div class="mz-side"><div class="mz-t"><p class="mz-ask" id="mzAsk"></p><p id="mzSub"></p></div>
 <p class="mz-msg" id="mzMsg" aria-live="polite"></p>
 <div class="mz-done" id="mzDone" hidden><b>도착했어요!</b><span id="mzDoneT"></span><button type="button" class="bk-btn go" id="mzNext">이어서 가기<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div class="bk-tools"><button type="button" id="mzUndo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>한 칸 되돌리기</button><button type="button" id="mzReset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4.5h-4.5"/></svg>처음부터</button><button type="button" id="mzPrint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3"/><path d="M7 14h10v6H7z"/></svg>인쇄</button><button type="button" id="mzAns" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>정답 보기</button></div>
+<div class="bk-tools"><button type="button" id="mzUndo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>되돌리기</button><button type="button" id="mzReset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4.5h-4.5"/></svg>처음부터</button><button type="button" id="mzPrint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3"/><path d="M7 14h10v6H7z"/></svg>인쇄</button><button type="button" id="mzAns" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>정답 보기</button></div>
 </div></div></section>
 <div id="mzSheet" aria-hidden="true"></div>
 </main>
@@ -632,11 +634,11 @@ window.MZG=2;
   function ask(s) {
     if (s.k === 'rule') return MZ.RULES[s.rule].name + '. 초록 칸에서 출발해 분홍 칸까지 가요.';
     if (s.geo === 'circ') return '가운데 ' + s.th[0] + '에서 출발해 미로 밖 ' + s.th[1] + '까지 나가요.';
-    return s.th[0] + ' 에서 출발해 ' + s.th[1] + ' 까지 가는 길을 찾아요.';
+    return s.th[0] + '에서 출발해 ' + s.th[1] + '까지 가는 길을 찾아요.';
   }
   /* 화면에 크게 쓰는 할 일(아이가 바로 읽을 한 문장) */
-  function big(s) { return s.k === 'rule' ? '<em>' + MZ.RULES[s.rule].name + '</em>' : s.geo === 'circ' ? s.th[0] + ' 가운데에서 미로 밖 ' + s.th[1] + '까지 나가요' : s.th[0] + ' 에서 ' + s.th[1] + ' 까지 길을 찾아요' }
-  function s0(s) { return '출발 칸의 ' + s.th[0] + ' 에서 손가락이나 마우스로 길을 그려요.' }
+  function big(s) { return s.k === 'rule' ? '<em>' + MZ.RULES[s.rule].name + '</em>' : s.geo === 'circ' ? s.th[0] + ' 가운데에서 미로 밖 ' + s.th[1] + '까지 나가요' : s.th[0] + '에서 ' + s.th[1] + '까지 길을 찾아요' }
+  function s0(s) { return '출발 칸의 ' + s.th[0] + '에서 손가락이나 마우스로 길을 그려요.' }
   var LV = ['쉬움', '보통', '도전'], lv = 0, kind = '';
   function list() {
     BK.levels($('mzLv'), LV.map(function (n, b) { var d = 0; for (var i = b * 100; i < b * 100 + 100; i++) if (st[G][i]) d++; return [n, b * 100 + 1, b * 100 + 100, d] }), lv, function (i) { lv = i; list() });

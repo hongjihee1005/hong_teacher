@@ -50,8 +50,10 @@ body[data-v=play] .bk-play-only{display:inline-flex!important}
 .bk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-size:17px;font-weight:700;white-space:nowrap;text-decoration:none}
 .bk-btn.go{background:var(--acc);color:var(--on)}
 .bk-btn.go:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
-.bk-tools{display:flex;flex-wrap:wrap;gap:4px 2px}
-.bk-tools button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;border-radius:10px;font-size:16px;font-weight:600;color:var(--soft)}
+/* 도구 줄: 아이콘 아래 이름, 칸 너비가 같은 한 줄(하나만 아랫줄로 떨어지지 않게) */
+.bk-tools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.bk-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:4px 0;border-radius:12px;font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:-.03em;white-space:nowrap;color:var(--soft)}
+.bk-tools button .i{width:23px;height:23px}
 .bk-tools button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .bk-tools button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--acc) 22%,transparent)}
 /* 단계 탭 */
@@ -86,10 +88,11 @@ body[data-v=play] .hjfoot{display:none}
  .bk-now{font-size:17px;gap:5px;padding:0 2px}.bk-now small{font-size:13.5px}.bk-time{font-size:16px;padding:0 4px}
  .bk-lv{gap:18px}.bk-lv button{font-size:19px}.bk-lv button small{margin-left:4px;font-size:14px}
 }
+@media (max-width:389px){body[data-v=play] .bk-now small{display:none}.bk-top a,.bk-top button,.bk-top summary{padding:0 7px}}
 @media (min-width:1700px){
  :root{--bt:68px}body{font-size:20px}
  .bk-top{height:68px}.bk-top a,.bk-top button,.bk-top summary{font-size:19px;height:52px}.bk-sw>summary,.bk-now{font-size:23px}.bk-now small,.bk-time{font-size:19px}.bk-pop>div{top:60px}
- .bk-tools button{font-size:19px;min-height:52px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
+ .bk-tools button{font-size:18px;min-height:82px}.bk-tools button .i{width:29px;height:29px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.bk-top,.hjfoot,#hj-call{display:none!important}body{background:#fff;color:#000;display:block}}
@@ -122,10 +125,11 @@ body[data-v=play] .hjfoot{display:none}
 /* 풀기 */
 #sdPlay{flex:1;display:grid;place-content:center;padding:18px 16px}
 .sd-stage{--bw:min(calc(100dvh - var(--bt) - 40px),58vw,980px);display:grid;grid-template-columns:var(--bw) clamp(270px,24vw,400px);gap:clamp(24px,3.4vw,64px);align-items:stretch}
-.sd-board{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);width:var(--bw);height:var(--bw);gap:1px;background:var(--thin);border:3px solid var(--rule);border-radius:4px;box-shadow:0 26px 50px -26px rgba(23,33,58,.5);user-select:none;-webkit-user-select:none}
+.sd-board{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);width:var(--bw);height:var(--bw);gap:1px;background:var(--thin);border:3px solid var(--rule);border-radius:4px;box-shadow:0 26px 50px -26px rgba(23,33,58,.5);user-select:none;-webkit-user-select:none}
 .sd-c{position:relative;display:flex;align-items:center;justify-content:center;background:var(--cell);font-size:calc(var(--bw) / var(--n) * .58);font-weight:600;line-height:1;color:var(--mine);min-width:0;font-variant-numeric:tabular-nums}
 .sd-c.g{color:var(--ink);font-weight:750}
-.sd-c.br,.sd-c.bb{z-index:1}.sd-c.br{box-shadow:2px 0 0 var(--rule)}.sd-c.bb{box-shadow:0 2px 0 var(--rule)}.sd-c.br.bb{box-shadow:2px 0 0 var(--rule),0 2px 0 var(--rule),2px 2px 0 var(--rule)}
+/* 굵은 줄은 판 위에 한 번에 그림(칸마다 그리면 이웃 칸에 가려 굵기가 들쭉날쭉해짐) */
+.sd-board::after{content:"";position:absolute;z-index:2;inset:0 -3px -3px 0;pointer-events:none;background:linear-gradient(to left,var(--rule) 3px,transparent 3px) 0 0/calc(100% / var(--bx)) 100%,linear-gradient(to top,var(--rule) 3px,transparent 3px) 0 0/100% calc(100% / var(--by))}
 .sd-c.hl{background:var(--hl)}.sd-c.same{background:var(--same)}.sd-c.sel{background:var(--pick)}
 .sd-c.bad{color:var(--bad)}.sd-c.bad::after{content:"";position:absolute;left:24%;right:24%;bottom:12%;height:max(3px,.06em);border-radius:3px;background:var(--bad)}
 .sd-c:focus-visible{outline-offset:-3px}
@@ -146,18 +150,16 @@ body[data-v=play] .hjfoot{display:none}
 .sd-two button:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .sd-two button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sd-two button:first-child:has(+[hidden]){grid-column:1/-1}
-.sd-msg{flex:1;display:flex;align-items:center;min-height:3.2em;font-size:18px;font-weight:700;line-height:1.45;text-wrap:pretty}
+.sd-msg{flex:1;min-height:3.2em;margin-top:6px;font-size:18px;font-weight:700;line-height:1.45;text-wrap:pretty}
 .sd-done{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .sd-done b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.sd-done span{color:var(--soft)}
 .sd-done .bk-btn{margin-top:14px;align-self:flex-start}
-.sd-side .bk-tools{margin:0 -10px}
 @media (max-width:1040px){.sd-side0{grid-template-columns:1fr}.sd-rule{grid-area:auto;margin-top:18px}}
 @media (max-width:760px),(max-width:1040px) and (orientation:portrait){
- .sd-side0{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
-.sd-side0 h1{align-self:end;font-size:28px}.sd-rule{gap:10px}.sd-rule div{flex:1;grid-template-columns:1fr;font-size:14.5px;gap:8px}.sd-rule svg{width:64px;height:64px}
+ .sd-side0{display:block}.sd-side0 h1{font-size:28px}.sd-rule{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sd-rule div{grid-template-columns:1fr;align-content:start;font-size:14.5px;gap:8px}.sd-rule svg{width:64px;height:64px}
  .sd-set section{grid-template-columns:1fr}.sd-set h2{display:flex;gap:10px;align-items:baseline}.sd-row{grid-template-columns:repeat(5,1fr);gap:8px}
- #sdPlay{place-content:start center;padding:10px 12px 20px}
- .sd-stage{--bw:min(calc(100vw - 24px),560px);grid-template-columns:var(--bw);gap:14px}
+ #sdPlay{place-content:start center;padding:10px 12px}
+ .sd-stage{--bw:min(calc(100vw - 24px),560px);grid-template-columns:var(--bw);gap:12px}.sd-side{gap:10px}
  .sd-pad{grid-template-columns:repeat(var(--pm),1fr);gap:6px}.sd-pad button{aspect-ratio:auto;height:56px;font-size:28px}.sd-pad button small{display:none}
  .sd-msg{min-height:0;font-size:16.5px}.sd-msg:empty{display:none}
 }
@@ -169,7 +171,7 @@ body[data-v=play] .hjfoot{display:none}
  #sdPlay::before{content:attr(data-t) "    이름: ______________";font:700 15pt sans-serif;white-space:pre}
  .sd-stage{--bw:150mm;display:block}.sd-board{margin:12mm auto;border-color:#000;background:#888;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sd-c{background:#fff!important;color:#000!important;--rule:#000}.sd-c:not(.g){color:transparent!important}
- .sd-board{gap:0}.sd-c{border:.4pt solid #777;box-shadow:none!important}.sd-c.br{border-right:2pt solid #000}.sd-c.bb{border-bottom:2pt solid #000}
+ .sd-board{gap:0}.sd-board::after{display:none}.sd-c{border:.4pt solid #777;box-shadow:none!important}.sd-c.br{border-right:2pt solid #000}.sd-c.bb{border-bottom:2pt solid #000}
  .sd-c.bad::after,.sd-memo{display:none}
 }
 </style></head><body data-v="pick" data-room="sudoku">
@@ -280,7 +282,7 @@ window.SD={"g":5,"n":9,"bh":3,"bw":3,"p":["0090800000009410361700300804000091279
   }
 
   var q = -1, giv, sol, v, memo, hist, sel = -1, memoOn = false, t0 = 0, acc = 0, tick = null, fin = false;
-  var board = $('sdBoard'); board.style.setProperty('--n', n);
+  var board = $('sdBoard'); board.style.setProperty('--n', n); board.style.setProperty('--bx', n / bw); board.style.setProperty('--by', n / bh);
   var pad = $('sdPad'), ph = '';
   for (var d = 1; d <= n; d++) ph += '<button type="button" data-d="' + d + '" aria-label="' + d + ' 넣기">' + d + '<small></small></button>';
   pad.innerHTML = ph; pad.style.setProperty('--n9', n); pad.style.setProperty('--pc', n === 4 ? 2 : 3); pad.style.setProperty('--pm', n === 9 ? 5 : n === 6 ? 3 : 4);

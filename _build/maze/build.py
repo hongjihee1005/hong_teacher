@@ -29,7 +29,7 @@ BODY = """<section id="mzPick"><div class="mz-hd"><div><h1>{G}학년 미로찾�
 <div class="mz-side"><div class="mz-t"><p class="mz-ask" id="mzAsk"></p><p id="mzSub"></p></div>
 <p class="mz-msg" id="mzMsg" aria-live="polite"></p>
 <div class="mz-done" id="mzDone" hidden><b>도착했어요!</b><span id="mzDoneT"></span><button type="button" class="bk-btn go" id="mzNext">이어서 가기{i:next}</button></div>
-<div class="bk-tools"><button type="button" id="mzUndo">{i:undo}한 칸 되돌리기</button><button type="button" id="mzReset">{i:reset}처음부터</button><button type="button" id="mzPrint">{i:print}인쇄</button><button type="button" id="mzAns" aria-pressed="false">{i:key}정답 보기</button></div>
+<div class="bk-tools"><button type="button" id="mzUndo">{i:undo}되돌리기</button><button type="button" id="mzReset">{i:reset}처음부터</button><button type="button" id="mzPrint">{i:print}인쇄</button><button type="button" id="mzAns" aria-pressed="false">{i:key}정답 보기</button></div>
 </div></div></section>
 <div id="mzSheet" aria-hidden="true"></div>"""
 

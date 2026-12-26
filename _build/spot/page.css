@@ -32,7 +32,7 @@
 .sp-msg{font-size:19px;font-weight:700}.sp-msg.bad{color:color-mix(in srgb,var(--acc) 82%,var(--ink))}
 .sp-what{display:flex;flex-wrap:wrap;gap:2px 20px;padding:0;list-style:none;font-size:16.5px;color:var(--soft)}.sp-what b{color:var(--ink)}
 .sp-done{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.sp-done b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.sp-done span{color:var(--soft)}
-.sp-low .bk-tools{flex:none;flex-wrap:nowrap;margin-right:-10px}
+.sp-low .bk-tools{flex:none;width:clamp(300px,27vw,460px);padding:0;border:0}
 #sdSheet{display:none}
 @media (max-width:1240px){.sp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px),(max-width:1040px) and (orientation:portrait){
@@ -40,7 +40,7 @@
  #sdPlay{place-content:start stretch;padding:10px 12px 16px}.sp-stage{width:auto;gap:10px}
  .sp-pics{grid-template-columns:min(100%,calc((100dvh - 290px) * .66));justify-content:center;gap:8px}.sp-pic{padding:6px}
  .sp-top{flex-wrap:wrap;gap:6px 10px}.sp-top h2{flex:1 0 100%;font-size:18px}.sp-dots{flex:1}.sp-dots i{width:25px;height:25px}.sp-top>b{font-size:19px}
- .sp-low{flex-direction:column;gap:4px;min-height:0}.sp-low .bk-tools{flex-wrap:wrap;margin:0 -10px}.sp-low .bk-tools button{padding:0 8px;font-size:15px;gap:5px}
+ .sp-low{flex-direction:column;gap:4px;min-height:0}.sp-low .bk-tools{width:100%}
 }
 @media (min-width:761px) and (max-width:1040px) and (orientation:portrait){.sp-grid{grid-template-columns:repeat(3,1fr)}.sp-pics{grid-template-columns:min(100%,calc((100dvh - 330px) * .66))}}
 @media (min-width:1700px){.sp-hd h1{font-size:46px}.sp-cap{font-size:20px}.sp-cap b{font-size:25px}.sp-cap small{font-size:18px}.sp-what{font-size:21px}.sp-msg{font-size:24px}.sp-top>b{font-size:32px}.sp-dots i{width:40px;height:40px}.sp-done b{font-size:42px}}

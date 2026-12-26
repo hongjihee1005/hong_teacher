@@ -52,7 +52,7 @@
   }
 
   var q = -1, giv, sol, v, memo, hist, sel = -1, memoOn = false, t0 = 0, acc = 0, tick = null, fin = false;
-  var board = $('sdBoard'); board.style.setProperty('--n', n);
+  var board = $('sdBoard'); board.style.setProperty('--n', n); board.style.setProperty('--bx', n / bw); board.style.setProperty('--by', n / bh);
   var pad = $('sdPad'), ph = '';
   for (var d = 1; d <= n; d++) ph += '<button type="button" data-d="' + d + '" aria-label="' + d + ' 넣기">' + d + '<small></small></button>';
   pad.innerHTML = ph; pad.style.setProperty('--n9', n); pad.style.setProperty('--pc', n === 4 ? 2 : 3); pad.style.setProperty('--pm', n === 9 ? 5 : n === 6 ? 3 : 4);

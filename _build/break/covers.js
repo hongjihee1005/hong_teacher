@@ -36,21 +36,24 @@ function rooms(ori) {
     'room-origami': ['#F3D9DC', ori.map((o, i) => at2([10, 190, 450][i], [120, -20, 190][i], [290, 390, 270][i], [-6, 4, 5][i], o, 'filter:drop-shadow(0 16px 12px rgba(90,30,50,.3));')).join('')],
   };
 }
-function grades() {
+function grades(og) {
   const o = {}, W = (w, h, r = 0) => at2(200 - w / 2, 20, w, r, h, 'filter:drop-shadow(0 9px 9px rgba(0,0,0,.28));');
   for (let g = 1; g <= 6; g++) {
     o['sudoku-g' + g] = ['#E4E9F0', W(258, sud(g, 12, 1))]; o['coloring-g' + g] = ['#DCDCDF', W(258, '<div style="background:#fff;padding:9px">' + color(g, [0, 24, 47, 52, 40, 50, 58][g]) + '</div>')];
     o['maze-g' + g] = [`#123B35 ${TOPO}`, W(258, '<div style="border-radius:12px;overflow:hidden">' + maze(g, [0, 106, 136, 122, 208, 214, 226][g]) + '</div>')]; o['spot-g' + g] = ['#F9CF4A', at2(27, 18, 346, 0, '<div style="background:#fff;padding:8px">' + spot(g, [0, 2, 33, 36, 62, 66, 70][g], 0) + '</div>', 'filter:drop-shadow(0 9px 9px rgba(0,0,0,.28));')];
+    o['origami-g' + g] = ['#F3D9DC', og[g].map((s, i) => at2([-14, 92, 226][i], [92, 0, 100][i], [200, 220, 186][i], [-5, 3, 6][i], s, 'filter:drop-shadow(0 9px 7px rgba(90,30,50,.28));')).join('')];
   }
   return o;
 }
+const OG = { 1: ['펭귄', '우리 집', '여우 얼굴'], 2: ['왕관', '튤립', '병아리'], 3: ['종이배', '종이비행기', '셔츠'], 4: ['백조', '하트', '물풍선'], 5: ['나비', '점프 개구리', '연꽃'], 6: ['소노베 큐브', '종이학', '이어진 두 마리 학'] };
 async function menu(b) {
   const p = await b.newPage({ viewport: { width: 720, height: 450 } }), ori = [];
   for (const [g, n] of [[2, '튤립'], [6, '종이학'], [3, '종이배']]) { await p.goto(B + `origami/g${g}.html`); await p.waitForSelector('.og-card'); ori.push(await p.evaluate(n => { const c = [...document.querySelectorAll('.og-card')].find(e => e.textContent.includes(n)); return c ? c.querySelector('.og-th svg').outerHTML : '' }, n)) }
+  const og = {}; for (const [g, L] of Object.entries(OG)) { await p.goto(B + `origami/g${g}.html`); await p.waitForSelector('.og-card'); og[g] = await p.evaluate(L => L.map(n => { const c = [...document.querySelectorAll('.og-card')].find(e => e.textContent.includes(n)); return c ? c.querySelector('.og-th svg') : '' }).map(v => { if (!v) return ''; v = v.cloneNode(true); v.querySelectorAll('.og-badge').forEach(t => t.remove()); v.querySelectorAll('text').forEach(t => { const r = t.previousElementSibling; if (r && r.tagName === 'rect') r.remove(); t.remove() }); return v.outerHTML }), L); if (og[g].some(s => !s)) console.log('못 찾음', g, L, og[g].map(s => s.length)) }
   await p.close(); const q = await b.newPage();
   console.log('종이접기 그림', ori.map(o => o.length).join(' '));
   const draw = async (k, [bg, h], w, H) => { await q.setViewportSize({ width: w, height: H }); await q.setContent(`<style>${fsr('origami/svg.css')}*{box-sizing:border-box}body{margin:0;width:${w}px;height:${H}px;overflow:hidden;position:relative;background:${bg};font-family:sans-serif}svg{display:block;width:100%;height:auto}</style>${h}`); await q.screenshot({ path: path.join(OUT, k + '.png') }) };
-  const R = rooms(ori), Gd = grades(); for (const k in R) await draw(k, R[k], 720, 450); for (const k in Gd) await draw(k, Gd[k], 400, 300);
+  const R = rooms(ori), Gd = grades(og); for (const k in R) await draw(k, R[k], 720, 450); for (const k in Gd) await draw(k, Gd[k], 400, 300);
 }
 (async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] });

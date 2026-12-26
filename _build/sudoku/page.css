@@ -26,10 +26,11 @@
 /* 풀기 */
 #sdPlay{flex:1;display:grid;place-content:center;padding:18px 16px}
 .sd-stage{--bw:min(calc(100dvh - var(--bt) - 40px),58vw,980px);display:grid;grid-template-columns:var(--bw) clamp(270px,24vw,400px);gap:clamp(24px,3.4vw,64px);align-items:stretch}
-.sd-board{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);width:var(--bw);height:var(--bw);gap:1px;background:var(--thin);border:3px solid var(--rule);border-radius:4px;box-shadow:0 26px 50px -26px rgba(23,33,58,.5);user-select:none;-webkit-user-select:none}
+.sd-board{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);width:var(--bw);height:var(--bw);gap:1px;background:var(--thin);border:3px solid var(--rule);border-radius:4px;box-shadow:0 26px 50px -26px rgba(23,33,58,.5);user-select:none;-webkit-user-select:none}
 .sd-c{position:relative;display:flex;align-items:center;justify-content:center;background:var(--cell);font-size:calc(var(--bw) / var(--n) * .58);font-weight:600;line-height:1;color:var(--mine);min-width:0;font-variant-numeric:tabular-nums}
 .sd-c.g{color:var(--ink);font-weight:750}
-.sd-c.br,.sd-c.bb{z-index:1}.sd-c.br{box-shadow:2px 0 0 var(--rule)}.sd-c.bb{box-shadow:0 2px 0 var(--rule)}.sd-c.br.bb{box-shadow:2px 0 0 var(--rule),0 2px 0 var(--rule),2px 2px 0 var(--rule)}
+/* 굵은 줄은 판 위에 한 번에 그림(칸마다 그리면 이웃 칸에 가려 굵기가 들쭉날쭉해짐) */
+.sd-board::after{content:"";position:absolute;z-index:2;inset:0 -3px -3px 0;pointer-events:none;background:linear-gradient(to left,var(--rule) 3px,transparent 3px) 0 0/calc(100% / var(--bx)) 100%,linear-gradient(to top,var(--rule) 3px,transparent 3px) 0 0/100% calc(100% / var(--by))}
 .sd-c.hl{background:var(--hl)}.sd-c.same{background:var(--same)}.sd-c.sel{background:var(--pick)}
 .sd-c.bad{color:var(--bad)}.sd-c.bad::after{content:"";position:absolute;left:24%;right:24%;bottom:12%;height:max(3px,.06em);border-radius:3px;background:var(--bad)}
 .sd-c:focus-visible{outline-offset:-3px}
@@ -50,18 +51,16 @@
 .sd-two button:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .sd-two button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sd-two button:first-child:has(+[hidden]){grid-column:1/-1}
-.sd-msg{flex:1;display:flex;align-items:center;min-height:3.2em;font-size:18px;font-weight:700;line-height:1.45;text-wrap:pretty}
+.sd-msg{flex:1;min-height:3.2em;margin-top:6px;font-size:18px;font-weight:700;line-height:1.45;text-wrap:pretty}
 .sd-done{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .sd-done b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.sd-done span{color:var(--soft)}
 .sd-done .bk-btn{margin-top:14px;align-self:flex-start}
-.sd-side .bk-tools{margin:0 -10px}
 @media (max-width:1040px){.sd-side0{grid-template-columns:1fr}.sd-rule{grid-area:auto;margin-top:18px}}
 @media (max-width:760px),(max-width:1040px) and (orientation:portrait){
- .sd-side0{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
-.sd-side0 h1{align-self:end;font-size:28px}.sd-rule{gap:10px}.sd-rule div{flex:1;grid-template-columns:1fr;font-size:14.5px;gap:8px}.sd-rule svg{width:64px;height:64px}
+ .sd-side0{display:block}.sd-side0 h1{font-size:28px}.sd-rule{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sd-rule div{grid-template-columns:1fr;align-content:start;font-size:14.5px;gap:8px}.sd-rule svg{width:64px;height:64px}
  .sd-set section{grid-template-columns:1fr}.sd-set h2{display:flex;gap:10px;align-items:baseline}.sd-row{grid-template-columns:repeat(5,1fr);gap:8px}
- #sdPlay{place-content:start center;padding:10px 12px 20px}
- .sd-stage{--bw:min(calc(100vw - 24px),560px);grid-template-columns:var(--bw);gap:14px}
+ #sdPlay{place-content:start center;padding:10px 12px}
+ .sd-stage{--bw:min(calc(100vw - 24px),560px);grid-template-columns:var(--bw);gap:12px}.sd-side{gap:10px}
  .sd-pad{grid-template-columns:repeat(var(--pm),1fr);gap:6px}.sd-pad button{aspect-ratio:auto;height:56px;font-size:28px}.sd-pad button small{display:none}
  .sd-msg{min-height:0;font-size:16.5px}.sd-msg:empty{display:none}
 }
@@ -73,6 +72,6 @@
  #sdPlay::before{content:attr(data-t) "    이름: ______________";font:700 15pt sans-serif;white-space:pre}
  .sd-stage{--bw:150mm;display:block}.sd-board{margin:12mm auto;border-color:#000;background:#888;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sd-c{background:#fff!important;color:#000!important;--rule:#000}.sd-c:not(.g){color:transparent!important}
- .sd-board{gap:0}.sd-c{border:.4pt solid #777;box-shadow:none!important}.sd-c.br{border-right:2pt solid #000}.sd-c.bb{border-bottom:2pt solid #000}
+ .sd-board{gap:0}.sd-board::after{display:none}.sd-c{border:.4pt solid #777;box-shadow:none!important}.sd-c.br{border-right:2pt solid #000}.sd-c.bb{border-bottom:2pt solid #000}
  .sd-c.bad::after,.sd-memo{display:none}
 }

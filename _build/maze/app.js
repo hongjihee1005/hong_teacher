@@ -9,11 +9,11 @@
   function ask(s) {
     if (s.k === 'rule') return MZ.RULES[s.rule].name + '. 초록 칸에서 출발해 분홍 칸까지 가요.';
     if (s.geo === 'circ') return '가운데 ' + s.th[0] + '에서 출발해 미로 밖 ' + s.th[1] + '까지 나가요.';
-    return s.th[0] + ' 에서 출발해 ' + s.th[1] + ' 까지 가는 길을 찾아요.';
+    return s.th[0] + '에서 출발해 ' + s.th[1] + '까지 가는 길을 찾아요.';
   }
   /* 화면에 크게 쓰는 할 일(아이가 바로 읽을 한 문장) */
-  function big(s) { return s.k === 'rule' ? '<em>' + MZ.RULES[s.rule].name + '</em>' : s.geo === 'circ' ? s.th[0] + ' 가운데에서 미로 밖 ' + s.th[1] + '까지 나가요' : s.th[0] + ' 에서 ' + s.th[1] + ' 까지 길을 찾아요' }
-  function s0(s) { return '출발 칸의 ' + s.th[0] + ' 에서 손가락이나 마우스로 길을 그려요.' }
+  function big(s) { return s.k === 'rule' ? '<em>' + MZ.RULES[s.rule].name + '</em>' : s.geo === 'circ' ? s.th[0] + ' 가운데에서 미로 밖 ' + s.th[1] + '까지 나가요' : s.th[0] + '에서 ' + s.th[1] + '까지 길을 찾아요' }
+  function s0(s) { return '출발 칸의 ' + s.th[0] + '에서 손가락이나 마우스로 길을 그려요.' }
   var LV = ['쉬움', '보통', '도전'], lv = 0, kind = '';
   function list() {
     BK.levels($('mzLv'), LV.map(function (n, b) { var d = 0; for (var i = b * 100; i < b * 100 + 100; i++) if (st[G][i]) d++; return [n, b * 100 + 1, b * 100 + 100, d] }), lv, function (i) { lv = i; list() });

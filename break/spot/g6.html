@@ -50,8 +50,10 @@ body[data-v=play] .bk-play-only{display:inline-flex!important}
 .bk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-size:17px;font-weight:700;white-space:nowrap;text-decoration:none}
 .bk-btn.go{background:var(--acc);color:var(--on)}
 .bk-btn.go:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
-.bk-tools{display:flex;flex-wrap:wrap;gap:4px 2px}
-.bk-tools button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;border-radius:10px;font-size:16px;font-weight:600;color:var(--soft)}
+/* 도구 줄: 아이콘 아래 이름, 칸 너비가 같은 한 줄(하나만 아랫줄로 떨어지지 않게) */
+.bk-tools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.bk-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:4px 0;border-radius:12px;font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:-.03em;white-space:nowrap;color:var(--soft)}
+.bk-tools button .i{width:23px;height:23px}
 .bk-tools button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .bk-tools button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--acc) 22%,transparent)}
 /* 단계 탭 */
@@ -86,10 +88,11 @@ body[data-v=play] .hjfoot{display:none}
  .bk-now{font-size:17px;gap:5px;padding:0 2px}.bk-now small{font-size:13.5px}.bk-time{font-size:16px;padding:0 4px}
  .bk-lv{gap:18px}.bk-lv button{font-size:19px}.bk-lv button small{margin-left:4px;font-size:14px}
 }
+@media (max-width:389px){body[data-v=play] .bk-now small{display:none}.bk-top a,.bk-top button,.bk-top summary{padding:0 7px}}
 @media (min-width:1700px){
  :root{--bt:68px}body{font-size:20px}
  .bk-top{height:68px}.bk-top a,.bk-top button,.bk-top summary{font-size:19px;height:52px}.bk-sw>summary,.bk-now{font-size:23px}.bk-now small,.bk-time{font-size:19px}.bk-pop>div{top:60px}
- .bk-tools button{font-size:19px;min-height:52px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
+ .bk-tools button{font-size:18px;min-height:82px}.bk-tools button .i{width:29px;height:29px}.bk-btn{font-size:20px;min-height:58px}.bk-lv button{font-size:26px}.bk-lv button small{font-size:18px}.bk-how>div{font-size:19px;width:520px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.bk-top,.hjfoot,#hj-call{display:none!important}body{background:#fff;color:#000;display:block}}
@@ -128,7 +131,7 @@ body[data-v=play] .hjfoot{display:none}
 .sp-msg{font-size:19px;font-weight:700}.sp-msg.bad{color:color-mix(in srgb,var(--acc) 82%,var(--ink))}
 .sp-what{display:flex;flex-wrap:wrap;gap:2px 20px;padding:0;list-style:none;font-size:16.5px;color:var(--soft)}.sp-what b{color:var(--ink)}
 .sp-done{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.sp-done b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.sp-done span{color:var(--soft)}
-.sp-low .bk-tools{flex:none;flex-wrap:nowrap;margin-right:-10px}
+.sp-low .bk-tools{flex:none;width:clamp(300px,27vw,460px);padding:0;border:0}
 #sdSheet{display:none}
 @media (max-width:1240px){.sp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px),(max-width:1040px) and (orientation:portrait){
@@ -136,7 +139,7 @@ body[data-v=play] .hjfoot{display:none}
  #sdPlay{place-content:start stretch;padding:10px 12px 16px}.sp-stage{width:auto;gap:10px}
  .sp-pics{grid-template-columns:min(100%,calc((100dvh - 290px) * .66));justify-content:center;gap:8px}.sp-pic{padding:6px}
  .sp-top{flex-wrap:wrap;gap:6px 10px}.sp-top h2{flex:1 0 100%;font-size:18px}.sp-dots{flex:1}.sp-dots i{width:25px;height:25px}.sp-top>b{font-size:19px}
- .sp-low{flex-direction:column;gap:4px;min-height:0}.sp-low .bk-tools{flex-wrap:wrap;margin:0 -10px}.sp-low .bk-tools button{padding:0 8px;font-size:15px;gap:5px}
+ .sp-low{flex-direction:column;gap:4px;min-height:0}.sp-low .bk-tools{width:100%}
 }
 @media (min-width:761px) and (max-width:1040px) and (orientation:portrait){.sp-grid{grid-template-columns:repeat(3,1fr)}.sp-pics{grid-template-columns:min(100%,calc((100dvh - 330px) * .66))}}
 @media (min-width:1700px){.sp-hd h1{font-size:46px}.sp-cap{font-size:20px}.sp-cap b{font-size:25px}.sp-cap small{font-size:18px}.sp-what{font-size:21px}.sp-msg{font-size:24px}.sp-top>b{font-size:32px}.sp-dots i{width:40px;height:40px}.sp-done b{font-size:42px}}

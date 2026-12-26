@@ -5,7 +5,7 @@ window.VIEW = (function () {
   function oct(x, y, r) { var o = []; for (var i = 0; i < 8; i++) { var a = Math.PI / 8 + i * Math.PI / 4; o.push((x + r * Math.cos(a)).toFixed(1) + ',' + (y + r * Math.sin(a)).toFixed(1)) } return o.join(' ') }
   function label(v) { var s = v >> 3, k = v & 7; return k === 1 ? (s === 1 ? '초' : '한') : k === 7 ? (s === 1 ? '졸' : '병') : NM[k] }
   return {
-    side: ['초', '한'], twoT: [0, 60, 90, 120], how: '움직일 말을 누르고, 갈 자리(점)를 누르세요.',
+    side: ['초', '한'], twoT: [0, 60, 90, 120], how: '움직일 말을 누르고, 갈 자리\u2060(점)\u2060를 누르세요.',
     size: function () { return [M * 2 + S * 8, M * 2 + S * 9] },
     draw: function (st, ui, E) {
       var anim = st !== seen, Wd = M * 2 + S * 8, Ht = M * 2 + S * 9; seen = st;
