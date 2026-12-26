@@ -11,6 +11,7 @@ const { chromium } = require('playwright'); const [g, lv = '0'] = process.argv.s
       const T = window.TR, m = T.mode(), P = document.querySelector('#shPanel'), t = P.innerText, B = [...P.querySelectorAll('button[data-a]')].filter(x => !x.disabled && x.offsetParent), go = B.find(x => /^(nx|go|ok|here|roll|mk)$/.test(x.dataset.a)); if (m === 'end') return ['end', t];
       if (T.busy()) return [m, 'busy'];
       if ((m === 'quiz' || m === 'where') && T.right && !go && B.length) { const j = T.right(); if (typeof j === 'number' && j < 0) return ['잘못', '답이 보기에 없음 ' + t]; const n = m === 'quiz' && k % 5 === 4 ? (j + 1) % 2 : j; T.ans(n); return [m, t] }
+      if (m === 'act' && T.auto && !go) { T.auto(k % 7 === 3); return [m, t] }
       if (T.step && m === 'calc') { T.step(); return [m, t] } if (go) { go.click(); return [m, t] } const c = B.filter(x => !/^(home|bk|tf|say)$/.test(x.dataset.a)); if (c.length) c[k % c.length].click(); return [m, t] }, k++);
     seen[r[0]] = 1; if (r[0] === '잘못') { E.push(r[1]); break } if (r[0] === 'end') { console.log(g, lv, '끝까지 감, 물음', qs.size, '가지', Object.keys(seen).join(' '), E.length ? 'X ' + [...new Set(E)] : 'OK'); await b.close(); return }
     if ((r[0] === 'quiz' || r[0] === 'where') && r[1] !== 'busy') qs.add(r[1].slice(0, 80)); const s = r.join(); if (s === last) { if (++same > 260) { E.push('멈춤 ' + s.slice(0, 200)); break } } else same = 0; last = s; await p.waitForTimeout(60)
