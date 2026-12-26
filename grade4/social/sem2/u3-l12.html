@@ -2883,14 +2883,14 @@ const put=(ask,h)=>{$('body').innerHTML=`<p class="hd">${ask}</p><div class="sx"
 let fitT=0;function fit(){const b=$('body'),z=b.querySelector('.sx-z');if(!z)return;z.style.zoom='';if(innerWidth<=900)return;const c=getComputedStyle(b),H=b.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)-($('sxR')&&!$('sxN')?118:8);
   for(let k=1.32;k>1.01;k-=.04){z.style.zoom=k;if(z.getBoundingClientRect().height/(b.getBoundingClientRect().height/b.offsetHeight||1)<=H)return}z.style.zoom=''}
 /* 풀이가 나온 뒤 조금 넘치면 그만큼만 줄임 */
-function snug(){const b=$('body'),z=b.querySelector('.sx-z');if(!z||innerWidth<=900)return;let k=+z.style.zoom||1;while(b.scrollHeight>b.clientHeight+1&&k>.8){k-=.02;z.style.zoom=k}}
+function snug(){const b=$('body'),z=b.querySelector('.sx-z');if(!z||innerWidth<=900)return;let k=+z.style.zoom||1;while(b.scrollHeight>b.clientHeight+1&&k>.72){k-=.02;z.style.zoom=k}}
 addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{if(!$('sxN'))fit()},160)});
 const all=(q,f)=>$('body').querySelectorAll(q).forEach(f);
 /* 답을 한 뒤: 화면을 가리지 않고 활동 아래에 풀이와 '이어서'가 나옴 */
 function done(o,go){const d=$('sxR');d.className='sx-res '+(o.ok===true?'ok':o.ok===false?'no':'');
   d.innerHTML=`<div><b>${o.t}</b>${o.w?`<p>${o.w}</p>`:''}${o.talk?`<p class="sx-talk"><i>함께 생각해요</i>${o.talk}</p>`:''}</div><button class="sx-go" id="sxN">${o.go||'이어서'}</button>`;
   if(o.ok===true)teamAdd(1);if(o.ok!=null)beep(o.ok?'ok':'no');if(stage===3||stage===4)teamChips($('score'));
-  $('sxN').onclick=()=>{if(o.ok!=null){teamNext();if(stage===3||stage===4){teamChips($('score'));$('turnLine').textContent=teamTurn()}}go()};$('sxN').focus({preventScroll:true});snug();d.scrollIntoView({block:'nearest'});}
+  $('sxN').onclick=()=>{if(o.ok!=null){teamNext();if(stage===3||stage===4){teamChips($('score'));$('turnLine').textContent=teamTurn()}}go()};$('sxN').focus({preventScroll:true});snug();[120,400,900].forEach(t=>setTimeout(()=>$('sxN')&&snug(),t));d.scrollIntoView({block:'nearest'});}
 const RES='<div id="sxR"></div>';
 
 function intro(){let seen=0;
