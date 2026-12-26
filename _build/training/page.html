@@ -2,16 +2,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>연수 이력 계산기 · 업무 · 초등교사 홍지희</title>
 <meta name="description" content="해마다 받은 연수를 모아 두고, 공문을 보며 만든 목표에 맞춰 더 받아야 할 연수를 알려 줘요.">
-<style>{CSS}</style>{HEADSNIP}
+<style>{CSS}</style><meta name="hj-notheme" content="1">
 </head><body>
 <main>
-<h1>📚 연수 이력 계산기</h1>
-<p class="sub">해마다 받은 연수를 모아 두면, 목표(예: 영재교육원 강사 지원)에 맞춰 무엇을 더 받아야 하는지 알려 줘요.</p>
-<div class="tr-tabs" role="tablist" aria-label="화면 고르기">
-<button type="button" role="tab" id="tb-goal" aria-controls="pn-goal" aria-selected="true">목표별 확인</button>
-<button type="button" role="tab" id="tb-list" aria-controls="pn-list" aria-selected="false">내 연수 이력 <span class="tr-cnt" id="cnt"></span></button>
+<!--slot--><div class="tr-tabs" role="tablist" aria-label="화면 고르기">
+<button type="button" role="tab" id="tb-goal" aria-controls="pn-goal" aria-selected="true">목표까지 남은 연수</button>
+<button type="button" role="tab" id="tb-list" aria-controls="pn-list" aria-selected="false">받은 연수 <span class="tr-cnt" id="cnt"></span></button>
 <button type="button" role="tab" id="tb-rule" aria-controls="pn-rule" aria-selected="false">목표 만들기·고치기</button>
-</div>
+</div><!--/slot-->
 
 <section id="pn-goal" role="tabpanel" aria-labelledby="tb-goal">
 <div class="lt-card tr-pick"><label class="lt-lab" for="gSel">목표</label>
@@ -21,7 +19,8 @@
 </section>
 
 <section id="pn-list" role="tabpanel" aria-labelledby="tb-list" hidden>
-<div class="lt-card"><h2 id="fTitle">연수 하나 넣기</h2>
+<div class="tr-bar" role="group" aria-label="할 일"><button class="lt-btn go" type="button" data-pan="pForm" aria-expanded="false">연수 하나 넣기</button><button class="lt-btn" type="button" data-pan="pImp" aria-expanded="false">엑셀에서 한꺼번에</button><button class="lt-btn" type="button" data-pan="pKeep" aria-expanded="false">파일로 보관</button></div>
+<div class="tr-pan" id="pForm" hidden><h2 id="fTitle">연수 하나 넣기</h2>
 <form id="fm" autocomplete="off">
 <div class="tr-grid">
 <label class="tr-f w2"><span>연수 이름</span><input class="lt-in" name="title" required placeholder="예: 영재교육 담당교원 기초과정 직무연수"></label>
@@ -38,19 +37,20 @@
 <div class="lt-row tr-act"><button class="lt-btn go" type="submit" id="fSave">이력에 넣기</button><button class="lt-btn" type="button" id="fCancel" hidden>고치기 그만두기</button><span class="lt-msg" id="fMsg"></span></div>
 </form></div>
 
-<div class="lt-card"><h2>엑셀·나이스에서 한꺼번에 넣기</h2>
+<div class="tr-pan" id="pImp" hidden><h2>엑셀·나이스에서 한꺼번에 넣기</h2>
 <p class="lt-msg">나이스 연수 이력을 엑셀로 받은 파일(.xlsx·.xls·.csv)을 고르거나, 엑셀에서 머리줄까지 복사해 아래 칸에 붙여 넣으세요. 칸 이름을 보고 어느 칸이 무엇인지 맞춰 둡니다.</p>
 <div class="lt-row tr-imp"><label class="lt-btn tr-file">파일 고르기<input type="file" id="iFile" accept=".xlsx,.xls,.csv,.tsv,.txt"></label><span class="lt-msg" id="iName"></span></div>
 <textarea class="lt-in" id="iPaste" placeholder="여기에 붙여 넣기 (머리줄 포함)"></textarea>
 <div class="lt-row tr-act"><button class="lt-btn" type="button" id="iRead">붙여 넣은 표 읽기</button></div>
 <div id="iMap"></div></div>
 
-<div class="lt-card"><h2>해마다 받은 연수</h2><div id="yrSum"></div><div id="lst"></div></div>
-
-<div class="lt-card"><h2>보관하기</h2>
+<div class="tr-pan" id="pKeep" hidden><h2>보관하기</h2>
 <p class="lt-msg">적은 연수 이력·목표·붙인 공문은 이 기기의 이 브라우저에만 저장되고, 어디로도 보내지 않아요. 다른 컴퓨터에서 쓰거나 기기를 바꿀 때는 파일로 내보냈다가 불러오세요(공문 파일도 함께 담겨요).</p>
 <div class="lt-row tr-act"><button class="lt-btn" type="button" id="xJson">파일로 내보내기</button><label class="lt-btn tr-file">파일 불러오기<input type="file" id="xLoad" accept=".json,application/json"></label><button class="lt-btn" type="button" id="xCsv">엑셀용(CSV)으로 내보내기</button></div>
 <p class="lt-msg" id="xMsg"></p></div>
+<div class="lt-card"><div id="yrSum"></div><div id="lst"></div></div>
+
+
 </section>
 
 <section id="pn-rule" role="tabpanel" aria-labelledby="tb-rule" hidden>
@@ -64,12 +64,11 @@
 <div id="cList"></div></div>
 </section>
 
-<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+<details class="w-more"><summary>점수와 보관은 이렇게 돼요</summary><ul class="lt-note">
 <li>목표와 기준은 선생님이 공문을 보고 직접 적어요. 공고는 해마다 바뀌니, 새 공문이 오면 목표를 복사해 기간·시간·점수를 고쳐 쓰면 편해요.</li>
 <li>점수는 적은 기준으로 어림한 것이에요. 실제 인정 여부와 점수는 공문을 낸 기관이 정해요.</li>
 <li>붙인 공문(hwpx·pdf)은 이 기기 안에서만 글을 읽어 보여 주고, 어디로도 보내지 않아요. hwp와 그림 파일은 파일로만 보관해요.</li>
-<li>나이스에서 받은 엑셀의 칸 이름은 학교·연도마다 다를 수 있어요. 읽은 뒤 칸 맞춤을 꼭 확인하세요.</li></ul></section>
-<div class="creditbar"><a class="tolist" href="../index.html">📋 업무로</a>{FOOT}</div>
+<li>나이스에서 받은 엑셀의 칸 이름은 학교·연도마다 다를 수 있어요. 읽은 뒤 칸 맞춤을 꼭 확인하세요.</li></ul></details>
 </main>
 <script>{APP}</script>
 </body></html>

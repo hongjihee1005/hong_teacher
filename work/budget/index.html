@@ -5,101 +5,122 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>예산요구서 근거 찾기</title>
 <meta name="claude:search" content="작년(2026) 부서 예산요구서 엑셀 파일을 올리면 항목마다 2027 예산편성 지침의 근거, 달라진 단가, 주의할 점을 옆에 보여 주는 도구입니다. 2027 요구액을 고쳐 적고 근거 칸이 붙은 2027 요구서 초안 엑셀을 내려받을 수 있습니다. 장부 옆 여백에 근거 메모를 다는 형태의 표 화면입니다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-<style>
-/* VOICE: 차분한 업무 도구, 결재 서류처럼 정확하게
-   IDEA: 예산 장부 한 줄마다 여백에 붙인 근거 메모(포스트잇 대신 녹색 각주)
-   PICTURE: 작업 화면 자체 — 왼쪽 작년 원문, 가운데 올해 금액, 오른쪽 근거
-   COLOUR and TYPE: 흰 바탕, 먹색, 사이트 남색 #1A2E50 띠(2026-12-11 업무 메뉴로 옮기며 녹색에서 바꿈), 옅은 남색 #EEF2F9 / IBM Plex Sans KR + 숫자 Space Grotesk
-   LAYOUT: 상단 녹색 띠에 제목·입력, 요약 숫자 한 줄, 장부 행, 빠진 사업, 내려받기 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0B1120);--ink:light-dark(#0b0b10,#E8ECF4);--sub:light-dark(#4b5563,#A3AEC2);--line:light-dark(#e3e7e5,#26324A);--mist:light-dark(#EEF2F9,#18213A);--g:light-dark(#1A2E50,#3D5F96);--gd:light-dark(#2B4A7C,#9DB8E6);--warn:light-dark(#fff4cc,#3a2f08);--warnk:light-dark(#7a5a00,#ffd966);--red:light-dark(#fde8e8,#3b1212);--redk:light-dark(#a11b1b,#ff9c9c);--card:light-dark(#fff,#111A2E)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.num,.amt{font-family:"Space Grotesk","IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-header.band{background:radial-gradient(900px 360px at 85% -40%,rgba(120,160,230,.16),transparent 70%),linear-gradient(180deg,light-dark(#1A2E50,#13213A),light-dark(#0F1C33,#0A1120));color:#F4F6FA;padding-bottom:28px} /* 사이트 남색(2026-12-11, 반편성 도우미와 같은 머리 막대) */
-.back{display:inline-block;color:inherit;text-decoration:none;font-weight:700;font-size:17px;padding:6px 12px;border:1px solid currentColor;border-radius:999px;opacity:.8;margin:0 0 16px}.back:hover{opacity:1}
-h1{font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:0 0 10px;font-weight:700;text-wrap:balance}
-header p{margin:0 0 20px;max-width:none;text-wrap:pretty;opacity:.95}
-.ctl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:stretch}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:17px;font-weight:500}
-select,input,button{font:inherit;font-size:18px}
-select,input[type=text],input[type=number]{min-height:48px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-header select{border:0}
-.drop{border:2px dashed rgba(255,255,255,.8);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer;min-height:44px}
-.drop.on{background:rgba(255,255,255,.15)}
-.drop b{font-size:20px}.drop small{opacity:.9}
-button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
-header button{border:0;background:#fff;color:#0F1C33;font-weight:700}
-:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
-.note{font-size:16px;color:var(--sub)}
-header .note{color:#DCE4F2}
-.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
-.sum div{padding:16px 12px;border-right:1px solid var(--line)}.sum div:last-child{border:0}
-.sum b{display:block;font-size:clamp(26px,3.2vw,36px);line-height:1.1}.sum span{font-size:16px;color:var(--sub)}
-.sum .up{color:var(--gd)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:20px 0 8px}
-h2{font-size:26px;margin:0}
-.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,200px) minmax(0,1.5fr);border-top:1px solid var(--line);padding:14px 0;gap:16px}
-.row.del{opacity:.5}.row.add{background:var(--red);padding-inline:10px;border-radius:8px;margin-top:6px}
-.o .biz{font-size:16px;color:var(--sub)}.o .it{font-weight:500}
-.o .calc{font-size:17px;color:var(--sub)}
-.src{font-size:15px;color:var(--sub);margin-top:4px}
-.mid{display:flex;flex-direction:column;gap:6px}
-.mid input{text-align:right;font-family:"Space Grotesk",sans-serif}
-.mid .d{font-size:16px;text-align:right}
-.ev{border-left:3px solid var(--g);padding-left:12px;display:flex;flex-direction:column;gap:6px;font-size:17px}
-.chip{display:inline-block;font-size:15px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--mist);color:var(--gd);margin-right:6px;white-space:nowrap}
+<meta name="hj-notheme" content="1">
+<!--w-css--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="w-css">/* 업무 쪽 공통 틀(2026-12-26 두 번째 판) — 도구 색 --w-acc·--w-tint·--w-bg는 shell.py head()가 art.py에서 넣음 */
+:root{color-scheme:light dark;--w-side:color-mix(in srgb,var(--w-tint) 42%,var(--w-bg));--w-card:#fff;--w-ink:#1B1E23;--w-soft:#565B63;--w-line:color-mix(in srgb,var(--w-ink) 14%,transparent);--w-on:#fff;--w-ok:#1E7047;--w-warn:#A2451C;--w-r:10px;
+ --w-font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--w-card:#1E2126;--w-ink:#ECEDEF;--w-soft:#ADB2BA;--w-on:#15171B;--w-ok:#7CCBA0;--w-warn:#F0A680}}
+:root[data-theme="dark"]{color-scheme:dark;--w-card:#1E2126;--w-ink:#ECEDEF;--w-soft:#ADB2BA;--w-on:#15171B;--w-ok:#7CCBA0;--w-warn:#F0A680}
+:root[data-theme="light"]{color-scheme:light}
+[class^="w-"] [hidden],.w-t[hidden]{display:none!important}
+.w-i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w-art{display:block;width:100%;height:auto;font-family:var(--w-font)}
+.w-bar{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(14px,2vw,30px);min-height:64px;padding:0 clamp(12px,2.6vw,36px);background:var(--w-tint);color:var(--w-ink);font:600 16.5px/1.35 var(--w-font);letter-spacing:-.01em;word-break:keep-all}
+.w-bar *{box-sizing:border-box}
+.w-bar .w-up{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;padding-right:clamp(12px,1.6vw,24px);border-right:1px solid color-mix(in srgb,var(--w-ink) 22%,transparent);color:inherit;text-decoration:none}
+.w-bar strong{font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--w-acc);white-space:nowrap}
+.w-bar .w-sw{margin:0;padding:0;border:0;font:inherit}
+.w-sw summary{display:flex;align-items:center;gap:5px;min-height:44px;cursor:pointer;list-style:none;white-space:nowrap}.w-sw summary::-webkit-details-marker{display:none}
+.w-sw[open] summary .w-i{transform:rotate(180deg)}
+.w-bar .w-up:hover,.w-sw summary:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.w-sw nav{position:absolute;right:clamp(12px,2.6vw,36px);top:calc(100% + 8px);width:min(640px,calc(100vw - 24px));padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 16px;background:var(--w-card);border-radius:16px;box-shadow:0 24px 60px -18px rgba(20,20,30,.5),0 0 0 1px var(--w-line)}
+.w-g{color:var(--w-ink);text-decoration:none}.w-g .w-art{background:var(--t);border-radius:10px;transition:transform .16s}.w-g b{display:block;margin-top:7px;font-size:15.5px;font-weight:700}.w-g:hover .w-art{transform:translateY(-3px)}.w-g:hover b{text-decoration:underline;text-underline-offset:4px}
+.w-bar :focus-visible{outline:3px solid var(--w-acc);outline-offset:2px;border-radius:6px}
+.w-foot{padding:0 20px 26px;text-align:center;font:500 14.5px/1.7 var(--w-font);color:var(--w-soft)}.w-foot p{margin:0}
+.w-slot{min-width:0}.w-slot:not(:has(*)){visibility:hidden}
+/* 막대 안의 탭: 글자와 굵은 밑줄 */
+.w-slot [role=tablist]{display:flex;gap:clamp(16px,2.2vw,32px);justify-content:center;align-self:stretch}
+.w-slot [role=tab]{font:600 17px/1.3 var(--w-font);letter-spacing:-.01em;color:color-mix(in srgb,var(--w-ink) 72%,transparent);background:none;border:0;min-height:64px;padding:4px 0 0;box-shadow:inset 0 0 0 transparent;cursor:pointer;white-space:nowrap}
+.w-slot [role=tab][aria-selected=true]{color:var(--w-ink);font-weight:750;box-shadow:inset 0 -4px 0 var(--w-acc)}.w-slot [role=tab]:hover{color:var(--w-ink)}
+@media (max-width:1000px){
+ .w-bar{grid-template-columns:auto minmax(0,1fr) auto;min-height:56px}.w-bar .w-up span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.w-bar .w-up{padding-right:10px}.w-bar strong{font-size:18px;overflow:hidden;text-overflow:ellipsis}
+ .w-slot{grid-column:1/-1;grid-row:2;border-top:1px solid color-mix(in srgb,var(--w-ink) 14%,transparent);margin:0 calc(-1*clamp(12px,2.6vw,36px));padding:0 clamp(12px,2.6vw,36px)}.w-slot:not(:has(*)){display:none}
+ .w-slot [role=tablist]{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.w-slot [role=tab]{min-height:48px;font-size:16px}
+}
+@media (max-width:560px){.w-sw nav{grid-template-columns:1fr 1fr;padding:14px;gap:14px 12px;max-height:calc(100dvh - 80px);overflow:auto}.w-sw summary{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.w-g .w-art{transition:none}}
+@media print{.w-bar,.w-foot{display:none!important}}
+:root{--w-acc:#7A4A12;--w-tint:#F6DFB4;--w-bg:#FCF6EA;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--w-acc:#EDC07C;--w-tint:#2E2618;--w-bg:#15171B}}:root[data-theme="dark"]{--w-acc:#EDC07C;--w-tint:#2E2618;--w-bg:#15171B}</style><!--/w-css--><style>
+/* 예산요구서 근거 찾기(2026-12-26 다시 디자인): 장부처럼 — 왼쪽 작년, 가운데 올해 금액, 오른쪽 근거가 세로줄 맞춰 이어지는 표.
+   색·글자 약속(--w-…)은 업무 공통 틀 _build/work/shell.css. 틀은 python3 _build/work/shell.py가 넣음 */
+:root{--bg:var(--w-bg);--ink:var(--w-ink);--sub:var(--w-soft);--line:var(--w-line);--mist:var(--w-tint);--g:var(--w-acc);--gd:var(--w-acc);--card:var(--w-card);--warn:light-dark(#FFF1CC,#3A2F10);--warnk:light-dark(#6E4E00,#F5CF74);--red:light-dark(#FBE9E4,#3A1D16);--redk:light-dark(#983014,#F6AE98)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--w-font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3.4vw,48px)}
+.num,.amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bh{padding:clamp(24px,3vw,40px) 0 0}
+h1{font-size:clamp(28px,3vw,36px);line-height:1.25;margin:0 0 6px;font-weight:750;letter-spacing:-.03em}
+.bh p{margin:0 0 22px;color:var(--sub);text-wrap:pretty}
+.ctl{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:end}
+label.f{display:grid;gap:6px;font-size:15px;font-weight:650;color:var(--sub)}
+select,input,button{font:inherit}
+select,input[type=text],input[type=number]{min-height:46px;padding:7px 11px;border-radius:var(--w-r);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:var(--card);color:var(--ink)}
+.ctl select{min-height:60px;font-size:18px;font-weight:650}
+.drop{border:1.5px dashed color-mix(in srgb,var(--g) 60%,transparent);border-radius:12px;background:var(--mist);padding:8px 10px 8px 20px;display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap;cursor:pointer;min-height:60px}
+.drop.on{outline:3px solid var(--g)}.drop b{font-size:18px}.drop small{color:var(--sub);font-size:15px;flex:1}.drop i{font-style:normal;font-weight:700;background:var(--g);color:var(--w-on);border-radius:8px;padding:9px 18px}
+button{min-height:44px;padding:0 16px;border-radius:var(--w-r);border:0;font-weight:650;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);cursor:pointer}button:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+button.pri{background:var(--g);color:var(--w-on)}button.pri:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.note{font-size:15px;color:var(--sub)}#srcnote:empty{display:none}
+.sum{display:flex;flex-wrap:wrap;gap:16px 0;margin:30px 0 6px}
+.sum div{padding:0 clamp(14px,2vw,28px);border-left:1px solid var(--line)}.sum div:first-child{padding-left:0;border:0}.sum div:last-child{margin-left:auto;text-align:right;border:0;padding-right:0}
+.sum b{display:block;font-size:30px!important;font-weight:750;letter-spacing:-.03em;line-height:1.2}.sum span{font-size:15px;color:var(--sub)}.sum .up{color:var(--gd);font-weight:650}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.02em}
+#top2{position:sticky;top:64px;z-index:10;background:var(--bg);margin:26px 0 0;padding:10px 0}
+.lh{display:grid;grid-template-columns:minmax(0,1.05fr) 200px minmax(0,1.5fr);gap:0 26px;font-size:14.5px;font-weight:650;color:var(--sub);padding:8px 0;border-bottom:2px solid var(--ink)}.lh:has(+#rows>.empty){display:none}
+.lh span:nth-child(2){text-align:right}
+.row{display:grid;grid-template-columns:minmax(0,1.05fr) 200px minmax(0,1.5fr);border-bottom:1px solid var(--line);padding:18px 0;gap:0 26px}
+.row.del{opacity:.5}.row.add{background:var(--red);margin:0 -14px;padding-inline:14px}
+.o .biz{font-size:15px;color:var(--sub)}.o .it{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.4;margin:1px 0 6px}
+.o .calc{font-size:15.5px;color:var(--sub)}.o .amt b{font-weight:700}.src{font-size:14px;color:var(--sub);margin-top:6px;opacity:.9}
+.mid{display:flex;flex-direction:column;gap:6px}.mid label{font-size:14.5px}
+.mid input{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;width:100%}.mid .d{font-size:15px;text-align:right;color:var(--sub)}
+.ev{display:flex;flex-direction:column;gap:9px;font-size:16px}
+.chip{display:inline-block;font-size:14px;font-weight:700;padding:1px 8px;border-radius:5px;background:var(--mist);color:var(--gd);margin-right:7px;white-space:nowrap}
 .chip.w{background:var(--warn);color:var(--warnk)}.chip.r{background:var(--red);color:var(--redk)}
-.ev .x{background:var(--warn);color:var(--warnk);padding:4px 8px;border-radius:6px}
-.ev .c{background:var(--mist);padding:4px 8px;border-radius:6px}
-details summary{cursor:pointer;color:var(--gd);font-size:16px;min-height:28px}
-pre.t{white-space:pre-wrap;font:16px/1.6 inherit;font-family:inherit;background:var(--mist);padding:10px;border-radius:8px;margin:6px 0 0}
-mark{background:#ffe36e;color:#111;border-radius:3px;padding:0 2px}
-.ev select{min-height:42px;font-size:17px;padding:4px 6px}
-.map{background:var(--mist);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:17px}
-.map .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
-.map select,.map input{min-height:42px;font-size:17px;width:100%}
-.empty{padding:40px 0;color:var(--sub)}
-footer{border-top:1px solid var(--line);font-size:16px;color:var(--sub)}
-#msg{min-height:22px;font-size:17px;color:var(--gd)}
-@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) minmax(0,170px)}.ev{grid-column:1/-1}.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.sum div:nth-child(3){border-right:0}}
-@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div{border-right:0;border-bottom:1px solid var(--line)}}
-@media(prefers-reduced-motion:no-preference){.row{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
-.grp{margin:26px 0 4px;font-size:20px;padding-bottom:6px;border-bottom:2px solid var(--g)}
+details summary{cursor:pointer;color:var(--gd);font-size:15.5px;font-weight:600;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+pre.t{white-space:pre-wrap;font:15.5px/1.65 var(--w-font);background:var(--w-side);padding:14px 16px;border-radius:var(--w-r);margin:6px 0 0}
+mark{background:light-dark(#FCE79A,#6B5A17);color:inherit;border-radius:3px;padding:0 2px}
+.ev select{min-height:42px;font-size:15px;padding:4px 8px;color:var(--sub);background:transparent}
+.map{padding:4px 0;margin:6px 0;font-size:15.5px}.map .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px}.map select,.map input:not([type=checkbox]){font-size:15.5px;width:100%}
+.empty{padding:26px 0;color:var(--sub)}.empty p{margin:0 0 6px}
+#msg{font-size:16px;font-weight:600;color:var(--gd)}#msg:empty{display:none}
+#missH{margin:52px 0 6px!important}
+#miss{border-top:2px solid var(--ink)}#miss .row{grid-template-columns:minmax(0,1.05fr) 200px minmax(0,1.5fr);padding:14px 0}#miss .it{margin:0;font-size:17px}#miss .mid{justify-content:center}
+.grp{margin:26px 0 4px;font-size:18px}
+.bf{margin-top:56px;padding:20px 0 8px;font-size:15px;color:var(--sub)}.bf p{text-wrap:pretty}
+@media(max-width:960px){.lh{display:none}#rows{border-top:2px solid var(--ink)}.row,#miss .row{grid-template-columns:minmax(0,1fr) 190px;gap:12px 20px}.ev{grid-column:1/-1}}
+@media(max-width:1000px){#top2{top:56px}}
+@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}.drop{padding:14px}.drop i{width:100%;text-align:center}.row,#miss .row{grid-template-columns:minmax(0,1fr)}.sum{display:grid;grid-template-columns:1fr 1fr}.sum div{padding:0;border:0}.sum div:last-child{grid-column:1/-1;margin:0;text-align:left}#top2 h2{display:none}#top2>div{width:100%}#top2 .pri{flex:1}}
+@media print{.ctl,#top2 button,#miss,#missH,#missN,.mid select,.ev select{display:none!important}}
 </style>
 </head>
-<body>
-<header class="band"><div class="wrap">
-<a class="back" href="../index.html">← 업무</a>
-<h1>작년 예산요구서를 넣으면, 올해 요구서와 근거가 나란히</h1>
-<p>2026 부서 예산요구서(엑셀)를 올리면 항목마다 2027 편성 지침의 근거, 바뀐 단가, 주의할 점을 옆에 붙이고, 지침상 꼭 넣어야 하는데 빠진 사업을 찾아 줍니다.</p>
+<body class="w-body"><!--w-bar--><header class="w-bar"><a class="w-up" href="../index.html"><svg class="w-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>업무</span></a><strong>예산요구서 근거 찾기</strong><div class="w-slot"><!--slot--><!--/slot--></div><details class="w-sw"><summary>다른 도구<svg class="w-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav aria-label="다른 도구"><a href="../index.html" class="w-g" style="--t:#E9EDF1"><svg class="w-art" viewBox="0 0 320 200" aria-hidden="true"><rect x="60" y="24" width="200" height="160" rx="8" fill="#fff"/><rect x="60" y="24" width="200" height="34" rx="8" fill="#2C4A6B"/><rect x="60" y="48" width="200" height="10" rx="0" fill="#2C4A6B"/><text x="160" y="47" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">오늘</text><rect x="78" y="78" width="20" height="20" rx="5" fill="#2C4A6B" stroke="#2C4A6B" stroke-width="2.5"/><rect x="110" y="85" width="104" height="7" rx="3.5" fill="#7D8894"/><rect x="78" y="112" width="20" height="20" rx="5" fill="#fff" stroke="#2C4A6B" stroke-width="2.5"/><rect x="110" y="119" width="80" height="7" rx="3.5" fill="#7D8894"/><rect x="78" y="146" width="20" height="20" rx="5" fill="#fff" stroke="#2C4A6B" stroke-width="2.5"/><rect x="110" y="153" width="118" height="7" rx="3.5" fill="#7D8894"/><path d="M82 88l5 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>오늘의 업무</b></a><a href="../class-assign/index.html" class="w-g" style="--t:#CFE5DA"><svg class="w-art" viewBox="0 0 320 200" aria-hidden="true"><rect x="14" y="26" width="68" height="160" rx="8" fill="#fff"/><text x="24" y="47" font-size="14" font-weight="800" fill="#1D5B4B" text-anchor="start">1반</text><rect x="21" y="58" width="54" height="23" rx="5" fill="#F2A79A"/><rect x="28" y="67" width="24" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="21" y="88" width="54" height="23" rx="5" fill="#F6CF73"/><rect x="28" y="97" width="24" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="21" y="118" width="54" height="23" rx="5" fill="#8FC7A8"/><rect x="28" y="127" width="24" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="21" y="148" width="54" height="23" rx="5" fill="#92B9E3"/><rect x="28" y="157" width="24" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="88" y="26" width="68" height="160" rx="8" fill="#fff"/><text x="98" y="47" font-size="14" font-weight="800" fill="#1D5B4B" text-anchor="start">2반</text><rect x="95" y="58" width="54" height="23" rx="5" fill="#F6CF73"/><rect x="102" y="67" width="24" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="95" y="88" width="54" height="23" rx="5" fill="#8FC7A8"/><rect x="102" y="97" width="29" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="95" y="118" width="54" height="23" rx="5" fill="#92B9E3"/><rect x="102" y="127" width="34" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="95" y="148" width="54" height="23" rx="5" fill="#F2A79A"/><rect x="102" y="157" width="25" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="162" y="26" width="68" height="160" rx="8" fill="#fff"/><text x="172" y="47" font-size="14" font-weight="800" fill="#1D5B4B" text-anchor="start">3반</text><rect x="169" y="58" width="54" height="23" rx="5" fill="#8FC7A8"/><rect x="176" y="67" width="24" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="169" y="88" width="54" height="23" rx="5" fill="#92B9E3"/><rect x="176" y="97" width="34" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="169" y="118" width="54" height="23" rx="5" fill="#F2A79A"/><rect x="176" y="127" width="30" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="169" y="148" width="54" height="23" rx="5" fill="none" stroke="#1D5B4B" stroke-width="1.6" stroke-dasharray="4 4"/><rect x="236" y="26" width="68" height="160" rx="8" fill="#fff"/><text x="246" y="47" font-size="14" font-weight="800" fill="#1D5B4B" text-anchor="start">4반</text><rect x="243" y="58" width="54" height="23" rx="5" fill="#92B9E3"/><rect x="250" y="67" width="24" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="243" y="88" width="54" height="23" rx="5" fill="#F2A79A"/><rect x="250" y="97" width="25" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="243" y="118" width="54" height="23" rx="5" fill="#F6CF73"/><rect x="250" y="127" width="26" height="5" rx="2.5" fill="#23282F" opacity=".55"/><rect x="243" y="148" width="54" height="23" rx="5" fill="#8FC7A8"/><rect x="250" y="157" width="27" height="5" rx="2.5" fill="#23282F" opacity=".55"/><g transform="rotate(-7 205 150)"><rect x="174" y="132" width="62" height="27" rx="6" fill="#F6CF73" stroke="#1D5B4B" stroke-width="2"/><rect x="183" y="143" width="34" height="6" rx="3" fill="#23282F" opacity=".6"/></g><path d="M226 158l3 23 5.5-6.5 8.5-.5z" fill="#23282F" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><b>반편성 도우미</b></a><a href="../disease-code/index.html" class="w-g" style="--t:#F8D6D3"><svg class="w-art" viewBox="0 0 320 200" aria-hidden="true"><rect x="24" y="30" width="272" height="52" rx="12" fill="#fff" stroke="#23282F" stroke-width="2.5"/><text x="44" y="65" font-size="24" font-weight="800" fill="#23282F" text-anchor="start">B01.9</text><path d="M122 44v25" stroke="#9A2F3F" stroke-width="2.5"/><rect x="232" y="38" width="56" height="36" rx="8" fill="#9A2F3F"/><circle cx="257" cy="54" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M262 59l7 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="24" y="96" width="272" height="84" rx="12" fill="#9A2F3F"/><text x="44" y="142" font-size="34" font-weight="800" fill="#fff" text-anchor="start">제2급</text><text x="44" y="165" font-size="14" font-weight="600" fill="#fff" text-anchor="start">수두</text><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><circle cx="246" cy="138" r="20"/><path d="M246 118v-9M246 158v9M226 138h-9M266 138h9M232 124l-6-6M260 152l6 6M260 124l6-6M232 152l-6 6"/></g><circle cx="240" cy="134" r="4" fill="#fff"/><circle cx="252" cy="143" r="5" fill="#fff"/></svg><b>감염병 코드 판별기</b></a><a href="../training/index.html" class="w-g" style="--t:#DDD9F5"><svg class="w-art" viewBox="0 0 320 200" aria-hidden="true"><circle cx="96" cy="102" r="62" fill="none" stroke="#fff" stroke-width="22"/><circle cx="96" cy="102" r="62" fill="none" stroke="#4B3F8F" stroke-width="22" stroke-dasharray="273 390" stroke-linecap="round" transform="rotate(-90 96 102)"/><text x="96" y="113" font-size="30" font-weight="800" fill="#4B3F8F" text-anchor="middle">70%</text><g transform="rotate(5 238 104)"><rect x="186" y="42" width="108" height="124" rx="4" fill="#fff"/><text x="240" y="70" font-size="15" font-weight="800" fill="#23282F" text-anchor="middle">이수증</text><rect x="202" y="82" width="76" height="5" rx="2.5" fill="#B9B2DD"/><rect x="202" y="95" width="60" height="5" rx="2.5" fill="#B9B2DD"/><rect x="202" y="108" width="68" height="5" rx="2.5" fill="#B9B2DD"/><path d="M232 142l-6 20 10-5 10 5-6-20z" fill="#D9682F"/><circle cx="236" cy="136" r="12" fill="#F0A23C"/><circle cx="236" cy="136" r="6" fill="#fff"/></g></svg><b>연수 이력 계산기</b></a><a href="../private/index.html" class="w-g w-t" style="--t:#D9D6CE"><svg class="w-art" viewBox="0 0 320 200" aria-hidden="true"><rect x="20" y="20" width="280" height="164" rx="6" fill="#6E563C"/><rect x="28" y="28" width="264" height="70" rx="2" fill="#4C3A27"/><rect x="28" y="106" width="264" height="70" rx="2" fill="#4C3A27"/><rect x="34" y="40" width="20" height="58" rx="1.5" fill="#C7503E"/><rect x="34" y="49" width="20" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="55" y="48" width="14" height="50" rx="1.5" fill="#E3B04B"/><rect x="55" y="57" width="14" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="70" y="36" width="24" height="62" rx="1.5" fill="#3F6E8C"/><rect x="70" y="45" width="24" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="95" y="44" width="16" height="54" rx="1.5" fill="#EDE6D6"/><rect x="95" y="53" width="16" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="112" y="38" width="20" height="60" rx="1.5" fill="#5F8A5A"/><rect x="112" y="47" width="20" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="133" y="50" width="13" height="48" rx="1.5" fill="#C7503E"/><rect x="133" y="59" width="13" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="190" y="38" width="22" height="60" rx="1.5" fill="#EDE6D6"/><rect x="190" y="47" width="22" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="213" y="46" width="15" height="52" rx="1.5" fill="#3F6E8C"/><rect x="213" y="55" width="15" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="229" y="35" width="22" height="63" rx="1.5" fill="#8A6BA8"/><rect x="229" y="44" width="22" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="252" y="48" width="14" height="50" rx="1.5" fill="#E3B04B"/><rect x="252" y="57" width="14" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="267" y="40" width="20" height="58" rx="1.5" fill="#5F8A5A"/><rect x="267" y="49" width="20" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="36" y="163" width="62" height="13" rx="1.5" fill="#3F6E8C"/><rect x="41" y="151" width="54" height="12" rx="1.5" fill="#E3B04B"/><rect x="38" y="139" width="58" height="12" rx="1.5" fill="#C7503E"/><rect x="214" y="120" width="20" height="56" rx="1.5" fill="#5F8A5A"/><rect x="214" y="129" width="20" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="235" y="116" width="16" height="60" rx="1.5" fill="#EDE6D6"/><rect x="235" y="125" width="16" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="252" y="124" width="21" height="52" rx="1.5" fill="#C7503E"/><rect x="252" y="133" width="21" height="4" rx="0" fill="#23282F" opacity=".28"/><rect x="274" y="118" width="14" height="58" rx="1.5" fill="#3F6E8C"/><rect x="274" y="127" width="14" height="4" rx="0" fill="#23282F" opacity=".28"/><path d="M138 128v-14a18 18 0 0 1 36 0v14" fill="none" stroke="#D9D6CE" stroke-width="7"/><rect x="126" y="126" width="60" height="50" rx="8" fill="#F0B44A"/><circle cx="156" cy="146" r="6.5" fill="#4C3A27"/><path d="M156 148v13" stroke="#4C3A27" stroke-width="5" stroke-linecap="round"/></svg><b>개인 방</b></a></nav></details></header><script>(function(){var d=document.querySelector(".w-sw");try{if(localStorage.getItem("hj-teacher")!=="1")document.querySelectorAll(".w-t").forEach(function(e){e.hidden=true})}catch(e){}document.addEventListener("click",function(e){if(!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.firstChild.focus()}})})()</script><!--/w-bar-->
+<div class="bh"><div class="wrap">
+<p>작년 요구서를 올리면 항목마다 2027 편성 지침의 근거와 바뀐 단가를 옆에 붙이고, 빠진 필수 사업을 찾아 줍니다.</p>
 <div class="ctl">
 <label class="f">부서<select id="dept"></select></label>
-<label class="drop" id="drop" for="file"><b>작년 파일 올리기</b><small>.xlsx · .xls · .csv, 여러 개 가능 (한글 파일은 엑셀로 저장 후)</small><input id="file" type="file" accept=".xlsx,.xls,.xlsm,.csv" multiple hidden></label>
+<label class="drop" id="drop" for="file"><b>2026 요구서 파일</b><small>엑셀(xlsx, xls)이나 csv, 여러 개도 돼요</small><i>파일 고르기</i><input id="file" type="file" accept=".xlsx,.xls,.xlsm,.csv" multiple hidden></label>
 </div>
-<p class="note" id="srcnote" style="margin:10px 0 0"></p>
-</div></header>
-<main>
-<section class="band" style="padding-top:0;padding-bottom:0"><div class="wrap">
-<div class="sum" id="sum"></div>
+<p class="note" id="srcnote" style="margin:12px 0 0"></p>
+</div></div>
+<main><div class="wrap">
 <div id="maps"></div>
-<div class="bar"><h2>항목별 근거</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="copy">표 복사</button><button class="pri" id="dl">2027 요구서 초안 받기 (.xlsx)</button></div></div>
+<div class="sum" id="sum"></div>
+<div class="bar" id="top2"><h2>항목별 근거</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="copy">표 복사</button><button class="pri" id="dl">2027 요구서 초안 받기</button></div></div>
 <div id="msg" role="status"></div>
+<div class="lh" aria-hidden="true"><span>작년 항목</span><span>2027 요구액</span><span>지침 근거와 확인할 것</span></div>
 <div id="rows"></div>
-<div class="bar" style="margin-top:36px" id="missH"><h2 id="missT">작년 파일에 없는 필수 편성 사업</h2></div>
-<p class="note" style="margin:0 0 8px">이 부서 담당(추정)으로 묶인 지침상 반드시 편성 사업 가운데 작년 항목과 연결되지 않은 것입니다. 추가하면 위 목록과 내려받는 파일에 붉은 줄로 들어갑니다.</p>
+<div class="bar" id="missH"><h2 id="missT">작년 파일에 없는 필수 편성 사업</h2></div>
+<p class="note" id="missN" style="margin:0 0 14px">지침상 꼭 편성할 사업 가운데 작년 항목과 이어지지 않은 것입니다. 추가하면 위 목록과 내려받는 파일에 붉은 줄로 들어갑니다.</p>
 <div id="miss"></div>
-</div></section>
-</main>
-<footer class="band"><div class="wrap">
-<p><b>근거 자료</b><br>· 2027학년도 학교회계 예산편성 기본지침 부록 — 사업설명서(부산광역시교육청): 필수 편성 사업 55개의 쪽수·핵심 기준·원문<br>· 【붙임2】 2027학년도 예산편성 교직원 사전 교육자료(동일중앙초 행정실): 달라진 점, 단가 변경, 작성 요령, 업무추진비 기준<br>· 부서 담당은 2026 학교교육계획서 업무분장표 기준 추정이라 2027 분장이 확정되면 달라질 수 있습니다.</p>
-<p>근거 연결은 낱말 일치로 자동 추정한 것이라 틀릴 수 있습니다. 항목마다 연결된 사업을 직접 바꿀 수 있습니다. 올린 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다.</p>
-</div></footer>
+</div><div class="bf"><div class="wrap">
+<details><summary>근거 자료와 한계</summary>
+<p>2027학년도 학교회계 예산편성 기본지침 부록, 사업설명서(부산광역시교육청): 필수 편성 사업 55개의 쪽수, 핵심 기준, 원문<br>【붙임2】 2027학년도 예산편성 교직원 사전 교육자료(동일중앙초 행정실): 달라진 점, 단가 변경, 작성 요령, 업무추진비 기준<br>부서 담당은 2026 학교교육계획서 업무분장표 기준 추정이라 2027 분장이 확정되면 달라질 수 있습니다.</p>
+<p>근거 연결은 낱말 일치로 자동 추정한 것이라 틀릴 수 있습니다. 항목마다 연결된 사업을 직접 바꿀 수 있습니다.</p></details>
+<p>올린 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다.</p>
+</div></div></main><!--w-foot--><footer class="w-foot"><p>만든 사람: 초등교사 홍지희</p></footer><!--/w-foot-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
@@ -225,11 +246,11 @@ function render(){
   const linked=items.filter(x=>x.match!=null).length,warn=items.filter(x=>x.ca.length||x.ch.length).length;
   const miss=missing();
   $("#sum").innerHTML=[[items.filter(x=>!x.added).length+"개","작년 항목"],[linked+"개","지침 근거 연결"],[warn+"개","달라진 점·주의"],[miss.length+"개","빠진 필수 사업"],[won(t27)+"원",`2027 합계 (작년 ${won(t26)}원, <span class="${t27>=t26?"up":""}">${t27>=t26?"+":""}${won(t27-t26)}</span>)`]].map(([a,b],i)=>`<div><b class="${i===4?"num":"num"}" style="${i===4?"font-size:clamp(20px,2.4vw,26px)":""}">${esc(a)}</b><span>${b}</span></div>`).join("");
-  $("#srcnote").textContent=files.length?"읽은 파일: "+files.map(f=>f.name).join(", ")+(sampleOn?" — 예시 데이터입니다. 실제 작년 파일을 올리면 바뀝니다.":""):"";
-  $("#maps").innerHTML=files.map((f,fi)=>f.sheets.map((s,si)=>{
+  $("#srcnote").textContent=files.length?"읽은 파일: "+files.map(f=>f.name).join(", ")+(sampleOn?". 예시 자료예요. 작년 파일을 올리면 바뀝니다.":""):"";
+  $("#sum").hidden=$("#top2").hidden=!items.length;$("#maps").innerHTML=files.map((f,fi)=>f.sheets.map((s,si)=>{
     const hdrRow=s.m?s.aoa[s.m.hdr]||[]:[];const ncol=Math.max(0,...s.aoa.slice(0,40).map(r=>(r||[]).length));
     const opts=sel=>`<option value="">(없음)</option>`+Array.from({length:ncol},(_,c)=>`<option value="${c}"${sel===c?" selected":""}>${String.fromCharCode(65+c%26)}${c>25?c:""}열 ${esc(cell(hdrRow[c])).slice(0,12)}</option>`).join("");
-    return `<details class="map"><summary>${esc(f.name)} · ${esc(s.name)} — ${s.m?`${s.m.hdr+1}행을 머리글로 읽음`:"머리글을 찾지 못함, 열을 직접 골라 주세요"}</summary>
+    return `<details class="map"><summary>${esc(f.name)} · ${esc(s.name)}, ${s.m?`${s.m.hdr+1}행을 머리글로 읽음`:"머리글을 찾지 못함, 열을 직접 골라 주세요"}</summary>
     <label style="display:inline-flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" data-f="${fi}" data-s="${si}" data-k="use"${s.use?" checked":""}> 이 시트 읽기</label>
     <div class="g"><label>머리글 행<input type="number" min="1" value="${s.m?s.m.hdr+1:1}" data-f="${fi}" data-s="${si}" data-k="hdr"></label>${FIELDS.map(([k,l])=>`<label>${l}<select data-f="${fi}" data-s="${si}" data-k="${k}">${opts(s.m?s.m.map[k]:null)}</select></label>`).join("")}</div></details>`}).join("")).join("");
   $("#rows").innerHTML=items.length?items.map((x,i)=>{
@@ -240,8 +261,8 @@ function render(){
     <div class="mid"><label class="note" for="a${i}">2027 요구액(원)</label><input id="a${i}" type="text" inputmode="numeric" value="${won(x.amt27)}" data-k="amt27">
     <div class="d num">${d===0?"작년과 같음":(d>0?"+":"")+won(d)+"원"}</div>
     <select data-k="st" aria-label="처리">${["유지","조정","삭제"].map(s=>`<option${s===x.st?" selected":""}>${s}</option>`).join("")}</select>${x.added?`<button data-k="rm">목록에서 빼기</button>`:""}</div>
-    <div class="ev">${ruleBlock(x)}${x.ch.map(([k,m])=>`<div class="c"><span class="chip">2027 ${esc(k)}</span>${esc(m)}</div>`).join("")}${x.ca.map(m=>`<div class="x"><span class="chip w">주의</span>${esc(m)}</div>`).join("")}${optList(x)}</div></div>`}).join(""):`<div class="empty"><p style="margin:0 0 8px"><b>${esc(dept)}</b>${dept===ALL?"":"의"} 작년 예산요구서 파일을 위 \'작년 파일 올리기\'에 올리면 여기에 항목마다 2027 지침 근거가 나옵니다.${dept!=="교육과정부"&&!files.length?" (예시 파일은 교육과정부만 있습니다.)":""}</p><p style="margin:0">파일이 없어도 아래 <a href="#missH">${esc(dept===ALL?"모든 부서":dept)} 필수 편성 사업 ${missing().length}개</a>는 지금 바로 볼 수 있습니다.</p></div>`;
-  $("#missT").textContent=(dept===ALL?"모든 부서":dept)+" — 작년 파일에 없는 필수 편성 사업";let lastD="";$("#miss").innerHTML=miss.length?miss.map(r=>`${dept===ALL&&r.d!==lastD?`<h3 class="grp">${esc(lastD=r.d)}</h3>`:""}<div class="row"><div class="o"><div class="biz">${esc(r.g)} · 부록 ${esc(r.p)} · 담당(추정) ${esc(r.d)}</div><div class="it">${esc(r.n)}</div></div><div class="mid"><button class="pri" data-add="${r.i}">요구서에 추가</button></div><div class="ev"><div>${esc(r.k)}</div><details><summary>지침 원문 보기</summary><pre class="t">${esc(r.t)}</pre></details></div></div>`).join(""):`<p class="empty">이 부서로 묶인 필수 사업은 모두 작년 항목과 연결되었습니다.</p>`;
+    <div class="ev">${ruleBlock(x)}${x.ch.map(([k,m])=>`<div class="c"><span class="chip">2027 ${esc(k)}</span>${esc(m)}</div>`).join("")}${x.ca.map(m=>`<div class="x"><span class="chip w">주의</span>${esc(m)}</div>`).join("")}${optList(x)}</div></div>`}).join(""):`<div class="empty"><p style="margin:0 0 8px"><b>${esc(dept)}</b>${dept===ALL?"":"의"} 작년 예산요구서 파일을 위에 올리면 여기에 항목마다 2027 지침 근거가 나옵니다.${dept!=="교육과정부"&&!files.length?" (예시 파일은 교육과정부만 있습니다.)":""}</p><p style="margin:0">파일이 없어도 아래 <a href="#missH">${esc(dept===ALL?"모든 부서":dept)} 필수 편성 사업 ${missing().length}개</a>는 지금 바로 볼 수 있습니다.</p></div>`;
+  $("#missT").textContent=(dept===ALL?"모든 부서":dept)+"에서 빠진 필수 편성 사업";let lastD="";$("#miss").innerHTML=miss.length?miss.map(r=>`${dept===ALL&&r.d!==lastD?`<h3 class="grp">${esc(lastD=r.d)}</h3>`:""}<div class="row"><div class="o"><div class="biz">${esc(r.g)} · 부록 ${esc(r.p)} · 담당(추정) ${esc(r.d)}</div><div class="it">${esc(r.n)}</div></div><div class="mid"><button data-add="${r.i}">요구서에 추가</button></div><div class="ev"><div>${esc(r.k)}</div><details><summary>지침 원문 보기</summary><pre class="t">${esc(r.t)}</pre></details></div></div>`).join(""):`<p class="empty">이 부서로 묶인 필수 사업은 모두 작년 항목과 연결되었습니다.</p>`;
 }
 function missing(){const got=new Set(items.map(x=>x.match));return deptRules(dept).filter(r=>!got.has(r.i))}
 async function readFile(f){
@@ -417,6 +438,25 @@ render();boot();
  function q(){if(!busy){busy=1;requestAnimationFrame(run)}}
  window.__hjFt=q;
  function go(){run();if(window.ResizeObserver)new ResizeObserver(q).observe(D.body);addEventListener('resize',q);addEventListener('load',q);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(q)}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
+/*CRN*/
+/* 저작권 안내 링크(2026-12-26 선생님 '필요한 모든 곳에'): '만든 사람: 초등교사 홍지희' 줄이 화면에 보이면 그 줄 끝에 붙임.
+   꼬리말에 저작권 줄이 이미 있는 쪽·과학 '한 화면' 앱(쪽 나눔)·인쇄, 그리고 학생이 쓰는 활동 화면에는 넣지 않음(2026-12-26 선생님 '남색 줄 있는 모든 곳에, 단 학생 활동은 제외') — 선생님이 쓰는 도구 폴더에만 */
+(function(){
+ var Q=location.pathname;if(!/\/(craft|lesson-tools|qr|shorturl|label|cert|pdf|sign|stamp|thinking|today|youtube|guide3d)\//.test(Q)||/\/project\/thinking\//.test(Q)||window.__hjCr)return;window.__hjCr=1;var D=document,L=location,t=0;
+ var U=L.hostname==='hongjihee1005.github.io'&&/^\/math-game\//.test(L.pathname)?L.origin+'/math-game/copyright.html':'https://hongjihee1005.github.io/hong_teacher/copyright.html';
+ function run(){t=0;if(!D.body||D.documentElement.classList.contains('hs-sci')||D.getElementById('ovNavMade'))return;
+  var w=D.createTreeWalker(D.body,4,{acceptNode:function(n){return /만든\s사람\s*:?\s*초등교사\s홍지희/.test(n.nodeValue)?1:3}}),n,A=[];while(n=w.nextNode())A.push(n);
+  A.forEach(function(n){var e=n.parentElement;if(!e||/^(SCRIPT|STYLE|TEXTAREA|TITLE|OPTION|BUTTON|A)$/.test(e.tagName)||e.closest('svg,.hj-crl,.hj-hero,button,a'))return;
+   if(!e.offsetParent&&getComputedStyle(e).position!=='fixed'||e.querySelector('.hj-crl'))return;
+   var f=e.closest('footer,.hjfoot')||e;if(f.querySelector('.hj-cr,.hj-crl,a[href*="copyright.html"]'))return;
+   if(!D.getElementById('hj-crs')){var c=D.createElement('style');c.id='hj-crs';c.textContent='.hj-crl{white-space:nowrap}.hj-crl a{color:inherit!important;font:inherit!important;background:none!important;border:0!important;padding:2px!important;margin:0!important;display:inline!important;text-decoration:underline!important;text-underline-offset:3px}@media print{.hj-crl{display:none!important}}';D.head.appendChild(c)}
+   var s=D.createElement('span');s.className='hj-crl';s.appendChild(D.createTextNode(' · '));var a=D.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='저작권 안내';s.appendChild(a);e.insertBefore(s,n.nextSibling)});
+  /* 만든 사람 줄이 없는 메뉴: 차근차근 시리즈의 차시 고르기, 꼬리말 없는 메뉴 쪽 */
+  var M=D.querySelector('section#menu.menu')||(D.querySelector('.hj-top')&&!D.querySelector('footer')?D.querySelector('main'):null);
+  if(M&&!D.querySelector('.hj-crl,a[href*="copyright.html"]')){var p=D.createElement('p');p.className='hj-crl';p.style.cssText='text-align:center;font-size:15px;margin:28px 0 14px;opacity:.85';p.appendChild(D.createTextNode('\u00a9 초등교사 홍지희 · '));var b=D.createElement('a');b.href=U;b.target='_blank';b.rel='noopener';b.textContent='저작권 안내';b.style.color='inherit';p.appendChild(b);M.appendChild(p)}}
+ function q(){if(!t)t=setTimeout(run,300)}
+ function go(){run();new MutationObserver(q).observe(D.body,{childList:true,subtree:true})}
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
 </script><!--/hj-logo--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
 (function(){

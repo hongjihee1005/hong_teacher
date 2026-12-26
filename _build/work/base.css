@@ -1,0 +1,24 @@
+/* 감염병·연수·개인 방이 함께 쓰는 바탕(2026-12-26). 이름 lt-는 예전 그대로 */
+:root{--bg:var(--w-bg);--paper:var(--w-card);--ink:var(--w-ink);--soft:var(--w-soft);--line:var(--w-line);--acc:var(--w-acc);--ok:var(--w-ok);--bad:var(--w-warn);--display:var(--w-font);--body:var(--w-font)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--w-font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,3.4vw,48px) 64px}
+h1{font-size:clamp(28px,3vw,36px);line-height:1.25;font-weight:750;letter-spacing:-.03em;margin:0}
+h2{font-size:21px;line-height:1.35;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+p,li{text-wrap:pretty}
+.lt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lt-in{flex:1 1 260px;min-width:0;font:inherit;padding:10px 14px;min-height:48px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:var(--w-r);background:var(--paper);color:var(--ink)}
+.lt-in:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+.lt-in::placeholder{color:var(--soft);opacity:.85}
+textarea.lt-in{min-height:90px;resize:vertical;flex-basis:100%;width:100%}
+.lt-btn{font:inherit;font-weight:650;min-height:46px;padding:0 18px;border-radius:var(--w-r);border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.lt-btn:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.lt-btn.go{background:var(--acc);color:var(--w-on)}.lt-btn.go:hover{filter:brightness(1.12)}
+.lt-btn:disabled{opacity:.5;cursor:default}
+.lt-lab{display:block;font-weight:650;font-size:15px;color:var(--soft);margin:0 0 6px}
+.lt-msg{font-size:15.5px;color:var(--soft);margin:8px 0 0}.lt-msg.bad{color:var(--bad)}.lt-msg.ok{color:var(--ok)}
+.lt-note{font-size:15.5px;color:var(--soft);margin:10px 0 0;padding-left:1.15em}.lt-note li{margin:5px 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.w-more{border-top:1px solid var(--line);margin-top:40px;padding-top:6px}.w-more>summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--soft);list-style:none}
+.w-more>summary::-webkit-details-marker{display:none}.w-more>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}.w-more[open]>summary::before{transform:rotate(45deg)}
