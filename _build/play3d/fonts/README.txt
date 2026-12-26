@@ -5,3 +5,4 @@ dh 도현 · bf 베이글팻원 · sm 송명 · gb 고운바탕 · bh 검은고�
 gs 가속원(Gasoek One) · sf 선플라워(굵은 것) · ob 오빗 · dp 디필레이아(@fontsource, 2026-12-26 더함)
 nm 나눔명조(굵은 것, 네이버) · ys 연성 · gg 구기 · cf 큐트폰트(@fontsource, 2026-12-26 더함)
 dg 동글(굵은 것) · es 동해독도 · ns 본명조(Noto Serif KR, 가장 굵은 것) · ps 푸어스토리(@fontsource 5, 2026-12-26 더함)
+sd 싱글데이 · st 스타일리시 · kh 기랑해랑 · nc 나눔고딕코딩(굵은 것, 네이버)(@fontsource, 2026-12-26 더함)
