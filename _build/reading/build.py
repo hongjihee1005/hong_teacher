@@ -246,7 +246,7 @@ def write(name, title, h1, sub, desc, body, js, crumb=''):
 
 def build():
     L = shelf(); n = 0
-    H1 = '독서교육 추천도서'; SUB = '학년과 교과를 고르면 여러 기관이 추천한 책이 나와요. 추천한 곳이 많은 책부터 놓았어요.'
+    H1 = '독서교육 추천도서'; SUB = '학년과 교과를 고르면 여러 기관이 추천한 책이 나와요. 학년마다 추천한 곳이 많은 책부터 놓았어요.'
     D = '여러 도서관, 교육청, 독서 단체가 함께 추천한 책 목록과 추천 기관'
     n += write('index.html', H1, H1, SUB, f'{H1}: {D}', *shelf_page(L))
     for i, p in enumerate(PAGES):
