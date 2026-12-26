@@ -213,6 +213,11 @@ def gfind(g, gd):
         nm = re.sub(r'^[^\w가-힣]+', '', nm).strip()
         if not nm or href in seen: return
         seen.add(href); rows.append([nm, href, where])
+    # 단원 이름(2026-12-26): 선생님은 보통 단원으로 찾으므로 맨 앞에. 누르면 그 단원이 펼쳐짐(#unit-N)
+    import importlib.util as U; sp = U.spec_from_file_location('hj_home', ROOT / '_build/home/home.py'); hm = U.module_from_spec(sp); sp.loader.exec_module(hm)
+    for k, v, c in [(k, v, c) for k, b in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S) for v, c in re.findall(r'<div class="hd2-c" data-v="([^"]+)">(.*?)</div></div>', b, re.S)]:
+        for u, _, t in hm.links(c, 'hd-sem'):
+            for n, x in hm.units(f'grade{g}/{u}'): add(x, f'{u}#unit-{n}', f'{SUBJ_NM.get(k, "")} {"교과서" if v == "교과서" else "홍지희 버전"} {t} {n}단원')
     for k, body in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
         sub = SUBJ_NM.get(k, '')
         for lab, cells in re.findall(r'<span class="hd-lab">(.*?)</span><div class="hd-sems">(.*?)</div>', body, re.S):
@@ -241,21 +246,26 @@ def play3d(g):
         if not ln.strip() or ln[0] == '#': continue
         c = [x.strip() for x in ln.split('|')]; a, z = map(int, c[3].split('-'))
         if a <= g <= z: yield c[0], c[1]
-GEX = {1: '받아쓰기, 수학 게임', 2: '받아쓰기, 곱셈', 3: '분수, 자석, 지도', 4: '각도, 물, 지역', 5: '비율, 빛, 역사', 6: '비례식, 산과 염기, 역사'}
+GEX = {1: '받아쓰기, 게임', 2: '받아쓰기, 곱셈', 3: '분수, 동물, 소리', 4: '각도, 자석, 지역', 5: '분수, 날씨, 유물', 6: '비와 비율, 산과 염기'}   # 예시는 실제로 찾아지는 말만(고치면 한 번씩 넣어 볼 것)
 
 def put_gdir(s, rel):
     s = GDIR_RE.sub('', s)
+    # 2026-12-26: 첫 화면은 '앞이 열린 학교', 학년 쪽은 '교실 책상' — 화면은 _build/home/home.py
+    import importlib.util as U; sp = U.spec_from_file_location('hj_home', ROOT / '_build/home/home.py'); hm = U.module_from_spec(sp); sp.loader.exec_module(hm)
     m = re.fullmatch(r'grade(\d)/index\.html', rel)
     if m:
         g = int(m.group(1)); gd = gdir(g, '')
-        blk = '<!--hj-gdir-->' + gfind(g, gd) + gd + '<!--/hj-gdir-->'
+        blk = '<!--hj-gdir-->' + hm.grade(g, gd, gfind(g, gd)) + '<!--/hj-gdir-->'
         # 원래 카드 묶음은 처음엔 'grid', 한 번 적용한 뒤엔 'grid hj-gold' — 둘 다 찾아야 다시 돌려도 길잡이가 남음(2026-10-29 학년 쪽이 비던 일)
         return re.sub(r'<div class="grid(?: hj-gold)?">', lambda m: blk + '<div class="grid hj-gold">', s, count=1)
+    m = re.fullmatch(r'grade(\d)/(korean|math|social|science)/(?:(sem\d(?:-\w+)?)/)?index\.html', rel)   # 과목방·학기 목록(2026-12-27, _build/home/subj.py)
+    if m:
+        sp = U.spec_from_file_location('hj_subj', ROOT / '_build/home/subj.py'); sj = U.module_from_spec(sp); sp.loader.exec_module(sj); g, k = int(m[1]), m[2]
+        blk = sj.lst(g, k, m[3]) if m[3] else sj.room(g, k, gdir(g, '../'))
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if rel == 'index.html':
-        tabs = ''.join(f'<a class="hd-tab" href="grade{g}/index.html" data-g="{g}" role="tab"><b>{g}</b>학년</a>' for g in range(1, 7))
-        pan = ''.join(gdir(g, f'grade{g}/') for g in range(1, 7))
-        blk = f'<!--hj-gdir--><div class="hj-ghub"><div class="hd-tabs" role="tablist" aria-label="학년 고르기">{tabs}</div>{pan}</div><!--/hj-gdir-->'
-        return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', blk + r'\1', s, count=1)
+        blk = hm.block(gdir, s)
+        return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', lambda m: blk + m[1], s, count=1)
     return s
 
 # ───────── 사이트 틀(2026-10-27): 위 머리 막대 · 제목 띠 · 꼬리말 상표 ─────────
