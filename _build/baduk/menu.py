@@ -14,7 +14,7 @@ CSS = '''
 @.bm-go a{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border-radius:12px;background:var(--go);color:#fff;font-size:20px!important;font-weight:800;text-decoration:none}@.bm-go a:hover{background:#9C3821}
 @.bm ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}
 @.bm li a{position:relative;display:block;text-align:center;color:inherit;text-decoration:none;padding:0 0 14px}
-@.bm li img{display:block;width:min(100%,290px);height:auto!important;aspect-ratio:900/800;object-fit:cover;object-position:50% 50%;margin:0 auto;transition:transform .25s}@.bm li a:hover img{transform:translateY(-8px)}
+@.bm li img{display:block;width:min(100%,290px);height:auto!important;aspect-ratio:900/840;object-fit:cover;object-position:50% 50%;margin:0 auto;transition:transform .25s}@.bm li a:hover img{transform:translateY(-8px)}
 @.bm li b{display:block;font-size:16px!important;font-weight:700;color:var(--deep)}@.bm li strong{display:block;font-size:24px!important;font-weight:800;line-height:1.25;letter-spacing:-.03em}@.bm li a:hover strong{text-decoration:underline;text-underline-offset:5px}
 @.bm li span{display:block;margin-top:4px;font-size:16px!important;line-height:1.45;color:var(--soft);font-weight:600}
 @.bm li em{display:block;margin-top:4px;font-style:normal;font-size:15.5px!important;font-weight:700;color:var(--deep)}
