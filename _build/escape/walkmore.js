@@ -1,0 +1,22 @@
+/* 탈출 뒤 새 문제 점검: node _build/escape/walkmore.js <방 …> — 방마다 1280·390에서 탈출 화면 → 새 문제(틀리기 섞어 끝까지) → 되돌아보기 → 결과 화면. SHOT=폴더면 찍음. 서버 8765 */
+const { chromium } = require('playwright'), OUT = process.env.SHOT, SF = process.env.SUF || '-3d';
+(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  for (const g of process.argv.slice(2)) {
+    const p = await b.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }), E = []; p.on('pageerror', e => E.push(e.message)); await p.addInitScript(() => { try { localStorage.setItem('hj-escape-snd', '0') } catch (e) { } });
+    await p.goto('http://127.0.0.1:8765/project/escape/' + g + SF + '.html', { timeout: 60000 }); await p.waitForFunction('window.ESD', null, { timeout: 60000 }); await p.waitForTimeout(500);
+    const go = s => p.evaluate(s => { const e = document.querySelector(s); if (!e) throw Error('없음 ' + s); e.click() }, s), over = async m => { const r = await p.evaluate(() => { const o = [], w = document.documentElement; if (w.scrollWidth > innerWidth + 1) o.push('쪽 가로'); document.querySelectorAll('.es-rvb,.es-rvb *,.es-nt').forEach(e => { const q = e.getBoundingClientRect(); if (q.width && (q.right > innerWidth + 1 || q.left < -1)) o.push(e.className || e.tagName) }); return [...new Set(o)].slice(0, 4) }); if (r.length) E.push(m + ' 넘침 ' + r) };
+    for (const [w, h] of [[1280, 720], [390, 800]]) {
+      await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => { const s = ESD.st(); s.t0 = Date.now(); s.sec = 754; s.nt = s.wt = null; ESD.win() }); await p.waitForTimeout(OUT ? 1600 : 200); await over('탈출');
+      const v = await p.evaluate(() => { const e = document.querySelector('.es-nt'), q = e.getBoundingClientRect(); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return t === e || e.contains(t) }); if (!v) E.push(w + ' 새 문제 단추가 가려짐'); if (OUT) await p.screenshot({ path: `${OUT}/${g}-${w}-win.png` });
+      await go('.es-nt'); let n = 0; while (await p.evaluate(() => !!document.querySelector('.es-rvq')) && n++ < 12) {
+        await over('물음' + n); const bad = n === 1 || n === 3; const r = await p.evaluate(bad => { const x = ESD.nt().q[0].x, put = v => { if (x.o) [...document.querySelectorAll('[data-rv]')].find(e => e.dataset.rv === v).click(); else { const f = document.querySelector('.es-rvf'); f.querySelector('input').value = v; f.querySelector('button').click() } }, m = () => document.querySelector('.es-rvm').textContent; if (/undefined|NaN/.test(document.querySelector('.es-rv').textContent)) return '글 ' + x.q; if (bad) { put(x.o ? x.o[1] : '7777'); if (!/생각 열쇠/.test(m())) return '열쇠 없음'; put(x.o ? x.o[2] : '7778'); if (!/답은/.test(m())) return '풀이 없음' } else { put(x.o ? x.o[0] : x.a); if (!/맞았어요/.test(m())) return '맞은 답이 틀림 ' + x.q } return '' }, bad); if (r) E.push(r);
+        await over('풀이' + n); if (OUT && n < 3) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${OUT}/${g}-${w}-q${n}.png` }) } await go('[data-a=noten]') }
+      if (n !== 6) E.push(w + ' 물음 수 ' + n); const L = await p.evaluate(() => [document.querySelectorAll('.es-rvl li').length, window.ER.scenes.flatMap(s => s.objs).filter(o => o.lock).length]); if (L[0] !== L[1]) E.push('되돌아보기 ' + L); await over('되돌아보기'); if (OUT) await p.screenshot({ path: `${OUT}/${g}-${w}-end.png` });
+      await go('[data-a=notex]'); await p.waitForTimeout(150); if (!await p.evaluate(() => /4개 가운데 2개/.test(document.querySelector('.es-win').textContent))) E.push('결과에 새 문제 수 없음')
+    }
+    /* 연 자물쇠의 풀이, 틀린 까닭 */
+    const s = await p.evaluate(() => { const o = [], A = ER.scenes.flatMap(s => s.objs).filter(x => x.lock); A.forEach(x => { const L = x.lock, c = L.t === 'num' ? L.code.split('').map(Number) : L.code, t = [c.slice().reverse(), c.slice(1).concat(c[0]), c.map(() => c[0]), []].filter(e => e.join() !== c.join()); t.forEach(e => { let r; try { r = ESD.why(L, e) } catch (q) { r = 'ERR ' + q.message } if (/ERR|undefined/.test(r)) o.push(x.id + ' ' + r) }) }); return o }); s.forEach(x => E.push(x));
+    console.log(E.length ? '문제' : 'OK', g, [...new Set(E)].slice(0, 6).join(' / ')); await p.close()
+  } await b.close()
+})().catch(e => { console.log('멈춤', process.argv.slice(2).join(), e.message.slice(0, 300)); process.exit(1) });

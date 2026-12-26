@@ -20,6 +20,7 @@ from rooms import ROOMS, ORDER, ONLY
 LTYPES = {'num', 'dir', 'color', 'shape'}
 ARTS = None
 
+import more as more_; MORE = more_.load()
 def artsrc():
     """art.js + 주제마다 더한 그림 art_<주제>.js(ART.A.이름 = function …)"""
     return ''.join(f.read_text(encoding='utf-8') + '\n' for f in [HERE / 'art.js'] + sorted(HERE.glob('art_*.js')))
@@ -195,7 +196,7 @@ def build(r):
         o = dict(o)
         if 'lock' in o: o['lock'] = {k: v for k, v in o['lock'].items() if k != 'chk'}
         return o
-    data = dict(id=r['id'], idx=ORDER.index(r['id']), g=g, title=r['title'], intro=r['intro'], story=r.get('story', []), mission=r.get('mission'), dialog=r.get('dialog') or [], outro_dialog=r.get('outro_dialog') or [], combine=r.get('combine', []), outro=r['outro'], items=r['items'], flow=r['flow'], scenes=[dict(sc, objs=[strip(o) for o in sc['objs']]) for sc in r['scenes']])
+    data = dict(id=r['id'], idx=ORDER.index(r['id']), g=g, title=r['title'], intro=r['intro'], story=r.get('story', []), mission=r.get('mission'), dialog=r.get('dialog') or [], outro_dialog=r.get('outro_dialog') or [], combine=r.get('combine', []), more=MORE.get(r['id']), outro=r['outro'], items=r['items'], flow=r['flow'], scenes=[dict(sc, objs=[strip(o) for o in sc['objs']]) for sc in r['scenes']])
     rep = {'TITLE': r['title'], 'DESC': re.sub(r'\*\*(.+?)\*\*', r'\1', r['intro']), 'ICO': icon(r['ico']), 'SUB': f'추천 {g}학년 · 자물쇠와 장치 {nlock}개', 'MATH': ''.join(f'<span>{esc(x)}</span>' for x in re.sub(r'^추천 \d학년\s*·\s*', '', r['rec']).split('·')), 'GNAV': gnav, 'SHEET': sheet(r),
            'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 'TOOL': artsrc() + rd(HERE / 'cast.js') + '\n' + rd(HERE / 'escape.js'), 'SHELL': rd(MT / 'shell.js'),
            'CSS': rd(MT / 'page.css').replace('{ACC}', r['acc']).replace('{TOOLCSS}', rd(HERE / 'escape.css')), 'HEADSNIP': rd(OG / 'head_snip.html'),
