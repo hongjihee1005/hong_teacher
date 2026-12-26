@@ -120,6 +120,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('기초 학습 음악 감상실', ('_build/listen/', '_build/music/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['common/listen/w*.html'], [('.', ['_build/listen/build.py'])]),
     ('공통 기초연산', '_build/arith/', ['common/arith/[!i]*.html'], [('.', ['_build/arith/build.py'])]),
     ('기초 학습 메뉴·단계 지도', ('_build/basic/', '_build/arith/skills.js', '_build/arith/menu.py'), ['common/index.html', 'common/arith/index.html', 'common/study/index.html', 'project/daily/index.html'], [('.', ['_build/basic/menu.py']), ('.', ['_build/arith/menu.py']), ('.', ['_build/basic/pick.py'])]),
+    ('수학게임 메뉴 판', ('_build/mathmenu/',), ['project/math/index.html'], [('.', ['_build/mathmenu/menu.py'])]),
     ('공통 받아쓰기·맞춤법', ('_build/dictation/', '_build/break/', '_build/lvtab/'), ['common/dictation/g*.html', 'grade*/korean/dictation/index.html'], [('.', ['_build/dictation/build.py'])]),
     ('공통 속담·관용어·사자성어', '_build/words/', ['common/words/[!i]*.html'], [('.', ['_build/words/build.py'])]),
     ('기초 학습 타자 연습', ('_build/typing/', '_build/words/data/proverb.txt', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['common/typing/[!i]*.html'], [('.', ['_build/typing/build.py'])]),
