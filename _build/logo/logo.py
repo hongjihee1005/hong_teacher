@@ -18,7 +18,7 @@ def js(mode):
 FOOT = (ROOT / '_build/theme/foot.js').read_text(encoding='utf-8')   # 꼬리말은 언제나 화면 맨 아래
 CRN = '<!--hj-crn--><script>' + FOOT.split('/*CRN*/')[1].strip() + '</script><!--/hj-crn-->'   # 저작권 안내 링크만(꼬리말 조각이 없는 쪽: 초등사회·차근차근·3D 놀이 등, 2026-12-26)
 # 이미 로고가 있거나(창체 자료실·초등사회·차근차근 시리즈·반편성 도우미·체스 수업 판) 쪽
-SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'work/class-assign/', 'special/chess/class/', 'project/detective/', 'project/writing/', 'project/soundtown/')
+SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'work/class-assign/', 'special/chess/class/', 'project/detective/', 'project/writing/', 'project/soundtown/', 'project/bookroom/')
 # 로고 지킴이(keep.js, 2026-12-25 선생님 '로고 되돌아오게'): 지우거나 숨기거나 바꾼 로고를 되돌림. 3D 그림 안의 로고(mark3d)만 있는 쪽은 필요 없음
 KEEP_Q = 'img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]'
 KEEP = '<!--hj-keep--><script>' + (HERE / 'keep.js').read_text(encoding='utf-8').strip().replace('{Q}', KEEP_Q) + '</script><!--/hj-keep-->'
@@ -41,7 +41,7 @@ def apply(f):
     if keeps(f, s): j = s.rfind('</body>'); s = s[:j] + KEEP + s[j:]
     s = re.sub(r'<!--hj-crn-->.*?<!--/hj-crn-->', '', s, flags=re.S)
     rel = f.relative_to(ROOT).as_posix()
-    if not rel.startswith(('grade', 'project/changche/play/')) and '/*CRN*/' not in s and (re.search(r'만든\s사람', s) or 'class="hj-top"' in s and '<footer' not in s or re.search(r'id="menu" class="menu"|class="menu" id="menu"', s)) and 'copyright.html' not in s and 'http-equiv="refresh"' not in s and '</body>' in s and not (rel.startswith(('_', '.git')) or '/_' in rel): j = s.rfind('</body>'); s = s[:j] + CRN + s[j:]
+    if rel.startswith(('craft/', 'lesson-tools/', 'thinking/', 'project/stamp/', 'project/guide3d/')) and '/*CRN*/' not in s and (re.search(r'만든\s사람', s) or 'class="hj-top"' in s and '<footer' not in s or re.search(r'id="menu" class="menu"|class="menu" id="menu"', s)) and 'copyright.html' not in s and 'http-equiv="refresh"' not in s and '</body>' in s and not (rel.startswith(('_', '.git')) or '/_' in rel): j = s.rfind('</body>'); s = s[:j] + CRN + s[j:]
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 if __name__ == '__main__':

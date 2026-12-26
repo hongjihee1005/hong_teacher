@@ -52,6 +52,16 @@ for k,t in {'s1':'ɐ kˈæt.','s2':'ɐ kˈæt ɪn ɐ kˈæp.','s3':'ɐ kˈæn ˌ
 # 짧은 i 골목: 첫소리 × 고를 수 있는 끝소리
 I_ON={'p':'p','w':'w','b':'b','d':'d','f':'f','l':'l','z':'z','r':'ɹ','s':'s'};I_RI={'ig':'ˈɪɡ','in':'ˈɪn','ip':'ˈɪp'}
 for r,p in I_RI.items(): O[r]=fade(word(p))
+# (fot은 나쁜 말처럼 들려 만들지 않음) 짧은 o 골목: 미국식 ɑ로 맞춤(dog·log·fog도 — 사전에 두 가지가 있어 골목 안에서 모음이 같게)
+O_ON={'p':'p','h':'h','d':'d','c':'k','l':'l','f':'f','j':'ʤ','m':'m','t':'t'};O_RI={'ot':'ˈɑt','og':'ˈɑɡ','op':'ˈɑp'}
+for r,p in O_RI.items(): O[r]=fade(word(p))
+for ons,rs in (('phdc',('ot','at','op')),('dlfj',('og','ig','op')),('mthp',('op','ip','og'))):
+    for o in ons:
+        for r in rs:
+            if o+r not in O and not os.path.exists(f'voice/{o+r}.mp3'): O[o+r]=fade(word(O_ON[o]+{**RI,'ig':'ˈɪɡ','ip':'ˈɪp',**O_RI}[r]))
+jog=O.get('jog');jog=word('ʤˈɑɡ') if jog is None else jog;x=jog;v=vowel(x,0);O['_j']=fade(x[:v+500],.004,.03);x=O['op'] if 'op' in O else word('ˈɑp');O['_o']=fade(stretch(x[int(.03*SR):int(.15*SR)],2.3),.02,.06)
+for k,t in {'u1':'ɐ dˈɑɡ, ˈɑn ɐ lˈɑɡ.','u2':'hˈɑp, dˈɑɡ, hˈɑp!','u3':'ðə dˈɑɡ hæz ɐ pˈɑt.','u4':'ɐ hˈɑt pˈɑt!','u5':'pˈɑp, pˈɑp, pˈɑp!','u6':'ɐ dˈɑɡ ˈɔn ɐ kˈɑt.'}.items():
+    a,s=say(t,'af_heart',.7 if k=='u6' else .85);e=np.where(np.abs(a)>.01)[0];O[k]=fade(a[max(0,e[0]-600):e[-1]+1500])
 # n 앞의 i는 e처럼 들리기 쉬워(pin → pen) 앞 문장을 바꿔 가장 또렷한 것을 고름
 _C=CAR
 for w,c,sp in (('pin','plˈiz lˈɪsən ænd ɹᵻpˈit ˈæftəɹ mˌi, wˈʌn mˈɔɹ tˈIm. ',.75),('bin','ðə nˈɛkst wˈɜɹd ɪz spˈɛld wɪð ˈI. ðə wˈɜɹd ɪz. ',.75),('fin','ðə nˈɛkst wˈɜɹd ɪz spˈɛld wɪð ˈI. ðə wˈɜɹd ɪz. ',.85)): CAR=c;O[w]=fade(word(w[0]+'ˈɪn',sp))

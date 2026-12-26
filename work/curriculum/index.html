@@ -117,6 +117,25 @@ footer{color:var(--soft);font-size:.8em;text-align:center;margin-top:28px}
  window.__hjFt=q;
  function go(){run();if(window.ResizeObserver)new ResizeObserver(q).observe(D.body);addEventListener('resize',q);addEventListener('load',q);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(q)}
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
+/*CRN*/
+/* 저작권 안내 링크(2026-12-26 선생님 '필요한 모든 곳에'): '만든 사람: 초등교사 홍지희' 줄이 화면에 보이면 그 줄 끝에 붙임.
+   꼬리말에 저작권 줄이 이미 있는 쪽·과학 '한 화면' 앱(쪽 나눔)·인쇄, 그리고 학생이 쓰는 활동 화면에는 넣지 않음(2026-12-26 선생님 '남색 줄 있는 모든 곳에, 단 학생 활동은 제외') — 선생님이 쓰는 도구 폴더에만 */
+(function(){
+ var Q=location.pathname;if(!/\/(craft|lesson-tools|qr|shorturl|label|cert|pdf|sign|stamp|thinking|today|youtube|guide3d)\//.test(Q)||/\/project\/thinking\//.test(Q)||window.__hjCr)return;window.__hjCr=1;var D=document,L=location,t=0;
+ var U=L.hostname==='hongjihee1005.github.io'&&/^\/math-game\//.test(L.pathname)?L.origin+'/math-game/copyright.html':'https://hongjihee1005.github.io/hong_teacher/copyright.html';
+ function run(){t=0;if(!D.body||D.documentElement.classList.contains('hs-sci')||D.getElementById('ovNavMade'))return;
+  var w=D.createTreeWalker(D.body,4,{acceptNode:function(n){return /만든\s사람\s*:?\s*초등교사\s홍지희/.test(n.nodeValue)?1:3}}),n,A=[];while(n=w.nextNode())A.push(n);
+  A.forEach(function(n){var e=n.parentElement;if(!e||/^(SCRIPT|STYLE|TEXTAREA|TITLE|OPTION|BUTTON|A)$/.test(e.tagName)||e.closest('svg,.hj-crl,.hj-hero,button,a'))return;
+   if(!e.offsetParent&&getComputedStyle(e).position!=='fixed'||e.querySelector('.hj-crl'))return;
+   var f=e.closest('footer,.hjfoot')||e;if(f.querySelector('.hj-cr,.hj-crl,a[href*="copyright.html"]'))return;
+   if(!D.getElementById('hj-crs')){var c=D.createElement('style');c.id='hj-crs';c.textContent='.hj-crl{white-space:nowrap}.hj-crl a{color:inherit!important;font:inherit!important;background:none!important;border:0!important;padding:2px!important;margin:0!important;display:inline!important;text-decoration:underline!important;text-underline-offset:3px}@media print{.hj-crl{display:none!important}}';D.head.appendChild(c)}
+   var s=D.createElement('span');s.className='hj-crl';s.appendChild(D.createTextNode(' · '));var a=D.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='저작권 안내';s.appendChild(a);e.insertBefore(s,n.nextSibling)});
+  /* 만든 사람 줄이 없는 메뉴: 차근차근 시리즈의 차시 고르기, 꼬리말 없는 메뉴 쪽 */
+  var M=D.querySelector('section#menu.menu')||(D.querySelector('.hj-top')&&!D.querySelector('footer')?D.querySelector('main'):null);
+  if(M&&!D.querySelector('.hj-crl,a[href*="copyright.html"]')){var p=D.createElement('p');p.className='hj-crl';p.style.cssText='text-align:center;font-size:15px;margin:28px 0 14px;opacity:.85';p.appendChild(D.createTextNode('\u00a9 초등교사 홍지희 · '));var b=D.createElement('a');b.href=U;b.target='_blank';b.rel='noopener';b.textContent='저작권 안내';b.style.color='inherit';p.appendChild(b);M.appendChild(p)}}
+ function q(){if(!t)t=setTimeout(run,300)}
+ function go(){run();new MutationObserver(q).observe(D.body,{childList:true,subtree:true})}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
 </script><!--/hj-logo--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
 (function(){
  var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');

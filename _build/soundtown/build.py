@@ -5,7 +5,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[1]
 rd = lambda n: (H / n).read_text(encoding='utf-8'); b64 = lambda b: base64.b64encode(b).decode()
-page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('art.js'), rd('app.js')
+page, css, data, js = rd('page.html'), rd('app.css'), rd('data.js') + rd('cast.js') + rd('art.js'), rd('app.js')
 voice = {p.stem: b64(p.read_bytes()) for p in sorted((H / 'voice').glob('*.mp3'))}
 for f in ('pap',): voice.pop(f, None)
 std = dict(re.findall(r'\[(4영\d\d-\d\d)\] (.+)', (R / '_build/changche/data/std2022.txt').read_text(encoding='utf-8')))
