@@ -1096,6 +1096,9 @@ grade1/ … grade6/
 
 ### 기타 › 수학게임 › 수학 미술 (`project/mathart/`, 2026-10-07)
 
+- **재디자인 '한 번 그으면 네 가지'(2026-12-26 선생님 '이건 방법이니까 다 할 수 있도록 하면?', 아래의 화면·파일 이야기를 대신함):** 규칙 넷(비추기 `mirror`·돌리기 `mandala`·밀기 `tile`·잇기 `string`) × 재료 셋(펜·색종이·수실)을 어떤 짝으로도. 메뉴가 곧 그림판 — 가운데 동그라미에 그으면 네 쪽에 네 규칙으로 함께 나타나고, 한 쪽을 누르면 그은 것을 가지고 그 규칙 화면(왼쪽 도구, 나머지는 모두 그림판)으로 감. 규칙 화면끼리도 '이 그림을 다른 규칙으로'로 넘김(`#seed`, 예전 그림은 되돌리기로 돌아옴). 그림 도구를 활동마다 따로 두거나 카드 네 장 메뉴로 되돌리지 말 것.
+  색종이는 그은 선을 닫아 오린 조각(거의 곧으면 종이띠), 잇기의 '내 선에'는 그은 선에 핀을 꽂아 곱셈으로 이음. 그림은 획으로 그 기기 `hj-mathart-v1`에만, 저장 파일 이름은 영어, 인쇄 A4 1쪽.
+  원본 `_build/mathart/`: `studio.js`(그리기·규칙·재료 — 메뉴와 네 화면이 함께 씀)·`room.js`·`room.css`·`home.js`·`home.css`·`menu.py`·`build.py`(활동마다 다른 도구와 글 `TOOLS`). `python3 -B _build/mathart/build.py` → `python3 -B _build/logo/logo.py project/mathart/*.html`. 메뉴의 원래 카드는 화면에서만 숨김 — 지우지 말 것.
 - 메뉴 `project/mathart/index.html`(손으로 고치는 메뉴) → `mirror`(대칭 그림: 좌우·상하·만화경 8조각) · `mandala`(각도 만다라: 2~16조각, 360°÷n, 거울) · `tile`(무늬 만들기/테셀레이션: 타일 한 칸 → 밀기·뒤집기·돌리기, 가장자리를 넘으면 반대쪽에서 이어짐) · `string`(실 그림: 각 안에 실 걸기 / 곱셈 원 k → k×m).
 - 공통: 색 10가지·굵기·되돌리기·처음부터·💾 그림 저장(PNG)·🖨️ 인쇄(그림 + 이름 칸, A4). 기록은 남기지 않음.
 - **`project/mathart/`의 index 말고는 직접 고치지 마세요.** 원본 `_build/mathart/`: 활동 목록 `build.py`의 `TOOLS`, 공통 `art.js`·`art.css`, 활동 `tools/<id>.js`. 고친 뒤 `python3 _build/mathart/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 클래스 앞글자 `ar-`·`ma-`·`tt-`·`st-`(인쇄 `ap-`).

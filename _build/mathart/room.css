@@ -1,0 +1,34 @@
+/* 수학 미술 — 규칙 넷 × 재료 셋(2026-12-26 선생님: '이건 방법이니까 다 할 수 있도록 하면?'). 왼쪽 도구, 나머지는 모두 그림판 */
+:root{--bg:#FBF9F4;--ink:#33302B;--soft:#6D675E;--line:#E3DDD1;--on:#fff;--panel:#fff;--bar:transparent}
+body{height:100dvh;overflow:hidden;background:#FBF9F4}
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:clamp(270px,21.5vw,400px) minmax(0,1fr)}
+.md{display:flex;flex-direction:column;gap:clamp(10px,1.9vh,22px);min-height:0;overflow:auto;padding:10px clamp(14px,1.5vw,30px) 14px;background:var(--fl)}
+.mt{display:flex;justify-content:space-between;align-items:center;margin:0 -8px}
+.mt a,.mt button,.mt summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 9px;border-radius:9px;font-size:clamp(16px,1.2vw,21px);font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}.mt :is(a,button,summary):hover{background:rgba(255,255,255,.7)}
+.mt span.r{display:flex}.mt .bk-pop>div{right:auto;left:-120px;width:min(380px,calc(100vw - 32px))}.mt .bk-pop li{margin:6px 0}
+.ru{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:2px;padding:0 4px 0 12px;border-radius:10px;background:rgba(255,255,255,.88);font-size:clamp(15.5px,1.15vw,20px)}.ru span{color:var(--soft);font-weight:600;margin-right:4px}.ru a{min-height:44px;display:grid;place-items:center;padding:0 9px;border-radius:8px;font-weight:800;color:var(--c);text-decoration:none;white-space:nowrap}.ru a:hover{background:#F1ECE2}
+.md h1{font-size:clamp(36px,3.5vw,66px);font-weight:900;line-height:1.1;letter-spacing:-.05em;color:var(--d)}.md h1 small{display:block;margin-top:4px;font-size:.42em;font-weight:700;letter-spacing:-.02em;color:var(--soft)}
+.st{display:flex;align-items:center;gap:6px}.st b{min-width:2.1em;text-align:center;font-size:clamp(34px,3vw,54px);font-weight:900;color:var(--d);font-variant-numeric:tabular-nums}.st button{width:clamp(46px,3.6vw,64px);height:clamp(46px,3.6vw,64px);border-radius:50%;font-size:30px;font-weight:700;background:#fff}.st button:hover{background:var(--d);color:#fff}.st span{font-size:clamp(17px,1.3vw,23px);font-weight:700;color:var(--soft)}
+.op{display:flex;flex-wrap:wrap;gap:4px;margin:0 -4px}.op button{flex:1 1 auto;min-height:48px;padding:0 10px;border-radius:9px;font-size:clamp(16.5px,1.25vw,22px);font-weight:700;color:var(--soft);white-space:nowrap}.op button:hover{background:rgba(255,255,255,.7)}.op button[aria-pressed=true]{background:#fff;color:var(--d);box-shadow:0 1px 4px rgba(80,65,45,.18)}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:clamp(16.5px,1.25vw,22px);font-weight:700}.sl b{min-width:2.4em;text-align:right;font-size:1.2em;color:var(--d);font-variant-numeric:tabular-nums}.sl input{width:100%;height:36px;accent-color:var(--d)}
+.nt{font-size:clamp(16.5px,1.25vw,22px);line-height:1.55;color:var(--ink);text-wrap:pretty}.nt b{color:var(--d);font-weight:800}.nt big{display:block;font-size:1.25em;font-weight:900}
+.mm{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mm button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:3px solid transparent;border-radius:13px;background:#fff;font-size:clamp(16px,1.2vw,21px);font-weight:700}.mm svg{width:min(100%,74px);height:auto}.mm button:hover{border-color:#DCD3C4}.mm button[aria-pressed=true]{border-color:var(--d)}
+.cc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;justify-items:center}.cc button{width:clamp(38px,3vw,54px);aspect-ratio:1;border-radius:50%;background:var(--k)}.cc button[aria-pressed=true]{box-shadow:0 0 0 3px var(--fl),0 0 0 6px var(--k)}
+.ww{display:flex;gap:7px}.ww button{flex:1;height:44px;border-radius:10px;display:grid;place-items:center}.ww button::before{content:"";width:62%;height:var(--h);border-radius:9px;background:var(--ink)}.ww button:hover{background:rgba(255,255,255,.6)}.ww button[aria-pressed=true]{background:#fff}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px;margin:auto -6px 0}.ac button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 9px;border-radius:9px;font-size:clamp(16px,1.2vw,21px);font-weight:700}.ac button:not(:disabled):hover{background:rgba(255,255,255,.7)}.ac button:disabled{opacity:.35}
+.cv{position:relative;min-width:0;min-height:0;overflow:hidden;background:#fff}.cv canvas{position:absolute;inset:0;width:100%;height:100%}#maT{touch-action:none;cursor:crosshair}
+.hi{position:absolute;left:0;right:0;bottom:7%;text-align:center;pointer-events:none;font-size:clamp(18px,1.5vw,27px);font-weight:700;color:var(--soft)}
+.gd{position:absolute;right:14px;top:12px;min-height:44px;padding:0 12px;border-radius:9px;font-size:clamp(15.5px,1.15vw,20px);font-weight:700;color:var(--soft);background:rgba(255,255,255,.8)}.gd[aria-pressed=false]{text-decoration:line-through}
+.hjfoot,body[data-v=play] .hjfoot{display:block;position:fixed;right:12px;bottom:8px;padding:2px 10px;border-radius:8px;background:rgba(255,255,255,.75);font-size:13px;pointer-events:none}.hjfoot .hj-contact{display:none}
+@media (max-height:800px) and (min-width:900px){.md{gap:9px}.mm svg{width:52px}.mm button{padding:5px 2px}.ac button,.ww button{min-height:42px;height:42px}}
+#arSheet{display:none}
+@media (max-width:899px){.ru{left:6px;top:6px;padding:0 2px}.ru span{display:none}.gd{right:6px;top:6px}body{height:auto;overflow:auto}main{display:flex;flex-direction:column}.cv{order:-1;height:min(100vw,62dvh);flex:none}.md{overflow:visible}.mm button{flex-direction:row;justify-content:center;padding:6px}.mm svg{width:44px}.cc{grid-template-columns:repeat(10,1fr);gap:3px}.cc button{width:min(100%,44px)}.ac{grid-template-columns:repeat(4,auto);margin-top:0}.mt .bk-pop>div{left:auto;right:0}.hjfoot,body[data-v=play] .hjfoot{position:static;padding:8px}.ac button{padding:0 5px;font-size:15.5px;gap:4px}}
+/* 인쇄: 작품 한 장(이름 칸) */
+@page{size:A4;margin:14mm}
+@media print{
+ html.ar-printing body>*:not(#arSheet){display:none!important}
+ html.ar-printing,html.ar-printing body{background:#fff!important;height:auto!important;overflow:visible!important;display:block!important}
+ html.ar-printing #arSheet{display:block;color:#000}
+ .ap-pg{display:flex;flex-direction:column;align-items:center;min-height:262mm}.ap-hd{display:flex;justify-content:space-between;width:100%;border-bottom:2pt solid #000;padding-bottom:2mm;margin-bottom:6mm}.ap-hd b{font-size:17pt}
+ .ap-pg img{width:175mm;max-height:220mm;object-fit:contain;border:1pt solid #999}.ap-ft{margin-top:auto;align-self:flex-end;font-size:9pt;color:#555}
+}
