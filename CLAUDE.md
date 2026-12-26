@@ -990,6 +990,9 @@ grade1/ … grade6/
 
 ### 기타 › 수학게임 › 사고력 수학 (`project/thinking/`, 2026-10-07)
 
+- **재디자인 '스프링 연습장'(2026-12-26 선생님이 시안 셋 가운데 1을 고름, 아래의 화면 틀·덮개·메뉴 이야기를 대신함 — 문제·검산·기록·인쇄는 그대로):** 공통 덮개를 입히지 않는 자체 화면(`hj-notheme`). 메뉴는 연습장 한 장에 문제에서 가져온 그림 일곱 + 연필 '오늘의 한 문제'(날짜로 고름), 단계를 고르면 그림 아래 동그라미가 그 단계에서 푼 문제로 바뀜(기억 `hj-think-lv`).
+  문제 화면은 왼쪽 문제·답·풀이, 오른쪽 **생각 쓰는 자리**(손가락·펜·마우스, 지우개·되돌리기, 문제마다 그 기기 `hj-think-pad-<영역>`에 남음 — 어디로도 보내지 않음), 그 아래 생각 열쇠 셋. 문제 그림은 쓰는 자리에 놓여 그 위에 바로 그음. 획의 좌표는 너비 700(좁은 화면 420) 기준이라 그림과 함께 커지고 작아짐 — `think.js`의 `pad`에서 그림 자리와 좌표를 따로 바꾸지 말 것.
+  원본 `_build/thinking/`: `think.js`·`think.css`(인쇄 모양은 맨 아래)·메뉴 `menu.py`(`menu.css`·`menu.js`·그림 `art.py`). `python3 -B _build/thinking/build.py` → `python3 -B _build/logo/logo.py project/thinking/*.html`(덮개는 메뉴만 `apply_theme.py`). 메뉴의 원래 카드는 화면에서만 숨김 — 지우지 말 것. 화면을 고치면 105문제를 모두 풀어 보며 넘침을 볼 것.
 - 메뉴 `project/thinking/index.html`(손으로 고치는 메뉴, 위치 표시줄 홈 › 기타 › 수학게임) → 영역 7쪽: `pattern`(수와 규칙) · `blank`(벌레 먹은 셈) · `logic`(논리 추리) · `count`(경우의 수) · `shape`(도형과 공간) · `clock`(시계와 달력) · `strategy`(문제 해결 전략).
   영역마다 쉬움(2~3학년)·보통(3~4학년)·도전(5~6학년) 5문제씩, 모두 105문제. 한 문제를 오래 생각하는 방(게임 아님) — 선생님이 2026-10-07에 영역·문제 수를 승인.
 - 문제 화면: 문제·그림(SVG) → 답 쓰기(수 / 고르기 / 여러 칸) → '💡 힌트'를 누를 때마다 **🔑 생각 열쇠**가 하나씩(3개, 답이 아니라 생각할 길) → 맞히면 **📝 풀이**(될 수 있으면 두 가지 방법)와 **전략 이름**(거꾸로 풀기·표 만들기·모두 같다고 생각하기 …).
@@ -1382,7 +1385,7 @@ grade1/ … grade6/
 - **재디자인 '나무 상자'(2026-12-26 선생님이 시안 여섯 가운데 6을 고름 — '배경이 쨍한 느낌은 싫어' → '구분은 되면서 퍼즐이 잘 보이게', 예전 '무대'·학년 표 화면을 대신함):** 메뉴와 게임 24쪽 모두 공통 덮개를 입히지 않는 자체 화면(`hj-notheme`). 메뉴는 나무 상자 네 칸(수와 계산·논리와 추리·도형과 공간·전략과 차례)에 퍼즐 24개가 놓인 그림, 학년을 고르면 맞지 않는 것이 흐려짐. **칸 바닥은 옅게, 테두리만 한 단계 진하게**(`menu.py`의 `RIM`) — 바닥을 진한 색으로 채우지 말 것.
   게임 화면은 그 칸을 크게 연 모습: 위 막대에 '상자'(메뉴로)·이름·단계, 가운데 판, 아래 한 줄에 힌트·되돌리기·처음부터 | ‹ 번호 › | 정답 보기. 번호를 누르면 고르는 판이 열리고, 하는 방법은 '이렇게 해요'에. 안내 글 자리(판 아래 62px)는 비워 두었으니 판을 그 자리까지 키우지 말 것(글이 칸을 가리게 됨).
   원본 `_build/creative/box/`(메뉴 `menu.css`·`menu.js`·그림 `art.js` → `node art.js` → `art.json`, 게임 `game.css`·`shell.js`)와 `build.py`·`menu.py`. 숫자판을 판 옆에 두는 게임은 `build.py`의 `SIDE`(`#crHost` 자식 차례가 바뀌면 같이). 판 크기는 `fit()`이 맞추고, 칠교·펜토미노·빛 거울·네모 로직(`NOZ`)은 `--sh`를 쓰는 제 CSS로.
-  화면만 다시 만들기 `python3 -B _build/creative/build.py page`(검산 없이 몇 초) → `python3 -B _build/logo/logo.py project/creative/*.html`. **`_build/creative/`의 `page.html`·`page.css`·`shell.js`·`scenes.py`는 이제 사고력 수학만 쓰지만 지우지 말 것.** 게임을 더하면 `GAMES`·`CATS`·`SHORT`·`box/art.js` 그림과 숨긴 카드에 넣을 것.
+  화면만 다시 만들기 `python3 -B _build/creative/build.py page`(검산 없이 몇 초) → `python3 -B _build/logo/logo.py project/creative/*.html`. 게임을 더하면 `GAMES`·`CATS`·`SHORT`·`box/art.js` 그림과 숨긴 카드에 넣을 것.
   거울 대칭 그림은 휴대폰에서 한 칸이 43px보다 작으면 '칸 크게'가 나옴(기억 `hj-mirror-big`).
 - **`project/creative/`의 index 말고는 직접 고치지 마세요.** 원본은 `_build/creative/`: 공통 틀 `box/`, 게임 `games/<게임>.js`·`games/<게임>.css`, 문제 `gen_<게임>.py` → `data/<게임>.json`(모든 게임 `python3 gen_<게임>.py check`로 점검), 게임 목록·소개·단계는 `build.py`의 `GAMES`.
   고친 뒤 `python3 _build/creative/build.py && python3 -B _build/logo/logo.py project/creative/*.html`(자동 보완 `run_all.py`에도 들어 있음, `build.py`가 `gen_*.py check`를 먼저 돌림). 게임을 더하면 `GAMES`에 넣고, `run_all.py`의 출력 목록과 메뉴 `index.html` 카드도 고친 뒤 `apply_theme.py`.
