@@ -1,7 +1,7 @@
-"""과학 체험 모음·수학 탐구 모음·음악 모음·두뇌 놀이 모음·국어 한자 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
+"""과학 체험 모음·수학 탐구 모음·음악 모음·두뇌 놀이 모음·국어 한자 모음·수학 연습 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
 원본은 고치지 않고 사이트의 쪽을 그대로 복사하며 <head>에 shim만 넣음. 목록 글은 각 메뉴에서 저절로 읽음. 결과는 저장소에 두지 않음.
 화면 틀과 shim은 3D 게임 모음(../games3d/)을 같이 씀. 새 자료가 생기면 cover/<이름>.webp(480x300 표지, node shots.js)도 더할 것.
-사용: python3 -B _build/library/bundle/build.py sci|math|music|play|lang <폴더>   → 바뀐 파일만 아티팩트에 올림"""
+사용: python3 -B _build/library/bundle/build.py sci|math|music|play|lang|drill <폴더>   → 바뀐 파일만 아티팩트에 올림"""
 import ast, base64, html, json, re, shutil, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; ROOT = H.parents[2]; G3 = H.parent / 'games3d'
@@ -24,6 +24,10 @@ SITE['play'] = dict(t='두뇌 놀이 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#FF
 SITE['lang'] = dict(t='국어 한자 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#C9DDFF,#17305C', hot='#1F56B8,#9CC0FF', ph='이름이나 내용 찾기',
     m='초등 1~6학년 국어와 한자 활동 @N@가지를 모은 화면. 글 속 단서로 사건을 푸는 읽기, 차례대로 쓰는 글쓰기, 받아쓰기와 맞춤법, 속담, 관용어, 사자성어, 8급부터 1급까지 한자, 한글과 영어 타자 연습이 있다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 국어 연습, 한자 급수, 타자 연습 모음.',
     f="기록은 이 기기의 브라우저에만 남아요. 인쇄는 위쪽 '사이트에서 열기'에서 할 수 있어요. 한자 획순: KanjiVG(CC BY-SA 3.0), Hanzi Writer data(Arphic Public License). 배정한자: 한국어문회.")
+
+SITE['drill'] = dict(t='수학 연습 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#FFE08A,#4A3700', hot='#9A5200,#FFC46B', ph='이름이나 내용 찾기',
+    m='초등 1~6학년 수학 연습 자료 @N@가지를 모은 화면. 기초연산 단계별 연습과 급수 시험, 날마다 새로 나오는 일일수학과 일일학습, 단원을 골라 하는 교과수학게임, 모둠 퀴즈쇼, 빙고와 도미노 같은 교실 놀이, 우리 반 그래프, 그림 수학 사전, 수학자 이야기가 있다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 연산 연습, 계산 연습, 수학 게임 모음.',
+    f="기록은 이 기기의 브라우저에만 남아요. 학습지와 놀이판 인쇄는 위쪽 '사이트에서 열기'에서 할 수 있어요. 기초연산 급수와 합격 기준은 연습용으로 정한 것이에요.")
 
 def cards(d, skip=()):
     s = (ROOT / d / 'index.html').read_text('utf-8'); R = {}
@@ -104,6 +108,27 @@ def lang():
     for i, t in cards('common/typing').items(): add('typing-' + i, t[0], '타자 연습', t[1], f'common/typing/{i}.html', u=1)
     return L
 
+def drill():
+    L = []; add = lambda i, n, k, d, p, a=1, z=6, w='', **o: L.append(dict(i=i, n=n, k=k, s=k, a=a, z=z, w=w, d=d.replace(' · ', ', '), p=p, **o))
+    AR = dict(add=(1, 3), sub=(1, 3), mul=(2, 4), div=(3, 4), mix=(5, 5), factor=(5, 5), frac=(3, 6), dec=(3, 6), more=(3, 6))
+    for i, t in cards('common/arith').items():
+        d, _, w = t[1].rpartition(' · '); p = f'common/arith/{i}.html'
+        if i[0] == 'g': g = int(i[1]); add('arith-' + i, f'기초연산 {g}학년', '기초연산', '그 학년에서 주로 배우는 계산을 단계대로', p, g, g, re.search(r'\d+단계', t[1])[0])
+        elif i == 'rank': add('arith-rank', '기초연산 급수 시험', '기초연산', '12급부터 1급까지, 급마다 20문제 시험 20회', p)
+        else: add('arith-' + i, t[0], '기초연산', d, p, *AR[i], w)
+    L.sort(key=lambda g: (g['i'][6] != 'g' or not g['i'][7:].isdigit(), 0))
+    for i, t in cards('project/daily').items(): g = int(i[1]); add('daily-' + i, f'일일수학 {g}학년', '날마다 연습', t[1], f'project/daily/{i}.html', g, g, '하루 10문제')
+    for i, t in cards('common/study').items(): g = int(i[1]); add('study-' + i, f'일일학습 {g}학년', '날마다 연습', t[1], f'common/study/{i}.html', g, g)
+    for i, t in cards('project/mathgame').items(): g = int(i[1]); add('mathgame-' + i, f'교과수학게임 {g}학년', '교과수학게임', t[1], f'project/mathgame/{i}.html', g, g, '게임 20가지')
+    for i, t in cards('project/quizshow').items():
+        if i == 'my': add('quiz-my', t[0], '교실에서 함께', t[1], 'project/quizshow/my.html', u=1)
+        else: add('quiz-' + i, '퀴즈쇼 ' + t[0].replace(' · ', ' '), '교실에서 함께', t[1].split(' (')[0], f'project/quizshow/{i}.html', *span(t[0].split('학년')[0]), '25문제')
+    for i, t in cards('project/mathplay').items(): add('mathplay-' + i, t[0], '교실에서 함께', t[1].split(' · ')[0], f'project/mathplay/{i}.html', *span(re.search(r'추천 ([\d~]+)학년', t[1])[1]))
+    for i, t in cards('project/classgraph').items(): i == 'sheet' or add('graph-' + i, t[0], '교실에서 함께', t[1], f'project/classgraph/{i}.html', 2 if i == 'survey' else 3, 6)
+    for i, t in cards('project/mathdict').items(): add('mathdict-' + i, '수학 사전 ' + t[0], '그림 수학 사전', t[1].split(' · 낱말 ')[0], f'project/mathdict/{i}.html', w='낱말 ' + t[1].split(' · 낱말 ')[1] if ' · 낱말 ' in t[1] else '')
+    for i, t in cards('project/mathpeople').items(): y, d, h = t[1].split(' · ', 2); add('people-' + i, t[0], '수학자 이야기', d + ' · ' + h, f'project/mathpeople/{i}.html', w=y, u=1)
+    return L
+
 def main(kind, out):
     out = Path(out); c = SITE[kind]; L = globals()[kind](); assert not out.exists() or (out / 'cover.js').exists() or not any(out.iterdir()), '다른 폴더'
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); CV = {}
@@ -136,7 +161,7 @@ def main(kind, out):
     rp('${gt(g)}, ${g.w}', "${[gt(g),g.w].filter(Boolean).join(', ')||g.k}"); rp('맞는 게임이 없어요', '맞는 자료가 없어요')
     rp("addEventListener('message',e=>{", "addEventListener('message',e=>{const w=e.data&&e.data.g3&&$('f')&&e.source===$('f').contentWindow&&G.find(g=>g.p.split('#')[0]===e.data.g3);if(w){location.hash=w.i;return}\n ")
     rp('@N@', str(len(L)), s.count('@N@')) if '@N@' in s else None; rp('@DATA@', json.dumps(L, ensure_ascii=False).replace('<', '\\u003c'))
-    if kind in ('play', 'lang'): rp("const gt=g=>", "const gt=g=>g.u?'':g.a===1&&g.z===6?'모든 학년':")
+    if kind in ('play', 'lang', 'drill'): rp("const gt=g=>", "const gt=g=>g.u?'':g.a===1&&g.z===6?'모든 학년':")
     (out / 'index.html').write_text(s, 'utf-8'); print(c['t'], len(L), out)
 
 if __name__ == '__main__': main(*sys.argv[1:])

@@ -18,12 +18,12 @@ TOP = [
     ('sci', '🧪', '과학 체험 모음', '45가지 · 탐구 실험관과 만들기 공방, 3~6학년', 'https://claude.ai/artifact/1Z3jNJwwUvGarqp77Bi4kB'),
     ('lang', '✏️', '국어 한자 모음', '33가지 · 읽기, 쓰기, 받아쓰기, 속담, 한자, 타자, 1~6학년', 'https://claude.ai/artifact/9pQmSq1YkddvH3DHguhN3K'),
     ('math', '🧩', '수학 탐구 모음', '63가지 · 퍼즐, 교구, 사고력, 마술, 1~6학년', 'https://claude.ai/artifact/7YeyVdixo99yRiFVbXZK9M'),
+    ('drill', '➕', '수학 연습 모음', '71가지 · 연산, 일일수학, 게임, 퀴즈쇼, 수학자, 1~6학년', 'https://claude.ai/artifact/2e7o7RruYCPtpYmLRvhMLz'),
     ('music', '🎵', '음악 모음', '47가지 · 음악이론과 감상실, 3~6학년', 'https://claude.ai/artifact/2XGpgUcVgWvYBP7y1qh8JH'),
     ('play', '♞', '두뇌 놀이 모음', '57가지 · 체스, 바둑, 큐브, 판 놀이, 퍼즐, 1~6학년', 'https://claude.ai/artifact/DZc5yzHfq1B6YF8oGeEkxf'),
     ('social', '🗺️', '사회 활동 모음', '48가지 · 학년과 수업 형태로 고르기, 3~6학년', 'https://claude.ai/artifact/Fxoj5gwymDu6LyTatZPojC'),
     ('changche', '📗', '창체 자료실', '안전, 인성, 인권, 다문화, 통일 · 학습지, PPT, 영상', 'https://claude.ai/artifact/3Y5qeKjsKip3TkCZqZzf4m'),
     ('book', '📖', '교과 책 만들기', '178단원 · 배운 낱말로 만드는 작은 책', 'https://claude.ai/artifact/SQe6v1nDN5z6ibTMiMUaT5'),
-    ('origami', '🦢', '종이접기 교실', '13가지 · 따라 접기, 안내서, 색종이 도안', 'https://claude.ai/artifact/LZ9fstLm2hMKeHsVW1MX1F'),
 ]
 # 나머지 — 묶음마다 한 줄 목록 (아이콘, 이름, 설명, 주소)
 GROUPS = [
@@ -49,9 +49,10 @@ GROUPS = [
         ('🏅', '도장판과 수료증', '아이마다 한 장, 도장 붙임딱지', 'https://claude.ai/artifact/XoXcLa1xifxCSLpTfFAcit'),
         ('📋', '관찰 기록지', '우리 반 한 장, 아이마다 한 장', 'https://claude.ai/artifact/9m8AXjCCwKV2LFCeKb6vCt'),
     ]),
-    ('선생님 도구', [
+    ('선생님 도구와 종이접기', [
         ('✅', '생기부 점검 도구', '기재 금지, 중복, 누락 살펴보기', 'https://claude.ai/artifact/5V7VkMrv5u6JweLYK9oujS'),
         ('✏️', '국어 글쓰기 채점 도우미', '3-2 쓰기 활동 피드백 초안', 'https://claude.ai/artifact/AxtazPoAQ3TpTZv3iUubAS'),
+        ('🦢', '종이접기 교실', '13가지 · 따라 접기, 안내서, 색종이 도안', 'https://claude.ai/artifact/LZ9fstLm2hMKeHsVW1MX1F'),
     ]),
 ]
 LK = 'target="_blank" rel="noopener"'
