@@ -1,0 +1,29 @@
+/* 글을 살펴보는 일(맞춤법은 보지 않음). 틀리게 알리지 않도록 확실한 것만 봄. parts: {op:'…',…} → [{k, t 제목, w 까닭}] */
+(function(g){
+function sents(t){return (t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]*["”’)]*/g)||[]).map(function(s){return s.trim()}).filter(function(s){return /[가-힣a-z0-9]/i.test(s)})}
+function tone(s){s=s.replace(/["”’).!?\s]+$/,'');return /(니다|니까|시다|십시오)$/.test(s)?'합니다':/(요|죠)$/.test(s)?'해요':/다$/.test(s)?'한다':''}
+g.CHECK=function(P,D){var out=[],all=[],add=function(k,t,w){out.push({k:k,t:t,w:w})};
+ P.forEach(function(p){var raw=(D[p.k]||'').trim();if(!raw)return;
+  if(!/[.!?]["”’)]*$/.test(raw))add(p.k,'문장 끝에 부호가 없어요','마침표나 물음표, 느낌표를 찍어요.');
+  if(/[가-힣][.!?][가-힣]/.test(raw))add(p.k,'문장과 문장이 붙어 있어요','마침표 뒤에서 한 칸 띄어 써요.');
+  if(/ {2,}/.test(D[p.k].trim()))add(p.k,'빈칸이 두 칸이에요','띄어쓰기는 한 칸이면 돼요.');
+  sents(raw).forEach(function(s){all.push([p.k,s]);
+   if(s.replace(/\s/g,'').length>45)add(p.k,'문장이 길어요','한숨에 읽기 어려우면 두 문장으로 나누어 봐요.');
+   if(/^왜냐하면/.test(s)&&!/때문/.test(s))add(p.k,'‘왜냐하면’의 짝이 없어요','‘왜냐하면’은 ‘~기 때문입니다’와 짝을 이루어요.')})});
+ var c={};all.forEach(function(a){var t=tone(a[1]);if(t)(c[t]=c[t]||[]).push(a[0])});
+ var ks=Object.keys(c).sort(function(a,b){return c[b].length-c[a].length});
+ if(ks.length>1)ks.slice(1).forEach(function(t){c[t].forEach(function(k){add(k,'끝맺는 말이 달라요','다른 문장은 ‘'+ks[0]+'’처럼 끝나요. 하나로 맞추면 읽기 편해요.')})});
+ var f={};all.forEach(function(a){var m=/^(그리고|그래서|그런데|하지만|또|왜냐하면|나는|저는)(?=[\s,])/.exec(a[1]);if(m)(f[m[1]]=f[m[1]]||[]).push(a[0])});
+ Object.keys(f).forEach(function(w){if(f[w].length>2)add(f[w][2],'‘'+w+'’'+(/(고|서|데|만|또)$/.test(w)&&w!=='왜냐하면'?'로':'으로')+' 시작하는 문장이 많아요','빼도 뜻이 통하면 빼 봐요.')});
+ var seen={};all.forEach(function(a){var s=a[1].replace(/[\s.!?]/g,'');if(seen[s])add(a[0],'똑같은 문장이 두 번 나와요','다른 말로 바꾸어 써 봐요.');seen[s]=1});
+ return out};
+/* 원고지 칸 나누기: 문단 첫 칸 비우기, 줄 첫 칸에는 빈칸을 두지 않기, 부호가 줄 첫 칸에 오면 앞줄 끝 칸에 함께, 마침표·쉼표 뒤에는 칸을 비우지 않기, 숫자는 두 개씩 */
+g.CELLS=function(text,n){var rows=[],row=[''],T=text.replace(/\s+/g,' ').trim(),i=0;
+ while(i<T.length){var c=T[i];
+  if(c===' '){i++;if(row.length===0||row.length>=n||/[.,]$/.test(row[row.length-1]))continue;row.push('');continue}
+  if(/[0-9]/.test(c)&&/[0-9]/.test(T[i+1]||''))c+=T[i+1];
+  if(/[.,!?”’]/.test(c)&&row.length>=n){row[n-1]+=c;i++;continue}
+  if(row.length>=n){rows.push(row);row=[]}
+  row.push(c);i+=c.length}
+ if(row.length)rows.push(row);return rows};
+})(typeof window==='undefined'?global:window);
