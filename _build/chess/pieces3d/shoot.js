@@ -1,0 +1,5 @@
+// 체스말 그림 찍기: node _build/chess/pieces3d/shoot.js [임시 폴더] → <폴더>/wK.png … (그다음 python3 _build/chess/pieces3d/pack.py 폴더)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const out = process.argv[2] || '/tmp/pc3d'; fs.mkdirSync(out, { recursive: true });
+(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 640, height: 640 } }); p.on('pageerror', e => console.log(e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text()));
+  const h = fs.readFileSync(path.join(__dirname, 'scene.html'), 'utf8').replace('<script src="three.js"></script>', () => '<script>' + fs.readFileSync(path.join(__dirname, '../../mark3d/three.r159.min.js'), 'utf8') + '</script>'); fs.writeFileSync(out + '/s.html', h); await p.goto('file://' + path.resolve(out) + '/s.html');
+  for (const c of 'wb') for (const k of 'PNBRQK') { const u = await p.evaluate(([k, c]) => shot(k, c), [k, c]); fs.writeFileSync(`${out}/${c}${k}.png`, Buffer.from(u.split(',')[1], 'base64')); } await b.close(); })();
