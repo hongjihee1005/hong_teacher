@@ -1157,6 +1157,7 @@ grade1/ … grade6/
 ### 교육 프로그램 › 독서골든벨 (`project/goldenbell/index.html`, 2026-12-11)
 
 - 선생님 요청으로 교육 프로그램(`project/index.html`, 독서교육 다음)과 첫 화면 교육 프로그램 판에 '🏆 독서골든벨' 카드. 손으로 고치는 메뉴(고친 뒤 `apply_theme.py`) — 책 카드(「만복이네 떡집」 · 2026-12-14 「나는 3학년 2반 7번 애벌레」 — 같은 저장소 `caterpillar/` · 2026-12-17 「기호 3번 안석뽕」 — `seokppong/` · 2026-12-23 「한밤중 달빛 식당」 — `moonlight/` · 2026-12-24 「잘못 뽑은 반장」 — `wrongleader/`, 여는 날까지 비밀번호 잠금(카드 글도 열 때 고칠 것))와 책마다 선생님 방 만들기(`?host=1`)·학생 참여하기 링크.
+- **재디자인(2026-12-26 선생님 '너무 촌스럽다'):** 책마다 이야기 속 물건을 입체로 만들어 찍은 그림(떡 찜기·배추와 7번 애벌레·투표함·달빛 식당·반장 책상·황금 종)과 그 책만의 색·제목 글꼴. 책 고르기의 책 판은 `python3 _build/goldenbell/menu.py` → `apply_theme.py`(원래 카드는 `.hj-gold`로 숨김, 책 하나에 '학생 참여'와 '선생님 방 만들기'를 함께 — 같은 책을 두 번 늘어놓지 말 것). 앱은 그 저장소의 `tools/skin.py`가 옷을 입힘(README '화면 모양'), 그림 원본 `art3d/`. 책을 더하면 두 곳의 `BOOK`에 한 줄과 그림 하나. 예전의 테두리 글씨·이모지 단추로 되돌리지 말 것.
 - 앱은 **따로 저장소 `hongjihee1005/golden-bell-manbok`**(https://hongjihee1005.github.io/golden-bell-manbok/, 원본 `src/`, 빌드 `src/build.js`)에 있음. 새 책을 더하면 그 저장소에 앱을 만들고 이 메뉴에 카드를 더할 것.
 
 ### 글 탐정 사무소 (`project/detective/index.html`, 2026-12-26)
