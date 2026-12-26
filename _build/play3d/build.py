@@ -23,10 +23,12 @@ def edu():
     return E
 EDU = edu()
 KID = {x[0].strip(): [y.strip() for y in x[1:]] for x in (l.split('|') for l in rd(H / 'kid.txt').splitlines()) if len(x) > 1 and not x[0].startswith('#')}
+# '안내' 창 맨 아래 저작권 한 줄(2026-12-26 선생님 요청) — 놀이 화면은 가리지 않게 여기에만
+CR = '<p class="kcr">© 초등교사 홍지희 · <a href="https://hongjihee1005.github.io/hong_teacher/copyright.html" target="_blank" rel="noopener">저작권 안내</a></p>'
 def one(d):
     m = json.loads(rd(d / 'meta.json')); js = rd(H / 'kit.js') + rd(H / 'props.js') + (rd(H / 'zoo.js') if m.get('zoo') else '') + (rd(d / 'data.js') if (d / 'data.js').exists() else '') + (f"\nvar LEVELS={rd(d / 'levels.json')};\n" if (d / 'levels.json').exists() else '') + rd(d / 'game.js').replace('/*@MORE*/', (rd(d / 'more.js') if (d / 'more.js').exists() else '') + (rd(d / 'more2.js') if (d / 'more2.js').exists() else '') + (rd(d / 'more3.js') if (d / 'more3.js').exists() else '')); ui = rd(d / 'ui.html')
-    kid = '<ol class="kd">' + ''.join(f'<li>{x}</li>' for x in KID[m['dir']]) + '</ol>'; learn = kid + f'<a class="kt" href="../guide3d/index.html#{m["dir"]}" target="_blank" rel="noopener">선생님용 설명서</a>'
-    txt = ''.join(chr(c) for c in range(32, 127)) + '×÷−…·○□°²³' + ''.join(sorted(set(re.findall(r'[가-힣ㄱ-ㅎ①-⑩\u2010-\u2027\u3000-\u303f]', js + ui + json.dumps(m, ensure_ascii=False) + learn + rd(H / 'page.html')))))
+    kid = '<ol class="kd">' + ''.join(f'<li>{x}</li>' for x in KID[m['dir']]) + '</ol>'; learn = kid + f'<a class="kt" href="../guide3d/index.html#{m["dir"]}" target="_blank" rel="noopener">선생님용 설명서</a>' + CR
+    txt = ''.join(chr(c) for c in range(32, 127)) + '×÷−…·○□°²³©' + ''.join(sorted(set(re.findall(r'[가-힣ㄱ-ㅎ①-⑩\u2010-\u2027\u3000-\u303f]', js + ui + json.dumps(m, ensure_ascii=False) + learn + rd(H / 'page.html')))))
     F = H / 'fonts'; fonts = face('P3T', F / m['font'], '400 900', txt) + face('P3B', F / m['body'][0], '400 600', txt) + face('P3B', F / m['body'][1], '700 900', txt)
     rep = dict(TITLE=m['title'], DESC=m['desc'], FONTS=fonts, CSS=rd(H / 'kit.css') + rd(d / 'game.css'), LIST=m['list'], LISTN=m['listn'], UI=ui, HOW=learn, JS=js)
     s = re.sub(r'\{(' + '|'.join(rep) + r')\}', lambda x: rep[x[1]], rd(H / 'page.html')); out = ROOT / 'project' / m['dir'] / 'index.html'; out.parent.mkdir(exist_ok=True)
