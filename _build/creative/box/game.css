@@ -1,0 +1,77 @@
+/* 창의수학게임 게임 화면 — 나무 상자를 열어 갈래의 색 판 하나를 크게 펼친 모습(2026-12-26). 판 둘레(--rim)만 진하고 바닥(--floor)은 옅게.
+   게임마다의 모양(games/*.css) 뒤에 붙음. 긴 안내 글(끝이 -tip)은 '이렇게 해요'로 옮겨 판에는 퍼즐과 단추만 */
+:root{--bt:64px;--ik:#5C3B1B;--ink:#2F2620;--soft:#5E4E3F;--paper:#FFFDF7;--cell:#FFFFFF;--ok:#2F8A5C;--bad:#C8473B;--bg:color-mix(in srgb,var(--floor) 55%,#fff);--line:color-mix(in srgb,var(--rim) 62%,#fff);--on:#fff;--panel:#FFFDF7;--bar:transparent}
+body{background:#F3E3C6 url({WOOD}) 50% 0/cover fixed;font-weight:500}
+main{padding:0 clamp(10px,2.4vw,44px) 14px}
+.bk-top{position:relative;height:var(--bt);color:var(--ik);padding:0 clamp(8px,2vw,34px)}
+.bk-top a,.bk-top button,.bk-top summary{font-size:18px;font-weight:700}
+.bk-top :is(a,button,summary):hover{background:rgba(120,78,32,.14)}
+.cg-h{margin:0 10px 0 4px;font:400 clamp(26px,2.5vw,38px)/1 cgF,BK,sans-serif;letter-spacing:-.05em;white-space:nowrap;text-shadow:0 1.5px 0 #FFF4DE}
+.cr-levels{display:flex;gap:4px;margin-left:8px}
+.bk-top .cr-lv{height:46px;padding:0 15px;color:var(--ik)}.cr-lv small{font-size:15px;font-weight:600;opacity:.85}
+.bk-top .cr-lv[aria-selected=true]{background:var(--ik);color:#FFF6E4}
+/* 판 */
+.cr-play{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;border:clamp(9px,1.1vw,17px) solid var(--rim);border-radius:26px;background:var(--floor);box-shadow:0 2px 0 #FFF6E2,0 7px 16px rgba(100,65,25,.25),inset 0 6px 11px rgba(90,55,20,.2);padding:16px clamp(12px,2vw,34px)}
+.cr-host{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:100%}
+.cr-host p{margin:0}
+.cr-host>p:first-child{color:var(--ink);font-size:23px;font-weight:600;line-height:1.4;text-align:center;text-wrap:balance}
+.cr-host>p:first-child b{font-size:1.12em;font-weight:800;color:var(--acc)}
+.cr-host [class$=-tip],.cr-undo-src{display:none!important}
+.cr-host :is(button,input){font-weight:700}
+.cr-host :is(.kk-pad,.kr-pad,.bl-pad,.ph-pad,.py-pad){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;width:min(100%,360px);max-width:none}
+.cr-host :is(.kk-num,.kr-num,.bl-num,.ph-num,.py-num,.nt-num){min-width:0;width:auto;height:58px;padding:0 4px;border:0;border-radius:13px;font-size:27px;box-shadow:0 4px 0 var(--line)}
+.cr-host :is(.kk-del,.kr-del,.bl-del,.py-del,.ph-txt,.nt-txt){font-size:17px;white-space:nowrap;letter-spacing:-.02em}
+.cr-host :is(.bl-del,.py-del,.kk-del){grid-column:1/-1}.cr-host .ph-pad .ph-txt{grid-column:span 2}.cr-host .ph-pad .ph-txt~.ph-txt,.cr-host .ph-pad .ph-txt:has(~.ph-txt){grid-column:span 3}.cr-host .ph-pad .ph-txt~.ph-txt.ph-txt{grid-column:span 2}
+.cr-host :is(.wj-act,.tg-btn,.pt-btn,.bk-mode,.rv-go,.lz-btn,.nt-btn,.nm-mode,.ng-mode,.nm-take,.nm-again){min-height:52px;padding:0 20px;border:0;border-radius:13px;font-size:18px;box-shadow:0 4px 0 var(--line)}
+.cr-host .mg3-tile{min-height:58px;border:0;border-radius:13px;font-size:27px}
+.cr-host .rv-go{min-height:56px;padding:0 28px;font-size:21px}
+.cr-host summary{line-height:36px}
+.cr-msg{margin:0;text-align:center;font-size:18px;font-weight:700}
+.cr-msg:empty{display:none}
+.cr-msg:not(:empty){position:absolute;z-index:6;left:50%;bottom:8px;transform:translateX(-50%);width:max-content;max-width:min(1100px,96%);padding:9px 22px;border-radius:13px;background:#3F2F22;color:#FFF6E4;box-shadow:0 10px 24px -8px rgba(60,35,10,.55);text-wrap:pretty}
+.cr-msg.bad{background:#A93B30}.cr-msg.ok{background:#23714A}
+.cr-done{align-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;margin-top:14px;padding:11px 12px 11px 24px;border-radius:16px;background:#FFFDF7;box-shadow:0 12px 28px -12px rgba(60,35,10,.5);font-size:18px;animation:cg-up .35s ease-out}
+.cr-done b{font-size:23px;font-weight:800;color:var(--ok)}.cr-done small{color:var(--soft);font-size:15.5px}
+@keyframes cg-up{from{transform:translateY(16px);opacity:0}}
+@keyframes cr-shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes cr-pop{50%{transform:scale(1.08)}}
+.cr-btn.go{min-height:50px;padding:0 24px;border-radius:12px;background:var(--acc);color:#fff;font-size:19px;font-weight:700}
+.cr-btn.go:hover{filter:brightness(1.1)}
+/* 아래 나무 줄: 도움 단추는 왼쪽, 번호는 가운데, 정답은 오른쪽 끝 */
+.cg-bot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;min-height:72px;color:var(--ik)}
+.cg-bot>div{display:flex;align-items:center;gap:4px}.cg-bot>div:last-child{justify-content:flex-end}
+.cg-bot button{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 15px;border-radius:12px;font-size:19px;font-weight:700;white-space:nowrap}
+.cg-bot button:hover{background:rgba(120,78,32,.14)}.cg-bot button:disabled{opacity:.35;background:none}
+#crHint{background:var(--ik);color:#FFF6E4}#crHint:hover{background:#74491F}
+#cgNo{min-width:128px;justify-content:center;font:400 29px/1 cgF,BK,sans-serif;font-variant-numeric:tabular-nums}
+#cgNo i{font-style:normal;color:var(--ok);font-size:.8em}
+.cg-nw{position:relative}
+.cr-nums{position:absolute;z-index:30;left:50%;bottom:62px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,60px);gap:7px;padding:14px;border-radius:18px;background:#FFFDF7;box-shadow:0 20px 44px -10px rgba(60,35,10,.6)}
+.cr-nums button{justify-content:center;min-height:54px;padding:0;background:#F4E9D5;font-size:21px}
+.cr-nums button.ok{background:#CFE7D8;color:#1E5F40}.cr-nums button[aria-pressed=true]{background:var(--ik);color:#FFF6E4}
+.cr-nums button i{display:none}
+footer.hjfoot{color:var(--ik)}
+#cgTip{margin-top:10px;padding-top:10px;border-top:1px solid #E4D7BF}
+/* 판이 스스로 크기를 맞추는 네 게임(칠교·펜토미노·네모 로직·빛 거울) */
+.pt-board{max-width:none}.tg-sil polygon{fill:color-mix(in srgb,var(--rim) 78%,#5b6b86);stroke:color-mix(in srgb,var(--rim) 78%,#5b6b86)}.tg-tray,.pt-tray{fill:color-mix(in srgb,#fff 45%,var(--floor));stroke:none}
+.lz-board{width:min(100%,calc(var(--lzn,7) * 120px),calc(var(--sh,560px) - 145px))}
+@media (min-width:1000px){
+ .cr-host .tg-svg.tg-svg,.cr-host .pt-svg.pt-svg{max-height:calc(var(--sh,560px) - 84px)}
+ .cr-host:is(:has(.tg-board),:has(.pt-board),:has(.ng-board),:has(.lz-board))>p:first-child{font-size:28px}
+ .cr-host :is(.tg-tools,.pt-tools,.ng-modes){flex-direction:column;align-items:stretch;gap:14px;width:100%;font-size:21px;text-align:center}.cr-host :is(.tg-btn,.pt-btn,.ng-mode,.lz-btn){min-height:62px;font-size:21px;justify-content:center}
+ .lz-side{min-width:290px;gap:16px}.lz-tp span,.lz-cnt{font-size:20px}.lz-tp b{font-size:24px}.lz-tp svg{width:72px;height:72px}.lz-wrap{gap:20px 44px;align-items:center}
+ main{flex:none;height:calc(100dvh - var(--bt))}
+ #crHost{margin:auto 0}.cr-play:has(.cr-done[hidden]){padding-bottom:62px}
+}
+@media (min-width:1700px){:root{--bt:80px}.bk-top a,.bk-top button,.bk-top summary{font-size:22px}.bk-top .cr-lv{height:56px;padding:0 20px}.cr-lv small{font-size:18px}.cg-h{font-size:46px}.cg-bot{min-height:92px}.cg-bot button{font-size:24px;min-height:64px;padding:0 20px}
+ .cr-host:is(:has(.tg-board),:has(.pt-board),:has(.ng-board),:has(.lz-board))>p:first-child{font-size:36px}.cr-host :is(.tg-tools,.pt-tools,.tg-btn,.pt-btn,.ng-mode,.lz-btn){font-size:26px}.cr-host :is(.tg-btn,.pt-btn,.ng-mode,.lz-btn){min-height:76px}
+ .cr-play:has(.cr-done[hidden]){padding-bottom:70px}#cgNo{font-size:36px;min-width:160px}.cr-msg{font-size:23px}.cr-done{font-size:22px}.cr-done b{font-size:29px}.cr-btn.go{font-size:23px;min-height:60px}.cr-nums{bottom:78px;grid-template-columns:repeat(5,74px)}}
+@media (max-width:999px){:root{--bt:56px}
+ .cr-play{flex:none;min-height:calc(100dvh - 220px);border-radius:20px;padding:14px 10px 16px}
+ .cg-bot{position:sticky;bottom:0;z-index:20;margin:8px calc(-1*clamp(10px,2.4vw,44px)) 0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:#EFDDBB;box-shadow:0 -6px 16px -8px rgba(90,55,20,.4)}
+ .cr-msg:not(:empty){position:static;transform:none;align-self:center;margin-top:12px;max-width:100%}}
+@media (max-width:699px){
+ .bk-top{height:auto;flex-wrap:wrap;gap:0 2px;padding:5px 8px 4px}.bk-top .bk-hide,.bk-top>i,#bkFull{display:none!important}.cg-h{font-size:27px;margin:0}.cr-levels{order:9;width:100%;margin:0;gap:4px}.bk-top .cr-lv{flex:1;justify-content:center;height:42px;padding:0 4px;gap:5px}.cr-lv small{font-size:13.5px}
+ .cr-host>p:first-child{font-size:19px}
+ .cg-bot{gap:2px}.cg-bot button{flex-direction:column;gap:2px;padding:0 7px;font-size:13.5px;min-height:52px}.cg-bot button svg.i{width:22px;height:22px}#cgNo{min-width:74px;font-size:23px;gap:5px}.cg-bot .cg-nw>button{flex-direction:row;padding:0 3px}.cr-host .nt-num{min-width:46px}.cr-host .mr-view.mr-view{margin-left:0;margin-right:0;width:100%}.cr-nums{grid-template-columns:repeat(5,52px)}.cr-nums button{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.cr-done{animation:none}}
