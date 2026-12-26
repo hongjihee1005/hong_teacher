@@ -147,15 +147,14 @@ e = html.escape
 sys.path.insert(0, str(ROOT / '_build/break'))
 import kit
 kit.P.update(find='<path d="m20 20-4.200-4.200"/><circle cx="11" cy="11" r="6.500"/>', x='<path d="m6 6 12 12M18 6 6 18"/>')
-# 표지 제목 글꼴: 갈래마다 다르게(play3d/fonts, 모두 SIL OFL) — 진짜 책장처럼 보이게
-FACE = {'그림책': 'ju', '동화': 'nm', '지식책': 'wa-xk', '시·동시': 'ys', '옛이야기': 'ys', '인물 이야기': 'nm', '만화': 'ju'}
+# 글꼴은 둘뿐(2026-12-26 선생님: 갈래마다 다르게 섞은 글자체가 마음에 안 듦): 책 제목 고운바탕, 메뉴 SUIT(play3d/fonts, SIL OFL)
+TITLE, SIGN = 'gb-b', 'su-b'
 
 
 def face_css(L, old):
     """표지·책등 글꼴: 쓰는 글자만"""
-    use = {}
-    for b in L: use.setdefault(FACE[b['k']], set()).update(b['t'])
-    use.setdefault('wa-xk', set()).update('전체학년국어수사회과음악미술0123456789내책꽂이권 ')
+    use = {TITLE: {c for b in L for c in b['t']}, SIGN: set()}
+    use[SIGN].update('전체학년국어수사회과음악미술0123456789내책꽂이권 ')
     out = ''
     for f, ch in sorted(use.items()):
         ch = ''.join(sorted(ch)); tag = kit.hashlib.md5(ch.encode()).hexdigest()[:10]; nm = 'rb-' + f
@@ -199,7 +198,7 @@ def look(b):
 
 def card(b, on):
     c, t, z = look(b)
-    return (f'<li class="bk" data-i="{e(b["id"])}"{"" if on else " hidden"}><button type="button" class="cv {FACE[b["k"]]} {z}" style="--b:{c[0]};--l:{c[1]};--a:{c[2]}" aria-haspopup="dialog" aria-label="{e(b["t"])}, {e(b["a"])}">'
+    return (f'<li class="bk" data-i="{e(b["id"])}"{"" if on else " hidden"}><button type="button" class="cv {z}" style="--b:{c[0]};--l:{c[1]};--a:{c[2]}" aria-haspopup="dialog" aria-label="{e(b["t"])}, {e(b["a"])}">'
             f'<b>{e(t)}</b>{covers.cover(b["t"])}</button></li>')
 
 

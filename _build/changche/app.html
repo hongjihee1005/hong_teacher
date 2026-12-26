@@ -589,7 +589,7 @@ const MORE=(set,L,i)=>{const a=`#${set.id}/${i+1}`,y=(c,u,n)=>c?[[u,n]]:[];retur
 ['만들고 확인하기',[...y(L.check,'check.html'+a,'배움 확인지'),...y(1,'poster.html'+a,'교실 포스터'),...y(!L.nobook,'book.html#'+set.id,'약속 책')]],
 ['집으로 보내고 적기',[...y(!L.noletter,'letter.html'+a,'가정 알림장'),...y(1,'log.html'+a,'수업 기록장에 적기')]]]};
 function lessonView(set){const n=set.lessons.length,i=Math.min(S.les,n-1),L=set.lessons[i],mn=window.CCDECK&&CCDECK.menu(set.sub),pl=L.play?`${PLAY}play/${sidOf(set)}.html#${i+1}`:'';
- return `<div class="vw k-${S.kind}" style="${mn?mn.style:''}">
+ return `<div class="vw k-${S.kind} ${window.CCMENU?CCMENU.field(set):''}" style="${mn?mn.style:''}">
 <header class="vh"><button class="vb" data-back="1" aria-label="자료 목록으로">← 목록</button>
 <details class="vdd vles"><summary><small>${set.grade}학년 ${esc(subN(set.sub))} · ${i+1}차시</small><b>${esc(L.t)}</b></summary><div class="vpan"><ol>${set.lessons.map((p,j)=>`<li><button data-l="${j}" class="${j===i?'on':''}"><i>${j+1}</i>${esc(p.t)}</button></li>`).join('')}</ol></div></details>
 <span class="vnp"><button class="vb" data-l="${i-1}" ${i?'':'disabled'}>이전 차시</button><button class="vb" data-l="${i+1}" ${i<n-1?'':'disabled'}>다음 차시</button></span></header>
@@ -848,11 +848,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.tab){S.tab=d.tab;S.les=0;S.slide=0;S.kind='ws';S.keyOn=false;render()}
  else if(d.fg!==undefined){S.f.g=+d.fg;render()}else if(d.fa!==undefined){S.f.a=+d.fa;render()}else if(d.fs!==undefined){S.f.sub=d.fs;render()}
  else if(d.copy){navigator.clipboard.writeText(d.copy).then(()=>{b.textContent='복사했어요';setTimeout(()=>b.textContent='주소 복사',1600)}).catch(()=>prompt('주소를 복사하세요.',d.copy))}
- else if(d.open){if(SITE)history.replaceState(null,'','#'+d.open);S.cur=d.open;S.les=+(d.les||0);S.slide=0;S.kind=SITE?'vid':'ws';S.keyOn=false;render();scrollTo({top:0})}
- else if(d.back){if(SITE)history.replaceState(null,'',location.pathname);S.cur=null;render()}
+ else if(d.open){if(SITE)history.pushState({cc:1},'','#'+d.open+'/'+(+(d.les||0)+1));S.cur=d.open;S.les=+(d.les||0);S.slide=0;S.kind=SITE?'vid':'ws';S.keyOn=false;render();scrollTo({top:0})}
+ else if(d.back){if(SITE&&history.state&&history.state.cc){history.back();return}const c=curSet();if(SITE)history.replaceState(null,'',c&&window.CCMENU&&CCMENU.home?CCMENU.home(c):location.pathname);S.cur=null;render();scrollTo(0,0)}
  else if(b.id==='expSite')exportSite();else if(b.id==='impBatch')importBatch();
- else if(d.l!==undefined){S.les=+d.l;S.slide=0;render()}
- else if(KINDS.includes(d.k)){S.kind=d.k;S.slide=0;const vw=$('.vw');if(vw)vw.className='vw k-'+d.k;repv();document.querySelectorAll('[data-k]').forEach(x=>KINDS.includes(x.dataset.k)&&x.classList.toggle('on',x.dataset.k===S.kind))}/* 영상 장면 막대도 data-k(숫자)를 씀 — 탭 이름만 받을 것 */
+ else if(d.l!==undefined){S.les=+d.l;S.slide=0;if(SITE&&S.cur)history.replaceState(history.state,'','#'+S.cur+'/'+(S.les+1));render()}
+ else if(KINDS.includes(d.k)){S.kind=d.k;S.slide=0;const vw=$('.vw');if(vw)vw.className=vw.className.replace(/k-\w+/,'k-'+d.k);repv();document.querySelectorAll('[data-k]').forEach(x=>KINDS.includes(x.dataset.k)&&x.classList.toggle('on',x.dataset.k===S.kind))}/* 영상 장면 막대도 data-k(숫자)를 씀 — 탭 이름만 받을 것 */
  else if(d.sl!==undefined){S.slide=+d.sl;repv()}else if(b.id==='sp'){S.slide--;repv()}else if(b.id==='sn'){S.slide++;repv()}else if(d.lv!==undefined){try{localStorage.setItem('hj-deck-lv',d.lv)}catch(e){}repv()}else if(b.id==='sfull'){document.fullscreenElement?document.exitFullscreen():$('#deck').requestFullscreen&&$('#deck').requestFullscreen().catch(()=>{})}
  else if(b.id==='keyBtn'){S.keyOn=!S.keyOn;repv()}
  else if(d.dl){download(d.dl)}
@@ -879,7 +879,7 @@ render();
 /* ---------- 연결 ---------- */
 (async()=>{if(SITE){S.sets=(SITE.sets||[]).filter(x=>x&&Array.isArray(x.lessons));
   S.dl={save:async({filename,data})=>{/* 한글 파일 이름은 브라우저에 따라 'download'로 바뀌어 영어 이름으로 저장 */const cs=curSet();const W={'학습지':'worksheet','정답지':'answer','수업PPT':'slides','영상':'video'};const kw=Object.keys(W).find(k=>filename.includes(k));if(cs&&kw)filename=`changche-${cs.id}-lesson${S.les+1}-${W[kw]}.${filename.split('.').pop()}`;else filename=filename.replace(/[^\x20-\x7e]/g,'')||'changche';const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
-  const [h,hn]=location.hash.slice(1).split('/'),hs=h&&S.sets.find(x=>x.id===h);if(hs){S.cur=h;S.les=Math.max(0,Math.min(hs.lessons.length-1,(+hn||1)-1))}S.ready=true;render();return}
+  if(window.CCMENU)addEventListener('popstate',()=>{const [h,n]=location.hash.slice(1).split('/'),c=h&&S.sets.find(x=>x.id===h);if(c){S.cur=h;S.les=Math.max(0,Math.min(c.lessons.length-1,(+n||1)-1));S.slide=0;render();scrollTo(0,0)}else if(S.cur){S.cur=null;render()}else CCMENU.back()});const [h,hn]=location.hash.slice(1).split('/'),hs=h&&S.sets.find(x=>x.id===h);if(hs){S.cur=h;S.les=Math.max(0,Math.min(hs.lessons.length-1,(+hn||1)-1))}S.ready=true;render();return}
  const C=window.claude;if(!C||!C.use){S.ready=true;render();return}
  if(!SITE){try{const el=document.getElementById('hjBatch');const j=el?JSON.parse(el.textContent):null;if(j&&Array.isArray(j.sets))S.batch=j}catch(e){}}
  const [db,user,sample,dl,tts]=await Promise.all(['db','user','sample','downloads','tts'].map(n=>C.use(n).catch(()=>null)));

@@ -42,7 +42,7 @@
  function mine(){mineL=D.books.filter(function(b){return read.read[b.id]});
   $('rbMn').textContent='내 책꽂이 '+mineL.length+'권';$('rbMe').hidden=!!mineL.length;$('rbP2').hidden=!mineL.length;
   $('rbMy').innerHTML=mineL.map(function(b,i){var c=EL[b.id].firstElementChild,n=b.t.length;
-   return'<li><button type="button" class="'+c.className.split(' ')[1]+'" data-i="'+esc(b.id)+'" style="'+c.getAttribute('style')+';--w:'+(46+n*7%26)+'px;--t:'+(230+(n*13+i*17)%44)+'px"><b>'+esc(c.querySelector('b').textContent)+'</b></button></li>'}).join('')}
+   return'<li><button type="button" data-i="'+esc(b.id)+'" style="'+c.getAttribute('style')+';--w:'+(46+n*7%26)+'px;--t:'+(230+(n*13+i*17)%44)+'px"><b>'+esc(c.querySelector('b').textContent)+'</b></button></li>'}).join('')}
  $('rbMy').addEventListener('click',function(e){var t=e.target.closest('button');if(t)open(B[t.getAttribute('data-i')],mineL)});
  function go(){keep();draw()}
  all('.row a').forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();

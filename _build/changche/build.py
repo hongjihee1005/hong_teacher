@@ -109,6 +109,8 @@ def main():
     head = rd(OG / 'head_snip.html') + '<style>.cclg{width:34px;height:34px;object-fit:contain;flex:none}.top .back{color:#F6F1E8;text-decoration:none;padding:6px 4px;font-size:15px;white-space:nowrap}.hjfoot{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}.hjfoot p{margin:4px 0}.tabsTop{display:none}</style>'
     assert s.count('</head>') == 1
     head += '<style id="cc-menu-css">' + rd(HERE / 'menu' / 'menu.css') + '</style>'
+    tart = re.search(r'const TART=\{(.*?)\};', rd(HERE / 'menu' / 'menu.js'), re.S)[1]
+    for u in re.findall(r"\['(\w+\.html)'", rd(HERE / 'art' / 'tools.js')): assert f"'{u}':" in tart, f'menu.js의 TART에 {u} 그림이 없음'
     s = s.replace('</head>', head + '</head>')
     a = '<header class="top"><div class="logo">홍</div>'
     assert s.count(a) == 1
