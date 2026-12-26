@@ -16,7 +16,7 @@ def units(u):
         if '차시' not in x and x.strip(): d.setdefault(n, x.strip())
     return [(k, d[k]) for k in sorted(d)]
 def panel(g, gd):
-    """첫 화면은 고르는 곳, 그림은 학교 하나뿐(2026-12-26 선생님 '너무 조잡한 느낌'): 과목마다 이름과 바로 갈 곳 두 가지까지만(단원·연습·활동은 학년 쪽에). 다시 늘리지 말 것"""
+    """학년 하나(처음엔 숨김 — 처음 화면은 전체). 첫 화면은 고르는 곳, 그림은 학교 하나뿐(2026-12-26 선생님 '너무 조잡한 느낌'): 과목마다 이름과 바로 갈 곳 두 가지까지만(단원·연습·활동은 학년 쪽에). 다시 늘리지 말 것"""
     cell = lambda k, u, n, t, a: f'<div class="hm-c"><a class="hm-ci" href="{u}"><b>{n}</b></a>{t}</div>'
     rows = ''
     for k, b in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
@@ -26,10 +26,11 @@ def panel(g, gd):
         t = ''.join(f'<p data-m="{m}">{"".join(V[m])}</p>' for m in sorted(V)) or '<p>' + ''.join(f'<a href="{u}">{t}</a>' for u, x, t in links(b, 'hd-gl')[:2]) + '</p>'
         rows += cell(k, head, SUB[k], t, 0)
     if g < 3: rows += cell('daily', f'common/study/g{g}.html', '날마다', f'<p><a href="common/study/g{g}.html">일일학습</a><a href="project/daily/g{g}.html">일일수학</a></p>', 0) + cell('play', f'project/play3d/index.html#g{g}', '놀이', f'<p><a href="project/play3d/index.html#g{g}">3D 체험관</a><a href="break/origami/g{g}.html">종이접기</a></p>', 'class/img/dice.webp')
-    return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업"{"" if g == 3 else " hidden"}><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
+    return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업" hidden><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # 두 쪽은 밝은 그림이 주인공이라 어두운 설정에서도 밝게
-PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수'), '교육 프로그램': ('수학게임', '3D 체험관', '사고전략', '창체 자료실'), '교실 도구': ('화면 캡처', 'PDF', '서명 받기', '포스트잇'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '판 놀이')}   # 첫 화면에 보이는 네 가지(나머지는 '모두 보기'에)
+PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수', '영어 소리'), '교육 프로그램': ('수학게임', '3D 체험관', '독서교육', '사고전략', '창체 자료실'), '교실 도구': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '미로찾기', '판 놀이')}   # 처음 화면(전체)에 보이는 것 — 방을 누르면 그 방의 자료가 모두 나옴
+RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '교실 도구': 'tools', '쉬는 시간': 'break', '업무': 'work'}
 SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
 def places(k):
     """학교 그림에서 방 아홉·운동장·시계의 자리(퍼센트). 원본 art3d/pts/<k>.json은 그림을 찍을 때 함께 나옴"""
@@ -46,7 +47,7 @@ def places(k):
 def block(gdir, page):
     N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('교실 도구', 'tools/index.html'), ('쉬는 시간', 'break/index.html')]
     PL = {k: places(k) for k, _ in SCH}; A = PL['c']
-    rooms = ''.join(f'<a class="hm-rm{" hm-yd" if i == 9 else ""}" href="{u}"' + (f' data-g="{i + 1}"' if i < 6 else '') + f' style="{A["r"][i][0]}"><b style="{A["r"][i][1]}">{n}</b></a>' for i, (n, u) in enumerate(N))
+    rooms = ''.join(f'<a class="hm-rm{" hm-yd" if i == 9 else ""}" href="{u}"' + f' data-g="{i + 1 if i < 6 else RID[n]}"' + f' style="{A["r"][i][0]}"><b style="{A["r"][i][1]}">{n}</b></a>' for i, (n, u) in enumerate(N))
     import importlib.util as U; sp = U.spec_from_file_location('hj_sky', HERE / 'sky.py'); sky = U.module_from_spec(sp); sp.loader.exec_module(sky)
     clock = (f'<svg class="hm-ck" viewBox="-50 -50 100 100" aria-hidden="true" style="{A["c"]}">'
              '<g stroke="#2A3550" stroke-linecap="round"><path id="hmH" d="M0 5V-20" stroke-width="6"/><path id="hmM" d="M0 6V-31" stroke-width="4"/></g><circle r="4" fill="#D9483B"/></svg>')
@@ -56,20 +57,25 @@ def block(gdir, page):
     import base64
     ff = ''.join(f'@font-face{{font-family:hms{k};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((HERE / f"fonts/{k}.woff2").read_bytes()).decode()}) format("woff2")}}' for k, _ in SCH)
     pans = ''.join(panel(g, gdir(g, f'grade{g}/')) for g in range(1, 7))
-    tabs = ''.join(f'<button type="button" data-g="{g}" aria-label="{g}학년"' + (' aria-current="true"' if g == 3 else '') + f'>{g}</button>' for g in range(1, 7))
-    al = ''
+    tabs = ''.join(f'<button type="button" data-g="{g}" aria-label="{g}학년"' + '' + f'>{g}</button>' for g in range(1, 7))
+    # 방(기초 학습·교육 프로그램·교실 도구·쉬는 시간·업무)도 학년처럼 오른쪽에 — 자료는 숨긴 .hj-bento에서 읽음(2026-12-26 선생님 '교실 자료보다 다른 자료가 더 많은데')
+    al = '<div class="hm-o"><h3>학년별 수업</h3><p class="hm-og">' + ''.join(f'<a href="grade{g}/index.html" data-g="{g}" aria-label="{g}학년">{g}</a>' for g in range(1, 7)) + '</p></div>'; rm = ''
     for cls, body in re.findall(r'<section class="bn (bn-\w[^"]*)">(.*?)</section>', page, re.S):
-        nm = re.search(r'<h2 class="sec-h">([^<]+)', body)[1]; url = re.search(r'<a class="(?:hj-tonly )?bn-all" href="([^"]+)"', body)[1]
-        L = re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"(?: target="_blank" rel="noopener")?>.*?<span class="nm">(.*?)</span></a>', body, re.S)
-        q = [next(x for x in L if x[1].startswith(w)) for w in PICK[nm]] if nm in PICK else L[:4]
-        gr = '<p>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in q) + '</p>'
-        al += f'<section class="hm-d{" hj-tonly" if "hj-tonly" in cls else ""}"><h2 class="sec-h">{nm}</h2>{gr}<a class="hm-dl" href="{url}">모두 보기</a></section>'
+        nm = re.search(r'<h2 class="sec-h">([^<]+)', body)[1]; url = re.search(r'<a class="(?:hj-tonly )?bn-all" href="([^"]+)"', body)[1]; k = RID[nm]; to = ' hj-tonly' if 'hj-tonly' in cls else ''
+        parts = re.split(r'<span class="bn-gl">(.*?)</span>', body); parts = [('', parts[0])] if len(parts) == 1 else list(zip(parts[1::2], parts[2::2])); L = []; gr = ''
+        for lab, h in parts:
+            q = re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"((?: target="_blank" rel="noopener")?)>.*?<span class="nm">(.*?)</span></a>', h, re.S); L += q
+            gr += f'<div class="hm-l">{lab and f"<h3>{lab}</h3>"}<p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in q) + '</p></div>'
+        pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else L[:4]
+        al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3><p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in pk) + '</p></div>'
+        rm += f'<section class="hm-g hm-r{to}" data-g="{k}" aria-label="{nm}" hidden><h2 class="sec-h">{nm}</h2><div class="hm-ls2">{gr}</div><a class="hm-in" href="{url}">{nm} 메뉴 열기</a></section>'
+    pans = f'<section class="hm-g hm-w" data-g="0" aria-label="자료실 전체">{al}</section>' + pans + rm
     css, js = ((HERE / f).read_text(encoding='utf-8') for f in ('home.css', 'home.js'))
     st = ''.join(f'.hm[data-g="{g}"]{{--tint:{a};--ink:{b}}}' for g, (a, b) in TINT.items())
-    return (f'<!--hj-gdir-->{LIGHT}<style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="3" data-s="c"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">'
+    return (f'<!--hj-gdir-->{LIGHT}<style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="0" data-s="c"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">'
             f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 교실 도구, 마당은 쉬는 시간">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-c.webp)}}</style></noscript>'
-            f'<div class="hm-pan"><h2 class="sec-h">학년별 수업</h2><div class="hm-tb" role="group" aria-label="학년 고르기">{tabs}<span>학년</span></div>{pans}</div></div>'
-            f'<div class="hm-all">{al}</div><script>{js}</script><!--/hj-gdir-->')
+            f'<div class="hm-pan"><h2 class="sec-h">학년별 수업</h2><div class="hm-tb" role="group" aria-label="학년 고르기">{tabs}<span>학년</span></div><button type="button" class="hm-bk" data-g="0">전체 자료</button>{pans}</div></div>'
+            f'<script>{js}</script><!--/hj-gdir-->')
 
 GRJS = "<script>(function(){try{var s=localStorage.getItem('hj-school');if(/^[a-f]$/.test(s))document.querySelector('.gr').dataset.s=s}catch(e){}})()</script>"   # 첫 화면에서 고른 학교의 글자체
 WHAT = {'math': '우리 학교 이야기로 배우기', 'social': '질문하고 자료로 답 찾기', 'science': '실험하고 근거로 결론 짓기'}   # 과목방 카드의 소개를 줄인 말

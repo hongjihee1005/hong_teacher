@@ -260,7 +260,7 @@ def put_gdir(s, rel):
         return re.sub(r'<div class="grid(?: hj-gold)?">', lambda m: blk + '<div class="grid hj-gold">', s, count=1)
     if rel == 'index.html':
         blk = hm.block(gdir, s)
-        return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', blk + r'\1', s, count=1)
+        return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', lambda m: blk + m[1], s, count=1)
     return s
 
 # ───────── 사이트 틀(2026-10-27): 위 머리 막대 · 제목 띠 · 꼬리말 상표 ─────────
