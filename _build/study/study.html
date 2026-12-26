@@ -1,33 +1,17 @@
-<section id="sdMain">
-<div class="ar-bar dy-dbar"><span class="ar-seg"><button type="button" class="ar-b" id="sdPrev">◀ 전날</button><label class="dy-date"><span class="sr">날짜</span><input type="date" id="sdDate"></label><button type="button" class="ar-b" id="sdNext">다음날 ▶</button></span><button type="button" class="ar-b ar-lt" id="sdToday">📅 오늘로</button></div>
-<h2 class="ar-skt" id="sdTitle" hidden></h2>
-<p class="ar-note" id="sdInfo" hidden></p>
-<div class="sd-prog" id="sdProg" hidden></div>
-<div class="ar-bar ar-pr"><span class="ar-prl">🖨️ 인쇄</span><button type="button" class="ar-b" id="sdPrint">🖨️ 오늘 학습지(2쪽)</button><button type="button" class="ar-b" id="sdPrintKey">🖨️ 오늘 수학 정답</button><button type="button" class="ar-b" id="sdWeek">🖨️ 이번 주 학습지(월~금, 10쪽)</button><button type="button" class="ar-b" id="sdWeekKey">🖨️ 이번 주 수학 정답</button></div>
-
-<section class="sd-sec" id="sdS1"><h3 class="sd-h"><span class="sd-no">1</span>수학 10문제 <span class="sd-ok" data-k="m"></span></h3>
-<div class="ar-bar"><button type="button" class="ar-b ar-lt" id="sdKey" aria-pressed="false" hidden>🔑 정답 보기</button><span class="ar-sp"></span><button type="button" class="ar-b ar-kpt" aria-pressed="false">⌨️ 숫자판</button></div>
-<div class="ar-res" id="sdRes" hidden></div>
-<div class="ar-paper" id="sdPaper"></div>
-<div class="ar-bar ctr sd-gbar"><button type="button" class="ar-b go" id="sdGrade">✅ 채점하기</button><button type="button" class="ar-b go" id="sdAgain" hidden>🔄 다시 풀기</button></div></section>
-
-<section class="sd-sec" id="sdS2"><h3 class="sd-h"><span class="sd-no">2</span>교과 낱말과 뜻 따라 적기 <span class="sd-ok" data-k="w"></span></h3>
-<p class="ar-note">낱말과 뜻을 소리 내어 읽고, 아래 칸에 똑같이 따라 적어요. 똑같이 적으면 ✔가 생겨요.</p>
-<div class="sd-list" id="sdWords"></div></section>
-
-<section class="sd-sec" id="sdS3"><h3 class="sd-h"><span class="sd-no">3</span>오늘의 속담 <span class="sd-ok" data-k="p"></span></h3>
-<div class="sd-list" id="sdProv"></div></section>
-
-<section class="sd-sec" id="sdS4"><h3 class="sd-h"><span class="sd-no">4</span>오늘의 사자성어 <span class="sd-ok" data-k="s"></span></h3>
-<div class="sd-list" id="sdSaja"></div></section>
-
-<section class="sd-sec" id="sdS5"><h3 class="sd-h"><span class="sd-no">5</span>영어 낱말 다섯 개 <span class="sd-ok" data-k="e"></span></h3>
-<p class="ar-note">🔊를 눌러 듣고 따라 말한 뒤, 낱말을 따라 적어요.</p>
-<div class="sd-en" id="sdEn"></div></section>
-
+<section id="sdMain" class="ap-day">
+<div class="ap-sheet">
+<div class="ap-date"><button type="button" id="sdPrev" aria-label="전날">{i:prev}</button><h2 id="sdTitle"></h2><button type="button" id="sdNext" aria-label="다음 날">{i:next}</button><button type="button" class="ap-lt" id="sdToday">오늘로</button></div>
+<div class="sd-nav" id="sdNav" role="tablist" aria-label="오늘 할 것"></div>
 <div class="ar-res" id="sdDone" hidden></div>
-<h3 class="ar-h3" id="sdCalT">📅 이번 달 도장</h3>
+<section class="sd-sec" id="sdS1"><div class="ar-res" id="sdRes" hidden></div><div class="ar-paper" id="sdPaper"></div>
+<div class="ap-ends"><button type="button" class="ar-b go" id="sdGrade">채점하기</button><button type="button" class="ar-b" id="sdAgain" hidden>다시 풀기</button><button type="button" class="ar-b go sd-nx" hidden>이어서</button></div></section>
+<section class="sd-sec" id="sdS2"><p class="ap-note">낱말과 뜻을 소리 내어 읽고, 흐린 글씨를 따라 적어요.</p><div class="sd-list" id="sdWords"></div><div class="ap-ends"><button type="button" class="ar-b go sd-nx" hidden>이어서</button></div></section>
+<section class="sd-sec" id="sdS3"><div class="sd-list" id="sdProv"></div><div class="ap-ends"><button type="button" class="ar-b go sd-nx" hidden>이어서</button></div></section>
+<section class="sd-sec" id="sdS4"><div class="sd-list" id="sdSaja"></div><div class="ap-ends"><button type="button" class="ar-b go sd-nx" hidden>이어서</button></div></section>
+<section class="sd-sec" id="sdS5"><p class="ap-note">소리를 듣고 따라 말한 뒤, 낱말을 따라 적어요.</p><div class="sd-en" id="sdEn"></div><div class="ap-ends"><button type="button" class="ar-b go sd-nx" hidden>이어서</button></div></section>
+</div>
+<aside class="ap-cal"><div class="ap-calh"><h3 id="sdCalT"></h3><label><span class="sr">날짜</span><input type="date" id="sdDate"></label></div>
 <div class="dy-cal" id="sdCal"></div>
-<p class="ar-note sd-calnote">⭐ 다섯 가지를 모두 마친 날 · ✔ 마친 가지 수 — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 학습으로 가요.</p>
-<!--sd-help-->
+<p class="sd-calnote"></p><div class="sd-prog" id="sdProg"></div></aside>
+<div hidden><p id="sdInfo"></p><button type="button" id="sdKey"></button></div>
 </section>

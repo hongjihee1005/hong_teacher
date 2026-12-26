@@ -1,54 +1,26 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{NAME} 한자 · 한자 급수 · 공통 · 초등교사 홍지희</title>
-<meta name="description" content="한국어문회 한자능력검정 {NAME}: 한자 익히기, 쓰기 연습지, 모의 시험 20회">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&family=Noto+Serif+JP:wght@500&family=Noto+Serif+TC:wght@500&display=block" rel="stylesheet">
-<style>{CSS}</style>{HEADSNIP}
-</head><body>
-<main>
-<nav class="hz-gr" aria-label="급">{LVNAV}</nav>
-<h1 class="hz-h1">🖌️ {NAME} 한자</h1><p class="hz-meta">{INTRO}</p>
-<div class="hz-tabs" role="tablist">
-<button type="button" role="tab" data-tab="learn" aria-selected="true">📖 한자 익히기</button>
-<button type="button" role="tab" data-tab="sheet" aria-selected="false">✏️ 쓰기 연습지</button>
-<button type="button" role="tab" data-tab="exam" aria-selected="false">📝 모의 시험 20회</button>
+<section id="tLearn">
+<div class="hz-top"><div class="hz-gs" id="hzGroups" role="tablist" aria-label="글자 묶음"></div><label class="hz-find">{i:find}<input type="search" id="hzFind" placeholder="뜻이나 소리로 찾기" aria-label="한자 찾기"><span id="hzCount"></span></label></div>
+<div class="hz-desk">
+<div class="hz-pp"><div class="hz-big" id="hzPaper"></div>
+<div class="hz-md"><div id="hzMode" role="group" aria-label="화선지"><button type="button" data-m="see">글자</button><button type="button" data-m="order">획순</button><button type="button" data-m="write">따라 쓰기</button></div><button type="button" id="hzAgain" hidden>{i:reset}<span></span></button></div></div>
+<div class="hz-if"><div id="hzInfo"></div><p class="hz-note" id="hzNo"></p>
+<div class="hz-mv"><button type="button" id="hzPrev">{i:prev}앞 글자</button><button type="button" id="hzNext">뒤 글자{i:next}</button><button type="button" id="hzQz" class="go">이 묶음 확인하기</button></div></div>
 </div>
-<section id="tLearn"><div class="hz-learn">
-<div class="hz-main"><div class="hz-det" id="hzDet" hidden></div></div>
-<div class="hz-side"><div class="hz-find"><input type="search" id="hzFind" placeholder="한자·뜻·소리로 찾기 (예: 집, 가)" aria-label="한자 찾기"><span class="hz-note" id="hzCount"></span></div>
-<div class="hz-grid" id="hzGrid"></div></div>
-</div></section>
+<div class="hz-grid" id="hzGrid" aria-label="이 묶음의 글자"></div>
+</section>
 <section id="tSheet" hidden>
-<p class="hz-note">한 쪽에 8자씩이에요. 위 작은 칸의 획순(빨간 획이 이번에 쓰는 획)을 보고, 첫 칸은 보고 쓰고, 연한 칸은 덧쓰고, 빈 칸은 혼자 써요.</p>
-<div class="hz-bar"><h2 id="shTitle"></h2><button type="button" class="hz-btn" id="shPrint">🖨️ 이 쪽 인쇄</button><button type="button" class="hz-btn" id="shAll">🖨️ 모든 쪽 인쇄</button></div>
-<div class="hz-pages" id="shPages"></div>
-<div id="shView"></div>
+<div class="hz-sh"><div class="hz-sl"><h2 id="shTitle"></h2><p class="hz-note">한 쪽에 여덟 자씩이에요. 획순을 보고, 연한 글자를 덧쓰고, 빈칸은 혼자 써요.</p>
+<button type="button" class="hz-btn go" id="shPrint">이 쪽 인쇄</button><button type="button" class="hz-btn" id="shAll">모든 쪽 인쇄</button><div class="hz-pages" id="shPages"></div></div>
+<div id="shView"></div></div>
 </section>
 <section id="tExam" hidden>
-<div id="exPick">
-<p class="hz-note" id="exInfo"></p>
-<div class="hz-elist" id="exList"></div>
-</div>
+<div id="exPick"><h2>모의 시험 스무 회</h2><p class="hz-note" id="exInfo"></p><div class="hz-elist" id="exList"></div><p class="hz-note">문제 종류와 수는 연습용으로 정한 것이라 실제 시험과 다를 수 있어요.</p></div>
 <div id="exView" hidden>
-<div class="hz-bar"><button type="button" class="hz-btn" id="exBack">← 시험 고르기</button><h2 id="exTitle"></h2></div>
-<div class="hz-bar">
-<button type="button" class="hz-btn go" id="exGrade">✅ 채점하기</button>
-<button type="button" class="hz-btn" id="exKey" aria-pressed="false">🔑 정답 보기</button>
-<button type="button" class="hz-btn" id="exReset">🔄 처음부터</button>
-<button type="button" class="hz-btn" id="exPrint">🖨️ 시험지 인쇄</button>
-<button type="button" class="hz-btn" id="exPrintKey">🖨️ 정답 인쇄</button>
-</div>
+<div class="hz-eh"><button type="button" class="hz-btn" id="exBack">{i:back}다른 회</button><h2 id="exTitle"></h2><button type="button" class="hz-btn" id="exKey" aria-pressed="false">정답 보기</button><button type="button" class="hz-btn" id="exReset">처음부터</button><button type="button" class="hz-btn" id="exPrint">시험지 인쇄</button><button type="button" class="hz-btn" id="exPrintKey">정답 인쇄</button></div>
 <div class="hz-result" id="exResult" hidden></div>
 <div class="hz-paper" id="exPaper"></div>
-<div class="hz-bar" style="margin-top:14px"><button type="button" class="hz-btn go" id="exGrade2">✅ 채점하기</button><button type="button" class="hz-btn" id="exPrev">← 이전 회</button><button type="button" class="hz-btn" id="exNext">다음 회 →</button></div>
+<div class="hz-en"><button type="button" class="hz-btn" id="exPrev">앞 회</button><button type="button" class="hz-btn go" id="exGrade2">채점하기</button><button type="button" class="hz-btn" id="exNext">뒤 회</button></div>
+<div hidden><button type="button" id="exGrade"></button></div>
 </div>
 </section>
 <div id="hzOut" aria-hidden="true"></div>
-<p class="hz-note hz-credit">자료 출처: 배정한자·훈음 — 한국어문회 · 획순 — <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>(Ulrich Apel, CC BY-SA 3.0), <a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noopener">Hanzi Writer data</a>(Arphic Public License) · 한자어 — <a href="https://github.com/libhangul/libhangul" target="_blank" rel="noopener">libhangul</a>(BSD)</p>
-<div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a>{FOOT}</div>
-</main>
-<script>window.HZ={DATA};
-{APP}</script>
-{HOMEFRAG}
-</body></html>
