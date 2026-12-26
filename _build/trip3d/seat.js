@@ -6,8 +6,8 @@ import { person } from '../shop3d/human.js';
 import { TEAM } from './board.js';
 TEAM.forEach((t, i) => t[3] = i);
 export const MAX = TEAM.length;
-export function norm(db) { const c = v => (v = Math.round(+v), v >= 2 ? Math.min(v, MAX) : 4); if (![1, 2, 3].includes(db.w)) { /* 예전 저장(2~4모둠) */ db.w = db.n > 1 ? 3 : 1; if (db.n > 1) db.nt = db.n } db.np = c(db.np); db.nt = c(db.nt); db.n = [1, db.np, db.nt][db.w - 1]; if (![0, 1, 2].includes(db.m)) db.m = 2; return db }
-/* 혼자일 때 함께할 컴퓨터 수 db.m(0이면 정말 혼자, 2026-12-26 선생님 요청). 컴퓨터 상대가 있는 놀이만 whoPick(db, 1). 말 수는 count(db), 혼자 고르는 화면의 설명은 alone(db) */
+export function norm(db) { const c = v => (v = Math.round(+v), v >= 2 ? Math.min(v, MAX) : 4); if (![1, 2, 3].includes(db.w)) { /* 예전 저장(2~4모둠) */ db.w = db.n > 1 ? 3 : 1; if (db.n > 1) db.nt = db.n } db.np = c(db.np); db.nt = c(db.nt); db.n = [1, db.np, db.nt][db.w - 1]; if (!db.mv || ![0, 1, 2].includes(db.m)) { db.m = 0; db.mv = 1 } return db }
+/* 혼자일 때 함께할 컴퓨터 수 db.m(0이면 정말 혼자, 2026-12-26 선생님 요청). 처음 값은 0 '없음', 예전에 저장된 '두 명'도 한 번 0으로 되돌림(db.mv). 컴퓨터 상대가 있는 놀이만 whoPick(db, 1). 말 수는 count(db), 혼자 고르는 화면의 설명은 alone(db) */
 export const count = db => db.n === 1 ? 1 + db.m : db.n, alone = db => db.m ? '' : '고른 말로 혼자 해요.';
 /* i번째 차례의 이름 */
 export const who = (db, i) => db.w === 2 ? `${i + 1}번째 친구` : `${i + 1}팀`;
