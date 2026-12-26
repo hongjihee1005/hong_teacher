@@ -255,61 +255,77 @@ def sel():   # CR_ONLY=water,frog 처럼 몇 게임만 점검·빌드
     only = [x for x in os.environ.get('CR_ONLY', '').split(',') if x]
     return [g for g in GAMES if not only or g['id'] in only]
 
-def check():
-    ok = True
-    for g in sel():
-        r = subprocess.run([sys.executable, str(HERE / f"gen_{g['id']}.py"), 'check'], capture_output=True, text=True)
-        print((r.stdout + r.stderr).strip()[-2000:]); ok = ok and r.returncode == 0
-    return ok
+def check():   # 게임마다 따로 도는 검산이라 함께 돌림
+    from concurrent.futures import ThreadPoolExecutor
+    import os
+    run = lambda g: subprocess.run([sys.executable, str(HERE / f"gen_{g['id']}.py"), 'check'], capture_output=True, text=True)
+    with ThreadPoolExecutor(max(2, os.cpu_count() or 2)) as ex: R = list(ex.map(run, sel()))
+    for r in R: print((r.stdout + r.stderr).strip()[-2000:])
+    return all(r.returncode == 0 for r in R)
 
-def ico(e):   # 제목 그림도 메뉴와 같은 선 아이콘(칠교놀이가 메뉴와 다른 ▲로 보이던 것)
-    import menu
-    return ('<span class="hj-em hj-ei" aria-hidden="true"><svg class="hj-eis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" focusable="false">{menu.icons()(e)}</svg></span>')
-
-# 넓은 화면에서 판을 왼쪽에 크게, 숫자판·단추·안내를 판 오른쪽에 두는 게임: 판 선택자, 판 아래 마지막 자식 번호(#crHost의 자식 차례)
+# 넓은 화면에서 판을 왼쪽에 크게, 숫자판·단추를 판 오른쪽에 두는 게임: 판 선택자, 판 아래 마지막 자식 번호(#crHost의 자식 차례)
 SIDE = dict(kenken=('.kk-grid', 4), kakuro=('.kr-grid', 5), path=('.ph-wrap', 4), nonogram=('.ng-wrap', 4), balance=('.bl-scales', 5), mirror=('.mr-view', 4),
             lights=('.lt-board', 4), water=('.wj-row', 6), tangram=('.tg-board', 4), pento=('.pt-board', 4), pyramid=('.py-pyr', 4), magic=('.mg3-wrap', 4))
 def side(i):
     if i not in SIDE: return ''
-    b, k = SIDE[i]; H = '.cr-host:has(' + b + ')'
-    full = i in ('nonogram', 'tangram', 'pento')
-    return ('\n@media screen and (min-width:1000px){' + H + '{display:grid;grid-template-columns:' + ('minmax(0,1fr) 270px' if full else 'auto 340px') + ';justify-content:center;column-gap:44px;'
-            'row-gap:16px;grid-template-rows:auto 1fr repeat(' + str(k - 2) + ',auto) 1fr;justify-items:center}'
-            + H + '>*{grid-column:2}' + H + '>p:first-child{grid-column:1/-1}' + H + '>:nth-child(2){align-self:end}'
-            + ''.join(f'{H}>:nth-child({n}){{grid-row:{n}}}' for n in range(2, k + 1)) + H + '>' + b + '.' + b[1:] + '{grid-column:1;grid-row:2/-1;align-self:center}'
-            'html:not(#cr1):not(#cr2):not(#cr3) .cr-msg:not(:empty){left:auto;right:24px;transform:none;max-width:400px!important}.cr-play:has(>.cr-msg:not(:empty)) .cr-host>p:last-child{visibility:visible}}')   # 도움말은 판을 가리지 않게 오른쪽 아래
+    b, k = SIDE[i]; H = '.cr-host:has(' + b + ')'; full = i in ('nonogram', 'tangram', 'pento')
+    return ('\n@media (min-width:1000px){' + H + '{display:grid;grid-template-columns:' + ('minmax(0,1fr) 230px' if full else 'auto minmax(200px,360px)') + ';justify-content:center;column-gap:48px;row-gap:16px;'
+            'grid-template-rows:auto 1fr repeat(' + str(k - 2) + ',auto) 1fr;justify-items:center}' + H + '>*{grid-column:2}' + H + '>p:first-child{grid-column:1/-1}' + H + '>:nth-child(2){align-self:end}'
+            + ''.join(f'{H}>:nth-child({n}){{grid-row:{n}}}' for n in range(2, k + 1)) + H + '>' + b + '.' + b[1:] + '{grid-column:1;grid-row:2/-1;align-self:center}}')
 
-def more(x, on):
-    import menu, scenes
-    return (f'<a href="{x["id"]}.html" style="--c:{scenes.tone(x["acc"], 4.6)}"' + (' aria-current="page"' if on else '') + '><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-            f'{menu.icons()(x["ico"])}</svg></i>{x["title"]}</a>')
-
-def skin(css, acc, cat):   # 게임 색과 무대 바탕 그림(사고력 수학도 씀)
-    import scenes
-    return css.replace('{SCENE}', scenes.scene(cat, acc)).replace('{TONE}', scenes.tone(acc)).replace('{BRIGHT}', scenes.bright(acc)).replace('{ACC}', acc)
+def nodark(css):   # 어두운 화면 규칙은 뺌(나무 상자는 밝은 화면 하나)
+    out = ''; i = 0
+    while True:
+        j = css.find('@media (prefers-color-scheme:dark)', i)
+        if j < 0: out += css[i:]; break
+        out += css[i:j]; k = css.index('{', j) + 1; d = 1
+        while d: d += {'{': 1, '}': -1}.get(css[k], 0); k += 1
+        i = k
+    return re.sub(r'[^{}]*\[data-theme="?dark"?\][^{}]*\{[^{}]*\}', '', out)
+def bold(css):   # 예전 제목 글꼴 자리는 굵게(글꼴은 kit.py의 하나)
+    def one(m):
+        b = m[2]
+        if 'font-family:var(--display)' in b: b = re.sub(r'font-weight:400;?', '', b).replace('font-family:var(--display)', 'font-weight:700')
+        return m[1] + '{' + b.replace('font-family:var(--body)', 'font-weight:600') + '}'
+    return re.sub(r'([^{}]+)\{([^{}]*)\}', one, css)
+def soft(s):   # 쨍한 색은 한 톤 가라앉힘(2026-12-26 선생님: '쨍한 느낌은 싫어')
+    import colorsys
+    def one(m):
+        r, g, b = [int(m[0][i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, s = colorsys.rgb_to_hls(r, g, b)
+        if s <= .5 or not .25 < l < .8: return m[0]
+        return '#%02X%02X%02X' % tuple(round(v * 255) for v in colorsys.hls_to_rgb(h, l + (.02 if l < .6 else 0), .5 + (s - .5) * .35))
+    return re.sub(r'#[0-9A-Fa-f]{6}\b', one, s)
+def noemo(t): return re.sub('[\U0001F000-\U0001FAFF\u26F5\uFE0F] ?', '', t).replace('➕', '＋').replace('➖', '－')
+INK = dict(num='#B0503C', logic='#2A775B', shape='#3C62A3', plan='#8A5E12')   # 갈래마다 글자·단추에 쓰는 진한 색(흰 바탕에서 4.5:1 이상)
 
 def build(g):
-    rd = lambda p: p.read_text(encoding='utf-8')
-    gnav = ''.join(f'<div><p>{c["nm"]}</p>' + ''.join(more(x, x is g) for i in c['games'] for x in GAMES if x['id'] == i) + '</div>' for c in CATS)   # '다른 게임' 펼침: 갈래 넷에 24개 모두
-    data = json.dumps(dict(game=g['id'], levels=g['levels'], data=json.loads(rd(HERE / 'data' / f"{g['id']}.json"))), ensure_ascii=False, separators=(',', ':'))
-    css = skin(rd(HERE / 'page.css'), g['acc'], next(c['id'] for c in CATS if g['id'] in c['games'])).replace('{GAMECSS}', rd(HERE / 'games' / f"{g['id']}.css")) + side(g['id'])
-    rep = {'TITLE': g['title'], 'DESC': g['desc'], 'ICO': ico(g['ico']), 'INTRO': g['intro'], 'HOW': g['how'], 'GNAV': gnav, 'MORE': '다른 게임', 'DATA': data,
-           'CSS': css, 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '생각하는 힘을 기르는 창의수학게임 자료입니다.'),
-           'GAME': rd(HERE / 'games' / f"{g['id']}.js"), 'SHELL': rd(HERE / 'shell.js'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))   # 한 번에 바꿈(넣은 내용 속 {…}는 건드리지 않음)
-    out = ROOT / 'project' / 'creative' / f"{g['id']}.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', t, flags=re.S)
-    if strip(old) == s: return False
+    import base64, menu
+    sys.path.insert(0, str(ROOT / '_build/break')); import kit
+    rd = lambda p: p.read_text(encoding='utf-8'); c = next(c['id'] for c in CATS if g['id'] in c['games']); B = HERE / 'box'
+    out = ROOT / 'project' / 'creative' / f"{g['id']}.html"; old = rd(out) if out.exists() else ''
+    data = json.dumps(dict(game=g['id'], levels=[{k: l[k] for k in ('id', 'nm', 'rec')} for l in g['levels']], data=json.loads(rd(HERE / 'data' / f"{g['id']}.json"))), ensure_ascii=False, separators=(',', ':'))
+    wood = 'data:image/webp;base64,' + base64.b64encode((B / 'wood.webp').read_bytes()).decode()
+    css = (f":root{{--rim:{menu.RIM[c][0]};--floor:{menu.RIM[c][1]};--acc:{INK[c]}}}\n" + soft(bold(nodark(rd(HERE / 'games' / f"{g['id']}.css")))) + rd(B / 'game.css').replace('{WOOD}', wood) + side(g['id'])
+           + f"\n@font-face{{font-family:cgF;src:url(data:font/woff2;base64,{menu.fnt(g['title'] + '0123456789 /✓')}) format('woff2');font-display:block}}")
+    how = noemo(f"<p><b>{g['intro']}</b></p>{g['how']}") + '<p id="cgTip" hidden></p>'
+    top = kit.icons(f'<header class="bk-top"><a href="index.html" aria-label="창의수학게임 상자로">{{i:back}}<span class="bk-hide">상자</span></a><h1 class="cg-h">{g["title"]}</h1><div class="cr-levels" id="crLevels" role="tablist" aria-label="단계"></div><span class="bk-sp"></span>'
+                    f'<details class="bk-pop rt bk-how"><summary aria-label="이렇게 해요">{{i:help}}<span class="bk-hide">이렇게 해요</span></summary><div>{how}</div></details><button type="button" id="bkFull">{{i:full}}<span class="bk-hide">전체 화면</span></button></header>')
+    body = kit.icons('<section class="cr-play" id="crPlay" aria-live="polite"><div class="cr-host" id="crHost"></div><p class="cr-msg" id="crMsg"></p>'
+                     '<div class="cr-done" id="crDone" hidden><b>해냈어요!</b><span id="crDoneT"></span><button type="button" class="cr-btn go" id="crNext">이어서 풀기</button></div></section>'
+                     '<div class="cg-bot"><div><button type="button" id="crHint">{i:hint}힌트</button><button type="button" id="crUndo" hidden>{i:undo}되돌리기</button><button type="button" id="crReset">{i:reset}처음부터</button></div>'
+                     '<div class="cg-nw"><button type="button" id="cgPrev" aria-label="앞 문제">{i:prev}</button><button type="button" id="cgNo" aria-label="문제 번호 고르기"></button><button type="button" id="cgNext" aria-label="뒤 문제">{i:next}</button><div class="cr-nums" id="crNums" hidden></div></div>'
+                     '<div><button type="button" id="crAns">{i:key}정답 보기</button></div></div>')
+    js = f"window.CR={data};\n" + soft(noemo(rd(HERE / 'games' / f"{g['id']}.js"))) + '\n' + rd(B / 'shell.js')
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{g["title"]} · 창의수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{g["desc"]}">\n<meta name="hj-notheme" content="1">\n'
+         f'<style>{kit.font(re.sub(r"data:[^)]+", "", top + body + js + kit.FOOT), old)}\n{rd(ROOT / "_build/break/base.css")}\n{css}</style></head><body data-v="play">\n{top}\n<main>\n{body}\n</main>\n{kit.FOOT}\n'
+         f'<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
+    if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
 if __name__ == '__main__':
-    if not check(): sys.exit('창의수학게임 점검 실패')
+    if sys.argv[1:] != ['page'] and not check(): sys.exit('창의수학게임 점검 실패')   # page: 화면만 다시(문제 자료를 고치지 않았을 때)
     if sys.argv[1:] == ['check']: sys.exit(0)
-    n = sum(build(g) for g in sel())
+    from multiprocessing import Pool
+    with Pool() as pool: n = sum(pool.map(build, sel()))
     print(f'창의수학게임 {n}개 페이지 다시 만듦 (모두 {len(GAMES)}개)')
     import menu; menu.main()

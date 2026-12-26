@@ -18,7 +18,7 @@
       h += '<span class="mg3-sum" data-k="r' + r + '" title="가로줄의 합"></span>';
     }
     h += '<span class="mg3-sum d d2" data-k="d2" title="↙ 대각선의 합"></span>'; for (c = 0; c < n; c++) h += '<span class="mg3-sum" data-k="c' + c + '" title="세로줄의 합"></span>'; h += '<span class="mg3-sum d d1" data-k="d1" title="↘ 대각선의 합"></span></div>';
-    h += '<p class="mg3-ph">남은 수 카드 — 카드를 고르고 빈칸을 눌러요 (넣은 수를 다시 누르면 빠져요)</p><div class="mg3-pool">' + pool.map(function (v, k) { return '<button type="button" class="mg3-tile' + (sel === k ? ' sel' : '') + '" data-k="' + k + '">' + v + '</button>' }).join('') + '</div>';
+    h += '<p class="mg3-ph">남은 수 카드</p><div class="mg3-pool">' + pool.map(function (v, k) { return '<button type="button" class="mg3-tile' + (sel === k ? ' sel' : '') + '" data-k="' + k + '">' + v + '</button>' }).join('') + '</div>';
     host.innerHTML = h; sums(L);
   }
   function sums(L) {
