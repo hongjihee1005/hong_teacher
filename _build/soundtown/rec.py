@@ -101,3 +101,6 @@ print(len(O),tot//1024,'KB')
 끝소리 ug·um·am·ab은 h+끝소리에서 h 뒤를, un은 fun에서 f 뒤를 자름. 낱소리 u는 ug 가운데를 늘임, y는 yum에서 자름. 이야기 x3·x5는 한 문장으로 읽히면 뭉개져 낱말 녹음을 이어 붙임(x5 앞 a = w_a), x4는 앞 문장을 붙여 읽힌 뒤 자름."""
 
 """섞어 읽기 골목(2026-12-26): bag은 둘째 앞 문장 .85, pit은 첫째 앞 문장 .75, hut은 'A small house is called a.' 뒤 .8(다른 앞 문장에서는 hot처럼 들리기 쉬움). ag·ut·it은 h+끝소리에서 h 뒤를 자름. 이야기 y1~y6은 'Please read this sentence.'를 붙여 읽힌 뒤 자름(.8, y6만 .85)."""
+
+"""2~5단계(2026-12-26): 낱말 67개는 앞 문장 셋 × 빠르기를 차례로 만들어 받아쓰기가 맞는 첫 녹음을 씀(ʃ sh, ʧ ch, θ th, A 긴 a, I 긴 i, O 긴 o). 낱소리 _sh·_ch는 ship·chip, _th는 thin에서 모음 앞까지.
+긴 모음은 모음만 읽힌 것(_aL A, _iL I, _oL O, _eL i, _uL ju, _oo u). 이야기 b·c·d·f 1~6은 'Please read this sentence.' 뒤 .8, d5(Home, mule, home!)만 낱말 셋을 이어 붙임."""
