@@ -81,6 +81,9 @@ c1:'stone 50 206 .9;stone 250 208 1',c2:'shell 60 204 1.2;shell 226 206 1;stone 
 /* 장면마다 덧그리는 것 */
 var win=function(x){return rc('#F4ECDA',x-3,130,43,39,1)+rc('#BFE0EA',x,133,37,33)+p('#fff','M'+(x+4)+' 133h9l-13 22v-12z',.5)+p('#E3A2AE','M'+x+' 133h12q1 16-12 24zM'+(x+37)+' 133h-12q-1 16 12 24z',.9)+ln('M'+(x+18.500)+' 133v33M'+x+' 149h37',2.200,'#F4ECDA')+rc('#8A654A',x-4,167,45,7,1.500)+[4,13,22,31].map(function(a,i){return el('#7DA069',x+a,166,6,4)+ep(['#E58A7B','#F0C97E'][i%2],x+a,162,2.800)}).join('')},
 E={f4:win(88)+win(175)+ln('M141 150h20M141 170h20',1.200,'#5E3B22',.6)+ep('#E0AC4C',160,168,1.800)+rc('#B9B4A8',134,186,34,6,1)+f('#E3C489','M138 192h26l20 78h-66z')};
+window.PROP=P;
+/* 낱말 카드(artA.js)도 쓰므로 색을 모두 미리 적어 둠 */
+for(var q in P)P[q]();P.sofa('#7A9A86');P.pic('#F2D9A8');P.bush('#F0C35E');
 var wide=function(s){return s.match(/<path[^>]*M-100[^>]*>/g)||[]},put=function(t){return!t?'':t.split(';').map(function(q){q=q.trim().split(' ');if(!P[q[0]])throw Error('소품 '+q);return g(P[q[0]](q[4]),q[1],q[2],q[3])}).join('')},
 rnd=function(k){var n=k.charCodeAt(0)*7+k.charCodeAt(1)*13;return function(){n=(n*73+41)%997;return n/997}},
 /* 위쪽: 바깥은 나뭇가지와 새, 안은 천장 몰딩과 매단 등·깃발 */
