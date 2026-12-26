@@ -24,7 +24,7 @@ R = S.OfflineRecognizer.from_whisper(encoder=W + 'base.en-encoder.int8.onnx', de
 for bk, l, e in L[i::n]:
     f = fn(bk, l, e)
     if f.exists(): continue
-    sid, sp = BOOKS[bk][3][l]; b = None; t = re.sub('[“”]', '', e).replace('’', "'"); t = re.sub('[ㄱ-ㅎ]', lambda m: {'ㄴ': 'nieun', 'ㅁ': 'mieum', 'ㅇ': 'ieung', 'ㄱ': 'giyeok', 'ㅅ': 'siot'}[m[0]], t)
+    sid, sp = BOOKS[bk][3][l]; b = None; t = re.sub('[“”]', '', e).replace('’', "'"); t = re.sub('ersimmon', 'er simmon', t); t = re.sub('[ㄱ-ㅎ]', lambda m: {'ㄴ': 'nieun', 'ㅁ': 'mieum', 'ㅇ': 'ieung', 'ㄱ': 'giyeok', 'ㅅ': 'siot'}[m[0]], t)
     for k in range(4):
         g = S.GenerationConfig(); g.sid = sid; g.num_steps = 16 + k * 4; g.speed = sp; g.extra['lang'] = 'en'; a = T.generate(t, g); x = np.array(a.samples, dtype=np.float32); s = R.create_stream(); s.accept_waveform(a.sample_rate, np.concatenate([np.zeros(8000, np.float32), x, np.zeros(8000, np.float32)])); R.decode_stream(s); q = difflib.SequenceMatcher(None, N(t), N(s.result.text)).ratio()
         if b is None or q > b[0]: b = (q, s.result.text.strip(), x)
