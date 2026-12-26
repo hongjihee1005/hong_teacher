@@ -4,14 +4,16 @@
     python3 _build/board/build.py      # break/board/omok.html · baduk.html · connect4.html · othello.html · janggi.html
 
 규칙·인공지능 omok_engine.js(makeOmok)·baduk_engine.js(makeBaduk) — 화면에 넣고, 같은 글을 웹 워커로도 돌림(ENG_SRC).
-화면 board.js·board.css(오목·바둑), 사목·오셀로·장기는 공통 화면 play.js·play.css + 판 그리기 <게임>_view.js + 엔진 <게임>_engine.js, 틀 page.html(수학 교구실 page.css·shell.js를 같이 씀), 단계표는 아래 LEVELS.
-메뉴 break/board/index.html은 손으로 고치는 메뉴(apply_theme.py). 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py.
+화면 board.js·board.css(오목·바둑), 사목·오셀로·장기는 공통 화면 play.js·play.css + 판 그리기 <게임>_view.js + 엔진 <게임>_engine.js, 판 놀이만의 모양 table.css(board.css·play.css는 수학 보드게임과 함께 씀),
+위 막대·글꼴·공통 도구는 _build/break/(공통 덮개는 입히지 않음), 시작 화면 그림은 _build/break/cover/board-<게임>.webp(찍기 _build/break/covers.js). 단계표는 아래 LEVELS.
+고친 뒤 루트에서 python3 _build/logo/logo.py. 메뉴 break/board/index.html의 그림 묶음은 _build/break/menu.py.
 """
-import re, sys, json, pathlib
+import base64, re, sys, json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
-MT = ROOT / '_build' / 'mathtools'
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / '_build' / 'break'))
+import kit
 OUT = ROOT / 'break' / 'board'
 
 OMOK = [dict(name=n, info=i, t=t) for n, i, t in [
@@ -81,35 +83,51 @@ PAGES = [
       ideas=['처음에는 말 하나씩 움직이는 길을 익히는 놀이(1·2단계)로 시작하기.', '남은 말 점수(차 13 · 포 7 …)를 더해 보며 누가 앞서는지 계산해 보기.']),
 ]
 
+# 게임마다 탁자 색 · 강조색 · 판 옆면 색
+LOOK = {'omok': ('#3A2A20', '#F2B34A', '#B98A45'), 'baduk': ('#26362D', '#EBC46A', '#B98A45'), 'connect4': ('#1B2A55', '#FFD23F', '#1F47A0'),
+        'othello': ('#33303B', '#7FD8A0', '#1F4A30'), 'janggi': ('#4B211C', '#FFBE7A', '#B98A45')}
 MAIN = 'https://hongjihee1005.github.io/hong_teacher/break/board/'
 def video(t):
-    """설명 영상(장기만, 2026-12-17). 수학교구실 video()와 같은 꼴. 수학 사이트(html만 복사)에서는 media/가 없으니 자료실 주소로 한 번 더 찾음(포스터도)."""
+    """설명 영상(장기만, 2026-12-17). 수학 사이트(html만 복사)에서는 media/가 없으니 자료실 주소로 한 번 더 찾음(포스터도)."""
     v = t.get('video')
     if not v: return ''
-    return (f'<section class="tl-vid"><h2>🎬 영상으로 보기: {v["title"]}</h2>'
+    return (f'<section class="tl-vid"><h2>영상으로 보기: {v["title"]}</h2>'
             f'<video controls preload="none" playsinline width="1280" height="720" poster="{v["poster"]}">'
             f'<source src="{v["src"]}" type="video/mp4"><source src="{MAIN}{v["src"]}" type="video/mp4"></video>'
             f'<script>(function(v){{var i=new Image();i.onerror=function(){{v.poster="{MAIN}{v["poster"]}"}};i.src=v.getAttribute("poster")}})(document.currentScript.previousElementSibling)</script>'
-            f'<p class="tl-vidcap">{v["cap"]}</p></section>\n')
-
+            f'<p class="tl-vidcap">{v["cap"]}</p></section>')
+# 화면 글의 이모지 → 선 아이콘(엔진·화면 코드는 수학 보드게임과 함께 쓰므로 만들 때만 바꿈)
+EMO = [('🤖 인공지능과<', '{i:bot}인공지능과<'), ('👫 친구와', '{i:two}친구와'), ("'🔒 '", "''"), ("'⭐ '", "''"), ('🔓 선생님: ', '{i:unlock}선생님: '), ('▶ 시작', '{i:play}시작'), ('↶ 무르기', '{i:undo}무르기'),
+       ('✋ 통과(쉬기)', '{i:pass_}통과(쉬기)'), ('🏳️ 그만두기(기권)', '{i:flag}기권하기'), ('↩ 처음 화면', '{i:grid}처음 화면'), ('🔁 한 판 더', '{i:reset}한 판 더'), ('⬆ ', '{i:up}'), ('✅ ', '{i:check}'), ("'⏱️ ' + ", ''),
+       ("msgEl.innerHTML = t || '';", "msgEl.innerHTML = (t || '').replace(/[\\u2194-\\u21AA\\u2600-\\u27BF\\uFE0F]|[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]/g, '').trim();")]
+noemo = lambda t: re.sub('[\u2600-\u27BF\uFE0F\U0001F000-\U0001FAFF] ?', '', t)
+WRAP = """
+(function () {
+  var host = document.getElementById('tlHost'), T = document.createElement('p'); T.className = 'bd-t';
+  var hero = host.innerHTML, box = document.createElement('div');
+  window.TOOL(host, { bar: function (t) { T.textContent = t } });
+  box.innerHTML = hero; host.insertBefore(box.firstElementChild, host.firstChild);
+  var pl = host.querySelector('.bd-play'); pl.classList.add('g-' + window.TL.game); pl.insertBefore(T, pl.firstChild);
+  function v() { BK.view(pl.hidden ? 'pick' : 'play') } v(); new MutationObserver(v).observe(pl, { attributes: true, attributeFilter: ['hidden'] });
+})();
+"""
 def build(t):
-    rd = lambda f: f.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is t else '') + f'>{x["ico"]} {x["title"]}</a>' for x in PAGES)
-    eng = rd(HERE / t['eng'])
-    rep = {'TITLE': t['title'], 'DESC': t['desc'], 'ICO': t['ico'], 'REC': t['rec'], 'GNAV': gnav,
-           'HOW': '<ul>' + ''.join(f'<li>{x}</li>' for x in t['how']) + '</ul>', 'IDEAS': ''.join(f'<li>{x}</li>' for x in t['ideas']),
-           'DATA': json.dumps({'id': t['id'], 'game': t['id'], 'levels': t['levels'], 'make': t.get('make', '')}, ensure_ascii=False).replace('</', '<\\/'),
-           'ENGINE': eng, 'ENGSRC': json.dumps(eng, ensure_ascii=False).replace('</', '<\\/'),
-           'TOOL': rd(HERE / t['view']) + '\n' + rd(HERE / 'play.js') if t.get('view') else rd(HERE / 'board.js'), 'BTHREE': rd(HERE / 'board3d.js'), 'SHELL': rd(MT / 'shell.js'),
-           'CSS': rd(MT / 'page.css').replace('{ACC}', t['acc']).replace('{TOOLCSS}', rd(HERE / 'board.css') + (rd(HERE / 'play.css') if t.get('view') else '') + rd(HERE / 'board3d.css')), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '쉬는 시간에 인공지능이나 친구와 함께 즐기는 판 놀이(오목·바둑·사목·오셀로·장기) 자료입니다.'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html'), 'VIDEO': video(t)}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
-    out = OUT / f"{t['id']}.html"; out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
-    if strip(old) == s: return False
-    out.write_text(s, encoding='utf-8'); return True
+    rd = kit.rd; eng = rd(HERE / t['eng']); tb, ac, ed = LOOK[t['id']]
+    js = rd(HERE / t['view']) + '\n' + rd(HERE / 'play.js') if t.get('view') else rd(HERE / 'board.js')
+    for a, b in EMO:
+        if a in ('✋ 통과(쉬기)', '✅ ') and t.get('view'): continue
+        assert a in js, f'{t["id"]}: 바꿀 글을 찾지 못함 {a}'
+        js = js.replace(a, b)
+    data = json.dumps({'id': t['id'], 'game': t['id'], 'levels': t['levels'], 'make': t.get('make', '')}, ensure_ascii=False).replace('</', '<\\/')
+    css = rd(HERE / 'board.css') + (rd(HERE / 'play.css') if t.get('view') else '') + rd(HERE / 'board3d.css') + rd(HERE / 'table.css')
+    for k, v in (('{TABLE}', tb), ('{ACC}', ac), ('{EDGE}', ed)): css = css.replace(k, v)
+    cv = ROOT / '_build/break/cover' / f"board-{t['id']}.webp"
+    img = f'<img alt="" src="data:image/webp;base64,{base64.b64encode(cv.read_bytes()).decode()}">' if cv.exists() else ''
+    how = '<ul>' + ''.join(f'<li>{noemo(x)}</li>' for x in t['how']) + '</ul><h3>수업에서 이렇게 써 보세요</h3><ul>' + ''.join(f'<li>{x}</li>' for x in t['ideas']) + '</ul>' + video(t)
+    return kit.page(OUT / f"{t['id']}.html", room='board', title=t['title'], desc=t['desc'], css=css, how=how, play=False,
+                    switch=[(x['id'] + '.html', x['title'], x is t) for x in PAGES],
+                    body=f'<div id="tlHost" aria-label="{t["title"]}"><div class="bd-hero"><h1>{t["title"]}</h1><p>{t["desc"]}</p>{img}</div></div>',
+                    js=f'window.TL={data};\n{eng}\nwindow.ENG_SRC={json.dumps(eng, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};\n{js}\n{rd(HERE / "board3d.js")}\n{WRAP}')
 
 if __name__ == '__main__':
     bad = [p['id'] for p in PAGES if len(p['levels']) != 10]

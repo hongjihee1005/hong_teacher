@@ -13,43 +13,69 @@
     for (var a = 0; a < bh; a++) for (var b = 0; b < bw; b++) s[(r0 + a) * n + c0 + b] = 1;
     delete s[i]; peers.push(Object.keys(s).map(Number));
   }
-  function fmt(t) { t = Math.floor(t / 1000); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2) }
+  var fmt = BK.fmt;
 
+  /* 작은 문제지: 주어진 수(까만 글씨)와 내가 쓴 수(파란 글씨)를 그대로 보여 줌 */
+  function mini(p, mine) {
+    var c = 100 / n, h = '', i;
+    for (i = 0; i < N; i++) {
+      var x = (i % n + .5) * c, y = (Math.floor(i / n) + .5) * c, t = p[i] !== '0' ? p[i] : mine && mine[i] !== '0' ? mine[i] : '';
+      if (t) h += '<text class="n' + (p[i] === '0' ? ' y' : '') + '" x="' + x.toFixed(1) + '" y="' + (y + c * .24).toFixed(1) + '" font-size="' + (c * .66).toFixed(1) + '">' + t + '</text>';
+    }
+    var a = '', b = '';
+    for (i = 0; i <= n; i++) {
+      var z = (i * c).toFixed(1);
+      if (i % bw) a += 'M' + z + ' 0V100'; else b += 'M' + z + ' 0V100';
+      if (i % bh) a += 'M0 ' + z + 'H100'; else b += 'M0 ' + z + 'H100';
+    }
+    return '<svg class="m" viewBox="-1.5 -1.5 103 103" aria-hidden="true"><path d="' + a + '" stroke="var(--thin)" stroke-width=".7" fill="none"/><path d="' + b + '" stroke="var(--rule)" stroke-width="2" fill="none"/>' + h + '</svg>';
+  }
+  /* 규칙 그림 셋: 가로 한 줄 · 세로 한 줄 · 굵은 칸 */
+  (function () {
+    var c = 100 / n, ln = '', bd = '';
+    for (var i = 0; i <= n; i++) { var z = (i * c).toFixed(1), s = 'M' + z + ' 0V100', t = 'M0 ' + z + 'H100'; if (i % bw) ln += s; else bd += s; if (i % bh) ln += t; else bd += t }
+    function pic(x, y, w, h) { return '<svg viewBox="-2 -2 104 104" aria-hidden="true"><rect width="100" height="100" fill="var(--cell)"/><rect x="' + x * c + '" y="' + y * c + '" width="' + w * c + '" height="' + h * c + '" fill="var(--acc)"/><path d="' + ln + '" stroke="var(--thin)" fill="none"/><path d="' + bd + '" stroke="var(--rule)" stroke-width="2.6" fill="none"/></svg>' }
+    $('sdRule').innerHTML = '<div>' + pic(0, 1, n, 1) + '<span>가로 한 줄에 1부터 ' + n + '까지 하나씩</span></div><div>' + pic(1, 0, 1, n) + '<span>세로 한 줄에도 하나씩</span></div><div>' + pic(0, 0, bw, bh) + '<span>굵은 칸 안에도 하나씩</span></div>';
+  })();
   /* 문제 목록 */
   function list() {
-    var done = 0, h = '';
-    D.p.forEach(function (p, q) {
-      var rec = st[G][q] || {}, givens = p.replace(/0/g, '').length;
-      if (rec.done) done++;
-      h += '<button type="button" class="sd-q' + (rec.done ? ' done' : rec.v ? ' go' : '') + '" data-q="' + q + '"><b>' + (q + 1) + '</b><small>' +
-        (rec.done ? fmt(rec.t) : rec.v ? '이어서 풀기' : (q < 10 ? '쉬움' : q < 20 ? '보통' : '도전')) + '</small></button>';
+    var h = '';
+    ['쉬움', '보통', '도전'].forEach(function (name, b) {
+      var done = 0, r = '';
+      for (var q = b * 10; q < b * 10 + 10; q++) {
+        var rec = st[G][q] || {}; if (rec.done) done++;
+        r += '<button type="button" class="sd-q' + (rec.done ? ' done' : rec.v ? ' go' : '') + '" data-q="' + q + '" aria-label="' + (q + 1) + '번 ' + name + (rec.done ? ', 다 풀었어요 ' + fmt(rec.t) : rec.v ? ', 이어서 풀기' : '') + '">' + mini(D.p[q], rec.v) + (rec.done ? '<span class="st">{i:check}' + fmt(rec.t) + '</span>' : '') + (q + 1) + '</button>';
+      }
+      h += '<section><h2>' + name + '<small>' + done + ' / 10</small></h2><div class="sd-row">' + r + '</div></section>';
     });
     $('sdList').innerHTML = h;
-    $('sdProg').textContent = '다 푼 문제 ' + done + ' / ' + D.p.length;
   }
 
   var q = -1, giv, sol, v, memo, hist, sel = -1, memoOn = false, t0 = 0, acc = 0, tick = null, fin = false;
   var board = $('sdBoard'); board.style.setProperty('--n', n);
   var pad = $('sdPad'), ph = '';
-  for (var d = 1; d <= n; d++) ph += '<button type="button" data-d="' + d + '" aria-label="' + d + ' 넣기">' + d + '</button>';
-  ph += '<button type="button" class="er" data-d="0" aria-label="지우기">지우개</button>';
-  pad.innerHTML = ph; pad.style.setProperty('--pc', n === 9 ? 4 : n === 6 ? 4 : 3); pad.style.setProperty('--pm', n === 9 ? 5 : n === 6 ? 4 : 5);
+  for (var d = 1; d <= n; d++) ph += '<button type="button" data-d="' + d + '" aria-label="' + d + ' 넣기">' + d + '<small></small></button>';
+  pad.innerHTML = ph; pad.style.setProperty('--n9', n); pad.style.setProperty('--pc', n === 4 ? 2 : 3); pad.style.setProperty('--pm', n === 9 ? 5 : n === 6 ? 3 : 4);
+  $('sdErase').onclick = function () { put(0) };
 
-  function open(k) {
-    q = k; var rec = st[G][k] || {};
+  function open(k, push) {
+    if (q >= 0 && !fin) persist();
+        q = k; var rec = st[G][k] || {};
     giv = D.p[k].split('').map(Number); sol = D.s[k].split('').map(Number);
     v = rec.v ? rec.v.split('').map(Number) : giv.slice();
     memo = rec.m || {}; hist = []; sel = -1; fin = !!rec.done; acc = rec.t || 0;
-    $('sdTitle').textContent = G + '학년 · ' + (k + 1) + '번 (' + n + '×' + n + ')';
-    $('sdPick').hidden = true; $('sdPlay').hidden = false; $('sdDone').hidden = true; $('sdMsg').textContent = '';
+    $('bkNo').textContent = (k + 1) + '번'; $('bkLv').textContent = G + '학년 ' + ['쉬움', '보통', '도전'][Math.floor(k / 10)];
+    $('sdPlay').dataset.t = G + '학년 스도쿠 ' + (k + 1) + '번';
+    $('bkPrev').disabled = k === 0; $('bkNext').disabled = k === D.p.length - 1;
+    BK.view('play'); $('sdPick').hidden = true; $('sdPlay').hidden = false; done(false); say('빈칸을 누르고 수를 골라요.');
     if (fin) { v = sol.slice(); showDone() }
     startClock(); draw();
-    history.replaceState(null, '', '#' + (k + 1)); window.scrollTo(0, 0);
+    if (location.hash !== '#' + (k + 1)) history[push ? 'pushState' : 'replaceState'](null, '', '#' + (k + 1)); window.scrollTo(0, 0);
   }
   function startClock() {
     clearInterval(tick); t0 = Date.now();
-    tick = setInterval(function () { if (!fin) $('sdTime').textContent = fmt(acc + Date.now() - t0) }, 500);
-    $('sdTime').textContent = fmt(acc);
+    tick = setInterval(function () { if (!fin) $('bkTime').textContent = fmt(acc + Date.now() - t0) }, 500);
+    $('bkTime').textContent = fmt(acc);
   }
   function elapsed() { return acc + (fin ? 0 : Date.now() - t0) }
   function persist() {
@@ -60,7 +86,7 @@
   function close() {
     if (q >= 0 && !fin) persist();
     clearInterval(tick); q = -1;
-    $('sdPlay').hidden = true; $('sdPick').hidden = false; list();
+    $('sdPlay').hidden = true; $('sdPick').hidden = false; BK.view('pick'); list();
     history.replaceState(null, '', location.pathname + location.search);
   }
   function bad(i) { if (!v[i]) return false; for (var j = 0; j < peers[i].length; j++) if (v[peers[i][j]] === v[i]) return true; return false }
@@ -84,7 +110,7 @@
     board.innerHTML = h;
     pad.querySelectorAll('[data-d]').forEach(function (b) {
       var d = +b.dataset.d; if (!d) return;
-      var cnt = v.filter(function (x) { return x === d }).length; b.classList.toggle('full', cnt >= n);
+      var cnt = v.filter(function (x) { return x === d }).length; b.classList.toggle('full', cnt >= n); b.lastChild.textContent = cnt < n ? n - cnt : '';
     });
   }
   function put(d) {
@@ -103,19 +129,21 @@
   }
   function check() {
     if (v.indexOf(0) >= 0) return;
-    for (var i = 0; i < N; i++) if (v[i] !== sol[i]) { say('모든 칸을 채웠지만 빨간 동그라미가 있거나 틀린 곳이 있어요. 다시 살펴봐요!'); return }
+    for (var i = 0; i < N; i++) if (v[i] !== sol[i]) { say('칸은 다 찼는데 맞지 않는 곳이 있어요. 빨간 줄이 그어진 수부터 살펴봐요.'); return }
     acc = elapsed(); fin = true;
-    st[G][q] = { done: 1, t: acc }; save(); showDone(); draw();
+    st[G][q] = { done: 1, t: acc }; save(); showDone(); sel = -1; draw();
+    board.querySelectorAll('.sd-c').forEach(function (c, i) { c.style.setProperty('--d', (Math.floor(i / n) + i % n) * 45 + 'ms'); c.classList.add('wave') });
   }
   function showDone() {
-    $('sdDone').hidden = false; $('sdDoneT').textContent = '걸린 시간 ' + fmt(st[G][q] ? st[G][q].t || acc : acc);
-    $('sdNext').hidden = q >= D.p.length - 1; $('sdTime').textContent = fmt(acc);
+    done(true); $('sdDoneT').textContent = '걸린 시간 ' + fmt(st[G][q] ? st[G][q].t || acc : acc);
+    $('sdNext').hidden = q >= D.p.length - 1; $('bkTime').textContent = fmt(acc);
   }
   function say(t) { $('sdMsg').textContent = t }
+  function done(on) { $('sdDone').hidden = !on; $('sdMsg').hidden = on }
 
   board.addEventListener('click', function (e) { var c = e.target.closest('.sd-c'); if (!c) return; sel = +c.dataset.i; draw(); });
   pad.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) put(+b.dataset.d) });
-  $('sdList').addEventListener('click', function (e) { var b = e.target.closest('.sd-q'); if (b) open(+b.dataset.q) });
+  $('sdList').addEventListener('click', function (e) { var b = e.target.closest('.sd-q'); if (b) open(+b.dataset.q, 1) });
   $('sdMemo').onclick = function () { memoOn = !memoOn; this.setAttribute('aria-pressed', memoOn); say(memoOn ? '메모 켜짐: 들어갈 수 있는 수를 작게 적어 둬요.' : '') };
   $('sdUndo').onclick = function () {
     var h = hist.pop(); if (!h || fin) return;
@@ -129,23 +157,23 @@
     if (i < 0) return;
     hist.push([i, v[i], (memo[i] || []).slice()]); v[i] = sol[i]; delete memo[i]; sel = i;
     draw(); var c = board.querySelector('[data-i="' + i + '"]'); if (c) c.classList.add('hint');
-    say('힌트: ' + (Math.floor(i / n) + 1) + '행 ' + (i % n + 1) + '열의 답은 ' + sol[i] + '예요. 왜 그 수인지 생각해 봐요!');
+    say('이 칸은 ' + sol[i] + '이에요. 왜 그 수인지 가로줄, 세로줄, 굵은 칸을 살펴봐요.'.replace('이에요', /[13678]/.test(sol[i]) ? '이에요' : '예요'));
     persist(); check();
   };
   $('sdReset').onclick = function () {
-    if (!confirm('이 문제를 처음부터 다시 풀까요?')) return;
+    BK.ask('이 문제를 처음부터 다시 풀까요?', '처음부터', function () {
     v = giv.slice(); memo = {}; hist = []; fin = false; acc = 0; delete st[G][q]; save();
-    $('sdDone').hidden = true; say(''); startClock(); draw();
+    done(false); say(''); startClock(); draw() });
   };
   $('sdAns').onclick = function () {
-    if (!confirm('정답을 모두 보여 줄까요? (선생님 확인용)')) return;
-    v = sol.slice(); memo = {}; fin = true; acc = elapsed(); draw(); say('정답을 보여 주었어요. "처음부터"를 누르면 다시 풀 수 있어요.');
+    BK.ask('정답을 모두 보여 줄까요?', '정답 보기', function () {
+    v = sol.slice(); memo = {}; fin = true; acc = elapsed(); draw(); done(false); say('정답이에요. ‘처음부터’를 누르면 다시 풀 수 있어요.') });
   };
   $('sdPrint').onclick = function () { window.print() };
-  $('sdNext').onclick = function () { if (q < D.p.length - 1) open(q + 1) };
-  $('sdBack').onclick = close; $('sdBack2').onclick = close;
+  $('sdNext').onclick = $('bkNext').onclick = function () { if (q < D.p.length - 1) open(q + 1) };
+  $('bkPrev').onclick = function () { if (q > 0) open(q - 1) }; $('bkBack').onclick = close;
   document.addEventListener('keydown', function (e) {
-    if (q < 0 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (q < 0 || BK.asking() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
     var k = e.key;
     if (/^[1-9]$/.test(k) && +k <= n) { e.preventDefault(); put(+k) }
     else if (k === 'Backspace' || k === 'Delete' || k === '0') { e.preventDefault(); put(0) }
@@ -159,11 +187,7 @@
   });
   window.addEventListener('pagehide', function () { if (q >= 0 && !fin) persist() });
   list();
-  function fromHash() { var h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= D.p.length && h - 1 !== q) open(h - 1) }
-  window.addEventListener('hashchange', fromHash);
+  function fromHash() { var h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= D.p.length) { if (h - 1 !== q) open(h - 1) } else if (q >= 0) close() }
+  window.addEventListener('popstate', fromHash); window.addEventListener('hashchange', fromHash);
   fromHash();
-})();
-(function () {
-  var h = location.hostname, ok = location.protocol === 'file:' || /github\.io$/.test(h) || /^localhost$/.test(h) || h === '127.0.0.1';
-  if (ok) document.querySelectorAll('.tolist').forEach(function (e) { e.classList.add('on') });
 })();
