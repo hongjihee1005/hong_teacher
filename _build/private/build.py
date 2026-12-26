@@ -1,107 +1,94 @@
-"""업무 › 개인 업무방(work/private/index.html) — 비밀번호 하나로 여는 선생님 혼자 쓰는 방. (2026-12-22 선생님 요청)
-안에 교육과정 길잡이·창체 자료 만들기 같은 개인 업무 링크를 모은다. 넣고 싶은 것은 아래 ROOMS에 한 줄 더하고 다시 빌드.
-비밀번호 글자는 저장소에 적지 않는다 — SHA-256('hj-private:'+비밀번호) 값만 H에 둔다.
-잊으면: 새 비밀번호로 H를 바꾸고 이 스크립트와 _build/curriculum·_build/changche_work의 build.py를 다시 돌린다(예전 '기억하기'는 저절로 풀림).
+"""업무 › 개인 방(work/private/index.html) — 비밀번호 하나로 여는 선생님 혼자 쓰는 방. (2026-12-22 선생님 요청)
+2026-12-26: 비밀번호가 같던 개인 업무방과 개인 자료방을 한 방의 두 탭으로 합침(#lib = 자료 탭). 한 번 더 누르던 교육과정 길잡이·창체 자료 만들기 쪽은 없애고 바로 열리게.
+넣고 싶은 업무는 아래 ROOMS에, 자료(아티팩트)는 _build/library/build.py에 한 줄 더하고 다시 빌드.
+비밀번호 글자는 저장소에 적지 않는다 — SHA-256('hj-private:'+비밀번호) 값만 H에 둔다. 잊으면 새 비밀번호로 H를 바꾸고 다시 빌드(예전 '기억하기'는 저절로 풀림).
 열림 표시: 이 탭은 sessionStorage, '이 기기에서 기억하기'면 localStorage — 둘 다 키 hj-private에 H를 적음.
 내용을 암호화하지 않는 '잠긴 문'이다(정적 사이트라 소스를 보면 링크 주소가 보임). 링크가 알려져도 괜찮은 것만 넣을 것.
-공통 덮개를 입히지 않는다(apply_content_theme.py의 target()이 work/private/을 뺌). 사용: python3 _build/private/build.py"""
-import html
+사용: python3 _build/private/build.py"""
+import base64, html, importlib.util, sys
 from pathlib import Path
-
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'work' / 'private' / 'index.html'
+sys.path.insert(0, str(ROOT / '_build/work')); import shell
+def mod(p): sp = importlib.util.spec_from_file_location('lib', p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+LIB = mod(ROOT / '_build/library/build.py')
 H = '5da72089ee5216356067c64fd9354a49b90486ee915861f1074c5dc48c007853'
 KEY = 'hj-private'
-# (아이콘, 이름, 설명, 주소(이 쪽 기준), 새 창?)
+# (이름, 설명, [(이름, 주소)]) 첫째는 줄을 누르면 열리는 것, 나머지는 옆의 작은 링크 — 비공개 아티팩트는 만든 사람만 열림. 점수·기록은 저장소에 넣지 않고 링크만(2026-12-22 선생님 요청)
 ROOMS = [
-    ('🧭', '교육과정 길잡이', '교육과정 담당 업무 · 설치·배포 안내', '../curriculum/index.html', False),
-    ('📗', '창체 자료 만들기', '창체 자료 만들기·검토·올리기', '../changche/index.html', False),
-    # 비공개 아티팩트(만든 사람만 열림) — 점수·기록은 저장소에 넣지 않고 링크만 (2026-12-22 선생님 요청)
-    ('📊', '내 승진점수 계산', '내 기록으로 보는 승진점수 · 나만 열 수 있는 링크', 'https://claude.ai/artifact/6fdBGvMmETG9j3NM5K7c9F', True),
-    ('🧮', '초등 승진점수 계산기', '경력·가산점을 직접 넣어 계산', 'https://claude.ai/artifact/6yq8TmTGXYn3oRTYxzBnE3', True),
-    # 사이트 관리 — 교사 메뉴 비밀번호를 잊었을 때(2026-12-24 선생님 요청). 열면 '교사 메뉴 켜기' 창이 저절로 뜨고 '비밀번호 찾기 (만든 사람 전용)' 단추가 보임
-    ('🔑', '교사 메뉴 비밀번호 찾기', '사이트 교사 메뉴 비밀번호를 내 메일함으로 받기 · 만든 사람 전용', '../../index.html#pwfind', False),
+    ('교육과정 길잡이', '교육과정 담당 업무', [('열기', 'https://claude.ai/artifact/2B7YspixuVmBeeJja98bJo'), ('설치, 배포 안내', 'https://claude.ai/artifact/Vztjsy29eoqm4YLoepk1bQ')]),
+    ('창체 자료 만들기', '만들기, 검토, 올리기', [('편집실 열기', 'https://claude.ai/artifact/3Y5qeKjsKip3TkCZqZzf4m'), ('공개 자료실', '../../project/changche/index.html')]),
+    ('내 승진점수', '내 기록으로 계산', [('열기', 'https://claude.ai/artifact/6fdBGvMmETG9j3NM5K7c9F')]),
+    ('초등 승진점수 계산기', '경력과 가산점을 직접 넣어 계산', [('열기', 'https://claude.ai/artifact/6yq8TmTGXYn3oRTYxzBnE3')]),
+    # 교사 메뉴 비밀번호를 잊었을 때(2026-12-24): 열면 '교사 메뉴 켜기' 창이 저절로 뜸
+    ('교사 메뉴 비밀번호 찾기', '내 메일함으로 받기', [('찾기', '../../index.html#pwfind')]),
 ]
-
-# 다른 쪽(교육과정 길잡이 등) 머리에 넣는 문 — 열림 표시가 없으면 개인 업무방으로 보냄
-def guard(back='../private/index.html'):
-    return ("<script>(function(){try{var H='" + H + "',k='" + KEY + "';"
-            "if(sessionStorage.getItem(k)===H||localStorage.getItem(k)===H)return}catch(e){}"
-            "document.documentElement.style.display='none';location.replace('" + back + "')})()</script>")
-
-src = (ROOT / '_build/lock/lock_curriculum.py').read_text(encoding='utf-8')
-def grab(name):
-    i = src.index(name + " = '''") + len(name) + 6
-    return src[i:src.index("'''", i)]
-CSS, UNIFY = grab('CSS'), grab('UNIFY')
 q = lambda s: html.escape(s, quote=True)
+nw = lambda u: ' target="_blank" rel="noopener"' if '#pwfind' not in u else ''
+work = ''.join(f'<li><a class="m" href="{q(L[0][1])}"{nw(L[0][1])}><b>{q(n)}</b><small>{q(d)}</small></a>' + ''.join(f'<a class="s" href="{q(u)}"{nw(u)} aria-label="{q(n)} {q(t)}">{q(t)}</a>' for t, u in L[1:]) + '</li>' for n, d, L in ROOMS)
+pic = lambda c: 'data:image/webp;base64,' + base64.b64encode((ROOT / '_build/library/cover' / (c + '.webp')).read_bytes()).decode()
+top = ''.join(f'<li><a href="{q(u)}"{nw(u)}><img src="{pic(c)}" alt="" width="480" height="270"><b>{q(n)}</b><small>{q(d)}</small></a></li>' for c, _, n, d, u in LIB.TOP)
+rest = ''.join(f'<section><h2>{q(g)}</h2><ul>' + ''.join(f'<li><a href="{q(u)}"{nw(u)}><b>{q(n)}</b><small>{q(d)}</small></a></li>' for _, n, d, u in L) + '</ul></section>' for g, L in LIB.GROUPS)
 
-NEW = ' target="_blank" rel="noopener"'
-cards = ''.join(
-    f'<a class="go{" sub" if i else ""}" href="{q(u)}"{NEW if nw else ""}>'
-    f'<b>{ic} {q(nm)}</b><small>{q(ds)}</small></a>' for i, (ic, nm, ds, u, nw) in enumerate(ROOMS))
-
+CSS = '''
+.pv-hd{display:flex;align-items:center;gap:12px;margin-bottom:20px}.pv-hd .lt-in{flex:0 1 340px}.pv-hd button{margin-left:auto;white-space:nowrap;flex:none}
+.pv-hd button,.pv-hint{font:inherit;font-size:15.5px;font-weight:600;color:var(--soft);background:none;border:0;border-radius:8px;min-height:44px;padding:0 10px;cursor:pointer}.pv-hd button:hover,.pv-hint:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+/* 잠긴 문 */
+#pvLock{max-width:420px;margin:clamp(20px,12vh,120px) auto 0}
+#pvLock .i{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--w-tint);color:var(--acc);margin-bottom:18px}
+#pvLock .i svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pvLock h1+p{color:var(--soft);margin:6px 0 24px}
+.pv-f{display:grid;gap:12px}.pv-f .lt-in{width:100%;min-height:54px;font-size:20px;letter-spacing:.2em}.pv-f .lt-in::placeholder{letter-spacing:0;font-size:17px}.pv-f .lt-btn{min-height:54px;font-size:18px}
+.pv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pv-row label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}.pv-row input{width:19px;height:19px;margin:0;accent-color:var(--acc)}
+.pv-f p{margin:0}.pv-err{color:var(--bad);font-weight:600}.pv-err:empty{display:none}
+/* 업무 탭: 이름과 바로 여는 단추 */
+.pv-w{list-style:none;margin:0;padding:0;max-width:820px}.pv-w li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}.pv-w a{color:inherit;text-decoration:none;border-radius:10px}
+.pv-w li{position:relative;padding-right:34px}.pv-w .m{flex:1;padding:17px 0}.pv-w b{display:block}.pv-w li::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s;pointer-events:none}.pv-w .m::after{content:"";position:absolute;right:0;top:0;bottom:0;width:34px}
+.pv-w b{font-size:20px;font-weight:700;letter-spacing:-.02em}.pv-w small{color:var(--soft);font-size:15.5px}.pv-w .m:hover b{text-decoration:underline;text-underline-offset:5px}.pv-w li:has(.m:hover)::after{border-color:var(--acc);transform:translateX(4px) rotate(45deg)}
+.pv-w .s{display:flex;align-items:center;padding:0 14px;font-weight:650;color:var(--acc)}.pv-w .s:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+/* 자료 탭: 표지 책꽂이와 목록 */
+.pv-t{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}
+.pv-t a,.pv-g a{color:inherit;text-decoration:none;display:block}
+.pv-t img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--w-r);margin-bottom:11px;transition:transform .18s}
+.pv-t b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em}.pv-t small{display:block;color:var(--soft);font-size:15px;line-height:1.5;margin-top:2px}
+.pv-t a:hover img{transform:translateY(-3px)}.pv-t a:hover b,.pv-g a:hover b{text-decoration:underline;text-underline-offset:4px}
+.pv-g{columns:2;column-gap:44px}.pv-g section{break-inside:avoid;margin-bottom:34px}.pv-g h2{margin:0;padding-bottom:9px;border-bottom:2px solid var(--ink);font-size:18px}
+.pv-g ul{list-style:none;margin:0;padding:0}.pv-g a{display:grid;grid-template-columns:minmax(8.6em,auto) 1fr;gap:0 14px;align-items:center;min-height:50px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.pv-g b{font-weight:650}.pv-g small{color:var(--soft);font-size:15px;line-height:1.45;text-align:right}
+@media(max-width:820px){.pv-g{columns:1}}
+@media(max-width:560px){.pv-t{grid-template-columns:1fr 1fr;gap:20px 12px}.pv-t small{font-size:14px}.pv-g a{grid-template-columns:1fr;padding:9px 2px}.pv-g small{text-align:left}}
+@media(prefers-reduced-motion:reduce){.pv-t img{transition:none}}
+'''
+JS = '''(function(){
+var H='%s',K='%s',$=function(i){return document.getElementById(i)},T={work:$('tWork'),lib:$('tLib')},P={work:$('pWork'),lib:$('pLib')};
+function ok(){try{return sessionStorage.getItem(K)===H||localStorage.getItem(K)===H}catch(e){return false}}
+function show(o){$('pvLock').hidden=o;$('pvRoom').hidden=!o;$('pvT').hidden=!o;if(!o)setTimeout(function(){$('pvP').focus()},0)}
+function tab(k){for(var x in T){T[x].setAttribute('aria-selected',x===k);T[x].tabIndex=x===k?0:-1;P[x].hidden=x!==k}$('pvQ').hidden=k!=='lib'}
+function byHash(){tab(location.hash==='#lib'?'lib':'work')}
+async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+$('pvF').addEventListener('submit',async function(e){e.preventDefault();var h=await sha('hj-private:'+$('pvP').value.trim());
+ if(h!==H){$('pvE').textContent='비밀번호가 맞지 않아요.';$('pvP').select();return}
+ try{sessionStorage.setItem(K,H);if($('pvR').checked)localStorage.setItem(K,H)}catch(e){}$('pvP').value='';$('pvE').textContent='';show(true)});
+$('pvH').addEventListener('click',function(){var t=$('pvHT'),o=t.hidden;t.hidden=!o;this.setAttribute('aria-expanded',o)});
+$('pvO').addEventListener('click',function(){try{sessionStorage.removeItem(K);localStorage.removeItem(K)}catch(e){}show(false)});
+Object.keys(T).forEach(function(k,i,a){T[k].onclick=function(){history.replaceState(null,'',k==='lib'?'#lib':location.pathname);tab(k)};T[k].onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=T[a[1-i]];n.click();n.focus()}}});
+$('pvQ').addEventListener('input',function(){var w=this.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;P.lib.querySelectorAll('li').forEach(function(l){var s=l.closest('section'),t=(l.textContent+(s?s.querySelector('h2').textContent:'')).toLowerCase();l.hidden=!w.every(function(x){return t.indexOf(x)>=0});if(!l.hidden)n++});
+ P.lib.querySelectorAll('section').forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});$('pvN').hidden=n>0});
+window.addEventListener('hashchange',byHash);byHash();show(ok());
+})()''' % (H, KEY)
 PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
-<title>개인 업무방 · 업무</title>
-<style>{CSS}
-.go{{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:18px;background:var(--acc);color:#fff;text-decoration:none;margin-top:14px}}
-.go b{{font-size:1.15em}}.go small{{opacity:.9;font-size:.8em}}
-.go.sub{{background:var(--bg);color:var(--ink);border:3px solid var(--line)}}
-.pv-f{{display:flex;flex-direction:column;gap:14px;margin-top:18px}}
-.pv-f input[type=password]{{flex:none;width:100%;box-sizing:border-box;height:52px;font:inherit;font-size:1.05em;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.25em}}
-.pv-f input[type=password]:focus{{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}}
-.pv-f input[type=password]::placeholder{{letter-spacing:normal;opacity:.6}}
-.pv-row{{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}
-.pv-f label{{display:inline-flex;gap:8px;align-items:center;font-size:.9em;cursor:pointer}}
-.pv-f label input[type=checkbox]{{flex:none;width:18px;height:18px;margin:0;padding:0;accent-color:var(--acc)}}
-.pv-f button.pv-go{{flex:none;height:50px;font:inherit;font-weight:700;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}}
-.pv-f button.pv-hint{{flex:none;font:inherit;font-size:.85em!important;font-weight:500;background:none;border:0;border-radius:0;padding:2px 0;color:var(--ink);opacity:.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}}
-.pv-f button.pv-hint:hover{{opacity:1}}
-.pv-hintt{{margin:0;padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.92em}}
-.pv-out{{font:inherit;font-size:.85em!important;background:none;color:var(--ink);border:0;padding:4px 0;margin-top:22px;opacity:.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}}
-main .back{{border-radius:10px!important}}
-.pv-err{{color:#C0392B;min-height:1.3em;margin:0;font-size:.9em}}
-.pv-err:empty{{display:none}}
-[hidden]{{display:none!important}}
-</style>{UNIFY}</head><body><main>
-<a class="back" href="../index.html">← 업무</a>
-<div class="box">
-<h1>🔐 개인 업무방</h1>
-<section id="pvLock">
-<p class="soft">선생님 혼자 쓰는 업무 메뉴를 모아 둔 곳이에요. 비밀번호를 넣어 주세요.</p>
-<form class="pv-f" id="pvF" autocomplete="off">
-<input type="password" id="pvP" inputmode="numeric" aria-label="비밀번호" placeholder="비밀번호" autofocus>
-<div class="pv-row"><label><input type="checkbox" id="pvR"> 이 기기에서 기억하기</label>
-<button type="button" class="pv-hint" id="pvH" aria-expanded="false">비밀번호 힌트</button></div>
-<button type="submit" class="pv-go">열기</button>
-<p class="pv-hintt" id="pvHT" hidden>힌트: 생일</p>
-<p class="pv-err" id="pvE" role="alert"></p>
-</form>
-</section>
-<section id="pvRoom" hidden>
-<p class="soft">누르면 열려요. 넣고 싶은 업무가 생기면 Claude에게 '개인 업무방에 ○○ 넣어 줘'라고 하세요.</p>
-{cards}
-<button class="pv-out" type="button" id="pvO">닫고 잠그기</button>
-</section>
-</div>
-<footer><p>만든 사람: 초등교사 홍지희</p></footer>
-</main>
-<script>(function(){{
-var H='{H}',K='{KEY}',$=function(i){{return document.getElementById(i)}};
-function ok(){{try{{return sessionStorage.getItem(K)===H||localStorage.getItem(K)===H}}catch(e){{return false}}}}
-function show(o){{$('pvLock').hidden=o;$('pvRoom').hidden=!o;if(!o)setTimeout(function(){{$('pvP').focus()}},0)}}
-async function sha(s){{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){{return x.toString(16).padStart(2,'0')}}).join('')}}
-$('pvF').addEventListener('submit',async function(e){{e.preventDefault();var h=await sha('hj-private:'+$('pvP').value.trim());
- if(h!==H){{$('pvE').textContent='비밀번호가 맞지 않아요.';$('pvP').select();return}}
- try{{sessionStorage.setItem(K,H);if($('pvR').checked)localStorage.setItem(K,H)}}catch(e){{}}$('pvP').value='';$('pvE').textContent='';show(true)}});
-$('pvH').addEventListener('click',function(){{var t=$('pvHT'),o=t.hidden;t.hidden=!o;this.setAttribute('aria-expanded',o?'true':'false')}});
-$('pvO').addEventListener('click',function(){{try{{sessionStorage.removeItem(K);localStorage.removeItem(K)}}catch(e){{}}show(false)}});
-try{{localStorage.removeItem('hj-owner')}}catch(e){{}}
-show(ok());
-}})()</script>
-</body></html>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="hj-notheme" content="1">
+<title>개인 방 · 업무</title>
+<style>{shell.base()}{CSS}</style></head><body><main>
+<section id="pvLock"><span class="i">{shell.ic('lock')}</span><h1>개인 방</h1><p>업무와 자료를 모아 둔 곳이에요.</p>
+<form class="pv-f" id="pvF" autocomplete="off"><input class="lt-in" type="password" id="pvP" inputmode="numeric" aria-label="비밀번호" placeholder="비밀번호">
+<p class="pv-err" id="pvE" role="alert"></p><button type="submit" class="lt-btn go">열기</button>
+<div class="pv-row"><label><input type="checkbox" id="pvR">이 기기에서 기억하기</label><button type="button" class="pv-hint" id="pvH" aria-expanded="false">비밀번호 힌트</button></div>
+<p id="pvHT" hidden>힌트: 생일</p></form></section>
+<div id="pvRoom" hidden><!--slot--><div role="tablist" id="pvT" aria-label="개인 방"><button type="button" role="tab" id="tWork" aria-controls="pWork">업무</button><button type="button" role="tab" id="tLib" aria-controls="pLib">자료</button></div><!--/slot-->
+<div class="pv-hd"><input class="lt-in" id="pvQ" type="search" placeholder="자료 찾기" aria-label="자료 찾기"><button type="button" id="pvO">닫고 잠그기</button></div>
+<section id="pWork" role="tabpanel" aria-labelledby="tWork"><ul class="pv-w">{work}</ul></section>
+<section id="pLib" role="tabpanel" aria-labelledby="tLib"><ul class="pv-t">{top}</ul><div class="pv-g">{rest}</div><p id="pvN" class="lt-msg" hidden>찾는 자료가 없어요.</p></section></div>
+</main><script>{JS}</script></body></html>
 '''
 if __name__ == '__main__':
-    OUT.write_text(PAGE, encoding='utf-8')
-    print('만듦:', OUT.relative_to(ROOT))
+    print('개인 방', '다시 만듦' if shell.write('work/private/index.html', shell.wrap(PAGE, 'private')) else '바뀐 것 없음')

@@ -62,6 +62,17 @@ for ons,rs in (('phdc',('ot','at','op')),('dlfj',('og','ig','op')),('mthp',('op'
 jog=O.get('jog');jog=word('ʤˈɑɡ') if jog is None else jog;x=jog;v=vowel(x,0);O['_j']=fade(x[:v+500],.004,.03);x=O['op'] if 'op' in O else word('ˈɑp');O['_o']=fade(stretch(x[int(.03*SR):int(.15*SR)],2.3),.02,.06)
 for k,t in {'u1':'ɐ dˈɑɡ, ˈɑn ɐ lˈɑɡ.','u2':'hˈɑp, dˈɑɡ, hˈɑp!','u3':'ðə dˈɑɡ hæz ɐ pˈɑt.','u4':'ɐ hˈɑt pˈɑt!','u5':'pˈɑp, pˈɑp, pˈɑp!','u6':'ɐ dˈɑɡ ˈɔn ɐ kˈɑt.'}.items():
     a,s=say(t,'af_heart',.7 if k=='u6' else .85);e=np.where(np.abs(a)>.01)[0];O[k]=fade(a[max(0,e[0]-600):e[-1]+1500])
+# 짧은 e 골목. 아래대로 한 번에 만들면 e가 a처럼 들리는 것이 많음(net→gnat, bed→bad). 지금 mp3는 앞 문장을 pin과 같은 것('…ˈæftəɹ mˌi, wˈʌn mˈɔɹ tˈIm. ')으로 바꾸고 빠르기 .75~1을 견주어 고른 것이니 지우지 말 것.
+# vet·vat·ven은 'aɪ sˈi ɐ ' 뒤에서 잘랐고(앞에 'I see a'를 붙여 구별되는지 확인), et·en·ed·_e는 hˈɛt·hˈɛn·hˈɛd의 h 뒤를 자름.
+E_ON={'n':'n','j':'ʤ','w':'w','v':'v','p':'p','h':'h','t':'t','m':'m','b':'b','r':'ɹ','f':'f'};E_RI={'et':'ˈɛt','en':'ˈɛn','ed':'ˈɛd','ad':'ˈæd'}
+for r,p in E_RI.items(): O[r]=fade(word(p))
+for ons,rs in (('njwv',('et','at','en')),('phtm',('en','in','an')),('brfw',('ed','ad','en'))):
+    for o in ons:
+        for r in rs:
+            if o+r not in O and not os.path.exists(f'voice/{o+r}.mp3'): O[o+r]=fade(word(E_ON[o]+{**RI,'in':'ˈɪn',**E_RI}[r]))
+x=O['ed'];O['_e']=fade(stretch(x[int(.03*SR):int(.13*SR)],2.4),.02,.06)
+for k,t in {'v1':'ɐ ɹˈɛd hˈɛn.','v2':'ɐ hˈɛn ɪn ɐ ʤˈɛt.','v3':'ɐ hˈɛn ɪn ɐ nˈɛt!','v4':'ɐ wˈɛt hˈɛn!','v5':'ðə vˈɛt fˈɛd ðə hˈɛn.','v6':'ɐ hˈɛn ɪn ɐ bˈɛd.'}.items():
+    a,s=say(t,'af_heart',.85);e=np.where(np.abs(a)>.01)[0];O[k]=fade(a[max(0,e[0]-600):e[-1]+1500])
 # n 앞의 i는 e처럼 들리기 쉬워(pin → pen) 앞 문장을 바꿔 가장 또렷한 것을 고름
 _C=CAR
 for w,c,sp in (('pin','plˈiz lˈɪsən ænd ɹᵻpˈit ˈæftəɹ mˌi, wˈʌn mˈɔɹ tˈIm. ',.75),('bin','ðə nˈɛkst wˈɜɹd ɪz spˈɛld wɪð ˈI. ðə wˈɜɹd ɪz. ',.75),('fin','ðə nˈɛkst wˈɜɹd ɪz spˈɛld wɪð ˈI. ðə wˈɜɹd ɪz. ',.85)): CAR=c;O[w]=fade(word(w[0]+'ˈɪn',sp))
