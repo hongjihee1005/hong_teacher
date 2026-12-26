@@ -625,8 +625,8 @@ html .hj-ddm.hj-ddm-g a[aria-current]{background:var(--sel-bg);color:var(--sel-i
 html main .grid.six.six{padding:0;overflow:hidden}
 html main .grid.six .room.room{justify-content:center;padding:26px 12px}
 html main .grid.six>a.card:hover{background-color:var(--tint)!important}
-/* 꼬리말 아래까지 남색 */
-html:root{background:var(--navy)}
+/* 맨 밑바탕은 본문과 같은 색 — 남색으로 두면 쪽을 옮기거나 뒤로 갈 때 화면 전체가 한순간 남색으로 깜빡임(2026-12-26) */
+html:root{background:var(--bg)}
 html body{background:var(--bg)}
 html main>.hjfoot{padding-top:32px;padding-bottom:36px}
 /* 다크 모드: 판 경계 */
@@ -765,7 +765,8 @@ main .grid.hj-gold{display:none!important}
 .hj-ghub .hd-tab[aria-selected="true"]{background:#0F1C33;color:#C9D3E4}
 .hj-ghub .hd-tab[aria-selected="true"] b{color:#fff}
 .hj-ghub>.hj-gdir{display:none}
-.hj-ghub>.hj-gdir.on{display:block;animation:hdIn .22s ease-out}
+.hj-ghub>.hj-gdir.on{display:block}
+.hj-ghub:focus-within>.hj-gdir.on{animation:hdIn .22s ease-out}
 @keyframes hdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:560px){.hj-ghub .hd-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hj-ghub .hd-tab[aria-selected="true"]{background:#E8ECF3;color:#4B5465}:root:not([data-theme="light"]) .hj-ghub .hd-tab[aria-selected="true"] b{color:#0E131B}}

@@ -183,15 +183,24 @@ var BK = (function () {
     D.body.appendChild(d); d.showModal();
   }
   function asking() { return !!D.querySelector('dialog[open]') }
-  function view(v) { D.body.dataset.v = v }
+  /* 고르기 ↔ 놀이: 돌아오면 보던 자리 그대로(목록을 다 그린 뒤, 화면이 칠해지기 전에) */
+  var sy = 0;
+  function view(v) {
+    var o = D.body.dataset.v; if (v === o) return; if (v === 'play') sy = window.scrollY; D.body.dataset.v = v;
+    if (v === 'pick' && sy) Promise.resolve().then(function () { window.scrollTo(0, sy) });
+  }
   /* 단계 탭: L = [[이름, 처음, 끝, 푼 수]…] */
   function levels(el, L, cur, cb) {
     el.innerHTML = L.map(function (x, i) { return '<button type="button" role="tab" aria-selected="' + (i === cur) + '" data-i="' + i + '" style="--p:' + (x[3] / (x[2] - x[1] + 1) * 100).toFixed(1) + '%">' + x[0] + '<small>' + x[3] + ' / ' + (x[2] - x[1] + 1) + '</small></button>' }).join('');
     el.onclick = function (e) { var b = e.target.closest('button'); if (b) cb(+b.dataset.i) };
     el.onkeydown = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var n = cur + d; if (n >= 0 && n < L.length) { cb(n); el.children[n].focus() } };
   }
-  var io = null;
-  function lazy(els, fn) {
+  /* 작은 그림: 한 번 그린 것은 간직했다가 그대로 다시 놓음(뒤로 갈 때 빈칸이 깜빡이지 않게). 바뀐 그림은 forget(번호) */
+  var io = null, box = {};
+  function forget(k) { delete box[k] }
+  function lazy(els, draw) {
+    var fn = function (t) { draw(t); box[t.dataset.t] = t };
+    els = [].filter.call(els, function (e) { var b = box[e.dataset.t]; if (b) e.replaceWith(b); return !b });
     if (io) io.disconnect();
     if (!('IntersectionObserver' in window)) { [].forEach.call(els, fn); return }
     io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target) } }) }, { rootMargin: '400px' });
@@ -204,7 +213,7 @@ var BK = (function () {
     if (!R.requestFullscreen) { f.hidden = true; return }
     f.onclick = function () { if (D.fullscreenElement) D.exitFullscreen(); else R.requestFullscreen().catch(function () { }) };
   });
-  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy };
+  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy, forget: forget };
 })();
 
 /* 미로 생성기 — 같은 학년·번호면 언제나 같은 미로. 화면 400×400.
@@ -743,7 +752,7 @@ var s=document.createElement('script');s.src=MON+'/watch.js';s.async=true;(docum
 var tm=false;try{tm=localStorage.getItem('hj-teacher')==='1'}catch(e){}
 if(!tm||window.top!==window.self)return;
 function go(){if(document.getElementById('hj-call'))return;
- var host=document.createElement('div');host.id='hj-call';host.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483646;transition:bottom .18s ease-out';
+ var host=document.createElement('div');host.id='hj-call';host.style.cssText='position:fixed;right:12px;bottom:12px;z-index:2147483646;transition:bottom .18s ease-out';
  var R=host.attachShadow({mode:'open'});
  R.innerHTML='<style>*{box-sizing:border-box;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}'+
  '.b{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border:0;border-radius:10px;background:#0F1C33;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(15,28,51,.28);opacity:.88}'+
@@ -779,15 +788,16 @@ function go(){if(document.getElementById('hj-call'))return;
   if(navigator.clipboard)navigator.clipboard.writeText(lk.value).then(ok,function(){lk.select();document.execCommand('copy');ok()});else{lk.select();document.execCommand('copy');ok()}};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')P.classList.remove('on')});
  document.body.appendChild(host);
- /* 언제나 화면 맨 아래(12px). 왼쪽 아래에 붙은 다른 단추(과학 수업 도구)가 있으면 그 위로 */
- function lift(){lift.q=0;var h=innerHeight,y=12;
+ /* 언제나 화면 맨 아래, 오른쪽 먼저(2026-12-26 선생님 요청) — 거기에 누를 단추가 있으면 왼쪽 아래, 그다음 그 단추 바로 위 */
+ function lift(){lift.q=0;var h=innerHeight,y=12,yl=12;
   if(window.__hjFt)window.__hjFt();   /* 꼬리말 위로 올라가지 않고 언제나 맨 아래 — 겹치면 꼬리말이 자리를 비움(foot.js, 2026-12-25) */
-  document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
-  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 오른쪽 아래, 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
-  y=Math.min(y,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
+  document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)yl=Math.max(yl,h-r.top+10)});
+  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 왼쪽 아래(과학 수업 도구 위), 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
+  yl=Math.min(yl,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
   function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;if(el.closest&&el.closest('.hjfoot'))return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
-  var hit=hitAt(12,y),side='l';
-  if(hit){if(!hitAt(W-12-hw,y))side='r';else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(12,y2))y=y2}}
+  var rx=W-12-hw,hit=hitAt(rx,y),side='r';
+  if(hit){if(!hitAt(12,yl)){side='l';y=yl}else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(rx,y2))y=y2}}
+  if(host.dataset.side!==side){host.dataset.side=side;P.style.left=side==='l'?'0':'auto';P.style.right=side==='r'?'0':'auto';if(window.__hjFt)window.__hjFt()}
   host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
   host.style.bottom=Math.round(Math.max(12,y))+'px'}
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}

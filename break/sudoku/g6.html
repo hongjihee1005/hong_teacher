@@ -203,15 +203,24 @@ var BK = (function () {
     D.body.appendChild(d); d.showModal();
   }
   function asking() { return !!D.querySelector('dialog[open]') }
-  function view(v) { D.body.dataset.v = v }
+  /* 고르기 ↔ 놀이: 돌아오면 보던 자리 그대로(목록을 다 그린 뒤, 화면이 칠해지기 전에) */
+  var sy = 0;
+  function view(v) {
+    var o = D.body.dataset.v; if (v === o) return; if (v === 'play') sy = window.scrollY; D.body.dataset.v = v;
+    if (v === 'pick' && sy) Promise.resolve().then(function () { window.scrollTo(0, sy) });
+  }
   /* 단계 탭: L = [[이름, 처음, 끝, 푼 수]…] */
   function levels(el, L, cur, cb) {
     el.innerHTML = L.map(function (x, i) { return '<button type="button" role="tab" aria-selected="' + (i === cur) + '" data-i="' + i + '" style="--p:' + (x[3] / (x[2] - x[1] + 1) * 100).toFixed(1) + '%">' + x[0] + '<small>' + x[3] + ' / ' + (x[2] - x[1] + 1) + '</small></button>' }).join('');
     el.onclick = function (e) { var b = e.target.closest('button'); if (b) cb(+b.dataset.i) };
     el.onkeydown = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var n = cur + d; if (n >= 0 && n < L.length) { cb(n); el.children[n].focus() } };
   }
-  var io = null;
-  function lazy(els, fn) {
+  /* 작은 그림: 한 번 그린 것은 간직했다가 그대로 다시 놓음(뒤로 갈 때 빈칸이 깜빡이지 않게). 바뀐 그림은 forget(번호) */
+  var io = null, box = {};
+  function forget(k) { delete box[k] }
+  function lazy(els, draw) {
+    var fn = function (t) { draw(t); box[t.dataset.t] = t };
+    els = [].filter.call(els, function (e) { var b = box[e.dataset.t]; if (b) e.replaceWith(b); return !b });
     if (io) io.disconnect();
     if (!('IntersectionObserver' in window)) { [].forEach.call(els, fn); return }
     io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target) } }) }, { rootMargin: '400px' });
@@ -224,7 +233,7 @@ var BK = (function () {
     if (!R.requestFullscreen) { f.hidden = true; return }
     f.onclick = function () { if (D.fullscreenElement) D.exitFullscreen(); else R.requestFullscreen().catch(function () { }) };
   });
-  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy };
+  return { $: $, fmt: fmt, ask: ask, asking: asking, view: view, levels: levels, lazy: lazy, forget: forget };
 })();
 
 window.SD={"g":6,"n":9,"bh":3,"bw":3,"p":["070234900904080700020100060296300107451002600037000000082060075065000000000010000","102087900700400200004000870010350000300040050050000007900210780023070510500063400","000970030000003200035800701800501300004739008000600900200306190369000402700200000","500000700087095060260003450402560900000000030000700280073080640000010300906350020","007000900004000710100000280300040179010250008460190352901004000600000503070026000","900100053750004160000000790002609007490000031070200940000060409240095670000010000","900503006501906007070004590000358619090000030103000805600020700000600002000100060","042090000605870100180405070006010009000030000021009387000001003350040000009020450","090040380801000009000089000035104060000700531108600074209036000013002000460000000","000000050742000000190000000000490506570806001060002030800009060016508020209013407","500090064700001030980004500810006372403000000260850400000600000004000906009012080","504600270090045006380200000005002007869071020000060000002039000070420030003000600","000006200062103480080000900006000057000630802043005090100060509034010000070089000","004000050805090260000040903000065009000000406016820500007906001360080700000400602","090000020601300758807002000209003000700090010003600084300800090018035406006000000","010053800200940070400020905089004000000605000000030260000092087800060050040380020","800000607043020901526910000100000069900605000200300000009008002308000004002070006","000400003024503006000760000000370095003000001500014002410005007009040000056908200","006000900010004080024018076078000010000831067300500000592470000080000002000980000","000143920006050040900600500200800000080407000094006700712300050000020601008000200","620080000000090206005040807180000002500627104000400005060002049003960000900000600","910080070008000001607100000000002000000004005004016080109020050400030029203700416","720063800040008900030000201800030620270000010006000007400000000000650700960401308","196002000000700000003090060060004037000980026578000000047609310000000400000805009","005000064804300090920074000560408070001000080009003005007000000000230010210060008","900385400200710000000000000000103200002000308490020670008001704057000100000206500","006002000020090058070640000507010000040250803200800165000720000000030200900000031","000807030002000090000024000030900200900006380810702004080360000060100020701000800","709410000001000058000020090000002584004050000003090000600080102807000000092060830","200000900100065042000720000010000469900040050060010003700600030050081000800007010"],"s":["678234951914586723523197864296358147451972638837641592182469375765823419349715286","132587964785496231694132875217359648369748152458621397946215783823974516571863429","412975836687413259935862741896521374524739618173684925258346197369157482741298563","514826793387495162269173458432568917798241536651739284173982645825614379946357821","857412936234869715196375284325648179719253468468197352981534627642781593573926841","924176853753984162168523794312649587496758231875231946537862419241395678689417325","982573146541986327376214598427358619895761234163492875634829751719635482258147963","742193568695872134183465972536718249978234615421659387264581793357946821819327456","692541387851367429374289156735194862946728531128653974289436715513972648467815293","683124759742965318195387642328491576574836291961752834837249165416578923259613487","531798264742561839986234517815946372493127658267853491328679145174385926659412783","514693278297845316386217945435982167869571423721364859652139784978426531143758692","459876213762193485381254976216948357597631842843725691128467539934512768675389124","794632158835197264621548973472365819583719426916824537247956381369281745158473692","495786321621349758837152649289413567764598213153627984372864195918235476546971832","916753842235948176478126935689274513324615798751839264163592487892467351547381629","891534627743826951526917348135782469987645213264391785679458132318269574452173896","671492583924583176385761429142376895863259741597814362418625937239147658756938214","836725941715694283924318576678249315259831467341567829592476138487153692163982754","857143926126759348943682517271895463685437192394216785712364859439528671568971234","627185493418793256395246817184359762539627184276418935861572349743961528952834671","912583674348267591657149238796852143821374965534916782169428357475631829283795416","729163845541728936638945271814537629275896413396214587457389162183652794962471358","196432758485716293723598164962154837314987526578263941847629315659371482231845679","135982764874356192926174853562498371341527986789613425657841239498235617213769548","971385426264719835835462917786143259512697348493528671328951764657834192149276583","196582347423197658875643912587316429641259873239874165368721594714935286952468731","145897632672513498398624715534981276927456381816732954289365147463178529751249863","759418623261379458348625791976132584124856379583794216635987142817243965492561837","245138976187965342639724581512873469973246158468519723791652834356481297824397615"]};
@@ -431,7 +440,7 @@ var s=document.createElement('script');s.src=MON+'/watch.js';s.async=true;(docum
 var tm=false;try{tm=localStorage.getItem('hj-teacher')==='1'}catch(e){}
 if(!tm||window.top!==window.self)return;
 function go(){if(document.getElementById('hj-call'))return;
- var host=document.createElement('div');host.id='hj-call';host.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483646;transition:bottom .18s ease-out';
+ var host=document.createElement('div');host.id='hj-call';host.style.cssText='position:fixed;right:12px;bottom:12px;z-index:2147483646;transition:bottom .18s ease-out';
  var R=host.attachShadow({mode:'open'});
  R.innerHTML='<style>*{box-sizing:border-box;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}'+
  '.b{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border:0;border-radius:10px;background:#0F1C33;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(15,28,51,.28);opacity:.88}'+
@@ -467,15 +476,16 @@ function go(){if(document.getElementById('hj-call'))return;
   if(navigator.clipboard)navigator.clipboard.writeText(lk.value).then(ok,function(){lk.select();document.execCommand('copy');ok()});else{lk.select();document.execCommand('copy');ok()}};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')P.classList.remove('on')});
  document.body.appendChild(host);
- /* 언제나 화면 맨 아래(12px). 왼쪽 아래에 붙은 다른 단추(과학 수업 도구)가 있으면 그 위로 */
- function lift(){lift.q=0;var h=innerHeight,y=12;
+ /* 언제나 화면 맨 아래, 오른쪽 먼저(2026-12-26 선생님 요청) — 거기에 누를 단추가 있으면 왼쪽 아래, 그다음 그 단추 바로 위 */
+ function lift(){lift.q=0;var h=innerHeight,y=12,yl=12;
   if(window.__hjFt)window.__hjFt();   /* 꼬리말 위로 올라가지 않고 언제나 맨 아래 — 겹치면 꼬리말이 자리를 비움(foot.js, 2026-12-25) */
-  document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)y=Math.max(y,h-r.top+10)});
-  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 오른쪽 아래, 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
-  y=Math.min(y,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
+  document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)yl=Math.max(yl,h-r.top+10)});
+  /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 왼쪽 아래(과학 수업 도구 위), 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
+  yl=Math.min(yl,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
   function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;if(el.closest&&el.closest('.hjfoot'))return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label');if(t){hit=t;return true}return false})});return hit}
-  var hit=hitAt(12,y),side='l';
-  if(hit){if(!hitAt(W-12-hw,y))side='r';else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(12,y2))y=y2}}
+  var rx=W-12-hw,hit=hitAt(rx,y),side='r';
+  if(hit){if(!hitAt(12,yl)){side='l';y=yl}else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(rx,y2))y=y2}}
+  if(host.dataset.side!==side){host.dataset.side=side;P.style.left=side==='l'?'0':'auto';P.style.right=side==='r'?'0':'auto';if(window.__hjFt)window.__hjFt()}
   host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
   host.style.bottom=Math.round(Math.max(12,y))+'px'}
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}
