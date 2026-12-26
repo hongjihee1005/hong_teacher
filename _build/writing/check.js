@@ -3,7 +3,7 @@
 function sents(t){return (t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]*["”’)]*/g)||[]).map(function(s){return s.trim()}).filter(function(s){return /[가-힣a-z0-9]/i.test(s)})}
 var SOFT={'합니다':'높임말','해요':'높임말','한다':'예사말','해':'예사말'};
 function tone(s,L){s=s.replace(/["”’).!?\s]+$/,'');return /(니다|니까|시다|십시오)$/.test(s)?'합니다':/(요|죠)$/.test(s)?'해요':/다$/.test(s)?'한다':L&&/(어|아|야|지|자|래|워|줘|해|봐|게|니)$/.test(s)?'해':''}
-g.CHECK=function(P,D,kind){var out=[],all=[],add=function(k,t,w){out.push({k:k,t:t,w:w})};
+g.CHECK=function(P,D,kind,N){var out=[],all=[],add=function(k,t,w){out.push({k:k,t:t,w:w})};
  P.forEach(function(p){var raw=(D[p.k]||'').trim();if(!raw)return;
   if(!/[.!?]["”’)]*$/.test(raw))add(p.k,'문장 끝에 부호가 없어요','마침표나 물음표, 느낌표를 찍어요.');
   if(/[가-힣][.!?][가-힣]/.test(raw))add(p.k,'문장과 문장이 붙어 있어요','마침표 뒤에서 한 칸 띄어 써요.');
@@ -19,6 +19,12 @@ g.CHECK=function(P,D,kind){var out=[],all=[],add=function(k,t,w){out.push({k:k,t
  var seen={};all.forEach(function(a){var s=a[1].replace(/[\s.!?]/g,'');if(seen[s])add(a[0],'똑같은 문장이 두 번 나와요','다른 말로 바꾸어 써 봐요.');seen[s]=1});
  if(kind==='report'){['d1','r2'].forEach(function(k){var m=/(예쁘|예뻤|예쁜|귀엽|귀여|신기|멋있|멋지|멋졌|재미있)/.exec(D[k]||'');if(m)add(k,'본 것이 아니라 느낌이에요','색, 모양, 길이, 개수처럼 본 것으로 바꾸어 봐요.')});
   var O=['r1','d1','r2'].map(function(k){return D[k]||''}).join(' ');if(O.trim()&&!/\d|(하나|둘|셋|넷)|(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|몇) ?(개|마리|번|장|시|분|초|칸|배|송이|줄|뼘)|(하루|이틀|사흘|나흘|닷새)/.test(O))add('d1','수가 하나도 없어요','길이, 개수, 시각 가운데 하나를 수로 나타내면 더 정확해요.')}
+ if(kind==='pro'&&(D.d1||'').trim()&&!/면 좋|시다|세요|십시오|제안|건의|어떨까|바랍|부탁|주시|자고/.test(D.d1))add('d1','제안하는 말인지 다시 읽어 봐요','‘~면 좋겠습니다’나 ‘~자고 제안합니다’로 맺으면 또렷해요.');
+ /* 조사: 글에 쓴 'N명'이 표의 수, 몇 개를 더한 수, 둘의 차 가운데 하나인지 */
+ if(kind==='sur'&&N&&N.length){var ok={},sum=0;N.forEach(function(a){sum+=a;N.forEach(function(b){ok[Math.abs(a-b)]=1})});for(var m=1;m<1<<N.length;m++){var z=0;N.forEach(function(a,i){if(m>>i&1)z+=a});ok[z]=1}
+  ['d1','r2','d2'].forEach(function(k){(((D[k]||'').match(/\d+(?=\s*명)/g))||[]).some(function(x){if(!ok[+x]){add(k,'‘'+x+'명’이 표와 맞는지 봐요','표의 수를 더하거나 빼도 나오지 않는 수예요. 다시 세어 봐요.');return true}})});
+  if(!/\d/.test(D.d1||'')&&(D.d1||'').trim())add('d1','몇 명인지 수가 없어요','표를 보고 사람 수를 넣으면 더 정확해요.');
+  var q=/(\d+)\s*명/.exec(D.r1||'');if(q&&+q[1]!==sum)add('r1','표의 합계는 '+sum+'명이에요','글에는 '+q[1]+'명이라고 썼어요. 대답하지 않은 친구가 있었는지, 잘못 세었는지 봐요.')}
  return out};
 /* 원고지 칸 나누기: 문단 첫 칸 비우기, 줄 첫 칸에는 빈칸을 두지 않기, 부호가 줄 첫 칸에 오면 앞줄 끝 칸에 함께, 마침표·쉼표 뒤에는 칸을 비우지 않기, 숫자는 두 개씩 */
 g.CELLS=function(text,n){var rows=[],row=[''],T=text.replace(/\s+/g,' ').trim(),i=0;
