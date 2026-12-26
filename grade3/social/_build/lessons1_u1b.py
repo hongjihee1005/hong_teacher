@@ -517,3 +517,4 @@ LESSONS['u1-l2021'] = dict(
 # 우리 지역 고르기: 장소를 찾을 때 쓸 지역 누리집을 이어 줌(고르지 않아도 수업할 수 있음)
 from regput import attach, sites
 attach(LESSONS['u1-l1314'], sites('우리 지역의 장소와 안내 자료 찾아보기'), opt=True)
+attach(LESSONS['u1-l16'], sites('우리 지역의 소식과 고쳐 갈 점 찾아보기'), opt=True)
