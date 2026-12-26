@@ -11,7 +11,7 @@
   data/saja.txt     사자성어 `한글|한자|뜻|예문|글자 풀이(훈음·훈음·…)`
 '/'는 짝 맞추기에서 앞뒤를 나누는 자리(띄어쓰기 자리). 사자성어는 두 글자씩 나눔.
 사자성어 한자는 _build/hanja/data/hanja.csv(한국어문회 배정한자)에 있으면 급을 붙이고 한자 급수 페이지로 이어 줌.
-화면은 page.html + page.css(학습지·인쇄) + say.css(2026-12-26 새 화면 '말 한마디') + app.js, 큰 글씨는 고운바탕(_build/play3d/fonts/gb-b.woff2).
+화면은 page.html + page.css(학습지·인쇄) + say.css(2026-12-26 새 화면 '그림으로 보는 말') + app.js, 말 그림은 pic3d/(찍어서 common/words/img/로).
 공통 덮개를 입히지 않는 자체 화면. 고친 뒤 루트에서 python3 -B _build/logo/logo.py common/words/proverb.html common/words/idiom.html common/words/saja.html (자동 보완 run_all.py에도 들어 있음).
 메뉴 common/words/index.html은 menu.py.
 """
@@ -24,10 +24,10 @@ sys.path[:0] = [str(ROOT / '_build/break')]
 import kit  # noqa: E402  위 막대·글꼴·꼬리말
 def _hz():   # 한자 글꼴 자르기는 한자 급수 방의 것을 함께 씀
     sys.path.insert(0, str(ROOT / '_build/hanja')); sp = importlib.util.spec_from_file_location('hzbuild', ROOT / '_build/hanja/build.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
-AREAS = [  # (id, 파일, 이름, 바탕 --f, 글자 --k, 주된 단추 --p, 추천 학년 — 2026-10-29 교육자팀이 정한 참고용)
-    ('proverb', 'proverb.html', '속담', '#FFD08A', '#3B1E05', '#A8410F', '추천 3~6학년'),
-    ('idiom', 'idiom.html', '관용어', '#BBDDF7', '#0D2B4A', '#1F5FA8', '추천 5~6학년'),
-    ('saja', 'saja.html', '사자성어', '#CFE5BF', '#17331A', '#2A6B3A', '추천 5~6학년'),
+AREAS = [  # (id, 파일, 이름, 주된 색 --p, 추천 학년 — 2026-10-29 교육자팀이 정한 참고용)
+    ('proverb', 'proverb.html', '속담', '#C2541B', '추천 3~6학년'),
+    ('idiom', 'idiom.html', '관용어', '#1F66B0', '추천 5~6학년'),
+    ('saja', 'saja.html', '사자성어', '#2A7A4B', '추천 5~6학년'),
 ]
 CREDIT = '뜻은 국립국어원 「표준국어대사전」의 뜻풀이를 어린이 말로 쉽게 다듬었고, 예문은 새로 지었어요.'
 
@@ -138,35 +138,21 @@ def check(area, rows, its):
             if area == 'idiom' and it['a'] not in it['e']: bad.append(f'{area} 예문에 첫 낱말이 없음: {t}')
     return bad
 
-def gbt(text, old):
-    """말을 크게 쓰는 글꼴(고운바탕 굵은 것, SIL OFL)에서 쓰는 글자만"""
-    ch = sorted({ord(c) for c in text if '가' <= c <= '힣' or c in ' ,□0123456789'}); tag = hashlib.md5(str(ch).encode()).hexdigest()[:10]
-    m = re.search(r'/\*gbt:(\w+)\*/(url\([^)]*\) format\("woff2"\))', old)
-    if m and m[1] == tag: return m[0]
-    try:
-        from fontTools import subset
-        import brotli  # noqa: F401
-    except ImportError: return m[0] if m else 'local("Batang")'
-    o = subset.Options(); o.flavor = 'woff2'; o.layout_features = []; o.name_IDs = [1, 2]; f = subset.load_font(str(ROOT / '_build/play3d/fonts/gb-b.woff2'), o)
-    miss = {c for c in ch if c not in f.getBestCmap()} - {ord('□')}; assert not miss, '고운바탕에 없는 글자: ' + ''.join(map(chr, miss))
-    f['head'].modified = 3800000000; f.recalcTimestamp = False; z = subset.Subsetter(o); z.populate(unicodes=ch); z.subset(f); b = io.BytesIO(); subset.save_font(f, b, o)
-    return f'/*gbt:{tag}*/url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format("woff2")'
-
 def build(area, its):
-    _, fname, name, bg, ink, main, grade = next(a for a in AREAS if a[0] == area)
+    _, fname, name, main, grade = next(a for a in AREAS if a[0] == area)
     rd = lambda p: p.read_text(encoding='utf-8')
     out = ROOT / 'common' / 'words' / fname; old = rd(out) if out.exists() else ''
+    for i, it in enumerate(its): it.pop('p', 0); it.update({'p': 1} if (ROOT / f'common/words/img/{area[0]}{i + 1:03d}.webp').exists() else {})   # 그림(pic3d/)이 있는 말
     data = json.dumps({'area': area, 'name': name, 'items': its}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     nav = ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == area else '') + f'>{n}</a>' for k, f, n, *_ in AREAS)
-    top = kit.icons(f'<header class="bk-top"><a href="index.html">{{i:back}}<span class="bk-hide">말 익히기</span></a><i aria-hidden="true"></i><details class="bk-pop bk-sw wd-sw"><summary>{name}{{i:down}}</summary><div>{nav}</div></details>'
+    top = kit.icons(f'<header class="bk-top"><a href="index.html" aria-label="속담·관용어·사자성어 메뉴">{{i:back}}</a><i aria-hidden="true"></i><details class="bk-pop bk-sw wd-sw"><summary>{name}{{i:down}}</summary><div>{nav}</div></details><button type="button" id="lvPrev" aria-label="앞 단계">{{i:prev}}</button><details class="bk-pop wd-lvp"><summary><span id="lvNow"></span>{{i:down}}</summary><div id="wdLv"></div></details><button type="button" id="lvNext" aria-label="뒤 단계">{{i:next}}</button><i aria-hidden="true"></i>'
         '<nav id="wdTabs" role="tablist"><button type="button" role="tab" data-t="learn">익히기</button><button type="button" role="tab" data-t="mean">뜻 고르기</button><button type="button" role="tab" data-t="expr">말 고르기</button><button type="button" role="tab" data-t="pair">짝 맞추기</button><button type="button" role="tab" data-t="print">인쇄</button></nav>'
         '<span class="bk-sp"></span><button type="button" id="bkFull">{i:full}<span class="bk-hide">전체 화면</span></button></header>')
     body = kit.icons(rd(HERE / 'page.html').replace('{HIDE}', '뒷말 가리기' if area == 'proverb' else '뜻 가리기').replace('id="t-learn"', f'id="t-learn" data-a="{area}"')); app = kit.icons(rd(HERE / 'app.js'))
     src = f'<p class="wd-src">{CREDIT}' + (' 한자의 훈음과 급수는 한국어문회 배정한자를 따랐어요.' if area == 'saja' else '') + '</p>'
     hz = ''
     if area == 'saja': hz = HZB.serif(''.join(i['h'] for i in its), old)
-    big = ''.join(i['t'] for i in its) + '문제 맞혔어요'
-    css = f'{rd(ROOT / "_build/break/base.css")}\n:root{{--f:{bg};--k:{ink};--p:{main}}}\n{rd(HERE / "page.css")}\n{rd(HERE / "say.css").replace("{GBT}", gbt(big, old))}'
+    css = f'{rd(ROOT / "_build/break/base.css")}\n:root{{--p:{main}}}\n{rd(HERE / "page.css")}\n{rd(HERE / "say.css")}'
     s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 속담·관용어·사자성어 · 초등교사 홍지희</title>\n'
          f'<meta name="description" content="초등 {name} 150개({grade}): 익히기, 뜻 고르기, 말 고르기, 짝 맞추기, 학습지 인쇄">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{kit.font(re.sub("[一-鿿豈-﫿]", "", top + body + app + data + src + kit.FOOT), old)}\n{hz}\n{css}</style></head><body data-k="words">\n{top}\n<main>\n{body}</main>\n{kit.FOOT}\n{src}\n'

@@ -1,4 +1,4 @@
-/* 속담·관용어·사자성어 화면 (2026-10-05, 2026-12-26 재디자인 '말 한마디')
+/* 속담·관용어·사자성어 화면 (2026-10-05, 2026-12-26 재디자인 '그림으로 보는 말')
    영역마다 150개를 10개씩 15단계로(쉬운 것부터). 익히기 · 뜻 고르기 · 말 고르기 · 짝 맞추기 · 인쇄
    보기(오답)는 단계·문제 방식마다 정해진 씨앗으로 골라, 화면과 인쇄가 같고 다시 열어도 같습니다.
    기록은 그 기기 localStorage('hj-words-v1')에만. */
@@ -36,27 +36,28 @@
     return out;
   }
 
-  /* ── 화면 ── (2026-12-26 재디자인 '말 한마디': 색 바탕에 말 하나를 크게, 옆에 이 단계의 열 마디) */
-  var ci = 0, hide = false, open = false, Q = null, qi = 0, got = [];
+  /* ── 화면 ── (2026-12-26 두 번째 재디자인 '그림으로 보는 말': 한 단계 = 그림 열 장. 그림을 누르면 크게, 말·뜻·예문은 옆에) */
+  var ci = 0, view = 'all', hide = false, open = false, Q = null, qi = 0, got = [], TAB = [].slice.call(document.querySelectorAll('#wdTabs [data-t]'));
+  function idx(it) { return IT.indexOf(it) }
+  function pic(it, big) { var i = idx(it); return '<span class="pc c' + i % 5 + '">' + (it.p ? '<img src="img/' + W.area[0] + ('00' + (i + 1)).slice(-3) + '.webp" alt="" width="640" height="480"' + (big ? '' : ' loading="lazy"') + '>' : '<b class="np">' + esc(it.h || it.a) + '</b>') + '</span>' }
   function stars(no) { var r = st[W.area][no] || {}, n = 0; for (var m in MODE) if (r[m] === 10) n++; return n }
   function lvBar() {
-    $('wdLv').innerHTML = LV.map(function (L, i) { var n = stars(L.no); return '<button type="button" data-l="' + i + '" aria-current="' + (i === lv) + '" aria-label="' + L.no + '단계' + (n ? ', 다 맞힌 놀이 ' + n + '가지' : '') + '">' + L.no + '<i class="s' + n + '"><u></u><u></u><u></u></i></button>' }).join('');
-    var b = $('wdLv').children[lv]; $('wdLv').scrollLeft = b.offsetLeft - $('wdLv').clientWidth / 2 + b.offsetWidth / 2;
+    $('lvNow').textContent = LV[lv].no + '단계'; $('lvPrev').disabled = !lv; $('lvNext').disabled = lv === LV.length - 1;
+    $('wdLv').innerHTML = LV.map(function (L, i) { var n = stars(L.no); return '<button type="button" data-l="' + i + '" aria-current="' + (i === lv) + '" aria-label="' + L.no + '단계' + (n ? ', 다 맞힌 놀이 ' + n + '가지' : '') + '"><b>' + L.no + '</b><i class="s' + n + '"><u></u><u></u><u></u></i></button>' }).join('');
   }
-  $('wdLv').onclick = function (e) { var b = e.target.closest('[data-l]'); if (b) { lv = +b.dataset.l; ci = 0; render() } };
-  $('wdTabs').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; render() } };
+  function setLv(i) { if (i < 0 || i >= LV.length) return; lv = i; ci = 0; view = 'all'; render() }
+  $('wdLv').onclick = function (e) { var b = e.target.closest('[data-l]'); if (b) { $('wdLv').parentNode.open = false; setLv(+b.dataset.l) } };
+  $('lvPrev').onclick = function () { setLv(lv - 1) }; $('lvNext').onclick = function () { setLv(lv + 1) };
+  $('wdTabs').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; view = 'all'; render() } };
   function render() {
-    lvBar(); document.body.dataset.t = MODE[tab] ? 'quiz' : tab;
-    document.querySelectorAll('#wdTabs [data-t]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === tab) });
+    lvBar(); TAB.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === tab) });
     $('t-learn').hidden = tab !== 'learn'; $('t-quiz').hidden = !MODE[tab]; $('t-print').hidden = tab !== 'print';
     if (tab === 'learn') learn(); else if (MODE[tab]) play(); else $('prView').innerHTML = sheet(lv, 'sheet');
-    history.replaceState(null, '', '#' + LV[lv].no + (tab === 'learn' ? '' : '-' + tab));
+    addr(); scrollTo(0, 0);
   }
-  /* 크게 쓰는 말: 두 줄(앞부분 · 뒷부분), 가장 긴 줄에 맞춰 글자 크기를 정함(--n) */
-  function wide(s) { var n = 0; for (var i = 0; i < s.length; i++) n += /[가-힣]/.test(s[i]) ? 1 : .34; return n }
-  function big(a, b, c) { var one = W.area === 'idiom' && b && wide(a + ' ' + b) <= 7.4; return '<p class="wd-big' + (c || '') + (one ? ' one' : '') + '" style="--n:' + Math.max(one ? wide(a + ' ' + b) : Math.max(wide(a), wide(b)), 4).toFixed(1) + '"><span>' + esc(a) + '</span> <span class="b">' + (b ? esc(b) : '') + '</span></p>' }
-  function hz(it) { return '<div class="wd-hz">' + it.c.map(function (c) { var h = '<b class="han">' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small>'; return c[3] ? '<a href="../hanja/' + c[3] + '#' + encodeURIComponent(c[0]) + '" title="' + esc(c[2]) + ' 한자 익히러 가기">' + h + '</a>' : '<span>' + h + '</span>' }).join('') + '</div>' }
-  function word(it) { return it.c ? hz(it) + '<p class="wd-sj">' + esc(it.t) + '</p>' : big(it.a, it.b) }
+  function addr() { history.replaceState(null, '', '#' + LV[lv].no + (tab !== 'learn' ? '-' + tab : view === 'one' ? '.' + (ci + 1) : '')) }
+  function hanja(it) { return '<p class="hz">' + it.c.map(function (c) { var h = '<b class="han">' + esc(c[0]) + '</b><small>' + esc(c[1]) + '</small>'; return c[3] ? '<a href="../hanja/' + c[3] + '#' + encodeURIComponent(c[0]) + '" title="' + esc(c[2]) + ' 한자 익히러 가기">' + h + '</a>' : '<span>' + h + '</span>' }).join('') + '</p>' }
+  function say(it, gap) { return '<h2 class="say' + (it.t.length > 15 ? ' long' : '') + '"><span>' + esc(it.a) + '</span>' + (it.c ? '' : ' ') + '<span class="b' + (gap ? ' gap' : '') + '">' + esc(it.b) + '</span></h2>' }
 
   /* ── 익히기 ── */
   function mark(it) {
@@ -78,46 +79,51 @@
     return '<p class="rel"><span>' + (m ? m[1] === '반대' ? '반대말' : '비슷한 말' : '비슷한 말') + '</span>' + it.r.replace(/^(비슷|반대):\s*/, '').split(/\s*[,/]\s*/).map(function (w) { var k = -1; IT.forEach(function (x, i) { if (x.t === w) k = i }); return k < 0 ? '<b>' + esc(w) + '</b>' : '<button type="button" data-go="' + k + '">' + esc(w) + '</button>' }).join(' ') + '</p>';
   }
   function learn() {
-    var L = LV[lv], it = L.items[ci], cov = hide && !open;
-    $('lnList').innerHTML = L.items.map(function (x, i) { return '<li><button type="button" data-i="' + i + '" aria-current="' + (i === ci) + '"><i>' + (L.from + i + 1) + '</i><span>' + esc(x.a) + (x.c ? '' : ' ') + '<span class="b">' + esc(x.b) + '</span></span></button></li>' }).join('');
-    $('t-learn').classList.toggle('cov', cov); $('t-learn').classList.toggle('hid', hide);
-    $('lnOne').innerHTML = word(it) + '<div class="wd-tx"><p class="mean">' + tail(esc(it.m)) + '</p><p class="eg">' + tail(mark(it)) + '</p>' + rel(it) + '</div>' + (cov ? '<button type="button" class="wd-see" id="lnSee">' + (W.area === 'proverb' ? '뒷말과 뜻 보기' : '뜻 보기') + '</button>' : '');
-    $('lnHide').setAttribute('aria-pressed', hide); var c = $('lnList').querySelector('[aria-current=true]'), U = $('lnList'); if (U.scrollWidth > U.clientWidth + 4) U.scrollLeft = c.offsetLeft - 20;
+    var L = LV[lv], it = L.items[ci];
+    $('lnAll').hidden = view !== 'all'; $('lnOne').hidden = view === 'all';
+    if (view === 'all') { $('lnAll').innerHTML = L.items.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + pic(x) + '<span class="nm"><span>' + esc(x.a) + '</span>' + (x.c ? '' : ' ') + '<span>' + esc(x.b) + '</span></span></button>' }).join(''); return }
+    var cov = hide && !open;
+    $('lnOne').className = 'one' + (cov ? ' cov' : ''); $('lnPic').innerHTML = pic(it, true);
+    $('lnTxt').innerHTML = say(it, cov && W.area === 'proverb') + (it.c ? hanja(it) : '') + (cov ? '<button type="button" class="wd-go" id="lnSee">' + (W.area === 'proverb' ? '뒷말과 뜻 보기' : '뜻 보기') + '</button>' : '<p class="mean">' + tail(esc(it.m)) + '</p><p class="eg">' + tail(mark(it)) + '</p>' + rel(it));
+    $('lnHide').setAttribute('aria-pressed', hide); $('lnNo').textContent = (ci + 1) + ' / ' + L.items.length;
   }
-  function go(i) { if (i < 0) i = IT.length - 1; if (i >= IT.length) i = 0; var l = Math.floor(i / 10); ci = i % 10; open = false; if (l !== lv) { lv = l; render() } else learn() }
-  $('lnList').onclick = function (e) { var b = e.target.closest('[data-i]'); if (b) go(lv * 10 + +b.dataset.i) };
-  $('lnOne').onclick = function (e) { var g = e.target.closest('[data-go]'); if (g) return go(+g.dataset.go); if (e.target.closest('a')) return; if (hide) { open = true; learn() } };
+  function go(i) { if (i < 0) i = IT.length - 1; if (i >= IT.length) i = 0; lv = Math.floor(i / 10); ci = i % 10; open = false; view = 'one'; lvBar(); learn(); addr() }
+  $('lnAll').onclick = function (e) { var b = e.target.closest('[data-i]'); if (b) { go(lv * 10 + +b.dataset.i); scrollTo(0, 0) } };
+  function all() { var k = ci; view = 'all'; learn(); addr(); var b = $('lnAll').children[k]; if (b) b.focus({ preventScroll: true }) }
+  $('lnBack').onclick = all;
+  $('lnOne').addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); else if (hide && !open && (e.target.id === 'lnSee' || e.target.closest('#lnPic,h2'))) { open = true; learn() } });
   $('lnPrev').onclick = function () { go(lv * 10 + ci - 1) }; $('lnNext').onclick = function () { go(lv * 10 + ci + 1) };
   $('lnHide').onclick = function () { hide = !hide; open = false; learn() };
 
-  /* ── 문제: 한 번에 하나씩 ── */
-  var NOTE = { mean: '알맞은 뜻을 골라요', expr: '이런 뜻을 가진 말은?', pair: '이어지는 말을 골라요' };
+  /* ── 문제: 한 번에 하나씩. 뜻 고르기·짝 맞추기는 그림을 보고, 말 고르기는 그림 넷에서 고름 ── */
+  var NOTE = { mean: '무슨 뜻일까요?', expr: '이런 뜻을 가진 말은 무엇일까요?', pair: '이어지는 말은 무엇일까요?' };
   function play() { Q = quiz(LV[lv], tab); qi = 0; got = []; ask() }
-  function dots() { return '<div class="wd-dots" aria-label="' + Q.length + '문제 중 ' + (qi + 1) + '번째">' + Q.map(function (_, i) { return '<i class="' + (got[i] === undefined ? i === qi ? 'now' : '' : got[i] ? 'ok' : 'no') + '"></i>' }).join('') + '</div>' }
+  function dots() { return '<div class="dots" aria-label="' + Q.length + '문제 중 ' + (qi + 1) + '번째">' + Q.map(function (_, i) { return '<i class="' + (got[i] === undefined ? i === qi ? 'now' : '' : got[i] ? 'ok' : 'no') + '"></i>' }).join('') + '</div>' }
+  function byT(t) { for (var i = 0; i < IT.length; i++) if (IT[i].t === t) return IT[i] }
   function ask() {
-    var q = Q[qi], it = q.it, B = $('qzBox'); B.className = 'wd-ask q-' + tab;
-    B.innerHTML = '<div class="wd-q">' + dots() + '<p class="nt">' + NOTE[tab] + '</p>' + (tab === 'mean' ? word(it) : tab === 'expr' ? '<p class="wd-mq">' + tail(esc(it.m)) + '</p>' : big(it.a, it.c ? '□□' : '', ' gap')) + '</div>' +
-      '<div class="wd-ops">' + q.ops.map(function (o, j) { return '<button type="button" data-j="' + j + '"><i>' + (j + 1) + '</i><span>' + esc(o) + '</span></button>' }).join('') + '<div class="wd-fb" id="qzFb" aria-live="polite"></div></div>';
+    var q = Q[qi], it = q.it, B = $('qzBox'), E = tab === 'expr'; B.className = 'ask q-' + tab;
+    B.innerHTML = '<div class="q">' + (E ? '' : pic(it, true)) + '<div class="qt">' + dots() + '<p class="nt">' + NOTE[tab] + '</p>' + (E ? '<h2 class="mq">' + tail(esc(it.m)) + '</h2>' : say(it, tab === 'pair')) + '</div></div>' +
+      '<div class="ops">' + q.ops.map(function (o, j) { return '<button type="button" data-j="' + j + '">' + (E ? pic(byT(o), true) : '') + '<i>' + (j + 1) + '</i><span class="o">' + esc(o) + '</span></button>' }).join('') + '</div><div class="fb" id="qzFb" aria-live="polite"></div>';
+    var s = B.querySelector('.gap'); if (s) s.textContent = '';
   }
   function answer(j) {
     var q = Q[qi]; if (!q || got[qi] !== undefined || !$('qzBox').querySelector('[data-j="' + j + '"]')) return; var ok = j === q.ans; got[qi] = ok;
     $('qzBox').querySelectorAll('[data-j]').forEach(function (x) { x.disabled = true; if (+x.dataset.j === q.ans) x.classList.add('ok'); else if (+x.dataset.j === j) x.classList.add('no') });
-    $('qzBox').querySelector('.wd-dots').outerHTML = dots();
-    if (tab === 'pair') $('qzBox').querySelector('.wd-big').outerHTML = big(q.it.a, q.it.b);
+    $('qzBox').querySelector('.dots').outerHTML = dots();
+    if (tab === 'pair') $('qzBox').querySelector('.say').outerHTML = say(q.it);
     if (got.length === Q.length) { var r = st[W.area][LV[lv].no] = st[W.area][LV[lv].no] || {}, sc = got.filter(Boolean).length; if (!(r[tab] >= sc)) { r[tab] = sc; save(); lvBar() } }
-    $('qzFb').innerHTML = '<p>' + (tab === 'mean' ? (ok ? '맞았어요.' : '정답은 ' + (q.ans + 1) + '번이에요.') : '<b>' + esc(show(q.it)) + '</b> ' + esc(tab === 'expr' ? (ok ? '맞았어요.' : '이 말이에요.') : q.it.m)) + '</p><button type="button" class="wd-go" id="qzGo">' + (qi < Q.length - 1 ? '이어서' : '결과 보기') + '</button>'; $('qzGo').focus({ preventScroll: true });
+    $('qzFb').innerHTML = '<p><b class="' + (ok ? 'y' : 'n') + '">' + (ok ? '맞았어요' : '정답은 ' + (q.ans + 1) + '번') + '</b>' + (tab === 'mean' ? '' : ' ' + (tab === 'expr' ? esc(show(q.it)) : esc(q.it.m))) + '</p><button type="button" class="wd-go" id="qzGo">' + (qi < Q.length - 1 ? '이어서' : '결과 보기') + '</button>'; $('qzGo').focus({ preventScroll: true });
   }
   function result() {
     var sc = got.filter(Boolean).length, bad = Q.filter(function (_, i) { return !got[i] }), more = lv < LV.length - 1; Q = null;
-    $('qzBox').className = 'wd-ask end'; $('qzBox').innerHTML = '<div class="wd-q"><p class="nt">' + LV[lv].no + '단계 ' + MODE[tab] + '</p><p class="wd-big" style="--n:5"><span>' + sc + '문제</span> <span class="b">맞혔어요</span></p></div><div class="wd-ops">' +
-      (bad.length ? '<p class="t">다시 볼 말</p><ul>' + bad.map(function (q) { return '<li><b>' + esc(show(q.it)) + '</b><span>' + esc(q.it.m) + '</span></li>' }).join('') + '</ul>' : '<p class="t">열 문제를 모두 맞혔어요. 이 단계의 점 하나가 채워졌어요.</p>') +
-      '<div class="wd-fb"><button type="button" id="qzAgain">다시 풀기</button>' + (more ? '<button type="button" class="wd-go" id="qzNext">' + (lv + 2) + '단계 풀기</button>' : '') + '</div></div>';
+    $('qzBox').className = 'ask end'; $('qzBox').innerHTML = '<h2 class="say">' + sc + '문제 맞혔어요</h2><p class="nt">' + (bad.length ? '다시 볼 말이에요. 그림을 누르면 뜻을 볼 수 있어요.' : LV[lv].no + '단계 ' + MODE[tab] + '를 모두 맞혔어요.') + '</p>' + (bad.length ? '<div class="all">' + bad.map(function (q) { return '<button type="button" data-w="' + idx(q.it) + '">' + pic(q.it) + '<span class="nm">' + esc(q.it.t) + '</span></button>' }).join('') + '</div>' : '') +
+      '<div class="fb"><button type="button" id="qzAgain">다시 풀기</button>' + (more ? '<button type="button" class="wd-go" id="qzNext">' + (lv + 2) + '단계 풀기</button>' : '') + '</div>';
   }
   $('qzBox').onclick = function (e) {
-    var b = e.target.closest('button'); if (!b) return; if (b.dataset.j) answer(+b.dataset.j); else if (b.id === 'qzGo') { if (++qi < Q.length) ask(); else result() } else if (b.id === 'qzAgain') play(); else if (b.id === 'qzNext') { lv++; ci = 0; render() }
+    var b = e.target.closest('button'); if (!b) return; if (b.dataset.j) answer(+b.dataset.j); else if (b.dataset.w) { tab = 'learn'; render(); go(+b.dataset.w) } else if (b.id === 'qzGo') { if (++qi < Q.length) ask(); else result() } else if (b.id === 'qzAgain') play(); else if (b.id === 'qzNext') { lv++; render() }
   };
   document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return; if (tab === 'learn') { if (e.key === 'ArrowRight') go(lv * 10 + ci + 1); else if (e.key === 'ArrowLeft') go(lv * 10 + ci - 1) }
+    if (e.ctrlKey || e.metaKey || e.altKey) return; if (tab === 'learn' && view === 'one') { if (e.key === 'ArrowRight') go(lv * 10 + ci + 1); else if (e.key === 'ArrowLeft') go(lv * 10 + ci - 1); else if (e.key === 'Escape') all() }
     else if (MODE[tab] && Q && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
   });
 
@@ -155,7 +161,7 @@
   $('prAllKey').onclick = function () { var h = ''; for (var i = 0; i < LV.length; i++) h += sheet(i, 'key'); out(h) };
   $('prList').onclick = function () { out(list()) };
 
-  var mm = /^#(\d+)(?:-(\w+))?$/.exec(location.hash);
-  if (mm && +mm[1] >= 1 && +mm[1] <= LV.length) { lv = +mm[1] - 1; if (mm[2] && (MODE[mm[2]] || mm[2] === 'print')) tab = mm[2] }
+  var mm = /^#(\d+)(?:-(\w+)|\.(\d+))?$/.exec(location.hash);   // #3 · #3-mean · #3.5(3단계 다섯째 말)
+  if (mm && +mm[1] >= 1 && +mm[1] <= LV.length) { lv = +mm[1] - 1; if (mm[2] && (MODE[mm[2]] || mm[2] === 'print')) tab = mm[2]; if (+mm[3] >= 1 && +mm[3] <= 10) { ci = mm[3] - 1; view = 'one' } }
   render();
 })();
