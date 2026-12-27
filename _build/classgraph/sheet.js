@@ -1,9 +1,7 @@
-/* 우리 반 그래프 › 빈 그래프 활동지: 표 + 막대(또는 꺾은선)·그림그래프·띠·원그래프 빈 칸을 인쇄 */
-window.TOOL = function (host, api) {
-  var K = 'bar', cols = 5, maxv = 10, useData = false;
-  host.innerHTML = '<div class="tl-row"><button type="button" class="tl-btn" data-k="bar">막대그래프</button><button type="button" class="tl-btn" data-k="line">꺾은선그래프</button><button type="button" class="tl-btn" data-k="pic">그림그래프</button><button type="button" class="tl-btn" data-k="circle">띠·원그래프</button></div>'
-    + '<div class="tl-row"><label>항목 수 <select class="sh-c">' + [3, 4, 5, 6, 7, 8].map(function (n) { return '<option' + (n === 5 ? ' selected' : '') + '>' + n + '</option>' }).join('') + '</select></label><label>세로 눈금 <select class="sh-m">' + [5, 10, 15, 20, 30].map(function (n) { return '<option' + (n === 10 ? ' selected' : '') + '>' + n + '</option>' }).join('') + '</select>칸</label><label><input type="checkbox" class="sh-d"> ‘그래프 만들기’의 자료 넣기</label><button type="button" class="tl-btn tl-go" data-a="print">🖨️ 활동지 인쇄</button></div>'
-    + '<div class="sh-prev" id="shSheet"></div>';
+/* 그려 보기: 표 + 막대(또는 꺾은선)·그림·띠·원그래프 빈 칸 활동지(A4 세로 한 장) */
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i) }, K = 'bar', cols = 5, maxv = 10, useData = false;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
   function sheet() {
     var D = useData ? CG.load() : null, R = D ? D.rows.filter(function (r) { return r[0] !== '' }) : null, n = R ? R.length : cols, nm = function (i) { return R ? esc(R[i][0]) : '' }, vv = function (i) { return R ? esc(R[i][1]) : '' };
@@ -31,20 +29,8 @@ window.TOOL = function (host, api) {
     h += '<div class="sh-wr"><p class="sh-cap">' + (K === 'circle' ? '④' : '③') + ' 그래프를 보고 알 수 있는 것을 써요</p><div class="sh-lines"></div></div></div>';
     return h;
   }
-  function draw() {
-    host.querySelector('#shSheet').innerHTML = sheet();
-    host.querySelectorAll('[data-k]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === K ? 'true' : 'false') });
-    api.bar('빈 그래프 활동지');
-  }
-  host.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.k) { K = b.dataset.k; draw() }
-    if (b.dataset.a === 'print') { document.documentElement.classList.add('sh-printing'); setTimeout(function () { window.print() }, 60) }
-  });
-  /* 인쇄 창이 닫힌 뒤에 원래 화면으로(웨일·사파리처럼 print()가 바로 돌아오는 브라우저에서 미리 보기가 화면 전체로 바뀌던 것) */
-  window.addEventListener('afterprint', function () { document.documentElement.classList.remove('sh-printing') });
-  host.querySelector('.sh-c').onchange = function () { cols = +this.value; draw() };
-  host.querySelector('.sh-m').onchange = function () { maxv = +this.value; draw() };
-  host.querySelector('.sh-d').onchange = function () { useData = this.checked && !!CG.load(); draw() };
-  draw();
-};
+  function fit() { var b = $('nS'), z = innerWidth < 900 ? b.clientWidth / 794 : Math.min((b.clientWidth - 20) / 794, b.clientHeight / 1123); $('nP').style.zoom = z; $('nP').style.height = '1123px' }
+  function draw() { $('nP').innerHTML = sheet(); [['data-k', K], ['data-n', cols], ['data-m', maxv]].forEach(function (q) { document.querySelectorAll('[' + q[0] + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(q[0]) === String(q[1]))) }) }); $('shD').setAttribute('aria-pressed', String(useData)); $('shD').hidden = !CG.load(); $('shN').hidden = useData; $('shM').hidden = K === 'pic' || K === 'circle'; fit() }
+  document.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var d = b.dataset; if (d.k) K = d.k; else if (d.n) cols = +d.n; else if (d.m) maxv = +d.m; else if (b.id === 'shD') useData = !useData; else if (b.id === 'shP') { CG.print(sheet(), 'ps'); return } else return; draw() });
+  draw(); new ResizeObserver(fit).observe($('nS'));
+})();

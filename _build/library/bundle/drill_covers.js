@@ -1,3 +1,4 @@
+// 우리 반 그래프 표지 셋(graph-*)은 새 화면의 그림이라 여기서 만들지 않음(2026-12-27)
 // 수학 연습 모음 표지 : node drill_covers.js <저장 폴더> (교과수학게임은 _build/mathgame/thumbs3d의 입체 그림을 그대로 씀)
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'); const out = process.argv[2], R = path.join(__dirname, '../../');
 const b64 = f => fs.readFileSync(R + 'play3d/fonts/' + f).toString('base64');
@@ -38,8 +39,6 @@ C['mathplay-fracwar'] = svg('#F8CFA9', [[2, 3, 46, '#C9352C', -7], [3, 5, 254, '
 C['mathplay-bignum'] = svg('#BEE3DB', [9, 7, 4, ''].map((n, i) => B(38 + i * 104, 82, 92, 136, 14, n === '' ? 'none' : '#fff', n === '' ? 'stroke="#125548" stroke-width="5" stroke-dasharray="11 9"' : 'stroke="#125548" stroke-width="5"') + T(84 + i * 104, 182, 90, '#125548', n)).join(''));
 C['mathplay-area'] = svg('#fff', P(N(17).map(i => `M${i * 30} 0V300`).join('') + N(11).map(i => `M0 ${i * 30}H480`).join(''), 'none', 'stroke="#D5DCE5" stroke-width="2"') + B(30, 30, 150, 90, 0, '#E0662ACC') + B(180, 60, 120, 180, 0, '#2F74CCCC') + B(30, 150, 120, 120, 0, '#E0662ACC') + B(330, 150, 120, 90, 0, '#2F74CCCC') + T(105, 88, 36, '#fff', '5 × 3') + T(240, 163, 36, '#fff', '4 × 6'));
 // 그래프
-C['graph-survey'] = svg('#EAF0F6', [['봄', '#E76F8B', 7], ['여름', '#2FA36B', 4], ['가을', '#E08A1E', 9], ['겨울', '#3D7FD6', 5]].map(([t, c, n], i) => B(38 + (i % 2) * 208, 34 + (i / 2 | 0) * 120, 196, 108, 16, c) + T(58 + (i % 2) * 208, 102 + (i / 2 | 0) * 120, 40, '#fff', t, 'start') + T(214 + (i % 2) * 208, 106 + (i / 2 | 0) * 120, 56, '#fff', n, 'end')).join(''));
-C['graph-graph'] = svg('#E6EEF8', P('M64 34V252H436', 'none', ST(INK, 5)) + [120, 178, 92, 146, 62].map((h, i) => B(88 + i * 68, 250 - h, 48, h, 5, ['#E5533D', '#E38A1C', '#E2B714', '#3C9D5A', '#2F87B0'][i])).join(''));
 // 사전
 C['mathdict-num'] = svg('#FFE7B3', frac(112, 144, 1, 2, 84, '#8A3D00') + T(232, 178, 90, '#8A3D00', '=') + T(362, 180, 88, '#8A3D00', '0.5'));
 C['mathdict-shape'] = svg('#CFE6DA', O(104, 104, 56, '#E0662A') + P('M240 44L306 160H174Z', '#2F74CC') + B(330, 48, 112, 112, 4, '#D9A400') + P('M96 196l52 0 26 44-26 44H96L70 240Z', '#7A5BD0') + P('M222 270l40-70h120l-40 70Z', '#2FA36B'));
