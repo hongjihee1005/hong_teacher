@@ -31,7 +31,9 @@ SHOW_CONTACT = '<style id="stamp-contact">html body:not(.mix) .creditbar .hj-con
 # 따로 쓰는 판의 저작권 한 줄(2026-12-26 선생님 요청). 자료실 판은 덮개(foot.js)가 '만든 사람' 줄 끝에 링크를 붙임
 CR = ('<p style="font-size:14px;margin:8px 0 0">&copy; 초등교사 홍지희. 수업에는 자유롭게 쓰실 수 있습니다. 허락 없이 고쳐서 나누거나, 다른 곳에 올리거나, 파는 것은 안 됩니다. '
       '<a href="https://hongjihee1005.github.io/hong_teacher/copyright.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600;white-space:nowrap">저작권 안내</a></p>')
-hong = (SRC.replace('<!--HJ-HEAD-->', rd(OG / 'head_snip.html') + CREDIT_CSS)
+HAND = '<div class="logo" translate="no" lang="zh-Hant">印</div>'
+assert HAND in SRC   # 자료실 판만 제목 옆을 입체 도장 그림으로
+hong = (SRC.replace(HAND, '<img class="t-obj" src="../../img/home/t-stamp.webp" width="600" height="440" alt="" style="height:clamp(74px,6.6vw,112px);width:auto;flex:none">').replace('<!--HJ-HEAD-->', rd(OG / 'head_snip.html') + CREDIT_CSS)
            .replace('<!--HJ-FOOT-->', '<div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a>' + FOOT + '</div>' + SHOW_CONTACT)
            .replace('<!--HJ-HOME-->', rd(OG / 'home.html').replace('{HOME}', '../../index.html') + TOLIST))
 alone = (SRC.replace('<!--HJ-HEAD-->', rd(OG / 'head_snip.html') + CREDIT_CSS)

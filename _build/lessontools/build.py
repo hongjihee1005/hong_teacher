@@ -26,7 +26,7 @@ PAGES = {
       intro='화면에서 보여 주고 싶은 부분을 끌어서 고르면 크게 띄워요. 다른 프로그램을 열어도 늘 맨 위에 떠 있어요.',
       note='<li>크게 띄운 창은 크롬·엣지(116 이상)에서 다른 프로그램 위에도 늘 떠 있어요. 창 가장자리를 끌어 크기를 바꾸고, 마우스 휠이나 ＋로 더 키울 수 있어요. 다른 브라우저에서는 이 창 안에서 화면 가득 크게 보여 줘요.</li><li>Win+Shift+S로 찍고 돌아왔을 때는 먼저 이 창에서 크게 보이고, \'📌 맨 위에 크게 띄우기\'를 누르면 떠 있는 창이 돼요.</li><li>크게 보기에서 \'✏️ 글자·그리기\'를 누르면 그 부분에 글자를 적거나 표시할 수 있어요.</li><li>\'움직이는 화면으로\'를 켜면 고른 부분을 실시간으로 크게 보여 줘요(동영상·실험 장면). 같은 모니터를 크게 보면 거울처럼 겹쳐 보이니, 이때는 \'띄워 두기\'로 작게 띄워 쓰거나 모니터를 두 대 쓸 때 쓰세요.</li>',
       foot='화면에서 고른 부분을 크게 보여 주는 교실 도구입니다.'),
-  'pin': dict(title='화면 띄워 두기', ico='📌', hh='Win+Shift+S로 찍어 맨 위에 띄우기', s3='돌아와서 \'📌 띄우기\' 누르기', s3s='다른 프로그램 위에 늘 떠 있어요',
+  'pin': dict(title='화면 띄워 두기', ico='📌', hh='Win+Shift+S로 찍어 맨 위에 띄우기', s3='돌아와서 띄우기 누르기', s3s='다른 프로그램 위에 늘 떠 있어요',
       intro='화면에서 고른 부분을 그림으로 만들어, 다른 프로그램을 열어도 늘 맨 위에 떠 있게 해요.',
       note='<li>띄운 그림은 크롬·엣지(116 이상)에서 다른 프로그램 위에도 늘 떠 있어요. 한 번에 하나만 띄울 수 있고, 새로 띄우면 앞의 것은 닫혀요.</li>'
            '<li>띄운 창 위에 마우스를 올리면 ＋·－(확대), 저장, 닫기 단추가 나와요. 가장자리를 끌어 크기를 바꾸세요.</li>'
@@ -45,13 +45,13 @@ def vid(key):
 def other(key):   # 쪽 위 밑줄 탭 — 세 쪽 + 포스트잇 보드(POSTIT, 아래)
     out = []
     for k, P in list(PAGES.items()) + [('postit', POSTIT)]:
-        t = P['ico'] + ' ' + P['title']
+        t = {'화면 캡처': '캡처', '부분 확대': '확대', '화면 띄워 두기': '띄워 두기', '포스트잇 보드': '포스트잇'}[P['title']]
         out.append(f'<b aria-current="page">{t}</b>' if k == key else f'<a href="{k}.html">{t}</a>')
     return ''.join(out)
 
 def build(key):
     P = PAGES[key]
-    rep = {'{VID}': vid(key), '{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{MODE}': key, '{OTHER}': other(key), '{NOTE}': P['note'], '{HH}': P['hh'], '{S3}': P['s3'], '{S3S}': P['s3s'],
+    rep = {'{PIC}': {'capture': 'cap'}.get(key, key), '{VID}': vid(key), '{TITLE}': P['title'], '{ICO}': P['ico'], '{INTRO}': P['intro'], '{MODE}': key, '{OTHER}': other(key), '{NOTE}': P['note'], '{HH}': P['hh'], '{S3}': P['s3'], '{S3S}': P['s3s'],
            '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css'),
            '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
