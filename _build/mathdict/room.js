@@ -36,7 +36,7 @@
     LP.scrollTop = RP.scrollTop = 0; fit();
   }
   /* 글이 쪽보다 길면 글자를 조금씩 줄임 */
-  function fit() { [LP, RP].forEach(function (e) { e.style.setProperty('--k', 1); if (innerWidth <= 900 || innerHeight > innerWidth) return; for (var k = 1; k > .62 && e.scrollHeight > e.clientHeight + 1; k -= .04) e.style.setProperty('--k', k.toFixed(2)) }) }
+  function fit() { [LP, RP].forEach(function (e) { e.style.setProperty('--k', 1); if (innerWidth <= 900 || innerHeight > innerWidth) return; for (var k = 1; k > .62 && e.scrollHeight > e.clientHeight + 3; k -= .04) e.style.setProperty('--k', k.toFixed(2)) }) }
   function rel(t) {
     var a = (t.rel ? t.rel.split(/,\s*/) : []).map(find).filter(function (x, i, A) { return x && x !== t && A.indexOf(x) === i });
     return a.length ? '<p class="r"><span>이어지는 낱말</span>' + a.map(function (x) { return '<button type="button" data-w="' + esc(x.w) + '">' + esc(x.w) + '</button>' }).join('') + '</p>' : '';
