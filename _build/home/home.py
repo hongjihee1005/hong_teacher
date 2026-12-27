@@ -2,7 +2,7 @@
 """첫 화면 '앞이 열린 학교'(2026-12-26 재디자인). apply_theme.py의 put_gdir()가 index.html에 block()을 넣음 — 따로 돌릴 것은 없음.
 방 아홉(1~6학년·기초 학습·교육 프로그램·교실 도구)과 운동장(쉬는 시간)이 메뉴. 학년 방을 누르면 불이 켜지고 오른쪽에 그 학년 수업이 나옴.
 수업 링크는 학년 길잡이(gdir)에서, 아래 '모든 방'은 index.html의 원래 카드(.hj-bento, 숨김)에서 저절로 읽음."""
-import json, pathlib, re
+import sys, json, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 TINT = {1: ('#FDEAE3', '#B2472B'), 2: ('#FFF3D2', '#8F6100'), 3: ('#EAF5E1', '#3F7426'), 4: ('#E0F1FA', '#1F6590'), 5: ('#EFE8FB', '#6A48B4'), 6: ('#DFF2EE', '#17705F')}
 SUB = {'korean': '국어', 'math': '수학', 'social': '사회', 'science': '과학'}
@@ -29,7 +29,7 @@ def panel(g, gd):
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업" hidden><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # 두 쪽은 밝은 그림이 주인공이라 어두운 설정에서도 밝게
-PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수', '영어 소리', '영어 책방'), '선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('유튜브 영상', '3D 체험관', '초등역사')}   # 처음 화면(전체)에 보이는 것. 여기 없는 방은 자료가 모두 나옴(교육 프로그램은 2026-12-27 선생님 '홈에서 안 보이니까 찾기 힘들다' — 다시 줄이지 말 것), 줄인 방에는 '더 보기'. 방을 누르면 그 방의 자료가 모두 나옴
+PICK = {'선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('유튜브 영상', '3D 체험관', '초등역사')}   # 처음 화면(전체)에 보이는 것. 여기 없는 방은 자료가 모두 나옴(교육 프로그램은 2026-12-27 선생님 '홈에서 안 보이니까 찾기 힘들다' — 다시 줄이지 말 것), 줄인 방에는 '더 보기'. 방을 누르면 그 방의 자료가 모두 나옴
 RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '선생님 컴퓨터': 'tools', '온라인 배움터': 'online', '배움터': 'online', '교실 산책': 'today', '쉬는 시간': 'break', '업무': 'work', '오늘의 교실 산책': 'today'}
 SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
 def places(k):
@@ -48,9 +48,11 @@ def places(k):
         R.append([f'{lit(x, y, w, h)};--cp:none', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg;--bk:.92'])
     c, r = P['clock']; cr = r[0] - c[0]
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
-# 세 칸으로 줄을 맞추므로 한 줄에 비슷한 것 셋씩(2026-12-27 선생님 '나열이 그냥 막 된 것 같다'): 게임 / 판과 큐브 / 책 / 생각과 함께 살기. 여기 없는 새 방은 맨 뒤에
-SHORT = {'예산요구서 근거 찾기': '예산 근거', '감염병 코드 판별기': '감염병 코드', '연수 이력 계산기': '연수 이력', '반편성 도우미': '반편성', '상장·수료증 만들기': '상장·수료증', 'PDF 자르기·합치기': 'PDF 합치기'}   # 칸에 맞게 첫 화면에서만 짧게
-ORD = ['수학게임', '3D 체험관', '타자 연습', '체스', '바둑', '루빅스 큐브', '독서교육', '독서골든벨', '글 탐정 사무소', '사고전략', '세계시민교육', '창체 자료실']
+# 첫 화면 목록의 줄: 줄 앞에 파란 작은 이름(2026-12-27 선생님이 두 모습 가운데 고름, '나열이 그냥 막 된 것 같다'). 여기 없는 방은 세 칸으로 줄만 맞춤.
+# 교육 프로그램은 모두 보여야 하므로 새 방을 더하면 여기에도 넣을 것(빠지면 빌드가 멈춤). 기초 학습은 고른 것만, 나머지는 '더 보기'
+LINE = {'기초 학습': [('날마다', '일일학습', '일일수학'), ('수학', '기초연산', '수학 교구실', '차근차근'), ('국어', '받아쓰기', '한자 급수', '속담'), ('영어', '영어 소리', '영어 책방')],
+        '교육 프로그램': [('게임', '수학게임', '3D 체험관', '타자 연습'), ('두뇌', '체스', '바둑', '루빅스 큐브'), ('책', '독서교육', '독서골든벨', '글 탐정'), ('생각', '사고전략', '세계시민교육', '창체 자료실')]}
+SHORT = {'받아쓰기·맞춤법': '받아쓰기', '속담·관용어·사자성어': '속담', '영어 소리 마을': '소리 마을', '예산요구서 근거 찾기': '예산 근거', '감염병 코드 판별기': '감염병 코드', '연수 이력 계산기': '연수 이력', '반편성 도우미': '반편성', '상장·수료증 만들기': '상장·수료증', 'PDF 자르기·합치기': 'PDF 합치기'}   # 칸에 맞게 첫 화면에서만 짧게
 def block(gdir, page):
     N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('선생님 컴퓨터', '#tools'), ('쉬는 시간', 'break/index.html'), ('교실 산책', 'today/index.html'), ('배움터', 'online/index.html')]
     PL = {k: places(k) for k, _ in SCH}; A = PL['c']
@@ -73,9 +75,12 @@ def block(gdir, page):
         for lab, h in parts:
             q = re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"((?: target="_blank" rel="noopener")?)>.*?<span class="nm">(.*?)</span></a>', h, re.S); L += q
             gr += f'<div class="hm-l">{lab and f"<h3>{lab}</h3>"}<p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in q) + '</p></div>'
-        pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else sorted(L, key=lambda x: ORD.index(x[2]) if x[2] in ORD else 99)
+        pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else L; at = lambda x: f'<a href="{x[0]}"{x[1]}>{SHORT.get(x[2], x[2])}</a>'
+        if nm in LINE:
+            G = [(q[0], [next(x for x in L if x[2].startswith(w)) for w in q[1:]]) for q in LINE[nm]]; pk = [x for _, q in G for x in q]; miss = [x[2] for x in L if x not in pk]
+            if nm == '교육 프로그램' and miss: sys.exit(f'첫 화면: LINE에 없는 교육 프로그램 {miss}')
         more = f'<a class="hm-mo" href="{url}" data-g="{k}">{len(L) - len(pk)}개 더 보기</a>' if len(L) > len(pk) and k != 'online' else ''
-        al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3>{more}<p>' + ''.join(f'<a href="{u}"{x}>{SHORT.get(t, t)}</a>' for u, x, t in pk) + '</p></div>'
+        al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3>{more}' + ('<p class="hm-k">' + ''.join(f'<span><i>{n}</i>' + ''.join(map(at, q)) + '</span>' for n, q in G) if nm in LINE else '<p>' + ''.join(map(at, pk))) + '</p></div>'
         rm += ('<section class="hm-g hm-r hm-lkd" data-g="tools" aria-label="잠긴 선생님 컴퓨터" hidden><h2 class="sec-h">선생님 컴퓨터</h2><div class="hm-lk"><p>잠겨 있어요. 선생님만 여는 컴퓨터예요.</p><button type="button" class="hm-lb">선생님 모드 켜기</button></div></section>' if lk else '') + f'<section class="hm-g hm-r{to}" data-g="{k}" aria-label="{nm}" hidden><h2 class="sec-h">{nm}</h2><div class="hm-ls2">{gr}</div><a class="hm-in" href="{url}">{nm} 메뉴 열기</a></section>'
     # 오늘의 교실 산책: 글은 숨긴 .today-strip(_build/today)에서 home.js가 옮겨 적음
     al = '<div class="hm-o hm-td"><h3><a href="today/index.html" data-g="today">오늘의 산책</a></h3><p><a href="today/index.html" data-g="today" data-td="hjtq"></a></p></div>' + al
