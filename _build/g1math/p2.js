@@ -7,5 +7,5 @@ var UNIT = { id: 'p2', no: 2, flat: 1, name: '여러 가지 도형', c: ['#F0EBF
   { t: '똑같이 쌓기', wd: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [1, 1, 0]], end: '쌓기나무를 똑같이 쌓았어요.', S: [{ a: 'copyw', n: 3 }, { a: 'copyw', n: 4 }, { a: 'copyw', n: 5 }] },
   { t: '쌓은 모양 말하기', wd: [[0, 0, 0], [1, 0, 0, 1], [2, 0, 0]], end: '쌓기나무의 자리를 말로 나타냈어요.', S: [{ a: 'dirw' }, { a: 'dirw' }, { a: 'cntw' }] }] };
 UNIT.V = function (s, r) {
-  ['side', 'vert', 'sideno', 'vertno', 'geono', 'trc', 'wrote', 'cirq', 'cirok', 'cirno', 'tang', 'tangno', 'tangok', 'tangn', 'tangnok', 'cpy', 'cpyp', 'cpyno', 'cpyok', 'cntw', 'cntno', 'ok', 'recount'].forEach(k => s(W[k]())); [3, 4].forEach(n => { s(W.polyok(n)); s(W.geo(n)); s(W.geook(n)) }); ['tr', 'sq', 'ci'].forEach(k => { s(W.pkp(k)); s(W.pkok(k)); s(W.pkno(k)) }); ['위', '앞', '뒤', '왼쪽', '오른쪽'].forEach(d => s(W.dirq(d))); r(1, 9, n => s(NA[n]))
+  ['side', 'vert', 'sideno', 'vertno', 'geono', 'trc', 'wrote', 'cirq', 'cirok', 'cirno', 'tang', 'tangno', 'tangok', 'tangn', 'tangnok', 'cpy', 'cpyp', 'cpyno', 'cpyok', 'cntw', 'cntno', 'yet', 'ok', 'recount'].forEach(k => s(W[k]())); [3, 4].forEach(n => { s(W.polyok(n)); s(W.geo(n)); s(W.geook(n)) }); ['tr', 'sq', 'ci'].forEach(k => { s(W.pkp(k)); s(W.pkok(k)); s(W.pkno(k)) }); ['위', '앞', '뒤', '왼쪽', '오른쪽'].forEach(d => s(W.dirq(d))); r(1, 9, n => s(NA[n]))
 };

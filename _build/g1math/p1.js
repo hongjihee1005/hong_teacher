@@ -7,6 +7,6 @@ var UNIT = { id: 'p1', no: 1, hun: 1, name: '세 자리 수', c: ['#E4F1F6', '#D
   { t: '뛰어 세기', nums: [210, 220, 230], end: '백씩, 십씩, 일씩 뛰어 세었어요.', S: [{ a: 'skip3', d: 100 }, { a: 'skip3', d: 10 }, { a: 'skip3', d: 1 }, { a: 'k1000' }] },
   { t: '수의 크기 비교', eq: [512, '>', 498], end: '백의 자리부터 차례로 견주었어요.', S: [{ a: 'gt3' }, { a: 'ord3' }, { a: 'ord3', s: 1 }, { a: 'cmax' }, { a: 'cmax', s: 1 }] }] };
 UNIT.V = function (s, r) {
-  ['h10', 'h10ok', 'mate1', 'mate1ok', 'huns', 'hunq', 'cnt3', 'hint3', 'plno', 'expd', 'k999', 'k1000', 'gt3no', 'ordok3', 'gtq', 'ok', 'yet', 'again', 'wrote', 'skip', 'recount'].forEach(k => { if (k !== 'skip') s(W[k]()) }); s(W.write(100)); s(W.mk3(1)); s(W.plc(1, 1)); [0, 1].forEach(i => { s(W.ord3(i)); s(W.cmax(i)); s(W.cxno(i)); s(W.cmok(i)) }); [1, 10, 100].forEach(d => { s(W.skip(d)); s(W.skno(d)) }); s(W.gtok(2, 1));
+  ['h10', 'h10ok', 'mate1', 'mate1ok', 'huns', 'hunq', 'cnt3', 'hint3', 'plno', 'expd', 'k999', 'k1000', 'gt3no', 'ordok3', 'gtq', 'ok', 'yet', 'again', 'wrote', 'skip', 'recount'].forEach(k => { if (k !== 'skip') s(W[k]()) }); s(W.write(100)); s(W.mk3(1)); s(W.plc(1, 1)); [0, 1].forEach(i => { s(W.ord3(i)); s(W.cmax(i)); s(W.cxno(i)); s(W.cmok(i)) }); [1, 10, 100].forEach(d => { s(W.skip(d)); s(W.skno(d)); s(W.stepk(d)) }); s(W.gtok(2, 1));
   r(0, 100, n => s(sn(n))); r(1, 10, n => s(sn(n * 100)))
 };
