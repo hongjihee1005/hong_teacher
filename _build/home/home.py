@@ -40,6 +40,9 @@ def places(k):
     for q in P['rooms']:
         x, y, w, h = box(q['p'] + q['p2']); cp = ','.join(f'{(a - x) / w * 100:.1f}% {(b - y) / h * 100:.1f}%' for a, b in q['p'])
         R.append([f'{lit(x, y, w, h)};--cp:polygon({cp})', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg'])
+    # 선생님 컴퓨터(여덟째 방) 화면의 네 귀: 잠겼을 때 이 자리에 잠금 화면을 덮음(2026-12-27 선생님 요청)
+    q = P['rooms'][8]; x, y, w, h = box(q['p'] + q['p2']); px, py, pw, ph = box(P['pc'])
+    R[8][0] += f';--px:{(px - x) / w * 100:.2f}%;--py:{(py - y) / h * 100:.2f}%;--pw:{pw / w * 100:.2f}%;--ph:{ph / h * 100:.2f}%;--pp:polygon({",".join(f"{(a - px) / pw * 100:.1f}% {(b - py) / ph * 100:.1f}%" for a, b in P["pc"])})'
     a, b = P['yard']; q = P['yl']; w, h = min(b[0], 99.5) - a[0], q['l'][1] + 3.4 - a[1]
     R.append([f'{lit(a[0], a[1], w, h)};--cp:none', f'left:{(q["l"][0] - a[0]) / w * 100:.1f}%;top:{(q["l"][1] - a[1]) / h * 100:.1f}%;--r:{q["rot"]}deg'])
     # 왼쪽 마당 팻말 '오늘의 교실 산책'(2026-12-27 선생님 요청) — 아래 흰 띠 대신 그림 속 팻말과 오른쪽 칸
