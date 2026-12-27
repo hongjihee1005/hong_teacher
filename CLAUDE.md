@@ -1077,14 +1077,13 @@ grade1/ … grade6/
 - **`project/magic/`의 index 말고는 직접 고치지 마세요.** 원본 `_build/magic/`: 마술 목록·비밀 풀이 `tricks.py`, 틀 `page.html`·`magic.css`(수학 교구실 `page.css`·`shell.js`를 같이 씀), 마술 `tricks/<id>.js`(`window.TRICK(host, api)`, 끝나면 `api.done()`).
   `build.py check`가 1089(세 자리 모든 경우)·수 카드(1~31)·9의 마술(네 자리 모든 경우)·11 곱하기(두 자리 모든 경우)를 계산해 확인합니다. 고친 뒤 `python3 _build/magic/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 클래스 앞글자 `mj-`(인쇄 `mc-`). 메뉴 아이콘 ⚡(bolt)·🔮(orb) 추가.
 
-### 기타 › 수학게임 › 그림 수학 사전 (`project/mathdict/`, 2026-10-07)
+### 기타 › 수학게임 › 그림 수학 사전 (`project/mathdict/`, 2026-10-07, 2026-12-27 다시 짬)
 
-- 메뉴 `project/mathdict/index.html`(손으로 고치는 메뉴) → `num.html`(수와 연산) · `shape.html`(도형과 측정) · `reldata.html`(규칙·자료와 가능성) · `all.html`(모든 낱말) · `quiz.html`(낱말 퀴즈: 뜻 보고/그림 보고, 몇 학년까지, 10문제). 낱말 115개.
-- 낱말 카드(그림·학년) → 크게 보기 창: 뜻 · 예 · ⚠️ 헷갈리기 쉬운 점 · 🔗 함께 알아 두면 좋은 낱말(누르면 그 낱말로). 찾기·학년 고르기, 🖨️ 보이는 낱말 카드(한 쪽 6장)·낱말 목록 인쇄.
-  학년은 교과서에서 주로 처음 배우는 때(참고용), 영역 이름은 2022 개정 교육과정의 네 영역. 뜻은 교과서 정의를 쉬운 말로 풀어 쓴 것(교과서 원문과 한 줄씩 대조하지는 않음).
-  그림 퀴즈는 답 낱말이 그림 속 글자에 있으면 그 글자를 가림(`hideW`), 보기에는 뜻이 가까운 낱말(관련 낱말)을 넣지 않음.
-- **`project/mathdict/`의 index 말고는 직접 고치지 마세요.** 원본 `_build/mathdict/`: 낱말 `terms.py`(T(낱말, 영역, 학년, 뜻, 예, 그림 키, 헷갈리기 쉬운 점, 관련 낱말)), 그림 `figs.js`(FIG[키], 200×140 SVG), 화면 `dict.js`·`dict.css`, 쪽 목록 `build.py`의 `PAGES`.
-  `build.py check`가 겹침·영역·학년·뜻 끝·그림 키가 있는지 점검. 고친 뒤 `python3 _build/mathdict/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 클래스 앞글자 `md-`·`mq-`·`mdp-`·그림 `fd-`.
+- **'팝업북'(2026-12-27 선생님이 시안 셋 가운데 1을 고름):** 자체 화면(`hj-notheme`). 책을 펼치면 낱말이 사는 장소 스물두 곳(피자 가게·은행·캠핑장·교실 …)이 종이에서 솟고, 물건의 이름표를 누르면 물건 위에 노란 선이 그려지며 책 아래 두 쪽에 뜻·그림·예·헷갈리지 않기·이어지는 낱말이 나옴. 낱말 115개가 모두 한 곳씩. 작은 카드 115장을 늘어놓은 화면으로 되돌리지 말 것.
+- 쪽: 메뉴 `index.html`(책의 차례 — 장소 그림, 오른쪽 색인표로 학년 `#g3`, 아래 가나다) · `book.html#분수`(낱말)·`#pizza`(장소) · `quiz.html`(낱말 맞히기: 뜻을 읽고 그림 속 이름표에서 고르기 / 그림 보고 넷에서 고르기, 틀리면 고른 낱말의 뜻을 보여 주고 한 번 더). 옛 주소 `num·shape·reldata·all.html`은 넘기는 안내 쪽(지우지 말 것). 인쇄는 책 화면의 '인쇄'(낱말 카드 한 쪽 6장·목록).
+- **HTML 직접 고치지 말 것.** 원본 `_build/mathdict/`: 낱말 `terms.py` · 장소와 낱말 `places.py` · 낱말 그림 `figs.js`(교과 책·수학 놀이·일일학습도 읽음)·`figs2.js` · 입체 장소 `art3d/`(`things.js` 물건 · `places1.js`·`places2.js` 장소 · `book.js` 책과 카메라, 도우미는 `_build/mathpeople/art3d/`) · 진행 `room.js`·`room.css` · 메뉴 `menu.py`(`home.css`·`home.js`) · 점검 `walk.js`. `dict.css`는 수학 놀이도 읽으니 지우지 말 것.
+  이름표 자리와 노란 선은 그림 속 물건에 붙은 표시 `M('낱말', 자리, 선…)`에서 함께 나옴(`marks.json`, 손으로 고치지 말 것) — **낱말을 더하면** `terms.py`·`places.py`·그림(figs2)·장소의 `M(…)`을 함께 넣고 `node _build/mathdict/art3d/shoot.js <폴더> <장소>`(그냥 · `--t` 작은 그림 · `--r` 솟는 중간 그림) → `python3 _build/mathdict/art3d/pack.py <폴더>` → `python3 -B _build/mathdict/build.py` → `python3 -B _build/logo/logo.py project/mathdict/*.html`. 하나라도 빠지면 빌드가 멈춤.
+- 학년은 교과서에서 주로 처음 배우는 때(참고용), 뜻은 교과서 정의를 쉬운 말로 풀어 쓴 것(교과서 원문과 한 줄씩 대조하지는 않음). 은행의 돈 묶음과 장소마다 나온 수는 지어낸 것.
 
 ### 기타 › 수학게임 › 교실 수학 놀이 (`project/mathplay/`, 2026-10-07)
 
