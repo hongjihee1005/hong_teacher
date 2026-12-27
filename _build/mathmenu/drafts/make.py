@@ -238,4 +238,20 @@ def arcade2():
     side = f'<div style="position:absolute;inset:0;overflow:hidden"><div style="opacity:.6">{cab("함께 겨루기", -190, 190, 330, 700, 2)}{cab("생각하고 탐구", 1480, 190, 330, 700, 2)}</div></div>'
     ar = lambda x, d: f'<div style="position:absolute;left:{x}px;top:470px;width:74px;height:74px;border-radius:50%;background:#3B3A6B;display:grid;place-items:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg></div>'
     return FF + '<style>body{background:linear-gradient(#DCE6FA 0 800px,#B9A6DD 800px)}</style>' + ''.join(f'<div style="position:absolute;left:{-60+q*240}px;top:800px;width:120px;height:150px;background:#AD98D6;transform:skewX(-22deg)"></div>' for q in range(8)) + side + cab('3D 모험', 250, 26, 1120, 906, 5, 1) + ar(158, 'M15 5l-7 7 7 7') + ar(1388, 'M9 5l7 7-7 7')
-for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six), (7, seven), (8, eight), (9, nine), (10, ten), (11, eleven), (12, twelve), (13, thirteen), (14, lambda: thirteen({'3D 모험': 4, '생각하고 탐구': 2, '함께 겨루기': 1, '읽을거리': 1})), (15, arcade), (16, arcade2)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
+# 17·18 입체 게임기(../arcade/arcade.js로 찍은 그림 위에 방 그림과 이름을 얹음): room.jpg·zoom.jpg와 자리 json이 같은 폴더에 있어야 함
+def real(name, cols, big=0):
+    import json
+    b = ''; f = out / f'{name}.json'
+    if not f.exists(): return ''
+    for g, P in json.loads(f.read_text(encoding='utf-8')):
+        X = [p[0] * 16.2 for p in P]; Y = [p[1] * 9.5 for p in P]; x, w, y, h = max(X[0], X[3]), 0, max(Y[0], Y[1]), 0; w = min(X[1], X[2]) - x; h = min(Y[2], Y[3]) - y; p = 14 if big and g == '3D 모험' else 4; x += p; w -= 2 * p; y += p + 2; h -= 2 * p + (30 if g == '3D 모험' and big else 22)
+        c, L = G[g]; n = cols.get(g, 1); rows = math.ceil(len(L) / n); cw, rh = w / n, h / rows; z = big and g == '3D 모험'; ih = min(rh - (42 if z else 25), cw / 1.12, 150 if z else 100)
+        for i, (k, _) in enumerate(L):
+            r = i // n; t = min(n, len(L) - r * n); ox = (w - t * cw) / 2
+            b += f'<div style="position:absolute;left:{x+ox+(i%n)*cw:.0f}px;top:{y+r*rh:.0f}px;width:{cw:.0f}px;height:{rh:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:{ih:.0f}px"><b style="font-size:{23 if z else 17}px">{nm(k)}</b></div>'
+    return b
+def room3(): return FF + '<style>.gr{position:absolute;right:26px;top:26px;background:#fff;color:#3B2F78}.gr .on{background:#3B2F78;color:#fff}h1{color:#3B2F78}</style><img src="room.jpg" style="position:absolute;inset:0;width:1620px;height:950px">' + top(28, 24) + gr() + dice(330, 4, 104) + real('room', {'3D 모험': 4})
+def zoom3():
+    ar = lambda x, d: f'<div style="position:absolute;left:{x}px;top:430px;width:78px;height:78px;border-radius:50%;background:#3B2F78;box-shadow:0 6px 0 #231A52;display:grid;place-items:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg></div>'
+    return FF + '<img src="zoom.jpg" style="position:absolute;inset:0;width:1620px;height:950px">' + real('zoom', {'3D 모험': 5}, 1) + ar(212, 'M15 5l-7 7 7 7') + ar(1330, 'M9 5l7 7-7 7')
+for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six), (7, seven), (8, eight), (9, nine), (10, ten), (11, eleven), (12, twelve), (13, thirteen), (14, lambda: thirteen({'3D 모험': 4, '생각하고 탐구': 2, '함께 겨루기': 1, '읽을거리': 1})), (15, arcade), (16, arcade2), (17, room3), (18, zoom3)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
