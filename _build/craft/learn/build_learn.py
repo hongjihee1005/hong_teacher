@@ -17,6 +17,8 @@ CR = HERE.parent
 ROOT = CR.parents[1]
 OG = ROOT / '_build' / 'origami'
 rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
+import importlib.util as _U
+_sp = _U.spec_from_file_location('cr_build', CR / 'build.py'); _m = _U.module_from_spec(_sp); _sp.loader.exec_module(_m); _crcss = _m.css
 DATA = HERE / 'data.json'
 # 학년 범위가 표 글과 다른 것(도안 안에 다른 학년 쪽이 더 있는 것)
 GRADES = {6: [1, 2, 3, 4, 5, 6], 24: [1, 2, 3, 4, 5, 6], 12: [1, 2], 29: [1, 2]}
@@ -61,7 +63,7 @@ def grab(src, upto=999):
 
 def page():
     data = json.loads(rd(DATA))
-    rep = {'{CSS}': rd(CR / 'page.css') + rd(HERE / 'learn.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
+    rep = {'{CSS}': _crcss(HERE / 'learn.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '수업 시간에 만들면서 배우는 1~6학년 교과 학습 도안입니다.'),
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../index.html'),
            '{DATA}': 'window.LG=' + json.dumps(data, ensure_ascii=False) + ';', '{APP}': rd(HERE / 'learn_app.js')}

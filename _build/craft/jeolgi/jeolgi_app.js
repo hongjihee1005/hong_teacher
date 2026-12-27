@@ -11,7 +11,6 @@ var KEY = 'hj-jeolgi-v1', st = { mode: 'bw' }, cur = null;
 try { if (JSON.parse(localStorage.getItem(KEY) || '{}').mode === 'color') st.mode = 'color'; } catch (e) {}
 var save = function () { try { localStorage.setItem(KEY, JSON.stringify({ mode: st.mode })); } catch (e) {} };
 var img = function (d, g, k) { return 'jeolgi/' + d.id + '/g' + g + '_' + k + (k === 'bw' ? '.png' : '.jpg'); };
-var title = function (d) { return d.name + (d.hanja ? ' ' + d.hanja : ''); };
 var lines = function (d, g) { return (d.lines && d.lines[g]) || []; };
 var byId = function (id) { return window.JG.filter(function (x) { return x.id === id; })[0]; };
 var SEASONS = window.JS;
@@ -26,8 +25,8 @@ function list() {
     a.onclick = function (e) { e.preventDefault(); $('s-' + s.key).scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     nav.appendChild(a);
     var sec = document.createElement('section'); sec.className = 'jg-season'; sec.id = 's-' + s.key; sec.style.setProperty('--acc', s.acc);
-    var ready = s.terms.filter(function (t) { return byId(t.id); }).length;
-    sec.innerHTML = '<div class="jg-shead"><h2>' + esc(s.name) + '</h2><p>' + esc(s.range) + '</p><span class="jg-count">' + ready + ' / 6 준비됨</span></div>';
+    var no = [];
+    sec.innerHTML = '<div class="jg-shead"><h2>' + esc(s.name) + '</h2><p>' + esc(s.range) + '</p></div>';
     var grid = document.createElement('div'); grid.className = 'jg-grid';
     s.terms.forEach(function (t) {
       var d = byId(t.id), el;
@@ -36,16 +35,14 @@ function list() {
         el.setAttribute('aria-label', d.name + ' 1~6학년 추천 도안 보기');
         el.innerHTML = '<img loading="lazy" alt="" src="' + img(d, 3, 'thumb') + '">' +
           '<span class="jg-tn"><b>' + esc(d.name) + '</b>' + (d.hanja ? '<i>' + esc(d.hanja) + '</i>' : '') + '</span>' +
-          '<span class="jg-td">' + esc(d.date || t.ord) + '</span><span class="jg-tg">1~6학년 도안</span>';
+          '<span class="jg-td">' + esc(d.date || t.ord) + '</span>';
         el.onclick = function () { remember(d.id); };
       } else {
-        el = document.createElement('div'); el.className = 'jg-tile wait';
-        el.innerHTML = '<span class="jg-ph" aria-hidden="true">' + esc(t.name) + '</span>' +
-          '<span class="jg-tn"><b>' + esc(t.name) + '</b></span><span class="jg-td">' + esc(t.ord) + '</span><span class="jg-tg">준비 중</span>';
+        no.push(t.name); return;
       }
       grid.appendChild(el);
     });
-    sec.appendChild(grid); box.appendChild(sec);
+    if (grid.children.length) sec.appendChild(grid); if (no.length) { var w = document.createElement('p'); w.className = 'jg-no'; w.textContent = no.join(', ') + ' 도안은 아직 없어요.'; sec.appendChild(w); } box.appendChild(sec);
   });
   var last = null; try { last = sessionStorage.getItem('hj-jeolgi-last'); sessionStorage.removeItem('hj-jeolgi-last'); } catch (e) {}
   var d = last && byId(last);
@@ -55,14 +52,14 @@ function list() {
 /* ② 절기 하나: 1~6학년 추천 */
 function one(d) {
   show('one');
-  $('jgName').textContent = title(d) + ' · 1~6학년 추천';
+  $('jgName').innerHTML = esc(d.name) + (d.hanja ? ' <i>' + esc(d.hanja) + '</i>' : '');
   $('jgMeta').innerHTML = '<b>' + esc(d.season) + '</b>' + esc((d.date ? d.date + ', ' : '') + d.ord);
   var row = $('jgRow'); row.innerHTML = '';
   for (var g = 1; g <= 6; g++) (function (g) {
     var b = document.createElement('a'); b.className = 'cr-gcard'; b.href = '#' + d.id + '-' + g;
     b.setAttribute('aria-label', d.name + ' ' + g + '학년 추천 도안 보기');
-    b.innerHTML = '<span class="cr-rec">' + g + '학년 추천</span><img class="jg-th" loading="lazy" alt="" src="' + img(d, g, 'thumb') + '">' +
-      '<span class="cr-gt">' + esc(lines(d, g)[0] || '') + '</span><span class="cr-gm">글 ' + lines(d, g).length + '줄, 도안 1쪽</span>';
+    b.innerHTML = '<span class="cr-rec">' + g + '학년 <i>추천</i></span><img class="jg-th" loading="lazy" alt="" src="' + img(d, g, 'thumb') + '">' +
+      '<span class="cr-gt">' + esc(lines(d, g)[0] || '') + '</span>';
     row.appendChild(b);
   })(g);
   /* 이전·다음 절기 (도안이 있는 것만) */
@@ -77,14 +74,13 @@ function one(d) {
 function view(d, g) {
   cur = [d, g];
   show('view');
-  $('crName').textContent = d.name + ' ' + g + '학년';
+  $('crName').innerHTML = esc(d.name) + (d.hanja ? ' <i>' + esc(d.hanja) + '</i>' : '');
   var ls = lines(d, g);
   $('crInfo').innerHTML =
-    '<div class="cr-box" style="margin-top:0"><h3>' + esc(title(d)) + '</h3><p style="margin:0;color:var(--soft)">' + esc(d.season + ', ' + (d.date ? d.date + ', ' : '') + d.ord) + '</p></div>' +
+    '<p class="cr-lv">' + esc(d.season + ', ' + (d.date ? d.date + ', ' : '') + d.ord) + '</p>' +
     (ls.length ? '<div class="cr-box"><h3>도안에 적힌 글</h3><ul class="jg-lines">' + ls.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') +
-    '<div class="cr-box"><h3>이렇게 써요</h3><ul class="jg-lines"><li>흑백 색칠판을 A4로 인쇄해 아이들에게 나누어 주어요.</li><li>컬러 참고판은 화면에 띄우거나 한 장 인쇄해 색을 고를 때 보아요.</li></ul></div>' +
-    '<div class="cr-box"><h3>다른 학년은 어떻게 다를까요?</h3><div class="cr-cmp" id="crCmp"></div></div>';
-  var cmp = $('crCmp');
+    '<div class="cr-box"><h3>이렇게 써요</h3><ul class="jg-lines"><li>흑백 색칠판을 A4로 인쇄해 아이들에게 나누어 주어요.</li><li>컬러 참고판은 화면에 띄우거나 한 장 인쇄해 색을 고를 때 보아요.</li></ul></div>';
+  var cmp = $('crCmp'); cmp.innerHTML = '';
   for (var n = 1; n <= 6; n++) (function (n) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'cr-g'; b.textContent = n + '학년';
     b.setAttribute('aria-pressed', n === g ? 'true' : 'false'); b.onclick = function () { location.hash = d.id + '-' + n; }; cmp.appendChild(b);
@@ -101,7 +97,7 @@ function route() {
   var m = /^#(j\d\d)(?:-([1-6]))?$/.exec(location.hash), d = m && byId(m[1]);
   if (d && m[2]) view(d, +m[2]);
   else if (d) one(d);
-  else { show('pick'); list(); }
+  else { show('pick'); list(); var q = /^#(s-\w+)$/.exec(location.hash); if (q && $(q[1])) $(q[1]).scrollIntoView({ block: 'start' }); }
 }
 $('jgBack').onclick = function () { location.hash = ''; };
 $('crBack').onclick = function () { location.hash = cur[0].id; };

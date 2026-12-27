@@ -109,7 +109,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('국어 3-2', 'grade3/korean/_build/', ['grade3/korean/sem2/u*.html'], [('grade3/korean/_build', ['build.py', '../sem2'])]),
     ('우리 반 교실', ('_build/class/', '_build/mark3d/flat.js'), ['class/index.html'], [('.', ['_build/class/build.py'])]),
     ('오늘의 교실 산책', '_build/today/', ['today/index.html', 'index.html'], [('.', ['_build/today/build.py'])]),
-    ('쉬는 시간 종이접기', '_build/origami/', ['break/origami/g*.html'], [('.', ['_build/origami/build.py'])]),
+    ('쉬는 시간 종이접기', ('_build/origami/', '_build/break/'), ['break/origami/g*.html'], [('.', ['_build/origami/build.py'])]),
     ('쉬는 시간 스도쿠', ('_build/sudoku/', '_build/break/'), ['break/sudoku/g*.html'], [('.', ['_build/sudoku/build.py'])]),
     ('쉬는 시간 컬러링', ('_build/coloring/', '_build/break/'), ['break/coloring/g*.html'], [('.', ['_build/coloring/build.py'])]),
     ('쉬는 시간 미로찾기', ('_build/maze/', '_build/break/'), ['break/maze/g*.html'], [('.', ['_build/maze/build.py'])]),
