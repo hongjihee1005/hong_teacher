@@ -15,10 +15,10 @@ for t in L[i::n]:
     p = O / (hashlib.md5(t.encode()).hexdigest()[:10] + '.mp3')
     if p.exists(): continue
     short = len(N(t)) < 5; best = (-1,)
-    for k in range(7 if short else 3):
+    for k in range(7):
         P = []
         for w in re.findall(r'[^.?!]+[.?!]?', t):
-            if N(w): y, sr = gen(w.strip() if w.strip()[-1] in '.?!' else w.strip() + '.', .86 if len(N(w)) < 5 else .94, 12 + k * 4); P += [y, np.zeros(int(sr * .28), np.float32)]
+            if N(w): y, sr = gen(w.strip() if w.strip()[-1] in '.?!' else w.strip() + '.', .86 if len(N(w)) < 5 else .94 - k * .03, 12 + k * 4); P += [y, np.zeros(int(sr * .28), np.float32)]
         x = np.concatenate(P[:-1]); s = R.create_stream(); s.accept_waveform(sr, x); R.decode_stream(s); q = like(t, s.result.text)
         if q > best[0]: best = (q, s.result.text, x)
         if q > .92: break
