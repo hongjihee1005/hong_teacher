@@ -8,7 +8,7 @@ for f in sorted(D.glob('[hbfei]-*.png')):
     else:
         im = im.convert('RGBA')
         if k == 'h':   # 다섯 집이 같은 땅에 서게 같은 자리로 자름
-            im = im.crop((0, 110, 1000, 960))
+            im = im.crop((0, 60, 1000, 960))
         im.save(O / f'{f.stem}.webp', quality=86, method=6, alpha_quality=92)
     n += 1
 print(n, '장', sum(p.stat().st_size for p in O.glob('*.webp')) // 1024, 'KB')
