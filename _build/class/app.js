@@ -1138,7 +1138,7 @@ app('timer','tool','⏱️','타이머',b=>{
 app('signal','tool','🚦','활동 신호등',b=>{
  const L=[['🤫','조용히','혼자 생각하고 써요','#5E95CB'],['🗣️','소곤소곤','짝과 작게 이야기해요','#4FA987'],['👥','모둠 대화','모둠 친구들과 이야기해요','#E39A4E'],['🙌','발표해요','한 명씩 손 들고 크게 말해요','#D97BA6']];
  const draw=()=>{const i=DB.signal||0,l=L[i];b.innerHTML=`<div class="signal" style="background:color-mix(in srgb,${l[3]} 22%,var(--paper))"><div class="huge">${ep(l[0])}</div><div class="big" style="font-size:clamp(2.4rem,10vmin,6rem)">${l[1]}</div><div class="mid">${l[2]}</div><div class="mid" style="color:var(--soft)">목소리 크기 ${i}단계</div></div>
-  <div class="row c">${L.map((x,j)=>`<button class="btn big ${i===j?'on':''}" data-i="${j}" type="button" style="${i===j?`background:${x[3]};color:#fff;border-color:${x[3]}`:''}">${x[0]} ${j} ${x[1]}</button>`).join('')}</div>`;
+  <div class="row c sg-b">${L.map((x,j)=>`<button class="btn big ${i===j?'on':''}" data-i="${j}" type="button" style="${i===j?`background:${x[3]};color:#fff;border-color:${x[3]}`:''}">${x[0]} ${j} ${x[1]}</button>`).join('')}</div>`;
   $$('[data-i]',b).forEach(x=>x.onclick=()=>{DB.signal=+x.dataset.i;save();draw()})};draw()});
 app('noise','tool','🔊','소음 측정기',b=>{
  /* (2026-10-30 선생님 요청) 시작·끝 시각과 시끄러웠던 시각을 기록 — 마지막 기록은 이 기기에 남김(DB.noiseLog) */
@@ -1844,7 +1844,7 @@ function favEdit(){const cur=favs();
   $('#fo',B).onclick=()=>{const pick=$$('[data-fv]:checked',B).map(x=>x.dataset.fv);DB.fav=ORDER.filter(id=>pick.includes(id));save();c();refresh()}})}
 const pic=(id,c='rm-pic')=>`<img class="${c}" src="../class/img/${id}.webp" alt="" width="400" height="300" draggable="false">`;
 /* 큰 이모지 자리에 넣는 입체 그림(없으면 이모지 그대로) */
-const EP={'☀️':'w-sun','🌤️':'weather','⛅':'weather','☁️':'w-cloud','🌫️':'w-cloud','🌦️':'w-rain','🌧️':'w-rain','🌨️':'w-snow','❄️':'w-snow','⛈️':'w-storm','🌩️':'w-storm','🌈':'mood','🤫':'homework','🗣️':'pair','👥':'groups','🙌':'noise','✋':'signal','💬':'heart','👂':'conflict','🤝':'puzzle','🙋':'ask','🌟':'star','🎂':'birthday'};
+const EP={'☀️':'w-sun','🌤️':'weather','⛅':'weather','☁️':'w-cloud','🌫️':'w-cloud','🌦️':'w-rain','🌧️':'w-rain','🌨️':'w-snow','❄️':'w-snow','⛈️':'w-storm','🌩️':'w-storm','🌈':'mood','🤫':'reading','🗣️':'pair','👥':'groups','🙌':'noise','✋':'signal','💬':'heart','👂':'conflict','🤝':'puzzle','🙋':'ask','🌟':'star','🎂':'birthday'};
 const ep=(e,c)=>EP[e]?pic(EP[e],c):e;
 /* 내용이 적은 도구는 오른쪽 아래 빈 곳에 그 도구 그림을 크게(글과 겹치면 숨김) */
 const DECO=['todo','meal','weather','praise','ask','vote','wordchain','links','reading','homework','roles','clean','calendar','timetable','safety','thermo','curtain'];
