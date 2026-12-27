@@ -193,4 +193,28 @@ def twelve():
         sv += f'<polygon points="{hx(x, y + 15, R_)}" fill="{dk(c, .06)}" stroke="{dk(c, .06)}" stroke-width="15" stroke-linejoin="round"/><polygon points="{hx(x, y, R_)}" fill="{mix(c, .8)}" stroke="{mix(c, .8)}" stroke-width="15" stroke-linejoin="round"/>'
         b += f'<div style="position:absolute;left:{x-W/2:.0f}px;top:{y-H/2+8:.0f}px;width:{W}px;height:{H-8:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:104px"><b>{nm(k)}</b><span style="font-weight:800;font-size:16px;line-height:1.3;color:{dk(c, .15)}">{NO(r, q)}</span></div>' + (f'<div style="position:absolute;left:{x-100:.0f}px;top:{y-H/2+15:.0f}px;width:200px;text-align:center"><span style="background:{dk(c, .1)};color:#fff;font-weight:800;font-size:16px;border-radius:7px;padding:3px 11px">{g}</span></div>' if f else '')
     return FF + '<style>body{background:#1F6F6A}.gr{position:absolute;right:46px;top:32px;background:#185854;color:#DDF0EC}.gr .on{background:#FFD24A;color:#33260A}h1{color:#FFE9B8}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{sv}</svg>' + top(50, 28) + gr() + b + dice(340, 10, 104, 'color:#fff')
-for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six), (7, seven), (8, eight), (9, nine), (10, ten), (11, eleven), (12, twelve)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
+# 13 큰 퍼즐 판 + 두께 + 초록 판 + 주사위 말(add=갈래마다 더 넣어 본 수 — 늘어났을 때를 보는 그림)
+def thirteen(add=None):
+    add = add or {}; bg = '#1D6B58'; e = 11; b = lo = up = mid_ = ''
+    I = [('수업 화면', 40, 124, 502, 236), ('혼자 연습', 559, 124, 502, 236), ('함께 겨루기', 1078, 124, 502, 236), ('3D 모험', 40, 384, 922, 530), ('생각하고 탐구', 979, 384, 601, 290), ('읽을거리', 979, 698, 330, 216)]
+    def shape(x, y, d, k=0):
+        dx, dy = d; X, Y = x + dx * 25, y + dy * 25
+        return f'<path d="M{x-dy*(17+k)-dx*12} {y-dx*(17+k)-dy*12}L{x+dy*(17+k)-dx*12} {y+dx*(17+k)-dy*12}L{X+dy*(13+k)} {Y+dx*(13+k)}L{X-dy*(13+k)} {Y-dx*(13+k)}Z"/><circle cx="{X}" cy="{Y}" r="{23+k}"/>'
+    N = [(542, 170, (1, 0), '수업 화면'), (1061, 170, (1, 0), '혼자 연습'), (300, 360, (0, 1), '수업 화면'), (800, 360, (0, 1), '혼자 연습'), (1330, 360, (0, 1), '함께 겨루기'), (962, 628, (1, 0), '3D 모험'), (1150, 674, (0, 1), '생각하고 탐구')]
+    col = {g: mix(G[g][0], .66) for g in G}; sd = {g: mix(G[g][0], .12) for g in G}; box = {g: (x, y, w, h) for g, x, y, w, h in I}
+    for g, x, y, w, h in I: lo += f'<rect x="{x}" y="{y+e}" width="{w}" height="{h}" rx="22" fill="{sd[g]}"/>'; up += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="{col[g]}"/>'
+    for x, y, d, g in N:
+        x0, y0, w0, h0 = box[g]; hole = shape(x, y, d, 9); clip = f'<clipPath id="q{x}{y}"><path clip-rule="evenodd" d="M0 0H1620V950H0Z M{x0} {y0}V{y0+h0+(e if d[0] else 0)}H{x0+w0}V{y0}Z"/></clipPath>'
+        mid_ += clip + f'<g clip-path="url(#q{x}{y})" fill="{bg}">{hole}</g><g fill="{sd[g]}" transform="translate(0 {e})" clip-path="url(#q{x}{y})">{shape(x, y, d)}</g><g fill="{col[g]}">{shape(x, y, d)}</g>'
+    pos = {}
+    for g, x, y, w, h in I:
+        c, L = G[g]; L = [k for k, _ in L] + [None] * add.get(g, 0); n = len(L); W, H = w - 32, h - 58
+        m = max(range(1, n + 1), key=lambda q: (min(W / q / 1.22, H / math.ceil(n / q) - 27), -q)); rows = math.ceil(n / m); cw, rh = W / m, H / rows; ih = min(rh - 30, cw / 1.16, 122)
+        left = 66 if g in ('혼자 연습', '함께 겨루기') else 24; b += f'<h3 style="position:absolute;left:{x+left}px;top:{y+12}px;font-size:25px;font-weight:800;color:{dk(c, .38)}">{g}</h3>'
+        for i, k in enumerate(L):
+            r = i // m; u = min(m, n - r * m); ox = (W - u * cw) / 2; cx = x + 16 + ox + (i % m + .5) * cw; ty = y + 50 + r * rh; pos[k] = (cx, ty + rh)
+            pic = f'<img src="{M.uri(k)}" style="height:{ih:.0f}px">' if k else f'<div style="height:{ih:.0f}px;width:{ih*1.05:.0f}px;border:3px dashed {dk(c, .1)};border-radius:14px;display:grid;place-items:center;font:400 {ih*.42:.0f}px T;color:{dk(c, .1)}">+</div>'
+            b += f'<div style="position:absolute;left:{cx-cw/2:.0f}px;top:{ty:.0f}px;width:{cw:.0f}px;height:{rh:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">{pic}<b style="font-size:{min(18.5, max(16, cw/6.6)):.1f}px">{nm(k) if k else "새 방"}</b></div>'
+    px, py = pos['mine']; pw = f'<img src="{img("pawn")}" style="position:absolute;left:{px+22:.0f}px;top:{py-100:.0f}px;width:74px;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3))">' if not add else ''
+    return FF.replace("수학게임", "수학게임") + f'<style>body{{background:{bg}}}.gr{{position:absolute;right:40px;top:30px;background:#145143;color:#DDEFE7}}.gr .on{{background:#FFD24A;color:#33260A}}h1{{color:#FFE9B8}}</style><svg style="position:absolute;inset:0" width="1620" height="950">{lo}{up}{mid_}</svg>' + top(46, 26) + gr() + b + pw + dice(1346, 738, 142, 'color:#fff')
+for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six), (7, seven), (8, eight), (9, nine), (10, ten), (11, eleven), (12, twelve), (13, thirteen), (14, lambda: thirteen({'3D 모험': 4, '생각하고 탐구': 2, '함께 겨루기': 1, '읽을거리': 1}))): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
