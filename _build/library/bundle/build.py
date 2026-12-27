@@ -129,7 +129,7 @@ def drill():
         else: add('quiz-' + i, '퀴즈쇼 ' + t[0].replace(' · ', ' '), '교실에서 함께', t[1].split(' (')[0], f'project/quizshow/{i}.html', *span(t[0].split('학년')[0]), '25문제')
     for i, t in cards('project/mathplay').items(): add('mathplay-' + i, t[0], '교실에서 함께', t[1].split(' · ')[0], f'project/mathplay/{i}.html', *span(re.search(r'추천 ([\d~]+)학년', t[1])[1]))
     for i, t in cards('project/classgraph').items(): i == 'sheet' or add('graph-' + i, t[0], '교실에서 함께', t[1], f'project/classgraph/{i}.html', 2 if i == 'survey' else 3, 6)
-    for i, t in cards('project/mathdict').items(): add('mathdict-' + i, '수학 사전 ' + t[0], '그림 수학 사전', t[1].split(' · 낱말 ')[0], f'project/mathdict/{i}.html', w='낱말 ' + t[1].split(' · 낱말 ')[1] if ' · 낱말 ' in t[1] else '')
+    for i, n, d in (('book', '그림 수학 사전 팝업북', '피자 가게, 은행, 캠핑장처럼 장소에서 솟아오르는 낱말 그림 보기'), ('quiz', '수학 낱말 맞히기', '뜻이나 그림을 보고 알맞은 낱말 고르기')): add('mathdict-' + i, n, '그림 수학 사전', d, f'project/mathdict/{i}.html', w='낱말 115개')
     for i, t in cards('project/mathpeople').items(): y, d, h = t[1].split(' · ', 2); add('people-' + i, t[0], '수학자 이야기', d + ' · ' + h, f'project/mathpeople/{i}.html', w=y, u=1)
     return L
 
@@ -169,6 +169,11 @@ def main(kind, out):
         else: print('[알림] 표지 없음:', g['i'])
     if kind == 'math': shutil.copytree(ROOT / 'project/mathtools/media', out / 'project/mathtools/media')
     if kind == 'play': shutil.copytree(ROOT / 'break/board/media', out / 'break/board/media')
+    if kind == 'play': shutil.copytree(ROOT / 'special/baduk/img', out / 'special/baduk/img')
+    if kind == 'drill':   # 쪽 밖에 있는 그림 : 수학 사전의 장소, 수학자의 장소, 퀴즈쇼에 가려진 속담 그림
+        for x in ('mathdict', 'mathpeople'): shutil.copytree(ROOT / 'project' / x / 'img', out / 'project' / x / 'img', ignore=shutil.ignore_patterns('wide.webp', 'tall.webp', *(['t-*'] if x == 'mathdict' else [])))   # 메뉴에만 쓰는 그림은 뺌
+        (out / 'common/words/img').mkdir(parents=True, exist_ok=True)
+        for n in {n for f in (out / 'project/quizshow').glob('*.html') for n in re.findall(r'"(p\d{3})"', f.read_text('utf-8'))}: shutil.copy(ROOT / f'common/words/img/{n}.webp', out / 'common/words/img')
     if kind == 'music':
         for x in ('piano', 'orch'): shutil.copytree(ROOT / 'common/lib' / x, out / 'common/lib' / x, ignore=shutil.ignore_patterns('*.txt'))
     (out / 'common/lib').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib'); shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')

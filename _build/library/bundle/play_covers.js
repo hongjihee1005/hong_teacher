@@ -3,6 +3,7 @@ const { chromium } = require('playwright'), path = require('path'); global.windo
 const out = process.argv[2], C = {}, svg = (bg, b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="960" height="600"><rect width="480" height="300" fill="${bg}"/>${b}</svg>`;
 const at = (x, y, s, h) => `<g transform="translate(${x} ${y}) scale(${s})">${h.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
 const pc = (w, x, y, s, f, o) => at(x, y, s, `<g fill="${f}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><style>.d{fill:none}</style>${PC.svg(w).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`);
+// (체스와 바둑 표지는 이제 menu_pack.py가 만듦 — 찍은 뒤 menu_pack.py를 나중에 돌릴 것)
 'PNBRQK'.split('').forEach((w, i) => { C['chess-m' + (i + 1)] = svg(['#CFE3B4', '#BFE0D4', '#F6D9A8', '#F3C4B4', '#E3CDEF', '#C5D6F2'][i], '<ellipse cx="240" cy="262" rx="96" ry="13" fill="#0002"/>' + pc(w, 120, 22, 2.4, '#fff', '#2B2B2B'));
   let b = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 8; x++) b += `<rect x="${x * 60}" y="${y * 60}" width="60" height="60" fill="${(x + y) % 2 ? '#6A994E' : '#EEEED2'}"/>`;
   C['chessclass-m' + (i + 1)] = svg('#fff', b + pc(w, 183, 123, 1.14 * .47, '#fff', '#2B2B2B') + pc('PNBRQK'[(i + 2) % 6], 303, 63, .54, '#333', '#111') + pc('P', 63, 183, .54, '#fff', '#2B2B2B') + pc('P', 363, 183, .54, '#fff', '#2B2B2B') + pc('P', 123, 3, .54, '#333', '#111')) });
