@@ -268,9 +268,9 @@ def put_gdir(s, rel):
         sp = U.spec_from_file_location('hj_lab', ROOT / '_build/home/lab.py'); lb = U.module_from_spec(sp); sp.loader.exec_module(lb)
         blk = getattr(lb, m[2])(int(m[1]), s)
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
-    if rel in ('project/index.html', 'project/escape/index.html', 'project/play3d/index.html', 'tools/index.html', 'lesson-tools/index.html', 'craft/index.html'):   # _build/home/prog.py
+    if rel in ('project/index.html', 'project/escape/index.html', 'project/play3d/index.html', 'tools/index.html', 'lesson-tools/index.html', 'craft/index.html', 'project/gced-books/index.html'):   # _build/home/prog.py
         sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg)
-        blk = {'project/index.html': pg.program, 'project/escape/index.html': pg.escape, 'tools/index.html': pg.tools, 'lesson-tools/index.html': pg.screen, 'craft/index.html': pg.craft}.get(rel, pg.hub)(s)
+        blk = {'project/index.html': pg.program, 'project/escape/index.html': pg.escape, 'tools/index.html': pg.tools, 'lesson-tools/index.html': pg.screen, 'craft/index.html': pg.craft, 'project/gced-books/index.html': pg.gced}.get(rel, pg.hub)(s)
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if re.fullmatch(r'grade\d/\w+/([\w-]*videos/index|sem\d)\.html|common/social/(index|g\d)\.html|common/history/index\.html|youtube/index\.html|copyright\.html', rel):   # 맨 아래 메뉴 쪽
         sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg); blk = pg.leaf(rel, s)
@@ -357,6 +357,8 @@ def tmark(s, rel):
         return tag[:2] + ' class="hj-tonly"' + tag[2:]
     return re.sub(r'<a\b([^>]*?)\bhref="([^"]+)"[^>]*>', f, s)
 
+# 밝은 그림과 글자색을 정해 둔 메뉴: 어두운 설정에서도 밝게(2026-12-27 — 기초 학습·기초연산 등에서 글자가 안 보이던 것)
+LITE = re.compile(r'(common|project/daily|project/global|project/goldenbell|special/(baduk|chess|cube)|thinking)(/(arith|study|hanja|music|listen|typing|words|speller|dictation))?/index\.html|grade\d/korean/dictation/index\.html')
 def topbar(rel):
     d = posixpath.dirname(rel) or '.'
     r = lambda p: posixpath.relpath(p, d)
@@ -376,7 +378,7 @@ def topbar(rel):
             links = ''.join(one(t, p) for t, p in tgt)
         items.append(f'<div class="hj-dd{" hj-tonly" if tgt is WORK else ""}"><button class="hj-ddb{on}" type="button" aria-expanded="false" aria-controls="hj-ddm{i}">{name}{DOWN}</button>'
                      f'<div class="hj-ddm{" hj-ddm-g" if tgt is GRADES else " hj-ddm-t" if tgt is TOOLS else ""}" id="hj-ddm{i}" hidden>{links}</div></div>')
-    return tmark('<!--hj-top-->' + TMODE + '<header class="hj-top"><div class="hj-top-in">'
+    return tmark('<!--hj-top-->' + ("<script>document.documentElement.dataset.theme='light'</script>" if LITE.fullmatch(rel) else '') + TMODE + '<header class="hj-top"><div class="hj-top-in">'
             f'<a class="hj-brand" href="{r("index.html")}">{MARK}<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a>'
             '<nav class="hj-gnav" id="hj-gnav" aria-label="주 메뉴">' + ''.join(items) + '</nav>'
             f'<button class="hj-mbtn" type="button" aria-expanded="false" aria-controls="hj-gnav" aria-label="메뉴 열기">{BURGER}<span>메뉴</span></button>'

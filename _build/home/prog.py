@@ -99,6 +99,10 @@ def craft(s):
          f'<li><a class="mk-a" href="learn.html">{fan(["learn/l12/thumb.jpg", "learn/l02/thumb.jpg", "learn/l05/thumb.jpg"])}<b>교과 학습 도안</b><small>만들면서 배우는 여러 교과 도안 458가지</small></a><p class="pg-l">{g}<span>학년</span></p></li>')
     js = "<script>(function(){var m=new Date().getMonth()+1;m={2:1,8:9}[m]||m;var e=document.querySelector('.mk-r li[data-m=\"'+m+'\"]');if(e){e.className='on';e.querySelector('b').insertAdjacentHTML('beforeend',' <i>이번 달</i>')}})()</script>"
     return page('../', '#22375C', '<div class="mk">' + head('계절·행사 만들기', '교실 도구', '../tools/index.html') + f'<p class="lf-n">달을 고르면 그달의 작품이 1~6학년 도안으로 나와요. 여기 걸린 작품은 모두 1학년 도안을 오린 것이에요.</p>{b}</div><ul class="mk-e">{e}</ul>', js)
+def gced(s):
+    """함께 읽을 책(세계시민): 화면은 _build/gced-books/build.py의 block()"""
+    sp = U.spec_from_file_location('hj_gcedbooks', ROOT / '_build/gced-books/build.py'); m = U.module_from_spec(sp); sp.loader.exec_module(m); css, b, js = m.block()
+    return page('../../', '#17697A', css + '<div class="gk">' + head('함께 읽을 책', '세계시민교육', '../global/index.html') + b + '</div>', js)
 def leaf(rel, s):
     """맨 아래 메뉴 쪽(영상 메뉴, 초등사회 활동 목록, 초등역사, 유튜브, 저작권, '아직 준비 중')에 같은 머리 — 본문은 그대로, 모양은 subj.css 끝 묶음"""
     up = '../' * rel.count('/'); h = re.sub(r'<.*?>', '', re.search(r'<h1[ >].*?</h1>', s, re.S)[0]).strip(); h = re.sub(r'^\W+', '', h)
