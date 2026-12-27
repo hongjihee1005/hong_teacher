@@ -43,7 +43,7 @@ def places(k):
     a, b = P['yard']; q = P['yl']; w, h = min(b[0], 99.5) - a[0], q['l'][1] + 3.4 - a[1]
     R.append([f'{lit(a[0], a[1], w, h)};--cp:none', f'left:{(q["l"][0] - a[0]) / w * 100:.1f}%;top:{(q["l"][1] - a[1]) / h * 100:.1f}%;--r:{q["rot"]}deg'])
     # 왼쪽 마당 팻말 '오늘의 교실 산책'(2026-12-27 선생님 요청) — 아래 흰 띠 대신 그림 속 팻말과 오른쪽 칸
-    a, b = P['tw']; q = P['tl']; x, y, w, h = a[0] - .6, a[1] - 2.6, b[0] - a[0] + 1.2, b[1] - a[1] + 8.4
+    a, b = P['tw']; q = P['tl']; x, y = max(a[0], .5), a[1]; w, h = b[0] + .6 - x, b[1] + 7 - y
     R.append([f'{lit(x, y, w, h)};--cp:none', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg;--bk:.82'])
     c, r = P['clock']; cr = r[0] - c[0]
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
