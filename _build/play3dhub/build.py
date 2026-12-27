@@ -8,8 +8,10 @@ H = Path(__file__).resolve().parent; ROOT = H.parents[1]; OUT = ROOT / 'project/
 G3 = ROOT / '_build/library/games3d'
 _s = importlib.util.spec_from_file_location('games3d', G3 / 'build.py'); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 # 갈래: 목록의 이름 → (주소에 쓰는 글자, 화면 이름, 색)
-KIND = {'수학': ('math', '수학', '#B4610F'), '과학': ('science', '과학', '#1F8060'), '국어·한자·영어': ('lang', '국어, 한자, 영어', '#C9463B'),
-        '사회·역사': ('social', '사회, 역사', '#2B6FB8'), '안전·음악·놀이': ('art', '예술, 안전, 놀이', '#7A46B8'), '방탈출': ('escape', '방탈출', '#8A5A14')}
+KIND = {'수학': ('math', '수학', '#FFDD8C'), '과학': ('science', '과학', '#B5E0C6'), '국어·한자·영어': ('lang', '국어, 한자, 영어', '#FFC4B3'),
+        '사회·역사': ('social', '사회, 역사', '#B4DAF2'), '안전·음악·놀이': ('art', '예술, 안전, 놀이', '#D8C8F1'), '방탈출': ('escape', '방탈출', '#A9D9D6')}
+# 첫 화면에서 관마다 앞에 세우는 물건(고른 학년에 있는 것 가운데 앞에서부터 셋)
+FRONT = ['cake', 'robot', 'gear', 'tower', 'shop', 'bead', 'forest', 'stars', 'bee', 'marble', 'crane', 'town', 'bread', 'trip', 'seodang', 'world', 'balloon', 'hill', 'korea', 'paint', 'rhythm', 'hide', 'rescue', 'park-low', 'zoo', 'castle', 'pirate-mid', 'submarine', 'museum']
 MAKE = {'bead', 'hedge', 'village', 'tale', 'orgel', 'sculpt', 'pond', 'builder', 'marble', 'bridge', 'paint', 'pottery', 'hill', 'ocean', 'garden'}      # 내 마음대로 만드는 활동이 있는 놀이
 HASH = {'body', 'bread', 'forest', 'korea', 'market', 'race', 'timetrip', 'town', 'trip', 'world'}   # 주소 끝 #g3을 알아듣는 놀이
 HUB = 'project/play3d/index.html'
@@ -22,25 +24,25 @@ def cover(g):
     return 'escape-' + c if (G3 / 'cover' / f'escape-{c}.webp').exists() else c
 
 def page():
-    L = games(); cv = OUT / 'cover'; cv.mkdir(parents=True, exist_ok=True); keep = set(); secs = []
+    L = games(); cv = OUT / 'cover'; cv.mkdir(parents=True, exist_ok=True); keep = set(); e = html.escape; cards = []; n = {k: 0 for k in KIND}
     for k, (key, nm, col) in KIND.items():
-        cards = []
         for g in [x for x in L if x['k'] == k]:
-            f = cover(g) + '.webp'; keep.add(f)
+            f = cover(g) + '.webp'; keep.add(f); n[k] += 1   # cover/는 놀이 설명서(guide3d)가 씀
             if not (cv / f).exists() or (cv / f).read_bytes() != (G3 / 'cover' / f).read_bytes(): shutil.copyfile(G3 / 'cover' / f, cv / f)
+            esc = key == 'escape'; i = Path(g['p']).stem[:-3] if esc else g['i']; im = f'door-{i}' if esc else i
+            assert (OUT / f'img/{im}.webp').exists(), f'{i}: 그림 없음 — art3d/objs.js에 물건을 더하고 shoot.js, pack.py'
             tag = ('m' if g['i'] in MAKE else '') + ('t' if re.search('모둠|짝|반 전체', g['w']) else '')
-            e = html.escape
-            cards.append(f'<a class="d3-c" href="../{g["p"][8:]}" data-a="{g["a"]}" data-z="{g["z"]}" data-t="{tag}"{" data-h=1" if g["i"] in HASH else ""}>'
-                         f'<img src="cover/{f}" width="480" height="300" loading="lazy" alt=""><b>{e(g["n"])}</b><span class="d3-w">{grades(g)}, {e(g["w"])}</span><span class="d3-d">{e(g["d"])}</span></a>')
-        assert cards, k
-        secs.append(f'<section class="d3-s" data-k="{key}" style="--k:{col}"><h2 class="d3-h">{nm} <i>{len(cards)}</i></h2><div class="d3-g">{"".join(cards)}</div></section>')
-    assert {g['k'] for g in L} <= set(KIND)
+            cards.append(f'<a{" class=dr" if esc else ""} href="../{g["p"][8:]}" data-k="{key}" data-a="{g["a"]}" data-z="{g["z"]}" data-t="{tag}"{f" data-o={FRONT.index(i) + 1}" if i in FRONT else ""}{" data-h=1" if g["i"] in HASH else ""}>'
+                         f'<img src="img/{im}.webp" width="{336 if esc else 520}" height="{406 if esc else 400}" loading="lazy" alt=""><b>{e(re.sub(" 탈출$", "", g["n"]) if esc else g["n"])}</b><span class="w">{grades(g)}</span><span>{e(g["d"])}</span></a>')
+    assert {g['k'] for g in L} <= set(KIND) and all(n.values())
     for p in cv.iterdir():
         if p.name not in keep: p.unlink()
-    gt = '<button type="button" data-g="0" aria-pressed="true">모든 학년</button>' + ''.join(f'<button type="button" data-g="{n}" aria-pressed="false">{n}학년</button>' for n in range(1, 7))
-    kt = '<button type="button" data-k="all" aria-pressed="true">모두</button>' + ''.join(f'<button type="button" data-k="{a}" aria-pressed="false">{b}</button>' for a, b, _ in KIND.values())
+    gt = '<button type="button" data-g="0" aria-pressed="true">모든 학년</button>' + ''.join(f'<button type="button" data-g="{x}" aria-pressed="false">{x}학년</button>' for x in range(1, 7))
+    six = ''.join(f'<button type="button" data-k="{a}" style="--k:{c}"><b>{b}</b><s>{n[k]}</s><span class="pc"></span></button>' for k, (a, b, c) in KIND.items())
+    import base64; ff = base64.b64encode((ROOT / '_build/play3d/fonts/su-h.woff2').read_bytes()).decode()
+    css = f'@font-face{{font-family:dF;font-display:swap;src:url(data:font/woff2;base64,{ff}) format("woff2")}}\n' + re.sub(r'&(?=[ >.{:\[])', 'html:not(#z1):not(#z2):not(#z3) body main>#d3', (H / 'hub.css').read_text('utf-8').replace('&는 build', '이 기호는 build'))
     s = (H / 'page.html').read_text('utf-8')
-    for a, b in (('@CSS@', (H / 'hub.css').read_text('utf-8')), ('@JS@', (H / 'hub.js').read_text('utf-8')), ('@GT@', gt), ('@KT@', kt), ('@SECS@', '\n'.join(secs))): s = s.replace(a, b)
+    for a, b in (('@CSS@', css), ('@JS@', (H / 'hub.js').read_text('utf-8')), ('@GT@', gt), ('@SIX@', six), ('@GM@', '\n'.join(cards))): s = s.replace(a, b)
     (OUT / 'index.html').write_text(s, 'utf-8')
     subprocess.run([sys.executable, str(ROOT / '_build/theme/apply_theme.py'), str(OUT / 'index.html')], check=True)
     print('3D 체험관', len(L), '가지')

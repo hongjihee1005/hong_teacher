@@ -270,7 +270,7 @@ def put_gdir(s, rel):
         sp = U.spec_from_file_location('hj_lab', ROOT / '_build/home/lab.py'); lb = U.module_from_spec(sp); sp.loader.exec_module(lb)
         blk = getattr(lb, m[2])(int(m[1]), s)
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
-    if rel in ('project/index.html', 'project/escape/index.html', 'project/play3d/index.html', 'tools/index.html', 'lesson-tools/index.html', 'craft/index.html', 'project/gced-books/index.html'):   # _build/home/prog.py
+    if rel in ('project/index.html', 'project/escape/index.html', 'tools/index.html', 'lesson-tools/index.html', 'craft/index.html', 'project/gced-books/index.html'):   # _build/home/prog.py
         sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg)
         blk = {'project/index.html': pg.program, 'project/escape/index.html': pg.escape, 'tools/index.html': pg.tools, 'lesson-tools/index.html': pg.screen, 'craft/index.html': pg.craft, 'project/gced-books/index.html': pg.gced}.get(rel, pg.hub)(s)
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
@@ -360,7 +360,7 @@ def tmark(s, rel):
     return re.sub(r'<a\b([^>]*?)\bhref="([^"]+)"[^>]*>', f, s)
 
 # 밝은 그림과 글자색을 정해 둔 메뉴: 어두운 설정에서도 밝게(2026-12-27 — 기초 학습·기초연산 등에서 글자가 안 보이던 것)
-LITE = re.compile(r'(common|today|project/daily|project/global|project/goldenbell|special/(baduk|chess|cube)|thinking)(/(arith|study|hanja|music|listen|typing|words|speller|dictation))?/index\.html|grade\d/korean/dictation/index\.html')
+LITE = re.compile(r'(common|today|project/play3d|project/daily|project/global|project/goldenbell|special/(baduk|chess|cube)|thinking)(/(arith|study|hanja|music|listen|typing|words|speller|dictation))?/index\.html|grade\d/korean/dictation/index\.html')
 def topbar(rel):
     d = posixpath.dirname(rel) or '.'
     r = lambda p: posixpath.relpath(p, d)
