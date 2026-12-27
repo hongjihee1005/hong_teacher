@@ -111,7 +111,7 @@ def levels(Y, only=None):
                 if k not in ids: errs.append(f'{at} 모르는 단원 {k}'); cur = None; continue
                 g, cur = U[k]; cur['m'] = []; cur['c'] = []; seen.add(k); continue
             if cur is None: continue
-            bad = re.search(r'[\U0001F000-\U0001FAFF\u2600-\u27BF—·"]', x)
+            bad = re.search(r'[\U0001F000-\U0001FAFF\u2600-\u27BF—·"]', re.sub(r'(?<=\d)·(?=\d)', '', x))  # 3·1 운동처럼 숫자 사이의 점은 이름이라 둠
             if bad: errs.append(f'{at} 쓰지 않는 글자 {bad[0]}')
             lim = lambda t, k, what: errs.append(f'{at} {what} {len(t)}자(많아야 {k}자): {t}') if len(t) > k else None
             if x[0] == '*':
