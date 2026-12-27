@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """1학년 수학 목소리(AI 음성 Supertonic 3 — sherpa-onnx 모델 파일, OpenRAIL-M). python3 say.py u1 <모델 폴더> [몇째 몇묶음]
 수만 있는 짧은 말은 그대로 읽히면 흐려서 조금 천천히. 이미 있는 mp3는 건드리지 않음 → grade1/math/voice/<글 md5 앞 10자>.mp3. 받아쓰기로 확인한 정도는 <모델 폴더>/chk.<묶음>.json"""
-import sys, json, re, hashlib, subprocess, pathlib, difflib, numpy as np, sherpa_onnx as S
-H = pathlib.Path(__file__).resolve().parent; O = H.parents[1] / 'grade1/math/voice'; O.mkdir(parents=True, exist_ok=True); u, D = sys.argv[1], pathlib.Path(sys.argv[2]); i, n = map(int, sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
-L = json.loads(subprocess.run(['node', str(H / 'voice.js'), u], capture_output=True, text=True, check=True).stdout)
+import os, sys, json, re, hashlib, subprocess, pathlib, difflib, numpy as np, sherpa_onnx as S
+H = pathlib.Path(__file__).resolve().parent; O = pathlib.Path(os.environ.get('SAY_OUT') or H.parents[1] / 'grade1/math/voice'); O.mkdir(parents=True, exist_ok=True); u, D = sys.argv[1], pathlib.Path(sys.argv[2]); i, n = map(int, sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
+L = json.loads(subprocess.run(['node', os.environ.get('SAY_JS') or str(H / 'voice.js'), u], capture_output=True, text=True, check=True).stdout)
 m = next(D.glob('sherpa*supertonic*')); f = lambda x: str(next(m.glob(x)))
 T = S.OfflineTts(S.OfflineTtsConfig(model=S.OfflineTtsModelConfig(supertonic=S.OfflineTtsSupertonicModelConfig(duration_predictor=f('duration*.onnx'), text_encoder=f('text_enc*.onnx'), vector_estimator=f('vector*.onnx'), vocoder=f('vocoder*.onnx'), tts_json=f('tts.json'), unicode_indexer=f('unicode*'), voice_style=f('voice*')), num_threads=1)))
 a = next((D / 'asr').glob('*')); R = S.OfflineRecognizer.from_sense_voice(model=str(a / 'model.int8.onnx'), tokens=str(a / 'tokens.txt'), language='ko', use_itn=False, num_threads=1); N = lambda s: re.sub(r'[^가-힣0-9]', '', s); Q = {}
