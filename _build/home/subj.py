@@ -25,7 +25,7 @@ def room(g, k, gd):
     cols = ''
     for m in '12' if V else '':
         q = V.get(m, {}); L = hm.units(f'grade{g}/{k}/' + q[True].split(f'/{k}/')[-1]) if True in q else []
-        inner = ('<ol class="gr-u">' + ''.join(f'<li><a href="{q[True]}#unit-{n}"><b>{n}</b>{x}</a></li>' for n, x in L) + '</ol><p class="gr-v">' + (f'<a href="{q[True]}">교과서 차시 모두</a>' if True in q else '')
+        inner = ('<ol class="gr-u">' + ''.join(f'<li><a href="{q[True]}#unit-{n}"><b>{n}</b>{x}</a></li>' for n, x in L) + '</ol><p class="gr-v">' + (f'<a href="{q[True]}">{"교과서 차시 모두" if g > 2 else "차시 모두 보기"}</a>' if True in q else '')
                  + (f'<a href="{q[False]}">홍지희 선생님 버전<small>{hm.WHAT[k]}</small></a>' if False in q else '') + '</p>') if q else f'<p class="gr-w">{m}학기 자료는 아직 없어요.</p>'
         cols += f'<section class="sj-c"><h3>{m}학기</h3>{inner}</section>'
     ex = ''
