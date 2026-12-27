@@ -1040,14 +1040,12 @@ grade1/ … grade6/
   로고(2026-12-17 선생님: "앞으로 만드는 영상에는 다 이 로고 넣어줘", "기존 영상에도 넣어요"): 교구실 영상 4편(받아올림 포함)과 포스터 그림 오른쪽 위에 프로젝트 파일 `로고/초등교사홍지희_로고.png`를 지름 62px(1280×720 기준, 처음 104px의 60% — 같은 날 선생님 "60%로 하자")로 얹음(오른쪽에서 18px·위에서 16px, 자막·교구와 겹치지 않는 자리). 영상을 다시 뽑거나 새로 만들면 로고도 다시 얹을 것: `ffmpeg -i 원래.mp4 -i 로고.png -filter_complex "[1:v]scale=62:62,format=rgba,colorchannelmixer=aa=0.95[lg];[0:v][lg]overlay=W-w-18:16,format=yuv420p[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 22 -c:a copy -movflags +faststart 결과.mp4`.
 - **단추·메뉴 정리(2026-12-17 선생님: 알약 단추가 많고 메뉴가 너무 나열돼 읽기 어려움):** 알약(999px) 단추를 쓰지 않습니다. `page.css` 공통 꼴: `.tl-btn` 네모 단추(모서리 10px) · `.tl-go` 주된 단추(채움) · 켜고 끄는 단추(`data-a`+`aria-pressed`)는 체크 칸 · `data-a="clr"`/`"reset"`은 조용한 글자 단추 · 하나만 고르는 줄은 `<span class="tl-seg">` 고르기 막대 · 이어진 단추는 `<span class="tl-grp">` · 줄 이름표 `.tl-lab` · 묶음 `.tl-g`, 줄 `.tl-row tl-ctl`. 위쪽 막대에 교구 8개를 늘어놓던 `nav.tl-gnav`는 없애고, 머리 오른쪽 '다른 교구'(`details.tl-pick`, `build.py`의 `AREAS`·`pick()`, 메뉴와 같은 영역 3묶음)로 접었습니다. 교구를 더하면 `AREAS`에도 넣기(빠지면 '그 밖의 교구').
 
-### 기타 › 수학게임 › 우리 반 그래프 (`project/classgraph/`, 2026-10-07)
+### 기타 › 수학게임 › 우리 반 그래프 (`project/classgraph/`, 2026-10-07, 2026-12-27 다시 짬)
 
-- 메뉴 `project/classgraph/index.html`(손으로 고치는 메뉴) → `survey.html`(🗳️ 우리 반 설문하기: 질문·보기 2~8개, 학생이 큰 단추를 한 번씩 눌러 투표, 한 표 되돌리기, 결과 숨기기, '그래프로 보내기') · `graph.html`(📊 그래프 만들기: 표 12항목까지 → 표·그림그래프(그림 하나 10/5/2)·막대·가로 막대·꺾은선·띠·원그래프, 합계·가장 많은/적은 것·평균, 그래프만 인쇄, 예시 자료 5가지) · `sheet.html`(📄 빈 그래프 활동지: 막대·꺾은선·그림·띠+원 칸, 항목 수·세로 눈금 칸 수, 우리 반 자료 미리 넣기, A4 한 장 꽉 채움).
-- 띠·원그래프 백분율은 반올림해도 합이 100%가 되게 나머지가 큰 항목부터 1씩 더함(`pct`). 교과서 학년 표시는 참고용.
-- 자료는 그 기기 localStorage(`hj-cgraph-v1` 그래프 자료, `hj-cgraph-survey` 설문)에만.
-- **`project/classgraph/`의 index 말고는 직접 고치지 마세요.** 원본 `_build/classgraph/`: 쪽 목록·설명 `build.py`의 `PAGES`, 틀 `page.html`(수학 교구실의 `page.css`·`shell.js`를 같이 씀), 공통 `common.js`(저장·예시), 쪽마다 `survey|graph|sheet.js`·`.css`.
-  고친 뒤 `python3 _build/classgraph/build.py && python3 _build/theme/apply_content_theme.py`(자동 보완 `run_all.py`에도 들어 있음). 클래스 앞글자 `cg-`(그래프)·`sv-`(설문)·`sh-`(활동지). 인쇄는 `display:none`으로 나머지를 숨김(`visibility`로 숨기면 빈 쪽이 생김).
-  **활동지 인쇄 여백(2026-12-17 선생님: 인쇄 단추를 누르면 여백이 안 맞음):** `sheet.css`에서 활동지 `#shSheet`는 이름 붙은 쪽 `@page shsheet{margin:0}` + 종이 안 여백(padding 14mm 15mm, 210mm×296mm, 넘치면 잘림)이라 인쇄 창 여백 설정(기본·없음·최소)과 상관없이 같은 여백·A4 1쪽(감상실 활동지와 같은 방법). `sh-printing` 표시는 시간이 아니라 `afterprint`로 지움(웨일·사파리처럼 `print()`가 바로 돌아오는 브라우저에서 인쇄 미리 보기가 화면 전체로 바뀌던 것). 고치면 네 종류를 여백 '기본'·'없음'으로 PDF로 찍어 1쪽인지 볼 것.
+- **'하나가 한 명'(2026-12-27 선생님 '세 시안 합쳐서 만들기'):** 붙임딱지나 실내화 한 켤레(세는 물건, `hj-cgraph-mk`)가 한 명. 묻기 `survey.html`(이름표를 누르면 하나씩 놓임, 가리고 묻기는 모두 회색) → 나타내기 `graph.html`(같은 물건이 자리를 옮겨 그래프 여덟 가지가 됨, 옆에 물음 하나씩) → 알리기 `news.html`(조사한 수로 제목과 기사가 나오는 신문, 모둠의 생각을 비우면 손으로 쓰는 줄, A4 가로 1쪽) → 그려 보기 `sheet.html`(빈 활동지 A4 1쪽). 메뉴는 이 기기에 모은 자료가 네 자리에 그대로 보임. 이름 세 줄 메뉴나 설정 상자가 위를 차지하는 화면으로 되돌리지 말 것.
+- 하나씩 놓는 것은 자연수이고 모두 130, 한 항목 30까지일 때만(`CG.tok`). 온도처럼 재는 자료는 막대와 선만. 색은 이름에 어울리게 먼저 고름(`HINT` — 딸기 분홍, 포도 보라). 띠·원그래프 백분율은 합이 100이 되게 맞춤. 학년 표시는 참고용.
+- 자체 화면(`hj-notheme`). 원본 `_build/classgraph/`: `core.js`(자료·물건·그래프·물음 — 네 화면과 메뉴가 함께 씀)·화면마다 `<id>.js`·`room.css`·`sheet.css`·메뉴 `menu.py`(`home.css`·`home.js`)·`build.py`. `python3 -B _build/classgraph/build.py` → `python3 -B _build/logo/logo.py project/classgraph/*.html`. 메뉴의 원래 카드는 화면에서만 숨김 — 지우지 말 것. 저장 `hj-cgraph-v1`(자료)·`hj-cgraph-survey`·`hj-cgraph-news`, 이 기기에만.
+- 인쇄는 여백 0인 이름 붙은 쪽(`cgl`·`cgp`)에 종이 안 여백이라 인쇄 창 설정과 상관없이 같음(2026-12-17 선생님 요청). 고치면 1쪽인지 볼 것.
 
 ### 기타 › 수학게임 › 수학 마술 (`project/magic/`, 2026-10-07)
 
