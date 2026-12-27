@@ -58,3 +58,44 @@ def escape(s):
     n = f'<p class="ed-n hj-tonly">선생님용 {bd}</p>' if bd else ''
     return page('../../', '#B0362B', head('수학 방탈출', '수학게임', '../math/index.html', ex) + f'<div class="ed-w">{b}{n}</div>', '<script>' + (HERE / 'door.js').read_text(encoding='utf-8') + '</script>')
 def hub(s): return page('../../', '#0F6C74', head('3D 체험관', '교육 프로그램', '../index.html'))
+HERO = ['screen', 'doc', 'print', 'class']   # 교실 도구 묶음 차례대로
+def tools(s):
+    """교실 도구: 묶음 넷을 나란히, 도구 이름과 쓰임이 한 화면에. 선생님 모드가 아니면 선생님 도구는 숨기고 켜는 말만"""
+    b = ''; n = 0
+    for m in re.finditer(r'<h2 class="sec-h">(.*?)</h2>(.*?)(?=<h2 class="sec-h">|<footer|$)', s, re.S):
+        c = cards(m[2])
+        if not c: continue
+        t = re.sub(r'^\W+', '', re.sub(r'<.*?>', '', m[1])).strip(); li = ''; on = 0
+        for u, v in c.items():
+            tm = re.search(r'<a class="([^"]*)"[^>]*href="' + re.escape(u) + '"', m[2])[1].find('hj-tonly') >= 0; on += not tm
+            li += f'<li{" class=tk-t" if tm else ""}><a href="{u}"><b>{v[0]}</b><small>{v[1]}</small></a></li>'
+        k = HERO[n] if n < len(HERO) else ''; n += 1; f = f'img/home/t-{k}.webp'
+        b += f'<section{"" if on else " class=tk-t"}>' + (f'<img src="../{f}" width="600" height="440" alt="">' if (ROOT / f).exists() else '') + f'<h3>{t}</h3><ul>{li}</ul></section>'
+    k = s.count('hj-tonly card')
+    return page('../', '#2B4A7C', head('교실 도구', '', '') + f'<div class="tk">{b}</div><p class="tk-m">이름표, 상장, 도장, QR 코드처럼 선생님이 쓰는 도구는 선생님 모드에서 보여요. <button type="button" onclick="document.querySelector(\'.hj-tbtn\').click()">선생님 모드 켜기</button></p>')
+LT = [('capture.html', 'cap'), ('zoom.html', 'zoom'), ('pin.html', 'pin'), ('postit.html', 'post')]
+def screen(s):
+    """화면 도구 넷 : 이름은 이 쪽의 카드에서, 쓰임은 교실 도구 메뉴의 카드에서"""
+    C = cards(s); D = {u.split('/')[-1]: v[1] for u, v in cards((ROOT / 'tools/index.html').read_text(encoding='utf-8')).items() if 'lesson-tools/' in u}
+    li = ''.join(f'<li><a class="pg-a" href="{u}"><img src="../img/home/t-{k}.webp" width="600" height="440" alt=""><b>{C[u][0]}</b><small>{D.get(u, "")}</small></a></li>' for u, k in LT if u in C)
+    return page('../', '#2B4A7C', head('화면 도구', '교실 도구', '../tools/index.html', '<p class="sj-vd"></p>') + f'<div class="pg"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
+                "<script>document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('.hj-hero .hj-vid');if(v)document.querySelector('.sj-vd').append(v)})</script>")
+def leaf(rel, s):
+    """맨 아래 메뉴 쪽(영상 메뉴, 초등사회 활동 목록, 초등역사, 유튜브, 저작권, '아직 준비 중')에 같은 머리 — 본문은 그대로, 모양은 subj.css 끝 묶음"""
+    up = '../' * rel.count('/'); h = re.sub(r'<.*?>', '', re.search(r'<h1[ >].*?</h1>', s, re.S)[0]).strip(); h = re.sub(r'^\W+', '', h)
+    sub = re.search(r'<p class="sub">(.*?)</p>', s, re.S); sub = f'<p class="lf-n">{sub[1]}</p>' if sub else ''
+    m = re.fullmatch(r'grade(\d)/(\w+)/(?:([\w-]*videos)/index|sem(\d))\.html', rel)
+    if m:
+        g, k = int(m[1]), m[2]; d = '../' + ('../' if m[3] else ''); nm = hm.SUB[k]
+        if m[4]:
+            o = '2' if m[4] == '1' else '1'; have = (ROOT / f'grade{g}/{k}/sem{o}/index.html').exists()
+            t = ''.join(f'<a href="sem{q}/index.html">{q}학기</a>' if (ROOT / f'grade{g}/{k}/sem{q}/index.html').exists() else f'<span{" class=on" if q == m[4] else ""}>{q}학기</span>' for q in '12')
+            hd = sj.head(g, k, up, d, f'<div class="sj-g"><p class="sj-m">{t}</p></div>'); sub = f'<p class="lf-e">{m[4]}학기 {nm} 수업 자료는 아직 없어요. ' + (f'<a href="sem{o}/index.html">{o}학기 자료 보기</a>' if have else f'<a href="index.html">{g}학년 {nm} 다른 자료 보기</a>') + '</p>'
+        else: hd = sj.head(g, k, up, d).replace(f'href="{d}index.html">{g}학년 교실<', f'href="../index.html">{g}학년 {nm}<').replace(f'{g}학년 {nm}</h2>', ('분수 개념 영상' if m[3] != 'videos' else f'{g}학년 {nm} 영상') + '</h2>')
+        return sj.wrap(g, k, up, hd + sub)
+    if rel.startswith('common/social/'):
+        g = re.search(r'g(\d)\.html', rel); n = ''.join(f'<a href="g{q}.html"' + (' aria-current="page"' if g and g[1] == str(q) else '') + f'>{q}학년</a>' for q in range(3, 7))
+        return page(up, '#1F5F8B', head('초등사회 활동', '기초 학습', '../index.html', f'<div class="sj-g"><p class="sj-m">{n}</p></div>') + sub)
+    b = {'common/history/index.html': ('기초 학습', '../index.html'), 'youtube/index.html': ('교실 도구', '../tools/index.html')}.get(rel, ('첫 화면', up + 'index.html'))
+    return page(up, '#2B4A7C', head(h, *b) + sub)
+

@@ -8,7 +8,7 @@ main{display:flex;flex-direction:column}
 .hm-rm{position:absolute;display:block;text-decoration:none;color:#1E2533;border-radius:3px}
 .hm-rm.on::before{animation:none}.hm-rm::before{content:"";position:absolute;inset:0;background:var(--on) var(--bp)/var(--bs) no-repeat;clip-path:var(--cp);opacity:0;transition:opacity .25s}
 .hm-rm:hover::before,.hm-rm:focus-visible::before,.hm-rm.on::before{opacity:1}
-.hm-rm b{position:absolute;transform:translate(-50%,var(--dy,-52%)) rotate(var(--r,0deg));font-size:calc(var(--h) * .0305 * var(--fs,1));font-weight:400;letter-spacing:var(--ls,0);white-space:nowrap;line-height:1;color:var(--lc);-webkit-text-stroke:var(--st,0) currentColor}
+.hm-rm b{position:absolute;transform:translate(-50%,var(--dy,-52%)) rotate(var(--r,0deg));font-size:calc(var(--h) * .0305 * var(--fs,1) * var(--bk,1));font-weight:400;letter-spacing:var(--ls,0);white-space:nowrap;line-height:1;color:var(--lc);-webkit-text-stroke:var(--st,0) currentColor}
 .hm-rm.on b,.hm-rm:hover b{color:var(--lo)}
 .hm-rm:focus-visible{outline:3px solid #C2410C;outline-offset:-2px}
 .hm-pan{height:var(--h);box-sizing:border-box;padding:clamp(20px,3.6vh,46px) clamp(28px,3.4vw,72px) clamp(18px,3vh,36px);display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -59,7 +59,7 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .ts-chip:nth-child(1) i{background
 html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-q{font-size:clamp(21px,1.75vw,32px)!important;line-height:1.35}
 @media(max-width:1179px){
 .hm{display:block}.hm-pic{height:auto;padding-top:38px;overflow:hidden}.hm-sc{width:min(118vw,900px);translate:-2.5vw 0;height:auto;margin-top:10px}.hm{--h:min(113vw,840px)}
-.hm-rm b{font-size:calc(min(3.6vw,26px) * var(--fs))}.hm-pan{height:auto;padding:24px 20px 28px;overflow:visible}.hm-tb{right:16px;top:26px}.hm-tb button{width:32px}.hm-tb span{display:none}
+.hm-rm b{font-size:calc(min(3.6vw,26px) * var(--fs) * var(--bk,1))}.hm-pan{height:auto;padding:24px 20px 28px;overflow:visible}.hm-tb{right:16px;top:26px}.hm-tb button{width:32px}.hm-tb span{display:none}
 html:not(#z1):not(#z2):not(#z3):not(#z4) body .hm-pan>h2.sec-h{right:20px;top:76px}}
 @media(min-width:1180px){.hm-pic{height:auto;min-height:var(--h)}.hm-pan{height:auto;min-height:var(--h);overflow:visible}.hm-sc{height:min(var(--h),calc((100vw * .528) * .98))}}
 @media(min-width:1180px){
@@ -116,3 +116,13 @@ html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body .hm-g.hm-r>h2.sec-h{font-
 html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body .hm-o h3,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body .hm-o h3 a{font-family:var(--ff),Pretendard Variable,Pretendard,sans-serif!important;font-weight:400!important;font-size:calc(clamp(21px,1.6vw,29px) * var(--ts))!important;letter-spacing:var(--ls)}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body .hm-o h3 a{font-size:1em!important}.hm-o{grid-template-columns:clamp(134px,10.6vw,206px) 1fr}
 .hm-sc>img{-webkit-mask-image:linear-gradient(90deg,#000 96%,transparent 99.6%);mask-image:linear-gradient(90deg,#000 96%,transparent 99.6%)}
 @media(max-width:640px){.hm-o{grid-template-columns:1fr}}
+/* ===== 위아래 여백 줄이기(2026-12-27 선생님 요청) — 그림 높이(--sh)에 화면을 맞추고 그림 위아래의 빈 하늘·땅은 잘라 냄, 오늘의 업무와 꼬리말 사이는 띄움 ===== */
+@media(min-width:1180px){.hm{--sh:min(var(--h),51.7vw);--ct:.03}.hm[data-s=b]{--ct:.005}.hm[data-s=c]{--ct:.06}.hm[data-s=e]{--ct:-.02}.hm[data-s=f]{--ct:.07}.hm-pic,.hm-pan{min-height:calc(var(--sh) * (.985 - var(--ct)))}.hm-sc{height:var(--sh);margin-bottom:calc(var(--sh) * -.015)}.hm-pan{padding-top:16px;padding-bottom:16px}.hm-o{padding:clamp(8px,calc(var(--sh) * .0165),22px) 0}}
+html:not(#z1):not(#z2):not(#z3):not(#z4) body main .hj-twork{margin-bottom:clamp(36px,3.4vw,60px)}
+@media(min-width:1180px) and (max-width:1699px){html:not(#z1):not(#z2):not(#z3):not(#z4) body .hj-hero .today-strip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}html:not(#z1):not(#z2):not(#z3):not(#z4) body .today-strip .ts-chip small{white-space:nowrap}}
+/* ===== 오늘의 교실 산책은 그림 속 왼쪽 팻말과 오른쪽 칸으로(2026-12-27 선생님 요청) — 아래 흰 띠는 글만 옮겨 주고 화면에서 숨김 ===== */
+html:not(#z1):not(#z2):not(#z3):not(#z4) body .hj-hero.hj-hero{position:absolute!important;width:1px;height:1px;padding:0!important;margin:0!important;overflow:hidden;clip-path:inset(50%)}
+.hm-tq{margin:clamp(4px,1vh,14px) 0 clamp(10px,2vh,26px);font-size:clamp(22px,1.9vw,34px);line-height:1.45;font-weight:650;color:#1B2434;text-wrap:balance}.hm-tq .hm-by{font-size:.6em;white-space:nowrap}
+.hm .hm-td p a{white-space:normal;font-weight:600;color:#1B2434}.hm .hm-td .hm-by{font-size:.86em;margin-left:.5em}
+.hm-rm:not(.hm-yd){z-index:1}
+@media(max-width:1179px){.hm-sc{width:min(106vw,860px);translate:0}.hm-rm b{font-size:calc(min(3.3vw,25px) * var(--fs) * var(--bk,1))}}

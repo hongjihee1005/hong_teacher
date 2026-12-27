@@ -5,7 +5,7 @@
  let svg='';
  function draw(){const v=t.value.trim();S.t=t.value;S.cap=c.value;S.ec=(document.querySelector('[name=ec]:checked')||{}).value||'M';store(K,S);
   const box=$('#qOut'),m=$('#qMsg');document.querySelectorAll('.qneed').forEach(b=>b.disabled=!v);
-  if(!v){box.innerHTML='<div class="lt-msg">위 칸에 주소나 글을 적으면 바로 QR 코드가 나와요.</div>';svg='';return}
+  if(!v){box.innerHTML='<p class="wk-e">왼쪽에 주소나 글을 적으면<br>여기에 바로 나와요.</p>';svg='';return}
   try{svg=qrSvg(v,S.ec);box.innerHTML=`<div class="lt-qrbox">${svg}</div>${c.value.trim()?`<div class="lt-cap">${esc(c.value.trim())}</div>`:''}`;
    m.textContent=/^https?:\/\//i.test(v)?'휴대폰 카메라로 비추면 이 주소가 열려요.':'휴대폰 카메라로 비추면 이 글이 보여요.';m.className='lt-msg'}
   catch(e){svg='';box.innerHTML='';m.textContent='글이 너무 길어요. 줄이거나 \'인터넷 주소 줄이기\'로 짧게 만든 뒤 넣어 보세요.';m.className='lt-msg bad'}}

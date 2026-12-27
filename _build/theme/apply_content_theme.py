@@ -121,7 +121,8 @@ def apply(f):
     i = s.find('</head>'); s = s[:i] + blk + s[i:]
     s = re.sub(r'<!--hj-cicons-->.*?<!--/hj-cicons-->', '', s, flags=re.S)
     j = s.rfind('</body>')
-    if j > 0: s = s[:j] + JBLOCK + s[j:]
+    tj = '<script>' + (pathlib.Path(__file__).with_name('tools.js')).read_text(encoding='utf-8') + '</script><!--/hj-cicons-->' if f.resolve().relative_to(ROOT).as_posix().startswith(TOOLS[:7] + ('project/stamp/',)) else ''   # '다른 도구'
+    if j > 0: s = s[:j] + (JBLOCK.replace('<!--/hj-cicons-->', tj) if tj else JBLOCK) + s[j:]
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 

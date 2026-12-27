@@ -51,10 +51,12 @@ h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
 .opt .d{font-size:14px;color:var(--muted)}
 .opt .em{font-size:22px;line-height:1}
 .opt .sw{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.1)}
-.type-opts{grid-template-columns:1fr}
-.type-opts .opt{flex-direction:row;align-items:center;gap:14px;padding:16px}
-.type-opts .num{width:36px;height:36px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-weight:700;flex:none;font-size:16px}
-.type-opts .opt.sel .num{background:var(--red);color:#fff}
+.type-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
+.type-opts .opt{align-items:flex-start;gap:11px;padding:0;border:0;background:none;box-shadow:none}
+.type-opts .smp{width:min(100%,150px);height:auto;padding:14px;box-sizing:border-box;border-radius:12px;background:var(--red-soft);fill:#C63B2C;font-weight:900;text-anchor:middle}
+.type-opts .d{display:block;margin-top:3px}
+.type-opts ~ .nav{display:none}
+@media (max-width:640px){.type-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .type-opts .t{font-size:17px}
 .type-opts .d{font-size:14px}
 input[type=text]{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
@@ -443,6 +445,13 @@ const BG_STEP = {id:'bg', kind:'choice', title:'배경은 어떻게 할까요?',
 ]};
 
 /* ---------- 상태 ---------- */
+const SAMPLE = {   // 고르는 화면의 견본(직접 그린 그림)
+  name:'<rect x="14" y="14" width="92" height="92" rx="10" fill="none" stroke="#C63B2C" stroke-width="6"/><text x="60" y="56" font-size="36">김하</text><text x="60" y="94" font-size="36">늘인</text>',
+  calli:'<text x="60" y="58" font-size="34" transform="rotate(-6 60 60)">참</text><text x="60" y="94" font-size="27" transform="rotate(-6 60 60)">잘했어요</text><path d="M20 106q40-10 82-4" fill="none" stroke="#C63B2C" stroke-width="4" stroke-linecap="round"/>',
+  char:'<circle cx="36" cy="28" r="12"/><circle cx="84" cy="28" r="12"/><circle cx="60" cy="50" r="33"/><g fill="#fff"><circle cx="48" cy="47" r="4.5"/><circle cx="72" cy="47" r="4.5"/><ellipse cx="60" cy="60" rx="9" ry="6"/></g><text x="60" y="109" font-size="22">최고예요</text>',
+  class:'<circle cx="60" cy="60" r="50" fill="none" stroke="#C63B2C" stroke-width="5"/><circle cx="60" cy="60" r="28" fill="none" stroke="#C63B2C" stroke-width="3"/><text x="60" y="72" font-size="32">반</text><path id="smA" d="M24 60a36 36 0 0 1 72 0" fill="none"/><text font-size="15"><textPath href="#smA" startOffset="50%">하늘초 3학년</textPath></text>',
+  check:'<rect x="10" y="26" width="100" height="68" rx="8" fill="none" stroke="#C63B2C" stroke-width="5"/><text x="60" y="56" font-size="17.5">검사했어요</text><path d="M18 66h84" stroke="#C63B2C" stroke-width="3"/><text x="60" y="86" font-size="17">3월 14일</text>',
+  photo:'<circle cx="60" cy="60" r="50" fill="none" stroke="#C63B2C" stroke-width="5"/><path d="M22 84l22-28 14 16 14-20 26 32a46 46 0 0 1-76 0z"/><circle cx="46" cy="40" r="8"/>'};
 const state = {type:null, i:0, done:false, ans:{}};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1153,7 +1162,7 @@ function render(){
   h += `<h2>${esc(s.title)}</h2>${s.help || s.privacy ? `<p class="help">${esc(s.help || '')}${s.privacy ? `<span class="privacy">🔒 ${esc(PRIVACY)}</span>` : ''}</p>` : '<div style="height:12px"></div>'}`;
 
   if (s.kind === 'type'){
-    h += `<div class="opts type-opts">${s.options.map((o, k) => `<button class="opt ${state.type === o.v ? 'sel' : ''}" data-v="${o.v}"><span class="num">${k + 1}</span><span><span class="t">${esc(o.label)}</span><span class="d">${esc(o.d)}</span></span></button>`).join('')}</div>`;
+    h += `<div class="opts type-opts">${s.options.map((o, k) => `<button class="opt ${state.type === o.v ? 'sel' : ''}" data-v="${o.v}"><svg class="smp" viewBox="0 0 120 120" aria-hidden="true">${SAMPLE[o.v] || ""}</svg><span><span class="t">${esc(o.label)}</span><span class="d">${esc(o.d)}</span></span></button>`).join('')}</div>`;
   } else if (s.kind === 'size'){
     const k = sizeKind(), num = (id, lab) => `<label class="sz-in"><span>${lab}</span><input type="number" inputmode="decimal" min="5" max="100" step="0.5" id="${id}" value="${esc(state.ans[id] || '')}"><b>mm</b></label>`;
     h = h.replace(/<p class="help">[\s\S]*?<\/p>|<div style="height:12px"><\/div>/, '');
@@ -1186,7 +1195,7 @@ function render(){
   main.innerHTML = h;
 
   main.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
-    if (s.kind === 'type'){ if (state.type !== b.dataset.v) setType(b.dataset.v); }
+    if (s.kind === 'type'){ if (state.type !== b.dataset.v) setType(b.dataset.v); state.i = 1; render(); return; }
     else { if (s.id === 'phrase' && state.ans.phrase !== b.dataset.v) state.ans.breaks = []; state.ans[s.id] = b.dataset.v; }
     render();
     const o = chosen(s.id); if (o && o.custom) $('#txt')?.focus();
