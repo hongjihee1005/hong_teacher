@@ -52,7 +52,7 @@ def escape(s):
         li = ''; tm = next((re.search(r'제한 (\d+)분', v[1])[1] for v in rooms.values() if '제한' in v[1]), '40')
         for i, (u, v) in enumerate(rooms.items(), 1):
             mt = v[1].split(' · ')[0]; st = re.split(r'(?<=[.!?])\s', v[2].split(' · 추천')[0]); nm = re.sub(r' 탈출$', '', v[0])
-            li += f'<li><a href="{u}"><img src="door/{re.sub(r"(-3d)?.html", "", u)}.webp" width="480" height="640" alt="" loading="lazy" decoding="async"><b>{nm}</b><span>{mt}</span><small>{st[0] if len(st[0]) > 24 or len(st) < 2 else st[0] + ' ' + st[1]}</small></a></li>'
+            li += f'<li><a href="{u}"><img src="door/{re.sub(r"(-3d)?.html", "", u)}.webp" width="480" height="640" alt="" loading="lazy" decoding="async"><b>{nm}</b><span>{mt}</span><small>{st[0] if len(st[0]) > 24 or len(st) < 2 else " ".join(st[:2])}</small></a></li>'
         b += f'<section class="ed" id="r-{k}" hidden><h3>{t}</h3><p class="ed-n">방 안에서 단서를 찾아 자물쇠를 풀어요. 한 방에 {tm}분까지 걸려요.</p><ul>{li}</ul></section>'
     ex = f'<div class="sj-g"><p class="sj-m ed-t" role="group" aria-label="학년 고르기">{tabs}</p></div>'
     n = f'<p class="ed-n hj-tonly">선생님용 {bd}</p>' if bd else ''
@@ -80,6 +80,25 @@ def screen(s):
     li = ''.join(f'<li><a class="pg-a" href="{u}"><img src="../img/home/t-{k}.webp" width="600" height="440" alt=""><b>{C[u][0]}</b><small>{D.get(u, "")}</small></a></li>' for u, k in LT if u in C)
     return page('../', '#2B4A7C', head('화면 도구', '교실 도구', '../tools/index.html', '<p class="sj-vd"></p>') + f'<div class="pg"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
                 "<script>document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('.hj-hero .hj-vid');if(v)document.querySelector('.sj-vd').append(v)})</script>")
+CR = [('1학기', [('m3', 'bagcard'), ('m4', 'sprout'), ('m5', 'carnation'), ('m6', 'mobile'), ('m7', 'melon')]), ('2학기', [('m9', 'applebasket'), ('m10', 'mooncard'), ('m11', 'hedgehog'), ('m12', 'ornament'), ('m1', 'bokpouch')])]
+def craft(s):
+    """계절·행사 만들기: 달마다 도안을 오려 낸 종이 작품 하나씩을 빨랫줄 두 줄(1학기·2학기)에. 달 이름과 작품은 원래 카드에서. 그림 craft/img/(오리는 법 _build/craft/cut/)"""
+    C = cards(s); b = ''
+    for t, L in CR:
+        li = ''
+        for k, w in L:
+            v = C.get(k + '.html')
+            if not v: continue
+            m, n = v[0].split(' ', 1)
+            li += f'<li data-m="{k[1:]}"><a href="{k}.html"><span class="mk-i"><img src="img/{w}.webp" alt=""></span><b>{m}</b><span>{n}</span><small>{re.sub(r", 1~6학년$", "", v[2])}</small></a></li>'
+        b += f'<section class="mk-r"><h3>{t}</h3><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 80 100 0"/></svg><ul>{li}</ul></section>'
+    g = ''.join(f'<a href="learn.html#g{i}" aria-label="교과 학습 도안 {i}학년">{i}</a>' for i in range(1, 7))
+    sn = ''.join(f'<a href="jeolgi.html#s-{k}">{n}</a>' for k, n in (('spring', '봄'), ('summer', '여름'), ('autumn', '가을'), ('winter', '겨울')))
+    def fan(L): return '<span class="mk-f">' + ''.join(f'<img src="{x}" alt="" loading="lazy">' for x in L) + '</span>'
+    e = (f'<li><a class="mk-a" href="jeolgi.html">{fan(["jeolgi/j23/g3_thumb.jpg", "jeolgi/j01/g3_thumb.jpg", "jeolgi/j07/g3_thumb.jpg"])}<b>24절기 색칠 도안</b><small>절기마다 우리 풍속을 민화 그림으로</small></a><p class="pg-l pg-w">{sn}</p></li>'
+         f'<li><a class="mk-a" href="learn.html">{fan(["learn/l12/thumb.jpg", "learn/l02/thumb.jpg", "learn/l05/thumb.jpg"])}<b>교과 학습 도안</b><small>만들면서 배우는 여러 교과 도안 458가지</small></a><p class="pg-l">{g}<span>학년</span></p></li>')
+    js = "<script>(function(){var m=new Date().getMonth()+1;m={2:1,8:9}[m]||m;var e=document.querySelector('.mk-r li[data-m=\"'+m+'\"]');if(e){e.className='on';e.querySelector('b').insertAdjacentHTML('beforeend',' <i>이번 달</i>')}})()</script>"
+    return page('../', '#22375C', '<div class="mk">' + head('계절·행사 만들기', '교실 도구', '../tools/index.html') + f'<p class="lf-n">달을 고르면 그달의 작품이 1~6학년 도안으로 나와요. 여기 걸린 작품은 모두 1학년 도안을 오린 것이에요.</p>{b}</div><ul class="mk-e">{e}</ul>', js)
 def leaf(rel, s):
     """맨 아래 메뉴 쪽(영상 메뉴, 초등사회 활동 목록, 초등역사, 유튜브, 저작권, '아직 준비 중')에 같은 머리 — 본문은 그대로, 모양은 subj.css 끝 묶음"""
     up = '../' * rel.count('/'); h = re.sub(r'<.*?>', '', re.search(r'<h1[ >].*?</h1>', s, re.S)[0]).strip(); h = re.sub(r'^\W+', '', h)
