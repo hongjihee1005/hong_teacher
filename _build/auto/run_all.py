@@ -43,6 +43,8 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
      [('grade3/social/_build', ['build.py'])]),
     ('사회 4학년', ('grade4/social/_build/', 'grade5/social/_build/props.js', 'grade6/social/_build/props.js', 'grade3/social/_build/', '_build/changche/art/', '_build/subjbook/props'), ['grade4/social/sem2/*.html'],
      [('grade4/social/_build', ['build.py']), ('grade4/social/_build', ['index_build.py'])]),
+    ('사회 우리 지역 고르기', ('grade3/social/_build/', 'grade4/social/_build/'), ['grade3/social/region/index.html', 'grade4/social/region/index.html'],
+     [('grade4/social/_build', ['region_menu.py'])]),
     ('사회 5학년', ('grade5/social/_build/', 'grade4/social/_build/', 'grade6/social/_build/props.js', 'grade3/social/_build/props', '_build/changche/art/', '_build/subjbook/props'), ['grade5/social/sem2/*.html'],
      [('grade5/social/_build', ['build.py']), ('grade5/social/_build', ['index_build.py'])]),
     ('사회 6학년', ('grade6/social/_build/', 'grade4/social/_build/', 'grade5/social/_build/props.js', 'grade3/social/_build/props', '_build/changche/art/', '_build/subjbook/props'), ['grade6/social/sem1/*.html', 'grade6/social/sem2/*.html'],
