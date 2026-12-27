@@ -7,6 +7,7 @@
 - 덮개를 입힌 수업 자료: apply_content_theme.py가 js('c')를 덮개 스크립트 끝에 붙임
 - 메뉴 쪽: theme.css의 .hj-mark에 그림이 글자로 들어 있음(그림을 바꾸면 그 줄도 바꿀 것)
 - 모든 쪽: 로고를 지우거나 숨기면 되돌리는 keep.js를 <!--hj-keep--> 조각으로 넣음
+- 가로로 긴 화면용 가운데 무대: <!--hj-wide--> 조각(_build/wide/wide.js)을 활동 화면(WIDE_IN)의 <body> 바로 뒤에
 - 자체 디자인 쪽: 이 파일이 <!--hj-logo--> 조각을 </body> 앞에 넣음(자동 보완 run_all.py가 돌림)
 """
 import base64, pathlib, re, sys
@@ -32,8 +33,17 @@ def target(f, s):
     if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s or 'id="hj-ctheme"' in s: return False
     if ('WebGLRenderer' in s or 'HJRenderer' in s) and not rel.startswith(('common/music/', 'common/listen/')): return False   # 3D 쪽은 로고가 3D 그림 안에 이미 있음(_build/mark3d)
     return '</body>' in s
+# 가로로 긴 화면에서 활동 화면을 가운데 1760px 무대로 모음(2026-12-27 선생님: '양 끝으로 붙으니 한눈에 보기 힘들다' — 그림이 가득한 메뉴는 그대로). 원본 _build/wide/wide.js
+WIDE = '<!--hj-wide--><script>' + (ROOT / '_build/wide/wide.js').read_text(encoding='utf-8').strip() + '</script><!--/hj-wide-->'
+WIDE_IN = tuple(f'common/{x}/' for x in 'arith hanja words dictation music listen typing study'.split()) + tuple(f'project/{x}/' for x in 'daily thinking mathpeople mathplay coding estimate lifemath quizshow mathboard magic mathtools mathart classgraph mathdict creative mathgame global gced-books reading bookroom detective'.split()) + ('break/', 'special/baduk/', 'special/chess/m', 'special/cube/', 'thinking/', 'grade1/math/', 'grade2/math/')
+def wide(f, s):
+    rel = f.relative_to(ROOT).as_posix()
+    if not rel.startswith(WIDE_IN) or 'http-equiv="refresh"' in s or 'id="hj-theme"' in s or 'id="hj-ctheme"' in s: return False
+    return f.name != 'index.html' or rel.startswith(('project/reading/', 'project/bookroom/', 'project/detective/'))
 def apply(f):
     s = f.read_text(encoding='utf-8'); o = s
+    s = re.sub(r'<!--hj-wide-->.*?<!--/hj-wide-->', '', s, flags=re.S)
+    if wide(f, s): s = re.sub(r'<body[^>]*>', lambda m: m[0] + WIDE, s, count=1)
     s = re.sub(r'<!--hj-logo-->.*?<!--/hj-logo-->', '', s, flags=re.S)
     if target(f, s):
         j = s.rfind('</body>'); s = s[:j] + f'<!--hj-logo--><script>{js("s")}\n{FOOT}</script><!--/hj-logo-->' + s[j:]

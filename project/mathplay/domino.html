@@ -194,7 +194,30 @@ svg text{font-family:pF,sans-serif;font-weight:900;letter-spacing:-.03em}main{fl
 #cpSheet{display:none}
 @page{size:A4;margin:12mm}
 @media print{html.cp-printing,html.cp-printing body{height:auto!important;min-height:0!important;overflow:visible!important;display:block!important;background:#fff!important}html.cp-printing body>*:not(#cpSheet){display:none!important}html.cp-printing #cpSheet{display:block;font-family:BK,sans-serif}#cpSheet .cp-pg{min-height:262mm;break-after:page;break-inside:avoid}#cpSheet .cp-pg:last-child{break-after:auto}#cpSheet .bg-pg{justify-content:space-around}}
-</style></head><body data-v="play">
+</style></head><body data-v="play"><!--hj-wide--><script>/* 가로로 긴 화면에서 활동 화면을 가운데 무대(1760px)로 모음 — 만든 사람: 초등교사 홍지희. 원본 _build/wide/ */
+(function () {
+  var W = 1760, MIN = 1960, D = document, on = 0;
+  function rules(L) { for (var i = 0; i < L.length; i++) { var r = L[i], s = r.style; if (r.cssRules) try { rules(r.cssRules) } catch (e) {}
+    if (!s || !/[\d.]vw/.test(s.cssText)) continue;
+    for (var n = [], j = 0; j < s.length; j++) n.push(s[j]);
+    n.forEach(function (k) { var v = s.getPropertyValue(k); if (/[\d.]vw/.test(v) && v.indexOf('url(') < 0) s.setProperty(k, v.replace(/(\d*\.?\d+)vw\b/g, 'calc($1*var(--hjvw))'), s.getPropertyPriority(k)) }) } }
+  function go() { if (on || innerWidth < MIN) return; on = 1;
+    [].forEach.call(D.styleSheets, function (s) { try { rules(s.cssRules) } catch (e) {} });
+    var c = D.createElement('style'); c.id = 'hj-wide'; c.textContent = ':root{--hjvw:1vw}#hj-side{display:none}#hj-side i{left:0;z-index:-1;pointer-events:none}@media screen and (min-width:' + MIN + 'px){:root{--hjvw:' + W / 100 + 'px}html body{width:' + W + 'px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}#hj-side{display:block!important}}'; D.head.appendChild(c); }
+  /* 폭을 꽉 채우는 줄(위 막대·바닥 줄)의 바탕색은 화면 끝까지: 맨 뒤에 양옆 띠를 깖 */
+  var box, was = '', t = 0;
+  function side() { t = 0; if (!on || innerWidth < MIN) return; var b = D.body, h = '', X = getComputedStyle(b).position === 'static' ? 0 : -b.getBoundingClientRect().left, Y = X ? -b.getBoundingClientRect().top : pageYOffset;
+    D.querySelectorAll('body>*,main>*,main>*>*,main>*>*>*').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width < W - 4 || r.width > W + 4 || !r.height) return; var c = getComputedStyle(e), g = c.backgroundImage, k = c.backgroundColor, p = c.position, f = p === 'sticky' || p === 'fixed';
+      if (c.visibility === 'hidden' || c.opacity < .5) return;
+      if (g !== 'none' && (!/^linear-gradient\([^]*\)$/.test(g) || /\), *(linear|radial|repeating|url)/.test(g) || c.backgroundSize !== 'auto')) g = 'none';
+      if (g === 'none' && /, 0\)$|transparent/.test(k)) return;
+      h += '<i style="position:' + (f ? 'fixed' : 'absolute') + ';top:' + Math.round(f ? r.top : r.top + Y) + 'px;left:' + (f ? 0 : X) + 'px;width:' + D.documentElement.clientWidth + 'px;height:' + Math.ceil(r.height) + 'px;background:' + (g === 'none' ? '' : g.replace(/"/g, "'") + ',') + k + '"></i>' });
+    if (h === was) return; was = h; if (!box) { box = D.createElement('div'); box.id = 'hj-side'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box) } box.innerHTML = h }
+  function later() { if (on && !t) t = setTimeout(side, 80) }
+  function all() { go(); later() }
+  go(); D.addEventListener('DOMContentLoaded', function () { all(); if (on) new MutationObserver(function (L) { for (var i = 0; i < L.length; i++) if (!box || !box.contains(L[i].target)) return later() }).observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-v', 'data-k', 'data-p', 'data-s'] }) });
+  addEventListener('load', all); addEventListener('resize', all);
+})();</script><!--/hj-wide-->
 <main>
 <header class="tb"><div><a href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>처음</a><h1>도미노</h1></div><div id="lv" role="group" aria-label="단계"></div><div class="rr"><span id="de"></span><details class="bk-pop bk-how"><summary aria-label="이렇게 해요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6v.1"/></svg></summary><div><p><b>이렇게 해요</b> 추천 2~6학년, 2~4명</p><ul><li>종이를 누르면 크게 보고 인쇄할 수 있어요. 화면에서 바로 해도 돼요.</li><li>깜빡이는 끝과 짝이 되는 조각을 골라 이어요.</li><li>열두 조각을 다 이으면 처음과 끝도 짝이 돼요.</li></ul><p><b>수업에서</b></p><ul><li>다 이은 도미노를 사진으로 찍어 모둠끼리 견주기</li><li>도형 도미노 뒤에 그 도형의 특징을 한 가지씩 써 보기</li></ul></div></details><button type="button" id="bkFull" aria-label="전체 화면"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header><div class="mt"><div class="pr"><button type="button" id="pp" class="pp" data-pr aria-label="인쇄할 종이 크게 보기"></button><svg id="sc" viewBox="-170 -100 310 200" aria-hidden="true"></svg><button type="button" class="pb" data-pr>인쇄하기</button></div><section id="gm" class="gm"></section></div><div class="wd"><div id="op"></div><div id="tn" aria-live="polite"></div></div><div id="bg" hidden></div><div id="en" hidden></div>
 </main>

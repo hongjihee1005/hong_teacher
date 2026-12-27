@@ -125,7 +125,30 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){.ov,.df,.run .bsh{animation:none!important}}
 @media (max-width:899px),(max-aspect-ratio:1/1){.tb{flex-wrap:wrap;padding-bottom:0}.tb #lv{order:5;flex:1 0 100%;justify-content:center}.ct{flex-wrap:wrap;gap:10px 20px;padding:8px 12px}.re{justify-content:center}.re p{flex:1 0 100%;order:3}#en{inset:95px 0 0;justify-content:flex-start}#en ol{display:flex;flex-direction:column}#en li{grid-template-columns:1.2em minmax(0,1fr) auto auto;gap:8px;font-size:15.500px}.pm{flex:1 0 100%;justify-content:center}#sv{min-height:200px}.fl{padding:0 10px}}
 @media (max-width:899px) and (max-height:820px){.tw{padding-top:50px}.pm button{height:48px}}
-</style></head><body data-v="play">
+</style></head><body data-v="play"><!--hj-wide--><script>/* 가로로 긴 화면에서 활동 화면을 가운데 무대(1760px)로 모음 — 만든 사람: 초등교사 홍지희. 원본 _build/wide/ */
+(function () {
+  var W = 1760, MIN = 1960, D = document, on = 0;
+  function rules(L) { for (var i = 0; i < L.length; i++) { var r = L[i], s = r.style; if (r.cssRules) try { rules(r.cssRules) } catch (e) {}
+    if (!s || !/[\d.]vw/.test(s.cssText)) continue;
+    for (var n = [], j = 0; j < s.length; j++) n.push(s[j]);
+    n.forEach(function (k) { var v = s.getPropertyValue(k); if (/[\d.]vw/.test(v) && v.indexOf('url(') < 0) s.setProperty(k, v.replace(/(\d*\.?\d+)vw\b/g, 'calc($1*var(--hjvw))'), s.getPropertyPriority(k)) }) } }
+  function go() { if (on || innerWidth < MIN) return; on = 1;
+    [].forEach.call(D.styleSheets, function (s) { try { rules(s.cssRules) } catch (e) {} });
+    var c = D.createElement('style'); c.id = 'hj-wide'; c.textContent = ':root{--hjvw:1vw}#hj-side{display:none}#hj-side i{left:0;z-index:-1;pointer-events:none}@media screen and (min-width:' + MIN + 'px){:root{--hjvw:' + W / 100 + 'px}html body{width:' + W + 'px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}#hj-side{display:block!important}}'; D.head.appendChild(c); }
+  /* 폭을 꽉 채우는 줄(위 막대·바닥 줄)의 바탕색은 화면 끝까지: 맨 뒤에 양옆 띠를 깖 */
+  var box, was = '', t = 0;
+  function side() { t = 0; if (!on || innerWidth < MIN) return; var b = D.body, h = '', X = getComputedStyle(b).position === 'static' ? 0 : -b.getBoundingClientRect().left, Y = X ? -b.getBoundingClientRect().top : pageYOffset;
+    D.querySelectorAll('body>*,main>*,main>*>*,main>*>*>*').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width < W - 4 || r.width > W + 4 || !r.height) return; var c = getComputedStyle(e), g = c.backgroundImage, k = c.backgroundColor, p = c.position, f = p === 'sticky' || p === 'fixed';
+      if (c.visibility === 'hidden' || c.opacity < .5) return;
+      if (g !== 'none' && (!/^linear-gradient\([^]*\)$/.test(g) || /\), *(linear|radial|repeating|url)/.test(g) || c.backgroundSize !== 'auto')) g = 'none';
+      if (g === 'none' && /, 0\)$|transparent/.test(k)) return;
+      h += '<i style="position:' + (f ? 'fixed' : 'absolute') + ';top:' + Math.round(f ? r.top : r.top + Y) + 'px;left:' + (f ? 0 : X) + 'px;width:' + D.documentElement.clientWidth + 'px;height:' + Math.ceil(r.height) + 'px;background:' + (g === 'none' ? '' : g.replace(/"/g, "'") + ',') + k + '"></i>' });
+    if (h === was) return; was = h; if (!box) { box = D.createElement('div'); box.id = 'hj-side'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box) } box.innerHTML = h }
+  function later() { if (on && !t) t = setTimeout(side, 80) }
+  function all() { go(); later() }
+  go(); D.addEventListener('DOMContentLoaded', function () { all(); if (on) new MutationObserver(function (L) { for (var i = 0; i < L.length; i++) if (!box || !box.contains(L[i].target)) return later() }).observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-v', 'data-k', 'data-p', 'data-s'] }) });
+  addEventListener('load', all); addEventListener('resize', all);
+})();</script><!--/hj-wide-->
 <main>
 <h1 class="bk-sr">길이 어림</h1><header class="tb"><div><a href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>처음</a></div><div id="lv" role="group" aria-label="단계"></div><div class="rr"><span class="sc0"><span id="kk"></span><b id="ss"></b></span><details class="bk-pop"><summary>장소</summary><div id="pc"></div></details><details class="bk-pop bk-how"><summary aria-label="이렇게 해요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6v.1"/></svg></summary><div><p><b>이렇게 해요</b> 추천 2~4학년</p><ul><li>줄자를 끌어당겨 어림한 만큼 맞추고 ‘이걸로 할게요’를 눌러요. 화살표 키로도 움직여요.</li><li>실제와 5% 안으로 가까우면 별 셋, 15% 안이면 둘, 30% 안이면 하나예요.</li></ul><p><b>수업에서</b></p><ul><li>교실 물건이 클립 몇 개만큼인지 어림하고 재어 보기</li></ul></div></details><button type="button" id="bkFull" aria-label="전체 화면"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
 <section class="sc"><h2 id="qq" aria-live="polite"></h2><svg id="sv" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="qq"></svg><div id="hc" aria-hidden="true"></div></section>

@@ -166,7 +166,30 @@ body{background:#fff;height:100dvh;min-height:0;overflow:hidden}.bk-top{border-b
 @media (max-width:1100px){#tyNow{max-width:24vw;overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:760px){#tyNow,.on-play#tyNow{display:none!important}.pk-t{min-width:560px;border-spacing:6px}.pk-t tbody th{width:3em}}
 @media screen and (min-width:1900px){[data-v=pick] .bk-top,#pick{padding-left:max(60px,calc(50vw - 900px));padding-right:max(60px,calc(50vw - 900px))}}
-</style></head><body data-v="pick" data-p="game">
+</style></head><body data-v="pick" data-p="game"><!--hj-wide--><script>/* 가로로 긴 화면에서 활동 화면을 가운데 무대(1760px)로 모음 — 만든 사람: 초등교사 홍지희. 원본 _build/wide/ */
+(function () {
+  var W = 1760, MIN = 1960, D = document, on = 0;
+  function rules(L) { for (var i = 0; i < L.length; i++) { var r = L[i], s = r.style; if (r.cssRules) try { rules(r.cssRules) } catch (e) {}
+    if (!s || !/[\d.]vw/.test(s.cssText)) continue;
+    for (var n = [], j = 0; j < s.length; j++) n.push(s[j]);
+    n.forEach(function (k) { var v = s.getPropertyValue(k); if (/[\d.]vw/.test(v) && v.indexOf('url(') < 0) s.setProperty(k, v.replace(/(\d*\.?\d+)vw\b/g, 'calc($1*var(--hjvw))'), s.getPropertyPriority(k)) }) } }
+  function go() { if (on || innerWidth < MIN) return; on = 1;
+    [].forEach.call(D.styleSheets, function (s) { try { rules(s.cssRules) } catch (e) {} });
+    var c = D.createElement('style'); c.id = 'hj-wide'; c.textContent = ':root{--hjvw:1vw}#hj-side{display:none}#hj-side i{left:0;z-index:-1;pointer-events:none}@media screen and (min-width:' + MIN + 'px){:root{--hjvw:' + W / 100 + 'px}html body{width:' + W + 'px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}#hj-side{display:block!important}}'; D.head.appendChild(c); }
+  /* 폭을 꽉 채우는 줄(위 막대·바닥 줄)의 바탕색은 화면 끝까지: 맨 뒤에 양옆 띠를 깖 */
+  var box, was = '', t = 0;
+  function side() { t = 0; if (!on || innerWidth < MIN) return; var b = D.body, h = '', X = getComputedStyle(b).position === 'static' ? 0 : -b.getBoundingClientRect().left, Y = X ? -b.getBoundingClientRect().top : pageYOffset;
+    D.querySelectorAll('body>*,main>*,main>*>*,main>*>*>*').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width < W - 4 || r.width > W + 4 || !r.height) return; var c = getComputedStyle(e), g = c.backgroundImage, k = c.backgroundColor, p = c.position, f = p === 'sticky' || p === 'fixed';
+      if (c.visibility === 'hidden' || c.opacity < .5) return;
+      if (g !== 'none' && (!/^linear-gradient\([^]*\)$/.test(g) || /\), *(linear|radial|repeating|url)/.test(g) || c.backgroundSize !== 'auto')) g = 'none';
+      if (g === 'none' && /, 0\)$|transparent/.test(k)) return;
+      h += '<i style="position:' + (f ? 'fixed' : 'absolute') + ';top:' + Math.round(f ? r.top : r.top + Y) + 'px;left:' + (f ? 0 : X) + 'px;width:' + D.documentElement.clientWidth + 'px;height:' + Math.ceil(r.height) + 'px;background:' + (g === 'none' ? '' : g.replace(/"/g, "'") + ',') + k + '"></i>' });
+    if (h === was) return; was = h; if (!box) { box = D.createElement('div'); box.id = 'hj-side'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box) } box.innerHTML = h }
+  function later() { if (on && !t) t = setTimeout(side, 80) }
+  function all() { go(); later() }
+  go(); D.addEventListener('DOMContentLoaded', function () { all(); if (on) new MutationObserver(function (L) { for (var i = 0; i < L.length; i++) if (!box || !box.contains(L[i].target)) return later() }).observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-v', 'data-k', 'data-p', 'data-s'] }) });
+  addEventListener('load', all); addEventListener('resize', all);
+})();</script><!--/hj-wide-->
 <header class="bk-top"><a href="index.html" aria-label="타자 연습 메뉴로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="bk-hide">타자 연습</span></a><i aria-hidden="true"></i><details class="bk-pop bk-sw"><summary>낙하산 선물<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><a href="ko.html">한글 타자</a><a href="en.html">영어 타자</a><a href="game.html" aria-current="page">낙하산 선물</a></div></details><span class="bk-sp"></span><div class="st on-play"><span>점수<b id="gmScore">0</b></span><span>단계<b id="gmLevel">1</b></span><span id="gmLife" role="img"></span></div><button type="button" class="on-play" id="gmPause" data-a="pause" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><span class="bk-hide">멈춤</span></button><button type="button" class="on-play" id="tyKbT" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M7.5 14h9"/></svg><span class="bk-hide">글자판</span></button><details class="bk-pop rt bk-how"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6v.1"/></svg><span class="bk-hide">바른 자세</span></summary><div><ol><li>허리를 펴고 앉아요. 화면은 눈에서 40cm쯤 떨어지게 둬요.</li><li>집게손가락을 <b>F</b>와 <b>J</b>에 올려요. 작은 돌기가 있어 손으로 찾을 수 있어요.</li><li>글자판을 내려다보지 말고 화면을 봐요. 색이 같은 손가락으로 눌러요.</li><li>빠르기보다 <b>정확하게</b>가 먼저예요.</li></ol></div></details><button type="button" id="bkFull"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="bk-hide">전체 화면</span></button></header>
 <main>
 <section id="pick" class="gp"><div><h1>낙하산 선물</h1><p>선물에 적힌 낱말을 똑같이 치고 Enter나 띄어쓰기를 누르면 선물을 받아요. 땅에 닿기 전에 받아요.</p>

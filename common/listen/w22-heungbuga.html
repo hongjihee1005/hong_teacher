@@ -295,7 +295,30 @@ main{flex:1;min-height:0;overflow:hidden}
 @media (min-width:1700px){:root{--nh:138px}#nP,#nN{height:70px;font-size:23px}#nP{width:70px}#nv .ng{font-size:18.5px;height:32px}#nv .nt{height:80px}.bk-top a,.bk-top button,.bk-top summary{font-size:20px}}
 @media print{body{height:auto!important;overflow:visible!important;display:block!important}main{overflow:visible!important}}
 
-:root{--c:#17694D}</style></head><body data-v="les" data-k="0" class=show>
+:root{--c:#17694D}</style></head><body data-v="les" data-k="0" class=show><!--hj-wide--><script>/* 가로로 긴 화면에서 활동 화면을 가운데 무대(1760px)로 모음 — 만든 사람: 초등교사 홍지희. 원본 _build/wide/ */
+(function () {
+  var W = 1760, MIN = 1960, D = document, on = 0;
+  function rules(L) { for (var i = 0; i < L.length; i++) { var r = L[i], s = r.style; if (r.cssRules) try { rules(r.cssRules) } catch (e) {}
+    if (!s || !/[\d.]vw/.test(s.cssText)) continue;
+    for (var n = [], j = 0; j < s.length; j++) n.push(s[j]);
+    n.forEach(function (k) { var v = s.getPropertyValue(k); if (/[\d.]vw/.test(v) && v.indexOf('url(') < 0) s.setProperty(k, v.replace(/(\d*\.?\d+)vw\b/g, 'calc($1*var(--hjvw))'), s.getPropertyPriority(k)) }) } }
+  function go() { if (on || innerWidth < MIN) return; on = 1;
+    [].forEach.call(D.styleSheets, function (s) { try { rules(s.cssRules) } catch (e) {} });
+    var c = D.createElement('style'); c.id = 'hj-wide'; c.textContent = ':root{--hjvw:1vw}#hj-side{display:none}#hj-side i{left:0;z-index:-1;pointer-events:none}@media screen and (min-width:' + MIN + 'px){:root{--hjvw:' + W / 100 + 'px}html body{width:' + W + 'px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}#hj-side{display:block!important}}'; D.head.appendChild(c); }
+  /* 폭을 꽉 채우는 줄(위 막대·바닥 줄)의 바탕색은 화면 끝까지: 맨 뒤에 양옆 띠를 깖 */
+  var box, was = '', t = 0;
+  function side() { t = 0; if (!on || innerWidth < MIN) return; var b = D.body, h = '', X = getComputedStyle(b).position === 'static' ? 0 : -b.getBoundingClientRect().left, Y = X ? -b.getBoundingClientRect().top : pageYOffset;
+    D.querySelectorAll('body>*,main>*,main>*>*,main>*>*>*').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width < W - 4 || r.width > W + 4 || !r.height) return; var c = getComputedStyle(e), g = c.backgroundImage, k = c.backgroundColor, p = c.position, f = p === 'sticky' || p === 'fixed';
+      if (c.visibility === 'hidden' || c.opacity < .5) return;
+      if (g !== 'none' && (!/^linear-gradient\([^]*\)$/.test(g) || /\), *(linear|radial|repeating|url)/.test(g) || c.backgroundSize !== 'auto')) g = 'none';
+      if (g === 'none' && /, 0\)$|transparent/.test(k)) return;
+      h += '<i style="position:' + (f ? 'fixed' : 'absolute') + ';top:' + Math.round(f ? r.top : r.top + Y) + 'px;left:' + (f ? 0 : X) + 'px;width:' + D.documentElement.clientWidth + 'px;height:' + Math.ceil(r.height) + 'px;background:' + (g === 'none' ? '' : g.replace(/"/g, "'") + ',') + k + '"></i>' });
+    if (h === was) return; was = h; if (!box) { box = D.createElement('div'); box.id = 'hj-side'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box) } box.innerHTML = h }
+  function later() { if (on && !t) t = setTimeout(side, 80) }
+  function all() { go(); later() }
+  go(); D.addEventListener('DOMContentLoaded', function () { all(); if (on) new MutationObserver(function (L) { for (var i = 0; i < L.length; i++) if (!box || !box.contains(L[i].target)) return later() }).observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-v', 'data-k', 'data-p', 'data-s'] }) });
+  addEventListener('load', all); addEventListener('resize', all);
+})();</script><!--/hj-wide-->
 <header class="bk-top"><a href="index.html" aria-label="음악 감상실 메뉴로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="bk-hide">음악 감상실</span></a><i aria-hidden="true"></i><details class="bk-pop bk-sw mu-sw"><summary>판소리 「흥부가」<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><div class="g"><div style="--k:#6A44B5"><b>오페라</b><a href="w01-magic-flute.html">마술피리</a><a href="w02-hansel-gretel.html">헨젤과 그레텔</a><a href="w03-carmen.html">카르멘</a><a href="w04-barber-seville.html">세비야의 이발사</a><a href="w05-aida.html">아이다</a></div><div style="--k:#A0500C"><b>발레</b><a href="w06-nutcracker.html">호두까기 인형</a><a href="w07-swan-lake.html">백조의 호수</a><a href="w08-sleeping-beauty.html">잠자는 숲속의 미녀</a><a href="w09-coppelia.html">코펠리아</a><a href="w10-cinderella.html">신데렐라</a></div><div style="--k:#2358A0"><b>뮤지컬</b><a href="w11-sound-of-music.html">사운드 오브 뮤직</a><a href="w12-wizard-of-oz.html">오즈의 마법사</a><a href="w13-lion-king.html">라이온 킹</a><a href="w14-annie.html">애니</a><a href="w15-matilda.html">마틸다</a></div><div style="--k:#A82F4E"><b>이야기 관현악</b><a href="w16-peter-wolf.html">피터와 늑대</a><a href="w17-carnival-animals.html">동물의 사육제</a><a href="w18-sorcerers-apprentice.html">마법사의 제자</a><a href="w19-pictures-exhibition.html">전람회의 그림</a><a href="w20-peer-gynt.html">페르 귄트 모음곡</a></div><div style="--k:#17694D"><b>국악 공연</b><a href="w21-sugungga.html">수궁가</a><a href="w22-heungbuga.html" aria-current="page">흥부가</a><a href="w23-simcheongga.html">심청가</a><a href="w24-samulnori.html">사물놀이</a><a href="w25-bongsan-talchum.html">봉산탈춤</a></div></div></div></details><span class="bk-sp"></span><details class="bk-pop rt"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3"/><path d="M7 14h10v6H7z"/></svg><span class="bk-hide">활동지</span></summary><div><button type="button" data-act="sheet">활동지 보기</button><br><button type="button" id="muPrint">활동지 인쇄</button><br><button type="button" id="muPrintKey">정답 인쇄</button></div></details><button type="button" id="bkFull"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="bk-hide">전체 화면</span></button></header>
 <main>
 <div id="sc" aria-live="polite"></div>
