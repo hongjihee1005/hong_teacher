@@ -272,6 +272,9 @@ def put_gdir(s, rel):
         sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg)
         blk = {'project/index.html': pg.program, 'project/escape/index.html': pg.escape, 'tools/index.html': pg.tools, 'lesson-tools/index.html': pg.screen}.get(rel, pg.hub)(s)
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
+    if re.fullmatch(r'grade\d/\w+/([\w-]*videos/index|sem\d)\.html|common/social/(index|g\d)\.html|common/history/index\.html|youtube/index\.html|copyright\.html', rel):   # 맨 아래 메뉴 쪽
+        sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg); blk = pg.leaf(rel, s)
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if rel == 'index.html':
         blk = hm.block(gdir, s)
         return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', lambda m: blk + m[1], s, count=1)
