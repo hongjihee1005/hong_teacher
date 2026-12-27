@@ -1,6 +1,6 @@
 /* 2학년 2학기에서 더 쓰는 말 */
 function nc(n) { var L = []; [1000, 100].forEach(d => { if (n >= d) { L.push(sn(n - n % d)); n %= d } }); if (n || !L.length) L.push(sn(n)); return L }
-var WD = '일월화수목금토'.split(''), GU = (a, b) => sn(a) + ' ' + jo(sn(b), '은', '는') + ' ' + sn(a * b);
+var WD = '일월화수목금토'.split(''), GU = (a, b) => !b ? sn(a) + ' 곱하기 영은 영' : sn(a) + ' ' + jo(sn(b), '은', '는') + ' ' + sn(a * b);
 Object.assign(OB, { octo: '문어', flw: '꽃', clov: '클로버', dsk: '책상', rug: '양탄자', bnch: '긴 의자' });
 Object.assign(W, {
   /* 1 네 자리 수 */
