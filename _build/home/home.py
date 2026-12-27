@@ -29,7 +29,7 @@ def panel(g, gd):
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업" hidden><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # 두 쪽은 밝은 그림이 주인공이라 어두운 설정에서도 밝게
-PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수', '영어 소리'), '교육 프로그램': ('수학게임', '3D 체험관', '독서교육', '사고전략', '창체 자료실'), '선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('유튜브 영상', '3D 체험관', '초등역사'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '미로찾기', '판 놀이')}   # 처음 화면(전체)에 보이는 것 — 방을 누르면 그 방의 자료가 모두 나옴
+PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수', '영어 소리'), '선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('유튜브 영상', '3D 체험관', '초등역사')}   # 처음 화면(전체)에 보이는 것. 여기 없는 방은 자료가 모두 나옴(교육 프로그램은 2026-12-27 선생님 '홈에서 안 보이니까 찾기 힘들다' — 다시 줄이지 말 것), 줄인 방에는 '더 보기'. 방을 누르면 그 방의 자료가 모두 나옴
 RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '선생님 컴퓨터': 'tools', '온라인 배움터': 'online', '배움터': 'online', '교실 산책': 'today', '쉬는 시간': 'break', '업무': 'work', '오늘의 교실 산책': 'today'}
 SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
 def places(k):
@@ -70,8 +70,9 @@ def block(gdir, page):
         for lab, h in parts:
             q = re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"((?: target="_blank" rel="noopener")?)>.*?<span class="nm">(.*?)</span></a>', h, re.S); L += q
             gr += f'<div class="hm-l">{lab and f"<h3>{lab}</h3>"}<p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in q) + '</p></div>'
-        pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else L[:4]
-        al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3><p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in pk) + '</p></div>'
+        pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else L
+        more = f'<a class="hm-mo" href="{url}" data-g="{k}">{len(L) - len(pk)}개 더 보기</a>' if len(L) > len(pk) and k != 'online' else ''
+        al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3><p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in pk) + more + '</p></div>'
         rm += ('<section class="hm-g hm-r hm-lkd" data-g="tools" aria-label="잠긴 선생님 컴퓨터" hidden><h2 class="sec-h">선생님 컴퓨터</h2><div class="hm-lk"><p>잠겨 있어요. 선생님만 여는 컴퓨터예요.</p><button type="button" class="hm-lb">선생님 모드 켜기</button></div></section>' if lk else '') + f'<section class="hm-g hm-r{to}" data-g="{k}" aria-label="{nm}" hidden><h2 class="sec-h">{nm}</h2><div class="hm-ls2">{gr}</div><a class="hm-in" href="{url}">{nm} 메뉴 열기</a></section>'
     # 오늘의 교실 산책: 글은 숨긴 .today-strip(_build/today)에서 home.js가 옮겨 적음
     al = '<div class="hm-o hm-td"><h3><a href="today/index.html" data-g="today">오늘의 산책</a></h3><p><a href="today/index.html" data-g="today" data-td="hjtq"></a></p></div>' + al
