@@ -10,7 +10,7 @@
   /* 목소리 */
   var au = new Audio(), vq = 0;
   function say() {
-    var L = [].slice.call(arguments).map(x => Array.isArray(x) ? x[1] : x), my = ++vq; au.pause(); if (db.mute) return wait(500);
+    var L = [].slice.call(arguments).map(x => Array.isArray(x) ? x[1] : x), my = ++vq; L.forEach(t => { if (t && !VO[t]) console.warn('녹음 없음: ' + t) }); au.pause(); if (db.mute) return wait(500);
     return L.reduce((p, t) => p.then(() => new Promise(r => {
       if (my !== vq || !VO[t]) return r(); au.src = '../voice/' + VO[t] + '.mp3'; var d = 0, e = () => { if (!d) { d = 1; r() } }; au.onended = au.onerror = e; setTimeout(e, 9000); au.play().catch(() => setTimeout(e, 600))
     })), Promise.resolve())
