@@ -1150,6 +1150,7 @@ grade1/ … grade6/
 - 열 문제, 처음에 맞히면 점수, 한 번 틀리면 그림 실마리, 두 번 틀리면 풀이. 쉬움·보통·도전(`hj-life-lv`)과 문제가 나오는 규칙은 예전 그대로: 장보기 도전은 할인 쿠폰, 거스름돈 도전은 **가장 적은 개수여야 정답**, 시간의 오후는 2시·14시 모두 맞음. 돈은 실제와 다르게 그린 놀이 돈. 빈 용돈 기입장 인쇄(A4 1쪽)는 용돈 기입장의 '이렇게 해요' 안.
 - **그림은 입체로 만들어 찍은 것(2026-12-27 선생님 '그림 더 구체화하기' — 납작한 도형 그림으로 되돌리지 말 것):** 메뉴의 집 다섯(`h-`)·활동 장소(`b-`, 컴퓨터 화면만)·요리(`f-`)·하는 일(`e-`)·물건 열여섯(`i-`, 차례는 `art.js`의 `NM`)이 `project/lifemath/img/`. 원본 `art3d/life3d.js`(도우미는 `_build/mathpeople/art3d/`·`_build/mathdict/art3d/`) → `node _build/lifemath/art3d/shoot.js <폴더> [h-shop b-shop …]` → `python3 _build/lifemath/art3d/pack.py <폴더>`. 물건을 더하면 `NM`·`life3d.js`의 `IT`·`acts.js`에 함께 넣을 것.
 - **HTML 직접 고치지 말 것.** 원본 `_build/lifemath/`: 그림과 그림 풀이 `art.js`(메뉴도 함께 씀)·문제 `acts.js`·진행 `life.js`·`room.css`·메뉴 `menu.py`(`home.css`·`home.js`)·점검 `check.js`(22,500문제). `python3 -B _build/lifemath/build.py`(`check`는 점검만) → `python3 -B _build/logo/logo.py project/lifemath/*.html`. 메뉴의 원래 카드는 화면에서만 숨김 — 지우지 말 것.
+- **메뉴의 다섯 곳은 생김새가 모두 다름(2026-12-27 선생님 '모두 같은 모양인 게 어색해' → '일자 배치가 맞을까' → '길 어색해'):** 과일 수레·계산대·박공집 부엌·극장 건물·모퉁이 방(원본 `art3d/five.js`), 길 하나를 사이에 두고 뒤에 둘·앞에 셋(`menu.py`의 `GR`, 자리는 `home.css`). 같은 집에 지붕 색만 바꾸거나, 한 줄로 세우거나, 위아래로 꿈틀대는 띠 위에 집을 얹지 말 것.
 
 ### 기타 › 수학게임 › 수학 퀴즈쇼 (`project/quizshow/`, 2026-10-07)
 
@@ -1809,9 +1810,17 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 ### 교육 프로그램 › 3D 체험관과 전체 메뉴 정리 (`project/play3d/`, 2026-12-26)
 
 - 선생님 요청 '메인에 있는 3D 자료 정리' → '전체적으로 메뉴 다시 한번 정리'. 학년 메뉴에 3D가 16~21줄씩 늘어서 있던 것을 '3D 체험관' 하나로. 3D 83가지(게임 52·방탈출 31)를 학년·과목 밑줄 탭과 '내 마음대로 만들기'·'친구와 함께'로 고름. 주소 `#g3`(학년)·`#g3-math`(과목 math·science·lang·social·art·escape)·`#all-lang`. 게임 주소는 그대로.
+- **다시 짬 '여섯 관'(2026-12-27, 위 밑줄 탭 이야기를 대신함):** 처음은 관 여섯(색 기둥과 물건 셋), 관을 누르면 놀이마다 입체 물건 하나가 놓인 한 화면. '내 마음대로 만들기'(`#all-make`)·'친구와 함께'(`#all-team`)도 관처럼 열림. 예전 주소는 그대로. 게임 시작 화면을 찍은 표지(글자와 단추가 많아 어수선함)나 카드 상자·고르기 판으로 되돌리지 말 것 — `cover/`는 이제 놀이 설명서만 씀.
+  **놀이를 더하면 물건 그림도 하나:** `_build/play3dhub/art3d/objs.js`에 폴더 이름으로 → `node …/art3d/shoot.js <폴더> [이름]` → `python3 …/art3d/pack.py <폴더>`(`project/play3d/img/`, 방탈출은 문 사진에서 저절로), 없으면 빌드가 멈춤. 관 앞에 세울 물건은 `build.py`의 `FRONT`.
 - **3D 게임을 새로 만들면:** `_build/library/games3d/games.txt`에 한 줄 + `cover/<폴더>.webp`(480×300) → `python3 _build/play3dhub/build.py`(HTML 직접 고치지 말 것, 자동 보완에도 있음) → `build.py links`(1~6학년·과목방·기초 학습·교육 프로그램의 3D 카드를 한 줄로 맞춤 — 개수·이름도) → `apply_theme.py`. **학년·과목 메뉴에 3D 게임 카드를 따로 넣지 말 것.** 자유롭게 만드는 활동이 있으면 `MAKE`, 주소 `#g3`을 알아들으면 `HASH`에도. 수학게임 메뉴의 '3D 모험 게임' 묶음만 그대로 둠(따로 사이트 '초등 수학 게임'이 그 카드를 읽음). 방탈출은 `project/escape/index.html`에서 저절로 읽음.
 - 학년 쪽 '자료 찾기'에는 그 학년 3D 게임 이름이 저절로 들어감(`apply_theme.py`의 `play3d()`).
 - **과목방·길잡이 '더 보기'의 갈래와 차례는 `apply_theme.py`의 `gkind()` 하나로:** 수업(교과서 1·2학기 → 홍지희 버전 1·2학기 → 선생님용) · 연습 · 놀이·활동 · 영상. 과목방에 카드를 더하면 아무 묶음에나 넣고 `python3 _build/menutabs/rooms.py` → `apply_theme.py`(수업이 모두 준비 중인 방은 수업 묶음이 맨 뒤). 2026-10-24의 '기초연산·교과수학게임이 맨 앞' 차례는 이것으로 바뀜.
+
+### 온라인 체험관과 선생님 컴퓨터 (2026-12-27 선생님 요청)
+
+- **선생님 컴퓨터 = 교실 도구.** 위 메뉴와 첫 화면에서 이름을 바꾸고 교사 메뉴를 켠 기기에서만 보임. 학생에게는 첫 화면의 그 방이 자물쇠 걸린 모습(누르면 '선생님 모드 켜기'만 나옴). 숨기는 것이지 잠금은 아님(주소를 알면 열림, 학부모 서명 링크는 그대로 열림). 도구를 더하는 방법은 예전과 같음(`TOOLS`·`index.html`의 `bn-c`·`tools/index.html`).
+- **온라인 체험관 `online/index.html`:** 학교 바깥 팻말 '체험관'과 위 메뉴. 지금은 유튜브 영상(이제 학생에게도 보임)과 3D 체험관. **수학문화관은 아직 비공개 — 선생님이 공개하자고 하시기 전에는 넣지 말 것.** 새로 넣을 때는 `_build/online/build.py`의 `HALLS`에 한 묶음(그림은 `online/`), `index.html`의 숨긴 묶음 `bn-f`에 한 줄 → `python3 -B _build/online/build.py`, `apply_theme.py index.html`. HTML 직접 고치지 말 것.
+- 마당 팻말 둘(교실 산책·체험관)과 자리는 `_build/home/art3d/school2.js`의 `TBX`·`TBW`·`OBW`, 팻말 글은 `home.py`의 `N`. 제목 글자를 바꾸면 `_build/home/fonts/make.py`.
 
 ### 첫 화면과 학년 쪽 (`index.html`·`grade1~6/index.html`, 2026-12-27)
 

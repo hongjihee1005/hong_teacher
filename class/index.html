@@ -403,7 +403,7 @@ html .hj-hero .ts-chip>i{background:rgba(255,255,255,.1);color:color-mix(in srgb
  html .hj-top.open .hj-gnav.hj-gnav{gap:0;padding:6px 16px 14px;max-height:calc(100vh - 70px);overflow-y:auto}
  html .hj-top.open .hj-dd.hj-dd::before{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:10px 2px 8px;letter-spacing:-.01em}
  html .hj-top.open .hj-dd.hj-dd:has(.hj-ddm-g)::before{content:"학년별 수업"}
- html .hj-top.open .hj-dd.hj-dd:not(:has(.hj-ddm-g))::before{content:"교실 도구"}
+ html .hj-top.open .hj-dd.hj-dd:not(:has(.hj-ddm-g))::before{content:"선생님 컴퓨터"}
  html .hj-top.open .hj-ddm.hj-ddm.hj-ddm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0 0 12px!important;margin:0 0 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background:none!important}
  html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a{display:flex!important;align-items:center!important;justify-content:center!important;height:46px!important;min-height:0!important;padding:0 8px!important;border-radius:12px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;font-size:15.5px!important;font-weight:650!important;text-align:center!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
  html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a[aria-current]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper,#fff)!important}
@@ -7192,39 +7192,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* '만든 사람' 줄이 없는 쪽: 목록으로 가는 단추 안에 */
   setTimeout(function(){if(D.querySelector('img.hj-lgt'))return;var A=[].filter.call(D.querySelectorAll('a[href$="index.html"]'),function(a){return a.offsetWidth>30})[0];if(A){A.insertBefore(im('hj-lgt'),A.firstChild);mo.disconnect()}},2500)}
 })();
-</script><!--/hj-cicons--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
-(function(){
- var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
- function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
- function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
- function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
- function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
- function set(e,p,v){e.style.setProperty(p,v,'important')}
- function keep(){
-  if(D.hidden||matchMedia('print').matches)return;
-  if(css&&!css.isConnected)D.head.appendChild(css);
-  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
-  L=L.filter(function(r){var e=r.e,p=r.p;
-   if(!p.isConnected)return false;
-   if(!e.isConnected||e.parentNode!==p){
-    if(e.isConnected||p.querySelector(Q))return false;
-    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
-    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
-    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
-   if(!vis(p)&&!own(e))return true;
-   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
-   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
-   if(vis(e))return true;
-   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
-   if(!own(e)&&r.k!==key(e))return true;
-   r.f=(r.f||0)+1;e.hidden=false;
-   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
-   set(e,'visibility','visible');set(e,'opacity','1');
-   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
-   return true});
-  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
-   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
-   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
- var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
- setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
-})();</script><!--/hj-keep--></body></html>
+</script><!--/hj-cicons--></body></html>
