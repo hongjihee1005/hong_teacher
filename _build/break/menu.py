@@ -27,6 +27,8 @@ SUB = {  # 학년마다 한 줄
 BG = {'sudoku': '#E4E9F0', 'coloring': '#DCDCDF', 'maze': '#123B35', 'spot': '#F9CF4A', 'origami': '#F3D9DC'}
 LOOK = {'omok': '#3A2A20', 'baduk': '#26362D', 'connect4': '#1B2A55', 'othello': '#33303B', 'janggi': '#4B211C'}
 CSS = '''
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero{background:none!important;color:var(--c-ink,#141A26)!important;box-shadow:none!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero::before,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero::after{display:none!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero :is(h1,.crumb,.crumb a,.crumb span,.crumb svg){color:inherit!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero h1{font-size:clamp(34px,3.3vw,56px)!important;font-weight:800!important;letter-spacing:-.045em}
 #bk{--p:var(--c-panel,#fff);--i:var(--c-ink,#141A26);--s:var(--c-mute,#5F6776);display:grid;gap:22px;margin-top:4px}
 #bk.r6{grid-template-columns:repeat(3,minmax(0,1fr))}#bk.g6{grid-template-columns:repeat(3,minmax(0,1fr))}#bk.b5{grid-template-columns:repeat(6,minmax(0,1fr))}#bk.b5>*{grid-column:span 2}#bk.b5>:nth-child(n+4){grid-column:span 3}
 html:not(#z1):not(#z2):not(#z3) body main #bk :is(a,h2,p){margin:0;text-decoration:none}
