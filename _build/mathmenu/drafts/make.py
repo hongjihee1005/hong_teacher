@@ -154,4 +154,43 @@ def nine():
     X = lambda q: x0 + q * W; Y = lambda r: y0 + r * H
     la = ladder(X(2) + 12, Y(1) + 78, X(2) + 22, Y(0) + 118) + ladder(X(6) + 22, Y(2) + 74, X(6) + 12, Y(1) + 116) + ladder(X(3) + 22, Y(3) + 76, X(3) + 12, Y(2) + 116)
     return FF + '<style>body{background:#2F7F79}.gr{position:absolute;right:54px;top:34px;background:#256661;color:#DDF0EC}.gr .on{background:#FFD24A;color:#33260A}h1{color:#FFF0C4}</style>' + f'<div style="position:absolute;left:{x0-12}px;top:{y0-12}px;width:{8*W+24}px;height:{4*H+24}px;border-radius:20px;background:#FFF9E8;box-shadow:0 9px 0 #1D5551"></div><svg style="position:absolute;inset:0" width="1620" height="950"><clipPath id="k"><rect x="{x0}" y="{y0}" width="{8*W}" height="{4*H}" rx="10"/></clipPath><g clip-path="url(#k)">{sv}</g></svg>' + top(56, 30) + gr() + b + f'<svg style="position:absolute;inset:0" width="1620" height="950" fill="none">{la}</svg>' + dice(350, 10, 100, 'color:#fff')
-for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six), (7, seven), (8, eight), (9, nine)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
+NO = lambda r, q: r * 8 + (q if r % 2 == 0 else 7 - q) + 1
+# 10 입체 판(9 + 섬): 눕힌 판 위에 물건이 서 있음
+def ten():
+    ys = [156, 322, 502, 696, 904]; sx = lambda y: .79 + (y - 168) / 750 * .21; X = lambda q, y: 810 + (q - 4) * 187 * sx(y); sv = b = ''
+    P = lambda L: ' '.join(f'{x:.1f},{y:.1f}' for x, y in L); a, z = ys[0] - 14, ys[4] + 10
+    sv += f'<polygon points="{P([(X(0,z)-16,z),(X(8,z)+16,z),(X(8,z)+16,z+20),(X(0,z)-16,z+20)])}" fill="#C98A3B" stroke="#C98A3B" stroke-width="10" stroke-linejoin="round"/><polygon points="{P([(X(0,a)-14,a),(X(8,a)+14,a),(X(8,z)+16,z),(X(0,z)-16,z)])}" fill="#FFF3D3" stroke="#FFF3D3" stroke-width="10" stroke-linejoin="round"/>'
+    for r, q, g, k, f in cells():
+        y0, y1 = ys[r], ys[r + 1]; c = G[g][0]; s0, s1 = sx(y0), sx(y1); h = y1 - y0
+        sv += f'<polygon points="{P([(X(q,y0)+2,y0+2),(X(q+1,y0)-2,y0+2),(X(q+1,y1)-2,y1-2),(X(q,y1)+2,y1-2)])}" fill="{mix(c, .5 if (r + q) % 2 else .66)}"/>'
+        m = X(q + .5, y1); w = 187 * s1; b += f'<div style="position:absolute;z-index:{r+1};left:{m-w/2:.0f}px;top:{y0-26:.0f}px;width:{w:.0f}px;height:{h+20:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end"><img src="{M.uri(k)}" style="height:{h*.67:.0f}px;filter:drop-shadow(0 3px 2px rgba(30,40,60,.18))"><b style="font-size:{18.5*s1+.8:.1f}px;margin-top:1px">{nm(k)}</b></div>'
+        b += f'<span style="position:absolute;left:{X(q, y0)+ (h*.05):.0f}px;top:{y0+4}px;font-weight:800;font-size:{17*s1:.0f}px;color:{dk(c, .3)}">{NO(r, q)}</span>'
+        if f: b += f'<span style="position:absolute;z-index:9;left:{X(q, y0)+38:.0f}px;top:{y0+3}px;background:{dk(c, .05)};color:#fff;font-weight:800;font-size:15.5px;border-radius:7px;padding:2px 10px">{g}</span>'
+    return FF + '<style>body{background:#5BB3A6}.gr{position:absolute;right:56px;top:30px;background:#3F9185;color:#fff}.gr .on{background:#FFD24A;color:#33260A}h1{color:#fff}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{sv}</svg>' + top(60, 26) + gr() + b + dice(350, 8, 104, 'color:#fff')
+# 11 큰 퍼즐 조각(7 + 한눈에 판): 갈래마다 조각 하나, 여섯 조각이 맞물림
+def eleven():
+    b = sv = ''; I = [('수업 화면', 44, 132, 504, 236, 4), ('혼자 연습', 558, 132, 504, 236, 4), ('함께 겨루기', 1072, 132, 504, 236, 4), ('3D 모험', 44, 378, 924, 526, 5), ('생각하고 탐구', 978, 378, 598, 292, 3), ('읽을거리', 978, 680, 340, 224, 2)]
+    def knob(x, y, d, c):   # 볼록: 방향 d로 튀어나온 꼭지
+        dx, dy = {'r': (1, 0), 'd': (0, 1), 'l': (-1, 0), 'u': (0, -1)}[d]; X, Y = x + dx * 22, y + dy * 22
+        return f'<path d="M{x-dy*17-dx*6} {y-dx*17-dy*6}L{x+dy*17-dx*6} {y+dx*17-dy*6}L{X+dy*12} {Y+dx*12}L{X-dy*12} {Y-dx*12}Z" fill="{c}"/><circle cx="{X}" cy="{Y}" r="23" fill="{c}"/>', f'<circle cx="{X}" cy="{Y}" r="33" fill="#F3F6FA"/><path d="M{x-dy*27} {y-dx*27}L{x+dy*27} {y+dx*27}L{X+dy*22} {Y+dx*22}L{X-dy*22} {Y-dx*22}Z" fill="#F3F6FA"/>' + (f'<rect x="{x-16 if dx > 0 else x-45}" y="{y-45 if dx else y-16}" width="{16 if dx else 90}" height="{90 if dx else 16}" fill="{c}"/>')
+    F = {g: mix(G[g][0], .62) for g, *_ in I}; base = holes = kn = ''
+    for g, x, y, w, h, n in I: base += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="{F[g]}"/>'
+    for x, y, d, g in ((548, 184, 'r', '수업 화면'), (1062, 184, 'r', '혼자 연습'), (296, 368, 'd', '수업 화면'), (810, 368, 'd', '혼자 연습'), (1324, 368, 'd', '함께 겨루기'), (968, 560, 'r', '3D 모험'), (1148, 670, 'd', '생각하고 탐구')):
+        if y == 378: y = 379
+        k, o = knob(x, y, d, F[g]); holes += o; kn += k
+    for g, x, y, w, h, n in I:
+        c, L = G[g]; b += f'<h3 style="position:absolute;left:{x+(62 if g in ('혼자 연습', '함께 겨루기') else 26)}px;top:{y+13}px;font-size:25px;font-weight:800;color:{dk(c, .3)}">{g}</h3>'
+        rows = math.ceil(len(L) / n); rh = (h - 56) / rows
+        for i, (k, _) in enumerate(L):
+            r = i // n; m = min(n, len(L) - r * n); cw = (w - 40) / n; ox = (w - 40 - m * cw) / 2; b += f'<div style="position:absolute;left:{x+20+ox+(i%n)*cw:.0f}px;top:{y+(50 if rows > 1 else 54)+r*rh:.0f}px;width:{cw:.0f}px;height:{rh:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:{min(rh-32, 118):.0f}px;max-width:112%;object-fit:contain"><b>{nm(k)}</b></div>'
+    return FF + '<style>body{background:#F3F6FA}.gr{position:absolute;right:46px;top:34px;background:#fff;color:#2B3A55}.gr .on{background:#2B3A55;color:#fff}h1{color:#2B3A55}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{base}{holes}{kn}</svg>' + top(50, 30) + gr() + b + dice(1356, 716, 140)
+# 12 두툼한 벌집(4 + 9): 타일마다 두께와 번호, 말이 첫 칸에
+def twelve():
+    W = 184; H = W / .866; x0, y0 = 28, 160; sv = b = ''
+    def hx(cx, cy, r): return ' '.join(f'{cx + r * math.sin(a * math.pi / 3):.1f},{cy - r * math.cos(a * math.pi / 3):.1f}' for a in range(6))
+    for r, q, g, k, f in cells():
+        x = x0 + W * (q + .5 + (.5 if r % 2 else 0)); y = y0 + H / 2 + r * H * .775; c = G[g][0]; R_ = H / 2 - 12
+        sv += f'<polygon points="{hx(x, y + 15, R_)}" fill="{dk(c, .06)}" stroke="{dk(c, .06)}" stroke-width="15" stroke-linejoin="round"/><polygon points="{hx(x, y, R_)}" fill="{mix(c, .8)}" stroke="{mix(c, .8)}" stroke-width="15" stroke-linejoin="round"/>'
+        b += f'<div style="position:absolute;left:{x-W/2:.0f}px;top:{y-H/2+8:.0f}px;width:{W}px;height:{H-8:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:104px"><b>{nm(k)}</b><span style="font-weight:800;font-size:16px;line-height:1.3;color:{dk(c, .15)}">{NO(r, q)}</span></div>' + (f'<div style="position:absolute;left:{x-100:.0f}px;top:{y-H/2+15:.0f}px;width:200px;text-align:center"><span style="background:{dk(c, .1)};color:#fff;font-weight:800;font-size:16px;border-radius:7px;padding:3px 11px">{g}</span></div>' if f else '')
+    return FF + '<style>body{background:#1F6F6A}.gr{position:absolute;right:46px;top:32px;background:#185854;color:#DDF0EC}.gr .on{background:#FFD24A;color:#33260A}h1{color:#FFE9B8}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{sv}</svg>' + top(50, 28) + gr() + b + dice(340, 10, 104, 'color:#fff')
+for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six), (7, seven), (8, eight), (9, nine), (10, ten), (11, eleven), (12, twelve)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
