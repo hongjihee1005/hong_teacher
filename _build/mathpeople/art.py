@@ -40,7 +40,7 @@ def near(k):
     if k == 'fibonacci': return sky('#A9D2E2', '#DCEBDD', '#DCEBDD') + hill(46, '#B9D198', 30) + hill(110, '#B0CC8F', 24)
     if k == 'pascal': return W('#8D5F39')
     if k == 'choi': return R(-20, -20, 1406, 808, '#C99E64') + R(-20, -20, 1406, 808, '#000', 0, 'filter="url(#ywood)" opacity=".38"') + ''.join(R(-20, y, 1406, 3, '#7a5228', 0, 'opacity=".45"') for y in range(90, 768, 130))
-    if k == 'euler': return R(-20, -20, 1406, 808, '#EFE4C8') + R(-20, -20, 1406, 808, '#000', 0, 'filter="url(#ygrain)" opacity=".3"')
+    if k == 'euler': return R(-20, -20, 1406, 808, '#CFD08E') + R(-20, -20, 1406, 808, '#000', 0, 'filter="url(#ygrain)" opacity=".3"')
     if k == 'germain': return W('#4A3426', .5) + E(1120, 180, 560, 420, 'url(#ylamp)', 'opacity=".55"')
     if k == 'gauss': return R(-20, -20, 1406, 808, '#F0E2C4') + R(-20, 560, 1406, 240, '#C79D6B') + R(-20, 552, 1406, 14, '#A57B4B')
     if k == 'lovelace': return R(-20, -20, 1406, 808, '#3A3034') + ''.join(R(x, y, 330, 240, '#463A3E', 8) + ''.join(C(x + a, y + b, 4, '#6b5b5e') for a in (14, 316) for b in (14, 226)) for x in range(-10, 1390, 346) for y in range(-10, 780, 256)) + gear(1330, 60, 90, '#6B5238') + gear(1240, 730, 70, '#5E4833')

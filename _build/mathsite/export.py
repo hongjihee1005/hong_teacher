@@ -232,7 +232,7 @@ def main(out):
     p = out / 'escape/index.html'   # 방탈출 메뉴(2026-12-27, _build/home/prog.py)의 글꼴과 문 그림은 원래 주소에서
     if p.exists(): p.write_text(p.read_text(encoding='utf-8').replace('url(../../img/home/', f'url({MAIN}img/home/').replace('src="door/', f'src="{MAIN.replace("hong_teacher/", "hong_teacher2/")}project/escape/door/'), encoding='utf-8')
     for p in (out / 'mathpeople').glob('*.html'):   # 수학자 이야기(2026-12-27)의 입체 그림도 원래 주소에서
-        p.write_text(re.sub(r'src=(\\?["\'])img/', lambda m: f'src={m[1]}{MAIN}project/mathpeople/img/', p.read_text(encoding='utf-8')), encoding='utf-8')
+        p.write_text(re.sub(r'(src|href)=(\\?["\'])img/', lambda m: f'{m[1]}={m[2]}{MAIN}project/mathpeople/img/', p.read_text(encoding='utf-8')), encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     shutil.copy2(pathlib.Path(__file__).with_name('og.png'), out / 'og.png')  # 미리보기 그림(원본 og.html을 1200×630으로 찍은 것)
     # 검색 사이트에 낼 사이트맵(첫 화면으로 넘기기만 하는 안내 페이지는 뺌)
