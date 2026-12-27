@@ -58,3 +58,25 @@ def escape(s):
     n = f'<p class="ed-n hj-tonly">선생님용 {bd}</p>' if bd else ''
     return page('../../', '#B0362B', head('수학 방탈출', '수학게임', '../math/index.html', ex) + f'<div class="ed-w">{b}{n}</div>', '<script>' + (HERE / 'door.js').read_text(encoding='utf-8') + '</script>')
 def hub(s): return page('../../', '#0F6C74', head('3D 체험관', '교육 프로그램', '../index.html'))
+HERO = ['screen', 'doc', 'print', 'class']   # 교실 도구 묶음 차례대로
+def tools(s):
+    """교실 도구: 묶음 넷을 나란히, 도구 이름과 쓰임이 한 화면에. 선생님 모드가 아니면 선생님 도구는 숨기고 켜는 말만"""
+    b = ''; n = 0
+    for m in re.finditer(r'<h2 class="sec-h">(.*?)</h2>(.*?)(?=<h2 class="sec-h">|<footer|$)', s, re.S):
+        c = cards(m[2])
+        if not c: continue
+        t = re.sub(r'^\W+', '', re.sub(r'<.*?>', '', m[1])).strip(); li = ''; on = 0
+        for u, v in c.items():
+            tm = re.search(r'<a class="([^"]*)"[^>]*href="' + re.escape(u) + '"', m[2])[1].find('hj-tonly') >= 0; on += not tm
+            li += f'<li{" class=tk-t" if tm else ""}><a href="{u}"><b>{v[0]}</b><small>{v[1]}</small></a></li>'
+        k = HERO[n] if n < len(HERO) else ''; n += 1; f = f'img/home/t-{k}.webp'
+        b += f'<section{"" if on else " class=tk-t"}>' + (f'<img src="../{f}" width="600" height="440" alt="">' if (ROOT / f).exists() else '') + f'<h3>{t}</h3><ul>{li}</ul></section>'
+    k = s.count('hj-tonly card')
+    return page('../', '#2B4A7C', head('교실 도구', '', '') + f'<div class="tk">{b}</div><p class="tk-m">이름표, 상장, 도장, QR 코드처럼 선생님이 쓰는 도구는 선생님 모드에서 보여요. <button type="button" onclick="document.querySelector(\'.hj-tbtn\').click()">선생님 모드 켜기</button></p>')
+LT = [('capture.html', 'cap'), ('zoom.html', 'zoom'), ('pin.html', 'pin'), ('postit.html', 'post')]
+def screen(s):
+    """화면 도구 넷 : 이름은 이 쪽의 카드에서, 쓰임은 교실 도구 메뉴의 카드에서"""
+    C = cards(s); D = {u.split('/')[-1]: v[1] for u, v in cards((ROOT / 'tools/index.html').read_text(encoding='utf-8')).items() if 'lesson-tools/' in u}
+    li = ''.join(f'<li><a class="pg-a" href="{u}"><img src="../img/home/t-{k}.webp" width="600" height="440" alt=""><b>{C[u][0]}</b><small>{D.get(u, "")}</small></a></li>' for u, k in LT if u in C)
+    return page('../', '#2B4A7C', head('화면 도구', '교실 도구', '../tools/index.html', '<p class="sj-vd"></p>') + f'<div class="pg"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
+                "<script>document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('.hj-hero .hj-vid');if(v)document.querySelector('.sj-vd').append(v)})</script>")

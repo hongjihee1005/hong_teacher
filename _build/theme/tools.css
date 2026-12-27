@@ -12,3 +12,10 @@ html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-note,.lt-note li,
 html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lb-sum small{font-size:14px!important}
 .lb-snav .lt-btn,.cf-snav .lt-btn{white-space:nowrap}
 }
+/* 도구 쪽 공통 모습(2026-12-27): 메뉴와 같은 흰 바탕, 제목 앞 아이콘 상자 없음, 판은 가는 선만. 색은 남색 하나. 머리의 '다른 도구'는 tools.js */
+@media screen{
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body{--bg:var(--paper)!important;--hs-bg:var(--paper)!important;--m-bg:var(--paper)!important;background-color:var(--paper)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(main>h1,header>div>h1){font-weight:800!important;letter-spacing:-.04em;font-size:clamp(29px,2.7vw,40px)!important}html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body main>h1 :is(.h-ico,.hj-em,.hj-ei,svg){display:none!important}html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body main>h1>*{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(.lt-card,.card,.panel){box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(.lt-btn,.lt-in,.btn){border-radius:8px!important}
+}

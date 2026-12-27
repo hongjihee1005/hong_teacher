@@ -2545,6 +2545,13 @@ html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-note,.lt-note li,
 html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lb-sum small{font-size:14px!important}
 .lb-snav .lt-btn,.cf-snav .lt-btn{white-space:nowrap}
 }
+/* 도구 쪽 공통 모습(2026-12-27): 메뉴와 같은 흰 바탕, 제목 앞 아이콘 상자 없음, 판은 가는 선만. 색은 남색 하나. 머리의 '다른 도구'는 tools.js */
+@media screen{
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body{--bg:var(--paper)!important;--hs-bg:var(--paper)!important;--m-bg:var(--paper)!important;background-color:var(--paper)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(main>h1,header>div>h1){font-weight:800!important;letter-spacing:-.04em;font-size:clamp(29px,2.7vw,40px)!important}html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body main>h1 :is(.h-ico,.hj-em,.hj-ei,svg){display:none!important}html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body main>h1>*{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(.lt-card,.card,.panel){box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(.lt-btn,.lt-in,.btn){border-radius:8px!important}
+}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAIMAA8AAAAAA3gAAAG1AAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBEEQgKYHsBNgIkAxALCgAEIAU4ByAXJBgKG4QCAD4ON8YgBPU/llQoFBwjiqqpTLNCP8ibD2nP4r87l0w5Oh7+2+/3+8ydh6gn1WRRrBLK6ywalUYMlCraCUX+959f5/t3UwNDXCmnNCNKyUhLq06VUUpJIDrZfbWZGCmpAYecHtoiyyC0wKwkWJyvkLNmscED1Q8yXXoaoLrxermGV4J//r9vJSs2/dMDDzix0AJMMGmLAmyeWMiX8wVPl+MNrjuc7StNREfaIFCjz4DYUertwJPhP0Cu6Y6uEqWFUo8Y8KR4FEqiOn4pRRHJcA2vVXl9/8CkAmao/j+V5b+oLKMrAqgsAxhSLYQqgTaBPukyHEkjQFIgSXFLugMJBdoUAm2yWVSpkhhqRdvf/6lD/44FQIj/FMigCoFezAAyAKL3qnM5f4z2x9o6q7Tgnffq10l2bd4l25UsLGfJUITc1uY98r0Jee3Xc42J0NsxxvSpx0oXAASKuJlvFxCf1FaB95Zi7Z1UrIAqCQTvjJopvzpjugqMcvEhAmCTBlmvaEJ4MqCSqyUNzH8N6jQ4FhSWkeCV5BIUFRaRhgP5TQstmu4VBSty9ZjIUTOV3NxdagAAAAA=) format('woff2');unicode-range:U+2714}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAUwAA8AAAAACEwAAATZAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBGBEIColUiEMBNgIkAxQLDgAEIAU4ByAXJBgOG6gGAI7TJbSjNy8f/j3fc5NUN+0j+wYyD0yVlA8coHZzMhKd+bV9Evlf/vXz9/N1s7ssK1yLTnQikeeu2yrovQlF6mw4/NhBQY9+hX51UjNMr8Cm9E13U8BPAAFAkYQUECEjzwE9OAD4DwAAcDSOzIUG0DTXLANIin8O+xhVTIQxVMMQljAf5AdiwNbj1ExRzEQXs+k/Xd9/RmAh8kUBAgig62tuhgEEBHoREEVOAjOiR8+hBMgxYGETROYmmJNnygGoJGoghjzxExGxoAIOdUDrDxIwZtO/0O/jQvX1F/K54lJMI9h5wBqeyyIQ9r9QLTAgX25oAyzI19gswPl4KzD6ryEg/4ECALS4gzIOIKsLjBuKx0EXBnDguQemGps0atSgcS3KRXB6auS4QWPGjBpNTCgj4RgZR0eP8kOj7QHKdkICj3levQBd9SHgP8dTsZWWqWdI4DRVTsJ/asyO2/V7PH5MAo/kR1RxVDyA/6G0wJGCR+3grEd5NVt9CP+D94hjdLzygCrMttOxMVhnhyivJgkkID+SHaoKLF25DhUne3CnZ65zD4nNkLYlHtd/daii0H5h2EHZUHkoSm/48Y5PKtcE1iR6Hz/meeeaPTtqr3+UEr7qYRqvHtqXJh265l62Cpw8glJptJMqj5z+uzzvHePm1fuEDZymFHW5celWOrg9wag8IuQnyTqXbGG+PVXuJI0a44nw+k/xphUneF49Fm9SzxAS4Yz0hHkePkR44JHsdvPqpmjP6nt0lLKdBHbw6jb4t46sHp422pLi7dB+LO4COS9vncNy2XLpk3WtNXPddykPVpBNG6osay3t8LlmA3yJ79UyrWmoEJYmFJcINardqUba2e3tLJCJa1SIaWFCaOB78vQkQ0/+F0lL0ZPMfjNjul0S0rMPlJVn7xOEWbOCN+bMkqWZSrAi+1C6MKD/otjO3ebX6t1bFJ33hwySbhfky5Io3pEGD7orFYiiKN8ZNEi+J4p2ye0e2yCivOOc2j17igXS3UGDpbvTRozcla+1O7JF3GYnn2dI7ab9btesut8fnzv7+o3Zs+3SrDnB4KxZlZXzUoau0fLsFF+Rt3Bq5yZDT0ry9rHNO7UZ1WxaWcmUzo2HvWzSxFTKaTOzS8tzcoK+mnUbF9X6L8mCUFGRnilklLO8lloMfHp6eXlGVs7Xw4445I7trEFn0fDsngRZLiqaMsVXpG0pypoMDbZqBX0ujZ5VNXZjVEa5tXNBm+OvCjZ06xriDmwZZHQ44s2dA1/ykYLOdRvHxjulalY0LejfvyBTeNfLDwcyE7uJ+Q3/N8zb2FYCQHFM2Lzd/MHb1buGXbafMTtjftpcgwLvh9Tj5rj5F7uFfZl6926N+S81Nbv6gOnnd6eWmoNmV3fKr8bS5q5Bobe/SbRNvSuwL0320PMjuHHhl4w5S15OvfslvNnFASNvrq/BTkqOCcbE3By0l8/8QnynPX/8fPsu68+PPg8AAAHAkhlbm3U9Xhza4aue1wMAXj5s2cO/hnD/dhpqaIMA9GA6XX+1EVqHgQg3SQ+lxbHv0RMAJmISFMQAotHiKPgpBCAzSAELwhmiQgggVQIY5VQbKtEDw9AXpRgMJx7QSwZ7YihYQFnlXmASJpGwM1sC6SW0DuPS3ZlMwgE=) format('woff2');unicode-range:U+1f4cb,U+1f517,U+1f5a8}</style><!--/hj-emfont--></head><body>
 <main>
 <h1>🔗 인터넷 주소 줄이기</h1>
@@ -2608,7 +2615,42 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
  $('#sClr').onclick=()=>{if(confirm('이 기기의 만든 주소 기록을 모두 지울까요? (짧은 주소 자체는 지워지지 않아요)')){H.length=0;store(K,H);list()}};
  list();if(H[0])show(H[0])})();
 </script>
-<!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
+<!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
+(function(){
+ var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
+ function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
+ function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
+ function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
+ function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
+ function set(e,p,v){e.style.setProperty(p,v,'important')}
+ function keep(){
+  if(D.hidden||matchMedia('print').matches)return;
+  if(css&&!css.isConnected)D.head.appendChild(css);
+  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
+  L=L.filter(function(r){var e=r.e,p=r.p;
+   if(!p.isConnected)return false;
+   if(!e.isConnected||e.parentNode!==p){
+    if(e.isConnected||p.querySelector(Q))return false;
+    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
+    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
+    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
+   if(!vis(p)&&!own(e))return true;
+   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
+   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
+   if(vis(e))return true;
+   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
+   if(!own(e)&&r.k!==key(e))return true;
+   r.f=(r.f||0)+1;e.hidden=false;
+   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
+   set(e,'visibility','visible');set(e,'opacity','1');
+   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
+   return true});
+  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
+   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
+   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
+ var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
+ setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
+})();</script><!--/hj-keep--><!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
 var I={stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',play:'<path d="M7 4.8v14.4L19 12Z" fill="currentColor"/>',pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/>',house:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>',
 guide:'<path d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.5 2.5 0 0 0-2.5-2.5h-7z"/><path d="M21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5h7z"/>',
@@ -3955,39 +3997,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* '만든 사람' 줄이 없는 쪽: 목록으로 가는 단추 안에 */
   setTimeout(function(){if(D.querySelector('img.hj-lgt'))return;var A=[].filter.call(D.querySelectorAll('a[href$="index.html"]'),function(a){return a.offsetWidth>30})[0];if(A){A.insertBefore(im('hj-lgt'),A.firstChild);mo.disconnect()}},2500)}
 })();
-</script><!--/hj-cicons--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
-(function(){
- var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
- function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
- function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
- function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
- function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
- function set(e,p,v){e.style.setProperty(p,v,'important')}
- function keep(){
-  if(D.hidden||matchMedia('print').matches)return;
-  if(css&&!css.isConnected)D.head.appendChild(css);
-  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
-  L=L.filter(function(r){var e=r.e,p=r.p;
-   if(!p.isConnected)return false;
-   if(!e.isConnected||e.parentNode!==p){
-    if(e.isConnected||p.querySelector(Q))return false;
-    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
-    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
-    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
-   if(!vis(p)&&!own(e))return true;
-   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
-   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
-   if(vis(e))return true;
-   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
-   if(!own(e)&&r.k!==key(e))return true;
-   r.f=(r.f||0)+1;e.hidden=false;
-   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
-   set(e,'visibility','visible');set(e,'opacity','1');
-   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
-   return true});
-  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
-   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
-   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
- var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
- setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
-})();</script><!--/hj-keep--></body></html>
+</script><script>/* 도구 쪽 머리의 '다른 도구'(2026-12-27) — apply_content_theme.py가 교실 도구 쪽에만 넣음. 도구를 더하면 여기 L에도 */
+(function(){var L=[['화면',[['화면 캡처','lesson-tools/capture.html'],['부분 확대','lesson-tools/zoom.html'],['화면 띄워 두기','lesson-tools/pin.html'],['포스트잇 보드','lesson-tools/postit.html']]],['문서',[['PDF 자르기·합치기','pdf/index.html'],['서명 받기','sign/index.html'],['QR 코드 만들기','qr/index.html',1],['인터넷 주소 줄이기','shorturl/index.html',1]]],['인쇄물',[['이름표·라벨','label/index.html',1],['상장·수료증','cert/index.html',1],['도장 만들기','project/stamp/index.html',1],['계절·행사 만들기','craft/index.html',1]]]];
+if(/[?&][kf]=/.test(location.search))return;function go(n){var bar=document.querySelector('.hs-ebar');if(!bar){if(n<40)setTimeout(function(){go(n+1)},100);return}if(document.querySelector('.tl-sw'))return;var p=location.pathname,m=L.reduce(function(a,g){return a.concat(g[1])},[]).filter(function(x){return p.indexOf('/'+x[1].replace('index.html',''))>=0})[0];if(!m)return;var up=m[1].split('/').slice(1).map(function(){return '../'}).join(''),t=0;try{t=localStorage.getItem('hj-teacher')}catch(e){}
+var d=document.createElement('details');d.className='tl-sw';var h='';L.forEach(function(g){var q=g[1].filter(function(x){return t||!x[2]});if(q.length)h+='<p><b>'+g[0]+'</b>'+q.map(function(x){return '<a href="'+up+x[1]+'"'+(p.slice(-x[1].length)==x[1]||(/\/$/.test(p)&&p.indexOf('/'+x[1].replace('index.html',''))>=0)?' aria-current="page"':'')+'>'+x[0]+'</a>'}).join('')+'</p>'});d.innerHTML='<summary>다른 도구</summary><div>'+h+'</div>';bar.append(d);
+document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&d.open){d.open=false;d.firstChild.focus()}})}
+var s=document.createElement('style');s.textContent='@media print{.tl-sw{display:none}}.tl-sw{position:relative;margin-left:auto;font-size:16px;order:5}.tl-sw summary{list-style:none;white-space:nowrap;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700;color:var(--ink,#1B2434)}.tl-sw summary::-webkit-details-marker{display:none}.tl-sw summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:translateY(-2px) rotate(45deg);margin-left:9px}.tl-sw>div{position:absolute;right:0;top:100%;z-index:60;display:flex;gap:26px;width:max-content;max-width:calc(100vw - 24px);padding:18px 24px 20px;background:var(--paper,#fff);border:1px solid var(--line,#E3E7EC);border-radius:10px;box-shadow:0 12px 32px rgba(20,30,50,.16)}.tl-sw p{margin:0;display:flex;flex-direction:column}.tl-sw p b{font-size:14.5px;font-weight:600;color:var(--soft,#566074);padding:0 0 4px}.tl-sw p a{padding:9px 0;font-weight:650;color:var(--ink,#1B2434);text-decoration:none;white-space:nowrap}.tl-sw p a:hover{text-decoration:underline;text-underline-offset:4px}.tl-sw p a[aria-current]{color:#2B4A7C;font-weight:800}@media(max-width:480px){.tl-sw summary{padding:0 4px;font-size:15px}}@media(max-width:620px){.tl-sw>div{flex-direction:column;gap:12px;max-height:74vh;overflow:auto}.tl-sw p a{padding:7px 0}}';document.head.append(s);
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',function(){go(0)});else go(0)})();
+</script><!--/hj-cicons--></body></html>

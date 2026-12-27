@@ -2599,6 +2599,13 @@ html:not(#a):not(#b):not(#c):not(#d):not(#e) body main :is(.lt-note,.lt-note li,
 html:not(#a):not(#b):not(#c):not(#d):not(#e) body main .lb-sum small{font-size:14px!important}
 .lb-snav .lt-btn,.cf-snav .lt-btn{white-space:nowrap}
 }
+/* 도구 쪽 공통 모습(2026-12-27): 메뉴와 같은 흰 바탕, 제목 앞 아이콘 상자 없음, 판은 가는 선만. 색은 남색 하나. 머리의 '다른 도구'는 tools.js */
+@media screen{
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body{--bg:var(--paper)!important;--hs-bg:var(--paper)!important;--m-bg:var(--paper)!important;background-color:var(--paper)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(main>h1,header>div>h1){font-weight:800!important;letter-spacing:-.04em;font-size:clamp(29px,2.7vw,40px)!important}html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body main>h1 :is(.h-ico,.hj-em,.hj-ei,svg){display:none!important}html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body main>h1>*{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(.lt-card,.card,.panel){box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) body :is(.lt-btn,.lt-in,.btn){border-radius:8px!important}
+}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAakAA8AAAAACggAAAZMAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBLBEICox4imsBNgIkAxYLEAAEIAU4ByAXJBgQG+gHII7URjW3soL/6vb+3t51c3NFYRA0kyUaSJBhGIhE2vr8w6l/X5IqqBSVk0oFQ4h1KcSzZHMzA8GHMOFobdWjqYZ+kIiR0EgDvneIaVMpAUqhRNNEIl5EvKQPub7NJRZZx0NtrB6cRvfZAxBAAwc8EIFIooE3aABEAAA4PZwsggeQEzxWA+I9e5IbFZRApp8HhVAJ5aFboWCwwhtbT7lcjNwo1sfwqvvABAqdPIsgCDg6AFb4gGTkrSIwVy+gdFZWtaEMBqqEKGTRbT23JQ8QsG0QXUYSE1FBF9Aw5i8V3qAAK2sw5YPfxwDDXz/7lJD/QdCYHewbRCEbOjpi7xQ6if374TCQZ3fxwEGe78KDDPJm/zJQQEA+BugnpuEYE8ABWABgL6A8xxZG+IABFovJDAwKsmAAjYastDSDzxw9iE4LpHnTnalQDx+WATjDg8lk9drcDLvTCauDPuDSW50Mu5vYXJZ0dNsuqPwcrOedFxtIoTS9K6S7nQ4QU07tgMtlc0/vvCw1XHFp9d1nP9XjekrUxd2HF53Q9Nrd7olJjfas2yYcuaaHVzXjcDRVrVZK6NVWHSKWpdVO0Ss1NaLVdG7LyCY1mcQepzf39nb3EBZKSAC6oKune2jv6UIDe8gsjEFeTYp2J/BcZjTtopfYL5KzVZZ62DayzW76VP3Gg3sHb3HxAtY7o7+p44ejtVMWa42r14NmddDp2h7972N5nDrMvUaG/SmhiouOsJy5ahc9uSeSOVAJsnJIv3InEcC1H3G6e02BZut5BmvtWQbDfjqCZb9ISKA+yORvcjoRYHPpjEaGfXuIacMTevfAHmLby7DvhnVXV2xAdE8Hbsz1g4P1Pe6fv2fN//ZHbZd2O6wOU8WuSyPK7cS2hz4Aa83eYaY914bs2jS0ePnOcpNDUW52aIxml65kJ8+05kbqsUMRxt3llU90htINV4ZV2PnmteeHnFxfvH04LD+SfOZauGHd9H/z9rDSvVuG7bkxxLAr6sdkdWnjhBRTdnJljqq4UaztnDl+Sq7ElDIkRZCQI5mcMCxNMCamhtPJ43RwOVU8zuySX0wtfgmWo2JRYa1u77KyKdoZiokLLSWlO7eWF8rbb/R23+1qtxzdVVHXdqqn7qFt2P6hJ7UH62LrogqGjXjWuW1EWFC+MPj76vCfJYOfhRT0ikL0sRnCSfJwL2GUZUt56c4Sy8SF0xW6wuVlur21hWKR5WhCi59RXlkXe/Ckduj+Yba6h6d7Wut3VliOtnd13b3Z2/Hh+iN5uHBSRmyIXhRE5SSqI38UBuWHjdh27JRfwkBzjbV67TlJZ/6wul1DZ1o6ZurExY2qnORKc3byhNLG8arENMGwBMnknIQUwZAUiQkRanj+a8nFYJ9ks0ZxQ3H9P+UmpXjzS60bKaWTtbVCsUmRjv9DIOgZPCkpeqyfwD9aYCkSxMU8iiHpanV6QSQTcYH2aH+Bn+0ldw7nTeNSw1kF70n0kPkVfduCRaXKHFnqma9kW/PzfI22nc1MjSYiKsf2rDhlOWGgAG1LxfwQuqyhQSYWfFdtRY/EeJpcOvLjSIt5tKoIgiyw7ceoPVG/mvPMpdugeh26L/S1yqAUmH/ln4kKX3It3//ZrMeP45Z86RGfNxl4rxzgF0fdizIU0OmpMHqCQYvmBpZcxdsqoH7JUvtd6aT1B1xnTlz5pXP7s4Bx1xq77m+Jo07nht4LDb3/xr6k6Av5d55XzlzJyN1ypecKlLkKSU16dHBEYZLgSIXhd6Px8VmW76OzQ4BaHwQuFxEcU5f242jPMdVm/GPg833hy+fzHwWX1L/NHKz54q6uJevd6U2rJ65YUsBboQgmW2W08RGfz1g+YwCAukEp9w5NnbpOqpC3vH5q5E59EZy5ooBnPK45/U9t9ZZ4fvTIJdlbhg7dkj0sRseN3sellb1ukecWrpv2hkOe52dvOp31rkV39wtBytvMegBAAInM3dCx4QuLX+Zzb4Y3AHzOpMq0ftqHfT47PO8BVFCq4V/K2YYQwEBGeaMpOfUXVAGIFSSXEkl86KoEYMAxsMYIqdPAAxWE5gOivoClCNBtqwrlqEQ76lCMFuhxoWoLVaGNSKCp9S8wHQH5b1ojQiM0nziQctGHUAxejzKT0NwUbwA=) format('woff2');unicode-range:U+2702,U+1f4cb,U+1f5a8,U+1faad}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+2600,U+1f433}</style><!--/hj-emfont--></head><body>
 <main>
 <section id="crPick">
@@ -3060,7 +3067,42 @@ route();
 })();
 </script>
 <a id="hj-home" href="../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script>
-<!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
+<!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
+(function(){
+ var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
+ function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
+ function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
+ function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
+ function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
+ function set(e,p,v){e.style.setProperty(p,v,'important')}
+ function keep(){
+  if(D.hidden||matchMedia('print').matches)return;
+  if(css&&!css.isConnected)D.head.appendChild(css);
+  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
+  L=L.filter(function(r){var e=r.e,p=r.p;
+   if(!p.isConnected)return false;
+   if(!e.isConnected||e.parentNode!==p){
+    if(e.isConnected||p.querySelector(Q))return false;
+    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
+    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
+    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
+   if(!vis(p)&&!own(e))return true;
+   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
+   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
+   if(vis(e))return true;
+   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
+   if(!own(e)&&r.k!==key(e))return true;
+   r.f=(r.f||0)+1;e.hidden=false;
+   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
+   set(e,'visibility','visible');set(e,'opacity','1');
+   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
+   return true});
+  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
+   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
+   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
+ var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
+ setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
+})();</script><!--/hj-keep--><!--hj-cicons--><script>/* hj-cicons · 수업 자료의 이모지 단추 아이콘을 깔끔한 선 아이콘으로 바꿈 (앱이 글자를 바꿔도 다시 적용) */
 (function(){
 var I={stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',play:'<path d="M7 4.8v14.4L19 12Z" fill="currentColor"/>',pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/>',house:'<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>',
 guide:'<path d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.5 2.5 0 0 0-2.5-2.5h-7z"/><path d="M21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5h7z"/>',
@@ -4407,39 +4449,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* '만든 사람' 줄이 없는 쪽: 목록으로 가는 단추 안에 */
   setTimeout(function(){if(D.querySelector('img.hj-lgt'))return;var A=[].filter.call(D.querySelectorAll('a[href$="index.html"]'),function(a){return a.offsetWidth>30})[0];if(A){A.insertBefore(im('hj-lgt'),A.firstChild);mo.disconnect()}},2500)}
 })();
-</script><!--/hj-cicons--><!--hj-keep--><script>/* 만든 사람: 초등교사 홍지희 — 로고 지킴이. 화면에 나온 로고를 지우거나 숨기거나 다른 그림으로 바꾸면 되돌립니다(_build/logo/keep.js) */
-(function(){
- var D=document,Q='img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]',L=[],css=D.getElementById('hj-lgcss');
- function vis(e){var c=getComputedStyle(e),b=e.getBoundingClientRect();return b.width>7&&b.height>7&&c.visibility!=='hidden'&&+c.opacity>.25}
- function own(e){return /(^| )hj-(lg|lgt|mark)( |$)/.test(e.className)}
- function pic(e){return e.tagName==='IMG'?e.getAttribute('src'):getComputedStyle(e).backgroundImage}
- function key(e){return innerWidth+'|'+[].map.call(D.body.attributes,function(a){return a.name==='style'?'':a.name+a.value}).join()+'|'+D.documentElement.className+'|'+(e.parentNode&&e.parentNode.className)}
- function set(e,p,v){e.style.setProperty(p,v,'important')}
- function keep(){
-  if(D.hidden||matchMedia('print').matches)return;
-  if(css&&!css.isConnected)D.head.appendChild(css);
-  [].forEach.call(D.querySelectorAll('.hj-top .hj-brand'),function(h){if(!h.querySelector('.hj-mark')){var m=D.createElement('span');m.className='hj-mark';m.setAttribute('aria-hidden','true');h.insertBefore(m,h.firstChild)}});
-  L=L.filter(function(r){var e=r.e,p=r.p;
-   if(!p.isConnected)return false;
-   if(!e.isConnected||e.parentNode!==p){
-    if(e.isConnected||p.querySelector(Q))return false;
-    var a=r.a&&r.a.parentNode===p,b=r.b&&r.b.parentNode===p;
-    if(!a&&!b&&(r.a||r.b||p.childNodes.length))return false; /* 화면이 통째로 바뀐 것 */
-    if(b)p.insertBefore(e,r.b);else if(a)p.insertBefore(e,r.a.nextSibling);else p.appendChild(e)}
-   if(!vis(p)&&!own(e))return true;
-   if(e.tagName==='IMG'){if(e.getAttribute('src')!==r.s)e.setAttribute('src',r.s)}
-   else if(r.s&&r.s!=='none'&&pic(e)!==r.s)set(e,'background',r.s+' center/cover no-repeat');
-   if(vis(e))return true;
-   if(p.offsetWidth<8||getComputedStyle(p).visibility==='hidden'||r.f>3)return true; /* 막대째 접힌 것은 그대로 */
-   if(!own(e)&&r.k!==key(e))return true;
-   r.f=(r.f||0)+1;e.hidden=false;
-   if(getComputedStyle(e).display==='none')set(e,'display',e.tagName==='IMG'?'inline-block':'grid');
-   set(e,'visibility','visible');set(e,'opacity','1');
-   if(e.getBoundingClientRect().width<8){set(e,'width',r.w+'px');set(e,'height',r.h+'px');set(e,'transform','none')}
-   return true});
-  [].forEach.call(D.querySelectorAll(Q),function(e){for(var i=0;i<L.length;i++)if(L[i].e===e){var r=L[i];if(vis(e)){r.a=e.previousSibling;r.b=e.nextSibling;r.k=key(e);r.p=e.parentNode}return}
-   var o=own(e)&&e.parentNode.offsetWidth>7,b=e.getBoundingClientRect();if(!vis(e)&&!o)return;
-   L.push({e:e,p:e.parentNode,a:e.previousSibling,b:e.nextSibling,s:pic(e),w:Math.round(b.width)||26,h:Math.round(b.height)||26,k:key(e)})})}
- var t=0;function soon(){if(!t)t=setTimeout(function(){t=0;keep()},400)}
- setTimeout(function(){keep();new MutationObserver(soon).observe(D.body,{childList:true,subtree:true});setInterval(keep,2500)},1200);
-})();</script><!--/hj-keep--></body></html>
+</script><!--/hj-cicons--></body></html>
