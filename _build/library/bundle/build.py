@@ -168,6 +168,7 @@ def main(kind, out):
         if f.exists(): CV[g['i']] = 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()
         else: print('[알림] 표지 없음:', g['i'])
     if kind == 'math': shutil.copytree(ROOT / 'project/mathtools/media', out / 'project/mathtools/media')
+    if kind == 'math': shutil.copytree(ROOT / 'project/lifemath/img', out / 'project/lifemath/img', ignore=shutil.ignore_patterns('h-*'))   # h-는 메뉴에만 쓰는 그림
     if kind == 'play': shutil.copytree(ROOT / 'break/board/media', out / 'break/board/media')
     if kind == 'play': shutil.copytree(ROOT / 'special/baduk/img', out / 'special/baduk/img')
     if kind == 'drill':   # 쪽 밖에 있는 그림 : 수학 사전의 장소, 수학자의 장소, 퀴즈쇼에 가려진 속담 그림

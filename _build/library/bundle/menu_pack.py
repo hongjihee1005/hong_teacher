@@ -25,3 +25,9 @@ for i, k in enumerate('PNBRQK'):
         for x in range(5): d.rectangle((x * 200 - 20, y * 200, x * 200 + 180, y * 200 + 200), fill='#6A994E' if (x + y) % 2 else '#EEEED2')
     L = [k for k in IMG if k not in 'PNBRQK']; b = L['PNBRQK'.index('PNBRQK'[(i + 2) % 6])]
     on(im, pc(k), 180, 180, 480, 392); on(im, pc(b), 170, 170, 680, 190); on(im, pc('P'), 160, 160, 280, 588); save(im, f'chessclass-m{i + 1}')
+# 생활 속 수학 : 메뉴의 입체 가게들
+for i, c, g in (('shop', '#CFE6EE', '#DCCBA8'), ('change', '#F3E4C4', '#D8C09A'), ('recipe', '#DCE8D2', '#C9BE98'), ('time', '#E9D6D2', '#CBB5A0'), ('allow', '#CBD5E8', '#B3B0C4')):
+    im = Image.new('RGBA', (960, 600), c); ImageDraw.Draw(im).rectangle((0, 480, 960, 600), fill=g); on(im, Image.open(P / f'lifemath/img/h-{i}.webp').convert('RGBA'), 820, 520, 480, 568); save(im, f'lifemath-{i}')
+im = Image.new('RGBA', (960, 600), '#F8D9B0'); ImageDraw.Draw(im).rectangle((0, 430, 960, 600), fill='#C7B393')   # 하루 이어서 : 가게에서 영화관까지
+for i, x in (('shop', 175), ('recipe', 480), ('time', 785)): on(im, Image.open(P / f'lifemath/img/h-{i}.webp').convert('RGBA'), 296, 330, x, 505)
+save(im, 'lifemath-day')
