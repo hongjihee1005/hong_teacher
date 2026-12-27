@@ -3,7 +3,7 @@
 (()=>{
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H=CCART.h,F=v=>Math.round(v*100)/100,KEY='hj-subjbook';
-const P={g:3,s:'',id:'',off:{},k:'mini',n:{},fill:null,bw:1,shp:'bag',how:1,ttl:''};try{const v=localStorage.getItem(KEY);Object.assign(P,JSON.parse(v||'{}'));const a=+localStorage.getItem('hj-grade');if(!v&&a>=1&&a<=6)P.g=a}catch(e){}P.ttl='';
+const P={g:3,s:'',id:'',off:{},k:'w',n:{},fill:null,bw:1,shp:'bag',how:1,ttl:''};try{const v=localStorage.getItem(KEY);Object.assign(P,JSON.parse(v||'{}'));const a=+localStorage.getItem('hj-grade');if(!v&&a>=1&&a<=6)P.g=a}catch(e){}P.ttl='';if(!P.v3){P.v3=1;P.k='w'}/* 2026-12-27 세 수준이 처음 값 */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const TT0='교과 책 만들기 · 초등교사 홍지희';let D=null,cur=null,B=[],seq=0,tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)};
 /* 과목마다 [이름, 1학기 색, 2학기 색] — 색은 [짙은, 가운데, 옅은, 바탕] */
@@ -11,10 +11,12 @@ const SJ={tong:['통합',['#6B3550','#A94A75','#F8CBCF','#FEF1F2'],['#432668','#
 let K;const setK=()=>{const c=SJ[cur.s][(cur.q||cur.no)%2?1:2];K=P.bw?{d:'#1B2436',m:'#1B2436',s:'#fff',b:'#fff',st:'stroke="#8290A3" stroke-width=".3"'}:{d:c[0],m:c[1],s:c[2],b:c[3],st:''}};
 const ttl=()=>P.ttl.trim()||(term1()?`우리 반 ${SJ[cur.s][0]} 책`:cls()?'우리 반 ':'')+(term1()?'':cur.u.replace(/\(\d\)$/,'')+(cls()?' 책':''));
 /* 우리 반 책은 같은 낱말을 두 번째 맡을 때 다른 활동 — 쪽을 그리는 동안만 cf */
-let cf=null;const fill=()=>cf!==null?cf:P.fill===null?(P.g<3?2:5):P.fill,withF=(p,f)=>{cf=p&&p.f!==undefined?p.f:null;try{return f()}finally{cf=null}};
+let cf=null;const fill=()=>L3()?0:cf!==null?cf:P.fill===null?(P.g<3?2:5):P.fill,withF=(p,f)=>{cf=p&&p.f!==undefined?p.f:null;try{return f()}finally{cf=null}};
 const cls=()=>P.k==='cls',term1=()=>cls()&&P.rg!=='unit',units=()=>term1()?D.filter(u=>u.s===cur.s&&u.q===cur.q):[cur];
 /* ---- 네 가지 책 : 한 쪽 크기, 약속 수 ---- */
-const KD={mini:{n:'한 장 책',w:74.25,h:105,c:[6],d:'A4 한 장을 접어요'},acc:{n:'병풍책',w:69,h:98,c:[6,10],d:'이어 붙여 길게 펼쳐요'},glue:{n:'도톰한 책',w:148.5,h:210,c:[4,6,8],d:'반 접은 종이를 붙여요'},ring:{n:'모양 책',w:90,h:130,c:[6,10],d:'오려서 고리로 묶어요'},cls:{n:'우리 반 책',w:148.5,h:210,c:Array.from({length:35},(_,i)=>i+6),df:24,d:'한 장씩 맡아 묶어요'}};
+/* 세 수준 : w 낱말 책 · c 개념 책 · s 한 장 활동지(글은 lv/*.txt). 나머지 다섯은 책 모양을 고르는 예전 책 */
+const L3=()=>P.k==='w'||P.k==='c'||P.k==='s',fold=()=>P.k==='mini'||P.k==='w'||P.k==='c';
+const KD={w:{n:'낱말 책',w:74.25,h:105,c:[6],d:'낱말의 뜻을 알고 써요'},c:{n:'개념 책',w:74.25,h:105,c:[6],d:'원리를 읽고 정리해요'},s:{n:'한 장 활동지',w:210,h:297,c:[3],d:'수업 한 시간에 한 장'},mini:{n:'한 장 책',w:74.25,h:105,c:[6],d:'A4 한 장을 접어요'},acc:{n:'병풍책',w:69,h:98,c:[6,10],d:'이어 붙여 길게 펼쳐요'},glue:{n:'도톰한 책',w:148.5,h:210,c:[4,6,8],d:'반 접은 종이를 붙여요'},ring:{n:'모양 책',w:90,h:130,c:[6,10],d:'오려서 고리로 묶어요'},cls:{n:'우리 반 책',w:148.5,h:210,c:Array.from({length:35},(_,i)=>i+6),df:24,d:'한 장씩 맡아 묶어요'}};
 const FL=['읽고 생각 쓰기','빈칸에 낱말 쓰기','따라 쓰기','그림 보고 글 쓰기','그림도 글도 내가'],FN=i=>i===5?SJ[cur.s][0]+' 활동':FL[i];
 const cnt=()=>{const k=KD[P.k],n=P.n[P.k];return k.c.includes(n)?n:k.df||k.c[0]};
 /* ---- 글 ---- */
@@ -88,7 +90,7 @@ const rad=()=>1.6; /* 모서리는 모든 과목이 같게 조금만 둥글게 *
 const gls=p=>p&&p.gl||'';
 const top=(p,n,x,y,w,u=1)=>{const g=gls(p),nw=tw(n,3.300*u),r=x+w-nw-2.200*u,gz=3.700*u,gw=g?Math.min(Math.max(w*.42,w-nw-6*u-tw(head(p),7*u)),tw(g,gz)*1.04):0,G=g?fitT(g,gw,9*u,gz,1.2):null;return cap(head(p),x,y-1*u,w-nw-3*u-(gw?gw+2*u:0),10*u,7*u,P.bw?INK:K.d)+(G?G.l.map((t,i)=>T(r,y+(G.l.length>1?3.600*u+i*G.z*1.2:6.300*u),t,G.z,'#4A5568','end',400)).join(''):'')+T(x+w,y+6.300*u,n,3.300*u,P.bw?'#4A5568':K.m,'end')+rule(x,y+9.300*u,w,u)};
 const star=(x,y,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.5:r;d+=(i?'L':'M')+F(x+Math.cos(a)*q)+' '+F(y+Math.sin(a)*q)}return`<path d="${d}Z" fill="#fff" stroke="${P.bw?'#3A4456':K.m}" stroke-width=".5" stroke-linejoin="round"/>`};
-const tag=()=>`${P.g}학년 ${cur.q?cur.q+'학기 ':''}${SJ[cur.s][0]}${cls()?'':' 낱말 책'}`;
+const tag=()=>`${P.g}학년 ${cur.q?cur.q+'학기 ':''}${SJ[cur.s][0]}${cls()||P.k==='s'?'':P.k==='c'?' 개념 책':' 낱말 책'}`;
 /* 표지 : 모든 단원이 같은 자리 — 학년·과목 작은 글자, 제목, 그림. 바탕 무늬·모서리 장식·상자 없음 */
 const front=(x,y,w,h,z,px,py,pw)=>{const tz=Math.max(3.4,z*.42),r=fitT(ttl(),w,h-tz*1.6,z,1.22),L=r.l.length*1.22*r.z,y0=y+(h-tz*1.6-L)/2;return tagm(x+w/2,y0+tz,tz,P.bw?'#4A5568':K.m,1)+say(ttl(),x,y0+tz*1.6,w,L+.2,r.z,P.bw?INK:K.d,1.22)+pic(cov(),px,py,pw,rad())};
 /* 뒤표지 : 기억에 남는 낱말 세 칸 */
@@ -169,7 +171,35 @@ PG.cls={
  p:(w,h,p,n)=>top(p,n,17,8,w-26,1.75)+(fill()===5&&p?act(p,17,28.500,w-26,162,1.9):art(p,17,29.200,w-26,rad()*1.5)+word(p,17,102,w-26,41,13,14)+think(p?qu(p):'어디에서 찾았나요?',17,147,w-26,43,7,2))+T(17,202,'만든 사람',5.600,P.bw?INK:K.d,'start')+ln(43,203,42,K.m)+T(w-9,202,p&&term1()?p.un:'',4.200,'#4A5568','end',400),
  b:(w,h)=>{const c=P.bw?INK:K.d;let l='';for(let i=0;i<12;i++){const x=23+(i%2)*56,y=133+(i>>1)*10.500;l+=ln(x,y,50,'#8290A3')}return R(0,0,w,h,0,K.b)+T(17,22,'함께 읽고 새롭게 알게 된 것',8,c,'start')+area(17,28,w-26,42,3)+T(17,84,'우리 반 책을 자랑해요',8,c,'start')+area(17,90,w-26,22,1)+R(17,117,w-26,76,rad(),'#fff',P.bw?'stroke="#8290A3" stroke-width=".3"':'')+T(23,125.500,'돌려 읽은 사람',5.800,c,'start')+l}
 };
-const pages=()=>[['c'],...(cls()?[['i']]:[]),...B.map((p,i)=>['p',p,i+1]),['b']];
+/* ---- 세 수준 활동지 ---- 글은 lv/*.txt. u.m = 낱말 뜻, u.c = 원리 셋 {t 제목, i 그림 낱말, s 원리, g 빈칸 글 둘, q 적용 물음, a 답, f 먼저 생각, d 그릴 것, b 칸 이름, k 확인 둘} */
+const GL='#8FA0B2',L_=(x,y,w,n,g)=>en()?Array.from({length:n},(_,i)=>four(x,y+g*i,w,Math.min(3.200,g*.27))).join(''):Array.from({length:n},(_,i)=>ln(x,y+g*i,w,GL)).join('');
+const sx=(x,y,t,z,c=INK,b=700,a='start')=>T(x,y,t,z,c,a,b),kid=()=>P.g<3,RED='#C8362D';
+/* 빈칸이 든 글 : [답] 자리는 밑줄(답 길이에 맞춘 너비). 낱말마다 줄을 바꿈 */
+const gap=(t,x,y,w,z,lh=2.05,show=0)=>{const tk=[];nb(t.replace(/\[[^\]]+\]/g,m=>m.replace(/ /g,'\uE003'))).split(' ').forEach(q=>tk.push(q.split(/(\[[^\]]+\])/).filter(Boolean).map(b=>b.replace(/\uE003/g,' '))));let X=x,Y=y,o='';const sp=z*.3,wd=q=>q[0]==='['?Math.max(z*3.6,(q.length-2)*z*(en()?.8:1.15)+z*1.2):tw(q,z);for(const q of tk){const n=q.reduce((a,b)=>a+wd(b),0);if(X>x&&X+n>x+w){X=x;Y+=z*lh}for(const b of q){const m=wd(b);if(b[0]==='['){o+=ln(X+.3,Y+z*.26,m-.6,'#5F7388')+(show?T(X+m/2,Y,b.slice(1,-1),z,RED):'')}else o+=sx(X,Y,b,z);X+=m}X+=sp}return[o,Y]};
+/* 1·2학년 따라 쓰는 칸 : 흐린 글자 한 줄, 빈 줄 하나 */
+const cell2=(t,x,y,w,h)=>{const a=[...t.replace(/ /g,'')],g=2.4,z=Math.min((h-g)/2,w/Math.max(a.length,4)),n=Math.max(a.length,Math.min(Math.floor(w/z),a.length*Math.max(1,Math.floor(w/z/a.length)))),W=z*n;return[0,1].map(j=>{const Y=y+j*(z+g);let d='';for(let i=1;i<n;i++)d+=`M${F(x+i*z)} ${F(Y)}v${F(z)}`;return R(x,Y,W,z,0,'#fff',`stroke="#8290A3" stroke-width=".35"`)+`<path d="${d}" stroke="#A9B5C3" stroke-width=".25"/>`+(j?'':Array.from({length:n},(_,i)=>T(x+(i+.5)*z,Y+z*.74,a[i%a.length],z*.7,'#B4BECB','middle',400)).join(''))}).join('')};
+/* ① 낱말 책 : 한 쪽에 낱말 하나 */
+const W1=(w,h,p,n)=>{const ph=w*9/16,x=6.5,W=w-13,zw=Math.min(11,W*.84/tw(p?p.w:'',1)||11),num=T(w-x,ph+12.5,n,3.2,K.m,'end');if(!p)return frame(0,0,w,ph,0)+num+ln(x,ph+14,W*.7)+sx(x,ph+22,'내가 더 찾은 낱말',4,K.m)+sx(x,ph+34,'뜻',4,K.m)+L_(x,ph+45,W,2,11);
+ const hd=pic(p,0,0,w,0)+T(x,ph+13.5,p.w,zw,K.d,'start',800)+num;
+ if(en())return hd+sx(x,ph+21,p.gl,Math.min(4.6,W/tw(p.gl,1)),K.m)+say(p.t,x,ph+23,W,11,4.3,INK,1.3,'','start',.9)+[0,1].map(i=>{const y=ph+46+i*12.5,z=Math.min(8,W/tw(p.w,1));return four(x,y,W,3)+(i?'':T(x+.5,y-3,p.w,z,'#B4BECB','start',400))}).join('');
+ return hd+say(p.m,x,ph+17.5,W,15,5,INK,1.42,'','start',1)+(kid()?sx(x,ph+37.5,'낱말을 따라 써요',4,K.m)+cell2(p.w,x,ph+40.5,W,20.5):sx(x,ph+38.5,'내 말로 뜻을 써요',4,K.m)+L_(x,ph+48.5,W,2,9.5))};
+/* ② 개념 책 : 왼쪽 원리, 오른쪽 내가 정리 */
+const P2=(w,h,c,n)=>{const ph=w*9/16,x=7,W=w-14,y=27;return R(0,0,w,h,0,K.b)+T(x,18,c.t,Math.min(9.5,W/tw(c.t,1)),K.d,'start',800)+pic(item(c.i),0,y,w,0)+say(c.s,x,y+ph+4,W,28,5.1,INK,1.46,'','both',.86)+T(w-x,h-5,n,3,K.m,'end')};
+const Q2=(w,h,c,n,sh)=>{const x=7,W=w-14;let y=18,s=sx(x,y,'빈칸을 채워 정리해요',5,K.d)+T(w-x,h-3.5,n,3,K.m,'end');y+=10;for(const g of c.g){const[o,Y]=gap(g,x,y,W,4.7,1.8,sh);s+=o;y=Y+11.5}const r=fitT(c.q,W,14,5,1.35),k=r.l.length;y=Math.max(y,k>1?70:73);r.l.forEach((l,i)=>s+=sx(x,y+i*r.z*1.35,l,r.z,K.d));const y1=Math.max(88,y+(k-1)*r.z*1.35+9.5);return s+L_(x,y1,W,y1>90?1:2,10)};
+/* ③ 한 장 활동지 : 수업 흐름대로 */
+const C3=(c,sh)=>{const x=17,W=176,wr=/써요/.test(c.d);let s=R(0,0,210,297,0,'#fff')+T(x,24,c.t,Math.min(11,W/tw(c.t,1)),K.d,'start',800)+`<image class="lgm" href="${LG}" x="${x}" y="26.9" width="5.8" height="5.8"${P.bw?' style="filter:grayscale(1)"':''}/>`+sx(x+7.4,31.5,tag()+', '+un(cur),Math.min(4.3,84/tw(tag()+', '+un(cur),1)),K.m)+sx(112,31.5,`${P.g}학년`,4.4,K.d)+ln(124,32.3,11,K.m)+sx(136.5,31.5,'반',4.4,K.d)+sx(146,31.5,'이름',4.4,K.d)+ln(156.5,32.3,36.5,K.m);
+ const h=(y,n,t)=>T(x,y,n,7.2,K.m,'start',800)+sx(x+8,y-.4,t,5.4,K.d);
+ s+=h(47,1,'먼저 생각해요')+sx(x+8,57,c.f,Math.min(4.9,(W-8)/tw(c.f,1)))+L_(x+8,en()?71:69,W-8,1,0);
+ s+=h(84,2,c.d);const n=c.b.length,g=8,bw=(W-8-g*(n-1))/n;c.b.forEach((q,i)=>{const X=x+8+i*(bw+g);s+=sx(X,93.5,q,4.6,K.m)+R(X,97,bw,41,1.6,'#fff',`stroke="${K.s==='#fff'?'#8290A3':K.s}" stroke-width=".5"`)+(wr?L_(X+5,en()?111:110,bw-10,en()?2:3,en()?17:11.5):'')});
+ s+=h(153,3,'빈칸을 채워 정리해요');let y=164;for(const t of c.g){const[o,Y]=gap(t,x+8,y,W-8,4.9,2.05,sh);s+=o;y=Y+12.5}
+ s+=h(194,4,en()?'오늘 배운 말을 써요':'오늘 배운 것을 내 말로 써요')+(kid()&&!en()?(()=>{const z=(W-8)/14;return[0,1].map(j=>{const Y=200+j*(z+3);let d='';for(let i=1;i<14;i++)d+=`M${F(x+8+i*z)} ${F(Y)}v${F(z)}`;return R(x+8,Y,W-8,z,0,'#fff','stroke="#8290A3" stroke-width=".35"')+`<path d="${d}" stroke="#A9B5C3" stroke-width=".25"/>`}).join('')})():L_(x+8,en()?212:207,W-8,en()?2:3,en()?17:11.5));
+ s+=h(246,5,'스스로 확인해요');c.k.forEach((t,i)=>{const Y=256.5+i*10;s+=sx(x+8,Y,t,Math.min(4.8,88/tw(t,1)));['잘해요','보통이에요','더 배울래요'].forEach((q,j)=>{const X=[118,138,165][j];s+=`<circle cx="${X}" cy="${F(Y-1.6)}" r="1.900" fill="#fff" stroke="${K.m}" stroke-width=".45"/>`+sx(X+3.3,Y,q,4,'#4A5568')})});
+ return s};
+PG.w={c:(w,h)=>front2(w,h,1),p:(w,h,p,n)=>W1(w,h,p,n),b:(w,h)=>back2(w,h,1)};
+PG.c={c:(w,h)=>front2(w,h,1),p:(w,h,p,n)=>(p.q?Q2:P2)(w,h,cur.c[p.j],n),b:(w,h)=>back2(w,h,1)};
+PG.s={s:(w,h,c)=>C3(c)};
+const on3=i=>!(P.so||{})[cur.id+'/'+i];
+const pages=()=>P.k==='s'?cur.c.map((c,i)=>['s',c,i]).filter(a=>on3(a[2])):[['c'],...(cls()?[['i']]:[]),...B.map((p,i)=>['p',p,i+1]),['b']];
 const inner=(a)=>withF(a[1],()=>PG[P.k][a[0]](KD[P.k].w,KD[P.k].h,a[1],a[2]));
 const svg=(b,w,h,a='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="'Gowun Dodum',Pretendard,'Malgun Gothic',sans-serif" ${a}>${b}</svg>`;
 /* 쪽 안의 그림이 쪽 밖으로 나가지 않게 안쪽 svg로 자름 */
@@ -177,7 +207,8 @@ const put=(a,x,y,rot)=>{const{w,h}=KD[P.k];return`<g transform="translate(${F(ro
 const DASH='stroke="#8290A3" stroke-width=".4" stroke-dasharray="2 1.600" fill="none"',CUT='stroke="#1B2436" stroke-width=".55" fill="none"';
 /* ---- 종이 : [방향, 안쪽 그림] ---- */
 function sheets(){const G=pages(),o=[],{w,h}=KD[P.k];
- if(P.k==='mini'){let s='';[7,0,1,2].forEach((k,i)=>s+=put(G[k],i*w,h));[6,5,4,3].forEach((k,i)=>s+=put(G[k],i*w,0,1));
+ if(P.k==='s')return G.map(a=>['p',inner(a)]);
+ if(fold()){let s='';[7,0,1,2].forEach((k,i)=>s+=put(G[k],i*w,h));[6,5,4,3].forEach((k,i)=>s+=put(G[k],i*w,0,1));
   s+=`<path d="M${w} 0V210M${2*w} 0V210M${3*w} 0V210M0 105H${w}M${3*w} 105H297" ${DASH}/><path d="M${w} 105H${3*w}" stroke="#fff" stroke-width="1.600"/><path d="M${w} 105H${3*w}" stroke="#1B2436" stroke-width=".9"/>`;o.push(['l',s])}
  else if(P.k==='acc'){const nr=Math.ceil(G.length/4);for(let r=0;r<nr;r+=2){let s='';for(let q=0;q<2&&r+q<nr;q++){const x0=6,y0=5.5+q*101,row=r+q,last=row===nr-1;for(let i=0;i<4;i++)s+=put(G[row*4+i],x0+i*w,y0);
    if(!last)s+=`<path d="M${x0+4*w} ${y0}l8 3v${h-6}l-8 3z" fill="#EEF2F7" stroke="#1B2436" stroke-width=".45"/>`+T(0,0,'풀칠',3.6,'#4A5568','middle',400,`transform="translate(${x0+4*w+3} ${y0+h/2}) rotate(90)"`);
@@ -233,20 +264,22 @@ const HOW={
   ['왼쪽에 구멍을 뚫고 끈이나 고리로 묶어요.','장수가 많으니 몇 장씩 나누어 뚫어요. 펀치는 선생님과 함께 써요.',pl('M52 12h56v78H52z','#CFE3F6')+[28,51,74].map(y=>`<circle cx="58" cy="${y}" r="2" fill="#fff" stroke="${ED}" stroke-width=".7"/><circle cx="53" cy="${y}" r="5" fill="none" stroke="#C99A2E" stroke-width="1.800"/>`).join('')+T(84,50,'우리 반',8,ED)+T(84,61,'책',8,ED)],
   ['한 사람씩 내가 만든 쪽을 읽어 줘요.','교실에 두고 돌려 읽은 뒤 맨 뒤에 이름을 써요.',pl('M80 26C68 18 46 18 30 24V80C46 74 68 74 80 82Z')+pl('M80 26C92 18 114 18 130 24V80C114 74 92 74 80 82Z',SI)+mp(34,28,40,44)+mp(86,28,40,44)]]}
 };
+HOW.w=()=>[[kid()?'그림을 보고 뜻을 읽은 뒤, 낱말을 따라 써요.':en()?'소리 내어 읽고, 네 줄에 맞추어 따라 써요.':'뜻을 읽고, 내 말로 바꾸어 써요.','종이를 펼친 채로 해요. 윗줄은 종이를 돌려서 해요.',HOW.mini()[0][2]],...HOW.mini().slice(1)];HOW.c=()=>[['왼쪽을 읽고, 오른쪽 빈칸을 채워요.','종이를 펼친 채로 해요. 윗줄은 종이를 돌려서 해요.',HOW.mini()[0][2]],...HOW.mini().slice(1)];
+HOW.s=()=>[['1번에 짐작한 것을 쓰고 수업을 시작해요.','틀려도 지우지 않아요.',HOW.mini()[0][2]]];
 const step=i=>svg(HOW[P.k]()[i][2],160,100);
 const howS=()=>{const S=HOW[P.k](),ans=fill()===1&&!cls()?B.map((p,i)=>p&&`${i+1} ${p.w}`).filter(Boolean).join(', '):'';setK();let s=T(12,20,`${KD[P.k].n} 만드는 방법`,9.5,'#17305C','start')+T(12,29,MATS(),4.8,'#4A5568','start',400);S.forEach((a,i)=>{const x=10+(i%2)*97,y=34.500+(i>>1)*84;s+=R(x,y,93,81,4,'#F3F7FC')+`<svg x="${x+8}" y="${y+4}" width="77" height="48" viewBox="0 0 160 100">${a[2]}</svg><rect x="${x+4}" y="${y+4}" width="8.500" height="8.500" rx="2.600" fill="#17305C"/>`+T(x+8.25,y+10.4,i+1,6,'#fff')+say(a[0],x+5,y+53,83,15,5.4,'#1B2436',1.36)+say(a[1],x+5,y+68.5,83,10.5,4.1,'#4A5568',1.3)});
  if(ans)s+=cap('빈칸 정답: '+ans,12,284.8,132,7.6,3.4);
  return['p',s]};
-const MATS=()=>'준비물: '+{mini:'가위, 색연필, 연필',acc:'가위, 풀, 색연필, 연필',glue:'풀, 색연필, 연필',ring:'가위, 펀치, 고리나 끈, 색연필, 연필',cls:'색연필, 연필, 펀치, 끈이나 고리'}[P.k];
+const MATS=()=>'준비물: '+{w:'가위, 색연필, 연필',c:'가위, 색연필, 연필',s:'연필, 색연필',mini:'가위, 색연필, 연필',acc:'가위, 풀, 색연필, 연필',glue:'풀, 색연필, 연필',ring:'가위, 펀치, 고리나 끈, 색연필, 연필',cls:'색연필, 연필, 펀치, 끈이나 고리'}[P.k];
 /* ---- 낱말 고르기 ---- 한 단원의 낱말에서. l = [낱말, 문장, 물음, 그림, 1이면 여덟 가지일 때 넣는 것] */
 const key=i=>cur.id+'/'+i,les=()=>cur.l.map((_,i)=>i).filter(i=>!P.off[key(i)]);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const itm=(c,i,f)=>{const q=c.l[i];return{w:q[0],t:q[1],u:q[2],a:q[3],act:q[5],an:q[6]||[''],id:c.id,un:c.u,i,gl:c.gl?c.gl[i]:'',...(f===undefined?{}:{f})}},item=i=>itm(cur,i),pool=()=>units().flatMap(u=>u.l.map((_,i)=>[u,i]));
+const itm=(c,i,f)=>{const q=c.l[i];return{w:q[0],t:q[1],u:q[2],a:q[3],act:q[5],an:q[6]||[''],id:c.id,un:c.u,i,m:c.m?c.m[i]:'',gl:c.gl?c.gl[i]:'',...(f===undefined?{}:{f})}},item=i=>itm(cur,i),pool=()=>units().flatMap(u=>u.l.map((_,i)=>[u,i]));
 /* 모자라면 '내가 더 찾은 것' 쪽 */
 /* 우리 반 책 : 단원마다 돌아가며 하나씩 뽑아 고루 나눔. 아이가 낱말보다 많으면 같은 낱말을 다른 활동으로 한 번 더 */
 function dealC(rand){const n=cnt(),U=units(),L=U.map(u=>{const a=u.l.map((_,i)=>i).filter(i=>!P.off[u.id+'/'+i]);return rand?mix(a):a.sort((x,y)=>(u.l[x][4]||0)-(u.l[y][4]||0)||x-y)}),V=[];for(let k=0;k<Math.max(...L.map(a=>a.length));k++)L.forEach((a,j)=>{if(a.length>k)V.push([j,a[k]])});const b=fill(),M=[b,...[5,0,3,1,4].filter(f=>f!==b)],o=[];for(let i=0;i<n;i++){const r=Math.floor(i/V.length),[j,k]=V[i%V.length];o.push([j,k,r])}
  B=o.sort((x,y)=>x[0]-y[0]||x[1]-y[1]||x[2]-y[2]).map(([j,k,r])=>itm(U[j],k,r%M.length?M[r%M.length]:undefined))}
-function deal(rand){if(cls())return dealC(rand);const n=cnt(),L=les(),V=rand?mix(L):[...L].sort((a,b)=>(cur.l[a][4]||0)-(cur.l[b][4]||0)||a-b);B=V.slice(0,n).sort((a,b)=>a-b).map(item);while(B.length<n)B.push(null)}
+function deal(rand){if(cls())return dealC(rand);if(P.k==='c'){B=[0,1,2].flatMap(j=>[{j},{j,q:1}]);return}if(P.k==='s'){B=[];return}const n=cnt(),L=les(),V=rand?mix(L):[...L].sort((a,b)=>(cur.l[a][4]||0)-(cur.l[b][4]||0)||a-b);B=V.slice(0,n).sort((a,b)=>a-b).map(item);while(B.length<n)B.push(null)}
 /* ---- 화면 ---- (2026-12-27 선생님이 고른 시안 1) 화면은 하나. 문장 하나가 메뉴이고, 밑줄 친 말을 누르면 그 아래로 고를 것이 그림으로 펼쳐짐(pick).
    왼쪽 목록·탭 줄·카드 화면으로 되돌리지 말 것 */
 let pi=1,OP='';const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,HOME=ic('<path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/>'),LF=ic('<path d="M15 4l-8 8 8 8"/>'),RT=ic('<path d="M9 4l8 8-8 8"/>');
@@ -256,39 +289,40 @@ const ORD=['ko','math','tong','soc','sci','en'],subj=()=>ORD.filter(k=>D.some(u=
 /* 받침에 맞는 조사. 영어 단원은 우리말로 읽었을 때 받침이 남는 글자(l m n)만 '을' */
 const jo=(w,a,b)=>{const c=w[w.length-1],k=c.charCodeAt(0)-44032;return k>=0&&k<11172?k%28?a:b:/[lmn]/i.test(c)?a:b};
 const wd=(o,t)=>`<button type="button" class="wd" data-o="${o}" aria-expanded="false">${esc(t)}</button>`;
-const sent=()=>{const f=fill(),q=cur.q?`${cur.q}학기 낱말`:'한 해 낱말',t=term1()?q:un(cur);return`${wd('g',P.g+'학년')} ${wd('s',SJ[cur.s][0])} <span class="nb">${wd('u',t)}${jo(t,'을','를')}</span> <br><span class="nb">${cls()?`<span class="nk">${wd('w',B.length+'명')}이</span> 나누어`:wd('w','낱말 '+B.length+'가지')+'로'}</span> <span class="nb">${wd('k',KD[P.k].n)}을 만들고,</span> <span class="nb">${wd('f',FN(f))}${f===4?' 만들어요.':jo(FN(f),'을','를')+' 해요.'}</span>`};
+const sent=()=>{const f=fill(),q=cur.q?`${cur.q}학기 낱말`:'한 해 낱말',t=term1()?q:un(cur);const hd=`${wd('g',P.g+'학년')} ${wd('s',SJ[cur.s][0])} <span class="nb">${wd('u',t)}${jo(t,'을','를')}</span> <br>`;if(L3())return hd+(P.k==='s'?`<span class="nb">${wd('k',KD.s.n)}</span> <span class="nb">${wd('q',pages().length+'장')}으로 정리해요.</span>`:`<span class="nb">${P.k==='w'?wd('w','낱말 '+B.filter(Boolean).length+'가지'):'원리 3가지'}로</span> <span class="nb">${wd('k',KD[P.k].n)}을 만들어요.</span>`);return hd+`<span class="nb">${cls()?`<span class="nk">${wd('w',B.length+'명')}이</span> 나누어`:wd('w','낱말 '+B.length+'가지')+'로'}</span> <span class="nb">${wd('k',KD[P.k].n)}을 만들고,</span> <span class="nb">${wd('f',FN(f))}${f===4?' 만들어요.':jo(FN(f),'을','를')+' 해요.'}</span>`};
 /* 다른 책 모양으로 잠깐 바꾸어 그리기 */
 const as=(o,f)=>{const k=P.k;P.k=o.k;setK();try{return f()}finally{P.k=k;setK()}};
 const face=a=>svg(inner(a),KD[P.k].w,KD[P.k].h,'aria-hidden="true"');
 /* 펼친 모습 : 한 장 책·도톰한 책은 두 쪽씩, 병풍책은 길게, 모양 책·우리 반 책은 한 장씩 */
-const leaves=()=>{const A=pages(),n={mini:2,glue:2,acc:A.length>8?6:8,ring:1,cls:1}[P.k];if(n===2){const o=[[A[0]]];for(let i=1;i<A.length-1;i+=2)o.push(A.slice(i,Math.min(i+2,A.length-1)));o.push([A[A.length-1]]);return o}const o=[];for(let i=0;i<A.length;i+=n)o.push(A.slice(i,i+n));return o};
-const nmL=a=>a[0]==='p'?a[2]+'쪽':{c:'표지',i:'차례',b:'뒤표지'}[a[0]];
+const leaves=()=>{const A=pages(),n={mini:2,glue:2,w:2,c:2,s:1,acc:A.length>8?6:8,ring:1,cls:1}[P.k];if(n===2){const o=[[A[0]]];for(let i=1;i<A.length-1;i+=2)o.push(A.slice(i,Math.min(i+2,A.length-1)));o.push([A[A.length-1]]);return o}const o=[];for(let i=0;i<A.length;i+=n)o.push(A.slice(i,i+n));return o};
+const nmL=a=>a[0]==='s'?a[1].t:a[0]==='p'?a[2]+'쪽':{c:'표지',i:'차례',b:'뒤표지'}[a[0]];
 /* 책 아래 차례 : 낱말을 적어 무엇을 배우는 책인지 보이고, 누르면 그 쪽으로 */
-const way=V=>{const A=pages();if(cls()||V.length<2)return`<span aria-live="polite">${V[pi].map(nmL).join(', ')}</span>`;return`<span class="wy">${A.map((a,i)=>{const at=V.findIndex(v=>v.some(q=>q===a||q[0]===a[0]&&q[2]===a[2]));return`<button type="button" data-at="${at}" ${at===pi?'aria-current="true"':''}>${a[0]==='p'?esc(a[1]?a[1].w:'내가 찾은 것'):nmL(a)}</button>`}).join('')}</span><span class="wn" aria-live="polite">${V[pi].map(nmL).join(', ')}</span>`};
+const way=V=>{const A=pages();if(cls()||V.length<2)return`<span aria-live="polite">${V[pi].map(nmL).join(', ')}</span>`;return`<span class="wy">${A.filter(a=>!(P.k==='c'&&a[1]&&a[1].q)).map((a,i)=>{const at=V.findIndex(v=>v.some(q=>q===a||q[0]===a[0]&&q[2]===a[2]));return`<button type="button" data-at="${at}" ${at===pi?'aria-current="true"':''}>${a[0]==='p'?esc(P.k==='c'?cur.c[a[1].j].t:a[1]?a[1].w:'내가 찾은 것'):nmL(a)}</button>`}).join('')}</span><span class="wn" aria-live="polite">${V[pi].map(nmL).join(', ')}</span>`};
 /* 처음에는 표지 하나가 아니라 첫 펼침을 보임 — 하는 일이 바로 보이고 양옆이 비지 않게 */
-const first=()=>({mini:1,glue:1,ring:1,cls:2}[P.k]||0);
-const leaf=(a,s,on)=>{const{w,h}=KD[P.k],l=a[0]==='p'?`${a[2]}쪽 ${esc(a[1]?a[1].t:'내가 더 찾은 것')}. 누르면 낱말을 바꿔요`:nmL(a),b=svg(s,w,h,on?`role="img" aria-label="${l}"`:'aria-hidden="true"');return on&&a[0]==='p'?`<button type="button" class="lf" data-p="${a[2]-1}">${b}</button>`:`<span class="lf">${b}</span>`};
+const first=()=>({mini:1,w:1,c:1,s:1,glue:1,ring:1,cls:2}[P.k]||0);
+const leaf=(a,s,on)=>{const{w,h}=KD[P.k],pg=a[0]==='p'&&P.k!=='c',l=P.k==='c'&&a[0]==='p'?`${a[2]}쪽 ${esc(cur.c[a[1].j].t)}`:a[0]==='p'?`${a[2]}쪽 ${esc(a[1]?a[1].t:'내가 더 찾은 것')}. 누르면 낱말을 바꿔요`:nmL(a),b=svg(s,w,h,on?`role="img" aria-label="${l}"`:'aria-hidden="true"');return on&&pg?`<button type="button" class="lf" data-p="${a[2]-1}">${b}</button>`:`<span class="lf">${b}</span>`};
 function shell(){document.title=un(cur)+' · '+TT0;tint();$('#app').innerHTML=`<div class="one"><header><h1>교과 책 만들기</h1><p class="by">초등교사 홍지희</p>${LK}</header><p class="se" aria-label="만들 책 고르기">${sent()}</p><section class="stg" aria-label="책 미리 보기"></section>
-<footer><div class="fo2"><span class="bw" role="group" aria-label="그림"><button type="button" data-bw="1" aria-pressed="${!!P.bw}">색칠용</button><button type="button" data-bw="0" aria-pressed="${!P.bw}">색 그림</button></span><label class="tt">책 이름 <input type="text" data-tt maxlength="24" value="${esc(ttl())}"></label></div><div class="fo2 r"><button type="button" data-te>선생님용</button><button type="button" data-tv>만드는 방법</button><button type="button" data-o="x" aria-expanded="false">인쇄할 종이</button><label><input type="checkbox" data-hw ${P.how?'checked':''}>방법도 한 장</label></div><button type="button" class="go" data-pr>인쇄하기<small></small></button></footer><p class="mk">글은 새로 썼어요. 교과서와 다른 말은 낱말에서 빼거나 바꾸어 주세요. <span>만든 사람: 초등교사 홍지희</span></p></div>`;draw()}
-const re1=()=>{tint();document.title=un(cur)+' · '+TT0;$('.se').innerHTML=sent();const e=$('[data-tt]');if(document.activeElement!==e)e.value=ttl()};
+<footer><div class="fo2"><span class="bw" role="group" aria-label="그림"><button type="button" data-bw="1" aria-pressed="${!!P.bw}">색칠용</button><button type="button" data-bw="0" aria-pressed="${!P.bw}">색 그림</button></span><label class="tt">책 이름 <input type="text" data-tt maxlength="24" value="${esc(ttl())}"></label></div><div class="fo2 r"><button type="button" data-te>선생님용</button><button type="button" data-tv>만드는 방법</button><button type="button" data-o="x" aria-expanded="false">인쇄할 종이</button><label><input type="checkbox" data-hw ${P.how?'checked':''}>방법도 한 장</label></div><button type="button" class="go" data-pr>인쇄하기<small></small></button></footer><p class="mk">글은 새로 썼어요. 교과서와 다른 말은 낱말에서 빼거나 바꾸어 주세요. <span>만든 사람: 초등교사 홍지희</span></p></div>`;$('.one').dataset.k=P.k;draw()}
+const re1=()=>{tint();$('.one').dataset.k=P.k;document.title=un(cur)+' · '+TT0;$('.se').innerHTML=sent();const e=$('[data-tt]');if(document.activeElement!==e)e.value=ttl()};
 /* 색칠용은 선 그림을 먼저 만들고 다시 그림 */
 async function ready(f){setK();jobs=[];let r=f();if(jobs.length){const J=jobs;for(const[k,s]of J)if(!LINE.has(k))LINE.set(k,await line(s,cur.s==='math'&&k.includes('|plain:')));setK();jobs=[];r=f()}return r}
 async function draw(d=0){const n=++seq,v=$('.stg');if(!v)return;const V=leaves();pi=Math.max(0,Math.min(pi,V.length-1));try{const{w,h}=KD[P.k],m=V.length>1?2:0,W=[];for(let i=pi-m;i<=pi+m;i++)W.push(i);
  const G=await ready(()=>W.map(i=>V[i]?V[i].map(inner):null));if(n!==seq)return;const gp=(x,k)=>G[x]?`<div class="gp${k?'':' on'}${V[W[x]].length===1?' s1':''}"${k?` data-t="${W[x]-pi}"`:''}>${G[x].map((s,i)=>leaf(V[W[x]][i],s,!k)).join('')}</div>`:'',A=V[pi];
- v.className=`stg k-${P.k}`;v.style.cssText=`--r:${F(w/h)};--c:${P.k==='acc'?V[0].length:P.k==='ring'||P.k==='cls'?1:2};--dx:${d*46}px`;
+ v.className=`stg k-${fold()?'mini':P.k}`;v.style.cssText=`--r:${F(w/h)};--c:${P.k==='acc'?V[0].length:P.k==='ring'||P.k==='s'||P.k==='cls'?1:2};--dx:${d*46}px`;
  v.innerHTML=`<div class="rw"><div class="sd0 l">${m?gp(0,1)+gp(1,1):''}</div>${gp(m)}<div class="sd0">${m?gp(m+1,1)+gp(m+2,1):''}</div></div>${m?`<p class="wh"><button type="button" data-t="-1" aria-label="앞 쪽" ${pi?'':'disabled'}>${LF}</button>${way(V)}<button type="button" data-t="1" aria-label="뒤 쪽" ${pi<V.length-1?'':'disabled'}>${RT}</button></p>`:''}`;
- const q=cls()?pages().length:(await ready(sheets)).length,e=$('.go[data-pr] small');if(n===seq&&e)e.textContent=(cls()?'반 전체 ':'아이마다 ')+`A4 ${q+(P.how&&cls()?1:0)}장`}
+ const q=cls()?pages().length:(await ready(sheets)).length,e=$('.go[data-pr] small');if(n===seq&&e)e.textContent=(cls()?'반 전체 ':'아이마다 ')+`A4 ${q+0}장`}
  catch(x){if(n===seq)v.innerHTML='<p class="wh">책을 그리지 못했어요. 다른 단원을 골라 주세요.</p>';console.error(x)}}
 const turn=d=>{const n=leaves().length,q=Math.max(0,Math.min(n-1,pi+d));if(q===pi)return;pi=q;const k=document.activeElement&&document.activeElement.dataset.t;draw(Math.sign(d)).then(()=>k&&re(`.wh [data-t="${k}"]:not(:disabled)`))};
 /* ---- 펼침 ---- 문장 바로 아래에, 고를 것마다 실제 그림·실제 쪽을 보여 줌 */
 const artw=(a,id,i)=>{CCART.look=CCART.lookOf(id,i);CCART.flat=0;return CCART.svg(a,{})};
-const pv={mini:()=>face(['p',B[0],1])+face(['p',B[1]||null,2]),glue:()=>face(['p',B[0],1])+face(['p',B[1]||null,2]),acc:()=>face(['c'])+[0,1,2].map(i=>face(['p',B[i]||null,i+1])).join(''),ring:()=>face(['c']),cls:()=>face(['c'])};
+const it2=()=>[0,1].map(item),B3=()=>B.length<3||B[0]&&B[0].w===undefined?[0,1,2].map(item):B.slice(0,3),pv={w:()=>it2().map((p,i)=>face(['p',p,i+1])).join(''),c:()=>face(['p',{j:0},1])+face(['p',{j:0,q:1},2]),s:()=>face(['s',cur.c[0],0]),mini:()=>B3().slice(0,2).map((p,i)=>face(['p',p,i+1])).join(''),glue:()=>B3().slice(0,2).map((p,i)=>face(['p',p,i+1])).join(''),acc:()=>face(['c'])+B3().map((p,i)=>face(['p',p,i+1])).join(''),ring:()=>face(['c']),cls:()=>face(['c'])};
 const PK={
  g:()=>['몇 학년 책인가요?',`<div class="gs">${[1,2,3,4,5,6].map(n=>`<button type="button" data-g="${n}" ${n===P.g?'aria-current="true"':''}>${n}<small>학년</small></button>`).join('')}</div>`],
  s:()=>['어느 과목인가요?',`<ul class="ti c${subj().length}">${subj().map(k=>{const u=D.find(u=>u.s===k);return`<li><button type="button" data-j="${k}" style="--c:${SJ[k][1][1]}" ${k===cur.s?'aria-current="true"':''}>${artw(u.cv,u.id,0)}<b>${SJ[k][0]}</b></button></li>`}).join('')}</ul>`],
  u:()=>{const U=D.filter(u=>u.s===cur.s),Q=[...new Set(U.map(u=>u.q))],t=k=>cls()?`<button type="button" class="ln" data-tm="${k}" ${term1()&&cur.q===k?'aria-current="true"':''}>${k?k+'학기':'모든'} 낱말 고루 넣기</button>`:'';return['무엇을 배웠나요?',Q.map(q=>{const g=U.filter(u=>u.q===q);return`${q||cls()?`<h3>${q?q+'학기':''}${t(q)}</h3>`:''}<ul class="ti c${g.length===5||g.length===6?6:4}">${g.map((u,i)=>`<li><button type="button" data-u="${u.id}" ${u===cur&&!term1()?'aria-current="true"':''}>${artw(u.cv,u.id,0)}<b>${esc(un(u))}</b></button></li>`).join('')}</ul>`}).join('')+(cur.s==='soc'&&P.g>3||cur.s==='ko'||cur.s==='en'?'<p class="nt">교과서 단원이 아니라 큰 주제로 묶었어요.</p>':'')]},
  w:()=>{const U=term1()?units():[cur],c=KD[P.k].c,q=B.filter(p=>!p).length;return[cls()?'몇 명이 만드나요?':'배운 낱말을 골라요',`<div class="tl">${cls()?`<label>만드는 아이 <select data-n>${c.map(n=>`<option value="${n}" ${n===cnt()?'selected':''}>${n}명</option>`).join('')}</select></label>`:c.length>1?`<span class="cs">${c.map(n=>`<button type="button" data-kn="${n}" aria-pressed="${n===cnt()}">${n}가지</button>`).join('')}</span>`:''}<span>그림을 누르면 빼거나 다시 넣어요.${q?` 지금은 ${q}쪽이 아이가 스스로 찾은 것을 쓰는 쪽이에요.`:''}</span><button type="button" class="ln" data-re>다른 낱말로 섞기</button></div>${U.map(u=>`${U.length>1?`<h3>${esc(un(u))}</h3>`:''}<ul class="ti c4 wt">${u.l.map((w,i)=>{const on=!P.off[u.id+'/'+i],n=B.findIndex(p=>p&&p.id===u.id&&p.i===i);return`<li><button type="button" data-w="${u.id}/${i}" aria-pressed="${on}">${artw(w[3],u.id,i)}<b>${esc(w[0])}</b><small>${on?n<0?'남는 낱말':n+1+'쪽':'뺐어요'}</small></button></li>`}).join('')}</ul>`).join('')}`]},
- k:async()=>{const G=await ready(()=>Object.keys(KD).map(k=>as({k},()=>pv[k]())));return['어떤 책으로 만들까요?',`<div class="ks">${Object.entries(KD).map(([k,v],i)=>`<div class="k-${k}"><button type="button" data-k="${k}" ${k===P.k?'aria-current="true"':''}><span>${G[i]}</span><b>${v.n}</b><small>${v.d}</small></button>${k==='ring'?`<p>${Object.entries(SH).map(([s,q])=>`<button type="button" class="ln" data-sh="${s}" ${k===P.k&&s===P.shp?'aria-current="true"':''}>${q.n} 모양</button>`).join('')}</p>`:''}</div>`).join('')}</div>`]},
+ k:async()=>{const G=await ready(()=>Object.keys(KD).map(k=>as({k},()=>pv[k]())));const bk=(a,b)=>Object.entries(KD).slice(a,b).map(([k,v],i0)=>{const i=a+i0;return`<div class="k-${k}"><button type="button" data-k="${k}" ${k===P.k?'aria-current="true"':''}><span>${G[i]}</span><b>${v.n}</b><small>${v.d}</small></button>${k==='ring'?`<p>${Object.entries(SH).map(([s,q])=>`<button type="button" class="ln" data-sh="${s}" ${k===P.k&&s===P.shp?'aria-current="true"':''}>${q.n} 모양</button>`).join('')}</p>`:''}</div>`}).join('');return['무엇으로 만들까요?',`<div class="ks lv3">${bk(0,3)}</div><h3>책 모양을 골라 만들기 <span>낱말 책을 다섯 가지 모양과 여섯 가지 활동으로 만들어요.</span></h3><div class="ks">${bk(3)}</div>`]},
+ q:async()=>{const G=await ready(()=>cur.c.map(c=>svg(C3(c),210,297,'aria-hidden="true"')));return['몇 장을 인쇄할까요? <small>누르면 빼거나 다시 넣어요.</small>',`<div class="ks lv3 q3">${cur.c.map((c,i)=>`<div class="k-s"><button type="button" data-s3="${i}" aria-pressed="${on3(i)}"><span>${G[i]}</span><b>${esc(c.t)}</b><small>${on3(i)?'인쇄해요':'뺐어요'}</small></button></div>`).join('')}</div>`]},
  f:async()=>{const p=B.find(Boolean)||item(0),f0=P.fill,L=[5,0,1,2,3,4],G=await ready(()=>L.map(f=>{P.fill=f;try{return face(['p',{...p,f:undefined},1])}finally{P.fill=f0}}));return[`쪽마다 무엇을 할까요? <small>'${esc(p.w)}' 쪽으로 견주어 보세요.</small>`,`<div class="fs">${L.map((f,i)=>`<button type="button" data-f="${f}" ${f===fill()?'aria-current="true"':''}>${G[i]}<b>${FN(f)}</b></button>`).join('')}</div>`]},
  x:async()=>{const{w,h}=KD[P.k],S=await ready(()=>cls()?pages().map(a=>svg(inner(a),w,h)):sheets().map(o=>svg(o[1],...wh(o)))),l=!cls()&&sheets()[0][0]==='l';return[cls()?`반 전체 A4 ${S.length}장 <small>한 아이가 한 장씩 맡아요.</small>`:`아이마다 A4 ${S.length}장 <small>${KD[P.k].d}.</small>`,`<div class="ps${S.length===1?' n1':''}" style="--sw:${cls()?200:l?420:300}px">${S.join('')}</div>`]},
  p:()=>{const c=B[at],L=pool(),use=new Set(cls()?[]:B.filter((p,j)=>p&&j!==at).map(p=>p.i));return[`${at+1}쪽에 넣을 낱말`,`<ul class="ti c6 wt">${L.map(([u,i],k)=>use.has(k)&&!cls()?'':`<li><button type="button" data-ch="${k}" ${c&&c.id===u.id&&c.i===i?'aria-current="true"':''}>${artw(u.l[i][3],u.id,i)}<b>${esc(u.l[i][0])}</b></button></li>`).join('')}<li><button type="button" data-ch="x" ${c?'':'aria-current="true"'}><span class="em">아이가 그리고<br>쓰는 쪽</span><b>내가 더 찾은 것</b></button></li></ul>`]}};
@@ -305,7 +339,9 @@ const tTab=(R0,own)=>`<table><thead><tr><th>쪽</th><th>낱말</th><th>${own?'�
 function tcls(){const n=B.length,U=units(),k=SJ[cur.s][0],t=term1()?`${P.g}학년 ${cur.q?cur.q+'학기 ':''}${k}`:cur.u,R0=B.map((p,i)=>withF(p,()=>tRow(p,i+1))),pg=[[]];let h=0;for(const r of R0){const q=tH(r);if(h+q>236){pg.push([]);h=0}pg[pg.length-1].push(r);h+=q}
  const fl=[['마음 열기',10,'한 사람이 한 쪽씩 맡아 반 전체가 책 한 권을 만든다고 알려 줘요. 종이를 뽑아 맡을 낱말을 정해요.'],['낱말 살피기',20,'맡은 낱말을 교과서에서 찾아 읽고, 뜻을 짝에게 말해요. 낱말이 어려운 아이는 짝과 쪽을 바꾸어도 좋아요.'],['쪽 채우기',30,tDo()+' 먼저 마친 아이는 표지를 색칠해요.'],['묶고 나누기',20,'차례에 이름을 쓰고 번호대로 모아 묶어요. 한 사람씩 내가 만든 쪽을 읽어 줘요.']],hd=(m,c)=>`<header><h1>${esc(t)} <small>${m}</small></h1><p>${c}</p></header>`,ft=i=>`<footer><span>${MATS()}. 반 전체 A4 ${n+3}장.</span><span>${i} / ${pg.length+1}</span></footer>`;
  return[`<div class="tp">${hd('우리 반 책, 선생님용',`${n}명이 한 쪽씩, ${FN(fill())}`)}<section><h2>수업 흐름 <small>두 시간(80분)에 맞춘 보기예요.</small></h2><ol>${fl.map(q=>`<li><b>${q[0]}</b><i>${q[1]}분</i><span>${q[2]}</span></li>`).join('')}</ol></section><section><h2>살펴볼 점</h2>${U.filter(u=>B.some(p=>p&&p.id===u.id)).map(u=>`<p class="tq">${U.length>1?`<b>${esc(u.u)}</b> `:''}${esc(u.tip)}</p>`).join('')}</section><section><h2>빠진 쪽이 있을 때</h2><p>쉬는 아이의 쪽은 다음 날 채워 끼우거나, 먼저 마친 아이가 한 쪽 더 맡아요. 아이 수가 바뀌면 화면의 '만드는 아이'에서 고쳐 다시 인쇄해요.</p></section>${ft(1)}</div>`,...pg.map((a,i)=>`<div class="tp">${hd('예시 답','생각을 묻는 물음은 답이 여러 가지예요.')}<section>${tTab(a)}</section>${ft(i+2)}</div>`)]}
-const tpages=()=>cls()?tcls():[tpage()];
+const tpages=()=>L3()?[tlv()]:cls()?tcls():[tpage()];
+function tlv(){const w=P.k==='w',red=t=>esc(t).replace(/\[([^\]]+)\]/g,'<u>$1</u>'),fl={w:[['낱말 읽기',10,'그림을 보고 어떤 낱말일지 말한 뒤, 낱말과 뜻을 함께 읽어요.'],['쓰기',20,en()?'소리 내어 읽으며 네 줄에 맞추어 따라 쓰고, 한 번 더 써요.':kid()?'흐린 글자를 따라 쓰고, 아래 칸에 한 번 더 써요.':'뜻을 덮고 짝에게 말해 본 다음, 내 말로 바꾸어 써요.'],['책 만들기',10,'오려 접어 책으로 세우고 짝과 바꾸어 읽어요.']],c:[['원리 읽기',10,'왼쪽 그림에서 보이는 것을 말하고 원리를 읽어요.'],['정리하기',20,'왼쪽을 가리고 오른쪽 빈칸을 채운 뒤, 물음에 내 생각을 써요.'],['책 만들기',10,'오려 접어 책으로 세우고 배운 것을 짝에게 설명해요.']],s:[['시작할 때',5,'1번에 짐작한 것을 써요. 틀려도 지우지 않고 끝에 다시 견주어요.'],['배우며',25,'살펴보거나 해 본 것을 2번에 나타내고, 3번 빈칸으로 정리해요.'],['마칠 때',10,'4번은 책을 덮고 써요. 5번에서 더 배우고 싶은 것을 골라요.']]}[P.k];
+ return`<div class="tp"><header><h1>${esc(cur.u)} <small>선생님용</small></h1><p>${tag()}, ${KD[P.k].n}</p></header><section><h2>쓰는 차례 <small>한 시간(40분)에 맞춘 보기예요.</small></h2><ol>${fl.map(q=>`<li><b>${q[0]}</b><i>${q[1]}분</i><span>${q[2]}</span></li>`).join('')}</ol></section><section><h2>살펴볼 점</h2><p>${esc(cur.tip)}</p></section><section><h2>${w?'낱말과 뜻':'예시 답'} <small>${w?'아이가 제 말로 쓴 뜻은 달라도 좋아요.':'물음의 답은 여러 가지예요. 빈칸은 뜻이 같으면 맞아요.'}</small></h2>${w?`<table class="tw"><thead><tr><th>쪽</th><th>낱말</th><th>뜻</th><th>글에서</th></tr></thead><tbody>${B.map((p,i)=>p?`<tr><td>${i+1}</td><th>${esc(p.w)}</th><td>${esc(p.m||p.gl)}</td><td>${esc(p.t)}</td></tr>`:'').join('')}</tbody></table>`:cur.c.map(c=>`<div class="tc3"><h3>${esc(c.t)}</h3><p>${red(c.g[0])}</p><p>${red(c.g[1])}</p>${P.k==='c'?`<p><b>${esc(c.q)}</b> ${esc(c.a)}</p>`:`<p><b>${esc(c.f)}</b> ${esc(c.s)}</p><p><b>${esc(c.d)}</b> ${c.b.map(esc).join(', ')}</p>`}</div>`).join('')}</section><footer><span>${MATS()}. 아이마다 A4 ${sheets().length}장.</span></footer></div>`}
 function tpage(){const n=B.length,two=n>7||P.k==='glue',m=two?[10,20,30,20]:[5,10,15,10],p=B.find(Boolean),W=B.filter(Boolean).map(q=>q.w),S=KD[P.k],k=SJ[cur.s],own=fill()===3||fill()===4,e=B.indexOf(null);
  const fl=[['마음 열기',`표지 그림에서 보이는 것을 말해요.${cur.s==='math'?' 이 단원에서 배운 것 가운데 떠오르는 것을 나누어요.':p?` “${esc(p.u)}” 하고 물으며 시작해요.`:''}`],['낱말 살피기',`낱말 ${W.length}개를 함께 읽고, 아는 것과 처음 보는 것을 나누어요. 아래 '살펴볼 점'을 이때 짚어 주세요.`],['책 채우기',tDo()+' 먼저 마친 아이는 그림을 색칠해요.'],['만들고 나누기',{mini:'한 번 접어 오린 뒤 책 모양으로 세워요.',acc:'길게 오려 이어 붙이고 번갈아 접어요.',glue:'반으로 접은 종이를 차례대로 붙여요.',ring:'모양대로 오려 구멍을 뚫고 묶어요.'}[P.k]+' 짝과 바꾸어 읽고 뒤표지에 새롭게 알게 된 것을 써요.']];
  return`<div class="tp n${n}"><header><h1>${esc(cur.u)} <small>선생님용</small></h1><p>${P.g}학년 ${cur.q?cur.q+'학기 ':''}${k[0]}, ${S.n} ${n}가지 낱말, ${FN(fill())}</p></header>
@@ -315,7 +351,7 @@ function tpage(){const n=B.length,two=n>7||P.k==='glue',m=two?[10,20,30,20]:[5,1
 <footer><span>${MATS()}. 아이마다 A4 ${sheets().length}장.</span></footer></div>`}
 function teach(){setK();const e=document.createElement('div');e.className='ov';e.innerHTML=`<section class="cb tc" role="dialog" aria-modal="true" aria-label="선생님용 한 장"><header><h2>선생님용</h2><button type="button" class="go" data-tpr>인쇄하기</button><button type="button" data-cx>닫기</button></header><div tabindex="0">${tpages().join('')}</div></section>`;at=-2;document.body.append(e);$('.go',e).focus()}
 /* 인쇄 : 종이 + 만드는 방법 한 장. 선생님용 창이 열려 있으면 그 한 장만 */
-const paper=()=>[...sheets(),...(P.how?[howS()]:[])].map(o=>`<article class="pg ${o[0]}">${svg(o[1],...wh(o))}</article>`).join('');
+const paper=()=>[...sheets(),...(P.how&&P.k!=='s'?[howS()]:[])].map(o=>`<article class="pg ${o[0]}">${svg(o[1],...wh(o))}</article>`).join('');
 function sheet(){setK();$('#sheet').innerHTML=$('.ov .tp')?tpages().map(t=>`<article class="pg">${t}</article>`).join(''):paper()}
 addEventListener('beforeprint',()=>{if(D)sheet()});
 /* ---- 만드는 방법 화면 ---- */
@@ -337,9 +373,10 @@ document.addEventListener('click',x=>{if(x.target.classList&&x.target.classList.
  else if(d.tm!==undefined){P.rg='term';to(D.find(u=>u.s===cur.s&&u.q===+d.tm));shut()}
  else if(d.at)turn(+d.at-pi);
  else if(d.t)turn(+d.t);
- else if(d.k||d.sh){const was=P.k;P.k=d.k||'ring';if(d.sh)P.shp=d.sh;save();if(was==='cls'||cls()||B.length!==cnt())deal();P.ttl='';pi=first();re1();shut();draw()}
+ else if(d.s3){const o=P.so=P.so||{},q=cur.id+'/'+d.s3;if(o[q])delete o[q];else if(pages().length>1)o[q]=1;else return toast('한 장은 인쇄해야 해요');save();pi=0;re1();draw();pick('q',1).then(()=>re(`[data-s3="${d.s3}"]`))}
+ else if(d.k||d.sh){const was=P.k,l0=L3();P.k=d.k||'ring';if(d.sh)P.shp=d.sh;save();if(l0||L3()||was==='cls'||cls()||B.length!==cnt())deal();P.ttl='';pi=first();re1();shut();draw()}
  else if(d.kn){P.n[P.k]=+d.kn;save();deal();pi=first();re1();draw();pick('w',1).then(()=>re(`[data-kn="${d.kn}"]`))}
- else if(d.bw!==undefined){P.bw=+d.bw;save();$$('[data-bw]').forEach(e=>e.setAttribute('aria-pressed',e===b));draw();if(OP&&'kfx'.includes(OP))pick(OP,1)}
+ else if(d.bw!==undefined){P.bw=+d.bw;save();$$('[data-bw]').forEach(e=>e.setAttribute('aria-pressed',e===b));draw();if(OP&&'kfxq'.includes(OP))pick(OP,1)}
  else if(d.f!==undefined){P.fill=+d.f;save();if(cls())deal();if(!pi&&P.k!=='acc')pi=cls()?2:1;re1();shut();draw()}
  else if(d.w){const k=d.w.lastIndexOf('/'),id=d.w.slice(0,k),u=D.find(u=>u.id===id);if(P.off[d.w])delete P.off[d.w];else if(u.l.filter((_,i)=>!P.off[id+'/'+i]).length===1)return toast('낱말을 하나는 남겨 주세요');else P.off[d.w]=1;save();deal();re1();draw();pick('w',1).then(()=>re(`[data-w="${d.w}"]`))}
  else if(d.re!==undefined){deal(1);re1();draw();pick('w',1).then(()=>re('[data-re]'))}
@@ -356,6 +393,6 @@ async function load(h,o){if(h)P.g=+h[1];if(!D)$('#app').innerHTML='<p class="wai
  D=a;const id=h?location.hash.slice(1):P.id,j=h&&h[2]||P.s;cur=D.find(u=>u.id===id)||D.find(u=>u.s===j)||D[0];P.s=cur.s;P.id=cur.id;pi=first();if(!les().length)cur.l.forEach((_,i)=>delete P.off[key(i)]);save();deal();if(h&&h[2]&&cur.id!==id)o='u';addr();shell();if(o)pick(o)}
 /* 주소만 바뀌었을 때. #3-sci처럼 과목까지만 적힌 주소는 단원을 고르는 그림을 펼쳐 둠 */
 addEventListener('hashchange',()=>{const h=hs();if(h&&(!cur||cur.id!==location.hash.slice(1))){P.ttl='';load(h)}});
-window.BKTEST={P,KD,SH,get D(){return D},get B(){return B},set B(v){B=v},blank,qu,hint,set(id,k,o={}){cur=D.find(s=>s.id===id);P.s=cur.s;P.k=k;P.ttl='';Object.assign(P,o);deal()},ready,pages,inner,svg,sheets,wh,paper,item,HOW,step,draw,pick,tpage,tpages,teach,cnt};
+window.BKTEST={P,KD,SH,get D(){return D},get B(){return B},set B(v){B=v},blank,qu,hint,set(id,k,o={}){cur=D.find(s=>s.id===id);P.s=cur.s;P.k=k;P.ttl='';Object.assign(P,o);deal()},ready,pages,inner,svg,sheets,wh,paper,item,HOW,step,draw,pick,tpage,tpages,teach,cnt,C3,W1,P2,Q2};
 load(hs());
 })();
