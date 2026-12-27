@@ -1,9 +1,9 @@
 /* 1학년 수학 화면(2026-12-27). 천 위에 진짜 물건을 놓고 눌러 가며 배움. 물음은 한 줄 + 목소리, 틀리면 답 대신 함께 다시 해 봄. 단원 내용은 u<단원>.js */
 (function () {
-  var D = document, $ = i => D.getElementById(i), st = $('st'), KEY = 'hj-g1math-v1', db = {}, cur = -1, sno = 0, run = 0, U = 86, HO = '';
+  var D = document, $ = i => D.getElementById(i), st = $('st'), KEY = 'hj-g1math-v1', db = {}, SOL = 0, cur = -1, sno = 0, run = 0, U = 86, HO = '';
   try { db = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) { }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch (e) { } }
-  var R = Math.random, ri = (a, b) => a + Math.floor(R() * (b - a + 1)), nn = x => Array.isArray(x) ? ri(x[0], x[1]) : x, KS = Object.keys(OB), last = '';
+  var R = Math.random, ri = (a, b) => a + Math.floor(R() * (b - a + 1)), nn = x => Array.isArray(x) ? ri(x[0], x[1]) : x, last = '';
   function kd(k) { if (k) return last = k; var L = KS.filter(x => x !== last); return last = L[ri(0, L.length - 1)] }
   function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = ri(0, i), t = a[i]; a[i] = a[j]; a[j] = t } return a }
   var wait = ms => new Promise(r => setTimeout(r, ms));
@@ -18,7 +18,8 @@
   var scr = x => Array.isArray(x) ? x[0] : x;
   /* 숫자: 쓰는 차례 그대로 그린 획(활동 '따라 쓰기'와 같은 모양) */
   var NUM = [['M50 14C28 14 20 40 20 70C20 100 28 126 50 126C72 126 80 100 80 70C80 40 72 14 50 14'], ['M50 14L50 126'], ['M23 42C23 24 36 14 50 14C67 14 78 25 78 41C78 66 40 94 22 126L80 126'], ['M24 33C29 20 38 14 50 14C65 14 75 24 75 38C75 54 63 65 45 65C66 65 80 77 80 95C80 114 66 126 49 126C34 126 25 119 20 106'], ['M55 14L18 90L84 90', 'M63 54L63 126'], ['M32 16L27 65C34 58 43 55 52 55C69 55 80 69 80 89C80 111 67 126 48 126C34 126 25 119 20 107', 'M32 16L76 16'], ['M66 14C40 30 22 60 22 91C22 112 34 126 50 126C67 126 79 113 79 97C79 80 67 69 51 69C36 69 25 79 22 92'], ['M23 16L23 42', 'M23 16L79 16C65 46 53 82 49 126'], ['M75 34C70 20 61 14 50 14C35 14 25 24 25 38C25 68 80 64 80 97C80 114 67 126 50 126C33 126 20 114 20 97C20 66 81 62 75 34'], ['M77 43C74 24 64 14 50 14C33 14 22 27 22 44C22 61 33 72 49 72C65 72 75 60 77 43L72 126']];
-  function dg(n, c) { return '<svg class="dg ' + (c || '') + '" viewBox="4 0 92 140" role="img" aria-label="' + n + '">' + NUM[n].map(d => '<path d="' + d + '"/>').join('') + '</svg>' }
+  NUM[10] = NUM[1].concat(NUM[0]).map((d, i) => d.replace(/([-\d.]+) ([-\d.]+)/g, (m, x, y) => (x * .62 + (i ? 45 : -14)).toFixed(1) + ' ' + y));
+  function dg(n, c) { if (n > 9) return '<span class="dn">' + String(n).split('').map(d => dg(+d)).join('') + '</span>'; return '<svg class="dg ' + (c || '') + '" viewBox="4 0 92 140" role="img" aria-label="' + n + '">' + NUM[n].map(d => '<path d="' + d + '"/>').join('') + '</svg>' }
   /* 무대: 가로 1600×760, 세로로 긴 화면 800×980 좌표 */
   var G = { W: 1600, H: 760, p: 0 };
   function fit() { var b = $('box').getBoundingClientRect(), k = Math.min(b.width / G.W, b.height / G.H); st.style.width = G.W + 'px'; st.style.height = G.H + 'px'; st.style.transform = 'translate(' + (b.width - G.W * k) / 2 + 'px,' + (b.height - G.H * k) / 2 + 'px) scale(' + k + ')' }
@@ -33,7 +34,7 @@
     var P = []; rows.forEach((c, i) => { for (var t = 0; t < c; t++) P.push([cx + (t - (c - 1) / 2) * gx + (R() - .5) * (j || 0), cy + (i - (rows.length - 1) / 2) * gy + (R() - .5) * (j || 0)]) }); return P
   }
   function ask(t) { $('q').textContent = scr(t); Q = [t]; return say(t) } var Q = [];
-  function mark(e, n) { var b = D.createElement('b'); b.className = 'mk'; b.innerHTML = dg(n); e.append(b); e.classList.add('up') }
+  function mark(e, n) { var b = D.createElement('b'); b.className = 'mk' + (n > 9 ? ' w2' : ''); b.innerHTML = dg(n); e.append(b); e.classList.add('up') }
   function done() { $('nx').hidden = 0; $('nx').focus({ preventScroll: true }) }
   var alive = my => my === run;
   /* 수 고르기 */
@@ -88,7 +89,7 @@
       var n = o.n, ro = 0, x = G.W / 2, y = G.p ? 470 : 385, z = G.p ? 5.2 : 4.7; if (!o.one) ask(W.write(n)); else { $('q').textContent = scr(W.write(n)); Q = [W.write(n)]; say(W.write(n)) }
       var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'wr'); s.setAttribute('viewBox', '-25 -8 150 156'); s.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + 150 * z + 'px;height:' + 156 * z + 'px'; st.append(s);
       s.innerHTML = '<rect x="-20" y="-3" width="140" height="146" rx="9"/><path class="ax" d="M50 -3V143M-20 70H120"/>' + NUM[n].map(d => '<path class="gd" d="' + d + '"/>').join('') + '<g class="ink"></g>' + NUM[n].map(d => '<path class="fl" d="' + d + '"/>').join('') + '<circle class="dt" r="6.5"/><path class="ar" d="M-3 -4L3 0L-3 4"/>';
-      if (!o.one && !G.p) { var k = kd(); spots(n, 275, 385, 178, 165, n > 4 ? 3 : 2, 0).forEach(p => pic(k, p[0], p[1], .74)); el('div', 'rd2', 1330, 385, '<span>' + NA[n] + '</span><i>' + SI[n] + '</i>'); if (!n) st.lastChild.innerHTML = '<span>영</span>' }
+      if (!o.one && !G.p) { var k = kd(); spots(n, 275, 385, 178, n > 9 ? 142 : 165, n > 9 ? 2 : n > 4 ? 3 : 2, 0).forEach(p => pic(k, p[0], p[1], n > 9 ? .64 : .74)); el('div', 'rd2', 1330, 385, '<span>' + NA[n] + '</span><i>' + SI[n] + '</i>'); if (!n) st.lastChild.innerHTML = '<span>영</span>' }
       var F = [].slice.call(s.querySelectorAll('.fl')), Ln = F.map(p => p.getTotalLength()), i = 0, at = 0, down = 0, dt = s.querySelector('.dt'), ar = s.querySelector('.ar');
       function paint() { F.forEach((p, j) => { p.style.strokeDasharray = Ln[j] + ' ' + (Ln[j] + 9); p.style.strokeDashoffset = j < i ? 0 : j > i ? Ln[j] : Ln[j] - at; p.style.opacity = j < i || (j === i && at > 1) ? 1 : 0 }); if (i < F.length) { var a = F[i].getPointAtLength(at), b = F[i].getPointAtLength(Math.min(Ln[i], at + 4)), t = Math.atan2(b.y - a.y, b.x - a.x) * 57.3; dt.setAttribute('cx', a.x); dt.setAttribute('cy', a.y); ar.setAttribute('transform', 'translate(' + a.x + ' ' + a.y + ') rotate(' + t + ')') } dt.style.display = ar.style.display = i < F.length ? '' : 'none' }
       paint(); s.dataset.ro = 0;
@@ -144,10 +145,11 @@
       function go() { B.forEach(b => b.remove()); var a = ri(1, 9), b; do b = ri(1, 9); while (b === a); var lock = 0; B = [a, b].map((n, i) => { var e = el('button', 'nc xl', G.W / 2 + (i ? 1 : -1) * (G.p ? 190 : 230), G.p ? 430 : 330, dg(n)); e.onclick = async () => { if (lock) return; if ((n > (i ? a : b)) !== !!s) { lock = 1; e.classList.add('ok'); dots.children[c++].className = 'on'; await say(W.sino(n)); await wait(250); if (!alive(my)) return; c < tot ? go() : done() } else { no(e); say(W.yet()) } }; return e }) }
     }
   };
+/*@ACTS@*/
   function dir(b) { el('div', 'dr', G.W / 2, G.p ? 330 : 250, '<span' + (b ? '' : ' class="on"') + '>앞</span><svg viewBox="0 0 300 20"><path d="M6 10H294"/><path d="M' + (b ? '16 3L6 10L16 17' : '284 3L294 10L284 17') + '"/></svg><span' + (b ? ' class="on"' : '') + '>뒤</span>') }
   /* 진행 */
   function step(i) {
-    run++; sno = i; vq++; st.innerHTML = ''; $('nx').hidden = 1; var L = UNIT.L[cur]; fit(); $('pg').innerHTML = L.S.map((x, j) => '<i class="' + (j < i ? 'd' : j === i ? 'n' : '') + '"></i>').join('');
+    run++; sno = i; vq++; SOL = 0; st.innerHTML = ''; $('nx').hidden = 1; var L = UNIT.L[cur]; fit(); $('pg').innerHTML = L.S.map((x, j) => '<i class="' + (j < i ? 'd' : j === i ? 'n' : '') + '"></i>').join('');
     if (i >= L.S.length) return end(); $('nx').firstChild.textContent = '이어서'; T[L.S[i].a](L.S[i], run)
   }
   function end() {
@@ -163,11 +165,11 @@
   /* 차례: 차시마다 그 차시의 물건 */
   function th(k, x, y, w) { return '<img alt="" src="../img/' + k + '.webp" style="left:' + x + '%;top:' + y + '%;width:' + w + '%">' }
   function thumb(i) {
-    var L = UNIT.L[i], h = ''; if (L.w) h = '<span class="tw">' + dg(L.w) + '</span>'; else if (L.train) h = th('engine', 2, 30, 34) + th('wa', 34, 36, 27) + th('wb', 59, 36, 27) + th('straw', 65, 24, 14); else if (L.seq) h = '<span class="ts">' + L.seq.map(n => dg(n)).join('') + '</span>';
+    var L = UNIT.L[i], h = ''; if (L.th) h = L.th.map(a => th.apply(0, a)).join(''); else if (L.hole) h = '<span class="thh"><img alt="" src="../img/' + L.hole + '.webp"></span>'; else if (L.eq) h = '<span class="te">' + dg(L.eq[0]) + op(L.eq[1]) + dg(L.eq[2]) + '</span>'; else if (L.num) h = '<span class="tw t2">' + dg(L.num) + '</span>'; else if (L.nums) h = '<span class="ts t2">' + L.nums.map(n => dg(n)).join('') + '</span>'; else if (L.bar) h = '<span class="te">' + dg(L.bar[0]) + '<em></em>' + dg(L.bar[1]) + '</span>'; else if (L.w) h = '<span class="tw">' + dg(L.w) + '</span>'; else if (L.train) h = th('engine', 2, 30, 34) + th('wa', 34, 36, 27) + th('wb', 59, 36, 27) + th('straw', 65, 24, 14); else if (L.seq) h = '<span class="ts">' + L.seq.map(n => dg(n)).join('') + '</span>';
     else if (L.plus) h = th('plate', 4, 14, 74) + th('cookie', 15, 34, 22) + th('cookie', 41, 34, 22) + '<i class="ph"></i>'; else if (L.cmp) h = [0, 1, 2, 3].map(x => th('apple', 5 + x * 23, 8, 21)).join('') + [0, 1, 2].map(x => th('mandarin', 5 + x * 23, 56, 21)).join('');
     else { var n = L.k[1], P = n > 5 ? [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]] : [[0, 0], [1, 0], [2, 0], [.5, 1], [1.5, 1]]; h = P.map(p => th(L.k[0], 12 + p[0] * 26, (n > 5 ? 0 : 12) + p[1] * (n > 5 ? 32 : 40), n > 5 ? 22 : 24)).join('') } return '<span class="th">' + h + '</span>'
   }
   function draw() { var d = db[UNIT.id] || {}, f = 0; $('ls').innerHTML = UNIT.L.map((L, i) => { var n = !d[i] && !f ? (f = 1) : 0; return '<li><a href="#' + (i + 1) + '" class="' + (d[i] ? 'd' : n ? 'n' : '') + '">' + thumb(i) + '<b>' + (i + 1) + '</b><span>' + L.t + '</span>' + (d[i] ? '<em>했어요</em>' : '') + '</a></li>' }).join('') }
   function route() { var m = +location.hash.slice(1); if (m >= 1 && m <= UNIT.L.length) { if (cur !== m - 1) open_(m - 1) } else if (cur >= 0) home() } addEventListener('popstate', route); addEventListener('hashchange', route);
-  shape(); draw(); route(); window.G1T = { step: step, db: db }
+  shape(); draw(); route(); window.G1T = { step: step, db: db, sol: wr => SOL ? SOL(wr) : null }
 })();
