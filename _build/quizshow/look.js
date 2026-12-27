@@ -1,0 +1,32 @@
+/* 퀴즈쇼에서 함께 쓰는 그림(메뉴·판): 열기구·구슬 병·모양 고르기 (2026-12-27) */
+var QL = (function () {
+  var COL = ['#C75B4C', '#4A78A6', '#5B9070', '#D49B2F', '#86689F', '#3F8E92'], KEY = 'hj-quiz-look';
+  var L = { b: 'dr', s: 'air' }; try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (o.b === 'pic') L.b = 'pic'; if (o.s === 'jar') L.s = 'jar' } catch (e) {}
+  function set(k, v) { L[k] = v; try { localStorage.setItem(KEY, JSON.stringify(L)) } catch (e) {} }
+  var DEF = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qVol"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#1b2440" stop-opacity=".1"/><stop offset="1" stop-color="#1b2440" stop-opacity=".45"/></linearGradient><linearGradient id="qGl"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".16" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-color="#8fb0ba" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient><radialGradient id="qBall" cx=".35" cy=".3" r=".75"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#1b1430" stop-opacity=".45"/></radialGradient></defs></svg>';
+  var ENV = 'M0 -120C70 -120 104 -72 104 -22C104 34 52 76 28 112H-28C-52 76 -104 34 -104 -22C-104 -72 -70 -120 0 -120Z';
+  function balloon(c, t) {
+    function k(a) { return 'C' + a * .67 + ' -120 ' + a + ' -72 ' + a + ' -22C' + a + ' 34 ' + a * .5 + ' 76 ' + a * .27 + ' 112' }
+    var s = '<path d="' + ENV + '" fill="' + c + '"/>';
+    [[104, 64], [24, -24], [-64, -104]].forEach(function (p) { var b = p[1]; s += '<path d="M0 -120' + k(p[0]) + 'H' + b * .27 + 'C' + b * .5 + ' 76 ' + b + ' 34 ' + b + ' -22C' + b + ' -72 ' + b * .67 + ' -120 0 -120Z" fill="#F7EBD3"/>' });
+    s += '<path d="M-104 -38Q0 -4 104 -38L101 18Q0 58 -101 18Z" fill="' + c + '"/><path d="' + ENV + '" fill="url(#qVol)"/><path d="M-26 114L-20 146M26 114L20 146M-9 115L-7 146M9 115L7 146" stroke="#6b5238" stroke-width="2"/><path d="M-28 111H28L25 119H-25Z" fill="#8A6540"/><path d="M-24 145H24L20 176Q0 181 -20 176Z" fill="#B07F4A"/><path d="M-23 153H23M-22 161H22M-21 169H21M-12 146V178M0 146V179M12 146V178" stroke="#835A2F" stroke-width="1.6"/><rect x="-27" y="142" width="54" height="6" rx="3" fill="#8A6540"/>';
+    return '<svg viewBox="-106 -122 212 304" aria-hidden="true">' + s + (t == null ? '' : '<text class="n" y="26" text-anchor="middle" fill="#fff" stroke="' + c + '" stroke-width="9" paint-order="stroke" stroke-linejoin="round">' + t + '</text>') + '</svg>';
+  }
+  /* 구슬 하나 = 100점. 가장 많은 모둠도 병에 들어가게 구슬 크기를 함께 정함 */
+  function rad(max) { for (var r = 18; r > 5; r -= .5) if (Math.floor(108 / (2 * r)) * Math.floor(150 / (1.78 * r)) >= max) return r; return 5 }
+  function jar(n, c, r, from) {
+    var per = Math.floor(108 / (2 * r)), s = '<ellipse cx="66" cy="184" rx="64" ry="6" fill="#2a1a0c" opacity=".28"/><rect x="6" y="16" width="120" height="168" rx="20" fill="#EFF4F4" opacity=".62"/>', C = c instanceof Array ? c : [c];
+    for (var i = 0; i < n; i++) { var y = Math.floor(i / per), x = i % per, o = (y % 2) * r * .5, w = (108 - per * 2 * r) / 2; s += '<g' + (from != null && i >= from ? ' class="nw" style="animation-delay:' + Math.min(1.2, (i - from) * .09).toFixed(2) + 's"' : '') + '><circle cx="' + (12 + w * .6 + r + x * 2 * r + o * .5).toFixed(1) + '" cy="' + (179 - r - y * 1.78 * r).toFixed(1) + '" r="' + r + '" fill="' + C[(i * 7 + y) % C.length] + '"/><circle cx="' + (12 + w * .6 + r + x * 2 * r + o * .5).toFixed(1) + '" cy="' + (179 - r - y * 1.78 * r).toFixed(1) + '" r="' + r + '" fill="url(#qBall)"/></g>' }
+    return '<svg viewBox="0 0 132 192" aria-hidden="true">' + s + '<rect x="6" y="16" width="120" height="168" rx="20" fill="url(#qGl)" stroke="#fff" stroke-opacity=".85" stroke-width="2.4"/><rect x="18" y="1" width="96" height="16" rx="5" fill="#C9995F"/><path d="M18 6h96M18 11h96" stroke="#8E5F35" stroke-width="1.2" opacity=".6"/><rect x="12" y="14" width="108" height="7" rx="3.5" fill="#fff" opacity=".9"/><rect x="18" y="36" width="8" height="98" rx="4" fill="#fff" opacity=".6"/></svg>';
+  }
+  var TH = {
+    dr: '<svg viewBox="0 0 64 50"><rect x="2" y="2" width="60" height="46" rx="4" fill="#5E3A1B"/><rect x="6" y="6" width="52" height="38" rx="2" fill="#BE8C58"/><rect x="18" y="13" width="28" height="13" fill="#FFF8E6" stroke="#D9B45C" stroke-width="2.500"/><circle cx="32" cy="36" r="4" fill="#E3BE63"/></svg>',
+    pic: '<svg viewBox="0 0 64 50"><rect x="2" y="2" width="60" height="46" rx="2" fill="#8E5F35"/><rect x="7" y="7" width="50" height="36" fill="#BFE0EE"/><path d="M7 43V32Q22 22 36 32T57 28V43Z" fill="#7FAE7C"/><path d="M7 7H24V19H7ZM41 7H57V19H41ZM24 19H41V31H24ZM7 31H24V43H7Z" fill="#F2E4C4" stroke="#D8C49B"/></svg>',
+    air: '<svg viewBox="0 0 64 50"><path d="M32 2C43 2 49 9 49 17C49 25 41 31 37 37H27C23 31 15 25 15 17C15 9 21 2 32 2Z" fill="#C75B4C"/><path d="M32 2C38 2 38 26 34 37H30C26 26 26 2 32 2Z" fill="#F7EBD3"/><path d="M27 41H37L36 48H28Z" fill="#A97743"/></svg>',
+    jar: '<svg viewBox="0 0 64 50"><rect x="17" y="8" width="30" height="40" rx="6" fill="#fff" stroke="#A9BDC0" stroke-width="2"/><rect x="20" y="2" width="24" height="6" rx="2" fill="#B07F4A"/><circle cx="25" cy="41" r="5" fill="#4A78A6"/><circle cx="36" cy="41" r="5" fill="#C75B4C"/><circle cx="31" cy="32" r="5" fill="#D49B2F"/><circle cx="41" cy="33" r="5" fill="#5B9070"/></svg>' };
+  function pick(k, a) { return '<div class="lk" role="group" aria-label="' + (k === 'b' ? '문제 꺼내기' : '점수 보기') + '">' + a.map(function (x) { return '<button type="button" data-k="' + k + '" data-w="' + x[0] + '" aria-pressed="' + (L[k] === x[0]) + '">' + TH[x[0]] + '<span>' + x[1] + '</span></button>' }).join('') + '</div>' }
+  var B = [['dr', '서랍'], ['pic', '그림']], S = [['air', '열기구'], ['jar', '구슬 병']];
+  document.addEventListener('error', function (e) { var i = e.target; if (i.tagName === 'IMG' && i.dataset.p && !i.dataset.x) { i.dataset.x = 1; i.src = 'https://hongjihee1005.github.io/hong_teacher/common/words/img/' + i.dataset.p + '.webp' } }, true);
+  function img(p) { return '<img data-p="' + p + '" src="../../common/words/img/' + p + '.webp" alt="">' }
+  return { COL: COL, L: L, set: set, DEF: DEF, balloon: balloon, jar: jar, rad: rad, pickB: function () { return pick('b', B) }, pickS: function () { return pick('s', S) }, img: img };
+})();
