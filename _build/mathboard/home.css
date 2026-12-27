@@ -1,0 +1,17 @@
+/* 수학 보드게임 메뉴 — 위에서 본 농장(2026-12-27) */
+html:not(#z1):not(#z2):not(#z3) body main:has(>#fa){max-width:none!important;width:auto!important;padding:0!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#fa)>*:not(#fa):not(footer):not(.hj-hero){display:none!important}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#fa)>.hj-hero{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)}
+html:not(#z1):not(#z2):not(#z3) body main:has(>#fa)>footer{padding-left:16px!important;padding-right:16px!important}
+&{position:relative;box-sizing:border-box;min-height:max(600px,calc(100dvh - 69px));display:flex;flex-direction:column;background:#9FBC76;overflow:hidden;color:#4A3414}
+& *{box-sizing:border-box}& i,& em{font-style:normal}& svg text{font-family:bF,sans-serif;font-weight:900;letter-spacing:-.03em}& a{color:inherit;text-decoration:none}
+& .ld{position:absolute;inset:0;width:100%;height:100%}
+& .gs{position:relative;flex:1;display:grid;grid-template-columns:1.050fr .95fr 1.050fr;gap:clamp(24px,4.500vw,96px);padding:clamp(20px,4.200vh,60px) clamp(28px,4.200vw,96px) 0;align-items:start}
+& .gs a{display:block;position:relative;max-width:min(100%,62vh);width:100%;justify-self:center}& .gs a:nth-child(2){margin-top:clamp(20px,5vh,70px)}
+& .gs a>i{display:block;transition:transform .25s}& .gs a>i>svg{display:block;width:100%;height:auto;overflow:visible}& .gs a:hover>i,& .gs a:focus-visible>i{transform:scale(1.025) translateY(-3px)}
+& .gs b,& .tl{font:900 clamp(26px,2.700vw,54px)/1.2 bF,sans-serif!important;letter-spacing:-.05em;color:#fff;-webkit-text-stroke:clamp(6px,.55vw,11px) #4E6B31;paint-order:stroke fill;white-space:nowrap;display:block}& .gs b{margin:0 0 8px 2px}& .gs a:hover b{-webkit-text-stroke-color:#33501B}
+& .gs em{display:block;min-height:1.500em;margin-top:8px;font:900 clamp(17px,1.350vw,27px)/1.3 bF,sans-serif;letter-spacing:-.03em;color:#33431B}
+& .tl{position:absolute;left:clamp(20px,3vw,64px);bottom:clamp(14px,2.800vh,34px);z-index:2;font-size:clamp(28px,2.700vw,54px)!important}
+@media(max-width:900px),(max-aspect-ratio:1/1){& .gs{grid-template-columns:1fr 1fr;gap:26px 24px;padding:18px 20px 90px}& .gs a:nth-child(2){margin:0}& .gs a{max-width:none}& .tl{left:54%;bottom:20%;font-size:clamp(30px,5.600vw,60px)!important}}
+@media(max-width:560px){& .gs{grid-template-columns:1fr;gap:20px;padding:14px 26px 84px}& .gs a{max-width:330px}& .gs em:empty{display:none}& .tl{left:22px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){& .gs a>i{transition:none}}
