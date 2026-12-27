@@ -48,6 +48,9 @@ def places(k):
         R.append([f'{lit(x, y, w, h)};--cp:none', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg;--bk:.92'])
     c, r = P['clock']; cr = r[0] - c[0]
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
+# 세 칸으로 줄을 맞추므로 한 줄에 비슷한 것 셋씩(2026-12-27 선생님 '나열이 그냥 막 된 것 같다'): 게임 / 판과 큐브 / 책 / 생각과 함께 살기. 여기 없는 새 방은 맨 뒤에
+SHORT = {'예산요구서 근거 찾기': '예산 근거', '감염병 코드 판별기': '감염병 코드', '연수 이력 계산기': '연수 이력', '반편성 도우미': '반편성', '상장·수료증 만들기': '상장·수료증', 'PDF 자르기·합치기': 'PDF 합치기'}   # 칸에 맞게 첫 화면에서만 짧게
+ORD = ['수학게임', '3D 체험관', '타자 연습', '체스', '바둑', '루빅스 큐브', '독서교육', '독서골든벨', '글 탐정 사무소', '사고전략', '세계시민교육', '창체 자료실']
 def block(gdir, page):
     N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('선생님 컴퓨터', '#tools'), ('쉬는 시간', 'break/index.html'), ('교실 산책', 'today/index.html'), ('배움터', 'online/index.html')]
     PL = {k: places(k) for k, _ in SCH}; A = PL['c']
@@ -70,9 +73,9 @@ def block(gdir, page):
         for lab, h in parts:
             q = re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"((?: target="_blank" rel="noopener")?)>.*?<span class="nm">(.*?)</span></a>', h, re.S); L += q
             gr += f'<div class="hm-l">{lab and f"<h3>{lab}</h3>"}<p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in q) + '</p></div>'
-        pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else L
+        pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else sorted(L, key=lambda x: ORD.index(x[2]) if x[2] in ORD else 99)
         more = f'<a class="hm-mo" href="{url}" data-g="{k}">{len(L) - len(pk)}개 더 보기</a>' if len(L) > len(pk) and k != 'online' else ''
-        al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3><p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in pk) + more + '</p></div>'
+        al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3>{more}<p>' + ''.join(f'<a href="{u}"{x}>{SHORT.get(t, t)}</a>' for u, x, t in pk) + '</p></div>'
         rm += ('<section class="hm-g hm-r hm-lkd" data-g="tools" aria-label="잠긴 선생님 컴퓨터" hidden><h2 class="sec-h">선생님 컴퓨터</h2><div class="hm-lk"><p>잠겨 있어요. 선생님만 여는 컴퓨터예요.</p><button type="button" class="hm-lb">선생님 모드 켜기</button></div></section>' if lk else '') + f'<section class="hm-g hm-r{to}" data-g="{k}" aria-label="{nm}" hidden><h2 class="sec-h">{nm}</h2><div class="hm-ls2">{gr}</div><a class="hm-in" href="{url}">{nm} 메뉴 열기</a></section>'
     # 오늘의 교실 산책: 글은 숨긴 .today-strip(_build/today)에서 home.js가 옮겨 적음
     al = '<div class="hm-o hm-td"><h3><a href="today/index.html" data-g="today">오늘의 산책</a></h3><p><a href="today/index.html" data-g="today" data-td="hjtq"></a></p></div>' + al
