@@ -358,7 +358,7 @@ def tmark(s, rel):
     return re.sub(r'<a\b([^>]*?)\bhref="([^"]+)"[^>]*>', f, s)
 
 # 밝은 그림과 글자색을 정해 둔 메뉴: 어두운 설정에서도 밝게(2026-12-27 — 기초 학습·기초연산 등에서 글자가 안 보이던 것)
-LITE = re.compile(r'(common|project/daily|project/global|project/goldenbell|special/(baduk|chess|cube)|thinking)(/(arith|study|hanja|music|listen|typing|words|speller|dictation))?/index\.html|grade\d/korean/dictation/index\.html')
+LITE = re.compile(r'(common|today|project/daily|project/global|project/goldenbell|special/(baduk|chess|cube)|thinking)(/(arith|study|hanja|music|listen|typing|words|speller|dictation))?/index\.html|grade\d/korean/dictation/index\.html')
 def topbar(rel):
     d = posixpath.dirname(rel) or '.'
     r = lambda p: posixpath.relpath(p, d)
