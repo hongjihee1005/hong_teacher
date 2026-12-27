@@ -145,9 +145,9 @@ def grid(o):
     return cls, g
 
 def mathmenu():
-    """수학게임 메뉴의 보드게임 판(_build/mathmenu/menu.py, 2026-12-26)을 이 사이트 첫 화면에도 — 주소만 바꿔 그대로"""
+    """수학게임 메뉴의 오락실 화면(_build/mathmenu/menu.py, 2026-12-27)을 이 사이트 첫 화면에도 — 주소만 바꿔 그대로"""
     m = re.search(r'<!--mb-->.*?<!--/mb-->', (ROOT / 'project/math/index.html').read_text(encoding='utf-8'), re.S)
-    return relink(m.group(0), 'project/math/index.html', 'index.html') + '\n' if m else ''
+    return relink(m.group(0), 'project/math/index.html', 'index.html').replace('../../img/mathgame/', f'{MAIN}img/mathgame/') + '\n' if m else ''   # 게임기 사진은 원래 주소에서
 
 def home():
     """첫 화면 = 원래 자료실 '기타 › 수학게임' 메뉴와 같은 카드(선생님 요청 2026-10-07, 게임이 많아져서 방 메뉴로 정리).
