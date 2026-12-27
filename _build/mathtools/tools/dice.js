@@ -1,64 +1,25 @@
-/* 주사위·동전: 여러 번 던져 결과를 표와 막대그래프로 — 많이 던질수록 어떻게 될까? */
-window.TOOL = function (host, api) {
-  var MODES = {
-    d1: { nm: '주사위 1개', out: [1, 2, 3, 4, 5, 6], roll: function () { return 1 + Math.floor(Math.random() * 6) }, show: function (v) { return face(v) } },
-    d2: { nm: '주사위 2개(합)', out: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], roll: function () { var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6); last2 = [a, b]; return a + b }, show: function (v) { return face(last2[0]) + face(last2[1]) + '<b class="dc-sum">= ' + v + '</b>' } },
-    c1: { nm: '동전 1개', out: ['앞', '뒤'], roll: function () { return Math.random() < .5 ? '앞' : '뒤' }, show: function (v) { return coin(v) } },
-    c2: { nm: '동전 2개', out: ['앞 2개', '앞 1개·뒤 1개', '뒤 2개'], roll: function () { var a = Math.random() < .5, b = Math.random() < .5; last2 = [a ? '앞' : '뒤', b ? '앞' : '뒤']; return a && b ? '앞 2개' : !a && !b ? '뒤 2개' : '앞 1개·뒤 1개' }, show: function () { return coin(last2[0]) + coin(last2[1]) } }
-  };
-  var mode = 'd1', cnt = {}, total = 0, last2 = [1, 1], lastV = null, V3 = null;
-  function face(v) { var P = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]] }[v]; return '<svg class="dc-die" viewBox="0 0 80 80" aria-label="주사위 ' + v + '"><rect x="3" y="3" width="74" height="74" rx="14"/>' + P.map(function (p) { return '<circle cx="' + p[0] * 20 + '" cy="' + p[1] * 20 + '" r="7" class="' + (v === 1 ? 'dc-red' : '') + '"/>' }).join('') + '</svg>' }
-  function coin(v) { return '<span class="dc-coin dc-' + (v === '앞' ? 'h' : 't') + '">' + v + '</span>' }
-  host.innerHTML = '<div class="tl-row"><span class="tl-seg" role="group" aria-label="던질 것">' + Object.keys(MODES).map(function (k) { return '<button type="button" class="tl-btn" data-m="' + k + '">' + MODES[k].nm + '</button>' }).join('') + '</span></div><div class="dc-show" aria-live="polite"></div>'
-    + '<div class="tl-row tl-ctl"><button type="button" class="tl-btn tl-go" data-n="1">1번 던지기</button><span class="tl-g"><span class="tl-lab">한꺼번에</span><span class="tl-grp"><button type="button" class="tl-btn" data-n="10">10번</button><button type="button" class="tl-btn" data-n="100">100번</button><button type="button" class="tl-btn" data-n="1000">1000번</button></span></span><button type="button" class="tl-btn" data-a="clr">처음부터</button></div><div class="dc-res"></div><p class="tl-msg"></p>';
-  var msg = host.querySelector('.tl-msg');
+/* 주사위·동전: 여러 번 던져 표와 막대그래프로. 입체(three.js)는 이미 정해진 결과가 위로 오게 굴러가는 모습만 보여 줌 — 못 불러오면 평면 그림 */
+window.TOOL = function (S) {
+  var A = AR, host = S.box, MO = { d1: ['주사위 하나', [1, 2, 3, 4, 5, 6]], d2: ['주사위 둘의 합', [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]], c1: ['동전 하나', ['앞', '뒤']], c2: ['동전 둘', ['앞 2개', '앞 1, 뒤 1', '뒤 2개']] }, mode = 'd1', cnt = {}, total = 0, last2 = [1, 1], lastV = null, V3 = null;
+  S.ctl('<div class="gp">' + Object.keys(MO).map(function (k) { return '<button type="button" data-m="' + k + '">' + MO[k][0] + '</button>' }).join('') + '</div><div class="gp"><button type="button" class="go" data-n="1">던지기</button><button type="button" class="nb" data-n="10">10번</button><button type="button" class="nb" data-n="100">100번</button><button type="button" class="nb" data-n="1000">1000번</button><button type="button" data-a="clr">처음부터</button></div>');
+  function d6() { return 1 + Math.floor(Math.random() * 6) } function cc() { return Math.random() < .5 ? '앞' : '뒤' }
+  function roll() { if (mode === 'd1') return d6(); if (mode === 'c1') return cc(); if (mode === 'd2') { last2 = [d6(), d6()]; return last2[0] + last2[1] } last2 = [cc(), cc()]; return last2[0] === last2[1] ? last2[0] + ' 2개' : '앞 1, 뒤 1' }
+  var wrap = document.createElement('div'); wrap.className = 'dc-3d'; wrap.innerHTML = '<canvas class="dc-cv" aria-hidden="true"></canvas><p class="dc-cap" role="status"></p>'; host.appendChild(wrap);
   function draw() {
-    var M = MODES[mode], mx = 1; M.out.forEach(function (o) { mx = Math.max(mx, cnt[o] || 0) });
-    host.querySelector('.dc-show').innerHTML = lastV == null ? '<span class="dc-wait">던져 볼까요?</span>' : M.show(lastV);
-    host.querySelector('.dc-res').innerHTML = '<table class="dc-tbl"><tr><th>나온 것</th>' + M.out.map(function (o) { return '<th>' + o + '</th>' }).join('') + '<th>합계</th></tr><tr><th>횟수</th>' + M.out.map(function (o) { return '<td>' + (cnt[o] || 0) + '</td>' }).join('') + '<td>' + total + '</td></tr></table>'
-      + '<div class="dc-chart">' + M.out.map(function (o) { var c = cnt[o] || 0; return '<div class="dc-bar"><span class="dc-c">' + c + (total ? '<small>' + Math.round(c / total * 100) + '%</small>' : '') + '</span><i style="height:' + (c / mx * 100) + '%"></i><b>' + o + '</b></div>' }).join('') + '</div>';
-    host.querySelectorAll('[data-m]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false') });
-    api.bar(M.nm + ' · ' + total + '번 던짐');
-    msg.textContent = total >= 100 ? (mode === 'd2' ? '두 주사위의 합은 7이 가장 많이 나와요. 7이 되는 경우가 6가지로 가장 많거든요(1+6, 2+5, 3+4, 4+3, 5+2, 6+1).' : mode === 'c2' ? '‘앞 1개·뒤 1개’가 다른 것의 약 2배예요. (앞,뒤)와 (뒤,앞) 두 가지 경우가 있거든요.' : '많이 던질수록 나온 횟수가 서로 비슷해져요. 어느 것이 나올 가능성이 같기 때문이에요.') : total ? '더 많이 던지면 어떻게 될까요? 예상해 보고 100번 던져 보세요.' : '';
+    var wide = S.W > S.H * 1.35, gx = wide ? S.W * .47 : S.W * .04, gw = wide ? S.W * .5 : S.W * .92, gy = wide ? S.H * .1 : S.H * .5, gb = S.H - (wide ? 72 : 70), gh = gb - gy - 44, O = MO[mode][1], mx = 1, s = '', bw = gw / O.length; O.forEach(function (o) { mx = Math.max(mx, cnt[o] || 0) });
+    wrap.style.cssText = wide ? 'left:0;top:0;width:46%;height:100%' : 'left:0;top:0;width:100%;height:48%';
+    s += A.T(gx, gy - 14, total + '번 던졌어요', wide ? 27 : 19, A.N, 'start'); O.forEach(function (o, i) { var c = cnt[o] || 0, h = gh * c / mx, x = gx + i * bw + bw * .14, w = bw * .72, z = Math.min(25, bw * .34); s += A.R(x, gb - h, w, Math.max(h, 0), o === lastV ? A.C.red : A.C.blu, Math.min(8, w * .12)) + (h > 4 ? A.R(x, gb - h, w, h * .4, 'url(#mG)', Math.min(8, w * .12)) : '') + A.T(x + w / 2, gb - h - 10, c, z) + (total && bw > 44 ? A.T(x + w / 2, gb + z * 2.35, Math.round(c / total * 100) + '%', z * .72, '#6B7577') : '') + A.T(x + w / 2, gb + z * 1.25, o, typeof o === 'string' && o.length > 3 ? Math.min(z, bw / o.length * 1.25) : z) }); s += '<path d="M' + gx + ' ' + gb + 'h' + gw + '" stroke="' + A.N + '" stroke-width="3" stroke-linecap="round"/>';
+    if (!V3) { var X = wide ? S.W * .22 : S.W / 2, Y = wide ? S.H * .5 : S.H * .22, two = mode === 'd2' || mode === 'c2', v = two ? last2 : [lastV || 1]; v.forEach(function (q, i) { var x = X + (two ? (i ? 1 : -1) * S.H * .15 : 0); s += mode[0] === 'd' ? A.die(x, Y, S.H * .0021, i ? 8 : -6, q) : A.coin(x, Y, S.H * .12, lastV == null ? '앞' : q) }) }
+    S.svg.innerHTML = s; S.press('[data-m]', function (b) { return b.dataset.m === mode }); wrap.hidden = !V3;
   }
-  host.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.m) { mode = b.dataset.m; cnt = {}; total = 0; lastV = null }
-    if (b.dataset.a === 'clr') { cnt = {}; total = 0; lastV = null }
-    if (b.dataset.n) { var M = MODES[mode]; for (var i = 0; i < +b.dataset.n; i++) { lastV = M.roll(); cnt[lastV] = (cnt[lastV] || 0) + 1; total++ } var sh = host.querySelector('.dc-show'); sh.classList.remove('dc-pop'); void sh.offsetWidth; sh.classList.add('dc-pop') }
-    draw();
-    if (V3) V3.show(+b.dataset.n || 0);
-  });
-  draw();
-
-
-  /* ── 입체 주사위·동전(three.js r159, 2026-12-17 선생님: 수학 교구실도 세 도구로): 던지면 주사위가 굴러가고 동전이 뒤집히다가
-     이미 정해진 결과(위 roll과 같은 값)의 면이 위로 오게 멈춤. 결과·표·그래프·안내 글은 원래와 똑같고, 굴러가는 동안만 표를 옅게 보임.
-     10·100·1000번은 짧게 한 번 굴러 마지막 결과를 보여 줌. WebGL이 없거나 three.js를 못 불러오면 원래 납작한 그림 그대로. */
+  function tell() { if (total >= 100) S.say(mode === 'd2' ? '합이 7이 되는 경우는 1과 6, 2와 5, 3과 4, 4와 3, 5와 2, 6과 1로 여섯 가지예요. 가장 많아요.' : mode === 'c2' ? '앞과 뒤가 하나씩인 경우는 (앞, 뒤)와 (뒤, 앞) 두 가지예요.' : '많이 던질수록 나온 횟수가 서로 비슷해져요.') }
+  function toss(n) { for (var i = 0; i < n; i++) { lastV = roll(); cnt[lastV] = (cnt[lastV] || 0) + 1; total++ } draw(); if (V3) V3.show(n); tell() } function clear() { cnt = {}; total = 0; lastV = null; draw(); if (V3) V3.show(0) }
   (function () {
-    if (!window.WebGLRenderingContext || !window.requestAnimationFrame) return;
-    var LIBS = ['../../common/lib/three.min.js', 'https://hongjihee1005.github.io/hong_teacher/common/lib/three.min.js'];
-    function lib(cb) {
-      if (window.THREE) return cb(window.THREE);
-      var i = 0; (function next() {
-        if (i >= LIBS.length) return cb(null);
-        var s = document.createElement('script'); s.src = LIBS[i++]; s.async = true;
-        s.onload = function () { cb(window.THREE || null) }; s.onerror = function () { s.remove(); next() };
-        document.head.appendChild(s);
-      })();
-    }
-    var wrap = document.createElement('div'); wrap.className = 'dc-3d';
-    wrap.innerHTML = '<canvas class="dc-cv" aria-hidden="true"></canvas><p class="dc-cap" aria-hidden="true"></p>';
-    lib(function (T) {
-      if (!T) return;
-      var R; try { R = new T.HJRenderer({ canvas: wrap.querySelector('canvas'), antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { return }
-      var sh = host.querySelector('.dc-show'); sh.parentNode.insertBefore(wrap, sh); host.classList.add('dc-on3d');
-      try { V3 = build(T, R) } catch (e) { host.classList.remove('dc-on3d'); wrap.remove(); return }
-      wrap.querySelector('canvas').addEventListener('webglcontextlost', function (e) { e.preventDefault(); host.classList.remove('dc-on3d', 'dc-rolling'); wrap.remove(); V3 = null });
-      V3.show(-1);
-    });
-
-    function build(T, R) {
+    if (!window.WebGLRenderingContext) return; var LB = ['../../common/lib/three.min.js', 'https://hongjihee1005.github.io/hong_teacher/common/lib/three.min.js'], i = 0;
+    (function next() { if (window.THREE || i >= LB.length) return on(window.THREE); var e = document.createElement('script'); e.src = LB[i++]; e.async = true; e.onload = function () { on(window.THREE) }; e.onerror = function () { e.remove(); next() }; document.head.appendChild(e) })();
+    function on(T) { if (!T) return; var R, cv = wrap.querySelector('canvas'); wrap.hidden = false; try { R = new T.HJRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }); V3 = build(T, R) } catch (e) { V3 = null; wrap.hidden = true; return } cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); V3 = null; draw() }); if (S.W) draw(); V3.show(-1) }
+  })();
+  function build(T, R) {
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var cv = wrap.querySelector('canvas'), cap = wrap.querySelector('.dc-cap');
       R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
@@ -158,7 +119,7 @@ window.TOOL = function (host, api) {
 
       var cur = { m: '', v: null };
       function caption() {
-        cap.textContent = lastV == null ? '던져 볼까요?' : mode === 'd2' ? last2[0] + ' + ' + last2[1] + ' = ' + lastV : mode === 'c2' ? last2.join(' · ') : String(lastV);
+        cap.textContent = lastV == null ? '' : mode === 'd2' ? last2[0] + ' + ' + last2[1] + ' = ' + lastV : mode === 'c2' ? last2.join(' · ') : String(lastV);
         cap.classList.toggle('dc-cap-wait', lastV == null);
       }
       /* n: 던진 횟수(0이면 모드 바꾸기·처음부터, -1이면 처음 그리기) */
@@ -189,5 +150,5 @@ window.TOOL = function (host, api) {
       document.addEventListener('fullscreenchange', function () { setTimeout(kick, 150) });
       return { show: show };
     }
-  })();
+  return { draw: draw, click: function (d) { if (d.m) { mode = d.m; clear() } else if (d.n) toss(+d.n); else clear() }, set: function (o) { if (o.m) { mode = o.m; clear() } if (o.n) toss(o.n) } };
 };
