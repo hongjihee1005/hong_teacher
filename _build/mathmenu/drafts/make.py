@@ -247,7 +247,7 @@ def real(name, cols, big=0):
         X = [p[0] * 16.2 for p in P]; Y = [p[1] * 9.5 for p in P]; x, w, y, h = max(X[0], X[3]), 0, max(Y[0], Y[1]), 0; w = min(X[1], X[2]) - x; h = min(Y[2], Y[3]) - y; p = 14 if big and g == '3D 모험' else 4; x += p; w -= 2 * p; y += p + 2; h -= 2 * p + (18 if big and g == '3D 모험' else 12)
         c, L = G[g]; n = cols.get(g, 1); rows = math.ceil(len(L) / n)
         if len(L) == 2: y += h * .11; h *= .78
-        cw, rh = w / n, h / rows; z = big and g == '3D 모험'; ih = min(rh - (46 if z else 31), cw / 1.2, 176 if z else 106)
+        cw, rh = w / n, h / rows; z = big and g == '3D 모험'; ih = min(rh - (46 if z else 31), cw / 1.18, 186 if z else 116)
         for i, (k, _) in enumerate(L):
             r = i // n; q = i % n; t = min(n, len(L) - r * n)
             if len(L) == 13 and n == 5: r, q, t = (0, i, 4) if i < 4 else (1, i - 4, 5) if i < 9 else (2, i - 9, 4)
@@ -256,7 +256,7 @@ def real(name, cols, big=0):
             cx = cw
             if len(L) == 13: m = w * (.03 if t == n else .01); cx = (w - 2 * m) / t; ox = m
             else: ox = (w - t * cx) / 2
-            b += f'<div style="position:absolute;left:{x+ox+q*cx:.0f}px;top:{y+r*rh:.0f}px;width:{cx:.0f}px;height:{rh:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:{ih * (.86 if t == 4 and n == 4 else .92 if t == 5 or len(L) == 5 else 1):.0f}px"><b style="font-size:{25 if z else 19.5}px">{nm(k)}</b></div>'
+            b += f'<div style="position:absolute;left:{x+ox+q*cx:.0f}px;top:{y+r*rh:.0f}px;width:{cx:.0f}px;height:{rh:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:{(ih * (.92 if t == 5 or len(L) == 5 else 1)) if n != 4 else 88 if t == 4 else 110:.0f}px"><b style="font-size:{25 if z else 19.5}px">{nm(k)}</b></div>'
     return b
 def room3(): return FF + '<style>.gr{position:absolute;right:26px;top:26px;background:#fff;color:#3A3532}.gr .on{background:#3A3532;color:#fff}h1{color:#3A3532}</style><img src="room.jpg" style="position:absolute;inset:0;width:1620px;height:950px">' + top(28, 24) + gr() + dice(330, 4, 104) + real('room', {'3D 모험': 4, '생각하고 탐구': 2})
 def zoom3():
