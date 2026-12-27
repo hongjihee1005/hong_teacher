@@ -1,6 +1,6 @@
 """'발견' 그림: 사람마다 finds 차례대로 하나씩(300×170)"""
 import math
-from art import T, R, G, P, C, E, ST, gear, rab, V, shd
+from art import T, R, G, P, C, E, ST, gear
 INK, RED, BLU, GRN, GLD, PAP = '#2F3B45', '#C2503F', '#3F78A8', '#4E8A63', '#D09A35', '#FFFDF6'
 L = lambda d, c=INK, w=3, e='': P(d, 'none', ST(c, w) + ' ' + e)
 poly = lambda x, y, r, n, a=0: 'M' + 'L'.join(f'{x + r * math.cos(a + k * 2 * math.pi / n):.1f} {y + r * math.sin(a + k * 2 * math.pi / n):.1f}' for k in range(n)) + 'Z'
