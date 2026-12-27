@@ -193,7 +193,7 @@ def gdir(g, pre):
             return f'<div class="hd2-c" data-v="{v}"><span class="hd-lab">{v}</span><div class="hd-sems">' + ''.join(
                 f'<span class="hd-sem hd-none">{n}학기</span>' if not d.get(n) else f'<span class="hd-sem hd-wait">{n}학기</span>' if d[n]['wait']
                 else f'<a class="hd-sem" href="{d[n]["url"]}">{n}학기</a>' for n in '12') + '</div></div>'
-        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '', flat=True) or '<div class="hd2-x"></div>'
+        ex = gexts([e for e in ext if not e['wait']], {'': '../', '../': '../../'}.get(pre, ''), flat=True) or '<div class="hd2-x"></div>'
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
         cols.append(f'<section class="hd-col hd2-r" data-k="{key}"{acc}><a class="hd-head hd2-h" href="{pre}{h}">'
                     f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span></a>'
@@ -262,6 +262,11 @@ def put_gdir(s, rel):
     if m:
         sp = U.spec_from_file_location('hj_subj', ROOT / '_build/home/subj.py'); sj = U.module_from_spec(sp); sp.loader.exec_module(sj); g, k = int(m[1]), m[2]
         blk = sj.lst(g, k, m[3]) if m[3] else sj.room(g, k, gdir(g, '../'))
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
+    m = re.fullmatch(r'grade([3-6])/science/(explore|make)/index\.html', rel)   # 실험관·공방 메뉴(_build/home/lab.py)
+    if m:
+        sp = U.spec_from_file_location('hj_lab', ROOT / '_build/home/lab.py'); lb = U.module_from_spec(sp); sp.loader.exec_module(lb)
+        blk = getattr(lb, m[2])(int(m[1]), s)
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if rel == 'index.html':
         blk = hm.block(gdir, s)

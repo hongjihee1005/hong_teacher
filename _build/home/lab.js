@@ -1,0 +1,3 @@
+/* 단원 고르기 : 처음엔 보던 단원, 없으면 지금 학기의 첫 단원 */
+(function(){var B=[].slice.call(document.querySelectorAll('.lx-u button')),K='hj-lab:'+location.pathname,W=matchMedia('(min-width:900px)');function open(b,keep){B.forEach(function(x){var on=x==b&&!(keep&&!W.matches&&x.getAttribute('aria-expanded')=='true');x.setAttribute('aria-expanded',on);x.parentNode.nextElementSibling.hidden=!on})}
+B.forEach(function(b){b.addEventListener('click',function(){open(b,1);try{sessionStorage.setItem(K,b.id)}catch(e){}if(!W.matches)b.scrollIntoView({block:'start'})})});var s;try{s=sessionStorage.getItem(K)}catch(e){}var m=new Date().getMonth()+1,q=m>2&&m<9?'1':'2';open(B.filter(function(b){return b.id==(location.hash.slice(1)||s)})[0]||B.filter(function(b){return b.dataset.m==q})[0]||B[0])})();
