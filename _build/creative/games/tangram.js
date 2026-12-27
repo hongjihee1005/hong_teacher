@@ -29,7 +29,7 @@
     S.w = Mx - mx; S.h = My - my; return S;
   }
   function layout() {   // 넓은 화면: 그림자 왼쪽 · 조각 상자 오른쪽(3×3) / 좁은 화면: 그림자 위 · 조각 상자 아래(4×2)
-    var wide = host.clientWidth >= 640, pad = .8, slot = 2.7, o = { wide: wide, slot: slot };
+    var wide = host.clientWidth >= 640, pad = .35, slot = 2.5, o = { wide: wide, slot: slot };
     if (wide) { o.th = Math.max(sol.h + 2 * pad, 3 * slot); o.tw = Math.max(sol.w + 2 * pad, 7); o.W = o.tw + 3 * slot + .3; o.H = o.th; o.tx = o.tw + .3; o.ty = (o.H - 3 * slot) / 2; o.cols = 3 }
     else { o.tw = Math.max(sol.w + 2 * pad, 4 * slot); o.th = sol.h + 2 * pad; o.W = o.tw; o.H = o.th + 2 * slot + .3; o.tx = (o.W - 4 * slot) / 2; o.ty = o.th + .3; o.cols = 4 }
     o.ox = (o.tw - sol.w) / 2; o.oy = (o.th - sol.h) / 2; return o;

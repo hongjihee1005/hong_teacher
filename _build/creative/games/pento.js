@@ -9,10 +9,15 @@
   function norm(cs) { var mx = Infinity, my = Infinity; cs.forEach(function (c) { mx = Math.min(mx, c[0]); my = Math.min(my, c[1]) }); return cs.map(function (c) { return [c[0] - mx, c[1] - my] }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] }) }
   function cellsOf(o) { var cs = BASE[o.p].map(function (c) { return [o.f ? -c[0] : c[0], c[1]] }); for (var i = 0; i < o.r; i++) cs = cs.map(function (c) { return [-c[1], c[0]] }); return norm(cs) }
   function size(cs) { var w = 0, h = 0; cs.forEach(function (c) { w = Math.max(w, c[0] + 1); h = Math.max(h, c[1] + 1) }); return [w, h] }
-  function layout() {
-    var wide = host.clientWidth >= 640, cols = Math.min(P.p.length, wide ? 4 : 2), slotW = 6, slotH = 4.2, n = P.p.length, rows = Math.ceil(n / cols);
-    var W = Math.max(P.w + 1, cols * slotW), bx = (W - P.w) / 2, by = .5, ty = P.h + 1.3;
-    return { W: W, H: ty + rows * slotH + .2, bx: bx, by: by, ty: ty, cols: cols, slotW: slotW, slotH: slotH, tx: (W - cols * slotW) / 2 };
+  function layout() {   // 판과 조각 칸을 위아래로 또는 나란히 — 한 칸이 가장 크게 보이는 쪽으로
+    var wide = host.clientWidth >= 640, n = P.p.length, slotW = 5.7, slotH = 3.5, best = null, bw = wide ? 1000 : 340, bh = wide ? 520 : 560;
+    for (var side = 0; side < (wide ? 2 : 1); side++) for (var cols = wide ? 1 : 2; cols <= (wide ? 4 : 2); cols++) {
+      if (cols > n) break; var rows = Math.ceil(n / cols), tw = cols * slotW, th = rows * slotH, o = { cols: cols, slotW: slotW, slotH: slotH };
+      if (side) { o.H = Math.max(P.h + 1, th + .4); o.W = P.w + 1.6 + tw; o.bx = .5; o.by = (o.H - P.h) / 2; o.tx = P.w + 1.5; o.ty = (o.H - th) / 2 }
+      else { o.W = Math.max(P.w + 1, tw + .2); o.bx = (o.W - P.w) / 2; o.by = .3; o.ty = P.h + 1; o.H = o.ty + th + .2; o.tx = (o.W - tw) / 2 }
+      o.th = th; o.u = Math.min(bw / o.W, bh / o.H); if (!best || o.u > best.u) best = o;
+    }
+    return best;
   }
   function toTray(o, i) {   // 트레이 칸에, 높이가 낮은 방향으로
     var best = null; for (var f = 0; f < 2; f++) for (var r = 0; r < 4; r++) { var s = size(cellsOf({ p: o.p, r: r, f: f })); if (s[0] <= 5 && (!best || s[1] < best.h || (s[1] === best.h && s[0] > best.w))) best = { r: r, f: f, w: s[0], h: s[1] } }
@@ -27,7 +32,7 @@
   }
   function draw() {
     svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'pt-svg'); svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H.toFixed(2));
-    var h = '<rect class="pt-tray" x="' + (L.tx - .1) + '" y="' + (L.ty - .15) + '" width="' + (L.cols * L.slotW + .2) + '" height="' + (L.H - L.ty) + '" rx=".4"/>';
+    var h = '<rect class="pt-tray" x="' + (L.tx - .1) + '" y="' + (L.ty - .15) + '" width="' + (L.cols * L.slotW + .2) + '" height="' + (L.th + .15) + '" rx=".4"/>';
     for (var y = 0; y < P.h; y++) for (var x = 0; x < P.w; x++) h += '<rect class="pt-cell" x="' + (L.bx + x) + '" y="' + (L.by + y) + '" width="1" height="1"/>';
     h += '<rect class="pt-frame" x="' + L.bx + '" y="' + L.by + '" width="' + P.w + '" height="' + P.h + '"/><g class="pt-pcs"></g>';
     svg.innerHTML = h; var g = svg.lastChild;
@@ -92,7 +97,7 @@
     render: function (h, p, c) {
       host = h; P = p; ctx = c; solved = false; sel = -1; drag = null;
       host.innerHTML = '<p class="pt-goal">조각 <b>' + p.p.length + '개</b>를 모두 써서 ' + p.w + '×' + p.h + ' 판을 빈틈없이 채워요</p><div class="pt-board"></div>'
-        + '<div class="pt-tools"><span id="ptCnt"></span><button type="button" class="pt-btn pt-tool" data-a="l" disabled>↶ 왼쪽으로</button><button type="button" class="pt-btn pt-tool" data-a="r" disabled>↷ 오른쪽으로</button><button type="button" class="pt-btn pt-tool" data-a="f" disabled>⇄ 뒤집기</button></div>'
+        + '<div class="pt-tools"><span id="ptCnt"></span><button type="button" class="pt-btn pt-tool" data-a="l" disabled>왼쪽으로</button><button type="button" class="pt-btn pt-tool" data-a="r" disabled>오른쪽으로</button><button type="button" class="pt-btn pt-tool" data-a="f" disabled>뒤집기</button></div>'
         + '<p class="pt-tip">조각을 <b>끌어서</b> 판에 놓으면 칸에 착 붙어요. <b>살짝 누르면</b> 90° 돌아가요. 키보드: R/E 돌리기 · F 뒤집기</p>';
       host.querySelector('.pt-tools').onclick = function (e) { var b = e.target.closest('[data-a]'); if (!b) return; ({ l: function () { turn(-1) }, r: function () { turn(1) }, f: flip })[b.dataset.a]() };
       L = layout(); pcs = p.p.map(function (q, i) { var o = { p: q, home: true }; toTray(o, i); return o }); draw(); after();
