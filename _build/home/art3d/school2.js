@@ -9,14 +9,14 @@ const PAIR=[['g1-korean','g1-math'],['g2-korean','g2-math'],['g3-social','g3-sci
 /* 방마다 물건은 하나만 크게(2026-12-26 선생님 '너무 조잡한 느낌') — 책상·전등·화분·벽그림을 다시 넣지 말 것 */
 const ONE=['g1-korean','g2-math','g3-social','g4-science','g5-social','g6-math',0,0,0];
 const fitIn=(q,W,H)=>{const b=new T.Box3().setFromObject(q),z=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),k=Math.min(W/z.x,H/z.y),g=new T.Group();q.position.set(-c.x,-b.min.y,-c.z);g.add(q);g.scale.setScalar(k);return g};
-/* 선생님 컴퓨터: 도톰한 컴퓨터와 키보드, 빨간 사과(2026-12-27 선생님 '디자인 다시') — 까만 테두리 모니터와 방 전체를 덮는 회색 막은 되돌리지 말 것 */
+/* 선생님 컴퓨터: 도톰한 컴퓨터와 키보드, 마우스(2026-12-27 선생님 '디자인 다시' — 사과는 뜻이 통하지 않아 뺌) — 까만 테두리 모니터와 방 전체를 덮는 회색 막은 되돌리지 말 것 */
 const tpc=()=>{const q=new T.Group(),c=new T.Group(),B=pl('#4E8FCB'),W=pl('#FBF8F0');
  c.add(M(rb(2.9,2.02,.46,.26),B,0,1.62,0));const pn=M(rb(2.62,1.74,.12,.18),W,0,1.62,.2);c.add(pn);pn.geometry.computeBoundingBox();const fz=.2+pn.geometry.boundingBox.max.z+.012;
  const s=rr(2.34,1.46,.12),gm=new T.ShapeGeometry(s,20),P=gm.attributes.position,U=gm.attributes.uv;for(let i=0;i<P.count;i++)U.setXY(i,P.getX(i)/2.34+.5,P.getY(i)/1.46+.5);
  const m=M(gm,new T.MeshBasicMaterial({map:tex(936,584,(x,w,h)=>{const R=(a,b,c2,d,r,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,c2,d,r);x.fill()};x.fillStyle='#BFE3F2';x.fillRect(0,0,w,h);x.fillStyle='#FFD766';x.beginPath();x.arc(760,150,72,0,7);x.fill();x.fillStyle='#9BD3A4';x.beginPath();x.ellipse(250,640,470,230,0,0,7);x.fill();x.fillStyle='#74BC86';x.beginPath();x.ellipse(760,660,430,210,0,0,7);x.fill();['#F2795F','#F6B73C','#7E6BC9'].forEach((f,i)=>{R(80+i*150,86,112,112,28,f);x.fillStyle='rgba(255,255,255,.92)';if(i==0)R(108+i*150,128,56,14,7,'#fff'),R(108+i*150,152,38,14,7,'#fff');if(i==1){x.beginPath();x.arc(136+i*150,142,25,0,7);x.fill()}if(i==2){x.beginPath();x.moveTo(122+i*150,116);x.lineTo(162+i*150,142);x.lineTo(122+i*150,168);x.fill()}})})}),0,1.62,fz);m.castShadow=false;c.add(m);
  c.add(M(cyl(.2,.3,.56),W,0,.4,-.05));c.add(M(cyl(.72,.78,.13),W,0,.07,0));put(q,c,-.35,0,-.35,0,.2,0);
  const k=new T.Group();k.add(M(rb(1.75,.15,.66,.07),W,0,.08,0));for(let r=0;r<3;r++)for(let i=0;i<9;i++)k.add(M(rb(.145,.06,.14,.03),pl(r==1&&i==8?'#F2795F':'#BCD5EA'),-.7+i*.175,.17,-.18+r*.18));put(q,k,-.2,0,.72,0,.2,0);
- const a=new T.Group(),red=pl('#E5483F');const ag=sph(.47),ap=ag.attributes.position;for(let i=0;i<ap.count;i++){const x=ap.getX(i),y=ap.getY(i),z=ap.getZ(i),d=Math.hypot(x,z)/.47;ap.setY(i,y>0?y*(.62+.38*Math.min(1,d*1.5)):y*.92);const t=y<0?1+y*.28:1;ap.setX(i,x*t);ap.setZ(i,z*t)}ag.computeVertexNormals();a.add(M(ag,red,0,.42,0));a.add(M(cyl(.03,.035,.28),wd('#7A4B2C'),.02,.8,0,0,0,-.18));a.add(M(sph(.16),pl('#58A85C'),.19,.88,0,0,0,.5,[1.15,.42,.6]));put(q,a,1.62,0,.42);return q};
+ const ms=M(sph(.2),W,1.12,.06,.62,0,.2,0,[.8,.5,1.15]);q.add(ms);return q};
 const inside=(i,w,h,d,o={})=>{const g=new T.Group();
  if(i<6){GRAB=true;const r=G[ONE[i]]();GRAB=false;put(g,fitIn(r.g||r,w*.74,h*.74),0,.02,.15)}
  else if(i==6){const c=['#C9705F','#D9B36A','#5E9488','#5F7FA8','#E9DCC0'];shelf(g,0,-d/2+.6,w*.7,3,c)}
