@@ -24,7 +24,7 @@ Q = []; g = 0
 for l in rd(H / 'town.txt').splitlines():
     if l.startswith('= '): g = int(l[2:]); continue
     if not l.strip() or l[0] == '#': continue
-    w, e, k, sh, b, x, c, ck, r, rk, y = l.split('|'); Q.append(dict(g=g, w=int(w), e=e, k=k, s=sh, b=b, x=x.split(','), c=c, ck=ck, r=r, rk=rk, y=y.split('/')))
+    w, e, k, sh, b, x, c, ck, r, rk, y = l.split('|'); Q.append(dict(g=g, w=int(w), e=e, k=k, s=sh, b=b, x=x.split(','), c=c, ck=ck, r=r, rk=rk, y=[z.split('=')[0] for z in y.split('/')], yw=[z.split('=')[1] for z in y.split('/')]))
 OR = json.loads(subprocess.run(['node', '--experimental-default-type=module', '--input-type=module', '-e', f"import {{ ask, vary }} from '{(H / 'match.js').as_uri()}'; console.log(JSON.stringify({json.dumps([[q['b'], q['g'], q['s']] for q in Q])}.map(x => [ask(...x), vary(x[0], x[2])])))"], capture_output=True, text=True, check=True).stdout)   # 말하기·쓰기에서 쓰는 주문하는 말
 AL = {}
 for l in rd(H / 'alt.txt').splitlines():

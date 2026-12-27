@@ -2120,6 +2120,9 @@ hs.forEach(function(h,i){var items=[],n=h.nextElementSibling;
  function t(){var o=h.getAttribute('aria-expanded')==='true';h.setAttribute('aria-expanded',o?'false':'true');items.forEach(function(e){e.hidden=o})}
  h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
  items.forEach(function(e){e.addEventListener('click',function(ev){if(ev.target.closest('a.card')){try{localStorage.setItem(LK,String(i))}catch(_){}}})});});
+/* 주소 끝 #unit-3: 그 단원을 펼치고 그 자리로(첫 화면·학년 쪽의 단원 이름이 이 주소로 옴) */
+function toU(){var m=/^#unit-(\d+)$/.exec(location.hash);if(!m)return;var h=hs.filter(function(x){return new RegExp('^[^0-9가-힣A-Za-z]*'+m[1]+'\\s*단원').test(x.textContent.trim())&&x.offsetParent})[0];if(!h)return;if(h.getAttribute('aria-expanded')==='false')h.click();var T=document.querySelector('.hj-top');window.scrollTo(0,Math.max(0,h.getBoundingClientRect().top+window.pageYOffset-(T?T.offsetHeight:0)-18))}
+if(/^#unit-/.test(location.hash)){toU();window.addEventListener('load',toU)}window.addEventListener('hashchange',toU);
 /* 지난번 단원: 이 기기에서 마지막으로 연 차시의 단원만 펼쳐 두고 '지난번' 표시(스크롤은 하지 않음, 주소에 #가 있으면 그쪽을 따름) */
 if(hs.length&&!location.hash){var last=null;try{last=localStorage.getItem(LK)}catch(_){}
  var hd=last!==null&&document.querySelector('.u-toggle[data-ubh="ub'+last+'"]');

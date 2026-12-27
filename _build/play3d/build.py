@@ -11,13 +11,13 @@ def face(name, f, w, txt):
     ft = TTFont(f); ft['head'].modified = ft['head'].created; o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern', 'tnum', 'ccmp']; o.recalc_timestamp = False
     no = sorted(set(txt) - {chr(c) for c in ft.getBestCmap()}); no and print('  글꼴에 없는 글자', Path(f).name, ''.join(no))
     s = subset.Subsetter(o); s.populate(text=txt); s.subset(ft); ft.flavor = 'woff2'; b = io.BytesIO(); ft.save(b); return f"@font-face{{font-family:{name};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format('woff2')}}"
-def edu():
+def edu(f='edu.txt'):
     E = {}; g = None; std = {}
     for l in rd(H.parent / 'changche/data/std2022.txt').splitlines():
         x = re.match(r'\[(\S+?)\] (.+)', l)
         if x: std.setdefault(x[1], x[2])
-    for l in rd(H / 'edu.txt').splitlines():
-        if l.startswith('## '): a = [x.strip() for x in l[3:].split(' | ')]; g = E[a[0]] = dict(sub=a[1], gr=a[2], what=a[3], act=[])
+    for l in rd(H / f).splitlines():
+        if l.startswith('## '): a = [x.strip() for x in l[3:].split(' | ')]; g = E[a[0]] = dict(sub=a[1], gr=a[2], what=a[3], name=(a + [''])[4], act=[])
         elif l.startswith('@ '): g['act'].append([x.strip() for x in (l[2:] + ' ').split(' | ')])
         elif g and ':' in l: k, v = l.split(':', 1); g[k] = [(c, std[c]) for c in v.split()] if k == 'std' else v.strip()
     return E
@@ -45,7 +45,7 @@ def one(d):
     if not out.exists() or rd(out) != s: out.write_text(s, encoding='utf-8')
     print(out.relative_to(ROOT), len(s) // 1024, 'KB')
 if __name__ == '__main__':
-    import guide; guide.main(EDU, LEARN)
+    import guide; guide.main(EDU, LEARN, edu)
     from multiprocessing import Pool; import os
     L = [d for d in sorted((H / 'games').iterdir()) if (d / 'game.js').exists() and (len(sys.argv) < 2 or d.name in sys.argv[1:])]
     with Pool(max(1, min(len(L), os.cpu_count() or 1))) as p: p.map(one, L, 1)

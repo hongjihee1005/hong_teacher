@@ -70,13 +70,26 @@
       return K.tw(fl, function (t) { b.position.lerpVectors(f, e, t); b.position.y += Math.sin(t * Math.PI) * hh; if (t - tr > .035) { tr = t; K.burst(b.position, ['#FFD27A', '#FF9A2E'], 2, { v: .4, s: .07, g: .5, l: .5, up: 0 }) } }, 'l').then(function () {
         if (me !== run) return; K.free(b); var ok = Math.abs(a - T.a) <= CH[ch].ta && Math.abs(d - T.d) <= CH[ch].td; if (ok) return hit(); miss++; K.snd.noise(.6, .35, 900, 200); K.burst(e, ['#DDF1FF', '#9FC4FF', '#fff'], 26, { v: 3, s: .13 });
         var c = K.rot(K.tor(.3, .05, new THREE.MeshBasicMaterial({ color: '#fff' }), e.x, .12, e.z), Math.PI / 2), lb = K.text(a + '°, ' + d + ' m', { s: .62, bg: '#0B2C44', top: 1 }); lb.position.set(e.x, .95, e.z); marks.add(c, lb); while (marks.children.length > 6) K.free(marks.children[0]);
-        var x = T.a - a, y = T.d - d, m = []; if (Math.abs(x) > CH[ch].ta) m.push('각도를 ' + (Math.abs(x) > 20 ? '많이 ' : '조금 ') + (x > 0 ? '크게' : '작게')); if (Math.abs(y) > CH[ch].td) m.push('거리를 ' + (Math.abs(y) > 20 ? '많이 ' : '조금 ') + (y > 0 ? '늘려' : '줄여')); K.tell(m.join(', ') + ' 봐요', 'bad', 3800); if (ch === 2) return K.wait(.6).then(function () { return K.tw(.7, function (t) { place(T.a + (T.a0 - T.a) * t) }) }).then(function () { me === run && free() }); free()
+        T.k = (T.k || 0) + 1; K.tell(hint(a, d), 'bad', 5600); if (ch === 2) return K.wait(.6).then(function () { return K.tw(.7, function (t) { place(T.a + (T.a0 - T.a) * t) }) }).then(function () { me === run && free() }); free()
       })
     })
   }
+  /* 빗나간 까닭에 맞춘 말: 셈하는 바다(움직이는 배·지도)는 '크게·작게'만 알려 주면 셈 없이 맞히게 되어, 무엇을 놓쳤는지 물음 */
+  function hint(a, d) {
+    var x = T.a - a, y = T.d - d, c = CH[ch], A1 = Math.abs(x) > c.ta, D1 = Math.abs(y) > c.td, m = [], sm = function (u, v) { return Math.abs(u - v) <= 3 };
+    if (ch === 2) {
+      var mv = T.w * T.s; if (A1) m.push(T.k > 2 ? '1초에 ' + T.w + '°씩 ' + T.s + '초면 ' + mv + '° 움직여요. ' + T.a0 + '°에서 ' + (T.dir > 0 ? '더해' : '빼') + ' 봐요' : sm(a, T.a0) ? '지금 있는 곳을 겨누었어요. 공이 떨어질 때 배는 어디에 있을까요?' : sm(a, T.a0 - mv * T.dir) ? '움직인 크기는 맞아요. ' + (T.dir > 0 ? '왼쪽' : '오른쪽') + '으로 가면 각도가 커질까요, 작아질까요?' : sm(a, T.a0 + T.w * T.dir) ? '1초 뒤의 자리예요. 공은 ' + T.s + '초 뒤에 떨어져요' : '1초에 ' + T.w + '°씩 ' + T.s + '초면 모두 몇 도 움직일까요?'); if (D1) m.push('거리는 배가 있는 둥근 줄의 눈금을 읽어요');
+    } else if (ch === 3) {
+      if (A1) m.push(sm(a, 180 - T.a) ? '0°가 있는 오른쪽에서 시작해 각도를 읽어요' : '지도에서 빨간 점선이 가리키는 각도를 다시 읽어요');
+      if (D1) m.push(T.k > 2 ? '지도의 길이는 ' + T.cm + ' cm예요. 1 cm가 ' + T.sc + ' m이니 ' + T.sc + '의 ' + T.cm + '배예요' : T.sc !== 10 && sm(d, T.cm * 10) ? '1 cm를 10 m로 생각했나요? 이 지도는 1 cm가 ' + T.sc + ' m예요' : '빨간 선이 몇 cm인지 읽고, 1 cm마다 ' + T.sc + ' m씩 세어 봐요');
+    } else {
+      if (A1) m.push(ch === 0 && sm(a, 180 - T.a) ? '0°가 있는 오른쪽에서 시작하는 눈금을 읽어요' : '공은 ' + a + '°로 갔어요. 배는 그보다 ' + (Math.abs(x) > 20 ? '많이 ' : '조금 ') + (x > 0 ? '왼쪽' : '오른쪽') + '이에요');
+      if (D1) m.push('거리는 ' + (Math.abs(y) > 20 ? '많이 ' : '조금 ') + (y > 0 ? '늘려' : '줄여') + ' 봐요');
+    } return m.join('.<br>')
+  }
   function free() { busy = false; $('bFire').disabled = false }
   function hit() {
-    var p = T.o.position.clone(), kind = T.a < 90 ? '예각' : T.a > 90 ? '둔각' : '직각', cs = ['#FFB52E', '#FF7F6B', '#5FD0C5', '#B79CFF', '#fff']; T.o.visible = true; K.snd.ok(); K.tell('명중! 배는 ' + T.a + '°(' + kind + '), ' + T.d + ' m에 있었어요', 'ok', 3200);
+    var p = T.o.position.clone(), kind = T.a < 90 ? '예각' : T.a > 90 ? '둔각' : '직각', cs = ['#FFB52E', '#FF7F6B', '#5FD0C5', '#B79CFF', '#fff']; T.o.visible = true; K.snd.ok(); K.tell('명중! 배는 ' + T.a + '°(' + kind + '), ' + T.d + ' m에 있었어요' + (ch === 2 ? '<br>' + T.a0 + '° ' + (T.dir > 0 ? '+ ' : '− ') + T.w + '° × ' + T.s + ' = ' + T.a + '°' : ch === 3 ? '<br>' + T.sc + ' m × ' + T.cm + ' = ' + T.d + ' m' : ''), 'ok', ch > 1 ? 4600 : 3200);
     K.burst(p.clone().setY(1.2), cs, 30, { v: 4 }); K.tw(.7, function (t) { T.o.rotation.z = Math.sin(t * 14) * .15 * (1 - t); T.o.tg.scale.setScalar(Math.max(.01, 1 - t * 3)) }, 'l');
     [0, .45, .85].forEach(function (w, i) { K.wait(w + .2).then(function () { K.snd.noise(.7, .22, 1800, 300); K.burst(p.clone().add(V((i - 1) * 1.5, 4 + i * .6, -1)), [cs[i], cs[(i + 2) % 5], '#fff'], 46, { v: 5, g: 2.2, l: 1.3, up: 0, s: .11 }) }) });
     var me = run; return K.wait(2.2).then(function () { if (me !== run) return; q++; if (q < 5) { newT(); free(); return } dots(); var n = miss <= 2 ? 3 : miss <= 6 ? 2 : 1; db.st[ch] = Math.max(db.st[ch] || 0, n); db.save(); K.snd.win(); free(); K.dlg({ pre: '<span class="big">' + K.star(n) + '</span>', t: CH[ch].n + '를 밝혔어요', h: '<p>과녁 다섯 개를 모두 맞히는 동안 ' + (miss ? miss + '번 빗나갔어요.' : '한 번도 빗나가지 않았어요.') + '</p>', b: (ch < 3 ? [['이어서 ' + CH[ch + 1].n, function () { open(ch + 1) }]] : []).concat([['한 번 더', function () { open(ch) }], ['바다 고르기', home]]), x: home }) })
