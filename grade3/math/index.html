@@ -1921,6 +1921,11 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .gr .gr-h h2{font-size:calc(clamp(
 .gr-v a{border:1px solid #C9D0D9;border-radius:6px;color:#1B2434}.gr-v a:first-child{background:#1B2434;border-color:#1B2434}.gr-v a:hover{border-color:#1B2434;color:#1B2434}
 .gr-t{border-top:0;background:#F5F6F8}.gr .hj-gfs{border:1px solid #C9D0D9!important}
 .gr-top{padding-top:clamp(26px,2.8vw,50px)}.gr-u a{padding:6px 0}
+/* 맨 아래 줄(2026-12-27) : 과목 밖의 방. 갈래 이름은 작게, 방 이름만 또렷하게 */
+.gr-t{display:grid;grid-template-columns:repeat(var(--k),minmax(0,auto));justify-content:space-between;gap:20px 28px;padding-top:26px;padding-bottom:30px;font-size:18px;line-height:1.45}.gr-t p{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}.gr-t i{font-size:15px;margin-bottom:2px}
+@media(min-width:901px){.gr-t[style*="--k:3"]{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2.4vw,44px)}}
+@media(max-width:1100px){.gr-t{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.gr-t{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;font-size:17px}.gr-t p{gap:0}}
 
 /* ===== 과목방·학기 목록 ===== */
 html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6),html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body main{background:#fff!important}
