@@ -1,56 +1,46 @@
 #!/usr/bin/env python3
-"""기타 › 수학게임 › 어림 왕 페이지 만들기 (2026-10-07)
+"""기타 › 수학게임 › 어림 왕 (2026-10-07, 2026-12-27 다시 짬 — 시장·들판에서 어림하고 줄자로 답하기)
 
-    python3 _build/estimate/build.py          # project/estimate/<놀이>.html
+    python3 -B _build/estimate/build.py [check]     # project/estimate/ length·angle·count·time·calc.html + 메뉴
 
-놀이 목록 build.py의 TOOLS, 공통 est.js(10판·별·결과)·est.css, 놀이마다 tools/<id>.js. 틀 page.html(수학 교구실 page.css·shell.js를 같이 씀).
-메뉴 project/estimate/index.html은 손으로 고치는 메뉴(apply_theme.py). 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py.
+그림 art.js(메뉴도 함께 씀), 놀이마다 한 판 만들기 games.js, 열 판 진행과 줄자 est.js, 모양 room.css, 메뉴 menu.py·home.css·home.js. check.js가 다섯 놀이 × 세 단계 × 600판의 값을 점검.
+자체 화면(hj-notheme). 저장 hj-est-lv(단계)·hj-est-look(시장·들판)·hj-est-best(가장 많이 모은 별).
+고친 뒤 루트에서 python3 -B _build/logo/logo.py project/estimate/*.html.
 """
-import re, sys, json, pathlib
-HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
-MT = ROOT / '_build' / 'mathtools'
-OUT = ROOT / 'project' / 'estimate'
-STAR = '별은 실제와의 차이로 매겨요(★★★ 아주 가까움 · ★★ 가까움 · ★ 조금 멂). 10판이 끝나면 별 개수로 ‘어림 왕’ 칭호!'
-TOOLS = [
- dict(id='length', title='길이 어림', ico='📏', acc='#E5534B', rec='추천 2~4학년 · 길이 재기, 어림하기', desc='빨간 막대를 기준으로 파란 막대가 몇 개만큼인지 어림해요.',
-      how=['빨간 막대 하나의 길이를 눈에 익히고, 파란 막대가 그 몇 개만큼인지 써요(0.5개 단위도 나와요).', '확인을 누르면 빨간 막대를 이어 붙여 보여 줘요.', STAR],
-      ideas=['교실 물건(연필·책상)을 클립 몇 개만큼인지 어림하고 재어 보는 활동으로 잇기.']),
- dict(id='angle', title='각도 어림', ico='📐', acc='#7B4FB0', rec='추천 4학년 · 각도, 예각·둔각', desc='화면의 각이 몇 도인지 어림해 써요. 확인하면 각도기가 나타나요.',
-      how=['각을 보고 몇 도인지 써요. 💡 먼저 직각(90°)보다 큰지 작은지, 45°와 견줘 보세요.', '각이 돌아가 있는 문제도 있어요.', '보통: 차이 5° 안 ★★★ · 12° 안 ★★ · 25° 안 ★ (쉬움은 7°·15°·30°, 도전은 3°·8°·15°)'],
-      ideas=['손으로 30°·60°·90°를 만들어 보는 몸 각도기 놀이와 함께.']),
- dict(id='count', title='개수 어림', ico='🔵', acc='#3B6FD6', rec='추천 1~4학년 · 수 세기, 묶어 세기, 어림하기', desc='잠깐(2~4초) 보이는 점이 모두 몇 개인지 어림해요.',
-      how=['‘보기 시작’을 누르면 단계에 따라 4·3·2초 동안 점이 보였다 사라져요.', '어림한 수를 쓰고 확인하면 점이 다시 보이고 10개마다 번호가 붙어요.', STAR],
-      ideas=['병 속 콩·구슬 개수 어림 대회로 잇기(묶음 하나를 세어 몇 배인지).']),
- dict(id='time', title='시간 어림', ico='⏱️', acc='#1C8C7A', rec='추천 1~3학년 · 시간(초·분)', desc='시계를 보지 않고 5초~1분이 지났다고 느낄 때 멈춰요.',
-      how=['시작을 누르고 마음속으로 세다가, 정해진 시간이 지났다고 생각될 때 멈춤.', '걸린 시간이 0.1초까지 나와요.', STAR],
-      ideas=['반 전체가 눈을 감고 1분이 됐다고 생각하면 손 들기 → 실제와 견주기.']),
- dict(id='calc', title='어림셈', ico='🧮', acc='#E0861A', rec='추천 3~6학년 · 덧셈·뺄셈·곱셈·나눗셈의 어림, 어림하기(올림·버림·반올림)', desc='정확히 계산하지 않고 몇십·몇백으로 어림해 가장 가까운 답을 골라요.',
-      how=['계산식을 보고 정한 시간(쉬움 10초·보통 8초·도전 6초) 안에 가장 가까운 수를 골라요.', '확인하면 정확한 답과 가장 가까운 보기, 어림하는 방법이 나와요.', '별은 고른 보기와 정확한 답의 차이로 매겨요.'],
-      ideas=['장보기 영수증 합계를 먼저 어림하고 계산기로 확인하기.']),
-]
+import sys, json, base64, pathlib, subprocess
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; OUT = ROOT / 'project/estimate'
+sys.dont_write_bytecode = True
+rd = lambda f: (HERE / f).read_text(encoding='utf-8')
+STAR = '실제와 5% 안으로 가까우면 별 셋, 15% 안이면 둘, 30% 안이면 하나예요.'
+TOOLS = [('length', '길이 어림', '추천 2~4학년', '짧은 것 하나가 몇 번 들어가는지 어림해요.', [STAR], ['교실 물건이 클립 몇 개만큼인지 어림하고 재어 보기']),
+ ('angle', '각도 어림', '추천 4학년', '벌어진 각이 몇 도인지 어림해요.', ['보통은 5° 안이면 별 셋, 12° 안이면 둘, 25° 안이면 하나예요. 쉬움은 7·15·30°, 도전은 3·8·15°예요.', '확인하면 각도기가 나타나요.'], ['두 팔로 30°, 60°, 90°를 만들어 보기']),
+ ('count', '개수 어림', '추천 1~4학년', '잠깐 보고 모두 몇 개인지 어림해요.', ['‘보기’를 누르면 4초·3초·2초 동안만 보여요.', '왼쪽에 있는 열 개를 눈에 익혀 두세요.', STAR], ['병 속 콩의 수를 어림하고 열씩 묶어 세어 보기']),
+ ('time', '시간 어림', '추천 1~3학년', '시계를 보지 않고 정한 시간이 되면 멈춰요.', ['‘시작’을 누르고 마음속으로 세다가 ‘멈춤’을 눌러요.', STAR], ['모두 눈을 감고 1분이 되었다고 생각하면 손 들기']),
+ ('calc', '어림셈', '추천 3~6학년', '정확히 계산하지 않고 얼마쯤인지 어림해요.', ['수를 몇십이나 몇백으로 바꾸어 생각해요.', '정확한 답과 8% 안이면 별 셋, 20% 안이면 둘, 40% 안이면 하나예요.'], ['장보기 영수증의 합계를 먼저 어림하고 확인하기'])]
 
-def build(t):
-    rd = lambda f: f.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is t else '') + f'>{x["title"]}</a>' for x in TOOLS)
-    rep = {'TITLE': t['title'], 'DESC': t['desc'], 'ICO': t['ico'], 'REC': t['rec'], 'GNAV': gnav,
-           'HOW': '<ul><li>위의 <b>쉬움 · 보통 · 도전</b> 단추로 단계를 골라요. 단계를 바꾸면 1판부터 다시 해요(고른 단계는 이 기기에 기억돼요).</li>' + ''.join(f'<li>{x}</li>' for x in t['how']) + '</ul>', 'IDEAS': ''.join(f'<li>{x}</li>' for x in t['ideas']),
-           'DATA': json.dumps({'id': t['id']}), 'TOOL': rd(HERE / 'est.js') + rd(HERE / 'tools' / f"{t['id']}.js"), 'SHELL': rd(MT / 'shell.js'),
-           'CSS': rd(MT / 'page.css').replace('{ACC}', t['acc']).replace('{TOOLCSS}', rd(HERE / 'est.css')), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '어림하는 힘을 기르는 수학 놀이 자료입니다.'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
-    out = OUT / f"{t['id']}.html"; out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
-    if strip(old) == s: return False
+def face(name, f):
+    return f'@font-face{{font-family:{name};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((ROOT / f"_build/play3d/fonts/{f}.woff2").read_bytes()).decode()}) format("woff2")}}'
+def build(t, bk=None):
+    sys.path.insert(0, str(ROOT / '_build/break')); import kit
+    k, name, rec, desc, how, ideas = t; li = lambda L: '<ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul>'
+    body = kit.icons(f'''<h1 class="bk-sr">{name}</h1><header class="tb"><div><a href="index.html">{{i:back}}처음</a></div><div id="lv" role="group" aria-label="단계"></div><div class="rr"><span class="sc0"><span id="kk"></span><b id="ss"></b></span><details class="bk-pop"><summary>장소</summary><div id="pc"></div></details><details class="bk-pop bk-how"><summary aria-label="이렇게 해요">{{i:help}}</summary><div><p><b>이렇게 해요</b> {rec}</p>{li(['줄자를 끌어당겨 어림한 만큼 맞추고 ‘이걸로 할게요’를 눌러요. 화살표 키로도 움직여요.' if k != 'time' else '걸린 시간이 줄자로 나와요.'] + how)}<p><b>수업에서</b></p>{li(ideas)}</div></details><button type="button" id="bkFull" aria-label="전체 화면">{{i:full}}</button></div></header>
+<section class="sc"><h2 id="qq" aria-live="polite"></h2><svg id="sv" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="qq"></svg><div id="hc" aria-hidden="true"></div></section>
+<section class="tw" aria-label="줄자"><div class="fl" id="fM" hidden></div><div class="fl" id="fR" hidden></div><div class="tp" id="tp" role="slider" aria-label="내 어림" aria-valuemin="0" tabindex="-1"><svg id="tS" aria-hidden="true"></svg><div id="cs"></div></div></section>
+<div class="ct" id="ct"></div><section id="en" hidden aria-label="결과"></section>''')
+    js = f'window.EID={json.dumps(k)};\n' + rd('art.js') + rd('games.js') + rd('est.js')
+    if bk is None: return body + js
+    out = OUT / f'{k}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 어림 왕 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{desc}">\n<meta name="hj-notheme" content="1">\n'
+         f'<style>{bk}\n{face("eF", "su-h")}\n{bs("base.css")}\n{rd("room.css")}</style></head><body data-v="play">\n<main>\n{body}\n</main>\n{kit.FOOT}\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
+    if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
 if __name__ == '__main__':
-    bad = [t['id'] for t in TOOLS if not (HERE / 'tools' / f"{t['id']}.js").exists()]
-    if bad: sys.exit('어림 왕 점검 실패: ' + ', '.join(bad))
-    print('어림 왕 점검 통과')
+    r = subprocess.run(['node', str(HERE / 'check.js')], capture_output=True, text=True)
+    if r.returncode: sys.exit('어림 왕 점검 실패:\n' + r.stdout + r.stderr)
+    print(r.stdout.strip())
     if sys.argv[1:] == ['check']: sys.exit(0)
-    n = sum(build(t) for t in TOOLS)
-    print(f'어림 왕 {n}쪽 다시 만듦 (모두 {len(TOOLS)}가지)')
+    sys.path.insert(0, str(ROOT / '_build/break')); import kit
+    f = OUT / 'length.html'; bk = kit.font(''.join(build(t) for t in TOOLS) + kit.FOOT, f.read_text(encoding='utf-8') if f.exists() else '')
+    print(f'어림 왕 {sum(build(t, bk) for t in TOOLS)}쪽 다시 만듦 (모두 {len(TOOLS)}쪽)')
+    sys.path.insert(0, str(HERE)); import menu; menu.main()
