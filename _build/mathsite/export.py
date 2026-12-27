@@ -231,6 +231,8 @@ def main(out):
     (out / 'copyright.html').write_text(share(rights(), SITE + 'copyright.html'), encoding='utf-8')
     p = out / 'escape/index.html'   # 방탈출 메뉴(2026-12-27, _build/home/prog.py)의 글꼴과 문 그림은 원래 주소에서
     if p.exists(): p.write_text(p.read_text(encoding='utf-8').replace('url(../../img/home/', f'url({MAIN}img/home/').replace('src="door/', f'src="{MAIN.replace("hong_teacher/", "hong_teacher2/")}project/escape/door/'), encoding='utf-8')
+    p = out / 'escape/board.html'   # 점수판의 문 사진도
+    if p.exists(): p.write_text(p.read_text(encoding='utf-8').replace('="door/', f'="{MAIN.replace("hong_teacher/", "hong_teacher2/")}project/escape/door/'), encoding='utf-8')
     for p in (out / 'mathpeople').glob('*.html'):   # 수학자 이야기(2026-12-27)의 입체 그림도 원래 주소에서
         p.write_text(re.sub(r'(src|href)=(\\?["\'])img/', lambda m: f'{m[1]}={m[2]}{MAIN}project/mathpeople/img/', p.read_text(encoding='utf-8')), encoding='utf-8')
     for p in (out / 'mathdict').glob('*.html'):   # 그림 수학 사전(2026-12-27) 팝업북 그림도 원래 주소에서
