@@ -1816,11 +1816,11 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 - 학년 쪽 '자료 찾기'에는 그 학년 3D 게임 이름이 저절로 들어감(`apply_theme.py`의 `play3d()`).
 - **과목방·길잡이 '더 보기'의 갈래와 차례는 `apply_theme.py`의 `gkind()` 하나로:** 수업(교과서 1·2학기 → 홍지희 버전 1·2학기 → 선생님용) · 연습 · 놀이·활동 · 영상. 과목방에 카드를 더하면 아무 묶음에나 넣고 `python3 _build/menutabs/rooms.py` → `apply_theme.py`(수업이 모두 준비 중인 방은 수업 묶음이 맨 뒤). 2026-10-24의 '기초연산·교과수학게임이 맨 앞' 차례는 이것으로 바뀜.
 
-### 온라인 체험관과 선생님 컴퓨터 (2026-12-27 선생님 요청)
+### 온라인 배움터과 선생님 컴퓨터 (2026-12-27 선생님 요청)
 
 - **선생님 컴퓨터 = 교실 도구.** 위 메뉴와 첫 화면에서 이름을 바꾸고 교사 메뉴를 켠 기기에서만 보임. 학생에게는 첫 화면의 그 방이 자물쇠 걸린 모습(누르면 '선생님 모드 켜기'만 나옴). 숨기는 것이지 잠금은 아님(주소를 알면 열림, 학부모 서명 링크는 그대로 열림). 도구를 더하는 방법은 예전과 같음(`TOOLS`·`index.html`의 `bn-c`·`tools/index.html`).
-- **온라인 체험관 `online/index.html`:** 학교 바깥 팻말 '체험관'과 위 메뉴. 지금은 유튜브 영상(이제 학생에게도 보임)과 3D 체험관. **수학문화관은 아직 비공개 — 선생님이 공개하자고 하시기 전에는 넣지 말 것.** 새로 넣을 때는 `_build/online/build.py`의 `HALLS`에 한 묶음(그림은 `online/`), `index.html`의 숨긴 묶음 `bn-f`에 한 줄 → `python3 -B _build/online/build.py`, `apply_theme.py index.html`. HTML 직접 고치지 말 것.
-- 마당 팻말 둘(교실 산책·체험관)과 자리는 `_build/home/art3d/school2.js`의 `TBX`·`TBW`·`OBW`, 팻말 글은 `home.py`의 `N`. 제목 글자를 바꾸면 `_build/home/fonts/make.py`.
+- **온라인 배움터 `online/index.html`:** 학교 바깥 팻말 '배움터'와 위 메뉴(처음 이름은 '온라인 체험관' — 영상 보기는 체험이 아니라서 같은 날 선생님이 바꾸심). 지금은 유튜브 영상(이제 학생에게도 보임)과 3D 체험관. **수학문화관은 아직 비공개 — 선생님이 공개하자고 하시기 전에는 넣지 말 것.** 새로 넣을 때는 `_build/online/build.py`의 `HALLS`에 한 묶음(그림은 `online/`), `index.html`의 숨긴 묶음 `bn-f`에 한 줄 → `python3 -B _build/online/build.py`, `apply_theme.py index.html`. HTML 직접 고치지 말 것.
+- 마당 팻말 둘(교실 산책·배움터)과 자리는 `_build/home/art3d/school2.js`의 `TBX`·`TBW`·`OBW`, 팻말 글은 `home.py`의 `N`. 제목 글자를 바꾸면 `_build/home/fonts/make.py`.
 
 ### 첫 화면과 학년 쪽 (`index.html`·`grade1~6/index.html`, 2026-12-27)
 

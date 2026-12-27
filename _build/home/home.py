@@ -29,8 +29,8 @@ def panel(g, gd):
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업" hidden><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # 두 쪽은 밝은 그림이 주인공이라 어두운 설정에서도 밝게
-PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수', '영어 소리'), '교육 프로그램': ('수학게임', '3D 체험관', '독서교육', '사고전략', '창체 자료실'), '선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 체험관': ('유튜브 영상', '3D 체험관', '초등역사'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '미로찾기', '판 놀이')}   # 처음 화면(전체)에 보이는 것 — 방을 누르면 그 방의 자료가 모두 나옴
-RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '선생님 컴퓨터': 'tools', '온라인 체험관': 'online', '체험관': 'online', '교실 산책': 'today', '쉬는 시간': 'break', '업무': 'work', '오늘의 교실 산책': 'today'}
+PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수', '영어 소리'), '교육 프로그램': ('수학게임', '3D 체험관', '독서교육', '사고전략', '창체 자료실'), '선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('유튜브 영상', '3D 체험관', '초등역사'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '미로찾기', '판 놀이')}   # 처음 화면(전체)에 보이는 것 — 방을 누르면 그 방의 자료가 모두 나옴
+RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '선생님 컴퓨터': 'tools', '온라인 배움터': 'online', '배움터': 'online', '교실 산책': 'today', '쉬는 시간': 'break', '업무': 'work', '오늘의 교실 산책': 'today'}
 SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
 def places(k):
     """학교 그림에서 방 아홉·운동장·시계의 자리(퍼센트). 원본 art3d/pts/<k>.json은 그림을 찍을 때 함께 나옴"""
@@ -49,7 +49,7 @@ def places(k):
     c, r = P['clock']; cr = r[0] - c[0]
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
 def block(gdir, page):
-    N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('선생님 컴퓨터', '#tools'), ('쉬는 시간', 'break/index.html'), ('교실 산책', 'today/index.html'), ('체험관', 'online/index.html')]
+    N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('선생님 컴퓨터', '#tools'), ('쉬는 시간', 'break/index.html'), ('교실 산책', 'today/index.html'), ('배움터', 'online/index.html')]
     PL = {k: places(k) for k, _ in SCH}; A = PL['c']
     rooms = ''.join(f'<a class="hm-rm{" hm-yd" if i > 8 else ""}" href="{u}"' + f' data-g="{i + 1 if i < 6 else RID[n]}"' + f' style="{A["r"][i][0]}"><b style="{A["r"][i][1]}">{n}</b></a>' for i, (n, u) in enumerate(N))
     import importlib.util as U; sp = U.spec_from_file_location('hj_sky', HERE / 'sky.py'); sky = U.module_from_spec(sp); sp.loader.exec_module(sky)
@@ -82,7 +82,7 @@ def block(gdir, page):
     css, js = ((HERE / f).read_text(encoding='utf-8') for f in ('home.css', 'home.js'))
     st = ''.join(f'.hm[data-g="{g}"]{{--tint:{a};--ink:{b}}}' for g, (a, b) in TINT.items())
     return (f'<!--hj-gdir-->{LIGHT}<style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="0" data-s="c"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">'
-            f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 선생님 컴퓨터, 마당 오른쪽은 쉬는 시간, 왼쪽은 오늘의 교실 산책과 온라인 체험관">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-c.webp)}}</style></noscript>'
+            f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 선생님 컴퓨터, 마당 오른쪽은 쉬는 시간, 왼쪽은 오늘의 교실 산책과 온라인 배움터">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-c.webp)}}</style></noscript>'
             f'<div class="hm-pan"><h2 class="sec-h">학년별 수업</h2><div class="hm-tb" role="group" aria-label="학년 고르기">{tabs}<span>학년</span></div><button type="button" class="hm-bk" data-g="0">전체 자료</button>{pans}</div></div>'
             f'<script>{js}</script><!--/hj-gdir-->')
 

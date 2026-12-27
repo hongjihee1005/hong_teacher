@@ -3,7 +3,7 @@ import sys, pathlib, numpy as np
 from PIL import Image
 R = pathlib.Path(__file__).resolve().parents[3]; O = R / 'project/play3d/img'; O.mkdir(parents=True, exist_ok=True); W, H = 520, 400; (R / 'online').mkdir(exist_ok=True)
 for f in sorted(pathlib.Path(sys.argv[1]).glob('*.png')):
-    if f.stem == 'tv':   # 온라인 체험관 — 크게
+    if f.stem == 'tv':   # 온라인 배움터 — 크게
         im = Image.open(f).convert('RGBA'); b = im.getchannel('A').point(lambda v: 255 if v > 90 else 0).getbbox(); im.crop((max(0, b[0] - 20), max(0, b[1] - 6), min(im.width, b[2] + 90), min(im.height, b[3] + 24))).save(R / 'online/tv.webp', quality=86, method=4); continue
     im = Image.open(f).convert('RGBA'); a = im.getchannel('A').point(lambda v: 255 if v > 90 else 0); x0, y0, x1, y1 = a.getbbox()   # 옅은 그림자는 자리로 세지 않음
     assert x0 > 0 and y0 > 0 and x1 < im.width and y1 < im.height, f'{f.stem}: 그림이 잘림'

@@ -300,7 +300,7 @@ TOOLS = [('수업 화면', None), ('화면 캡처', 'lesson-tools/capture.html')
 # 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
 WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('감염병 코드 판별기', 'work/disease-code/index.html'), ('연수 이력 계산기', 'work/training/index.html'), ('개인 방', 'work/private/index.html')]  # 2026-12-26: 업무 전체 보기는 오늘의 업무에, 개인 자료방은 개인 방에 합침. 목록을 바꾸면 _build/work/shell.py의 TOOLS도
 GNAV = [('a', '우리 반 교실', 'class/index.html'), ('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
-        ('a', '온라인 체험관', 'online/index.html'), ('a', '쉬는 시간', 'break/index.html'), ('dd', '선생님 컴퓨터', TOOLS), ('dd', '업무', WORK)]   # 2026-12-27 선생님 요청: 교실 도구는 '선생님 컴퓨터'로, 교사 메뉴를 끄면 안 보임. 유튜브 영상은 '온라인 체험관'으로
+        ('a', '온라인 배움터', 'online/index.html'), ('a', '쉬는 시간', 'break/index.html'), ('dd', '선생님 컴퓨터', TOOLS), ('dd', '업무', WORK)]   # 2026-12-27 선생님 요청: 교실 도구는 '선생님 컴퓨터'로, 교사 메뉴를 끄면 안 보임. 유튜브 영상은 '온라인 배움터'으로
 # 위치 표시줄에 보이는 묶음 이름도 새 이름으로(폴더·파일 이름은 그대로). 특색교육은 교육 프로그램에 합침.
 RENAME = {'공통': '기초 학습', '기타': '교육 프로그램', '특색교육': '교육 프로그램'}
 
@@ -308,7 +308,7 @@ def section(rel):
     """rel이 주 메뉴의 어느 묶음에 드는지"""
     if re.match(r'grade\d/', rel): return '학년별 수업'
     if rel.startswith('class/'): return '우리 반 교실'
-    if rel.startswith(('online/', 'youtube/')): return '온라인 체험관'
+    if rel.startswith(('online/', 'youtube/')): return '온라인 배움터'
     if rel.startswith('today/'): return ''
     if rel.startswith(('tools/', 'project/stamp/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/', 'pdf/', 'sign/')): return '선생님 컴퓨터'
     if rel.startswith('common/typing/'): return '교육 프로그램'   # 2026-12-24 기초 학습에서 옮김(폴더는 그대로)

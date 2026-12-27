@@ -119,6 +119,6 @@ def leaf(rel, s):
     if rel.startswith('common/social/'):
         g = re.search(r'g(\d)\.html', rel); n = ''.join(f'<a href="g{q}.html"' + (' aria-current="page"' if g and g[1] == str(q) else '') + f'>{q}학년</a>' for q in range(3, 7))
         return page(up, '#1F5F8B', head('초등사회 활동', '기초 학습', '../index.html', f'<div class="sj-g"><p class="sj-m">{n}</p></div>') + sub)
-    b = {'common/history/index.html': ('기초 학습', '../index.html'), 'youtube/index.html': ('온라인 체험관', '../online/index.html')}.get(rel, ('첫 화면', up + 'index.html'))
+    b = {'common/history/index.html': ('기초 학습', '../index.html'), 'youtube/index.html': ('온라인 배움터', '../online/index.html')}.get(rel, ('첫 화면', up + 'index.html'))
     return page(up, '#2B4A7C', head(h, *b) + sub)
 
