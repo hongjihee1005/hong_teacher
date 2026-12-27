@@ -8,12 +8,12 @@ const glassy=(o=.28,c=0xBFE6F7)=>new T.MeshPhysicalMaterial({color:c,transparent
 Object.assign(BLD,{
 /* 국제학교: 흰 띠 층과 유리, 둥근 끝, 유리 돔 도서관, 깃발, 지구 조형물 */
 c(){const g=new T.Group(),Rm=[],w=4.75,h=3.6,d=3.4,lip=.74,wh=std('#fff',{roughness:.45,emissive:'#eef3f8',emissiveIntensity:.1}),nv=std('#2F5A9A',{roughness:.4});grounds(g,{k:'c',path:'#E9EDF2',tr:[[-9.05,-2,1.7],[10,-2,1.8]]});
- const Wd=w*3+.5,ov=[1.1,.5,0];const slab=(y,th,ex,m)=>{const s=rr(Wd+ex*2,d+1.1+ex*.5,1.6),q=M(ext(s,th,.06),m,0,y,.35,Math.PI/2);g.add(q)};
+ const Wd=w*3+.5,ov=[1.1,.75,.45];const slab=(y,th,ex,m)=>{const s=rr(Wd+ex*2,d+1.1+ex*.5,1.6),q=M(ext(s,th,.06),m,0,y,.35,Math.PI/2);g.add(q)};
  X(g,rb(Wd+3.4,.34,d+2.6,.06),std('#E3E7EC',{roughness:.9}),0,.15,.5);
  for(let f=0;f<3;f++){const Y=.32+f*h;slab(Y+lip/2,lip,ov[f],wh);const lf=Y+lip;for(let c=0;c<3;c++){const i=f*3+c,X0=(c-1)*w,q=new T.Group(),iw=w-.42,ih=h-lip;back(q,i,iw,ih,d);q.add(inside(i,iw,ih,d));put(g,q,X0,lf+.03,.1);X(g,rb(iw+.35,.2,.1,.03),std(HUE[i],{roughness:.4}),X0,lf+.1,d/2+.92+ov[f]*.25);Rm.push({z:d/2+.95+ov[f]*.25,p:[[X0-w/2+.14,lf+ih],[X0+w/2-.14,lf+ih],[X0+w/2-.14,lf-.02],[X0-w/2+.14,lf-.02]],p2:[[X0-w/2+.1,Y],[X0+w/2-.1,Y+lip]],l:[X0,Y+lip/2],r:[X0+w/2,Y+lip/2],th:lip})}
-  for(let c=0;c<4;c++){const x=(c-1.5)*w;X(g,rb(.16,h-lip,.22,.05),wh,x,lf+(h-lip)/2,d/2+.35);}for(const s of[-1,1])for(let k=0;k<4;k++)X(g,rb(.1,h-lip,.3,.03),wd('#C98E55','#8F5A2A',.4,.4),s*(Wd/2+.12+k*.27),lf+(h-lip)/2,.9-k*.42)
+  for(let c=0;c<4;c++){const x=(c-1.5)*w;X(g,rb(.16,h-lip,.22,.05),wh,x,lf+(h-lip)/2,d/2+.35);}/* 옆면 나무 살은 뺌(2026-12-27 선생님 '건물과 상관없이 떠 있다') — 다시 넣지 말 것 */
   }
- const Ty=.32+3*h;slab(Ty+.2,.4,.25,wh);
+ const Ty=.32+3*h;slab(Ty+.2,.4,.6,wh);
  const dm=new T.Group();dm.add(M(cyl(2.5,2.6,.55),wh,0,.25,0));const D=M(new T.SphereGeometry(2.35,48,24,0,6.284,0,Math.PI/2),glassy(.38,0x9FD6F2),0,.5,0);D.castShadow=false;dm.add(D);for(let i=0;i<6;i++){const t=M(new T.TorusGeometry(2.36,.05,10,60,Math.PI),wh,0,.5,0,0,i*Math.PI/6);dm.add(t)}dm.add(M(new T.TorusGeometry(1.68,.045,10,80),wh,0,2.14,0,1.5708));const gb=new T.Group();globe(gb,0,0,0,1.5);dm.add(put(new T.Group(),gb,0,.45,0));dm.add(gb);put(g,dm,0,Ty+.4,.2);
  const ck=new T.Group();ck.add(M(rb(1.5,2.1,.5,.1),nv,0,1,0));ck3(ck,1.15,.27,.64);put(g,ck,-4.7,Ty+.38,.9);
   for(let i=0;i<4;i++)X(g,rb(4.2-i*.3,.1,.5,.03),wh,0,.05+i*.09,4.3-i*.42);
