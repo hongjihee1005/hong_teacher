@@ -237,6 +237,8 @@ def main(out):
         p.write_text(re.sub(r'(src|href)=(\\?["\'])img/', lambda m: f'{m[1]}={m[2]}{MAIN}project/mathpeople/img/', p.read_text(encoding='utf-8')), encoding='utf-8')
     for p in (out / 'mathdict').glob('*.html'):   # 그림 수학 사전(2026-12-27) 팝업북 그림도 원래 주소에서
         t = re.sub(r'(src=["\']|url\()img/', lambda m: f'{m[1]}{MAIN}project/mathdict/img/', p.read_text(encoding='utf-8')).replace("return 'img/' + n", f"return '{MAIN}project/mathdict/img/' + n"); p.write_text(t, encoding='utf-8')
+    for p in (out / 'lifemath').glob('*.html'):   # 생활 속 수학(2026-12-27) 입체 그림도 원래 주소에서
+        p.write_text(re.sub(r'((?:src|href)=\\?["\']|url\()img/', lambda m: f'{m[1]}{MAIN}project/lifemath/img/', p.read_text(encoding='utf-8')), encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     shutil.copy2(pathlib.Path(__file__).with_name('og.png'), out / 'og.png')  # 미리보기 그림(원본 og.html을 1200×630으로 찍은 것)
     # 검색 사이트에 낼 사이트맵(첫 화면으로 넘기기만 하는 안내 페이지는 뺌)

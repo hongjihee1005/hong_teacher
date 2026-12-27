@@ -123,7 +123,7 @@
 
  /* 큰 화면은 1280×800 틀을 통째로 키움. 국어 덱은 무대 크기가 바뀌면 앱이 다시 맞추도록 resize를 한 번 알림 */
  function kick(){setTimeout(function(){dispatchEvent(new Event('resize'))},30)}
- function fit(){if(H.style.zoom)H.style.zoom='';/* 앱이 html을 키우는 것(사회 홍지희 버전)은 끄고 껍데기 확대 하나만 */var w=innerWidth,h=innerHeight,z=w<=900?1:Math.max(.8,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
+ function fit(){if(H.style.zoom)H.style.zoom='';/* 앱이 html을 키우는 것(사회 홍지희 버전)은 끄고 껍데기 확대 하나만 */var w=innerWidth,h=innerHeight,wd=w>=1960&&w/h>1.7;if(wd)w=Math.min(w,Math.max(1600,Math.round(h*1.3)));/* 가로로 긴 화면: 가운데로 모음(2026-12-27) */H.classList.toggle('hs-wide',wd);H.style.setProperty('--hs-w',w+'px');var z=w<=900?1:Math.max(.8,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
  new MutationObserver(function(){if(H.style.zoom)H.style.zoom=''}).observe(H,{attributes:true,attributeFilter:['style']});
  addEventListener('resize',fit);fit();
  try{if(localStorage.getItem('hj-board')==='1')setB(true)}catch(e){}
@@ -249,7 +249,7 @@
  try{if(localStorage.getItem('hj-rail')==='c')H.classList.add('hs-rc')}catch(e){}
  new MutationObserver(arrange).observe(app,{childList:true,subtree:true});arrange();
  /* 큰 화면: 앱 막대·단계 길·머리띠·오른쪽 판을 1280 기준으로 비례해 키움(활동은 앱이 스스로 맞춤) */
- function fit(){var w=innerWidth,h=innerHeight,z=w<=900?1:Math.max(1,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
+ function fit(){var w=innerWidth,h=innerHeight,wd=w>=1960&&w/h>1.7;if(wd)w=Math.min(w,Math.max(1600,Math.round(h*1.3)));/* 가로로 긴 화면: 가운데로 모음(2026-12-27) */H.classList.toggle('hs-wide',wd);H.style.setProperty('--hs-w',w+'px');var z=w<=900?1:Math.max(1,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
  addEventListener('resize',fit);fit();
 })();
 

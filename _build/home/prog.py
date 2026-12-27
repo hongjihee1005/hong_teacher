@@ -60,25 +60,25 @@ def escape(s):
 def hub(s): return page('../../', '#0F6C74', head('3D 체험관', '교육 프로그램', '../index.html'))
 HERO = ['screen', 'doc', 'print', 'class']   # 교실 도구 묶음 차례대로
 def tools(s):
-    """교실 도구: 묶음 넷을 나란히, 도구 이름과 쓰임이 한 화면에. 선생님 모드가 아니면 선생님 도구는 숨기고 켜는 말만"""
+    """교실 도구: 묶음 넷을 나란히, 도구 이름과 쓰임이 한 화면에. 선생님 모드가 아니면 모두 숨기고 켜는 말만"""
     b = ''; n = 0
     for m in re.finditer(r'<h2 class="sec-h">(.*?)</h2>(.*?)(?=<h2 class="sec-h">|<footer|$)', s, re.S):
         c = cards(m[2])
         if not c: continue
         t = re.sub(r'^\W+', '', re.sub(r'<.*?>', '', m[1])).strip(); li = ''; on = 0
         for u, v in c.items():
-            tm = re.search(r'<a class="([^"]*)"[^>]*href="' + re.escape(u) + '"', m[2])[1].find('hj-tonly') >= 0; on += not tm
+            tm = 1   # 2026-12-27 선생님 요청: 교사 메뉴를 끄면 도구가 하나도 안 보임
             li += f'<li{" class=tk-t" if tm else ""}><a href="{u}"><b>{v[0]}</b><small>{v[1]}</small></a></li>'
         k = HERO[n] if n < len(HERO) else ''; n += 1; f = f'img/home/t-{k}.webp'
         b += f'<section{"" if on else " class=tk-t"}>' + (f'<img src="../{f}" width="600" height="440" alt="">' if (ROOT / f).exists() else '') + f'<h3>{t}</h3><ul>{li}</ul></section>'
     k = s.count('hj-tonly card')
-    return page('../', '#2B4A7C', head('교실 도구', '', '') + f'<div class="tk">{b}</div><p class="tk-m">이름표, 상장, 도장, QR 코드처럼 선생님이 쓰는 도구는 선생님 모드에서 보여요. <button type="button" onclick="document.querySelector(\'.hj-tbtn\').click()">선생님 모드 켜기</button></p>')
+    return page('../', '#2B4A7C', head('선생님 컴퓨터', '', '') + f'<div class="tk">{b}</div><p class="tk-m">잠겨 있어요. 선생님만 여는 컴퓨터예요. <button type="button" onclick="document.querySelector(\'.hj-tbtn\').click()">선생님 모드 켜기</button></p>')
 LT = [('capture.html', 'cap'), ('zoom.html', 'zoom'), ('pin.html', 'pin'), ('postit.html', 'post')]
 def screen(s):
     """화면 도구 넷 : 이름은 이 쪽의 카드에서, 쓰임은 교실 도구 메뉴의 카드에서"""
     C = cards(s); D = {u.split('/')[-1]: v[1] for u, v in cards((ROOT / 'tools/index.html').read_text(encoding='utf-8')).items() if 'lesson-tools/' in u}
     li = ''.join(f'<li><a class="pg-a" href="{u}"><img src="../img/home/t-{k}.webp" width="600" height="440" alt=""><b>{C[u][0]}</b><small>{D.get(u, "")}</small></a></li>' for u, k in LT if u in C)
-    return page('../', '#2B4A7C', head('화면 도구', '교실 도구', '../tools/index.html', '<p class="sj-vd"></p>') + f'<div class="pg"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
+    return page('../', '#2B4A7C', head('화면 도구', '선생님 컴퓨터', '../tools/index.html', '<p class="sj-vd"></p>') + f'<div class="pg"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
                 "<script>document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('.hj-hero .hj-vid');if(v)document.querySelector('.sj-vd').append(v)})</script>")
 CR = [('1학기', [('m3', 'bagcard'), ('m4', 'sprout'), ('m5', 'carnation'), ('m6', 'mobile'), ('m7', 'melon')]), ('2학기', [('m9', 'applebasket'), ('m10', 'mooncard'), ('m11', 'hedgehog'), ('m12', 'ornament'), ('m1', 'bokpouch')])]
 def craft(s):
@@ -98,7 +98,7 @@ def craft(s):
     e = (f'<li><a class="mk-a" href="jeolgi.html">{fan(["jeolgi/j23/g3_thumb.jpg", "jeolgi/j01/g3_thumb.jpg", "jeolgi/j07/g3_thumb.jpg"])}<b>24절기 색칠 도안</b><small>절기마다 우리 풍속을 민화 그림으로</small></a><p class="pg-l pg-w">{sn}</p></li>'
          f'<li><a class="mk-a" href="learn.html">{fan(["learn/l12/thumb.jpg", "learn/l02/thumb.jpg", "learn/l05/thumb.jpg"])}<b>교과 학습 도안</b><small>만들면서 배우는 여러 교과 도안 458가지</small></a><p class="pg-l">{g}<span>학년</span></p></li>')
     js = "<script>(function(){var m=new Date().getMonth()+1;m={2:1,8:9}[m]||m;var e=document.querySelector('.mk-r li[data-m=\"'+m+'\"]');if(e){e.className='on';e.querySelector('b').insertAdjacentHTML('beforeend',' <i>이번 달</i>')}})()</script>"
-    return page('../', '#22375C', '<div class="mk">' + head('계절·행사 만들기', '교실 도구', '../tools/index.html') + f'<p class="lf-n">달을 고르면 그달의 작품이 1~6학년 도안으로 나와요. 여기 걸린 작품은 모두 1학년 도안을 오린 것이에요.</p>{b}</div><ul class="mk-e">{e}</ul>', js)
+    return page('../', '#22375C', '<div class="mk">' + head('계절·행사 만들기', '선생님 컴퓨터', '../tools/index.html') + f'<p class="lf-n">달을 고르면 그달의 작품이 1~6학년 도안으로 나와요. 여기 걸린 작품은 모두 1학년 도안을 오린 것이에요.</p>{b}</div><ul class="mk-e">{e}</ul>', js)
 def gced(s):
     """함께 읽을 책(세계시민): 화면은 _build/gced-books/build.py의 block()"""
     sp = U.spec_from_file_location('hj_gcedbooks', ROOT / '_build/gced-books/build.py'); m = U.module_from_spec(sp); sp.loader.exec_module(m); css, b, js = m.block()
@@ -119,6 +119,6 @@ def leaf(rel, s):
     if rel.startswith('common/social/'):
         g = re.search(r'g(\d)\.html', rel); n = ''.join(f'<a href="g{q}.html"' + (' aria-current="page"' if g and g[1] == str(q) else '') + f'>{q}학년</a>' for q in range(3, 7))
         return page(up, '#1F5F8B', head('초등사회 활동', '기초 학습', '../index.html', f'<div class="sj-g"><p class="sj-m">{n}</p></div>') + sub)
-    b = {'common/history/index.html': ('기초 학습', '../index.html'), 'youtube/index.html': ('교실 도구', '../tools/index.html')}.get(rel, ('첫 화면', up + 'index.html'))
+    b = {'common/history/index.html': ('기초 학습', '../index.html'), 'youtube/index.html': ('온라인 배움터', '../online/index.html')}.get(rel, ('첫 화면', up + 'index.html'))
     return page(up, '#2B4A7C', head(h, *b) + sub)
 

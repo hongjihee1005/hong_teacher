@@ -174,7 +174,30 @@ body[data-v=play] .hjfoot{display:none}
  .sd-board{gap:0}.sd-board::after{display:none}.sd-c{border:.4pt solid #777;box-shadow:none!important}.sd-c.br{border-right:2pt solid #000}.sd-c.bb{border-bottom:2pt solid #000}
  .sd-c.bad::after,.sd-memo{display:none}
 }
-</style></head><body data-v="pick" data-room="sudoku">
+</style></head><body data-v="pick" data-room="sudoku"><!--hj-wide--><script>/* 가로로 긴 화면에서 활동 화면을 가운데 무대(1760px)로 모음 — 만든 사람: 초등교사 홍지희. 원본 _build/wide/ */
+(function () {
+  var W = 1760, MIN = 1960, D = document, on = 0;
+  function rules(L) { for (var i = 0; i < L.length; i++) { var r = L[i], s = r.style; if (r.cssRules) try { rules(r.cssRules) } catch (e) {}
+    if (!s || !/[\d.]vw/.test(s.cssText)) continue;
+    for (var n = [], j = 0; j < s.length; j++) n.push(s[j]);
+    n.forEach(function (k) { var v = s.getPropertyValue(k); if (/[\d.]vw/.test(v) && v.indexOf('url(') < 0) s.setProperty(k, v.replace(/(\d*\.?\d+)vw\b/g, 'calc($1*var(--hjvw))'), s.getPropertyPriority(k)) }) } }
+  function go() { if (on || innerWidth < MIN) return; on = 1;
+    [].forEach.call(D.styleSheets, function (s) { try { rules(s.cssRules) } catch (e) {} });
+    var c = D.createElement('style'); c.id = 'hj-wide'; c.textContent = ':root{--hjvw:1vw}#hj-side{display:none}#hj-side i{left:0;z-index:-1;pointer-events:none}@media screen and (min-width:' + MIN + 'px){:root{--hjvw:' + W / 100 + 'px}html body{width:' + W + 'px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}#hj-side{display:block!important}}'; D.head.appendChild(c); }
+  /* 폭을 꽉 채우는 줄(위 막대·바닥 줄)의 바탕색은 화면 끝까지: 맨 뒤에 양옆 띠를 깖 */
+  var box, was = '', t = 0;
+  function side() { t = 0; if (!on || innerWidth < MIN) return; var b = D.body, h = '', X = getComputedStyle(b).position === 'static' ? 0 : -b.getBoundingClientRect().left, Y = X ? -b.getBoundingClientRect().top : pageYOffset;
+    D.querySelectorAll('body>*,main>*,main>*>*,main>*>*>*').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width < W - 4 || r.width > W + 4 || !r.height) return; var c = getComputedStyle(e), g = c.backgroundImage, k = c.backgroundColor, p = c.position, f = p === 'sticky' || p === 'fixed';
+      if (c.visibility === 'hidden' || c.opacity < .5) return;
+      if (g !== 'none' && (!/^linear-gradient\([^]*\)$/.test(g) || /\), *(linear|radial|repeating|url)/.test(g) || c.backgroundSize !== 'auto')) g = 'none';
+      if (g === 'none' && /, 0\)$|transparent/.test(k)) return;
+      h += '<i style="position:' + (f ? 'fixed' : 'absolute') + ';top:' + Math.round(f ? r.top : r.top + Y) + 'px;left:' + (f ? 0 : X) + 'px;width:' + D.documentElement.clientWidth + 'px;height:' + Math.ceil(r.height) + 'px;background:' + (g === 'none' ? '' : g.replace(/"/g, "'") + ',') + k + '"></i>' });
+    if (h === was) return; was = h; if (!box) { box = D.createElement('div'); box.id = 'hj-side'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box) } box.innerHTML = h }
+  function later() { if (on && !t) t = setTimeout(side, 80) }
+  function all() { go(); later() }
+  go(); D.addEventListener('DOMContentLoaded', function () { all(); if (on) new MutationObserver(function (L) { for (var i = 0; i < L.length; i++) if (!box || !box.contains(L[i].target)) return later() }).observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-v', 'data-k', 'data-p', 'data-s'] }) });
+  addEventListener('load', all); addEventListener('resize', all);
+})();</script><!--/hj-wide-->
 <header class="bk-top"><a href="../index.html" aria-label="쉬는 시간으로" data-main="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="bk-hide">쉬는 시간</span></a><i aria-hidden="true"></i><details class="bk-pop bk-sw"><summary>스도쿠<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><a href="../origami/index.html" data-main="1">종이접기</a><a href="../coloring/index.html" data-main="1">컬러링</a><a href="../sudoku/index.html" aria-current="page" data-main="1">스도쿠</a><a href="../maze/index.html" data-main="1">미로찾기</a><a href="../spot/index.html" data-main="1">틀린 그림 찾기</a><a href="../board/index.html" data-main="1">판 놀이</a></div></details><i class="bk-pick-only" aria-hidden="true"></i><nav class="bk-gr bk-pick-only" aria-label="학년"><a href="g1.html">1학년</a><a href="g2.html">2학년</a><a href="g3.html" aria-current="page">3학년</a><a href="g4.html">4학년</a><a href="g5.html">5학년</a><a href="g6.html">6학년</a></nav><i class="bk-play-only" aria-hidden="true"></i><button type="button" class="bk-play-only" id="bkBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="bk-hide">고르기</span></button><button type="button" class="bk-play-only" id="bkPrev" aria-label="앞 번호"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="bk-now bk-play-only"><span id="bkNo"></span><small id="bkLv"></small></span><button type="button" class="bk-play-only" id="bkNext" aria-label="뒤 번호"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="bk-sp"></span><span class="bk-time bk-play-only" id="bkTime"></span><details class="bk-pop rt bk-how"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6v.1"/></svg><span class="bk-hide">이렇게 해요</span></summary><div><ol><li>빈칸을 누르고 수를 골라요. 숫자 키와 방향키도 돼요.</li><li>같은 줄이나 굵은 칸에 똑같은 수가 있으면 빨간 줄이 그어져요.</li><li>수 옆의 작은 숫자는 앞으로 더 넣을 개수예요.</li><li>빈칸 하나를 골라 이미 있는 수를 지워 보세요. 남는 수가 하나뿐이면 그 수가 답이에요.</li></ol></div></details><button type="button" id="bkFull"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="bk-hide">전체 화면</span></button></header>
 <main>
 <section id="sdPick"><div class="sd-side0"><h1>3학년 스도쿠</h1><p>6×6 판이에요. 굵은 칸은 가로 3칸, 세로 2칸이에요.</p><div class="sd-rule" id="sdRule"></div></div><div class="sd-set" id="sdList"></div></section>

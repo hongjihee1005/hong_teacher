@@ -53,7 +53,7 @@ def font(text, old=''):
 
 def bare(t):
     """로고·지킴이 조각을 뺀 글(다시 만들 것이 있는지 견줄 때)"""
-    return re.sub(r'<!--hj-(logo|keep)-->.*?<!--/hj-\1-->', '', t, flags=re.S)
+    return re.sub(r'<!--hj-(logo|keep|wide)-->.*?<!--/hj-\1-->', '', t, flags=re.S)
 
 def page(out, *, room, title, desc, css, body, js, how, grade=0, switch=None, play=True, extra=''):
     """switch: [(주소, 이름, 지금?)] — 없으면 여섯 방. grade가 있으면 학년 탭"""

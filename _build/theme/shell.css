@@ -1392,3 +1392,28 @@ html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#
 html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#m2h):not(#m2i):not(#m2j):not(#m2k):not(#m2l):not(#m2m):not(#m2n):not(#m2o):not(#m2p):not(#m2q)[data-hjsubj=social].hs-e body{--bg:var(--paper)!important;--hs-bg:var(--paper)!important;--m-bg:var(--m-panel)!important;background:var(--m-panel)!important}
 html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#m2h):not(#m2i):not(#m2j):not(#m2k):not(#m2l):not(#m2m):not(#m2n):not(#m2o):not(#m2p):not(#m2q).hs-et body .wrap [style*="--cc"]:not(.fc):not(.dc):not(.wd),html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#m2h):not(#m2i):not(#m2j):not(#m2k):not(#m2l):not(#m2m):not(#m2n):not(#m2o):not(#m2p):not(#m2q).hs-et body .wrap figure{border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
 }
+/* 가로로 긴 화면(폭 1960px 이상): 수업 틀을 가운데에 모음, 위 막대 색만 끝까지(2026-12-27 선생님: '양 끝으로 붙으니 한눈에 보기 힘들다', shell.js의 --hs-w) */
+@media screen and (min-width:1960px){
+html.hs.hs-wide:not(#hsz):not(#hsz):not(#hsz) body section.hs-root.screen.on{left:calc((100vw - var(--hs-w)) / 2 / var(--hs-z))!important;width:calc(var(--hs-w) / var(--hs-z))!important}
+html.hs.hs-wide body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(56px * var(--hs-z));background:var(--m-panel,#fff);border-bottom:1px solid var(--m-line,#E3E0D8)}
+html.hs-math.hs-wide:not(#hsz) body{max-width:var(--hs-w)!important;margin-left:auto!important;margin-right:auto!important}
+}
+/* 탐구 실험관·만들기 공방·병원체의 여행: 입체 장면은 넓게 두고 글·단추·받침만 가운데 1720px에 */
+@media screen and (min-width:1960px){
+html:not(#w1):not(#w2):not(#w3) :is(.lb-app,.gg,.gx-app){--lx:max(33px,calc(50vw - 860px));--lz:max(33px,calc(50vw - 1010px))}
+html:not(#w1):not(#w2):not(#w3) :is(.gg-bar,.gx-head){padding-left:var(--lx)!important;padding-right:var(--lx)!important}
+html:not(#w1):not(#w2):not(#w3) .lb-bar{padding-left:var(--lz)!important;padding-right:var(--lz)!important}
+html:not(#w1):not(#w2):not(#w3) :is(.gx-routewrap,.gx-zoomtag,.gx-roomhead,.gx-roomleg){left:var(--lx)!important}
+html:not(#w1):not(#w2):not(#w3) .gx-sw3{right:var(--lx)!important}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:has(#lbScene) .lb-card{margin-left:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:has(#lbScene) .lb-foot{margin-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage>.lb-head{padding-left:var(--lx);padding-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:has(#lbScene)>.lb-head{padding-right:calc(var(--lx) + 25.5rem)}
+html:not(#w1):not(#w2):not(#w3) .lb-notes{padding-left:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-v3bar{right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-app .lb-rail{left:calc(var(--lz) + 12.1rem);right:calc(var(--lz) + 15.6rem)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:not(:has(#lbScene))>:is(.lb-body,.lb-foot){padding-left:var(--lx);padding-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .gg-head{padding-left:var(--lx);padding-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .gg-tools{right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) :is(.gg-dock,.gx-player,.gx-obs){left:var(--lx);right:var(--lx)}
+}

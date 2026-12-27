@@ -273,7 +273,30 @@ body:has(.cb-split) .cb-th,body:has(.cb-tm) .cb-th{padding:14px 34px 0}
 .cb-cert p{font-size:15pt;margin:3mm 0}
 
 </style>
-</head><body data-v="pick" class="cb-room">
+</head><body data-v="pick" class="cb-room"><!--hj-wide--><script>/* 가로로 긴 화면에서 활동 화면을 가운데 무대(1760px)로 모음 — 만든 사람: 초등교사 홍지희. 원본 _build/wide/ */
+(function () {
+  var W = 1760, MIN = 1960, D = document, on = 0;
+  function rules(L) { for (var i = 0; i < L.length; i++) { var r = L[i], s = r.style; if (r.cssRules) try { rules(r.cssRules) } catch (e) {}
+    if (!s || !/[\d.]vw/.test(s.cssText)) continue;
+    for (var n = [], j = 0; j < s.length; j++) n.push(s[j]);
+    n.forEach(function (k) { var v = s.getPropertyValue(k); if (/[\d.]vw/.test(v) && v.indexOf('url(') < 0) s.setProperty(k, v.replace(/(\d*\.?\d+)vw\b/g, 'calc($1*var(--hjvw))'), s.getPropertyPriority(k)) }) } }
+  function go() { if (on || innerWidth < MIN) return; on = 1;
+    [].forEach.call(D.styleSheets, function (s) { try { rules(s.cssRules) } catch (e) {} });
+    var c = D.createElement('style'); c.id = 'hj-wide'; c.textContent = ':root{--hjvw:1vw}#hj-side{display:none}#hj-side i{left:0;z-index:-1;pointer-events:none}@media screen and (min-width:' + MIN + 'px){:root{--hjvw:' + W / 100 + 'px}html body{width:' + W + 'px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}#hj-side{display:block!important}}'; D.head.appendChild(c); }
+  /* 폭을 꽉 채우는 줄(위 막대·바닥 줄)의 바탕색은 화면 끝까지: 맨 뒤에 양옆 띠를 깖 */
+  var box, was = '', t = 0;
+  function side() { t = 0; if (!on || innerWidth < MIN) return; var b = D.body, h = '', X = getComputedStyle(b).position === 'static' ? 0 : -b.getBoundingClientRect().left, Y = X ? -b.getBoundingClientRect().top : pageYOffset;
+    D.querySelectorAll('body>*,main>*,main>*>*,main>*>*>*').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width < W - 4 || r.width > W + 4 || !r.height) return; var c = getComputedStyle(e), g = c.backgroundImage, k = c.backgroundColor, p = c.position, f = p === 'sticky' || p === 'fixed';
+      if (c.visibility === 'hidden' || c.opacity < .5) return;
+      if (g !== 'none' && (!/^linear-gradient\([^]*\)$/.test(g) || /\), *(linear|radial|repeating|url)/.test(g) || c.backgroundSize !== 'auto')) g = 'none';
+      if (g === 'none' && /, 0\)$|transparent/.test(k)) return;
+      h += '<i style="position:' + (f ? 'fixed' : 'absolute') + ';top:' + Math.round(f ? r.top : r.top + Y) + 'px;left:' + (f ? 0 : X) + 'px;width:' + D.documentElement.clientWidth + 'px;height:' + Math.ceil(r.height) + 'px;background:' + (g === 'none' ? '' : g.replace(/"/g, "'") + ',') + k + '"></i>' });
+    if (h === was) return; was = h; if (!box) { box = D.createElement('div'); box.id = 'hj-side'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box) } box.innerHTML = h }
+  function later() { if (on && !t) t = setTimeout(side, 80) }
+  function all() { go(); later() }
+  go(); D.addEventListener('DOMContentLoaded', function () { all(); if (on) new MutationObserver(function (L) { for (var i = 0; i < L.length; i++) if (!box || !box.contains(L[i].target)) return later() }).observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-v', 'data-k', 'data-p', 'data-s'] }) });
+  addEventListener('load', all); addEventListener('resize', all);
+})();</script><!--/hj-wide-->
 <header class="bk-top"><div class="cb-hub"><a href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="bk-hide">큐브 학습관</span></a><nav class="bk-gr" aria-label="마당과 도구"><a href="m1.html" aria-current="page">1마당</a><a href="m2.html">2마당</a><a href="m3.html">3마당</a><i aria-hidden="true"></i><a href="helper.html">도우미</a><a href="timer.html">타이머</a><a href="cards.html">공식 카드</a><a href="mosaic.html">모자이크</a></nav><span class="bk-sp"></span>
 <details class="bk-pop rt bk-how"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6v.1"/></svg><span class="bk-hide">쓰는 법</span></summary><div><ul><li>차시마다 새로 배우기(10분), 따라 하기와 연습(25분), 확인(5분) 차례예요. 방과후 한 학기 20차시로 짰어요. 2마당은 처음 맞추기를 혼자 할 수 있을 때 해요.</li><li>큐브는 끌어서 둘러보고, 아래 단추로 돌려요. 키보드는 u d r l f b이고 Shift를 누르고 치면 반대로 돌아요. 진짜 큐브를 함께 들고 하면 가장 좋아요.</li><li>큐브는 <b>노란 면 위, 초록 면 앞</b>으로 들어요. 색 자리가 다른 큐브는 가운데 색 이름만 바꿔 읽으면 돼요.</li><li>연습 문제는 할 때마다 새로 섞여요. 힌트를 쓰면 그 문제는 별에 세지 않아요.</li><li>별은 한 번에 맞힌 비율로 줘요(90% 넘으면 셋, 70% 넘으면 둘). 확인 시험 10문제 중 8문제를 맞히면 수료증을 만들 수 있어요.</li><li>기록은 <b>이 기기</b>에만 저장돼요. 주소 끝에 <code>#l5</code>를 붙이면 5차시가 바로 열려요.</li></ul></div></details><button type="button" id="bkFull"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="bk-hide">전체 화면</span></button><a href="../../index.html" aria-label="홈으로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></a></div>
 <div id="cbBar"></div></header>

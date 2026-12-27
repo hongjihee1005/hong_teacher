@@ -323,7 +323,34 @@ body{background:var(--bg);font-family:BK,'Pretendard Variable',Pretendard,'Apple
 .hz-qzo{grid-template-columns:1fr 1fr}.hz-elist{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-items,.ex-items.wide{grid-template-columns:minmax(0,1fr)}.hz-sheet{padding:12px}
 .hz-boxes{grid-template-columns:repeat(6,minmax(0,1fr))}.hz-boxes .hz-box:nth-child(n+7){display:none}}
 @media print{.bk-top,.hjfoot,.hz-src,#hj-call{display:none!important}body{display:block;min-height:0;font-family:BK,sans-serif}main{display:block;overflow:visible}.han{font-family:HZS,'Noto Serif KR','Noto Serif JP','Noto Serif TC',serif}}
-</style></head><body data-k="hanja">
+/* 화선지와 뜻을 한 묶음으로 가운데에(2026-12-27 선생님: '여기도 너무 왼쪽이야') — 윗줄·묶음 줄도 같은 폭, 아래 글자 줄은 가운데 */
+@media screen and (min-width:1001px){.hz-desk{grid-template-columns:auto minmax(0,clamp(520px,34vw,860px));justify-content:center}.hz-card:first-child{margin-left:auto}.hz-card:last-child{margin-right:auto}}
+@media screen and (min-width:1900px){body{--cx:max(clamp(16px,3vw,60px),calc(50vw - 860px))}.bk-top,.hz-top{padding-left:var(--cx)!important;padding-right:var(--cx)!important}#tSheet,#exPick,#exView{max-width:1720px;padding-left:0;padding-right:0}}
+@media print{body{--cx:0}}
+</style></head><body data-k="hanja"><!--hj-wide--><script>/* 가로로 긴 화면에서 활동 화면을 가운데 무대(1760px)로 모음 — 만든 사람: 초등교사 홍지희. 원본 _build/wide/ */
+(function () {
+  var W = 1760, MIN = 1960, D = document, on = 0;
+  function rules(L) { for (var i = 0; i < L.length; i++) { var r = L[i], s = r.style; if (r.cssRules) try { rules(r.cssRules) } catch (e) {}
+    if (!s || !/[\d.]vw/.test(s.cssText)) continue;
+    for (var n = [], j = 0; j < s.length; j++) n.push(s[j]);
+    n.forEach(function (k) { var v = s.getPropertyValue(k); if (/[\d.]vw/.test(v) && v.indexOf('url(') < 0) s.setProperty(k, v.replace(/(\d*\.?\d+)vw\b/g, 'calc($1*var(--hjvw))'), s.getPropertyPriority(k)) }) } }
+  function go() { if (on || innerWidth < MIN) return; on = 1;
+    [].forEach.call(D.styleSheets, function (s) { try { rules(s.cssRules) } catch (e) {} });
+    var c = D.createElement('style'); c.id = 'hj-wide'; c.textContent = ':root{--hjvw:1vw}#hj-side{display:none}#hj-side i{left:0;z-index:-1;pointer-events:none}@media screen and (min-width:' + MIN + 'px){:root{--hjvw:' + W / 100 + 'px}html body{width:' + W + 'px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}#hj-side{display:block!important}}'; D.head.appendChild(c); }
+  /* 폭을 꽉 채우는 줄(위 막대·바닥 줄)의 바탕색은 화면 끝까지: 맨 뒤에 양옆 띠를 깖 */
+  var box, was = '', t = 0;
+  function side() { t = 0; if (!on || innerWidth < MIN) return; var b = D.body, h = '', X = getComputedStyle(b).position === 'static' ? 0 : -b.getBoundingClientRect().left, Y = X ? -b.getBoundingClientRect().top : pageYOffset;
+    D.querySelectorAll('body>*,main>*,main>*>*,main>*>*>*').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width < W - 4 || r.width > W + 4 || !r.height) return; var c = getComputedStyle(e), g = c.backgroundImage, k = c.backgroundColor, p = c.position, f = p === 'sticky' || p === 'fixed';
+      if (c.visibility === 'hidden' || c.opacity < .5) return;
+      if (g !== 'none' && (!/^linear-gradient\([^]*\)$/.test(g) || /\), *(linear|radial|repeating|url)/.test(g) || c.backgroundSize !== 'auto')) g = 'none';
+      if (g === 'none' && /, 0\)$|transparent/.test(k)) return;
+      h += '<i style="position:' + (f ? 'fixed' : 'absolute') + ';top:' + Math.round(f ? r.top : r.top + Y) + 'px;left:' + (f ? 0 : X) + 'px;width:' + D.documentElement.clientWidth + 'px;height:' + Math.ceil(r.height) + 'px;background:' + (g === 'none' ? '' : g.replace(/"/g, "'") + ',') + k + '"></i>' });
+    if (h === was) return; was = h; if (!box) { box = D.createElement('div'); box.id = 'hj-side'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box) } box.innerHTML = h }
+  function later() { if (on && !t) t = setTimeout(side, 80) }
+  function all() { go(); later() }
+  go(); D.addEventListener('DOMContentLoaded', function () { all(); if (on) new MutationObserver(function (L) { for (var i = 0; i < L.length; i++) if (!box || !box.contains(L[i].target)) return later() }).observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'data-v', 'data-k', 'data-p', 'data-s'] }) });
+  addEventListener('load', all); addEventListener('resize', all);
+})();</script><!--/hj-wide-->
 <header class="bk-top"><a href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="bk-hide">한자 급수</span></a><i aria-hidden="true"></i><details class="bk-pop bk-sw hz-lv"><summary>4급 한자<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><small>250자, 도전 급수</small></summary><div><a href="lv8.html">8급</a><a href="lv7-2.html">7급Ⅱ</a><a href="lv7.html">7급</a><a href="lv6-2.html">6급Ⅱ</a><a href="lv6.html">6급</a><a href="lv5-2.html">5급Ⅱ</a><a href="lv5.html">5급</a><a href="lv4-2.html">4급Ⅱ</a><a href="lv4.html" aria-current="page">4급</a><a href="lv3-2.html">3급Ⅱ</a><a href="lv3.html">3급</a><a href="lv2.html">2급</a><a href="lv1.html">1급</a></div></details><nav class="hz-tabs" role="tablist"><button type="button" role="tab" data-tab="learn" aria-selected="true">익히기</button><button type="button" role="tab" data-tab="sheet" aria-selected="false">쓰기 연습지</button><button type="button" role="tab" data-tab="exam" aria-selected="false">모의 시험</button></nav><span class="bk-sp"></span><button type="button" id="bkFull"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="bk-hide">전체 화면</span></button></header>
 <main>
 <section id="tLearn">

@@ -34,6 +34,9 @@ s=s.replace('</head>','<style id="rm-css">'+(H/'room.css').read_text(encoding='u
 # 우리 반 교실 첫 화면(2026-12-26 재디자인): 칠판 + 교탁. 업무 쪽은 예전 뼈대(s)에서 만듦
 c=s; i=c.index(T.topbar('class/index.html')); j=c.index('<div id="groups"></div>',i)
 c=c[:i]+(H/'room.html').read_text(encoding='utf-8').replace('{back}',I('back')).replace('{full}',I('full'))+c[j:]
+c=c.replace('</head>','<style id="rm-split">'+(H/'split.css').read_text(encoding='utf-8')+(H/'stage.css').read_text(encoding='utf-8')+'</style></head>',1)
+c=c.replace('</body>','<script>/* 학생 부르기 단추의 선 그림도 뺌(2026-12-27) */(function f(n){var w=[].filter.call(document.body.children,function(e){return e.shadowRoot&&/학생 부르기/.test(e.shadowRoot.textContent)})[0],r=w&&w.shadowRoot;if(!r){if(n<40)setTimeout(f,250,n+1);return}document.body.classList.add("rm-call");var s=document.createElement("style");s.textContent=".b svg{display:none!important}.b{width:auto!important;padding:0 14px!important}.b .t{display:inline!important}";r.appendChild(s)})(0)</script></body>',1)
+c=re.sub(r'<p class="hj-contact">.*?</p>','',c,count=1,flags=re.S)  # 우리 반 교실에는 이메일·유튜브 줄을 넣지 않음(2026-12-27 선생님 요청)
 c=c.replace(T.footbrand(),'',1).replace('<body class="mix">','<body class="mix rm">',1)
 assert 'id="rmL"' in c and 'id="wmore"' in c
 (R/'class').mkdir(exist_ok=True); (R/'class'/'index.html').write_text(c,encoding='utf-8'); print('class/index.html',len(s.encode()),'bytes')

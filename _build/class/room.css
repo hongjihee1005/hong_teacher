@@ -106,3 +106,7 @@ html:not(#q1):not(#q2):not(#q3) #win .wbody .inp{background:#fff;border:1.5px so
 #rmDeco{position:absolute;right:clamp(20px,5vw,110px);bottom:14px;width:auto;object-fit:contain;object-position:right bottom;pointer-events:none;z-index:0}#win>.wbody{position:relative;z-index:1}
 html.rm-big #win>.wbody:not(.fill){padding-inline:max(16px,calc((100vw - 1640px)/2),2vw)}
 @media (max-width:760px){#win>.wbar #wx span,#win>.wbar .wclock{display:none}html:not(#q1):not(#q2):not(#q3) body #win>.wbar h2{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;display:block;font-size:1.15em!important}#win>.wbar h2 img{display:none}#wmoreP section{grid-template-columns:minmax(0,1fr)}.rm-m{width:88px!important}table.t td,table.t th{padding:.3rem .35rem}}
+
+/* 가로로 긴 화면(폭 1960px 이상): 첫 화면과 창 위 막대를 가운데 폭에 모음(2026-12-27) */
+@media screen and (min-width:1960px){html:not(#q1):not(#q2):not(#q3):not(#q4) body.rm>main{padding-left:max(40px,calc(50vw - 920px))!important;padding-right:max(40px,calc(50vw - 920px))!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4) .rm-bar,html:not(#q1):not(#q2):not(#q3):not(#q4) body #win>.wbar{padding-left:max(24px,calc(50vw - 934px))!important;padding-right:max(24px,calc(50vw - 934px))!important}}

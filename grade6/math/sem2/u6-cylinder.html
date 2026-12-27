@@ -2680,6 +2680,31 @@ html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#
 html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#m2h):not(#m2i):not(#m2j):not(#m2k):not(#m2l):not(#m2m):not(#m2n):not(#m2o):not(#m2p):not(#m2q)[data-hjsubj=social].hs-e body{--bg:var(--paper)!important;--hs-bg:var(--paper)!important;--m-bg:var(--m-panel)!important;background:var(--m-panel)!important}
 html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#m2h):not(#m2i):not(#m2j):not(#m2k):not(#m2l):not(#m2m):not(#m2n):not(#m2o):not(#m2p):not(#m2q).hs-et body .wrap [style*="--cc"]:not(.fc):not(.dc):not(.wd),html:not(#m2a):not(#m2b):not(#m2c):not(#m2d):not(#m2e):not(#m2f):not(#m2g):not(#m2h):not(#m2i):not(#m2j):not(#m2k):not(#m2l):not(#m2m):not(#m2n):not(#m2o):not(#m2p):not(#m2q).hs-et body .wrap figure{border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
 }
+/* 가로로 긴 화면(폭 1960px 이상): 수업 틀을 가운데에 모음, 위 막대 색만 끝까지(2026-12-27 선생님: '양 끝으로 붙으니 한눈에 보기 힘들다', shell.js의 --hs-w) */
+@media screen and (min-width:1960px){
+html.hs.hs-wide:not(#hsz):not(#hsz):not(#hsz) body section.hs-root.screen.on{left:calc((100vw - var(--hs-w)) / 2 / var(--hs-z))!important;width:calc(var(--hs-w) / var(--hs-z))!important}
+html.hs.hs-wide body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(56px * var(--hs-z));background:var(--m-panel,#fff);border-bottom:1px solid var(--m-line,#E3E0D8)}
+html.hs-math.hs-wide:not(#hsz) body{max-width:var(--hs-w)!important;margin-left:auto!important;margin-right:auto!important}
+}
+/* 탐구 실험관·만들기 공방·병원체의 여행: 입체 장면은 넓게 두고 글·단추·받침만 가운데 1720px에 */
+@media screen and (min-width:1960px){
+html:not(#w1):not(#w2):not(#w3) :is(.lb-app,.gg,.gx-app){--lx:max(33px,calc(50vw - 860px));--lz:max(33px,calc(50vw - 1010px))}
+html:not(#w1):not(#w2):not(#w3) :is(.gg-bar,.gx-head){padding-left:var(--lx)!important;padding-right:var(--lx)!important}
+html:not(#w1):not(#w2):not(#w3) .lb-bar{padding-left:var(--lz)!important;padding-right:var(--lz)!important}
+html:not(#w1):not(#w2):not(#w3) :is(.gx-routewrap,.gx-zoomtag,.gx-roomhead,.gx-roomleg){left:var(--lx)!important}
+html:not(#w1):not(#w2):not(#w3) .gx-sw3{right:var(--lx)!important}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:has(#lbScene) .lb-card{margin-left:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:has(#lbScene) .lb-foot{margin-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage>.lb-head{padding-left:var(--lx);padding-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:has(#lbScene)>.lb-head{padding-right:calc(var(--lx) + 25.5rem)}
+html:not(#w1):not(#w2):not(#w3) .lb-notes{padding-left:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-v3bar{right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .lb-app .lb-rail{left:calc(var(--lz) + 12.1rem);right:calc(var(--lz) + 15.6rem)}
+html:not(#w1):not(#w2):not(#w3) .lb-stage:not(:has(#lbScene))>:is(.lb-body,.lb-foot){padding-left:var(--lx);padding-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .gg-head{padding-left:var(--lx);padding-right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) .gg-tools{right:var(--lx)}
+html:not(#w1):not(#w2):not(#w3) :is(.gg-dock,.gx-player,.gx-obs){left:var(--lx);right:var(--lx)}
+}
 </style><meta name="hj-list" content="[[&quot;u1-fracdiv.html&quot;, &quot;분수의 나눗셈&quot;, &quot;웹앱&quot;], [&quot;u2-decdiv.html&quot;, &quot;소수의 나눗셈&quot;, &quot;웹앱&quot;], [&quot;u3-space.html&quot;, &quot;공간과 입체&quot;, &quot;웹앱&quot;], [&quot;u4-ratio.html&quot;, &quot;비례식과 비례배분&quot;, &quot;웹앱&quot;], [&quot;u5-circle.html&quot;, &quot;원의 둘레와 넓이&quot;, &quot;웹앱&quot;], [&quot;u6-cylinder.html&quot;, &quot;원기둥, 원뿔, 구&quot;, &quot;웹앱&quot;]]"><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAIAAA8AAAAAA7QAAAGqAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBMEQgKgRCBIAE2AiQDEgsMAAQgBTgHIBckGAwbtQIArgd4IrKgvxNELCUq2mYVSmy6WYTCUfTxK3bPxcP/7/dtn3PvG1HvvrpFSxMxa1qHKFYJjZBIhEgW64RC/d+HP9f7ax7JaJZ50RjVdgASRbAhE24SdPYE+A1CMgQMPGRXGbnLf/+SBnhg1VYMvetOv9N/ah5gRCG2pS3CwILArtjCuDVPLbAIKN2hemOmZZIOCPSYsyAOj5MqBBXaALVnOj4IzXbzkVhAp3zHIMW+wSajREKu2CVdPuDktODDWGrLzkctdD6KDAig8xFY0i2ELoExgTn5/O5oR4BUkDI+kF9AomBMERhTHaBHl5RL/eufe9vQ7/vZ++VECgFAiDYHGtCDig0cAqgASDlUhsrtVz9dX/xzff3lfPXx5fFmvOPQufpUqd22wX1zrrfseRHO9aYD7rt9re1EnXKaExt8l6bD11r4zUi/rQOBEi/HfjUHlf9Cbxf4+5WH/SRhWtWOr4AuCYLf554tB0XVupBTyz+MRGcl0Bjd08hRWlBE7ZYG0HcN+gy40De0N9O20dA3NjSyQwP1D+5Ci6GLfaKMnq287HxU8AA=) format('woff2');unicode-range:U+25b6,U+25c0}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+2702,U+1f4cb,U+1f4d6,U+1f50a}</style><!--/hj-emfont--></head>
 <body>
 <div id="app"></div>
@@ -5597,7 +5622,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
  /* 큰 화면은 1280×800 틀을 통째로 키움. 국어 덱은 무대 크기가 바뀌면 앱이 다시 맞추도록 resize를 한 번 알림 */
  function kick(){setTimeout(function(){dispatchEvent(new Event('resize'))},30)}
- function fit(){if(H.style.zoom)H.style.zoom='';/* 앱이 html을 키우는 것(사회 홍지희 버전)은 끄고 껍데기 확대 하나만 */var w=innerWidth,h=innerHeight,z=w<=900?1:Math.max(.8,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
+ function fit(){if(H.style.zoom)H.style.zoom='';/* 앱이 html을 키우는 것(사회 홍지희 버전)은 끄고 껍데기 확대 하나만 */var w=innerWidth,h=innerHeight,wd=w>=1960&&w/h>1.7;if(wd)w=Math.min(w,Math.max(1600,Math.round(h*1.3)));/* 가로로 긴 화면: 가운데로 모음(2026-12-27) */H.classList.toggle('hs-wide',wd);H.style.setProperty('--hs-w',w+'px');var z=w<=900?1:Math.max(.8,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
  new MutationObserver(function(){if(H.style.zoom)H.style.zoom=''}).observe(H,{attributes:true,attributeFilter:['style']});
  addEventListener('resize',fit);fit();
  try{if(localStorage.getItem('hj-board')==='1')setB(true)}catch(e){}
@@ -5723,7 +5748,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  try{if(localStorage.getItem('hj-rail')==='c')H.classList.add('hs-rc')}catch(e){}
  new MutationObserver(arrange).observe(app,{childList:true,subtree:true});arrange();
  /* 큰 화면: 앱 막대·단계 길·머리띠·오른쪽 판을 1280 기준으로 비례해 키움(활동은 앱이 스스로 맞춤) */
- function fit(){var w=innerWidth,h=innerHeight,z=w<=900?1:Math.max(1,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
+ function fit(){var w=innerWidth,h=innerHeight,wd=w>=1960&&w/h>1.7;if(wd)w=Math.min(w,Math.max(1600,Math.round(h*1.3)));/* 가로로 긴 화면: 가운데로 모음(2026-12-27) */H.classList.toggle('hs-wide',wd);H.style.setProperty('--hs-w',w+'px');var z=w<=900?1:Math.max(1,Math.min(w/1280,h/800));H.style.setProperty('--hs-z',z.toFixed(3))}
  addEventListener('resize',fit);fit();
 })();
 

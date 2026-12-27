@@ -26,7 +26,7 @@ AREAS = {   # skills.js의 AREAS와 같은 차례·색
 sys.path.insert(0, str(HERE)); import shell  # noqa: E402  화면 틀
 rd = shell.rd
 
-def page(fname, title, name, acc, pg, desc, back=('index.html', '기초연산'), more=''):
+def page(fname, title, name, acc, pg, desc, back=('index.html', '메뉴'), more=''):
     tools = '' if 'rank' not in pg else shell.KPT + shell.pop('인쇄', [('exPrint', '시험지 인쇄'), ('exPrintKey', '정답 인쇄')]) + shell.pop('시험 도구', [('exKey', '정답 보기'), ('exReset', '처음부터')], 'help')
     body = rd(HERE / ('rank.html' if 'rank' in pg else 'area.html')).replace('<!--more-->', more)
     return shell.page(ROOT / 'common/arith' / fname, title=title, tail='기초연산', desc=desc, kind='rank' if 'rank' in pg else 'area', acc=acc, name=name, back=back, nav='영역 고르기' if 'grade' not in pg else '학년 고르기',
@@ -39,11 +39,11 @@ if __name__ == '__main__':
     shell.small([rd(__file__)])
     n = 0; made = []
     for k, (f, nm, ico, acc, intro) in AREAS.items(): n += page(f, nm, '기초연산', acc, {'area': k}, f'초등 기초연산 {nm}: 단계별 연습(바로 확인), 학습지 30장과 정답 인쇄')
-    n += page('rank.html', '급수 시험', '기초연산', '#B4530B', {'rank': 1}, '초등 기초연산 급수 시험: 12급~1급, 급마다 20회, 채점과 시험지 인쇄')
+    n += page('rank.html', '급수 시험', '기초연산', '#2457B8', {'rank': 1}, '초등 기초연산 급수 시험: 12급~1급, 급마다 20회, 채점과 시험지 인쇄')
     # 학년 쪽 g1~g6 — 학년 수학방 '기초연산'과 기초 학습 메뉴가 가리킴 (2026-10-11)
     sk = rd(HERE / 'skills.js'); LVS = re.findall(r"\{ id: (\d+), nm: '([^']+)', lv: '(\d)학년 수준 ([①②][^']*)'", sk)
     for g in range(1, 7):
         cnt = len(re.findall(rf"ar: '\w+', g: {g},", sk))
         more = '<p class="ap-more">' + ''.join(f'<a href="rank.html#lv{i}">{nm} 시험</a>' for i, nm, gg, k in LVS if int(gg) == g) + f'<a href="../../project/daily/g{g}.html">{g}학년 일일수학</a></p>'
-        n += page(f'g{g}.html', f'{g}학년 기초연산', '기초연산', '#B4530B', {'grade': g}, f'초등 {g}학년 기초연산: 학년별 계산 {cnt}단계 연습(바로 확인), 학습지와 정답 인쇄, 급수 시험', more=more)
+        n += page(f'g{g}.html', f'{g}학년 기초연산', '기초연산', '#2457B8', {'grade': g}, f'초등 {g}학년 기초연산: 학년별 계산 {cnt}단계 연습(바로 확인), 학습지와 정답 인쇄, 급수 시험', more=more)
     print(f'기초연산 {n}개 페이지 다시 만듦 (모두 {len(AREAS) + 7}개)')
