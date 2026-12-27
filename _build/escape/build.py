@@ -212,17 +212,26 @@ def build(r):
     out.write_text(s, encoding='utf-8'); return True
 
 def build_board():
-    """모둠 대항 점수판 project/escape/board.html"""
-    rd = lambda f: f.read_text(encoding='utf-8')
-    data = dict(rooms=[dict(i=ORDER.index(r['id']), g=grade(r), id=r['id'], title=r['title'], acc=r['acc'], n=sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))) for r in ROOMS])
-    rep = {'DATA': json.dumps(data, ensure_ascii=False, separators=(',', ':')), 'TOOL': rd(HERE / 'board.js'), 'SHELL': rd(MT / 'shell.js'),
-           'CSS': rd(MT / 'page.css').replace('{ACC}', '#7B4FB0').replace('{TOOLCSS}', rd(HERE / 'board.css')), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '수학 방탈출을 모둠끼리 겨룰 때 쓰는 점수판입니다.'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'boardpage.html'))
-    out = OUT / 'board.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
-    if strip(old) == s: return False
+    """모둠 대항 점수판 project/escape/board.html — 자체 화면(원본 board/, 2026-12-27 '문 앞'). 이름과 자물쇠 수는 학생이 하는 3D 방에서 읽음"""
+    import base64; sys.path.insert(0, str(ROOT / '_build/break')); import kit
+    B = HERE / 'board'; rd = lambda f: f.read_text(encoding='utf-8'); L = []
+    for r in ROOMS:
+        f = OUT / f"{r['id']}-3d.html"; n = sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need')); t = r['title']
+        if f.exists():
+            m = re.search(r'자물쇠와 장치 (\d+)개</p>', rd(f)); assert m, f"{r['id']}: 3D 방의 자물쇠 수를 못 찾음"; n = int(m[1])
+        for k in '01': assert (OUT / f"door/{r['id']}_{k}.webp").exists(), f"{r['id']}: 문 사진이 없음(board/shoot.js → pack.py)"
+        L.append(dict(i=ORDER.index(r['id']), g=grade(r), id=r['id'], title=t, n=n))
+    pick = ''.join(f'<div class="gr"><span>{g}학년</span>' + ''.join(f'<button type="button" data-r="{j}"><img alt="" data-s="door/{r["id"]}.webp">{esc(r["title"])}</button>' for j, r in enumerate(L) if r['g'] == g) + '</div>' for g in range(1, 7))
+    how = """<ul><li>모둠마다 기기에서 같은 방을 열어요. 시작 화면에 모둠 이름을 적어요.</li><li>‘모두 출발!’을 누를 때 모둠도 함께 시작해요.</li><li>모둠이 자물쇠를 열 때마다 그 문의 자물쇠 줄을 눌러요. 기기끼리 저절로 이어지지는 않아요.</li><li>탈출하면 ‘탈출!’을 누르고, 모둠 화면에 나온 결과 코드를 넣어요.</li><li>순위는 코드에 든 시간으로 정해요. 코드가 없으면 ‘탈출!’을 누른 때로 세고, 시간이 같으면 힌트를 적게 쓴 모둠이 앞이에요.</li></ul>"""
+    body = kit.icons(f"""<header class="tb"><a href="index.html" aria-label="방탈출 목록으로">{{i:back}}</a><details class="bk-pop" id="rd"><summary><h1 id="rn"></h1>{{i:down}}</summary><div>{pick}</div></details><span id="rk"></span><span class="sp"></span>
+<details class="bk-pop"><summary id="tn"></summary><div id="tp">{''.join(f'<button type="button" data-n="{n}">{n}</button>' for n in range(2, 9))}</div></details><b id="ck" role="timer" aria-label="걸린 시간"></b><button type="button" id="st"></button><span class="sp"></span>
+<details class="bk-pop rt one"><summary>코드 확인</summary><div><label>학생의 결과 코드<input id="oi" inputmode="numeric" placeholder="000-000-0000"></label><p id="or" aria-live="polite"></p></div></details><details class="bk-pop rt bk-how"><summary aria-label="이렇게 해요">{{i:help}}</summary><div>{how}</div></details><button type="button" id="bkFull" aria-label="전체 화면">{{i:full}}</button></header>
+<div id="dr"></div>""")
+    js = f"window.EB={json.dumps(dict(rooms=L), ensure_ascii=False, separators=(',', ':'))};\n" + rd(B / 'board.js'); out = OUT / 'board.html'; old = rd(out) if out.exists() else ''
+    face = lambda k, f: f'@font-face{{font-family:{k};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((ROOT / f"_build/play3d/fonts/{f}.woff2").read_bytes()).decode()}) format("woff2")}}'
+    s = ('<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>모둠 대항 점수판 · 수학 방탈출 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="수학 방탈출을 모둠끼리 겨룰 때 교실 화면에 띄우는 점수판이에요.">\n<meta name="hj-notheme" content="1">\n'
+         f'<style>{kit.font(body + js + kit.FOOT, old)}\n{face("eH", "su-h")}\n{face("eB", "su-b")}\n{rd(ROOT / "_build/break/base.css")}\n{rd(B / "room.css")}</style></head><body>\n<main>\n{body}\n</main>\n{kit.FOOT}\n<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
+    if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
 # 3D판(<방>-3d.html)이 있으면 카드를 3D판으로 잇는다(2026-12-23). 3D판에서 이야기가 달라진 방만 소개 글을 따로 적음
@@ -283,6 +292,7 @@ if __name__ == '__main__':
     if bad: print('\n'.join(bad)); sys.exit('수학 방탈출 점검 실패')
     print('수학 방탈출 점검 통과 —', ', '.join(f"{r['title']} 자물쇠·장치 {sum(1 for sc in r['scenes'] for o in sc['objs'] if o.get('lock') or o.get('need'))}개" for r in ROOMS))
     if sys.argv[1:] == ['check']: sys.exit(0)
+    if sys.argv[1:] == ['board']: print('점수판', '다시 만듦' if build_board() else '그대로'); sys.exit(0)
     n = sum(build(r) for r in ROOMS) + (0 if ONLY else build_board())
     if not ONLY and build_menu(): print('메뉴 학년별 카드 다시 씀 — apply_theme.py project/escape/index.html')
     print(f'수학 방탈출 {n}쪽 다시 만듦 (모두 {len(ROOMS)}방)')
