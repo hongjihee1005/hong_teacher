@@ -1,63 +1,67 @@
 #!/usr/bin/env python3
-"""기타 › 수학게임 › 우리 반 그래프 페이지 만들기 (2026-10-07)
+"""기타 › 수학게임 › 우리 반 그래프 만들기 (2026-10-07, 2026-12-27 다시 짬)
 
-    python3 _build/classgraph/build.py          # project/classgraph/survey.html · graph.html · sheet.html
-    python3 _build/classgraph/build.py check
+    python3 -B _build/classgraph/build.py [check]     # project/classgraph/ survey·graph·news·sheet.html + 메뉴
 
-화면 틀은 수학 교구실의 page.css·shell.js를 같이 쓰고(page.html은 이 폴더), 쪽마다 <id>.js(window.TOOL)·<id>.css, 공통 자료 common.js(localStorage hj-cgraph-v1).
-메뉴 project/classgraph/index.html은 손으로 고치는 메뉴(apply_theme.py). 고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py.
+묻기(survey) → 나타내기(graph) → 알리기(news, 신문) → 그려 보기(sheet)가 한 줄. 자료·세는 물건·그래프는 core.js를 네 화면과 메뉴가 함께 씀.
+자체 화면(hj-notheme), 모양 room.css, 활동지 모양 sheet.css, 메뉴 menu.py·home.css·home.js. 저장 hj-cgraph-v1(자료)·hj-cgraph-survey·hj-cgraph-news·hj-cgraph-mk(세는 물건).
+고친 뒤 루트에서 python3 -B _build/logo/logo.py project/classgraph/*.html.
 """
-import re, sys, json, pathlib
-HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
-MT = ROOT / '_build' / 'mathtools'
-OUT = ROOT / 'project' / 'classgraph'
-ACC = '#2B8C9E'
-PAGES = [
- dict(id='survey', title='우리 반 설문하기', ico='🗳️', desc='질문과 보기를 정하고, 학생이 한 명씩 나와 단추를 눌러 답해요. 다 모으면 바로 그래프로 보내요.',
-      rec='어울리는 때: 2~6학년 · 자료와 가능성(자료를 모으기)',
-      how=['<b>질문</b>과 <b>보기</b>(쉼표로 나눠 2~8개)를 쓰고 ‘보기 바꾸기’를 눌러요.', '학생이 앞에 나와 자기 답의 큰 단추를 한 번 눌러요. 잘못 누르면 ‘한 표 되돌리기’.', '‘결과 숨기기’를 켜면 수가 ?로 보여 친구 선택에 끌리지 않아요.', '다 모으면 <b>📊 그래프로 보내기</b> → 그래프 만들기 쪽에 표가 채워져요. 설문은 이 기기에만 저장돼요.'],
-      ideas=['“좋아하는 급식 반찬은?” 설문 → 막대그래프 → 가장 많은 것과 적은 것의 차 구하기.', '결과를 숨긴 채 설문하고, 공개하기 전에 결과를 예상해 보기.', '모둠별로 질문을 정해 설문하고 발표하기.']),
- dict(id='graph', title='그래프 만들기', ico='📊', desc='표에 항목과 수를 쓰면 그림그래프·막대그래프·꺾은선그래프·띠그래프·원그래프와 합계·평균이 바로 나와요.',
-      rec='교과서에서 주로 배우는 때(참고): 그림그래프 3학년 · 막대·꺾은선그래프 4학년 · 평균 5학년 · 띠·원그래프 6학년',
-      how=['왼쪽 표에 <b>제목·단위·항목과 수</b>를 써요(12개까지). 예시 자료를 골라 시작해도 돼요.', '위의 단추로 <b>그래프 종류</b>를 바꿔요. 같은 자료를 여러 그래프로 견줘 보세요.', '그림그래프는 ‘그림 하나가’ 10·5·2를 골라요. 띠·원그래프의 백분율은 반올림해도 합이 100%가 되게 맞춰요.', '아래에 합계·가장 많은 것·가장 적은 것·<b>평균</b>(합계 ÷ 항목 수)이 나와요. 🖨️로 그래프만 인쇄해요.'],
-      ideas=['같은 자료를 막대그래프와 원그래프로 보고, 어떤 것을 알기에 어느 그래프가 좋은지 이야기하기.', '‘수 보이기’를 끄고 눈금을 읽어 수 맞히기.', '모둠별 읽은 책 수로 평균을 구하고, 평균보다 많은 모둠 찾기.', '교실 온도처럼 시간에 따라 변하는 자료는 꺾은선그래프로.']),
- dict(id='sheet', title='빈 그래프 활동지', ico='📄', desc='표와 빈 막대·꺾은선·그림·띠·원그래프 칸을 인쇄해 손으로 그려요.',
-      rec='어울리는 때: 3~6학년 · 자료와 가능성(표와 그래프 그리기)',
-      how=['그래프 종류, 항목 수, 세로 눈금 칸 수를 골라요.', '‘그래프 만들기의 자료 넣기’를 켜면 표에 우리 반 자료가 미리 들어가요.', '🖨️ 활동지 인쇄 — A4 한 장, 맨 아래는 ‘알 수 있는 것’ 쓰는 줄.'],
-      ideas=['설문 결과를 활동지에 직접 그려 보고 화면의 그래프와 맞는지 확인하기.', '세로 눈금 한 칸을 1·2·5로 바꿔 그려 보며 눈금 정하기 연습.']),
-]
+import re, sys, base64, pathlib
+from urllib.parse import quote
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; OUT = ROOT / 'project/classgraph'
+sys.dont_write_bytecode = True
+rd = lambda f: (HERE / f).read_text(encoding='utf-8')
+STEP = [('survey', '묻기', '우리 반 설문하기'), ('graph', '나타내기', '그래프 만들기'), ('news', '알리기', '우리 반 신문'), ('sheet', '그려 보기', '빈 그래프 활동지')]
+DESC = dict(survey='질문과 보기를 정하고 한 명씩 답하면 붙임딱지나 실내화가 하나씩 놓여요.', graph='놓은 것이 자리를 옮겨 그림그래프·막대그래프·꺾은선그래프·띠그래프·원그래프가 돼요.', news='조사한 것을 신문 한 장으로 만들어 인쇄해요.', sheet='표와 빈 막대·꺾은선·그림·띠·원그래프 칸을 인쇄해 손으로 그려요.')
+HOW = dict(
+ survey=(['이름표나 그 위를 누르면 한 명이 놓여요.', '‘가리고 묻기’를 켜면 모두 회색으로 쌓여서 친구의 답에 끌리지 않아요. 다 모은 뒤 열어 보세요.', '답은 이 기기에만 저장돼요.'], ['열어 보기 전에 결과를 예상해 보기', '교실 바닥에서 진짜 실내화로 먼저 해 보고 화면과 견주기', '어울리는 때: 2~6학년']),
+ graph=(['아래에서 그래프를 바꾸면 놓은 것이 자리를 옮겨요.', '‘수 고치기’에서 자료를 직접 쓰거나 예시를 골라요(12개까지).', '한 명씩 세는 자료가 아니면(온도 등) 막대와 선만 나와요.'], ['같은 자료를 두 그래프로 보고 무엇을 알기 좋은지 이야기하기', '수를 끄고 눈금을 읽어 맞히기', '교과서에서 주로 배우는 때(참고): 그림그래프 3학년 · 막대·꺾은선그래프 4학년 · 평균 5학년 · 띠·원그래프 6학년']),
+ news=(['제목과 기사는 조사한 수로 저절로 나와요. 칸에 쓰면 바뀌어요.', '모둠의 생각을 비워 두면 종이에 손으로 쓰는 줄이 나와요.'], ['모둠마다 다른 질문을 조사해 신문을 벽에 붙이기', '제목이 결과를 바르게 말하는지 서로 확인하기']),
+ sheet=(['그래프 종류와 칸 수를 골라 A4 한 장으로 인쇄해요.', '우리 반 자료를 넣으면 표가 채워져 나와요.'], ['화면 그래프와 손으로 그린 그래프가 맞는지 견주기', '눈금 한 칸의 크기를 바꾸어 그려 보기', '어울리는 때: 3~6학년']))
 
-def build(p):
-    rd = lambda f: f.read_text(encoding='utf-8')
-    gnav = ''.join(f'<a href="{x["id"]}.html"' + (' aria-current="page"' if x is p else '') + f'>{x["title"]}</a>' for x in PAGES)
-    rep = {'TITLE': p['title'], 'DESC': p['desc'], 'ICO': p['ico'], 'REC': p['rec'], 'GNAV': gnav,
-           'HOW': '<ul>' + ''.join(f'<li>{x}</li>' for x in p['how']) + '</ul>', 'IDEAS': ''.join(f'<li>{x}</li>' for x in p['ideas']),
-           'DATA': json.dumps({'id': p['id']}), 'TOOL': rd(HERE / 'common.js') + rd(HERE / f"{p['id']}.js"), 'SHELL': rd(MT / 'shell.js'),
-           'CSS': rd(MT / 'page.css').replace('{ACC}', ACC).replace('{TOOLCSS}', rd(HERE / f"{p['id']}.css") + (rd(HERE / 'graph.css').split('@page')[0] if p['id'] == 'survey' else '')),
-           'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '우리 반 자료로 표와 그래프를 만드는 자료입니다.'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
-    out = OUT / f"{p['id']}.html"; out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
-    if strip(old) == s: return False
+def floor():
+    s = "<svg xmlns='http://www.w3.org/2000/svg' width='780' height='420'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012 .4' numOctaves='3' seed='8' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .5 -.18'/></filter><rect width='780' height='420' fill='#DDB683'/>"
+    for j in range(7): s += f"<path d='M0 {j*60}H780" + ''.join(f"M{(i*260+j%3*90)%780} {j*60}v60" for i in range(3)) + "' stroke='#B98C55' stroke-width='2' opacity='.55' fill='none'/>"
+    return 'url("data:image/svg+xml,' + quote(s + "<rect width='780' height='420' filter='url(#w)' opacity='.75'/></svg>", safe=" '=:/(),.-") + '")'
+def face(name, f):
+    """아이가 쓴 글도 같은 글꼴로 보이게 한글이 모두 든 글꼴을 통째로(SUIT·마루 부리·고운바탕, SIL OFL)"""
+    return f'@font-face{{font-family:{name};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((ROOT / f"_build/play3d/fonts/{f}.woff2").read_bytes()).decode()}) format("woff2")}}'
+mkb = '<div class="g tk" role="group" aria-label="세는 물건"><button type="button" data-mk="dot" aria-label="붙임딱지" title="붙임딱지"></button><button type="button" data-mk="shoe" aria-label="실내화" title="실내화"></button></div>'
+MKJ = "document.querySelectorAll('[data-mk]').forEach(function(b){b.innerHTML='<svg viewBox=\"-23 -21 46 42\">'+CG.token(b.dataset.mk,CG.COL[b.dataset.mk==='dot'?0:1])+'</svg>'});"
+BODY = dict(
+ survey=f'''<h2 id="svQ"></h2><div class="sv" id="svS"><svg id="svV" role="img" aria-label="지금까지 놓은 것"><g id="svB"></g><g id="svP"></g></svg></div><div class="op" id="svO"></div>
+<div class="bt">{mkb}<button type="button" id="svEd">질문 바꾸기</button><button type="button" id="svH"></button><button type="button" id="svU">하나 되돌리기</button><button type="button" id="svZ">모두 치우기</button><div class="g"><span id="svT" role="status"></span></div><button type="button" class="go" id="svG">그래프로 나타내기</button></div>
+<div class="pn" id="svE" hidden><button type="button" class="x" id="svEx" aria-label="닫기">✕</button><label>질문<input id="svEq" maxlength="50"></label><label>보기(쉼표로 나누어 2~8개)<input id="svEo" maxlength="90"></label><div id="svEl"></div><div class="e"><span id="svEm"></span><button type="button" class="go" id="svEs">이 질문으로 묻기</button></div></div>''',
+ graph=f'''<h2 id="gT"></h2><div class="gm"><div class="gs" id="gS"><svg id="gV" role="img" aria-labelledby="gT"><g id="gB"></g><g id="gP"></g><g id="gF"></g></svg></div><div id="gQ" role="status"></div></div>
+<div class="bt">{mkb}<button type="button" id="gEd">수 고치기</button><button type="button" id="gVa" class="sw">수</button><button type="button" id="gMe" class="sw">평균 선</button><div class="g" id="gBi"><span>큰 그림 하나가</span><button type="button" data-big="10">10</button><button type="button" data-big="5">5</button><button type="button" data-big="2">2</button></div><button type="button" id="gPr">인쇄</button><a class="go" href="news.html">신문으로 알리기</a></div>
+<div class="bt w ty"><div class="g">TYPES</div></div>
+<div class="pn" id="gE" hidden><button type="button" class="x" id="gEx" aria-label="닫기">✕</button><div class="r2"><label>제목<input id="gEt" maxlength="40"></label><label>단위<input id="gEu" maxlength="6"></label></div><div id="gEr"></div><button type="button" id="gEa">항목 더하기</button><div id="gEs"></div></div>''',
+ news='''<div class="nm"><div id="nS"><div id="nP"></div></div><div class="sd"><div class="ro"><label>제목<input id="nHe" maxlength="34"></label><button type="button" id="nMo">다른 제목</button></div><div><span class="lb">그래프</span><div class="g" id="nTy"></div></div><label>기사<textarea id="nOw" maxlength="200"></textarea></label><label>우리 모둠의 생각<textarea id="nTh" maxlength="150" placeholder="비워 두면 종이에 쓰는 줄이 나와요"></textarea></label><div class="two"><label>신문 이름<input id="nNa" maxlength="14" placeholder="우리 반 신문"></label><label>학년과 반<input id="nCl" maxlength="14"></label><label>기자<input id="nBy" maxlength="24"></label></div><button type="button" class="go" id="nPr">신문 인쇄하기</button></div></div>''',
+ sheet='''<div class="nm"><div id="nS"><div id="nP"></div></div><div class="sd"><div><span class="lb">그래프</span><div class="g big"><button type="button" data-k="bar">막대그래프</button><button type="button" data-k="line">꺾은선그래프</button><button type="button" data-k="pic">그림그래프</button><button type="button" data-k="circle">띠·원그래프</button></div></div><button type="button" id="shD" class="chk">우리 반 자료 넣기</button><div id="shN"><span class="lb">항목 수</span><div class="g">'''+''.join(f'<button type="button" data-n="{n}">{n}</button>' for n in range(3,9))+'''</div></div><div id="shM"><span class="lb">세로 눈금 칸 수</span><div class="g">'''+''.join(f'<button type="button" data-m="{n}">{n}</button>' for n in (5,10,15,20,30))+'''</div></div><button type="button" class="go" id="shP">활동지 인쇄하기</button></div></div>''')
+
+def build(k, bk=None):
+    sys.path.insert(0, str(ROOT / '_build/break')); import kit
+    li = lambda L: '<ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul>'; t = {a: (b, c) for a, b, c in STEP}[k]
+    core = rd('core.js'); types = re.findall(r"\['(\w+)', '([^']+)'\]", core[core.index('var TYPES'):core.index('function ink')])
+    head = kit.icons('<header class="tb"><a href="index.html">{i:back}처음</a><nav class="fl" aria-label="우리 반 그래프 차례">' + ''.join(f'<a href="{a}.html"{" aria-current=page" if a == k else ""}>{b}</a>' for a, b, c in STEP) + f'</nav><span class="rr"><details class="bk-pop bk-how"><summary aria-label="이렇게 써요">{{i:help}}</summary><div><p><b>이렇게 써요</b></p>{li(HOW[k][0])}<p><b>수업에서</b></p>{li(HOW[k][1])}</div></details><button type="button" id="bkFull" aria-label="전체 화면">{{i:full}}</button></span></header>')
+    body = f'<h1 class="bk-sr">{t[1]}</h1>' + head + BODY[k].replace('TYPES', ''.join(f'<button type="button" data-ty="{a}">{b}</button>' for a, b in types))
+    js = core + (MKJ if k in ('survey', 'graph') else '') + rd(f'{k}.js')
+    if bk is None: return body + js
+    out = OUT / f'{k}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
+    css = rd('room.css').replace('{FLOOR}', floor() if k == 'survey' else '').replace('{SHEET}', rd('sheet.css') if k == 'sheet' else '')
+    fs = face('cgF', 'su-h') + (face('cgN', 'sr-eb') + face('cgT', 'gb-r') if k == 'news' else '')
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t[1]} · 우리 반 그래프 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{DESC[k]}">\n<meta name="hj-notheme" content="1">\n'
+         f'<style>{bk}\n{fs}\n{bs("base.css")}\n{css}</style></head><body data-v="play" data-pg="{k}">\n<main>\n{body}\n</main>\n<div id="pr"></div>\n{kit.FOOT}\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
+    if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
-def check():
-    bad = []
-    for p in PAGES:
-        for f in (f"{p['id']}.js", f"{p['id']}.css"):
-            if not (HERE / f).exists(): bad.append(f'{f} 없음')
-        if 'window.TOOL = function' not in (HERE / f"{p['id']}.js").read_text(encoding='utf-8'): bad.append(f"{p['id']}.js: TOOL 없음")
-    return bad
-
 if __name__ == '__main__':
-    bad = check()
-    if bad: print('\n'.join(bad)); sys.exit('우리 반 그래프 점검 실패')
+    bad = [k for k, *_ in STEP if not (HERE / f'{k}.js').exists() or k not in HOW]
+    if bad: sys.exit('우리 반 그래프 점검 실패: ' + ', '.join(bad))
     print('우리 반 그래프 점검 통과')
     if sys.argv[1:] == ['check']: sys.exit(0)
-    n = sum(build(p) for p in PAGES)
-    print(f'우리 반 그래프 {n}쪽 다시 만듦 (모두 {len(PAGES)}쪽)')
+    sys.path.insert(0, str(ROOT / '_build/break')); import kit
+    f = OUT / 'survey.html'; bk = kit.font(''.join(build(k) for k, *_ in STEP) + kit.FOOT, f.read_text(encoding='utf-8') if f.exists() else '')
+    print(f'우리 반 그래프 {sum(build(k, bk) for k, *_ in STEP)}쪽 다시 만듦 (모두 {len(STEP)}쪽)')
+    sys.path.insert(0, str(HERE)); import menu; menu.main()
