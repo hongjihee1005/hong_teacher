@@ -30,7 +30,7 @@ def panel(g, gd):
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # 두 쪽은 밝은 그림이 주인공이라 어두운 설정에서도 밝게
 PICK = {'기초 학습': ('일일학습', '기초연산', '받아쓰기', '한자 급수', '영어 소리'), '교육 프로그램': ('수학게임', '3D 체험관', '독서교육', '사고전략', '창체 자료실'), '교실 도구': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '쉬는 시간': ('종이접기', '스도쿠', '컬러링', '미로찾기', '판 놀이')}   # 처음 화면(전체)에 보이는 것 — 방을 누르면 그 방의 자료가 모두 나옴
-RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '교실 도구': 'tools', '쉬는 시간': 'break', '업무': 'work'}
+RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '교실 도구': 'tools', '쉬는 시간': 'break', '업무': 'work', '오늘의 교실 산책': 'today'}
 SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
 def places(k):
     """학교 그림에서 방 아홉·운동장·시계의 자리(퍼센트). 원본 art3d/pts/<k>.json은 그림을 찍을 때 함께 나옴"""
@@ -42,12 +42,15 @@ def places(k):
         R.append([f'{lit(x, y, w, h)};--cp:polygon({cp})', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg'])
     a, b = P['yard']; q = P['yl']; w, h = min(b[0], 99.5) - a[0], q['l'][1] + 3.4 - a[1]
     R.append([f'{lit(a[0], a[1], w, h)};--cp:none', f'left:{(q["l"][0] - a[0]) / w * 100:.1f}%;top:{(q["l"][1] - a[1]) / h * 100:.1f}%;--r:{q["rot"]}deg'])
+    # 왼쪽 마당 팻말 '오늘의 교실 산책'(2026-12-27 선생님 요청) — 아래 흰 띠 대신 그림 속 팻말과 오른쪽 칸
+    a, b = P['tw']; q = P['tl']; x, y, w, h = a[0] - .6, a[1] - 2.6, b[0] - a[0] + 1.2, b[1] - a[1] + 8.4
+    R.append([f'{lit(x, y, w, h)};--cp:none', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg;--bk:.82'])
     c, r = P['clock']; cr = r[0] - c[0]
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
 def block(gdir, page):
-    N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('교실 도구', 'tools/index.html'), ('쉬는 시간', 'break/index.html')]
+    N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('교실 도구', 'tools/index.html'), ('쉬는 시간', 'break/index.html'), ('오늘의 교실 산책', 'today/index.html')]
     PL = {k: places(k) for k, _ in SCH}; A = PL['c']
-    rooms = ''.join(f'<a class="hm-rm{" hm-yd" if i == 9 else ""}" href="{u}"' + f' data-g="{i + 1 if i < 6 else RID[n]}"' + f' style="{A["r"][i][0]}"><b style="{A["r"][i][1]}">{n}</b></a>' for i, (n, u) in enumerate(N))
+    rooms = ''.join(f'<a class="hm-rm{" hm-yd" if i > 8 else ""}" href="{u}"' + f' data-g="{i + 1 if i < 6 else RID[n]}"' + f' style="{A["r"][i][0]}"><b style="{A["r"][i][1]}">{n}</b></a>' for i, (n, u) in enumerate(N))
     import importlib.util as U; sp = U.spec_from_file_location('hj_sky', HERE / 'sky.py'); sky = U.module_from_spec(sp); sp.loader.exec_module(sky)
     clock = (f'<svg class="hm-ck" viewBox="-50 -50 100 100" aria-hidden="true" style="{A["c"]}">'
              '<g stroke="#2A3550" stroke-linecap="round"><path id="hmH" d="M0 5V-20" stroke-width="6"/><path id="hmM" d="M0 6V-31" stroke-width="4"/></g><circle r="4" fill="#D9483B"/></svg>')
@@ -69,11 +72,16 @@ def block(gdir, page):
         pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else L[:4]
         al += f'<div class="hm-o{to}"><h3><a href="{url}" data-g="{k}">{nm}</a></h3><p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in pk) + '</p></div>'
         rm += f'<section class="hm-g hm-r{to}" data-g="{k}" aria-label="{nm}" hidden><h2 class="sec-h">{nm}</h2><div class="hm-ls2">{gr}</div><a class="hm-in" href="{url}">{nm} 메뉴 열기</a></section>'
+    # 오늘의 교실 산책: 글은 숨긴 .today-strip(_build/today)에서 home.js가 옮겨 적음
+    al = '<div class="hm-o hm-td"><h3><a href="today/index.html" data-g="today">오늘의 산책</a></h3><p><a href="today/index.html" data-g="today" data-td="hjtq"></a></p></div>' + al
+    rm += ('<section class="hm-g hm-r hm-tr" data-g="today" aria-label="오늘의 교실 산책" hidden><h2 class="sec-h">오늘의 교실 산책</h2><p class="hm-tq" data-td="hjtq"></p><div class="hm-ls2">'
+           + ''.join(f'<div class="hm-l"><h3>{n}</h3><p><a href="today/index.html#{h}" data-td="{i}"></a></p></div>' for n, h, i in (('오늘의 사건', 'event', 'hjte'), ('명화', 'art', 'hjta'), ('명곡', 'music', 'hjtm'), ('좋은 책', 'book', 'hjtb')))
+           + '</div><a class="hm-in" href="today/index.html">교실 산책 하러 가기</a></section>')
     pans = f'<section class="hm-g hm-w" data-g="0" aria-label="자료실 전체">{al}</section>' + pans + rm
     css, js = ((HERE / f).read_text(encoding='utf-8') for f in ('home.css', 'home.js'))
     st = ''.join(f'.hm[data-g="{g}"]{{--tint:{a};--ink:{b}}}' for g, (a, b) in TINT.items())
     return (f'<!--hj-gdir-->{LIGHT}<style id="hm-css">{ff}{css}{st}{sky.css()}</style><div class="hm" data-g="0" data-s="c"><div class="hm-pic" style="--hz:{A["z"]}"><nav class="hm-sc" aria-label="학교 안 둘러보기">'
-            f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 교실 도구, 마당은 쉬는 시간">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-c.webp)}}</style></noscript>'
+            f'<img width="1600" height="1500" alt="앞이 열린 3층 학교. 1층은 1~3학년, 2층은 4~6학년 교실, 3층은 기초 학습, 교육 프로그램, 교실 도구, 마당 오른쪽은 쉬는 시간, 왼쪽은 오늘의 교실 산책">{clock}{rooms}</nav>{pick}</div><script>window.HMS={json.dumps(PL, ensure_ascii=False, separators=(",", ":"))};{(HERE / "pick.js").read_text(encoding="utf-8")}</script><noscript><style>.hm-sc>img{{content:url(img/home/school-c.webp)}}</style></noscript>'
             f'<div class="hm-pan"><h2 class="sec-h">학년별 수업</h2><div class="hm-tb" role="group" aria-label="학년 고르기">{tabs}<span>학년</span></div><button type="button" class="hm-bk" data-g="0">전체 자료</button>{pans}</div></div>'
             f'<script>{js}</script><!--/hj-gdir-->')
 
