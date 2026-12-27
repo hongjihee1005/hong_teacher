@@ -382,6 +382,11 @@ grade1/ … grade6/
 - **메뉴 HTML을 직접 고치지 마세요.** 원본 `_build/video3/build_sci.py`(영상 목록 `EPISODES3`·`EPISODES4`, 손 주소 `LINKS`, CSS·JS는 수학 `build.py`에서 가져옴). `python3 _build/video3/build_sci.py`(`check`는 점검만). 유튜브 가져오기 Actions(`youtube.yml`)와 자동 보완 `run_all.py`에도 들어 있음.
 - 「처음 배우는 과학」·「과학 낱말 사전」은 아직 유튜브에 없어 넣지 않음 — 올리면 재생목록 제목 꼴을 정하고 `auto_links`·`EPISODES`에 더하기.
 
+### 1학년 수학 (`grade1/math/sem1/`, 2026-12-27~, 견본)
+
+- 1학기 1단원 9까지의 수(8차시)부터. 1학년은 글을 다 읽지 못하므로 3~6학년 앱과 다른 틀: 천 위의 입체 물건을 눌러 세고 담고 따라 씀, 물음은 한 줄 + 녹음한 목소리, 틀리면 답 대신 함께 다시 셈. 카드·긴 글·이야기를 더하지 말 것.
+- **HTML 직접 고치지 말 것.** 원본 `_build/g1math/`: 내용과 말 `u<단원>.js`(고치면 `say.py`로 빠진 말 녹음) · 활동 종류 `app.js`의 `T` · 물건 그림 `art3d/`(`shoot.js` → `pack.py`) · 점검 `walk.js`(틀린 답도 누르며 끝까지). `python3 -B _build/g1math/build.py` → `logo.py`. 기록 `hj-g1math-v1`. 교과서·지도서와는 대조하지 못함(차시 나눔은 이 자료에서 정한 것), 학년 메뉴에는 아직 잇지 않음.
+
 ### 4학년 수학 (`grade4/math/`, 2026-10-10)
 
 - 3학년과 같은 두 버전: `sem1/`(교과서 차시 버전) · `sem1-soop/`(이야기 버전, 홍지희 선생님 버전), 단원 앱 `u단원-주제.html` 6개씩, 활동지 `sheets/*_활동지_기본형·도전형.hwpx`. 2학기(`sem2/`, `sem2-soop/`)도 같은 짜임(2026-10-11).
