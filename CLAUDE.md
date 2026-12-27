@@ -1148,6 +1148,7 @@ grade1/ … grade6/
 
 - **재디자인 '하루가 흐르는 길'(2026-12-27 선생님 '세 시안 합쳐서 만들기'):** 자체 화면(`hj-notheme`). 메뉴는 아침에서 밤으로 흐르는 길에 가게(`shop`)·계산대(`change`)·부엌(`recipe`)·영화관(`time`)·내 방(`allow`), '하루 이어서 하기'(`day`)는 다섯 곳에서 두 문제씩. 활동은 왼쪽 진짜 종이(영수증·돈 쟁반·요리 카드·표·용돈 공책)의 노란 칸에 바로 쓰고 오른쪽 숫자판, 틀리면 글 대신 **그림으로 까닭**(값 막대·세어 올라가기·묶음 카드·남은 돈 선). 글 문제와 입력 칸을 늘어놓은 화면으로 되돌리지 말 것.
 - 열 문제, 처음에 맞히면 점수, 한 번 틀리면 그림 실마리, 두 번 틀리면 풀이. 쉬움·보통·도전(`hj-life-lv`)과 문제가 나오는 규칙은 예전 그대로: 장보기 도전은 할인 쿠폰, 거스름돈 도전은 **가장 적은 개수여야 정답**, 시간의 오후는 2시·14시 모두 맞음. 돈은 실제와 다르게 그린 놀이 돈. 빈 용돈 기입장 인쇄(A4 1쪽)는 용돈 기입장의 '이렇게 해요' 안.
+- **그림은 입체로 만들어 찍은 것(2026-12-27 선생님 '그림 더 구체화하기' — 납작한 도형 그림으로 되돌리지 말 것):** 메뉴의 집 다섯(`h-`)·활동 장소(`b-`, 컴퓨터 화면만)·요리(`f-`)·하는 일(`e-`)·물건 열여섯(`i-`, 차례는 `art.js`의 `NM`)이 `project/lifemath/img/`. 원본 `art3d/life3d.js`(도우미는 `_build/mathpeople/art3d/`·`_build/mathdict/art3d/`) → `node _build/lifemath/art3d/shoot.js <폴더> [h-shop b-shop …]` → `python3 _build/lifemath/art3d/pack.py <폴더>`. 물건을 더하면 `NM`·`life3d.js`의 `IT`·`acts.js`에 함께 넣을 것.
 - **HTML 직접 고치지 말 것.** 원본 `_build/lifemath/`: 그림과 그림 풀이 `art.js`(메뉴도 함께 씀)·문제 `acts.js`·진행 `life.js`·`room.css`·메뉴 `menu.py`(`home.css`·`home.js`)·점검 `check.js`(22,500문제). `python3 -B _build/lifemath/build.py`(`check`는 점검만) → `python3 -B _build/logo/logo.py project/lifemath/*.html`. 메뉴의 원래 카드는 화면에서만 숨김 — 지우지 말 것.
 
 ### 기타 › 수학게임 › 수학 퀴즈쇼 (`project/quizshow/`, 2026-10-07)

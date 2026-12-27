@@ -14,7 +14,7 @@ var LACT = (function () {
       for (i = 0; i < n; i++) { var x = pool.splice(rnd(0, pool.length - 1), 1)[0], q = lv === 0 ? 1 : rnd(1, lv === 2 ? 4 : 3); it.push({ n: x[0], p: x[1], q: q, v: x[1] * q, a: won(x[1]) + (q > 1 ? ' × ' + q : '') }) }
       var sum = it.reduce(function (s, x) { return s + x.v }, 0), cp = lv === 2 && sum > 3000 ? pick([500, 1000, 1500]) : 0, tot = sum - cp, pay = [5000, 10000, 20000, 50000].filter(function (p) { return p >= tot })[0] || Math.ceil(tot / 10000) * 10000, ch = pay - tot;
       return { cls: 'rc', q: '모두 얼마이고, 거스름돈은 얼마일까요?', ans: [tot, ch], lab: ['모두', '거스름돈'],
-        paper: '<h3>행복 가게</h3><table>' + it.map(function (x) { return '<tr><td>' + x.n + '</td><td>' + won(x.p) + ' × ' + x.q + '</td></tr>' }).join('') + (cp ? '<tr class="cp"><td>할인 쿠폰</td><td>−' + won(cp) + '</td></tr>' : '') + '</table><dl><dt>모두</dt><dd>[[0]]원</dd><dt class="s">낸 돈</dt><dd class="s">' + won(pay) + '원</dd><dt>거스름돈</dt><dd>[[1]]원</dd></dl>',
+        paper: '<h3>행복 가게</h3><table>' + it.map(function (x) { return '<tr><td>' + A.item(x.n) + x.n + '</td><td>' + won(x.p) + ' × ' + x.q + '</td></tr>' }).join('') + (cp ? '<tr class="cp"><td>할인 쿠폰</td><td>−' + won(cp) + '</td></tr>' : '') + '</table><dl><dt>모두</dt><dd>[[0]]원</dd><dt class="s">낸 돈</dt><dd class="s">' + won(pay) + '원</dd><dt>거스름돈</dt><dd>[[1]]원</dd></dl>',
         ok: function (v) { return [v[0] === tot, v[1] === ch] },
         hint: function (v) { return v[0] === tot ? ['낸 돈에서 모두의 값을 빼요.', A.bars(it, cp, pay, 0, 1)] : ['물건마다 값 × 개수를 구해 모두 더해요.' + (cp ? ' 쿠폰 값은 빼요.' : ''), A.bars(it, cp, pay, 0)] },
         sol: function () { return [it.map(function (x) { return won(x.p) + (x.q > 1 ? ' × ' + x.q : '') }).join(' + ') + ' = ' + won(sum) + (cp ? ', ' + won(sum) + ' − ' + won(cp) + ' = ' + won(tot) : '') + '<br>' + won(pay) + ' − ' + won(tot) + ' = ' + won(ch), A.bars(it, cp, pay, 1, 1)] } };
@@ -24,7 +24,7 @@ var LACT = (function () {
       UN.forEach(function (u) { while (r >= u) { best.push(u); r -= u } });
       var L = [p]; [100, 1000, 10000].forEach(function (u) { var x = Math.ceil(L[L.length - 1] / u) * u; if (x > L[L.length - 1] && x < pay) L.push(x) }); L.push(pay);
       return { cls: 'cs', q: '거스름돈을 만들어 건네주세요', money: UN.filter(function (u) { return u < pay }), min: lv === 2, ans: best,
-        paper: '<div class="tg"><span>' + it + '</span><b>' + won(p) + '원</b></div><div class="pd"><span>받은 돈</span>' + A.money(pay) + '</div><div class="ty" id="ty" aria-live="polite"></div>',
+        paper: '<div class="gd">' + A.item(it, 'gi') + '<div class="tg"><span>' + it + '</span><b>' + won(p) + '원</b></div></div><div class="pd"><span>받은 돈</span>' + A.money(pay) + '</div><div class="ty" id="ty" aria-live="polite"></div>',
         ok: function (v) { var s = v.reduce(function (a, b) { return a + b }, 0); return [s === ch && (lv < 2 || v.length === best.length)] },
         hint: function (v) { var s = v.reduce(function (a, b) { return a + b }, 0); return s === ch ? ['금액은 맞아요. 더 적은 개수로 줄 수 있어요. 큰 돈부터 써 보세요.', ''] : [(s > ch ? '너무 많이 줬어요. ' : '조금 모자라요. ') + '물건값에서 받은 돈까지 뛰어 보세요.', A.jumps(p, pay, null, L)] },
         sol: function () { return [won(pay) + ' − ' + won(p) + ' = ' + won(ch) + '원<br>가장 적게 주면 ' + best.length + '개예요.', A.jumps(p, pay, won, L) + '<div class="bs">' + best.map(A.money).join('') + '</div>'] } };
@@ -35,7 +35,7 @@ var LACT = (function () {
       if (an % 1) { to = b * 2; an = it[1] * 2 }
       var g = gcd(b, to), one = it[1] * g / b;
       return { cls: 'rp', q: to + '인분에는 ' + jo(it[0], '이', '가') + ' 얼마나 필요할까요?', ans: [an], lab: [it[0]],
-        paper: '<h3>' + r[0] + '</h3>' + A.foodSvg(r[1]) + '<table><tr><th>재료</th><th>' + b + '인분</th><th>' + to + '인분</th></tr>' + r[2].map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + ' ' + x[2] + '</td><td>' + (x === it ? '[[0]] ' + x[2] : '') + '</td></tr>' }).join('') + '</table>',
+        paper: '<h3>' + r[0] + '</h3>' + A.foodPic(r[1]) + '<table><tr><th>재료</th><th>' + b + '인분</th><th>' + to + '인분</th></tr>' + r[2].map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + ' ' + x[2] + '</td><td>' + (x === it ? '[[0]] ' + x[2] : '') + '</td></tr>' }).join('') + '</table>',
         ok: function (v) { return [v[0] === an] },
         hint: function () { return [b === g ? to + '인분은 ' + b + '인분이 ' + to / b + '번 있는 거예요.' : '먼저 ' + g + '인분에 얼마인지 구해 보세요.', A.groups(r[1], b, to, it[1], it[2], g, 0)] },
         sol: function () { return [(b === g ? '' : g + '인분은 ' + it[1] + ' ÷ ' + b / g + ' = ' + one + ' ' + it[2] + '<br>') + to + '인분은 ' + (to === g ? '그대로 ' + an : one + ' × ' + to / g + ' = ' + an) + ' ' + it[2] + '<br><small>비례식 ' + b + ' : ' + it[1] + ' = ' + to + ' : ' + an + '</small>', A.groups(r[1], b, to, it[1], it[2], g, 1)] } };

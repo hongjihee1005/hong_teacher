@@ -1,0 +1,10 @@
+// node _build/lifemath/art3d/shoot.js <폴더> [h-shop b-shop f-cake e-bus i-0 …] — 다음은 pack.py (playwright 필요: NODE_PATH=$(npm root -g))
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), A = process.argv.slice(2), out = path.resolve(A[0]), R = path.join(__dirname, '../../..'), MP = R + '/_build/mathpeople/art3d/', MD = R + '/_build/mathdict/art3d/'; fs.mkdirSync(out, { recursive: true });
+const P = ['shop', 'change', 'recipe', 'time', 'allow'], ALL = [...P.map(k => 'h-' + k), ...P.map(k => 'b-' + k), ...['cake', 'cookie', 'lemon', 'fruit'].map(k => 'f-' + k), ...['movie', 'ball', 'bus', 'book', 'swim', 'piano'].map(k => 'e-' + k), ...Array.from({ length: 16 }, (_, i) => 'i-' + i)], L = A.length > 1 ? A.slice(1) : ALL;
+(async () => {
+  const js = ['kit.js', 'fx.js', 'models.js', 'props.js'].map(f => fs.readFileSync(MP + f, 'utf8')).join('\n') + '\n' + fs.readFileSync(MP + 'scenes.js', 'utf8').split('const dune')[0] + '\n' + fs.readFileSync(MD + 'things.js', 'utf8') + '\n' + fs.readFileSync(__dirname + '/life3d.js', 'utf8');
+  fs.writeFileSync(out + '/s.html', `<meta charset="utf-8"><style>@font-face{font-family:K;src:url(data:font/woff2;base64,${fs.readFileSync(R + '/_build/play3d/fonts/su-h.woff2').toString('base64')})}</style><body style="margin:0"><b style="font-family:K">가1</b><script>${fs.readFileSync(R + '/_build/mark3d/three.r159.min.js', 'utf8')}</script><script>${js}</script>`);
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), Q = L.slice();
+  await Promise.all([1, 2, 3, 4].map(async () => { for (let j; j = Q.shift();) { const p = await b.newPage(); p.setDefaultTimeout(200000); p.on('pageerror', e => console.log(j, e.message)); try { await p.goto('file://' + out + '/s.html'); await p.evaluate(() => document.fonts.load('900 20px K', '가')); const u = await p.evaluate(k => shot(k), j); fs.writeFileSync(`${out}/${j}.png`, Buffer.from(u.url.split(',')[1], 'base64')) } catch (e) { console.log(j, e.message.slice(0, 300)) } await p.close() } }));
+  await b.close();
+})();

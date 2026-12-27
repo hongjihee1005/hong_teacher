@@ -49,7 +49,7 @@
   }
   /* 종이와 그림이 자리에 들어오게 */
   function fit() { var p = $('pp'), b = $('pw'); var z = 1.4; p.style.setProperty('--z', z); while (z > .45 && (p.offsetHeight > b.clientHeight + 1 || wide(p))) { z -= .03; p.style.setProperty('--z', z.toFixed(2)) } }
-  function wide(p) { var e = p.getBoundingClientRect().right - parseFloat(getComputedStyle(p).paddingRight) + 1; return p.scrollWidth > p.clientWidth + 1 || [].some.call(p.children, function (c) { return c.getBoundingClientRect().right > e && c.tagName !== 'svg' }) }
+  function wide(p) { var e = p.getBoundingClientRect().right - parseFloat(getComputedStyle(p).paddingRight) + 1; var g = p.querySelector('.gd'); return p.scrollWidth > p.clientWidth + 1 || g && g.scrollWidth > g.clientWidth + 1 || [].some.call(p.children, function (c) { return c.getBoundingClientRect().right > e && !/^(svg|IMG)$/.test(c.tagName) }) }
   addEventListener('resize', fit); document.fonts.ready.then(fit);
   function finish() {
     var n = right(), s = ''; bar(); document.body.dataset.a = DAY ? 'allow' : ID;
