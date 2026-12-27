@@ -21,7 +21,7 @@
       : ['7', '8', '9', '4', '5', '6', '1', '2', '3', 'del', '0', 'ok'].map(function (c) { return '<button type="button" data-k="' + c + '"' + (c === 'ok' ? ' class="go"' : c === 'del' ? ' class="tx"' : '') + '>' + (c === 'ok' ? '확인' : c === 'del' ? '지우기' : c) + '</button>' }).join('');
   }
   function show(add) {
-    if (P.money) { var s = V.reduce(function (x, y) { return x + y }, 0), t = $('ty'); t.innerHTML = '<div class="co">' + V.map(function (u, i) { return '<button type="button" data-r="' + i + '" aria-label="' + LA.won(u) + '원 빼기"' + (add && i === V.length - 1 ? ' class="nw"' : '') + '>' + LA.money(u) + '</button>' }).join('') + '</div><p>' + (V.length ? '준 돈 <b>' + LA.won(s) + '원</b>' : '여기에 거스름돈을 놓아요') + '</p>'; t.classList.toggle('mn', V.length > 7); return }
+    if (P.money) { var s = V.reduce(function (x, y) { return x + y }, 0), t = $('ty'); t.innerHTML = '<div class="co">' + V.map(function (u, i) { return '<button type="button" data-r="' + i + '" aria-label="' + LA.won(u) + '원 빼기"' + (add && i === V.length - 1 ? ' class="nw"' : '') + '>' + LA.money(u) + '</button>' }).join('') + '</div><p>' + (V.length ? '준 돈 <b>' + LA.won(s) + '원</b>' : '여기에 거스름돈을 놓아요') + '</p>'; t.classList.toggle('mn', V.length > 5); return }
     [].forEach.call($('pp').querySelectorAll('.in'), function (b, i) { b.innerHTML = V[i] === '' ? '' : LA.won(V[i]); b.classList.toggle('cu', !fin && i === cur) });
   }
   function key(c) {
