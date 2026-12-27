@@ -59,3 +59,7 @@ body{background:var(--bg);font-family:BK,'Pretendard Variable',Pretendard,'Apple
 .hz-qzo{grid-template-columns:1fr 1fr}.hz-elist{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-items,.ex-items.wide{grid-template-columns:minmax(0,1fr)}.hz-sheet{padding:12px}
 .hz-boxes{grid-template-columns:repeat(6,minmax(0,1fr))}.hz-boxes .hz-box:nth-child(n+7){display:none}}
 @media print{.bk-top,.hjfoot,.hz-src,#hj-call{display:none!important}body{display:block;min-height:0;font-family:BK,sans-serif}main{display:block;overflow:visible}.han{font-family:HZS,'Noto Serif KR','Noto Serif JP','Noto Serif TC',serif}}
+/* 화선지와 뜻을 한 묶음으로 가운데에(2026-12-27 선생님: '여기도 너무 왼쪽이야') — 윗줄·묶음 줄도 같은 폭, 아래 글자 줄은 가운데 */
+@media screen and (min-width:1001px){.hz-desk{grid-template-columns:auto minmax(0,clamp(520px,34vw,860px));justify-content:center}.hz-card:first-child{margin-left:auto}.hz-card:last-child{margin-right:auto}}
+@media screen and (min-width:1900px){body{--cx:max(clamp(16px,3vw,60px),calc(50vw - 860px))}.bk-top,.hz-top{padding-left:var(--cx)!important;padding-right:var(--cx)!important}#tSheet,#exPick,#exView{max-width:1720px;padding-left:0;padding-right:0}}
+@media print{body{--cx:0}}

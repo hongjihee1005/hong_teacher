@@ -195,27 +195,35 @@
     var G = PG.grade, A = G ? null : AREA[PG.area], SS = AR.S.filter(function (s) { return G ? s.g === G : s.ar === A.id }), cur = null;
     if (G) { SS = SS.slice(); var AO = AR.AREAS.map(function (a) { return a.id }); SS.sort(function (x, y) { return AO.indexOf(x.ar) - AO.indexOf(y.ar) || x.i - y.i }) }
     function an(s) { return AREA[s.ar].name }
-    // 단계 목록
-    function rec(id) { var r = st.s[id]; return r ? '최고 ' + r.b + '/' + r.n + ' · ' + tm(r.t) + '' : '' }
-    function list() {
-      var h = '', g = -1;
-      SS.forEach(function (s, i) {
-        var gg = G ? AR.AREAS.indexOf(AREA[s.ar]) : s.g * 10 + (s.ch ? 1 : 0);
-        if (gg !== g) { if (g >= 0) h += '</div>'; g = gg; h += '<h2 class="ar-gh">' + (G ? an(s) : s.g + '학년' + (s.ch ? ' · 도전' : '')) + '</h2><div class="ar-sl">' }
-        var ex = AR.gen(s.id, s.id + '#ex');
-        h += '<button type="button" class="ar-sk" data-id="' + s.id + '"><span class="no">' + (i + 1) + '</span><span class="tx"><b>' + esc(s.nm) + '</b><small>' + (G && s.ch ? '도전 · ' : '') + esc(s.de) + '</small>' +
-          '<span class="eg">' + qH(ex, 'print') + '</span><i class="rec">' + rec(s.id) + '</i></span></button>';
-      });
-      $('arList').innerHTML = h + '</div>';
+    // 고르기(2026-12-27 재디자인 '지금 풀 문제 하나'): 왼쪽에 고른 단계의 문제를 크게, 오른쪽에 묶음(학년 쪽은 영역, 영역 쪽은 학년)과 단계 이름만
+    function gof(s) { return G ? s.ar : String(s.g) }
+    function gnm(s) { return G ? an(s) : s.g + '학년' }
+    var GS = []; SS.forEach(function (s) { if (GS.indexOf(gof(s)) < 0) GS.push(gof(s)) });
+    function grp(g) { return SS.filter(function (s) { return gof(s) === g }) }
+    function num(s) { return grp(gof(s)).indexOf(s) + 1 }
+    function tint(s) { if (G) document.documentElement.style.setProperty('--acc', { '#E0567A': '#C2355B', '#D9731A': '#B4530B', '#3E9A3E': '#2D7A2D' }[AREA[s.ar].acc] || AREA[s.ar].acc) }
+    function todo(L) { return L.filter(function (s) { return !st.s[s.id] })[0] || L[0] }
+    var LK = KEY + '-at-' + (G || A.id), sel = null; try { sel = AR.BY[localStorage.getItem(LK)] } catch (e) {} if (SS.indexOf(sel) < 0) sel = null;
+    function list(s) {
+      sel = s || sel || SS[0]; tint(sel); var L = grp(gof(sel)), r = st.s[sel.id];
+      $('alTabs').innerHTML = GS.map(function (g) { var x = grp(g)[0]; return '<button type="button" role="tab" data-g="' + g + '" aria-selected="' + (g === gof(sel)) + '">' + esc(x.ar === 'more' && G ? '단위·도형' : gnm(x)) + '</button>' }).join('');
+      $('arList').innerHTML = L.map(function (x, i) { return '<button type="button" data-id="' + x.id + '"' + (x === sel ? ' aria-current="true"' : '') + (st.s[x.id] ? ' class="done"' : '') + '><i>' + (i + 1) + '</i><b>' + esc(x.nm) + '</b>' + (st.s[x.id] ? '<span>' + st.s[x.id].b + '/' + st.s[x.id].n + '</span>' : '') + '</button>' }).join('');
+      $('arList').classList.toggle('two', L.length > 9);
+      $('alNo').textContent = gnm(sel) + ' ' + num(sel) + '단계' + (sel.ch ? ' · 도전' : ''); $('alNm').textContent = sel.nm; $('alDe').textContent = sel.de;
+      $('alQ').innerHTML = qH(AR.gen(sel.id, sel.id + '#ex'), 'print');
+      $('alRec').textContent = r ? '최고 ' + r.b + '/' + r.n + ' · ' + tm(r.t) : '';
     }
-    $('arList').onclick = function (e) { var b = e.target.closest('.ar-sk'); if (b) { open(b.dataset.id, 'p'); scrollTo(0, 0) } };
+    $('alTabs').onclick = function (e) { var b = e.target.closest('[data-g]'); if (b) list(todo(grp(b.dataset.g))) };
+    $('arList').onclick = function (e) { var b = e.target.closest('[data-id]'); if (!b) return; if (innerWidth <= 760 || (sel && b.dataset.id === sel.id)) { open(b.dataset.id, 'p'); scrollTo(0, 0) } else { list(AR.BY[b.dataset.id]); var c = $('arList').querySelector('[aria-current]'); if (c) c.focus() } };
+    $('alGo').onclick = function () { open(sel.id, 'p'); scrollTo(0, 0) };
+    $('alWs').onclick = function () { open(sel.id, 'w'); scrollTo(0, 0) };
 
     function open(id, tab, ws) {
       cur = AR.BY[id]; document.body.classList.add('sk-open'); $('arPick').hidden = true; $('arSkill').hidden = false;
-      var i = SS.indexOf(cur);
-      $('skStrip').innerHTML = SS.map(function (s, j) { var sep = G && j && SS[j - 1].ar !== s.ar, r = st.s[s.id]; return (sep || (G && !j) ? '<em>' + esc(an(s)) + '</em>' : '') + '<button type="button" data-id="' + s.id + '" title="' + esc(s.nm) + '"' + (s === cur ? ' aria-current="step"' : '') + (r ? ' class="done"' : '') + '>' + (j + 1) + '</button>' }).join('');
+      var i = SS.indexOf(cur); sel = cur; tint(cur); try { localStorage.setItem(LK, cur.id) } catch (e) {}
+      $('skStrip').innerHTML = grp(gof(cur)).map(function (s, j) { return '<button type="button" data-id="' + s.id + '" title="' + esc(s.nm) + '"' + (s === cur ? ' aria-current="step"' : '') + (st.s[s.id] ? ' class="done"' : '') + '>' + (j + 1) + '</button>' }).join('');
       var cb = $('skStrip').querySelector('[aria-current]'); if (cb) $('skStrip').scrollLeft = cb.offsetLeft - $('skStrip').clientWidth / 2;
-      $('skNo').textContent = G ? G + '학년 ' + (i + 1) + '단계 · ' + an(cur) + (cur.ch ? ' · 도전' : '') : A.name + ' ' + (i + 1) + '단계 · ' + gtag(cur);
+      $('skNo').textContent = (G ? G + '학년 ' + an(cur) : A.name + ' ' + cur.g + '학년') + ' ' + num(cur) + '단계' + (cur.ch ? ' · 도전' : '');
       $('skTitle').textContent = cur.nm; $('skDe').textContent = cur.de;
       $('skPrev').disabled = i === 0; $('skNext').disabled = i === SS.length - 1;
       setTab(tab || 'p', ws);
@@ -338,10 +346,8 @@
     function list() {
       var h = '';
       AR.LV.forEach(function (l) {
-        var names = l.k.map(function (k) { return AR.BY[k].nm }), ars = [];
-        l.k.forEach(function (k) { var a = AREA[AR.BY[k].ar].name; if (ars.indexOf(a) < 0) ars.push(a) });
         var pc = passCnt(l.id);
-        h += '<button type="button" class="ar-lv" data-l="' + l.id + '" style="--i:' + (12 - l.id) + ';--p:' + pc / E.rounds * 100 + '%"><b>' + l.nm + '</b><span class="lv">' + esc(l.lv) + '</span><small>' + esc(ars.join(' · ')) + ' — ' + names.length + '가지 문제 유형</small>' +
+        h += '<button type="button" class="ar-lv" data-l="' + l.id + '" style="--i:' + (12 - l.id) + ';--p:' + pc / E.rounds * 100 + '%"><b>' + l.nm + '</b><span class="lv">' + esc(l.lv.replace(' 수준', '').replace(/ · .*/, '')) + '</span>' +
           (pc ? '<i class="rec">합격 ' + pc + '회 / ' + E.rounds + '회</i>' : '') + '</button>';
       });
       $('rkList').innerHTML = h;
@@ -514,7 +520,7 @@
   AR.AREAS.forEach(function (a) { nav += '<a href="' + a.file + '"' + (PG.area === a.id ? ' aria-current="page"' : '') + '>' + (a.id === 'more' ? '단위·도형' : a.name) + '</a>' });
   var RK = 'rank.html'; nav += '<a href="' + RK + '" class="rk"' + (PG.rank ? ' aria-current="page"' : '') + '>급수 시험</a>';
   }
-  $('arNav').innerHTML = nav;
+  $('arNav').innerHTML = nav; (function (n, c) { if (c) n.scrollLeft = c.offsetLeft - n.offsetLeft - n.clientWidth / 2 + c.offsetWidth / 2 })($('arNav'), $('arNav').querySelector('[aria-current]'));
   kpBuild();
   document.querySelectorAll('.ar-kpt').forEach(function (b) { b.onclick = kpToggle });
   /* 일일학습(common/study/, 2026-11-29)이 수학 10문제를 그리고 채점할 때 쓰는 도구 — study.js의 window.STUDY */
