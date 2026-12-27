@@ -3,7 +3,7 @@
 비공개 아티팩트 링크(만든 사람만 열림)만 넣음 — 소스를 보면 링크가 보이는 '잠긴 문'이라 알려지면 곤란한 것은 넣지 말 것."""
 # 자주 쓰는 큰 모음 — 그림 카드 (그림 이름, 아이콘, 이름, 설명, 주소). 아이콘은 이제 화면에 쓰지 않음
 TOP = [
-    ('games', '🎮', '3D 게임 모음', '80가지와 놀이 설명서, 1~6학년', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
+    ('games', '🎮', '3D 게임 모음', '83가지와 놀이 설명서, 1~6학년', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
     ('sci', '🧪', '과학 체험 모음', '45가지 · 탐구 실험관과 만들기 공방, 3~6학년', 'https://claude.ai/artifact/1Z3jNJwwUvGarqp77Bi4kB'),
     ('lang', '✏️', '국어 한자 모음', '35가지 · 읽기, 쓰기, 받아쓰기, 속담, 한자, 타자, 1~6학년', 'https://claude.ai/artifact/9pQmSq1YkddvH3DHguhN3K'),
     ('math', '🧩', '수학 탐구 모음', '63가지 · 퍼즐, 교구, 사고력, 마술, 1~6학년', 'https://claude.ai/artifact/7YeyVdixo99yRiFVbXZK9M'),

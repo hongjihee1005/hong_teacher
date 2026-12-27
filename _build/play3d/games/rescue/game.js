@@ -110,7 +110,7 @@
   /* ---- 진행 ---- */
   /*@MORE*/
   function open(i) {
-    HZ = CL = OD = null; $('ch').className = ''; run++; mi = i; si = 0; miss = 0; var m = MS[i]; cur = Object.assign({ fr: [] }, m); K.clear(team); fr = []; props = []; tickF = null; quake = 0; low = 0; walk = 0; env(m.env); hero = mkHero(); team.add(hero); hx = -6; $('mn').textContent = m.n;
+    HZ = CL = OD = null; $('ch').className = ''; run++; mi = i; si = 0; miss = 0; var m = MS[i]; cur = Object.assign({ fr: [] }, m); cur.q = m.q.map(function (q) { return q.c ? Object.assign({}, q, { c: K.shuf(q.c.slice()) }) : q }); K.clear(team); fr = []; props = []; tickF = null; quake = 0; low = 0; walk = 0; env(m.env); hero = mkHero(); team.add(hero); hx = -6; $('mn').textContent = m.n;
     m.q.forEach(function (q, j) { var f = K.animal(m.a[j]), X = j * GAP; f.scale.setScalar(.95); f.position.set(X + 3.7, 0, .7); f.rotation.y = -.7; f.ph = j; if (q.act === 'throw') f.position.set(X + 2, -.75, -6); if (q.act === 'hide') f.position.set(X + 2.6, 0, -.6); cur.fr.push(f); team.add(f) });
     if (m.env === 'fire') { smoke(GAP * 2 - 4.5, GAP * 3 + 1, 26, 1.7); smoke(.5, 2.4, 4, 2.7) } if (m.env === 'quake') [0, 2.6].forEach(function (x) { var d = desk(); d.position.set(x, 0, -.6); W.add(d) });
     if (m.env === 'road') { var z = P('zebra'); z.scale.set(1.2, 1, 2.6); z.position.set(GAP + 1.5, -.05, -4.4); W.add(z); var l = P('light'); l.position.set(GAP + 4, 0, -.4); W.add(l) }
@@ -150,5 +150,5 @@
   });
   K.shadeAt = function (x) { var s = K.sun; s.target.position.x = x + 1; s.position.x = x + 1 + s.userData.d.x * 2.2 };
   K.start({ fov: 34, quit: home, init: function () { W = K.grp(); team = K.grp(); K.scene.add(W, team); K.sky(SKY.fire); K.snd.music({ sp: .16, b: [48, 48, 53, 55], m: [72, 0, 72, 76, 0, 79, 0, 76, 77, 0, 74, 0, 72, 0, 0, 0] }); home() } });
-  window.GAME = { go: function (t, i) { tab = t; start(i) }, get HZ() { return HZ }, zap: zap, get CL() { return CL }, get OD() { return OD }, ring: ring, open: open, home: home, st: db, n: 4, MS: MS, pick: pick, next: next, stop: function (i) { hx = i * GAP - 5; stop(i) }, hold: function (v) { cur.hold && cur.hold(v) }, right: function () { var c = cur.q[si].c; c && c.forEach(function (x, j) { if (x[1]) pick(j) }) }, get s() { return cur && [si, cur.wait, !!tickF] }, th: function () { cur.go && cur.go() } }
+  window.GAME = { go: function (t, i) { tab = t; start(i) }, get HZ() { return HZ }, zap: zap, get CL() { return CL }, get OD() { return OD }, ring: ring, open: open, home: home, st: db, n: 4, MS: MS, get q() { return cur && cur.q }, pick: pick, next: next, stop: function (i) { hx = i * GAP - 5; stop(i) }, hold: function (v) { cur.hold && cur.hold(v) }, right: function () { var c = cur.q[si].c; c && c.forEach(function (x, j) { if (x[1]) pick(j) }) }, get s() { return cur && [si, cur.wait, !!tickF] }, th: function () { cur.go && cur.go() } }
 })();

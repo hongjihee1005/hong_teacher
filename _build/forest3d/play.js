@@ -3,10 +3,8 @@ import { THREE, S, $, RM, PI, V, tween, wait, FX, say, btn, show, sign, look, hi
 import { G, R, S as SC, two, N, el, bx, cy, cn, one, house } from '../seodang3d/things.js';
 import { tree, pine, flower, rockM } from '../escape3d/outdoor_parts.js';
 import { ZN, squirrel, duck, deer, mill, solar, hive, bag, stump } from './board.js';
-import { check, solved, fresh, TR, FL, TM, flow, months, bloom, load, day, burn, hot } from './logic.js';
+import { check, solved, fresh, TR, FL, TM, flow, months, bloom, load, day, burn, hot, why } from './logic.js';
 export const AN = ['섞어 심기', '물길 거슬러 찾기', '꽃 달력', '나들이 가방', '바람과 햇빛 전기', '산불 막는 길'];
-/* 다 해낸 뒤: 왜 이렇게 했는지 한 줄 */
-const WHY = ['여러 나무를 섞어 심으면 한 나무가 아파도 병이 옆으로 잘 옮지 않아요.', '맑은 곳과 흐린 곳을 견주면 다 떠 보지 않아도 새는 곳을 찾을 수 있어요.', '꽃이 끊기지 않으면 벌이 봄부터 가을까지 먹이를 얻어요.', '가방 자리와 쓰레기를 함께 따지면 알맞은 준비물이 보여요.', '햇빛이 없는 때는 바람이, 바람이 없는 때는 햇빛이 도와줘요.', '탈 것이 없는 길이 있으면 불이 건너가지 못해요. 이런 길을 방화선이라고 해요.'], WHYB = '낮에 남은 전기를 전지에 담아 두면 햇빛이 없는 밤에도 쓸 수 있어요.';
 let TB = null, dyn, P, st, tool, left, over, O, fin, cells = [], bad = [], res = null, cur = -1, rg3 = null, shade = 0;
 const PR = {}, pr = (k, f) => { const m = (PR[k] = PR[k] || one(f())).clone(); return m }, SG = {}, tag = (t, h = .5, bg = '#FFFDF5', fg = '#26382B') => { const k = [t, h, bg, fg].join(); return (SG[k] = SG[k] || sign(t, h, bg, fg)).clone() };
 const TM3 = {}, tmat = c => TM3[c] = TM3[c] || new THREE.MeshStandardMaterial({ color: c, roughness: .9 }), TG = {}, tile = (w, d, c, h = .16) => { const k = w + '.' + d + '.' + h, m = new THREE.Mesh(TG[k] = TG[k] || bx(w, h, d, 0xffffff, 0, 0, 0, .06).geometry, tmat(c)); m.receiveShadow = true; m.castShadow = true; return m };
@@ -50,7 +48,7 @@ async function test() { if (over || S.busy) return; const id = S.seq, r = check(
   if (z === 4) { S.busy = 1; const L = day(P, st); for (let i = 0; i < P.t; i++) { res = { L, i }; paint(); draw(`${TM[P.t][i]}이 되었어요.`.replace('오후이', '오후가')); FX.pop(); await wait(.75); if (id !== S.seq) return } S.busy = 0 }
   if (z === 5) { S.busy = 1; const D = burn(P, st), M = Math.max(...D); FX.wind(); for (let k = 0; k <= M; k++) { res = { D, k }; paint(); await wait(.32); if (id !== S.seq) return } S.busy = 0 }
   bad = r.bad; if (r.ok) return end(1); left--; if (left < 1) { st = solved(P); bad = []; if (z === 4) res = { L: day(P, st), i: P.t - 1 }; else if (z === 5) { const D = burn(P, st); res = { D, k: 99 } } else res = null; return end(0) } paint(); FX.no(); if (left === 1) say('hint'); draw(`${r.m}<br><small>${left}번 더 해 볼 수 있어요.</small>`, 'no') }
-function end(ok) { over = 1; fin = ok; if (P.z === 1) res = ok ? 1 : 0; O.end(ok); paint(); if (ok) { FX.ok(); burst(V(0, 1.6, 0), 22, 2.4) } else FX.no(); const w = P.z === 4 && P.bt ? WHYB : WHY[P.z]; draw(`<b>${O.word(ok)}</b><br>${w}${O.fact ? `<span class="fo-f">${O.fact}</span>` : ''}`, ok ? 'ok' : 'no') }
+function end(ok) { over = 1; fin = ok; if (P.z === 1) res = ok ? 1 : 0; O.end(ok); paint(); if (ok) { FX.ok(); burst(V(0, 1.6, 0), 22, 2.4) } else FX.no(); draw(`<b>${O.word(ok)}</b><br>${why(P, st)}${O.fact ? `<span class="fo-f"><b>더 알아 두기</b> ${O.fact}</span>` : ''}`, ok ? 'ok' : 'no') }
 export function act(p, o) { clear(); P = p; O = o; st = fresh(p); tool = 0; over = 0; fin = 0; bad = []; res = null; cur = -1; left = p.z === 1 ? 2 : 3; TB.visible = true; $('#shStage').dataset.ac = p.z; S.mode = 'act'; paint(); cam(); draw(); S.act = (k, i) => { if (S.busy) return; if (k === 'tl') { FX.pop(); tool = i; draw() } else if (k === 'ce') tapCell(i); else if (k === 'it') { FX.pop(); const a = i / 10 | 0; st[a] = i % 10; paint(); draw() } else if (k === 'ck') test(); else { FX.pop(); O.act(k) } } }
 export const shut = () => { if (TB) TB.visible = false; delete $('#shStage').dataset.ac }, setup = () => { TB = new THREE.Group(); TB.visible = false; S.scene.add(TB) };
 export const down = e => { const h = hits(e, dyn.children.filter(o => o.userData.i !== undefined)); if (h) { cur = -1; tapCell(h.userData.i) } }, overC = e => !over && hits(e, dyn.children.filter(o => o.userData.i !== undefined));

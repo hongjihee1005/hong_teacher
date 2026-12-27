@@ -193,7 +193,7 @@ def gdir(g, pre):
             return f'<div class="hd2-c" data-v="{v}"><span class="hd-lab">{v}</span><div class="hd-sems">' + ''.join(
                 f'<span class="hd-sem hd-none">{n}학기</span>' if not d.get(n) else f'<span class="hd-sem hd-wait">{n}학기</span>' if d[n]['wait']
                 else f'<a class="hd-sem" href="{d[n]["url"]}">{n}학기</a>' for n in '12') + '</div></div>'
-        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '', flat=True) or '<div class="hd2-x"></div>'
+        ex = gexts([e for e in ext if not e['wait']], {'': '../', '../': '../../'}.get(pre, ''), flat=True) or '<div class="hd2-x"></div>'
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
         cols.append(f'<section class="hd-col hd2-r" data-k="{key}"{acc}><a class="hd-head hd2-h" href="{pre}{h}">'
                     f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span></a>'

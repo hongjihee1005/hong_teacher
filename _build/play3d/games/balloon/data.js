@@ -7,8 +7,11 @@ function LETTER(k, at, i, R) {
   function at9(x, z) { return ISLE.filter(function (p) { return p.x === x && p.z === z })[0] } var c, q, d, n = 0;
   while (n++ < 900) {
     c = ISLE[R() * 9 | 0]; if (k === 0) { if (c.x === at.x && c.z === at.z) continue; return { t: c.n + '에 전해 주세요', x: c.x, z: c.z, p: c } }
-    if (k < 3) { d = k === 1 ? (R() * 4 | 0) * 2 : i < 1 ? 2 : (R() * 4 | 0) * 2 + 1; q = at9(c.x + WX[d] * 3, c.z + WZ[d] * 3); if (!q || q.x === at.x && q.z === at.z) continue; return { t: c.n + '에서 ' + WD[d] + '으로 갈 때 맨 먼저 나오는 곳에 전해 주세요', x: q.x, z: q.z, p: q } }
+    if (k < 3) { d = k === 1 ? (R() * 4 | 0) * 2 : i < 1 ? 2 : (R() * 4 | 0) * 2 + 1; q = at9(c.x + WX[d] * 3, c.z + WZ[d] * 3); if (!q || q.x === at.x && q.z === at.z) continue; return { t: c.n + '에서 ' + WD[d] + '으로 갈 때 맨 먼저 나오는 곳에 전해 주세요', x: q.x, z: q.z, p: q, c: c, d: d } }
     d = (R() * 4 | 0) * 2; var a = 1 + (R() * 2 | 0), e = (d + (R() < .5 ? 2 : 6)) % 8, b = i < 2 ? 0 : 1 + (R() * 2 | 0), x = c.x + WX[d] * a + WX[e] * b, z = c.z + WZ[d] * a + WZ[e] * b; if (x < 0 || z < 0 || x > 8 || z > 8 || x === at.x && z === at.z || at9(x, z)) continue;
-    return { t: c.n + '에서 ' + WD[d] + '으로 ' + a * 2 + ' km' + (b ? ', 다시 ' + WD[e] + '으로 ' + b * 2 + ' km' : '') + ' 간 곳에 떨어뜨려 주세요', x: x, z: z, p: null }
+    return { t: c.n + '에서 ' + WD[d] + '으로 ' + a * 2 + ' km' + (b ? ', 다시 ' + WD[e] + '으로 ' + b * 2 + ' km' : '') + ' 간 곳에 떨어뜨려 주세요', x: x, z: z, p: null, c: c, d: d }
   }
 }
+/* '여덟 방위' 묶음은 바람이 셋뿐: 없는 쪽은 두 바람을 이어 감(어디서든 어디로나 갈 수 있음 — 넷을 돌려 가며 씀) */
+function winds3(R) { var r = (R() * 4 | 0) * 2; return [1, 4, 6].map(function (d) { return (d + r) % 8 }) }
+function dirOf(a, b) { return (Math.round(Math.atan2(b.x - a.x, a.z - b.z) / (Math.PI / 4)) + 8) % 8 }

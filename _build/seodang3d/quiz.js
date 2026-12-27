@@ -10,12 +10,14 @@ export function maker(D, rand = Math.random) {
   function parts(c) { const need = c.p.map(([g, ix]) => ({ g, st: ix.map(i => c.st[i]), nm: D.P[g].replace('~', ''), need: 1 })), P = pool(c.lv), used = new Set(need.map(q => q.g)), F = new Set(need.map(q => fam(q.g)).filter(i => i >= 0)), N = need.length === 2 ? 5 : 6, ex = [], nm = new Set(need.map(q => q.nm)); for (const g of mix(Object.keys(P))) { if (need.length + ex.length >= N) break; const f = fam(g), t = D.P[g]; if (used.has(g) || f >= 0 && F.has(f) || nm.has(t) || CH[g] && c.c === g) continue; used.add(g); if (f >= 0) F.add(f); nm.add(t); ex.push({ g, st: P[g], nm: t }) } return { k: 'P', c, n: need.length, tiles: mix([...need, ...ex]) } }
   function ask(c, k) { if (k === 'P' && c.p) return parts(c);
     if (k === 'W') { const W = c.w.filter(w => [...w[0]].filter(x => x === c.c).length === 1); if (W.length) { const w = W[ri(W.length)], i = [...w[0]].indexOf(c.c), r = w[1][i], o = near(c, 3, d => clash(c, d) === 0 && !sounds(d).includes(r) && !w[0].includes(d.c)); return { k: 'W', c, w, i, ch: mix([c, ...o]) } } }
+    /* 뜻으로 고르기: 소리가 같은 낱말 넷 가운데 이 글자의 뜻이 든 것(data.py의 y — [맞는 낱말, 한자가 다른 낱말]) */
+    if (k === 'M' && c.y) { const g = c.y[0][ri(c.y[0].length)], o = []; for (const x of mix(c.y[1])) if (o.length < 3) o.push({ r: x[0], z: x[1], h: x[2] }); return { k: 'M', c, ch: mix([{ r: g[1], z: g[0], h: c.t, ok: 1 }, ...o]) } }
     if (k === 'A') return { k: 'A', c, ch: mix([c, ...near(c, 3, d => clash(c, d) === 0)]) };
     return { k: 'B', c, ch: mix([c, ...near(c, 3, d => clash(c, d) === 0)]) } }
   /* 수업 끝 확인: 다섯 글자마다 한 번, 그리고 세 문제 더 */
-  function check(cs) { const K = mix(['B', 'A', 'B', 'A', 'P']), a = mix(cs).map((c, i) => ask(c, K[i])), b = mix(cs).slice(0, 3).map((c, i) => ask(c, ['W', 'P', 'W'][i])); return [...a, ...b] }
+  function check(cs) { const K = mix(['B', 'A', 'B', 'A', 'P']), a = mix(cs).map((c, i) => ask(c, K[i])), b = mix(cs).slice(0, 3).map((c, i) => ask(c, ['M', 'W', 'M'][i])); return [...a, ...b] }
   /* 마법 시험: 틀린 적이 있는 글자부터 */
-  function exam(cs, bad, n = 10) { const a = [...mix(cs.filter(c => bad[c.c])), ...mix(cs.filter(c => !bad[c.c]))], o = []; for (let i = 0; i < n; i++) o.push(ask(a[i % a.length], ['B', 'W', 'A', 'P'][i % 4])); return mix(o) }
+  function exam(cs, bad, n = 10) { const a = [...mix(cs.filter(c => bad[c.c])), ...mix(cs.filter(c => !bad[c.c]))], o = []; for (let i = 0; i < n; i++) o.push(ask(a[i % a.length], ['B', 'M', 'A', 'P', 'M', 'W'][i % 6])); return mix(o) }
   return { CH, ask, check, exam, mix, ri } }
 /* 붓길 견주기: 쓴 길과 획을 같은 수의 점으로 나눠 처음·끝·길을 봄(좌표 0~109) */
 export function resample(P, n = 20) { const D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const L = D[D.length - 1]; if (!L) return Array(n + 1).fill(P[0]); const o = []; let j = 0; for (let i = 0; i <= n; i++) { const d = L * i / n; while (j < P.length - 2 && D[j + 1] < d) j++; const k = D[j + 1] === D[j] ? 0 : Math.min(1, (d - D[j]) / (D[j + 1] - D[j])); o.push([P[j][0] + (P[j + 1][0] - P[j][0]) * k, P[j][1] + (P[j + 1][1] - P[j][1]) * k]) } o.L = L; return o }
