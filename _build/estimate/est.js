@@ -1,33 +1,89 @@
-/* 어림 왕 공통: 10판 진행, 오차에 따라 별(★★★/★★/★/☆), 결과 */
-var EST = (function () {
-  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)) }
-  function stars(err) { return err <= .05 ? 3 : err <= .15 ? 2 : err <= .3 ? 1 : 0 }   // err: 상대 오차
-  function star(n) { return '<span class="es-st">' + '★★★'.slice(0, n) + '<i>' + '★★★'.slice(n) + '</i></span>' }
-  /* game(host, api, {name, lv:[쉬움 설명, 보통, 도전], round(stage, done, 단계 0·1·2), score(내 답, 정답, 단계)})
-     round는 한 판을 그리고, 끝나면 done(내 답, 정답, 설명) 호출. 단계(2026-11-26)는 위 단추로 고르고, 바꾸면 처음부터. */
-  var LVN = ['쉬움', '보통', '도전'], LK = 'hj-est-lv';
-  function lvGet(id) { try { var v = JSON.parse(localStorage.getItem(LK) || '{}')[id]; return v >= 0 && v <= 2 ? v : 1 } catch (e) { return 1 } }
-  function lvSet(id, v) { try { var o = JSON.parse(localStorage.getItem(LK) || '{}'); o[id] = v; localStorage.setItem(LK, JSON.stringify(o)) } catch (e) {} }
-  function game(host, api, G) {
-    var k = 0, total = 0, log = [], id = (window.TL && TL.id) || G.name, lv = lvGet(id);
-    host.innerHTML = '<div class="es-lvs" role="group" aria-label="단계">' + LVN.map(function (n, i) { return '<button type="button" class="es-lv" data-lv="' + i + '" aria-pressed="' + (i === lv) + '">' + n + '</button>' }).join('') + '<small class="es-lvd"></small></div><div class="es-head"><span class="es-k"></span><span class="es-sum"></span></div><div class="es-stage"></div><div class="es-res" aria-live="polite"></div>';
-    var stage = host.querySelector('.es-stage'), res = host.querySelector('.es-res');
-    function drawLv() { host.querySelectorAll('.es-lv').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.lv === lv) }); host.querySelector('.es-lvd').textContent = G.lv ? G.lv[lv] : '' }
-    host.querySelector('.es-lvs').onclick = function (e) { var b = e.target.closest('.es-lv'); if (!b || +b.dataset.lv === lv) return; lv = +b.dataset.lv; lvSet(id, lv); drawLv(); k = 0; total = 0; log = []; next() };
-    drawLv();
-    function next() {
-      if (k >= 10) { var avg = total / 10, title = avg >= 2.5 ? '👑 어림 왕!' : avg >= 1.8 ? '🥇 어림 박사' : avg >= 1 ? '🥈 어림 탐험가' : '🌱 어림 새싹'; stage.innerHTML = '<div class="es-end"><p class="es-title">' + title + '</p><p>' + LVN[lv] + ' 단계 · 10판 별 <b>' + total + '</b>개 (평균 ' + avg.toFixed(1) + '개)</p><table class="es-log"><tr><th>판</th><th>내 어림</th><th>실제</th><th>별</th></tr>' + log.map(function (l, i) { return '<tr><td>' + (i + 1) + '</td><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + star(l[2]) + '</td></tr>' }).join('') + '</table><button type="button" class="tl-btn tl-go es-again">다시 하기</button></div>'; res.innerHTML = ''; stage.querySelector('.es-again').onclick = function () { k = 0; total = 0; log = []; next() }; api.bar(G.name + ' · ' + LVN[lv] + ' · 끝'); return }
-      host.querySelector('.es-k').textContent = (k + 1) + ' / 10판'; host.querySelector('.es-sum').innerHTML = '별 ' + total + '개'; res.innerHTML = ''; api.bar(G.name + ' · ' + LVN[lv] + ' · ' + (k + 1) + '판');
-      G.round(stage, function (mine, real, why, unit) {
-        var err = Math.abs(mine - real) / Math.max(1, Math.abs(real)), s = G.score ? G.score(mine, real, lv) : stars(err); total += s; log.push([mine + (unit || ''), real + (unit || ''), s]);
-        host.querySelector('.es-sum').innerHTML = '별 ' + total + '개';
-        res.innerHTML = '<p class="es-rp">' + star(s) + ' 내 어림 <b>' + mine + (unit || '') + '</b> · 실제 <b>' + real + (unit || '') + '</b> (차이 ' + Math.abs(Math.round((mine - real) * 10) / 10) + (unit || '') + ')</p>' + (why ? '<p class="es-why">' + why + '</p>' : '') + '<button type="button" class="tl-btn tl-go es-next">' + (k < 9 ? '이어서 ▶' : '결과 보기') + '</button>';
-        var nb = res.querySelector('.es-next'); nb.onclick = function () { k++; next() }; setTimeout(function () { nb.focus() }, 400);
-      }, lv);
+/* 어림 왕: 열 판, 줄자를 당겨 답하고 차이를 빨간 길이로 봄 (2026-12-27) */
+(function () {
+  var $ = BK.$, ID = window.EID, G = EGAMES[ID], LK = 'hj-est-lv', BB = 'hj-est-best', LV = ['쉬움', '보통', '도전'], lv = 1, k, sum, log, r, st, mine, real, T0, tm = [];
+  function ld(x) { try { return JSON.parse(localStorage.getItem(x) || '{}') || {} } catch (e) { return {} } }
+  function sv(x, k, v) { var o = ld(x); o[k] = v; try { localStorage.setItem(x, JSON.stringify(o)) } catch (e) {} }
+  var o = ld(LK)[ID]; if (o >= 0 && o <= 2) lv = o;
+  var au; function beep(f, d, w) { try { au = au || new (window.AudioContext || window.webkitAudioContext)(); var t = au.currentTime + (w || 0), o = au.createOscillator(), g = au.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.13, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(au.destination); o.start(t); o.stop(t + d) } catch (e) {} }
+  function num(v) { return r.step < 1 ? String(Math.round(v * 10) / 10) : String(Math.round(v)) }
+  function amt(v) { var u = r.unit(); return u === '°' ? num(v) + u : num(v) + '<u>' + u + '</u>' }
+  function stars(n) { return '<span class="st" role="img" aria-label="별 ' + n + '개">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < n ? 'y' : '') + '">★</i>' }).join('') + '</span>' }
+  function clear() { tm.forEach(clearTimeout); tm = [] }
+
+  /* ---------- 줄자 ---------- */
+  var W, H, X0, sc;
+  function size() { var b = $('tp').getBoundingClientRect(); W = b.width; H = b.height; X0 = Math.min(150, W * .16) - 4; sc = (W - X0 - (W < 600 ? 22 : 46)) / r.max }
+  function px(v) { return X0 + v * sc }
+  function major() { var L = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000], w = W < 600 ? 40 : 66; for (var i = 0; i < L.length; i++) if (L[i] * sc >= w + String(r.max).length * (W < 600 ? 3 : 6)) return L[i]; return L[L.length - 1] }
+  function draw() {
+    size(); var end = real == null ? mine : Math.max(mine, real), M = major(), s = '', x1 = px(Math.min(r.max, end)), fs = Math.min(H * .36, 34), n = Math.round(M / (M * sc >= 90 ? 10 : 5) * 100) / 100, i, v;
+    s += '<rect x="' + X0 + '" y="' + H * .36 + '" width="' + (px(r.max) - X0) + '" height="' + H * .28 + '" rx="5" fill="#26323A" opacity=".13"/>';
+    if (end > 0) {
+      s += '<g filter="url(#eS)"><rect x="' + X0 + '" width="' + (x1 - X0) + '" height="' + H + '" fill="#F2C230"/></g><rect x="' + X0 + '" width="' + (x1 - X0) + '" height="' + H * .16 + '" fill="#fff" opacity=".3"/><rect x="' + X0 + '" y="' + H * .87 + '" width="' + (x1 - X0) + '" height="' + H * .13 + '" fill="#8a5a00" opacity=".2"/>';
+      if (real != null && mine !== real) s += '<rect class="df" x="' + px(Math.min(mine, real)) + '" width="' + Math.abs(px(real) - px(mine)) + '" height="' + H + '" fill="#C2452F"/>';
+      for (i = 0; (v = i * n) <= end + 1e-6; i++) { var mj = Math.abs(v / M - Math.round(v / M)) < 1e-6, x = px(v), d = real != null && v > Math.min(mine, real) && v <= Math.max(mine, real), c = d ? '#fff' : '#2b2410'; if (v > 0) s += '<path d="M' + x.toFixed(1) + ' 0v' + (H * (mj ? .42 : .24)).toFixed(1) + '" stroke="' + c + '" stroke-width="' + (mj ? 3 : 1.7) + '"' + (d ? ' opacity=".7"' : '') + '/>'; if (mj && v > 0) s += '<text x="' + (x - 6).toFixed(1) + '" y="' + H * .8 + '" text-anchor="end" font-size="' + fs + '" fill="' + (d && x - 8 - String(Math.round(v)).length * fs * .6 > px(Math.min(mine, real)) ? '#fff' : '#2b2410') + '"' + '>' + Math.round(v) + '</text>' }
     }
-    next();
+    if (real == null && st === 'ask') s += '<g class="hk" filter="url(#eS)"><rect x="' + (x1 - 7) + '" y="-7" width="22" height="' + (H + 14) + '" rx="6" fill="#4A5660"/><path d="M' + (x1 + 1) + ' ' + H * .34 + 'V' + H * .66 + 'M' + (x1 + 7) + ' ' + H * .34 + 'V' + H * .66 + '" stroke="#fff" stroke-width="2.500" opacity=".7"/></g>';
+    $('tS').setAttribute('viewBox', '0 0 ' + W + ' ' + H); $('tS').innerHTML = s;
+    var a = $('fM'), b = $('fR'); a.hidden = !(st === 'ask' || (st === 'end' && mine !== real)); b.hidden = real == null; if (!b.hidden && a.hidden) { b.innerHTML = '<small>꼭 맞음</small>' + amt(real); var q = Math.max(0, Math.min(W - b.offsetWidth, px(real) - b.offsetWidth / 2)); b.style.left = q + 'px'; b.style.setProperty('--p', px(real) - q + 'px') } if (a.hidden) return;
+    a.innerHTML = (real == null ? '' : '<small>내 어림</small>') + amt(mine); a.className = 'fl' + (real == null ? ' live' : '');
+    var ma = Math.min(px(mine), px(r.max)), wa = a.offsetWidth, la = ma - wa / 2, clamp = function (x, w) { return Math.max(0, Math.min(W - w, x)) };
+    if (real != null) { b.innerHTML = '<small>실제</small>' + amt(real); var mb = px(real), wb = b.offsetWidth, L = mine <= real, l1, l2, w1 = L ? wa : wb, w2 = L ? wb : wa; l1 = clamp((L ? ma : mb) - w1 + 24, w1); l2 = clamp((L ? mb : ma) - 24, w2); if (l1 + w1 + 6 > l2) { l2 = clamp(l1 + w1 + 6, w2); l1 = Math.max(0, Math.min(l1, l2 - w1 - 6)) } la = L ? l1 : l2; b.style.left = (L ? l2 : l1) + 'px'; b.style.setProperty('--p', mb - (L ? l2 : l1) + 'px') }
+    else la = clamp(la, wa);
+    a.style.left = la + 'px'; a.style.setProperty('--p', ma - la + 'px');
   }
-  /* 숫자 입력 + 확인 */
-  function ask(el, label, cb) { el.insertAdjacentHTML('beforeend', '<div class="tl-row es-ask"><label>' + label + ' <input class="es-in" inputmode="numeric" maxlength="5"></label><button type="button" class="tl-btn tl-go">확인</button></div>'); var inp = el.querySelector('.es-in'), b = el.querySelector('.es-ask button'), go = function () { var v = parseFloat(inp.value); if (isNaN(v)) return; b.disabled = inp.disabled = true; cb(v) }; b.onclick = go; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go() }); setTimeout(function () { inp.focus() }, 50) }
-  return { rnd: rnd, game: game, ask: ask, star: star };
+  function set(v) { mine = Math.max(0, Math.min(r.max, Math.round(v / r.step) * r.step)); mine = Math.round(mine * 10) / 10; draw(); var t = $('tp'); t.setAttribute('aria-valuenow', mine); t.setAttribute('aria-valuetext', num(mine) + r.unit()); if ($('ok')) $('ok').disabled = !mine }
+  function drag(e) { var b = $('tp').getBoundingClientRect(); set((e.clientX - b.left - X0) / sc) }
+  $('tp').addEventListener('pointerdown', function (e) { if (st !== 'ask') return; $('tp').setPointerCapture(e.pointerId); drag(e); $('tp').focus({ preventScroll: true }) });
+  $('tp').addEventListener('pointermove', function (e) { if (st === 'ask' && $('tp').hasPointerCapture(e.pointerId)) drag(e) });
+  $('tp').addEventListener('keydown', function (e) { if (st !== 'ask') return; var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); set(mine + d * r.step) } else if (e.key === 'Enter' && mine) { e.preventDefault(); check() } });
+
+  /* ---------- 한 판 ---------- */
+  function bar() { $('kk').textContent = k < 10 ? k + 1 + ' / 10' : '끝'; $('ss').textContent = '별 ' + sum }
+  function scene(h) { $('sv').innerHTML = h; $('sv').className.baseVal = ''; document.body.dataset.p = EA.P }
+  function begin() { clear(); k = 0; sum = 0; log = []; $('en').hidden = true; next() }
+  function next() { clear(); if (k >= 10) return finish(); r = G.make(lv); mine = 0; real = null; bar(); r.look ? look() : r.clock ? clock() : ask() }
+  function head(p) { $('qq').innerHTML = r.q(p) }
+  function ask() { st = 'ask'; head(); if (!r.look) scene(r.svg()); $('tp').tabIndex = 0; $('ct').className = 'ct'; $('ct').innerHTML = '<div class="pm"><button type="button" id="mi" aria-label="줄이기">−</button><span>줄자를 당겨요</span><button type="button" id="pl" aria-label="늘리기">+</button></div><button type="button" class="go" id="ok" disabled>이걸로 할게요</button>'; hold('mi', -1); hold('pl', 1); $('ok').onclick = check; set(0) }
+  function hold(id, d) { var b = $(id), t; function go(w) { set(mine + d * r.step); t = setTimeout(function () { go(Math.max(40, w * .82)) }, w) } b.onpointerdown = function (e) { e.preventDefault(); go(420) }; b.onpointerup = b.onpointerleave = b.onpointercancel = function () { clearTimeout(t) }; b.onclick = function (e) { if (!e.detail) set(mine + d * r.step) } }
+  function big(t, id) { $('ct').className = 'ct'; $('ct').innerHTML = '<button type="button" class="go" id="' + id + '">' + t + '</button>'; return $(id) }
+  function look() {
+    st = 'look'; head('look'); scene(r.svg()); draw(); $('tp').tabIndex = -1;
+    big('보기', 'lk').onclick = function () { $('ct').innerHTML = '<div class="pk"><i style="animation-duration:' + r.look + 's"></i></div>'; $('sv').classList.add('see'); beep(660, .1); tm.push(setTimeout(function () { $('sv').classList.remove('see'); beep(440, .12); ask() }, r.look * 1000 + 250)) };
+    $('lk').focus({ preventScroll: true });
+  }
+  function clock() {
+    st = 'clock'; head(); scene(r.svg()); draw(); $('tp').tabIndex = -1;
+    big('시작', 'go').onclick = function () {
+      T0 = performance.now(); $('sv').classList.add('run'); beep(660, .1);
+      big('멈춤', 'so').onclick = function () { clear(); st = 'end'; r.step = .1; mine = Math.round((performance.now() - T0) / 100) / 10; var m = mine; mine = Math.min(mine, r.max); $('hc').textContent = ''; check(m) }; $('so').classList.add('stop'); $('so').focus({ preventScroll: true });
+      if (r.help) [1, 2, 3].forEach(function (i) { tm.push(setTimeout(function () { $('hc').textContent = i; beep(520, .07) }, i * 1000)) }), tm.push(setTimeout(function () { $('hc').textContent = '' }, 3700));
+    };
+    $('go').focus({ preventScroll: true });
+  }
+  function check(m) {
+    if (typeof m !== 'number') { if (!mine) return; m = mine }
+    st = 'end'; real = r.real; var u = r.unit(), s = G.score ? G.score(m, real, lv) : (function (e) { return e <= .05 ? 3 : e <= .15 ? 2 : e <= .3 ? 1 : 0 })(Math.abs(m - real) / Math.max(1, real));
+    sum += s; log.push([m, real, s, u, r.max]); bar(); $('tp').tabIndex = -1; mine = m > r.max ? r.max : m;
+    if (r.re) scene(r.re(m)); else if (r.ov) $('sv').insertAdjacentHTML('beforeend', '<g class="ov">' + r.ov() + '</g>'); $('sv').classList.add('see');
+    var d = Math.round(Math.abs(m - real) * 10) / 10; draw(); if (m !== mine) $('fM').innerHTML = '<small>내 어림</small>' + amt(m);
+    $('ct').className = 'ct re'; $('ct').innerHTML = stars(s) + '<p><b>' + (d ? '빨간 만큼, ' + num(d) + u + ' 달랐어요.' : '꼭 맞혔어요!') + '</b> ' + (r.note ? r.note(m) + ' ' : '') + r.why + '</p><button type="button" class="go" id="nx">' + (k < 9 ? '이어서' : '결과 보기') + '</button>';
+    $('nx').onclick = function () { k++; next() }; setTimeout(function () { var b = $('nx'); if (b) b.focus({ preventScroll: true }) }, 400);
+    if (s) for (var i = 0; i < s; i++) beep([523, 659, 784][i], .16, i * .13); else beep(300, .2);
+  }
+  function finish() {
+    var avg = sum / 10, t = avg >= 2.5 ? '어림 왕!' : avg >= 1.8 ? '어림 박사' : avg >= 1 ? '어림 탐험가' : '어림 새싹', bk = ID + lv, b = ld(BB)[bk]; if (!(b >= sum)) sv(BB, bk, sum); bar();
+    $('en').hidden = false; $('en').innerHTML = '<div class="hd"><strong>' + t + '</strong><p>' + G.name + ' ' + LV[lv] + ' 열 판에서 별 <b>' + sum + '</b>개' + (b > sum ? ' (가장 많이 모은 별 ' + b + '개)' : '') + '</p></div><ol>' + log.map(function (l, i) { var a = Math.min(1, l[0] / l[4]) * 100, c = l[1] / l[4] * 100; return '<li><i>' + (i + 1) + '</i><div class="b"><u style="width:' + Math.min(a, c) + '%"></u><em style="left:' + Math.min(a, c) + '%;width:' + Math.abs(a - c) + '%"></em></div><span>' + fmt(l[0]) + l[3] + ' <small>실제 ' + fmt(l[1]) + l[3] + '</small></span>' + stars(l[2]) + '</li>' }).join('') + '</ol><div class="bt"><a href="index.html">다른 어림하기</a><button type="button" class="go" id="ag">다시 하기</button></div>';
+    $('ag').onclick = begin; $('ag').focus({ preventScroll: true }); if (avg >= 1.8) [523, 659, 784, 1047].forEach(function (f, i) { beep(f, .2, i * .14) });
+  }
+  function fmt(v) { return String(Math.round(v * 10) / 10) }
+
+  /* ---------- 단계 · 장소 ---------- */
+  function lvs() { $('lv').innerHTML = LV.map(function (n, i) { return '<button type="button" data-l="' + i + '" aria-pressed="' + (i === lv) + '" title="' + G.lv[i] + '">' + n + '</button>' }).join('') }
+  $('lv').onclick = function (e) { var b = e.target.closest('[data-l]'); if (!b || +b.dataset.l === lv) return; var go = function () { lv = +b.dataset.l; sv(LK, ID, lv); lvs(); begin() }; k > 0 && k < 10 ? BK.ask('지금까지 모은 별을 두고 첫 판부터 다시 할까요?', LV[+b.dataset.l] + ' 시작', go) : go() };
+  function place() { $('pc').innerHTML = EA.pick() }
+  $('pc').onclick = function (e) { var b = e.target.closest('[data-w]'); if (!b) return; EA.set(b.dataset.w); place(); document.body.dataset.p = EA.P; if ($('sv').classList.contains('run')) return; if (!$('en').hidden) return; var see = $('sv').classList.contains('see'); head(st === 'look' ? 'look' : ''); if (st === 'end' && r.re) scene(r.re(mine)); else { scene(r.svg()); if (st === 'end' && r.ov) $('sv').insertAdjacentHTML('beforeend', '<g class="ov">' + r.ov() + '</g>') } if (see) $('sv').classList.add('see'); draw() };
+  addEventListener('resize', function () { if (r) draw() });
+  document.body.insertAdjacentHTML('afterbegin', EA.DEF); $('cs').innerHTML = EA.CASE; lvs(); place(); begin(); document.fonts.ready.then(draw);
+  window.EST = { get r() { return r }, get st() { return st }, set: set, check: check };
 })();
