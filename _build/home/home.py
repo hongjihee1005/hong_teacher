@@ -88,6 +88,18 @@ def block(gdir, page):
 GRJS = "<script>(function(){try{var s=localStorage.getItem('hj-school');if(/^[a-f]$/.test(s))document.querySelector('.gr').dataset.s=s}catch(e){}})()</script>"   # 첫 화면에서 고른 학교의 글자체
 WHAT = {'math': '우리 학교 이야기로 배우기', 'social': '질문하고 자료로 답 찾기', 'science': '실험하고 근거로 결론 짓기'}   # 과목방 카드의 소개를 줄인 말
 SEMJS = '''<script>(function(){var g=document.querySelector('.gr'),m=new Date().getMonth()+1;function s(t,k){g.dataset.m=t;if(k)try{sessionStorage.setItem('hj-sem',t)}catch(e){}g.querySelectorAll('.gr-t2 button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t==t)})}var v;try{v=sessionStorage.getItem('hj-sem')}catch(e){}s(v=='1'||v=='2'?v:m>2&&m<9?'1':'2');g.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(b)s(b.dataset.t,1)})})()</script>'''
+HJ = {1: 'lv8', 2: 'lv7-2', 3: 'lv7', 4: 'lv6', 5: 'lv5-2', 6: 'lv5'}   # 한자 급수 추천 급(_build/basic/menu.py와 같게)
+def also(g):
+    """학년 쪽 맨 아래 줄(2026-12-27 선생님 요청 '학년 쪽에 빠진 방 잇기'): 과목 밖의 방을 갈래마다 둘까지만 — 더 늘어놓지 말 것. '자료 찾기'에도 들어감."""
+    c, p = '../common/', '../project/'
+    L = [('날마다', [('일일학습', f'{c}study/g{g}.html'), ('일일수학', f'{p}daily/g{g}.html')])] if g > 2 else []
+    L += [('말과 한자', [('속담, 사자성어', c + 'words/index.html'), ('한자 급수', f'{c}hanja/{HJ[g]}.html')])]
+    if g > 2: L += [('영어', ([('영어 소리 마을', p + 'soundtown/index.html')] if g < 5 else []) + [('영어 책방', p + 'bookroom/index.html')] + ([('영어 마을 심부름', f'{p}town/index.html#g{g}')] if g > 4 else [])),
+                    ('음악', [('음악이론', c + 'music/index.html'), ('음악 감상실', c + 'listen/index.html')])]
+    L += [('안전과 마음', [('안전, 인성 수업', f'{p}changche/index.html#m/{g}')] + ([('세계시민교육', p + 'global/index.html')] if g > 2 else [])),
+          ('책 읽기', [('추천도서', f'{p}reading/g{g}.html'), ('세계시민 책', p + 'gced-books/index.html')])]
+    return L
+
 def grade(g, gd, find):
     """학년 쪽 '교실 책상'(2026-12-26): 과목마다 책상 하나(그림 img/home/g<학년>-<과목>.webp), 책상 아래에 수업과 연습·활동·영상."""
     a, b = TINT[g]; W = {1: '#F8CDBE', 2: '#FCE09A', 3: '#CFE6BF', 4: '#BFE1F2', 5: '#D9CCF4', 6: '#BCE3DA'}[g]; cols = ''
@@ -108,8 +120,8 @@ def grade(g, gd, find):
             ext += f'<p class="gr-x"><i>{lab}</i><span>' + ''.join(f'<a href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{t}</a>' for u, _, t in links(c, 'hd-gl')) + '</span></p>'
         cols += f'<section class="gr-c" data-k="{k}"><a class="gr-h" href="{head}">{img(k, SUB[k])}<h2>{SUB[k]}</h2></a><div class="gr-b">{sem}{ext}</div></section>'
     if g < 3:
-        cols += f'<section class="gr-c"><a class="gr-h" href="{more[0][0]}">{img("daily", "")}<h2>날마다</h2></a><div class="gr-b"><p class="gr-x gr-big"><span>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in more) + '</span></p></div></section>'; tail = ''
-    else: tail = '<p class="gr-t"><i>함께 해요</i>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in more if n != '3D 체험관') + '</p>'
+        cols += f'<section class="gr-c"><a class="gr-h" href="{more[0][0]}">{img("daily", "")}<h2>날마다</h2></a><div class="gr-b"><p class="gr-x gr-big"><span>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in more[:1] + [(f'../project/daily/g{g}.html', '일일수학')] + more[1:]) + '</span></p></div></section>'
+    A = also(g); tail = f'<div class="gr-t" style="--k:{len(A)}">' + ''.join(f'<p><i>{k}</i>' + ''.join(f'<a href="{u}">{n}</a>' for n, u in L) + '</p>' for k, L in A) + '</div>'
     two = '<div class="gr-t2" role="group" aria-label="학기 고르기"><button type="button" data-t="1">1학기</button><button type="button" data-t="2">2학기</button></div>' if 'class="gr-m"' in cols else ''
     nav = ''.join(f'<a href="../grade{n}/index.html"' + (' aria-current="page"' if n == g else '') + f' aria-label="{n}학년">{n}</a>' for n in range(1, 7))
     css = (HERE / 'grade.css').read_text(encoding='utf-8')

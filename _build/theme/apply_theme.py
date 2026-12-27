@@ -235,6 +235,8 @@ def gfind(g, gd):
             add(nm, href, sub)
     for href, nm in re.findall(r'<a class="hd-ext hd-wide" href="([^"]+)">.*?<span class="hd-wnm">(.*?)</span>', gd, re.S):
         add(nm, href, '')
+    for k, L in hm.also(g):
+        for nm, u in L: add(nm, u, k)
     for i, nm in play3d(g): add(nm + ' 3D', f'../project/{i}/index.html', '3D 체험관')   # 메뉴에는 '3D 체험관' 한 줄뿐이라 이름은 여기서 찾음(2026-12-26)
     js = json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
     return (f'<div class="hj-gfind"><label class="hj-gfs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
