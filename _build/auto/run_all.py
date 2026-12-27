@@ -122,7 +122,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('음악 감상실 메뉴', ('_build/listen/',), ['common/listen/index.html'], [('.', ['_build/listen/menu.py'])]),
     ('공통 기초연산', '_build/arith/', ['common/arith/[!i]*.html'], [('.', ['_build/arith/build.py'])]),
     ('기초 학습 메뉴·단계 지도', ('_build/basic/', '_build/arith/skills.js', '_build/arith/menu.py'), ['common/index.html', 'common/arith/index.html', 'common/study/index.html', 'project/daily/index.html'], [('.', ['_build/basic/menu.py']), ('.', ['_build/arith/menu.py']), ('.', ['_build/basic/pick.py'])]),
-    ('수학게임 메뉴 판', ('_build/mathmenu/',), ['project/math/index.html'], [('.', ['_build/mathmenu/menu.py'])]),
+    ('수학게임 메뉴 판', ('_build/mathmenu/', '_build/lifemath/', '_build/mathplay/', '_build/estimate/', '_build/quizshow/', '_build/classgraph/'), ['project/math/index.html'], [('.', ['_build/mathmenu/menu.py'])]),
     ('공통 받아쓰기·맞춤법', ('_build/dictation/', '_build/break/', '_build/lvtab/'), ['common/dictation/g*.html', 'grade*/korean/dictation/index.html'], [('.', ['_build/dictation/build.py'])]),
     ('공통 속담·관용어·사자성어', ('_build/words/', '_build/break/', '_build/hanja/fonts/', 'common/words/img/'), ['common/words/proverb.html', 'common/words/idiom.html', 'common/words/saja.html'], [('.', ['_build/words/build.py'])]),
     ('속담·관용어·사자성어 메뉴', ('_build/words/menu.py', '_build/words/build.py', '_build/words/data/'), ['common/words/index.html'], [('.', ['_build/words/menu.py'])]),
