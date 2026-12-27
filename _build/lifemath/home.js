@@ -1,0 +1,17 @@
+(function () {
+  var Q = document.getElementById('lf'), A = LA, R = A.R, C = A.C; Q.insertAdjacentHTML('afterbegin', A.DEF);
+  function roof(c, h) { return '<path d="M-2 ' + (h + 44) + 'H262L240 ' + h + 'H20Z" fill="' + c + '" filter="url(#lS)"/><path d="M-2 ' + (h + 44) + 'H262L260 ' + (h + 38) + 'H0Z" fill="#000" opacity=".16"/>' }
+  function base(c, h) { return R(12, h + 42, 236, 318 - h, c, 0, 'filter="url(#lM)"') }
+  function sign(t, h) { return R(62, h + 56, 136, 42, '#fff', 5) + A.T(130, h + 87, t, 27) }
+  function mini(v, x, y, w, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (r || 0) + ')">' + A.money(v).replace('<svg ', '<svg width="' + w + '" height="' + (v < 1000 ? w : w * .474) + '" ') + '</g>' }
+  var fr = function (x, y, c) { return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="' + c + '"/><path d="M' + x + ' ' + (y - 13) + 'q3 -8 8 -9" stroke="#6b4a2a" stroke-width="3" fill="none"/><ellipse cx="' + (x - 5) + '" cy="' + (y - 5) + '" rx="4" ry="3" fill="#fff" opacity=".6"/>' }, aw = '', i, h;
+  for (i = 0; i < 6; i++) aw += '<path d="M' + (12 + i * 39.33) + ' 196h39.33v26q-19.6 17 -39.33 0Z" fill="' + (i % 2 ? '#fff' : C[0]) + '"/>';
+  var S = {
+    shop: base('#FFF3DC', 92) + roof(C[0], 92) + sign('가게', 92) + R(28, 206, 204, 80, '#F2DFB9') + [0, 1, 2, 3, 4, 5].map(function (k) { return fr(46 + k * 34, 272, [C[0], C[1], C[2]][k % 3]) }).join('') + [0, 1, 2, 3, 4].map(function (k) { return fr(63 + k * 34, 250, ['#DD8A3C', C[0], C[1]][k % 3]) }).join('') + aw + R(20, 284, 220, 76, '#B98755') + R(20, 284, 220, 8, '#DDB382') + '<path d="M75 292v68M130 292v68M185 292v68" stroke="#8E5F35" stroke-width="3"/>',
+    change: base('#E4EEE7', 112) + roof(C[2], 112) + sign('계산대', 112) + R(32, 224, 196, 74, '#BBD6C6') + mini(5000, 44, 236, 92, -7) + mini(1000, 70, 246, 92, 5) + mini(500, 166, 230, 40) + mini(100, 192, 254, 34) + R(20, 296, 220, 64, '#7F9A89') + R(20, 296, 220, 8, '#A9C2B2') + R(146, 268, 62, 30, '#3A4650', 4) + R(152, 273, 50, 14, '#CFE7D6', 2),
+    recipe: base('#FFF2DA', 86) + roof(C[1], 86) + sign('부엌', 86) + R(32, 200, 196, 96, '#CBE5EF') + '<path d="M130 200v96M32 248h196" stroke="#fff" stroke-width="7"/>' + R(20, 294, 220, 66, '#C08F5A') + R(20, 294, 220, 8, '#DDB382') + A.food('cake', 96, 272, .78) + R(184, 232, 38, 62, '#fff', 4) + R(184, 232, 38, 18, C[3], 4) + '<path d="M56 302h148v58h-148Z" fill="#A9763F"/><path d="M130 302v58" stroke="#8E5F35" stroke-width="3"/><circle cx="120" cy="330" r="4" fill="#F3DC9A"/><circle cx="140" cy="330" r="4" fill="#F3DC9A"/>',
+    time: base('#6E5A86', 60) + roof('#4A3C60', 60) + sign('영화관', 60) + R(30, 172, 200, 112, '#FFF6D8', 3) + '<path d="M108 198L160 228L108 258Z" fill="' + C[0] + '"/>' + [0, 1, 2, 3, 4].map(function (k) { return '<path d="M' + (28 + k * 42) + ' 360v-34q0 -14 14 -14h8q14 0 14 14v34Z" fill="' + C[0] + '"/>' }).join(''),
+    allow: base('#4A5E88', 88) + roof('#2E3D62', 88) + sign('내 방', 88) + R(32, 202, 196, 94, '#FFE9A8') + R(74, 242, 72, 46, '#fff', 2) + '<path d="M84 254h52M84 265h52M84 276h32" stroke="#9AA3A8" stroke-width="3.500"/><path d="M196 294v-44l-24 -20" stroke="#26323A" stroke-width="6" fill="none"/><path d="M160 214l28 8l-15 24Z" fill="' + C[0] + '"/>' + R(20, 294, 220, 14, '#B98755') + '<path d="M36 308v52M224 308v52" stroke="#8E5F35" stroke-width="9"/>' + R(92, 318, 76, 42, '#7F93BC', 6)
+  };
+  [].forEach.call(Q.querySelectorAll('[data-g]'), function (a) { a.querySelector('i').innerHTML = '<svg viewBox="-4 54 268 306" aria-hidden="true">' + S[a.dataset.g] + '</svg>' });
+})();
