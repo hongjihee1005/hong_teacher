@@ -5,7 +5,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import men
 import base64
 out = pathlib.Path(sys.argv[1]); C = M.cards(M.OUT.read_text(encoding='utf-8')); G = {n: (c, L) for n, c, L in M.GROUPS}
 img = lambda n: 'data:image/webp;base64,' + base64.b64encode((M.HERE / f'art3d/img/{n}.webp').read_bytes()).decode()
-def nm(k): t = C[k][1]; return M.SHOW.get(t, t)
+SH = {'쌓기나무 건축가': '쌓기나무', '톱니바퀴 시계탑': '톱니 시계탑', '교실 수학 놀이': '교실 놀이', '수학 보드게임': '보드게임', '우리 반 그래프': '반 그래프'}
+def nm(k): t = C[k][1]; return SH.get(t, M.SHOW.get(t, t))
 FF = '<style>@font-face{font-family:T;src:url(data:font/woff2;base64,' + M.font('수학게임출발도착 ' + ''.join(G)) + ')}*{box-sizing:border-box;margin:0}body{width:1620px;height:950px;overflow:hidden;font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif;color:#23262F;letter-spacing:-.04em}b{font-size:18.5px;font-weight:700;white-space:nowrap;text-align:center;display:block}img{display:block}.gr{display:flex;border-radius:12px;overflow:hidden}.gr span{padding:12px 24px;font-weight:700;font-size:19px;border-radius:12px}h1{font:400 66px/1 T}</style>'
 gr = lambda: '<div class="gr">' + ''.join(f'<span class="{"on" if i == 0 else ""}">{t}</span>' for i, t in enumerate(['모든 학년'] + [f'{n}학년' for n in range(1, 7)])) + '</div>'
 def tile(k, x, y, w, h, c, lab=''):
@@ -56,4 +57,47 @@ def three():
             else: q = i % n
             cw = (w - 30) / m; ih = min(ch - 34, 118); b += f'<div style="position:absolute;left:{x+15+q*cw:.0f}px;top:{y+36+r*ch:.0f}px;width:{cw:.0f}px;height:{ch-6:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:{ih:.0f}px;max-width:108%;object-fit:contain"><b>{nm(k)}</b></div>'
     return FF + '<style>body{background:#9AD6EF}.gr{position:absolute;right:56px;top:30px;background:#ffffff80;color:#17486A}.gr .on{background:#17486A;color:#fff}h1{color:#17486A}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{sv}</svg>' + top(60, 26) + gr() + b + dice(1350, 716, 150)
-for n, f in ((1, one), (2, two), (3, three)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
+
+def mix(c, t): return '#%02X%02X%02X' % tuple(round(int(c[i:i+2], 16) * (1 - t) + 255 * t) for i in (1, 3, 5))
+def dk(c, t=.25): return '#%02X%02X%02X' % tuple(round(int(c[i:i+2], 16) * (1 - t)) for i in (1, 3, 5))
+# 4 벌집 타일 판: 여섯 모 타일이 갈래마다 땅 하나
+def four():
+    R = {'수업 화면': [(0, i) for i in range(4)], '혼자 연습': [(0, i) for i in range(4, 8)], '함께 겨루기': [(1, i) for i in range(4)], '생각하고 탐구': [(1, i) for i in range(4, 8)] + [(2, 7)], '읽을거리': [(2, 0), (2, 1)], '3D 모험': [(2, i) for i in range(2, 7)] + [(3, i) for i in range(8)]}
+    W = 181; H = W / .866; x0, y0 = 38, 158; sv = b = ''
+    def hexa(cx, cy, r): return ' '.join(f'{cx + r * math.sin(a * math.pi / 3):.1f},{cy - r * math.cos(a * math.pi / 3):.1f}' for a in range(6))
+    A = [(g, k, x0 + W * (q + .5 + (.5 if r % 2 else 0)), y0 + H / 2 + r * H * .75, i == 0) for g, P in R.items() for i, ((r, q), (k, _)) in enumerate(zip(P, G[g][1]))]
+    sv += ''.join(f'<polygon points="{hexa(x, y + 16, H / 2 + 12)}" fill="#3C86A8" stroke="#3C86A8" stroke-width="16" stroke-linejoin="round"/>' for _, _, x, y, _ in A) + ''.join(f'<polygon points="{hexa(x, y, H / 2 + 9)}" fill="#FFF6DC" stroke="#FFF6DC" stroke-width="16" stroke-linejoin="round"/>' for _, _, x, y, _ in A)
+    for g, k, x, y, f in A:
+        c = G[g][0]; sv += f'<polygon points="{hexa(x, y, H / 2 - 10)}" fill="{mix(c, .62)}" stroke="{mix(c, .62)}" stroke-width="12" stroke-linejoin="round"/>'
+        b += f'<div style="position:absolute;left:{x-W/2:.0f}px;top:{y-H/2:.0f}px;width:{W}px;height:{H:.0f}px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:{16 if f else 6}px"><img src="{M.uri(k)}" style="height:{96 if f else 106}px"><b>{nm(k)}</b></div>' + (f'<div style="position:absolute;left:{x-100:.0f}px;top:{y-H/2+17:.0f}px;width:200px;text-align:center"><span style="background:{dk(c, .1)};color:#fff;font-weight:800;font-size:16.5px;border-radius:7px;padding:3px 11px">{g}</span></div>' if f else '')
+    return FF + '<style>body{background:#8CCBE4}.gr{position:absolute;right:56px;top:30px;background:#ffffff80;color:#17486A}.gr .on{background:#17486A;color:#fff}h1{color:#17486A}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{sv}</svg>' + top(60, 26) + gr() + b + f'<div style="position:absolute;left:345px;top:10px">{""}</div>' + dice(350, 12, 100)
+# 5 둥근 트랙 판: 바깥 한 바퀴 스물, 안쪽 한 바퀴 열둘, 한가운데 제목과 학년
+def five():
+    S = seq(['수업 화면', '혼자 연습', '함께 겨루기', '생각하고 탐구', '읽을거리']) ; T = seq(['3D 모험']); S.append(T.pop(0)); cx, cy = 810, 482
+    def ring(n, a, b, st):
+        P = [(cx + a * math.cos(t), cy + b * math.sin(t)) for t in (i / 3600 * 2 * math.pi + st for i in range(3601))]; L = [0]
+        for p, q in zip(P, P[1:]): L.append(L[-1] + math.dist(p, q))
+        out = []; j = 0
+        for i in range(n):
+            while L[j] < L[-1] * i / n: j += 1
+            out.append(P[j])
+        return out
+    b = sv = ''
+    for (a, h, w) in ((700, 366, 166), (424, 158, 150)): sv += f'<ellipse cx="{cx}" cy="{cy+12}" rx="{a}" ry="{h}" stroke="#C98F2E" stroke-width="{w}" fill="none"/><ellipse cx="{cx}" cy="{cy}" rx="{a}" ry="{h}" stroke="#FFF8E6" stroke-width="{w}" fill="none"/>'
+    for L, P, r in ((S, ring(20, 700, 366, math.radians(-154)), 73), (T, ring(12, 424, 158, math.radians(-165)), 66)):
+        for (k, c, l), (x, y) in zip(L, P):
+            sv += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{mix(c, .72)}"/>'
+            b += f'<div style="position:absolute;left:{x-82:.0f}px;top:{y-r:.0f}px;width:164px;height:{2*r}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:{84 if r > 70 else 78}px"><b style="font-size:{17 if r > 70 else 16}px">{nm(k)}</b></div>' + (f'<div style="position:absolute;left:{x-100:.0f}px;top:{y-r-13:.0f}px;width:200px;text-align:center"><span style="background:{c};color:#fff;font-weight:800;font-size:16px;border-radius:7px;padding:3px 11px">{l}</span></div>' if l else '')
+    mid = '<div style="position:absolute;left:560px;top:424px;width:500px;text-align:center"><h1 style="font-size:64px;color:#7A4A06">수학게임</h1><div style="display:inline-flex;gap:4px;margin-top:10px;font-weight:700;font-size:20px;color:#7A4A06"><span style="background:#7A4A06;color:#fff;border-radius:9px;padding:5px 14px">모두</span>' + ''.join(f'<span style="padding:5px 11px">{n}</span>' for n in range(1, 7)) + '<span style="padding:5px 4px">학년</span></div></div>'
+    return FF + '<style>body{background:#F2BE55}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{sv}</svg>' + b + mid + dice(1400, 26, 112)
+# 6 카드 놀이 판: 갈래마다 손에 쥔 카드처럼 펼침
+def six():
+    b = ''
+    def hand(g, x, y, w, cw, ch):
+        c, L = G[g]; n = len(L); o = ''; st = (w - cw) / max(1, n - 1)
+        for i, (k, _) in enumerate(L):
+            t = (i - (n - 1) / 2) / max(1, (n - 1) / 2); o += f'<div class="c" style="left:{x+i*st:.0f}px;top:{y+abs(t)**2*13:.0f}px;width:{cw}px;height:{ch}px;transform:rotate({t*(3.2 if n < 9 else 2.4):.1f}deg);--c:{c}"><img src="{M.uri(k)}"><b>{nm(k)}</b></div>'
+        return f'<h3 style="position:absolute;left:{x}px;top:{y-44}px;width:{w}px;text-align:center;font-size:22px;color:#fff">{g}</h3>' + o
+    b = hand('수업 화면', 46, 172, 488, 130, 196) + hand('혼자 연습', 566, 172, 488, 130, 196) + hand('함께 겨루기', 1086, 172, 488, 130, 196) + hand('생각하고 탐구', 200, 442, 640, 134, 196) + hand('읽을거리', 920, 442, 280, 134, 196) + hand('3D 모험', 34, 712, 1552, 126, 196)
+    return FF + '<style>body{background:#2E4C8C}.gr{position:absolute;right:46px;top:34px;background:#24407A;color:#DCE5F8}.gr .on{background:#FFD24A;color:#33260A}h1{color:#FFE9B8}.c{position:absolute;border-radius:12px;background:#FFFDF6;border-bottom:9px solid var(--c);box-shadow:0 5px 10px rgba(8,16,44,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.c img{width:94%}.c b{font-size:17px}</style>' + top(48, 28) + gr() + b + dice(1290, 470, 160, 'color:#fff')
+for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
