@@ -1,7 +1,16 @@
 /* 교과 책 만들기 — 배운 낱말로 만드는 작은 책 네 가지와 반 전체가 한 쪽씩 맡는 우리 반 책(cls). 창체 자료실 약속 책(_build/changche/book/book.js)과 같은 틀(쪽마다 mm 단위 SVG 한 장, sheets()가 접는 자리에 놓음).
    글과 그림은 data/*.txt → <학년>.json(build.py) */
 (()=>{
-const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/[\uF100-\uF8FF]/g,frH);
+/* 분수 : 활동지 글의 '3분의 2'(1과 2분의 1, [답]분의 3도)를 글자 하나(\uF100~)로 바꾸어 위아래 분수로 그림. 읽는 소리가 같아 뒤에 오는 조사는 그대로 맞음 */
+const FR=[],frac=t=>typeof t!=='string'?t:t.replace(/(?:(\d+|\[\d+\])[과와] )?(\d+|\[\d+\])분의 (\d+|\[\d+\])/g,(m,w,d,n)=>{const k=(w||'')+'|'+n+'|'+d;let i=FR.findIndex(f=>f.k===k);if(i<0){i=FR.length;FR.push({k,w:w||'',n,d})}return(w&&w[0]==='['?w:'')+String.fromCharCode(0xF100+i)}),fq=t=>t[0]==='[',fd=t=>t.replace(/[[\]]/g,''),frw=f=>f.w[0]==='['?'':f.w,
+FZ=.76,frg=c=>FR[c.charCodeAt(0)-0xF100],frW=f=>{const p=t=>fq(t)?1.5:rw(t,FZ);return Math.max(p(f.n),p(f.d))+.16},
+frH=c=>{const f=frg(c),q=t=>fq(t)?`<u>${fd(t)}</u>`:t;return frw(f)+`<span class="fr"><i>${q(f.n)}</i><i>${q(f.d)}</i></span>`},
+frT=(x,y,s,z,f,a,b,e)=>{const g=/textLength="([\d.]+)"/.exec(e),n=s.split(/[ \u00a0]/).length-1,W=g?+g[1]:tw(s,z),G=g&&n?(W-tw(s,z))/n:0,wd=t=>tw(t,z)+G*(t.split(/[ \u00a0]/).length-1),t1=(X,Y,t,Z,an)=>`<text x="${F(X)}" y="${F(Y)}" font-size="${F(Z)}" font-weight="${b}" fill="${f}" text-anchor="${an}"${an==='start'&&G?` word-spacing="${F(G)}"`:''}>${esc(t)}</text>`;let X=a==='middle'?x-W/2:a==='end'?x-W:x,o='';
+ for(const p of s.split(/([\uF100-\uF8FF])/).filter(Boolean)){const c=p.charCodeAt(0);if(c<0xF100||c>0xF8FF){/^[ \u00a0]/.test(p)&&(X+=(z*LW[' ']/100+G)*p.match(/^[ \u00a0]+/)[0].length);const q=p.replace(/^[ \u00a0]+/,'');if(q)o+=t1(X,y,q.replace(/[ \u00a0]+$/,''),z,'start');X+=wd(q);continue}
+  const r=frg(p),w=frw(r);if(w){o+=t1(X,y,w,z,'start');X+=tw(w,z)}const m=frW(r)*z,B=y-z*.33,bx=Y=>`<rect x="${F(X+m/2-z*.68)}" y="${F(Y)}" width="${F(z*1.36)}" height="${F(z*1.12)}" rx=".5" fill="none" stroke="#5F7388" stroke-width=".28"/>`;
+  o+=`<path d="M${F(X+z*.05)} ${F(B)}h${F(m-z*.1)}" stroke="${f}" stroke-width="${F(z*.065)}"/>`+(fq(r.n)?bx(B-z*1.22):t1(X+m/2,B-z*.13,r.n,z*FZ,'middle'))+(fq(r.d)?bx(B+z*.1):t1(X+m/2,B+z*.67,r.d,z*FZ,'middle'));X+=m}
+ return o};
 const H=CCART.h,F=v=>Math.round(v*100)/100,KEY='hj-subjbook';
 const P={g:3,s:'',id:'',off:{},k:'w',n:{},fill:null,bw:1,shp:'bag',how:1,ttl:''};try{const v=localStorage.getItem(KEY);Object.assign(P,JSON.parse(v||'{}'));const a=+localStorage.getItem('hj-grade');if(!v&&a>=1&&a<=6)P.g=a}catch(e){}P.ttl='';if(!P.v3){P.v3=1;P.k='w'}/* 2026-12-27 세 수준이 처음 값 */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
@@ -24,11 +33,11 @@ const nb=t=>String(t).replace(/\uE001 (?=\uE001)/g,'\uE001\u00a0').replace(/\bI 
 /* 문장 첫 줄 들여쓰기(두 칸 = 한 글자 너비) : 맨 앞에 IN을 붙여 재고, 그릴 때는 떼고 한 글자만큼 오른쪽에서 시작 */
 const IN='\uE002',ind=r=>{r.l=[r.l[0].slice(1),...r.l.slice(1)];return r};
 const wrap=(t,w,z,raw)=>{const o=[''];for(const x of (raw?t:t[0]===IN?IN+nb(t.slice(1)):nb(t)).split(' ')){const k=o.length-1,n=o[k]?o[k]+' '+x:x;if(o[k]&&tw(n,z)>w)o.push(x);else o[k]=n}return o};
-const T=(x,y,t,z,f,a='middle',b=700,e='')=>`<text x="${F(x)}" y="${F(y)}" font-size="${F(z)}" font-weight="${b}" fill="${f}" text-anchor="${a}" ${e}>${esc(t).replace(/\uE001+/g,m=>`(<tspan font-size="${F(z*BXL())}" font-weight="400" font-family="SBBox,'Malgun Gothic',sans-serif" fill="none">${'□'.repeat(m.length)}</tspan>)`)}</text>`;
+const T=(x,y,t,z,f,a='middle',b=700,e='')=>/[\uF100-\uF8FF]/.test(t)?frT(x,y,String(t),z,f,a,b,e):`<text x="${F(x)}" y="${F(y)}" font-size="${F(z)}" font-weight="${b}" fill="${f}" text-anchor="${a}" ${e}>${esc(t).replace(/\uE001+/g,m=>`(<tspan font-size="${F(z*BXL())}" font-weight="400" font-family="SBBox,'Malgun Gothic',sans-serif" fill="none">${'□'.repeat(m.length)}</tspan>)`)}</text>`;
 /* 빈칸 : 낱말 하나를 괄호 하나로 — 글자마다(띄어쓰기도) 자리 표시 \uE001 하나, 한 글자 낱말은 쓸 자리가 있게 둘. T가 '(' 투명한 네모 ')'로 그림. 한 글자 낱말은 처음 나온 곳만, 숫자는 다른 수의 일부가 아닐 때만 */
 /* 고운돋움 글꼴의 실제 글자 너비(글자 크기 100일 때). 한글은 가운뎃소리·받침 있음마다 — 양쪽 정렬이 고르려면 어림값을 쓰지 말 것 */
 const HW=[92,92,90,89,93,93,91,91,87,88,89,89,87,88,90,89,90,96,94,94,90,90,88,87,90,96,94,96,89,88,90,91,88,88,94,96,90,96,88,87,86,87],LW={},RW={"20":"'","23":"i","24":"‘’j","25":"l","27":"I","29":",.","30":"!J","31":": ;°","32":"f","34":"\"","35":"tr","38":"“”","40":"[{]}()²³|","43":"s","44":"-xz","45":"1v·","46":"yc","47":"e","48":"ak","49":"g","50":"/*\\^","51":"dqF","52":"ou?pb","54":"023456789nh","55":"LS","56":"E","58":"PB$","59":"Z","60":"Y`","61":"TRKX","62":"V","64":"A","65":"+=−><×÷_~#","67":"wC","69":"D","70":"N","71":"U","72":"HG","76":"OQ","82":"mM","84":"%","85":"&","90":"@","91":"W"};for(const k in RW)for(const c of RW[k])LW[c]=+k;
-const rw=(s,z)=>{let n=0;for(const c of String(s)){const k=c.charCodeAt(0)-0xac00;n+=k>=0&&k<11172?HW[Math.floor(k%588/28)*2+(k%28?1:0)]:c==='\u00a0'?LW[' ']:LW[c]||92}return n*z/100};
+const rw=(s,z)=>{let n=0;for(const c of String(s)){const k=c.charCodeAt(0)-0xac00;n+=c>='\uF100'&&c<='\uF8FF'?frW(frg(c))*100+rw(frw(frg(c)),100):k>=0&&k<11172?HW[Math.floor(k%588/28)*2+(k%28?1:0)]:c==='\u00a0'?LW[' ']:LW[c]||92}return n*z/100};
 const /* 괄호 안 자리(\uE001 하나)의 너비와 낱말 사이를 벌릴 수 있는 한도 : 빈칸이 길면 줄이 덜 차므로 낱자 대신 낱말 사이를 벌림 빈칸이 있으면 fitJ가 그 너비(BS배)도 줄에 맞춰 고름 */BXL=()=>(en()?.72:1.08)*BS,GAP=()=>en()||fill()===1?1.1:.5,tw=(t,z)=>{const s=String(t),d=s[0]===IN?z:0,q=d?s.slice(1):s,n=(q.match(/\uE001/g)||[]).length;return rw(q.replace(/\uE001+/g,'()'),z)+n*z*BXL()+d},CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const box=w=>'\uE001'.repeat(Math.max(2,w.length)),rx=w=>new RegExp((/^[A-Za-z]/.test(w)?'(?<![A-Za-z])':/^[\d.]/.test(w)?'(?<![\\d.])':w.length<2?'(?<![가-힣])':'')+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/\d$/.test(w)?'(?![\\d.]\\d|\\d)':''),/^[A-Za-z]/.test(w)?'gi':'g');
 const blank=p=>{const o=p.t.replace(rx(p.w),box);return o===p.t?p.t.replace(p.w,box):o},qu=p=>fill()===1?p.u.replace(rx(p.w),/^[A-Za-z]/.test(p.w)?()=>box('five5'):box):p.u;
@@ -175,7 +184,7 @@ PG.cls={
 const GL='#8FA0B2',L_=(x,y,w,n,g)=>en()?Array.from({length:n},(_,i)=>four(x,y+g*i,w,Math.min(3.200,g*.27))).join(''):Array.from({length:n},(_,i)=>ln(x,y+g*i,w,GL)).join('');
 const sx=(x,y,t,z,c=INK,b=700,a='start')=>T(x,y,t,z,c,a,b),kid=()=>P.g<3,RED='#C8362D';
 /* 빈칸이 든 글 : [답] 자리는 밑줄(답 길이에 맞춘 너비). 낱말마다 줄을 바꿈 */
-const gap=(t,x,y,w,z,lh=2.05,show=0)=>{const tk=[];nb(t.replace(/\[[^\]]+\]/g,m=>m.replace(/ /g,'\uE003'))).split(' ').forEach(q=>tk.push(q.split(/(\[[^\]]+\])/).filter(Boolean).map(b=>b.replace(/\uE003/g,' '))));let X=x,Y=y,o='';const sp=z*.3,wd=q=>q[0]==='['?Math.max(z*3.6,(q.length-2)*z*(en()?.8:1.15)+z*1.2):tw(q,z);for(const q of tk){const n=q.reduce((a,b)=>a+wd(b),0);if(X>x&&X+n>x+w){X=x;Y+=z*lh}for(const b of q){const m=wd(b);if(b[0]==='['){o+=ln(X+.3,Y+z*.26,m-.6,'#5F7388')+(show?T(X+m/2,Y,b.slice(1,-1),z,RED):'')}else o+=sx(X,Y,b,z);X+=m}X+=sp}return[o,Y]};
+const bfr=t=>[...t].some(c=>c>='\uF100'&&c<='\uF8FF'&&frg(c).k.split('|').slice(1).some(fq)),gap=(t,x,y,w,z,lh=2.05,show=0)=>{const tk=[];if(bfr(t))lh=Math.max(lh,2.55);nb(t.replace(/\[[^\]]+\]/g,m=>m.replace(/ /g,'\uE003'))).split(' ').forEach(q=>tk.push(q.split(/(\[[^\]]+\])/).filter(Boolean).map(b=>b.replace(/\uE003/g,' '))));let X=x,Y=y,o='';const sp=z*.3,wd=q=>q[0]==='['?(q.length===3&&/[\uF100-\uF8FF]/.test(t)&&/^\d$/.test(q[1])?z*2:Math.max(z*3.6,(q.length-2)*z*(en()?.8:1.15)+z*1.2)):tw(q,z);for(const q of tk){const n=q.reduce((a,b)=>a+wd(b),0);if(X>x&&X+n>x+w){X=x;Y+=z*lh}for(const b of q){const m=wd(b);if(b[0]==='['){o+=ln(X+.3,Y+z*.26,m-.6,'#5F7388')+(show?T(X+m/2,Y,b.slice(1,-1),z,RED):'')}else o+=sx(X,Y,b,z);X+=m}X+=sp}return[o,Y]};
 /* 1·2학년 따라 쓰는 칸 : 흐린 글자 한 줄, 빈 줄 하나 */
 const cell2=(t,x,y,w,h)=>{const a=[...t.replace(/ /g,'')],g=2.4,z=Math.min((h-g)/2,w/Math.max(a.length,4)),n=Math.max(a.length,Math.min(Math.floor(w/z),a.length*Math.max(1,Math.floor(w/z/a.length)))),W=z*n;return[0,1].map(j=>{const Y=y+j*(z+g);let d='';for(let i=1;i<n;i++)d+=`M${F(x+i*z)} ${F(Y)}v${F(z)}`;return R(x,Y,W,z,0,'#fff',`stroke="#8290A3" stroke-width=".35"`)+`<path d="${d}" stroke="#A9B5C3" stroke-width=".25"/>`+(j?'':Array.from({length:n},(_,i)=>T(x+(i+.5)*z,Y+z*.74,a[i%a.length],z*.7,'#B4BECB','middle',400)).join(''))}).join('')};
 /* ① 낱말 책 : 한 쪽에 낱말 하나 */
@@ -390,6 +399,7 @@ let it;document.addEventListener('input',x=>{if(x.target.dataset.tt===undefined)
 /* 주소 : #3 · #3-sci · #3-sci-1-2(학년-과목-학기-단원) */
 const hs=()=>/^#([1-6])(?:-([a-z]+))?/.exec(location.hash);
 async function load(h,o){if(h)P.g=+h[1];if(!D)$('#app').innerHTML='<p class="wait">낱말을 가져오고 있어요</p>';let a;try{const r=await fetch(`${P.g}.json`);if(!r.ok)throw 0;a=await r.json()}catch(x){$('#app').innerHTML='<div class="wait"><p>자료를 받지 못했어요. 인터넷을 확인해 주세요.</p><p><button type="button" class="go" onclick="location.reload()">다시 열기</button></p></div>';D=null;return}
+ for(const u of a.units||a)if(u.s==='math'&&u.c){u.m=(u.m||[]).map(frac);u.c.forEach(c=>{for(const k in c)c[k]=Array.isArray(c[k])?c[k].map(frac):frac(c[k])})}
  D=a;const id=h?location.hash.slice(1):P.id,j=h&&h[2]||P.s;cur=D.find(u=>u.id===id)||D.find(u=>u.s===j)||D[0];P.s=cur.s;P.id=cur.id;pi=first();if(!les().length)cur.l.forEach((_,i)=>delete P.off[key(i)]);save();deal();if(h&&h[2]&&cur.id!==id)o='u';addr();shell();if(o)pick(o)}
 /* 주소만 바뀌었을 때. #3-sci처럼 과목까지만 적힌 주소는 단원을 고르는 그림을 펼쳐 둠 */
 addEventListener('hashchange',()=>{const h=hs();if(h&&(!cur||cur.id!==location.hash.slice(1))){P.ttl='';load(h)}});
