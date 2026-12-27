@@ -104,6 +104,7 @@ def lang():
     L = []; add = lambda i, n, k, d, p, a=1, z=6, w='', **o: L.append(dict(i=i, n=n, k=k, s=k, a=a, z=z, w=w, d=d.replace(' · ', ', '), p=p, **o))
     for g in range(1, 7): add(f'detective-g{g}', f'글 탐정 사무소 {g}학년', '읽기와 쓰기', '글 속 단서 문장을 찾아 사건 풀기', f'project/detective/index.html#g{g}', g, g)
     for g, d in ((3, '의견, 마음, 관찰한 일을 전하는 글'), (4, '제안하는 글, 조사한 것을 알리는 글, 문단으로 소개하는 글'), (5, '주장하는 글, 견주어 설명하는 글, 다녀온 곳의 감상을 쓰는 글'), (6, '반대 의견에도 답하는 논설문, 카드뉴스, 나를 돌아보는 글')): add(f'writing-g{g}', f'글쓰기 공방 {g}학년', '읽기와 쓰기', d, f'project/writing/index.html#g{g}', g, g)
+    for g, d in ((1, '그림을 보고 한 문장 쓰기, 그림일기'), (2, '겪은 일을 쓰는 글, 소개하는 글')): add(f'writing-g{g}', f'글쓰기 첫걸음 {g}학년', '읽기와 쓰기', d, f'project/writing/first.html#g{g}', g, g)
     for i, t in cards('common/dictation').items(): g = int(i[1]); add('dictation-' + i, '받아쓰기·맞춤법 ' + t[0], '받아쓰기·맞춤법', t[1].split(' · ')[0].replace('·', ', '), f'common/dictation/{i}.html', g, g, '35단계')
     for i, t in cards('common/words').items():
         a, z = span(re.search(r'추천 ([\d~]+)학년', (ROOT / f'common/words/{i}.html').read_text('utf-8'))[1]); add('words-' + i, t[0], '속담·관용어·사자성어', t[1].split(' 150개')[0], f'common/words/{i}.html', a, z, '150개')
@@ -175,6 +176,13 @@ def main(kind, out):
         for x in ('mathdict', 'mathpeople'): shutil.copytree(ROOT / 'project' / x / 'img', out / 'project' / x / 'img', ignore=shutil.ignore_patterns('wide.webp', 'tall.webp', *(['t-*'] if x == 'mathdict' else [])))   # 메뉴에만 쓰는 그림은 뺌
         (out / 'common/words/img').mkdir(parents=True, exist_ok=True)
         for n in {n for f in (out / 'project/quizshow').glob('*.html') for n in re.findall(r'"(p\d{3})"', f.read_text('utf-8'))}: shutil.copy(ROOT / f'common/words/img/{n}.webp', out / 'common/words/img')
+    for d in dict(music=('common/music', 'common/listen'), lang=('common/typing',), think=('project/global',)).get(kind, ()): shutil.copytree(ROOT / d / 'img', out / d / 'img', ignore=shutil.ignore_patterns('s', 'c-*', 'books.webp') if kind == 'think' else None)
+    if kind == 'lang':   # 말 그림 450장은 낱낱이 올리면 너무 많아 영역마다 글 파일 하나로 묶음
+        for x in ('proverb', 'idiom', 'saja'):
+            o = out / f'common/words/{x}.html'; s = o.read_text('utf-8'); a = "'<img src=\"img/' + W.area[0] + ('00' + (i + 1)).slice(-3) + '.webp\""; assert s.count(a) == 1 and s.count('img/') == 1, x
+            s = s.replace(a, "'<img src=\"' + WIMG[i] + '\"").replace('</head>', f'<script src="{x}-img.js"></script></head>', 1); o.write_text(s, 'utf-8')
+            F = sorted((ROOT / 'common/words/img').glob(x[0] + '[0-9]*.webp')); assert len(F) == 150, (x, len(F))
+            (out / f'common/words/{x}-img.js').write_text('window.WIMG=' + json.dumps(['data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode() for f in F], indent=0), 'utf-8')
     if kind == 'music':
         for x in ('piano', 'orch'): shutil.copytree(ROOT / 'common/lib' / x, out / 'common/lib' / x, ignore=shutil.ignore_patterns('*.txt'))
     (out / 'common/lib').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib'); shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')
