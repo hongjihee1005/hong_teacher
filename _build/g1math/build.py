@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""1학년 수학 단원 화면 만들기(2026-12-27). python3 -B _build/g1math/build.py [check] → grade1/math/sem1/u1-nine.html, 그 뒤 logo.py
+내용 u<단원>.js · 화면 app.js·app.css · 물건 그림 art3d/(shoot.js → pack.py) · 목소리 say.py. 공통 덮개를 입히지 않는 자체 화면(hj-notheme)."""
+import sys, json, hashlib, subprocess, pathlib, importlib.util as U
+H = pathlib.Path(__file__).resolve().parent; ROOT = H.parents[1]; rd = lambda p: (H / p).read_text(encoding='utf-8')
+sp = U.spec_from_file_location('bk_kit', ROOT / '_build/break/kit.py'); kit = U.module_from_spec(sp); sp.loader.exec_module(kit)
+UN = [('u1', 'sem1', 'u1-nine', '9까지의 수')]
+kit.P.update(snd='<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>', mut='<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')
+def main():
+    for u, sem, slug, name in UN:
+        L = json.loads(subprocess.run(['node', '-e', f"process.stdout.write(JSON.stringify(require('{H}/{u}.js').voice()))"], capture_output=True, text=True, check=True).stdout)
+        V = {t: hashlib.md5(t.encode()).hexdigest()[:10] for t in L}; miss = [t for t, h in V.items() if not (ROOT / f'grade1/math/voice/{h}.mp3').exists()]
+        if miss: print(f'[알림] 녹음이 없는 말 {len(miss)}: {miss[:5]}')
+        if 'check' in sys.argv: continue
+        out = ROOT / f'grade1/math/{sem}/{slug}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; out.parent.mkdir(parents=True, exist_ok=True); i = kit.ic
+        body = (f'<header class="top"><a href="../index.html" id="bk">{i("back")}<span id="hm"></span><span id="up">1학년 수학</span></a><span id="nm"></span><span id="pg"></span><button type="button" id="mu" aria-label="목소리 켜고 끄기"><span class="so">{i("snd")}</span><span class="sx">{i("mut")}</span></button><button type="button" id="fu" aria-label="전체 화면">{i("full")}</button></header>'
+                f'<section class="home"><h1><small>1학년 1학기 수학 1단원</small>{name}</h1><ol id="ls"></ol></section>'
+                f'<main><div class="qr"><button type="button" id="sp" aria-label="다시 듣기">{i("snd")}</button><h2 id="q" aria-live="polite"></h2></div><div id="box"><div id="st"></div></div><button type="button" id="nx" hidden><span>이어서</span>{i("next")}</button></main>')
+        js = f'var VO={json.dumps(V, ensure_ascii=False, separators=(",", ":"))},PIC={rd("pic.json").strip()};\n{rd(u + ".js")}\n{rd("app.js")}'.replace("$('nx').firstChild", "$('nx').firstElementChild")
+        f = kit.font(body + js + kit.FOOT, old)
+        s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 1학년 1학기 수학 · 초등교사 홍지희</title>\n<meta name="description" content="1학년 1학기 수학 1단원 {name}: 물건을 눌러 세고, 읽고, 따라 쓰고, 견주어 보는 수업 여덟 차시.">\n<meta name="hj-notheme" content="1">\n'
+             f'<style>{f}\n{rd("app.css")}</style></head><body data-v="home">\n{body}\n{kit.FOOT}\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
+        if kit.bare(old) != s: out.write_text(s, encoding='utf-8'); print('만듦', out.relative_to(ROOT), len(s) // 1024, 'KB')
+main()
