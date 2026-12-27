@@ -126,3 +126,7 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .hj-hero.hj-hero{position:absolute
 .hm .hm-td p a{white-space:normal;font-weight:600;color:#1B2434}.hm .hm-td .hm-by{font-size:.86em;margin-left:.5em}
 .hm-rm:not(.hm-yd){z-index:1}
 @media(max-width:1179px){.hm-sc{width:min(106vw,860px);translate:0}.hm-rm b{font-size:calc(min(3.3vw,25px) * var(--fs) * var(--bk,1))}}
+/* ===== 큰 화면은 한 폭으로(2026-12-27 선생님: '확대하니 배치가 이상하다') — 윗줄·학교와 목록·오늘의 업무·꼬리말의 양 끝이 한 줄(--W), 그림 높이에 맞춰 함께 넓어지다 멈춤. 하늘만 화면 끝까지 ===== */
+@media(min-width:1780px){:root{--hh:clamp(600px,calc(100vh - 64px),1160px);--W:max(1600px,min(90vw,calc(min(var(--hh),51.7vw) * 1.067 + 880px)));--mg:calc(50vw - var(--W) / 2 + 40px)}html:not(#z1):not(#z2):not(#z3):not(#z4) body main,html:not(#z1):not(#z2):not(#z3):not(#z4) body .hj-top-in{max-width:var(--W)!important}
+.hm{--h:var(--hh);grid-template-columns:auto minmax(0,1fr)}.hm .hm-pic{padding-left:calc(var(--mg) - 12px)}.hm .hm-pk{left:calc(var(--mg) - 12px)}.hm .hm-pan{padding-left:clamp(40px,3.4vw,84px)}}
+@media(min-width:2300px){.hm-o{grid-template-columns:230px 1fr}.hm-o p{font-size:23px}.hm-o .hm-og{max-width:none;padding-right:8px}.hm-og a{font-size:calc(60px * var(--ts))}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body .hm-o h3{font-size:calc(32px * var(--ts))!important}}
