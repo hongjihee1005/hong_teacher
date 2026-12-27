@@ -100,4 +100,58 @@ def six():
         return f'<h3 style="position:absolute;left:{x}px;top:{y-44}px;width:{w}px;text-align:center;font-size:22px;color:#fff">{g}</h3>' + o
     b = hand('수업 화면', 46, 172, 488, 130, 196) + hand('혼자 연습', 566, 172, 488, 130, 196) + hand('함께 겨루기', 1086, 172, 488, 130, 196) + hand('생각하고 탐구', 200, 442, 640, 134, 196) + hand('읽을거리', 920, 442, 280, 134, 196) + hand('3D 모험', 34, 712, 1552, 126, 196)
     return FF + '<style>body{background:#2E4C8C}.gr{position:absolute;right:46px;top:34px;background:#24407A;color:#DCE5F8}.gr .on{background:#FFD24A;color:#33260A}h1{color:#FFE9B8}.c{position:absolute;border-radius:12px;background:#FFFDF6;border-bottom:9px solid var(--c);box-shadow:0 5px 10px rgba(8,16,44,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.c img{width:94%}.c b{font-size:17px}</style>' + top(48, 28) + gr() + b + dice(1290, 470, 160, 'color:#fff')
-for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
+LAY = [['수업 화면'] * 4 + ['혼자 연습'] * 4, ['함께 겨루기'] * 4 + ['생각하고 탐구'] * 4, ['읽을거리'] * 2 + ['3D 모험'] * 5 + ['생각하고 탐구'], ['3D 모험'] * 8]   # 8 × 4에 갈래마다 한 덩어리로
+def cells():
+    n = {}; o = []
+    for r, L in enumerate(LAY):
+        for q, g in enumerate(L): i = n.get(g, 0); n[g] = i + 1; o.append((r, q, g, G[g][1][i][0], i == 0))
+    return o
+# 7 퍼즐 조각 판: 조각 서른둘이 맞물림
+def seven():
+    W, H, x0, y0 = 188, 196, 58, 132; sv = b = ''; rnd = random.Random(7); hs = [[rnd.choice((1, -1)) for _ in range(8)] for _ in range(5)]; vs = [[rnd.choice((1, -1)) for _ in range(9)] for _ in range(4)]
+    def edge(p, q, s):   # p에서 q로, s=볼록한 쪽(진행 방향 왼쪽이 +)
+        (x1, y1), (x2, y2) = p, q; dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; nx, ny = uy, -ux
+        if not s: return f'L{x2} {y2}'
+        P = lambda a, d: f'{x1 + ux * a * L + nx * d * s:.1f} {y1 + uy * a * L + ny * d * s:.1f}'
+        return f'L{P(.42, 0)}C{P(.455, 3)} {P(.45, 7)} {P(.435, 11)}C{P(.39, 27)} {P(.61, 27)} {P(.565, 11)}C{P(.55, 7)} {P(.545, 3)} {P(.58, 0)}L{x2} {y2}'
+    for r, q, g, k, f in cells():
+        x, y = x0 + q * W, y0 + r * H; A, B_, C_, D = (x, y), (x + W, y), (x + W, y + H), (x, y + H); c = G[g][0]
+        d = f'M{x} {y}' + edge(A, B_, hs[r][q] if r else 0) + edge(B_, C_, vs[r][q + 1] if q < 7 else 0) + edge(C_, D, -hs[r + 1][q] if r < 3 else 0) + edge(D, A, -vs[r][q] if q else 0) + 'Z'
+        sv += f'<path d="{d}" fill="{mix(c, .66)}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'
+        b += f'<div style="position:absolute;left:{x}px;top:{y+(24 if r == 0 else 28)}px;width:{W}px;height:{H-46}px;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="{M.uri(k)}" style="height:112px"><b>{nm(k)}</b></div>' + (f'<span style="position:absolute;left:{x+12}px;top:{y+10}px;background:{dk(c, .08)};color:#fff;font-weight:800;font-size:16.5px;border-radius:7px;padding:3px 11px">{g}</span>' if f else '')
+    return FF + '<style>body{background:#EAF1F7}.gr{position:absolute;right:56px;top:34px;background:#fff;color:#2B3A55}.gr .on{background:#2B3A55;color:#fff}h1{color:#2B3A55}</style>' + f'<svg style="position:absolute;inset:0;filter:drop-shadow(0 9px 0 #C3D0DE)" width="1620" height="950">{sv}</svg>' + top(60, 32) + gr() + b + dice(350, 14, 104)
+# 8 기차 판: 갈래마다 화물칸 하나
+def eight():
+    b = sv = ''
+    def car(g, x, y, w, h, rows=1):
+        nonlocal b, sv
+        c, L = G[g]; n = math.ceil(len(L) / rows); cw = (w - 24) / n
+        sv += f'<rect x="{x}" y="{y+h-62}" width="{w}" height="62" rx="12" fill="{c}"/><rect x="{x}" y="{y+h-62}" width="{w}" height="13" rx="6" fill="{dk(c)}"/>' + ''.join(f'<circle cx="{u}" cy="{y+h+8}" r="25" fill="#39424E"/><circle cx="{u}" cy="{y+h+8}" r="10" fill="#C9D2DC"/>' for u in ([x + 60, x + w - 60] if w < 700 else [x + 60, x + w / 2, x + w - 60]))
+        b += f'<div style="position:absolute;left:{x}px;top:{y+h-47}px;width:{w}px;text-align:center;color:#fff;font-weight:800;font-size:23px">{g}</div>'
+        rh = (h - 66) / rows
+        for i, (k, _) in enumerate(L): b += f'<div style="position:absolute;left:{x+12+(i%n)*cw:.0f}px;top:{y+(i//n)*rh:.0f}px;width:{cw:.0f}px;height:{rh:.0f}px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0"><img src="{M.uri(k)}" style="height:{min(rh-26, 112):.0f}px;max-width:104%;object-fit:contain;object-position:50% 100%"><b>{nm(k)}</b></div>'
+    def rail(y): return f'<rect x="0" y="{y}" width="1620" height="9" fill="#7D8794"/>' + ''.join(f'<rect x="{u}" y="{y+9}" width="34" height="11" rx="3" fill="#B58A5B"/>' for u in range(10, 1620, 62))
+    def join(x, y): return f'<rect x="{x}" y="{y}" width="34" height="9" rx="4" fill="#39424E"/>'
+    sv += '<path d="M0 372Q400 300 810 346T1620 330V950H0Z" fill="#BFE3B4"/><path d="M0 660Q500 610 900 650T1620 640V950H0Z" fill="#A9D79E"/>' + rail(391) + rail(655) + rail(919)
+    for x in (518, 1034): sv += join(x, 344)
+    sv += join(236, 608) + join(964, 608) + join(1300, 608)
+    car('수업 화면', 24, 148, 500, 210); car('혼자 연습', 546, 148, 500, 210); car('함께 겨루기', 1068, 148, 528, 210)
+    car('생각하고 탐구', 264, 412, 706, 210); car('읽을거리', 992, 412, 314, 210); car('3D 모험', 24, 676, 1572, 210)
+    loco = f'<div style="position:absolute;left:28px;top:452px;width:214px;height:196px;overflow:visible"><img src="{M.uri("switch")}" style="width:236px;transform:scaleX(-1)"></div>'
+    return FF + '<style>body{background:#CFEAF7}.gr{position:absolute;right:46px;top:30px;background:#ffffff99;color:#24506B}.gr .on{background:#24506B;color:#fff}h1{color:#24506B}</style>' + f'<svg style="position:absolute;inset:0" width="1620" height="950">{sv}</svg>' + top(48, 24) + gr() + b.replace('PLACE', '') + dice(1336, 470, 150)
+# 9 사다리 판: 바둑무늬 칸 위에 사다리와 미끄럼틀
+def nine():
+    W, H, x0, y0 = 189, 198, 54, 128; sv = b = ''
+    for r, q, g, k, f in cells():
+        x, y = x0 + q * W, y0 + r * H; c = G[g][0]; no = r * 8 + (q if r % 2 == 0 else 7 - q) + 1
+        sv += f'<rect x="{x}" y="{y}" width="{W}" height="{H}" fill="{mix(c, .58 if (r + q) % 2 else .78)}"/>'
+        b += f'<div style="position:absolute;left:{x}px;top:{y+18}px;width:{W}px;height:{H-24}px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end"><img src="{M.uri(k)}" style="height:122px"><b>{nm(k)}</b></div>' + (f'<span style="position:absolute;left:{x}px;top:{y}px;background:{dk(c, .08)};color:#fff;font-weight:800;font-size:17px;border-radius:0 0 9px 0;padding:4px 13px">{g}</span>' if f else '') + f'<span style="position:absolute;right:{1620-x-W+10}px;top:{y+5}px;font-weight:800;font-size:20px;color:{dk(c, .2)}">{no}</span>'
+    def ladder(x1, y1, x2, y2):
+        o = ''; L = math.hypot(x2 - x1, y2 - y1); nx, ny = (y2 - y1) / L * 13, -(x2 - x1) / L * 13; n = int(L // 24)
+        for s in (1, -1): o += f'<path d="M{x1+nx*s:.0f} {y1+ny*s:.0f}L{x2+nx*s:.0f} {y2+ny*s:.0f}" stroke="#B9772F" stroke-width="7" stroke-linecap="round"/>'
+        for i in range(1, n): t = i / n; X, Y = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t; o += f'<path d="M{X+nx:.0f} {Y+ny:.0f}L{X-nx:.0f} {Y-ny:.0f}" stroke="#D9A05A" stroke-width="6"/>'
+        return o
+    X = lambda q: x0 + q * W; Y = lambda r: y0 + r * H
+    la = ladder(X(2) + 12, Y(1) + 78, X(2) + 22, Y(0) + 118) + ladder(X(6) + 22, Y(2) + 74, X(6) + 12, Y(1) + 116) + ladder(X(3) + 22, Y(3) + 76, X(3) + 12, Y(2) + 116)
+    return FF + '<style>body{background:#2F7F79}.gr{position:absolute;right:54px;top:34px;background:#256661;color:#DDF0EC}.gr .on{background:#FFD24A;color:#33260A}h1{color:#FFF0C4}</style>' + f'<div style="position:absolute;left:{x0-12}px;top:{y0-12}px;width:{8*W+24}px;height:{4*H+24}px;border-radius:20px;background:#FFF9E8;box-shadow:0 9px 0 #1D5551"></div><svg style="position:absolute;inset:0" width="1620" height="950"><clipPath id="k"><rect x="{x0}" y="{y0}" width="{8*W}" height="{4*H}" rx="10"/></clipPath><g clip-path="url(#k)">{sv}</g></svg>' + top(56, 30) + gr() + b + f'<svg style="position:absolute;inset:0" width="1620" height="950" fill="none">{la}</svg>' + dice(350, 10, 100, 'color:#fff')
+for n, f in ((1, one), (2, two), (3, three), (4, four), (5, five), (6, six), (7, seven), (8, eight), (9, nine)): (out / f'{n}.html').write_text('<!doctype html><meta charset="utf-8">' + f(), encoding='utf-8')
