@@ -93,5 +93,6 @@ $('#dEx').onclick=e=>{const b=e.target.closest('button');if(b){q.value=b.textCon
 out.addEventListener('click',e=>{
   if(e.target.closest('#dMore')){limit+=100;run();return}
   const b=e.target.closest('[data-c]');if(b){q.value=dot(b.dataset.c);run();q.scrollIntoView({block:'center'})}});
+{const p=new URLSearchParams(location.search).get('q');if(p)q.value=p}
 load().then(run).catch(()=>{out.innerHTML='<section class="lt-card"><p class="dz-p" style="margin:0">이 브라우저에서는 자료를 열 수 없어요. 크롬, 엣지, 웨일의 최신 판으로 열어 주세요.</p></section>'});
 })();

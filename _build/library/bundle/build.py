@@ -10,7 +10,7 @@ SITE = dict(
              m='초등 3~6학년 과학 실험 @N@가지를 모은 화면. 자석, 물의 상태 변화, 산과 염기 같은 실험을 3D 실험대에서 한 단계씩 해 보고 기록하거나, 진짜 재료로 만드는 차례를 본다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 온라인 과학 실험실, 가상 실험 모음.',
              f="실험 기록은 이 기기의 브라우저에만 남아요. 인쇄와 파일 저장은 위쪽 '사이트에서 열기'에서 할 수 있어요."),
     math=dict(t='수학 탐구 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#FFDD80,#4A3606', hot='#A1430B,#FFC46B', ph='이름이나 내용 찾기',
-              m='초등 1~6학년 수학 활동 @N@가지를 모은 화면. 마방진과 칠교 같은 퍼즐, 수 모형과 각도기 같은 교구, 사고력 문제, 수학 마술, 어림하기, 장보기, 대칭 그림, 거북이 코딩이 있다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 온라인 수학 교구와 퍼즐 모음.',
+              m='초등 1~6학년 수학 활동 @N@가지를 모은 화면. 마방진과 칠교 같은 퍼즐, 수 모형과 각도기 같은 교구, 사고력 문제, 수학 마술, 어림하기, 장보기, 대칭 그림, 코딩이 있다. 학년과 갈래를 고르거나 이름을 찾아 누르면 바로 열린다. 온라인 수학 교구와 퍼즐 모음.',
               f="기록은 이 기기의 브라우저에만 남아요. 인쇄와 파일 저장은 위쪽 '사이트에서 열기'에서 할 수 있어요."))
 
 SITE['music'] = dict(t='음악 모음', gr=[0, 3, 4, 5, 6], top='#E6D5FF,#34205C', hot='#6A2FB5,#C9A6FF', ph='주제나 작품 이름 찾기',
@@ -79,7 +79,7 @@ def music():
         L.append(dict(i=i, n=t[0], k='음악이론', s='음악이론: ' + g, a=a, z=z, w='', d=t[1], p=f'common/music/{i}.html'))
     h = (ROOT / 'common/listen/index.html').read_text('utf-8')
     for i, t in cards('common/listen').items():
-        k = re.findall(r'<h2>\S+ ([가-힣 ]+?) <small>', h[:h.index(i + '.html')])[-1]; p = t[1].split(' · '); a, z = span(p.pop())
+        k = re.findall(r'<h2[^>]*>\S+ ([가-힣 ]+?) <small>', h[:h.rindex(i + '.html')])[-1]; p = t[1].split(' · '); a, z = span(p.pop())
         L.append(dict(i=i, n=re.sub('[「」]', '', t[0]), k=k, s=k, a=a, z=z, w='', d=', '.join(p), p=f'common/listen/{i}.html'))
     return L
 
@@ -129,7 +129,7 @@ def drill():
         else: add('quiz-' + i, '퀴즈쇼 ' + t[0].replace(' · ', ' '), '교실에서 함께', t[1].split(' (')[0], f'project/quizshow/{i}.html', *span(t[0].split('학년')[0]), '25문제')
     for i, t in cards('project/mathplay').items(): add('mathplay-' + i, t[0], '교실에서 함께', t[1].split(' · ')[0], f'project/mathplay/{i}.html', *span(re.search(r'추천 ([\d~]+)학년', t[1])[1]))
     for i, t in cards('project/classgraph').items(): i == 'sheet' or add('graph-' + i, t[0], '교실에서 함께', t[1], f'project/classgraph/{i}.html', 2 if i == 'survey' else 3, 6)
-    for i, t in cards('project/mathdict').items(): add('mathdict-' + i, '수학 사전 ' + t[0], '그림 수학 사전', t[1].split(' · 낱말 ')[0], f'project/mathdict/{i}.html', w='낱말 ' + t[1].split(' · 낱말 ')[1] if ' · 낱말 ' in t[1] else '')
+    for i, n, d in (('book', '그림 수학 사전 팝업북', '피자 가게, 은행, 캠핑장처럼 장소에서 솟아오르는 낱말 그림 보기'), ('quiz', '수학 낱말 맞히기', '뜻이나 그림을 보고 알맞은 낱말 고르기')): add('mathdict-' + i, n, '그림 수학 사전', d, f'project/mathdict/{i}.html', w='낱말 115개')
     for i, t in cards('project/mathpeople').items(): y, d, h = t[1].split(' · ', 2); add('people-' + i, t[0], '수학자 이야기', d + ' · ' + h, f'project/mathpeople/{i}.html', w=y, u=1)
     return L
 
@@ -169,6 +169,11 @@ def main(kind, out):
         else: print('[알림] 표지 없음:', g['i'])
     if kind == 'math': shutil.copytree(ROOT / 'project/mathtools/media', out / 'project/mathtools/media')
     if kind == 'play': shutil.copytree(ROOT / 'break/board/media', out / 'break/board/media')
+    if kind == 'play': shutil.copytree(ROOT / 'special/baduk/img', out / 'special/baduk/img')
+    if kind == 'drill':   # 쪽 밖에 있는 그림 : 수학 사전의 장소, 수학자의 장소, 퀴즈쇼에 가려진 속담 그림
+        for x in ('mathdict', 'mathpeople'): shutil.copytree(ROOT / 'project' / x / 'img', out / 'project' / x / 'img', ignore=shutil.ignore_patterns('wide.webp', 'tall.webp', *(['t-*'] if x == 'mathdict' else [])))   # 메뉴에만 쓰는 그림은 뺌
+        (out / 'common/words/img').mkdir(parents=True, exist_ok=True)
+        for n in {n for f in (out / 'project/quizshow').glob('*.html') for n in re.findall(r'"(p\d{3})"', f.read_text('utf-8'))}: shutil.copy(ROOT / f'common/words/img/{n}.webp', out / 'common/words/img')
     if kind == 'music':
         for x in ('piano', 'orch'): shutil.copytree(ROOT / 'common/lib' / x, out / 'common/lib' / x, ignore=shutil.ignore_patterns('*.txt'))
     (out / 'common/lib').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib'); shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')

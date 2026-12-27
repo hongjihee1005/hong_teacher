@@ -11,7 +11,9 @@ python3 _build/theme/apply_theme.py && python3 _build/theme/apply_content_theme.
 |---|---|
 | `data_routines.py` | 사고전략 23개 (교사용 안내·학생용 안내·활동지 칸 구성) |
 | `data_more.py` | 탐구 5단계, 교과 10개, 첫 안내 |
-| `build.py` | HTML 틀, 활동지 칸 종류(grid·lines·table·compass·rope·circle·ten·news·bridge·map·zoom·check) |
+| `pages.py` | 2026-12-26부터의 화면(메뉴 선반·교사용·학생 화면·활동지) |
+| `art3d/` | 도구 그림 23장의 입체 원본과 찍기 |
+| `build.py` | 빌드 시작점, 예전 HTML 틀(kids.py가 씀), 활동지 칸 종류(grid·lines·table·compass·rope·circle·ten·news·bridge·map·zoom·check) |
 | `menu.css` `menu.js` `foot.html` `home.html` `tolist.html` `*-css.css` | 기존 페이지에서 복사한 공통 조각 |
 
 만들어지는 페이지

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="hj-notheme" content="1">
+<title>영어 책방 · 같은 이야기를 내 수준으로 읽기</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header class="bar"><a id="hj-home" href="../../index.html">홈</a><a class="tolist" href="../index.html">자료 목록으로</a><button id="bShelf" hidden>책장</button><nav id="path" aria-label="책 읽는 차례" hidden></nav><i></i><button id="bW" hidden>낱말장</button><button id="bGuide">선생님 안내</button><img class="logo" src="{{LOGO}}" alt="초등교사 홍지희 로고"></header>
+<main id="main"></main>
+<div id="pop" role="dialog" aria-label="낱말 뜻" hidden></div>
+<div id="toast" role="status"></div>
+<footer class="ft"><span>만든 사람: 초등교사 홍지희</span><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer>
+<section id="print" aria-hidden="true"></section>
+<dialog id="guide" aria-labelledby="gT">
+  <h2 id="gT" tabindex="-1">선생님 안내</h2>
+  <p>책 스물한 권이 네 분야로 나뉘어 있고, 책마다 같은 이야기를 여섯 수준의 영어로 썼어요. 읽다가 어려우면 한 수준 내리고, 쉬우면 올려 보세요. 읽던 쪽은 그대로예요.</p>
+  <h3>수준</h3>
+  <p>1 낱말, 2 짧은 문장, 3 지난 일을 말하는 문장, 4 까닭과 묘사가 있는 문단, 5 속뜻이 있는 긴 문장, 6 어른이 읽는 수필이에요. 이 여섯 수준은 이 자료에서 정한 것이고, 공인된 영어 등급이나 교과서 단원과 맞춘 것이 아니에요. 한 쪽에 모르는 낱말이 다섯 개를 넘으면 한 수준 내려 보세요.</p>
+  <h3>한 책으로 수업하기(40분)</h3>
+  <table class="pl"><tr><th>5분</th><td>책 열기. 여는 물음에 우리말로 답하고, 먼저 만날 낱말을 눌러 들어요.</td></tr><tr><th>15분</th><td>읽기. 한 번은 그림을 보며 듣고, 한 번은 짝과 번갈아 읽어요. 우리말 뜻은 다 읽은 뒤에 켜요.</td></tr><tr><th>8분</th><td>생각 문제를 풀고, 근거가 된 문장을 찾아 읽어요.</td></tr><tr><th>7분</th><td>그림을 차례대로 놓고 짝에게 이야기를 다시 말해요. 맞고 틀림은 기계가 판단하지 않아요.</td></tr><tr><th>5분</th><td>한두 문장을 쓰고 돌려 읽어요.</td></tr></table>
+  <p>해 보기는 과목 시간에 따로 40분을 잡아 이어 가면 좋아요. 같은 반에서 수준을 다르게 읽어도 그림과 쪽이 같아서 함께 이야기할 수 있어요.</p>
+  <h3>한 학기에 읽을 양</h3>
+  <p>한 학기를 17주쯤으로 보면 일주일에 한 권씩 읽고 몇 권이 남는 양이에요. 책의 차례는 없으니 과목에서 배우는 내용에 맞춰 골라도 돼요. 아이가 누른 낱말은 낱말장에 모이고, 덜 맞힌 낱말부터 책 속 문장으로 다시 나와요.</p>
+  <h3>과목과 이어 쓰기</h3>
+  <p>아래 표는 2022 개정 교육과정 성취기준 가운데 이야기와 가까운 것을 고른 거예요. 교과서 차시와 맞춘 것은 아니에요. 역사와 과학 책은 해 보기 화면에서 사실과 지어낸 것을 나누어 알려 줘요.</p>
+  <table class="pl" id="cur"></table>
+  <h3>따라 읽기와 목소리</h3>
+  <p>‘컴퓨터가 확인’을 고르면 목소리가 인터넷으로 브라우저 회사(크롬은 구글)에 전해져 글자로 바뀌어요. 학교에서 써도 되는지 먼저 확인해 주세요. ‘스스로 확인’은 이 기기 안에서만 녹음해 듣고 곧 지워요. %는 발음 점수가 아니라 알아들은 낱말의 비율이에요.</p>
+  <h3>소리와 글</h3>
+  <p>이야기와 문제는 모두 새로 지었고, 읽어 주는 소리는 AI 목소리예요. 영어 문장은 원어민의 감수를 받지 않았어요.</p>
+  <h3>기록</h3>
+  <p>읽은 곳, 모은 낱말, 쓴 글은 이 기기에만 남아요.</p>
+  <div class="foot"><button class="lt" id="bReset">기록 지우기</button><button class="go" id="bGC">닫기</button></div>
+</dialog>
+<script>{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

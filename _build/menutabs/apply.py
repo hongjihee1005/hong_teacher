@@ -6,15 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BLK = (Path(__file__).parent / 'block.html').read_text(encoding='utf-8')
 PAGES = {
-    'project/math/index.html': dict(fav=['../mathgame/index.html', '../daily/index.html', '../mathtools/index.html', '../escape/index.html', '../creative/index.html', '../mine/index.html'],
-                                    key='hj-mathgame-tab', ph='분수, 시계, 방탈출', path=r'\/project\/math\/'),
     'project/index.html': dict(fav=['math/index.html', 'changche/index.html', 'goldenbell/index.html'],
                                key='hj-eduprog-tab', ph='체스, 독서, 안전', path=r'\/project\/(index\.html)?$'),
-    'common/index.html': dict(fav=['study/index.html', '../project/daily/index.html', 'arith/index.html', 'dictation/index.html', 'hanja/index.html', 'steps/index.html'],
-                              key='hj-basic-tab', ph='한자, 받아쓰기, 음악', path=r'\/common\/(index\.html)?$'),
     'tools/index.html': dict(fav=['../lesson-tools/capture.html', '../pdf/index.html', '../sign/index.html', '../label/index.html', '../cert/index.html', '../class/index.html'], key='hj-tools-tab', ph='PDF, 서명, 상장', path=r'\/tools\/(index\.html)?$'),
-    'work/menu/index.html': dict(fav=[], key='hj-work-tab', ph='예산, 감염병, 반편성', path=r'\/work\/menu\/(index\.html)?$'),
-    'break/index.html': dict(fav=[], key='hj-break-tab', ph='미로, 오목, 스도쿠', path=r'\/break\/(index\.html)?$'),
 }
 def main():
     for f, c in PAGES.items():

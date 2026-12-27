@@ -29,7 +29,7 @@ const card=(x,y,w,h,r=5)=>(P.bw?'':R(x+.6,y+1.4,w,h,r,K.D,'opacity=".16"'))+R(x,
 const num=(x,y,r,n)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K.no}" ${P.bw?'stroke="#111" stroke-width=".7"':`stroke="#fff" stroke-width="${r*.14}"`}/><text x="${x}" y="${y+r*.42}" font-size="${r*1.2}" font-weight="700" text-anchor="middle" fill="${K.nt}">${n}</text>`;
 /* ---- 그림 : 색칠용은 색이 달라지는 곳만 선으로 ---- */
 let pid=0,jobs=[];const RAW=new Map();
-const raw=a=>{const k=CCART.look+'|'+a;if(!RAW.has(k))RAW.set(k,CCART.svg(a,{}).replace(/^<svg[^>]*>|<\/svg>$/g,''));return RAW.get(k)};
+const raw=a=>{const k=(P.bw?'f':'')+CCART.look+'|'+a;CCART.flat=P.bw?1:0;if(!RAW.has(k))RAW.set(k,CCART.svg(a,{}).replace(/^<svg[^>]*>|<\/svg>$/g,''));return RAW.get(k)};
 const LINE=new Map();
 function pic(a,x,y,w,o={}){if(!a)return'';const h=w*9/16,id='pc'+(++pid),r=o.r===undefined?3.5:o.r;let inner;
  if(P.bw){const k=CCART.look+'|'+a,l=LINE.get(k);if(!l)jobs.push([k,raw(a)]);inner=l?`<image href="${l.u}" x="0" y="0" width="480" height="270"/><g fill="#111">${l.t}</g>`:''}else inner=raw(a);

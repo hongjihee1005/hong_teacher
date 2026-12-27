@@ -25,7 +25,7 @@
   /* 판 화면(board.js·play.js)은 이 글 뒤의 공통 틀이 만들므로, 판 SVG가 생기면 시작 */
   function start() {
     svg = host.querySelector('.bd-svg'); if (!svg) return false;
-    wrap = svg.parentNode; cv = document.createElement('canvas'); cv.className = 'b3-cv'; cv.dataset.hjm = GAME === 'connect4' ? 'tr:5.5%:4' : 'tr:4%:2'; /* 로고는 판 바깥 귀퉁이에 작게(놓는 자리를 가리지 않게) */ cv.setAttribute('aria-hidden', 'true');
+    wrap = svg.parentNode; cv = document.createElement('canvas'); cv.className = 'b3-cv'; cv.dataset.hjm = GAME === 'connect4' ? 'tr:5.5%:4' : GAME === 'janggi' ? 'tr:3%:1' : 'tr:4%:2'; /* 로고는 판 바깥 귀퉁이에 작게(놓는 자리를 가리지 않게) */ cv.setAttribute('aria-hidden', 'true');
     go(); return true;
   }
   setTimeout(function () { if (start()) return; var mo = new MutationObserver(function () { if (start()) mo.disconnect() }); mo.observe(host, { childList: true, subtree: true }) }, 0);

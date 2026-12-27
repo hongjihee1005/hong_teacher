@@ -1,0 +1,31 @@
+/* 인쇄물(A4) 모양 — 화면의 종이 그림도 같은 모양을 줄여서 보여 줌 */
+.cp-pg{--ink:#111;--soft:#555;--paper:#fff;--acc:#3F8F6B;--body:sans-serif;--display:sans-serif}
+.cp-pg{display:flex;flex-direction:column;color:#111;font-size:11pt;line-height:1.5}
+.cp-hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2pt solid #000;padding-bottom:2mm;margin-bottom:4mm}.cp-hd b{font-size:16pt}.cp-hd span{font-size:10pt}
+.cp-ft{margin:auto 0 0;padding-top:2mm;text-align:right;font-size:8.5pt;color:#666}
+.pr-rule{font-size:10.5pt;margin:3mm 0 0;line-height:1.55}
+.bg-pg{gap:6mm}.bg-one{border:1.5pt solid #000;border-radius:3mm;padding:4mm 5mm}.bg-top{display:flex;justify-content:space-between;margin-bottom:3mm;font-size:12pt}
+.bg-grid{display:grid;grid-template-columns:repeat(var(--n),1fr);border:2pt solid #000;width:min(100mm,100%);margin:0 auto}
+.bg-grid span{aspect-ratio:1;display:grid;place-items:center;border:1pt solid #000;font-size:22pt;font-weight:700}
+.bg-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.bg-list span{border:1px dashed #888;padding:2.5mm;font-size:13pt;text-align:center}.bg-list small{color:#999;font-size:8pt}
+.rc-board{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,30mm);gap:2mm}
+.rc-sq{border:1.5pt solid #000;border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16pt}.rc-sq small{font-size:9pt;text-align:center}
+.rc-sp{background:#FCE3C7;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc-st,.rc-end{background:#CFE8D6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc-rule{font-size:11pt;margin-top:4mm;line-height:1.6}
+.pr-cards{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:38mm;gap:0}
+.pr-card{border:1px dashed #666;display:grid;place-items:center;text-align:center;font-size:20pt;font-weight:700;padding:2mm;overflow:hidden}
+.pr-b{background:#F3F6FD;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-clk{width:30mm;height:30mm}.pr-face{fill:#fff;stroke:#000;stroke-width:2}.pr-bar{width:36mm}.pr-dots{font-size:14pt;letter-spacing:1px;line-height:1.3;max-width:30mm;word-break:break-all}
+.dm-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.dm-d{display:grid;grid-template-columns:1fr 1fr;height:36mm;border:1.5pt solid #000;border-radius:3mm;overflow:hidden}
+.dm-h{display:grid;place-items:center;padding:1mm}.dm-h+.dm-h{border-left:1.5pt dashed #000}.dm-h .fd-svg{height:30mm;width:auto}.dm-txt{font-size:17pt}
+.fw-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:37mm}.fw-card{border:1px dashed #666;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm}.fw-card .fw-f{font-size:32pt;font-weight:700}.fw-bar{width:34mm}
+.fd-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.85em;margin:0 1px}.fd-fr i{font-style:normal}.fd-fr i:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.bn-one{display:flex;align-items:center;gap:5mm;margin:0 0 6mm}.bn-r{font-size:11pt;width:10mm}.bn-tbl{border-collapse:collapse}.bn-tbl th{font-size:10pt;font-weight:400;padding:1mm}.bn-tbl td{width:22mm;height:22mm;border:1.5pt solid #000}.bn-read{font-size:11pt}
+.ar-grid{display:grid;border-top:1.5pt solid #000;border-left:1.5pt solid #000;margin:0 auto}.ar-grid i{border-right:.6pt solid #777;border-bottom:.6pt solid #777}
+.ar-rec{width:100%;border-collapse:collapse;margin-top:4mm}.ar-rec th,.ar-rec td{border:1pt solid #000;height:12mm;text-align:center;font-size:11pt}.ar-rec td:first-child{width:14mm}
+.ar-think{margin-top:5mm;border:1pt dashed #888;border-radius:2mm;padding:3mm;font-size:11pt;min-height:30mm}
+
+.cp-pg svg text{font-family:BK,sans-serif;font-weight:700;letter-spacing:0}
+#cpSheet{display:none}
+@page{size:A4;margin:12mm}
+@media print{html.cp-printing,html.cp-printing body{height:auto!important;min-height:0!important;overflow:visible!important;display:block!important;background:#fff!important}html.cp-printing body>*:not(#cpSheet){display:none!important}html.cp-printing #cpSheet{display:block;font-family:BK,sans-serif}#cpSheet .cp-pg{min-height:262mm;break-after:page;break-inside:avoid}#cpSheet .cp-pg:last-child{break-after:auto}#cpSheet .bg-pg{justify-content:space-around}}

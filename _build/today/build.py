@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """오늘의 교실 산책: today/index.html을 만들고, 첫 화면(index.html)의 '오늘의 한 줄' 띠를 넣습니다.
+화면(2026-12-27): 그날의 명화가 실제 그림으로 크게 걸리고, 벽 빛깔은 그 그림에서 뽑음. 모양 today.css, 그림 today/img/(출처 pics.json).
     python3 _build/today/build.py      (그다음 python3 _build/theme/apply_theme.py)"""
-import pathlib, re
+import json, pathlib, re, sys
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[1]
 DATA = (H/'data.js').read_text(encoding='utf-8')
 ref = (R/'grade1/korean/sem1.html').read_text(encoding='utf-8')
@@ -16,18 +17,25 @@ var now=new Date(),DAYS=['일','월','화','수','목','금','토'];
 $('#tdDate').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일 '+DAYS[now.getDay()]+'요일';
 var S={event:0,quote:0,art:0,music:0,book:0};
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function draw(k){var el=document.querySelector('[data-k="'+k+'"] .td-body'),h='';
+function out(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'}
+function draw(k){var el=document.querySelector('[data-k="'+k+'"] .td-body'),h='',o;
  if(k==='event'){var r=tdEvent(S.event),e=r.e,m=+e.d.slice(0,2),d=+e.d.slice(3);
-  h='<div class="td-when">'+(S.event?'다른 날':(r.today?'오늘':'곧 다가오는 날'))+' · '+m+'월 '+d+'일'+(e.y?' ('+e.y+'년)':'')+'</div>'+
-   '<div class="td-head"><span class="td-ico">'+e.i+'</span><b class="td-t">'+esc(e.t)+'</b></div><p class="td-s">'+esc(e.s)+'</p>'+
-   '<a class="td-link" href="https://ko.wikipedia.org/wiki/'+m+'%EC%9B%94_'+d+'%EC%9D%BC" target="_blank" rel="noopener">위키백과에서 '+m+'월 '+d+'일의 역사 더 보기 ↗</a>'}
- else if(k==='quote'){var q=tdPick('quote',S.quote);h='<blockquote class="td-q">“'+esc(q.t)+'”</blockquote><div class="td-w">— '+esc(q.w)+'</div>'+(q.x?'<dl class="td-why"><div><dt>이럴 때</dt><dd>'+esc(q.x)+'</dd></div></dl>':'')}
- else{var o=tdPick(k,S[k]),meta=o.a+(o.y?' · '+o.y:'');var clean=o.t.replace(/[「」\']/g,'');var link=k==='music'?Y+encodeURIComponent(o.a+' '+clean):k==='art'?G+encodeURIComponent(clean+' '+o.a):W+encodeURIComponent(clean+' 책');
-  h='<div class="td-head"><span class="td-ico">'+o.i+'</span><span><b class="td-t">'+esc(o.t)+'</b><span class="td-meta">'+esc(meta)+'</span></span></div><p class="td-s">'+esc(o.s)+'</p>'+(o.r?'<dl class="td-why"><div><dt>추천 까닭</dt><dd>'+esc(o.r)+'</dd></div><div><dt>추천 학년</dt><dd>'+esc(o.g)+'</dd></div><div><dt>이럴 때</dt><dd>'+esc(o.w)+'</dd></div></dl>':'')+
-   '<a class="td-link" href="'+link+'" target="_blank" rel="noopener">'+(k==='music'?'유튜브에서 들어 보기 ↗':k==='art'?'구글 아트 앤 컬처에서 보기 ↗':'책 더 알아보기 ↗')+'</a>'}
- el.innerHTML=h}
+  h='<p class="td-day"><b>'+m+'월 '+d+'일</b><span>'+(S.event?'다른 날':(r.today?'바로 오늘':'곧 다가오는 날'))+(e.y?', '+e.y+'년':'')+'</span></p><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.s)+'</p><p class="td-ln">'+
+   out('https://ko.wikipedia.org/wiki/'+m+'%EC%9B%94_'+d+'%EC%9D%BC',m+'월 '+d+'일의 역사 더 보기')+'</p></div>'}
+ else if(k==='quote'){o=tdPick('quote',S.quote);h='<blockquote>'+esc(o.t).replace(/%/g,'%\u2060')+'</blockquote><p class="td-by">'+esc(o.w)+'</p>'}
+ else if(k==='art'){o=tdPick('art',S.art);var w=AR[o.k],im=$('#tdImg');im.width=w[0];im.height=w[1];im.src='img/'+o.k+'.webp';im.alt=o.t+', '+o.a+'의 그림';
+  $('#tdWall').style.cssText='--w:'+w[2]+';--r:'+(w[0]/w[1]).toFixed(3);
+  h='<h2>'+esc(o.t)+'</h2><p class="td-by">'+esc(o.a)+', '+esc(o.y)+'</p><p class="td-ask">'+esc(o.q)+'</p><p>'+esc(o.s)+'</p>'}
+ else{o=tdPick(k,S[k]);var c=CV[o.t],clean=o.t.replace(/[「」\']/g,'');
+  h='<span class="td-cv '+k+'" style="background:'+c[0]+';color:'+c[1]+'">'+c[2]+'</span><div><h3>'+esc(o.t)+'</h3><p class="td-by">'+esc(o.a)+'</p><p>'+esc(o.s)+'</p><p class="td-ln">'+
+   (k==='music'?out(Y+encodeURIComponent(o.a+' '+clean),'유튜브에서 들어 보기'):out(W+encodeURIComponent(clean+' 책'),'책 더 알아보기'))+'</p></div>'}
+ el.innerHTML=h;tip()}
+function tip(){$('#tdTip').innerHTML=[['art','명화'],['quote','명언'],['music','명곡'],['book','책']].map(function(x){var o=tdPick(x[0],S[x[0]]);
+ return '<tr><th scope="row">'+x[1]+'</th><td>'+esc(o.t)+'</td><td>'+esc(o.r||'')+'</td><td>'+esc(o.g||'')+'</td><td>'+esc(o.w&&x[0]!=='quote'?o.w:o.x||'')+'</td></tr>'}).join('')}
 Object.keys(S).forEach(draw);
-document.querySelectorAll('.td-next').forEach(function(b){b.addEventListener('click',function(){var k=b.closest('[data-k]').dataset.k;S[k]++;draw(k)})});
+document.querySelectorAll('.td-next').forEach(function(b){b.addEventListener('click',function(){var k=b.closest('[data-k]').dataset.k;S[k]+=+(b.dataset.d||1);draw(k)})});
+/* 그림 크게 보기: 화면 가득, 누르거나 Esc로 닫힘 */
+var Z=$('#tdZoom');$('#tdBig').onclick=$('#tdImg').onclick=function(){var i=$('#tdImg');Z.querySelector('img').src=i.src;Z.querySelector('img').alt=i.alt;Z.showModal()};Z.onclick=function(){Z.close()};
 var DOC=false;
 function L(n,h){if(DOC){var r='';for(var j=0;j<n;j++)r+='<tr><td height="'+Math.round((h||14)*3.78)+'" style="height:'+(h||14)+'mm;border-bottom:1px solid #777">&nbsp;</td></tr>';return '<table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">'+r+'</table>'}var o='';for(var i=0;i<n;i++)o+='<div class="ws-line" style="height:'+(h||14)+'mm"></div>';return o}
 function box(h,t){return DOC?'<table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin-top:8px"><tr><td height="'+Math.round(h*3.78)+'" style="height:'+h+'mm;border:1px dashed #888;vertical-align:top">&nbsp;</td></tr></table>':'<div class="ws-box" style="height:'+h+'mm">'+(t?'<span>'+t+'</span>':'')+'</div>'}
@@ -73,31 +81,33 @@ window.addEventListener('afterprint',function(){document.body.classList.remove('
 document.querySelectorAll('.td-print').forEach(function(b){b.addEventListener('click',function(){sheet(b.closest('[data-k]').dataset.k)})});
 })();'''
 
-CARDS = [('event','📅','오늘의 사건','역사 속 오늘, 무슨 일이 있었을까요?'),
-         ('quote','💬','오늘의 명언','마음에 새겨 둘 한 줄'),
-         ('art','🖼️','오늘의 명화','함께 감상해 볼 그림'),
-         ('music','🎵','오늘의 명곡','함께 들어 볼 음악'),
-         ('book','📚','오늘의 책','함께 읽어 볼 책')]
-cards = '\n'.join(f'<section class="card td-card" id="{k}" data-k="{k}"><div class="td-top"><span class="tag">{i} {t}</span>'
-                  f'<span class="td-btns"><button class="td-more td-print" type="button" aria-label="{t} 활동지 인쇄">🖨️ 인쇄</button><button class="td-more td-next" type="button" aria-label="{t} 다른 것 보기">↻ 다른 것</button></span></div>'
-                  f'<p class="td-hint">{h}</p><div class="td-body"><noscript>자바스크립트를 켜면 보여요.</noscript></div></section>' for k,i,t,h in CARDS)
-page = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+sys.path.insert(0, str(H.parents[0]/'reading')); import covers as C
+# 책과 음악의 표지 자리 그림(추천도서 그림 사전). 자료를 더하면 여기에도 한 줄 — 없으면 멈춤. 실제 표지를 흉내 내지 말 것
+CV = {'강아지똥':('dandelion','연두'),'마당을 나온 암탉':('egg','겨자'),'어린 왕자':('planet','하늘'),'샬롯의 거미줄':('web','보라'),'만복이네 떡집':('ricecake','분홍'),'가방 들어주는 아이':('backpack','청록'),'아낌없이 주는 나무':('tree','숲'),'책 먹는 여우':('books','벽돌'),'화요일의 두꺼비':('clock','연두'),'멋진 여우 씨':('burrow','살구'),'행복한 왕자':('bird','남색'),'엄마 까투리':('forest','벽돌'),
+ '교향곡 제5번 「운명」':('staff','남색'),"「사계」 중 '봄'":('flowers','연두'),'「작은 별」 변주곡':('star','하늘'),'아이네 클라이네 나흐트무지크':('moon','보라'),'「동물의 사육제」':('cello','겨자'),'「호두까기 인형」':('snow','하늘'),'「달빛」':('piano','남색'),'G선상의 아리아':('cello','벽돌'),"「페르 귄트」 중 '아침의 기분'":('mountain','살구'),'「피터와 늑대」':('flute','숲'),'「송어」':('fish','청록'),'「왕벌의 비행」':('note','겨자'),'아리랑':('janggu','벽돌'),'종묘제례악':('drum','먹')}
+C.BOOK.update(CV); q = lambda k: re.findall(r"\{t:'((?:[^'\\]|\\.)*)'", re.search(rf'\n{k}:\[(.*?)\n\]', DATA, re.S)[1])
+need = [t.replace("\\'", "'") for t in q('music') + q('book')]; miss = [t for t in need if t not in CV]
+if miss: raise SystemExit(f'그림을 정하지 않은 음악이나 책: {miss}')
+cv = {t: [C.colors(t)[0], '#fff' if sum(int(C.colors(t)[0][i:i+2], 16) * w for i, w in ((1, .3), (3, .59), (5, .11))) < 150 else '#1B2433', C.cover(t)] for t in need}
+pic = json.loads((H/'pics.json').read_text(encoding='utf-8')); keys = re.findall(r",k:'(\w+)'", DATA)
+if [k for k in keys if k not in pic or not (R/f'today/img/{k}.webp').exists()] or len(keys) != len(q('art')): raise SystemExit('명화마다 k와 pics.json, today/img 그림이 있어야 해요')
+row = lambda k, t: f'<section class="td-it" id="{k}" data-k="{k}"><header><h2>{t}</h2><button class="td-print" type="button" aria-label="{t} 활동지 인쇄">활동지</button><button class="td-next" type="button" aria-label="{t} 다른 것 보기">다른 것</button></header><div class="td-body"></div></section>'
+src = ''.join(f'<li>{v["n"]}: <a href="https://commons.wikimedia.org/wiki/{v["f"]}" target="_blank" rel="noopener">위키미디어 공용</a></li>' for v in pic.values())
+page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 교실 산책 · 초등교사 홍지희</title>
-<style>/* 도구 화면 글자 단계(2026-12-25) */@media screen{{html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(.td-t,.td-q){{font-size:clamp(19px,1.75vw,22px)!important}}html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(.td-s,.tag){{font-size:16px!important}}html:not(#a):not(#b):not(#c):not(#d):not(#e) body :is(.td-link,.td-w,.td-hint,.td-when,.td-note,.td-card dd,.td-card dt){{font-size:15px!important}}}}
-:root{{--bg:#FFFCF8;--paper:#fff;--ink:#2A221C;--soft:#5C5047;--line:#F0E5D9;--acc:#EE9566;box-sizing:border-box}}
-*,*::before,*::after{{box-sizing:inherit}}body{{margin:0}}main{{max-width:1120px;margin:0 auto}}
-.grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}.card{{display:flex;flex-direction:column}}
-@media (max-width:760px){{.grid{{grid-template-columns:1fr}}}}</style>{FCSS}{CCSS}</head><body><main>
+<style>{(H/'today.css').read_text(encoding='utf-8')}</style>{FCSS}{CCSS}</head><body><main class="td">
 <nav class="crumb"><a class="back" href="../index.html">🏠 초등교사 홍지희</a></nav>
-<h1>🌟 오늘의 교실 산책</h1>
-<p class="sub"><b id="tdDate"></b> · 날마다 새로운 이야기, 그림, 음악, 책이 찾아와요. <b>↻ 다른 것</b>을 누르면 다른 것도 볼 수 있어요.</p>
-<div class="grid td-grid">
-{cards}
+<h1>오늘의 교실 산책</h1>
+<div id="tdWall" class="td-wall">
+<section class="td-art" id="art" data-k="art" aria-label="오늘의 명화"><img id="tdImg" alt=""><div class="td-cap"><div class="td-body"></div><p class="td-act"><button type="button" class="go" id="tdBig">크게 보기</button><button type="button" class="td-next" data-d="-1">앞 그림</button><button type="button" class="td-next">뒤 그림</button><button type="button" class="td-print">활동지</button></p></div></section>
+<div class="td-side"><p class="td-date" id="tdDate"></p>{row('quote', '오늘의 말')}{row('event', '역사 속 오늘')}{row('music', '오늘의 음악')}{row('book', '오늘의 책')}</div>
 </div>
-<p class="td-note">ℹ️ 추천 까닭·학년·어울리는 때는 작품의 특징을 보고 수업에 쓰기 좋게 정리한 <b>참고 의견</b>이에요. 교과서 수록이나 공식 권장 목록을 뜻하지는 않아요. 학급 상황에 맞게 골라 쓰세요.</p>
+<details class="td-tips"><summary>선생님께: 고른 까닭과 어울리는 때</summary><div class="td-tw"><table><thead><tr><th></th><th>오늘 고른 것</th><th>고른 까닭</th><th>추천 학년</th><th>이럴 때</th></tr></thead><tbody id="tdTip"></tbody></table></div><p>고른 까닭과 학년은 수업에 쓰기 좋게 정리한 참고 의견이에요. 교과서 수록이나 공식 권장 목록을 뜻하지 않아요.</p>
+<details><summary>그림 출처</summary><p>모두 저작권 보호 기간이 끝난 작품이에요.</p><ul>{src}</ul></details></details>
+<dialog id="tdZoom" aria-label="그림 크게 보기"><img alt=""><button type="button">닫기</button></dialog>
 {FOOT}
-</main><div id="ws" aria-hidden="true"></div><script>{DATA}{PAGE_JS}</script></body></html>'''
+</main><div id="ws" aria-hidden="true"></div><script>{DATA}var AR={json.dumps({k: v['s'] for k, v in pic.items()})},CV={json.dumps(cv, ensure_ascii=False, separators=(',', ':'))};{PAGE_JS}</script></body></html>"""
 (R/'today').mkdir(exist_ok=True); (R/'today/index.html').write_text(page, encoding='utf-8')
 
 # 첫 화면 띠

@@ -1,0 +1,8 @@
+// 그림판 물건 찍기(그다음 pack.py로 webp): THREE=_build/mark3d/three.r159.min.js FONT=_build/play3d/fonts/su-h.woff2 node _build/mathgame/art3d/shoot.js <폴더> [이름…]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const [, , out, ...only] = process.argv; fs.mkdirSync(out, { recursive: true });
+(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const base = fs.readFileSync(path.join(__dirname, '../../basic/art3d/scene.html'), 'utf8'), objs = fs.readFileSync(path.join(__dirname, 'objs.js'), 'utf8'), a = base.indexOf('const G={'), z = base.indexOf('shot=async');
+  const h = (base.slice(0, a) + objs + base.slice(z)).replace('FONTDATA', 'data:font/woff2;base64,' + fs.readFileSync(process.env.FONT).toString('base64')).replace('<script src="three.js"></script>', () => '<script>' + fs.readFileSync(process.env.THREE, 'utf8') + '</script>'); fs.writeFileSync(out + '/s.html', h);
+  const L = only.length ? only : [...objs.matchAll(/^'([a-z0-9]+)'\(\)\{const /gm)].map(m => m[1]), bad = [];
+  const run = async () => { for (let k; k = L.shift();) { const p = await b.newPage({ viewport: { width: 1200, height: 1000 } }); p.on('pageerror', e => bad.push(k + ' ' + e.message)); await p.goto('file://' + path.resolve(out) + '/s.html'); try { const u = await p.evaluate(k => shot(k, ''), k); fs.writeFileSync(`${out}/${k}.png`, Buffer.from(u.split(',')[1], 'base64')) } catch (e) { bad.push(k + ' ' + e.message.slice(0, 200)) } await p.close(); } };
+  await Promise.all([run(), run(), run(), run()]); await b.close(); console.log(bad.length ? bad.join('\n') : '모두 찍음'); })();

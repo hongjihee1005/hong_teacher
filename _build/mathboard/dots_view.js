@@ -1,32 +1,20 @@
-/* 점 잇기 상자 그리기·누르기 (window.VIEW) */
+/* 울타리 목장 그리기 (window.VIEW). 말뚝 사이를 누르면 울타리, 네 번째 울타리를 친 사람의 양이 들어옴 */
 window.VIEW = (function () {
-  var Z = 480, M = 40, seen = null;
-  function L(N) { return (Z - M * 2) / N }
-  function seg(st, E, i) { var N = st.N, g = E.geo(N), s = L(N); if (i < g.H) { var r = (i / N) | 0, c = i % N; return [M + c * s, M + r * s, M + (c + 1) * s, M + r * s] } var j = i - g.H, r2 = (j / (N + 1)) | 0, c2 = j % (N + 1); return [M + c2 * s, M + r2 * s, M + c2 * s, M + (r2 + 1) * s] }
-  function near(st, E, q, legal) {
-    var best = -1, bd = 1e9, s = L(st.N);
-    legal.forEach(function (i) { var a = seg(st, E, i), mx = (a[0] + a[2]) / 2, my = (a[1] + a[3]) / 2, d = Math.hypot(q[0] - mx, q[1] - my); if (d < bd) { bd = d; best = i } });
-    return bd < s * .55 ? best : -1;
-  }
+  var A = FA, Z = 640, M = 34;
+  function geo(st, E, i) { var N = st.N, g = E.geo(N), s = (Z - M * 2) / N, r, c; if (i < g.H) { r = Math.floor(i / N); c = i % N; return [M + c * s, M + r * s, M + (c + 1) * s, M + r * s] } i -= g.H; r = Math.floor(i / (N + 1)); c = i % (N + 1); return [M + c * s, M + r * s, M + c * s, M + (r + 1) * s] }
   return {
-    side: ['파랑', '주황'], twoT: [0, 15, 30, 60], how: '두 점 사이를 눌러 선을 그어요. 상자의 네 번째 변을 그으면 그 상자를 갖고 한 번 더 해요.',
-    opts: [{ id: 'n', label: '판 크기', choices: [[3, '상자 3×3'], [4, '4×4'], [5, '5×5']], def: 1 }],
-    size: function () { return [Z, Z] },
+    size: function () { return [Z, Z] }, unit: ['파란 목도리 양', '주황 목도리 양'], icon: function (o) { return '<svg viewBox="-40 -32 92 70">' + A.sheep(0, 0, 1, 0, o) + '</svg>' },
+    opts: [{ id: 'n', label: '목장 크기', choices: [[3, '3 × 3'], [4, '4 × 4'], [5, '5 × 5']], def: 4 }],
+    how: function (st) { return st.again ? '양이 들어왔어요! 한 번 더 해요.' : st.k ? '네 번째 울타리를 친 사람이 양을 데려와요.' : '말뚝 두 개 사이를 눌러 울타리를 쳐요.' }, big: function () { return '' },
+    score: function (st, E) { return E.cnt(st).slice(1) }, why: function (o, st, E) { var c = E.cnt(st); return '양 ' + c[1] + '마리와 ' + c[2] + '마리, 모두 ' + st.N * st.N + '마리예요.' },
     draw: function (st, ui, E) {
-      var anim = st !== seen; seen = st;
-      var N = st.N, g = E.geo(N), s = L(N), h = '<rect x="0" y="0" width="' + Z + '" height="' + Z + '" rx="16" class="dt-bg"/>';
-      for (var b = 0; b < N * N; b++) if (st.bx[b]) { var x = M + (b % N) * s, y = M + ((b / N) | 0) * s; h += '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (s - 8) + '" height="' + (s - 8) + '" rx="6" class="dt-box dt-b' + st.bx[b] + (anim && g.EB[st.last] && g.EB[st.last].indexOf(b) >= 0 ? ' dt-new' : '') + '"/><text x="' + (x + s / 2) + '" y="' + (y + s / 2 + 10) + '" class="dt-bt">' + (st.bx[b] === 1 ? '파' : '주') + '</text>' }
-      for (var i = 0; i < g.E; i++) {
-        var a = seg(st, E, i);
-        if (st.e[i]) h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '" class="dt-ln dt-l' + st.e[i] + (i === st.last ? ' dt-last' : '') + '"/>';
-        else h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '" class="dt-empty' + (i === ui.hov ? ' dt-hov dt-h' + st.turn : '') + '"/>';
-      }
-      for (var r = 0; r <= N; r++) for (var c = 0; c <= N; c++) h += '<circle cx="' + (M + c * s) + '" cy="' + (M + r * s) + '" r="7" class="dt-dot"/>';
+      var N = st.N, g = E.geo(N), s = (Z - M * 2) / N, h = A.R(3, 8, Z - 6, Z - 6, '#5f7d3c', 26, 'opacity=".5"') + A.R(0, 0, Z, Z - 4, '#B2CC86', 26), i, b, x, y, a, hz;
+      for (b = 0; b < N * N; b++) { x = M + b % N * s; y = M + Math.floor(b / N) * s; h += A.R(x + 5, y + 5, s - 10, s - 10, (b + Math.floor(b / N) * (N % 2 ? 0 : 1)) % 2 ? '#A9C57B' : '#B9D28E', 6); h += '<path d="M' + (x + s * .2) + ' ' + (y + s * .3) + 'l-3 -8m3 8l2 -10m-2 10l6 -7M' + (x + s * .75) + ' ' + (y + s * .78) + 'l-3 -8m3 8l2 -10m-2 10l6 -7" stroke="#86A65A" stroke-width="2" fill="none"/>'; if (st.bx[b]) h += '<g class="' + (g.EB[st.last] && g.EB[st.last].indexOf(b) >= 0 ? 'nw' : '') + '">' + A.sheep(x + s * .47, y + s * .5, s / 104, [-14, 12, -6, 20, 5][b % 5], st.bx[b]) + '</g>' }
+      for (i = 0; i < g.E; i++) if (st.e[i]) { a = geo(st, E, i); h += A.fence(a[0], a[1], a[2], a[3], st.e[i], s * .1, i === st.last ? 'class="nw"' : '') }
+      for (i = 0; i < g.E; i++) if (!st.e[i]) { a = geo(st, E, i); hz = i < g.H; h += '<g data-k="e' + i + '" ' + (ui.human ? 'role="button" tabindex="0"' : '') + ' aria-label="' + (hz ? '가로' : '세로') + ' 울타리 ' + (i + 1) + '" class="em' + (ui.human ? ' can t' + st.turn : '') + '"><path d="M' + a[0] + ' ' + a[1] + 'L' + (a[0] + a[2]) / 2 + ' ' + (a[1] + a[3]) / 2 + 'L' + a[2] + ' ' + a[3] + '" stroke="transparent" stroke-width="' + s * .42 + '"/><path class="g" d="M' + (a[0] + (hz ? s * .16 : 0)) + ' ' + (a[1] + (hz ? 0 : s * .16)) + 'L' + (a[2] - (hz ? s * .16 : 0)) + ' ' + (a[3] - (hz ? 0 : s * .16)) + '" stroke-width="' + s * .07 + '" stroke-linecap="round"/></g>' }
+      for (i = 0; i < (N + 1) * (N + 1); i++) h += '<g pointer-events="none">' + A.post(M + i % (N + 1) * s, M + Math.floor(i / (N + 1)) * s, s * .09) + '</g>';
       return h;
     },
-    hover: function (st, q, E) { var i = near(st, E, q, st.e.map(function (v, k) { return v ? -1 : k }).filter(function (k) { return k >= 0 })); return i < 0 ? null : i },
-    hit: function (st, ui, q, E) { var i = near(st, E, q, ui.legal); return i < 0 ? null : { mv: i } },
-    status: function (st, E) { var c = E.cnt(st); return ['상자 ' + c[1], '상자 ' + c[2], ''] },
-    note: function (st) { return st.again ? '📦 상자를 완성해서 한 번 더 해요!' : '' }
+    hit: function (k) { return { mv: +k.slice(1) } }
   };
 })();

@@ -194,7 +194,19 @@ V3.init = async function (A, prog) {
 V3.face = (w, m) => FACE[w + (m || 'base')] || FACE[w + 'base'];
 
 /* 옆으로 긴 화면에서는 친구들이 아래로 잘리지 않게 조금 안쪽에 섬 */
-const hm = i => { const h = rooms[cur].home[i]; return [h[0], h[1] - Math.max(0, Math.min(2.6, (camera.aspect - 1.75) * 4.2))] };
+/* 친구 둘이 서는 자리: 정면에서 물건(상자·안내판·문)을 가장 덜 가리는 두 곳을 재어 고름. 방의 home은 비겼을 때의 자리(2026-12-27) */
+const CS = .84, tC = new THREE.PerspectiveCamera(), tV = new THREE.Vector3(), rect = b => { let a = 9, c = 9, d = -9, e = -9; for (let i = 0; i < 8; i++) { tV.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(tC); a = Math.min(a, tV.x); d = Math.max(d, tV.x); c = Math.min(c, tV.y); e = Math.max(e, tV.y) } return [a, c, d, e] };
+function spots() {
+  const r = rooms[cur], A = camera.aspect, k = A.toFixed(2); if (r.sp && r.spk === k) return r.sp;
+  tC.aspect = A; tC.position.copy(V3.front.p); tC.lookAt(V3.front.t); tC.fov = Math.atan(V3.front.th) * 360 / Math.PI; tC.updateProjectionMatrix(); tC.updateMatrixWorld();
+  const L = []; for (const i in objs) { const o = objs[i]; if (o.r !== r || o.f) continue; o.g.updateWorldMatrix(true, true); const b = rect(o.bx || (o.bx = new THREE.Box3().setFromObject(o.g))), q = (b[2] - b[0]) * (b[3] - b[1]); if (q > 0 && b[2] > -1 && b[0] < 1) L.push([b, q]) }
+  const P = [], z0 = Math.max(...r.home.map(h => h[1])) - Math.max(0, Math.min(2.6, (A - 1.75) * 4.2)), bx = new THREE.Box3();
+  for (const dz of [0, .7, 1.4]) for (let x = -6; x <= 7.6; x += .2) { const z = z0 + dz; bx.min.set(x - .78, 0, z - .4); bx.max.set(x + .78, 2.75, z + .4); const b = rect(bx); if (b[1] < -1.02 || b[0] < -.82 || b[2] > .82) continue; let w = dz * .02;
+    for (const [o, q] of L) { const u = Math.min(b[2], o[2]) - Math.max(b[0], o[0]), v = Math.min(b[3], o[3]) - Math.max(b[1], o[1]); if (u > 0 && v > 0) { w += u * v / Math.min(q, .5); const X = (o[0] + o[2]) / 2, Y = (o[1] + o[3]) / 2; if (X > b[0] && X < b[2] && Y > b[1] && Y < b[3]) w += .35 } } P.push([x, z, w, b]) }
+  let bs = 1e9, sp = null; for (const a of P) for (const b of P) { if (b[3][0] < a[3][2] - .01) continue; const w = a[2] + b[2] + (Math.abs(a[0] - r.home[0][0]) + Math.abs(b[0] - r.home[1][0])) * .008 + Math.abs(a[1] - b[1]) * .05; if (w < bs) { bs = w; sp = [[a[0], a[1]], [b[0], b[1]]] } }
+  r.spk = k; r.spw = bs; return r.sp = sp || r.home.map(h => [h[0], h[1] - Math.max(0, Math.min(2.6, (A - 1.75) * 4.2))]);
+}
+const hm = i => { if (!V3.front || V3.front.k !== cur + camera.aspect) { const y = cam.y, q = cam.pitch, f = cam.focus, o = cam.shot, h = cam.th; cam.y = cam.pitch = 0; cam.focus = cam.shot = null; const g = goalCam(); V3.front = { p: g.p.clone(), t: g.t.clone(), th: cam.th, k: cur + camera.aspect }; cam.y = y; cam.pitch = q; cam.focus = f; cam.shot = o; cam.th = h } return spots()[i] };
 function setRoom(id) { cur = id; for (const k in rooms) rooms[k].g.visible = k === id; const r = rooms[id], L = r.light; V3.hemi.color.set(L.sky); V3.hemi.groundColor.set(L.gnd); V3.hemi.intensity = L.hi; V3.key.color.set(L.key); V3.key.intensity = L.ki; scene.background = new THREE.Color(L.bg); pools.forEach((p, i) => { p.userData = { on: 1, b: 0 }; p.color.set(r.pool ? r.pool.c : 0xff9a4a); p.position.set(...r.torches[i]) }); chars.tori.at(...hm(0), .12); chars.momo.at(...hm(1), -.12); cam.yaw = cam.y = cam.pitch = cam.quad = 0; cam.focus = null }
 
 /* ── 카메라 ── */
@@ -216,13 +228,20 @@ function follow() { const k = quad(); if (k === cam.quad || cam.focus || cam.sho
 V3.home = () => { cam.focus = null; cam.shot = null };
 V3.focus = function (id, cb) { let o = objs[id]; if (!o) return cb && cb(); cam.shot = null; cam.focus = id; if (o.f && off(o) > .4) faceTo(o); ['tori', 'momo'].forEach((w, i) => chars[w].walk(o.st[i][0], o.st[i][1], o.at)); if (cb) setTimeout(cb, RM ? 0 : 620) };
 
+/* 로고는 문이나 물건이 아니라 벽·하늘 모서리에: 둥근 모서리에 걸리지 않게 조금 안쪽(2026-12-27) */
+function logoAt() {
+  delete canvas.dataset.hjm; if (mode !== 'play' || !canvas.isConnected) return; const r = canvas.getBoundingClientRect(), s = Math.max(24, Math.min(54, Math.min(r.width, r.height) * .078)); if (r.width < 150) return; let best = null;
+  for (const g of [8, 16, 24]) for (const k of ['tr', 'tl']) { const x = k === 'tr' ? r.right - g - s : r.left + g, y = r.top + g; if (!best && [[.5, .5], [.1, .1], [.9, .1], [.1, .9], [.9, .9]].every(([a, b]) => document.elementsFromPoint(x + a * s, y + b * s)[0] === canvas)) best = k + ':' + Math.round(s) + ':' + g }
+  if (best) canvas.dataset.hjm = best;
+}
+let logoT = 0; const logoLater = () => { clearTimeout(logoT); logoT = setTimeout(logoAt, 260) };
 /* ── 화면에 붙이기 ── */
 V3.attach = function (el, md) {
-  if (!el) return; box = el; el.insertBefore(canvas, el.firstChild); const ch = mode !== md; mode = md; cam.shot = null; size(true);
+  if (!el) return; box = el; el.insertBefore(canvas, el.firstChild); const ch = mode !== md; mode = md; logoLater(); cam.shot = null; ['tori', 'momo'].forEach(w => chars[w].root.scale.setScalar(md === 'play' ? CS : 1)); size(true); ((rooms.a || {}).winHide || []).forEach(q => q.visible = md !== 'win');
   V3.nav = null; if (md === 'play') { const n = V3.nav = document.createElement('div'); n.className = 'v3-nav'; n.innerHTML = '<button type="button" data-t="1" aria-label="왼쪽으로 돌아보기">◀</button><button type="button" data-t="0">정면 보기</button><button type="button" data-t="-1" aria-label="오른쪽으로 돌아보기">▶</button>'; n.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { e.stopPropagation(); V3.turn(+b.dataset.t) } }); el.appendChild(n) }
   if (md === 'start') { setRoom('a'); snap(true); chars.tori.at(-3.5, 40); chars.momo.at(3.5, 40); const s = el.dataset.cam ? el.dataset.cam.split(',').map(Number) : [0, 2.6, 8.6, 0, 2.35, -2]; cam.shot = { p: new THREE.Vector3(...s.slice(0, 3)), t: new THREE.Vector3(...s.slice(3)) } }
   if (md === 'story') { setRoom('a'); snap(false); objs.exit.k = 1; objs.exit.anim(1); objs.exit.hold = true; chars.tori.at(-1.5, 1.6, .2); chars.momo.at(1.5, 1.6, -.2); V3.talk('nar', '') }
-  if (md === 'win') { setRoom('a'); snap(true); objs.exit.anim(1); objs.exit.k = 1; chars.tori.at(-2.3, 1.8, .25); chars.momo.at(2.3, 1.8, -.25); cam.shot = { p: new THREE.Vector3(0, 2.7, 9.4), t: new THREE.Vector3(0, 2.5, -2) }; party(); }
+  if (md === 'win') { setRoom('a'); snap(true); objs.exit.anim(1); objs.exit.k = 1; chars.tori.at(-2.05, -1.9, .25); chars.momo.at(2.05, -1.9, -.25); cam.shot = { p: new THREE.Vector3(0, 2.7, 9.4), t: new THREE.Vector3(0, 2.5, -2) }; party(); }
   if (ch) { const g = goalCam(); if (md === 'play' && !RM) { cam.p.copy(g.p).add(new THREE.Vector3(0, 1.5, 4)); cam.p.z = Math.min(cam.p.z, BZ - 1.4) } else cam.p.copy(g.p); cam.t.copy(g.t) }
 };
 function party() { if (mode !== 'win') return; chars.tori.play('Cheer', true); setTimeout(() => mode === 'win' && chars.momo.play('Cheer', true), 350); burst(new THREE.Vector3(0, 4, 0), 60); if (!RM) setTimeout(party, 3200) }
@@ -260,7 +279,7 @@ const bits = []; function burst(p, n) { if (RM) return; const cs = [0xffd24a, 0x
 
 /* ── 크기 · 되풀이 ── */
 let sw = 0, sh = 0, q = Math.min(devicePixelRatio || 1, 1.75), slow = 0, frames = 0;
-function size(f) { if (!box) return; const w = box.clientWidth, h = box.clientHeight; if (!w || !h || (!f && w === sw && h === sh)) return; sw = w; sh = h; renderer.setPixelRatio(q); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (mode === 'play' && !cam.focus && !cam.quad && !cam.shot) { chars.tori.at(...hm(0), .12); chars.momo.at(...hm(1), -.12) } }
+function size(f) { if (!box) return; const w = box.clientWidth, h = box.clientHeight; if (!w || !h || (!f && w === sw && h === sh)) return; sw = w; sh = h; logoLater(); renderer.setPixelRatio(q); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (mode === 'play' && !cam.focus && !cam.quad && !cam.shot) { chars.tori.at(...hm(0), .12); chars.momo.at(...hm(1), -.12) } }
 const pv = new THREE.Vector3();
 function loop(ts) {
   requestAnimationFrame(loop); const t = ts / 1000, raw = Math.max(0, t - last), dt = Math.min(raw, .06); last = t;

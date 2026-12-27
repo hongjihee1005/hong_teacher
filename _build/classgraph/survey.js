@@ -1,30 +1,29 @@
-/* 우리 반 그래프 › 설문하기: 질문과 보기를 정하고, 학생이 앞에 나와 하나씩 눌러 투표 → 그래프로 보내기 */
-window.TOOL = function (host, api) {
-  var COL = ['#E5534B', '#E0861A', '#D9B21A', '#3E9A3E', '#2B8C9E', '#3B6FD6', '#7B4FB0', '#C2479A'];
-  var S = { q: '우리 반이 가장 좋아하는 계절은?', o: ['봄', '여름', '가을', '겨울'], n: [0, 0, 0, 0], hide: false }, hist = [];
-  try { var o = JSON.parse(localStorage.getItem('hj-cgraph-survey')); if (o && o.o) S = o } catch (e) { }
-  function save() { try { localStorage.setItem('hj-cgraph-survey', JSON.stringify(S)) } catch (e) { } }
-  host.innerHTML = '<div class="sv-set"><label class="cg-lab">질문 <input class="sv-q" maxlength="50"></label><label class="cg-lab">보기 <input class="sv-o" maxlength="80" placeholder="쉼표로 나눠 써요: 봄, 여름, 가을, 겨울"></label><div class="tl-row"><button type="button" class="tl-btn" data-a="apply">보기 바꾸기(수는 0부터)</button><button type="button" class="tl-btn" data-a="hide" aria-pressed="false">결과 숨기기</button></div></div>'
-    + '<h3 class="sv-title"></h3><div class="sv-opts"></div><p class="tl-row sv-total"></p>'
-    + '<div class="tl-row"><button type="button" class="tl-btn" data-a="undo">한 표 되돌리기</button><button type="button" class="tl-btn" data-a="zero">수를 모두 0으로</button><button type="button" class="tl-btn tl-go" data-a="send">📊 그래프로 보내기</button></div><p class="tl-msg">학생이 한 명씩 나와 자기 생각에 맞는 단추를 한 번 눌러요. ‘결과 숨기기’를 켜면 수가 보이지 않아 다른 친구의 선택에 끌리지 않아요.</p>';
-  function draw() {
-    host.querySelector('.sv-q').value = S.q; host.querySelector('.sv-o').value = S.o.join(', ');
-    host.querySelector('.sv-title').textContent = S.q;
-    host.querySelector('.sv-opts').innerHTML = S.o.map(function (o, i) { return '<button type="button" class="sv-b" data-i="' + i + '" style="--c:' + COL[i % COL.length] + '"><span>' + o.replace(/</g, '&lt;') + '</span><b>' + (S.hide ? '?' : S.n[i]) + '</b></button>' }).join('');
-    var t = S.n.reduce(function (a, b) { return a + b }, 0); host.querySelector('.sv-total').innerHTML = '모두 <b>' + t + '</b>명이 답했어요';
-    host.querySelector('[data-a="hide"]').setAttribute('aria-pressed', S.hide ? 'true' : 'false');
-    save(); api.bar('우리 반 설문하기');
+/* 모으기: 이름표를 누르면 물건이 하나씩 놓임. 수 가리기를 켜면 모두 회색으로 가운데 쌓였다가, 열면 제자리로 */
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i) }, S = CG.ld('hj-cgraph-survey', null), mk = CG.mk(), H = [], box = $('svS'), sv = $('svV'), P = $('svP'), G = [], n = CG.n;
+  var Q = [['가장 좋아하는 계절은 언제인가요?', '봄, 여름, 가을, 겨울'], ['가장 좋아하는 급식은 무엇인가요?', '비빔밥, 카레, 돈가스, 국수, 볶음밥'], ['가장 좋아하는 과일은 무엇인가요?', '사과, 딸기, 포도, 수박, 귤'], ['쉬는 시간에 무엇을 하고 싶나요?', '보드게임, 그림, 책, 이야기, 바깥 놀이'], ['가장 좋아하는 운동은 무엇인가요?', '축구, 피구, 줄넘기, 달리기'], ['키우고 싶은 식물은 무엇인가요?', '방울토마토, 상추, 해바라기, 강낭콩'], ['오늘 기분은 어떤가요?', '아주 좋아요, 좋아요, 그냥 그래요']];
+  if (!S || !S.o || !S.o.length) S = { q: Q[0][0], o: ['봄', '여름', '가을', '겨울'], n: [0, 0, 0, 0], hide: false }; if (!S.h || S.h.length !== CG.sum(S.n)) { S.h = []; S.n.forEach(function (v, i) { for (var k = 0; k < v; k++)S.h.push(i) }) }   // h: 누른 차례
+  function save() { CG.sv('hj-cgraph-survey', S) }
+  function spot() {
+    var W = box.clientWidth, Hh = box.clientHeight, M = S.o.length, c = W / M, mx = Math.max.apply(null, S.n.concat([1])), bottom = Hh - 12, c0 = [], out = [], per, r, rowsN; per = 1; do { r = Math.min(c * .92 / per / 2.15, (bottom - 14) / Math.ceil(mx / per) / 2.1, 40); if (c * .92 / (per + 1) / 2.15 < r * 1.0001) break; per++ } while (per < 9); if (per > 1) per = Math.max(1, per); r = Math.min(c * .92 / per / 2.15, (bottom - 14) / Math.ceil(mx / per) / 2.1, 40);
+    var hr = Math.min(36, Math.sqrt(W * Hh * .4 / Math.max(1, S.h.length) / 3.14)); S.h.forEach(function (i, k) { var j = c0[i] = (c0[i] || 0) + 1; j--; if (S.hide) { var d = hr * 1.6 * Math.sqrt(k + .3); out.push([W / 2 + d * Math.cos(k * 2.4) * 1.25, Hh / 2 + d * Math.sin(k * 2.4) * .8, hr, mk === 'shoe' ? k * 37 % 64 - 32 : k * 37 % 360, 1, i]) } else out.push([c * (i + .5) + (j % per - (Math.min(per, S.n[i] - Math.floor(j / per) * per) - 1) / 2) * r * 2.12, bottom - r - Math.floor(j / per) * r * 2.1, r, (k * 47 % 17) - 8, 1, i]) }); return out;
   }
-  host.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return; var a = b.dataset.a;
-    if (b.dataset.i != null) { var i = +b.dataset.i; S.n[i]++; hist.push(i); b.classList.remove('sv-pop'); void b.offsetWidth; b.classList.add('sv-pop'); draw(); var nb = host.querySelector('.sv-b[data-i="' + i + '"]'); nb.classList.add('sv-pop'); return }
-    if (a === 'apply') { var o = host.querySelector('.sv-o').value.split(/[,，]/).map(function (x) { return x.trim() }).filter(Boolean).slice(0, 8); if (o.length < 2) { host.querySelector('.tl-msg').textContent = '보기는 쉼표로 나눠 2개 넘게 써 주세요.'; return } S.q = host.querySelector('.sv-q').value || '질문'; S.o = o; S.n = o.map(function () { return 0 }); hist = [] }
-    if (a === 'hide') S.hide = !S.hide;
-    if (a === 'undo' && hist.length) S.n[hist.pop()]--;
-    if (a === 'zero' && confirm('수를 모두 0으로 할까요?')) { S.n = S.n.map(function () { return 0 }); hist = [] }
-    if (a === 'send') { CG.save({ t: S.q.replace(/[?？]$/, ''), u: '명', rows: S.o.map(function (o, i) { return [o, S.n[i]] }), type: 'bar' }); location.href = 'graph.html#from-survey'; return }
-    draw();
+  function draw(fresh) {
+    var ci = CG.cols(S.o);     var W = box.clientWidth, Hh = box.clientHeight, M = S.o.length, L = spot(), i; if (!W) return; sv.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); document.body.dataset.mk = mk; document.body.classList.toggle('hid', S.hide);
+    var b = ''; if (!S.hide) for (i = 1; i < M; i++)b += '<rect x="' + n(W * i / M - 3) + '" y="8" width="6" height="' + (Hh - 8) + '" fill="' + (mk === 'shoe' ? '#F6F1DC' : '#EDE5D2') + '"/>'; $('svB').innerHTML = b;
+    while (G.length > L.length) G.pop().remove(); L.forEach(function (p, k) { var g = G[k], nw = !g; if (nw) { g = G[k] = document.createElementNS('http://www.w3.org/2000/svg', 'g'); P.appendChild(g); g.style.transform = 'translate(' + p[0] + 'px,' + (p[1] - 90) + 'px) rotate(' + (p[3] + 30) + 'deg) scale(' + p[2] / 20 * 1.3 + ')'; g.style.opacity = 0; void g.getBoundingClientRect() } var key = mk + (S.hide ? 'x' : ci[p[5]]); if (g.dataset.k !== key) { g.dataset.k = key; g.innerHTML = CG.token(mk, S.hide ? '#A7A297' : CG.COL[ci[p[5]]]) } g.style.transitionDelay = fresh ? k % 9 * 45 + 'ms' : '0ms'; g.style.transform = 'translate(' + n(p[0]) + 'px,' + n(p[1]) + 'px) rotate(' + p[3] + 'deg) scale(' + p[2] / 20 + ')'; g.style.opacity = 1 });
+    $('svO').style.setProperty('--n', M); $('svO').innerHTML = S.o.map(function (o, i) { return '<button type="button" data-i="' + i + '" style="--c:' + CG.COL[ci[i]] + '"><span>' + CG.esc(o) + '</span><b>' + (S.hide ? '?' : S.n[i]) + '</b></button>' }).join('');
+    $('svQ').textContent = S.q; $('svT').textContent = S.h.length + '명이 답했어요'; $('svU').disabled = !S.h.length; $('svZ').disabled = !S.h.length; $('svG').disabled = !S.h.length; $('svH').textContent = S.hide ? '열어 보기' : '가리고 묻기'; document.querySelectorAll('[data-mk]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mk === mk)) }); save();
+  }
+  function vote(i) { S.n[i]++; S.h.push(i); draw() }
+  box.addEventListener('click', function (e) { if (S.hide) return; var r = box.getBoundingClientRect(); vote(Math.min(S.o.length - 1, Math.floor((e.clientX - r.left) / r.width * S.o.length))) });
+  function edit(o) { $('svE').hidden = !o; if (o) { $('svEq').value = S.q; $('svEo').value = S.o.join(', '); $('svEm').textContent = S.h.length ? '바꾸면 지금까지 놓은 ' + S.h.length + '명이 치워져요.' : ''; $('svEq').focus() } }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var d = b.dataset; if (d.i != null) { var x = +d.i; vote(x); var nb = document.querySelector('#svO [data-i="' + x + '"]'); nb.focus({ preventScroll: true }) } else if (d.mk) { mk = CG.mk(d.mk); draw() } else if (d.q) { $('svEq').value = Q[d.q][0]; $('svEo').value = Q[d.q][1] }
+    else if (b.id === 'svU') { S.n[S.h.pop()]--; draw() } else if (b.id === 'svH') { S.hide = !S.hide; draw(1) } else if (b.id === 'svZ') BK.ask('놓은 것을 모두 치울까요?', '치우기', function () { S.n = S.o.map(function () { return 0 }); S.h = []; draw() }); else if (b.id === 'svEd') edit($('svE').hidden); else if (b.id === 'svEx') edit(0);
+    else if (b.id === 'svEs') { var o = $('svEo').value.split(/[,，\n]/).map(function (x) { return x.trim() }).filter(Boolean).slice(0, 8); if (o.length < 2) { $('svEm').textContent = '보기는 쉼표로 나누어 두 개가 넘게 써 주세요.'; return } var same = o.join() === S.o.join(); S.q = $('svEq').value.trim() || '무엇을 물어볼까요?'; if (!same) { S.o = o; S.n = o.map(function () { return 0 }); S.h = [] } edit(0); draw() }
+    else if (b.id === 'svG') { CG.save({ t: S.q.replace(/[?？]\s*$/, '').replace(/은 무엇인가요$|는 무엇인가요$|은 언제인가요$|는 언제인가요$/, ''), u: '명', rows: S.o.map(function (o, i) { return [o, S.n[i]] }), type: 'heap' }); location.href = 'graph.html#go' }
   });
-  host.querySelector('.sv-q').addEventListener('input', function () { S.q = this.value; host.querySelector('.sv-title').textContent = S.q; save() });
-  draw();
-};
+  $('svEl').innerHTML = Q.map(function (q, i) { return '<button type="button" data-q="' + i + '">' + q[0] + '</button>' }).join(''); draw(); var t; new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 40) }).observe(box);
+})();

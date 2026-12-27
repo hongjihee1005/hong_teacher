@@ -173,6 +173,7 @@ def build(LS):
            'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '3학년 과학 실험을 준비하는 선생님을 위한 자료입니다. 2022 개정 교육과정, 지도서, 교과서를 바탕으로 했습니다.'),
            'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
     s = re.sub(r'\{([A-Z0-9]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
+    import skin; s = skin.skin(s, 3)
     old = OUT.read_text(encoding='utf-8') if OUT.exists() else ''
     strip = lambda t: re.sub(r'<!--hj-(c(?:theme|icons)|emfont)-->.*?<!--/hj-\1-->', '', t, flags=re.S)
     if strip(old) == s: return False

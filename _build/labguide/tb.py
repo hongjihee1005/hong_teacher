@@ -404,6 +404,7 @@ def build(g, LS, SOON, P):
            'FOOT': foot, 'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
     s = re.sub(r'\{([A-Z0-9]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page_tb.html'))
     if '종이접기' in s: sys.exit('꼬리말에 종이접기 문장이 남음')
+    import skin; s = skin.skin(s, g)
     old = OUT.read_text(encoding='utf-8') if OUT.exists() else ''
     strip = lambda t: re.sub(r'<!--hj-(c(?:theme|icons)|emfont)-->.*?<!--/hj-\1-->', '', t, flags=re.S)
     if strip(old) == s: return False

@@ -1,11 +1,12 @@
 /* 11 곱하기 번개 계산: ab × 11 = a (a+b) b, 받아올림 */
-window.TRICK = function (host, api) {
-  var n, ok = 0;
-  host.innerHTML = '<p class="mj-say">마술사는 두 자리 수 × 11을 눈 깜짝할 사이에 계산해요. 비밀을 알면 여러분도 번개처럼!</p><p class="tl-big mj-q"></p><div class="tl-row"><input class="mj-in" inputmode="numeric" maxlength="4" aria-label="답"><button type="button" class="tl-btn tl-go mj-chk">확인</button><button type="button" class="tl-btn mj-new">다음 문제</button></div><div class="mj-how"></div><p class="tl-msg" aria-live="polite"></p>';
-  var inp = host.querySelector('input'), msg = host.querySelector('.tl-msg'), how = host.querySelector('.mj-how');
-  function nq() { n = 12 + Math.floor(Math.random() * 87); if (n % 10 === 0) n++; host.querySelector('.mj-q').textContent = n + ' × 11 = ?'; inp.value = ''; how.innerHTML = ''; msg.textContent = ''; inp.focus() }
-  function show() { var a = Math.floor(n / 10), b = n % 10, m = a + b; how.innerHTML = '<div class="mj-sand"><span>' + a + '</span><span class="mj-mid2">' + a + ' + ' + b + ' = ' + m + '</span><span>' + b + '</span></div><p>' + (m < 10 ? '가운데에 ' + m + ('013678'.indexOf(String(m)) >= 0 ? '을' : '를') + ' 넣으면 <b>' + a + m + b + '</b>' : '가운데 합 ' + m + '은 두 자리라 십의 자리 1을 앞자리로 받아올려요: ' + a + '+1 = ' + (a + 1) + ' → <b>' + (a + 1) + (m - 10) + b + '</b>') + '</p>' }
-  host.querySelector('.mj-chk').onclick = function () { var v = +inp.value; if (v === n * 11) { ok++; msg.innerHTML = '⭕ 맞아요! (' + ok + '개째)'; msg.style.color = 'var(--ok)'; api.done() } else { msg.textContent = '❌ 아래 비밀 계산을 보세요.'; msg.style.color = 'var(--bad)' } show() };
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') host.querySelector('.mj-chk').click() });
-  host.querySelector('.mj-new').onclick = nq; nq();
+window.TRICK = function (a) {
+  a.pick('두 자리 수', 2, function (v) { return v.length < 2 || v[0] === '0' ? '두 자리 수를 써 주세요.' : '' }, function () { return 12 + Math.floor(Math.random() * 87) }, function (n) {
+    a.wrote('마술사는 벌써 11을 곱한 답을 써서 봉했어요!'); a.guide('종이에 세로셈으로 계산해 보세요. 마술사보다 빠를 수 있을까요?'); a.ask('11을 곱하면', n + ' × 11 =', n * 11, function () { a.ready(n * 11, '', '어떻게 이렇게 빨리 계산했을까요?') });
+  });
+};
+window.SECRET = function (v, a) {   // 비밀을 써서 번개처럼 연습
+  var n, ok = 0; function nq() {
+    n = 12 + Math.floor(Math.random() * 87); var x = Math.floor(n / 10), y = n % 10, m = x + y; v.innerHTML = '<p class="c">비밀을 써서 번개처럼 풀어 봐요' + (ok ? ' · <b>' + ok + '문제</b> 맞혔어요' : '') + '</p>';
+    a.ask('', n + ' × 11 =', n * 11, function (bad) { if (!bad) ok++; v.insertAdjacentHTML('beforeend', '<div class="b11">' + x + '<span>' + x + ' + ' + y + ' = ' + m + '</span>' + y + '</div>' + (m > 9 ? '<p class="c">가운데가 10이거나 10보다 크면 앞자리에 1을 더해요.</p>' : '') + '<p class="c"><button type="button" class="go">한 문제 더</button></p>'); v.querySelector('.go').onclick = nq }, v);
+  } nq();
 };

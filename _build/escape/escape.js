@@ -335,6 +335,7 @@ window.TOOL = function (host, api) {
   function done(o) {
     var h = '';
     if (o.after) { h += '<div class="es-after"><p>' + spk() + frac(o.after) + '</p>' + fig(o.afterFig) + '</div>'; note(o.nm, '<p>' + frac(o.after) + '</p>' + fig(o.afterFig)) }
+    if (o.lock && o.lock.sol) h += o.lock.st ? '<div class="es-sol" data-so="' + o.id + '">' + stepH(o, 0) + '</div>' : '<p class="es-sol"><b>이렇게 열었어요</b>' + frac(o.lock.sol) + '</p>';
     if (o.go === 'exit') h += '<button type="button" class="tl-btn tl-go es-goexit" data-a="exit">밖으로 나가기</button>';
     else if (o.go) h += '<button type="button" class="tl-btn tl-go" data-go="' + o.go + '">' + esc(jo(SCN[o.go].nm, '으로', '로')) + ' 가기</button>';
     return h;
@@ -374,16 +375,28 @@ window.TOOL = function (host, api) {
     if (nw) buddy('tori', '새로운 곳이 열렸어! <b>' + esc(nw.nm) + '</b>에 가 보자!', { mood: 'wow' }); else fl(k, { mood: 'joy' });
   }
   function hc() { var el = root.querySelector('.es-hc'); if (el) el.textContent = '힌트 ' + st.hints + ' · 틀림 ' + st.wrong }
+  /* 연 자물쇠의 풀이를 한 단계씩(steps.txt) */
+  function stepB(x) { return '<p>' + frac(x[0]) + '</p>' + (x[1] ? ESF(x[1]) : '') }
+  function stepH(o, i) { var S = o.lock.st; return '<p class="es-sth"><b>이렇게 열었어요</b><span>' + (i + 1) + ' / ' + S.length + '</span></p><div class="es-stb" aria-live="polite">' + stepB(S[i]) + '</div><p class="es-stn">' + (i ? '<button type="button" data-sp="' + (i - 1) + '">◀ 앞 단계</button>' : '<i></i>') + (i < S.length - 1 ? '<button type="button" class="on" data-sp="' + (i + 1) + '">이어 보기 ▶</button>' : '<i></i>') + '</p>' }
+  /* 틀린 답을 보고 어디를 다시 볼지 알려 줌(답은 알려 주지 않음) */
+  function why(L, e) {
+    var g = e.join(','), c = L.t === 'num' ? L.code.split('') : L.code, w = c.join(','), so = function (a) { return a.slice().sort().join() };
+    if (L.t === 'dir') { var q = e.filter(function (v, i) { return v !== e[i - 1] }); if (q.length < e.length) return '같은 쪽으로 이어서 가면 여러 칸이어도 한 번만 눌러요. 방향이 바뀌는 곳만 세어 봐요.'; if (e.length < c.length) return '길이 아직 끝나지 않았어요. 그림에서 도착하는 곳까지 따라가 봐요.'; return '지도에서 손가락으로 길을 따라가며, 꺾이는 곳마다 어느 쪽인지 다시 봐요.' }
+    if (c.length > 1 && e.slice().reverse().join(',') === w && g !== w) return L.t === 'num' ? '알맞은 숫자예요. 그런데 쓰는 차례가 거꾸로예요.' : '차례가 꼭 거꾸로예요. 무엇부터 놓으라고 했는지 물음을 다시 읽어 봐요.';
+    if (L.t === 'num') { var a = +g.replace(/,/g, ''), b = +L.code; if (!a) return '단서에서 찾은 수를 먼저 맞춰 봐요.'; if (so(e.map(String)) === so(c)) return '숫자는 모두 찾았어요. 놓는 자리를 다시 봐요.'; if (c.length < 4 && Math.abs(a - b) === 1) return '아주 가까워요. 하나를 빠뜨리거나 두 번 세지 않았는지 살펴봐요.'; if (b % 10 === 0 && a * 10 === b || a === b * 10) return '숫자는 맞는데 자리가 달라요. 0의 개수나 단위를 다시 봐요.'; return '' }
+    if (so(e) === so(c)) { var k = 0; while (e[k] === c[k]) k++; if (k) return '앞의 ' + k + '개까지는 맞아요. 그다음 것끼리 다시 견주어 봐요.'; return '고른 것은 맞아요. 처음에 올 것부터 다시 견주어 봐요.' }
+    return '놓지 않아야 할 것이 들어 있어요. 단서에 맞는 것만 다시 골라 봐요.';
+  }
   function tryLock(o) {
     var L = o.lock, e = st.entry[o.id], got = L.t === 'num' ? e.join('') : e.join(','), want = L.t === 'num' ? L.code : L.code.join(','), msg = host.querySelector('.es-msg');
     if (L.t === 'dir' && !e.length) { show(msg, '화살표를 먼저 눌러요.'); return }
     if (L.t !== 'num' && (L.t !== 'dir' || LOW) && e.length < L.code.length) { show(msg, '칸을 모두 채워요(' + L.code.length + '칸).'); return }
     if (got === want) { var bs = openScenes(); st.solved[o.id] = 1; st.lp = sec(); sfx(1); var k = o.id; host.querySelector('.es-modal').hidden = true; fx('unlock', jo(o.nm, '이', '가') + ' 열렸어요!', function () { st.fresh = k; give(o); draw(); openObj(k); cheer(bs, 'unlock') }); save(); return }
-    st.wrong++; sfx(0);
+    var wy = why(L, e); st.lw0 = st.lw0 || {}; st.lw0[o.id] = (st.lw0[o.id] || 0) + 1; st.wrong++; sfx(0);
     /* 틀린 답을 지운 뒤 자물쇠를 다시 그리고 나서 알림·흔들림을 넣음(다시 그리면 알림이 지워졌음) */
     if (L.t !== 'num') { st.entry[o.id] = []; refreshLock(o) }
     var card = host.querySelector('.es-lock'); card.classList.remove('es-shake'); void card.offsetWidth; card.classList.add('es-shake');
-    show(host.querySelector('.es-msg'), '열리지 않아요. 단서를 다시 살펴봐요.'); hc(); save();
+    show(host.querySelector('.es-msg'), '열리지 않아요. ' + (wy || '단서를 다시 살펴봐요.')); hc(); save();
     st.lw = st.lw || {}; st.lw[o.id] = (st.lw[o.id] || 0) + 1; fl(st.lw[o.id] >= 2 ? 'wrong2' : 'wrong1');
   }
   /* 알림을 보이게: 글을 넣고 창 안에서 그 자리로 스크롤 */
@@ -447,23 +460,50 @@ window.TOOL = function (host, api) {
     for (var i = 0; i < L; i++) k += (+m[i]) * (i % 2 ? 3 : 1); m += (10 - k % 10) % 10; return L === 9 ? m.slice(0, 3) + '-' + m.slice(3, 6) + '-' + m.slice(6) : m.slice(0, 4) + '-' + m.slice(4, 8) + '-' + m.slice(8);
   }
   function when() { var d = new Date(), h = d.getHours(); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일 · ' + (h < 12 ? '오전 ' : '오후 ') + ((h + 11) % 12 + 1) + '시 ' + String(d.getMinutes()).padStart(2, '0') + '분 탈출' }
-  function win() {
+  function win(re) {
     st.done = true; stop(); unsave(); var s = st.sec, na = Object.keys(st.ans || {}).length, stars = st.hints <= 2 && st.wrong <= 3 ? 3 : st.hints <= 5 && st.wrong <= 8 ? 2 : 1, code = '';
     try { code = rcode(s) } catch (e) {}
     var OD = R.outro_dialog || [];
     host.innerHTML = '<div class="es-win"><div class="es-whead"><span class="es-wc es-wc-tori">' + CAST.full('tori', 'joy') + '</span><div class="es-wmid"><p class="es-wroom">' + esc(R.title) + '</p><p class="es-bigt">탈출 성공!</p>' + (team ? '<p class="es-wteam">' + esc(team) + '</p>' : '') + '<p class="es-stars" aria-label="별 ' + stars + '개">' + '★★★'.slice(0, stars) + '<i>' + '★★★'.slice(stars) + '</i></p></div><span class="es-wc es-wc-momo">' + CAST.full('momo', 'joy') + '</span></div>'
-      + (OD.length ? '<div class="es-wlines">' + OD.map(function (x) { return '<p class="es-wline es-wl-' + x[0] + '">' + (CAST.NM[x[0]] ? '<b class="es-bnm">' + CAST.NM[x[0]] + '</b>' : '') + frac(x[1]) + '</p>' }).join('') + '</div>' : '') + '<p class="es-outro">' + frac(R.outro) + '</p>'
+      + (OD.length ? '<div class="es-wlines">' + OD.map(function (x) { return '<p class="es-wline es-wl-' + x[0] + '">' + (CAST.NM[x[0]] ? '<b class="es-bnm">' + CAST.NM[x[0]] + '</b>' : '') + frac(x[1]) + '</p>' }).join('') + '</div>' : '') + '<p class="es-outro">' + frac(R.outro) + (R.more ? '<button type="button" class="es-nt" data-a="note">' + (st.nt ? '새 문제 더 풀기' : '배운 것으로 새 문제 풀기') + '</button>' : '') + '</p>'
       + '<div class="es-wres"><div class="es-stats"><span><small>걸린 시간</small><b>' + mmss(s) + '</b></span><span><small>힌트</small><b>' + st.hints + '번</b></span><span><small>틀린 횟수</small><b>' + st.wrong + '번</b></span></div>'
-      + (code ? '<div class="es-code"><small>결과 코드</small><b>' + code + '</b></div>' : '') + '</div>'
-      + (na ? '<p class="es-wans">정답 보기 ' + na + '번(힌트 ' + na * 3 + '번으로 셈)</p>' : '') + '<p class="es-when">' + when() + '</p><button type="button" class="es-again" data-a="again">처음부터 다시 하기</button></div>';
-    api.bar(''); sfx('win'); confetti(); [].forEach.call(document.querySelectorAll('.es-toast'), function (x) { x.remove() });
+      + (code ? '<div class="es-code">' + (R.more && !st.nt ? '<small>새 문제를 마치면 나와요</small><b>결과 코드</b>' : '<small>결과 코드</small><b>' + code + '</b>') + '</div>' : '') + '</div>'
+      + (na ? '<p class="es-wans">정답 보기 ' + na + '번(힌트 ' + na * 3 + '번으로 셈)</p>' : '') + '<p class="es-when">' + (st.wt = st.wt || when()) + (st.nt ? ' · 새 문제 ' + st.nt[1] + '개 가운데 ' + st.nt[0] + '개 바로 맞힘' : '') + '</p><button type="button" class="es-again" data-a="again">처음부터 다시 하기</button></div>';
+    api.bar(''); sfx('win'); if (!re) confetti(); [].forEach.call(document.querySelectorAll('.es-toast'), function (x) { x.remove() });
     BUD = null; clearTimeout(BUDT);
     /* 탈출 뒤 친구 대사를 차례로 읽어 줌(소리 켜짐일 때) — 말하는 친구가 들썩임 */
-    var wi = 0, wn = BN; (function nx() {
+    var wi = re ? 99 : 0, wn = BN; (function nx() {
       if (wn !== BN || wi >= OD.length || !st.done) return; var x = OD[wi++], c = host.querySelector('.es-wc-' + x[0]);
       [].forEach.call(host.querySelectorAll('.es-wc'), function (e) { e.classList.remove('cs-talk') }); if (c) c.classList.add('cs-talk');
       if (!voice(x[0], frac(x[1]), function () { if (c) c.classList.remove('cs-talk'); setTimeout(nx, 400) })) setTimeout(function () { if (c) c.classList.remove('cs-talk'); nx() }, 1600);
     })();
+  }
+  /* 탈출한 뒤 새 문제(more.txt): 방에서 어려워한 것부터 넷. 틀리면 생각 열쇠 → 또 틀리면 풀이를 보고 맨 뒤에 한 번 더. 끝나면 자물쇠마다 연 방법을 되돌아봄 */
+  var NT = null;
+  function hard(k) { return ((st.lw0 || {})[k] || 0) + (st.lh[k] || 0) * 2 + ((st.ans || {})[k] ? 6 : 0) }
+  function noteGo() { hush(); BN++; api.bar(''); NT = { q: pickQ(), one: 0, seen: {} }; NT.n = NT.q.length; noteQ() }
+  /* 넷 고르기: 이 방에서 아직 안 만난 문제(어려워한 자물쇠부터, 자물쇠가 겹치지 않게) → 모자라면 같은 학년 다른 방의 안 만난 문제 → 다 만났으면 처음부터 */
+  function pickQ() {
+    var K = 'hj-escape-more', S = {}, Q = R.more.map(function (x, i) { return { x: x, i: x.id } }), P = (R.pool || []).map(function (x) { return { x: x, i: x.id } }), A = [], U = {}; try { S = JSON.parse(localStorage.getItem(K) || '{}') } catch (e) {}
+    var fresh = function (L) { return L.filter(function (c) { return !S[c.i] }) }, mix = function (L) { return L.map(function (c) { return [Math.random(), c] }).sort(function (a, b) { return a[0] - b[0] }).map(function (c) { return c[1] }) }, add = function (L, dup) { L.forEach(function (c) { if (A.length < 4 && A.indexOf(c) < 0 && (dup || !U[c.x.k])) { A.push(c); if (c.x.k) U[c.x.k] = 1 } }) }, own = function (L) { return mix(L).sort(function (a, b) { return hard(b.x.k) - hard(a.x.k) }) };
+    if (fresh(Q.concat(P)).length < 4) { Q.concat(P).forEach(function (c) { delete S[c.i] }) }
+    add(own(fresh(Q))); add(own(fresh(Q)), 1); add(mix(fresh(P)), 1); A.forEach(function (c) { S[c.i] = 1 }); try { localStorage.setItem(K, JSON.stringify(S)) } catch (e) {} return A;
+  }
+  function noteQ() {
+    var c = NT.q[0]; NT.miss = 0; NT.fin = 0; if (!c) return noteEnd(); var x = c.x, o = x.o && x.o.map(function (v) { return [Math.random(), v] }).sort(function (a, b) { return a[0] - b[0] }).map(function (v) { return v[1] });
+    host.innerHTML = '<div class="es-rv"><div class="es-rvb"><p class="es-rvh"><b>새 문제</b><span>' + (NT.seen[c.i] ? '다시 풀기, ' : '') + NT.q.length + '개 남음</span></p>' + (hard(x.k) && OBJ[x.k] ? '<p class="es-rvk">' + esc(jo(OBJ[x.k].nm, '을', '를')) + ' 열 때와 이어지는 문제예요</p>' : '') + '<p class="es-rvq">' + spk() + frac(x.q) + '</p>' + (o ? '<div class="es-rvo">' + o.map(function (v) { return '<button type="button" data-rv="' + esc(v) + '">' + frac(v) + '</button>' }).join('') + '</div>' : '<form class="es-rvf"><input id="esRv" inputmode="decimal" autocomplete="off" aria-label="답" maxlength="8"><span>' + esc(x.u || '') + '</span><button type="submit" class="tl-btn tl-go">확인하기</button></form>') + '<div class="es-rvm" aria-live="polite"></div><button type="button" class="es-rvx" data-a="notex">결과 화면으로</button></div></div>';
+    var f = host.querySelector('form'); if (f) { f.onsubmit = function (e) { e.preventDefault(); var v = f.firstChild.value.replace(/[,\s]/g, ''); if (!v || isNaN(v)) { noteMsg('', '답을 숫자로 써 봐요.'); return } noteA(+v === +x.a) }; f.firstChild.focus({ preventScroll: true }) }
+  }
+  function noteMsg(k, t) { var m = host.querySelector('.es-rvm'); m.className = 'es-rvm ' + k; m.innerHTML = t; try { m.scrollIntoView({ block: 'nearest' }) } catch (e) {} }
+  function noteA(ok, b) {
+    if (NT.fin) return; var c = NT.q[0], x = c.x, go = '<button type="button" class="tl-btn tl-go" data-a="noten">' + (NT.q.length > 1 || (!ok && !NT.seen[c.i]) ? '이어서' : '마치기') + '</button>';
+    if (ok) { NT.fin = 1; sfx(1); if (b) b.classList.add('ok'); if (!NT.miss && !NT.seen[c.i]) NT.one++; NT.back = 0; noteMsg('ok', '<p><b>맞았어요!</b> ' + frac(x.s) + '</p>' + go) }
+    else { NT.miss++; sfx(0); if (b) { b.disabled = true; b.classList.add('no') } if (NT.miss < 2) return noteMsg('no', '<p><b>생각 열쇠</b> ' + frac(x.h) + '</p>'); NT.fin = 1; NT.back = !NT.seen[c.i]; NT.seen[c.i] = 1; noteMsg('no', '<p><b>답은 ' + frac(x.o ? x.o[0] : x.a + (x.u ? ' ' + x.u : '')) + '</b></p><p>' + frac(x.s) + '</p>' + go) }
+    [].forEach.call(host.querySelectorAll('.es-rvo button,.es-rvf button,.es-rvf input'), function (e) { e.disabled = true }); var g = host.querySelector('[data-a=noten]'); if (g) g.focus({ preventScroll: true });
+  }
+  function noteEnd() {
+    st.nt = [NT.one, NT.n]; var L = R.flow.map(function (f) { return OBJ[f] }).filter(function (o) { return o && o.lock && o.lock.sol }); sfx('win');
+    host.innerHTML = '<div class="es-rv"><div class="es-rvb"><p class="es-rvh"><b>새 문제를 마쳤어요</b><span>' + NT.n + '개 가운데 ' + NT.one + '개를 바로 맞혔어요</span></p><h3>자물쇠마다 이렇게 열었어요</h3><ol class="es-rvl">' + L.map(function (o) { var h = hard(o.id); return '<li' + (h ? ' class="h"' : '') + '><b>' + esc(o.nm) + '</b>' + (h ? '<em>다시 보기</em>' : '') + (o.lock.st ? '<details' + (h ? ' open' : '') + '><summary>한 단계씩 보기</summary><ol class="es-stl">' + o.lock.st.map(function (x) { return '<li>' + stepB(x) + '</li>' }).join('') + '</ol></details>' : '<p>' + frac(o.lock.sol) + '</p>') + '</li>' }).join('') + '</ol><p class="es-rvt">‘다시 보기’는 틀리거나 힌트를 본 자물쇠예요. 그 풀이를 소리 내어 설명해 보세요.</p><button type="button" class="tl-btn tl-go" data-a="notex">결과 화면으로</button></div></div>';
   }
   /* 누르기 */
   root.addEventListener('click', function (e) {
@@ -483,6 +523,11 @@ window.TOOL = function (host, api) {
     if (a === 'close') return closeM();
     if (a === 'resume') { var sv = saved(); if (sv) return resume(sv); return draw() }
     if (a === 'fresh') { unsave(); return draw() }
+    if (a === 'note') return noteGo();
+    if (a === 'notex') return win(1);
+    if (a === 'noten') { var nc = NT.q.shift(); if (NT.back) NT.q.push(nc); return noteQ() }
+    if (b.dataset.sp != null) { var sb = b.closest('.es-sol'); sb.innerHTML = stepH(OBJ[sb.dataset.so], +b.dataset.sp); var sn = sb.querySelector('.on') || sb.querySelector('[data-sp]'); if (sn) sn.focus({ preventScroll: true }); return }
+    if (b.dataset.rv != null) return noteA(b.dataset.rv === NT.q[0].x.o[0], b);
     if (a === 'again') { if (confirm('처음부터 다시 할까요? 지금 결과 화면은 사라져요.')) reset(); return }
     if (a === 'where') return where();
     if (a === 'exit') { st.sec = sec(); sfx('door'); host.querySelector('.es-modal').hidden = true; return fx('door', '밖으로!', win) }
@@ -542,5 +587,6 @@ window.TOOL = function (host, api) {
   }
   new MutationObserver(function () { nob(host) }).observe(host, { childList: true, subtree: true, characterData: false });
   nob(document);
+  window.ESD = { win: win, st: function () { return st }, why: why, noteGo: noteGo, nt: function () { return NT }, open: function (id) { st.t0 = st.t0 || 1; st.solved[id] = 1; openObj(id) } };
   reset(true);
 };

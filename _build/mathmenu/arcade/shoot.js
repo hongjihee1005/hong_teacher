@@ -1,0 +1,7 @@
+// THREE=…three.r159.min.js FONT=…bf.woff2 node shoot.js <폴더> <이름> '<설정 JSON>' → 이름.png, 이름.json(화면 자리)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const [, , out, name, cfg] = process.argv; fs.mkdirSync(out, { recursive: true });
+(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), D = path.join(__dirname, '../..');
+  const base = fs.readFileSync(D + '/basic/art3d/scene.html', 'utf8'), a = base.indexOf('const G={');
+  const h = (base.slice(0, a) + fs.readFileSync(__dirname + '/' + (process.env.SRC || 'arcade.js'), 'utf8') + '</script>').replace('FONTDATA', 'data:font/woff2;base64,' + fs.readFileSync(process.env.FONT || D + '/play3d/fonts/bf.woff2').toString('base64')).replace('<script src="three.js"></script>', () => '<script>' + fs.readFileSync(process.env.THREE || D + '/mark3d/three.r159.min.js', 'utf8') + '</script>');
+  const f = path.resolve(out, name + '.html'); fs.writeFileSync(f, h); const p = await b.newPage(); p.setDefaultTimeout(600000); p.on('pageerror', e => console.log('오류', e.message)); await p.goto('file://' + f);
+  const r = await p.evaluate(o => room(o), JSON.parse(cfg)); fs.writeFileSync(`${out}/${name}.png`, Buffer.from(r.u.split(',')[1], 'base64')); fs.writeFileSync(`${out}/${name}.json`, JSON.stringify(r.rc)); fs.unlinkSync(f); await b.close(); console.log(name, '찍음'); })();

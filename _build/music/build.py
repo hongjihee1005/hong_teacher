@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""공통 › 음악이론 주제 페이지 만들기 (2026-10-04)
+"""기초 학습 › 음악이론 주제 페이지 만들기 (2026-10-04, 2026-12-26 화면 새로 짬)
 
-    python3 _build/music/build.py      # common/music/tNN-slug.html (22개 주제)
+    python3 _build/music/build.py && python3 _build/logo/logo.py common/music/t*.html
 
-내용: topics_a.py(01~07 악보 읽기) · topics_b.py(08~14 빠르기·셈여림·음계·화음) · topics_c.py(15~22 국악·악기·형식)
-화면: page.html + page.css + app.js, 악보·소리 엔진 engine.js, 악보 기호 glyphs.json(Noto Music, SIL OFL에서 뽑은 모양)
-목록 common/music/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py). 주제를 더하면 목록에도 카드를 더하세요.
-고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음).
+내용: topics_a.py(01~07 악보 읽기) · topics_b.py(08~14 빠르기·셈여림·음계·화음) · topics_c.py(15~22 국악·악기·형식), 낱말 그림 terms.py·pics/
+화면: stage.py(틀, 감상실과 함께 씀) + stage.css + page.css(활동지·악보) + app.js, 악보·소리 engine.js, 입체 악기 model3d.js, 표지 그림 pic3d/
+메뉴 common/music/index.html은 menu.py가 만듦. 주제를 더하면 KEY·GR·그림도 더하고, 건반이 스물두 개를 넘으니 menu.py도 볼 것.
 """
 import re, sys, json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
 sys.path.insert(0, str(HERE))
 from topics_a import T as A
 from topics_b import T as B
 from topics_c import T as C
-import copy, terms
+import copy, terms, stage
+from concurrent.futures import ProcessPoolExecutor
+rd = lambda p: p.read_text(encoding='utf-8')
 TOPICS = A + B + C
 
 # 추천 학년(참고용, 2026-10-29) — 초등 음악 교과서에서 주로 다루는 때를 대강 맞춘 것
@@ -39,51 +39,20 @@ def check():
     bad += terms.check()
     return bad
 
-def allnav(i):
-    """모든 주제 목록(영역별) — 덮개가 넓은 화면 왼쪽 메뉴바에 보여 줌(2026-10-29). 화면 본문에서는 숨김"""
-    import html as _h
-    out, area = ['<nav class="mu-all" hidden aria-label="모든 주제">'], None
-    for j, t in enumerate(TOPICS):
-        if t['area'] != area:
-            if area is not None: out.append('</div>')
-            area = t['area']; out.append(f'<div class="mu-ag"><b>{_h.escape(area)}</b>')
-        cur = ' aria-current="page"' if j == i else ''
-        out.append(f'<a href="{fname(t)}"{cur}><span>{t["no"]:02d}</span>{_h.escape(t["title"])}</a>')
-    out.append('</div></nav>')
-    return ''.join(out)
-
-# 주제 화면의 영역 색(2026-12-17 사고전략 모양): menu.py GROUPS와 같은 색. (첫 주제, 끝 주제, 밝은 화면 색, 어두운 화면 색)
-AREA_INK = [(1, 7, '#6A44B5', '#B79BF0'), (8, 10, '#A9560F', '#F2A560'), (11, 14, '#2560A8', '#7DB1EE'), (15, 18, '#B23656', '#F08AA3'), (19, 22, '#1B7456', '#5FCFA6')]
-
-def area_vars(no):
-    for lo, hi, c, cd in AREA_INK:
-        if lo <= int(no) <= hi:
-            return f'html:not(#hjm){{--ac:{c};--acd:{cd}}}\n'
-    return ''
+# 영역(첫 주제, 끝 주제, 색, 이름) — 메뉴의 건반 색과 같음
+AREAS = [(1, 7, '#6A44B5', '악보 읽기'), (8, 10, '#A0500C', '빠르기와 셈여림'), (11, 14, '#2358A0', '음계와 화음'), (15, 18, '#A82F4E', '국악'), (19, 22, '#17694D', '악기와 합주')]
+# 메뉴와 주제 고르기에 쓰는 짧은 이름
+KEY = ['오선과 음자리표', '계이름', '음표', '쉼표', '점음표와 붙임줄', '박자표', '도돌이표', '빠르기', '셈여림', '나타냄표', '음계', '장조와 단조', '조표', '화음', '장단과 장구', '정간보', '우리나라 악기', '판소리와 민요', '서양 악기', '오케스트라', '목소리', '음악의 짜임']
+SRC = '피아노 소리는 실제 그랜드 피아노 녹음이에요(Salamander Grand Piano, Alexander Holm, CC BY 3.0). 오케스트라 악기 소리도 실제 녹음이에요(VSCO 2 Community Edition, CC0). 장구 같은 다른 소리는 컴퓨터로 흉내 낸 소리예요. 악보 기호: Noto Music 글꼴(SIL OFL 1.1).'
 
 def build(i):
-    t = TOPICS[i]; rd = lambda p: p.read_text(encoding='utf-8')
-    prev = f'<a href="{fname(TOPICS[i - 1])}">← {TOPICS[i - 1]["no"]}. {TOPICS[i - 1]["title"]}</a>' if i else '<a href="index.html">← 음악이론 목록</a>'
-    nxt = f'<a href="{fname(TOPICS[i + 1])}">{TOPICS[i + 1]["no"]}. {TOPICS[i + 1]["title"]} →</a>' if i + 1 < len(TOPICS) else '<a href="index.html">음악이론 목록 →</a>'
-    d = copy.deepcopy(t); d['no'] = f"{t['no']:02d}"; d['pics'] = terms.pics_for(terms.enrich(d))
-    data = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    rep = {'{NO}': d['no'], '{TITLE}': t['title'], '{GOAL}': t['goal'], '{AREA}': t['area'], '{ICO}': t['ico'], '{GRTAG}': f'<span class="hj-grtag">추천 {GR[t["no"]]}학년 <small>참고용</small></span>', '{PREV}': prev, '{NEXT}': nxt,
-           '{DESIGN}': area_vars(t['no']) + rd(HERE / 'design_tk.css'), '{CSS}': rd(HERE / 'page.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
-           '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '초등 음악 교과서의 음악 개념을 주제별로 정리한 자료입니다.'),
-           '{GLYPHS}': rd(HERE / 'glyphs.json').strip(), '{ENGINE}': rd(HERE / 'engine.js'), '{APP}': rd(HERE / 'app.js'),
-           '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = rd(HERE / 'page.html')
-    for k in ('{DESIGN}', '{CSS}', '{HEADSNIP}', '{FOOT}', '{GLYPHS}', '{ENGINE}', '{APP}', '{HOMEFRAG}', '{PREV}', '{NEXT}', '{NO}', '{TITLE}', '{GOAL}', '{GRTAG}', '{AREA}', '{ICO}'):
-        s = s.replace(k, rep[k])
-    s = s.replace('{DATA}', data)
-    s = s.replace('<nav class="mu-pn">', allnav(i) + '<nav class="mu-pn">', 1)
-    out = ROOT / 'common' / 'music' / fname(t)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda x: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', x, flags=re.S)
-    if strip(old) == s: return False
-    out.write_text(s, encoding='utf-8'); return True
+    t = TOPICS[i]; d = copy.deepcopy(t); n = t['no']; d['no'] = f'{n:02d}'; d['pics'] = terms.pics_for(terms.enrich(d))
+    d.update(id=f't{n:02d}', gr=GR[n], img=f'img/t{n:02d}.webp', sec=['배우기', '해 보기', '문제', '추천 음악'], mnote='유튜브 검색 결과가 새 창으로 열려요. 선생님이 먼저 들어 보고 골라 주세요.')
+    if i + 1 < len(TOPICS): d['next'] = [fname(TOPICS[i + 1]), KEY[i + 1]]
+    G = [(nm, c, [(fname(x), KEY[x['no'] - 1]) for x in TOPICS if a <= x['no'] <= b]) for a, b, c, nm in AREAS]
+    return stage.build(ROOT / 'common/music' / fname(t), d=d, title=t['title'], tail='음악이론', desc=f"초등 음악이론 {t['title']}: 배우기, 해 보기, 문제, 추천 음악, 활동지", color=next(c for a, b, c, _ in AREAS if a <= n <= b), groups=G, back='음악이론', src=SRC)
 
 if __name__ == '__main__':
     if check(): sys.exit('음악이론 내용 점검 실패')
-    print(f'음악이론 {sum(build(i) for i in range(len(TOPICS)))}개 페이지 다시 만듦 (모두 {len(TOPICS)}개 주제)')
+    stage.small([json.dumps(TOPICS, ensure_ascii=False), SRC, rd(HERE / 'build.py'), rd(HERE / 'stage.py'), rd(HERE / 'terms.py')])
+    with ProcessPoolExecutor(4) as ex: print(f'음악이론 {sum(ex.map(build, range(len(TOPICS))))}개 페이지 다시 만듦 (모두 {len(TOPICS)}개 주제)')

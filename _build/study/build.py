@@ -118,6 +118,8 @@ def pics():
 
 
 MD = ROOT / '_build' / 'mathdict'
+sys.path.insert(0, str(AR)); import shell  # noqa: E402  기초연산과 같은 화면 틀
+rd0 = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 
 
 def mdfigs():
@@ -138,21 +140,12 @@ def page(g, W, prov, saja, EW):
           'prov': [[clean(x), clean(y)] for x, y in prov[a:b]], 'saja': [[x[0], x[1], clean(x[2]), x[3]] for x in saja[a:b]] if SAJA[g] else [],
           'en': [[w, m, P.get('en:' + w, '')] for n in EN[g] for w, m in EW[n]]}
     data = json.dumps(sd, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    rep = {'TITLE': f'{g}학년 일일학습', 'ICO': '📝', 'INTRO': '',  'DESC': f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', 'MAIN': rd(HERE / 'study.html').replace('<!--sd-help-->', '<details class="sd-help"><summary>일일학습 쓰는 법</summary><p>' + intro(g) + '<br>같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.</p></details>'),
-           'CSS': rd(AR / 'page.css').replace('{ACC}', '#2B6FB8') + '\n' + rd(HERE / 'study.css') + '\n' + ''.join(l + '\n' for l in rd(MD / 'dict.css').splitlines() if l.startswith('.fd-')), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '날마다 조금씩 익히는 일일학습 자료입니다.'),
-           'SKILLS': rd(AR / 'skills.js') + '\n' + rd(MD / 'figs.js') + '\nwindow.SD=' + data + ';\n' + rd(HERE / 'study.js'), 'PAGE': json.dumps({'study': g}), 'APP': rd(AR / 'app.js'),
-           'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(AR / 'page.html'))
-    s = s.replace(' · 기초연산 · 공통 · 초등교사 홍지희', ' · 기초 학습 · 초등교사 홍지희').replace('aria-label="기초연산 영역"', 'aria-label="학년 고르기"')
-    s = s.replace('<link rel="preconnect"', '<link rel="preconnect"', 1)
-    if 'Noto+Serif+KR' not in s:
-        s = s.replace('</head>', '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">\n</head>', 1)
-    out = OUT / f'g{g}.html'; out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', t, flags=re.S)
-    if strip(old) == s: return False
-    out.write_text(s, encoding='utf-8'); return True
+    extra = rd(MD / 'figs.js') + '\nwindow.SD=' + data + ';\n' + rd(HERE / 'study.js')
+    tools = shell.KPT + shell.pop('인쇄', [('sdPrint', '오늘 학습지(2쪽)'), ('sdPrintKey', '오늘 수학 정답'), ('sdWeek', '이번 주 학습지(10쪽)'), ('sdWeekKey', '이번 주 수학 정답')])
+    return shell.page(OUT / f'g{g}.html', title=f'{g}학년 일일학습', tail='기초 학습', desc=f'초등 {g}학년 일일학습: 날마다 ' + '·'.join(re.split(r' ?[①-⑤] ', ITEMS[1 if g <= 2 else 3 if g <= 4 else 5])[1:]) + ', 학습지 인쇄', kind='study', acc='#1F5FB8', name='일일학습',
+                      back=('../index.html', '기초 학습'), nav='학년 고르기', tools=tools, body=rd(HERE / 'study.html'), scripts=shell.scripts({'study': g}, extra),
+                      css=rd(HERE / 'study.css') + '\n' + ''.join(l + '\n' for l in rd(MD / 'dict.css').splitlines() if l.startswith('.fd-')), emoji=True,
+                      head='<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">\n')
 
 
 if __name__ == '__main__':
@@ -162,4 +155,5 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['check']: sys.exit(0)
     r = subprocess.run(['node', str(AR / 'check.js')], capture_output=True, text=True)
     if r.returncode: print((r.stdout + r.stderr)[-2000:]); sys.exit('일일학습(기초연산) 문제 점검 실패')
+    shell.small([str(W), str(prov), str(saja), str(EW), rd0(__file__), rd0(HERE / 'study.js'), rd0(HERE / 'study.html'), rd0(MD / 'figs.js')])
     print(f'일일학습 {sum(page(g, W, prov, saja, EW) for g in range(1, 7))}쪽 다시 만듦 (모두 6쪽)')

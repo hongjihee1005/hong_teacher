@@ -16,7 +16,7 @@ import pathlib, posixpath, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '_build/theme'))
-from apply_theme import unchrome, hero   # 메뉴의 위 머리 막대·제목 띠·꼬리말 상표(2026-10-27): 잘라 쓰기 전에 걷고, 제목 띠만 다시 씌움(원래 자료실로 가는 머리 막대는 넣지 않음)
+from apply_theme import unchrome, hero, copyline   # 메뉴의 위 머리 막대·제목 띠·꼬리말 상표(2026-10-27): 잘라 쓰기 전에 걷고, 제목 띠만 다시 씌움(원래 자료실로 가는 머리 막대는 넣지 않음)
 MAIN = 'https://hongjihee1005.github.io/hong_teacher/'
 NAME = '초등 수학 게임'
 SITE = 'https://hongjihee1005.github.io/math-game/'
@@ -80,6 +80,7 @@ ROOMS = rooms()
 
 def newpath(o):
     """원래 저장소 경로 → 새 사이트 경로(없으면 None). 방 메뉴 페이지와 기타 메뉴·자료실 첫 화면은 새 첫 화면으로."""
+    if o == 'copyright.html': return o   # 저작권 안내(2026-12-26)
     if o in ('index.html', 'project/index.html') or o in [f'project/{c}/index.html' for c in COLLECT]: return 'index.html'
     for d, _ in sorted(ROOMS, key=lambda r: -len(r[0])):   # 깊은 폴더 먼저(math/thinking이 math보다 앞)
         p = f'project/{d}/'
@@ -119,6 +120,12 @@ def crumb(s, o):
     inner = (sep.group(0) if sep else ' › ').join(keep)
     return s[:m.start(1)] + inner + s[m.end(1):]
 
+def brk(s):
+    # 쉬는 시간 새 화면(_build/break/kit.py): 이 사이트에 없는 쉬는 시간 메뉴·다른 놀이로 가는 링크(data-main)를 빼고, 스도쿠의 뒤로 가기는 학년 고르기로
+    s = re.sub(r'<a href="\.\./index\.html" aria-label="쉬는 시간으로" data-main="1">(<svg.*?</svg>)<span class="bk-hide">쉬는 시간</span></a>', r'<a href="index.html" aria-label="학년 고르기">\1<span class="bk-hide">학년 고르기</span></a>', s, flags=re.S)
+    s = re.sub(r'<details class="bk-pop bk-sw"><summary>([^<]*)<svg.*?</svg></summary><div>(?:<a [^>]*data-main="1">[^<]*</a>)+</div></details>', r'<span class="bk-now">\1</span>', s, flags=re.S)
+    return s
+
 def fix_text(s):
     s = s.replace(' · 수학게임 · 기타 · 초등교사 홍지희', ' · ' + NAME).replace(' · 기타 · 초등교사 홍지희', ' · ' + NAME).replace(' · 수학게임 · 초등교사 홍지희', ' · ' + NAME)
     s = re.sub(r'(판 놀이|오목|바둑|사목|오셀로|장기) · 쉬는 시간 · 초등교사 홍지희', lambda m: m.group(1) + ' · ' + NAME, s)   # 판 놀이(EXTRA)
@@ -136,6 +143,11 @@ def grid(o):
     g = relink(s[a:b].strip(), o, 'index.html')
     if 'class="card room' not in g: WARN.append(f'{o}: 카드를 찾지 못했습니다')
     return cls, g
+
+def mathmenu():
+    """수학게임 메뉴의 오락실 화면(_build/mathmenu/menu.py, 2026-12-27)을 이 사이트 첫 화면에도 — 주소만 바꿔 그대로"""
+    m = re.search(r'<!--mb-->.*?<!--/mb-->', (ROOT / 'project/math/index.html').read_text(encoding='utf-8'), re.S)
+    return relink(m.group(0), 'project/math/index.html', 'index.html').replace('../../img/mathgame/', f'{MAIN}img/mathgame/') + '\n' if m else ''   # 게임기 사진은 원래 주소에서
 
 def home():
     """첫 화면 = 원래 자료실 '기타 › 수학게임' 메뉴와 같은 카드(선생님 요청 2026-10-07, 게임이 많아져서 방 메뉴로 정리).
@@ -156,10 +168,25 @@ def home():
            f'<div class="{cls}">\n' + '\n'.join(parts) + '\n</div>\n'
            '<p class="sub" style="margin-top:28px">더 많은 수업 자료는 초등교사 홍지희의 자료실에 있어요.</p>\n')
     s = s[:a] + top + s[b:]
+    s = re.sub(r'<!--mb-->.*?<!--/mb-->\n?', '', s, flags=re.S)
     s = re.sub(r'<meta name="description"[^>]*>\n?', '', s)
     s = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{NAME}</title>\n' + HEAD, s, count=1)
     s = re.sub(r'<footer class="hjfoot"><p>[^<]*</p>(<p>만든 사람)', r'<footer class="hjfoot">\1', s)
-    return hero(s)
+    s = hero(s); i = s.index('<!--/hj-hero-->') + len('<!--/hj-hero-->')
+    return s[:i] + '\n' + mathmenu() + s[i:]
+
+def cr(s, n):
+    """메뉴 쪽 꼬리말 맨 아래에 저작권 한 줄(2026-12-26 선생님 요청) — 원래 자료실 메뉴와 같은 글, 링크는 이 사이트의 copyright.html"""
+    i = s.find('<footer class="hjfoot">'); j = s.find('</footer>', i)
+    return s[:j] + copyline(n) + s[j:] if i >= 0 and j > 0 else s
+
+def rights():
+    """저작권 안내 쪽: 원래 자료실 copyright.html에서 이 사이트에 없는 자료(피아노·한자·몸속 모형)만 뺌"""
+    s = relink(unchrome((ROOT / 'copyright.html').read_text(encoding='utf-8')), 'copyright.html', 'copyright.html')
+    s = re.sub(r'<li>(?:피아노 소리|한자 획순|몸속 모형):[^<]*</li>', '', s).replace('이 자료실', '이 사이트')
+    s = re.sub(r'<title>[^<]*</title>', f'<title>저작권 안내 · {NAME}</title>\n<meta name="description" content="{NAME} 자료를 어떻게 쓸 수 있는지 알려 드려요.">', s, count=1)
+    s = s.replace('<footer class="hjfoot">', f'<p style="margin:28px 0 0"><a href="index.html" style="display:inline-block;padding:10px 2px;color:inherit;font-weight:700;text-underline-offset:4px">{NAME} 첫 화면으로</a></p>\n<footer class="hjfoot">', 1)   # 이 사이트에는 위 메뉴 막대가 없음
+    return cr(hero(s), 'copyright.html')
 
 def esc(t):
     return t.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
@@ -197,10 +224,21 @@ def main(out):
             if 'http-equiv="refresh"' in t:   # 원래 자료실의 옛 주소 안내 페이지는 주소만 고쳐 그대로
                 dst.write_text(relink(t, o, n), encoding='utf-8'); continue
             had = '<!--hj-hero-->' in t; t = unchrome(t)
-            t = share(fix_text(relink(crumb(t, o), o, n)), SITE + n)
-            if had: t = hero(t)
+            t = share(fix_text(relink(crumb(brk(t), o), o, n)), SITE + n)
+            if had: t = cr(hero(t), n)
             dst.write_text(t, encoding='utf-8')
-    (out / 'index.html').write_text(share(home(), SITE), encoding='utf-8')
+    (out / 'index.html').write_text(share(cr(home(), 'index.html'), SITE), encoding='utf-8')
+    (out / 'copyright.html').write_text(share(rights(), SITE + 'copyright.html'), encoding='utf-8')
+    p = out / 'escape/index.html'   # 방탈출 메뉴(2026-12-27, _build/home/prog.py)의 글꼴과 문 그림은 원래 주소에서
+    if p.exists(): p.write_text(p.read_text(encoding='utf-8').replace('url(../../img/home/', f'url({MAIN}img/home/').replace('src="door/', f'src="{MAIN.replace("hong_teacher/", "hong_teacher2/")}project/escape/door/'), encoding='utf-8')
+    p = out / 'escape/board.html'   # 점수판의 문 사진도
+    if p.exists(): p.write_text(p.read_text(encoding='utf-8').replace('="door/', f'="{MAIN.replace("hong_teacher/", "hong_teacher2/")}project/escape/door/'), encoding='utf-8')
+    for p in (out / 'mathpeople').glob('*.html'):   # 수학자 이야기(2026-12-27)의 입체 그림도 원래 주소에서
+        p.write_text(re.sub(r'(src|href)=(\\?["\'])img/', lambda m: f'{m[1]}={m[2]}{MAIN}project/mathpeople/img/', p.read_text(encoding='utf-8')), encoding='utf-8')
+    for p in (out / 'mathdict').glob('*.html'):   # 그림 수학 사전(2026-12-27) 팝업북 그림도 원래 주소에서
+        t = re.sub(r'(src=["\']|url\()img/', lambda m: f'{m[1]}{MAIN}project/mathdict/img/', p.read_text(encoding='utf-8')).replace("return 'img/' + n", f"return '{MAIN}project/mathdict/img/' + n"); p.write_text(t, encoding='utf-8')
+    for p in (out / 'lifemath').glob('*.html'):   # 생활 속 수학(2026-12-27) 입체 그림도 원래 주소에서
+        p.write_text(re.sub(r'((?:src|href)=\\?["\']|url\()img/', lambda m: f'{m[1]}{MAIN}project/lifemath/img/', p.read_text(encoding='utf-8')), encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     shutil.copy2(pathlib.Path(__file__).with_name('og.png'), out / 'og.png')  # 미리보기 그림(원본 og.html을 1200×630으로 찍은 것)
     # 검색 사이트에 낼 사이트맵(첫 화면으로 넘기기만 하는 안내 페이지는 뺌)

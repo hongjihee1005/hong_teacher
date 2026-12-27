@@ -1,45 +1,21 @@
 #!/usr/bin/env python3
-"""음악이론 목록 common/music/index.html 본문을 사고전략 메뉴와 같은 모양으로 만들기 (2026-12-17)
+"""음악이론 메뉴 common/music/index.html — 2026-12-26 재디자인: 스물두 주제가 피아노 세 옥타브의 흰 건반 스물두 개.
 
-    python3 _build/music/menu.py && python3 _build/theme/apply_theme.py common/music/index.html \
-        && python3 _build/theme/apply_content_theme.py common/music/index.html
+    python3 _build/music/menu.py && python3 _build/theme/apply_theme.py common/music/index.html
 
-선생님: '음악 이론쪽 디자인을 사고전략쪽 디자인처럼 수정해서 올려줘.'
-- 위: 영역 5개를 한 장의 흰 판(가는 줄로 다섯 칸)에 가는 큰 숫자 01~05와 짧은 색 선으로.
-- 아래: 영역마다 큰 숫자 머리 + 주제 카드(꼬리표는 바탕 없는 작은 색 글자).
-- 모양(CSS)은 _build/strategy/build.py의 TK5_CSS를 그대로 가져다 씀(두 메뉴가 늘 같도록).
-- 바꾸는 곳: 영웅 띠(<!--/hj-hero-->) 뒤부터 꼬리말(<footer class="hjfoot">) 앞까지, 그리고 <style id="mu-tk5">.
-주제를 더하면 아래 GROUPS의 주제 번호 범위만 고치면 됩니다(제목·설명은 topics_*.py에서 가져옴).
-"""
-import ast, html, pathlib, re, sys
-HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(HERE))
-from topics_a import T as A
-from topics_b import T as B
-from topics_c import T as C
-TOPICS = A + B + C
-E = html.escape
-OUT = ROOT / 'common' / 'music' / 'index.html'
-
-def tk5_css():
-    tree = ast.parse((ROOT / '_build' / 'strategy' / 'build.py').read_text(encoding='utf-8'))
-    for n in tree.body:
-        if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'TK5_CSS' for t in n.targets):
-            return ast.literal_eval(n.value)
-    raise SystemExit('TK5_CSS를 찾지 못함')
-
-# 영역 색: 사고전략 다섯 단계와 같은 잉크(밝은 화면 --c, 어두운 화면 --cd)
+건반을 누르면 그 음이 울리고(진짜 피아노 녹음, 못 받으면 흉내 소리) 위에 주제가 나옴 → '시작하기'나 같은 건반을 한 번 더 누르면 열림.
+이 기기에서 끝까지 본 주제는 건반 아래에 점(기록 hj-music-v1). 원래 카드는 .hj-gold로 숨겨 둠(지우지 말 것 — 자료 모음이 읽음). <!--mu-menu--> 사이는 직접 고치지 말 것.
+주제를 더하면 건반 수(CSS의 22)와 GROUPS·DESC를 고칠 것."""
+import html, json, pathlib, re, sys
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path.insert(0, str(HERE))
+OUT = ROOT / 'common/music/index.html'; E = html.escape
 GROUPS = [
-    dict(id='g1', lo=1, hi=7, name='악보 읽기', q='오선·계이름·음표·쉼표·박자', c='#6A44B5', cd='#B79BF0',
-         p='처음이라면 여기부터 차례로 보세요.'),
-    dict(id='g2', lo=8, hi=10, name='빠르기와 셈여림', q='빠르기말·셈여림표·나타냄표', c='#A9560F', cd='#F2A560'),
-    dict(id='g3', lo=11, hi=14, name='음계와 화음', q='음계·장조와 단조·조표·화음', c='#2560A8', cd='#7DB1EE'),
-    dict(id='g4', lo=15, hi=18, name='국악', q='장단·정간보·국악기·판소리와 민요', c='#B23656', cd='#F08AA3'),
-    dict(id='g5', lo=19, hi=22, name='악기와 합주', q='서양 악기·오케스트라·목소리·음악의 짜임', c='#1B7456', cd='#5FCFA6'),
+    dict(id='g1', lo=1, hi=7, name='악보 읽기', q='오선·계이름·음표·쉼표·박자', c='#6A44B5', cd='#B79BF0', p='처음이라면 여기부터 차례로 보세요.'),
+    dict(id='g2', lo=8, hi=10, name='빠르기와 셈여림', q='빠르기말·셈여림표·나타냄표', c='#A0500C', cd='#F2A560'),
+    dict(id='g3', lo=11, hi=14, name='음계와 화음', q='음계·장조와 단조·조표·화음', c='#2358A0', cd='#7DB1EE'),
+    dict(id='g4', lo=15, hi=18, name='국악', q='장단·정간보·국악기·판소리와 민요', c='#A82F4E', cd='#F08AA3'),
+    dict(id='g5', lo=19, hi=22, name='악기와 합주', q='서양 악기·오케스트라·목소리·음악의 짜임', c='#17694D', cd='#5FCFA6'),
 ]
-
-# 카드 아랫줄(핵심 낱말) — 예전 목록 카드의 글 그대로
 DESC = {
     1: '오선, 덧줄, 높은음자리표, 낮은음자리표',
     2: '도레미파솔라시와 다라마바사가나, 계이름 맞히기',
@@ -64,48 +40,44 @@ DESC = {
     21: '소프라노부터 베이스까지, 합창, 돌림노래',
     22: '동기와 악절, 한도막 두도막, 론도, 변주곡',
 }
-
-def fname(t):
-    return f't{t["no"]:02d}-{t["slug"]}.html'
-
-def topics(g):
-    return [t for t in TOPICS if g['lo'] <= t['no'] <= g['hi']]
-
-def rng(g):
-    return f'주제 {g["lo"]:02d}~{g["hi"]:02d}'
-
-def panel():
-    li = ''
-    for i, g in enumerate(GROUPS, 1):
-        li += (f'<li class="tk5-li" style="--c:{g["c"]};--cd:{g["cd"]}"><a class="tk5-a" href="#{g["id"]}">'
-               f'<span class="tk5-n" aria-hidden="true">{i:02d}</span><span class="tk5-t"><span class="tk5-k">{rng(g)}</span>'
-               f'<b>{E(g["name"])}</b><span class="tk5-q">{E(g["q"])}</span><span class="tk5-c">주제 {len(topics(g))}개</span></span></a></li>')
-    return f'<ol class="tk5" aria-label="음악이론 영역 5개">{li}</ol>'
-
-def section(i, g):
-    p = f'<p class="tk5-p">{E(g["p"])}</p>' if g.get('p') else ''
-    head = (f'<div class="tk5-hd" style="--c:{g["c"]};--cd:{g["cd"]}"><span class="tk5-big" aria-hidden="true">{i:02d}</span>'
-            f'<div><p class="tk5-k">{rng(g)}</p><h2 id="h-{g["id"]}">{E(g["name"])}</h2><p class="tk5-q">{E(g["q"])}</p>{p}</div></div>')
-    cards = ''.join(f'<a class="card" href="{fname(t)}"><span class="tag" style="--c:{g["c"]}">주제 {t["no"]:02d}</span>'
-                    f'<span class="nm">{E(t["title"])}</span><span class="de">{E(DESC.get(t["no"], t["goal"]))}</span></a>' for t in topics(g))
-    return f'<section class="tk5-sec" id="{g["id"]}">{head}<div class="grid">{cards}</div></section>'
-
-def body():
-    return ('\n<h2>영역으로 고르기</h2><p class="gsub">영역을 누르면 그 영역의 주제로 내려가요. 주제마다 배우기 · 해 보기 · 연습 문제 · 활동지 · 슬라이드가 있어요.</p>\n'
-            + panel() + '\n' + '\n'.join(section(i, g) for i, g in enumerate(GROUPS, 1)) + '\n')
+Q = 'html:not(#a):not(#b):not(#c) body main '
+CSS = '''@.pm{color:#20222B;margin:0 0 26px}@.pm h3{margin:0;padding:0;border:0;color:inherit}@.pm h3::before{content:none!important}@.pm :is(a,button){font:inherit;color:inherit;text-decoration:none}
+@.pm-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 40px;align-items:center;min-height:200px;margin-top:-14px;padding:0 0 8px}@.pm-t>div{align-self:center}@.pm-t img{display:block;width:100%;height:208px;object-fit:contain;object-position:center bottom}
+@.pm-t .ar{margin:0;font-size:18px;font-weight:800;color:var(--c)}@.pm-t h3{font-size:clamp(32px,3.5vw,60px)!important;font-weight:900!important;letter-spacing:-.055em;line-height:1.15;margin:2px 0 6px}@.pm-t .de{margin:0;font-size:19px;font-weight:600;line-height:1.5;color:#3E424F}
+@.pm-t .go{display:inline-flex;align-items:center;margin-top:12px;min-height:52px;padding:0 28px;border-radius:15px;background:var(--c);color:#fff;font-size:20px;font-weight:800}@.pm-t .go:hover{filter:brightness(.88)}
+@.pm-g{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));margin-bottom:6px}@.pm-g span{font-size:16px;font-weight:800;color:var(--c);padding-left:6px;white-space:nowrap;letter-spacing:-.04em}
+@.pm-k{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));height:clamp(290px,40vh,460px);border-radius:0 0 14px 14px;box-shadow:0 18px 30px -20px rgba(25,28,45,.5)}
+@.pm-k a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(clamp(290px,40vh,460px)*.3 + 12px) 0 0;background:linear-gradient(#ECEDF2,#fff 34%);border-top:9px solid var(--c);box-shadow:inset 1px 0 #C9CCD6,inset 0 -9px #DFE1E9;transition:padding .08s,box-shadow .08s;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@.pm-k a:first-child{border-bottom-left-radius:14px}@.pm-k a:last-child{border-bottom-right-radius:14px}
+@.pm-k a.b::after{content:"";position:absolute;z-index:2;left:68%;top:0;width:64%;height:30%;border-radius:0 0 7px 7px;background:linear-gradient(#3A3D4A,#15171F);box-shadow:inset 0 -8px #2B2E39;pointer-events:none}
+@.pm-k a span{writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(17px,1.42vw,25px);font-weight:750;letter-spacing:0;word-spacing:-.4em;line-height:1;white-space:nowrap}
+@.pm-k a:hover{background:color-mix(in srgb,var(--c) 13%,#fff)}@.pm-k a[aria-current],@.pm-k a:active{background:color-mix(in srgb,var(--c) 26%,#fff);box-shadow:inset 1px 0 #C9CCD6,inset 0 -2px #C9CCD6}@.pm-k a[aria-current] span{color:var(--c);font-weight:900}
+@.pm-k a.done::before{content:"";position:absolute;bottom:15px;width:8px;height:8px;border-radius:50%;background:var(--c)}@.pm-k a:focus-visible{outline:3px solid var(--c);outline-offset:-3px;z-index:3}
+@media (max-width:900px){@.pm-t{grid-template-columns:minmax(0,1fr) 42%;gap:0 10px;min-height:190px}@.pm-t img{height:190px}@.pm-t .de{font-size:16px}@.pm-g{display:none}@.pm-k{grid-template-columns:repeat(8,minmax(0,1fr));height:auto;row-gap:10px;box-shadow:none}@.pm-k a{height:246px;border-radius:0!important;padding-top:70px}@.pm-k a:nth-child(8n)::after{width:32%}@.pm-k a.b::after{height:26%}@.pm-k a span{font-size:17.5px}}
+@media (max-width:480px){@.pm-t .ar{font-size:15px}@.pm-t h3{font-size:27px!important}@.pm-t .go{font-size:18px;min-height:48px;padding:0 20px;margin-top:10px}@.pm-k a{height:236px}@.pm-k a span{font-size:16px}}
+'''.replace('@media', '\0').replace('@', Q).replace('\0', '@media')
+JS = r'''(function(){var D=DATA,R=document.querySelector('.pm'),K=R.querySelectorAll('.pm-k a'),q=function(s){return R.querySelector(s)},cur=-1,A,buf={};
+function set(i){cur=i;var d=D[i];R.style.setProperty('--c',d[3]);q('.ar').textContent=d[4]+', 추천 '+d[2]+'학년';q('.pm-t h3').textContent=d[0];q('.de').textContent=d[1];q('img').src='img/t'+('0'+(i+1)).slice(-2)+'.webp';q('.go').href=K[i].getAttribute('href');K.forEach(function(k,j){if(j===i)k.setAttribute('aria-current','true');else k.removeAttribute('aria-current')})}
+/* 건반 소리: common/lib/piano 녹음에서 가까운 음을 골라 빠르기로 맞춤 */
+var W=[0,2,4,5,7,9,11],S=['C','Ds','Fs','A'];
+function play(i){var m=48+12*Math.floor(i/7)+W[i%7];try{A=A||new (window.AudioContext||window.webkitAudioContext)();A.resume()}catch(e){return}
+var n=Math.round(m/3)*3,o=Math.floor(n/12)-1,f=S[(n%12)/3]+o,go=function(b){var s=A.createBufferSource(),g=A.createGain(),t=A.currentTime;s.buffer=b;s.playbackRate.value=Math.pow(2,(m-n)/12);g.gain.setValueAtTime(.55,t);g.gain.setValueAtTime(.55,t+.7);g.gain.exponentialRampToValueAtTime(.001,t+1.8);s.connect(g);g.connect(A.destination);s.start();s.stop(t+1.9)};
+if(buf[f])return go(buf[f]);fetch('../lib/piano/'+f+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return A.decodeAudioData(b)}).then(function(b){buf[f]=b;go(b)}).catch(function(){var s=A.createOscillator(),g=A.createGain(),t=A.currentTime;s.type='triangle';s.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);s.connect(g);g.connect(A.destination);s.start();s.stop(t+1.2)})}
+K.forEach(function(k,i){k.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;if(cur===i&&k.dataset.on)return;e.preventDefault();K.forEach(function(x){delete x.dataset.on});k.dataset.on=1;play(i);set(i)})});
+var s={};try{s=JSON.parse(localStorage.getItem('hj-music-v1')||'{}')}catch(e){}var f=0;K.forEach(function(k,i){if(s['t'+('0'+(i+1)).slice(-2)]){k.className+=' done';k.title='끝까지 본 주제'}});while(f<K.length-1&&/done/.test(K[f].className))f++;set(f)})()'''
 
 def main():
-    s = OUT.read_text(encoding='utf-8')
-    a = s.index('<!--/hj-hero-->') + len('<!--/hj-hero-->')
-    b = s.index('<footer class="hjfoot">')
-    s = s[:a] + body() + s[b:]
-    css = ('main .tk5-sec{scroll-margin-top:84px}main .tk5-sec:first-of-type .tk5-hd{margin-top:44px}'
-           'main .tk5-k{font-family:inherit}main .tk5-hd h2 small{display:none}html:not(#mz):not(#my):not(#mx):not(#mw):not(#mv) body main .tk5-sec .grid{row-gap:22px!important}')
-    style = f'<style id="mu-tk5">{tk5_css()}{css}</style>'
-    s = re.sub(r'<style id="mu-tk5">.*?</style>', '', s, flags=re.S)
-    s = s.replace('<!--hj-theme-->', style + '<!--hj-theme-->', 1)
-    OUT.write_text(s, encoding='utf-8')
-    print('ok', OUT.relative_to(ROOT), sum(len(topics(g)) for g in GROUPS), '주제')
-
-if __name__ == '__main__':
-    main()
+    import build as B
+    s = old = OUT.read_text(encoding='utf-8'); s = re.sub(r'<style id="mu-tk5">.*?</style>', '', s, flags=re.S)
+    i = s.index('<!--/hj-hero-->') + len('<!--/hj-hero-->'); j = s.index('<footer class="hjfoot">', i)
+    G = lambda n: next(g for g in GROUPS if g['lo'] <= n <= g['hi'])
+    keys = ''.join(f'<a style="--c:{G(t["no"])["c"]}" href="{B.fname(t)}"' + ('' if k % 7 in (2, 6) or k == len(B.TOPICS) - 1 else ' class="b"') + f' aria-label="{t["no"]}. {E(t["title"])}"><span>{B.KEY[k]}</span></a>' for k, t in enumerate(B.TOPICS))
+    area = ''.join(f'<span style="grid-column:span {g["hi"] - g["lo"] + 1};--c:{g["c"]}">{g["name"]}</span>' for g in GROUPS)
+    data = [[t['title'], DESC[t['no']], B.GR[t['no']], G(t['no'])['c'], G(t['no'])['name']] for t in B.TOPICS]
+    gold = ''.join(f'<h2 class="hj-gold">{g["name"]}</h2>\n<div class="grid hj-gold" id="{g["id"]}">' + ''.join(f'<a class="card" href="{B.fname(t)}"><span class="tag">주제 {t["no"]:02d}</span><span class="nm">{E(t["title"])}</span><span class="de">{E(DESC[t["no"]])}</span></a>' for t in B.TOPICS if g['lo'] <= t['no'] <= g['hi']) + '</div>\n' for g in GROUPS)
+    s = (s[:i] + f'\n<!--mu-menu--><style>{Q}h2.hj-gold{{display:none!important}}{CSS}</style><div class="pm"><div class="pm-t"><div aria-live="polite"><p class="ar"></p><h3></h3><p class="de"></p><a class="go">시작하기</a></div><img alt="" width="640" height="480" src="data:,"></div>'
+         f'<div class="pm-g" aria-hidden="true">{area}</div><nav class="pm-k" aria-label="음악이론 주제 22가지">{keys}</nav></div><script>{JS.replace("DATA", json.dumps(data, ensure_ascii=False, separators=(",", ":")), 1)}</script><!--/mu-menu-->\n{gold}' + s[j:])
+    s = re.sub(r'<p class="sub">.*?</p>', '<p class="sub">건반을 눌러 보세요. 흰 건반 하나가 주제 하나예요.</p>', s, count=1, flags=re.S)
+    if s != old: OUT.write_text(s, encoding='utf-8')
+    print('음악이론 메뉴', 'O' if s != old else '그대로')
+if __name__ == '__main__': main()

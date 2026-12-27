@@ -43,7 +43,7 @@ def main(sets=None):
     k = "const scale=W/cw.reduce"; assert hw.count(k) == 1   # 약속표는 칸 너비를 정해 줌
     hw = hw.replace(k, "if(c.cols&&c.cols.length===ncol){const q=c.cols.reduce((a,b)=>a+b,0);for(let i=0;i<ncol;i++)cw[i]=Math.floor(W*c.cols[i]/q)}" + k)
     h = rd('letter/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('letter/letter.css')), ('HWP', hw.replace('</script', '<\\/script')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('letter/letter.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('letter/letter.css')), ('HWP', hw.replace('</script', '<\\/script')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'look.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('letter/letter.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'letter.html').write_text(h, 'utf-8'); print('가정 알림장 letter.html — 차시', sum(map(len, Y.values())))
 

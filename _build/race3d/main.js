@@ -48,7 +48,7 @@
   }
   function nextQ() {
     S.i++; var q = S.qs[S.i]; $('qb').className = 'qb'; if (!q) { $('qb').hidden = true; $('bst').disabled = true; return }
-    $('qb').hidden = false; $('ask').innerHTML = (q.hard ? '<b>조금 어려운 문제</b> ' : '') + RQ.ask(q); $('q').innerHTML = RQ.html(q); fit($('q'));
+    $('qb').hidden = false; $('ask').innerHTML = (q.think ? '<b>생각하는 문제</b> ' : q.hard ? '<b>조금 어려운 문제</b> ' : '') + RQ.ask(q); $('q').innerHTML = RQ.html(q); fit($('q'));
     var lg = [0, 1, 2].some(function (k) { return RQ.optParts(q, k)[0].length > 7 }); $('an').innerHTML = [0, 1, 2].map(function (k) { return '<button type="button" data-l="' + (k - 1) + '"' + (lg ? ' class="lg"' : '') + ' aria-label="' + ['왼쪽', '가운데', '오른쪽'][k] + ' 문">' + RQ.optHtml(q, k) + '</button>' }).join('');
     S.asked = true; $('bst').disabled = false; lane(S.me.lane); S.gate = RW.gate(S.gs[S.i], [0, 1, 2].map(function (k) { return RQ.optParts(q, k) })); S.gate.scale.y = .01;
   }
@@ -58,8 +58,8 @@
     var q = S.qs[S.i], k = Math.max(-1, Math.min(1, Math.round(S.me.lat / RW.LANE))) + 1, ok = k === q.ok; S.asked = false; boost(false); $('bst').disabled = true; RW.gateShow(S.gate, q.ok, k); S.old = S.gate; S.gi = S.i;
     [].forEach.call($('an').children, function (b, i) { b.className += i === q.ok ? ' ok' : i === k ? ' no' : ''; b.setAttribute('aria-pressed', false) });
     var p = me.position.clone(); p.y += 1.5; var f = RW.at(S.me.s, 0), d = RW.V(Math.sin(f.th), 0, -Math.cos(f.th));
-    if (ok) { S.right++; S.me.turbo = 3; S.fb = 1.3; $('qb').classList.add('good'); $('ask').textContent = ''; $('q').textContent = '정답! 빨라져요'; RW.burst(p, 46, 0, d.multiplyScalar(26)); RS.ok() }
-    else { S.wrong.push(q); S.me.slow = 2.1; S.me.wob = 1; S.fb = 2.5; $('qb').classList.add('bad'); $('ask').textContent = ''; $('q').innerHTML = RQ.html(q, 1); fit($('q')); RW.burst(p, 30, 1, d.multiplyScalar(14)); RS.no() }
+    if (ok) { S.right++; S.me.turbo = 3; S.fb = 1.3; $('qb').classList.add('good'); $('ask').textContent = '정답! 빨라져요'; $('q').innerHTML = RQ.html(q, 1); fit($('q')); RW.burst(p, 46, 0, d.multiplyScalar(26)); RS.ok() }
+    else { S.wrong.push(q); S.me.slow = 2.1; S.me.wob = 1; S.wi = S.wi || []; S.wi.push(k); S.fb = 3; $('qb').classList.add('bad'); $('ask').textContent = '바른 답은 이것이에요. 까닭은 도착해서 봐요'; $('q').innerHTML = RQ.html(q, 1); fit($('q')); RW.burst(p, 30, 1, d.multiplyScalar(14)); RS.no() }
   }
   function rankOf() { return 1 + S.cars.filter(function (c) { return !c.me && (c.fin ? !S.me.fin || c.fin < S.me.fin : c.s > S.me.s) }).length }
   function step(dt) {
@@ -105,18 +105,30 @@
   }
   /* ── 결과 ── */
   function result() {
-    if (!S || S.st !== 'end') return; var n = S.qs.length, r = S.right / n, st = r >= .9 ? 3 : r >= .6 ? 2 : 1, b = DB.best[S.key], nb = !b || S.me.fin < b.t, open = ''; KIND.concat(COL.map(function (c) { return [0, c[1] + ' 차 색', c[2]] })).forEach(function (k) { if (k[2] && DB.star < k[2] && DB.star + st >= k[2]) open += (open ? ', ' : '') + k[1] });
+    if (!S || S.st !== 'end') return; var n = S.qs.length, r = S.right / n, st = r >= .9 ? 3 : r >= .6 ? 2 : r >= .4 ? 1 : 0, b = DB.best[S.key], nb = !b || S.me.fin < b.t, open = ''; KIND.concat(COL.map(function (c) { return [0, c[1] + ' 차 색', c[2]] })).forEach(function (k) { if (k[2] && DB.star < k[2] && DB.star + st >= k[2]) open += (open ? ', ' : '') + k[1] });
     DB.star += st; if (nb) DB.best[S.key] = { t: +S.me.fin.toFixed(2), p: S.log, kind: DB.kind }; save(); S.st = 'done'; RS.stop();
-    S.rv = S.wrong.slice(); S.txt = (b && nb ? '최고 기록이에요! ' : '') + (open ? '새로 열렸어요: ' + open : ''); S.star = st; paint(); $('hud').hidden = true; $('res').hidden = false; $('bPause').hidden = true;
+    S.rv = S.wrong.map(function (q, i) { return { q: q, off: [S.wi[i]], m: RQ.fix(q, S.wi[i]), c: 'no', tw: 0 } }); S.rv0 = S.rv.length; S.rvk = 0; S.txt = (b && nb ? '최고 기록이에요! ' : '') + (open ? '새로 열렸어요: ' + open : ''); S.star = st; paint(); $('hud').hidden = true; $('res').hidden = false; $('bPause').hidden = true;
   }
   function paint() {
-    var n = S.qs.length, q = S.rv[0], nm = S.cars.length < 2 ? '도착!' : S.cars[1].ghost ? (S.rank === 1 ? '지난 기록을 이겼어요' : '지난 기록이 조금 빨랐어요') : S.rank + '등으로 도착!';
+    var n = S.qs.length, x = S.rv[0], nm = S.cars.length < 2 ? '도착!' : S.cars[1].ghost ? (S.rank === 1 ? '지난 기록을 이겼어요' : '지난 기록이 조금 빨랐어요') : S.rank + '등으로 도착!';
     $('rbx').innerHTML = '<h2>' + nm + '</h2><div class="st" role="img" aria-label="별 ' + S.star + '개">' + [1, 2, 3].map(function (k) { return STAR(k <= S.star) }).join('') + '</div><div class="tb"><div><b>' + tm(S.me.fin) + '</b>걸린 시간</div><div><b>' + S.right + ' / ' + n + '</b>맞힌 문제</div></div>' + (S.txt ? '<p class="nt">' + S.txt + '</p>' : '') +
-      (q ? '<div class="rv"><p>틀린 문제 다시 풀기' + (S.rv.length > 1 ? ' (' + S.rv.length + '개 남음)' : '') + '</p>' + (RQ.ask(q) ? '<p class="ask">' + RQ.ask(q) + '</p>' : '') + '<div class="q">' + RQ.html(q) + '</div><div class="an">' + [0, 1, 2].map(function (k) { return '<button type="button" data-r="' + k + '"' + (RQ.optParts(q, k)[0].length > 7 ? ' class="lg"' : '') + '>' + RQ.optHtml(q, k) + '</button>' }).join('') + '</div></div>' : S.wrong.length ? '<div class="rv"><p>틀린 문제를 모두 다시 풀었어요</p></div>' : '') +
-      '<button type="button" class="go" data-a="again">한 번 더 달리기</button><button type="button" class="lk2" data-a="home">단원 고르기</button>';
-    var Q = $('rbx').querySelector('.q'); if (Q) setTimeout(function () { fit(Q) }, 0);
+      again(x) + '<button type="button" class="go" data-a="again">한 번 더 달리기</button><button type="button" class="lk2" data-a="home">단원 고르기</button>';
+    var Q = $('rbx').querySelector('.q'); if (Q) setTimeout(function () { fit(Q) }, 0); if (S.nt) $('rbx').appendChild(S.nt); else S.nt = lnote($('rbx'), 'race');
   }
-  $('rbx').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'again') return start(); if (b.dataset.a === 'home') return home(); var q = S.rv[0], k = +b.dataset.r; if (b.disabled) return; if (k === q.ok) { b.className += ' ok'; RS.ok(); [].forEach.call(b.parentNode.children, function (x) { x.disabled = true }); setTimeout(function () { S.rv.shift(); paint() }, 900) } else { b.className += ' no'; b.disabled = true; RS.no() } };
+  /* 틀린 문제: 까닭을 읽고 다시 고르기 → 맞히면 풀이 → 수만 바꾼 같은 꼴 하나(그것도 틀리면 한 번 더) (2026-12-26) */
+  function again(x) {
+    if (!x) return S.rv0 ? '<div class="rv"><p>놓친 문제를 모두 다시 풀었어요</p><p class="wy" style="text-align:center">같은 꼴 ' + S.rv0 + '개 가운데 ' + S.rvk + '개를 한 번에 맞혔어요.</p></div>' : '';
+    var q = x.q, n = S.rv.length;
+    return '<div class="rv"><p>' + (x.tw ? '수를 바꾼 같은 꼴' : '놓친 문제 다시 풀기') + (n > 1 ? ' (' + n + '개 남음)' : '') + '</p>' + (RQ.ask(q) ? '<p class="ask">' + RQ.ask(q) + '</p>' : '') + '<div class="q">' + RQ.html(q, x.done ? 1 : 0) + '</div>' +
+      (x.done ? '' : '<div class="an">' + [0, 1, 2].map(function (k) { var of = x.off.indexOf(k) >= 0; return '<button type="button" data-r="' + k + '" class="' + (RQ.optParts(q, k)[0].length > 7 ? 'lg' : '') + (of ? ' no' : '') + '"' + (of ? ' disabled' : '') + '>' + RQ.optHtml(q, k) + '</button>' }).join('') + '</div>') +
+      '<p class="wy ' + (x.c || '') + '" role="status">' + (x.m || '') + '</p>' + (x.done ? '<button type="button" class="nx" data-a="next">' + (x.tw && x.off.length < 2 || x.tw > 1 ? n > 1 ? '이어서' : '마치기' : '수를 바꾼 문제 풀기') + '</button>' : '') + '</div>';
+  }
+  function next() { var x = S.rv.shift(); if (x.tw && !x.off.length) S.rvk++; if (!x.tw || x.off.length && x.tw < 2) { var q; for (var i = 0; i < 20; i++) { q = RQ.twin(x.q, Math.random); if (RQ.html(q) !== RQ.html(x.q)) break } S.rv.unshift({ q: q, off: [], tw: x.tw + 1 }) } if (!S.rv.length && S.star < 1) { S.star = 1; DB.star++; save(); S.txt = '놓친 문제를 다 풀어서 별을 받았어요' } paint() }
+  $('rbx').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled || e.target.closest('.hjln')) return; if (b.dataset.a === 'again') return start(); if (b.dataset.a === 'home') return home(); if (b.dataset.a === 'next') return next(); if (!b.dataset.r) return;
+    var x = S.rv[0], q = x.q, k = +b.dataset.r; if (k === q.ok) { RS.ok(); x.done = 1; x.c = 'ok'; x.m = '<b>맞았어요.</b> ' + RQ.work(q) } else { RS.no(); x.off.push(k); x.c = 'no'; if (x.off.length > 1) { x.done = 1; x.m = '<b>이렇게 풀어요.</b> ' + RQ.clue(q) + ' ' + RQ.work(q) } else x.m = RQ.fix(q, k) }
+    paint(); var f = $('rbx').querySelector('[data-a=next]') || $('rbx').querySelector('.rv button:not(:disabled)'); if (f) f.focus({ preventScroll: true });
+  };
   function home() { RS.stop(); if (S) { S.cars.forEach(function (c) { if (!c.me) RW.remove(c.o) }); S = null; RW.build(500, DB.track) } app.className = 'home'; ['hud', 'res', 'pau', 'bPause', 'bQuit'].forEach(function (i) { $(i).hidden = true }); $('fx').classList.remove('on'); paused = false; draw() }
   function pause(on) { if (!S || (S.st !== 'run' && S.st !== 'count')) return; paused = on; $('pau').hidden = !on; if (on) { RS.stop(); $('bRes').focus() } else { RS.play(); document.activeElement && document.activeElement.blur() } }
 
@@ -125,7 +137,7 @@
   $('bst').addEventListener('pointerdown', function (e) { e.preventDefault(); boost(!S.me.boost) }); $('bst').onclick = function (e) { if (e.detail === 0) boost(!S.me.boost) };
   $('cv').addEventListener('pointerdown', function (e) { if (!S || S.st !== 'run') return; lane(S.me.lane + (e.clientX < innerWidth / 2 ? -1 : 1)) });
   addEventListener('keydown', function (e) {
-    if (!S || $('res').hidden === false) return; var k = e.key; if (k === 'Escape' || k === 'p') return pause(!paused); if (paused || e.target.tagName === 'INPUT') return;
+    if (!S || $('res').hidden === false || e.target.closest && e.target.closest('.hjln')) return; var k = e.key; if (k === 'Escape' || k === 'p') return pause(!paused); if (paused || e.target.tagName === 'INPUT') return;
     var f = { ArrowLeft: function () { lane(S.me.lane - 1) }, ArrowRight: function () { lane(S.me.lane + 1) }, 1: function () { lane(-1) }, 2: function () { lane(0) }, 3: function () { lane(1) }, ArrowUp: function () { boost(true) }, ArrowDown: function () { boost(false) } }[k]; if (f && !e.repeat) f(); if (f) e.preventDefault();
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(true) });

@@ -12,7 +12,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '_build/theme'))
-from apply_theme import unchrome, hero   # 메뉴 틀(2026-10-27)을 걷고 잘라 쓴 뒤 제목 띠만 다시 씌움
+from apply_theme import unchrome, hero, copyline   # 메뉴 틀(2026-10-27)을 걷고 잘라 쓴 뒤 제목 띠만 다시 씌움
 HOST = 'https://hongjihee1005.github.io/'
 NAVER = 'f2909b036dad06e0260e48b85281cadd0a734a9f'
 DESC = '초등교사 홍지희의 수업 자료실과 초등 수학 게임'
@@ -35,6 +35,7 @@ def page():
     s = re.sub(r'<meta name="description"[^>]*>\n?', '', s)
     s = re.sub(r'<title>[^<]*</title>\n?', lambda m: head, s, count=1)
     s = re.sub(r'<footer class="hjfoot"><p>[^<]*</p>(<p>만든 사람)', r'<footer class="hjfoot">\1', s)
+    j = s.index('</footer>'); s = s[:j] + copyline('index.html').replace('href="copyright.html"', 'href="hong_teacher/copyright.html"') + s[j:]   # 저작권 한 줄(2026-12-26)
     return hero(s)
 
 def main(out):

@@ -14,7 +14,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:
 :focus-visible{outline:3px solid light-dark(#2F6FC4,#8FB0E6);outline-offset:1px}
 .top{background:#0F1C33;display:flex;justify-content:space-between;padding:0 16px}.top a{color:#F6F1E8;text-decoration:none;min-height:46px;display:flex;align-items:center;font-size:15px;font-weight:600}.top a:hover{text-decoration:underline;text-underline-offset:5px}
 main{max-width:min(1560px,max(1180px,92vw));margin:auto;padding:16px 16px 30px}
-footer{text-align:center;color:var(--sub);font-size:14px;padding-bottom:26px}
+footer a{color:inherit}footer{text-align:center;color:var(--sub);font-size:14px;padding-bottom:26px}
 /* 머리 */
 .hd{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
 .hd h1{font-size:29px;letter-spacing:-.02em;line-height:1.25}
@@ -77,7 +77,7 @@ dialog h3{font-size:16px;margin:14px 0 2px}dialog table{width:100%;border-collap
 <body>
 <header class="top"><a href="index.html">← 창체 자료실</a><a href="../../index.html">홈</a></header>
 <main id="app"></main>
-<footer><p>만든 사람: 초등교사 홍지희</p></footer>
+<footer><p>&copy; 초등교사 홍지희 · <a href="https://hongjihee1005.github.io/hong_teacher/copyright.html" target="_blank" rel="noopener">저작권 안내</a></p></footer>
 <div id="print"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>/* 선생님 로고 — 도구 화면 제목 옆과 인쇄물 '만든 사람' 줄에 작게 */
@@ -121,7 +121,7 @@ document.head.append(css);
 
 function panel(){const h=at(),go=([u,n,k])=>`<a href="${u}${h&&k?'#'+h[1]+(k>1?'/'+(h[2]||1):''):''}">${n}</a>`;
  const mk=L.filter(t=>t[2]&&t[0]!==ME),ot=L.filter(t=>!t[2]&&t[0]!==ME);
- return `<b>${h?(h[2]?'이 차시로 이어서':'이 주제로 이어서'):'만들기와 놀이'}</b><div>${h&&h[2]?`<a href="index.html#${h[1]}/${h[2]}">수업 화면</a>`:''}${mk.map(go).join('')}</div><b>그 밖의 자료</b><div>${ot.map(go).join('')}<a href="index.html">창체 자료실</a></div>`}
+ return `<b>${h?(h[2]?'이 차시로 이어서':'이 주제로 이어서'):'만들기와 놀이'}</b><div>${h&&h[2]?`<a href="index.html#${h[1]}/${h[2]}">수업 화면</a>`:''}${mk.map(go).join('')}</div><b>그 밖의 자료</b><div>${ot.map(go).join('')}<a href="index.html">창체 자료실</a><a href="https://hongjihee1005.github.io/hong_teacher/copyright.html" target="_blank" rel="noopener">저작권 안내</a></div>`}
 function nav(){if(ME==='guide.html'||$('.ccn'))return;
  const a=$('.bar>a[href="index.html"],header.top>a[href="index.html"],.set>nav>a[href="index.html"],.r>a[href="index.html"]');if(!a)return;
  const d=document.createElement('details');d.className='ccn';d.innerHTML='<summary>다른 자료</summary><div class="ccp"></div>';

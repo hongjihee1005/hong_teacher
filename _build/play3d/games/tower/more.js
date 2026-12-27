@@ -1,13 +1,14 @@
 /* ===== 더한 활동(2026-12-25): 블록 빼기 · 불 켜진 창문 세기 · 두 모둠 대결 ===== */
-  var tab = 0, VS = null, LT = null;
+  var tab = 4, VS = null, LT = null;
   var SB = [{ n: '9까지 빼기', g: '1학년', h: 'sum9', e: '9 − ? = 4' }, { n: '10에서 빼기', g: '1학년', h: 'ten', e: '10 − ? = 7' }, { n: '20에서 빼기', g: '1~2학년', h: 'sub20', e: '20 − ? = 12' }, { n: '100에서 빼기', g: '2학년', h: 'hund', e: '100 − ? = 60' }],
     WN = [{ n: '한 층 세기', g: '1학년', e: '1층', r: 1 }, { n: '두 층 세기', g: '1학년', e: '2층', r: 2 }, { n: '열에서 몇 개 꺼졌을까', g: '1학년', e: '10 − ?', r: 1, off: 1 }, { n: '순식간에 세기', g: '2학년', e: '1.5초', r: 2, q: 1 }],
     BT = [{ n: '9까지 모으기', g: '1학년', h: 'sum9', e: '3 + ? = 8' }, { n: '10 만들기', g: '1학년', h: 'ten', e: '6 + ? = 10' }, { n: '20 만들기', g: '2학년', h: 'twenty', e: '13 + ? = 20' }, { n: '100 만들기', g: '2학년', h: 'hund', e: '30 + ? = 100' }];
-  function acts() { K.acts($('tb'), ['블록 쌓기', '블록 빼기', '불 켜진 창문', '두 모둠 대결'].map(function (n) { return [n, function (i) { tab = i; home() }] }), tab) }
-  function list() { return [MD, SB, WN, BT][tab] }
-  function starOf(i) { return tab === 0 ? db.st[i] || 0 : ((db.x || {})[tab + '_' + i]) || 0 }
+  var NEW = [{ n: '남김없이 쌓기', g: '모두 써서 층마다 꼭 맞게', e: '5 3 2 6 4', f: 'pk', o: pack }, { n: '모든 방법 찾기', g: '빠짐없이, 겹치지 않게', e: '10 = ? + ?', f: 'wy', o: ways }, { n: '두 층을 같게', g: '될까, 안 될까', e: '2 4 8', f: 'tw', o: twin }, { n: '승강기 운전', g: '가장 적게 눌러 가기', e: '9층은?', f: 'li', o: lift }, { n: '짝꿍 창문', g: '모아서 10이 되는 둘', e: '3과 7', f: 'pa', o: pair }];
+  function acts() { K.acts($('tb'), [['짜 맞추기', 4], ['몸풀기', 0], ['두 모둠 대결', 3]].map(function (q) { return [q[0], function () { tab = q[1]; home() }] }), tab === 4 ? 0 : tab === 3 ? 2 : 1) }
+  function list() { return [MD, SB, WN, BT, NEW][tab] }
+  function starOf(i) { return tab === 4 ? (db.y || {})[NEW[i].f] || 0 : tab === 0 ? db.st[i] || 0 : ((db.x || {})[tab + '_' + i]) || 0 }
   function save(t, i, n) { db.x = db.x || {}; db.x[t + '_' + i] = Math.max(db.x[t + '_' + i] || 0, n); db.save() }
-  function go(i) { if (tab === 0) open(i); else if (tab === 1) open(i, SB[i]); else if (tab === 2) win(i); else duel(i) }
+  function go(i) { if (tab === 4) return NEW[i].o(); if (tab === 0) open(i); else if (tab === 1) open(i, SB[i]); else if (tab === 2) win(i); else duel(i) }
   function quiet() { VS = LT = null; $('app').classList.remove('sub') }
   /* ---- 블록 빼기: 빼낸 자리는 기둥만 남은 쉼터가 됨 ---- */
   function subFloor(g, s) { var q = S.q, w = q.t * s, b = block(q.t, s, C[S.i % 6], q.t * q.u); S.full = b; g.add(b); if (!K.rm) K.tw(.4, function (t) { b.position.y = (1 - t) * 4 }, 'i').then(function () { K.snd.put() }); $('eq').innerHTML = q.t * q.u + ' − <i aria-label="빈칸">?</i> = ' + q.a[0] * q.u; S.gap = K.grp() }

@@ -1,0 +1,14 @@
+/* 교실 수학 놀이 점검: 문제의 답, 짝이 하나뿐인지, 도미노가 한 바퀴인지, 인쇄 쪽 수와 빠진 글 */
+const fs = require('fs'), D = __dirname, R = f => fs.readFileSync(D + '/' + f, 'utf8');
+eval(R('../mathdict/figs.js') + R('sheets.js') + ';global.MP=MP;global.CP=CP;global.FIG=FIG'); let bad = [], n = 0; const no = (w, m) => bad.push(w + ' ' + m);
+const ev = s => eval(s.replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/'));
+const val = s => { s = s.replace(/<[^>]+>/g, ''); let m = s.match(/^(\d+)과 (\d+)\/(\d+)$|^(\d+)와 (\d+)\/(\d+)$/); if (m) { m = m.filter(x => x !== undefined).map(Number); return m[1] + m[2] / m[3] } if (/^\d+\/\d+$/.test(s)) return eval(s); return /^[\d.]+$/.test(s) ? +s : NaN };
+for (const t in MP.TOP) for (let v = 0; v < 3; v++) { const Q = MP.TOP[t].all(v); n += Q.length; if (!Q.length) no(t + v, '문제 없음'); Q.forEach(q => { if (ev(q[0]) !== q[1] || q[1] < 0 || q[1] % 1) no(t + v, q.join()) }); for (const k of [3, 4, 5]) for (let i = 0; i < 30; i++) { const b = MP.board(t, v, k); n++; if (b.length !== k * k || b.some(x => !Q.some(q => q[1] === x))) no(t + v, '판'); if (MP.answers(t, v).length >= k * k && new Set(b).size !== k * k) no(t + v, '판에 같은 수') } }
+for (const k in MP.K) for (let v = 0; v < 3; v++) for (let i = 0; i < 150; i++) {
+  const P = MP.K[k].mk(v); n++; if (P.length < 8 || P.length > 12) no(k + v, '짝 수 ' + P.length);
+  P.forEach((p, a) => P.forEach((q, b) => { if (k === 'mul' && (ev(p[0]) === +q[1]) !== (a === b)) no(k + v, p + '/' + q); if (k === 'ten') { const x = v ? +p[0] : (p[0].match(/●/g) || []).length; if ((x + +q[1] === [10, 20, 100][v]) !== (a === b)) no(k + v, p + '/' + q) } if (k === 'dec' || k === 'frac' && v === 2) { if ((Math.abs(val(p[0]) - val(q[1])) < 1e-9) !== (a === b)) no(k + v, p + '/' + q) } if (a !== b && p[1] === q[1]) no(k + v, '같은 답 ' + p[1]) }))
+}
+for (const k of ['shape', 'solid', 'mul']) for (let v = 0; v < 3; v++) for (let i = 0; i < 60; i++) { const T = MP.tiles(k, v); n++; if (T.length !== 12) no(k, '조각 수'); let c = 0, s = new Set(); for (let j = 0; j < 12; j++) { s.add(c); c = T.findIndex(x => x.li === T[c].ri) } if (s.size !== 12 || c !== 0) no(k, '한 바퀴가 아님') }
+MP.LS.forEach((L, i) => { if (L.length !== 24 || L.some(p => p[0] >= p[1])) no('분수' + i, '카드') });
+for (const g of ['bingo', 'bignum', 'race', 'pairs', 'domino', 'fracwar', 'area']) { const M = MP[g], go = (S, i) => { if (i === M.opt.length) { for (let v = 0; v < 3; v++) for (const c of [1, 3, 24]) { S.v = v; S.c = c; const p = M.pages(S); n++; const w = g === 'bingo' ? (S.w === 'q' ? 1 : Math.ceil(c / 2)) : g === 'area' ? 2 : M.cnt ? c : 1; if (p.length !== w) no(g, '쪽 수 ' + p.length); if (/undefined|NaN|\[object/.test(p.join(''))) no(g, '빠진 글') } return } M.opt[i].l.forEach(o => go(Object.assign({}, S, { [M.opt[i].k]: o[0] }), i + 1)) }; go({}, 0) }
+console.log(bad.length ? [...new Set(bad)].slice(0, 12).join('\n') : `교실 수학 놀이 점검 통과 (${n}건)`); process.exit(bad.length ? 1 : 0);

@@ -11,24 +11,25 @@
   data/saja.txt     사자성어 `한글|한자|뜻|예문|글자 풀이(훈음·훈음·…)`
 '/'는 짝 맞추기에서 앞뒤를 나누는 자리(띄어쓰기 자리). 사자성어는 두 글자씩 나눔.
 사자성어 한자는 _build/hanja/data/hanja.csv(한국어문회 배정한자)에 있으면 급을 붙이고 한자 급수 페이지로 이어 줌.
-화면은 page.html + page.css + app.js. 아래쪽 '만든 사람'·홈 단추 조각은 _build/origami/의 것을 같이 씁니다.
-목록 common/words/index.html은 메뉴 페이지(손으로 고치고 apply_theme.py).
-고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py (자동 보완 run_all.py에도 들어 있음).
+화면은 page.html + page.css(학습지·인쇄) + say.css(2026-12-26 새 화면 '그림으로 보는 말') + app.js, 말 그림은 pic3d/(찍어서 common/words/img/로).
+공통 덮개를 입히지 않는 자체 화면. 고친 뒤 루트에서 python3 -B _build/logo/logo.py common/words/proverb.html common/words/idiom.html common/words/saja.html (자동 보완 run_all.py에도 들어 있음).
+메뉴 common/words/index.html은 menu.py.
 """
-import re, sys, csv, json, pathlib, unicodedata
+import base64, hashlib, importlib.util, io, re, sys, csv, json, pathlib, unicodedata
+from concurrent.futures import ProcessPoolExecutor
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
 N = 150
-AREAS = [  # (id, 파일, 이름, 아이콘, 색, 소개)
-    ('proverb', 'proverb.html', '속담', '💬', '#C0503A', '옛날부터 전해 오는, 삶의 지혜가 담긴 짧은 말이에요. 150개를 쉬운 것부터 10개씩 15단계로 나누었어요.'),
-    ('idiom', 'idiom.html', '관용어', '👥', '#2F74E0', '낱말 뜻을 그대로 더한 것과 다른, 새로운 뜻으로 굳어진 말이에요(예: 발이 넓다). 150개를 쉬운 것부터 10개씩 15단계로 나누었어요.'),
-    ('saja', 'saja.html', '사자성어', '📚', '#1C8C7A', ''),  # 소개 문장 없음(2026-12-20 선생님: 제목 아래 설명 필요 없음)
+sys.path[:0] = [str(ROOT / '_build/break')]
+import kit  # noqa: E402  위 막대·글꼴·꼬리말
+def _hz():   # 한자 글꼴 자르기는 한자 급수 방의 것을 함께 씀
+    sys.path.insert(0, str(ROOT / '_build/hanja')); sp = importlib.util.spec_from_file_location('hzbuild', ROOT / '_build/hanja/build.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+AREAS = [  # (id, 파일, 이름, 주된 색 --p, 추천 학년 — 2026-10-29 교육자팀이 정한 참고용)
+    ('proverb', 'proverb.html', '속담', '#C2541B', '추천 3~6학년'),
+    ('idiom', 'idiom.html', '관용어', '#1F66B0', '추천 5~6학년'),
+    ('saja', 'saja.html', '사자성어', '#2A7A4B', '추천 5~6학년'),
 ]
-# 추천 학년(2026-10-29 교육자팀, 이 자료에서 정한 참고용) — 관용어는 국어 5~6학년군 관용 표현과 이어짐
-GRTAG = {'proverb': '추천 3~6학년', 'idiom': '추천 5~6학년 · 국어 관용 표현', 'saja': '추천 5~6학년 · 한자 8~5급과 함께'}
-CREDIT = '뜻은 국립국어원 「표준국어대사전」 뜻풀이를 어린이 말로 쉽게 다듬은 것이에요. 예문은 이 자료를 위해 새로 지었어요.'
-HZ_FONT = '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&family=Noto+Serif+JP:wght@500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">'
+CREDIT = '뜻은 국립국어원 「표준국어대사전」의 뜻풀이를 어린이 말로 쉽게 다듬었고, 예문은 새로 지었어요.'
 
 def hanja_levels():
     m = {}
@@ -138,21 +139,25 @@ def check(area, rows, its):
     return bad
 
 def build(area, its):
-    _, fname, name, ico, acc, intro = next(a for a in AREAS if a[0] == area)
+    _, fname, name, main, grade = next(a for a in AREAS if a[0] == area)
     rd = lambda p: p.read_text(encoding='utf-8')
-    nav = ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == area else '') + f'>{i} {n}</a>' for k, f, n, i, *_ in AREAS)
+    out = ROOT / 'common' / 'words' / fname; old = rd(out) if out.exists() else ''
+    for i, it in enumerate(its): it.pop('p', 0); it.update({'p': 1} if (ROOT / f'common/words/img/{area[0]}{i + 1:03d}.webp').exists() else {})   # 그림(pic3d/)이 있는 말
     data = json.dumps({'area': area, 'name': name, 'items': its}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    intro = (intro + ' ' if intro else '') + '<span class="hj-grtag">' + GRTAG[area] + ' <small>참고용</small></span>'
-    rep = {'NAME': name, 'ICO': ico, 'INTRO': intro, 'NAV': nav, 'CREDIT': CREDIT + (' 한자 훈음·급수는 한국어문회 배정한자 기준이에요.' if area == 'saja' else ''),
-           'FONT': HZ_FONT if area == 'saja' else '', 'CSS': rd(HERE / 'page.css').replace('{ACC}', acc), 'HEADSNIP': rd(OG / 'head_snip.html'),
-           'FOOT': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '초등학생이 알아 두면 좋은 속담·관용어·사자성어 자료입니다.'),
-           'DATA': data, 'APP': rd(HERE / 'app.js'), 'HOMEFRAG': rd(OG / 'home.html').replace('{HOME}', '../../index.html')}
-    s = re.sub(r'\{([A-Z]+)\}', lambda m: rep.get(m.group(1), m.group(0)), rd(HERE / 'page.html'))
-    out = ROOT / 'common' / 'words' / fname
-    out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons)-->.*?<!--/hj-c(?:theme|icons)-->', '', t, flags=re.S)
-    if strip(old) == s: return False
+    nav = ''.join(f'<a href="{f}"' + (' aria-current="page"' if k == area else '') + f'>{n}</a>' for k, f, n, *_ in AREAS)
+    top = kit.icons(f'<header class="bk-top"><a href="index.html" aria-label="속담·관용어·사자성어 메뉴">{{i:back}}</a><i aria-hidden="true"></i><details class="bk-pop bk-sw wd-sw"><summary>{name}{{i:down}}</summary><div>{nav}</div></details><button type="button" id="lvPrev" aria-label="앞 단계">{{i:prev}}</button><details class="bk-pop wd-lvp"><summary><span id="lvNow"></span>{{i:down}}</summary><div id="wdLv"></div></details><button type="button" id="lvNext" aria-label="뒤 단계">{{i:next}}</button><i aria-hidden="true"></i>'
+        '<nav id="wdTabs" role="tablist"><button type="button" role="tab" data-t="learn">익히기</button><button type="button" role="tab" data-t="mean">뜻 고르기</button><button type="button" role="tab" data-t="expr">말 고르기</button><button type="button" role="tab" data-t="pair">짝 맞추기</button><button type="button" role="tab" data-t="print">인쇄</button></nav>'
+        '<span class="bk-sp"></span><button type="button" id="bkFull">{i:full}<span class="bk-hide">전체 화면</span></button></header>')
+    body = kit.icons(rd(HERE / 'page.html').replace('{HIDE}', '뒷말 가리기' if area == 'proverb' else '뜻 가리기').replace('id="t-learn"', f'id="t-learn" data-a="{area}"')); app = kit.icons(rd(HERE / 'app.js'))
+    src = f'<p class="wd-src">{CREDIT}' + (' 한자의 훈음과 급수는 한국어문회 배정한자를 따랐어요.' if area == 'saja' else '') + '</p>'
+    hz = ''
+    if area == 'saja': hz = HZB.serif(''.join(i['h'] for i in its), old)
+    css = f'{rd(ROOT / "_build/break/base.css")}\n:root{{--p:{main}}}\n{rd(HERE / "page.css")}\n{rd(HERE / "say.css")}'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 속담·관용어·사자성어 · 초등교사 홍지희</title>\n'
+         f'<meta name="description" content="초등 {name} 150개({grade}): 익히기, 뜻 고르기, 말 고르기, 짝 맞추기, 학습지 인쇄">\n<meta name="hj-notheme" content="1">\n'
+         f'<style>{kit.font(re.sub("[一-鿿豈-﫿]", "", top + body + app + data + src + kit.FOOT), old)}\n{hz}\n{css}</style></head><body data-k="words">\n{top}\n<main>\n{body}</main>\n{kit.FOOT}\n{src}\n'
+         f'<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>window.WD={data};\n{app}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
+    if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
 
 if __name__ == '__main__':
@@ -163,4 +168,8 @@ if __name__ == '__main__':
     if allbad: print('\n'.join(allbad[:60])); sys.exit('속담·관용어·사자성어 자료 점검 실패')
     print(f'속담·관용어·사자성어 자료 점검 통과 — {len(AREAS)}개 영역 × {N}개')
     if sys.argv[1:] == ['check']: sys.exit(0)
-    print(f'속담·관용어·사자성어 {sum(build(a, D[a]) for a, *_ in AREAS)}개 페이지 다시 만듦')
+    HZB = _hz()
+    try:   # 한글 글꼴을 한 번만 줄여 둠
+        t = kit.font(re.sub('[一-鿿豈-﫿]', '', json.dumps(D, ensure_ascii=False) + ''.join((HERE / n).read_text(encoding='utf-8') for n in ('build.py', 'page.html', 'app.js')) + kit.FOOT)); small = base64.b64decode(re.search(r'base64,([^)]+)\)', t)[1]); kit._src = lambda: small
+    except (TypeError, AttributeError): pass
+    with ProcessPoolExecutor(3) as ex: print(f'속담·관용어·사자성어 {sum(ex.map(build, [a[0] for a in AREAS], [D[a[0]] for a in AREAS]))}개 페이지 다시 만듦')

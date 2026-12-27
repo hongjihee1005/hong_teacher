@@ -5,12 +5,12 @@
 
 질병관리청 표 kdca.tsv(감염병포털 법정감염병 표 https://dportal.kdca.go.kr/pot/ii/sttyInftnsds/sttyInftnsds.do, 2026-12-22 읽음, 133줄 = 급 \t 이름 \t 코드 \t 신고 범위 환자/의사환자/병원체보유자)를 코드마다 붙여 함께 보여 줌.
 자료 codes.tsv.gz(make_data.py가 선생님 엑셀에서 뽑음)를 그대로 base64로 넣고 브라우저가 풀어 씀(DecompressionStream).
-고친 뒤 루트에서 python3 _build/theme/apply_content_theme.py work/disease-code/index.html (자동 보완 run_all.py에도 들어 있음).
+공통 덮개는 입히지 않음(업무 틀 _build/work). 자동 보완 run_all.py에도 들어 있음.
 """
 import base64, collections, gzip, json, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OG = ROOT / '_build' / 'origami'
+sys.path.insert(0, str(ROOT / '_build/work')); import shell   # 업무 공통 틀(2026-12-26)
 rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
 DATA = HERE / 'codes.tsv.gz'
 
@@ -68,18 +68,11 @@ def kdca():
 def build():
     n = check()
     s = rd(HERE / 'page.html')
-    rep = {'{CSS}': rd(ROOT / '_build/linktools/page.css') + '\n' + rd(HERE / 'disease.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
-           '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '질병코드로 법정감염병 표시를 찾아보는 업무 도구입니다.')
-                     + rd(OG / 'home.html').replace('{HOME}', '../../index.html'),
+    rep = {'{CSS}': shell.base() + '\n' + rd(HERE / 'disease.css'),
            '{N}': f'{n:,}', '{APP}': rd(HERE / 'disease.js'), '@KDCA@': json.dumps(kdca(), ensure_ascii=False, separators=(',', ':')), '@KURL@': KURL, '{DATA}': base64.b64encode(DATA.read_bytes()).decode()}
     for k, v in rep.items(): s = s.replace(k, v)
-    assert '종이접기 자료' not in s and '@KDCA@' not in s and '@KURL@' not in s
-    out = ROOT / 'work' / 'disease-code' / 'index.html'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    old = out.read_text(encoding='utf-8') if out.exists() else ''
-    strip = lambda t: re.sub(r'<!--hj-c(?:theme|icons|emfont)-->.*?<!--/hj-c(?:theme|icons|emfont)-->|<!--hj-emfont-->.*?<!--/hj-emfont-->', '', t, flags=re.S)
-    if strip(old) == strip(s): return False
-    out.write_text(s, encoding='utf-8'); return True
+    assert '@KDCA@' not in s and '@KURL@' not in s
+    return shell.write('work/disease-code/index.html', shell.wrap(s, 'disease'))
 
 
 if __name__ == '__main__':

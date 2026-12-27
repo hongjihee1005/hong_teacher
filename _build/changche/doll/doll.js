@@ -17,19 +17,15 @@ if(!K[P.k])P.k='stick';P.D=(P.D||[]).filter(d=>NM[d.w]&&PS[d.p]&&FC[d.f]&&FC[d.b
 const mk=(w,o)=>({w,p:'stand',f:'smile',b:'worry',a:'',l:0,sk:'',n:'',...o});
 if(!localStorage.getItem(KEY))P.D=[mk('girl'),mk('boy')];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
-let L=null,cur=null,R=[],q='',sel=-1,tt;const MAX=24;
+let TI=0,L=null,cur=null,R=[],q='',sel=-1,tt;const MAX=24;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)};
 const list=()=>P.tab?R:P.D,two=()=>P.k==='stick'&&P.two;
 /* ---- 그림 ---- */
 function raw(d,back){CCART.look=d.l;CCART.raw=1;const f=back?d.b:d.f;let s;try{s=H.person(d.w,`${/cane/.test(d.a)?'stand':d.p}/${f==='none'?'smile':f}${[...d.a.split('+'),d.sk].filter(Boolean).map(x=>'+'+x).join('')}`)}finally{CCART.raw=0;CCART.look=0}
- s=s.replace(/<ellipse[^>]*opacity="\.13"\/>/,'');if(f==='none')s=s.replace(/<!--f-->.*?<!--\/f-->/g,'');return s}
+ s=s.replace(/<ellipse[^>]*opacity="\.1\d*"\/>/g,'');if(f==='none')s=s.replace(/<!--f-->.*?<!--\/f-->/g,'');return s}
 /* 색칠용: 색을 빼고 선만 */
 const LN='#2E3440';
-function lines(s){const face=[];s=s.replace(/<!--f-->(.*?)<!--\/f-->/g,(m,x)=>{face.push(x.replace(/<[a-z]+[^>]* opacity="[^"]*"[^>]*\/>/g,'').replace(/fill="#(A8403A|F08A86|7A5A4C|6BB7E8)"/g,`fill="#fff" stroke="${LN}" stroke-width=".8"`).replace(/stroke="#(?!fff)[0-9A-Fa-f]{6}"/g,`stroke="${LN}"`));return`\u0001${face.length-1}\u0002`});
- s=s.replace(/<(path|circle|ellipse|rect)([^>]*?)\/>/g,(m,t,a)=>{if(/ opacity="/.test(a))return'';const o=a.replace(/ ?(fill|fill-opacity|stroke|stroke-width|stroke-linejoin|stroke-linecap)="[^"]*"/g,''),w=+(/stroke-width="([\d.]+)"/.exec(a)||[0,0])[1],J='stroke-linejoin="round" stroke-linecap="round"';
-  if(/fill="none"/.test(a)||(!/fill="/.test(a)&&w))return w>4.2?`<${t}${o} fill="none" stroke="${LN}" stroke-width="${w+1}" ${J}/><${t}${o} fill="none" stroke="#fff" stroke-width="${w-1}" ${J}/>`:`<${t}${o} fill="none" stroke="${LN}" stroke-width="${Math.min(w||1,1.2)}" ${J}/>`;
-  return`<${t}${o} fill="#fff" stroke="${LN}" stroke-width="1.1" ${J}/>`}).replace(/(<g fill="none" stroke=")#\w+/g,'$1'+LN);
- return s.replace(/\u0001(\d+)\u0002/g,(m,i)=>face[i])}
+const lines=s=>CCART.ink(s);
 /* ---- 오리는 선 : 그림을 작은 판에 칠해 바깥 모양을 따라감 ---- */
 const X0=-94,Y0=-196,GW=188,GH=250,Q=2,W=GW*Q,HH=GH*Q,mem=new Map();
 const base=(d)=>{const n=d.n?H.tw(d.n,10):0;return P.k==='finger'?{x:-81,y:7,w:162,h:37,r:3}:P.k==='stand'?{x:-Math.min(118,Math.max(80,n+16))/2,y:5,w:Math.min(118,Math.max(80,n+16)),h:28,r:4}:d.n?{x:-(Math.min(P.k==='stick'?136:134,n+16))/2,y:P.k==='stick'?6:3,w:Math.min(P.k==='stick'?136:134,n+16),h:P.k==='stick'?17:14,r:6}:null};
@@ -56,7 +52,7 @@ function doll(d,i,back,ct){const k=K[P.k],w=190/k.c/k.u,h=260/k.r/k.u,b=base(d),
   if(P.k==='finger')s+=`<path d="${Array.from({length:7},(_,j)=>`M${62+j*2.6} ${b.y+34}l-3.500 -30`).join('')}" stroke="#7E8A9A" stroke-width=".7" fill="none"/>`;
   if(d.n)s+=H.t(0,P.k==='finger'?b.y+b.h/2+4.6:ty,d.n,H.f1(fs),'#1B2436');
   if(P.k==='stand')s+=`<path d="M0 ${b.y+b.h+.6}V${b.y+16}" stroke="#1B2436" stroke-width="1.5"/><path d="M-50 71V54Q-50 43 -38 43H38Q50 43 50 54V71z" fill="${bg}" stroke="#6B7686" stroke-width=".7"/><path d="M0 42.500V55" stroke="#1B2436" stroke-width="1.5"/>`}
- const r=raw(d,back);s+=`<g ${g}>${P.cl?lines(r):r}</g>`;
+ const r=raw(d,back);s+=`<g ${g}>${P.cl?lines(r):CCART.tint(r,'d'+(++TI)+'_')}</g>`;
  const sx=back?0:Math.max(0,ct.x1-w/2+1)-Math.max(0,-w/2-ct.x0+1);/* 팔을 뻗어 칸을 넘으면 옆으로 */
  return`<svg viewBox="${H.f1(sx-w/2)} ${H.f1(k.b-h)} ${H.f1(w)} ${H.f1(h)}" aria-hidden="true">${s}</svg>`}
 let tk=0;
@@ -72,7 +68,7 @@ addEventListener('resize',size);
 const nrm=s=>s.replace(/[^0-9A-Za-z가-힣]/g,'').toLowerCase(),opt=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
 $('#sky').innerHTML='<svg viewBox="0 0 1600 340" preserveAspectRatio="none"><path d="M0 170C260 60 520 70 800 150s560 90 800-10v200H0z" fill="#C2E3A6"/><path d="M0 250c300-90 620-60 900-10s480 40 700-30v130H0z" fill="#93CC86"/></svg>';
 function rows(){let s='',a='';for(const u of L.filter(u=>!q||nrm(u.t+u.sub+u.a).includes(nrm(q)))){if(u.sub!==a)s+=`${a?'</ul>':''}<h2>${esc(a=u.sub)}</h2><ul>`;s+=`<li><button type="button" data-u="${L.indexOf(u)}" ${u===cur?'aria-current="true"':''}>${esc(u.t)}<small>나, ${esc(u.a)}</small></button></li>`}return s?s+'</ul>':'<p>찾는 말이 든 차시가 없어요. 다른 말로 찾거나 학년을 바꿔 보세요.</p>'}
-const thumb=w=>{CCART.look=0;const v=w==='baby'?'-37 -98 74 102':KIDW(w)?'-46 -129 92 133':'-58 -166 116 171';return`<svg viewBox="${v}" aria-hidden="true">${H.person(w,'stand/smile')}</svg>`};
+const thumb=w=>{CCART.look=0;const v=w==='baby'?'-37 -98 74 102':KIDW(w)?'-46 -129 92 133':'-58 -166 116 171';return`<svg viewBox="${v}" aria-hidden="true">${CCART.tint(H.person(w,'stand/smile'),'h'+w+'_')}</svg>`};
 function side(){return`<div class="gr"><button type="button" data-tab="0" aria-pressed="${!P.tab}">골라 만들기</button><button type="button" data-tab="1" aria-pressed="${!!P.tab}">역할놀이 인형</button></div>`+(P.tab?`<div class="gr g2">${[1,2,3,4,5,6].map(n=>`<button type="button" data-g="${n}" aria-pressed="${n===P.g}">${n}학년</button>`).join('')}</div><div class="q"><input id="q" type="search" autocomplete="off" aria-label="차시 찾기" placeholder="${P.g}학년에서 찾기" value="${esc(q)}"></div><div class="ls">${L?rows():'<p>가져오고 있어요</p>'}</div>`:`<div class="who"><p>누르면 종이에 더해져요.</p>${Object.keys(NM).map(w=>`<button type="button" data-w="${w}">${thumb(w)}${NM[w]}</button>`).join('')}</div>`)}
 const KIDW=w=>KIDS.includes(w),DRESS=w=>KIDW(w)||['teacher','teacherm','mom','dad','grandma','grandpa'].includes(w);
 function edit(){const d=list()[sel];if(!d)return P.tab&&cur?`<p>${cur.tch?`‘${esc(cur.a)}’ 인형은 선생님이 들어요. `:'인형을 누르면 표정과 옷을 바꿀 수 있어요. '}<a href="role.html#${esc(cur.id)}/${cur.i+1}.${cur.j}" target="_blank" rel="noopener">이 역할놀이 카드 보기</a></p>`+tog():'<p>인형을 누르면 이름, 표정, 옷을 바꿀 수 있어요.</p>'+tog();

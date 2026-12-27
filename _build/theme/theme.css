@@ -354,7 +354,7 @@ html .hj-hero .ts-chip>i{background:rgba(255,255,255,.1);color:color-mix(in srgb
  html .hj-top.open .hj-gnav.hj-gnav{gap:0;padding:6px 16px 14px;max-height:calc(100vh - 70px);overflow-y:auto}
  html .hj-top.open .hj-dd.hj-dd::before{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:10px 2px 8px;letter-spacing:-.01em}
  html .hj-top.open .hj-dd.hj-dd:has(.hj-ddm-g)::before{content:"학년별 수업"}
- html .hj-top.open .hj-dd.hj-dd:not(:has(.hj-ddm-g))::before{content:"교실 도구"}
+ html .hj-top.open .hj-dd.hj-dd:not(:has(.hj-ddm-g))::before{content:"선생님 컴퓨터"}
  html .hj-top.open .hj-ddm.hj-ddm.hj-ddm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0 0 12px!important;margin:0 0 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background:none!important}
  html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a{display:flex!important;align-items:center!important;justify-content:center!important;height:46px!important;min-height:0!important;padding:0 8px!important;border-radius:12px!important;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;font-size:15.5px!important;font-weight:650!important;text-align:center!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
  html .hj-top.open .hj-ddm.hj-ddm.hj-ddm a[aria-current]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper,#fff)!important}
@@ -559,7 +559,7 @@ html .hj-ddm:not(.hj-ddm-g) a[aria-current]{background:var(--bg2);color:var(--in
 html .hj-gnav>.hj-dd:last-child .hj-ddm{left:auto;right:0;transform:none}
 @media (max-width:1000px){html .hj-top.open .hj-ddm:not(.hj-ddm-g){grid-template-columns:repeat(3,minmax(0,1fr))}
  html .hj-top.open .hj-ddm:not(.hj-ddm-g) a{justify-content:center;background:var(--bg);border-color:var(--line)}
- html .hj-top.open .hj-dd+.hj-dd::before{content:"교실 도구";display:block;font-size:13px;font-weight:700;color:var(--soft);margin:6px 2px 6px}
+ html .hj-top.open .hj-dd+.hj-dd::before{content:"선생님 컴퓨터";display:block;font-size:13px;font-weight:700;color:var(--soft);margin:6px 2px 6px}
  html .hj-top.open .hj-dd:first-child::before{content:"학년별 수업";display:block;font-size:13px;font-weight:700;color:var(--soft);margin:6px 2px 6px}}
 html main .grid .room .ico{flex:none}
 html .hj-gn-s{font-size:.62em!important;letter-spacing:-.04em}
@@ -625,8 +625,8 @@ html .hj-ddm.hj-ddm-g a[aria-current]{background:var(--sel-bg);color:var(--sel-i
 html main .grid.six.six{padding:0;overflow:hidden}
 html main .grid.six .room.room{justify-content:center;padding:26px 12px}
 html main .grid.six>a.card:hover{background-color:var(--tint)!important}
-/* 꼬리말 아래까지 남색 */
-html:root{background:var(--navy)}
+/* 맨 밑바탕은 본문과 같은 색 — 남색으로 두면 쪽을 옮기거나 뒤로 갈 때 화면 전체가 한순간 남색으로 깜빡임(2026-12-26) */
+html:root{background:var(--bg)}
 html body{background:var(--bg)}
 html main>.hjfoot{padding-top:32px;padding-bottom:36px}
 /* 다크 모드: 판 경계 */
@@ -765,7 +765,8 @@ main .grid.hj-gold{display:none!important}
 .hj-ghub .hd-tab[aria-selected="true"]{background:#0F1C33;color:#C9D3E4}
 .hj-ghub .hd-tab[aria-selected="true"] b{color:#fff}
 .hj-ghub>.hj-gdir{display:none}
-.hj-ghub>.hj-gdir.on{display:block;animation:hdIn .22s ease-out}
+.hj-ghub>.hj-gdir.on{display:block}
+.hj-ghub:focus-within>.hj-gdir.on{animation:hdIn .22s ease-out}
 @keyframes hdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:560px){.hj-ghub .hd-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hj-ghub .hd-tab[aria-selected="true"]{background:#E8ECF3;color:#4B5465}:root:not([data-theme="light"]) .hj-ghub .hd-tab[aria-selected="true"] b{color:#0E131B}}
@@ -1686,7 +1687,7 @@ html .hj-ddm.hj-ddm-t a{justify-content:flex-start;min-height:38px;padding:6px 1
 /* 휴대폰 메뉴: 글자 링크 줄이 위아래 선에 붙던 것, 업무 묶음 이름표가 '교실 도구'로 나오던 것(2026-12-24) */
 @media (max-width:1000px){
  html:not(#hjz):not(#hjy):not(#hjx) body .hj-top.open .hj-gnav>a{display:flex!important;align-items:center!important;min-height:50px!important;height:auto!important;line-height:1.3!important;padding:0 4px!important}
- html:not(#hjz) .hj-top.open .hj-dd.hj-dd.hj-dd:has(.hj-ddm-t)::before{content:"교실 도구"}
+ html:not(#hjz) .hj-top.open .hj-dd.hj-dd.hj-dd:has(.hj-ddm-t)::before{content:"선생님 컴퓨터"}
  html:not(#hjz) .hj-top.open .hj-dd.hj-dd.hj-dd:not(:has(.hj-ddm-g)):not(:has(.hj-ddm-t))::before{content:"업무"}}
 /* ===== 학년 길잡이 학기 링크 한 줄로 (2026-12-24 선생님: '1학기·2학기 메뉴를 줄여서 한 줄로', '네모 메뉴 버튼 말고') — 테두리 없는 글자 링크 ===== */
 html:not(#hjz):not(#hjy):not(#hjx) body .hd-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:9px 18px!important}
@@ -1795,3 +1796,16 @@ html .hj-c::before{content:"\a9  "}
 html:not(#hjz) body .hjfoot>p.hj-cr a{display:inline-block;color:#fff!important;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:4px 2px;margin-left:4px}
 @media (max-width:860px){html:not(#hjz) body .hjfoot>p.hj-cr a{margin-left:0;padding-left:0}}
 @media print{html:not(#hjz) body .hjfoot>p.hj-cr{color:#000;border-color:#bbb}html:not(#hjz) body .hjfoot>p.hj-cr a{display:none}}
+/* 넓은 화면은 되도록 한 줄: 선생님 · 저작권 · 이메일·유튜브 */
+@media (min-width:861px){html:not(#hjz) body main:has(>.hjfoot)>.hjfoot:not(.hj-x){padding-top:8px!important;padding-bottom:8px!important;column-gap:22px!important;row-gap:0!important}
+ html:not(#hjz) body main>.hjfoot>p.hj-cr{flex:0 1 auto!important;order:0;border:0;padding:0;margin:0!important}
+ html:not(#hjz) body main>.hjfoot>.hj-contact{order:1}}
+/* 쪽마다 다른 설명 글은 제목 옆 소개와 겹쳐 화면에서 숨김 — 남색 줄을 짧게(HTML에는 그대로) */
+@media screen{html:not(#hjz) body main>.hjfoot>p:not(.hj-cr):not(.hj-contact){display:none!important}}
+@media (max-width:860px){html:not(#hjz) body main:has(>.hjfoot)>.hjfoot{row-gap:2px!important}html:not(#hjz) body main>.hjfoot>.hj-contact,html:not(#hjz) body main>.hjfoot .hj-fb{margin-top:0!important;margin-bottom:0!important}}
+/* ===== 메뉴 제목 띠(2026-12-27): 남색 띠를 걷고 바탕 위 큰 글자로. 사이트 메뉴 전체에 — 남색으로 되돌리지 말 것 ===== */
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero{background:none!important;border:0!important;box-shadow:none!important;color:var(--c-ink,#141A26)!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero::before,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero::after{display:none!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero :is(h1,.crumb,.crumb a,.crumb span,.crumb svg,.c-link){color:inherit!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero .sub,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero .sub *{color:var(--c-mute,#4E5768)!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero h1{font-size:clamp(34px,3.3vw,56px)!important;font-weight:800!important;letter-spacing:-.045em}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero h1 .h-ico{display:none!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero .hj-vid,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .hj-hero .hj-vid *{color:var(--c-ink,#141A26)!important}
+/* 위 메뉴가 여덟 개가 되어 좁은 컴퓨터 화면에서 넘치던 것(2026-12-27) */
+@media (min-width:1001px) and (max-width:1190px){html:not(#hjz):not(#hjy):not(#hjx) .hj-top .hj-gnav{gap:0!important}html:not(#hjz):not(#hjy):not(#hjx) .hj-top .hj-gnav :is(.hj-gl,.hj-ddb){font-size:14.5px!important;padding-left:6px!important;padding-right:6px!important;letter-spacing:-.03em}html:not(#hjz):not(#hjy):not(#hjx) .hj-top .hj-brand small{display:none}}

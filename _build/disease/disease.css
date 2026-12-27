@@ -1,39 +1,35 @@
-/* 법정감염병 코드 판별기 — 앞글자 dz- */
-:root{--g1:#A3271E;--g2:#A34A00;--g3:#24609F;--g4:#1A6E52;--g0:#4B5465}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#F29A90;--g2:#F0AE6B;--g3:#8FB9EC;--g4:#74CDA6;--g0:#B6BFCC}}
-:root[data-theme="dark"]{--g1:#F29A90;--g2:#F0AE6B;--g3:#8FB9EC;--g4:#74CDA6;--g0:#B6BFCC}
+/* 법정감염병 코드 판별기 — 앞글자 dz-. 찾기 칸이 가장 크고, 결과는 등급 색 판정판(2026-12-26) */
+:root{--g1:#A3271E;--g2:#94470A;--g3:#1F5C96;--g4:#1D6A4C;--g0:#4F5867}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#F6A79E;--g2:#F0B67C;--g3:#9CC4F0;--g4:#86D3AF;--g0:#BCC4D0}}
+:root[data-theme="dark"]{--g1:#F6A79E;--g2:#F0B67C;--g3:#9CC4F0;--g4:#86D3AF;--g0:#BCC4D0}
 .g1{--g:var(--g1)}.g2{--g:var(--g2)}.g3{--g:var(--g3)}.g4{--g:var(--g4)}.g0{--g:var(--g0)}.gq{--g:var(--g2)}
-.dz-q .lt-in{font-size:22px;font-weight:700}
-.dz-q .lt-btn{border-radius:10px}
-.dz-ex{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;margin-top:8px;font-size:15px;color:var(--soft)}
-.dz-ex span{margin-right:4px}
-.dz-ex button,.dz-more{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;border-radius:8px;padding:8px 10px;min-height:40px;cursor:pointer}
-.dz-ex button:hover,.dz-more:hover,.dz-li:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
-.dz-r{border-top:4px solid var(--g)}
-.dz-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;font-size:clamp(26px,3.4vw,34px);font-weight:800;line-height:1.3;color:var(--g)}
-.dz-n{margin:6px 0 0;font-size:20px;font-weight:700}
-.dz-n .c{font-variant-numeric:tabular-nums;margin-right:10px}
-.dz-p{margin:8px 0 0;font-size:17px}
-.dz-syn{margin:6px 0 0;font-size:15px;color:var(--soft)}
-.dz-h{margin:16px 0 4px;font-size:16px;font-weight:700}
-.dz-ul{list-style:none;margin:0;padding:0}
-.dz-ul>li{border-top:1px solid var(--line)}
-.dz-li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;padding:10px 6px;min-height:46px;cursor:pointer}
-.dz-li .c{font-weight:700;font-variant-numeric:tabular-nums}.dz-li small{display:block;color:var(--soft);font-size:14px}
-.dz-g{display:inline-block;color:var(--g);background:color-mix(in srgb,var(--g) 11%,transparent);border-radius:6px;padding:2px 8px;font-size:15px;font-weight:700;white-space:nowrap}
-.dz-t{border-collapse:collapse;width:100%;max-width:560px;font-size:17px}
-.dz-t th,.dz-t td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-weight:400}
-.dz-t thead th{font-size:14px;color:var(--soft);font-weight:700}
-@media (max-width:480px){.dz-li{grid-template-columns:62px minmax(0,1fr) auto;gap:4px 8px}.dz-q .lt-in{flex-basis:100%;font-size:20px}.dz-q .lt-btn{width:100%}}
+.dz-cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px clamp(28px,4vw,60px);margin-top:26px;align-items:start}
+.dz-ask label{display:block;font-weight:650;margin-bottom:8px}
+.dz-q{display:flex;border:2px solid var(--ink);border-radius:14px;background:var(--paper);padding:5px}
+.dz-q:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.dz-q input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:700 26px/1.3 var(--w-font);letter-spacing:-.02em;padding:10px 16px;outline:0}
+.dz-q input::placeholder{color:var(--soft);opacity:.6;font-weight:500}
+.dz-q .lt-btn{min-height:58px;padding:0 24px;font-size:18px;border-radius:9px}
+.dz-ex{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;margin:4px 0 26px;color:var(--soft);font-size:15.5px}
+.dz-ex button,.dz-more{font:inherit;font-weight:650;color:var(--acc);background:none;border:0;border-radius:8px;padding:0 10px;min-height:44px;cursor:pointer}
+.dz-ex button:hover,.dz-more:hover,.dz-li:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#dOut .lt-card{margin:0 0 34px}
+.dz-v{margin:0 0 16px;padding:18px 22px;border-radius:14px;background:color-mix(in srgb,var(--g) 13%,var(--paper));color:var(--g);font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.3;letter-spacing:-.03em}
+.dz-n{margin:0;font-size:20px;font-weight:700}.dz-n .c{font-variant-numeric:tabular-nums;margin-right:12px}
+.dz-p{margin:8px 0 0}.dz-syn{margin:8px 0 0;font-size:15.5px;color:var(--soft)}
+.dz-h{margin:24px 0 6px;font-size:17px;font-weight:700}
+.dz-ul,.dz-k{list-style:none;margin:0;padding:0}.dz-ul>li{border-top:1px solid var(--line)}
+.dz-li{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:9px 6px;min-height:50px;cursor:pointer}
+.dz-li .c{font-weight:700;font-variant-numeric:tabular-nums}.dz-li small{display:block;color:var(--soft);font-size:15px}
+.dz-g{display:inline-block;color:var(--g);background:color-mix(in srgb,var(--g) 13%,transparent);border-radius:6px;padding:2px 9px;font-size:15px;font-weight:700;white-space:nowrap}
+.dz-k>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:9px 0;font-weight:700}
+.dz-k small{display:block;font-size:15.5px;font-weight:400;color:var(--soft);overflow-wrap:anywhere}
+.dz-kl{margin:4px 0 0}
+.dz-a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .lt-note a{color:var(--acc)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .lt-btn.go{color:#0E131B!important}}
-:root[data-theme="dark"] main .lt-btn.go{color:#0E131B!important}
-/* 질병관리청 표 */
-.dz-kb{margin-top:18px;border-top:1px solid var(--line);padding-top:2px}
-.dz-k{list-style:none;margin:4px 0 0;padding:0}
-.dz-k>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:8px 0;font-size:17px;font-weight:700}
-.dz-k small{display:block;font-size:15px;font-weight:400;color:var(--soft);overflow-wrap:anywhere}
-.dz-kl{margin:8px 0 0}
-.dz-a{display:inline-flex;align-items:center;min-height:40px;font-size:16px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:4px}
-.dz-in{color:var(--acc)}
-.dz-yt{margin:-4px 0 12px;font-size:16px;color:var(--soft)}.dz-yt .dz-a{gap:6px;min-height:44px;margin-right:6px}
+aside h2{font-size:17px;margin:0}.dz-t{width:100%;border-collapse:collapse}.dz-t caption{text-align:left;color:var(--soft);font-size:15px;padding-bottom:8px}
+.dz-t th,.dz-t td{text-align:left;vertical-align:top;padding:11px 0;border-top:1px solid var(--line)}.dz-t th{color:var(--g);font-weight:750;width:84px}.dz-t small{display:block;color:var(--soft);font-size:14.5px}
+.dz-law{font-size:14.5px;line-height:1.55;color:var(--soft);margin:12px 0}.dz-links{margin:0;display:grid}
+@media (max-width:900px){.dz-cols{grid-template-columns:minmax(0,1fr)}aside{border-top:1px solid var(--line);padding-top:24px;max-width:520px}}
+@media (max-width:480px){.dz-q input{font-size:20px;padding:8px 10px}.dz-q .lt-btn{padding:0 14px;min-height:52px;font-size:16px}.dz-li{grid-template-columns:64px minmax(0,1fr) auto;gap:4px 8px}.dz-v{padding:14px 16px}}
+@media print{.dz-ask,.dz-ex,.w-more{display:none}}

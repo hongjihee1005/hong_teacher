@@ -7,6 +7,7 @@ var B={},C=URL.createObjectURL,R=URL.revokeObjectURL,F=window.fetch;URL.createOb
 window.fetch=function(q,o){var u=typeof q==='string'?q:q&&q.url;return u&&B[u]?Promise.resolve(new Response(B[u])):F.call(window,q,o)};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
  if(a.hasAttribute('download')){e.preventDefault();e.stopPropagation();return say("여기에서는 파일 저장이 안 돼요. 위쪽 '사이트에서 열기'에서 저장해 주세요.")}
+ var gm=h.match(/guide3d\/index\.html(?:#(\w+))?/),pm=/guide3d/.test(P)&&h.match(/^\.\.\/(\w+)\/index\.html/);if((gm||pm)&&parent!==window){e.preventDefault();e.stopPropagation();parent.postMessage(gm?'g3-guide:'+(gm[1]||''):'g3-open:'+pm[1],'*');return}
  if(/^(#|https?:|mailto:|blob:|data:)/.test(h))return;
  if(/(^|\/)index\.html([?#]|$)/.test(h)&&parent!==window){e.preventDefault();e.stopPropagation();parent.postMessage('g3-close','*');return}
  a.href=new URL(h,S+P).href;a.target='_blank';a.rel='noopener'},true)})();

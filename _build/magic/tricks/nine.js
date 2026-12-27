@@ -1,24 +1,12 @@
-/* 사라진 숫자 맞히기(9의 마술): 수 − 각 자리 숫자의 합 → 9의 배수 */
-window.TRICK = function (host, api) {
-  host.innerHTML = '<ol class="mj-steps"><li>네 자리 수를 하나 생각해요. <input class="mj-in" inputmode="numeric" maxlength="4" aria-label="네 자리 수"></li></ol><div class="mj-digs"></div><div class="mj-env" hidden><span>🎩 사라진 숫자는</span><b class="mj-pred">?</b></div><p class="tl-msg" aria-live="polite"></p>';
-  var ol = host.querySelector('.mj-steps'), D = host.querySelector('.mj-digs'), msg = host.querySelector('.tl-msg'), env = host.querySelector('.mj-env');
-  host.querySelector('input').addEventListener('input', function () {
-    var v = this.value.replace(/\D/g, ''); this.value = v; while (ol.children.length > 1) ol.lastChild.remove(); D.innerHTML = ''; env.hidden = true; msg.textContent = '';
-    if (v.length < 4 || v[0] === '0') return;
-    var n = +v, s = v.split('').reduce(function (a, b) { return a + +b }, 0), r = n - s, rs = String(r);
-    var li = document.createElement('li'); li.innerHTML = '각 자리 숫자를 모두 더해요: ' + v.split('').join(' + ') + ' = <b>' + s + '</b>'; ol.appendChild(li);
-    li = document.createElement('li'); li.innerHTML = '처음 수에서 그 합을 빼요: ' + n + ' − ' + s + ' = <b>' + r + '</b>'; ol.appendChild(li);
-    li = document.createElement('li'); li.innerHTML = '답에서 <b>0이 아닌 숫자 하나</b>를 눌러 숨겨요. 마술사는 나머지 숫자만 봐요.'; ol.appendChild(li);
-    D.innerHTML = rs.split('').map(function (d, i) { return '<button type="button" class="mj-dg" data-i="' + i + '"' + (d === '0' ? ' disabled' : '') + '>' + d + '</button>' }).join('');
-    D.onclick = function (e) {
-      var b = e.target.closest('.mj-dg'); if (!b || D.dataset.done) return; D.dataset.done = 1; var i = +b.dataset.i;
-      D.querySelectorAll('.mj-dg').forEach(function (x, j) { x.textContent = j === i ? '?' : rs[j]; x.classList.toggle('mj-hid', j === i) });
-      var rest = rs.split('').filter(function (_, j) { return j !== i }).reduce(function (a, b) { return a + +b }, 0), m = 9 - rest % 9; if (m === 0) m = 9;
-      env.hidden = false; host.querySelector('.mj-pred').textContent = m;
-      msg.innerHTML = '보이는 숫자의 합은 ' + rest + '. 숨긴 숫자는 <b>' + m + '</b>! <button type="button" class="tl-btn mj-show">숨긴 숫자 보기</button>';
-      msg.querySelector('.mj-show').onclick = function () { D.querySelector('.mj-hid').textContent = rs[i]; D.querySelector('.mj-hid').classList.add('mj-ok') };
-      api.done();
-    };
-    delete D.dataset.done;
+/* 사라진 숫자 맞히기: 수 − 각 자리 숫자의 합 = 9의 배수 */
+window.TRICK = function (a) {
+  a.pick('네 자리 수', 4, function (v) { return v.length < 4 || v[0] === '0' ? '네 자리 수를 써 주세요.' : '' }, function () { return 1000 + Math.floor(Math.random() * 9000) }, function (n) {
+    var g = String(n).split(''), s = g.reduce(function (x, y) { return x + +y }, 0), t = String(n - s);
+    a.ask('숫자를 모두 더하면', g.join(' + ') + ' =', s, function () { a.ask('처음 수에서 빼면', n + ' − ' + s + ' =', n - s, function () {
+      a.guide('답에서 숨길 숫자 하나를 눌러요(0은 빼고). 마술사는 나머지 숫자만 봐요.');
+      var d = a.el('<div class="dg">' + t.split('').map(function (x) { return '<button type="button"' + (x === '0' ? ' disabled class="z"' : '') + '>' + x + '</button>' }).join('') + '</div>'), end = false; a.box.appendChild(d); d.scrollIntoView({ block: 'nearest' });
+      d.onclick = function (e) { var b = e.target.closest('button'); if (!b || end) return; end = true; var k = [].indexOf.call(d.children, b), rest = 0; t.split('').forEach(function (x, i) { if (i !== k) rest += +x; d.children[i].disabled = true }); b.textContent = '?'; b.classList.add('hd'); var m = 9 - rest % 9;
+        a.wrote('마술사가 나머지 숫자만 보고 답을 써서 봉했어요!'); a.ready(m, '', '숨긴 숫자가 <b>' + t[k] + '</b>, 맞았어요!'); a.box.parentNode.querySelector('.go').addEventListener('click', function () { b.textContent = t[k] }, { once: true }) };
+    }) });
   });
 };

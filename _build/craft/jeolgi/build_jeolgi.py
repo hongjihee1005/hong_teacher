@@ -15,6 +15,8 @@ CR = HERE.parent
 ROOT = CR.parents[1]
 OG = ROOT / '_build' / 'origami'
 rd = lambda p: pathlib.Path(p).read_text(encoding='utf-8')
+import importlib.util as _U
+_sp = _U.spec_from_file_location('cr_build', CR / 'build.py'); _m = _U.module_from_spec(_sp); _sp.loader.exec_module(_m); _crcss = _m.css
 NAMES = ['입춘', '우수', '경칩', '춘분', '청명', '곡우', '입하', '소만', '망종', '하지', '소서', '대서',
          '입추', '처서', '백로', '추분', '한로', '상강', '입동', '소설', '대설', '동지', '소한', '대한']
 SEASON = lambda i: ['봄', '여름', '가을', '겨울'][(i - 1) // 6]
@@ -63,7 +65,7 @@ def page():
                                                       ('autumn', '가을', '입추부터 상강까지, 8월 초~10월 무렵', '#B4572A'),
                                                       ('winter', '겨울', '입동부터 대한까지, 11월 초~1월 무렵', '#4B5BA6')])]
     sys.path.insert(0, str(CR)); import build as _b
-    rep = {'{MONNAV}': _b.monnav('jeolgi'), '{CSS}': rd(CR / 'page.css') + rd(HERE / 'jeolgi.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
+    rep = {'{MONNAV}': _b.monnav('jeolgi'), '{CSS}': _crcss(HERE / 'jeolgi.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '절기마다 우리 풍속을 민화 그림체로 그린 1~6학년 색칠 도안입니다.'),
            '{HOMEFRAG}': rd(OG / 'home.html').replace('{HOME}', '../index.html'),
            '{DATA}': 'window.JG=' + json.dumps(data, ensure_ascii=False) + ';window.JS=' + json.dumps(seasons, ensure_ascii=False) + ';', '{APP}': rd(HERE / 'jeolgi_app.js')}

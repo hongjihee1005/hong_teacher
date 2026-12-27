@@ -182,16 +182,16 @@ const area=n=>{const W=innerWidth,H=innerHeight;if(W<=820)return n<0?[24,70,W-48
  const k=W>=1600&&H>=850?1.35:1,L=k*64,l=k*104;
  return n<0?[W*.04,40,W*.54,H-80]:n===0?[Math.max(W*.255*(k>1?.95:1),W>1100?320:0)+10,L,W-Math.max(W*.255,W>1100?320:0)-l-6,H-L-30]:n===1?[30,L-20,W-l-40,H-L-200*k]:n===2?[14,L,W-Math.max(W*.25,W>1100?290:0)-l-34,H-L-30]:n===3?[70,k*(W>1100?110:100),W-l-90,H-k*(W>1100?256:240)]:n===4?[Math.max(W*.27,W>1100?316:0),24,W-Math.max(W*.27,W>1100?316:0)-l-4,H-50]:[60,L-30,W-l-80,H-L-200*k]};
 const pose=n=>({a:area(n),t:n<0?54:TILT[n],o:n<0?0:1});
-const draw=()=>{const f0=Math.floor(pos),u=sm(pos-f0),A=pose(f0),B=pose(Math.min(N-1,f0+1)),R=A.a.map((v,i)=>mix(v,B.a[i],u)),th=mix(A.t,B.t,u),o=mix(A.o,B.o,u),rad=th*Math.PI/180;
+const draw=()=>{/* lo에서 hi로: 멀리 가도 사이 장은 한 묶음으로 한 번에 넘긴다 */const go1=pos!==to&&from!==to,lo=go1?Math.min(from,to):pos,hi=go1?Math.max(from,to):pos,f=go1?(pos-lo)/(hi-lo):0,u=sm(f),A=pose(lo),B=pose(hi),R=A.a.map((v,i)=>mix(v,B.a[i],u)),th=mix(A.t,B.t,u),o=mix(A.o,B.o,u),rad=th*Math.PI/180;
  const top=-(620*o)*Math.cos(rad)+60*Math.sin(rad)-40*(1-o),bot=930*Math.sin(rad)+48,s=Math.min(R[2]/mix(1000,1950,o),R[3]/((bot-top)*1.06));
  cam.style.transform=`translate(${(R[0]+R[2]/2).toFixed(1)}px,${(R[1]+R[3]/2-(top+bot)/2*s).toFixed(1)}px) scale(${s.toFixed(4)})`;
  world.style.transform=`translateZ(-450px) rotateX(${-th.toFixed(2)}deg) translateX(${mix(-450,0,o).toFixed(1)}px)`;
- const f=pos-f0,k=f>0?f0+1:-1;
- leaf.forEach((e,n)=>{const a=pos>=n?180:pos<=n-1?0:180*sm((f-.16)/.68),y=k<0?0:n===k+1?34*sm((1-f)*1.6):n===k-1&&n>0?34*sm(f*1.6):0;e.style.transform=`translateY(${y.toFixed(1)}px) rotateZ(${-a}deg)`;e.style.visibility=n===0||n===k||n===f0||n===Math.ceil(pos)+1?'visible':'hidden'});
- page[0][0].style.transform=`translateY(${pos>0?34*sm(pos*1.6):0}px)`;page[N-1][1].style.transform=`translateY(${pos<N-1?34*sm((N-1-pos)*1.6):0}px)`;
- for(const q of piece){const d=Math.abs(pos-q.s),seen=d<1&&(q.keep||q.v>.01||q.to),G=1-sm((d-.02)/.42),w=G*(q.to?spring(q.v):sm(q.v)),b=q.base*G*sm(q.v);
+ leaf.forEach((e,n)=>{const a=n<=lo?180:n>hi?0:180*sm((f-.16)/.68),y=!go1?0:n===hi+1?34*sm((1-f)*1.6):n===lo&&n>0?34*sm(f*1.6):0;e.style.transform=`translateY(${y.toFixed(1)}px) rotateZ(${-a}deg)`;e.style.visibility=n===0||n===lo||n===lo+1||n===hi||n===hi+1?'visible':'hidden'});
+ page.forEach((p,s)=>p.forEach(e=>e.style.visibility=s>lo&&s<hi?'hidden':''));
+ page[0][0].style.transform=`translateY(${lo>0||lo<0&&hi>0?34:lo===0?34*sm(f*1.6):0}px)`;page[N-1][1].style.transform=`translateY(${hi<N-1?34:go1?34*sm((1-f)*1.6):0}px)`;
+ for(const q of piece){const d=q.s===lo?f:q.s===hi?1-f:1,seen=d<1&&(q.keep||q.v>.01||q.to),G=1-sm((d-.02)/.42),w=G*(q.to?spring(q.v):sm(q.v)),b=q.base*G*sm(q.v);
   for(const e of q.e){e.style.visibility=seen?'visible':'hidden';if(seen)e.style.transform=`translateY(${(-b-(1-G*q.v)*q.up*.35).toFixed(1)}px) translateZ(${q.z}px) rotateX(${(q.dir*89.5*(1-w)).toFixed(2)}deg)`}}
- const k2=cl((pos+.42)/.3);cast[0].style.opacity=.3*k2;cast[1].style.opacity=.3*(1-k2)};
+ const k2=cl((lo+f+.42)/.3);cast[0].style.opacity=.3*k2;cast[1].style.opacity=.3*(1-k2)};
 /* ── 누르는 자리: 종이 그림 위에 단추를 맞춘다 ── */
 let hots=[];const rect=q=>{const a=q.e.map(e=>e.getBoundingClientRect()),x=Math.min(...a.map(r=>r.left)),y=Math.min(...a.map(r=>r.top));return{x,y,w:Math.max(...a.map(r=>r.right))-x,h:Math.max(...a.map(r=>r.bottom))-y}};
 const hot=L=>{hots=L.map(([q,name,f,ping])=>{const b=document.createElement('button');b.className='hot'+(ping?' ping':'');b.setAttribute('aria-label',name);b.onclick=()=>f(b);b.q=q;return b});$('slots').replaceChildren(...hots);seat()};
@@ -205,7 +205,7 @@ const ask=(q,s='')=>{$('q').innerHTML=q;$('s').textContent=s},say=(t='',k='')=>{
 const btn=(t,f,k='')=>{const b=document.createElement('button');b.className='b '+k;b.innerHTML=t;b.onclick=()=>f(b);return b},acts=(...b)=>$('a').replaceChildren(...b),html=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
 const col=(...b)=>{const d=html('<div class="col"></div>');d.append(...b);return d};
 const ok=new Set();
-const tabs=()=>$('idx').replaceChildren(...NAME.map((n,i)=>{const b=btn(n,()=>go(i));b.className=ok.has(i)?'ok':'';b.style.setProperty('--c',COL[i]);if(i===to)b.setAttribute('aria-current','page');return b}));
+const tabs=()=>$('idx').replaceChildren(...NAME.map((n,i)=>{const b=btn(n,()=>go(i,1));b.className=ok.has(i)?'ok':'';b.style.setProperty('--c',COL[i]);if(i===to)b.setAttribute('aria-current','page');return b}));
 const quiz=(q,s,A)=>{ask(q,s);say();acts(...A.map(([t,why,good])=>btn(t,b=>{if(good)return good();b.disabled=true;say(why,'no')})))};
 const REC=[['나무를 때던 부엌에서 버튼만 누르는 부엌으로 바뀌었어요.','쌀에 물을 붓고 익혀 밥을 지어요.'],['손으로 여러 번 하던 일을 기계가 대신해요.','물로 때를 빼서 옷을 깨끗하게 입어요.'],['여러 날 걸리던 소식을 바로 전하고, 얼굴도 볼 수 있어요.','보고 싶은 마음과 소식을 전해요.'],['훨씬 빠르게, 많은 사람이 함께 갈 수 있어요.','사람을 만나고 일을 하러 먼 곳에 가요.'],['기름불이 전깃불로 바뀌어 훨씬 밝고 안전해졌어요.','어두울 때 빛을 밝혀 책을 읽고 일해요.']];
 const end=()=>{const n=to;ok.add(n);tabs();hot([]);ask('방법은 <em>달라졌지만</em>,<br>하는 일은 <em>그대로</em>예요.');say();acts(html(`<div class="rec"><p><b>달라진 점</b>${REC[n][0]}</p><p><b>그대로인 점</b>${REC[n][1]}</p></div>`),btn(n<4?'다음 장 넘기기':'배운 것 말하기',()=>go(n+1),'go'))};
@@ -257,7 +257,7 @@ const RUN=[
  const menu=()=>{off();ask('이제 <em>내 말로</em> 이야기해 볼까요?','하나를 고르고, 달라진 점과 그대로인 점을 짝에게 말해 보세요.');say();acts(...T.map((t,i)=>btn(t[0],()=>{k=i;lv=0;fin[i].forEach(q=>show(q,1));say3()})))};menu()}];
 /* 불빛 장의 어둠: 켠 불을 중심으로 밝은 자리를 뚫는다 */
 const lamp=()=>{const D=$('dark'),night=to===4&&!$('a').querySelector('.rec');D.style.opacity=night&&pos===to?1:0;if(!night)return;if(on4<0){D.style.background='#0a0e26b8';return}if(on4===2){D.style.background='#fff2c412';return}const a=rect(lt[on4]),b=rect(ob[on4?2:0]),x=a.x+a.w/2,y=a.y+a.h*.45,q=Math.hypot(b.x+b.w/2-x,b.y+b.h/2-y)+(on4?b.w*.75:b.h*.6);D.style.background=`radial-gradient(circle at ${x}px ${y}px,#ffd77a22 0,#ffd77a10 ${q*.8}px,#0a0e26c4 ${q*1.12}px,#0a0e26d8 100%)`};
-const go=n=>{n=Math.max(-1,Math.min(N-1,n));if(n===to&&pos===to&&n>=0&&!ok.has(n))return;const same=n===to;from=pos;to=n;t0=performance.now();dur=2300*Math.min(1.5,Math.max(.4,Math.abs(to-from)));document.body.className='p'+n;document.body.style.setProperty('--sky',n<0?'#dfe7e6':SKY[n]);document.body.style.setProperty('--key',n<0?'#b5432f':COL[n]);on4=-1;pick=null;STEP=null;hot([]);aim();say();tabs();
+const go=(n,tab)=>{n=Math.max(-1,Math.min(N-1,n));if(n===to&&(pos!==to||n>=0&&!ok.has(n)))return;if(pos!==to)pos=Math.abs(pos-to)<=Math.abs(pos-from)?to:from;/* 넘기는 도중이면 가까운 장부터 */const same=n===pos;from=pos;to=n;t0=performance.now();dur=tab||Math.abs(to-from)>1?1300:2300;document.body.className='p'+n;document.body.style.setProperty('--sky',n<0?'#dfe7e6':SKY[n]);document.body.style.setProperty('--key',n<0?'#b5432f':COL[n]);on4=-1;pick=null;STEP=null;hot([]);aim();say();tabs();
  if(n<0){ask('옛날과<br>오늘날','가마솥과 전기밥솥, 무엇이 달라지고 무엇이 그대로일까요?');acts(btn('책 펼치기',()=>go(0),'go'))}else RUN[n]();if(same)seat();lamp();wake()};
 addEventListener('keydown',e=>{if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(to+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(to-1)});
 addEventListener('resize',()=>{draw();seat()});cam.onclick=()=>{if(to<0)go(0)};

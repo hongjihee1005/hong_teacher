@@ -6,19 +6,19 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; E = H.parent / 'escape'; ROOT = H.parent.parent; sys.dont_write_bytecode = True; sys.path.insert(0, str(E))
 from rooms import ROOMS, ORDER
 rd = lambda f: Path(f).read_text(encoding='utf-8')
-sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import wrapko, check3d, lines, start3d, fonts3d, play3d, card3d, story3d
+sys.path.insert(0, str(H)); sys.path.insert(0, str(H / 'voice')); import more as more_, steps; import wrapko, check3d, lines, start3d, fonts3d, play3d, card3d, story3d
 IDS = [f.stem for f in sorted((H / 'rooms').glob('*.py'))] if sys.argv[1] == 'all' else sys.argv[1].split(',')
 if len(IDS) > 1: sys.exit(max(subprocess.run([sys.executable, __file__, i, *sys.argv[2:]]).returncode for i in IDS))
 ID = IDS[0]; sp = importlib.util.spec_from_file_location('room3d', H / 'rooms' / (ID + '.py')); room3d = importlib.util.module_from_spec(sp); sp.loader.exec_module(room3d)
-r, K = room3d.R, room3d.CFG; print(ID, '자물쇠·장치', check3d.check(r)[0])
+r, K = room3d.R, room3d.CFG; bad = [m['k'] for m in more_.load()[ID] if m['k'] not in {o['id'] for s in r['scenes'] for o in s['objs'] if o.get('lock')}]; assert not bad, ('more.txt 자물쇠 없음', ID, bad); steps.attach(ID, [o for s in r['scenes'] for o in s['objs']]); print(ID, '자물쇠·장치', check3d.check(r)[0])
 def strip(o):
     o = dict(o)
     if 'lock' in o: o['lock'] = {k: v for k, v in o['lock'].items() if k != 'chk'}
     return o
 keys = 'title intro outro items flow story mission dialog outro_dialog combine'.split()
-data = dict(id=K['id'], idx=0 if K.get('solo') else ORDER.index(K['base']), g=K['g'], **{k: r[k] for k in keys}, scenes=[dict(s, objs=[strip(o) for o in s['objs']]) for s in r['scenes']])
+data = dict(id=K['id'], idx=0 if K.get('solo') else ORDER.index(K['base']), g=K['g'], more=more_.load()[ID], pool=more_.pool(ID, more_.mates(ID)), **{k: r[k] for k in keys}, scenes=[dict(s, objs=[strip(o) for o in s['objs']]) for s in r['scenes']])
 data['st'] = dict({'nm': '이름 또는 모둠', 'tm': '시간 제한', 'lk': '자물쇠', 'd': '', 'd2': ''}, **{k: (v.replace('{g}', str(K.get('gl', K['g']))) if isinstance(v, str) else v) for k, v in start3d.ST[ID].items() if k != 'f'})
-s = rd(E / 'escape.js')
+s = rd(E / 'fig.js') + rd(E / 'escape.js')
 def sub(a, b, n=1):
     global s
     assert s.count(a) == n, (s.count(a), a[:90]); s = s.replace(a, b)
@@ -50,7 +50,7 @@ sub("""</p></div><span class="es-wc es-wc-momo">' + CAST.full('momo', 'joy') + '
 # 탈출 글을 한 묶음으로(.es-wtx) — 방마다 다른 짜임에 쓰임
 sub("+ (OD.length ? '<div class=\"es-wlines\">'", "+ '<div class=\"es-wtx\">' + (OD.length ? '<div class=\"es-wlines\">'")
 sub("data-a=\"again\">처음부터 다시 하기</button></div>'", "data-a=\"again\">처음부터 다시 하기</button></div></div>'")
-sub("api.bar(''); sfx('win'); confetti();", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'win'); sfx('win');")
+sub("api.bar(''); sfx('win'); if (!re) confetti();", "api.bar(''); V3.attach(host.querySelector('.es-3d'), 'win'); sfx('win');")
 # 친구가 말할 때 3D 고개 움직임
 sub("function paintBud() {", "function paintBud() { V3.say(BUD && BUD.talk ? BUD.w : null);")
 # confirm() 대신 화면 안 물음

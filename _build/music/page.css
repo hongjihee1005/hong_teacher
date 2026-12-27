@@ -1,95 +1,7 @@
-:root{--bg:#FFF8F0;--paper:#fff;--ink:#2A221C;--soft:#5C5047;--line:#EADCCB;--acc:#7B4FC4;--acc2:#F1EAFB;
- --display:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--body:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1A17;--paper:#2A2420;--ink:#F4ECE3;--soft:#CDBFB1;--line:#4A3F37;--acc2:#3A2F4C}}
-:root[data-theme="dark"]{--bg:#1E1A17;--paper:#2A2420;--ink:#F4ECE3;--soft:#CDBFB1;--line:#4A3F37;--acc2:#3A2F4C}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.9vw,20px);line-height:1.6;overflow-x:hidden}
-body,h1,h2,h3,p,li,span,div,button,a,small,b,td,th{word-break:keep-all;overflow-wrap:break-word}
-main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,36px)}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,50px);margin:2px 0 0;line-height:1.2}
-.sub{color:var(--soft);margin:6px 0 14px}
-.mu-area{margin:0;color:var(--acc);font-weight:700}
-button{font:inherit;color:inherit;cursor:pointer}
-[hidden]{display:none!important}
-section{margin:26px 0}
-section>h2{font-family:var(--display);font-weight:400;font-size:clamp(25px,3vw,34px);margin:0 0 12px;border-bottom:3px solid var(--line);padding-bottom:4px}
-section>h2 small{font-family:var(--body);font-size:16px;color:var(--soft);margin-left:8px}
-.mu-top,.mu-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mu-ctl{margin:8px 0 0}
-.mu-b{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:7px 15px;font-size:clamp(15px,1.5vw,18px);font-weight:700}
-.mu-b:hover,.mu-b:focus-visible{border-color:var(--ink);outline:0}
-.mu-b.go{background:var(--acc);border-color:var(--acc);color:#fff}
-.mu-b[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc)}
-.mu-b.ok{background:#E3F4E9;border-color:#2E8B57;color:#1F5F3B}
-.mu-b.no{background:#FBE7E4;border-color:#C0392B;color:#8E2A20}
-.mu-toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-.mu-toc a{text-decoration:none;color:inherit;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
-.mu-sec{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin:0 0 14px}
-.mu-sec h3{margin:0 0 6px;font-size:clamp(21px,2.3vw,26px)}
-.mu-p p{margin:6px 0}
-.mu-p ul{margin:6px 0;padding-left:1.3em}
-.mu-p b,.mu-card b{color:var(--acc)}
-.mu-w{margin:10px 0 0}
-.svgw{background:#fff;border-radius:12px;padding:4px 8px;overflow-x:auto}
-.cap{margin:6px 0;color:var(--soft);font-size:clamp(15px,1.5vw,18px)}
-.mu-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px}
-.mu-cmpi{border:2px dashed var(--line);border-radius:14px;padding:10px}
-.mu-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
-.mu-li{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
-.mu-li b{font-size:clamp(18px,1.9vw,22px);color:var(--acc)}
-.mu-li span{font-size:15px}
-.mu-li i{font-style:normal;font-size:13px;color:var(--soft)}
-.mu-li:hover,.mu-li:focus-visible{border-color:var(--acc);outline:0}
-.mu-met{display:flex;flex-direction:column;gap:6px}
-.beats{display:flex;gap:4px}
-.bt{flex:1;text-align:center;border:2px solid var(--line);border-radius:10px;padding:4px 0;font-weight:700;font-size:15px;background:var(--paper)}
-.bt.s{border-color:var(--acc)}
-.bt.m{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
-.bt.on{background:var(--acc);color:#fff}
-.mu-keys .kb{--kw:clamp(30px,6.4vw,50px);position:relative;display:flex;width:calc(var(--n) * var(--kw));max-width:100%;height:clamp(130px,22vw,180px);user-select:none}
-.mu-keys{overflow-x:auto}
-.wk{flex:0 0 var(--kw);height:100%;background:#fff;color:#2A221C;border:1.5px solid #8C7E72;border-radius:0 0 8px 8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 6px;font-size:13px}
-.wk .g{font-weight:800;font-size:15px;color:#B4442F}
-.wk .e{font-size:10px;color:#6B5D52}
-.wk:active,.wk:focus-visible{background:#F1EAFB;outline:0}
-.bk{position:absolute;top:0;width:calc(var(--kw) * .6);height:60%;background:#2A221C;border:0;border-radius:0 0 6px 6px;z-index:2}
-.bk:active,.bk:focus-visible{background:#7B4FC4;outline:0}
-.ksf{max-width:300px}
-.mu-game .gq{max-width:260px}
-.gopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.gopts .mu-b{min-width:58px;justify-content:center;font-size:20px}
-.gmsg{min-height:1.5em;font-weight:700;margin:8px 0 0}
-.gsc{color:var(--soft);font-weight:700}
-.mu-jang .jrow{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:2px;max-width:760px}
-.jc{border:1.5px solid var(--line);background:var(--paper);text-align:center;padding:10px 0;font-weight:800;font-size:clamp(14px,1.8vw,19px);border-radius:6px}
-.jc.b1{border-left:4px solid var(--acc)}
-.jc.on{background:var(--acc);color:#fff}
-.mu-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
-.mu-card{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--cc,var(--acc));border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
-.mu-card b{font-size:clamp(18px,1.9vw,21px)}
-.mu-card .sub2{font-size:14px;color:var(--soft);font-weight:700}
-.mu-card p{margin:4px 0;font-size:16px}
-.mu-yt{margin-top:auto;font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
-.mu-tbw{overflow-x:auto}
-.mu-tb{border-collapse:collapse;width:100%;background:var(--paper);font-size:16px}
-.mu-tb th,.mu-tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle}
-.mu-tb th{background:var(--acc2)}
-.mu-tb .svgw{padding:0;background:transparent}
-.mu-tb svg.mu-staff{max-width:120px!important;margin:0 auto}
-.mu-q{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin:0 0 10px}
-.mu-q[data-ok]{border-color:#2E8B57}
-.qq{margin:0 0 6px;font-weight:700}
-.qopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.qmsg{min-height:1.4em;margin:8px 0 0;font-weight:700}
-.mu-q .svgw{max-width:520px}
-.mu-sum ul{background:var(--paper);border:2px solid var(--acc);border-radius:18px;padding:12px 16px 12px 2em;margin:0}
-.mu-sum li{margin:4px 0}
-.mu-note{color:var(--soft);font-size:15px}
-.mu-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
-.mu-pn a{text-decoration:none;color:inherit;border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:8px 14px;font-weight:700}
-.mu-credit{text-align:center;font-size:13px}
-.mu-sheetv{background:#fff;color:#2A221C;border:2px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+/* 음악이론·음악 감상실: 활동지·인쇄·악보·정간보·입체 그림 칸. 화면 짜임은 stage.css(2026-12-26에 나눔) */
 #muOut{display:none}
+.mu-pic{display:block;line-height:0;position:relative}
+.mu-pic svg{display:block;width:100%;height:auto}
 /* 활동지 */
 .ws{color:#1a1a1a;font-size:15px;line-height:1.55}
 .ws-top{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #333;padding-bottom:4px;font-size:18px}
@@ -108,22 +20,6 @@ section>h2 small{font-family:var(--body);font-size:16px;color:var(--soft);margin
 .ws .svgw{background:none;padding:0;max-width:640px}
 .ws-draw .mu-staff{max-width:640px!important}
 .ws-foot{text-align:right;font-size:12px;color:#777;margin-top:10px}
-/* 슬라이드 */
-#slides{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding:12px clamp(12px,3vw,40px)}
-.sl-bar{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--soft)}
-.sl-t{flex:1}
-#slBody{flex:1;overflow:auto;max-width:1100px;width:100%;margin:8px auto;font-size:clamp(20px,2.3vw,28px)}
-#slBody h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.4vw,52px);margin:8px 0 12px;color:var(--acc)}
-#slBody .mu-staff{max-width:min(100%,900px)!important}
-.sl-title{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:70%}
-.sl-title h2{font-size:clamp(44px,7vw,84px)!important}
-.sl-area{color:var(--soft);font-weight:700}
-.sl-sum li{margin:8px 0}
-.sl-nav{display:flex;justify-content:center;gap:12px}
-body.sl-on{overflow:hidden}
-.creditbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
-.tolist{display:none;align-items:center;gap:8px;font-family:var(--display,sans-serif);font-size:clamp(18px,1.8vw,22px);text-decoration:none;color:inherit;border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 22px}
-.tolist.on{display:inline-flex}
 @media print{
  @page{size:A4;margin:12mm}
  body{background:#fff}
@@ -165,10 +61,6 @@ body.sl-on{overflow:hidden}
 .orch div{border-radius:999px 999px 14px 14px;text-align:center;padding:8px 10px;font-weight:700;font-size:clamp(13px,1.6vw,17px)}
 .orch .o4{width:96%;background:#F6D6CF}.orch .o3{width:84%;background:#F6E7B8}.orch .o2{width:70%;background:#D3EBDD}.orch .o1{width:56%;background:#EAD9C4}
 .orch .o0{width:auto;border-radius:999px;background:#E6DDF5}
-.jc.long{font-size:clamp(10px,1.2vw,14px);letter-spacing:-.04em;white-space:nowrap}
-.rlg{display:flex;flex-wrap:wrap;gap:12px;font-size:15px;font-weight:700;margin:4px 0}.rlg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.mu-b.r1{border-color:#E0663A}.mu-b.r2{border-color:#2F74E0}
-
 /* 활동지 인쇄: 한 장을 꽉 채움 — 남는 높이는 쓰는 칸(줄)이 나눠 갖고, 쓰는 칸이 없으면 문제 사이를 넓힘(2026-10-07) */
 @media print{
  /* 여백을 종이 안에 둠: 인쇄 창의 '여백 없음' 설정이어도 흰 여백이 남게(2026-12-13 선생님: 감상실 활동지 여백 없음) */
@@ -182,109 +74,20 @@ body.sl-on{overflow:hidden}
  .ws-wr .ws-lines span{display:none}
  .ws-wr .ws-a{margin-top:2mm}
 }
-/* 활동지 묶음·붙어 있는 차례 막대·휴대폰(2026-10-29 기초 학습 다시 보기) */
-.mu-pg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;border:2px dashed var(--line);border-radius:999px;padding:3px 4px 3px 14px}
-.mu-pg>b{font-size:15px;font-weight:800;color:var(--soft);margin-right:2px}
-.mu-pg .mu-b{padding:5px 12px;font-size:clamp(14px,1.3vw,16px)}
-.mu-toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg,#F6F5F1) 92%,transparent);backdrop-filter:blur(6px);padding:8px 0;margin:10px 0 0;border-bottom:1px solid var(--line)}
-.mu-toc a.on{background:var(--acc);border-color:var(--acc);color:#fff}
-section[id^="s"]{scroll-margin-top:64px}
-@media (max-width:620px){
- .mu-top{gap:6px}
- .mu-b{padding:6px 11px;font-size:14.5px}
- .mu-pg{padding:2px 3px 2px 10px;border-radius:16px}
- .mu-pg>b{font-size:13px}
- .mu-pg .mu-b{padding:4px 9px;font-size:13.5px}
- .mu-toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px}
- .mu-toc::-webkit-scrollbar{display:none}
- .mu-toc a{flex:none;padding:3px 10px;font-size:13.5px}
-}
-@media print{.mu-toc{position:static}}
-/* 낱말 그림 카드·악기 그림(2026-12-13) */
-.mu-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
-.mu-term{display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.mu-pic{display:block;background:#FFF7E6;line-height:0}
-.mu-pic svg{display:block;width:100%;height:auto;max-height:150px}
-.mu-tt{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;flex:1}
-.mu-tt b{font-size:clamp(19px,2vw,22px);color:var(--acc)}
-.mu-tt p{margin:2px 0 8px;font-size:16px;line-height:1.55}
-.mu-tl{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 12px}
-.mu-tl a{font-size:14px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
-.mu-tl a:hover{text-decoration:underline}
-.mu-tnote{margin-top:6px}
-.mu-card.haspic .mu-pic{margin:-10px -14px 8px;border-radius:12px 12px 0 0}
-.mu-card.haspic .mu-pic svg{max-height:130px;margin:0 auto}
-.mu-card .mu-ph+.mu-yt{margin-top:2px}
 /* 입체 그림(three.js, app.js 끝 — 2026-12-16 예시: 장구) — 화면에서만, 인쇄는 평면 그림 */
 @media screen{
 .mu-pic.is3d{position:relative}
 .mu-pic.is3d>svg{display:none}
 .mu-pic.is3d>canvas{display:block;width:100%;height:150px;touch-action:pan-y;cursor:grab}
 .mu-pic.is3d.grab>canvas{cursor:grabbing}
-#slides .mu-pic.is3d>canvas{height:min(200px,26vh)}
 .mu-pic .p3-tag{position:absolute;transform:translate(-50%,-50%);font:700 12px/1 system-ui,sans-serif;color:#2A2140;background:rgba(255,253,248,.92);border:1.5px solid #5B3A9E;border-radius:999px;padding:3px 7px;pointer-events:none;white-space:nowrap}
 .mu-pic .p3-hint{position:absolute;right:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;color:#5B3A9E;opacity:.85;pointer-events:none;transition:opacity .4s}
 }
 @media print{.mu-pic>canvas,.mu-pic .p3-tag,.mu-pic .p3-hint{display:none}.mu-pic>svg{display:block}}
-/* 그림 크게 보기(2026-12-16 악기 카드, 2026-12-17 감상실 낱말 그림 카드도 · 큰 창 · 돌리기 단추) */
-.mu-card[data-pop],.mu-term[data-pop]{cursor:zoom-in;transition:transform .15s,box-shadow .15s}
-.mu-card[data-pop]:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,33,64,.14)}
-.mu-card[data-pop]:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.mu-card[data-pop] a,.mu-term[data-pop] a{cursor:pointer}
-.mu-pic{position:relative}
-.mu-zoom{position:absolute;left:8px;bottom:6px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(42,33,64,.2);background:rgba(255,255,255,.95);color:#2A2140;font:700 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(15,28,51,.12)}
-.mu-zoom span{font-size:14px}
-.mu-zoom:hover{background:#fff;border-color:rgba(42,33,64,.45)}
-.mu-zoom:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#slides .mu-zoom{display:none}
-body.mu-popon{overflow:hidden}
-.mu-pop{position:fixed;inset:0;z-index:9000;background:rgba(15,18,28,.62);display:flex;align-items:center;justify-content:center;padding:16px;animation:mupopf .18s ease-out}
-.mu-pop .mu-popc{position:relative;width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;cursor:auto;padding:16px 24px 20px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:mupopz .22s cubic-bezier(.2,.9,.3,1.2)}
-.mu-pop .mu-popc .mu-pic{margin:-16px -24px 0;border-radius:20px 20px 0 0;border-bottom:1px solid var(--line)}
-.mu-pop .mu-popc .mu-pic svg{max-height:min(58vh,520px);margin:0 auto}
-.mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(58vh,520px);touch-action:none}
-.mu-pop .mu-popc .mu-pic .p3-tag{font-size:14px;padding:4px 9px}
-.mu-pop .mu-popc .mu-pic .p3-hint{font-size:13px;right:12px;bottom:10px}
-.mu-pop .mu-popc b{font-size:clamp(24px,3vw,30px);margin-top:12px}
-.mu-pop .mu-popc .sub2{font-size:17px}
-.mu-pop .mu-popc p{font-size:19px;line-height:1.6;margin:4px 0 8px}
-.mu-pop .mu-popc .mu-yt{font-size:16px;margin-top:6px}
-.mu-pop .mu-popc .mu-tl{display:flex;flex-wrap:wrap;gap:8px 16px}
-.mu-pop .mu-popc .mu-tl a{font-size:16px}
-.mu-p3c{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.mu-p3l{font:700 13px/1 system-ui,sans-serif;color:var(--soft);margin-right:4px}
-.mu-p3c button{height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px/1 system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
-.mu-p3c button:hover{border-color:var(--acc);background:var(--acc2)}
-.mu-p3c button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.mu-p3c button.q{margin-left:auto;border-color:transparent;background:transparent;color:var(--soft)}
-.mu-p3c button.q:hover{color:var(--ink);background:transparent;text-decoration:underline}
-.mu-pop .mu-pic:not(.is3d)+.mu-p3c{display:none}
-.mu-popx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:10px;border:1px solid rgba(42,33,64,.2);background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:18px;font-weight:800;cursor:pointer;color:#2A2140}
-.mu-popx:hover{background:#fff;border-color:rgba(42,33,64,.45)}
-.mu-popx:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media (max-width:640px){
-  .mu-pop{padding:10px}
-  .mu-pop .mu-popc{padding:14px 16px 16px;max-height:calc(100vh - 20px)}
-  .mu-pop .mu-popc .mu-pic{margin:-14px -16px 0}
-  .mu-pop .mu-popc .mu-pic svg{max-height:min(48vh,92vw)}
-  .mu-pop .mu-popc .mu-pic.is3d>canvas{height:min(48vh,92vw)}
-  .mu-p3c{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .mu-p3l{grid-column:1/-1;margin:0 0 2px}
-  .mu-p3c button{padding:0 4px;font-size:14px}
-  .mu-p3c button.q{grid-column:1/-1;margin:0;height:32px}
-  .mu-pop .mu-popc p{font-size:17px}
-}
-@keyframes mupopf{from{opacity:0}to{opacity:1}}
-@keyframes mupopz{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mu-pop,.mu-pop .mu-popc{animation:none}.mu-card[data-pop],.mu-term[data-pop]{transition:none}}
-@media print{.mu-pop,.mu-zoom{display:none!important}}
 /* 오케스트라 입체 자리 · 진짜 소리 단추(2026-12-16 밤) */
 .mu-pic.orch3d{display:block;min-height:clamp(280px,44vw,430px);margin:10px 0 6px;border-radius:16px;overflow:hidden}
 .mu-pic.orch3d.is3d{min-height:0}
-#slides .mu-pic.orch3d{min-height:min(340px,46vh)}
-#slides .mu-pic.orch3d.is3d{min-height:0}
 .mu-pic.orch3d.is3d>canvas{height:clamp(280px,44vw,430px);touch-action:pan-y;cursor:grab}
-#slides .mu-pic.orch3d.is3d>canvas{height:min(340px,46vh)}
 .mu-pic.orch3d .p3-tag{font-size:13px;padding:4px 9px}
 .mu-pic.orch3d.is3d+.orch{display:none}
 .orch-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
@@ -298,3 +101,6 @@ body.mu-popon{overflow:hidden}
 .mu-snd:hover{background:#FFF4DE}.mu-snd.on{background:var(--cc,#5B3A9E);color:#fff}
 .mu-snd:focus-visible{outline:3px solid #5B3A9E;outline-offset:2px}
 @media print{.mu-pic.orch3d,.orch-btns,.orch-now,.mu-snd{display:none!important}.mu-pic.orch3d+.orch{display:flex!important}}
+
+.ws-box{border:1.4px solid #777;border-radius:3mm;margin-top:2mm}
+@media print{.ws-box{break-inside:avoid}}

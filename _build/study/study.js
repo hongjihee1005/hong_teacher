@@ -39,21 +39,25 @@ window.STUDY = function (G) {
   var K = ['m', 'w', 'p'].concat(D0.saja.length ? ['s'] : [], D0.en.length ? ['e'] : []), NK = K.length;
   var LBL = { m: '수학 ', w: '교과 낱말', p: '속담', s: '사자성어', e: '영어 낱말' }, CIR = '①②③④⑤';
   var KW = ['', '', '두', '세', '네', '다섯'][NK];
-  (function () {   // 하지 않는 가지는 숨기고 번호를 다시 붙임
-    var sec = { m: 'sdS1', w: 'sdS2', p: 'sdS3', s: 'sdS4', e: 'sdS5' };
-    Object.keys(sec).forEach(function (k) { var el = $(sec[k]), i = K.indexOf(k); if (i < 0) { el.hidden = true; el.innerHTML = '' } else el.querySelector('.sd-no').textContent = i + 1 });
-    var n = document.querySelector('.sd-calnote'); if (n) n.textContent = '⭐ ' + KW + ' 가지를 모두 마친 날 · ✔ 마친 가지 수 — 기록은 이 기기에만 저장돼요. 날짜를 누르면 그날 학습으로 가요.';
-  })();
+  /* 한 번에 한 가지씩(2026-12-26 재디자인): 위 줄에서 고르고, 마치면 '이어서' */
+  var SEC = { m: 'sdS1', w: 'sdS2', p: 'sdS3', s: 'sdS4', e: 'sdS5' }, NM = { m: '수학', w: '교과 낱말', p: '속담', s: '사자성어', e: '영어' }, tab = 'm';
+  Object.keys(SEC).forEach(function (k) { if (K.indexOf(k) < 0) { $(SEC[k]).innerHTML = ''; $(SEC[k]).hidden = true } });
+  $('sdNav').innerHTML = K.map(function (k) { return '<button type="button" role="tab" data-k="' + k + '">' + NM[k] + '<span class="sd-ok" data-k="' + k + '"></span></button>' }).join('');
+  function go(k) { tab = k; K.forEach(function (x) { $(SEC[x]).hidden = x !== k }); [].forEach.call($('sdNav').children, function (b) { b.setAttribute('aria-selected', b.dataset.k === k ? 'true' : 'false') }) }
+  $('sdNav').onclick = function (e) { var b = e.target.closest('button'); if (b) go(b.dataset.k) };
+  document.querySelectorAll('.sd-nx').forEach(function (b) { b.onclick = function () { go(K[K.indexOf(tab) + 1]); scrollTo(0, 0); var f = $(SEC[tab]).querySelector('.sd-in'); if (f) f.focus({ preventScroll: true }) } });
+  document.querySelector('.sd-calnote').textContent = '동그라미는 ' + KW + ' 가지를 모두 마친 날이에요. 기록은 이 기기에만 저장돼요.';
 
   /* ── 화면 ── */
   function norm(t) { return String(t).toLowerCase().replace(/[\s.,!?·'"“”‘’()~\-]/g, '') }
   function rec() { return R[ymd] = R[ymd] || {} }
   function mark() {
     var r = R[ymd] || {}, n = 0;
-    K.forEach(function (k) { var ok = k === 'm' ? r.m != null : !!r[k]; if (ok) n++; var el = document.querySelector('.sd-ok[data-k="' + k + '"]'); if (el) el.textContent = ok ? (k === 'm' ? '✔ ' + r.m + '/10' : '✔ 했어요') : '' });
+    K.forEach(function (k) { var ok = k === 'm' ? r.m != null : !!r[k]; if (ok) n++; var el = document.querySelector('.sd-ok[data-k="' + k + '"]'); if (el) el.textContent = ok ? (k === 'm' ? r.m + '/10' : '마침') : '' });
     $('sdProg').innerHTML = '<b>' + n + '</b> / ' + NK + ' 가지 마쳤어요' + '<span class="sd-bar"><i style="width:' + Math.round(n * 100 / NK) + '%"></i></span>';
     $('sdDone').hidden = n < NK;
-    if (n === NK) $('sdDone').innerHTML = '<p class="big">⭐ 오늘 학습을 모두 마쳤어요!</p><p>' + K.map(function (k) { return k === 'm' ? '수학 ' + r.m + '/10' : LBL[k] }).join(' · ') + '</p>';
+    if (n === NK) $('sdDone').innerHTML = '<p class="big">오늘 학습을 모두 마쳤어요!</p><p>' + K.map(function (k) { return k === 'm' ? '수학 ' + r.m + '/10' : LBL[k] }).join(' · ') + '</p>';
+    K.forEach(function (k, i) { var b = $(SEC[k]).querySelector('.sd-nx'); if (b) b.hidden = i === NK - 1 || !(k === 'm' ? r.m != null && (graded || r.m === 10) : r[k]) });
     cal();
   }
   function copyBox(label, target, cls) {
@@ -72,14 +76,14 @@ window.STUDY = function (G) {
   function pic(e, cls) {
     if (!e) return '';
     if (e.indexOf('fig:') === 0) { var f = window.FIG && FIG[e.slice(4)]; return f ? '<span class="' + (cls ? 'sdp-fig' : 'sd-fig') + '" aria-hidden="true">' + f() + '</span>' : '' }   // 수학 낱말: 그림 수학 사전 그림
-    return '<span class="' + (cls || 'sd-pic') + '" aria-hidden="true">' + esc(e) + '</span>';
+    return '<span class="' + (cls || 'sd-pic') + '" aria-hidden="true">' + esc(e.replace(/\uFE0F/g, '')) + '</span>';
   }   // 낱말 옆 그림(이모지, data/pics.txt)
   function say(t) { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u) } catch (e) {} }
 
   function load(s) {
     ymd = s; cur = day(s); ps = cur.m; graded = false;
     $('sdDate').value = ymd; $('sdRes').hidden = true; $('sdKey').setAttribute('aria-pressed', 'false');
-    $('sdTitle').textContent = kr(ymd); $('sdToday').hidden = ymd === today();
+    $('sdTitle').textContent = kr(ymd); go('m'); $('sdToday').hidden = ymd === today();
     $('sdGrade').hidden = false; $('sdAgain').hidden = true;
     $('sdInfo').textContent = '같은 날 같은 학년이면 누구나 같은 내용이에요. 차례대로 하고, 학습지로 인쇄해도 돼요.';
     var h = '<ol class="ex-ps">';
@@ -102,7 +106,7 @@ window.STUDY = function (G) {
     if (cur.s) bind($('sdSaja'), 's');
     // ⑤ 영어(3~6학년)
     h = ''; if (cur.e.length) {
-    cur.e.forEach(function (o, i) { h += '<div class="sd-er"><button type="button" class="ar-b sd-say" data-w="' + esc(o[0]) + '" aria-label="' + esc(o[0]) + ' 듣기">🔊</button><b lang="en">' + pic(o[2]) + esc(o[0]) + '</b><span class="sd-mean">' + esc(o[1]) + '</span>' + copyBox('따라 적기', o[0], 'en') + '</div>' });
+    cur.e.forEach(function (o, i) { h += '<div class="sd-er"><button type="button" class="ar-b sd-say" data-w="' + esc(o[0]) + '" aria-label="' + esc(o[0]) + ' 듣기">{i:sound}</button><b lang="en">' + pic(o[2]) + esc(o[0]) + '</b><span class="sd-mean">' + esc(o[1]) + '</span>' + copyBox('따라 적기', o[0], 'en') + '</div>' });
     $('sdEn').innerHTML = h; bind($('sdEn'), 'e');
     $('sdEn').querySelectorAll('.sd-say').forEach(function (b) { b.onclick = function () { say(b.dataset.w) } }); }
     var r = R[ymd] || {};
@@ -118,24 +122,24 @@ window.STUDY = function (G) {
     $('sdPaper').querySelectorAll('li').forEach(function (li) {
       var p = ps[+li.dataset.i], j = AR.judge(p.a, X.readSlot(li, p.a)), mk = li.querySelector('.ex-mk');
       if (j.ok) sc++;
-      li.classList.add(j.ok ? 'ok' : 'no'); mk.textContent = j.ok ? '⭕' : '❌';
-      if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = (j.near ? '💡 ' + esc(j.near) + ' ' : '') + '정답: <b class="ar-key">' + X.ansH(p.a) + '</b>'; li.appendChild(d) }
+      li.classList.add(j.ok ? 'ok' : 'no'); mk.innerHTML = j.ok ? X.MKO : X.MKX;
+      if (!j.ok) { var d = document.createElement('div'); d.className = 'ex-ans'; d.innerHTML = (j.near ? esc(j.near) + ' ' : '') + '정답: <b class="ar-key">' + X.ansH(p.a) + '</b>'; li.appendChild(d) }
       li.querySelectorAll('.ar-in').forEach(function (x) { x.disabled = true });
     });
     var r = rec(); if (r.m == null || sc > r.m) { r.m = sc; save() }
     $('sdRes').hidden = false; $('sdRes').className = 'ar-res ' + (sc >= 7 ? 'pass' : 'fail');
-    $('sdRes').innerHTML = '<p class="big">' + (sc === 10 ? '⭐ 모두 맞혔어요!' : sc >= 7 ? '👍 잘했어요!' : '💪 틀린 문제를 다시 살펴봐요!') + '</p><p>10문제 중 <b>' + sc + '문제</b> 맞힘</p>';
+    $('sdRes').innerHTML = '<p class="big">' + (sc === 10 ? '모두 맞혔어요!' : sc >= 7 ? '잘했어요!' : '틀린 문제를 다시 살펴봐요') + '</p><p>10문제 중 <b>' + sc + '문제</b> 맞힘</p>';
     $('sdGrade').hidden = true; $('sdAgain').hidden = false;
     window.ARok = null; mark();
   }
   function cal() {
     var d0 = parse(ymd), y = d0.getFullYear(), m = d0.getMonth(), first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), td = today(), h = '';
-    $('sdCalT').textContent = '📅 ' + y + '년 ' + (m + 1) + '월 도장';
+    $('sdCalT').textContent = y + '년 ' + (m + 1) + '월';
     for (var i = 0; i < 7; i++) h += '<span class="dy-wd">' + WD[i] + '</span>';
     for (i = 0; i < first.getDay(); i++) h += '<span></span>';
     for (var dd = 1; dd <= days; dd++) {
       var s = y + '-' + p2(m + 1) + '-' + p2(dd), r = R[s], n = r ? K.filter(function (k) { return k === 'm' ? r.m != null : r[k] }).length : 0;
-      h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (n >= NK ? ' dy-star' : n ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (n >= NK ? '⭐' : n ? '✔ ' + n : '') + '</small></button>';
+      h += '<button type="button" class="dy-day' + (s === ymd ? ' dy-cur' : '') + (s === td ? ' dy-td' : '') + (n >= NK ? ' dy-star' : n ? ' dy-done' : '') + '" data-d="' + s + '"><b>' + dd + '</b><small>' + (n >= NK ? X.MKO : n ? n + '가지' : '') + '</small></button>';
     }
     $('sdCal').innerHTML = h;
   }

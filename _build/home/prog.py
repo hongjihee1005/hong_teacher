@@ -1,0 +1,124 @@
+"""교육 프로그램 메뉴(project/index.html)와 방탈출 메뉴(project/escape/index.html)의 화면(2026-12-27). apply_theme.py의 put_gdir()가 부름.
+교육 프로그램 = 방마다 물건 하나와 바로 가기 숫자(마당·학년·단계), 방탈출 = 학년을 고르면 그 학년 다섯 방의 잠긴 문. 이름과 글은 원래 카드에서 읽음(카드는 지우지 말 것).
+방을 더하면: 카드 + ORD에 한 줄 + 물건 그림(art3d/prog.js → img/home/p-<이름>.webp). 방탈출은 카드(escape/build.py가 만듦) + project/escape/door/<방>.webp."""
+import re
+from pathlib import Path
+import importlib.util as U
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
+sp = U.spec_from_file_location('hj_subj', HERE / 'subj.py'); sj = U.module_from_spec(sp); sp.loader.exec_module(sj); hm = sj.hm
+R6 = lambda f, lab, n=6: (lab, [(str(i), f.format(i)) for i in range(1, n + 1)])
+G = R6('#', '학년')
+# 줄마다 네 방: (카드 주소, 그림, 한 줄, (이름표, [(글자, 주소)…]))
+ORD = [('놀며 익히기', [('math/index.html', 'math', '게임, 교구, 사고력까지 서른두 방', ('', [('교과수학게임', 'mathgame/index.html'), ('방탈출', 'escape/index.html')])),
+        ('play3d/index.html', '3d', '학년과 과목으로 고르는 입체 놀이', R6('play3d/index.html#g{}', '학년')),
+        ('../common/typing/index.html', 'typing', '교과서 낱말로 손가락 자리부터', ('', [('한글', '../common/typing/ko.html'), ('영어', '../common/typing/en.html'), ('게임', '../common/typing/game.html')])),
+        ('../special/cube/index.html', 'cube', '처음 맞추기부터 기록 재기까지 20차시', R6('../special/cube/m{}.html', '마당', 3))]),
+       ('겨루며 생각하기', [('../special/chess/index.html', 'chess', '말 이름부터 경기 운영까지 175차시', R6('../special/chess/m{}.html', '마당')),
+        ('../special/baduk/index.html', 'baduk', '작은 판에서 한 걸음씩 두어 보기', R6('../special/baduk/m{}.html', '마당')),
+        ('goldenbell/index.html', 'bell', '같은 책을 읽고 반 전체가 함께 푸는 퀴즈', None),
+        ('detective/index.html', 'detective', '글 속 단서로 사건을 푸는 읽기 놀이', R6('detective/index.html#g{}', '학년'))]),
+       ('읽고 함께 살기', [('reading/index.html', 'read', '여러 기관이 추천한 책을 고르는 책장', R6('reading/g{}.html', '학년')),
+        ('../thinking/index.html', 'think', '생각을 꺼내고 보이게 하는 23가지 방법', R6('../thinking/index.html#s{}', '단계', 5)),
+        ('changche/index.html', 'cc', '안전, 인성, 인권 수업의 영상과 활동지', R6('changche/index.html#m/{}', '학년')),
+        ('global/index.html', 'world', '지구촌 스무 주제를 배우고 실천하기', ('', [('함께 읽을 책', 'gced-books/index.html')]))])]
+def cards(s): return {m[1]: (re.sub(r'<.*?>', '', m[2]), re.sub(r'<.*?>', '', m[3] or ''), m[4] or '') for m in re.finditer(r'<a class="[^"]*card room[^"]*"[^>]*href="([^"]+)"[^>]*>(?:(?!</a>).)*?class="nm">(.*?)</span>(?:<span class="hj-mt">(.*?(?:</span></span>|</span>)))?(?:<small>(.*?)</small>)?(?:(?!<a ).)*?</a>', s, re.S)}
+def page(up, ink, body, js=''): return re.sub(r'style="--ink:[^"]*"', f'style="--ink:{ink};--n:2"', sj.wrap(3, 'math', up, body, js), count=1)
+def head(t, bk, u, extra=''): return f'<div class="sj-top"><div class="sj-h">{f"""<a class="sj-bk" href="{u}">{bk}</a>""" if bk else ""}<h2 class="sj-t">{t}</h2>{extra}</div></div>'
+def program(s):
+    C = cards(s); seen = set(); b = ''
+    def item(u, k, d, q):
+        n = C[u][0]; seen.add(u); f = f'img/home/p-{k}.webp'
+        im = f'<img src="../{f}" width="600" height="440" alt="">' if k and (ROOT / f).exists() else ''
+        l = ''
+        if q: l = '<p class="pg-l' + ('' if q[0] else ' pg-w') + '">' + (f'<span>{q[0]}</span>' if q[0] else '') + ''.join(f'<a href="{h}"' + (f' aria-label="{n} {a}{q[0]}"' if q[0] else '') + f'>{a}</a>' for a, h in q[1]) + '</p>'
+        return f'<li><a class="pg-a" href="{u}">{im}<b>{n}</b><small>{d}</small></a>{l}</li>'
+    for t, L in ORD: b += f'<section class="pg-r"><h3>{t}</h3><ul>' + ''.join(item(*x) for x in L if x[0] in C) + '</ul></section>'
+    rest = [u for u in C if u not in seen]
+    if rest: b += '<section class="pg-r"><h3>그 밖의 방</h3><ul>' + ''.join(item(u, '', C[u][1], None) for u in rest) + '</ul></section>'
+    return page('../', '#1D4E89', head('교육 프로그램', '', '') + f'<div class="pg">{b}</div>')
+def escape(s):
+    T = []
+    for m in re.finditer(r'<h2 class="sec-h">(.*?)</h2>(.*?)(?=<h2 class="sec-h">|<footer|$)', s, re.S):
+        c = cards(m[2])
+        if c: T.append((re.sub(r'<.*?>', '', m[1]).strip(), c))
+    b = tabs = ''; bd = ''; no = 0
+    for t, c in T:
+        rooms = {u: v for u, v in c.items() if u.endswith('.html') and (ROOT / 'project/escape/door' / (re.sub(r'(-3d)?\.html', '', u) + '.webp')).exists()}
+        for u, v in c.items():
+            if u not in rooms: bd += f'<a class="hj-tonly" href="{u}">{v[0]}</a>'
+        if not rooms: continue
+        g = re.match(r'(\d)학년', t); k = f'g{g[1]}' if g else 'gh'; no += 1
+        tabs += f'<button type="button" aria-pressed="false" data-k="{k}">{t if g else "역사"}</button>'
+        li = ''; tm = next((re.search(r'제한 (\d+)분', v[1])[1] for v in rooms.values() if '제한' in v[1]), '40')
+        for i, (u, v) in enumerate(rooms.items(), 1):
+            mt = v[1].split(' · ')[0]; st = re.split(r'(?<=[.!?])\s', v[2].split(' · 추천')[0]); nm = re.sub(r' 탈출$', '', v[0])
+            li += f'<li><a href="{u}"><img src="door/{re.sub(r"(-3d)?.html", "", u)}.webp" width="480" height="640" alt="" loading="lazy" decoding="async"><b>{nm}</b><span>{mt}</span><small>{st[0] if len(st[0]) > 24 or len(st) < 2 else " ".join(st[:2])}</small></a></li>'
+        b += f'<section class="ed" id="r-{k}" hidden><h3>{t}</h3><p class="ed-n">방 안에서 단서를 찾아 자물쇠를 풀어요. 한 방에 {tm}분까지 걸려요.</p><ul>{li}</ul></section>'
+    ex = f'<div class="sj-g"><p class="sj-m ed-t" role="group" aria-label="학년 고르기">{tabs}</p></div>'
+    n = f'<p class="ed-n hj-tonly">선생님용 {bd}</p>' if bd else ''
+    return page('../../', '#B0362B', head('수학 방탈출', '수학게임', '../math/index.html', ex) + f'<div class="ed-w">{b}{n}</div>', '<script>' + (HERE / 'door.js').read_text(encoding='utf-8') + '</script>')
+def hub(s): return page('../../', '#0F6C74', head('3D 체험관', '교육 프로그램', '../index.html'))
+HERO = ['screen', 'doc', 'print', 'class']   # 교실 도구 묶음 차례대로
+def tools(s):
+    """교실 도구: 묶음 넷을 나란히, 도구 이름과 쓰임이 한 화면에. 선생님 모드가 아니면 모두 숨기고 켜는 말만"""
+    b = ''; n = 0
+    for m in re.finditer(r'<h2 class="sec-h">(.*?)</h2>(.*?)(?=<h2 class="sec-h">|<footer|$)', s, re.S):
+        c = cards(m[2])
+        if not c: continue
+        t = re.sub(r'^\W+', '', re.sub(r'<.*?>', '', m[1])).strip(); li = ''; on = 0
+        for u, v in c.items():
+            tm = 1   # 2026-12-27 선생님 요청: 교사 메뉴를 끄면 도구가 하나도 안 보임
+            li += f'<li{" class=tk-t" if tm else ""}><a href="{u}"><b>{v[0]}</b><small>{v[1]}</small></a></li>'
+        k = HERO[n] if n < len(HERO) else ''; n += 1; f = f'img/home/t-{k}.webp'
+        b += f'<section{"" if on else " class=tk-t"}>' + (f'<img src="../{f}" width="600" height="440" alt="">' if (ROOT / f).exists() else '') + f'<h3>{t}</h3><ul>{li}</ul></section>'
+    k = s.count('hj-tonly card')
+    return page('../', '#2B4A7C', head('선생님 컴퓨터', '', '') + f'<div class="tk">{b}</div><p class="tk-m">잠겨 있어요. 선생님만 여는 컴퓨터예요. <button type="button" onclick="document.querySelector(\'.hj-tbtn\').click()">선생님 모드 켜기</button></p>')
+LT = [('capture.html', 'cap'), ('zoom.html', 'zoom'), ('pin.html', 'pin'), ('postit.html', 'post')]
+def screen(s):
+    """화면 도구 넷 : 이름은 이 쪽의 카드에서, 쓰임은 교실 도구 메뉴의 카드에서"""
+    C = cards(s); D = {u.split('/')[-1]: v[1] for u, v in cards((ROOT / 'tools/index.html').read_text(encoding='utf-8')).items() if 'lesson-tools/' in u}
+    li = ''.join(f'<li><a class="pg-a" href="{u}"><img src="../img/home/t-{k}.webp" width="600" height="440" alt=""><b>{C[u][0]}</b><small>{D.get(u, "")}</small></a></li>' for u, k in LT if u in C)
+    return page('../', '#2B4A7C', head('화면 도구', '선생님 컴퓨터', '../tools/index.html', '<p class="sj-vd"></p>') + f'<div class="pg"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
+                "<script>document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('.hj-hero .hj-vid');if(v)document.querySelector('.sj-vd').append(v)})</script>")
+CR = [('1학기', [('m3', 'bagcard'), ('m4', 'sprout'), ('m5', 'carnation'), ('m6', 'mobile'), ('m7', 'melon')]), ('2학기', [('m9', 'applebasket'), ('m10', 'mooncard'), ('m11', 'hedgehog'), ('m12', 'ornament'), ('m1', 'bokpouch')])]
+def craft(s):
+    """계절·행사 만들기: 달마다 도안을 오려 낸 종이 작품 하나씩을 빨랫줄 두 줄(1학기·2학기)에. 달 이름과 작품은 원래 카드에서. 그림 craft/img/(오리는 법 _build/craft/cut/)"""
+    C = cards(s); b = ''
+    for t, L in CR:
+        li = ''
+        for k, w in L:
+            v = C.get(k + '.html')
+            if not v: continue
+            m, n = v[0].split(' ', 1)
+            li += f'<li data-m="{k[1:]}"><a href="{k}.html"><span class="mk-i"><img src="img/{w}.webp" alt=""></span><b>{m}</b><span>{n}</span><small>{re.sub(r", 1~6학년$", "", v[2])}</small></a></li>'
+        b += f'<section class="mk-r"><h3>{t}</h3><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 80 100 0"/></svg><ul>{li}</ul></section>'
+    g = ''.join(f'<a href="learn.html#g{i}" aria-label="교과 학습 도안 {i}학년">{i}</a>' for i in range(1, 7))
+    sn = ''.join(f'<a href="jeolgi.html#s-{k}">{n}</a>' for k, n in (('spring', '봄'), ('summer', '여름'), ('autumn', '가을'), ('winter', '겨울')))
+    def fan(L): return '<span class="mk-f">' + ''.join(f'<img src="{x}" alt="" loading="lazy">' for x in L) + '</span>'
+    e = (f'<li><a class="mk-a" href="jeolgi.html">{fan(["jeolgi/j23/g3_thumb.jpg", "jeolgi/j01/g3_thumb.jpg", "jeolgi/j07/g3_thumb.jpg"])}<b>24절기 색칠 도안</b><small>절기마다 우리 풍속을 민화 그림으로</small></a><p class="pg-l pg-w">{sn}</p></li>'
+         f'<li><a class="mk-a" href="learn.html">{fan(["learn/l12/thumb.jpg", "learn/l02/thumb.jpg", "learn/l05/thumb.jpg"])}<b>교과 학습 도안</b><small>만들면서 배우는 여러 교과 도안 458가지</small></a><p class="pg-l">{g}<span>학년</span></p></li>')
+    js = "<script>(function(){var m=new Date().getMonth()+1;m={2:1,8:9}[m]||m;var e=document.querySelector('.mk-r li[data-m=\"'+m+'\"]');if(e){e.className='on';e.querySelector('b').insertAdjacentHTML('beforeend',' <i>이번 달</i>')}})()</script>"
+    return page('../', '#22375C', '<div class="mk">' + head('계절·행사 만들기', '선생님 컴퓨터', '../tools/index.html') + f'<p class="lf-n">달을 고르면 그달의 작품이 1~6학년 도안으로 나와요. 여기 걸린 작품은 모두 1학년 도안을 오린 것이에요.</p>{b}</div><ul class="mk-e">{e}</ul>', js)
+def gced(s):
+    """함께 읽을 책(세계시민): 화면은 _build/gced-books/build.py의 block()"""
+    sp = U.spec_from_file_location('hj_gcedbooks', ROOT / '_build/gced-books/build.py'); m = U.module_from_spec(sp); sp.loader.exec_module(m); css, b, js = m.block()
+    return page('../../', '#17697A', css + '<div class="gk">' + head('함께 읽을 책', '세계시민교육', '../global/index.html') + b + '</div>', js)
+def leaf(rel, s):
+    """맨 아래 메뉴 쪽(영상 메뉴, 초등사회 활동 목록, 초등역사, 유튜브, 저작권, '아직 준비 중')에 같은 머리 — 본문은 그대로, 모양은 subj.css 끝 묶음"""
+    up = '../' * rel.count('/'); h = re.sub(r'<.*?>', '', re.search(r'<h1[ >].*?</h1>', s, re.S)[0]).strip(); h = re.sub(r'^\W+', '', h)
+    sub = re.search(r'<p class="sub">(.*?)</p>', s, re.S); sub = f'<p class="lf-n">{sub[1]}</p>' if sub else ''
+    m = re.fullmatch(r'grade(\d)/(\w+)/(?:([\w-]*videos)/index|sem(\d))\.html', rel)
+    if m:
+        g, k = int(m[1]), m[2]; d = '../' + ('../' if m[3] else ''); nm = hm.SUB[k]
+        if m[4]:
+            o = '2' if m[4] == '1' else '1'; have = (ROOT / f'grade{g}/{k}/sem{o}/index.html').exists()
+            t = ''.join(f'<a href="sem{q}/index.html">{q}학기</a>' if (ROOT / f'grade{g}/{k}/sem{q}/index.html').exists() else f'<span{" class=on" if q == m[4] else ""}>{q}학기</span>' for q in '12')
+            hd = sj.head(g, k, up, d, f'<div class="sj-g"><p class="sj-m">{t}</p></div>'); sub = f'<p class="lf-e">{m[4]}학기 {nm} 수업 자료는 아직 없어요. ' + (f'<a href="sem{o}/index.html">{o}학기 자료 보기</a>' if have else f'<a href="index.html">{g}학년 {nm} 다른 자료 보기</a>') + '</p>'
+        else: hd = sj.head(g, k, up, d).replace(f'href="{d}index.html">{g}학년 교실<', f'href="../index.html">{g}학년 {nm}<').replace(f'{g}학년 {nm}</h2>', ('분수 개념 영상' if m[3] != 'videos' else f'{g}학년 {nm} 영상') + '</h2>')
+        return sj.wrap(g, k, up, hd + sub)
+    if rel.startswith('common/social/'):
+        g = re.search(r'g(\d)\.html', rel); n = ''.join(f'<a href="g{q}.html"' + (' aria-current="page"' if g and g[1] == str(q) else '') + f'>{q}학년</a>' for q in range(3, 7))
+        return page(up, '#1F5F8B', head('초등사회 활동', '기초 학습', '../index.html', f'<div class="sj-g"><p class="sj-m">{n}</p></div>') + sub)
+    b = {'common/history/index.html': ('기초 학습', '../index.html'), 'youtube/index.html': ('온라인 배움터', '../online/index.html')}.get(rel, ('첫 화면', up + 'index.html'))
+    return page(up, '#2B4A7C', head(h, *b) + sub)
+

@@ -104,7 +104,7 @@ def main(sets=None):
     Y = load(sets); (OUT / 'morning').mkdir(exist_ok=True); js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     for g, y in Y.items(): (OUT / 'morning' / f'{g}.json').write_text(js({k: v for k, v in y.items() if k != '_L'}), 'utf-8')
     h = rd('morning/page.html')
-    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('morning/morning.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('morning/morning.js'))):
+    for k, v in (('FONT', build_play.TF[0]), ('CSS', rd('morning/morning.css')), ('ART', '\n'.join(rd('art/' + f) for f in ('core.js', 'bg.js', 'props.js', 'props2.js', 'look.js')).replace('</script', '<\\/script')), ('LOGO', build_play.logo_js()), ('JS', rd('morning/morning.js'))):
         assert h.count('{' + k + '}') == 1, k; h = h.replace('{' + k + '}', v)
     (OUT / 'morning.html').write_text(h, 'utf-8'); print('아침 5분 안전 morning.html — 이야기', sum(len(y['U']) for y in Y.values()), '개')
 

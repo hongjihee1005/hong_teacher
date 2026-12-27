@@ -193,7 +193,7 @@ def gdir(g, pre):
             return f'<div class="hd2-c" data-v="{v}"><span class="hd-lab">{v}</span><div class="hd-sems">' + ''.join(
                 f'<span class="hd-sem hd-none">{n}학기</span>' if not d.get(n) else f'<span class="hd-sem hd-wait">{n}학기</span>' if d[n]['wait']
                 else f'<a class="hd-sem" href="{d[n]["url"]}">{n}학기</a>' for n in '12') + '</div></div>'
-        ex = gexts([e for e in ext if not e['wait']], '../' if pre == '' else '', flat=True) or '<div class="hd2-x"></div>'
+        ex = gexts([e for e in ext if not e['wait']], {'': '../', '../': '../../'}.get(pre, ''), flat=True) or '<div class="hd2-x"></div>'
         acc = f' style="--acc:{c["acc"]}"' if c['acc'] else ''
         cols.append(f'<section class="hd-col hd2-r" data-k="{key}"{acc}><a class="hd-head hd2-h" href="{pre}{h}">'
                     f'<span class="r-ico" aria-hidden="true">{c["ico"]}</span><span class="hd-nm">{SUBJ_NM[key]}</span></a>'
@@ -213,6 +213,11 @@ def gfind(g, gd):
         nm = re.sub(r'^[^\w가-힣]+', '', nm).strip()
         if not nm or href in seen: return
         seen.add(href); rows.append([nm, href, where])
+    # 단원 이름(2026-12-26): 선생님은 보통 단원으로 찾으므로 맨 앞에. 누르면 그 단원이 펼쳐짐(#unit-N)
+    import importlib.util as U; sp = U.spec_from_file_location('hj_home', ROOT / '_build/home/home.py'); hm = U.module_from_spec(sp); sp.loader.exec_module(hm)
+    for k, v, c in [(k, v, c) for k, b in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S) for v, c in re.findall(r'<div class="hd2-c" data-v="([^"]+)">(.*?)</div></div>', b, re.S)]:
+        for u, _, t in hm.links(c, 'hd-sem'):
+            for n, x in hm.units(f'grade{g}/{u}'): add(x, f'{u}#unit-{n}', f'{SUBJ_NM.get(k, "")} {"교과서" if v == "교과서" else "홍지희 버전"} {t} {n}단원')
     for k, body in re.findall(r'<section class="hd-col[^"]*" data-k="(\w+)"[^>]*>(.*?)</section>', gd, re.S):
         sub = SUBJ_NM.get(k, '')
         for lab, cells in re.findall(r'<span class="hd-lab">(.*?)</span><div class="hd-sems">(.*?)</div>', body, re.S):
@@ -230,6 +235,8 @@ def gfind(g, gd):
             add(nm, href, sub)
     for href, nm in re.findall(r'<a class="hd-ext hd-wide" href="([^"]+)">.*?<span class="hd-wnm">(.*?)</span>', gd, re.S):
         add(nm, href, '')
+    for k, L in hm.also(g):
+        for nm, u in L: add(nm, u, k)
     for i, nm in play3d(g): add(nm + ' 3D', f'../project/{i}/index.html', '3D 체험관')   # 메뉴에는 '3D 체험관' 한 줄뿐이라 이름은 여기서 찾음(2026-12-26)
     js = json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
     return (f'<div class="hj-gfind"><label class="hj-gfs"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
@@ -241,21 +248,38 @@ def play3d(g):
         if not ln.strip() or ln[0] == '#': continue
         c = [x.strip() for x in ln.split('|')]; a, z = map(int, c[3].split('-'))
         if a <= g <= z: yield c[0], c[1]
-GEX = {1: '받아쓰기, 수학 게임', 2: '받아쓰기, 곱셈', 3: '분수, 자석, 지도', 4: '각도, 물, 지역', 5: '비율, 빛, 역사', 6: '비례식, 산과 염기, 역사'}
+GEX = {1: '받아쓰기, 게임', 2: '받아쓰기, 곱셈', 3: '분수, 동물, 소리', 4: '각도, 자석, 지역', 5: '분수, 날씨, 유물', 6: '비와 비율, 산과 염기'}   # 예시는 실제로 찾아지는 말만(고치면 한 번씩 넣어 볼 것)
 
 def put_gdir(s, rel):
     s = GDIR_RE.sub('', s)
+    # 2026-12-26: 첫 화면은 '앞이 열린 학교', 학년 쪽은 '교실 책상' — 화면은 _build/home/home.py
+    import importlib.util as U; sp = U.spec_from_file_location('hj_home', ROOT / '_build/home/home.py'); hm = U.module_from_spec(sp); sp.loader.exec_module(hm)
     m = re.fullmatch(r'grade(\d)/index\.html', rel)
     if m:
         g = int(m.group(1)); gd = gdir(g, '')
-        blk = '<!--hj-gdir-->' + gfind(g, gd) + gd + '<!--/hj-gdir-->'
+        blk = '<!--hj-gdir-->' + hm.grade(g, gd, gfind(g, gd)) + '<!--/hj-gdir-->'
         # 원래 카드 묶음은 처음엔 'grid', 한 번 적용한 뒤엔 'grid hj-gold' — 둘 다 찾아야 다시 돌려도 길잡이가 남음(2026-10-29 학년 쪽이 비던 일)
         return re.sub(r'<div class="grid(?: hj-gold)?">', lambda m: blk + '<div class="grid hj-gold">', s, count=1)
+    m = re.fullmatch(r'grade(\d)/(korean|math|social|science)/(?:(sem\d(?:-\w+)?)/)?index\.html', rel)   # 과목방·학기 목록(2026-12-27, _build/home/subj.py)
+    if m:
+        sp = U.spec_from_file_location('hj_subj', ROOT / '_build/home/subj.py'); sj = U.module_from_spec(sp); sp.loader.exec_module(sj); g, k = int(m[1]), m[2]
+        blk = sj.lst(g, k, m[3]) if m[3] else sj.room(g, k, gdir(g, '../'))
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
+    m = re.fullmatch(r'grade([3-6])/science/(explore|make)/index\.html', rel)   # 실험관·공방 메뉴(_build/home/lab.py)
+    if m:
+        sp = U.spec_from_file_location('hj_lab', ROOT / '_build/home/lab.py'); lb = U.module_from_spec(sp); sp.loader.exec_module(lb)
+        blk = getattr(lb, m[2])(int(m[1]), s)
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
+    if rel in ('project/index.html', 'project/escape/index.html', 'tools/index.html', 'lesson-tools/index.html', 'craft/index.html', 'project/gced-books/index.html'):   # _build/home/prog.py
+        sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg)
+        blk = {'project/index.html': pg.program, 'project/escape/index.html': pg.escape, 'tools/index.html': pg.tools, 'lesson-tools/index.html': pg.screen, 'craft/index.html': pg.craft, 'project/gced-books/index.html': pg.gced}.get(rel, pg.hub)(s)
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
+    if re.fullmatch(r'grade\d/\w+/([\w-]*videos/index|sem\d)\.html|common/social/(index|g\d)\.html|common/history/index\.html|youtube/index\.html|copyright\.html', rel):   # 맨 아래 메뉴 쪽
+        sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg); blk = pg.leaf(rel, s)
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if rel == 'index.html':
-        tabs = ''.join(f'<a class="hd-tab" href="grade{g}/index.html" data-g="{g}" role="tab"><b>{g}</b>학년</a>' for g in range(1, 7))
-        pan = ''.join(gdir(g, f'grade{g}/') for g in range(1, 7))
-        blk = f'<!--hj-gdir--><div class="hj-ghub"><div class="hd-tabs" role="tablist" aria-label="학년 고르기">{tabs}</div>{pan}</div><!--/hj-gdir-->'
-        return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', blk + r'\1', s, count=1)
+        blk = hm.block(gdir, s)
+        return re.sub(r'(<div class="grid[^"]*\bsix\b[^"]*")', lambda m: blk + m[1], s, count=1)
     return s
 
 # ───────── 사이트 틀(2026-10-27): 위 머리 막대 · 제목 띠 · 꼬리말 상표 ─────────
@@ -272,11 +296,11 @@ GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
 TOOLS = [('수업 화면', None), ('화면 캡처', 'lesson-tools/capture.html'), ('부분 확대', 'lesson-tools/zoom.html'), ('화면 띄워 두기', 'lesson-tools/pin.html'), ('포스트잇 보드', 'lesson-tools/postit.html'),
          ('문서·링크', None), ('PDF 자르기·합치기', 'pdf/index.html'), ('서명 받기', 'sign/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'),
          ('만들기·인쇄', None), ('이름표·라벨 인쇄', 'label/index.html'), ('상장·수료증 만들기', 'cert/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'),
-         ('그 밖에', None), ('오늘의 교실 산책', 'today/index.html'), ('유튜브 영상', 'youtube/index.html'), ('교실 도구 전체 보기', 'tools/index.html')]
+         ('그 밖에', None), ('교실 도구 전체 보기', 'tools/index.html')]
 # 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
-WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('법정감염병 코드 판별기', 'work/disease-code/index.html'), ('연수 이력 계산기', 'work/training/index.html'), ('개인 업무방', 'work/private/index.html'), ('개인 자료방', 'work/library/index.html'), ('업무 전체 보기', 'work/menu/index.html')]  # 개인 업무방(비밀번호) 2026-12-22 — 교육과정 길잡이·창체 자료 만들기는 그 안  # 예산 근거 찾기 2026-12-11, 교육과정 길잡이(비밀번호 잠금) 2026-12-12
+WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('감염병 코드 판별기', 'work/disease-code/index.html'), ('연수 이력 계산기', 'work/training/index.html'), ('개인 방', 'work/private/index.html')]  # 2026-12-26: 업무 전체 보기는 오늘의 업무에, 개인 자료방은 개인 방에 합침. 목록을 바꾸면 _build/work/shell.py의 TOOLS도
 GNAV = [('a', '우리 반 교실', 'class/index.html'), ('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
-        ('dd', '교실 도구', TOOLS), ('a', '쉬는 시간', 'break/index.html'), ('dd', '업무', WORK)]
+        ('a', '온라인 배움터', 'online/index.html'), ('a', '쉬는 시간', 'break/index.html'), ('dd', '선생님 컴퓨터', TOOLS), ('dd', '업무', WORK)]   # 2026-12-27 선생님 요청: 교실 도구는 '선생님 컴퓨터'로, 교사 메뉴를 끄면 안 보임. 유튜브 영상은 '온라인 배움터'으로
 # 위치 표시줄에 보이는 묶음 이름도 새 이름으로(폴더·파일 이름은 그대로). 특색교육은 교육 프로그램에 합침.
 RENAME = {'공통': '기초 학습', '기타': '교육 프로그램', '특색교육': '교육 프로그램'}
 
@@ -284,7 +308,9 @@ def section(rel):
     """rel이 주 메뉴의 어느 묶음에 드는지"""
     if re.match(r'grade\d/', rel): return '학년별 수업'
     if rel.startswith('class/'): return '우리 반 교실'
-    if rel.startswith(('tools/', 'today/', 'project/stamp/', 'youtube/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/', 'pdf/', 'sign/')): return '교실 도구'
+    if rel.startswith(('online/', 'youtube/')): return '온라인 배움터'
+    if rel.startswith('today/'): return ''
+    if rel.startswith(('tools/', 'project/stamp/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/', 'pdf/', 'sign/')): return '선생님 컴퓨터'
     if rel.startswith('common/typing/'): return '교육 프로그램'   # 2026-12-24 기초 학습에서 옮김(폴더는 그대로)
     if rel.startswith('common/'): return '기초 학습'
     if rel.startswith(('project/', 'special/')): return '교육 프로그램'
@@ -318,7 +344,7 @@ def hero(s):
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
 # 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
-TONLY = re.compile(r'(class|work|work/menu|work/class-assign|work/budget|work/disease-code|work/training|work/private|work/library|craft|youtube|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
+TONLY = re.compile(r'(class|work|work/menu|work/class-assign|work/budget|work/disease-code|work/training|work/private|work/library|craft|tools|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
 TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
          "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
 
@@ -335,6 +361,8 @@ def tmark(s, rel):
         return tag[:2] + ' class="hj-tonly"' + tag[2:]
     return re.sub(r'<a\b([^>]*?)\bhref="([^"]+)"[^>]*>', f, s)
 
+# 밝은 그림과 글자색을 정해 둔 메뉴: 어두운 설정에서도 밝게(2026-12-27 — 기초 학습·기초연산 등에서 글자가 안 보이던 것)
+LITE = re.compile(r'(common|today|online|project/play3d|project/daily|project/global|project/goldenbell|special/(baduk|chess|cube)|thinking)(/(arith|study|hanja|music|listen|typing|words|speller|dictation))?/index\.html|grade\d/korean/dictation/index\.html')
 def topbar(rel):
     d = posixpath.dirname(rel) or '.'
     r = lambda p: posixpath.relpath(p, d)
@@ -352,16 +380,16 @@ def topbar(rel):
             links = ''.join(f'<div class="hj-ddg"><span class="hj-ddh">{t}</span>{"".join(ls)}</div>' for t, ls in grp)
         else:
             links = ''.join(one(t, p) for t, p in tgt)
-        items.append(f'<div class="hj-dd{" hj-tonly" if tgt is WORK else ""}"><button class="hj-ddb{on}" type="button" aria-expanded="false" aria-controls="hj-ddm{i}">{name}{DOWN}</button>'
+        items.append(f'<div class="hj-dd{" hj-tonly" if tgt in (WORK, TOOLS) else ""}"><button class="hj-ddb{on}" type="button" aria-expanded="false" aria-controls="hj-ddm{i}">{name}{DOWN}</button>'
                      f'<div class="hj-ddm{" hj-ddm-g" if tgt is GRADES else " hj-ddm-t" if tgt is TOOLS else ""}" id="hj-ddm{i}" hidden>{links}</div></div>')
-    return tmark('<!--hj-top-->' + TMODE + '<header class="hj-top"><div class="hj-top-in">'
+    return tmark('<!--hj-top-->' + ("<script>document.documentElement.dataset.theme='light'</script>" if LITE.fullmatch(rel) else '') + TMODE + '<header class="hj-top"><div class="hj-top-in">'
             f'<a class="hj-brand" href="{r("index.html")}">{MARK}<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span></a>'
             '<nav class="hj-gnav" id="hj-gnav" aria-label="주 메뉴">' + ''.join(items) + '</nav>'
             f'<button class="hj-mbtn" type="button" aria-expanded="false" aria-controls="hj-gnav" aria-label="메뉴 열기">{BURGER}<span>메뉴</span></button>'
             '</div></header><!--/hj-top-->', rel)
 
 def footbrand():
-    return ('<!--hj-fb--><div class="hj-fb">' + MARK +
+    return ('<!--hj-fb--><div class="hj-fb" id="hj-end">' + MARK +
             '<span class="hj-bt"><b>초등교사 홍지희</b><small>수업 자료실</small></span>'
             '<i class="hj-tbr"></i><button class="hj-tbtn" type="button">선생님</button></div><!--/hj-fb-->')
 
@@ -369,7 +397,9 @@ def chrome(s, rel):
     s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + topbar(rel), s, count=1)
     s = s.replace('<footer class="hjfoot">', '<footer class="hjfoot">' + footbrand(), 1)
     i = s.find('<footer class="hjfoot">'); j = s.find('</footer>', i)
-    if i >= 0 and j > 0: s = s[:j] + copyline(rel) + s[j:]
+    if i >= 0 and j > 0:
+        f = s[i:j].replace('2022 개정 교육과정, 지도서, 교과서를 바탕으로 만든 학습 자료입니다.', '').replace('<p></p>', '').replace('<p> ', '<p>')   # 이 문장은 꼬리말에서 뺌(2026-12-26 선생님: 남색 줄이 너무 길다)
+        s = s[:i] + f + copyline(rel) + s[j:]
     return hero(s)
 
 # 메인 첫 화면 묶음 제목 옆 '사용법 영상' 단추 (2026-12-14 선생님 요청)
@@ -379,7 +409,7 @@ VIDS = [
     ('학년별 수업', ['자료실둘러보기', '수업 자료로 수업하기', '탐구 실험관']),
     ('기초 학습', ['일일학습', '받아쓰기', '기초연산']),
     ('교육 프로그램', ['창의수학게임', '방탈출', '교과수학게임']),
-    ('교실 도구', ['우리반교실', '서명받기', '화면도구']),
+    ('선생님 컴퓨터', ['우리반교실', '서명받기', '화면도구']),
     ('업무', ['반편성', '업무일정', '감염병코드판별기']),
 ]
 def vids(s, rel):
@@ -419,7 +449,8 @@ def apply(f):
     rel = f.relative_to(ROOT).as_posix()
     css = (HERE / 'theme.css').read_text(encoding='utf-8')
     js = (HERE / 'icons.js').read_text(encoding='utf-8') + (HERE / 'theme.js').read_text(encoding='utf-8') + '\n' + (HERE / 'foot.js').read_text(encoding='utf-8')
-    head = f'<!--hj-theme-->{FONT}<style id="hj-theme">{css}</style><!--/hj-theme-->'
+    # 꼬리말까지 읽은 뒤에 첫 화면을 그림 — 쪽을 옮기거나 뒤로 갈 때 빈 화면이 한 번 비치지 않게(모르는 브라우저는 그냥 지나침)
+    head = f'<!--hj-theme--><link rel="expect" href="#hj-end" blocking="render">{FONT}<style id="hj-theme">{css}</style><!--/hj-theme-->'
     s = re.sub(r'<!--hj-theme-->.*?<!--/hj-theme-->', '', s, flags=re.S)
     s = s.replace('</head>', head + '</head>', 1)
     tail = f'<!--hj-theme-js--><script>{js}</script><!--/hj-theme-js-->'

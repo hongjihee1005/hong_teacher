@@ -7,7 +7,7 @@
   function save() { U.save(DB); }
   var COLS = ['Y', 'W', 'G', 'O', 'R', 'B'];
   function tabs(list, cb) {
-    var h = '<div class="cb-tabs" role="tablist">' + list.map(function (t, i) { return '<button role="tab" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div><div class="cb-panel"></div>';
+    var h = '<div class="cb-th"><h1>' + PG.name + '</h1><div class="cb-tabs" role="tablist">' + list.map(function (t, i) { return '<button role="tab" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div></div><div class="cb-panel"></div>';
     root.innerHTML = h; var panel = root.querySelector('.cb-panel'), bs = root.querySelectorAll('.cb-tabs button');
     function sel(i) { bs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); }); U.keys(null); panel.innerHTML = ''; cb(i, panel); }
     bs.forEach(function (b, i) { b.onclick = function () { sel(i); }; });
@@ -42,13 +42,14 @@
   }
   function helper() {
     var st = C.SOLVED.split('').map(function (c, i) { return i % 9 === 4 ? c : '.'; }).join(''), color = 'Y', v = null;
-    tabs(['🎨 색 넣기', '🔤 섞기 기호로'], function (i, panel) { if (i === 0) paint(panel); else byAlg(panel); })(0);
+    tabs(['색 칠해서 묻기', '섞기 기호로 묻기'], function (i, panel) { if (i === 0) paint(panel); else byAlg(panel); })(0);
     function paint(panel) {
-      panel.innerHTML = '<p>진짜 큐브를 <b>노란 면 위, 초록 면 앞</b>으로 들고, 펼친 그림의 칸을 같은 색으로 칠해요. 가운데 칸은 정해져 있어요. 면 이름: U 위 · F 앞 · R 오른쪽 · B 뒤 · L 왼쪽 · D 아래.</p><div class="cb-palhost"></div><div class="cb-netin"></div>' +
-        '<div class="cb-row c"><button class="cb-btn sm" data-a="solved">맞춘 큐브로 채우기</button><button class="cb-btn sm" data-a="clear">모두 지우기</button><button class="cb-btn go" data-a="go">도우미에게 묻기 ▶</button></div><div class="cb-msg" aria-live="polite"></div><div class="cb-res"></div>';
+      panel.className = 'cb-panel cb-split';
+      panel.innerHTML = '<div class="cb-l"><div class="cb-palhost"></div><div class="cb-netin"></div><div class="cb-row c"><button class="cb-btn sm" data-a="solved">맞춘 큐브로 채우기</button><button class="cb-btn sm" data-a="clear">{i:reset}모두 지우기</button></div></div>' +
+        '<div class="cb-r"><h2 class="cb-h">내 큐브 색을 그대로 칠해요</h2><div class="cb-txt"><p>진짜 큐브를 <b>노란 면 위, 초록 면 앞</b>으로 들고 같은 색으로 칠해요. 가운데 칸은 정해져 있어요.</p><p class="cb-face">U 위 <i></i> F 앞 <i></i> R 오른쪽 <i></i> B 뒤 <i></i> L 왼쪽 <i></i> D 아래</p></div><p><button class="cb-btn go" data-a="go">도우미에게 묻기{i:next}</button></p><div class="cb-msg" aria-live="polite"></div><div class="cb-res"></div></div>';
       pal(panel.querySelector('.cb-palhost'), color, function (c) { color = c; });
       var net = panel.querySelector('.cb-netin');
-      function draw() { net.innerHTML = V.net(st.replace(/\./g, '?'), { cell: 34, letters: true, w: 420 }); net.querySelectorAll('rect[data-i]').forEach(function (r) { var i = +r.getAttribute('data-i'); if (st[i] === '.') r.setAttribute('fill', '#E9E5DF'); r.setAttribute('role', 'button'); r.setAttribute('aria-label', C.ST[i].f + '면 ' + (i % 9 + 1) + '번 칸'); }); }
+      function draw() { net.innerHTML = V.net(st.replace(/\./g, '?'), { cell: 34, letters: true, w: 420 }); net.querySelectorAll('rect[data-i]').forEach(function (r) { var i = +r.getAttribute('data-i'); if (st[i] === '.') r.setAttribute('fill', '#D9E0E9'); r.setAttribute('role', 'button'); r.setAttribute('aria-label', C.ST[i].f + '면 ' + (i % 9 + 1) + '번 칸'); }); }
       draw();
       net.onclick = function (e) { var r = e.target.closest('rect[data-i]'); if (!r) return; var i = +r.getAttribute('data-i'); if (i % 9 === 4) return; st = st.slice(0, i) + color + st.slice(i + 1); draw(); };
       panel.querySelector('[data-a=solved]').onclick = function () { st = C.SOLVED; draw(); };
@@ -61,7 +62,8 @@
       };
     }
     function byAlg(panel) {
-      panel.innerHTML = '<p>섞는 기호를 넣으면 그 큐브를 만들어 도우미가 단계마다 알려 줘요(맞춘 큐브를 노란 면 위·초록 면 앞으로 들고 섞기).</p><div class="cb-row"><input class="cb-in" style="flex:1 1 300px" aria-label="섞기 기호" placeholder="예: R U R′ U′ F2 …"><button class="cb-btn sm" data-a="rnd">섞기 만들기</button><button class="cb-btn go" data-a="go">만들기 ▶</button></div><div class="cb-msg"></div><div class="cb-res"></div>';
+      panel.className = 'cb-panel cb-alone';
+      panel.innerHTML = '<h2 class="cb-h">섞기 기호로 큐브를 만들어요</h2><div class="cb-txt"><p>맞춘 큐브를 노란 면 위, 초록 면 앞으로 들고 이 기호대로 섞으면, 도우미가 단계마다 알려 줘요.</p></div><div class="cb-row"><input class="cb-in" style="flex:1 1 300px" aria-label="섞기 기호" placeholder="예: R U R′ U′ F2 …"><button class="cb-btn" data-a="rnd">섞기 만들기</button><button class="cb-btn go" data-a="go">큐브 만들기{i:next}</button></div><div class="cb-msg"></div><div class="cb-res"></div>';
       var inp = panel.querySelector('.cb-in');
       panel.querySelector('[data-a=rnd]').onclick = function () { inp.value = P(K.rs(20)); };
       panel.querySelector('[data-a=go]').onclick = function () {
@@ -77,10 +79,10 @@
       var vv = V.make(host.querySelector('.cb-cube'), { state: st }), gd = host.querySelector('.cb-gd');
       function show() {
         var si = S.stageOf(st), names = S.STAGES.map(function (x) { return x.name; });
-        if (si >= names.length) { gd.innerHTML = '<p class="cb-done">🎉 다 맞췄어요! 모든 면이 한 색이에요.</p>'; return; }
+        if (si >= names.length) { gd.innerHTML = '<p class="cb-done">다 맞췄어요! 모든 면이 한 색이에요.</p>'; return; }
         var h = U.hint(st, { stage: 'any' }, []);
-        gd.innerHTML = '<ol class="cb-steps">' + names.map(function (n, i) { return '<li' + (i === si ? ' style="font-weight:700"' : i < si ? ' style="color:var(--ok)"' : ' style="color:var(--soft)"') + '>' + (i < si ? '✓ ' : i === si ? '▶ ' : '') + n + '</li>'; }).join('') + '</ol>' +
-          '<div class="cb-box">' + (h ? h.html : '도우미가 길을 찾지 못했어요.') + '</div>' + (h && h.moves ? '<div class="cb-row"><button class="cb-btn go sm" data-a="play">▶ 보여 주기</button><span class="cb-cg">보여 준 뒤 그 상태에서 이어서 알려 줘요. 진짜 큐브도 똑같이 돌려요.</span></div>' : '');
+        gd.innerHTML = '<ol class="cb-stg">' + names.map(function (n, i) { return '<li class="' + (i < si ? 'ok' : i === si ? 'now' : '') + '">' + n + '</li>'; }).join('') + '</ol>' +
+          '<div class="cb-box">' + (h ? h.html : '도우미가 길을 찾지 못했어요.') + '</div>' + (h && h.moves ? '<div class="cb-row"><button class="cb-btn go sm" data-a="play">{i:play}보여 주기</button><span class="cb-cg">보여 준 뒤 그 상태에서 이어서 알려 줘요. 진짜 큐브도 똑같이 돌려요.</span></div>' : '');
         var b = gd.querySelector('[data-a=play]');
         if (b) b.onclick = function () { if (vv.busy()) return; b.disabled = true; vv.play(h.moves, { gap: 120 }).then(function () { st = C.apply(st, h.moves); if (onSet) onSet(st); show(); }); };
       }
@@ -91,16 +93,16 @@
   /* ================= 타이머 · 기록표 · 대회 ================= */
   var KINDS = [['all', '처음부터 끝까지'], ['f2l', '두 층까지'], ['cross', '흰 십자까지'], ['mini', '2×2 큐브']];
   function timer() {
-    var sel = tabs(['⏱️ 기록 재기', '📈 기록 · 그래프', '🏆 우리 반 대회'], function (i, panel) { [measure, records, contest][i](panel); });
+    var sel = tabs(['기록 재기', '기록과 그래프', '우리 반 대회'], function (i, panel) { panel.className = 'cb-panel' + (i ? ' cb-alone cb-wide' : ' cb-tm'); [measure, records, contest][i](panel); });
     sel(location.hash === '#contest' ? 2 : 0);
   }
   function measure(panel) {
     var kind = DB.tk || 'all', scr = K.rs(kind === 'mini' ? 10 : 20), state = 'idle', t0 = 0, raf = 0, holdT = 0, insp = !!DB.insp, iT = 0;
     panel.innerHTML = '<div class="cb-row"><label>무엇을 잴까요? <select class="cb-in">' + KINDS.map(function (k) { return '<option value="' + k[0] + '"' + (k[0] === kind ? ' selected' : '') + '>' + k[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="cb-row"><input type="checkbox" class="cb-insp"' + (insp ? ' checked' : '') + '> 15초 살펴보기</label></div>' +
-      '<div class="cb-scrrow"><b>섞기</b><span class="cb-alg cb-scr1"></span><button class="cb-btn sm" data-a="new">↻ 새 섞기</button></div>' +
+      '<div class="cb-scrrow"><b>섞기</b><span class="cb-alg cb-scr1"></span><button class="cb-btn sm" data-a="new">{i:reset}새 섞기</button></div>' +
       '<div class="cb-clock" tabindex="0" role="button" aria-label="타이머: 꾹 누르고 있다가 떼면 시작, 다시 누르면 멈춤">0.00</div>' +
-      '<p class="cb-cg" style="text-align:center">스페이스 바(또는 이 칸)를 <b>꾹 누르고 있다가</b> 초록색이 되면 떼요 → 시작. 다 맞추면 아무 키나 칸을 눌러 멈춰요.</p>' +
+      '<p class="cb-cg" style="text-align:center">스페이스 바(또는 이 칸)를 <b>꾹 누르고 있다가</b> 초록색이 되면 떼요. 다 맞추면 아무 키나 칸을 눌러 멈춰요.</p>' +
       '<div class="cb-row c"><b class="cb-sum"></b></div><div class="cb-last"></div>';
     var clock = panel.querySelector('.cb-clock'), sc = panel.querySelector('.cb-scr1');
     function setScr() { scr = K.rs(kind === 'mini' ? 10 : 20); sc.textContent = P(scr); }
@@ -129,7 +131,7 @@
     G.onkeyup = function (e) { if (e.code === 'Space') { e.preventDefault(); up(); } };
     function summary() {
       var l = DB.rec.filter(function (r) { return r.k === kind; }).map(function (r) { return r.t; });
-      panel.querySelector('.cb-sum').textContent = l.length ? '가장 빠름 ' + fmt(Math.min.apply(null, l)) + '초 · ' + (ao(l, 5) ? '다섯 번 평균 ' + fmt(ao(l, 5)) + '초' : '다섯 번 재면 평균이 나와요') : '아직 기록이 없어요.';
+      panel.querySelector('.cb-sum').textContent = l.length ? '가장 빠름 ' + fmt(Math.min.apply(null, l)) + '초, ' + (ao(l, 5) ? '다섯 번 평균 ' + fmt(ao(l, 5)) + '초' : '다섯 번 재면 평균이 나와요') : '아직 기록이 없어요.';
       panel.querySelector('.cb-last').innerHTML = l.length ? '<div class="cb-time">' + l.slice(-12).map(function (t) { return '<span>' + fmt(t) + '</span>'; }).join('') + '</div>' : '';
     }
     summary();
@@ -139,21 +141,21 @@
     var W = 640, H = 240, pad = 44, mx = Math.max.apply(null, list) * 1.1, n = list.length;
     var x = function (i) { return pad + (W - pad - 12) * (n === 1 ? 0 : i / (n - 1)); }, y = function (t) { return H - 28 - (H - 48) * t / mx; };
     var g = '<svg class="cb-graph" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="기록 그래프(아래로 갈수록 빠름)">';
-    for (var k = 0; k <= 4; k++) { var v = mx * k / 4; g += '<line x1="' + pad + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#ccc"/><text x="' + (pad - 6) + '" y="' + (y(v) + 4) + '" font-size="12" text-anchor="end" fill="currentColor">' + Math.round(v / 1000) + '초</text>'; }
-    g += '<polyline fill="none" stroke="#7A5230" stroke-width="3" points="' + list.map(function (t, i) { return x(i) + ',' + y(t); }).join(' ') + '"/>';
-    list.forEach(function (t, i) { g += '<circle cx="' + x(i) + '" cy="' + y(t) + '" r="4" fill="#7A5230"/>'; });
+    for (var k = 0; k <= 4; k++) { var v = mx * k / 4; g += '<line x1="' + pad + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="currentColor" stroke-opacity=".2"/><text x="' + (pad - 6) + '" y="' + (y(v) + 4) + '" font-size="12" text-anchor="end" fill="currentColor">' + Math.round(v / 1000) + '초</text>'; }
+    g += '<polyline fill="none" stroke="#E09C00" stroke-width="3" points="' + list.map(function (t, i) { return x(i) + ',' + y(t); }).join(' ') + '"/>';
+    list.forEach(function (t, i) { g += '<circle cx="' + x(i) + '" cy="' + y(t) + '" r="4" fill="#E09C00"/>'; });
     var a5 = []; for (var i = 4; i < n; i++) a5.push([i, ao(list.slice(0, i + 1), 5)]);
-    if (a5.length > 1) g += '<polyline fill="none" stroke="#2B6FB8" stroke-width="2.5" stroke-dasharray="6 4" points="' + a5.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join(' ') + '"/>';
+    if (a5.length > 1) g += '<polyline fill="none" stroke="#2467D6" stroke-width="2.5" stroke-dasharray="6 4" points="' + a5.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join(' ') + '"/>';
     g += '<text x="' + pad + '" y="' + (H - 8) + '" font-size="12" fill="currentColor">처음</text><text x="' + (W - 8) + '" y="' + (H - 8) + '" font-size="12" text-anchor="end" fill="currentColor">최근</text></svg>';
-    return g + '<p class="cb-cg">갈색 선: 한 번씩 잰 기록 · 파란 점선: 다섯 번 평균. 선이 내려갈수록 빨라진 거예요.</p>';
+    return g + '<p class="cb-cg">주황 선: 한 번씩 잰 기록, 파란 점선: 다섯 번 평균. 선이 내려갈수록 빨라진 거예요.</p>';
   }
   function records(panel) {
     var kind = DB.tk || 'all';
     function draw() {
       var l = DB.rec.map(function (r, i) { return Object.assign({ i: i }, r); }).filter(function (r) { return r.k === kind; });
-      panel.innerHTML = '<div class="cb-row"><label>종류 <select class="cb-in">' + KINDS.map(function (k) { return '<option value="' + k[0] + '"' + (k[0] === kind ? ' selected' : '') + '>' + k[1] + '</option>'; }).join('') + '</select></label><span class="cb-sp"></span><button class="cb-btn sm" data-a="print">🖨️ 기록표 인쇄</button><button class="cb-btn sm" data-a="clear">기록 모두 지우기</button></div>' +
+      panel.innerHTML = '<div class="cb-row"><label>종류 <select class="cb-in">' + KINDS.map(function (k) { return '<option value="' + k[0] + '"' + (k[0] === kind ? ' selected' : '') + '>' + k[1] + '</option>'; }).join('') + '</select></label><span class="cb-sp"></span><button class="cb-btn sm" data-a="print">{i:print}기록표 인쇄</button><button class="cb-btn sm" data-a="clear">기록 모두 지우기</button></div>' +
         graph(l.map(function (r) { return r.t; })) +
-        (l.length ? '<table class="cb-tbl"><thead><tr><th>번</th><th>날짜</th><th>기록(초)</th><th>그때 다섯 번 평균</th><th></th></tr></thead><tbody>' + l.slice().reverse().slice(0, 60).map(function (r, j) { var upto = l.slice(0, l.length - j).map(function (x) { return x.t; }); return '<tr><td>' + (l.length - j) + '</td><td>' + r.d + '</td><td>' + fmt(r.t) + '</td><td>' + fmt(ao(upto, 5)) + '</td><td><button class="cb-btn sm" data-del="' + r.i + '" aria-label="이 기록 지우기">✕</button></td></tr>'; }).join('') + '</tbody></table>' : '<p>아직 기록이 없어요. ‘기록 재기’에서 재 보세요.</p>') +
+        (l.length ? '<table class="cb-tbl"><thead><tr><th>번</th><th>날짜</th><th>기록(초)</th><th>그때 다섯 번 평균</th><th></th></tr></thead><tbody>' + l.slice().reverse().slice(0, 60).map(function (r, j) { var upto = l.slice(0, l.length - j).map(function (x) { return x.t; }); return '<tr><td>' + (l.length - j) + '</td><td>' + r.d + '</td><td>' + fmt(r.t) + '</td><td>' + fmt(ao(upto, 5)) + '</td><td><button class="cb-btn sm" data-del="' + r.i + '" aria-label="이 기록 지우기">지우기</button></td></tr>'; }).join('') + '</tbody></table>' : '<p>아직 기록이 없어요. ‘기록 재기’에서 재 보세요.</p>') +
         '<p class="cb-cg">기록은 이 기기(브라우저)에만 저장돼요.</p>';
       panel.querySelector('select').onchange = function (e) { kind = DB.tk = e.target.value; save(); draw(); };
       panel.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { DB.rec.splice(+b.dataset.del, 1); save(); draw(); }; });
@@ -179,8 +181,8 @@
       panel.innerHTML = '<p><b>대회 약속</b> 모두 같은 섞기 다섯 개로 한 번씩 재요. 다섯 번이면 가장 빠른·느린 기록을 빼고 세 기록 평균, 세 번이면 세 기록 평균으로 순위를 정해요. 못 맞췄으면 DNF라고 써요.</p>' +
         '<details><summary>섞기 다섯 개 보기</summary><ol>' + cs.scr.map(function (s) { return '<li><span class="cb-alg">' + P(s) + '</span></li>'; }).join('') + '</ol><button class="cb-btn sm" data-a="newscr">섞기 새로 만들기</button></details>' +
         '<div style="overflow-x:auto"><table class="cb-tbl"><thead><tr><th>이름</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>평균(초)</th><th>순위</th><th></th></tr></thead><tbody>' +
-        rk.map(function (r) { var o = order.indexOf(r) + 1; return '<tr><td><input class="cb-in" style="width:7em" data-n="' + r.i + '" value="' + esc(r.n) + '" aria-label="이름"></td>' + [0, 1, 2, 3, 4].map(function (k) { return '<td><input class="cb-in" style="width:4.6em" inputmode="decimal" data-r="' + r.i + '" data-k="' + k + '" value="' + esc(cs.rows[r.i].t[k] || '') + '" aria-label="' + (k + 1) + '번째 기록"></td>'; }).join('') + '<td>' + (r.avg != null && isFinite(r.avg) ? r.avg.toFixed(2) : '') + '</td><td>' + (o ? o + '등' : '') + '</td><td><button class="cb-btn sm" data-x="' + r.i + '" aria-label="이 줄 지우기">✕</button></td></tr>'; }).join('') +
-        '</tbody></table></div><div class="cb-row"><button class="cb-btn sm" data-a="add">＋ 학생 더하기</button><span class="cb-sp"></span><button class="cb-btn sm" data-a="print">🖨️ 대회 결과 인쇄</button><button class="cb-btn sm" data-a="sheet">🖨️ 빈 대회 기록지</button><button class="cb-btn sm" data-a="clear">대회 지우기</button></div>' +
+        rk.map(function (r) { var o = order.indexOf(r) + 1; return '<tr><td><input class="cb-in" style="width:7em" data-n="' + r.i + '" value="' + esc(r.n) + '" aria-label="이름"></td>' + [0, 1, 2, 3, 4].map(function (k) { return '<td><input class="cb-in" style="width:4.6em" inputmode="decimal" data-r="' + r.i + '" data-k="' + k + '" value="' + esc(cs.rows[r.i].t[k] || '') + '" aria-label="' + (k + 1) + '번째 기록"></td>'; }).join('') + '<td>' + (r.avg != null && isFinite(r.avg) ? r.avg.toFixed(2) : '') + '</td><td>' + (o ? o + '등' : '') + '</td><td><button class="cb-btn sm" data-x="' + r.i + '" aria-label="이 줄 지우기">지우기</button></td></tr>'; }).join('') +
+        '</tbody></table></div><div class="cb-row"><button class="cb-btn sm" data-a="add">학생 더하기</button><span class="cb-sp"></span><button class="cb-btn sm" data-a="print">{i:print}대회 결과 인쇄</button><button class="cb-btn sm" data-a="sheet">{i:print}빈 대회 기록지</button><button class="cb-btn sm" data-a="clear">대회 지우기</button></div>' +
         '<p class="cb-cg">기록(초)을 쓰고 칸을 벗어나면 평균과 순위가 다시 계산돼요. ‘가장 많이 나아진 상’, ‘끝까지 해낸 상’도 함께 주면 좋아요.</p>';
       panel.querySelectorAll('[data-n]').forEach(function (inp) { inp.onchange = function () { cs.rows[+inp.dataset.n].n = inp.value; save(); }; });
       panel.querySelectorAll('[data-r]').forEach(function (inp) { inp.onchange = function () { cs.rows[+inp.dataset.r].t[+inp.dataset.k] = inp.value; save(); draw(); }; });
@@ -235,7 +237,8 @@
     var blank = '<div class="pg"><p class="cb-ph1">큐브 펼친 그림 활동지 <span style="font-size:11pt;font-weight:400">이름 ＿＿＿＿＿＿＿</span></p><p style="font-size:10.5pt">내 큐브를 노란 면 위·초록 면 앞으로 들고 색을 칠하거나 색 글자(노·흰·초·주·빨·파)를 써요. 큐브 도우미에 그대로 옮겨 넣을 수 있어요.</p>' +
       [0, 1, 2].map(function () { return '<div style="margin:4mm 0">' + V.net(C.SOLVED.split('').map(function (c, i) { return i % 9 === 4 ? c : '?'; }).join(''), { cell: 22, letters: true, w: 380 }).replace(/fill="#ccc"/g, 'fill="#fff"') + '</div>'; }).join('') + '</div>';
     var ITEMS = [['처음 맞추기 공식 카드', cardPage(SETS[0])], ['더 빠르게 공식 카드', cardPage(SETS[1])], ['기호 카드', notation], ['기록표', recordSheet(null)], ['막힘 진단표', diag], ['펼친 그림 활동지', blank]];
-    root.innerHTML = '<div class="cb-panel"><p>인쇄할 것을 고르세요(모두 A4 1쪽). 미리 보기가 아래에 나와요.</p><div class="cb-tabs" role="tablist">' + ITEMS.map(function (it, i) { return '<button role="tab" data-i="' + i + '">' + it[0] + '</button>'; }).join('') + '</div><div class="cb-row"><button class="cb-btn go" data-a="print">🖨️ 이것 인쇄</button><button class="cb-btn" data-a="all">🖨️ 모두 인쇄(6쪽)</button></div><div class="cb-prev"></div></div>';
+    var WHAT = ['1마당 7단계 공식과 그림', '2마당 공식 여덟 가지', '돌리는 방향 열두 가지', '스무 번 잰 기록 쓰기', '단계마다 확인하고 쓰기', '내 큐브 색 칠하기'];
+    root.innerHTML = '<div class="cb-print2"><div class="cb-pl"><h1>' + PG.name + '</h1><p>모두 A4 한 쪽이에요.</p><div class="cb-pick" role="tablist">' + ITEMS.map(function (it, i) { return '<button role="tab" data-i="' + i + '"><b>' + it[0] + '</b><span>' + WHAT[i] + '</span></button>'; }).join('') + '</div><button class="cb-btn go" data-a="print">{i:print}이것 인쇄</button><button class="cb-btn" data-a="all">모두 인쇄 (6쪽)</button></div><div class="cb-prev"></div></div>';
     var cur = 0, prev = root.querySelector('.cb-prev');
     function sel(i) { cur = i; root.querySelectorAll('[data-i]').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); }); prev.innerHTML = '<div class="cb-paper">' + ITEMS[i][1] + '</div>'; }
     root.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { sel(+b.dataset.i); }; });
@@ -257,15 +260,14 @@
       checker: function (x, y, i, j) { return (i + j) % 2 ? 'B' : 'Y'; },
       flag: function (x, y) { var dx = (x - .5) * 1.5, dy = y - .5; if (Math.sqrt(dx * dx + dy * dy) < .22) return dy + dx * .4 < 0 ? 'R' : 'B'; return 'W'; }
     };
-    root.innerHTML = '<div class="cb-panel"><div class="cb-row"><label>큐브 가로 <input class="cb-in" type="number" min="1" max="15" data-k="w" value="' + M.w + '" style="width:5em"></label><label>세로 <input class="cb-in" type="number" min="1" max="12" data-k="h" value="' + M.h + '" style="width:5em"></label><b class="cb-info"></b></div>' +
-      '<div class="cb-palhost"></div><div class="cb-mrow"><span class="cb-mlab">본보기</span>' + [['heart', '하트'], ['smile', '웃는 얼굴'], ['rainbow', '무지개 줄'], ['checker', '체크'], ['flag', '태극 무늬(어림)']].map(function (t) { return '<button class="cb-btn sm" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="cb-mrow"><span class="cb-mlab">채우기</span><label class="cb-btn sm" style="cursor:pointer">🖼️ 그림 파일로<input type="file" accept="image/*" hidden></label><button class="cb-btn sm" data-a="fill">고른 색으로 모두</button></div>' +
-      '<div class="cb-mos" role="grid" aria-label="모자이크 칸(누르거나 끌어서 칠하기)"></div><p class="cb-cg" style="text-align:center">칸을 누르거나 끌어서 칠해요. 굵은 선 하나가 큐브 한 개(3×3)예요. 그림 파일은 이 기기 안에서만 읽어요.</p>' +
-      '<div class="cb-row c"><button class="cb-btn go" data-a="print">🖨️ 설계도 인쇄</button></div><div class="cb-cnt"></div></div>';
+    root.innerHTML = '<div class="cb-print2 cb-mo"><div class="cb-pl"><h1>' + PG.name + '</h1><div class="cb-sz"><label>큐브 가로 <input class="cb-in" type="number" min="1" max="15" data-k="w" value="' + M.w + '"></label><label>세로 <input class="cb-in" type="number" min="1" max="12" data-k="h" value="' + M.h + '"></label></div><p class="cb-info"></p>' +
+      '<h3>색 고르기</h3><div class="cb-palhost"></div><button class="cb-btn sm" data-a="fill">고른 색으로 모두 칠하기</button><h3>본보기에서 시작하기</h3><div class="cb-tp">' + [['heart', '하트'], ['smile', '웃는 얼굴'], ['rainbow', '무지개 줄'], ['checker', '체크'], ['flag', '태극 무늬']].map(function (t) { return '<button data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '<label>그림 파일로<input type="file" accept="image/*" hidden></label></div>' +
+      '<button class="cb-btn go" data-a="print">{i:print}설계도 인쇄</button></div>' +
+      '<div class="cb-prev"><div class="cb-mos" role="grid" aria-label="모자이크 칸(누르거나 끌어서 칠하기)"></div><p class="cb-cg">칸을 누르거나 끌어서 칠해요. 검은 틀 하나가 큐브 한 개예요. 그림 파일은 이 기기 안에서만 읽어요.</p><div class="cb-cnt"></div></div></div>';
     pal(root.querySelector('.cb-palhost'), color, function (c) { color = c; });
     var grid = root.querySelector('.cb-mos');
     function draw() {
-      var s = size(), avail = Math.min(root.clientWidth || 800, 1100) - 48, cw = Math.max(9, Math.min(40, Math.floor((avail - M.w * 6) / s.W) - 2));
+      var s = size(), box = root.querySelector('.cb-prev'), wide = innerWidth > 860, cw = Math.max(9, Math.min(64, Math.floor(((box.clientWidth || 340) - 24 - M.w * 7) / s.W) - 2, wide ? Math.floor((innerHeight - 200 - M.h * 7) / s.H) - 2 : 64));
       grid.style.gridTemplateColumns = 'repeat(' + M.w + ',auto)'; grid.style.width = 'max-content'; grid.style.setProperty('--cw', cw + 'px');
       var h = '';
       for (var cy = 0; cy < M.h; cy++) for (var cx = 0; cx < M.w; cx++) {
@@ -274,9 +276,9 @@
         h += '</span>';
       }
       grid.innerHTML = h;
-      root.querySelector('.cb-info').textContent = '→ 큐브 ' + (M.w * M.h) + '개 · ' + s.W + '×' + s.H + '칸';
+      root.querySelector('.cb-info').textContent = '큐브 ' + (M.w * M.h) + '개, 모두 ' + (s.W * s.H) + '칸';
       var cnt = {}; COLS.forEach(function (c) { cnt[c] = 0; }); M.c.split('').forEach(function (c) { cnt[c]++; });
-      root.querySelector('.cb-cnt').innerHTML = '<p class="cb-cg" style="text-align:center">' + COLS.map(function (c) { return C.CNAME[c] + ' ' + cnt[c]; }).join(' · ') + '칸 (큐브 한 개에는 색마다 9칸뿐이라, 한 큐브 앞면 9칸은 어떤 색 조합이든 만들 수 있어요.)</p>';
+      root.querySelector('.cb-cnt').innerHTML = '<p class="cb-cg">' + COLS.map(function (c) { return C.CNAME[c] + ' ' + cnt[c] + '칸'; }).join(', ') + '</p>';
     }
     function setP(p) { if (M.c[p] === color) return; M.c = M.c.slice(0, p) + color + M.c.slice(p + 1); var e = grid.querySelector('[data-p="' + p + '"]'); if (e) e.style.background = C.COLORS[color]; }
     grid.addEventListener('pointerdown', function (e) { var t = e.target.closest('[data-p]'); if (!t) return; down = true; setP(+t.dataset.p); e.preventDefault(); });

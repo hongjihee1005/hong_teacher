@@ -1,6 +1,7 @@
 /* 보석 광산 3D — 문제(3~6학년 × 깊이 1~4)와 보물 값.
    문제 하나: { tp 단원 이름, lv 깊이, sm 학기, ask 글, out 답 칸 모양(#=숫자 칸, {#/#}=분수), ans [칸마다 답], c 검산식, sol 풀이, hint 힌트, ch 고르기(있으면 ans[0]이 번호) }
    글 안의 {3/4}는 분수로 그려짐 */
+import { think } from './think.js';
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pk = a => a[ri(0, a.length - 1)];
 export const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(0, i); [a[i], a[j]] = [a[j], a[i]] } return a };
 export const won = n => { n = Math.round(n); if (n < 10000) return n.toLocaleString('en-US') + '원'; const m = Math.floor(n / 10000), r = n % 10000; return m.toLocaleString('en-US') + '만' + (r ? ' ' + r.toLocaleString('en-US') : '') + ' 원' };
@@ -16,18 +17,18 @@ const C = (ask, list, sol, hint) => { const s = shuf(list.map((t, i) => [t, i]))
 /* ── 3학년 ── */
 const G3 = [
   [ /* 1층 */
-    ['덧셈과 뺄셈', 1, () => { const a = ri(1, 5) * 100 + ri(1, 5) * 10 + ri(1, 4), b = ri(1, 4) * 100 + ri(1, 4) * 10 + ri(1, 5); return N(`${a} + ${b} = ?`, a + b, `${a}+${b}`, `${a} + ${b} = ${a + b}`, '일의 자리, 십의 자리, 백의 자리끼리 더해요.') }],
-    ['덧셈과 뺄셈', 1, () => { const b = ri(1, 4) * 100 + ri(1, 4) * 10 + ri(1, 4), a = b + ri(1, 4) * 100 + ri(1, 5) * 10 + ri(1, 5); return N(`${a} − ${b} = ?`, a - b, `${a}-${b}`, `${a} − ${b} = ${a - b}`, '같은 자리끼리 빼요.') }],
+    ['덧셈과 뺄셈', 1, () => { const a = ri(1, 5) * 100 + ri(1, 5) * 10 + ri(1, 4), b = ri(1, 4) * 100 + ri(1, 4) * 10 + ri(1, 5); return N(`${a} + ${b} = ?`, a + b, `${a}+${b}`, `${Math.floor(a / 100) * 100} + ${Math.floor(b / 100) * 100} = ${Math.floor(a / 100) * 100 + Math.floor(b / 100) * 100}, ${a % 100} + ${b % 100} = ${a % 100 + b % 100}, 더하면 ${a + b}`, '일의 자리, 십의 자리, 백의 자리끼리 더해요.') }],
+    ['덧셈과 뺄셈', 1, () => { const b = ri(1, 4) * 100 + ri(1, 4) * 10 + ri(1, 4), a = b + ri(1, 4) * 100 + ri(1, 5) * 10 + ri(1, 5); return N(`${a} − ${b} = ?`, a - b, `${a}-${b}`, `${a} − ${Math.floor(b / 100) * 100} = ${a - Math.floor(b / 100) * 100}, ${a - Math.floor(b / 100) * 100} − ${b % 100} = ${a - b}`, '같은 자리끼리 빼요.') }],
     ['나눗셈', 1, () => { const a = ri(2, 9), b = ri(2, 9); return N(`석탄 ${a * b}개를 수레 ${a}대에 똑같이 나누어 실으면 한 대에 몇 개씩일까요?`, b, `${a * b}/${a}`, `${a * b} ÷ ${a} = ${b}`, `${a}단 곱셈구구에서 곱이 ${a * b}인 것을 찾아요.`, '개') }],
-    ['곱셈', 1, () => { const a = ri(1, 3) * 10 + ri(1, 3), b = 2 + ri(0, 1); return N(`${a} × ${b} = ?`, a * b, `${a}*${b}`, `${a} × ${b} = ${a * b}`, `${a - a % 10}과 ${a % 10}으로 나누어 곱해요.`) }],
+    ['곱셈', 1, () => { const a = ri(1, 3) * 10 + ri(1, 3), b = 2 + ri(0, 1); return N(`${a} × ${b} = ?`, a * b, `${a}*${b}`, `${a - a % 10} × ${b} = ${(a - a % 10) * b}, ${a % 10} × ${b} = ${a % 10 * b}, 더하면 ${a * b}`, `${a - a % 10}과 ${a % 10}으로 나누어 곱해요.`) }],
     ['길이와 시간', 1, () => { const m = ri(1, 4), s = ri(1, 11) * 5; return N(`${m}분 ${s}초는 몇 초일까요?`, m * 60 + s, `${m}*60+${s}`, `1분은 60초예요. ${m * 60} + ${s} = ${m * 60 + s}`, '1분은 60초예요.', '초') }],
     ['길이와 시간', 1, () => { const m = ri(2, 9), s = ri(1, 9); return N(`${m} cm ${s} mm는 몇 mm일까요?`, m * 10 + s, `${m}*10+${s}`, `1 cm는 10 mm예요. ${m * 10} + ${s} = ${m * 10 + s}`, '1 cm는 10 mm예요.', 'mm') }],
     ['곱셈', 2, () => { const a = ri(1, 3) * 100 + ri(0, 3) * 10 + ri(1, 3), b = ri(2, 3); return N(`${a} × ${b} = ?`, a * b, `${a}*${b}`, `${a} × ${b} = ${a * b}`, '백, 십, 일의 자리마다 곱해서 더해요.') }],
     ['나눗셈', 2, () => { const b = ri(2, 9), q = ri(1, 4) * 10; if (b * q > 90) return G3[0][7][2](); return N(`${b * q} ÷ ${b} = ?`, q, `${b * q}/${b}`, `${b * q / 10} ÷ ${b} = ${q / 10}이니 ${b * q} ÷ ${b} = ${q}`, '10개씩 묶음이 몇 개인지로 나누어 보세요.') }],
     ['들이와 무게', 2, () => { const a = ri(1, 8), b = ri(1, 9) * 100, k = pk([['L', 'mL'], ['kg', 'g']]); return N(`${a} ${k[0]} ${b} ${k[1]}는 몇 ${k[1]}일까요?`, a * 1000 + b, `${a}*1000+${b}`, `1 ${k[0]}는 1000 ${k[1]}예요. ${a * 1000} + ${b} = ${a * 1000 + b}`, `1 ${k[0]}는 1000 ${k[1]}예요.`, k[1]) }]
   ], [ /* 2층 */
-    ['덧셈과 뺄셈', 1, () => { const [a, b] = until(() => [ri(156, 789), ri(156, 789)], ([a, b]) => a % 10 + b % 10 > 9 && (a % 100 + b % 100) > 99); return N(`${a} + ${b} = ?`, a + b, `${a}+${b}`, `${a} + ${b} = ${a + b}`, '일의 자리에서 받아올린 수를 잊지 마세요.') }],
-    ['덧셈과 뺄셈', 1, () => { const [a, b] = until(() => [ri(400, 950), ri(150, 799)], ([a, b]) => a - b > 60 && a % 10 < b % 10 && a % 100 < b % 100); return N(`${a} − ${b} = ?`, a - b, `${a}-${b}`, `${a} − ${b} = ${a - b}`, '뺄 수 없으면 바로 윗자리에서 10을 받아내려요.') }],
+    ['덧셈과 뺄셈', 1, () => { const [a, b] = until(() => [ri(156, 789), ri(156, 789)], ([a, b]) => a % 10 + b % 10 > 9 && (a % 100 + b % 100) > 99); return N(`${a} + ${b} = ?`, a + b, `${a}+${b}`, `${a} + ${Math.floor(b / 100) * 100} = ${a + Math.floor(b / 100) * 100}, ${a + Math.floor(b / 100) * 100} + ${b % 100} = ${a + b}`, '일의 자리에서 받아올린 수를 잊지 마세요.') }],
+    ['덧셈과 뺄셈', 1, () => { const [a, b] = until(() => [ri(400, 950), ri(150, 799)], ([a, b]) => a - b > 60 && a % 10 < b % 10 && a % 100 < b % 100); return N(`${a} − ${b} = ?`, a - b, `${a}-${b}`, `${a} − ${Math.floor(b / 100) * 100} = ${a - Math.floor(b / 100) * 100}, ${a - Math.floor(b / 100) * 100} − ${b % 100} = ${a - b}`, '뺄 수 없으면 바로 윗자리에서 10을 받아내려요.') }],
     ['곱셈', 1, () => { const [a, b] = until(() => [ri(13, 89), ri(3, 9)], ([a, b]) => a % 10 * b > 9); return N(`${a} × ${b} = ?`, a * b, `${a}*${b}`, `${a - a % 10} × ${b} = ${(a - a % 10) * b}, ${a % 10} × ${b} = ${a % 10 * b}, 더하면 ${a * b}`, '일의 자리 곱에서 올림한 수를 더해요.') }],
     ['길이와 시간', 1, () => { const a = ri(1, 5), b = ri(2, 8) * 100, c = ri(1, 3), e = ri(2, 9) * 100, s = a * 1000 + b + c * 1000 + e; return { ask: `갱도 두 개의 길이는 ${a} km ${b} m와 ${c} km ${e} m예요. 더하면 몇 km 몇 m일까요?`, out: '# km # m', ans: [Math.floor(s / 1000), s % 1000], c: [`Math.floor(${s}/1000)`, `${a * 1000 + b + c * 1000 + e}%1000`], sol: `${a * 1000 + b} m + ${c * 1000 + e} m = ${s} m = ${Math.floor(s / 1000)} km ${s % 1000} m`, hint: 'm끼리 더해 1000이 넘으면 1 km로 바꿔요.' } }],
     ['길이와 시간', 1, () => { const h = ri(1, 9), m = ri(5, 11) * 5, p = ri(5, 11) * 5, t = h * 60 + m + p; if (m + p < 60) return G3[1][3][2](); return { ask: `${h}시 ${m}분에 땅굴에 들어가 ${p}분 동안 일했어요. 나온 시각은 몇 시 몇 분일까요?`, out: '#시 #분', ans: [Math.floor(t / 60), t % 60], c: [`Math.floor((${h}*60+${m}+${p})/60)`, `(${m}+${p})%60`], sol: `${m}분 + ${p}분 = ${m + p}분 = 1시간 ${m + p - 60}분이니 ${Math.floor(t / 60)}시 ${t % 60}분`, hint: '60분은 1시간이에요.' } }],
@@ -166,7 +167,8 @@ const G6 = [
     ['원기둥, 원뿔, 구', 2, () => { const r = ri(2, 9), h = ri(5, 15); return N(`밑면의 반지름이 ${r} cm, 높이가 ${h} cm인 원기둥의 옆면의 넓이는 몇 cm²일까요? (원주율: 3)`, 6 * r * h, `${r}*2*3*${h}`, `옆면을 펼치면 가로가 ${r * 2} × 3 = ${6 * r}, 세로가 ${h}인 직사각형, ${6 * r} × ${h} = ${6 * r * h}`, '옆면을 펼치면 직사각형이 돼요.', 'cm²') }],
     ['분수의 나눗셈', 2, () => { const [a, m, b, n] = until(() => { const m = ri(3, 8), n = ri(2, 6); return [ri(1, m - 1), m, ri(1, n - 1), n] }, ([a, m, b, n]) => gcd(a, m) === 1 && gcd(b, n) === 1 && a * n !== b * m); return F(`{${b}/${n}}시간 동안 갱도를 {${a}/${m}} km 팠어요. 같은 빠르기로 1시간 동안 파면 몇 km일까요?`, a * n, m * b, `(${a}/${m})/(${b}/${n})`, `{${a}/${m}} ÷ {${b}/${n}} = {${a * n}/${m * b}}, 답은 @`, '1시간에 판 거리는 (거리) ÷ (시간)이에요.', 'km') }]
   ]];
-export const BANK = { 3: G3, 4: G4, 5: G5, 6: G6 };
+export const BANK = { 3: G3, 4: G4, 5: G5, 6: G6 }, TH = '생각하기';
+{ const T = think({ ri, pk, C, N, nf, until }); for (const g in T) T[g].forEach((L, l) => L.forEach(f => BANK[g][l].push([TH, 0, f]))) }
 
 /* ── 보물 ── id: [이름, 값(원), 깊이] ── */
 export const ORE = { coal: ['석탄', 100, 1], copper: ['구리', 200, 1], silver: ['은', 500, 2], crystal: ['수정', 600, 2], gold: ['금', 1500, 3], ruby: ['루비', 1800, 3], diamond: ['다이아몬드', 4000, 4], chest: ['보물 상자', 5000, 4] };
@@ -176,12 +178,13 @@ export const PICKS = [[0, '돌 곡괭이', 0], [3, '은 곡괭이', 10], [6, '�
 /* 값: 다시 풀어 맞히면 반, 빠르면 +20%, 곡괭이 덤. 10원 단위 */
 export function pay(ore, sec, streak, tries) { const [, v, l] = ORE[ore], base = tries ? v / 2 : v, fast = !tries && sec <= PAR[l - 1] ? .2 : 0, pick = tries ? 0 : PICKS[pickOf(streak)][2] / 100; const r = x => Math.round(x / 10) * 10; return { base, fast: r(base * fast), pick: r(base * pick), sum: base + r(base * fast) + r(base * pick) } }
 /* 깊이 l(1~4)의 바위 세 개: 단원이 서로 다르게 */
-export function rocks(g, l, sem, last = []) { const all = BANK[g][l - 1].map((q, i) => ({ q, i })).filter(({ q }) => !sem || q[1] === sem), ids = Object.keys(ORE).filter(k => ORE[k][2] === l), out = []; let L = shuf(all).sort((a, b) => last.includes(a.i) - last.includes(b.i));
-  for (const pass of [1, 0]) for (const x of L) if (out.length < 3 && !out.some(o => o.i === x.i) && !(pass && out.some(o => o.tp === x.q[0]))) out.push({ i: x.i, tp: x.q[0], ore: ids[0] }); const w = ri(0, 2); out.forEach((o, k) => { if (k === w || ri(0, 9) < 2) o.ore = ids[1] }); return out }
+export function rocks(g, l, sem, last = []) { const all = BANK[g][l - 1].map((q, i) => ({ q, i })).filter(({ q }) => !sem || !q[1] || q[1] === sem), ids = Object.keys(ORE).filter(k => ORE[k][2] === l), out = []; let L = shuf(all).sort((a, b) => last.includes(a.i) - last.includes(b.i));
+  for (const pass of [1, 0]) for (const x of L) if (out.length < 3 && !out.some(o => o.i === x.i) && !(pass && out.some(o => o.tp === x.q[0]))) out.push({ i: x.i, tp: x.q[0], ore: ids[0] });
+  if (!out.some(o => o.tp === TH)) { const x = L.find(x => x.q[0] === TH); if (x) out[ri(0, 2)] = { i: x.i, tp: TH, ore: ids[0] } } const w = ri(0, 2); out.forEach((o, k) => { if (k === w || ri(0, 9) < 2) o.ore = ids[1] }); return out }
 /* 숫자·단위 뒤 조사 맞추기: 36와→36과, {3/4}는→{3/4}은(4분의 3은) */
 const JO = { 은: '는', 을: '를', 과: '와', 으로: '로', 이에요: '예요' }, RJ = Object.fromEntries(Object.entries(JO).map(([a, b]) => [b, a]));
 export const josa = t => t.replace(/(\{[^}]*\}|\d|□|△|kg|mg|g|mL|L|mm|cm³|cm²|cm|km|m²|m|°|%)(으로|이에요|예요|은|는|을|를|과|와|로|이 되|가 되)(?![가-힣]*[A-Za-z])/g, (z, w, j) => { const m = w.match(/^\{(\d+|□)/), e = m ? m[1] : w, n = e.slice(-1), num = /\d/.test(n), b = num ? '013678'.includes(n) : /^(kg|mg|g)$/.test(e), l = num && '178'.includes(n);
   if (/되$/.test(j)) return w + (b ? '이 되' : '가 되'); const a = JO[j] ? j : RJ[j]; if (a === '으로') return w + (b && !l ? '으로' : '로'); return w + (b ? a : JO[a]) });
-export function make(g, l, i) { const [tp, sm, f] = BANK[g][l - 1][i], q = f(); for (const k of ['ask', 'sol', 'hint']) q[k] = josa(q[k]); return { tp, sm, lv: l, ...q } }
+export function make(g, l, i) { const [tp, sm, f] = BANK[g][l - 1][i], q = f(); for (const k of ['ask', 'sol', 'hint']) q[k] = josa(q[k]); if (q.ch) q.ch = q.ch.map(josa); return { tp, sm, lv: l, ...q } }
 /* 맞는지: 칸 글자들 → true/false */
 export const right = (q, v) => q.ans.every((a, i) => v[i] !== '' && v[i] != null && Math.abs(+v[i] - a) < 1e-9);

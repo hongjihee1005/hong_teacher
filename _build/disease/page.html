@@ -2,33 +2,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>법정감염병 코드 판별기 · 업무 · 초등교사 홍지희</title>
 <meta name="description" content="진단서의 질병코드나 병명을 넣으면 법정감염병 등급 표시를 찾아 줘요.">
-<style>{CSS}</style>{HEADSNIP}
+<style>{CSS}</style><meta name="hj-notheme" content="1">
 </head><body>
 <main>
-<h1>🔎 법정감염병 코드 판별기</h1>
-<p class="sub">진단서의 질병코드나 병명을 넣으면 법정감염병 등급을 찾아 줘요. 심평원 자료와 질병관리청 표를 함께 보여 줘요.</p>
-<p class="dz-yt"><a class="dz-a" href="https://youtu.be/ZKD1oXq43yo" target="_blank" rel="noopener">▶ 사용법 영상 보기</a> <span>1분 57초 · 유튜브</span></p>
-<section class="lt-card"><h2><label for="dq">질병코드 또는 병명</label></h2>
-<div class="lt-row dz-q"><input class="lt-in" id="dq" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: B01.9 또는 수족구병"><button class="lt-btn go" type="button" id="dGo">판별하기</button></div>
-<p class="lt-msg" id="dHelp">점이 없어도, 소문자여도 돼요. 코드 여러 개는 쉼표로 나눠 한꺼번에 넣어요.</p>
-<div class="dz-ex" id="dEx"><span>눌러 보기</span><button type="button">B01.9</button><button type="button">B30.0</button><button type="button">J10</button><button type="button">수족구병</button><button type="button">유행성 각막결막염</button></div>
-<p class="dz-kl"><a class="dz-a" href="@KURL@" target="_blank" rel="noopener">질병관리청 법정감염병 표 열기</a></p></section>
+<div class="dz-cols"><div>
+<section class="dz-ask"><label for="dq">진단서의 질병코드나 병명</label>
+<div class="dz-q"><input id="dq" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="B01.9 또는 수족구병"><button class="lt-btn go" type="button" id="dGo">판별하기</button></div>
+<p class="lt-msg" id="dHelp">점이 없어도, 소문자여도 돼요. 여러 개는 쉼표로 나눠 넣어요.</p></section>
+<div class="dz-ex" id="dEx"><span>예시</span><button type="button">B01.9</button><button type="button">B30.0</button><button type="button">J10</button><button type="button">수족구병</button><button type="button">유행성 각막결막염</button></div>
 <div id="dOut" aria-live="polite"></div>
-<section class="lt-card"><h2>등급별 신고 기한</h2>
-<div class="dz-tw"><table class="dz-t"><thead><tr><th scope="col">등급</th><th scope="col">의료기관의 신고</th></tr></thead><tbody>
-<tr><th scope="row"><b class="dz-g g1">제1급</b></th><td>즉시</td></tr>
-<tr><th scope="row"><b class="dz-g g2">제2급</b></th><td>24시간 이내</td></tr>
-<tr><th scope="row"><b class="dz-g g3">제3급</b></th><td>24시간 이내</td></tr>
-<tr><th scope="row"><b class="dz-g g4">제4급</b></th><td>7일 이내 (표본감시 의료기관)</td></tr></tbody></table></div>
-<p class="lt-msg">「감염병의 예방 및 관리에 관한 법률」 제11조에 따른 의료기관의 기한이고, <a class="dz-in" href="@KURL@" target="_blank" rel="noopener">질병관리청 표</a>에 적힌 것과 같아요. 등교 중지나 출석 처리 기준이 아니에요.</p></section>
-<section class="lt-card"><h2>알아 두기</h2><ul class="lt-note">
+</div>
+<aside><h2>등급별 신고 기한</h2>
+<table class="dz-t"><caption>의료기관이 신고하는 기한</caption><tbody>
+<tr class="g1"><th scope="row">제1급</th><td>즉시</td></tr><tr class="g2"><th scope="row">제2급</th><td>24시간 이내</td></tr>
+<tr class="g3"><th scope="row">제3급</th><td>24시간 이내</td></tr><tr class="g4"><th scope="row">제4급</th><td>7일 이내<small>표본감시 의료기관</small></td></tr></tbody></table>
+<p class="dz-law">「감염병의 예방 및 관리에 관한 법률」 제11조의 기한이에요. 등교 중지나 출석 처리 기준이 아니에요.</p>
+<p class="dz-links"><a class="dz-a" href="@KURL@" target="_blank" rel="noopener">질병관리청 법정감염병 표</a><a class="dz-a" href="https://youtu.be/ZKD1oXq43yo" target="_blank" rel="noopener">사용법 영상 1분 57초</a></p></aside></div>
+<details class="w-more"><summary>자료와 판별 기준</summary><ul class="lt-note">
 <li>심평원 상병마스터의 등급 표시와 질병관리청 감염병포털의 법정감염병 표를 견주어 보여 줘요. 두 자료에 모두 있는 코드는 등급이 같아요(2026.12.22. 대조).</li>
 <li>'표시 없음'이라고 해서 법정감염병이 아니라고 확정된 것은 아니에요.</li>
 <li>'해당'이어도 진단 내용을 확인하세요. 예를 들어 칸디다증(B37) 코드에는 모두 제4급 표시가 있지만, 2026년에 제4급으로 지정된 것은 '칸디다 오리스 감염증'이에요.</li>
 <li>표는 바뀔 수 있어요. 실제 신고 대상인지는 <a href="@KURL@" target="_blank" rel="noopener">질병관리청 법정감염병 표</a>와 의료기관의 진단으로 확인하세요.</li>
 <li>넣은 코드와 병명은 이 기기 안에서만 찾고, 저장하거나 보내지 않아요.</li>
-<li>자료: 건강보험심사평가원 배포용 상병마스터(2026.12.10.), 코드 {N}개. 질병관리청 감염병포털 법정감염병 표(2026.12.22. 확인), 133종.</li></ul></section>
-<div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a>{FOOT}</div>
+<li>자료: 건강보험심사평가원 배포용 상병마스터(2026.12.10.), 코드 {N}개. 질병관리청 감염병포털 법정감염병 표(2026.12.22. 확인), 133종.</li></ul></details>
 </main>
 <script type="application/octet-stream" id="dzData">{DATA}</script>
 <script>{APP}</script>

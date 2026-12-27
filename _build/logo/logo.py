@@ -7,6 +7,7 @@
 - 덮개를 입힌 수업 자료: apply_content_theme.py가 js('c')를 덮개 스크립트 끝에 붙임
 - 메뉴 쪽: theme.css의 .hj-mark에 그림이 글자로 들어 있음(그림을 바꾸면 그 줄도 바꿀 것)
 - 모든 쪽: 로고를 지우거나 숨기면 되돌리는 keep.js를 <!--hj-keep--> 조각으로 넣음
+- 가로로 긴 화면용 가운데 무대: <!--hj-wide--> 조각(_build/wide/wide.js)을 활동 화면(WIDE_IN)의 <body> 바로 뒤에
 - 자체 디자인 쪽: 이 파일이 <!--hj-logo--> 조각을 </body> 앞에 넣음(자동 보완 run_all.py가 돌림)
 """
 import base64, pathlib, re, sys
@@ -16,8 +17,9 @@ URI = 'data:image/webp;base64,' + base64.b64encode((HERE / 'logo96.webp').read_b
 def js(mode):
     return (HERE / 'logo.js').read_text(encoding='utf-8').replace('{WEBP}', URI).replace('{MODE}', mode)
 FOOT = (ROOT / '_build/theme/foot.js').read_text(encoding='utf-8')   # 꼬리말은 언제나 화면 맨 아래
+CRN = '<!--hj-crn--><script>' + FOOT.split('/*CRN*/')[1].strip() + '</script><!--/hj-crn-->'   # 저작권 안내 링크만(꼬리말 조각이 없는 쪽: 초등사회·차근차근·3D 놀이 등, 2026-12-26)
 # 이미 로고가 있거나(창체 자료실·초등사회·차근차근 시리즈·반편성 도우미·체스 수업 판) 쪽
-SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'work/class-assign/', 'special/chess/class/', 'project/detective/', 'project/writing/')
+SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'special/chess/class/', 'project/detective/', 'project/writing/', 'project/soundtown/', 'project/bookroom/')
 # 로고 지킴이(keep.js, 2026-12-25 선생님 '로고 되돌아오게'): 지우거나 숨기거나 바꾼 로고를 되돌림. 3D 그림 안의 로고(mark3d)만 있는 쪽은 필요 없음
 KEEP_Q = 'img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]'
 KEEP = '<!--hj-keep--><script>' + (HERE / 'keep.js').read_text(encoding='utf-8').strip().replace('{Q}', KEEP_Q) + '</script><!--/hj-keep-->'
@@ -29,15 +31,27 @@ def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git') + SKIP) or '/_' in rel: return False
     if 'http-equiv="refresh"' in s or 'id="hj-theme"' in s or 'id="hj-ctheme"' in s: return False
-    if 'WebGLRenderer' in s or 'HJRenderer' in s: return False   # 3D 쪽은 로고가 3D 그림 안에 이미 있음(_build/mark3d)
+    if ('WebGLRenderer' in s or 'HJRenderer' in s) and not rel.startswith(('common/music/', 'common/listen/')): return False   # 3D 쪽은 로고가 3D 그림 안에 이미 있음(_build/mark3d)
     return '</body>' in s
+# 가로로 긴 화면에서 활동 화면을 가운데 1760px 무대로 모음(2026-12-27 선생님: '양 끝으로 붙으니 한눈에 보기 힘들다' — 그림이 가득한 메뉴는 그대로). 원본 _build/wide/wide.js
+WIDE = '<!--hj-wide--><script>' + (ROOT / '_build/wide/wide.js').read_text(encoding='utf-8').strip() + '</script><!--/hj-wide-->'
+WIDE_IN = tuple(f'common/{x}/' for x in 'arith hanja words dictation music listen typing study'.split()) + tuple(f'project/{x}/' for x in 'daily thinking mathpeople mathplay coding estimate lifemath quizshow mathboard magic mathtools mathart classgraph mathdict creative mathgame global gced-books reading bookroom detective'.split()) + ('break/', 'special/baduk/', 'special/chess/m', 'special/cube/', 'thinking/', 'grade1/math/', 'grade2/math/')
+def wide(f, s):
+    rel = f.relative_to(ROOT).as_posix()
+    if not rel.startswith(WIDE_IN) or 'http-equiv="refresh"' in s or 'id="hj-theme"' in s or 'id="hj-ctheme"' in s: return False
+    return f.name != 'index.html' or rel.startswith(('project/reading/', 'project/bookroom/', 'project/detective/'))
 def apply(f):
     s = f.read_text(encoding='utf-8'); o = s
+    s = re.sub(r'<!--hj-wide-->.*?<!--/hj-wide-->', '', s, flags=re.S)
+    if wide(f, s): s = re.sub(r'<body[^>]*>', lambda m: m[0] + WIDE, s, count=1)
     s = re.sub(r'<!--hj-logo-->.*?<!--/hj-logo-->', '', s, flags=re.S)
     if target(f, s):
         j = s.rfind('</body>'); s = s[:j] + f'<!--hj-logo--><script>{js("s")}\n{FOOT}</script><!--/hj-logo-->' + s[j:]
     s = re.sub(r'<!--hj-keep-->.*?<!--/hj-keep-->', '', s, flags=re.S)
     if keeps(f, s): j = s.rfind('</body>'); s = s[:j] + KEEP + s[j:]
+    s = re.sub(r'<!--hj-crn-->.*?<!--/hj-crn-->', '', s, flags=re.S)
+    rel = f.relative_to(ROOT).as_posix()
+    if rel.startswith(('craft/', 'lesson-tools/', 'thinking/', 'project/stamp/', 'project/guide3d/')) and '/*CRN*/' not in s and (re.search(r'만든\s사람', s) or 'class="hj-top"' in s and '<footer' not in s or re.search(r'id="menu" class="menu"|class="menu" id="menu"', s)) and 'copyright.html' not in s and 'http-equiv="refresh"' not in s and '</body>' in s and not (rel.startswith(('_', '.git')) or '/_' in rel): j = s.rfind('</body>'); s = s[:j] + CRN + s[j:]
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 if __name__ == '__main__':

@@ -13,7 +13,7 @@ def games():
         i, n, k, g, w, d = [x.strip() for x in ln.split('|')]; a, z = map(int, g.split('-'))
         L.append(dict(i=i, n=n, k=k, a=a, z=z, w=w, d=d, p=f'project/{i}/index.html'))
     s = (ROOT / 'project/escape/index.html').read_text('utf-8'); E = []
-    for m in re.finditer(r'<a [^>]*href="([a-z-]+)-3d\.html"[^>]*>(.*?)</a>', s, re.S):
+    for m in re.finditer(r'<a class="card[^>]*href="([a-z-]+)-3d\.html"[^>]*>(.*?)</a>', s, re.S):
         i, b = m[1], m[2]
         n = re.sub('<[^>]+>', '', re.search(r'class="nm"[^>]*>(.*?)</span>', b, re.S)[1]).strip()
         t = [x.strip() for x in html.unescape(re.sub('<[^>]+>', '|', b)).split('|') if x.strip()]
@@ -27,11 +27,11 @@ def main(out):
     out = Path(out); shutil.rmtree(out, ignore_errors=True) if (out / 'cover.js').exists() else None; G = games(); shim = (H / 'shim.js').read_text('utf-8')
     have = {f'project/{p.parent.name}/index.html' for p in (ROOT / 'project').glob('*/index.html') if 'HJRenderer' in p.read_text('utf-8', 'ignore')}
     print('[알림] 목록에 없는 3D 쪽:', sorted(have - {g['p'] for g in G}))
-    CV = {}
+    CV = {}; q = 'project/guide3d/index.html'; o = out / q; o.parent.mkdir(parents=True, exist_ok=True); s = (ROOT / q).read_text('utf-8'); m = re.search(r'<head[^>]*>', s); o.write_text(s[:m.end()] + '<script>' + shim.replace('@PATH@', q) + '</script>' + s[m.end():], 'utf-8')   # 놀이 설명서
     for g in G:
         src = ROOT / g['p']; o = out / g['p']; o.parent.mkdir(parents=True, exist_ok=True); s = src.read_text('utf-8')
         m = re.search(r'<head[^>]*>', s); assert m, g['p']
-        o.write_text(s[:m.end()] + '<script>' + shim.replace('@PATH@', g['p']) + '</script>' + s[m.end():], 'utf-8')
+        o.write_text(s[:m.end()] + '<script>' + (shim if 'guide3d/index.html' in s else re.sub(r'(?m)^ var gm=.*\n', '', shim)).replace('@PATH@', g['p']) + '</script>' + s[m.end():], 'utf-8')
         if src.name == 'index.html':
             for f in src.parent.iterdir():
                 if f.is_dir(): shutil.copytree(f, o.parent / f.name, dirs_exist_ok=True)   # 목소리 v/ 따위

@@ -611,15 +611,8 @@ def routine_menu():
                 'Project Zero 사고 루틴 가운데 초등 교실에서 쓰기 좋은 23가지를 탐구 5단계로 나누어 골랐어요. 이름 옆 영어는 원래 이름이에요.', inner)
 
 def main():
-    for d in ('', 'stage', 'subject', 'routines'):
-        (OUT / d).mkdir(parents=True, exist_ok=True)
-    w = lambda p, s: (OUT / p).write_text(s, encoding='utf-8')
-    w('index.html', root_menu()); w('guide.html', guide_page())
-    w('stage/index.html', stage_menu()); w('subject/index.html', subj_menu()); w('routines/index.html', routine_menu())
-    for s in STAGES: w(f'stage/{s["id"]}.html', stage_page(s))
-    for j in SUBJ: w(f'subject/{j["id"]}.html', subj_page(j))
-    for x in R: w(f'routines/{rfile(x)}', routine_page(x))
-    print(f'만듦: 메뉴 4 · 첫 안내 1 · 단계 {len(STAGES)} · 교과 {len(SUBJ)} · 사고전략 {len(R)}')
+    """2026-12-26 재디자인: 화면은 pages.py(위의 routine_page 등 예전 틀은 아이용 사이트 kids.py만 씀)"""
+    import pages; pages.main()
 
 if __name__ == '__main__':
     main()

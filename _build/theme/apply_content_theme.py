@@ -78,7 +78,7 @@ def target(f, s):
     if rel.startswith(('work/class-assign/', 'work/budget/', 'work/curriculum/', 'work/changche/', 'work/private/', 'work/library/', 'project/changche/', 'grade3/math/fraction/', 'grade3/math/multiply/', 'grade3/math/divide/', 'common/social/', 'common/subjbook/', 'break/origami/class.html')): return False   # 반편성 도우미·예산요구서 근거 찾기(2026-12-11): 자체 디자인·글꼴이라 덮개를 입히지 않음, 창체 자료실(2026-12-12)도 같음
     if rel.startswith('project/escape/') and rel.endswith('-3d.html'): return False   # 3D 방탈출(2026-12-23): 자체 화면이라 덮개를 입히지 않음
     if rel.startswith('project/mine/'): return False   # 보석 광산 3D(2026-12-24): 자체 화면
-    if rel.startswith(('project/marble/', 'project/cannon/', 'project/fossil/', 'project/builder/', 'project/rhythm/', 'project/station/', 'project/rescue/', 'project/tower/', 'project/temple/', 'project/robot/', 'project/balloon/', 'project/hide/', 'project/crane/', 'project/bee/', 'project/bridge/', 'project/paint/', 'project/shadow/', 'project/pottery/', 'project/lander/', 'project/switch/', 'project/gear/', 'project/cake/', 'project/hill/', 'project/stars/')): return False   # 3D 놀이 스물네 가지(2026-12-25, _build/play3d): 자체 화면
+    if rel.startswith(('project/marble/', 'project/drop/', 'project/news/', 'project/garden/', 'project/cannon/', 'project/fossil/', 'project/builder/', 'project/rhythm/', 'project/station/', 'project/rescue/', 'project/tower/', 'project/temple/', 'project/robot/', 'project/balloon/', 'project/hide/', 'project/crane/', 'project/bee/', 'project/bridge/', 'project/paint/', 'project/shadow/', 'project/pottery/', 'project/lander/', 'project/switch/', 'project/gear/', 'project/cake/', 'project/hill/', 'project/stars/', 'project/bead/', 'project/fold/', 'project/hedge/', 'project/capsule/', 'project/village/', 'project/tale/', 'project/orgel/', 'project/sculpt/', 'project/pond/', 'project/council/')): return False   # 3D 놀이 서른 가지(2026-12-25, _build/play3d): 자체 화면
     if rel.startswith('project/race/'): return False   # 연산 자동차 경주 3D(2026-12-25): 자체 화면
     if rel.startswith('project/bread/'): return False   # 맞춤법 빵집 3D(2026-12-24): 자체 화면
     if rel.startswith('project/saja/'): return False   # 사자성어 두루마리 3D(2026-12-24): 자체 화면
@@ -121,7 +121,8 @@ def apply(f):
     i = s.find('</head>'); s = s[:i] + blk + s[i:]
     s = re.sub(r'<!--hj-cicons-->.*?<!--/hj-cicons-->', '', s, flags=re.S)
     j = s.rfind('</body>')
-    if j > 0: s = s[:j] + JBLOCK + s[j:]
+    tj = '<script>' + (pathlib.Path(__file__).with_name('tools.js')).read_text(encoding='utf-8') + '</script><!--/hj-cicons-->' if f.resolve().relative_to(ROOT).as_posix().startswith(TOOLS[:7] + ('project/stamp/',)) else ''   # '다른 도구'
+    if j > 0: s = s[:j] + (JBLOCK.replace('<!--/hj-cicons-->', tj) if tj else JBLOCK) + s[j:]
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False
 

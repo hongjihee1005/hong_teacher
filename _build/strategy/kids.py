@@ -53,6 +53,39 @@ def subj_header(j):
             f'<h1><span>{j["ico"]}</span>{E(j["nm"])} 시간의 생각 도구</h1><p class="tk-one">{E(j["kid_intro"])}</p></header>')
 
 
+RIGHTS = '수업에는 자유롭게 쓰실 수 있습니다. 허락 없이 고쳐서 나누거나, 다른 곳에 올리거나, 파는 것은 안 됩니다.'
+
+
+def cr(s, depth):
+    """꼬리말 맨 아래 저작권 한 줄(2026-12-26 선생님 요청)"""
+    assert s.count('</footer>') == 1
+    return s.replace('</footer>', '<p class="kcr">&copy; 초등교사 홍지희. ' + RIGHTS
+                     + f' <a href="{"../" * depth}copyright.html" style="color:inherit;font-weight:700;display:inline-block">저작권 안내</a></p></footer>', 1)
+
+
+def rights():
+    """저작권 안내 쪽"""
+    box = lambda h, li: f'<h2 class="kh">{h}</h2><div class="kbox"><ul>' + ''.join(f'<li>{x}</li>' for x in li) + '</ul></div>'
+    body = (f'<header class="tk-hd"><p class="tk-kicker">{NAME}</p><h1>저작권 안내</h1>'
+            '<p class="tk-one">이 사이트의 자료를 어떻게 쓸 수 있는지 알려 드립니다.</p></header>'
+            f'<div class="kbox"><p><b>&copy; 초등교사 홍지희.</b> {RIGHTS}</p></div>'
+            + box('이렇게 쓰셔도 됩니다', ['교실에서 화면에 띄우거나 학생이 직접 열어 보기', '활동지를 인쇄해 우리 반 학생에게 나누어 주기', '동료 선생님이나 학부모님께 이 사이트의 주소를 알려 주기'])
+            + box('먼저 허락을 받아 주세요', ['자료를 고쳐서 다른 사람에게 나누어 주기', '파일이나 화면을 블로그, 카페, 자료 공유 사이트, 다른 누리집에 올리기', '자료를 팔거나, 돈을 받는 강의·책·프로그램에 넣기', '만든 사람 이름을 지우고 쓰기'])
+            + '<h2 class="kh">다른 사람이 만든 부분</h2><div class="kbox"><p>사고 루틴은 하버드 대학교 Project Zero가 만든 것입니다. '
+            '이 사이트는 원문을 번역해 싣지 않고, 그 생각을 바탕으로 안내와 활동지를 새로 썼습니다. 원문의 권리는 Project Zero에 있고, 원문은 CC BY-NC-ND 4.0 조건을 따릅니다. '
+            '<a href="https://pz.harvard.edu/thinking-routines" target="_blank" rel="noopener">Project Zero 원문 보기</a></p>'
+            '<p>글꼴은 각 글꼴을 만든 사람의 조건을 따릅니다.</p></div>'
+            '<h2 class="kh">허락이 필요하거나 고칠 점이 있을 때</h2><div class="kbox"><p>아래 이메일로 알려 주세요. 자료 이름과 쓰려는 곳을 함께 적어 주시면 됩니다.</p></div>'
+            f'<div class="btns"><a class="btn" href="index.html">{NAME} 첫 화면으로</a></div>')
+    css = ('.kh{font-size:clamp(20px,2vw,24px);margin:26px 0 8px}.kbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 20px;line-height:1.7;word-break:keep-all}'
+           '.kbox p{margin:4px 0}.kbox ul{margin:4px 0;padding-left:1.2em}.kbox li{margin:6px 0}')
+    return ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            f'<title>저작권 안내 · {NAME}{TAIL}</title>\n' + head_extra('copyright.html', f'{NAME} 자료를 어떻게 쓸 수 있는지 알려 드려요.')
+            + '<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">\n'
+            f'<style>{B.CSS}{css}</style>{B.FOOTCSS}<style>:root{{--acc:#8A63D2}}</style></head><body>\n<main class="tk">\n{body}\n'
+            + B.FOOT.replace(FOOT_OLD, FOOT_NEW, 1) + '\n</main>\n</body></html>\n')
+
+
 def home():
     stages = ''
     for s in STAGES:
@@ -100,6 +133,8 @@ def main():
         pages[f'subject/{j["id"]}.html'] = kidify(h, f'subject/{j["id"]}.html', 1, f'{j["nm"]} 시간의 생각 도구 · {NAME}')
     for x in R:
         pages[f'routines/{rfile(x)}'] = kidify(B.routine_page(x), f'routines/{rfile(x)}', 1, f'{x["ko"]} · {NAME}')
+    pages['copyright.html'] = rights()
+    pages = {p: cr(s, p.count('/')) for p, s in pages.items()}
     for p, s in pages.items():
         (OUT / p).write_text(s, encoding='utf-8')
     # 사이트 밖(자료실)으로 가는 링크가 없는지, 이 사이트 안 링크가 모두 있는지
@@ -117,7 +152,8 @@ def main():
         '**이 저장소의 파일은 직접 고치지 마세요.** 원본은 `hongjihee1005/hong_teacher`의 `_build/strategy/`(`kids.py`)이고, '
         '`.github/workflows/sync.yml`(원본에서 가져오기)이 한 시간마다 `_build/strategy/standalone/`을 가져와 맞춥니다.\n\n'
         '출처: Project Zero, Harvard Graduate School of Education — PZ Thinking Routine Toolbox (https://pz.harvard.edu/thinking-routines). '
-        '원문 자료는 CC BY-NC-ND 4.0이라 번역해 싣지 않고, 생각을 바탕으로 새로 쓴 글입니다.\n', encoding='utf-8')
+        '원문 자료는 CC BY-NC-ND 4.0이라 번역해 싣지 않고, 생각을 바탕으로 새로 쓴 글입니다.\n\n'
+        f'## 저작권\n\n© 초등교사 홍지희. {RIGHTS} 자세한 글: {SITE}copyright.html\n', encoding='utf-8')
     print(f'생각 도구(아이용 따로 쓰는 판): {len(pages)}쪽 → {OUT.relative_to(HERE.parents[1])}')
 
 

@@ -100,6 +100,7 @@ function renderGoal(){
  $('#gArea').innerHTML=g.areas&&g.areas.length?`<span class="tr-seg" role="group" aria-label="지원 영역">${g.areas.map(a=>`<button type="button" data-area="${esc(a)}" aria-pressed="${(D.area[g.id]||g.areas[0])===a}">${esc(a)}</button>`).join('')}</span>`:'';
  if(!g.rules||!g.rules.length){out.innerHTML='<div class="lt-card"><p>이 목표에는 아직 기준이 없어요. \'목표 만들기·고치기\'에서 기준을 더해 주세요.</p></div>';return}
  const E=evalGoal(g,D.list);
+ try{localStorage.setItem('hj-training-sum',JSON.stringify({id:g.id,name:g.name,ok:E.reqs.filter(x=>x.met).length,n:E.reqs.length}))}catch(e){}   // 업무 첫 화면의 고리가 읽음
  let h='<div class="tr-sum">';
  if(E.reqs.length)h+=`<div class="tr-box ${E.reqOk?'ok':'no'}"><div class="k">꼭 채울 조건</div><div class="v">${E.reqOk?'모두 충족':'아직'}</div><div class="d">${E.reqOk?'적은 조건을 연수로 모두 채웠어요':'채우지 못한 조건이 '+E.reqs.filter(x=>!x.met).length+'개 있어요'}</div></div>`;
  if(E.hasPts){h+=`<div class="tr-box"><div class="k">${esc(g.scoreName||'점수')} 어림</div><div class="v">${fmtH(E.score)}<small> / ${fmtH(E.max)}점</small></div><div class="d">${Object.entries(E.grp).map(([k,v])=>esc(k)+' '+fmtH(v.got)+'/'+fmtH(v.max)).join(' · ')}</div></div>`}
@@ -131,6 +132,9 @@ $('#gSel').addEventListener('change',e=>{D.pick=e.target.value;save();renderGoal
 let editing=null,touchedCats=false;
 function catBoxes(el,sel,name){el.innerHTML='<div class="tr-chk">'+allCats().map(([id,n])=>`<label><input type="checkbox" name="${name}" value="${esc(id)}"${sel.includes(id)?' checked':''}>${esc(n)}</label>`).join('')+'</div>'}
 const fm=$('#fm');
+/* 넣기·한꺼번에·보관 판은 단추를 누를 때만 펼침(2026-12-26) */
+function pan(id,o){$$('[data-pan]').forEach(b=>{const p=$('#'+b.dataset.pan),v=b.dataset.pan===id&&(o||p.hidden);p.hidden=!v;b.setAttribute('aria-expanded',v)})}
+$$('[data-pan]').forEach(b=>b.addEventListener('click',()=>{pan(b.dataset.pan);const n=$('#'+b.dataset.pan+' input:not([type=file])');if(b.dataset.pan==='pForm'&&!$('#pForm').hidden&&n)n.focus()}));
 function resetForm(){fm.reset();editing=null;touchedCats=false;catBoxes($('#fCats'),[],'cat');$('#fTitle').textContent='연수 하나 넣기';$('#fSave').textContent='이력에 넣기';$('#fCancel').hidden=true}
 fm.elements.title.addEventListener('input',()=>{if(touchedCats)return;const g=guess(fm.elements.title.value);$$('#fCats input').forEach(i=>i.checked=g.includes(i.value));if(!fm.elements.way.value){const w=guessWay(fm.elements.title.value+' '+fm.elements.org.value);if(w)fm.elements.way.value=w}});
 $('#fCats').addEventListener('change',()=>touchedCats=true);
@@ -144,12 +148,12 @@ $('#fCancel').addEventListener('click',()=>{resetForm();$('#fMsg').textContent='
 function editRec(id){const r=D.list.find(x=>x.id===id);if(!r)return;editing=id;touchedCats=true;
  for(const k of['title','org','hours','credits','way','start','end','year','memo'])fm.elements[k].value=r[k]==null?'':r[k];
  catBoxes($('#fCats'),r.cats||[],'cat');$('#fTitle').textContent='연수 고치기';$('#fSave').textContent='고친 내용 저장';$('#fCancel').hidden=false;
- fm.scrollIntoView({behavior:'smooth',block:'start'});fm.elements.title.focus({preventScroll:true})}
+ pan('pForm',1);$('#pForm').scrollIntoView({behavior:'smooth',block:'start'});fm.elements.title.focus({preventScroll:true})}
 function renderList(){
  $('#cnt').textContent=D.list.length?D.list.length+'개':'';
  const by={};for(const r of D.list){const y=recYear(r)||0;(by[y]=by[y]||[]).push(r)}
  const ys=Object.keys(by).map(Number).sort((a,b)=>b-a);
- if(!D.list.length){$('#yrSum').innerHTML='';$('#lst').innerHTML='<p class="lt-msg">아직 넣은 연수가 없어요. 위에서 하나씩 넣거나 엑셀로 한꺼번에 넣으세요.</p>';return}
+ if(!D.list.length){$('#yrSum').innerHTML='';$('#lst').innerHTML='<p class="lt-msg">아직 넣은 연수가 없어요. 위 단추로 하나씩 넣거나 엑셀에서 한꺼번에 넣으세요.</p>';return}
  $('#yrSum').innerHTML='<table class="tr-yr"><thead><tr><th scope="col">연도</th><th scope="col">연수</th><th scope="col">시간</th><th scope="col">학점</th></tr></thead><tbody>'+ys.map(y=>{const L=by[y];return`<tr><th scope="row">${y||'연도 모름'}</th><td>${L.length}개</td><td>${fmtH(L.reduce((a,r)=>a+num(r.hours),0))}시간</td><td>${fmtH(L.reduce((a,r)=>a+num(r.credits),0))}</td></tr>`}).join('')+'</tbody></table>';
  $('#lst').innerHTML=ys.map(y=>`<h3 class="tr-yh">${y||'연도 모름'}</h3><ul class="tr-li">`+by[y].sort((a,b)=>recDate(b).localeCompare(recDate(a))).map(r=>`<li><div><div class="t">${esc(r.title)}</div><div class="m">${[r.org,fmtH(num(r.hours))+'시간',r.credits!==''&&r.credits!=null?fmtH(num(r.credits))+'학점':'',r.way,(r.start||r.end)?(kd(r.start)+(r.end&&r.end!==r.start?'~'+kd(r.end):'')):''].filter(Boolean).map(esc).join(' · ')}</div><div>${(r.cats&&r.cats.length)?r.cats.map(c=>`<span class="tr-tag">${esc(catName(c))}</span>`).join(''):'<span class="tr-tag none">분류 없음</span>'}</div>${r.memo?`<div class="m">${esc(r.memo)}</div>`:''}</div><div class="tr-ib"><button type="button" data-ed="${esc(r.id)}">고치기</button><button type="button" class="del" data-del="${esc(r.id)}">지우기</button></div></li>`).join('')+'</ul>').join('');
 }
