@@ -13,7 +13,7 @@ def games():
         i, n, k, g, w, d = [x.strip() for x in ln.split('|')]; a, z = map(int, g.split('-'))
         L.append(dict(i=i, n=n, k=k, a=a, z=z, w=w, d=d, p=f'project/{i}/index.html'))
     s = (ROOT / 'project/escape/index.html').read_text('utf-8'); E = []
-    for m in re.finditer(r'<a [^>]*href="([a-z-]+)-3d\.html"[^>]*>(.*?)</a>', s, re.S):
+    for m in re.finditer(r'<a class="card[^>]*href="([a-z-]+)-3d\.html"[^>]*>(.*?)</a>', s, re.S):
         i, b = m[1], m[2]
         n = re.sub('<[^>]+>', '', re.search(r'class="nm"[^>]*>(.*?)</span>', b, re.S)[1]).strip()
         t = [x.strip() for x in html.unescape(re.sub('<[^>]+>', '|', b)).split('|') if x.strip()]
