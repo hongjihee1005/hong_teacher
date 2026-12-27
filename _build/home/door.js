@@ -1,0 +1,3 @@
+/* 방탈출 : 학년 고르기(주소 끝 #g3, 없으면 이 기기에서 쓰던 학년) */
+(function(){var B=[].slice.call(document.querySelectorAll('.ed-t button'));function go(k,push){if(!B.some(function(b){return b.dataset.k==k}))k='g3';B.forEach(function(b){var on=b.dataset.k==k;b.setAttribute('aria-pressed',on);document.getElementById('r-'+b.dataset.k).hidden=!on});if(push){history.replaceState(null,'','#'+k);try{if(/\d/.test(k))localStorage.setItem('hj-grade',k[1])}catch(e){}}}
+B.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.k,1)})});var g;try{g=localStorage.getItem('hj-grade')}catch(e){}function h(){go(location.hash.slice(1)||'g'+(g||3))}addEventListener('hashchange',h);h()})();

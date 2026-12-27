@@ -1,0 +1,60 @@
+"""교육 프로그램 메뉴(project/index.html)와 방탈출 메뉴(project/escape/index.html)의 화면(2026-12-27). apply_theme.py의 put_gdir()가 부름.
+교육 프로그램 = 방마다 물건 하나와 바로 가기 숫자(마당·학년·단계), 방탈출 = 학년을 고르면 그 학년 다섯 방의 잠긴 문. 이름과 글은 원래 카드에서 읽음(카드는 지우지 말 것).
+방을 더하면: 카드 + ORD에 한 줄 + 물건 그림(art3d/prog.js → img/home/p-<이름>.webp). 방탈출은 카드(escape/build.py가 만듦) + project/escape/door/<방>.webp."""
+import re
+from pathlib import Path
+import importlib.util as U
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
+sp = U.spec_from_file_location('hj_subj', HERE / 'subj.py'); sj = U.module_from_spec(sp); sp.loader.exec_module(sj); hm = sj.hm
+R6 = lambda f, lab, n=6: (lab, [(str(i), f.format(i)) for i in range(1, n + 1)])
+G = R6('#', '학년')
+# 줄마다 네 방: (카드 주소, 그림, 한 줄, (이름표, [(글자, 주소)…]))
+ORD = [('놀며 익히기', [('math/index.html', 'math', '게임, 교구, 사고력까지 서른두 방', ('', [('교과수학게임', 'mathgame/index.html'), ('방탈출', 'escape/index.html')])),
+        ('play3d/index.html', '3d', '학년과 과목으로 고르는 입체 놀이', R6('play3d/index.html#g{}', '학년')),
+        ('../common/typing/index.html', 'typing', '교과서 낱말로 손가락 자리부터', ('', [('한글', '../common/typing/ko.html'), ('영어', '../common/typing/en.html'), ('게임', '../common/typing/game.html')])),
+        ('../special/cube/index.html', 'cube', '처음 맞추기부터 기록 재기까지 20차시', R6('../special/cube/m{}.html', '마당', 3))]),
+       ('겨루며 생각하기', [('../special/chess/index.html', 'chess', '말 이름부터 경기 운영까지 175차시', R6('../special/chess/m{}.html', '마당')),
+        ('../special/baduk/index.html', 'baduk', '작은 판에서 한 걸음씩 두어 보기', R6('../special/baduk/m{}.html', '마당')),
+        ('goldenbell/index.html', 'bell', '같은 책을 읽고 반 전체가 함께 푸는 퀴즈', None),
+        ('detective/index.html', 'detective', '글 속 단서로 사건을 푸는 읽기 놀이', R6('detective/index.html#g{}', '학년'))]),
+       ('읽고 함께 살기', [('reading/index.html', 'read', '여러 기관이 추천한 책을 고르는 책장', R6('reading/g{}.html', '학년')),
+        ('../thinking/index.html', 'think', '생각을 꺼내고 보이게 하는 23가지 방법', R6('../thinking/index.html#s{}', '단계', 5)),
+        ('changche/index.html', 'cc', '안전, 인성, 인권 수업의 영상과 활동지', R6('changche/index.html#m/{}', '학년')),
+        ('global/index.html', 'world', '지구촌 스무 주제를 배우고 실천하기', ('', [('함께 읽을 책', 'gced-books/index.html')]))])]
+def cards(s): return {m[1]: (re.sub(r'<.*?>', '', m[2]), re.sub(r'<.*?>', '', m[3] or ''), m[4] or '') for m in re.finditer(r'<a class="[^"]*card room[^"]*"[^>]*href="([^"]+)"[^>]*>(?:(?!</a>).)*?class="nm">(.*?)</span>(?:<span class="hj-mt">(.*?(?:</span></span>|</span>)))?(?:<small>(.*?)</small>)?(?:(?!<a ).)*?</a>', s, re.S)}
+def page(up, ink, body, js=''): return re.sub(r'style="--ink:[^"]*"', f'style="--ink:{ink};--n:2"', sj.wrap(3, 'math', up, body, js), count=1)
+def head(t, bk, u, extra=''): return f'<div class="sj-top"><div class="sj-h">{f"""<a class="sj-bk" href="{u}">{bk}</a>""" if bk else ""}<h2 class="sj-t">{t}</h2>{extra}</div></div>'
+def program(s):
+    C = cards(s); seen = set(); b = ''
+    def item(u, k, d, q):
+        n = C[u][0]; seen.add(u); f = f'img/home/p-{k}.webp'
+        im = f'<img src="../{f}" width="600" height="440" alt="">' if k and (ROOT / f).exists() else ''
+        l = ''
+        if q: l = '<p class="pg-l' + ('' if q[0] else ' pg-w') + '">' + (f'<span>{q[0]}</span>' if q[0] else '') + ''.join(f'<a href="{h}"' + (f' aria-label="{n} {a}{q[0]}"' if q[0] else '') + f'>{a}</a>' for a, h in q[1]) + '</p>'
+        return f'<li><a class="pg-a" href="{u}">{im}<b>{n}</b><small>{d}</small></a>{l}</li>'
+    for t, L in ORD: b += f'<section class="pg-r"><h3>{t}</h3><ul>' + ''.join(item(*x) for x in L if x[0] in C) + '</ul></section>'
+    rest = [u for u in C if u not in seen]
+    if rest: b += '<section class="pg-r"><h3>그 밖의 방</h3><ul>' + ''.join(item(u, '', C[u][1], None) for u in rest) + '</ul></section>'
+    return page('../', '#1D4E89', head('교육 프로그램', '', '') + f'<div class="pg">{b}</div>')
+def escape(s):
+    T = []
+    for m in re.finditer(r'<h2 class="sec-h">(.*?)</h2>(.*?)(?=<h2 class="sec-h">|<footer|$)', s, re.S):
+        c = cards(m[2])
+        if c: T.append((re.sub(r'<.*?>', '', m[1]).strip(), c))
+    b = tabs = ''; bd = ''; no = 0
+    for t, c in T:
+        rooms = {u: v for u, v in c.items() if u.endswith('.html') and (ROOT / 'project/escape/door' / (re.sub(r'(-3d)?\.html', '', u) + '.webp')).exists()}
+        for u, v in c.items():
+            if u not in rooms: bd += f'<a class="hj-tonly" href="{u}">{v[0]}</a>'
+        if not rooms: continue
+        g = re.match(r'(\d)학년', t); k = f'g{g[1]}' if g else 'gh'; no += 1
+        tabs += f'<button type="button" aria-pressed="false" data-k="{k}">{t if g else "역사"}</button>'
+        li = ''; tm = next((re.search(r'제한 (\d+)분', v[1])[1] for v in rooms.values() if '제한' in v[1]), '40')
+        for i, (u, v) in enumerate(rooms.items(), 1):
+            mt = v[1].split(' · ')[0]; st = re.split(r'(?<=[.!?])\s', v[2].split(' · 추천')[0]); nm = re.sub(r' 탈출$', '', v[0])
+            li += f'<li><a href="{u}"><img src="door/{re.sub(r"(-3d)?.html", "", u)}.webp" width="480" height="640" alt="" loading="lazy" decoding="async"><b>{nm}</b><span>{mt}</span><small>{st[0] if len(st[0]) > 24 or len(st) < 2 else st[0] + ' ' + st[1]}</small></a></li>'
+        b += f'<section class="ed" id="r-{k}" hidden><h3>{t}</h3><p class="ed-n">방 안에서 단서를 찾아 자물쇠를 풀어요. 한 방에 {tm}분까지 걸려요.</p><ul>{li}</ul></section>'
+    ex = f'<div class="sj-g"><p class="sj-m ed-t" role="group" aria-label="학년 고르기">{tabs}</p></div>'
+    n = f'<p class="ed-n hj-tonly">선생님용 {bd}</p>' if bd else ''
+    return page('../../', '#B0362B', head('수학 방탈출', '수학게임', '../math/index.html', ex) + f'<div class="ed-w">{b}{n}</div>', '<script>' + (HERE / 'door.js').read_text(encoding='utf-8') + '</script>')
+def hub(s): return page('../../', '#0F6C74', head('3D 체험관', '교육 프로그램', '../index.html'))

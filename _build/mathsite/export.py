@@ -229,6 +229,8 @@ def main(out):
             dst.write_text(t, encoding='utf-8')
     (out / 'index.html').write_text(share(cr(home(), 'index.html'), SITE), encoding='utf-8')
     (out / 'copyright.html').write_text(share(rights(), SITE + 'copyright.html'), encoding='utf-8')
+    p = out / 'escape/index.html'   # 방탈출 메뉴(2026-12-27, _build/home/prog.py)의 글꼴과 문 그림은 원래 주소에서
+    if p.exists(): p.write_text(p.read_text(encoding='utf-8').replace('url(../../img/home/', f'url({MAIN}img/home/').replace('src="door/', f'src="{MAIN.replace("hong_teacher/", "hong_teacher2/")}project/escape/door/'), encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     shutil.copy2(pathlib.Path(__file__).with_name('og.png'), out / 'og.png')  # 미리보기 그림(원본 og.html을 1200×630으로 찍은 것)
     # 검색 사이트에 낼 사이트맵(첫 화면으로 넘기기만 하는 안내 페이지는 뺌)
