@@ -5,17 +5,21 @@ import sys, json, re, hashlib, subprocess, pathlib, difflib, numpy as np, sherpa
 H = pathlib.Path(__file__).resolve().parent; O = H.parents[1] / 'grade1/math/voice'; O.mkdir(parents=True, exist_ok=True); u, D = sys.argv[1], pathlib.Path(sys.argv[2]); i, n = map(int, sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
 L = json.loads(subprocess.run(['node', str(H / 'voice.js'), u], capture_output=True, text=True, check=True).stdout)
 m = next(D.glob('sherpa*supertonic*')); f = lambda x: str(next(m.glob(x)))
-T = S.OfflineTts(S.OfflineTtsConfig(model=S.OfflineTtsModelConfig(supertonic=S.OfflineTtsSupertonicModelConfig(duration_predictor=f('duration*.onnx'), text_encoder=f('text_enc*.onnx'), vector_estimator=f('vector*.onnx'), vocoder=f('vocoder*.onnx'), tts_json=f('tts.json'), unicode_indexer=f('unicode*'), voice_style=f('voice*')), num_threads=2)))
-a = next((D / 'asr').glob('*')); R = S.OfflineRecognizer.from_sense_voice(model=str(a / 'model.int8.onnx'), tokens=str(a / 'tokens.txt'), language='ko', use_itn=False, num_threads=2); N = lambda s: re.sub(r'[^가-힣0-9]', '', s); Q = {}
+T = S.OfflineTts(S.OfflineTtsConfig(model=S.OfflineTtsModelConfig(supertonic=S.OfflineTtsSupertonicModelConfig(duration_predictor=f('duration*.onnx'), text_encoder=f('text_enc*.onnx'), vector_estimator=f('vector*.onnx'), vocoder=f('vocoder*.onnx'), tts_json=f('tts.json'), unicode_indexer=f('unicode*'), voice_style=f('voice*')), num_threads=1)))
+a = next((D / 'asr').glob('*')); R = S.OfflineRecognizer.from_sense_voice(model=str(a / 'model.int8.onnx'), tokens=str(a / 'tokens.txt'), language='ko', use_itn=False, num_threads=1); N = lambda s: re.sub(r'[^가-힣0-9]', '', s); Q = {}
 DG = [str.maketrans(dict(zip('0123456789', w))) for w in ('영일이삼사오육칠팔구', ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'], ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'])]
-def like(t, x): return max(difflib.SequenceMatcher(None, N(t), N(x.translate(d))).ratio() for d in DG)   # 받아쓰기가 수를 숫자로 적으므로 세 가지로 읽어 견줌
+SN = lambda n: '백' if n > 99 else (('' if n < 20 else '영일이삼사오육칠팔구'[n // 10]) + '십' if n > 9 else '') + ('영일이삼사오육칠팔구'[n % 10] if n % 10 or n < 10 else '')
+NV = lambda n: '백' if n > 99 else ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'][n // 10] + ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'][n % 10]
+def like(t, x):   # 받아쓰기가 수를 숫자로 적으므로 여러 가지로 읽어 견줌
+    X = [x.translate(d) for d in DG] + [re.sub(r'\d+', lambda m: f(int(m[0])), x) for f in (SN, NV)]
+    return max(difflib.SequenceMatcher(None, N(t), N(y)).ratio() for y in X)
 def gen(t, sp, st):
     g = S.GenerationConfig(); g.sid = 5; g.speed = sp; g.num_steps = st; g.extra = {'lang': 'ko'}; q = T.generate(t, g); x = np.array(q.samples, dtype=np.float32); e = np.where(np.abs(x) > .012)[0]; return x[max(0, e[0] - 900):e[-1] + 2600], q.sample_rate
 for t in L[i::n]:
     p = O / (hashlib.md5(t.encode()).hexdigest()[:10] + '.mp3')
     if p.exists(): continue
     short = len(N(t)) < 5; best = (-1,)
-    for k in range(7):
+    for k in range(5):
         P = []
         for w in re.findall(r'[^.?!]+[.?!]?', t):
             if N(w): y, sr = gen(w.strip() if w.strip()[-1] in '.?!' else w.strip() + '.', .86 if len(N(w)) < 5 else .94 - k * .03, 12 + k * 4); P += [y, np.zeros(int(sr * .28), np.float32)]

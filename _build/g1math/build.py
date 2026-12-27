@@ -4,7 +4,7 @@
 import re, sys, json, hashlib, subprocess, pathlib, importlib.util as U
 H = pathlib.Path(__file__).resolve().parent; ROOT = H.parents[1]; rd = lambda p: (H / p).read_text(encoding='utf-8')
 sp = U.spec_from_file_location('bk_kit', ROOT / '_build/break/kit.py'); kit = U.module_from_spec(sp); sp.loader.exec_module(kit)
-UN = [('u1', 'sem1', 'u1-nine', '9까지의 수'), ('u2', 'sem1', 'u2-shape', '여러 가지 모양'), ('u3', 'sem1', 'u3-addsub', '덧셈과 뺄셈'), ('u4', 'sem1', 'u4-compare', '비교하기'), ('u5', 'sem1', 'u5-fifty', '50까지의 수')]
+UN = [('u1', 'sem1', 'u1-nine', '9까지의 수'), ('u2', 'sem1', 'u2-shape', '여러 가지 모양'), ('u3', 'sem1', 'u3-addsub', '덧셈과 뺄셈'), ('u4', 'sem1', 'u4-compare', '비교하기'), ('u5', 'sem1', 'u5-fifty', '50까지의 수'), ('v1', 'sem2', 'u1-hundred', '100까지의 수'), ('v2', 'sem2', 'u2-ten', '덧셈과 뺄셈(1)'), ('v3', 'sem2', 'u3-shape', '모양과 시각'), ('v4', 'sem2', 'u4-over', '덧셈과 뺄셈(2)'), ('v5', 'sem2', 'u5-pattern', '규칙 찾기'), ('v6', 'sem2', 'u6-two', '덧셈과 뺄셈(3)')]
 kit.P.update(snd='<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>', mut='<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')
 def main():
     for u, sem, slug, name in UN:
@@ -12,14 +12,14 @@ def main():
         V = {t: hashlib.md5(t.encode()).hexdigest()[:10] for t in L}; miss = [t for t, h in V.items() if not (ROOT / f'grade1/math/voice/{h}.mp3').exists()]
         if miss: print(f'[알림] 녹음이 없는 말 {len(miss)}: {miss[:5]}')
         if 'check' in sys.argv: continue
-        out = ROOT / f'grade1/math/{sem}/{slug}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; out.parent.mkdir(parents=True, exist_ok=True); i = kit.ic
+        T2 = sem == 'sem2'; sn = sem[3]; out = ROOT / f'grade1/math/{sem}/{slug}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; out.parent.mkdir(parents=True, exist_ok=True); i = kit.ic
         C = re.search(r"c: \['(#\w+)', '(#\w+)', '(#\w+)'\]", rd(u + '.js')).groups()
         body = (f'<header class="top"><a href="index.html" id="bk">{i("back")}<span id="hm"></span><span id="up">1학년 수학</span></a><span id="nm"></span><span id="pg"></span><button type="button" id="mu" aria-label="목소리 켜고 끄기"><span class="so">{i("snd")}</span><span class="sx">{i("mut")}</span></button><button type="button" id="fu" aria-label="전체 화면">{i("full")}</button></header>'
-                f'<section class="home"><h1><small>1학년 1학기 수학 {u[1]}단원</small>{name}</h1><ol id="ls"></ol></section>'
+                f'<section class="home"><h1><small>1학년 {sn}학기 수학 {u[1]}단원</small>{name}</h1><ol id="ls"></ol></section>'
                 f'<main><div class="qr"><button type="button" id="sp" aria-label="다시 듣기">{i("snd")}</button><h2 id="q" aria-live="polite"></h2></div><div id="box"><div id="st"></div></div><button type="button" id="nx" hidden><span>이어서</span>{i("next")}</button></main>')
-        js = f'var VO={json.dumps(V, ensure_ascii=False, separators=(",", ":"))},PIC={rd("pic.json").strip()};\n{rd("words.js")}\n{rd(u + ".js")}\n{rd("app.js").replace("/*@ACTS@*/", rd("acts.js"))}'.replace("$('nx').firstChild", "$('nx').firstElementChild")
+        js = f'var VO={json.dumps(V, ensure_ascii=False, separators=(",", ":"))},PIC={rd("pic.json").strip()};\n{rd("words.js")}{rd("words2.js") if T2 else ""}\n{rd(u + ".js")}\n{rd("app.js").replace("/*@ACTS@*/", rd("acts.js") + (rd("acts2.js") if T2 else ""))}'.replace("$('nx').firstChild", "$('nx').firstElementChild")
         f = kit.font(body + js + kit.FOOT, old)
-        s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 1학년 1학기 수학 · 초등교사 홍지희</title>\n<meta name="description" content="1학년 1학기 수학 {u[1]}단원 {name}: 물건을 눌러 보고 목소리를 들으며 배우는 수업.">\n<meta name="hj-notheme" content="1">\n'
+        s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 1학년 {sn}학기 수학 · 초등교사 홍지희</title>\n<meta name="description" content="1학년 {sn}학기 수학 {u[1]}단원 {name}: 물건을 눌러 보고 목소리를 들으며 배우는 수업.">\n<meta name="hj-notheme" content="1">\n'
              f'<style>{f}\n{rd("app.css")}</style></head><body data-v="home" style="--c1:{C[0]};--c2:{C[1]};--c3:{C[2]}">\n{body}\n{kit.FOOT}\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
         if kit.bare(old) != s: out.write_text(s, encoding='utf-8'); print('만듦', out.relative_to(ROOT), len(s) // 1024, 'KB')
 main()

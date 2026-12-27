@@ -382,10 +382,11 @@ grade1/ … grade6/
 - **메뉴 HTML을 직접 고치지 마세요.** 원본 `_build/video3/build_sci.py`(영상 목록 `EPISODES3`·`EPISODES4`, 손 주소 `LINKS`, CSS·JS는 수학 `build.py`에서 가져옴). `python3 _build/video3/build_sci.py`(`check`는 점검만). 유튜브 가져오기 Actions(`youtube.yml`)와 자동 보완 `run_all.py`에도 들어 있음.
 - 「처음 배우는 과학」·「과학 낱말 사전」은 아직 유튜브에 없어 넣지 않음 — 올리면 재생목록 제목 꼴을 정하고 `auto_links`·`EPISODES`에 더하기.
 
-### 1학년 수학 (`grade1/math/sem1/`, 2026-12-27~)
+### 1학년 수학 (`grade1/math/sem1/`·`sem2/`, 2026-12-27~)
 
 - 1학기 다섯 단원 34차시(`u1-nine`·`u2-shape`·`u3-addsub`·`u4-compare`·`u5-fifty`). 1학년은 글을 다 읽지 못하므로 3~6학년 앱과 다른 틀: 천 위의 입체 물건을 눌러 세고 담고 견줌, 물음은 한 줄 + 녹음한 목소리, 틀리면 까닭이나 다시 세기. 단원마다 천 색만 다름(`UNIT.c`). 카드·긴 글·이야기를 더하지 말 것(선생님이 견본을 보고 좋다고 하심).
 - **HTML 직접 고치지 말 것.** 원본 `_build/g1math/`: 차시 짜임 `u<단원>.js` · 화면 글과 읽는 말 `words.js`(`W` — 고치면 `python3 say.py u3 <모델 폴더>`로 빠진 말만 녹음, 빌드가 녹음 없는 말을 알려 줌) · 활동 `app.js`의 `T`(1단원)와 `acts.js`(2~5단원) · 물건 그림 `art3d/pic.js`·`pic2.js`(`shoot.js` → `pack.py`) · 점검 `walk.js`(틀린 답도 누르며 끝까지, 8765 서버). `python3 -B _build/g1math/build.py` → `logo.py`, 목록 쪽은 `menu.py`(4학년 목록 껍데기를 빌려 씀). 자동 보완 `run_all.py`에도 들어 있음(녹음은 하지 않음).
+- **2학기 여섯 단원 36차시**(`u1-hundred`·`u2-ten`·`u3-shape`·`u4-over`·`u5-pattern`·`u6-two`): 원본 `v1.js`~`v6.js`, 활동 `acts2.js`, 말 `words2.js`, 그림 `pic3.js`(1학기 것도 함께 씀). 두 자리 답은 보기에서 고르지 않고 숫자를 눌러 씀(`pad`) — 고르기로 되돌리지 말 것. 셈 문제는 `GEN`에서 만들고 틀리면 `hint`가 그림을 보여 줌.
 - 기록 `hj-g1math-v1`(마친 차시만). 새 활동을 만들면 `SOL`(지금 누를 곳)을 넣어야 점검이 됨. 3학년 이상과 달리 활동지는 아직 없음. 차시 나눔은 이 자료에서 정한 것이고 교과서·지도서와는 대조하지 못함.
 
 ### 4학년 수학 (`grade4/math/`, 2026-10-10)
