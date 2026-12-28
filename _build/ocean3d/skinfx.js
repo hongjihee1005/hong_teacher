@@ -1,0 +1,30 @@
+/* 나만의 바다 3D — 겉면의 결(2026-12-28). 이어지는 무늬 한 장(NT)을 모든 겉면이 함께 씀:
+   R 울퉁불퉁한 높낮이 · G 갈라진 금(0이 금) · B 잔 알갱이 · A 물결무늬 빛의 그물. 종류(kind)마다 읽는 크기와 쓰는 법이 다름 */
+import * as THREE from 'three';
+const Z = 256, hs = (x, y, s) => { const v = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v) }, md = (a, n) => ((a % n) + n) % n, f3 = t => t * t * (3 - 2 * t), L = (a, b, t) => a + (b - a) * t;
+const vn = (x, y, n, s) => { const i = Math.floor(x), j = Math.floor(y), u = f3(x - i), v = f3(y - j), h = (a, b) => hs(md(a, n), md(b, n), s); return L(L(h(i, j), h(i + 1, j), u), L(h(i, j + 1), h(i + 1, j + 1), u), v) };
+const vor = (x, y, n, s) => { const i = Math.floor(x), j = Math.floor(y); let a = 9, b = 9; for (let p = -1; p < 2; p++) for (let q = -1; q < 2; q++) { const I = md(i + p, n), J = md(j + q, n), dx = i + p + hs(I, J, s) - x, dy = j + q + hs(I, J, s + 5) - y, d = Math.sqrt(dx * dx + dy * dy); if (d < a) { b = a; a = d } else if (d < b) b = d } return [a, b] };
+let T; export const NT = { get value() { if (T) return T; const D = new Uint8Array(Z * Z * 4), c = v => Math.max(0, Math.min(255, v * 255 | 0)); for (let j = 0, k = 0; j < Z; j++) for (let i = 0; i < Z; i++, k += 4) { const u = i / Z, v = j / Z; let h = 0, a = .5; for (let o = 0, n = 5; o < 5; o++, n *= 2, a *= .5) h += a * vn(u * n, v * n, n, o + 1); const w = (vn(u * 6, v * 6, 6, 20) - .5) * .9, w2 = (vn(u * 6, v * 6, 6, 21) - .5) * .9, [p, q] = vor(u * 6 + w, v * 6 + w2, 6, 9), [p2, q2] = vor(u * 17 + w * 2, v * 17 + w2 * 2, 17, 13), [g] = vor(u * 28, v * 28, 28, 31), [r, t] = vor(u * 7 + w * .5, v * 7 + w2 * .5, 7, 41); D[k] = c((h - .22) * 1.9); D[k + 1] = c(Math.min((q - p) * 2.4, (q2 - p2) * 1.6 + .25)); D[k + 2] = c(1 - g * 1.25); D[k + 3] = c(Math.max(0, 1 - (t - r) * 2.1) ** 1.5) } T = new THREE.DataTexture(D, Z, Z); T.wrapS = T.wrapT = THREE.RepeatWrapping; T.magFilter = THREE.LinearFilter; T.minFilter = THREE.LinearMipmapLinearFilter; T.generateMipmaps = true; T.needsUpdate = true; return T } };
+export const CAU = 'uniform sampler2D uN;float cau(vec2 p,float t){p+=.12*vec2(sin(p.y*.9+t*.5),cos(p.x*.8-t*.4));float a=texture2D(uN,p*.085+vec2(t*.011,t*.006)).a,b=texture2D(uN,mat2(.8,.6,-.6,.8)*p*.1-vec2(t*.009,-t*.007)).a;return min(a,b)*(.35+a*b*1.4);}';
+export const TRI = 'vec4 sk(vec3 p){return texture2D(uN,p.xy+p.z*vec2(.73,.41));}vec4 tri(vec3 p,vec3 n){n=n*n;n*=n;n/=n.x+n.y+n.z+1e-5;return texture2D(uN,p.zy)*n.x+texture2D(uN,p.xz)*n.y+texture2D(uN,p.xy)*n.z;}';
+/* 종류마다: hb(높낮이)와 diffuseColor를 정함. FR 무늬 촘촘함, uCr 덮인 것(이끼·산호말)의 색 */
+export const KIND = {
+  skin: 'vec4 A=tri(vO*FR,nO),B=tri(vO*FR*2.7+.4,nO);hb=A.r*.6+B.r*.3;diffuseColor.rgb*=.84+.24*A.r+.12*B.r;',
+  /* 고래: 몸을 따라 난 가는 긁힌 자국 */
+  hide: 'vec4 A=tri(vO*vec3(.35,1.,1.)*FR,nO),B=tri(vO*FR*3.+.4,nO);hb=A.r*.5+B.r*.35+.2*A.g;diffuseColor.rgb*=.8+.3*A.r+.12*B.r;diffuseColor.rgb+=.1*(1.-smoothstep(.02,.1,A.g))*B.r;',
+  /* 주름진 가죽 */
+  wrink: 'vec4 A=tri(vO*vec3(1.5,.75,1.)*FR,nO),B=tri(vO*FR*2.6+.4,nO);float ck=smoothstep(-.1,.6,A.g),c2=smoothstep(-.1,.6,B.g);hb=ck*.6+c2*.3+A.r*.5;diffuseColor.rgb*=(.8+.2*ck)*(.9+.1*c2)*(.84+.32*A.r);',
+  /* 오톨도톨한 살갗 */
+  grain: 'vec4 A=tri(vO*FR,nO),B=sk(vO*FR*.35+.4);float fd=1.-smoothstep(.09,.2,length(fwidth(vO))*28.*FR);float g=smoothstep(.35,.85,A.b);hb=mix(.4,g*.8,fd)+B.r*.4;diffuseColor.rgb*=.76+.34*g+.2*(B.r-.5);',
+  /* 산호: 폴립이 사는 작은 구멍 */
+  polyp: 'vec4 A=tri(vO*FR,nO),B=sk(vO*FR*.3+.4);float fd=1.-smoothstep(.09,.2,length(fwidth(vO))*28.*FR);float g=smoothstep(.3,.9,A.b);hb=mix(.4,g*.8,fd)+B.r*.4;diffuseColor.rgb*=.8+.24*B.r+.14*g;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),.2*g*B.r);',
+  /* 비늘 */
+  scale: 'vec4 A=sk(vO*4.);vec2 q=vO.xy*FR;float rw=floor(q.y);q.x+=.5*mod(rw,2.);vec2 e=vec2(fract(q.x)-.5,fract(q.y)-.5);float dd=length(vec2(max(0.,e.x+.32),e.y*1.1)),fd=(1.-smoothstep(.25,.7,fwidth(vO.x*FR)+fwidth(vO.y*FR)))*smoothstep(.25,.6,abs(nO.z)),sc=smoothstep(.62,.46,dd);hb=mix(.5,sc*(.6+.4*dd),fd);diffuseColor.rgb*=mix(1.,.8+.28*sc,fd)*(.92+.16*A.r);',
+  wood: 'vec4 A=tri(vO*vec3(.22,2.6,2.6)*FR,nO),B=tri(vO*FR*1.6+.3,nO);float me=smoothstep(.43,.5,diffuseColor.g/max(.01,diffuseColor.r))*smoothstep(.3,.45,diffuseColor.r)*(1.-smoothstep(.2,.35,diffuseColor.b));hb=mix(A.r*.9+B.r*.2,B.r*.3,me);diffuseColor.rgb*=mix(.6+.66*A.r+.12*B.r,.92+.16*B.r,me);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.32,.42,.24),(1.-me)*.34*smoothstep(.55,.8,B.r)*smoothstep(-.1,.6,nO.y));',
+  /* 바위: 층과 갈라진 금, 위쪽에 앉은 모래, 군데군데 덮인 이끼와 산호말 */
+  rock: 'vec3 vq=vO*FR;vec4 A=sk(vq*.17),B=tri(vq*vec3(.5,.62,.5)+.37,nO),C=tri(vq*1.7,nO);float ck=smoothstep(.02,.2,A.g),c2=smoothstep(0.,.3,B.g),la=texture2D(uN,vec2(vq.y*.55+A.r*.35,.31)).r;hb=smoothstep(-.05,.4,A.g)*.7+smoothstep(-.1,.6,B.g)*.3+A.r*.7+B.r*.7;diffuseColor.rgb*=(.46+.54*ck)*(.72+.28*c2)*(.5+.42*B.r+.3*C.r+.35*la);float pa=sk(vq*.075+.6).r+.22*(B.r-.5)+.1*(C.r-.5),cp=smoothstep(.57,.64,pa),cq=smoothstep(.4,.33,pa);diffuseColor.rgb=mix(diffuseColor.rgb,uCr*(.55+.6*C.b+.35*C.r),cp*.72*smoothstep(-.5,.2,nO.y));diffuseColor.rgb=mix(diffuseColor.rgb,uCs*(.6+.55*C.r+.3*C.b),cq*.62*smoothstep(-.3,.5,nO.y));float sd=smoothstep(.62,.95,nO.y+(B.r-.5)*.5)*smoothstep(.35,.75,c2*.6+A.r*.4);diffuseColor.rgb=mix(diffuseColor.rgb,uSd*(.8+.3*C.b),sd*.55);',
+  /* 모래: 물결 자국, 알갱이, 잔 조개 부스러기 */
+  sand: 'vec2 q=vO.xz;vec4 A=texture2D(uN,q*.045),B=texture2D(uN,q*.37),C=texture2D(uN,q*1.9);float wv=q.y*7.+q.x*1.1+A.r*16.+B.r*1.8,am=smoothstep(.3,.62,texture2D(uN,q*.03+.5).r)*FR,rp=pow(.5+.5*sin(wv),1.5);hb=mix(.4,rp,am)*.95+B.r*.3+C.r*.16+C.b*.08;diffuseColor.rgb*=(.78+.24*A.r+.12*B.r)*(.84+.26*C.r)*mix(1.,.84+.24*rp,am);float gr=texture2D(uN,q*4.3).b;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),.3*smoothstep(.84,.96,gr)*step(.5,B.r));',
+  /* 얼음: 푸른 속살과 하얀 금 */
+  ice: 'vec4 A=sk(vO*.13),B=tri(vO*vec3(.5,.24,.5)+.2,nO),C=tri(vO*1.6,nO);float ck=1.-smoothstep(.0,.2,A.g);hb=A.r*.9+B.r*.7+C.r*.05;diffuseColor.rgb*=mix(vec3(.5,.78,.95),vec3(1.05),smoothstep(.25,.8,A.r*.5+B.r*.6));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),ck*.6*B.r+.35*smoothstep(.4,.9,nO.y));'
+};
