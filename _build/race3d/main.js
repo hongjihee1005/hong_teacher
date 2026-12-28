@@ -9,7 +9,7 @@
   var COL = [['#D8342A', '빨강'], ['#1F6FC4', '파랑'], ['#F2B01E', '노랑'], ['#1E9A6B', '초록'], ['#7B4BC0', '보라', 5], ['#F07FA8', '분홍', 5]], KIND = [['sport', '경주차', 0], ['mini', '꼬마차', 3], ['truck', '짐차', 9]];
   var LVL = [['b', '기본'], ['x', '섞어서'], ['h', '조금 어렵게']];
   var PACE = [['l', '넉넉히', 1.5], ['m', '보통', 1], ['s', '빠르게', .72]], RIV = [['e', '느긋하게', [.98, .92, .86]], ['m', '보통', [1.1, 1.03, .95]], ['h', '빠르게', [1.32, 1.2, 1.08]], ['g', '내 기록']];
-  var TRK = [['beach', '바닷가'], ['snow', RTH.snow.green ? (RSN.S.set === 'a' ? '가을 산' : '푸른 산') : '눈 덮인 산'], ['city', '밤 도시']];
+  var TRK = [['beach', '바닷가'], ['snow', RTH.snow.green ? (/[am]/.test(RSN.S.set) ? '가을 산' : '푸른 산') : '눈 덮인 산'], ['city', '밤 도시']];
   var STAR = function (on) { return '<svg viewBox="0 0 24 24" class="' + (on ? '' : 'off') + '" aria-hidden="true"><path fill="#F2A71B" d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.4 7.1L12 17.7l-6.4 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>' };
   function fit(e) { e.style.fontSize = ''; var k = 0, f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && k++ < 12) e.style.fontSize = (f *= .94) + 'px' }   // 긴 식은 칸에 맞게
   function unit() { var L = RQ.units[DB.g]; return L.filter(function (u) { return u.id === DB.u[DB.g] })[0] || L[0] }
