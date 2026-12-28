@@ -13,8 +13,8 @@ const fmt=ms=>{if(!ms)return'';const d=new Date(ms);return (d.getMonth()+1)+'/'+
 /* 이름을 받지 않는 서명 받기(2026-12-23): 이미 배포한 Code.gs를 바꾸지 않도록 '보호자 칸' 이름 맨 앞의 보이지 않는 글자로 표시
    한 개 = 이름 안 받음, 두 개 = 이름 대신 고른 자리(위원장 등)로 구분. 서버에 보낼 때 enc, 받은 뒤 dec */
 const NM='\u200b';
-const enc=o=>{const x=Object.assign({},o);x.who=NM.repeat(x.nn||0)+(x.who||'');delete x.nn;return x};
-const dec=o=>{if(!o)return o;const w=String(o.who||''),m=/^\u200b*/.exec(w)[0].length;o.nn=Math.min(2,m);o.who=w.slice(m);return o};
+const enc=o=>{const x=Object.assign({},o);x.body=window.SGQ.pack(x.body,x.qs);delete x.qs;x.who=NM.repeat(x.nn||0)+(x.who||'');delete x.nn;return x};
+const dec=o=>{if(!o)return o;if(o.body!=null){const u=window.SGQ.unpack(o.body);o.body=u.body;o.qs=u.qs}const w=String(o.who||''),m=/^\u200b*/.exec(w)[0].length;o.nn=Math.min(2,m);o.who=w.slice(m);return o};
 
 /* ───────── 서명 패드 ───────── */
 /* 손가락·펜은 칸을 누르면 화면 전체가 서명 칸(#sgFull)이 됨 — 작은 칸 밖을 건드려 페이지가 밀리던 것(2026-12-23). 마우스는 칸에 바로 씀.
@@ -107,7 +107,7 @@ function signer(k,dom,fid){
  $('#tcWrap').hidden=true;$('#sgWrap').hidden=false;kakao();probe();
  const url=exec(k,dom),mark='hj-sign-done:'+k+':'+fid;
  const err=m=>{$('#sgForm').hidden=true;$('#sgDone').hidden=true;$('#sgErr').hidden=false;$('#sgErrM').textContent=m};
- let F=null,pad=null,busy=false;
+ let F=null,pad=null,busy=false,SQ=null;
  get(url+'?a=form&f='+encodeURIComponent(fid)).then(r=>{
   if(!r.ok)return err(r.msg||'서명 받기를 열지 못했어요.');
   F=dec(r.form);$('#sgLoad').hidden=true;
@@ -117,8 +117,9 @@ function signer(k,dom,fid){
   $('#sgWhoL').textContent=F.who||'';$('#sgWhoBox').hidden=!F.who;
   const ch=$('#sgCh');ch.hidden=!(F.ch&&F.ch.length);ch.querySelector('.sg-chs').innerHTML=(F.ch||[]).map(c=>`<label><input type="${F.multi?'checkbox':'radio'}" name="sgc" value="${esc(c)}"> ${esc(c)}</label>`).join('');
   if(F.multi&&F.ch&&F.ch.length){$('#sgChH').textContent='해당하는 것을 모두 골라 주세요'}
+  if(F.qs){$('#sgQs').hidden=false;SQ=window.SGQ.signer($('#sgQsB'),F.qs);$('#sgQsB').addEventListener('input',()=>{$('#sgMsg').textContent=''});$('#sgS2H').textContent='3. 아래 칸에 서명해 주세요'}
   if(F.aud==='staff'){$('#sgNoBox').hidden=true;$('#sgWhoBox').hidden=!F.who;$('#sgNameL').textContent=F.who?'학생 이름':'이름'}
-  if(F.nn){const asks=F.aud!=='staff'||F.who,picks=F.ch&&F.ch.length;$('#sgNameBox').hidden=true;$('#sgS1H').hidden=!asks;if(!asks&&!picks&&!F.grid){$('#sgS1').hidden=true;$('#sgS2H').textContent='아래 칸에 서명해 주세요'}else if(!asks)$('#sgS2H').textContent='아래 칸에 서명해 주세요';if(F.nn===2)$('#sgChH').textContent='내 자리를 골라 주세요'}
+  if(F.nn){const asks=F.aud!=='staff'||F.who,picks=F.ch&&F.ch.length;$('#sgNameBox').hidden=true;$('#sgS1H').hidden=!asks;if(!asks&&!picks&&!F.grid){$('#sgS1').hidden=true;$('#sgS2H').textContent=(F.qs?'2. ':'')+'아래 칸에 서명해 주세요';$('#sgQsH').textContent='1. 물음에 답해 주세요'}else if(!asks)$('#sgS2H').textContent='아래 칸에 서명해 주세요';if(F.nn===2)$('#sgChH').textContent='내 자리를 골라 주세요'}
   if(F.grid&&F.grid.rows&&F.grid.rows.length)gridUI(F.grid);
   if(!F.open)return err('이 서명 받기는 마감되었어요. 선생님께 여쭤 주세요.');
   const prev=store(mark);
@@ -142,7 +143,7 @@ function signer(k,dom,fid){
  $('#sgAgain').onclick=()=>{if(GS){GS.row=-1;GS.cols=new Set();document.querySelectorAll('#sgGridT .sg-gc').forEach(x=>{x.classList.remove('on');x.textContent=''});document.querySelectorAll('#sgGridT tr.me').forEach(x=>x.classList.remove('me'));$('#sgName').value='';$('#sgNo').value=''}$('#sgDone').hidden=true;$('#sgForm').hidden=false;pad=pad||Pad($('#sgPad'));pad.clear()};
  $('#sgClear').onclick=()=>pad&&pad.clear();$('#sgUndo').onclick=()=>pad&&pad.undo();
  $('#sgSend').onclick=async()=>{if(busy||!pad)return;const m=$('#sgMsg');m.className='lt-msg bad';
-  let name=$('#sgName').value.trim();const no=$('#sgNo').value.trim(),who=$('#sgWho').value.trim(),c=GS&&GS.G.pk?[...GS.cols].sort((a,b)=>a-b).map(i=>GS.G.h[i]).join(', '):[...document.querySelectorAll('[name=sgc]:checked')].map(x=>x.value).join(', ');
+  let name=$('#sgName').value.trim();const no=$('#sgNo').value.trim(),who=$('#sgWho').value.trim();let c=GS&&GS.G.pk?[...GS.cols].sort((a,b)=>a-b).map(i=>GS.G.h[i]).join(', '):[...document.querySelectorAll('[name=sgc]:checked')].map(x=>x.value).join(', ');
   if(GS&&GS.row<0)return m.textContent='위 표에서 내 칸을 눌러 주세요.';
   if(no&&!/^\d{1,3}$/.test(no))return m.textContent='번호는 숫자로 적어 주세요.';
   if(F.nn&&!name){if(F.aud!=='staff'&&!no)return m.textContent='번호를 적어 주세요.',$('#sgNo').focus();
@@ -150,6 +151,7 @@ function signer(k,dom,fid){
   if(!name)return m.textContent=(F.aud==='staff'&&!F.who?'':'학생 ')+'이름을 적어 주세요.',$('#sgName').focus();
   if(F.who&&!who)return m.textContent=jo(F.who,'을','를')+' 적어 주세요.',$('#sgWho').focus();
   if(F.ch&&F.ch.length&&!c)return m.textContent=F.multi?'위에서 해당하는 것을 하나 넘게 골라 주세요.':'위에서 하나를 골라 주세요.';
+  if(SQ){const b=SQ.bad();if(b)return m.textContent=b;c=SQ.get()}
   if(pad.ink()<40)return m.textContent='서명 칸에 서명해 주세요. (너무 짧으면 받지 않아요)';
   if(!$('#sgOk').checked)return m.textContent='위 내용을 읽었다는 칸에 표시해 주세요.';
   busy=true;const b=$('#sgSend');b.disabled=true;b.textContent='보내는 중…';m.className='lt-msg';m.textContent='';
@@ -217,12 +219,14 @@ function teacher(){
  const sync=()=>{const st=$('#fAud').value==='staff',who=whoSel.value==='x'?$('#fWho').value.trim()||'보호자 이름':whoSel.value;
   $('#fNL').textContent=st?'서명할 사람 수':'우리 반 학생 수';document.querySelector('label[for=fRoster]').textContent=st&&!who?'명단 (고르면 좋아요 · 이 기기에만 저장)':'학생 명단 (고르면 좋아요 · 이 기기에만 저장)';
   $('#fGridL').hidden=!GRID;if(GRID)$('#fGridT').textContent=` — 표의 ${GRID.rows.length}줄${GRID.pk?' × 고를 칸 '+GRID.h.length+'개':''}. 링크를 받은 사람은 표에 적힌 이름을 볼 수 있어요.`;
-  $('#fCh').hidden=chSel.value!=='x';$('#fMultiL').hidden=!chSel.value;
+  $('#fCh').hidden=chSel.value!=='x';$('#fMultiL').hidden=!chSel.value||chSel.value==='q';$('#fQs').hidden=$('#fQsN').hidden=chSel.value!=='q';
+  const pq=chSel.value==='q'?QE.get().qs:[];
   /* 미리 보기: 서명하는 화면에 나올 칸 */
-  const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(x=>x.trim()).filter(Boolean),multi=$('#fMulti').checked&&chs.length>1;
+  const chs=(chSel.value==='q'?'':chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(x=>x.trim()).filter(Boolean),multi=$('#fMulti').checked&&chs.length>1;
   const box=l=>`<div class="f"><span>${esc(l)}</span><i></i></div>`;
   $('#fPv').innerHTML=`<b class="t">${esc($('#fT').value.trim()||'제목')}</b>${(()=>{const bd=$('#fBody').value.trim();return bd?`<p class="bd">${esc(bd.length>90?bd.slice(0,90)+'…':bd)}</p>`:''})()}<div class="fs">${st?'':box('번호')}${$('#oName').checked?box(st&&!who?'이름':'학생 이름'):''}${who?box(who):''}</div>`+
-   (chs.length?`<div class="c">${chs.map(c=>`<span>${multi?'☐':'○'} ${esc(c)}</span>`).join('')}</div>`:'')+`<div class="pad">✍️ 여기에 서명</div><div class="go">서명 내기</div>`};
+   (chs.length?`<div class="c">${chs.map(c=>`<span>${multi?'☐':'○'} ${esc(c)}</span>`).join('')}</div>`:'')+pq.map((q,i)=>`<div class="sq-p"><b>${i+1}. ${esc(q.q||'물음')}</b>${q.i?`<small>${q.i[0]+1}번에서 '${esc(pq[q.i[0]].o[q.i[1]]||'')}'일 때만 나와요</small>`:''}${q.t?'<i></i>':`<div class="c">${q.o.map(o=>`<span>${q.m?'☐':'○'} ${esc(o)}</span>`).join('')}</div>`}</div>`).join('')+`<div class="pad">✍️ 여기에 서명</div><div class="go">서명 내기</div>`};
+ const QE=window.SGQ.editor($('#fQs'),()=>{if(chSel.value==='q')sync()});
  const optsFromHidden=()=>{$('#oNo').checked=$('#fAud').value!=='staff';$('#oWho').checked=!!whoSel.value;
   const v=chSel.value;document.querySelectorAll('[name=oCh]').forEach(x=>x.checked=x.value===v);
   const stu=$('#oNo').checked||$('#oWho').checked;document.querySelectorAll('[name=sgAud]').forEach(x=>x.checked=x.value===(stu?'':'staff'));document.body.classList.toggle('sg-staff',!stu)};
@@ -230,7 +234,7 @@ function teacher(){
   const r=document.querySelector('[name=oCh]:checked');chSel.value=r?r.value:'';const stu=$('#oNo').checked||$('#oWho').checked;document.querySelectorAll('[name=sgAud]').forEach(x=>x.checked=x.value===(stu?'':'staff'));document.body.classList.toggle('sg-staff',!stu);sync()};
  const setAud=v=>{$('#fAud').value=v;optsFromHidden()};
  $('#oName').onchange=()=>sync();
- ['#oNo','#oWho'].forEach(i=>$(i).onchange=optsToHidden);document.querySelectorAll('[name=oCh]').forEach(x=>x.onchange=()=>{optsToHidden();if(x.value==='x')$('#fCh').focus()});
+ ['#oNo','#oWho'].forEach(i=>$(i).onchange=optsToHidden);document.querySelectorAll('[name=oCh]').forEach(x=>x.onchange=()=>{if(x.value==='q')QE.start();optsToHidden();if(x.value==='x')$('#fCh').focus();if(x.value==='q'){const t=$('#fQs textarea');if(t)t.focus()}});
  $('#fCh').oninput=$('#fMulti').onchange=$('#fT').oninput=$('#fBody').oninput=sync;
  /* 누가 서명하나요: 알맞게 미리 골라 줌(그다음 체크로 바꿀 수 있음) */
  document.querySelectorAll('[name=sgAud]').forEach(x=>x.onchange=()=>{const t=x.value==='staff';$('#oNo').checked=!t;$('#oWho').checked=!t;
@@ -241,11 +245,11 @@ function teacher(){
  const fmsg=(t,c)=>{const fm=$('#fMsg');fm.className='lt-msg'+(c?' '+c:'');fm.textContent=t};
  const C=window.SGC.init({A,esc,$,getV:()=>S.v,fmsg,prefill(g){
    if(g.title)$('#fT').value=g.title;if(g.n)$('#fN').value=g.n;
-   const ch=(g.ch||[]).join(', ');chSel.value=CHS.includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
+   const ch=(g.ch||[]).join(', ');chSel.value=CHS.includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';QE.set(g.qs||[]);if(g.qs&&g.qs.length)chSel.value='q';
    whoSel.value=g.who?'보호자 이름':'';if(g.names&&g.names.length){$('#fRoster').value=g.names.filter(x=>x.name).map(x=>(x.no!=null?x.no+' ':'')+x.name).join('\n')}if(g.multi!=null)$('#fMulti').checked=!!g.multi;
    setAud(g.aud==='staff'?'staff':'');$('#oName').checked=true;GRID=g.grid||null;GRIDNEW=true;$('#fGrid').checked=!!(GRID&&$('#fAud').value==='staff');sync();exRender()}});
  function fill(f){editId=f?f.id:'';$('#fT').value=f?f.t:'';$('#fBody').value=f?f.body:'';$('#fRoster').value=f?window.SGC.rosterText(f.id):'';$('#fMore').open=!!$('#fRoster').value.trim();if(f)C.edit();else C.reset();
-  const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=CHS.includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';
+  const ch=f?f.ch.join(', '):'동의, 동의하지 않음';chSel.value=CHS.includes(ch)?ch:'x';$('#fCh').value=chSel.value==='x'?ch:'';QE.set(f&&f.qs||[]);if(f&&f.qs)chSel.value='q';
   const who=f?f.who:'보호자 이름';whoSel.value=['','보호자 이름'].includes(who)?who:'x';$('#fWho').value=whoSel.value==='x'?who:'';
   $('#fKeep').value=f?f.keep:'이 서명은 확인하는 데에만 쓰고, 학년이 끝나면 지웁니다.';if(f&&f.n)$('#fN').value=f.n;
   $('#fSave').textContent=f?'고친 것 저장':'서명 받기 만들기';$('#fMulti').checked=!!(f&&f.multi);$('#oName').checked=!(f&&f.nn);setAud(f?f.aud||'':'');GRID=f&&f.gl?{rows:{length:f.gl},h:[]}:null;GRIDNEW=false;$('#fGrid').checked=!!GRID;$('#fCancel').hidden=!f;sync()}
@@ -255,6 +259,7 @@ function teacher(){
    {t:'현장 체험 학습 참가 동의서',b:'○월 ○일(○) ○학년 현장 체험 학습(장소: ○○)에 자녀가 참가하는 것에 동의하시면 아래에 서명해 주세요.',ch:'동의, 동의하지 않음'},
    {t:'가정통신문 확인',b:'보내 드린 가정통신문(○○ 안내)을 읽으셨으면 아래에 서명해 주세요.',ch:''},
    {t:'방과후 학교 신청',b:'○○ 방과후 학교 프로그램에 신청하시면 \'신청\'을 고르고 서명해 주세요.',ch:'신청, 신청 안 함'},
+   {t:'유상 우유급식 희망 조사',b:'○○○○학년도 유상 우유급식 희망 여부를 조사합니다. 자녀의 의견을 들어 답하고 서명해 주세요. (조사 기간: ○월 ○일 ~ ○월 ○일)',ch:'q',qs:[{q:'유상 우유급식에 참여하시겠습니까?',o:['예','아니요']},{q:'참여하신다면 어떤 종류를 희망하십니까?',o:['일반 흰우유','백색시유 순환급식','백색시유 순환 + 기타 유제품'],i:[0,0]}]},
    {t:'개인 정보 수집·이용 동의서',b:'○○ 활동을 위해 학생 이름·사진을 수집·이용합니다. 수집 항목: ○○ / 이용 목적: ○○ / 보관 기간: ○○. 동의 여부를 고르고 서명해 주세요.',ch:'동의, 동의하지 않음'}],
   staff:[
    {t:'교직원 연수 참석 확인',b:'○월 ○일(○) ○○ 연수에 참석하신 선생님은 아래에 서명해 주세요.',ch:''},
@@ -264,7 +269,7 @@ function teacher(){
  function exRender(){const a=$('#fAud').value==='staff'?'staff':'';$('#fEx').hidden=!!C.st.kind;$('#fEx').innerHTML='<span>예시</span>'+EX[a].map((x,i)=>`<button class="lt-btn" type="button" data-x="${i}">${esc(x.t)}</button>`).join('')}
  $('#fEx').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=EX[$('#fAud').value==='staff'?'staff':''][+b.dataset.x];
   if(($('#fT').value.trim()||$('#fBody').value.trim())&&!confirm('제목과 안내 글을 예시로 바꿀까요?'))return;
-  $('#fT').value=x.t;$('#fBody').value=x.b;chSel.value=x.ch;if(x.ch==='x'){$('#fCh').value='10월 1일, 10월 8일, 10월 15일'}$('#fMulti').checked=!!x.multi;optsFromHidden();sync();$('#fBody').focus();
+  $('#fT').value=x.t;$('#fBody').value=x.b;chSel.value=x.ch;QE.set(x.qs||[]);if(x.ch==='x'){$('#fCh').value='10월 1일, 10월 8일, 10월 15일'}$('#fMulti').checked=!!x.multi;optsFromHidden();sync();$('#fBody').focus();
   fmsg('예시를 넣었어요. ○ 표시를 우리 학교·반에 맞게 고쳐 주세요.','ok')};
  function openMake(f,dup){$('#tcMake').hidden=false;$('#tcNew').hidden=true;fill(f||null);
   if(dup){editId='';$('#fT').value=f.t+' (복사)';$('#fSave').textContent='서명 받기 만들기';$('#fCancel').hidden=true;DUP=f;$('#tcMakeH').textContent='복사해서 새로 만들기';$('#tpH3').textContent='새 서명 받기 내용 (복사한 것)';
@@ -277,7 +282,8 @@ function teacher(){
  $('#tcRe').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await load();b.disabled=false};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#tcMain').hidden&&Date.now()-lastLoad>20000)load()});
  $('#fSave').onclick=async()=>{const t=$('#fT').value.trim(),fm=$('#fMsg');if(!t){fm.className='lt-msg bad';return fm.textContent='제목을 적어 주세요.'}
-  const chs=(chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+  const isQ=chSel.value==='q',qg=isQ?QE.get():null,qerr=isQ?window.SGQ.check(qg.qs):'';if(qerr){fm.className='lt-msg bad';return fm.textContent=qerr}
+  const chs=(isQ?'':chSel.value==='x'?$('#fCh').value:chSel.value).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
   if(chs.length===1){fm.className='lt-msg bad';return fm.textContent='고르는 칸은 둘 넘게 적어 주세요(쉼표로 나눔).'}
   const who=whoSel.value==='x'?$('#fWho').value.trim():whoSel.value;
   if(!editId&&!$('#tpOkL').hidden&&!$('#tpOk').checked){fm.className='lt-msg bad';return fm.textContent='양식에서 찾은 서명 자리와 개수를 확인했는지 체크해 주세요.'}
@@ -290,6 +296,15 @@ function teacher(){
   S.n=Number($('#fN').value)||0;store(K,S);
   fm.className='lt-msg';fm.textContent='저장하는 중…';
   const form={id:editId,t,body:$('#fBody').value,ch:chs,multi:chs.length>1&&$('#fMulti').checked,aud:$('#fAud').value,who,nn,keep:$('#fKeep').value,n:S.n};if(!editId)form.tpl=C.st.ok&&C.st.tpl?C.st.tpl:DUP&&DUP.tpl?DUP.tpl:null;
+  form.qs=isQ?qg.qs:null;
+  const was0=editId?FORMS.find(x=>x.id===editId):null;
+  if(was0&&was0.cnt&&JSON.stringify(was0.qs||null)!==JSON.stringify(form.qs)&&!confirm('이미 받은 답이 있어요. 문항이나 보기를 바꾸면 앞서 받은 답과 맞지 않을 수 있어요. 그래도 저장할까요?')){fm.textContent='';return}
+  /* 양식에서 찾은 V표 자리를 고친 문항 차례에 맞춤 */
+  {const base=editId?(was0||{}).tpl:form.tpl;if(base&&base.kind&&base.mode==='each'&&(isQ||base.set&&base.set.sv)){const s=Object.assign({},base.set||{});
+    if(base.kind==='pdf'){if(isQ)s.sv=window.SGQ.remap(s.sv,qg.map);else{delete s.sv;delete s.tx}}
+    else if(base.kind==='hwpx'&&isQ){const os=s.sr;s.sr=qg.map.map(m=>{if(!os)return[m.r,m.ro];const o=m.r!=null?os[m.r]:null;return o&&o[0]!=null?[o[0],m.ro.map(k=>k==null||o[1][k]==null?null:o[1][k])]:[null,m.ro.map(()=>null)]})}
+    form.tpl=Object.assign({},base,{set:s});if(JSON.stringify(s).length>2900){fm.className='lt-msg bad';return fm.textContent='문항과 자리가 너무 많아 저장할 수 없어요. 문항을 줄여 주세요.'}}}
+  {const pb=window.SGQ.pack(form.body,form.qs),by=new TextEncoder().encode(JSON.stringify([pb,form.tpl||null,form.keep])).length;if(pb.length>3000||by>8300){fm.className='lt-msg bad';return fm.textContent='안내 글과 문항이 너무 길어요. 안내 글을 줄이거나 문항을 나눠 주세요.'}}
   if(GRID&&!$('#fGrid').checked)form.grid=null;else if(GRID&&GRIDNEW&&$('#fGrid').checked)form.grid=GRID;
   try{const r=await A({a:'save',form});
    if(!r.ok){fm.className='lt-msg bad';return fm.textContent=r.msg}
@@ -301,7 +316,7 @@ function teacher(){
  function render(){const box=$('#tcForms');
   if(!FORMS.length){box.innerHTML='<p class="sg-empty">아직 만든 서명 받기가 없어요. 만들면 여기에 모여요.</p>';return}
   box.innerHTML=FORMS.map(f=>{const gs=f.tpl&&f.tpl.kind==='gsheet';
-   return `<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="sg-tag aud${f.aud==='staff'&&!f.who?' t':''}">${f.aud==='staff'?(f.who?'👧 '+(f.nn?'':'이름·')+esc(f.who):f.nn?'🧑‍🏫 이름 없이':'🧑‍🏫 이름만'):'👧 번호'+(f.nn?'':'·이름')+(f.who?'·'+esc(f.who):'')}${f.ch&&f.ch.length?' · 고르기':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>
+   return `<div class="sg-form${f.open?'':' off'}" data-id="${f.id}"><div class="sg-fh"><b>${esc(f.t)}</b><span class="sg-tag aud${f.aud==='staff'&&!f.who?' t':''}">${f.aud==='staff'?(f.who?'👧 '+(f.nn?'':'이름·')+esc(f.who):f.nn?'🧑‍🏫 이름 없이':'🧑‍🏫 이름만'):'👧 번호'+(f.nn?'':'·이름')+(f.who?'·'+esc(f.who):'')}${f.qs?' · 문항 '+f.qs.length+'개':f.ch&&f.ch.length?' · 고르기':''}</span><span class="sg-tag${f.open?'':' off'}">${f.open?'받는 중':'마감'}</span></div>
    ${prog(f)}
    ${f.tpl&&f.tpl.kind?`<p class="sg-ftp">📎 ${esc(f.tpl.name)} · ${f.tpl.mode==='roster'?'서명 자리 '+f.tpl.n+(f.tpl.set&&(f.tpl.set.groups||[]).some(window.SGD._t.isCol)?'칸':'줄')+(f.tpl.k>1?' × '+f.tpl.k+'칸':''):'한 사람에 한 장 · 서명 자리 '+f.tpl.k+'곳'}</p>`:''}
    <div class="sg-acts">
@@ -326,22 +341,22 @@ function teacher(){
   else{for(let i=1;i<=n;i++)if(!by[i])miss.push(RM[i]?i+'번 '+RM[i]:i);nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b)}
   const named=miss.filter(Boolean);
   const dl=r=>r.fid?`<button class="sg-rdel" type="button" data-a="delr" data-fid="${esc(r.fid)}" aria-label="${esc((r.no!==''?r.no+'번 ':'')+r.name)} 서명 지우기">🗑 지우기</button>`:'';
-  const cell=(r,no,isOld)=>r?`<div class="sg-cell${isOld?' old':''}"><div class="h"><b>${r.no!==''?r.no+'번 ':''}${esc(r.name)}</b>${r.ch&&r.ch!==r.name?`<span>${esc(r.ch)}</span>`:''}</div>${r.img?`<img alt="${esc(r.name)} 서명" src="${r.img}">`:''}<div class="t">${esc(r.who)}${r.who?' · ':''}${fmt(r.at)}</div>${!isOld&&r.cnt>1?`<div class="r">${r.cnt}번 냄 · 마지막 것을 써요</div>`:''}<div class="d">${dl(r)}</div></div>`:`<div class="sg-cell none"><div class="h"><b>${no}번${RM[no]?' '+esc(RM[no]):''}</b><span>아직</span></div></div>`;
+  const cell=(r,no,isOld)=>r?`<div class="sg-cell${isOld?' old':''}"><div class="h"><b>${r.no!==''?r.no+'번 ':''}${esc(r.name)}</b>${r.ch&&r.ch!==r.name&&!f.qs?`<span>${esc(r.ch)}</span>`:''}</div>${f.qs?`<div class="sq-a">${window.SGQ.chHtml(r.ch,f.qs)}</div>`:''}${r.img?`<img alt="${esc(r.name)} 서명" src="${r.img}">`:''}<div class="t">${esc(r.who)}${r.who?' · ':''}${fmt(r.at)}</div>${!isOld&&r.cnt>1?`<div class="r">${r.cnt}번 냄 · 마지막 것을 써요</div>`:''}<div class="d">${dl(r)}</div></div>`:`<div class="sg-cell none"><div class="h"><b>${no}번${RM[no]?' '+esc(RM[no]):''}</b><span>아직</span></div></div>`;
   const cc={};[...Object.values(by),...extra].forEach(r=>String(r.ch||'').split(/,\s*/).filter(Boolean).forEach(c=>cc[c]=(cc[c]||0)+1));
   const chs=(f.ch||[]).length?f.ch.map(c=>`${esc(c)} <b>${cc[c]||0}</b>`).join(' · '):'';
   const mt=named.length?`[${f.t}] 아직 서명하지 않은 ${byName?'분':'번호'}: ${named.join(', ')}`:'';
   return `<div class="sg-vh"><p class="sg-miss">${n?(miss.length?`아직 안 낸 ${byName?'':'번호 '}<b>${miss.length}명</b>${named.length?': '+esc(named.join(', ')):''}`:'모두 냈어요! 🎉'):(byName?'서명할 사람 수나 명단을 적으면 아직 안 낸 분을 알려 줘요.':'학생 수를 적으면 아직 안 낸 번호를 알려 줘요.')}</p>
    <span class="sp"></span>${mt?`<button class="lt-btn" type="button" data-a="miss" data-t="${esc(mt)}">📋 안 낸 사람 복사</button>`:''}<button class="lt-btn" type="button" data-a="reload">🔄 새로 고침</button></div>
-   ${chs?`<p class="sg-chc">고른 것: ${chs}</p>`:''}
+   ${f.qs?window.SGQ.tallyHtml(f.qs,[...Object.values(by),...extra]):''}${chs?`<p class="sg-chc">고른 것: ${chs}</p>`:''}
    <div class="sg-cells">${nos.map(no=>cell(by[no],no)).join('')}${extra.map(r=>cell(r)).join('')}</div>
    ${old.length?`<details class="sg-old"><summary>다시 내기 전에 낸 서명 <b>${old.length}개</b> — 쓰지 않는 것이니 필요 없으면 지워도 돼요</summary><div class="sg-cells">${old.map(r=>cell(r,null,true)).join('')}</div></details>`:''}
    <p class="sg-dhint">잘못 낸 서명은 칸 아래 <b>🗑 지우기</b>로 지워요. 같은 ${f.nn===2?'자리':byName?'이름으':'번호'}로 두 번 내면 마지막 것만 써요.</p>
    <p class="lt-msg">서명 그림 파일은 <a href="${esc($('#tcFolder').href)}" target="_blank" rel="noopener">드라이브 폴더</a>, 목록은 <a href="${esc($('#tcSheet').href)}" target="_blank" rel="noopener">기록 시트</a>(탭 이름 ${f.id})에도 있어요.</p>`}
  function printF(f,rs){const {by,extra}=latest(rs,f),RM=window.SGC.rosterMap(window.SGC.rosterText(f.id)),byName=!Object.keys(by).length&&(f.aud==='staff'||extra.length>0),n=byName?0:Math.max(f.n||0,...Object.keys(RM).map(Number));const nos=[...new Set([...Array.from({length:n},(_,i)=>i+1),...Object.keys(by).map(Number)])].sort((a,b)=>a-b);
   const got=new Set(extra.map(r=>nk(r.name))),missN=byName?Object.values(RM).filter(x=>x&&!got.has(nk(x))):[];
-  const tr=(r,no)=>r?`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.who)}</td><td>${esc(r.ch)}</td><td>${r.img?`<img src="${r.img}" alt="">`:''}</td><td>${fmt(r.at)}</td></tr>`:`<tr><td class="no">${no}</td><td>${esc(RM[no]||'')}</td><td></td><td></td><td class="no">미제출</td><td></td></tr>`;
-  const p=$('#ltPrint');p.className='sg-pr';p.innerHTML=`<h1>${esc(f.t)}</h1><p class="m">받은 서명 ${rs.length?Object.keys(by).length+extra.length:0}명${n||f.n?' / '+(n||f.n)+'명':''} · 인쇄 ${fmt(Date.now())}</p>
-   <table><thead><tr><th style="width:9%">번호</th><th style="width:16%">학생 이름</th><th style="width:16%">${esc(f.who||'서명한 분')}</th><th style="width:15%">고른 것</th><th>서명</th><th style="width:14%">받은 시각</th></tr></thead><tbody>${nos.map(no=>tr(by[no],no)).join('')}${extra.map(r=>tr(r)).join('')}${missN.map(x=>`<tr><td></td><td>${esc(x)}</td><td></td><td></td><td class="no">미제출</td><td></td></tr>`).join('')}</tbody></table>`;
+  const tr=(r,no)=>r?`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.who)}</td><td${f.qs?' class="l"':''}>${f.qs?window.SGQ.chHtml(r.ch,f.qs):esc(r.ch)}</td><td>${r.img?`<img src="${r.img}" alt="">`:''}</td><td>${fmt(r.at)}</td></tr>`:`<tr><td class="no">${no}</td><td>${esc(RM[no]||'')}</td><td></td><td></td><td class="no">미제출</td><td></td></tr>`;
+  const p=$('#ltPrint');p.className='sg-pr';p.innerHTML=`<h1>${esc(f.t)}</h1><p class="m">받은 서명 ${rs.length?Object.keys(by).length+extra.length:0}명${n||f.n?' / '+(n||f.n)+'명':''} · 인쇄 ${fmt(Date.now())}</p>${f.qs?window.SGQ.tallyHtml(f.qs,[...Object.values(by),...extra]):''}
+   <table><thead><tr><th style="width:9%">번호</th><th style="width:16%">학생 이름</th><th style="width:16%">${esc(f.who||'서명한 분')}</th><th style="width:${f.qs?28:15}%">고른 것</th><th>서명</th><th style="width:14%">받은 시각</th></tr></thead><tbody>${nos.map(no=>tr(by[no],no)).join('')}${extra.map(r=>tr(r)).join('')}${missN.map(x=>`<tr><td></td><td>${esc(x)}</td><td></td><td></td><td class="no">미제출</td><td></td></tr>`).join('')}</tbody></table>`;
   const imgs=[...p.querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o}))).then(()=>setTimeout(()=>print(),80))}
  window.addEventListener('afterprint',()=>{const p=$('#ltPrint');p.className='';p.innerHTML=''});
  /* 한 카드에서는 판을 하나만 열어요 */
@@ -352,7 +367,7 @@ function teacher(){
   if(a==='qr')return showFull(qrSvg(link(f),'M'),f.t);
   if(a==='edit')return openMake(f);
   if(a==='dup')return openMake(f,true);
-  if(a==='msg'){const who=f.aud==='staff'?'':'(휴대폰에서 손가락으로 서명하면 돼요. 로그인은 필요 없어요.)';return copyText(`[${f.t}]\n아래 링크를 열어 ${f.ch&&f.ch.length?'고르고 ':''}서명해 주세요.${who?' '+who:''}\n${link(f)}`,b)}
+  if(a==='msg'){const who=f.aud==='staff'?'':'(휴대폰에서 손가락으로 서명하면 돼요. 로그인은 필요 없어요.)';return copyText(`[${f.t}]\n아래 링크를 열어 ${f.qs?'물음에 답하고 ':f.ch&&f.ch.length?'고르고 ':''}서명해 주세요.${who?' '+who:''}\n${link(f)}`,b)}
   if(['send','view','doc'].includes(a))shut(card,a);
   if(a==='send'){const m=card.querySelector('.sg-sendp');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));return}
   const o=b.textContent;b.disabled=true;

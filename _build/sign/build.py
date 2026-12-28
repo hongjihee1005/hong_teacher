@@ -74,7 +74,7 @@ BODY = '''<div id="tcWrap">
 <div id="tpStep">
 <p class="sg-tpq"><b>어떤 방식으로 서명을 받을까요?</b></p>
 <div class="sg-tpw sg-way">
-<label class="sg-tpc go"><input type="file" id="tpFile" accept=".hwpx,.pdf,.xlsx,.hwp,.xls" hidden><b>📄 파일에 서명 받기</b><small>한글(HWPX)·PDF·엑셀 파일을 올리면<br>서명 자리를 찾아 <b>그 파일 안에</b> 서명을 넣어요</small><span class="sg-wgo">파일 고르기</span></label>
+<label class="sg-tpc go"><input type="file" id="tpFile" accept=".hwpx,.pdf,.xlsx,.hwp,.xls" hidden><b>📄 파일에 서명 받기</b><small>한글(HWPX)·PDF·엑셀 파일을 올리면<br>서명 자리를 찾아 <b>그 파일 안에</b> 서명을 넣어요<br>회신서·설문지는 <b>문항도 찾아</b> 고른 곳에 V표까지</small><span class="sg-wgo">파일 고르기</span></label>
 <div class="sg-tpc"><b>📊 구글 시트에 서명 받기</b><small>시트 주소를 붙여 넣으면<br><b>그 시트 칸에</b> 서명 그림이 들어가요</small><input class="lt-in" id="tpUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"><button class="lt-btn" type="button" id="tpGs">시트 연결하기</button></div>
 <button class="sg-tpc" type="button" id="tpNone"><b>✍️ 서명만 모으기</b><small>파일 없이 서명만 받아요<br>나중에 인쇄하거나 엑셀로 받아요</small><span class="sg-wgo">이걸로 하기</span></button></div>
 <div class="sg-picked" id="tpPicked" hidden><span id="tpPickedT"></span><button class="lt-btn" type="button" id="tpRe">다른 방식 고르기</button></div>
@@ -102,14 +102,16 @@ BODY = '''<div id="tcWrap">
 <div class="sg-ochk"><label><input type="checkbox" id="oNo"> <b>번호</b></label><label><input type="checkbox" id="oName" checked> <b>이름</b></label><label><input type="checkbox" id="oWho"> <b>보호자 이름</b></label></div>
 <p class="sg-oq">고르는 것</p>
 <div class="sg-och" role="radiogroup" aria-label="고르는 것">
-<label><input type="radio" name="oCh" value=""> 없음 (서명만)</label><label><input type="radio" name="oCh" value="동의, 동의하지 않음"> 동의 / 동의하지 않음</label><label><input type="radio" name="oCh" value="참석, 불참"> 참석 / 불참</label><label><input type="radio" name="oCh" value="신청, 신청 안 함"> 신청 / 신청 안 함</label><label><input type="radio" name="oCh" value="x"> 직접 쓰기</label></div>
+<label><input type="radio" name="oCh" value=""> 없음 (서명만)</label><label><input type="radio" name="oCh" value="동의, 동의하지 않음"> 동의 / 동의하지 않음</label><label><input type="radio" name="oCh" value="참석, 불참"> 참석 / 불참</label><label><input type="radio" name="oCh" value="신청, 신청 안 함"> 신청 / 신청 안 함</label><label><input type="radio" name="oCh" value="x"> 직접 쓰기</label><label><input type="radio" name="oCh" value="q"> 문항 여러 개 (설문·회신서)</label></div>
+<p class="sg-chh" id="fQsN" hidden style="margin-top:10px">문항마다 보기를 적어요. 앞 문항에서 고른 것에 따라 다음 문항을 묻게 할 수도 있어요.</p>
+<div id="fQs" hidden></div>
 <input class="lt-in" id="fCh" placeholder="쉼표로 나눠 적어요. 예) 10월 1일, 10월 8일" hidden style="margin-top:8px;width:100%">
 <label class="sg-tpck" id="fMultiL" style="margin:8px 0 0"><input type="checkbox" id="fMulti"> 여러 개 고를 수 있게 (예: 해당하는 날짜 모두)</label>
 <div style="margin-top:14px;max-width:260px"><label class="lt-lab" for="fN" id="fNL">우리 반 학생 수</label><input class="lt-in" id="fN" type="number" min="0" max="99" inputmode="numeric" placeholder="예: 25" style="width:100%"><small class="sg-nh">적으면 아직 안 낸 사람을 알려 줘요</small></div>
 </div>
 <div class="sg-pv" aria-label="서명하는 화면 미리 보기"><p class="sg-pvh">📱 서명하는 사람이 보는 화면</p><div class="sg-pvb" id="fPv"></div></div></div>
 <div hidden><select id="fAud"><option value="">학생</option><option value="staff">이름만</option></select>
-<select id="fChS"><option value="">없음</option><option value="동의, 동의하지 않음">동의</option><option value="참석, 불참">참석</option><option value="신청, 신청 안 함">신청</option><option value="x">직접</option></select></div>
+<select id="fChS"><option value="">없음</option><option value="동의, 동의하지 않음">동의</option><option value="참석, 불참">참석</option><option value="신청, 신청 안 함">신청</option><option value="x">직접</option><option value="q">문항</option></select></div>
 <label class="sg-tpck sg-gridck" id="fGridL" hidden><input type="checkbox" id="fGrid"> <span>서명하는 화면에 <b>양식의 표</b>를 보여 주고, 서명하는 분이 <b>자기 칸을 눌러</b> 고르게 하기<small id="fGridT"></small></span></label>
 <details class="sg-more" id="fMore"><summary>더 정하기 <small>개인 정보 안내 · 학생 명단 — 그대로 두어도 돼요</small></summary>
 <div id="fWhoBox" hidden><select id="fWhoS"><option value="보호자 이름">보호자 이름</option><option value="">없음</option><option value="x">직접</option></select><input id="fWho"></div>
@@ -143,6 +145,7 @@ BODY = '''<div id="tcWrap">
 <div id="sgNameBox"><label class="lt-lab" for="sgName" id="sgNameL">학생 이름</label><input class="lt-in" id="sgName" maxlength="20" autocomplete="off"></div>
 <div id="sgWhoBox"><label class="lt-lab" for="sgWho" id="sgWhoL"></label><input class="lt-in" id="sgWho" maxlength="20" autocomplete="off"></div></div>
 <div id="sgCh" style="margin-top:14px"><h2 id="sgChH">하나를 골라 주세요</h2><p class="sg-chh"></p><div class="sg-chs" role="group"></div></div></section>
+<section class="lt-card" id="sgQs" hidden><h2 id="sgQsH">2. 물음에 답해 주세요</h2><div id="sgQsB"></div></section>
 <section class="lt-card"><h2 id="sgS2H">2. 아래 칸에 서명해 주세요</h2>
 <div class="sg-pad" id="sgPad"><div class="ln"></div><div class="ph"><span class="m">여기에 마우스로 서명해요</span><span class="f">여기를 눌러 서명하기</span><span class="w">여기에 서명해요</span></div><canvas aria-label="서명 칸"></canvas></div>
 <div class="lt-row" style="margin-top:8px;justify-content:flex-end"><button class="lt-btn" type="button" id="sgUndo">↶ 한 획 지우기</button><button class="lt-btn" type="button" id="sgClear">모두 지우기</button></div>
@@ -168,7 +171,7 @@ def build():
     # 브라우저 자동 번역이 우리말을 엉뚱하게 바꾸지 않게(도장 만들기와 같은 문제, 2026-12-09)
     s = s.replace('<html ', '<html translate="no" ', 1).replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="google" content="notranslate">', 1)
     js = 'window.SG_CODE=' + json.dumps(code, ensure_ascii=False).replace('</', '<\\/') + ';\n'
-    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', js + rd(LT / 'common.js')).replace('{APP}', rd(HERE / 'docfill.js') + '\n' + rd(HERE / 'connect.js') + '\n' + rd(HERE / 'sign.js'))
+    s = s.replace('{QRLIB}', rd(ROOT / '_build' / 'class' / 'qr.min.js')).replace('{COMMON}', js + rd(LT / 'common.js')).replace('{APP}', rd(HERE / 'survey.js') + '\n' + rd(HERE / 'docfill.js') + '\n' + rd(HERE / 'connect.js') + '\n' + rd(HERE / 'sign.js'))
     out = ROOT / 'sign' / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''
