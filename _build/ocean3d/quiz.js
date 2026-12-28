@@ -1,6 +1,7 @@
 /* 나만의 바다 3D — 문제. 과학: 학년마다 3단계 10문제씩(모두 바다 이야기). [주제, 물음, 바른 답, [[틀린 답, 왜 아닌지(바른 답은 말하지 않음)] 셋], 풀이]. '바다 더 알아보기'는 그 학년 단원이 아닌 문제
    수학: 보석 광산(mine3d/logic.js)의 검산이 끝난 문제를 함께 씀. 광산 낱말이 나오는 문제는 거름 */
-import { BANK, make, right as rightM, shuf } from '../mine3d/logic.js';
+import { BANK, make, right as rightM, shuf, josa } from '../mine3d/logic.js';
+import { CH, TF, OR, SO, PI } from './seaq.js'; import { MS, DT } from './seamath.js'; import { LIFE } from './names.js';
 export const PEARL = [10, 20, 40], LV = ['쉬움', '보통', '어려움'];
 const S3 = [[
 ['동물의 생활', '물고기가 물속에서 숨을 쉴 때 쓰는 곳은 어디일까요?', '아가미', [['지느러미', '지느러미는 헤엄치고 방향을 바꿀 때 써요.'], ['비늘', '비늘은 몸을 감싸 지켜 주는 부분이에요.'], ['입', '입으로 물을 마시지만, 물에 녹은 산소를 받아들이는 곳은 따로 있어요.']], '물고기는 아가미로 물에 녹아 있는 산소를 받아들여요.'],
@@ -139,16 +140,37 @@ const S6 = [[
 ['전기의 이용', '파력 발전기에서 전기가 만들어질 때 에너지는 어떻게 바뀔까요?', '운동 에너지 → 전기 에너지', [['전기 에너지 → 운동 에너지', '선풍기처럼 전기로 움직이는 물건에서 일어나는 일이에요. 거꾸로예요.'], ['열에너지 → 전기 에너지', '연료를 태우는 발전에서 먼저 열을 써요. 파도는 무엇을 하고 있나요?'], ['빛에너지 → 전기 에너지', '태양 전지에서 일어나는 일이에요.']], '파도가 움직이는 힘이 발전기를 돌려 전기 에너지로 바뀌어요.']
 ]];
 export const SCI = { 3: S3, 4: S4, 5: S5, 6: S6 };
+for (const g of [3, 4, 5, 6]) CH[g].forEach((L, l) => SCI[g][l].push(...L));
 const MINE = /광산|갱도|곡괭이|굴착|광부|수레|땅굴|원석|석탄|금덩이|보석|루비|다이아|수정|동굴|바위|굴을|보물|은괴|금괴|캔 |캐/;
+/* 되풀이 막기: 푼 문제의 이름을 기억해 두고(이 기기) 아직 안 푼 것부터, 다 풀었으면 가장 오래전에 푼 것부터 냄 */
+let SEEN = {}, tick = 1, lastK = ''; export const memory = o => { SEEN = o; tick = Math.max(0, ...Object.values(o)) + 1 };
+const old = ids => { const f = ids.filter(i => !SEEN[i]); return f.length ? f : ids.slice().sort((a, b) => SEEN[a] - SEEN[b]).slice(0, Math.max(1, Math.ceil(ids.length / 3))) }, one = ids => shuf(old(ids))[0], see = id => SEEN[id] = tick++;
+const some = (L, n) => shuf(L).slice(0, n), ix = (p, n) => Array.from({ length: n }, (_, i) => p + i);
+/* 푸는 방법마다 만들기 */
+const KIND = {
+  ch: (g, l, i) => { const [tp, q, a, w, sol] = SCI[g][l][i], ch = shuf([a, ...w.map(x => x[0])]); return { tp, ask: q, ch, why: ch.map(t => (w.find(x => x[0] === t) || [])[1] || ''), ok: ch.indexOf(a), sol } },
+  tf: (g, l) => { const L = TF[g][l], k = `t${g}${l}-`, ids = ix(k, L.length), n = 1 + Math.floor(Math.random() * 3), pick = (v, m) => { const c = ids.filter((_, i) => L[i][2] === v), out = []; while (out.length < m) { const x = one(c.filter(y => !out.includes(y))); out.push(x); see(x) } return out }, S = shuf([...pick(1, n), ...pick(0, 4 - n)]).map(id => L[+id.slice(k.length)]); return { tp: '맞는 말 찾기', ask: '맞는 말을 모두 골라 보세요.', it: S.map(x => x[1]), good: S.map(x => x[2]), why: S.map(x => x[3]), sol: S.some(x => !x[2]) ? S.filter(x => !x[2]).map(x => x[3]).join(' ') : '모두 맞는 말이에요.' } },
+  or: (g, l, i) => { const [tp, ask, L, sol] = OR[g][l][i]; let it; do it = shuf(L); while (it.every((x, k) => x === L[k])); return { tp, ask, it, seq: L, sol } },
+  so: (g, l, i) => { const [tp, ask, bin, A, B, sol] = SO[g][l][i], n = Math.min(A.length, B.length, 3), a = some(A, n - (n > 2 && Math.random() < .5 ? 1 : 0)), b = some(B, n); return { tp, ask, bin, it: shuf([...a, ...b]), side: x => A.includes(x) ? 0 : 1, sol } },
+  pi: (g, l, i) => { const [tp, ask, A, B, sol, wh] = PI[g][l][i], a = shuf(A)[0], ch = shuf([a, ...some(B, 3)]); return { tp, ask, pic: ch, ch: ch.map(k => LIFE[k][0].replace(/ 떼$/, '')), why: ch.map(k => wh || LIFE[k][1]), ok: ch.indexOf(a), sol } },
+  dt: (g, l, i) => { const q = DT[g][l][i](), ch = shuf([q.ok, ...q.no.map(x => x[0])]); return { tp: q.tp, ask: josa(q.ask), fig: q.fig, ch, why: ch.map(t => (q.no.find(x => x[0] === t) || [])[1] || ''), ok: ch.indexOf(q.ok), sol: q.sol } }
+};
+/* 과학: 푸는 방법을 먼저 고르고(바로 앞과 다르게) 그 안에서 안 푼 문제를 고름 */
+const W = { ch: 5, tf: 2, or: 2, so: 2, pi: 3, dt: 2 };
+function sci(g, l) { const N = { ch: SCI[g][l].length, tf: Math.floor(TF[g][l].length / 4), or: OR[g][l].length, so: SO[g][l].length, pi: PI[g][l].length, dt: DT[g][l].length }, id0 = k => ix(`${k}${g}${l}-`, N[k]), all = Object.keys(N).flatMap(id0), fresh = Object.keys(N).filter(k => id0(k).some(i => !SEEN[i])), f2 = fresh.filter(k => k !== lastK); let id; if (fresh.length) { const k = shuf((f2.length ? f2 : fresh).flatMap(k => Array(W[k]).fill(k)))[0]; id = shuf(id0(k).filter(i => !SEEN[i]))[0] } else { const L = all.sort((a, b) => SEEN[a] - SEEN[b]).slice(0, 8), M = L.filter(i => i.slice(0, 2) !== lastK); id = shuf(M.length ? M : L)[0] } const k = lastK = id.slice(0, 2), i = +id.split('-')[1]; see(id); return { sub: 'sci', kind: k, mk: [g, l, i], ...KIND[k](g, l, i) } }
+/* 수학: 바다 이야기 문제와 보석 광산 문제를 번갈아, 갈래마다 안 푼 것부터 */
 const mBank = (g, l) => l === 2 ? [[g, 3], [g, 4]] : [[g, l + 1]];
-let used = {};
+const seaM = (g, l, i) => { const [tp, f] = MS[g][l][i], q = f(); for (const k of ['ask', 'sol', 'hint']) q[k] = josa(q[k]); if (q.ch) q.ch = q.ch.map(josa); return { sub: 'math', kind: 'm', tp, ...q, sq: [g, l, i] } };
+const OKM = {}; const mineIds = (g, l) => OKM[g + '-' + l] ||= mBank(g, l).flatMap(([G, d]) => BANK[G][d - 1].map((_, i) => [d, i]).filter(([d, i]) => { for (let n = 0; n < 4; n++) { const q = make(G, d, i); if (MINE.test(q.ask + q.sol + q.hint)) return false } return true }).map(([d, i]) => `n${g}${d}-${i}`));
+const REC = []; const rec = f => { let q; rec.dup = 0; for (let n = 0; n < 30; n++) { q = f(); if (!REC.includes(q.ask + (q.fig || ''))) break; if (n === 29) { rec.dup = 1; return q } } REC.push(q.ask + (q.fig || '')); if (REC.length > 30) REC.shift(); return q };
+function math(g, l) { let q; for (let t = 0; t < 8; t++) { q = math1(g, l); if (!rec.dup) break } return q }
+function math1(g, l) { const p = `s${g}${l}-`, id = one([...ix(p, MS[g][l].length), ...mineIds(g, l)]); see(id); if (id[0] === 's') return rec(() => seaM(g, l, +id.slice(p.length))); const [a, i] = id.split('-'), d = +a.slice(2); return rec(() => { for (let n = 0; n < 40; n++) { const q = make(g, d, +i); if (!MINE.test(q.ask + q.sol + q.hint)) return { sub: 'math', kind: 'm', mk: [g, d, +i], ...q } } return seaM(g, l, 0) }) }
 /* 문제 하나. sub: sci | math | mix, l: 0~2 */
-export function ask(sub, g, l) {
-  if (sub === 'mix') sub = Math.random() < .5 ? 'sci' : 'math';
-  const k = sub + g + l; used[k] = used[k] || [];
-  if (sub === 'sci') { const L = SCI[g][l]; let c = L.map((_, i) => i).filter(i => !used[k].includes(i)); if (!c.length) { const z = used[k].at(-1); used[k] = []; c = L.map((_, i) => i).filter(i => i !== z) } const i = shuf(c)[0]; used[k].push(i); const [tp, q, a, w, sol] = L[i], ch = shuf([a, ...w.map(x => x[0])]), why = ch.map(t => (w.find(x => x[0] === t) || [])[1] || ''); return { sub, tp, ask: q, ch, why, ok: ch.indexOf(a), sol } }
-  for (let n = 0; n < 400; n++) { const [G, d] = shuf(mBank(g, l))[0], B = BANK[G][d - 1], th = Math.random() < .4, i = shuf(B.map((_, i) => i).filter(i => (B[i][0] === '생각하기') === th))[0], id = d * 100 + i; if (used[k].includes(id) && n < 200) continue; const q = make(G, d, i); if (MINE.test(q.ask + q.sol + q.hint)) continue; used[k].push(id); if (used[k].length > 5) used[k].shift(); return { sub, mk: [G, d, i], ...q } }
-}
+let mix = Math.random() < .5; export function ask(sub, g, l) { if (sub === 'mix') { mix = !mix; sub = mix ? 'sci' : 'math' } return sub === 'sci' ? sci(g, l) : math(g, l) }
 export const right = rightM;
-/* 다시 풀 때: 과학은 보기 차례만, 수학은 수까지 새로 */
-export function again(q) { if (q.sub === 'sci') { const o = shuf(q.ch.map((t, i) => [t, q.why[i], i === q.ok])); return { ...q, ch: o.map(x => x[0]), why: o.map(x => x[1]), ok: o.findIndex(x => x[2]) } } for (let n = 0; n < 60; n++) { const x = make(...q.mk); if (!MINE.test(x.ask + x.sol + x.hint) && x.ask !== q.ask) return { sub: 'math', mk: q.mk, l: q.l, ...x } } return q }
+/* 맞았는지: v = 고른 것들의 번호(tf), 놓은 차례(or), 칸 번호들(so) */
+export function check(q, v) { if (q.kind === 'tf') { const bad = v.find(i => !q.good[i]); return bad != null ? { ok: false, say: `<b>${q.it[bad]}</b> ${q.why[bad]}`, bad } : q.good.every((x, i) => !x || v.includes(i)) ? { ok: true } : { ok: false, say: '고른 것은 모두 맞아요. 맞는 말이 더 있는지 찾아보세요.' } } if (q.kind === 'or') { let n = 0; while (n < q.seq.length && q.it[v[n]] === q.seq[n]) n++; return { ok: n === q.seq.length, n, say: n ? `앞에서부터 ${n}개는 맞아요. 그다음을 다시 생각해 보세요.` : '맨 처음에 올 것부터 다시 찾아보세요.' } } const bad = q.it.map((x, i) => i).filter(i => q.side(q.it[i]) !== v[i]); return { ok: !bad.length, bad, say: `${bad.length}개가 다른 칸에 있어요. 두 이름을 다시 읽고 옮겨 보세요.` } }
+/* 다시 풀 때: 보기와 카드의 차례를, 수학은 수까지 새로 */
+export function again(q) { if (q.sub === 'math') { for (let n = 0; n < 60; n++) { const x = q.sq ? seaM(...q.sq) : { sub: 'math', kind: 'm', mk: q.mk, ...make(...q.mk) }; if (x.ask + (x.fig || '') !== q.ask + (q.fig || '') && !(q.mk && MINE.test(x.ask + x.sol + x.hint))) return { ...x, l: q.l } } return q } if (q.kind === 'tf') { const o = shuf(q.it.map((_, i) => i)); return { ...q, it: o.map(i => q.it[i]), good: o.map(i => q.good[i]), why: o.map(i => q.why[i]) } } return { ...q, ...KIND[q.kind](...q.mk) } }
+/* 틀린 뒤와 '놓친 문제'에 보여 줄 바른 답 */
+export const answer = q => q.kind === 'tf' ? q.it.filter((_, i) => q.good[i]).join(' / ') : q.kind === 'or' ? q.seq.join(' → ') : q.kind === 'so' ? q.bin.map((b, k) => `${b}: ${q.it.filter(x => q.side(x) === k).join(', ')}`).join(' / ') : q.ch[q.ok];
