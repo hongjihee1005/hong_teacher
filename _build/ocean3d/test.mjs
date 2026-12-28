@@ -9,10 +9,13 @@ for (const g of [3, 4, 5, 6]) for (const l of [0, 1, 2]) {
   SCI[g][l].forEach(q => { n++; const o = [q[2], ...q[3].map(x => x[0])]; if (q.length !== 5 || new Set(o).size !== 4 || all.has(q[1]) || !/[요?]$/.test(q[1]) || !q[4] || q[3].some(x => x.length !== 2 || !/[요?]\.?$/.test(x[1]) || x[1].includes(q[2]) && q[2].length > 2)) no('고르기', g, l, q[1]); all.add(q[1]) });
   if (TF[g][l].length < 10 || TF[g][l].filter(x => x[2]).length < 5 || TF[g][l].filter(x => !x[2]).length < 3) no('맞는 말', g, l); TF[g][l].forEach(x => { n++; if (all.has(x[1]) || !x[2] === !x[3] || !/요$/.test(x[1])) no('맞는 말', g, l, x[1]); all.add(x[1]) });
   OR[g][l].forEach(q => { n++; if (q.length !== 4 || q[2].length < 4 || new Set(q[2]).size !== q[2].length || all.has(q[1])) no('차례', q[1]); all.add(q[1]) });
-  SO[g][l].forEach(q => { n++; if (q.length !== 6 || q[2].length !== 2 || q[3].some(x => q[4].includes(x)) || q[3].length < 2 || q[4].length < 2) no('나누기', q[1]) });
+  SO[g][l].forEach(q => { n++; if (q.length !== 6 || q[2].length !== 2 || q[3].some(x => q[4].includes(x)) || q[3].length < 2 || q[4].length < 2) no('나누기', q[1]); if (all.has(q[1] + q[2])) no('나누기 겹침', q[1]); all.add(q[1] + q[2]) });
   PI[g][l].forEach(q => { n++; if (q[2].some(k => !LIFE[k]) || q[3].some(k => !LIFE[k] || q[2].includes(k)) || q[3].length < 3 || all.has(q[1])) no('그림', q[1]); all.add(q[1]) });
   DT[g][l].forEach((f, i) => { n++; for (let k = 0; k < 200; k++) { const q = f(); if (new Set([q.ok, ...q.no.map(x => x[0])]).size !== 4 || !q.fig || /NaN|undefined/.test(q.fig + q.ask + q.sol)) { no('자료', g, l, i, q.ok, q.no); break } } })
 }
+/* 단원마다 고르게 있는지 */
+const cnt = {}; for (const g of [3, 4, 5, 6]) for (const l of [0, 1, 2]) for (const [k, T] of [['고르기', SCI], ['맞는 말', TF], ['차례', OR], ['나누기', SO], ['그림', PI]]) T[g][l].forEach(q => { const c = (cnt[g + ' ' + q[0]] ||= {}); c[k] = (c[k] || 0) + 1 });
+if (process.argv[2]) console.table(cnt); for (const k in cnt) if (Object.values(cnt[k]).reduce((a, b) => a + b, 0) < 8 && !/바다 더|과학/.test(k)) no('단원 문제가 적음', k, cnt[k]);
 const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b; let m = 0;
 for (const g of [3, 4, 5, 6]) MS[g].forEach((L, l) => L.forEach(([tp, f], i) => { const S = new Set(); for (let k = 0; k < 400; k++) { let q; try { q = f() } catch (e) { no('만들기', g, l, i, e.message); break } m++; S.add(q.ask + q.fig); const slots = (q.out || '').split('#').length - 1; if (/NaN|undefined|Infinity/.test(q.ask + q.sol + q.fig + q.hint) || !q.hint || !q.sol || (q.ch ? new Set(q.ch).size !== q.ch.length || q.ch.length !== 4 : slots !== q.ans.length || q.ans.some(a => !(a >= 0) || String(a).length > 9)) || q.c && Math.abs(Function('gcd', 'lcm', 'return ' + q.c)(gcd, lcm) - q.ans[0]) > 1e-6) { no('수학', g, l, i, JSON.stringify(q).slice(0, 400)); break } if (/[을를은는이가와과](?=[^가-힣]|$)/.test('') ) break } if (S.size < 4) no('가짓수', g, l, tp, S.size) }));
 /* 되풀이: 스무 문제를 이어 풀 때 같은 문제가 나오면 안 됨 */

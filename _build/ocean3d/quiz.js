@@ -1,7 +1,7 @@
 /* 나만의 바다 3D — 문제. 과학: 학년마다 3단계 10문제씩(모두 바다 이야기). [주제, 물음, 바른 답, [[틀린 답, 왜 아닌지(바른 답은 말하지 않음)] 셋], 풀이]. '바다 더 알아보기'는 그 학년 단원이 아닌 문제
    수학: 보석 광산(mine3d/logic.js)의 검산이 끝난 문제를 함께 씀. 광산 낱말이 나오는 문제는 거름 */
 import { BANK, make, right as rightM, shuf, josa } from '../mine3d/logic.js';
-import { CH, TF, OR, SO, PI } from './seaq.js'; import { MS, DT } from './seamath.js'; import { LIFE } from './names.js';
+import { CH, TF, OR, SO, PI } from './seaq.js'; import { MS, DT } from './seamath.js'; import { LIFE } from './names.js'; import { ADD } from './units.js';
 export const PEARL = [10, 20, 40], LV = ['쉬움', '보통', '어려움'];
 const S3 = [[
 ['동물의 생활', '물고기가 물속에서 숨을 쉴 때 쓰는 곳은 어디일까요?', '아가미', [['지느러미', '지느러미는 헤엄치고 방향을 바꿀 때 써요.'], ['비늘', '비늘은 몸을 감싸 지켜 주는 부분이에요.'], ['입', '입으로 물을 마시지만, 물에 녹은 산소를 받아들이는 곳은 따로 있어요.']], '물고기는 아가미로 물에 녹아 있는 산소를 받아들여요.'],
@@ -141,6 +141,8 @@ const S6 = [[
 ]];
 export const SCI = { 3: S3, 4: S4, 5: S5, 6: S6 };
 for (const g of [3, 4, 5, 6]) CH[g].forEach((L, l) => SCI[g][l].push(...L));
+/* 단원 문제는 맨 뒤에 붙임(번호가 기억 열쇠) */
+for (const g of [3, 4, 5, 6]) for (const l of [0, 1, 2]) { SCI[g][l].push(...ADD[g].ch[l]); TF[g][l].push(...ADD[g].tf[l]); OR[g][l].push(...ADD[g].or[l]); SO[g][l].push(...ADD[g].so[l]) }
 const MINE = /광산|갱도|곡괭이|굴착|광부|수레|땅굴|원석|석탄|금덩이|보석|루비|다이아|수정|동굴|바위|굴을|보물|은괴|금괴|캔 |캐/;
 /* 되풀이 막기: 푼 문제의 이름을 기억해 두고(이 기기) 아직 안 푼 것부터, 다 풀었으면 가장 오래전에 푼 것부터 냄 */
 let SEEN = {}, tick = 1, lastK = ''; export const memory = o => { SEEN = o; tick = Math.max(0, ...Object.values(o)) + 1 };
@@ -155,9 +157,11 @@ const KIND = {
   pi: (g, l, i) => { const [tp, ask, A, B, sol, wh] = PI[g][l][i], a = shuf(A)[0], ch = shuf([a, ...some(B, 3)]); return { tp, ask, pic: ch, ch: ch.map(k => LIFE[k][0].replace(/ 떼$/, '')), why: ch.map(k => wh || LIFE[k][1]), ok: ch.indexOf(a), sol } },
   dt: (g, l, i) => { const q = DT[g][l][i](), ch = shuf([q.ok, ...q.no.map(x => x[0])]); return { tp: q.tp, ask: josa(q.ask), fig: q.fig, ch, why: ch.map(t => (q.no.find(x => x[0] === t) || [])[1] || ''), ok: ch.indexOf(q.ok), sol: q.sol } }
 };
-/* 과학: 푸는 방법을 먼저 고르고(바로 앞과 다르게) 그 안에서 안 푼 문제를 고름 */
+/* 과학: 푸는 방법을 먼저 고르고(바로 앞과 다르게) 그 안에서 안 푼 문제를, 요즘 나온 단원을 피해 고름 */
+let lastT = []; const TPS = { ch: SCI, or: OR, so: SO, pi: PI }, tpOf = (g, l, id) => { const [k, i] = id.split('-'), T = TPS[k.slice(0, 2)]; return T ? T[g][l][+i][0] : '' };
+const far = (g, l, ids) => { for (let n = lastT.length; n > 0; n--) { const f = ids.filter(i => !lastT.slice(-n).includes(tpOf(g, l, i))); if (f.length) return f } return ids };
 const W = { ch: 5, tf: 2, or: 2, so: 2, pi: 3, dt: 2 };
-function sci(g, l) { const N = { ch: SCI[g][l].length, tf: Math.floor(TF[g][l].length / 4), or: OR[g][l].length, so: SO[g][l].length, pi: PI[g][l].length, dt: DT[g][l].length }, id0 = k => ix(`${k}${g}${l}-`, N[k]), all = Object.keys(N).flatMap(id0), fresh = Object.keys(N).filter(k => id0(k).some(i => !SEEN[i])), f2 = fresh.filter(k => k !== lastK); let id; if (fresh.length) { const k = shuf((f2.length ? f2 : fresh).flatMap(k => Array(W[k]).fill(k)))[0]; id = shuf(id0(k).filter(i => !SEEN[i]))[0] } else { const L = all.sort((a, b) => SEEN[a] - SEEN[b]).slice(0, 8), M = L.filter(i => i.slice(0, 2) !== lastK); id = shuf(M.length ? M : L)[0] } const k = lastK = id.slice(0, 2), i = +id.split('-')[1]; see(id); return { sub: 'sci', kind: k, mk: [g, l, i], ...KIND[k](g, l, i) } }
+function sci(g, l) { const N = { ch: SCI[g][l].length, tf: Math.floor(TF[g][l].length / 4), or: OR[g][l].length, so: SO[g][l].length, pi: PI[g][l].length, dt: DT[g][l].length }, id0 = k => ix(`${k}${g}${l}-`, N[k]), all = Object.keys(N).flatMap(id0), fresh = Object.keys(N).filter(k => id0(k).some(i => !SEEN[i])), f2 = fresh.filter(k => k !== lastK); let id; if (fresh.length) { const k = shuf((f2.length ? f2 : fresh).flatMap(k => Array(W[k]).fill(k)))[0]; id = shuf(far(g, l, id0(k).filter(i => !SEEN[i])))[0] } else { const L = all.sort((a, b) => SEEN[a] - SEEN[b]).slice(0, 8), M = L.filter(i => i.slice(0, 2) !== lastK); id = shuf(M.length ? M : L)[0] } const k = lastK = id.slice(0, 2), i = +id.split('-')[1]; see(id); if (tpOf(g, l, id)) lastT = [...lastT, tpOf(g, l, id)].slice(-5); return { sub: 'sci', kind: k, mk: [g, l, i], ...KIND[k](g, l, i) } }
 /* 수학: 바다 이야기 문제와 보석 광산 문제를 번갈아, 갈래마다 안 푼 것부터 */
 const mBank = (g, l) => l === 2 ? [[g, 3], [g, 4]] : [[g, l + 1]];
 const seaM = (g, l, i) => { const [tp, f] = MS[g][l][i], q = f(); for (const k of ['ask', 'sol', 'hint']) q[k] = josa(q[k]); if (q.ch) q.ch = q.ch.map(josa); return { sub: 'math', kind: 'm', tp, ...q, sq: [g, l, i] } };
