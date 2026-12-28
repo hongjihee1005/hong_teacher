@@ -59,8 +59,8 @@
     var q = S.qs[S.i], k = Math.max(-1, Math.min(1, Math.round(S.me.lat / RW.LANE))) + 1, ok = k === q.ok; S.asked = false; boost(false); $('bst').disabled = true; RW.gateShow(S.gate, q.ok, k); S.old = S.gate; S.gi = S.i;
     [].forEach.call($('an').children, function (b, i) { b.className += i === q.ok ? ' ok' : i === k ? ' no' : ''; b.setAttribute('aria-pressed', false) });
     var p = me.position.clone(); p.y += 1.5; var f = RW.at(S.me.s, 0), d = RW.V(Math.sin(f.th), 0, -Math.cos(f.th));
-    if (ok) { S.right++; S.me.turbo = 3; S.fb = 1.3; $('qb').classList.add('good'); $('ask').textContent = '정답! 빨라져요'; $('q').innerHTML = RQ.html(q, 1); fit($('q')); RW.burst(p, 46, 0, d.multiplyScalar(26)); RS.ok() }
-    else { S.wrong.push(q); S.me.slow = 2.1; S.me.wob = 1; S.wi = S.wi || []; S.wi.push(k); S.fb = 3; $('qb').classList.add('bad'); $('ask').textContent = '바른 답은 이것이에요. 까닭은 도착해서 봐요'; $('q').innerHTML = RQ.html(q, 1); fit($('q')); RW.burst(p, 30, 1, d.multiplyScalar(14)); RS.no() }
+    if (ok) { S.right++; S.me.turbo = 3; S.fb = 1.3; $('qb').classList.add('good'); $('ask').textContent = '정답! 빨라져요'; $('q').innerHTML = RQ.html(q, 1); fit($('q')); RW.burst(p.add(RW.V(0, 1.9, 0)), 46, 0, d.multiplyScalar(26)); RS.ok() }
+    else { S.wrong.push(q); S.me.slow = 2.1; S.me.wob = 1; S.wi = S.wi || []; S.wi.push(k); S.fb = 3; $('qb').classList.add('bad'); $('ask').textContent = '바른 답은 이것이에요. 까닭은 도착해서 봐요'; $('q').innerHTML = RQ.html(q, 1); fit($('q')); RS.no() }
   }
   function rankOf() { return 1 + S.cars.filter(function (c) { return !c.me && (c.fin ? !S.me.fin || c.fin < S.me.fin : c.s > S.me.s) }).length }
   function step(dt) {
@@ -100,7 +100,7 @@
     c.position.copy(P); c.lookAt(L); var ff = (port ? 66 : 56) + (CALM ? 0 : Math.max(0, m.v / CR - .6) * 9); fov += (ff - fov) * Math.min(1, dt * 3); if (Math.abs(c.fov - fov) > .05) { c.fov = fov; c.updateProjectionMatrix() }
   }
   function homeCam(dt) {
-    spin += dt * (CALM ? 0 : .16); var c = RW.cam(), port = c.aspect < .8, p = RW.at(20, 0); RW.pose(me, 20, 0, { steer: .28 }); var a = 2.55 + Math.sin(spin) * .75, d = port ? 14 : 7.8, P = RW.V(p.x + Math.sin(a) * d, p.y + 2.1, p.z + Math.cos(a) * d); c.position.copy(P);
+    spin += dt * (CALM ? 0 : .16); var c = RW.cam(), port = c.aspect < .8, p = RW.at(20, 0); RW.pose(me, 20, 0, {}); var a = 2.55 + Math.sin(spin) * .75, d = port ? 14 : 7.8, P = RW.V(p.x + Math.sin(a) * d, p.y + 2.1, p.z + Math.cos(a) * d); c.position.copy(P);
     // 왼쪽 판에 가리지 않게 차를 오른쪽(휴대폰은 위쪽)으로
     c.lookAt(p.x, p.y + .8, p.z); var w = innerWidth, h = innerHeight; if (port) c.setViewOffset(w, h, 0, h * .27, w, h); else c.setViewOffset(w, h, -w * .17, 0, w, h); c.fov = 48; fov = 56; c.updateProjectionMatrix();
   }
