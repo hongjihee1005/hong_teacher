@@ -150,7 +150,7 @@ def lift(E, P, La, Lb, ps, o):
         if 'dim' in o: S *= 1 - aa([o['dim']], 5)   # 옆 물건 그림자는 빼기
         ta = a + S * (1 - a); out = np.dstack([(col * a[..., None] + np.array([18, 60, 38], np.float32) * (S * (1 - a))[..., None]) / np.maximum(ta, 1e-3)[..., None], ta * 255])
     return out.clip(0, 255), A
-SPILL = {('base', 'box'), ('base', 'bot3'), ('base', 'top1'), ('bag', 'body'), ('shoeY', 'body'), ('shoeR', 'body'), ('ball', 'mid'), ('dog', 'scarf')}   # 옆이 다른 빛깔이라 본디 색이 남으면 더 번지게 해도 되는 것
+SPILL = {('base', 'box'), ('base', 'bot3'), ('base', 'top1'), ('bag', 'body'), ('shoeY', 'body'), ('shoeR', 'body'), ('dog', 'scarf')}   # 옆이 다른 빛깔이라 본디 색이 남으면 더 번지게 해도 되는 것
 SPILL2 = {('base', 'top4'): .82, ('tulR', 'head'): -1, ('tulY', 'head'): -1, ('car', 'body'): .5}
 BLADE = {}   # 앞에 겹친 풀잎 자리(색 덮개가 물들이지 않게)
 def blades(n, im, E, pts, seed=1, h=(4, 11)):
@@ -212,7 +212,7 @@ def dye(im, base, rgb, weave=0, th=.2):
     if weave: dL = dL + weave * (LB[..., 0] - cv2.GaussianBlur(LB[..., 0], (0, 0), 3.4)) - 3   # 바구니 결을 또렷이
     r = np.clip(1 + dL / base[0] if weave else LB[..., 0] / base[0], 0, 1); rs = np.clip(cv2.GaussianBlur(LB[..., 0], (0, 0), .8) / base[0], 0, 1); N = np.empty_like(LB)
     N[..., 0] = np.where(dL > 0, t[0] + dL * np.clip((99 - t[0]) / max(99 - base[0], 1), .3, 1), np.minimum(t[0] * r, t[0] + dL) if t[0] > base[0] else t[0] * r ** 1.5)
-    s = np.clip(1 + dL * .006, .55, 1.1); N[..., 1] = t[1] * s + (LB[..., 1] - base[1]) * .12; N[..., 2] = t[2] * s + (LB[..., 2] - base[2]) * .12
+    s = np.where((dL > 3) & (weave == 0), np.clip(1 - (dL - 3) * .03, .35, 1), np.clip(1 + np.minimum(dL, 0) * .006, .55, 1)); N[..., 1] = t[1] * s + (LB[..., 1] - base[1]) * .12; N[..., 2] = t[2] * s + (LB[..., 2] - base[2]) * .12
     w = np.clip((1 - rs - th) / .26, 0, 1); br = np.array([8, 11], np.float32); N[..., 1:] = N[..., 1:] * (1 - .6 * w[..., None]) + br * .6 * w[..., None]; N[..., 0] = np.minimum(N[..., 0], t[0] * (1 - .42 * w))   # 테두리 선은 본디 밤색에 가깝게, 옷보다는 늘 어둡게
     return (cv2.cvtColor(N, cv2.COLOR_LAB2BGR) * 255).clip(0, 255)
 def crop(q): ys, xs = np.where(q > 6); return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
