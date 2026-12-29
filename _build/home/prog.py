@@ -103,6 +103,21 @@ def gced(s):
     """함께 읽을 책(세계시민): 화면은 _build/gced-books/build.py의 block()"""
     sp = U.spec_from_file_location('hj_gcedbooks', ROOT / '_build/gced-books/build.py'); m = U.module_from_spec(sp); sp.loader.exec_module(m); css, b, js = m.block()
     return page('../../', '#17697A', css + '<div class="gk">' + head('함께 읽을 책', '세계시민교육', '../global/index.html') + b + '</div>', js)
+ST = [('fraction', 'frac', '전체를 똑같이 나눈 조각에서 시작해요', {'3-1': '분수와 단위분수, 크기 비교', '3-2': '진분수, 가분수, 대분수', '4-2': '분수의 덧셈과 뺄셈'}),
+      ('multiply', 'times', '묶어 세기에서 시작해요', {'2-1': '묶어 세기와 몇의 몇 배', '2-2': '곱셈구구', '3-1': '(두 자리 수) × (한 자리 수)', '3-2': '(세 자리 수) × (한 자리 수), (두 자리 수) × (두 자리 수)', '4-1': '(세 자리 수) × (두 자리 수)'}),
+      ('divide', 'share', '똑같이 나누어 담기에서 시작해요', {'3-1': '똑같이 나누기, 곱셈과의 관계', '3-2': '나머지가 있는 나눗셈, (세 자리 수) ÷ (한 자리 수)', '4-1': '두 자리 수로 나누기'})]
+def lcss(): return '<style id="lf-css">' + (HERE / 'leaf.css').read_text(encoding='utf-8') + '</style>'
+def steps(s):
+    """차근차근 시리즈(common/steps): 셋을 나란히, 학기마다 배우는 것과 차시 수(차시 수는 scenes.json에서 셈). 새 학기가 생기면 ST에 한마디"""
+    import json
+    C = cards(s); b = ''
+    for k, im, d, Q in ST:
+        u = f'../../grade3/math/{k}/index.html'; n = {}
+        for x in json.loads((ROOT / f'grade3/math/{k}/scenes.json').read_text(encoding='utf-8')): q = x.rsplit('-', 1)[0]; n[q] = n.get(q, 0) + 1
+        assert set(n) == set(Q) and u in C, (k, sorted(n), sorted(Q))
+        li = ''.join(f'<li><a href="{u}#{q}"><b>{q[0]}학년 {q[2]}학기</b><span>{re.sub(r"\(.*?\)( [×÷] \(.*?\))?", lambda m: m[0].replace(" ", chr(160)), t)}</span><i>{n[q]}차시</i></a></li>' for q, t in Q.items())
+        b += f'<section><a class="st-h" href="{u}"><img src="../../img/home/p-{im}.webp" width="600" height="440" alt=""><h3>{C[u][0]}</h3><small>{d}</small></a><ol>{li}</ol></section>'
+    return page('../../', '#9A520C', lcss() + head('차근차근 시리즈', '기초 학습', '../index.html') + f'<p class="lf-n">선생님과 친구의 목소리를 들으며 그림으로 익혀요. 알아보기, 함께 해요, 혼자 해요 차례로 나아가요.</p><div class="st">{b}</div>')
 def leaf(rel, s):
     """맨 아래 메뉴 쪽(영상 메뉴, 초등사회 활동 목록, 초등역사, 유튜브, 저작권, '아직 준비 중')에 같은 머리 — 본문은 그대로, 모양은 subj.css 끝 묶음"""
     up = '../' * rel.count('/'); h = re.sub(r'<.*?>', '', re.search(r'<h1[ >].*?</h1>', s, re.S)[0]).strip(); h = re.sub(r'^\W+', '', h)
@@ -116,6 +131,11 @@ def leaf(rel, s):
             hd = sj.head(g, k, up, d, f'<div class="sj-g"><p class="sj-m">{t}</p></div>'); sub = f'<p class="lf-e">{m[4]}학기 {nm} 수업 자료는 아직 없어요. ' + (f'<a href="sem{o}/index.html">{o}학기 자료 보기</a>' if have else f'<a href="index.html">{g}학년 {nm} 다른 자료 보기</a>') + '</p>'
         else: hd = sj.head(g, k, up, d).replace(f'href="{d}index.html">{g}학년 교실<', f'href="../index.html">{g}학년 {nm}<').replace(f'{g}학년 {nm}</h2>', ('분수 개념 영상' if m[3] != 'videos' else f'{g}학년 {nm} 영상') + '</h2>')
         return sj.wrap(g, k, up, hd + sub)
+    m = re.fullmatch(r'grade(\d)/(\w+)/(dictation|region)/index\.html', rel)   # 학년 받아쓰기 메뉴 · 우리 지역 고르기
+    if m:
+        g, k = int(m[1]), m[2]
+        return sj.wrap(g, k, up, lcss() + sj.head(g, k, up, '../../').replace(f'href="../../index.html">{g}학년 교실<', f'href="../index.html">{g}학년 {hm.SUB[k]}<').replace(f'>{g}학년 {hm.SUB[k]}</h2>', f'>{h}</h2>') + sub)
+    if rel == 'common/dictation/index.html': return page(up, '#B23A30', lcss() + head(h, '기초 학습', '../index.html') + sub)
     if rel.startswith('common/social/'):
         g = re.search(r'g(\d)\.html', rel); n = ''.join(f'<a href="g{q}.html"' + (' aria-current="page"' if g and g[1] == str(q) else '') + f'>{q}학년</a>' for q in range(3, 7))
         return page(up, '#1F5F8B', head('초등사회 활동', '기초 학습', '../index.html', f'<div class="sj-g"><p class="sj-m">{n}</p></div>') + sub)
