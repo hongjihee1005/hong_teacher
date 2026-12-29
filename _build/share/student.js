@@ -9,7 +9,7 @@ $('ti').textContent=ti;document.title=ti+' · 초등교사 홍지희';if(wo){$('
 function addr(u){if(/^http/.test(u))return u;if(host)for(var d in SITE)if(u.indexOf(d+'/')===0)return'/'+SITE[d]+'/'+u;return base+u}
 /* 주소 → 저장소 안 경로. 이 자료실이 아니면 null */
 function rel(U){if(U.origin!==L.origin)return null;var p=decodeURI(U.pathname),m=p.match(/^\/hong_teacher[23]?\//),b=host?(m&&m[0]):(p.indexOf(base)===0&&base);if(!b)return null;p=p.slice(b.length);return p===''||/\/$/.test(p)?p+'index.html':p}
-(C[g]||[]).forEach(function(q){var I=[];q[2].forEach(function(x){if(M.has(x[0]))I.push([x[0],x[1],x[2]]);else(x[4]||[]).forEach(function(u){if(M.has(u[0]))I.push([u[0],u[1]+'단원 '+u[2],x[2]+'#unit-'+u[1],x[1],u[1]])})});if(!I.length)return;
+(C[g]||[]).forEach(function(q){var I=[];q[2].forEach(function(x){/* 교과서·홍지희 선생님 버전(x[3])은 늘 보임, 고른 단원이 있으면 그 단원만 */if(M.has(x[0])||x[3]&&!(x[4]||[]).some(function(u){return M.has(u[0])}))I.push([x[0],x[1],x[2]]);else(x[4]||[]).forEach(function(u){if(M.has(u[0]))I.push([u[0],u[1]+'단원 '+u[2],x[2]+'#unit-'+u[1],x[1],u[1]])})});if(!I.length)return;
  var s=el('section',null,$('gs')),im=el('img',null,s);im.src='../'+q[1];im.alt='';el('h2',q[0],s);var ul=el('ul',null,s);I.forEach(function(x){n++;P[x[0]]=x;var a=el('a',null,el('li',null,ul)),t=el('span',null,a);if(x[3])el('small',x[3],t);t.append(x[1]);if(/^http/.test(x[2])){a.href=x[2];a.target='_blank';a.rel='noopener'}else a.href='#'+x[0]})});
 if(!n)el('p','주소가 잘렸거나 메뉴가 바뀌었어요. 선생님께 주소를 다시 받아 주세요.',$('gs')).className='no';
 /* 열어도 되는 곳 */
