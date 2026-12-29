@@ -1131,25 +1131,33 @@ function grpBoard(kind){const isD=kind==='gdone',W=isD?'과제':'항목',ON=isD?
   draw();return draw}}
 app('gdone','tool','🙋','모둠 다했어요',grpBoard('gdone'));
 app('gsub','tool','⭕','모둠 제출했어요',grpBoard('gsub'));
+/* 멘트 칸(2026-12-29 선생님 요청: '시계도 보이면서 멘트도 적어야'): 시간 아래에 바로 적고 DB.tmemo에 남음. 글이 길면 글자를 줄이고, 글이 있으면 시간 숫자를 줄여 자리를 냄(stage.css).
+   적는 도중에 시간이 끝나도 화면을 다시 그리지 말 것 — 글 쓰던 자리가 사라짐 */
 app('timer','tool','⏱️','타이머',b=>{
+ const memo=()=>`<textarea class="tm-memo" id="tmm" rows="1" maxlength="400" aria-label="멘트" placeholder="여기를 눌러 멘트를 적어요">${esc(DB.tmemo||'')}</textarea>`;
+ const fit=()=>{const m=$('#tmm',b);if(!m)return;const on=!!m.value.trim();b.classList.toggle('has-memo',on);const c=$('#tmc0',b);if(c)c.hidden=!on;
+  const mx=innerHeight*(innerWidth<=900?.34:.4);let f=on?Math.min(104,Math.max(30,innerWidth*.043)):Math.min(34,Math.max(18,innerWidth*.016));
+  for(;;f-=2){m.style.setProperty('--mf',f+'px');m.style.height='0';if(m.scrollHeight<=mx||f<=20)break}m.style.height=Math.min(m.scrollHeight,mx)+'px';m.style.overflowY=m.scrollHeight>mx+1?'auto':'hidden'};
  let sw={run:false,base:0,start:0},mode='t',raf=0;
- const draw=()=>{b.innerHTML=`<div class="tabs"><button class="btn ${mode==='t'?'on':''}" data-m="t" type="button">⏳ 타이머</button><button class="btn ${mode==='s'?'on':''}" data-m="s" type="button">⏱️ 스톱워치</button></div>
-  <div class="center">${mode==='t'?`<div class="huge" id="d" style="font-size:clamp(4rem,22vmin,14rem)">${fmt(tLeft())}</div>
+ const draw=()=>{b.innerHTML=`<div class="tabs"><button class="btn ${mode==='t'?'on':''}" data-m="t" type="button">⏳ 타이머</button><button class="btn ${mode==='s'?'on':''}" data-m="s" type="button">⏱️ 스톱워치</button><button class="btn ${mode==='c'?'on':''}" data-m="c" type="button">🕐 지금 시각</button></div>
+  <div class="center">${mode==='c'?`<div class="huge" id="d" style="font-size:clamp(4rem,20vmin,13rem)"></div>${memo()}`:mode==='t'?`<div class="huge" id="d" style="font-size:clamp(4rem,22vmin,14rem)">${fmt(tLeft())}</div>
   <div style="width:min(900px,90%);height:2rem;background:var(--bg2);border-radius:999px;overflow:hidden"><div id="bar" style="height:100%;width:100%;background:#4FA987;border-radius:999px"></div></div>
+  ${memo()}
   <div class="row c">${[1,2,3,5,10,15].map(m=>`<button class="btn" data-s="${m*60}" type="button">${m}분</button>`).join('')}<button class="btn" id="cu" type="button">직접</button></div>
   <div class="row c"><button class="btn big pri" id="go" type="button">${T.run?'⏸ 멈춤':'▶ 시작'}</button><button class="btn big" id="rs" type="button">다시</button></div>
   <div class="small">창을 닫아도 타이머는 위쪽에서 계속 돌아가요.</div>`
-  :`<div class="huge" id="d" style="font-size:clamp(4rem,20vmin,13rem)">00:00.0</div><div class="row c"><button class="btn big pri" id="sg" type="button">▶ 시작</button><button class="btn big" id="sr" type="button">다시</button></div>`}</div>`;
+  :`<div class="huge" id="d" style="font-size:clamp(4rem,20vmin,13rem)">00:00.0</div>${memo()}<div class="row c"><button class="btn big pri" id="sg" type="button">${sw.run?'⏸ 멈춤':'▶ 시작'}</button><button class="btn big" id="sr" type="button">다시</button></div>`}</div><button class="btn" id="tmc0" type="button">멘트 지우기</button>`;
+  $('#tmm',b).oninput=e=>{DB.tmemo=e.target.value;save();fit()};$('#tmc0',b).onclick=()=>{DB.tmemo='';save();const m=$('#tmm',b);m.value='';fit();m.focus()};fit();requestAnimationFrame(fit);
   $$('[data-m]',b).forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});
   if(mode==='t'){$$('[data-s]',b).forEach(x=>x.onclick=()=>{T.dur=T.left=+x.dataset.s;T.run=false;T.beeped=false;draw()});
    $('#cu',b).onclick=()=>askText('몇 분? (예: 7 또는 2:30)',v=>{const m=/(\d+)(?::(\d+))?/.exec(v);if(m){T.dur=T.left=(+m[1])*60+(+(m[2]||0));T.run=false;T.beeped=false;draw()}});
    $('#go',b).onclick=()=>{if(T.run){T.left=tLeft();T.run=false}else{if(T.left<=0)T.left=T.dur;T.end=Date.now()+T.left*1000;T.run=true;T.beeped=false;wake()}timerArm();draw()};
    $('#rs',b).onclick=()=>{T.run=false;T.left=T.dur;T.beeped=false;draw()}}
-  else{$('#sg',b).onclick=e=>{if(sw.run){sw.base+=Date.now()-sw.start;sw.run=false;e.target.textContent='▶ 시작'}else{sw.start=Date.now();sw.run=true;e.target.textContent='⏸ 멈춤'}};
+  else if(mode==='s'){$('#sg',b).onclick=e=>{if(sw.run){sw.base+=Date.now()-sw.start;sw.run=false;e.target.textContent='▶ 시작'}else{sw.start=Date.now();sw.run=true;e.target.textContent='⏸ 멈춤'}};
    $('#sr',b).onclick=()=>{sw={run:false,base:0,start:0};draw()}}};
- const loop=()=>{const d=$('#d',b);if(d){if(mode==='t'){const l=tLeft();d.textContent=fmt(l);const br=$('#bar',b);if(br){br.style.width=(T.dur?l/T.dur*100:0)+'%';br.style.background=l/T.dur<.2?'#D2574B':l/T.dur<.5?'#E39A4E':'#4FA987'}
-   if(T.run&&l<=0){timerEnd();draw()}}else{const ms=sw.base+(sw.run?Date.now()-sw.start:0);d.textContent=pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+'.'+Math.floor(ms/100)%10}}raf=requestAnimationFrame(loop)};
- draw();loop();return ()=>cancelAnimationFrame(raf)});
+ const loop=()=>{const d=$('#d',b);if(d){if(mode==='c'){const n=new Date(),h=n.getHours(),x=(h%12||12)+':'+pad(n.getMinutes());if(d.textContent!==x)d.textContent=x}else if(mode==='t'){const l=tLeft();d.textContent=fmt(l);const br=$('#bar',b);if(br){br.style.width=(T.dur?l/T.dur*100:0)+'%';br.style.background=l/T.dur<.2?'#D2574B':l/T.dur<.5?'#E39A4E':'#4FA987'}
+   if(T.run&&l<=0)timerEnd();const g=$('#go',b),st=T.run?'1':'0';if(g&&g.dataset.r!==st){if(g.dataset.r)g.textContent=T.run?'⏸ 멈춤':'▶ 시작';g.dataset.r=st}}else{const ms=sw.base+(sw.run?Date.now()-sw.start:0);d.textContent=pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+'.'+Math.floor(ms/100)%10}}raf=requestAnimationFrame(loop)};
+ draw();loop();addEventListener('resize',fit);return ()=>{cancelAnimationFrame(raf);removeEventListener('resize',fit);b.classList.remove('has-memo')}});
 app('signal','tool','🚦','활동 신호등',b=>{
  const L=[['🤫','조용히','혼자 생각하고 써요','#5E95CB'],['🗣️','소곤소곤','짝과 작게 이야기해요','#4FA987'],['👥','모둠 대화','모둠 친구들과 이야기해요','#E39A4E'],['🙌','발표해요','한 명씩 손 들고 크게 말해요','#D97BA6']];
  const draw=()=>{const i=DB.signal||0,l=L[i];b.innerHTML=`<div class="signal" style="background:color-mix(in srgb,${l[3]} 22%,var(--paper))"><div class="huge">${ep(l[0])}</div><div class="big" style="font-size:clamp(2.4rem,10vmin,6rem)">${l[1]}</div><div class="mid">${l[2]}</div><div class="mid" style="color:var(--soft)">목소리 크기 ${i}단계</div></div>
@@ -1872,7 +1880,7 @@ if(window.MutationObserver)new MutationObserver(()=>{clearTimeout(deco.t);deco.t
    도구가 화면을 그리면(#wb가 바뀌면) 아래 표의 조각을 벽 칸(.wl)으로 옮김. 누르기는 옮겨도 그대로 됨.
    '^고르개' = 그것이 든 줄(.row·.card), 맨 앞 '/'는 벽 맨 아래(선생님이 고치는 것) */
 const WALL={notice:['/#e'],weather:['^#r','.note'],timetable:['.card:not(.bf-ask)','/^#et'],meal:['.note','/^#e'],todo:['/^#e'],calendar:['.card:has(>.mid)','/^#e'],
- pick:['.pk-seg','.pk-opt','#hist','.pk-sub','.center>.small'],timer:['.tabs','^[data-s]','.small'],signal:['.sg-b'],noise:['^#rg','.note'],groups:['.tabs','^#go','.row:has(>.chip)','/.center>.small'],
+ pick:['.pk-seg','.pk-opt','#hist','.pk-sub','.center>.small'],timer:['.tabs','^[data-s]','.small','/#tmc0'],signal:['.sg-b'],noise:['^#rg','.note'],groups:['.tabs','^#go','.row:has(>.chip)','/.center>.small'],
  ladder:['.tabs','.ld-ctl'],score:['^#nm'],vote:['^#sh'],dice:['.tabs','[data-n]'],curtain:['^#all'],qr:['^#u'],links:['/^#e'],goal:['^table','/^#e'],drill:['.tabs','^[data-pk]','^#rt'],
  reading:['/^#m'],homework:['.card~.card','/^#e'],roles:['#f','/^#nx'],rules:['.tabs','/^#e'],thermo:['.note','/^#e'],seats:['^#v','.small.t-only'],clean:['/^#nx'],birthday:['.card','/#e'],
  mood:['.note','/.bars'],praise:['.card','/^#cl'],conflict:['.row:has(>.chip)'],quiz:['/#e'],wordchain:['.note'],puzzle:['^[data-pt]','^#nw'],safety:['.tabs','.note','/^#e'],
