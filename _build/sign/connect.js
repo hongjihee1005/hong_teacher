@@ -140,7 +140,7 @@ function init(api){const {A,esc,$,getV}=api;const st={kind:'',mode:'',name:'',fi
  /* 학생 명단 가져오기 */
  const putRoster=(L,from)=>{if(!L.length)return api.fmsg('명단을 찾지 못했어요. 첫 줄에 \'번호\'·\'이름\' 칸이 있는지 확인해 주세요.','bad');$('#fRoster').value=lines(L);$('#fRoster').dispatchEvent(new Event('input'));
   const nums=L.map(x=>x.no).filter(Boolean);if(nums.length&&!+$('#fN').value)$('#fN').value=Math.max(...nums);api.fmsg(`${from}에서 ${L.length}명을 가져왔어요. 아래 칸에서 확인하고 고칠 수 있어요.`,'ok')};
- $('#rClass').onclick=()=>{const C=classList();if(!C.length)return api.fmsg('이 기기의 \'우리 반 교실\'에 학생 명단이 없어요. 우리 반 교실 → 선생님 설정 → 학생 명단에서 먼저 적어 주세요.','bad');
+ $('#rClass').onclick=()=>{const C=classList();if(!C.length)return api.fmsg('이 기기의 \'우리 반 교실\'에 학생 명단이 없어요. 우리 반 교실 맨 위 \'학생 명단\'에서 먼저 적어 주세요.','bad');
   if(C.length===1)return putRoster(C[0].L,'우리 반 교실('+C[0].name+')');const box=$('#rPick');box.hidden=false;
   box.innerHTML='<span>어느 반?</span>'+C.map((c,j)=>`<button type="button" class="lt-btn" data-j="${j}">${esc(c.name)} (${c.L.length}명)</button>`).join('');box.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{box.hidden=true;putRoster(C[+b.dataset.j].L,'우리 반 교실('+C[+b.dataset.j].name+')')})};
  $('#rFile').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;const nm=fl.name.toLowerCase();

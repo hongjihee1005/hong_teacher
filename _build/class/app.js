@@ -1797,13 +1797,65 @@ app('prog','teach','📊','교과 진도표',b=>{
    return `<section><h3>${esc(x.nm)} <small>${x.log.length} / ${T}차시 · 남은 수업 ${progLeft(x)}시간</small></h3><table><tr><th>단원</th><th>차시</th><th>한 차시</th><th>날짜</th><th>메모</th></tr>${x.units.map((u,j)=>`<tr><td>${esc(u.n)}</td><td>${+u.k||0}</td><td>${D[j].n}</td><td>${D[j].a?md(D[j].a)+(D[j].z&&D[j].z!==D[j].a?' ~ '+md(D[j].z):''):''}</td><td></td></tr>`).join('')}</table></section>`}).join('')+`<div class="ft">초등교사 홍지희 · 우리 반 교실</div>`;
   document.body.classList.add('hj-pprint');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('hj-pprint'),400)},60)};
  draw();return draw},{t:1});
+/* 학생 명단(2026-12-29 선생님: '학생을 추가하거나 삭제하는 메뉴를 찾기 힘들다' — 선생님 설정 안에 있던 것을 도구로 꺼냄).
+   기록은 모두 차례 번호(1~학생 수)로 남으므로, 명단이 바뀌면 rosterSet이 기록도 그 친구를 따라 옮김. L의 old = 바꾸기 전 차례(새 친구는 0) */
+const rosterNow=()=>Array.from({length:N()},(_,i)=>({no:rno(i+1),nm:nmOf(i+1),old:i+1}));
+const RSK=['count','names','nums','absent','done','doneLog','doneFin','sub','subFin','picked','boys','grpLast','books','seats','doneSheet','doneSheetUrl'];
+let rsUndo=null;
+function rosterSet(L){const n0=N(),snap={};RSK.forEach(k=>{if(DB[k]!==undefined)snap[k]=jcl(DB[k])});
+ L=L.slice().sort((a,b)=>a.no-b.no);const to={};L.forEach((x,i)=>{if(x.old)to[x.old]=i+1});
+ const mo=o=>{const r={};Object.keys(o||{}).forEach(k=>{if(to[k])r[to[k]]=o[k]});return r},ma=a=>(a||[]).map(n=>to[n]).filter(Boolean);
+ let same=true;for(let n=1;n<=n0;n++)if(to[n]!==n)same=false;
+ if(!same){const tk=t=>{['done','later','on'].forEach(k=>{if(t[k]&&typeof t[k]==='object')t[k]=mo(t[k])});if(Array.isArray(t.abs))t.abs=ma(t.abs)};
+  ((DB.done&&DB.done.tasks)||[]).forEach(tk);((DB.sub&&DB.sub.items)||[]).forEach(tk);(DB.doneFin||[]).forEach(tk);(DB.subFin||[]).forEach(tk);
+  Object.values(DB.doneLog||{}).forEach(R=>{((R&&R.tasks)||[]).forEach(tk);if(R&&Array.isArray(R.abs))R.abs=ma(R.abs)});
+  if(DB.absent)DB.absent.list=ma(DB.absent.list);DB.picked=ma(DB.picked);if(DB.boys)DB.boys=ma(DB.boys);if(DB.grpLast)DB.grpLast=DB.grpLast.map(ma);DB.books=mo(DB.books);
+  if(DB.seats)DB.seats.order=(DB.seats.order||[]).map(n=>to[n]||0);
+  DB.doneSheet='';DB.doneSheetUrl=''}/* 시트는 줄마다 한 친구라 줄이 밀리면 옛 기록이 어긋남 → 다음 기록부터 새 시트 */
+ if(DB.seats&&(DB.seats.order||[]).some(Boolean))L.forEach((x,i)=>{if(x.old)return;const S=DB.seats;let k=S.order.indexOf(0);if(k<0&&S.rows<10){k=S.order.length;S.rows++;for(let j=0;j<S.cols;j++)S.order.push(0)}if(k>=0)S.order[k]=i+1});
+ DB.count=L.length;DB.nums='';DB.names=L.every((x,i)=>x.no===i+1&&!x.nm)?'':L.map(x=>x.no+'번'+(x.nm?' '+x.nm:'')).join('\n');save();
+ return {snap,sheet:!same&&!!snap.doneSheet}}
+/* 붙여 넣은 명단의 친구가 지금 명단의 누구인지: 이름이 같으면 그 친구, 아니면 번호가 같은 친구 */
+function rosterMatch(L){const O=rosterNow(),used={},cnt={};O.forEach(o=>{if(o.nm)cnt[o.nm]=(cnt[o.nm]||0)+1});L=L.map(x=>({no:x.no,nm:x.nm,old:0}));
+ L.forEach(x=>{const o=x.nm&&O.find(o=>!used[o.old]&&o.nm===x.nm&&(cnt[x.nm]===1||o.no===x.no));if(o){x.old=o.old;used[o.old]=1}});
+ L.forEach(x=>{if(x.old)return;const o=O.find(o=>!used[o.old]&&o.no===x.no&&!(o.nm&&L.some(y=>y.nm===o.nm)));if(o){x.old=o.old;used[o.old]=1}});return L}
+app('roster','teach','👥','학생 명단',b=>{rsUndo=null;
+ const who=x=>x.no+'번'+(x.nm?' '+x.nm:'');
+ const put=(L,msg)=>{const r=rosterSet(L);rsUndo={snap:r.snap,msg:msg+(r.sheet?' 구글 시트 기록은 다음부터 새 시트에 남아요.':'')};renderHome();draw()};
+ const draw=()=>{const L=rosterNow(),nx=Math.max(...L.map(x=>x.no))+1;b.innerHTML=`
+ <form class="card" id="rsAdd" autocomplete="off"><div class="mid">학생 추가</div><div class="row"><input class="inp" id="ran" inputmode="numeric" maxlength="3" value="${nx}" aria-label="번호" style="width:4rem">번 <input class="inp" id="ram" maxlength="20" placeholder="이름 (비워도 돼요)" aria-label="이름" style="flex:1;min-width:8rem"></div><div class="row"><button class="btn pri" type="submit">추가</button></div></form>
+ <div class="rs-many"><div class="row"><button class="btn" type="button" id="rmany">여러 명 한꺼번에 넣기</button></div><div class="small">엑셀·한글·구글 시트 명단도 여기에서 불러와요.</div></div>
+ ${rsUndo?`<div class="rs-un" role="status"><span>${esc(rsUndo.msg)}</span><button class="btn" type="button" id="run">되돌리기</button></div>`:''}
+ <h3 class="rs-h">모두 ${L.length}명</h3>
+ <ul class="rs-l">${L.map((x,i)=>`<li><input class="inp rs-no" data-no="${i}" inputmode="numeric" maxlength="3" value="${x.no}" aria-label="번호"><input class="inp rs-nm" data-nm="${i}" maxlength="20" value="${esc(x.nm)}" placeholder="이름 없음" aria-label="${x.no}번 이름"><button class="rs-x" type="button" data-rx="${i}" aria-label="${esc(who(x))} 삭제">삭제</button></li>`).join('')}</ul>
+ <p class="small rs-tip">번호와 이름은 눌러서 바로 고칠 수 있고, 바꾸면 저절로 저장돼요. 명단은 이 기기의 브라우저에만 남아요(구글 드라이브 저장을 켰으면 내 드라이브에도). 여럿이 쓰는 기기에서는 실명 대신 번호나 별명을 권해요.</p>`;
+  const noOf=(v,skip)=>{const n=/^\s*\d{1,3}\s*$/.test(v)?+v:-1;if(n<0){toast('번호는 숫자로 적어 주세요');return -1}if(L.some((x,i)=>i!==skip&&x.no===n)){toast(n+'번은 이미 있어요',2400);return -1}return n};
+  $('#rsAdd',b).onsubmit=e=>{e.preventDefault();if(L.length>=40){toast('40명까지 넣을 수 있어요');return}const no=noOf($('#ran',b).value,-1);if(no<0)return;
+   const x={no,nm:$('#ram',b).value.trim(),old:0};put([...L,x],who(x)+' 학생을 추가했어요.');$('#ram',b).focus()};
+  $$('[data-rx]',b).forEach(y=>y.onclick=()=>{if(L.length<2){toast('한 명은 있어야 해요');return}const i=+y.dataset.rx;put(L.filter((_,k)=>k!==i),who(L[i])+' 학생을 삭제했어요.')});
+  $$('[data-nm]',b).forEach(y=>{y.onchange=()=>{L[y.dataset.nm].nm=y.value.trim();rosterSet(L);rsUndo=null;const u=$('.rs-un',b);if(u)u.remove()};
+   y.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){const n=$(`[data-nm="${+y.dataset.nm+1}"]`,b);n?n.focus():y.blur()}}});
+  $$('[data-no]',b).forEach(y=>y.onchange=()=>{const i=+y.dataset.no,no=noOf(y.value,i);if(no<0){y.value=L[i].no;return}const was=who(L[i]);L[i].no=no;put(L,`${was} 학생을 ${no}번으로 바꿨어요.`)});
+  if($('#run',b))$('#run',b).onclick=()=>{RSK.forEach(k=>{if(rsUndo.snap[k]===undefined)delete DB[k];else DB[k]=rsUndo.snap[k]});rsUndo=null;save();renderHome();draw();toast('되돌렸어요')};
+  $('#rmany',b).onclick=()=>modal(`<h3>여러 명 한꺼번에 넣기</h3><div class="note">한 줄에 한 명씩 <b>번호 이름</b>으로 적어요. 이름만 적거나 번호만 적어도 되고, <b>25</b>처럼 숫자 하나만 쓰면 1~25번이 돼요. 여기에 없는 친구는 명단에서 빠져요.</div>
+   <textarea class="inp" id="rst" rows="9">${esc(rosterText())}</textarea>
+   <div class="row"><label class="btn">엑셀·한글 파일<input type="file" id="rsf" accept=".xlsx,.xls,.csv,.txt,.hwpx,.hwp" hidden></label><input class="inp" id="rsu" placeholder="구글 시트 주소" style="flex:1;min-width:10rem"><button class="btn" id="rsg" type="button">불러오기</button></div>
+   <div class="small">구글 시트는 '링크가 있는 모든 사용자 · 뷰어'로 공유해 주세요. 한글은 .hwpx만 읽을 수 있어요. 파일은 이 기기 안에서만 읽어요.</div>
+   <div id="rp" class="rs-prev"></div><div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="rc">취소</button><button class="btn pri" type="button" id="ro">저장</button></div>`,(B,close)=>{
+    const read=()=>{const P=rosterParse($('#rst',B).value)||[],seen={},dup=new Set();P.forEach(x=>{if(seen[x.no])dup.add(x.no);seen[x.no]=1});$('#rp',B).innerHTML=`<b>${P.length}명</b>${dup.size?` <span style="color:#C9463B">번호가 겹쳐요: ${[...dup].join(', ')}</span>`:''}`;$('#ro',B).disabled=!P.length||dup.size>0;return P};
+    $('#rst',B).oninput=read;read();
+    const fill=P=>{if(!P.length){toast("명단을 찾지 못했어요. 첫 줄에 '번호'·'이름' 칸이 있는지 확인해 주세요",4000);return}$('#rst',B).value=rosterLines(P);read()};
+    $('#rsf',B).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)try{fill(await rosterFile(f))}catch(err){toast(err.message,5000)}};
+    $('#rsg',B).onclick=async e=>{const u=$('#rsu',B).value.trim(),t=e.currentTarget;if(!u){toast('구글 시트 주소를 붙여 넣어 주세요');return}t.disabled=true;try{fill(await rosterSheet(u))}catch(err){toast(err.message,4500)}t.disabled=false};
+    $('#rc',B).onclick=close;$('#ro',B).onclick=()=>{const P=read();close();put(rosterMatch(P),`명단을 ${P.length}명으로 바꿨어요.`)}})};
+ draw();return ()=>{const a=document.activeElement;if($('#modal').hidden&&!(a&&b.contains(a)&&a.matches('input')))draw()}},{t:1});
 app('settings','teach','⚙️','선생님 설정',b=>{
  const n=DB.neis;
  /* 학교 고르기 등으로 다시 그려도 아직 저장하지 않은 칸(제목·명단·비밀번호·학년·반 …)은 그대로 둠(2026-12-10 — 고르면 적던 명단이 사라지던 것) */
  b.classList.add('set-w');/* (2026-12-17 선생님: '메뉴 버튼이 너무 크다') 설정 창은 칸·단추를 작게 — CSS #win .set-w */
- const KEEP=['ti','rst','pn','gr','cl','ky','ln','la','lo','rsu','wq','sq','clsNew'];
+ const KEEP=['ti','pn','gr','cl','ky','ln','la','lo','wq','sq','clsNew'];
  const draw=()=>{const kept={},hd={};if(b.querySelector('#sv')){KEEP.forEach(k=>{const e=b.querySelector('#'+k);if(e)kept[k]=e.value});$$('[data-hd]',b).forEach(x=>hd[x.dataset.hd]=x.checked)}
-  draw0();Object.entries(kept).forEach(([k,v])=>{const e=b.querySelector('#'+k);if(e&&e.value!==v){e.value=v;if(k==='rst')e.dispatchEvent(new Event('input'))}});$$('[data-hd]',b).forEach(x=>{if(x.dataset.hd in hd)x.checked=hd[x.dataset.hd]})};
+  draw0();Object.entries(kept).forEach(([k,v])=>{const e=b.querySelector('#'+k);if(e&&e.value!==v)e.value=v});$$('[data-hd]',b).forEach(x=>{if(x.dataset.hd in hd)x.checked=hd[x.dataset.hd]})};
  /* 맨 위 안내 카드: 꼬리말에 있던 '이 기기에만 저장돼요'를 옮김(2026-12-26 선생님 요청) */
  const draw0=()=>{b.innerHTML=`
  <div class="card"><h3 style="margin:0">💾 적은 내용은 어디에 저장되나요?</h3>
@@ -1815,12 +1867,7 @@ app('settings','teach','⚙️','선생님 설정',b=>{
   <ul class="list">${DB.classes.map(c=>`<li><input class="inp cls-n" data-c="${c.id}" value="${esc(c.name)}" maxlength="20" style="width:10rem" aria-label="반 이름">${c.id===DB.cur?'<b class="small" style="margin-left:.5rem">지금 반</b>':`<button class="btn sm" type="button" data-go="${c.id}">이 반으로</button><button class="btn sm" type="button" data-del="${c.id}">지우기</button>`}</li>`).join('')}</ul>
   <div class="row"><input class="inp" id="clsNew" placeholder="새 반 이름 (여럿은 쉼표로: 3-1, 3-2, 3-3)" maxlength="200" style="flex:1;min-width:14rem"><button class="btn" id="clsAdd" type="button">＋ 반 만들기</button></div></div>
  <div class="card"><h3 style="margin:0">👥 학생 명단${manyCls()?` <span class="small">— ${esc(curCls().name)}</span>`:''}</h3>
-  <div class="small">한 줄에 한 명: <b>번호 이름</b>(0 홍길동) · <b>번호만</b>(0) · <b>이름만</b>(홍길동 — 번호는 앞 번호 다음으로). <b>숫자 하나만</b> 쓰면(예: 25) 1~25번이 되고, 비워 두면 지금 학생 수(${N()}명)로 1번부터예요. 엑셀·한글 표를 복사해 붙여 넣어도 돼요.</div>
-  <textarea class="inp" id="rst" rows="6" placeholder="예)\n25\n또는\n0 홍길동\n1 이본이\n2 김시아">${esc(rosterText())}</textarea>
-  <div class="row"><input class="inp" id="rsu" placeholder="구글 시트 주소 붙여 넣기" style="flex:1;min-width:14rem"><button class="btn" id="rsg" type="button">📄 구글 시트에서 불러오기</button><label class="btn">📁 엑셀·한글 파일<input type="file" id="rsf" accept=".xlsx,.xls,.csv,.txt,.hwpx,.hwp" hidden></label></div>
-  <div class="small">구글 시트는 공유를 '링크가 있는 모든 사용자 · 뷰어'로 해 주세요. 한글은 <b>.hwpx</b>만 읽을 수 있어요(.hwp는 한글에서 다른 이름으로 저장 → HWPX). 첫 줄에 '번호'·'이름' 칸이 있으면 그 칸을 읽어요. 불러온 명단은 위 칸에 들어가니 확인한 뒤 맨 아래 <b>저장</b>을 누르세요. 파일은 이 기기 안에서만 읽어요.</div>
-  <div id="rp" class="rs-prev"></div>
-  <div class="note">명단의 차례를 바꾸면 오늘 기록(다했어요·제출했어요)이 다른 친구에게 붙을 수 있어요. 새 학기·새 반에서 바꾸세요. ⚠️ 이 페이지 주소는 누구나 열 수 있지만, 적은 내용은 <b>이 기기의 브라우저에만</b> 저장되고 다른 기기로 보내지 않아요. 그래도 공용 기기에서는 실명 대신 번호나 별명을 권해요.</div></div>
+  <div class="row"><span>지금 <b>${N()}명</b></span><button class="btn pri" type="button" data-open="roster">학생 추가·삭제</button><span class="small">첫 화면 맨 위 '학생 명단' 단추로도 열려요.</span></div></div>
  <div class="card"><h3 style="margin:0">🔒 선생님 비밀번호</h3><div class="row"><input class="inp" id="pn" type="password" value="${esc(DB.pin)}" placeholder="비워 두면 비밀번호 없이 열려요" autocomplete="new-password"></div>
   <div class="note">아이들이 실수로 설정을 바꾸지 않게 막는 정도의 잠금이에요. 중요한 정보를 지키는 보안 장치는 아니에요.</div></div>
  <div class="card"><h3 style="margin:0">🖥️ 화면 모드</h3><div class="row">${[['auto','자동'],['tv','교실 TV · 전자칠판 (크게)'],['dev','학생 크롬북 · 태블릿 (작게)']].map(([k,t])=>`<button class="btn ${DB.mode===k?'on':''}" data-md="${k}" type="button">${t}</button>`).join('')}</div></div>
@@ -1854,13 +1901,6 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    try{const rows=await neis('schoolInfo',{SCHUL_NM:q});$('#sr',b).innerHTML=`<ul class="list">${rows.slice(0,10).map((r,i)=>`<li><span class="grow">${esc(r.SCHUL_NM)} <span class="small">${esc(r.ORG_RDNMA||'')}</span></span><button class="btn sm" data-s="${i}" type="button">고르기</button></li>`).join('')}</ul>`;
     $$('[data-s]',b).forEach(x=>x.onclick=()=>{const r=rows[x.dataset.s];Object.assign(DB.neis,{office:r.ATPT_OFCDC_SC_CODE,school:r.SD_SCHUL_CODE,schoolName:r.SCHUL_NM});DB.mealCache={};save();draw();toast('학교를 정했어요');if(DB.loc.name==='부산 동구'||DB.loc.name==='우리 동네')setWxSchool(r,draw)})}
    catch(e){$('#sr',b).textContent='찾지 못했어요: '+e.message}};
-  const rsPrev=()=>{const L=rosterParse($('#rst',b).value),P=$('#rp',b);if(!L){P.innerHTML=`<div class="small">비어 있어요 → <b>1~${N()}번</b>(${N()}명)으로 보여요.</div>`;return}
-   const seen={},dup=[];L.forEach(x=>{if(seen[x.no])dup.push(x.no);seen[x.no]=1});
-   P.innerHTML=`<div class="small">모두 <b>${L.length}명</b> ${dup.length?`<span style="color:#C9463B">· 번호가 겹쳐요: ${[...new Set(dup)].join(', ')}</span>`:''}</div><div class="row" style="gap:.3rem">${L.map(x=>`<span class="chip"><b>${x.no}</b>${x.nm?' '+esc(x.nm):''}</span>`).join('')}</div>`};
-  $('#rst',b).oninput=rsPrev;rsPrev();
-  const rsPut=L=>{if(!L.length){toast('명단을 찾지 못했어요. 첫 줄에 \'번호\'·\'이름\' 칸이 있는지 확인해 주세요',4000);return}$('#rst',b).value=rosterLines(L);rsPrev();toast(L.length+'명을 불러왔어요. 확인한 뒤 저장을 눌러 주세요',3500)};
-  $('#rsg',b).onclick=async()=>{const u=$('#rsu',b).value.trim();if(!u){toast('구글 시트 주소를 붙여 넣어 주세요');return}$('#rsg',b).disabled=true;try{rsPut(await rosterSheet(u))}catch(e){toast(e.message,4500)}$('#rsg',b).disabled=false};
-  $('#rsf',b).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{rsPut(await rosterFile(f))}catch(err){toast(err.message,5000)}};
   $$('.cls-n',b).forEach(x=>x.oninput=()=>{const c=DB.classes.find(y=>y.id===x.dataset.c);if(c){c.name=x.value.trim().slice(0,20)||c.name;save();clsChip()}});
   $$('[data-go]',b).forEach(x=>x.onclick=()=>clsGo(x.dataset.go));
   $$('[data-del]',b).forEach(x=>x.onclick=()=>{const c=DB.classes.find(y=>y.id===x.dataset.del);if(!c)return;if(!confirm(`'${c.name}' 반을 지울까요? 이 반의 명단과 기록이 모두 사라지고 되돌릴 수 없어요.`))return;DB.classes=DB.classes.filter(y=>y!==c);save();draw();clsChip()});
@@ -1871,7 +1911,7 @@ app('settings','teach','⚙️','선생님 설정',b=>{
   $('#ex',b).onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}));a.download='우리반교실-'+ymd()+'.json';a.click()};
   $('#im',b).onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(typeof o!=='object')throw 0;DB=Object.assign(JSON.parse(JSON.stringify(DEF)),o);save();toast('가져왔어요');applyMode();draw();refresh()}catch(err){toast('파일을 읽지 못했어요')}})};
   $('#rs',b).onclick=()=>{if(confirm('이 기기에 저장된 우리 반 교실 자료를 모두 지울까요? 되돌릴 수 없어요.'+(CL.on?' (구글 드라이브 연결도 끊어요. 드라이브 파일은 남아요.)':''))){cloudOff();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-  $('#sv',b).onclick=()=>{DB.title=$('#ti',b).value.trim()||'우리 반 교실';{const L=rosterParse($('#rst',b).value);if(L){DB.count=L.length;DB.names=L.every((x,i)=>x.no===i+1&&!x.nm)?'':L.map(x=>x.no+'번'+(x.nm?' '+x.nm:'')).join('\n')}else DB.names='';DB.nums=''}DB.pin=$('#pn',b).value;
+  $('#sv',b).onclick=()=>{DB.title=$('#ti',b).value.trim()||'우리 반 교실';DB.pin=$('#pn',b).value;
    $$('[data-hd]',b).forEach(x=>{if(x.checked)delete DB.hidden[x.dataset.hd];else DB.hidden[x.dataset.hd]=1});
    const la=parseFloat($('#la',b).value),lo=parseFloat($('#lo',b).value);if(isFinite(la)&&isFinite(lo)){if(la!==DB.loc.lat||lo!==DB.loc.lon)WX.t=0;DB.loc={name:$('#ln',b).value.trim()||'우리 동네',lat:la,lon:lo}}
    Object.assign(DB.neis,{grade:$('#gr',b).value.trim(),cls:$('#cl',b).value.trim(),key:$('#ky',b).value.trim()});save();toast('저장했어요');refresh();loadWx()}};draw()},{t:1});
@@ -1882,12 +1922,12 @@ const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
 /* 묶음(2026-12-02 선생님 요청: '기록' 묶음 — 다했어요·제출했어요·독서 기록·알림장, 비슷한 것끼리) */
 const LAYOUT={day:['notice','timetable','meal','weather','todo','calendar','homework','birthday'],class:['board','timer','goal','signal','noise','curtain','drill','links','qr'],
  team:['pick','groups','ladder','score','vote','dice'],rec:['done','submit','gdone','gsub','reading','thermo'],
- life:['roles','clean','seats','rules','mood','praise','ask','conflict','wash','safety'],play:['brain','quiz','twenty','wordchain','puzzle'],teach:['work','prog','settings']};
+ life:['roles','clean','seats','rules','mood','praise','ask','conflict','wash','safety'],play:['brain','quiz','twenty','wordchain','puzzle'],teach:['roster','work','prog','settings']};
 const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl',todo:'check',calendar:'calendar',homework:'file',birthday:'cake',
  board:'pencil',pick:'sparkle',timer:'timer',done:'hand',submit:'ocircle',signal:'traffic',noise:'vol',groups:'group',curtain:'eyeoff',
  score:'trophy',gdone:'hand',gsub:'ocircle',ladder:'ladder',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
  roles:'broom',rules:'scroll',seats:'rows',clean:'erase',thermo:'thermo',mood:'rainbow',praise:'mail',ask:'msg',conflict:'dove',
- brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',prog:'listnum',settings:'gear'};
+ brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',prog:'listnum',roster:'group',settings:'gear'};
 (()=>{const all=[];Object.entries(LAYOUT).forEach(([g,ids])=>ids.forEach(id=>{if(A[id]){A[id].g=g;all.push(id)}}));
  ORDER.filter(id=>!all.includes(id)).forEach(id=>all.push(id));ORDER.splice(0,ORDER.length,...all)})();
 /* 첫 화면 칸에는 짧은 이름(긴 이름은 title·창 제목에 그대로) */
@@ -1920,7 +1960,7 @@ if(window.MutationObserver)new MutationObserver(()=>{clearTimeout(deco.t);deco.t
 /* 도구 창 = 왼쪽 벽(메뉴·설정) + 오른쪽 방(결과 하나만 크게) — 2026-12-27 선생님 '최종 화면 재디자인, 메뉴 재구조화'.
    도구가 화면을 그리면(#wb가 바뀌면) 아래 표의 조각을 벽 칸(.wl)으로 옮김. 누르기는 옮겨도 그대로 됨.
    '^고르개' = 그것이 든 줄(.row·.card), 맨 앞 '/'는 벽 맨 아래(선생님이 고치는 것) */
-const WALL={notice:['/#e'],weather:['^#r','.note'],timetable:['.card:not(.bf-ask)','/^#et'],meal:['.note','/^#e'],todo:['/^#e'],calendar:['.card:has(>.mid)','/^#e'],
+const WALL={roster:['#rsAdd','.rs-many'],notice:['/#e'],weather:['^#r','.note'],timetable:['.card:not(.bf-ask)','/^#et'],meal:['.note','/^#e'],todo:['/^#e'],calendar:['.card:has(>.mid)','/^#e'],
  pick:['.pk-seg','.pk-opt','#hist','.pk-sub','.center>.small'],timer:['.tabs','^[data-s]','#tma','.small','/#tsb'],signal:['.sg-b'],noise:['^#rg','.note'],groups:['.tabs','^#go','.row:has(>.chip)','/.center>.small'],
  ladder:['.tabs','.ld-ctl'],score:['^#nm'],vote:['^#sh'],dice:['.tabs','[data-n]'],curtain:['^#all'],qr:['^#u'],links:['/^#e'],goal:['^table','/^#e'],drill:['.tabs','^[data-pk]','^#rt'],
  reading:['/^#m'],homework:['.card~.card','/^#e'],roles:['#f','/^#nx'],rules:['.tabs','/^#e'],thermo:['.note','/^#e'],seats:['^#v','.small.t-only'],clean:['/^#nx'],birthday:['.card','/#e'],
@@ -1957,7 +1997,7 @@ function renderGroups(){const el=$('#groups');if(PAGE==='work'||!el)return;if(!M
  ${MM==='all'?`<div class="rm-all">${moreTools()}</div>`:`<div class="rm-top" id="rmTop" role="tabpanel" aria-label="${M.nm}" data-r="${r}" style="--n:${Math.max(3,Math.ceil(n/r))}">${ids.map(id=>toolBtn(id,'rm-t')).join('')||'<p class="rm-no">선생님 모드에서 도구를 골라 넣어 주세요.</p>'}${MM==='class'?'<button class="rm-ed t-only" id="favEd" type="button">도구 고르기</button>':''}</div>`}`}
 /* 창 위 막대의 '다른 도구' 그림판 */
 function moreTools(){return G.map(g=>`<section class="${g.t?'t-only':''}"><h3>${g.nm}</h3><div>${ORDER.filter(id=>A[id].g===g.id).map(id=>toolBtn(id,'rm-m')).join('')}</div></section>`).join('')}
-async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;$('#title').textContent=DB.title;clsChip();
+async function renderHome(){if(PAGE==='work'){renderWorkDash();return}document.title=DB.title;{const r=$('#rsb');if(r)r.innerHTML='<span>학생 명단</span> '+N()+'명'}$('#title').textContent=DB.title;clsChip();
  $('#w-notice').textContent=DB.notice||'';
  const ni=nowInfo(),B=bells().filter(x=>x.p),wd=new Date().getDay(),m=new Date().getHours()*60+new Date().getMinutes();
  const BO=bellOk();$('#w-tt').innerHTML=((wd>=1&&wd<=5)?B.filter(x=>subj(x.p)).map(x=>`<li class="${BO&&ni.p===x.p?'cur':BO&&m>=x.e?'past':''}"><span class="p">${x.p}교시${BO?`<small class="tm">(${hm0(x.st)}~${hm0(x.et)})</small>`:''}</span><b class="sj">${esc(subj(x.p))}</b></li>`).join('')||'<li class="small">시간표가 없어요</li>':'<li class="small">주말이에요</li>');$('#w-tt').classList.toggle('tm-on',BO);{const q=$('#w-tta');if(q){q.innerHTML=BO?'':'<button class="btn sm" type="button" id="ttAsk">⏰ 우리 학교 시간 입력 (한 번만)</button>';const k=$('#ttAsk');if(k)k.onclick=()=>bellForm()}}
@@ -1999,8 +2039,10 @@ $('#wfs').onclick=()=>fsToggle();$('#fsb').onclick=()=>fsToggle();
 
 /* ===== 선생님 모드 ===== */
 function setTeacher(on){document.body.classList.toggle('teacher',on);$('#tb').textContent=on?'🔓 선생님 모드 끄기':'🔒 선생님';$('#tb').title=on?'선생님 모드 끄기':'선생님 모드 켜기';try{sessionStorage.setItem('hj-class-t',on?'1':'')}catch(e){}refresh()}
-$('#tb').onclick=()=>{if(isT()){setTeacher(false);return}if(!DB.pin){setTeacher(true);toast('선생님 모드예요. ✏️ 단추로 내용을 고칠 수 있어요',2600);return}
- askText('선생님 비밀번호',v=>{if(v===DB.pin){setTeacher(true)}else toast('비밀번호가 달라요')},{type:'password'})};
+function askTeacher(then){if(!DB.pin){setTeacher(true);then();return}askText('선생님 비밀번호',v=>{if(v===DB.pin){setTeacher(true);then()}else toast('비밀번호가 달라요')},{type:'password'})}
+$('#tb').onclick=()=>{if(isT()){setTeacher(false);return}askTeacher(()=>{if(!DB.pin)toast('선생님 모드예요. ✏️ 단추로 내용을 고칠 수 있어요',2600)})};
+/* 위 막대의 '학생 명단'(2026-12-29 선생님: 학생을 추가·삭제하는 메뉴를 찾기 힘들다): 선생님 모드가 아니어도 보이고, 누르면 선생님 모드를 켜며(비밀번호가 있으면 묻고) 바로 엶 */
+if($('#rsb'))$('#rsb').onclick=()=>{const go=()=>location.hash='roster';isT()?go():askTeacher(go)};
 function applyMode(){const h=document.documentElement;h.classList.toggle('m-tv',DB.mode==='tv');h.classList.toggle('m-dev',DB.mode==='dev')}
 
 /* ===== 시계 ===== */
