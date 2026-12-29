@@ -103,19 +103,23 @@ def gced(s):
     """함께 읽을 책(세계시민): 화면은 _build/gced-books/build.py의 block()"""
     sp = U.spec_from_file_location('hj_gcedbooks', ROOT / '_build/gced-books/build.py'); m = U.module_from_spec(sp); sp.loader.exec_module(m); css, b, js = m.block()
     return page('../../', '#17697A', css + '<div class="gk">' + head('함께 읽을 책', '세계시민교육', '../global/index.html') + b + '</div>', js)
-ST = [('fraction', 'frac', '전체를 똑같이 나눈 조각에서 시작해요', {'3-1': '분수와 단위분수, 크기 비교', '3-2': '진분수, 가분수, 대분수', '4-2': '분수의 덧셈과 뺄셈'}),
-      ('multiply', 'times', '묶어 세기에서 시작해요', {'2-1': '묶어 세기와 몇의 몇 배', '2-2': '곱셈구구', '3-1': '(두 자리 수) × (한 자리 수)', '3-2': '(세 자리 수) × (한 자리 수), (두 자리 수) × (두 자리 수)', '4-1': '(세 자리 수) × (두 자리 수)'}),
-      ('divide', 'share', '똑같이 나누어 담기에서 시작해요', {'3-1': '똑같이 나누기, 곱셈과의 관계', '3-2': '나머지가 있는 나눗셈, (세 자리 수) ÷ (한 자리 수)', '4-1': '두 자리 수로 나누기'})]
+ST = [('grade3/math/fraction', 'frac', '전체를 똑같이 나눈 조각에서 시작해요', {'3-1': '분수와 단위분수, 크기 비교', '3-2': '진분수, 가분수, 대분수', '4-2': '분수의 덧셈과 뺄셈'}),
+      ('grade3/math/multiply', 'times', '묶어 세기에서 시작해요', {'2-1': '묶어 세기와 몇의 몇 배', '2-2': '곱셈구구', '3-1': '(두 자리 수) × (한 자리 수)', '3-2': '(세 자리 수) × (한 자리 수), (두 자리 수) × (두 자리 수)', '4-1': '(세 자리 수) × (두 자리 수)'}),
+      ('grade3/math/divide', 'share', '똑같이 나누어 담기에서 시작해요', {'3-1': '똑같이 나누기, 곱셈과의 관계', '3-2': '나머지가 있는 나눗셈, (세 자리 수) ÷ (한 자리 수)', '4-1': '두 자리 수로 나누기'}),
+      ('grade4/math/decimal', 'dec', '1을 똑같이 열로 나눈 하나에서 시작해요', {'3-1': '소수 한 자리 수와 크기 비교', '4-2': '소수 두 자리 수와 세 자리 수, 소수의 덧셈과 뺄셈'}),
+      ('grade5/math/reduce', 'same', '약수와 배수에서 시작해요', {'u2': '약수와 배수, 최대공약수와 최소공배수', 'u4': '약분과 통분, 분수의 크기 비교'}),
+      ('grade4/math/time', 'clock', '시계의 긴바늘과 짧은바늘에서 시작해요', {'1-2': '몇 시, 몇 시 30분', '2-2': '몇 시 몇 분, 걸린 시간, 달력', '3-1': '초 단위, 시간의 덧셈과 뺄셈'})]
+SQ = {'u2': '5학년 1학기 2단원', 'u4': '5학년 1학기 4단원'}   # 학기가 아니라 단원으로 나눈 묶음(약분과 통분)의 이름
 def lcss(): return '<style id="lf-css">' + (HERE / 'leaf.css').read_text(encoding='utf-8') + '</style>'
 def steps(s):
-    """차근차근 시리즈(common/steps): 셋을 나란히, 학기마다 배우는 것과 차시 수(차시 수는 scenes.json에서 셈). 새 학기가 생기면 ST에 한마디"""
+    """차근차근 시리즈(common/steps): 여섯 묶음을 세 칸씩 두 줄로, 학기마다 배우는 것과 차시 수(차시 수는 scenes.json에서 셈). 새 학기가 생기면 ST에 한마디"""
     import json
     C = cards(s); b = ''
     for k, im, d, Q in ST:
-        u = f'../../grade3/math/{k}/index.html'; n = {}
-        for x in json.loads((ROOT / f'grade3/math/{k}/scenes.json').read_text(encoding='utf-8')): q = x.rsplit('-', 1)[0]; n[q] = n.get(q, 0) + 1
+        u = f'../../{k}/index.html'; n = {}
+        for x in json.loads((ROOT / f'{k}/scenes.json').read_text(encoding='utf-8')): q = x.rsplit('-', 1)[0]; n[q] = n.get(q, 0) + 1
         assert set(n) == set(Q) and u in C, (k, sorted(n), sorted(Q))
-        li = ''.join(f'<li><a href="{u}#{q}"><b>{q[0]}학년 {q[2]}학기</b><span>{re.sub(r"\(.*?\)( [×÷] \(.*?\))?", lambda m: m[0].replace(" ", chr(160)), t)}</span><i>{n[q]}차시</i></a></li>' for q, t in Q.items())
+        li = ''.join(f'<li><a href="{u}#{q}"><b>{SQ.get(q) or f"{q[0]}학년 {q[2]}학기"}</b><span>{re.sub(r"\(.*?\)( [×÷] \(.*?\))?", lambda m: m[0].replace(" ", chr(160)), t)}</span><i>{n[q]}차시</i></a></li>' for q, t in Q.items())
         b += f'<section><a class="st-h" href="{u}"><img src="../../img/home/p-{im}.webp" width="600" height="440" alt=""><h3>{C[u][0]}</h3><small>{d}</small></a><ol>{li}</ol></section>'
     return page('../../', '#9A520C', lcss() + head('차근차근 시리즈', '기초 학습', '../index.html') + f'<p class="lf-n">선생님과 친구의 목소리를 들으며 그림으로 익혀요. 알아보기, 함께 해요, 혼자 해요 차례로 나아가요.</p><div class="st">{b}</div>')
 def leaf(rel, s):
