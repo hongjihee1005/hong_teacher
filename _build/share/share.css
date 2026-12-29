@@ -1,0 +1,24 @@
+/* 학생 화면 만들기: 오른쪽이 곧 학생 화면. 메뉴를 누르면 켜지고 꺼짐 */
+.sh-q{font-size:17px;margin:18px 0 4px}
+.sh-gr{display:flex;align-items:center;margin-left:-8px}.sh-gr button{font:inherit;font-size:24px;font-weight:700;color:#5B6476;background:none;border:0;border-bottom:4px solid transparent;min-width:38px;min-height:48px;padding:0 6px;cursor:pointer}.sh-gr button[aria-pressed=true]{color:var(--ink1);border-color:var(--ink1);font-weight:800}.sh-gr span{margin-left:6px;color:#4B5465}
+.sh-my ul{list-style:none;margin:0;padding:0}.sh-my li{display:grid;grid-template-columns:1fr auto auto;align-items:center;border-top:1px solid rgba(20,26,38,.14)}.sh-my button{font:inherit;font-size:16px;color:#141A26;background:none;border:0;min-height:46px;padding:4px 6px;cursor:pointer;text-align:left}.sh-my button:first-child{padding-left:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh-my small{color:#4B5465;font-weight:500;margin-left:6px;font-size:14px}.sh-my button+button{color:#2B4A7C}
+.sh-d{display:flex;flex-direction:column;min-height:calc(100vh - 58px);color:#141A26}
+.sh-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:clamp(16px,1.8vw,30px) clamp(18px,2.4vw,44px) 0}.sh-how{margin:0;font-size:clamp(20px,1.7vw,26px);font-weight:750;letter-spacing:-.02em}
+.sh-fast{display:flex;flex-wrap:wrap;margin-right:-10px}.sh-fast button,.sh-g h3 button{font:inherit;font-size:16px;font-weight:650;color:#2B4A7C;background:none;border:0;min-height:44px;padding:0 10px;cursor:pointer}.sh-fast button:hover,.sh-g h3 button:hover,.sh-my button:hover{text-decoration:underline;text-underline-offset:4px}
+.sh-pg{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:26px clamp(18px,2vw,38px);align-content:start;margin:14px clamp(18px,2.4vw,44px) 24px;padding:clamp(18px,2vw,34px);background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(30,60,45,.12)}
+.sh-g h3{display:flex;align-items:center;gap:10px;margin:0;padding:0 0 8px;border-bottom:2px solid #1B2434;font-size:21px;font-weight:800;color:#1B2434}.sh-g h3 img{height:44px;width:auto}.sh-g h3 button{margin-left:auto;margin-right:-8px;font-size:15px}
+.sh-g ul{list-style:none;margin:4px 0 0;padding:0}.sh-r{display:flex;align-items:center}
+.sh-g label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:40px;padding:2px 0;font-size:17px;line-height:1.3;color:#5B6476;cursor:pointer;word-break:keep-all}
+.sh-g input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #9AA4B2;border-radius:5px;background:#fff;cursor:pointer}
+.sh-g input:checked{background:var(--ink1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.500 12.500 4.500 4.500 8.500-9.500'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--ink1)}
+.sh-g input:indeterminate{border-color:var(--ink1);background:linear-gradient(var(--ink1),var(--ink1)) center/12px 3px no-repeat #fff}
+.sh-g input:focus-visible{outline:3px solid #2B4A7C;outline-offset:2px}.sh-g label:has(input:checked),.sh-g label:has(input:indeterminate){color:#141A26;font-weight:700}
+.sh-un{font:inherit;font-size:15px;color:#4B5465;background:none;border:0;min-height:40px;padding:0 4px;cursor:pointer;white-space:nowrap}.sh-un::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;margin-left:6px;transform:translateY(-3px) rotate(45deg)}.sh-un[aria-expanded=true]::after{transform:translateY(0) rotate(225deg)}
+.sh-g ul ul{margin:0 0 8px 11px;padding-left:20px;border-left:2px solid #DDE3EA}.sh-g ul ul label{font-size:16px}
+.sh-out{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px clamp(18px,2.4vw,44px);background:#fff;border-top:1px solid #D5DBE3}
+.sh-n{margin:0;font-size:18px;font-weight:750}.sh-u{flex:1 1 160px;min-width:0;margin:0;font-size:15px;color:#4B5465;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}.sh-u b{font-size:19px;color:#141A26}.sh-u.bad{color:#B02A1B;white-space:normal!important}
+.sh-act{display:flex;flex-wrap:wrap;gap:4px}.sh-act .lt-btn{display:inline-flex;align-items:center;text-decoration:none}.sh-act [aria-disabled=true]{opacity:.45;pointer-events:none}
+@media(max-width:900px){.sh-d{min-height:0}.sh-pg{padding:18px;margin-left:12px;margin-right:12px}.sh-out{gap:4px 12px;padding:8px 14px}.sh-u:not(.on){display:none}}
+@media(max-width:560px){.sh-act .lt-btn{padding-left:9px!important;padding-right:9px!important;font-size:15px!important}}
+@media print{.sh-out,.sh-d{display:none}}
+#hj-call{display:none!important}   /* 이 쪽은 선생님만 쓰므로 학생 부르기 단추는 뺌 */
