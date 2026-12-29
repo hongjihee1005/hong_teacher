@@ -34,11 +34,11 @@ BODY = """<section id="sdPick"><div class="sp-hd"><div><h1>{G}학년 틀린 그�
 <div id="sdSheet" aria-hidden="true"></div>"""
 
 NODE = re.compile(r"^if \(typeof module !== 'undefined'\).*$", re.M)
-SCENES = [(0, 'scene_spring.js', 'SDSPRING')]   # (장면 번호, 파일, 함수) — 이야기 장면
+SCENES = [(0, 'scene_spring.js', 'SDSPRING')]   # (장면 번호, 파일, 함수) — 캔바 그림 장면(그림은 break/spot/art/, 만드는 법은 art_spring.py)
 
 def gen():
-    js = kit.rd(HERE / 'spot.js') + kit.rd(HERE / 'people.js') + ''.join(kit.rd(HERE / f) for _, f, _ in SCENES)
-    return NODE.sub('', js) + '\nvar SDP = SDPEOPLE(SD.tool);' + ''.join(f'SD.scene({i}, {fn}(SD.tool, SDP));' for i, _, fn in SCENES)
+    js = kit.rd(HERE / 'spot.js') + kit.rd(HERE / 'art_scene.js') + ''.join(kit.rd(HERE / f) for _, f, _ in SCENES) + kit.rd(HERE / 'art_spring.js')
+    return NODE.sub('', js) + '\n' + ''.join(f'SD.scene({i}, {fn}(SD.tool, SDSCENE, {{ A: SDART, C: SDCOL }}));' for i, _, fn in SCENES)
 
 def build(g):
     return kit.page(ROOT / 'break' / 'spot' / f'g{g}.html', room='spot', grade=g, title=f'{g}학년 틀린 그림 찾기', desc=f'{g}학년 쉬는 시간 틀린 그림 찾기 90개(쉬움·보통·도전)',

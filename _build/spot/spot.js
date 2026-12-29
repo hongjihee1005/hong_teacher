@@ -435,7 +435,7 @@ var SD = (function () {
         D.push(d); used[d.g] = 1; fam[k] = (fam[k] || 0) + 1; Object.assign(Rt, d.set);
       });
     });
-    D = D.map(function (d) { return { kind: d.k, n: d.n, k: d.g, set: d.set, idx: -1, at: d.at.map(function (a) { return [s.mir ? 400 - a[0] : a[0], a[1], Math.max(6, a[2]), Math.max(6, a[3])] }) } });
+    D = D.map(function (d) { return { kind: d.k, n: s.mir ? d.n.replace(/왼쪽|오른쪽/, function (w) { return w === '왼쪽' ? '오른쪽' : '왼쪽' }) : d.n, k: d.g, set: d.set, idx: -1, at: d.at.map(function (a) { return [s.mir ? 400 - a[0] : a[0], a[1], Math.max(6, a[2]), Math.max(6, a[3])] }) } });
     D.forEach(function (d) { d.r = Math.max(d.at[0][2], d.at[0][3]) });
     return { s: s, th: THEMES[s.th], scene: S, st: st, SR: Rt, L: [], R: [], D: D };
   }
@@ -520,12 +520,12 @@ var SD = (function () {
   }
   /* 목록의 작은 그림: 그림 파일처럼 한 장으로(화면에 조각을 늘어놓지 않아 느린 컴퓨터에서도 가볍게) */
   function uri(h) { return 'data:image/svg+xml,' + h.replace(/%/g, '%25').replace(/#/g, '%23').replace(/"/g, "'").replace(/</g, '%3C').replace(/>/g, '%3E') }
-  function thumb(m) { m.lite = 1; var h = svg(m, 0); m.lite = 0; return uri(h) }
+  function thumb(m) { if (m.scene && m.scene.art) return svg(m, 0); m.lite = 1; var h = svg(m, 0); m.lite = 0; return '<img alt="" decoding="async" src="' + uri(h) + '">' }
   /* 놀이판: 이야기 장면은 그림 파일 한 장을 깔고, 누르기와 동그라미만 얇은 판으로 얹음(동그라미를 칠 때 그림을 다시 그리지 않음) */
-  function pic(m, side) { return m.scene ? '<div class="sd-im"><img alt="' + (side ? '오른쪽' : '왼쪽') + ' 그림" src="' + uri(svg(m, side)) + '"><svg class="sd-svg" data-side="' + side + '" viewBox="0 0 400 300"><rect width="400" height="300" fill="none" pointer-events="all"/><g class="sd-marks" pointer-events="none"></g></svg></div>' : svg(m, side) }
+  function pic(m, side) { return m.scene && m.scene.art ? '<div class="sd-art">' + svg(m, side) + '</div>' : m.scene ? '<div class="sd-im"><img alt="' + (side ? '오른쪽' : '왼쪽') + ' 그림" src="' + uri(svg(m, side)) + '"><svg class="sd-svg" data-side="' + side + '" viewBox="0 0 400 300"><rect width="400" height="300" fill="none" pointer-events="all"/><g class="sd-marks" pointer-events="none"></g></svg></div>' : svg(m, side) }
   /* 누른 곳: 물건 크기 안(조금 넉넉하게) → 가장 가까운 것 */
   function hit(m, x, y) { var best = -1, bd = 1; m.D.forEach(function (d, i) { d.at.forEach(function (q) { var t = Math.max(Math.abs(q[0] - x) / (q[2] + 9), Math.abs(q[1] - y) / (q[3] + 9)); if (t < bd) { bd = t; best = i } }) }); return best }
   function title(s) { return THEMES[s.th].name }
   return { tool: tool, scene: function (i, S) { SCN[i] = S }, specs: specs, make: make, svg: svg, pic: pic, thumb: thumb, draw: draw, hit: hit, title: title, objSvg: objSvg, KIND: KIND, OBJ: O, THEMES: THEMES };
 })();
-if (typeof module !== 'undefined') { module.exports = SD; SD.scene(0, require('./scene_spring.js')(SD.tool, require('./people.js')(SD.tool))); }
+if (typeof module !== 'undefined') { module.exports = SD; SD.scene(0, require('./scene_spring.js')(SD.tool, require('./art_scene.js'), require('./art_spring.js'))); }

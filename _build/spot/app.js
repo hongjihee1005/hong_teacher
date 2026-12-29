@@ -14,7 +14,7 @@
       h += '<button type="button" class="sp-q' + (d ? ' done' : '') + '" data-q="' + i + '"><span class="sp-th" data-t="' + i + '"></span><span class="sp-cap"><b>' + (i + 1) + '</b><span>' + SD.title(S[i]) + '</span><small>' + (d ? '{i:check}' + fmt(d.t) : S[i].n + '곳') + '</small></span></button>';
     }
     $('sdList').innerHTML = h;
-    BK.lazy(document.querySelectorAll('.sp-th'), function (t) { t.innerHTML = '<img alt="" decoding="async" src="' + SD.thumb(SD.make(S[+t.dataset.t])) + '">' });
+    BK.lazy(document.querySelectorAll('.sp-th'), function (t) { t.innerHTML = SD.thumb(SD.make(S[+t.dataset.t])) });
   }
   var q = -1, m, found, miss, t0, tick, fin, ans = false;
   function name(d) { return d.n || SD.OBJ[d.k][0] }
@@ -71,7 +71,8 @@
   }
   $('sdPrint').onclick = function () {
     $('sdSheet').innerHTML = '<p><b>' + G + '학년 틀린 그림 찾기 ' + (q + 1) + '번</b> &nbsp; 이름: ____________</p><p>' + $('sdAsk').textContent + '</p>' + SD.svg(m, 0) + SD.svg(m, 1);
-    setTimeout(function () { window.print() }, 50);
+    var im = [].slice.call(document.querySelectorAll('#sdSheet image')).map(function (e) { return new Promise(function (ok) { var i = new Image(); i.onload = i.onerror = ok; i.src = e.getAttribute('href') }) });
+    Promise.all(im).then(function () { setTimeout(function () { window.print() }, 80) });   /* 그림이 다 온 뒤에 인쇄 */
   };
   $('sdNext').onclick = $('bkNext').onclick = function () { if (q < S.length - 1) open(q + 1) };
   $('bkPrev').onclick = function () { if (q > 0) open(q - 1) };
