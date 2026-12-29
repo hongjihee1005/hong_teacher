@@ -163,7 +163,10 @@ button{font:inherit;cursor:pointer}
 .board.tight{gap:3cqi}
 .board.tight .multi{gap:1.4cqi;flex:0 1 auto;max-width:46%}
 .board.tight .frac{font-size:7.6cqi}.board.tight .sign{font-size:6.4cqi;width:5cqi}
-/* 막대가 세 줄일 때 */
+/* 막대가 세 줄 넘게 쌓일 때 판 밖으로 나가지 않게 */
+.board>.multi.bars.b3{width:40%}
+.board>.multi.bars.b4,.board>.multi.bars.b5{gap:.7cqi}.board>.multi.bars.b4 svg.shape,.board>.multi.bars.b5 svg.shape{height:5.4cqi!important}
+/* 식 위에 막대가 세 줄일 때 */
 .eqpic .multi.bars.b3{gap:.6cqi}.eqpic .multi.bars.b3 svg.shape{height:4.6cqi!important;width:30cqi}
 
 .ctl em{display:none;font-style:normal}
@@ -331,6 +334,7 @@ function renderScene(){
  if(typeof sc.bad==='string')h+=`<div class="side" id="note2" style="opacity:0;transition:.4s"><span class="bad">${sc.bad}</span></div>`;
  if(note)h+=`<div class="side">${noteH}</div>`;
  b.innerHTML=h;
+ b.querySelectorAll('.b4 svg,.b5 svg').forEach(e=>e.setAttribute('preserveAspectRatio','none'));
  if(sc.fracOn)requestAnimationFrame(()=>{const f=$('frac');if(f)f.classList.add('on')});
 }
 function reveal(){document.querySelectorAll('.pf').forEach(e=>{e.style.transition='fill .35s '+e.style.getPropertyValue('--d');e.setAttribute('fill',FILL)});document.querySelectorAll('.p2').forEach(e=>{e.style.transition='fill .4s';e.setAttribute('fill','#7ccfa5')});document.querySelectorAll('.rm2').forEach(e=>{e.style.transition='fill .4s';e.setAttribute('fill','#fbe1da')});const ea=$('eqa');if(ea)ea.classList.add('on');document.querySelectorAll('.rs').forEach(e=>{e.style.transition='fill .4s';e.setAttribute('fill',REST)});['frac','frac2','frac3'].forEach(i=>{const e=$(i);if(e)e.classList.add('on')});const p=$('parts');if(p)p.style.opacity=1;['note','ord'].forEach(i=>{const e=$(i);if(e)e.classList.add('on')});const n2=$('note2');if(n2)n2.style.opacity=1;const sg=$('sign');if(sg){sg.textContent=sg.dataset.s;sg.classList.add('on')}}
