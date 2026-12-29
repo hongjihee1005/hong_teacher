@@ -19,7 +19,7 @@ W, H = 1456, 1088
 U = H / 300; X0 = (W - 400 * U) / 2   # 장면 한 칸에 점 몇 개, 왼쪽에서 잘리는 만큼
 
 COL = {'red': (222, 74, 58), 'orange': (240, 150, 62), 'yellow': (246, 212, 92), 'green': (92, 158, 96), 'mint': (150, 212, 196), 'sky': (150, 194, 226),
-       'blue': (66, 116, 178), 'navy': (52, 66, 112), 'purple': (150, 118, 194), 'pink': (244, 160, 180), 'brick': (188, 84, 66), 'brown': (140, 96, 66), 'beige': (226, 200, 164),
+       'blue': (66, 116, 178), 'navy': (52, 66, 112), 'purple': (150, 118, 194), 'pink': (244, 160, 180), 'brick': (188, 84, 66), 'cream': (238, 224, 198), 'brown': (140, 96, 66), 'beige': (226, 200, 164),
        'grey': (150, 148, 146), 'white': (246, 241, 232), 'char': (84, 84, 92)}
 TOP = ['red', 'orange', 'yellow', 'green', 'mint', 'sky', 'blue', 'purple', 'pink', 'white', 'navy']
 BOT = ['navy', 'beige', 'green', 'brown', 'grey', 'blue', 'red', 'yellow', 'pink']
@@ -65,12 +65,12 @@ DYE = {
   'top4': ([[(1046, 666), (1066, 672), (1079, 622), (1150, 612), (1192, 640), (1208, 792), (1108, 792), (1068, 746), (1066, 720), (1046, 696)]], ((18, 53), (48, 120), (18, 80)), TOP),
   'bot4': ([[(1026, 730), (1080, 728), (1092, 746), (1202, 764), (1202, 806), (1178, 826), (1138, 834), (1126, 816), (1144, 806), (1080, 792)]], ((70, 105), (9, 31), (34, 83), (58, 75)), BOT),
   'box': ([[(478, 818), (532, 788), (648, 802), (648, 838), (596, 878), (480, 858)]], ((18, 53), (44, 120), (15, 80)), ['green', 'blue', 'brown', 'navy', 'yellow']),
-  'bask': ([[(874, 822), (934, 800), (956, 770), (1002, 769), (1016, 812), (1068, 828), (1062, 908), (985, 936), (883, 908)]], ((40, 92), (15, 99), (10, 95)), ['white', 'char', 'brick']),
+  'bask': ([[(874, 822), (934, 800), (956, 770), (1002, 769), (1016, 812), (1068, 828), (1062, 908), (985, 936), (883, 908)]], ((40, 92), (15, 99), (10, 95)), ['cream', 'char', 'brick']),
  },
  'dog': {'scarf': ([[(222, 846), (252, 844), (262, 856), (300, 870), (340, 858), (340, 882), (328, 914), (290, 892), (256, 870), (228, 874)]], (R_, (36, 120), (12, 80)), ['blue', 'green', 'yellow', 'purple'])},
  'house': {'roof': ([box(372, 220, 462, 266)], ((18, 48), (32, 120), (12, 80)), ['blue', 'green', 'yellow', 'purple'])},
  'kite': {'top': ([[(1034, 40), (1086, 44), (1056, 71)]], (R_, (20, 120), (30, 90)), ['yellow', 'green', 'navy', 'purple']), 'low': ([[(1054, 74), (1014, 113), (1078, 104)]], ((270, 345), (8, 90), (25, 80)), ['yellow', 'green', 'red', 'orange'])},
- 'shoeY': {'body': ([box(728, 928, 888, 1070)], (Y_, (32, 120), (25, 95)), ['blue', 'green', 'pink', 'navy', 'purple'])},
+ 'shoeY': {'body': ([box(728, 928, 888, 1070)], (Y_, (32, 120), (25, 95)), ['green', 'pink', 'purple', 'orange'])},
  'shoeR': {'body': ([box(886, 936, 1048, 1080)], ((15, 62), (30, 120), (12, 80)), ['blue', 'green', 'pink', 'navy', 'yellow'])},
  'bag': {'body': ([box(1095, 825, 1300, 1070)], ((215, 290), (9, 99), (8, 85)), ['green', 'purple', 'pink', 'navy'])},
  'ball': {'mid': ([[(1354, 936), (1380, 936), (1404, 962), (1414, 1010), (1396, 1080), (1330, 1082), (1318, 1010)]], ((62, 100), (40, 120), (40, 95)), ['blue', 'green', 'purple', 'pink'])},
@@ -159,7 +159,7 @@ def blades(n, im, E, pts, seed=1, h=(4, 11)):
     for x, y in pts:
         g = np.median(E[int(min(y + 2, H - 9)):int(min(y + 12, H)), int(max(x - 6, 0)):int(min(x + 6, W))].reshape(-1, 3), 0); hh = r.uniform(*h); lean = r.uniform(-5.4, 5.4); v = r.uniform(-1, 1)
         a, b = curve([(x - .9, y + 3), (x - .7 + lean * .3, y - hh * .5), (x + lean, y - hh)], 5), curve([(x + .9, y + 3), (x + .7 + lean * .3, y - hh * .5), (x + lean, y - hh)], 5)
-        m = aa([a + b[::-1]], .35) * .95; BLADE[n] = np.maximum(BLADE.get(n, 0), m); im[:] = over(im, m, (g * (.88 + .12 * v)).clip(0, 255))
+        m = aa([a + b[::-1]], .35) * .95; BLADE[n] = np.maximum(BLADE.get(n, 0), m); m = m * np.clip((y + 2 + v * 1.5 - np.arange(H)) / 7, 0, 1)[:, None] if h[1] > 11 else m; im[:] = over(im, m, (g * (.88 + .12 * v)).clip(0, 255))
 def foot(A, step, seed):   # 물건 아래 가장자리를 따라 점
     r = np.random.default_rng(seed); o = []
     xs = np.where(A.any(0))[0]
@@ -186,7 +186,7 @@ def flower(P, Lb, ps, kind, stem, leaf=None):
     ok = {'red': (h < 58) & (c > 22), 'yel': (h < 88) & (c > 40), 'wh': ((Lb[..., 0] > 66) & (c < 36)) | ((h < 88) & (c > 40) & (Lb[..., 0] > 60))}[kind] & q
     ok = big(nd.binary_opening(nd.binary_closing(ok, iterations=2)), 60, .3); ok = nd.binary_fill_holes(ok); ok = nd.binary_dilation(ok) & q
     a = np.clip((cv2.GaussianBlur(ok.astype(np.float32), (0, 0), .8) - .3) / .6, 0, 1); a = np.maximum(a, aa([stem], .6)); a = np.maximum(a, aa([leaf], 5)) if leaf else a; return np.dstack([P.astype(np.float32), a * 255]), ok | fillp([stem])
-def mask(im, ps, rule, al=None, minus=None, cloth=False, spill=False):
+def mask(im, ps, rule, al=None, minus=None, cloth=False, spill=False, near=None):
     (h0, h1), (c0, c1), (l0, l1), *dk = rule; LB = bgr2lab(im); c = np.hypot(LB[..., 1], LB[..., 2]); h = np.degrees(np.arctan2(LB[..., 2], LB[..., 1])) % 360; q = fillp(ps)
     if al is not None: q &= al > 100
     ho = (h >= h0) | ((h >= dk[0][0]) & (LB[..., 0] < dk[0][1])) if dk else h >= h0   # dk: 그늘진 곳은 빛깔 각도를 조금 더 받아 줌
@@ -203,16 +203,17 @@ def mask(im, ps, rule, al=None, minus=None, cloth=False, spill=False):
     M = cv2.GaussianBlur(M.astype(np.float32), (0, 0), 1.3 if cloth else .7) > .5
     if spill < 0: M |= nd.binary_dilation(M, iterations=2) & q3
     elif spill: M |= nd.binary_dilation(M, iterations=2) & q3 & (h >= h0) & (h <= h1) & (c > c0 * spill)   # 선 바깥에 남은 본디 색
-    if minus: M &= ~fillp(minus)
+    if near is not None: M |= nd.binary_dilation(near > .1, iterations=3) & nd.binary_dilation(M, iterations=6) & q & (LB[..., 2] < 4 if h0 > 180 else (h >= h0) & (h <= h1) & (c > c0 * .6))   # 풀잎 사이에 남은 본디 색
+    if minus: M &= ~(fillp(minus) & (c > 14))
     return cv2.GaussianBlur(M.astype(np.float32), (0, 0), .95), med, [int(v) for v in np.median(im[core][:, 2::-1], 0)]
-def dye(im, base, rgb, weave=0):
+def dye(im, base, rgb, weave=0, th=.2):
     """주름과 그늘은 그대로 두고 빛깔만 바꿈"""
     LB = bgr2lab(im); t = bgr2lab(np.array([[rgb[::-1]]], np.float32))[0, 0]; dL = LB[..., 0] - base[0]
     if weave: dL = dL + weave * (LB[..., 0] - cv2.GaussianBlur(LB[..., 0], (0, 0), 3.4)) - 3   # 바구니 결을 또렷이
     r = np.clip(1 + dL / base[0] if weave else LB[..., 0] / base[0], 0, 1); rs = np.clip(cv2.GaussianBlur(LB[..., 0], (0, 0), .8) / base[0], 0, 1); N = np.empty_like(LB)
     N[..., 0] = np.where(dL > 0, t[0] + dL * np.clip((99 - t[0]) / max(99 - base[0], 1), .3, 1), np.minimum(t[0] * r, t[0] + dL) if t[0] > base[0] else t[0] * r ** 1.5)
     s = np.clip(1 + dL * .006, .55, 1.1); N[..., 1] = t[1] * s + (LB[..., 1] - base[1]) * .12; N[..., 2] = t[2] * s + (LB[..., 2] - base[2]) * .12
-    w = np.clip((1 - rs - .2) / .26, 0, 1); N[..., 1:] = N[..., 1:] * (1 - .6 * w[..., None]) + LB[..., 1:] * .6 * w[..., None]; N[..., 0] = np.minimum(N[..., 0], t[0] * (1 - .42 * w))   # 테두리 선은 본디 밤색에 가깝게, 옷보다는 늘 어둡게
+    w = np.clip((1 - rs - th) / .26, 0, 1); br = np.array([8, 11], np.float32); N[..., 1:] = N[..., 1:] * (1 - .6 * w[..., None]) + br * .6 * w[..., None]; N[..., 0] = np.minimum(N[..., 0], t[0] * (1 - .42 * w))   # 테두리 선은 본디 밤색에 가깝게, 옷보다는 늘 어둡게
     return (cv2.cvtColor(N, cv2.COLOR_LAB2BGR) * 255).clip(0, 255)
 def crop(q): ys, xs = np.where(q > 6); return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
 def unit(b): return [round((b[0] - X0) / U, 2), round(b[1] / U, 2), round((b[2] - b[0]) / U, 2), round((b[3] - b[1]) / U, 2)]
@@ -289,9 +290,10 @@ def main():
         im, A = (B.astype(np.float32), None) if n == 'base' else obj[n]; b = (0, 0, W, H) if n == 'base' else crop(im[..., 3]); e = {'b': unit(b), 'o': unit(b if A is None else crop(A * 255)), 'c': {}, 'v': {}}
         save(n, im[b[1]:b[3], b[0]:b[2]], 84 if n == 'base' else 88)
         for key, (ps, rule, names, *mn) in DYE.get(n, {}).items():
-            mk, base, org = mask(im, ps, rule, None if A is None else im[..., 3], mn[0] if mn else None, key[:3] in ('top', 'bot') and n == 'base', (n, key) in SPILL and .5 or SPILL2.get((n, key), 0)); lo = bgr2lab(np.array([[org[::-1]]], np.float32))[0, 0]; al = mk * (255 if A is None else im[..., 3]) * (1 - BLADE.get(n, 0)); z = crop(al)
+            mk, base, org = mask(im, ps, rule, None if A is None else im[..., 3], mn[0] if mn else None, key[:3] in ('top', 'bot') and n == 'base', (n, key) in SPILL and .5 or SPILL2.get((n, key), 0), BLADE.get(n)); lo = bgr2lab(np.array([[org[::-1]]], np.float32))[0, 0]; al = mk * (255 if A is None else im[..., 3]) * (1 - BLADE.get(n, 0)); z = crop(al)
             nm = [c for c in names if np.linalg.norm(bgr2lab(np.array([[COL[c][::-1]]], np.float32))[0, 0] - lo) > 24]
-            for c in nm: save(f'{n}_{key}_{c}', np.dstack([dye(im, base, COL[c], .55 if key == 'bask' else 0), al])[z[1]:z[3], z[0]:z[2]])
+            side = aa([[(884, 846), (975, 879), (1062, 846), (1062, 910), (985, 940), (880, 912)]], 1.2)[..., None] if key == 'bask' else 0   # 뚜껑보다 옆면을 한 톤 어둡게
+            for c in nm: save(f'{n}_{key}_{c}', np.dstack([(1 - .11 * side) * dye(im, base, COL[c], .55 if key == 'bask' else 0, .42 if n == 'bag' else .2), al])[z[1]:z[3], z[0]:z[2]])
             e['c'][key] = {'b': unit(z), 'n': nm, 'o': org}
         for v, p in FILL.get(n, []):
             m = fillp([p]); s = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1)[..., None]; src = cv2.inpaint(im[..., :3].clip(0, 255).astype(np.uint8), m.astype(np.uint8), 5, cv2.INPAINT_TELEA); z = crop(s[..., 0] * 255)
