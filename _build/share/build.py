@@ -108,7 +108,7 @@ if __name__ == '__main__':
     J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     site = {d: n for n in SP.LIVE for d in SP.SITES[n]}
     ink = {g: HM.TINT[g][1] for g in HM.TINT}
-    T = rd(ROOT / '_build/linktools/page.html'); intro = '학년을 고르고, 학생에게 보일 메뉴만 눌러 켜요. 그 메뉴만 나오는 주소가 만들어져요.'
+    T = rd(ROOT / '_build/linktools/page.html'); intro = '교과서와 홍지희 선생님 버전은 늘 보여요. 더 보일 메뉴를 눌러 켜고 주소를 보내세요.'
     rep = {'{TINT}': '#E9F1EA', '{IMG}': 'share', '{TITLE}': '학생 화면 만들기', '{INTRO}': intro, '{DESC}': intro, '{BODY}': rd(HERE / 'body.html'),
            '{CSS}': rd(ROOT / '_build/linktools/page.css') + rd(HERE / 'share.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '학생에게 보낼 화면을 만드는 교실 도구입니다.') + rd(OG / 'home.html').replace('{HOME}', '../index.html')}

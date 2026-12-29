@@ -688,7 +688,11 @@ html body #win>.wbar .btn{border-radius:10px}
 #win .rs-x:hover{background:#B23A3014}
 #win .rs-un{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 16px;padding:10px 16px;border-radius:10px;background:#FFF1CC;color:#2B2018;font-weight:600}
 #win.side .wbody #rsAdd.card .row+.row{margin-top:10px!important}@media (max-width:600px){.rm-bar #tb{margin-left:auto}}
-#win .rs-h{margin:0 0 8px}#win .rs-tip{margin:18px 0 0}
+#win .rs-h{margin:0 0 4px}#win .rs-ab{margin:0 0 12px;font-weight:700}#win .rs-ab span{margin-left:.4em;font-weight:500}
+#win .rs-a{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--soft);font-weight:600;font-size:.9em;font-family:inherit;cursor:pointer}
+#win .rs-a:hover{background:#14213A12}#win .rs-a[aria-pressed=true]{background:#14213A;color:#fff}
+#win .rs-l li.ab .inp{opacity:.5}
+.rs-f{display:grid;gap:6px;margin:14px 0}.dn-pick .btn[data-c]{display:flex;flex-direction:row;justify-content:flex-start;align-items:center}#win .rs-tip{margin:18px 0 0}
 #win .set-w .card{padding:16px 18px;gap:10px}
 #win .set-w h3{font-size:1.08rem}
 #win .set-w .row{gap:8px}
@@ -3825,16 +3829,23 @@ const jcl=o=>JSON.parse(JSON.stringify(o));
 function clsFix(){if(!Array.isArray(DB.classes)||!DB.classes.length){DB.classes=[{id:'c'+Date.now().toString(36),name:'우리 반',data:null}];DB.cur=DB.classes[0].id}if(!DB.classes.some(c=>c.id===DB.cur))DB.cur=DB.classes[0].id}
 const curCls=()=>{clsFix();return DB.classes.find(c=>c.id===DB.cur)};
 const manyCls=()=>{clsFix();return DB.classes.length>1};
-function clsGo(id){if(id===DB.cur)return;const c=DB.classes.find(x=>x.id===id);if(!c)return;const o=curCls();
+function clsGo(id,h){if(id===DB.cur)return;const c=DB.classes.find(x=>x.id===id);if(!c)return;const o=curCls();
  o.data={};CLSK.forEach(k=>{if(DB[k]!==undefined)o.data[k]=jcl(DB[k])});
  DB.cur=id;CLSK.forEach(k=>{delete DB[k]});const d=c.data||{};CLSK.forEach(k=>{if(d[k]!==undefined)DB[k]=jcl(d[k]);else if(DEF[k]!==undefined)DB[k]=jcl(DEF[k])});c.data=null;
  try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}try{cloudDirty()}catch(e){}
- toast(c.name+'(으)로 바꿨어요');setTimeout(()=>{location.hash='';location.reload()},400)}
+ toast(c.name+'(으)로 바꿨어요');setTimeout(()=>{location.hash=h||'';location.reload()},400)}
 function clsAdd(names){const have=new Set(DB.classes.map(c=>c.name));let k=0;
  String(names||'').split(/[,\n]+/).map(x=>x.trim().slice(0,20)).filter(Boolean).forEach(nm=>{if(have.has(nm)||DB.classes.length>=30)return;have.add(nm);DB.classes.push({id:'c'+Date.now().toString(36)+(k++),name:nm,data:null})});save();return k}
 function clsPick(){modal(`<h3>🏫 어느 반 수업인가요?</h3><div class="dn-pick">${DB.classes.map(c=>`<button class="btn big ${c.id===DB.cur?'pri':''}" type="button" data-c="${c.id}">${esc(c.name)}${c.id===DB.cur?' ✔':''}</button>`).join('')}</div>
- <div class="row" style="justify-content:space-between"><span class="small">반 만들기·이름 바꾸기는 선생님 설정에서 해요.</span><button class="btn" type="button" id="x">닫기</button></div>`,
- (B,c)=>{$('#x',B).onclick=c;$$('[data-c]',B).forEach(y=>y.onclick=()=>{c();clsGo(y.dataset.c)})})}
+ <div class="row" style="justify-content:space-between"><button class="btn" type="button" id="cn">반 더 만들기</button><button class="btn" type="button" id="x">닫기</button></div>`,
+ (B,c)=>{$('#x',B).onclick=c;$('#cn',B).onclick=()=>{c();clsNew()};$$('[data-c]',B).forEach(y=>y.onclick=()=>{c();clsGo(y.dataset.c,curApp==='roster'?'roster':'')})})}
+/* 반 만들기 창(2026-12-29 선생님 '전담 교사면 반을 선택할 수 있을까' — 선생님 설정 안에만 있어 못 찾던 것을 학생 명단·반 고르기에서도) */
+function clsNew(){modal(`<h3>반 만들기</h3><div class="note">전담 선생님은 가르치는 반을 모두 만들어 두고 수업할 반을 골라요. 명단, 결석, 다했어요 같은 기록이 반마다 따로 남아요.</div>
+ <label class="rs-f"><b>지금 반 이름</b><input class="inp" id="c0" maxlength="20" value="${esc(curCls().name)}"></label>
+ <label class="rs-f"><b>더 만들 반</b><input class="inp" id="c1" maxlength="200" placeholder="3-2, 3-3, 3-4"><span class="small">쉼표로 여러 반을 한 번에 적어요. 한 반에서 두 교과를 가르치면 '3-1 과학'처럼 교과를 붙여도 돼요.</span></label>
+ <div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="cx">취소</button><button class="btn pri" type="button" id="ck">만들기</button></div>`,(B,c)=>{$('#cx',B).onclick=c;
+ $('#ck',B).onclick=()=>{const n=$('#c0',B).value.trim(),cc=curCls(),v=$('#c1',B).value;if(n&&DB.classes.some(x=>x!==cc&&x.name===n)){toast('이미 있는 반 이름이에요');return}if(n)cc.name=n;const k=clsAdd(v);
+  if(v.trim()&&!k){toast('이미 있는 반 이름이에요');clsChip();return}c();clsChip();refresh();if(k)clsPick()}})}
 function clsChip(){const h=$('#title');if(!h)return;let x=$('#clsb');
  if(!x){x=document.createElement('button');x.id='clsb';x.type='button';x.className='chip clsb';h.insertAdjacentElement('afterend',x);
   x.onclick=()=>{if(!isT()){toast('반 바꾸기는 선생님 모드에서 할 수 있어요');return}clsPick()}}
@@ -5592,16 +5603,21 @@ function rosterMatch(L){const O=rosterNow(),used={},cnt={};O.forEach(o=>{if(o.nm
 app('roster','teach','👥','학생 명단',b=>{rsUndo=null;
  const who=x=>x.no+'번'+(x.nm?' '+x.nm:'');
  const put=(L,msg)=>{const r=rosterSet(L);rsUndo={snap:r.snap,msg:msg+(r.sheet?' 구글 시트 기록은 다음부터 새 시트에 남아요.':'')};renderHome();draw()};
- const draw=()=>{const L=rosterNow(),nx=Math.max(...L.map(x=>x.no))+1;b.innerHTML=`
+ const absH=()=>{const a=absentToday();return a.length?`오늘 결석 ${a.length}명 <span>${a.map(n=>esc(who({no:rno(n),nm:nmOf(n)}))).join(', ')}</span>`:'오늘 결석 없음'};
+ const draw=()=>{const L=rosterNow(),ab=absentToday(),nx=Math.max(...L.map(x=>x.no))+1;b.innerHTML=`
+ ${manyCls()?`<button class="btn" type="button" id="rcGo">${esc(curCls().name)}<span class="wl-v">바꾸기</span></button>`:''}<button class="btn" type="button" id="rcNew">반 더 만들기</button>${manyCls()?'':'<div class="small" id="rcT">여러 반을 가르치는 전담 선생님은 반을 만들어 골라 써요.</div>'}
  <form class="card" id="rsAdd" autocomplete="off"><div class="mid">학생 추가</div><div class="row"><input class="inp" id="ran" inputmode="numeric" maxlength="3" value="${nx}" aria-label="번호" style="width:4rem">번 <input class="inp" id="ram" maxlength="20" placeholder="이름 (비워도 돼요)" aria-label="이름" style="flex:1;min-width:8rem"></div><div class="row"><button class="btn pri" type="submit">추가</button></div></form>
  <div class="rs-many"><div class="row"><button class="btn" type="button" id="rmany">여러 명 한꺼번에 넣기</button></div><div class="small">엑셀·한글·구글 시트 명단도 여기에서 불러와요.</div></div>
  ${rsUndo?`<div class="rs-un" role="status"><span>${esc(rsUndo.msg)}</span><button class="btn" type="button" id="run">되돌리기</button></div>`:''}
- <h3 class="rs-h">모두 ${L.length}명</h3>
- <ul class="rs-l">${L.map((x,i)=>`<li><input class="inp rs-no" data-no="${i}" inputmode="numeric" maxlength="3" value="${x.no}" aria-label="번호"><input class="inp rs-nm" data-nm="${i}" maxlength="20" value="${esc(x.nm)}" placeholder="이름 없음" aria-label="${x.no}번 이름"><button class="rs-x" type="button" data-rx="${i}" aria-label="${esc(who(x))} 삭제">삭제</button></li>`).join('')}</ul>
- <p class="small rs-tip">번호와 이름은 눌러서 바로 고칠 수 있고, 바꾸면 저절로 저장돼요. 명단은 이 기기의 브라우저에만 남아요(구글 드라이브 저장을 켰으면 내 드라이브에도). 여럿이 쓰는 기기에서는 실명 대신 번호나 별명을 권해요.</p>`;
+ <h3 class="rs-h">${manyCls()?esc(curCls().name)+' ':''}모두 ${L.length}명</h3><p class="rs-ab" id="rsAb" role="status">${absH()}</p>
+ <ul class="rs-l">${L.map((x,i)=>`<li class="${ab.includes(i+1)?'ab':''}"><input class="inp rs-no" data-no="${i}" inputmode="numeric" maxlength="3" value="${x.no}" aria-label="번호"><input class="inp rs-nm" data-nm="${i}" maxlength="20" value="${esc(x.nm)}" placeholder="이름 없음" aria-label="${x.no}번 이름"><button class="rs-a" type="button" data-ab="${i+1}" aria-pressed="${ab.includes(i+1)}" aria-label="${esc(who(x))} 결석">결석</button><button class="rs-x" type="button" data-rx="${i}" aria-label="${esc(who(x))} 삭제">삭제</button></li>`).join('')}</ul>
+ <p class="small rs-tip">'결석'을 누르면 오늘만 뽑기, 모둠 짜기, 다했어요에서 빠지고, 다시 누르면 풀려요. 번호와 이름은 눌러서 바로 고칠 수 있고, 바꾸면 저절로 저장돼요. 명단은 이 기기의 브라우저에만 남아요(구글 드라이브 저장을 켰으면 내 드라이브에도). 여럿이 쓰는 기기에서는 실명 대신 번호나 별명을 권해요.</p>`;
   const noOf=(v,skip)=>{const n=/^\s*\d{1,3}\s*$/.test(v)?+v:-1;if(n<0){toast('번호는 숫자로 적어 주세요');return -1}if(L.some((x,i)=>i!==skip&&x.no===n)){toast(n+'번은 이미 있어요',2400);return -1}return n};
   $('#rsAdd',b).onsubmit=e=>{e.preventDefault();if(L.length>=40){toast('40명까지 넣을 수 있어요');return}const no=noOf($('#ran',b).value,-1);if(no<0)return;
    const x={no,nm:$('#ram',b).value.trim(),old:0};put([...L,x],who(x)+' 학생을 추가했어요.');$('#ram',b).focus()};
+  $$('[data-ab]',b).forEach(y=>y.onclick=()=>{const n=+y.dataset.ab,A=absentToday().slice(),j=A.indexOf(n);if(j>=0)A.splice(j,1);else A.push(n);DB.absent={d:ymd(),list:A.sort((p,q)=>p-q)};save();
+   y.setAttribute('aria-pressed',j<0);y.closest('li').classList.toggle('ab',j<0);$('#rsAb',b).innerHTML=absH();rsUndo=null;const u=$('.rs-un',b);if(u)u.remove()});
+  if($('#rcGo',b))$('#rcGo',b).onclick=clsPick;$('#rcNew',b).onclick=clsNew;
   $$('[data-rx]',b).forEach(y=>y.onclick=()=>{if(L.length<2){toast('한 명은 있어야 해요');return}const i=+y.dataset.rx;put(L.filter((_,k)=>k!==i),who(L[i])+' 학생을 삭제했어요.')});
   $$('[data-nm]',b).forEach(y=>{y.onchange=()=>{L[y.dataset.nm].nm=y.value.trim();rosterSet(L);rsUndo=null;const u=$('.rs-un',b);if(u)u.remove()};
    y.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){const n=$(`[data-nm="${+y.dataset.nm+1}"]`,b);n?n.focus():y.blur()}}});
@@ -5732,7 +5748,7 @@ if(window.MutationObserver)new MutationObserver(()=>{clearTimeout(deco.t);deco.t
    한 묶음 = [이름, 칸 수, 고르개…]. 칸 수 1~5는 가는 선으로 나눈 판(모든 줄의 왼쪽·오른쪽 끝이 같음 — 글이 안 들어가면 wallFit이 저절로 넓힘),
    't' 화면 고르기, 'p' 가장 중요한 단추, 'n' 안내 글, 'x' 그대로. 차례는 화면 고르기 → 정하는 것 → 고치기·기록 → 안내 글 */
 const TB=".tabs [data-m],.tabs [data-t]";
-const WALL={roster:[['학생 추가','x','#rsAdd'],['',1,'#rmany'],['','n','.rs-many .small']],notice:[['',1,'#e']],weather:[['',1,'#r'],['등급 (㎍/㎥)','x','.wx-t'],['','n','.note']],
+const WALL={roster:[['반',1,'#rcGo','#rcNew'],['','n','#rcT'],['학생 추가','x','#rsAdd'],['',1,'#rmany'],['','n','.rs-many .small']],notice:[['',1,'#e']],weather:[['',1,'#r'],['등급 (㎍/㎥)','x','.wx-t'],['','n','.note']],
  timetable:[['','x','.card:not(.bf-ask)'],['고치기',2,'#et','#ep','#eb','#nt']],meal:[['',1,'#e'],['알레르기 번호','x','.alg']],todo:[['',2,'#e','#c']],calendar:[['','x','.card:has(>.mid)'],['일정',1,'#e','#ni']],
  pick:[['누구를 뽑을까요',3,'[data-pm]'],['',1,'label:has(#pn)','label:has(#ex)'],['명단',2,'#ab','#bo'],['뽑힌 차례','x','#hist'],['',1,'#rs'],['','n','.center>.small']],
  timer:[['','t',TB],['시간',4,'[data-s]','#cu'],['메모와 소리',1,'#tma','#tsb'],['','n','.center>.small']],signal:[['목소리 크기','t','.sg-b [data-i]']],noise:[['',1,'label:has(#rg)'],['','n','.note']],
