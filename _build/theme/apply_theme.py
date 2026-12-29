@@ -471,6 +471,6 @@ def apply(f):
     return False
 
 if __name__ == '__main__':
-    files = [pathlib.Path(a).resolve() for a in sys.argv[1:]] or sorted(ROOT.rglob('*.html'))
+    files = [pathlib.Path(a).resolve() for a in sys.argv[1:]] or sorted(ROOT.rglob('*.html'), key=lambda f: (-len(f.parts), f))   # 안쪽 쪽부터: 학년 쪽이 과목 목록의 단원 이름을 읽으므로(2026-12-29)
     n = sum(apply(f) for f in files if '.git' not in f.parts)
     print(f'{n}개 페이지에 적용')
