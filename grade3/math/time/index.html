@@ -231,8 +231,9 @@ const $=id=>document.getElementById(id);
    판 크기 1840×645 (1cqi = 20). data-k = 몇 번째 말에 나타나는지, data-x = 몇 번째에 사라지는지 */
 const W0=1840,H0=645;
 const C={ink:'#1d2433',brown:'#4a3426',coral:'#f2694a',coral2:'#ffd9cf',blue:'#4a7fd6',blue2:'#d6e4fb',green:'#3f9a6b',green2:'#cfecdc',gold:'#f0a91e',gold2:'#ffe7ae',pink:'#d9476a',pink2:'#ffe9ee',grey:'#8a94a6',line:'#c9d2e0',soft:'#eef1f6',violet:'#7a5bc4',violet2:'#e5dcfb'};
-const CW={' ':300,'!':295,'%':774,'(':341,')':346,'+':545,',':285,'-':474,'.':200,'/':479,'0':612,'1':411,'2':585,'3':550,'4':628,'5':577,'6':618,'7':605,'8':581,'9':589,':':233,'<':547,'=':515,'>':542,'?':564,'g':496,'k':424,'L':544,'m':624,'c':462};
-const tw=(s,z)=>{let n=0;for(const ch of String(s))n+=CW[ch]||(ch.charCodeAt(0)<128?540:820);return n*z/1000};
+const CW={"0":612,"1":411,"2":585,"3":550,"4":628,"5":577,"6":618,"7":605,"8":581,"9":589," ":300,"!":295,"\"":443,"#":838,"$":626,"%":774,"&":766,"'":353,"(":341,")":346,"*":569,"+":545,",":285,"-":474,".":200,"/":479,":":233,";":254,"<":547,"=":515,">":542,"?":564,"@":882,"A":699,"B":557,"C":618,"D":608,"E":549,"F":544,"G":609,"H":609,"I":280,"J":624,"K":569,"L":544,"M":690,"N":625,"O":633,"P":585,"Q":647,"R":597,"S":608,"T":643,"U":634,"V":674,"W":797,"X":629,"Y":619,"Z":609,"[":473,"\\":479,"]":473,"^":469,"_":530,"`":719,"a":575,"b":476,"c":462,"d":473,"e":507,"f":405,"g":496,"h":471,"i":214,"j":416,"k":424,"l":215,"m":624,"n":491,"o":555,"p":492,"q":494,"r":488,"s":454,"t":512,"u":493,"v":528,"w":671,"x":515,"y":548,"z":487,"{":473,"|":364,"}":489,"~":632,"→":780,"÷":780,"×":780};
+const HW={"745":"침","746":"더","752":"닙시식친","759":"칠","760":"십","762":"실","764":"심","767":"던","768":"미점","769":"님리톱","771":"립섯","773":"곡골곱곳놀높돌돕동똑록목몫몸몽복본볼봅봉속온올옮옷용종좋쪽콩통","774":"며","775":"공놓림","776":"덟혼홉","777":"선","778":"댁떤쉽","779":"그누두드루무부스우유주크프후흐","780":"신직","781":"적추콜","782":"닌대린질킬","783":"구","784":"늘셨","786":"필훨","787":"너는될컵킵","788":"권맨","789":"극근금긋끈넘느득든듣떨뜨뜻르른릅릇밀빈수슨습쓰쓴으은음진쯤큰큼큽틈표","790":"등집","791":"정","792":"교니저캠","793":"멈짐","794":"디비","795":"서","796":"것길꼭꾸들띠머먹슬쓸을즐클","797":"국이전지핑","798":"넣년멀생","799":"겹어절청","800":"긴떻치피","801":"명몇처","802":"러릿민싶","803":"견넷녁히","804":"먼면","805":"덧를색커틀티","808":"깁럴레","810":"네럼여현","811":"뀔퀴","812":"고끼도또로모보소야오요조초키토호","813":"걸례","814":"눠려재","815":"곗떠임","816":"김뒤런렇터","817":"내","818":"력","819":"데해","820":"썼","821":"굽귤눈눌눗둘둠묶문물뭇분뿐숙순술숫숲운울움육윤준줄중축출풀풍훌","822":"써영","823":"져","828":"튀","829":"뛰","833":"철","838":"답악안자작","842":"마않양왔채","844":"감값까깜깥","845":"잠째차찬참찼찾타","846":"란랐","849":"만빠약착황","851":"강돼람","853":"꽉막말잡짜짝탕화","855":"각간갈갑갔","856":"략많싹","857":"파학","858":"빵","860":"맞빡와","861":"장짧확","863":"같과","864":"았앞할","865":"봐빨","868":"잘팔한합","872":"함"};for(const k in HW)for(const c of HW[k])CW[c]=+k;
+const tw=(s,z)=>{let n=0;for(const ch of String(s))n+=CW[ch]||830;return n*z/1000};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const K=(k,d,x)=>(k?` data-k="${k}"`:'')+(x?` data-x="${x}"`:'')+(d?` style="--d:${d}s"`:'');
 /* 글자: y는 글자 가운데 */
@@ -254,24 +255,34 @@ function OP(x,y,o,z,c){const r=z*.23,w=z*.085;c=c||C.brown;
  return T(x,y,o,z,{c})}
 const OPS='+-×÷=→';
 /* 식 한 줄: 토큰 = "글" | {a,k,box} | {f:[분자,분모,(자연수)],k,box} | {q:1} 빈 네모 */
-function eqRow(row,z){let x=0,o='',h=z*1.25;const has=row.some(t=>t.f);if(has)h=z*2.1;const y=h/2;
- for(const t0 of row){const t=typeof t0==='string'?{a:t0}:t0;const c=t.c||(t.k?C.pink:C.ink);
+function eqRow(row,z){let x=0,o='',h=z*1.3;const has=row.some(t=>t.f);if(has)h=z*2.1;const y=h/2;
+ /* 빈 답 상자: 같은 줄의 다른 글이 아직 안 보이면 상자도 함께 기다림 */
+ const rw=row.map(t=>typeof t==='string'?{a:t}:t),vis=t=>t.f||String(t.a).trim(),bkOf=i=>{const N=[];for(const d of[-1,1])for(let j=i+d;j>=0&&j<rw.length;j+=d)if(vis(rw[j])){if(!rw[j].box)N.push(rw[j].k||0);break}return N.length&&N.every(Boolean)?Math.min(...N):0};
+ let ex=null;for(const t0 of row){const t=typeof t0==='string'?{a:t0}:t0;const c=t.c||(t.box?C.pink:C.ink);if(t.box&&x)x+=z*(t.box==='o'?.2:.1);
   if(t.f){const [n,d,w]=t.f,fz=z*.82,fw=Math.max(tw(n,fz),tw(d,fz))+z*.22,ww=w!=null?tw(w,z)+z*.12:0,pad=t.box?z*.22:z*.06;let s='';
-   if(t.box)o+=R(x+z*.04,2,ww+fw+pad*2-z*.08,h-4,z*.16,'#fff',C.pink,z*.055);
+   if(t.hl)o+=R(x+pad-z*.1,4,ww+fw+z*.2,h-8,z*.16,C[t.hc||'coral2'],null,0,K(t.hl));
+   if(t.box)o+=R(x+z*.04,2,ww+fw+pad*2-z*.08,h-4,z*.16,'#fff',C.pink,z*.055,K(bkOf(row.indexOf(t0))));
    if(w!=null)s+=T(x+pad+tw(w,z)/2,y,w,z,{c});
    const cx=x+pad+ww+fw/2;s+=T(cx,y-z*.5,n,fz,{c:t.nc||c})+Ln(cx-fw/2,y,cx+fw/2,y,c,z*.065)+T(cx,y+z*.5,d,fz,{c:t.dc||c});
-   o+=G(s,t.k,0,t.x);x+=ww+fw+pad*2;continue}
+   o+=G(s,t.k,0,t.x);x+=ww+fw+pad*2+(t.box?z*.1:0);continue}
+  if(x&&!t.box&&/^( +[^ ]|,)/.test(t.a)&&(row[row.indexOf(t0)-1]||{}).box)x-=z*.15;
   const parts=String(t.a).split(/([+\-×÷=→])/).filter(p=>p!=='');
-  const pw=p=>OPS.includes(p)&&p.length===1?z*.78:tw(p,z)*(p.trim()?1:.6);
-  const w=parts.reduce((s,p)=>s+pw(p),0),pad=t.box?z*.26:(t.pad||0)*z;let s='',cx=x+pad;
-  const mw=t.box==='o'?z*1.2-pad*2:t.box?Math.max(w,z*.5):w;cx+=(mw-w)/2;
-  if(t.box)o+=R(x+z*.04,(h-z*1.2)/2,mw+pad*2-z*.08,z*1.2,t.box==='o'?z*.6:z*.18,'#fff',C.pink,z*.055);
-  for(const p of parts){const q=pw(p);if(OPS.includes(p)&&p.length===1)s+=OP(cx+q/2,y,p,z,t.k?c:C.brown);else if(p.trim()){const ld=tw(p.match(/^ */)[0],z);s+=T(cx+ld+tw(p.trim(),z)/2,y,p.trim(),z,{c})}cx+=q}
-  o+=t.k||t.x?G(s,t.k,0,t.x):s;x+=mw+pad*2+z*.04}
- return {w:x,h,s:o}}
+  const lone=parts.length===1;const pw=p=>OPS.includes(p)&&p.length===1?z*(lone?1.12:.78):tw(p,z)*(p.trim()?1:.6);
+  const w=parts.reduce((s,p)=>s+pw(p),0),pad=t.box?(String(t.a).length>2?z*.34:z*.26):(t.pad||0)*z;let s='',cx=x+pad;
+  const mw=t.box==='o'?z*1.26-pad*2:t.box?Math.max(w,z*.5):w;cx+=(mw-w)/2;
+  if(t.box)o+=R(x+z*.04,(h-z*1.26)/2,mw+pad*2-z*.08,z*1.26,t.box==='o'?z*.63:z*.2,'#fff',C.pink,z*.055,K(bkOf(row.indexOf(t0))));
+  for(const p of parts){const q=pw(p);if(OPS.includes(p)&&p.length===1){s+=OP(cx+q/2,y,p,z,t.box?C.pink:C.brown);if(p==='='&&ex==null&&!t.box)ex=cx+q/2}else if(p.trim()){const ld=tw(p.match(/^ */)[0],z);s+=T(cx+ld+tw(p.trim(),z)/2,y,p.trim(),z,{c})}cx+=q}
+  o+=t.k||t.x?G(s,t.k,0,t.x):s;x+=mw+pad*2+z*(t.box==='o'?.24:t.box?.16:.04)}
+ return {w:x,h,s:o,ex}}
 const B={};
-B.eq=b=>{const z=b.z||104,rs=b.rows.map(r=>eqRow(r,z)),gap=b.gap!=null?b.gap:z*.28;const w=Math.max(...rs.map(r=>r.w));let y=0,s='';
- rs.forEach(r=>{s+=`<g transform="translate(${(b.left?0:(w-r.w)/2).toFixed(1)},${y.toFixed(1)})">${r.s}</g>`;y+=r.h+gap});return {w,h:y-gap,s,fz:z}};
+B.eq=b=>{const z=b.z||104,gap=b.gap!=null?b.gap:z*.28;let y=0,s='';
+ /* cols: 줄마다 같은 차례의 조각을 세로로 맞춤. zs: 줄마다 글자 크기 */
+ if(b.cols){const cs=b.rows.map((r,i)=>r.map(t=>eqRow(Array.isArray(t)?t:[t],(b.zs||[])[i]||z))),n=cs[0].length,cw=[...Array(n)].map((_,j)=>Math.max(...cs.map(r=>r[j]?r[j].w:0))+(b.cg||z*.3)),W=cw.reduce((p,q)=>p+q,0);
+  cs.forEach(r=>{const h=Math.max(...r.map(q=>q.h));let x=0;r.forEach((q,j)=>{s+=`<g transform="translate(${(x+(cw[j]-q.w)/2).toFixed(1)},${(y+(h-q.h)/2).toFixed(1)})">${q.s}</g>`;x+=cw[j]});y+=h+gap});return {w:W,h:y-gap,s,fz:Math.min(z,...(b.zs||[z]))}}
+ const rs=b.rows.map(r=>eqRow(r,z)),al=rs.length>1&&b.align!==false&&rs.every(r=>r.ex!=null),mx=al?Math.max(...rs.map(r=>r.ex)):0,w=al?Math.max(...rs.map(r=>mx-r.ex+r.w)):Math.max(...rs.map(r=>r.w));
+ rs.forEach(r=>{s+=`<g transform="translate(${(al?mx-r.ex:b.left?0:(w-r.w)/2).toFixed(1)},${y.toFixed(1)})">${r.s}</g>`;y+=r.h+gap});return {w,h:y-gap,s,fz:z}};
+/* 그림 여러 개를 가로로 나란히 */
+B.row=b=>{const g=b.bs.map(q=>B[q.t](q)),gp=b.gap!=null?b.gap:46,h=Math.max(...g.map(q=>q.h));let x=0,s='';g.forEach(q=>{s+=`<g transform="translate(${x.toFixed(1)},${((h-q.h)/2).toFixed(1)})">${q.s}</g>`;x+=q.w+gp});return {w:x-gp,h,s,fz:Math.min(...g.map(q=>q.fz||40))}};
 /* 말풍선 정리: 줄바꿈은 \n, {강조} */
 B.note=b=>{const z=b.z||46,ls=String(b.s).split('\n'),strip=l=>l.replace(/[{}]/g,'');const w=Math.max(...ls.map(l=>tw(strip(l),z)))+z*1.7,h=ls.length*z*1.38+z*.75;
  const pal={y:['#fff4d6',C.brown,'#c4501f'],p:[C.pink2,'#9c2f4b',C.pink],b:['#e8f0fd','#264a86','#1f5fd0'],g:['#e4f5ec','#22593d','#1c7a4a'],w:['none',C.brown,'#c4501f']}[b.c||'y'];
@@ -282,16 +293,16 @@ B.note=b=>{const z=b.z||46,ls=String(b.s).split('\n'),strip=l=>l.replace(/[{}]/g
  return {w,h,s:G(s,b.k),fz:z}};
 /* 소수 한 자리 띠: n=색칠한 0.1의 수, u=1이 몇 개, k부터 seq면 한 칸씩 */
 B.strip=b=>{const rows=b.rows||[b];let y=0,s='',W=0;const cw=b.cw||86,ch=b.ch||104,gp=26;
- rows.forEach((r,ri)=>{const u=r.u||b.u||1,lw=r.name?tw(r.name,42)+34:0;let x0=lw+16;
-  if(r.name)s+=T(lw-26,y+ch/2,r.name,42,{a:'end',c:C.brown});
+ rows.forEach((r,ri)=>{const u=r.u||b.u||1,lw=r.name?tw(r.name,52)+34:0,pd=b.pad||16;let x0=lw+pd;
+  if(r.name)s+=T(lw-26,y+ch/2,r.name,52,{a:'end',c:C.brown});
   for(let q=0;q<u;q++){const bx=x0+q*(cw*10+gp);
    for(let i=0;i<10;i++){const g=q*10+i,on=g<r.n;s+=R(bx+i*cw,y,cw,ch,0,C.soft,'#fff',3);
     if(on)s+=R(bx+i*cw,y,cw,ch,0,r.c||C.coral,'#fff',3,K(r.k||0,r.seq?+(g*.12).toFixed(2):0));
-    if(r.unit&&g===0)s+=T(bx+cw/2,y+ch/2,r.unit,30,{c:'#fff',k:r.k})}
+    if(r.unit&&g===0)s+=T(bx+cw/2,y+ch/2,r.unit,cw>90?42:36,{c:'#fff',k:r.k})}
    s+=R(bx,y,cw*10,ch,0,'none',C.line,4);
-   if(r.ends!==false){s+=T(bx,y+ch+30,String(q),36,{c:C.grey,a:q?'middle':'middle'});if(q===u-1)s+=T(bx+cw*10,y+ch+30,(r.endlab||String(q+1)),36,{c:C.grey})}}
+   if(r.ends!==false){s+=T(bx,y+ch+36,String(q),46,{c:C.brown});if(q===u-1)s+=T(bx+cw*10,y+ch+36,(r.endlab||String(q+1)),46,{c:C.brown})}}
   if(r.mark)s+=T(x0+(Math.floor((r.n-1)/10))*(cw*10+gp)+((r.n-1)%10+1)*cw,y+ch+30,r.mark,40,{c:C.pink,k:r.mk||r.k});
-  W=Math.max(W,x0+u*(cw*10+gp)-gp+16);y+=ch+(r.ends===false?22:64)});
+  W=Math.max(W,x0+u*(cw*10+gp)-gp+pd);y+=ch+(r.ends===false?22:72)});
  return {w:W,h:y,s,fz:36}};
 /* 모눈(100칸): 0.1은 세로 한 줄(주황), 0.01은 한 칸(파랑). n=0.01의 수 */
 B.grid=b=>{const S=b.S||440,c=S/10,gs=b.gs||[b];let s='',x=6;
@@ -299,6 +310,7 @@ B.grid=b=>{const S=b.S||440,c=S/10,gs=b.gs||[b];let s='',x=6;
   if(n===100&&g.whole)s+=R(x,6,S,S,0,C.green2,null,0,K(g.kt||g.k));
   else{for(let i=0;i<cols;i++)s+=R(x+i*c,6,c,S,0,C.coral,null,0,K(g.kt||g.k,+(i*.15).toFixed(2)));
    for(let j=0;j<rest;j++)s+=R(x+(cols+Math.floor(j/10))*c,6+(j%10)*c,c,c,0,C.blue,null,0,K(g.ko||g.k,+(j*.08).toFixed(2)))}
+  if(g.add){const t2=Math.floor(g.add/10),r2=g.add%10;for(let j=0;j<r2;j++)s+=R(x+cols*c,6+(rest+j)*c,c,c,0,C.green,null,0,K(g.ak,+(j*.08).toFixed(2)));for(let i=0;i<t2;i++)s+=R(x+(cols+(rest+r2?1:0)+i)*c,6,c,S,0,C.green,null,0,K(g.ak,+(.4+i*.15).toFixed(2)))}
   for(let i=1;i<10;i++)s+=Ln(x+i*c,6,x+i*c,6+S,g.tenth?C.line:C.line,2)+(g.tenth?'':Ln(x,6+i*c,x+S,6+i*c,C.line,2));
   s+=R(x,6,S,S,0,'none',C.grey,4);if(g.name)s+=T(x+S/2,S+44,g.name,40,{c:C.brown,k:g.nk});x+=S+34});
  return {w:x-22,h:S+12+(gs.some(g=>g.name)?66:0),s,fz:b.gs&&gs.some(g=>g.name)?40:60}};
@@ -319,26 +331,26 @@ B.nl=b=>{const L=b.L||1100,x0=60,y=b.top||120,u=L/(b.b-b.a),X=v=>x0+(v-b.a)*u,dp
   s+=G((dn?P(`M${q} ${y+(b.all?84:dn===2?84:34)}l-13 24h26z`,null,0,c):P(`M${q} ${y-30}l-14 -26h28z`,null,0,c))+T(q,dn?y+136:y-82,p.lab!=null?p.lab:p.v,p.z||50,{c}),p.k);if(dn)ex=90});
  return {w:L+120,h:y+80+ex,s,fz:32}};
 /* 자: 물건 길이 len(cm) */
-B.ruler=b=>{const u=b.u||150,cm=b.cm,x0=40,y=150;let s=R(8,y,cm*u+64,130,14,'#fff6dd','#e2b84e',4);
- for(let i=0;i<=cm*10;i++){const M=i%10===0,m=i%5===0;s+=Ln(x0+i*u/10,y+4,x0+i*u/10,y+(M?52:m?38:24),C.brown,M?4:2.4);if(M)s+=T(x0+i*u/10,y+84,i/10,40,{c:C.brown})}
- s+=T(x0+cm*u-30+(0),y+112,'cm',28,{c:C.grey});
+B.ruler=b=>{const u=b.u||150,cm=b.cm,x0=40,y=150;let s=R(8,y,cm*u+124,118,14,'#fff6dd','#e2b84e',4);
+ for(let i=0;i<=cm*10;i++){const M=i%10===0,m=i%5===0;s+=Ln(x0+i*u/10,y+4,x0+i*u/10,y+(M?52:m?38:24),C.brown,M?4:2.4);if(M)s+=T(x0+i*u/10,y+86,i/10,50,{c:C.brown})}
+ s+=T(x0+cm*u+60,y+86,'cm',42,{c:C.brown});
  const w=b.len*u,h=64,oy=y-h-18;
  const ob={pencil:()=>R(x0,oy,w-46>0?w-46:w,h,10,'#ffc94d','#d99a1c',4)+(w>60?P(`M${x0+w-46} ${oy}L${x0+w} ${oy+h/2}L${x0+w-46} ${oy+h}z`,'#c9955a',4,'#f6dcb8')+P(`M${x0+w-15} ${oy+h/2-10}L${x0+w} ${oy+h/2}L${x0+w-15} ${oy+h/2+10}z`,null,0,C.ink):''),
   clip:()=>R(x0,oy,w,h,h/2,'none','#6f8fbf',9)+R(x0+22,oy+17,Math.max(w-60,20),h-34,(h-34)/2,'none','#6f8fbf',7),
   tape:()=>R(x0,oy,w,h,0,C.green2,C.green,4)+Array.from({length:Math.max(1,Math.floor(w/44))},(_,i)=>`<circle cx="${x0+22+i*44}" cy="${oy+h/2}" r="7" fill="${C.green}"/>`).join(''),
   leaf:()=>P(`M${x0} ${oy+h/2}Q${x0+w/2} ${oy-14} ${x0+w} ${oy+h/2}Q${x0+w/2} ${oy+h+14} ${x0} ${oy+h/2}z`,C.green,4,C.green2)+Ln(x0+8,oy+h/2,x0+w-8,oy+h/2,C.green,4)}[b.ob||'tape']();
  s+=ob+Ln(x0,oy-6,x0,y,C.grey,2.5,' stroke-dasharray="7 7"')+Ln(x0+w,oy-6,x0+w,y+24,C.pink,3.5,' stroke-dasharray="9 7"'+K(b.k));
- return {w:cm*u+82,h:y+134,s,fz:40}};
+ return {w:cm*u+142,h:y+122,s,fz:34}};
 /* 자릿값 표: cols 이름, rows:[{d:[...칸], k, ks:[], lab, c}], pt = 소수점이 몇째 칸 뒤 */
 const PV=['십','일','소수 첫째','소수 둘째','소수 셋째'];
 const PC={'십':C.violet,'일':C.green,'소수 첫째':C.coral,'소수 둘째':C.blue,'소수 셋째':C.gold};
-B.pv=b=>{const cw=b.cw||190,hh=66,rh=b.rh||112,lw=b.lw||0,z=b.z||84;let s='',W=cw*b.cols.length;
+B.pv=b=>{const cw=b.cw||190,hh=66,rh=b.rh||112,lw=b.lw||0,z=b.z||84;let s='',rw=0,W=cw*b.cols.length;
  b.cols.forEach((c,i)=>{s+=R(lw+i*cw,0,cw,hh,0,PC[c]||C.brown,'#fff',3)+T(lw+i*cw+cw/2,hh/2,/소수/.test(c)?c+' 자리':c+'의 자리',cw>170?31:27,{c:'#fff'})});
  b.rows.forEach((r,ri)=>{const y=hh+ri*rh;b.cols.forEach((c,i)=>{s+=R(lw+i*cw,y,cw,rh,0,r.bg||'#fff',C.line,3);const v=r.d[i];if(v!==''&&v!=null)s+=T(lw+i*cw+cw/2,y+rh/2,v,z,{c:r.c||PC[c]||C.ink,k:r.ks?r.ks[i]:r.k})});
   if(b.pt!=null&&r.pt!==false)s+=`<circle cx="${lw+b.pt*cw}" cy="${y+rh*.72}" r="11" fill="${C.ink}"${K(r.pk||r.k)}/>`;
-  if(r.lab)s+=T(lw-20,y+rh/2,r.lab,40,{a:'end',c:C.brown,k:r.k})});
+  if(r.lab)s+=T(lw-20,y+rh/2,r.lab,40,{a:'end',c:C.brown,k:r.k});if(r.rt){const v=r.rt,z2=54,w=tw(v,z2)+56,x=lw+W+44;rw=Math.max(rw,w+44);s+=G(R(x,y+rh/2-40,w,80,24,[,'#e4f5ec','#ffe8e1','#e3ecfc','#fdf0cf'][ri])+T(x+w/2,y+rh/2,v,z2,{c:[,'#1c7a4a','#c4501f','#1f5fd0','#8a5b00'][ri]}),r.k)}});
  const H=hh+b.rows.length*rh;if(b.pt!=null)s+=Ln(lw+b.pt*cw,hh,lw+b.pt*cw,H,C.ink,2.5,' stroke-dasharray="4 8"');
- s+=R(lw,0,W,H,8,'none',C.grey,4);return {w:lw+W+4,h:H+4,s,fz:cw>170?31:27}};
+ s+=R(lw,0,W,H,8,'none',C.grey,4);return {w:lw+W+4+rw,h:H+4,s,fz:cw>170?31:27}};
 /* 소수 세로셈. py가 계산해 준 칸을 그대로 그림: rows:[{t:[칸 글자들],op,k,ks,cls}|{line}] pt=소수점 앞 칸 수 */
 B.dv=b=>{const cw=b.cw||96,rh=b.rh||112,z=b.z||104,x0=cw*1.05;let s='',y=0;const n=b.n;
  b.rows.forEach(r=>{if(r.line){s+=Ln(4,y+6,x0+n*cw+14,y+6,C.ink,6);y+=16;return}
@@ -352,15 +364,15 @@ B.dv=b=>{const cw=b.cw||96,rh=b.rh||112,z=b.z||104,x0=cw*1.05;let s='',y=0;const
  if(b.guide)s=R(x0+b.pt*cw-13,b.rows[0].small?rh*.5:0,26,y-(b.rows[0].small?rh*.5:0)+4,13,C.gold2)+s;
  return {w:x0+n*cw+18,h:y+6,s,fz:z*.46}};
 /* 그림: 물통(L) rows:[{v,name,k}] */
-B.jug=b=>{let s='',x=10;const H=400,Wd=170;b.rows.forEach(r=>{const h=H*r.v/(r.max||1);s+=R(x,14,Wd,H,16,'#fff',C.grey,5)+R(x+5,14+H-h,Wd-10,h-5,12,'#9fd0f5',null,0,K(r.k));
-  for(let i=1;i<10;i++)s+=Ln(x+Wd-(i===5?56:36),14+H-i*H/10,x+Wd-4,14+H-i*H/10,C.brown,i===5?4:2.5);s+=T(x+Wd+12,14,(r.max||1)+' L',32,{a:'start',c:C.grey});
-  if(r.name)s+=T(x+Wd/2,H+52,r.name,42,{c:C.brown});if(r.lab)s+=T(x+Wd/2-16,14+H-h/2,r.lab,46,{c:'#1d4f86',k:r.lk||r.k});x+=Wd+100});return {w:x-20,h:H+84,s,fz:32}};
+B.jug=b=>{let s='',x=10;const H=400,Wd=170;b.rows.forEach(r=>{const h=H*r.v/(r.max||1);s+=R(x,14,Wd,H,16,'#fff',C.grey,5)+R(x+5,14+H-h,Wd-10,h-5,12,r.c||'#9fd0f5',null,0,K(r.k));
+  for(let i=1;i<10;i++)s+=Ln(x+Wd-(i===5?56:36),14+H-i*H/10,x+Wd-4,14+H-i*H/10,C.brown,i===5?4:2.5);s+=T(x+Wd+14,22,(r.max||1)+' L',46,{a:'start',c:C.brown});
+  if(r.name)s+=T(x+Wd/2,H+52,r.name,50,{c:C.brown});if(r.lab)s+=T(x+Wd/2-16,14+H-h/2,r.lab,46,{c:'#1d4f86',k:r.lk||r.k});x+=Wd+130});return {w:x-20,h:H+84,s,fz:32}};
 /* 띠 하나로 덧셈·뺄셈: 0.1 칸 n1, n2 */
 B.addstrip=b=>{const cw=b.cw||60,ch=100,u=b.u||2;let s='';for(let i=0;i<u*10;i++){const x=6+i*cw+Math.floor(i/10)*18;s+=R(x,6,cw,ch,0,C.soft,'#fff',3);
   if(b.op==='-'){if(i<b.n1)s+=R(x,6,cw,ch,0,C.coral,'#fff',3);if(i<b.n1&&i>=b.n1-b.n2)s+=G(R(x,6,cw,ch,0,'#fbe1da','#fff',3)+Ln(x+12,18,x+cw-12,ch-6,C.pink,5)+Ln(x+12,ch-6,x+cw-12,18,C.pink,5),b.k,+((b.n1-1-i)*.12).toFixed(2))}
   else{if(i<b.n1)s+=R(x,6,cw,ch,0,C.coral,'#fff',3,K(b.k1||0));else if(i<b.n1+b.n2)s+=R(x,6,cw,ch,0,C.blue,'#fff',3,K(b.k,+((i-b.n1)*.12).toFixed(2)))}}
  for(let q=0;q<u;q++)s+=R(6+q*(cw*10+18),6,cw*10,ch,0,'none',C.grey,4);
- for(let q=0;q<=u;q++)s+=T(6+q*(cw*10+18)-(q?9:0)-(q===u?9:0),ch+38,q,36,{c:C.grey});return {w:u*(cw*10+18)+6,h:ch+62,s,fz:36}};
+ for(let q=0;q<=u;q++)s+=T(6+q*(cw*10+18)-(q?9:0)-(q===u?9:0),ch+42,q,46,{c:C.brown});return {w:u*(cw*10+18)+6,h:ch+70,s,fz:46}};
 /* 수 타일 줄: rows:[{lab,xs:[],k,ks:[차례],hl:[{xs,k,c,x}],more}] 같은 칸 너비로 세로 줄이 맞음 */
 B.chips=b=>{const z=b.z||60,cw=b.cw||z*1.55,ch=z*1.45,gp=b.gp!=null?b.gp:12,rg=b.rg||26,lw=Math.max(0,...b.rows.map(r=>r.lab?tw(r.lab,z*.82)+34:0));let s='',y=4,W=0;
  b.rows.forEach(r=>{if(r.lab)s+=T(lw-26,y+ch/2,r.lab,z*.82,{a:'end',c:C.brown,k:r.lk});
@@ -377,10 +389,10 @@ B.ntab=b=>{const w=b.w||10,cw=b.cw||92,ch=b.ch||78,z=b.z||44;let s='';const n=b.
   s+=T(x+cw/2,y+ch/2,v,z)}
  s+=R(4,4,cw*Math.min(w,n),h,6,'none',C.grey,4);return {w:cw*Math.min(w,n)+8,h:h+8,s,fz:z}};
 /* 똑같이 나누어 담기: n개를 g묶음, 남은 것은 오른쪽 */
-B.grp=b=>{const q=Math.floor(b.n/b.g),r=b.n-q*b.g,dc=b.dc||(q<=4?Math.min(q,2):q<=6?3:4),D0=46,rows=Math.ceil(q/dc),bw=dc*D0+34,bh=rows*D0+34;let s='',x=6;const per=b.per||(b.g>6?Math.ceil(b.g/2):b.g),L=Math.ceil(b.g/per);
+B.grp=b=>{const q=Math.floor(b.n/b.g),r=b.n-q*b.g,dc=b.dc||(q<=4?Math.min(q,2):q<=6?3:4),D0=46,rows=Math.ceil(q/dc),bw=dc*D0+34,bh=rows*D0+34;const X0=b.lab?tw(b.lab,44)+42:6;let s=b.lab?T(X0-30,bh/2+6,b.lab,44,{a:'end',c:C.brown,k:b.k}):'',x=X0;const per=b.per||(b.g>6?Math.ceil(b.g/2):b.g),L=Math.ceil(b.g/per);
  const dot=(cx,cy,k,c)=>`<circle cx="${cx}" cy="${cy}" r="17" fill="${c||C.coral}"${K(k)}/>`;
- for(let i=0;i<b.g;i++){const X=6+(i%per)*(bw+22),Y=6+Math.floor(i/per)*(bh+22);s+=R(X,Y,bw,bh,20,'#fffaf0','#e2b84e',4,K(b.k));for(let m=0;m<q;m++)s+=dot(X+17+D0*(m%dc+.5),Y+17+D0*(Math.floor(m/dc)+.5),b.k);x=Math.max(x,X+bw)}
- let w=x;if(r){for(let m=0;m<r;m++)s+=dot(x+60,40+m*D0,b.k,C.grey);w=x+90;if(b.rl!==false){s+=T(x+84,40+(r-1)*D0/2,'남음',36,{a:'start',c:C.grey,k:b.k});w=x+170}}
+ for(let i=0;i<b.g;i++){const X=X0+(i%per)*(bw+22),Y=6+Math.floor(i/per)*(bh+22);s+=R(X,Y,bw,bh,20,'#fffaf0','#e2b84e',4,K(b.k));for(let m=0;m<q;m++)s+=dot(X+17+D0*(m%dc+.5),Y+17+D0*(Math.floor(m/dc)+.5),b.k);x=Math.max(x,X+bw)}
+ let w=x;if(r){for(let m=0;m<r;m++)s+=dot(x+72,40+m*D0,b.k,C.grey);w=x+102;if(b.rl!==false){s+=T(x+108,40+(r-1)*D0/2,'남음',46,{a:'start',c:C.grey,k:b.k});w=x+212}}
  return {w:w+6,h:Math.max(L*(bh+22)-10,r*D0+40),s,fz:40}};
 /* 직사각형으로 놓기: items:[{r,c,k,lab}] */
 B.arr=b=>{const u=b.u||46;let s='',x=6;const H=Math.max(...b.items.map(i=>i.r))*u;b.items.forEach((it,j)=>{const cols=[C.coral,C.blue,C.green,C.gold,C.violet],c=cols[j%5];let g='';for(let p=0;p<it.r;p++)for(let q=0;q<it.c;q++)g+=R(x+q*u,6+H-(it.r-p)*u,u,u,0,c,'#fff',3);
@@ -391,12 +403,12 @@ B.lad=b=>{const z=b.z||84,cw=z*1.7,rh=z*1.32,x0=z*1.5;let s='';const n=b.nums[0]
   if(i<b.divs.length){const kk=b.ks[i];if(b.hd)s+=R(x0-z*1.2,y-rh*.42,z*1.05,rh*.84,18,C.coral2,null,0,K(b.hd));s+=T(x0-z*.68,y,b.divs[i],z,{k:kk,c:C.coral});s+=P(`M${x0} ${y-rh*.4}Q${x0+14} ${y} ${x0} ${y+rh*.46}H${x0+cw*n+20}`,C.brown,6,'none',K(kk))}});
  return {w:x0+cw*n+26,h:rh*b.nums.length+12,s,fz:z}};
 /* 분수 막대: rows:[{n,d,k,c,lab:[n,d]|글,lk,sp:{d,k}(더 잘게 나누는 선)}] */
-B.fbar=b=>{const W=b.w||1000,h=b.h||92,g=b.g||34,lw=b.lw!=null?b.lw:150;let s='',y=6;b.rows.forEach(r=>{const c=C[r.c||'coral'],w=W/r.d;for(let i=0;i<r.d;i++){s+=R(lw+i*w,y,w,h,0,C.soft,null,0,K(r.k0));if(i<r.n)s+=R(lw+i*w,y,w,h,0,c,null,0,K(r.k,+(i*.1).toFixed(2)))}
+B.fbar=b=>{const W=b.w||1000,h=b.h||92,g=b.g||34,bz=b.z||Math.min(66,(h+g)*.46),lw=b.lw!=null?b.lw:150;let s='',y=6;b.rows.forEach(r=>{const c=C[r.c||'coral'],w=W/r.d;for(let i=0;i<r.d;i++){s+=R(lw+i*w,y,w,h,0,C.soft,null,0,K(r.k0));if(i<r.n)s+=R(lw+i*w,y,w,h,0,c,null,0,K(r.k,+(i*.1).toFixed(2)))}
   for(let i=1;i<r.d;i++)s+=Ln(lw+i*w,y,lw+i*w,y+h,'#fff',5,K(r.k0));
   if(r.sp)for(let i=1;i<r.sp.d;i++)if(i*r.d%r.sp.d)s+=Ln(lw+i*W/r.sp.d,y+4,lw+i*W/r.sp.d,y+h-4,C.ink,3.5,' stroke-dasharray="9 8"'+K(r.sp.k));
   s+=R(lw,y,W,h,0,'none',C.grey,4,K(r.k0));
-  if(r.lab){if(Array.isArray(r.lab)){const e=eqRow([{f:r.lab,c:r.lc?C[r.lc]:C.brown}],b.z||54);s+=G(`<g transform="translate(${(lw-26-e.w).toFixed(1)},${(y+h/2-e.h/2).toFixed(1)})">${e.s}</g>`,r.lk||r.k0)}else s+=T(lw-26,y+h/2,r.lab,b.z||54,{a:'end',c:C.brown,k:r.lk||r.k0})}
-  y+=h+g});return {w:lw+W+6,h:y-g+8,s,fz:(b.z||54)*.82}};
+  if(r.lab){if(Array.isArray(r.lab)){const e=eqRow([{f:r.lab,c:r.lc?C[r.lc]:C.brown}],bz);s+=G(`<g transform="translate(${(lw-26-e.w).toFixed(1)},${(y+h/2-e.h/2).toFixed(1)})">${e.s}</g>`,r.lk||r.k0)}else s+=T(lw-26,y+h/2,r.lab,bz,{a:'end',c:C.brown,k:r.lk||r.k0})}
+  y+=h+g});return {w:lw+W+6,h:y-g+8,s,fz:bz*.82}};
 /* 직사각형: q=정사각형 한 변으로 자르기 / tile=이어 붙여 만들 정사각형 한 변 */
 B.rect=b=>{const W=b.tile||b.w,H=b.tile||b.h,u=Math.min(700/W,440/H),x0=70,y0=60;let s='';
  if(b.tile){for(let i=0;i<b.tile/b.w;i++)for(let j2=0;j2<b.tile/b.h;j2++)s+=R(x0+i*b.w*u,y0+j2*b.h*u,b.w*u,b.h*u,0,(i+j2)?C.gold2:C.coral2,C.brown,4,(i+j2)?K(b.k,+((i+j2)*.18).toFixed(2)):'');
@@ -409,14 +421,14 @@ B.cutf=b=>{const z=b.z||120,w=Math.max(tw(b.n,z),tw(b.d,z))+30,cx=w/2+90,k=b.k;l
 /* 시계: cs:[{h,m,s,name,nk,k(바늘이 나타나는 차례),hh:짧은바늘 강조,mh:긴바늘 강조,ml:분 숫자 보이는 차례,arc:[분a,분b],ak}] S=지름 */
 B.clock=b=>{const S=b.S||440,cs=b.cs||[b],R0=S/2,gp=b.gp||60;let out='',x=8;const pd=cs.some(c=>c.ml!=null)?S*.115:6,nm=cs.some(c=>c.name);
  cs.forEach(c=>{const cx=x+pd+R0,cy=pd+R0,P0=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];let s=`<circle cx="${cx}" cy="${cy}" r="${R0-6}" fill="#fff" stroke="${C.brown}" stroke-width="${S*.022}"/>`;
-  if(c.arc){const [a,z]=c.arc.map(v=>v*6),r=R0*.93,p=P0(a,r),q=P0(z,r);s+=P(`M${cx} ${cy}L${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 ${z-a>180?1:0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}z`,null,0,C[c.ac||'gold2'],K(c.ak))}
-  for(let i=0;i<60;i++){const M=i%5===0,p=P0(i*6,R0*.93),q=P0(i*6,R0*(M?.85:.89));s+=Ln(p[0],p[1],q[0],q[1],C.brown,M?S*.013:S*.006)}
-  if(c.ml!=null)for(let i=1;i<=12;i++){const p=P0(i*30,R0*1.115);s+=T(p[0],p[1],i*5===60?'0':i*5,S*.068,{c:C.blue,k:c.ml||0,d:c.ml?+(i%12*.12).toFixed(2):0})}
+  if(c.arc){const [a,z]=c.arc.map(v=>v*6),r=R0*.67,p=P0(a,r),q=P0(z,r);s+=P(`M${cx} ${cy}L${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 ${z-a>180?1:0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}z`,null,0,C[c.ac||'gold2'],K(c.ak))}
+  for(let i=0;i<60;i++){const M=i%5===0,p=P0(i*6,R0*.67),q=P0(i*6,R0*(M?.595:.635));s+=Ln(p[0],p[1],q[0],q[1],C.brown,M?S*.013:S*.006)}
+  if(c.ml!=null)for(let i=1;i<=12;i++){const p=P0(i*30,R0*1.115);s+=T(p[0],p[1],i*5===60?'0':i*5,S*.076,{c:C.blue,k:c.ml||0,d:c.ml?+(i%12*.12).toFixed(2):0})}
   const H=(a,l,w,col,k,back)=>{const p=P0(a,l),q=P0(a+180,back||0);return Ln(q[0],q[1],p[0],p[1],col,w,K(k))};
   if(c.h!=null){const ha=(c.h%12+(c.m||0)/60+(c.s||0)/3600)*30,ma=((c.m||0)+(c.s||0)/60)*6;
-   if(!c.noh)s+=H(ha,R0*.5,S*.034,c.hc?C[c.hc]:C.coral,c.hk!=null?c.hk:c.k);if(!c.nom)s+=H(ma,R0*.86,S*.022,c.mc?C[c.mc]:C.blue,c.mk!=null?c.mk:c.k);
-   if(c.s!=null)s+=H(c.s*6,R0*.84,S*.009,C.pink,c.sk!=null?c.sk:c.k,R0*.16)}
-  for(let i=1;i<=12;i++){const p=P0(i*30,R0*.715);s+=`<g stroke="#fff" stroke-width="${S*.022}" stroke-linejoin="round" opacity="${c.arc?0:1}">${T(p[0],p[1],i,S*.105,{c:'#fff'})}</g>`+T(p[0],p[1],i,S*.105,{c:C.ink})}
+   if(!c.noh)s+=H(ha,R0*.39,S*.044,c.hc?C[c.hc]:C.coral,c.hk!=null?c.hk:c.k);if(!c.nom)s+=H(ma,R0*.615,S*.022,c.mc?C[c.mc]:C.blue,c.mk!=null?c.mk:c.k);
+   if(c.s!=null)s+=H(c.s*6,R0*.64,S*.009,C.pink,c.sk!=null?c.sk:c.k,R0*.16)}
+  for(let i=1;i<=12;i++){const p=P0(i*30,R0*.795);s+=T(p[0],p[1],i,S*.094,{c:C.ink})}
   s+=`<circle cx="${cx}" cy="${cy}" r="${S*.028}" fill="${C.ink}"/>`;if(c.name)s+=T(cx,S+pd*2+S*.09,c.name,b.nz||S*.13,{c:C.brown,k:c.nk});out+=s;x+=S+pd*2+gp});
  return {w:x-gp+8,h:S+pd*2+(nm?S*.2:4),s:out,fz:S*.105}};
 /* 디지털시계 */
@@ -425,8 +437,8 @@ B.digi=b=>{const z=b.z||130,w=tw(b.v,z)+z*.9,h=z*1.5;return {w:w+8,h:h+8,s:G(R(4
 B.tband=b=>{const st=b.step||10,n=(b.b-b.a)/st,cw=b.cw||Math.min(150,1600/n),h=b.h||96,x0=70,y0=b.segs&&b.segs.some(g=>g.lab)?96:10;let s='';
  for(let i=0;i<n;i++)s+=R(x0+i*cw,y0,cw,h,0,C.soft,'#fff',3);const X=m=>x0+(m-b.a)/st*cw;
  (b.segs||[]).forEach(g=>{const m=(g.t-g.f)/st;for(let i=0;i<m;i++)s+=R(X(g.f+i*st),y0,cw*Math.min(1,m-i),h,0,C[g.c||'coral'],'#fff',3,K(g.k,+(i*.1).toFixed(2)));if(g.lab)s+=T((X(g.f)+X(g.t))/2,y0-46,g.lab,b.z||50,{c:C[g.c||'coral'],k:g.lk||g.k})});
- s+=R(x0,y0,cw*n,h,0,'none',C.grey,4);const maj=b.maj||60;for(let i=0;i<=n;i++){const m=b.a+i*st,M=m%maj===0;const hh=Math.floor(m/60)%12||12;s+=Ln(X(m),y0+h,X(m),y0+h+(M?26:12),C.brown,M?5:3);if(M)s+=T(X(m),y0+h+58,b.u==='초'?m+'초':maj===60?hh+'시':m,46,{c:C.brown});else if(b.minor!==false&&cw>66)s+=T(X(m),y0+h+42,(m%60)+(b.mu||'분'),30,{c:C.grey})}
- return {w:x0*2+cw*n,h:y0+h+90,s,fz:b.minor!==false&&cw>66?40:46}};
+ s+=R(x0,y0,cw*n,h,0,'none',C.grey,4);const maj=b.maj||60;for(let i=0;i<=n;i++){const m=b.a+i*st,M=m%maj===0;const hh=Math.floor(m/60)%12||12;s+=Ln(X(m),y0+h,X(m),y0+h+(M?26:12),C.brown,M?5:3);if(M)s+=T(X(m),y0+h+58,b.u==='초'?m+'초':maj===60?hh+'시':m,46,{c:C.brown});else if(b.minor!==false&&(cw>100||m%30===0))s+=T(X(m),y0+h+42,(m%60)+(b.mu||'분'),37,{c:C.grey})}
+ return {w:x0*2+cw*n,h:y0+h+90,s,fz:b.minor!==false?37:46}};
 /* 하루 띠: 오전·오후 두 줄, segs:[{f,t,k,c}] 시간 단위(0~24) */
 B.dayband=b=>{const cw=112,h=84,x0=150;let s='',y=10;[['오전',0],['오후',12]].forEach(([nm,o])=>{s+=T(x0-34,y+h/2,nm,52,{a:'end',c:o?C.blue:C.coral});for(let i=0;i<12;i++)s+=R(x0+i*cw,y,cw,h,0,C.soft,'#fff',3);
   (b.segs||[]).forEach(g=>{for(let v=Math.max(g.f,o);v<Math.min(g.t,o+12);v++)s+=R(x0+(v-o)*cw,y,cw,h,0,C[g.c||(o?'blue':'coral')],'#fff',3,K(g.k,+((v-g.f)*.08).toFixed(2)))});
@@ -436,24 +448,29 @@ B.cal=b=>{const cw=b.cw||124,ch=b.ch||78,z=48,W=cw*7;let s=b.name?T(W/2+4,34,b.n
  for(let r=0;r<rows;r++)for(let i=0;i<7;i++){const d=r*7+i-b.f+1,x=4+i*cw,Y=y+r*ch;s+=R(x,Y,cw,ch,0,'#fff',C.line,3);if(d<1||d>b.n)continue;(b.marks||[]).forEach(m=>{const q=m.xs.indexOf(d);if(q<0)return;const dl=+(q*(m.seq||0)).toFixed(2);s+=m.o?`<ellipse cx="${x+cw/2}" cy="${Y+ch/2}" rx="${cw*.36}" ry="${ch*.42}" fill="none" stroke="${C[m.c||'pink']}" stroke-width="6"${K(m.k,dl)}/>`:R(x+4,Y+4,cw-8,ch-8,12,C[m.c||'gold2'],null,0,K(m.k,dl))});s+=T(x+cw/2,Y+ch/2,d,z,{c:i===0?C.pink:i===6?C.blue:C.ink})}
  return {w:W+8,h:y+rows*ch+6,s,fz:36}};
 /* 시간 세로셈: cols:['시간','분','초'], rows:[{op,t:[],u:[단위],k|ks,small,cut:[],res}|{line,k}] */
-B.tv=b=>{const n=b.n,z=b.z||84,cw=b.cw||z*2.75,rh=z*1.22,x0=z*1.0;let s='',y=4;b.rows.forEach(r=>{if(r.line){s+=Ln(4,y+8,x0+n*cw+8,y+8,C.ink,6,K(r.k));y+=20;return}const h=r.small?rh*.62:rh;if(r.op)s+=OP(z*.42,y+h/2,r.op,z,C.brown);
-  r.t.forEach((v,i)=>{if(v===''||v==null)return;const k=r.ks?r.ks[i]:r.k,rx=x0+(i+1)*cw,zz=r.small?z*.56:z,u=r.u?r.u[i]:'',uz=zz*.6,uw=tw(u,uz)+zz*.1;const c=r.res?C.pink:r.small?C.pink:r.dim?C.grey:C.ink;
-   const nx=rx-Math.max(z*1.02,uw);s+=G(T(nx,y+h/2,v,zz,{a:'end',c})+(u?T(nx+zz*.08,y+h/2+zz*.12,u,uz,{a:'start',c:r.res?C.pink:C.brown}):''),k);
-   if(r.cut&&r.cut[i]){const w=tw(v,zz);s+=Ln(nx-w-6,y+h/2+zz*.3,nx+4,y+h/2-zz*.3,C.pink,5,K(r.cut[i]))}});y+=h});return {w:x0+n*cw+12,h:y+4,s,fz:z*.56}};
+B.tv=b=>{const n=b.n,z=b.z||84,rh=z*1.22,x0=z*1.05,uz=z*.6,UW=[...Array(n)].map((_,i)=>Math.max(...b.rows.map(r=>r.u&&r.u[i]?tw(r.u[i],uz):0))+z*.1),cr=[];let X=x0;UW.forEach(u=>{X+=z*1.3+u+z*.32;cr.push(X)});let s='',y=4;b.rows.forEach(r=>{if(r.line){s+=Ln(4,y+8,X+8,y+8,C.ink,6,K(r.k));y+=20;return}const h=r.small?rh*.62:rh;if(r.op)s+=OP(z*.42,y+h/2,r.op,z,C.brown);
+  r.t.forEach((v,i)=>{if(v===''||v==null)return;const k=r.ks?r.ks[i]:r.k,zz=r.small?z*.56:z,u=r.u?r.u[i]:'',c=r.res||r.small?C.pink:r.dim?C.grey:C.ink,nx=cr[i]-UW[i];
+   s+=G(T(nx,y+h/2,v,zz,{a:'end',c})+(u?T(nx+z*.08,y+h/2+z*.12,u,uz,{a:'start',c:r.res?C.pink:r.dim?C.grey:C.brown}):''),k);
+   if(r.cut&&r.cut[i]){const w=tw(v,zz);s+=Ln(nx-w-6,y+h/2+zz*.3,nx+4,y+h/2-zz*.3,C.pink,5,K(r.cut[i]))}});y+=h});return {w:X+14,h:y+4,s,fz:z*.56}};
 /* 달마다 날수 표 */
 B.mtab=b=>{const D=[31,28,31,30,31,30,31,31,30,31,30,31],cw=170,h1=66,h2=84;let s='';for(let i=0;i<12;i++){const x=4+(i%6)*cw,y=4+Math.floor(i/6)*(h1+h2+26);s+=R(x,y,cw,h1,0,'#f3ead9','#fff',3)+R(x,y+h1,cw,h2,0,'#fff',C.line,3);
   [['hl','hk','coral2'],['h2','h2k','blue2'],['h3','h3k','green2']].forEach(([p,k,c])=>{if(b[p]&&b[p].includes(i+1))s+=R(x+4,y+h1+4,cw-8,h2-8,12,C[c],null,0,K(b[k]))});
   s+=T(x+cw/2,y+h1/2,(i+1)+'월',42,{c:C.brown})+T(x+cw/2,y+h1+h2/2,D[i]+'일',50,{k:b.k||0,d:b.k?+(i*.1).toFixed(2):0})}return {w:cw*6+8,h:(h1+h2)*2+34,s,fz:42}};
 /* 주먹: 튀어나온 곳 4, 들어간 곳 3 */
-B.fist=b=>{const u=150;let s='',d='M40 330V210';const top=[],bot=[];for(let i=0;i<4;i++){const x=40+i*u*1.5;d+=`Q${x+u/2} 40 ${x+u} 210`;top.push(x+u/2);if(i<3){d+=`Q${x+u*1.25} 262 ${x+u*1.5} 210`;bot.push(x+u*1.25)}}const W=40+3*u*1.5+u;d+=`V330Q${W} 372 ${W-50} 372H90Q40 372 40 330z`;s+=P(d,C.brown,6,'#ffe3cc');
- const up=[['1월','8월'],['3월','10월'],['5월','12월'],['7월','']],dn=[['2월','9월'],['4월','11월'],['6월','']];up.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(top[i],168+j2*44,q,38,{c:C.coral})}));dn.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(bot[i],282+j2*44,q,38,{c:C.blue})}));return {w:W+44,h:384,s,fz:38}};
+B.fist=b=>{const u=150,O=110;let s='',d=`M${O} 340V218`;const top=[],bot=[];for(let i=0;i<4;i++){const x=O+i*u*1.5;d+=`C${x+2} 176 ${x+30} 146 ${x+u/2} 146S${x+u-2} 176 ${x+u} 218`;top.push(x+u/2);if(i<3){d+=`Q${x+u*1.25} 254 ${x+u*1.5} 218`;bot.push(x+u*1.25)}}const W=O+3*u*1.5+u;
+ d+=`V350Q${W} 446 ${W-150} 468H${O+150}Q${O} 446 ${O} 340z`;
+ s+=P(`M${O+150} 440H${W-150}V526H${O+150}z`,C.brown,6,'#ffe3cc')+R(O+112,512,W-O-224,54,14,C.blue2,C.brown,6)+P(d,C.brown,6,'#ffe3cc');
+ s+=P(`M${O+8} 268C${O-60} 262 ${O-96} 316 ${O-78} 372C${O-60} 428 ${O+20} 448 ${O+70} 430C${O+112} 412 ${O+100} 372 ${O+62} 362C${O+34} 352 ${O+40} 280 ${O+8} 268z`,C.brown,6,'#ffe3cc')+P(`M${O-56} 336Q${O-46} 306 ${O-14} 302`,'#e9b594',5);
+ const up=[['1월','8월'],['3월','10월'],['5월','12월'],['7월','']],dn=[['2월','9월'],['4월','11월'],['6월','']];up.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(top[i],196+j2*46,q,44,{c:C.coral})}));dn.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(bot[i],306+j2*46,q,44,{c:C.blue})}));return {w:W+50,s:`<g transform="translate(-10,-132)">${s}</g>`,fz:44,h:440}};
 /* ---- 배치 ---- */
-function layout(sc){const cols=sc.c,n=cols.length,ws=sc.w||(n===1?[1]:n===2?[.56,.44]:cols.map(()=>1/n)),gap=n>1?64:0,av=W0-gap*(n-1);let x=0,s='';const info=[];
- cols.forEach((bl,i)=>{const cw=av*ws[i],bs=bl.map(b=>({b,g:B[b.t](b)})),vg=sc.vg!=null?sc.vg:46;const th=bs.reduce((q,o)=>q+o.g.h,0)+vg*(bs.length-1),mw=Math.max(...bs.map(o=>o.g.w));
-  const f=Math.min(sc.max||1.35,(H0-8)/th,cw/mw);
+const MT=20;
+function layout(sc){const cols=sc.c,n=cols.length,ws=sc.w||(n===1?[1]:n===2?[.56,.44]:cols.map(()=>1/n)),gap=n>1?64:0,av=W0-gap*(n-1);let x=0,s='',top=0;const info=[];
+ if(sc.top){const g=B[sc.top.t](sc.top),q=Math.min(1.25,W0*.94/g.w);s+=`<g transform="translate(${((W0-g.w*q)/2).toFixed(1)},${MT}) scale(${q.toFixed(3)})">${g.s}</g>`;top=g.h*q+34;info.push({t:'top',scale:q,fz:Math.round((g.fz||40)*q),w:g.w*q,h:g.h*q})}
+ const HH=H0-top-MT*2;
+ cols.forEach((bl,i)=>{const cw=av*ws[i],bs=bl.map(b=>({b,g:B[b.t](b)})),vg=sc.vg!=null?sc.vg:bs.length>3?30:bs.length>2?40:58;
   /* 폭이 좁은 그림이 넓은 글 때문에 함께 작아지지 않게 하나씩 줄임 */
-  let hs=bs.map(o=>Math.min(o.b.mx||sc.max||1.35,(n>1?.98:.95)*cw/o.g.w)),tot=bs.reduce((q,o,j)=>q+o.g.h*hs[j],0),room=H0-8-vg*(bs.length-1);if(tot>room){const r=room/tot;hs=hs.map(v=>v*r);tot=room}
-  let y=(H0-tot-vg*(bs.length-1))/2;bs.forEach((o,j)=>{const q=hs[j],gx=x+(cw-o.g.w*q)/2;s+=`<g transform="translate(${gx.toFixed(1)},${y.toFixed(1)}) scale(${q.toFixed(3)})">${o.g.s}</g>`;info.push({t:o.b.t,scale:q,fz:Math.round((o.g.fz||40)*q),w:o.g.w*q,h:o.g.h*q});y+=o.g.h*q+vg});x+=cw+gap});
+  let hs=bs.map(o=>Math.min(o.b.mx||sc.max||(o.b.t==='grid'?Math.min(1.35,572/o.g.h):o.b.t==='grp'&&bs.length<3||o.b.t==='tv'?1.65:o.b.t==='digi'?1:1.35),(n>1?.925:.95)*cw/o.g.w)),tot=bs.reduce((q,o,j)=>q+o.g.h*hs[j],0),room=HH-vg*(bs.length-1);if(tot>room){const r=room/tot;hs=hs.map(v=>v*r);tot=room}
+  let y=top+MT+(HH-tot-vg*(bs.length-1))/2;bs.forEach((o,j)=>{const q=hs[j],gx=x+(cw-o.g.w*q)/2;s+=`<g transform="translate(${gx.toFixed(1)},${y.toFixed(1)}) scale(${q.toFixed(3)})">${o.g.s}</g>`;info.push({t:o.b.t,scale:q,fz:Math.round((o.g.fz||40)*q),w:o.g.w*q,h:o.g.h*q});y+=o.g.h*q+vg});x+=cw+gap});
  return {s,info}}
 function board(sc){return `<svg class="bd" viewBox="0 0 ${W0} ${H0}" font-family="Jua, sans-serif">${layout(sc).s}</svg>`}
 function renderScene(){
