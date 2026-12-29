@@ -1,0 +1,21 @@
+/* 이 묶음은 prog.py의 steps()와 leaf()가 차근차근 시리즈·받아쓰기 메뉴·우리 지역 고르기에만 넣음 */
+/* ===== 차근차근 시리즈: 셋을 나란히, 학기마다 바로 가기 ===== */
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) body main:has(>.sj .st)>:not(.sj):not(footer):not(.hjfoot):not(script):not(style){display:none!important}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(26px,3.2vw,64px);padding:clamp(10px,1.4vw,26px) var(--px) clamp(34px,3.8vw,68px)}
+.st-h{display:block;color:#1B2434}.st-h img{display:block;height:clamp(120px,11.5vw,200px);width:auto;max-width:100%;object-fit:contain;object-position:left bottom;transition:transform .2s}.st-h:hover img{transform:translateY(-5px)}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .st-h h3{margin:16px 0 0!important;font-size:clamp(23px,1.8vw,31px)!important;font-weight:800!important;letter-spacing:-.03em;line-height:1.25;color:#1B2434!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .st-h:hover h3{color:var(--ink)!important}
+.st-h small{display:block;margin-top:4px;font-size:clamp(15.5px,1.1vw,18px);line-height:1.5;color:#566074}
+.st ol{list-style:none;margin:clamp(14px,1.4vw,24px) 0 0;padding:0;border-top:2px solid #1B2434}.st li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0 14px;border-bottom:1px solid #E3E7EC;color:#1B2434}
+.st li b{font-size:15.5px;font-weight:650;color:var(--ink)}.st li span{order:3;grid-column:1/-1;font-size:clamp(17px,1.24vw,20px);font-weight:650;line-height:1.4;text-wrap:pretty}.st li i{font-style:normal;font-size:15.5px;color:#566074}.st li a:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}.st-h img{height:112px}}
+/* ===== 받아쓰기 메뉴 · 우리 지역 고르기: 흰 상자 없이 가는 선 ===== */
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .lt-p{background:none!important;border:0!important;border-top:2px solid #1B2434!important;border-radius:0!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .lt-r{padding-left:0!important;padding-right:0!important;border-color:#E3E7EC!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .lt-r.h{background:none!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .lt-r:not(.h):hover>b{color:#9A2F26}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main:has(>.lt-p)>h2{border:0!important;font-size:clamp(20px,1.5vw,24px)!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .rm-l{background:#EEF4F2!important;border-radius:8px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .lt-tabs{margin-top:0!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .lt-r{border-color:#E3E7EC!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main h2:has(+.lt-tabs){display:none!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main:has(>.lt-p,>.rm) .grid.grid{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main:has(>.lt-p)>h2{padding-left:0!important;margin-left:var(--mm,0px)!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main h2 .hj-hd{padding:0}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .rm-r h2{font-size:clamp(20px,1.5vw,25px)!important;margin:0 0 4px!important;padding:0 0 12px!important;border:0!important;border-bottom:2px solid #1B2434!important}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .rm-r .grid+h2{margin-top:36px!important}
+@media(max-width:560px){body main{--mm:8px}html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body main .lt-s:has(a:nth-child(10)){display:grid!important;grid-template-columns:repeat(5,1fr);margin:0!important}main:has(>.lt-p)>:is(.lt-p,.lt-tabs,h2,.grid),main>.rm{margin-left:8px!important;margin-right:8px!important}}
+@media(min-width:561px) and (max-width:820px){.st section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 34px;align-items:start}.st ol{margin-top:6px}}
