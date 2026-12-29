@@ -14,10 +14,10 @@
       h += '<button type="button" class="sp-q' + (d ? ' done' : '') + '" data-q="' + i + '"><span class="sp-th" data-t="' + i + '"></span><span class="sp-cap"><b>' + (i + 1) + '</b><span>' + SD.title(S[i]) + '</span><small>' + (d ? '{i:check}' + fmt(d.t) : S[i].n + '곳') + '</small></span></button>';
     }
     $('sdList').innerHTML = h;
-    BK.lazy(document.querySelectorAll('.sp-th'), function (t) { t.innerHTML = SD.svg(SD.make(S[+t.dataset.t]), 0).replace('<svg ', '<svg aria-hidden="true" ') });
+    BK.lazy(document.querySelectorAll('.sp-th'), function (t) { t.innerHTML = '<img alt="" decoding="async" src="' + SD.thumb(SD.make(S[+t.dataset.t])) + '">' });
   }
   var q = -1, m, found, miss, t0, tick, fin, ans = false;
-  function name(d) { return SD.OBJ[d.k][0] }
+  function name(d) { return d.n || SD.OBJ[d.k][0] }
   function open(k, push) {
     lv = Math.floor(k / 30);
     q = k; m = SD.make(S[k]); found = []; miss = 0; fin = false; ans = false;

@@ -8,7 +8,8 @@ var SD = (function () {
   function rn(r, a, b) { return a + r() * (b - a) }
   function pick(r, a) { return a[Math.floor(r() * a.length)] }
   function shuf(r, a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return a }
-  function f(n) { return Math.round(n * 10) / 10 }
+  var FP = 10;   /* 좌표 자릿수: 이야기 장면은 작은 무늬가 뭉개지지 않게 100 */
+  function f(n) { return Math.round(n * FP) / FP }
   function E(x, y, a, b) { b = b || a; return 'M' + f(x - a) + ' ' + f(y) + 'a' + f(a) + ' ' + f(b) + ' 0 1 1 ' + f(2 * a) + ' 0a' + f(a) + ' ' + f(b) + ' 0 1 1 ' + f(-2 * a) + ' 0Z' }
   function R(x, y, w, h, r) { r = Math.min(r || 0, w / 2, h / 2); if (!r) return 'M' + f(x) + ' ' + f(y) + 'h' + f(w) + 'v' + f(h) + 'h' + f(-w) + 'Z'; var a = 'a' + f(r) + ' ' + f(r) + ' 0 0 1 '; return 'M' + f(x + r) + ' ' + f(y) + 'h' + f(w - 2 * r) + a + f(r) + ' ' + f(r) + 'v' + f(h - 2 * r) + a + f(-r) + ' ' + f(r) + 'h' + f(2 * r - w) + a + f(-r) + ' ' + f(-r) + 'v' + f(2 * r - h) + a + f(r) + ' ' + f(-r) + 'Z' }
   function F(n, fn) { var s = ''; for (var i = 0; i < n; i++) s += fn(i); return s }
@@ -289,8 +290,8 @@ var SD = (function () {
   /* 빛: 색마다 왼쪽 위가 밝고 오른쪽 아래가 어두운 번짐(쓰는 색만 모아 그림 맨 앞에 넣음). bg = 배경(은은하게) */
   var GR = {};
   function tone(c, t) { var q = hx(c), m = t > 0 ? [255, 250, 236] : [38, 24, 70]; t = Math.abs(t); return '#' + q.map(function (v, i) { return ('0' + Math.round(v + (m[i] - v) * t).toString(16)).slice(-2) }).join('') }
-  function paint(c, bg) { if (!/^#[0-9A-F]{6}$/i.test(c)) return c; var k = (bg ? 'b' : 'o') + c.slice(1); GR[k] = 1; return 'url(#sd' + k + ')' }
-  function defs() { return Object.keys(GR).map(function (k) { var c = '#' + k.slice(1), b = k[0] === 'b'; return '<linearGradient id="sd' + k + '" x1=".2" y1="0" x2=".62" y2="1"><stop offset="0" stop-color="' + tone(c, b ? .16 : .3) + '"/><stop offset=".45" stop-color="' + c + '"/><stop offset="1" stop-color="' + tone(c, b ? -.07 : -.17) + '"/></linearGradient>' }).join('') + '<radialGradient id="sdsh"><stop offset="0" stop-color="#1B1440" stop-opacity=".34"/><stop offset=".55" stop-color="#1B1440" stop-opacity=".2"/><stop offset="1" stop-color="#1B1440" stop-opacity="0"/></radialGradient>' }
+  function paint(c, bg) { if (!/^#[0-9A-F]{6}$/i.test(c)) return c; var k = (bg === 2 ? 's' : bg ? 'b' : 'o') + c.slice(1); GR[k] = 1; return 'url(#sd' + k + ')' }
+  function defs() { return Object.keys(GR).map(function (k) { var c = '#' + k.slice(1), b = k[0] === 'b', n = k[0] === 's'; return '<linearGradient id="sd' + k + '" x1=".2" y1="0" x2=".62" y2="1"><stop offset="0" stop-color="' + tone(c, b ? .16 : n ? .22 : .3) + '"/><stop offset=".45" stop-color="' + c + '"/><stop offset="1" stop-color="' + tone(c, b ? -.07 : n ? -.12 : -.17) + '"/></linearGradient>' }).join('') + '<radialGradient id="sdsh"><stop offset="0" stop-color="#1B1440" stop-opacity=".34"/><stop offset=".55" stop-color="#1B1440" stop-opacity=".2"/><stop offset="1" stop-color="#1B1440" stop-opacity="0"/></radialGradient>' }
   function grad(id, a, b) { return '<linearGradient id="sd' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>' }
   function p(d, c, o) { return '<path d="' + d + '" fill="' + paint(c, 1) + '"' + (o ? ' opacity="' + o + '"' : '') + '/>' }
   function l(d, c, w, o) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (o ? ' opacity="' + o + '"' : '') + '/>' }
@@ -349,7 +350,7 @@ var SD = (function () {
       z: [['벽', 300, 386, 14, 60, 1, 1, ['clock', 'calendar', 'frame', 'clock'], 'h'], ['걸이', 28, 126, 116, 44, .82, 4, ['pan', 'ladle', 'mitt', 'ladle', 'board'], 'h'], ['선반', 30, 260, 84, 46, .96, 5, ['plates', 'jar', 'mug', 'vase', 'cactus', 'sauce', 'jar', 'books']], ['조리대', 134, 284, 179, 46, 1, 3, ['microwave', 'ricecooker', 'toaster', 'kettle', 'fruitbowl', 'mug', 'sauce'], '1'], ['냉장고', 300, 390, 264, 160, .96, 1, ['fridge'], '1'], ['바닥', 20, 380, 292, 52, 1.04, 4, ['bin', 'cat', 'grocery', 'petbowl', 'stool', 'dog', 'slippers']]] }
   ];
   var ALT = ['#E4572E', '#F2A541', '#F6D24A', '#5FA55A', '#2F9C93', '#3C7DC4', '#8562C2', '#E06C9C', '#8A5A3C', '#3B3F58'];
-  var KIND = { gone: '사라졌어요', color: '색이 바뀌었어요', add: '새로 생겼어요', size: '크기가 달라요', move: '자리가 옮겨졌어요', part: '한 부분이 없어졌어요', flip: '방향이 반대예요' };
+  var KIND = { gone: '사라졌어요', color: '색이 바뀌었어요', add: '새로 생겼어요', size: '크기가 달라요', move: '자리가 옮겨졌어요', part: '한 부분이 없어졌어요', swap: '다른 것으로 바뀌었어요', face: '모양이 달라요', flip: '방향이 반대예요' };
 
   /* ── 배경 세부(물건 뒤에만 놓임, 두 그림이 똑같음) ── */
   function sc(n, seed, x0, x1, y0, y1, fn) { var r = rng(seed); return F(n, function () { return fn(f(rn(r, x0, x1)), f(rn(r, y0, y1)), r) }) }
@@ -414,7 +415,32 @@ var SD = (function () {
     }
     return null;
   }
+  /* ── 이야기 장면(2026-12-29): 장면 하나를 상태 한 벌로 그림(scene_*.js). 다른 곳은 상태의 값 하나만 바꿔 다시 그리므로 나머지는 똑같음 ── */
+  var SCN = {}, CK = 0;
+  var tool = { f: f, E: E, R: R, F: F, star: star, rng: rng, tone: tone, s: l,
+    q: function (d, c, w, ln) { return '<path d="' + d + '" fill="' + (ln ? c : paint(c, 2)) + '" stroke="' + (ln || tone(c, -.5)) + '" stroke-width="' + (w || .75) + '" stroke-linejoin="round"/>' },
+    u: function (d, c, o) { return '<path d="' + d + '" fill="' + c + '"' + (o ? ' opacity="' + o + '"' : '') + '/>' },
+    lb: function (d, c, w, ln, cap) { var h = l(d, ln || tone(c, -.5), f(w + 1.4)) + l(d, c, w); return cap ? h.replace(/linecap="round"/g, 'linecap="butt"') : h },
+    clip: function (d, h) { var i = 'sdk' + (++CK); return '<clipPath id="' + i + '"><path d="' + d + '"/></clipPath><g clip-path="url(#' + i + ')">' + h + '</g>' } };
+  var FAM = { color: 'color', swap: 'color', gone: 'gone', add: 'add', size: 'size', move: 'move', part: 'part', face: 'part', flip: 'flip' };
+  function makeScene(s) {
+    var S = SCN[s.th], r = rng(s.seed * 7919), st = S.init(r, s.v), all = shuf(r, S.diffs(st, r, far)), D = [], used = {}, fam = {}, Rt = Object.assign({}, st);
+    var low = s.seed < 3000, zs = { '쉬움': [[3, 2], [3, 2]], '보통': low ? [[2], [3, 2, 1]] : [[2, 1], [3, 2, 1]], '도전': low ? [[2, 1], [3, 2, 1]] : [[1], [2, 1]] }[s.lv];   /* 다른 곳 크기 3 큼 · 2 중간 · 1 작음 */
+    function fits(d, gap) { return D.every(function (e) { return d.at.every(function (a) { return e.at.every(function (b) { return Math.abs(a[0] - b[0]) > (a[2] + b[2]) * .8 + gap || Math.abs(a[1] - b[1]) > (a[3] + b[3]) * .8 + gap }) }) }) }
+    /* [크기 묶음, 사이 간격, 1 = 같은 종류가 몰리지 않게 · -1 = 종류를 가리지 않음] 차례로 느슨하게 */
+    [[0, 26, 1], [0, 14, 0], [1, 14, 0], [1, 6, 0], [1, 6, -1]].forEach(function (p) {
+      all.forEach(function (d) {
+        var k = FAM[d.k];
+        if (D.length >= s.n || used[d.g] || zs[p[0]].indexOf(d.z) < 0 || (p[2] >= 0 && s.kinds.indexOf(k) < 0) || (p[2] > 0 && (fam[k] || 0) > s.n / 2.4) || !fits(d, p[1])) return;
+        D.push(d); used[d.g] = 1; fam[k] = (fam[k] || 0) + 1; Object.assign(Rt, d.set);
+      });
+    });
+    D = D.map(function (d) { return { kind: d.k, n: d.n, k: d.g, set: d.set, idx: -1, at: d.at.map(function (a) { return [s.mir ? 400 - a[0] : a[0], a[1], Math.max(6, a[2]), Math.max(6, a[3])] }) } });
+    D.forEach(function (d) { d.r = Math.max(d.at[0][2], d.at[0][3]) });
+    return { s: s, th: THEMES[s.th], scene: S, st: st, SR: Rt, L: [], R: [], D: D };
+  }
   function make(s) {
+    if (SCN[s.th]) return makeScene(s);
     var r = rng(s.seed * 7919), th = THEMES[s.th], L = [], cnt = {}, zc = th.z.map(function () { return 0 });
     var Z = th.z.map(function (z) { var q = z.slice(); if (s.mir) { q[1] = 400 - z[2]; q[2] = 400 - z[1] } return q });
     function tryAdd(zi, B, lim) {
@@ -479,18 +505,22 @@ var SD = (function () {
     return h + '</g>';
   }
   function shadow(o, z) { return o.gone || /[sh]/.test(z[8] || '') || z[0] === '바다' || z[0] === '연못' ? '' : '<ellipse cx="' + f(o.x + o.w * .05) + '" cy="' + f(o.y) + '" rx="' + f(o.w * .56) + '" ry="' + f(Math.min(6.5, 2.2 + o.w * .045)) + '" fill="url(#sdsh)"/>' }
+  function draw(m, st) { GR = {}; CK = 0; FP = 100; var h = m.scene.draw(Object.assign({}, st, { lite: m.lite })); FP = 10; return h }
   function scene(m, side) {
+    if (m.scene) { var sb = draw(m, side ? m.SR : m.st); return '<clipPath id="sdclip"><rect width="400" height="300"/></clipPath><g clip-path="url(#sdclip)">' + (m.s.mir ? '<g transform="matrix(-1 0 0 1 400 0)">' + sb + '</g>' : sb) + '</g>' }
     var A = (side ? m.R : m.L).slice().sort(function (a, b) { return a.z - b.z || a.y - b.y }), z = m.th.z, bk; GR = {}; bk = m.th.back(m.s.v) + BX[m.th.name](m.s.v);
     return '<clipPath id="sdclip"><rect width="400" height="300"/></clipPath><g clip-path="url(#sdclip)">' + (m.s.mir ? '<g transform="matrix(-1 0 0 1 400 0)">' + bk + '</g>' : bk) + A.map(function (o) { return shadow(o, z[o.z]) + objSvg(o) }).join('') + '</g>';
   }
   var UID = 0;
   function svg(m, side) {
-    var u = 'u' + (++UID) + '_', body = scene(m, side); body = ('<defs>' + defs() + '</defs>' + body).replace(/id="sd/g, 'id="' + u + 'sd').replace(/url\(#sd/g, 'url(#' + u + 'sd');
+    var u = 'u' + (++UID) + '_', body = scene(m, side); body = ('<defs>' + defs() + '</defs>' + body).replace(/id="sd/g, 'id="' + u + 'sd').replace(/url\(#sd/g, 'url(#' + u + 'sd').replace(/href="#sd/g, 'href="#' + u + 'sd');
     return '<svg class="sd-svg" data-side="' + side + '" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">' + body + '<g class="sd-marks" pointer-events="none"></g></svg>';
   }
+  /* 목록의 작은 그림: 그림 파일처럼 한 장으로(화면에 조각을 늘어놓지 않아 느린 컴퓨터에서도 가볍게) */
+  function thumb(m) { m.lite = 1; var h = svg(m, 0); m.lite = 0; return 'data:image/svg+xml,' + encodeURIComponent(h) }
   /* 누른 곳: 물건 크기 안(조금 넉넉하게) → 가장 가까운 것 */
   function hit(m, x, y) { var best = -1, bd = 1; m.D.forEach(function (d, i) { d.at.forEach(function (q) { var t = Math.max(Math.abs(q[0] - x) / (q[2] + 9), Math.abs(q[1] - y) / (q[3] + 9)); if (t < bd) { bd = t; best = i } }) }); return best }
   function title(s) { return THEMES[s.th].name }
-  return { specs: specs, make: make, svg: svg, hit: hit, title: title, objSvg: objSvg, KIND: KIND, OBJ: O, THEMES: THEMES };
+  return { tool: tool, scene: function (i, S) { SCN[i] = S }, specs: specs, make: make, svg: svg, thumb: thumb, draw: draw, hit: hit, title: title, objSvg: objSvg, KIND: KIND, OBJ: O, THEMES: THEMES };
 })();
-if (typeof module !== 'undefined') module.exports = SD;
+if (typeof module !== 'undefined') { module.exports = SD; SD.scene(0, require('./scene_spring.js')(SD.tool, require('./people.js')(SD.tool))); }

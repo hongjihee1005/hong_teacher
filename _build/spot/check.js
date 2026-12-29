@@ -6,6 +6,16 @@ for (var g = 1; g <= 6; g++) {
   S.forEach(function (s, i) {
     var m = SD.make(s), id = g + '학년 ' + (i + 1) + '번 ' + m.th.name + ' ';
     if (m.D.length !== s.n) no(id + '다른 곳 ' + m.D.length + '/' + s.n);
+    if (m.scene) {   /* 이야기 장면: 바꾼 값마다 그림이 실제로 달라지고, 다 되돌리면 왼쪽 그림과 똑같은지 */
+      var base = SD.draw(m, m.st), all = SD.draw(m, m.SR), gs = {}; if (/NaN|undefined/.test(base + all)) no(id + '그림 값 오류');
+      if (SD.draw(m, Object.assign({}, m.SR, m.D.reduce(function (o, d) { Object.keys(d.set).forEach(function (k) { o[k] = m.st[k] }); return o }, {}))) !== base) no(id + '정답 아닌 곳이 다름');
+      m.D.forEach(function (d, a) {
+        if (gs[d.k]) no(id + '한 물건을 두 번 바꿈 ' + d.n); gs[d.k] = 1;
+        if (SD.draw(m, Object.assign({}, m.st, d.set)) === base) no(id + '바뀌지 않음 ' + d.n);
+        d.at.forEach(function (p) { if (SD.hit(m, p[0], p[1]) !== a) no(id + '누르기 판정 ' + d.n); if (p[0] < 3 || p[0] > 397 || p[1] < 3 || p[1] > 297) no(id + '그림 밖 ' + d.n) });
+      });
+      var sk = m.th.name + base; if (seen[sk]) dup++; seen[sk] = 1; ns.push(m.D.length); return;
+    }
     m.D.forEach(function (d, a) {
       if (d.kind !== 'add' && SD.objSvg(m.L[d.idx]) === SD.objSvg(m.R[d.idx])) no(id + '바뀌지 않음 ' + d.kind);
       d.at.forEach(function (p) { if (SD.hit(m, p[0], p[1]) !== a) no(id + '누르기 판정 ' + d.kind + ' ' + d.k) });

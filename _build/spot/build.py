@@ -7,7 +7,7 @@
 화면: 아래 BODY + page.css + app.js, 위 막대·글꼴·공통 도구는 _build/break/. 공통 덮개는 입히지 않습니다.
 고친 뒤 루트에서 python3 _build/logo/logo.py (자동 보완 run_all.py에도 들어 있음). 여러 번 실행해도 안전합니다.
 """
-import sys, shutil, subprocess, pathlib
+import re, sys, shutil, subprocess, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
@@ -33,10 +33,17 @@ BODY = """<section id="sdPick"><div class="sp-hd"><div><h1>{G}학년 틀린 그�
 </div></section>
 <div id="sdSheet" aria-hidden="true"></div>"""
 
+NODE = re.compile(r"^if \(typeof module !== 'undefined'\).*$", re.M)
+SCENES = [(0, 'scene_spring.js', 'SDSPRING')]   # (장면 번호, 파일, 함수) — 이야기 장면
+
+def gen():
+    js = kit.rd(HERE / 'spot.js') + kit.rd(HERE / 'people.js') + ''.join(kit.rd(HERE / f) for _, f, _ in SCENES)
+    return NODE.sub('', js) + '\nvar SDP = SDPEOPLE(SD.tool);' + ''.join(f'SD.scene({i}, {fn}(SD.tool, SDP));' for i, _, fn in SCENES)
+
 def build(g):
     return kit.page(ROOT / 'break' / 'spot' / f'g{g}.html', room='spot', grade=g, title=f'{g}학년 틀린 그림 찾기', desc=f'{g}학년 쉬는 시간 틀린 그림 찾기 90개(쉬움·보통·도전)',
                     css=kit.rd(HERE / 'page.css'), body=BODY.replace('{G}', str(g)).replace('{INTRO}', GRADES[g]),
-                    js=kit.rd(HERE / 'spot.js').replace("if (typeof module !== 'undefined') module.exports = SD;", '') + f'\nwindow.SDG={g};\n' + kit.rd(HERE / 'app.js'), how=HOW)
+                    js=gen() + f'\nwindow.SDG={g};\n' + kit.rd(HERE / 'app.js'), how=HOW)
 
 if __name__ == '__main__':
     if shutil.which('node'):
