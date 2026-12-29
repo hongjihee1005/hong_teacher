@@ -41,6 +41,9 @@ function SDSPRING(t, P) {
     return q(R(-15, -12, 30, 12), '#F0DDB6', .5) + u(R(-15, -12, 30, 3), '#1B1440', .16) + q(R(-3.4, -9.6, 7, 9.6), '#8A5A38', .5) + s('M.1 -9.6V0', '#5E3A22', .4) + (win ? q(R(-11.6, -9, 5, 4.6) + R(7, -9, 5, 4.6), '#FFF9EA', .5) + s('M-9.1 -9V-4.4M-11.6 -6.7H-6.6M9.5 -9V-4.4M7 -6.7H12', '#8A5A38', .4) : '') +
       q('M-19 -10.6C-19 -20 -9 -24.6 0 -24.6S19 -20 19 -10.6Q0 -13.6 -19 -10.6Z', '#D9B45F', .6) + s('M-14 -12.4Q-12 -19 -4 -23M-6 -12.8Q-5 -18 -1 -24M5 -12.8Q5 -18 2 -24M13 -12.4Q11 -19 5 -23.4M-17.4 -14.6Q0 -18 17.4 -14.6M-13 -19.6Q0 -22 13 -19.6', '#9C7430', .45, .75);
   }
+  /* 청사초롱: 곧은 통 모양, 붉은 천에 푸른 천을 이어 닮(둥근 홍등으로 그리지 말 것) */
+  var RED = '#D8493F', BLUE = '#2F62A8';
+  function lantern(c) { return s('M0 -29.4V-26.6', '#5E3A22', .7) + q(R(-4, -24.6, 8, 7.4), c, .5) + q(R(-4, -17.4, 8, 4), c === RED ? BLUE : RED, .5) + s('M-1.4 -24.4V-13.6M1.4 -24.4V-13.6', '#1B1440', .35, .3) + q(R(-4.7, -26.6, 9.4, 2.2, .5) + R(-4.7, -13.6, 9.4, 1.8, .5), '#8A5A38', .4) }
   function pavilion(st) {
     var c = st.pavC;
     return sh(2, 1, 40, 4.4, .24) + q('M-31 1L-28 -5H28L31 1Z', '#C8C1B2', .6) + s('M-20 -5L-21.4 1M-7 -5L-7.4 1M7 -5L7.4 1M20 -5L21.4 1M-29.6 -2H29.6', '#8C8474', .5) + q(R(-25, -8.4, 50, 3.6), '#B98755', .5) + s('M-25 -6.6H25', '#7A5130', .4) +
@@ -48,7 +51,7 @@ function SDSPRING(t, P) {
       (st.rail ? s('M-20.6 -15.4H-9.8M-20.6 -12H-9.8M9.8 -15.4H20.6M9.8 -12H20.6', '#7A5130', 1.1) + s('M-17 -15.4V-8.4M-13.4 -15.4V-8.4M13.4 -15.4V-8.4M17 -15.4V-8.4', '#7A5130', .7) : '') +
       q(R(-26, -32, 52, 4.4, .6), '#3F8F7C', .5) + u(F(9, function (i) { return E(-22 + i * 5.5, -29.8, 1.1) }), '#FFD35C') + u(F(8, function (i) { return E(-19.2 + i * 5.5, -29.8, .7) }), '#E4572E') +
       q('M-41 -33.6C-31 -35 -22 -41 -17.6 -51H17.6C22 -41 31 -35 41 -33.6L38 -30.6Q0 -36 -38 -30.6Z', c, .7) + tiles(-37, 37, -50.4, -33.6, 19, .5) + q('M-19 -53.6Q0 -50.4 19 -53.6L18 -50.2Q0 -47.8 -18 -50.2Z', tone(c, -.3), .5) + q('M-41 -33.6L-37.6 -33Q-22 -37.6 -17.6 -50.8H-15Q-20 -37 -38 -30.6ZM41 -33.6L37.6 -33Q22 -37.6 17.6 -50.8H15Q20 -37 38 -30.6Z', tone(c, -.2), .4) + s('M-38 -31Q0 -36.2 38 -31', tone(c, .45), .9, .85) +
-      (st.lant ? s('M0 -29V-25', '#5E3A22', .7) + q('M-3.4 -24.6H3.4Q5.4 -20.6 3.4 -16.6H-3.4Q-5.4 -20.6 -3.4 -24.6Z', st.lantC, .5) + q(R(-2.6, -25.8, 5.2, 1.6, .5) + R(-2.6, -16.8, 5.2, 1.4, .5), '#5E3A22', .3) + s('M0 -15.4V-12M-1.2 -15.4V-13M1.2 -15.4V-13', '#E8B23A', .5) + s('M-1.2 -24Q-2.4 -20.6 -1.2 -17M1.2 -24Q2.4 -20.6 1.2 -17', '#1B1440', .35, .35) : '');
+      (st.lant ? lantern(st.lantC) : '');
   }
   /* 돌담: 둥근 돌을 쌓고 기와를 얹음 */
   function wall() { var h = sh(8, 1, 42, 3, .2) + q('M-26 -14Q8 -17 44 -13L45 1Q8 3 -26 1Z', '#CDBFA4', .6), r = rng(33); for (var j = 0; j < 3; j++) for (var i = 0; i < 10; i++) { var x = -23 + i * 7.1 + (j % 2) * 3, y = -10.6 + j * 4.3; if (x < 43) h += q(E(x, y, rn(r, 2.7, 3.4), rn(r, 1.6, 2)), pick(r, ['#B9AE9C', '#A89C8A', '#C9BFAE', '#9E948A']), .4) } h += q('M-28 -14Q8 -17.6 46 -13L44 -18.4Q8 -22.6 -26 -19Z', '#5F6B78', .5) + s(F(14, function (i) { var x = -24 + i * 5.1; return 'M' + f(x) + ' ' + f(-19 - Math.sin((i + 1) / 5) * 1.6) + 'l-.6 4.6' }), '#2E3644', .5, .7) + s('M-26.4 -18.6Q8 -22 44 -18', '#A9B4C2', .7, .8); return h }
@@ -158,7 +161,7 @@ function SDSPRING(t, P) {
     ['a', 'b'].forEach(function (k) { var o = st[k]; if (!(o.armUp && !o.girl) && (o.pat === 'star' || o.pat === 'heart')) o.pat = 'dot' });
     st.c.act = pick(r, ['bubble', 'bubble', 'pinwheel']); st.c.holdC = pick(r, ACC); st.c.skirt = st.c.girl; st.c.mouth = st.c.act === 'bubble' ? 'o' : 'open'; st.c.eye = ''; st.c.shoe = pick(r, ACC); if (st.c.hair === 'hat') st.c.hair = 'boy'; if (st.c.act === 'bubble') st.c.pat = st.c.pat === 'heart' || st.c.pat === 'star' ? 'stripe' : st.c.pat;
     st.d.act = 'string'; st.d.skirt = st.d.girl; st.d.mouth = 'open'; st.d.shoe = pick(r, ACC); st.d.glass = 0;
-    var A = { cl: [[214, 30, 0, 1.05], [330, 66, 1, 1], [388, 26, 0, .8]], sun: r() < .5 ? [300, 34] : [352, 40], birds: 3 + Math.floor(r() * 2), pavC: pick(r, ['#4F6478', '#5B6B62', '#6B5A63']), rail: 1, lant: 1, lantC: pick(r, ['#E8506A', '#F2A541', '#4AA9CF']), hanC: pick(r, ['#5B6B7A', '#6E6470']), hwin: 1, cwin: 1, chim: 1, hole: r() < .5 ? 1 : 0, sq: 1, house: 1, houseC: pick(r, ['#D9583F', '#3F7FB8', '#5FA55A']), mag: 1, matC: pick(r, ['#E8606A', '#5B8FD0', '#5FA97A', '#E8963A']), boxC: pick(r, ['#D9583F', '#3F8F7C', '#8A5A8E']), gim: 8, saus: 1, berry: 5, plateC: pick(r, ACC), botC: pick(r, ['#4AA9CF', '#7DBB63', '#F2A541']), bot: 1, handle: 1, clothC: pick(r, ['#EF6C57', '#5B8FD0', '#5FA97A']), clothP: 1, bagC: pick(r, ['#5B8FD0', '#F2B84B', '#E8607A', '#6FA97A']), zip: 1, badge: 1, bag: 1, sh1: 1, sh1C: pick(r, ACC), sh2C: pick(r, ACC), dogC: pick(r, ['#E3A862', '#F7EFE2', '#B98755']), scarf: 1, scarfC: pick(r, ['#E4572E', '#4AA9CF']), dogF: r() < .5 ? 1 : 0, animal: pick(r, ['rabbit', 'hen']), rabC: pick(r, ['#FFFFFF', '#EBD3B4']), clover: 1, chickC: '#FFD84D', chicks: 3, hen: 1, fly: [58, 252], flyC: pick(r, ['#F28A5B', '#FFD166', '#8FB8F0']), flyOn: 1, lady: 1, sn: r() < .5 ? 1 : 0, snC: '#C98B4A', kiteK: pick(r, ['bangpae', 'gaori']), kiteC: pick(r, ['#E4572E', '#3F7FB8', '#8562C2']), kiteC2: pick(r, ['#FFD166', '#7DCBB0']), tail: 1, tu: [pick(r, ['#E8506A', '#F6B93B']), pick(r, ['#F28FA5', '#C59BE0']), pick(r, ['#E8506A', '#FFD166'])], tuOn: 1, bub: [[134, 172, 5], [147, 158, 7.6], [163, 172, 4], [166, 146, 5.4], [184, 156, 3.4], [186, 134, 6.4], [206, 122, 4.2]], ball: 1, ballC: pick(r, ['#E8506A', '#4AA9CF']), fo: 1, pine: 1, tr1: 1, tr2: 1, magF: 0 };
+    var A = { cl: [[214, 30, 0, 1.05], [330, 66, 1, 1], [388, 26, 0, .8]], sun: r() < .5 ? [300, 34] : [352, 40], birds: 3 + Math.floor(r() * 2), pavC: pick(r, ['#4F6478', '#5B6B62', '#6B5A63']), rail: 1, lant: 1, lantC: (r(), RED), hanC: pick(r, ['#5B6B7A', '#6E6470']), hwin: 1, cwin: 1, chim: 1, hole: r() < .5 ? 1 : 0, sq: 1, house: 1, houseC: pick(r, ['#D9583F', '#3F7FB8', '#5FA55A']), mag: 1, matC: pick(r, ['#E8606A', '#5B8FD0', '#5FA97A', '#E8963A']), boxC: pick(r, ['#D9583F', '#3F8F7C', '#8A5A8E']), gim: 8, saus: 1, berry: 5, plateC: pick(r, ACC), botC: pick(r, ['#4AA9CF', '#7DBB63', '#F2A541']), bot: 1, handle: 1, clothC: pick(r, ['#EF6C57', '#5B8FD0', '#5FA97A']), clothP: 1, bagC: pick(r, ['#5B8FD0', '#F2B84B', '#E8607A', '#6FA97A']), zip: 1, badge: 1, bag: 1, sh1: 1, sh1C: pick(r, ACC), sh2C: pick(r, ACC), dogC: pick(r, ['#E3A862', '#F7EFE2', '#B98755']), scarf: 1, scarfC: pick(r, ['#E4572E', '#4AA9CF']), dogF: r() < .5 ? 1 : 0, animal: pick(r, ['rabbit', 'hen']), rabC: pick(r, ['#FFFFFF', '#EBD3B4']), clover: 1, chickC: '#FFD84D', chicks: 3, hen: 1, fly: [58, 252], flyC: pick(r, ['#F28A5B', '#FFD166', '#8FB8F0']), flyOn: 1, lady: 1, sn: r() < .5 ? 1 : 0, snC: '#C98B4A', kiteK: pick(r, ['bangpae', 'gaori']), kiteC: pick(r, ['#E4572E', '#3F7FB8', '#8562C2']), kiteC2: pick(r, ['#FFD166', '#7DCBB0']), tail: 1, tu: [pick(r, ['#E8506A', '#F6B93B']), pick(r, ['#F28FA5', '#C59BE0']), pick(r, ['#E8506A', '#FFD166'])], tuOn: 1, bub: [[134, 172, 5], [147, 158, 7.6], [163, 172, 4], [166, 146, 5.4], [184, 156, 3.4], [186, 134, 6.4], [206, 122, 4.2]], ball: 1, ballC: pick(r, ['#E8506A', '#4AA9CF']), fo: 1, pine: 1, tr1: 1, tr2: 1, magF: 0 };
     for (var k in A) st[k] = A[k];
     /* 처음부터 없는 것 셋: 오른쪽 그림에 '새로 생김'이 될 수 있음 */
     ['sq', 'lady', 'ball', 'flyOn', 'bot', 'chim', 'house', 'hole', 'sn', 'pine'].map(function (k) { return [r(), k] }).sort(function (a, b) { return a[0] - b[0] }).slice(0, 3).forEach(function (a) { st[a[1]] = 0 });
@@ -228,7 +231,9 @@ function SDSPRING(t, P) {
   var ALT = ['#E4572E', '#F2A541', '#F6D24A', '#5FA55A', '#2F9C93', '#3C7DC4', '#8562C2', '#E06C9C', '#8A5A3C'];
   function diffs(st, r, far) {
     var L = [];
-    function col(old) { return pick(r, ALT.slice().sort(function (x, y) { return far(y, old) - far(x, old) }).slice(0, 5)) }
+    function lum(c) { return parseInt(c.slice(1, 3), 16) * .3 + parseInt(c.slice(3, 5), 16) * .59 + parseInt(c.slice(5, 7), 16) * .11 }
+    /* 흑백으로 뽑아도 보이게 밝기도 다른 색에서 고름 */
+    function col(old) { var B = ALT.concat('#2B3F73', '#7A2E3A', '#FBE38A', '#BFE0F5').filter(function (c) { return Math.abs(lum(c) - lum(old)) > 34 }); return pick(r, B.sort(function (x, y) { return far(y, old) - far(x, old) }).slice(0, 5)) }
     function add(n, k, z, gr, at, set) { L.push({ n: n, k: k, z: z, g: gr, at: typeof at[0] === 'number' ? [at] : at, set: set }) }
     function one(k, v) { var o = {}; o[k] = v; return o }
     function has(n, key, z, gr, at) { add(n, st[key] ? 'gone' : 'add', z, gr, at, one(key, st[key] ? 0 : 1)) }
@@ -243,8 +248,8 @@ function SDSPRING(t, P) {
       kc('윗옷', 'top', big ? 2 : 1, sit ? (up ? a(4, -27, 19, 13) : a(0, -26, 16, 13)) : big ? a(2, -42, 18, 14) : a(4, -43, 18, 18), function (v) { v.patC = '#FFFFFF'; v.btnC = '#FFFFFF' });
       kc(o.girl ? '치마' : '바지', 'bot', big ? 2 : 1, sit ? a(0, -7, 19, 8) : a(0, -25, 13, 8));
       if (!big) return;
-      var hk = o.hair, hn = { pig: '머리끈', bob: '머리 리본', pony: '머리끈', bun: '머리 리본', cap: '모자', hat: '모자 띠' }[hk];
-      var ha = { pig: [a(-15, hy + 19, 4, 4), a(15, hy + 19, 4, 4)], bob: a(7.2, hy - 9.5, 5, 4), pony: [a(10, hy - 10, 4, 4.4), a(-8.4, hy - 6.2, 3, 3)], bun: [a(-9.4, hy - 10.6, 4.4, 3), a(9.4, hy - 10.6, 4.4, 3)], cap: a(o.turn < 0 ? -2.6 : 2.6, hy - 11.4, 17, 9), hat: a(0, hy - 10, 13, 4) }[hk];
+      var hk = o.hair, hn = { pig: '머리끈', bob: '머리 리본', pony: '머리끈', bun: '머리끈', cap: '모자', hat: '모자 띠' }[hk];
+      var ha = { pig: [a(-15, hy + 19, 4, 4), a(15, hy + 19, 4, 4)], bob: a(7.2, hy - 9.5, 5, 4), pony: [a(10, hy - 10, 4, 4.4), a(-8.4, hy - 6.2, 3, 3)], bun: a(0, hy - 16.6, 7, 3), cap: a(o.turn < 0 ? -2.6 : 2.6, hy - 11.4, 17, 9), hat: a(0, hy - 10, 13, 4) }[hk];
       if (ha) kc(hn, 'acc', hk === 'cap' ? 2 : 1, ha);
       if (ha && hk !== 'cap' && hk !== 'hat') ks(hn, 'part', 1, ha, { acc: 0 });
       if (hk === 'cap') ks('모자의 별', 'part', 1, a(0, hy - 12.6, 4, 4), { badge: 0 });
@@ -266,12 +271,12 @@ function SDSPRING(t, P) {
     }
     kid('a', '왼쪽에 앉은 아이', 184, 249, 1, 1); kid('b', '오른쪽에 앉은 아이', 298, 249, 1, 1); kid('c', st.c.act === 'bubble' ? '비눗방울 부는 아이' : '바람개비 든 아이', 104, 241, 1); kid('d', '연 날리는 아이', 218, 190, .56);
     /* 하늘 */
-    [['위쪽 구름', 31, 15], ['산 위 구름', 25, 11]].forEach(function (c, i) { var o = st.cl[i], b = [o[0], o[1] - 9, c[1], c[2] + 2], cl = st.cl.slice(); cl[i] = 0; add(c[0], 'gone', 3, 'cl' + i, b, { cl: cl }); cl = st.cl.slice(); cl[i] = [o[0], o[1], o[2], o[3] * .66]; add(c[0], 'size', 3, 'cl' + i, b, { cl: cl }) });
+    [['위쪽 구름', 34, 16], ['산 위 구름', 25, 11]].forEach(function (c, i) { var o = st.cl[i], b = [o[0], o[1] - 9, c[1], c[2] + 2], cl = st.cl.slice(); cl[i] = 0; add(c[0], 'gone', 3, 'cl' + i, b, { cl: cl }); cl = st.cl.slice(); cl[i] = [o[0], o[1], o[2], o[3] * .66]; add(c[0], 'size', 3, 'cl' + i, b, { cl: cl }) });
     function bird(i) { return [BIRD[i][0], BIRD[i][1] - 1.6, 6, 4] }
     add('새 한 마리', 'gone', 1, 'bird', bird(st.birds - 1), { birds: st.birds - 1 }); add('새 한 마리', 'add', 1, 'bird', bird(st.birds), { birds: st.birds + 1 });
     color('연', 'kiteC', 2, 'kite', [265, 61, 19, 36]); add('연 꼬리', 'part', 2, 'kite', st.kiteK === 'bangpae' ? [260, 81, 15, 15] : [259, 85, 8, 17], { tail: 0 });
     /* 언덕과 마을 */
-    color('정자 지붕', 'pavC', 3, 'pav', [340, 106, 39, 12]); add('정자 난간', 'part', 1, 'pav', [[325.5, 134, 6, 4], [354.5, 134, 6, 4]], { rail: 0 }); add('정자 등불', 'part', 1, 'pav', [340, 126, 5, 8], { lant: 0 }); color('정자 등불', 'lantC', 1, 'pav', [340, 126, 5, 7]);
+    color('정자 지붕', 'pavC', 3, 'pav', [340, 106, 39, 12]); add('정자 난간', 'part', 1, 'pav', [[325.5, 134, 6, 4], [354.5, 134, 6, 4]], { rail: 0 }); add('청사초롱', 'gone', 1, 'pav', [340, 127, 5.4, 8], { lant: 0 }); add('청사초롱', 'color', 1, 'pav', [340, 127, 5.4, 8], { lantC: BLUE });
     color('기와집 지붕', 'hanC', 2, 'han', [208, 123, 20, 6]); part('기와집 창문', 'hwin', 1, 'han', [199.4, 131.6, 3.4, 3.4]); part('초가집 창문', 'cwin', 1, 'cho', [243, 136.2, 9, 3]);
     has('굴뚝', 'chim', 2, 'chim', [185, 126, 6, 15]); has('전나무', 'pine', 2, 'pine', [270, 126, 9, 12]);
     add('작은 벚나무', 'gone', 2, 'tr1', [312, 168, 8, 10], { tr1: 0 }); add('작은 나무', 'gone', 2, 'tr2', [150, 158, 8, 10], { tr2: 0 });
