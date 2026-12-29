@@ -219,10 +219,11 @@ button{font:inherit;cursor:pointer}
 .eqr{font:5.6cqi/1.15 "Jua";color:var(--ink);display:flex;align-items:center;gap:.5cqi;white-space:nowrap}
 .eqr.sm{font-size:4cqi}
 .eqr .ab{color:#e5677c;min-width:1em;text-align:center}
-.eqr .ab.bx{border:.3cqi solid #e5677c;border-radius:1cqi;padding:0 .8cqi}
+.eqr .ab.bx{border:.3cqi solid #e5677c;border-radius:1cqi;padding:0 .8cqi;margin:0 .7cqi}
+.sub span{word-break:keep-all;text-wrap:pretty;line-height:1.3}
 [data-k]{opacity:0;transition:opacity .45s var(--d,0s)}
 [data-k].on{opacity:1}
-.mnote{font:2.6cqi/1.35 "Jua";color:#4a3426;background:#fff4d6;border-radius:1.2cqi;padding:1cqi 2.4cqi;max-width:44cqi;text-align:center}
+.mnote{font:2.6cqi/1.35 "Jua";color:#4a3426;background:#fff4d6;border-radius:1.2cqi;padding:1cqi 2.4cqi;max-width:50cqi;text-align:center;word-break:keep-all;text-wrap:balance}
 .vert{display:grid;grid-template-columns:repeat(var(--w),calc(var(--h)*.78));grid-auto-rows:auto;font:calc(var(--h)*.84)/1.1 "Jua";color:var(--ink);align-items:end}
 .vc{display:flex;align-items:flex-end;justify-content:center;height:var(--h)}
 .vc.carry{font-size:calc(var(--h)*.42);color:#e5677c;height:calc(var(--h)*.5)}
@@ -268,7 +269,7 @@ function svgWrap(W,H,o,h){return `<svg class="pic" viewBox="0 0 ${W} ${H}" style
 function drawPic(p){
  if(p.t==='items'){
   const per=p.per,g=p.g,ic=p.ic||'apple',R=15,D=38;
-  const cols=per<=3?per:per<=8?Math.ceil(per/2):Math.ceil(per/3),rows=Math.ceil(per/cols),P=12;
+  const cols=per<=3?Math.max(1,per):per<=8?Math.ceil(per/2):Math.ceil(per/3),rows=Math.max(1,Math.ceil(per/cols)),P=12;
   const bw=cols*D+P*2,bh=rows*D+P*2,gap=18,pr=g>5?Math.ceil(g/2):g,gr=Math.ceil(g/pr);
   let o='',W=pr*(bw+gap)-gap+8,H=gr*(bh+gap)-gap+8+(p.cnt?34:0)*gr;
   const rem=p.rem||0,remH=rem?D+30:0;H+=remH;
@@ -285,16 +286,16 @@ function drawPic(p){
   return svgWrap(W,H,o,Math.min(92,Math.max(40,H/W*120)));
  }
  if(p.t==='row'){/* 한 줄로 늘어놓고 묶기(묶어 세기·덜어 내기) */
-  const n=p.n,per=p.per,ic=p.ic||'apple',R=ic==='candy'?12:15,D=38,cols=Math.min(n,per<=12?per*Math.max(1,Math.floor(12/per)):12),rows=Math.ceil(n/cols);
-  const W=cols*D+40,H=rows*(D+18)+30;let o='';
-  for(let i=0;i<n;i++){const x=20+D/2+(i%cols)*D,y=20+D/2+Math.floor(i/cols)*(D+18);o+=icon(ic,x,y,R)}
+  const n=p.n,per=p.per,ic=p.ic||'apple',R=ic==='candy'?12:15,D=38,cols=Math.min(n,per<=12?per*Math.max(1,Math.floor(12/per)):12),rows=Math.ceil(n/cols),V=p.num?78:56;
+  const W=cols*D+40,H=rows*V+(p.num?14:30);let o='';
+  for(let i=0;i<n;i++){const x=20+D/2+(i%cols)*D,y=20+D/2+Math.floor(i/cols)*V;o+=icon(ic,x,y,R)}
   const ng=Math.floor(n/per);
   for(let gi=0;gi<ng;gi++){const s=gi*per,e=s+per-1;
    /* 같은 줄 안에서만 묶음(줄을 넘으면 두 조각) */
    let a=s;while(a<=e){const r=Math.floor(a/cols),b=Math.min(e,(r+1)*cols-1);
-    const x0=20+(a%cols)*D+2,x1=20+(b%cols)*D+D-2,y0=20+r*(D+18)+1;
+    const x0=20+(a%cols)*D+3,x1=20+(b%cols)*D+D-3,y0=20+r*V+1;
     o+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${D-2}" rx="${D/2}" fill="none" stroke="${p.take?'#c0392b':'#2f7d5a'}" stroke-width="3.5"${K(p.k||1,gi*.45)}/>`;
-    if(p.num&&a===s)o+=`<text x="${(x0+x1)/2}" y="${y0+D+14}" text-anchor="middle" font-size="17" fill="#2f7d5a"${K(p.k||1,gi*.45)}>${gi+1}</text>`;
+    if(p.num&&a===s)o+=`<text x="${(x0+x1)/2}" y="${y0+D+25}" text-anchor="middle" font-size="26" fill="#2f7d5a"${K(p.k||1,gi*.45)}>${gi+1}</text>`;
     a=b+1}}
   return svgWrap(W,H,o,Math.min(80,Math.max(30,H/W*130)));
  }
@@ -310,11 +311,11 @@ function drawPic(p){
   const max=p.max||p.k*p.n,u=620/max,y0=130;let o=`<line x1="20" y1="${y0}" x2="${30+max*u}" y2="${y0}" stroke="#5b6475" stroke-width="3"/>`;
   const step=p.tick||(max<=20?1:p.k);
   for(let v=0;v<=max;v+=step){const x=20+v*u;o+=`<line x1="${x}" y1="${y0-8}" x2="${x}" y2="${y0+8}" stroke="#5b6475" stroke-width="2"/>`;
-   if(v%(p.lab||p.k)===0||v===0)o+=`<text x="${x}" y="${y0+34}" text-anchor="middle" font-size="20" fill="#3b2d22">${v}</text>`}
+   if(v%(p.lab||p.k)===0||v===0)o+=`<text x="${x}" y="${y0+40}" text-anchor="middle" font-size="28" fill="#3b2d22">${v}</text>`}
   const s0=p.from||0,dir=p.back?-1:1;
   for(let i=0;i<p.n;i++){const a=s0+dir*i*p.k,b=a+dir*p.k,x0=20+a*u,x1=20+b*u,h=Math.min(90,p.k*u*.7+20);
    o+=`<path d="M${x0} ${y0-4}Q${(x0+x1)/2} ${y0-h} ${x1} ${y0-4}" fill="none" stroke="${p.back?'#c0392b':'#f2694a'}" stroke-width="4"${K(p.k2||1,i*.45)}/><path d="M${x1} ${y0-4}l${-dir*8} -10l${-dir*2} 9z" fill="${p.back?'#c0392b':'#f2694a'}"${K(p.k2||1,i*.45)}/>`}
-  return svgWrap(670,y0+50,o,46);
+  return svgWrap(670,y0+54,o,46);
  }
  if(p.t==='blocks'){/* 수 모형: g묶음 × (백 h, 십 t, 일 o) */
   const g=p.g;let o='',x=6,H=0;const C=13;
@@ -326,24 +327,24 @@ function drawPic(p){
   const w=one(0,0)[1]+24,pr=g>4?Math.ceil(g/2):g,rows=Math.ceil(g/pr),bh=C*5+24;
   for(let i=0;i<g;i++){const gx=6+(i%pr)*(w+16),gy=6+Math.floor(i/pr)*(bh+16);
    o+=`<g${K(p.k||0,i*.35)}><rect x="${gx}" y="${gy}" width="${w}" height="${bh}" rx="12" fill="#fff" stroke="#d6dce6" stroke-width="2.5"/>${one(gx+12,gy+12)[0]}</g>`}
-  return svgWrap(pr*(w+16)+4,rows*(bh+16)+4,o,Math.min(70,rows*34));
+  return svgWrap(pr*(w+16)+4,rows*(bh+16)+4,o,rows>1?70:48);
  }
  if(p.t==='bars'){/* 몇의 몇 배 */
-  const u=Math.min(70,560/(p.a*p.b)),W=p.a*p.b*u+120;let o=`<text x="10" y="44" font-size="22" fill="#3b2d22">${p.la||''}</text>`;
+  const u=Math.min(70,560/(p.a*p.b)),W=p.a*p.b*u+120;let o=`<text x="6" y="51" font-size="32" fill="#3b2d22">${p.la||''}</text>`;
   for(let i=0;i<p.a;i++)o+=`<rect x="${100+i*u}" y="20" width="${u}" height="40" fill="#8fd1b0" stroke="#3f8f68" stroke-width="2"/>`;
-  o+=`<text x="10" y="124" font-size="22" fill="#3b2d22">${p.lb||''}</text>`;
+  o+=`<text x="6" y="131" font-size="32" fill="#3b2d22">${p.lb||''}</text>`;
   for(let j=0;j<p.b;j++){o+=`<g${K(p.k||1,j*.4)}>`;for(let i=0;i<p.a;i++)o+=`<rect x="${100+(j*p.a+i)*u}" y="100" width="${u}" height="40" fill="${j%2?'#ffd27a':'#ffbe5c'}" stroke="#c99a2e" stroke-width="2"/>`;
-   o+=`<path d="M${100+j*p.a*u+3} 150q${p.a*u/2-3} 26 ${p.a*u-6} 0" fill="none" stroke="#b07a12" stroke-width="2.5"/><text x="${100+(j+.5)*p.a*u}" y="190" text-anchor="middle" font-size="20" fill="#b07a12">${j+1}</text></g>`}
-  return svgWrap(W,200,o,Math.min(60,200/W*160));
+   o+=`<path d="M${100+j*p.a*u+3} 150q${p.a*u/2-3} 26 ${p.a*u-6} 0" fill="none" stroke="#b07a12" stroke-width="2.5"/><text x="${100+(j+.5)*p.a*u}" y="196" text-anchor="middle" font-size="28" fill="#b07a12">${j+1}</text></g>`}
+  return svgWrap(W,206,o,Math.min(62,206/W*160));
  }
  if(p.t==='table'){/* 곱셈표 */
-  const R=p.rows,C=p.cols,cw=48;let o=`<rect x="0" y="0" width="${cw}" height="${cw}" fill="#3e2f25"/><text x="${cw/2}" y="${cw/2+9}" text-anchor="middle" font-size="26" fill="#fff">×</text>`;
+  const R=p.rows,C=p.cols,cw=48,big=R.length>4,fs=big?29:22;let o=`<rect x="0" y="0" width="${cw}" height="${cw}" fill="#3e2f25"/><text x="${cw/2}" y="${cw/2+9}" text-anchor="middle" font-size="26" fill="#fff">×</text>`;
   C.forEach((c,j)=>{o+=`<rect x="${(j+1)*cw}" y="0" width="${cw}" height="${cw}" fill="#ffd27a" stroke="#fff" stroke-width="2"/><text x="${(j+1.5)*cw}" y="${cw/2+9}" text-anchor="middle" font-size="24" fill="#3b2d22">${c}</text>`});
   R.forEach((r,i)=>{o+=`<rect x="0" y="${(i+1)*cw}" width="${cw}" height="${cw}" fill="#8fd1b0" stroke="#fff" stroke-width="2"/><text x="${cw/2}" y="${(i+1.5)*cw+9}" text-anchor="middle" font-size="24" fill="#3b2d22">${r}</text>`;
    C.forEach((c,j)=>{const hl=(p.hl||[]).some(([a,b])=>a===r&&b===c),q=(p.q||[]).some(([a,b])=>a===r&&b===c),ln=(p.line||[]).includes(r);
     o+=`<rect x="${(j+1)*cw}" y="${(i+1)*cw}" width="${cw}" height="${cw}" fill="${hl?'#ffd9cf':ln?'#eaf6ef':'#fff'}" stroke="#e3e7ee" stroke-width="2"/>`;
-    if(q)o+=`<text x="${(j+1.5)*cw}" y="${(i+1.5)*cw+9}" text-anchor="middle" font-size="24" fill="#c0392b" font-weight="bold"${K(p.k||1)}>${r*c}</text>`;
-    else if(p.fill!==false)o+=`<text x="${(j+1.5)*cw}" y="${(i+1.5)*cw+9}" text-anchor="middle" font-size="22" fill="#3b2d22">${r*c}</text>`})});
+    if(q)o+=`<text x="${(j+1.5)*cw}" y="${(i+1.5)*cw+9}" text-anchor="middle" font-size="${big?29:24}" fill="#c0392b" font-weight="bold"${K(p.k||1)}>${r*c}</text>`;
+    else if(p.fill!==false)o+=`<text x="${(j+1.5)*cw}" y="${(i+1.5)*cw+9}" text-anchor="middle" font-size="${fs}" fill="#3b2d22">${r*c}</text>`})});
   return svgWrap((C.length+1)*cw,(R.length+1)*cw,o,Math.min(92,(R.length+1)*12));
  }
  return '';

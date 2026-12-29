@@ -51,7 +51,8 @@ button{font:inherit;cursor:pointer}
 .frac{display:inline-flex;flex-direction:column;align-items:center;font:9cqi/1 "Jua";color:var(--ink);opacity:0;transform:translateY(1cqi);transition:.4s}
 .frac.on{opacity:1;transform:none}
 .frac i{display:block;width:120%;height:.7cqi;background:var(--ink);margin:1.4cqi 0;border-radius:1cqi}
-.frac small{font:2.4cqi "Gowun Dodum";margin-top:2cqi;color:#5b6475}
+.frac small{font:2.4cqi "Gowun Dodum";margin-top:2cqi;color:#5b6475;white-space:nowrap}
+.sub span{word-break:keep-all;text-wrap:pretty;line-height:1.3}
 .side{display:flex;flex-direction:column;gap:2cqi;font-size:2.6cqi}
 .side b{font-family:"Jua";font-weight:400}
 .tag{padding:1cqi 2cqi;border-radius:1.2cqi;background:#fff3ef;border:.25cqi solid var(--accent)}
@@ -153,6 +154,17 @@ button{font:inherit;cursor:pointer}
 .note,.ord{opacity:0;transition:.4s;font:2.6cqi "Jua";color:#4a3426;background:#fff4d6;border-radius:1.2cqi;padding:1cqi 2.4cqi}
 .note.on,.ord.on{opacity:1}
 .ord{font-size:3cqi;background:#ffe9ee}
+.note{word-break:keep-all;text-wrap:balance;text-align:center}
+/* 원 그림 두 개를 견줄 때: 그림·분수·설명이 판 안에 모두 들어오게 */
+.cmp.circ{gap:1.6cqi}
+.cmp.circ .it{gap:1.4cqi}.cmp.circ .it svg.shape{max-height:14.5cqi}.cmp.circ .it .frac{font-size:5.8cqi}
+.cmp.circ.hn .it svg.shape{max-height:11.5cqi}.cmp.circ.hn .it .frac{font-size:5cqi}.cmp.circ.hn .note{padding:.7cqi 2.2cqi}
+/* 원 그림 옆에 두 분수를 나란히 쓸 때 */
+.board.tight{gap:3cqi}
+.board.tight .multi{gap:1.4cqi;flex:0 1 auto;max-width:46%}
+.board.tight .frac{font-size:7.6cqi}.board.tight .sign{font-size:6.4cqi;width:5cqi}
+/* 막대가 세 줄일 때 */
+.eqpic .multi.bars.b3{gap:.6cqi}.eqpic .multi.bars.b3 svg.shape{height:4.6cqi!important;width:30cqi}
 
 .ctl em{display:none;font-style:normal}
 /* 조작 단추 D: 아이콘만 */
@@ -247,14 +259,14 @@ function drawShape(sh){
  }
  if(sh.type==='tape'){const w=560/sh.g;let o='';
   for(let i=0;i<sh.g;i++)o+=`<rect x="${20+i*w}" y="20" width="${w}" height="70" fill="${fl(sh,i)}" stroke="${EDGE}" stroke-width="3"/>`;
-  o+=`<text x="20" y="125" text-anchor="middle" font-size="22" fill="#5b6475">0</text><text x="580" y="125" text-anchor="middle" font-size="22" fill="#5b6475">${sh.len}cm</text>`;
-  return `<svg class="shape" viewBox="0 0 600 140" style="height:34%;max-width:60%">${o}</svg>`;
+  o+=`<text x="20" y="125" text-anchor="middle" font-size="36" fill="#4a3426">0</text><text x="572" y="125" text-anchor="middle" font-size="36" fill="#4a3426">${sh.len}cm</text>`;
+  return `<svg class="shape" viewBox="0 0 620 140" style="height:34%;max-width:60%">${o}</svg>`;
  }
  if(sh.type==='multi'){let o='',i0=0;
   for(let u=0;u<sh.units;u++){const on=[],on2=[],rm=[];for(let j=0;j<sh.n;j++){const g=i0+j;if(g<sh.k)on.push(j);else if(g<sh.k+(sh.k2||0))on2.push(j);if(sh.rm&&g<sh.k&&g>=sh.k-sh.rm)rm.push(j)}
    const sub={type:sh.base==='bar'?'bar':'circle',n:sh.n,on,on2,rm,paint:sh.paint};
    o+=drawShape(sub);i0+=sh.n}
-  return `<div class="multi${sh.base==='bar'?' bars':''}" style="--u:${sh.units}">${o}</div>`;
+  return `<div class="multi${sh.base==='bar'?' bars b'+sh.units:''}" style="--u:${sh.units}">${o}</div>`;
  }
  if(sh.type==='circle'){const st=360/sh.n;
   return `<svg class="shape" viewBox="0 0 300 300"><circle cx="150" cy="150" r="132" fill="none" stroke="${EDGE}" stroke-width="2"/>${[...Array(sh.n)].map((_,i)=>sector(150,150,130,i*st,(i+1)*st,fl(sh,i))).join('')}</svg>`}
@@ -290,7 +302,7 @@ function renderScene(){
  $('count').innerHTML=sc.num?`<b>${sc.num}</b> / 12`:'';
  $('prog').style.width=(si/(SCENES.length-1)*100)+'%';
  $('prev').disabled=si===0;
- const b=$('board');
+ const b=$('board');b.classList.toggle('tight',!!(sc.ans3&&sc.shape));
  if(sc.title){b.innerHTML=`<div class="title"><div>${sc.title}</div></div>`;return}
  const note=sc.note||sc.ans2;
  const noteH=note?`<div class="note${sc.ans2?' big':''}" id="note">${note}</div>`:'';
@@ -298,13 +310,14 @@ function renderScene(){
  if(sc.eq){
   const it=x=>typeof x==='string'&&/^[+\-=]$/.test(x)?`<span class="op">${x==='-'?'−':x}</span>`:fracBox(x,null,true);
   b.innerHTML=`<div class="cmp eqw">${sc.shape?`<div class="eqpic">${drawShape(sc.shape)}</div>`:''}<div class="row eq">${sc.eq.lhs.map(it).join('')}<span class="op">=</span><span class="eqa" id="eqa">${sc.eq.rhs.map(it).join('')}</span></div>${noteH}</div>`;
+  b.querySelectorAll('.b3 svg').forEach(e=>e.setAttribute('preserveAspectRatio','none'));
   return;
  }
  if(sc.pair||sc.list){
   const L=sc.pair||sc.list;
   const items=L.map(x=>`<div class="it">${x.shape?drawShape(x.shape):''}${fracBox(x.frac,null,true)}</div>`);
   let mid=sc.list?items.join(''):L.length===1?items[0]+ans3H:`${items[0]}<div class="sign" id="sign" data-s="${sc.sign}">?</div>${items[1]}`;
-  b.innerHTML=`<div class="cmp${sc.list?' three':''}${!L[0].shape?' bare':''}"><div class="row">${mid}</div>${sc.ordtxt?`<div class="ord" id="ord">${sc.ordtxt}</div>`:''}${noteH}</div>`;
+  b.innerHTML=`<div class="cmp${sc.list?' three':''}${!L[0].shape?' bare':L[0].shape.type==='circle'?' circ':''}${note?' hn':''}"><div class="row">${mid}</div>${sc.ordtxt?`<div class="ord" id="ord">${sc.ordtxt}</div>`:''}${noteH}</div>`;
   return;
  }
  let h=drawShape(sc.shape);
