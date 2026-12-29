@@ -180,7 +180,10 @@ function confetti(n=70){const C=['#E07A6E','#E39A4E','#F4C84B','#4FA987','#5E95C
  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=C[i%C.length];
   c.style.animationDuration=(1.8+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}}
 let AC=null;
-function beep(seq=[[880,.15],[0,.08],[880,.15],[0,.08],[1175,.35]],vol=.25){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;
+/* 소리 준비: 누르지 않은 때 만든 AudioContext는 '멈춤'이라 소리가 안 남 → 깨운 뒤 fn. 늦게 깨어나면 지난 소리는 내지 않음 */
+function wake(fn){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='running'){fn&&fn();return}const t0=Date.now();AC.resume().then(()=>{if(fn&&Date.now()-t0<1500)fn()}).catch(()=>{})}catch(e){}}
+function beep(seq=[[880,.15],[0,.08],[880,.15],[0,.08],[1175,.35]],vol=.25){wake(()=>beepNow(seq,vol))}
+function beepNow(seq,vol){try{let t=AC.currentTime;
  for(const [f,d] of seq){if(f){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}t+=d}}catch(e){}}
 function say(text,rate=.85){if(!('speechSynthesis' in window)){toast('이 기기는 읽어 주기를 지원하지 않아요');return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=rate;const v=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
@@ -1074,6 +1077,18 @@ app('submit','tool','⭕','제출했어요',b=>{
   q('#sbLog').onclick=()=>finList('sub',i=>{draw()})};
  draw()});
 const T={dur:300,end:0,left:300,run:false,beeped:false};
+/* 타이머 알람(2026-12-29 선생님: '끝났을 때 알람이 안 울림'): 끝내는 일은 timerEnd 한 곳에서만 — 타이머 창의 loop가 먼저 끝내면 tick이 알람을 건너뛰던 것.
+   약 12초 울리고 화면이나 키를 누르면 멈춤. 다른 창을 보는 동안에는 브라우저가 setInterval을 늦추므로 워커로 끝나는 때를 잼 */
+let ring=null,TW=null;
+function ringStop(){if(!ring)return;const g=ring;ring=null;try{g.gain.cancelScheduledValues(0);g.gain.setValueAtTime(0,AC.currentTime);setTimeout(()=>g.disconnect(),50)}catch(e){}}
+function ringStart(){wake(()=>{ringStop();const m=AC.createGain(),t0=AC.currentTime+.05;m.connect(AC.destination);ring=m;
+ for(let k=0;k<8;k++)[[0,880,.2],[.25,880,.2],[.5,880,.2],[.75,1175,.5]].forEach(([a,f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+k*1.5+a;o.type='triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.01);g.gain.setValueAtTime(.6,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(m);o.start(t);o.stop(t+d)});
+ setTimeout(()=>{if(ring===m)ringStop()},12500)})}
+['pointerdown','keydown'].forEach(k=>document.addEventListener(k,ringStop,true));
+function timerEnd(){if(T.beeped)return;T.run=false;T.left=0;T.beeped=true;T.endT=Date.now();ringStart();toast('⏰ 시간이 다 됐어요! 화면을 누르면 소리가 멈춰요',8000)}
+function timerArm(){try{if(TW){TW.terminate();TW=null}if(!T.run)return;const u=URL.createObjectURL(new Blob(['onmessage=e=>setTimeout(()=>postMessage(1),e.data)']));TW=new Worker(u);URL.revokeObjectURL(u);
+ TW.onmessage=()=>{if(T.run&&tLeft()<=.05){timerEnd();tick()}};TW.postMessage(Math.max(0,T.end-Date.now())+20)}catch(e){TW=null}}
 function tLeft(){return T.run?Math.max(0,(T.end-Date.now())/1000):T.left}
 const fmt=s=>{s=Math.ceil(s);return pad(Math.floor(s/60))+':'+pad(s%60)};
 /* ===== 모둠 다했어요 · 모둠 제출(2026-12-17 선생님 요청: '다했어요·제출했어요를 모둠별로도, 우리 모둠 다했어요·우리 모둠 제출했어요'):
@@ -1128,12 +1143,12 @@ app('timer','tool','⏱️','타이머',b=>{
   $$('[data-m]',b).forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});
   if(mode==='t'){$$('[data-s]',b).forEach(x=>x.onclick=()=>{T.dur=T.left=+x.dataset.s;T.run=false;T.beeped=false;draw()});
    $('#cu',b).onclick=()=>askText('몇 분? (예: 7 또는 2:30)',v=>{const m=/(\d+)(?::(\d+))?/.exec(v);if(m){T.dur=T.left=(+m[1])*60+(+(m[2]||0));T.run=false;T.beeped=false;draw()}});
-   $('#go',b).onclick=()=>{if(T.run){T.left=tLeft();T.run=false}else{if(T.left<=0)T.left=T.dur;T.end=Date.now()+T.left*1000;T.run=true;T.beeped=false}draw()};
+   $('#go',b).onclick=()=>{if(T.run){T.left=tLeft();T.run=false}else{if(T.left<=0)T.left=T.dur;T.end=Date.now()+T.left*1000;T.run=true;T.beeped=false;wake()}timerArm();draw()};
    $('#rs',b).onclick=()=>{T.run=false;T.left=T.dur;T.beeped=false;draw()}}
   else{$('#sg',b).onclick=e=>{if(sw.run){sw.base+=Date.now()-sw.start;sw.run=false;e.target.textContent='▶ 시작'}else{sw.start=Date.now();sw.run=true;e.target.textContent='⏸ 멈춤'}};
    $('#sr',b).onclick=()=>{sw={run:false,base:0,start:0};draw()}}};
  const loop=()=>{const d=$('#d',b);if(d){if(mode==='t'){const l=tLeft();d.textContent=fmt(l);const br=$('#bar',b);if(br){br.style.width=(T.dur?l/T.dur*100:0)+'%';br.style.background=l/T.dur<.2?'#D2574B':l/T.dur<.5?'#E39A4E':'#4FA987'}
-   if(T.run&&l<=0){T.run=false;T.left=0;draw()}}else{const ms=sw.base+(sw.run?Date.now()-sw.start:0);d.textContent=pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+'.'+Math.floor(ms/100)%10}}raf=requestAnimationFrame(loop)};
+   if(T.run&&l<=0){timerEnd();draw()}}else{const ms=sw.base+(sw.run?Date.now()-sw.start:0);d.textContent=pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+'.'+Math.floor(ms/100)%10}}raf=requestAnimationFrame(loop)};
  draw();loop();return ()=>cancelAnimationFrame(raf)});
 app('signal','tool','🚦','활동 신호등',b=>{
  const L=[['🤫','조용히','혼자 생각하고 써요','#5E95CB'],['🗣️','소곤소곤','짝과 작게 이야기해요','#4FA987'],['👥','모둠 대화','모둠 친구들과 이야기해요','#E39A4E'],['🙌','발표해요','한 명씩 손 들고 크게 말해요','#D97BA6']];
@@ -1943,7 +1958,7 @@ function applyMode(){const h=document.documentElement;h.classList.toggle('m-tv',
 function tick(){const d=new Date(),t=pad(d.getHours())+':'+pad(d.getMinutes());$('#clk').textContent=t;$('#wclk').textContent=t;
  $('#dt').innerHTML=`<b>${d.getMonth()+1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일</b>${d.getFullYear()}년`;{const ni=nowInfo();$('#nowc').textContent='🔔 '+(ni.p?'지금 ':'')+ni.txt;const nc=$('#nextc');let nx=ni.next;if(!nx&&ni.cur){const B=bells();nx=B.slice(B.indexOf(B.find(x=>x.s===ni.cur.s))+1).find(x=>x.p)}const ns=nx&&nx.p?subj(nx.p):'';if(nc){if(nx&&nx.p&&!(ni.txt.indexOf('다음')>=0)){nc.innerHTML='다음 <b>'+nx.p+'교시'+(ns?' · '+esc(ns):'')+'</b> '+nx.st;nc.hidden=false}else nc.hidden=true}}
  const tc=$('#tmc');if(T.run||(T.left===0&&T.dur&&Date.now()-(T.endT||0)<20000)){const l=tLeft();tc.hidden=false;tc.textContent='⏱ '+fmt(l);tc.classList.toggle('end',l<=0);
-  if(T.run&&l<=0){T.run=false;T.left=0}if(l<=0&&!T.beeped){T.beeped=true;T.endT=Date.now();beep([[880,.2],[0,.1],[880,.2],[0,.1],[880,.2],[0,.1],[1175,.6]],.3);toast('⏰ 시간이 다 됐어요!',3000)}}else tc.hidden=true}
+  if(T.run&&l<=0)timerEnd()}else tc.hidden=true}
 let lastMin=-1;setInterval(()=>{tick();const m=new Date().getMinutes();if(m!==lastMin){lastMin=m;if(!curApp)renderHome()}},1000);
 
 /* ===== 시작 ===== */
