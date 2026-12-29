@@ -1929,18 +1929,21 @@ app('settings','teach','⚙️','선생님 설정',b=>{
    const la=parseFloat($('#la',b).value),lo=parseFloat($('#lo',b).value);if(isFinite(la)&&isFinite(lo)){if(la!==DB.loc.lat||lo!==DB.loc.lon)WX.t=0;DB.loc={name:$('#ln',b).value.trim()||'우리 동네',lat:la,lon:lo}}
    Object.assign(DB.neis,{grade:$('#gr',b).value.trim(),cls:$('#cl',b).value.trim(),key:$('#ky',b).value.trim()});save();toast('저장했어요');refresh();loadWx()}};draw()},{t:1});
 
+/* 학생 화면 만들기(2026-12-29 선생님: '교사가 작업하는 거니까 우리 반 교실로'): 창이 아니라 share/index.html로 감 */
+app('sshare','teach','📱','학생 화면 만들기',()=>{},{t:1,url:'../share/index.html'});
+
 /* ===== 첫 화면 배치(2026-12-26 재디자인 '교실의 하루') =====
    위는 시계와 시간표 한 줄, 그 아래 때 고르기(MOM), 왼쪽은 그때 볼 것·오른쪽은 그때 쓰는 도구. 도구 그림은 class/img(art3d/). ICN은 선 아이콘 이름(build.py가 확인). */
 const PIN=['board','pick','timer','done','signal','noise','groups','curtain'];
 /* 묶음(2026-12-02 선생님 요청: '기록' 묶음 — 다했어요·제출했어요·독서 기록·알림장, 비슷한 것끼리) */
 const LAYOUT={day:['notice','timetable','meal','weather','todo','calendar','homework','birthday'],class:['board','timer','goal','signal','noise','curtain','drill','links','qr'],
  team:['pick','groups','ladder','score','vote','dice'],rec:['done','submit','gdone','gsub','reading','thermo'],
- life:['roles','clean','seats','rules','mood','praise','ask','conflict','wash','safety'],play:['brain','quiz','twenty','wordchain','puzzle'],teach:['roster','work','prog','settings']};
+ life:['roles','clean','seats','rules','mood','praise','ask','conflict','wash','safety'],play:['brain','quiz','twenty','wordchain','puzzle'],teach:['roster','sshare','work','prog','settings']};
 const ICN={notice:'clipboard',weather:'cloudsun',timetable:'listnum',meal:'bowl',todo:'check',calendar:'calendar',homework:'file',birthday:'cake',
  board:'pencil',pick:'sparkle',timer:'timer',done:'hand',submit:'ocircle',signal:'traffic',noise:'vol',groups:'group',curtain:'eyeoff',
  score:'trophy',gdone:'hand',gsub:'ocircle',ladder:'ladder',vote:'ballot',dice:'dice',qr:'qr',goal:'target',links:'books',drill:'math',reading:'book',
  roles:'broom',rules:'scroll',seats:'rows',clean:'erase',thermo:'thermo',mood:'rainbow',praise:'mail',ask:'msg',conflict:'dove',
- brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',prog:'listnum',roster:'group',settings:'gear'};
+ brain:'brain',quiz:'help',twenty:'search',wordchain:'link',puzzle:'puzzle',wash:'drop',safety:'warn',work:'calendar',prog:'listnum',roster:'group',sshare:'phone',settings:'gear'};
 (()=>{const all=[];Object.entries(LAYOUT).forEach(([g,ids])=>ids.forEach(id=>{if(A[id]){A[id].g=g;all.push(id)}}));
  ORDER.filter(id=>!all.includes(id)).forEach(id=>all.push(id));ORDER.splice(0,ORDER.length,...all)})();
 /* 첫 화면 칸에는 짧은 이름(긴 이름은 title·창 제목에 그대로) */
@@ -2055,6 +2058,7 @@ function refresh(){renderGroups();renderHome();if(curApp&&curRefresh)try{curRefr
 const WIDEAPP=['board','settings','work','prog'];
 var curApp=null,curClean=null,curRefresh=null;
 function openApp(id){const a=A[id];if(!a)return;if((a.t&&!(id==='work'&&DB.work.home==='all')||DB.hidden[id])&&!isT()){toast('선생님 모드에서 열 수 있어요');location.hash='';return}
+ if(a.url){location.replace(a.url);return}
  closeApp(true);curApp=id;const W=$('#win'),b=$('#wb');W.style.setProperty('--acc',G.find(g=>g.id===a.g).acc);{const m=$('#wmore');if(m){m.open=false;$('#wmoreP').innerHTML=moreTools()}}document.documentElement.classList.toggle('rm-big',a.g!=='teach');W.dataset.app=id;W.dataset.g=a.g;W.classList.toggle('side',document.body.classList.contains('rm')&&!WIDEAPP.includes(id));$('#wt').innerHTML=`${pic(id,'')}${esc(a.nm)}${manyCls()?` <span class="wt-cls">· ${esc(curCls().name)}</span>`:''}`;
  b.className='wbody';b.removeAttribute('style');b.onkeydown=null;b.innerHTML='';W.hidden=false;document.body.style.overflow='hidden';W.style.removeProperty('--wt');
  const r=a.render(b);curClean=typeof r==='function'&&['board','timer','noise','dice','brain','wash','timetable'].includes(id)?r:null;curRefresh=typeof r==='function'&&!curClean?r:null;wall();$('#wx').focus({preventScroll:true})}
@@ -2064,7 +2068,7 @@ function route(){const id=location.hash.slice(1);if(id&&A[id])openApp(decodeURIC
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{{const d=e.target.closest('[data-drw]');if(d){MM=d.dataset.drw;renderGroups();const x=$(`[data-drw="${MM}"]`);if(x)x.focus();return}const m=$('#wmore');if(m&&m.open&&!m.contains(e.target))m.open=false}if(e.target.closest('#favEd')){e.preventDefault();favEdit();return}
  {const sh=e.target.closest('[data-shide]');if(sh){e.preventDefault();e.stopPropagation();whideS()[sh.dataset.shide]=1;save();calRedraw();toast('이 사이트에서만 숨겼어요 (시트는 그대로예요)',2600);return}}
- {const ch=e.target.closest('[data-chide]'),ce=e.target.closest('[data-cedit]');if(ch){e.preventDefault();e.stopPropagation();calDelAsk(ch.dataset.chide);return}if(ce){e.preventDefault();e.stopPropagation();calEditG(ce.dataset.cedit);return}}const o=e.target.closest('[data-open]');if(o){e.preventDefault();location.hash=o.dataset.open;return}
+ {const ch=e.target.closest('[data-chide]'),ce=e.target.closest('[data-cedit]');if(ch){e.preventDefault();e.stopPropagation();calDelAsk(ch.dataset.chide);return}if(ce){e.preventDefault();e.stopPropagation();calEditG(ce.dataset.cedit);return}}const o=e.target.closest('[data-open]');if(o){e.preventDefault();const u=(A[o.dataset.open]||{}).url;if(u&&isT())location.href=u;else location.hash=o.dataset.open;return}
  const ed=e.target.closest('[data-edit]');if(ed){if(ed.dataset.edit==='notice')editText('오늘의 안내',DB.notice,v=>DB.notice=v);else editTodo()}});
 $('#wx').onclick=()=>{if(location.hash.length>1)location.hash='';else closeApp()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden){$('#modal').hidden=true;return}if(curApp)location.hash=''}});
@@ -2076,6 +2080,7 @@ function askTeacher(then){if(!DB.pin){setTeacher(true);then();return}askText('�
 $('#tb').onclick=()=>{if(isT()){setTeacher(false);return}askTeacher(()=>{if(!DB.pin)toast('선생님 모드예요. ✏️ 단추로 내용을 고칠 수 있어요',2600)})};
 /* 위 막대의 '학생 명단'(2026-12-29 선생님: 학생을 추가·삭제하는 메뉴를 찾기 힘들다): 선생님 모드가 아니어도 보이고, 누르면 선생님 모드를 켜며(비밀번호가 있으면 묻고) 바로 엶 */
 if($('#rsb'))$('#rsb').onclick=()=>{const go=()=>location.hash='roster';isT()?go():askTeacher(go)};
+if($('#ssb'))$('#ssb').onclick=()=>{const go=()=>location.href=A.sshare.url;isT()?go():askTeacher(go)};
 function applyMode(){const h=document.documentElement;h.classList.toggle('m-tv',DB.mode==='tv');h.classList.toggle('m-dev',DB.mode==='dev')}
 
 /* ===== 시계 ===== */

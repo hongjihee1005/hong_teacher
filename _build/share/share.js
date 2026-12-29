@@ -36,3 +36,5 @@
   catch(e){if(u===url())bad('짧은 주소 서비스(is.gd)에 연결하지 못했어요. 주소 복사나 QR을 쓰세요.')}finally{b.disabled=false}};
  $('#shMy').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.k)copyText(D.my[d.k].u,b);else if(d.x){D.my.splice(+d.x,1);keep();my()}else{const x=D.my[d.o];keep();D.g=x.g;set(x.c);$('#shT').value=x.t;$('#shW').value=x.w;draw()}};
  draw();my()})();
+/* 위 막대의 '자료 목록'은 우리 반 교실로 가므로 이름도 그렇게(제목 자리의 같은 이름은 뺌) */
+(function nm(n){const a=document.querySelector('.hj-nl[href$="class/index.html"] span'),b=document.querySelector('.hs-ebar');if(!a||!b){if(n<40)setTimeout(()=>nm(n+1),100);return}a.textContent='우리 반 교실';[...b.querySelectorAll('*')].forEach(x=>{if(!x.children.length&&!x.closest('a')&&x.textContent.trim()==='우리 반 교실')x.hidden=true,x.style.display='none'})})(0);
