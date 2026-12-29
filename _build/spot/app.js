@@ -23,7 +23,7 @@
     q = k; m = SD.make(S[k]); found = []; miss = 0; fin = false; ans = false;
     $('bkNo').textContent = (k + 1) + '번'; $('bkLv').textContent = G + '학년 ' + S[k].lv;
     $('sdAsk').textContent = SD.title(S[k]) + ' 그림에서 다른 곳 ' + m.D.length + '군데를 찾아 눌러요';
-    $('sdL').innerHTML = SD.svg(m, 0); $('sdR').innerHTML = SD.svg(m, 1);
+    $('sdL').innerHTML = SD.pic(m, 0); $('sdR').innerHTML = SD.pic(m, 1);
     $('sdAns').setAttribute('aria-pressed', 'false'); $('sdPick').hidden = true; $('sdPlay').hidden = false; BK.view('play'); $('sdDone').hidden = true; $('sdWhat').hidden = false; say('');
     $('bkPrev').disabled = k === 0; $('bkNext').disabled = k === S.length - 1;
     clearInterval(tick); t0 = Date.now(); tick = setInterval(function () { if (!fin) $('bkTime').textContent = fmt(Date.now() - t0) }, 500); $('bkTime').textContent = '0:00';

@@ -9,7 +9,7 @@ var SD = (function () {
   function pick(r, a) { return a[Math.floor(r() * a.length)] }
   function shuf(r, a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return a }
   var FP = 10;   /* 좌표 자릿수: 이야기 장면은 작은 무늬가 뭉개지지 않게 100 */
-  function f(n) { return Math.round(n * FP) / FP }
+  function f(n) { var k = FP > 10 && (n > 24 || n < -24) ? 10 : FP; return Math.round(n * k) / k }
   function E(x, y, a, b) { b = b || a; return 'M' + f(x - a) + ' ' + f(y) + 'a' + f(a) + ' ' + f(b) + ' 0 1 1 ' + f(2 * a) + ' 0a' + f(a) + ' ' + f(b) + ' 0 1 1 ' + f(-2 * a) + ' 0Z' }
   function R(x, y, w, h, r) { r = Math.min(r || 0, w / 2, h / 2); if (!r) return 'M' + f(x) + ' ' + f(y) + 'h' + f(w) + 'v' + f(h) + 'h' + f(-w) + 'Z'; var a = 'a' + f(r) + ' ' + f(r) + ' 0 0 1 '; return 'M' + f(x + r) + ' ' + f(y) + 'h' + f(w - 2 * r) + a + f(r) + ' ' + f(r) + 'v' + f(h - 2 * r) + a + f(-r) + ' ' + f(r) + 'h' + f(2 * r - w) + a + f(-r) + ' ' + f(-r) + 'v' + f(2 * r - h) + a + f(r) + ' ' + f(-r) + 'Z' }
   function F(n, fn) { var s = ''; for (var i = 0; i < n; i++) s += fn(i); return s }
@@ -505,7 +505,9 @@ var SD = (function () {
     return h + '</g>';
   }
   function shadow(o, z) { return o.gone || /[sh]/.test(z[8] || '') || z[0] === '바다' || z[0] === '연못' ? '' : '<ellipse cx="' + f(o.x + o.w * .05) + '" cy="' + f(o.y) + '" rx="' + f(o.w * .56) + '" ry="' + f(Math.min(6.5, 2.2 + o.w * .045)) + '" fill="url(#sdsh)"/>' }
-  function draw(m, st) { GR = {}; CK = 0; FP = 100; var h = m.scene.draw(Object.assign({}, st, { lite: m.lite })); FP = 10; return h }
+  function draw(m, st) { GR = {}; CK = 0; FP = m.lite ? 10 : 100; var h = m.scene.draw(Object.assign({}, st, { lite: m.lite })); FP = 10; return '<g stroke-linecap="round" stroke-linejoin="round">' + slim(h) + '</g>' }
+  /* 같은 그림을 더 짧은 글로: 되풀이되는 선 모양 표시는 바깥 묶음에 한 번만, 0.5 → .5, ' -' → '-' */
+  function slim(h) { return h.replace(/ stroke-line(cap|join)="round"/g, '').replace(/ d="[^"]*"/g, function (d) { return d.slice(0, 4) + d.slice(4).replace(/([^\d.]|^)0\./g, '$1.').replace(/ -/g, '-') }) }
   function scene(m, side) {
     if (m.scene) { var sb = draw(m, side ? m.SR : m.st); return '<clipPath id="sdclip"><rect width="400" height="300"/></clipPath><g clip-path="url(#sdclip)">' + (m.s.mir ? '<g transform="matrix(-1 0 0 1 400 0)">' + sb + '</g>' : sb) + '</g>' }
     var A = (side ? m.R : m.L).slice().sort(function (a, b) { return a.z - b.z || a.y - b.y }), z = m.th.z, bk; GR = {}; bk = m.th.back(m.s.v) + BX[m.th.name](m.s.v);
@@ -517,10 +519,13 @@ var SD = (function () {
     return '<svg class="sd-svg" data-side="' + side + '" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">' + body + '<g class="sd-marks" pointer-events="none"></g></svg>';
   }
   /* 목록의 작은 그림: 그림 파일처럼 한 장으로(화면에 조각을 늘어놓지 않아 느린 컴퓨터에서도 가볍게) */
-  function thumb(m) { m.lite = 1; var h = svg(m, 0); m.lite = 0; return 'data:image/svg+xml,' + encodeURIComponent(h) }
+  function uri(h) { return 'data:image/svg+xml,' + h.replace(/%/g, '%25').replace(/#/g, '%23').replace(/"/g, "'").replace(/</g, '%3C').replace(/>/g, '%3E') }
+  function thumb(m) { m.lite = 1; var h = svg(m, 0); m.lite = 0; return uri(h) }
+  /* 놀이판: 이야기 장면은 그림 파일 한 장을 깔고, 누르기와 동그라미만 얇은 판으로 얹음(동그라미를 칠 때 그림을 다시 그리지 않음) */
+  function pic(m, side) { return m.scene ? '<div class="sd-im"><img alt="' + (side ? '오른쪽' : '왼쪽') + ' 그림" src="' + uri(svg(m, side)) + '"><svg class="sd-svg" data-side="' + side + '" viewBox="0 0 400 300"><rect width="400" height="300" fill="none" pointer-events="all"/><g class="sd-marks" pointer-events="none"></g></svg></div>' : svg(m, side) }
   /* 누른 곳: 물건 크기 안(조금 넉넉하게) → 가장 가까운 것 */
   function hit(m, x, y) { var best = -1, bd = 1; m.D.forEach(function (d, i) { d.at.forEach(function (q) { var t = Math.max(Math.abs(q[0] - x) / (q[2] + 9), Math.abs(q[1] - y) / (q[3] + 9)); if (t < bd) { bd = t; best = i } }) }); return best }
   function title(s) { return THEMES[s.th].name }
-  return { tool: tool, scene: function (i, S) { SCN[i] = S }, specs: specs, make: make, svg: svg, thumb: thumb, draw: draw, hit: hit, title: title, objSvg: objSvg, KIND: KIND, OBJ: O, THEMES: THEMES };
+  return { tool: tool, scene: function (i, S) { SCN[i] = S }, specs: specs, make: make, svg: svg, pic: pic, thumb: thumb, draw: draw, hit: hit, title: title, objSvg: objSvg, KIND: KIND, OBJ: O, THEMES: THEMES };
 })();
 if (typeof module !== 'undefined') { module.exports = SD; SD.scene(0, require('./scene_spring.js')(SD.tool, require('./people.js')(SD.tool))); }
