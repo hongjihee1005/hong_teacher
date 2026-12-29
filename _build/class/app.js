@@ -1078,13 +1078,13 @@ app('submit','tool','⭕','제출했어요',b=>{
  draw()});
 const T={dur:300,end:0,left:300,run:false,beeped:false};
 /* 타이머 알람(2026-12-29 선생님: '끝났을 때 알람이 안 울림'): 끝내는 일은 timerEnd 한 곳에서만 — 타이머 창의 loop가 먼저 끝내면 tick이 알람을 건너뛰던 것.
-   약 12초 울리고 화면이나 키를 누르면 멈춤. 다른 창을 보는 동안에는 브라우저가 setInterval을 늦추므로 워커로 끝나는 때를 잼 */
+   약 5초 울리고(처음 12초 → 선생님 요청) 화면이나 키를 누르면 멈춤. 다른 창을 보는 동안에는 브라우저가 setInterval을 늦추므로 워커로 끝나는 때를 잼 */
 let ring=null,TW=null;
 function ringStop(){if(!ring)return;const g=ring;ring=null;try{g.gain.cancelScheduledValues(0);g.gain.setValueAtTime(0,AC.currentTime);setTimeout(()=>g.disconnect(),50)}catch(e){}}
 function ringStart(){wake(()=>{ringStop();const m=AC.createGain(),t0=AC.currentTime+.05;m.connect(AC.destination);ring=m;
- for(let k=0;k<8;k++)[[0,880,.2],[.25,880,.2],[.5,880,.2],[.75,1175,.5]].forEach(([a,f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+k*1.5+a;o.type='triangle';o.frequency.value=f;
+ for(let k=0;k<4;k++)[[0,880,.2],[.25,880,.2],[.5,880,.2],[.75,1175,.5]].forEach(([a,f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+k*1.3+a;o.type='triangle';o.frequency.value=f;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.01);g.gain.setValueAtTime(.6,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(m);o.start(t);o.stop(t+d)});
- setTimeout(()=>{if(ring===m)ringStop()},12500)})}
+ setTimeout(()=>{if(ring===m)ringStop()},5400)})}
 ['pointerdown','keydown'].forEach(k=>document.addEventListener(k,ringStop,true));
 function timerEnd(){if(T.beeped)return;T.run=false;T.left=0;T.beeped=true;T.endT=Date.now();ringStart();toast('⏰ 시간이 다 됐어요! 화면을 누르면 소리가 멈춰요',8000)}
 function timerArm(){try{if(TW){TW.terminate();TW=null}if(!T.run)return;const u=URL.createObjectURL(new Blob(['onmessage=e=>setTimeout(()=>postMessage(1),e.data)']));TW=new Worker(u);URL.revokeObjectURL(u);
