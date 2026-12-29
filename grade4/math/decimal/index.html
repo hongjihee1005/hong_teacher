@@ -235,7 +235,9 @@ const tw=(s,z)=>{let n=0;for(const ch of String(s))n+=CW[ch]||(ch.charCodeAt(0)<
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const K=(k,d,x)=>(k?` data-k="${k}"`:'')+(x?` data-x="${x}"`:'')+(d?` style="--d:${d}s"`:'');
 /* 글자: y는 글자 가운데 */
-function T(x,y,s,z,o={}){return `<text x="${+x.toFixed(1)}" y="${+(y+z*.36).toFixed(1)}" font-size="${z}" text-anchor="${o.a||'middle'}" fill="${o.c||C.ink}"${K(o.k,o.d,o.x)}${o.cls?` class="${o.cls}"`:''}>${esc(s)}</text>`}
+const XO=/([×÷→])/;
+function T(x,y,s,z,o={}){if(XO.test(String(s))){const w=tw(s,z);let q=x-(o.a==='end'?w:o.a==='start'?0:w/2),r='';String(s).split(XO).forEach(p=>{if(!p)return;const v=tw(p,z);if(XO.test(p))r+=OP(q+v/2,y,p,z,o.c||C.ink);else if(p.trim()){const ld=tw(p.match(/^ */)[0],z);r+=T(q+ld,y,p.trim(),z,{a:'start',c:o.c})}q+=v});return `<g${K(o.k,o.d,o.x)}>${r}</g>`}
+ return `<text x="${+x.toFixed(1)}" y="${+(y+z*.36).toFixed(1)}" font-size="${z}" text-anchor="${o.a||'middle'}" fill="${o.c||C.ink}"${K(o.k,o.d,o.x)}${o.cls?` class="${o.cls}"`:''}>${esc(s)}</text>`}
 const G=(s,k,d,x)=>k||x?`<g${K(k,d,x)}>${s}</g>`:s;
 const R=(x,y,w,h,r,f,st,sw,ex)=>`<rect x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" width="${+w.toFixed(2)}" height="${+h.toFixed(2)}" rx="${r||0}" fill="${f||'none'}"${st?` stroke="${st}" stroke-width="${sw||3}"`:''}${ex||''}/>`;
 const Ln=(x1,y1,x2,y2,c,w,ex)=>`<line x1="${+x1.toFixed(2)}" y1="${+y1.toFixed(2)}" x2="${+x2.toFixed(2)}" y2="${+y2.toFixed(2)}" stroke="${c||C.ink}" stroke-width="${w||4}" stroke-linecap="round"${ex||''}/>`;
@@ -261,7 +263,7 @@ function eqRow(row,z){let x=0,o='',h=z*1.25;const has=row.some(t=>t.f);if(has)h=
   const parts=String(t.a).split(/([+\-×÷=→])/).filter(p=>p!=='');
   const pw=p=>OPS.includes(p)&&p.length===1?z*.78:tw(p,z)*(p.trim()?1:.6);
   const w=parts.reduce((s,p)=>s+pw(p),0),pad=t.box?z*.26:(t.pad||0)*z;let s='',cx=x+pad;
-  const mw=t.box?Math.max(w,z*.5):w;cx+=(mw-w)/2;
+  const mw=t.box==='o'?z*1.2-pad*2:t.box?Math.max(w,z*.5):w;cx+=(mw-w)/2;
   if(t.box)o+=R(x+z*.04,(h-z*1.2)/2,mw+pad*2-z*.08,z*1.2,t.box==='o'?z*.6:z*.18,'#fff',C.pink,z*.055);
   for(const p of parts){const q=pw(p);if(OPS.includes(p)&&p.length===1)s+=OP(cx+q/2,y,p,z,t.k?c:C.brown);else if(p.trim()){const ld=tw(p.match(/^ */)[0],z);s+=T(cx+ld+tw(p.trim(),z)/2,y,p.trim(),z,{c})}cx+=q}
   o+=t.k||t.x?G(s,t.k,0,t.x):s;x+=mw+pad*2+z*.04}
@@ -275,7 +277,7 @@ B.note=b=>{const z=b.z||46,ls=String(b.s).split('\n'),strip=l=>l.replace(/[{}]/g
  let s=pal[0]==='none'?'':R(0,0,w,h,z*.5,pal[0]);
  ls.forEach((l,i)=>{const y=z*.375+z*1.38*(i+.5);let x=w/2-tw(strip(l),z)/2;l.split(/(\{[^}]*\})/).forEach(p=>{if(!p)return;const hl=p[0]==='{',q=strip(p);
    /* 띄어쓰기 있는 조각은 왼쪽부터 이어 그림 */
-   s+=`<text x="${x.toFixed(1)}" y="${(y+z*.36).toFixed(1)}" font-size="${z}" fill="${hl?pal[2]:pal[1]}" xml:space="preserve">${esc(q)}</text>`;x+=tw(q,z)})});
+   q.split(XO).forEach(u=>{if(!u)return;s+=XO.test(u)?OP(x+tw(u,z)/2,y,u,z*.9,hl?pal[2]:pal[1]):`<text x="${x.toFixed(1)}" y="${(y+z*.36).toFixed(1)}" font-size="${z}" fill="${hl?pal[2]:pal[1]}" xml:space="preserve">${esc(u)}</text>`;x+=tw(u,z)})})});
  return {w,h,s:G(s,b.k),fz:z}};
 /* 소수 한 자리 띠: n=색칠한 0.1의 수, u=1이 몇 개, k부터 seq면 한 칸씩 */
 B.strip=b=>{const rows=b.rows||[b];let y=0,s='',W=0;const cw=b.cw||86,ch=b.ch||104,gp=26;
@@ -358,12 +360,98 @@ B.addstrip=b=>{const cw=b.cw||60,ch=100,u=b.u||2;let s='';for(let i=0;i<u*10;i++
   else{if(i<b.n1)s+=R(x,6,cw,ch,0,C.coral,'#fff',3,K(b.k1||0));else if(i<b.n1+b.n2)s+=R(x,6,cw,ch,0,C.blue,'#fff',3,K(b.k,+((i-b.n1)*.12).toFixed(2)))}}
  for(let q=0;q<u;q++)s+=R(6+q*(cw*10+18),6,cw*10,ch,0,'none',C.grey,4);
  for(let q=0;q<=u;q++)s+=T(6+q*(cw*10+18)-(q?9:0)-(q===u?9:0),ch+38,q,36,{c:C.grey});return {w:u*(cw*10+18)+6,h:ch+62,s,fz:36}};
+/* 수 타일 줄: rows:[{lab,xs:[],k,ks:[차례],hl:[{xs,k,c,x}],more}] 같은 칸 너비로 세로 줄이 맞음 */
+B.chips=b=>{const z=b.z||60,cw=b.cw||z*1.55,ch=z*1.45,gp=b.gp!=null?b.gp:12,rg=b.rg||26,lw=Math.max(0,...b.rows.map(r=>r.lab?tw(r.lab,z*.82)+34:0));let s='',y=4,W=0;
+ b.rows.forEach(r=>{if(r.lab)s+=T(lw-26,y+ch/2,r.lab,z*.82,{a:'end',c:C.brown,k:r.lk});
+  r.xs.forEach((v,i)=>{if(v==='')return;const x=lw+i*(cw+gp)+4,k=r.ks?r.ks[i]:r.k,d=r.seq?+(i*r.seq).toFixed(2):0;
+   s+=G(R(x,y,cw,ch,14,C.soft,C.line,3)+T(x+cw/2,y+ch/2,v,z),k,d);
+   (r.hl||[]).forEach(h=>{if(h.xs.includes(v)&&(!h.at||h.at.includes(i)))s+=G(h.ring?R(x-3,y-3,cw+6,ch+6,18,'none',C[h.c||'pink'],8):R(x,y,cw,ch,14,C[h.c||'coral'],null)+T(x+cw/2,y+ch/2,v,z,{c:'#fff'}),h.k,0,h.x)})});
+  let n=r.xs.length;if(r.more){const x=lw+n*(cw+gp)+22;s+=G([0,1,2].map(q=>`<circle cx="${x+q*22}" cy="${y+ch/2}" r="6" fill="${C.grey}"/>`).join(''),r.mk||(r.ks?r.ks[n-1]:r.k))}
+  W=Math.max(W,lw+n*(cw+gp)+(r.more?84:0));y+=ch+(r.gap!=null?r.gap:rg)});
+ return {w:W+4,h:y-rg+6,s,fz:z*.82}};
+/* 수 표 a~b: marks:[{xs,k,c,o}] o=동그라미 */
+B.ntab=b=>{const w=b.w||10,cw=b.cw||92,ch=b.ch||78,z=b.z||44;let s='';const n=b.b-b.a+1,h=Math.ceil(n/w)*ch;
+ for(let i=0;i<n;i++){const v=b.a+i,x=4+(i%w)*cw,y=4+Math.floor(i/w)*ch;s+=R(x,y,cw,ch,0,'#fff',C.line,3);
+  (b.marks||[]).forEach(m=>{if(m.xs.includes(v)){const d=+(m.xs.indexOf(v)*(m.seq||0)).toFixed(2);s+=m.o?`<ellipse cx="${x+cw/2}" cy="${y+ch/2}" rx="${cw*.4}" ry="${ch*.42}" fill="none" stroke="${C[m.c||'pink']}" stroke-width="6"${K(m.k,d)}/>`:R(x+3,y+3,cw-6,ch-6,10,C[m.c||'coral2'],null,0,K(m.k,d))}});
+  s+=T(x+cw/2,y+ch/2,v,z)}
+ s+=R(4,4,cw*Math.min(w,n),h,6,'none',C.grey,4);return {w:cw*Math.min(w,n)+8,h:h+8,s,fz:z}};
+/* 똑같이 나누어 담기: n개를 g묶음, 남은 것은 오른쪽 */
+B.grp=b=>{const q=Math.floor(b.n/b.g),r=b.n-q*b.g,dc=b.dc||(q<=4?Math.min(q,2):q<=6?3:4),D0=46,rows=Math.ceil(q/dc),bw=dc*D0+34,bh=rows*D0+34;let s='',x=6;const per=b.per||(b.g>6?Math.ceil(b.g/2):b.g),L=Math.ceil(b.g/per);
+ const dot=(cx,cy,k,c)=>`<circle cx="${cx}" cy="${cy}" r="17" fill="${c||C.coral}"${K(k)}/>`;
+ for(let i=0;i<b.g;i++){const X=6+(i%per)*(bw+22),Y=6+Math.floor(i/per)*(bh+22);s+=R(X,Y,bw,bh,20,'#fffaf0','#e2b84e',4,K(b.k));for(let m=0;m<q;m++)s+=dot(X+17+D0*(m%dc+.5),Y+17+D0*(Math.floor(m/dc)+.5),b.k);x=Math.max(x,X+bw)}
+ let w=x;if(r){for(let m=0;m<r;m++)s+=dot(x+60,40+m*D0,b.k,C.grey);w=x+90;if(b.rl!==false){s+=T(x+84,40+(r-1)*D0/2,'남음',36,{a:'start',c:C.grey,k:b.k});w=x+170}}
+ return {w:w+6,h:Math.max(L*(bh+22)-10,r*D0+40),s,fz:40}};
+/* 직사각형으로 놓기: items:[{r,c,k,lab}] */
+B.arr=b=>{const u=b.u||46;let s='',x=6;const H=Math.max(...b.items.map(i=>i.r))*u;b.items.forEach((it,j)=>{const cols=[C.coral,C.blue,C.green,C.gold,C.violet],c=cols[j%5];let g='';for(let p=0;p<it.r;p++)for(let q=0;q<it.c;q++)g+=R(x+q*u,6+H-(it.r-p)*u,u,u,0,c,'#fff',3);
+  const w=Math.max(it.c*u,it.lab?tw(it.lab,b.z||46):0);g+=it.lab?T(x+it.c*u/2,H+44,it.lab,b.z||46,{c:C.brown}):'';s+=G(g,it.k);x+=w+54});return {w:x-48,h:H+(b.items.some(i=>i.lab)?80:12),s,fz:b.z||46}};
+/* 공약수로 나누기: nums=[[12,18],[6,9],[2,3]], divs=[2,3], ks=[단계마다], hd/hl=강조 차례 */
+B.lad=b=>{const z=b.z||84,cw=z*1.7,rh=z*1.32,x0=z*1.5;let s='';const n=b.nums[0].length;
+ b.nums.forEach((r,i)=>{const y=rh*(i+.5)+6,k=i?b.ks[i-1]:b.k0;r.forEach((v,q)=>{const last=i===b.nums.length-1,cx=x0+cw*(q+.5)+14;if(last&&b.hl)s+=R(cx-cw*.36,y-rh*.42,cw*.72,rh*.84,18,C.blue2,null,0,K(b.hl));s+=T(cx,y,v,z,{k,c:C.ink})});
+  if(i<b.divs.length){const kk=b.ks[i];if(b.hd)s+=R(x0-z*1.2,y-rh*.42,z*1.05,rh*.84,18,C.coral2,null,0,K(b.hd));s+=T(x0-z*.68,y,b.divs[i],z,{k:kk,c:C.coral});s+=P(`M${x0} ${y-rh*.4}Q${x0+14} ${y} ${x0} ${y+rh*.46}H${x0+cw*n+20}`,C.brown,6,'none',K(kk))}});
+ return {w:x0+cw*n+26,h:rh*b.nums.length+12,s,fz:z}};
+/* 분수 막대: rows:[{n,d,k,c,lab:[n,d]|글,lk,sp:{d,k}(더 잘게 나누는 선)}] */
+B.fbar=b=>{const W=b.w||1000,h=b.h||92,g=b.g||34,lw=b.lw!=null?b.lw:150;let s='',y=6;b.rows.forEach(r=>{const c=C[r.c||'coral'],w=W/r.d;for(let i=0;i<r.d;i++){s+=R(lw+i*w,y,w,h,0,C.soft,null,0,K(r.k0));if(i<r.n)s+=R(lw+i*w,y,w,h,0,c,null,0,K(r.k,+(i*.1).toFixed(2)))}
+  for(let i=1;i<r.d;i++)s+=Ln(lw+i*w,y,lw+i*w,y+h,'#fff',5,K(r.k0));
+  if(r.sp)for(let i=1;i<r.sp.d;i++)if(i*r.d%r.sp.d)s+=Ln(lw+i*W/r.sp.d,y+4,lw+i*W/r.sp.d,y+h-4,C.ink,3.5,' stroke-dasharray="9 8"'+K(r.sp.k));
+  s+=R(lw,y,W,h,0,'none',C.grey,4,K(r.k0));
+  if(r.lab){if(Array.isArray(r.lab)){const e=eqRow([{f:r.lab,c:r.lc?C[r.lc]:C.brown}],b.z||54);s+=G(`<g transform="translate(${(lw-26-e.w).toFixed(1)},${(y+h/2-e.h/2).toFixed(1)})">${e.s}</g>`,r.lk||r.k0)}else s+=T(lw-26,y+h/2,r.lab,b.z||54,{a:'end',c:C.brown,k:r.lk||r.k0})}
+  y+=h+g});return {w:lw+W+6,h:y-g+8,s,fz:(b.z||54)*.82}};
+/* 직사각형: q=정사각형 한 변으로 자르기 / tile=이어 붙여 만들 정사각형 한 변 */
+B.rect=b=>{const W=b.tile||b.w,H=b.tile||b.h,u=Math.min(700/W,440/H),x0=70,y0=60;let s='';
+ if(b.tile){for(let i=0;i<b.tile/b.w;i++)for(let j2=0;j2<b.tile/b.h;j2++)s+=R(x0+i*b.w*u,y0+j2*b.h*u,b.w*u,b.h*u,0,(i+j2)?C.gold2:C.coral2,C.brown,4,(i+j2)?K(b.k,+((i+j2)*.18).toFixed(2)):'');
+  s+=T(x0+b.w*u/2,y0-28,b.w+' cm',40,{c:C.brown})+T(x0-12,y0+b.h*u/2,b.h+' cm',34,{a:'end',c:C.brown});s+=R(x0,y0,W*u,H*u,0,'none',C.pink,8,K(b.k,.8));return {w:x0+W*u+10,h:y0+H*u+10,s:`<g transform="translate(40,0)">${s}</g>`,fz:34,w:x0+W*u+50}}
+ s+=R(x0,y0,W*u,H*u,0,C.coral2,C.brown,5);for(let i=1;i<W/b.q;i++)s+=Ln(x0+i*b.q*u,y0,x0+i*b.q*u,y0+H*u,C.pink,5,K(b.k,+(i*.1).toFixed(2)));for(let i=1;i<H/b.q;i++)s+=Ln(x0,y0+i*b.q*u,x0+W*u,y0+i*b.q*u,C.pink,5,K(b.k,+(i*.1).toFixed(2)));
+ s+=T(x0+W*u/2,y0-28,b.w+' cm',42,{c:C.brown})+T(x0-12,y0+H*u/2,b.h+' cm',38,{a:'end',c:C.brown});return {w:x0+W*u+60,h:y0+H*u+10,s:`<g transform="translate(50,0)">${s}</g>`,fz:38}};
+/* 약분 표시: 줄 긋고 몫 쓰기 */
+B.cutf=b=>{const z=b.z||120,w=Math.max(tw(b.n,z),tw(b.d,z))+30,cx=w/2+90,k=b.k;let s=T(cx,z*.62,b.n,z)+Ln(cx-w/2,z*1.28,cx+w/2,z*1.28,C.ink,8)+T(cx,z*1.95,b.d,z);
+ s+=G(Ln(cx-w*.42,z*.98,cx+w*.42,z*.26,C.pink,7)+Ln(cx-w*.42,z*2.3,cx+w*.42,z*1.6,C.pink,7)+T(cx+w/2+34,z*.3,b.n2,z*.62,{c:C.pink})+T(cx+w/2+34,z*2.28,b.d2,z*.62,{c:C.pink}),k);return {w:w+180,h:z*2.6,s,fz:z*.62}};
+/* 시계: cs:[{h,m,s,name,nk,k(바늘이 나타나는 차례),hh:짧은바늘 강조,mh:긴바늘 강조,ml:분 숫자 보이는 차례,arc:[분a,분b],ak}] S=지름 */
+B.clock=b=>{const S=b.S||440,cs=b.cs||[b],R0=S/2,gp=b.gp||60;let out='',x=8;const pd=cs.some(c=>c.ml!=null)?S*.115:6,nm=cs.some(c=>c.name);
+ cs.forEach(c=>{const cx=x+pd+R0,cy=pd+R0,P0=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];let s=`<circle cx="${cx}" cy="${cy}" r="${R0-6}" fill="#fff" stroke="${C.brown}" stroke-width="${S*.022}"/>`;
+  if(c.arc){const [a,z]=c.arc.map(v=>v*6),r=R0*.93,p=P0(a,r),q=P0(z,r);s+=P(`M${cx} ${cy}L${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 ${z-a>180?1:0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}z`,null,0,C[c.ac||'gold2'],K(c.ak))}
+  for(let i=0;i<60;i++){const M=i%5===0,p=P0(i*6,R0*.93),q=P0(i*6,R0*(M?.85:.89));s+=Ln(p[0],p[1],q[0],q[1],C.brown,M?S*.013:S*.006)}
+  if(c.ml!=null)for(let i=1;i<=12;i++){const p=P0(i*30,R0*1.115);s+=T(p[0],p[1],i*5===60?'0':i*5,S*.068,{c:C.blue,k:c.ml||0,d:c.ml?+(i%12*.12).toFixed(2):0})}
+  const H=(a,l,w,col,k,back)=>{const p=P0(a,l),q=P0(a+180,back||0);return Ln(q[0],q[1],p[0],p[1],col,w,K(k))};
+  if(c.h!=null){const ha=(c.h%12+(c.m||0)/60+(c.s||0)/3600)*30,ma=((c.m||0)+(c.s||0)/60)*6;
+   if(!c.noh)s+=H(ha,R0*.5,S*.034,c.hc?C[c.hc]:C.coral,c.hk!=null?c.hk:c.k);if(!c.nom)s+=H(ma,R0*.86,S*.022,c.mc?C[c.mc]:C.blue,c.mk!=null?c.mk:c.k);
+   if(c.s!=null)s+=H(c.s*6,R0*.84,S*.009,C.pink,c.sk!=null?c.sk:c.k,R0*.16)}
+  for(let i=1;i<=12;i++){const p=P0(i*30,R0*.715);s+=`<g stroke="#fff" stroke-width="${S*.022}" stroke-linejoin="round" opacity="${c.arc?0:1}">${T(p[0],p[1],i,S*.105,{c:'#fff'})}</g>`+T(p[0],p[1],i,S*.105,{c:C.ink})}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${S*.028}" fill="${C.ink}"/>`;if(c.name)s+=T(cx,S+pd*2+S*.09,c.name,b.nz||S*.13,{c:C.brown,k:c.nk});out+=s;x+=S+pd*2+gp});
+ return {w:x-gp+8,h:S+pd*2+(nm?S*.2:4),s:out,fz:S*.105}};
+/* 디지털시계 */
+B.digi=b=>{const z=b.z||130,w=tw(b.v,z)+z*.9,h=z*1.5;return {w:w+8,h:h+8,s:G(R(4,4,w,h,z*.22,'#2d3a4f','#1d2433',6)+T(4+w/2,4+h/2,b.v,z,{c:'#ffe9a8'}),b.k),fz:z}};
+/* 시간 띠: a~b(분), step마다 칸, segs:[{f,t,k,lab,c}] , lab: 큰 눈금 이름 */
+B.tband=b=>{const st=b.step||10,n=(b.b-b.a)/st,cw=b.cw||Math.min(150,1600/n),h=b.h||96,x0=70,y0=b.segs&&b.segs.some(g=>g.lab)?96:10;let s='';
+ for(let i=0;i<n;i++)s+=R(x0+i*cw,y0,cw,h,0,C.soft,'#fff',3);const X=m=>x0+(m-b.a)/st*cw;
+ (b.segs||[]).forEach(g=>{const m=(g.t-g.f)/st;for(let i=0;i<m;i++)s+=R(X(g.f+i*st),y0,cw*Math.min(1,m-i),h,0,C[g.c||'coral'],'#fff',3,K(g.k,+(i*.1).toFixed(2)));if(g.lab)s+=T((X(g.f)+X(g.t))/2,y0-46,g.lab,b.z||50,{c:C[g.c||'coral'],k:g.lk||g.k})});
+ s+=R(x0,y0,cw*n,h,0,'none',C.grey,4);const maj=b.maj||60;for(let i=0;i<=n;i++){const m=b.a+i*st,M=m%maj===0;const hh=Math.floor(m/60)%12||12;s+=Ln(X(m),y0+h,X(m),y0+h+(M?26:12),C.brown,M?5:3);if(M)s+=T(X(m),y0+h+58,b.u==='초'?m+'초':maj===60?hh+'시':m,46,{c:C.brown});else if(b.minor!==false&&cw>66)s+=T(X(m),y0+h+42,(m%60)+(b.mu||'분'),30,{c:C.grey})}
+ return {w:x0*2+cw*n,h:y0+h+90,s,fz:b.minor!==false&&cw>66?40:46}};
+/* 하루 띠: 오전·오후 두 줄, segs:[{f,t,k,c}] 시간 단위(0~24) */
+B.dayband=b=>{const cw=112,h=84,x0=150;let s='',y=10;[['오전',0],['오후',12]].forEach(([nm,o])=>{s+=T(x0-34,y+h/2,nm,52,{a:'end',c:o?C.blue:C.coral});for(let i=0;i<12;i++)s+=R(x0+i*cw,y,cw,h,0,C.soft,'#fff',3);
+  (b.segs||[]).forEach(g=>{for(let v=Math.max(g.f,o);v<Math.min(g.t,o+12);v++)s+=R(x0+(v-o)*cw,y,cw,h,0,C[g.c||(o?'blue':'coral')],'#fff',3,K(g.k,+((v-g.f)*.08).toFixed(2)))});
+  s+=R(x0,y,cw*12,h,0,'none',C.grey,4);for(let i=0;i<=12;i++)s+=T(x0+i*cw,y+h+36,i===0?'12':i,38,{c:C.brown});y+=h+110});return {w:x0+cw*12+30,h:y-40,s,fz:38}};
+/* 달력: f=1일의 요일(0=일), n=날수, marks:[{xs,k,c,o}] */
+B.cal=b=>{const cw=b.cw||124,ch=b.ch||78,z=48,W=cw*7;let s=b.name?T(W/2+4,34,b.name,52,{c:C.brown}):'',y=b.name?74:4;const D='일월화수목금토';for(let i=0;i<7;i++)s+=R(4+i*cw,y,cw,56,0,i===0?C.pink2:i===6?C.blue2:'#f3ead9')+T(4+i*cw+cw/2,y+28,D[i],36,{c:i===0?C.pink:i===6?C.blue:C.brown});y+=56;const rows=Math.ceil((b.f+b.n)/7);
+ for(let r=0;r<rows;r++)for(let i=0;i<7;i++){const d=r*7+i-b.f+1,x=4+i*cw,Y=y+r*ch;s+=R(x,Y,cw,ch,0,'#fff',C.line,3);if(d<1||d>b.n)continue;(b.marks||[]).forEach(m=>{const q=m.xs.indexOf(d);if(q<0)return;const dl=+(q*(m.seq||0)).toFixed(2);s+=m.o?`<ellipse cx="${x+cw/2}" cy="${Y+ch/2}" rx="${cw*.36}" ry="${ch*.42}" fill="none" stroke="${C[m.c||'pink']}" stroke-width="6"${K(m.k,dl)}/>`:R(x+4,Y+4,cw-8,ch-8,12,C[m.c||'gold2'],null,0,K(m.k,dl))});s+=T(x+cw/2,Y+ch/2,d,z,{c:i===0?C.pink:i===6?C.blue:C.ink})}
+ return {w:W+8,h:y+rows*ch+6,s,fz:36}};
+/* 시간 세로셈: cols:['시간','분','초'], rows:[{op,t:[],u:[단위],k|ks,small,cut:[],res}|{line,k}] */
+B.tv=b=>{const n=b.n,z=b.z||84,cw=b.cw||z*2.75,rh=z*1.22,x0=z*1.0;let s='',y=4;b.rows.forEach(r=>{if(r.line){s+=Ln(4,y+8,x0+n*cw+8,y+8,C.ink,6,K(r.k));y+=20;return}const h=r.small?rh*.62:rh;if(r.op)s+=OP(z*.42,y+h/2,r.op,z,C.brown);
+  r.t.forEach((v,i)=>{if(v===''||v==null)return;const k=r.ks?r.ks[i]:r.k,rx=x0+(i+1)*cw,zz=r.small?z*.56:z,u=r.u?r.u[i]:'',uz=zz*.6,uw=tw(u,uz)+zz*.1;const c=r.res?C.pink:r.small?C.pink:r.dim?C.grey:C.ink;
+   const nx=rx-Math.max(z*1.02,uw);s+=G(T(nx,y+h/2,v,zz,{a:'end',c})+(u?T(nx+zz*.08,y+h/2+zz*.12,u,uz,{a:'start',c:r.res?C.pink:C.brown}):''),k);
+   if(r.cut&&r.cut[i]){const w=tw(v,zz);s+=Ln(nx-w-6,y+h/2+zz*.3,nx+4,y+h/2-zz*.3,C.pink,5,K(r.cut[i]))}});y+=h});return {w:x0+n*cw+12,h:y+4,s,fz:z*.56}};
+/* 달마다 날수 표 */
+B.mtab=b=>{const D=[31,28,31,30,31,30,31,31,30,31,30,31],cw=170,h1=66,h2=84;let s='';for(let i=0;i<12;i++){const x=4+(i%6)*cw,y=4+Math.floor(i/6)*(h1+h2+26);s+=R(x,y,cw,h1,0,'#f3ead9','#fff',3)+R(x,y+h1,cw,h2,0,'#fff',C.line,3);
+  [['hl','hk','coral2'],['h2','h2k','blue2'],['h3','h3k','green2']].forEach(([p,k,c])=>{if(b[p]&&b[p].includes(i+1))s+=R(x+4,y+h1+4,cw-8,h2-8,12,C[c],null,0,K(b[k]))});
+  s+=T(x+cw/2,y+h1/2,(i+1)+'월',42,{c:C.brown})+T(x+cw/2,y+h1+h2/2,D[i]+'일',50,{k:b.k||0,d:b.k?+(i*.1).toFixed(2):0})}return {w:cw*6+8,h:(h1+h2)*2+34,s,fz:42}};
+/* 주먹: 튀어나온 곳 4, 들어간 곳 3 */
+B.fist=b=>{const u=150;let s='',d='M40 330V210';const top=[],bot=[];for(let i=0;i<4;i++){const x=40+i*u*1.5;d+=`Q${x+u/2} 40 ${x+u} 210`;top.push(x+u/2);if(i<3){d+=`Q${x+u*1.25} 262 ${x+u*1.5} 210`;bot.push(x+u*1.25)}}const W=40+3*u*1.5+u;d+=`V330Q${W} 372 ${W-50} 372H90Q40 372 40 330z`;s+=P(d,C.brown,6,'#ffe3cc');
+ const up=[['1월','8월'],['3월','10월'],['5월','12월'],['7월','']],dn=[['2월','9월'],['4월','11월'],['6월','']];up.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(top[i],168+j2*44,q,38,{c:C.coral})}));dn.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(bot[i],282+j2*44,q,38,{c:C.blue})}));return {w:W+44,h:384,s,fz:38}};
 /* ---- 배치 ---- */
 function layout(sc){const cols=sc.c,n=cols.length,ws=sc.w||(n===1?[1]:n===2?[.56,.44]:cols.map(()=>1/n)),gap=n>1?64:0,av=W0-gap*(n-1);let x=0,s='';const info=[];
  cols.forEach((bl,i)=>{const cw=av*ws[i],bs=bl.map(b=>({b,g:B[b.t](b)})),vg=sc.vg!=null?sc.vg:46;const th=bs.reduce((q,o)=>q+o.g.h,0)+vg*(bs.length-1),mw=Math.max(...bs.map(o=>o.g.w));
   const f=Math.min(sc.max||1.35,(H0-8)/th,cw/mw);
   /* 폭이 좁은 그림이 넓은 글 때문에 함께 작아지지 않게 하나씩 줄임 */
-  let hs=bs.map(o=>Math.min(o.b.mx||sc.max||1.35,cw/o.g.w)),tot=bs.reduce((q,o,j)=>q+o.g.h*hs[j],0),room=H0-8-vg*(bs.length-1);if(tot>room){const r=room/tot;hs=hs.map(v=>v*r);tot=room}
+  let hs=bs.map(o=>Math.min(o.b.mx||sc.max||1.35,(n>1?.98:.95)*cw/o.g.w)),tot=bs.reduce((q,o,j)=>q+o.g.h*hs[j],0),room=H0-8-vg*(bs.length-1);if(tot>room){const r=room/tot;hs=hs.map(v=>v*r);tot=room}
   let y=(H0-tot-vg*(bs.length-1))/2;bs.forEach((o,j)=>{const q=hs[j],gx=x+(cw-o.g.w*q)/2;s+=`<g transform="translate(${gx.toFixed(1)},${y.toFixed(1)}) scale(${q.toFixed(3)})">${o.g.s}</g>`;info.push({t:o.b.t,scale:q,fz:Math.round((o.g.fz||40)*q),w:o.g.w*q,h:o.g.h*q});y+=o.g.h*q+vg});x+=cw+gap});
  return {s,info}}
 function board(sc){return `<svg class="bd" viewBox="0 0 ${W0} ${H0}" font-family="Jua, sans-serif">${layout(sc).s}</svg>`}
@@ -406,7 +494,7 @@ function runLine(){
  if(ln.act==='reveal')reveal(ln.arg);
  if(!playing)return;
  const k=token;let fired=false;
- const done=()=>{if(fired||k!==token)return;fired=true;later(()=>{li++;runLine()},450)};
+ const done=()=>{if(fired||k!==token)return;fired=true;later(()=>{li++;runLine()},(SCENES[si].lines[li+1]?1000:1600)/rate)};
  const fb=()=>later(done,Math.max(1800,ln.text.length*160));
  const go=()=>{try{audio.currentTime=ln.t}catch(e){}audio.playbackRate=rate;
   audio.play().then(()=>{const t0=performance.now();const chk=()=>{if(k!==token||fired)return;if(audio.currentTime>=ln.t+ln.d-0.02||audio.ended||performance.now()-t0>(ln.d/rate)*1000+600){audio.pause();done()}else later(chk,40)};chk()}).catch(fb)};
