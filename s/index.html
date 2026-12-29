@@ -70,7 +70,9 @@ function tidy(w,d,r){var me=w.location;
   if(!ok(t)){e.preventDefault();e.stopPropagation();stop(t);return}if(a.target&&a.target!=='_self'){e.preventDefault();e.stopPropagation();w.location.href=U.href}},true);
  var op=w.open;w.open=function(u){var U;try{U=u&&new URL(u,d.baseURI)}catch(e){}var t=U&&rel(U);if(t&&/\.html$/.test(t)){ok(t)?w.location.href=U.href:stop(t);return null}return op.apply(w,arguments)};
  var st=d.createElement('style');var hi='html';for(var i=0;i<12;i++)hi+=':not(#q'+i+')';st.textContent=hi+' :is(.hj-top,.hj-tonly,#hj-call,[data-hjs]'+(MS.has(r)?',.hjfoot,.hj-gfind,.hj-bento':'')+'){display:none!important}';d.head.append(st);
- if(!MS.has(r))return;
+ /* 자료 안의 '자료 목록' 펼침·다음 차시 고르기는 나중에 생김 → 고르지 않은 것은 그때그때 숨김(index.html로 가는 홈은 메뉴로 돌아오는 단추라 둠) */
+ if(!MS.has(r)){var wait=0,trim=function(){wait=0;if(seen!==d)return;try{d.querySelectorAll('a[href]:not([data-hjs])').forEach(function(a){var U=to(w,a),t=U&&rel(U);if(t&&/\.html$/.test(t)&&!/index\.html$/.test(t)&&t!==r&&!ok(t))a.setAttribute('data-hjs','')})}catch(e){}};
+  trim();new w.MutationObserver(function(){if(!wait)wait=setTimeout(trim,60)}).observe(d.body,{childList:true,subtree:true});return}
  var hide=function(e){e.setAttribute('data-hjs','')},file=/\.(hwpx?|zip|md|gs|docx?|xlsx?)$/i;
  function sweep(){d.querySelectorAll('a[href]:not([data-hjs])').forEach(function(a){var U=to(w,a);if(!U)return;var t=rel(U);if(t===null)return;if(file.test(t)||/\.html$/.test(t)&&t!==r&&!ok(t))hide(a)});
   /* 고른 단원만 */
