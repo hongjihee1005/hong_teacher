@@ -15,7 +15,7 @@ CSS += '\n' + (pathlib.Path(__file__).with_name('shell.css')).read_text(encoding
 BLOCK = f'<!--hj-ctheme--><style id="hj-ctheme">{CSS}</style><!--/hj-ctheme-->'
 # 교실 도구·업무 도구 쪽의 글자 크기(2026-12-25): 이 쪽들에만 덮개 끝에 붙임
 TOOLCSS = (pathlib.Path(__file__).with_name('tools.css')).read_text(encoding='utf-8')
-TOOLS = ('lesson-tools/', 'pdf/', 'sign/', 'qr/', 'shorturl/', 'label/', 'cert/', 'craft/', 'project/stamp/', 'work/disease-code/', 'work/training/')
+TOOLS = ('share/', 'lesson-tools/', 'pdf/', 'sign/', 'qr/', 'shorturl/', 'label/', 'cert/', 'craft/', 'project/stamp/', 'work/disease-code/', 'work/training/')
 JS = (pathlib.Path(__file__).with_name('content.js')).read_text(encoding='utf-8')
 # 이모지 자리 선 아이콘(content.js hj-eicons): 메뉴 icons.js의 길 가운데 지도에 쓰인 것만 넣음(2026-10-27)
 import emfont as _emfont  # 이모지 한 가지 색 글꼴을 쪽마다 잘라 넣음
@@ -121,7 +121,7 @@ def apply(f):
     i = s.find('</head>'); s = s[:i] + blk + s[i:]
     s = re.sub(r'<!--hj-cicons-->.*?<!--/hj-cicons-->', '', s, flags=re.S)
     j = s.rfind('</body>')
-    tj = '<script>' + (pathlib.Path(__file__).with_name('tools.js')).read_text(encoding='utf-8') + '</script><!--/hj-cicons-->' if f.resolve().relative_to(ROOT).as_posix().startswith(TOOLS[:7] + ('project/stamp/',)) else ''   # '다른 도구'
+    tj = '<script>' + (pathlib.Path(__file__).with_name('tools.js')).read_text(encoding='utf-8') + '</script><!--/hj-cicons-->' if f.resolve().relative_to(ROOT).as_posix().startswith(TOOLS[:8] + ('project/stamp/',)) else ''   # '다른 도구'
     if j > 0: s = s[:j] + (JBLOCK.replace('<!--/hj-cicons-->', tj) if tj else JBLOCK) + s[j:]
     if s != o: f.write_text(s, encoding='utf-8'); return True
     return False

@@ -294,7 +294,7 @@ HERO_ON = re.compile(r'(<main[^>]*>)(\s*)((?:<nav class="crumb".*?</nav>\s*)?<h1
 GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
 # 교실 도구 펼침은 묶음으로(2026-12-24 선생님: '교실 도구 메뉴도 정리') — (이름, None)은 묶음 제목
 TOOLS = [('수업 화면', None), ('화면 캡처', 'lesson-tools/capture.html'), ('부분 확대', 'lesson-tools/zoom.html'), ('화면 띄워 두기', 'lesson-tools/pin.html'), ('포스트잇 보드', 'lesson-tools/postit.html'),
-         ('문서·링크', None), ('PDF 자르기·합치기', 'pdf/index.html'), ('서명 받기', 'sign/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'),
+         ('문서·링크', None), ('학생 화면 만들기', 'share/index.html'), ('PDF 자르기·합치기', 'pdf/index.html'), ('서명 받기', 'sign/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'),
          ('만들기·인쇄', None), ('이름표·라벨 인쇄', 'label/index.html'), ('상장·수료증 만들기', 'cert/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'),
          ('그 밖에', None), ('교실 도구 전체 보기', 'tools/index.html')]
 # 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
@@ -310,7 +310,7 @@ def section(rel):
     if rel.startswith('class/'): return '우리 반 교실'
     if rel.startswith(('online/', 'youtube/')): return '온라인 배움터'
     if rel.startswith('today/'): return ''
-    if rel.startswith(('tools/', 'project/stamp/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/', 'pdf/', 'sign/')): return '선생님 컴퓨터'
+    if rel.startswith(('tools/', 'share/', 'project/stamp/', 'craft/', 'qr/', 'shorturl/', 'label/', 'cert/', 'lesson-tools/', 'pdf/', 'sign/')): return '선생님 컴퓨터'
     if rel.startswith('common/typing/'): return '교육 프로그램'   # 2026-12-24 기초 학습에서 옮김(폴더는 그대로)
     if rel.startswith('common/'): return '기초 학습'
     if rel.startswith(('project/', 'special/')): return '교육 프로그램'
@@ -344,7 +344,7 @@ def hero(s):
                        + m.group(3) + '</div></div><!--/hj-hero-->', s, count=1)
 
 # 교사 메뉴(2026-12-02 선생님 요청): 이 주소로 가는 링크는 hj-tonly — 꼬리말 '선생님' 단추로 켠 기기에서만 보임(theme.js)
-TONLY = re.compile(r'(class|work|work/menu|work/class-assign|work/budget|work/disease-code|work/training|work/private|work/library|craft|tools|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
+TONLY = re.compile(r'(class|work|work/menu|work/class-assign|work/budget|work/disease-code|work/training|work/private|work/library|craft|tools|share|qr|shorturl|label|cert|project/stamp)/index\.html|grade\d/science/labs\.html|project/escape/board\.html|special/baduk/plan\.html|special/baduk/print\.html|special/baduk/league\.html')  # 교실 도구는 오늘의 교실 산책만 모두에게(2026-12-02)
 TMODE = ("<script>(function(){var h=document.documentElement;h.classList.add('hj-tm');"
          "try{if(localStorage.getItem('hj-teacher')==='1')h.classList.add('hj-t')}catch(e){}})()</script>")
 

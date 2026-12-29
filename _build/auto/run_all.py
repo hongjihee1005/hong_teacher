@@ -277,6 +277,7 @@ def main():
         run('grade3/social/_ex', 'apply.py')
         run('.', '_build/project/apply.py')    # 3-1 사회 프로젝트 판
         run('.', '_build/theme/apply_theme.py')          # 메뉴 먼저(오늘의 교실 산책처럼 새로 빌드한 메뉴에 표시가 붙어야 덮개가 건너뜀)
+        run('.', '_build/share/build.py')         # 학생 화면 만들기: 덮개까지 입힌 메뉴에서 목록을 읽으므로 여기서(BUILDS에 넣으면 메뉴를 다시 만드는 도중에 읽게 됨)
         run('.', '_build/theme/apply_content_theme.py')
         run('.', '_build/logo/logo.py')          # 덮개를 입히지 않는 자체 디자인 쪽에 선생님 로고
 
