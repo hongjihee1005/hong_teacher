@@ -120,7 +120,7 @@ def lift(E, P, La, Lb, ps, o):
     m = np.full((H, W), cv2.GC_BGD, np.uint8); near = nd.binary_dilation(sure, iterations=7) & R; m[near] = cv2.GC_PR_BGD; m[prob & near] = cv2.GC_PR_FGD; m[sure] = cv2.GC_PR_FGD; core = nd.binary_erosion(sure, iterations=4); m[core] = cv2.GC_FGD
     c = m[y0:y1, x0:x1].copy(); cv2.setRNGSeed(7); cv2.grabCut(P[y0:y1, x0:x1].copy(), c, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
     A = np.zeros((H, W), bool); A[y0:y1, x0:x1] = (c == 1) | (c == 3); A = big(nd.binary_opening(A) | core, 30, .02)
-    gr = nd.binary_opening((Lb[..., 1] < -9) & (Lb[..., 2] > 30) & (Lb[..., 0] > o.get('gl', 25))); A &= ~nd.binary_dilation(gr); A = nd.binary_opening(A)   # 섞여 든 풀빛 빼기
+    gr = nd.binary_opening(GROUND(Lb, La, o)) if GROUND else np.zeros((H, W), bool); A &= ~nd.binary_dilation(gr); A = nd.binary_opening(A)   # 섞여 든 풀빛 빼기
     hol = nd.binary_fill_holes(A) & ~A; HL, k = nd.label(hol)
     for i in range(1, k + 1):
         q = HL == i
@@ -148,8 +148,10 @@ def lift(E, P, La, Lb, ps, o):
             y0_, y1_ = yy.min(), yy.max(); f = A.astype(np.float32); f[:int(y1_ - (y1_ - y0_) * .5)] = 0; f = np.maximum(np.roll(f, (3, -5), (0, 1)), np.maximum(np.roll(f, (4, -12), (0, 1)) * .8, np.roll(f, (4, 0), (0, 1)))); f[:int(y1_ - (y1_ - y0_) * .34)] *= .35
             S = np.maximum(S * 1.35, cv2.GaussianBlur(f, (0, 0), 3.2) * o['gnd'])
         if 'dim' in o: S *= 1 - aa([o['dim']], 5)   # 옆 물건 그림자는 빼기
-        ta = a + S * (1 - a); out = np.dstack([(col * a[..., None] + np.array([18, 60, 38], np.float32) * (S * (1 - a))[..., None]) / np.maximum(ta, 1e-3)[..., None], ta * 255])
+        ta = a + S * (1 - a); out = np.dstack([(col * a[..., None] + np.array(SHADE, np.float32) * (S * (1 - a))[..., None]) / np.maximum(ta, 1e-3)[..., None], ta * 255])
     return out.clip(0, 255), A
+GROUND = lambda Lb, La, o: (Lb[..., 1] < -9) & (Lb[..., 2] > 30) & (Lb[..., 0] > o.get('gl', 25))   # 물건에 섞여 드는 바닥 빛깔(봄 동산은 풀빛)
+SHADE = (18, 60, 38)   # 바닥에 지는 그늘 빛깔(파랑·초록·빨강)
 SPILL = {('base', 'box'), ('base', 'bot3'), ('base', 'top1'), ('bag', 'body'), ('shoeY', 'body'), ('shoeR', 'body'), ('dog', 'scarf')}   # 옆이 다른 빛깔이라 본디 색이 남으면 더 번지게 해도 되는 것
 SPILL2 = {('base', 'top4'): .82, ('tulR', 'head'): -1, ('tulY', 'head'): -1, ('car', 'body'): .5}
 BLADE = {}   # 앞에 겹친 풀잎 자리(색 덮개가 물들이지 않게)

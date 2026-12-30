@@ -528,4 +528,5 @@ var SD = (function () {
   function title(s) { return THEMES[s.th].name }
   return { tool: tool, scene: function (i, S) { SCN[i] = S }, specs: specs, make: make, svg: svg, pic: pic, thumb: thumb, draw: draw, hit: hit, title: title, objSvg: objSvg, KIND: KIND, OBJ: O, THEMES: THEMES };
 })();
-if (typeof module !== 'undefined') { module.exports = SD; SD.scene(0, require('./scene_spring.js')(SD.tool, require('./art_scene.js'), require('./art_spring.js'))); }
+SD.MORE = ['beach', 'field', 'snow', 'balcony', 'farm', 'living', 'kitchen'];   /* 1~7번 장면 이름 */
+if (typeof module !== 'undefined') { module.exports = SD; (function (E, S) { var fs = require('fs'); SD.scene(0, require('./scene_spring.js')(SD.tool, E, S)); SD.MORE.forEach(function (n, i) { if (fs.existsSync(__dirname + '/scene_' + n + '.js') && fs.existsSync(__dirname + '/art_' + n + '.js')) SD.scene(i + 1, require('./scene_' + n + '.js')(SD.tool, E, { A: require('./art_' + n + '.js'), C: S.C })) }) })(require('./art_scene.js'), require('./art_spring.js')); }
