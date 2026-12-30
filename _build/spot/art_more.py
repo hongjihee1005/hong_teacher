@@ -30,20 +30,30 @@ def seed(im, rule):
         (x, y), w, m = (r + [None, 20, .45][len(r):]); L = np.median(K.bgr2lab(im)[y - 4:y + 5, x - 4:x + 5].reshape(-1, 3), 0); h = np.degrees(np.arctan2(L[2], L[1])) % 360; c = np.hypot(L[1], L[2])
         return ((max(0, h - w), min(360, h + w)), (c * m, 140), (8, 99))
     c, l0, l1 = (r + [24, 8, 99][len(r):]); return (HUE[k], (c, 140), (l0, l1))
+def paste(im, src, M):   # 전체 크기 조각 src 를 자리만 바꿔 im 위에 얹음
+    a = src[..., 3:] / 255; t = cv2.warpAffine(np.dstack([src[..., :3] * a, a]).astype(np.float32), np.float32(M), (W, H), flags=cv2.INTER_AREA if abs(M[0][0]) < .7 else cv2.INTER_LINEAR); q = t[..., 3:]; b = im[..., 3:] / 255; o = q + b * (1 - q)
+    im[:] = np.dstack([(t[..., :3] + im[..., :3] * b * (1 - q)) / np.maximum(o, 1e-3), o * 255])
+def lend(name, cx, cy, w, keep=None, shade=None):
+    """다른 장면의 온전한 그림(장면/이름)을 빌려 가운데 (cx, cy), 너비 w 로 놓은 조각. keep 은 남길 자리(그 그림의 점), shade 는 바닥 그림자 (cx, cy, 반너비, 반높이)"""
+    r = cv2.imread(str(HERE.parents[1] / 'break' / 'spot' / 'art' / (name + '.webp')), cv2.IMREAD_UNCHANGED).astype(np.float32); h0, w0 = r.shape[:2]; full = np.zeros((H, W, 4), np.float32); full[200:200 + h0, 200:200 + w0] = r; s = w / w0
+    if keep: full[..., 3] *= K.aa([[(x + 200, y + 200) for x, y in keep]], .6)
+    im = np.zeros((H, W, 4), np.float32); im[..., :3] = K.SHADE
+    if shade: x, y, a, b = shade; im[..., 3] = K.aa([[(x + a * np.cos(t), y + b * np.sin(t)) for t in np.linspace(0, 6.283, 60)]], 5) * 107
+    paste(im, full, [[s, 0, cx - s * (200 + w0 / 2)], [0, s, cy - s * (200 + h0 / 2)]]); return im, im[..., 3] > 200
 def spill(n, key, rule, C):   # 테두리 바깥에 남은 본디 색까지: 바닥과 빛깔이 비슷한 노랑·베이지·회색은 빼고
     (h0, h1), (c0, _) = rule[:2]; return .55 if c0 > 0 and key not in C.get('NOSPILL', []) and not (h0 >= 55 and h1 <= 112) else 0
 def main():
     C = runpy.run_path(str(HERE / 'scenes' / f'{NAME}.py'), init_globals={'K': K, 'np': np, 'cv2': cv2})
     K.OUT = HERE.parents[1] / 'break' / 'spot' / 'art' / NAME; K.PNG = PNG
     for k, d in (('SPILL', set()), ('SPILL2', {}), ('SHADE', (60, 60, 60)), ('GROUND', None)): setattr(K, k, C.get(k, d))
-    K.HOLE = 500; K.HI = .8
+    K.paste, K.lend = paste, lend; K.HOLE = 500; K.HI = .8
     for q, e in ((K.OUT, 'webp'), (PNG, 'png')):
         if q: q.mkdir(parents=True, exist_ok=True); [p.unlink() for p in q.glob('*.' + e)]
     E = rd('바탕'); P = K.warp(E, rd('물건')); La, Lb = K.bgr2lab(E), K.bgr2lab(P); pool = ThreadPoolExecutor(4)
     jobs = {n: pool.submit(K.lift, E, P, La, Lb, ps, o) for n, (ps, o) in C['LIFT'].items()}; obj = {n: j.result() for n, j in jobs.items()}
     for n in C.get('SOFT', []):   # 바닥까지 함께: 둘레는 바탕 빛깔에 맞추고 가장자리를 흐림
-        R = K.fillp([C['LIFT'][n][0]]); R[:3] = R[-3:] = 0; R[:, -3:] = 0; s = np.abs(P.astype(np.float32) - E).max(2); w = cv2.GaussianBlur((cv2.GaussianBlur(s, (0, 0), 3) < 7).astype(np.float32), (0, 0), 1); g = cv2.GaussianBlur((E.astype(np.float32) - P) * w[..., None], (0, 0), 14) / np.maximum(cv2.GaussianBlur(w, (0, 0), 14), .02)[..., None]
-        a = np.clip((cv2.distanceTransform(R.astype(np.uint8), cv2.DIST_L2, 5) - 1) / 8, 0, 1); a = a * a * (3 - 2 * a); a = a * (1 - K.aa(C['LIFT'][n][1]['cut'], 2)) if 'cut' in C['LIFT'][n][1] else a; obj[n] = (np.dstack([(P + g).clip(0, 255), a * 255]).astype(np.float32), cv2.erode(R.astype(np.uint8), np.ones((19, 19))) > 0)
+        R = K.fillp([C['LIFT'][n][0]]); R[:3] = R[-3:] = 0; s = np.abs(P.astype(np.float32) - E).max(2); w = cv2.GaussianBlur((cv2.GaussianBlur(s, (0, 0), 3) < 7).astype(np.float32), (0, 0), 1); g = cv2.GaussianBlur((E.astype(np.float32) - P) * w[..., None], (0, 0), 14) / np.maximum(cv2.GaussianBlur(w, (0, 0), 14), .02)[..., None]
+        a = np.clip((cv2.distanceTransform(cv2.copyMakeBorder(R.astype(np.uint8), 0, 0, 20, 20, cv2.BORDER_REPLICATE), cv2.DIST_L2, 5)[:, 20:-20] - 1) / 8, 0, 1); a = a * a * (3 - 2 * a); a = a * (1 - K.aa(C['LIFT'][n][1]['cut'], 2)) if 'cut' in C['LIFT'][n][1] else a; obj[n] = (np.dstack([(P + g).clip(0, 255), a * 255]).astype(np.float32), cv2.erode(R.astype(np.uint8), np.ones((19, 19))) > 0)
     for n, (dx, dy) in C.get('MOVE', {}).items(): obj[n] = shift(obj[n], dx, dy)
     B = C['fix'](E.astype(np.float32), P.astype(np.float32)) if 'fix' in C else E.astype(np.float32)
     if 'redraw' in C: C['redraw'](obj, E, P)

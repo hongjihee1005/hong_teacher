@@ -2,6 +2,15 @@ TOP, BOT = ['red', 'orange', 'yellow', 'green', 'mint', 'sky', 'blue', 'purple',
 OBJ = ['red', 'yellow', 'green', 'blue', 'purple', 'pink', 'orange', 'navy']
 def box(a, b, c, d): return [(a, b), (c, b), (c, d), (a, d)]
 SHADE = (62, 96, 138)
+def fix(B, P):   # 삽 든 아이 뺨 옆에 비치던 잔선 지우기
+    m = K.aa([[(623, 580), (629.5, 580), (633.6, 588), (633.6, 600), (636.3, 612), (636.5, 626), (623, 626)]], .7)[..., None]; C = B.copy(); C[:, 16:] = B[:, :-16]; return B * (1 - m) + C * m
+def redraw(obj, E, P):   # 게 눈 흰자가 모래빛에 묻혀 빠진 것 되살리기
+    im, A = obj['crab']; D = (44, 52, 70)
+    for x, y in ((107, 905.5), (130, 904.5)):
+        e = lambda dx, dy, a, b: [(x + dx + a * np.cos(t), y + dy + b * np.sin(t)) for t in np.linspace(0, 6.283, 40)]
+        im[int(y) - 12:int(y) - 4, x - 9:x + 10, 3] = 0
+        for m, col in ((K.aa([e(0, 0, 5.4, 6.4)], .5), (240, 247, 250)), (K.stroke([e(0, 0, 5.2, 6.2)], 1), D), (K.aa([e(.4, 1.2, 3.4, 4.4)], .5), (36, 40, 52)), (K.aa([e(-.8, -.8, 1.1, 1.3)], .4), (246, 250, 252))): im[:] = K.over(im, m, col)
+        A |= K.aa([e(0, 0, 5, 6)]) > .5
 LIFT = {
  'gull1': (box(270, 68, 397, 154), {'sh': 0}), 'gull2': (box(894, 49, 1010, 132), {'sh': 0}), 'plane': (box(583, 107, 712, 167), {'sh': 0}), 'sail': (box(168, 364, 233, 436), {'sh': 0}), 'boat': (box(474, 382, 564, 428), {'sh': 0}),
  'cool': (box(1219, 570, 1342, 672), {}), 'dog': ([(14, 612), (164, 612), (164, 806), (14, 806)], {}), 'pail': (box(163, 612, 262, 728), {}),
