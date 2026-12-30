@@ -55,8 +55,9 @@ def main():
             try: mk, base, org = K.mask(im, ps, rule, None if A is None else im[..., 3], mn[0] if mn else None, n == 'base' and key[:3] in ('top', 'bot'), spill(n, key, rule, C) or K.SPILL2.get((n, key), 0), K.BLADE.get(n), C.get('HOLE', {}).get(n))
             except IndexError: print('!!', n, key, '고른 곳이 없음', flush=True); continue
             mk = mk * (1 - K.aa(mn[1], .7)) if len(mn) > 1 and mn[1] else mk
-            if len(mn) > 2:   # 잎 사이로 비친 본디 색 조각까지
-                L = K.bgr2lab(im); h = np.degrees(np.arctan2(L[..., 2], L[..., 1])) % 360; mk = np.maximum(mk, cv2.GaussianBlur((K.fillp([mn[2]]) & (h > 185) & (h < 300) & (np.hypot(L[..., 1], L[..., 2]) > 4)).astype(np.float32), (0, 0), .7))
+            if len(mn) > 2 and mn[2]:   # 잎 사이로 비친 본디 색 조각까지: (자리, 빛깔 a~b, 짙기, 밝기 최소)
+                q, h0, h1, c0, l0 = mn[2]; L = K.bgr2lab(im); h = np.degrees(np.arctan2(L[..., 2], L[..., 1])) % 360; mk = np.maximum(mk, cv2.GaussianBlur((K.fillp([q]) & (h > h0) & (h < h1) & (np.hypot(L[..., 1], L[..., 2]) > c0) & (L[..., 0] > l0)).astype(np.float32), (0, 0), .7))
+            if len(mn) > 3: mk = np.maximum(mk, K.aa(mn[3], .7))   # 빛깔로 골라지지 않는 그늘
             lo = K.bgr2lab(np.array([[org[::-1]]], np.float32))[0, 0]; al = mk * (255 if A is None else im[..., 3]) * (1 - K.BLADE.get(n, 0)); z = K.crop(al)
             nm = [c for c in names if np.linalg.norm(K.bgr2lab(np.array([[K.COL[c][::-1]]], np.float32))[0, 0] - lo) > 24]
             for c in nm: K.save(f'{n}_{key}_{c}', np.dstack([K.dye(im, base, K.COL[c]), al])[z[1]:z[3], z[0]:z[2]])

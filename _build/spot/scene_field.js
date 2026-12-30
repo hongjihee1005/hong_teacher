@@ -5,7 +5,7 @@ function SDSCENE_field(t, ENG, ART) {
     at: [
       { id: 'goose1', p: .75, im: { goose1: ['왼쪽 기러기', 2, { f: 1, sz: .7 }] } }, { id: 'goose2', p: .7, im: { goose2: ['오른쪽 기러기', 2, { f: 1, sz: 1.35 }] } }, { id: 'dfly', p: .75, im: { dfly: ['잠자리', 2, { f: 1, mv: 26 }] } },
       { id: 'crow', p: .85, im: { crow: ['허수아비', 2, { c: { coat: ['허수아비 옷', 1] } }] } }, { id: 'pers', p: .8, im: { pers: ['감 바구니', 2, { sz: .75 }] } }, { id: 'cart', p: .8, im: { cart: ['손수레', 2, { f: 1, sz: .74, c: { box: ['손수레의 상자', 1] } }] } },
-      { id: 'pump', p: .85, im: { pump: ['호박', 3, { sz: .76, c: { body: ['호박', 3] } }] } }, { id: 'can', p: .8, im: { can: ['물뿌리개', 2, { f: 1, sz: .76, c: { body: ['물뿌리개', 2] } }] } }, { id: 'mush', p: .75, im: { mush: ['버섯', 2, { f: 1, sz: .72, c: { cap: ['버섯 갓', 1] } }] } },
+      { id: 'pump', p: .85, im: { pump: ['호박', 3, { sz: .76, c: { body: ['호박', 3] } }] } }, { id: 'can', p: .8, im: { can: ['물뿌리개', 2, { f: 1, sz: .76, c: { body: ['물뿌리개', 2] } }] } },
       { id: 'hat', p: .8, im: { hat: ['밀짚모자', 2, { f: 1, sz: .74, c: { band: ['밀짚모자 띠', 1] } }] } }, { id: 'dog', p: .85, im: { dog: ['강아지', 3, { f: 1, sz: .78, c: { collar: ['강아지 목걸이', 1] } }] } }, { id: 'sq', p: .8, im: { sq: ['다람쥐', 2, { f: 1, sz: .74 }] } }, { id: 'rab', p: .8, im: { rab: ['토끼', 2, { f: 1, sz: .74 }] } },
       { id: 'nut', p: .8, im: { nut: ['밤송이', 2, { sz: .72 }] } }, { id: 'leaf', p: .75, im: { leaf: ['단풍잎', 1, { sz: .68 }] } }
     ] }, ART);
