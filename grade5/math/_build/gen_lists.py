@@ -133,6 +133,10 @@ LES_CSS = ('\nhtml details.les{margin:12px 0 0;background:var(--paper);border:3p
            '\nhtml .les-l b{flex:none;min-width:2.4em;color:var(--soft);font-variant-numeric:tabular-nums}\n')
 
 
+# 차근차근 약분과 통분(2026-12-29, grade5/math/reduce/): 5-1 2단원·4단원에 바로 가기 카드
+REDU = {(1, 2): '<a class="card" href="../reduce/index.html#u2"><span class="tag" style="background:#C2417A">⚖️ 함께 보기</span><span class="nm">⚖️ 차근차근 약분과 통분</span><span class="de">약수와 배수 12차시 · 선생님·친구 목소리로 따라 하는 설명 · 이 단원 공부와 이어져요</span></a>\n',
+        (1, 4): '<a class="card" href="../reduce/index.html#u4"><span class="tag" style="background:#C2417A">⚖️ 함께 보기</span><span class="nm">⚖️ 차근차근 약분과 통분</span><span class="de">선생님·친구 목소리로 따라 하는 설명 12차시 · 이 단원 공부와 이어져요</span></a>\n'}
+
 def page(tpl, title, crumb_last_html, body):
     s = open(tpl, encoding='utf-8').read()
     s = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', s, count=1)
@@ -169,7 +173,7 @@ def build(sem):
         body.append(f'<h2>{emo} {n}단원 · {nm}</h2>\n<div class="grid">\n'
                     f'<a class="card" href="{fn}"><span class="tag" style="background:#D9731A">💻 웹앱</span><span class="nm">{emo} {nm}</span>'
                     f'<span class="de">{TB_DE[n]} {count(tb["lessons"])}차시</span></a>\n'
-                    + SHEET.format(n=n, nb=nb) + '</div>\n' + lessons_html(fn, tb['lessons']))
+                    + SHEET.format(n=n, nb=nb) + REDU.get((sem, n), '') + '</div>\n' + lessons_html(fn, tb['lessons']))
     _gp = '' if TBONLY else f'../{STD}/'
     _story = ('<div class="card wait"><span class="tag" style="background:#6A4FC9">이야기 버전</span><span class="nm">🧑‍🏫 홍지희 선생님 버전</span><span class="de">곧 열려요 — 같은 내용을 우리 학교·학급 이야기로 다시 짠 수업</span></div>\n'
               if TBONLY else f'<a class="card" href="../{STD}/index.html"><span class="tag" style="background:#6A4FC9">이야기 버전</span><span class="nm">🧑‍🏫 홍지희 선생님 버전</span><span class="de">같은 내용을 우리 학교·학급 이야기로 다시 짠 수업</span></a>\n')
@@ -195,7 +199,7 @@ def build(sem):
             name = nm; de = ST_DE[n]
         body.append(f'<h2>{em} {n}단원 · {nm}</h2>\n<div class="grid">\n'
                     f'<a class="card" href="{fn}"><span class="tag" style="background:#D9731A">💻 웹앱</span><span class="nm">{em} {name}</span>'
-                    f'<span class="de">{de}</span></a>\n' + SHEET.format(n=n, nb=nb) + '</div>\n'
+                    f'<span class="de">{de}</span></a>\n' + SHEET.format(n=n, nb=nb) + REDU.get((sem, n), '') + '</div>\n'
                     + (lessons_html(fn, st['lessons']) if st else ''))
     body.append('<h2>📎 함께 쓰는 자료</h2>\n<div class="grid">\n'
                 f'<a class="card" href="{GUIDE}"><span class="tag" style="background:#6A4FC9">📋 교사용</span><span class="nm">📖 전체 안내서</span><span class="de">구성·차시 목록·설치·인쇄 안내(글 파일)</span></a>\n'
