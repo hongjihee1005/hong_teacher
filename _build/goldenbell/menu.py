@@ -9,7 +9,7 @@ BOOK = [  # (폴더, 제목, 지은이·출판사, 덧붙임, 바탕, 글자, �
     ('caterpillar/', '나는 3학년 2반 7번 애벌레', '김원아 글, 창비', '문제 50개', '#DCEDC8', '#1E3318', '#2F7A2E', 'caterpillar', 0),
     ('seokppong/', '기호 3번 안석뽕', '진형민 글, 창비', '문제 50개', '#D5E5F7', '#14243F', '#1F56A8', 'seokppong', 0),
     ('moonlight/', '한밤중 달빛 식당', '이분희 글, 비룡소', '문제 50개', '#332C6E', '#FFFFFF', '#FFCF52', 'moonlight', 0),
-    ('wrongleader/', '잘못 뽑은 반장', '이은재 글, 주니어김영사', '준비 중', '#D3EADF', '#17352A', '#1F7A5A', 'wrongleader', 1),
+    ('wrongleader/', '잘못 뽑은 반장', '이은재 글, 주니어김영사', '문제 50개', '#D3EADF', '#17352A', '#1F7A5A', 'wrongleader', 0),
 ]
 B = 'html:not(#a):not(#b):not(#c) body main '
 CSS = f'''
