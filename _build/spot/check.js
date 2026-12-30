@@ -27,7 +27,7 @@ for (var g = 1; g <= 6; g++) {
       A.forEach(function (q, b) { if (b > a && Math.abs(o.x - q.x) < (o.w + q.w) / 2 && o.y - o.h < q.y && q.y - q.h < o.y) no(id + '겹침 ' + o.k + ' ' + q.k) }) }) });
     var key = m.th.name + JSON.stringify(m.L.map(function (o) { return [o.k, Math.round(o.x / 8), o.y] })); if (seen[key]) dup++; seen[key] = 1; ns.push(m.D.length); ob.push(m.L.length);
   });
-  out.push(g + '학년: 다른 곳 ' + ns[0] + '~' + ns[29] + ' | ' + ns[30] + '~' + ns[59] + ' | ' + ns[60] + '~' + ns[89] + ', 물건 ' + Math.min.apply(0, ob) + '~' + Math.max.apply(0, ob));
+  out.push(g + '학년: 다른 곳 ' + ns[0] + '~' + ns[29] + ' | ' + ns[30] + '~' + ns[59] + ' | ' + ns[60] + '~' + ns[89] + '');
 }
 console.log(out.join('\n')); console.log('틀린 그림 점검: 540개, 문제 ' + bad + '개, 중복 ' + dup + '개');
 process.exit(bad || dup ? 1 : 0);

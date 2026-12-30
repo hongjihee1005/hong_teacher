@@ -154,6 +154,8 @@ GROUND = lambda Lb, La, o: (Lb[..., 1] < -9) & (Lb[..., 2] > 30) & (Lb[..., 0] >
 SHADE = (18, 60, 38)   # 바닥에 지는 그늘 빛깔(파랑·초록·빨강)
 SPILL = {('base', 'box'), ('base', 'bot3'), ('base', 'top1'), ('bag', 'body'), ('shoeY', 'body'), ('shoeR', 'body'), ('dog', 'scarf')}   # 옆이 다른 빛깔이라 본디 색이 남으면 더 번지게 해도 되는 것
 SPILL2 = {('base', 'top4'): .82, ('tulR', 'head'): -1, ('tulY', 'head'): -1, ('car', 'body'): .5}
+HI = .35   # 밝은 곳에 남기는 짙기
+HOLE = 60   # 색 덮개 속 이보다 작은 구멍은 메움
 BLADE = {}   # 앞에 겹친 풀잎 자리(색 덮개가 물들이지 않게)
 def blades(n, im, E, pts, seed=1, h=(4, 11)):
     """바닥에 풀잎 몇 가닥을 앞에 겹쳐 풀밭에 앉은 듯이"""
@@ -188,7 +190,7 @@ def flower(P, Lb, ps, kind, stem, leaf=None):
     ok = {'red': (h < 58) & (c > 22), 'yel': (h < 88) & (c > 40), 'wh': ((Lb[..., 0] > 66) & (c < 36)) | ((h < 88) & (c > 40) & (Lb[..., 0] > 60))}[kind] & q
     ok = big(nd.binary_opening(nd.binary_closing(ok, iterations=2)), 60, .3); ok = nd.binary_fill_holes(ok); ok = nd.binary_dilation(ok) & q
     a = np.clip((cv2.GaussianBlur(ok.astype(np.float32), (0, 0), .8) - .3) / .6, 0, 1); a = np.maximum(a, aa([stem], .6)); a = np.maximum(a, aa([leaf], 5)) if leaf else a; return np.dstack([P.astype(np.float32), a * 255]), ok | fillp([stem])
-def mask(im, ps, rule, al=None, minus=None, cloth=False, spill=False, near=None):
+def mask(im, ps, rule, al=None, minus=None, cloth=False, spill=False, near=None, hole=None):
     (h0, h1), (c0, c1), (l0, l1), *dk = rule; LB = bgr2lab(im); c = np.hypot(LB[..., 1], LB[..., 2]); h = np.degrees(np.arctan2(LB[..., 2], LB[..., 1])) % 360; q = fillp(ps)
     if al is not None: q &= al > 100
     ho = (h >= h0) | ((h >= dk[0][0]) & (LB[..., 0] < dk[0][1])) if dk else h >= h0   # dk: 그늘진 곳은 빛깔 각도를 조금 더 받아 줌
@@ -196,7 +198,7 @@ def mask(im, ps, rule, al=None, minus=None, cloth=False, spill=False, near=None)
     else: zz = np.zeros((H, W), bool)
     M = q & (ho | zz) & (h <= h1) & (c >= c0) & (c <= c1) & (LB[..., 0] >= l0) & (LB[..., 0] <= l1); M = big(nd.binary_opening(M) | (M & nd.binary_dilation(nd.binary_opening(M), iterations=2)), 12, .0015)
     hol = nd.binary_fill_holes(M) & ~M; HL, k = nd.label(hol)
-    if k: M |= np.isin(HL, [i + 1 for i, s in enumerate(nd.sum(hol, HL, range(1, k + 1))) if s < 60])
+    if k: M |= np.isin(HL, [i + 1 for i, s in enumerate(nd.sum(hol, HL, range(1, k + 1))) if s < (hole or HOLE)])
     M = nd.binary_closing(M, iterations=2) & q | M; M = (cv2.GaussianBlur(M.astype(np.float32), (0, 0), 1.1) > .42) & q; core = nd.binary_erosion(M, iterations=2); core = core if core.sum() > 40 else M
     med = np.median(LB[core], 0); med[0] = np.percentile(LB[core][:, 0], 62); L = cv2.GaussianBlur(LB[..., 0], (0, 0), .4); q3 = nd.binary_dilation(q, iterations=2)
     for _ in range(3):   # 테두리 선의 가장 어두운 곳까지만(그 너머 옆 물건으로는 넘어가지 않음)
@@ -214,7 +216,7 @@ def dye(im, base, rgb, weave=0, th=.2):
     if weave: dL = dL + weave * (LB[..., 0] - cv2.GaussianBlur(LB[..., 0], (0, 0), 3.4)) - 3   # 바구니 결을 또렷이
     r = np.clip(1 + dL / base[0] if weave else LB[..., 0] / base[0], 0, 1); rs = np.clip(cv2.GaussianBlur(LB[..., 0], (0, 0), .8) / base[0], 0, 1); N = np.empty_like(LB)
     N[..., 0] = np.where(dL > 0, t[0] + dL * np.clip((99 - t[0]) / max(99 - base[0], 1), .3, 1), np.minimum(t[0] * r, t[0] + dL) if t[0] > base[0] else t[0] * r ** 1.5)
-    s = np.where((dL > 3) & (weave == 0), np.clip(1 - (dL - 3) * .03, .35, 1), np.clip(1 + np.minimum(dL, 0) * .006, .55, 1)); N[..., 1] = t[1] * s + (LB[..., 1] - base[1]) * .12; N[..., 2] = t[2] * s + (LB[..., 2] - base[2]) * .12
+    s = np.where((dL > 3) & (weave == 0), np.clip(1 - (dL - 3) * .03, HI, 1), np.clip(1 + np.minimum(dL, 0) * .006, .55, 1)); N[..., 1] = t[1] * s + (LB[..., 1] - base[1]) * .12; N[..., 2] = t[2] * s + (LB[..., 2] - base[2]) * .12
     w = np.clip((1 - rs - th) / .26, 0, 1); br = np.array([8, 11], np.float32); N[..., 1:] = N[..., 1:] * (1 - .6 * w[..., None]) + br * .6 * w[..., None]; N[..., 0] = np.minimum(N[..., 0], t[0] * (1 - .42 * w))   # 테두리 선은 본디 밤색에 가깝게, 옷보다는 늘 어둡게
     return (cv2.cvtColor(N, cv2.COLOR_LAB2BGR) * 255).clip(0, 255)
 def crop(q): ys, xs = np.where(q > 6); return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1

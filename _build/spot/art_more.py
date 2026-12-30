@@ -19,22 +19,44 @@ from art_spring import H, W
 def rd(k):
     im = cv2.cvtColor(np.array(Image.open(SRC / f'{NAME}_{k}.png').convert('RGB')), cv2.COLOR_RGB2BGR); assert im.shape[:2] == (H, W), (k, im.shape); return im
 def shift(o, dx, dy): r = tuple(cv2.warpAffine(v.astype(np.float32), np.float32([[1, 0, dx], [0, 1, dy]]), (W, H)) for v in o); return r[0], r[1] > .5
+HUE = {'red': (8, 54), 'orange': (44, 76), 'yellow': (68, 104), 'green': (104, 172), 'blue': (222, 292), 'purple': (288, 336), 'brown': (30, 85)}
+def seed(im, rule):
+    """빛깔 고르기를 짧게 적는 법: ('red', 짙기 최소, 밝기 최소, 밝기 최대) 또는 ('at', (x, y), 빛깔 폭, 짙기 배) = 그 자리 빛깔과 비슷한 곳, ('grey', 짙기 최대, 밝기 최소, 밝기 최대) = 흰·회색"""
+    if rule == 'navy': return ((205, 308), (6, 75), (3, 52))
+    if not isinstance(rule[0], str): return rule
+    k, *r = rule
+    if k == 'grey': c, l0, l1 = (r + [12, 40, 101][len(r):]); return ((0, 361), (0, c), (l0, l1))
+    if k == 'at':
+        (x, y), w, m = (r + [None, 20, .45][len(r):]); L = np.median(K.bgr2lab(im)[y - 4:y + 5, x - 4:x + 5].reshape(-1, 3), 0); h = np.degrees(np.arctan2(L[2], L[1])) % 360; c = np.hypot(L[1], L[2])
+        return ((max(0, h - w), min(360, h + w)), (c * m, 140), (8, 99))
+    c, l0, l1 = (r + [24, 8, 99][len(r):]); return (HUE[k], (c, 140), (l0, l1))
+def spill(n, key, rule, C):   # 테두리 바깥에 남은 본디 색까지: 바닥과 빛깔이 비슷한 노랑·베이지·회색은 빼고
+    (h0, h1), (c0, _) = rule[:2]; return .55 if c0 > 0 and key not in C.get('NOSPILL', []) and not (h0 >= 55 and h1 <= 112) else 0
 def main():
     C = runpy.run_path(str(HERE / 'scenes' / f'{NAME}.py'), init_globals={'K': K, 'np': np, 'cv2': cv2})
     K.OUT = HERE.parents[1] / 'break' / 'spot' / 'art' / NAME; K.PNG = PNG
     for k, d in (('SPILL', set()), ('SPILL2', {}), ('SHADE', (60, 60, 60)), ('GROUND', None)): setattr(K, k, C.get(k, d))
+    K.HOLE = 500; K.HI = .8
     for q, e in ((K.OUT, 'webp'), (PNG, 'png')):
         if q: q.mkdir(parents=True, exist_ok=True); [p.unlink() for p in q.glob('*.' + e)]
     E = rd('바탕'); P = K.warp(E, rd('물건')); La, Lb = K.bgr2lab(E), K.bgr2lab(P); pool = ThreadPoolExecutor(4)
     jobs = {n: pool.submit(K.lift, E, P, La, Lb, ps, o) for n, (ps, o) in C['LIFT'].items()}; obj = {n: j.result() for n, j in jobs.items()}
+    for n in C.get('SOFT', []):   # 바닥까지 함께: 둘레는 바탕 빛깔에 맞추고 가장자리를 흐림
+        R = K.fillp([C['LIFT'][n][0]]); R[:3] = R[-3:] = 0; R[:, -3:] = 0; s = np.abs(P.astype(np.float32) - E).max(2); w = cv2.GaussianBlur((cv2.GaussianBlur(s, (0, 0), 3) < 7).astype(np.float32), (0, 0), 1); g = cv2.GaussianBlur((E.astype(np.float32) - P) * w[..., None], (0, 0), 14) / np.maximum(cv2.GaussianBlur(w, (0, 0), 14), .02)[..., None]
+        a = np.clip((cv2.distanceTransform(R.astype(np.uint8), cv2.DIST_L2, 5) - 1) / 8, 0, 1); a = a * a * (3 - 2 * a); a = a * (1 - K.aa(C['LIFT'][n][1]['cut'], 2)) if 'cut' in C['LIFT'][n][1] else a; obj[n] = (np.dstack([(P + g).clip(0, 255), a * 255]).astype(np.float32), cv2.erode(R.astype(np.uint8), np.ones((19, 19))) > 0)
     for n, (dx, dy) in C.get('MOVE', {}).items(): obj[n] = shift(obj[n], dx, dy)
-    B = C['fix'](E.astype(np.float32)) if 'fix' in C else E.astype(np.float32)
+    B = C['fix'](E.astype(np.float32), P.astype(np.float32)) if 'fix' in C else E.astype(np.float32)
     if 'redraw' in C: C['redraw'](obj, E, P)
     def one(n):
         im, A = (B, None) if n == 'base' else obj[n]; b = (0, 0, W, H) if n == 'base' else K.crop(im[..., 3]); e = {'b': K.unit(b), 'o': K.unit(b if A is None else K.crop(A * 255)), 'c': {}, 'v': {}}
         K.save(n, im[b[1]:b[3], b[0]:b[2]], 84 if n == 'base' else 88)
         for key, (ps, rule, names, *mn) in C['DYE'].get(n, {}).items():
-            mk, base, org = K.mask(im, ps, rule, None if A is None else im[..., 3], mn[0] if mn else None, n == 'base' and key[:3] in ('top', 'bot'), (n, key) in K.SPILL and .5 or K.SPILL2.get((n, key), 0), K.BLADE.get(n))
+            rule = seed(im, rule); print(n, key, [[round(float(v)) for v in q] for q in rule], flush=True)
+            try: mk, base, org = K.mask(im, ps, rule, None if A is None else im[..., 3], mn[0] if mn else None, n == 'base' and key[:3] in ('top', 'bot'), spill(n, key, rule, C) or K.SPILL2.get((n, key), 0), K.BLADE.get(n), C.get('HOLE', {}).get(n))
+            except IndexError: print('!!', n, key, '고른 곳이 없음', flush=True); continue
+            mk = mk * (1 - K.aa(mn[1], .7)) if len(mn) > 1 and mn[1] else mk
+            if len(mn) > 2:   # 잎 사이로 비친 본디 색 조각까지
+                L = K.bgr2lab(im); h = np.degrees(np.arctan2(L[..., 2], L[..., 1])) % 360; mk = np.maximum(mk, cv2.GaussianBlur((K.fillp([mn[2]]) & (h > 185) & (h < 300) & (np.hypot(L[..., 1], L[..., 2]) > 4)).astype(np.float32), (0, 0), .7))
             lo = K.bgr2lab(np.array([[org[::-1]]], np.float32))[0, 0]; al = mk * (255 if A is None else im[..., 3]) * (1 - K.BLADE.get(n, 0)); z = K.crop(al)
             nm = [c for c in names if np.linalg.norm(K.bgr2lab(np.array([[K.COL[c][::-1]]], np.float32))[0, 0] - lo) > 24]
             for c in nm: K.save(f'{n}_{key}_{c}', np.dstack([K.dye(im, base, K.COL[c]), al])[z[1]:z[3], z[0]:z[2]])
