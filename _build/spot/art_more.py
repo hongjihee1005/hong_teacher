@@ -48,9 +48,19 @@ def put(o, C, n):
     if P.get('grass'): g *= 1 - blades(x - w - 12, x + w + 12, y, P['grass'], len(n) + int(x)); g[y + 1:] *= .0 if P['grass'] > 14 else 1
     def go(q): z = np.zeros((H, W, 4), np.float32); paste(z, q.astype(np.float32), M); z[..., 3] *= g; return z
     return go
+def tight(o, kind, hole=900):   # 바닥까지 함께 뜬 조각에서 바닥 빛깔(눈·풀·모래와 양탄자)을 걷어 내고 물건만 남긴 뒤, 새 그림자를 깔아 줌
+    im, A = o; L = K.bgr2lab(im[..., :3]); c = np.hypot(L[..., 1], L[..., 2]); h = np.degrees(np.arctan2(L[..., 2], L[..., 1])) % 360
+    g = (c < 11) & (L[..., 0] > 68) | (h > 215) & (h < 305) & (c < 28) & (L[..., 0] > 58) if kind == 'snow' else (h > 60) & (h < 102) & (L[..., 0] > 70) & (c < 46) if kind == 'sand' else (h > 92) & (h < 140) & (c > 26)
+    q = cv2.morphologyEx((~g & (im[..., 3] > 215)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2))); n, lb, st, _ = cv2.connectedComponentsWithStats(q); q = (lb == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
+    q = cv2.morphologyEx(q, cv2.MORPH_CLOSE, np.ones((5, 5))); hh = cv2.findContours(q, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    for e, r in zip(hh[0], hh[1][0]):
+        if r[3] >= 0 and cv2.contourArea(e) < hole: cv2.drawContours(q, [e], -1, 1, -1)
+    a = cv2.GaussianBlur(q.astype(np.float32), (0, 0), .7); b = K.crop(q * 255.); w = (b[2] - b[0]) / 2; x = (b[0] + b[2]) / 2
+    e = K.aa([[(x + w * 1.05 * np.cos(t), b[3] - min(w * .12, 9) + w * .13 * np.sin(t)) for t in np.linspace(0, 6.283, 60)]], 3) * .34; col = np.array({'snow': (206, 170, 140), 'sand': (92, 128, 164)}.get(kind, (30, 74, 62)), np.float32); al = a + e * (1 - a)
+    return np.dstack([(im[..., :3] * a[..., None] + col * (e * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al * 255]), q > 0
 def lend(name, cx, cy, w, keep=None, shade=None):
-    """다른 장면의 온전한 그림(장면/이름)을 빌려 가운데 (cx, cy), 너비 w 로 놓은 조각. keep 은 남길 자리(그 그림의 점), shade 는 바닥 그림자 (cx, cy, 반너비, 반높이)"""
-    r = cv2.imread(str(HERE.parents[1] / 'break' / 'spot' / 'art' / (name + '.webp')), cv2.IMREAD_UNCHANGED).astype(np.float32); h0, w0 = r.shape[:2]; full = np.zeros((H, W, 4), np.float32); full[200:200 + h0, 200:200 + w0] = r; s = w / w0
+    """다른 장면의 온전한 그림(lend/ 에 따로 둔 원본, 장면/이름)을 빌려 가운데 (cx, cy), 너비 w 로 놓은 조각. keep 은 남길 자리(그 그림의 점), shade 는 바닥 그림자 (cx, cy, 반너비, 반높이)"""
+    r = cv2.imread(str(HERE / 'lend' / (name.split('/')[-1] + '.webp')), cv2.IMREAD_UNCHANGED).astype(np.float32); h0, w0 = r.shape[:2]; full = np.zeros((H, W, 4), np.float32); full[200:200 + h0, 200:200 + w0] = r; s = w / w0
     if keep: full[..., 3] *= K.aa([[(x + 200, y + 200) for x, y in keep]], .6)
     im = np.zeros((H, W, 4), np.float32); im[..., :3] = K.SHADE
     if shade: x, y, a, b = shade; im[..., 3] = K.aa([[(x + a * np.cos(t), y + b * np.sin(t)) for t in np.linspace(0, 6.283, 60)]], 5) * 107
@@ -72,6 +82,8 @@ def main():
     for n, (dx, dy) in C.get('MOVE', {}).items(): obj[n] = shift(obj[n], dx, dy)
     B = C['fix'](E.astype(np.float32), P.astype(np.float32)) if 'fix' in C else E.astype(np.float32)
     if 'redraw' in C: C['redraw'](obj, E, P)
+    for n, q in C.get('PLACE', {}).items():
+        if q.get('tight'): obj[n] = tight(obj[n], q['tight'], q.get('hole', 900))
     def one(n):
         im, A = (B, None) if n == 'base' else obj[n]; go = (lambda q: q) if n == 'base' else put(obj[n], C, n); im2 = go(im); A2 = A if A is None or n not in C.get('PLACE', {}) else im2[..., 3] > 170; b = (0, 0, W, H) if n == 'base' else K.crop(im2[..., 3]); e = {'b': K.unit(b), 'o': K.unit(b if A is None else K.crop(A2 * 255)), 'c': {}, 'v': {}}
         K.save(n, im2[b[1]:b[3], b[0]:b[2]], 84 if n == 'base' else 88)

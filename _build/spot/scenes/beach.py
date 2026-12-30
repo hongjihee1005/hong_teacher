@@ -18,6 +18,10 @@ LIFT = {
 }
 SOFT = ['shell', 'cool']   # 바닥과 빛깔이 비슷해 떠내면 끊기는 것: 바닥까지 함께 부드럽게 옮김
 MOVE = {'crab': (6, -28), 'ring': (0, 22), 'flip': (4, -26), 'shell': (0, 26), 'star': (0, -22), 'turtle': (-4, 24), 'melon': (0, -10), 'ball': (6, 26)}
+PLACE = {   # 물건마다 있을 만한 자리: 뒤쪽·가운데·앞쪽에 고루
+ 'star': dict(k=.5, at=(834, 548)), 'turtle': dict(k=.6, at=(222, 612)), 'crab': dict(k=.86, at=(424, 1030)), 'melon': dict(k=.54, at=(1382, 638), tight='sand'), 'flip': dict(k=.74, at=(1346, 762)),
+ 'pail': dict(k=.9, at=(716, 896)), 'shell': dict(k=.86, at=(150, 950)), 'ring': dict(k=.96, at=(1010, 1020)), 'ball': dict(k=.86, at=(1372, 924)),
+}
 DYE = {'base': {
  'top1': ([box(236, 600, 480, 780)], ('at', (300, 690), 16, .7), TOP, None, [box(410, 634, 436, 648), box(352, 590, 374, 613)]),
  'bot1': ([box(230, 725, 440, 815)], 'navy', ['beige', 'green', 'brown', 'red', 'yellow', 'pink']),
