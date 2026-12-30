@@ -48,15 +48,23 @@ def put(o, C, n):
     if P.get('grass'): g *= 1 - blades(x - w - 12, x + w + 12, y, P['grass'], len(n) + int(x)); g[y + 1:] *= .0 if P['grass'] > 14 else 1
     def go(q): z = np.zeros((H, W, 4), np.float32); paste(z, q.astype(np.float32), M); z[..., 3] *= g; return z
     return go
+def near(o):   # 눈 바탕까지 함께 뜬 조각: 물건과 그림자 둘레만 남기고 맨눈은 비워, 네모난 자국이 보이지 않게
+    im, A = o; L = K.bgr2lab(im[..., :3]); q = cv2.morphologyEx(((np.hypot(L[..., 1], L[..., 2]) > 6.5) | (L[..., 0] < 88)).astype(np.uint8) * (im[..., 3] > 120).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3))); n, lb, st, _ = cv2.connectedComponentsWithStats(q); q = np.isin(lb, [i for i in range(1, n) if st[i, 4] > 400]).astype(np.uint8)
+    im = im.copy(); im[..., 3] *= cv2.GaussianBlur(cv2.dilate(cv2.morphologyEx(q, cv2.MORPH_CLOSE, np.ones((15, 15))), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))).astype(np.float32), (0, 0), 3); return im, A
+def trace(o, P, ps):   # 손으로 딴 테두리(놓인 자리 기준)로 물건만 남김(바닥과 빛깔이 비슷해 테두리가 끊기는 것)
+    im, A = o; b = K.crop(A * 255.); k = P.get('k', 1); x, y = P['at']; q = K.fillp([[((u - x) / k + (b[0] + b[2]) / 2, (v - y) / k + b[3]) for u, v in ps]]).astype(np.uint8); m = cv2.dilate(q, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))); im = im.copy(); im[..., 3] = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .7) * 255; return im, m > 0
+def shade(o, col=(92, 128, 164), d=.34):   # 떠내면서 사라진 바닥 그림자를 물건 밑에 깔아 줌
+    im, A = o; b = K.crop(A * 255.); w = (b[2] - b[0]) / 2; x = (b[0] + b[2]) / 2; e = K.aa([[(x + w * 1.02 * np.cos(t), b[3] - min(w * .12, 9) + w * .13 * np.sin(t)) for t in np.linspace(0, 6.283, 60)]], 3) * d
+    a = im[..., 3] / 255; al = a + e * (1 - a); return np.dstack([(im[..., :3] * a[..., None] + np.array(col, np.float32) * (e * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al * 255]), A
 def tight(o, kind, hole=900):   # 바닥까지 함께 뜬 조각에서 바닥 빛깔(눈·풀·모래와 양탄자)을 걷어 내고 물건만 남긴 뒤, 새 그림자를 깔아 줌
     im, A = o; L = K.bgr2lab(im[..., :3]); c = np.hypot(L[..., 1], L[..., 2]); h = np.degrees(np.arctan2(L[..., 2], L[..., 1])) % 360
-    g = (c < 11) & (L[..., 0] > 68) | (h > 215) & (h < 305) & (c < 28) & (L[..., 0] > 58) if kind == 'snow' else (h > 60) & (h < 102) & (L[..., 0] > 70) & (c < 46) if kind == 'sand' else (h > 92) & (h < 140) & (c > 26)
+    g = (c < 11) & (L[..., 0] > 68) | (h > 215) & (h < 305) & (c < 28) & (L[..., 0] > 58) if kind == 'snow' else (h > 60) & (h < 102) & (L[..., 0] > 70) & (c < 46) if kind == 'sand' else (h > 40) & (h < 105) & (L[..., 0] > 66) & (c > 9.5) & (c < 30) if kind == 'tile' else (h > 92) & (h < 140) & (c > 26)
     q = cv2.morphologyEx((~g & (im[..., 3] > 215)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2))); n, lb, st, _ = cv2.connectedComponentsWithStats(q); q = (lb == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
     q = cv2.morphologyEx(q, cv2.MORPH_CLOSE, np.ones((5, 5))); hh = cv2.findContours(q, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
     for e, r in zip(hh[0], hh[1][0]):
         if r[3] >= 0 and cv2.contourArea(e) < hole: cv2.drawContours(q, [e], -1, 1, -1)
     a = cv2.GaussianBlur(q.astype(np.float32), (0, 0), .7); b = K.crop(q * 255.); w = (b[2] - b[0]) / 2; x = (b[0] + b[2]) / 2
-    e = K.aa([[(x + w * 1.05 * np.cos(t), b[3] - min(w * .12, 9) + w * .13 * np.sin(t)) for t in np.linspace(0, 6.283, 60)]], 3) * .34; col = np.array({'snow': (206, 170, 140), 'sand': (92, 128, 164)}.get(kind, (30, 74, 62)), np.float32); al = a + e * (1 - a)
+    e = K.aa([[(x + w * 1.05 * np.cos(t), b[3] - min(w * .12, 9) + w * .13 * np.sin(t)) for t in np.linspace(0, 6.283, 60)]], 3) * .34; col = np.array({'snow': (206, 170, 140), 'sand': (92, 128, 164), 'tile': (120, 146, 172)}.get(kind, (30, 74, 62)), np.float32); al = a + e * (1 - a)
     return np.dstack([(im[..., :3] * a[..., None] + col * (e * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al * 255]), q > 0
 def lend(name, cx, cy, w, keep=None, shade=None):
     """다른 장면의 온전한 그림(lend/ 에 따로 둔 원본, 장면/이름)을 빌려 가운데 (cx, cy), 너비 w 로 놓은 조각. keep 은 남길 자리(그 그림의 점), shade 는 바닥 그림자 (cx, cy, 반너비, 반높이)"""
@@ -83,6 +91,9 @@ def main():
     B = C['fix'](E.astype(np.float32), P.astype(np.float32)) if 'fix' in C else E.astype(np.float32)
     if 'redraw' in C: C['redraw'](obj, E, P)
     for n, q in C.get('PLACE', {}).items():
+        if q.get('trace'): obj[n] = trace(obj[n], q, q['trace'])
+        if q.get('near'): obj[n] = near(obj[n])
+        if q.get('shade'): obj[n] = shade(obj[n])
         if q.get('tight'): obj[n] = tight(obj[n], q['tight'], q.get('hole', 900))
     def one(n):
         im, A = (B, None) if n == 'base' else obj[n]; go = (lambda q: q) if n == 'base' else put(obj[n], C, n); im2 = go(im); A2 = A if A is None or n not in C.get('PLACE', {}) else im2[..., 3] > 170; b = (0, 0, W, H) if n == 'base' else K.crop(im2[..., 3]); e = {'b': K.unit(b), 'o': K.unit(b if A is None else K.crop(A2 * 255)), 'c': {}, 'v': {}}
