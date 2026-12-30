@@ -33,6 +33,21 @@ def seed(im, rule):
 def paste(im, src, M):   # 전체 크기 조각 src 를 자리만 바꿔 im 위에 얹음
     a = src[..., 3:] / 255; t = cv2.warpAffine(np.dstack([src[..., :3] * a, a]).astype(np.float32), np.float32(M), (W, H), flags=cv2.INTER_AREA if abs(M[0][0]) < .7 else cv2.INTER_LINEAR); q = t[..., 3:]; b = im[..., 3:] / 255; o = q + b * (1 - q)
     im[:] = np.dstack([(t[..., :3] + im[..., :3] * b * (1 - q)) / np.maximum(o, 1e-3), o * 255])
+def blades(x0, x1, by, d, seed=1):   # 물건 밑동을 가리는 풀잎 모양(바탕의 풀이 앞으로 보이게)
+    r = np.random.RandomState(seed); q = []; x = x0 - 4
+    while x < x1 + 4: w = r.uniform(3.5, 7); h = d * r.uniform(.45, 1.15); t = x + r.uniform(-3, 3); q.append([(x - w / 2, by + 6), (t, by - h), (x + w / 2, by + 6)]); x += w * r.uniform(.55, .95)
+    return K.aa(q, .55)
+def put(o, C, n):
+    """PLACE = {이름: dict(k=크기, at=(가운데 x, 바닥 y), flip=뒤집기, hide=[앞에 있는 사람·나무 자리], grass=밑동을 가릴 풀 높이)} → 자리를 옮기는 함수"""
+    P = C.get('PLACE', {}).get(n)
+    if not P: return lambda q: q
+    b = K.crop(o[1] * 255.); k = P.get('k', 1); x, y = P['at']; f = -k if P.get('flip') else k; M = np.float32([[f, 0, x - f * (b[0] + b[2]) / 2], [0, k, y - k * b[3]]]); g = np.ones((H, W), np.float32)
+    if P.get('hide'): g *= 1 - K.aa(P['hide'], .6)
+    if P.get('front'): g *= 1 - np.clip(C['FRONT'], 0, 1)
+    w = (b[2] - b[0]) * k / 2
+    if P.get('grass'): g *= 1 - blades(x - w - 12, x + w + 12, y, P['grass'], len(n) + int(x)); g[y + 1:] *= .0 if P['grass'] > 14 else 1
+    def go(q): z = np.zeros((H, W, 4), np.float32); paste(z, q.astype(np.float32), M); z[..., 3] *= g; return z
+    return go
 def lend(name, cx, cy, w, keep=None, shade=None):
     """다른 장면의 온전한 그림(장면/이름)을 빌려 가운데 (cx, cy), 너비 w 로 놓은 조각. keep 은 남길 자리(그 그림의 점), shade 는 바닥 그림자 (cx, cy, 반너비, 반높이)"""
     r = cv2.imread(str(HERE.parents[1] / 'break' / 'spot' / 'art' / (name + '.webp')), cv2.IMREAD_UNCHANGED).astype(np.float32); h0, w0 = r.shape[:2]; full = np.zeros((H, W, 4), np.float32); full[200:200 + h0, 200:200 + w0] = r; s = w / w0
@@ -46,7 +61,7 @@ def main():
     C = runpy.run_path(str(HERE / 'scenes' / f'{NAME}.py'), init_globals={'K': K, 'np': np, 'cv2': cv2})
     K.OUT = HERE.parents[1] / 'break' / 'spot' / 'art' / NAME; K.PNG = PNG
     for k, d in (('SPILL', set()), ('SPILL2', {}), ('SHADE', (60, 60, 60)), ('GROUND', None)): setattr(K, k, C.get(k, d))
-    K.paste, K.lend = paste, lend; K.HOLE = 500; K.HI = .8
+    K.paste, K.lend, K.blades = paste, lend, blades; K.HOLE = 500; K.HI = .8
     for q, e in ((K.OUT, 'webp'), (PNG, 'png')):
         if q: q.mkdir(parents=True, exist_ok=True); [p.unlink() for p in q.glob('*.' + e)]
     E = rd('바탕'); P = K.warp(E, rd('물건')); La, Lb = K.bgr2lab(E), K.bgr2lab(P); pool = ThreadPoolExecutor(4)
@@ -58,8 +73,8 @@ def main():
     B = C['fix'](E.astype(np.float32), P.astype(np.float32)) if 'fix' in C else E.astype(np.float32)
     if 'redraw' in C: C['redraw'](obj, E, P)
     def one(n):
-        im, A = (B, None) if n == 'base' else obj[n]; b = (0, 0, W, H) if n == 'base' else K.crop(im[..., 3]); e = {'b': K.unit(b), 'o': K.unit(b if A is None else K.crop(A * 255)), 'c': {}, 'v': {}}
-        K.save(n, im[b[1]:b[3], b[0]:b[2]], 84 if n == 'base' else 88)
+        im, A = (B, None) if n == 'base' else obj[n]; go = (lambda q: q) if n == 'base' else put(obj[n], C, n); im2 = go(im); A2 = A if A is None or n not in C.get('PLACE', {}) else im2[..., 3] > 170; b = (0, 0, W, H) if n == 'base' else K.crop(im2[..., 3]); e = {'b': K.unit(b), 'o': K.unit(b if A is None else K.crop(A2 * 255)), 'c': {}, 'v': {}}
+        K.save(n, im2[b[1]:b[3], b[0]:b[2]], 84 if n == 'base' else 88)
         for key, (ps, rule, names, *mn) in C['DYE'].get(n, {}).items():
             rule = seed(im, rule); print(n, key, [[round(float(v)) for v in q] for q in rule], flush=True)
             try: mk, base, org = K.mask(im, ps, rule, None if A is None else im[..., 3], mn[0] if mn else None, n == 'base' and key[:3] in ('top', 'bot'), spill(n, key, rule, C) or K.SPILL2.get((n, key), 0), K.BLADE.get(n), C.get('HOLE', {}).get(n))
@@ -68,9 +83,9 @@ def main():
             if len(mn) > 2 and mn[2]:   # 잎 사이로 비친 본디 색 조각까지: (자리, 빛깔 a~b, 짙기, 밝기 최소)
                 q, h0, h1, c0, l0 = mn[2]; L = K.bgr2lab(im); h = np.degrees(np.arctan2(L[..., 2], L[..., 1])) % 360; mk = np.maximum(mk, cv2.GaussianBlur((K.fillp([q]) & (h > h0) & (h < h1) & (np.hypot(L[..., 1], L[..., 2]) > c0) & (L[..., 0] > l0)).astype(np.float32), (0, 0), .7))
             if len(mn) > 3: mk = np.maximum(mk, K.aa(mn[3], .7))   # 빛깔로 골라지지 않는 그늘
-            lo = K.bgr2lab(np.array([[org[::-1]]], np.float32))[0, 0]; al = mk * (255 if A is None else im[..., 3]) * (1 - K.BLADE.get(n, 0)); z = K.crop(al)
+            lo = K.bgr2lab(np.array([[org[::-1]]], np.float32))[0, 0]; al = mk * (255 if A is None else im[..., 3]) * (1 - K.BLADE.get(n, 0)); z = K.crop(go(np.dstack([im[..., :3], al]))[..., 3])
             nm = [c for c in names if np.linalg.norm(K.bgr2lab(np.array([[K.COL[c][::-1]]], np.float32))[0, 0] - lo) > 24]
-            for c in nm: K.save(f'{n}_{key}_{c}', np.dstack([K.dye(im, base, K.COL[c]), al])[z[1]:z[3], z[0]:z[2]])
+            for c in nm: K.save(f'{n}_{key}_{c}', go(np.dstack([K.dye(im, base, K.COL[c]), al]))[z[1]:z[3], z[0]:z[2]])
             e['c'][key] = {'b': K.unit(z), 'n': nm, 'o': org}
         for v, p in C.get('FILL', {}).get(n, []):
             m = K.fillp([p]); s = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1)[..., None]; src = cv2.inpaint(im[..., :3].clip(0, 255).astype(np.uint8), m.astype(np.uint8), 5, cv2.INPAINT_TELEA); z = K.crop(s[..., 0] * 255)

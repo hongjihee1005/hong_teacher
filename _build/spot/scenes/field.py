@@ -8,11 +8,28 @@ LIFT = {
  'pump': ([(0, 795), (178, 795), (168, 920), (174, 975), (0, 975)], {}), 'sq': ([(156, 884), (170, 874), (200, 870), (230, 862), (296, 862), (296, 1006), (190, 1006), (170, 940), (156, 918)], {'cut': [[(148, 866), (172, 866), (171, 884), (166, 889.5), (160, 898), (159.5, 908), (163, 915), (166, 932), (148, 932)]]}), 'nut': ([(460, 959), (458, 975), (453, 987), (445, 998), (434, 1007), (421, 1013), (405, 1017), (386, 1018), (366, 1017), (350, 1013), (337, 1007), (326, 998), (318, 987), (313, 975), (312, 959), (313, 943), (318, 931), (326, 920), (337, 911), (350, 905), (366, 901), (386, 900), (405, 901), (421, 905), (434, 911), (445, 920), (453, 931), (458, 943)], {}), 'hat': (box(466, 878, 664, 1010), {}), 'can': (box(622, 808, 856, 974), {'cut': [[(676, 866), (720.5, 866), (720.5, 899.5), (710, 892.5), (692, 880.5), (684, 875)]]}), 'dog': (box(850, 820, 1010, 1004), {}), 'rab': (box(1146, 806, 1266, 1004), {'cut': [[(1251, 972), (1275, 966), (1275, 1010), (1251, 1010)]]}), 'leaf': (box(1254, 940, 1350, 1040), {'cut': [box(1320, 930, 1354, 972), [(1250, 936), (1284, 936), (1276, 962), (1262, 976), (1250, 976)]]}),
 }
 MOVE = {'sq': (6, 14), 'nut': (4, 20), 'hat': (0, -8), 'can': (0, 12), 'leaf': (0, 0)}
+FRONT = np.zeros((K.H, K.W), np.float32)   # 물건 앞을 가리는 풀꽃과 고구마 잎 자리
+def garden(B, P):   # 앞쪽이 휑하지 않게 고구마 잎과 들국화를 심음. 뒤 차례(0)는 물건 뒤, (1)은 물건 앞
+    p = plant(P); y, x = np.where(p[..., 3] > 100); x0, x1, y1 = x.min(), x.max(), y.max(); cx = (x0 + x1) / 2
+    def lay(src, M, f, by=0):
+        nonlocal B; z = np.zeros((K.H, K.W, 4), np.float32); K.paste(z, src, M); a = z[..., 3:] / 255
+        if by: c = M[0, 0] * 402 + M[0, 1] * 740 + M[0, 2]; a = a * (1 - K.blades(c - 14, c + 14, by, 9, int(c))[..., None])
+        sh = cv2.GaussianBlur(cv2.warpAffine(a[..., 0], np.float32([[1, 0, 3], [0, 1, 5]]), (K.W, K.H)), (0, 0), 3)[..., None] * .28 * (1 - a); B = B * (1 - sh) + np.array(SHADE, np.float32) * sh; B = B * (1 - a) + z[..., :3] * a
+        if f: FRONT[:] = np.maximum(FRONT, a[..., 0])
+    for f, k, X, Y, m, r in ((0, 1.3, 1188, 1006, -1, -34), (0, 1.15, 1226, 978, 1, 14), (0, 1.3, 1404, 1000, 1, 30), (0, 1.2, 1352, 966, -1, -12), (0, 1.35, 1452, 1046, 1, -20), (0, 1.1, 1424, 954, 1, 8), (1, 1.4, 1202, 1068, 1, -42), (1, 1.2, 1262, 1080, -1, 24), (1, 1.4, 1352, 1088, 1, 46), (1, 1.3, 1424, 1092, -1, -16), (0, 1.1, 1132, 1046, -1, 26)):
+        t = np.radians(r); L = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]]) @ np.diag([k * m, k]); q = np.array([402, 740]); o = p.copy(); lay(o, np.column_stack([L, np.array([X, Y]) - L @ q]), f, Y)
+    d = {q: K.lend('spring/' + q, 700, 600, w)[0] for q, w in (('daisy1', 54), ('daisy2', 52))}
+    for f, q, k, X, Y, m in ((0, 'daisy2', .9, 92, 968, 1), (0, 'daisy1', .8, 284, 966, -1), (1, 'daisy1', .95, 132, 1026, 1), (1, 'daisy2', .85, 252, 1032, -1), (0, 'daisy1', .85, 66, 1040, -1), (1, 'daisy1', .72, 770, 1020, 1), (0, 'daisy2', .72, 808, 1004, -1)): lay(d[q], [[k * m, 0, X - k * m * 700], [0, k, Y - k * 634]], f)
+    return B
 def fix(B, P):   # 바지 앞을 가린 잎과 윗옷 가슴의 뭉개진 무늬 지우기
     L = K.bgr2lab(B); g = cv2.dilate((K.fillp([[(328, 721), (337, 717), (356, 721), (359, 730), (356, 744), (345, 753), (328, 750)]]) & (L[..., 2] > -4)).astype(np.uint8), np.ones((3, 3))); m = cv2.GaussianBlur(g.astype(np.float32), (0, 0), .8)[..., None]
     q = K.fillp([[(328, 716), (372, 722), (366, 768), (324, 768)]]) & ~g.astype(bool) & (L[..., 2] < -10) & (L[..., 0] > 32); m = cv2.GaussianBlur(g.astype(np.float32), (0, 0), 1.6)[..., None]; m[:732] = cv2.GaussianBlur(g.astype(np.float32), (0, 0), .6)[:732, :, None]; r = cv2.GaussianBlur(np.random.RandomState(3).randn(*B.shape[:2]).astype(np.float32), (0, 0), 2.2)[..., None] * 14
     B = B * (1 - m) + (np.median(B[q], 0) + r) * m; g = K.fillp([[(311, 648), (318, 638), (330, 630), (336, 634), (326, 644), (316, 652)]]).astype(np.uint8); B = cv2.inpaint(B.clip(0, 255).astype(np.uint8), g, 4, cv2.INPAINT_TELEA).astype(np.float32)
-    L = K.bgr2lab(B); m = np.zeros(B.shape[:2], np.uint8); q = (L[..., 0] > 56) | (L[..., 1] < 44); m[626:654, 320:356] = q[626:654, 320:356]; m = cv2.dilate(m, np.ones((3, 3))); return cv2.inpaint(B.clip(0, 255).astype(np.uint8), m, 4, cv2.INPAINT_TELEA).astype(np.float32)
+    L = K.bgr2lab(B); m = np.zeros(B.shape[:2], np.uint8); q = (L[..., 0] > 56) | (L[..., 1] < 44); m[626:654, 320:356] = q[626:654, 320:356]; m = cv2.dilate(m, np.ones((3, 3))); return garden(cv2.inpaint(B.clip(0, 255).astype(np.uint8), m, 4, cv2.INPAINT_TELEA).astype(np.float32), P)
+def plant(P):   # 고구마 잎 한 포기(짝 그림에서 뜸)
+    L = K.bgr2lab(P); R = K.fillp([[(384, 655), (440, 655), (440, 738), (405, 738), (384, 712)]]); m = R & (L[..., 1] < -9) & (np.hypot(L[..., 1], L[..., 2]) > 22) & (L[..., 0] < 66); m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5)))
+    im = np.dstack([P.astype(np.float32), cv2.GaussianBlur(m.astype(np.float32), (0, 0), .7) * 255]); n, lb, st, c = cv2.connectedComponentsWithStats(m); im[..., 3] *= cv2.dilate(np.isin(lb, [k for k in range(1, n) if st[k, 4] > 60]).astype(np.uint8), np.ones((3, 3))); f = (402, 744)
+    K.under(im, [([tuple(v) for v in K.curve([f, ((f[0] * 2 + c[k][0]) / 3 - 1, (f[1] + c[k][1]) / 2 + 4), tuple(c[k])])], w, col) for w, col in ((2, (30, 88, 80)), (1, (66, 152, 146))) for k in range(1, n) if st[k, 4] > 60]); return im   # 잎마다 줄기를 이음
 def redraw(obj, E, P):   # 호박 오른쪽은 다람쥐 꼬리에 가려 있던 자리라 왼쪽을 뒤집어 채움
     im, A = obj['pump']; x = np.arange(im.shape[1]); m = np.zeros(im.shape[:2], np.float32); m[872:942, 152:200] = 1; m = cv2.GaussianBlur(m, (0, 0), 2.5); m[:, 192:] = 0
     src = np.zeros_like(im); src[:, :192] = im[:, 191::-1]; q = m[..., None]; a0, a1 = im[..., 3:] * (1 - q), src[..., 3:] * q; t = a0 + a1; im[..., :3] = (im[..., :3] * a0 + src[..., :3] * a1) / np.maximum(t, 1); im[..., 3:] = t; A[:] = im[..., 3] > 150; A[948:] = False
@@ -22,6 +39,8 @@ def redraw(obj, E, P):   # 호박 오른쪽은 다람쥐 꼬리에 가려 있던
     im[:] = np.dstack([(src * q + im[..., :3] * a * (1 - q)) / np.maximum(t, 1e-3), t * 255]); A |= m > .5   # 들판 빛깔에 묻혀 끊긴 모자챙
     im = obj['can'][0]; g = K.fillp([[(724, 889), (734, 889), (734, 901), (724, 901)]]).astype(np.uint8); im[..., :3] = cv2.inpaint(im[..., :3].clip(0, 255).astype(np.uint8), g, 4, cv2.INPAINT_TELEA)   # 물뿌리개 옆 철사 끝
     obj['leaf'] = maple(1308, 988, 50)
+    obj['hog'] = K.lend('spring/hedgehog', 700, 600, 102); o, _ = K.lend('snow/bask', 700, 600, 221); L = K.bgr2lab(o[..., :3]); q = ((np.hypot(L[..., 1], L[..., 2]) > 17) & (L[..., 2] > 4) | (L[..., 0] < 45)) & (o[..., 3] > 200)
+    q = cv2.morphologyEx(q.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7))); n, lb, st, _c = cv2.connectedComponentsWithStats(q); q = lb == 1 + np.argmax(st[1:, 4]); o[..., 3] = cv2.GaussianBlur(cv2.erode(q.astype(np.uint8), np.ones((3, 3))).astype(np.float32), (0, 0), .6) * 255; obj['bask'] = (o, q)
 def maple(cx, cy, r, rot=-14):   # 단풍잎: 넓은 갈래 다섯과 아래 작은 갈래 둘, 큰 톱니, 잎맥까지 새로 그림
     w = np.radians(rot); T = lambda a, d, o=0: (cx + (np.sin(w + a) * d + np.cos(w + a) * o) * r, cy - (np.cos(w + a) * d - np.sin(w + a) * o) * r * .88); N = [(-125, .52, .15), (-84, .82, .19), (-41, .95, .2), (0, 1.02, .21), (41, .95, .2), (84, .82, .19), (125, .52, .15)]; q = []; V = []
     for i, (a, l, h) in enumerate(N):
@@ -35,6 +54,13 @@ def maple(cx, cy, r, rot=-14):   # 단풍잎: 넓은 갈래 다섯과 아래 작
     im[:] = K.over(im, K.stroke([st], 4), (28, 40, 104)); im[:] = K.over(im, K.stroke([st], 2), (44, 74, 176)); im[:] = K.over(im, K.aa([q], .5), (38, 66, 214)); ys, xs = np.mgrid[:K.H, :K.W]; d = np.hypot(xs - cx, (ys - cy) / .86) / r
     n = cv2.GaussianBlur(np.random.RandomState(5).randn(K.H, K.W).astype(np.float32), (0, 0), 3.4); im[..., :3] += (m * (n * 74 + (d - .5) * 26))[..., None] * np.array((.35, 1, .55), np.float32)
     im[:] = K.over(im, K.stroke([K.curve(v) if len(v) > 2 else v for v in V], 1) * .62, (26, 34, 128)); im[:] = K.over(im, K.stroke([q + [q[0]]], 1) * .95, (26, 32, 92)); return im, m > .5
+BOY = [(221, 662), (224, 654), (231, 640), (238, 622), (247, 606), (260, 591), (276, 579), (300, 571), (300, 735), (231, 735), (226, 715), (222, 700), (221, 685)]
+GIRL = [(1086, 692), (1088, 680), (1095, 672), (1093, 660), (1092, 648), (1098, 632), (1106, 614), (1116, 598), (1160, 590), (1160, 775), (1118, 772), (1107, 766), (1106, 756), (1114, 748), (1123, 741), (1120, 730), (1106, 716), (1092, 703)]
+PLACE = {   # 물건마다 있을 만한 자리: 뒤쪽·가운데·앞쪽에 고루
+ 'sq': dict(k=.5, at=(1243, 332)), 'hat': dict(k=.36, at=(1066, 452)), 'cart': dict(k=.62, at=(738, 640), flip=1, grass=5), 'can': dict(k=.62, at=(506, 800), grass=7),
+ 'dog': dict(k=.8, at=(1036, 772), hide=[GIRL], grass=7), 'rab': dict(k=.86, at=(196, 1010), grass=9, front=1), 'nut': dict(k=.52, at=(1336, 742), grass=6), 'leaf': dict(k=.62, at=(930, 926)),
+ 'pump': dict(k=.95, at=(1290, 1058), grass=7, front=1), 'hog': dict(k=.92, at=(702, 1004), grass=7, front=1), 'bask': dict(k=.62, at=(178, 716), hide=[BOY], grass=8),
+}
 SOFT = ['nut']
 DYE = {'base': {
  'top1': ([box(214, 570, 390, 716)], ('at', (260, 660), 16, .66), TOP, None, [box(326, 584, 352, 603)]),
