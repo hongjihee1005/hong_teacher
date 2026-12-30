@@ -28,7 +28,7 @@ def fix(B, P):   # 책 빛깔이 묻은 손톱을 살빛으로, 얼룩진 아치
     for p, lab in FACE: L = face(p, lab, L)
     return (cv2.cvtColor(L.astype(np.float32), cv2.COLOR_LAB2BGR) * 255).clip(0, 255)
 PLACE = {
- 'cat': dict(k=.74, at=(744, 696)), 'stool': dict(k=.8, at=(1322, 712), tight='sand', hole=15), 'dino': dict(k=.84, at=(650, 896)), 'ball': dict(k=.74, at=(152, 716)), 'car': dict(k=.5, at=(1318, 605), tight='sand'), 'train': dict(k=.95, at=(690, 1016)),
+ 'cat': dict(k=.74, at=(744, 696)), 'stool': dict(k=.8, at=(1322, 712), tight='sand', hole=15), 'dino': dict(k=.84, at=(650, 896)), 'ball': dict(k=.74, at=(152, 716)), 'car': dict(k=.5, at=(1318, 605), tight='sand'), 'wool': dict(k=.62, at=(1200, 690)), 'train': dict(k=0.95, at=(536, 1000)),
 }
 DYE = {'base': {
  'top1': ([box(455, 340, 626, 500)], ('at', (585, 400), 16, .62), TOP, None, [box(503, 338, 537, 357)]),

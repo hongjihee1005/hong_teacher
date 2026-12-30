@@ -6,8 +6,8 @@ function SDSCENE_beach(t, ENG, ART) {
       { id: 'gull1', p: .7, im: { gull1: ['왼쪽 갈매기', 2, { f: 1, sz: .68 }] } }, { id: 'gull2', p: .7, im: { gull2: ['오른쪽 갈매기', 2, { f: 1, mv: -26 }] } }, { id: 'plane', p: .7, im: { plane: ['비행기', 2, { f: 1, sz: 1.35 }] } },
       { id: 'sail', p: .75, im: { sail: ['돛단배', 1, { sz: 1.6, mv: 30 }] } }, { id: 'boat', p: .75, im: { boat: ['빨간 배', 1, { f: 1, mv: -30 }] } },
       { id: 'cool', p: .8, im: { cool: ['얼음 상자', 2, {}] } }, { id: 'pail', p: .85, im: { pail: ['양동이', 2, { sz: .72, c: { body: ['양동이', 2] } }] } }, { id: 'dog', p: .85, im: { dog: ['강아지', 3, { f: 1, sz: .78, c: { collar: ['강아지 목걸이', 1] } }] } },
-      { id: 'star', p: .8, im: { star: ['불가사리', 1, { sz: 1.5, c: { body: ['불가사리', 1] } }] } }, { id: 'crab', p: .8, im: { crab: ['게', 2, { sz: .72 }] } }, { id: 'flip', p: .8, im: { flip: ['슬리퍼', 2, { f: 1, c: { body: ['슬리퍼', 2] } }] } }, { id: 'melon', p: .8, im: { melon: ['수박', 1, { sz: 1.3 }] } },
-      { id: 'turtle', p: .8, im: { turtle: ['거북', 2, { f: 1, sz: .72 }] } }, { id: 'shell', p: .8, im: { shell: ['소라 껍데기', 2, {}] } }, { id: 'ring', p: .8, im: { ring: ['튜브', 2, { sz: .74, c: { body: ['튜브', 2] } }] } }, { id: 'ball', p: .8, im: { ball: ['비치볼', 2, { f: 1, sz: .72 }] } }
+      { id: 'star', p: .8, im: { star: ['불가사리', 1, { sz: 1.5, c: { body: ['불가사리', 1] } }] } }, { id: 'crab', p: .8, im: { crab: ['게', 1, { sz: 1.35 }] } }, { id: 'flip', p: .8, im: { flip: ['슬리퍼', 2, { f: 1, c: { body: ['슬리퍼', 2] } }] } }, { id: 'melon', p: .8, im: { melon: ['수박', 1, { sz: 1.3 }] } },
+      { id: 'turtle', p: .8, im: { turtle: ['거북', 2, { f: 1, sz: .72 }] } }, { id: 'shell', p: .8, im: { shell: ['소라 껍데기', 1, {}] } }, { id: 'ring', p: .8, im: { ring: ['튜브', 3, { sz: .74, c: { body: ['튜브', 3] } }] } }, { id: 'ball', p: .8, im: { ball: ['비치볼', 2, { f: 1, sz: .72 }] } }
     ] }, ART);
 }
 if (typeof module !== 'undefined') module.exports = SDSCENE_beach;

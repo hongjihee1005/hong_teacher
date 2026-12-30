@@ -11,8 +11,8 @@ SOFT = ['jar', 'sled', 'dog', 'bird', 'bask', 'hat', 'rab', 'skate', 'lamp', 'sq
 MOVE = {'shov': (0, -26), 'rab': (0, 14), 'sq': (0, -16), 'lamp': (0, 10), 'cone': (4, 26), 'skate': (0, 14)}
 ARM = [[(500, 520), (530, 520), (572, 562), (566, 586), (540, 580), (504, 548)], [(752, 566), (800, 528), (836, 510), (846, 524), (800, 566), (776, 594), (752, 594)]]   # 눈사람 나뭇가지 팔: 아이들 손과 엉켜 있어 짝 그림으로 덮어 지움
 PLACE = {
- 'tree': dict(k=.64, at=(1398, 528)), 'dog': dict(near=1, k=.86, at=(1376, 812), flip=1), 'bird': dict(k=.8, at=(668, 388), tight='snow'), 'sq': dict(k=.42, at=(520, 352), tight='snow'), 'rab': dict(near=1, k=.56, at=(120, 512)),
- 'lamp': dict(k=.5, at=(296, 446), tight='snow', hole=6000), 'skate': dict(near=1, k=.76, at=(126, 836), hide=[[(198, 814), (230, 814), (230, 850), (198, 850)]]), 'bask': dict(k=.9, at=(330, 1010), tight='snow'), 'shov': dict(near=1, k=.92, at=(742, 936)), 'hat': dict(near=1, k=.9, at=(1130, 1010)), 'cone': dict(k=.56, at=(1372, 604), tight='snow'),
+ 'tree': dict(k=.64, at=(1398, 528)), 'dog': dict(near=1, k=.86, at=(1376, 812), flip=1), 'bird': dict(k=0.7, at=(1392, 347), tight='snow'), 'sq': dict(k=0.34, at=(520, 351), tight='snow'), 'rab': dict(near=1, k=0.45, at=(1100, 506)),
+ 'lamp': dict(k=0.62, at=(202, 752), tight='snow', hole=6000), 'skate': dict(near=1, k=0.72, at=(330, 890)), 'bask': dict(k=0.66, at=(96, 764), tight='snow'), 'shov': dict(near=1, k=1.1, at=(746, 950)), 'hat': dict(near=1, k=0.95, at=(664, 430), tight='snow', bare=1), 'cone': dict(k=0.44, at=(1350, 540), tight='snow'),
 }
 DYE = {'base': {
  'top1': ([box(352, 490, 566, 700)], ('at', (430, 640), 16, .6), TOP, None, [box(476, 490, 502, 518)]),
