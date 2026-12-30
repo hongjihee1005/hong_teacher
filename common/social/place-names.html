@@ -192,7 +192,7 @@ const quiz=(Q,draw,fin,lb='다음 질문')=>{let i=0;const q=()=>{say();ask(Q[i]
 /* 여러 줄 글: 폭에 맞춰 낱말 단위로 줄을 바꾼다 */
 const para=(x,y,z,s,w,f,a='start',lh=1.5)=>{const L=[''];for(const k of s.split(' ')){const u=(L.at(-1)+' '+k).trim(),n=[...u].reduce((q,v)=>q+(v.charCodeAt(0)>255?z*.95:z*.55),0);n>w&&L.at(-1)?L.push(k):L[L.length-1]=u}return L.map((v,i)=>t(x,y+i*z*lh,z,v,f,a)).join('')};
 const bl='(&emsp;&emsp;&emsp;&emsp;)';
-const tree=(x,y,s=1,f='#7fa98f')=>G(x,y,r(-5,-26,10,28,'#7d644f')+c(0,-46,27,f)+c(-15,-34,17,f)+c(15,-34,17,f),s);
+const tree=(x,y,s=1,f='#7fa98f')=>G(x,y,o(3,1,22,4,'#0000001a')+p('M-5 0Q-3-14-4-26H4Q3-14 6 0z','#7d644f')+l('M0-20L-11-32M0-24L10-34','#7d644f',4)+c(-15,-34,17,f)+c(15,-34,17,f)+c(0,-48,26,f)+p('M-31-30Q-20-18 0-24T31-30Q28-18 15-17H-15Q-28-18-31-30z','#0000001f')+c(-9,-56,11,'#ffffff30')+c(9,-46,7,'#ffffff22')+c(-19,-38,6,'#ffffff22')+l('M-4-38q4 4 8 0M12-32q4 3 7-1M-20-28q3 3 7 0','#0000001f',2),s);
 /* 서 있는 사람: 발바닥이 (x,y) */
 const per=(x,y,s,u={})=>G(x,y,l('M-10-46V-8M10-46V-8',u.leg||'#4b5677',15)+p('M-21-8H-3V0H-25zM3-8H21L25 0H3z','#2f3440')+p('M-29-64H29L24-40H-24z',u.top||'#40618a')+man(0,-92,.5,u)+l('M-24-76L-30-46M24-76L30-46',u.top||'#40618a',11)+c(-31,-42,6,u.skin||'#f6cfa9')+c(31,-42,6,u.skin||'#f6cfa9'),s);
 /* 우리나라 지도: 경도, 위도 점을 이어 그린다 */
