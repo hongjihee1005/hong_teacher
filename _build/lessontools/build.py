@@ -85,11 +85,11 @@ def build_postit():
 
 # 화면 스팟(2026-12-31 선생님 요청) — 원본 spot.html(틀)·spot_core.js(스팟과 조절 줄, 즐겨찾기 단추에도 그대로 들어감)·spot.js(그림·PDF·화면 연결)·spot.css
 SPOT = dict(title='화면 스팟', intro='보여 주고 싶은 곳에 색 동그라미를 비추거나, 그곳만 남기고 둘레를 어둡게 해요.',
-    foot='보여 줄 곳에 스팟을 비추는 교실 도구입니다.', sample='media/spot-sample.webp')
+    foot='보여 줄 곳에 스팟을 비추는 교실 도구입니다.')
 
 def build_spot():
     P = SPOT
-    rep = {'{TITLE}': P['title'], '{INTRO}': P['intro'], '{OTHER}': other('spot'), '{SAMPLE}': P['sample'],
+    rep = {'{TITLE}': P['title'], '{INTRO}': P['intro'], '{OTHER}': other('spot'),
            '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css') + '\n' + rd(HERE / 'spot.css'),
            '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}

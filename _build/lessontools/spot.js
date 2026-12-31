@@ -42,6 +42,7 @@
 
   /* ---------- 비출 것 ---------- */
   var pages = [], cur = 0, stream = null;   /* 그림이면 {u: 주소}, PDF면 {d: 문서, n: 쪽} */
+  function live() { $('#spUse').hidden = false; $('#spIntro').hidden = true; }   /* 비출 것이 생기면 프로그램 소개 자리에 화면이 나옴 */
   function put(e, v) { (v || view).replaceChildren(e); all(); }
   function show() { paint(view, window); outs.forEach(function (t) { paint(t.view, t.win); }); }
   /* 같은 것을 어느 창에나 그림 : 이 쪽의 칸, 다른 모니터에 띄운 창 */
@@ -62,7 +63,7 @@
     }).catch(function () { if (me === view.__t) msg('이 쪽을 그리지 못했어요.', 'bad'); });
   }
   function go(d) { var n = Math.max(0, Math.min(pages.length - 1, cur + d)); if (n !== cur) { cur = n; show(); } }
-  function use(list) { stop(); pages.forEach(function (p) { if (p.b) URL.revokeObjectURL(p.u); }); pages = list; cur = 0; msg(''); $('#spCap').hidden = true; if (full || outs.length) { run(); show(); } else openFull(); }
+  function use(list) { stop(); pages.forEach(function (p) { if (p.b) URL.revokeObjectURL(p.u); }); pages = list; cur = 0; msg(''); live(); if (full || outs.length) { run(); show(); } else openFull(); }
   var lib = null;
   function pdf() {
     return lib || (lib = new Promise(function (ok, no) {
@@ -99,12 +100,12 @@
   var rs = 0; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(show, 200); });
 
   /* ---------- 수업 화면 연결: 모니터가 한 대면 창·탭만(전체 화면을 고르면 거울처럼 겹쳐 보임), 여러 대면 모니터도 고를 수 있음 ---------- */
-  function stop() { if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; $('#spOff').hidden = true; } }
-  $('#spOff').onclick = function () { stop(); pages = SAMPLE; cur = 0; $('#spCap').hidden = false; run(); show(); msg('연결을 끊었어요.'); };
+  function stop() { if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; } }
+  $('#spOff').onclick = function () { stop(); pages.forEach(function (p) { if (p.b) URL.revokeObjectURL(p.u); }); pages = []; cur = 0; outs.forEach(function (t) { t.win.close(); }); outs = []; map(); view.replaceChildren(); $('#spUse').hidden = true; $('#spIntro').hidden = false; msg(''); };
   $('#spShare').onclick = function () {
     if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) { msg('이 기기에서는 화면 연결이 안 돼요. 그림이나 PDF를 여세요.', 'bad'); return; }
     navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'window', frameRate: 30 }, audio: false, selfBrowserSurface: 'exclude', monitorTypeSurfaces: screen.isExtended ? 'include' : 'exclude' }).then(function (s) {
-      stop(); pages = []; stream = s; $('#spOff').hidden = false; $('#spNo').textContent = ''; $('#spCap').hidden = true; msg('');
+      stop(); pages = []; stream = s; live(); $('#spNo').textContent = ''; msg('');
       var tr = s.getVideoTracks()[0], mon = tr.getSettings && tr.getSettings().displaySurface === 'monitor'; show();
       tr.addEventListener('ended', function () { if (stream !== s) return; closeFull(); $('#spOff').click(); msg('화면 연결이 끝났어요.'); });
       if (full || outs.length) run(); else if (!mon) openFull();
@@ -183,6 +184,5 @@
   if (!window.getScreenDetails) $('#spMonB').textContent = '새 창으로 띄우기';
   else if (navigator.permissions) navigator.permissions.query({ name: 'window-management' }).then(function (p) { if (p.state === 'granted') return find(); }).catch(function () {});
 
-  var SAMPLE = [{ u: stage.dataset.sample, a: '연습 그림' }];
-  pages = SAMPLE; mark(); run(); show();
+  mark(); run();
 })();
