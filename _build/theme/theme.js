@@ -312,17 +312,17 @@ function go(){if(document.getElementById('hj-call'))return;
  document.addEventListener('keydown',function(e){if(e.key==='Escape')P.classList.remove('on')});
  document.body.appendChild(host);
  /* 언제나 화면 맨 아래, 오른쪽 먼저(2026-12-26 선생님 요청) — 거기에 누를 단추가 있으면 왼쪽 아래, 그다음 그 단추 바로 위 */
- function lift(){lift.q=0;var h=innerHeight,y=12,yl=12;
+ function lift(){lift.q=0;var ft=document.querySelector('main>.hjfoot'),B=ft&&getComputedStyle(ft).position==='sticky'?5:12,h=innerHeight,y=B,yl=B;   /* 남색 줄이 고정된 메뉴 쪽에서는 단추가 그 줄 안에 들어감(2026-12-31) */
   if(window.__hjFt)window.__hjFt();   /* 꼬리말 위로 올라가지 않고 언제나 맨 아래 — 겹치면 꼬리말이 자리를 비움(foot.js, 2026-12-25) */
   document.querySelectorAll('.hj-sctools').forEach(function(t){var c=getComputedStyle(t);if(c.position!=='fixed'||c.display==='none')return;var r=t.getBoundingClientRect();if(r.height&&r.left<150&&r.bottom>h-120)yl=Math.max(yl,h-r.top+10)});
   /* 2026-12-25: 그 자리 밑에 누를 단추·링크가 있으면 비켜 감(휴대폰 수학 '들어가기' 등) — 왼쪽 아래(과학 수업 도구 위), 그 단추 바로 위 차례로 빈 곳을 찾고, 없으면 그대로 */
   yl=Math.min(yl,h-120);var hw=host.offsetWidth||40,hh=host.offsetHeight||40,W=document.documentElement.clientWidth;
-  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;if(el.closest&&el.closest('.hjfoot'))return false;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label,.tw-ttl');if(t){hit=t;return true}return false})});return hit}
+  function hitAt(x0,yb){var top=h-yb-hh,hit=null;[[x0-4,top-4],[x0+hw/2,top-4],[x0+hw+4,top-4],[x0-4,top+hh/2],[x0+hw/2,top+hh/2],[x0+hw+4,top+hh/2],[x0-4,top+hh+2],[x0+hw/2,top+hh+2],[x0+hw+4,top+hh+2]].forEach(function(p){if(hit||p[1]<0||p[0]<0||p[0]>W)return;(document.elementsFromPoint(p[0],p[1])||[]).some(function(el){if(el===host||el===document.body||el===document.documentElement)return false;if(el.closest&&el.closest('.hjfoot'))return true;var t=el.closest&&el.closest('button,a[href],input,select,textarea,[role=button],label,.tw-ttl');if(t){hit=t;return true}return false})});return hit}
   var rx=W-12-hw,hit=hitAt(rx,y),side='r';
   if(hit){if(!hitAt(12,yl)){side='l';y=yl}else{var y2=h-hit.getBoundingClientRect().top+8;if(y2<h-120&&!hitAt(rx,y2))y=y2}}
   if(host.dataset.side!==side){host.dataset.side=side;P.style.left=side==='l'?'0':'auto';P.style.right=side==='r'?'0':'auto';if(window.__hjFt)window.__hjFt()}
   host.style.left=side==='l'?'12px':'auto';host.style.right=side==='r'?'12px':'auto';
-  host.style.bottom=Math.round(Math.max(12,y))+'px'}
+  host.style.bottom=Math.round(Math.max(B,y))+'px'}
  function q(){if(!lift.q){lift.q=1;requestAnimationFrame(lift)}}
  addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);setInterval(q,1000);lift()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

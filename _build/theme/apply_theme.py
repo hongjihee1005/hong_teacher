@@ -448,7 +448,11 @@ def apply(f):
     s = unchrome(s)
     rel = f.relative_to(ROOT).as_posix()
     css = (HERE / 'theme.css').read_text(encoding='utf-8')
-    js = (HERE / 'icons.js').read_text(encoding='utf-8') + (HERE / 'theme.js').read_text(encoding='utf-8') + '\n' + (HERE / 'foot.js').read_text(encoding='utf-8')
+    foot = (HERE / 'foot.js').read_text(encoding='utf-8')
+    a = 'gap=Math.floor(h-(end+top-m0)-16),m=gap>16?gap:0'   # 메뉴 쪽 남색 줄은 화면 끝에 딱 붙임(2026-12-31) — 자료 쪽은 예전처럼 16px 띄움
+    assert foot.count(a) == 1, 'foot.js가 바뀌어 남색 줄을 붙일 곳을 찾지 못함'
+    foot = foot.replace(a, 'gap=Math.floor(h-(end+top-m0)),m=gap>1?gap:0')
+    js = (HERE / 'icons.js').read_text(encoding='utf-8') + (HERE / 'theme.js').read_text(encoding='utf-8') + '\n' + foot
     # 꼬리말까지 읽은 뒤에 첫 화면을 그림 — 쪽을 옮기거나 뒤로 갈 때 빈 화면이 한 번 비치지 않게(모르는 브라우저는 그냥 지나침)
     head = f'<!--hj-theme--><link rel="expect" href="#hj-end" blocking="render">{FONT}<style id="hj-theme">{css}</style><!--/hj-theme-->'
     s = re.sub(r'<!--hj-theme-->.*?<!--/hj-theme-->', '', s, flags=re.S)
