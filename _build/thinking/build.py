@@ -76,7 +76,7 @@ def build(A, bk=None, gb=''):
     js = f'window.TH={data};\n' + rd(HERE / 'think.js')
     if bk is None: return top + body + js
     css = rd(HERE / 'think.css').replace('{SPIRAL}', PAPER['SPIRAL']).replace('{GRID}', PAPER['GRID'])
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{A["title"]} · 사고력 수학 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="사고력 수학 {A["title"]} — 쉬움·보통·도전 15문제, 생각 열쇠와 풀이">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{A["title"]} · 사고력 수학 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="사고력 수학 {A["title"]} — 쉬움·보통·도전 15문제, 생각 열쇠와 풀이">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{gb}\n'
          f'{rd(ROOT / "_build/break/base.css")}\n:root{{--acc:{ACC[A["id"]]}}}\n{css}</style></head><body data-v="play">\n<div class="nb">\n{top}\n<main>\n{body}\n</main>\n</div>\n{kit.FOOT}\n'
          f'<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')

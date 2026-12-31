@@ -127,7 +127,7 @@ def brk(s):
     return s
 
 def fix_text(s):
-    s = s.replace(' · 수학게임 · 기타 · 초등교사 홍지희', ' · ' + NAME).replace(' · 기타 · 초등교사 홍지희', ' · ' + NAME).replace(' · 수학게임 · 초등교사 홍지희', ' · ' + NAME)
+    s = s.replace(' · 수학게임 · 교육 프로그램 · 초등교사 홍지희', ' · ' + NAME).replace(' · 교육 프로그램 · 초등교사 홍지희', ' · ' + NAME).replace(' · 수학게임 · 초등교사 홍지희', ' · ' + NAME)
     s = re.sub(r'(판 놀이|오목|바둑|사목|오셀로|장기) · 쉬는 시간 · 초등교사 홍지희', lambda m: m.group(1) + ' · ' + NAME, s)   # 판 놀이(EXTRA)
     s = s.replace(' · 쉬는 시간 · 초등교사 홍지희', ' · 창의수학게임 · ' + NAME)
     s = s.replace('쉬는 시간 › 스도쿠 방으로 가요', '학년마다 30문제')   # 창의수학게임 메뉴의 스도쿠 카드 설명

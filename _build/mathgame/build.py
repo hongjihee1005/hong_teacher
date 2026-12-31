@@ -85,7 +85,7 @@ def build(g, U):
                     f'<details class="bk-pop rt bk-how"><summary>{{i:help}}<span class="bk-hide">점수</span></summary><div>{HOW}</div></details><button type="button" id="bkFull">{{i:full}}<span class="bk-hide">전체 화면</span></button></header>')
     js = '\n'.join((rd(ROOT / '_build/arith/skills.js'), rd(HERE / 'choices.js'), f'window.MG={data};', app(rd)))
     text = re.sub(r'data:[^"\')]+', '', top + body + js + kit.FOOT)
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{g}학년 교과수학게임 · 기타 · 초등교사 홍지희</title>\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{g}학년 교과수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n'
          f'<meta name="description" content="{g}학년 교과수학게임 — 단원별 계산을 게임 스무 가지로 연습해요. 할 때마다 새 문제가 나와요.">\n<meta name="hj-notheme" content="1">\n<style>{kit.font(text, old)}\n{rd(ROOT / "_build/break/base.css")}\n{css}</style></head>'
          f'<body data-v="pick" data-g="{g}">\n{top}\n<main>\n{body}</main>\n<div class="mg-stage" id="mgStage" hidden></div>\n{kit.FOOT}\n<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False

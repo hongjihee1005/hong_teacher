@@ -51,7 +51,7 @@ def build(q):
     js = f"var MD={json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')};\n{rd('figs.js')}\n{rd('figs2.js')}\n{rd('room.js')}"
     f = OUT / ('quiz.html' if q else 'book.html'); old = f.read_text(encoding='utf-8') if f.exists() else ''; bs = lambda n: (ROOT / '_build/break' / n).read_text(encoding='utf-8')
     foot = kit.FOOT; ti = '낱말 맞히기 · 그림 수학 사전' if q else '그림 수학 사전'
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{ti} · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="교과서 수학 낱말 {len(TERMS)}개를 팝업북에서 그림으로 찾아봐요.">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{ti} · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="교과서 수학 낱말 {len(TERMS)}개를 팝업북에서 그림으로 찾아봐요.">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{kit.font(body + js + foot, old)}\n{face("hF", "su-h")}\n{bs("base.css")}\n{FD}\n{rd("room.css")}</style></head><body>\n{body}\n{foot}\n<div id="mdSheet"></div>\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return 0
     f.write_text(s, encoding='utf-8'); return 1

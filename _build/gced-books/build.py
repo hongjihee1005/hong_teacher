@@ -193,7 +193,7 @@ def build():
             f'<p class="sub">{INTRO} 지금 {tot}권(🏅 {fm}권)이 있어요.</p>\n' + '\n'.join(parts) + '\n'
             f'<p class="verify">고르는 기준: 국내 초판 {MIN_YEAR}년 이후 · 책 정보(제목·지은이·출판사·나온 해)와 추천 근거는 서점·출판사·도서관·기관 자료를 {ASOF} 기준 검색으로 확인한 것만 적었어요. '
             '주제는 <a href="../global/index.html">세계시민교육</a>의 20개 주제(유네스코 「세계시민교육: 주제와 학습 목표」 2015)를 따랐어요. 아이에게 건네기 전에 먼저 살펴봐 주세요.</p>')
-    n += menu('index.html', '도서 활용 세계시민교육 · 프로젝트 · 초등교사 홍지희', body, note)
+    n += menu('index.html', '도서 활용 세계시민교육 · 교육 프로그램 · 초등교사 홍지희', body, note)
     return n
 
 

@@ -42,7 +42,7 @@ def build(t, bk=None):
     js = f"window.FD={q({k: t[k] for k in ('id', 'make', 'levels', 'seed', 'trees', 'pad')})};\n{eng}\nwindow.ENG_SRC={q(eng)};\n" + rd('art.js') + rd(t['id'] + '_view.js') + rd('farm.js')
     if bk is None: return body + js
     out = OUT / f"{t['id']}.html"; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t["title"]} · 수학 보드게임 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{t["desc"]}">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t["title"]} · 수학 보드게임 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{t["desc"]}">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{face("bF", "su-h")}\n{bs("base.css")}\n{rd("room.css")}</style></head><body data-v="play">\n<main>\n{body}\n</main>\n{kit.FOOT}\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True

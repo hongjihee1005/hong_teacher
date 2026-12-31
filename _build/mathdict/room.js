@@ -16,7 +16,7 @@
     i = (i + P.length) % P.length; var p = P[i], me = ++seq; cur = i; bk.classList.add('mv'); sv.innerHTML = '';
     lb.innerHTML = p.w.map(function (w) { var q = MD.m[p.id][w].p; return '<button type="button" data-w="' + esc(w) + '" style="left:' + q[0] + '%;top:' + q[1] + '%">' + esc(w) + '</button>' }).join('');
     chips.innerHTML = p.w.map(function (w) { return '<button type="button" data-w="' + esc(w) + '">' + esc(w) + '</button>' }).join('');
-    $('#nm').textContent = p.n; D.title = p.n + ' · 그림 수학 사전 · 수학게임 · 기타 · 초등교사 홍지희';
+    $('#nm').textContent = p.n; D.title = p.n + ' · 그림 수학 사전 · 수학게임 · 교육 프로그램 · 초등교사 홍지희';
     [['#pv', -1], ['#nx', 1]].forEach(function (x) { var b = $(x[0]); if (b) { var n = P[(i + x[1] + P.length) % P.length].n; b.querySelector('span').textContent = n; b.setAttribute('aria-label', (x[1] < 0 ? '앞 장소 ' : '뒤 장소 ') + n) } });
     var show = function () { if (me !== seq) return; img.src = src(p.id); img.alt = p.n; img.style.visibility = 'visible'; rise.innerHTML = ''; bk.classList.remove('mv'); pre(P[(i + 1) % P.length].id) };
     if (then) then();

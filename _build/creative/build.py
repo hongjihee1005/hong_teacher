@@ -316,7 +316,7 @@ def build(g):
                      '<div class="cg-nw"><button type="button" id="cgPrev" aria-label="앞 문제">{i:prev}</button><button type="button" id="cgNo" aria-label="문제 번호 고르기"></button><button type="button" id="cgNext" aria-label="뒤 문제">{i:next}</button><div class="cr-nums" id="crNums" hidden></div></div>'
                      '<div><button type="button" id="crAns">{i:key}정답 보기</button></div></div>')
     js = f"window.CR={data};\n" + soft(noemo(rd(HERE / 'games' / f"{g['id']}.js"))) + '\n' + rd(B / 'shell.js')
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{g["title"]} · 창의수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{g["desc"]}">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{g["title"]} · 창의수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{g["desc"]}">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{kit.font(re.sub(r"data:[^)]+", "", top + body + js + kit.FOOT), old)}\n{rd(ROOT / "_build/break/base.css")}\n{css}</style></head><body data-v="play">\n{top}\n<main>\n{body}\n</main>\n{kit.FOOT}\n'
          f'<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False

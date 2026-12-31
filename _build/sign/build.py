@@ -166,7 +166,7 @@ def build():
            '{DESC}': '링크를 열어 손가락으로 서명하면 선생님 구글 드라이브에 서명 그림이 모이는 교실 도구',
            '{CSS}': rd(LT / 'page.css') + '\n' + rd(HERE / 'sign.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '전자서명(그림)을 선생님 구글 드라이브에 모으는 교실 도구입니다.') + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
-    s = rd(LT / 'page.html')
+    s = rd(LT / 'page.html').replace('href="../tools/index.html"', 'href="../index.html"')   # 서명하러 온 학부모도 보는 쪽이라 잠긴 선생님 메뉴가 아니라 첫 화면으로
     for k, v in rep.items(): s = s.replace(k, v)
     # 브라우저 자동 번역이 우리말을 엉뚱하게 바꾸지 않게(도장 만들기와 같은 문제, 2026-12-09)
     s = s.replace('<html ', '<html translate="no" ', 1).replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="google" content="notranslate">', 1)

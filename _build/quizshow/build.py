@@ -68,7 +68,7 @@ def build(t, bk=None):
     code = f'window.QB={js(board)};window.QP={js(pics(w))};\n' + rd('look.js') + rd('quiz.js')
     if bk is None: return body + ed + code
     out = OUT / f"{t['id']}.html"; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t["title"]} · 수학 퀴즈쇼 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{t["desc"]}">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t["title"]} · 수학 퀴즈쇼 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{t["desc"]}">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{face("qF", "su-h")}\n{bs("base.css")}\n{rd("room.css").replace("{GRAIN}", "var(--gr)")}\n:root{{--gr:{grain()}}}</style></head><body data-v="play" data-w="{w}">\n<main>\n{body}\n</main>\n{ed}\n<div id="pr"></div>\n{kit.FOOT}\n<script>{bs("base.js")}</script>\n<script>{code}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True

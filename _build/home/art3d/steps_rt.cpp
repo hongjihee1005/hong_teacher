@@ -1,4 +1,4 @@
-// 차근차근 메뉴 그림(p-dec 소수, p-same 약분과 통분, p-clock 시각과 시간, 2026-12-29)을 브라우저 없이 그리는 작은 광선 추적기 — prog.js와 같은 시점·빛·색. 결과(1330×980 float RGBA)는 pack_rt.py로 webp. g++ -O3 -ffast-math -march=native -pthread rt.cpp -o rt && ./rt p-clock out.pam 64
+// 차근차근 메뉴 그림(p-dec 소수, p-same 약분과 통분, p-clock 시각과 시간, 2026-12-29 · writing 글쓰기 공방 common/img/writing.webp, 2026-12-31)을 브라우저 없이 그리는 작은 광선 추적기 — prog.js와 같은 시점·빛·색. 결과(1330×980 float RGBA)는 pack_rt.py로 webp. g++ -O3 -ffast-math -march=native -pthread rt.cpp -o rt && ./rt p-clock out.pam 64
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -25,10 +25,11 @@ case 1:return ex(hypotf(p.x,p.y)-o.a,p.z,o.b,o.r);
 case 2:{F d=hypotf(p.x,p.y)-o.a;if(o.c>0&&p.y<0){return mn(len(V(p.x-o.a,p.y,p.z)),len(V(p.x+o.a,p.y,p.z)))-o.b;}return hypotf(d,p.z)-o.b;}
 case 3:return len(p)-o.a;
 case 4:{F sx=sinf(o.b),cx=cosf(o.b),X=fabsf(p.x),l=hypotf(X,p.y)-o.a,t=mx(0,mn(o.a,X*sx+p.y*cx)),m=hypotf(X-sx*t,p.y-cx*t);F s=cx*X-sx*p.y;return ex(mx(l,s<0?-m:m),p.z,o.c,o.r);}
+case 6:{F l=2*o.b,q=hypotf(p.x,p.y),t=mx(0,mn(1,(p.z+o.b)/l)),R=o.a+(o.c-o.a)*t;F co=l/hypotf(l,o.a-o.c);return mx((q-R+o.r)*co,fabsf(p.z)-o.b+o.r)-o.r;}
 case 5:{V q(p.x,p.y/.85f,p.z);F d=(len(q)-o.a)*.85f;return mx(d,-p.y);}
 }return 1e9;}
 vector<O>S;V hx(const char*s){int v=strtol(s+1,0,16);auto f=[](int c){F x=c/255.f;return x<=.04045f?x/12.92f:powf((x+.055f)/1.055f,2.4f);};return{f(v>>16&255),f(v>>8&255),f(v&255)};}
-void add(int k,T m,F a,F b,F c,F r,const char*col,F rough=.3,F metal=0){O o{k,m,a,b,c,r,hx(col),rough,metal};F R=k==0?len(V(a,b,c)):k==1?hypotf(a,b):k==2?a+b:k==4?hypotf(a,c):a;o.bc=m.t;o.br=R+.01f;S.push_back(o);}
+void add(int k,T m,F a,F b,F c,F r,const char*col,F rough=.3,F metal=0){O o{k,m,a,b,c,r,hx(col),rough,metal};F R=k==0?len(V(a,b,c)):k==1?hypotf(a,b):k==2?a+b:k==4?hypotf(a,c):k==6?hypotf(mx(a,c),b):a;o.bc=m.t;o.br=R+.01f;S.push_back(o);}
 F map(V p,int*id=0){F d=1e9;for(size_t i=0;i<S.size();i++){F q=len(p-S[i].bc)-S[i].br;if(q>d||q>.4f){if(q<d){d=q;if(id)*id=i;}continue;}q=sd(S[i],p);if(q<d){d=q;if(id)*id=i;}}return d;}
 bool hit(V o,V d,F mxT,F&t,int&id){t=.002f;for(int i=0;i<220&&t<mxT;i++){F h=map(o+d*t,&id);if(h<.0007f)return true;t+=h*.95f;}return false;}
 V nrm(V p){F e=.0008f;V a(1,-1,-1),b(-1,-1,1),c(-1,1,-1),d(1,1,1);return nz(a*map(p+a*e)+b*map(p+b*e)+c*map(p+c*e)+d*map(p+d*e));}
@@ -52,6 +53,15 @@ F ds=3.14159265f;
 void scene(string s){const char*RD="#D9382E",*B="#2F78D2",*Or="#F08A24",*K="#2A3550";
  if(s=="p-dec"){T g=tr(0,0,0,0,.8f,0);F u=.36f;auto R=[&](const char*c,int n,F z){for(int i=0;i<n;i++)add(0,mul(g,tr(-1.62f+u*i,u*.5f,z)),u*.493f,u*.493f,u*.493f,.04f,c);};R(B,10,-.42f);R(Or,3,.42f);}
  if(s=="p-same"){auto D=[&](int n,int on,F x,F ry){T g=tr(x,1.03f,0,-.3f,ry,0);add(1,g,1.06f,.07f,0,.05f,"#ffffff");for(int i=0;i<n;i++){F a=2*ds/n,m=i*a+a/2;F e=.03f/sinf(mn(a/2,ds/2));T w=mul(g,tr(-sinf(m)*e,cosf(m)*e,.1f,0,0,m));add(4,w,.92f-(e-.03f)*.6f,a/2,.07f,.028f,i<on?"#EE5A45":"#DCE4EE");}};D(2,1,-1.13f,.1f);D(4,2,1.13f,-.02f);}
+ if(s=="writing"){T g=tr(-.75f,1.02f,-.1f,-.62f,.16f,0);auto A=[&](int k,T m,F a,F b,F c,F r,const char*q,F ro=.3f,F me=0){add(k,mul(g,m),a,b,c,r,q,ro,me);};
+  for(int d=-1;d<=1;d+=2){T h=tr(d*.03f,0,0,0,-d*.13f,0);auto H=[&](F x,F y,F z,F a,F b,F c,F r,const char*q,F ro=.45f){add(0,mul(mul(g,h),tr(d*x,y,z)),a,b,c,r,q,ro,0);};
+   H(1.02f,0,0,1.06f,1.2f,.05f,.045f,"#2F78D2",.35f);H(.98f,0,.09f,.98f,1.11f,.045f,.03f,"#ffffff",.6f);
+   const char*C[2][4]={{"#F08A24","#C9D3E0","#C9D3E0","#C9D3E0"},{"#3FA66B","#C9D3E0","#C9D3E0","#C9D3E0"}};F L[2][4]={{.42f,.72f,.72f,.5f},{.42f,.72f,.6f,.3f}};
+   for(int i=0;i<4;i++){int q=d>0;F w=L[q][i];F x0=q?.24f+w:1.72f-w;H(x0,.74f-i*.44f,.137f,w,i?.05f:.1f,.012f,.01f,C[q][i],.6f);}}
+  for(int i=0;i<5;i++)A(2,tr(0,.92f-i*.46f,.07f,0,1.5708f,0),.13f,.032f,0,0,"#2A3550",.3f,.3f);
+  // 연필: 오른쪽 아래를 짚고 선 노란 연필
+  T p=tr(1.2f,1.42f,1.05f,0,0,0);V a=nz(V(.55f,.78f,-.12f));V x=nz(cr(V(0,0,1),a)),y=cr(a,x);p.c[0]=x;p.c[1]=y;p.c[2]=a;auto P=[&](int k,F z,F a,F b,F c,F r,const char*q,F ro=.3f,F me=0){add(k,mul(p,tr(0,0,z)),a,b,c,r,q,ro,me);};
+  P(1,.1f,.175f,.98f,0,.04f,"#FFC23A");P(6,-1.1f,.055f,.22f,.172f,.004f,"#F2D3A6",.6f);P(6,-1.385f,.008f,.07f,.055f,.002f,"#2A3550",.5f);P(1,1.17f,.182f,.12f,0,.02f,"#B9C2CE",.25f,.5f);P(1,1.4f,.175f,.15f,0,.09f,"#EE6A5C",.5f);}
  if(s=="p-clock"){T g=tr(0,1.3f,0,-.05f,-.28f,0);auto A=[&](int k,T m,F a,F b,F c,F r,const char*q,F ro=.3f,F me=0){add(k,mul(g,m),a,b,c,r,q,ro,me);};
   A(1,tr(0,0,-.05f),1.02f,.27f,0,.08f,RD);A(2,tr(0,0,.2f),1,.12f,0,0,RD);A(1,tr(0,0,.2f),.93f,.035f,0,.01f,"#ffffff",.5f);
   for(int i=0;i<12;i++){F t=i*ds/6;A(0,tr(sinf(t)*.76f,cosf(t)*.76f,.245f,0,0,-t),i%3?.022f:.036f,i%3?.05f:.085f,.014f,.008f,K);}

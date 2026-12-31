@@ -112,7 +112,7 @@ if __name__ == '__main__':
     rep = {'{TINT}': '#E9F1EA', '{IMG}': 'share', '{TITLE}': '학생 화면 만들기', '{INTRO}': intro, '{DESC}': intro, '{BODY}': rd(HERE / 'body.html'),
            '{CSS}': rd(ROOT / '_build/linktools/page.css') + rd(HERE / 'share.css'), '{HEADSNIP}': rd(OG / 'head_snip.html'),
            '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', '학생에게 보낼 화면을 만드는 우리 반 교실 도구입니다.') + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
-    for x, y in ((' · 교실 도구 · ', ' · 우리 반 교실 · '), ('<a class="tolist" href="../index.html">', '<a class="tolist" href="../class/index.html">')): assert x in T, x; T = T.replace(x, y)   # 우리 반 교실에서 들어오므로 그리로 돌아감
+    for x, y in ((' · 선생님 컴퓨터 · ', ' · 우리 반 교실 · '), ('<a class="tolist" href="../tools/index.html">', '<a class="tolist" href="../class/index.html">')): assert x in T, x; T = T.replace(x, y)   # 우리 반 교실에서 들어오므로 그리로 돌아감
     for k, v in rep.items(): T = T.replace(k, v)
     T = T.replace('{QRLIB}', rd(ROOT / '_build/class/qr.min.js')).replace('{COMMON}', rd(ROOT / '_build/linktools/common.js')).replace('{APP}', f'const C={J(C)},INK={J(ink)};\n' + rd(HERE / 'share.js'))
     S = rd(HERE / 'student.html').replace('{CSS}', rd(HERE / 'student.css')).replace('{JS}', f'var C={J(C)},INK={J(ink)},X={J({k: v for k, v in X.items() if v})},SITE={J(site)},MENU={J(" ".join(M))}.split(" "),TOOL=new RegExp({J("^(" + AT.TONLY.pattern + ")$")});\n' + rd(HERE / 'student.js'))

@@ -15,23 +15,25 @@ A = range(1, 7)
 # (그림, 이름, 모든 학년 주소, 모든 학년 글, {학년: (주소, 글)}, 새 창)
 DAY = [('study', '일일학습', 'study/index.html', '수학, 낱말, 속담을 하루 한 장', {g: (f'study/g{g}.html', '수학, 낱말, 속담을 하루 한 장') for g in A}),
        ('daily', '일일수학', '../project/daily/index.html', '계산 열 문제', {g: (f'../project/daily/g{g}.html', '계산 열 문제') for g in A})]
+# (묶음 이름, 넓은 화면에서 한 방이 차지하는 칸(30칸 가운데), 방들) — 한 줄이 30칸이 되게
 ROOMS = [
- ('수학', 3, [('arith', '기초연산', 'arith/index.html', '125단계와 급수 시험', {g: (f'arith/g{g}.html', f'{g}학년 {CNT[g]}단계') for g in A}),
-  ('tools', '수학 교구실', '../project/mathtools/index.html', '수 모형, 각도기, 시계', {g: ('../project/mathtools/index.html', '수 모형, 각도기, 시계') for g in A}),
-  ('steps', '차근차근', 'steps/index.html', '수학 설명 여섯 묶음', {1: ('../grade4/math/time/index.html#1-2', '시각 읽기'), 2: ('steps/index.html', '곱셈, 시각과 시간'), 3: ('steps/index.html', '분수, 소수, 곱셈 등'), 4: ('steps/index.html', '분수, 소수, 곱셈 등'), 5: ('../grade5/math/reduce/index.html', '약분과 통분')})]),
- ('한자와 영어', 3, [('hanja', '한자 급수', 'hanja/index.html', '8급부터 1급까지', {g: (f'hanja/{HJ[g]}.html', f'{HN[g]}부터') for g in A}),
-  ('phonics', '영어 소리 마을', '../project/soundtown/index.html', '소리로 읽기, 3~4학년', {g: ('../project/soundtown/index.html', '소리로 읽기') for g in (3, 4)}),
-  ('bookroom', '영어 책방', '../project/bookroom/index.html', '책 스물한 권, 3학년부터', {g: ('../project/bookroom/index.html', '책 스물한 권, 여섯 수준') for g in (3, 4, 5, 6)})]),
- ('국어', 4, [('dictation', '받아쓰기', 'dictation/index.html', '학년마다 35단계', {g: (f'dictation/g{g}.html', f'{g}학년 35단계') for g in A}),
+ ('국어', 5, [('dictation', '받아쓰기', 'dictation/index.html', '학년마다 35단계', {g: (f'dictation/g{g}.html', f'{g}학년 35단계') for g in A}),
+  ('writing', '글쓰기 공방', '../project/writing/index.html', '글 한 편을 차례대로', {1: ('../project/writing/first.html#g1', '한 문장, 그림일기'), 2: ('../project/writing/first.html#g2', '겪은 일, 소개하는 글'), 3: ('../project/writing/index.html#g3', '의견, 마음, 관찰'), 4: ('../project/writing/index.html#g4', '제안, 조사, 소개'), 5: ('../project/writing/index.html#g5', '주장, 설명, 감상'), 6: ('../project/writing/index.html#g6', '논설문, 카드뉴스')}),
   ('words', '속담, 사자성어', 'words/index.html', '관용어까지 450개', {g: ('words/index.html', '관용어까지 450개') for g in A}),
+  ('hanja', '한자 급수', 'hanja/index.html', '8급부터 1급까지', {g: (f'hanja/{HJ[g]}.html', f'{HN[g]}부터') for g in A})]),
+ ('영어', 5, [('phonics', '영어 소리 마을', '../project/soundtown/index.html', '소리로 읽기, 3~4학년', {g: ('../project/soundtown/index.html', '소리로 읽기') for g in (3, 4)}),
+  ('bookroom', '영어 책방', '../project/bookroom/index.html', '책 스물한 권, 3학년부터', {g: ('../project/bookroom/index.html', '책 스물한 권, 여섯 수준') for g in (3, 4, 5, 6)})]),
+ ('수학', 5, [('arith', '기초연산', 'arith/index.html', '125단계와 급수 시험', {g: (f'arith/g{g}.html', f'{g}학년 {CNT[g]}단계') for g in A}),
+  ('tools', '수학 교구실', '../project/mathtools/index.html', '수 모형, 각도기, 시계', {g: ('../project/mathtools/index.html', '수 모형, 각도기, 시계') for g in A}),
+  ('steps', '차근차근 시리즈', 'steps/index.html', '수학 설명 여섯 묶음', {1: ('../grade4/math/time/index.html#1-2', '시각 읽기'), 2: ('steps/index.html', '곱셈, 시각과 시간'), 3: ('steps/index.html', '분수, 소수, 곱셈 등'), 4: ('steps/index.html', '분수, 소수, 곱셈 등'), 5: ('../grade5/math/reduce/index.html', '약분과 통분')})]),
+ ('만들고 찾아보기', 5, [('subjbook', '교과 책 만들기', 'subjbook/index.html', '접어 만드는 책', {g: (f'subjbook/index.html#{g}-ko', '접어 만드는 책') for g in A}),
   ('speller', '맞춤법 검사기', 'speller/index.html', '바깥 누리집으로', {g: ('speller/index.html', '바깥 누리집으로') for g in A}),
   ('dict', '국어사전', 'https://ko.dict.naver.com/', '네이버, 새 창', {g: ('https://ko.dict.naver.com/', '네이버, 새 창') for g in A})]),
- ('음악', 2, [('music', '음악이론', 'music/index.html', '악보와 국악 22가지', {g: ('music/index.html', '악보와 국악 22가지') for g in (3, 4, 5, 6)}),
+ ('사회', 6, [('social', '초등사회 활동', 'social/index.html', '48가지, 3학년부터', {g: (f'social/g{g}.html', f'{g}학년 활동') for g in (3, 4, 5, 6)}),
+  ('history', '초등역사', 'history/index.html', '영상, 5~6학년', {g: ('history/index.html', '영상 97편') for g in (5, 6)})]),
+ ('음악', 6, [('music', '음악이론', 'music/index.html', '악보와 국악 22가지', {g: ('music/index.html', '악보와 국악 22가지') for g in (3, 4, 5, 6)}),
   ('listen', '음악 감상실', 'listen/index.html', '오페라, 발레 25편', {g: ('listen/index.html', '오페라, 발레 25편') for g in (3, 4, 5, 6)})]),
- ('사회와 만들기', 4, [('social', '사회 활동', 'social/index.html', '48가지, 3학년부터', {g: (f'social/g{g}.html', f'{g}학년 활동') for g in (3, 4, 5, 6)}),
-  ('history', '초등역사', 'history/index.html', '영상, 5~6학년', {g: ('history/index.html', '영상 97편') for g in (5, 6)}),
-  ('subjbook', '교과 책 만들기', 'subjbook/index.html', '접어 만드는 책', {g: (f'subjbook/index.html#{g}-ko', '접어 만드는 책') for g in A}),
-  ('play3d', '3D 체험관', '../project/play3d/index.html', '과목별 3D 놀이', {g: (f'../project/play3d/index.html#g{g}', f'{g}학년 놀이') for g in A})]),
+ ('여러 과목', 6, [('play3d', '3D 체험관', '../project/play3d/index.html', '과목별 3D 놀이', {g: (f'../project/play3d/index.html#g{g}', f'{g}학년 놀이') for g in A})]),
 ]
 Q = 'html:not(#a):not(#b):not(#c) body main '
 CSS = f'''
@@ -48,12 +50,12 @@ CSS = f'''
 {Q}.bs-d img{{height:clamp(104px,9vw,170px)}}
 {Q}.bs strong{{display:block;margin-top:7px;font-size:18px;font-weight:750;line-height:1.3;letter-spacing:-.04em;white-space:nowrap}}{Q}.bs-d strong{{font-size:23px;font-weight:800}}
 {Q}.bs small{{display:block;margin-top:1px;font-size:15px;line-height:1.35;letter-spacing:-.03em;color:#4A5870}}{Q}.bs-d small{{color:#5A430C;font-size:16px}}{Q}.bs-d a.ok small{{font-weight:700;color:#166A44}}
-{Q}.bs-r{{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 0;align-content:space-between}}
-{Q}.bs-s{{grid-column:span var(--n);display:grid;grid-template-columns:subgrid;gap:10px 0;align-content:start;border-top:1px solid #C9D0DB;padding-top:9px}}{Q}.bs-s.wide{{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}}
+{Q}.bs-r{{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:16px 0;align-content:space-between}}
+{Q}.bs-s{{grid-column:span var(--w);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px 0;align-content:start;border-top:1px solid #C9D0DB;padding-top:9px}}
 {Q}.bs-s h2{{grid-column:1/-1;margin:0;padding:0;border:0;font-size:16px;font-weight:700;line-height:1.3;color:#4A5870}}
 {Q}.bs-s a.no{{opacity:.38}}{Q}.bs-s a.no:is(:hover,:focus-visible){{opacity:1}}
 @media (max-width:1000px){{{Q}.bs-m{{grid-template-columns:minmax(0,1fr)}}{Q}.bs-d{{margin-bottom:22px}}{Q}.bs-d>div{{grid-template-columns:1fr 1fr}}}}
-@media (max-width:760px){{{Q}.bs-r{{grid-template-columns:minmax(0,1fr)}}{Q}.bs-s,{Q}.bs-s.wide{{grid-column:1;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}{Q}.bs strong{{white-space:normal;font-size:17px}}{Q}.bs-g{{gap:0 16px}}{Q}.bs-g button{{font-size:18px}}}}
+@media (max-width:760px){{{Q}.bs-r{{grid-template-columns:minmax(0,1fr)}}{Q}.bs-s{{grid-column:1;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}{Q}.bs strong{{white-space:normal;font-size:17px}}{Q}.bs-g{{gap:0 16px}}{Q}.bs-g button{{font-size:18px}}}}
 '''
 JS = '''(function(){var K='hj-grade',R=document.querySelector('.bs'),B=[].slice.call(R.querySelectorAll('.bs-g button')),L=[].slice.call(R.querySelectorAll('a')),d=new Date(),p=function(n){return(n<10?'0':'')+n},D=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
 document.getElementById('bsT').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일';
@@ -78,7 +80,7 @@ def main():
     s = s[:i] + re.sub(r'<div class="grid(?! hj-gold)', '<div class="grid hj-gold', body[:j]) + body[j:]
     blk = ('\n<!--bs-menu--><style>' + CSS + '</style><div class="bs"><div class="bs-g" role="group" aria-label="학년 고르기"><button type="button" data-g="" aria-pressed="true">모든 학년</button>' + ''.join(f'<button type="button" data-g="{g}" aria-pressed="false">{g}학년</button>' for g in A)
            + '</div><div class="bs-m"><section class="bs-d"><h2 id="bsT">날마다</h2><div>' + ''.join(a(r, True) for r in DAY) + '</div></section><div class="bs-r">'
-           + ''.join(f'<section class="bs-s{" wide" if nm == "사회와 만들기" else ""}" style="--n:{n}"><h2>{nm}</h2>' + ''.join(map(a, L)) + '</section>' for nm, n, L in ROOMS) + f'</div></div></div><script>{JS}</script><!--/bs-menu-->\n')
+           + ''.join(f'<section class="bs-s" style="--n:{len(L)};--w:{w * len(L)}"><h2>{nm}</h2>' + ''.join(map(a, L)) + '</section>' for nm, w, L in ROOMS) + f'</div></div></div><script>{JS}</script><!--/bs-menu-->\n')
     s = s[:i] + blk + s[i:].lstrip('\n')
     s = re.sub(r'<p class="sub">.*?</p>', '<p class="sub">학년을 고르면 그 학년 자료로 바로 들어가요.</p>', s, count=1, flags=re.S)
     if s != old: OUT.write_text(s, encoding='utf-8')

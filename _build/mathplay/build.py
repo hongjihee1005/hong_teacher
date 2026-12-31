@@ -34,7 +34,7 @@ def build(t, bk=None):
     if bk is None: return body + js
     fd = '\n'.join(l for l in (MD / 'dict.css').read_text(encoding='utf-8').splitlines() if l.startswith('.fd-')) if k == 'domino' else ''
     out = OUT / f'{k}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 교실 수학 놀이 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{desc}">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 교실 수학 놀이 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{desc}">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{face("pF", "su-h")}\n{bs("base.css")}\n{fd}\n{rd("room.css")}\n{rd("print.css")}</style></head><body data-v="play">\n<main{" class=wall" if w else ""}>\n{body}\n</main>\n<div id="cpSheet"></div>\n{kit.FOOT}\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True
