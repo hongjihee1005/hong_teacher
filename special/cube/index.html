@@ -474,7 +474,6 @@ html .hj-tdlg .hj-terr{color:#B23A30;font-weight:700;min-height:1.4em;margin:6px
 html .hj-tdlg p.hj-tmail{margin:8px 0 0;font-size:16px;line-height:1.5;color:#2F3747;padding-left:.95em;text-indent:-.95em}html .hj-tdlg .hj-tmail a{color:#2B4A7C;text-decoration:underline;text-underline-offset:2px}
 html .hj-tdlg .hj-trow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 html .hj-tdlg button{font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid #C9C5BB;background:#fff;color:#141A26;cursor:pointer}
-html .hj-tdlg p.hj-tfp{margin:12px 0 0;text-align:right}html .hj-tdlg button.hj-tfind{font-size:12.5px;font-weight:500;padding:2px 0;border:0;background:none;color:#8A92A3;text-decoration:underline;text-underline-offset:2px}html .hj-tdlg button.hj-tfind:hover{color:#2B4A7C}
 html .hj-tdlg button.pri{background:#0F1C33;border-color:#0F1C33;color:#fff}
 @media print{html .hj-fb .hj-tbtn{display:none}}
 /* ───────── 판 안의 항목 (2026-10-27 선생님 피드백: '나열된 느낌·네모 상자'를 덜어 냄) ─────────
@@ -2136,7 +2135,7 @@ a.forEach(function(n){var v=n.nodeValue;if(!/[·\-–\/()]/.test(v)||/^https?:|@
 (function(){/* 위 머리 막대: 펼침 메뉴(학년별 수업·교실 도구) · 좁은 화면 메뉴 · 내리면 그림자 */
 var top=document.querySelector('.hj-top');if(!top)return;
 /* 교사 메뉴(2026-12-02): 켜지 않은 기기에서는 교사용 항목을 지움(칸 수 계산이 맞게), 꼬리말 '선생님' 단추로 비밀번호를 넣어 켬 */
-(function(){var H=document.documentElement,TK='hj-teacher',TH='0852a11a21216be74d8ce359a17cc20179f4bd9d1d72e31926a63ab76174a7cd',FIND='https://script.google.com/macros/s/AKfycbwbCR4HlnjGRCgiw-4QokCxKdwHycQK62KY-ElSnr3uksLg3pe4v4OwedJXejVUtGmG/exec'/* 비밀번호 찾기: 선생님 구글 Apps Script 웹 앱 주소(비면 단추 없음) */,isT=H.classList.contains('hj-t');
+(function(){var H=document.documentElement,TK='hj-teacher',TH='0852a11a21216be74d8ce359a17cc20179f4bd9d1d72e31926a63ab76174a7cd',isT=H.classList.contains('hj-t');
  /* 선생님 도구 안내(2026-12-13 선생님: '교실 도구에 없는데?' → 숨긴 자리에 '선생님 모드에서 보여요' 한 줄) */
  var lost=[];if(!isT)[].forEach.call(document.querySelectorAll('.hj-tonly'),function(e){var p=e.parentNode;if(!p)return;
   if(e.tagName==='A'&&p.matches&&p.matches('.hj-ddm,.hj-ddg,main .grid')){var P=p.matches('.hj-ddg')?p.parentNode:p.closest&&p.closest('.bn-g')?p.closest('.bn'):p;var k=lost.filter(function(x){return x.p===P})[0];if(k)k.n++;else lost.push({p:P,n:1})}
@@ -2158,21 +2157,17 @@ var top=document.querySelector('.hj-top');if(!top)return;
   var d=document.createElement('div');d.className='hj-tdlg';d.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="hj-tdh"><h2 id="hj-tdh">교사 메뉴 켜기</h2>'+
    '<p>비밀번호를 넣으면 <b>이 기기에서만</b> 우리 반 교실·업무 메뉴와 선생님 도구가 보여요. 같이 쓰는 컴퓨터에서는 쓴 뒤 꺼 주세요.</p>'+
    '<input type="password" autocomplete="current-password" aria-label="비밀번호">'+
-   '<p class="hj-tmail">※ 교사 메뉴 비밀번호가 궁금하신 분들은<br><a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로 문의해 주세요.</p>'+
+   '<p class="hj-tmail">※ 선생님 컴퓨터(교사 메뉴) 비밀번호가 궁금하신 선생님은 <b>본인 메일로 로그인한 뒤</b><br><a href="mailto:hongjihee1005@gmail.com?subject=%EC%B4%88%EB%93%B1%EA%B5%90%EC%82%AC%20%ED%99%8D%EC%A7%80%ED%9D%AC%20%EC%84%A0%EC%83%9D%EB%8B%98%20%EB%AA%A8%EB%93%9C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%EB%AC%B8%EC%9D%98">hongjihee1005@gmail.com</a>으로 문의 메일을 보내 주세요.</p>'+
    '<p class="hj-terr" aria-live="polite"></p>'+
    '<div class="hj-trow"><button type="button" class="hj-tx">닫기</button><button type="submit" class="pri">켜기</button></div>'+
-   (FIND&&/(^|[#&])pwfind\b/.test(location.hash)?'<p class="hj-tfp"><button type="button" class="hj-tfind">비밀번호 찾기 (만든 사람 전용)</button></p>':'')+'</form>';
+   '</form>';
   document.body.appendChild(d);var f=d.querySelector('form'),inp=d.querySelector('input'),er=d.querySelector('.hj-terr');
   function close(){d.parentNode&&d.parentNode.removeChild(d);b.focus()}
   d.addEventListener('click',function(e){if(e.target===d)close()});d.querySelector('.hj-tx').onclick=close;
-  var fb=d.querySelector('.hj-tfind');if(fb)fb.onclick=function(){fb.disabled=true;er.textContent='보내는 중…';
-   fetch(FIND,{method:'GET',mode:'no-cors'}).then(function(){er.textContent='선생님 메일함으로 보냈어요. 메일이 안 오면 10분 뒤에 다시 눌러 주세요.'},function(){er.textContent='보내지 못했어요. 인터넷을 확인해 주세요.';fb.disabled=false})};
   d.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close()}});inp.focus();
   f.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;
    if(!(window.crypto&&crypto.subtle)){er.textContent='이 화면에서는 켤 수 없어요(인터넷 주소로 열어 주세요).';return}
-   sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})});
- /* 주소 끝 #pwfind(개인 업무방 링크)면 창을 저절로 엶 — 비밀번호 찾기 단추는 이때만 보임 */
- if(!isT&&FIND&&/(^|[#&])pwfind\b/.test(location.hash))setTimeout(function(){b.click()},300)})();
+   sha(v).then(function(h){if(h===TH){try{localStorage.setItem(TK,'1')}catch(x){}location.reload()}else{er.textContent='비밀번호가 맞지 않아요.';inp.select()}})})});})();
 var dds=[].slice.call(top.querySelectorAll('.hj-ddb')),mb=top.querySelector('.hj-mbtn');
 /* 펼친 메뉴가 화면 밖으로 나가면 안으로 당김(2026-12-17 선생님: '업무 하위 메뉴가 창 밖으로 나온다') */
 function setDD(b,o){b.setAttribute('aria-expanded',o?'true':'false');var m=document.getElementById(b.getAttribute('aria-controls'));m.hidden=!o;m.style.translate='';

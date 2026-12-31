@@ -19,11 +19,9 @@ ROOMS = [
     ('창체 자료 만들기', '만들기, 검토, 올리기', [('편집실 열기', 'https://claude.ai/artifact/3Y5qeKjsKip3TkCZqZzf4m'), ('공개 자료실', '../../project/changche/index.html')]),
     ('내 승진점수', '내 기록으로 계산', [('열기', 'https://claude.ai/artifact/6fdBGvMmETG9j3NM5K7c9F')]),
     ('초등 승진점수 계산기', '경력과 가산점을 직접 넣어 계산', [('열기', 'https://claude.ai/artifact/6yq8TmTGXYn3oRTYxzBnE3')]),
-    # 교사 메뉴 비밀번호를 잊었을 때(2026-12-24): 열면 '교사 메뉴 켜기' 창이 저절로 뜸
-    ('교사 메뉴 비밀번호 찾기', '내 메일함으로 받기', [('찾기', '../../index.html#pwfind')]),
 ]
 q = lambda s: html.escape(s, quote=True)
-nw = lambda u: ' target="_blank" rel="noopener"' if '#pwfind' not in u else ''
+nw = lambda u: ' target="_blank" rel="noopener"'
 work = ''.join(f'<li><a class="m" href="{q(L[0][1])}"{nw(L[0][1])}><b>{q(n)}</b><small>{q(d)}</small></a>' + ''.join(f'<a class="s" href="{q(u)}"{nw(u)} aria-label="{q(n)} {q(t)}">{q(t)}</a>' for t, u in L[1:]) + '</li>' for n, d, L in ROOMS)
 pic = lambda c: 'data:image/webp;base64,' + base64.b64encode((ROOT / '_build/library/cover' / (c + '.webp')).read_bytes()).decode()
 top = ''.join(f'<li><a href="{q(u)}"{nw(u)}><img src="{pic(c)}" alt="" width="480" height="270"><b>{q(n)}</b><small>{q(d)}</small></a></li>' for c, _, n, d, u in LIB.TOP)
