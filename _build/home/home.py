@@ -32,23 +32,27 @@ LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # �
 PICK = {'선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('유튜브 영상', '3D 체험관', '초등역사')}   # 처음 화면(전체)에 보이는 것. 여기 없는 방은 자료가 모두 나옴(교육 프로그램은 2026-12-27 선생님 '홈에서 안 보이니까 찾기 힘들다' — 다시 줄이지 말 것), 줄인 방에는 '더 보기'. 방을 누르면 그 방의 자료가 모두 나옴
 RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '선생님 컴퓨터': 'tools', '온라인 배움터': 'online', '배움터': 'online', '교실 산책': 'today', '쉬는 시간': 'break', '업무': 'work', '오늘의 교실 산책': 'today'}
 SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
+# 이름을 앉힐 자리(2026-12-31 선생님 '글자와 이미지가 어울리는지, 위치나 크기는 적당한지'): 이름판 한가운데가 pts의 기준점보다 아래로 얼마나 내려와 있는지(그림 높이 1500점 가운데 몇 점). 1층·2층·3층·마당 팻말 차례. 글자 크기와 글꼴마다 다른 높낮이는 home.css의 --fs·--fb·--dy
+SEAT = {'a': (6, 6, 6, -3), 'b': (-1.5, -1.5, -1.5, -3), 'c': (7, 1.5, 1.5, -3), 'd': (10, 10, 10, -3), 'e': (6, 6, 6, -3), 'f': (5, 5, 5, -2.5)}
+PCF = [[65.39, 27.77], [71.59, 27.71], [71.56, 32.31], [65.38, 32.37]]   # 한옥은 컴퓨터를 옮겨 놓아서(touch.py의 refit) 잠금 화면 자리도 따로 — 새로 찍어도 그대로
 def places(k):
     """학교 그림에서 방 아홉·운동장·시계의 자리(퍼센트). 원본 art3d/pts/<k>.json은 그림을 찍을 때 함께 나옴"""
     P = json.loads((HERE / f'art3d/pts/{k}.json').read_text(encoding='utf-8')); R = []
+    for i, q in [*enumerate(P['rooms']), (9, P['yl']), (9, P['tl']), (9, P['ol'])]: q['l'][1] += SEAT[k][i // 3] / 15
     def box(pts): xs, ys = zip(*pts); return min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
     def lit(x, y, w, h): return f'left:{x:.2f}%;top:{y:.2f}%;width:{w:.2f}%;height:{h:.2f}%;--bs:{10000 / w:.1f}% {10000 / h:.1f}%;--bp:{x / (100 - w) * 100:.2f}% {y / (100 - h) * 100:.2f}%'
     for q in P['rooms']:
         x, y, w, h = box(q['p'] + q['p2']); cp = ','.join(f'{(a - x) / w * 100:.1f}% {(b - y) / h * 100:.1f}%' for a, b in q['p'])
         R.append([f'{lit(x, y, w, h)};--cp:polygon({cp})', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg'])
     # 선생님 컴퓨터(여덟째 방) 화면의 네 귀: 잠겼을 때 이 자리에 잠금 화면을 덮음(2026-12-27 선생님 요청)
-    q = P['rooms'][8]; x, y, w, h = box(q['p'] + q['p2']); px, py, pw, ph = box(P['pc'])
+    q = P['rooms'][8]; x, y, w, h = box(q['p'] + q['p2']); P['pc'] = PCF if k == 'f' else P['pc']; px, py, pw, ph = box(P['pc'])
     R[8][0] += f';--px:{(px - x) / w * 100:.2f}%;--py:{(py - y) / h * 100:.2f}%;--pw:{pw / w * 100:.2f}%;--ph:{ph / h * 100:.2f}%;--pp:polygon({",".join(f"{(a - px) / pw * 100:.1f}% {(b - py) / ph * 100:.1f}%" for a, b in P["pc"])})'
     a, b = P['yard']; q = P['yl']; w, h = min(b[0], 99.5) - a[0], q['l'][1] + 3.4 - a[1]
     R.append([f'{lit(a[0], a[1], w, h)};--cp:none', f'left:{(q["l"][0] - a[0]) / w * 100:.1f}%;top:{(q["l"][1] - a[1]) / h * 100:.1f}%;--r:{q["rot"]}deg'])
     # 왼쪽 마당 팻말 '오늘의 교실 산책'(2026-12-27 선생님 요청) — 아래 흰 띠 대신 그림 속 팻말과 오른쪽 칸
     for a, b, q in ((*P['tw'], P['tl']), (*P['ow'], P['ol'])):
         x, y = max(a[0], .5), a[1]; w, h = b[0] + .6 - x, b[1] + 7 - y
-        R.append([f'{lit(x, y, w, h)};--cp:none', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg;--bk:.92'])
+        R.append([f'{lit(x, y, w, h)};--cp:none', f'left:{(q["l"][0] - x) / w * 100:.1f}%;top:{(q["l"][1] - y) / h * 100:.1f}%;--r:{q["rot"]}deg'])
     c, r = P['clock']; cr = r[0] - c[0]
     return dict(r=R, c=f'left:{c[0] - cr:.2f}%;top:{c[1] - cr * 16 / 15:.2f}%;width:{cr * 2:.2f}%', z=f'{min(P["hz"], 74)}%')
 # 첫 화면 목록의 줄: 줄 앞에 파란 작은 이름(2026-12-27 선생님이 두 모습 가운데 고름, '나열이 그냥 막 된 것 같다'). 여기 없는 방은 세 칸으로 줄만 맞춤.
