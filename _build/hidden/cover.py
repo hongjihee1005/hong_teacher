@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""숨은 그림 찾기 메뉴 그림: _build/break/cover/room-hidden.webp(720×450)와 hidden-g1~g6.webp(400×300). break/hidden/art 의 그림으로 만듦"""
+"""숨은 그림 찾기 메뉴 그림: _build/break/cover/room-hidden.webp(720×450)와 hidden-g1~g6.webp(800×400, 카드에 꽉 차게 2:1). break/hidden/art 의 그림으로 만듦"""
 import json, pathlib
 from PIL import Image, ImageDraw, ImageFilter
 HERE = pathlib.Path(__file__).resolve().parent; ART = HERE.parents[1] / 'break/hidden/art'; OUT = HERE.parent / 'break/cover'; BG = (191, 224, 232)
@@ -20,4 +20,4 @@ def room():
     S.resize((720, 450), 1).save(OUT / 'room-hidden.webp', quality=84, method=6)
 if __name__ == '__main__':
     room()
-    for g, n in enumerate(('spring_lo', 'beach_lo', 'living_lo', 'field_hi', 'snow_hi', 'farm_hi'), 1): op(n).crop((3, 0, 1453, 1088)).resize((400, 300), 1).save(OUT / f'hidden-g{g}.webp', quality=82, method=6)
+    for g, (n, y) in enumerate((('spring_lo', 270), ('beach_lo', 310), ('living_lo', 185), ('field_hi', 250), ('snow_hi', 230), ('farm_hi', 270)), 1): op(n).crop((3, y, 1453, y + 725)).resize((800, 400), 1).save(OUT / f'hidden-g{g}.webp', quality=80, method=6)

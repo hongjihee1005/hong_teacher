@@ -15,7 +15,7 @@ uri = lambda n: 'data:image/webp;base64,' + base64.b64encode((HERE / 'cover' / f
 GR = [(f'g{n}.html', f'{n}학년') for n in range(1, 7)]
 BD = [('omok.html', '오목'), ('baduk.html', '바둑'), ('connect4.html', '사목'), ('othello.html', '오셀로'), ('janggi.html', '장기')]
 ROOMS = [  # 폴더, 이름, 한 줄, 갈 곳
- ('sudoku', '스도쿠', '줄마다 수를 하나씩', GR), ('maze', '미로찾기', '벽 미로와 조건 미로', GR), ('spot', '틀린 그림 찾기', '두 그림에서 다른 곳', GR), ('hidden', '숨은 그림 찾기', '그림 속에 숨은 물건', GR),
+ ('sudoku', '스도쿠', '줄마다 수를 하나씩', GR), ('maze', '미로찾기', '벽 미로와 조건 미로', GR), ('spot', '틀린 그림 찾기', '두 그림에서 다른 곳', GR), ('hidden', '숨은 그림 찾기', '그림 속 물건', GR),
  ('coloring', '컬러링', '색연필로 칸 채우기', GR), ('origami', '종이접기', '한 단계씩 따라 접기', GR), ('board', '판 놀이', '컴퓨터나 친구와 한 판', BD)]
 SUB = {  # 학년마다 한 줄
  'sudoku': ['4×4 판', '4×4 판, 빈칸 더 많이', '6×6 판', '6×6 판, 빈칸 더 많이', '9×9 판', '9×9 판, 빈칸 더 많이'],
