@@ -54,6 +54,7 @@ CSS = f'''
 {Q}.bs-s{{grid-column:span var(--w);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px 0;align-content:start;border-top:1px solid #C9D0DB;padding-top:9px}}
 {Q}.bs-s h2{{grid-column:1/-1;margin:0;padding:0;border:0;font-size:16px;font-weight:700;line-height:1.3;color:#4A5870}}
 {Q}.bs-s a.no{{opacity:.38}}{Q}.bs-s a.no:is(:hover,:focus-visible){{opacity:1}}
+@media (min-width:1001px){{{Q}.bs{{margin-top:-46px}}}}
 @media (max-width:1000px){{{Q}.bs-m{{grid-template-columns:minmax(0,1fr)}}{Q}.bs-d{{margin-bottom:22px}}{Q}.bs-d>div{{grid-template-columns:1fr 1fr}}}}
 @media (max-width:760px){{{Q}.bs-r{{grid-template-columns:minmax(0,1fr)}}{Q}.bs-s{{grid-column:1;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}{Q}.bs strong{{white-space:normal;font-size:17px}}{Q}.bs-g{{gap:0 16px}}{Q}.bs-g button{{font-size:18px}}}}
 '''
