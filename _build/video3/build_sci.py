@@ -9,6 +9,7 @@
   제목 'N학년 M화 · …' → 과학 원리 돋보기 M화(sNepMM), 'N학년 마인드맵 M · …' → 마인드맵 M(sNmmMM).
 단원마다 「과학 낱말 사전」 한 편(폴더 wNuSU)도 단원 끝에 붙입니다: 채널의 모든 재생목록·최근 영상에서
   제목에 '낱말'·'사전'·'N학년'·단원 이름이 함께 든 영상을 찾고, 없으면 아래 WORD_LINKS(손으로 적은 영상 ID)를 씁니다.
+단원 맨 앞에는 「과학 교과 개념」(제목 '[초N 과학 교과개념] NN 단원 이름', 폴더 cNuSU)을 올라온 단원에만 붙입니다(2026-12-31).
 유튜브에 아직 올리지 않은 편은 '곧 올라와요'(누를 수 없음)로 보이고, 올라오면 매일 아침 유튜브 가져오기 뒤에 저절로 열립니다.
 메뉴 HTML을 직접 고치지 마세요. 영상 목록은 아래 EPISODES3·EPISODES4(만드는 곳: 비공개 저장소 hong_video_science의 _build/scivideo/episodes.py).
 """
@@ -17,6 +18,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import build as B   # 수학 영상 메뉴의 CSS·JS·주소 꼴
+import ch as CH
 
 CHANNEL = 'https://www.youtube.com/@hongjihee1005'
 UNITS3 = [('1-1', '힘과 우리 생활'), ('1-2', '동물의 생활'), ('1-3', '식물의 생활'), ('1-4', '생물의 한살이'),
@@ -158,7 +160,7 @@ def auto_links(g, d):
 
 def word_links(g, units, d):
     """과학 낱말 사전: 단원마다 한 편(폴더 wNuSU). 채널 자료에서 찾고, 없으면 WORD_LINKS."""
-    vids = [v for p in d.get('playlists', []) for v in p.get('videos', [])] + list(d.get('recent', []))
+    vids = CH.videos(d)
     out = {}
     for u, name in units:
         key = f'w{g}u{u[0]}{u[2]}'
@@ -168,6 +170,20 @@ def word_links(g, units, d):
                 out[key] = 'https://youtu.be/' + v['id']; break
         if key not in out and key in WORD_LINKS:
             out[key] = 'https://youtu.be/' + WORD_LINKS[key]
+    return out
+
+
+def concept_links(g, units, d):
+    """과학 교과 개념: 단원마다 한 편(폴더 cNuSU). 올라온 단원만."""
+    out = {}
+    for v in CH.videos(d):
+        t = re.sub(r'\s+', '', v.get('title', '')); m = re.match(rf'\[초{g}과학교과개념\]0*\d+[.]?(.+)$', t)
+        for u, name in units:
+            if m and re.sub(r'\s+', '', name) == m[1]: out.setdefault(f'c{g}u{u[0]}{u[2]}', CH.url(v))
+    for v in CH.videos(d):
+        if re.match(rf'\[초{g}과학교과개념\]', re.sub(r'\s+', '', v.get('title', ''))) and CH.url(v) not in out.values() \
+           and not any(re.sub(r'\s+', '', n) in re.sub(r'\s+', '', v['title']) for _, n in units):
+            print(f"[알림] 단원 이름과 맞지 않는 과학 교과 개념: {v['title']}")
     return out
 
 
@@ -216,14 +232,14 @@ CSS_MORE = ('<style id="vx-sci-css">.vx-wait{opacity:.55}.vx-wait .vx-tt small{f
             '.vx-units button.vx-none{opacity:.6}</style>')
 
 
-def build(g, units, episodes, links, pl, words):
+def build(g, units, episodes, links, pl, words, concepts):
     out = ROOT / f'grade{g}/science/videos/index.html'
-    up = sum(1 for e in episodes if e[1] in links) + len(words)
+    up = sum(1 for e in episodes if e[1] in links) + len(words) + len(concepts)
     b = ['<nav class="crumb"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a> '
          f'<a class="back" href="../../index.html">{g}학년</a> <a class="back" href="../index.html">과학</a></nav>',
          f'<h1>🎬 {g}학년 과학 영상</h1>',
          (f'<p class="sub">과학 원리를 움직이는 그림으로 설명하는 「과학 원리 돋보기」, 단원을 한눈에 정리하는 「과학 마인드맵」, '
-          f'단원의 중요한 낱말을 짚어 주는 「과학 낱말 사전」이에요. '
+          f'단원의 중요한 낱말을 짚어 주는 「과학 낱말 사전」' + (', 단원의 핵심을 2분 안팎으로 묶은 「교과 개념」' if concepts else '') + '이에요. '
           f'단원을 고르면 차시 차례로 나와요. 지금 {up}편을 볼 수 있고, 나머지는 유튜브에 올라오는 대로 열려요.</p>' if episodes else
           f'<p class="sub">단원의 중요한 낱말을 그림으로 짚어 주는 「과학 낱말 사전」이에요. '
           f'지금 {up}편을 볼 수 있고, 나머지 단원은 유튜브에 올라오는 대로 열려요.</p>'),
@@ -234,14 +250,14 @@ def build(g, units, episodes, links, pl, words):
     ub, secs = [], []
     for u, name in units:
         eps = [e for e in episodes if e[0][2:5] == u]
-        wk = f'w{g}u{u[0]}{u[2]}'
-        n_up = sum(1 for e in eps if e[1] in links) + (wk in words)
-        n_all = len(eps) + 1
+        wk = f'w{g}u{u[0]}{u[2]}'; ck = 'c' + wk[1:]
+        n_up = sum(1 for e in eps if e[1] in links) + (wk in words) + (ck in concepts)
+        n_all = len(eps) + 1 + (ck in concepts)
         cnt = f'{n_up}편' if n_up == n_all else f'{n_up}/{n_all}편'
         none = '' if n_up else ' class="vx-none"'
         ub.append(f'<button type="button" data-u="{u}"{none}><i>{u[2]}</i>{html.escape(name)} <small>{cnt}</small></button>')
         secs.append(f'<section class="vx-unit" data-u="{u}"><h3 class="vx-uh">{u[0]}학기 {u[2]}단원 · {html.escape(name)} <small>{cnt}</small></h3>'
-                    '<ol class="vx-eps">' + ''.join(ep_html(e, links) for e in eps) + word_html(wk, name, words) + '</ol></section>')
+                    '<ol class="vx-eps">' + (row(ck, concepts[ck], '개념', '단원', name, '과학 교과 개념') if ck in concepts else '') + ''.join(ep_html(e, links) for e in eps) + word_html(wk, name, words) + '</ol></section>')
     b.append('<div class="vx-units" aria-label="단원">' + ''.join(ub) + '</div>')
     b.append('<div class="vx-list">' + ''.join(secs) + '</div>')
     head = ((HERE / 'head.html').read_text(encoding='utf-8')
@@ -255,7 +271,7 @@ def build(g, units, episodes, links, pl, words):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(head + '\n'.join(b) + '\n' + foot, encoding='utf-8')
     subprocess.run([sys.executable, str(ROOT / '_build/theme/apply_theme.py'), str(out)], check=True)
-    print(f'{out.relative_to(ROOT)}: {len(episodes) + len(units)}편 중 영상 주소 {up}편')
+    print(f'{out.relative_to(ROOT)}: {len(episodes) + len(units) + len(concepts)}편 중 영상 주소 {up}편')
     # 과학방 카드의 편 수도 맞춤(볼 수 있는 편 수)
     room = ROOT / f'grade{g}/science/index.html'
     r = room.read_text(encoding='utf-8')
@@ -273,6 +289,6 @@ if __name__ == '__main__':
         links = {**links, **{k: v for k, v in LINKS.items() if k[1] == str(g)}}
         words = word_links(g, units, d)
         if not check(g, units, episodes, links, words): sys.exit(1)
-        jobs.append((g, units, episodes, links, pl, words))
+        jobs.append((g, units, episodes, links, pl, words, concept_links(g, units, d)))
     if sys.argv[1:] != ['check']:
         for j in jobs: build(*j)

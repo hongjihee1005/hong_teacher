@@ -407,7 +407,7 @@ def chrome(s, rel):
 # — 새 사용법 영상을 올리면 제목 낱말이 맞는 묶음에 저절로 들어감(유튜브 가져오기 Actions 뒤 apply_theme)
 VIDS = [
     ('학년별 수업', ['자료실둘러보기', '수업 자료로 수업하기', '탐구 실험관']),
-    ('기초 학습', ['일일학습', '받아쓰기', '기초연산']),
+    ('기초 학습', ['일일학습', '받아쓰기', '기초연산', '차근차근']),   # 차근차근 분수·곱셈·나눗셈 사용법(2026-12-31)
     ('교육 프로그램', ['창의수학게임', '방탈출', '교과수학게임']),
     ('선생님 컴퓨터', ['우리반교실', '서명받기', '화면도구']),
     ('업무', ['반편성', '업무일정', '감염병코드판별기']),
@@ -419,7 +419,7 @@ def vids(s, rel):
     try: d = json.loads((ROOT / '_build/youtube/channel.json').read_text(encoding='utf-8'))
     except Exception: return s
     seen, allv = set(), []
-    for v in [x for pl in d.get('playlists', []) for x in pl.get('videos', [])] + d.get('recent', []):
+    for v in [x for pl in d.get('playlists', []) for x in pl.get('videos', [])] + d.get('others', []) + d.get('recent', []):
         t = v.get('title', '')
         if not t.startswith('[초등교사 홍지희]'): continue
         k = re.sub(r'\s+', '', t)

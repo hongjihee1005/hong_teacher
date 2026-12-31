@@ -5,7 +5,7 @@
     python3 _build/video3/build_frac.py          # 만들고 메뉴 디자인(apply_theme)까지
     python3 _build/video3/build_frac.py check    # 점검만
 
-영상은 유튜브 재생목록 「초등학교 분수 개념 익히기」 27편(자연수 이야기 3 · 분수 준비 11 · 분수 특별편 13)이고,
+영상은 유튜브 재생목록 「초등학교 분수 개념 익히기」 28편(자연수 이야기 3 · 분수 준비 11 · 분수 특별편 14)이고,
 제목 '분수준비 05화 …'처럼 묶음 이름 + 화 번호로 _build/youtube/channel.json에서 주소를 저절로 찾습니다.
 모양·기능(묶음 고르기, 이어서 보기, 본 영상 표시)은 수학·과학 영상 메뉴(build.py·build_sci.py)와 같습니다.
 아직 올리지 않은 편은 '곧 올라와요'. 새 편을 만들면 EPISODES에 한 줄 더하세요.
@@ -17,6 +17,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import build as B          # 수학 영상 메뉴의 CSS·JS·주소 꼴
 import build_sci as S      # 줄 모양(row)·CSS_MORE
+import ch as CH
 
 # (코드, 묶음 이름, 유튜브 제목 앞 낱말, 짧은 설명) — 코드는 메뉴 JS가 '첫 글자 = 학기'로 읽으므로 모두 1로 둠
 UNITS = [('1-1', '자연수 이야기', '자연수이야기', '수를 세는 데서 시작해요'),
@@ -32,7 +33,8 @@ T = {
             '칸 크기가 다르면 어떻게 할까', '분수만큼 색칠하기', '여러 개 중의 부분도 분수로', '몇 개가 모이면 1이 될까',
             '진분수: 1보다 작은 분수', '가분수: 1과 같거나 큰 분수', '대분수: 자연수와 진분수를 함께',
             '가분수 ↔ 대분수 바꾸기 한눈에 정리', '분수 이야기 ① 분수는 어디에서 왔을까',
-            '분수 이야기 ② 분수를 쓰는 모양은 어떻게 바뀌었을까'],
+            '분수 이야기 ② 분수를 쓰는 모양은 어떻게 바뀌었을까',
+            '분수 이야기 ③ 진분수·가분수·대분수 이름에 담긴 뜻'],
 }
 # (묶음 코드, 화 번호 두 자리, 폴더(기록 키), 화면 제목)
 EPISODES = [(u, f'{i:02d}', f'f3{u[2]}{i:02d}', t) for u in ('1-1', '1-2', '1-3') for i, t in enumerate(T[u], 1)]
@@ -46,7 +48,7 @@ def channel():
 
 def auto_links(d):
     pls = [p for p in d.get('playlists', []) if '분수' in p['title'] and '개념' in p['title']]
-    vids = [v for p in d.get('playlists', []) for v in p.get('videos', [])] + list(d.get('recent', []))
+    vids = CH.videos(d)
     found = {}
     for v in vids:
         m = re.match(r'\s*(자연수이야기|분수준비|분수특별편)\s*(\d+)\s*화', v.get('title', ''))

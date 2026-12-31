@@ -13,6 +13,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import importlib
+import ch as CH, concept as CC   # 채널 자료 읽기 · 3~6학년 '개념 차근차근' 칸(2026-12-31)
 GRADES = {1: 'videos1', 2: 'videos2', 3: 'videos', 4: 'videos4', 5: 'videos5', 6: 'videos6'}   # 1·2학년은 '개념 차근차근'에서 고른 영상(2026-11-29)
 V = None; G = 3
 OUT = None
@@ -40,10 +41,10 @@ def check():
 def ep_html(e):
     n, code, ch, title = e
     lab = getattr(V, 'CH_LABEL', '차시')
-    if getattr(V, 'ONLY_UPLOADED', False) and code not in V.LINKS:
+    if code not in V.LINKS:   # 2026-12-31: 채널에 없는 편은 빈 검색 화면으로 보내지 않고 '곧 올라와요'
         return (f'<li><span class="vx-ep vx-wait"><span class="vx-no">{html.escape(ch)}<small>{lab}</small></span>'
                 f'<span class="vx-tt"><b>{html.escape(title)}</b><small>곧 올라와요</small></span></span></li>')
-    u = V.LINKS.get(code) or V.CHANNEL + '/search?query=' + urllib.parse.quote(title)
+    u = V.LINKS[code]
     sub = '개념 차근차근 · 유튜브에서 보기' if lab == '화' else f'{n}화 · 유튜브에서 보기'
     return (f'<li><a class="vx-ep" data-c="{html.escape(code)}" href="{html.escape(u)}" target="_blank" rel="noopener">'
             f'<span class="vx-no">{html.escape(ch)}<small>{lab}</small></span>'
@@ -167,18 +168,32 @@ JS = r"""<script>(function(){var H=document.documentElement,K='__KEY__',S={};try
  mark();pick(u0,false);cont();
 })();</script>"""
 
+def concept_rows(ns, ids):
+    out = ''
+    for n in ns:
+        no = f'<span class="vx-no">{n}<small>화</small></span>'
+        if n not in ids:
+            out += f'<li><span class="vx-ep vx-wait">{no}<span class="vx-tt"><b>{html.escape(CC.title(n))}</b><small>곧 올라와요</small></span></span></li>'; continue
+        out += (f'<li><a class="vx-ep" data-c="cc{n}" href="https://youtu.be/{ids[n]}" target="_blank" rel="noopener">{no}'
+                f'<span class="vx-tt"><b>{html.escape(CC.title(n))}</b><small>개념 차근차근 · 유튜브에서 보기</small></span>'
+                '<span class="vx-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>'
+                '<i class="vx-seen" title="본 영상">본 영상</i></a></li>')
+    return out
+
 def build():
     total = len(V.EPISODES); up = sum(1 for e in V.EPISODES if e[1] in V.LINKS)
+    ids = CC.find(CH.videos(CH.data())) if G in CC.C else {}
+    nc = len({n for _, ns in CC.C.get(G, []) for n in ns if n in ids})
     b = ['<nav class="crumb"><a class="back" href="../../../index.html">🏠 초등교사 홍지희</a> '
          f'<a class="back" href="../../index.html">{G}학년</a> <a class="back" href="../index.html">수학</a></nav>',
          '<h1>🎬 수학 원리 돋보기</h1>',
          (f'<p class="sub">초1~초6 수학 개념을 차근차근 설명하는 \'개념 차근차근\' 영상 가운데 {G}학년에 맞는 {total}편이에요(편마다 {getattr(V, "MINUTES", "2~3")}분, 지금 볼 수 있는 영상 {up}편). '
           f'학기와 영역을 고르면 나와요. 아직 올라오지 않은 영상은 올라오는 대로 저절로 열려요.</p>' if getattr(V, 'SERIES', '') == 'concept' else
           f'<p class="sub">{G}학년 수학 개념·계산 원리를 그림으로 설명하는 영상 {total}편(편마다 {getattr(V, "MINUTES", "2~3")}분)이에요. '
-          f'단원을 고르면 차시 차례로 나와요.</p>'),
+          + (f'지금 {up}편을 볼 수 있고, 나머지는 유튜브에 올라오는 대로 열려요. ' if up < total else '') + f'단원을 고르면 차시 차례로 나와요. ' + (f'「개념 차근차근」에는 {G}학년에서 배우는 개념을 하나씩 짚어 주는 영상 {nc}편이 따로 있어요.' if nc else '') + '</p>'),
          '<div class="vx-cont" id="vxCont" aria-label="이어서 보기"></div>',
          '<div class="vx-top"><div class="vx-seg" role="tablist" aria-label="학기">'
-         '<button type="button" role="tab" data-sem="1">1학기</button><button type="button" role="tab" data-sem="2">2학기</button></div>'
+         '<button type="button" role="tab" data-sem="1">1학기</button><button type="button" role="tab" data-sem="2">2학기</button>' + ('<button type="button" role="tab" data-sem="c">개념 차근차근</button>' if nc else '') + '</div>'
          + (f'<a class="vx-pl" href="{html.escape(V.PLAYLIST)}" target="_blank" rel="noopener">재생목록 전체 보기 ↗</a>' if V.PLAYLIST else '') + '</div>']
     ub, secs = [], []
     for sem in ('1', '2'):
@@ -187,10 +202,16 @@ def build():
             eps = [e for e in V.EPISODES if unit(e[1]) == u]
             eps.sort(key=lambda e: int(re.split(r'\D', e[2])[0]))
             if not eps: continue
-            cc = getattr(V, 'SERIES', '') == 'concept'
-            ub.append(f'<button type="button" data-u="{u}">' + ('' if cc else f'<i>{u[2]}</i>') + f'{html.escape(name)} <small>{len(eps)}편</small></button>')
-            secs.append(f'<section class="vx-unit" data-u="{u}"><h3 class="vx-uh">{sem}학기 ' + ('' if cc else f'{u[2]}단원 ') + f'· {html.escape(name)} <small>{len(eps)}편</small></h3>'
+            cc = getattr(V, 'SERIES', '') == 'concept'; n_up = sum(1 for e in eps if e[1] in V.LINKS); cnt = f'{n_up}편' if n_up == len(eps) else f'{n_up}/{len(eps)}편'
+            ub.append(f'<button type="button" data-u="{u}">' + ('' if cc else f'<i>{u[2]}</i>') + f'{html.escape(name)} <small>{cnt}</small></button>')
+            secs.append(f'<section class="vx-unit" data-u="{u}"><h3 class="vx-uh">{sem}학기 ' + ('' if cc else f'{u[2]}단원 ') + f'· {html.escape(name)} <small>{cnt}</small></h3>'
                         f'<ol class="vx-eps">' + ''.join(ep_html(e) for e in eps) + '</ol></section>')
+    for i, (name, ns) in enumerate(CC.C.get(G, []) if nc else [], 1):
+        k = sum(1 for n in ns if n in ids); cnt = f'{k}편' if k == len(ns) else f'{k}/{len(ns)}편'
+        if not k: continue
+        ub.append(f'<button type="button" data-u="c-{i}"><i>{i}</i>{html.escape(name)} <small>{cnt}</small></button>')
+        secs.append(f'<section class="vx-unit" data-u="c-{i}"><h3 class="vx-uh">개념 차근차근 · {html.escape(name)} <small>{cnt}</small></h3>'
+                    f'<ol class="vx-eps">{concept_rows(ns, ids)}</ol></section>')
     b.append('<div class="vx-units" aria-label="단원">' + ''.join(ub) + '</div>')
     b.append('<div class="vx-list">' + ''.join(secs) + '</div>')
     head = (HERE / 'head.html').read_text(encoding='utf-8').replace('{TITLE}', f'수학 원리 돋보기 · {G}학년 수학 · 초등교사 홍지희').replace('</head>', CSS + CSS_FLAT + '</head>', 1)
@@ -198,7 +219,14 @@ def build():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(head + '\n'.join(b) + '\n' + foot, encoding='utf-8')
     subprocess.run([sys.executable, str(ROOT / '_build/theme/apply_theme.py'), str(OUT)], check=True)
-    print(f'{OUT.relative_to(ROOT)}: {total}편 (영상 주소 {up}편, 나머지는 채널 검색)')
+    print(f'{OUT.relative_to(ROOT)}: {total}편 (영상 주소 {up}편)' + (f' + 개념 차근차근 {nc}편' if nc else ''))
+    # 수학방 카드의 편 수도 맞춤(볼 수 있는 편 수, 2026-12-31)
+    room = ROOT / f'grade{G}/math/index.html'
+    r = room.read_text(encoding='utf-8')
+    r2 = re.sub(r'(href="videos/index\.html">(?:(?!</a>).)*?<span class="cnt-b">)\d+편', rf'\g<1>{up + nc}편', r, count=1, flags=re.S)
+    if r2 != r:
+        room.write_text(r2, encoding='utf-8')
+        subprocess.run([sys.executable, str(ROOT / '_build/theme/apply_theme.py'), str(room)], check=True)
 
 def auto_links(g):
     """channel.json의 그 학년 수학 재생목록에서 화 번호 → 영상 주소"""
@@ -209,14 +237,20 @@ def auto_links(g):
     concept = getattr(V, 'SERIES', '') == 'concept'
     pl = [p for p in d.get('playlists', []) if ('차근차근' in p['title'] if concept else f'{g}학년' in p['title'] and '수학' in p['title'])]
     if not pl: return {}, None
+    flat = lambda t: re.sub(r'\W', '', t)
     byn = {}
-    for v in pl[0]['videos']:
-        m = re.match(r'개념\s*차근차근\s*0*(\d+)화\s*(.*)' if concept else rf'(?:{g}학년\s*)?0*(\d+)화\s*(.*)', v['title'])
-        if m: byn.setdefault(int(m.group(1)), (v['id'], m.group(2)))
+    for v in pl[0]['videos'] + CH.videos(d):
+        mine = v in pl[0]['videos']
+        m = re.match(r'개념\s*차근차근\s*0*(\d+)화\s*(.*)' if concept else rf'({g}학년\s*)?0*(\d+)화\s*(.*)', v['title'])
+        if not m: continue
+        n, t = (m[1], m[2]) if concept else (m[2], m[3])
+        # 재생목록에 넣지 않은 영상은 제목에 학년이 있거나 제목이 온통 같을 때만(2026-12-31)
+        byn.setdefault(int(n), []).append((v['id'], t, mine or concept or bool(m[1])))
     links = {}
     for e in V.EPISODES:
-        if e[0] in byn and re.sub(r'\W', '', e[3])[:4] == re.sub(r'\W', '', byn[e[0]][1])[:4]:
-            links[e[1]] = 'https://youtu.be/' + byn[e[0]][0]
+        for vid, t, sure in byn.get(e[0], []):
+            if (flat(e[3])[:4] == flat(t)[:4]) if sure else flat(e[3]) == flat(t):
+                links[e[1]] = 'https://youtu.be/' + vid; break
     return links, 'https://www.youtube.com/playlist?list=' + pl[0]['id']
 
 def use(g):
