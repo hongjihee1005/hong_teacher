@@ -94,7 +94,7 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <div class="pv-hd"><input class="lt-in" id="pvQ" type="search" placeholder="자료 찾기" aria-label="자료 찾기"><button type="button" id="pvO">닫고 잠그기</button></div>
 <section id="pWork" role="tabpanel" aria-labelledby="tWork"><ul class="pv-w">{work}</ul>
 <details class="pv-c"><summary>비밀번호 바꾸기</summary><form id="pcF" autocomplete="off">
-<div class="pv-k" role="radiogroup" aria-label="바꿀 비밀번호"><label><input type="radio" name="pcK" value="private" checked>개인 방(이 방)</label><label><input type="radio" name="pcK" value="teacher">교사 메뉴 (메인 선생님 컴퓨터)</label></div>
+<div class="pv-k" role="radiogroup" aria-label="바꿀 비밀번호"><label><input type="radio" name="pcK" value="private" checked>개인방 (홍지희 자료 모음 방)</label><label><input type="radio" name="pcK" value="teacher">교사 메뉴 (메인 선생님 컴퓨터)</label></div>
 <p>새 비밀번호는 이 화면 밖으로 나가지 않아요. 여덟 글자 이상으로, 생일이나 전화번호는 피해 주세요.</p>
 <input class="lt-in" type="password" id="pcA" autocomplete="new-password" aria-label="새 비밀번호" placeholder="새 비밀번호"><input class="lt-in" type="password" id="pcB" autocomplete="new-password" aria-label="새 비밀번호 한 번 더" placeholder="한 번 더">
 <p class="pv-err" id="pcE" role="alert"></p><button type="submit" class="lt-btn go">바꿀 코드 만들기</button>
