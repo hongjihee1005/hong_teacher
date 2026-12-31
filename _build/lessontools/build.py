@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """교실 도구 › 화면 캡처 · 부분 확대 · 띄워 두기 (2026-12-15 선생님 요청)
 
-    python3 _build/lessontools/build.py      # lesson-tools/capture.html · zoom.html · pin.html · postit.html(포스트잇 보드, 따로 앱)
+    python3 _build/lessontools/build.py      # lesson-tools/capture.html · zoom.html · pin.html · postit.html(포스트잇 보드, 따로 앱) · spot.html(화면 스팟, 따로 앱)
 
 세 쪽은 같은 앱(ls.js)이고 끌어서 고른 뒤 먼저 하는 일만 다름(data-mode).
 화면 연결은 getDisplayMedia, 띄워 두기는 Document Picture-in-Picture(크롬·엣지 116+, 다른 프로그램 위에도 떠 있음) →
@@ -44,8 +44,8 @@ def vid(key):
 
 def other(key):   # 쪽 위 밑줄 탭 — 세 쪽 + 포스트잇 보드(POSTIT, 아래)
     out = []
-    for k, P in list(PAGES.items()) + [('postit', POSTIT)]:
-        t = {'화면 캡처': '캡처', '부분 확대': '확대', '화면 띄워 두기': '띄워 두기', '포스트잇 보드': '포스트잇'}[P['title']]
+    for k, P in list(PAGES.items()) + [('spot', SPOT), ('postit', POSTIT)]:
+        t = {'화면 캡처': '캡처', '부분 확대': '확대', '화면 띄워 두기': '띄워 두기', '포스트잇 보드': '포스트잇', '화면 스팟': '스팟'}[P['title']]
         out.append(f'<b aria-current="page">{t}</b>' if k == key else f'<a href="{k}.html">{t}</a>')
     return ''.join(out)
 
@@ -83,6 +83,20 @@ def build_postit():
     s = s.replace('{APP}', rd(HERE / 'postit.js'))
     return write(ROOT / 'lesson-tools' / 'postit.html', s)
 
+# 화면 스팟(2026-12-31 선생님 요청) — 원본 spot.html(틀)·spot_core.js(스팟과 조절 줄, 즐겨찾기 단추에도 그대로 들어감)·spot.js(그림·PDF·화면 연결)·spot.css
+SPOT = dict(title='화면 스팟', intro='보여 주고 싶은 곳에 색 동그라미를 비추거나, 그곳만 남기고 둘레를 어둡게 해요.',
+    foot='보여 줄 곳에 스팟을 비추는 교실 도구입니다.', sample='media/spot-sample.webp')
+
+def build_spot():
+    P = SPOT
+    rep = {'{TITLE}': P['title'], '{INTRO}': P['intro'], '{OTHER}': other('spot'), '{SAMPLE}': P['sample'],
+           '{CSS}': rd(ROOT / '_build' / 'linktools' / 'page.css') + '\n' + rd(HERE / 'ls.css') + '\n' + rd(HERE / 'spot.css'),
+           '{HEADSNIP}': rd(OG / 'head_snip.html'),
+           '{FOOT}': rd(OG / 'foot.html').replace('쉬는 시간에 친구와 함께 즐기는 종이접기 자료입니다.', P['foot']) + rd(OG / 'home.html').replace('{HOME}', '../index.html')}
+    s = rd(HERE / 'spot.html')
+    for k, v in rep.items(): s = s.replace(k, v)
+    return write(ROOT / 'lesson-tools' / 'spot.html', s.replace('{APP}', rd(HERE / 'spot_core.js') + '\n' + rd(HERE / 'spot.js')))
+
 def write(out, s):
     out.parent.mkdir(parents=True, exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''
@@ -91,4 +105,4 @@ def write(out, s):
     out.write_text(s, encoding='utf-8'); return True
 
 if __name__ == '__main__':
-    print(f'교실 도구 {sum(build(k) for k in PAGES) + build_postit()}쪽 다시 만듦')
+    print(f'교실 도구 {sum(build(k) for k in PAGES) + build_postit() + build_spot()}쪽 다시 만듦')

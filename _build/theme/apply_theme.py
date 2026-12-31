@@ -293,7 +293,7 @@ HERO_ON = re.compile(r'(<main[^>]*>)(\s*)((?:<nav class="crumb".*?</nav>\s*)?<h1
 # 주 메뉴(2026-10-27 선생님 요청으로 묶고 이름 지음): 학년별 수업 · 기초 학습 · 교육 프로그램 · 교실 도구 · 쉬는 시간
 GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
 # 교실 도구 펼침은 묶음으로(2026-12-24 선생님: '교실 도구 메뉴도 정리') — (이름, None)은 묶음 제목
-TOOLS = [('수업 화면', None), ('화면 캡처', 'lesson-tools/capture.html'), ('부분 확대', 'lesson-tools/zoom.html'), ('화면 띄워 두기', 'lesson-tools/pin.html'), ('포스트잇 보드', 'lesson-tools/postit.html'),
+TOOLS = [('수업 화면', None), ('화면 캡처', 'lesson-tools/capture.html'), ('부분 확대', 'lesson-tools/zoom.html'), ('화면 띄워 두기', 'lesson-tools/pin.html'), ('화면 스팟', 'lesson-tools/spot.html'), ('포스트잇 보드', 'lesson-tools/postit.html'),
          ('문서·링크', None), ('PDF 자르기·합치기', 'pdf/index.html'), ('서명 받기', 'sign/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'),
          ('만들기·인쇄', None), ('이름표·라벨 인쇄', 'label/index.html'), ('상장·수료증 만들기', 'cert/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'),
          ('그 밖에', None), ('교실 도구 전체 보기', 'tools/index.html')]

@@ -73,12 +73,12 @@ def tools(s):
         b += f'<section{"" if on else " class=tk-t"}>' + (f'<img src="../{f}" width="600" height="440" alt="">' if (ROOT / f).exists() else '') + f'<h3>{t}</h3><ul>{li}</ul></section>'
     k = s.count('hj-tonly card')
     return page('../', '#2B4A7C', head('선생님 컴퓨터', '', '') + f'<div class="tk">{b}</div><p class="tk-m">잠겨 있어요. 선생님만 여는 컴퓨터예요. <button type="button" onclick="document.querySelector(\'.hj-tbtn\').click()">선생님 모드 켜기</button></p>')
-LT = [('capture.html', 'cap'), ('zoom.html', 'zoom'), ('pin.html', 'pin'), ('postit.html', 'post')]
+LT = [('capture.html', 'cap'), ('zoom.html', 'zoom'), ('pin.html', 'pin'), ('spot.html', 'spot'), ('postit.html', 'post')]
 def screen(s):
-    """화면 도구 넷 : 이름은 이 쪽의 카드에서, 쓰임은 교실 도구 메뉴의 카드에서"""
+    """화면 도구 : 이름은 이 쪽의 카드에서, 쓰임은 교실 도구 메뉴의 카드에서"""
     C = cards(s); D = {u.split('/')[-1]: v[1] for u, v in cards((ROOT / 'tools/index.html').read_text(encoding='utf-8')).items() if 'lesson-tools/' in u}
     li = ''.join(f'<li><a class="pg-a" href="{u}"><img src="../img/home/t-{k}.webp" width="600" height="440" alt=""><b>{C[u][0]}</b><small>{D.get(u, "")}</small></a></li>' for u, k in LT if u in C)
-    return page('../', '#2B4A7C', head('화면 도구', '선생님 컴퓨터', '../tools/index.html', '<p class="sj-vd"></p>') + f'<div class="pg"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
+    return page('../', '#2B4A7C', head('화면 도구', '선생님 컴퓨터', '../tools/index.html', '<p class="sj-vd"></p>') + f'<style>@media(min-width:1100px){{.pg-5 ul{{grid-template-columns:repeat(5,minmax(0,1fr))!important}}}}</style><div class="pg pg-5"><section class="pg-r"><h3>교과서 뷰어, PPT, 동영상 등 어떤 화면에도 쓸 수 있어요</h3><ul>{li}</ul></section></div>',
                 "<script>document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('.hj-hero .hj-vid');if(v)document.querySelector('.sj-vd').append(v)})</script>")
 CR = [('1학기', [('m3', 'bagcard'), ('m4', 'sprout'), ('m5', 'carnation'), ('m6', 'mobile'), ('m7', 'melon')]), ('2학기', [('m9', 'applebasket'), ('m10', 'mooncard'), ('m11', 'hedgehog'), ('m12', 'ornament'), ('m1', 'bokpouch')])]
 def craft(s):
