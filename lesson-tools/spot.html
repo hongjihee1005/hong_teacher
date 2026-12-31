@@ -291,6 +291,9 @@ html:not(#q1):not(#q2):not(#q3) body main .pb-hold{height:clamp(420px,calc(100vh
 
 /* 화면 스팟 쪽(2026-12-31) — 클래스 앞글자 sp- */
 #spCtl{margin:4px 0 30px}
+.sp-app{margin:6px 0 26px;padding:0 0 20px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.sp-app h2{font-size:19px!important;margin:0 0 6px!important}.sp-app p{font-size:16px;line-height:1.65;margin:0 0 12px}
+.sp-dl.sp-dl{display:block;box-sizing:border-box;padding:13px 16px;border-radius:9px;background:#4A3F8F!important;color:#fff!important;font-size:17px;font-weight:700;text-align:center;text-decoration:none}.sp-dl:hover{background:#3B3277!important}.sp-dl:focus-visible{outline:3px solid #5B9BFF;outline-offset:2px}
+.sp-app small{display:block;margin:7px 0 10px;font-size:14px;line-height:1.5}.sp-app summary{cursor:pointer;font-size:16px;font-weight:700}.sp-app ol{margin:8px 0;padding-left:1.3em;font-size:16px;line-height:1.7}.sp-app li{margin:5px 0}
 .sp-stage{position:relative;overflow:hidden;background:#fff;border-radius:6px;aspect-ratio:16/10;box-shadow:0 22px 44px rgba(20,30,60,.2);touch-action:none;user-select:none;-webkit-user-select:none}
 .wb-r>div:has(>.sp-stage){position:sticky;top:clamp(20px,2.2vw,44px)}
 .sp-view{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
@@ -2993,8 +2996,18 @@ html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#w1):not(#w2):n
 <div class="wb" style="--d:#E9E6F4"><div class="wb-l">
 <header class="wk-h"><img src="../img/home/t-spot.webp" width="600" height="440" alt=""><div><h1>화면 스팟</h1><p class="sub">보여 주고 싶은 곳에 색 동그라미를 비추거나, 그곳만 남기고 둘레를 어둡게 해요.</p></div></header>
 <nav class="ls-other" aria-label="다른 교실 도구"><a href="capture.html">캡처</a><a href="zoom.html">확대</a><a href="pin.html">띄워 두기</a><b aria-current="page">스팟</b><a href="postit.html">포스트잇</a></nav>
+<section class="sp-app"><h2>어느 화면에서나 쓰는 프로그램</h2>
+<p>윈도우 컴퓨터에서는 프로그램으로 쓰는 것이 가장 편해요. PPT, 교과서 뷰어, 동영상 위에서 마우스를 바로 따라다녀요.</p>
+<a class="sp-dl" href="media/ScreenSpot.exe" download="ScreenSpot.exe">프로그램 내려받기</a><small>윈도우 10, 11 (64비트), 설치 없음</small>
+<details><summary>쓰는 방법</summary><ol>
+<li>내려받은 ScreenSpot.exe를 두 번 눌러요.</li>
+<li>'Windows의 PC 보호'가 나오면 <b>추가 정보</b>를 누르고 <b>실행</b>을 눌러요. 서명을 사지 않은 프로그램이라 나오는 안내예요.</li>
+<li>조절 창에서 모습과 색, 크기를 골라요. 창은 작업 표시줄로 내려도 스팟은 계속 따라다녀요.</li>
+<li>Ctrl+Alt를 누른 채 1은 켜고 끄기, 2는 모습 바꾸기, 3은 멈추기, 4는 작게, 5는 크게예요.</li>
+<li>조절 창을 닫으면 프로그램이 끝나요.</li></ol>
+<p>화면을 찍거나 어디로 보내는 기능은 없어요. 학교 컴퓨터가 실행을 막으면 아래 방법을 쓰세요.</p></details></section>
+<h2 class="ls-alth">프로그램 없이 여기서 바로 쓰기</h2>
 <div id="spCtl"></div>
-<h2 class="ls-alth">어디에 비출까요?</h2>
 <div class="ls-alt">
 <button class="ls-tile" type="button" id="spFileB"><span class="ls-tt"><b>그림이나 PDF 열기</b><small>Ctrl+V로 붙여 넣어도 돼요</small></span></button>
 <button class="ls-tile" type="button" id="spShare"><span class="ls-tt"><b>수업 화면 연결하기</b><small>교과서 뷰어, PPT 창을 골라요</small></span></button>
