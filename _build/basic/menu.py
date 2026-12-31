@@ -22,7 +22,7 @@ ROOMS = [
   ('words', '속담, 사자성어', 'words/index.html', '관용어까지 450개', {g: ('words/index.html', '관용어까지 450개') for g in A}),
   ('hanja', '한자 급수', 'hanja/index.html', '8급부터 1급까지', {g: (f'hanja/{HJ[g]}.html', f'{HN[g]}부터') for g in A})]),
  ('영어', 5, [('phonics', '영어 소리 마을', '../project/soundtown/index.html', '소리로 읽기, 3~4학년', {g: ('../project/soundtown/index.html', '소리로 읽기') for g in (3, 4)}),
-  ('bookroom', '영어 책방', '../project/bookroom/index.html', '책 스물한 권, 3학년부터', {g: ('../project/bookroom/index.html', '책 스물한 권, 여섯 수준') for g in (3, 4, 5, 6)})]),
+  ('bookroom', '영어 책방', '../project/bookroom/index.html', '책 21권, 3학년부터', {g: ('../project/bookroom/index.html', '책 21권, 여섯 수준') for g in (3, 4, 5, 6)})]),
  ('수학', 5, [('arith', '기초연산', 'arith/index.html', '125단계와 급수 시험', {g: (f'arith/g{g}.html', f'{g}학년 {CNT[g]}단계') for g in A}),
   ('tools', '수학 교구실', '../project/mathtools/index.html', '수 모형, 각도기, 시계', {g: ('../project/mathtools/index.html', '수 모형, 각도기, 시계') for g in A}),
   ('steps', '차근차근 시리즈', 'steps/index.html', '수학 설명 여섯 묶음', {1: ('../grade4/math/time/index.html#1-2', '시각 읽기'), 2: ('steps/index.html', '곱셈, 시각과 시간'), 3: ('steps/index.html', '분수, 소수, 곱셈 등'), 4: ('steps/index.html', '분수, 소수, 곱셈 등'), 5: ('../grade5/math/reduce/index.html', '약분과 통분')})]),
