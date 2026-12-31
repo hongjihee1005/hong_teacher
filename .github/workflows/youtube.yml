@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: auto-fix
+  group: auto-fix${{ github.ref_name == 'main' && '' || format('-{0}', github.ref_name) }}
   cancel-in-progress: false
 jobs:
   fetch:
@@ -37,8 +37,8 @@ jobs:
           if git diff --cached --quiet; then echo "새 영상 없음 — 그대로입니다."; exit 0; fi
           git commit -q -m "유튜브 영상 가져오기: 새 영상·재생목록 반영"
           for i in 1 2 3 4 5; do
-            git push origin HEAD:main && exit 0
-            git pull --rebase origin main || exit 1
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase origin "${GITHUB_REF_NAME}" || exit 1
             sleep $((i * 4))
           done
           exit 1
