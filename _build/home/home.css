@@ -151,3 +151,5 @@ html:not(.hj-t) .hm-rm[data-g=tools]::after{content:"";position:absolute;left:va
 .hm-yd{--fs:var(--fb)}.hm[data-s=e] .hm-rm:is([data-g=basic],[data-g=program],[data-g=tools],.hm-yd){--dy:-50%}.hm[data-s=e] .hm-rm:is([data-g=basic],[data-g=program],[data-g=tools]){--fs:1.12}
 @media(min-width:1180px){.hm{--sh:min(var(--h),51.7vw,max(590px,calc((100vh - 118px) / (.985 - var(--ct)))))}.hm-rm b{font-size:calc(var(--sh) * .0305 * var(--fs))}}/* 118px = 윗줄 68 + 아래에 붙은 꼬리말 50: 팻말이 꼬리말에 가리지 않게 */
 @media(min-width:1780px){.hm{grid-template-columns:calc(var(--mg) - 12px + min(var(--h),51.7vw) * 1.0667) minmax(0,1fr)}}
+/* 좁은 컴퓨터 화면(1180~1779)에서는 그림이 왼쪽 끝까지 와서 학교 이름 단추가 지붕·나무에 닿으므로 그림을 덜 밀어 올림(1280×900에서 실제로 봄) */
+@media(min-width:1180px) and (max-width:1779px){.hm[data-s=a]{--ct:.004}.hm[data-s=c]{--ct:.056}.hm[data-s=d]{--ct:.044}.hm[data-s=f]{--ct:.034}}
