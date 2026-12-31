@@ -46,7 +46,7 @@ CSS = '''
 .pv-w b{font-size:20px;font-weight:700;letter-spacing:-.02em}.pv-w small{color:var(--soft);font-size:15.5px}.pv-w .m:hover b{text-decoration:underline;text-underline-offset:5px}.pv-w li:has(.m:hover)::after{border-color:var(--acc);transform:translateX(4px) rotate(45deg)}
 .pv-w .s{display:flex;align-items:center;padding:0 14px;font-weight:650;color:var(--acc)}.pv-w .s:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 /* 교사 메뉴 비밀번호 바꾸기(2026-12-31 선생님 요청): 이 화면에서 코드만 만듦, 아무 데도 보내지 않음 */
-.pv-c{max-width:820px;margin-top:22px}.pv-c summary{min-height:44px;padding:8px 0;font-size:18px;font-weight:700;cursor:pointer}.pv-c form{display:grid;gap:12px;max-width:460px;padding-bottom:30px}.pv-c p{margin:0}.pv-c .lt-in{width:100%;box-sizing:border-box}.pv-c textarea{font-size:15px;line-height:1.5;resize:none;word-break:break-all;min-height:112px;margin-bottom:12px}.pv-c ol{margin:6px 0 14px;padding-left:1.3em}.pv-c a{color:var(--acc)}
+.pv-c{max-width:820px;margin-top:22px}.pv-c summary{min-height:44px;padding:8px 0;font-size:18px;font-weight:700;cursor:pointer}.pv-c form{display:grid;gap:12px;max-width:460px;padding-bottom:30px}.pv-c p{margin:0}.pv-k{display:flex;flex-wrap:wrap;gap:4px 22px}.pv-k label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.pv-k input{width:19px;height:19px;margin:0;accent-color:var(--acc)}.pv-c .lt-in{width:100%;box-sizing:border-box}.pv-c textarea{font-size:15px;line-height:1.5;resize:none;word-break:break-all;min-height:112px;margin-bottom:12px}.pv-c ol{margin:6px 0 14px;padding-left:1.3em}.pv-c a{color:var(--acc)}
 /* 자료 탭: 표지 책꽂이와 목록 */
 .pv-t{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}
 .pv-t a,.pv-g a{color:inherit;text-decoration:none;display:block}
@@ -76,7 +76,8 @@ Object.keys(T).forEach(function(k,i,a){T[k].onclick=function(){history.replaceSt
 $('pvQ').addEventListener('input',function(){var w=this.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;P.lib.querySelectorAll('li').forEach(function(l){var s=l.closest('section'),t=(l.textContent+(s?s.querySelector('h2').textContent:'')).toLowerCase();l.hidden=!w.every(function(x){return t.indexOf(x)>=0});if(!l.hidden)n++});
  P.lib.querySelectorAll('section').forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});$('pvN').hidden=n>0});
 $('pcF').addEventListener('submit',async function(e){e.preventDefault();var a=$('pcA').value.trim(),m=a.length<8?'여덟 글자 이상으로 넣어 주세요.':a!==$('pcB').value.trim()?'두 번 넣은 비밀번호가 서로 달라요.':'';$('pcE').textContent=m;$('pcR').hidden=true;if(m)return;
- $('pcT').value='hong_teacher 사이트의 교사 메뉴 비밀번호 코드(theme.js의 TH)를 이걸로 바꿔 줘: '+await sha('hj-teacher:'+a);$('pcC').textContent='복사하기';$('pcR').hidden=false});
+ var t=$('pcF').elements.pcK.value==='teacher';$('pcG').hidden=!t;$('pcT').value='hong_teacher 사이트의 '+(t?'교사 메뉴 비밀번호 코드(theme.js의 TH)':'개인 방 비밀번호 코드(_build/private/build.py의 H)')+'를 이걸로 바꿔 줘: '+await sha((t?'hj-teacher:':'hj-private:')+a);$('pcC').textContent='복사하기';$('pcR').hidden=false});
+$('pcF').addEventListener('change',function(e){if(e.target.name==='pcK')$('pcR').hidden=true});
 $('pcC').addEventListener('click',async function(){try{await navigator.clipboard.writeText($('pcT').value);this.textContent='복사했어요'}catch(e){$('pcT').select();this.textContent='글을 길게 눌러 복사해 주세요'}});
 window.addEventListener('hashchange',byHash);byHash();show(ok());
 })()''' % (H, KEY)
@@ -85,18 +86,19 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <title>개인 방 · 업무</title>
 <style>{shell.base()}{CSS}</style></head><body><main>
 <section id="pvLock"><span class="i">{shell.ic('lock')}</span><h1>개인 방</h1><p>업무와 자료를 모아 둔 곳이에요.</p>
-<form class="pv-f" id="pvF" autocomplete="off"><input class="lt-in" type="password" id="pvP" inputmode="numeric" aria-label="비밀번호" placeholder="비밀번호">
+<form class="pv-f" id="pvF" autocomplete="off"><input class="lt-in" type="password" id="pvP" aria-label="비밀번호" placeholder="비밀번호">
 <p class="pv-err" id="pvE" role="alert"></p><button type="submit" class="lt-btn go">열기</button>
 <div class="pv-row"><label><input type="checkbox" id="pvR">이 기기에서 기억하기</label><button type="button" class="pv-hint" id="pvH" aria-expanded="false">비밀번호 힌트</button></div>
 <p id="pvHT" hidden>힌트: 생일</p></form></section>
 <div id="pvRoom" hidden><!--slot--><div role="tablist" id="pvT" aria-label="개인 방"><button type="button" role="tab" id="tWork" aria-controls="pWork">업무</button><button type="button" role="tab" id="tLib" aria-controls="pLib">자료</button></div><!--/slot-->
 <div class="pv-hd"><input class="lt-in" id="pvQ" type="search" placeholder="자료 찾기" aria-label="자료 찾기"><button type="button" id="pvO">닫고 잠그기</button></div>
 <section id="pWork" role="tabpanel" aria-labelledby="tWork"><ul class="pv-w">{work}</ul>
-<details class="pv-c"><summary>교사 메뉴 비밀번호 바꾸기</summary><form id="pcF" autocomplete="off">
+<details class="pv-c"><summary>비밀번호 바꾸기</summary><form id="pcF" autocomplete="off">
+<div class="pv-k" role="radiogroup" aria-label="바꿀 비밀번호"><label><input type="radio" name="pcK" value="private" checked>개인 방(이 방)</label><label><input type="radio" name="pcK" value="teacher">교사 메뉴</label></div>
 <p>새 비밀번호는 이 화면 밖으로 나가지 않아요. 여덟 글자 이상으로, 생일이나 전화번호는 피해 주세요.</p>
 <input class="lt-in" type="password" id="pcA" autocomplete="new-password" aria-label="새 비밀번호" placeholder="새 비밀번호"><input class="lt-in" type="password" id="pcB" autocomplete="new-password" aria-label="새 비밀번호 한 번 더" placeholder="한 번 더">
 <p class="pv-err" id="pcE" role="alert"></p><button type="submit" class="lt-btn go">바꿀 코드 만들기</button>
-<div id="pcR" hidden><ol><li>아래 글을 복사해 Claude에게 보내기(비밀번호가 아니라 코드예요)</li><li><a href="https://script.google.com/home" target="_blank" rel="noopener">구글 설정</a>의 스크립트 속성 PW 값도 새 비밀번호로 고치기</li></ol>
+<div id="pcR" hidden><ol><li>아래 글을 복사해 Claude에게 보내기(비밀번호가 아니라 코드예요)</li><li id="pcG"><a href="https://script.google.com/home" target="_blank" rel="noopener">구글 설정</a>의 스크립트 속성 PW 값도 새 비밀번호로 고치기</li></ol>
 <textarea class="lt-in" id="pcT" readonly rows="4" aria-label="Claude에게 보낼 글"></textarea><button type="button" class="lt-btn" id="pcC">복사하기</button></div></form></details></section>
 <section id="pLib" role="tabpanel" aria-labelledby="tLib"><ul class="pv-t">{top}</ul><div class="pv-g">{rest}</div><p id="pvN" class="lt-msg" hidden>찾는 자료가 없어요.</p></section></div>
 </main><script>{JS}</script></body></html>
