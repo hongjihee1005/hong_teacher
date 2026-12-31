@@ -21,7 +21,7 @@ import build as B, build_hist as HS, ch as CHN   # 영상 메뉴 모양(vx-…) 
 CH = "https://www.youtube.com/@hongjihee1005"
 STUDENT = ("수학", "과학", "분수", "학습자료", "엔트리", "이야기 만드는 선생님", "개념", "큐브", "한국사", "역사", "세계사", "지리", "사회", "국어", "음악")   # 재생목록 제목에 이 낱말이 있으면 학생용
 ADULT = ("교사연수", "[교사", "학부모", "노동요", "[IB]", "아이와 함께", "[메타버스", "연포초", "교육활동")   # 어느 묶음에서든 뺌(선생님·학부모용, 개인)
-SUBJ = [("m", "수학"), ("k", "과학"), ("s", "사회와 역사"), ("e", "그 밖의 영상")]
+SUBJ = [("m", "수학"), ("k", "과학"), ("s", "사회와 역사"), ("e", "그 밖")]
 # (과목, 이름, 제목 꼴, 사이트 안 단원별 쪽) — 앞에서부터 맞는 것 하나에 들어감. 한 편도 없으면 안 보임
 LISTS = [
     ("m", "개념 차근차근", r"개념\s*차근차근", ""),
@@ -181,7 +181,7 @@ html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5).yt-js.yt-q body main :is(.vx-u
 .yt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 18px}
 .yt-foot b{flex:1 1 240px;font-size:17px;word-break:keep-all}
 .yt-foot a,.yt-foot button{min-height:42px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;cursor:pointer}
-@media (max-width:640px){.yt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.yt-tt{font-size:16px}.yt-lk{margin-left:0;flex-basis:100%}.yt-find{margin-left:0;width:100%}}
+@media (max-width:640px){.yt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.yt-tt{font-size:16px}.vx-seg{width:100%}.vx-seg button{flex:1 0 auto;padding:10px 6px 11px!important;font-size:16px!important;white-space:nowrap}.yt-lk{margin-left:0;flex-basis:100%}.yt-find{margin-left:0;width:100%}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .yt-v.seen .yt-tt::after{color:#7FD3A6}}
 :root[data-theme="dark"] .yt-v.seen .yt-tt::after{color:#7FD3A6}
 </style>"""
