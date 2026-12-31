@@ -5,17 +5,31 @@
 <style>{CSS}</style>{HEADSNIP}
 </head><body data-mode="spot">
 <main>
-<div class="wb" style="--d:#E9E6F4"><div class="wb-l">
-<header class="wk-h"><img src="../img/home/t-spot.webp" width="600" height="440" alt=""><div><h1>{TITLE}</h1><p class="sub">{INTRO}</p></div></header>
+<div class="sg">
 <nav class="ls-other" aria-label="다른 교실 도구">{OTHER}</nav>
-<section class="sp-app"><h2>어느 화면에서나 쓰는 프로그램</h2>
-<p>PPT, 교과서 뷰어, 동영상 위에서 스팟이 마우스를 바로 따라다녀요.</p>
-<a class="sp-dl" href="media/ScreenSpot.exe" download="ScreenSpot.exe">프로그램 내려받기</a><small>윈도우 10, 11 (64비트), 설치 없음</small>
-<ol><li>내려받은 ScreenSpot.exe를 두 번 눌러요.</li>
-<li>'Windows의 PC 보호'가 나오면 <b>추가 정보</b>를 누르고 <b>실행</b>을 눌러요. 서명을 사지 않은 프로그램이라 나오는 안내예요.</li>
-<li>화면 아래에 나온 막대에서 모습과 크기를 골라요.</li></ol>
-<p>화면을 찍거나 어디로 보내는 기능은 없어요. 학교 컴퓨터가 실행을 막으면 아래 방법을 쓰세요.</p></section>
-<details class="sp-no" id="spNoApp"><summary>프로그램 없이 쓰기</summary>
+<div id="spUse" hidden>
+<div class="sp-stage" id="spStage"><div class="sp-view" id="spView"></div></div>
+<div class="sp-foot"><button class="lt-btn" type="button" id="spOff">그만 보기</button><span id="spNo"></span><button class="lt-btn go" type="button" id="spFull">화면 가득 보기</button></div>
+<div id="spCtl"></div>
+<section class="sp-ms"><h2>다른 모니터에 띄우기</h2><p id="spMonT">모니터가 두 대, 세 대여도 원하는 모니터에 띄울 수 있어요. 이 창에서 마우스를 움직이면 그 모니터의 스팟도 함께 움직여요.</p><button class="lt-btn" type="button" id="spMonB">모니터 찾기</button><div class="sp-mons" id="spMons" hidden></div></section></div>
+<div id="spIntro">
+<section class="sg-top">
+<div class="sg-say"><header class="wk-h"><div><h1>{TITLE}</h1></div></header>
+<p class="sg-lead">보여 줄 곳만 비추는 프로그램이에요. PPT, 교과서 뷰어, 동영상 위에서 마우스를 따라다녀요.</p>
+<a class="sp-dl" href="media/ScreenSpot.exe" download="ScreenSpot.exe">프로그램 내려받기</a>
+<small>윈도우 10, 11 (64비트), 설치 없음</small></div>
+<figure class="sg-pic"><img id="sgPic" src="media/spot-app1.webp" width="1920" height="1080" alt="수업 화면에서 소화기만 밝게 남기고 둘레를 어둡게 한 모습. 화면 아래에 작은 막대가 있어요.">
+<div class="sg-sw" role="group" aria-label="모습 바꿔 보기"><button type="button" data-p="1" aria-pressed="true">둘레 어둡게</button><button type="button" data-p="2" aria-pressed="false">밝은 동그라미</button></div></figure>
+</section>
+<section class="sg-bar"><h2>화면 아래에 이 막대가 나와요</h2>
+<div class="sg-map"><img src="media/spot-bar.webp" width="1182" height="138" alt="프로그램의 막대. 단추 아홉 개가 한 줄로 있어요."><ol><li class="up" style="left:11.42%"><b>켜기, 끄기</b><small>Ctrl+Alt+1</small></li><li class="dn" style="left:23.86%"><b>밝은 동그라미</b><small>Ctrl+Alt+2</small></li><li class="up" style="left:34.26%"><b>둘레 어둡게</b><small>Ctrl+Alt+2</small></li><li class="dn" style="left:45.18%"><b>작게</b><small>Ctrl+Alt+4</small></li><li class="up" style="left:53.81%"><b>크게</b><small>Ctrl+Alt+5</small></li><li class="dn" style="left:65.74%"><b>크기, 색, 진하기</b></li><li class="up" style="left:76.40%"><b>멈추기</b><small>Ctrl+Alt+3</small></li><li class="dn" style="left:86.29%"><b>접기</b></li><li class="up" style="left:94.42%"><b>끝내기</b></li></ol></div>
+<p>단추에 마우스를 올리면 이름이 떠요. 왼쪽 점 여섯 개를 끌면 막대가 옮겨져요.</p></section>
+<section class="sg-two">
+<div><h2>크기와 색 바꾸기</h2><p>색 동그라미를 누르면 아래로 펼쳐져요. 단추가 작으면 '단추 크기'를 '크게'로 바꾸세요.</p><img src="media/spot-more.webp" width="1000" height="563" alt="막대를 펼친 모습. 크기, 진하기, 색 일곱 가지와 다른 색, 단추 크기가 있어요."></div>
+<div><h2>막대 치우기</h2><p>'접기'를 누르면 램프만 남아요. 램프를 누르면 다시 막대가 돼요.</p><img class="sg-lamp" src="media/spot-lamp.webp" width="162" height="138" alt="막대를 접어 램프만 남은 모습"></div>
+<div><h2>처음 열 때</h2><ol><li>내려받은 ScreenSpot.exe를 두 번 눌러요.</li><li>'Windows의 PC 보호'가 나오면 <b>추가 정보</b>, 이어서 <b>실행</b>을 눌러요. 서명을 사지 않은 프로그램이라 나오는 안내예요.</li></ol><p>화면을 찍거나 어디로 보내는 기능은 없어요.</p></div>
+</section></div>
+<section class="sg-no" id="spNoApp"><h2>프로그램을 열 수 없는 컴퓨터라면</h2><p>이 쪽에서 바로 비출 수 있어요.</p>
 <div class="ls-alt">
 <button class="ls-tile" type="button" id="spFileB"><span class="ls-tt"><b>그림이나 PDF 열기</b><small>Ctrl+V로 붙여 넣어도 돼요</small></span></button>
 <button class="ls-tile" type="button" id="spShare"><span class="ls-tt"><b>수업 화면 연결하기</b><small>교과서 뷰어, PPT 창을 골라요</small></span></button>
@@ -34,20 +48,9 @@
 <li>모니터가 여러 대면 '수업 화면 연결하기'에서 모니터 하나를 통째로 고를 수도 있어요. 연결한 모니터와 띄우는 모니터는 서로 달라야 해요. 같으면 거울처럼 겹쳐 보여요.</li>
 <li>'모니터 찾기'는 크롬과 엣지에서 돼요. 처음 한 번 브라우저가 물으면 '허용'을 누르세요. 다른 브라우저에서는 새 창을 띄워 원하는 모니터로 옮기면 돼요.</li>
 <li>인터넷 쪽 안에 끼워 넣은 동영상이나 문서 위에서는 스팟이 따라오지 않을 수 있어요.</li>
-<li>연 파일과 연결한 화면은 이 기기 안에서만 다뤄요. 어디로도 보내지 않아요.</li></ul></details></details>
-<p class="lt-msg" id="spMsg" role="status"></p>
+<li>연 파일과 연결한 화면은 이 기기 안에서만 다뤄요. 어디로도 보내지 않아요.</li></ul></details>
+<p class="lt-msg" id="spMsg" role="status"></p></section>
 </div>
-<div class="wb-r">
-<div id="spIntro"><figure class="sp-big"><img src="media/spot-app1.webp" width="1600" height="900" alt="수업 화면에서 소화기만 밝게 남기고 둘레를 어둡게 한 모습. 아래에 단추가 있는 막대가 보여요."></figure>
-<div class="sp-two"><figure><img src="media/spot-app2.webp" width="1000" height="562" alt="비상벨에 노란 동그라미를 비추고, 막대를 펼쳐 색을 고르는 모습"><figcaption><b>색, 진하기</b>를 누르면 색과 단추 크기를 고를 수 있어요.</figcaption></figure>
-<figure><img src="media/spot-app3.webp" width="1000" height="562" alt="막대를 접어 작은 램프만 남은 모습"><figcaption><b>접기</b>를 누르면 램프만 남아요. 램프를 누르면 다시 펼쳐져요.</figcaption></figure></div>
-<p class="sp-key"><b>Ctrl + Alt + 숫자</b><span><i>1</i>켜고 끄기</span><span><i>2</i>모습 바꾸기</span><span><i>3</i>멈추기</span><span><i>4</i>작게</span><span><i>5</i>크게</span></p></div>
-<div id="spUse" hidden>
-<div class="sp-stage" id="spStage"><div class="sp-view" id="spView"></div></div>
-<div class="sp-foot"><button class="lt-btn" type="button" id="spOff">그만 보기</button><span id="spNo"></span><button class="lt-btn go" type="button" id="spFull">화면 가득 보기</button></div>
-<div id="spCtl"></div>
-<section class="sp-ms"><h2>다른 모니터에 띄우기</h2><p id="spMonT">모니터가 두 대, 세 대여도 원하는 모니터에 띄울 수 있어요. 이 창에서 마우스를 움직이면 그 모니터의 스팟도 함께 움직여요.</p><button class="lt-btn" type="button" id="spMonB">모니터 찾기</button><div class="sp-mons" id="spMons" hidden></div></section>
-</div></div></div>
 
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a>{FOOT}</div>
 </main>

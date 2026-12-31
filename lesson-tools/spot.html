@@ -291,11 +291,8 @@ html:not(#q1):not(#q2):not(#q3) body main .pb-hold{height:clamp(420px,calc(100vh
 
 /* 화면 스팟 쪽(2026-12-31) — 클래스 앞글자 sp- */
 #spCtl{margin:4px 0 30px}
-.sp-app{margin:6px 0 26px;padding:0 0 20px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.sp-app h2{font-size:19px!important;margin:0 0 6px!important}.sp-app p{font-size:16px;line-height:1.65;margin:0 0 12px}
 .sp-dl.sp-dl{display:block;box-sizing:border-box;padding:13px 16px;border-radius:9px;background:#1F3F7A!important;color:#fff!important;font-size:17px;font-weight:700;text-align:center;text-decoration:none}.sp-dl:hover{background:#16305F!important}.sp-dl:focus-visible{outline:3px solid #5B9BFF;outline-offset:2px}
-.sp-app small{display:block;margin:7px 0 10px;font-size:14px;line-height:1.5}.sp-app summary{cursor:pointer;font-size:16px;font-weight:700}.sp-app ol{margin:8px 0;padding-left:1.3em;font-size:16px;line-height:1.7}.sp-app li{margin:5px 0}
 .sp-stage{position:relative;overflow:hidden;background:#fff;border-radius:6px;aspect-ratio:16/10;box-shadow:0 22px 44px rgba(20,30,60,.2);touch-action:none;user-select:none;-webkit-user-select:none}
-.wb-r>div:has(>.sp-stage){position:sticky;top:clamp(20px,2.2vw,44px)}
 .sp-view{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .sp-view>*{max-width:100%;max-height:100%;display:block}
 .sp-view>img,.sp-view>video{width:100%;height:100%;object-fit:contain}
@@ -311,15 +308,47 @@ html:not(#q1):not(#q2):not(#q3) body main .pb-hold{height:clamp(420px,calc(100vh
 #spMark{display:inline-block;margin:2px 0;padding:9px 16px;border-radius:8px;background:#1A2E50;color:#fff!important;font-weight:700;text-decoration:none;cursor:grab}
 .sp-web[hidden],#spOff[hidden],#spCap[hidden]{display:none!important}
 /* 다른 모니터 칸이 있어 연습 그림을 화면 높이에 맞춤 */
-@media(min-width:1000px){.wb-r>div:has(>.sp-stage){max-width:clamp(576px,calc((100vh - 390px)*1.6),1440px);margin:0 auto}}
-.sp-no>summary{cursor:pointer;font-size:18px;font-weight:700;padding:4px 0}.sp-no .ls-more{margin-top:12px}
-#spIntro[hidden],#spUse[hidden]{display:none!important}#spIntro figure{margin:0}#spIntro img{display:block;width:100%;height:auto;border-radius:8px}.sp-big img{box-shadow:0 22px 44px rgba(20,30,60,.2)}
-.sp-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px);margin-top:clamp(22px,2.4vw,36px)}.sp-two figcaption{margin-top:12px;font-size:16px;line-height:1.6}
-.sp-key{display:flex;flex-wrap:wrap;gap:8px 24px;margin:26px 0 0;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:16px;line-height:1.6}.sp-key span{white-space:nowrap}.sp-key i{font-style:normal;font-weight:700;color:#2F55A4;margin-right:7px}
+@media(min-width:1000px){#spUse{max-width:clamp(576px,calc((100vh - 390px)*1.6),1440px);margin:0 auto}}
 #spUse #spCtl{margin:22px 0 0;max-width:420px}
-@media(min-width:1000px){#spIntro{max-width:clamp(576px,calc((100vh - 190px)*1.6),1440px);margin:0 auto}}
-@media(max-width:560px){.sp-two{grid-template-columns:1fr}}
 @media print{.sp-stage{display:none}}
+
+/* 안내 쪽(2026-12-31 선생님 '다시 디자인') : 왼쪽 글 칸 없이 화면 하나, 진짜 막대에 이름표 */
+#spIntro[hidden],#spUse[hidden]{display:none!important}
+html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10) body main:has(>.sg){max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+.sg{--g:clamp(22px,4.2vw,84px);--sp:clamp(48px,5.6vw,104px);padding:clamp(14px,1.4vw,24px) max(var(--g),calc((100vw - 1640px)/2)) var(--sp);background:linear-gradient(#E9E6F4,#F7F6FB 60vh,var(--paper) 100vh)}
+.sg h2.sg-x,.sg section h2{font-size:clamp(21px,1.75vw,28px)!important;font-weight:800;line-height:1.35;margin:0 0 8px!important;letter-spacing:-.02em}
+.sg section p{font-size:17px;line-height:1.7;margin:0;color:var(--soft)}
+html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10) body .sg .ls-other{border:0!important;padding:0!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:0 26px!important;margin:0 0 clamp(18px,2vw,34px)!important}
+.sg-top{display:grid;grid-template-columns:minmax(280px,4fr) minmax(0,9fr);gap:clamp(28px,4vw,76px);align-items:center}
+.sg-say .sg-lead.sg-lead{margin:0 0 26px;font-size:clamp(18px,1.4vw,22px);line-height:1.65;color:var(--ink)}
+.sg-say small{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
+.sg .sp-dl.sp-dl{display:inline-block;padding:16px 30px;font-size:19px;border-radius:12px}
+.sg-pic{margin:0}.sg-pic img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 26px 60px rgba(35,30,80,.26)}
+.sg-sw{display:flex;justify-content:center;gap:30px;margin-top:16px}
+html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9) body .sg-sw button{border:0!important;background:none!important;box-shadow:none!important;padding:8px 2px!important;min-height:44px;border-radius:0!important;font:inherit;font-size:17px!important;font-weight:600!important;color:var(--soft)!important;cursor:pointer;border-bottom:3px solid transparent!important}
+html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9) body .sg-sw button[aria-pressed=true]{color:var(--ink)!important;font-weight:800!important;border-bottom-color:#2F55A4!important}
+.sg-bar{margin-top:var(--sp);text-align:center}
+.sg-map{position:relative;max-width:1060px;margin:0 auto;padding:clamp(84px,7.4vw,112px) 0}
+.sg-map img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 26px rgba(35,30,80,.24))}
+.sg-map ol{list-style:none;margin:0;padding:0}
+.sg-map li{position:absolute;transform:translateX(-50%);white-space:nowrap;line-height:1.35;display:flex;flex-direction:column;align-items:center}
+.sg-map li b{font-size:clamp(12.5px,1.25vw,18px);font-weight:750}.sg-map li small{font-size:clamp(11.5px,1vw,14px);color:var(--soft)}
+.sg-map li::after{content:"";width:1.5px;height:clamp(18px,1.9vw,28px);background:#8E93B5;margin:6px 0}
+.sg-map .up{bottom:calc(100% - clamp(84px,7.4vw,112px) - 2px)}.sg-map .dn{top:calc(100% - clamp(84px,7.4vw,112px) - 2px)}.sg-map .dn::after{order:-1}
+.sg-two{margin-top:var(--sp);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,4vw,72px)}
+.sg-two img{display:block;width:100%;height:auto;margin-top:22px;filter:drop-shadow(0 10px 22px rgba(35,30,80,.2))}.sg-two img.sg-lamp{width:clamp(76px,7vw,108px)}
+.sg-two ol{margin:0 0 14px;padding-left:1.25em;font-size:17px;line-height:1.7}.sg-two li+li{margin-top:8px}
+.sg-no{margin-top:var(--sp);padding-top:clamp(28px,3vw,48px);border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.sg-no .ls-alt.ls-alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,56px);margin:18px 0 6px}
+.sg-no .ls-more{margin-top:14px}
+#spUse{max-width:clamp(576px,calc((100vh - 390px)*1.6),1440px);margin:0 auto}
+@media(max-width:980px){.sg-top{grid-template-columns:minmax(0,1fr)}.sg-two{grid-template-columns:minmax(0,1fr)}.sg-no .ls-alt.ls-alt{grid-template-columns:minmax(0,1fr)}#spUse{max-width:none}}
+@media(max-width:640px){.sg-map li small{display:none}.sg-map{padding:62px 0}.sg-map .up{bottom:calc(100% - 64px)}.sg-map .dn{top:calc(100% - 64px)}.sg .sp-dl.sp-dl{display:block}}
+html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10) body .sg-say .wk-h h1{font-size:clamp(36px,3.7vw,60px)!important;letter-spacing:-.03em}
+#spUse .sp-ms.sp-ms p{margin-bottom:14px}
+@media(max-width:640px){html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10) body .sg .ls-other{gap:0 14px!important}html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10) body .sg .ls-other :is(a,b){font-size:16px!important}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sg{background:linear-gradient(#20203A,var(--paper) 90vh)}}
+:root[data-theme=dark] .sg{background:linear-gradient(#20203A,var(--paper) 90vh)}
 </style><style id="hj-contact-css">.hj-contact{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 0;padding:0}.hj-contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink,#1F2A44);text-decoration:none;font-size:15px;line-height:1.2;background:var(--paper,#fff);border:2px solid var(--line,#CAD6E4);border-radius:999px;padding:5px 12px;white-space:nowrap}.hj-contact a:hover,.hj-contact a:focus-visible{border-color:var(--ink,#1F2A44);outline:0}.hj-contact svg{flex:none}#ovNavMade+.hj-contact{margin:0 0 0 8px;flex:none;flex-wrap:nowrap;gap:6px}#ovNavMade+.hj-contact a{font-size:13px;padding:3px 9px}@media print{.hj-contact a{border:0;padding:0}}</style><style id="hjfoot-css">.hjfoot{display:block;width:100%;flex-basis:100%;margin:40px 0 0;padding:16px 0 4px;border:0;border-top:3px solid var(--line,#CAD6E4);text-align:center;color:var(--soft,#4F5B75);font-family:var(--body,inherit);font-size:17px;line-height:1.7;word-break:keep-all;opacity:1}.hjfoot p{margin:2px 0;padding:0;border:0;background:none;font-size:inherit;color:inherit;text-align:center}</style>
 <!--hj-ctheme--><style id="hj-ctheme">/* hj-ctheme · 수업 자료 페이지 공통: 글꼴을 Pretendard로(CDN이 막히면 기기의 고딕), 바탕·글자색을 메뉴와 같은 값으로(2026-10-27) */
 @font-face{font-family:'Jua';font-style:normal;font-weight:100 900;font-display:swap;
@@ -3000,17 +3029,31 @@ html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#w1):not(#w2):n
 @media screen{html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w8)[data-theme=dark] body .wb,html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w8)[data-theme=dark] body .wrap:has(>.layout),html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w8)[data-theme=dark] body .wrap:has(.type-opts){background:color-mix(in srgb,var(--d,#E88) 13%,var(--paper))!important}}
 </style><!--/hj-ctheme--><!--hj-emfont--><style id="hj-emfont">@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAIAAA8AAAAAA7QAAAGqAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgBMEQgKgRCBIAE2AiQDEgsMAAQgBTgHIBckGAwbtQIArgd4IrKgvxNELCUq2mYVSmy6WYTCUfTxK3bPxcP/7/dtn3PvG1HvvrpFSxMxa1qHKFYJjZBIhEgW64RC/d+HP9f7ax7JaJZ50RjVdgASRbAhE24SdPYE+A1CMgQMPGRXGbnLf/+SBnhg1VYMvetOv9N/ah5gRCG2pS3CwILArtjCuDVPLbAIKN2hemOmZZIOCPSYsyAOj5MqBBXaALVnOj4IzXbzkVhAp3zHIMW+wSajREKu2CVdPuDktODDWGrLzkctdD6KDAig8xFY0i2ELoExgTn5/O5oR4BUkDI+kF9AomBMERhTHaBHl5RL/eufe9vQ7/vZ++VECgFAiDYHGtCDig0cAqgASDlUhsrtVz9dX/xzff3lfPXx5fFmvOPQufpUqd22wX1zrrfseRHO9aYD7rt9re1EnXKaExt8l6bD11r4zUi/rQOBEi/HfjUHlf9Cbxf4+5WH/SRhWtWOr4AuCYLf554tB0XVupBTyz+MRGcl0Bjd08hRWlBE7ZYG0HcN+gy40De0N9O20dA3NjSyQwP1D+5Ci6GLfaKMnq287HxU8AA=) format('woff2');unicode-range:U+25b6,U+25c0}@font-face{font-family:'HJ Emoji';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAI4AA8AAAAABDAAAAHeAAMBiQAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYD9TVEFULgCBABEICoFcgWcBNgIkAxALCgAEIAU4ByAXJBgKGywDCB4HuWn0jtnF8FUEkX/0Vc97CyP9iEBksE8I7zIxCCWm39lu1+gcQYn//73Fs5HvO027b7GwREM9b+p5NLIEA9Lcpvj0BJKESOeeMRAo1a5TzJqzaJViOYwC8tLmeFgBBeMKHiU6OZB9Z1uqLa8qSJFF4s9dQEIxYO7SpXNN664YLdozUk7RnriBAIr2oFuJEIoF6gXapePbdxwJSDIkKR4mvQxyZOhHjkUygX6ZUiySG0ahXEjdFSNVo+DWbzfiugCUg/GA7MorEIxUEZK48ZECTEKMKgU5KEYJ5mI7IAdASc6urvKDp0+fPBUVNkWNE845dXKbp7Tk3hciLn5XVnbfW4D3fcOFN8p2Ple66b7X4uKrpfe+7MIrLSsVXl0/TQ0tenzV7y5759ryx5b3+O3VSVmOfMWT235sma7nRDfcIXrGVM2q7pm1fsOs/t7Pe2PCypUTVIlW+2O2p3pW1cXbHXe3T9TxRPsjQCCLe/6a3vzl+qpJN4vLisEv37B9X0ytIy8VVxZ+jGIJBL+3S4dPOLUWFRsgz/63A3d+RyA3VwkImEo6ZSIvkVTivjUoV2mFrbY7ao+NDllrq5222+GIDMh/dhmiqH6ZKvLIS/pFOkqH07qiz9uNHAAAAA==) format('woff2');unicode-range:U+1f4cb}</style><!--/hj-emfont--></head><body data-mode="spot">
 <main>
-<div class="wb" style="--d:#E9E6F4"><div class="wb-l">
-<header class="wk-h"><img src="../img/home/t-spot.webp" width="600" height="440" alt=""><div><h1>화면 스팟</h1><p class="sub">보여 주고 싶은 곳에 색 동그라미를 비추거나, 그곳만 남기고 둘레를 어둡게 해요.</p></div></header>
+<div class="sg">
 <nav class="ls-other" aria-label="다른 교실 도구"><a href="capture.html">캡처</a><a href="zoom.html">확대</a><a href="pin.html">띄워 두기</a><b aria-current="page">스팟</b><a href="postit.html">포스트잇</a></nav>
-<section class="sp-app"><h2>어느 화면에서나 쓰는 프로그램</h2>
-<p>PPT, 교과서 뷰어, 동영상 위에서 스팟이 마우스를 바로 따라다녀요.</p>
-<a class="sp-dl" href="media/ScreenSpot.exe" download="ScreenSpot.exe">프로그램 내려받기</a><small>윈도우 10, 11 (64비트), 설치 없음</small>
-<ol><li>내려받은 ScreenSpot.exe를 두 번 눌러요.</li>
-<li>'Windows의 PC 보호'가 나오면 <b>추가 정보</b>를 누르고 <b>실행</b>을 눌러요. 서명을 사지 않은 프로그램이라 나오는 안내예요.</li>
-<li>화면 아래에 나온 막대에서 모습과 크기를 골라요.</li></ol>
-<p>화면을 찍거나 어디로 보내는 기능은 없어요. 학교 컴퓨터가 실행을 막으면 아래 방법을 쓰세요.</p></section>
-<details class="sp-no" id="spNoApp"><summary>프로그램 없이 쓰기</summary>
+<div id="spUse" hidden>
+<div class="sp-stage" id="spStage"><div class="sp-view" id="spView"></div></div>
+<div class="sp-foot"><button class="lt-btn" type="button" id="spOff">그만 보기</button><span id="spNo"></span><button class="lt-btn go" type="button" id="spFull">화면 가득 보기</button></div>
+<div id="spCtl"></div>
+<section class="sp-ms"><h2>다른 모니터에 띄우기</h2><p id="spMonT">모니터가 두 대, 세 대여도 원하는 모니터에 띄울 수 있어요. 이 창에서 마우스를 움직이면 그 모니터의 스팟도 함께 움직여요.</p><button class="lt-btn" type="button" id="spMonB">모니터 찾기</button><div class="sp-mons" id="spMons" hidden></div></section></div>
+<div id="spIntro">
+<section class="sg-top">
+<div class="sg-say"><header class="wk-h"><div><h1>화면 스팟</h1></div></header>
+<p class="sg-lead">보여 줄 곳만 비추는 프로그램이에요. PPT, 교과서 뷰어, 동영상 위에서 마우스를 따라다녀요.</p>
+<a class="sp-dl" href="media/ScreenSpot.exe" download="ScreenSpot.exe">프로그램 내려받기</a>
+<small>윈도우 10, 11 (64비트), 설치 없음</small></div>
+<figure class="sg-pic"><img id="sgPic" src="media/spot-app1.webp" width="1920" height="1080" alt="수업 화면에서 소화기만 밝게 남기고 둘레를 어둡게 한 모습. 화면 아래에 작은 막대가 있어요.">
+<div class="sg-sw" role="group" aria-label="모습 바꿔 보기"><button type="button" data-p="1" aria-pressed="true">둘레 어둡게</button><button type="button" data-p="2" aria-pressed="false">밝은 동그라미</button></div></figure>
+</section>
+<section class="sg-bar"><h2>화면 아래에 이 막대가 나와요</h2>
+<div class="sg-map"><img src="media/spot-bar.webp" width="1182" height="138" alt="프로그램의 막대. 단추 아홉 개가 한 줄로 있어요."><ol><li class="up" style="left:11.42%"><b>켜기, 끄기</b><small>Ctrl+Alt+1</small></li><li class="dn" style="left:23.86%"><b>밝은 동그라미</b><small>Ctrl+Alt+2</small></li><li class="up" style="left:34.26%"><b>둘레 어둡게</b><small>Ctrl+Alt+2</small></li><li class="dn" style="left:45.18%"><b>작게</b><small>Ctrl+Alt+4</small></li><li class="up" style="left:53.81%"><b>크게</b><small>Ctrl+Alt+5</small></li><li class="dn" style="left:65.74%"><b>크기, 색, 진하기</b></li><li class="up" style="left:76.40%"><b>멈추기</b><small>Ctrl+Alt+3</small></li><li class="dn" style="left:86.29%"><b>접기</b></li><li class="up" style="left:94.42%"><b>끝내기</b></li></ol></div>
+<p>단추에 마우스를 올리면 이름이 떠요. 왼쪽 점 여섯 개를 끌면 막대가 옮겨져요.</p></section>
+<section class="sg-two">
+<div><h2>크기와 색 바꾸기</h2><p>색 동그라미를 누르면 아래로 펼쳐져요. 단추가 작으면 '단추 크기'를 '크게'로 바꾸세요.</p><img src="media/spot-more.webp" width="1000" height="563" alt="막대를 펼친 모습. 크기, 진하기, 색 일곱 가지와 다른 색, 단추 크기가 있어요."></div>
+<div><h2>막대 치우기</h2><p>'접기'를 누르면 램프만 남아요. 램프를 누르면 다시 막대가 돼요.</p><img class="sg-lamp" src="media/spot-lamp.webp" width="162" height="138" alt="막대를 접어 램프만 남은 모습"></div>
+<div><h2>처음 열 때</h2><ol><li>내려받은 ScreenSpot.exe를 두 번 눌러요.</li><li>'Windows의 PC 보호'가 나오면 <b>추가 정보</b>, 이어서 <b>실행</b>을 눌러요. 서명을 사지 않은 프로그램이라 나오는 안내예요.</li></ol><p>화면을 찍거나 어디로 보내는 기능은 없어요.</p></div>
+</section></div>
+<section class="sg-no" id="spNoApp"><h2>프로그램을 열 수 없는 컴퓨터라면</h2><p>이 쪽에서 바로 비출 수 있어요.</p>
 <div class="ls-alt">
 <button class="ls-tile" type="button" id="spFileB"><span class="ls-tt"><b>그림이나 PDF 열기</b><small>Ctrl+V로 붙여 넣어도 돼요</small></span></button>
 <button class="ls-tile" type="button" id="spShare"><span class="ls-tt"><b>수업 화면 연결하기</b><small>교과서 뷰어, PPT 창을 골라요</small></span></button>
@@ -3029,20 +3072,9 @@ html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#w1):not(#w2):n
 <li>모니터가 여러 대면 '수업 화면 연결하기'에서 모니터 하나를 통째로 고를 수도 있어요. 연결한 모니터와 띄우는 모니터는 서로 달라야 해요. 같으면 거울처럼 겹쳐 보여요.</li>
 <li>'모니터 찾기'는 크롬과 엣지에서 돼요. 처음 한 번 브라우저가 물으면 '허용'을 누르세요. 다른 브라우저에서는 새 창을 띄워 원하는 모니터로 옮기면 돼요.</li>
 <li>인터넷 쪽 안에 끼워 넣은 동영상이나 문서 위에서는 스팟이 따라오지 않을 수 있어요.</li>
-<li>연 파일과 연결한 화면은 이 기기 안에서만 다뤄요. 어디로도 보내지 않아요.</li></ul></details></details>
-<p class="lt-msg" id="spMsg" role="status"></p>
+<li>연 파일과 연결한 화면은 이 기기 안에서만 다뤄요. 어디로도 보내지 않아요.</li></ul></details>
+<p class="lt-msg" id="spMsg" role="status"></p></section>
 </div>
-<div class="wb-r">
-<div id="spIntro"><figure class="sp-big"><img src="media/spot-app1.webp" width="1600" height="900" alt="수업 화면에서 소화기만 밝게 남기고 둘레를 어둡게 한 모습. 아래에 단추가 있는 막대가 보여요."></figure>
-<div class="sp-two"><figure><img src="media/spot-app2.webp" width="1000" height="562" alt="비상벨에 노란 동그라미를 비추고, 막대를 펼쳐 색을 고르는 모습"><figcaption><b>색, 진하기</b>를 누르면 색과 단추 크기를 고를 수 있어요.</figcaption></figure>
-<figure><img src="media/spot-app3.webp" width="1000" height="562" alt="막대를 접어 작은 램프만 남은 모습"><figcaption><b>접기</b>를 누르면 램프만 남아요. 램프를 누르면 다시 펼쳐져요.</figcaption></figure></div>
-<p class="sp-key"><b>Ctrl + Alt + 숫자</b><span><i>1</i>켜고 끄기</span><span><i>2</i>모습 바꾸기</span><span><i>3</i>멈추기</span><span><i>4</i>작게</span><span><i>5</i>크게</span></p></div>
-<div id="spUse" hidden>
-<div class="sp-stage" id="spStage"><div class="sp-view" id="spView"></div></div>
-<div class="sp-foot"><button class="lt-btn" type="button" id="spOff">그만 보기</button><span id="spNo"></span><button class="lt-btn go" type="button" id="spFull">화면 가득 보기</button></div>
-<div id="spCtl"></div>
-<section class="sp-ms"><h2>다른 모니터에 띄우기</h2><p id="spMonT">모니터가 두 대, 세 대여도 원하는 모니터에 띄울 수 있어요. 이 창에서 마우스를 움직이면 그 모니터의 스팟도 함께 움직여요.</p><button class="lt-btn" type="button" id="spMonB">모니터 찾기</button><div class="sp-mons" id="spMons" hidden></div></section>
-</div></div></div>
 
 <div class="creditbar"><a class="tolist" href="index.html">📋 자료 목록으로</a><footer class="hjfoot"><p>보여 줄 곳에 스팟을 비추는 교실 도구입니다.</p><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact"><a href="mailto:hongjihee1005@gmail.com" aria-label="이메일 보내기: hongjihee1005@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>hongjihee1005@gmail.com</span></a><a href="https://www.youtube.com/@hongjihee1005" target="_blank" rel="noopener" aria-label="유튜브 채널 열기: @hongjihee1005"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E5484D"/><path d="M10 8.2v7.6l6.2-3.8z" fill="#fff"/></svg><span>유튜브 @hongjihee1005</span></a></p></footer><a id="hj-home" href="../index.html" aria-label="첫 화면으로 가기" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.2V20h13V9.2"/><path d="M10 20v-5.5h4V20"/></svg><span>홈</span></a><style>#hj-home{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;color:#5A4A3F;background:rgba(255,251,246,.94);border:1.5px solid #E6D9CB;box-shadow:0 2px 4px rgba(80,55,30,.06),0 10px 22px -12px rgba(80,55,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .15s}#hj-home[hidden]{display:none}#hj-home:hover{background:#FBEDE3;transform:translateY(-1px)}#hj-home:focus-visible{outline:3px solid #D58A5E;outline-offset:2px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}}:root[data-theme="dark"] #hj-home{background:rgba(43,38,33,.94);color:#F2EBE3;border-color:#4C4239}@media print{#hj-home{display:none!important}}</style><script>(function(){var h=location.hostname,a=document.getElementById("hj-home");if(a&&(location.protocol==="file:"||/github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1"))a.hidden=false})();</script></div>
 </main>
@@ -3189,10 +3221,11 @@ function HJSpot(o) {
   var was = false;
   document.addEventListener('fullscreenchange', function () { var on = !!document.fullscreenElement; if (was && !on) closeFull(); was = on; show(); });
   $('#spFull').onclick = openFull;
+  document.querySelectorAll('.sg-sw button').forEach(function (b) { b.onclick = function () { $('#sgPic').src = 'media/spot-app' + b.dataset.p + '.webp'; $('#sgPic').alt = b.dataset.p === '1' ? '수업 화면에서 소화기만 밝게 남기고 둘레를 어둡게 한 모습' : '수업 화면의 소화기에 노란 동그라미를 비춘 모습'; document.querySelectorAll('.sg-sw button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
 
   /* ---------- 비출 것 ---------- */
   var pages = [], cur = 0, stream = null;   /* 그림이면 {u: 주소}, PDF면 {d: 문서, n: 쪽} */
-  function live() { $('#spUse').hidden = false; $('#spIntro').hidden = true; }   /* 비출 것이 생기면 프로그램 소개 자리에 화면이 나옴 */
+  function live() { $('#spUse').hidden = false; $('#spIntro').hidden = true; window.scrollTo(0, 0); }   /* 비출 것이 생기면 프로그램 소개 자리에 화면이 나옴 */
   function put(e, v) { (v || view).replaceChildren(e); all(); }
   function show() { paint(view, window); outs.forEach(function (t) { paint(t.view, t.win); }); }
   /* 같은 것을 어느 창에나 그림 : 이 쪽의 칸, 다른 모니터에 띄운 창 */

@@ -39,10 +39,11 @@
   var was = false;
   document.addEventListener('fullscreenchange', function () { var on = !!document.fullscreenElement; if (was && !on) closeFull(); was = on; show(); });
   $('#spFull').onclick = openFull;
+  document.querySelectorAll('.sg-sw button').forEach(function (b) { b.onclick = function () { $('#sgPic').src = 'media/spot-app' + b.dataset.p + '.webp'; $('#sgPic').alt = b.dataset.p === '1' ? '수업 화면에서 소화기만 밝게 남기고 둘레를 어둡게 한 모습' : '수업 화면의 소화기에 노란 동그라미를 비춘 모습'; document.querySelectorAll('.sg-sw button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
 
   /* ---------- 비출 것 ---------- */
   var pages = [], cur = 0, stream = null;   /* 그림이면 {u: 주소}, PDF면 {d: 문서, n: 쪽} */
-  function live() { $('#spUse').hidden = false; $('#spIntro').hidden = true; }   /* 비출 것이 생기면 프로그램 소개 자리에 화면이 나옴 */
+  function live() { $('#spUse').hidden = false; $('#spIntro').hidden = true; window.scrollTo(0, 0); }   /* 비출 것이 생기면 프로그램 소개 자리에 화면이 나옴 */
   function put(e, v) { (v || view).replaceChildren(e); all(); }
   function show() { paint(view, window); outs.forEach(function (t) { paint(t.view, t.win); }); }
   /* 같은 것을 어느 창에나 그림 : 이 쪽의 칸, 다른 모니터에 띄운 창 */

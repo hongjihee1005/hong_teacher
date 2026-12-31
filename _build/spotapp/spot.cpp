@@ -76,23 +76,23 @@ static void paint() {
 }
 
 // ───────── 리모컨 막대 ─────────
-// 수업 중에 자주 누르는 것은 막대에, 한 번 정해 두는 것(색·진하기·단추 크기·키)은 펼침 안에. 접으면 램프 하나만 남는다.
+// 막대는 작은 그림 단추 한 줄(이름과 키는 마우스를 올리면 뜸), 크기·진하기·색·단추 크기는 펼침 안에. 접으면 램프 하나만 남는다.
 enum { NONE, ON, M0, M1, SM, SR, LG, CO, HOLD, FOLD, END, C0, CX = C0 + 7, SA, Z0, Z1, LAST };
-static const int BW = 852, BH = 84, DH = 142, FW = 84, SH = 14, INK = 0x1B2540, SUB = 0x55607A, LINE = 0xE4E2DA, PICK = 0xE3E9F7, HOV = 0xF1F0EA;
+static const int BW = 394, BH = 46, DH = 176, FW = 54, SH = 14, SV = 36, X0 = 96, X1 = 306, INK = 0x1B2540, SUB = 0x55607A, LINE = 0xE4E2DA, PICK = 0xE3E9F7, HOV = 0xF1F0EA;
 static int fold = 0, open_ = 0, big = 0, hov = 0, hx, hy, moved = 0, lift = 0, track = 0; static Image *lamp = 0;
 
 static Rect box(int id) {   // 막대 안 자리(100% 크기 기준)
   if (fold) return Rect();
   switch (id) {
-    case ON: return Rect(40, 8, 80, 68); case M0: return Rect(130, 8, 96, 68); case M1: return Rect(228, 8, 88, 68);
-    case SM: return Rect(326, 8, 52, 68); case SR: return Rect(380, 8, 156, 68); case LG: return Rect(538, 8, 52, 68);
-    case CO: return Rect(600, 8, 96, 68); case HOLD: return Rect(698, 8, 76, 68);
-    case FOLD: return Rect(784, 8, 60, 33); case END: return Rect(784, 43, 60, 33);
+    case ON: return Rect(22, 4, 46, 38); case M0: return Rect(74, 4, 40, 38); case M1: return Rect(115, 4, 40, 38);
+    case SM: return Rect(161, 4, 34, 38); case LG: return Rect(195, 4, 34, 38);
+    case CO: return Rect(235, 4, 48, 38); case HOLD: return Rect(284, 4, 34, 38);
+    case FOLD: return Rect(324, 4, 32, 38); case END: return Rect(356, 4, 32, 38);
   }
   if (!open_) return Rect();
-  if (id >= C0 && id < CX) return Rect(36 + (id - C0) * 46, BH + 32, 44, 44);
-  switch (id) { case CX: return Rect(364, BH + 34, 92, 40); case SA: return Rect(480, BH + 32, 220, 44);
-    case Z0: return Rect(724, BH + 34, 58, 40); case Z1: return Rect(782, BH + 34, 58, 40); }
+  if (id >= C0 && id < CX) return Rect(12 + (id - C0) * 40, BH + 84, 40, 40);
+  switch (id) { case SR: return Rect(X0 - 14, BH + 6, X1 - X0 + 28, 36); case SA: return Rect(X0 - 14, BH + 44, X1 - X0 + 28, 36);
+    case CX: return Rect(300, BH + 86, 82, 36); case Z0: return Rect(94, BH + 134, 48, 34); case Z1: return Rect(144, BH + 134, 48, 34); }
   return Rect();
 }
 static int hit(int x, int y) { for (int i = ON; i < LAST; i++) if (box(i).Contains(x, y)) return i; return NONE; }
@@ -107,9 +107,17 @@ static void txt(Graphics &g, const wchar_t *s, Rect r, float sz, bool b, int c, 
   g.DrawString(s, -1, &fo, rf(r), &sf, &br);
 }
 static void back(Graphics &g, int id, bool pick) {   // 고른 것과 마우스를 올린 것만 옅은 바탕
-  if (!pick && hov != id) return; GraphicsPath p; rr(p, rf(box(id)), 20); SolidBrush b(rgb(pick ? PICK : HOV)); g.FillPath(&b, &p);
+  if (!pick && hov != id) return; GraphicsPath p; rr(p, rf(box(id)), 16); SolidBrush b(rgb(pick ? PICK : HOV)); g.FillPath(&b, &p);
 }
-static void name(Graphics &g, int id, const wchar_t *s, bool b) { Rect r = box(id); txt(g, s, Rect(r.X - 6, 50, r.Width + 12, 24), 14, b, INK, 1); }
+static void tip(Graphics &g, float W) {   // 단추 이름과 키: 위에, 위 자리가 없으면 아래에
+  static const wchar_t *T[] = {0, L"켜기", L"밝은 동그라미", L"둘레 어둡게", L"작게", 0, L"크게", L"크기, 색, 진하기", L"멈추기", L"접기", L"끝내기"}, *K[] = {0, L"1", L"2", L"2", L"4", 0, L"5", 0, L"3", 0, 0};
+  if (hov < ON || hov > END || hov == SR) return; const wchar_t *n = hov == ON && S.on ? L"끄기" : hov == HOLD && hold ? L"움직이기" : T[hov]; wchar_t t[64]; const wchar_t *k = (hov == M0 || hov == M1) && S.mode == hov - M0 ? 0 : K[hov];
+  if (k) swprintf(t, 64, L"%ls   Ctrl+Alt+%ls", n, k); else swprintf(t, 64, L"%ls", n);
+  float w = 20; for (const wchar_t *c = t; *c; c++) w += *c > 255 ? 13.f : *c == ' ' ? 4.f : 7.6f;
+  Rect b = box(hov); float x = b.X + b.Width / 2.f - w / 2; x = x < -8 ? -8 : x + w > W + 8 ? W + 8 - w : x;
+  RECT r; GetWindowRect(pn, &r); MONITORINFO mi = {}; mi.cbSize = sizeof mi; GetMonitorInfoW(MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST), &mi);
+  float y = r.top < mi.rcMonitor.top - 4 ? BH + 6.f : -32.f; GraphicsPath p; rr(p, RectF(x, y, w, 26), 12); SolidBrush d(rgb(INK)); g.FillPath(&d, &p); txt(g, t, Rect((int)x, (int)y, (int)w, 26), 13, false, 0xFFFFFF, 1);
+}
 static void ring(Graphics &g, float cx, float cy, float r, int c, float w) { Pen p(rgb(c), w); g.DrawEllipse(&p, cx - r, cy - r, 2 * r, 2 * r); }
 static void dot(Graphics &g, float cx, float cy, float r, int c, int a = 255) { SolidBrush b(rgb(c, a)); g.FillEllipse(&b, cx - r, cy - r, 2 * r, 2 * r); }
 static void lampAt(Graphics &g, float x, float y, float h) {   // 램프와 지금 색의 빛
@@ -125,41 +133,39 @@ static void track_(Graphics &g, int x0, int x1, int y, double t) {
 }
 static void draw(Graphics &g) {
   g.SetSmoothingMode(SmoothingModeAntiAlias); g.SetTextRenderingHint(TextRenderingHintAntiAlias); g.SetInterpolationMode(InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHighQuality);
-  g.Clear(Color(0, 0, 0, 0)); g.ScaleTransform((float)sc(), (float)sc()); g.TranslateTransform((float)SH, (float)SH);
-  float W = fold ? FW : BW, H = fold ? FW : BH + (open_ ? DH : 0);
-  for (int i = 10; i > 0; i--) { GraphicsPath p; rr(p, RectF(-i, 2.f - i, W + 2 * i, H + 2 * i), 36 + 2 * i); SolidBrush b(Color(5, 20, 28, 50)); g.FillPath(&b, &p); }
-  { GraphicsPath p; rr(p, RectF(0, 0, W, H), 36); SolidBrush b(rgb(0xFFFEFB)); g.FillPath(&b, &p); Pen e(rgb(0xC9C7BE), 1); g.DrawPath(&e, &p); }
-  if (fold) { lampAt(g, 17, 14, 56); return; }
-  // 끄는 자리
-  if (logo) g.DrawImage(logo, RectF(10, 14, 22, 22));
-  for (int i = 0; i < 6; i++) dot(g, 17.f + i % 2 * 8, 48.f + i / 2 * 8, 1.7f, 0xA9A79E);
-  Pen ln(rgb(LINE), 1); static const int X[4] = {125, 321, 595, 779}; for (int i = 0; i < 4; i++) g.DrawLine(&ln, X[i], 16, X[i], 68);
-  back(g, ON, false); lampAt(g, 58, 11, 38); name(g, ON, S.on ? L"끄기" : L"켜기", true);
+  g.Clear(Color(0, 0, 0, 0)); g.ScaleTransform((float)sc(), (float)sc()); g.TranslateTransform((float)SH, (float)SV);
+  float W = fold ? FW : BW, H = fold ? BH : BH + (open_ ? DH : 0);
+  for (int i = 10; i > 0; i--) { GraphicsPath p; rr(p, RectF(-i, 2.f - i, W + 2 * i, H + 2 * i), 28 + 2 * i); SolidBrush b(Color(5, 20, 28, 50)); g.FillPath(&b, &p); }
+  { GraphicsPath p; rr(p, RectF(0, 0, W, H), 28); SolidBrush b(rgb(0xFFFEFB)); g.FillPath(&b, &p); Pen e(rgb(0xC9C7BE), 1); g.DrawPath(&e, &p); }
+  if (fold) { lampAt(g, 12, 6, 34); return; }
+  for (int i = 0; i < 6; i++) dot(g, 10.f + i % 2 * 6, 17.f + i / 2 * 6, 1.4f, 0xA9A79E);   // 끄는 자리
+  Pen ln(rgb(LINE), 1); static const int X[4] = {71, 158, 232, 321}; for (int i = 0; i < 4; i++) g.DrawLine(&ln, X[i], 11, X[i], 35);
+  back(g, ON, false); lampAt(g, 28, 7, 32);
   for (int m = 0; m < 2; m++) {
-    int id = M0 + m; Rect r = box(id); bool k = S.mode == m; back(g, id, k); RectF s(r.X + r.Width / 2 - 24.f, 14, 48, 32); float cx = s.X + 24, cy = 30; GraphicsPath f; rr(f, s, 8);
-    SolidBrush pap(rgb(0xFFFFFF)); g.FillPath(&pap, &f); Pen t(rgb(0xA8AFBF), 2); for (int i = 0; i < 3; i++) g.DrawLine(&t, s.X + 7, s.Y + 9 + i * 7, s.X + (i == 2 ? 30 : 41), s.Y + 9 + i * 7);
-    if (!m) dot(g, cx, cy, 12, S.cC, 90 + S.aC * 3 / 2); else { GraphicsPath q(FillModeAlternate); q.AddPath(&f, FALSE); q.AddEllipse(cx - 11, cy - 11, 22.f, 22.f); SolidBrush c(rgb(S.cD, S.aD * 255 / 100)); g.FillPath(&c, &q); }
-    Pen e(rgb(k ? INK : 0xB4B8C4), 1.3f); g.DrawPath(&e, &f); name(g, id, m ? L"둘레 어둡게" : L"밝은 동그라미", k);
+    int id = M0 + m; Rect r = box(id); bool k = S.mode == m; back(g, id, k); float cx = r.X + 20.f, cy = 23; RectF s(cx - 15, 12, 30, 22); GraphicsPath f; rr(f, s, 6);
+    SolidBrush pap(rgb(0xFFFFFF)); g.FillPath(&pap, &f); Pen t(rgb(0xA8AFBF), 1.4f); for (int i = 0; i < 3; i++) g.DrawLine(&t, s.X + 4, s.Y + 6 + i * 5, s.X + (i == 2 ? 18 : 26), s.Y + 6 + i * 5);
+    if (!m) dot(g, cx, cy, 8, S.cC, 90 + S.aC * 3 / 2); else { GraphicsPath q(FillModeAlternate); q.AddPath(&f, FALSE); q.AddEllipse(cx - 7, cy - 7, 14.f, 14.f); SolidBrush c(rgb(S.cD, S.aD * 255 / 100)); g.FillPath(&c, &q); }
+    Pen e(rgb(k ? INK : 0xB4B8C4), 1.2f); g.DrawPath(&e, &f);
   }
-  back(g, SM, false); back(g, LG, false); ring(g, 352, 30, 6, INK, 2.2f); ring(g, 564, 30, 14, INK, 2.2f); name(g, SM, L"작게", false); name(g, LG, L"크게", false);
-  track_(g, 394, 522, 30, (S.rad - RMIN) / (double)(RMAX - RMIN)); { wchar_t t[24]; swprintf(t, 24, L"크기 %d", S.rad * 2); txt(g, t, Rect(380, 50, 156, 24), 14, false, SUB, 1); }
-  { back(g, CO, open_); int c = S.mode ? S.cD : S.cC; dot(g, 642, 30, 14, c); ring(g, 642, 30, 14, 0x8D93A3, 1); Pen a(rgb(INK), 2.2f); a.SetLineCap(LineCapRound, LineCapRound, DashCapRound); float u = open_ ? -3.f : 3.f; PointF v[3] = {PointF(664, 30 - u), PointF(669, 30 + u), PointF(674, 30 - u)}; g.DrawLines(&a, v, 3); name(g, CO, L"색, 진하기", open_); }
-  { back(g, HOLD, hold); SolidBrush b(rgb(S.on ? INK : 0xA9A79E)); if (hold) { PointF v[3] = {PointF(729, 19), PointF(748, 30), PointF(729, 41)}; g.FillPolygon(&b, v, 3); } else { g.FillRectangle(&b, 727, 19, 6, 22); g.FillRectangle(&b, 739, 19, 6, 22); } name(g, HOLD, hold ? L"움직이기" : L"멈추기", hold); }
-  back(g, FOLD, false); back(g, END, false); txt(g, L"접기", box(FOLD), 14, false, INK, 1); txt(g, L"끝내기", box(END), 14, false, INK, 1);
-  if (!open_) return;
-  g.DrawLine(&ln, 18, BH, BW - 18, BH);
-  txt(g, S.mode ? L"둘레 색" : L"동그라미 색", Rect(38, BH + 8, 200, 24), 14, true, INK); int cur = S.mode ? S.cD : S.cC, any = 0;
-  for (int i = 0; i < 7; i++) { Rect r = box(C0 + i); float cx = r.X + 22.f, cy = r.Y + 22.f; int c = S.mode ? PALD[i] : PALC[i]; dot(g, cx, cy, 15, c); ring(g, cx, cy, 15, 0x8D93A3, 1); if (c == cur) { any = 1; ring(g, cx, cy, 19.5f, 0x2F55A4, 3); } else if (hov == C0 + i) ring(g, cx, cy, 19.5f, 0xC3C8D6, 2); }
-  { back(g, CX, !any); Rect r = box(CX); if (!any) { dot(g, r.X + 16.f, r.Y + 20.f, 8, cur); ring(g, r.X + 16.f, r.Y + 20.f, 8, 0x8D93A3, 1); r.X += 18; r.Width -= 20; } txt(g, any ? L"다른 색" : L"다른 색", r, 14, !any, INK, 1); }
-  { int v = S.mode ? S.aD : S.aC, a = S.mode ? 20 : 10, b = S.mode ? 97 : 90; wchar_t t[24]; swprintf(t, 24, L"%d%%", v); txt(g, S.mode ? L"어두운 정도" : L"진하기", Rect(482, BH + 8, 120, 24), 14, true, INK); txt(g, t, Rect(600, BH + 8, 98, 24), 14, false, SUB, 2); track_(g, 494, 686, BH + 54, (v - a) / (double)(b - a)); }
-  txt(g, L"단추 크기", Rect(724, BH + 8, 116, 24), 14, true, INK); back(g, Z0, !big); back(g, Z1, big); txt(g, L"보통", box(Z0), 14, !big, INK, 1); txt(g, L"크게", box(Z1), 14, big, INK, 1);
-  g.DrawLine(&ln, 38, BH + 90, BW - 14, BH + 90);
-  txt(g, L"Ctrl + Alt + 숫자", Rect(38, BH + 100, 140, 26), 14, true, INK); static const wchar_t *K[5] = {L"켜고 끄기", L"모습 바꾸기", L"멈추기", L"작게", L"크게"}; static const int KX[5] = {172, 268, 378, 460, 526};
-  for (int i = 0; i < 5; i++) { wchar_t t[2] = {(wchar_t)('1' + i), 0}; txt(g, t, Rect(KX[i], BH + 100, 16, 26), 14, true, 0x2F55A4); txt(g, K[i], Rect(KX[i] + 14, BH + 100, 100, 26), 14, false, SUB); }
-  txt(g, L"만든 사람: 초등교사 홍지희", Rect(620, BH + 100, 220, 26), 13, false, SUB, 2);
+  back(g, SM, false); back(g, LG, false); Pen a(rgb(INK), 2); a.SetLineCap(LineCapRound, LineCapRound, DashCapRound);
+  for (int i = 0; i < 2; i++) { float cx = i ? 212.f : 178.f, q = i ? 11.f : 8.f; ring(g, cx, 23, q, INK, 1.8f); g.DrawLine(&a, cx - 3.5f, 23.f, cx + 3.5f, 23.f); if (i) g.DrawLine(&a, cx, 19.5f, cx, 26.5f); }
+  { back(g, CO, open_); int c = S.mode ? S.cD : S.cC; dot(g, 252, 23, 9.5f, c); ring(g, 252, 23, 9.5f, 0x8D93A3, 1); float u = open_ ? -2.5f : 2.5f; PointF v[3] = {PointF(267, 23 - u), PointF(271.5f, 23 + u), PointF(276, 23 - u)}; g.DrawLines(&a, v, 3); }
+  { back(g, HOLD, hold); SolidBrush b(rgb(S.on ? INK : 0xA9A79E)); if (hold) { PointF v[3] = {PointF(296, 15), PointF(309, 23), PointF(296, 31)}; g.FillPolygon(&b, v, 3); } else { g.FillRectangle(&b, 295, 15, 4, 16); g.FillRectangle(&b, 303, 15, 4, 16); } }
+  back(g, FOLD, false); back(g, END, false); g.DrawLine(&a, 334, 28, 346, 28); g.DrawLine(&a, 367, 18, 377, 28); g.DrawLine(&a, 377, 18, 367, 28);
+  if (open_) {
+    g.DrawLine(&ln, 14, BH, BW - 14, BH); wchar_t t[24]; int cur = S.mode ? S.cD : S.cC, any = 0, v = S.mode ? S.aD : S.aC, lo = S.mode ? 20 : 10, hi = S.mode ? 97 : 90;
+    txt(g, L"크기", Rect(16, BH + 12, 70, 24), 13, true, INK); track_(g, X0, X1, BH + 24, (S.rad - RMIN) / (double)(RMAX - RMIN)); swprintf(t, 24, L"%d", S.rad * 2); txt(g, t, Rect(322, BH + 12, 56, 24), 13, false, SUB, 2);
+    txt(g, L"진하기", Rect(16, BH + 50, 70, 24), 13, true, INK); track_(g, X0, X1, BH + 62, (v - lo) / (double)(hi - lo)); swprintf(t, 24, L"%d%%", v); txt(g, t, Rect(322, BH + 50, 56, 24), 13, false, SUB, 2);
+    for (int i = 0; i < 7; i++) { Rect r = box(C0 + i); float cx = r.X + 20.f, cy = r.Y + 20.f; int c = S.mode ? PALD[i] : PALC[i]; dot(g, cx, cy, 13, c); ring(g, cx, cy, 13, 0x8D93A3, 1); if (c == cur) { any = 1; ring(g, cx, cy, 17, 0x2F55A4, 2.6f); } else if (hov == C0 + i) ring(g, cx, cy, 17, 0xC3C8D6, 2); }
+    { back(g, CX, !any); Rect r = box(CX); if (!any) { dot(g, r.X + 14.f, r.Y + 18.f, 7, cur); ring(g, r.X + 14.f, r.Y + 18.f, 7, 0x8D93A3, 1); r.X += 14; r.Width -= 14; } txt(g, L"다른 색", r, 13, !any, INK, 1); }
+    g.DrawLine(&ln, 14, BH + 129, BW - 14, BH + 129);
+    txt(g, L"단추 크기", Rect(16, BH + 139, 76, 24), 13, true, INK); back(g, Z0, !big); back(g, Z1, big); txt(g, L"보통", box(Z0), 13, !big, INK, 1); txt(g, L"크게", box(Z1), 13, big, INK, 1);
+    if (logo) g.DrawImage(logo, RectF(262, BH + 142.f, 18, 18)); txt(g, L"초등교사 홍지희", Rect(270, BH + 139, 110, 24), 12, false, SUB, 2);
+  }
+  tip(g, W);
 }
 static void re() {   // 모서리가 둥글고 그림자가 있는 창으로 그림
-  double k = sc(); int w = (int)((2 * SH + (fold ? FW : BW)) * k + .5), h = (int)((2 * SH + (fold ? FW : BH + (open_ ? DH : 0))) * k + .5);
+  double k = sc(); int w = (int)((2 * SH + (fold ? FW : BW)) * k + .5), h = (int)((2 * SV + (fold ? BH : BH + (open_ ? DH : 0))) * k + .5);
   BITMAPINFO bi = {}; bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); bi.bmiHeader.biWidth = w; bi.bmiHeader.biHeight = -h; bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32;
   BYTE *px = 0; HDC s = GetDC(0), dc = CreateCompatibleDC(s); HBITMAP bm = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, (void **)&px, 0, 0);
   if (bm) { HGDIOBJ o = SelectObject(dc, bm); { Bitmap b(w, h, w * 4, PixelFormat32bppPARGB, px); Graphics g(&b); draw(g); }
@@ -167,18 +173,18 @@ static void re() {   // 모서리가 둥글고 그림자가 있는 창으로 그
   DeleteDC(dc); ReleaseDC(0, s);
 }
 static void keep() {   // 화면 밖으로 나가지 않게
-  RECT r; GetWindowRect(pn, &r); MONITORINFO mi = {}; mi.cbSize = sizeof mi; GetMonitorInfoW(MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST), &mi); int m = (int)(SH * sc()) - 4, w = r.right - r.left, h = r.bottom - r.top;
-  int x = max<int>(mi.rcWork.left - m, std::min<int>(r.left, mi.rcWork.right - w + m)), y = max<int>(mi.rcWork.top - m, std::min<int>(r.top, mi.rcWork.bottom - h + m));
+  RECT r; GetWindowRect(pn, &r); MONITORINFO mi = {}; mi.cbSize = sizeof mi; GetMonitorInfoW(MonitorFromRect(&r, MONITOR_DEFAULTTONEAREST), &mi); int m = (int)(SH * sc()) - 4, n = (int)(SV * sc()) - 4, w = r.right - r.left, h = r.bottom - r.top;
+  int x = max<int>(mi.rcWork.left - m, std::min<int>(r.left, mi.rcWork.right - w + m)), y = max<int>(mi.rcWork.top - n, std::min<int>(r.top, mi.rcWork.bottom - h + n));
   SetWindowPos(pn, 0, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
 static void spotTo(int x, int y) { SetWindowPos(pn, 0, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE); }
-static void savePos() { RECT r; GetWindowRect(pn, &r); put(L"px", r.left); put(L"py", r.top + lift); put(L"big", big); put(L"fold", fold); }
+static void savePos() { RECT r; GetWindowRect(pn, &r); put(L"x2", r.left); put(L"y2", r.top + lift); put(L"big2", big); put(L"fold", fold); }
 static void drawer(int v) {   // 펼침: 아래 자리가 모자라면 위로 올렸다가 닫으면 제자리로
   if (open_ == v) return; RECT a, b; open_ = v; if (v) { GetWindowRect(pn, &a); re(); keep(); GetWindowRect(pn, &b); lift = a.top - b.top; } else { GetWindowRect(pn, &a); re(); spotTo(a.left, a.top + lift); lift = 0; }
 }
 static void folding(int v) { drawer(0); fold = v; hov = 0; re(); keep(); savePos(); }
 static void setSl(int id, int x) {
-  double t = id == SR ? (x - 394) / 128.0 : (x - 494) / 192.0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+  double t = (x - X0) / (double)(X1 - X0); t = t < 0 ? 0 : t > 1 ? 1 : t;
   if (id == SR) S.rad = RMIN + (int)((RMAX - RMIN) * t + .5); else if (S.mode) S.aD = 20 + (int)(77 * t + .5); else S.aC = 10 + (int)(80 * t + .5);
 }
 static void act(int k) {   // 1 켜고 끄기 · 2 모습 · 3 멈추기 · 4 작게 · 5 크게
@@ -190,13 +196,13 @@ static void press(int i) {
   if (i == ON) act(1); else if (i == HOLD) act(3); else if (i == SM) act(4); else if (i == LG) act(5);
   else if (i == CO) drawer(!open_); else if (i == FOLD) folding(1); else if (i == END) DestroyWindow(pn);
   else if (i == M0 || i == M1) { S.mode = i - M0; S.on = 1; paint(); save(); re(); }
-  else if (i == Z0 || i == Z1) { big = i == Z1; re(); keep(); lift = 0; savePos(); }
+  else if (i == Z0 || i == Z1) { drawer(0); big = i == Z1; re(); keep(); savePos(); drawer(1); }
   else if (i >= C0 && i < CX) { (S.mode ? S.cD : S.cC) = S.mode ? PALD[i - C0] : PALC[i - C0]; S.on = 1; paint(); save(); re(); }
   else if (i == CX) { static COLORREF cu[16]; int &c = S.mode ? S.cD : S.cC; CHOOSECOLORW cc = {}; cc.lStructSize = sizeof cc; cc.hwndOwner = pn; cc.lpCustColors = cu; cc.rgbResult = RGB(c >> 16 & 255, c >> 8 & 255, c & 255); cc.Flags = CC_RGBINIT | CC_FULLOPEN;
     ShowWindow(ov, SW_HIDE); if (ChooseColorW(&cc)) { c = GetRValue(cc.rgbResult) << 16 | GetGValue(cc.rgbResult) << 8 | GetBValue(cc.rgbResult); S.on = 1; } paint(); save(); re(); }
 }
 static LRESULT CALLBACK PP(HWND h, UINT m, WPARAM w, LPARAM l) {
-  int x = (int)floor(GET_X_LPARAM(l) / sc()) - SH, y = (int)floor(GET_Y_LPARAM(l) / sc()) - SH;
+  int x = (int)floor(GET_X_LPARAM(l) / sc()) - SH, y = (int)floor(GET_Y_LPARAM(l) / sc()) - SV;
   switch (m) {
     case WM_LBUTTONDOWN: { int i = hit(x, y); SetCapture(h);
       if (i == SR || i == SA) { drag = i; setSl(i, x); S.on = 1; paint(); re(); }
@@ -211,7 +217,7 @@ static LRESULT CALLBACK PP(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_MOUSELEAVE: track = 0; if (hov) { hov = 0; re(); } return 0;
     case WM_LBUTTONUP: { int d = drag; drag = 0; ReleaseCapture(); if (d == SR || d == SA) { paint(); save(); re(); } else if (d == 999) { if (!moved && fold) folding(0); else { keep(); savePos(); } } else if (d < 0 && hit(x, y) == -d) press(-d); return 0; }
     case WM_CAPTURECHANGED: drag = 0; return 0;
-    case WM_SETCURSOR: { POINT p; GetCursorPos(&p); ScreenToClient(h, &p); int i = hit((int)floor(p.x / sc()) - SH, (int)floor(p.y / sc()) - SH); SetCursor(LoadCursor(0, i || fold ? IDC_HAND : IDC_SIZEALL)); return 1; }
+    case WM_SETCURSOR: { POINT p; GetCursorPos(&p); ScreenToClient(h, &p); int i = hit((int)floor(p.x / sc()) - SH, (int)floor(p.y / sc()) - SV); SetCursor(LoadCursor(0, i || fold ? IDC_HAND : IDC_SIZEALL)); return 1; }
     case WM_MOUSEWHEEL: act(GET_WHEEL_DELTA_WPARAM(w) > 0 ? 5 : 4); return 0;
     case WM_HOTKEY: if (IsWindowEnabled(h)) act((int)w); return 0;
     case WM_TIMER: if (IsWindowEnabled(h)) place(false); return 0;
@@ -243,8 +249,8 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR, int) {
   c.lpfnWndProc = OP; c.lpszClassName = L"HongSpotOverlay"; RegisterClassExW(&c);
   pn = CreateWindowExW(WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_APPWINDOW, L"HongSpotPanel", L"화면 스팟", WS_POPUP | WS_SYSMENU | WS_MINIMIZEBOX, 0, 0, 100, 100, 0, 0, hi, 0);
   RECT wa; SystemParametersInfoW(SPI_GETWORKAREA, 0, &wa, 0); dpi = GetDpiForWindow(pn); if (!dpi) dpi = 96;
-  big = reg(L"big", wa.right - wa.left > 1700 * dpi / 96); fold = reg(L"fold", 0) ? 1 : 0;   // 큰 화면에서는 처음부터 단추를 크게
-  double k = sc(); spotTo(reg(L"px", (int)((wa.left + wa.right - (BW + 2 * SH) * k) / 2)), reg(L"py", (int)(wa.bottom - (BH + 2 * SH) * k)));   // 처음에는 아래 가운데
+  big = reg(L"big2", 0) ? 1 : 0; fold = reg(L"fold", 0) ? 1 : 0;
+  double k = sc(); spotTo(reg(L"x2", (int)((wa.left + wa.right - (BW + 2 * SH) * k) / 2)), reg(L"y2", (int)(wa.bottom - (BH + SV + SH) * k)));   // 처음에는 아래 가운데
   dpi = GetDpiForWindow(pn); if (!dpi) dpi = 96; re(); keep();
   ov = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"HongSpotOverlay", L"", WS_POPUP, 0, 0, 1, 1, 0, 0, hi, 0);
   int bad = 0; for (int i = 1; i <= 5; i++) if (!RegisterHotKey(pn, i, MOD_CONTROL | MOD_ALT | (i < 4 ? MOD_NOREPEAT : 0), '0' + i)) bad = 1;
