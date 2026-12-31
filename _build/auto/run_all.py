@@ -116,6 +116,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('쉬는 시간 컬러링', ('_build/coloring/', '_build/break/'), ['break/coloring/g*.html'], [('.', ['_build/coloring/build.py'])]),
     ('쉬는 시간 미로찾기', ('_build/maze/', '_build/break/'), ['break/maze/g*.html'], [('.', ['_build/maze/build.py'])]),
     ('쉬는 시간 틀린 그림 찾기', ('_build/spot/', '_build/break/'), ['break/spot/g*.html'], [('.', ['_build/spot/build.py'])]),
+    ('쉬는 시간 숨은 그림 찾기', ('_build/hidden/', '_build/break/'), ['break/hidden/g*.html'], [('.', ['_build/hidden/build.py'])]),
     ('학년 공통 한자 급수', ('_build/hanja/', '_build/break/'), ['common/hanja/lv*.html'], [('.', ['_build/hanja/build.py'])]),
     ('한자 급수 메뉴', ('_build/hanja/menu.py', '_build/hanja/build.py', '_build/hanja/data/hanja.csv'), ['common/hanja/index.html'], [('.', ['_build/hanja/menu.py'])]),
     ('기초 학습 음악이론', ('_build/music/', '_build/break/'), ['common/music/t*.html'], [('.', ['_build/music/build.py'])]),

@@ -19,11 +19,11 @@ P = dict(
  erase='<path d="M9 20h11"/><path d="M5 14l8-9 6 5.5-8 9H8z"/><path d="M9 9.5l6 5.5"/>', save='<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>', check='<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  lock='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', unlock='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/>',
  bot='<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M9.5 13v1M14.5 13v1M2.5 12.5v3M21.5 12.5v3"/>', two='<circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.4-3.5 2.6-5.5 5.5-5.5S13.6 15.5 14 19M15.5 14.2c2.9-.4 5 1.6 5.5 4.3"/>',
- flag='<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>', home='<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>', pass_='<path d="M5 12h13M13 6l6 6-6 6"/>', play='<path d="M8 5l11 7-11 7z"/>', up='<path d="M12 20V5M6 11l6-6 6 6"/>',
+ zoom='<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/>', flag='<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>', home='<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/>', pass_='<path d="M5 12h13M13 6l6 6-6 6"/>', play='<path d="M8 5l11 7-11 7z"/>', up='<path d="M12 20V5M6 11l6-6 6 6"/>',
 )
 def ic(n): return f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">{P[n]}</svg>'
 def icons(s): return re.sub(r'\{i:(\w+)\}', lambda m: ic(m[1]), s)   # 글 속 {i:이름} → 아이콘
-ROOMS = [('origami', '종이접기'), ('coloring', '컬러링'), ('sudoku', '스도쿠'), ('maze', '미로찾기'), ('spot', '틀린 그림 찾기'), ('board', '판 놀이')]
+ROOMS = [('origami', '종이접기'), ('coloring', '컬러링'), ('sudoku', '스도쿠'), ('maze', '미로찾기'), ('spot', '틀린 그림 찾기'), ('hidden', '숨은 그림 찾기'), ('board', '판 놀이')]
 FOOT = ('<footer class="hjfoot"><p>만든 사람: 초등교사 홍지희</p><p class="hj-contact">' +
         re.search(r'<p class="hj-contact">(.*?)</p>', rd(ROOT / '_build/origami/foot.html'), re.S)[1] + '</p></footer>')
 def watch():
