@@ -19,6 +19,8 @@ ROOMS = [
     ('창체 자료 만들기', '만들기, 검토, 올리기', [('편집실 열기', 'https://claude.ai/artifact/3Y5qeKjsKip3TkCZqZzf4m'), ('공개 자료실', '../../project/changche/index.html')]),
     ('내 승진점수', '내 기록으로 계산', [('열기', 'https://claude.ai/artifact/6fdBGvMmETG9j3NM5K7c9F')]),
     ('초등 승진점수 계산기', '경력과 가산점을 직접 넣어 계산', [('열기', 'https://claude.ai/artifact/6yq8TmTGXYn3oRTYxzBnE3')]),
+    # 2026-12-31 선생님 요청: 메일을 새로 보내지 않고, 선생님 구글 로그인으로만 보이는 곳을 엶(예전에 받은 메일 검색 · 스크립트 속성 PW)
+    ('교사 메뉴 비밀번호 찾기', '내 메일함에서 검색, 내 구글 로그인 필요', [('찾기', 'https://mail.google.com/mail/?authuser=hongjihee1005@gmail.com#search/subject%3A%22%EA%B5%90%EC%82%AC%20%EB%A9%94%EB%89%B4%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%22'), ('구글 설정에서 보기', 'https://script.google.com/home')]),
 ]
 q = lambda s: html.escape(s, quote=True)
 nw = lambda u: ' target="_blank" rel="noopener"'
