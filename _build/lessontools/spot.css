@@ -8,7 +8,14 @@
 .sp-stage.full{position:fixed;inset:0;z-index:300;border-radius:0;aspect-ratio:auto;background:#1B2230}
 .sp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:18px;font-size:16px;line-height:1.6}
 .sp-foot span{flex:1 1 auto}.sp-foot #spNo{flex:none;font-weight:700}.sp-foot #spNo:empty{display:none}
+#spFull{white-space:nowrap}
+.sp-ms{margin-top:22px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.sp-ms h2{font-size:19px!important;margin:0 0 6px!important}.sp-ms p{font-size:16px;line-height:1.6;margin:0 0 12px}
+.sp-mons{position:relative;max-height:220px}.sp-mons[hidden],#spMonB[hidden]{display:none!important}
+.sp-mon.sp-mon{position:absolute;box-sizing:border-box!important;margin:0!important;padding:0!important;min-height:0!important;border:3px solid var(--paper)!important;border-radius:9px!important;background:#fff!important;color:#1A2E50!important;outline:1.5px solid #8C97A8;outline-offset:-3px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:inherit}
+.sp-mon b{font-size:24px;line-height:1}.sp-mon small{font-size:14px;white-space:nowrap}.sp-mon[aria-pressed=true]{background:#1A2E50!important;color:#fff!important}.sp-mon:focus-visible{outline:3px solid #5B9BFF}
 .sp-web{padding:4px 0 14px;font-size:16px;line-height:1.7}.sp-web ol{margin:0;padding-left:1.3em}.sp-web li{margin:6px 0}
 #spMark{display:inline-block;margin:2px 0;padding:9px 16px;border-radius:8px;background:#1A2E50;color:#fff!important;font-weight:700;text-decoration:none;cursor:grab}
 .sp-web[hidden],#spOff[hidden],#spCap[hidden]{display:none!important}
+/* 다른 모니터 칸이 있어 연습 그림을 화면 높이에 맞춤 */
+@media(min-width:1000px){.wb-r>div:has(>.sp-stage){max-width:clamp(576px,calc((100vh - 390px)*1.6),1440px);margin:0 auto}}
 @media print{.sp-stage{display:none}}

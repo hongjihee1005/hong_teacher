@@ -1,9 +1,10 @@
 /* 화면 스팟의 알맹이(2026-12-31 선생님 요청) — 스팟 하나 + 조절 줄.
    이 함수는 글자 그대로 즐겨찾기 단추(북마클릿)에도 들어가 다른 누리집에서 돌아가므로:
    밖의 것을 쓰지 말 것 · innerHTML/<style>을 쓰지 말 것(누리집의 보안 규칙에 막힘) · 줄 끝 주석(//)을 쓰지 말 것.
-   o = {s: 값, host: 스팟이 놓일 칸(없으면 쪽 전체), hold: 눌러서 멈추기·휠로 크기, bar: 아래 조절 줄, extra: [[글, 함수]…], save, close} */
+   o = {s: 값, host: 스팟이 놓일 칸(없으면 쪽 전체), hold: 눌러서 멈추기·휠로 크기, bar: 아래 조절 줄, extra: [[글, 함수]…], save, close,
+   win: 다른 창에 그릴 때 그 창, k: 크기 배율, moved: 움직였을 때, hd: 멈춤을 창끼리 함께 쓰는 것} */
 function HJSpot(o) {
-  var D = document, W = window, S = o.s, host = o.host || null, subs = [], held = false, P = { x: 0, y: 0 }, up = false;
+  var W = o.win || window, D = W.document, S = o.s, host = o.host || null, subs = [], hd = o.hd || { v: false }, P = { x: 0, y: 0 }, up = false;
   var COL = [['노랑', '#FFE03A'], ['주황', '#FF9F2E'], ['분홍', '#FF6FA5'], ['초록', '#5FDC6B'], ['하늘', '#4FC3FF'], ['보라', '#B08CFF'], ['흰색', '#FFFFFF']];
   function el(t, css, kids) { var e = D.createElement(t); if (css) for (var k in css) e.style.setProperty(k, css[k], 'important'); (kids || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? D.createTextNode(c) : c); }); return e; }
   function rgba(c, a) { var n = parseInt(c.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
@@ -12,15 +13,17 @@ function HJSpot(o) {
   var dot = el('div', { position: 'absolute', left: '0', top: '0', 'border-radius': '50%', 'will-change': 'transform' });
   var lay = el('div', { all: 'initial', position: host ? 'absolute' : 'fixed', inset: '0', overflow: 'hidden', 'pointer-events': 'none', 'z-index': host ? '3' : '2147483646', display: 'block' }, [dot]);
   lay.setAttribute('aria-hidden', 'true');
+  function rad() { return S.r * (o.k ? o.k() : 1); }
   function draw() {
-    var r = S.r, dark = S.m === 'dark', c = S.c[S.m], a = S.a[S.m] / 100, st = dot.style;
+    var r = rad(), dark = S.m === 'dark', c = S.c[S.m], a = S.a[S.m] / 100, st = dot.style;
     st.setProperty('width', r * 2 + 'px', 'important'); st.setProperty('height', r * 2 + 'px', 'important');
     st.setProperty('background', dark ? (c ? rgba(c, .28) : 'transparent') : rgba(c, a), 'important');
     st.setProperty('box-shadow', dark ? '0 0 0 9999px rgba(0,0,0,' + a + ')' : '0 0 0 1.5px rgba(0,0,0,.14)', 'important');
     move();
   }
-  function move() { dot.style.setProperty('transform', 'translate(' + (P.x - S.r) + 'px,' + (P.y - S.r) + 'px)', 'important'); }
-  function set() { draw(); subs.forEach(function (f) { f(); }); if (o.save) o.save(S); }
+  function move() { dot.style.setProperty('transform', 'translate(' + (P.x - rad()) + 'px,' + (P.y - rad()) + 'px)', 'important'); }
+  function sync() { draw(); subs.forEach(function (f) { f(); }); }
+  function set() { sync(); if (o.save) o.save(S); }
   function size(d) { S.r = Math.max(30, Math.min(500, Math.round(S.r + d))); set(); }
 
   /* 조절하는 칸 : 쪽의 왼쪽(col)과 아래 줄(row)이 같은 것을 씀. 바깥 CSS가 닿지 않게 그림자 안에 */
@@ -42,7 +45,7 @@ function HJSpot(o) {
     '@media print{:host{display:none}}';
   function panel(row) {
     var h = D.createElement('div'), R = h.attachShadow({ mode: 'open' });
-    try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); R.adoptedStyleSheets = [sh]; } catch (e) { var t = D.createElement('style'); t.textContent = CSS; R.appendChild(t); }
+    try { var sh = new W.CSSStyleSheet(); sh.replaceSync(CSS); R.adoptedStyleSheets = [sh]; } catch (e) { var t = D.createElement('style'); t.textContent = CSS; R.appendChild(t); }
     function b(t, fn, c) { var e = el('button', null, [t]); e.type = 'button'; if (c) e.className = c; e.onclick = fn; return e; }
     function range(name, min, max, get, put, txt) {
       var i = D.createElement('input'), n = el('span'), v = el('output'), f = el('label', null, [el('i', null, [n, v]), i]); f.className = 'f';
@@ -73,13 +76,13 @@ function HJSpot(o) {
 
   var bar = o.bar ? panel(true) : null;
   function place() { var f = !host && D.fullscreenElement; f = f && f.tagName !== 'VIDEO' && f.tagName !== 'IFRAME' ? f : null; var p = host || f || D.documentElement; if (lay.parentNode !== p) p.appendChild(lay); if (bar && bar.parentNode !== p) p.appendChild(bar); }
-  function at(e) { var b = host ? host.getBoundingClientRect() : { left: 0, top: 0 }; P.x = e.clientX - b.left; P.y = e.clientY - b.top; move(); }
+  function at(e) { var b = host ? host.getBoundingClientRect() : { left: 0, top: 0 }; P.x = e.clientX - b.left; P.y = e.clientY - b.top; move(); if (o.moved) o.moved(P.x, P.y); }
   function onBar(e) { return bar && e.composedPath && e.composedPath().indexOf(bar) >= 0; }
   function mv(e) {
     if (bar) { var r = bar.getBoundingClientRect(), n = e.clientY > r.top - 70 && e.clientY < r.bottom + 70; bar.style.opacity = n ? '1' : '.3'; }
-    if (!held && !onBar(e)) at(e);
+    if (!hd.v && !onBar(e)) at(e);
   }
-  function dn(e) { if (onBar(e)) return; if (e.pointerType !== 'mouse') { at(e); return; } if (o.hold && !e.button) { held = !held; at(e); } }
+  function dn(e) { if (onBar(e)) return; if (e.pointerType !== 'mouse') { at(e); return; } if (!e.button && (typeof o.hold === 'function' ? o.hold() : o.hold)) { hd.v = !hd.v; at(e); } }
   function wh(e) { if (onBar(e)) return; e.preventDefault(); size(e.deltaY < 0 ? 12 : -12); }
   function ky(e) {
     var t = e.composedPath ? e.composedPath()[0] : e.target;
@@ -94,5 +97,5 @@ function HJSpot(o) {
   if (o.bar) { W.addEventListener('keydown', ky, true); if (o.hold) T.addEventListener('wheel', wh, { passive: false, capture: true }); }
   D.addEventListener('fullscreenchange', place);
   place(); var q = box(); P.x = o.at ? o.at[0] * q.w : q.w / 2; P.y = o.at ? o.at[1] * q.h : q.h / 2; draw();
-  return { off: off, panel: panel, state: S };
+  return { off: off, panel: panel, state: S, sync: sync, size: size, to: function (x, y) { P.x = x; P.y = y; move(); } };
 }
