@@ -2,7 +2,7 @@
 """오늘의 교실 산책: today/index.html을 만들고, 첫 화면(index.html)의 '오늘의 한 줄' 띠를 넣습니다.
 화면(2026-12-27): 그날의 명화가 실제 그림으로 크게 걸리고, 벽 빛깔은 그 그림에서 뽑음. 모양 today.css, 그림 today/img/(출처 pics.json).
     python3 _build/today/build.py      (그다음 python3 _build/theme/apply_theme.py)"""
-import json, pathlib, re, sys
+import base64, json, pathlib, re, sys
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[1]
 DATA = (H/'data.js').read_text(encoding='utf-8')
 ref = (R/'grade1/korean/sem1.html').read_text(encoding='utf-8')
@@ -10,6 +10,7 @@ FOOT = re.search(r'<footer class="hjfoot">.*?</footer>', ref, re.S).group(0)
 CCSS = re.search(r'<style id="hj-contact-css">.*?</style>', ref, re.S).group(0)
 FCSS = re.search(r'<style id="hjfoot-css">.*?</style>', ref, re.S).group(0)
 
+LOGO = 'data:image/webp;base64,' + base64.b64encode((R/'_build/logo/logo96.webp').read_bytes()).decode()   # 활동지 맨 아래 선생님 로고(종이 여백이 0이고 따로 인쇄 창을 써서 logo.js가 닿지 않음)
 PAGE_JS = r'''
 (function(){var $=function(s){return document.querySelector(s)};
 var W='https://ko.wikipedia.org/w/index.php?search=',Y='https://www.youtube.com/results?search_query=',G='https://artsandculture.google.com/search?q=';
@@ -61,7 +62,7 @@ function sheet(k){var h='',head,
   Q(1,'책 표지나 제목을 보고 어떤 이야기일지 짐작해 보세요.',L(2))+Q(2,'가장 기억에 남는 장면을 그리고, 한 줄로 설명해 보세요.',box(46)+L(1))+
   Q(3,'주인공에게 하고 싶은 말',L(2))+Q(4,'친구에게 추천하는 한 줄 · 별점','<div class="ws-stars">☆ ☆ ☆ ☆ ☆</div>'+L(1))}
  if(DOC){h=h.replace('<div class="ws-card">','<table width="100%" cellpadding="12" cellspacing="0" style="border:1.5pt solid #333;border-collapse:collapse;margin:6px 0 14px"><tr><td>').replace('<div class="ws-big">','<p style="margin:0;font-size:16pt;font-weight:bold">').replace('</div><p>','</p><p style="margin:4px 0 0">').replace('</p></div>','</p></td></tr></table>');return {head:head,name:name,h:h}}
- var el=document.getElementById('ws');el.innerHTML='<div class="ws-page"><div class="ws-head"><h2>'+head+'</h2><span>오늘의 교실 산책</span></div>'+name+h+'<div class="ws-foot">초등교사 홍지희 · hongjihee1005.github.io/hong_teacher</div></div>';
+ var el=document.getElementById('ws');el.innerHTML='<div class="ws-page" style="position:relative"><div class="ws-head"><h2>'+head+'</h2><span>오늘의 교실 산책</span></div>'+name+h+'<div class="ws-foot" style="position:absolute;right:18mm;bottom:5mm;margin:0;display:flex;align-items:center;gap:2.5mm"><img src="'+LOGO+'" alt="" style="width:9mm;height:9mm;border-radius:50%;flex:none">초등교사 홍지희 · hongjihee1005.github.io/hong_teacher</div></div>';
  hjPrint(el.innerHTML)}
 /* 활동지만 담은 보이지 않는 인쇄 창에서 인쇄: 확장 프로그램이 페이지에 끼워 넣은 아이콘이 함께 찍히지 않게 */
 function hjPrint(inner){inner=inner.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu,'');var f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -107,7 +108,7 @@ page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <details><summary>그림 출처</summary><p>모두 저작권 보호 기간이 끝난 작품이에요.</p><ul>{src}</ul></details></details>
 <dialog id="tdZoom" aria-label="그림 크게 보기"><img alt=""><button type="button">닫기</button></dialog>
 {FOOT}
-</main><div id="ws" aria-hidden="true"></div><script>{DATA}var AR={json.dumps({k: v['s'] for k, v in pic.items()})},CV={json.dumps(cv, ensure_ascii=False, separators=(',', ':'))};{PAGE_JS}</script></body></html>"""
+</main><div id="ws" aria-hidden="true"></div><script>{DATA}var AR={json.dumps({k: v['s'] for k, v in pic.items()})},CV={json.dumps(cv, ensure_ascii=False, separators=(',', ':'))},LOGO='{LOGO}';{PAGE_JS}</script></body></html>"""
 (R/'today').mkdir(exist_ok=True); (R/'today/index.html').write_text(page, encoding='utf-8')
 
 # 첫 화면 띠

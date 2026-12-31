@@ -8,9 +8,11 @@
 - 메뉴 쪽: theme.css의 .hj-mark에 그림이 글자로 들어 있음(그림을 바꾸면 그 줄도 바꿀 것)
 - 모든 쪽: 로고를 지우거나 숨기면 되돌리는 keep.js를 <!--hj-keep--> 조각으로 넣음
 - 가로로 긴 화면용 가운데 무대: <!--hj-wide--> 조각(_build/wide/wide.js)을 활동 화면(WIDE_IN)의 <body> 바로 뒤에
+- 3D 쪽의 인쇄물(배움 노트·종이접기 등): <!--hj-lgprint--> 조각(종이 아래 여백에만)
 - 자체 디자인 쪽: 이 파일이 <!--hj-logo--> 조각을 </body> 앞에 넣음(자동 보완 run_all.py가 돌림)
 """
 import base64, pathlib, re, sys
+from urllib.parse import quote
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 URI = 'data:image/webp;base64,' + base64.b64encode((HERE / 'logo96.webp').read_bytes()).decode()
@@ -27,6 +29,11 @@ def keeps(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git')) or '/_' in rel or 'http-equiv="refresh"' in s or '</body>' not in s: return False
     return 'hj-lgcss' in s or 'class="hj-mark"' in s or not ('WebGLRenderer' in s or 'HJRenderer' in s)
+# 3D 쪽(놀이·방탈출·종이접기)과 영어 책방은 화면 로고가 그림 안에 있으므로 인쇄에만: 종이 아래 여백 오른쪽 6.5mm(2026-12-31). 인쇄물에 로고를 스스로 넣는 놀이(play3d의 LN.logo)는 뺌
+PRN = '<!--hj-lgprint--><style>@page{@bottom-right{content:url("data:image/svg+xml,' + quote(f'<svg xmlns="http://www.w3.org/2000/svg" width="6.5mm" height="6.5mm" viewBox="0 0 96 96"><image width="96" height="96" href="{URI}"/></svg>', safe='') + '");vertical-align:middle}}</style><!--/hj-lgprint-->'
+def prints(f, s):
+    rel = f.relative_to(ROOT).as_posix()
+    return (not rel.startswith(('_', '.git') + SKIP) or rel == 'project/bookroom/index.html') and '/_' not in rel and 'print()' in s and ('WebGLRenderer' in s or 'HJRenderer' in s or rel == 'project/bookroom/index.html') and 'LN.logo' not in s and '@bottom-right' not in s and 'http-equiv="refresh"' not in s and '</body>' in s
 def target(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git') + SKIP) or '/_' in rel: return False
@@ -47,6 +54,8 @@ def apply(f):
     s = re.sub(r'<!--hj-logo-->.*?<!--/hj-logo-->', '', s, flags=re.S)
     if target(f, s):
         j = s.rfind('</body>'); s = s[:j] + f'<!--hj-logo--><script>{js("s")}\n{FOOT}</script><!--/hj-logo-->' + s[j:]
+    s = re.sub(r'<!--hj-lgprint-->.*?<!--/hj-lgprint-->', '', s, flags=re.S)
+    if prints(f, s): j = s.rfind('</body>'); s = s[:j] + PRN + s[j:]
     s = re.sub(r'<!--hj-keep-->.*?<!--/hj-keep-->', '', s, flags=re.S)
     if keeps(f, s): j = s.rfind('</body>'); s = s[:j] + KEEP + s[j:]
     s = re.sub(r'<!--hj-crn-->.*?<!--/hj-crn-->', '', s, flags=re.S)
