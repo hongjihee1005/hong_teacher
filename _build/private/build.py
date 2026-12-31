@@ -20,7 +20,7 @@ ROOMS = [
     ('내 승진점수', '내 기록으로 계산', [('열기', 'https://claude.ai/artifact/6fdBGvMmETG9j3NM5K7c9F')]),
     ('초등 승진점수 계산기', '경력과 가산점을 직접 넣어 계산', [('열기', 'https://claude.ai/artifact/6yq8TmTGXYn3oRTYxzBnE3')]),
     # 2026-12-31 선생님 요청: 메일을 새로 보내지 않고, 선생님 구글 로그인으로만 보이는 곳을 엶(예전에 받은 메일 검색 · 스크립트 속성 PW)
-    ('교사 메뉴 비밀번호 찾기', '내 메일함에서 검색, 내 구글 로그인 필요', [('찾기', 'https://mail.google.com/mail/?authuser=hongjihee1005@gmail.com#search/subject%3A%22%EA%B5%90%EC%82%AC%20%EB%A9%94%EB%89%B4%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%22'), ('구글 설정에서 보기', 'https://script.google.com/home')]),
+    ('교사 메뉴 비밀번호 찾기', '프로젝트 설정, 스크립트 속성의 PW', [('찾기', 'https://script.google.com/home'), ('예전 메일 검색', 'https://mail.google.com/mail/?authuser=hongjihee1005@gmail.com#search/subject%3A%22%EA%B5%90%EC%82%AC%20%EB%A9%94%EB%89%B4%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%22')]),
 ]
 q = lambda s: html.escape(s, quote=True)
 nw = lambda u: ' target="_blank" rel="noopener"'
@@ -45,6 +45,8 @@ CSS = '''
 .pv-w li{position:relative;padding-right:34px}.pv-w .m{flex:1;padding:17px 0}.pv-w b{display:block}.pv-w li::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s;pointer-events:none}.pv-w .m::after{content:"";position:absolute;right:0;top:0;bottom:0;width:34px}
 .pv-w b{font-size:20px;font-weight:700;letter-spacing:-.02em}.pv-w small{color:var(--soft);font-size:15.5px}.pv-w .m:hover b{text-decoration:underline;text-underline-offset:5px}.pv-w li:has(.m:hover)::after{border-color:var(--acc);transform:translateX(4px) rotate(45deg)}
 .pv-w .s{display:flex;align-items:center;padding:0 14px;font-weight:650;color:var(--acc)}.pv-w .s:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+/* 교사 메뉴 비밀번호 바꾸기(2026-12-31 선생님 요청): 이 화면에서 코드만 만듦, 아무 데도 보내지 않음 */
+.pv-c{max-width:820px;margin-top:22px}.pv-c summary{min-height:44px;padding:8px 0;font-size:18px;font-weight:700;cursor:pointer}.pv-c form{display:grid;gap:12px;max-width:460px;padding-bottom:30px}.pv-c p{margin:0}.pv-c .lt-in{width:100%;box-sizing:border-box}.pv-c textarea{font-size:15px;line-height:1.5;resize:none;word-break:break-all;min-height:112px;margin-bottom:12px}.pv-c ol{margin:6px 0 14px;padding-left:1.3em}.pv-c a{color:var(--acc)}
 /* 자료 탭: 표지 책꽂이와 목록 */
 .pv-t{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}
 .pv-t a,.pv-g a{color:inherit;text-decoration:none;display:block}
@@ -73,6 +75,9 @@ $('pvO').addEventListener('click',function(){try{sessionStorage.removeItem(K);lo
 Object.keys(T).forEach(function(k,i,a){T[k].onclick=function(){history.replaceState(null,'',k==='lib'?'#lib':location.pathname);tab(k)};T[k].onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=T[a[1-i]];n.click();n.focus()}}});
 $('pvQ').addEventListener('input',function(){var w=this.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;P.lib.querySelectorAll('li').forEach(function(l){var s=l.closest('section'),t=(l.textContent+(s?s.querySelector('h2').textContent:'')).toLowerCase();l.hidden=!w.every(function(x){return t.indexOf(x)>=0});if(!l.hidden)n++});
  P.lib.querySelectorAll('section').forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});$('pvN').hidden=n>0});
+$('pcF').addEventListener('submit',async function(e){e.preventDefault();var a=$('pcA').value.trim(),m=a.length<8?'여덟 글자 이상으로 넣어 주세요.':a!==$('pcB').value.trim()?'두 번 넣은 비밀번호가 서로 달라요.':'';$('pcE').textContent=m;$('pcR').hidden=true;if(m)return;
+ $('pcT').value='hong_teacher 사이트의 교사 메뉴 비밀번호 코드(theme.js의 TH)를 이걸로 바꿔 줘: '+await sha('hj-teacher:'+a);$('pcC').textContent='복사하기';$('pcR').hidden=false});
+$('pcC').addEventListener('click',async function(){try{await navigator.clipboard.writeText($('pcT').value);this.textContent='복사했어요'}catch(e){$('pcT').select();this.textContent='글을 길게 눌러 복사해 주세요'}});
 window.addEventListener('hashchange',byHash);byHash();show(ok());
 })()''' % (H, KEY)
 PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
@@ -86,7 +91,13 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <p id="pvHT" hidden>힌트: 생일</p></form></section>
 <div id="pvRoom" hidden><!--slot--><div role="tablist" id="pvT" aria-label="개인 방"><button type="button" role="tab" id="tWork" aria-controls="pWork">업무</button><button type="button" role="tab" id="tLib" aria-controls="pLib">자료</button></div><!--/slot-->
 <div class="pv-hd"><input class="lt-in" id="pvQ" type="search" placeholder="자료 찾기" aria-label="자료 찾기"><button type="button" id="pvO">닫고 잠그기</button></div>
-<section id="pWork" role="tabpanel" aria-labelledby="tWork"><ul class="pv-w">{work}</ul></section>
+<section id="pWork" role="tabpanel" aria-labelledby="tWork"><ul class="pv-w">{work}</ul>
+<details class="pv-c"><summary>교사 메뉴 비밀번호 바꾸기</summary><form id="pcF" autocomplete="off">
+<p>새 비밀번호는 이 화면 밖으로 나가지 않아요. 여덟 글자 이상으로, 생일이나 전화번호는 피해 주세요.</p>
+<input class="lt-in" type="password" id="pcA" autocomplete="new-password" aria-label="새 비밀번호" placeholder="새 비밀번호"><input class="lt-in" type="password" id="pcB" autocomplete="new-password" aria-label="새 비밀번호 한 번 더" placeholder="한 번 더">
+<p class="pv-err" id="pcE" role="alert"></p><button type="submit" class="lt-btn go">바꿀 코드 만들기</button>
+<div id="pcR" hidden><ol><li>아래 글을 복사해 Claude에게 보내기(비밀번호가 아니라 코드예요)</li><li><a href="https://script.google.com/home" target="_blank" rel="noopener">구글 설정</a>의 스크립트 속성 PW 값도 새 비밀번호로 고치기</li></ol>
+<textarea class="lt-in" id="pcT" readonly rows="4" aria-label="Claude에게 보낼 글"></textarea><button type="button" class="lt-btn" id="pcC">복사하기</button></div></form></details></section>
 <section id="pLib" role="tabpanel" aria-labelledby="tLib"><ul class="pv-t">{top}</ul><div class="pv-g">{rest}</div><p id="pvN" class="lt-msg" hidden>찾는 자료가 없어요.</p></section></div>
 </main><script>{JS}</script></body></html>
 '''
