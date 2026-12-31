@@ -56,7 +56,7 @@ CSS = f'''
 {Q}.bs-s a.no{{opacity:.38}}{Q}.bs-s a.no:is(:hover,:focus-visible){{opacity:1}}
 @media (min-width:1001px){{{Q}.bs{{margin-top:-46px}}}}
 @media (max-width:1000px){{{Q}.bs-m{{grid-template-columns:minmax(0,1fr)}}{Q}.bs-d{{margin-bottom:22px}}{Q}.bs-d>div{{grid-template-columns:1fr 1fr}}}}
-@media (max-width:760px){{{Q}.bs-r{{grid-template-columns:minmax(0,1fr)}}{Q}.bs-s{{grid-column:1;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}{Q}.bs strong{{white-space:normal;font-size:17px}}{Q}.bs-g{{gap:0 16px}}{Q}.bs-g button{{font-size:18px}}}}
+@media (max-width:760px){{{Q}.bs-r{{grid-template-columns:repeat(4,minmax(0,1fr))}}{Q}.bs-s{{order:2;grid-column:span 2}}{Q}.bs-s:is(:nth-child(1),:nth-child(3),:nth-child(4)){{grid-column:1/-1}}{Q}.bs-s:is(:nth-child(1),:nth-child(2),:nth-child(7)){{order:1}}{Q}.bs strong{{white-space:normal;font-size:17px}}{Q}.bs-g{{gap:0 16px}}{Q}.bs-g button{{font-size:18px}}}}
 '''
 JS = '''(function(){var K='hj-grade',R=document.querySelector('.bs'),B=[].slice.call(R.querySelectorAll('.bs-g button')),L=[].slice.call(R.querySelectorAll('a')),d=new Date(),p=function(n){return(n<10?'0':'')+n},D=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
 document.getElementById('bsT').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일';
