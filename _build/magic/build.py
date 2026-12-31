@@ -81,7 +81,7 @@ def build(t, k, bk=None, gb=''):
     sh = noemo(sheet(t))
     if bk is None: return top + body + js + sh
     out = OUT / f'{i}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t["title"]} · 수학 마술 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{t["intro"]}">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t["title"]} · 수학 마술 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{t["intro"]}">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{gb}\n{rd(ROOT / "_build/break/base.css")}\n:root{{--c:{c};--d:{d};--acc:{d}}}\n{rd(HERE / "seal.css")}</style></head><body data-v="play">\n{top}\n<main>\n{body}\n</main>\n{kit.FOOT}\n<div id="mjSheet">{sh}</div>\n'
          f'<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False

@@ -31,7 +31,7 @@ def build(t, bk=None):
     js = f'window.LID={json.dumps(k)};\n' + rd('art.js') + rd('acts.js') + rd('life.js')
     if bk is None: return body + js + SHEET
     out = OUT / f'{k}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 생활 속 수학 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{desc}">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{name} · 생활 속 수학 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{desc}">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{face("lF", "su-h")}\n{bs("base.css")}\n{rd("room.css")}</style></head><body data-v="play" data-a="{"shop" if k == "day" else k}">\n<main>\n{body}\n</main>\n{SHEET if k == "allow" else ""}\n{kit.FOOT}\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True

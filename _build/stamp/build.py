@@ -34,7 +34,7 @@ CR = ('<p style="font-size:14px;margin:8px 0 0">&copy; 초등교사 홍지희. �
 HAND = '<div class="logo" translate="no" lang="zh-Hant">印</div>'
 assert HAND in SRC   # 자료실 판만 제목 옆을 입체 도장 그림으로
 hong = (SRC.replace(HAND, '<img class="t-obj" src="../../img/home/t-stamp.webp" width="600" height="440" alt="" style="height:clamp(74px,6.6vw,112px);width:auto;flex:none">').replace('<!--HJ-HEAD-->', rd(OG / 'head_snip.html') + CREDIT_CSS)
-           .replace('<!--HJ-FOOT-->', '<div class="creditbar"><a class="tolist" href="../index.html">📋 자료 목록으로</a>' + FOOT + '</div>' + SHOW_CONTACT)
+           .replace('<!--HJ-FOOT-->', '<div class="creditbar"><a class="tolist" href="../../tools/index.html">📋 자료 목록으로</a>' + FOOT + '</div>' + SHOW_CONTACT)
            .replace('<!--HJ-HOME-->', rd(OG / 'home.html').replace('{HOME}', '../../index.html') + TOLIST))
 alone = (SRC.replace('<!--HJ-HEAD-->', rd(OG / 'head_snip.html') + CREDIT_CSS)
             .replace('<!--HJ-FOOT-->', '<div class="creditbar">' + FOOT.replace('</footer>', CR + '</footer>') + '</div>')

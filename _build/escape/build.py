@@ -229,7 +229,7 @@ def build_board():
 <div id="dr"></div>""")
     js = f"window.EB={json.dumps(dict(rooms=L), ensure_ascii=False, separators=(',', ':'))};\n" + rd(B / 'board.js'); out = OUT / 'board.html'; old = rd(out) if out.exists() else ''
     face = lambda k, f: f'@font-face{{font-family:{k};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode((ROOT / f"_build/play3d/fonts/{f}.woff2").read_bytes()).decode()}) format("woff2")}}'
-    s = ('<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>모둠 대항 점수판 · 수학 방탈출 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="수학 방탈출을 모둠끼리 겨룰 때 교실 화면에 띄우는 점수판이에요.">\n<meta name="hj-notheme" content="1">\n'
+    s = ('<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>모둠 대항 점수판 · 수학 방탈출 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="수학 방탈출을 모둠끼리 겨룰 때 교실 화면에 띄우는 점수판이에요.">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{kit.font(body + js + kit.FOOT, old)}\n{face("eH", "su-h")}\n{face("eB", "su-b")}\n{rd(ROOT / "_build/break/base.css")}\n{rd(B / "room.css")}</style></head><body>\n<main>\n{body}\n</main>\n{kit.FOOT}\n<script>{rd(ROOT / "_build/break/base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True

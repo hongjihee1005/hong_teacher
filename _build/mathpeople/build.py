@@ -73,7 +73,7 @@ def build(k, bk=None):
     acts = rd('acts.js').split('if (typeof module')[0]; js = f"window.SPR={json.dumps({k: v for k, v in SPR.items() if k.split('-')[-1] in USE.get(p['act']['w'], ()) or p['act']['w'] == 'color' and k[0] == 'h'})};\nwindow.MP={json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')};\n{acts}\n{rd('room.js')}"
     if bk is None: return body + js + sheet(p)
     out = OUT / f'{i}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{p["name"]} · 수학자 이야기 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{p["name"]}({esc(p["en"])}) — {esc(p["nick"])}. 이야기, 해 보기, 발견, 확인 문제.">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{p["name"]} · 수학자 이야기 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{p["name"]}({esc(p["en"])}) — {esc(p["nick"])}. 이야기, 해 보기, 발견, 확인 문제.">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{face("hF", "su-h")}\n{bs("base.css")}\n{rd("room.css")}</style></head><body data-v="play" data-s="0" style="--fog:{art.FOG[i]};--tx:{tx};--hi:{hi};--tx1:{t1}">\n{art.DEFS}\n{body}\n{kit.FOOT}\n<div id="mpSheet">{sheet(p)}</div>\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True

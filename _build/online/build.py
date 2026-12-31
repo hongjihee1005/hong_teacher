@@ -9,7 +9,7 @@ HALLS = [
     ('tube', '유튜브 영상', '한 편에 몇 분, 배운 것을 영상으로 다시 봐요.', '../youtube/index.html', '#FFD0C2', ['tv.webp'],
      [('수학', [(f'{g}학년', f'../grade{g}/math/videos/index.html') for g in range(1, 7)]),
       ('과학', [(f'{g}학년', f'../grade{g}/science/videos/index.html') for g in (3, 4, 5)]),
-      ('사회', [('3학년 사회', '../grade3/social/videos/index.html'), ('초등역사', '../common/history/index.html')])]),
+      ('사회', [('3학년', '../grade3/social/videos/index.html'), ('4학년', '../grade4/social/videos/index.html'), ('초등역사', '../common/history/index.html')])]),
     ('three', '3D 체험관', '입체 놀이와 방탈출에서 직접 움직여 봐요.', P3 + 'index.html', '#BFE3EE', [P3 + f'img/{k}.webp' for k in ('world', 'balloon', 'robot', 'forest')],
      [('학년', [(f'{g}학년', f'{P3}index.html#g{g}') for g in range(1, 7)]),
       ('과목', [('수학', P3 + 'index.html#all-math'), ('과학', P3 + 'index.html#all-science'), ('국어, 영어', P3 + 'index.html#all-lang'), ('사회', P3 + 'index.html#all-social'), ('예술', P3 + 'index.html#all-art')]),

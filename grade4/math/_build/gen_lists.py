@@ -218,7 +218,7 @@ def build(sem):
                 '</div>\n'
                 '<p class="gsub">활동지 맨 뒤 <b>마지막 한 장</b>이 교사용 정답입니다. 학생용으로 뽑을 때는 인쇄 범위에서 그 한 장만 빼면 됩니다.</p>\n')
     open(f'{R}/grade4/math/{STD}/index.html', 'w', encoding='utf-8').write(
-        page(R + '/grade3/math/sem1-soop/index.html', f'4학년 {LB} 수학 · 홍지희 선생님 버전 · 초등교사 홍지희', None, ''.join(body)))
+        page(R + '/grade3/math/sem1-soop/index.html', f'4학년 {LB} 수학 · 홍지희 선생님 버전 · 초등교사 홍지희', None, ''.join(body)).replace('../sem1/index.html">1학기 교과서 차시 버전<', f'../{TBD}/index.html">{LB} 교과서 차시 버전<'))
 
     # ---------- README (교과서) ----------
     rows = '\n'.join(f'| {n}. {nm} | `u{n}-{slug}.html` | {count(D[n]["tb"]["lessons"])} | {TB_SRC[n]} |' for n, slug, nm, nb, e in UNITS)

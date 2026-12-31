@@ -83,7 +83,7 @@ def build(k, bk=None):
     out = OUT / f'{k}.html'; old = out.read_text(encoding='utf-8') if out.exists() else ''; bs = lambda f: (ROOT / '_build/break' / f).read_text(encoding='utf-8')
     css = rd('room.css').replace('{FLOOR}', floor() if k == 'survey' else '').replace('{SHEET}', rd('sheet.css') if k == 'sheet' else '') + (rd(f'{k}.css') if k in ('picto', 'lab') else '')
     fs = face('cgF', 'su-h') + (face('cgN', 'sr-eb') + face('cgT', 'gb-r') if k == 'news' else '') + (face('cgB', 'su-b') if k in ('picto', 'lab') else '') + (face('cgR', 'sr-eb') + face('cgP', 'bf') + face('cgD', 'dg') + face('cgS', 'sm') if k == 'lab' else '')
-    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t[1]} · 우리 반 그래프 · 수학게임 · 기타 · 초등교사 홍지희</title>\n<meta name="description" content="{DESC[k]}">\n<meta name="hj-notheme" content="1">\n'
+    s = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>{t[1]} · 우리 반 그래프 · 수학게임 · 교육 프로그램 · 초등교사 홍지희</title>\n<meta name="description" content="{DESC[k]}">\n<meta name="hj-notheme" content="1">\n'
          f'<style>{bk}\n{fs}\n{bs("base.css")}\n{css}</style></head><body data-v="play" data-pg="{k}">\n<main>\n{body}\n</main>\n<div id="pr"></div>\n{kit.FOOT}\n<script>{bs("base.js")}</script>\n<script>{js}</script>\n<script>{kit.watch()}</script>\n</body></html>\n')
     if kit.bare(old) == s: return False
     out.write_text(s, encoding='utf-8'); return True

@@ -50,5 +50,5 @@ def main(E, N, edu):
 <div class="g-find"><label>교과<select id="gs"><option value="">모든 교과</option>{opt}</select></label><label>학년<select id="gg"><option value="">모든 학년</option>{''.join(f'<option value="{i}">{i}학년</option>' for i in range(1, 7))}</select></label><output id="gn"></output></div>
 {chr(10).join(out)}
 <div class="g-nt"><p>'기대하는 점'은 이 놀이로 이루고 싶은 바를 적은 것이고, 연구로 효과를 확인한 결과는 아니에요.</p><p>성취기준은 2022 개정 교육과정의 번호와 글이에요. 놀이가 그 성취기준을 모두 다루는 것은 아니고, 이어지는 것을 골라 적었어요. 학년은 대강 맞춘 것이에요.</p><p>만든 사람: 초등교사 홍지희</p></div>
-<p><a id="hj-home" href="../../index.html">🏠 홈</a> <a class="tolist" href="../index.html">자료 목록으로</a></p></main><script>{JS}</script></body></html>'''
+<p><a id="hj-home" href="../../index.html">🏠 홈</a> <a class="tolist" href="../play3d/index.html">3D 체험관으로</a></p></main><script>{JS}</script></body></html>'''
     p = ROOT / 'project/guide3d/index.html'; p.parent.mkdir(exist_ok=True); p.write_text(s, encoding='utf-8'); print('project/guide3d/index.html', len(out), '가지')

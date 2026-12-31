@@ -41,7 +41,7 @@ def crumb(m, rel):
             out.append(f'<a class="c-link c-home" href="{href}">{HOME_SVG}<span>홈</span></a>')
         else:
             lab = clean(lab); lab = RENAME.get(lab, lab)
-            if href.endswith('special/index.html'): href = href[:-len('special/index.html')] + 'project/index.html'
+            if posixpath.normpath(posixpath.join(posixpath.dirname(rel), href)) == 'special/index.html': href = posixpath.relpath('project/index.html', posixpath.dirname(rel) or '.')
             out.append(f'<a class="c-link" href="{href}">{lab}</a>')
     mm = re.match(r'grade\d/\w+/sem(\d)(?:-(\w+))?/index\.html$', rel.replace('\\', '/'))
     if mm and out:
@@ -296,7 +296,7 @@ GRADES = [(f'{n}학년', f'grade{n}/index.html') for n in range(1, 7)]
 TOOLS = [('수업 화면', None), ('화면 캡처', 'lesson-tools/capture.html'), ('부분 확대', 'lesson-tools/zoom.html'), ('화면 띄워 두기', 'lesson-tools/pin.html'), ('화면 스팟', 'lesson-tools/spot.html'), ('포스트잇 보드', 'lesson-tools/postit.html'),
          ('문서·링크', None), ('PDF 자르기·합치기', 'pdf/index.html'), ('서명 받기', 'sign/index.html'), ('QR 코드 만들기', 'qr/index.html'), ('인터넷 주소 줄이기', 'shorturl/index.html'),
          ('만들기·인쇄', None), ('이름표·라벨 인쇄', 'label/index.html'), ('상장·수료증 만들기', 'cert/index.html'), ('도장 만들기', 'project/stamp/index.html'), ('계절·행사 만들기', 'craft/index.html'),
-         ('그 밖에', None), ('교실 도구 전체 보기', 'tools/index.html')]
+         ('그 밖에', None), ('모든 도구 보기', 'tools/index.html')]
 # 업무 펼침(2026-12-11 선생님 요청: 반편성 도우미를 업무 메뉴에) — 묶음 단추도 선생님 모드에서만
 WORK = [('오늘의 업무', 'work/index.html'), ('반편성 도우미', 'work/class-assign/index.html'), ('예산요구서 근거 찾기', 'work/budget/index.html'), ('감염병 코드 판별기', 'work/disease-code/index.html'), ('연수 이력 계산기', 'work/training/index.html'), ('개인 방', 'work/private/index.html')]  # 2026-12-26: 업무 전체 보기는 오늘의 업무에, 개인 자료방은 개인 방에 합침. 목록을 바꾸면 _build/work/shell.py의 TOOLS도
 GNAV = [('a', '우리 반 교실', 'class/index.html'), ('dd', '학년별 수업', GRADES), ('a', '기초 학습', 'common/index.html'), ('a', '교육 프로그램', 'project/index.html'),
