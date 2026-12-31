@@ -20,7 +20,7 @@ ROOMS = [
     ('내 승진점수', '내 기록으로 계산', [('열기', 'https://claude.ai/artifact/6fdBGvMmETG9j3NM5K7c9F')]),
     ('초등 승진점수 계산기', '경력과 가산점을 직접 넣어 계산', [('열기', 'https://claude.ai/artifact/6yq8TmTGXYn3oRTYxzBnE3')]),
     # 2026-12-31 선생님 요청: 메일을 새로 보내지 않고, 선생님 구글 로그인으로만 보이는 곳을 엶(예전에 받은 메일 검색 · 스크립트 속성 PW)
-    ('교사 메뉴 비밀번호 찾기', '프로젝트 설정, 스크립트 속성의 PW', [('찾기', 'https://script.google.com/home'), ('예전 메일 검색', 'https://mail.google.com/mail/?authuser=hongjihee1005@gmail.com#search/subject%3A%22%EA%B5%90%EC%82%AC%20%EB%A9%94%EB%89%B4%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%22')]),
+    ('교사 메뉴 (메인 선생님 컴퓨터) 비밀번호 찾기', '프로젝트 설정, 스크립트 속성의 PW', [('찾기', 'https://script.google.com/home'), ('예전 메일 검색', 'https://mail.google.com/mail/?authuser=hongjihee1005@gmail.com#search/subject%3A%22%EA%B5%90%EC%82%AC%20%EB%A9%94%EB%89%B4%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%22')]),
 ]
 q = lambda s: html.escape(s, quote=True)
 nw = lambda u: ' target="_blank" rel="noopener"'
@@ -94,7 +94,7 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <div class="pv-hd"><input class="lt-in" id="pvQ" type="search" placeholder="자료 찾기" aria-label="자료 찾기"><button type="button" id="pvO">닫고 잠그기</button></div>
 <section id="pWork" role="tabpanel" aria-labelledby="tWork"><ul class="pv-w">{work}</ul>
 <details class="pv-c"><summary>비밀번호 바꾸기</summary><form id="pcF" autocomplete="off">
-<div class="pv-k" role="radiogroup" aria-label="바꿀 비밀번호"><label><input type="radio" name="pcK" value="private" checked>개인 방(이 방)</label><label><input type="radio" name="pcK" value="teacher">교사 메뉴</label></div>
+<div class="pv-k" role="radiogroup" aria-label="바꿀 비밀번호"><label><input type="radio" name="pcK" value="private" checked>개인 방(이 방)</label><label><input type="radio" name="pcK" value="teacher">교사 메뉴 (메인 선생님 컴퓨터)</label></div>
 <p>새 비밀번호는 이 화면 밖으로 나가지 않아요. 여덟 글자 이상으로, 생일이나 전화번호는 피해 주세요.</p>
 <input class="lt-in" type="password" id="pcA" autocomplete="new-password" aria-label="새 비밀번호" placeholder="새 비밀번호"><input class="lt-in" type="password" id="pcB" autocomplete="new-password" aria-label="새 비밀번호 한 번 더" placeholder="한 번 더">
 <p class="pv-err" id="pcE" role="alert"></p><button type="submit" class="lt-btn go">바꿀 코드 만들기</button>
