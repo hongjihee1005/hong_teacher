@@ -17,7 +17,7 @@ I = dict(back='<path d="M15 5l-7 7 7 7"/>', down='<path d="M6 9l6 6 6-6"/>', go=
 ic = lambda n: f'<svg class="w-i" viewBox="0 0 24 24" aria-hidden="true">{I[n]}</svg>'
 # (열쇠, 이름, 주소(work/ 기준), 선생님 모드에서만 보임?)
 TOOLS = [('today', '오늘의 업무', 'index.html', 0), ('assign', '반편성 도우미', 'class-assign/index.html', 0), ('budget', '예산요구서 근거 찾기', 'budget/index.html', 0),
-         ('disease', '감염병 코드 판별기', 'disease-code/index.html', 0), ('training', '연수 이력 계산기', 'training/index.html', 0), ('private', '개인 방', 'private/index.html', 1)]
+         ('disease', '감염병 코드 판별기', 'disease-code/index.html', 0), ('training', '연수 이력 계산기', 'training/index.html', 0), ('todo', 'T할일모아', 'todo/index.html', 0), ('private', '개인 방', 'private/index.html', 1)]
 NAME = {k: n for k, n, *_ in TOOLS}
 OLD = {'work/menu/index.html': ('../index.html', '업무'), 'work/library/index.html': ('../private/index.html#lib', '개인 자료방'),
        'work/curriculum/index.html': ('../private/index.html', '개인 업무방'), 'work/changche/index.html': ('../private/index.html', '개인 업무방')}
@@ -43,6 +43,7 @@ def home():
       + tile('training', 'ring', f'{a("training", "연수 이력 계산기")}<div class="w-ring" id="wRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle class="v" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="0 100"/></svg><b></b></div><p id="wTr">목표에 맞춰 더 받을 연수</p>')
       + tile('budget', 'pic', f'<div>{a("budget", "예산요구서 근거 찾기")}<p>작년 요구서에 2027 지침 근거</p></div>{art.svg("budget")}')
       + tile('private', 'pic dark w-t', f'<div>{a("private", "개인 방")}<p><a href="private/index.html">업무</a><a href="private/index.html#lib">자료</a></p></div>{art.svg("private")}')
+      + tile('todo', 'w-big', f'<div>{a("todo", "T할일모아")}<p>캘린더와 여러 시트의 할 일을 모아 보는 앱</p><span class="w-go">처음 사용 안내 {ic("go")}</span></div>{art.svg("todo")}')
       + '</section><script>(function(){' + HIDE + '''
 var f=function(n){return Math.round(n*10)/10},r=document.getElementById("wRing"),t=document.getElementById("wTr"),D;
 try{D=JSON.parse(localStorage.getItem("hj-training-v1"))}catch(e){}

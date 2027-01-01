@@ -2,7 +2,8 @@
 # 열쇠: (진한 색, 바탕, 옅은 바탕, 어두운 화면에서 글자 색, 어두운 바탕)
 C = dict(today=('#2C4A6B', '#E9EDF1', '#F6F8FA', '#A9C6E6', '#1C2631'), assign=('#1D5B4B', '#CFE5DA', '#EFF6F2', '#8FD0B8', '#1A2B26'),
          budget=('#7A4A12', '#F6DFB4', '#FCF6EA', '#EDC07C', '#2E2618'), disease=('#9A2F3F', '#F8D6D3', '#FDF2F0', '#F2A5A8', '#311E21'),
-         training=('#4B3F8F', '#DDD9F5', '#F5F4FC', '#BDB4F2', '#23203A'), private=('#2B3036', '#D9D6CE', '#F5F4F0', '#D3CFC4', '#26272A'))
+         training=('#4B3F8F', '#DDD9F5', '#F5F4FC', '#BDB4F2', '#23203A'), private=('#2B3036', '#D9D6CE', '#F5F4F0', '#D3CFC4', '#26272A'),
+         todo=('#1F6B4A', '#D5E8C8', '#F4F9F0', '#9AD6A9', '#1D2B20'))
 def _r(x, y, w, h, f, r=4, e=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}"{e}/>'
 def _t(x, y, s, t, f='#23282F', w=700, a='start'): return f'<text x="{x}" y="{y}" font-size="{s}" font-weight="{w}" fill="{f}" text-anchor="{a}">{t}</text>'
 
@@ -46,5 +47,15 @@ def today():
     for i, w in enumerate((104, 80, 118)):
         y = 78 + i * 34; h += _r(78, y, 20, 20, '#2C4A6B' if i < 1 else '#fff', 5, ' stroke="#2C4A6B" stroke-width="2.500"') + _r(110, y + 7, w, 7, '#7D8894', 3.5)
     return h + '<path d="M82 88l5 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-F = dict(today=today, assign=assign, budget=budget, disease=disease, training=training, private=private)
+def todo():
+    h = ''
+    for x, y, c, t in ((18, 24, '#3F7FD0', '캘린더'), (18, 84, '#2F9A63', '시트'), (18, 144, '#2F9A63', '시트')):   # 여러 곳의 할 일이 칠판 하나로
+        h += _r(x, y, 86, 42, '#fff', 8) + _r(x + 10, y + 11, 20, 20, c, 4) + _t(x + 37, y + 27, 14, t)
+        h += f'<path d="M110 {y+21}C132 {y+21} 126 104 148 104" fill="none" stroke="#1F6B4A" stroke-width="3" stroke-linecap="round"/>'
+    h += _r(152, 20, 150, 168, '#C98A3E', 12) + _r(161, 29, 132, 150, '#1F5A41', 6)
+    for i, w in enumerate((66, 52, 72, 46)):
+        y = 44 + i * 33; h += f'<rect x="174" y="{y}" width="20" height="20" rx="5" fill="{"#fff" if i < 2 else "none"}" stroke="#fff" stroke-width="2.4"/>' + _r(204, y + 7, w, 6, '#fff', 3, ' opacity=".5"' if i < 2 else '')
+        if i < 2: h += f'<path d="M178 {y+10}l5 5 8-9" fill="none" stroke="#1F5A41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    return h
+F = dict(todo=todo, today=today, assign=assign, budget=budget, disease=disease, training=training, private=private)
 def svg(k): return f'<svg class="w-art" viewBox="0 0 320 200" aria-hidden="true">{F[k]().replace(".500", ".5")}</svg>'

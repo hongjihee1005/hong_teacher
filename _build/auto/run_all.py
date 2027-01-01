@@ -164,6 +164,7 @@ BUILDS = [  # (이름, 원본 폴더, 만들어지는 HTML(손대면 알아챌 �
     ('교실 도구 서명 받기', ('_build/sign/', '_build/linktools/page.html', '_build/linktools/page.css', '_build/linktools/common.js', '_build/class/qr.min.js', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['sign/index.html'], [('.', ['_build/sign/build.py'])]),
     ('업무 감염병 코드 판별기', ('_build/disease/', '_build/work/'), ['work/disease-code/index.html'], [('.', ['_build/disease/build.py'])]),
     ('업무 연수 이력 계산기', ('_build/training/', '_build/work/'), ['work/training/index.html'], [('.', ['_build/training/build.py'])]),
+    ('업무 T할일모아 안내', ('_build/todo/', '_build/work/'), ['work/todo/index.html'], [('.', ['_build/todo/build.py'])]),
     ('업무 개인 방', ('_build/private/', '_build/library/build.py', '_build/library/cover/', '_build/work/'), ['work/private/index.html'], [('.', ['_build/private/build.py'])]),
     ('업무 공통 틀(반편성·예산)', ('_build/work/',), ['work/class-assign/index.html', 'work/budget/index.html'], [('.', ['_build/work/shell.py'])]),
     ('교실 도구 이름표·라벨 인쇄', ('_build/label/', '_build/linktools/page.css', 'grade4/math/_build/sheets/base/', '_build/origami/foot.html', '_build/origami/home.html', '_build/origami/head_snip.html'), ['label/index.html'], [('.', ['_build/label/build.py'])]),
