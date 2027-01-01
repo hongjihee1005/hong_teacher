@@ -472,33 +472,34 @@ function Cell(x,y,w,h,plus,o={}){const L=plus==='L',nb=h*.17,cw=w*.27,bx=L?x+nb:
  const pz=h*1.0,px=L?bx+cw/2:bx+bw-cw/2,mx=L?bx+bw-cw*.52:bx+cw*.52;
  return s+OP(px,y+h/2,'+',pz,'#20262d')+OP(mx,y+h/2,'-',pz,'#fff')}
 /* 전구 알맹이: (cx, by)=꼭지쇠 아래 가운데, r=유리 반지름 */
+const BC=(cx,fx,fy,r,lw)=>P(`M${cx-fx} ${fy}q${fx*.13} ${-r*.34} ${fx*.26} 0q${fx*.13} ${r*.16} ${fx*.26} 0l${fx*.1} ${r*.24}`,E.fil,lw*1.1)+P(`M${cx+fx} ${fy}q${-fx*.13} ${-r*.34} ${-fx*.26} 0q${-fx*.13} ${r*.16} ${-fx*.26} 0l${-fx*.1} ${-r*.3}`,E.fil,lw*1.1);
 function Glass(cx,by,r,o={}){const sw=r*.95,sh=r*.62,gy=by-sh-r*1.12,lw=Math.max(3,r*.05);
  const g=`M${cx-sw*.42} ${by-sh}C${cx-sw*.46} ${by-sh-r*.3} ${cx-r} ${gy+r*.62} ${cx-r} ${gy}A${r} ${r} 0 0 1 ${cx+r} ${gy}C${cx+r} ${gy+r*.62} ${cx+sw*.46} ${by-sh-r*.3} ${cx+sw*.42} ${by-sh}z`;
  const ray=()=>{let q='';for(let a=-120;a<=120;a+=30){if(a===o.skip)continue;const t=(a-90)*Math.PI/180;q+=Ln(cx+Math.cos(t)*r*1.28,gy+Math.sin(t)*r*1.28,cx+Math.cos(t)*r*1.62,gy+Math.sin(t)*r*1.62,'#f7b500',r*.1)}return q};
  const fx=r*.34,fy=gy+r*.06,coil=c=>P(`M${cx-fx} ${fy}`+[0,1,2,3].map(i=>{const u=fx*2/4,x=cx-fx+i*u;return `Q${x+u*.25} ${fy-r*.34} ${x+u*.5} ${fy}Q${x+u*.75} ${fy+r*.16} ${x+u} ${fy}`}).join(''),c,lw*1.1);
  const leads=c=>o.broken?'':'';
- let s='';if(o.lit!=null)s+=G(Cc(cx,gy,r*1.24,'#fff3b0')+ray(),o.lit,o.ld||0);
- s+=P(g,E.edge,lw,E.glass);if(o.lit!=null)s+=G(P(g,'#d99a1c',lw,E.lit),o.lit,o.ld||0);
- s+=Ln(cx-fx,fy,cx-sw*.2,by-sh,E.fil,lw)+Ln(cx+fx,fy,cx+sw*.2,by-sh,E.fil,lw)+coil(E.fil)+(o.lit!=null?G(coil('#e8590c'),o.lit,o.ld||0):'');
+ let s='';const big=o.lv===2,ry2=()=>{let q='';for(let a=-120;a<=120;a+=20){const t=(a-90)*Math.PI/180;q+=Ln(cx+Math.cos(t)*r*1.66,gy+Math.sin(t)*r*1.66,cx+Math.cos(t)*r*2.12,gy+Math.sin(t)*r*2.12,'#f59f00',r*.13)}return q};if(o.lit!=null)s+=G((big?Cc(cx,gy,r*1.56,'#fff3b0')+Cc(cx,gy,r*1.28,'#ffe98a')+ry2():Cc(cx,gy,r*1.24,'#fff3b0')+ray()),o.lit,o.ld||0,o.lx);
+ s+=P(g,E.edge,lw,E.glass);if(o.lit!=null)s+=G(P(g,'#d99a1c',lw,big?'#ffd21f':E.lit),o.lit,o.ld||0,o.lx);
+ s+=Ln(cx-fx,fy,cx-sw*.2,by-sh,E.fil,lw)+Ln(cx+fx,fy,cx+sw*.2,by-sh,E.fil,lw)+(o.broken?BC(cx,fx,fy,r,lw):coil(E.fil))+(o.lit!=null?G(coil('#e8590c'),o.lit,o.ld||0,o.lx):'');
  s+=P(`M${cx-r*.62} ${gy-r*.3}Q${cx-r*.46} ${gy-r*.62} ${cx-r*.16} ${gy-r*.7}`,'#fff',lw*1.6);
  s+=R(cx-sw/2,by-sh,sw,sh,r*.06,E.metal,E.edge,lw);for(let i=1;i<4;i++)s+=Ln(cx-sw/2+3,by-sh+sh*i/4+r*.03,cx+sw/2-3,by-sh+sh*i/4-r*.03,E.edge,lw*.7);
  return {s,gy,fx,fy,sw,sh,coil:`Q`+coil('x').match(/ d="M[^Q]*Q([^"]*)"/)[1]}}
 /* 집게: 끝(x,y)에서 dir(1=오른쪽으로 뻗음, -1=왼쪽, 2=아래로) */
 function Clip(x,y,dir,c){const g=`${P('M0 -5L30 -13V-3L0 2z',E.edge,2.5,E.metal)}${P('M0 5L30 13V3L0 -2z',E.edge,2.5,E.metal)}${R(26,-17,56,34,10,c,null)}${R(38,-8,26,5,2,'#fff',null,0,' opacity=".45"')}`;
- return `<g transform="translate(${x},${y})${dir===2?' rotate(90)':dir===-1?' scale(-1,1)':''}">${g}</g>`}
+ return `<g transform="translate(${x},${y})${dir===3?' rotate(-90)':dir===2?' rotate(90)':dir===-1?' scale(-1,1)':''}">${g}</g>`}
 const CX=450,YA=470,YB=196;
 /* 회로 하나. lit: 불이 켜지는 차례(0=처음부터), cut: {at:'LB|RB|LA|RA', k}, L·R: 전선이 나타나는 차례, no:'L'|'R' 전선 없음,
    same: 두 전선이 모두 왼쪽 극에, empty: 전지 빠짐, tr:[왼쪽 전선, 전구, 오른쪽 전선] 길 따라가기 차례, flow: 전기가 흐르는 모습, nums: 번호 */
 function circ(b){const pl=b.plus||'L',cL=pl==='L'?E.red:E.navy,cR=b.same?cL:pl==='L'?E.navy:E.red,cut=[].concat(b.cut||[]),has=a=>cut.find(q=>q.at===a),gA=78,gB=112,x1=50,x2=850,r=54;let s='';
  const aL=CX-200+12-(has('LA')?gA:0),bL=CX-140+12-(has('LB')?gB:0),aR=CX+200-12+(has('RA')?gA:0),bR=CX+140-12+(has('RB')?gB:0);
  const pL=`M${aL-60} ${YA}H${x1+r}Q${x1} ${YA} ${x1} ${YA-r}V${YB+r}Q${x1} ${YB} ${x1+r} ${YB}H${bL-60}`;
- const pR=b.same?`M${bR+60} ${YB}H${x2-r}Q${x2} ${YB} ${x2} ${YB+r}V${606-r}Q${x2} 606 ${x2-r} 606H${CX-182+36}Q${CX-182} 606 ${CX-182} 568V560`:`M${bR+60} ${YB}H${x2-r}Q${x2} ${YB} ${x2} ${YB+r}V${YA-r}Q${x2} ${YA} ${x2-r} ${YA}H${aR+60}`;
+ const pR=b.plast?`M${CX+84} ${YB-102}V${YB-122}Q${CX+84} ${YB-152} ${CX+114} ${YB-152}H${x2-r}Q${x2} ${YB-152} ${x2} ${YB-152+r}V${YA-r}Q${x2} ${YA} ${x2-r} ${YA}H${aR+60}`:b.same?`M${bR+60} ${YB}H${x2-r}Q${x2} ${YB} ${x2} ${YB+r}V${606-r}Q${x2} 606 ${x2-r} 606H${CX-182+36}Q${CX-182} 606 ${CX-182} 568V560`:`M${bR+60} ${YB}H${x2-r}Q${x2} ${YB} ${x2} ${YB+r}V${YA-r}Q${x2} ${YA} ${x2-r} ${YA}H${aR+60}`;
  const wire=(d,c)=>P(d,c,13);
  /* 따라간 길: 전선 아래 노란 띠 */
  const halo=(d,k)=>P(d,E.trace,36,'none',K(k));
  if(b.tr){if(!b.no||b.no!=='L')s+=halo(`M${CX-188} ${YA}`+pL.replace(/^M[\d.-]+ [\d.-]+/,'')+`H${CX-128}`,b.tr[0]);if(b.tr[2]!=null)s+=halo(`M${CX+128} ${YB}`+pR.replace(/^M[\d.-]+ [\d.-]+/,'')+(b.same?'':`H${CX+188}`),b.tr[2])}
  /* 전구와 끼우개 */
- const gl=Glass(CX,YB-14,62,{lit:b.lit,ld:b.ld});
+ const gl=Glass(CX,YB-14-(b.loose?46:0),62,{lit:b.lit,ld:b.ld,broken:b.broken});
  if(b.tr&&b.tr[1]!=null)s+=P(`M${CX-130} ${YB}H${CX-26}V${YB-20}M${CX+26} ${YB-20}V${YB}H${CX+130}`,E.trace,30,'none',K(b.tr[1]));
  s+=R(CX-140,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX+94,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX-100,YB-20,200,46,12,'#fff',E.grey||'#8a94a6',4)+gl.s;
  if(b.tr&&b.tr[1]!=null){const q=gl;s+=P(`M${CX-94} ${YB+3}H${CX-26}V${YB-14-q.sh}L${CX-q.fx} ${q.fy}${q.coil}L${CX+26} ${YB-14-q.sh}V${YB+3}H${CX+94}`,E.hot,11,'none',K(b.tr[1]))}
@@ -509,7 +510,7 @@ function circ(b){const pl=b.plus||'L',cL=pl==='L'?E.red:E.navy,cR=b.same?cL:pl==
  /* 전선 */
  const el=(x,k)=>G(x,k);
  if(b.no!=='L')s+=el(wire(pL,cL)+Clip(aL,YA,-1,cL)+Clip(bL,YB,-1,cL),b.L);
- if(b.no!=='R')s+=el(wire(pR,cR)+Clip(bR,YB,1,cR)+(b.same?Clip(CX-182,YA+8,2,cR):Clip(aR,YA,1,cR)),b.R);
+ if(b.no!=='R')s+=el(wire(pR,cR)+(b.plast?Clip(CX+84,YB-20,3,cR):Clip(bR,YB,1,cR))+(b.same?Clip(CX-182,YA+8,2,cR):Clip(aR,YA,1,cR)),b.R);
  /* 전기가 흐르는 모습: 노란 점이 (+)극에서 (-)극 쪽으로 */
  if(b.flow!=null&&!b.same){const an=pl==='L'?['52','0']:['0','52'],mv=`<animate attributeName="stroke-dashoffset" from="${an[0]}" to="${an[1]}" dur="1.1s" repeatCount="indefinite"/>`;
   const fl=d=>`<path d="${d}" fill="none" stroke="#fff2a8" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 51">${mv}</path>`;
@@ -567,6 +568,165 @@ B.word=b=>{const z=b.z||64,rh=z*1.9,lw=Math.max(...b.rows.map(r=>tw(r.w,z)))+z*1
 B.short=b=>({w:820,h:470,s:`<g transform="translate(-40,-64)">${shortc(b.hk)}</g>`,fz:60});
 /* 차례 적기: rows:[{n, s, k}] */
 B.steps=b=>{const z=b.z||48,rh=z*1.72,W=Math.max(...b.rows.map(r=>tw(r.s,z)))+z*2.6;let s='';b.rows.forEach((r,i)=>{const y=4+i*rh;s+=G(R(4,y,W,z*1.42,z*.4,'#f3eefc')+Cc(4+z*.9,y+z*.71,z*.5,C.violet)+T(4+z*.9,y+z*.71,r.n,z*.72,{c:'#fff'})+T(4+z*1.75,y+z*.71,r.s,z,{a:'start',c:C.brown}),r.k)});return {w:W+8,h:b.rows.length*rh,s,fz:z}};
+/* ───── 전기 회로 2: 한 바퀴 회로(스위치·막대·전동기·버저, 전지 1~2개) ─────
+   {t:'loop', top:['bulb','sw'], n:1, plus:'L'|['L','R'], sc:닫는 차례(0=처음부터 닫힘, 없으면 열림), so:다시 여는 차례, on:작동하는 차례, off:멈추는 차례, lv:1|2} */
+const Tab=(x,y)=>R(x-24,y-13,48,26,5,E.metal,E.edge,3.5);
+const DEV={
+ bulb:{hw:140,d:(x,y,b)=>{const g=Glass(x,y-16,62,{lit:b.on,ld:b.ld,lx:b.off,lv:b.lv,broken:b.broken});return Tab(x-118,y)+Tab(x+118,y)+R(x-100,y-20,200,46,12,'#fff','#8a94a6',4)+g.s+(b.ask!=null?G(Cc(x,g.gy+4,84,'#f3eefc',C.violet,7)+T(x,g.gy+4,'?',104,{c:C.violet}),0,0,b.ask):'')}},
+ /* 스위치: 손잡이를 누르면(닫으면) 금속 막대가 오른쪽 금속에 닿음 */
+ sw:{hw:140,d:(x,y,b)=>{const op=()=>Ln(x-70,y-36,x+46,y-118,E.edge,17)+Ln(x-70,y-36,x+46,y-118,E.metal,10)+Ln(x+40,y-114,x+82,y-143,'#f28a1c',24),cl=()=>Ln(x-70,y-36,x+70,y-36,E.edge,17)+Ln(x-70,y-36,x+70,y-36,E.metal,10)+Ln(x+66,y-36,x+112,y-36,'#f28a1c',24);
+  let s=Tab(x-118,y)+Tab(x+118,y)+R(x-100,y-20,200,46,12,'#fff','#8a94a6',4)+R(x-82,y-40,24,26,4,E.metal,E.edge,3)+R(x+48,y-40,24,26,4,E.metal,E.edge,3);
+  if(b.sc==null)s+=op();else if(b.sc===0&&b.so==null)s+=cl();else{s+=b.sc===0?'':G(op(),0,0,b.sc);s+=G(cl(),b.sc,0,b.so);if(b.so!=null)s+=G(op(),b.so)}return s}},
+ /* 막대: 금속·플라스틱·고무 등 */
+ bar:{hw:150,d:(x,y,b)=>{const c={metal:['#cfd8e1','#6c7783'],plastic:['#8fd0c0','#3c8c7a'],rubber:['#f3a3ad','#c2596a'],wood:['#e2b982','#a5763a'],graphite:['#6a7078','#33383f'],glass:['#d8eefb','#7fb0cf']}[b.bar||'metal'];return R(x-150,y-17,300,34,b.bar==='rubber'?17:6,c[0],c[1],4)+(b.bar==='metal'?Ln(x-120,y-7,x+110,y-7,'#fff',4,' opacity=".8"'):'')+(b.barn?T(x,y-52,b.barn,50,{c:C.brown,k:b.bnk}):'')}},
+ gap:{hw:110,d:()=>''},
+ motor:{hw:140,d:(x,y,b)=>{const cy=y-88,bl=()=>[0,120,240].map(a=>`<g transform="rotate(${a} ${x} ${cy})"><path d="M${x-9} ${cy}C${x-34} ${cy-40} ${x-22} ${cy-88} ${x+12} ${cy-86}C${x+30} ${cy-60} ${x+18} ${cy-24} ${x+9} ${cy}z" fill="#f39a2e" stroke="#b9731f" stroke-width="4"/></g>`).join(''),hub=Cc(x,cy,15,'#fff','#b9731f',4);
+  const fast=b.lv===2,arc=(r,a0,a1)=>{const p=a=>[x+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');return P(`M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}`,fast?C.coral:'#7fa8dd',7)};
+  let s=Tab(x-118,y)+Tab(x+118,y)+R(x-100,y-20,200,46,12,'#fff','#8a94a6',4)+R(x-20,y-80,40,64,6,E.metal,E.edge,4);
+  const spin=G(`<g>${bl()}<animateTransform attributeName="transform" type="rotate" from="0 ${x} ${cy}" to="360 ${x} ${cy}" dur="${fast?.5:2}s" repeatCount="indefinite"/></g>`+(fast?[-86,-22,42].map(a=>arc(112,a,a+48)+arc(132,a+10,a+40)).join(''):arc(112,28,62)+arc(112,-62,-28)),b.on,b.ld||0,b.off);
+  return s+(b.on==null?bl():b.on===0?spin:G(bl(),0,0,b.on)+spin)+hub}},
+ buzz:{hw:140,d:(x,y,b)=>{const cy=y-72,L=b.lv===2?3:1,w=[];for(let i=0;i<L;i++){const r=86+i*34,h=r*.62,z=b.lv===2?10:8;w.push(P(`M${x+r*.78} ${cy-h}Q${x+r*1.25} ${cy} ${x+r*.78} ${cy+h*.72}`,C.coral,z)+P(`M${x-r*.78} ${cy-h}Q${x-r*1.25} ${cy} ${x-r*.78} ${cy+h*.72}`,C.coral,z))}
+  return Tab(x-118,y)+Tab(x+118,y)+R(x-100,y-20,200,46,12,'#fff','#8a94a6',4)+Cc(x,cy,56,'#3a4652',E.bodyE,5)+Cc(x,cy,15,'#11161b')+(b.on!=null?G(w.join(''),b.on,b.ld||0,b.off):'')}}};
+/* 전지 끼우개(1~2개). 왼쪽·오른쪽 금속 끝 = x±hw */
+function Tray(x,y,n,pl,o={}){const w=n===2?590:320,hw=w/2+40;pl=[].concat(pl||'L');while(pl.length<n)pl.push(pl[0]);let s=R(x-hw,y-14,50,28,5,E.metal,E.edge,3.5)+R(x+hw-50,y-14,50,28,5,E.metal,E.edge,3.5)+R(x-w/2,y-54,w,108,14,E.tray,E.trayE,5);
+ const cw=n===2?272:284;for(let i=0;i<n;i++)s+=Cell(x-(n*cw+(n-1)*6)/2+i*(cw+6),y-37,cw,74,pl[i]);
+ const z=o.pz||40;if(o.pole!==false)for(let i=0;i<n;i++){const c=x-(n*cw+(n-1)*6)/2+i*(cw+6)+cw/2,L=pl[i]==='L';s+=T(c-cw*(n===2?.32:.36),y-54-z*.72,L?'(+)극':'(-)극',z,{c:L?E.red:E.navy})+T(c+cw*(n===2?.32:.36),y-54-z*.72,L?'(-)극':'(+)극',z,{c:L?E.navy:E.red})}
+ return {s,hw}}
+function loop(b){const top=b.top||['bulb'],n=b.n||1,sp=b.sp||176,ty=b.ty||230,by=b.by||510,tot=top.reduce((q,t)=>q+DEV[t].hw*2,0)+sp*(top.length-1),W=b.W||Math.max(tot+300,n===2?1000:880),cx=W/2,pl=[].concat(b.plus||'L'),rL=pl[0]==='L',cL=rL?E.red:E.navy,cR=rL?E.navy:E.red,x1=46,x2=W-46,r=54,tr=Tray(cx,by,n,b.plus,b);let s='',w='',fl='',x=cx-tot/2;
+ const P0=[],pos=[];top.forEach(t=>{const h=DEV[t].hw;pos.push(x+h);P0.push([x,x+2*h]);x+=2*h+sp});
+ const aL=cx-tr.hw+12,aR=cx+tr.hw-12,f=P0[0][0]+12,l=P0[P0.length-1][1]-12;
+ const pL=`M${aL-60} ${by}H${x1+r}Q${x1} ${by} ${x1} ${by-r}V${ty+r}Q${x1} ${ty} ${x1+r} ${ty}H${f-60}`,pR=`M${l+60} ${ty}H${x2-r}Q${x2} ${ty} ${x2} ${ty+r}V${by-r}Q${x2} ${by} ${x2-r} ${by}H${aR+60}`,mids=[];
+ w+=P(pL,cL,13)+Clip(aL,by,-1,cL)+Clip(f,ty,-1,cL)+P(pR,cR,13)+Clip(l,ty,1,cR)+Clip(aR,by,1,cR);
+ for(let i=0;i<top.length-1;i++){const a=P0[i][1]-12,c=P0[i+1][0]+12,d=`M${a+60} ${ty}H${c-60}`;mids.push(d);w+=P(d,cR,13)+Clip(a,ty,1,cR)+Clip(c,ty,-1,cR)}
+ if(b.flow!=null){const an=rL?['52','0']:['0','52'],mv=`<animate attributeName="stroke-dashoffset" from="${an[0]}" to="${an[1]}" dur="${b.lv===2?.6:1.1}s" repeatCount="indefinite"/>`,F=d=>`<path d="${d}" fill="none" stroke="#fff2a8" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 51">${mv}</path>`;fl=G(F(pL)+F(pR)+mids.map(F).join(''),b.flow,b.ld||0,b.off)}
+ if(b.tr!=null)s+=G(P(`M${aL-4} ${by}`+pL.replace(/^M[\d.-]+ [\d.-]+/,'')+`H${f+4}`,E.trace,36)+P(`M${l-4} ${ty}`+pR.replace(/^M[\d.-]+ [\d.-]+/,'')+`H${aR+4}`,E.trace,36)+mids.map((d,i)=>P(`M${P0[i][1]-16} ${ty}H${P0[i+1][0]+16}`,E.trace,36)).join(''),b.tr);
+ top.forEach((t,i)=>{s+=DEV[t].d(pos[i],ty,{...b,...((b.dev||[])[i]||{})})});s+=tr.s+w+fl;
+ (b.ring||[]).forEach(q=>{const c=q.at==='j'?[cx,by]:q.at==='sw'?[pos[top.indexOf('sw')]+(q.dx||20),ty-(q.dy||62)]:[pos[q.at]+(q.dx||0),ty-(q.dy||0)];s+=q.at==='j'?R(c[0]-20,c[1]-62,40,124,20,'none',C.pink,7,' stroke-dasharray="14 10"'+K(q.k,0,q.x)):Cc(c[0],c[1],q.r||70,'none',C.pink,8,' stroke-dasharray="16 12"'+K(q.k,0,q.x))});
+ (b.nums||[]).forEach(q=>{s+=G(Cc(q.x,q.y,30,C.violet,'#fff',5)+T(q.x,q.y,q.n,40,{c:'#fff'}),q.k)});
+ return {s,w:W,h:by+62}}
+B.loop=b=>{const cs=b.cs||[b],gp=b.gp||64,nz=b.nz||76;let x=0,s='';const g=cs.map(c=>loop({...b,cs:null,name:null,sub:null,...c})),h=Math.max(...g.map(q=>q.h)),nm=cs.some(c=>c.name),sb=cs.some(c=>c.sub),t0=b.t0!=null?b.t0:(cs.some(c=>(c.lv||b.lv)===2&&(c.top||b.top)[0]==='bulb')?-30:6);
+ cs.forEach((c,i)=>{s+=`<g transform="translate(${x},${-t0})">${g[i].s}</g>`;if(c.name)s+=T(x+g[i].w/2,h-t0+nz*.7,c.name,nz,{c:C.brown});if(c.sub)s+=T(x+g[i].w/2,h-t0+nz*(c.name?1.72:.72),c.sub,b.sz||60,{c:C[c.sc2||'pink'],k:c.sk});x+=g[i].w+gp});
+ return {w:x-gp,h:h-t0+(nm?nz*1.2:0)+(sb?(b.sz||60)*1.45:0),s,fz:b.pz||40}};
+/* 전지만 나란히: rows:[{pl:['L','L'], k, mark:'o|x', mk, lab}] 맞닿은 곳을 동그라미로 */
+B.cells=b=>{const cw=b.cw||300,h=cw*.27,z=b.z||54;let s='',y=10,W=0;b.rows.forEach(r=>{const n=r.pl.length,g0=r.gap||0;let g='';r.pl.forEach((p,i)=>{g+=Cell(10+i*(cw+4+g0),y+30,cw,h,p)});
+  let u='';for(let i=1;i<n;i++)if(r.mark)u+=R(10+i*(cw+4+g0)-2-g0/2-cw*.065,y+30-h*.24,cw*.13,h*1.48,cw*.065,'none',r.mark==='x'?C.pink:C.green,8,' stroke-dasharray="14 10"');
+  const ex=10+n*(cw+4+g0);if(r.lab)g+=T(ex+40,y+30+h/2,r.lab,z,{a:'start',c:r.mark==='x'?C.pink:r.k!=null?C.green:C.brown});s+=G(g,r.k)+G(u,r.mk);W=Math.max(W,ex+(r.lab?56+tw(r.lab,z):0));y+=h+(b.g||84)});return {w:W+10,h:y-10,s,fz:z}};
+/* 리모컨 전지 칸: 엇갈리게 넣은 전지 두 개. tr=지나가는 길 */
+B.remote=b=>{let s=R(6,6,760,470,40,'#4a5563','#20262d',7)+R(70,66,632,350,16,'#2b323b');const a=[112,104],c=[112,272];
+ s+=R(76,126,34,64,4,E.metal,E.edge,3)+R(76,294,34,64,4,E.metal,E.edge,3)+R(662,112,32,260,6,E.metal,E.edge,3);
+ s+=Cell(a[0],a[1],548,108,'L')+Cell(c[0],c[1],548,108,'R');
+ s+=P('M654 158H676V326H656',C.gold,16,'none',K(b.tr))+G(Cc(676,242,58,'none',C.pink,8,' stroke-dasharray="16 12"'),b.k1);
+ return {w:772,h:482,s,fz:60}};
+/* 전자석 */
+const RPOS=[[-57,26],[-19,29],[19,29],[57,26],[-57,55],[-19,58],[19,58],[57,55]];
+function Bolt(x,y,w,o={}){const h=40;let s=R(x-30,y-38,34,76,12,E.metal,E.edge,4)+R(x,y-h/2,w,h,6,E.metal,E.edge,4);for(let i=0;i<5;i++)if(!o.nothread)s+=Ln(x+w-16-i*13,y-h/2+4,x+w-20-i*13,y+h/2-4,E.edge,3);return s}
+const Coil=(a,c,y,o={})=>{const p=19,n=Math.round((c-a)/p);let s='';for(let i=0;i<n;i++)s+=P(`M${a+i*p} ${y+27}C${a+i*p+2} ${y+10} ${a+i*p+11} ${y-10} ${a+i*p+13} ${y-27}`,'#8e5220',17)+P(`M${a+i*p} ${y+27}C${a+i*p+2} ${y+10} ${a+i*p+11} ${y-10} ${a+i*p+13} ${y-27}`,'#d08445',11);return s};
+/* 나침반: a=빨간 바늘이 가리키는 쪽(0=위, 90=오른쪽, -90=왼쪽) */
+const Comp=(x,y,r,a,ex='')=>Cc(x,y,r,'#fff','#8a97a6',8)+`<g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y-r+14}L${x+13} ${y}H${x-13}z" fill="${E.red}"/><path d="M${x} ${y+r-14}L${x+13} ${y}H${x-13}z" fill="#5e6873"/></g>`+Cc(x,y,6,'#20262d')+ex;
+/* {t:'em', n, plus, sc, so, on, off, rings:붙은 수, comp:1(나침반), pk:극 이름표 차례} 왼쪽 코일 선은 앞쪽 아래에서 시작 → 왼쪽이 (+)극이면 왼쪽 끝이 N극(오른손 규칙) */
+function em(b){const n=b.n||1,W=n===2?1330:1180,y=130,of=n===2?75:0,bx=310+of,bw=600,by=520,tx=n===2?440:330,sx=n===2?1060:880,pl=[].concat(b.plus||'L'),L=pl[0]==='L',cL=L?E.red:E.navy,cR=L?E.navy:E.red,tr=Tray(tx,by,n,b.plus,b),la=392+of,lb=676+of,vy=b.comp?300:350;let s='';
+ const aL=tx-tr.hw+12,aR=tx+tr.hw-12,s1=sx-128,s2=sx+128,x1=Math.min(aL-110,46),x2=s2+112,r=50;
+ /* 에나멜선 끝과 집게 */
+ const pL=`M${aL-60} ${by}H${x1+r}Q${x1} ${by} ${x1} ${by-r}V${vy+r}Q${x1} ${vy} ${x1+r} ${vy}H${la-r+10}Q${la} ${vy} ${la} ${vy-36}`,pR=`M${s2+60} ${by}H${x2-r}Q${x2} ${by} ${x2} ${by-r}V${vy+r}Q${x2} ${vy} ${x2-r} ${vy}H${lb+r-10}Q${lb} ${vy} ${lb} ${vy-36}`,pm=`M${aR+60} ${by}H${s1-60}`;
+ s+=P(`M${lb} ${vy-90}V${y}`,'#8e5220',15)+P(`M${lb} ${vy-90}V${y}`,'#d08445',10);
+ s+=Bolt(bx,y,bw)+Coil(la,lb,y)+P(`M${la} ${vy-90}V${y+24}`,'#8e5220',15)+P(`M${la} ${vy-90}V${y+24}`,'#d08445',10);
+ s+=P(pL,cL,13)+P(pR,cR,13)+P(pm,cR,13)+Clip(la,vy-116,2,cL)+Clip(lb,vy-116,2,cR)+Clip(aL,by,-1,cL)+Clip(aR,by,1,cR)+Clip(s1,by,-1,cR)+Clip(s2,by,1,cR);
+ s=DEV.sw.d(sx,by,b)+tr.s+s;
+ if(b.flow!=null){const an=L?['52','0']:['0','52'],mv=`<animate attributeName="stroke-dashoffset" from="${an[0]}" to="${an[1]}" dur="${n===2?.6:1.1}s" repeatCount="indefinite"/>`,rv=`<animate attributeName="stroke-dashoffset" from="${an[1]}" to="${an[0]}" dur="${n===2?.6:1.1}s" repeatCount="indefinite"/>`,F=(d,m)=>`<path d="${d}" fill="none" stroke="#fff2a8" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 51">${m}</path>`;s+=G(F(pL,mv)+F(pR,mv)+F(pm,mv.replace(/from="(\d+)" to="(\d+)"/,(m,a,c)=>`from="${c}" to="${a}"`)),b.flow,0,b.off)}
+ const ex=bx+497;
+ if(b.rings){const ring=(x,Y)=>`<ellipse cx="${x}" cy="${Y}" rx="19" ry="15" fill="none" stroke="#59636e" stroke-width="7"/><ellipse cx="${x}" cy="${Y}" rx="19" ry="15" fill="none" stroke="#aab4be" stroke-width="2.5"/>`,at=RPOS.slice(0,b.rings).map(p=>ring(ex+18+p[0],y+p[1]+4)).join(''),pool=b.pool||b.rings,dnf=m=>[...Array(m)].map((_,i)=>ring(ex+18-72+i%4*48+(Math.floor(i/4)%2?14:0),y+150-Math.floor(i/4)*20)).join(''),dn=dnf(pool),dl=pool>b.rings?dnf(pool-b.rings):'';
+  const dish=P(`M${ex-96} ${y+148}H${ex+132}Q${ex+110} ${y+186} ${ex+70} ${y+186}H${ex-34}Q${ex-74} ${y+186} ${ex-96} ${y+148}z`,'#8fb0cf',4,'#dcebf9');
+  s+=dish+(b.on===0?'':G(dn,0,0,b.on))+(b.on!=null?G(at+dl,b.on,.3,b.off):'')+(b.off!=null?G(dn,b.off,.3):'');
+  if(b.ask!=null)s+=G(R(ex-104,y+22,244,172,30,'#f3eefc',C.violet,7)+T(ex+18,y+110,'?',110,{c:C.violet}),0,0,b.ask)}
+ if(b.comp){const a=L?-90:90,X1=150+of,X2=1050+of,c=(x,nm)=>(b.on===0?'':G(Comp(x,y,74,0),0,0,b.on))+(b.on!=null?G(Comp(x,y,74,a),b.on):'')+T(x,y+116,nm,b.cz||46,{c:C.brown});s+=c(X1,b.cz?'나침반':'왼쪽 나침반')+c(X2,b.cz?'나침반':'오른쪽 나침반');
+  if(b.pk!=null){const tg=(x,N)=>R(x-52,y-124,104,74,18,N?E.red:'#3d6fc4')+T(x,y-87,N?'N극':'S극',50,{c:'#fff'});s+=G(tg(bx-10,L)+tg(bx+bw-10,!L),b.pk)}}
+ (b.ring||[]).forEach(q=>{s+=Cc(q.x,q.y,q.r||70,'none',C.pink,8,' stroke-dasharray="16 12"'+K(q.k,0,q.gone))});
+ return {s,w:W,h:by+62}}
+B.em=b=>{const cs=b.cs||[b],gp=b.gp||60,nz=b.nz||80;let x=0,s='';const t0=b.comp||cs.some(c=>c.comp)?6:80,g=cs.map(c=>em({...b,cs:null,name:null,...c})),h=Math.max(...g.map(q=>q.h))-t0;cs.forEach((c,i)=>{s+=`<g transform="translate(${x},${-t0})">${g[i].s}</g>`;if(c.name)s+=T(x+g[i].w/2,h+nz*.7,c.name,nz,{c:C.brown});if(c.sub)s+=T(x+g[i].w/2,h+nz*1.72,c.sub,b.sz||64,{c:C.pink,k:c.sk});x+=g[i].w+gp});
+ return {w:x-gp,h:h+(cs.some(c=>c.name)?nz*1.2:0)+(cs.some(c=>c.sub)?94:0),s,fz:b.pz||40}};
+/* 막대자석과 나침반 (극 알아보기) */
+B.mag=b=>{const y=130;let s=R(330,y-44,190,88,10,E.red,'#8e2a24',5)+R(520,y-44,190,88,10,'#3d6fc4','#244a8a',5)+T(425,y,'N',68,{c:'#fff'})+T(615,y,'S',68,{c:'#fff'})+Comp(170,y,84,-90)+Comp(870,y,84,-90);s+=G(T(170,y+130,'빨간 바늘이 바깥쪽',42,{c:C.brown})+T(170,y+180,'= N극',46,{c:E.red}),b.k1)+G(T(870,y+130,'빨간 바늘이 자석 쪽',42,{c:C.brown})+T(870,y+180,'= S극',46,{c:'#3d6fc4'}),b.k2);return {w:1040,h:336,s:`<g transform="translate(0,-10)">${s}</g>`,fz:42}};
+/* 전자석 만드는 차례 그림 4장: on=보이는 차례 */
+B.make=b=>{const W=430,f=[()=>Bolt(70,110,270)+R(112,84,190,52,4,'#fdf6e3','#c9b78c',4)+R(188,80,34,60,2,'#cfe3f5',null,0,' opacity=".85"'),
+ ()=>Bolt(70,110,270)+R(112,84,190,52,4,'#fdf6e3','#c9b78c',4)+Coil(124,290,110)+P('M124 138C118 190 80 190 60 214M290 110C300 176 340 180 372 206','#b9692e',9),
+ ()=>P('M40 150H390','#8e5220',18)+P('M40 150H250','#d08445',12)+P('M250 150H390','#f3b27a',12)+`<g transform="rotate(-14 320 110)">${R(262,74,120,62,6,'#c9a876','#8c6f42',4)}${[0,1,2,3,4,5,6,7].map(i=>Cc(276+i*13,92+(i%3)*14,2.5,'#8c6f42')).join('')}</g>`,
+ ()=>Coil(150,290,80).replace(/^/,Bolt(100,80,240))+P('M150 108V150M290 80V150','#b9692e',10)+Clip(150,142,2,E.red)+Clip(290,142,2,E.navy)+P('M150 228Q150 256 110 256H60',E.red,12)+P('M290 228Q290 256 330 256H380',E.navy,12)];
+ let s='',x=0;b.items.forEach((it,i)=>{const X=(i%2)*(W*1.95+30),Y=Math.floor(i/2)*268;s+=G(R(X+4,Y+4,W*1.95,246,26,'#f7f9fc',C.line,4)+`<g transform="translate(${X+14},${Y+14}) scale(.84)">${f[it.p]()}</g>`+Cc(X+44,Y+44,28,C.violet)+T(X+44,Y+44,i+1,36,{c:'#fff'})+String(it.s).split('\n').map((l,j,a)=>T(X+392,Y+127+(j-(a.length-1)/2)*70,l,56,{a:'start',c:C.brown})).join(''),it.k)});return {w:W*3.9+42,h:Math.ceil(b.items.length/2)*268-10,s,fz:56}};
+/* 새 물건의 전지 칸: 전지와 금속판 사이에 낀 비닐 */
+B.tab=b=>{let s=R(4,40,560,190,24,'#4a5563','#20262d',6)+R(30,70,24,130,4,E.metal,E.edge,3)+R(514,70,24,130,4,E.metal,E.edge,3)+Cell(74,84,440,102,'L')+G(R(57,4,14,190,5,'#bfe3f7','#5f9fc4',3)+P('M100 20H78',C.grey,5)+T(112,20,'비닐',40,{a:'start',c:'#2f7fa8'}),b.k);return {w:568,h:234,s,fz:40}};
+/* 에나멜을 벗기기 전과 벗긴 뒤 */
+B.peel=b=>{const row=(y,bare,t,k)=>G(P(`M30 ${y}H${bare?300:560}`,'#5f3413',26)+P(`M30 ${y}H${bare?300:560}`,'#8e5220',16)+(bare?P(`M300 ${y}H560`,'#b9692e',20)+P(`M300 ${y}H560`,'#f3b27a',12):'')+P(`M640 ${y}Q720 ${y} 780 ${y-40}`,E.red,14)+Clip(560,y,1,E.red)+T(30,y+58,bare?'에나멜을 벗긴 구리':'에나멜이 덮인 곳',46,{a:'start',c:C.grey})+T(820,y,t,60,{a:'start',c:bare?C.green:C.pink}),k);
+ return {w:1290,h:400,s:row(80,0,'전기가 흐르지 않아요',b.k1)+row(290,1,'전기가 흘러요',b.k2),fz:46}};
+/* 전선 속: 겉 비닐, 속 금속 */
+B.wirein=b=>{let s=R(20,90,560,84,42,E.red,'#9c2a22',5)+R(560,106,210,16,8,'#d08445','#8e5220',3)+R(560,124,220,16,8,'#d08445','#8e5220',3)+R(560,142,206,16,8,'#d08445','#8e5220',3);s+=G(P('M290 90V46',C.grey,5)+T(290,16,'겉: 비닐 (부도체)',54,{c:E.red}),b.k1)+G(P('M670 160V214',C.grey,5)+T(670,246,'속: 금속 (도체)',54,{c:'#a5581c'}),b.k2);return {w:960,h:290,s:`<g transform="translate(40,14)">${s}</g>`,fz:54}};
+/* ---- 그림 카드 (300×240 칸 안에 그림) ---- */
+const IC={
+ bolt:()=>`<g transform="translate(40,120)">${Bolt(20,0,200)}</g>`,
+ sand:()=>`<g transform="rotate(-8 150 120)">${R(66,66,168,108,8,'#c9a876','#8c6f42',5)}${[...Array(40)].map((_,i)=>Cc(80+(i*37)%142,78+(i*53)%86,2.6,'#8c6f42')).join('')}</g>`,
+ nail:()=>`<g transform="rotate(-24 150 120)">${R(40,98,16,44,4,E.metal,E.edge,4)}${P('M56 110H232L262 120L232 130H56z',E.edge,4,E.metal)}</g>`,
+ copper:()=>P('M60 170C60 90 130 90 130 140S70 190 110 110 190 70 240 80','#8e5220',16)+P('M60 170C60 90 130 90 130 140S70 190 110 110 190 70 240 80','#d98a49',10),
+ clip:()=>P('M120 176V86Q120 52 152 52T184 86V176Q184 200 162 200T140 176V104','#6f8fbf',11),
+ foil:()=>P('M62 84L236 66L250 178L76 196z',E.edge,4,'#dfe6ee')+P('M90 108L150 92M110 160L210 104M170 170L226 138','#aeb9c5',5)+P('M236 66L250 178L266 170L254 74z',E.edge,4,'#b9c4cf'),
+ spoon:()=>`<g transform="rotate(-32 150 120)">${P('M92 120Q92 92 60 92T28 120T60 148T92 120z',E.edge,5,E.metal)}${R(90,113,176,14,7,E.metal,E.edge,4)}</g>`,
+ eraser:()=>`<g transform="rotate(-10 150 120)">${R(66,84,170,76,12,'#fff','#c2596a',5)}${R(130,84,106,76,0,'#f3a3ad','#c2596a',5)}</g>`,
+ ruler:()=>`<g transform="rotate(-10 150 120)">${R(34,92,232,56,6,'#bfe6dc','#3c8c7a',5)}${[...Array(12)].map((_,i)=>Ln(50+i*18,92,50+i*18,92+(i%3?14:24),'#3c8c7a',4)).join('')}</g>`,
+ chop:()=>`<g transform="rotate(-16 150 120)">${P('M30 100L268 110V120L30 116z','#a5763a',4,'#e2b982')}${P('M30 134L268 128V138L30 150z','#a5763a',4,'#e2b982')}</g>`,
+ cup:()=>P('M92 60H208L194 192Q192 202 180 202H120Q108 202 106 192z','#7fb0cf',6,'#e6f4fc')+P('M112 84L120 176','#fff',9),
+ paper:()=>P('M90 44H190L220 74V202H90z','#9aa6b5',5,'#fff')+P('M190 44V74H220',"#9aa6b5",5,'#e9eef4')+[108,134,160].map(y=>Ln(112,y,198,y,C.line,6)).join(''),
+ pencil:()=>`<g transform="rotate(-20 150 120)">${R(36,102,164,36,4,'#ffc94d','#b98314',5)}${P('M200 102L252 120L200 138z','#b98314',5,'#f6dcb8')}${P('M234 113.500L252 120L234 126.500z','#2b2f36',3,'#2b2f36')}</g>`,
+ flash:k=>P('M40 92H170L214 66V174L170 148H40Q28 148 28 136V104Q28 92 40 92z','#2c5f9e',5,'#5b93dd')+R(206,60,22,120,6,'#dfe6ee',E.edge,4)+R(92,80,38,14,6,'#f28a1c')+G(P('M236 70L292 44M236 104L296 96M236 138L296 146M236 170L292 198','#f7b500',11),k),
+ wallsw:(k,x)=>R(92,34,116,172,18,'#fff',C.grey,6)+R(120,70,60,100,10,'#eef1f6',C.grey,5)+R(120,70,60,50,10,'#c3cedd',C.grey,5),
+ toycar:()=>P('M50 150V120Q52 106 70 104L96 70Q102 62 114 62H178Q190 62 196 70L218 104H238Q254 106 254 122V150z','#b23a30',5,'#ee6a5c')+P('M108 76H142V104H92zM152 76H180L200 104H152z','#b23a30',3,'#dff0fb')+[92,208].map(x=>Cc(x,154,26,'#3a4652',E.bodyE,5)+Cc(x,154,10,'#dfe6ee')).join(''),
+ crane:(k,x)=>R(18,206,86,14,4,'#8a94a6')+R(48,58,24,150,2,'#f0a63a','#b0741a',4)+R(48,44,196,20,4,'#f0a63a','#b0741a',4)+Ln(72,86,112,62,'#b0741a',7)+Ln(204,64,204,110,'#3a4652',5)+R(168,110,72,24,8,'#5b93dd','#2c5f9e',4)+P('M166 150l18-12 20 10 20-10 20 14-10 20H176z',E.edge,4,'#aab4be'),
+ fan:()=>Cc(150,96,74,'#f5f9fd','#5b93dd',7)+[0,120,240].map(a=>`<g transform="rotate(${a} 150 96)"><path d="M150 96C122 78 126 40 152 34C176 46 176 76 150 96z" fill="#9cc3f0" stroke="#2c5f9e" stroke-width="4"/></g>`).join('')+Cc(150,96,13,'#fff','#2c5f9e',5)+R(143,170,14,34,2,'#5b93dd')+R(104,202,92,16,8,'#5b93dd'),
+ speaker:k=>R(74,28,112,184,14,'#3a4652',E.bodyE,5)+Cc(130,72,22,'#66737f','#aab4be',5)+Cc(130,148,40,'#66737f','#aab4be',6)+Cc(130,148,14,'#2b2f36')+G(P('M206 96Q228 124 206 152M228 78Q264 124 228 170',C.coral,9),k||0),
+ ecar:()=>P('M30 160V132Q32 114 52 110L88 74Q96 66 110 66H176Q192 66 202 76L230 108L256 116Q270 120 270 134V160z','#2e7d57',5,'#63bd8f')+P('M104 80H142V108H76zM154 80H178Q186 80 192 86L212 108H154z','#2e7d57',3,'#e2f3fb')+[84,216].map(x=>Cc(x,164,27,'#3a4652',E.bodyE,5)+Cc(x,164,11,'#dfe6ee')).join('')+P('M160 116l-16 22h14l-6 18 20-24h-14z',null,0,'#ffe15a'),
+ washer:()=>R(72,26,156,186,14,'#f4f7fb',C.grey,6)+Ln(72,64,228,64,C.grey,5)+Cc(98,45,8,C.grey)+R(160,38,50,14,6,'#9cc3f0')+Cc(150,138,54,'#dcebf9',C.grey,8)+P('M104 148Q128 130 150 146T196 142Q192 184 150 186T104 148z',null,0,'#8cbcea'),
+ robot:()=>P('M44 150Q44 92 150 92T256 150z','#3a4652',5,'#66737f')+R(40,148,220,34,16,'#3a4652',E.bodyE,5)+Cc(150,114,11,'#63bd8f')+Cc(84,188,11,'#20262d')+Cc(216,188,11,'#20262d'),
+ drone:()=>Ln(86,92,214,92,'#3a4652',10)+R(112,84,76,48,16,'#66737f',E.bodyE,5)+[70,230].map(x=>Ln(x,70,x,98,'#3a4652',8)+`<ellipse cx="${x}" cy="66" rx="54" ry="9" fill="#9cc3f0" stroke="#2c5f9e" stroke-width="4"/>`).join('')+Ln(122,132,104,168,'#3a4652',7)+Ln(178,132,196,168,'#3a4652',7)+Cc(150,112,12,'#dfe6ee',E.bodyE,4),
+ mri:()=>R(54,34,150,178,40,'#eef3f9',C.grey,6)+Cc(128,118,48,'#b9cbe0',C.grey,7)+R(112,126,166,20,8,'#9cc3f0','#2c5f9e',4)+R(216,146,26,62,4,C.line,C.grey,4),
+ room:k=>P('M40 210V40H260V210z',C.grey,5,'#fffaf0')+R(66,112,58,98,2,'#e2b982','#a5763a',4)+Cc(112,164,5,'#a5763a')+Ln(190,40,190,64,'#6c7783',6)+P('M160 88Q162 62 190 62T220 88z','#b98314',4,'#ffd98a')+G(Cc(190,98,13,'#ffe15a')+P('M152 112L130 168M190 120V182M228 112L248 160','#f7b500',7),k||0),
+ plugin:()=>R(44,38,128,170,18,'#fff',C.grey,6)+Cc(108,123,46,'#eef1f6',C.grey,5)+R(92,98,68,50,12,'#3e4852',E.bodyE,4)+P('M160 123H196Q226 123 226 153T262 184','#3e4852',11),
+ fridge:()=>R(64,22,96,194,10,'#eef3f9',C.grey,6)+R(74,32,76,174,4,'#dcebf9')+Ln(74,88,150,88,'#8fb0cf',5)+Ln(74,146,150,146,'#8fb0cf',5)+Cc(96,76,11,C.coral)+Cc(124,76,11,C.green)+R(92,112,16,32,4,'#9fd0f5')+P('M160 22L238 48V232L160 216z',C.grey,6,'#f9fbfd')+[92,130,168].map(y=>P(`M134 ${y}h58m-12 -10l12 10 -12 10`,'#3f86d8',6)).join(''),
+ aircon:k=>R(34,42,232,74,14,'#f9fbfd',C.grey,6)+Ln(52,98,248,98,C.grey,6)+[90,150,210].map(x=>P(`M${x} 130q14 16 0 32t0 32`,'#5b9be0',8)).join('')+R(182,56,68,28,6,'#2d3a4f'),
+ led:()=>P('M108 118Q84 96 84 74Q84 26 150 26T216 74Q216 96 192 118z','#b9a04a',5,'#fff6cf')+P('M108 118H192L182 168H118z',C.grey,5,'#eef1f6')+R(122,168,56,38,5,E.metal,E.edge,4)+Ln(124,182,176,178,E.edge,4)+Ln(124,194,176,190,E.edge,4),
+ grade:()=>R(66,26,168,190,14,'#fff','#2e7d57',6)+R(66,26,168,38,14,'#2e7d57')+[['#2e9e5b',150],['#8cc152',126],['#f6c343',102],['#f28a1c',78],['#e0453a',54]].map((c,i)=>R(150-c[1]/2,78+i*25,c[1],19,3,c[0])).join(''),
+ sensor:()=>R(36,28,228,18,4,'#c9d2e0')+P('M118 46H182L172 72H128z',C.grey,5,'#fff')+P('M126 80L84 204H216L174 80z',null,0,'#fff3b0')+Cc(150,136,17,'#3a4652')+P('M126 204Q126 160 150 160T174 204z',null,0,'#3a4652'),
+ acfan:()=>`<g transform="translate(4,-6) scale(.62)">${R(34,42,232,74,14,'#f9fbfd',C.grey,8)}${Ln(52,98,248,98,C.grey,8)}${[90,150,210].map(x=>P(`M${x} 130q14 16 0 32t0 32`,'#5b9be0',10)).join('')}</g><g transform="translate(112,56) scale(.74)">${IC.fan()}</g>`,
+ pullcord:()=>R(20,52,104,136,16,'#fff',C.grey,6)+Cc(72,120,38,'#eef1f6',C.grey,5)+R(104,98,50,44,10,'#3e4852',E.bodyE,4)+P('M154 120Q196 104 232 124','#3e4852',11)+R(214,104,46,40,18,'#ffdcc2',C.brown,5)+P('M262 124H292m-12 -11l13 11 -13 11',C.pink,8),
+ pullhead:()=>R(20,52,104,136,16,'#fff',C.grey,6)+Cc(72,120,38,'#eef1f6',C.grey,5)+P('M192 120Q236 120 240 160T276 206','#3e4852',11)+R(134,96,62,48,10,'#3e4852',E.bodyE,4)+R(118,106,18,8,3,E.metal,E.edge,2)+R(118,126,18,8,3,E.metal,E.edge,2)+R(140,78,20,46,10,'#ffdcc2',C.brown,5)+R(164,78,20,46,10,'#ffdcc2',C.brown,5)+R(146,124,44,30,14,'#ffdcc2',C.brown,5),
+ multi:()=>R(20,128,260,62,14,'#fff',C.grey,6)+[56,104,152,200,248].map((x,i)=>R(x-19,96,38,50,8,['#3e4852','#e0453a','#33507f','#3f9a6b','#7a5bc4'][i],E.bodyE,3)+P(`M${x} 96C${x} 66 ${x+(i-2)*14} 60 ${x+(i-2)*12} 26`,['#3e4852','#e0453a','#33507f','#3f9a6b','#7a5bc4'][i],9)).join(''),
+ cover:()=>R(84,38,132,170,18,'#fff',C.grey,6)+Cc(150,123,48,'#9fd8bb','#2e7d57',6)+R(130,116,40,14,7,'#2e7d57'),
+ dust:()=>R(84,38,132,170,18,'#fff',C.grey,6)+Cc(150,123,48,'#eef1f6',C.grey,5)+Cc(132,123,8,'#3e4852')+Cc(168,123,8,'#3e4852')+[[104,64,15],[126,56,11],[196,70,14],[204,176,15],[184,192,11],[106,186,14],[150,88,9],[92,112,10]].map(d=>Cc(d[0],d[1],d[2],'#b9ad9b')).join(''),
+ sink:()=>P('M40 140H260Q254 204 200 204H100Q46 204 40 140z',C.grey,6,'#eef5fb')+P('M150 140V84Q150 60 176 60T200 84','#8a94a6',13)+[[200,112],[196,132]].map(p=>Cc(p[0],p[1],7,'#5b9be0')).join('')+`<g transform="translate(18,16)">${R(22,20,84,46,20,'#f28a9a','#b9546e',5)}${R(42,62,24,52,8,'#f28a9a','#b9546e',5)}</g>`,
+ broken:()=>P('M30 90H128l10 -14 8 30 10 -22','#3e4852',13)+P('M176 96l12 18 6 -24 12 10H270','#3e4852',13)+P('M150 128l-16 30h16l-8 32 30 -40h-17l13 -22z','#c98a00',4,'#ffe15a'),
+ adult:()=>Cc(104,70,32,'#ffdcc2',C.brown,5)+P('M72 64Q72 34 104 34T136 64Q104 52 72 64z',null,0,'#4a3426')+P('M58 208V142Q58 110 104 110T150 142V208z',C.brown,5,'#8fb6e8')+Cc(206,112,26,'#ffdcc2',C.brown,5)+P('M180 106Q180 82 206 82T232 106Q206 98 180 106z',null,0,'#4a3426')+P('M170 208V168Q170 144 206 144T242 168V208z',C.brown,5,'#ffd98a'),
+ wet:()=>`<g transform="translate(-44,-6) scale(.76)">${NO.wet()}</g>`,
+ outlet2:()=>`<g transform="translate(-74,2) scale(.76)">${NO.outlet()}</g>`,
+ fire:()=>P('M150 30C172 76 222 96 214 156Q206 208 150 210T86 156C84 124 108 112 112 80C128 90 134 104 134 118C150 96 156 64 150 30z','#c4501f',5,'#f6743c')+P('M150 122C160 144 182 154 178 180Q172 204 150 204T122 178C122 158 142 148 150 122z',null,0,'#ffd34d'),
+ shock:()=>P('M168 20L84 132H138L118 218L216 92H158z','#c98a00',7,'#ffe15a'),
+ earth:()=>Cc(150,120,84,'#8cc5ee','#3d6fc4',6)+P('M92 86Q118 56 148 66Q152 92 124 104Q112 126 92 120Q76 106 92 86zM164 96Q204 84 220 120Q214 160 184 178Q162 164 168 140Q150 120 164 96z',null,0,'#5fb37f'),
+ check:()=>R(70,26,160,190,12,'#fff',C.grey,6)+[70,112,154].map((y,i)=>R(92,y-13,26,26,5,'#eef1f6',C.grey,4)+(i<2?P(`M96 ${y}l9 9 16 -20`,C.green,7):'')+Ln(134,y,206,y,C.line,8)).join(''),
+ bulb:k=>{const g=Glass(150,186,62,{lit:k});return g.s+P('M130 186H170L162 200H138z',E.bodyE,3,'#3e4852')+R(140,200,20,10,4,E.metal,E.edge,3)},
+ clipw:()=>`<g transform="translate(20,90) scale(1.5)">${Clip(0,20,1,E.red)}${P('M80 20H170',E.red,11)}</g>`,
+ mouse:()=>P('M150 40Q206 40 206 108V144Q206 206 150 206T94 144V108Q94 40 150 40z',C.grey,6,'#f4f7fb')+Ln(150,42,150,100,C.grey,5)+R(143,62,14,28,7,'#5b93dd'),
+};
+/* cards: items:[{p:그림, pk, name, sub, k, m:'o|x', mk}], cols */
+B.cards=b=>{const n=b.items.length,cols=b.cols||Math.min(n,4),W=b.cw||400,z=b.z||54,z2=b.z2||42,ln=Math.max(0,...b.items.map(i=>i.name?String(i.name).split('\n').length:0)),sl=Math.max(0,...b.items.map(i=>i.sub?String(i.sub).split('\n').length:0)),H=258+ln*z*1.18+(sl?sl*z2*1.22+6:0)+12,gp=b.gp||26;let s='';
+ b.items.forEach((it,i)=>{const r=Math.floor(i/cols),inrow=Math.min(cols,n-r*cols),off=(cols-inrow)*(W+gp)/2,X=off+(i%cols)*(W+gp)+4,Y=r*(H+gp)+4;let g=R(X,Y,W,H,26,it.bg||'#f7f9fc',C.line,4)+`<g transform="translate(${X+W/2-150},${Y+10})">${IC[it.p](it.pk)}</g>`;
+  if(it.name)String(it.name).split('\n').forEach((l,j,a)=>{g+=T(X+W/2,Y+258+z*.5+(j+(ln-a.length)/2)*z*1.18,l,z,{c:C.ink})});
+  if(it.sub)String(it.sub).split('\n').forEach((l,j)=>{g+=T(X+W/2,Y+258+ln*z*1.18+z2*.62+j*z2*1.22,l,z2,{c:it.sc==='g'?'#1c7a4a':it.sc==='p'?C.pink:'#c4501f',k:it.sk})});
+  if(it.m)g+=G(it.m==='o'?Cc(it.ml?X+46:X+W-44,Y+44,30,'#fff',C.green,11):Cc(X+W-44,Y+44,34,C.pink)+Ln(X+W-58,Y+30,X+W-30,Y+58,'#fff',9)+Ln(X+W-58,Y+58,X+W-30,Y+30,'#fff',9),it.mk);
+  if(it.n)g+=Cc(X+44,Y+44,30,C.violet)+T(X+44,Y+44,it.n,40,{c:'#fff'});
+  s+=G(g,it.k)});return {w:cols*(W+gp)-gp+8,h:Math.ceil(n/cols)*(H+gp)-gp+8,s,fz:sl?z2:z}};
+/* 두 칸으로 나누기: L,R:{t:제목, xs:[글], c, k:[차례]} */
+B.two=b=>{const W=b.cw||660,z=b.z||52,rh=z*1.5,n=Math.max(b.L.xs.length,b.R.xs.length),H=96+n*rh+30;let s='';[b.L,b.R].forEach((g,i)=>{const X=4+i*(W+40),c=g.c==='g'?['#e4f5ec','#2e7d57']:g.c==='p'?[C.pink2,C.pink]:g.c==='o'?['#fff0dc','#b5602a']:['#e8f0fd','#2f62b8'];s+=R(X,4,W,H,28,c[0])+R(X,4,W,84,28,c[1])+R(X,48,W,40,0,c[1])+T(X+W/2,46,g.t,z*1.05,{c:'#fff'});g.xs.forEach((x,j)=>{s+=T(X+W/2,104+rh*(j+.5),x,z,{c:C.brown,k:g.k?g.k[j]:0})})});return {w:W*2+48,h:H+8,s,fz:z}};
+/* 까닭 -> 결과로 이어지는 줄 (아래 화살표) */
+B.chain=b=>{const z=b.z||48,W=Math.max(...b.rows.map(r=>tw(r.s,z)))+z*1.9,bh=z*1.6,gp=z*1.05,co=[['#fff4d6','#8a5b00'],['#e8f0fd','#1f5fd0'],['#ffe9ee','#b8324f'],['#ffe9ee','#b8324f']];let s='';b.rows.forEach((r,i)=>{const y=4+i*(bh+gp),c=r.c==='g'?['#e4f5ec','#1c7a4a']:co[i%4];s+=G((i?P(`M${W/2+4} ${y-gp+7}V${y-9}m-13 -13l13 13 13 -13`,C.grey,7):'')+R(4,y,W,bh,z*.42,c[0])+T(W/2+4,y+bh/2,r.s,z,{c:c[1]}),r.k)});return {w:W+8,h:b.rows.length*(bh+gp)-gp+8,s,fz:z}};
+/* 실천 규칙 점검표 */
+B.plan=b=>{const z=52,w0=Math.max(...b.rows.map(r=>tw(r,z)))+60,cw=128,rh=120,W=w0+cw*5,n=b.rows.length;let s=R(4,4,W,84,18,'#2f62b8')+T(4+w0/2,46,'나의 실천 규칙',48,{c:'#fff'});'월화수목금'.split('').forEach((d,j)=>s+=T(4+w0+cw*(j+.5),46,d,48,{c:'#fff'}));
+ const m=[[0,0,1,0,0],[0,1,0,0,0]];b.rows.forEach((r,i)=>{const y=94+i*(rh+8);s+=R(4,y,W,rh,16,'#eef4fd')+T(34,y+rh/2,r,z,{a:'start',c:C.brown});for(let j=0;j<5;j++){const x=4+w0+cw*(j+.5),yy=y+rh/2;s+=Ln(x-cw/2,y+14,x-cw/2,y+rh-14,C.line,4)+(m[i%2][j]?P(`M${x} ${yy-30}L${x+32} ${yy+26}H${x-32}z`,C.coral,8,'none',K(b.k,j*.18)):Cc(x,yy,30,'none',C.green,8,K(b.k,j*.18)))}});
+ return {w:W+8,h:94+n*(rh+8),s,fz:z}};
 /* ---- 배치 ---- */
 const MT=20;
 function layout(sc){const cols=sc.c,n=cols.length,ws=sc.w||(n===1?[1]:n===2?[.56,.44]:cols.map(()=>1/n)),gap=n>1?64:0,av=W0-gap*(n-1);let x=0,s='',top=0;const info=[];
