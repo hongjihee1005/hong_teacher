@@ -35,7 +35,9 @@ def main(nm):
     s = one(s, "const SEMNAME=s=>({})[s]||s+'학기'", f'const SEMNAME=s=>({J(m.NAMES)})[s]||s'); s = one(s, 'aria-label="학기"', 'aria-label="묶음"')
     s, n = re.subn(r'function pal\(t\)\{.*?\n', lambda _: "function pal(t){return /방위|위도|경도|위치/.test(t)?['#f7a8b5','#fbd5dc','#d3546b']:/기호|범례|대륙|대양/.test(t)?['#ffd27a','#f6e2b3','#b07a12']:/넓은|축척|거리|크기/.test(t)?['#b9c8f5','#d9e1fa','#4a62b8']:/높낮이|산|강|바다/.test(t)?['#9fd8bb','#cfe9da','#2f7d5a']:['#c9b5ef','#e4dafa','#6c4bb4']}\n", s, count=1); assert n == 1
     s, n = re.subn(r'<nav class="mfn">.*?</nav>', f'<nav class="mfn"><a id="hj-home" href="{up}index.html">홈</a><a class="tolist" href="../index.html">{g}학년 사회방</a><a href="{up}common/steps/index.html">차근차근 시리즈</a></nav>', s, count=1); assert n == 1
-    a, b = s.index('/* 소수 한 자리 띠'), s.index('/* ---- 배치 ---- */'); d = one((H / 'draw.js').read_text(encoding='utf-8'), '/*@SPRITES@*/{}', (H / 'sprites.json').read_text(encoding='utf-8')); s = s[:a] + d + s[b:]
+    a, b = s.index('/* 소수 한 자리 띠'), s.index('/* ---- 배치 ---- */'); d = one((H / 'draw.js').read_text(encoding='utf-8'), '/*@SPRITES@*/{}', (H / 'sprites.json').read_text(encoding='utf-8')) + one((H / 'draw_geo.js').read_text(encoding='utf-8'), '/*@GEO@*/{}', (H / 'geo.json').read_text(encoding='utf-8')); s = s[:a] + d + s[b:]
+    s = one(s, '.sub b{flex-shrink:0}', '.sub b{flex-shrink:0}\n.sub span{text-wrap:balance}')
+    s = one(s, 'const CW={', 'const CW={"°":380,"²":380,'); s = one(s, 's.textContent=text;', "s.textContent=text.replace(/°/g,'°\\u2060');")
     (out / 'index.html').write_text(s, encoding='utf-8'); print(nm, len(m.L), '차시', len(s) // 1024, 'KB')
 if __name__ == '__main__':
     for x in sys.argv[1:] or ['map']: main(x)

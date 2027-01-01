@@ -6,13 +6,29 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 H = Path(__file__).resolve().parent; C = Path(os.environ.get('CCVOICE', os.path.expanduser('~/.cache/stepsoc'))); C.mkdir(parents=True, exist_ok=True)
 VO = {'선생님': (0, .92), '여학생': (1, .88), '남학생': (5, .88)}; GAP = .42; SR = 44100
+D = '영일이삼사오육칠팔구'; N1 = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']; N10 = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔']
+def sino(n):
+    n = int(n); r = ''
+    if n >= 10000: return (sino(n // 10000) if n >= 20000 else '') + '만' + (' ' + sino(n % 10000) if n % 10000 else '')
+    for u, w in ((1000, '천'), (100, '백'), (10, '십')):
+        if n >= u: q = n // u; r += ('' if q == 1 else D[q]) + w; n %= u
+    return r + (D[n] if n else '') or '영'
+nat = lambda n: '스무' if int(n) == 20 else N10[int(n) // 10] + N1[int(n) % 10]
+def say(t):
+    """읽는 글: 단위와 숫자를 우리말로"""
+    t = re.sub(r'(\d),(\d{3})', r'\1\2', t)
+    t = re.sub(r'(\d+)\.(\d+)', lambda m: sino(m[1]) + ' 점 ' + ''.join(D[int(x)] for x in m[2]), t)
+    t = re.sub(r'(\d+) ?(개|칸|곳|가지|시간|시(?!도)|살|명|마리|번째|바퀴|달|배(?!\w*율))', lambda m: (nat(m[1]) if 0 < int(m[1]) < 100 else sino(m[1])) + ' ' + m[2], t)
+    t = re.sub(r'\d+', lambda m: sino(m[0]), t)
+    for a, b in (('km²', '제곱킬로미터'), ('km', '킬로미터'), ('cm', '센티미터'), ('mm', '밀리미터'), ('kg', '킬로그램'), ('mL', '밀리리터'), ('℃', '도'), ('%', '퍼센트')): t = t.replace(a, b)
+    t = re.sub(r'(?<![A-Za-z])m(?![A-Za-z])', '미터', t); t = re.sub(r'(?<![A-Za-z])g(?![A-Za-z])', '그램', t); return t.replace('°', '도').replace('→', ',')
 parts = lambda t: [p for p in re.split(r'(?<=[.!?])\s+', t) if p]
-key = lambda w, p: C / (hashlib.sha1(f'{VO[w]}|{p}'.encode()).hexdigest() + '.npy')
+key = lambda w, p: C / (hashlib.sha1(f'{VO[w]}|{say(p)}'.encode()).hexdigest() + '.npy')
 def make(job):
     import sherpa_onnx as S
     D, L = job; T = S.OfflineTts(S.OfflineTtsConfig(model=S.OfflineTtsModelConfig(supertonic=S.OfflineTtsSupertonicModelConfig(**{k: f'{D}/{f}' for k, f in dict(duration_predictor='duration_predictor.int8.onnx', text_encoder='text_encoder.int8.onnx', vector_estimator='vector_estimator.int8.onnx', vocoder='vocoder.int8.onnx', tts_json='tts.json', unicode_indexer='unicode_indexer.bin', voice_style='voice.bin').items()}), num_threads=1)))
     for w, p in L:
-        g = S.GenerationConfig(); g.sid, g.speed = VO[w]; g.num_steps = 14; g.extra = {'lang': 'ko'}; a = T.generate(p, g); assert a.sample_rate == SR, a.sample_rate
+        g = S.GenerationConfig(); g.sid, g.speed = VO[w]; g.num_steps = 9; g.extra = {'lang': 'ko'}; a = T.generate(say(p), g); assert a.sample_rate == SR, a.sample_rate
         x = np.array(a.samples, np.float32); e = np.where(np.abs(x) > .01)[0]; x = x[max(0, e[0] - 900):e[-1] + 3500].copy(); n = 600; x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); v = x[np.abs(x) > .02]; np.save(key(w, p), x / np.sqrt((v ** 2).mean()) * .11)
     return len(L)
 def lines(m, k): who, ss = m.L[k]; return [(l['t'], who) if isinstance(l, dict) else (l[0] if isinstance(l, tuple) else l, '선생님') for s in ss for l in s['lines'] if not isinstance(l, (int, float))]
