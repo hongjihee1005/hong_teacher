@@ -6,6 +6,7 @@ S = Path(sys.argv[1]); O = Path(__file__).resolve().parent.parent / 'img/map'; O
 for f in sorted(S.glob('*_?.png')):
     m = Image.open(f).convert('RGBA')
     if f.stem.endswith('_s'): m.convert('RGB').resize((616, 440), Image.LANCZOS).save(O / (f.stem + '.webp'), quality=82, method=6); continue
+    if f.stem[:4] == 'cont' or f.stem == 'profile_w': m.resize((1300, 420) if f.stem == 'profile_w' else (880, round(m.height * 880 / m.width)), Image.LANCZOS).save(O / (f.stem + '.webp'), quality=84, method=6); continue
     m = m.crop(m.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()); m.thumbnail((420, 420), Image.LANCZOS); m.save(O / (f.stem + '.webp'), quality=86, method=6)
 if len(sys.argv) > 2:  # 우리나라 높낮이: draw_geo.js B.kor의 상자(경도 123.7~132.5, 위도 32.8~43.25)와 같은 범위
     t = Image.open(sys.argv[2]).convert('L'); W, H = t.size; x = lambda l: (l + 180) / 360 * W; y = lambda a: (90 - a) / 180 * H
