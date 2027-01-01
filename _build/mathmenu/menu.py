@@ -83,7 +83,7 @@ def subs(k, href):
             out.append((g.replace('역사 방탈출', '역사'), L))
         assert len(out) == 7, out
         return out
-    L = [(norm(c['href']), re.sub(r'^\d+학년 일일수학$', lambda m: m[0][:3], c['label']).replace(' · ', ' ').replace('·', ', ').replace('차근차근 ', '')) for c in AT.children(f) if not c['wait']]
+    L = [(norm(c['href']), re.sub(r'^\d+학년 일일수학$', lambda m: m[0][:3], c['label']).replace(' · ', ' ').replace('·', ', ').replace('차근차근 ', '')) for c in AT.children(f) if not c['wait'] and not re.search('/(science|social)/', c['href'])]   # 차근차근 과학·사회는 수학게임에 넣지 않음
     if k == 'quizshow':
         o = {}
         for h, n in L: g, _, t = n.partition('학년 '); o.setdefault(g + '학년' if t else '직접', []).append((h, t or '우리 반 퀴즈 만들기'))

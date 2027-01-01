@@ -144,7 +144,7 @@ def gexts(items, root='', flat=False):
         g = groups.get(name, [])
         if len(g) == 1: rest.append(g[0])
         elif g and name == '차근차근':
-            hub = dict(g[0], url=root + 'common/steps/index.html', label='차근차근 시리즈', ico='🪜')
+            hub = dict(g[0], url=root + 'common/steps/index.html' + ('#science' if '/science/' in g[0]['url'] else ''), label='차근차근 시리즈', ico='🪜')
             rest.append(hub); items = items + [hub]
         elif g:
             links = ''.join(a(e, short(e['label']), 'hd-gl') for e in g)

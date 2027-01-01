@@ -110,18 +110,31 @@ ST = [('grade3/math/fraction', 'frac', '전체를 똑같이 나눈 조각에서 
       ('grade5/math/reduce', 'same', '약수와 배수에서 시작해요', {'u2': '약수와 배수, 최대공약수와 최소공배수', 'u4': '약분과 통분, 분수의 크기 비교'}),
       ('grade4/math/time', 'clock', '시계의 긴바늘과 짧은바늘에서 시작해요', {'1-2': '몇 시, 몇 시 30분', '2-2': '몇 시 몇 분, 걸린 시간, 달력', '3-1': '초 단위, 시간의 덧셈과 뺄셈'})]
 SQ = {'u2': '5학년 1학기 2단원', 'u4': '5학년 1학기 4단원'}   # 학기가 아니라 단원으로 나눈 묶음(약분과 통분)의 이름
+# 과학과 사회(2027-01-01): (폴더, 그림, 한마디, {묶음: 배우는 것}, {묶음: 이름})
+STK = [
+      ('grade6/science/sky', 'sky', '밤하늘의 달과 별에서 시작해요', {'s1': '달의 모양, 행성과 별, 별자리', 's2': '지구의 자전과 공전, 계절별 별자리', 's3': '태양의 높이와 기온, 계절이 생기는 까닭'}, {'s1': '4학년 밤하늘', 's2': '6학년 지구의 운동', 's3': '6학년 계절의 변화'}),
+      ('grade6/science/force', 'force', '밀고 당기는 힘에서 시작해요', {'f1': '힘과 무게, 수평 잡기, 지레와 빗면', 'f2': '물체의 운동과 속력, 교통안전'}, {'f1': '3학년 힘과 우리 생활', 'f2': '6학년 물체의 운동'}),
+      ('grade6/science/light', 'light', '북을 두드려 보는 데서 시작해요', {'l1': '소리의 떨림, 크기와 높낮이, 소리의 전달', 'l2': '빛의 나아감, 거울과 렌즈'}, {'l1': '3학년 소리의 성질', 'l2': '5학년 빛의 성질'}),
+      ('grade6/science/life', 'bio', '씨앗과 나비에서 시작해요', {'b1': '동물과 식물의 한살이', 'b2': '생물과 환경, 먹이 관계', 'b3': '뼈와 근육, 소화, 순환과 호흡, 자극과 반응', 'b4': '뿌리, 줄기, 잎, 꽃이 하는 일'}, {'b1': '3학년 생물의 한살이', 'b2': '4학년 생물과 환경', 'b3': '5학년 우리 몸', 'b4': '6학년 식물'}),
+      ('grade6/science/land', 'land', '흐르는 물과 흙에서 시작해요', {'d1': '물이 바꾸는 땅, 화산과 지진', 'd2': '지층과 퇴적암, 화석', 'd3': '습도, 이슬과 구름, 바람'}, {'d1': '4학년 땅의 변화', 'd2': '5학년 지층과 화석', 'd3': '5학년 날씨'}),
+      ('grade6/science/matter', 'matter', '컵과 주스에서 시작해요', {'m1': '물질의 성질, 고체와 액체와 기체', 'm2': '물이 얼고 마르고 끓고 맺히기', 'm3': '공기의 무게와 부피'}, {'m1': '3학년 물체와 물질', 'm2': '4학년 물의 상태 변화', 'm3': '4학년 여러 가지 기체'}),
+      ('grade6/science/solution', 'solution', '설탕을 물에 녹이는 데서 시작해요', {'s1': '녹는 것과 녹이는 것, 용액의 진하기', 's2': '체, 물과 기름, 거름과 증발', 's3': '지시약과 산성 용액, 염기성 용액'}, {'s1': '5학년 용해와 용액', 's2': '5학년 혼합물의 분리', 's3': '6학년 산과 염기'})]
+STS = [('grade4/social/map', 'map', '위에서 내려다본 모습에서 시작해요', {'m1': '방위, 기호, 축척, 등고선', 'm2': '우리 국토의 땅과 기후', 'm3': '위도와 경도, 대륙과 대양'}, {'m1': '4학년 지도 읽기', 'm2': '5학년 우리 국토', 'm3': '6학년 세계 지도'})]
 def lcss(): return '<style id="lf-css">' + (HERE / 'leaf.css').read_text(encoding='utf-8') + '</style>'
 def steps(s):
-    """차근차근 시리즈(common/steps): 여섯 묶음을 세 칸씩 두 줄로, 학기마다 배우는 것과 차시 수(차시 수는 scenes.json에서 셈). 새 학기가 생기면 ST에 한마디"""
+    """차근차근 시리즈(common/steps): 수학·과학·사회로 나누어 세 칸씩, 학기(묶음)마다 배우는 것과 차시 수(scenes.json에서 셈). 새 묶음이 생기면 ST·STK·STS에 한마디"""
     import json
-    C = cards(s); b = ''
-    for k, im, d, Q in ST:
+    C = cards(s)
+    def one(k, im, d, Q, N=SQ):
         u = f'../../{k}/index.html'; n = {}
         for x in json.loads((ROOT / f'{k}/scenes.json').read_text(encoding='utf-8')): q = x.rsplit('-', 1)[0]; n[q] = n.get(q, 0) + 1
         assert set(n) == set(Q) and u in C, (k, sorted(n), sorted(Q))
-        li = ''.join(f'<li><a href="{u}#{q}"><b>{SQ.get(q) or f"{q[0]}학년 {q[2]}학기"}</b><span>{re.sub(r"\(.*?\)( [×÷] \(.*?\))?", lambda m: m[0].replace(" ", chr(160)), t)}</span><i>{n[q]}차시</i></a></li>' for q, t in Q.items())
-        b += f'<section><a class="st-h" href="{u}"><img src="../../img/home/p-{im}.webp" width="600" height="440" alt=""><h3>{C[u][0]}</h3><small>{d}</small></a><ol>{li}</ol></section>'
-    return page('../../', '#9A520C', lcss() + head('차근차근 시리즈', '기초 학습', '../index.html') + f'<p class="lf-n">선생님과 친구의 목소리를 들으며 그림으로 익혀요. 알아보기, 함께 해요, 혼자 해요 차례로 나아가요.</p><div class="st">{b}</div>')
+        li = ''.join(f'<li><a href="{u}#{q}"><b>{N.get(q) or f"{q[0]}학년 {q[2]}학기"}</b><span>{re.sub(r"\(.*?\)( [×÷] \(.*?\))?", lambda m: m[0].replace(" ", chr(160)), t)}</span><i>{n[q]}차시</i></a></li>' for q, t in Q.items())
+        return f'<section><a class="st-h" href="{u}"><img src="../../img/home/p-{im}.webp" width="600" height="440" alt=""><h3>{C[u][0]}</h3><small>{d}</small></a><ol>{li}</ol></section>'
+    G = [('math', '수학', ST), ('science', '과학', STK), ('social', '사회', STS)]
+    nav = '<nav class="st-n" aria-label="과목">' + ''.join(f'<a href="#{i}">{n}<small>{len(l)}묶음</small></a>' for i, n, l in G) + '</nav>'
+    b = ''.join(f'<h2 class="st-g" id="{i}">{n}</h2><div class="st">' + ''.join(one(*x) for x in l) + '</div>' for i, n, l in G)
+    return page('../../', '#9A520C', lcss() + head('차근차근 시리즈', '기초 학습', '../index.html') + f'<p class="lf-n">선생님과 친구의 목소리를 들으며 그림으로 익혀요. 알아보기, 함께 해요, 혼자 해요 차례로 나아가요.</p>{nav}{b}')
 def leaf(rel, s):
     """맨 아래 메뉴 쪽(영상 메뉴, 초등사회 활동 목록, 초등역사, 유튜브, 저작권, '아직 준비 중')에 같은 머리 — 본문은 그대로, 모양은 subj.css 끝 묶음"""
     up = '../' * rel.count('/'); h = re.sub(r'<.*?>', '', re.search(r'<h1[ >].*?</h1>', s, re.S)[0]).strip(); h = re.sub(r'^\W+', '', h)
