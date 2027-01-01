@@ -25,6 +25,8 @@ SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/
 # 로고 지킴이(keep.js, 2026-12-25 선생님 '로고 되돌아오게'): 지우거나 숨기거나 바꾼 로고를 되돌림. 3D 그림 안의 로고(mark3d)만 있는 쪽은 필요 없음
 KEEP_Q = 'img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]'
 KEEP = '<!--hj-keep--><script>' + (HERE / 'keep.js').read_text(encoding='utf-8').strip().replace('{Q}', KEEP_Q) + '</script><!--/hj-keep-->'
+CT = '<!--hj-ct--><script>' + (ROOT / '_build/theme/contact.js').read_text(encoding='utf-8').strip() + '</script><!--/hj-ct-->'   # 이메일·카카오 작은 창(2027-01-01): 메뉴 디자인이 아닌 목록·안내 쪽 둘. 수업·활동 화면에는 넣지 말 것
+CT_IN = ('project/changche/index.html', 'class/privacy.html')
 def keeps(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git')) or '/_' in rel or 'http-equiv="refresh"' in s or '</body>' not in s: return False
@@ -58,6 +60,8 @@ def apply(f):
     if prints(f, s): j = s.rfind('</body>'); s = s[:j] + PRN + s[j:]
     s = re.sub(r'<!--hj-keep-->.*?<!--/hj-keep-->', '', s, flags=re.S)
     if keeps(f, s): j = s.rfind('</body>'); s = s[:j] + KEEP + s[j:]
+    s = re.sub(r'<!--hj-ct-->.*?<!--/hj-ct-->', '', s, flags=re.S)
+    if f.relative_to(ROOT).as_posix() in CT_IN: j = s.rfind('</body>'); s = s[:j] + CT + s[j:]
     s = re.sub(r'<!--hj-crn-->.*?<!--/hj-crn-->', '', s, flags=re.S)
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('craft/', 'lesson-tools/', 'thinking/', 'project/stamp/', 'project/guide3d/')) and '/*CRN*/' not in s and (re.search(r'만든\s사람', s) or 'class="hj-top"' in s and '<footer' not in s or re.search(r'id="menu" class="menu"|class="menu" id="menu"', s)) and 'copyright.html' not in s and 'http-equiv="refresh"' not in s and '</body>' in s and not (rel.startswith(('_', '.git')) or '/_' in rel): j = s.rfind('</body>'); s = s[:j] + CRN + s[j:]
