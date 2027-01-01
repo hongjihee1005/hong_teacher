@@ -27,6 +27,27 @@ def scenes(m, k, T):
 PAL = "function pal(t){return /방위|위도|경도|위치/.test(t)?['#f7a8b5','#fbd5dc','#d3546b']:/기호|범례|대륙|대양/.test(t)?['#ffd27a','#f6e2b3','#b07a12']:/넓은|축척|거리|크기/.test(t)?['#b9c8f5','#d9e1fa','#4a62b8']:/높낮이|산|강|바다/.test(t)?['#9fd8bb','#cfe9da','#2f7d5a']:['#c9b5ef','#e4dafa','#6c4bb4']}"
 def draw():
     return one((H0 / 'draw.js').read_text(encoding='utf-8'), '/*@SPRITES@*/{}', (H0 / 'sprites.json').read_text(encoding='utf-8'))
+CSSC = """.stage[data-card="3"] .ls.pic{grid-template-columns:repeat(var(--n),minmax(0,var(--w)));justify-content:center;align-content:center;gap:1.8cqi}
+.stage[data-card="3"] .ls.pic button{flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:1.4cqi;overflow:hidden;font-size:1.55cqi;transition:transform .15s}
+.stage[data-card="3"] .ls.pic button:hover:not(:disabled){transform:translateY(-.4cqi)}
+.ls.pic .cv{display:block;box-sizing:border-box;height:var(--h);padding:1.3cqi;background:#edf4e6 center/contain no-repeat;background-origin:content-box}
+.ls.pic .cv.fl{padding:0;background-size:cover}.ls.pic .cv.nt{background-color:#16205a}.ls.pic .cv.wh{background-color:#fff}
+.stage[data-card="3"] .ls.pic .nm{display:flex;align-items:center;gap:.9cqi;padding:1cqi 1.1cqi;min-height:6cqi;line-height:1.35;word-break:keep-all}.ls.pic .nm span{text-wrap:balance}"""
+def covers(s, m, out):
+    """첫 화면: 그림이 있는 묶음은 차시마다 그림 카드로(cover.py)"""
+    try: from cover import COVER
+    except ImportError: return s
+    c = COVER.get(m.KEY)
+    if not c: return s
+    d = {}
+    for k, v in c.items():
+        assert len(v) == len(m.LESSONS[k]), (m.KEY, k); d[k] = []
+        for x in v:
+            n = {'n:': 'nt', 'w:': 'wh'}.get(x[:2], ''); f = x[2:] if n else x; assert (out / 'img' / m.IMG / (f + '.webp')).exists(), f
+            d[k].append([f'img/{m.IMG}/{f}.webp', 'fl' if f.endswith('_s') or f.startswith('cv_') else n])
+    s = one(s, "const SEMNAME=", f'const COVER={J(d)};\nconst SEMNAME=')
+    s = one(s, ".join('');\n}\n$('sem').onclick", ".join('');\n const n=LESSONS[sem].length;$('ls').classList.add('pic');$('ls').style.cssText=`--n:${n};--w:${n>4?17.4:n>3?21.6:n>2?25:30}cqi;--h:${n>4?14:n>3?17:n>2?19:22}cqi`;\n $('ls').querySelectorAll('button').forEach((b,i)=>{const [u,k]=COVER[sem][i];b.innerHTML=`<i class=\"cv ${k}\" style=\"background-image:url('${u}')\"></i><span class=\"nm\"><b>${i+1}</b><span>${LESSONS[sem][i]}</span></span>`});\n}\n$('sem').onclick")
+    i = s.rindex('</style>'); return s[:i] + CSSC + '\n' + s[i:]
 def main(nm):
     m = importlib.import_module(nm); H = Path(m.__file__).resolve().parent; out = R / m.OUT; (out / 'img').mkdir(parents=True, exist_ok=True); up = '../' * len(Path(m.OUT).parts); g = int(m.OUT[5])
     for f in ('teacher', 'girl', 'boy'): shutil.copy(BASE / f'img/{f}.png', out / f'img/{f}.png')
@@ -43,6 +64,7 @@ def main(nm):
     a, b = s.index('/* 소수 한 자리 띠'), s.index('/* ---- 배치 ---- */'); d = m.draw(draw(), H) if hasattr(m, 'draw') else draw() + one((H / 'draw_geo.js').read_text(encoding='utf-8'), '/*@GEO@*/{}', (H / 'geo.json').read_text(encoding='utf-8')); s = s[:a] + d + s[b:]
     s = one(s, '.sub b{flex-shrink:0}', '.sub b{flex-shrink:0}\n.sub span{text-wrap:balance}')
     s = one(s, 'const CW={', 'const CW={"°":380,"²":380,'); s = one(s, 's.textContent=text;', "s.textContent=text.replace(/°/g,'°\\u2060');")
+    s = covers(s, m, out)
     (out / 'index.html').write_text(s, encoding='utf-8'); print(nm, len(m.L), '차시', len(s) // 1024, 'KB')
 if __name__ == '__main__':
     for x in sys.argv[1:] or ['map']: main(x)
