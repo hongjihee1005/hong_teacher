@@ -98,6 +98,21 @@ body:has(#rng:not([hidden])) :is(nav,header),body:has(#own:not([hidden])) nav,bo
 #ord{gap:0}#ord button,#ord .on{background:none;color:#ffffffa8;min-height:48px;padding:4px 4px;font-size:22px;border-radius:0}#ord .on{color:#fff}#ord small,#ord .on small{color:inherit;font-size:15px}
 #rng input,#gg button,.rg .sx,#rng .q{background:#ffffff24;color:#fff}#gg .f{background:var(--ac)}.rg .rm{color:#ffc59f}#rng :focus-visible,#own :focus-visible{outline-color:#fff}
 #own{background:color-mix(in srgb,var(--c) 92%,#000);color:#fff;box-shadow:0 -14px 40px #0006}#own input{background:#ffffff24;color:#fff}#own input::placeholder{color:#ffffffb8}#own .q{background:#ffffff2b;color:#fff}#own #cls{color:#ffffffd0}
+/* 아래 메뉴는 크고 또렷하게, 번호 화면의 로고는 오른쪽 위로 */
+nav button{font-size:17px;font-weight:700;padding:0 6px;position:relative;letter-spacing:-.03em}nav .on::after{content:"";position:absolute;left:6px;right:6px;bottom:9px;height:3px;border-radius:2px;background:var(--ac)}
+@media(max-width:999px){body:has(#num.on) header{left:auto;right:18px;transform:none}}
+/* 폰을 가로로 눕혔을 때: 왼쪽은 장면, 가운데는 누를 것, 오른쪽 끝은 메뉴 */
+@media(orientation:landscape) and (max-height:540px) and (max-width:999px){
+main{max-width:none}section{--l:42%;--top:#fff!important;padding:0 104px 0 var(--l)}#num{--l:54%}
+.bg,#trk,#blow{inset:0 auto 0 0;width:var(--l)}.bg{overflow:hidden}.bg::before{background:linear-gradient(90deg,transparent 86%,var(--c))}.bg::after{height:60px}
+nav{left:auto;right:0;top:44px;transform:none;width:104px;flex-direction:column;justify-content:space-evenly;padding:0 0 6px;background:#0002}nav button{height:64px;text-align:left;padding:0 0 0 16px}nav .on::after{left:0;right:auto;top:18px;bottom:18px;width:4px;height:auto}
+header,body:has(#num.on) header{left:auto;right:38px;top:10px;transform:none}
+.hero{display:flex;align-items:baseline;gap:14px}.hero h2{font-size:30px;white-space:nowrap}#lanes{max-height:none;flex:1}.lane .go{font-size:24px;min-height:39px}.sp{flex:0}#sen .lane{min-height:60px}#opt button{height:50px;font-size:32px}
+#blow{position:absolute;min-height:0}#blow img{bottom:8%;max-height:84%}#kind button{font-size:30px}.pat{height:42px}
+#vest{position:absolute;left:0;top:0;bottom:0;width:var(--l)}.big{color:#fff;flex:1;padding-top:14px}.big strong,.big .ok{color:#ffc59f;font-size:54px}.big .ok,.big strong.s{color:#fff;font-size:40px}#nb .b{height:58px;font-size:21px}
+#meet .ask{margin-top:auto}#meet.timing{justify-content:center}#meet.timing .left strong{font-size:min(9vw,76px)}#wh{justify-content:center}#mt{display:none}#plist div{grid-template-columns:repeat(5,1fr)}#rng{padding:14px 22px 18px}#own{left:var(--l);right:0;top:0;bottom:0;border-radius:0;align-content:center;box-shadow:none}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:760px){section{--l:38%;padding-right:96px}#num{--l:50%}nav{width:96px}nav button{padding-left:10px}.big strong{font-size:42px}#nb .b{font-size:18px;padding:0 4px;white-space:nowrap}#nb .b.q{font-size:15px;letter-spacing:-.05em}#sen .lane .go{font-size:23px!important}#mins button{font-size:22px}#opt button{font-size:28px}}
 </style></head><body>
 <header><img alt="초등교사 홍지희" src="{LOGO}"><h1>교실 밖 선생님 지킴이</h1><small>견본</small></header>
 <main>
@@ -154,7 +169,7 @@ const PY={'운동장':44,'체육관':44,'강당':16,'놀이터':26,'급식실':3
 const SN={'줄 서기':['lineB','#174a24',462],'운동장':['run','#174a24',428],'체육관':['gym','#0b444c',412],'강당':['hall','#3a0c18',440,1],'놀이터':['play','#23285f',385],'급식실':['meal','#083f34',420],'복도와 계단':['steps','#1a2b3b',466],'텃밭과 숲':['wood','#243f1e',424],'체험학습':['trip','#174a24',458],'횡단보도':['cross','#1c232c',460],'버스 안':['coach','#14244a',436],'박물관과 미술관':['muse','#3a1d14',424],'생존수영':['water','#05406a',458],'운동회':['sport','#6a2115',430],'수련회':['camp','#0d2b20',424,1],'대피 훈련':['drill','#14332b',442],wh:['court','#0b444c',440],num:['line','#174a24',190],meet:['square','#4a2018',426]};
 const scene=(id,k)=>{const[f,c,,n]=SN[k],e=$(id),g=e.querySelector('.bg');if(g.dataset.k!=f){g.dataset.k=f;g.innerHTML=`<img src="bg/${f}.webp" alt="">`;e.style.setProperty('--c',c);e.style.setProperty('--sky',n?'#00000080':k==LS||k=='meet'||k=='wh'?'#d5edfb70':'#d5edfb9c');e.style.setProperty('--top',n?'#fff':'#10294a')}};
 /* 글자가 물건을 가리면 장면을 위로 올림 */
-const lift=(id,k,el)=>{const e=$(id);if(!e.offsetParent||!el)return;const a=e.getBoundingClientRect(),y=el.getBoundingClientRect().top-a.top,z=a.width/390;const o=SN[k][2]*z,g=y-8-o;e.style.setProperty('--sh',Math.round(Math.max(-175*z,Math.min(0,g)))+'px');e.style.setProperty('--zo',g>0?Math.min(id=='meet'?1:1.2,(y-10)/o).toFixed(3):1)};
+const lift=(id,k,el)=>{const e=$(id);if(!e.offsetParent||!el)return;const a=e.getBoundingClientRect(),ls=matchMedia('(orientation:landscape) and (max-height:540px) and (max-width:999px)').matches,y=ls?a.height:el.getBoundingClientRect().top-a.top,z=(ls?parseFloat(getComputedStyle(e).paddingLeft):a.width)/390;const o=(SN[k][2]+(ls&&id=="meet"?70:0))*z,g=y-8-o;e.style.setProperty('--sh',Math.round(Math.max((ls?-260:-175)*z,Math.min(0,g)))+'px');e.style.setProperty('--zo',g>0?Math.min(id=='meet'?1:1.2,(y-10)/o).toFixed(3):1)};
 const hue=()=>{scene('say',S.p);scene('wh','wh');scene('num','num');scene('meet','meet');requestAnimationFrame(seat)};
 /* 한 줄에 들어가게 글자를 줄이고, 그래도 길면 두 줄 */
 const seat=()=>{document.querySelectorAll('#lanes .go').forEach(b=>{b.style.cssText='';if(!b.clientWidth)return;const f=parseFloat(getComputedStyle(b).fontSize),q=(b.clientWidth-20)/Math.max(1,b.scrollWidth-20);if(b.scrollWidth>b.clientWidth+1){const z=f*q*.985;if(z>=19)b.style.fontSize=z+'px';else{b.style.fontSize='22px';b.style.whiteSpace='normal'}}});fitW();lift('say',S.p,S.p==LS?$('opt'):$('lanes'));lift('meet','meet',$('meet').classList.contains('timing')?document.querySelector('#meet .left'):document.querySelector('#meet .ask'));hang()};
