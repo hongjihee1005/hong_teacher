@@ -464,7 +464,7 @@ B.fist=b=>{const u=150,O=110;let s='',d=`M${O} 340V218`;const top=[],bot=[];for(
  const up=[['1월','8월'],['3월','10월'],['5월','12월'],['7월','']],dn=[['2월','9월'],['4월','11월'],['6월','']];up.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(top[i],196+j2*46,q,44,{c:C.coral})}));dn.forEach((v,i)=>v.forEach((q,j2)=>{if(q)s+=T(bot[i],306+j2*46,q,44,{c:C.blue})}));return {w:W+50,s:`<g transform="translate(-10,-132)">${s}</g>`,fz:44,h:440}};
 /* ───── 전기 회로 (과학) ─────
    부품: 전지 끼우개(왼쪽 금속 x=CX-200, 오른쪽 금속 x=CX+200), 전구 끼우개(CX±140). 전선은 빨강이 늘 (+)극 쪽 */
-const E={metal:'#cfd8e1',edge:'#6c7783',tray:'#5b93dd',trayE:'#2c5f9e',body:'#3e4852',bodyE:'#20262d',cap:'#f0a63a',red:'#e0453a',navy:'#33507f',glass:'#eef5fb',lit:'#ffe15a',fil:'#7a6a58',trace:'#ffc62e'};
+const E={metal:'#cfd8e1',edge:'#6c7783',tray:'#5b93dd',trayE:'#2c5f9e',body:'#3e4852',bodyE:'#20262d',cap:'#f0a63a',red:'#e0453a',navy:'#33507f',glass:'#eef5fb',lit:'#ffe15a',fil:'#7a6a58',trace:'#ffc62e',hot:'#f28a1c'};
 const Cc=(x,y,r,f,st,sw,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f||'none'}"${st?` stroke="${st}" stroke-width="${sw||4}"`:''}${ex||''}/>`;
 /* 전지: 왼쪽 위 (x,y), 길이 w, 높이 h. plus='L'이면 볼록한 (+)극이 왼쪽 */
 function Cell(x,y,w,h,plus,o={}){const L=plus==='L',nb=h*.17,cw=w*.27,bx=L?x+nb:x,bw=w-nb;
@@ -501,7 +501,7 @@ function circ(b){const pl=b.plus||'L',cL=pl==='L'?E.red:E.navy,cR=b.same?cL:pl==
  const gl=Glass(CX,YB-14,62,{lit:b.lit,ld:b.ld});
  if(b.tr&&b.tr[1]!=null)s+=P(`M${CX-130} ${YB}H${CX-26}V${YB-20}M${CX+26} ${YB-20}V${YB}H${CX+130}`,E.trace,30,'none',K(b.tr[1]));
  s+=R(CX-140,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX+94,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX-100,YB-20,200,46,12,'#fff',E.grey||'#8a94a6',4)+gl.s;
- if(b.tr&&b.tr[1]!=null){const q=gl;s+=P(`M${CX-94} ${YB+3}H${CX-26}V${YB-14-q.sh}L${CX-q.fx} ${q.fy}${q.coil}L${CX+26} ${YB-14-q.sh}V${YB+3}H${CX+94}`,E.trace,11,'none',K(b.tr[1]))}
+ if(b.tr&&b.tr[1]!=null){const q=gl;s+=P(`M${CX-94} ${YB+3}H${CX-26}V${YB-14-q.sh}L${CX-q.fx} ${q.fy}${q.coil}L${CX+26} ${YB-14-q.sh}V${YB+3}H${CX+94}`,E.hot,11,'none',K(b.tr[1]))}
  /* 전지와 끼우개 */
  s+=R(CX-200,YA-14,50,28,5,E.metal,E.edge,3.5)+R(CX+150,YA-14,50,28,5,E.metal,E.edge,3.5)+R(CX-160,YA-54,320,108,14,E.tray,E.trayE,5);
  if(b.empty){const z=(x,q)=>P(`M${x} ${YA-22}`+[0,1,2,3].map(i=>`l${q*26} ${5.5}l${-q*26} ${5.5}`).join(''),E.edge,7)+P(`M${x} ${YA-22}`+[0,1,2,3].map(i=>`l${q*26} ${5.5}l${-q*26} ${5.5}`).join(''),E.metal,3.5);s+=R(CX-142,YA-38,284,76,10,'#dce8f9',E.trayE,3)+z(CX-136,1)+z(CX+136,-1)+G(T(CX,YA,'전지 없음',42,{c:C.pink}),b.ek)}
@@ -539,7 +539,7 @@ B.bat=b=>{const x=200,w=720,h=200,y=120;let s=Cell(x,y,w,h,'L');const lab=(cx,t1
 B.bulbx=b=>{const cx=230,r=158,by=480;const g=Glass(cx,by,r,{lit:b.lit});const fz=46;let s=g.s;
  s+=P(`M${cx-50} ${by}H${cx+50}L${cx+30} ${by+34}H${cx-30}z`,E.bodyE,4,'#3e4852')+R(cx-26,by+34,52,22,9,E.metal,E.edge,4);
  /* 안쪽 길: 꼭지쇠 → 필라멘트 → 꼭지 */
- const a=g.sw*.2;s+=P(`M${cx-g.sw/2} ${by-g.sh*.45}H${cx-a}V${by-g.sh}L${cx-g.fx} ${g.fy}`,E.trace,13,'none',K(b.p1))+P(`M${cx-g.fx} ${g.fy}${g.coil}`,E.trace,13,'none',K(b.p2))+P(`M${cx+g.fx} ${g.fy}L${cx+a} ${by-g.sh}V${by+14}H${cx}V${by+44}`,E.trace,13,'none',K(b.p3));
+ const a=g.sw*.2;s+=P(`M${cx-g.sw/2} ${by-g.sh*.45}H${cx-a}V${by-g.sh}L${cx-g.fx} ${g.fy}`,E.hot,13,'none',K(b.p1))+P(`M${cx-g.fx} ${g.fy}${g.coil}`,E.hot,13,'none',K(b.p2))+P(`M${cx+g.fx} ${g.fy}L${cx+a} ${by-g.sh}V${by+14}H${cx}V${by+44}`,E.hot,13,'none',K(b.p3));
  const lb=(x,y,tx,t,sub,c,k)=>G(P(`M${x} ${y}L${tx-14} ${y}`,C.grey,4)+Cc(x,y,8,C.grey)+T(tx,y,t,58,{a:'start',c})+T(tx+tw(t,58)+20,y+4,sub,42,{a:'start',c:C.brown}),k);
  s+=lb(cx+g.fx*.7,g.fy-8,cx+r+74,'필라멘트','아주 가는 선',C.coral,b.k1)+lb(cx+g.sw/2-10,by-g.sh*.62,cx+r+74,'꼭지쇠','옆쪽 금속',C.blue,b.k2)+lb(cx+14,by+46,cx+r+74,'꼭지','맨 아래 금속',C.green,b.k3);
  const t=g.gy-r*1.66;return {w:cx+r+74+430,h:by+96-t,s:`<g transform="translate(0,${-t})">${s}</g>`,fz:42}};
@@ -547,7 +547,7 @@ B.bulbx=b=>{const cx=230,r=158,by=480;const g=Glass(cx,by,r,{lit:b.lit});const f
 B.hold=b=>{let s='';const y=300;
  s+=`<g transform="translate(-180,${y-YA})">`+R(CX-200,YA-14,50,28,5,E.metal,E.edge,3.5)+R(CX+150,YA-14,50,28,5,E.metal,E.edge,3.5)+R(CX-160,YA-54,320,108,14,E.tray,E.trayE,5)+Cell(CX-142,YA-37,284,74,'L')+`</g>`;
  const g=Glass(CX,YB-14,62,{}),bx=620-0;
- s+=`<g transform="translate(${bx-CX+120},${y-YB})">`+R(CX-140,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX+94,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX-100,YB-20,200,46,12,'#fff','#8a94a6',4)+g.s+P(`M${CX-130} ${YB}H${CX-26}V${YB-14-g.sh}L${CX-g.fx} ${g.fy}${g.coil}L${CX+26} ${YB-14-g.sh}V${YB}H${CX+130}`,E.trace,11,'none',K(b.k4))+`</g>`;
+ s+=`<g transform="translate(${bx-CX+120},${y-YB})">`+R(CX-140,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX+94,YB-12,46,24,5,E.metal,E.edge,3.5)+R(CX-100,YB-20,200,46,12,'#fff','#8a94a6',4)+g.s+P(`M${CX-130} ${YB}H${CX-26}V${YB-14-g.sh}L${CX-g.fx} ${g.fy}${g.coil}L${CX+26} ${YB-14-g.sh}V${YB}H${CX+130}`,E.hot,11,'none',K(b.k4))+`</g>`;
  s+=`<g transform="translate(1010,${y})">`+P('M96 0C190 0 150 -130 250 -130S 320 0 404 0',E.navy,13)+Clip(14,0,1,E.navy)+Clip(486,0,-1,E.navy)+`</g>`;
  const dot=(x,k)=>Cc(x,y,38,'none',C.pink,7,' stroke-dasharray="13 9"'+K(k));
  s+=dot(88,b.k1)+dot(452,b.k1)+dot(612,b.k2)+dot(868,b.k2)+dot(1036,b.k3)+dot(1484,b.k3);
