@@ -1,0 +1,6 @@
+// 장면마다 마지막까지 펼쳐 찍고 넘침·글자 크기를 봄: node _build/steps_soc/check.js grade4/social/map m1-2 <찍을 폴더> (8765 서버)
+const {chromium}=require('playwright');(async()=>{const[,,d,k,o]=process.argv,b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}}),E=[];p.on('pageerror',e=>E.push(e.message));
+ await p.goto('http://localhost:8765/'+d+'/index.html');await p.waitForTimeout(900);await p.screenshot({path:o+'/menu.png'});const n=await p.evaluate(k=>{__md.go(k,0);return __md.n()},k);
+ for(let i=0;i<n;i++){await p.evaluate(([k,i])=>__md.go(k,i),[k,i]);if(i===1||i===9)await p.screenshot({path:`${o}/${String(i).padStart(2,'0')}a.png`});await p.evaluate(()=>__md.reveal());await p.waitForTimeout(480);await p.screenshot({path:`${o}/${String(i).padStart(2,'0')}.png`});
+  const r=await p.evaluate(()=>{const B=document.getElementById('board').getBoundingClientRect();return [...document.querySelectorAll('#board svg text')].map(t=>{const r=t.getBoundingClientRect();return [t.textContent,Math.round(r.height*.72),r.left<B.left-2||r.right>B.right+2||r.top<B.top-4||r.bottom>B.bottom+4]}).filter(q=>q[2]||q[1]<12)});if(r.length)console.log(i,JSON.stringify(r.slice(0,4)))}
+ console.log(n+'장면 오류',E);await b.close()})();
