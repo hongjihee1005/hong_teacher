@@ -1510,7 +1510,7 @@ grade1/ … grade6/
 
 ### 주소 맨 앞 첫 화면 `https://hongjihee1005.github.io/` (저장소 `hongjihee1005/hongjihee1005.github.io`, 2026-10-07)
 
-- 네이버 서치어드바이저가 사이트를 호스트 단위로만 받아서 만든 첫 화면입니다. '초등교사 홍지희 자료실'(`hong_teacher/`)·'초등 수학 게임'(`math-game/`) 카드 두 장과 네이버 소유 확인 태그(`naver-site-verification`, **지우지 마세요**), `robots.txt`(math-game 사이트맵 알림).
+- 네이버 서치어드바이저가 사이트를 호스트 단위로만 받아서 만든 첫 화면입니다. '초등교사 홍지희 자료실'(`hong_teacher/`)·'초등 수학 게임'(`math-game/`) 카드 두 장과 네이버 소유 확인 태그(`naver-site-verification`, **지우지 마세요**), 구글 소유 확인 태그(`google-site-verification`, 2027-01-01, T할일모아 구글 심사에도 쓰임 — **지우지 마세요**), `robots.txt`(math-game 사이트맵 알림).
 - 원본 `_build/rootsite/build.py 출력폴더`. 그 저장소에 `hong_teacher/`·`math-game/` 같은 이름의 폴더를 만들면 그 사이트가 가려지니 만들지 마세요.
 
 ### 우리 반 교실 › 학생 화면 만들기 (`share/index.html` · 학생 화면 `s/index.html`, 2026-12-29)

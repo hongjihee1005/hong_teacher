@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / '_build/theme'))
 from apply_theme import unchrome, hero, copyline   # 메뉴 틀(2026-10-27)을 걷고 잘라 쓴 뒤 제목 띠만 다시 씌움
 HOST = 'https://hongjihee1005.github.io/'
 NAVER = 'f2909b036dad06e0260e48b85281cadd0a734a9f'
+GOOGLE = 'gkDyhzWKxyJcx07mGzqlgNcSb6hh2qFh4VKAtkQgIUE'   # 구글 Search Console 소유 확인. T할일모아(todo-hub2)의 구글 심사에도 쓰임(2027-01-01)
 DESC = '초등교사 홍지희의 수업 자료실과 초등 수학 게임'
 
 def page():
@@ -31,6 +32,7 @@ def page():
     s = s[:a] + body + s[b:]
     head = (f'<title>초등교사 홍지희</title>\n'
             f'<meta name="naver-site-verification" content="{NAVER}">\n'   # 네이버 소유 확인(지우지 마세요)
+            f'<meta name="google-site-verification" content="{GOOGLE}">\n'   # 구글 소유 확인(지우지 마세요)
             f'<meta name="description" content="{DESC}">\n<link rel="canonical" href="{HOST}">\n')
     s = re.sub(r'<meta name="description"[^>]*>\n?', '', s)
     s = re.sub(r'<title>[^<]*</title>\n?', lambda m: head, s, count=1)
