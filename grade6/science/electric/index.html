@@ -518,7 +518,7 @@ function circ(b){const pl=b.plus||'L',cL=pl==='L'?E.red:E.navy,cR=b.same?cL:pl==
  if(b.ask!=null)s+=G(Cc(CX,gl.gy+4,84,'#f3eefc',C.violet,7)+T(CX,gl.gy+4,'?',104,{c:C.violet}),0,0,b.ask);
  /* 끊어진 곳 표시 */
  cut.forEach(q=>{if(q.k==null)return;const L=q.at[0]==='L',B_=q.at[1]==='B',x=B_?(L?CX-140-gB/2+6:CX+140+gB/2-6):(L?CX-200-gA/2+6:CX+200+gA/2-6);s+=Cc(x,B_?YB:YA,B_?56:50,'none',C.pink,8,' stroke-dasharray="16 12"'+K(q.k))});
- if(b.miss)s+=Cc(b.miss.x||CX+186,b.miss.y||YA,b.miss.x?50:42,'none',C.pink,8,' stroke-dasharray="16 12"'+K(b.miss.k,0,b.miss.gone));
+ if(b.miss)s+=Cc(b.miss.x||CX+186,b.miss.y||YA,b.miss.r||(b.miss.x?50:42),'none',C.pink,8,' stroke-dasharray="16 12"'+K(b.miss.k,0,b.miss.gone));
  if(b.pole!==false){const z=b.pz||40,y=YA-54-z*.72,lx=CX-112,rx=CX+112;if(!b.empty)s+=T(lx,y,pl==='L'?'(+)극':'(-)극',z,{c:pl==='L'?E.red:E.navy})+T(rx,y,pl==='L'?'(-)극':'(+)극',z,{c:pl==='L'?E.navy:E.red})}
  (b.nums||[]).forEach(n=>{s+=G(Cc(n.x,n.y,30,n.c||C.violet,'#fff',5)+T(n.x,n.y,n.n,40,{c:'#fff'}),n.k)});
  return s}
@@ -539,9 +539,9 @@ B.bat=b=>{const x=200,w=720,h=200,y=120;let s=Cell(x,y,w,h,'L');const lab=(cx,t1
 B.bulbx=b=>{const cx=264,r=158,by=480;const g=Glass(cx,by,r,{lit:b.lit,skip:90});const fz=46;let s=g.s;
  s+=P(`M${cx-50} ${by}H${cx+50}L${cx+30} ${by+34}H${cx-30}z`,E.bodyE,4,'#3e4852')+R(cx-26,by+34,52,22,9,E.metal,E.edge,4);
  /* 안쪽 길: 꼭지쇠 → 필라멘트 → 꼭지 */
- const a=g.sw*.2;s+=P(`M${cx-g.sw/2} ${by-g.sh*.45}H${cx-a}V${by-g.sh}L${cx-g.fx} ${g.fy}`,E.hot,13,'none',K(b.p1))+P(`M${cx-g.fx} ${g.fy}${g.coil}`,E.hot,13,'none',K(b.p2))+P(`M${cx+g.fx} ${g.fy}L${cx+a} ${by-g.sh}V${by+14}H${cx}V${by+44}`,E.hot,13,'none',K(b.p3));
- const lb=(x,y,tx,t,sub,c,k)=>G(P(`M${x} ${y}L${tx-14} ${y}`,C.grey,4)+Cc(x,y,8,C.grey)+T(tx,y,t,58,{a:'start',c})+T(tx+tw(t,58)+20,y+4,sub,42,{a:'start',c:C.brown}),k);
- s+=lb(cx+g.fx*.7,g.fy-8,cx+r+134,'필라멘트','아주 가는 선',C.coral,b.k1)+lb(cx+g.sw/2-10,by-g.sh*.62,cx+r+134,'꼭지쇠','옆쪽 금속',C.blue,b.k2)+lb(cx+14,by+46,cx+r+134,'꼭지','맨 아래 금속',C.green,b.k3);
+ const a=g.sw*.2;s+=P(`M${cx-g.sw/2+14} ${by-g.sh*.45}H${cx-a}V${by-g.sh}L${cx-g.fx} ${g.fy}`,E.hot,13,'none',K(b.p1))+P(`M${cx-g.fx} ${g.fy}${g.coil}`,E.hot,13,'none',K(b.p2))+P(`M${cx+g.fx} ${g.fy}L${cx+a} ${by-g.sh}V${by+14}H${cx}V${by+44}`,E.hot,13,'none',K(b.p3));
+ const lb=(x,y,tx,t,sub,c,k)=>G(P(`M${x} ${y}L${tx-14} ${y}`,C.grey,4)+Cc(x,y,7,C.grey)+T(tx,y,t,58,{a:'start',c})+T(tx+tw(t,58)+20,y+4,sub,42,{a:'start',c:C.brown}),k);
+ s+=lb(cx+g.fx+15,g.fy-4,cx+r+134,'필라멘트','아주 가는 선',C.coral,b.k1)+lb(cx+g.sw/2-10,by-g.sh*.62,cx+r+134,'꼭지쇠','옆쪽 금속',C.blue,b.k2)+lb(cx+18,by+45,cx+r+134,'꼭지','맨 아래 금속',C.green,b.k3);
  const t=g.gy-r*1.66;return {w:cx+r+134+430,h:by+96-t,s:`<g transform="translate(0,${-t})">${s}</g>`,fz:42}};
 /* 끼우개와 집게 달린 전선: 금속이 있는 곳 */
 B.hold=b=>{let s='';const y=300;
