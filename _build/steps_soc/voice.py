@@ -20,7 +20,7 @@ def say(t):
     t = re.sub(r'(\d+)\.(\d+)', lambda m: sino(m[1]) + ' 점 ' + ''.join(D[int(x)] for x in m[2]), t)
     t = re.sub(r'(\d+) ?(개|칸|곳|가지|시간|시(?!도)|살|명|마리|번째|바퀴|달|배(?!\w*율))', lambda m: (nat(m[1]) if 0 < int(m[1]) < 100 else sino(m[1])) + ' ' + m[2], t)
     t = re.sub(r'\d+', lambda m: sino(m[0]), t)
-    for a, b in (('km²', '제곱킬로미터'), ('km', '킬로미터'), ('cm', '센티미터'), ('mm', '밀리미터'), ('kg', '킬로그램'), ('mL', '밀리리터'), ('℃', '도'), ('%', '퍼센트')): t = t.replace(a, b)
+    for a, b in (('km/h', '킬로미터 매 시'), ('cm/s', '센티미터 매 초'), ('m/s', '미터 매 초'), ('km²', '제곱킬로미터'), ('km', '킬로미터'), ('cm', '센티미터'), ('mm', '밀리미터'), ('kg', '킬로그램'), ('mL', '밀리리터'), ('℃', '도'), ('%', '퍼센트')): t = t.replace(a, b)
     t = re.sub(r'(?<![A-Za-z])m(?![A-Za-z])', '미터', t); t = re.sub(r'(?<![A-Za-z])g(?![A-Za-z])', '그램', t); return t.replace('°', '도').replace('→', ',')
 parts = lambda t: [p for p in re.split(r'(?<=[.!?])\s+', t) if p]
 key = lambda w, p: C / (hashlib.sha1(f'{VO[w]}|{say(p)}'.encode()).hexdigest() + '.npy')
