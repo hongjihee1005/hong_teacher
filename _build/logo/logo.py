@@ -25,8 +25,8 @@ SKIP = ('project/changche/', 'common/social/', 'grade3/math/fraction/', 'grade3/
 # 로고 지킴이(keep.js, 2026-12-25 선생님 '로고 되돌아오게'): 지우거나 숨기거나 바꾼 로고를 되돌림. 3D 그림 안의 로고(mark3d)만 있는 쪽은 필요 없음
 KEEP_Q = 'img.hj-lg,img.hj-lgt,.hj-top .hj-mark,img.ccl,img.cclg,img#logo,img[alt*="홍지희 로고"]'
 KEEP = '<!--hj-keep--><script>' + (HERE / 'keep.js').read_text(encoding='utf-8').strip().replace('{Q}', KEEP_Q) + '</script><!--/hj-keep-->'
-CT = '<!--hj-ct--><script>' + (ROOT / '_build/theme/contact.js').read_text(encoding='utf-8').strip() + '</script><!--/hj-ct-->'   # 이메일·카카오 작은 창(2027-01-01): 메뉴 디자인이 아닌 목록·안내 쪽 둘. 수업·활동 화면에는 넣지 말 것
-CT_IN = ('project/changche/index.html', 'class/privacy.html')
+CT = '<!--hj-ct--><script>' + (ROOT / '_build/theme/contact.js').read_text(encoding='utf-8').strip() + '</script><!--/hj-ct-->'   # 이메일·카카오 작은 창(2027-01-01 선생님 '교사가 메인으로 쓸 만한 곳과 메뉴들에만'): 첫 화면·큰 메뉴 첫 쪽에만. 단원·차시 목록과 수업 화면에는 넣지 말 것
+CT_IN = ('index.html', 'tools/index.html', 'lesson-tools/index.html', 'craft/index.html', 'work/index.html', 'common/index.html', 'project/index.html', 'online/index.html', 'break/index.html', *(f'grade{g}/index.html' for g in range(1, 7)))
 def keeps(f, s):
     rel = f.relative_to(ROOT).as_posix()
     if rel.startswith(('_', '.git')) or '/_' in rel or 'http-equiv="refresh"' in s or '</body>' not in s: return False

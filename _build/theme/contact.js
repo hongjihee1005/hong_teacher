@@ -1,7 +1,7 @@
 /*CT*/
 /* 꼬리말 연락처(2027-01-01 선생님 요청): 이메일은 아이콘만 두고 누르면 주소를 복사하며 작은 창으로 보여 주고,
    '문의·오류 신고'(카카오)를 누르면 오픈채팅 주소와 QR코드를 보여 줌. HTML의 이메일 링크는 그대로 두고 화면에서만 바꿈(인쇄는 예전 그대로).
-   작은 창은 섀도 DOM이라 쪽마다 다른 글꼴·단추 모양에 물들지 않음. 메뉴·목록 쪽에만 넣고 수업·활동 화면에는 넣지 않음(같은 날 선생님 '수업 화면은 다 빼자') */
+   작은 창은 섀도 DOM이라 쪽마다 다른 글꼴·단추 모양에 물들지 않음. 첫 화면과 큰 메뉴 첫 쪽에만 넣음(같은 날 선생님 요청, _build/logo/logo.py의 CT_IN) */
 (function(){
  if(window.__hjCt)return;window.__hjCt=1;
  var D=document,M='hongjihee1005@gmail.com',K='https://open.kakao.com/o/gbHWk13i',Y='https://www.youtube.com/@hongjihee1005',P=null,A=null,t=0,
