@@ -56,6 +56,7 @@ CSS = '''
 .pv-g{columns:2;column-gap:44px}.pv-g section{break-inside:avoid;margin-bottom:34px}.pv-g h2{margin:0;padding-bottom:9px;border-bottom:2px solid var(--ink);font-size:18px}
 .pv-g ul{list-style:none;margin:0;padding:0}.pv-g a{display:grid;grid-template-columns:minmax(8.6em,auto) 1fr;gap:0 14px;align-items:center;min-height:50px;padding:6px 2px;border-bottom:1px solid var(--line)}
 .pv-g b{font-weight:650}.pv-g small{color:var(--soft);font-size:15px;line-height:1.45;text-align:right}
+@media(min-width:1000px){.pv-t{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}}
 @media(max-width:820px){.pv-g{columns:1}}
 @media(max-width:560px){.pv-t{grid-template-columns:1fr 1fr;gap:20px 12px}.pv-t small{font-size:14px}.pv-g a{grid-template-columns:1fr;padding:9px 2px}.pv-g small{text-align:left}}
 @media(prefers-reduced-motion:reduce){.pv-t img{transition:none}}
