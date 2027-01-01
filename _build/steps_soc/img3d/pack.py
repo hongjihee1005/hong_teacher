@@ -4,7 +4,9 @@ from pathlib import Path
 from PIL import Image
 S = Path(sys.argv[1]); O = Path(__file__).resolve().parent.parent / 'img/map'; O.mkdir(parents=True, exist_ok=True)
 for f in sorted(S.glob('*_?.png')):
-    m = Image.open(f).convert('RGBA'); m = m.crop(m.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()); m.thumbnail((420, 420), Image.LANCZOS); m.save(O / (f.stem + '.webp'), quality=86, method=6)
+    m = Image.open(f).convert('RGBA')
+    if f.stem.endswith('_s'): m.convert('RGB').resize((616, 440), Image.LANCZOS).save(O / (f.stem + '.webp'), quality=82, method=6); continue
+    m = m.crop(m.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()); m.thumbnail((420, 420), Image.LANCZOS); m.save(O / (f.stem + '.webp'), quality=86, method=6)
 if len(sys.argv) > 2:  # 우리나라 높낮이: draw_geo.js B.kor의 상자(경도 123.7~132.5, 위도 32.8~43.25)와 같은 범위
     t = Image.open(sys.argv[2]).convert('L'); W, H = t.size; x = lambda l: (l + 180) / 360 * W; y = lambda a: (90 - a) / 180 * H
     g = t.transform((700, 1050), Image.EXTENT, (x(123.7), y(43.25), x(132.5), y(32.8)), Image.BICUBIC); h = np.asarray(g, np.float32); h = np.clip(h / 78, 0, 1) ** .62
