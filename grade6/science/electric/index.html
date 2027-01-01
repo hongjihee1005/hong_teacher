@@ -474,7 +474,7 @@ function Cell(x,y,w,h,plus,o={}){const L=plus==='L',nb=h*.17,cw=w*.27,bx=L?x+nb:
 /* 전구 알맹이: (cx, by)=꼭지쇠 아래 가운데, r=유리 반지름 */
 function Glass(cx,by,r,o={}){const sw=r*.95,sh=r*.62,gy=by-sh-r*1.12,lw=Math.max(3,r*.05);
  const g=`M${cx-sw*.42} ${by-sh}C${cx-sw*.46} ${by-sh-r*.3} ${cx-r} ${gy+r*.62} ${cx-r} ${gy}A${r} ${r} 0 0 1 ${cx+r} ${gy}C${cx+r} ${gy+r*.62} ${cx+sw*.46} ${by-sh-r*.3} ${cx+sw*.42} ${by-sh}z`;
- const ray=()=>{let q='';for(let a=-120;a<=120;a+=30){const t=(a-90)*Math.PI/180;q+=Ln(cx+Math.cos(t)*r*1.28,gy+Math.sin(t)*r*1.28,cx+Math.cos(t)*r*1.62,gy+Math.sin(t)*r*1.62,'#f7b500',r*.1)}return q};
+ const ray=()=>{let q='';for(let a=-120;a<=120;a+=30){if(a===o.skip)continue;const t=(a-90)*Math.PI/180;q+=Ln(cx+Math.cos(t)*r*1.28,gy+Math.sin(t)*r*1.28,cx+Math.cos(t)*r*1.62,gy+Math.sin(t)*r*1.62,'#f7b500',r*.1)}return q};
  const fx=r*.34,fy=gy+r*.06,coil=c=>P(`M${cx-fx} ${fy}`+[0,1,2,3].map(i=>{const u=fx*2/4,x=cx-fx+i*u;return `Q${x+u*.25} ${fy-r*.34} ${x+u*.5} ${fy}Q${x+u*.75} ${fy+r*.16} ${x+u} ${fy}`}).join(''),c,lw*1.1);
  const leads=c=>o.broken?'':'';
  let s='';if(o.lit!=null)s+=G(Cc(cx,gy,r*1.24,'#fff3b0')+ray(),o.lit,o.ld||0);
@@ -536,13 +536,13 @@ B.bat=b=>{const x=200,w=720,h=200,y=120;let s=Cell(x,y,w,h,'L');const lab=(cx,t1
  s+=lab(x+17,'(+)극','볼록 튀어나온 쪽',E.red,b.k1)+lab(x+w-8,'(-)극','평평한 쪽',E.navy,b.k2);
  return {w:x+w+200,s:`<g transform="translate(0,-96)">${s}</g>`,h:y+h+180-96,fz:44}};
 /* 전구 크게 보기: 이름과 전기가 지나는 길 */
-B.bulbx=b=>{const cx=230,r=158,by=480;const g=Glass(cx,by,r,{lit:b.lit});const fz=46;let s=g.s;
+B.bulbx=b=>{const cx=264,r=158,by=480;const g=Glass(cx,by,r,{lit:b.lit,skip:90});const fz=46;let s=g.s;
  s+=P(`M${cx-50} ${by}H${cx+50}L${cx+30} ${by+34}H${cx-30}z`,E.bodyE,4,'#3e4852')+R(cx-26,by+34,52,22,9,E.metal,E.edge,4);
  /* 안쪽 길: 꼭지쇠 → 필라멘트 → 꼭지 */
  const a=g.sw*.2;s+=P(`M${cx-g.sw/2} ${by-g.sh*.45}H${cx-a}V${by-g.sh}L${cx-g.fx} ${g.fy}`,E.hot,13,'none',K(b.p1))+P(`M${cx-g.fx} ${g.fy}${g.coil}`,E.hot,13,'none',K(b.p2))+P(`M${cx+g.fx} ${g.fy}L${cx+a} ${by-g.sh}V${by+14}H${cx}V${by+44}`,E.hot,13,'none',K(b.p3));
  const lb=(x,y,tx,t,sub,c,k)=>G(P(`M${x} ${y}L${tx-14} ${y}`,C.grey,4)+Cc(x,y,8,C.grey)+T(tx,y,t,58,{a:'start',c})+T(tx+tw(t,58)+20,y+4,sub,42,{a:'start',c:C.brown}),k);
- s+=lb(cx+g.fx*.7,g.fy-8,cx+r+74,'필라멘트','아주 가는 선',C.coral,b.k1)+lb(cx+g.sw/2-10,by-g.sh*.62,cx+r+74,'꼭지쇠','옆쪽 금속',C.blue,b.k2)+lb(cx+14,by+46,cx+r+74,'꼭지','맨 아래 금속',C.green,b.k3);
- const t=g.gy-r*1.66;return {w:cx+r+74+430,h:by+96-t,s:`<g transform="translate(0,${-t})">${s}</g>`,fz:42}};
+ s+=lb(cx+g.fx*.7,g.fy-8,cx+r+134,'필라멘트','아주 가는 선',C.coral,b.k1)+lb(cx+g.sw/2-10,by-g.sh*.62,cx+r+134,'꼭지쇠','옆쪽 금속',C.blue,b.k2)+lb(cx+14,by+46,cx+r+134,'꼭지','맨 아래 금속',C.green,b.k3);
+ const t=g.gy-r*1.66;return {w:cx+r+134+430,h:by+96-t,s:`<g transform="translate(0,${-t})">${s}</g>`,fz:42}};
 /* 끼우개와 집게 달린 전선: 금속이 있는 곳 */
 B.hold=b=>{let s='';const y=300;
  s+=`<g transform="translate(-180,${y-YA})">`+R(CX-200,YA-14,50,28,5,E.metal,E.edge,3.5)+R(CX+150,YA-14,50,28,5,E.metal,E.edge,3.5)+R(CX-160,YA-54,320,108,14,E.tray,E.trayE,5)+Cell(CX-142,YA-37,284,74,'L')+`</g>`;
