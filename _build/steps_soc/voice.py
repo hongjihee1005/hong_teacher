@@ -31,18 +31,23 @@ def make(job):
         g = S.GenerationConfig(); g.sid, g.speed = VO[w]; g.num_steps = 9; g.extra = {'lang': 'ko'}; a = T.generate(say(p), g); assert a.sample_rate == SR, a.sample_rate
         x = np.array(a.samples, np.float32); e = np.where(np.abs(x) > .01)[0]; x = x[max(0, e[0] - 900):e[-1] + 3500].copy(); n = 600; x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); v = x[np.abs(x) > .02]; np.save(key(w, p), x / np.sqrt((v ** 2).mean()) * .11)
     return len(L)
+def snd(m, t):
+    """대본의 SFX {자막: 소리 이름} — 말 대신 들려주는 진짜 소리(steps_sci/sfx)"""
+    n = getattr(m, 'SFX', {}).get(t); return None if n is None else np.load(Path(m.__file__).resolve().parent / 'sfx' / f'{n}.npy').astype(np.float32) / 32767
 def lines(m, k): who, ss = m.L[k]; return [(l['t'], who) if isinstance(l, dict) else (l[0] if isinstance(l, tuple) else l, '선생님') for s in ss for l in s['lines'] if not isinstance(l, (int, float))]
 def main():
     D, names = sys.argv[1], sys.argv[2:] or ['map']
     for nm in names:
         m = importlib.import_module(nm); HM = Path(m.__file__).resolve().parent; out = H.parent.parent / m.OUT / 'sprites'; out.mkdir(parents=True, exist_ok=True); TM = {}
-        todo = sorted({(w, p) for k in m.L for t, w in lines(m, k) for p in parts(t) if not key(w, p).exists()}); n = os.cpu_count() or 2
+        todo = sorted({(w, p) for k in m.L for t, w in lines(m, k) if snd(m, t) is None for p in parts(t) if not key(w, p).exists()}); n = os.cpu_count() or 2
         if todo:
             with ProcessPoolExecutor(n) as ex: print('새로 녹음', sum(ex.map(make, [(D, todo[i::n]) for i in range(n) if todo[i::n]])))
         for k in m.L:
             buf = [np.zeros(int(.1 * SR), np.float32)]; n0 = len(buf[0]); TM[k] = []
             for t, w in lines(m, k):
-                x = np.concatenate([y for i, p in enumerate(parts(t)) for y in ([np.zeros(int(GAP * SR), np.float32)] if i else []) + [np.load(key(w, p))]]); TM[k].append([t, round(n0 / SR, 3), round(len(x) / SR, 3)]); buf += [x, np.zeros(int(.5 * SR), np.float32)]; n0 += len(x) + int(.5 * SR)
+                x = snd(m, t)
+                if x is None: x = np.concatenate([y for i, p in enumerate(parts(t)) for y in ([np.zeros(int(GAP * SR), np.float32)] if i else []) + [np.load(key(w, p))]])
+                TM[k].append([t, round(n0 / SR, 3), round(len(x) / SR, 3)]); buf += [x, np.zeros(int(.5 * SR), np.float32)]; n0 += len(x) + int(.5 * SR)
             r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'volume=1.6,alimiter=limit=0.9:level=disabled', '-ar', '24000', '-b:a', '64k', str(out / f'{k}.mp3')], input=np.clip(np.concatenate(buf), -1, 1).astype(np.float32).tobytes()); assert r.returncode == 0; print(k, round(n0 / SR), '초')
         (HM / 'times').mkdir(exist_ok=True); (HM / 'times' / f'{nm}.json').write_text(json.dumps(TM, ensure_ascii=False, indent=0), encoding='utf-8')
 if __name__ == '__main__': main()

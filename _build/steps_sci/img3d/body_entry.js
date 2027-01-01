@@ -1,0 +1,9 @@
+/* 몸속 기관 찍기: ../../body3d/organ.js(BodyParts3D, CC BY-SA 2.1 일본 — 출처 줄을 화면에 꼭 남길 것) */
+import * as T from 'three';
+import { human, organs } from '../../body3d/organ.js';
+const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .92; R.setClearColor(0, 0);
+window.ready = true;
+/* on 보일 기관, o {skin 살갗, only 그것만(흐린 이웃 없음), box:[x0,x1,y0,y1], ry, W,H} → {png, at:{기관:[x,y]}} */
+window.shot = (on, o) => { const s = new T.Scene(), g = new T.Group(), q = organs(); q.userData.glow(on); if (o.only) Object.entries(q.userData.L).forEach(([k, v]) => v.visible = on.includes(k)); g.add(q); if (o.skin) g.add(human()); g.rotation.y = o.ry || 0; s.add(g, new T.HemisphereLight('#ffffff', '#a8917e', 1.55)); const l = new T.DirectionalLight('#fff4e4', 2.6); l.position.set(-6, 14, 14); s.add(l); const r = new T.DirectionalLight('#dfeaff', .9); r.position.set(9, 4, -8); s.add(r);
+  let [x0, x1, y0, y1] = o.box || []; if (!o.box) { const b = new T.Box3(); on.forEach(k => q.userData.L[k] && b.expandByObject(q.userData.L[k])); x0 = b.min.x - .2; x1 = b.max.x + .2; y0 = b.min.y - .2; y1 = b.max.y + .2 } const H = 900, W = Math.round(H * (x1 - x0) / (y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, D = 60, c = new T.PerspectiveCamera(2 * Math.atan((y1 - y0) / 2 / D) * 180 / Math.PI, W / H, 1, 200); c.position.set(cx, cy, D); c.lookAt(cx, cy, 0); R.setSize(W, H); R.render(s, c); g.updateMatrixWorld(true);
+  const at = {}; on.forEach(k => { const v = q.userData.L[k]; if (v) { const b = new T.Box3().setFromObject(v), p = b.getCenter(new T.Vector3()).project(c); at[k] = [+((p.x + 1) / 2).toFixed(3), +((1 - p.y) / 2).toFixed(3), [b.min.x, b.max.x, b.min.y, b.max.y].map(t => +t.toFixed(2))] } }); return { png: R.domElement.toDataURL('image/png'), at } };

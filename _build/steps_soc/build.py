@@ -39,6 +39,7 @@ def main(nm):
     s = one(s, "const SEMNAME=s=>({})[s]||s+'학기'", f'const SEMNAME=s=>({J(m.NAMES)})[s]||s'); s = one(s, 'aria-label="학기"', 'aria-label="묶음"')
     s, n = re.subn(r'function pal\(t\)\{.*?\n', lambda _: getattr(m, 'PAL', PAL) + '\n', s, count=1); assert n == 1
     s, n = re.subn(r'<nav class="mfn">.*?</nav>', f'<nav class="mfn"><a id="hj-home" href="{up}index.html">홈</a><a class="tolist" href="../index.html">{g}학년 {getattr(m, 'ROOM', '사회방')}</a><a href="{up}common/steps/index.html">차근차근 시리즈</a></nav>', s, count=1); assert n == 1
+    if hasattr(m, 'CREDIT'): s = one(s, '차근차근 시리즈</a></nav>', f'차근차근 시리즈</a></nav><p style="margin:10px auto 0;text-align:center;font-size:13px;line-height:1.5;color:#6b7280;padding:0 16px">{m.CREDIT}</p>')
     a, b = s.index('/* 소수 한 자리 띠'), s.index('/* ---- 배치 ---- */'); d = m.draw(draw(), H) if hasattr(m, 'draw') else draw() + one((H / 'draw_geo.js').read_text(encoding='utf-8'), '/*@GEO@*/{}', (H / 'geo.json').read_text(encoding='utf-8')); s = s[:a] + d + s[b:]
     s = one(s, '.sub b{flex-shrink:0}', '.sub b{flex-shrink:0}\n.sub span{text-wrap:balance}')
     s = one(s, 'const CW={', 'const CW={"°":380,"²":380,'); s = one(s, 's.textContent=text;', "s.textContent=text.replace(/°/g,'°\\u2060');")
