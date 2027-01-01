@@ -4,7 +4,7 @@
 import sys, re, os, json, hashlib, importlib, subprocess, numpy as np
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
-H = Path(__file__).resolve().parent; C = Path(os.environ.get('CCVOICE', os.path.expanduser('~/.cache/stepsoc'))); C.mkdir(parents=True, exist_ok=True)
+H = Path(__file__).resolve().parent; sys.path.append(str(H.parent / 'steps_sci')); C = Path(os.environ.get('CCVOICE', os.path.expanduser('~/.cache/stepsoc'))); C.mkdir(parents=True, exist_ok=True)
 VO = {'선생님': (0, .92), '여학생': (1, .88), '남학생': (5, .88)}; GAP = .42; SR = 44100
 D = '영일이삼사오육칠팔구'; N1 = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']; N10 = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔']
 def sino(n):
@@ -35,7 +35,7 @@ def lines(m, k): who, ss = m.L[k]; return [(l['t'], who) if isinstance(l, dict) 
 def main():
     D, names = sys.argv[1], sys.argv[2:] or ['map']
     for nm in names:
-        m = importlib.import_module(nm); out = H.parent.parent / m.OUT / 'sprites'; out.mkdir(parents=True, exist_ok=True); TM = {}
+        m = importlib.import_module(nm); HM = Path(m.__file__).resolve().parent; out = H.parent.parent / m.OUT / 'sprites'; out.mkdir(parents=True, exist_ok=True); TM = {}
         todo = sorted({(w, p) for k in m.L for t, w in lines(m, k) for p in parts(t) if not key(w, p).exists()}); n = os.cpu_count() or 2
         if todo:
             with ProcessPoolExecutor(n) as ex: print('새로 녹음', sum(ex.map(make, [(D, todo[i::n]) for i in range(n) if todo[i::n]])))
@@ -44,5 +44,5 @@ def main():
             for t, w in lines(m, k):
                 x = np.concatenate([y for i, p in enumerate(parts(t)) for y in ([np.zeros(int(GAP * SR), np.float32)] if i else []) + [np.load(key(w, p))]]); TM[k].append([t, round(n0 / SR, 3), round(len(x) / SR, 3)]); buf += [x, np.zeros(int(.5 * SR), np.float32)]; n0 += len(x) + int(.5 * SR)
             r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'volume=1.6,alimiter=limit=0.9:level=disabled', '-ar', '24000', '-b:a', '64k', str(out / f'{k}.mp3')], input=np.clip(np.concatenate(buf), -1, 1).astype(np.float32).tobytes()); assert r.returncode == 0; print(k, round(n0 / SR), '초')
-        (H / 'times').mkdir(exist_ok=True); (H / 'times' / f'{nm}.json').write_text(json.dumps(TM, ensure_ascii=False, indent=0), encoding='utf-8')
+        (HM / 'times').mkdir(exist_ok=True); (HM / 'times' / f'{nm}.json').write_text(json.dumps(TM, ensure_ascii=False, indent=0), encoding='utf-8')
 if __name__ == '__main__': main()
