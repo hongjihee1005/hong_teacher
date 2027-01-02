@@ -29,7 +29,7 @@ def panel(g, gd):
     return (f'<section class="hm-g" data-g="{g}" aria-label="{g}학년 수업" hidden><p class="hm-no"><b>{g}</b>학년 교실</p><div class="hm-cs">{rows}</div>'
             f'<a class="hm-in" href="grade{g}/index.html">{g}학년 교실로 들어가기</a></section>')
 LIGHT = "<script>document.documentElement.dataset.theme='light'</script>"   # 두 쪽은 밝은 그림이 주인공이라 어두운 설정에서도 밝게
-PICK = {'선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('유튜브 영상', '3D 체험관', '차근차근 시리즈')}   # 처음 화면(전체)에 보이는 것. 여기 없는 방은 자료가 모두 나옴(교육 프로그램은 2026-12-27 선생님 '홈에서 안 보이니까 찾기 힘들다' — 다시 줄이지 말 것), 줄인 방에는 '더 보기'. 방을 누르면 그 방의 자료가 모두 나옴
+PICK = {'선생님 컴퓨터': ('화면 캡처', '포스트잇', 'PDF', '서명 받기', '상장'), '온라인 배움터': ('3D 체험관', '온라인 수학 문화관', '유튜브 영상', '차근차근 시리즈')}   # 처음 화면(전체)에 보이는 것. 여기 없는 방은 자료가 모두 나옴(교육 프로그램은 2026-12-27 선생님 '홈에서 안 보이니까 찾기 힘들다' — 다시 줄이지 말 것), 줄인 방에는 '더 보기'. 방을 누르면 그 방의 자료가 모두 나옴
 RID = {'기초 학습': 'basic', '교육 프로그램': 'program', '선생님 컴퓨터': 'tools', '온라인 배움터': 'online', '배움터': 'online', '교실 산책': 'today', '쉬는 시간': 'break', '업무': 'work', '오늘의 교실 산책': 'today'}
 SCH = [('c', '국제학교'), ('a', '색 블록 학교'), ('b', '벽돌 학교'), ('d', '미래학교'), ('e', '숲속 나무 학교'), ('f', '한옥 학교')]
 # 이름을 앉힐 자리(2026-12-31 선생님 '글자와 이미지가 어울리는지, 위치나 크기는 적당한지'): 이름판 한가운데가 pts의 기준점보다 아래로 얼마나 내려와 있는지(그림 높이 1500점 가운데 몇 점). 1층·2층·3층·마당 팻말 차례. 글자 크기와 글꼴마다 다른 높낮이는 home.css의 --fs·--fb·--dy
@@ -59,7 +59,7 @@ def places(k):
 # 교육 프로그램은 모두 보여야 하므로 새 방을 더하면 여기에도 넣을 것(빠지면 빌드가 멈춤). 기초 학습은 고른 것만, 나머지는 '더 보기'
 LINE = {'기초 학습': [('날마다', '일일학습', '일일수학'), ('국어', '받아쓰기', '한자 급수', '속담'), ('영어', '영어 소리', '영어 책방'), ('수학', '기초연산', '수학 교구실', '차근차근'), ('사회', '초등사회', '초등역사'), ('음악', '음악이론', '음악 감상실')],
         '교육 프로그램': [('게임', '수학게임', '3D 체험관', '타자 연습'), ('두뇌', '체스', '바둑', '루빅스 큐브'), ('책', '독서교육', '독서골든벨', '글 탐정'), ('생각', '사고전략', '세계시민교육', '창체 자료실')]}
-SHORT = {'받아쓰기·맞춤법': '받아쓰기', '초등사회 활동': '사회 활동', '속담·관용어·사자성어': '속담', '영어 소리 마을': '소리 마을', '예산요구서 근거 찾기': '예산 근거', '감염병 코드 판별기': '감염병 코드', '연수 이력 계산기': '연수 이력', '반편성 도우미': '반편성', '상장·수료증 만들기': '상장·수료증', 'PDF 자르기·합치기': 'PDF 합치기'}   # 칸에 맞게 첫 화면에서만 짧게
+SHORT = {'온라인 수학 문화관': '수학 문화관', '받아쓰기·맞춤법': '받아쓰기', '초등사회 활동': '사회 활동', '속담·관용어·사자성어': '속담', '영어 소리 마을': '소리 마을', '예산요구서 근거 찾기': '예산 근거', '감염병 코드 판별기': '감염병 코드', '연수 이력 계산기': '연수 이력', '반편성 도우미': '반편성', '상장·수료증 만들기': '상장·수료증', 'PDF 자르기·합치기': 'PDF 합치기'}   # 칸에 맞게 첫 화면에서만 짧게
 def block(gdir, page):
     N = [(f'{g}학년', f'grade{g}/index.html') for g in range(1, 7)] + [('기초 학습', 'common/index.html'), ('교육 프로그램', 'project/index.html'), ('선생님 컴퓨터', '#tools'), ('쉬는 시간', 'break/index.html'), ('교실 산책', 'today/index.html'), ('배움터', 'online/index.html')]
     PL = {k: places(k) for k, _ in SCH}; A = PL['c']
@@ -81,7 +81,7 @@ def block(gdir, page):
         parts = re.split(r'<span class="bn-gl">(.*?)</span>', body); parts = [('', parts[0])] if len(parts) == 1 else list(zip(parts[1::2], parts[2::2])); L = []; gr = ''
         for lab, h in parts:
             q = re.findall(r'<a class="[^"]*card room[^"]*"[^>]*?href="([^"]+)"((?: target="_blank" rel="noopener")?)>.*?<span class="nm">(.*?)</span></a>', h, re.S); L += q
-            gr += f'<div class="hm-l">{lab and f"<h3>{lab}</h3>"}<p>' + ''.join(f'<a href="{u}"{x}>{t}</a>' for u, x, t in q) + '</p></div>'
+            gr += f'<div class="hm-l">{lab and f"<h3>{lab}</h3>"}<p>' + ''.join(f'<a href="{u}"{x}>{"모두 보기" if lab and t.startswith(lab + " ") else t}</a>' for u, x, t in q) + '</p></div>'
         pk = [next(x for x in L if x[2].startswith(w)) for w in PICK[nm]] if nm in PICK else L; at = lambda x: f'<a href="{x[0]}"{x[1]}>{SHORT.get(x[2], x[2])}</a>'
         if nm in LINE:
             G = [(q[0], [next(x for x in L if x[2].startswith(w)) for w in q[1:]]) for q in LINE[nm]]; pk = [x for _, q in G for x in q]; miss = [x[2] for x in L if x not in pk]
