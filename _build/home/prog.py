@@ -121,20 +121,35 @@ STK = [
       ('grade6/science/solution', 'solution', '설탕을 물에 녹이는 데서 시작해요', {'s1': '녹는 것과 녹이는 것, 용액의 진하기', 's2': '체, 물과 기름, 거름과 증발', 's3': '지시약과 산성 용액, 염기성 용액'}, {'s1': '5학년 용해와 용액', 's2': '5학년 혼합물의 분리', 's3': '6학년 산과 염기'})]
 STS = [('grade4/social/map', 'map', '위에서 내려다본 모습에서 시작해요', {'m1': '방위, 기호, 축척, 등고선', 'm2': '우리 국토의 땅과 기후', 'm3': '위도와 경도, 대륙과 대양'}, {'m1': '4학년 지도 읽기', 'm2': '5학년 우리 국토', 'm3': '6학년 세계 지도'})]
 def lcss(): return '<style id="lf-css">' + (HERE / 'leaf.css').read_text(encoding='utf-8') + '</style>'
-def steps(s):
-    """차근차근 시리즈(common/steps): 수학·과학·사회로 나누어 세 칸씩, 학기(묶음)마다 배우는 것과 차시 수(scenes.json에서 셈). 새 묶음이 생기면 ST·STK·STS에 한마디"""
+STG = [('math', '수학', ST, 'frac', '분수와 곱셈부터 시각과 시간까지'), ('science', '과학', STK, 'sky', '밤하늘부터 산과 염기까지'), ('social', '사회', STS, 'map', '우리 동네 지도부터 세계 지도까지')]
+def _stc():
+    """묶음 카드(이름)는 common/steps/index.html의 숨긴 카드 한 곳에만 둠"""
+    return cards((ROOT / 'common/steps/index.html').read_text(encoding='utf-8'))
+def _stn(k):
     import json
-    C = cards(s)
+    n = {}
+    for x in json.loads((ROOT / f'{k}/scenes.json').read_text(encoding='utf-8')): q = x.rsplit('-', 1)[0]; n[q] = n.get(q, 0) + 1
+    return n
+def steps(s):
+    """차근차근 시리즈 첫 화면(common/steps): 수학·과학·사회 방 셋으로 나눔(2027-01-02 선생님 요청). 방은 math·science·social.html = steproom(). 새 묶음이 생기면 숨긴 카드와 ST·STK·STS에 한마디"""
+    C = cards(s); b = ''; left = set(C)
+    for i, n, l, im, d in STG:
+        li = ''; t = 0
+        for x in l: u = f'../../{x[0]}/index.html'; m = sum(_stn(x[0]).values()); t += m; left.discard(u); li += f'<li><a href="{u}"><span>{C[u][0].replace("차근차근 ", "")}</span><i>{m}차시</i></a></li>'
+        b += f'<section><a class="st-h" href="{i}.html"><img src="../../img/home/p-{im}.webp" width="600" height="440" alt=""><h3>{n}</h3><small>{d}, {t}차시</small></a><ol class="st-s">{li}</ol></section>'
+    assert not left, ('ST·STK·STS에 없는 묶음', left)
+    js = "<script>(function(){var h=location.hash.slice(1);if(/^(math|science|social)$/.test(h))location.replace(h+'.html')})()</script>"   # 예전 주소 index.html#science
+    return page('../../', '#9A520C', lcss() + head('차근차근 시리즈', '기초 학습', '../index.html') + f'<p class="lf-n">선생님과 친구의 목소리를 들으며 그림으로 익혀요. 알아보기, 함께 해요, 혼자 해요 차례로 나아가요.</p><div class="st st-3">{b}</div>', js)
+def steproom(k):
+    """과목 방(common/steps/<과목>.html): 묶음마다 배우는 것과 차시 수(scenes.json에서 셈)"""
+    C = _stc(); i, nm, L = next((i, n, l) for i, n, l, _, _ in STG if i == k)
     def one(k, im, d, Q, N=SQ):
-        u = f'../../{k}/index.html'; n = {}
-        for x in json.loads((ROOT / f'{k}/scenes.json').read_text(encoding='utf-8')): q = x.rsplit('-', 1)[0]; n[q] = n.get(q, 0) + 1
+        u = f'../../{k}/index.html'; n = _stn(k)
         assert set(n) == set(Q) and u in C, (k, sorted(n), sorted(Q))
         li = ''.join(f'<li><a href="{u}#{q}"><b>{N.get(q) or f"{q[0]}학년 {q[2]}학기"}</b><span>{re.sub(r"\(.*?\)( [×÷] \(.*?\))?", lambda m: m[0].replace(" ", chr(160)), t)}</span><i>{n[q]}차시</i></a></li>' for q, t in Q.items())
         return f'<section><a class="st-h" href="{u}"><img src="../../img/home/p-{im}.webp" width="600" height="440" alt=""><h3>{C[u][0]}</h3><small>{d}</small></a><ol>{li}</ol></section>'
-    G = [('math', '수학', ST), ('science', '과학', STK), ('social', '사회', STS)]
-    nav = '<nav class="st-n" aria-label="과목">' + ''.join(f'<a href="#{i}">{n}<small>{len(l)}묶음</small></a>' for i, n, l in G) + '</nav>'
-    b = ''.join(f'<h2 class="st-g" id="{i}">{n}</h2><div class="st">' + ''.join(one(*x) for x in l) + '</div>' for i, n, l in G)
-    return page('../../', '#9A520C', lcss() + head('차근차근 시리즈', '기초 학습', '../index.html') + f'<p class="lf-n">선생님과 친구의 목소리를 들으며 그림으로 익혀요. 알아보기, 함께 해요, 혼자 해요 차례로 나아가요.</p>{nav}{b}')
+    nav = '<nav class="st-n" aria-label="과목">' + ''.join(f'<a href="{j}.html"{" aria-current=page" if j == i else ""}>{n}<small>{len(l)}묶음</small></a>' for j, n, l, _, _ in STG) + '</nav>'
+    return page('../../', '#9A520C', lcss() + head(f'차근차근 {nm}', '차근차근 시리즈', 'index.html') + nav + f'<div class="st{" st-1" if len(L) == 1 else ""}">' + ''.join(one(*x) for x in L) + '</div>')
 def leaf(rel, s):
     """맨 아래 메뉴 쪽(영상 메뉴, 초등사회 활동 목록, 초등역사, 유튜브, 저작권, '아직 준비 중')에 같은 머리 — 본문은 그대로, 모양은 subj.css 끝 묶음"""
     up = '../' * rel.count('/'); h = re.sub(r'<.*?>', '', re.search(r'<h1[ >].*?</h1>', s, re.S)[0]).strip(); h = re.sub(r'^\W+', '', h)

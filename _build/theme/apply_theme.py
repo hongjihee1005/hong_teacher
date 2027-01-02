@@ -144,7 +144,7 @@ def gexts(items, root='', flat=False):
         g = groups.get(name, [])
         if len(g) == 1: rest.append(g[0])
         elif g and name == '차근차근':
-            hub = dict(g[0], url=root + 'common/steps/index.html' + ('#science' if '/science/' in g[0]['url'] else ''), label='차근차근 시리즈', ico='🪜')
+            hub = dict(g[0], url=root + 'common/steps/' + ('science' if '/science/' in g[0]['url'] else 'social' if '/social/' in g[0]['url'] else 'math') + '.html', label='차근차근 시리즈', ico='🪜')
             rest.append(hub); items = items + [hub]
         elif g:
             links = ''.join(a(e, short(e['label']), 'hd-gl') for e in g)
@@ -273,6 +273,10 @@ def put_gdir(s, rel):
     if rel in ('project/index.html', 'project/escape/index.html', 'tools/index.html', 'lesson-tools/index.html', 'craft/index.html', 'project/gced-books/index.html', 'common/steps/index.html'):   # _build/home/prog.py
         sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg)
         blk = {'project/index.html': pg.program, 'project/escape/index.html': pg.escape, 'tools/index.html': pg.tools, 'lesson-tools/index.html': pg.screen, 'craft/index.html': pg.craft, 'project/gced-books/index.html': pg.gced, 'common/steps/index.html': pg.steps}.get(rel, pg.hub)(s)
+        return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
+    m = re.fullmatch(r'common/steps/(math|science|social)\.html', rel)   # 차근차근 과목 방(2027-01-02)
+    if m:
+        sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg); blk = pg.steproom(m[1])
         return re.sub(r'(<h1[ >].*?</h1>(?:\s*<p class="sub">.*?</p>)?)', lambda x: x[1] + blk, s, count=1, flags=re.S)
     if re.fullmatch(r'grade\d/\w+/([\w-]*videos/index|sem\d)\.html|common/social/(index|g\d)\.html|common/history/index\.html|youtube/index\.html|copyright\.html|grade\d/korean/dictation/index\.html|common/dictation/index\.html|grade\d/social/region/index\.html', rel):   # 맨 아래 메뉴 쪽
         sp = U.spec_from_file_location('hj_prog', ROOT / '_build/home/prog.py'); pg = U.module_from_spec(sp); sp.loader.exec_module(pg); blk = pg.leaf(rel, s)

@@ -15,7 +15,7 @@ def load(name, p):
     sp = U.spec_from_file_location(name, ROOT / p); m = U.module_from_spec(sp); sys.path.insert(0, str((ROOT / p).parent)); sp.loader.exec_module(m); return m
 AT = load('hj_at', '_build/theme/apply_theme.py'); HM = load('hj_home', '_build/home/home.py'); SP = load('hj_split', '_build/split/export.py')
 # 자료의 주소를 옮기면 이미 보낸 학생 주소가 끊기지 않게: {새 주소: 옛 주소}
-MOVED = {}
+MOVED = {'common/steps/science.html': 'common/steps/index.html#science'}
 SEEN = {}
 def code(u):
     """메뉴 이름표 넉 자(주소에서 셈 — 메뉴 차례나 이름이 바뀌어도 그대로)"""

@@ -26,7 +26,9 @@ q = lambda s: html.escape(s, quote=True)
 nw = lambda u: ' target="_blank" rel="noopener"'
 work = ''.join(f'<li><a class="m" href="{q(L[0][1])}"{nw(L[0][1])}><b>{q(n)}</b><small>{q(d)}</small></a>' + ''.join(f'<a class="s" href="{q(u)}"{nw(u)} aria-label="{q(n)} {q(t)}">{q(t)}</a>' for t, u in L[1:]) + '</li>' for n, d, L in ROOMS)
 pic = lambda c: 'data:image/webp;base64,' + base64.b64encode((ROOT / '_build/library/cover' / (c + '.webp')).read_bytes()).decode()
-top = ''.join(f'<li><a href="{q(u)}"{nw(u)}><img src="{pic(c)}" alt="" width="480" height="270"><b>{q(n)}</b><small>{q(d)}</small></a></li>' for c, _, n, d, u in LIB.TOP)
+card = lambda L: ''.join(f'<li><a href="{q(u)}"{"" if u[0] == "#" else nw(u)}><img src="{pic(c)}" alt="" width="480" height="270"><b>{q(n)}</b><small>{q(d)}</small></a></li>' for c, _, n, d, u in L)
+top = card(LIB.TOP)
+room = ''.join(f'<div class="pv-r" id="r-{k}" hidden><p><a href="#lib">자료</a></p><h2>{q(t)}</h2><ul class="pv-t">{card(L)}</ul></div>' for k, (t, L) in LIB.ROOM.items())
 rest = ''.join(f'<section><h2>{q(g)}</h2><ul>' + ''.join(f'<li><a href="{q(u)}"{nw(u)}><b>{q(n)}</b><small>{q(d)}</small></a></li>' for _, n, d, u in L) + '</ul></section>' for g, L in LIB.GROUPS)
 
 CSS = '''
@@ -56,7 +58,11 @@ CSS = '''
 .pv-g{columns:2;column-gap:44px}.pv-g section{break-inside:avoid;margin-bottom:34px}.pv-g h2{margin:0;padding-bottom:9px;border-bottom:2px solid var(--ink);font-size:18px}
 .pv-g ul{list-style:none;margin:0;padding:0}.pv-g a{display:grid;grid-template-columns:minmax(8.6em,auto) 1fr;gap:0 14px;align-items:center;min-height:50px;padding:6px 2px;border-bottom:1px solid var(--line)}
 .pv-g b{font-weight:650}.pv-g small{color:var(--soft);font-size:15px;line-height:1.45;text-align:right}
+/* 방 안의 방(차근차근 시리즈): 찾기를 쓰면 모두 함께 보임 */
+#pLib.sub:not(.find)>:is(#pvAll,.pv-g){display:none}#pLib.find .pv-r{display:block!important}#pLib.find .pv-r>:is(p,h2){display:none}
+.pv-r p{margin:0 0 4px}.pv-r p a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-size:16px;font-weight:600;text-decoration:none}.pv-r p a::before{content:"";width:8px;height:8px;margin:0 9px 0 2px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}.pv-r p a:hover{color:var(--ink)}.pv-r h2{margin:0 0 20px;font-size:28px;letter-spacing:-.03em}
 @media(min-width:1000px){.pv-t{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}}
+@media(min-width:700px){#pLib:not(.find) .pv-r .pv-t{grid-template-columns:repeat(3,minmax(0,1fr))}.pv-r .pv-t b{font-size:21px}}
 @media(max-width:820px){.pv-g{columns:1}}
 @media(max-width:560px){.pv-t{grid-template-columns:1fr 1fr;gap:20px 12px}.pv-t small{font-size:14px}.pv-g a{grid-template-columns:1fr;padding:9px 2px}.pv-g small{text-align:left}}
 @media(prefers-reduced-motion:reduce){.pv-t img{transition:none}}
@@ -66,15 +72,15 @@ var H='%s',K='%s',$=function(i){return document.getElementById(i)},T={work:$('tW
 function ok(){try{return sessionStorage.getItem(K)===H||localStorage.getItem(K)===H}catch(e){return false}}
 function show(o){$('pvLock').hidden=o;$('pvRoom').hidden=!o;$('pvT').hidden=!o;if(!o)setTimeout(function(){$('pvP').focus()},0)}
 function tab(k){for(var x in T){T[x].setAttribute('aria-selected',x===k);T[x].tabIndex=x===k?0:-1;P[x].hidden=x!==k}$('pvQ').hidden=k!=='lib'}
-function byHash(){tab(location.hash==='#lib'?'lib':'work')}
+function byHash(){var h=location.hash.slice(1),r=h&&$('r-'+h);tab(h==='lib'||r?'lib':'work');P.lib.classList.toggle('sub',!!r);P.lib.querySelectorAll('.pv-r').forEach(function(x){x.hidden=x!==r});if($('pvQ').value){$('pvQ').value='';$('pvQ').dispatchEvent(new Event('input'))}}
 async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
 $('pvF').addEventListener('submit',async function(e){e.preventDefault();var h=await sha('hj-private:'+$('pvP').value.trim());
  if(h!==H){$('pvE').textContent='비밀번호가 맞지 않아요.';$('pvP').select();return}
  try{sessionStorage.setItem(K,H);if($('pvR').checked)localStorage.setItem(K,H)}catch(e){}$('pvP').value='';$('pvE').textContent='';show(true)});
 $('pvH').addEventListener('click',function(){var t=$('pvHT'),o=t.hidden;t.hidden=!o;this.setAttribute('aria-expanded',o)});
 $('pvO').addEventListener('click',function(){try{sessionStorage.removeItem(K);localStorage.removeItem(K)}catch(e){}show(false)});
-Object.keys(T).forEach(function(k,i,a){T[k].onclick=function(){history.replaceState(null,'',k==='lib'?'#lib':location.pathname);tab(k)};T[k].onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=T[a[1-i]];n.click();n.focus()}}});
-$('pvQ').addEventListener('input',function(){var w=this.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;P.lib.querySelectorAll('li').forEach(function(l){var s=l.closest('section'),t=(l.textContent+(s?s.querySelector('h2').textContent:'')).toLowerCase();l.hidden=!w.every(function(x){return t.indexOf(x)>=0});if(!l.hidden)n++});
+Object.keys(T).forEach(function(k,i,a){T[k].onclick=function(){history.replaceState(null,'',k==='lib'?'#lib':location.pathname);byHash()};T[k].onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=T[a[1-i]];n.click();n.focus()}}});
+$('pvQ').addEventListener('input',function(){P.lib.classList.toggle('find',!!this.value.trim());var w=this.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;P.lib.querySelectorAll('li').forEach(function(l){var s=l.closest('section'),t=(l.textContent+(s?s.querySelector('h2').textContent:'')).toLowerCase();l.hidden=!w.every(function(x){return t.indexOf(x)>=0});if(!l.hidden)n++});
  P.lib.querySelectorAll('section').forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});$('pvN').hidden=n>0});
 $('pcF').addEventListener('submit',async function(e){e.preventDefault();var a=$('pcA').value.trim(),m=a.length<8?'여덟 글자 이상으로 넣어 주세요.':a!==$('pcB').value.trim()?'두 번 넣은 비밀번호가 서로 달라요.':'';$('pcE').textContent=m;$('pcR').hidden=true;if(m)return;
  var t=$('pcF').elements.pcK.value==='teacher';$('pcG').hidden=!t;$('pcT').value='hong_teacher 사이트의 '+(t?'교사 메뉴 비밀번호 코드(theme.js의 TH)':'개인 방 비밀번호 코드(_build/private/build.py의 H)')+'를 이걸로 바꿔 줘: '+await sha((t?'hj-teacher:':'hj-private:')+a);$('pcC').textContent='복사하기';$('pcR').hidden=false});
@@ -101,7 +107,7 @@ PAGE = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <p class="pv-err" id="pcE" role="alert"></p><button type="submit" class="lt-btn go">바꿀 코드 만들기</button>
 <div id="pcR" hidden><ol><li>아래 글을 복사해 Claude에게 보내기(비밀번호가 아니라 코드예요)</li><li id="pcG"><a href="https://script.google.com/home" target="_blank" rel="noopener">구글 설정</a>의 스크립트 속성 PW 값도 새 비밀번호로 고치기</li></ol>
 <textarea class="lt-in" id="pcT" readonly rows="4" aria-label="Claude에게 보낼 글"></textarea><button type="button" class="lt-btn" id="pcC">복사하기</button></div></form></details></section>
-<section id="pLib" role="tabpanel" aria-labelledby="tLib"><ul class="pv-t">{top}</ul><div class="pv-g">{rest}</div><p id="pvN" class="lt-msg" hidden>찾는 자료가 없어요.</p></section></div>
+<section id="pLib" role="tabpanel" aria-labelledby="tLib"><div id="pvAll"><ul class="pv-t">{top}</ul></div>{room}<div class="pv-g">{rest}</div><p id="pvN" class="lt-msg" hidden>찾는 자료가 없어요.</p></section></div>
 </main><script>{JS}</script></body></html>
 '''
 if __name__ == '__main__':
