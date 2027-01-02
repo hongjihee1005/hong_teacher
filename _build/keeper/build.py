@@ -8,10 +8,12 @@ for a, b, c, d in W:
     assert (H / 'img' / (a + '.webp')).exists(), '그림 없음 ' + a
     assert len(d) == len(set(d)), '같은 말 두 번 ' + b
     for t in d: assert re.search(r'(요|세요)$', t), '끝맺음을 볼 것: ' + t
+V = json.loads((H / 'voice.json').read_text('utf-8')); no = [t for x in W for t in x[3] if t not in V]
+assert not no, '녹음 없음(rec.py로 만들 것): ' + ', '.join(no)
 if 'check' in sys.argv: print('괜찮음', sum(len(x[3]) for x in W), '가지'); sys.exit()
-s = (H / 'page.html').read_text('utf-8').replace('{CSS}', (H / 'page.css').read_text('utf-8')).replace('{JS}', (H / 'app.js').read_text('utf-8').replace('{WORDS}', json.dumps(W, ensure_ascii=False)))
+s = (H / 'page.html').read_text('utf-8').replace('{CSS}', (H / 'page.css').read_text('utf-8')).replace('{JS}', (H / 'app.js').read_text('utf-8').replace('{WORDS}', json.dumps(W, ensure_ascii=False)).replace('{VOICE}', json.dumps(V, ensure_ascii=False, separators=(',', ':'))))
 import base64
 s = s.replace('{LOGO}', 'data:image/webp;base64,' + base64.b64encode((H.parent / 'logo/logo96.webp').read_bytes()).decode()).replace('../font/', 'font/').replace('../../tools/', '../tools/')
-(O / 'keeper.html').write_text(s, 'utf-8'); shutil.copytree(H / 'img', O / 'keeper', dirs_exist_ok=True); (O / 'font').mkdir(exist_ok=True)
+(O / 'keeper.html').write_text(s, 'utf-8'); shutil.copytree(H / 'img', O / 'keeper', dirs_exist_ok=True); shutil.copy(H / 'voice.mp3', O / 'keeper'); (O / 'font').mkdir(exist_ok=True)
 for f in ('su-m', 'su-b', 'su-h'): shutil.copy(H.parent / 'play3d/fonts' / (f + '.woff2'), O / 'font')
 print('lesson-tools/keeper.html', len(s), sum(len(x[3]) for x in W), '가지')

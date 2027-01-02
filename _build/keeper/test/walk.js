@@ -10,7 +10,8 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => er.push(e.message));
   await p.addInitScript(() => {
     window.SP = [];
-    speechSynthesis.speak = u => SP.push(u.text);
+    speechSynthesis.speak = u => { SP.push(u.text); if (!window.DEAD) setTimeout(() => u.onstart && u.onstart(), 5); };
+    window.RC = []; const bs = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function () { if (this.buffer.duration > .2) { const d = this.buffer.getChannelData(0); let e = 0; for (const v of d) e += v * v; RC.push([+this.buffer.duration.toFixed(2), +Math.sqrt(e / d.length).toFixed(3)]); } return bs.apply(this, arguments); };
     speechSynthesis.getVoices = () => window.NK ? [{ lang: 'en', name: 'E' }] : [{ lang: 'ko-KR', name: '가', voiceURI: '가' }, { lang: 'ko-KR', name: '나', voiceURI: '나' }];
     Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { configurable: true, get() { return this._v; }, set(x) { this._v = x; } });
     const r = Date.now.bind(Date);
@@ -71,8 +72,6 @@ const { chromium } = require('playwright');
   await p.click('#seb'); await p.click('#se [data-m="0"]'); await p.click('#se [data-v]');
   OK('다른 목소리', (await T('#se')).includes('나'));
   await p.mouse.click(300, 300); await p.click('#to [data-a="clr"]'); OK('벽 지우기', (await T('#say')).includes('아래에서'));
-  await p.evaluate(() => { window.NK = 1; }); await p.mouse.click(300, 300); await ph('가방을 싸세요');
-  OK('한국어 목소리 없으면 알림', await p.isVisible('#msg'), await T('#msg'));
   console.log('안 됨', bad, '오류', er);
   await b.close();
 })();
