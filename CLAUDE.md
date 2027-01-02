@@ -1908,7 +1908,7 @@ rebase 후에는 `git show --stat HEAD`로 **내 커밋이 내 파일만 건드�
 ### 온라인 배움터과 선생님 컴퓨터 (2026-12-27 선생님 요청)
 
 - **선생님 컴퓨터 = 교실 도구.** 위 메뉴와 첫 화면에서 이름을 바꾸고 교사 메뉴를 켠 기기에서만 보임. 학생에게는 첫 화면의 그 방이 자물쇠 걸린 모습(누르면 '선생님 모드 켜기'만 나옴). 숨기는 것이지 잠금은 아님(주소를 알면 열림, 학부모 서명 링크는 그대로 열림). 도구를 더하는 방법은 예전과 같음(`TOOLS`·`index.html`의 `bn-c`·`tools/index.html`).
-- **온라인 배움터 `online/index.html`:** 학교 바깥 팻말 '배움터'와 위 메뉴(처음 이름은 '온라인 체험관' — 영상 보기는 체험이 아니라서 같은 날 선생님이 바꾸심). 지금은 유튜브 영상(이제 학생에게도 보임)과 3D 체험관, 차근차근 시리즈(2027-01-02 선생님 요청, 열네 묶음 모두 — `_build/home/prog.py`의 `ST`·`STK`·`STS`에 묶음을 더하면 `_build/online/build.py`의 `steps`에도 한 줄, 빠지면 빌드가 멈춤. 첫 화면 `bn-f`에는 과목 셋만 — 묶음을 다 늘어놓으면 학교 그림이 밀림). **수학문화관은 아직 비공개 — 선생님이 공개하자고 하시기 전에는 넣지 말 것.** 새로 넣을 때는 `_build/online/build.py`의 `HALLS`에 한 묶음(그림은 `online/`), `index.html`의 숨긴 묶음 `bn-f`에 한 줄 → `python3 -B _build/online/build.py`, `apply_theme.py index.html`. HTML 직접 고치지 말 것.
+- **온라인 배움터 `online/index.html`:** 학교 바깥 팻말 '배움터'와 위 메뉴(처음 이름은 '온라인 체험관' — 영상 보기는 체험이 아니라서 같은 날 선생님이 바꾸심). 지금은 유튜브 영상(이제 학생에게도 보임)과 3D 체험관, 차근차근 시리즈(2027-01-02 선생님 요청, 묶음 모두 — `common/steps/index.html`에서 저절로 읽으니 따로 적을 것 없음. 첫 화면 `bn-f`에는 과목 셋만 — 묶음을 다 늘어놓으면 학교 그림이 밀림). **수학문화관은 아직 비공개 — 선생님이 공개하자고 하시기 전에는 넣지 말 것.** 새로 넣을 때는 `_build/online/build.py`의 `HALLS`에 한 묶음(그림은 `online/`), `index.html`의 숨긴 묶음 `bn-f`에 한 줄 → `python3 -B _build/online/build.py`, `apply_theme.py index.html`. HTML 직접 고치지 말 것.
 - 마당 팻말 둘(교실 산책·배움터)과 자리는 `_build/home/art3d/school2.js`의 `TBX`·`TBW`·`OBW`, 팻말 글은 `home.py`의 `N`. 제목 글자를 바꾸면 `_build/home/fonts/make.py`.
 
 ### 첫 화면과 학년 쪽 (`index.html`·`grade1~6/index.html`, 2026-12-27)
