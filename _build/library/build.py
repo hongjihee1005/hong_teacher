@@ -28,9 +28,12 @@ ROOM = {
 }
 # 나머지 — 묶음마다 한 줄 목록 (아이콘, 이름, 설명, 주소)
 GROUPS = [
-    ('수학 전시', [
+    ('전시와 탐구', [
         ('🏛️', '수학 문화관 3D', '걸어 다니며 보는 전시관 16곳, 게임 12개', 'https://claude.ai/artifact/25FbQJsxryXbdz8gdWBR47'),
         ('🖼️', '수학 문화관 평면', '같은 전시관 · 3D가 느린 기기에서', 'https://claude.ai/artifact/FNdUc6z8D6LyXh7Z2znRBY'),
+        ('🏺', '온라인 박물관', '걸어 다니며 보는 명화, 유물, 음악', 'https://claude.ai/artifact/UNppUoLdLviqQVTX9EJ4yM'),
+        ('🦴', '몸속 그림책', '엑스레이 판으로 비춰 보는 뼈, 혈관, 내장 기관', 'https://claude.ai/artifact/PERoaueS36cgGiZgqS6Arx'),
+        ('❤️', '우리 몸속 탐험', '혈액이 되어 산소와 영양소 배달하기, 5~6학년', 'https://claude.ai/artifact/7ykEMaNwzTj75J86VDyf2s'),
     ]),
     ('독서골든벨', [
         ('📺', '골든벨 진행판', '대회 화면 · 문제, 시간, 남은 학생 수', 'https://claude.ai/artifact/KFFsZEwa12mFHSdD5usMpZ'),
@@ -50,5 +53,23 @@ GROUPS = [
     ('선생님 도구', [
         ('✅', '생기부 점검 도구', '기재 금지, 중복, 누락 살펴보기', 'https://claude.ai/artifact/5V7VkMrv5u6JweLYK9oujS'),
         ('✏️', '국어 글쓰기 채점 도우미', '3-2 쓰기 활동 피드백 초안', 'https://claude.ai/artifact/AxtazPoAQ3TpTZv3iUubAS'),
+        ('🏫', '교실 안 선생님 지킴이', '대신 말해 주는 안내 화면과 목소리', 'https://claude.ai/artifact/PAnDqohveYWx126yVqFE4f'),
+        ('⚽', '교실 밖 선생님 지킴이', '줄 서기, 호루라기, 인원 확인, 모이는 시간 · 폰에서', 'https://claude.ai/artifact/Jmj9vFAzUMVAyaFUomAnMf'),
+        ('👥', '반편성 도우미', '명단을 읽어 고르게 나누기', 'https://claude.ai/artifact/DjCpRcSsPWnWdHZPwsLM5Z'),
+        ('💰', '예산요구서 근거 찾기', '항목마다 편성 지침 근거', 'https://claude.ai/artifact/25fSB51WNca7ynYLwVRVba'),
+    ]),
+    ('수업 문서', [
+        ('🎒', '가방 들어주는 아이 슬라이드', '온책읽기 차시별 화면', 'https://claude.ai/artifact/WMLhvpcvzbVzWVm9XJzsqe'),
+        ('📝', '가방 들어주는 아이 활동지', '온책읽기 프로젝트', 'https://claude.ai/artifact/TBgEVMjeY3h5vUc6tkYAwY'),
+        ('📖', '가방 들어주는 아이 지도안', '온책읽기 프로젝트', 'https://claude.ai/artifact/KoVnDFCX53vPDHeR7cQbMj'),
+        ('🌟', '꿈 발표회 슬라이드', '우리 반 꿈 발표회', 'https://claude.ai/artifact/4cae5EXNfrwYzJ796dgGPf'),
+        ('🌙', '꿈 발표회 슬라이드, 별빛', '같은 수업의 다른 모양', 'https://claude.ai/artifact/B4iJ2trmY54A6aNUfUdahN'),
+        ('🌕', '추석 수업 슬라이드', '둥근 달이 뜨는 날', 'https://claude.ai/artifact/PAswuQepiTe2DyCM1dS5gv'),
+        ('🖨️', '추석 활동지', '3학년, A4 인쇄', 'https://claude.ai/artifact/LWTmbzJg1BijpqSZSW8pxW'),
+    ]),
+    ('피아노 악보', [
+        ('🎹', '라 캄파넬라 전곡', '전곡 편곡', 'https://claude.ai/artifact/ADGv4GAaaJoTgZKzJomPfW'),
+        ('🎹', '라 캄파넬라 체르니 30', '체르니 30 수준 편곡', 'https://claude.ai/artifact/CcK7PpQDHZuy4vGuUEPvXx'),
+        ('🎹', '쉬운 라 캄파넬라', '쉽게 고친 편곡', 'https://claude.ai/artifact/RBECRTsrbDU59he2Wygj8o'),
     ]),
 ]
