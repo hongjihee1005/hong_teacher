@@ -17,6 +17,7 @@ nat = lambda n: '스무' if int(n) == 20 else N10[int(n) // 10] + N1[int(n) % 10
 def say(t):
     """읽는 글: 단위와 숫자를 우리말로"""
     t = re.sub(r'(\d),(\d{3})', r'\1\2', t)
+    t = t.replace('색연필', '생년필')   # 소리 나는 대로(그냥 두면 '새견필'로 읽음)
     t = re.sub(r'(\d+)\.(\d+)', lambda m: sino(m[1]) + ' 점 ' + ''.join(D[int(x)] for x in m[2]), t)
     t = re.sub(r'(\d+)분의 (\d+)', lambda m: sino(m[1]) + '분의 ' + sino(m[2]) + ' ', t); t = re.sub(r'(분의 [영일이삼사오육칠팔구십백]+) (?=[가-힣])', r'\1', t)
     t = re.sub(r'(\d+) ?(개|칸|곳|가지|시간|시(?!도)|살|명|마리|번째|바퀴|달|배(?!\w*율))', lambda m: (nat(m[1]) if 0 < int(m[1]) < 100 else sino(m[1])) + ' ' + m[2], t)
