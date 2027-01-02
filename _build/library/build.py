@@ -21,7 +21,7 @@ TOP = [
 # 방 안의 방 — TOP의 주소가 '#이름'이면 누를 때 이 목록이 열림(2027-01-02 선생님 요청: 차근차근 아래에 과목마다). 꼴은 TOP과 같음
 ROOM = {
     'steps': ('차근차근 시리즈', [
-        ('steps-math', '', '차근차근 수학 모음', '189차시 · 분수, 곱셈, 나눗셈, 소수, 약분과 통분, 시각과 시간, 1~5학년', 'https://claude.ai/artifact/3JiowHyvJ8iPg3aaBBRpAX'),
+        ('steps-math', '', '차근차근 수학 모음', '215차시 · 분수와 분수의 계산, 곱셈, 나눗셈, 소수, 약분과 통분, 시각과 시간, 1~6학년', 'https://claude.ai/artifact/3JiowHyvJ8iPg3aaBBRpAX'),
         ('steps-science', '', '차근차근 과학 모음', '96차시 · 하늘, 힘, 소리, 생물, 땅, 물질, 용액, 전기, 열, 3~6학년', 'https://claude.ai/artifact/MrrVAX26ihvkgBdJKoDtix'),
         ('steps-social', '', '차근차근 사회 모음', '28차시 · 지도 읽기, 우리 국토, 세계 지도, 4~6학년', 'https://claude.ai/artifact/EHeTKQz7NsSxnPU9dDxxuJ'),
     ]),

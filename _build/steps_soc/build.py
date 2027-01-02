@@ -3,7 +3,7 @@
 대본 map.py → 말을 바꾸면 voice.py로 다시 녹음(녹음과 글이 다르면 멈춤, DRY=1이면 소리 없이 화면만)"""
 import sys, re, os, json, shutil, importlib
 from pathlib import Path
-H0 = H = Path(__file__).resolve().parent; sys.path.append(str(H.parent / 'steps_sci')); R = H.parent.parent; BASE = R / 'grade4/math/decimal'; J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+H0 = H = Path(__file__).resolve().parent; sys.path += [str(H.parent / x) for x in ('steps_sci', 'steps_math')]; R = H.parent.parent; BASE = R / 'grade4/math/decimal'; J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 def one(s, a, b, n=1):
     assert s.count(a) == n, (s.count(a), a[:80]); return s.replace(a, b)
 def scenes(m, k, T):

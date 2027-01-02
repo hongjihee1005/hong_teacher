@@ -131,6 +131,10 @@ LES_CSS = ('\nhtml details.les{margin:12px 0 0;background:var(--paper);border:3p
            '\nhtml .les-l b{flex:none;min-width:2.4em;color:var(--soft);font-variant-numeric:tabular-nums}\n')
 
 
+# 차근차근 분수의 계산(2027-01-02, grade5/math/fraccalc/): 분수의 나눗셈 단원에 바로 가기 카드
+FCALC = {(1, 1): '<a class="card" href="../../../grade5/math/fraccalc/index.html#f3"><span class="tag" style="background:#C2417A">🍕 함께 보기</span><span class="nm">🍕 차근차근 분수의 계산</span><span class="de">자연수로 나누기 5차시 · 선생님·친구 목소리로 따라 하는 설명 · 이 단원 공부와 이어져요</span></a>\n',
+         (2, 1): '<a class="card" href="../../../grade5/math/fraccalc/index.html#f4"><span class="tag" style="background:#C2417A">🍕 함께 보기</span><span class="nm">🍕 차근차근 분수의 계산</span><span class="de">분수로 나누기 7차시 · 선생님·친구 목소리로 따라 하는 설명 · 이 단원 공부와 이어져요</span></a>\n'}
+
 def page(tpl, title, crumb_last_html, body, lb='1학기', tbd='sem1'):
     s = open(tpl, encoding='utf-8').read()
     s = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', s, count=1)
@@ -178,7 +182,7 @@ def build(sem):
         body.append(f'<h2>{emo} {n}단원 · {nm}</h2>\n<div class="grid">\n'
                     f'<a class="card" href="{fn}"><span class="tag" style="background:#D9731A">💻 웹앱</span><span class="nm">{emo} {nm}</span>'
                     f'<span class="de">{TB_DE[n]} {count(tb["lessons"])}차시</span></a>\n'
-                    + SHEET.format(n=n, nb=nb) + '</div>\n' + lessons_html(fn, tb['lessons']))
+                    + SHEET.format(n=n, nb=nb) + FCALC.get((sem, n), '') + '</div>\n' + lessons_html(fn, tb['lessons']))
     for n, slug, nm, nb, emo in WAIT:
         body.append(f'<h2>{emo} {n}단원 · {nm}</h2>\n<div class="grid">\n<div class="card wait"><span class="tag" style="background:#D9731A">💻 웹앱</span><span class="nm">{emo} {nm}</span><span class="de">곧 열려요 — 만들고 점검하는 중이에요</span></div>\n</div>\n')
     body.sort(key=lambda x: (0,) if not x.startswith('<h2>') else (1, int(re.search(r'(\d)단원', x).group(1))) if re.search(r'^<h2>\S+ (\d)단원', x) else (0,))
@@ -207,7 +211,7 @@ def build(sem):
         name = st['title']; de = f'{ST_DE[n]} {count(st["lessons"])}차시'
         body.append(f'<h2>{em} {n}단원 · {nm}</h2>\n<div class="grid">\n'
                     f'<a class="card" href="{fn}"><span class="tag" style="background:#D9731A">💻 웹앱</span><span class="nm">{em} {name}</span>'
-                    f'<span class="de">{de}</span></a>\n' + SHEET.format(n=n, nb=nb) + '</div>\n'
+                    f'<span class="de">{de}</span></a>\n' + SHEET.format(n=n, nb=nb) + FCALC.get((sem, n), '') + '</div>\n'
                     + (lessons_html(fn, st['lessons']) if st else ''))
     body.append('<h2>📎 함께 쓰는 자료</h2>\n<div class="grid">\n'
                 f'<a class="card" href="{GUIDE}"><span class="tag" style="background:#6A4FC9">📋 교사용</span><span class="nm">📖 전체 안내서</span><span class="de">구성·차시 목록·설치·인쇄 안내(글 파일)</span></a>\n'

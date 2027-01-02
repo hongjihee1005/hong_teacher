@@ -135,7 +135,10 @@ LES_CSS = ('\nhtml details.les{margin:12px 0 0;background:var(--paper);border:3p
 
 # 차근차근 약분과 통분(2026-12-29, grade5/math/reduce/): 5-1 2단원·4단원에 바로 가기 카드
 REDU = {(1, 2): '<a class="card" href="../reduce/index.html#u2"><span class="tag" style="background:#C2417A">⚖️ 함께 보기</span><span class="nm">⚖️ 차근차근 약분과 통분</span><span class="de">약수와 배수 12차시 · 선생님·친구 목소리로 따라 하는 설명 · 이 단원 공부와 이어져요</span></a>\n',
-        (1, 4): '<a class="card" href="../reduce/index.html#u4"><span class="tag" style="background:#C2417A">⚖️ 함께 보기</span><span class="nm">⚖️ 차근차근 약분과 통분</span><span class="de">선생님·친구 목소리로 따라 하는 설명 12차시 · 이 단원 공부와 이어져요</span></a>\n'}
+        (1, 4): '<a class="card" href="../reduce/index.html#u4"><span class="tag" style="background:#C2417A">⚖️ 함께 보기</span><span class="nm">⚖️ 차근차근 약분과 통분</span><span class="de">선생님·친구 목소리로 따라 하는 설명 12차시 · 이 단원 공부와 이어져요</span></a>\n',
+        # 차근차근 분수의 계산(2027-01-02, grade5/math/fraccalc/)
+        (1, 5): '<a class="card" href="../fraccalc/index.html#f1"><span class="tag" style="background:#C2417A">🍕 함께 보기</span><span class="nm">🍕 차근차근 분수의 계산</span><span class="de">덧셈과 뺄셈 7차시 · 선생님·친구 목소리로 따라 하는 설명 · 이 단원 공부와 이어져요</span></a>\n',
+        (2, 2): '<a class="card" href="../fraccalc/index.html#f2"><span class="tag" style="background:#C2417A">🍕 함께 보기</span><span class="nm">🍕 차근차근 분수의 계산</span><span class="de">곱셈 7차시 · 선생님·친구 목소리로 따라 하는 설명 · 이 단원 공부와 이어져요</span></a>\n'}
 
 def page(tpl, title, crumb_last_html, body):
     s = open(tpl, encoding='utf-8').read()

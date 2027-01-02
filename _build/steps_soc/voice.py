@@ -4,7 +4,7 @@
 import sys, re, os, json, hashlib, importlib, subprocess, numpy as np
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
-H = Path(__file__).resolve().parent; sys.path.append(str(H.parent / 'steps_sci')); C = Path(os.environ.get('CCVOICE', os.path.expanduser('~/.cache/stepsoc'))); C.mkdir(parents=True, exist_ok=True)
+H = Path(__file__).resolve().parent; sys.path += [str(H.parent / x) for x in ('steps_sci', 'steps_math')]; C = Path(os.environ.get('CCVOICE', os.path.expanduser('~/.cache/stepsoc'))); C.mkdir(parents=True, exist_ok=True)
 VO = {'선생님': (0, .92), '여학생': (1, .88), '남학생': (5, .88)}; GAP = .42; SR = 44100
 D = '영일이삼사오육칠팔구'; N1 = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']; N10 = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔']
 def sino(n):
@@ -18,6 +18,7 @@ def say(t):
     """읽는 글: 단위와 숫자를 우리말로"""
     t = re.sub(r'(\d),(\d{3})', r'\1\2', t)
     t = re.sub(r'(\d+)\.(\d+)', lambda m: sino(m[1]) + ' 점 ' + ''.join(D[int(x)] for x in m[2]), t)
+    t = re.sub(r'(\d+)분의 (\d+)', lambda m: sino(m[1]) + '분의 ' + sino(m[2]) + ' ', t); t = re.sub(r'(분의 [영일이삼사오육칠팔구십백]+) (?=[가-힣])', r'\1', t)
     t = re.sub(r'(\d+) ?(개|칸|곳|가지|시간|시(?!도)|살|명|마리|번째|바퀴|달|배(?!\w*율))', lambda m: (nat(m[1]) if 0 < int(m[1]) < 100 else sino(m[1])) + ' ' + m[2], t)
     t = re.sub(r'\d+', lambda m: sino(m[0]), t)
     for a, b in (('km/h', '킬로미터 매 시'), ('cm/s', '센티미터 매 초'), ('m/s', '미터 매 초'), ('km²', '제곱킬로미터'), ('km', '킬로미터'), ('cm', '센티미터'), ('mm', '밀리미터'), ('kg', '킬로그램'), ('mL', '밀리리터'), ('℃', '도'), ('%', '퍼센트')): t = t.replace(a, b)
