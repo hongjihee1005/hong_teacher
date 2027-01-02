@@ -1,4 +1,4 @@
-import json,base64,hashlib,subprocess,numpy as np,soundfile as sf
+import json,hashlib,subprocess,numpy as np,soundfile as sf
 from lines import L,P
 from t import f0
 from concurrent.futures import ThreadPoolExecutor
@@ -23,6 +23,4 @@ for v in 'ab':
         m[k]=[round(n/sr+.03,3),round(len(y)/sr+.06,3)];y=np.concatenate([np.zeros(int(.06*sr),'f'),y,np.zeros(int(.2*sr),'f')]);x.append(y);n+=len(y)
     sf.write('s.wav',np.concatenate(x),sr);subprocess.run(['ffmpeg','-y','-loglevel','error','-i','s.wav','-af','highpass=f=120,equalizer=f=2800:t=q:w=1:g=3,alimiter=limit=.95','-ac','1','-ar','24000','-b:a','40k',f'web/s_{v}.mp3'],check=True)
     A[v]={'m':m}
-g='data:image/webp;base64,'+base64.b64encode(open('/home/user/hong_teacher/_build/logo/logo96.webp','rb').read()).decode()
-s=open('page.html').read().replace('{LOGO}',g).replace('{AUD}',json.dumps(A,ensure_ascii=False)).replace('{PLACES}',json.dumps(P,ensure_ascii=False)).replace('{SAY}',json.dumps({k:t for k,t in L.items() if k!=t},ensure_ascii=False))
-open("web/index.html",'w').write(s);print(len(s))
+json.dump(A,open('voice.json','w',encoding='utf-8'),ensure_ascii=False)  # → 이 폴더의 voice.json·web/s_*.mp3로 옮길 것

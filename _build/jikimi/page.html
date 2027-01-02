@@ -218,8 +218,10 @@ const koA=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.la
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
 /* 녹음 이름 → 읽을 글. 번호와 시각은 이어서 한 번에 읽음 */
 const words=ks=>ks.map(k=>SAY[k]||k).join(/^H\d/.test(ks[0])?' ':/번$/.test(ks[0])?', ':'. ');
+/* 말 사이의 틈(녹음 앞뒤에 이미 0.14초): '세 시 사십 분까지'는 붙이고, 문장이 끝나면 쉼 */
+const tie=k=>/^H\d/.test(k)?-.06:/번$/.test(k)?.1:/^(HK|M)\d/.test(k)?.08:.26;
 const say=async(ks,v)=>{if(v=='me')v='d';if(v=='d'&&dev())return device(words(ks),()=>say(ks,'a'));if(v=='d')v='a';quiet();const my=tok,c=ctx();let b;try{b=await load(v)}catch(e){try{v=v=='a'?'b':'a';b=await load(v)}catch(x){msg('목소리를 받지 못했어요. 인터넷을 확인해 주세요.');return 0}}if(my!=tok)return 0;let t=c.currentTime+.05,t0=t;
- for(const k of ks){const[a,d]=AUD[v].m[k];const s=c.createBufferSource();s.buffer=b;s.connect(out);s.start(t,a,d);now.push(s);t+=d+.12}return t-t0};
+ for(const k of ks){const[a,d]=AUD[v].m[k];const s=c.createBufferSource();s.buffer=b;s.connect(out);s.start(t,a,d);now.push(s);t+=d+tie(k)}return t-t0-tie(ks[ks.length-1])+.12};
 /* 내 녹음: 이 기기에만 */
 let db=new Promise((r,j)=>{try{const q=indexedDB.open(KEY,1);q.onupgradeneeded=()=>q.result.createObjectStore('r');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 const mine={};

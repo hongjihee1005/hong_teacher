@@ -1,6 +1,6 @@
 """앱 '교실 밖 선생님 지킴이'(2027-01-01) — python3 build.py <출력 폴더> → 비공개 견본, python3 build.py <출력 폴더> app → 폰에 넣는 앱(app/의 설치·인터넷 없이 쓰기를 더함).
 page.html 화면과 호루라기 소리 / lines.py 장소별 문장·줄 서기 24문장·번호 / voice.json 말마다 mp3 안의 시작·길이(초) / web/ 그림과 목소리(Supertonic 3, 두 가지).
-문장을 바꾸면 rec.py로 녹음해 이어 붙인 mp3와 voice.json을 함께 바꿀 것. 물건 그림은 art/scene.html(three.r159.min.js를 three.js로 옆에 두고 shoot.js·shootf.js) → webp."""
+띄어 읽는 자리는 breaks.py(rec_br.py → pick_br.py가 그 자리에서만 쉬는 녹음을 고름), 말과 말을 잇는 틈은 page.html의 tie(). 문장을 바꾸면 rec.py로 녹음해 이어 붙인 mp3와 voice.json을 함께 바꿀 것. 물건 그림은 art/scene.html(three.r159.min.js를 three.js로 옆에 두고 shoot.js·shootf.js) → webp."""
 import json, base64, sys, pathlib, shutil, hashlib
 from lines import L, P
 H = pathlib.Path(__file__).resolve().parent; O = pathlib.Path(sys.argv[1]); shutil.copytree(H / 'web', O, dirs_exist_ok=True)
