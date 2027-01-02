@@ -158,13 +158,19 @@ body:has(:is(#rng,#own,#plist):not([hidden])) #cog{visibility:hidden}body:has(#n
 @media(min-width:1000px) and (max-width:1250px){#lvl button{font-size:14px!important;letter-spacing:-.05em}}@media(min-width:1000px){nav{display:block;position:fixed;inset:1px 140px auto auto;width:auto;height:46px;padding:0;background:none}nav button{display:none}nav #home:not(.on){display:block;height:46px;padding:0 12px;font-size:17px;font-weight:800;color:#10294a;opacity:1}#plist h2{display:none}#plist{padding-bottom:16px}}
 @media(orientation:landscape) and (max-height:540px) and (max-width:999px){#plist{right:calc(104px + var(--sr,0px));padding:0 14px calc(12px + var(--sb,0px)) calc(14px + var(--sl,0px))}#plist h2{padding:10px 8px 0;font-size:31px}#plist h2 br{display:none}#plist p{height:48px;font-size:21px}}
 @media(orientation:landscape) and (max-height:540px) and (max-width:760px){#plist{right:calc(96px + var(--sr,0px))}#plist h2{font-size:27px}}
-/* 첫 화면 단추: 메뉴에서 이것만 흰 바탕에 집 그림(돌아가는 길이 한눈에 보이게) */
-nav #home{color:#10294a;font-weight:900;background:#fff;background-clip:padding-box;border:8px solid transparent;border-width:8px 0;border-radius:10px/18px;padding:0 9px 0 7px;white-space:nowrap}
-nav #home::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.22em;vertical-align:-.15em;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e04a10' d='M12 2 1.5 11.2l1.9 2.2L5 12v9.5h5.2V15h3.6v6.5H19V12l1.6 1.4 1.9-2.2z'/%3E%3C/svg%3E") center/contain no-repeat}
-nav #home.on::after{display:none}
-@media(max-width:999px) and (orientation:portrait){nav #home{padding:0 7px 0 5px}}
-@media(max-width:999px) and (orientation:landscape){nav #home{margin:0 6px 0 5px;padding:0 0 0 6px}}
-@media(min-width:1000px){nav #home:not(.on){border-width:0;background:none}}
+/* 메뉴 다섯 가지는 입체 물건 + 이름, 첫 화면의 집만 가장 크게(돌아가는 길이 한눈에) */
+@media(max-width:999px){:root{--nh:76px;--ni:31px;--nb:50px;--nf:clamp(13px,3.6vw,15.5px)}
+nav button,nav [data-s].on{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;flex:1 1 0;min-width:0;height:var(--nh);padding:0 0 12px;text-align:center;white-space:nowrap;font-size:var(--nf);font-weight:600;letter-spacing:-.05em;color:#ffffffe0}nav button.on,nav [data-s].on{color:#fff;font-weight:900}
+nav img{display:block;position:static;width:auto;height:var(--ni);max-width:100%;object-fit:contain;margin:0;pointer-events:none;filter:drop-shadow(0 2px 2px #0005)}nav #home{color:#fff;font-weight:900}nav #home img{height:var(--nb);max-width:none;filter:drop-shadow(0 3px 3px #0006)}
+nav .on::after{left:50%;right:auto;top:auto;bottom:5px;width:38px;height:3px;transform:translateX(-50%)}}
+@media(max-width:999px) and (orientation:portrait){nav{padding:0 4px;align-items:flex-end}body section{padding-bottom:calc(var(--nh) + 4px + var(--sb,0px))}body #msg{bottom:calc(var(--nh) + 12px + var(--sb,0px))}}
+@media(max-width:999px) and (max-height:640px) and (orientation:portrait){:root{--nh:60px;--ni:22px;--nb:35px;--nf:12.5px}nav button,nav [data-s].on{padding-bottom:9px;gap:2px}nav .on::after{bottom:3px}}
+@media(max-width:999px) and (orientation:landscape) and (max-height:540px){:root{--nh:0px;--ni:clamp(20px,7.6vh,30px);--nb:clamp(28px,11vh,44px);--nf:clamp(12.5px,3.7vh,14.5px)}nav{padding:0 0 4px}nav button,nav [data-s].on{height:auto;padding:0 0 5px;gap:1px;width:100%}nav #home{flex-grow:1.25}nav .on::after{bottom:1px;top:auto;left:50%;width:34px;height:3px}}
+@media(min-width:1000px){nav #home img{display:inline-block;height:34px;width:auto;margin:0 7px 0 0;vertical-align:-9px}}
+@media(max-width:700px) and (orientation:landscape) and (max-height:540px){body #kind button{font-size:clamp(19px,3.9vw,27px);padding:0 2px}body #lvl button,body #lvl button:nth-child(n){font-size:clamp(13px,2.6vw,18px);padding:0 2px}body #wh>.seg,body #lvl{padding-left:10px;padding-right:6px}}
+@media(max-width:359px) and (orientation:portrait){#lvl button:nth-child(n){padding:0 2px}#lvl button:nth-child(1){font-size:17px}#lvl button:nth-child(2){font-size:19px}#lvl button:nth-child(3){font-size:22px}#lvl button:nth-child(4){font-size:24px}#lvl button:nth-child(5){font-size:26px}}
+@media(max-width:999px){nav .tm{color:#ffd29b!important;font-weight:900!important;font-size:calc(var(--nf) + 2px)!important;letter-spacing:0!important}}
+@media(orientation:landscape) and (max-height:345px){body .pat{height:34px}body #plist div button{font-size:17px}}
 </style></head><body>
 <header><img alt="초등교사 홍지희" src="{LOGO}"><h1>교실 밖 선생님 지킴이</h1><small>견본</small></header>
 <main>
@@ -182,7 +188,7 @@ nav #home.on::after{display:none}
 <button id="cog">설정</button>
 <div id="cpk" hidden></div>
 <div id="rng" hidden><h2>설정<button id="no">그만두기</button></h2><h3>목소리</h3><div id="vset" role="group" aria-label="목소리"></div><h3 id="cls3">우리 반 <span id="sum" aria-live="polite"></span></h3><div id="ctab" role="group" aria-label="반"></div><div id="cnm"></div><div id="pv"></div><p>빠진 번호는 위에서 누르세요.</p><div id="cnts"></div><h3>번호 순서</h3><div id="ord"></div><div id="own2"></div><button class="b" id="ok">다 됐어요</button></div>
-<nav id="nav"><button id="home">첫 화면</button><button data-s="say" class="on"><img src="img/mega.webp" alt="">말하기</button><button data-s="wh"><img src="img/w0.webp" alt="">호루라기</button><button data-s="num"><img src="img/vest.webp" alt="">번호 확인</button><button data-s="meet"><img src="img/clock.webp" alt="">모이는 시간</button></nav>
+<nav id="nav"><button id="home"><img src="img/home.webp" alt="">첫 화면</button><button data-s="say" class="on"><img src="img/n-mega.webp" alt="">말하기</button><button data-s="wh"><img src="img/n-whis.webp" alt="">호루라기</button><button data-s="num"><img src="img/n-vest.webp" alt="">번호 확인</button><button data-s="meet"><img src="img/n-clock.webp" alt="">모이는 시간</button></nav>
 <div id="cap" role="status" hidden><p></p></div><button id="wake" hidden></button><div id="msg" role="status" hidden></div>
 <script id="aud" type="application/json">{AUD}</script>
 <script>
@@ -423,7 +429,7 @@ const seen=()=>{if(document.hidden){S.hm=Date.now();save();return}if(!S.end&&!re
 setInterval(tick,1000);document.addEventListener('visibilitychange',seen);addEventListener('pageshow',seen);addEventListener('pagehide',()=>{S.hm=Date.now();save()});
 /* 화면 바꾸기 */
 const go=s=>{leave();if(rec)rec.stop();quiet();uncap();$('msg').hidden=true;if(mk){mk='';drawN()}if(s=='num'&&S.at)drawN();S.s=s;save();document.body.dataset.s=s;document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==s));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s==s));hue()};
-$('nav').onclick=e=>{if(e.target.id=='home')return home();const s=e.target.closest('[data-s]');if(s)go(s.dataset.s)};
+$('nav').onclick=e=>{if(e.target.closest('#home'))return home();const s=e.target.closest('[data-s]');if(s)go(s.dataset.s)};
 raw(S.v=='b'?'b':'a').catch(()=>{});addEventListener('pointerdown',()=>load(S.v=='b'?'b':'a').catch(()=>{}),{once:true});
 ['dn','do','cn','co','vo','vw','vg','vb','vp','face','w1','w2','w3',].forEach(k=>{new Image().src='img/'+k+'.webp'});
 head();lanes();drawW();drawL();day();drawN();tick();drawL2();go($(S.s)?S.s:'say');if(!S.end&&Date.now()-(S.hm||0)>18e5)home();else deep();if(S.end>Date.now()-6e5&&S.end){awake(true);wake()}setTimeout(()=>{raw(S.v=='b'?'a':'b').catch(()=>{got.a=got.a;});Object.values(SN).forEach(x=>{new Image().src='bg/'+x[0]+'.webp'})},5000);document.fonts&&document.fonts.ready.then(seat);
