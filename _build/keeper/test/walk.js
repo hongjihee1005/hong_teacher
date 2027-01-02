@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
   p.setDefaultTimeout(4000);
   p.on('pageerror', e => er.push(e.message));
   await p.addInitScript(() => {
-    window.SP = [];
+    window.SP = []; if (!localStorage['hj-keeper-v1']) localStorage['hj-keeper-v1'] = JSON.stringify({ vo: 'pc' }); // 말한 글을 보려고 컴퓨터 목소리로(녹음은 voice.js)
     speechSynthesis.speak = u => { SP.push(u.text); if (!window.DEAD) setTimeout(() => u.onstart && u.onstart(), 5); };
     window.RC = []; const bs = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function () { if (this.buffer.duration > .2) { const d = this.buffer.getChannelData(0); let e = 0; for (const v of d) e += v * v; RC.push([+this.buffer.duration.toFixed(2), +Math.sqrt(e / d.length).toFixed(3)]); } return bs.apply(this, arguments); };
     speechSynthesis.getVoices = () => window.NK ? [{ lang: 'en', name: 'E' }] : [{ lang: 'ko-KR', name: '가', voiceURI: '가' }, { lang: 'ko-KR', name: '나', voiceURI: '나' }];
@@ -69,7 +69,7 @@ const { chromium } = require('playwright');
   const n = await p.evaluate(() => SP.length);
   await p.mouse.click(300, 300); await ph('가방을 싸세요');
   OK('글자만', (await p.evaluate(() => SP.length)) == n);
-  await p.click('#seb'); await p.click('#se [data-m="0"]'); await p.click('#se [data-v]');
+  await p.click('#seb'); await p.click('#se [data-c="pc"]'); await p.click('#se [data-v]');
   OK('다른 목소리', (await T('#se')).includes('나'));
   await p.mouse.click(300, 300); await p.click('#to [data-a="clr"]'); OK('벽 지우기', (await T('#say')).includes('아래에서'));
   console.log('안 됨', bad, '오류', er);
