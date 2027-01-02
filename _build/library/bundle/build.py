@@ -222,6 +222,7 @@ def main(kind, out):
     rp('3D 게임 모음', c['t'], 2); s = re.sub(r'(<meta name="claude:search" content=")[^"]*', lambda m: m[1] + c['m'], s)
     rp('light-dark(#BFE3FF,#16324D)', f"light-dark({c['top']})"); rp('light-dark(#C8371B,#FF9478)', f"light-dark({c['hot']})")
     rp('게임 이름이나 내용 찾기', c['ph']); rp('aria-label="게임 찾기"', 'aria-label="자료 찾기"')
+    s = re.sub(r'<p><a href="#guide".*?</p>', '', s)   # 3D 놀이 설명서는 3D 게임 모음에만 있음
     s = re.sub(r'<p>놀이 기록은.*?</p>', '<p>' + c['f'] + '</p>', s)
     (out / 'cover.js').write_text('window.CV=' + json.dumps(CV, indent=0), 'utf-8')
     rp('.c:hover b{', '.c{align-self:start}.c span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.c:hover b{'); rp("'g3-", f"'{kind}-", 5); rp(f"'{kind}-close'", "'g3-close'")
