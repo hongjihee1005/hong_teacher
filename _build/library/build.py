@@ -23,7 +23,7 @@ ROOM = {
     'steps': ('차근차근 시리즈', [
         ('steps-math', '', '차근차근 수학 모음', '215차시 · 분수와 분수의 계산, 곱셈, 나눗셈, 소수, 약분과 통분, 시각과 시간, 1~6학년', 'https://claude.ai/artifact/3JiowHyvJ8iPg3aaBBRpAX'),
         ('steps-science', '', '차근차근 과학 모음', '96차시 · 하늘, 힘, 소리, 생물, 땅, 물질, 용액, 전기, 열, 3~6학년', 'https://claude.ai/artifact/MrrVAX26ihvkgBdJKoDtix'),
-        ('steps-social', '', '차근차근 사회 모음', '28차시 · 지도 읽기, 우리 국토, 세계 지도, 4~6학년', 'https://claude.ai/artifact/EHeTKQz7NsSxnPU9dDxxuJ'),
+        ('steps-social', '', '차근차근 사회 모음', '40차시 · 지도 28, 경제 12, 4~6학년', 'https://claude.ai/artifact/EHeTKQz7NsSxnPU9dDxxuJ'),
     ]),
 }
 # 나머지 — 묶음마다 한 줄 목록 (아이콘, 이름, 설명, 주소)

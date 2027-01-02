@@ -2,12 +2,12 @@
 import json, re
 from kit import *
 from map4 import END, GO2, GO3, first
-def mk(img, *js):
+def mk(img, *js, src=None):
     """draw.js + 힘과 빠르기 그림판의 공용 도우미(FIT·SHD·FPIC·WOOD·TG·QB·XV.f·XV.ph·표·막대) + 묶음 그림판"""
     def draw(base, H):
         from PIL import Image
-        z = {f.stem[:-2]: Image.open(f).size for f in sorted((H / f'img/{img}').glob('*_i.webp'))}; f = (H / 'draw_force.js').read_text(encoding='utf-8'); a = f[:f.index('/* 밀기·당기기')]; i = f.index('/* 가로 막대 견주기 */'); b = f[i:f.index('/* 달리기 길')]; j = f.index('/* 표: head'); c = f[j:f.index('/* 멈추는 거리')]
-        return base + (a + b + c).replace('/*@FSZ@*/{}', json.dumps(z)).replace('img/force/', f'img/{img}/') + ''.join((H / x).read_text(encoding='utf-8') for x in js)
+        D = src or H; z = {f.stem[:-2]: Image.open(f).size for f in sorted((H / f'img/{img}').glob('*_i.webp'))}; f = (D / 'draw_force.js').read_text(encoding='utf-8'); a = f[:f.index('/* 밀기·당기기')]; i = f.index('/* 가로 막대 견주기 */'); b = f[i:f.index('/* 달리기 길')]; j = f.index('/* 표: head'); c = f[j:f.index('/* 멈추는 거리')]
+        return base + (a + b + c).replace('/*@FSZ@*/{}', json.dumps(z)).replace('img/force/', f'img/{img}/') + ''.join((D / x).read_text(encoding='utf-8') for x in js)
     return draw
 W6 = [.6, .4]
 def rt(v, a, z, pre): return [[v], ([note(pre, 'w', 50)] if pre else []) + [eq(*(a if isinstance(a, list) else [[A(a)]]), z=z)]]
