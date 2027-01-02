@@ -1611,6 +1611,13 @@ grade1/ … grade6/
 - 인쇄는 이름 붙은 쪽(`@page cfp`·`cfl`, 여백 0 — 테두리 안에 여백), PDF(jsPDF)·한글 HWPX(JSZip, 쪽마다 그림 한 장, 가로 상장은 세워 넣음 — 이름표·라벨과 같은 틀·방식, 실제 한글 프로그램에서는 열어 보지 못함). 기록 localStorage `hj-cert-v1`(이 기기에만).
 - **`cert/index.html`을 직접 고치지 마세요.** 원본 `_build/cert/`(`build.py`·`page.html`·`cert.css`·`cert.js`, 화면 틀 `_build/linktools/page.css`). `python3 _build/cert/build.py && python3 _build/theme/apply_content_theme.py cert/index.html`(`check`는 예시 상·역할 점검만 — 까닭 글이 '…하여/…며'처럼 이어지는 꼴인지, 자동 보완 `run_all.py`에도 들어 있음).
 
+### 선생님 컴퓨터 › 교실 안 선생님 지킴이 (`lesson-tools/keeper.html`, 2027-01-02)
+
+- 선생님 요청 '전담실로 가기 전에 화장실 다녀오기, 5분 후에 줄 서기 같은 말'. 교실 TV에 지금 할 일을 벽에 크게, '5분 뒤에' 할 일은 바닥에 남은 시간과 함께(세 가지까지). 시간이 되면 종 → 말 → 큰 글자로 바뀌고, 1분 전에 한 번 알림. 때 일곱 가지마다 말 6~8개 + 하고 싶은 말 쓰기·넣기·빼기, 집중 신호 셋, 크게 보기(F).
+- **HTML 직접 고치지 말 것.** 원본 `_build/keeper/`: 말 `words.txt`(앞에 '5분 뒤에'를 붙여도 말이 되게) · `app.js`·`page.css`·`page.html` · 장면 `art/room.html`(three.js는 `_build/mark3d/three.r159.min.js`를 `art/three.js`로 두고 `node art/shoot.js move …` → 1920×1080 webp를 `img/`에, 왼쪽 벽은 글자 자리로 비울 것) · `build.py`. 점검 `node _build/keeper/test/walk.js`(8765 서버). 자체 화면이라 덮개와 로고 조각을 입히지 않음.
+- 말소리는 그 기기에 든 한국어 목소리 하나만 씀(고른 것을 기억 — 녹음한 목소리와 섞지 말 것, 2027-01-02 선생님 '목소리가 그때그때 다르다'). 한국어 목소리가 없으면 글자와 종소리만. 기록 `hj-keeper-v1`(한 시간 안의 것만 이어짐).
+- 밖에서 쓰는 앱 '교실 밖 선생님 지킴이'의 견본과 원본은 `_build/jikimi/`(아직 비공개 아티팩트, `_build/LATER.md`).
+
 ### 교실 도구 › 유튜브 영상 (`youtube/`, 2026-11-26)
 
 - 유튜브 채널 @hongjihee1005(채널 id `UC46YYcaAMauFIT7XyDjQNTQ`)의 영상을 사이트에 연동한 쪽입니다. 첫 화면 '교실 도구' 넷째 카드 '📺 유튜브 영상', 위 메뉴 '교실 도구'에도 있음(`apply_theme.py`의 `TOOLS`).

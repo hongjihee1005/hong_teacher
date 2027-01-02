@@ -47,7 +47,9 @@ $('say').onclick=function(){if(S.now){ctx();hush();speak(S.now)}};
 /* 시간이 되면: 종 → 말 → 큰 글자로 */
 var tick=function(){var n=Date.now(),d=S.L.filter(function(x){return x.at<=n});if(d.length){S.L=S.L.filter(function(x){return x.at>n});hush();var x=d[d.length-1];S.now=x.t;save();drawSay();var my=tok,s=ac?ring('bell'):0;setTimeout(function(){if(my==tok)speak(d.map(function(y){return y.t}).join('. '))},s*1000+100)}
  else S.L.forEach(function(x){if(x.n>=3&&!x.w&&x.at-n<=6e4){x.w=1;save();hush();speak('1분 뒤에 '+x.t)}});if(S.L.length||$('lt').firstChild)drawL()};
-try{var w=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},500)'])));w.onmessage=tick}catch(e){setInterval(tick,500)}
+var beat=0;try{var w=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},500)'])));w.onmessage=function(){beat=1;tick()};w.onerror=function(){}}catch(e){}
+/* 워커가 막힌 곳에서는 보통 시계로 */
+setTimeout(function(){if(!beat)setInterval(tick,500)},1500)
 /* 크게 보기 */
 var big=function(v){document.body.classList.toggle('big',v);$('bigb').textContent=v?'메뉴 보이기':'크게 보기';$('bigb').setAttribute('aria-pressed',v);$('se').hidden=true;requestAnimationFrame(fit)};
 $('bigb').onclick=function(){big(!document.body.classList.contains('big'))};

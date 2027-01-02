@@ -47,7 +47,7 @@ const { chromium } = require('playwright');
     await p.click(`#mo [data-k="${k}"]`);
     for (const t of await p.$$eval('#ph [data-t]', a => a.map(x => x.dataset.t))) {
       await ph(t);
-      if (await p.evaluate(() => { const q = document.querySelector('#say p'), r = q.getBoundingClientRect(), s = document.querySelector('#say').getBoundingClientRect(); return r.bottom > s.bottom + 2 || q.scrollWidth > s.width + 2 || parseFloat(q.style.fontSize) < 50; })) small.push(t);
+      if (await p.evaluate(() => { const q = document.querySelector('#say p'), s = document.querySelector('#say'); return q.offsetHeight > s.clientHeight + 2 || q.scrollWidth > s.clientWidth + 2 || parseFloat(q.style.fontSize) < 50; })) small.push(t);
     }
   }
   OK('모든 말이 벽에 맞음', !small.length, small + '');
