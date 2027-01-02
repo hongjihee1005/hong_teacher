@@ -6,4 +6,6 @@ COVER = {
  'bio': {'b1': ['bfly_i', 'bean4_i'], 'b2': ['pond_s', 'hawk_i'], 'b3': ['bbone_i', 'bdig_i', 'bcir_i', 'bkid_i'], 'b4': ['onion1_i', 'flower_i']},
  'land': {'d1': ['rup_s', 'rdn_s', 'vol_s', 'granite_i'], 'd2': ['cliff_s', 'congl_i', 'clamf_i', 'dinof_i'], 'd3': ['rainy_s', 'dew_s', 'sunny_s', 'shore_s']},
  'matter': {'m1': ['cupw_i', 'stone_i', 'juice_i', 'balloon_i'], 'm2': ['icec_i', 'tb1_i', 'laundry_i', 'bo1_i', 'cw1_i'], 'm3': ['sball_i', 'hotair_i', 'sy0_i']},
- 'solution': {'s1': ['js_i', 'ssc0_i', 'sugar_i', 'thi_i'], 's2': ['siev_i', 'oil0_i', 'filt_i'], 's3': ['bcab_i', 'litbr_i', 'eshac_i', 'wg_i']}}
+ 'solution': {'s1': ['js_i', 'ssc0_i', 'sugar_i', 'thi_i'], 's2': ['siev_i', 'oil0_i', 'filt_i'], 's3': ['bcab_i', 'litbr_i', 'eshac_i', 'wg_i']},
+ 'elec': {'e1': ['clipb_i', 'mpole_i', 'ringf_i', 'comp_i'], 'e2': ['c1on_i', 'c1cut_i', 'hold2_i', 'em1b_i', 'em2_i', 'plgout_i']},
+ 'heat': {'h1': ['thp_i', 'canh_i', 'panf_i', 'potw_i', 'flask_i'], 'h2': ['cndl_i', 'plm1_i', 'cob1_i', 'extg_i']}}
