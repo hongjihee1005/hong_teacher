@@ -1,4 +1,4 @@
-// 차근차근 메뉴 그림(p-dec 소수, p-same 약분과 통분, p-clock 시각과 시간, 2026-12-29 · writing 글쓰기 공방 common/img/writing.webp, 2026-12-31)을 브라우저 없이 그리는 작은 광선 추적기 — prog.js와 같은 시점·빛·색. 결과(1330×980 float RGBA)는 pack_rt.py로 webp. g++ -O3 -ffast-math -march=native -pthread rt.cpp -o rt && ./rt p-clock out.pam 64
+// 차근차근 메뉴 그림(p-dec 소수, p-same 약분과 통분, p-clock 시각과 시간, 2026-12-29 · p-fcalc 분수의 계산, 2027-01-02 · writing 글쓰기 공방 common/img/writing.webp, 2026-12-31)을 브라우저 없이 그리는 작은 광선 추적기 — prog.js와 같은 시점·빛·색. 결과(1330×980 float RGBA)는 pack_rt.py로 webp. g++ -O3 -ffast-math -march=native -pthread rt.cpp -o rt && ./rt p-clock out.pam 64
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -53,6 +53,9 @@ F ds=3.14159265f;
 void scene(string s){const char*RD="#D9382E",*B="#2F78D2",*Or="#F08A24",*K="#2A3550";
  if(s=="p-dec"){T g=tr(0,0,0,0,.8f,0);F u=.36f;auto R=[&](const char*c,int n,F z){for(int i=0;i<n;i++)add(0,mul(g,tr(-1.62f+u*i,u*.5f,z)),u*.493f,u*.493f,u*.493f,.04f,c);};R(B,10,-.42f);R(Or,3,.42f);}
  if(s=="p-same"){auto D=[&](int n,int on,F x,F ry){T g=tr(x,1.03f,0,-.3f,ry,0);add(1,g,1.06f,.07f,0,.05f,"#ffffff");for(int i=0;i<n;i++){F a=2*ds/n,m=i*a+a/2;F e=.03f/sinf(mn(a/2,ds/2));T w=mul(g,tr(-sinf(m)*e,cosf(m)*e,.1f,0,0,m));add(4,w,.92f-(e-.03f)*.6f,a/2,.07f,.028f,i<on?"#EE5A45":"#DCE4EE");}};D(2,1,-1.13f,.1f);D(4,2,1.13f,-.02f);}
+ if(s=="p-fcalc"){T g=tr(-.95f,1.08f,0,-.3f,.12f,0);add(1,g,1.12f,.07f,0,.05f,"#ffffff");for(int i=0;i<6;i++){F a=ds/3,m=i*a+a/2,e=.03f/sinf(a/2);add(4,mul(g,tr(-sinf(m)*e,cosf(m)*e,.1f,0,0,m)),.97f-(e-.03f)*.6f,a/2,.07f,.028f,i<3?"#EE5A45":i<5?"#2F78D2":"#DCE4EE");}
+  const char*Q[4]={"#F08A24","#2F78D2","#3FA66B","#D9382E"};for(int i=0;i<4;i++){F x=i%2?2.02f:1.02f,y=i<2?1.56f:.56f;T h=tr(x,y,-.02f*i,-.18f,-.12f,0);auto W=[&](F dx,F dy,F a,F b,F r){add(0,mul(h,tr(dx,dy,.17f,0,0,r)),a,b,.03f,.025f,"#ffffff",.5f);};add(0,h,.45f,.45f,.14f,.1f,Q[i],.35f);
+   if(i==0){W(0,0,.25f,.055f,0);W(0,0,.055f,.25f,0);}if(i==1)W(0,0,.25f,.055f,0);if(i==2){W(0,0,.27f,.055f,ds/4);W(0,0,.27f,.055f,-ds/4);}if(i==3){W(0,0,.25f,.05f,0);add(1,mul(h,tr(0,.2f,.17f)),.07f,.03f,0,.02f,"#ffffff",.5f);add(1,mul(h,tr(0,-.2f,.17f)),.07f,.03f,0,.02f,"#ffffff",.5f);}}}
  if(s=="writing"){T g=tr(-.75f,1.02f,-.1f,-.62f,.16f,0);auto A=[&](int k,T m,F a,F b,F c,F r,const char*q,F ro=.3f,F me=0){add(k,mul(g,m),a,b,c,r,q,ro,me);};
   for(int d=-1;d<=1;d+=2){T h=tr(d*.03f,0,0,0,-d*.13f,0);auto H=[&](F x,F y,F z,F a,F b,F c,F r,const char*q,F ro=.45f){add(0,mul(mul(g,h),tr(d*x,y,z)),a,b,c,r,q,ro,0);};
    H(1.02f,0,0,1.06f,1.2f,.05f,.045f,"#2F78D2",.35f);H(.98f,0,.09f,.98f,1.11f,.045f,.03f,"#ffffff",.6f);
