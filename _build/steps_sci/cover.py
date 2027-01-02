@@ -10,3 +10,4 @@ COVER = {
  'elec': {'e1': ['clipb_i', 'mpole_i', 'ringf_i', 'comp_i'], 'e2': ['c1on_i', 'c1cut_i', 'hold2_i', 'em1b_i', 'em2_i', 'plgout_i']},
  'heat': {'h1': ['thp_i', 'canh_i', 'panf_i', 'potw_i', 'flask_i'], 'h2': ['cndl_i', 'plm1_i', 'cob1_i', 'extg_i']}}
 COVER['econ'] = {'e1': ['wal_i', 'sho2_i', 'bread_i', 'pota_i'], 'e2': ['marketq_i', 'fac_i', 'hhat_i', 'blnc_i'], 'e3': ['city_s', 'bins_i', 'harbor_s', 'cshi_i']}
+COVER['wild'] = {'w1': ['rabbit_i', 'mole_i', 'sea_s', 'camel_i'], 'w2': ['lfma_i', 'dand_i', 'wpond_s', 'cact_i']}

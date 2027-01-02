@@ -1,6 +1,6 @@
 // 차근차근 모음 표지(수학은 steps_covers.js <폴더> math, 그 밖은 인자 없이): 묶음마다 배움 하나의 그림을 480x300으로 찍음. 저장소 루트에서 python3 -m http.server 8765 뒤 node steps_covers.js <저장 폴더> → webp로 바꿔 cover/step-<폴더>-<묶음>.webp
 const { chromium } = require('playwright'), out = process.argv[2], MATH = process.argv[3] === 'math';
-const P = { sky: 's1:1 s2:4 s3:3', force: 'f1:1 f2:1', light: 'l1:1 l2:1', life: 'b1:1 b2:1 b3:1 b4:1', land: 'd1:1 d2:1 d3:1', matter: 'm1:1 m2:1 m3:1', solution: 's1:1 s2:1 s3:1', elec: 'e1:1 e2:1', heat: 'h1:1 h2:1', economy: 'e1:3 e2:1 e3:3' };
+const P = { sky: 's1:1 s2:4 s3:3', force: 'f1:1 f2:1', light: 'l1:1 l2:1', life: 'b1:1 b2:1 b3:1 b4:1', land: 'd1:1 d2:1 d3:1', matter: 'm1:1 m2:1 m3:1', solution: 's1:1 s2:1 s3:1', elec: 'e1:1 e2:1', heat: 'h1:1 h2:1', wild: 'w1:1 w2:1', economy: 'e1:3 e2:1 e3:3' };
 (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1366, height: 768 } });
   if (!MATH) for (const [k, v] of Object.entries(P).filter(([k]) => !process.env.ONLY || process.env.ONLY.split(',').includes(k))) for (const x of v.split(' ')) { const [q, n] = x.split(':');
     await p.goto('about:blank'); await p.goto(`http://127.0.0.1:8765/grade6/${k === 'economy' ? 'social' : 'science'}/${k}/index.html#${q}`); await p.waitForTimeout(700);
