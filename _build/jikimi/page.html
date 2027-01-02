@@ -112,7 +112,7 @@ header,body:has(#num.on) header{left:auto;right:38px;top:10px;transform:none}
 #vest{position:absolute;left:0;top:0;bottom:0;width:var(--l)}.big{color:#fff;flex:1;padding-top:14px}.big strong,.big .ok{color:#ffc59f;font-size:54px}.big .ok,.big strong.s{color:#fff;font-size:40px}#nb .b{height:58px;font-size:21px}
 #meet .ask{margin-top:auto}#meet.timing{justify-content:center}#meet.timing .left strong{font-size:min(9vw,76px)}#wh{justify-content:center}#mt{display:none}#plist div{grid-template-columns:repeat(5,1fr)}#rng{padding:14px 22px 18px}#own{left:var(--l);right:0;top:0;bottom:0;border-radius:0;align-content:center;box-shadow:none}
 }
-@media(orientation:landscape) and (max-height:540px) and (max-width:760px){section{--l:38%;padding-right:96px}#num{--l:50%}nav{width:96px}nav button{padding-left:10px}.big strong{font-size:42px}#nb .b{font-size:18px;padding:0 4px;white-space:nowrap}#nb .b.q{font-size:15px;letter-spacing:-.05em}#sen .lane .go{font-size:23px!important}#mins button{font-size:22px}#opt button{font-size:28px}}
+@media(orientation:landscape) and (max-height:540px) and (max-width:760px){section{--l:38%;padding-right:96px}#num{--l:50%}nav{width:96px}nav button{padding-left:10px}.big strong{font-size:42px}#nb .b{font-size:18px;padding:0 4px;white-space:nowrap}#nb .b.q{font-size:15px;letter-spacing:-.05em}#sen .lane .go{font-size:23px!important}#mins button,#tl{font-size:22px}#opt button{font-size:28px}}
 /* 교사팀 의견 반영 */
 #msg{pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}#msg p{margin:0;flex:1 1 180px}#msg button{pointer-events:auto;height:44px;padding:0 14px;border-radius:12px;background:#e8edf5;color:#10294a;font-weight:900;font-size:17px}body:has(#num.on) #msg{bottom:212px}@media(min-width:1000px){body:has(#num.on) #msg{bottom:68px}}body:has(#rng:not([hidden])) #msg{bottom:auto;top:14px}
 #cap{padding-bottom:84px}#cap::after{content:"누르면 멈춰요";position:absolute;bottom:74px;font-size:17px;font-weight:700;opacity:.85}body:has(#cap:not([hidden])) nav{z-index:10}
@@ -186,7 +186,7 @@ let undoSet=null;const LAY=['rng','plist','own','cpk'],open=i=>{$(i).hidden=fals
 addEventListener('popstate',shut);
 /* 소리 */
 let ac,out,buf={};
-const ctx=()=>{if(!ac){ac=new (window.AudioContext||webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=8;out=ac.createGain();out.gain.value=1;out.connect(c);c.connect(ac.destination)}if(ac.state!='running')ac.resume();return ac};
+const ctx=()=>{if(!ac){ac=new (window.AudioContext||webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=8;out=ac.createGain();out.gain.value=1;out.connect(c);c.connect(ac.destination)}if(ac.state!='running')ac.resume();return ac},ses=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};ses('playback');
 const got={},raw=v=>got[v]||(got[v]=fetch('s_'+v+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}));
 const load=v=>buf[v]||(buf[v]=raw(v).then(b=>ctx().decodeAudioData(b.slice(0))).catch(e=>{buf[v]=got[v]=null;throw e}));
 let now=[],tok=0;
@@ -205,9 +205,9 @@ const mine={};
 const put=async(k,b)=>{mine[k]=b;const d=await db;if(d)try{d.transaction('r','readwrite').objectStore('r').put(b,k)}catch(e){}};
 db.then(d=>{if(!d)return;const o=d.transaction('r').objectStore('r'),q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(c){mine[c.key]=c.value;c.continue()}else lanes()}});
 let rec=null;
-const record=async k=>{if(rec){rec.stop();return}quiet();let st;
- try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg(e.name=='NotFoundError'?'마이크를 찾지 못했어요.':'이 견본에서는 마이크를 쓸 수 없어요. 폰의 클로드 앱 대신 크롬이나 사파리로 열어 보세요.');return}
- const ch=[],r=rec=new MediaRecorder(st);r.key=k;r.ondataavailable=e=>ch.push(e.data);r.onstop=async()=>{st.getTracks().forEach(t=>t.stop());rec=null;await put(k,new Blob(ch,{type:r.mimeType}));lanes();msg('녹음했어요. 줄을 누르면 들려요.')};r.start();lanes();setTimeout(()=>{if(rec==r)r.stop()},8000)};
+const record=async k=>{if(rec){rec.stop();return}quiet();let st;ses('play-and-record');
+ try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){ses('playback');msg(e.name=='NotFoundError'?'마이크를 찾지 못했어요.':'이 견본에서는 마이크를 쓸 수 없어요. 폰의 클로드 앱 대신 크롬이나 사파리로 열어 보세요.');return}
+ const ch=[],r=rec=new MediaRecorder(st);r.key=k;r.ondataavailable=e=>ch.push(e.data);r.onstop=async()=>{st.getTracks().forEach(t=>t.stop());ses('playback');rec=null;await put(k,new Blob(ch,{type:r.mimeType}));lanes();msg('녹음했어요. 줄을 누르면 들려요.')};r.start();lanes();setTimeout(()=>{if(rec==r)r.stop()},8000)};
 const device=(t,bad)=>{quiet();return speak(t,bad)},speak=(t,bad,end,w=0)=>{const my=tok;let L=[];try{L=speechSynthesis.getVoices()}catch(e){}
  /* 목소리 목록이 아직 없으면 잠깐 기다림(기다리지 않으면 다른 목소리로 나옴) */
  if(!L.length&&w<12&&!speak.no){setTimeout(()=>{if(my==tok)speak(t,bad,end,w+1)},50);return .6+t.length*.14}if(!L.length)speak.no=1;try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;const v=koV();if(v)u.voice=v;if(end)u.onend=end;u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))bad?bad():msg('이 기기에는 한국어 목소리가 없어요.')};speechSynthesis.speak(u)}catch(e){msg('이 기기에서는 쓴 글을 읽을 수 없어요.')}return .6+t.length*.14};
