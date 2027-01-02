@@ -149,6 +149,7 @@ body:has(:is(#rng,#own,#plist):not([hidden])) #cog{visibility:hidden}body:has(#n
 @media(min-width:1000px){body[data-s] header{right:auto}.tb{gap:9px;padding:0 8px 0 14px}.tb button{font-size:16px}.gm .lane .go{font-size:clamp(18px,1.9vw,28px)}}
 @media(orientation:landscape) and (max-height:540px) and (max-width:999px){.gm #lanes{grid-template-columns:1fr 1fr 1fr;align-content:center;max-height:none}.gm .lane .go{min-height:62px;font-size:24px}.gm .lane.add{grid-column:1/4}body[data-s=say] header{right:116px;top:9px;bottom:auto}}
 @media(max-width:380px){.tb{gap:10px;padding-left:16px}.tb button{font-size:16px}}
+#vset p button{height:40px;font-size:16px;font-weight:700;letter-spacing:0;color:#ffc59f;text-decoration:underline;text-underline-offset:4px}
 </style></head><body>
 <header><img alt="초등교사 홍지희" src="{LOGO}"><h1>교실 밖 선생님 지킴이</h1><small>견본</small></header>
 <main>
@@ -172,10 +173,10 @@ body:has(:is(#rng,#own,#plist):not([hidden])) #cog{visibility:hidden}body:has(#n
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const AUD=JSON.parse($('aud').textContent),PL={PLACES};
+const AUD=JSON.parse($('aud').textContent),PL={PLACES},SAY={SAY};
 const KEY='hj-jikimi-demo1';
-let S={sl:'',cl:[{n:'우리 반'}],cu:0,s:'say',p:'줄 서기',lp:'운동장',lo:'번호순',lg:0,ln:1,v:'a',lv:3,own:{},k:0,cm:'mf',cc:[13,13],gl:[],rg:[[1,13,'남'],[14,26,'여']],inn:[],st:{},rm:[],cs:0,at:0,ms:[],v5:1,sd:new Date().toDateString(),end:0,tot:0,done:[],where:'',sx:'앞',here:1,rw:['분수대 앞','정문 앞','버스 앞','매표소 앞','화장실 앞'],txt:''};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.n){o.rg=[[1,o.n]]}if(o.rg&&!o.cm){if(o.rg.length==1&&o.rg[0][0]==1&&o.rg[0][1]==24){delete o.rg;delete o.inn}else o.cm='own'}Object.assign(S,o);if(o.s&&!o.v5){S.inn=[];S.st={};S.cs=o.ex?0:1;delete S.ex}if(S.n){S.rg=[[1,S.n]];delete S.n}if(/ 앞$/.test(S.where)){S.where=S.where.slice(0,-2);S.sx='앞'}if(S.ab){S.st={};S.ab.forEach(n=>S.st[n]='결석');delete S.ab}}catch(e){}
+let S={sl:'',cl:[{n:'우리 반'}],cu:0,s:'say',p:'줄 서기',lp:'운동장',lo:'번호순',lg:0,ln:1,v:'d',v6:1,lv:3,own:{},k:0,cm:'mf',cc:[13,13],gl:[],rg:[[1,13,'남'],[14,26,'여']],inn:[],st:{},rm:[],cs:0,at:0,ms:[],v5:1,sd:new Date().toDateString(),end:0,tot:0,done:[],where:'',sx:'앞',here:1,rw:['분수대 앞','정문 앞','버스 앞','매표소 앞','화장실 앞'],txt:''};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.n){o.rg=[[1,o.n]]}if(o.rg&&!o.cm){if(o.rg.length==1&&o.rg[0][0]==1&&o.rg[0][1]==24){delete o.rg;delete o.inn}else o.cm='own'}Object.assign(S,o);if(o.s&&!o.v6){if(S.v!='me')S.v='d';S.v6=1}if(o.s&&!o.v5){S.inn=[];S.st={};S.cs=o.ex?0:1;delete S.ex}if(S.n){S.rg=[[1,S.n]];delete S.n}if(/ 앞$/.test(S.where)){S.where=S.where.slice(0,-2);S.sx='앞'}if(S.ab){S.st={};S.ab.forEach(n=>S.st[n]='결석');delete S.ab}}catch(e){}
 /* 날이 바뀌면 센 것과 상태를 비움(앱을 켜 둔 채여도) */
 const day=()=>{const t=new Date().toDateString();if(S.sd==t)return 0;S.sd=t;S.st={};S.inn=[];S.at=0;S.cl.forEach(c=>{if(c.d){c.d.st={};c.d.inn=[];c.d.at=0}});save();return 1};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -191,7 +192,12 @@ const load=v=>buf[v]||(buf[v]=raw(v).then(b=>ctx().decodeAudioData(b.slice(0))).
 let now=[],tok=0;
 const quiet=()=>{tok++;now.forEach(x=>{try{x.stop()}catch(e){}});now=[];try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.pat.a,#blow.a').forEach(x=>x.classList.remove('a'));document.querySelectorAll('.run').forEach(r=>{r.style.transition='none';r.style.transform='scaleX(0)'})};
 /* 말을 차례로 이어 틀기 → 걸리는 초 */
-const say=async(ks,v)=>{quiet();const my=tok,c=ctx();v=v=='me'?'a':v;let b;try{b=await load(v)}catch(e){try{v=v=='a'?'b':'a';b=await load(v)}catch(x){msg('목소리를 받지 못했어요. 인터넷을 확인해 주세요.');return 0}}if(my!=tok)return 0;let t=c.currentTime+.05,t0=t;
+/* 기기 목소리를 쓸 수 있나: 목록이 있는데 한국어가 없을 때만 안 됨 */
+const koA=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang))}catch(e){return[]}},koV=()=>{const a=koA(),v=a.find(v=>v.voiceURI==S.vn)||a[0];if(v&&!S.vn){S.vn=v.voiceURI;save()}return v},dev=()=>{try{const a=speechSynthesis.getVoices();return!a.length||!!koV()}catch(e){return false}};
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
+/* 녹음 이름 → 읽을 글. 번호와 시각은 이어서 한 번에 읽음 */
+const words=ks=>ks.map(k=>SAY[k]||k).join(/^H\d/.test(ks[0])?' ':/번$/.test(ks[0])?', ':'. ');
+const say=async(ks,v)=>{if(v=='me')v='d';if(v=='d'&&dev())return device(words(ks),()=>say(ks,'a'));if(v=='d')v='a';quiet();const my=tok,c=ctx();let b;try{b=await load(v)}catch(e){try{v=v=='a'?'b':'a';b=await load(v)}catch(x){msg('목소리를 받지 못했어요. 인터넷을 확인해 주세요.');return 0}}if(my!=tok)return 0;let t=c.currentTime+.05,t0=t;
  for(const k of ks){const[a,d]=AUD[v].m[k];const s=c.createBufferSource();s.buffer=b;s.connect(out);s.start(t,a,d);now.push(s);t+=d+.12}return t-t0};
 /* 내 녹음: 이 기기에만 */
 let db=new Promise((r,j)=>{try{const q=indexedDB.open(KEY,1);q.onupgradeneeded=()=>q.result.createObjectStore('r');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
@@ -202,7 +208,9 @@ let rec=null;
 const record=async k=>{if(rec){rec.stop();return}quiet();let st;
  try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg(e.name=='NotFoundError'?'마이크를 찾지 못했어요.':'이 견본에서는 마이크를 쓸 수 없어요. 폰의 클로드 앱 대신 크롬이나 사파리로 열어 보세요.');return}
  const ch=[],r=rec=new MediaRecorder(st);r.key=k;r.ondataavailable=e=>ch.push(e.data);r.onstop=async()=>{st.getTracks().forEach(t=>t.stop());rec=null;await put(k,new Blob(ch,{type:r.mimeType}));lanes();msg('녹음했어요. 줄을 누르면 들려요.')};r.start();lanes();setTimeout(()=>{if(rec==r)r.stop()},8000)};
-const device=t=>{quiet();return speak(t)},speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^ko/.test(v.lang));if(v)u.voice=v;u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))msg('이 기기에는 한국어 목소리가 없어요.')};speechSynthesis.speak(u)}catch(e){msg('이 기기에서는 쓴 글을 읽을 수 없어요.')}return .6+t.length*.14};
+const device=(t,bad)=>{quiet();return speak(t,bad)},speak=(t,bad,end,w=0)=>{const my=tok;let L=[];try{L=speechSynthesis.getVoices()}catch(e){}
+ /* 목소리 목록이 아직 없으면 잠깐 기다림(기다리지 않으면 다른 목소리로 나옴) */
+ if(!L.length&&w<12&&!speak.no){setTimeout(()=>{if(my==tok)speak(t,bad,end,w+1)},50);return .6+t.length*.14}if(!L.length)speak.no=1;try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;const v=koV();if(v)u.voice=v;if(end)u.onend=end;u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))bad?bad():msg('이 기기에는 한국어 목소리가 없어요.')};speechSynthesis.speak(u)}catch(e){msg('이 기기에서는 쓴 글을 읽을 수 없어요.')}return .6+t.length*.14};
 /* 말하기: 장소 안의 묶음 이름 */
 const GR={'대피 훈련':{1:'불이 났을 때',5:'지진이 났을 때',7:'모인 뒤'}};
 const list=()=>[...(PL[S.p]||[]).map(t=>[t,0]),...(S.own[S.p]||[]).map(t=>[t,1])];
@@ -252,7 +260,7 @@ $('lanes').onclick=async e=>{const b=e.target.closest('button');if(!b)return;con
  play(L[d.i][0],b.parentNode)};
 const play=async(t,el)=>{if(rec)return;let s;
  if(S.v=='me'&&mine[t]){quiet();const my=tok,c=ctx();let bf;try{bf=await c.decodeAudioData(await mine[t].arrayBuffer())}catch(x){return msg('녹음을 틀지 못했어요. 다시 녹음해 주세요.')}if(my!=tok)return;const q=c.createBufferSource();q.buffer=bf;q.connect(out);q.start();now.push(q);s=bf.duration}
- else s=!AUD.a.m[t.split('|')[0]]?device(t):await say(t.split('|'),S.v);
+ else s=!AUD.a.m[t.split('|')[0]]?device(t.replace('|','. ')):await say(t.split('|'),S.v);
  if(s)runBar(el,s)};
 $('txt').value=S.txt;$('txt').oninput=()=>{S.txt=$('txt').value;save()};
 $('own').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();t?device(t):$('txt').focus()};
@@ -314,8 +322,8 @@ $('again').onclick=recount;
 /* 우리 반: 남녀 인원 + 번호 순서(남 먼저·여 먼저·여 31번부터·섞어서·직접) */
 let d=null;const okR=([f,t])=>f>=1&&t<=99&&f<=t,rgOf=()=>{const[m,f]=d.cc,a=(x,n,g)=>n?[[x,x+n-1,g]]:[],f0=m>30?51:31;return d.cm=='mf'?[...a(1,m,'남'),...a(m+1,f,'여')]:d.cm=='fm'?[...a(1,f,'여'),...a(f+1,m,'남')]:d.cm=='31'?[...a(1,m,'남'),...a(f0,f,'여')]:d.cm=='mix'?a(1,m+f,''):d.rg};
 const txR=a=>a.map(([f,t,g])=>`${g?g+' ':''}${f==t?f:f+'~'+t}`).join(', ');
-const VO=[['a','밝은'],['b','차분한'],['me','내 목소리']],drawV=()=>{$('vset').innerHTML=VO.map(([k,n])=>`<button data-v="${k}" class="${k==d.v?'on':''}" aria-pressed="${k==d.v}">${n}</button>`).join('')+(d.v=='me'?'<p>말하기에서 문장 옆 녹음을 누르세요. 녹음이 없는 말은 밝은 목소리로 나와요.</p>':'')};
-$('vset').onclick=e=>{const v=e.target.dataset.v;if(!v)return;d.v=v;drawV();v=='me'?quiet():say(['선생님을 보세요'],v)};
+const VO=[['d','기본'],['a','밝은'],['b','차분한'],['me','내 목소리']],drawV=()=>{$('vset').innerHTML=VO.map(([k,n])=>`<button data-v="${k}" class="${k==d.v?'on':''}" aria-pressed="${k==d.v}">${n}</button>`).join('')+(d.v=='me'?'<p>말하기에서 문장 옆 녹음을 누르세요. 녹음이 없는 말은 기본 목소리로 나와요.</p>':d.v=='d'?'<p>이 기기에 들어 있는 목소리예요. 모든 말이 같은 목소리로 나와요.'+(koA().length>1?' <button data-v="nx">다른 기본 목소리 듣기</button>':'')+'</p>':'<p>직접 쓴 말은 기본 목소리로 나와요.</p>')};
+$('vset').onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(v=='nx'){const a=koA(),i=a.findIndex(x=>x.voiceURI==(koV()||{}).voiceURI);S.vn=a[(i+1)%a.length].voiceURI;save();return say(['선생님을 보세요'],'d')}d.v=v;drawV();v=='me'?quiet():say(['선생님을 보세요'],v)};
 const setup=()=>{const own=d.cm=='own',R=rgOf(),bad=R.some(x=>!okR(x));let n=d.cc[0]+d.cc[1];if(own&&!bad){const a=new Set;R.forEach(([f,t])=>{for(let i=f;i<=t;i++)a.add(i)});n=a.size}const n0=n;if(!bad){const a=new Set;R.forEach(([f,t])=>{for(let i=f;i<=t;i++)a.add(i)});n=[...a].filter(x=>!d.rm.includes(x)).length}
  $('sum').textContent=bad?'':n+'명';{const m=new Map;if(!bad)R.forEach(([f,t,g])=>{for(let i=f;i<=t;i++)m.set(i,g)});if(d.cm=='mix'&&d.gl.length)m.forEach((g,i)=>m.set(i,d.gl.includes(i)?'여':'남'));const a=[...m].sort((x,y)=>x[0]-y[0]);$('pv').style.setProperty('--pw',(a.length>54?24:a.length>36?28:a.length>27?32:35)+'px');$('pv').innerHTML=a.map(([i,g])=>`<button data-z="${i}" aria-pressed="${!d.rm.includes(i)}" aria-label="${i}번${d.rm.includes(i)?' 빠짐':''}" class="${g=='남'?'b0':g=='여'?'b1':'b2'} ${d.rm.includes(i)?'x':''}">${i}</button>`).join('')}$('ok').disabled=bad||!n;
  $('cnts').innerHTML=own?'':['남학생','여학생'].map((t,i)=>`<div><span>${t}</span><button data-c="${i}" data-v="-1" aria-label="${t} 한 명 줄이기">−</button><b>${d.cc[i]}</b><button data-c="${i}" data-v="1" aria-label="${t} 한 명 늘리기">+</button></div>`).join('');
@@ -357,7 +365,10 @@ const sen=w=>w=='여기서'?'여기서 모여요':/^(앞|옆)$/.test(w)?w+'으�
 /* 자막: 말하는 동안 화면 가득, 누르면 닫힘 */
 let ct;const cap=(h,sec)=>{$('cap').firstChild.innerHTML=h;const sc=$(S.s),im=sc.querySelector('.bg img');$('cap').style.backgroundImage=`linear-gradient(color-mix(in srgb,${getComputedStyle(sc).getPropertyValue('--c')} 55%,transparent),color-mix(in srgb,${getComputedStyle(sc).getPropertyValue('--c')} 90%,transparent) 62%),url(${im?im.src:''})`;$('cap').hidden=false;clearTimeout(ct);ct=setTimeout(()=>$('cap').hidden=true,Math.max(1600,sec*1000+900))};const uncap=()=>{$('cap').hidden=true};$('cap').onclick=()=>{quiet();uncap()};
 /* 녹음한 말 ks를 틀고, 장소는 녹음이 있으면 이어서·없으면 폰 목소리로 */
-const voice=async(ks,w,h)=>{const s=w?sen(w):'',R=!w||AUD.a.m[w],n=(ks.length*1.1)+(w?1.6:0);cap(h,n+1);if(w&&R)ks=[...ks,w];const d=ks.length?await say(ks,S.v):(quiet(),0),my=tok;if(w&&!R)setTimeout(()=>{if(my==tok)speak(s)},d*1000+(d?120:0));cap(h,d+(R?0:s.length*.17))};
+const voice=async(ks,w,h)=>{const s=w?sen(w):'';
+ if(S.v!='a'&&S.v!='b'&&dev()){const t=[ks.length?words(ks):'',s].filter(Boolean).join(/^H/.test(ks[0])?', ':'. ');quiet();const my=tok,n=.6+t.length*.16;cap(h,n*1.8);speak(t,()=>{if(my==tok)voiceR(ks,w,h)},()=>{if(my==tok)setTimeout(()=>{if(my==tok)uncap()},900)});return}
+ return voiceR(ks,w,h)};
+const voiceR=async(ks,w,h)=>{const s=w?sen(w):'',R=!w||AUD.a.m[w],n=(ks.length*1.1)+(w?1.6:0);cap(h,n+1);if(w&&R)ks=[...ks,w];const d=ks.length?await say(ks,S.v=='b'?'b':'a'):(quiet(),0),my=tok;if(w&&!R)setTimeout(()=>{if(my==tok)speak(s)},d*1000+(d?120:0));cap(h,d+(R?0:s.length*.17))};
 const TX={'10분':'<b>10분</b> 남았어요','5분':'<b>5분</b> 남았어요','1분':'이제 <b>1분</b> 남았어요','지금':'모이는 시간이에요'};
 const tell=k=>{const w=loc();return w=='여기서'?voice(['여기'+k],'',(k=='지금'?'모이는 시간이에요<br>여기로 모이세요':`<b>${k} 뒤에</b><br>여기서 모여요`)):voice([k],w,TX[k]+'<br>'+E(sen(w)))};
 /* 모이는 시각 안내: 세 시 사십 분까지 + 장소 */
