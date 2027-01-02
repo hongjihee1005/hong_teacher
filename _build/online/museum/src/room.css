@@ -1,0 +1,27 @@
+/* 방 구경: 설명, 보는 자리, 단추를 판 하나에 */
+body.go3 #hud,body.go3 #pad,body.g3.inroom #pad{display:none!important}
+body.g3.hallon.inroom #cap3{--pw:384px;left:16px;right:auto;top:auto;bottom:16px;width:var(--pw);padding:20px 20px 88px;border-radius:24px;gap:0 12px;box-shadow:0 18px 44px #0007}
+#cap3 h2{font-size:26px;margin-bottom:6px}#cap3 p{font-size:18px;line-height:1.5;min-height:3em;word-break:keep-all}
+.stp{display:flex;align-items:center;margin:8px 0 0 -5px}.stp button{position:relative;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;color:#6b3a30;display:grid;place-items:center;z-index:0}.stp button+button{margin-left:10px}.stp button+button::after{content:"";position:absolute;right:39px;top:21px;width:20px;height:2px;background:#e6d3bb}
+.stp b{grid-area:1/1;width:34px;height:34px;border-radius:50%;background:#f3e4cd;display:grid;place-items:center;font-size:16px;font-weight:700}.stp button:hover b{background:#eed9bb}.stp button::before{grid-area:1/1;width:17px;height:17px;z-index:1;display:none}.stp .s::before{display:block}.stp .s b{color:transparent;background:#f8e0a6}.stp .s:hover b{background:#f5d58b}.stp .n b,.stp .n:hover b{background:#a5432f;color:#fff}.stp button:focus-visible{outline:3px solid #a5432f;outline-offset:-2px;border-radius:50%}
+body.g3.hallon.inroom #cap3 .inf{margin-top:8px;justify-self:end;background:none;padding:0 8px;color:#8c3322}body.g3.hallon.inroom #cap3 .inf:hover{background:#f5e7d3}
+body.g3.inroom #hud{left:36px;right:auto;bottom:32px;transform:none;width:344px;max-width:none;padding:0;gap:8px;background:none;box-shadow:none;border-radius:0;grid-template-columns:74px 74px minmax(0,1fr)}body.g3.inroom #hud .sq{display:none}body.g3.inroom #hud #lap{order:-1}body.g3.inroom #hud #ent{order:2;border-radius:16px;padding:0 10px}
+body.g3.hallon.inroom #hud #eye,body.g3.inroom #hud #lap{width:auto;border-radius:16px;background:#f5e7d3;color:#8c3322}body.g3.hallon.inroom #hud #eye:hover,body.g3.inroom #hud #lap:hover{background:#eed9bb}body.g3.hallon.inroom #hud #eye[aria-pressed=true],body.g3.inroom #hud #lap[aria-pressed=true]{background:#5e1417;color:#fff}body.g3.inroom #hud button:focus-visible{outline-color:#a5432f}
+@media(max-width:900px),(max-aspect-ratio:1/1){body.g3.hallon.inroom #cap3{left:0;right:0;bottom:0;width:auto;padding:16px 16px 80px;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #0004}#cap3 p{font-size:17px;line-height:1.45;min-height:2.9em}#cap3 h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.g3.inroom #hud{left:16px;right:16px;bottom:14px;width:auto}}
+@media(max-height:560px) and (orientation:landscape){body.g3.hallon.inroom #cap3{left:10px;right:auto;bottom:10px;width:320px;padding:12px 14px 72px;border-radius:20px}#cap3 p{font-size:16px;line-height:1.4;min-height:2.8em}body.g3.inroom #hud{left:24px;right:auto;bottom:22px;width:292px;grid-template-columns:66px 66px minmax(0,1fr)}body.g3.inroom #hud button{min-height:48px}}
+/* 위쪽 막대를 띄워 전시관이 화면 끝까지 보이게 */
+body.g3.hallon:not(.playing) #scene,body.g3.hallon:not(.playing) #fade{inset:0;height:100%}
+body.g3.hallon:not(.playing) #bar{background:linear-gradient(#241318d9,#24131800);border:0;box-shadow:none}
+body.g3.hallon:not(.playing) #bar :is(#bh,.cap,#mapb){background:#241318e0;box-shadow:0 4px 14px #0004}body.g3.hallon:not(.playing) #bar .cap:has(#bp[hidden]){background:none;box-shadow:none;text-shadow:0 1px 6px #000a}
+body.g3.hallon:not(.playing) #bar button:hover:enabled{background:#4a2a30}
+#cap3 p,#intro .hi p{text-wrap:pretty}
+@media(max-height:560px) and (orientation:landscape){#intro .hi h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+body:not(.g3) #who{display:grid;grid-template-columns:repeat(6,auto);justify-content:center}body:not(.g3) #hud button.sq{color:#3a1b16;display:flex;align-items:center;justify-content:center}body:not(.g3) #hud button.sq::before{background:#3a1b16;width:24px;height:24px}
+/* 한국어 줄바꿈 */
+body{overflow-wrap:break-word}dd,li,figcaption{text-wrap:pretty}h1,h2,h3,dt{text-wrap:balance}
+body.g3:not(.hallon) #hud,body.g3.playing #hud{display:none!important}
+/* 긴 글: 폭을 넓히고 양쪽 끝을 맞춘다. 글자 사이로 고르게 나눌 수 있을 때만 */
+#info{max-width:none;width:min(760px,calc(100vw - 16px))}#info p{font-size:17px;line-height:1.75;letter-spacing:-.02em}
+p,dd{text-wrap:pretty}p.fit{white-space:nowrap!important}
+@media(max-width:620px){#ib{padding-left:18px;padding-right:18px}}
+@media(min-width:621px){#info p{font-size:18px}}
