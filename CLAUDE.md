@@ -377,13 +377,13 @@ grade1/ … grade6/
 - 들어가는 곳: 1·2·3·4·5학년 수학방 카드 · 단원 목록 '함께 보기' 카드(1-2 3단원, 2-2 4단원, 3-1 5·6단원 두 버전, 4-2 3단원 `gen_lists.py`의 `DECI`, 5-1 2·4단원 `gen_lists.py`의 `REDU`) · `common/steps` · 기초 학습(`_build/basic/menu.py`) · 수학게임(`project/math/index.html` 펼침 목록, 그림 메뉴는 `_build/mathmenu/menu.py`). 메뉴 그림 `img/home/p-dec·p-same·p-clock.webp`는 브라우저 없이 `_build/home/art3d/steps_rt.cpp` → `pack_rt.py`로 그림.
 - **같은 날 분수·곱셈·나눗셈 고침(선생님 '오류 있는지 한번 더 확인하기'):** 분수 3-2 21·22차시의 크기가 같은 두 분수를 크다/작다로 말하던 세 문제, 곱셈 2-2 7차시 0×3 그림에 사과가 놓이던 것, 가려지거나 화면 밖으로 나가던 그림 둘, 어색한 조사 52곳(소리도 새로 — 차시 mp3 끝에 덧붙이고 `scenes.json`의 구간을 그쪽으로 바꿈). claude.ai 아티팩트 '차근차근 분수·곱셈·나눗셈'은 고치기 전 판.
 
-### 차근차근 과학·사회 (`grade6/science/{sky,force,light,life,land,matter,solution}/`·`grade4/social/map/`, 2027-01-01)
+### 차근차근 과학·사회 (`grade6/science/{sky,force,light,life,land,matter,solution,elec,heat}/`·`grade4/social/map/`, 2027-01-01)
 
-- 선생님 요청 '차근차근 시리즈 사회', 이어서 '과학 하늘 → 힘과 빠르기 → 빛과 소리 → 생물과 우리 몸 → 땅과 날씨 → 물질의 상태 → 용액 순서로'. 지도 28차시(4학년 12 · 5학년 8 · 6학년 8)와 과학 일곱 묶음 77차시(3~6학년). 짜임과 목소리는 수학 차근차근과 같고, 첫 화면은 차시마다 그림 카드. 여러 학년 것이 섞여 있지만 소리 파일 때문에 모두 `grade6/science/`에 둠(hong_teacher3) — 옮기지 말 것. 주소 끝 `#s1`처럼 묶음이 열림.
-- **HTML 직접 고치지 말 것.** 원본 `_build/steps_soc/`(빌드·녹음·그림판 공통, 지도 대본)·`_build/steps_sci/`(과학 대본, 입체 그림 `img3d/`, 첫 화면 그림 `cover.py`), 차례와 규칙은 `_build/steps_sci/PLAN.md`. `python3 -B _build/steps_soc/build.py <묶음>`(`sky force light bio land matter solution map`), 말을 바꾸면 `voice.py`로 다시 녹음.
+- 선생님 요청 '차근차근 시리즈 사회', 이어서 '과학 하늘 → 힘과 빠르기 → 빛과 소리 → 생물과 우리 몸 → 땅과 날씨 → 물질의 상태 → 용액 순서로'. 지도 28차시(4학년 12 · 5학년 8 · 6학년 8)와 과학 아홉 묶음 96차시(3~6학년 — 전기와 자석 10 · 열과 연소 9는 2027-01-02 '과학 빠진 묶음 만들기'). 짜임과 목소리는 수학 차근차근과 같고, 첫 화면은 차시마다 그림 카드. 여러 학년 것이 섞여 있지만 소리 파일 때문에 모두 `grade6/science/`에 둠(hong_teacher3) — 옮기지 말 것. 주소 끝 `#s1`처럼 묶음이 열림.
+- **HTML 직접 고치지 말 것.** 원본 `_build/steps_soc/`(빌드·녹음·그림판 공통, 지도 대본)·`_build/steps_sci/`(과학 대본, 입체 그림 `img3d/`, 첫 화면 그림 `cover.py`), 차례와 규칙은 `_build/steps_sci/PLAN.md`. `python3 -B _build/steps_soc/build.py <묶음>`(`sky force light bio land matter solution elec heat map`), 말을 바꾸면 `voice.py`로 다시 녹음.
 - **도형만으로 그리지 말 것(선생님 '이미지 점검하고 구체화하기'):** 실제 모습에 가까운 입체 그림과 풍경으로. 생물과 우리 몸 맨 아래의 BodyParts3D 출처 줄은 이용 조건이라 지우지 말 것.
-- 차근차근 시리즈는 방 셋(`common/steps/math|science|social.html`, 2027-01-02 선생님 요청)이고 `index.html`은 과목을 고르는 첫 화면 — 묶음 카드는 `index.html`의 숨긴 카드에만 두고 세 방은 거기서 읽음(`_build/home/prog.py`의 `steps()`·`steproom()`·`ST`·`STK`·`STS`, 그림 `img/home/p-sky·force·light·bio·land·matter·solution·map.webp`). 들어가는 곳: 3~6학년 과학방, 4~6학년 사회방, 기초 학습, 차근차근 시리즈.
-- 말소리는 받아쓰기 프로그램으로만 견주었고 지도서와 새로 대조하지 못함. 아직 없는 묶음: 과학 '전기와 자석'·'열과 연소', 사회는 지도뿐.
+- 차근차근 시리즈는 방 셋(`common/steps/math|science|social.html`, 2027-01-02 선생님 요청)이고 `index.html`은 과목을 고르는 첫 화면 — 묶음 카드는 `index.html`의 숨긴 카드에만 두고 세 방은 거기서 읽음(`_build/home/prog.py`의 `steps()`·`steproom()`·`ST`·`STK`·`STS`, 그림 `img/home/p-sky·force·light·bio·land·matter·solution·elec·heat·map.webp`). 들어가는 곳: 3~6학년 과학방, 4~6학년 사회방, 기초 학습, 차근차근 시리즈.
+- 말소리는 받아쓰기 프로그램으로만 견주었고 지도서와 새로 대조하지 못함. 열과 연소의 '불을 끄는 방법' 차시는 이 자료에서 더한 것(아이는 불을 끄기보다 먼저 피하고 119에 알리는 것이 앞). 사회는 아직 지도뿐.
 
 ### 차근차근 시리즈 (`common/steps/index.html`, 2026-12-24)
 
