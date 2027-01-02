@@ -154,5 +154,6 @@ html:not(.hj-t) .hm-rm[data-g=tools]::after{content:"";position:absolute;left:va
 /* 좁은 컴퓨터 화면(1180~1779)에서는 그림이 왼쪽 끝까지 와서 학교 이름 단추가 지붕·나무에 닿으므로 그림을 덜 밀어 올림(1280×900에서 실제로 봄) */
 @media(min-width:1180px) and (max-width:1779px){.hm[data-s=a]{--ct:.004}.hm[data-s=c]{--ct:.056}.hm[data-s=d]{--ct:.044}.hm[data-s=f]{--ct:.034}}
 
-/* 온라인 배움터: 줄마다 한 줄에 들어가게 사이를 좁히고, 단추는 목록 바로 아래에(2027-01-02 선생님 '여기를 먼저 정리하자') */
-.hm .hm-g[data-g="online"] .hm-l p{gap:0 clamp(12px,.9vw,24px);font-size:clamp(17px,1.05vw,22px)}@media(min-width:641px){.hm .hm-g[data-g="online"] .hm-l{grid-template-columns:clamp(84px,5.6vw,130px) 1fr}}.hm .hm-g[data-g="online"] .hm-ls2{margin-bottom:clamp(18px,3vh,36px)}
+/* 온라인 배움터: 줄 이름 = 방(누르면 그 방), 오른쪽 = 그 방 안의 갈래. 단추는 목록 바로 아래(2027-01-02 선생님 '항목이 수준에 맞게') */
+.hm .hm-g[data-g="online"] .hm-ls2{margin-bottom:clamp(18px,3vh,36px)}.hm .hm-g[data-g="online"] .hm-l h3{font-size:clamp(17px,1.12vw,22px);font-weight:750}.hm .hm-g[data-g="online"] .hm-l h3 a{color:#1B2434;display:inline-block;padding:6px 0;white-space:nowrap}.hm .hm-l h3 a:hover{text-decoration:underline;text-underline-offset:4px}.hm .hm-g[data-g="online"] .hm-l p{gap:0 clamp(12px,.8vw,24px);font-size:clamp(17px,.96vw,21px)}
+@media(min-width:641px){.hm .hm-g[data-g="online"] .hm-l{grid-template-columns:clamp(112px,7vw,150px) 1fr}}
