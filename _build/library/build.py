@@ -5,6 +5,7 @@
 TOP = [
     ('games', '🎮', '3D 게임 모음', '83가지와 놀이 설명서, 1~6학년', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
     ('sci', '🧪', '과학 체험 모음', '45가지 · 탐구 실험관과 만들기 공방, 3~6학년', 'https://claude.ai/artifact/1Z3jNJwwUvGarqp77Bi4kB'),
+    ('steps', '🪜', '차근차근 시리즈', '수학, 과학, 사회 · 목소리와 그림, 1~6학년', '#steps'),
     ('weekend', '🚀', '주말 과학 교실 모음', '44가지 · 3D 체험, 수업 계획, 활동지, 준비 도구, 유아와 초등', 'https://claude.ai/artifact/Sba2mmNifDFyvRZ1mRTHfv'),
     ('lang', '✏️', '국어 한자 모음', '37가지 · 읽기, 쓰기, 받아쓰기, 속담, 한자, 타자, 1~6학년', 'https://claude.ai/artifact/9pQmSq1YkddvH3DHguhN3K'),
     ('math', '🧩', '수학 탐구 모음', '64가지 · 퍼즐, 교구, 사고력, 마술, 1~6학년', 'https://claude.ai/artifact/7YeyVdixo99yRiFVbXZK9M'),
@@ -17,12 +18,17 @@ TOP = [
     ('book', '📖', '교과 책 만들기', '178단원 · 배운 낱말로 만드는 작은 책', 'https://claude.ai/artifact/SQe6v1nDN5z6ibTMiMUaT5'),
     ('origami', '🦢', '종이접기 교실', '13가지 · 따라 접기, 안내서, 색종이 도안', 'https://claude.ai/artifact/LZ9fstLm2hMKeHsVW1MX1F'),
 ]
+# 방 안의 방 — TOP의 주소가 '#이름'이면 누를 때 이 목록이 열림(2027-01-02 선생님 요청: 차근차근 아래에 과목마다). 꼴은 TOP과 같음
+ROOM = {
+    'steps': ('차근차근 시리즈', [
+        ('steps-math', '', '차근차근 수학 모음', '189차시 · 분수, 곱셈, 나눗셈, 소수, 약분과 통분, 시각과 시간, 1~5학년', 'https://claude.ai/artifact/3JiowHyvJ8iPg3aaBBRpAX'),
+        ('steps-science', '', '차근차근 과학 모음', '77차시 · 하늘, 힘, 빛과 소리, 생물, 땅과 날씨, 물질, 용액, 3~6학년', 'https://claude.ai/artifact/MrrVAX26ihvkgBdJKoDtix'),
+        ('steps-social', '', '차근차근 사회 모음', '28차시 · 지도 읽기, 우리 국토, 세계 지도, 4~6학년', 'https://claude.ai/artifact/EHeTKQz7NsSxnPU9dDxxuJ'),
+    ]),
+}
 # 나머지 — 묶음마다 한 줄 목록 (아이콘, 이름, 설명, 주소)
 GROUPS = [
-    ('수학 설명과 전시', [
-        ('🍕', '차근차근 분수', '58차시 · 3-1, 3-2, 4-2', 'https://claude.ai/artifact/XLFz5RNQVgQWGksX96zZCv'),
-        ('✖️', '차근차근 곱셈', '30차시 · 2-1 ~ 4-1', 'https://claude.ai/artifact/KoMjMrFQLMDTaa6mMZi4Jo'),
-        ('➗', '차근차근 나눗셈', '18차시 · 3-1, 3-2, 4-1', 'https://claude.ai/artifact/7X2b8DSQ1eJuvMwwAztJXW'),
+    ('수학 전시', [
         ('🏛️', '수학 문화관 3D', '걸어 다니며 보는 전시관 16곳, 게임 12개', 'https://claude.ai/artifact/25FbQJsxryXbdz8gdWBR47'),
         ('🖼️', '수학 문화관 평면', '같은 전시관 · 3D가 느린 기기에서', 'https://claude.ai/artifact/FNdUc6z8D6LyXh7Z2znRBY'),
     ]),

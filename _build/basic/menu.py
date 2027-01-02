@@ -25,7 +25,7 @@ ROOMS = [
   ('bookroom', '영어 책방', '../project/bookroom/index.html', '책 21권, 3학년부터', {g: ('../project/bookroom/index.html', '책 21권, 여섯 수준') for g in (3, 4, 5, 6)})]),
  ('수학', 5, [('arith', '기초연산', 'arith/index.html', '125단계와 급수 시험', {g: (f'arith/g{g}.html', f'{g}학년 {CNT[g]}단계') for g in A}),
   ('tools', '수학 교구실', '../project/mathtools/index.html', '수 모형, 각도기, 시계', {g: ('../project/mathtools/index.html', '수 모형, 각도기, 시계') for g in A}),
-  ('steps', '차근차근 시리즈', 'steps/index.html', '수학 설명 여섯 묶음', {1: ('../grade4/math/time/index.html#1-2', '시각 읽기'), 2: ('steps/index.html', '곱셈, 시각과 시간'), 3: ('steps/index.html', '분수, 소수, 곱셈 등'), 4: ('steps/index.html', '분수, 소수, 곱셈 등'), 5: ('../grade5/math/reduce/index.html', '약분과 통분')})]),
+  ('steps', '차근차근 시리즈', 'steps/index.html', '수학, 과학, 사회 설명', {1: ('../grade4/math/time/index.html#1-2', '시각 읽기'), 2: ('steps/index.html', '곱셈, 시각과 시간'), 3: ('steps/index.html', '분수, 곱셈, 소리, 힘'), 4: ('steps/index.html', '소수, 지도, 물, 밤하늘'), 5: ('steps/index.html', '약분과 통분, 국토, 날씨'), 6: ('steps/science.html', '지구의 운동, 산과 염기')})]),
  ('만들고 찾아보기', 5, [('subjbook', '교과 책 만들기', 'subjbook/index.html', '접어 만드는 책', {g: (f'subjbook/index.html#{g}-ko', '접어 만드는 책') for g in A}),
   ('speller', '맞춤법 검사기', 'speller/index.html', '바깥 누리집으로', {g: ('speller/index.html', '바깥 누리집으로') for g in A}),
   ('dict', '국어사전', 'https://ko.dict.naver.com/', '네이버, 새 창', {g: ('https://ko.dict.naver.com/', '네이버, 새 창') for g in A})]),
