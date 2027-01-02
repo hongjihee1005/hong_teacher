@@ -5,6 +5,8 @@ from fractions import Fraction as Q
 from math import gcd
 from kit import *
 from map4 import END, GO2, GO3, first
+_jo = jo
+def jo(w, a, b): return w + b if a == '으로' and str(w)[-1] in '178' else _jo(w, a, b)   # 일·칠·팔은 ㄹ받침이라 '로'
 lcm = lambda a, b: a * b // gcd(a, b)
 def sp(s):
     m = re.fullmatch(r'(?:(\d+)_)?(\d+)/(\d+)', s)
@@ -95,7 +97,7 @@ def AQ(a, op, b, n=None, ask=None, sec=18, left=None, pre=None, go=0, unit='', w
     l = [S(SAY(t), k) for t, k in l]; return sc(3, c, ask, sec, *l, num=n, **({'w': w or [.36, .64]} if left else {}))
 UNR = {'L': '리터', 'm': '미터', 'kg': '킬로그램', 'km': '킬로미터', 'm²': '제곱미터', '배': '배', 'cm': '센티미터'}
 def AN(ans, unit, n):
-    t = rd(ans) + (f' {UNR.get(unit, unit)}' if unit else ''); return jo(t, '입니다', '입니다') + '.' if n is not None else jo(t, '이에요', '예요') + '.'
+    t = rd(ans) + (UNR.get(unit, unit) if unit else ''); return jo(t, '입니다', '입니다') + '.' if n is not None else jo(t, '이에요', '예요') + '.'
 def SAY(t): return re.sub(r'(이에요|예요)\.', '입니다.', t).replace('바꾸어요.', '바꿉니다.').replace('곱해요.', '곱합니다.').replace('빼요.', '뺍니다.').replace('같아요.', '같습니다.').replace('돼요.', '됩니다.').replace('나누어요.', '나눕니다.').replace('해요.', '합니다.')
 img = lambda n, **o: dict(t='img', n=n, **o)
 ub = lambda *r, **o: dict(t='ub', rows=list(r), **o)
