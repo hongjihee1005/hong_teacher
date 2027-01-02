@@ -1,7 +1,7 @@
-"""과학 체험 모음·수학 탐구 모음·음악 모음·두뇌 놀이 모음·국어 한자 모음·수학 연습 모음·생각 세계시민 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
+"""과학 체험 모음·수학 탐구 모음·음악 모음·두뇌 놀이 모음·국어 한자 모음·수학 연습 모음·생각 세계시민 모음·차근차근 과학 사회 모음 아티팩트 만들기(2026-12-26 선생님 요청, 개인 자료방 카드).
 원본은 고치지 않고 사이트의 쪽을 그대로 복사하며 <head>에 shim만 넣음. 목록 글은 각 메뉴에서 저절로 읽음. 결과는 저장소에 두지 않음.
 화면 틀과 shim은 3D 게임 모음(../games3d/)을 같이 씀. 새 자료가 생기면 cover/<이름>.webp(480x300 표지, node shots.js)도 더할 것.
-사용: python3 -B _build/library/bundle/build.py sci|math|music|play|lang|drill|think <폴더>   → 바뀐 파일만 아티팩트에 올림"""
+사용: python3 -B _build/library/bundle/build.py sci|math|music|play|lang|drill|think|steps <폴더>   → 바뀐 파일만 아티팩트에 올림"""
 import ast, base64, html, json, re, shutil, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; ROOT = H.parents[2]; G3 = H.parent / 'games3d'
@@ -32,6 +32,10 @@ SITE['drill'] = dict(t='수학 연습 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#F
 SITE['think'] = dict(t='생각 세계시민 모음', gr=[0, 1, 2, 3, 4, 5, 6], top='#BFE8D6,#0F3B30', hot='#0F6B52,#7FE0BE', ph='이름이나 책 제목 찾기',
     m='초등 생각하는 수업과 세계시민교육, 독서 자료 @N@가지를 모은 화면. 사고전략 23가지와 탐구 5단계, 교과별 사고전략, 세계시민교육 20주제, 주제마다 함께 읽을 책 목록, 학년별과 교과별 추천도서가 있다. 학년과 갈래를 고르거나 이름과 책 제목을 찾아 누르면 바로 열린다. 사고 루틴, 세계시민, 추천도서 모음.',
     f="쓴 글과 읽은 책 표시는 이 기기의 브라우저에만 남아요. 활동지와 독서 기록표 인쇄는 위쪽 '사이트에서 열기'에서 할 수 있어요. 사고전략은 하버드 Project Zero의 사고 루틴을 바탕으로 새로 쓴 안내예요.")
+
+SITE['steps'] = dict(t='차근차근 과학 사회 모음', gr=[0, 3, 4, 5, 6], top='#CFE6FF,#173553', hot='#1B5FA8,#93C5FF', ph='주제나 배울 내용 찾기',
+    m='초등 3~6학년 과학과 사회를 말과 그림으로 차근차근 설명하는 수업 화면. 달과 계절, 힘과 속력, 소리와 빛, 한살이와 우리 몸, 땅과 날씨, 물질과 용액, 지도까지 105차시가 @N@묶음으로 있고, 차시마다 알아보기, 함께 해요, 혼자 해요 차례로 목소리와 함께 나아간다.',
+    f="소리를 켜고 배움을 누르면 시작해요. 우리 몸 그림: BodyParts3D, © 라이프사이언스 통합데이터베이스센터, CC BY-SA 2.1 일본. 지구와 달 사진: NASA.")
 
 def cards(d, skip=()):
     s = (ROOT / d / 'index.html').read_text('utf-8'); R = {}
@@ -154,6 +158,13 @@ def think():
         else: add('reading-' + i, t[0] + ' 추천도서', '추천도서', d.rstrip(' …'), f'project/reading/{i}.html', w=n.split(' · ')[0], **(dict(zip('az', span(t[0]))) if i[0] == 'g' else {}))
     return L
 
+def steps():
+    sys.path.insert(0, str(ROOT / '_build/home')); import prog; L = []
+    for d, im, _, Q, N in prog.STK + prog.STS:
+        k = Path(d).name; n = [x.rsplit('-', 1)[0] for x in json.loads((ROOT / d / 'scenes.json').read_text('utf-8'))]; t = re.search('<title>([^·<]+)', (ROOT / d / 'index.html').read_text('utf-8'))[1].strip()
+        for q, w in Q.items(): g, nm = N[q].split('학년 ', 1); L.append(dict(i=f'step-{k}-{q}', n=nm, k=t.replace('차근차근 ', ''), s=t, a=int(g), z=int(g), w=f'{n.count(q)}차시', d=w, p=f'{d}/index.html#{q}'))
+    return L
+
 def main(kind, out):
     out = Path(out); c = SITE[kind]; L = globals()[kind](); assert not out.exists() or (out / 'cover.js').exists() or not any(out.iterdir()), '다른 폴더'
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); CV = {}
@@ -183,9 +194,17 @@ def main(kind, out):
             s = s.replace(a, "'<img src=\"' + WIMG[i] + '\"").replace('</head>', f'<script src="{x}-img.js"></script></head>', 1); o.write_text(s, 'utf-8')
             F = sorted((ROOT / 'common/words/img').glob(x[0] + '[0-9]*.webp')); assert len(F) == 150, (x, len(F))
             (out / f'common/words/{x}-img.js').write_text('window.WIMG=' + json.dumps(['data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode() for f in F], indent=0), 'utf-8')
+    if kind == 'steps':   # 그림이 530장이라 묶음마다 pic.js 하나로 모으고, 화면이 부르는 주소를 그때그때 blob 주소로 바꿈
+        for d in {str(Path(g['p'].split('#')[0]).parent) for g in L}:
+            shutil.copytree(ROOT / d / 'sprites', out / d / 'sprites'); shutil.copy(ROOT / d / 'scenes.json', out / d)
+            I = {str(f.relative_to(ROOT / d)): base64.b64encode(f.read_bytes()).decode() for f in sorted((ROOT / d / 'img').rglob('*')) if f.is_file()}
+            (out / d / 'pic.js').write_text('window.PIC=' + json.dumps(I, indent=0), 'utf-8')
+            o = out / d / 'index.html'; h = o.read_text('utf-8'); a = re.search('<head[^>]*>', h).end()
+            h = h[:a] + '<script src="pic.js"></script><script>' + (H / 'steps_pic.js').read_text('utf-8') + '</script>' + re.sub(r'(<img[^>]*? src=")(img/[\w./-]+)"', lambda m: f'{m[1]}data:image/png;base64,{I[m[2]]}"', h[a:]); o.write_text(h, 'utf-8')
     if kind == 'music':
         for x in ('piano', 'orch'): shutil.copytree(ROOT / 'common/lib' / x, out / 'common/lib' / x, ignore=shutil.ignore_patterns('*.txt'))
-    (out / 'common/lib').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib'); shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')
+    if kind != 'steps': (out / 'common/lib').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'common/lib/three.min.js', out / 'common/lib')
+    shutil.copy(ROOT / '_build/logo/logo96.webp', out / 'logo.webp')
     s = (G3 / 'page.html').read_text('utf-8')
     def rp(a, b, n=1):
         nonlocal s; assert s.count(a) == n, (a, s.count(a)); s = s.replace(a, b)

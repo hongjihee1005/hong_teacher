@@ -5,6 +5,7 @@
 TOP = [
     ('games', '🎮', '3D 게임 모음', '83가지와 놀이 설명서, 1~6학년', 'https://claude.ai/artifact/W8yJCpzUn9H8pKkLQbeWUJ'),
     ('sci', '🧪', '과학 체험 모음', '45가지 · 탐구 실험관과 만들기 공방, 3~6학년', 'https://claude.ai/artifact/1Z3jNJwwUvGarqp77Bi4kB'),
+    ('steps', '🪜', '차근차근 과학 사회 모음', '105차시 · 과학 일곱 가지와 지도, 3~6학년', 'https://claude.ai/artifact/MrrVAX26ihvkgBdJKoDtix'),
     ('weekend', '🚀', '주말 과학 교실 모음', '44가지 · 3D 체험, 수업 계획, 활동지, 준비 도구, 유아와 초등', 'https://claude.ai/artifact/Sba2mmNifDFyvRZ1mRTHfv'),
     ('lang', '✏️', '국어 한자 모음', '37가지 · 읽기, 쓰기, 받아쓰기, 속담, 한자, 타자, 1~6학년', 'https://claude.ai/artifact/9pQmSq1YkddvH3DHguhN3K'),
     ('math', '🧩', '수학 탐구 모음', '64가지 · 퍼즐, 교구, 사고력, 마술, 1~6학년', 'https://claude.ai/artifact/7YeyVdixo99yRiFVbXZK9M'),
