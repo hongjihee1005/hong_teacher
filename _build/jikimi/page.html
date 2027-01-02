@@ -122,20 +122,32 @@ header,body:has(#num.on) header{left:auto;right:38px;top:10px;transform:none}
 .big .old{opacity:.75}.stl .c8::before{background:#2b8a4b}#nb #call:disabled{opacity:1;background:#ffffff2b;color:#ffffffe0;box-shadow:none}#rng h2{display:flex;align-items:center}#no{margin-left:auto;height:44px;font-size:17px;font-weight:700;letter-spacing:0;color:#ffffffd8}#pv .x{opacity:.28;text-decoration:line-through}#pv button{border-radius:0}
 #eb{display:none}#meet.ed #eb{display:flex;gap:8px;order:11;padding:8px 12px 4px}#eb .b{flex:1;height:54px;font-size:19px}#eb #end{flex:0 0 112px}#ann .ms small{color:#ffd9c2;font-weight:900}nav .tm{color:#ffd9c2;font-variant-numeric:tabular-nums}#lanes.mo{mask:linear-gradient(#000 calc(100% - 34px),#0003)}
 @media(orientation:landscape) and (max-height:370px){.lane .go{min-height:33px;font-size:21px}#pop{height:34px}}
+/* 설정: 어느 화면에서나 오른쪽 위 */
+#cog{position:fixed;top:0;right:max(6px,calc(50vw - 274px));height:46px;padding:0 14px;z-index:4;font-size:17px;font-weight:900;color:#10294a}body[data-s=say] #cog{color:var(--tc,#10294a)}
+body:has(:is(#rng,#own,#plist):not([hidden])) #cog{visibility:hidden}body:has(#num.on) header{right:max(74px,calc(50vw - 206px))!important}
+#blow p{right:auto;left:20px;top:31px;height:auto;line-height:1.5;font-size:16px}
+#rng{position:fixed;left:0;right:0;margin:auto;max-width:560px;z-index:8}body:has(#rng:not([hidden])) main{visibility:hidden}
+#rng h3{font-size:17px;color:#fff;font-weight:700}#cls3{font-size:26px!important;font-weight:900!important;letter-spacing:-.05em;margin-top:12px!important}#cls3 span{color:#ffc59f}
+#vset{display:flex;flex-wrap:wrap;gap:4px 18px}#vset button{height:48px;font-size:25px;font-weight:900;letter-spacing:-.05em;color:#ffffffa8;position:relative}#vset .on{color:#fff}#vset .on::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:3px;border-radius:2px;background:#ff8a52}#vset p{flex:1 0 100%}
+#rng #ok{position:sticky;bottom:0;box-shadow:0 0 0 12px #123a1d,0 24px 0 12px #123a1d}
+@media(min-width:1000px){#cog{right:70px;top:1px;color:#10294a!important}body:has(#rng:not([hidden])) main{visibility:visible}#rng{top:48px;bottom:0;box-shadow:0 0 0 100vmax #0007}}
+@media(orientation:landscape) and (max-height:540px) and (max-width:999px){#cog{right:0;width:104px;color:#fff!important;text-align:left;padding-left:16px}header,body:has(#num.on) header{left:auto;right:116px!important;top:9px;bottom:auto}}
 </style></head><body>
 <header><img alt="초등교사 홍지희" src="{LOGO}"><h1>교실 밖 선생님 지킴이</h1><small>견본</small></header>
 <main>
-<section class="tr on" id="say" aria-label="말하기"><div class="bg"></div><div class="seg" id="plc"></div><div class="seg v" id="vo"></div><div id="plist" hidden></div><div class="sp" id="sps"></div><div id="lanes"></div>
+<section class="tr on" id="say" aria-label="말하기"><div class="bg"></div><div class="seg" id="plc"></div><div id="plist" hidden></div><div class="sp" id="sps"></div><div id="lanes"></div>
 <div id="line" hidden><div id="trk"></div><div id="sen"></div><div id="opt"></div></div>
 <form id="own"><input type="text" id="txt" maxlength="40" placeholder="하고 싶은 말 쓰기" aria-label="하고 싶은 말"><button class="b" type="submit">말하기</button><button class="b q" type="button" id="add">여기에 넣기</button><button type="button" id="cls">닫기</button></form></section>
 <section class="ye" id="wh" aria-label="호루라기"><div class="bg"></div><div class="seg" id="kind"></div><button id="blow" aria-label="누르고 있는 동안 불기"></button><div id="lvl" role="group" aria-label="호루라기 소리 단계"></div><div id="pats"></div><p class="warn">아이들 귀 가까이에서는 불지 마세요.</p></section>
 <section class="gr" id="num" aria-label="번호 확인"><div class="bg"></div><div class="big" id="big" aria-live="polite"></div><div id="vest"></div>
 <div id="mk" hidden></div><div id="nb"><div class="row"><button class="b" id="call">없는 번호 부르기</button><button class="b q" id="again">다시 세기</button></div>
 <div class="row" ><button class="b q" id="set">우리 반</button><button class="b q" id="abs">상태 표시</button></div></div>
-<div id="rng" hidden><h2>우리 반 <span id="sum" aria-live="polite"></span><button id="no">그만두기</button></h2><div id="pv"></div><p>빠진 번호는 위에서 누르세요.</p><div id="cnts"></div><h3>번호 순서</h3><div id="ord"></div><div id="own2"></div><button class="b" id="ok">다 됐어요</button></div></section>
+</section>
 <section class="sk" id="meet" aria-label="모이는 시간"><div class="bg"></div><div id="mt">모이는 시간</div><div class="sp"></div><div id="clk"></div><div class="left"><strong id="lt"></strong><span id="ls"></span></div>
 <h3 class="ask" style="order:2">어디에서 모일까요?</h3><div id="loc"><button id="here" aria-pressed="false">여기서</button><form id="at"><input type="text" id="where" maxlength="14" placeholder="장소 쓰기" aria-label="모이는 곳" enterkeyhint="done"><span id="sxt"></span></form><button id="tellp">말하기</button></div><div id="sfx"></div><div id="rec"></div><div class="seg" id="mins"></div><div id="ann"></div><div id="rb"><button class="b" id="again2">다시 알리기</button><button class="b q" id="stop">바꾸기</button></div><div id="eb"><button class="b" id="back"></button><button class="b q" id="end">그만하기</button></div><p class="warn">화면을 켜 두어야 알려 줘요.</p></section>
 </main>
+<button id="cog">설정</button>
+<div id="rng" hidden><h2>설정<button id="no">그만두기</button></h2><h3>목소리</h3><div id="vset" role="group" aria-label="목소리"></div><h3 id="cls3">우리 반 <span id="sum" aria-live="polite"></span></h3><div id="pv"></div><p>빠진 번호는 위에서 누르세요.</p><div id="cnts"></div><h3>번호 순서</h3><div id="ord"></div><div id="own2"></div><button class="b" id="ok">다 됐어요</button></div>
 <nav id="nav"><button data-s="say" class="on"><img src="img/mega.webp" alt="">말하기</button><button data-s="wh"><img src="img/w0.webp" alt="">호루라기</button><button data-s="num"><img src="img/vest.webp" alt="">번호 확인</button><button data-s="meet"><img src="img/clock.webp" alt="">모이는 시간</button></nav>
 <div id="cap" role="status" hidden><p></p></div><button id="wake" hidden></button><div id="msg" role="status" hidden></div>
 <script id="aud" type="application/json">{AUD}</script>
@@ -151,7 +163,7 @@ const day=()=>{const t=new Date().toDateString();if(S.sd==t)return 0;S.sd=t;S.st
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let mt;const msg=(t,ac=[])=>{const m=$('msg');m.textContent='';const p=document.createElement('p');p.textContent=t;m.append(p);ac.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{m.hidden=true;f()};m.append(b)});m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,ac.length?8000:4200)};
 /* 폰의 '뒤로'는 열린 창만 닫음 */
-const LAY=['rng','plist','own'],open=i=>{$(i).hidden=false;try{history.pushState({j:1},'')}catch(e){}},shut=()=>{LAY.forEach(i=>$(i).hidden=true);$('vo').classList.remove('op')},close=i=>{$(i).hidden=true;try{if(history.state&&history.state.j)history.back()}catch(e){}};
+const LAY=['rng','plist','own'],open=i=>{$(i).hidden=false;try{history.pushState({j:1},'')}catch(e){}},shut=()=>{LAY.forEach(i=>$(i).hidden=true);},close=i=>{$(i).hidden=true;try{if(history.state&&history.state.j)history.back()}catch(e){}};
 addEventListener('popstate',shut);
 /* 소리 */
 let ac,out,buf={};
@@ -182,7 +194,7 @@ const lanes=()=>{const L=S.p==LS;$('line').hidden=!L;$('lanes').hidden=$('sps').
 /* 고르기 그림: 물건이 보이게 올리는 정도(칸 높이의 %) */
 const PY={'운동장':44,'체육관':44,'강당':16,'놀이터':26,'급식실':30,'복도와 계단':12,'텃밭과 숲':36,'체험학습':30,'횡단보도':6,'버스 안':30,'박물관과 미술관':30,'생존수영':44,'운동회':28,'수련회':36,'대피 훈련':4};
 const SN={'줄 서기':['lineB','#174a24',462],'운동장':['run','#174a24',428],'체육관':['gym','#0b444c',412],'강당':['hall','#3a0c18',440,1],'놀이터':['play','#23285f',385],'급식실':['meal','#083f34',420],'복도와 계단':['steps','#1a2b3b',466],'텃밭과 숲':['wood','#243f1e',424],'체험학습':['trip','#174a24',458],'횡단보도':['cross','#1c232c',460],'버스 안':['coach','#14244a',436],'박물관과 미술관':['muse','#3a1d14',424],'생존수영':['water','#05406a',458],'운동회':['sport','#6a2115',430],'수련회':['camp','#0d2b20',424,1],'대피 훈련':['drill','#14332b',442],wh:['court','#0b444c',440],num:['line','#174a24',190],meet:['square','#4a2018',426]};
-const scene=(id,k)=>{const[f,c,,n]=SN[k],e=$(id),g=e.querySelector('.bg');if(g.dataset.k!=f){g.dataset.k=f;g.innerHTML=`<img src="bg/${f}.webp" alt="">`;e.style.setProperty('--c',c);e.style.setProperty('--sky',n?'#00000080':k==LS||k=='meet'||k=='wh'?'#d5edfb70':'#d5edfb9c');e.style.setProperty('--top',n?'#fff':'#10294a')}};
+const scene=(id,k)=>{const[f,c,,n]=SN[k],e=$(id),g=e.querySelector('.bg');if(g.dataset.k!=f){g.dataset.k=f;g.innerHTML=`<img src="bg/${f}.webp" alt="">`;e.style.setProperty('--c',c);e.style.setProperty('--sky',n?'#00000080':k==LS||k=='meet'||k=='wh'?'#d5edfb70':'#d5edfb9c');e.style.setProperty('--top',n?'#fff':'#10294a');if(id=='say')document.body.style.setProperty('--tc',n?'#fff':'#10294a')}};
 /* 글자가 물건을 가리면 장면을 위로 올림 */
 const lift=(id,k,el)=>{const e=$(id);if(!e.offsetParent||!el)return;const a=e.getBoundingClientRect(),ls=matchMedia('(orientation:landscape) and (max-height:540px) and (max-width:999px)').matches,y=ls?a.height:el.getBoundingClientRect().top-a.top,z=(ls?parseFloat(getComputedStyle(e).paddingLeft):a.width)/390;const o=(SN[k][2]+(ls&&id=="meet"?70:0))*z,g=y-8-o;e.style.setProperty('--sh',Math.round(Math.max((ls?-260:-175)*z,Math.min(0,g)))+'px');e.style.setProperty('--zo',g>0?Math.min(id=='meet'?1:1.2,(y-10)/o).toFixed(3):1)};
 const hue=()=>{scene('say',S.p);scene('wh','wh');scene('num','num');scene('meet','meet');requestAnimationFrame(seat)};
@@ -208,13 +220,11 @@ $('opt').onclick=e=>{const k=e.target.dataset.o;if(!k||rec)return;quiet();if(k==
 $('sen').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id=='srec'?record(sent()):play(sent(),b.parentNode)};
 $('trk').onclick=()=>play(sent(),$('sen').firstChild);
 const trkRO=new ResizeObserver(()=>requestAnimationFrame(seat));trkRO.observe($('say'));
-const head=()=>{hue();const L=S.p==LS;if(!L)S.lp=S.p;const nm=S.lp||'운동장';$('plc').innerHTML=`<div class="tb"><button data-k="${LS}" class="${L?'on':''}" aria-pressed="${L}">${LS}</button><button id="say1" class="${L?'':'on'}" aria-pressed="${!L}">장소별 말</button><button id="vb" aria-label="목소리 바꾸기">${{a:'밝은 목소리',b:'차분한 목소리',me:'내 목소리'}[S.v]}</button></div>`+(L?'':`<div class="hero"><div><h2>${nm}</h2><button id="pop">다른 장소 고르기</button></div></div>`);
- $('plist').innerHTML='<p>지금 어디인가요?<button data-k="">닫기</button></p><div>'+Object.keys(PY).map(p=>`<button data-k="${p}" class="${p==S.p?'on':''}" aria-label="${p}"><img src="bg/${SN[p][0]}.webp" alt="" loading="lazy" style="--y:-${PY[p]}%">${p.replace(/(와|과) /,'$1<br>')}</button>`).join('')+'</div>';
- seg('vo',[['a','밝은 목소리'],['b','차분한 목소리'],['me','내 목소리']],S.v)};
+const head=()=>{hue();const L=S.p==LS;if(!L)S.lp=S.p;const nm=S.lp||'운동장';$('plc').innerHTML=`<div class="tb"><button data-k="${LS}" class="${L?'on':''}" aria-pressed="${L}">${LS}</button><button id="say1" class="${L?'':'on'}" aria-pressed="${!L}">장소별 말</button></div>`+(L?'':`<div class="hero"><div><h2>${nm}</h2><button id="pop">다른 장소 고르기</button></div></div>`);
+ $('plist').innerHTML='<p>지금 어디인가요?<button data-k="">닫기</button></p><div>'+Object.keys(PY).map(p=>`<button data-k="${p}" class="${p==S.p?'on':''}" aria-label="${p}"><img src="bg/${SN[p][0]}.webp" alt="" loading="lazy" style="--y:-${PY[p]}%">${p.replace(/(와|과) /,'$1<br>')}</button>`).join('')+'</div>';};
 const place=k=>{quiet();S.p=k;close('plist');save();head();lanes();$('lanes').scrollTop=0};
-$('plc').onclick=e=>{const b=e.target.closest('button');if(!b||rec)return;if(b.id=='vb')return $('vo').classList.toggle('op');$('vo').classList.remove('op');if(b.id=='pop'){open('plist');$('plist').scrollTop=0}else place(b.id?S.lp||'운동장':LS)};
+$('plc').onclick=e=>{const b=e.target.closest('button');if(!b||rec)return;if(b.id=='pop'){open('plist');$('plist').scrollTop=0}else place(b.id?S.lp||'운동장':LS)};
 $('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k?place(b.dataset.k):close('plist')};
-$('vo').onclick=e=>{const k=e.target.dataset.k;if(k&&!rec){quiet();S.v=k;save();head();lanes();$('vo').classList.remove('op');if(k=='me')msg('오른쪽 녹음을 눌러 담으세요. 녹음이 없는 말은 밝은 목소리로 나와요.')}};
 const runBar=(el,d)=>{const r=el.querySelector('.run');r.style.transition='none';r.style.transform='scaleX(0)';r.offsetWidth;r.style.transition=`transform ${d}s linear`;r.style.transform='scaleX(1)';const my=tok;setTimeout(()=>{if(my==tok){r.style.transition='transform .25s';r.style.transform='scaleX(0)'}},d*1000+150)};
 $('lanes').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const L=list(),d=b.dataset;if(d.n){open('own');$('txt').focus();return}
  if(d.r!=null)return record(L[d.r][0]);
@@ -280,6 +290,8 @@ $('again').onclick=recount;
 /* 우리 반: 남녀 인원 + 번호 순서(남 먼저·여 먼저·여 31번부터·섞어서·직접) */
 let d=null;const okR=([f,t])=>f>=1&&t<=99&&f<=t,rgOf=()=>{const[m,f]=d.cc,a=(x,n,g)=>n?[[x,x+n-1,g]]:[],f0=m>30?51:31;return d.cm=='mf'?[...a(1,m,'남'),...a(m+1,f,'여')]:d.cm=='fm'?[...a(1,f,'여'),...a(f+1,m,'남')]:d.cm=='31'?[...a(1,m,'남'),...a(f0,f,'여')]:d.cm=='mix'?a(1,m+f,''):d.rg};
 const txR=a=>a.map(([f,t,g])=>`${g?g+' ':''}${f==t?f:f+'~'+t}`).join(', ');
+const VO=[['a','밝은'],['b','차분한'],['me','내 목소리']],drawV=()=>{$('vset').innerHTML=VO.map(([k,n])=>`<button data-v="${k}" class="${k==d.v?'on':''}" aria-pressed="${k==d.v}">${n}</button>`).join('')+(d.v=='me'?'<p>말하기에서 문장 옆 녹음을 누르세요. 녹음이 없는 말은 밝은 목소리로 나와요.</p>':'')};
+$('vset').onclick=e=>{const v=e.target.dataset.v;if(!v)return;d.v=v;drawV();v=='me'?quiet():say(['선생님을 보세요'],v)};
 const setup=()=>{const own=d.cm=='own',R=rgOf(),bad=R.some(x=>!okR(x));let n=d.cc[0]+d.cc[1];if(own&&!bad){const a=new Set;R.forEach(([f,t])=>{for(let i=f;i<=t;i++)a.add(i)});n=a.size}const n0=n;if(!bad){const a=new Set;R.forEach(([f,t])=>{for(let i=f;i<=t;i++)a.add(i)});n=[...a].filter(x=>!d.rm.includes(x)).length}
  $('sum').textContent=bad?'':n+'명';{const m=new Map;if(!bad)R.forEach(([f,t,g])=>{for(let i=f;i<=t;i++)m.set(i,g)});if(d.cm=='mix'&&d.gl.length)m.forEach((g,i)=>m.set(i,d.gl.includes(i)?'여':'남'));const a=[...m].sort((x,y)=>x[0]-y[0]);$('pv').style.setProperty('--pw',(a.length>54?24:a.length>36?28:a.length>27?32:35)+'px');$('pv').innerHTML=a.map(([i,g])=>`<button data-z="${i}" aria-pressed="${!d.rm.includes(i)}" aria-label="${i}번${d.rm.includes(i)?' 빠짐':''}" class="${g=='남'?'b0':g=='여'?'b1':'b2'} ${d.rm.includes(i)?'x':''}">${i}</button>`).join('')}$('ok').disabled=bad||!n;
  $('cnts').innerHTML=own?'':['남학생','여학생'].map((t,i)=>`<div><span>${t}</span><button data-c="${i}" data-v="-1" aria-label="${t} 한 명 줄이기">−</button><b>${d.cc[i]}</b><button data-c="${i}" data-v="1" aria-label="${t} 한 명 늘리기">+</button></div>`).join('');
@@ -287,13 +299,13 @@ const setup=()=>{const own=d.cm=='own',R=rgOf(),bad=R.some(x=>!okR(x));let n=d.c
  if(cm=='mix'){const g=d.gl.filter(x=>x<=n0);$('own2').innerHTML=`<p>여학생 번호를 누르세요 (${d.cc[1]}명 가운데 ${g.length}명)</p><div id="gg">${Array.from({length:n0},(_,i)=>`<button data-g="${i+1}" class="${g.includes(i+1)?'f':''}" aria-pressed="${g.includes(i+1)}">${i+1}</button>`).join('')}</div>`}
  else if(!own)$('own2').innerHTML=''};
 const rowsR=()=>{$('own2').innerHTML=d.rg.map(([f,t,g],i)=>`<div class="rg"><button class="sx" data-s="${i}">${g||'구분 없음'}</button><input type="number" inputmode="numeric" data-i="${i}" data-j="0" value="${f||''}" aria-label="첫 번호">부터<input type="number" inputmode="numeric" data-i="${i}" data-j="1" value="${t||''}" aria-label="끝 번호">까지${d.rg.length>1?`<button class="rm" data-x="${i}">빼기</button>`:''}</div>`).join('')+(d.rg.length<6?'<button class="b q" id="more">묶음 더하기</button>':'')};
-$('set').onclick=()=>{d={cm:S.cm,cc:[...S.cc],gl:[...S.gl],rg:S.rg.map(x=>[...x]),rm:[...S.rm]};sure=0;open('rng');$('rng').scrollTop=0;setup();if(d.cm=='own')rowsR()};
-let sure=0;$('no').onclick=()=>close('rng');$('pv').onclick=e=>{const n=+e.target.dataset.z;if(!n)return;const i=d.rm.indexOf(n);i<0?d.rm.push(n):d.rm.splice(i,1);setup()};
+let viaC=0;const openSet=c=>{viaC=c;if(rec)return;quiet();uncap();$('msg').hidden=true;d={v:S.v,cm:S.cm,cc:[...S.cc],gl:[...S.gl],rg:S.rg.map(x=>[...x]),rm:[...S.rm]};sure=0;open('rng');drawV();setup();if(d.cm=='own')rowsR();$('rng').scrollTop=c?$('cls3').offsetTop-70:0};$('set').onclick=()=>openSet(1);$('cog').onclick=()=>openSet(0);
+let sure=0;$('no').onclick=()=>{quiet();close('rng')};$('pv').onclick=e=>{const n=+e.target.dataset.z;if(!n)return;const i=d.rm.indexOf(n);i<0?d.rm.push(n):d.rm.splice(i,1);setup()};
 $('cnts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.c,v=d.cc[i]+ +b.dataset.v;if(v<0||v>40)return;d.cc[i]=v;setup()};
 $('ord').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k=='own'&&d.cm!='own')d.rg=rgOf().map(x=>[...x]);d.cm=b.dataset.k;setup();if(d.cm=='own')rowsR();b.isConnected||$('own2').scrollIntoView({block:'nearest'})};
 $('own2').oninput=e=>{const q=e.target.dataset;d.rg[q.i][q.j]=Math.floor(+e.target.value)||0;setup()};
 $('own2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;if(q.g){const n=+q.g,i=d.gl.indexOf(n);i<0?d.gl.push(n):d.gl.splice(i,1);setup()}else if(q.s){const G=['','남','여'],x=d.rg[q.s];x[2]=G[(G.indexOf(x[2]||'')+1)%3];rowsR()}else if(q.x){d.rg.splice(q.x,1);setup();rowsR()}else if(b.id=='more'){const l=Math.max(...d.rg.map(x=>x[1]));d.rg.push([Math.min(99,l+1),Math.min(99,l+1),'']);setup();rowsR()}};
-$('ok').onclick=()=>{const R=rgOf(),g=d.gl.filter(x=>x<=d.cc[0]+d.cc[1]).length;if(d.cm=='mix'&&g&&g!=d.cc[1]&&!sure){sure=1;return msg(`여학생은 ${d.cc[1]}명인데 ${g}명을 골랐어요. 이대로 하려면 한 번 더 누르세요.`)}Object.assign(S,{cm:d.cm,cc:d.cc,gl:d.gl,rg:R,rm:d.rm,cs:1});const a=nums();S.inn=S.inn.filter(n=>a.includes(n));Object.keys(S.st).forEach(n=>{if(!a.includes(+n))delete S.st[n]});save();close('rng');drawN();if(S.p==LS)maker()};
+const key=()=>JSON.stringify([S.cm,S.cc,S.gl,S.rg,S.rm]);$('ok').onclick=()=>{const R=rgOf(),cm0=viaC?'':JSON.stringify([d.cm,d.cc,d.gl,R,d.rm]),g=d.gl.filter(x=>x<=d.cc[0]+d.cc[1]).length;if(d.cm=='mix'&&g&&g!=d.cc[1]&&!sure){sure=1;return msg(`여학생은 ${d.cc[1]}명인데 ${g}명을 골랐어요. 이대로 하려면 한 번 더 누르세요.`)}Object.assign(S,{cm:d.cm,cc:d.cc,gl:d.gl,rg:R,rm:d.rm,cs:cm0==key()&&!S.cs?0:1,v:d.v});const a=nums();S.inn=S.inn.filter(n=>a.includes(n));Object.keys(S.st).forEach(n=>{if(!a.includes(+n))delete S.st[n]});save();close('rng');drawN();head();lanes()};
 /* n번의 남녀 */
 const sex=n=>{if(S.cm=='mix')return S.gl.length?(S.gl.includes(n)?'여':'남'):'';const x=S.rg.find(([f,t])=>n>=f&&n<=t);return x&&x[2]||''};
 const bySex=a=>{const m=a.filter(n=>sex(n)=='남').length,f=a.filter(n=>sex(n)=='여').length;return m+f==a.length&&a.length&&(nums().some(n=>sex(n)=='남')&&nums().some(n=>sex(n)=='여'))?[m&&`남 ${m}명`,f&&`여 ${f}명`].filter(Boolean).join(', '):''};
@@ -346,7 +358,7 @@ let tn=0;const tick=()=>{if(S.end&&!hold){const l=(S.end-Date.now())/1000;
 const seen=()=>{if(document.hidden)return;if(S.end){awake(true);if(ac&&ac.state!='running')ac.resume().catch(()=>{})}if(day())drawN();tick();if(S.at)drawN()};
 setInterval(tick,1000);document.addEventListener('visibilitychange',seen);addEventListener('pageshow',seen);
 /* 화면 바꾸기 */
-const go=s=>{if(rec)rec.stop();quiet();uncap();$('msg').hidden=true;$('vo').classList.remove('op');if(mk){mk='';drawN()}if(s=='num'&&S.at)drawN();S.s=s;save();document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==s));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s==s));hue()};
+const go=s=>{if(rec)rec.stop();quiet();uncap();$('msg').hidden=true;if(mk){mk='';drawN()}if(s=='num'&&S.at)drawN();S.s=s;save();document.body.dataset.s=s;document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==s));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s==s));hue()};
 $('nav').onclick=e=>{const s=e.target.closest('[data-s]');if(s)go(s.dataset.s)};
 raw(S.v=='b'?'b':'a').catch(()=>{});addEventListener('pointerdown',()=>load(S.v=='b'?'b':'a').catch(()=>{}),{once:true});
 ['dn','do','cn','co','vo','vw','vg','vb','vp','face','w1','w2','w3',].forEach(k=>{new Image().src='img/'+k+'.webp'});
