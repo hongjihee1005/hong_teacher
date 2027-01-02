@@ -52,12 +52,12 @@ const { chromium } = require('playwright');
   }
   OK('모든 말이 벽에 맞음', !small.length, small + '');
 
-  await p.click('#ph [data-a="new"]'); await p.fill('#tx', '음악실로 가요'); await p.keyboard.press('Enter');
+  await p.click('#to [data-a="new"]'); await p.fill('#tx', '음악실로 가요'); await p.keyboard.press('Enter');
   OK('쓴 말', (await L()) == '음악실로 가요');
   await p.click('#ins'); OK('넣기', !!(await p.$('#ph [data-t="음악실로 가요"]')));
-  await p.click('#fx'); await p.click('#ph [data-a="ed"]'); await ph('음악실로 가요'); await ph('내일 만나요');
+  await p.click('#fx'); await p.click('#to [data-a="ed"]'); await ph('음악실로 가요'); await ph('내일 만나요');
   OK('빼기', !(await p.$('#ph [data-t="음악실로 가요"]')) && !(await p.$('#ph [data-t="내일 만나요"]')));
-  await p.click('#ph [data-a="all"]'); await p.click('#ph [data-a="ok"]');
+  await p.click('#to [data-a="all"]'); await p.click('#to [data-a="ok"]');
   OK('뺀 말 다시', !!(await p.$('#ph [data-t="내일 만나요"]')));
   for (const k of ['bell', 'xyl']) { await p.evaluate(() => { OSC = 0; }); await p.click(`#sg [data-k="${k}"]`); OK('신호 ' + k, await p.evaluate(() => OSC > 0)); }
   await p.click('#sg [data-k="clap"]');
@@ -70,7 +70,7 @@ const { chromium } = require('playwright');
   OK('글자만', (await p.evaluate(() => SP.length)) == n);
   await p.click('#seb'); await p.click('#se [data-m="0"]'); await p.click('#se [data-v]');
   OK('다른 목소리', (await T('#se')).includes('나'));
-  await p.click('#se [data-c]'); OK('벽 지우기', (await T('#say')).includes('아래에서'));
+  await p.mouse.click(300, 300); await p.click('#to [data-a="clr"]'); OK('벽 지우기', (await T('#say')).includes('아래에서'));
   await p.evaluate(() => { window.NK = 1; }); await p.mouse.click(300, 300); await ph('가방을 싸세요');
   OK('한국어 목소리 없으면 알림', await p.isVisible('#msg'), await T('#msg'));
   console.log('안 됨', bad, '오류', er);
